@@ -63,6 +63,9 @@ def a19_a21():
 def main():
     os.system(f'{sys.executable} -I {os.path.join(AQUI, "agentes21.py")} >/dev/null 2>&1')
     r37 = a37()
+    spec = importlib.util.spec_from_file_location("frontier_agents", os.path.join(AQUI, "frontier_agents.py"))
+    frontier = importlib.util.module_from_spec(spec); spec.loader.exec_module(frontier)
+    exact = frontier.execute(r37, RAIZ)
     L = [("A22", "SPECTRAL", "Teoria espectral, operadores e autovalores", prop("Teoria espectral, operadores e autovalores")),
      ("A23", "GEOMETRY", "Geometria algébrica, diferencial e não comutativa", prop("Geometria algébrica, diferencial e não comutativa")),
      ("A24", "TOPOLOGY", "Topologia, cohomologia e invariantes", prop("Topologia, cohomologia e invariantes")),
@@ -78,12 +81,12 @@ def main():
      ("A34", "EXACTPOINT", "Pontos exatos, relações e correlações", prop("Pontos exatos, relações e correlações")),
      ("A35", "TRANSFINITE", "Ordinais, cardinais e hierarquias transfinitas", prop("Ordinais, cardinais e hierarquias transfinitas")),
      ("A36", "COUNTEREXAMPLE", "Encontrar contraexemplos e eliminar rotas falsas", a36),
-     ("A37", "INVERSE", "Reconstruir hipóteses a partir dos enunciados", lambda: r37),
-     ("A38", "SYNTHESIS", "Sintetizar demonstrações a partir de lemas existentes", prop("Sintetizar demonstrações a partir de lemas existentes")),
-     ("A39", "INVARIANT", "Descobrir invariantes compartilhados", lambda: a39(r37)),
-     ("A40", "CYCLE", "Identificar ciclos contrativos matematicamente válidos", prop("Identificar ciclos contrativos")),
-     ("A41", "TRANSFER", "Transportar teoremas entre domínios compatíveis", prop("Transportar teoremas entre domínios compatíveis")),
-     ("A42", "WITNESS", "Construir testemunhas concretas para os produtores", prop("Construir testemunhas concretas para os produtores"))]
+     ("A37", "INVERSE", "Reconstruir hipóteses a partir dos enunciados", lambda: exact["A37"]),
+     ("A38", "SYNTHESIS", "Sintetizar demonstrações a partir de lemas existentes", lambda: exact["A38"]),
+     ("A39", "INVARIANT", "Descobrir invariantes compartilhados", lambda: exact["A39"]),
+     ("A40", "CYCLE", "Identificar ciclos contrativos matematicamente válidos", lambda: exact["A40"]),
+     ("A41", "TRANSFER", "Transportar teoremas entre domínios compatíveis", lambda: exact["A41"]),
+     ("A42", "WITNESS", "Construir testemunhas concretas para os produtores", lambda: exact["A42"])]
     res = {a: {"nome": n, "missao": m, "resultado": f()} for a, n, m, f in L}
     exe = [a for a in res if "proposta" not in str(res[a]["resultado"].get("execucao", ""))]
     json.dump({"agentes": res, "com_execucao": exe, "apenas_propostos": [a for a in res if a not in exe], "certificadores_reaproveitados": a19_a21(),
