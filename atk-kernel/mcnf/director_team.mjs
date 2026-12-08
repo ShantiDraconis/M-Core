@@ -12,7 +12,7 @@ function buildDispatch(roles,workload,source){
   else {const m=a.nome.match(/^(RH|Beal|NS|PNP|Hodge|BSD|YM):/);if(m)line=m[1];}
   const outside=a.status==="adiado_fora_de_escopo";
   const associated=outside?[]:line?tasks.filter(t=>t.line===line):tasks;
-  return {id:a.id,role:a.nome,mission:a.mission||a.nome,previous_status:a.status,source,line:line||"cross-cutting",task_ids:associated.map(t=>t.id),mode:outside?"out_of_scope":"worker_required",state:outside?"deferred":"queued",contract:"Provide actual evidence, exact proposition, proof or first unresolved inference, dependencies, artifact and verification scope. Do not set terminal flags."};
+  return {id:a.id,role:a.nome,mission:a.mission||a.nome,capabilities:a.features||[],target:a.target||null,deliverable:a.output||null,previous_status:a.status,source,line:line||"cross-cutting",task_ids:associated.map(t=>t.id),mode:outside?"out_of_scope":"worker_required",state:outside?"deferred":"queued",contract:"Provide actual evidence, exact proposition, proof or first unresolved inference, dependencies, artifact and verification scope. Do not set terminal flags."};
  });
  return {source,jobs,scope:"role registry and dispatch packets; overlapping role IDs are not independent processes",certificate_issued:false};
 }
