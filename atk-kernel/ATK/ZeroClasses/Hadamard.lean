@@ -3,7 +3,7 @@ import Mathlib.Analysis.Complex.Poisson
 import Mathlib.Analysis.Complex.BorelCaratheodory
 import Mathlib.Analysis.Complex.HasPrimitives
 import Mathlib.Analysis.Complex.JensenFormula
-import Mathlib.Analysis.SpecialFunctions.Integrability.LogMeromorphic
+import Mathlib.Analysis.SpecialFunctions.Integrability.Log
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
