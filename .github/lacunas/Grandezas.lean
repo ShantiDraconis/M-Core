@@ -1,7 +1,11 @@
 /-
   Aritmetica sem elemento zero. NAO COMPILADO.
-  Um valor e um termo principal c·ε^o (c ≠ 0), um resto o(ε^o), ou livre.
-    o > 0 : forma de zero      o = 0 : finito nao nulo      o < 0 : infinito
+
+  Um valor e um par (ordem o, coeficiente c), lido como f(ε) = c·ε^o + o(ε^o), ou `livre`.
+    c ≠ 0 : termo          c = 0 : resto o(ε^o)
+    o > 0 : forma de zero  o = 0 : finito          o < 0 : infinito
+  Soma: a menor ordem vence; ordens iguais somam os coeficientes.
+  Produto: soma as ordens e multiplica os coeficientes.
   Classe: ferramenta (aritmetica de termos principais, conhecida).
 -/
 import Mathlib
@@ -11,109 +15,145 @@ open scoped Classical
 
 namespace SemZero
 
-inductive Grandeza (K Γ : Type*) [Field K] where
-  | termo (c : Kˣ) (o : Γ)
-  | resto (o : Γ)
-  | livre
-
-namespace Grandeza
+section Algebra
 
 variable {K Γ : Type*} [Field K] [AddCommGroup Γ] [LinearOrder Γ]
 
-noncomputable def add : Grandeza K Γ → Grandeza K Γ → Grandeza K Γ
-  | termo c a, termo d b =>
-      if a < b then termo c a
-      else if b < a then termo d b
-      else if h : (c : K) + d ≠ 0 then termo (Units.mk0 _ h) a
-      else resto a
-  | termo c a, resto b => if a ≤ b then termo c a else resto b
-  | resto b, termo c a => if a ≤ b then termo c a else resto b
-  | resto a, resto b => resto (min a b)
-  | livre, _ => livre
-  | _, livre => livre
+def soma (p q : Γ × K) : Γ × K :=
+  if p.1 < q.1 then p else if q.1 < p.1 then q else (p.1, p.2 + q.2)
 
-def mul : Grandeza K Γ → Grandeza K Γ → Grandeza K Γ
-  | termo c a, termo d b => termo (c * d) (a + b)
-  | termo _ a, resto b => resto (a + b)
-  | resto a, termo _ b => resto (a + b)
-  | resto a, resto b => resto (a + b)
-  | livre, _ => livre
-  | _, livre => livre
+def prod (p q : Γ × K) : Γ × K := (p.1 + q.1, p.2 * q.2)
 
-def neg : Grandeza K Γ → Grandeza K Γ
-  | termo c a => termo (-c) a
-  | resto a => resto a
-  | livre => livre
+theorem sl {a b : Γ} (h : a < b) (c d : K) : soma (a, c) (b, d) = (a, c) := by
+  simp [soma, h]
 
-def inv : Grandeza K Γ → Grandeza K Γ
-  | termo c a => termo c⁻¹ (-a)
-  | _ => livre
+theorem sg {a b : Γ} (h : b < a) (c d : K) : soma (a, c) (b, d) = (b, d) := by
+  simp [soma, h, lt_asymm h]
 
-def um : Grandeza K Γ := termo 1 0
+theorem se (a : Γ) (c d : K) : soma (a, c) (a, d) = (a, c + d) := by
+  simp [soma]
 
-theorem add_comm' (x y : Grandeza K Γ) : add x y = add y x := by
-  cases x with
-  | termo c a =>
-    cases y with
-    | termo d b =>
-      rcases lt_trichotomy a b with h | rfl | h
-      · simp [add, h, lt_asymm h]
-      · simp [add, add_comm]
-      · simp [add, h, lt_asymm h]
-    | resto b => simp [add]
-    | livre => simp [add]
-  | resto a => cases y <;> simp [add, min_comm]
-  | livre => cases y <;> simp [add]
+theorem pm (a b : Γ) (c d : K) : prod (a, c) (b, d) = (a + b, c * d) := rfl
 
-theorem mul_comm' (x y : Grandeza K Γ) : mul x y = mul y x := by
-  cases x <;> cases y <;> simp [mul, mul_comm, add_comm]
+theorem soma_comm (p q : Γ × K) : soma p q = soma q p := by
+  obtain ⟨a, c⟩ := p
+  obtain ⟨b, d⟩ := q
+  rcases lt_trichotomy a b with h | rfl | h
+  · simp only [sl h, sg h]
+  · simp only [se, add_comm]
+  · simp only [sl h, sg h]
 
-theorem mul_assoc' (x y z : Grandeza K Γ) : mul (mul x y) z = mul x (mul y z) := by
-  cases x <;> cases y <;> cases z <;> simp [mul, mul_assoc, add_assoc]
+theorem soma_assoc (p q r : Γ × K) : soma (soma p q) r = soma p (soma q r) := by
+  obtain ⟨a, c⟩ := p
+  obtain ⟨b, d⟩ := q
+  obtain ⟨e, f⟩ := r
+  rcases lt_trichotomy a b with h1 | rfl | h1
+  · rcases lt_trichotomy b e with h2 | rfl | h2
+    · simp only [sl h1, sl h2, sl (h1.trans h2)]
+    · simp only [sl h1, se]
+    · simp only [sl h1, sg h2]
+  · rcases lt_trichotomy a e with h2 | rfl | h2
+    · simp only [se, sl h2]
+    · simp only [se, add_assoc]
+    · simp only [se, sg h2]
+  · rcases lt_trichotomy b e with h2 | rfl | h2
+    · simp only [sg h1, sl h2]
+    · simp only [sg h1, se]
+    · simp only [sg h1, sg h2, sg (h2.trans h1)]
 
-/-- Todo termo tem inverso: nao existe divisao por zero para termos. -/
-theorem mul_inv_termo (c : Kˣ) (a : Γ) : mul (termo c a) (inv (termo c a)) = um := by
-  simp [mul, inv, um]
+theorem prod_comm' (p q : Γ × K) : prod p q = prod q p := by
+  simp [prod, add_comm, mul_comm]
 
-/-- `0/0` entre duas formas de zero fica determinado. -/
-theorem quociente (c d : Kˣ) (a b : Γ) :
-    mul (termo c a) (inv (termo d b)) = termo (c * d⁻¹) (a - b) := by
-  simp [mul, inv, sub_eq_add_neg]
+theorem prod_assoc' (p q r : Γ × K) : prod (prod p q) r = prod p (prod q r) := by
+  simp [prod, add_assoc, mul_assoc]
+
+theorem distributiva [IsOrderedAddMonoid Γ] (p q r : Γ × K) :
+    prod p (soma q r) = soma (prod p q) (prod p r) := by
+  obtain ⟨a, c⟩ := p
+  obtain ⟨b, d⟩ := q
+  obtain ⟨e, f⟩ := r
+  rcases lt_trichotomy b e with h | rfl | h
+  · have h' : a + b < a + e := (add_lt_add_iff_left a).mpr h
+    simp only [sl h, pm, sl h']
+  · simp only [se, pm, mul_add]
+  · have h' : a + e < a + b := (add_lt_add_iff_left a).mpr h
+    simp only [sg h, pm, sg h']
+
+/-! ### Com o valor `livre` (absorvente) -/
+
+abbrev G (K Γ : Type*) := Option (Γ × K)
+
+def termo (c : K) (o : Γ) : G K Γ := some (o, c)
+def resto (o : Γ) : G K Γ := some (o, 0)
+def livre : G K Γ := none
+
+def mais : G K Γ → G K Γ → G K Γ
+  | some p, some q => some (soma p q)
+  | _, _ => none
+
+def vezes : G K Γ → G K Γ → G K Γ
+  | some p, some q => some (prod p q)
+  | _, _ => none
+
+def oposto : G K Γ → G K Γ
+  | some (a, c) => some (a, -c)
+  | none => none
+
+noncomputable def inverso : G K Γ → G K Γ
+  | some (a, c) => if c = 0 then none else some (-a, c⁻¹)
+  | none => none
+
+theorem mais_comm (x y : G K Γ) : mais x y = mais y x := by
+  cases x <;> cases y <;> simp [mais, soma_comm]
+
+theorem mais_assoc (x y z : G K Γ) : mais (mais x y) z = mais x (mais y z) := by
+  cases x <;> cases y <;> cases z <;> simp [mais, soma_assoc]
+
+theorem vezes_comm (x y : G K Γ) : vezes x y = vezes y x := by
+  cases x <;> cases y <;> simp [vezes, prod_comm']
+
+theorem vezes_assoc (x y z : G K Γ) : vezes (vezes x y) z = vezes x (vezes y z) := by
+  cases x <;> cases y <;> cases z <;> simp [vezes, prod_assoc']
+
+theorem vezes_mais [IsOrderedAddMonoid Γ] (x y z : G K Γ) :
+    vezes x (mais y z) = mais (vezes x y) (vezes x z) := by
+  cases x <;> cases y <;> cases z <;> simp [mais, vezes, distributiva]
+
+/-- Todo termo (c ≠ 0) tem inverso. -/
+theorem vezes_inverso {c : K} (hc : c ≠ 0) (a : Γ) :
+    vezes (termo c a) (inverso (termo c a)) = termo 1 0 := by
+  simp [vezes, inverso, termo, prod, hc]
+
+/-- `0/0` entre dois termos fica determinado. -/
+theorem quociente (c : K) {d : K} (hd : d ≠ 0) (a b : Γ) :
+    vezes (termo c a) (inverso (termo d b)) = termo (c * d⁻¹) (a - b) := by
+  simp [vezes, inverso, termo, prod, hd, sub_eq_add_neg]
 
 /-- O cancelamento produz um resto, nunca um numero zero. -/
-theorem cancela (c : Kˣ) (a : Γ) : add (termo c a) (neg (termo c a)) = resto a := by
-  simp [add, neg]
+theorem cancela (c : K) (a : Γ) : mais (termo c a) (oposto (termo c a)) = resto a := by
+  simp [mais, oposto, termo, resto, se]
 
-/-- **Nao existe elemento neutro da soma.** -/
-theorem sem_elemento_neutro [NoMaxOrder Γ] : ¬ ∃ z : Grandeza K Γ, ∀ x, add x z = x := by
+/-- **Nao existe elemento neutro da soma**, porque nao existe ordem maxima. -/
+theorem sem_neutro [NoMaxOrder Γ] : ¬ ∃ z : G K Γ, ∀ x, mais x z = x := by
   rintro ⟨z, hz⟩
   cases z with
-  | termo d b =>
-    have h := hz (termo d b)
-    simp only [add, lt_irrefl, if_false] at h
-    split at h
-    · injection h with h1 _
-      have h2 : (d : K) + d = d := congrArg Units.val h1
-      exact d.ne_zero (add_left_cancel (h2.trans (add_zero _).symm))
-    · exact Grandeza.noConfusion h
-  | resto b =>
+  | none =>
+    have h := hz (some (0, 0))
+    simp [mais] at h
+  | some p =>
+    obtain ⟨b, d⟩ := p
     obtain ⟨b', hb⟩ := exists_gt b
-    have h := hz (termo 1 b')
-    simp [add, not_le.mpr hb] at h
-  | livre =>
-    have h := hz (termo 1 0)
-    simp [add] at h
+    have h := hz (some (b', 0))
+    simp only [mais, sg hb, Option.some.injEq, Prod.mk.injEq] at h
+    exact absurd h.1 hb.ne
 
-end Grandeza
+end Algebra
 
 /-! ## Correcao: as operacoes descrevem funcoes reais quando ε → 0⁺ -/
 
-open Grandeza
-
-def Realiza : Grandeza ℝ ℤ → (ℝ → ℝ) → Prop
-  | .termo c o, f => Tendsto (fun e => f e / e ^ o) (𝓝[>] 0) (𝓝 (c : ℝ))
-  | .resto o, f => Tendsto (fun e => f e / e ^ o) (𝓝[>] 0) (𝓝 0)
-  | .livre, _ => True
+def Realiza : G ℝ ℤ → (ℝ → ℝ) → Prop
+  | some (o, c), f => Tendsto (fun e => f e / e ^ o) (𝓝[>] 0) (𝓝 c)
+  | none, _ => True
 
 theorem pot_zero {n : ℤ} (hn : 0 < n) : Tendsto (fun e : ℝ => e ^ n) (𝓝[>] 0) (𝓝 0) := by
   obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le hn.le
@@ -130,19 +170,11 @@ theorem sobe {f : ℝ → ℝ} {L : ℝ} {a b : ℤ} (h : a < b)
   rw [mul_zero] at hp
   refine hp.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with e (he : 0 < e)
-  have he0 : e ≠ 0 := ne_of_gt he
   have ha : e ^ a ≠ 0 := (zpow_pos he a).ne'
   have hb : e ^ b ≠ 0 := (zpow_pos he b).ne'
-  rw [zpow_sub₀ he0]
+  rw [zpow_sub₀ (ne_of_gt he)]
   field_simp
   try ring
-
-theorem desce {g : ℝ → ℝ} {a b : ℤ} (h : a ≤ b)
-    (hg : Tendsto (fun e => g e / e ^ b) (𝓝[>] 0) (𝓝 0)) :
-    Tendsto (fun e => g e / e ^ a) (𝓝[>] 0) (𝓝 0) := by
-  rcases lt_or_eq_of_le h with h | rfl
-  · exact sobe h hg
-  · exact hg
 
 theorem soma_lim {f g : ℝ → ℝ} {L M : ℝ} {a : ℤ}
     (hf : Tendsto (fun e => f e / e ^ a) (𝓝[>] 0) (𝓝 L))
@@ -158,60 +190,41 @@ theorem prod_lim {f g : ℝ → ℝ} {L M : ℝ} {a b : ℤ}
   filter_upwards [self_mem_nhdsWithin] with e (he : 0 < e)
   rw [zpow_add₀ (ne_of_gt he), div_mul_div_comm]
 
-theorem mul_correto {x y : Grandeza ℝ ℤ} {f g : ℝ → ℝ} (hf : Realiza x f) (hg : Realiza y g) :
-    Realiza (mul x y) (fun e => f e * g e) := by
-  cases x <;> cases y <;> simp only [mul, Realiza] at hf hg ⊢
-  · simpa using prod_lim hf hg
-  · simpa using prod_lim hf hg
-  · simpa using prod_lim hf hg
-  · simpa using prod_lim hf hg
+theorem vezes_correto {x y : G ℝ ℤ} {f g : ℝ → ℝ} (hf : Realiza x f) (hg : Realiza y g) :
+    Realiza (vezes x y) (fun e => f e * g e) := by
+  rcases x with _ | ⟨a, c⟩ <;> rcases y with _ | ⟨b, d⟩
+  · trivial
+  · trivial
+  · trivial
+  · exact prod_lim hf hg
 
-theorem add_correto {x y : Grandeza ℝ ℤ} {f g : ℝ → ℝ} (hf : Realiza x f) (hg : Realiza y g) :
-    Realiza (add x y) (fun e => f e + g e) := by
-  cases x with
-  | livre => cases y <;> simp [add, Realiza]
-  | termo c a =>
-    cases y with
-    | livre => simp [add, Realiza]
-    | termo d b =>
-      simp only [Realiza] at hf hg
-      simp only [add]
-      split_ifs with h1 h2 h3
-      · simpa [Realiza] using soma_lim hf (sobe h1 hg)
-      · simpa [Realiza] using soma_lim (sobe h2 hf) hg
-      · have hab : a = b := le_antisymm (not_lt.mp h2) (not_lt.mp h1)
-        subst hab
-        simpa [Realiza] using soma_lim hf hg
-      · have hab : a = b := le_antisymm (not_lt.mp h2) (not_lt.mp h1)
-        subst hab
-        have h0 : (c : ℝ) + d = 0 := not_not.mp h3
-        simpa [Realiza, h0] using soma_lim hf hg
-    | resto b =>
-      simp only [Realiza] at hf hg
-      simp only [add]
-      split_ifs with h
-      · simpa [Realiza] using soma_lim hf (desce h hg)
-      · simpa [Realiza] using soma_lim (sobe (not_le.mp h) hf) hg
-  | resto b =>
-    cases y with
-    | livre => simp [add, Realiza]
-    | termo c a =>
-      simp only [Realiza] at hf hg
-      simp only [add]
-      split_ifs with h
-      · simpa [Realiza] using soma_lim (desce h hf) hg
-      · simpa [Realiza] using soma_lim hf (sobe (not_le.mp h) hg)
-    | resto a =>
-      simp only [Realiza] at hf hg
-      simp only [add, Realiza]
-      simpa using soma_lim (desce (min_le_left b a) hf) (desce (min_le_right b a) hg)
+theorem mais_correto {x y : G ℝ ℤ} {f g : ℝ → ℝ} (hf : Realiza x f) (hg : Realiza y g) :
+    Realiza (mais x y) (fun e => f e + g e) := by
+  rcases x with _ | ⟨a, c⟩ <;> rcases y with _ | ⟨b, d⟩
+  · trivial
+  · trivial
+  · trivial
+  · change Tendsto _ _ _ at hf
+    change Tendsto _ _ _ at hg
+    rcases lt_trichotomy a b with h | rfl | h
+    · simp only [mais, sl h]
+      change Tendsto _ _ _
+      simpa using soma_lim hf (sobe h hg)
+    · simp only [mais, se]
+      exact soma_lim hf hg
+    · simp only [mais, sg h]
+      change Tendsto _ _ _
+      simpa using soma_lim (sobe h hf) hg
 
-/-- `resto 0` e exatamente "tende a zero" (a classe que faltava no B02). -/
-theorem resto_zero_iff (f : ℝ → ℝ) : Realiza (.resto 0) f ↔ Tendsto f (𝓝[>] 0) (𝓝 0) := by
-  simp [Realiza]
+/-- `resto 0` e exatamente "tende a zero". -/
+theorem resto_zero_iff (f : ℝ → ℝ) :
+    Realiza (resto 0) f ↔ Tendsto f (𝓝[>] 0) (𝓝 0) := by
+  simp [Realiza, resto]
 
 end SemZero
 
-#print axioms SemZero.Grandeza.sem_elemento_neutro
-#print axioms SemZero.add_correto
-#print axioms SemZero.mul_correto
+#print axioms SemZero.mais_assoc
+#print axioms SemZero.vezes_mais
+#print axioms SemZero.sem_neutro
+#print axioms SemZero.mais_correto
+#print axioms SemZero.vezes_correto
