@@ -65,7 +65,26 @@ def main():
         elif not (faithful or lig_ok): obstr = "modeloIncompleto"
         elif not pontes_ok: obstr = "ponteAberta"
         else: obstr = "operacaoIndefinida"
+        # --- vetor de exigências de Proved (mcnf/ProvadoClasse.lean): 0 nao, 1 desconhecido, 2 sim ---
+        tem_arq = arquivo
+        vet = {
+            "enunciadoFixado": 2 if ln.get("statement_root") else 0,
+            "semHipoteses": 2 if (tem_arq and st == "OK") else 0,
+            "quantificadores": 1, "dominio": 1,
+            "dependenciasProvadas": (2 if pontes_ok else 0),
+            "semCircularidade": 1,
+            "teoremaDeclarado": 2 if (tem_arq and st is not None) else 0,
+            "compila": 2 if (tem_arq and st == "OK") else 0,
+            "axiomasPadrao": 2 if (st is not None and ax <= PADRAO) else 0,
+            "semSorryAxiom": 2 if (st is not None and "sorryAx" not in ax) else 0,
+            "tipoOficial": 2 if gate_ok else 0,
+            "ligacaoFechada": 2 if (faithful or lig_ok) else 0,
+            "fidelidadeSemantica": 2 if (faithful or lig_ok) else 0,
+            "auditorRecalculou": 0,
+        }
+        dist_prov = sum(2 - v for v in vet.values())
         linhas.append({
+            "vetor_proved": vet, "distancia_proved": dist_prov,
             "nivel": nivel, "obstrucao": obstr, "pontes": pontes,
             "id": ln["id"], "faithful": faithful, "ligacao": lig, "ligacao_status": lig_status,
             "obrigacoes": st_obl, "portao_teorema": gt,
@@ -88,7 +107,14 @@ def main():
             lig=f'{l["ligacao"]} ({l["ligacao_status"]})' if l["ligacao"] else "—",
             t=l["portao_no_tsv"], a=l["portao_arquivo_existe"], x=l["portao_axiomas_padrao"],
             g=l["grau_minimo"], d=l["distancia_grau"], v=l["verde"]))
-    md += ["", f"FINAL_ROOT verde: **{final}**"]
+    md += ["", "## Vetor de exigências de Proved (0 não · 1 desconhecido · 2 sim; falta máxima = 28)", ""]
+    nomes = list(linhas[0]["vetor_proved"])
+    md.append("| Linha | " + " | ".join(nomes) + " | falta |")
+    md.append("|---|" + "---|" * (len(nomes) + 1))
+    for l in linhas:
+        md.append("| " + l["id"] + " | " + " | ".join(str(l["vetor_proved"][n]) for n in nomes) + f' | {l["distancia_proved"]} |')
+    md += ["", "`desconhecido` = exige revisão matemática que o gerador não faz (quantificadores, domínio, circularidade).",
+           "", f"FINAL_ROOT verde: **{final}**"]
     open(os.path.join(RAIZ, "mcnf/registro_calculado.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
     print("\n".join(md))
 
