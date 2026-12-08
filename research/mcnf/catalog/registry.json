@@ -1,0 +1,2375 @@
+{
+  "schema": "MCNF-catalog-v1",
+  "base_families": 80,
+  "entries": [
+    {
+      "id": "MCNF-001",
+      "expr": "NULL",
+      "tags": [
+        "absence",
+        "provenance"
+      ],
+      "domain": "Option D or tagged absence",
+      "generator": "missing object or field",
+      "value": "no intrinsic scalar",
+      "closure": "recover original field and producer",
+      "family": "NULL",
+      "file": "entries/null.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-002",
+      "expr": "None",
+      "tags": [
+        "absence",
+        "provenance"
+      ],
+      "domain": "Option D",
+      "generator": "unassigned optional value",
+      "value": "none, distinct from zero",
+      "closure": "recover assignment or justify absence",
+      "family": "None",
+      "file": "entries/none.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-003",
+      "expr": "NaN",
+      "tags": [
+        "invalid",
+        "division",
+        "domain"
+      ],
+      "domain": "IEEE or typed result",
+      "generator": "invalid numeric operation",
+      "value": "no real value",
+      "closure": "retain operands, format and cause",
+      "family": "NaN",
+      "file": "entries/nan.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-004",
+      "expr": "Undefined",
+      "tags": [
+        "domain",
+        "invalid",
+        "division"
+      ],
+      "domain": "partial function",
+      "generator": "x outside dom(f)",
+      "value": "no image in specified domain",
+      "closure": "restrict domain or prove extension",
+      "family": "Undefined",
+      "file": "entries/undefined.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-005",
+      "expr": "Sorry",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "proposition P in context Γ",
+      "generator": "unfulfilled proof obligation",
+      "value": "P and missing proof term",
+      "closure": "construct proof and audit axioms",
+      "family": "Sorry",
+      "file": "entries/sorry.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-006",
+      "expr": "Admit",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "proposition P in context Γ",
+      "generator": "provisional acceptance",
+      "value": "assumed P",
+      "closure": "discharge or label assumption",
+      "family": "Admit",
+      "file": "entries/admit.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-007",
+      "expr": "Oops",
+      "tags": [
+        "proof",
+        "interrupt"
+      ],
+      "domain": "proof attempt",
+      "generator": "Isabelle abandonment",
+      "value": "no completed theorem",
+      "closure": "recover goal and restart if desired",
+      "family": "Oops",
+      "file": "entries/oops.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-008",
+      "expr": "Zero",
+      "tags": [
+        "limit",
+        "algebra"
+      ],
+      "domain": "ring",
+      "generator": "additive identity",
+      "value": "0",
+      "closure": "distinguish exact zero from approaching zero",
+      "family": "Zero",
+      "file": "entries/zero.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-009",
+      "expr": "Infinity",
+      "tags": [
+        "limit",
+        "division"
+      ],
+      "domain": "extended real or complex sphere",
+      "generator": "divergence or ideal point",
+      "value": "domain-specific infinity",
+      "closure": "fix direction and domain",
+      "family": "Infinity",
+      "file": "entries/infinity.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-010",
+      "expr": "Indeterminate",
+      "tags": [
+        "limit",
+        "division",
+        "domain"
+      ],
+      "domain": "germs",
+      "generator": "insufficient limit-form information",
+      "value": "set of possible limits",
+      "closure": "recover trajectories",
+      "family": "Indeterminate",
+      "file": "entries/indeterminate.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-011",
+      "expr": "Error",
+      "tags": [
+        "invalid",
+        "domain"
+      ],
+      "domain": "Except E D",
+      "generator": "failed operation",
+      "value": "typed cause E",
+      "closure": "repair or preserve error",
+      "family": "Error",
+      "file": "entries/error.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-012",
+      "expr": "Unknown",
+      "tags": [
+        "absence",
+        "information"
+      ],
+      "domain": "candidate set S",
+      "generator": "insufficient evidence",
+      "value": "S subset D",
+      "closure": "establish unique candidate",
+      "family": "Unknown",
+      "file": "entries/unknown.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-013",
+      "expr": "Bottom",
+      "tags": [
+        "order",
+        "interrupt"
+      ],
+      "domain": "ordered domain",
+      "generator": "least element",
+      "value": "⊥ relative to order",
+      "closure": "specify domain semantics",
+      "family": "Bottom",
+      "file": "entries/bottom.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-014",
+      "expr": "Singular",
+      "tags": [
+        "domain",
+        "limit",
+        "division"
+      ],
+      "domain": "functions or spaces",
+      "generator": "loss of regularity",
+      "value": "singularity type/order",
+      "closure": "local expansion or extension",
+      "family": "Singular",
+      "file": "entries/singular.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-015",
+      "expr": "Empty",
+      "tags": [
+        "absence",
+        "information"
+      ],
+      "domain": "sets",
+      "generator": "no elements",
+      "value": "∅",
+      "closure": "prove no members",
+      "family": "Empty",
+      "file": "entries/empty.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-016",
+      "expr": "Missing",
+      "tags": [
+        "absence",
+        "information"
+      ],
+      "domain": "indexed data",
+      "generator": "expected observation absent",
+      "value": "missing indices",
+      "closure": "recover observations",
+      "family": "Missing",
+      "file": "entries/missing.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-017",
+      "expr": "Void",
+      "tags": [
+        "absence",
+        "domain"
+      ],
+      "domain": "types",
+      "generator": "no useful return or empty type",
+      "value": "language-specific",
+      "closure": "identify exact type",
+      "family": "Void",
+      "file": "entries/void.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-018",
+      "expr": "Unit",
+      "tags": [
+        "algebra",
+        "domain"
+      ],
+      "domain": "singleton type",
+      "generator": "unique constructor",
+      "value": "*",
+      "closure": "prove uniqueness",
+      "family": "Unit",
+      "file": "entries/unit.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-019",
+      "expr": "False",
+      "tags": [
+        "proof",
+        "logic"
+      ],
+      "domain": "Boolean algebra",
+      "generator": "false",
+      "value": "0 as Boolean encoding",
+      "closure": "distinguish P from encoding",
+      "family": "False",
+      "file": "entries/false.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-020",
+      "expr": "True",
+      "tags": [
+        "proof",
+        "logic"
+      ],
+      "domain": "Boolean algebra",
+      "generator": "true",
+      "value": "1 as Boolean encoding",
+      "closure": "certify proposition if required",
+      "family": "True",
+      "file": "entries/true.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-021",
+      "expr": "Contradiction",
+      "tags": [
+        "proof",
+        "logic"
+      ],
+      "domain": "classical logic",
+      "generator": "P ∧ ¬P",
+      "value": "false under classical valuations",
+      "closure": "identify inconsistent assumptions",
+      "family": "Contradiction",
+      "file": "entries/contradiction.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-022",
+      "expr": "Undecidable",
+      "tags": [
+        "proof",
+        "logic"
+      ],
+      "domain": "decision problem or formal theory",
+      "generator": "no decision procedure or independence",
+      "value": "relative property",
+      "closure": "prove reduction or independence",
+      "family": "Undecidable",
+      "file": "entries/undecidable.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-023",
+      "expr": "Unprovable",
+      "tags": [
+        "proof",
+        "logic"
+      ],
+      "domain": "theory T",
+      "generator": "T ⊬ P",
+      "value": "metamathematical assertion",
+      "closure": "prove non-derivability",
+      "family": "Unprovable",
+      "file": "entries/unprovable.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-024",
+      "expr": "Independent",
+      "tags": [
+        "proof",
+        "logic"
+      ],
+      "domain": "theory T",
+      "generator": "T ⊬ P and T ⊬ ¬P",
+      "value": "relative independence",
+      "closure": "prove both",
+      "family": "Independent",
+      "file": "entries/independent.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-025",
+      "expr": "Axiom",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "theory T",
+      "generator": "declared premise",
+      "value": "P",
+      "closure": "declare allowed axioms",
+      "family": "Axiom",
+      "file": "entries/axiom.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-026",
+      "expr": "Postulate",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "theory T",
+      "generator": "postulated premise",
+      "value": "P",
+      "closure": "label scope",
+      "family": "Postulate",
+      "file": "entries/postulate.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-027",
+      "expr": "Conjecture",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "proposition",
+      "generator": "unresolved claim",
+      "value": "P",
+      "closure": "prove or refute",
+      "family": "Conjecture",
+      "file": "entries/conjecture.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-028",
+      "expr": "Hypothesis",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "context Γ",
+      "generator": "assumed P",
+      "value": "P",
+      "closure": "discharge or retain condition",
+      "family": "Hypothesis",
+      "file": "entries/hypothesis.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-029",
+      "expr": "Open",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "obligation graph",
+      "generator": "unresolved target",
+      "value": "goal P",
+      "closure": "prove or refute",
+      "family": "Open",
+      "file": "entries/open.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-030",
+      "expr": "Pending",
+      "tags": [
+        "time",
+        "dependency"
+      ],
+      "domain": "transition system",
+      "generator": "awaiting prerequisite",
+      "value": "state and requirements",
+      "closure": "satisfy transition",
+      "family": "Pending",
+      "file": "entries/pending.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-031",
+      "expr": "Partial",
+      "tags": [
+        "domain",
+        "definition"
+      ],
+      "domain": "partial function",
+      "generator": "restricted domain",
+      "value": "f restricted to dom(f)",
+      "closure": "prove domain or extension",
+      "family": "Partial",
+      "file": "entries/partial.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-032",
+      "expr": "Incomplete",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "dependency graph",
+      "generator": "missing obligations",
+      "value": "set of gaps",
+      "closure": "close without cycles",
+      "family": "Incomplete",
+      "file": "entries/incomplete.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-033",
+      "expr": "Inconsistent",
+      "tags": [
+        "proof",
+        "logic"
+      ],
+      "domain": "theory T",
+      "generator": "T ⊢ False",
+      "value": "inconsistency",
+      "closure": "isolate axioms",
+      "family": "Inconsistent",
+      "file": "entries/inconsistent.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-034",
+      "expr": "Impossible",
+      "tags": [
+        "proof",
+        "domain"
+      ],
+      "domain": "constraint set",
+      "generator": "no solutions",
+      "value": "empty solution set",
+      "closure": "prove impossibility",
+      "family": "Impossible",
+      "file": "entries/impossible.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-035",
+      "expr": "Unreachable",
+      "tags": [
+        "time",
+        "dependency"
+      ],
+      "domain": "transition system",
+      "generator": "state outside reachability",
+      "value": "not in Reach(s0)",
+      "closure": "prove invariant",
+      "family": "Unreachable",
+      "file": "entries/unreachable.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-036",
+      "expr": "Divergent",
+      "tags": [
+        "limit",
+        "asymptotic"
+      ],
+      "domain": "sequences",
+      "generator": "failure to converge",
+      "value": "e.g. n diverges in ℝ",
+      "closure": "identify divergence",
+      "family": "Divergent",
+      "file": "entries/divergent.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-037",
+      "expr": "Convergent",
+      "tags": [
+        "limit",
+        "asymptotic"
+      ],
+      "domain": "topological space",
+      "generator": "limit exists",
+      "value": "e.g. 1/n→0",
+      "closure": "prove limit",
+      "family": "Convergent",
+      "file": "entries/convergent.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-038",
+      "expr": "Oscillatory",
+      "tags": [
+        "limit",
+        "asymptotic"
+      ],
+      "domain": "sequences",
+      "generator": "persistent oscillation",
+      "value": "e.g. (-1)^n",
+      "closure": "find accumulation points",
+      "family": "Oscillatory",
+      "file": "entries/oscillatory.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-039",
+      "expr": "Infinitesimal",
+      "tags": [
+        "limit",
+        "asymptotic"
+      ],
+      "domain": "non-Archimedean field or germs",
+      "generator": "positive infinitesimal or vanishing germ",
+      "value": "ε in chosen model",
+      "closure": "fix model and valuation",
+      "family": "Infinitesimal",
+      "file": "entries/infinitesimal.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-040",
+      "expr": "Transfinite",
+      "tags": [
+        "order",
+        "algebra"
+      ],
+      "domain": "ordinals or cardinals",
+      "generator": "infinite order or size",
+      "value": "ω or ℵ₀",
+      "closure": "fix arithmetic",
+      "family": "Transfinite",
+      "file": "entries/transfinite.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-041",
+      "expr": "Overflow",
+      "tags": [
+        "invalid",
+        "representation"
+      ],
+      "domain": "finite numeric format",
+      "generator": "outside representable range",
+      "value": "overflow result/exception",
+      "closure": "increase precision or rescale",
+      "family": "Overflow",
+      "file": "entries/overflow.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-042",
+      "expr": "Underflow",
+      "tags": [
+        "invalid",
+        "representation",
+        "limit"
+      ],
+      "domain": "finite numeric format",
+      "generator": "tiny inexact result under applicable format rule",
+      "value": "subnormal or zero possible",
+      "closure": "retain exact value and rounding",
+      "family": "Underflow",
+      "file": "entries/underflow.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-043",
+      "expr": "Deadlock",
+      "tags": [
+        "interrupt",
+        "dependency"
+      ],
+      "domain": "process graph",
+      "generator": "blocked processes",
+      "value": "wait graph",
+      "closure": "resolve or prove impasse",
+      "family": "Deadlock",
+      "file": "entries/deadlock.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-044",
+      "expr": "Livelock",
+      "tags": [
+        "interrupt",
+        "time"
+      ],
+      "domain": "transition system",
+      "generator": "activity without progress",
+      "value": "trajectory",
+      "closure": "prove progress",
+      "family": "Livelock",
+      "file": "entries/livelock.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-045",
+      "expr": "Timeout",
+      "tags": [
+        "interrupt",
+        "time"
+      ],
+      "domain": "clock and budget",
+      "generator": "time limit exceeded",
+      "value": "elapsed time and limit",
+      "closure": "resume or report",
+      "family": "Timeout",
+      "file": "entries/timeout.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-046",
+      "expr": "Exception",
+      "tags": [
+        "invalid",
+        "interrupt"
+      ],
+      "domain": "Except E D",
+      "generator": "raised exception",
+      "value": "type and details",
+      "closure": "handle cause",
+      "family": "Exception",
+      "file": "entries/exception.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-047",
+      "expr": "Uninitialized",
+      "tags": [
+        "absence",
+        "time"
+      ],
+      "domain": "variable state",
+      "generator": "before assignment",
+      "value": "uninitialized state",
+      "closure": "initialize before read",
+      "family": "Uninitialized",
+      "file": "entries/uninitialized.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-048",
+      "expr": "NotImplemented",
+      "tags": [
+        "definition",
+        "domain"
+      ],
+      "domain": "interface",
+      "generator": "implementation absent",
+      "value": "operation contract",
+      "closure": "implement and test",
+      "family": "NotImplemented",
+      "file": "entries/notimplemented.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-049",
+      "expr": "NotApplicable",
+      "tags": [
+        "domain",
+        "definition"
+      ],
+      "domain": "applicability predicate",
+      "generator": "precondition fails",
+      "value": "reason",
+      "closure": "restrict domain",
+      "family": "NotApplicable",
+      "file": "entries/notapplicable.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-050",
+      "expr": "NaT",
+      "tags": [
+        "absence",
+        "time"
+      ],
+      "domain": "temporal data",
+      "generator": "missing temporal value",
+      "value": "typed absence",
+      "closure": "recover timestamp",
+      "family": "NaT",
+      "file": "entries/nat.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-051",
+      "expr": "Censored",
+      "tags": [
+        "information",
+        "absence"
+      ],
+      "domain": "statistical observation",
+      "generator": "partial observation",
+      "value": "interval or censoring region",
+      "closure": "justify observation model",
+      "family": "Censored",
+      "file": "entries/censored.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-052",
+      "expr": "Redacted",
+      "tags": [
+        "information",
+        "absence"
+      ],
+      "domain": "data",
+      "generator": "suppressed content",
+      "value": "authorized metadata",
+      "closure": "recover only if authorized",
+      "family": "Redacted",
+      "file": "entries/redacted.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-053",
+      "expr": "Ambiguous",
+      "tags": [
+        "information",
+        "domain"
+      ],
+      "domain": "interpretation set",
+      "generator": "multiple admissible meanings",
+      "value": "set of candidates",
+      "closure": "obtain discriminating evidence",
+      "family": "Ambiguous",
+      "file": "entries/ambiguous.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-054",
+      "expr": "Uncertain",
+      "tags": [
+        "information"
+      ],
+      "domain": "probability or interval",
+      "generator": "uncertainty",
+      "value": "distribution or set",
+      "closure": "justify evidence model",
+      "family": "Uncertain",
+      "file": "entries/uncertain.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-055",
+      "expr": "Approximate",
+      "tags": [
+        "representation",
+        "limit"
+      ],
+      "domain": "metric space",
+      "generator": "estimate xhat",
+      "value": "error d(x,xhat)",
+      "closure": "certify tolerance",
+      "family": "Approximate",
+      "file": "entries/approximate.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-056",
+      "expr": "Exact",
+      "tags": [
+        "representation",
+        "algebra"
+      ],
+      "domain": "specified domain",
+      "generator": "exact expression",
+      "value": "e.g. 1/3 in ℚ",
+      "closure": "prove equality",
+      "family": "Exact",
+      "file": "entries/exact.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-057",
+      "expr": "Residual",
+      "tags": [
+        "algebra",
+        "asymptotic"
+      ],
+      "domain": "linear equations",
+      "generator": "b-Ax",
+      "value": "residual vector",
+      "closure": "bound norm",
+      "family": "Residual",
+      "file": "entries/residual.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-058",
+      "expr": "Remainder",
+      "tags": [
+        "algebra"
+      ],
+      "domain": "Euclidean division",
+      "generator": "a=bq+r",
+      "value": "17 mod 5=2",
+      "closure": "prove remainder bounds",
+      "family": "Remainder",
+      "file": "entries/remainder.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-059",
+      "expr": "Boundary",
+      "tags": [
+        "domain",
+        "limit"
+      ],
+      "domain": "topological space",
+      "generator": "closure(A) intersect closure(complement A)",
+      "value": "boundary set",
+      "closure": "fix ambient space",
+      "family": "Boundary",
+      "file": "entries/boundary.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-060",
+      "expr": "Limit",
+      "tags": [
+        "limit",
+        "asymptotic"
+      ],
+      "domain": "filters",
+      "generator": "convergence",
+      "value": "lim sin(t)/t=1",
+      "closure": "prove convergence",
+      "family": "Limit",
+      "file": "entries/limit.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-061",
+      "expr": "Discontinuous",
+      "tags": [
+        "domain",
+        "limit"
+      ],
+      "domain": "topological function",
+      "generator": "continuity fails",
+      "value": "e.g. jump",
+      "closure": "prove failure",
+      "family": "Discontinuous",
+      "file": "entries/discontinuous.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-062",
+      "expr": "Degenerate",
+      "tags": [
+        "algebra",
+        "domain"
+      ],
+      "domain": "matrices or forms",
+      "generator": "rank loss",
+      "value": "det A=0 for square singular matrix",
+      "closure": "calculate kernel",
+      "family": "Degenerate",
+      "file": "entries/degenerate.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-063",
+      "expr": "Nilpotent",
+      "tags": [
+        "algebra"
+      ],
+      "domain": "ring",
+      "generator": "a^k=0",
+      "value": "nilpotence index",
+      "closure": "prove power vanishes",
+      "family": "Nilpotent",
+      "file": "entries/nilpotent.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-064",
+      "expr": "Idempotent",
+      "tags": [
+        "algebra"
+      ],
+      "domain": "semigroup",
+      "generator": "a²=a",
+      "value": "0 or 1 in a field",
+      "closure": "prove law",
+      "family": "Idempotent",
+      "file": "entries/idempotent.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-065",
+      "expr": "Absorbing",
+      "tags": [
+        "algebra"
+      ],
+      "domain": "binary operation",
+      "generator": "a*x=x*a=a",
+      "value": "0 for ring multiplication",
+      "closure": "fix operator",
+      "family": "Absorbing",
+      "file": "entries/absorbing.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-066",
+      "expr": "Identity",
+      "tags": [
+        "algebra"
+      ],
+      "domain": "monoid",
+      "generator": "e*x=x*e=x",
+      "value": "0 additive or 1 multiplicative",
+      "closure": "prove identity",
+      "family": "Identity",
+      "file": "entries/identity.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-067",
+      "expr": "Kernel",
+      "tags": [
+        "algebra",
+        "domain"
+      ],
+      "domain": "linear map",
+      "generator": "Ax=0",
+      "value": "subspace",
+      "closure": "compute basis",
+      "family": "Kernel",
+      "file": "entries/kernel.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-068",
+      "expr": "Vacuum",
+      "tags": [
+        "physics",
+        "domain"
+      ],
+      "domain": "quantum state space",
+      "generator": "model-defined vacuum",
+      "value": "not necessarily zero energy",
+      "closure": "specify Hamiltonian",
+      "family": "Vacuum",
+      "file": "entries/vacuum.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-069",
+      "expr": "GroundState",
+      "tags": [
+        "physics",
+        "order"
+      ],
+      "domain": "Hamiltonian",
+      "generator": "minimum energy state",
+      "value": "inf spectrum when attained",
+      "closure": "prove attainment",
+      "family": "GroundState",
+      "file": "entries/groundstate.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-070",
+      "expr": "Superposition",
+      "tags": [
+        "physics",
+        "algebra"
+      ],
+      "domain": "Hilbert space",
+      "generator": "αu+βv",
+      "value": "vector",
+      "closure": "verify physical normalization",
+      "family": "Superposition",
+      "file": "entries/superposition.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-071",
+      "expr": "Collapse",
+      "tags": [
+        "physics",
+        "information"
+      ],
+      "domain": "measurement model",
+      "generator": "Pψ/‖Pψ‖ if nonzero",
+      "value": "conditional state",
+      "closure": "fix measurement and probability",
+      "family": "Collapse",
+      "file": "entries/collapse.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-072",
+      "expr": "Entangled",
+      "tags": [
+        "physics",
+        "information"
+      ],
+      "domain": "tensor product",
+      "generator": "nonseparable state",
+      "value": "entanglement measure relative to model",
+      "closure": "prove nonseparability",
+      "family": "Entangled",
+      "file": "entries/entangled.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-073",
+      "expr": "Horizon",
+      "tags": [
+        "physics",
+        "domain"
+      ],
+      "domain": "causal geometry",
+      "generator": "causal boundary",
+      "value": "2GM/c² in Schwarzschild",
+      "closure": "fix geometry",
+      "family": "Horizon",
+      "file": "entries/horizon.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-074",
+      "expr": "Critical",
+      "tags": [
+        "domain",
+        "asymptotic"
+      ],
+      "domain": "differentiable function",
+      "generator": "df(x)=0 or specified criticality",
+      "value": "critical set",
+      "closure": "solve equations",
+      "family": "Critical",
+      "file": "entries/critical.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-075",
+      "expr": "Bifurcation",
+      "tags": [
+        "time",
+        "asymptotic"
+      ],
+      "domain": "parameterized dynamics",
+      "generator": "qualitative change",
+      "value": "critical parameter",
+      "closure": "prove change",
+      "family": "Bifurcation",
+      "file": "entries/bifurcation.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-076",
+      "expr": "Attractor",
+      "tags": [
+        "time",
+        "limit"
+      ],
+      "domain": "dynamical system",
+      "generator": "invariant attracting set",
+      "value": "0 for x'=-x",
+      "closure": "prove attraction",
+      "family": "Attractor",
+      "file": "entries/attractor.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-077",
+      "expr": "Repeller",
+      "tags": [
+        "time",
+        "limit"
+      ],
+      "domain": "dynamical system",
+      "generator": "repelling state",
+      "value": "0 for x'=x",
+      "closure": "prove repulsion",
+      "family": "Repeller",
+      "file": "entries/repeller.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-078",
+      "expr": "Chaotic",
+      "tags": [
+        "time",
+        "asymptotic"
+      ],
+      "domain": "dynamical system",
+      "generator": "specified chaos criterion",
+      "value": "model-dependent",
+      "closure": "prove criterion",
+      "family": "Chaotic",
+      "file": "entries/chaotic.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-079",
+      "expr": "Top",
+      "tags": [
+        "order"
+      ],
+      "domain": "ordered domain",
+      "generator": "greatest element",
+      "value": "⊤",
+      "closure": "prove maximal bound",
+      "family": "Top",
+      "file": "entries/top.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-080",
+      "expr": "FixedPoint",
+      "tags": [
+        "algebra",
+        "time"
+      ],
+      "domain": "map f",
+      "generator": "f(x)=x",
+      "value": "2 for f(x)=x/2+1",
+      "closure": "solve equation",
+      "family": "FixedPoint",
+      "file": "entries/fixedpoint.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-081",
+      "expr": "NULL^+",
+      "tags": [
+        "limit",
+        "asymptotic"
+      ],
+      "domain": "positive real germs at t→0+",
+      "generator": "t or any positive vanishing germ",
+      "value": "lim 0; canonical representative t, order 1",
+      "closure": "preserve full germ; proposed alias, not native null",
+      "family": "NULL",
+      "file": "entries/null--plus.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-082",
+      "expr": "NULL^-",
+      "tags": [
+        "limit",
+        "asymptotic"
+      ],
+      "domain": "negative real germs",
+      "generator": "−t",
+      "value": "lim 0; order 1, negative sign",
+      "closure": "preserve germ",
+      "family": "NULL",
+      "file": "entries/null---.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-083",
+      "expr": "NULL^0",
+      "tags": [
+        "algebra"
+      ],
+      "domain": "ℝ",
+      "generator": "constant 0",
+      "value": "0 exactly",
+      "closure": "not absence",
+      "family": "NULL",
+      "file": "entries/null--0.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-084",
+      "expr": "NULL^epsilon",
+      "tags": [
+        "limit",
+        "representation"
+      ],
+      "domain": "ℝ",
+      "generator": "abs(x)<10^-15",
+      "value": "interval (−10^-15,10^-15)",
+      "closure": "recover x, not merely threshold",
+      "family": "NULL",
+      "file": "entries/null--epsilon.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/singularity/core.py"
+    },
+    {
+      "id": "MCNF-085",
+      "expr": "NULL^pi",
+      "tags": [
+        "limit",
+        "asymptotic"
+      ],
+      "domain": "real germs",
+      "generator": "t^π",
+      "value": "lim 0; order π",
+      "closure": "t>0",
+      "family": "NULL",
+      "file": "entries/null--pi.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-086",
+      "expr": "NULL^sqrt2",
+      "tags": [
+        "limit",
+        "asymptotic"
+      ],
+      "domain": "real germs",
+      "generator": "t^√2",
+      "value": "lim 0; order √2",
+      "closure": "t>0",
+      "family": "NULL",
+      "file": "entries/null--sqrt2.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-087",
+      "expr": "NULL^complex",
+      "tags": [
+        "limit",
+        "asymptotic"
+      ],
+      "domain": "complex germs",
+      "generator": "t exp(iθ)",
+      "value": "lim 0; direction θ",
+      "closure": "preserve θ and rate",
+      "family": "NULL",
+      "file": "entries/null--complex.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-088",
+      "expr": "NULL^oscillatory",
+      "tags": [
+        "limit",
+        "asymptotic"
+      ],
+      "domain": "real germs",
+      "generator": "t sin(1/t)",
+      "value": "lim 0; changing sign",
+      "closure": "prove by squeeze",
+      "family": "NULL",
+      "file": "entries/null--oscillatory.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-089",
+      "expr": "NULL^Fibonacci",
+      "tags": [
+        "limit",
+        "asymptotic"
+      ],
+      "domain": "sequences",
+      "generator": "1/F_n, n≥1",
+      "value": "lim 0",
+      "closure": "fix index",
+      "family": "NULL",
+      "file": "entries/null--fibonacci.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-090",
+      "expr": "NULL^factorial",
+      "tags": [
+        "limit",
+        "asymptotic"
+      ],
+      "domain": "sequences",
+      "generator": "1/n!",
+      "value": "lim 0",
+      "closure": "fix index",
+      "family": "NULL",
+      "file": "entries/null--factorial.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-091",
+      "expr": "NULL^root",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "terminal certificate",
+      "generator": "SHA-256 of verified payload",
+      "value": "not issued in source snapshot",
+      "closure": "7 gates, CLOSED_MATH, no inconsistency",
+      "family": "NULL",
+      "file": "entries/null--root.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/M-Core/blob/0f164b787a1530386efb8a7d80631583b6f3bb61/atk-kernel/scripts/universal_green.py"
+    },
+    {
+      "id": "MCNF-092",
+      "expr": "NULL^closure",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "propositions",
+      "generator": "fecha7, seven implications and disjunction",
+      "value": "proof of C conditional on premises",
+      "closure": "supply premises",
+      "family": "NULL",
+      "file": "entries/null--closure.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-093",
+      "expr": "NULL^hash",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "Elyon certificate",
+      "generator": "SHA-256 of final artifacts",
+      "value": "not issued",
+      "closure": "supply production and review evidence",
+      "family": "NULL",
+      "file": "entries/null--hash.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-094",
+      "expr": "NULL^Pprev",
+      "tags": [
+        "absence",
+        "algebra"
+      ],
+      "domain": "Collatz cyclic distribution",
+      "generator": "P_(n−1)",
+      "value": "n=2: (1/3,2/3); n=1 no predecessor",
+      "closure": "compute preceding level",
+      "family": "NULL",
+      "file": "entries/null--pprev.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/M-Core/blob/0f164b787a1530386efb8a7d80631583b6f3bb61/pesquisa/testes/codigo/COLLATZ_T1_syrac.c"
+    },
+    {
+      "id": "MCNF-095",
+      "expr": "NULL^specPrev",
+      "tags": [
+        "absence",
+        "algebra"
+      ],
+      "domain": "discrete Fourier",
+      "generator": "φ_(n−1)(ξ)",
+      "value": "n=2, ξ=1: −1/2+i√3/6",
+      "closure": "compute previous distribution and frequency",
+      "family": "NULL",
+      "file": "entries/null--specprev.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/M-Core/blob/0f164b787a1530386efb8a7d80631583b6f3bb61/pesquisa/testes/codigo/COLLATZ_T1_syrac.c"
+    },
+    {
+      "id": "MCNF-096",
+      "expr": "NULL^spec",
+      "tags": [
+        "absence",
+        "algebra"
+      ],
+      "domain": "discrete Fourier",
+      "generator": "φ_n(ξ)=Σ_l P_n(l)exp(−2πiξ2^l/3^n)",
+      "value": "exact cyclotomic sum",
+      "closure": "compute distribution",
+      "family": "NULL",
+      "file": "entries/null--spec.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/M-Core/blob/0f164b787a1530386efb8a7d80631583b6f3bb61/pesquisa/testes/codigo/COLLATZ_T1_syrac.c"
+    },
+    {
+      "id": "MCNF-097",
+      "expr": "NULL^dump",
+      "tags": [
+        "absence"
+      ],
+      "domain": "filesystem",
+      "generator": "optional output directory",
+      "value": "path or explicit no-output policy",
+      "closure": "caller supplies path",
+      "family": "NULL",
+      "file": "entries/null--dump.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-098",
+      "expr": "NULL^allocation",
+      "tags": [
+        "invalid",
+        "absence"
+      ],
+      "domain": "memory",
+      "generator": "failed allocation",
+      "value": "failure with size and context",
+      "closure": "handle failure",
+      "family": "NULL",
+      "file": "entries/null--allocation.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-099",
+      "expr": "NULL^channel",
+      "tags": [
+        "domain",
+        "absence"
+      ],
+      "domain": "hardware channels 1..54",
+      "generator": "out-of-range lookup",
+      "value": "no such channel",
+      "closure": "validate id",
+      "family": "NULL",
+      "file": "entries/null--channel.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-100",
+      "expr": "NULL^regex",
+      "tags": [
+        "absence",
+        "information"
+      ],
+      "domain": "regex",
+      "generator": "search with no match",
+      "value": "explicit no-match",
+      "closure": "retain input and regex",
+      "family": "NULL",
+      "file": "entries/null--regex.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-101",
+      "expr": "NULL^execution",
+      "tags": [
+        "absence",
+        "time"
+      ],
+      "domain": "notebook",
+      "generator": "execution_count not assigned",
+      "value": "execution not recorded",
+      "closure": "run or preserve state",
+      "family": "NULL",
+      "file": "entries/null--execution.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-102",
+      "expr": "NULL^0/0",
+      "tags": [
+        "division",
+        "limit"
+      ],
+      "domain": "real germs",
+      "generator": "f/g with f,g→0",
+      "value": "all real limits possible and signed divergence possible",
+      "closure": "recover path",
+      "family": "NULL",
+      "file": "entries/null--0-over-0.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-103",
+      "expr": "NULL^a/0",
+      "tags": [
+        "division",
+        "domain"
+      ],
+      "domain": "ℝ",
+      "generator": "a/0, a≠0",
+      "value": "undefined; lateral limits differ",
+      "closure": "recover numerator and direction",
+      "family": "NULL",
+      "file": "entries/null--a-over-0.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-104",
+      "expr": "None^tau",
+      "tags": [
+        "time",
+        "dependency"
+      ],
+      "domain": "stopping functional",
+      "generator": "inf{T*−t:Q_j(t)>ε₀}",
+      "value": "trajectory-dependent",
+      "closure": "supply Q,T*, threshold, domain",
+      "family": "None",
+      "file": "entries/none--tau.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/M-Core/blob/0f164b787a1530386efb8a7d80631583b6f3bb61/python/m_core/axioms.py"
+    },
+    {
+      "id": "MCNF-105",
+      "expr": "None^eps0",
+      "tags": [
+        "dependency",
+        "asymptotic"
+      ],
+      "domain": "regularity threshold",
+      "generator": "ε₀ candidate",
+      "value": "3/5 calibration, rigidity open",
+      "closure": "prove uniform estimate",
+      "family": "None",
+      "file": "entries/none--eps0.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/M-Core/blob/0f164b787a1530386efb8a7d80631583b6f3bb61/python/m_core/axioms.py"
+    },
+    {
+      "id": "MCNF-106",
+      "expr": "None^phi",
+      "tags": [
+        "dependency",
+        "asymptotic"
+      ],
+      "domain": "normalization",
+      "generator": "C_H/√κ₀",
+      "value": "3/5 reference; not universal",
+      "closure": "independently derive C_H and κ₀",
+      "family": "None",
+      "file": "entries/none--phi.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/navier-stokes-critical-barrier-audit/blob/3904224e49f7b2256d56ce19a5e11e7ddc93f524/audit/68_isolated_critical_signature.md"
+    },
+    {
+      "id": "MCNF-107",
+      "expr": "None^limit",
+      "tags": [
+        "limit",
+        "absence"
+      ],
+      "domain": "ZeroPath",
+      "generator": "lim G(n)/H(n)",
+      "value": "depends on path",
+      "closure": "recover functions and prove limit",
+      "family": "None",
+      "file": "entries/none--limit.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/M-Core/blob/0f164b787a1530386efb8a7d80631583b6f3bb61/python/m_core/axioms.py"
+    },
+    {
+      "id": "MCNF-108",
+      "expr": "None^g",
+      "tags": [
+        "physics",
+        "absence"
+      ],
+      "domain": "acceleration",
+      "generator": "unassigned g",
+      "value": "depends on field and units",
+      "closure": "supply model",
+      "family": "None",
+      "file": "entries/none--g.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-109",
+      "expr": "None^sqrt",
+      "tags": [
+        "domain",
+        "absence"
+      ],
+      "domain": "radical",
+      "generator": "missing radicand",
+      "value": "set depends on domain",
+      "closure": "supply radicand",
+      "family": "None",
+      "file": "entries/none--sqrt.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-110",
+      "expr": "None^pi",
+      "tags": [
+        "information",
+        "limit"
+      ],
+      "domain": "intervals",
+      "generator": "[π−1/n,π+1/n]",
+      "value": "intersection {π}; proposed model",
+      "closure": "prove nested refinement",
+      "family": "None",
+      "file": "entries/none--pi.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-111",
+      "expr": "NaN^0/0",
+      "tags": [
+        "division",
+        "invalid",
+        "limit"
+      ],
+      "domain": "IEEE and germs",
+      "generator": "0/0",
+      "value": "NaN; path-dependent limit",
+      "closure": "preserve operands",
+      "family": "NaN",
+      "file": "entries/nan--0-over-0.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-112",
+      "expr": "NaN^a/0",
+      "tags": [
+        "division",
+        "invalid"
+      ],
+      "domain": "M-Core ratio policy",
+      "generator": "h=0,g≠0",
+      "value": "NaN by legacy policy; IEEE may produce infinity",
+      "closure": "retain operands",
+      "family": "NaN",
+      "file": "entries/nan--a-over-0.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/M-Core/blob/0f164b787a1530386efb8a7d80631583b6f3bb61/python/m_core/axioms.py"
+    },
+    {
+      "id": "MCNF-113",
+      "expr": "NaN^sqrtminus1",
+      "tags": [
+        "domain",
+        "invalid"
+      ],
+      "domain": "ℝ or ℂ",
+      "generator": "sqrt(-1)",
+      "value": "principal complex root i, no real root",
+      "closure": "fix domain",
+      "family": "NaN",
+      "file": "entries/nan--sqrtminus1.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-114",
+      "expr": "NaN^inf/inf",
+      "tags": [
+        "division",
+        "limit"
+      ],
+      "domain": "germs",
+      "generator": "f/g both diverge",
+      "value": "path-dependent",
+      "closure": "recover rates",
+      "family": "NaN",
+      "file": "entries/nan--inf-over-inf.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-115",
+      "expr": "NaN^inf-inf",
+      "tags": [
+        "limit",
+        "invalid"
+      ],
+      "domain": "germs",
+      "generator": "difference of divergent functions",
+      "value": "path-dependent",
+      "closure": "recover terms",
+      "family": "NaN",
+      "file": "entries/nan--inf-inf.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-116",
+      "expr": "NaN^0inf",
+      "tags": [
+        "limit",
+        "invalid"
+      ],
+      "domain": "germs",
+      "generator": "product 0 times infinity",
+      "value": "path-dependent",
+      "closure": "recover rates",
+      "family": "NaN",
+      "file": "entries/nan--0inf.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-117",
+      "expr": "NaN^Mn",
+      "tags": [
+        "algebra",
+        "limit"
+      ],
+      "domain": "Collatz Fourier",
+      "generator": "M_n=max_{3∤ξ}",
+      "value": "M₁=1/√3; expression uses abs(φ_n(ξ))",
+      "closure": "compute spectrum",
+      "family": "NaN",
+      "file": "entries/nan--mn.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/M-Core/blob/0f164b787a1530386efb8a7d80631583b6f3bb61/pesquisa/testes/codigo/COLLATZ_T1_syrac.c"
+    },
+    {
+      "id": "MCNF-118",
+      "expr": "NaN^quiet",
+      "tags": [
+        "representation",
+        "invalid"
+      ],
+      "domain": "IEEE binary64",
+      "generator": "exponent all ones; quiet bit set",
+      "value": "2^52 bit patterns including sign",
+      "closure": "preserve payload",
+      "family": "NaN",
+      "file": "entries/nan--quiet.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-119",
+      "expr": "NaN^signaling",
+      "tags": [
+        "representation",
+        "invalid"
+      ],
+      "domain": "IEEE binary64",
+      "generator": "exponent all ones; quiet bit clear; fraction nonzero",
+      "value": "2^52−2 patterns",
+      "closure": "preserve payload",
+      "family": "NaN",
+      "file": "entries/nan--signaling.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-120",
+      "expr": "Zero^+0.0",
+      "tags": [
+        "representation",
+        "algebra"
+      ],
+      "domain": "IEEE binary64",
+      "generator": "positive signed zero",
+      "value": "0x0000000000000000",
+      "closure": "preserve sign bit",
+      "family": "Zero",
+      "file": "entries/zero--plus0-0.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-121",
+      "expr": "Zero^-0.0",
+      "tags": [
+        "representation",
+        "algebra"
+      ],
+      "domain": "IEEE binary64",
+      "generator": "negative signed zero",
+      "value": "0x8000000000000000",
+      "closure": "preserve sign bit",
+      "family": "Zero",
+      "file": "entries/zero---0-0.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-122",
+      "expr": "Undefined^log0",
+      "tags": [
+        "domain",
+        "limit"
+      ],
+      "domain": "ℝ",
+      "generator": "log(0)",
+      "value": "undefined; right limit −∞",
+      "closure": "separate value from limit",
+      "family": "Undefined",
+      "file": "entries/undefined--log0.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-123",
+      "expr": "Undefined^derivative",
+      "tags": [
+        "domain",
+        "limit"
+      ],
+      "domain": "ℝ",
+      "generator": "derivative of abs(x) at 0",
+      "value": "left −1; right +1",
+      "closure": "no classical derivative",
+      "family": "Undefined",
+      "file": "entries/undefined--derivative.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-124",
+      "expr": "Sorry^tail",
+      "tags": [
+        "proof",
+        "dependency",
+        "asymptotic"
+      ],
+      "domain": "ActualNS G1c",
+      "generator": "abs(Tail)≤δ_tail ν Z+a_tail Y",
+      "value": "open; δ_tail<1−γ and a_tail∈L¹",
+      "closure": "prove weighted kernel and independent bound",
+      "family": "Sorry",
+      "file": "entries/sorry--tail.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/navier-stokes-critical-barrier-audit/blob/3904224e49f7b2256d56ce19a5e11e7ddc93f524/audit/68_isolated_critical_signature.md"
+    },
+    {
+      "id": "MCNF-125",
+      "expr": "Sorry^absorption",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "ActualNS G1b",
+      "generator": "Comm+Transport≤γ c₀νr⁻²Q_joint+bQ_joint",
+      "value": "open target; γ<1,b∈L¹",
+      "closure": "derive estimates",
+      "family": "Sorry",
+      "file": "entries/sorry--absorption.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/navier-stokes-critical-barrier-audit/blob/3904224e49f7b2256d56ce19a5e11e7ddc93f524/audit/68_isolated_critical_signature.md"
+    },
+    {
+      "id": "MCNF-126",
+      "expr": "Sorry^evolution",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "ActualNS G1a",
+      "generator": "dQ_joint/dt+c₀νr⁻²Q_joint≤Comm+Transport+Tail",
+      "value": "open target",
+      "closure": "derive PDE inequality",
+      "family": "Sorry",
+      "file": "entries/sorry--evolution.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/navier-stokes-critical-barrier-audit/blob/3904224e49f7b2256d56ce19a5e11e7ddc93f524/audit/68_isolated_critical_signature.md"
+    },
+    {
+      "id": "MCNF-127",
+      "expr": "Sorry^integrability",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "ActualNS G1d",
+      "generator": "a(t)≤C_*‖∇u(t)‖₂²",
+      "value": "conditional ∫a≤C_*E₀/(2ν)",
+      "closure": "derive independent coefficient",
+      "family": "Sorry",
+      "file": "entries/sorry--integrability.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/navier-stokes-critical-barrier-audit/blob/3904224e49f7b2256d56ce19a5e11e7ddc93f524/audit/68_isolated_critical_signature.md"
+    },
+    {
+      "id": "MCNF-128",
+      "expr": "Sorry^rigidity",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "M-Core A4",
+      "generator": "rigidity of ε₀ and τ",
+      "value": "not established",
+      "closure": "prove uniqueness or scale law as specified",
+      "family": "Sorry",
+      "file": "entries/sorry--rigidity.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/M-Core/blob/0f164b787a1530386efb8a7d80631583b6f3bb61/python/m_core/axioms.py"
+    },
+    {
+      "id": "MCNF-129",
+      "expr": "Sorry^RH",
+      "tags": [
+        "proof",
+        "dependency",
+        "asymptotic"
+      ],
+      "domain": "Riemann",
+      "generator": "Filter.Tendsto DN atTop (nhds 0)",
+      "value": "O1m open in snapshot",
+      "closure": "prove target or refute",
+      "family": "Sorry",
+      "file": "entries/sorry--rh.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/M-Core/blob/0f164b787a1530386efb8a7d80631583b6f3bb61/atk-kernel/scripts/terminal_gates.json"
+    },
+    {
+      "id": "MCNF-130",
+      "expr": "Sorry^Beal",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "Beal",
+      "generator": "ExclusaoResidualFinal",
+      "value": "O2 open in snapshot",
+      "closure": "prove residual exclusion",
+      "family": "Sorry",
+      "file": "entries/sorry--beal.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/M-Core/blob/0f164b787a1530386efb8a7d80631583b6f3bb61/atk-kernel/scripts/terminal_gates.json"
+    },
+    {
+      "id": "MCNF-131",
+      "expr": "Sorry^NS",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "Navier–Stokes",
+      "generator": "EnstrophyAPrioriBound M.ns",
+      "value": "O3 open in snapshot",
+      "closure": "derive bound",
+      "family": "Sorry",
+      "file": "entries/sorry--ns.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/M-Core/blob/0f164b787a1530386efb8a7d80631583b6f3bb61/atk-kernel/scripts/terminal_gates.json"
+    },
+    {
+      "id": "MCNF-132",
+      "expr": "Sorry^PNP",
+      "tags": [
+        "proof",
+        "dependency",
+        "asymptotic"
+      ],
+      "domain": "P vs NP",
+      "generator": "SATNotInP M.cx M.sat",
+      "value": "O4 open in snapshot; growth dominance alone insufficient",
+      "closure": "prove lower bound for all relevant machines",
+      "family": "Sorry",
+      "file": "entries/sorry--pnp.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/M-Core/blob/0f164b787a1530386efb8a7d80631583b6f3bb61/atk-kernel/scripts/terminal_gates.json"
+    },
+    {
+      "id": "MCNF-133",
+      "expr": "Sorry^Hodge",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "Hodge",
+      "generator": "MiddleCodimension M.hodge",
+      "value": "O5 open in snapshot",
+      "closure": "prove producer and model linkage",
+      "family": "Sorry",
+      "file": "entries/sorry--hodge.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/M-Core/blob/0f164b787a1530386efb8a7d80631583b6f3bb61/atk-kernel/scripts/terminal_gates.json"
+    },
+    {
+      "id": "MCNF-134",
+      "expr": "Sorry^BSD",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "BSD",
+      "generator": "RankOpen M.bsd ∧ RefinedOpen M.bsd",
+      "value": "O6,O7 open in snapshot",
+      "closure": "prove both targets",
+      "family": "Sorry",
+      "file": "entries/sorry--bsd.md",
+      "status": "source-linked specification; proof status as stated",
+      "source": "https://github.com/ShantiDraconis/M-Core/blob/0f164b787a1530386efb8a7d80631583b6f3bb61/atk-kernel/scripts/terminal_gates.json"
+    },
+    {
+      "id": "MCNF-135",
+      "expr": "Sorry^Ax",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "Lean",
+      "generator": "sorryAx P",
+      "value": "uncertified proof term",
+      "closure": "replace and inspect transitive axioms",
+      "family": "Sorry",
+      "file": "entries/sorry--ax.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-136",
+      "expr": "Admit^conditional",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "context Γ",
+      "generator": "assumed P",
+      "value": "conditional obligation",
+      "closure": "discharge assumption",
+      "family": "Admit",
+      "file": "entries/admit--conditional.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-137",
+      "expr": "Admit^transitive",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "proof DAG",
+      "generator": "admitted dependency",
+      "value": "set of premises",
+      "closure": "audit transitive closure",
+      "family": "Admit",
+      "file": "entries/admit--transitive.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-138",
+      "expr": "Admit^Coq",
+      "tags": [
+        "proof",
+        "dependency"
+      ],
+      "domain": "Coq",
+      "generator": "Admitted.",
+      "value": "unproved declaration",
+      "closure": "proof and Print Assumptions",
+      "family": "Admit",
+      "file": "entries/admit--coq.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-139",
+      "expr": "Oops^Isabelle",
+      "tags": [
+        "proof",
+        "interrupt"
+      ],
+      "domain": "Isabelle",
+      "generator": "oops",
+      "value": "abandoned attempt",
+      "closure": "recover goal",
+      "family": "Oops",
+      "file": "entries/oops--isabelle.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-140",
+      "expr": "Oops^timeout",
+      "tags": [
+        "proof",
+        "interrupt",
+        "time"
+      ],
+      "domain": "proof search",
+      "generator": "budget expired",
+      "value": "search state",
+      "closure": "resume or change method",
+      "family": "Oops",
+      "file": "entries/oops--timeout.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-141",
+      "expr": "Indeterminate^0^0",
+      "tags": [
+        "limit",
+        "asymptotic"
+      ],
+      "domain": "positive germs",
+      "generator": "f^g, f→0,g→0",
+      "value": "exp(lim g log f) if exists",
+      "closure": "compute log product",
+      "family": "Indeterminate",
+      "file": "entries/indeterminate--0--0.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-142",
+      "expr": "Indeterminate^1^inf",
+      "tags": [
+        "limit",
+        "asymptotic"
+      ],
+      "domain": "positive germs",
+      "generator": "f^g, f→1,g→∞",
+      "value": "exp(lim g log f) if exists",
+      "closure": "compute log product",
+      "family": "Indeterminate",
+      "file": "entries/indeterminate--1--inf.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-143",
+      "expr": "Indeterminate^inf^0",
+      "tags": [
+        "limit",
+        "asymptotic"
+      ],
+      "domain": "positive germs",
+      "generator": "f^g, f→∞,g→0",
+      "value": "exp(lim g log f) if exists",
+      "closure": "compute log product",
+      "family": "Indeterminate",
+      "file": "entries/indeterminate--inf--0.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-144",
+      "expr": "Infinity^+",
+      "tags": [
+        "limit",
+        "asymptotic"
+      ],
+      "domain": "extended reals",
+      "generator": "1/t,t→0+",
+      "value": "+∞",
+      "closure": "prove divergence",
+      "family": "Infinity",
+      "file": "entries/infinity--plus.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-145",
+      "expr": "Infinity^-",
+      "tags": [
+        "limit",
+        "asymptotic"
+      ],
+      "domain": "extended reals",
+      "generator": "−1/t,t→0+",
+      "value": "−∞",
+      "closure": "prove divergence",
+      "family": "Infinity",
+      "file": "entries/infinity---.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-146",
+      "expr": "Singular^pole",
+      "tags": [
+        "domain",
+        "limit"
+      ],
+      "domain": "meromorphic functions",
+      "generator": "(z−a)^(-m)g(z),g(a)≠0",
+      "value": "pole of order m",
+      "closure": "Laurent expansion",
+      "family": "Singular",
+      "file": "entries/singular--pole.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-147",
+      "expr": "Singular^removable",
+      "tags": [
+        "domain",
+        "limit"
+      ],
+      "domain": "punctured disk",
+      "generator": "finite limit",
+      "value": "extension by limit",
+      "closure": "prove removable singularity",
+      "family": "Singular",
+      "file": "entries/singular--removable.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    },
+    {
+      "id": "MCNF-148",
+      "expr": "Singular^essential",
+      "tags": [
+        "domain",
+        "limit"
+      ],
+      "domain": "holomorphic functions",
+      "generator": "exp(1/z) at 0",
+      "value": "essential singularity",
+      "closure": "Laurent expansion",
+      "family": "Singular",
+      "file": "entries/singular--essential.md",
+      "status": "proposed or standard semantic specification; not mined occurrence",
+      "source": "not individually source-verified"
+    }
+  ]
+}
