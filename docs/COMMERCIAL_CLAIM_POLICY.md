@@ -14,3 +14,5 @@ A commercial release may include:
 A successful `lake build` establishes compilation/type-checking of the included Lean development. It must not be promoted as a solution of RH, P vs NP, Navier–Stokes, Yang–Mills, Hodge, BSD, Beal, or any other open problem unless the exact endpoint theorem is independently present and audited.
 
 Historical notes, mining logs, and exploratory reports are provenance/research material, not theorem certificates.
+
+Internal mathematical closure follows [INTERNAL_MATHEMATICAL_CLOSURE.md](INTERNAL_MATHEMATICAL_CLOSURE.md): prior publication, community acceptance and novelty are not prerequisites for internal proof certification. External recognition is a separate claim.
