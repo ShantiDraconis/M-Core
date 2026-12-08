@@ -4,6 +4,8 @@
 
 - [JSON registry](registry.json)
 - [Cross-family matrix](intersections.csv): shared tags and illustrative semantic links, not 6,400 verified mathematical equivalences.
+- [Contextual behavior sample](behavior_sample.csv): 18 targeted source matches across nine files, with commit, line and column; not a random or exhaustive sample.
+- Matrix summary: 1,520 ordered pairs share at least one authored tag (including 80 diagonal identities); 4,880 have no shared tag in this ontology; 24 off-diagonal rows contain illustrative crosswalks. Shared tags are not proof of equivalence.
 - [Observed token frequency](frequency.csv): GitHub indexed search, up to 100 files per query, case-insensitive word boundaries, deduplication by URL and excerpt. Counts are sample matches, not active proof holes, semantic behavior frequency or complete census. Code extension counts include comments/tests. Overlapping excerpts may still repeat a source occurrence.
 - Lookup: `python research/mcnf/catalog/lookup.py 'NULL^+'` or `python research/mcnf/catalog/lookup.py 'Sorry^tail'`.
 
