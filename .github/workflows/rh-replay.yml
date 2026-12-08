@@ -1,0 +1,35 @@
+name: RH replay (transferencia externa)
+on:
+  push:
+    branches: [ci/rh-replay-20261208]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swap extra
+        run: |
+          sudo fallocate -l 16G /mnt/rh.swap && sudo chmod 600 /mnt/rh.swap
+          sudo mkswap /mnt/rh.swap && sudo swapon /mnt/rh.swap
+          free -g; df -h
+      - name: Instalar elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compilar e auditar
+        run: bash .github/rh-replay/fecha_rh.sh "$RUNNER_TEMP/mcore-rh"
+      - name: Guardar evidencias
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rh-replay-evidencias
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/mcore-rh/logs-rh/
+            ${{ runner.temp }}/mcore-rh/atk-kernel/ATK/Terminal/RH.lean
+            ${{ runner.temp }}/mcore-rh/atk-kernel/lake-manifest.json
+            ${{ runner.temp }}/mcore-rh/atk-kernel/reports/universal_green.*
