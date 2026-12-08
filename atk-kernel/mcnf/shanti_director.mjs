@@ -64,7 +64,10 @@ function workload(catalog,scope){
 }
 const [cmd,...args]=process.argv.slice(2);
 const out=x=>console.log(JSON.stringify(x,null,2));
-if(cmd==='mathematics')out(research);
+if(cmd==='team'){
+ const r=execFileSync(process.execPath,[fileURLToPath(new URL('./director_team.mjs',import.meta.url)),...args],{encoding:'utf8',maxBuffer:128*1024*1024});process.stdout.write(r);
+}
+else if(cmd==='mathematics')out(research);
 else if(cmd==='workload')out(workload(research,args[0]||'all'));
 else if(cmd==='snapshot')out(snapshot);
 else if(cmd==='delegate'){const l=snapshot.interventions.find(x=>x.line===args[0]);if(!l)throw Error('unknown lane');out(l);}
@@ -74,4 +77,4 @@ else if(cmd==='scan'){
  const all=args.flatMap(scan),h=git(args[0],['rev-parse','HEAD']).trim(),base=all.find(r=>r.repo===args[0]&&r.sha===h);
  if(!base)throw Error('HEAD not found in local refs');
  out({base:{repo:base.repo,sha:h},refs:all.map(({files,...r})=>({...r,lean_count:files.length})),comparison:compare(base,all.filter(r=>r.repo!==base.repo||r.sha!==base.sha)),scope:'locally available refs; read only, no fetch, merge, proof or certificate'});
-}else throw Error('mathematics | workload [LINE|all] | snapshot | delegate LINE | route FILE | scan REPO [REPO...]');
+}else throw Error('team plan|probe|job|run | mathematics | workload [LINE|all] | snapshot | delegate LINE | route FILE | scan REPO [REPO...]');
