@@ -51,15 +51,21 @@
       "statement": "ATK.Conditional.Beal.BealConjecture",
       "gate_file": "ATK/Terminal/Beal.lean",
       "gate_theorem": "ATK.Terminal.Beal.terminal",
-      "bridges": [
-        "B2",
-        "B8"
-      ],
+      "bridges": [],
       "obligations": [
         "O2"
       ],
-      "producer": "ATK.BealCompleto.ExclusaoResidualFinal",
-      "producer_equivalence": "ATK.BealCompleto.beal_teorema_completo",
+      "producer": "ATK.BealFermatDescent.ExclusaoResidualDescida",
+      "producer_equivalence": "ATK.BealCompleto.beal_incondicional",
+      "alternative_route": {
+        "bridges": [
+          "B2",
+          "B8"
+        ],
+        "producer": "ATK.BealCompleto.ExclusaoResidualFinal",
+        "producer_equivalence": "ATK.BealCompleto.beal_teorema_completo",
+        "note": "Rota com pontes: beal_teorema_completo pede FermatLastTheorem (B2) e DarmonMerel (B8) como hipóteses. A rota principal (sem pontes) é a do modelo terminal-templates/Beal.lean.tpl: beal_incondicional : BealConjecture ↔ ExclusaoResidualDescida."
+      },
       "linking": null,
       "statement_root": "_root_.ATK.Conditional.Beal.BealConjecture",
       "template": "terminal-templates/Beal.lean.tpl",
