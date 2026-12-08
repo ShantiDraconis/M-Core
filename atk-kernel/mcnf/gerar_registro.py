@@ -83,8 +83,28 @@ def main():
             "auditorRecalculou": 0,
         }
         dist_prov = sum(2 - v for v in vet.values())
+        # Numeric audit claim only, never a proof term. Legacy vector preserved.
+        # The current generator reads a saved TSV, not a fresh kernel audit.
+        falta_nao = [k for k, v in vet.items() if v == 0]
+        falta_desconhecida = [k for k, v in vet.items() if v == 1]
+        satisfeitas = [k for k, v in vet.items() if v == 2]
+        prova_familia = {
+            "schema": "MCNF-ProofFamilies-v1",
+            "scope": "saved audit observations; no fresh certificate asserted",
+            "family": "NotProved^staleAudit" if gate_ok else "NotProved^missingProof",
+            "positive_proof_record": "candidate_requires_fresh_audit" if gate_ok else "not_established_in_record",
+            "negative_proof_record": "not_evaluated",
+            "coordinate_counts": {"no": len(falta_nao), "unknown": len(falta_desconhecida), "yes": len(satisfeitas)},
+            "no": falta_nao, "unknown": falta_desconhecida, "yes": satisfeitas,
+            "gap": [2-v for v in vet.values()],
+            "math_gap": sum(2-v for v in list(vet.values())[:7]),
+            "kernel_gap": sum(2-v for v in list(vet.values())[7:]),
+            "vector_complete": dist_prov == 0,
+            "fresh_certificate_issued": False,
+            "legacy_warning": "old vector uses status declarations and saved TSV; type, hypothesis discharge and semantic fidelity need independent checks",
+        }
         linhas.append({
-            "vetor_proved": vet, "distancia_proved": dist_prov,
+            "vetor_proved": vet, "distancia_proved": dist_prov, "familia_prova": prova_familia,
             "nivel": nivel, "obstrucao": obstr, "pontes": pontes,
             "id": ln["id"], "faithful": faithful, "ligacao": lig, "ligacao_status": lig_status,
             "obrigacoes": st_obl, "portao_teorema": gt,
