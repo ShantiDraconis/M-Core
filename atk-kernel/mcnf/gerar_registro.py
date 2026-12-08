@@ -46,7 +46,27 @@ def main():
         st_obl = {i: obl.get(i, {}).get("status") for i in ln.get("obligations", [])}
         graus = [GRAU.get(s, 0) for s in st_obl.values()] or [0]
         if lig: graus.append(GRAU.get(lig_status, 0))
+        # --- níveis de admissão (mcnf/Admissao.lean) e obstrução, tudo calculado ---
+        base = ln["gate_theorem"].rsplit(".", 1)[0]
+        cond_nome = {"RH": "ATK.Conditional.Riemann.riemann_conditional", "Beal": "ATK.Conditional.Beal.beal_conditional",
+                     "NS": "ATK.Conditional.NavierStokes.ns_conditional", "PNP": "ATK.Conditional.PvsNP.pvsnp_conditional",
+                     "Hodge": "ATK.Conditional.Hodge.hodge_conditional", "BSD": "ATK.Conditional.BSD.bsd_conditional",
+                     "YM": "ATK.Conditional.YangMills.ym_conditional"}.get(ln["id"])
+        tipado = bool(ln.get("statement_root")) and cond_nome in tsv and tsv[cond_nome][0] == "OK"
+        eq = ln.get("producer_equivalence")
+        pontes = {b: obl.get(b, {}).get("status") for b in ln.get("bridges", [])}
+        pontes_ok = all(GRAU.get(v, 0) == 5 for v in pontes.values()) if pontes else True
+        ponte_eq = bool(eq) and eq in tsv and tsv[eq][0] == "OK"
+        pontuado = tipado and ((ponte_eq) or (pontes_ok and (faithful or lig_ok)))
+        nivel = ("certified" if verde else "proved" if gate_ok else "bridged" if pontuado
+                 else "typed" if tipado else "registered")
+        if verde or gate_ok: obstr = "provado"
+        elif pontuado: obstr = "produtorPendente"
+        elif not (faithful or lig_ok): obstr = "modeloIncompleto"
+        elif not pontes_ok: obstr = "ponteAberta"
+        else: obstr = "operacaoIndefinida"
         linhas.append({
+            "nivel": nivel, "obstrucao": obstr, "pontes": pontes,
             "id": ln["id"], "faithful": faithful, "ligacao": lig, "ligacao_status": lig_status,
             "obrigacoes": st_obl, "portao_teorema": gt,
             "portao_no_tsv": st is not None, "portao_arquivo_existe": arquivo,
@@ -60,10 +80,10 @@ def main():
               ensure_ascii=False, indent=1)
     md = ["# Registro calculado das 7 linhas", "",
           "Gerado por `mcnf/gerar_registro.py`; nada digitado. Lê o TSV gravado, não roda Lean.", "",
-          "| Linha | faithful | ligação (status) | portão no TSV | arquivo | só axiomas padrão | grau mín. | falta (5−grau) | verde |",
-          "|---|---|---|---|---|---|---|---|---|"]
+          "| Linha | faithful | ligação (status) | portão no TSV | arquivo | só axiomas padrão | grau mín. | falta (5−grau) | nível | obstrução | verde |",
+          "|---|---|---|---|---|---|---|---|---|---|---|"]
     for l in linhas:
-        md.append("| {id} | {faithful} | {lig} | {t} | {a} | {x} | {g} | {d} | {v} |".format(
+        md.append("| {id} | {faithful} | {lig} | {t} | {a} | {x} | {g} | {d} | {n} | {o} | {v} |".format(n=l["nivel"], o=l["obstrucao"],
             id=l["id"], faithful=l["faithful"],
             lig=f'{l["ligacao"]} ({l["ligacao_status"]})' if l["ligacao"] else "—",
             t=l["portao_no_tsv"], a=l["portao_arquivo_existe"], x=l["portao_axiomas_padrao"],
