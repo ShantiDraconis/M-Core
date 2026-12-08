@@ -4,7 +4,8 @@ ATK — Navier–Stokes: pontes sobre o modelo genuíno `ATK.LigacaoNS.modeloNS`
 Já no kernel: B3 (`ATK.NSCriterio.criterio`) e unicidade fraca–forte (`ATK.NSUnico.unicidade`).
 
 Única HIPÓTESE nomeada, `EnstrofiaGlobal`: toda solução global suave de energia limitada tem
-enstrofia finita em cada intervalo (fonte: T. Tao, arXiv:1108.1165, Corolário 11.1).
+enstrofia finita em cada intervalo (fonte: T. Tao, arXiv:1108.1165, Corolário 11.1, com a
+reescala ν → 1 e Fatou para passar de quase todo `t` a todo `t`; passos não formalizados).
 
 * `limitada_de_global`: dela segue que a solução global é limitada em cada `ℝ³ × [0, τ]`
   (a cauda da prova repete o argumento de maximalidade de `NSCriterio.criterio`);
@@ -128,9 +129,9 @@ theorem cota_de_clayA (hE : EnstrofiaGlobal) (h : ClayStatementA modeloNS) :
   obtain ⟨U, P, hG⟩ := h (ν, u₀) hd
   have hL := hE ν u₀ U P hd' hG
   obtain ⟨C, hC⟩ := (hL (T + 1)).2.2.2.2.2 T (lt_add_one T)
-  have hC0 : 0 ≤ C :=
-    le_trans (integral_nonneg fun x => Finset.sum_nonneg fun j _ => sq_nonneg _)
-      (hC 0 ⟨le_rfl, hT.le⟩).2.2
+  have hg0 : 0 ≤ ∫ x, gradSq (fatia U 0) x :=
+    integral_nonneg fun x => Finset.sum_nonneg fun j _ => sq_nonneg _
+  have hC0 : 0 ≤ C := hg0.trans (hC 0 ⟨le_rfl, hT.le⟩).2.2
   refine ⟨C, fun t ht => ?_⟩
   show sSup {E | ∃ T' U' P', t < T' ∧ SolucaoLocal ν u₀ T' U' P' ∧
     E = ∫ x, gradSq (fatia U' t) x} ≤ C
