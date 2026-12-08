@@ -34,6 +34,8 @@ rev = "$MATHLIB"
 name = "ATK"
 TOML
 
+# Opcional: LAKE_CACHE=<pasta> guarda o build fora do clone, para retomar numa proxima execucao.
+if [ -n "${LAKE_CACHE:-}" ]; then mkdir -p "$LAKE_CACHE"; rm -rf .lake; ln -s "$LAKE_CACHE" .lake; fi
 mkdir -p ATK/Terminal
 cat > ATK/Terminal/RH.lean <<'LEAN'
 import Main
@@ -56,7 +58,7 @@ LEAN
 mkdir -p ../logs-rh reports
 lake update            2>&1 | tee ../logs-rh/1-update.log
 lake exe cache get     2>&1 | tee ../logs-rh/2-cache.log
-lake build +Main +ATK.FinalRoot +ATK.NecessidadeRH 2>&1 | tee ../logs-rh/3-build.log
+timeout "${BUILD_TIMEOUT:-0}" lake build +Main +ATK.FinalRoot +ATK.NecessidadeRH 2>&1 | tee ../logs-rh/3-build.log
 python3 scripts/instalar_portao.py RH 2>&1 | tee ../logs-rh/4-portao.log
 
 # O auditor so aceita o portao com estes dois arquivos (mesmo formato do workflow atk-kernel.yml).

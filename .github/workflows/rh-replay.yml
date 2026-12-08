@@ -20,8 +20,26 @@ jobs:
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restaurar build anterior
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/rh-lake
+          key: rh-lake-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: rh-lake-
       - name: Compilar e auditar
+        env:
+          LAKE_CACHE: /home/runner/rh-lake
+          BUILD_TIMEOUT: 300m
         run: bash .github/rh-replay/fecha_rh.sh "$RUNNER_TEMP/mcore-rh"
+      - name: Reduzir cache (a Mathlib e baixada de novo)
+        if: always()
+        run: rm -rf ~/rh-lake/packages/mathlib; du -sh ~/rh-lake || true
+      - name: Guardar build para retomar
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/rh-lake
+          key: rh-lake-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Guardar evidencias
         if: always()
         uses: actions/upload-artifact@v4
