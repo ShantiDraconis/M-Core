@@ -2,6 +2,10 @@
 
 ## Parameter determination v2
 
+- [Linked individual parameter index](PARAMETER_INDEX.md)
+- [Updated 6,400-pair matrix with evidence IDs](intersections_v2.csv)
+- [Executable checks](check_parameters.py) and [observed local results](finite_checks.json); finite checks only.
+
 - [148 individual parameter records](parameters.csv), with source, domain and resolution status.
 - [31 scoped relations indexed in both directions](demonstrated_relations.csv) and [analytical evidence](RELATION_PROOFS.md).
 - [Lean source](ParameterRelations.lean), five declarations, not compiled in this session.
