@@ -54,9 +54,19 @@ function scan(cwd){
  });
 }
 const snapshot=JSON.parse(readFileSync(new URL('./director_snapshot.json',import.meta.url),'utf8'));
+const research=JSON.parse(readFileSync(new URL('./director_mathematics.json',import.meta.url),'utf8'));
+function workload(catalog,scope){
+ const common={evidence_policy:"Give actual derivation, exact statement, scope, assumptions, dependencies, candidate code, verification performed, and first unresolved step. No invented proofs or status changes.",research:"Explore new routes freely, no prior proof or external recognition required to begin."};
+ const jobs=Object.entries(catalog.lanes).flatMap(([line,l])=>l.tasks.map(t=>({...t,line,target:l.target,areas:l.areas,state:"queued",...common})));
+ const shared=catalog.cross_cutting.map(t=>({...t,line:"MCNF",state:"queued",...common}));
+ const all=[...shared,...jobs];if(scope&&scope!=="all"&&!all.some(t=>t.line===scope))throw Error("unknown lane");
+ return {identity:catalog.identity,scope:scope||"all",tasks:all.filter(t=>!scope||scope==="all"||t.line===scope),certificate_issued:false};
+}
 const [cmd,...args]=process.argv.slice(2);
 const out=x=>console.log(JSON.stringify(x,null,2));
-if(cmd==='snapshot')out(snapshot);
+if(cmd==='mathematics')out(research);
+else if(cmd==='workload')out(workload(research,args[0]||'all'));
+else if(cmd==='snapshot')out(snapshot);
 else if(cmd==='delegate'){const l=snapshot.interventions.find(x=>x.line===args[0]);if(!l)throw Error('unknown lane');out(l);}
 else if(cmd==='route'){const x=JSON.parse(readFileSync(args[0],'utf8'));out(plan(x.goal,x.routes,x.observed||[],x.budget??2000));}
 else if(cmd==='scan'){
@@ -64,4 +74,4 @@ else if(cmd==='scan'){
  const all=args.flatMap(scan),h=git(args[0],['rev-parse','HEAD']).trim(),base=all.find(r=>r.repo===args[0]&&r.sha===h);
  if(!base)throw Error('HEAD not found in local refs');
  out({base:{repo:base.repo,sha:h},refs:all.map(({files,...r})=>({...r,lean_count:files.length})),comparison:compare(base,all.filter(r=>r.repo!==base.repo||r.sha!==base.sha)),scope:'locally available refs; read only, no fetch, merge, proof or certificate'});
-}else throw Error('snapshot | delegate LINE | route FILE | scan REPO [REPO...]');
+}else throw Error('mathematics | workload [LINE|all] | snapshot | delegate LINE | route FILE | scan REPO [REPO...]');

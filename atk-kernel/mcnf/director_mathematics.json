@@ -1,0 +1,491 @@
+{
+  "schema": "SD-mathematical-research-v1",
+  "identity": "SHANTI DRACONIS — TIAGO FALIARI",
+  "role": "Senior Architect / Creative Director / Chief Scientific Orchestrator",
+  "areas": [
+    {
+      "id": "FND",
+      "name": "Fundamentos e MCNF",
+      "topics": [
+        "Lógica clássica e construtiva; teoria de tipos dependentes",
+        "Teoria dos conjuntos, cardinalidade, ordinais e recursão transfinita",
+        "Álgebra universal, reticulados, domínios e semântica de estados",
+        "Teoria das categorias, funtores e propriedades universais",
+        "Definições totais, Option/Except e extensão de operações parciais",
+        "Modelos e consistência relativa; independência não implica falsidade"
+      ]
+    },
+    {
+      "id": "AN",
+      "name": "Análise",
+      "topics": [
+        "Análise real e complexa; funções meromorfas",
+        "Espaços de Banach e Hilbert; operadores não limitados",
+        "Teoria da medida, integração e convergência dominada",
+        "Análise harmônica, Fourier, Mellin, Littlewood–Paley",
+        "Coerção, formas quadráticas, cálculo variacional",
+        "Estimativas uniformes, compactação, concentração e limites"
+      ]
+    },
+    {
+      "id": "NT",
+      "name": "Aritmética",
+      "topics": [
+        "Teoria analítica dos números e funções zeta/L",
+        "Valorações p-ádicas, congruências e descida",
+        "Equações diofantinas, curvas de Frey e condutor",
+        "Representações de Galois e modularidade",
+        "Formas modulares, redução de nível e casos excepcionais",
+        "Teoria algébrica dos números e aritmética de curvas elípticas"
+      ]
+    },
+    {
+      "id": "GEO",
+      "name": "Geometria e topologia",
+      "topics": [
+        "Geometria algébrica, esquemas e variedades projetivas",
+        "Geometria diferencial e simplética",
+        "Cohomologia singular, de Rham e Hodge",
+        "Classes de ciclos, motivos e correspondências",
+        "Topologia algébrica, homotopia e invariantes",
+        "Feixes, fibrados e conexões"
+      ]
+    },
+    {
+      "id": "PDE",
+      "name": "EDP e sistemas dinâmicos",
+      "topics": [
+        "Existência local, regularidade e critérios de continuação",
+        "Energia, enstrofia, vorticidade e escalas críticas",
+        "Estimativas Sobolev, interpolação e produto",
+        "Pressão, Biot–Savart, transporte e estiramento",
+        "Soluções fracas, compactação e unicidade",
+        "Recorrências, Lyapunov, dissipação e pisos"
+      ]
+    },
+    {
+      "id": "CS",
+      "name": "Complexidade e lógica computacional",
+      "topics": [
+        "Máquinas de Turing, linguagens e classes P/NP",
+        "Reduções, SAT e Cook–Levin",
+        "Circuitos, fórmulas e limites inferiores",
+        "Relativização, provas naturais e algebrização",
+        "Complexidade de prova, diagonalização e hierarquias",
+        "Distinção entre instâncias finitas e limites assintóticos"
+      ]
+    },
+    {
+      "id": "QFT",
+      "name": "Física matemática",
+      "topics": [
+        "Grupos de Lie compactos simples e representações",
+        "Teoria de calibre, conexões e curvatura",
+        "Medidas euclidianas e axiomas Osterwalder–Schrader",
+        "Reconstrução, positividade de reflexão e não trivialidade",
+        "Renormalização e limite contínuo",
+        "Espectro, clustering e gap de massa"
+      ]
+    },
+    {
+      "id": "COMP",
+      "name": "Computação e formalização",
+      "topics": [
+        "Lean, Mathlib, elaboração e identidade definicional",
+        "Aritmética racional e intervalar com erros explícitos",
+        "Busca de lemas por tipo e assinatura semântica",
+        "Grafos de dependência, proveniência e versões",
+        "SMT/ATP com reconstrução verificável; limites de decidibilidade",
+        "Testes adversariais, reprodução e auditoria de axiomas"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "M01",
+      "name": "Inversão do objetivo",
+      "contract": "Extrair condições necessárias e suficientes distintas; nunca inferir a premissa da conclusão sem equivalência."
+    },
+    {
+      "id": "M02",
+      "name": "Lema intermediário",
+      "contract": "Propor P→G e demonstrar separadamente P e a ponte; minimizar hipótese."
+    },
+    {
+      "id": "M03",
+      "name": "Decomposição exaustiva",
+      "contract": "Particionar domínio e provar cobertura integral, inclusive fronteiras."
+    },
+    {
+      "id": "M04",
+      "name": "Construção explícita",
+      "contract": "Entregar testemunha tipada, provar pertencimento e propriedade requerida."
+    },
+    {
+      "id": "M05",
+      "name": "Obstrução e contradição",
+      "contract": "Derivar impossibilidade de uma hipótese exata; refutação da rota não refuta alvo."
+    },
+    {
+      "id": "M06",
+      "name": "Invariante",
+      "contract": "Definir quantidade e provar conservação ou transformação sob operações."
+    },
+    {
+      "id": "M07",
+      "name": "Coerção e estabilidade",
+      "contract": "Estabelecer desigualdade com constante, domínio e dependências exatos."
+    },
+    {
+      "id": "M08",
+      "name": "Absorção",
+      "contract": "Provar controle dos termos de erro com parâmetro admissível; não pressupor pequenoza."
+    },
+    {
+      "id": "M09",
+      "name": "Compactação",
+      "contract": "Demonstrar topologia, limites subsequenciais, identificação do limite e passagem das propriedades."
+    },
+    {
+      "id": "M10",
+      "name": "Uniformização",
+      "contract": "Trocar ordem de quantificadores apenas mediante teorema; testar perda de uniformidade."
+    },
+    {
+      "id": "M11",
+      "name": "Indução/descida",
+      "contract": "Provar base, passo e medida bem fundada; impedir regressão circular."
+    },
+    {
+      "id": "M12",
+      "name": "Contração",
+      "contract": "Demonstrar recorrência real, fator e piso; piso positivo não implica zero."
+    },
+    {
+      "id": "M13",
+      "name": "Dualidade",
+      "contract": "Construir correspondência e provar identidade de emparelhamento, domínio e reflexividade quando necessárias."
+    },
+    {
+      "id": "M14",
+      "name": "Transferência",
+      "contract": "Especificar mapa, preservação e ponte; rejeitar analogia sem teorema."
+    },
+    {
+      "id": "M15",
+      "name": "Contraexemplo dirigido",
+      "contract": "Procurar modelo que viola uma inferência universal; classificar contraexemplo exato ou heurístico."
+    },
+    {
+      "id": "M16",
+      "name": "Computação exata",
+      "contract": "Usar frações e intervalos certificados; distinguir busca finita e quantificação infinita."
+    },
+    {
+      "id": "M17",
+      "name": "Mudança de representação",
+      "contract": "Provar equivalência ou implicação entre formulações, conservar o alvo original."
+    },
+    {
+      "id": "M18",
+      "name": "Recombinação transversal",
+      "contract": "Recuperar prova por assinatura e dependências, não por coincidência de nomes."
+    },
+    {
+      "id": "M19",
+      "name": "Síntese de prova",
+      "contract": "Compor termos de prova e descarregar premissas; nunca usar etiqueta como evidência."
+    },
+    {
+      "id": "M20",
+      "name": "Prova direta alternativa",
+      "contract": "Permitir contornar todas as obrigações históricas que não são necessárias à nova rota."
+    },
+    {
+      "id": "M21",
+      "name": "Revisão e formalização",
+      "contract": "Produzir argumento completo, pontos frágeis e candidato Lean; exigir auditoria real para certificar."
+    }
+  ],
+  "lanes": {
+    "RH": {
+      "areas": [
+        "AN",
+        "NT",
+        "FND",
+        "COMP"
+      ],
+      "target": "DN → 0 ou rota fiel alternativa",
+      "tasks": [
+        {
+          "id": "RH1",
+          "goal": "Recuperar e comparar DN, BDDistSq, integrable_residual, rh_iff_DN e B10; distinguir rotas históricas.",
+          "method": "M18",
+          "deliverable": "Inventário de enunciados e dependências exatas."
+        },
+        {
+          "id": "RH2",
+          "goal": "Construir coeficientes c_N com energia residual controlada, separando cauda, truncamento e intervalo singular.",
+          "method": "M04",
+          "deliverable": "Família explícita e estimativa uniforme demonstrada."
+        },
+        {
+          "id": "RH3",
+          "goal": "Derivar E_N ≤ ε para todo ε>0 ou outra condição suficiente sem RH.",
+          "method": "M10",
+          "deliverable": "Quantificadores completos e prova; se falhar, primeiro passo aberto."
+        },
+        {
+          "id": "RH4",
+          "goal": "Testar pisos positivos, limites logarítmicos e recorrências em modelos adversariais.",
+          "method": "M12",
+          "deliverable": "Prova de contração genuína ou obstrução."
+        }
+      ]
+    },
+    "Beal": {
+      "areas": [
+        "NT",
+        "FND",
+        "COMP"
+      ],
+      "target": "Exclusão primitiva universal; distinguir residual e conjectura",
+      "tasks": [
+        {
+          "id": "BE1",
+          "goal": "Comparar residual antigo, final e descida incondicional; revisar B2/B8 e hipóteses exatas, inclusive casos triviais.",
+          "method": "M17",
+          "deliverable": "Mapa de implicações e escopo das pontes."
+        },
+        {
+          "id": "BE2",
+          "goal": "Particionar expoentes por gcd, paridade, valorações e congruências; provar cobertura dos casos.",
+          "method": "M03",
+          "deliverable": "Famílias residuais explícitas, sem extrapolação finita."
+        },
+        {
+          "id": "BE3",
+          "goal": "Construir curvas de Frey genuínas, discriminação, modelo minimal, condutor, representação e redução de nível quando aplicáveis.",
+          "method": "M02",
+          "deliverable": "Lemas modulares com hipóteses verificadas."
+        },
+        {
+          "id": "BE4",
+          "goal": "Buscar exclusão residual independente ou via descida bem fundada.",
+          "method": "M11",
+          "deliverable": "Prova universal ou obstrução identificada."
+        }
+      ]
+    },
+    "NS": {
+      "areas": [
+        "PDE",
+        "AN",
+        "COMP"
+      ],
+      "target": "Regularidade global genuína ou solução de refutação fiel",
+      "tasks": [
+        {
+          "id": "NS1",
+          "goal": "Auditar modeloGenuino, condição inicial, energia e critério de blow-up.",
+          "method": "M17",
+          "deliverable": "Tipo exato e ligação com o enunciado."
+        },
+        {
+          "id": "NS2",
+          "goal": "Derivar desigualdade de enstrofia com pressão, estiramento, difusão e constantes de escala.",
+          "method": "M07",
+          "deliverable": "Estimativa uniforme sem assumir regularidade final."
+        },
+        {
+          "id": "NS3",
+          "goal": "Investigar absorção de termos críticos, distinguir dados pequenos e gerais.",
+          "method": "M08",
+          "deliverable": "Condição demonstrada ou contraexemplo."
+        },
+        {
+          "id": "NS4",
+          "goal": "Provar continuação além do horizonte potencial de singularidade, ou rota alternativa fiel.",
+          "method": "M09",
+          "deliverable": "Teorema de continuação aplicado com hipóteses satisfeitas."
+        }
+      ]
+    },
+    "PNP": {
+      "areas": [
+        "CS",
+        "FND",
+        "COMP"
+      ],
+      "target": "Separação P≠NP no modelo genuíno",
+      "tasks": [
+        {
+          "id": "PN1",
+          "goal": "Fixar máquina, representação, tempo e reduções; verificar CookLevin e modeloGenuino.",
+          "method": "M17",
+          "deliverable": "Equivalência com definição oficial."
+        },
+        {
+          "id": "PN2",
+          "goal": "Investigar limites inferiores com quantificadores sobre todos os algoritmos polinomiais.",
+          "method": "M10",
+          "deliverable": "Limite universal ou lacuna explicitada."
+        },
+        {
+          "id": "PN3",
+          "goal": "Testar barreiras de relativização, provas naturais e algebrização; distinguir circuitos restritos.",
+          "method": "M15",
+          "deliverable": "Contraexemplos ou hipóteses adicionais identificadas."
+        },
+        {
+          "id": "PN4",
+          "goal": "Construir linguagem separadora ou prova alternativa rigorosa de P≠NP.",
+          "method": "M04",
+          "deliverable": "Linguagem em NP e exclusão de P demonstradas."
+        }
+      ]
+    },
+    "Hodge": {
+      "areas": [
+        "GEO",
+        "AN",
+        "FND"
+      ],
+      "target": "Classes de Hodge racionais geradas por ciclos algébricos",
+      "tasks": [
+        {
+          "id": "HO1",
+          "goal": "Construir objetos genuínos e fixar analitificação, decomposição de Hodge e mapa de classes de ciclos.",
+          "method": "M04",
+          "deliverable": "L3 fiel, sem modelos degenerados."
+        },
+        {
+          "id": "HO2",
+          "goal": "Recuperar casos conhecidos e distinguir codimensões intermediárias.",
+          "method": "M03",
+          "deliverable": "Domínio restante exato."
+        },
+        {
+          "id": "HO3",
+          "goal": "Investigar geração, correspondências, dualidade e functorialidade com hipóteses explícitas.",
+          "method": "M13",
+          "deliverable": "Lemas sobre as classes genuínas."
+        },
+        {
+          "id": "HO4",
+          "goal": "Provar que cada classe exigida admite combinação racional de ciclos.",
+          "method": "M04",
+          "deliverable": "Testemunha universal ou lacuna aberta."
+        }
+      ]
+    },
+    "BSD": {
+      "areas": [
+        "NT",
+        "GEO",
+        "AN"
+      ],
+      "target": "Igualdade dos postos; fórmula refinada como obrigação ampliada separada",
+      "tasks": [
+        {
+          "id": "BS1",
+          "goal": "Fixar curva elíptica, função L, posto analítico e algébrico; verificar L4.",
+          "method": "M17",
+          "deliverable": "Enunciados genuínos e escopo."
+        },
+        {
+          "id": "BS2",
+          "goal": "Separar resultados de posto baixo e curvas particulares, incluindo E32.",
+          "method": "M03",
+          "deliverable": "Cobertura exata e casos restantes."
+        },
+        {
+          "id": "BS3",
+          "goal": "Investigar Selmer, Galois, funções L e as duas desigualdades de posto.",
+          "method": "M02",
+          "deliverable": "Duas provas ou lacunas independentes."
+        },
+        {
+          "id": "BS4",
+          "goal": "Tratar coeficiente líder, regulador, períodos, Tamagawa, torção e Sha quando exigidos pelo alvo refinado.",
+          "method": "M19",
+          "deliverable": "Fórmula refinada sem confundir com igualdade de postos."
+        }
+      ]
+    },
+    "YM": {
+      "areas": [
+        "QFT",
+        "AN",
+        "GEO",
+        "COMP"
+      ],
+      "target": "Teoria quântica genuína 4D não trivial com gap positivo",
+      "tasks": [
+        {
+          "id": "YM1",
+          "goal": "Construir grupo compacto simples e modelo de calibre genuíno; excluir soluções gaussianas ou vazias.",
+          "method": "M04",
+          "deliverable": "L5 e não trivialidade."
+        },
+        {
+          "id": "YM2",
+          "goal": "Construir medidas e demonstrar axiomas OS, positividade e reconstrução.",
+          "method": "M02",
+          "deliverable": "Teoremas genuínos de existência."
+        },
+        {
+          "id": "YM3",
+          "goal": "Controlar renormalização e limite contínuo com estimativas uniformes.",
+          "method": "M09",
+          "deliverable": "Limite 4D e propriedades preservadas."
+        },
+        {
+          "id": "YM4",
+          "goal": "Provar clustering/gap positivo no limite e relação espectral exata.",
+          "method": "M07",
+          "deliverable": "Gap positivo independente do regulador."
+        }
+      ]
+    }
+  },
+  "cross_cutting": [
+    {
+      "id": "MC01",
+      "goal": "Reconstruir classes MCNF e operadores tipados; preservar distinção entre ausência de evidência e falsidade.",
+      "area": "FND",
+      "method": "M17"
+    },
+    {
+      "id": "MC02",
+      "goal": "Formalizar transições e leis com hipóteses explícitas; construir modelos e contraexemplos.",
+      "area": "FND",
+      "method": "M15"
+    },
+    {
+      "id": "MC03",
+      "goal": "Integrar novos resultados de branches por hash, tipo, imports e dependências.",
+      "area": "COMP",
+      "method": "M18"
+    },
+    {
+      "id": "MC04",
+      "goal": "Auditar falhas de modeloGenuino, tipos de universos e auditor terminal antes de promover resultados.",
+      "area": "COMP",
+      "method": "M21"
+    },
+    {
+      "id": "MC05",
+      "goal": "Construir motor de recuperação e teste de lemas, preservando alternativas e orçamentos.",
+      "area": "COMP",
+      "method": "M19"
+    },
+    {
+      "id": "MC06",
+      "goal": "Transformar descobertas em provas Lean e relatórios reproduzíveis, sem depender de aceitação externa para pesquisar.",
+      "area": "COMP",
+      "method": "M21"
+    }
+  ],
+  "status": "research workload, not claimed mastery or completed proofs"
+}
