@@ -7,7 +7,7 @@ O juiz não prova matemática; só diz se os agentes respeitam o contrato.
 """
 import json, os, re, subprocess, sys, importlib.util
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(AQUI)
-AGENTES = ["agentes21.py", "agentes_equipe.py", "agente_certificador.py", "agente_mcnf.py", "agente_provador.py", "agente_juiz.py", "julgar.py", "gerar_registro.py"]
+AGENTES = ["agentes42.py", "agentes21.py", "agentes_equipe.py", "agente_certificador.py", "agente_mcnf.py", "agente_provador.py", "agente_juiz.py", "julgar.py", "gerar_registro.py"]
 PROIBIDO_ESCRITA = ("terminal_gates.json", "obligations.json", "auditoria_axiomas.tsv", "ATK/", "ATK" + os.sep)
 
 def mod(arq):
