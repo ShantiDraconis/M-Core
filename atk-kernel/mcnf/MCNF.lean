@@ -1,0 +1,69 @@
+/-!
+# MCNF — registro auditável do estado das 7 linhas terminais
+
+Só biblioteca padrão do Lean (sem Mathlib), sem `sorry`, sem `axiom`.
+NÃO compilado na sessão que o gerou (sem toolchain): rode `lake env lean mcnf/MCNF.lean`.
+
+Este arquivo REGISTRA o estado declarado em `scripts/terminal_gates.json` e em
+`audits/status_calculado.md`. Não é auditoria nem prova de nenhum problema: os campos são
+digitados. A fonte da verdade continua sendo o auditor (`scripts/universal_green.py`).
+
+Regra de verde (de `terminal_gates.json`): o produtor está provado e, nas linhas paramétricas
+(`faithful = false`), a ligação L* está `CLOSED`.
+-/
+
+namespace MCNF
+
+inductive LineStatus where
+  | green
+  | unresolved
+  deriving DecidableEq, Repr
+
+structure TerminalLine where
+  name : String
+  /-- `faithful` do JSON: `true` = sem ligação paramétrica pendente. -/
+  faithful : Bool
+  /-- Ligação L* provada no kernel (irrelevante quando `faithful = true`). -/
+  ligationProved : Bool
+  /-- O portão de prova (teorema sem hipóteses) compila e passa o auditor. -/
+  producerProved : Bool
+  deriving DecidableEq, Repr
+
+/-- Verde ⇔ produtor provado e (linha fiel ou ligação provada). Calculado, não digitado. -/
+def TerminalLine.status (l : TerminalLine) : LineStatus :=
+  if l.producerProved && (l.faithful || l.ligationProved) then .green else .unresolved
+
+def nsLine    : TerminalLine := ⟨"NS",    false, true,  false⟩
+def pnpLine   : TerminalLine := ⟨"PvsNP", false, true,  false⟩
+def hodgeLine : TerminalLine := ⟨"Hodge", false, false, false⟩
+def bsdLine   : TerminalLine := ⟨"BSD",   false, false, false⟩
+def ymLine    : TerminalLine := ⟨"YM",    false, false, false⟩
+def rhLine    : TerminalLine := ⟨"RH",    true,  true,  false⟩
+def bealLine  : TerminalLine := ⟨"Beal",  true,  true,  false⟩
+
+def lines : List TerminalLine :=
+  [nsLine, pnpLine, hodgeLine, bsdLine, ymLine, rhLine, bealLine]
+
+def allGreen (ls : List TerminalLine) : Bool :=
+  ls.all fun l => l.status == LineStatus.green
+
+def finalRootStatus : LineStatus :=
+  if allGreen lines then .green else .unresolved
+
+/-- Cada linha está `unresolved` porque `producerProved = false`. -/
+theorem each_unresolved : lines.all (fun l => l.status == LineStatus.unresolved) = true := by
+  decide
+
+/-- Com o estado registrado hoje, a raiz final é `unresolved` (FINAL_ROOT = null). -/
+theorem finalRoot_unresolved : finalRootStatus = LineStatus.unresolved := by
+  decide
+
+/-- Nenhuma linha vira verde sem produtor provado: não há atalho por ligação ou fidelidade. -/
+theorem green_requires_producer (l : TerminalLine) (h : l.status = LineStatus.green) :
+    l.producerProved = true := by
+  unfold TerminalLine.status at h
+  by_cases hp : l.producerProved = true
+  · exact hp
+  · simp [hp] at h
+
+end MCNF
