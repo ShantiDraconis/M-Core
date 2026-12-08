@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 function compare(base,refs){
  const paths=new Map(base.files.map(f=>[f.path,f.oid])),objects=new Set(paths.values()),byOid=new Map(),conflicts=[];
  for(const ref of refs)for(const f of ref.files){
@@ -67,6 +68,7 @@ const out=x=>console.log(JSON.stringify(x,null,2));
 if(cmd==='terminal'){
  const r=execFileSync(process.execPath,[fileURLToPath(new URL('./terminal_agents.mjs',import.meta.url)),...args],{encoding:'utf8',maxBuffer:128*1024*1024});process.stdout.write(r);
 }
+else if(cmd==='final-root-plan')out(JSON.parse(readFileSync(new URL('./final_root_plan.json',import.meta.url),'utf8')));
 else if(cmd==='root'){
  const r=execFileSync(process.execPath,[fileURLToPath(new URL('./root_agents.mjs',import.meta.url)),...args],{encoding:'utf8',maxBuffer:128*1024*1024});process.stdout.write(r);
 }

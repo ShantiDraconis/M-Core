@@ -16,27 +16,27 @@ function buildDispatch(roles,workload,source){
  });
  return {source,jobs,scope:"role registry and dispatch packets; overlapping role IDs are not independent processes",certificate_issued:false};
 }
+function modularProbe(){
+ const gcd=(a,b)=>b?gcd(b,a%b):a;
+ const pow=(a,n,m)=>{let r=1;while(n--){r=r*a%m;}return r;};
+ const moduli=[4,8,9,16,25,27,7,13,19,31];let tested=0,unitExcluded=[],trivialWitness=0;
+ for(let x=3;x<=12;x++)for(let y=x;y<=12;y++)for(let z=3;z<=12;z++){
+  if(gcd(x,gcd(y,z))>2||(4<=gcd(x,y)&&z%2===0)||(3<=gcd(x,y)&&z%3===0)||(x%4===0&&y%2===0&&z%4===0)||(x%2===0&&y%4===0&&z%4===0))continue;
+  tested++;
+  for(const m of moduli){
+   if((pow(1,x,m)+pow(0,y,m)-pow(1,z,m))%m!==0)throw Error("trivial witness");
+   trivialWitness++;
+   const units=Array.from({length:m},(_,i)=>i).filter(i=>gcd(i,m)===1);
+   const c=new Set(units.map(i=>pow(i,z,m)));
+   if(!units.some(a=>units.some(b=>c.has((pow(a,x,m)+pow(b,y,m))%m))))unitExcluded.push({exponents:[x,y,z],modulus:m,condition:"gcd(abc,m)=1"});
+  }
+ }
+ return {tested,moduli,trivialWitness,unconditional_exclusions:0,conditional_unit_exclusions:unitExcluded,scope:"For a recorded triple and modulus, no solution with all bases units modulo m. Does not exclude solutions with one base divisible by a prime of m. Pairwise-coprime residue search always admits (1,0,1); no universal Beal conclusion."};
+}
 function deterministicProbe(registry,workload,snapshot,rec){
  const ids=new Set(registry.map(a=>a.id));const all=workload.tasks;
  if(ids.size!==registry.length||new Set(all.map(a=>a.id)).size!==all.length)throw Error("duplicate IDs");
- const gcd=(a,b)=>b===0?a:gcd(b,a%b);
- const modpow=(a,n,m)=>{let x=1;for(let k=0;k<n;k++)x=x*a%m;return x;};
- const beal=[];let tested=0;
- for(let x=3;x<=12;x++)for(let y=x;y<=12;y++)for(let z=3;z<=12;z++){
-  if(gcd(x,gcd(y,z))>2)continue;
-  if((x%4===0&&y%4===0&&z%2===0)||(x%4===0&&y%2===0&&z%4===0)||(x%2===0&&y%4===0&&z%4===0)||(gcd(x,y)>=4&&z%2===0)||(gcd(x,y)>=3&&z%3===0))continue;
-  tested++;
-  for(const m of [4,8,9,16,25,27,7,13,19,31]){
-   let possible=false;
-   const pow=Array.from({length:m},(_,i)=>[modpow(i,x,m),modpow(i,y,m),modpow(i,z,m)]);
-   const primes=[2,3,5,7,11,13,17,19,23,29,31].filter(p=>m%p===0);
-   outer:for(let a=0;a<m;a++)for(let b=0;b<m;b++)for(let c=0;c<m;c++){
-    if(primes.some(p=>[a,b,c].filter(t=>t%p===0).length>=2))continue;
-    if((pow[a][0]+pow[b][1]-pow[c][2])%m===0){possible=true;break outer;}
-   }
-   if(!possible){beal.push({exponents:[x,y,z],modulus:m});break;}
-  }
- }
+ const modular=modularProbe();
  // Exact point counts for E:y²=x³-x at good odd primes.
  const counts=[3,5,7,11,13,17,19,23,29,31].map(p=>{
   let points=1;for(let x=0;x<p;x++)for(let y=0;y<p;y++)if(((y*y-(x*x*x-x))%p+p)%p===0)points++;
@@ -53,7 +53,7 @@ function deterministicProbe(registry,workload,snapshot,rec){
  // Candidate inspection and workload alignment, not proving modelGenuino.
  const lineChecks=rec.linhas.map(l=>({line:l.id,gap:Object.values(l.vetor_proved).reduce((s,v)=>s+2-v,0),recorded:l.distancia_proved,missing:Object.keys(l.vetor_proved).filter(k=>l.vetor_proved[k]!==2),model_or_fidelity_open:l.vetor_proved.ligacaoFechada!==2||l.vetor_proved.fidelidadeSemantica!==2}));
  if(lineChecks.some(l=>l.gap!==l.recorded))throw Error("inconsistent stored gap");
- return {registry_count:ids.size,mission_count:all.length,stored_gap:lineChecks.reduce((s,l)=>s+l.gap,0),line_checks:lineChecks,Beal:{tested_exponent_triples:tested,range:"3..12, x<=y, residual final",moduli:[4,8,9,16,25,27,7,13,19,31],excluded:beal,scope:"fixed exponent triples only; for a listed modulus all residue triples compatible with pairwise coprimality were exhausted; not universal Beal"},BSD:{curve:"y²=x³-x",counts,scope:"finite good-prime coefficients, not rank equality"},YM:{jacobi_basis_triples:jacobi,scope:"real Lie bracket on R³; does not establish genuine quantum Yang-Mills"},cross_branch:{new_content:snapshot.comparison.new_content.length,conflicts:snapshot.comparison.conflicts.length,scope:"prior five-tree comparison"},certificate_issued:false};
+ return {registry_count:ids.size,mission_count:all.length,stored_gap:lineChecks.reduce((s,l)=>s+l.gap,0),line_checks:lineChecks,Beal:modular,BSD:{curve:"y²=x³-x",counts,scope:"finite good-prime coefficients, not rank equality"},YM:{jacobi_basis_triples:jacobi,scope:"real Lie bracket on R³; does not establish genuine quantum Yang-Mills"},cross_branch:{new_content:snapshot.comparison.new_content.length,conflicts:snapshot.comparison.conflicts.length,scope:"prior five-tree comparison"},certificate_issued:false};
 }
 const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
 const reg=read('./director_team.json'),work=read('./director_workload.json'),snap=read('./director_snapshot.json'),rec=read('./registro_calculado.json');
