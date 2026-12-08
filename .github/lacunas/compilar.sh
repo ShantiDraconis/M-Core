@@ -5,7 +5,7 @@ lake exe cache get || { lake update && lake exe cache get; } || exit 2
 lake build +ATK.FinalRoot || echo "::error::ATK.FinalRoot nao compilou"
 mkdir -p ../logs-lacunas
 falhas=0
-for f in MCNF Indeterminados Lib DependenciaModelo; do
+for f in MCNF Indeterminados Lib DependenciaModelo TudoMathlib; do
   if lake env lean "../.github/lacunas/$f.lean" > "../logs-lacunas/$f.log" 2>&1 && ! grep -q sorryAx "../logs-lacunas/$f.log"; then
     echo "$f OK"
   else
