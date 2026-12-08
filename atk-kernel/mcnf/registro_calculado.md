@@ -24,6 +24,40 @@ Gerado por `mcnf/gerar_registro.py`; nada digitado. Lê o TSV gravado, não roda
 | BSD | 2 | 0 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 |
 | YM | 2 | 0 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 |
 
+## Evidência dos três juízes (valor · motivo)
+
+- RH.quantificadores: 1 — sem arquivo do portão
+- RH.dominio: 1 — sem arquivo do portão
+- RH.semCircularidade: 1 — sem arquivo do portão: grafo da linha não pode ser construído
+- Beal.quantificadores: 1 — sem arquivo do portão
+- Beal.dominio: 1 — sem arquivo do portão
+- Beal.semCircularidade: 1 — sem arquivo do portão: grafo da linha não pode ser construído
+- NS.quantificadores: 1 — sem arquivo do portão
+- NS.dominio: 1 — sem arquivo do portão
+- NS.semCircularidade: 1 — sem arquivo do portão: grafo da linha não pode ser construído
+- PNP.quantificadores: 1 — sem arquivo do portão
+- PNP.dominio: 1 — sem arquivo do portão
+- PNP.semCircularidade: 1 — sem arquivo do portão: grafo da linha não pode ser construído
+- Hodge.quantificadores: 1 — sem arquivo do portão
+- Hodge.dominio: 1 — sem arquivo do portão
+- Hodge.semCircularidade: 1 — sem arquivo do portão: grafo da linha não pode ser construído
+- BSD.quantificadores: 1 — sem arquivo do portão
+- BSD.dominio: 1 — sem arquivo do portão
+- BSD.semCircularidade: 1 — sem arquivo do portão: grafo da linha não pode ser construído
+- YM.quantificadores: 1 — sem arquivo do portão
+- YM.dominio: 1 — sem arquivo do portão
+- YM.semCircularidade: 1 — sem arquivo do portão: grafo da linha não pode ser construído
+
+## Declaração (regra única)
+
+- RH: Unresolved — distância > 0: semHipoteses, quantificadores, dominio, semCircularidade, teoremaDeclarado, compila, axiomasPadrao, semSorryAxiom, tipoOficial, auditorRecalculou; arquivo do portão não existe; teorema do portão ausente/sem OK no TSV; auditor não recalculou (status_calculado.py --rodar)
+- Beal: Unresolved — distância > 0: semHipoteses, quantificadores, dominio, dependenciasProvadas, semCircularidade, teoremaDeclarado, compila, axiomasPadrao, semSorryAxiom, tipoOficial, auditorRecalculou; arquivo do portão não existe; teorema do portão ausente/sem OK no TSV; auditor não recalculou (status_calculado.py --rodar)
+- NS: Unresolved — distância > 0: semHipoteses, quantificadores, dominio, semCircularidade, teoremaDeclarado, compila, axiomasPadrao, semSorryAxiom, tipoOficial, auditorRecalculou; arquivo do portão não existe; teorema do portão ausente/sem OK no TSV; auditor não recalculou (status_calculado.py --rodar)
+- PNP: Unresolved — distância > 0: semHipoteses, quantificadores, dominio, semCircularidade, teoremaDeclarado, compila, axiomasPadrao, semSorryAxiom, tipoOficial, auditorRecalculou; arquivo do portão não existe; teorema do portão ausente/sem OK no TSV; auditor não recalculou (status_calculado.py --rodar)
+- Hodge: Unresolved — distância > 0: semHipoteses, quantificadores, dominio, dependenciasProvadas, semCircularidade, teoremaDeclarado, compila, axiomasPadrao, semSorryAxiom, tipoOficial, ligacaoFechada, fidelidadeSemantica, auditorRecalculou; arquivo do portão não existe; teorema do portão ausente/sem OK no TSV; auditor não recalculou (status_calculado.py --rodar)
+- BSD: Unresolved — distância > 0: semHipoteses, quantificadores, dominio, dependenciasProvadas, semCircularidade, teoremaDeclarado, compila, axiomasPadrao, semSorryAxiom, tipoOficial, ligacaoFechada, fidelidadeSemantica, auditorRecalculou; arquivo do portão não existe; teorema do portão ausente/sem OK no TSV; auditor não recalculou (status_calculado.py --rodar)
+- YM: Unresolved — distância > 0: semHipoteses, quantificadores, dominio, dependenciasProvadas, semCircularidade, teoremaDeclarado, compila, axiomasPadrao, semSorryAxiom, tipoOficial, ligacaoFechada, fidelidadeSemantica, auditorRecalculou; arquivo do portão não existe; teorema do portão ausente/sem OK no TSV; auditor não recalculou (status_calculado.py --rodar)
+
 `desconhecido` = exige revisão matemática que o gerador não faz (quantificadores, domínio, circularidade).
 
 FINAL_ROOT verde: **False**

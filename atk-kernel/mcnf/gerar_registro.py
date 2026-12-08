@@ -6,7 +6,10 @@ Lê:  scripts/terminal_gates.json, scripts/obligations.json, audits/auditoria_ax
 Escreve: mcnf/registro_calculado.json e mcnf/registro_calculado.md
 NÃO roda Lean: confia no TSV gravado pelo auditor. Se o TSV estiver velho, o registro herda isso.
 """
-import json, os, re, sys
+import json, os, re, sys, importlib.util
+
+_sp = importlib.util.spec_from_file_location("julgar", os.path.join(os.path.dirname(os.path.abspath(__file__)), "julgar.py"))
+J = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(J)
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PADRAO = {"propext", "Classical.choice", "Quot.sound"}
@@ -32,6 +35,7 @@ def carregar():
 
 def main():
     g, obl, tsv = carregar()
+    GRAFO = J.grafo_imports(RAIZ)
     linhas = []
     for ln in g["lines"]:
         gt = ln["gate_theorem"]
@@ -67,12 +71,18 @@ def main():
         else: obstr = "operacaoIndefinida"
         # --- vetor de exigências de Proved (mcnf/ProvadoClasse.lean): 0 nao, 1 desconhecido, 2 sim ---
         tem_arq = arquivo
+        texto = open(os.path.join(RAIZ, ln["gate_file"]), encoding="utf-8").read() if arquivo else None
+        modulo = ln["gate_file"][:-5].replace("/", ".")
+        jq = J.juiz_quantificadores(texto, gt, ln.get("quantifier_signature"))
+        jd = J.juiz_dominio(texto, gt, ln.get("domain_types"))
+        jc = J.juiz_circularidade(texto, gt, GRAFO, modulo, ln.get("statement_root"))
+        evid = {"quantificadores": jq, "dominio": jd, "semCircularidade": jc}
         vet = {
             "enunciadoFixado": 2 if ln.get("statement_root") else 0,
             "semHipoteses": 2 if (tem_arq and st == "OK") else 0,
-            "quantificadores": 1, "dominio": 1,
+            "quantificadores": jq[0], "dominio": jd[0],
             "dependenciasProvadas": (2 if pontes_ok else 0),
-            "semCircularidade": 1,
+            "semCircularidade": jc[0],
             "teoremaDeclarado": 2 if (tem_arq and st is not None) else 0,
             "compila": 2 if (tem_arq and st == "OK") else 0,
             "axiomasPadrao": 2 if (st is not None and ax <= PADRAO) else 0,
@@ -103,8 +113,11 @@ def main():
             "fresh_certificate_issued": False,
             "legacy_warning": "old vector uses status declarations and saved TSV; type, hypothesis discharge and semantic fidelity need independent checks",
         }
+        decl, causas = J.declarar_certificado(vet, st == "OK" and ax <= PADRAO, arquivo, False, False, False)
         linhas.append({
             "vetor_proved": vet, "distancia_proved": dist_prov, "familia_prova": prova_familia,
+            "evidencia": {k: {"valor": v[0], "teorema": v[1], "motivo": v[2]} for k, v in evid.items()},
+            "declara_certificado": decl, "causas_nao_declara": causas,
             "nivel": nivel, "obstrucao": obstr, "pontes": pontes,
             "id": ln["id"], "faithful": faithful, "ligacao": lig, "ligacao_status": lig_status,
             "obrigacoes": st_obl, "portao_teorema": gt,
@@ -133,6 +146,13 @@ def main():
     md.append("|---|" + "---|" * (len(nomes) + 1))
     for l in linhas:
         md.append("| " + l["id"] + " | " + " | ".join(str(l["vetor_proved"][n]) for n in nomes) + f' | {l["distancia_proved"]} |')
+    md += ["", "## Evidência dos três juízes (valor · motivo)", ""]
+    for l in linhas:
+        for k, e in l["evidencia"].items():
+            md.append(f'- {l["id"]}.{k}: {e["valor"]} — {e["motivo"]}')
+    md += ["", "## Declaração (regra única)", ""]
+    for l in linhas:
+        md.append(f'- {l["id"]}: ' + ("Certificado" if l["declara_certificado"] else "Unresolved — " + "; ".join(l["causas_nao_declara"])))
     md += ["", "`desconhecido` = exige revisão matemática que o gerador não faz (quantificadores, domínio, circularidade).",
            "", f"FINAL_ROOT verde: **{final}**"]
     open(os.path.join(RAIZ, "mcnf/registro_calculado.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
