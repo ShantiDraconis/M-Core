@@ -1,0 +1,1 @@
+A29 candidate dependency graph, evidence claim binding, candidate revocation and gap ranking. No proof certification, no actual Lean replay, no authenticated graph writers, no literature mining. Closure stays open. Run python -m unittest discover -v.
