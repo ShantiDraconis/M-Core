@@ -49,7 +49,7 @@ open Expr
 /-- `0/2` -/
 def z02 : Expr := div (const 0) (const 2)
 /-- `0/π` -/
-def z0pi : Expr := div (const 0) (const π)
+noncomputable def z0pi : Expr := div (const 0) (const π)
 /-- `0^1` -/
 def z01 : Expr := pow (const 0) (const 1)
 

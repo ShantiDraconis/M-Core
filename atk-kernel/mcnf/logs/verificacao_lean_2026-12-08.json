@@ -1,0 +1,50 @@
+{
+ "MCoreFalta": {
+  "exit": 0,
+  "stub_RH": false,
+  "teoremas": 18,
+  "auditados": 17,
+  "erros": 0,
+  "fora_do_padrao": [],
+  "primeiro_erro": []
+ },
+ "MCoreClosure": {
+  "exit": 0,
+  "stub_RH": true,
+  "teoremas": 10,
+  "auditados": 10,
+  "erros": 0,
+  "fora_do_padrao": [],
+  "primeiro_erro": []
+ },
+ "MCoreProducersExpr": {
+  "exit": 1,
+  "stub_RH": true,
+  "teoremas": 7,
+  "auditados": 7,
+  "erros": 3,
+  "fora_do_padrao": [
+   [
+    "MCore.Producers.z02_ne_z0pi",
+    "propext, sorryAx, Classical.choice, Quot.sound"
+   ],
+   [
+    "MCore.Producers.distintas_mesmo_valor",
+    "propext, sorryAx, Classical.choice, Quot.sound"
+   ]
+  ],
+  "primeiro_erro": [
+   "/tmp/verif/MCoreProducersExpr.lean:58:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.pi', which is 'noncomputable'",
+   "/tmp/verif/MCoreProducersExpr.lean:70:10: error(lean.unknownIdentifier): Unknown constant `Real.pi_gt_three`"
+  ]
+ },
+ "MCoreRHBridge": {
+  "exit": 0,
+  "stub_RH": true,
+  "teoremas": 7,
+  "auditados": 7,
+  "erros": 0,
+  "fora_do_padrao": [],
+  "primeiro_erro": []
+ }
+}
