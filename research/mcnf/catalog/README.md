@@ -1,5 +1,8 @@
 # MCNF behavior catalog
 
+- [TruthFamilies.lean](TruthFamilies.lean): total annotated Boolean families, explicit origin/target, directions, power orders, and exhaustive evaluation. Proposed semantics; kernel compilation pending.
+
+
 ## Parameter determination v2
 
 - [Linked individual parameter index](PARAMETER_INDEX.md)
