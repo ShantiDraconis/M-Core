@@ -981,7 +981,36 @@
       ],
       "helps": "Entrega ao diretor o mapa de integração e a lista exata de componentes sem os quais a raiz não pode ser construída.",
       "fase": "terminal",
-      "status": "contrato"
+      "status": "contrato",
+      "capabilities": [
+        "Integração global das sete demonstrações",
+        "Verificação de completude e identidade de linhas",
+        "Detecção de prova e refutação simultâneas",
+        "Distinção entre resolvida e verde",
+        "Verificação de consistência do portão mestre",
+        "Vinculação à versão e aos hashes de origem",
+        "Verificação de axiomas transitivos e tipo oficial",
+        "Conferência das ligações genuínas",
+        "Coordenação com universal_green.py",
+        "Reprodução independente",
+        "Controle de regressões e evidência obsoleta",
+        "Entrega de certificado emitido externamente e rastreabilidade"
+      ],
+      "goal": "UNIVERSAL_GREEN=true e FINAL_ROOT não nulo, emitidos pelo auditor",
+      "inputs": [
+        "Sete portões positivos",
+        "portão mestre",
+        "relatório independente fresco",
+        "hashes, commit e toolchain"
+      ],
+      "outputs": [
+        "Diagnóstico da prontidão da raiz",
+        "Pacote para auditor oficial",
+        "Identificador FINAL_ROOT somente se emitido pelo auditor"
+      ],
+      "handoff": "SHANTI_DRACONIS",
+      "authority": "read-only audit coordination",
+      "diagnostic_command": "root SDX09"
     },
     {
       "id": "SDX10",
@@ -1012,7 +1041,36 @@
       ],
       "helps": "Transforma o mapa de falta em tarefas de construção matemática e retorna ao diretor as inferências que precisam de intervenção.",
       "fase": "terminal",
-      "status": "contrato"
+      "status": "contrato",
+      "capabilities": [
+        "Identificação exata das lacunas",
+        "Separação de pontes, produtores, ligações e infraestrutura",
+        "Busca de premissas suficientes",
+        "Construção de testemunhas e novos lemas",
+        "Minimização demonstrada de hipóteses",
+        "Decomposição por quantificadores e domínios",
+        "Priorização de bloqueios compartilhados",
+        "Comparação de rotas alternativas",
+        "Detecção de circularidade e vacuidade",
+        "Encaminhamento a demonstradores e especialistas",
+        "Registro de refutações de rotas",
+        "Reabertura perante evidência inválida"
+      ],
+      "goal": "OPEN_MATH=false (resultado do auditor, não atribuição)",
+      "inputs": [
+        "terminal_gates.json",
+        "registro_calculado.json",
+        "relatorio_agente.json",
+        "provas e branches versionadas"
+      ],
+      "outputs": [
+        "Lista de obrigações ainda abertas",
+        "Plano de ataque por linha",
+        "Provas candidatas e primeira inferência não resolvida"
+      ],
+      "handoff": "SDX11",
+      "authority": "research only",
+      "diagnostic_command": "root SDX10"
     },
     {
       "id": "SDX11",
@@ -1043,54 +1101,7 @@
       ],
       "helps": "Entrega ao diretor as provas completas candidatas e o que ainda impede sua certificação, sem criar fechamento artificial.",
       "fase": "terminal",
-      "status": "contrato"
-    },
-    {
-      "id": "SDR01",
-      "nome": "OPEN_MATH_FALSE",
-      "mission": "Eliminar obrigações materiais por demonstração ou rota alternativa fiel; localizar e delegar o primeiro passo aberto.",
-      "goal": "OPEN_MATH=false (resultado do auditor, não atribuição)",
-      "inputs": [
-        "terminal_gates.json",
-        "registro_calculado.json",
-        "relatorio_agente.json",
-        "provas e branches versionadas"
-      ],
-      "capabilities": [
-        "Identificação exata das lacunas",
-        "Separação de pontes, produtores, ligações e infraestrutura",
-        "Busca de premissas suficientes",
-        "Construção de testemunhas e novos lemas",
-        "Minimização demonstrada de hipóteses",
-        "Decomposição por quantificadores e domínios",
-        "Priorização de bloqueios compartilhados",
-        "Comparação de rotas alternativas",
-        "Detecção de circularidade e vacuidade",
-        "Encaminhamento a demonstradores e especialistas",
-        "Registro de refutações de rotas",
-        "Reabertura perante evidência inválida"
-      ],
-      "outputs": [
-        "Lista de obrigações ainda abertas",
-        "Plano de ataque por linha",
-        "Provas candidatas e primeira inferência não resolvida"
-      ],
-      "handoff": "SDR02",
-      "authority": "research only",
-      "fase": "fechamento",
-      "status": "contrato"
-    },
-    {
-      "id": "SDR02",
-      "nome": "CLOSED_MATH_TRUE",
-      "mission": "Compor a prova-mestra fiel a partir de resultados positivos verificáveis, descarregando hipóteses e resolvendo incompatibilidades de modelos.",
-      "goal": "CLOSED_MATH=true por prova de ATK.ClosedMathGate.closed_math",
-      "inputs": [
-        "Provas candidatas de SDR01",
-        "tipos oficiais elaborados",
-        "modelos genuínos",
-        "dependências e auditoria"
-      ],
+      "status": "contrato",
       "capabilities": [
         "Composição de termos de prova",
         "Construção da conjunção das sete linhas",
@@ -1105,55 +1116,26 @@
         "Reprodução e revisão independente",
         "Recusa de prova circular, condicional ou refutada"
       ],
+      "goal": "CLOSED_MATH=true por prova de ATK.ClosedMathGate.closed_math",
+      "inputs": [
+        "Provas candidatas de SDR01",
+        "tipos oficiais elaborados",
+        "modelos genuínos",
+        "dependências e auditoria"
+      ],
       "outputs": [
         "Candidato ao teorema closed_math",
         "Manifesto de dependências e modelos",
         "Relatório de lacunas residuais"
       ],
-      "handoff": "SDR03",
+      "handoff": "SDX09",
       "authority": "candidate assembly; never certifies",
-      "fase": "fechamento",
-      "status": "contrato"
-    },
-    {
-      "id": "SDR03",
-      "nome": "FINAL_ROOT_GREEN",
-      "mission": "Integrar as sete linhas positivas, o portão mestre e a proveniência para submissão ao auditor de raiz final; localizar qualquer divergência e devolvê-la ao diretor.",
-      "goal": "UNIVERSAL_GREEN=true e FINAL_ROOT não nulo, emitidos pelo auditor",
-      "inputs": [
-        "Sete portões positivos",
-        "portão mestre",
-        "relatório independente fresco",
-        "hashes, commit e toolchain"
-      ],
-      "capabilities": [
-        "Integração global das sete demonstrações",
-        "Verificação de completude e identidade de linhas",
-        "Detecção de prova e refutação simultâneas",
-        "Distinção entre resolvida e verde",
-        "Verificação de consistência do portão mestre",
-        "Vinculação à versão e aos hashes de origem",
-        "Verificação de axiomas transitivos e tipo oficial",
-        "Conferência das ligações genuínas",
-        "Coordenação com universal_green.py",
-        "Reprodução independente",
-        "Controle de regressões e evidência obsoleta",
-        "Entrega de certificado emitido externamente e rastreabilidade"
-      ],
-      "outputs": [
-        "Diagnóstico da prontidão da raiz",
-        "Pacote para auditor oficial",
-        "Identificador FINAL_ROOT somente se emitido pelo auditor"
-      ],
-      "handoff": "SHANTI_DRACONIS",
-      "authority": "read-only audit coordination",
-      "fase": "fechamento",
-      "status": "contrato"
+      "diagnostic_command": "root SDX11"
     }
   ],
   "counts": {
-    "queued": 138,
+    "queued": 135,
     "deferred": 18
   },
-  "scope": "153 registered IDs including 3 terminal closure roles; overlapping roles are not independent running AI workers"
+  "scope": "Canonical registry: terminal triad SDX09–SDX11, no duplicate SDR roles; not independent running AI workers"
 }

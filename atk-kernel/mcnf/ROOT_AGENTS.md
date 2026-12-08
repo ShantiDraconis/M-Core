@@ -6,7 +6,7 @@ scripts/universal_green.py exige as sete linhas positivas e o portão mestre par
 emitir FINAL_ROOT. Uma refutação fiel resolve uma linha, mas não a torna verde.
 A obrigação histórica pode ser dispensável se houver uma rota suficiente alternativa.
 
-## SDR01 — OPEN_MATH_FALSE
+## SDX10 — OPEN_MATH_FALSE
 
 Eliminar obrigações materiais por demonstração ou rota alternativa fiel; localizar e delegar o primeiro passo aberto.
 
@@ -30,9 +30,9 @@ Entradas: terminal_gates.json; registro_calculado.json; relatorio_agente.json; p
 
 Entregas: Lista de obrigações ainda abertas; Plano de ataque por linha; Provas candidatas e primeira inferência não resolvida.
 
-Encaminhamento: SDR02. Autoridade: research only.
+Encaminhamento: SDX11. Autoridade: research only.
 
-## SDR02 — CLOSED_MATH_TRUE
+## SDX11 — CLOSED_MATH_TRUE
 
 Compor a prova-mestra fiel a partir de resultados positivos verificáveis, descarregando hipóteses e resolvendo incompatibilidades de modelos.
 
@@ -52,13 +52,13 @@ Meta: CLOSED_MATH=true por prova de ATK.ClosedMathGate.closed_math
 - Reprodução e revisão independente
 - Recusa de prova circular, condicional ou refutada
 
-Entradas: Provas candidatas de SDR01; tipos oficiais elaborados; modelos genuínos; dependências e auditoria.
+Entradas: Provas candidatas de SDX10; tipos oficiais elaborados; modelos genuínos; dependências e auditoria.
 
 Entregas: Candidato ao teorema closed_math; Manifesto de dependências e modelos; Relatório de lacunas residuais.
 
-Encaminhamento: SDR03. Autoridade: candidate assembly; never certifies.
+Encaminhamento: SDX09. Autoridade: candidate assembly; never certifies.
 
-## SDR03 — FINAL_ROOT_GREEN
+## SDX09 — FINAL_ROOT_GREEN
 
 Integrar as sete linhas positivas, o portão mestre e a proveniência para submissão ao auditor de raiz final; localizar qualquer divergência e devolvê-la ao diretor.
 
@@ -88,9 +88,9 @@ Encaminhamento: SHANTI_DRACONIS. Autoridade: read-only audit coordination.
 ```sh
 cd atk-kernel
 node mcnf/shanti_director.mjs root all
-node mcnf/shanti_director.mjs root SDR01
-node mcnf/shanti_director.mjs root SDR02
-node mcnf/shanti_director.mjs root SDR03
+node mcnf/shanti_director.mjs root SDX10
+node mcnf/shanti_director.mjs root SDX11
+node mcnf/shanti_director.mjs root SDX09
 ```
 O diagnóstico foi executado no runtime JavaScript com os registros armazenados
 da revisão 88359a2f6a255b197fa2e4dd766955822420ccef. Não é auditoria nova. O CLI Node, Lean e workers externos

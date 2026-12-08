@@ -83,4 +83,4 @@ else if(cmd==='scan'){
  const all=args.flatMap(scan),h=git(args[0],['rev-parse','HEAD']).trim(),base=all.find(r=>r.repo===args[0]&&r.sha===h);
  if(!base)throw Error('HEAD not found in local refs');
  out({base:{repo:base.repo,sha:h},refs:all.map(({files,...r})=>({...r,lean_count:files.length})),comparison:compare(base,all.filter(r=>r.repo!==base.repo||r.sha!==base.sha)),scope:'locally available refs; read only, no fetch, merge, proof or certificate'});
-}else throw Error('terminal [SDX09|SDX10|SDX11] | root [all|SDR01|SDR02|SDR03] | team plan|probe|job|run | mathematics | workload [LINE|all] | snapshot | delegate LINE | route FILE | scan REPO [REPO...]');
+}else throw Error('terminal [SDX09|SDX10|SDX11] | root [all|SDX10|SDX11|SDX09] | team plan|probe|job|run | mathematics | workload [LINE|all] | snapshot | delegate LINE | route FILE | scan REPO [REPO...]');
