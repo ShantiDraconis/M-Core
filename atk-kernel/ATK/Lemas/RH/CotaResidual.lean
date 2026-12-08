@@ -8,7 +8,7 @@ import ATK.Conditional.Riemann
 3. **Parâmetros.** ε : ℝ, ε > 0 (quantificado); N : ℕ e c : Fin N → ℝ (existenciais). Nenhum parâmetro livre.
 4. **Margem.** numérica, não prova: D_1500 = 0,006244… (45 dígitos, `numerics/dn_N1500_prec45.csv`), e D_N é atingido por um c (`GramBaezDuarte.DN_attained`); logo vale para ε > D_1500.
 5. **Alcance.** a distância de Báez-Duarte literal (`ATK.Conditional.Riemann.residualSq`, indicadora de (0,1] contra ρ_k(t) = {1/(kt)} em L²(0,∞)).
-6. **Evidência.** equivalente a RH (`NecessidadeRH.rh_iff_iInf_DN` com `exists_lt_of_ciInf_lt`). Pela rota própria do ATK: nenhuma prova. Pela prova externa: `RH-L1x` (`CotaResidualExterna.lean`).
+6. **Evidência.** equivalente a RH no kernel (`cotaResidual_iff_rh`, RH-R1); domínio: integrando integrável (`BaezDuarteBridge.integrable_res_sq`), sem valor-lixo da integral de Bochner; quantificadores: a ordem com ε fixo é falsa (`ordem_trocada_falsa`, RH-Q1). Pela rota própria do ATK: nenhuma prova. Pela prova externa: `RH-L1x` (`CotaResidualExterna.lean`).
 7. **Estado.** calculado por `scripts/lemas.py` a partir do kernel (não é digitado aqui).
 8. **Causa.** rota própria: o lema é equivalente a RH; aproximar a indicadora por combinações finitas de ρ_k para todo ε exige controle dos zeros de ζ (Báez-Duarte). Cálculo até N = 1500 não estabelece o quantificador em ε.
 9. **Dependências.** nenhuma (é o núcleo).

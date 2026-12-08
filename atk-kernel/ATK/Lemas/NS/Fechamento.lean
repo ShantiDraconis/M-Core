@@ -14,7 +14,7 @@ import ATK.NSCriterio
 8. **Causa.** —
 9. **Dependências.** NS-L5 (B3), NS-L6 (como hipótese).
 10. **Prova Lean.** `ATK.Lemas.NS.fechamento`.
-11. **Ligação com o produtor.** isola o que falta em NS: só NS-L6. Toda a cadeia depois dele está no kernel.
+11. **Ligação com o produtor.** isola NS-L6, mas é **provável reformulação**: a recíproca (enunciado (A) ⇒ CotaAPriori, por unicidade e continuidade da enstrofia em [0, T]) não está formalizada; o juízo marca `recíproca não provada`.
 -/
 
 set_option autoImplicit false

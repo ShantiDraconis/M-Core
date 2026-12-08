@@ -14,7 +14,7 @@ import ATK.BaezDuarteBridge
 8. **Causa.** —
 9. **Dependências.** RH-L2, RH-L3.
 10. **Prova Lean.** `ATK.Lemas.RH.montagem`.
-11. **Ligação com o produtor.** isola o que falta na rota própria: só RH-L1. Toda a cadeia depois dele está no kernel.
+11. **Ligação com o produtor.** isola RH-L1, mas é **reformulação**: com RH-R1, `CotaResidual ↔ RiemannHypothesis` está no kernel (`cotaResidual_iff_rh`). Não reduz a dificuldade na rota própria.
 -/
 
 set_option autoImplicit false
