@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # MCore.Falta — a "falta" como classe com leis + tabela verificada de valores-lixo da Mathlib
 
-Sem `sorry`, sem `axiom`. NÃO compilado (sem Lean/Mathlib no ambiente): rode `lake build`.
+Sem `sorry`, sem `axiom`. Parte A (Falta sobre Finset) COMPILADA com Lean 4.34.1 em 2026-12-08, imports mínimos do Mathlib, axiomas padrão, sem sorry. Parte B (valores-lixo em ℝ) NÃO compilada.
 
 ## Parte A — `Falta`
 Uma falta é o conjunto das obrigações terminais ainda abertas das quais algo depende.
@@ -24,7 +24,10 @@ namespace MCore.Falta
 
 inductive Obl
   | rh | beal | ns | pnp | hodge | bsd | ym
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype Obl :=
+  ⟨{.rh, .beal, .ns, .pnp, .hodge, .bsd, .ym}, by intro x; cases x <;> simp⟩
 
 /-- Uma falta: conjunto de obrigações abertas. -/
 abbrev Falta := Finset Obl
