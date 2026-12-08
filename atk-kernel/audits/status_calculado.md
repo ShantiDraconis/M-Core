@@ -1,6 +1,6 @@
 # Status calculado do ATK
 
-Gerado por `scripts/status_calculado.py` em 2026-10-22T13:45:55+00:00. Nada aqui é digitado.
+Gerado por `scripts/status_calculado.py` em 2026-12-08T13:05:01+00:00. Nada aqui é digitado.
 
 * Teoremas `ATK.*` no ambiente: 7135; certificados (só axiomas padrão): 7135; proibidos: 0; axiomas declarados sob `ATK`: 0.
 * Produtores materiais (portão existe e certificado): 0 de 7.
