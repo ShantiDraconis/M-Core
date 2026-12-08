@@ -24,10 +24,10 @@ t("null-vizinhanca", "NULL (tende a zero)", G1, "`Tendsto f l (𝓝 0)`.",
   rel=["zero-exato", "null-mais", "null-menos"], lean="exato_le")
 t("null-mais", "NULL^+", G1, "`𝓝[>] (0:ℝ)`: aproximação por valores positivos.",
   ["`1/x → +∞`", "disjunto de `NULL^-`", "soma de dois continua em `NULL^+`", "produto `NULL^+ · NULL^-` cai em `NULL^-`"],
-  LEAN + " (disjunção e inclusão); demais itens: fatos padrão sem teste aqui",
+  "só a disjunção está em `Lib.lean` (**não compilado**); demais itens: fatos padrão sem teste aqui",
   rel=["null-menos", "null-furado", "polo"], lean="mais_menos_disjuntos")
 t("null-menos", "NULL^-", G1, "`𝓝[<] (0:ℝ)`: aproximação por valores negativos.",
-  ["`1/x → −∞`", "produto de dois cai em `NULL^+`"], LEAN, rel=["null-mais", "null-furado"], lean="mais_menos_disjuntos")
+  ["`1/x → −∞`", "produto de dois cai em `NULL^+`"], "só a disjunção está em `Lib.lean` (**não compilado**); demais itens: fatos padrão sem teste aqui", rel=["null-mais", "null-furado"], lean="mais_menos_disjuntos")
 t("null-furado", "NULL^± (nunca zero)", G1, "`𝓝[≠] (0:ℝ)`: tende a zero sem atingi-lo.",
   ["`NULL^± = NULL^- ⊔ NULL^+`", "é o domínio das formas indeterminadas"], LEAN,
   rel=["null-mais", "null-menos", "ind-0-sobre-0"], lean="furado_eq")

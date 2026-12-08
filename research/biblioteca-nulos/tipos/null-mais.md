@@ -15,7 +15,7 @@
 
 ## Evidência
 
-teorema em `Lib.lean`, **não compilado** (disjunção e inclusão); demais itens: fatos padrão sem teste aqui (`mais_menos_disjuntos`)
+só a disjunção está em `Lib.lean` (**não compilado**); demais itens: fatos padrão sem teste aqui (`mais_menos_disjuntos`)
 
 ## O que falta
 
