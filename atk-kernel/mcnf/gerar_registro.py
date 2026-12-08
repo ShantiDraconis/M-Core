@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Gera o registro das 7 linhas a partir dos arquivos do kernel. Nada é digitado.
+
+Uso (de dentro de atk-kernel/):  python3 -I mcnf/gerar_registro.py
+Lê:  scripts/terminal_gates.json, scripts/obligations.json, audits/auditoria_axiomas.tsv
+Escreve: mcnf/registro_calculado.json e mcnf/registro_calculado.md
+NÃO roda Lean: confia no TSV gravado pelo auditor. Se o TSV estiver velho, o registro herda isso.
+"""
+import json, os, re, sys
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PADRAO = {"propext", "Classical.choice", "Quot.sound"}
+GRAU = {  # vocabulário do repositório -> grau (EstadoMultiforma.lean)
+    "PROVADA_NO_KERNEL": 5, "CLOSED": 5,
+    "PARTE_DO_POSTO_NO_KERNEL": 2, "PARCIAL_NO_MODELO_DO_LANE": 2,
+    "OPEN_MATH": 1, "OPEN_BRIDGE": 1,
+    "PUBLICADA_NAO_FORMALIZADA": 0, "NAO_EXISTE_NA_MATHLIB": 0, "SEM_PROVA_NO_KERNEL": 0,
+}
+
+def carregar():
+    g = json.load(open(os.path.join(RAIZ, "scripts/terminal_gates.json"), encoding="utf-8"))
+    o = json.load(open(os.path.join(RAIZ, "scripts/obligations.json"), encoding="utf-8"))
+    rows = o if isinstance(o, list) else o.get("obligations", list(o.values()))
+    obl = {r["id"]: r for r in rows if isinstance(r, dict) and "id" in r}
+    tsv = {}
+    for l in open(os.path.join(RAIZ, "audits/auditoria_axiomas.tsv"), encoding="utf-8"):
+        p = l.rstrip("\n").split("\t")
+        if len(p) >= 4 and p[0] == "TEOREMA":
+            ax = {a.strip() for a in p[3].strip("[]").split(",") if a.strip()}
+            tsv[p[2]] = (p[1], ax)
+    return g, obl, tsv
+
+def main():
+    g, obl, tsv = carregar()
+    linhas = []
+    for ln in g["lines"]:
+        gt = ln["gate_theorem"]
+        st, ax = tsv.get(gt, (None, set()))
+        arquivo = os.path.exists(os.path.join(RAIZ, ln["gate_file"]))
+        gate_ok = st == "OK" and ax <= PADRAO and arquivo
+        lig = ln.get("linking")
+        lig_status = obl.get(lig, {}).get("status") if lig else None
+        lig_ok = (lig is None) or lig_status == "CLOSED"
+        faithful = bool(ln["faithful"])
+        verde = gate_ok and (faithful or lig_ok)
+        st_obl = {i: obl.get(i, {}).get("status") for i in ln.get("obligations", [])}
+        graus = [GRAU.get(s, 0) for s in st_obl.values()] or [0]
+        if lig: graus.append(GRAU.get(lig_status, 0))
+        linhas.append({
+            "id": ln["id"], "faithful": faithful, "ligacao": lig, "ligacao_status": lig_status,
+            "obrigacoes": st_obl, "portao_teorema": gt,
+            "portao_no_tsv": st is not None, "portao_arquivo_existe": arquivo,
+            "portao_axiomas_padrao": bool(st) and ax <= PADRAO,
+            "grau_minimo": min(graus), "distancia_grau": 5 - min(graus), "verde": verde,
+        })
+    final = all(l["verde"] for l in linhas)
+    out = {"fonte": "terminal_gates.json + obligations.json + auditoria_axiomas.tsv",
+           "auditor_rodado": False, "linhas": linhas, "FINAL_ROOT_verde": final}
+    json.dump(out, open(os.path.join(RAIZ, "mcnf/registro_calculado.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    md = ["# Registro calculado das 7 linhas", "",
+          "Gerado por `mcnf/gerar_registro.py`; nada digitado. Lê o TSV gravado, não roda Lean.", "",
+          "| Linha | faithful | ligação (status) | portão no TSV | arquivo | só axiomas padrão | grau mín. | falta (5−grau) | verde |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for l in linhas:
+        md.append("| {id} | {faithful} | {lig} | {t} | {a} | {x} | {g} | {d} | {v} |".format(
+            id=l["id"], faithful=l["faithful"],
+            lig=f'{l["ligacao"]} ({l["ligacao_status"]})' if l["ligacao"] else "—",
+            t=l["portao_no_tsv"], a=l["portao_arquivo_existe"], x=l["portao_axiomas_padrao"],
+            g=l["grau_minimo"], d=l["distancia_grau"], v=l["verde"]))
+    md += ["", f"FINAL_ROOT verde: **{final}**"]
+    open(os.path.join(RAIZ, "mcnf/registro_calculado.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
+    print("\n".join(md))
+
+if __name__ == "__main__":
+    sys.exit(main())
