@@ -1,5 +1,13 @@
 # MCNF behavior catalog
 
+## Parameter determination v2
+
+- [148 individual parameter records](parameters.csv), with source, domain and resolution status.
+- [31 scoped relations indexed in both directions](demonstrated_relations.csv) and [analytical evidence](RELATION_PROOFS.md).
+- [Lean source](ParameterRelations.lean), five declarations, not compiled in this session.
+- The 6,400-row original matrix remains a candidate ontology; the relation evidence file is a separate overlay.
+
+
 148 independent specifications; 80 base families; 6,400 ordered family pairs. This is a research ontology, not a claim of new numbers or closed open proofs.
 
 - [JSON registry](registry.json)
