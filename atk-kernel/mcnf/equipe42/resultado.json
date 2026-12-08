@@ -253,95 +253,406 @@
       }
      ]
     },
-    "nota": "cada hipótese listada é um obstáculo aberto que o teorema condicional assume"
+    "nota": "cada hipótese listada é um obstáculo aberto que o teorema condicional assume",
+    "current_terminal_targets": [
+     {
+      "line": "RH",
+      "producer": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+      "statement": "_root_.RiemannHypothesis",
+      "bridges": [
+       "B1"
+      ],
+      "obligations": [
+       "O1m"
+      ],
+      "link": null,
+      "equivalence": "ATK.NecessidadeRH.rh_iff_DN"
+     },
+     {
+      "line": "Beal",
+      "producer": "ATK.BealCompleto.ExclusaoResidualFinal",
+      "statement": "_root_.ATK.Conditional.Beal.BealConjecture",
+      "bridges": [
+       "B2",
+       "B8"
+      ],
+      "obligations": [
+       "O2"
+      ],
+      "link": null,
+      "equivalence": "ATK.BealCompleto.beal_teorema_completo"
+     },
+     {
+      "line": "NS",
+      "producer": "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound M.ns",
+      "statement": "_root_.ATK.Conditional.NavierStokes.ClayStatementA _root_.ATK.Terminal.NSModelo.modeloGenuino",
+      "bridges": [
+       "B3"
+      ],
+      "obligations": [
+       "O3"
+      ],
+      "link": "L1",
+      "equivalence": null
+     },
+     {
+      "line": "PNP",
+      "producer": "ATK.Conditional.PvsNP.SATNotInP M.cx M.sat",
+      "statement": "_root_.ATK.Conditional.PvsNP.PneNP _root_.ATK.Terminal.PNPModelo.modeloGenuino",
+      "bridges": [
+       "B4"
+      ],
+      "obligations": [
+       "O4"
+      ],
+      "link": "L2",
+      "equivalence": null
+     },
+     {
+      "line": "Hodge",
+      "producer": "ATK.Conditional.Hodge.MiddleCodimension M.hodge",
+      "statement": "_root_.ATK.Conditional.Hodge.HodgeConjecture _root_.ATK.Terminal.HodgeModelo.modeloGenuino",
+      "bridges": [
+       "B5"
+      ],
+      "obligations": [
+       "O5"
+      ],
+      "link": "L3",
+      "equivalence": null
+     },
+     {
+      "line": "BSD",
+      "producer": "ATK.Conditional.BSD.RankOpen M.bsd ∧ ATK.Conditional.BSD.RefinedOpen M.bsd",
+      "statement": "_root_.ATK.Conditional.BSD.BSDFull _root_.ATK.Terminal.BSDModelo.modeloGenuino",
+      "bridges": [
+       "B6"
+      ],
+      "obligations": [
+       "O6",
+       "O7"
+      ],
+      "link": "L4",
+      "equivalence": null
+     },
+     {
+      "line": "YM",
+      "producer": "ATK.Conditional.YangMills.ConstructiveYM4D M.ym",
+      "statement": "_root_.ATK.Conditional.YangMills.ClayYM _root_.ATK.Terminal.YMModelo.modeloGenuino",
+      "bridges": [
+       "B7"
+      ],
+      "obligations": [
+       "O8"
+      ],
+      "link": "L5",
+      "equivalence": null
+     }
+    ],
+    "scope": "historical syntax extraction and current manifest comparison; not proof dependency audit"
    }
   },
   "A38": {
    "nome": "SYNTHESIS",
    "missao": "Sintetizar demonstrações a partir de lemas existentes",
    "resultado": {
-    "missao": "Sintetizar demonstrações a partir de lemas existentes",
-    "execucao": "proposta: sem execução determinística; exige matemática nova ou Lean"
+    "actual_initial_facts": [],
+    "actual": {
+     "derived": [],
+     "trace": []
+    },
+    "conditional_example": {
+     "derived": [
+      "B2",
+      "B8",
+      "Beal",
+      "Beal_final",
+      "Beal_old"
+     ],
+     "trace": [
+      {
+       "premises": [
+        "Beal_final",
+        "B8"
+       ],
+       "conclusion": "Beal_old",
+       "source": "BealProducerComparison.final_implies_old_of_B8"
+      },
+      {
+       "premises": [
+        "Beal_old",
+        "B2"
+       ],
+       "conclusion": "Beal",
+       "source": "Conditional.Beal.beal_conditional"
+      }
+     ]
+    },
+    "rules": [
+     [
+      [
+       "RH_accuracy"
+      ],
+      "RH_DN_zero",
+      "RiemannConcrete: infimum argument"
+     ],
+     [
+      [
+       "RH_DN_zero"
+      ],
+      "RH",
+      "NecessidadeRH.rh_iff_DN.mpr"
+     ],
+     [
+      [
+       "Beal_old"
+      ],
+      "Beal_final",
+      "BealProducerComparison.old_implies_final"
+     ],
+     [
+      [
+       "Beal_final",
+       "B8"
+      ],
+      "Beal_old",
+      "BealProducerComparison.final_implies_old_of_B8"
+     ],
+     [
+      [
+       "Beal_old",
+       "B2"
+      ],
+      "Beal",
+      "Conditional.Beal.beal_conditional"
+     ]
+    ]
    }
   },
   "A39": {
    "nome": "INVARIANT",
    "missao": "Descobrir invariantes compartilhados",
    "resultado": {
-    "simbolos_comuns_entre_hipoteses": {
-     "BSD.bsd_rank_conditional~BSD.bsd_conditional": [
-      "GrossZagierKolyvagin",
-      "M",
-      "RankOpen"
-     ],
-     "BSD.bsd_rank_conditional~Hodge.hodge_conditional": [
-      "M"
-     ],
-     "BSD.bsd_rank_conditional~NavierStokes.ns_conditional": [
-      "M"
-     ],
-     "BSD.bsd_rank_conditional~PvsNP.pvsnp_conditional": [
-      "M"
-     ],
-     "BSD.bsd_rank_conditional~YangMills.ym_conditional": [
-      "M"
-     ],
-     "BSD.bsd_conditional~Hodge.hodge_conditional": [
-      "M"
-     ],
-     "BSD.bsd_conditional~NavierStokes.ns_conditional": [
-      "M"
-     ],
-     "BSD.bsd_conditional~PvsNP.pvsnp_conditional": [
-      "M"
-     ],
-     "BSD.bsd_conditional~YangMills.ym_conditional": [
-      "M"
-     ],
-     "Hodge.hodge_conditional~NavierStokes.ns_conditional": [
-      "M"
-     ],
-     "Hodge.hodge_conditional~PvsNP.pvsnp_conditional": [
-      "M"
-     ],
-     "Hodge.hodge_conditional~YangMills.ym_conditional": [
-      "M"
-     ],
-     "NavierStokes.ns_conditional~PvsNP.pvsnp_conditional": [
-      "M"
-     ],
-     "NavierStokes.ns_conditional~YangMills.ym_conditional": [
-      "M"
-     ],
-     "PvsNP.pvsnp_conditional~YangMills.ym_conditional": [
-      "M"
-     ]
-    },
-    "nota": "nomes iguais não são invariante matemático; são pistas"
+    "invariant": "tail moment under zero extension; exact tail integral S^2",
+    "checks": 6
    }
   },
   "A40": {
    "nome": "CYCLE",
    "missao": "Identificar ciclos contrativos matematicamente válidos",
    "resultado": {
-    "missao": "Identificar ciclos contrativos",
-    "execucao": "proposta: sem execução determinística; exige matemática nova ou Lean"
+    "exact_checks": 252,
+    "zero_floor_n20": "1/1048576",
+    "positive_floor_n20": "1048579/4194304",
+    "scope": "model recurrence only; not an estimate on DN"
    }
   },
   "A41": {
    "nome": "TRANSFER",
    "missao": "Transportar teoremas entre domínios compatíveis",
    "resultado": {
-    "missao": "Transportar teoremas entre domínios compatíveis",
-    "execucao": "proposta: sem execução determinística; exige matemática nova ou Lean"
+    "RH_transfers": [
+     {
+      "N": 2,
+      "strict_upper": "1",
+      "proof_scope": "DN(N)<=residualSq<=U<b; by monotonicity also for all M>=N",
+      "source": "ATK.RiemannConcrete.DN_le_residualSq and DN_antitone"
+     },
+     {
+      "N": 3,
+      "strict_upper": "1",
+      "proof_scope": "DN(N)<=residualSq<=U<b; by monotonicity also for all M>=N",
+      "source": "ATK.RiemannConcrete.DN_le_residualSq and DN_antitone"
+     },
+     {
+      "N": 3,
+      "strict_upper": "1/2",
+      "proof_scope": "DN(N)<=residualSq<=U<b; by monotonicity also for all M>=N",
+      "source": "ATK.RiemannConcrete.DN_le_residualSq and DN_antitone"
+     },
+     {
+      "N": 3,
+      "strict_upper": "3/8",
+      "proof_scope": "DN(N)<=residualSq<=U<b; by monotonicity also for all M>=N",
+      "source": "ATK.RiemannConcrete.DN_le_residualSq and DN_antitone"
+     },
+     {
+      "N": 4,
+      "strict_upper": "1",
+      "proof_scope": "DN(N)<=residualSq<=U<b; by monotonicity also for all M>=N",
+      "source": "ATK.RiemannConcrete.DN_le_residualSq and DN_antitone"
+     },
+     {
+      "N": 4,
+      "strict_upper": "1/2",
+      "proof_scope": "DN(N)<=residualSq<=U<b; by monotonicity also for all M>=N",
+      "source": "ATK.RiemannConcrete.DN_le_residualSq and DN_antitone"
+     },
+     {
+      "N": 4,
+      "strict_upper": "3/8",
+      "proof_scope": "DN(N)<=residualSq<=U<b; by monotonicity also for all M>=N",
+      "source": "ATK.RiemannConcrete.DN_le_residualSq and DN_antitone"
+     },
+     {
+      "N": 5,
+      "strict_upper": "1",
+      "proof_scope": "DN(N)<=residualSq<=U<b; by monotonicity also for all M>=N",
+      "source": "ATK.RiemannConcrete.DN_le_residualSq and DN_antitone"
+     },
+     {
+      "N": 5,
+      "strict_upper": "1/2",
+      "proof_scope": "DN(N)<=residualSq<=U<b; by monotonicity also for all M>=N",
+      "source": "ATK.RiemannConcrete.DN_le_residualSq and DN_antitone"
+     },
+     {
+      "N": 5,
+      "strict_upper": "3/8",
+      "proof_scope": "DN(N)<=residualSq<=U<b; by monotonicity also for all M>=N",
+      "source": "ATK.RiemannConcrete.DN_le_residualSq and DN_antitone"
+     },
+     {
+      "N": 5,
+      "strict_upper": "1/3",
+      "proof_scope": "DN(N)<=residualSq<=U<b; by monotonicity also for all M>=N",
+      "source": "ATK.RiemannConcrete.DN_le_residualSq and DN_antitone"
+     },
+     {
+      "N": 6,
+      "strict_upper": "1",
+      "proof_scope": "DN(N)<=residualSq<=U<b; by monotonicity also for all M>=N",
+      "source": "ATK.RiemannConcrete.DN_le_residualSq and DN_antitone"
+     },
+     {
+      "N": 6,
+      "strict_upper": "1/2",
+      "proof_scope": "DN(N)<=residualSq<=U<b; by monotonicity also for all M>=N",
+      "source": "ATK.RiemannConcrete.DN_le_residualSq and DN_antitone"
+     },
+     {
+      "N": 6,
+      "strict_upper": "3/8",
+      "proof_scope": "DN(N)<=residualSq<=U<b; by monotonicity also for all M>=N",
+      "source": "ATK.RiemannConcrete.DN_le_residualSq and DN_antitone"
+     },
+     {
+      "N": 6,
+      "strict_upper": "1/3",
+      "proof_scope": "DN(N)<=residualSq<=U<b; by monotonicity also for all M>=N",
+      "source": "ATK.RiemannConcrete.DN_le_residualSq and DN_antitone"
+     },
+     {
+      "N": 6,
+      "strict_upper": "8/25",
+      "proof_scope": "DN(N)<=residualSq<=U<b; by monotonicity also for all M>=N",
+      "source": "ATK.RiemannConcrete.DN_le_residualSq and DN_antitone"
+     }
+    ],
+    "Beal_conditional_transfers": [
+     {
+      "premises": [
+       "Beal_final",
+       "B8"
+      ],
+      "conclusion": "Beal_old",
+      "source": "BealProducerComparison.final_implies_old_of_B8"
+     },
+     {
+      "premises": [
+       "Beal_old",
+       "B2"
+      ],
+      "conclusion": "Beal",
+      "source": "Conditional.Beal.beal_conditional"
+     }
+    ],
+    "scope": "rational comparison with analytical enclosure; Beal transfers are conditional; Lean not run"
    }
   },
   "A42": {
    "nome": "WITNESS",
    "missao": "Construir testemunhas concretas para os produtores",
    "resultado": {
-    "missao": "Construir testemunhas concretas para os produtores",
-    "execucao": "proposta: sem execução determinística; exige matemática nova ou Lean"
+    "J": 64,
+    "witnesses": [
+     {
+      "N": 1,
+      "coefficients": [
+       "0"
+      ],
+      "upper_exact": "1",
+      "upper_decimal_display": 1.0,
+      "tail_moment": "0",
+      "tail_energy": "0"
+     },
+     {
+      "N": 2,
+      "coefficients": [
+       "-3/8",
+       "15/16"
+      ],
+      "upper_exact": "961458778108580731391493811/1647131005879306125077053440",
+      "upper_decimal_display": 0.5837172481586033,
+      "tail_moment": "3/32",
+      "tail_energy": "9/1024"
+     },
+     {
+      "N": 3,
+      "coefficients": [
+       "-3/4",
+       "1",
+       "15/16"
+      ],
+      "upper_exact": "36070064542432430221844344637/100886774110107500160969523200",
+      "upper_decimal_display": 0.35753016052496317,
+      "tail_moment": "1/16",
+      "tail_energy": "1/256"
+     },
+     {
+      "N": 4,
+      "coefficients": [
+       "-13/16",
+       "15/16",
+       "15/16",
+       "1/4"
+      ],
+      "upper_exact": "11247239659319326221385334441/32720034846521351403557683200",
+      "upper_decimal_display": 0.34374167729577104,
+      "tail_moment": "1/32",
+      "tail_energy": "1/1024"
+     },
+     {
+      "N": 5,
+      "coefficients": [
+       "-3/4",
+       "3/4",
+       "7/8",
+       "5/16",
+       "5/16"
+      ],
+      "upper_exact": "2798015488086035909785192081573/8716617283113288013907766804480",
+      "upper_decimal_display": 0.32099785928500435,
+      "tail_moment": "11/192",
+      "tail_energy": "121/36864"
+     },
+     {
+      "N": 6,
+      "coefficients": [
+       "-3/4",
+       "11/16",
+       "3/4",
+       "5/16",
+       "1/2",
+       "0"
+      ],
+      "upper_exact": "12724540841828014113221267215763/40354709644043000064387809280000",
+      "upper_decimal_display": 0.3153173682593045,
+      "tail_moment": "7/320",
+      "tail_energy": "49/102400"
+     }
+    ],
+    "scope": "exact finite upper bounds on DN; no proof of convergence to zero"
    }
   }
  },
@@ -350,7 +661,11 @@
   "A31",
   "A36",
   "A37",
-  "A39"
+  "A38",
+  "A39",
+  "A40",
+  "A41",
+  "A42"
  ],
  "apenas_propostos": [
   "A22",
@@ -364,11 +679,7 @@
   "A32",
   "A33",
   "A34",
-  "A35",
-  "A38",
-  "A40",
-  "A41",
-  "A42"
+  "A35"
  ],
  "certificadores_reaproveitados": {
   "A19": {

@@ -94,6 +94,6 @@ def main():
     print("A22–A42: com execução", exe, "| propostos", 21 - len(exe))
     print("A36:", res["A36"]["resultado"]); print("A30:", res["A30"]["resultado"]["divergem"])
     for k, v in r37["hipoteses_dos_condicionais"].items(): print("A37", k, [h["nome"] + ":" + h["tipo"][:40] for h in v])
-    print("A39:", list(res["A39"]["resultado"]["simbolos_comuns_entre_hipoteses"].items())[:3])
+    print("A39:", res["A39"]["resultado"])
 if __name__ == "__main__":
     sys.exit(main())
