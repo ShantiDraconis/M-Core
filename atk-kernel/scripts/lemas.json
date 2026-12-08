@@ -1,0 +1,251 @@
+{
+ "descricao": "Lemas dos produtores e os testes que o juízo usa. Nenhum estado ou veredicto é registrado aqui: scripts/lemas.py compila os arquivos, lê #print axioms e calcula estado e juízo.",
+ "campos": [
+  "Proposição",
+  "Enunciado Lean (molde)",
+  "Parâmetros",
+  "Margem",
+  "Alcance",
+  "Evidência",
+  "Estado",
+  "Causa",
+  "Dependências",
+  "Prova Lean",
+  "Ligação com o produtor"
+ ],
+ "lemas": [
+  {
+   "id": "RH-L1",
+   "linha": "RH",
+   "molde": "ATK.Lemas.RH.CotaResidual",
+   "prova": null,
+   "causa": "equivalente a RH pela rota própria; aproximação uniforme em ε não provada",
+   "numerico": {
+    "fonte": "numerics/dn_N1500_prec45.csv",
+    "coluna": "D_N",
+    "N": 1500,
+    "proposicao": "D_1500 < 1/100",
+    "limite": "1/100"
+   },
+   "arquivo": "ATK/Lemas/RH/CotaResidual.lean",
+   "nucleo": true,
+   "dependencias": [],
+   "equivalencia_alvo": {
+    "teorema": "ATK.Lemas.RH.cotaResidual_iff_rh",
+    "arquivo": "ATK/Lemas/RH/Reciproca.lean",
+    "julga": "CotaResidual ↔ RiemannHypothesis"
+   },
+   "quantificadores": [
+    {
+     "teorema": "ATK.Lemas.RH.ordem_trocada_falsa",
+     "arquivo": "ATK/Lemas/RH/Quantificadores.lean",
+     "julga": "∀ N ∃ c com ε fixo é falsa (N = 0, D_0 = 1): o ∃ N depende de ε"
+    }
+   ],
+   "dominio": [
+    {
+     "teorema": "ATK.BaezDuarteBridge.integrable_res_sq",
+     "arquivo": "ATK/BaezDuarteBridge.lean",
+     "julga": "integrando de residualSq integrável em (0,∞): sem valor-lixo de Bochner"
+    },
+    {
+     "teorema": "ATK.RiemannFaithful.DN_zero_eq_one",
+     "arquivo": "ATK/RiemannFaithful.lean",
+     "julga": "domínio não degenerado: D_0 = ‖χ‖² = 1"
+    }
+   ]
+  },
+  {
+   "id": "RH-L2",
+   "linha": "RH",
+   "molde": "ATK.Lemas.RH.LimiteDeCota",
+   "prova": "ATK.Lemas.RH.limite_de_cota",
+   "causa": null,
+   "arquivo": "ATK/Lemas/RH/Limite.lean",
+   "dependencias": [
+    "RH-L1"
+   ],
+   "hipoteses": [
+    "RH-L1"
+   ]
+  },
+  {
+   "id": "RH-L3",
+   "linha": "RH",
+   "molde": "ATK.Conditional.Riemann.BaezDuarteCriterion",
+   "prova": "ATK.BaezDuarteBridge.baezDuarteCriterion",
+   "causa": null,
+   "arquivo": "ATK/Lemas/RH/Transferencia.lean",
+   "dependencias": []
+  },
+  {
+   "id": "RH-L4",
+   "linha": "RH",
+   "molde": "ATK.Lemas.RH.Montagem",
+   "prova": "ATK.Lemas.RH.montagem",
+   "causa": null,
+   "arquivo": "ATK/Lemas/RH/Montagem.lean",
+   "dependencias": [
+    "RH-L2",
+    "RH-L3"
+   ],
+   "hipoteses": [
+    "RH-L1"
+   ],
+   "reciproca": {
+    "teorema": "ATK.Lemas.RH.cotaResidual_of_rh",
+    "arquivo": "ATK/Lemas/RH/Reciproca.lean",
+    "julga": "RiemannHypothesis → CotaResidual"
+   }
+  },
+  {
+   "id": "NS-L1",
+   "linha": "NS",
+   "molde": "ATK.NSContinua.energia_decresce",
+   "prova": "ATK.NSContinua.energia_decresce",
+   "causa": null,
+   "arquivo": "ATK/Lemas/NS/Energia.lean",
+   "dependencias": []
+  },
+  {
+   "id": "NS-L2",
+   "linha": "NS",
+   "molde": "ATK.NSContinua.enstrofia_deriv_abs",
+   "prova": "ATK.NSContinua.enstrofia_deriv_abs",
+   "causa": null,
+   "arquivo": "ATK/Lemas/NS/EvolucaoEnstrofia.lean",
+   "dependencias": [
+    "NS-L3"
+   ]
+  },
+  {
+   "id": "NS-L3",
+   "linha": "NS",
+   "molde": "ATK.NSEnergia.termo_enstrofia_le",
+   "prova": "ATK.NSEnergia.termo_enstrofia_le",
+   "causa": null,
+   "arquivo": "ATK/Lemas/NS/Interpolacao.lean",
+   "dependencias": []
+  },
+  {
+   "id": "NS-L4",
+   "linha": "NS",
+   "molde": "ATK.NSPequeno.enstrofia_limitada",
+   "prova": "ATK.NSPequeno.enstrofia_limitada",
+   "causa": null,
+   "arquivo": "ATK/Lemas/NS/DadoPequeno.lean",
+   "dependencias": [
+    "NS-L2"
+   ],
+   "condicao_extra": "dado pequeno: b·M² < a"
+  },
+  {
+   "id": "NS-L5",
+   "linha": "NS",
+   "molde": "ATK.NSCriterio.criterio",
+   "prova": "ATK.NSCriterio.criterio",
+   "causa": null,
+   "arquivo": "ATK/Lemas/NS/Identificacao.lean",
+   "dependencias": []
+  },
+  {
+   "id": "NS-L6",
+   "linha": "NS",
+   "molde": "ATK.Lemas.NS.CotaAPriori",
+   "prova": null,
+   "causa": "supercrítico: y′ ≤ −a·y + b·y³ com ∫y finita não exclui explosão; falta controle além da energia",
+   "arquivo": "ATK/Lemas/NS/CotaGrande.lean",
+   "nucleo": true,
+   "dependencias": [
+    "NS-L1",
+    "NS-L2",
+    "NS-L3",
+    "NS-L5"
+   ],
+   "dominio": [
+    {
+     "teorema": "ATK.LigacaoNS.zero_admissivel",
+     "arquivo": "ATK/LigacaoNS.lean",
+     "julga": "domínio não vazio: dado nulo admissível"
+    },
+    {
+     "teorema": "ATK.LigacaoNS.zero_global",
+     "arquivo": "ATK/LigacaoNS.lean",
+     "julga": "hipótese SmoothOn satisfeita pelo dado nulo"
+    },
+    {
+     "pendente": "enstrophy é sSup: o singleton (unicidade) só existe dentro de NSCriterio.criterio (have hens); exportar como lema"
+    }
+   ],
+   "quantificadores": [
+    {
+     "teorema": "ATK.Lemas.NS.variante_trivial",
+     "arquivo": "ATK/Lemas/NS/Quantificadores.lean",
+     "julga": "com ∃ B depois de ∀ t a cota é trivial: B depende de (u₀, T), não de t"
+    }
+   ]
+  },
+  {
+   "id": "NS-L7",
+   "linha": "NS",
+   "molde": "ATK.Lemas.NS.Fechamento",
+   "prova": "ATK.Lemas.NS.fechamento",
+   "causa": null,
+   "arquivo": "ATK/Lemas/NS/Fechamento.lean",
+   "dependencias": [
+    "NS-L5",
+    "NS-L6"
+   ],
+   "hipoteses": [
+    "NS-L6"
+   ],
+   "reciproca": {
+    "pendente": "ClayStatementA modeloNS → CotaAPriori não formalizada (unicidade + continuidade da enstrofia em [0,T])"
+   }
+  },
+  {
+   "id": "RH-R1",
+   "linha": "RH",
+   "arquivo": "ATK/Lemas/RH/Reciproca.lean",
+   "molde": "RiemannHypothesis → ATK.Lemas.RH.CotaResidual",
+   "prova": "ATK.Lemas.RH.cotaResidual_of_rh",
+   "causa": null,
+   "dependencias": [
+    "RH-L4"
+   ],
+   "veredicto": true
+  },
+  {
+   "id": "RH-Q1",
+   "linha": "RH",
+   "arquivo": "ATK/Lemas/RH/Quantificadores.lean",
+   "molde": "¬ ∀ N, ∃ c, residualSq N c < 1/2",
+   "prova": "ATK.Lemas.RH.ordem_trocada_falsa",
+   "causa": null,
+   "dependencias": [],
+   "veredicto": true
+  },
+  {
+   "id": "NS-Q1",
+   "linha": "NS",
+   "arquivo": "ATK/Lemas/NS/Quantificadores.lean",
+   "molde": "∀ u₀ … ∀ t ∈ [0,T), ∃ B, enstrophy u₀ t ≤ B",
+   "prova": "ATK.Lemas.NS.variante_trivial",
+   "causa": null,
+   "dependencias": [],
+   "veredicto": true
+  }
+ ],
+ "alvos": {
+  "RH": {
+   "enunciado": "RiemannHypothesis"
+  },
+  "NS": {
+   "enunciado": "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS",
+   "fidelidade": {
+    "teorema": "ATK.LigacaoNS.clayA_iff",
+    "arquivo": "ATK/LigacaoNS.lean"
+   }
+  }
+ }
+}
