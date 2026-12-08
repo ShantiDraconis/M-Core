@@ -1,0 +1,122 @@
+{
+ "descricao": "Lemas dos produtores. O estado NÃO é registrado aqui: scripts/lemas.py o calcula compilando cada arquivo e lendo #print axioms.",
+ "campos": [
+  "Proposição",
+  "Enunciado Lean (molde)",
+  "Parâmetros",
+  "Margem",
+  "Alcance",
+  "Evidência",
+  "Estado",
+  "Causa",
+  "Dependências",
+  "Prova Lean",
+  "Ligação com o produtor"
+ ],
+ "lemas": [
+  {
+   "id": "RH-L1",
+   "linha": "RH",
+   "molde": "ATK.Lemas.RH.CotaResidual",
+   "prova": null,
+   "causa": "equivalente a RH pela rota própria; aproximação uniforme em ε não provada",
+   "numerico": {
+    "fonte": "numerics/dn_N1500_prec45.csv",
+    "coluna": "D_N",
+    "N": 1500,
+    "proposicao": "D_1500 < 1/100",
+    "limite": "1/100"
+   },
+   "arquivo": "ATK/Lemas/RH/CotaResidual.lean"
+  },
+  {
+   "id": "RH-L2",
+   "linha": "RH",
+   "molde": "ATK.Lemas.RH.LimiteDeCota",
+   "prova": "ATK.Lemas.RH.limite_de_cota",
+   "causa": null,
+   "arquivo": "ATK/Lemas/RH/Limite.lean"
+  },
+  {
+   "id": "RH-L3",
+   "linha": "RH",
+   "molde": "ATK.Conditional.Riemann.BaezDuarteCriterion",
+   "prova": "ATK.BaezDuarteBridge.baezDuarteCriterion",
+   "causa": null,
+   "arquivo": "ATK/Lemas/RH/Transferencia.lean"
+  },
+  {
+   "id": "RH-L4",
+   "linha": "RH",
+   "molde": "ATK.Lemas.RH.Montagem",
+   "prova": "ATK.Lemas.RH.montagem",
+   "causa": null,
+   "arquivo": "ATK/Lemas/RH/Montagem.lean"
+  },
+  {
+   "id": "RH-L1x",
+   "linha": "RH",
+   "molde": "ATK.Lemas.RH.CotaResidual",
+   "prova": "ATK.Lemas.RH.cotaResidual_externa",
+   "causa": null,
+   "externo": "lsernau/grh-lean@72fead10",
+   "arquivo": "ATK/Lemas/RH/CotaResidualExterna.lean"
+  },
+  {
+   "id": "NS-L1",
+   "linha": "NS",
+   "molde": "ATK.NSContinua.energia_decresce",
+   "prova": "ATK.NSContinua.energia_decresce",
+   "causa": null,
+   "arquivo": "ATK/Lemas/NS/Energia.lean"
+  },
+  {
+   "id": "NS-L2",
+   "linha": "NS",
+   "molde": "ATK.NSContinua.enstrofia_deriv_abs",
+   "prova": "ATK.NSContinua.enstrofia_deriv_abs",
+   "causa": null,
+   "arquivo": "ATK/Lemas/NS/EvolucaoEnstrofia.lean"
+  },
+  {
+   "id": "NS-L3",
+   "linha": "NS",
+   "molde": "ATK.NSEnergia.termo_enstrofia_le",
+   "prova": "ATK.NSEnergia.termo_enstrofia_le",
+   "causa": null,
+   "arquivo": "ATK/Lemas/NS/Interpolacao.lean"
+  },
+  {
+   "id": "NS-L4",
+   "linha": "NS",
+   "molde": "ATK.NSPequeno.enstrofia_limitada",
+   "prova": "ATK.NSPequeno.enstrofia_limitada",
+   "causa": null,
+   "arquivo": "ATK/Lemas/NS/DadoPequeno.lean"
+  },
+  {
+   "id": "NS-L5",
+   "linha": "NS",
+   "molde": "ATK.NSCriterio.criterio",
+   "prova": "ATK.NSCriterio.criterio",
+   "causa": null,
+   "arquivo": "ATK/Lemas/NS/Identificacao.lean"
+  },
+  {
+   "id": "NS-L6",
+   "linha": "NS",
+   "molde": "ATK.Lemas.NS.CotaAPriori",
+   "prova": null,
+   "causa": "supercrítico: y′ ≤ −a·y + b·y³ com ∫y finita não exclui explosão; falta controle além da energia",
+   "arquivo": "ATK/Lemas/NS/CotaGrande.lean"
+  },
+  {
+   "id": "NS-L7",
+   "linha": "NS",
+   "molde": "ATK.Lemas.NS.Fechamento",
+   "prova": "ATK.Lemas.NS.fechamento",
+   "causa": null,
+   "arquivo": "ATK/Lemas/NS/Fechamento.lean"
+  }
+ ]
+}
