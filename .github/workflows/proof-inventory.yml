@@ -8,6 +8,8 @@ name: Proof inventory
 
 on:
   push:
+    # branches produtores/** usam atk-produtores-modulos.yml (só os módulos alterados)
+    branches-ignore: ['produtores/**']
     paths:
       - '**/*.lean'
       - 'lakefile.*'

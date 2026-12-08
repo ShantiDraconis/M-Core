@@ -2,6 +2,8 @@ name: ATK kernel check (lemas + condicionais)
 
 on:
   push:
+    # branches produtores/** usam atk-produtores-modulos.yml (só os módulos alterados)
+    branches-ignore: ['produtores/**']
     paths:
       - 'atk-kernel/**'
       - '.github/workflows/atk-kernel.yml'
