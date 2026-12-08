@@ -6,7 +6,7 @@ Uso (de dentro de atk-kernel/):
 
 Tudo roda numa CÓPIA descartável de atk-kernel; nenhum arquivo versionado é alterado.
 Os registros são regenerados antes de os agentes SDX os lerem. Com repositórios Git, também
-varre todas as branches (closure.varrer). Nenhum Lean é executado aqui e nada certifica:
+varre todas as branches (closure.varrer) e monta o grafo de nós (nos.py). Nenhum Lean é executado aqui e nada certifica:
 o estado vem de scripts/universal_green.py.
 """
 import json
@@ -74,11 +74,22 @@ def main(repos):
         except Exception as e:  # repositório sem .lean ou ilegível: registrar e seguir
             varredura.append({"repo": os.path.basename(repo), "erro": type(e).__name__})
 
+    grafo = None
+    if repos:
+        import nos
+        g = nos.analisar(repos)
+        linhas = ("RH", "Beal", "NS", "PNP", "Hodge", "BSD", "YM")
+        grafo = {"arquivos_lean_distintos": g["arquivos"], "por_linha": {l: {
+            "sem_argumentos": sum(x["linha"] == l for x in g["diretos"]),
+            "rotas_fechaveis": sum(x["linha"] == l for x in g["fechaveis"]),
+            "fechaveis_sem_prova_externa": sum(x["linha"] == l and not x["depende_de_prova_externa"] for x in g["fechaveis"]),
+            "rotas_com_uma_premissa_aberta": sum(x["linha"] == l for x in g["uma_aberta"])} for l in linhas},
+            "detalhe": g}
     falhas = sorted(a for a, c in exec_.items() if c)
     print(json.dumps({"arquiteto": "SHANTI DRACONIS", "auditor": auditor, "plano": estado.get("FINAL_ROOT_TRUE"),
                       "portoes": estado.get("FINAL_ROOT_GREEN"), "fechamento": estado.get("CLOSED_MATH_TRUE"),
                       "executados": len(exec_), "falhas": falhas,
-                      "pacotes_sem_executor_de_IA": fila, "varredura": varredura,
+                      "pacotes_sem_executor_de_IA": fila, "varredura": varredura, "nos": grafo,
                       "lean_executado": False, "certificado_emitido": False}, ensure_ascii=False, indent=1))
     return 1 if falhas else 0
 
