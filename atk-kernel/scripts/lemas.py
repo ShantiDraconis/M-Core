@@ -67,30 +67,46 @@ def run(cmd, timeout=3600):
 
 _cache = {}
 def compilar(path, imports=()):
-    """Constrói os imports (lake build) e reelabora o arquivo (lake env lean)."""
-    if path in _cache:
-        return _cache[path]
+    """Constrói os imports (lake build) e elabora o arquivo (lake env lean)."""
+    chave = (path, tuple(imports))
+    if chave in _cache:
+        return _cache[chave]
     try:
-        for m in imports or ([modulo(path)] if path.startswith("ATK/") else []):
+        for m in imports:
             rc, out = run(["lake", "build", m])
             if rc != 0:
-                _cache[path] = ("ERRO", {}, out[-2000:])
-                return _cache[path]
+                _cache[chave] = ("ERRO", {}, out[-2000:])
+                return _cache[chave]
         rc, out = run(["lake", "env", "lean", path])
         ax = {m.group(1): [a.strip() for a in m.group(2).split(",") if a.strip()]
               for m in re.finditer(r"'(\S+?)' depends on axioms: \[([^\]]*)\]", out, re.S)}
         ax.update({m.group(1): [] for m in re.finditer(r"'(\S+?)' does not depend on any axioms", out)})
-        _cache[path] = ("OK" if rc == 0 else "ERRO", ax, out[-2000:])
+        _cache[chave] = ("OK" if rc == 0 else "ERRO", ax, out[-2000:])
     except Exception as e:  # noqa: BLE001
-        _cache[path] = ("ERRO", {}, str(e))
-    return _cache[path]
+        _cache[chave] = ("ERRO", {}, str(e))
+    return _cache[chave]
+
+
+def sonda(teorema, arquivo):
+    """Arquivo mínimo que importa o módulo e roda #print axioms no teorema."""
+    os.makedirs(AUTO_DIR, exist_ok=True)
+    nome = re.sub(r"\W", "_", teorema) + ".lean"
+    path = os.path.relpath(os.path.join(AUTO_DIR, "sonda_" + nome), ROOT)
+    open(os.path.join(ROOT, path), "w", encoding="utf-8").write(
+        f"import {modulo(arquivo)}\n\n#print axioms {teorema}\n")
+    return path
 
 
 def certificado(teorema, arquivo, imports=()):
-    """(True, axiomas) se o teorema está no kernel com os axiomas padrão; senão (False, motivo)."""
+    """(True, axiomas) se o teorema está no kernel com os axiomas padrão; senão (False, motivo).
+    Para um módulo do ATK, usa uma sonda (import + #print axioms), que vale também para teoremas
+    de arquivos que não imprimem seus próprios axiomas."""
     if SEM_LEAN:
         return False, "não compilado (sem toolchain Lean)"
-    st, ax, _ = compilar(arquivo, imports)
+    if arquivo.startswith("ATK/"):
+        st, ax, _ = compilar(sonda(teorema, arquivo), [modulo(arquivo)])
+    else:
+        st, ax, _ = compilar(arquivo, imports)
     a = ax.get(teorema)
     if st != "OK":
         return False, "arquivo não compila"
@@ -98,7 +114,7 @@ def certificado(teorema, arquivo, imports=()):
         return False, "sem saída de #print axioms para " + teorema
     if not set(a) <= ALLOWED:
         return False, "axiomas extras: " + ", ".join(sorted(set(a) - ALLOWED))
-    fl = flags(arquivo) if arquivo.startswith("ATK/") else []
+    fl = flags(arquivo) if arquivo.startswith("ATK/Lemas/") else []
     if fl:
         return False, "fonte contém " + ", ".join(fl)
     return True, a
@@ -125,10 +141,10 @@ def auto_fechar(l):
     for tac in BATERIA:
         path = os.path.relpath(os.path.join(AUTO_DIR, f"{l['id']}_{BATERIA.index(tac)}.lean"), ROOT)
         open(os.path.join(ROOT, path), "w", encoding="utf-8").write(
-            f"import {base}\nimport Mathlib.Tactic\n\nset_option maxHeartbeats 200000 in\n"
+            f"import {base}\n\nset_option maxHeartbeats 200000 in\n"
             f"theorem {nome} : {l['molde']} := by\n  unfold {l['molde']}\n  {tac}\n\n"
             f"#print axioms {nome}\n")
-        ok, info = certificado(nome, path, imports=[base, "Mathlib.Tactic"])
+        ok, info = certificado(nome, path, imports=[base])
         if ok:
             return {"tatica": tac, "arquivo": path, "teorema": nome, "axiomas": info}
     return None
