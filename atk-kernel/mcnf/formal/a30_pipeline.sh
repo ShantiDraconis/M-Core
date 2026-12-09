@@ -15,6 +15,7 @@ auditor=$!
 trap 'kill "$auditor" 2>/dev/null || true' EXIT
 trap 'exit 143' TERM INT
 sh atk-kernel/mcnf/formal/verify.sh
+lean atk-kernel/mcnf/MCNF.lean
 lean atk-kernel/mcnf/formal/FederatedConvergence.lean
 lean atk-kernel/mcnf/formal/DiscreteExclusion.lean
 node atk-kernel/mcnf/formal/proof_synthesis.mjs

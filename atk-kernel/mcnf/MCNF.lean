@@ -67,3 +67,27 @@ theorem green_requires_producer (l : TerminalLine) (h : l.status = LineStatus.gr
   · simp [hp] at h
 
 end MCNF
+
+namespace MCNF
+
+/-- Evidence-bearing gate: unlike Boolean records, this requires actual inhabitants. -/
+structure CertifiedLine (Target Fidelity : Prop) where
+  producer : Target
+  faithful : Fidelity
+
+theorem certifiedLine_iff (Target Fidelity : Prop) :
+    Nonempty (CertifiedLine Target Fidelity) ↔ Target ∧ Fidelity := by
+  constructor
+  · rintro ⟨h⟩
+    exact ⟨h.producer, h.faithful⟩
+  · rintro ⟨hT, hF⟩
+    exact ⟨⟨hT, hF⟩⟩
+
+theorem certifiedLine_no_false_target (Fidelity : Prop) :
+    ¬ Nonempty (CertifiedLine False Fidelity) := by
+  rintro ⟨h⟩
+  exact h.producer
+
+end MCNF
+#print axioms MCNF.certifiedLine_iff
+#print axioms MCNF.certifiedLine_no_false_target
