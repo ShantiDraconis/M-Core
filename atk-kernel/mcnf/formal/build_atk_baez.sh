@@ -16,7 +16,7 @@ export LEAN_NUM_THREADS=2
 lean --version
 if [ ! -f lake-manifest.json ]; then retry lake update; fi
 retry lake exe cache get
-lake build ATK.BaezDuarteBridge ATK.GramBaezDuarte ATK.GramExato ATK.ErrosGram > /data/formal/atk/baez-build.log 2>&1 || { tail -80 /data/formal/atk/baez-build.log; exit 1; }
+lake build ATK.BaezDuarteBridge ATK.GramBaezDuarte ATK.GramExato ATK.ErrosGram ATK.LeisDeGanho > /data/formal/atk/baez-build.log 2>&1 || { tail -80 /data/formal/atk/baez-build.log; exit 1; }
 tail -10 /data/formal/atk/baez-build.log
 cat > /data/formal/atk/BaezAudit.lean <<'EOF'
 import ATK.BaezDuarteBridge
@@ -39,3 +39,5 @@ cat /data/formal/atk/baez-audit.log
 grep -Fx "'audited_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]" /data/formal/atk/baez-audit.log
 if grep -E 'sorryAx|error:|warning:' /data/formal/atk/baez-audit.log; then exit 1; fi
 echo BAEZ_AND_GRAM_AUDIT_COMPLETED_O1_OPEN
+
+node /app/atk-kernel/mcnf/formal/terminal_search.mjs
