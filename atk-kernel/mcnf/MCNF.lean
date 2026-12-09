@@ -91,3 +91,25 @@ theorem certifiedLine_no_false_target (Fidelity : Prop) :
 end MCNF
 #print axioms MCNF.certifiedLine_iff
 #print axioms MCNF.certifiedLine_no_false_target
+
+namespace MCNF
+inductive Domain where
+  | rh | grh | ns | ym | hodge | bsd | pnp | beal | mcnf | atk | poincare
+  deriving DecidableEq, Repr
+
+/-- The scope is fixed by the caller; evidence must inhabit each indexed target. -/
+def RootEvidence (Target Fidelity : Domain → Prop) : Prop :=
+  ∀ d : Domain, Nonempty (CertifiedLine (Target d) (Fidelity d))
+
+theorem root_requires_every_target {T F : Domain → Prop} (h : RootEvidence T F) :
+    ∀ d, T d ∧ F d := by
+  intro d
+  exact (certifiedLine_iff (T d) (F d)).mp (h d)
+
+theorem root_blocked_by_refutation {T F : Domain → Prop} (d : Domain) (hn : ¬ T d) :
+    ¬ RootEvidence T F := by
+  intro h
+  exact hn ((root_requires_every_target h d).1)
+end MCNF
+#print axioms MCNF.root_requires_every_target
+#print axioms MCNF.root_blocked_by_refutation
