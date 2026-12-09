@@ -4,6 +4,7 @@ cd /app
 mkdir -p /data/formal/a30
 node atk-kernel/mcnf/formal/a30.mjs preflight
 node atk-kernel/mcnf/formal/universal_root_scope.mjs
+node atk-kernel/mcnf/formal/universal_obligations.mjs
 node atk-kernel/mcnf/formal/cognitive_core.mjs
 node atk-kernel/mcnf/formal/cognitive_extensions.mjs
 node atk-kernel/mcnf/formal/uire.mjs
