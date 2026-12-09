@@ -20,6 +20,7 @@ build=$!
  node atk-kernel/mcnf/formal/scan_inventory.mjs &&
  node atk-kernel/mcnf/formal/dependency_candidates.mjs &&
  node atk-kernel/mcnf/formal/root_review_queue.mjs &&
+ node atk-kernel/mcnf/formal/cognitive_decision.mjs &&
  node atk-kernel/mcnf/formal/terminal_dispatch.mjs &&
  node atk-kernel/mcnf/guided_batch.mjs
 ) &
