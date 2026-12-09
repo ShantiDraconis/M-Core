@@ -16,7 +16,7 @@ sh atk-kernel/mcnf/formal/verify.sh
 lean atk-kernel/mcnf/formal/FederatedConvergence.lean
 lean atk-kernel/mcnf/formal/DiscreteExclusion.lean
 node atk-kernel/mcnf/formal/proof_synthesis.mjs
-sh atk-kernel/mcnf/formal/build_library.sh &
+(sh atk-kernel/mcnf/formal/build_library.sh && node atk-kernel/mcnf/formal/uire_checks.mjs) &
 build=$!
 (
  node atk-kernel/mcnf/formal/scan_inventory.mjs &&
