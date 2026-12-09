@@ -41,3 +41,7 @@ if grep -E 'sorryAx|error:|warning:' /data/formal/atk/baez-audit.log; then exit 
 echo BAEZ_AND_GRAM_AUDIT_COMPLETED_O1_OPEN
 
 node /app/atk-kernel/mcnf/formal/terminal_search.mjs
+
+cd /app/atk-kernel
+lake build ATK.LeisDeGanho ATK.BealCompleto ATK.BSDRefinada ATK.AtaqueNS ATK.AtaquePvsNP
+node /app/atk-kernel/mcnf/formal/a55_target_probes.mjs
