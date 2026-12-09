@@ -29,8 +29,11 @@ WORKDIR /home/lean/grh-source/grh-compact
 COPY --chown=lean:lean railway/grh-preflight.py /tmp/grh-preflight.py
 COPY --chown=lean:lean railway/GRHAudit.lean ./GRHAudit.lean
 RUN python3 /tmp/grh-preflight.py && mkdir -p .lake/packages && ln -s /home/lean/mathlib .lake/packages/mathlib && for d in /home/lean/mathlib/.lake/packages/*; do ln -s "$d" ".lake/packages/$(basename "$d")"; done
-# A bounded first attempt, not a promise that 45 minutes suffices.
-RUN sha256sum lean-toolchain lakefile.toml lake-manifest.json > /tmp/grh-pins.sha256 && timeout -k 15 2700 lake build Main && timeout 120 lake env lean GRHAudit.lean | tee /tmp/grh-axioms.log && python3 /tmp/grh-preflight.py /tmp/grh-axioms.log && sha256sum -c /tmp/grh-pins.sha256 && echo GRH_MAIN_BUILD_AND_AXIOMS_PASS > /tmp/grh-result.txt
+# Extended opt-in recovery path. Preserve the pinned dependency cache and bounded execution.
+# Each completed layer is independently reusable if the builder retains its cache.
+RUN sha256sum lean-toolchain lakefile.toml lake-manifest.json > /tmp/grh-pins.sha256 && timeout -k 15 5400 lake build Lib && sha256sum -c /tmp/grh-pins.sha256 && echo GRH_LIB_BUILD_PASS
+RUN timeout -k 15 5400 lake build Main && sha256sum -c /tmp/grh-pins.sha256 && echo GRH_MAIN_BUILD_PASS
+RUN timeout 120 lake env lean GRHAudit.lean | tee /tmp/grh-axioms.log && python3 /tmp/grh-preflight.py /tmp/grh-axioms.log && sha256sum -c /tmp/grh-pins.sha256 && echo GRH_MAIN_BUILD_AND_AXIOMS_PASS > /tmp/grh-result.txt
 
 # Only a tiny audit report reaches runtime; no Lean worker runs there.
 FROM debian:bookworm-slim
