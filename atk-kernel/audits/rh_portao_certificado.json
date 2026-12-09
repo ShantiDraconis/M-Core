@@ -1,0 +1,142 @@
+{
+ "emitido_em": "2026-12-09T13:40:30+00:00",
+ "escopo": "portão terminal da linha RH do M-Core (ATK/Terminal/RH.lean) compilado e instalado localmente",
+ "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+ "lean_toolchain": "leanprover/lean4:v4.35.0",
+ "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+ "prova_externa": {
+  "repo": "lsernau/grh-lean",
+  "rev": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "modulo": "Main",
+  "teorema": "riemannHypothesis : RiemannHypothesis"
+ },
+ "base_mcore": {
+  "branch": "lemas/produtores-rh-ns",
+  "commit": "1fea7f585f27c0c7b271f8d111ac0a53cc17f398"
+ },
+ "maquina": {
+  "cpus": 2,
+  "sistema": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39"
+ },
+ "compilacao": {
+  "etapa_A": {
+   "inicio": "2026-12-08T23:25:44Z",
+   "descricao": "ATK (cadeia do portão, HerancaRH parcial, lemas) + Mathlib inteira, do código-fonte"
+  },
+  "etapa_B": {
+   "inicio": "2026-12-09T05:41:03Z",
+   "descricao": "prova externa (803 módulos) + ATK.Terminal.RH + RH-L1x",
+   "resultado": "Build completed successfully (9898 jobs)"
+  },
+  "erros": 0,
+  "origem_dependencias": "clones rasos por git no commit exato do lake-manifest; cache da Mathlib inacessível pelo proxy, Mathlib compilada do código-fonte"
+ },
+ "axiomas_permitidos": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "axiomas_kernel": {
+  "ATK.Terminal.RH.produtor": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ATK.Terminal.RH.terminal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ATK.Lemas.RH.cotaResidual_externa": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "instalador": "INSTALADO — ATK.Terminal.RH.terminal : _root_.RiemannHypothesis (axiomas [propext, Classical.choice, Quot.sound])",
+ "universal_green_local": {
+  "UNIVERSAL_GREEN": false,
+  "UNIVERSAL_GREEN_FIEL": false,
+  "FINAL_ROOT": null,
+  "CLOSED_MATH": false,
+  "LINES_GREEN": "1/7",
+  "RESOLVED": "1/7",
+  "REFUTED": 0,
+  "INCONSISTENT": 0,
+  "BRIDGES_IN_KERNEL": "3/6",
+  "PRODUCERS_OPEN": "8/8",
+  "LINKINGS_OPEN": "3/5",
+  "SUBGATES_GREEN": "0/2"
+ },
+ "linha_RH": {
+  "id": "RH",
+  "problem": "Riemann",
+  "faithful": true,
+  "statement": "RiemannHypothesis",
+  "green": true,
+  "gate": {
+   "file": "ATK/Terminal/RH.lean",
+   "theorem": "ATK.Terminal.RH.terminal",
+   "present": true,
+   "compiled": true,
+   "literal": true,
+   "certified": true,
+   "flags": [],
+   "typed": true,
+   "ok": true,
+   "reason": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "estado": "PROVADA",
+  "refutation_gate": {
+   "file": "ATK/Terminal/RHRefutacao.lean",
+   "theorem": "ATK.Terminal.RHRefutacao.refutacao",
+   "present": false,
+   "compiled": false,
+   "literal": false,
+   "certified": false,
+   "flags": [],
+   "typed": false,
+   "ok": false,
+   "reason": "portão ausente (nenhuma prova sem hipóteses foi fornecida)",
+   "axioms": null
+  },
+  "refutation_meaning": "um zero não trivial fora da reta crítica (RH falsa)",
+  "bridges": [
+   {
+    "id": "B1",
+    "status": "PROVADA_NO_KERNEL"
+   }
+  ],
+  "obligations": [
+   {
+    "id": "O1m",
+    "status": "OPEN_MATH"
+   }
+  ],
+  "producer": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+  "producer_equivalence": "ATK.NecessidadeRH.rh_iff_DN",
+  "linking": null,
+  "subgates": [],
+  "full_rule": null
+ },
+ "sha256": {
+  "ATK/Terminal/RH.lean": "1c9e9ba2da7361761f07f2e3eec6174e4cb1d0e754e829b6277067864cf993e2",
+  "ATK/Lemas/RH/CotaResidualExterna.lean": "505453687d79a512bcc8f1d6de38adfc68e83e00a8d020556d7af8cfc05dfa45",
+  "ATK/Lemas/RH/Reciproca.lean": "7cb4d523a791c72e62b9f5898427a1b2e93ba17a47ff158a1fda82b42fffb7c5",
+  "ATK.lean": "e775d24299476029f4079a7bf537683d759da27b6aa43b2351f5f350ea63eedf",
+  "scripts/expected_theorems.txt": "ad6e6565934339d506269c24c2c1d02ca360fa8f331ca87e03a4c22332fc5311",
+  "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+  "lakefile.toml": "c353042a943403e217b3b8ef935b38f6a95176c903f56eb3b23ac0bad14967af",
+  "lake-manifest.json": "e483ded8f615ab603fef064576301a4db0aeaec822e0bc7b55cf861cbb712bab"
+ },
+ "nao_feito": [
+  "HerancaRH: não compilado (depende de ATK.DeltaCertificado, certificado numérico que passa de 8 min por arquivo)",
+  "CI oficial: GitHub Actions bloqueado (startup_failure); o cálculo acima é local, com os mesmos scripts",
+  "obligations.json: status de O1m continua OPEN_MATH (campo digitado; não alterado por regra do projeto)"
+ ]
+}
