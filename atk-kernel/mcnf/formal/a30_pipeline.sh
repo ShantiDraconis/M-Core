@@ -19,7 +19,7 @@ lean atk-kernel/mcnf/MCNF.lean
 lean atk-kernel/mcnf/formal/FederatedConvergence.lean
 lean atk-kernel/mcnf/formal/DiscreteExclusion.lean
 node atk-kernel/mcnf/formal/proof_synthesis.mjs
-(sh atk-kernel/mcnf/formal/build_library.sh && node atk-kernel/mcnf/formal/uire_checks.mjs && node atk-kernel/mcnf/formal/uire_goals.mjs && node atk-kernel/mcnf/formal/uire_resolve.mjs && node atk-kernel/mcnf/formal/typed_expression_agent.mjs && node atk-kernel/mcnf/formal/implicit_terminal_agent.mjs) &
+(sh atk-kernel/mcnf/formal/build_library.sh && lake env lean formal/F06Cancellation.lean && node atk-kernel/mcnf/formal/a56.mjs atk-kernel/mcnf/formal/a56_jobs.json && node atk-kernel/mcnf/formal/uire_checks.mjs && node atk-kernel/mcnf/formal/uire_goals.mjs && node atk-kernel/mcnf/formal/uire_resolve.mjs && node atk-kernel/mcnf/formal/typed_expression_agent.mjs && node atk-kernel/mcnf/formal/implicit_terminal_agent.mjs) &
 build=$!
 (
  node atk-kernel/mcnf/formal/scan_inventory.mjs &&
