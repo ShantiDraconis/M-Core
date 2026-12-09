@@ -3,6 +3,7 @@ set -eu
 cd /app
 mkdir -p /data/formal/a30
 node atk-kernel/mcnf/formal/a30.mjs preflight
+node atk-kernel/mcnf/formal/federation_preflight.mjs atk-kernel/mcnf/formal/public_bridge_sources.json
 node atk-kernel/mcnf/formal/a30.mjs parallel &
 auditor=$!
 trap 'kill "$auditor" 2>/dev/null || true' EXIT
