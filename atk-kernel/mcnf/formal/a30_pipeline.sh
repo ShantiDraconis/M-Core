@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+cd /app
+mkdir -p /data/formal/a30
+node atk-kernel/mcnf/formal/a30.mjs preflight
+node atk-kernel/mcnf/formal/a30.mjs parallel &
+auditor=$!
+trap 'kill "$auditor" 2>/dev/null || true' EXIT
+trap 'exit 143' TERM INT
+sh atk-kernel/mcnf/formal/verify.sh
+node atk-kernel/mcnf/formal/scan_inventory.mjs
+node atk-kernel/mcnf/formal/dependency_candidates.mjs
+node atk-kernel/mcnf/formal/root_review_queue.mjs
+sh atk-kernel/mcnf/formal/build_library.sh
+node atk-kernel/mcnf/guided_batch.mjs
