@@ -4,6 +4,7 @@ const dir='/data/formal/cognitive';mkdirSync(dir,{recursive:true});
 const file=dir+'/decisions.json';let state={actions:{},history:[]};
 try{state=JSON.parse(readFileSync(file,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
 const actions=[
+{id:'symbolic_generation',file:'cognitive_generate.mjs',priority:4},
 {id:'synthesis',file:'proof_synthesis.mjs',priority:3},
 {id:'dependencies',file:'dependency_candidates.mjs',priority:2},
 {id:'review',file:'root_review_queue.mjs',priority:1}
@@ -13,7 +14,7 @@ for(let step=0;step<actions.length;step++){
  const score=a=>a.priority+2/(1+(state.actions[a.id]?.attempts||0))-(state.actions[a.id]?.failures||0);
  const a=actions.filter(a=>!completed.has(a.id)).sort((a,b)=>score(b)-score(a))[0];
  completed.add(a.id);
- const r=spawnSync(process.execPath,['atk-kernel/mcnf/formal/'+a.file],{encoding:'utf8',timeout:120000,maxBuffer:8388608});
+ const r=spawnSync(process.execPath,['atk-kernel/mcnf/formal/'+a.file],{encoding:'utf8',timeout:480000,maxBuffer:8388608});
  const old=state.actions[a.id]||{attempts:0,failures:0};
  state.actions[a.id]={attempts:old.attempts+1,failures:old.failures+(r.status===0?0:1)};
  const event={action:a.id,score:score(a),exit:r.status,operational_success:r.status===0,mathematical_truth:'UNKNOWN',terminal_certificate:false};
