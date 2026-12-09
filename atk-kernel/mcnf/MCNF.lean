@@ -129,3 +129,16 @@ theorem root_blocked_by_missing_fidelity {T F : Domain → Prop} (d : Domain) (h
 end MCNF
 #print axioms MCNF.rootEvidence_iff
 #print axioms MCNF.root_blocked_by_missing_fidelity
+
+namespace MCNF
+/-- A candidate must imply the fixed target; proving an unrelated proposition is insufficient. -/
+def TransportEvidence (Candidate Target : Prop) : Prop := Candidate ∧ (Candidate → Target)
+theorem transport_sound {C T : Prop} (h : TransportEvidence C T) : T := h.2 h.1
+theorem transport_root {C T F : Domain → Prop}
+    (h : ∀ d, TransportEvidence (C d) (T d) ∧ F d) : RootEvidence T F := by
+  apply (rootEvidence_iff T F).mpr
+  intro d
+  exact ⟨transport_sound (h d).1, (h d).2⟩
+end MCNF
+#print axioms MCNF.transport_sound
+#print axioms MCNF.transport_root
