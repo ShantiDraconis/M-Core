@@ -8,8 +8,17 @@ auditor=$!
 trap 'kill "$auditor" 2>/dev/null || true' EXIT
 trap 'exit 143' TERM INT
 sh atk-kernel/mcnf/formal/verify.sh
-node atk-kernel/mcnf/formal/scan_inventory.mjs
-node atk-kernel/mcnf/formal/dependency_candidates.mjs
-node atk-kernel/mcnf/formal/root_review_queue.mjs
-sh atk-kernel/mcnf/formal/build_library.sh
-node atk-kernel/mcnf/guided_batch.mjs
+sh atk-kernel/mcnf/formal/build_library.sh &
+build=$!
+(
+ node atk-kernel/mcnf/formal/scan_inventory.mjs &&
+ node atk-kernel/mcnf/formal/dependency_candidates.mjs &&
+ node atk-kernel/mcnf/formal/root_review_queue.mjs &&
+ node atk-kernel/mcnf/guided_batch.mjs
+) &
+research=$!
+bs=0; rs=0
+wait "$build" || bs=$?
+wait "$research" || rs=$?
+printf 'PARALLEL_STAGE_RESULTS build=%s research=%s\n' "$bs" "$rs"
+[ "$bs" -eq 0 ] && [ "$rs" -eq 0 ]
