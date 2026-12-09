@@ -27,3 +27,12 @@ else
   cat /data/formal/atk/p04-pilot.log
   echo P04_FIRST_TYPE_BLOCKED
 fi
+
+if grep -q P04_FIRST_TYPE_BLOCKED /data/formal/atk/p04-pilot.log; then exit 1; fi
+if lake env lean mcnf/formal/P04Group01.lean > /data/formal/atk/p04-group01.log 2>&1; then
+ cat /data/formal/atk/p04-group01.log
+ echo P04_GROUP01_EXTRACTED
+else
+ cat /data/formal/atk/p04-group01.log
+ echo P04_GROUP01_BLOCKED
+fi
