@@ -18,7 +18,7 @@ run_cmd do
   let env ← getEnv
   let some ci := env.find? `ATK.TranscodificadoresFC.encFC_nil | throwError "P04 declaration missing"
   logInfo m!"P04_TYPE_DEPS {ci.name}: {(p04Constants ci.type).eraseDups}"
-  match ci.value? with
+  match ci.value? (allowOpaque := true) with
   | some v => logInfo m!"P04_BODY_DEPS {ci.name}: {(p04Constants v).eraseDups}"
   | none => throwError "P04 body unavailable"
 
@@ -28,7 +28,7 @@ run_cmd do
   let env ← getEnv
   let some ci := env.find? `ATK.TranscodificadoresFC.encFC_cons | throwError "P04 declaration missing"
   logInfo m!"P04_TYPE_DEPS {ci.name}: {(p04Constants ci.type).eraseDups}"
-  match ci.value? with
+  match ci.value? (allowOpaque := true) with
   | some v => logInfo m!"P04_BODY_DEPS {ci.name}: {(p04Constants v).eraseDups}"
   | none => throwError "P04 body unavailable"
 
@@ -38,7 +38,7 @@ run_cmd do
   let env ← getEnv
   let some ci := env.find? `ATK.TranscodificadoresFC.length_encFC | throwError "P04 declaration missing"
   logInfo m!"P04_TYPE_DEPS {ci.name}: {(p04Constants ci.type).eraseDups}"
-  match ci.value? with
+  match ci.value? (allowOpaque := true) with
   | some v => logInfo m!"P04_BODY_DEPS {ci.name}: {(p04Constants v).eraseDups}"
   | none => throwError "P04 body unavailable"
 
@@ -48,7 +48,7 @@ run_cmd do
   let env ← getEnv
   let some ci := env.find? `ATK.TranscodificadoresFC.encFCPar_eq | throwError "P04 declaration missing"
   logInfo m!"P04_TYPE_DEPS {ci.name}: {(p04Constants ci.type).eraseDups}"
-  match ci.value? with
+  match ci.value? (allowOpaque := true) with
   | some v => logInfo m!"P04_BODY_DEPS {ci.name}: {(p04Constants v).eraseDups}"
   | none => throwError "P04 body unavailable"
 
@@ -58,6 +58,6 @@ run_cmd do
   let env ← getEnv
   let some ci := env.find? `ATK.TranscodificadoresFC.delimit_encFC_nil | throwError "P04 declaration missing"
   logInfo m!"P04_TYPE_DEPS {ci.name}: {(p04Constants ci.type).eraseDups}"
-  match ci.value? with
+  match ci.value? (allowOpaque := true) with
   | some v => logInfo m!"P04_BODY_DEPS {ci.name}: {(p04Constants v).eraseDups}"
   | none => throwError "P04 body unavailable"
