@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "agents": {
+    "A31": "federation",
+    "A32": "privacy",
+    "A33": "cross_repository_proofs",
+    "A34": "toolchain",
+    "A35": "provenance",
+    "A36": "export"
+  },
+  "defaults": {
+    "private_execution": "isolated",
+    "private_network": "deny_by_default",
+    "public_export": "deny_by_default",
+    "source_execution": "review_required",
+    "certificate": "fail_closed"
+  },
+  "rules": [
+    "Never place private source, names, paths, hashes or logs in public artifacts.",
+    "No credentials in source or command arguments.",
+    "Separate workspaces, caches and logs by visibility and toolchain.",
+    "Private dependencies taint derived evidence until authorized review.",
+    "Only exact pinned source revisions are eligible for verification."
+  ]
+}
