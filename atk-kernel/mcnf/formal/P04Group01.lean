@@ -17,9 +17,9 @@ private def p04Constants : Expr → List Name
 run_cmd do
   let env ← getEnv
   let some ci := env.find? `ATK.TranscodificadoresFC.encFC_nil | throwError "P04 declaration missing"
-  logInfo m!"P04_TYPE_DEPS {ci.name}: {(p04Constants ci.type).eraseDups}"
+  logInfo m!"P04_TYPE_DEPS {ci.name}: {(String.intercalate "," ((p04Constants ci.type).eraseDups.map Name.toString))}"
   match ci.value? (allowOpaque := true) with
-  | some v => logInfo m!"P04_BODY_DEPS {ci.name}: {(p04Constants v).eraseDups}"
+  | some v => logInfo m!"P04_BODY_DEPS {ci.name}: {(String.intercalate "," ((p04Constants v).eraseDups.map Name.toString))}"
   | none => throwError "P04 body unavailable"
 
 #check @ATK.TranscodificadoresFC.encFC_cons
@@ -27,9 +27,9 @@ run_cmd do
 run_cmd do
   let env ← getEnv
   let some ci := env.find? `ATK.TranscodificadoresFC.encFC_cons | throwError "P04 declaration missing"
-  logInfo m!"P04_TYPE_DEPS {ci.name}: {(p04Constants ci.type).eraseDups}"
+  logInfo m!"P04_TYPE_DEPS {ci.name}: {(String.intercalate "," ((p04Constants ci.type).eraseDups.map Name.toString))}"
   match ci.value? (allowOpaque := true) with
-  | some v => logInfo m!"P04_BODY_DEPS {ci.name}: {(p04Constants v).eraseDups}"
+  | some v => logInfo m!"P04_BODY_DEPS {ci.name}: {(String.intercalate "," ((p04Constants v).eraseDups.map Name.toString))}"
   | none => throwError "P04 body unavailable"
 
 #check @ATK.TranscodificadoresFC.length_encFC
@@ -37,9 +37,9 @@ run_cmd do
 run_cmd do
   let env ← getEnv
   let some ci := env.find? `ATK.TranscodificadoresFC.length_encFC | throwError "P04 declaration missing"
-  logInfo m!"P04_TYPE_DEPS {ci.name}: {(p04Constants ci.type).eraseDups}"
+  logInfo m!"P04_TYPE_DEPS {ci.name}: {(String.intercalate "," ((p04Constants ci.type).eraseDups.map Name.toString))}"
   match ci.value? (allowOpaque := true) with
-  | some v => logInfo m!"P04_BODY_DEPS {ci.name}: {(p04Constants v).eraseDups}"
+  | some v => logInfo m!"P04_BODY_DEPS {ci.name}: {(String.intercalate "," ((p04Constants v).eraseDups.map Name.toString))}"
   | none => throwError "P04 body unavailable"
 
 #check @ATK.TranscodificadoresFC.encFCPar_eq
@@ -47,9 +47,9 @@ run_cmd do
 run_cmd do
   let env ← getEnv
   let some ci := env.find? `ATK.TranscodificadoresFC.encFCPar_eq | throwError "P04 declaration missing"
-  logInfo m!"P04_TYPE_DEPS {ci.name}: {(p04Constants ci.type).eraseDups}"
+  logInfo m!"P04_TYPE_DEPS {ci.name}: {(String.intercalate "," ((p04Constants ci.type).eraseDups.map Name.toString))}"
   match ci.value? (allowOpaque := true) with
-  | some v => logInfo m!"P04_BODY_DEPS {ci.name}: {(p04Constants v).eraseDups}"
+  | some v => logInfo m!"P04_BODY_DEPS {ci.name}: {(String.intercalate "," ((p04Constants v).eraseDups.map Name.toString))}"
   | none => throwError "P04 body unavailable"
 
 #check @ATK.TranscodificadoresFC.delimit_encFC_nil
@@ -57,7 +57,7 @@ run_cmd do
 run_cmd do
   let env ← getEnv
   let some ci := env.find? `ATK.TranscodificadoresFC.delimit_encFC_nil | throwError "P04 declaration missing"
-  logInfo m!"P04_TYPE_DEPS {ci.name}: {(p04Constants ci.type).eraseDups}"
+  logInfo m!"P04_TYPE_DEPS {ci.name}: {(String.intercalate "," ((p04Constants ci.type).eraseDups.map Name.toString))}"
   match ci.value? (allowOpaque := true) with
-  | some v => logInfo m!"P04_BODY_DEPS {ci.name}: {(p04Constants v).eraseDups}"
+  | some v => logInfo m!"P04_BODY_DEPS {ci.name}: {(String.intercalate "," ((p04Constants v).eraseDups.map Name.toString))}"
   | none => throwError "P04 body unavailable"
