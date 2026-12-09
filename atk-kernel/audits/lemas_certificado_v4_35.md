@@ -17,7 +17,7 @@ Fidelidade dos alvos: RH: enunciado da Mathlib; NS: ok: fidelidade ao texto ofic
 | NS-L4 | LogicalTruth | ATK.NSPequeno.enstrofia_limitada | incondicional | alcance restrito: dado pequeno: b·M² < a |
 | NS-L5 | LogicalTruth | ATK.NSCriterio.criterio | incondicional | — |
 | NS-L6 | Unresolved | supercrítico: y′ ≤ −a·y + b·y³ com ∫y finita não exclui explosão; falta controle além da energia | incondicional | — |
-| NS-L7 | LogicalTruth | ATK.Lemas.NS.fechamento | REDUÇÃO (recíproca não provada): ClayStatementA modeloNS → CotaAPriori não formalizada (unicidade + continuidade da enstrofia em [0,T]) | — |
+| NS-L7 | LogicalTruth | ATK.Lemas.NS.fechamento | REDUÇÃO (recíproca não provada): ClayStatementA modeloNS → CotaAPriori: falta pôr a solução global na classe da unicidade (∇U ∈ L² com cota em cada [0,T'] e U limitada em ℝ³ × [0,t]); SolucaoGlobal só dá suavidade e energia. Com isso, enstrophy_eq_of_bdd identifica o sSup e a cota sai da SolucaoLocal em [0,T+1) | — |
 | RH-R1 | LogicalTruth | ATK.Lemas.RH.cotaResidual_of_rh | incondicional | — |
 | RH-Q1 | LogicalTruth | ATK.Lemas.RH.ordem_trocada_falsa | incondicional | — |
 | NS-Q1 | LogicalTruth | ATK.Lemas.NS.variante_trivial | incondicional | — |
@@ -30,4 +30,4 @@ Fidelidade dos alvos: RH: enunciado da Mathlib; NS: ok: fidelidade ao texto ofic
 - NS-L6 · quantificadores: ok: com ∃ B depois de ∀ t a cota é trivial: B depende de (u₀, T), não de t
 - NS-L6 · dominio: ok: domínio não vazio: dado nulo admissível
 - NS-L6 · dominio: ok: hipótese SmoothOn satisfeita pelo dado nulo
-- NS-L6 · dominio: pendente: enstrophy é sSup: o singleton (unicidade) só existe dentro de NSCriterio.criterio (have hens); exportar como lema
+- NS-L6 · dominio: ok: enstrophy é sSup de um singleton para solução local limitada (unicidade fraca-forte): sem valor-lixo 0

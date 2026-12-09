@@ -1,0 +1,61 @@
+{
+ "rodada": "113b",
+ "classe": "ferramenta",
+ "toolchain": "leanprover/lean4:v4.35.0",
+ "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+ "grh_rev": "72fead102f663d5c7a407964a13dc0cf9d977207",
+ "modulos_compilados": 501,
+ "lake_jobs": 10338,
+ "arquivos_auditados": 446,
+ "arquivos_ok": 446,
+ "teoremas_esperados": 8920,
+ "teoremas_certificados": 8920,
+ "fontes_sinalizadas": {},
+ "sources_sha256": "b5506c4d4f79696c89fd8c0aaec4868eda6d10c73f3d744faed79b15deab3b2d",
+ "heranca_rh": {
+  "teoremas": 19,
+  "axiomas_padrao": 19
+ },
+ "universal_green": {
+  "UNIVERSAL_GREEN": false,
+  "UNIVERSAL_GREEN_FIEL": false,
+  "FINAL_ROOT": null,
+  "CLOSED_MATH": false,
+  "LINES_GREEN": "1/7",
+  "RESOLVED": "1/7",
+  "REFUTED": 0,
+  "INCONSISTENT": 0,
+  "BRIDGES_IN_KERNEL": "3/6",
+  "PRODUCERS_OPEN": "8/8",
+  "LINKINGS_OPEN": "3/5",
+  "SUBGATES_GREEN": "0/2"
+ },
+ "correcoes_do_port": [
+  {
+   "arquivo": "ATK/PostoLivre.lean",
+   "causa": "Mathlib separou HasUniqueDiv de IsAddTorsionFree; Module.Free ℤ passa por IsTorsionFree ℤ ← HasUniqueDiv",
+   "correcao": "have : HasUniqueDiv M a partir de IsAddTorsionFree (grupo comutativo); enunciado inalterado"
+  },
+  {
+   "arquivo": "ATK/FltRegular/NumberTheory/Hilbert92.lean",
+   "causa": "mesma separação; rank_quotient_eq_of_le_torsion saiu do fecho de imports",
+   "correcao": "local instance HasUniqueDiv G; import Mathlib.LinearAlgebra.Dimension.Torsion.Basic"
+  },
+  {
+   "arquivo": "ATK/FltRegular/NumberTheory/Cyclotomic/CyclRat.lean, MoreLemmas.lean, KummersLemma/Field.lean, CaseII/InductionStep.lean",
+   "causa": "lemas de raízes primitivas movidos para Mathlib.RingTheory.RootsOfUnity.CyclotomicUnits",
+   "correcao": "import desse módulo"
+  },
+  {
+   "arquivo": "ATK/ZeroClasses/BDPisoExato.lean",
+   "causa": "positivity com metavariável na reescrita de arg (ordem de elaboração nova)",
+   "correcao": "Complex.ofReal_natCast e Complex.natCast_arg"
+  },
+  {
+   "arquivo": "ATK/HerancaRH.lean",
+   "causa": "a lista de equivalências incluía fecha_O1, que é implicação (RotaO1 → RH), não ↔",
+   "correcao": "removida; a equivalência rotaO1_iff_rh continua na lista (98)"
+  }
+ ],
+ "metodo": "lake build ATK ATK.HerancaRH + 10 módulos fora do fecho de ATK.lean; os #print axioms vêm da elaboração do próprio build (logs reproduzidos pelo Lake) e são lidos por scripts/check_axioms.py e scripts/universal_green.py"
+}
