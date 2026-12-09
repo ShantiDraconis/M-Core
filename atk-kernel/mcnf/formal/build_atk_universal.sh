@@ -19,3 +19,11 @@ for target in ATK.ComposicaoTM2 ATK.IntegracaoFCPNP ATK.CookLevinLacos ATK.Circu
     tail -20 "/data/formal/atk/$target.log"
   fi
 done
+
+if lake env lean mcnf/formal/P04Pilot.lean > /data/formal/atk/p04-pilot.log 2>&1; then
+  cat /data/formal/atk/p04-pilot.log
+  echo P04_FIRST_TYPE_EXTRACTED
+else
+  cat /data/formal/atk/p04-pilot.log
+  echo P04_FIRST_TYPE_BLOCKED
+fi
