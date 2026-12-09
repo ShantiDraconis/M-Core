@@ -69,6 +69,123 @@ cat /data/formal/atk/universal-audit.log
 if grep -E 'sorryAx|error:|warning:' /data/formal/atk/universal-audit.log; then exit 1; fi
 echo UNIVERSAL_CERTIFICATE_TRANSPORT_CHECKED_PRODUCER_OPEN
 
+lake build ATK.MCNFFalta ATK.MCNFParameterRecovery ATK.ClosedMathCEZ ATK.ClosedMathToro ATK.EspectroToro ATK.Projetores ATK.JensenTuran ATK.GramExato ATK.Reformulacoes ATK.RHTerminal ATK.ZeroClasses.Unilateral ATK.ZeroClasses.PontesRH
+cat > /data/formal/atk/UnconditionalProof.lean <<'MCNF_RH_EOF'
+import ATK.MCNFFalta
+import ATK.MCNFParameterRecovery
+import ATK.ClosedMathCEZ
+import ATK.ClosedMathToro
+import ATK.EspectroToro
+import ATK.Projetores
+import ATK.JensenTuran
+import ATK.GramExato
+import ATK.Reformulacoes
+import ATK.RHTerminal
+import ATK.ZeroClasses.Unilateral
+import ATK.ZeroClasses.PontesRH
+
+/-!
+# Unified independent RH endpoint
+All historical routes are alternatives, not additional obligations.
+Gram certificates, compact Euler–Maclaurin exclusion, height induction,
+and unilateral Mertens bounds converge on the classical proposition.
+The sole canonical outstanding obligation is Producer.
+No independent inhabitant is established here.
+-/
+namespace MCore.RH.UnconditionalProof
+
+def Producer : Prop :=
+  ∀ j : ℕ, ∃ N : ℕ, ∃ c : Fin N → ℝ,
+    ATK.Conditional.Riemann.residualSq N c ≤ (1 / 2 : ℝ) ^ j
+
+theorem producer_iff_rh : Producer ↔ _root_.RiemannHypothesis :=
+  ATK.Reformulacoes.rh_iff_certificados.symm
+
+theorem terminal_of_producer (h : Producer) : _root_.RiemannHypothesis :=
+  producer_iff_rh.mp h
+
+theorem merge_alternative (P : Prop) (transport : P → _root_.RiemannHypothesis)
+    (h : P) : Producer :=
+  producer_iff_rh.mpr (transport h)
+
+-- Recovered concrete transports:
+-- ATK.RHTerminal.rh_iff_criterioEM / rh_iff_delta (check namespace).
+-- ATK.ZeroClasses.PontesRH.passo_iff_rh
+-- ATK.ZeroClasses.Unilateral.rh_of_mertens_le / rh_of_mertens_ge
+-- Historical source snapshots in Recovered/Archive.
+-- No proof of Producer, no independent final_root, no new kernel audit.
+/-- Alternative routes are sufficient individually, not jointly. -/
+theorem FINAL_ROOT_of_routes {P Q R S T U : Prop}
+    (hp : P → _root_.RiemannHypothesis)
+    (hq : Q → _root_.RiemannHypothesis)
+    (hr : R → _root_.RiemannHypothesis)
+    (hs : S → _root_.RiemannHypothesis)
+    (ht : T → _root_.RiemannHypothesis)
+    (hu : U → _root_.RiemannHypothesis)
+    (h : P ∨ Q ∨ R ∨ S ∨ T ∨ U) : _root_.RiemannHypothesis := by
+  rcases h with h | h | h | h | h | h
+  · exact hp h
+  · exact hq h
+  · exact hr h
+  · exact hs h
+  · exact ht h
+  · exact hu h
+
+/-- MCNF strict-cycle elimination for any covered bad configuration. -/
+theorem eliminate_family {A : Type*} (bad : A → Prop) (d : A → ℝ)
+    (positive : ∀ x, bad x → 0 < d x)
+    (cycle : ∀ x, bad x → ∃ q : ℝ, q < 1 ∧ d x ≤ q * d x) :
+    ∀ x, ¬ bad x := by
+  intro x hx
+  obtain ⟨q, hq, hc⟩ := cycle x hx
+  have hz := ATK.MCNF.strict_cycle (le_of_lt (positive x hx)) hq hc
+  exact (ne_of_gt (positive x hx)) hz
+
+def externalEnergy (s : ℂ) : ℝ := (s.re - 1 / 2)^2
+
+theorem externalEnergy_pos {s : ℂ} (hs : s ∈ ATK.CEZ.ZE) :
+    0 < externalEnergy s := by
+  have hn : s.re ≠ 1 / 2 := hs.2
+  unfold externalEnergy
+  exact sq_pos_of_ne_zero (sub_ne_zero.mpr hn)
+
+def ExternalCycle : Prop :=
+  ∀ s ∈ ATK.CEZ.ZE, ∃ q : ℝ, q < 1 ∧
+    externalEnergy s ≤ q * externalEnergy s
+
+theorem rh_of_externalCycle (h : ExternalCycle) : _root_.RiemannHypothesis := by
+  apply ATK.CEZ.rh_iff_externa_vazia.mpr
+  rw [Set.eq_empty_iff_forall_notMem]
+  exact eliminate_family (fun s => s ∈ ATK.CEZ.ZE) externalEnergy
+    (fun _ hs => externalEnergy_pos hs) h
+
+theorem externalCycle_iff_rh : ExternalCycle ↔ _root_.RiemannHypothesis := by
+  constructor
+  · exact rh_of_externalCycle
+  · intro h s hs
+    have he := ATK.CEZ.rh_iff_externa_vazia.mp h
+    rw [he] at hs
+    exact False.elim hs
+
+end MCore.RH.UnconditionalProof
+
+#print axioms MCore.RH.UnconditionalProof.producer_iff_rh
+#print axioms MCore.RH.UnconditionalProof.terminal_of_producer
+#print axioms MCore.RH.UnconditionalProof.merge_alternative
+
+#print axioms MCore.RH.UnconditionalProof.FINAL_ROOT_of_routes
+
+#print axioms MCore.RH.UnconditionalProof.eliminate_family
+
+#print axioms MCore.RH.UnconditionalProof.externalCycle_iff_rh
+
+MCNF_RH_EOF
+lake env lean /data/formal/atk/UnconditionalProof.lean > /data/formal/atk/mcnf-rh-audit.log 2>&1 || { cat /data/formal/atk/mcnf-rh-audit.log; exit 1; }
+cat /data/formal/atk/mcnf-rh-audit.log
+if grep -E 'sorryAx|error:|warning:' /data/formal/atk/mcnf-rh-audit.log; then exit 1; fi
+echo MCNF_CEZ_TRANSPORT_CHECKED_PRODUCER_OPEN
+
+
 
 node /app/atk-kernel/mcnf/formal/terminal_search.mjs
 
