@@ -1,9 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "scope": "M-Core MCNF ATK proposed mathematics, versioned inventory",
   "rules": [
     "SD-R01: investigate proposed structures alongside classical mathematics",
-    "SD-R02: classify mathematical outcomes separately from evidence status"
+    "SD-R02: classify mathematical outcomes separately from evidence status",
+    "SD-R03: generalized zero types, approximations and tolerances are mandatory scope dimensions",
+    "SD-R04: every analysis must explicitly address error, reference, metric, tolerance, uncertainty and applicability; missing information is not zero; no agent may silently waive these requirements"
   ],
   "outcomes": [
     "PROVED",
@@ -18,7 +20,11 @@
     "Undefined",
     "NaN",
     "sorry",
-    "admit"
+    "admit",
+    "zero_types",
+    "approximations",
+    "tolerances",
+    "error_parameters"
   ],
   "required": [
     "definitions",
@@ -32,7 +38,11 @@
     "bridges",
     "justifications",
     "kernel audit",
-    "independent reproduction"
+    "independent reproduction",
+    "error propagation",
+    "error bounds",
+    "reference and metric",
+    "applicability classification"
   ],
   "terminal": {
     "OPEN_MATH": false,
@@ -51,5 +61,12 @@
     "FINAL_ROOT": "OPEN",
     "CERTIFICATE": "NOT_ISSUED"
   },
-  "problemClosureIndependent": true
+  "problemClosureIndependent": true,
+  "governance": {
+    "mandatoryForAllAgents": true,
+    "mandatoryForAllAnalyses": true,
+    "amendment": "explicit owner-authorized versioned change only",
+    "notApplicableRequiresJustification": true,
+    "certificationFailClosed": true
+  }
 }
