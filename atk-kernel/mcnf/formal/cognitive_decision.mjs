@@ -4,6 +4,7 @@ const dir='/data/formal/cognitive';mkdirSync(dir,{recursive:true});
 const file=dir+'/decisions.json';let state={actions:{},history:[]};
 try{state=JSON.parse(readFileSync(file,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
 const actions=[
+{id:'conjecture_classification',file:'cognitive_conjectures.mjs',priority:5},
 {id:'symbolic_generation',file:'cognitive_generate.mjs',priority:4},
 {id:'synthesis',file:'proof_synthesis.mjs',priority:3},
 {id:'dependencies',file:'dependency_candidates.mjs',priority:2},
