@@ -16,3 +16,25 @@ theorem exact_iff {V : Type*} [AddCommGroup V] (r : Record V) :
 end MCore.Truncation
 #print axioms MCore.Truncation.recover
 #print axioms MCore.Truncation.exact_iff
+
+namespace MCore.Truncation
+def error (r : Record ℝ) : ℝ := |residual r|
+def admissible (r : Record ℝ) : Prop := error r ≤ r.tolerance
+theorem error_nonneg (r : Record ℝ) : 0 ≤ error r := abs_nonneg _
+theorem zero_error_iff (r : Record ℝ) : error r = 0 ↔ r.original = r.retained := by
+  rw [error, abs_eq_zero, exact_iff]
+theorem zero_tolerance_exact (r : Record ℝ) (h : r.tolerance = 0) :
+    admissible r ↔ r.original = r.retained := by
+  unfold admissible
+  rw [h, ← zero_error_iff]
+  exact ⟨fun h => le_antisymm h (error_nonneg r), fun h => le_of_eq h⟩
+theorem accumulated_error (x y z : ℝ) :
+    |x-z| ≤ |x-y| + |y-z| := by
+  calc
+    |x-z| = |(x-y)+(y-z)| := by congr 1 <;> ring
+    _ ≤ |x-y| + |y-z| := abs_add_le _ _
+end MCore.Truncation
+#print axioms MCore.Truncation.error_nonneg
+#print axioms MCore.Truncation.zero_error_iff
+#print axioms MCore.Truncation.zero_tolerance_exact
+#print axioms MCore.Truncation.accumulated_error
