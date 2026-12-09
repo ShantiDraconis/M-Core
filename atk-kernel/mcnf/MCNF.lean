@@ -113,3 +113,19 @@ theorem root_blocked_by_refutation {T F : Domain → Prop} (d : Domain) (hn : ¬
 end MCNF
 #print axioms MCNF.root_requires_every_target
 #print axioms MCNF.root_blocked_by_refutation
+
+namespace MCNF
+theorem rootEvidence_iff (T F : Domain → Prop) :
+    RootEvidence T F ↔ ∀ d, T d ∧ F d := by
+  constructor
+  · exact root_requires_every_target
+  · intro h d
+    exact (certifiedLine_iff (T d) (F d)).mpr (h d)
+
+theorem root_blocked_by_missing_fidelity {T F : Domain → Prop} (d : Domain) (hn : ¬ F d) :
+    ¬ RootEvidence T F := by
+  intro h
+  exact hn ((root_requires_every_target h d).2)
+end MCNF
+#print axioms MCNF.rootEvidence_iff
+#print axioms MCNF.root_blocked_by_missing_fidelity
