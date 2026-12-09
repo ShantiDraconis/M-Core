@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
-import {spawnSync} from 'node:child_process';
+import {spawnSync,spawn} from 'node:child_process';
 import {resolve} from 'node:path';
 function buildDispatch(roles,workload,source){
  const ids=new Set();const tasks=workload.tasks,lanes=["RH","Beal","NS","PNP","Hodge","BSD","YM"];
@@ -71,12 +71,24 @@ else if(cmd==='job'){
  if(!executable||!directory||!Number.isInteger(limit)||limit<1||limit>dispatch.jobs.length)throw Error('run EXECUTABLE OUTPUT_DIR MAX_JOBS');
  const path=resolve(directory);mkdirSync(path,{recursive:true});
  const eligible=dispatch.jobs.filter(j=>j.state==='queued'),results=[];
- for(const job of eligible.slice(0,limit)){
+ const queue=eligible.slice(0,limit);let cursor=0;
+ const concurrency=Math.max(1,Math.min(4,Number(process.env.MCORE_WORKERS)||2));
+ async function runOne(job){
   const packet={...job,tasks:work.tasks.filter(t=>job.task_ids.includes(t.id))};
-  const r=spawnSync(executable,[],{input:JSON.stringify(packet),encoding:'utf8',timeout:120000,maxBuffer:4*1024*1024,shell:false});
-  let returned=null;try{returned=JSON.parse(r.stdout||'');}catch{}
-  const result={id:job.id,exit:r.status,error:r.error?.message||null,signal:r.signal,stdout:r.stdout,stderr:r.stderr,returned,state:r.status===0&&returned!==null?'worker_returned_unverified':'worker_failed',certificate_issued:false};
+  const r=await new Promise(resolveResult=>{
+   const child=spawn(executable,[],{shell:false});let stdout='',stderr='',error=null;
+   const timer=setTimeout(()=>{error='timeout';child.kill('SIGKILL');},120000);
+   child.stdout.on('data',d=>{stdout+=d;if(stdout.length>4*1024*1024){error='output limit';child.kill('SIGKILL');}});
+   child.stderr.on('data',d=>{stderr+=d;if(stderr.length>4*1024*1024){error='output limit';child.kill('SIGKILL');}});
+   child.on('error',e=>{error=e.message;});child.stdin.on('error',e=>{error=e.message;});
+   child.on('close',(status,signal)=>{clearTimeout(timer);resolveResult({status,signal,stdout,stderr,error});});
+   child.stdin.end(JSON.stringify(packet));
+  });
+  let returned=null;try{returned=JSON.parse(r.stdout);}catch{}
+  const result={id:job.id,exit:r.status,error:r.error,signal:r.signal,stdout:r.stdout,stderr:r.stderr,returned,state:r.status===0&&returned!==null&&!r.error?'worker_returned_unverified':'worker_failed',certificate_issued:false};
   writeFileSync(resolve(path,job.id+'.json'),JSON.stringify(result,null,2),{flag:'wx'});results.push({id:job.id,state:result.state});
+  console.error(JSON.stringify({worker:job.id,state:result.state,completed:results.length,total:queue.length}));
  }
+ await Promise.all(Array.from({length:concurrency},async()=>{while(cursor<queue.length){const job=queue[cursor++];await runOne(job);}}));
  out({results,not_dispatched:eligible.length-results.length,deferred:dispatch.jobs.length-eligible.length,certificate_issued:false});
 }else throw Error('plan | probe | job ID | run EXECUTABLE OUTPUT_DIR MAX_JOBS');
