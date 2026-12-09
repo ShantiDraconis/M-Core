@@ -7,6 +7,7 @@ node atk-kernel/mcnf/formal/cognitive_core.mjs
 node atk-kernel/mcnf/formal/cognitive_extensions.mjs
 node atk-kernel/mcnf/formal/uire.mjs
 node atk-kernel/mcnf/formal/uire_classify.mjs
+node atk-kernel/mcnf/formal/uire_dispatch.mjs
 node atk-kernel/mcnf/formal/federation_preflight.mjs atk-kernel/mcnf/formal/public_bridge_sources.json
 node atk-kernel/mcnf/formal/federated_patterns.mjs atk-kernel/mcnf/formal/public_federated_inventory.json
 node atk-kernel/mcnf/formal/a30.mjs parallel &
