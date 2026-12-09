@@ -40,6 +40,36 @@ grep -Fx "'audited_bridge' depends on axioms: [propext, Classical.choice, Quot.s
 if grep -E 'sorryAx|error:|warning:' /data/formal/atk/baez-audit.log; then exit 1; fi
 echo BAEZ_AND_GRAM_AUDIT_COMPLETED_O1_OPEN
 
+lake build ATK.Reformulacoes
+cat > /data/formal/atk/UniversalCertificateEndpoint.lean <<'EOF'
+import ATK.Reformulacoes
+
+namespace MCore.RH.UniversalCertificateEndpoint
+
+def UniversalCertificates : Prop :=
+  ∀ j : ℕ, ∃ N : ℕ, ∃ c : Fin N → ℝ,
+    ATK.Conditional.Riemann.residualSq N c ≤ (1 / 2 : ℝ) ^ j
+
+theorem endpoint_iff : RiemannHypothesis ↔ UniversalCertificates :=
+  ATK.Reformulacoes.rh_iff_certificados
+
+theorem terminal (h : UniversalCertificates) : RiemannHypothesis :=
+  endpoint_iff.mpr h
+
+end MCore.RH.UniversalCertificateEndpoint
+
+#print axioms MCore.RH.UniversalCertificateEndpoint.terminal
+
+-- OPEN: construct UniversalCertificates without assuming RH.
+-- Requires original ATK build environment; not compiled in this publication.
+
+EOF
+lake env lean /data/formal/atk/UniversalCertificateEndpoint.lean > /data/formal/atk/universal-audit.log 2>&1 || { cat /data/formal/atk/universal-audit.log; exit 1; }
+cat /data/formal/atk/universal-audit.log
+if grep -E 'sorryAx|error:|warning:' /data/formal/atk/universal-audit.log; then exit 1; fi
+echo UNIVERSAL_CERTIFICATE_TRANSPORT_CHECKED_PRODUCER_OPEN
+
+
 node /app/atk-kernel/mcnf/formal/terminal_search.mjs
 
 cd /app/atk-kernel
