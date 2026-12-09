@@ -1,11 +1,12 @@
 {
-  "version": 2,
+  "version": 3,
   "scope": "M-Core MCNF ATK proposed mathematics, versioned inventory",
   "rules": [
     "SD-R01: investigate proposed structures alongside classical mathematics",
     "SD-R02: classify mathematical outcomes separately from evidence status",
     "SD-R03: generalized zero types, approximations and tolerances are mandatory scope dimensions",
-    "SD-R04: every analysis must explicitly address error, reference, metric, tolerance, uncertainty and applicability; missing information is not zero; no agent may silently waive these requirements"
+    "SD-R04: every analysis must explicitly address error, reference, metric, tolerance, uncertainty and applicability; missing information is not zero; no agent may silently waive these requirements",
+    "SD-R05: universal construction and expansion is the primary objective; classical conjecture resolution is not required for mathematical framework closure; every analysis must address trends, directions, orders and interactions, or justify non-applicability"
   ],
   "outcomes": [
     "PROVED",
@@ -24,7 +25,15 @@
     "zero_types",
     "approximations",
     "tolerances",
-    "error_parameters"
+    "error_parameters",
+    "trends",
+    "directions",
+    "orders",
+    "parametric_constants",
+    "operators",
+    "grammars",
+    "multidimensional_states",
+    "indeterminacies"
   ],
   "required": [
     "definitions",
@@ -42,7 +51,10 @@
     "error propagation",
     "error bounds",
     "reference and metric",
-    "applicability classification"
+    "applicability classification",
+    "trend classification",
+    "direction and order",
+    "cross-family interactions"
   ],
   "terminal": {
     "OPEN_MATH": false,
@@ -68,5 +80,67 @@
     "amendment": "explicit owner-authorized versioned change only",
     "notApplicableRequiresJustification": true,
     "certificationFailClosed": true
-  }
+  },
+  "analysisSchema": {
+    "universe": "X",
+    "zeros": "Z",
+    "constants": "C",
+    "operators": "O",
+    "approximations": "A",
+    "tolerance": "tau",
+    "error": "E",
+    "trends": "T",
+    "laws": "L",
+    "semantics": "S",
+    "parameters": "theta",
+    "status": "PROPOSED_SCHEMA_NOT_CERTIFIED"
+  },
+  "trendTypes": [
+    "increasing",
+    "decreasing",
+    "constant",
+    "convergent",
+    "divergent",
+    "oscillatory",
+    "periodic",
+    "asymptotic",
+    "directional",
+    "multidirectional",
+    "stochastic",
+    "spectral",
+    "singular",
+    "intermediate",
+    "indeterminate",
+    "parameter_dependent"
+  ],
+  "zeroTypes": [
+    "exact",
+    "approximate",
+    "asymptotic",
+    "positive_approach",
+    "negative_approach",
+    "directional",
+    "finite_order",
+    "infinite_order",
+    "oscillatory",
+    "structural",
+    "operational",
+    "spectral",
+    "topological",
+    "probabilistic",
+    "indeterminate"
+  ],
+  "toleranceTypes": [
+    "absolute",
+    "relative",
+    "adaptive",
+    "asymptotic",
+    "directional",
+    "interval",
+    "spectral",
+    "accumulated",
+    "multidimensional",
+    "zero"
+  ],
+  "taxonomiesStatus": "proposed_nonexclusive_requires_semantic_review"
 }
