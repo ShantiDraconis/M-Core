@@ -6,4 +6,4 @@ RUN curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-ini
 WORKDIR /app
 COPY . .
 RUN mkdir -p /data && chmod +x /app/atk-kernel/mcnf/math_worker.mjs
-CMD ["sh","-c","sh atk-kernel/mcnf/formal/verify.sh && node atk-kernel/mcnf/formal/scan_inventory.mjs && node atk-kernel/mcnf/formal/dependency_candidates.mjs && node atk-kernel/mcnf/guided_batch.mjs"]
+CMD ["sh","-c","sh atk-kernel/mcnf/formal/verify.sh && node atk-kernel/mcnf/formal/scan_inventory.mjs && node atk-kernel/mcnf/formal/dependency_candidates.mjs && node atk-kernel/mcnf/formal/root_review_queue.mjs && node atk-kernel/mcnf/guided_batch.mjs"]
