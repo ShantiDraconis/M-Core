@@ -1,0 +1,11 @@
+import {spawnSync} from 'node:child_process';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+const base='atk-kernel/mcnf/';
+const registry=JSON.parse(readFileSync(base+'formal/terminal_agent_registry.json','utf8'));
+const r=spawnSync(process.execPath,[base+'root_agents.mjs','all'],{encoding:'utf8'});
+if(r.status!==0)throw Error('Root snapshot unavailable');
+const root=JSON.parse(r.stdout),open=root.agents.SDX10;
+const tasks={FINAL_FAIL:open.lanes,FINAL_PROOF:open.lanes,FINAL_RED:open.open_bridges,FINAL_GREEN:root.agents.SDX09,FINAL_OPEN:open.open_obligations,FINAL_BRIDGE:open.open_bridges,FINAL_MIDDLE:open.open_links,FINAL_COUNTEREXAMPLE:open.lanes,FINAL_INDEPENDENCE:open.lanes,FINAL_REPRODUCTION:open.lanes,FINAL_CERTIFICATE:root.agents.SDX09,FINAL_SYNTHESIS:root.agents.SDX11};
+const out=registry.agents.map(a=>({id:a.id,name:a.name,state:'queued_from_saved_snapshot',input:tasks[a.name],certificate:false}));
+mkdirSync('/data/formal',{recursive:true});writeFileSync('/data/formal/terminal-dispatch.json',JSON.stringify(out,null,2));
+console.log(JSON.stringify({event:'TERMINAL_DISPATCH',agents:out.length,scope:root.scope,certificate:false}));
