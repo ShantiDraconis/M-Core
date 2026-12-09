@@ -43,5 +43,5 @@ echo BAEZ_AND_GRAM_AUDIT_COMPLETED_O1_OPEN
 node /app/atk-kernel/mcnf/formal/terminal_search.mjs
 
 cd /app/atk-kernel
-lake build ATK.LeisDeGanho ATK.BealCompleto ATK.BSDRefinada ATK.AtaqueNS ATK.AtaquePvsNP
+lake build ATK.LeisDeGanho ATK.BealCompleto ATK.BSDRefinada ATK.AtaqueNS ATK.AtaquePvsNP ATK.HodgeOficial ATK.Conditional.YangMills ATK.ClosedMath
 node /app/atk-kernel/mcnf/formal/a55_target_probes.mjs
