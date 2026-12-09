@@ -38,3 +38,23 @@ end MCore.Truncation
 #print axioms MCore.Truncation.zero_error_iff
 #print axioms MCore.Truncation.zero_tolerance_exact
 #print axioms MCore.Truncation.accumulated_error
+
+namespace MCore.Truncation
+open Filter Topology
+theorem tolerance_tendsto {X : Type*} [MetricSpace X]
+    (x : X) (a : ℕ → X) (τ : ℕ → ℝ)
+    (h : ∀ n, dist (a n) x ≤ τ n)
+    (ht : Tendsto τ atTop (𝓝 0)) :
+    Tendsto a atTop (𝓝 x) := by
+  apply Metric.tendsto_atTop.mpr
+  intro ε hε
+  have he : ∀ᶠ n in atTop, τ n < ε :=
+    ht.eventually (gt_mem_nhds hε)
+  obtain ⟨N, hN⟩ := eventually_atTop.mp he
+  exact ⟨N, fun n hn => lt_of_le_of_lt (h n) (hN n hn)⟩
+theorem tolerance_monotone (r : Record ℝ) (s : ℝ)
+    (h : admissible r) (hs : r.tolerance ≤ s) :
+    error r ≤ s := le_trans h hs
+end MCore.Truncation
+#print axioms MCore.Truncation.tolerance_tendsto
+#print axioms MCore.Truncation.tolerance_monotone
