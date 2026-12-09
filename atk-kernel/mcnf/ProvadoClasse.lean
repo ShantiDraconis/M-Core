@@ -25,7 +25,13 @@ inductive Req where
   -- camada kernel
   | compila | axiomasPadrao | semSorryAxiom | tipoOficial
   | ligacaoFechada | fidelidadeSemantica | auditorRecalculou
-  deriving DecidableEq, Fintype, Repr
+  deriving DecidableEq, Repr
+
+instance : Fintype Req where
+  elems := {Req.enunciadoFixado, Req.semHipoteses, Req.quantificadores, Req.dominio, Req.dependenciasProvadas, Req.semCircularidade, Req.teoremaDeclarado, Req.compila, Req.axiomasPadrao, Req.semSorryAxiom, Req.tipoOficial, Req.ligacaoFechada, Req.fidelidadeSemantica, Req.auditorRecalculou}
+  complete := by
+    intro r
+    cases r <;> simp
 
 inductive Camada where | matematica | kernel
   deriving DecidableEq, Repr
