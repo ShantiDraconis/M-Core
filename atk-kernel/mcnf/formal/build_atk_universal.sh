@@ -11,7 +11,7 @@ tail -20 /data/formal/atk/universal-build.log
 echo ATK_UNIVERSAL_FOUNDATIONS_BUILD_PASSED
 
 # Build each additional dependency closure independently; preserve failures.
-for target in ATK.Compilador ATK.CookLevinNP ATK.CookLevinReducao ATK.LigacaoPNP ATK.LinhasNovasII ATK.PemPpoly ATK.TranscodificadoresFC; do
+for target in ATK.ComposicaoTM2 ATK.IntegracaoFCPNP ATK.CookLevinLacos ATK.CircuitoCamadas ATK.Conditional.PvsNP ATK.LinhasNovas ATK.ModeloPNP ATK.SATemNP ATK.CookLevinBase ATK.CookLevinTableau ATK.Fragmentos ATK.Compilador ATK.CookLevinGerador ATK.CookLevinNP ATK.CookLevinReducao ATK.LigacaoPNP ATK.LinhasNovasII ATK.PemPpoly ATK.TranscodificadoresFC; do
   if lake build "$target" > "/data/formal/atk/$target.log" 2>&1; then
     echo "ATK_DEPENDENCY_PASS $target"
   else
