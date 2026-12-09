@@ -7,7 +7,7 @@ for(const j of jobs){
  const id=createHash('sha256').update(JSON.stringify(j)).digest('hex');
  const out=dir+'/'+id;mkdirSync(out,{recursive:true});
  const attempts=[];let verified=false;
- for(const tactic of ['exact?','solve_by_elim','omega','aesop','simp_all']){
+ for(const tactic of ['exact?','solve_by_elim','omega','aesop','simp_all','intro a b h; exact sub_eq_zero.mp h','intro a b h; linarith']){
   const source=j.imports.map(m=>'import '+m).join('\n')+'\ntheorem a56_candidate : '+j.target+' := by\n  '+tactic+'\n#print axioms a56_candidate\n';
   const file=out+'/'+tactic.replace(/[^a-z_]/g,'')+'.lean';writeFileSync(file,source);
   const r=spawnSync('lake',['env','lean',file],{cwd:j.cwd,encoding:'utf8',timeout:90000,maxBuffer:4194304});
