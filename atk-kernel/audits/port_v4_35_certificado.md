@@ -7,11 +7,11 @@ Rodada 113b · classe: **ferramenta** (manutenção do port; nenhum enunciado no
 | Toolchain | `leanprover/lean4:v4.35.0` |
 | Mathlib | `56a005855ea17e0b0958f73ec801ae140b0a1679` (a mesma do grh-lean) |
 | grh-lean | `lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207` (`subDir = "grh"`) |
-| Módulos do ATK compilados | 501/501 (`lake build`: 10338 tarefas, 0 erros) |
-| Arquivos auditados (diretórios do workflow) | 446/446 OK |
+| Módulos do ATK compilados | 503/503 (`lake build`, 0 erros), incluindo MCNFFalta e MCNFParameterRecovery do main 43000a9c |
+| Arquivos auditados (diretórios do workflow) | 448/448 OK |
 | Teoremas esperados certificados | 8920/8920, só `propext`, `Classical.choice`, `Quot.sound` |
 | Fontes com `sorry`/`admit`/`axiom` | 0 |
-| `sources_sha256` | `b5506c4d4f79696c89fd8c0aaec4868eda6d10c73f3d744faed79b15deab3b2d` (T2 congelado) |
+| `sources_sha256` | `c75d7fe8e09f44724aac59b06b3d538784a088637086f12096b729cb49d14498` (T2 congelado) |
 | `ATK.HerancaRH` | 19/19 teoremas com os 3 axiomas padrão; 98 equivalências instanciadas por `#check` |
 | `universal_green.py` | Riemann ✅ PROVADA; `LINES_GREEN 1/7`, `BRIDGES_IN_KERNEL 3/6`, `UNIVERSAL_GREEN false`, `FINAL_ROOT null` |
 
