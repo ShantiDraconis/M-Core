@@ -167,6 +167,34 @@ theorem externalCycle_iff_rh : ExternalCycle ↔ _root_.RiemannHypothesis := by
     rw [he] at hs
     exact False.elim hs
 
+/-- A natural-valued descent on genuine external zeros suffices. -/
+def ExternalDescent : Prop :=
+  ∃ h : ATK.CEZ.ZE → ℕ, ∀ x, ∃ y, h y < h x
+
+theorem rh_of_externalDescent (h : ExternalDescent) : _root_.RiemannHypothesis := by
+  obtain ⟨rank, step⟩ := h
+  have hempty := ATK.Projetores.descida rank step
+  apply ATK.CEZ.rh_iff_externa_vazia.mpr
+  rw [Set.eq_empty_iff_forall_notMem]
+  intro s hs
+  exact hempty.false ⟨s, hs⟩
+
+theorem producer_of_mcnf_routes (h : ExternalCycle ∨ ExternalDescent) : Producer := by
+  apply producer_iff_rh.mpr
+  rcases h with hc | hd
+  · exact rh_of_externalCycle hc
+  · exact rh_of_externalDescent hd
+
+def ThetaNegativeZeros : Prop :=
+  ∀ x : ℂ, ATK.ClosedMath.Jensen.Theta x = 0 →
+    x.im = 0 ∧ x.re < 0
+
+theorem theta_iff_producer : ThetaNegativeZeros ↔ Producer :=
+  ATK.ClosedMath.Jensen.rh_iff_Theta.symm.trans producer_iff_rh.symm
+
+theorem producer_of_theta (h : ThetaNegativeZeros) : Producer :=
+  theta_iff_producer.mp h
+
 end MCore.RH.UnconditionalProof
 
 #print axioms MCore.RH.UnconditionalProof.producer_iff_rh
@@ -178,6 +206,11 @@ end MCore.RH.UnconditionalProof
 #print axioms MCore.RH.UnconditionalProof.eliminate_family
 
 #print axioms MCore.RH.UnconditionalProof.externalCycle_iff_rh
+
+#print axioms MCore.RH.UnconditionalProof.rh_of_externalDescent
+#print axioms MCore.RH.UnconditionalProof.producer_of_mcnf_routes
+
+#print axioms MCore.RH.UnconditionalProof.theta_iff_producer
 
 MCNF_RH_EOF
 lake env lean /data/formal/atk/UnconditionalProof.lean > /data/formal/atk/mcnf-rh-audit.log 2>&1 || { cat /data/formal/atk/mcnf-rh-audit.log; exit 1; }
