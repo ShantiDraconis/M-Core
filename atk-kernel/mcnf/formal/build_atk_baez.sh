@@ -16,6 +16,45 @@ export LEAN_NUM_THREADS=2
 lean --version
 if [ ! -f lake-manifest.json ]; then retry lake update; fi
 retry lake exe cache get
+
+cat > /data/formal/atk/SU215.lean <<'SU215_EOF'
+import Mathlib
+open Filter Topology
+namespace MCore.RH.SU215
+theorem rational_margin : (0:ℝ) < 4171/8838 ∧ 4171/8838 < 1 := by
+  norm_num
+theorem block_bound (d e l : ℝ) (hl : 0 < l)
+    (ha : (4419:ℝ)/100000 ≤ d*l)
+    (hb : e*(2*l) ≤ (4667:ℝ)/100000) :
+    e ≤ (4667/8838)*d := by
+  apply (le_of_mul_le_mul_right _ hl)
+  nlinarith
+theorem block_dissipation (D : ℕ → ℝ) (L q : ℝ)
+    (hL : 0 ≤ L) (hq : 0 < q)
+    (hD : ∀ n, L ≤ D n)
+    (hlim : Tendsto D atTop (𝓝 L))
+    (hblock : ∀ n, 0 < D n → ∃ m > n, D m ≤ (1-q)*D n) :
+    L = 0 := by
+  by_contra hn
+  have hp : 0 < L := lt_of_le_of_ne hL (Ne.symm hn)
+  have he : 0 < q * L / 2 := by positivity
+  have hev : ∀ᶠ n in atTop, D n < L + q * L / 2 :=
+    hlim.eventually (gt_mem_nhds (by linarith))
+  obtain ⟨n, hn'⟩ := eventually_atTop.1 hev
+  obtain ⟨m, _, hc⟩ := hblock n (lt_of_lt_of_le hp (hD n))
+  have hg := hD m
+  have hd := hn' n le_rfl
+  have hmul := mul_le_mul_of_nonneg_left (hD n) hq.le
+  nlinarith
+end MCore.RH.SU215
+#print axioms MCore.RH.SU215.rational_margin
+#print axioms MCore.RH.SU215.block_bound
+#print axioms MCore.RH.SU215.block_dissipation
+SU215_EOF
+lake env lean /data/formal/atk/SU215.lean > /data/formal/atk/SU215.log 2>&1 || { cat /data/formal/atk/SU215.log; exit 1; }
+cat /data/formal/atk/SU215.log
+if grep -E 'sorryAx|error:|warning:' /data/formal/atk/SU215.log; then exit 1; fi
+echo SU213_SU215_CHECKED_G02_OPEN
 lake build ATK.BaezDuarteBridge ATK.GramBaezDuarte ATK.GramExato ATK.ErrosGram ATK.LeisDeGanho > /data/formal/atk/baez-build.log 2>&1 || { tail -80 /data/formal/atk/baez-build.log; exit 1; }
 tail -10 /data/formal/atk/baez-build.log
 cat > /data/formal/atk/BaezAudit.lean <<'EOF'
@@ -76,8 +115,7 @@ theorem pair_identity (d v b : ℝ)
     (h₁ : d^2+(v-b)^2 ≠ 0) (h₂ : d^2+(v+b)^2 ≠ 0) :
     (v-b)/(d^2+(v-b)^2)+(v+b)/(d^2+(v+b)^2) =
     2*v*(d^2+v^2-b^2)/((d^2+(v-b)^2)*(d^2+(v+b)^2)) := by
-  field_simp
-  <;> ring
+  field_simp <;> ring
 theorem disk_bound (δ γ : ℝ) (h : δ^2 ≤ 1/4) :
     δ^2-γ^2+|2*δ*γ| ≤ 1/2 := by
   rw [abs_mul, abs_mul, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 2)]
