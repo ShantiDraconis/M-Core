@@ -1,0 +1,351 @@
+{
+ "modo": "lake",
+ "ciclos": [],
+ "fidelidade": {
+  "RH": "enunciado da Mathlib",
+  "NS": "ok: fidelidade ao texto oficial"
+ },
+ "lemas": [
+  {
+   "id": "RH-L1",
+   "linha": "RH",
+   "arquivo": "ATK/Lemas/RH/CotaResidual.lean",
+   "molde": "ATK.Lemas.RH.CotaResidual",
+   "tipo": "NumericTruth",
+   "proposicao": "D_1500 < 1/100",
+   "alvo": true,
+   "coeficiente": "1877937757302285646444118141662446376924263/500000000000000000000000000000000000000000000",
+   "parametros": {
+    "fonte": "numerics/dn_N1500_prec45.csv",
+    "N": 1500,
+    "D_N": "0.006244124485395428707111763716675107246151474",
+    "limite": "1/100"
+   },
+   "alcance": "um único N = 1500; não estabelece o quantificador do molde",
+   "causa_logica": "equivalente a RH pela rota própria; aproximação uniforme em ε não provada",
+   "juizo": {
+    "quantificadores": [
+     "ok: ∀ N ∃ c com ε fixo é falsa (N = 0, D_0 = 1): o ∃ N depende de ε"
+    ],
+    "dominio": [
+     "ok: integrando de residualSq integrável em (0,∞): sem valor-lixo de Bochner",
+     "ok: domínio não degenerado: D_0 = ‖χ‖² = 1"
+    ],
+    "alertas": [
+     "R6: o núcleo é o próprio problema; a decomposição não reduziu a dificuldade"
+    ],
+    "circularidade": "núcleo ≡ alvo (certificado): CotaResidual ↔ RiemannHypothesis"
+   }
+  },
+  {
+   "id": "RH-L2",
+   "linha": "RH",
+   "arquivo": "ATK/Lemas/RH/Limite.lean",
+   "molde": "ATK.Lemas.RH.LimiteDeCota",
+   "tipo": "LogicalTruth",
+   "valor": true,
+   "evidencia": [
+    "ATK.Lemas.RH.limite_de_cota",
+    "ATK/Lemas/RH/Limite.lean",
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "alcance": "ATK + Mathlib",
+   "juizo": {
+    "quantificadores": [],
+    "dominio": [],
+    "alertas": [],
+    "circularidade": "REFORMULAÇÃO: RH-L1 ≡ alvo"
+   }
+  },
+  {
+   "id": "RH-L3",
+   "linha": "RH",
+   "arquivo": "ATK/Lemas/RH/Transferencia.lean",
+   "molde": "ATK.Conditional.Riemann.BaezDuarteCriterion",
+   "tipo": "LogicalTruth",
+   "valor": true,
+   "evidencia": [
+    "ATK.BaezDuarteBridge.baezDuarteCriterion",
+    "ATK/Lemas/RH/Transferencia.lean",
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "alcance": "ATK + Mathlib",
+   "juizo": {
+    "quantificadores": [],
+    "dominio": [],
+    "alertas": [],
+    "circularidade": "incondicional"
+   }
+  },
+  {
+   "id": "RH-L4",
+   "linha": "RH",
+   "arquivo": "ATK/Lemas/RH/Montagem.lean",
+   "molde": "ATK.Lemas.RH.Montagem",
+   "tipo": "LogicalTruth",
+   "valor": true,
+   "evidencia": [
+    "ATK.Lemas.RH.montagem",
+    "ATK/Lemas/RH/Montagem.lean",
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "alcance": "ATK + Mathlib",
+   "juizo": {
+    "quantificadores": [],
+    "dominio": [],
+    "alertas": [],
+    "circularidade": "REFORMULAÇÃO: RH-L1 ≡ alvo"
+   }
+  },
+  {
+   "id": "RH-L1x",
+   "linha": "RH",
+   "arquivo": "ATK/Lemas/RH/CotaResidualExterna.lean",
+   "molde": "ATK.Lemas.RH.CotaResidual",
+   "tipo": "LogicalTruth",
+   "valor": true,
+   "evidencia": [
+    "ATK.Lemas.RH.cotaResidual_externa",
+    "ATK/Lemas/RH/CotaResidualExterna.lean",
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "alcance": "lsernau/grh-lean@72fead10",
+   "juizo": {
+    "quantificadores": [],
+    "dominio": [],
+    "alertas": [
+     "dependência externa: lsernau/grh-lean@72fead10"
+    ],
+    "circularidade": "incondicional"
+   }
+  },
+  {
+   "id": "NS-L1",
+   "linha": "NS",
+   "arquivo": "ATK/Lemas/NS/Energia.lean",
+   "molde": "ATK.NSContinua.energia_decresce",
+   "tipo": "LogicalTruth",
+   "valor": true,
+   "evidencia": [
+    "ATK.NSContinua.energia_decresce",
+    "ATK/Lemas/NS/Energia.lean",
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "alcance": "ATK + Mathlib",
+   "juizo": {
+    "quantificadores": [],
+    "dominio": [],
+    "alertas": [],
+    "circularidade": "incondicional"
+   }
+  },
+  {
+   "id": "NS-L2",
+   "linha": "NS",
+   "arquivo": "ATK/Lemas/NS/EvolucaoEnstrofia.lean",
+   "molde": "ATK.NSContinua.enstrofia_deriv_abs",
+   "tipo": "LogicalTruth",
+   "valor": true,
+   "evidencia": [
+    "ATK.NSContinua.enstrofia_deriv_abs",
+    "ATK/Lemas/NS/EvolucaoEnstrofia.lean",
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "alcance": "ATK + Mathlib",
+   "juizo": {
+    "quantificadores": [],
+    "dominio": [],
+    "alertas": [],
+    "circularidade": "incondicional"
+   }
+  },
+  {
+   "id": "NS-L3",
+   "linha": "NS",
+   "arquivo": "ATK/Lemas/NS/Interpolacao.lean",
+   "molde": "ATK.NSEnergia.termo_enstrofia_le",
+   "tipo": "LogicalTruth",
+   "valor": true,
+   "evidencia": [
+    "ATK.NSEnergia.termo_enstrofia_le",
+    "ATK/Lemas/NS/Interpolacao.lean",
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "alcance": "ATK + Mathlib",
+   "juizo": {
+    "quantificadores": [],
+    "dominio": [],
+    "alertas": [],
+    "circularidade": "incondicional"
+   }
+  },
+  {
+   "id": "NS-L4",
+   "linha": "NS",
+   "arquivo": "ATK/Lemas/NS/DadoPequeno.lean",
+   "molde": "ATK.NSPequeno.enstrofia_limitada",
+   "tipo": "LogicalTruth",
+   "valor": true,
+   "evidencia": [
+    "ATK.NSPequeno.enstrofia_limitada",
+    "ATK/Lemas/NS/DadoPequeno.lean",
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "alcance": "ATK + Mathlib",
+   "juizo": {
+    "quantificadores": [],
+    "dominio": [],
+    "alertas": [
+     "alcance restrito: dado pequeno: b·M² < a"
+    ],
+    "circularidade": "incondicional"
+   }
+  },
+  {
+   "id": "NS-L5",
+   "linha": "NS",
+   "arquivo": "ATK/Lemas/NS/Identificacao.lean",
+   "molde": "ATK.NSCriterio.criterio",
+   "tipo": "LogicalTruth",
+   "valor": true,
+   "evidencia": [
+    "ATK.NSCriterio.criterio",
+    "ATK/Lemas/NS/Identificacao.lean",
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "alcance": "ATK + Mathlib",
+   "juizo": {
+    "quantificadores": [],
+    "dominio": [],
+    "alertas": [],
+    "circularidade": "incondicional"
+   }
+  },
+  {
+   "id": "NS-L6",
+   "linha": "NS",
+   "arquivo": "ATK/Lemas/NS/CotaGrande.lean",
+   "molde": "ATK.Lemas.NS.CotaAPriori",
+   "tipo": "Unresolved",
+   "causa": "supercrítico: y′ ≤ −a·y + b·y³ com ∫y finita não exclui explosão; falta controle além da energia",
+   "juizo": {
+    "quantificadores": [
+     "ok: com ∃ B depois de ∀ t a cota é trivial: B depende de (u₀, T), não de t"
+    ],
+    "dominio": [
+     "ok: domínio não vazio: dado nulo admissível",
+     "ok: hipótese SmoothOn satisfeita pelo dado nulo",
+     "ok: enstrophy é sSup de um singleton para solução local limitada (unicidade fraca-forte): sem valor-lixo 0"
+    ],
+    "alertas": [],
+    "circularidade": "incondicional"
+   }
+  },
+  {
+   "id": "NS-L7",
+   "linha": "NS",
+   "arquivo": "ATK/Lemas/NS/Fechamento.lean",
+   "molde": "ATK.Lemas.NS.Fechamento",
+   "tipo": "LogicalTruth",
+   "valor": true,
+   "evidencia": [
+    "ATK.Lemas.NS.fechamento",
+    "ATK/Lemas/NS/Fechamento.lean",
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "alcance": "ATK + Mathlib",
+   "juizo": {
+    "quantificadores": [],
+    "dominio": [],
+    "alertas": [],
+    "circularidade": "REDUÇÃO (recíproca não provada): ClayStatementA modeloNS → CotaAPriori: falta pôr a solução global na classe da unicidade (∇U ∈ L² com cota em cada [0,T'] e U limitada em ℝ³ × [0,t]); SolucaoGlobal só dá suavidade e energia. Com isso, enstrophy_eq_of_bdd identifica o sSup e a cota sai da SolucaoLocal em [0,T+1)"
+   }
+  },
+  {
+   "id": "RH-R1",
+   "linha": "RH",
+   "arquivo": "ATK/Lemas/RH/Reciproca.lean",
+   "molde": "RiemannHypothesis → ATK.Lemas.RH.CotaResidual",
+   "tipo": "LogicalTruth",
+   "valor": true,
+   "evidencia": [
+    "ATK.Lemas.RH.cotaResidual_of_rh",
+    "ATK/Lemas/RH/Reciproca.lean",
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "alcance": "ATK + Mathlib",
+   "juizo": {
+    "quantificadores": [],
+    "dominio": [],
+    "alertas": [],
+    "circularidade": "incondicional"
+   }
+  },
+  {
+   "id": "RH-Q1",
+   "linha": "RH",
+   "arquivo": "ATK/Lemas/RH/Quantificadores.lean",
+   "molde": "¬ ∀ N, ∃ c, residualSq N c < 1/2",
+   "tipo": "LogicalTruth",
+   "valor": true,
+   "evidencia": [
+    "ATK.Lemas.RH.ordem_trocada_falsa",
+    "ATK/Lemas/RH/Quantificadores.lean",
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "alcance": "ATK + Mathlib",
+   "juizo": {
+    "quantificadores": [],
+    "dominio": [],
+    "alertas": [],
+    "circularidade": "incondicional"
+   }
+  },
+  {
+   "id": "NS-Q1",
+   "linha": "NS",
+   "arquivo": "ATK/Lemas/NS/Quantificadores.lean",
+   "molde": "∀ u₀ … ∀ t ∈ [0,T), ∃ B, enstrophy u₀ t ≤ B",
+   "tipo": "LogicalTruth",
+   "valor": true,
+   "evidencia": [
+    "ATK.Lemas.NS.variante_trivial",
+    "ATK/Lemas/NS/Quantificadores.lean",
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "alcance": "ATK + Mathlib",
+   "juizo": {
+    "quantificadores": [],
+    "dominio": [],
+    "alertas": [],
+    "circularidade": "incondicional"
+   }
+  }
+ ]
+}

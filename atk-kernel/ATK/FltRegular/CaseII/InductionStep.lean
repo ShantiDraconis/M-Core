@@ -2,6 +2,7 @@ module
 
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.RingTheory.RootsOfUnity.CyclotomicUnits
 public import Mathlib.RingTheory.ClassGroup.Basic
 
 import ATK.FltRegular.CaseII.AuxLemmas

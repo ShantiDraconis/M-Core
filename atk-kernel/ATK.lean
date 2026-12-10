@@ -433,3 +433,4 @@ import ATK.FracoesFermionsRH
 import ATK.FracoesZerosTriviais
 import ATK.ZeroClasses.BDPisoExato
 import ATK.ZeroClasses.BDMonoide
+import ATK.Terminal.RH

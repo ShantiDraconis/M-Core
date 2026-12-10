@@ -102,11 +102,19 @@ def read(p):
     p = os.path.join(ROOT, p)
     return open(p).read().strip() if os.path.exists(p) else "?"
 
+def mathlib_rev():
+    """Revisão da Mathlib lida do lake-manifest.json (não fixa no código)."""
+    try:
+        m = json.load(open(os.path.join(ROOT, "lake-manifest.json"), encoding="utf-8"))
+        return next(q["rev"] for q in m["packages"] if q["name"] == "mathlib")[:12]
+    except Exception:
+        return "?"
+
 report = {
     "certified": certified, "total": len(expected),
     "lean_toolchain": read("lean-toolchain"),
     "lean_version": read("reports/toolchain.txt"),
-    "mathlib_rev": "v4.34.1",
+    "mathlib_rev": mathlib_rev(),
     "sources_sha256": src_sha,
     "commit": os.environ.get("GITHUB_SHA", "local"),
     "theorems": rows, "errors": errors, "source_flags": src_flags,
@@ -116,7 +124,7 @@ json.dump(report, open(os.path.join(REP, "report.json"), "w"), indent=2, ensure_
 state = "CERTIFIED" if certified == len(expected) else "PARTIAL" if certified else "NOT_CERTIFIED"
 md = [f"## ATK-KERNEL: {state} — {certified}/{len(expected)} teoremas",
       "",
-      f"- Lean: `{report['lean_version']}` · Mathlib `v4.34.1`",
+      f"- Lean: `{report['lean_version']}` · Mathlib `{report['mathlib_rev']}`",
       f"- SHA-256 das fontes: `{src_sha}`",
       f"- Commit: `{report['commit']}`",
       "",
@@ -247,7 +255,7 @@ if os.environ.get("GITHUB_ACTIONS"):
     def esc(s):
         return s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
     print(f"::notice title=ATK-KERNEL {state} {certified}/{len(expected)}::"
-          + esc(f"sha256 fontes {src_sha}\nlean {report['lean_version']} · mathlib v4.34.1"))
+          + esc(f"sha256 fontes {src_sha}\nlean {report['lean_version']} · mathlib {report['mathlib_rev']}"))
     if ug:
         u = ug["summary"]
         print(f"::notice title=UNIVERSAL_GREEN {str(u['UNIVERSAL_GREEN']).lower()} {u['LINES_GREEN']} · "
