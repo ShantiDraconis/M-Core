@@ -137,3 +137,8 @@ Estado: 0/8 produtores terminais. `OPEN_MATH=true`, `CLOSED_MATH=false`.
 O mapa completo das bases que faltam na Mathlib (camadas, dependências e estado) está em [`BASES.md`](BASES.md);
 o programa de ataque por frente (apostas, marcos certificáveis e alvos Lean) está em [`ATAQUE.md`](ATAQUE.md);
 o estado de cada ponte, ligação e fechamento está em [`PONTES.md`](PONTES.md).
+
+
+## Internal mathematical closure
+
+Prior publication, community acceptance and novelty are not prerequisites for internal certification. Reuse established results with attribution; require exact proof terms and faithful models. See [the internal closure policy](../docs/INTERNAL_MATHEMATICAL_CLOSURE.md).
