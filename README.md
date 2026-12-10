@@ -122,3 +122,8 @@ The formal development must keep theorem status explicit: `PROVED`, `CONDITIONAL
 
 - DOI: [10.6084/m9.figshare.33990856](https://doi.org/10.6084/m9.figshare.33990856)
 - Author ORCID: [0009-0006-6874-3910](https://orcid.org/0009-0006-6874-3910)
+
+
+## Internal mathematical closure
+
+Prior publication, community acceptance and novelty are not prerequisites for internal certification. Reuse established results with attribution; require exact proof terms and faithful models. See [the internal closure policy](docs/INTERNAL_MATHEMATICAL_CLOSURE.md).

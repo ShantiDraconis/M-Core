@@ -523,8 +523,7 @@ theorem cpow_quociente {x : ℝ} (hx : 0 < x) (k : ℕ) (s : ℂ) :
   have hk : (0 : ℝ) < (k + 1 : ℕ) := by positivity
   rw [div_eq_mul_inv, ofReal_mul, Complex.mul_cpow_ofReal_nonneg hx.le (inv_nonneg.mpr hk.le),
     ofReal_inv, Complex.inv_cpow _ _ (by
-      rw [show ((k + 1 : ℕ) : ℝ) = ((k + 1 : ℕ) : ℂ).re by simp]
-      rw [Complex.arg_ofReal_of_nonneg (by positivity)]; exact Real.pi_pos.ne),
+      rw [Complex.ofReal_natCast, Complex.natCast_arg]; exact Real.pi_pos.ne),
     Complex.cpow_neg]
   push_cast
   ring

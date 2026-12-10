@@ -5,6 +5,7 @@ public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 public import Mathlib.RingTheory.Henselian
 public import Mathlib.GroupTheory.FiniteAbelian.Basic
 public import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
+import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
 
 @[expose] public section
 
@@ -514,6 +515,11 @@ local instance : Module.Finite ℤ (Additive <| relativeUnitsWithGenerator p hp 
 local instance : Module.Finite ℤ G := Module.Finite.of_surjective
   (M := Additive (relativeUnitsWithGenerator p hp hKL σ hσ))
   (QuotientAddGroup.mk' _).toIntLinearMap (QuotientAddGroup.mk'_surjective _)
+
+/-- Mathlib (set/2026) separou `HasUniqueDiv` de `IsAddTorsionFree`; no grupo abeliano `G`
+(quociente pela torção) os dois coincidem, e `HasUniqueDiv` dá `IsTorsionFree ℤ` e `ℕ`. -/
+local instance : HasUniqueDiv G :=
+  ⟨fun _ hn a b h => eq_of_nsmul_eq_nsmul_of_addCommute hn (AddCommute.all a b) h⟩
 
 /-- Arbitrary unit representatives lifting a system of units. -/
 noncomputable

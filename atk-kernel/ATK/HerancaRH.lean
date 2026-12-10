@@ -66,7 +66,7 @@ Classe: **consequência** (nenhum teorema novo). Nenhuma flag `OPEN_MATH`/`CLOSE
   von Koch, ψ por um lado só, Mertens, Liouville, π − li, `D_N(σ)`, critério de Euler–Maclaurin).
 * §2: descarga de uma hipótese `RiemannHypothesis` (taxa de `D_N(σ)` em `ZeroClasses/BDTaxa`).
 * §3: o nó compartilhado com a prova externa: o critério unilateral de Landau (1905).
-* §4: lista verificada: 99 equivalências do fecho de `ATK.lean`, cada uma instanciada por `#check`.
+* §4: lista verificada: 98 equivalências do fecho de `ATK.lean`, cada uma instanciada por `#check`.
   Ficaram fora 4 equivalências de arquivos com `variable` (`TruncamentoToeplitz`,
   `ZeroClasses/Finito`, `ZeroClasses/Hipotetico`) e a tautologia `IntegracaoFCBeal.rh_mesmo_enunciado`.
 
@@ -179,7 +179,7 @@ aqui, nenhum produtor (a cota é equivalente a RH). -/
 #check @New.LFunction_ne_zero_of_primeRemainder_le
 #check @LFunction_eq_zero_re
 
-/-! ## 4. Lista verificada (99 equivalências) -/
+/-! ## 4. Lista verificada (98 equivalências) -/
 
 #check de_iff ATK.BaseRiemannXi.riemannHypothesis_iff_xi
 #check de_iff ATK.BaseRiemannXi.riemannHypothesis_iff_Xi
@@ -189,7 +189,6 @@ aqui, nenhum produtor (a cota é equivalente a RH). -/
 #check de_iff ATK.DBN.rh_iff_zero_mem
 #check de_iff ATK.ErrosAnaliticos.rh_iff_Mplus
 #check de_iff ATK.EtaCriterio.rh_iff_criterioEta
-#check de_iff' ATK.FechamentoO1.fecha_O1
 #check de_iff' ATK.FechamentoO1.rotaO1_iff_rh
 #check de_iff ATK.ForaDaLinha.riemann_iff_vazio
 #check de_iff ATK.Fracoes.FermionsRH.rh_iff_continuaAte

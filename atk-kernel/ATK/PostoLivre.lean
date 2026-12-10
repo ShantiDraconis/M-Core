@@ -30,6 +30,9 @@ universe u
 theorem rank_eq_finrank (M : Type*) [AddCommGroup M] [IsAddTorsionFree M] [AddGroup.FG M] :
     AddGroup.rank M = finrank ℤ M := by
   have : Module.Finite ℤ M := Module.Finite.iff_addGroup_fg.mpr ‹_›
+  -- Mathlib (set/2026) separou `HasUniqueDiv` de `IsAddTorsionFree`; em grupo comutativo coincidem
+  have : HasUniqueDiv M := ⟨fun _ hn a b h =>
+    eq_of_nsmul_eq_nsmul_of_addCommute hn (AddCommute.all a b) h⟩
   apply le_antisymm
   · classical
     let b := Module.finBasis ℤ M
