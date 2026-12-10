@@ -69,6 +69,61 @@ cat /data/formal/atk/universal-audit.log
 if grep -E 'sorryAx|error:|warning:' /data/formal/atk/universal-audit.log; then exit 1; fi
 echo UNIVERSAL_CERTIFICATE_TRANSPORT_CHECKED_PRODUCER_OPEN
 
+cat > /data/formal/atk/SU187.lean <<'AUDIT_SU187'
+import Mathlib
+namespace MCore.RH.SU187
+theorem pair_identity (d v b : ℝ)
+    (h₁ : d^2+(v-b)^2 ≠ 0) (h₂ : d^2+(v+b)^2 ≠ 0) :
+    (v-b)/(d^2+(v-b)^2)+(v+b)/(d^2+(v+b)^2) =
+    2*v*(d^2+v^2-b^2)/((d^2+(v-b)^2)*(d^2+(v+b)^2)) := by
+  field_simp
+  <;> ring
+theorem disk_bound (δ γ : ℝ) (h : δ^2 ≤ 1/4) :
+    δ^2-γ^2+|2*δ*γ| ≤ 1/2 := by
+  rw [abs_mul, abs_mul, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 2)]
+  nlinarith [sq_nonneg (|γ|-|δ|), sq_abs γ, sq_abs δ]
+theorem regional_numerator (u a b v : ℝ)
+    (hu : 1/2 ≤ u) (ha : a+|b| ≤ 1/2) (hv : 0 < v) :
+    0 < 2*v*((u-a)^2+v^2-b^2) := by
+  have hd : |b| ≤ u-a := by linarith
+  have hp : 0 ≤ u-a := le_trans (abs_nonneg b) hd
+  have hs : b^2 ≤ (u-a)^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hd) (add_nonneg hp (abs_nonneg b)), sq_abs b]
+  exact mul_pos (by positivity) (by nlinarith [sq_pos_of_pos hv])
+end MCore.RH.SU187
+#print axioms MCore.RH.SU187.pair_identity
+#print axioms MCore.RH.SU187.disk_bound
+#print axioms MCore.RH.SU187.regional_numerator
+
+AUDIT_SU187
+lake env lean /data/formal/atk/SU187.lean > /data/formal/atk/SU187.log 2>&1 || { cat /data/formal/atk/SU187.log; exit 1; }
+cat /data/formal/atk/SU187.log
+if grep -E 'sorryAx|error:|warning:' /data/formal/atk/SU187.log; then exit 1; fi
+echo SU187_CHECKED
+
+cat > /data/formal/atk/MillenniumLogicalAudit.lean <<'AUDIT_MillenniumLogicalAudit'
+import Mathlib
+namespace MCore.MillenniumLogicalAudit
+theorem conditional_not_terminal : ¬ (∀ P Q : Prop, (P → Q) → Q) := by
+  intro h
+  exact h False False (fun x => x)
+theorem recognition_not_entailed : ¬ (∀ M C : Prop, M → C) := by
+  intro h
+  exact h True False True.intro
+theorem finite_prefix (N : ℕ) : ∃ P : ℕ → Prop, (∀ n ≤ N, P n) ∧ ¬ (∀ n, P n) := by
+  refine ⟨fun n => n ≤ N, fun n hn => hn, ?_⟩
+  intro h
+  have hh := h (N+1)
+  omega
+end MCore.MillenniumLogicalAudit
+
+AUDIT_MillenniumLogicalAudit
+lake env lean /data/formal/atk/MillenniumLogicalAudit.lean > /data/formal/atk/MillenniumLogicalAudit.log 2>&1 || { cat /data/formal/atk/MillenniumLogicalAudit.log; exit 1; }
+cat /data/formal/atk/MillenniumLogicalAudit.log
+if grep -E 'sorryAx|error:|warning:' /data/formal/atk/MillenniumLogicalAudit.log; then exit 1; fi
+echo MillenniumLogicalAudit_CHECKED
+
+
 lake build ATK.MCNFFalta ATK.MCNFParameterRecovery ATK.ClosedMathCEZ ATK.ClosedMathToro ATK.EspectroToro ATK.Projetores ATK.JensenTuran ATK.GramExato ATK.Reformulacoes ATK.RHTerminal ATK.ZeroClasses.Unilateral ATK.ZeroClasses.PontesRH
 cat > /data/formal/atk/UnconditionalProof.lean <<'MCNF_RH_EOF'
 import ATK.MCNFFalta
