@@ -33,6 +33,10 @@ def build(root, db):
                             yield from walk(value)
             for record in walk(data):
                 conn.execute("INSERT INTO records VALUES (?,?,?)", ("candidate_unverified", str(record.get("url", record.get("display_url", ""))), json.dumps(record, ensure_ascii=False)))
+        cert_path = docs / idx["certificate_index"]["path"]
+        for query in json.loads(cert_path.read_text())["queries"]:
+            for hit in query["hits"]:
+                conn.execute("INSERT INTO records VALUES (?,?,?)", ("certificate_candidate_unverified", hit.get("url") or "", json.dumps(hit, ensure_ascii=False)))
         for name in ("FINAL_ROOT_HISTORICAL_CONSOLIDATION_20261211.md", "FINAL_ROOT_INTERNAL_SOURCE_BUNDLE_20261211.json", "FINAL_ROOT_LOOKUP_PROTOCOL.md"):
             path = docs / name
             if path.exists():
