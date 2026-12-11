@@ -15,6 +15,9 @@ def build(root, db):
             for record in json.loads(path.read_text()):
                 for branch in record["branches"]:
                     conn.execute("INSERT INTO records VALUES (?,?,?)", ("branch", record["repo"], json.dumps(branch, ensure_ascii=False)))
+        concept_path = docs / idx["concept_index"]["path"]
+        for concept in json.loads(concept_path.read_text())["concepts"]:
+            conn.execute("INSERT INTO records VALUES (?,?,?)", ("concept_unverified", concept["problem"], json.dumps(concept, ensure_ascii=False)))
         for key in ("proof_candidates",):
             path = docs / idx[key]
             data = json.loads(path.read_text())
@@ -42,9 +45,16 @@ def main():
     parser.add_argument("--db", default="final_root_lookup.sqlite")
     parser.add_argument("--build", action="store_true")
     parser.add_argument("--query")
+    parser.add_argument("--problem", help="Expand a problem into indexed retrieval aliases")
     args = parser.parse_args()
     if args.build:
         build(args.root, args.db)
+    if args.problem:
+        concepts = json.loads((args.root / "docs" / "FINAL_ROOT_CONCEPT_INDEX.json").read_text())["concepts"]
+        match = next((c for c in concepts if c["problem"].casefold() == args.problem.casefold()), None)
+        if match is None:
+            parser.error("Unknown problem identifier")
+        args.query = " OR ".join(chr(34) + x.replace(chr(34), chr(34)*2) + chr(34) for x in match["aliases"])
     if args.query:
         with sqlite3.connect(args.db) as conn:
             for row in conn.execute("SELECT kind, origin, snippet(records,2,'[',']','...',40) FROM records WHERE records MATCH ? ORDER BY rank LIMIT 50", (args.query,)):
