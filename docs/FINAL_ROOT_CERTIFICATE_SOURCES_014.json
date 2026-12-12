@@ -1,0 +1,51 @@
+{
+  "source_index_sha": "7f07d909c2bf3a5cab5a12496b88d41d6425c792",
+  "sources": [
+    {
+      "url": "https://github.com/ShantiDraconis/lean-audit-kit/blob/539f51d54af034d02e2a989726493d0b6147434a/examples/contains-sorryax/Main.lean",
+      "repository": "ShantiDraconis/lean-audit-kit",
+      "ref": "539f51d54af034d02e2a989726493d0b6147434a",
+      "path": "examples/contains-sorryax/Main.lean",
+      "sha": "02fcfddca806c8e0c948f544d9564195261b3caa",
+      "content": "/-- A direct use of `sorryAx` must be detected like `sorry`. -/\ntheorem bad : False := sorryAx False\n",
+      "status": "RECOVERED_UNVERIFIED"
+    },
+    {
+      "url": "https://github.com/ShantiDraconis/millennium-limit-unification/blob/6fb96146f45db9fb0ad5f8221127ea6590b552e3/README.md",
+      "repository": "ShantiDraconis/millennium-limit-unification",
+      "ref": "6fb96146f45db9fb0ad5f8221127ea6590b552e3",
+      "path": "README.md",
+      "sha": "3a1f74736958867cc6985bdef99612ada484aefb",
+      "content": "# Conjectura de Beal — enunciado formal em Lean 4 / Mathlib\n\nEste repositório contém **o enunciado** do problema como uma proposição de Lean (`Prop`),\nconstruída só com definições do Mathlib. **Não é uma solução**: o problema continua aberto\n(`OPEN_MATH = true`).\n\n- Enunciado: [`BealPrize/Statement.lean`](BealPrize/Statement.lean)\n- Fonte do texto oficial: AMS, *Beal Prize* (prêmio de US$ 1 milhão de Andrew Beal)\n- Mathlib: commit `8fe7ce475b056f0b266d7107893f2c4d772c712f` (28/10/2026), Lean `v4.36.0-rc2`\n- Sem `axiom`, `sorry`, `native_decide`, marcadores (`:= True`) ou correspondências inventadas.\n\n## Teste de não vacuidade (provado no kernel)\n\n`exponent_two_fails`: com expoente 2 o enunciado é falso (3² + 4² = 5²), então a condição `x, y, z > 2` não é decorativa.\n\n## Axiomas (`#print axioms`, saída real)\n\n| Declaração | Axiomas |\n|---|---|\n| `BealPrize.Statement` | `[propext]` |\n| `BealPrize.exponent_two_fails` | `[propext]` |\n\nSó `propext`: o enunciado vive em `ℕ` e não toca em `ℝ`.\n\n[`BealPrize/Audit.lean`](BealPrize/Audit.lean) fixa essas listas com `#guard_msgs`, e o CI roda\n`lake build`: se surgir um axioma novo (ou `sorryAx`), a compilação falha.\n\n## Compilar\n\n```\nlake exe cache get\nlake build\n```\n",
+      "status": "RECOVERED_UNVERIFIED"
+    },
+    {
+      "url": "https://github.com/ShantiDraconis/riemann-coercivity-program/blob/47fe26ac0fce1c611a8d26b6959dc108e4268092/README.md",
+      "repository": "ShantiDraconis/riemann-coercivity-program",
+      "ref": "47fe26ac0fce1c611a8d26b6959dc108e4268092",
+      "path": "README.md",
+      "sha": "32ba5847c063aeeeed00edbecb561d245e44535a",
+      "content": "# Hipótese de Riemann — enunciado formal em Lean 4 / Mathlib\n\nEste repositório contém **o enunciado** do problema como uma proposição de Lean (`Prop`),\nconstruída só com definições do Mathlib. **Não é uma solução**: o problema continua aberto\n(`OPEN_MATH = true`).\n\n- Enunciado: [`ClayRiemann/Statement.lean`](ClayRiemann/Statement.lean)\n- Fonte do texto oficial: E. Bombieri, *The Riemann Hypothesis* (descrição oficial do Clay Mathematics Institute)\n- Mathlib: commit `8fe7ce475b056f0b266d7107893f2c4d772c712f` (28/10/2026), Lean `v4.36.0-rc2`\n- Sem `axiom`, `sorry`, `native_decide`, marcadores (`:= True`) ou correspondências inventadas.\n\n## Teste de não vacuidade (provado no kernel)\n\n`trivial_zeros_must_be_excluded`: sem excluir os zeros triviais o enunciado seria falso, porque ζ(−2) = 0. Logo `riemannZeta` é a função de verdade, não um marcador.\n\n## Axiomas (`#print axioms`, saída real)\n\n| Declaração | Axiomas |\n|---|---|\n| `ClayRiemann.Statement` | `[propext, Classical.choice, Quot.sound]` |\n| `ClayRiemann.trivial_zeros_must_be_excluded` | `[propext, Classical.choice, Quot.sound]` |\n\n`Classical.choice` vem do Mathlib, não deste arquivo: o próprio tipo `ℝ` já depende dele (`#print axioms Real` → `[propext, Classical.choice, Quot.sound]`), e o mesmo vale para `ℂ`, `Polynomial ℕ` e a máquina `TM2`. São os três axiomas padrão do Lean; nenhum axioma deste repositório aparece.\n\n[`ClayRiemann/Audit.lean`](ClayRiemann/Audit.lean) fixa essas listas com `#guard_msgs`, e o CI roda\n`lake build`: se surgir um axioma novo (ou `sorryAx`), a compilação falha.\n\n## Compilar\n\n```\nlake exe cache get\nlake build\n```\n",
+      "status": "RECOVERED_UNVERIFIED"
+    },
+    {
+      "url": "https://github.com/ShantiDraconis/unified-millennium-invariant/blob/09f1c87da45d3a6028a8ee2f5c41021653b7c108/README.md",
+      "repository": "ShantiDraconis/unified-millennium-invariant",
+      "ref": "09f1c87da45d3a6028a8ee2f5c41021653b7c108",
+      "path": "README.md",
+      "sha": "20b674e1d5fa923103c6447e58d82ea6780ed8e8",
+      "content": "# Birch e Swinnerton-Dyer — enunciado formal em Lean 4 / Mathlib\n\nEste repositório contém **o enunciado** do problema como uma proposição de Lean (`Prop`),\nconstruída só com definições do Mathlib. **Não é uma solução**: o problema continua aberto\n(`OPEN_MATH = true`).\n\n- Enunciado: [`ClayBSD/Statement.lean`](ClayBSD/Statement.lean)\n- Fonte do texto oficial: A. Wiles, *The Birch and Swinnerton-Dyer Conjecture* (descrição oficial do Clay Mathematics Institute)\n- Mathlib: commit `8fe7ce475b056f0b266d7107893f2c4d772c712f` (28/10/2026), Lean `v4.36.0-rc2`\n- Sem `axiom`, `sorry`, `native_decide`, marcadores (`:= True`) ou correspondências inventadas.\n\n## Teste de não vacuidade (provado no kernel)\n\n`continuation_unique`: a continuação analítica de L(E,s) é única (princípio da identidade), então a ordem em s = 1 está bem definida.\n\n## Axiomas (`#print axioms`, saída real)\n\n| Declaração | Axiomas |\n|---|---|\n| `ClayBSD.Conjecture` | `[propext, Classical.choice, Quot.sound]` |\n| `ClayBSD.continuation_unique` | `[propext, Classical.choice, Quot.sound]` |\n\n`Classical.choice` vem do Mathlib, não deste arquivo: o próprio tipo `ℝ` já depende dele (`#print axioms Real` → `[propext, Classical.choice, Quot.sound]`), e o mesmo vale para `ℂ`, `Polynomial ℕ` e a máquina `TM2`. São os três axiomas padrão do Lean; nenhum axioma deste repositório aparece.\n\n[`ClayBSD/Audit.lean`](ClayBSD/Audit.lean) fixa essas listas com `#guard_msgs`, e o CI roda\n`lake build`: se surgir um axioma novo (ou `sorryAx`), a compilação falha.\n\n## Compilar\n\n```\nlake exe cache get\nlake build\n```\n",
+      "status": "RECOVERED_UNVERIFIED"
+    },
+    {
+      "url": "https://github.com/ShantiDraconis/lean-preserving-read/blob/d07617dc5608c6de0ffb16121435e42babd724b5/README.md",
+      "repository": "ShantiDraconis/lean-preserving-read",
+      "ref": "d07617dc5608c6de0ffb16121435e42babd724b5",
+      "path": "README.md",
+      "sha": "b749db75eff1e07ebd3b6e753077cf7bbf5501e7",
+      "content": "# lean-preserving-read\n\nMeasurable target: read witness bit i without destroying the witness tape.\n\nAcceptance:\n- preservingReadMachine\n- preservingRead_forall\n- preservingReadFuel_le\n- preservingMovedConfig_eq_bits\n- lake build\n- no sorry/sorryAx\n- axiom audit limited to the declared kernel policy\n\nSource mining anchor:\n- M-Core branch: atk/next-p01-integrated-machine-v2-20260929\n- existing producer: lean/MCore/Real/P01WitnessIndexedReadPreserving.lean\n",
+      "status": "RECOVERED_UNVERIFIED"
+    }
+  ],
+  "complete": false
+}
