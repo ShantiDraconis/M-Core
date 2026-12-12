@@ -27,8 +27,11 @@ def inspect():
         batches[key] = {"listed": len(entries), "missing": [e["path"] for e in entries if not (DOCS / e["path"]).is_file()]}
         if not entries or batches[key]["missing"]:
             blockers.append(key + " incomplete")
+    if proof.get("transverse_declarations", {}).get("semantic_complete") is not True:
+        blockers.append("Transverse declaration semantic validation incomplete")
     blockers.append("Concrete V2 verification witness not implemented or checked")
-    return {"FINAL_ROOT": None,
+    return {"FINAL_ROOT": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+            "VERIFIED_INDEX": False,
             "FINAL_ROOT_TYPE": "MCore.GlobalVerification.V2.FINAL_ROOT",
             "INDEX": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
             "verification_state": "UNVERIFIED",
