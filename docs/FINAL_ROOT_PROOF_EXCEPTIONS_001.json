@@ -1,0 +1,312 @@
+{
+  "records": [
+    {
+      "id": "atk-kernel/ATK/CookLevinNP.lean:61",
+      "declaration": "emisW_pNoMax",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_001.json",
+      "line_start": 61,
+      "line_end": 71,
+      "raw_text": "theorem emisW_pNoMax (lit : ℕ → Bool → Cmd R) (h : ∀ j b, EmisW W k (lit j b)) :\n    ∀ l : List ℕ, ∀ c ∈ pNoMax lit l, EmisW W k c\n  | [] => fun c hc => by simp [pNoMax] at hc\n  | j :: js => fun c hc => by\n    simp only [pNoMax, List.mem_append, List.mem_map] at hc\n    rcases hc with ⟨j', -, rfl⟩ | hc\n    · exact emisW_pCla (fun d hd => by\n        simp only [List.mem_cons, List.not_mem_nil, or_false] at hd\n        rcases hd with rfl | rfl <;> exact h _ _)\n    · exact emisW_pNoMax lit h js c hc\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinNP.lean:347",
+      "declaration": "emis_seqC_mem",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_001.json",
+      "line_start": 347,
+      "line_end": 355,
+      "raw_text": "theorem emis_seqC_mem : ∀ {cs : List (Cmd R)}, Emis (seqC cs) → ∀ c ∈ cs, Emis c\n  | [], _, c, hc => by simp at hc\n  | d :: ds, h, c, hc => by\n    rcases List.mem_cons.mp hc with rfl | hc\n    · exact h.1\n    · exact emis_seqC_mem h.2 c hc\n\nopen Classical in\n/-- Cota de um comando: a uniforme se for de pura emissão, senão `pre`. -/",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinNP.lean:477",
+      "declaration": "poli_sum_list",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_001.json",
+      "line_start": 477,
+      "line_end": 485,
+      "raw_text": "theorem poli_sum_list {α : Type*} (f : α → ℕ → ℕ) : ∀ l : List α, (∀ a ∈ l, Poli (f a)) →\n    Poli fun n => (l.map fun a => f a n).sum\n  | [], _ => by simpa using poli_const 0\n  | a :: l, h => by\n    simpa using poli_add (h a (List.mem_cons_self ..)) (poli_sum_list f l (fun b hb => h b (List.mem_cons_of_mem _ hb)))\n\nvariable {V : ℕ → ℕ} (hV : Poli V)\ninclude hV\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinGerador.lean:202",
+      "declaration": "geraU_noMax",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_002.json",
+      "line_start": 202,
+      "line_end": 212,
+      "raw_text": "theorem geraU_noMax (lit : ℕ → Bool → Cmd R) (f : ℕ → Var K) {E₀ : Env R} {S : List (Fin R)}\n    (hlit : ∀ j b, GeraU w (lit j b) E₀ S (codLiteral (ren (f j, b)))) :\n    ∀ l : List ℕ, GeraU w (seqC (pNoMax lit l)) E₀ S ((noMaximo (l.map f)).flatMap cc)\n  | [] => geraU_nil w E₀ S\n  | j :: js => by\n    simp only [pNoMax, List.map_cons, noMaximo, List.flatMap_append, List.map_map]\n    refine geraU_append w ?_ (geraU_noMax lit f hlit js)\n    rw [List.flatMap_map]\n    refine geraU_map w _ _ js (fun j' _ => ?_)\n    exact geraU_cla w (List.Forall₂.cons (hlit j false) (List.Forall₂.cons (hlit j' false) List.Forall₂.nil))\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinGerador.lean:458",
+      "declaration": "flatMap_range_dobro",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_002.json",
+      "line_start": 458,
+      "line_end": 465,
+      "raw_text": "theorem flatMap_range_dobro {α : Type*} (F : ℕ → List α) : ∀ n : ℕ,\n    (List.range (2 * n)).flatMap F = (List.range n).flatMap fun k => F (2 * k) ++ F (2 * k + 1)\n  | 0 => rfl\n  | n + 1 => by\n    rw [show 2 * (n + 1) = 2 * n + 1 + 1 by ring, List.range_succ, List.range_succ, List.flatMap_append,\n      List.flatMap_append, flatMap_range_dobro F n, List.range_succ, List.flatMap_append]\n    simp\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinLacos.lean:46",
+      "declaration": "sem_seqC_append",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_003.json",
+      "line_start": 46,
+      "line_end": 54,
+      "raw_text": "theorem sem_seqC_append : ∀ (cs₁ cs₂ : List (Cmd R)) (E : Env R),\n    sem w (seqC (cs₁ ++ cs₂)) E = ((sem w (seqC cs₂) (sem w (seqC cs₁) E).1).1,\n      (sem w (seqC cs₁) E).2 ++ (sem w (seqC cs₂) (sem w (seqC cs₁) E).1).2)\n  | [], cs₂, E => by simp [seqC, sem]\n  | c :: cs, cs₂, E => by\n    simp only [List.cons_append, seqC, sem]\n    rw [sem_seqC_append cs cs₂]\n    simp\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinLacos.lean:62",
+      "declaration": "emite_seqC_map",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_003.json",
+      "line_start": 62,
+      "line_end": 68,
+      "raw_text": "theorem emite_seqC_map {α : Type*} (f : α → Cmd R) (g : α → List Bool) {E : Env R} :\n    ∀ l : List α, (∀ x ∈ l, Emite w (f x) E (g x)) → Emite w (seqC (l.map f)) E (l.flatMap g)\n  | [], _ => rfl\n  | x :: xs, h => by\n    rw [List.map_cons, List.flatMap_cons]\n    exact emite_seqC_cons w (h x (by simp)) (emite_seqC_map f g xs (fun y hy => h y (by simp [hy])))\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinLacos.lean:114",
+      "declaration": "geraU_map",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_003.json",
+      "line_start": 114,
+      "line_end": 122,
+      "raw_text": "theorem geraU_map {α : Type*} (f : α → Cmd R) (g : α → List Bool) {E₀ : Env R} {S : List (Fin R)} :\n    ∀ l : List α, (∀ a ∈ l, GeraU w (f a) E₀ S (g a)) → GeraU w (seqC (l.map f)) E₀ S (l.flatMap g)\n  | [], _ => geraU_nil w E₀ S\n  | a :: l, h => by\n    rw [List.map_cons, List.flatMap_cons]\n    exact geraU_cons w (h a (by simp)) (geraU_map f g l (fun b hb => h b (by simp [hb])))\n\n/-- **Laço contado**: se o corpo, com o índice `y = k`, emite `g k` e preserva `y` e `S`, o laço\nemite a concatenação sobre `k < E₀ x`. -/",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinLacos.lean:170",
+      "declaration": "forall₂_map_map",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_003.json",
+      "line_start": 170,
+      "line_end": 174,
+      "raw_text": "theorem forall₂_map_map {α γ δ : Type*} {Rel : γ → δ → Prop} (f : α → γ) (g : α → δ) :\n    ∀ l : List α, (∀ a ∈ l, Rel (f a) (g a)) → List.Forall₂ Rel (l.map f) (l.map g)\n  | [], _ => List.Forall₂.nil\n  | a :: l, h => List.Forall₂.cons (h a (by simp)) (forall₂_map_map f g l (fun b hb => h b (by simp [hb])))\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinLacos.lean:182",
+      "declaration": "forall₂_flatMap",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_003.json",
+      "line_start": 182,
+      "line_end": 192,
+      "raw_text": "theorem forall₂_flatMap {α γ δ : Type*} {Rel : γ → δ → Prop} (f : α → List γ) (g : α → List δ) :\n    ∀ l : List α, (∀ a ∈ l, List.Forall₂ Rel (f a) (g a)) →\n      List.Forall₂ Rel (l.flatMap f) (l.flatMap g)\n  | [], _ => List.Forall₂.nil\n  | a :: l, h => by\n    rw [List.flatMap_cons, List.flatMap_cons]\n    exact forall₂_append (h a (by simp)) (forall₂_flatMap f g l (fun b hb => h b (by simp [hb])))\n\n/-! ## Laços aninhados: `y += x ^ k` -/\n\n/-- `|cs|` laços aninhados sobre `x` (contadores `cs`) com `inc y` no centro. -/",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinLacos.lean:332",
+      "declaration": "sum_range_list",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_003.json",
+      "line_start": 332,
+      "line_end": 336,
+      "raw_text": "theorem sum_range_list (f : ℕ → ℕ) : ∀ n, ((List.range n).map f).sum = ∑ i ∈ Finset.range n, f i\n  | 0 => by simp\n  | n + 1 => by rw [List.range_succ, List.map_append, List.sum_append, sum_range_list f n,\n      Finset.sum_range_succ]; simp\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinLacos.lean:337",
+      "declaration": "sum_flatMap_sum",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_003.json",
+      "line_start": 337,
+      "line_end": 341,
+      "raw_text": "theorem sum_flatMap_sum {α : Type*} (f : α → List ℕ) : ∀ l : List α,\n    (l.flatMap f).sum = (l.map fun a => (f a).sum).sum\n  | [] => by simp\n  | a :: l => by rw [List.flatMap_cons, List.sum_append, sum_flatMap_sum f l]; simp\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinLacos.lean:528",
+      "declaration": "poli_pow",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_003.json",
+      "line_start": 528,
+      "line_end": 531,
+      "raw_text": "theorem poli_pow {f : ℕ → ℕ} (hf : Poli f) : ∀ k : ℕ, Poli fun n => f n ^ k\n  | 0 => by simpa using poli_const 1\n  | k + 1 => by simpa [pow_succ] using poli_mul (poli_pow hf k) hf\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinLacos.lean:789",
+      "declaration": "semFor_nao_escreve",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_003.json",
+      "line_start": 789,
+      "line_end": 795,
+      "raw_text": "theorem semFor_nao_escreve (f : Env R → Env R × List Bool) (y r : Fin R) (hry : r ≠ y)\n    (hf : ∀ E, (f E).1 r = E r) : ∀ m E, (semFor f y m E).1 r = E r\n  | 0, E => rfl\n  | m + 1, E => by\n    simp only [semFor]\n    rw [semFor_nao_escreve f y r hry hf m, update_of_ne hry, hf]\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinLacos.lean:796",
+      "declaration": "sem_nao_escreve",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_003.json",
+      "line_start": 796,
+      "line_end": 813,
+      "raw_text": "theorem sem_nao_escreve : ∀ (c : Cmd R), Emis c → ∀ r, ¬ escreve c r → ∀ E, (sem w c E).1 r = E r\n  | .emit _, _, _, _, _ => rfl\n  | .emitU _ _, _, _, _, _ => rfl\n  | .seq c₁ c₂, ⟨h₁, h₂⟩, r, hr, E => by\n    simp only [escreve, not_or] at hr\n    simp only [sem]\n    rw [sem_nao_escreve c₂ h₂ r hr.2, sem_nao_escreve c₁ h₁ r hr.1]\n  | .forU x y b, ⟨hb, _, _⟩, r, hr, E => by\n    simp only [escreve, not_or] at hr\n    simp only [sem]\n    rw [semFor_nao_escreve _ y r (Ne.symm hr.1) (sem_nao_escreve b hb r hr.2), update_of_ne (Ne.symm hr.1)]\n  | .zero _, h, _, _, _ => h.elim\n  | .inc _, h, _, _, _ => h.elim\n  | .add _ _, h, _, _, _ => h.elim\n  | .lenIn _, h, _, _, _ => h.elim\n  | .forBits _ _, h, _, _, _ => h.elim\n\n/-- Cota: a partir de ambientes limitados por `V`, custo `≤ b`, saída `≤ o`, ambiente limitado. -/",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinLacos.lean:950",
+      "declaration": "wf_emis",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_003.json",
+      "line_start": 950,
+      "line_end": 964,
+      "raw_text": "theorem wf_emis (A : ℕ) (β : Bool) : ∀ (c : Cmd R) (δ : ℕ), Emis c → δ + profL c ≤ A → WF A c δ β\n  | .emit _, _, _, _ => trivial\n  | .emitU _ _, _, _, _ => trivial\n  | .seq c₁ c₂, δ, ⟨h₁, h₂⟩, hp => by\n    simp only [profL] at hp\n    exact ⟨wf_emis A β c₁ δ h₁ (by omega), wf_emis A β c₂ δ h₂ (by omega)⟩\n  | .forU _ _ b, δ, ⟨hb, _, hxy⟩, hp => by\n    simp only [profL] at hp\n    exact ⟨hxy, by omega, wf_emis A β b (δ + 1) hb (by omega)⟩\n  | .zero _, _, h, _ => h.elim\n  | .inc _, _, h, _ => h.elim\n  | .add _ _, _, h, _ => h.elim\n  | .lenIn _, _, h, _ => h.elim\n  | .forBits _ _, _, h, _ => h.elim\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinLacos.lean:965",
+      "declaration": "wf_seqC",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_003.json",
+      "line_start": 965,
+      "line_end": 969,
+      "raw_text": "theorem wf_seqC (A : ℕ) (δ : ℕ) (β : Bool) : ∀ cs : List (Cmd R), (∀ c ∈ cs, WF A c δ β) →\n    WF A (seqC cs) δ β\n  | [], _ => trivial\n  | c :: cs, h => ⟨h c (List.mem_cons_self ..), wf_seqC A δ β cs (fun d hd => h d (List.mem_cons_of_mem _ hd))⟩\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinLacos.lean:970",
+      "declaration": "wf_powLoop",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_003.json",
+      "line_start": 970,
+      "line_end": 977,
+      "raw_text": "theorem wf_powLoop (A : ℕ) (β : Bool) (x y : Fin R) : ∀ (cs : List (Fin R)) (δ : ℕ), x ∉ cs →\n    δ + cs.length ≤ A → WF A (powLoop x y cs) δ β\n  | [], _, _, _ => trivial\n  | c :: cs, δ, hx, hA => by\n    simp only [List.length_cons] at hA\n    exact ⟨fun h => hx (h ▸ List.mem_cons_self ..), by omega,\n      wf_powLoop A β x y cs (δ + 1) (fun h => hx (List.mem_cons_of_mem _ h)) (by omega)⟩\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/Compilador.lean:51",
+      "declaration": "stepAux_pushesOut",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_005.json",
+      "line_start": 51,
+      "line_end": 58,
+      "raw_text": "theorem stepAux_pushesOut : ∀ (s : List Bool) (v : Option Bool) (S : Stk R A),\n    stepAux (pushesOut s) v S = ⟨some (), none, update S .out (s.reverse ++ S .out)⟩\n  | [], v, S => by simp [pushesOut, stepAux]\n  | b :: s, v, S => by\n    simp only [pushesOut, stepAux]\n    rw [stepAux_pushesOut s]\n    simp [update_idem]\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinTableau.lean:398",
+      "declaration": "length_tomaSome_le",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_005.json",
+      "line_start": 398,
+      "line_end": 402,
+      "raw_text": "theorem length_tomaSome_le {α : Type} : ∀ L : List (Option α), (tomaSome L).length ≤ L.length\n  | [] => by simp [tomaSome]\n  | none :: L => by simp [tomaSome]\n  | some a :: L => by simp [tomaSome, length_tomaSome_le L]\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinTableau.lean:403",
+      "declaration": "mem_tomaSome",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_005.json",
+      "line_start": 403,
+      "line_end": 417,
+      "raw_text": "theorem mem_tomaSome {α : Type} : ∀ {L : List (Option α)} {a : α}, a ∈ tomaSome L → some a ∈ L\n  | [], a, h => by simp [tomaSome] at h\n  | none :: L, a, h => by simp [tomaSome] at h\n  | some b :: L, a, h => by\n    simp only [tomaSome, List.mem_cons] at h\n    rcases h with rfl | h\n    · simp\n    · exact List.mem_cons_of_mem _ (mem_tomaSome h)\n\n/-! ## Forçamento por \"exatamente um\" -/\n\nsection forca\nvariable {K : Type} {α : Type} {τ : Var K → Bool}\n\n/-- `umSo` sobre os índices de `l`, mais uma variável verdadeira: a linha codifica o valor. -/",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/Fragmentos.lean:39",
+      "declaration": "stepAux_rel",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_007.json",
+      "line_start": 39,
+      "line_end": 55,
+      "raw_text": "theorem stepAux_rel {Λ Λ' : Type} (f : Λ → Λ') : ∀ (q : Stmt Γ Λ σ) (v : σ) (S : ∀ k, List (Γ k)),\n    stepAux (rel f q) v S = cmap f (stepAux q v S)\n  | .push k g q, v, S => by simp only [rel, stepAux]; exact stepAux_rel f q _ _\n  | .peek k g q, v, S => by simp only [rel, stepAux]; exact stepAux_rel f q _ _\n  | .pop k g q, v, S => by simp only [rel, stepAux]; exact stepAux_rel f q _ _\n  | .load g q, v, S => by simp only [rel, stepAux]; exact stepAux_rel f q _ _\n  | .branch g q₁ q₂, v, S => by\n    simp only [rel, stepAux]\n    cases g v\n    · simp only [Bool.cond_false]; exact stepAux_rel f q₂ _ _\n    · simp only [Bool.cond_true]; exact stepAux_rel f q₁ _ _\n  | .goto g, v, S => rfl\n  | .halt, v, S => rfl\n\n/-! ## Fragmentos de programa -/\n\n/-- Um fragmento: rótulos próprios, entrada, e código cujos `goto none` saem do fragmento. -/",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/Fragmentos.lean:128",
+      "declaration": "iter_none",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_007.json",
+      "line_start": 128,
+      "line_end": 135,
+      "raw_text": "theorem iter_none {Λ : Type} (M : Λ → Stmt Γ Λ σ) :\n    ∀ m, (flip bind (step M))^[m] (none : Option (Cfg Γ Λ σ)) = none\n  | 0 => rfl\n  | m + 1 => by rw [Function.iterate_succ_apply]; exact iter_none M m\n\n/-! ## Composição sequencial -/\n\n/-- `F` e depois `G`. -/",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinBase.lean:193",
+      "declaration": "simbolos_finite",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_007.json",
+      "line_start": 193,
+      "line_end": 202,
+      "raw_text": "theorem simbolos_finite [Finite σ] : ∀ q : Stmt Γ Λ σ, (simbolos q).Finite\n  | .push _ _ q => (Set.finite_range _).union (simbolos_finite q)\n  | .peek _ _ q => simbolos_finite q\n  | .pop _ _ q => simbolos_finite q\n  | .load _ q => simbolos_finite q\n  | .branch _ q₁ q₂ => (simbolos_finite q₁).union (simbolos_finite q₂)\n  | .goto _ => Set.finite_empty\n  | .halt => Set.finite_empty\n\n/-- Todo símbolo depois do passo já estava na pilha ou foi empurrado pelo comando. -/",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinBase.lean:203",
+      "declaration": "mem_stepAux",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_007.json",
+      "line_start": 203,
+      "line_end": 245,
+      "raw_text": "theorem mem_stepAux : ∀ (q : Stmt Γ Λ σ) (v : σ) (S : ∀ k, List (Γ k)) (k : K) (x : Γ k),\n    x ∈ (stepAux q v S).stk k → x ∈ S k ∨ (⟨k, x⟩ : Σ k, Γ k) ∈ simbolos q\n  | .push j f q, v, S, k, x, h => by\n    simp only [stepAux] at h\n    rcases mem_stepAux q v _ k x h with h' | h'\n    · by_cases hk : k = j\n      · subst hk\n        simp only [update_self, List.mem_cons] at h'\n        rcases h' with h' | h'\n        · right; left; exact ⟨v, by rw [h']⟩\n        · left; exact h'\n      · left; simpa [update_of_ne hk] using h'\n    · right; right; exact h'\n  | .peek j f q, v, S, k, x, h => mem_stepAux q _ S k x h\n  | .pop j f q, v, S, k, x, h => by\n    simp only [stepAux] at h\n    rcases mem_stepAux q _ _ k x h with h' | h'\n    · left\n      by_cases hk : k = j\n      · subst hk; simp only [update_self] at h'; exact List.mem_of_mem_tail h'\n      · simpa [update_of_ne hk] using h'\n    · right; exact h'\n  | .load a q, v, S, k, x, h => mem_stepAux q _ S k x h\n  | .branch f q₁ q₂, v, S, k, x, h => by\n    simp only [stepAux] at h\n    cases hf : f v\n    · rw [hf, Bool.cond_false] at h\n      rcases mem_stepAux q₂ v S k x h with h' | h'\n      · left; exact h'\n      · right; right; exact h'\n    · rw [hf, Bool.cond_true] at h\n      rcases mem_stepAux q₁ v S k x h with h' | h'\n      · left; exact h'\n      · right; left; exact h'\n  | .goto f, v, S, k, x, h => Or.inl (by simpa using h)\n  | .halt, v, S, k, x, h => Or.inl (by simpa using h)\n\n/-! ### Execução acolchoada -/\n\nvariable (M : Λ → TM2.Stmt Γ Λ σ)\n\n\n/-- Passo acolchoado: uma configuração parada fica parada. -/",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/CookLevinBase.lean:253",
+      "declaration": "passoA_iter_parada",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_007.json",
+      "line_start": 253,
+      "line_end": 257,
+      "raw_text": "theorem passoA_iter_parada (c : TM2.Cfg Γ Λ σ) (h : c.l = none) : ∀ n, (passoA M)^[n] c = c\n  | 0 => rfl\n  | n + 1 => by rw [Function.iterate_succ_apply, passoA_parada M c h, passoA_iter_parada c h n]\n\n/-- Enquanto a execução parcial (`Option`) não falha, ela coincide com a acolchoada. -/",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/SATemNP.lean:191",
+      "declaration": "filts_cod",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_008.json",
+      "line_start": 191,
+      "line_end": 198,
+      "raw_text": "theorem filts_cod : ∀ (bs : List Bool) (E : List Entrada),\n    filts bs (codEntradas E) = codEntradas (filtsE bs E)\n  | [], E => rfl\n  | b :: bs, E => by\n    simp only [filts, filtsE, List.foldl_cons] at *\n    rw [filt_cod]\n    exact filts_cod bs (filtE b E)\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/SATemNP.lean:266",
+      "declaration": "lookupE_eq",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_008.json",
+      "line_start": 266,
+      "line_end": 277,
+      "raw_text": "theorem lookupE_eq {v : Bool} : ∀ {E : List Entrada}, (∃ e ∈ E, e.1 = []) →\n    (∀ e ∈ E, e.1 = [] → e.2 = v) → lookupE E = some v\n  | [], ⟨_, h, _⟩, _ => by simp at h\n  | e :: E, ⟨e', he', h'⟩, hv => by\n    simp only [lookupE]\n    split_ifs with h0\n    · rw [hv e (by simp) h0]\n    · rcases List.mem_cons.mp he' with h | h\n      · subst h; exact absurd h' h0\n      · exact lookupE_eq ⟨e', h, h'⟩ (fun e'' he'' => hv e'' (by simp [he'']))\n\n/-- Valor atribuído pelo certificado `S` ao índice de bits `bs`. -/",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/SATemNP.lean:348",
+      "declaration": "foldl_passo",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_008.json",
+      "line_start": 348,
+      "line_end": 356,
+      "raw_text": "theorem foldl_passo (S : List Bool) : ∀ (C : Clausula) (fl : Option Bool),\n    C.foldl (passoFl S) fl = if C = [] then fl else some (fl.getD false || C.any (bom S))\n  | [], fl => by simp\n  | ℓ :: C, fl => by\n    rw [List.foldl_cons, foldl_passo S C]\n    by_cases hC : C = []\n    · subst hC; simp [passoFl]\n    · simp [hC, passoFl, Bool.or_assoc]\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/NSTeste.lean:59",
+      "declaration": "suave_zero",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_008.json",
+      "line_start": 59,
+      "line_end": 62,
+      "raw_text": "theorem suave_zero (T : ℝ) : ∀ k, Suave T k (fun _ : E3 × ℝ => (0 : C3))\n  | 0 => reg0_zero T\n  | k + 1 => ⟨reg0_zero T, fun _ => 0, suave_zero T k, fun _ _ _ => hasDerivWithinAt_const _ _ _⟩\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/NSTeste.lean:63",
+      "declaration": "suave_Vt",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_008.json",
+      "line_start": 63,
+      "line_end": 71,
+      "raw_text": "theorem suave_Vt {g : E3 → C3} (hg : Pesos g) (T : ℝ) : ∀ k, Suave T k (Vt g)\n  | 0 => reg0_Vt hg T\n  | k + 1 => ⟨reg0_Vt hg T, fun _ => 0, suave_zero T k, fun ξ t _ => by\n      show HasDerivWithinAt (fun _ => g ξ) 0 _ _\n      exact hasDerivWithinAt_const _ _ _⟩\n\n/-! ### A integral de Fourier sem tempo -/\n\n/-- `F0 g x = ∫ e^{2πi⟨ξ,x⟩} g(ξ) dξ`. -/",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/ModeloPNP.lean:147",
+      "declaration": "run_limpa",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_009.json",
+      "line_start": 147,
+      "line_end": 152,
+      "raw_text": "theorem run_limpa : ∀ (r A : List Bool),\n    (flip bind stepD)^[r.length + 1] (some (cfgD 1 r A)) = some (cfgD 2 [] A)\n  | [], A => by rw [List.length_nil, zero_add, iterate_one]; exact limpa_vazio A\n  | a :: r, A => by\n    rw [List.length_cons, iterate_succ_apply, iter_one_step (limpa_cons a r A), run_limpa r A]\n",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/ModeloPNP.lean:153",
+      "declaration": "run_saida",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_009.json",
+      "line_start": 153,
+      "line_end": 161,
+      "raw_text": "theorem run_saida : ∀ (A B : List Bool),\n    (flip bind stepD)^[A.length + 1] (some (cfgD 2 B A)) =\n      some ⟨none, (none, none), pil (A.reverse ++ B) []⟩\n  | [], B => by rw [List.length_nil, zero_add, iterate_one]; exact saida_vazio B\n  | a :: A, B => by\n    rw [List.length_cons, iterate_succ_apply, iter_one_step (saida_cons B a A), run_saida A (a :: B)]\n    simp\n\n/-- Passos da fase de leitura. -/",
+      "status": "SOURCE_RECOVERED"
+    },
+    {
+      "id": "atk-kernel/ATK/ModeloPNP.lean:175",
+      "declaration": "run_par",
+      "source_bundle": "FINAL_ROOT_TERMINAL_DEPENDENCIES_009.json",
+      "line_start": 175,
+      "line_end": 193,
+      "raw_text": "theorem run_par : ∀ (x A : List Bool),\n    (flip bind stepD)^[kPar x] (some (cfgD 0 x A)) = some (cfgD 2 [] ((dec x).reverse ++ A))\n  | a :: b :: r, A => by\n    by_cases h : a = b\n    · subst h\n      simp only [kPar, ite_true]\n      rw [iterate_succ_apply, iter_one_step (par_igual a r A), run_par r (a :: A)]\n      simp [dec]\n    · simp only [kPar, h, ite_false]\n      rw [show r.length + 2 = r.length + 1 + 1 from rfl, iterate_succ_apply,\n        iter_one_step (par_dif a b r A h), run_limpa r A]\n      simp [dec, h]\n  | [a], A => by\n    simp only [kPar, iterate_one, dec, List.reverse_nil, List.nil_append]\n    exact par_um a A\n  | [], A => by\n    simp only [kPar, iterate_one, dec, List.reverse_nil, List.nil_append]\n    exact par_vazio A\n",
+      "status": "SOURCE_RECOVERED"
+    }
+  ],
+  "complete": false,
+  "note": "Source recovery only; proof boundary not certified"
+}
