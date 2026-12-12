@@ -18,7 +18,7 @@ structure ResidualWitnesses (H : ATK.Termos.Ligacoes.L3) (Y : ATK.Termos.Ligacoe
 theorem derivedLCA {H Y} (w : ResidualWitnesses H Y) : LCA :=
   modularity_from_LIAA w.w08
 
-def concreteModels (H : ATK.Termos.Ligacoes.L3) (Y : ATK.Termos.Ligacoes.L5) :
+noncomputable def concreteModels (H : ATK.Termos.Ligacoes.L3) (Y : ATK.Termos.Ligacoes.L5) :
     ATK.ClosedMath.Models :=
   ⟨ATK.LigacaoNS.modeloNS, ATK.ModeloPNP.modeloPNP, ATK.ModeloPNP.SAT,
     H, ATK.BSDRefinada.modeloCompleto, Y⟩
