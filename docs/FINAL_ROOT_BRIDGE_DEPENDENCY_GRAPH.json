@@ -1,0 +1,966 @@
+{
+  "scope": "four initial bridge roots and their observed ATK import closure; root source records in prior inspection, not included in module counts",
+  "verified": false,
+  "sourceReports": [
+    "docs/FINAL_ROOT_BRIDGE_DEPENDENCY_AUDIT_V2.json",
+    "docs/FINAL_ROOT_BRIDGE_DEPENDENCY_LAYER3.json",
+    "docs/FINAL_ROOT_BRIDGE_DEPENDENCY_LAYER4.json",
+    "docs/FINAL_ROOT_BRIDGE_DEPENDENCY_LAYER5.json",
+    "docs/FINAL_ROOT_BRIDGE_DEPENDENCY_LAYER6.json",
+    "docs/FINAL_ROOT_BRIDGE_DEPENDENCY_LAYER7.json",
+    "docs/FINAL_ROOT_BRIDGE_DEPENDENCY_LAYER8.json",
+    "docs/FINAL_ROOT_BRIDGE_DEPENDENCY_LAYER9.json",
+    "docs/FINAL_ROOT_BRIDGE_DEPENDENCY_LAYER10.json",
+    "docs/FINAL_ROOT_BRIDGE_DEPENDENCY_LAYER11.json",
+    "docs/FINAL_ROOT_BRIDGE_DEPENDENCY_LAYER12.json",
+    "docs/FINAL_ROOT_BRIDGE_DEPENDENCY_LAYER13.json",
+    "docs/FINAL_ROOT_BRIDGE_DEPENDENCY_LAYER14.json",
+    "docs/FINAL_ROOT_BRIDGE_DEPENDENCY_LAYER15.json",
+    "docs/FINAL_ROOT_BRIDGE_DEPENDENCY_LAYER16.json",
+    "docs/FINAL_ROOT_BRIDGE_DEPENDENCY_LAYER17_PLUS.json"
+  ],
+  "modules": [
+    {
+      "n": "MellinRho",
+      "sha": "d0921cac925f77c5223014ccca60b478fe696646",
+      "imports": [
+        "import ATK.ZetaStrip",
+        "import ATK.RiemannFaithful"
+      ],
+      "declarations": 10,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem mellin_rho {k : ℕ} (hk : 1 ≤ k) {s : ℂ} (hs0 : 0 < s.re) (hs1 : s.re < 1) :",
+        "theorem mellinConvergent_rho {k : ℕ} (hk : 1 ≤ k) {s : ℂ} (hs0 : 0 < s.re) (hs1 : s.re < 1) :",
+        "theorem mellin_rho_eq_zero {k : ℕ} (hk : 1 ≤ k) {s : ℂ} (hs0 : 0 < s.re) (hs1 : s.re < 1)"
+      ]
+    },
+    {
+      "n": "RiemannStates",
+      "sha": "b3f4c5c99c544652fb84a85358e43d27ca561167",
+      "imports": [
+        "import ATK.RiemannFaithful"
+      ],
+      "declarations": 9,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem limite_DN_em : ∃ L : ℝ, 0 ≤ L ∧ L < 1 ∧ Tendsto DN atTop (𝓝 L) :=",
+        "theorem O1_iff_nao_finito : Tendsto DN atTop (𝓝 0) ↔ ¬ Comporta atTop DN Estado7.finito := by",
+        "theorem riemann_de_nao_finito (hB : BaezDuarteCriterion)"
+      ]
+    },
+    {
+      "n": "NSUnico",
+      "sha": "f32754d7a6001d3c5e8969c08ad6a64988c36e2b",
+      "imports": [
+        "import ATK.NSMild",
+        "import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform"
+      ],
+      "declarations": 39,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem div_sub_fields {u₁ u₂ : E3 → E3} (hu₁ : ContDiff ℝ ∞ u₁) (hu₂ : ContDiff ℝ ∞ u₂)",
+        "theorem Wc_campo (hS₁ : SolucaoLocal ν u₀ T₁ U₁ P₁) (hS₂ : SolucaoLocal ν u₀ T₂ U₂ P₂)",
+        "theorem unicidade (hS₁ : SolucaoLocal ν u₀ T₁ U₁ P₁) (hS₂ : SolucaoLocal ν u₀ T₂ U₂ P₂)"
+      ]
+    },
+    {
+      "n": "CookLevinGerador",
+      "sha": "0b3d3d5e50aadec2b786c9c84716e02c2f320ccb",
+      "imports": [
+        "import ATK.CookLevinLacos",
+        "import ATK.CookLevinReducao"
+      ],
+      "declarations": 45,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem fR_saida {DD T Hb H : ℕ} (hH : H = Hb + A.d + DD) (hemp : ∀ l, ATK.CookLevinBase.emp (A.M l) ≤ DD) :",
+        "theorem geraU_progR {rT rHb t i : Fin R} {DD : ℕ} {E₀ : Env R} {S : List (Fin R)} {T Hb : ℕ}",
+        "theorem geraU_progTab (g : Regs R) (e : Bool → Γ A.k₀) (cands : List (Γ A.k₀)) (acc : Γ A.k₁)"
+      ]
+    },
+    {
+      "n": "BLJensen",
+      "sha": "27e1a8208e64fc50d0ca90bf5e505b0128234d5d",
+      "imports": [
+        "import Mathlib.Analysis.Complex.JensenFormula",
+        "import Mathlib.NumberTheory.LSeries.ZetaZeros"
+      ],
+      "declarations": 4,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem ncard_le_sum_divisor {c : ℂ} {r : ℝ} {f : ℂ → ℂ} {S : Set ℂ} (hS : S.Finite)",
+        "theorem zeta_order_ne_top {u : ℂ} (hu : u ≠ 1) : analyticOrderAt riemannZeta u ≠ ⊤ := by",
+        "theorem ncard_zeros_zeta_le {c : ℂ} {r R : ℝ} {S : Set ℂ} (r_pos : 0 < r) (r_lt_R : r < R)"
+      ]
+    },
+    {
+      "n": "BLMediaZeta",
+      "sha": "7164ce97da36a3bf66f309ac87e0efaee7d9c29a",
+      "imports": [
+        "import ATK.BLCauda",
+        "import ATK.BLDirichlet"
+      ],
+      "declarations": 6,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem bloco {σ0 : ℝ} (h0 : 1 / 2 < σ0) (h1 : σ0 ≤ 3 / 4) :",
+        "theorem parte_baixa (σ0 : ℝ) :",
+        "theorem media_zeta {σ0 : ℝ} (h0 : 1 / 2 < σ0) (h1 : σ0 ≤ 3 / 4) :"
+      ]
+    },
+    {
+      "n": "BohrLandau",
+      "sha": "1347485a8cee7c7055889c5819329d369e0261ce",
+      "imports": [
+        "import ATK.EixoDeslocado",
+        "import Mathlib.NumberTheory.LSeries.ZetaZeros"
+      ],
+      "declarations": 12,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem rh_bohrLandau (h : RiemannHypothesis) : TeoremaBohrLandau :=",
+        "theorem rh_densidade (h : RiemannHypothesis) : Densidade := by",
+        "theorem densidade_de_bohrLandau (hBL : TeoremaBohrLandau) (hN : CrescimentoN) : Densidade := by"
+      ]
+    },
+    {
+      "n": "ZetaStrip",
+      "sha": "f35c76c864b8e91e4ee1c5b74459a0402d58504e",
+      "imports": [
+        "import Mathlib.NumberTheory.Harmonic.ZetaAsymp",
+        "import Mathlib.NumberTheory.LSeries.SumCoeff",
+        "import Mathlib.NumberTheory.LSeries.Dirichlet",
+        "import Mathlib.Analysis.MellinTransform",
+        "import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+        "import Mathlib.MeasureTheory.Function.Floor",
+        "import Mathlib.Analysis.Complex.Convex"
+      ],
+      "declarations": 14,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem H_eq_of_one_lt {s : ℂ} (hs : 1 < s.re) : H s = 1 / (s - 1) - riemannZeta s / s := by",
+        "theorem H_eq {s : ℂ} (hs : 0 < s.re) : H s = (1 - riemannZeta₀ s) / s := by",
+        "theorem H_eq_zeta {s : ℂ} (hs : 0 < s.re) (hs1 : s ≠ 1) : H s = 1 / (s - 1) - riemannZeta s / s := by"
+      ]
+    },
+    {
+      "n": "RiemannFaithful",
+      "sha": "b8632631cc82cb5e58cae0057ebe7202ed169564",
+      "imports": [
+        "import ATK.RiemannConcrete",
+        "import Mathlib.MeasureTheory.Function.Floor",
+        "import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals"
+      ],
+      "declarations": 25,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem DN_one_lt_one : DN 1 < 1 := by",
+        "theorem primeiro_delta_pos : 0 < DN 0 - DN 1 := by",
+        "theorem DN_lt_one {N : ℕ} (hN : 1 ≤ N) : DN N < 1 :="
+      ]
+    },
+    {
+      "n": "NSMild",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "imports": [
+        "import ATK.NSDual"
+      ],
+      "declarations": 24,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem measurable_wP {g : E3 → C3} (hg : Pesos g) : Measurable fun σ => wP τ U₁ U₂ g σ := by",
+        "theorem measurable_nP {g : E3 → C3} (hg : Pesos g) : Measurable fun σ => nP τ U₁ U₂ g σ := by",
+        "theorem duhamel_testado (hν : 0 ≤ ν) {h : E3 → C3} (hh : Teste h) {t : ℝ} (ht : t ∈ Icc 0 τ) :"
+      ]
+    },
+    {
+      "n": "CookLevinLacos",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "imports": [
+        "import ATK.Compilador"
+      ],
+      "declarations": 71,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem wf_polyZ (A : ℕ) (β : Bool) (P : Polynomial ℕ) (x y : Fin R) (cs : List (Fin R)) (hx : x ∉ cs)",
+        "theorem wf_lin (A : ℕ) (δ : ℕ) (β : Bool) (r : Fin R) (ss : List (Fin R)) (hr : r ∉ ss) (k : ℕ) :",
+        "theorem wf_arit (L : ℕ) (q p : Polynomial ℕ) (DD dd : ℕ) : WF (L + 2) (arit L q p DD dd) 0 false := by"
+      ]
+    },
+    {
+      "n": "CookLevinReducao",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "imports": [
+        "import ATK.CookLevinTableau"
+      ],
+      "declarations": 22,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem teste_cadeia_y : cadeia (K := Unit) (.y 2 1) = [true, false, true, true, false, true, false, true] := by",
+        "theorem teste_sat_unit : codCNF [[((0 : ℕ), true)]] ∈ SAT :=",
+        "theorem teste_sat_vazia : codCNF [[]] ∉ SAT := by"
+      ]
+    },
+    {
+      "n": "BLCauda",
+      "sha": "b9d19135ab0fddebd684cf0a6c4cbc4723de15eb",
+      "imports": [
+        "import ATK.MellinPlancherel",
+        "import ATK.BLEulerMaclaurin"
+      ],
+      "declarations": 8,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem cauda_eq_mellin (σ : ℝ) {N : ℕ} (hN : 1 ≤ N) (τ : ℝ) :",
+        "theorem integrable_sq_mellin {σ : ℝ} (hσ : 0 < σ) {N : ℕ} (hN : 1 ≤ N) :",
+        "theorem cauda_L2 {σ : ℝ} (hσ : 0 < σ) {N : ℕ} (hN : 1 ≤ N) :"
+      ]
+    },
+    {
+      "n": "BLDirichlet",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "imports": [
+        "import Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "import Mathlib.Analysis.SumIntegralComparisons",
+        "import Mathlib.NumberTheory.Harmonic.Bounds",
+        "import Mathlib.Analysis.SpecialFunctions.Pow.Complex"
+      ],
+      "declarations": 20,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem a_sq (σ : ℝ) (m : ℕ) : a σ m ^ 2 = ((m : ℝ) + 1) ^ (-2 * σ) := by",
+        "theorem log_bound {ε x U : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) (hx : 1 ≤ x) (hxU : x ≤ U) :",
+        "theorem media_D {σ0 : ℝ} (h0 : 1 / 2 < σ0) (h1 : σ0 ≤ 3 / 4) :"
+      ]
+    },
+    {
+      "n": "EixoDeslocado",
+      "sha": "de29fb3d4a6c25a5919e66406c75ba11a37a87a5",
+      "imports": [
+        "import ATK.ForaDaLinha"
+      ],
+      "declarations": 7,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem eps_par_trivial (ρ : ℂ) : eps ρ ρ ≠ 0 ↔ ρ.re ≠ 1 / 2 := by",
+        "theorem par_deslocado_refuta {ρ₁ ρ₂ : ℂ} (h1 : ρ₁ ∈ Z) (h2 : ρ₂ ∈ Z) (he : eps ρ₁ ρ₂ ≠ 0) :",
+        "theorem tres_zeros {ρ₁ ρ₂ : ℂ} (h1 : ρ₁ ∈ Z) (h2 : ρ₂ ∈ Z) (him : ρ₁.im = ρ₂.im)"
+      ]
+    },
+    {
+      "n": "RiemannConcrete",
+      "sha": "52406318e62e41c534617ba7de314ccd49e003c1",
+      "imports": [
+        "import ATK.IndeterminacyStates"
+      ],
+      "declarations": 11,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem DN_le_one (N : ℕ) : DN N ≤ 1 := (DN_le_DN_zero N).trans DN_zero_le_one",
+        "theorem DN_tendsto_iInf : Tendsto DN atTop (𝓝 (⨅ N, DN N)) :=",
+        "theorem O1_iff_iInf_zero : Tendsto DN atTop (𝓝 0) ↔ ⨅ N, DN N = 0 := by",
+        "theorem O1_iff_dissipacao :",
+        "theorem riemann_de_iInf_zero (hB : BaezDuarteCriterion) (h : ⨅ N, DN N = 0) :"
+      ]
+    },
+    {
+      "n": "NSDual",
+      "sha": "47b26342c16e9e66113823e8b608571d01583506",
+      "imports": [
+        "import ATK.NSFracaF"
+      ],
+      "declarations": 24,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem hasDerivAt_pr_Hk {F : E3 → E3}",
+        "theorem real_smul_C3 (r : ℝ) (a : C3) : r • a = (r : ℂ) • a := by",
+        "theorem Teste.heat {c : ℝ} {h : E3 → C3} (hh : Teste h) (k : ℕ) (s : ℝ) :",
+        "theorem Teste.bola {h : E3 → C3} (hh : Teste h) : ∃ ρ M, 0 ≤ ρ ∧ Bola ρ M h := by",
+        "theorem ibp_L2 {F : E3 → E3} (hF : ContDiff ℝ 1 F) (hF2 : Integrable fun x => ‖F x‖ ^ 2)"
+      ]
+    },
+    {
+      "n": "Compilador",
+      "sha": "cd4686fd6327564fd9d0fa1976f546739a07d8c9",
+      "imports": [
+        "import ATK.Fragmentos",
+        "import ATK.LigacaoPNP"
+      ],
+      "declarations": 22,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem comp_ok : ∀ (c : Cmd R) (δ : ℕ) (β : Bool), WF A c δ β → ∀ (E : Env R) (S : Stk R A)",
+        "theorem faz_zeraRegs : ∀ (rs : List (Fin R)), rs.Nodup → ∀ (S : Stk R A),",
+        "theorem init_pre (c : Cmd R) (w : List Bool) :",
+        "theorem maq_run (c : Cmd R) (hwf : WF A c 0 false) (w : List Bool) :",
+        "theorem sem_unario (w : List Bool) :"
+      ]
+    },
+    {
+      "n": "CookLevinTableau",
+      "sha": "2a576586f7244733d6c9be264b5441f2ed69cad9",
+      "imports": [
+        "import ATK.CookLevinBase"
+      ],
+      "declarations": 46,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem base_correto {pre cands : List (Γ A.k₀)} {Q T H D : ℕ} {acc : Γ A.k₁}",
+        "theorem tableau_iff {pre cands : List (Γ A.k₀)} {Q T H D : ℕ} {acc : Γ A.k₁}",
+        "theorem bom₀ (cands : List Bool) : A₀.Bom [] cands 1 1 2 0 true where",
+        "theorem teste_aceita : ∃ τ, Sat τ (A₀.formula [] [false, true] 1 1 2 true) :=",
+        "theorem teste_recusa : ¬ ∃ τ, Sat τ (A₀.formula [] [false] 1 1 2 true) := by"
+      ]
+    },
+    {
+      "n": "MellinPlancherel",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "imports": [
+        "import ATK.PlancherelL1L2",
+        "import Mathlib.Analysis.MellinInversion"
+      ],
+      "declarations": 9,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem integrableOn_Ioi_iff (h : ℝ → ℝ) :",
+        "theorem norm_sq_lado (u : ℝ) : ‖lado f u‖ ^ 2 = rexp (-u) * ‖f (rexp (-u))‖ ^ 2 := by",
+        "theorem integrable_lado (hf : MellinConvergent f ((1 / 2 : ℝ) : ℂ)) : Integrable (lado f) := by",
+        "theorem fourier_lado (ξ : ℝ) :",
+        "theorem integral_norm_sq_eq_mellin (h1 : MellinConvergent f ((1 / 2 : ℝ) : ℂ))"
+      ]
+    },
+    {
+      "n": "BLEulerMaclaurin",
+      "sha": "78bb39f1868a56d3a199d9affd819b16a3754697",
+      "imports": [
+        "import ATK.ZetaStrip"
+      ],
+      "declarations": 4,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem integrableOn_cauda {s : ℂ} (hs : 0 < s.re) {a : ℝ} (ha : 1 ≤ a) :",
+        "theorem degrau {s : ℂ} (hs0 : s ≠ 0) (hs1 : s ≠ 1) (N : ℕ) (hN : 1 ≤ N) :",
+        "theorem cauda_split {s : ℂ} (hs : 0 < s.re) (N : ℕ) (hN : 1 ≤ N) :",
+        "theorem zeta_eq {s : ℂ} (hs : 0 < s.re) (hs1 : s ≠ 1) (N : ℕ) (hN : 1 ≤ N) :"
+      ]
+    },
+    {
+      "n": "ForaDaLinha",
+      "sha": "821f783ba5548ef8035c102ed0ff734fb4a78314",
+      "imports": [
+        "import ATK.ZetaRegiao",
+        "import ATK.RiemannStates"
+      ],
+      "declarations": 11,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem piso_residual {ρ : ℂ} (hz : riemannZeta ρ = 0) (h0 : 1 / 2 < ρ.re) (h1 : ρ.re < 1)",
+        "theorem piso_DN {ρ : ℂ} (hz : riemannZeta ρ = 0) (h0 : 1 / 2 < ρ.re) (h1 : ρ.re < 1) (N : ℕ) :",
+        "theorem condensacao (ρ : ZeroFora) : ∃ μ : ℝ, 0 < μ ∧ ∀ N, μ ≤ DN N := by",
+        "theorem finito_de_zero_fora (ρ : ZeroFora) : Comporta atTop DN Estado7.finito := by",
+        "theorem finito_de_nao_riemann (h : ¬ RiemannHypothesis) : Comporta atTop DN Estado7.finito := by"
+      ]
+    },
+    {
+      "n": "IndeterminacyStates",
+      "sha": "b6db6edbafb7a20f613d65275f13ceff3e4fcad2",
+      "imports": [
+        "import ATK.Indeterminacy",
+        "import ATK.Conditional.Riemann",
+        "import Mathlib.Analysis.Calculus.Deriv.ZPow",
+        "import Mathlib.Topology.Algebra.InfiniteSum.ENNReal"
+      ],
+      "declarations": 34,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem dissipacao_total {D δ : ℕ → ℝ} (h0 : ∀ n, 0 ≤ D n) (hstep : ∀ n, D (n + 1) ≤ D n - δ n)",
+        "theorem dissipacao_iff_limite_zero {D : ℕ → ℝ} (hanti : Antitone D) :",
+        "theorem riemann_de_dissipacao (hB : BaezDuarteCriterion) {δ : ℕ → ℝ}"
+      ]
+    },
+    {
+      "n": "NSFracaF",
+      "sha": "1a93a58fe651ee71856427881a9362cb946f2338",
+      "imports": [
+        "import ATK.NSTeste"
+      ],
+      "declarations": 9,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem abs_coord_le (x : E3) (i : Fin 3) : |x i| ≤ ‖x‖ := by",
+        "theorem aesm_Fw (hS : SolucaoLocal ν u₀ T U P) {τ : ℝ} (hτ : τ < T) {t : ℝ} (ht : t ∈ Icc 0 τ)",
+        "theorem fraca_fourier {ν T : ℝ} {u₀ : E3 → E3} {U : E3 × ℝ → E3} {P : E3 × ℝ → ℝ}"
+      ]
+    },
+    {
+      "n": "Fragmentos",
+      "sha": "5652e5c09943420d92780b3e9358cae3806f3dce",
+      "imports": [
+        "import ATK.CookLevinBase"
+      ],
+      "declarations": 10,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem faz_laco {k : K} {rd : σ → Option (Γ k) → σ} {c : σ → Bool} {B : Frag K Γ σ}",
+        "theorem laco_cons {k : K} {rd : σ → Option (Γ k) → σ} {c : σ → Bool} {B : Frag K Γ σ}",
+        "theorem laco_nil {k : K} {rd : σ → Option (Γ k) → σ} {c : σ → Bool} {B : Frag K Γ σ}"
+      ]
+    },
+    {
+      "n": "LigacaoPNP",
+      "sha": "b0b815ef3539444feb16c3ef0228a5dc7ac358e7",
+      "imports": [
+        "import ATK.Conditional.PvsNP",
+        "import Mathlib.Computability.TuringMachine.Computable",
+        "import Mathlib.Computability.Encoding"
+      ],
+      "declarations": 12,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem univ_em_P : (Set.univ : Linguagem) ∈ classeP :=",
+        "theorem vazio_em_NP : (∅ : Linguagem) ∈ classeNP :=",
+        "theorem univ_em_NP : (Set.univ : Linguagem) ∈ classeNP :="
+      ]
+    },
+    {
+      "n": "CookLevinBase",
+      "sha": "4cccebd80f9bb3553d937c5a613e28b3491d7742",
+      "imports": [
+        "import ATK.SATemNP"
+      ],
+      "declarations": 16,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem teste_prof_sat : ∀ l, prof (ATK.SATemNP.prog l) ≤ 2 := by",
+        "theorem teste_emp_sat : ∀ l, emp (ATK.SATemNP.prog l) ≤ 2 := by",
+        "theorem teste_topo_sat (l : ATK.SATemNP.Lb) (v : ATK.SATemNP.Sg)"
+      ]
+    },
+    {
+      "n": "PlancherelL1L2",
+      "sha": "e96feb52f9cbc5e37750dacd4644703ccffa9064",
+      "imports": [
+        "import Mathlib.Analysis.Fourier.LpSpace",
+        "import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff",
+        "import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier"
+      ],
+      "declarations": 6,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem memLp_two_fourier (hf1 : Integrable f) (hf2 : MemLp f 2) : MemLp (𝓕 f) 2 :=",
+        "theorem norm_sq_eq_integral (u : Lp ℂ 2 (volume : Measure ℝ)) :",
+        "theorem integral_norm_sq_fourier (hf1 : Integrable f) (hf2 : MemLp f 2) :"
+      ]
+    },
+    {
+      "n": "ZetaRegiao",
+      "sha": "b303f584ef2fb142255e826d568cdb40ebbb9cdf",
+      "imports": [
+        "import ATK.ZetaRetangulo",
+        "import Mathlib.NumberTheory.LSeries.Nonvanishing"
+      ],
+      "declarations": 10,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem A_neg (t : ℝ) : A (-t) = A t := by unfold A; rw [abs_neg]",
+        "theorem regiao_sem_zeros {β t : ℝ} (ht : 1 / 2 ≤ |t|) (hz : riemannZeta (β + t * I) = 0) :",
+        "theorem faixa_estreitada : ∀ s ∈ Z,"
+      ]
+    },
+    {
+      "n": "Indeterminacy",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "imports": [
+        "import Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "import Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "import Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "import Mathlib.Analysis.Calculus.Deriv.Slope",
+        "import Mathlib.Topology.Algebra.Order.Field"
+      ],
+      "declarations": 50,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem um_gerador_otimo {a b : ℝ} (ha : 0 < a) (c : ℝ) :",
+        "theorem log_majorante_tendsto {D : ℕ → ℝ} (h0 : ∀ N, 0 ≤ D N)",
+        "theorem monotona_nao_basta :"
+      ]
+    },
+    {
+      "n": "Conditional.Riemann",
+      "sha": "e5ae173e2a05f98f27c2af69efb012cefb804ac0",
+      "imports": [
+        "import Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "import Mathlib.MeasureTheory.Integral.Bochner.Set",
+        "import Mathlib.Analysis.SpecialFunctions.Log.Basic"
+      ],
+      "declarations": 5,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem riemann_conditional (hBridge : BaezDuarteCriterion) (hOpen : UniformLogBound) :",
+        "theorem strong_implies_weak (h : UniformLogBound) : WeakBound :=",
+        "theorem weak_endpoint (hBridge : BaezDuarteCriterion)"
+      ]
+    },
+    {
+      "n": "NSTeste",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "imports": [
+        "import ATK.NSFraca"
+      ],
+      "declarations": 83,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem L2B_dX_R0 {g : E3 → C3} (hg : Pesos g) (j : Fin 3) : L2B fun x => ‖dX j (R0 g) x‖ := by",
+        "theorem L2B_Dphi {h : E3 → C3} (hh : Teste h) (C1 : ℝ) : L2B (Dphi h C1) :=",
+        "theorem L2B_DdPhi {h : E3 → C3} (hh : Teste h) (C1 C2 : ℝ) (j : Fin 3) : L2B (DdPhi h C1 C2 j) :="
+      ]
+    },
+    {
+      "n": "Conditional.PvsNP",
+      "sha": "23282eb24253d5e8ce70f41e814d03b3d57d4b77",
+      "imports": [
+        "import Mathlib.Data.Set.Basic"
+      ],
+      "declarations": 2,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem pvsnp_conditional {M : ComplexityModel.{u}} {SAT : M.Lang}",
+        "theorem pneNP_iff_sat_not_in_P {M : ComplexityModel.{u}} {SAT : M.Lang}"
+      ]
+    },
+    {
+      "n": "SATemNP",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "imports": [
+        "import ATK.ModeloPNP"
+      ],
+      "declarations": 68,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem teste_certificado_errado :",
+        "theorem teste_clausula_vazia (c : Palavra) : verif (par (codCNF [[]]) c) = false := by",
+        "theorem teste_contradicao (c : Palavra) :"
+      ]
+    },
+    {
+      "n": "ZetaRetangulo",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "imports": [
+        "import ATK.ZetaSimetria"
+      ],
+      "declarations": 16,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem riemannAte_mono {T T' : ℝ} (h : T' ≤ T) (hT : RiemannAte T) : RiemannAte T' :=",
+        "theorem riemannAte_raiz : RiemannAte (Real.sqrt 3 / 2) := by",
+        "theorem riemann_iff_ate : RiemannHypothesis ↔ ∀ T, RiemannAte T := by"
+      ]
+    },
+    {
+      "n": "NSFraca",
+      "sha": "daa177038f4229bab4dd7448f4ea3d4899e01a7f",
+      "imports": [
+        "import ATK.NSContinua",
+        "import Mathlib.Analysis.Calculus.FDeriv.Symmetric"
+      ],
+      "declarations": 19,
+      "placeholderLines": []
+    },
+    {
+      "n": "ModeloPNP",
+      "sha": "d2039c0fc06fcd9a6e7faf0439503003083867c9",
+      "imports": [
+        "import ATK.ComposicaoTM2",
+        "import ATK.Termos"
+      ],
+      "declarations": 29,
+      "placeholderLines": []
+    },
+    {
+      "n": "ZetaSimetria",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "imports": [
+        "import ATK.BaezDuarteBridge"
+      ],
+      "declarations": 43,
+      "placeholderLines": []
+    },
+    {
+      "n": "NSContinua",
+      "sha": "bfd144b1752a7d5083795b4d68caff171934c4bf",
+      "imports": [
+        "import ATK.NSEnergia"
+      ],
+      "declarations": 34,
+      "placeholderLines": []
+    },
+    {
+      "n": "ComposicaoTM2",
+      "sha": "bd97de3c52aade612e754395bdca7e4de2b0e9b0",
+      "imports": [
+        "import Mathlib.Computability.TuringMachine.Computable"
+      ],
+      "declarations": 38,
+      "placeholderLines": []
+    },
+    {
+      "n": "Termos",
+      "sha": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+      "imports": [
+        "import ATK.FinalRoot",
+        "import ATK.LigacaoNS",
+        "import ATK.LigacaoPNP"
+      ],
+      "declarations": 39,
+      "placeholderLines": []
+    },
+    {
+      "n": "NSEnergia",
+      "sha": "d7c8de3e827f3d4096c6808be5955620efad9905",
+      "imports": [
+        "import ATK.NSMaximal"
+      ],
+      "declarations": 19,
+      "placeholderLines": []
+    },
+    {
+      "n": "FinalRoot",
+      "sha": "7de2a563a989c25f2dc422dc3d3833ed666491e2",
+      "imports": [
+        "import ATK.ClosedMath",
+        "import ATK.BealCompleto",
+        "import ATK.ForaDaLinha",
+        "import ATK.ContracaoDN"
+      ],
+      "declarations": 12,
+      "placeholderLines": []
+    },
+    {
+      "n": "LigacaoNS",
+      "sha": "55d2c45dc2556ac387a5f1d333e44f76f928ead7",
+      "imports": [
+        "import ATK.Conditional.NavierStokes",
+        "import Mathlib.Analysis.Distribution.SchwartzSpace.Basic",
+        "import Mathlib.Analysis.InnerProductSpace.PiL2",
+        "import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+        "import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar"
+      ],
+      "declarations": 15,
+      "placeholderLines": []
+    },
+    {
+      "n": "NSMaximal",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "imports": [
+        "import ATK.NSLocal"
+      ],
+      "declarations": 21,
+      "placeholderLines": []
+    },
+    {
+      "n": "ClosedMath",
+      "sha": "65c356a34c2db1b97debf5b3892df1303b0f7a3e",
+      "imports": [
+        "import ATK.Conditional"
+      ],
+      "declarations": 7,
+      "placeholderLines": []
+    },
+    {
+      "n": "BealCompleto",
+      "sha": "770590450870c9d792ef9cc675435a1284e9e41c",
+      "imports": [
+        "import ATK.BealDarmonMerel"
+      ],
+      "declarations": 6,
+      "placeholderLines": []
+    },
+    {
+      "n": "ContracaoDN",
+      "sha": "91854e0017361202d0447457339d05d773d559d2",
+      "imports": [
+        "import ATK.BaezDuarteBridge",
+        "import ATK.AlgebraTerminal"
+      ],
+      "declarations": 13,
+      "placeholderLines": []
+    },
+    {
+      "n": "Conditional.NavierStokes",
+      "sha": "b00502f3d38d8c5f96893ac95500ea94588f8d61",
+      "imports": [
+        "import Mathlib.Basic.Real.Basic",
+        "import Mathlib.Order.Interval.Set.Defs"
+      ],
+      "declarations": 1,
+      "placeholderLines": []
+    },
+    {
+      "n": "NSLocal",
+      "sha": "23df77ada429712bf5896bfee109d22303938f56",
+      "imports": [
+        "import ATK.NSPlancherel"
+      ],
+      "declarations": 4,
+      "placeholderLines": []
+    },
+    {
+      "n": "Conditional",
+      "sha": "3d411c0febc35cf9ac6a66ac52849ce680f9fe52",
+      "imports": [
+        "import ATK.Conditional.Riemann",
+        "import ATK.Conditional.NavierStokes",
+        "import ATK.Conditional.PvsNP",
+        "import ATK.Conditional.Hodge",
+        "import ATK.Conditional.BSD",
+        "import ATK.Conditional.YangMills",
+        "import ATK.Conditional.Beal"
+      ],
+      "declarations": 0,
+      "placeholderLines": []
+    },
+    {
+      "n": "BealDarmonMerel",
+      "sha": "1d3ebfaae735b5ef054c78f221ec342601c14739",
+      "imports": [
+        "import ATK.BealFermatDescent"
+      ],
+      "declarations": 6,
+      "placeholderLines": []
+    },
+    {
+      "n": "AlgebraTerminal",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "imports": [
+        "import Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ],
+      "declarations": 55,
+      "placeholderLines": []
+    },
+    {
+      "n": "NSPlancherel",
+      "sha": "60d6205223e3247046b0f3def16787bf01fe0e0e",
+      "imports": [
+        "import ATK.NSEquacao",
+        "import Mathlib.Analysis.Fourier.LpSpace",
+        "import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff"
+      ],
+      "declarations": 16,
+      "placeholderLines": [],
+      "terminal": [
+        "theorem herm_mj {V : E3 × ℝ → C3} (hV : ∀ ξ t, V (-ξ, t) = cj (V (ξ, t))) (j : Fin 3) :",
+        "theorem norm_dX_Ufis {c T : ℝ} {v : E3 × ℝ → C3} (h : SolF c T v) (j : Fin 3) (x : E3) {t : ℝ}",
+        "theorem enstrofia_Ufis {c T : ℝ} {v : E3 × ℝ → C3} (h : SolF c T v) {t : ℝ}"
+      ]
+    },
+    {
+      "n": "BealFermatDescent",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "imports": [
+        "import ATK.BealFourFourTwo",
+        "import ATK.FermatRightTriangle"
+      ],
+      "declarations": 10,
+      "placeholderLines": [],
+      "terminal": [
+        "theorem beal_iff_residual_descida_pairwise : BealConjecture ↔ ExclusaoResidualDescidaPairwise :=",
+        "theorem exemplos_descida :",
+        "theorem exemplos_descida_novos :"
+      ]
+    },
+    {
+      "n": "Conditional.Hodge",
+      "sha": "f26c3869bf176a917901f6718a01cb6512016e25",
+      "imports": [
+        "import Mathlib.Order.Basic"
+      ],
+      "declarations": 1,
+      "placeholderLines": [],
+      "terminal": [
+        "theorem hodge_conditional {M : HodgeModel.{u, v}}"
+      ]
+    },
+    {
+      "n": "Conditional.BSD",
+      "sha": "16ef2aa8c7d6a807f9d710b63aecb1d82ee58d1c",
+      "imports": [
+        "import Mathlib.Order.Basic"
+      ],
+      "declarations": 2,
+      "placeholderLines": [],
+      "terminal": [
+        "theorem bsd_rank_conditional {M : BSDModel.{u}}",
+        "theorem bsd_conditional {M : BSDModel.{u}}"
+      ]
+    },
+    {
+      "n": "Conditional.YangMills",
+      "sha": "6382f995174e47099c67adcd182d91c37fdbe898",
+      "imports": [
+        "import Mathlib.Basic.Real.Basic"
+      ],
+      "declarations": 1,
+      "placeholderLines": [],
+      "terminal": [
+        "theorem ym_conditional {M : YMModel.{u, v, w}}"
+      ]
+    },
+    {
+      "n": "Conditional.Beal",
+      "sha": "fff68f2a24cd59b324d2558d87c3be5c46833475",
+      "imports": [
+        "import Mathlib.NumberTheory.FLT.Basic",
+        "import Mathlib.Data.Nat.Prime.Basic"
+      ],
+      "declarations": 4,
+      "placeholderLines": [],
+      "terminal": [
+        "theorem beal_iff_gcdLowerBound : BealConjecture ↔ GCDLowerBound := by",
+        "theorem exponent_gcd_le_two (hFLT : FermatLastTheorem)",
+        "theorem beal_conditional (hBridge : FermatLastTheorem)"
+      ]
+    },
+    {
+      "n": "NSEquacao",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "imports": [
+        "import ATK.NSCampos"
+      ],
+      "declarations": 59,
+      "placeholderLines": []
+    },
+    {
+      "n": "BealFourFourTwo",
+      "sha": "89b58390a48ed08cc88b8147c5b1b9e370a1b6f2",
+      "imports": [
+        "import ATK.BealResidual"
+      ],
+      "declarations": 6,
+      "placeholderLines": []
+    },
+    {
+      "n": "FermatRightTriangle",
+      "sha": "bb575dd388a94839949acd133096f23bc0a4b029",
+      "imports": [
+        "import Mathlib.NumberTheory.FLT.Four",
+        "import Mathlib.Data.Int.Lemmas"
+      ],
+      "declarations": 18,
+      "placeholderLines": []
+    },
+    {
+      "n": "NSCampos",
+      "sha": "6a6074554b6290e16841fd0f0a680c8bb71ddf40",
+      "imports": [
+        "import ATK.NSFisico",
+        "import Mathlib.Analysis.Fourier.Convolution"
+      ],
+      "declarations": 27,
+      "placeholderLines": [],
+      "terminal": [
+        "theorem mul_fourierInv {f : E3 → ℂ} {g : E3 → C3} (hf : Integrable f) (hg : Integrable g)",
+        "theorem cx_reV {a : C3} (h : cj a = a) : cx (reV a) = a := by",
+        "theorem conj_ex (ξ x : E3) : (starRingEnd ℂ) (ex ξ x) = ex (-ξ) x := by",
+        "theorem cj_Fi {V : E3 × ℝ → C3} (hV : ∀ ξ t, V (-ξ, t) = cj (V (ξ, t))) (z : E3 × ℝ) :"
+      ]
+    },
+    {
+      "n": "BealResidual",
+      "sha": "bdfaf6ade8cf1498d0dcdb25fcbc1631cc5c78dc",
+      "imports": [
+        "import ATK.BealReduction",
+        "import ATK.BealPartial"
+      ],
+      "declarations": 5,
+      "placeholderLines": [],
+      "terminal": [
+        "theorem beal_iff_residual : BealConjecture ↔ ExclusaoResidual := by",
+        "theorem residual_iff_pairwise : ExclusaoResidual ↔ ExclusaoResidualPairwise := by",
+        "theorem beal_iff_residual_pairwise : BealConjecture ↔ ExclusaoResidualPairwise :=",
+        "theorem exemplo_residual : ¬ 3 ∣ Nat.gcd 10 (Nat.gcd 14 22) ∧ ¬ 4 ∣ Nat.gcd 10 (Nat.gcd 14 22) := by"
+      ]
+    },
+    {
+      "n": "NSFisico",
+      "sha": "5f178361e383fdb17bab0f9f4e9b87871ec31af7",
+      "imports": [
+        "import ATK.NSRegular",
+        "import Mathlib.Analysis.SpecialFunctions.Pow.Integral"
+      ],
+      "declarations": 32,
+      "placeholderLines": [],
+      "terminal": [
+        "theorem LB_bound {L : E3 → (C3 →L[ℝ] W)} {K : ℝ} {p : ℕ}",
+        "theorem uniqueDiffOn_Dom {T : ℝ} (hT : 0 < T) : UniqueDiffOn ℝ (Dom T) :=",
+        "theorem contDiffOn_Φ {T : ℝ} (hT : 0 < T) (n : ℕ) :",
+        "theorem contDiffOn_Φ_top {T : ℝ} (hT : 0 < T) {W : Type} [NormedAddCommGroup W]"
+      ]
+    },
+    {
+      "n": "BealReduction",
+      "sha": "d2dae37c9486e9ef0c1231c484a2a7468fd136ab",
+      "imports": [
+        "import ATK.Conditional.Beal"
+      ],
+      "declarations": 12,
+      "placeholderLines": [],
+      "terminal": [
+        "theorem beal_iff_gcdOne : BealConjecture ↔ BealGcdOne := by",
+        "theorem beal_diagonal {a c x y z : ℕ} (ha : 0 < a) (hc : 0 < c) (hx : 0 < x) (hy : 0 < y)",
+        "theorem exemplo_nao_primitivo : (2 : ℕ) ^ 3 + 2 ^ 3 = 2 ^ 4 := by norm_num",
+        "theorem contraexemplo_expoente_dois : (3 : ℕ) ^ 2 + 4 ^ 2 = 5 ^ 2 ∧ Nat.Coprime 3 4 := by"
+      ]
+    },
+    {
+      "n": "BealPartial",
+      "sha": "449d336a2fd617254f0252e442a27b2a9ab7a6b8",
+      "imports": [
+        "import ATK.Conditional.Beal",
+        "import Mathlib.NumberTheory.FLT.Three",
+        "import Mathlib.NumberTheory.FLT.Four"
+      ],
+      "declarations": 12,
+      "placeholderLines": [],
+      "terminal": [
+        "theorem beal_expoentes_mult3 {x y z : ℕ} (hx : 3 ∣ x) (hy : 3 ∣ y) (hz : 3 ∣ z) :",
+        "theorem beal_expoentes_mult4 {x y z : ℕ} (hx : 4 ∣ x) (hy : 4 ∣ y) (hz : 4 ∣ z) :",
+        "theorem beal_mdc_expoentes {x y z : ℕ}",
+        "theorem beal_exemplos_distintos :"
+      ]
+    },
+    {
+      "n": "NSRegular",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "imports": [
+        "import ATK.NSPicard"
+      ],
+      "declarations": 32,
+      "placeholderLines": []
+    },
+    {
+      "n": "NSPicard",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "imports": [
+        "import ATK.NSFourierBase",
+        "import Mathlib.Topology.ContinuousMap.Bounded.Normed",
+        "import Mathlib.Topology.MetricSpace.Contracting"
+      ],
+      "declarations": 81,
+      "placeholderLines": []
+    },
+    {
+      "n": "NSFourierBase",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "imports": [
+        "import ATK.LigacaoNS",
+        "import Mathlib.Analysis.SpecialFunctions.JapaneseBracket",
+        "import Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+      ],
+      "declarations": 48,
+      "placeholderLines": []
+    }
+  ],
+  "missingInternalImports": [],
+  "declarationCount": 1491
+}
