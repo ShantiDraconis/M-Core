@@ -1,0 +1,2042 @@
+{
+  "records": [
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 568,
+      "name": "norm_Φ_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem norm_Φ_le (D : Dado) {T : ℝ} (hT : 0 ≤ T) (F : X) :\n    ‖Φ D hT F‖ ≤ D.M₀ + 2 * π * (32 * Kp 4 * ‖F‖ * ‖F‖) * sqrt (T / D.c)",
+      "binders": [
+        {
+          "text": "(D : Dado)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hT : 0 ≤ T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(F : X)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖Φ D hT F‖ ≤ D.M₀ + 2 * π * (32 * Kp 4 * ‖F‖ * ‖F‖) * sqrt (T / D.c)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 575,
+      "name": "ponto_fixo",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem ponto_fixo (D : Dado) {T R : ℝ} (hT : 0 ≤ T) (hR : 2 * D.M₀ ≤ R)\n    (hδ : 128 * π * Kp 4 * R * sqrt (T / D.c) ≤ 1 / 2) :\n    ∃ F : X, ‖F‖ ≤ R ∧ Φ D hT F = F",
+      "binders": [
+        {
+          "text": "(D : Dado)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{T R : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hT : 0 ≤ T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hR : 2 * D.M₀ ≤ R)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(T / D.c)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ F : X, ‖F‖ ≤ R ∧ Φ D hT F = F",
+      "quantifier_tokens": [
+        {
+          "token": "∃",
+          "offset": 134
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 619,
+      "name": "ponto_fixo_unico",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem ponto_fixo_unico (D : Dado) {T R : ℝ} (hT : 0 ≤ T)\n    (hδ : 128 * π * Kp 4 * R * sqrt (T / D.c) ≤ 1 / 2) {F H : X} (hF : ‖F‖ ≤ R) (hH : ‖H‖ ≤ R)\n    (hFf : Φ D hT F = F) (hHf : Φ D hT H = H) : F = H",
+      "binders": [
+        {
+          "text": "(D : Dado)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{T R : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hT : 0 ≤ T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(T / D.c)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{F H : X}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hF : ‖F‖ ≤ R)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hH : ‖H‖ ≤ R)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hFf : Φ D hT F = F)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hHf : Φ D hT H = H)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "F = H",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 638,
+      "name": "Rad_pos",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem Rad_pos (M : ℝ) : 0 < Rad M",
+      "binders": [
+        {
+          "text": "(M : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "0 < Rad M",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 643,
+      "name": "two_le_Rad",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem two_le_Rad (M : ℝ) : 2 * M ≤ Rad M",
+      "binders": [
+        {
+          "text": "(M : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "2 * M ≤ Rad M",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 651,
+      "name": "δ₀_pos",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem δ₀_pos (M : ℝ) : 0 < δ₀ M",
+      "binders": [
+        {
+          "text": "(M : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "0 < δ₀ M",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 660,
+      "name": "T₀_pos",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem T₀_pos {c : ℝ} (hc : 0 < c) (M : ℝ) : 0 < T₀ c M",
+      "binders": [
+        {
+          "text": "{c : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hc : 0 < c)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(M : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "0 < T₀ c M",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 665,
+      "name": "sqrt_T₀",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem sqrt_T₀ {c : ℝ} (hc : 0 < c) (M : ℝ) : sqrt (T₀ c M / c) = δ₀ M",
+      "binders": [
+        {
+          "text": "{c : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hc : 0 < c)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(M : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "sqrt (T₀ c M / c) = δ₀ M",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 669,
+      "name": "cond_T₀",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem cond_T₀ {c : ℝ} (hc : 0 < c) (M : ℝ) :\n    128 * π * Kp 4 * Rad M * sqrt (T₀ c M / c) ≤ 1 / 2",
+      "binders": [
+        {
+          "text": "{c : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hc : 0 < c)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(M : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "128 * π * Kp 4 * Rad M * sqrt (T₀ c M / c) ≤ 1 / 2",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 688,
+      "name": "unw_eq_duh",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem unw_eq_duh (D : Dado) {T : ℝ} (hT : 0 ≤ T) {F : X} (hF : Φ D hT F = F)\n    (p : E3 × ℝ) : unw F p = duh D T (unw F) p",
+      "binders": [
+        {
+          "text": "(D : Dado)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hT : 0 ≤ T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{F : X}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hF : Φ D hT F = F)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(p : E3 × ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "unw F p = duh D T (unw F) p",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 695,
+      "name": "existe_local",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem existe_local (D : Dado) :\n    ∃ v, Sol D (T₀ D.c D.M₀) v ∧ ∀ s, Cota 4 (Rad D.M₀) (fun η => v (η, s))",
+      "binders": [
+        {
+          "text": "(D : Dado)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ v, Sol D (T₀ D.c D.M₀) v ∧ ∀ s, Cota 4 (Rad D.M₀) (fun η => v (η, s))",
+      "quantifier_tokens": [
+        {
+          "token": "∃",
+          "offset": 38
+        },
+        {
+          "token": "∀",
+          "offset": 67
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 704,
+      "name": "leray_real_smul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem leray_real_smul (ξ : E3) (r : ℝ) (a : C3) : leray ξ (r • a) = r • leray ξ a",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(r : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "leray ξ (r • a) = r • leray ξ a",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 707,
+      "name": "ip_real_smul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem ip_real_smul (ξ : E3) (r : ℝ) (a : C3) : ip ξ (r • a) = (r : ℂ) * ip ξ a",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(r : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ip ξ (r • a) = (r : ℂ) * ip ξ a",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 710,
+      "name": "continuous_nl_slice",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem continuous_nl_slice {v : E3 × ℝ → C3} (hv : Continuous v) {R : ℝ}\n    (hR : ∀ s, Cota 4 R (fun η => v (η, s))) (ξ : E3) :\n    Continuous fun s : ℝ => nl (fun η => v (η, s)) (fun η => v (η, s)) ξ",
+      "binders": [
+        {
+          "text": "{v : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hv : Continuous v)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{R : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(η, s)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Continuous fun s : ℝ => nl (fun η => v (η, s)) (fun η => v (η, s)) ξ",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 40
+        },
+        {
+          "token": "∀",
+          "offset": 84
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 718,
+      "name": "Iduh_Gv",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem Iduh_Gv (c : ℝ) {v : E3 × ℝ → C3} (hv : Continuous v) {R : ℝ}\n    (hR : ∀ s, Cota 4 R (fun η => v (η, s))) (ξ : E3) (τ : ℝ) :\n    Iduh c (Gv v) ξ τ = leray ξ (∫ s in (0 : ℝ)..τ,\n      hk c ξ (τ - s) • (cI • nl (fun η => v (η, s)) (fun η => v (η, s)) ξ))",
+      "binders": [
+        {
+          "text": "(c : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{v : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hv : Continuous v)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{R : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(η, s)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(τ : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Iduh c (Gv v) ξ τ = leray ξ (∫ s in (0 : ℝ)..τ,\n      hk c ξ (τ - s) • (cI • nl (fun η => v (η, s)) (fun η => v (η, s)) ξ))",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 36
+        },
+        {
+          "token": "∀",
+          "offset": 80
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 734,
+      "name": "ip_sol_eq_zero",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem ip_sol_eq_zero {D : Dado} {T : ℝ} {v : E3 × ℝ → C3} (hv : Sol D T v)\n    (hdiv : ∀ ξ, ip ξ (D.v₀ ξ) = 0) (p : E3 × ℝ) : ip p.1 (v p) = 0",
+      "binders": [
+        {
+          "text": "{D : Dado}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hv : Sol D T v)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(D.v₀ ξ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(p : E3 × ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ip p.1 (v p) = 0",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 54
+        },
+        {
+          "token": "∀",
+          "offset": 89
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 744,
+      "name": "cjI_apply",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem cjI_apply (a : C3) : cjI a = cj a",
+      "binders": [
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "cjI a = cj a",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 746,
+      "name": "cj_integral",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem cj_integral (f : E3 → C3) : ∫ η, cj (f η) = cj (∫ η, f η)",
+      "binders": [
+        {
+          "text": "(f : E3 → C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∫ η, cj (f η) = cj (∫ η, f η)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 28
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 750,
+      "name": "cj_intervalIntegral",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem cj_intervalIntegral (f : ℝ → C3) (a b : ℝ) :\n    ∫ s in a..b, cj (f s) = cj (∫ s in a..b, f s)",
+      "binders": [
+        {
+          "text": "(f : ℝ → C3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a b : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∫ s in a..b, cj (f s) = cj (∫ s in a..b, f s)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 35
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 758,
+      "name": "cj_real_smul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem cj_real_smul (r : ℝ) (a : C3) : cj (r • a) = r • cj a",
+      "binders": [
+        {
+          "text": "(r : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "cj (r • a) = r • cj a",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 762,
+      "name": "conj_cI",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem conj_cI : (starRingEnd ℂ) cI = -cI",
+      "binders": [],
+      "conclusion_candidate": "(starRingEnd ℂ) cI = -cI",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 766,
+      "name": "nl_cj",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem nl_cj (f : E3 → C3) (ξ : E3) :\n    nl (fun η => cj (f (-η))) (fun η => cj (f (-η))) ξ = -cj (nl f f (-ξ))",
+      "binders": [
+        {
+          "text": "(f : E3 → C3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "nl (fun η => cj (f (-η))) (fun η => cj (f (-η))) ξ = -cj (nl f f (-ξ))",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 22
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 777,
+      "name": "Bq_cj",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem Bq_cj (f : E3 → C3) (ξ : E3) :\n    Bq (fun η => cj (f (-η))) ξ = cj (Bq f (-ξ))",
+      "binders": [
+        {
+          "text": "(f : E3 → C3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Bq (fun η => cj (f (-η))) ξ = cj (Bq f (-ξ))",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 22
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 785,
+      "name": "continuous_Sfun",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem continuous_Sfun (F : X) : Continuous (Sfun F)",
+      "binders": [
+        {
+          "text": "(F : X)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Continuous (Sfun F)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 794,
+      "name": "S_apply",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem S_apply (F : X) (p : E3 × ℝ) : S F p = cj (F (-p.1, p.2))",
+      "binders": [
+        {
+          "text": "(F : X)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(p : E3 × ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "S F p = cj (F (-p.1, p.2))",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 796,
+      "name": "norm_S_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem norm_S_le (F : X) : ‖S F‖ ≤ ‖F‖",
+      "binders": [
+        {
+          "text": "(F : X)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖S F‖ ≤ ‖F‖",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 799,
+      "name": "unw_S",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem unw_S (F : X) (ξ : E3) (t : ℝ) : unw (S F) (ξ, t) = cj (unw F (-ξ, t))",
+      "binders": [
+        {
+          "text": "(F : X)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(t : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "unw (S F) (ξ, t) = cj (unw F (-ξ, t))",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 802,
+      "name": "Gv_unw_S",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem Gv_unw_S (F : X) (ξ : E3) (s : ℝ) :\n    Gv (unw (S F)) (ξ, s) = cj (Gv (unw F) (-ξ, s))",
+      "binders": [
+        {
+          "text": "(F : X)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(s : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Gv (unw (S F)) (ξ, s) = cj (Gv (unw F) (-ξ, s))",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 808,
+      "name": "hk_neg",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem hk_neg (c : ℝ) (ξ : E3) (τ : ℝ) : hk c (-ξ) τ = hk c ξ τ",
+      "binders": [
+        {
+          "text": "(c : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(τ : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "hk c (-ξ) τ = hk c ξ τ",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 811,
+      "name": "Iduh_unw_S",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem Iduh_unw_S (c : ℝ) (F : X) (ξ : E3) (τ : ℝ) :\n    Iduh c (Gv (unw (S F))) ξ τ = cj (Iduh c (Gv (unw F)) (-ξ) τ)",
+      "binders": [
+        {
+          "text": "(c : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(F : X)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(τ : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Iduh c (Gv (unw (S F))) ξ τ = cj (Iduh c (Gv (unw F)) (-ξ) τ)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 820,
+      "name": "Φ_S",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem Φ_S (D : Dado) {T : ℝ} (hT : 0 ≤ T) (hherm : ∀ ξ, D.v₀ (-ξ) = cj (D.v₀ ξ)) (F : X) :\n    Φ D hT (S F) = S (Φ D hT F)",
+      "binders": [
+        {
+          "text": "(D : Dado)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hT : 0 ≤ T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(-ξ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(D.v₀ ξ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(F : X)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Φ D hT (S F) = S (Φ D hT F)",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 53
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 829,
+      "name": "existe_local_sim",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "statement": "theorem existe_local_sim (D : Dado) (hdiv : ∀ ξ, ip ξ (D.v₀ ξ) = 0)\n    (hherm : ∀ ξ, D.v₀ (-ξ) = cj (D.v₀ ξ)) :\n    ∃ v, Sol D (T₀ D.c D.M₀) v ∧ (∀ s, Cota 4 (Rad D.M₀) (fun η => v (η, s))) ∧\n      (∀ p, ip p.1 (v p) = 0) ∧ ∀ ξ t, v (-ξ, t) = cj (v (ξ, t))",
+      "binders": [
+        {
+          "text": "(D : Dado)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(D.v₀ ξ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(-ξ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(D.v₀ ξ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ v, Sol D (T₀ D.c D.M₀) v ∧ (∀ s, Cota 4 (Rad D.M₀) (fun η => v (η, s))) ∧\n      (∀ p, ip p.1 (v p) = 0) ∧ ∀ ξ t, v (-ξ, t) = cj (v (ξ, t))",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 44
+        },
+        {
+          "token": "∀",
+          "offset": 81
+        },
+        {
+          "token": "∃",
+          "offset": 117
+        },
+        {
+          "token": "∀",
+          "offset": 147
+        },
+        {
+          "token": "∀",
+          "offset": 200
+        },
+        {
+          "token": "∀",
+          "offset": 225
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 48,
+      "name": "norm_cx",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem norm_cx (ξ : E3) : ‖cx ξ‖ = ‖ξ‖",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖cx ξ‖ = ‖ξ‖",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 52,
+      "name": "cx_neg",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem cx_neg (ξ : E3) : cx (-ξ) = -cx ξ",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "cx (-ξ) = -cx ξ",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 59,
+      "name": "ip_eq_inner",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem ip_eq_inner (ξ : E3) (a : C3) : ip ξ a = inner ℂ (cx ξ) a",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ip ξ a = inner ℂ (cx ξ) a",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 62,
+      "name": "norm_ip_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem norm_ip_le (ξ : E3) (a : C3) : ‖ip ξ a‖ ≤ ‖ξ‖ * ‖a‖",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖ip ξ a‖ ≤ ‖ξ‖ * ‖a‖",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 66,
+      "name": "ip_add",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem ip_add (ξ : E3) (a b : C3) : ip ξ (a + b) = ip ξ a + ip ξ b",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a b : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ip ξ (a + b) = ip ξ a + ip ξ b",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 69,
+      "name": "ip_sub",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem ip_sub (ξ : E3) (a b : C3) : ip ξ (a - b) = ip ξ a - ip ξ b",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a b : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ip ξ (a - b) = ip ξ a - ip ξ b",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 72,
+      "name": "ip_smul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem ip_smul (ξ : E3) (c : ℂ) (a : C3) : ip ξ (c • a) = c * ip ξ a",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(c : ℂ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ip ξ (c • a) = c * ip ξ a",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 76,
+      "name": "ip_zero",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem ip_zero (ξ : E3) : ip ξ 0 = 0",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ip ξ 0 = 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 78,
+      "name": "ip_zero_left",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem ip_zero_left (a : C3) : ip 0 a = 0",
+      "binders": [
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ip 0 a = 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 80,
+      "name": "ip_neg_left",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem ip_neg_left (ξ : E3) (a : C3) : ip (-ξ) a = -ip ξ a",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ip (-ξ) a = -ip ξ a",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 83,
+      "name": "ip_cx",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem ip_cx (ξ : E3) : ip ξ (cx ξ) = ((‖ξ‖ ^ 2 : ℝ) : ℂ)",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ip ξ (cx ξ) = ((‖ξ‖ ^ 2 : ℝ) : ℂ)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 90,
+      "name": "ipL_apply",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem ipL_apply (ξ : E3) (a : C3) : ipL ξ a = ip ξ a",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ipL ξ a = ip ξ a",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 101,
+      "name": "cj_cj",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem cj_cj (a : C3) : cj (cj a) = a",
+      "binders": [
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "cj (cj a) = a",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 105,
+      "name": "norm_cj",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem norm_cj (a : C3) : ‖cj a‖ = ‖a‖",
+      "binders": [
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖cj a‖ = ‖a‖",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 109,
+      "name": "cj_add",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem cj_add (a b : C3) : cj (a + b) = cj a + cj b",
+      "binders": [
+        {
+          "text": "(a b : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "cj (a + b) = cj a + cj b",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 113,
+      "name": "cj_sub",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem cj_sub (a b : C3) : cj (a - b) = cj a - cj b",
+      "binders": [
+        {
+          "text": "(a b : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "cj (a - b) = cj a - cj b",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 117,
+      "name": "cj_smul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem cj_smul (c : ℂ) (a : C3) : cj (c • a) = (starRingEnd ℂ) c • cj a",
+      "binders": [
+        {
+          "text": "(c : ℂ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "cj (c • a) = (starRingEnd ℂ) c • cj a",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 121,
+      "name": "cj_cx",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem cj_cx (ξ : E3) : cj (cx ξ) = cx ξ",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "cj (cx ξ) = cx ξ",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 125,
+      "name": "cj_zero",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem cj_zero : cj 0 = 0",
+      "binders": [],
+      "conclusion_candidate": "cj 0 = 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 129,
+      "name": "ip_cj",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem ip_cj (ξ : E3) (a : C3) : ip ξ (cj a) = (starRingEnd ℂ) (ip ξ a)",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ip ξ (cj a) = (starRingEnd ℂ) (ip ξ a)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 142,
+      "name": "cjL_apply",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem cjL_apply (a : C3) : cjL a = cj a",
+      "binders": [
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "cjL a = cj a",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 150,
+      "name": "leray_apply",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem leray_apply (ξ : E3) (a : C3) :\n    leray ξ a = a - ((((‖ξ‖ ^ 2 : ℝ) : ℂ))⁻¹ * ip ξ a) • cx ξ",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "leray ξ a = a - ((((‖ξ‖ ^ 2 : ℝ) : ℂ))⁻¹ * ip ξ a) • cx ξ",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 154,
+      "name": "leray_zero_left",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem leray_zero_left (a : C3) : leray 0 a = a",
+      "binders": [
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "leray 0 a = a",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 158,
+      "name": "ip_leray",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem ip_leray (ξ : E3) (a : C3) : ip ξ (leray ξ a) = 0",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ip ξ (leray ξ a) = 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 170,
+      "name": "leray_of_ip_eq_zero",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem leray_of_ip_eq_zero {ξ : E3} {a : C3} (h : ip ξ a = 0) : leray ξ a = a",
+      "binders": [
+        {
+          "text": "{ξ : E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{a : C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : ip ξ a = 0)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "leray ξ a = a",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 173,
+      "name": "leray_leray",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem leray_leray (ξ : E3) (a : C3) : leray ξ (leray ξ a) = leray ξ a",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "leray ξ (leray ξ a) = leray ξ a",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 177,
+      "name": "norm_leray_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem norm_leray_le (ξ : E3) (a : C3) : ‖leray ξ a‖ ≤ ‖a‖",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖leray ξ a‖ ≤ ‖a‖",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 191,
+      "name": "leray_neg",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem leray_neg (ξ : E3) : leray (-ξ) = leray ξ",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "leray (-ξ) = leray ξ",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 196,
+      "name": "leray_cj",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem leray_cj (ξ : E3) (a : C3) : leray ξ (cj a) = cj (leray ξ a)",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "leray ξ (cj a) = cj (leray ξ a)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 201,
+      "name": "norm_leray_smul_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem norm_leray_smul_le (ξ : E3) (c : ℂ) (a : C3) : ‖leray ξ (c • a)‖ ≤ ‖c‖ * ‖a‖",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(c : ℂ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖leray ξ (c • a)‖ ≤ ‖c‖ * ‖a‖",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 207,
+      "name": "one_add_norm_pos",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem one_add_norm_pos (ξ : E3) : 0 < 1 + ‖ξ‖",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "0 < 1 + ‖ξ‖",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 210,
+      "name": "one_add_norm_le_add",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem one_add_norm_le_add (ξ η : E3) : 1 + ‖ξ‖ ≤ (1 + ‖ξ - η‖) + (1 + ‖η‖)",
+      "binders": [
+        {
+          "text": "(ξ η : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "1 + ‖ξ‖ ≤ (1 + ‖ξ - η‖) + (1 + ‖η‖)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 217,
+      "name": "one_add_norm_pow_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem one_add_norm_pow_le (ξ η : E3) (m : ℕ) :\n    (1 + ‖ξ‖) ^ m ≤ 2 ^ m * ((1 + ‖ξ - η‖) ^ m + (1 + ‖η‖) ^ m)",
+      "binders": [
+        {
+          "text": "(ξ η : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(m : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(1 + ‖ξ‖) ^ m ≤ 2 ^ m * ((1 + ‖ξ - η‖) ^ m + (1 + ‖η‖) ^ m)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 242,
+      "name": "finrank_E3",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem finrank_E3 : Module.finrank ℝ E3 = 3",
+      "binders": [],
+      "conclusion_candidate": "Module.finrank ℝ E3 = 3",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 245,
+      "name": "integrable_inv_pow",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem integrable_inv_pow {m : ℕ} (hm : 4 ≤ m) :\n    Integrable (fun ξ : E3 => ((1 + ‖ξ‖) ^ m)⁻¹)",
+      "binders": [
+        {
+          "text": "{m : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hm : 4 ≤ m)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable (fun ξ : E3 => ((1 + ‖ξ‖) ^ m)⁻¹)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 256,
+      "name": "Kp_nonneg",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem Kp_nonneg (m : ℕ) : 0 ≤ Kp m",
+      "binders": [
+        {
+          "text": "(m : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "0 ≤ Kp m",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 259,
+      "name": "integral_inv_pow_sub",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem integral_inv_pow_sub (m : ℕ) (ξ : E3) :\n    ∫ η : E3, ((1 + ‖ξ - η‖) ^ m)⁻¹ = Kp m",
+      "binders": [
+        {
+          "text": "(m : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∫ η : E3, ((1 + ‖ξ - η‖) ^ m)⁻¹ = Kp m",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 263,
+      "name": "integrable_inv_pow_sub",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem integrable_inv_pow_sub {m : ℕ} (hm : 4 ≤ m) (ξ : E3) :\n    Integrable (fun η : E3 => ((1 + ‖ξ - η‖) ^ m)⁻¹)",
+      "binders": [
+        {
+          "text": "{m : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hm : 4 ≤ m)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable (fun η : E3 => ((1 + ‖ξ - η‖) ^ m)⁻¹)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 268,
+      "name": "le_of_mul_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem le_of_mul_le {f : E3 → ℝ} {m : ℕ} {A : ℝ} (hA : ∀ ζ, f ζ * (1 + ‖ζ‖) ^ m ≤ A)\n    (ζ : E3) : f ζ ≤ A * ((1 + ‖ζ‖) ^ m)⁻¹",
+      "binders": [
+        {
+          "text": "{f : E3 → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{m : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{A : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(1 + ‖ζ‖)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ζ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "f ζ ≤ A * ((1 + ‖ζ‖) ^ m)⁻¹",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 29
+        },
+        {
+          "token": "∀",
+          "offset": 56
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 277,
+      "name": "integrable_conv",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem integrable_conv {f g : E3 → ℝ} (hf : AEStronglyMeasurable f) (hg : AEStronglyMeasurable g)\n    (hf0 : ∀ ζ, 0 ≤ f ζ) (hg0 : ∀ ζ, 0 ≤ g ζ) {A B : ℝ}\n    (hA : ∀ ζ, f ζ * (1 + ‖ζ‖) ^ 4 ≤ A) (hB : ∀ ζ, g ζ * (1 + ‖ζ‖) ^ 4 ≤ B) (ξ : E3) :\n    Integrable (fun η => f (ξ - η) * g η)",
+      "binders": [
+        {
+          "text": "{f g : E3 → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf : AEStronglyMeasurable f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hg : AEStronglyMeasurable g)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hf0 : ∀ ζ, 0 ≤ f ζ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hg0 : ∀ ζ, 0 ≤ g ζ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{A B : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(1 + ‖ζ‖)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(1 + ‖ζ‖)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable (fun η => f (ξ - η) * g η)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 34
+        },
+        {
+          "token": "∀",
+          "offset": 110
+        },
+        {
+          "token": "∀",
+          "offset": 131
+        },
+        {
+          "token": "∀",
+          "offset": 165
+        },
+        {
+          "token": "∀",
+          "offset": 201
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 301,
+      "name": "conv_bound",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem conv_bound {f g : E3 → ℝ} (hf : AEStronglyMeasurable f) (hg : AEStronglyMeasurable g)\n    (hf0 : ∀ ζ, 0 ≤ f ζ) (hg0 : ∀ ζ, 0 ≤ g ζ) (m : ℕ) {A₄ Am B₄ Bm : ℝ}\n    (hA₄ : ∀ ζ, f ζ * (1 + ‖ζ‖) ^ 4 ≤ A₄) (hAm : ∀ ζ, f ζ * (1 + ‖ζ‖) ^ m ≤ Am)\n    (hB₄ : ∀ ζ, g ζ * (1 + ‖ζ‖) ^ 4 ≤ B₄) (hBm : ∀ ζ, g ζ * (1 + ‖ζ‖) ^ m ≤ Bm) (ξ : E3) :\n    (∫ η, f (ξ - η) * g η) * (1 + ‖ξ‖) ^ m ≤ 2 ^ m * Kp 4 * (Am * B₄ + A₄ * Bm)",
+      "binders": [
+        {
+          "text": "{f g : E3 → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf : AEStronglyMeasurable f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hg : AEStronglyMeasurable g)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hf0 : ∀ ζ, 0 ≤ f ζ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hg0 : ∀ ζ, 0 ≤ g ζ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(m : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{A₄ Am B₄ Bm : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(1 + ‖ζ‖)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(1 + ‖ζ‖)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(1 + ‖ζ‖)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(1 + ‖ζ‖)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(∫ η, f (ξ - η) * g η) * (1 + ‖ξ‖) ^ m ≤ 2 ^ m * Kp 4 * (Am * B₄ + A₄ * Bm)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 29
+        },
+        {
+          "token": "∀",
+          "offset": 105
+        },
+        {
+          "token": "∀",
+          "offset": 126
+        },
+        {
+          "token": "∀",
+          "offset": 177
+        },
+        {
+          "token": "∀",
+          "offset": 215
+        },
+        {
+          "token": "∀",
+          "offset": 257
+        },
+        {
+          "token": "∀",
+          "offset": 295
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 344,
+      "name": "integral_le_of_bound",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem integral_le_of_bound {f : E3 → ℝ} (hf : AEStronglyMeasurable f) (hf0 : ∀ ζ, 0 ≤ f ζ)\n    {A : ℝ} (hA : ∀ ζ, f ζ * (1 + ‖ζ‖) ^ 4 ≤ A) : Integrable f ∧ ∫ ζ, f ζ ≤ A * Kp 4",
+      "binders": [
+        {
+          "text": "{f : E3 → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf : AEStronglyMeasurable f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hf0 : ∀ ζ, 0 ≤ f ζ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{A : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(1 + ‖ζ‖)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable f ∧ ∫ ζ, f ζ ≤ A * Kp 4",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 37
+        },
+        {
+          "token": "∀",
+          "offset": 79
+        },
+        {
+          "token": "∀",
+          "offset": 111
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 356,
+      "name": "integral_heat",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem integral_heat {A : ℝ} (hA : 0 < A) (t : ℝ) :\n    ∫ s in (0 : ℝ)..t, exp (-(A * (t - s))) = (1 - exp (-(A * t))) / A",
+      "binders": [
+        {
+          "text": "{A : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hA : 0 < A)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(t : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∫ s in (0 : ℝ)..t, exp (-(A * (t - s))) = (1 - exp (-(A * t))) / A",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 375,
+      "name": "one_sub_exp_neg_le_sqrt",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem one_sub_exp_neg_le_sqrt {x : ℝ} (hx : 0 ≤ x) : 1 - exp (-x) ≤ sqrt x",
+      "binders": [
+        {
+          "text": "{x : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hx : 0 ≤ x)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "1 - exp (-x) ≤ sqrt x",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 393,
+      "name": "kernel_bound",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem kernel_bound {c t : ℝ} (hc : 0 < c) (ht : 0 ≤ t) (ξ : E3) :\n    ‖ξ‖ * ∫ s in (0 : ℝ)..t, exp (-(c * ‖ξ‖ ^ 2 * (t - s))) ≤ sqrt (t / c)",
+      "binders": [
+        {
+          "text": "{c t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hc : 0 < c)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ht : 0 ≤ t)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖ξ‖ * ∫ s in (0 : ℝ)..t, exp (-(c * ‖ξ‖ ^ 2 * (t - s))) ≤ sqrt (t / c)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 419,
+      "name": "mul_exp_neg_sq_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem mul_exp_neg_sq_le {a x : ℝ} (ha : 0 < a) (hx : 0 ≤ x) :\n    x * exp (-(a * x ^ 2)) ≤ 1 / sqrt a",
+      "binders": [
+        {
+          "text": "{a x : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ha : 0 < a)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hx : 0 ≤ x)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "x * exp (-(a * x ^ 2)) ≤ 1 / sqrt a",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 440,
+      "name": "norm_mul_heat_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem norm_mul_heat_le {c τ : ℝ} (hc : 0 < c) (hτ : 0 < τ) (ξ : E3) :\n    ‖ξ‖ * exp (-(c * ‖ξ‖ ^ 2 * τ)) ≤ 1 / sqrt (c * τ)",
+      "binders": [
+        {
+          "text": "{c τ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hc : 0 < c)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hτ : 0 < τ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖ξ‖ * exp (-(c * ‖ξ‖ ^ 2 * τ)) ≤ 1 / sqrt (c * τ)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 446,
+      "name": "heat_le_one",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "statement": "theorem heat_le_one {c τ : ℝ} (hc : 0 ≤ c) (hτ : 0 ≤ τ) (ξ : E3) :\n    exp (-(c * ‖ξ‖ ^ 2 * τ)) ≤ 1",
+      "binders": [
+        {
+          "text": "{c τ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hc : 0 ≤ c)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hτ : 0 ≤ τ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "exp (-(c * ‖ξ‖ ^ 2 * τ)) ≤ 1",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    }
+  ],
+  "semantic_verification": false,
+  "note": "Binders are not necessarily hypotheses; nested binders may be missed."
+}
