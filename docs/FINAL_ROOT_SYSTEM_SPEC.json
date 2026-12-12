@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "system": {
+    "status": "NOT_VERIFIED",
+    "scope": "Conditional composer soundness only; broader architecture requires separate audits",
+    "module": "ATK.FinalRootSystem",
+    "theorem": "ATK.FinalRootSystem.composition_sound",
+    "source_commit": "361ca7d504e9772d8576995446952d951daf5aa4",
+    "reproduction": "cd atk-kernel && lake build ATK.FinalRootSystem && lake env lean ATK/FinalRootSystem.lean",
+    "requires": [
+      "pinned dependencies",
+      "successful kernel build",
+      "transitive axiom audit"
+    ],
+    "certificate": null
+  },
+  "math": {
+    "status": "NOT_VERIFIED",
+    "original_root_preserved": true,
+    "open_obligations_preserved": true
+  },
+  "global_promotion_from_system": false
+}
