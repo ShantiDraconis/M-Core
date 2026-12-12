@@ -1,0 +1,128 @@
+import ATK.FinalRoot
+
+/-!
+# ATK — `FINAL_ROOT` com especificação fixa: o que um testemunho `⟨I, v⟩` exige
+
+`MCore.GlobalVerification.V2` (biblioteca `lean/MCore`) define `FINAL_ROOT S` para uma especificação
+`S` arbitrária. Enquanto `S` não for fixa, o tipo é habitado por qualquer especificação com
+`statement := fun _ => True`, e `some ⟨I, v⟩` não certifica nada.
+
+Este arquivo fixa `S` com os enunciados de `ATK.FinalRoot.Produtores M` e prova:
+
+* `produtores_iff`: os oito enunciados da especificação ⟺ `Produtores M`;
+* `produtores_de_final_root`: todo testemunho `⟨I, v⟩` entrega `Produtores M`;
+* `fieis_de_final_root`: entrega RH (`IsEmpty ZeroFora`) e o residual de Beal sem nenhuma ponte;
+* `raiz_de_final_root`: com as pontes restantes, entrega os sete enunciados (`Raiz M`);
+* `final_root_nonempty_iff`: o tipo é habitado **exatamente** quando os metadados valem e os oito
+  produtores valem.
+
+`VerificationSpec`, `UniversalIndex`, `VERIFIED_INDEX` e `FINAL_ROOT` repetem os campos da V2,
+porque o `atk-kernel` não importa `lean/MCore`. Nada aqui prova um produtor: o arquivo diz que
+escrever `FINAL_ROOT = some ⟨I, v⟩` é o mesmo que provar os produtores.
+-/
+
+namespace ATK.FinalRootSpec
+
+open ATK.ClosedMath ATK.FinalRoot
+
+/-- Espelho de `MCore.GlobalVerification.VerificationSpec` (sem `required`: aqui as obrigações
+são exatamente os pontos produtores). -/
+structure VerificationSpec where
+  Obligation : Type
+  statement : Obligation → Prop
+  complete : Prop
+  faithful : Prop
+  provenance : Prop
+  empiricalValidation : Prop
+
+/-- Espelho de `MCore.GlobalVerification.UniversalIndex`. -/
+structure UniversalIndex (S : VerificationSpec) where
+  covered : S.Obligation → Prop
+  dependency : S.Obligation → S.Obligation → Prop
+
+/-- Espelho de `MCore.GlobalVerification.VERIFIED_INDEX`. -/
+abbrev VERIFIED_INDEX {S : VerificationSpec} (I : UniversalIndex S) : Prop :=
+  S.complete ∧ S.faithful ∧ S.provenance ∧ S.empiricalValidation ∧
+  (∀ p, I.covered p) ∧ WellFounded I.dependency ∧
+  (∀ p, S.statement p)
+
+/-- Espelho de `MCore.GlobalVerification.V2.FINAL_ROOT`. -/
+abbrev FINAL_ROOT (S : VerificationSpec) : Type :=
+  { I : UniversalIndex S // VERIFIED_INDEX I }
+
+/-- Os oito pontos produtores: os campos de `Produtores M`. -/
+inductive Ponto where
+  | rh | beal | ns | pnp | hodge | bsdRank | bsdRefined | ym
+
+/-- O enunciado de cada ponto é exatamente o tipo do campo correspondente de `Produtores M`. -/
+def enunciado (M : Models) : Ponto → Prop
+  | .rh => IsEmpty ATK.ForaDaLinha.ZeroFora
+  | .beal => ATK.BealCompleto.ExclusaoResidualFinal
+  | .ns => ATK.Conditional.NavierStokes.EnstrophyAPrioriBound M.ns
+  | .pnp => ATK.Conditional.PvsNP.SATNotInP M.cx M.sat
+  | .hodge => ATK.Conditional.Hodge.MiddleCodimension M.hodge
+  | .bsdRank => ATK.Conditional.BSD.RankOpen M.bsd
+  | .bsdRefined => ATK.Conditional.BSD.RefinedOpen M.bsd
+  | .ym => ATK.Conditional.YangMills.ConstructiveYM4D M.ym
+
+/-- A especificação Clay: obrigações = os oito pontos, enunciados = `enunciado M`; os quatro
+metadados da V2 ficam como parâmetros explícitos. -/
+abbrev SClay (M : Models) (complete faithful provenance empirical : Prop) : VerificationSpec where
+  Obligation := Ponto
+  statement := enunciado M
+  complete := complete
+  faithful := faithful
+  provenance := provenance
+  empiricalValidation := empirical
+
+/-- Os oito enunciados da especificação são exatamente `Produtores M`. -/
+theorem produtores_iff (M : Models) : (∀ p, enunciado M p) ↔ Produtores M := by
+  constructor
+  · intro h
+    exact ⟨h .rh, h .beal, h .ns, h .pnp, h .hodge, h .bsdRank, h .bsdRefined, h .ym⟩
+  · intro h p
+    cases p
+    · exact h.rh
+    · exact h.beal
+    · exact h.ns
+    · exact h.pnp
+    · exact h.hodge
+    · exact h.bsdRank
+    · exact h.bsdRefined
+    · exact h.ym
+
+/-- **Todo testemunho `⟨I, v⟩` do `FINAL_ROOT` Clay entrega os produtores.** -/
+theorem produtores_de_final_root {M : Models} {c f pr e : Prop}
+    (r : FINAL_ROOT (SClay M c f pr e)) : Produtores M :=
+  (produtores_iff M).mp r.2.2.2.2.2.2.2
+
+/-- Os dois produtores com enunciado oficial saem do testemunho sem nenhuma ponte. -/
+theorem fieis_de_final_root {M : Models} {c f pr e : Prop}
+    (r : FINAL_ROOT (SClay M c f pr e)) :
+    IsEmpty ATK.ForaDaLinha.ZeroFora ∧ ATK.BealCompleto.ExclusaoResidualFinal :=
+  ⟨(produtores_de_final_root r).rh, (produtores_de_final_root r).beal⟩
+
+/-- Com as pontes restantes, o testemunho entrega os sete enunciados. -/
+theorem raiz_de_final_root {M : Models} {c f pr e : Prop} (hP : PontesRestantes M)
+    (r : FINAL_ROOT (SClay M c f pr e)) : Raiz M :=
+  raiz_de_produtores hP (produtores_de_final_root r)
+
+/-- **Exatidão**: o `FINAL_ROOT` Clay é habitado exatamente quando os metadados valem e os oito
+produtores valem. -/
+theorem final_root_nonempty_iff (M : Models) (c f pr e : Prop) :
+    Nonempty (FINAL_ROOT (SClay M c f pr e)) ↔ c ∧ f ∧ pr ∧ e ∧ Produtores M := by
+  constructor
+  · rintro ⟨r⟩
+    exact ⟨r.2.1, r.2.2.1, r.2.2.2.1, r.2.2.2.2.1, (produtores_iff M).mp r.2.2.2.2.2.2.2⟩
+  · rintro ⟨hc, hf, hpr, he, hO⟩
+    refine ⟨⟨⟨fun _ => True, fun _ _ => False⟩, hc, hf, hpr, he, fun _ => trivial, ?_,
+      (produtores_iff M).mpr hO⟩⟩
+    exact WellFounded.intro fun a => Acc.intro a fun _ h => False.elim h
+
+end ATK.FinalRootSpec
+
+#print axioms ATK.FinalRootSpec.produtores_iff
+#print axioms ATK.FinalRootSpec.produtores_de_final_root
+#print axioms ATK.FinalRootSpec.fieis_de_final_root
+#print axioms ATK.FinalRootSpec.raiz_de_final_root
+#print axioms ATK.FinalRootSpec.final_root_nonempty_iff
