@@ -1,0 +1,1434 @@
+{
+  "records": [
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 349,
+      "name": "riemann_imp_re",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem riemann_imp_re {s : ℂ} (hRH : RiemannHypothesis) (hs : s ∈ Z) : s.re = 1 / 2 ",
+      "binders": [
+        {
+          "text": "{s : ℂ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hRH : RiemannHypothesis)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hs : s ∈ Z)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "s.re = 1 / 2",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "RH"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": " by\n  obtain ⟨hz, h0, h1⟩ := hs\n  refine hRH s hz (fun ht => absurd (re_trivial ht) (not_lt.mpr h0.le)) ?_\n  intro h; rw [h, one_re] at h1; exact lt_irrefl 1 h1\n\n/-- **RH ⟺ o fim fechado chega ao meio**: `[a, ∞)` livre de zeros para todo `a > 1/2`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨hz, h0, h1⟩ := hs"
+        },
+        {
+          "line_offset": 2,
+          "text": "refine hRH s hz (fun ht => absurd (re_trivial ht) (not_lt.mpr h0.le)) ?_"
+        },
+        {
+          "line_offset": 3,
+          "text": "intro h; rw [h, one_re] at h1; exact lt_irrefl 1 h1"
+        }
+      ],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 355,
+      "name": "riemann_iff_fim",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem riemann_iff_fim : RiemannHypothesis ↔ ∀ a : ℝ, 1 / 2 < a → FimLivre a ",
+      "binders": [],
+      "conclusion_candidate": "RiemannHypothesis ↔ ∀ a : ℝ, 1 / 2 < a → FimLivre a",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 44
+        },
+        {
+          "token": "∀",
+          "offset": 46
+        },
+        {
+          "token": "→",
+          "offset": 65
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "RH"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": " by\n  constructor\n  · intro hRH a ha s hz hs\n    rcases le_or_gt 1 s.re with h1 | h1\n    · exact riemannZeta_ne_zero_of_one_le_re h1 hz\n    · have ht : ¬ Trivial s := fun ht => by have := re_trivial ht; linarith\n      have hre := riemann_imp_re hRH ((mem_Z_iff_nao_trivial s).mpr ⟨hz, ht⟩)\n      linarith\n  · intro h\n    refine riemannHypothesis_of_strip fun s hs0 _ hz => ?_\n    exact h s.re hs0 s hz le_rfl\n\n/-- **RH ⟺ o início fechado chega ao meio**: `(−∞, b]` livre de zeros não triviais para todo\n`b < 1/2`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 2,
+          "text": "· intro hRH a ha s hz hs"
+        },
+        {
+          "line_offset": 4,
+          "text": "· exact riemannZeta_ne_zero_of_one_le_re h1 hz"
+        },
+        {
+          "line_offset": 5,
+          "text": "· have ht : ¬ Trivial s := fun ht => by have := re_trivial ht; linarith"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hre := riemann_imp_re hRH ((mem_Z_iff_nao_trivial s).mpr ⟨hz, ht⟩)"
+        },
+        {
+          "line_offset": 8,
+          "text": "· intro h"
+        },
+        {
+          "line_offset": 9,
+          "text": "refine riemannHypothesis_of_strip fun s hs0 _ hz => ?_"
+        },
+        {
+          "line_offset": 10,
+          "text": "exact h s.re hs0 s hz le_rfl"
+        }
+      ],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 369,
+      "name": "riemann_iff_inicio",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem riemann_iff_inicio : RiemannHypothesis ↔ ∀ b : ℝ, b < 1 / 2 → InicioLivre b ",
+      "binders": [],
+      "conclusion_candidate": "RiemannHypothesis ↔ ∀ b : ℝ, b < 1 / 2 → InicioLivre b",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 47
+        },
+        {
+          "token": "∀",
+          "offset": 49
+        },
+        {
+          "token": "→",
+          "offset": 68
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "RH"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": " by\n  rw [riemann_iff_fim]\n  constructor\n  · intro h b hb\n    by_cases hb0 : b < 1\n    · have := (fim_iff_inicio (a := 1 - b) (by linarith)).mp (h (1 - b) (by linarith))\n      simpa using this\n    · exact absurd hb (by linarith)\n  · intro h a ha\n    exact (fim_iff_inicio (by linarith)).mpr (h (1 - a) (by linarith))\n\n/-- O limite dos fins fechados `[a, ∞)`, `a ↓ 1/2`, é o meio **aberto** `(1/2, ∞)`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [riemann_iff_fim]"
+        },
+        {
+          "line_offset": 2,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 3,
+          "text": "· intro h b hb"
+        },
+        {
+          "line_offset": 4,
+          "text": "by_cases hb0 : b < 1"
+        },
+        {
+          "line_offset": 5,
+          "text": "· have := (fim_iff_inicio (a := 1 - b) (by linarith)).mp (h (1 - b) (by linarith))"
+        },
+        {
+          "line_offset": 6,
+          "text": "simpa using this"
+        },
+        {
+          "line_offset": 7,
+          "text": "· exact absurd hb (by linarith)"
+        },
+        {
+          "line_offset": 8,
+          "text": "· intro h a ha"
+        },
+        {
+          "line_offset": 9,
+          "text": "exact (fim_iff_inicio (by linarith)).mpr (h (1 - a) (by linarith))"
+        }
+      ],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 397,
+      "name": "riemann_iff_torcao",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem riemann_iff_torcao : RiemannHypothesis ↔ ∀ s ∈ Z, torcao s = s ",
+      "binders": [],
+      "conclusion_candidate": "RiemannHypothesis ↔ ∀ s ∈ Z, torcao s = s",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 47
+        },
+        {
+          "token": "∀",
+          "offset": 49
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "RH"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": " by\n  constructor\n  · intro hRH s hs\n    exact (torcao_fixo_iff s).mpr (riemann_imp_re hRH hs)\n  · intro h\n    refine riemannHypothesis_of_strip fun s hs0 hs1 hz => ?_\n    have hmem : s ∈ Z := ⟨hz, by linarith, hs1⟩\n    have := (torcao_fixo_iff s).mp (h s hmem)\n    linarith\n\n/-- **RH ⟺ toda compressão preserva as partes reais dos zeros.** -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 2,
+          "text": "· intro hRH s hs"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact (torcao_fixo_iff s).mpr (riemann_imp_re hRH hs)"
+        },
+        {
+          "line_offset": 4,
+          "text": "· intro h"
+        },
+        {
+          "line_offset": 5,
+          "text": "refine riemannHypothesis_of_strip fun s hs0 hs1 hz => ?_"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hmem : s ∈ Z := ⟨hz, by linarith, hs1⟩"
+        },
+        {
+          "line_offset": 7,
+          "text": "have := (torcao_fixo_iff s).mp (h s hmem)"
+        }
+      ],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 408,
+      "name": "riemann_iff_compressao",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem riemann_iff_compressao :\n    RiemannHypothesis ↔ ∀ s ∈ Z, ∀ l : ℝ, (compressao l s).re = s.re ",
+      "binders": [],
+      "conclusion_candidate": "RiemannHypothesis ↔ ∀ s ∈ Z, ∀ l : ℝ, (compressao l s).re = s.re",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 55
+        },
+        {
+          "token": "∀",
+          "offset": 57
+        },
+        {
+          "token": "∀",
+          "offset": 66
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "RH"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": " by\n  rw [riemann_iff_torcao]\n  constructor\n  · intro h s hs l\n    rw [re_compressao, (torcao_fixo_iff s).mp (h s hs)]\n    ring\n  · intro h s hs\n    have h0 := h s hs 0\n    rw [re_compressao] at h0\n    exact (torcao_fixo_iff s).mpr (by linarith)\n\n/-- **RH ⟺ colares arbitrariamente finos**: para todo `ε > 0`, todo zero tem `|Re s − 1/2| < ε`;\no colar `ε = 1/2` é incondicional. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [riemann_iff_torcao]"
+        },
+        {
+          "line_offset": 2,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 3,
+          "text": "· intro h s hs l"
+        },
+        {
+          "line_offset": 4,
+          "text": "rw [re_compressao, (torcao_fixo_iff s).mp (h s hs)]"
+        },
+        {
+          "line_offset": 6,
+          "text": "· intro h s hs"
+        },
+        {
+          "line_offset": 7,
+          "text": "have h0 := h s hs 0"
+        },
+        {
+          "line_offset": 8,
+          "text": "rw [re_compressao] at h0"
+        },
+        {
+          "line_offset": 9,
+          "text": "exact (torcao_fixo_iff s).mpr (by linarith)"
+        }
+      ],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 427,
+      "name": "riemann_iff_colares",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem riemann_iff_colares : RiemannHypothesis ↔ ∀ ε : ℝ, 0 < ε → ∀ s ∈ Z, |s.re - 1 / 2| < ε ",
+      "binders": [],
+      "conclusion_candidate": "RiemannHypothesis ↔ ∀ ε : ℝ, 0 < ε → ∀ s ∈ Z, |s.re - 1 / 2| < ε",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 48
+        },
+        {
+          "token": "∀",
+          "offset": 50
+        },
+        {
+          "token": "→",
+          "offset": 65
+        },
+        {
+          "token": "∀",
+          "offset": 67
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "RH"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": " by\n  constructor\n  · intro hRH ε hε s hs\n    rw [riemann_imp_re hRH hs, sub_self, abs_zero]\n    exact hε\n  · intro h\n    rw [riemann_iff_torcao]\n    intro s hs\n    apply (torcao_fixo_iff s).mpr\n    have h0 : |s.re - 1 / 2| = 0 := by\n      by_contra hne\n      have hpos : 0 < |s.re - 1 / 2| := lt_of_le_of_ne (abs_nonneg _) (Ne.symm hne)\n      exact lt_irrefl _ (h _ hpos s hs)\n    have := abs_eq_zero.mp h0\n    linarith\n\nend ATK.ZetaSimetria\n\n#print axioms ATK.ZetaSimetria.tensao_tensao\n#print axioms ATK.ZetaSimetria.espelho_espelho\n#print axioms ATK.ZetaSimetria.torcao_torcao\n#print axioms ATK.ZetaSimetria.torcao_eq\n#print axioms ATK.ZetaSimetria.tensao_fixo_iff\n#print axioms ATK.ZetaSimetria.espelho_fixo_iff\n#print axioms ATK.ZetaSimetria.torcao_fixo_iff\n#print axioms ATK.ZetaSimetria.re_tensao\n#print axioms ATK.ZetaSimetria.re_torcao\n#print axioms ATK.ZetaSimetria.re_compressao\n#print axioms ATK.ZetaSimetria.compressao_neutro\n#print axioms ATK.ZetaSimetria.compressao_comp\n#print axioms ATK.ZetaSimetria.compressao_tensao\n#print axioms ATK.ZetaSimetria.rigidez_neutro\n#print axioms ATK.ZetaSimetria.re_trivial\n#print axioms ATK.ZetaSimetria.nao_neg_nat_of_re_pos\n#print axioms ATK.ZetaSimetria.zero_trivial_de_re_nao_pos\n#print axioms ATK.ZetaSimetria.zero_na_faixa\n#print axioms ATK.ZetaSimetria.mem_Z_iff_nao_trivial\n#print axioms ATK.ZetaSimetria.tensao_mem_Z\n#print axioms ATK.ZetaSimetria.espelho_mem_Z\n#print axioms ATK.ZetaSimetria.torcao_mem_Z\n#print axioms ATK.ZetaSimetria.H_real\n#print axioms ATK.ZetaSimetria.H_real_nonneg\n#print axioms ATK.ZetaSimetria.zeta_real_neg\n#print axioms ATK.ZetaSimetria.zeta_ne_zero_real\n#print axioms ATK.ZetaSimetria.zeta_meio_neg\n#print axioms ATK.ZetaSimetria.im_ne_zero_of_mem_Z\n#print axioms ATK.ZetaSimetria.quarteto\n#print axioms ATK.ZetaSimetria.fimLivre_um\n#print axioms ATK.ZetaSimetria.inicioLivre_zero\n#print axioms ATK.ZetaSimetria.fimLivre_mono\n#print axioms ATK.ZetaSimetria.inicioLivre_mono\n#print axioms ATK.ZetaSimetria.fim_iff_inicio\n#print axioms ATK.ZetaSimetria.riemann_imp_re\n#print axioms ATK.ZetaSimetria.riemann_iff_fim\n#print axioms ATK.ZetaSimetria.riemann_iff_inicio\n#print axioms ATK.ZetaSimetria.uniao_fins\n#print axioms ATK.ZetaSimetria.uniao_inicios\n#print axioms ATK.ZetaSimetria.riemann_iff_torcao\n#print axioms ATK.ZetaSimetria.riemann_iff_compressao\n#print axioms ATK.ZetaSimetria.colar_meio\n#print axioms ATK.ZetaSimetria.riemann_iff_colares\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 2,
+          "text": "· intro hRH ε hε s hs"
+        },
+        {
+          "line_offset": 3,
+          "text": "rw [riemann_imp_re hRH hs, sub_self, abs_zero]"
+        },
+        {
+          "line_offset": 4,
+          "text": "exact hε"
+        },
+        {
+          "line_offset": 5,
+          "text": "· intro h"
+        },
+        {
+          "line_offset": 6,
+          "text": "rw [riemann_iff_torcao]"
+        },
+        {
+          "line_offset": 7,
+          "text": "intro s hs"
+        },
+        {
+          "line_offset": 8,
+          "text": "apply (torcao_fixo_iff s).mpr"
+        },
+        {
+          "line_offset": 9,
+          "text": "have h0 : |s.re - 1 / 2| = 0 := by"
+        },
+        {
+          "line_offset": 11,
+          "text": "have hpos : 0 < |s.re - 1 / 2| := lt_of_le_of_ne (abs_nonneg _) (Ne.symm hne)"
+        },
+        {
+          "line_offset": 12,
+          "text": "exact lt_irrefl _ (h _ hpos s hs)"
+        },
+        {
+          "line_offset": 13,
+          "text": "have := abs_eq_zero.mp h0"
+        }
+      ],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 318,
+      "name": "RH_I_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem RH_I_iff : RiemannHypothesisI ↔ RiemannHypothesis ",
+      "binders": [],
+      "conclusion_candidate": "RiemannHypothesisI ↔ RiemannHypothesis",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 38
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "RH"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": " by\n  constructor\n  · intro h s hs htriv hs1\n    exact h s (congrArg some hs) htriv hs1\n  · intro h s hs htriv hs1\n    exact h s (Option.some_injective _ hs) htriv hs1\n\n/-! ## 4. Lógica de 4 estados (Belnap–Dunn) -/\n\n/-- Estado de evidência: (positiva, negativa). -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 2,
+          "text": "· intro h s hs htriv hs1"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact h s (congrArg some hs) htriv hs1"
+        },
+        {
+          "line_offset": 4,
+          "text": "· intro h s hs htriv hs1"
+        },
+        {
+          "line_offset": 5,
+          "text": "exact h s (Option.some_injective _ hs) htriv hs1"
+        }
+      ],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealResidual.lean",
+      "line": 41,
+      "name": "beal_iff_residual",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bdfaf6ade8cf1498d0dcdb25fcbc1631cc5c78dc",
+      "statement": "theorem beal_iff_residual : BealConjecture ↔ ExclusaoResidual ",
+      "binders": [],
+      "conclusion_candidate": "BealConjecture ↔ ExclusaoResidual",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 43
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "Beal"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": " by\n  rw [beal_iff_primitive]\n  constructor\n  · intro h a b c x y z ha hb hc hx hy hz _ _ hab\n    exact h a b c x y z ha hb hc hx hy hz hab\n  · intro h a b c x y z ha hb hc hx hy hz hab\n    by_cases h34 : 3 ∣ Nat.gcd x (Nat.gcd y z) ∨ 4 ∣ Nat.gcd x (Nat.gcd y z)\n    · exact sem_solucao_mdc ha hb hc h34\n    · have h34' := not_or.mp h34\n      exact h a b c x y z ha hb hc hx hy hz h34'.1 h34'.2 hab\n\n/-- Forma dois a dois coprima do residual. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [beal_iff_primitive]"
+        },
+        {
+          "line_offset": 2,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 3,
+          "text": "· intro h a b c x y z ha hb hc hx hy hz _ _ hab"
+        },
+        {
+          "line_offset": 4,
+          "text": "exact h a b c x y z ha hb hc hx hy hz hab"
+        },
+        {
+          "line_offset": 5,
+          "text": "· intro h a b c x y z ha hb hc hx hy hz hab"
+        },
+        {
+          "line_offset": 6,
+          "text": "by_cases h34 : 3 ∣ Nat.gcd x (Nat.gcd y z) ∨ 4 ∣ Nat.gcd x (Nat.gcd y z)"
+        },
+        {
+          "line_offset": 7,
+          "text": "· exact sem_solucao_mdc ha hb hc h34"
+        },
+        {
+          "line_offset": 8,
+          "text": "· have h34' := not_or.mp h34"
+        },
+        {
+          "line_offset": 9,
+          "text": "exact h a b c x y z ha hb hc hx hy hz h34'.1 h34'.2 hab"
+        }
+      ],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealResidual.lean",
+      "line": 58,
+      "name": "residual_iff_pairwise",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bdfaf6ade8cf1498d0dcdb25fcbc1631cc5c78dc",
+      "statement": "theorem residual_iff_pairwise : ExclusaoResidual ↔ ExclusaoResidualPairwise ",
+      "binders": [],
+      "conclusion_candidate": "ExclusaoResidual ↔ ExclusaoResidualPairwise",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 49
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "Beal"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": " by\n  constructor\n  · intro h a b c x y z ha hb hc hx hy hz h3 h4 hab _ _\n    exact h a b c x y z ha hb hc hx hy hz h3 h4 hab\n  · intro h a b c x y z ha hb hc hx hy hz h3 h4 hab heq\n    exact h a b c x y z ha hb hc hx hy hz h3 h4 hab\n      (coprime_ac_de_ab (by omega) (by omega) heq hab)\n      (coprime_bc_de_ab (by omega) (by omega) heq hab) heq\n\n/-- **Beal ⟺ nenhuma solução dois a dois coprima com `3 ∤ g`, `4 ∤ g`** (`g = mdc(x,y,z)`). -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 2,
+          "text": "· intro h a b c x y z ha hb hc hx hy hz h3 h4 hab _ _"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact h a b c x y z ha hb hc hx hy hz h3 h4 hab"
+        },
+        {
+          "line_offset": 4,
+          "text": "· intro h a b c x y z ha hb hc hx hy hz h3 h4 hab heq"
+        },
+        {
+          "line_offset": 5,
+          "text": "exact h a b c x y z ha hb hc hx hy hz h3 h4 hab"
+        }
+      ],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealResidual.lean",
+      "line": 68,
+      "name": "beal_iff_residual_pairwise",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bdfaf6ade8cf1498d0dcdb25fcbc1631cc5c78dc",
+      "statement": "theorem beal_iff_residual_pairwise : BealConjecture ↔ ExclusaoResidualPairwise ",
+      "binders": [],
+      "conclusion_candidate": "BealConjecture ↔ ExclusaoResidualPairwise",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 52
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "Beal"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": "\n  beal_iff_residual.trans residual_iff_pairwise\n\n/-- Teste: `(10, 14, 22)` tem `mdc = 2` e está no residual (não é coberto por FLT(3)/FLT(4)). -/",
+      "steps": [],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealReduction.lean",
+      "line": 84,
+      "name": "beal_iff_primitive",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d2dae37c9486e9ef0c1231c484a2a7468fd136ab",
+      "statement": "theorem beal_iff_primitive : BealConjecture ↔ BealPrimitive ",
+      "binders": [],
+      "conclusion_candidate": "BealConjecture ↔ BealPrimitive",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 44
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "Beal"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": " by\n  constructor\n  · intro h a b c x y z ha hb hc hx hy hz hcop heq\n    obtain ⟨p, hp, hpa, hpb, -⟩ := h a b c x y z ha hb hc hx hy hz heq\n    exact hp.not_dvd_one (by rw [← hcop.gcd_eq_one]; exact Nat.dvd_gcd hpa hpb)\n  · intro h a b c x y z ha hb hc hx hy hz heq\n    by_cases hcop : Nat.Coprime a b\n    · exact absurd heq (h a b c x y z ha hb hc hx hy hz hcop)\n    · obtain ⟨p, hp, hpa, hpb⟩ := Nat.Prime.not_coprime_iff_dvd.mp hcop\n      exact ⟨p, hp, hpa, hpb, primo_ab_divide_c hp (by omega) (by omega) heq hpa hpb⟩\n\n/-- Exclusão com `a, b` coprimos ⟺ exclusão dois a dois coprima. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 2,
+          "text": "· intro h a b c x y z ha hb hc hx hy hz hcop heq"
+        },
+        {
+          "line_offset": 3,
+          "text": "obtain ⟨p, hp, hpa, hpb, -⟩ := h a b c x y z ha hb hc hx hy hz heq"
+        },
+        {
+          "line_offset": 4,
+          "text": "exact hp.not_dvd_one (by rw [← hcop.gcd_eq_one]; exact Nat.dvd_gcd hpa hpb)"
+        },
+        {
+          "line_offset": 5,
+          "text": "· intro h a b c x y z ha hb hc hx hy hz heq"
+        },
+        {
+          "line_offset": 6,
+          "text": "by_cases hcop : Nat.Coprime a b"
+        },
+        {
+          "line_offset": 7,
+          "text": "· exact absurd heq (h a b c x y z ha hb hc hx hy hz hcop)"
+        },
+        {
+          "line_offset": 8,
+          "text": "· obtain ⟨p, hp, hpa, hpb⟩ := Nat.Prime.not_coprime_iff_dvd.mp hcop"
+        },
+        {
+          "line_offset": 9,
+          "text": "exact ⟨p, hp, hpa, hpb, primo_ab_divide_c hp (by omega) (by omega) heq hpa hpb⟩"
+        }
+      ],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealReduction.lean",
+      "line": 106,
+      "name": "beal_iff_pairwise",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d2dae37c9486e9ef0c1231c484a2a7468fd136ab",
+      "statement": "theorem beal_iff_pairwise : BealConjecture ↔ BealPairwise ",
+      "binders": [],
+      "conclusion_candidate": "BealConjecture ↔ BealPairwise",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 43
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "Beal"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": "\n  beal_iff_primitive.trans primitive_iff_pairwise\n\n/-- **Beal ⟺ `C_Beal`** (nenhuma solução com `mdc(a, b, c) = 1`). -/",
+      "steps": [],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealReduction.lean",
+      "line": 110,
+      "name": "beal_iff_gcdOne",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d2dae37c9486e9ef0c1231c484a2a7468fd136ab",
+      "statement": "theorem beal_iff_gcdOne : BealConjecture ↔ BealGcdOne ",
+      "binders": [],
+      "conclusion_candidate": "BealConjecture ↔ BealGcdOne",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 41
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "Beal"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": " by\n  rw [beal_iff_gcdLowerBound]\n  constructor\n  · intro h a b c x y z ha hb hc hx hy hz hg heq\n    have := h a b c x y z ha hb hc hx hy hz heq\n    omega\n  · intro h a b c x y z ha hb hc hx hy hz heq\n    have hpos : 0 < Nat.gcd a (Nat.gcd b c) := Nat.gcd_pos_of_pos_left _ ha\n    by_contra hle\n    exact h a b c x y z ha hb hc hx hy hz (by omega) heq\n\n/-! ## Caso incondicional: diagonal `a = b` -/\n\n/-- **Beal vale incondicionalmente quando `a = b`** (qualquer `x, y > 0`, `z > 2`). -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [beal_iff_gcdLowerBound]"
+        },
+        {
+          "line_offset": 2,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 3,
+          "text": "· intro h a b c x y z ha hb hc hx hy hz hg heq"
+        },
+        {
+          "line_offset": 4,
+          "text": "have := h a b c x y z ha hb hc hx hy hz heq"
+        },
+        {
+          "line_offset": 6,
+          "text": "· intro h a b c x y z ha hb hc hx hy hz heq"
+        },
+        {
+          "line_offset": 7,
+          "text": "have hpos : 0 < Nat.gcd a (Nat.gcd b c) := Nat.gcd_pos_of_pos_left _ ha"
+        },
+        {
+          "line_offset": 9,
+          "text": "exact h a b c x y z ha hb hc hx hy hz (by omega) heq"
+        }
+      ],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealPartial.lean",
+      "line": 40,
+      "name": "bealIgual_de_beal",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "449d336a2fd617254f0252e442a27b2a9ab7a6b8",
+      "statement": "theorem bealIgual_de_beal (h : BealConjecture) (n : ℕ) : BealIgual n ",
+      "binders": [
+        {
+          "text": "(h : BealConjecture)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(n : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "BealIgual n",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "Beal"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": "\n  fun a b c ha hb hc hn heq => h a b c n n n ha hb hc hn hn hn heq\n\n/-- **Beal com expoentes iguais segue de FLT(n)**: não há solução, a hipótese é vazia. -/",
+      "steps": [],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealPartial.lean",
+      "line": 76,
+      "name": "beal_iff_forall_bealFor",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "449d336a2fd617254f0252e442a27b2a9ab7a6b8",
+      "statement": "theorem beal_iff_forall_bealFor :\n    BealConjecture ↔ ∀ x y z : ℕ, 2 < x → 2 < y → 2 < z → BealFor x y z ",
+      "binders": [],
+      "conclusion_candidate": "BealConjecture ↔ ∀ x y z : ℕ, 2 < x → 2 < y → 2 < z → BealFor x y z",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 53
+        },
+        {
+          "token": "∀",
+          "offset": 55
+        },
+        {
+          "token": "→",
+          "offset": 74
+        },
+        {
+          "token": "→",
+          "offset": 82
+        },
+        {
+          "token": "→",
+          "offset": 90
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "Beal"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": " by\n  constructor\n  · intro h x y z hx hy hz a b c ha hb hc heq\n    exact h a b c x y z ha hb hc hx hy hz heq\n  · intro h a b c x y z ha hb hc hx hy hz heq\n    exact h x y z hx hy hz a b c ha hb hc heq\n\n/-- Se `d` divide os três expoentes e vale FLT(d), **não há solução alguma**. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 2,
+          "text": "· intro h x y z hx hy hz a b c ha hb hc heq"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact h a b c x y z ha hb hc hx hy hz heq"
+        },
+        {
+          "line_offset": 4,
+          "text": "· intro h a b c x y z ha hb hc hx hy hz heq"
+        },
+        {
+          "line_offset": 5,
+          "text": "exact h x y z hx hy hz a b c ha hb hc heq"
+        }
+      ],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/ModeloPNP.lean",
+      "line": 316,
+      "name": "fiel",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d2039c0fc06fcd9a6e7faf0439503003083867c9",
+      "statement": "theorem fiel : ATK.Conditional.PvsNP.PneNP modeloPNP ↔ ATK.LigacaoPNP.PneNP ",
+      "binders": [],
+      "conclusion_candidate": "ATK.Conditional.PvsNP.PneNP modeloPNP ↔ ATK.LigacaoPNP.PneNP",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 53
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "PNP"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": " Iff.rfl\n\n/-- E satisfaz o critério de fidelidade de `ATK.Termos` (bijeção identidade). -/",
+      "steps": [],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/Termos.lean",
+      "line": 45,
+      "name": "fecha",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+      "statement": "theorem fecha (h : produtor) : RiemannHypothesis ",
+      "binders": [
+        {
+          "text": "(h : produtor)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "RiemannHypothesis",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "RH"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": "\n  ATK.ForaDaLinha.riemann_iff_vazio.mpr h\n\n/-- O produtor é exatamente RH: nem mais forte, nem mais fraco. -/",
+      "steps": [],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/Termos.lean",
+      "line": 49,
+      "name": "exato",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+      "statement": "theorem exato : produtor ↔ RiemannHypothesis ",
+      "binders": [],
+      "conclusion_candidate": "produtor ↔ RiemannHypothesis",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 25
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "RH"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": "\n  ATK.ForaDaLinha.riemann_iff_vazio.symm\n\n/-- Refutar RH é exibir um zero fora da reta (o tipo `ZeroFora` habitado). -/",
+      "steps": [],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/Termos.lean",
+      "line": 53,
+      "name": "refutacao_iff_zero_fora",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+      "statement": "theorem refutacao_iff_zero_fora : refutacao ↔ Nonempty ATK.ForaDaLinha.ZeroFora ",
+      "binders": [],
+      "conclusion_candidate": "refutacao ↔ Nonempty ATK.ForaDaLinha.ZeroFora",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 44
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "RH"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": "\n  ATK.ForaDaLinha.nao_riemann_iff\n\n/-- Forma-testemunha literal, direto da definição da Mathlib: um zero de ζ que não é trivial,\nnão é o polo e tem parte real ≠ 1/2. -/",
+      "steps": [],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/Termos.lean",
+      "line": 81,
+      "name": "fecha",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+      "statement": "theorem fecha (h : produtor) : BealConjecture ",
+      "binders": [
+        {
+          "text": "(h : produtor)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "BealConjecture",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "Beal"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": "\n  ATK.BealCompleto.beal_incondicional.mpr h\n\n/-- O produtor é exatamente Beal. -/",
+      "steps": [],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/Termos.lean",
+      "line": 85,
+      "name": "exato",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+      "statement": "theorem exato : produtor ↔ BealConjecture ",
+      "binders": [],
+      "conclusion_candidate": "produtor ↔ BealConjecture",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 25
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "Beal"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": "\n  ATK.BealCompleto.beal_incondicional.symm\n\n/-- Forma-testemunha: um contraexemplo de Beal (nenhum primo divide as três bases). -/",
+      "steps": [],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/Termos.lean",
+      "line": 145,
+      "name": "fecha",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+      "statement": "theorem fecha {M : NSModel.{u}} (hb : ponteB3 M) (ho : produtorO3 M) : ClayStatementA M ",
+      "binders": [
+        {
+          "text": "{u}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hb : ponteB3 M)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ho : produtorO3 M)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ClayStatementA M",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "NS"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": "\n  ns_conditional hb ho\n",
+      "steps": [],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/Termos.lean",
+      "line": 198,
+      "name": "fecha",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+      "statement": "theorem fecha {M : ComplexityModel.{u}} {s : M.Lang} (hb : ponteB4 M s) (ho : produtorO4 M s) :\n    PneNP M ",
+      "binders": [
+        {
+          "text": "{u}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{s : M.Lang}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hb : ponteB4 M s)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ho : produtorO4 M s)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "PneNP M",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "PNP"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": "\n  pvsnp_conditional hb ho\n\n/-- Dada a ponte, o produtor é exatamente P ≠ NP. -/",
+      "steps": [],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/Termos.lean",
+      "line": 203,
+      "name": "exato",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+      "statement": "theorem exato {M : ComplexityModel.{u}} {s : M.Lang} (hb : ponteB4 M s) :\n    produtorO4 M s ↔ PneNP M ",
+      "binders": [
+        {
+          "text": "{u}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{s : M.Lang}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hb : ponteB4 M s)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "produtorO4 M s ↔ PneNP M",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 93
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "PNP"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": "\n  (pneNP_iff_sat_not_in_P hb).symm\n\n/-- Refutar é P = NP. -/",
+      "steps": [],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/Termos.lean",
+      "line": 228,
+      "name": "pneNP_de_fiel",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+      "statement": "theorem pneNP_de_fiel {M : ComplexityModel.{0}} (h : FielL2 M) :\n    PneNP M ↔ ATK.LigacaoPNP.PneNP ",
+      "binders": [
+        {
+          "text": "{0}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : FielL2 M)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "PneNP M ↔ ATK.LigacaoPNP.PneNP",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 77
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "PNP"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": " by\n  obtain ⟨e, hP, hNP⟩ := h\n  unfold PneNP ATK.LigacaoPNP.PneNP\n  apply not_congr\n  constructor\n  · intro hPNP\n    ext L\n    have h1 := hP (e.symm L)\n    have h2 := hNP (e.symm L)\n    rw [Equiv.apply_symm_apply] at h1 h2\n    rw [← h1, ← h2, hPNP]\n  · intro hc\n    ext L\n    rw [hP, hNP, hc]\n\n/-- Um modelo com finitas linguagens nunca é fiel: há infinitas (incontáveis) linguagens binárias.\nEm particular o modelo de brinquedo de `ATK.FinalRoot.pnp_depende_do_modelo` (`Lang := Bool`) não\nsatisfaz `FielL2`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨e, hP, hNP⟩ := h"
+        },
+        {
+          "line_offset": 3,
+          "text": "apply not_congr"
+        },
+        {
+          "line_offset": 4,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 5,
+          "text": "· intro hPNP"
+        },
+        {
+          "line_offset": 7,
+          "text": "have h1 := hP (e.symm L)"
+        },
+        {
+          "line_offset": 8,
+          "text": "have h2 := hNP (e.symm L)"
+        },
+        {
+          "line_offset": 9,
+          "text": "rw [Equiv.apply_symm_apply] at h1 h2"
+        },
+        {
+          "line_offset": 10,
+          "text": "rw [← h1, ← h2, hPNP]"
+        },
+        {
+          "line_offset": 11,
+          "text": "· intro hc"
+        },
+        {
+          "line_offset": 13,
+          "text": "rw [hP, hNP, hc]"
+        }
+      ],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/Termos.lean",
+      "line": 273,
+      "name": "fecha",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+      "statement": "theorem fecha {M : HodgeModel.{u, v}} (hb : ponteB5 M) (ho : produtorO5 M) : HodgeConjecture M ",
+      "binders": [
+        {
+          "text": "{u, v}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hb : ponteB5 M)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ho : produtorO5 M)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "HodgeConjecture M",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "Hodge"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": "\n  hodge_conditional hb ho\n\n/-- **Decomposição exata**: Hodge = casos conhecidos ∧ codimensão do meio. Nenhuma das duas\nlacunas pede mais do que a conjectura. -/",
+      "steps": [],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/Termos.lean",
+      "line": 278,
+      "name": "decomposicao",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+      "statement": "theorem decomposicao (M : HodgeModel.{u, v}) : HodgeConjecture M ↔ ponteB5 M ∧ produtorO5 M ",
+      "binders": [
+        {
+          "text": "(M : HodgeModel.{u, v})",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "HodgeConjecture M ↔ ponteB5 M ∧ produtorO5 M",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 65
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "Hodge"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": " by\n  constructor\n  · intro h\n    exact ⟨fun X hX p α _ hα => h X hX p α hα, fun X hX p α _ _ hα => h X hX p α hα⟩\n  · rintro ⟨hb, ho⟩\n    exact hodge_conditional hb ho\n\n/-- Forma-testemunha: uma classe de Hodge racional que não é algébrica. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 2,
+          "text": "· intro h"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact ⟨fun X hX p α _ hα => h X hX p α hα, fun X hX p α _ _ hα => h X hX p α hα⟩"
+        },
+        {
+          "line_offset": 4,
+          "text": "· rintro ⟨hb, ho⟩"
+        },
+        {
+          "line_offset": 5,
+          "text": "exact hodge_conditional hb ho"
+        }
+      ],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/Termos.lean",
+      "line": 409,
+      "name": "L1_fiel",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+      "statement": "theorem L1_fiel :\n    ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS ↔\n      ∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap ATK.LigacaoNS.E3 ATK.LigacaoNS.E3,\n        (∀ x, ATK.LigacaoNS.div u₀ x = 0) → ∃ U P, ATK.LigacaoNS.SolucaoGlobal ν u₀ U P ",
+      "binders": [],
+      "conclusion_candidate": "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS ↔\n      ∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap ATK.LigacaoNS.E3 ATK.LigacaoNS.E3,\n        (∀ x, ATK.LigacaoNS.div u₀ x = 0) → ∃ U P, ATK.LigacaoNS.SolucaoGlobal ν u₀ U P",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 89
+        },
+        {
+          "token": "∀",
+          "offset": 97
+        },
+        {
+          "token": "→",
+          "offset": 112
+        },
+        {
+          "token": "∀",
+          "offset": 114
+        },
+        {
+          "token": "∀",
+          "offset": 177
+        },
+        {
+          "token": "→",
+          "offset": 210
+        },
+        {
+          "token": "∃",
+          "offset": 212
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "NS"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": "\n  ATK.LigacaoNS.clayA_iff\n\nend Ligacoes\n\n/-! ## Fechamento pelos termos -/\n\n/-- **Fechamento pelos termos**: as 13 provas dos portões, sobre os modelos `M` que as ligações\nfixam, dão a raiz (os sete enunciados). Sem hipótese escondida: cada argumento é uma lacuna. -/",
+      "steps": [],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/Termos.lean",
+      "line": 433,
+      "name": "raiz_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+      "statement": "theorem raiz_iff (M : ATK.ClosedMath.Models) :\n    ATK.FinalRoot.Raiz M ↔ RH.produtor ∧ Beal.produtor ∧\n      ATK.Conditional.NavierStokes.ClayStatementA M.ns ∧ ATK.Conditional.PvsNP.PneNP M.cx ∧\n      (Hodge.ponteB5 M.hodge ∧ Hodge.produtorO5 M.hodge) ∧\n      (BSD.ponteB6 M.bsd ∧ BSD.produtorO6 M.bsd ∧ BSD.produtorO7 M.bsd) ∧\n      ATK.Conditional.YangMills.ClayYM M.ym ",
+      "binders": [
+        {
+          "text": "(M : ATK.ClosedMath.Models)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ATK.FinalRoot.Raiz M ↔ RH.produtor ∧ Beal.produtor ∧\n      ATK.Conditional.NavierStokes.ClayStatementA M.ns ∧ ATK.Conditional.PvsNP.PneNP M.cx ∧\n      (Hodge.ponteB5 M.hodge ∧ Hodge.produtorO5 M.hodge) ∧\n      (BSD.ponteB6 M.bsd ∧ BSD.produtorO6 M.bsd ∧ BSD.produtorO7 M.bsd) ∧\n      ATK.Conditional.YangMills.ClayYM M.ym",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 72
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "NS",
+        "PNP"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": " by\n  unfold ATK.FinalRoot.Raiz ATK.ClosedMath.SevenStatements\n  rw [RH.exato, Beal.exato, Hodge.decomposicao, BSD.decomposicao]\n\n/-- Prova e refutação de uma mesma linha não coexistem (sem base inconsistente). -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "rw [RH.exato, Beal.exato, Hodge.decomposicao, BSD.decomposicao]"
+        }
+      ],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/LigacaoNS.lean",
+      "line": 117,
+      "name": "clayA_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "55d2c45dc2556ac387a5f1d333e44f76f928ead7",
+      "statement": "theorem clayA_iff :\n    ATK.Conditional.NavierStokes.ClayStatementA modeloNS ↔\n      ∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap E3 E3, (∀ x, div u₀ x = 0) →\n        ∃ U P, SolucaoGlobal ν u₀ U P ",
+      "binders": [],
+      "conclusion_candidate": "ATK.Conditional.NavierStokes.ClayStatementA modeloNS ↔\n      ∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap E3 E3, (∀ x, div u₀ x = 0) →\n        ∃ U P, SolucaoGlobal ν u₀ U P",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 77
+        },
+        {
+          "token": "∀",
+          "offset": 85
+        },
+        {
+          "token": "→",
+          "offset": 100
+        },
+        {
+          "token": "∀",
+          "offset": 102
+        },
+        {
+          "token": "∀",
+          "offset": 129
+        },
+        {
+          "token": "→",
+          "offset": 148
+        },
+        {
+          "token": "∃",
+          "offset": 158
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "NS"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": " by\n  constructor\n  · intro h ν hν u₀ hdiv\n    exact h (ν, u₀) ⟨hν, ⟨u₀, rfl⟩, hdiv⟩\n  · rintro h ⟨ν, u₀⟩ ⟨hν, ⟨S, rfl⟩, hdiv⟩\n    exact h ν hν S hdiv\n\n/-! ### Testes de fidelidade -/\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 2,
+          "text": "· intro h ν hν u₀ hdiv"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact h (ν, u₀) ⟨hν, ⟨u₀, rfl⟩, hdiv⟩"
+        },
+        {
+          "line_offset": 4,
+          "text": "· rintro h ⟨ν, u₀⟩ ⟨hν, ⟨S, rfl⟩, hdiv⟩"
+        },
+        {
+          "line_offset": 5,
+          "text": "exact h ν hν S hdiv"
+        }
+      ],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    },
+    {
+      "path": "atk-kernel/ATK/LigacaoNS.lean",
+      "line": 229,
+      "name": "clay_ns_condicional",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "55d2c45dc2556ac387a5f1d333e44f76f928ead7",
+      "statement": "theorem clay_ns_condicional\n    (hB3 : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion modeloNS)\n    (hO3 : ATK.Conditional.NavierStokes.EnstrophyAPrioriBound modeloNS) :\n    ∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap E3 E3, (∀ x, div u₀ x = 0) →\n      ∃ U P, SolucaoGlobal ν u₀ U P ",
+      "binders": [
+        {
+          "text": "(hB3 : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion modeloNS)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hO3 : ATK.Conditional.NavierStokes.EnstrophyAPrioriBound modeloNS)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap E3 E3, (∀ x, div u₀ x = 0) →\n      ∃ U P, SolucaoGlobal ν u₀ U P",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 181
+        },
+        {
+          "token": "→",
+          "offset": 196
+        },
+        {
+          "token": "∀",
+          "offset": 198
+        },
+        {
+          "token": "∀",
+          "offset": 225
+        },
+        {
+          "token": "→",
+          "offset": 244
+        },
+        {
+          "token": "∃",
+          "offset": 252
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED",
+      "matches": [
+        "NS"
+      ],
+      "match_scope": "lexical only",
+      "discharges_obligation": false,
+      "argument_source": "\n  clayA_iff.mp (ATK.Conditional.NavierStokes.ns_conditional hB3 hO3)\n\nend ATK.LigacaoNS\n\n#print axioms ATK.LigacaoNS.fatia_eq\n#print axioms ATK.LigacaoNS.clayA_iff\n#print axioms ATK.LigacaoNS.dX_const\n#print axioms ATK.LigacaoNS.dX_const_fun\n#print axioms ATK.LigacaoNS.sum_coord\n#print axioms ATK.LigacaoNS.grad_inner\n#print axioms ATK.LigacaoNS.div_zero\n#print axioms ATK.LigacaoNS.zero_admissivel\n#print axioms ATK.LigacaoNS.zero_global\n#print axioms ATK.LigacaoNS.div_id\n#print axioms ATK.LigacaoNS.id_nao_admissivel\n#print axioms ATK.LigacaoNS.volume_univ_E3\n#print axioms ATK.LigacaoNS.fluxo_sem_energia\n#print axioms ATK.LigacaoNS.global_nao_trivial\n#print axioms ATK.LigacaoNS.clay_ns_condicional\n",
+      "steps": [],
+      "review_status": "SOURCE_JOINED_NOT_KERNEL_CHECKED"
+    }
+  ],
+  "semantic_verification": false
+}
