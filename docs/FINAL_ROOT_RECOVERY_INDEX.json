@@ -3113,5 +3113,82 @@
     "policy": "Reuse historical proofs, independently develop each residual, require faithful exact terminal proof before promotion. Do not repeat RH.",
     "terminal_confirmed": 0,
     "stage_completion": "not yet audited"
+  },
+  "witness_book_cross_links": {
+    "policy": "Link exact theorem statements, not entire conjectures. Require source certificate, target obligation, typed transport and acyclic dependency graph. Conditional links cannot discharge terminal obligations.",
+    "links": [
+      {
+        "from": "W10",
+        "to": "W02",
+        "module": "ATK.Intersections.NS_YM_Contraction",
+        "theorem": "uniform_bound",
+        "scope": "auxiliary contraction; hypotheses must be proved independently"
+      },
+      {
+        "from": "W02",
+        "to": "W10",
+        "module": "ATK.OSTransferencia",
+        "theorem": "contracao_iter",
+        "scope": "shared auxiliary lemma; not a dependency on W02 terminal proof"
+      },
+      {
+        "from": "W04",
+        "to": "W05",
+        "module": "ATK.Intersections.HodgeCodimensionConnection",
+        "theorem": "hodge_iff_branches",
+        "scope": "certified decomposition, not detector existence"
+      },
+      {
+        "from": "W05",
+        "to": "W04",
+        "module": "ATK.Intersections.HodgeLDAR",
+        "theorem": "normalize",
+        "scope": "auxiliary linear algebra only"
+      },
+      {
+        "from": "W08",
+        "to": "W06",
+        "module": "ATK.BSDContinuationBound",
+        "theorem": "modularidade_of_refined",
+        "scope": "conditional on W08; cannot use to prove W08 through W06"
+      },
+      {
+        "from": "W06",
+        "to": "W07",
+        "module": "ATK.Intersections.BSDRankConnection",
+        "theorem": "rank_iff_branches",
+        "scope": "decomposition only"
+      },
+      {
+        "from": "W09",
+        "to": "W10",
+        "module": "ATK.OSTransferencia",
+        "theorem": "DadosOS.lacuna_OS",
+        "scope": "conditional spectral transfer; not construction of measure"
+      }
+    ],
+    "research_candidates": [
+      [
+        "W01",
+        "W03"
+      ],
+      [
+        "W03",
+        "W01"
+      ],
+      [
+        "W06",
+        "W08"
+      ],
+      [
+        "W07",
+        "W08"
+      ],
+      [
+        "W10",
+        "W09"
+      ]
+    ],
+    "terminal_discharged": 0
   }
 }
