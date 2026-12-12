@@ -1,0 +1,2284 @@
+{
+  "records": [
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 563,
+      "name": "fraca_W",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem fraca_W {h : E3 → C3} (hh : Teste h) {s : ℝ} (hs : s ∈ Icc 0 τ) :\n    wP τ U₁ U₂ h s = ∫ σ in (0 : ℝ)..s,\n      (-wP τ U₁ U₂ (Hk (4 * π ^ 2 * ν) h 1 0) σ + nP τ U₁ U₂ h σ) ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{s : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hs : s ∈ Icc 0 τ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "wP τ U₁ U₂ h s = ∫ σ in (0 : ℝ)..s,\n      (-wP τ U₁ U₂ (Hk (4 * π ^ 2 * ν) h 1 0) σ + nP τ U₁ U₂ h σ)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 24
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 598,
+      "name": "measurable_wP",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem measurable_wP {g : E3 → C3} (hg : Pesos g) : Measurable fun σ => wP τ U₁ U₂ g σ ",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Pesos g)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Measurable fun σ => wP τ U₁ U₂ g σ",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 30
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 606,
+      "name": "measurable_nP",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem measurable_nP {g : E3 → C3} (hg : Pesos g) : Measurable fun σ => nP τ U₁ U₂ g σ ",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Pesos g)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Measurable fun σ => nP τ U₁ U₂ g σ",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 30
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 620,
+      "name": "duhamel_testado",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem duhamel_testado (hν : 0 ≤ ν) {h : E3 → C3} (hh : Teste h) {t : ℝ} (ht : t ∈ Icc 0 τ) :\n    wP τ U₁ U₂ h t = ∫ σ in (0 : ℝ)..t, nP τ U₁ U₂ (Hk (4 * π ^ 2 * ν) h 0 (t - σ)) σ ",
+      "binders": [
+        {
+          "text": "(hν : 0 ≤ ν)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ∈ Icc 0 τ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "wP τ U₁ U₂ h t = ∫ σ in (0 : ℝ)..t, nP τ U₁ U₂ (Hk (4 * π ^ 2 * ν) h 0 (t - σ)) σ",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 45
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLCauda.lean",
+      "line": 26,
+      "name": "norm_fN_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b9d19135ab0fddebd684cf0a6c4cbc4723de15eb",
+      "statement": "theorem norm_fN_le (σ : ℝ) (N : ℕ) (t : ℝ) :\n    ‖fN σ N t‖ ≤ Set.indicator (Ioi (N : ℝ)) (fun u : ℝ => u ^ (-σ - 1 / 2)) t ",
+      "binders": [
+        {
+          "text": "(σ : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(N : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(t : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖fN σ N t‖ ≤ Set.indicator (Ioi (N : ℝ)) (fun u : ℝ => u ^ (-σ - 1 / 2)) t",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLCauda.lean",
+      "line": 36,
+      "name": "measurable_fN",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b9d19135ab0fddebd684cf0a6c4cbc4723de15eb",
+      "statement": "theorem measurable_fN (σ : ℝ) (N : ℕ) : Measurable (fN σ N) ",
+      "binders": [
+        {
+          "text": "(σ : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(N : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Measurable (fN σ N)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLCauda.lean",
+      "line": 41,
+      "name": "mellinConvergent_fN",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b9d19135ab0fddebd684cf0a6c4cbc4723de15eb",
+      "statement": "theorem mellinConvergent_fN {σ : ℝ} (hσ : 0 < σ) {N : ℕ} (hN : 1 ≤ N) :\n    MellinConvergent (fN σ N) ((1 / 2 : ℝ) : ℂ) ",
+      "binders": [
+        {
+          "text": "{σ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hσ : 0 < σ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{N : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hN : 1 ≤ N)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "MellinConvergent (fN σ N) ((1 / 2 : ℝ) : ℂ)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLCauda.lean",
+      "line": 65,
+      "name": "integrableOn_sq_fN",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b9d19135ab0fddebd684cf0a6c4cbc4723de15eb",
+      "statement": "theorem integrableOn_sq_fN {σ : ℝ} (hσ : 0 < σ) {N : ℕ} (hN : 1 ≤ N) :\n    IntegrableOn (fun t => ‖fN σ N t‖ ^ 2) (Ioi 0) ",
+      "binders": [
+        {
+          "text": "{σ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hσ : 0 < σ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{N : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hN : 1 ≤ N)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "IntegrableOn (fun t => ‖fN σ N t‖ ^ 2) (Ioi 0)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLCauda.lean",
+      "line": 85,
+      "name": "integral_sq_fN_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b9d19135ab0fddebd684cf0a6c4cbc4723de15eb",
+      "statement": "theorem integral_sq_fN_le {σ : ℝ} (hσ : 0 < σ) {N : ℕ} (hN : 1 ≤ N) :\n    ∫ t in Ioi (0 : ℝ), ‖fN σ N t‖ ^ 2 ≤ (N : ℝ) ^ (-2 * σ) / (2 * σ) ",
+      "binders": [
+        {
+          "text": "{σ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hσ : 0 < σ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{N : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hN : 1 ≤ N)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∫ t in Ioi (0 : ℝ), ‖fN σ N t‖ ^ 2 ≤ (N : ℝ) ^ (-2 * σ) / (2 * σ)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLCauda.lean",
+      "line": 111,
+      "name": "cauda_eq_mellin",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b9d19135ab0fddebd684cf0a6c4cbc4723de15eb",
+      "statement": "theorem cauda_eq_mellin (σ : ℝ) {N : ℕ} (hN : 1 ≤ N) (τ : ℝ) :\n    cauda N ((σ : ℂ) - (τ : ℂ) * I) = mellin (fN σ N) (1 / 2 + (τ : ℂ) * I) ",
+      "binders": [
+        {
+          "text": "(σ : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{N : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hN : 1 ≤ N)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(τ : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "cauda N ((σ : ℂ) - (τ : ℂ) * I) = mellin (fN σ N) (1 / 2 + (τ : ℂ) * I)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLCauda.lean",
+      "line": 133,
+      "name": "integrable_sq_mellin",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b9d19135ab0fddebd684cf0a6c4cbc4723de15eb",
+      "statement": "theorem integrable_sq_mellin {σ : ℝ} (hσ : 0 < σ) {N : ℕ} (hN : 1 ≤ N) :\n    Integrable (fun τ : ℝ => ‖mellin (fN σ N) (1 / 2 + (τ : ℂ) * I)‖ ^ 2) ",
+      "binders": [
+        {
+          "text": "{σ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hσ : 0 < σ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{N : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hN : 1 ≤ N)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable (fun τ : ℝ => ‖mellin (fN σ N) (1 / 2 + (τ : ℂ) * I)‖ ^ 2)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLCauda.lean",
+      "line": 153,
+      "name": "cauda_L2",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b9d19135ab0fddebd684cf0a6c4cbc4723de15eb",
+      "statement": "theorem cauda_L2 {σ : ℝ} (hσ : 0 < σ) {N : ℕ} (hN : 1 ≤ N) :\n    Integrable (fun τ : ℝ => ‖cauda N ((σ : ℂ) + (τ : ℂ) * I)‖ ^ 2) ∧\n      ∫ τ : ℝ, ‖cauda N ((σ : ℂ) + (τ : ℂ) * I)‖ ^ 2 ≤ π * (N : ℝ) ^ (-2 * σ) / σ ",
+      "binders": [
+        {
+          "text": "{σ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hσ : 0 < σ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{N : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hN : 1 ≤ N)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable (fun τ : ℝ => ‖cauda N ((σ : ℂ) + (τ : ℂ) * I)‖ ^ 2) ∧\n      ∫ τ : ℝ, ‖cauda N ((σ : ℂ) + (τ : ℂ) * I)‖ ^ 2 ≤ π * (N : ℝ) ^ (-2 * σ) / σ",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 30,
+      "name": "a_nonneg",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem a_nonneg (σ : ℝ) (n : ℕ) : 0 ≤ a σ n ",
+      "binders": [
+        {
+          "text": "(σ : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(n : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "0 ≤ a σ n",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 32,
+      "name": "term_eq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem term_eq (σ t : ℝ) (n : ℕ) :\n    ((n : ℂ) + 1) ^ (-((σ : ℂ) + (t : ℂ) * I)) =\n      (a σ n : ℂ) * Complex.exp (-((t * L n : ℝ) : ℂ) * I) ",
+      "binders": [
+        {
+          "text": "(σ t : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(n : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "((n : ℂ) + 1) ^ (-((σ : ℂ) + (t : ℂ) * I)) =\n      (a σ n : ℂ) * Complex.exp (-((t * L n : ℝ) : ℂ) * I)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 43,
+      "name": "normSq_D",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem normSq_D (N : ℕ) (σ t : ℝ) :\n    ‖D N σ t‖ ^ 2 =\n      ∑ m ∈ range N, ∑ n ∈ range N, a σ m * a σ n * Real.cos (t * (L n - L m)) ",
+      "binders": [
+        {
+          "text": "(N : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(σ t : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖D N σ t‖ ^ 2 =\n      ∑ m ∈ range N, ∑ n ∈ range N, a σ m * a σ n * Real.cos (t * (L n - L m))",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 68,
+      "name": "integral_cos_bound",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem integral_cos_bound {l U : ℝ} (hl : l ≠ 0) :\n    |∫ t in U..2 * U, Real.cos (t * l)| ≤ 2 / |l| ",
+      "binders": [
+        {
+          "text": "{l U : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hl : l ≠ 0)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "|∫ t in U..2 * U, Real.cos (t * l)| ≤ 2 / |l|",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 83,
+      "name": "L_injective",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem L_injective {m n : ℕ} (h : m ≠ n) : L n - L m ≠ 0 ",
+      "binders": [
+        {
+          "text": "{m n : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : m ≠ n)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "L n - L m ≠ 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 92,
+      "name": "continuous_term",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem continuous_term (σ : ℝ) (m n : ℕ) :\n    Continuous fun t : ℝ => a σ m * a σ n * Real.cos (t * (L n - L m)) ",
+      "binders": [
+        {
+          "text": "(σ : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(m n : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Continuous fun t : ℝ => a σ m * a σ n * Real.cos (t * (L n - L m))",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 96,
+      "name": "integral_D_sq_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem integral_D_sq_le (N : ℕ) (σ : ℝ) {U : ℝ} (hU : 0 ≤ U) :\n    ∫ t in U..2 * U, ‖D N σ t‖ ^ 2 ≤\n      U * ∑ m ∈ range N, a σ m ^ 2 +\n        ∑ m ∈ range N, ∑ n ∈ range N,\n          (if m = n then 0 else 2 * (a σ m * a σ n) / |L n - L m|) ",
+      "binders": [
+        {
+          "text": "(N : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(σ : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{U : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hU : 0 ≤ U)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∫ t in U..2 * U, ‖D N σ t‖ ^ 2 ≤\n      U * ∑ m ∈ range N, a σ m ^ 2 +\n        ∑ m ∈ range N, ∑ n ∈ range N,\n          (if m = n then 0 else 2 * (a σ m * a σ n) / |L n - L m|)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 136,
+      "name": "inv_abs_L_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem inv_abs_L_le {m n : ℕ} (h : m ≠ n) :\n    1 / |L n - L m| ≤ max ((m : ℝ) + 1) ((n : ℝ) + 1) / |(n : ℝ) - m| ",
+      "binders": [
+        {
+          "text": "{m n : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : m ≠ n)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "1 / |L n - L m| ≤ max ((m : ℝ) + 1) ((n : ℝ) + 1) / |(n : ℝ) - m|",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 173,
+      "name": "k_symm",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem k_symm (m n : ℕ) : k m n = k n m ",
+      "binders": [
+        {
+          "text": "(m n : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "k m n = k n m",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 179,
+      "name": "k_nonneg",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem k_nonneg (m n : ℕ) : 0 ≤ k m n ",
+      "binders": [
+        {
+          "text": "(m n : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "0 ≤ k m n",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 184,
+      "name": "offdiag_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem offdiag_le (σ : ℝ) (m n : ℕ) :\n    (if m = n then 0 else 2 * (a σ m * a σ n) / |L n - L m|) ≤\n      (a σ m ^ 2 + a σ n ^ 2) * k m n ",
+      "binders": [
+        {
+          "text": "(σ : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(m n : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(if m = n then 0 else 2 * (a σ m * a σ n) / |L n - L m|) ≤\n      (a σ m ^ 2 + a σ n ^ 2) * k m n",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 203,
+      "name": "sum_sym",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem sum_sym (σ : ℝ) (N : ℕ) :\n    ∑ m ∈ range N, ∑ n ∈ range N, (a σ m ^ 2 + a σ n ^ 2) * k m n =\n      2 * ∑ m ∈ range N, a σ m ^ 2 * ∑ n ∈ range N, k m n ",
+      "binders": [
+        {
+          "text": "(σ : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(N : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∑ m ∈ range N, ∑ n ∈ range N, (a σ m ^ 2 + a σ n ^ 2) * k m n =\n      2 * ∑ m ∈ range N, a σ m ^ 2 * ∑ n ∈ range N, k m n",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 219,
+      "name": "k_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem k_le (m n : ℕ) :\n    k m n ≤ (if m = n then 0 else 1) + ((m : ℝ) + 1) * (if m = n then 0 else 1 / |(n : ℝ) - m|) ",
+      "binders": [
+        {
+          "text": "(m n : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "k m n ≤ (if m = n then 0 else 1) + ((m : ℝ) + 1) * (if m = n then 0 else 1 / |(n : ℝ) - m|)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 239,
+      "name": "harm_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem harm_le (N : ℕ) : ∑ d ∈ range N, 1 / ((d : ℝ) + 1) ≤ 1 + Real.log N ",
+      "binders": [
+        {
+          "text": "(N : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∑ d ∈ range N, 1 / ((d : ℝ) + 1) ≤ 1 + Real.log N",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 246,
+      "name": "sum_h_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem sum_h_le {m N : ℕ} (hm : m < N) :\n    ∑ n ∈ range N, (if m = n then (0 : ℝ) else 1 / |(n : ℝ) - m|) ≤ 2 * (1 + Real.log N) ",
+      "binders": [
+        {
+          "text": "{m N : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hm : m < N)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∑ n ∈ range N, (if m = n then (0 : ℝ) else 1 / |(n : ℝ) - m|) ≤ 2 * (1 + Real.log N)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 276,
+      "name": "sum_k_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem sum_k_le {m N : ℕ} (hm : m < N) :\n    ∑ n ∈ range N, k m n ≤ N + 2 * ((m : ℝ) + 1) * (1 + Real.log N) ",
+      "binders": [
+        {
+          "text": "{m N : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hm : m < N)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∑ n ∈ range N, k m n ≤ N + 2 * ((m : ℝ) + 1) * (1 + Real.log N)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 294,
+      "name": "sum_rpow_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem sum_rpow_le {q : ℝ} (hq0 : 0 < q) (hq1 : q ≠ 1) {N : ℕ} (hN : 1 ≤ N) :\n    ∑ m ∈ range N, ((m : ℝ) + 1) ^ (-q) ≤ 1 + ((N : ℝ) ^ (1 - q) - 1) / (1 - q) ",
+      "binders": [
+        {
+          "text": "{q : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hq0 : 0 < q)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hq1 : q ≠ 1)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{N : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hN : 1 ≤ N)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∑ m ∈ range N, ((m : ℝ) + 1) ^ (-q) ≤ 1 + ((N : ℝ) ^ (1 - q) - 1) / (1 - q)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 314,
+      "name": "a_sq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem a_sq (σ : ℝ) (m : ℕ) : a σ m ^ 2 = ((m : ℝ) + 1) ^ (-2 * σ) ",
+      "binders": [
+        {
+          "text": "(σ : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(m : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "a σ m ^ 2 = ((m : ℝ) + 1) ^ (-2 * σ)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 320,
+      "name": "log_bound",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem log_bound {ε x U : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) (hx : 1 ≤ x) (hxU : x ≤ U) :\n    (1 + Real.log x) * (1 + 2 * x ^ (1 - ε)) ≤ (4 + 2 / ε) * U ",
+      "binders": [
+        {
+          "text": "{ε x U : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hε : 0 < ε)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hε1 : ε ≤ 1)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hx : 1 ≤ x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hxU : x ≤ U)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(1 + Real.log x) * (1 + 2 * x ^ (1 - ε)) ≤ (4 + 2 / ε) * U",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 343,
+      "name": "media_D",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "statement": "theorem media_D {σ0 : ℝ} (h0 : 1 / 2 < σ0) (h1 : σ0 ≤ 3 / 4) :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ σ : ℝ, σ0 ≤ σ → ∀ N : ℕ, ∀ U : ℝ, 1 ≤ U → (N : ℝ) ≤ U →\n      ∫ t in U..2 * U, ‖D N σ t‖ ^ 2 ≤ C * U ",
+      "binders": [
+        {
+          "text": "{σ0 : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h0 : 1 / 2 < σ0)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h1 : σ0 ≤ 3 / 4)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ C : ℝ, 0 ≤ C ∧ ∀ σ : ℝ, σ0 ≤ σ → ∀ N : ℕ, ∀ U : ℝ, 1 ≤ U → (N : ℝ) ≤ U →\n      ∫ t in U..2 * U, ‖D N σ t‖ ^ 2 ≤ C * U",
+      "quantifier_tokens": [
+        {
+          "token": "∃",
+          "offset": 67
+        },
+        {
+          "token": "∀",
+          "offset": 84
+        },
+        {
+          "token": "→",
+          "offset": 100
+        },
+        {
+          "token": "∀",
+          "offset": 102
+        },
+        {
+          "token": "∀",
+          "offset": 111
+        },
+        {
+          "token": "→",
+          "offset": 126
+        },
+        {
+          "token": "→",
+          "offset": 140
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/EixoDeslocado.lean",
+      "line": 26,
+      "name": "im_torcao",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "de29fb3d4a6c25a5919e66406c75ba11a37a87a5",
+      "statement": "theorem im_torcao (s : ℂ) : (torcao s).im = s.im ",
+      "binders": [
+        {
+          "text": "(s : ℂ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(torcao s).im = s.im",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/EixoDeslocado.lean",
+      "line": 29,
+      "name": "re_de_rh",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "de29fb3d4a6c25a5919e66406c75ba11a37a87a5",
+      "statement": "theorem re_de_rh (h : RiemannHypothesis) {ρ : ℂ} (hρ : ρ ∈ Z) : ρ.re = 1 / 2 ",
+      "binders": [
+        {
+          "text": "(h : RiemannHypothesis)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{ρ : ℂ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hρ : ρ ∈ Z)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ρ.re = 1 / 2",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/EixoDeslocado.lean",
+      "line": 35,
+      "name": "rh_um_por_altura",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "de29fb3d4a6c25a5919e66406c75ba11a37a87a5",
+      "statement": "theorem rh_um_por_altura (h : RiemannHypothesis) {ρ₁ ρ₂ : ℂ} (h1 : ρ₁ ∈ Z) (h2 : ρ₂ ∈ Z)\n    (him : ρ₁.im = ρ₂.im) : ρ₁ = ρ₂ ",
+      "binders": [
+        {
+          "text": "(h : RiemannHypothesis)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{ρ₁ ρ₂ : ℂ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h1 : ρ₁ ∈ Z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h2 : ρ₂ ∈ Z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(him : ρ₁.im = ρ₂.im)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ρ₁ = ρ₂",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/EixoDeslocado.lean",
+      "line": 43,
+      "name": "eps_torcao",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "de29fb3d4a6c25a5919e66406c75ba11a37a87a5",
+      "statement": "theorem eps_torcao (ρ : ℂ) : eps ρ (torcao ρ) = 0 ∧ (torcao ρ).im = ρ.im ",
+      "binders": [
+        {
+          "text": "(ρ : ℂ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "eps ρ (torcao ρ) = 0 ∧ (torcao ρ).im = ρ.im",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/EixoDeslocado.lean",
+      "line": 48,
+      "name": "eps_par_trivial",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "de29fb3d4a6c25a5919e66406c75ba11a37a87a5",
+      "statement": "theorem eps_par_trivial (ρ : ℂ) : eps ρ ρ ≠ 0 ↔ ρ.re ≠ 1 / 2 ",
+      "binders": [
+        {
+          "text": "(ρ : ℂ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "eps ρ ρ ≠ 0 ↔ ρ.re ≠ 1 / 2",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 46
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/EixoDeslocado.lean",
+      "line": 55,
+      "name": "par_deslocado_refuta",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "de29fb3d4a6c25a5919e66406c75ba11a37a87a5",
+      "statement": "theorem par_deslocado_refuta {ρ₁ ρ₂ : ℂ} (h1 : ρ₁ ∈ Z) (h2 : ρ₂ ∈ Z) (he : eps ρ₁ ρ₂ ≠ 0) :\n    ¬ RiemannHypothesis ",
+      "binders": [
+        {
+          "text": "{ρ₁ ρ₂ : ℂ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h1 : ρ₁ ∈ Z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h2 : ρ₂ ∈ Z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(he : eps ρ₁ ρ₂ ≠ 0)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "¬ RiemannHypothesis",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/EixoDeslocado.lean",
+      "line": 62,
+      "name": "tres_zeros",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "de29fb3d4a6c25a5919e66406c75ba11a37a87a5",
+      "statement": "theorem tres_zeros {ρ₁ ρ₂ : ℂ} (h1 : ρ₁ ∈ Z) (h2 : ρ₂ ∈ Z) (him : ρ₁.im = ρ₂.im)\n    (hne : ρ₁ ≠ ρ₂) (he : eps ρ₁ ρ₂ ≠ 0) :\n    ∃ ρ₃ ∈ Z, ρ₃.im = ρ₁.im ∧ ρ₃ ≠ ρ₁ ∧ ρ₃ ≠ ρ₂ ",
+      "binders": [
+        {
+          "text": "{ρ₁ ρ₂ : ℂ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h1 : ρ₁ ∈ Z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h2 : ρ₂ ∈ Z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(him : ρ₁.im = ρ₂.im)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hne : ρ₁ ≠ ρ₂)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(he : eps ρ₁ ρ₂ ≠ 0)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ ρ₃ ∈ Z, ρ₃.im = ρ₁.im ∧ ρ₃ ≠ ρ₁ ∧ ρ₃ ≠ ρ₂",
+      "quantifier_tokens": [
+        {
+          "token": "∃",
+          "offset": 128
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/SemanticParallel.lean",
+      "line": 70,
+      "name": "semanticLaneCount_eq_seven",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "9fc0df1cdc88f0d3cd76ee0322e752cc887373cd",
+      "statement": "theorem semanticLaneCount_eq_seven : semanticLaneCount = 7 ",
+      "binders": [],
+      "conclusion_candidate": "semanticLaneCount = 7",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/SemanticParallel.lean",
+      "line": 73,
+      "name": "concreteTargetBoundCount_eq_two",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "9fc0df1cdc88f0d3cd76ee0322e752cc887373cd",
+      "statement": "theorem concreteTargetBoundCount_eq_two : concreteTargetBoundCount = 2 ",
+      "binders": [],
+      "conclusion_candidate": "concreteTargetBoundCount = 2",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/SemanticParallel.lean",
+      "line": 76,
+      "name": "classicalInterpretationCount_eq_zero",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "9fc0df1cdc88f0d3cd76ee0322e752cc887373cd",
+      "statement": "theorem classicalInterpretationCount_eq_zero :\n    classicalInterpretationCount = 0 ",
+      "binders": [],
+      "conclusion_candidate": "classicalInterpretationCount = 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/BSDConcreteDomain.lean",
+      "line": 42,
+      "name": "bsdPositiveControlCurve_delta",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c8b3fc6170756144ef9ff3b73ee2b95e81c05411",
+      "statement": "theorem bsdPositiveControlCurve_delta :\n    bsdPositiveControlCurve.Δ = (64 : ℚ) ",
+      "binders": [],
+      "conclusion_candidate": "bsdPositiveControlCurve.Δ = (64 : ℚ)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/BSDConcreteDomain.lean",
+      "line": 54,
+      "name": "ellipticCurveQ_nonempty",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c8b3fc6170756144ef9ff3b73ee2b95e81c05411",
+      "statement": "theorem ellipticCurveQ_nonempty : Nonempty EllipticCurveQ ",
+      "binders": [],
+      "conclusion_candidate": "Nonempty EllipticCurveQ",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/BSDConcreteDomain.lean",
+      "line": 75,
+      "name": "bsd_pinned_has_genuine_domain",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c8b3fc6170756144ef9ff3b73ee2b95e81c05411",
+      "statement": "theorem bsd_pinned_has_genuine_domain :\n    bsdPinnedApiBoundary.genuineCurveDomain = true ",
+      "binders": [],
+      "conclusion_candidate": "bsdPinnedApiBoundary.genuineCurveDomain = true",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/BSDConcreteDomain.lean",
+      "line": 78,
+      "name": "bsd_pinned_missing_lseries",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c8b3fc6170756144ef9ff3b73ee2b95e81c05411",
+      "statement": "theorem bsd_pinned_missing_lseries :\n    bsdPinnedApiBoundary.ellipticLSeriesAvailable = false ",
+      "binders": [],
+      "conclusion_candidate": "bsdPinnedApiBoundary.ellipticLSeriesAvailable = false",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/BSDConcreteDomain.lean",
+      "line": 81,
+      "name": "bsd_pinned_missing_point_group",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c8b3fc6170756144ef9ff3b73ee2b95e81c05411",
+      "statement": "theorem bsd_pinned_missing_point_group :\n    bsdPinnedApiBoundary.rationalPointGroupAvailable = false ",
+      "binders": [],
+      "conclusion_candidate": "bsdPinnedApiBoundary.rationalPointGroupAvailable = false",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/BSDConcreteDomain.lean",
+      "line": 84,
+      "name": "bsd_pinned_missing_descent",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c8b3fc6170756144ef9ff3b73ee2b95e81c05411",
+      "statement": "theorem bsd_pinned_missing_descent :\n    bsdPinnedApiBoundary.ellipticDescentAvailable = false ",
+      "binders": [],
+      "conclusion_candidate": "bsdPinnedApiBoundary.ellipticDescentAvailable = false",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Riemann.lean",
+      "line": 45,
+      "name": "DN_nonneg",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "e5ae173e2a05f98f27c2af69efb012cefb804ac0",
+      "statement": "theorem DN_nonneg (N : ℕ) : 0 ≤ DN N ",
+      "binders": [
+        {
+          "text": "(N : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "0 ≤ DN N",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Riemann.lean",
+      "line": 57,
+      "name": "DN_tendsto_zero",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "e5ae173e2a05f98f27c2af69efb012cefb804ac0",
+      "statement": "theorem DN_tendsto_zero (h : UniformLogBound) : Tendsto DN atTop (𝓝 0) ",
+      "binders": [
+        {
+          "text": "(h : UniformLogBound)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Tendsto DN atTop (𝓝 0)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Riemann.lean",
+      "line": 67,
+      "name": "riemann_conditional",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "e5ae173e2a05f98f27c2af69efb012cefb804ac0",
+      "statement": "theorem riemann_conditional (hBridge : BaezDuarteCriterion) (hOpen : UniformLogBound) :\n    RiemannHypothesis ",
+      "binders": [
+        {
+          "text": "(hBridge : BaezDuarteCriterion)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hOpen : UniformLogBound)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "RiemannHypothesis",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Riemann.lean",
+      "line": 77,
+      "name": "strong_implies_weak",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "e5ae173e2a05f98f27c2af69efb012cefb804ac0",
+      "statement": "theorem strong_implies_weak (h : UniformLogBound) : WeakBound ",
+      "binders": [
+        {
+          "text": "(h : UniformLogBound)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "WeakBound",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Riemann.lean",
+      "line": 81,
+      "name": "weak_endpoint",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "e5ae173e2a05f98f27c2af69efb012cefb804ac0",
+      "statement": "theorem weak_endpoint (hBridge : BaezDuarteCriterion)\n    (hGap : GapCertificate) : RiemannHypothesis ",
+      "binders": [
+        {
+          "text": "(hBridge : BaezDuarteCriterion)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hGap : GapCertificate)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "RiemannHypothesis",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/NavierStokes.lean",
+      "line": 56,
+      "name": "ns_conditional",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b00502f3d38d8c5f96893ac95500ea94588f8d61",
+      "statement": "theorem ns_conditional {M : NSModel.{u}}\n    (hBridge : EnstrophyBlowupCriterion M) (hOpen : EnstrophyAPrioriBound M) :\n    ClayStatementA M ",
+      "binders": [
+        {
+          "text": "{u}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hBridge : EnstrophyBlowupCriterion M)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hOpen : EnstrophyAPrioriBound M)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ClayStatementA M",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/PvsNP.lean",
+      "line": 50,
+      "name": "pvsnp_conditional",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "23282eb24253d5e8ce70f41e814d03b3d57d4b77",
+      "statement": "theorem pvsnp_conditional {M : ComplexityModel.{u}} {SAT : M.Lang}\n    (hBridge : CookLevin M SAT) (hOpen : SATNotInP M SAT) : PneNP M ",
+      "binders": [
+        {
+          "text": "{u}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{SAT : M.Lang}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hBridge : CookLevin M SAT)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hOpen : SATNotInP M SAT)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "PneNP M",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/PvsNP.lean",
+      "line": 60,
+      "name": "pneNP_iff_sat_not_in_P",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "23282eb24253d5e8ce70f41e814d03b3d57d4b77",
+      "statement": "theorem pneNP_iff_sat_not_in_P {M : ComplexityModel.{u}} {SAT : M.Lang}\n    (hBridge : CookLevin M SAT) : PneNP M ↔ SATNotInP M SAT ",
+      "binders": [
+        {
+          "text": "{u}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{SAT : M.Lang}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hBridge : CookLevin M SAT)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "PneNP M ↔ SATNotInP M SAT",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 114
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Hodge.lean",
+      "line": 51,
+      "name": "hodge_conditional",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "f26c3869bf176a917901f6718a01cb6512016e25",
+      "statement": "theorem hodge_conditional {M : HodgeModel.{u, v}}\n    (hBridge : KnownCases M) (hOpen : MiddleCodimension M) : HodgeConjecture M ",
+      "binders": [
+        {
+          "text": "{u, v}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hBridge : KnownCases M)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hOpen : MiddleCodimension M)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "HodgeConjecture M",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/BSD.lean",
+      "line": 57,
+      "name": "bsd_rank_conditional",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "16ef2aa8c7d6a807f9d710b63aecb1d82ee58d1c",
+      "statement": "theorem bsd_rank_conditional {M : BSDModel.{u}}\n    (hBridge : GrossZagierKolyvagin M) (hOpen : RankOpen M) : BSDRank M ",
+      "binders": [
+        {
+          "text": "{u}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hBridge : GrossZagierKolyvagin M)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hOpen : RankOpen M)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "BSDRank M",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/BSD.lean",
+      "line": 65,
+      "name": "bsd_conditional",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "16ef2aa8c7d6a807f9d710b63aecb1d82ee58d1c",
+      "statement": "theorem bsd_conditional {M : BSDModel.{u}}\n    (hBridge : GrossZagierKolyvagin M) (hRank : RankOpen M) (hRefined : RefinedOpen M) :\n    BSDFull M ",
+      "binders": [
+        {
+          "text": "{u}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hBridge : GrossZagierKolyvagin M)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hRank : RankOpen M)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hRefined : RefinedOpen M)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "BSDFull M",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/YangMills.lean",
+      "line": 56,
+      "name": "ym_conditional",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "6382f995174e47099c67adcd182d91c37fdbe898",
+      "statement": "theorem ym_conditional {M : YMModel.{u, v, w}}\n    (hBridge : OSReconstruction M) (hOpen : ConstructiveYM4D M) : ClayYM M ",
+      "binders": [
+        {
+          "text": "{u, v, w}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hBridge : OSReconstruction M)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hOpen : ConstructiveYM4D M)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ClayYM M",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Beal.lean",
+      "line": 43,
+      "name": "one_lt_gcd_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fff68f2a24cd59b324d2558d87c3be5c46833475",
+      "statement": "theorem one_lt_gcd_iff {a b c : ℕ} (ha : 0 < a) :\n    1 < Nat.gcd a (Nat.gcd b c) ↔ ∃ p : ℕ, p.Prime ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c ",
+      "binders": [
+        {
+          "text": "{a b c : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ha : 0 < a)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "1 < Nat.gcd a (Nat.gcd b c) ↔ ∃ p : ℕ, p.Prime ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 82
+        },
+        {
+          "token": "∃",
+          "offset": 84
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Beal.lean",
+      "line": 60,
+      "name": "beal_iff_gcdLowerBound",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fff68f2a24cd59b324d2558d87c3be5c46833475",
+      "statement": "theorem beal_iff_gcdLowerBound : BealConjecture ↔ GCDLowerBound ",
+      "binders": [],
+      "conclusion_candidate": "BealConjecture ↔ GCDLowerBound",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 48
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Beal.lean",
+      "line": 68,
+      "name": "exponent_gcd_le_two",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fff68f2a24cd59b324d2558d87c3be5c46833475",
+      "statement": "theorem exponent_gcd_le_two (hFLT : FermatLastTheorem)\n    {A B C x y z : ℕ} (hA : A ≠ 0) (hB : B ≠ 0) (hC : C ≠ 0)\n    (hEq : A ^ x + B ^ y = C ^ z) :\n    Nat.gcd x (Nat.gcd y z) ≤ 2 ",
+      "binders": [
+        {
+          "text": "(hFLT : FermatLastTheorem)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{A B C x y z : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hA : A ≠ 0)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hB : B ≠ 0)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hC : C ≠ 0)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hEq : A ^ x + B ^ y = C ^ z)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Nat.gcd x (Nat.gcd y z) ≤ 2",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Beal.lean",
+      "line": 88,
+      "name": "beal_conditional",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "fff68f2a24cd59b324d2558d87c3be5c46833475",
+      "statement": "theorem beal_conditional (hBridge : FermatLastTheorem)\n    (hOpen : GCDLowerBoundSmallExponents) : BealConjecture ",
+      "binders": [
+        {
+          "text": "(hBridge : FermatLastTheorem)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hOpen : GCDLowerBoundSmallExponents)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "BealConjecture",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 27,
+      "name": "sem_solucao_424",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "statement": "theorem sem_solucao_424 {a b c x y z : ℕ} (hx : 4 ∣ x) (hy : 2 ∣ y) (hz : 4 ∣ z)\n    (ha : 0 < a) (hb : 0 < b) : a ^ x + b ^ y ≠ c ^ z ",
+      "binders": [
+        {
+          "text": "{a b c x y z : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hx : 4 ∣ x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy : 2 ∣ y)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hz : 4 ∣ z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ha : 0 < a)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hb : 0 < b)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "a ^ x + b ^ y ≠ c ^ z",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 43,
+      "name": "sem_solucao_244",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "statement": "theorem sem_solucao_244 {a b c x y z : ℕ} (hx : 2 ∣ x) (hy : 4 ∣ y) (hz : 4 ∣ z)\n    (ha : 0 < a) (hb : 0 < b) : a ^ x + b ^ y ≠ c ^ z ",
+      "binders": [
+        {
+          "text": "{a b c x y z : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hx : 2 ∣ x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy : 4 ∣ y)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hz : 4 ∣ z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ha : 0 < a)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hb : 0 < b)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "a ^ x + b ^ y ≠ c ^ z",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 49,
+      "name": "beal_424",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "statement": "theorem beal_424 {x y z : ℕ} (hx : 4 ∣ x) (hy : 2 ∣ y) (hz : 4 ∣ z) : BealFor x y z ",
+      "binders": [
+        {
+          "text": "{x y z : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hx : 4 ∣ x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy : 2 ∣ y)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hz : 4 ∣ z)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "BealFor x y z",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 53,
+      "name": "beal_244",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "statement": "theorem beal_244 {x y z : ℕ} (hx : 2 ∣ x) (hy : 4 ∣ y) (hz : 4 ∣ z) : BealFor x y z ",
+      "binders": [
+        {
+          "text": "{x y z : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hx : 2 ∣ x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy : 4 ∣ y)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hz : 4 ∣ z)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "BealFor x y z",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 63,
+      "name": "residual442_iff_descida",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "statement": "theorem residual442_iff_descida : ExclusaoResidual442 ↔ ExclusaoResidualDescida ",
+      "binders": [],
+      "conclusion_candidate": "ExclusaoResidual442 ↔ ExclusaoResidualDescida",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 54
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 75,
+      "name": "beal_iff_residual_descida",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "statement": "theorem beal_iff_residual_descida : BealConjecture ↔ ExclusaoResidualDescida ",
+      "binders": [],
+      "conclusion_candidate": "BealConjecture ↔ ExclusaoResidualDescida",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 51
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 85,
+      "name": "descida_iff_pairwise",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "statement": "theorem descida_iff_pairwise : ExclusaoResidualDescida ↔ ExclusaoResidualDescidaPairwise ",
+      "binders": [],
+      "conclusion_candidate": "ExclusaoResidualDescida ↔ ExclusaoResidualDescidaPairwise",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 55
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 95,
+      "name": "beal_iff_residual_descida_pairwise",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "statement": "theorem beal_iff_residual_descida_pairwise : BealConjecture ↔ ExclusaoResidualDescidaPairwise ",
+      "binders": [],
+      "conclusion_candidate": "BealConjecture ↔ ExclusaoResidualDescidaPairwise",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 60
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 99,
+      "name": "exemplos_descida",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "statement": "theorem exemplos_descida :\n    BealFor 4 6 4 ∧ BealFor 8 10 4 ∧ BealFor 6 4 4 ∧ BealFor 10 4 8 ",
+      "binders": [],
+      "conclusion_candidate": "BealFor 4 6 4 ∧ BealFor 8 10 4 ∧ BealFor 6 4 4 ∧ BealFor 10 4 8",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 107,
+      "name": "exemplos_descida_novos",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "statement": "theorem exemplos_descida_novos :\n    (¬ 3 ∣ Nat.gcd 4 (Nat.gcd 6 4) ∧ ¬ 4 ∣ Nat.gcd 4 (Nat.gcd 6 4) ∧\n      ¬ (4 ∣ 4 ∧ 4 ∣ 6 ∧ 2 ∣ 4)) ∧\n    (¬ 3 ∣ Nat.gcd 8 (Nat.gcd 10 4) ∧ ¬ 4 ∣ Nat.gcd 8 (Nat.gcd 10 4) ∧\n      ¬ (4 ∣ 8 ∧ 4 ∣ 10 ∧ 2 ∣ 4)) ∧\n    (¬ 3 ∣ Nat.gcd 6 (Nat.gcd 4 4) ∧ ¬ 4 ∣ Nat.gcd 6 (Nat.gcd 4 4) ∧\n      ¬ (4 ∣ 6 ∧ 4 ∣ 4 ∧ 2 ∣ 4)) ∧\n    (¬ 3 ∣ Nat.gcd 10 (Nat.gcd 4 8) ∧ ¬ 4 ∣ Nat.gcd 10 (Nat.gcd 4 8) ∧\n      ¬ (4 ∣ 10 ∧ 4 ∣ 4 ∧ 2 ∣ 8)) ",
+      "binders": [],
+      "conclusion_candidate": "(¬ 3 ∣ Nat.gcd 4 (Nat.gcd 6 4) ∧ ¬ 4 ∣ Nat.gcd 4 (Nat.gcd 6 4) ∧\n      ¬ (4 ∣ 4 ∧ 4 ∣ 6 ∧ 2 ∣ 4)) ∧\n    (¬ 3 ∣ Nat.gcd 8 (Nat.gcd 10 4) ∧ ¬ 4 ∣ Nat.gcd 8 (Nat.gcd 10 4) ∧\n      ¬ (4 ∣ 8 ∧ 4 ∣ 10 ∧ 2 ∣ 4)) ∧\n    (¬ 3 ∣ Nat.gcd 6 (Nat.gcd 4 4) ∧ ¬ 4 ∣ Nat.gcd 6 (Nat.gcd 4 4) ∧\n      ¬ (4 ∣ 6 ∧ 4 ∣ 4 ∧ 2 ∣ 4)) ∧\n    (¬ 3 ∣ Nat.gcd 10 (Nat.gcd 4 8) ∧ ¬ 4 ∣ Nat.gcd 10 (Nat.gcd 4 8) ∧\n      ¬ (4 ∣ 10 ∧ 4 ∣ 4 ∧ 2 ∣ 8))",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 33,
+      "name": "norm_H_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "statement": "theorem norm_H_le {s : ℂ} : ‖H s‖ ≤ Hr s.re ",
+      "binders": [
+        {
+          "text": "{s : ℂ}",
+          "kind": "implicit"
+        }
+      ],
+      "conclusion_candidate": "‖H s‖ ≤ Hr s.re",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 42,
+      "name": "integrableOn_rpow",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "statement": "theorem integrableOn_rpow {σ : ℝ} (hσ : 0 < σ) :\n    IntegrableOn (fun t : ℝ => t ^ (-σ - 1)) (Ioi 1) ",
+      "binders": [
+        {
+          "text": "{σ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hσ : 0 < σ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "IntegrableOn (fun t : ℝ => t ^ (-σ - 1)) (Ioi 1)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 46,
+      "name": "integrableOn_g",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "statement": "theorem integrableOn_g {σ : ℝ} (hσ : 0 < σ) : IntegrableOn (g σ) (Ioi 1) ",
+      "binders": [
+        {
+          "text": "{σ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hσ : 0 < σ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "IntegrableOn (g σ) (Ioi 1)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 57,
+      "name": "integral_rpow",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "statement": "theorem integral_rpow {σ : ℝ} (hσ : 0 < σ) : ∫ t in Ioi (1 : ℝ), t ^ (-σ - 1) = 1 / σ ",
+      "binders": [
+        {
+          "text": "{σ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hσ : 0 < σ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∫ t in Ioi (1 : ℝ), t ^ (-σ - 1) = 1 / σ",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 62,
+      "name": "Hr_eq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "statement": "theorem Hr_eq {σ : ℝ} (hσ : 0 < σ) : Hr σ = (∫ t in Ioi (1 : ℝ), g σ t) + 1 / (2 * σ) ",
+      "binders": [
+        {
+          "text": "{σ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hσ : 0 < σ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Hr σ = (∫ t in Ioi (1 : ℝ), g σ t) + 1 / (2 * σ)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 71,
+      "name": "fract_on",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "statement": "theorem fract_on {m : ℕ} {t : ℝ} (h1 : (m : ℝ) ≤ t) (h2 : t < m + 1) : Int.fract t = t - m ",
+      "binders": [
+        {
+          "text": "{m : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(m : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h2 : t < m + 1)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Int.fract t = t - m",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 78,
+      "name": "intervalIntegrable_g",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "statement": "theorem intervalIntegrable_g {σ : ℝ} (hσ : 0 < σ) {a b : ℝ} (ha : 1 ≤ a) (hab : a ≤ b) :\n    IntervalIntegrable (g σ) volume a b ",
+      "binders": [
+        {
+          "text": "{σ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hσ : 0 < σ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{a b : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ha : 1 ≤ a)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hab : a ≤ b)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "IntervalIntegrable (g σ) volume a b",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 84,
+      "name": "peca_nonpos",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "statement": "theorem peca_nonpos {σ : ℝ} (hσ : 0 < σ) {m : ℕ} (hm : 1 ≤ m) :\n    ∫ t in (m : ℝ)..(m + 1), g σ t ≤ 0 ",
+      "binders": [
+        {
+          "text": "{σ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hσ : 0 < σ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{m : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hm : 1 ≤ m)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∫ t in (m : ℝ)..(m + 1), g σ t ≤ 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 110,
+      "name": "integral_g_nonpos",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "statement": "theorem integral_g_nonpos {σ : ℝ} (hσ : 0 < σ) : ∫ t in Ioi (1 : ℝ), g σ t ≤ 0 ",
+      "binders": [
+        {
+          "text": "{σ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hσ : 0 < σ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∫ t in Ioi (1 : ℝ), g σ t ≤ 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 128,
+      "name": "Hr_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "statement": "theorem Hr_le {σ : ℝ} (hσ : 0 < σ) : Hr σ ≤ 1 / (2 * σ) ",
+      "binders": [
+        {
+          "text": "{σ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hσ : 0 < σ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Hr σ ≤ 1 / (2 * σ)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 132,
+      "name": "zeta_ne_zero_disco",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "statement": "theorem zeta_ne_zero_disco {s : ℂ} (hs : 0 < s.re) (h1 : ‖s - 1‖ < 2 * s.re) :\n    riemannZeta s ≠ 0 ",
+      "binders": [
+        {
+          "text": "{s : ℂ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hs : 0 < s.re)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h1 : ‖s - 1‖ < 2 * s.re)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "riemannZeta s ≠ 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 148,
+      "name": "zeta_ne_zero_baixo",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "statement": "theorem zeta_ne_zero_baixo {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 1) (ht : s.im ^ 2 < 3 / 4) :\n    riemannZeta s ≠ 0 ",
+      "binders": [
+        {
+          "text": "{s : ℂ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h0 : 0 < s.re)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h1 : s.re < 1)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ht : s.im ^ 2 < 3 / 4)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "riemannZeta s ≠ 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 168,
+      "name": "sem_zeros_ate_altura",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "statement": "theorem sem_zeros_ate_altura : ∀ s ∈ Z, 3 / 4 ≤ s.im ^ 2 ",
+      "binders": [],
+      "conclusion_candidate": "∀ s ∈ Z, 3 / 4 ≤ s.im ^ 2",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 31
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 176,
+      "name": "riemannAte_mono",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "statement": "theorem riemannAte_mono {T T' : ℝ} (h : T' ≤ T) (hT : RiemannAte T) : RiemannAte T' ",
+      "binders": [
+        {
+          "text": "{T T' : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : T' ≤ T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hT : RiemannAte T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "RiemannAte T'",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 180,
+      "name": "riemannAte_raiz",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "statement": "theorem riemannAte_raiz : RiemannAte (Real.sqrt 3 / 2) ",
+      "binders": [],
+      "conclusion_candidate": "RiemannAte (Real.sqrt 3 / 2)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 189,
+      "name": "riemann_iff_ate",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "statement": "theorem riemann_iff_ate : RiemannHypothesis ↔ ∀ T, RiemannAte T ",
+      "binders": [],
+      "conclusion_candidate": "RiemannHypothesis ↔ ∀ T, RiemannAte T",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 44
+        },
+        {
+          "token": "∀",
+          "offset": 46
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/MellinPlancherel.lean",
+      "line": 22,
+      "name": "rexp_neg_deriv",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "statement": "theorem rexp_neg_deriv :\n    ∀ x ∈ (univ : Set ℝ), HasDerivWithinAt (rexp ∘ Neg.neg) (-rexp (-x)) univ x ",
+      "binders": [],
+      "conclusion_candidate": "∀ x ∈ (univ : Set ℝ), HasDerivWithinAt (rexp ∘ Neg.neg) (-rexp (-x)) univ x",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 29
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/MellinPlancherel.lean",
+      "line": 27,
+      "name": "rexp_neg_image",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "statement": "theorem rexp_neg_image : rexp ∘ Neg.neg '' (univ : Set ℝ) = Ioi 0 ",
+      "binders": [],
+      "conclusion_candidate": "rexp ∘ Neg.neg '' (univ : Set ℝ) = Ioi 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/MellinPlancherel.lean",
+      "line": 30,
+      "name": "rexp_neg_injOn",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "statement": "theorem rexp_neg_injOn : (univ : Set ℝ).InjOn (rexp ∘ Neg.neg) ",
+      "binders": [],
+      "conclusion_candidate": "(univ : Set ℝ).InjOn (rexp ∘ Neg.neg)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/MellinPlancherel.lean",
+      "line": 37,
+      "name": "integral_Ioi_eq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "statement": "theorem integral_Ioi_eq (h : ℝ → ℝ) :\n    ∫ t in Ioi (0 : ℝ), h t = ∫ u, rexp (-u) * h (rexp (-u)) ",
+      "binders": [
+        {
+          "text": "(h : ℝ → ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∫ t in Ioi (0 : ℝ), h t = ∫ u, rexp (-u) * h (rexp (-u))",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 31
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/MellinPlancherel.lean",
+      "line": 44,
+      "name": "integrableOn_Ioi_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "statement": "theorem integrableOn_Ioi_iff (h : ℝ → ℝ) :\n    IntegrableOn h (Ioi 0) ↔ Integrable (fun u => rexp (-u) * h (rexp (-u))) ",
+      "binders": [
+        {
+          "text": "(h : ℝ → ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "IntegrableOn h (Ioi 0) ↔ Integrable (fun u => rexp (-u) * h (rexp (-u)))",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 36
+        },
+        {
+          "token": "↔",
+          "offset": 70
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/MellinPlancherel.lean",
+      "line": 51,
+      "name": "norm_sq_lado",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "statement": "theorem norm_sq_lado (u : ℝ) : ‖lado f u‖ ^ 2 = rexp (-u) * ‖f (rexp (-u))‖ ^ 2 ",
+      "binders": [
+        {
+          "text": "(u : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖lado f u‖ ^ 2 = rexp (-u) * ‖f (rexp (-u))‖ ^ 2",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/MellinPlancherel.lean",
+      "line": 60,
+      "name": "integrable_lado",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "statement": "theorem integrable_lado (hf : MellinConvergent f ((1 / 2 : ℝ) : ℂ)) : Integrable (lado f) ",
+      "binders": [
+        {
+          "text": "(1 / 2 : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable (lado f)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/MellinPlancherel.lean",
+      "line": 76,
+      "name": "fourier_lado",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "statement": "theorem fourier_lado (ξ : ℝ) :\n    𝓕 (lado f) ξ = mellin f (1 / 2 + ((2 * π * ξ : ℝ) : ℂ) * Complex.I) ",
+      "binders": [
+        {
+          "text": "(ξ : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "𝓕 (lado f) ξ = mellin f (1 / 2 + ((2 * π * ξ : ℝ) : ℂ) * Complex.I)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/MellinPlancherel.lean",
+      "line": 86,
+      "name": "integral_norm_sq_eq_mellin",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "statement": "theorem integral_norm_sq_eq_mellin (h1 : MellinConvergent f ((1 / 2 : ℝ) : ℂ))\n    (h2 : IntegrableOn (fun t => ‖f t‖ ^ 2) (Ioi 0)) :\n    ∫ t in Ioi (0 : ℝ), ‖f t‖ ^ 2 =\n      (2 * π)⁻¹ * ∫ τ : ℝ, ‖mellin f (1 / 2 + (τ : ℂ) * Complex.I)‖ ^ 2 ",
+      "binders": [
+        {
+          "text": "(1 / 2 : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(fun t => ‖f t‖ ^ 2)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(Ioi 0)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∫ t in Ioi (0 : ℝ), ‖f t‖ ^ 2 =\n      (2 * π)⁻¹ * ∫ τ : ℝ, ‖mellin f (1 / 2 + (τ : ℂ) * Complex.I)‖ ^ 2",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/IndeterminacyStates.lean",
+      "line": 86,
+      "name": "classificacao_exaustiva",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b6db6edbafb7a20f613d65275f13ceff3e4fcad2",
+      "statement": "theorem classificacao_exaustiva {α : Type*} (l : Filter α) (f : α → ℝ) :\n    ∃ s, eComportamento s = true ∧ Comporta l f s ",
+      "binders": [
+        {
+          "text": "{α : Type*}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(l : Filter α)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(f : α → ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ s, eComportamento s = true ∧ Comporta l f s",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 66
+        },
+        {
+          "token": "∃",
+          "offset": 77
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    }
+  ],
+  "semantic_verification": false,
+  "note": "Binders are not necessarily hypotheses; nested binders may be missed."
+}
