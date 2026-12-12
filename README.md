@@ -1,4 +1,28 @@
-# M-Core v1
+# M-Core
+
+M-Core is Tiago Paschoalatto Fagliari’s (Shanti Draconis) Lean 4 project for checking mathematical claims, tracing their dependencies and distinguishing a verified proof from a conditional result. The original v1 specification is preserved below.
+
+## What this project contributes
+
+- **Audit and composition:** the M-Core framework makes assumptions and proof dependencies explicit. A checked implication is recorded separately from a proof of its premises.
+- **Lean formalizations and reductions:** the [witness books](docs/witness-books/2026-12-12/ENTREGAS_W01_W10.md) connect each target to the existing Lean source, axiom logs and remaining obligations. Examples include the conditional enstrophy bound by an integrating factor and the exact reformulation of the SAT lower-bound obligation.
+- **Hodge groundwork:** the [affine geometry development branch](https://github.com/ShantiDraconis/M-Core/tree/mathlib/hodge-affine/atk-kernel/ATK/MathlibBridge) relates complex solutions of polynomial equations to characters of the coordinate ring and proves that the affine topology is independent of its presentation. This is not a proof of the Hodge conjecture.
+
+## Third-party work and credit
+
+The ATK kernel uses [Mathlib](https://github.com/leanprover-community/mathlib4). Its external Riemann hypothesis integration references [lsernau/grh-lean](https://github.com/lsernau/grh-lean). Both revisions are pinned in the [ATK Lake configuration](atk-kernel/lakefile.toml). External results belong to their respective authors; importing, connecting or auditing them is not an independent proof of those results.
+
+## What has and has not been verified
+
+- The [system certificate](certificates/system/FINAL_ROOT_ff1f0a5.json) verifies an operational scope. It lists **no certified mathematical claims**.
+- The [Clay–Beal target](atk-kernel/ATK/FinalRootClayBeal.lean) makes the remaining mathematical inputs explicit. A composition theorem with those inputs as hypotheses does not establish the target unconditionally.
+- The [witness books](docs/witness-books/2026-12-12/ENTREGAS_W01_W10.md) document partial results and research. This repository does not claim a complete resolution of the problems under study.
+
+To cite the project, use [`CITATION.cff`](CITATION.cff).
+
+---
+
+## Original M-Core v1 specification
 
 A minimal formal audit core for obstruction functionals and downstream dependency rules.
 
