@@ -1,0 +1,3176 @@
+{
+  "records": [
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 72,
+      "name": "norm_nl_le_W",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_nl_le_W {f g : E3 → C3} (hf : Continuous f) (hg : Continuous g) {W : E3 → ℝ}\n    (hW0 : ∀ ζ, 0 ≤ W ζ) {P : ℝ} (hP0 : 0 ≤ P) (hP : ∀ ξ η, W ξ ≤ P * (W (ξ - η) + W η))\n    {A₄ AW B₄ BW : ℝ} (hA₄ : Cota 4 A₄ f) (hAW : ∀ ζ, ‖f ζ‖ * W ζ ≤ AW) (hB₄ : Cota 4 B₄ g)\n    (hBW : ∀ ζ, ‖g ζ‖ * W ζ ≤ BW) (ξ : E3) :\n    ‖nl f g ξ‖ * W ξ ≤ ‖ξ‖ * (P * Kp 4 * (AW * B₄ + A₄ * BW))",
+      "argument_source": " by\n  have hc := conv_bound_W (f := fun ζ => ‖f ζ‖) (g := fun ζ => ‖g ζ‖)\n    hf.norm.aestronglyMeasurable hg.norm.aestronglyMeasurable (fun _ => norm_nonneg _)\n    (fun _ => norm_nonneg _) hW0 hP0 hP hA₄ hAW hB₄ hBW ξ\n  have h1 := norm_nl_le_conv hf hg hA₄ hB₄ ξ\n  calc ‖nl f g ξ‖ * W ξ ≤ (‖ξ‖ * ∫ η, ‖f (ξ - η)‖ * ‖g η‖) * W ξ :=\n        mul_le_mul_of_nonneg_right h1 (hW0 ξ)\n    _ = ‖ξ‖ * ((∫ η, ‖f (ξ - η)‖ * ‖g η‖) * W ξ) := by ring\n    _ ≤ ‖ξ‖ * (P * Kp 4 * (AW * B₄ + A₄ * BW)) := mul_le_mul_of_nonneg_left hc (norm_nonneg _)\n\n/-! ### Pesos truncados -/\n\n/-- O peso truncado `min((1+|ξ|)^m, L)`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hc := conv_bound_W (f := fun ζ => ‖f ζ‖) (g := fun ζ => ‖g ζ‖)"
+        },
+        {
+          "line_offset": 4,
+          "text": "have h1 := norm_nl_le_conv hf hg hA₄ hB₄ ξ"
+        },
+        {
+          "line_offset": 5,
+          "text": "calc ‖nl f g ξ‖ * W ξ ≤ (‖ξ‖ * ∫ η, ‖f (ξ - η)‖ * ‖g η‖) * W ξ :="
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 91,
+      "name": "Wt_nonneg",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Wt_nonneg {m : ℕ} {L : ℝ} (hL : 0 ≤ L) (ξ : E3) : 0 ≤ Wt m L ξ",
+      "argument_source": "\n  le_min (by positivity) hL\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 94,
+      "name": "Wt_le_pow",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Wt_le_pow (m : ℕ) (L : ℝ) (ξ : E3) : Wt m L ξ ≤ (1 + ‖ξ‖) ^ m",
+      "argument_source": " min_le_left _ _\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 96,
+      "name": "Wt_le_L",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Wt_le_L (m : ℕ) (L : ℝ) (ξ : E3) : Wt m L ξ ≤ L",
+      "argument_source": " min_le_right _ _\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 98,
+      "name": "Wt_of_le",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Wt_of_le {m : ℕ} {L : ℝ} {ξ : E3} (h : (1 + ‖ξ‖) ^ m ≤ L) : Wt m L ξ = (1 + ‖ξ‖) ^ m",
+      "argument_source": "\n  min_eq_left h\n\n/-- **Peetre para o peso truncado.** -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 102,
+      "name": "Wt_peetre",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Wt_peetre {m : ℕ} {L : ℝ} (hL : 0 ≤ L) (ξ η : E3) :\n    Wt m L ξ ≤ 2 ^ m * (Wt m L (ξ - η) + Wt m L η)",
+      "argument_source": " by\n  have h2 : (1 : ℝ) ≤ 2 ^ m := one_le_pow₀ (by norm_num)\n  by_cases h1 : L ≤ (1 + ‖ξ - η‖) ^ m\n  · rw [show Wt m L (ξ - η) = L from min_eq_right h1]\n    have := Wt_le_L m L ξ\n    have := Wt_nonneg (m := m) hL η\n    nlinarith\n  by_cases h3 : L ≤ (1 + ‖η‖) ^ m\n  · rw [show Wt m L η = L from min_eq_right h3]\n    have := Wt_le_L m L ξ\n    have := Wt_nonneg (m := m) hL (ξ - η)\n    nlinarith\n  rw [not_le] at h1 h3\n  rw [show Wt m L (ξ - η) = (1 + ‖ξ - η‖) ^ m from min_eq_left h1.le,\n    show Wt m L η = (1 + ‖η‖) ^ m from min_eq_left h3.le]\n  exact (Wt_le_pow m L ξ).trans (one_add_norm_pow_le ξ η m)\n\n/-! ### O núcleo com peso exponencial -/\n\n/-- `|ξ| ∫₀ᵗ e^{−c|ξ|²(t−s)} e^{λs} ds ≤ e^{λt} / (2√(cλ))`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have h2 : (1 : ℝ) ≤ 2 ^ m := one_le_pow₀ (by norm_num)"
+        },
+        {
+          "line_offset": 2,
+          "text": "by_cases h1 : L ≤ (1 + ‖ξ - η‖) ^ m"
+        },
+        {
+          "line_offset": 3,
+          "text": "· rw [show Wt m L (ξ - η) = L from min_eq_right h1]"
+        },
+        {
+          "line_offset": 4,
+          "text": "have := Wt_le_L m L ξ"
+        },
+        {
+          "line_offset": 5,
+          "text": "have := Wt_nonneg (m := m) hL η"
+        },
+        {
+          "line_offset": 7,
+          "text": "by_cases h3 : L ≤ (1 + ‖η‖) ^ m"
+        },
+        {
+          "line_offset": 8,
+          "text": "· rw [show Wt m L η = L from min_eq_right h3]"
+        },
+        {
+          "line_offset": 9,
+          "text": "have := Wt_le_L m L ξ"
+        },
+        {
+          "line_offset": 10,
+          "text": "have := Wt_nonneg (m := m) hL (ξ - η)"
+        },
+        {
+          "line_offset": 12,
+          "text": "rw [not_le] at h1 h3"
+        },
+        {
+          "line_offset": 13,
+          "text": "rw [show Wt m L (ξ - η) = (1 + ‖ξ - η‖) ^ m from min_eq_left h1.le,"
+        },
+        {
+          "line_offset": 14,
+          "text": "show Wt m L η = (1 + ‖η‖) ^ m from min_eq_left h3.le]"
+        },
+        {
+          "line_offset": 15,
+          "text": "exact (Wt_le_pow m L ξ).trans (one_add_norm_pow_le ξ η m)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 123,
+      "name": "kernel_exp_bound",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem kernel_exp_bound {c lam : ℝ} (hc : 0 < c) (hl : 0 < lam) (t : ℝ) (ξ : E3) :\n    ‖ξ‖ * ∫ s in (0 : ℝ)..t, hk c ξ (t - s) * exp (lam * s) ≤\n      exp (lam * t) / (2 * sqrt (c * lam))",
+      "argument_source": " by\n  set A := c * ‖ξ‖ ^ 2 + lam\n  have hA : 0 < A := by positivity\n  have he : ∀ s, hk c ξ (t - s) * exp (lam * s) = exp (lam * t) * exp (-(A * (t - s))) := by\n    intro s\n    simp only [hk, A, ← exp_add]\n    congr 1\n    ring\n  simp_rw [he]\n  rw [intervalIntegral.integral_const_mul, integral_heat hA]\n  have h1 : (1 - exp (-(A * t))) / A ≤ 1 / A := by\n    gcongr\n    have := exp_pos (-(A * t))\n    linarith\n  have hcl : 0 < sqrt (c * lam) := Real.sqrt_pos.mpr (by positivity)\n  have h2 : 2 * ‖ξ‖ * sqrt (c * lam) ≤ A := by\n    have hs : sqrt (c * lam) = sqrt c * sqrt lam := Real.sqrt_mul hc.le lam\n    have hc' := Real.sq_sqrt hc.le\n    have hl' := Real.sq_sqrt hl.le\n    rw [hs]\n    nlinarith [sq_nonneg (sqrt c * ‖ξ‖ - sqrt lam), Real.sqrt_nonneg c, Real.sqrt_nonneg lam]\n  have hE := exp_pos (lam * t)\n  calc ‖ξ‖ * (exp (lam * t) * ((1 - exp (-(A * t))) / A))\n      ≤ ‖ξ‖ * (exp (lam * t) * (1 / A)) := by gcongr\n    _ = exp (lam * t) * ‖ξ‖ / A := by ring\n    _ ≤ exp (lam * t) / (2 * sqrt (c * lam)) := by\n        rw [div_le_div_iff₀ hA (by positivity)]\n        nlinarith [norm_nonneg ξ]\n\n/-- Cota da integral de Duhamel com peso exponencial no tempo. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "set A := c * ‖ξ‖ ^ 2 + lam"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hA : 0 < A := by positivity"
+        },
+        {
+          "line_offset": 3,
+          "text": "have he : ∀ s, hk c ξ (t - s) * exp (lam * s) = exp (lam * t) * exp (-(A * (t - s))) := by"
+        },
+        {
+          "line_offset": 4,
+          "text": "intro s"
+        },
+        {
+          "line_offset": 5,
+          "text": "simp only [hk, A, ← exp_add]"
+        },
+        {
+          "line_offset": 9,
+          "text": "rw [intervalIntegral.integral_const_mul, integral_heat hA]"
+        },
+        {
+          "line_offset": 10,
+          "text": "have h1 : (1 - exp (-(A * t))) / A ≤ 1 / A := by"
+        },
+        {
+          "line_offset": 12,
+          "text": "have := exp_pos (-(A * t))"
+        },
+        {
+          "line_offset": 14,
+          "text": "have hcl : 0 < sqrt (c * lam) := Real.sqrt_pos.mpr (by positivity)"
+        },
+        {
+          "line_offset": 15,
+          "text": "have h2 : 2 * ‖ξ‖ * sqrt (c * lam) ≤ A := by"
+        },
+        {
+          "line_offset": 16,
+          "text": "have hs : sqrt (c * lam) = sqrt c * sqrt lam := Real.sqrt_mul hc.le lam"
+        },
+        {
+          "line_offset": 17,
+          "text": "have hc' := Real.sq_sqrt hc.le"
+        },
+        {
+          "line_offset": 18,
+          "text": "have hl' := Real.sq_sqrt hl.le"
+        },
+        {
+          "line_offset": 19,
+          "text": "rw [hs]"
+        },
+        {
+          "line_offset": 21,
+          "text": "have hE := exp_pos (lam * t)"
+        },
+        {
+          "line_offset": 22,
+          "text": "calc ‖ξ‖ * (exp (lam * t) * ((1 - exp (-(A * t))) / A))"
+        },
+        {
+          "line_offset": 26,
+          "text": "rw [div_le_div_iff₀ hA (by positivity)]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 155,
+      "name": "norm_Iduh_le_exp",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_Iduh_le_exp {c lam : ℝ} (hc : 0 < c) (hl : 0 < lam) {G : E3 × ℝ → C3}\n    {W : E3 → ℝ} {Q : ℝ} (ξ : E3) {τ : ℝ} (hτ : 0 ≤ τ) (hW : 0 ≤ W ξ)\n    (hQ : ∀ s ∈ Icc 0 τ, ‖G (ξ, s)‖ * W ξ ≤ ‖ξ‖ * Q * exp (lam * s)) (hQ0 : 0 ≤ Q) :\n    ‖Iduh c G ξ τ‖ * W ξ ≤ Q * (exp (lam * τ) / (2 * sqrt (c * lam)))",
+      "argument_source": " by\n  have hpt : ∀ s ∈ Ioc 0 τ, ‖hk c ξ (τ - s) • G (ξ, s)‖ * W ξ ≤\n      hk c ξ (τ - s) * (‖ξ‖ * Q * exp (lam * s)) := by\n    intro s hs\n    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (hk_pos _ _ _), mul_assoc]\n    exact mul_le_mul_of_nonneg_left (hQ s ⟨hs.1.le, hs.2⟩) (hk_pos _ _ _).le\n  have hcont : Continuous fun s : ℝ => hk c ξ (τ - s) * (‖ξ‖ * Q * exp (lam * s)) := by\n    unfold hk\n    fun_prop\n  have h1 : ‖Iduh c G ξ τ‖ * W ξ ≤\n      (∫ s in (0 : ℝ)..τ, hk c ξ (τ - s) * (‖ξ‖ * Q * exp (lam * s))) := by\n    rcases hW.lt_or_eq with hWp | hW0\n    · rw [← le_div_iff₀ hWp, ← intervalIntegral.integral_div]\n      refine intervalIntegral.norm_integral_le_of_norm_le hτ\n        (Eventually.of_forall fun s hs => ?_) ((hcont.div_const _).intervalIntegrable _ _)\n      rw [le_div_iff₀ hWp]\n      exact hpt s hs\n    · rw [← hW0, mul_zero]\n      refine intervalIntegral.integral_nonneg hτ fun s _ => ?_\n      have := hk_pos c ξ (τ - s)\n      have := exp_pos (lam * s)\n      positivity\n  have h2 : (∫ s in (0 : ℝ)..τ, hk c ξ (τ - s) * (‖ξ‖ * Q * exp (lam * s))) =\n      Q * (‖ξ‖ * ∫ s in (0 : ℝ)..τ, hk c ξ (τ - s) * exp (lam * s)) := by\n    rw [← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_const_mul]\n    congr 1\n    funext s\n    ring\n  rw [h2] at h1\n  exact h1.trans (mul_le_mul_of_nonneg_left (kernel_exp_bound hc hl τ ξ) hQ0)\n\n/-! ### Persistência dos pesos -/\n\nend ATK.NSRegular\n\nnamespace ATK.NSPicard\n\n/-- A solução é congelada fora de `[0, T]`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hpt : ∀ s ∈ Ioc 0 τ, ‖hk c ξ (τ - s) • G (ξ, s)‖ * W ξ ≤"
+        },
+        {
+          "line_offset": 3,
+          "text": "intro s hs"
+        },
+        {
+          "line_offset": 4,
+          "text": "rw [norm_smul, Real.norm_eq_abs, abs_of_pos (hk_pos _ _ _), mul_assoc]"
+        },
+        {
+          "line_offset": 5,
+          "text": "exact mul_le_mul_of_nonneg_left (hQ s ⟨hs.1.le, hs.2⟩) (hk_pos _ _ _).le"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hcont : Continuous fun s : ℝ => hk c ξ (τ - s) * (‖ξ‖ * Q * exp (lam * s)) := by"
+        },
+        {
+          "line_offset": 9,
+          "text": "have h1 : ‖Iduh c G ξ τ‖ * W ξ ≤"
+        },
+        {
+          "line_offset": 12,
+          "text": "· rw [← le_div_iff₀ hWp, ← intervalIntegral.integral_div]"
+        },
+        {
+          "line_offset": 13,
+          "text": "refine intervalIntegral.norm_integral_le_of_norm_le hτ"
+        },
+        {
+          "line_offset": 15,
+          "text": "rw [le_div_iff₀ hWp]"
+        },
+        {
+          "line_offset": 16,
+          "text": "exact hpt s hs"
+        },
+        {
+          "line_offset": 17,
+          "text": "· rw [← hW0, mul_zero]"
+        },
+        {
+          "line_offset": 18,
+          "text": "refine intervalIntegral.integral_nonneg hτ fun s _ => ?_"
+        },
+        {
+          "line_offset": 19,
+          "text": "have := hk_pos c ξ (τ - s)"
+        },
+        {
+          "line_offset": 20,
+          "text": "have := exp_pos (lam * s)"
+        },
+        {
+          "line_offset": 22,
+          "text": "have h2 : (∫ s in (0 : ℝ)..τ, hk c ξ (τ - s) * (‖ξ‖ * Q * exp (lam * s))) ="
+        },
+        {
+          "line_offset": 24,
+          "text": "rw [← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_const_mul]"
+        },
+        {
+          "line_offset": 28,
+          "text": "rw [h2] at h1"
+        },
+        {
+          "line_offset": 29,
+          "text": "exact h1.trans (mul_le_mul_of_nonneg_left (kernel_exp_bound hc hl τ ξ) hQ0)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 196,
+      "name": "Sol.congela",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Sol.congela {D : Dado} {T : ℝ} (hT : 0 ≤ T) {v : E3 × ℝ → C3} (hv : Sol D T v)\n    (ξ : E3) (t : ℝ) : v (ξ, t) = v (ξ, clamp T t)",
+      "argument_source": " by\n  rw [hv.duhamel (ξ, t), hv.duhamel (ξ, clamp T t), duh_clamp D hT]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [hv.duhamel (ξ, t), hv.duhamel (ξ, clamp T t), duh_clamp D hT]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 200,
+      "name": "Sol.eq_of_mem",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Sol.eq_of_mem {D : Dado} {T : ℝ} {v : E3 × ℝ → C3} (hv : Sol D T v) {ξ : E3} {t : ℝ}\n    (ht : t ∈ Icc 0 T) : v (ξ, t) = hk D.c ξ t • D.v₀ ξ + Iduh D.c (Gv v) ξ t",
+      "argument_source": " by\n  rw [hv.duhamel (ξ, t), duh, clamp_of_mem ht]\n\nend ATK.NSPicard\n\nnamespace ATK.NSRegular\n\n/-- **Persistência dos pesos**: cotas de peso `(1+|ξ|)^m` do dado passam à solução em todo\n`[0, T]`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [hv.duhamel (ξ, t), duh, clamp_of_mem ht]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 210,
+      "name": "persist",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem persist {D : Dado} {T : ℝ} (hT : 0 ≤ T) {v : E3 × ℝ → C3} (hv : Sol D T v) {R : ℝ}\n    (hR : ∀ s, Cota 4 R (fun η => v (η, s))) (m : ℕ) {M : ℝ} (hM : Cota m M D.v₀) :\n    ∃ C, ∀ s, Cota m C (fun η => v (η, s))",
+      "argument_source": " by\n  have hR0 : 0 ≤ R := (hR 0).nonneg\n  have hM0 : 0 ≤ M := hM.nonneg\n  have hK := Kp_nonneg 4\n  have hc := D.hc\n  set q : ℝ := 4 * π * 2 ^ m * Kp 4 * R with hq_def\n  have hq0 : 0 ≤ q := by positivity\n  set lam : ℝ := q ^ 2 / D.c + 1 with hlam\n  have hl : 0 < lam := by positivity\n  have hsq : q ≤ sqrt (D.c * lam) := by\n    have h1 : D.c * lam = q ^ 2 + D.c := by\n      rw [hlam]\n      field_simp\n    rw [h1]\n    calc q = sqrt (q ^ 2) := (Real.sqrt_sq hq0).symm\n      _ ≤ sqrt (q ^ 2 + D.c) := Real.sqrt_le_sqrt (by linarith)\n  have hsp : 0 < sqrt (D.c * lam) := Real.sqrt_pos.mpr (by positivity)\n  have hq : q / (2 * sqrt (D.c * lam)) ≤ 1 / 2 := by\n    rw [div_le_iff₀ (by positivity)]\n    linarith\n  have key : ∀ L : ℝ, 0 ≤ L → ∀ ξ, ∀ t ∈ Icc 0 T,\n      ‖v (ξ, t)‖ * Wt m L ξ ≤ 2 * M * exp (lam * T) := by\n    intro L hL\n    set S : Set ℝ := {z | ∃ ξ, ∃ t ∈ Icc 0 T, z = exp (-(lam * t)) * (‖v (ξ, t)‖ * Wt m L ξ)}\n    have hbdd : BddAbove S := by\n      refine ⟨R * L, ?_⟩\n      rintro z ⟨ξ, t, ht, rfl⟩\n      have e1 : exp (-(lam * t)) ≤ 1 := by\n        rw [exp_le_one_iff]\n        have := mul_nonneg hl.le ht.1\n        linarith\n      have e2 : ‖v (ξ, t)‖ ≤ R := (hR t).le ξ\n      have e3 := Wt_le_L m L ξ\n      have e4 := Wt_nonneg (m := m) hL ξ\n      calc exp (-(lam * t)) * (‖v (ξ, t)‖ * Wt m L ξ) ≤ 1 * (R * L) := by\n            gcongr\n        _ = R * L := one_mul _\n    have hne : S.Nonempty := ⟨_, 0, 0, ⟨le_rfl, hT⟩, rfl⟩\n    set Z := sSup S\n    have hZ : ∀ ξ, ∀ t ∈ Icc 0 T, exp (-(lam * t)) * (‖v (ξ, t)‖ * Wt m L ξ) ≤ Z :=\n      fun ξ t ht => le_csSup hbdd ⟨ξ, t, ht, rfl⟩\n    have hZ0 : 0 ≤ Z := le_trans (by have := Wt_nonneg (m := m) hL 0; positivity)\n      (hZ 0 0 ⟨le_rfl, hT⟩)\n    have hslice : ∀ s ∈ Icc 0 T, ∀ ζ, ‖v (ζ, s)‖ * Wt m L ζ ≤ Z * exp (lam * s) := by\n      intro s hs ζ\n      have := hZ ζ s hs\n      rw [exp_neg, inv_mul_le_iff₀ (exp_pos _)] at this\n      linarith\n    have hstep : ∀ ξ, ∀ t ∈ Icc 0 T,\n        exp (-(lam * t)) * (‖v (ξ, t)‖ * Wt m L ξ) ≤ M + Z / 2 := by\n      intro ξ t ht\n      have hW0 := Wt_nonneg (m := m) hL ξ\n      rw [hv.eq_of_mem ht]\n      have hv0 : ‖hk D.c ξ t • D.v₀ ξ‖ * Wt m L ξ ≤ M := by\n        rw [norm_smul, Real.norm_eq_abs, abs_of_pos (hk_pos _ _ _)]\n        calc hk D.c ξ t * ‖D.v₀ ξ‖ * Wt m L ξ ≤ 1 * ‖D.v₀ ξ‖ * (1 + ‖ξ‖) ^ m := by\n              gcongr\n              · exact hk_le_one hc.le ht.1 ξ\n              · exact Wt_le_pow m L ξ\n          _ ≤ M := by rw [one_mul]; exact hM ξ\n      have hG : ∀ s ∈ Icc 0 t, ‖Gv v (ξ, s)‖ * Wt m L ξ ≤ ‖ξ‖ * (q * Z) * exp (lam * s) := by\n        intro s hs\n        have hsT : s ∈ Icc 0 T := ⟨hs.1, hs.2.trans ht.2⟩\n        have hvs : Continuous fun η => v (η, s) := hv.cont.comp (by fun_prop)\n        have hb := norm_Bq_le_nl (fun η => v (η, s)) ξ\n        have hn := norm_nl_le_W hvs hvs (fun ζ => Wt_nonneg (m := m) hL ζ) (by positivity)\n          (Wt_peetre (m := m) hL) (hR s) (hslice s hsT) (hR s) (hslice s hsT) ξ\n        calc ‖Gv v (ξ, s)‖ * Wt m L ξ\n            ≤ 2 * π * ‖nl (fun η => v (η, s)) (fun η => v (η, s)) ξ‖ * Wt m L ξ := by\n              unfold Gv\n              gcongr\n          _ = 2 * π * (‖nl (fun η => v (η, s)) (fun η => v (η, s)) ξ‖ * Wt m L ξ) := by ring\n          _ ≤ 2 * π * (‖ξ‖ * (2 ^ m * Kp 4 * (Z * exp (lam * s) * R + R * (Z * exp (lam * s))))) := by\n              gcongr\n          _ = ‖ξ‖ * (q * Z) * exp (lam * s) := by\n              rw [hq_def]\n              ring\n      have hI := norm_Iduh_le_exp hc hl ξ ht.1 hW0 hG (by positivity)\n      have h3 := norm_add_le (hk D.c ξ t • D.v₀ ξ) (Iduh D.c (Gv v) ξ t)\n      have he : exp (-(lam * t)) * exp (lam * t) = 1 := by rw [← exp_add]; simp\n      have heb : exp (-(lam * t)) ≤ 1 := by\n        rw [exp_le_one_iff]\n        have := mul_nonneg hl.le ht.1\n        linarith\n      calc exp (-(lam * t)) * (‖hk D.c ξ t • D.v₀ ξ + Iduh D.c (Gv v) ξ t‖ * Wt m L ξ)\n          ≤ exp (-(lam * t)) * ((‖hk D.c ξ t • D.v₀ ξ‖ + ‖Iduh D.c (Gv v) ξ t‖) * Wt m L ξ) := by\n            gcongr\n        _ = exp (-(lam * t)) * (‖hk D.c ξ t • D.v₀ ξ‖ * Wt m L ξ) +\n            exp (-(lam * t)) * (‖Iduh D.c (Gv v) ξ t‖ * Wt m L ξ) := by ring\n        _ ≤ 1 * M + exp (-(lam * t)) * (q * Z * (exp (lam * t) / (2 * sqrt (D.c * lam)))) := by\n            gcongr\n        _ = M + Z * (q / (2 * sqrt (D.c * lam))) := by\n            rw [one_mul, mul_div_assoc', mul_div_assoc', ← mul_assoc, mul_comm _ (q * Z),\n              mul_assoc, he]\n            ring\n        _ ≤ M + Z * (1 / 2) := by gcongr\n        _ = M + Z / 2 := by ring\n    have hZle : Z ≤ M + Z / 2 := csSup_le hne (by rintro z ⟨ξ, t, ht, rfl⟩; exact hstep ξ t ht)\n    intro ξ t ht\n    have h1 := hZ ξ t ht\n    rw [exp_neg, inv_mul_le_iff₀ (exp_pos _)] at h1\n    have h2 : exp (lam * t) ≤ exp (lam * T) := exp_le_exp.mpr (by nlinarith [ht.2])\n    calc ‖v (ξ, t)‖ * Wt m L ξ ≤ exp (lam * t) * Z := h1\n      _ ≤ exp (lam * T) * (2 * M) := by\n          gcongr\n          linarith\n      _ = 2 * M * exp (lam * T) := by ring\n  refine ⟨2 * M * exp (lam * T), fun s ζ => ?_⟩\n  simp only\n  rw [hv.congela hT ζ s]\n  have := key ((1 + ‖ζ‖) ^ m) (by positivity) ζ (clamp T s) ⟨clamp_nonneg _ _, clamp_le hT _⟩\n  rwa [Wt_of_le le_rfl] at this\n\n/-! ### Derivação sob a integral dentro de um convexo -/\n\n/-- **Derivação sob o sinal de integral, dentro de um convexo** (com dominação uniforme da\nderivada). -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hR0 : 0 ≤ R := (hR 0).nonneg"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hM0 : 0 ≤ M := hM.nonneg"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hK := Kp_nonneg 4"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hc := D.hc"
+        },
+        {
+          "line_offset": 5,
+          "text": "set q : ℝ := 4 * π * 2 ^ m * Kp 4 * R with hq_def"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hq0 : 0 ≤ q := by positivity"
+        },
+        {
+          "line_offset": 7,
+          "text": "set lam : ℝ := q ^ 2 / D.c + 1 with hlam"
+        },
+        {
+          "line_offset": 8,
+          "text": "have hl : 0 < lam := by positivity"
+        },
+        {
+          "line_offset": 9,
+          "text": "have hsq : q ≤ sqrt (D.c * lam) := by"
+        },
+        {
+          "line_offset": 10,
+          "text": "have h1 : D.c * lam = q ^ 2 + D.c := by"
+        },
+        {
+          "line_offset": 11,
+          "text": "rw [hlam]"
+        },
+        {
+          "line_offset": 13,
+          "text": "rw [h1]"
+        },
+        {
+          "line_offset": 14,
+          "text": "calc q = sqrt (q ^ 2) := (Real.sqrt_sq hq0).symm"
+        },
+        {
+          "line_offset": 16,
+          "text": "have hsp : 0 < sqrt (D.c * lam) := Real.sqrt_pos.mpr (by positivity)"
+        },
+        {
+          "line_offset": 17,
+          "text": "have hq : q / (2 * sqrt (D.c * lam)) ≤ 1 / 2 := by"
+        },
+        {
+          "line_offset": 18,
+          "text": "rw [div_le_iff₀ (by positivity)]"
+        },
+        {
+          "line_offset": 20,
+          "text": "have key : ∀ L : ℝ, 0 ≤ L → ∀ ξ, ∀ t ∈ Icc 0 T,"
+        },
+        {
+          "line_offset": 22,
+          "text": "intro L hL"
+        },
+        {
+          "line_offset": 23,
+          "text": "set S : Set ℝ := {z | ∃ ξ, ∃ t ∈ Icc 0 T, z = exp (-(lam * t)) * (‖v (ξ, t)‖ * Wt m L ξ)}"
+        },
+        {
+          "line_offset": 24,
+          "text": "have hbdd : BddAbove S := by"
+        },
+        {
+          "line_offset": 25,
+          "text": "refine ⟨R * L, ?_⟩"
+        },
+        {
+          "line_offset": 27,
+          "text": "have e1 : exp (-(lam * t)) ≤ 1 := by"
+        },
+        {
+          "line_offset": 28,
+          "text": "rw [exp_le_one_iff]"
+        },
+        {
+          "line_offset": 29,
+          "text": "have := mul_nonneg hl.le ht.1"
+        },
+        {
+          "line_offset": 31,
+          "text": "have e2 : ‖v (ξ, t)‖ ≤ R := (hR t).le ξ"
+        },
+        {
+          "line_offset": 32,
+          "text": "have e3 := Wt_le_L m L ξ"
+        },
+        {
+          "line_offset": 33,
+          "text": "have e4 := Wt_nonneg (m := m) hL ξ"
+        },
+        {
+          "line_offset": 34,
+          "text": "calc exp (-(lam * t)) * (‖v (ξ, t)‖ * Wt m L ξ) ≤ 1 * (R * L) := by"
+        },
+        {
+          "line_offset": 37,
+          "text": "have hne : S.Nonempty := ⟨_, 0, 0, ⟨le_rfl, hT⟩, rfl⟩"
+        },
+        {
+          "line_offset": 38,
+          "text": "set Z := sSup S"
+        },
+        {
+          "line_offset": 39,
+          "text": "have hZ : ∀ ξ, ∀ t ∈ Icc 0 T, exp (-(lam * t)) * (‖v (ξ, t)‖ * Wt m L ξ) ≤ Z :="
+        },
+        {
+          "line_offset": 41,
+          "text": "have hZ0 : 0 ≤ Z := le_trans (by have := Wt_nonneg (m := m) hL 0; positivity)"
+        },
+        {
+          "line_offset": 43,
+          "text": "have hslice : ∀ s ∈ Icc 0 T, ∀ ζ, ‖v (ζ, s)‖ * Wt m L ζ ≤ Z * exp (lam * s) := by"
+        },
+        {
+          "line_offset": 44,
+          "text": "intro s hs ζ"
+        },
+        {
+          "line_offset": 45,
+          "text": "have := hZ ζ s hs"
+        },
+        {
+          "line_offset": 46,
+          "text": "rw [exp_neg, inv_mul_le_iff₀ (exp_pos _)] at this"
+        },
+        {
+          "line_offset": 48,
+          "text": "have hstep : ∀ ξ, ∀ t ∈ Icc 0 T,"
+        },
+        {
+          "line_offset": 50,
+          "text": "intro ξ t ht"
+        },
+        {
+          "line_offset": 51,
+          "text": "have hW0 := Wt_nonneg (m := m) hL ξ"
+        },
+        {
+          "line_offset": 52,
+          "text": "rw [hv.eq_of_mem ht]"
+        },
+        {
+          "line_offset": 53,
+          "text": "have hv0 : ‖hk D.c ξ t • D.v₀ ξ‖ * Wt m L ξ ≤ M := by"
+        },
+        {
+          "line_offset": 54,
+          "text": "rw [norm_smul, Real.norm_eq_abs, abs_of_pos (hk_pos _ _ _)]"
+        },
+        {
+          "line_offset": 55,
+          "text": "calc hk D.c ξ t * ‖D.v₀ ξ‖ * Wt m L ξ ≤ 1 * ‖D.v₀ ξ‖ * (1 + ‖ξ‖) ^ m := by"
+        },
+        {
+          "line_offset": 57,
+          "text": "· exact hk_le_one hc.le ht.1 ξ"
+        },
+        {
+          "line_offset": 58,
+          "text": "· exact Wt_le_pow m L ξ"
+        },
+        {
+          "line_offset": 60,
+          "text": "have hG : ∀ s ∈ Icc 0 t, ‖Gv v (ξ, s)‖ * Wt m L ξ ≤ ‖ξ‖ * (q * Z) * exp (lam * s) := by"
+        },
+        {
+          "line_offset": 61,
+          "text": "intro s hs"
+        },
+        {
+          "line_offset": 62,
+          "text": "have hsT : s ∈ Icc 0 T := ⟨hs.1, hs.2.trans ht.2⟩"
+        },
+        {
+          "line_offset": 63,
+          "text": "have hvs : Continuous fun η => v (η, s) := hv.cont.comp (by fun_prop)"
+        },
+        {
+          "line_offset": 64,
+          "text": "have hb := norm_Bq_le_nl (fun η => v (η, s)) ξ"
+        },
+        {
+          "line_offset": 65,
+          "text": "have hn := norm_nl_le_W hvs hvs (fun ζ => Wt_nonneg (m := m) hL ζ) (by positivity)"
+        },
+        {
+          "line_offset": 67,
+          "text": "calc ‖Gv v (ξ, s)‖ * Wt m L ξ"
+        },
+        {
+          "line_offset": 75,
+          "text": "rw [hq_def]"
+        },
+        {
+          "line_offset": 77,
+          "text": "have hI := norm_Iduh_le_exp hc hl ξ ht.1 hW0 hG (by positivity)"
+        },
+        {
+          "line_offset": 78,
+          "text": "have h3 := norm_add_le (hk D.c ξ t • D.v₀ ξ) (Iduh D.c (Gv v) ξ t)"
+        },
+        {
+          "line_offset": 79,
+          "text": "have he : exp (-(lam * t)) * exp (lam * t) = 1 := by rw [← exp_add]; simp"
+        },
+        {
+          "line_offset": 80,
+          "text": "have heb : exp (-(lam * t)) ≤ 1 := by"
+        },
+        {
+          "line_offset": 81,
+          "text": "rw [exp_le_one_iff]"
+        },
+        {
+          "line_offset": 82,
+          "text": "have := mul_nonneg hl.le ht.1"
+        },
+        {
+          "line_offset": 84,
+          "text": "calc exp (-(lam * t)) * (‖hk D.c ξ t • D.v₀ ξ + Iduh D.c (Gv v) ξ t‖ * Wt m L ξ)"
+        },
+        {
+          "line_offset": 92,
+          "text": "rw [one_mul, mul_div_assoc', mul_div_assoc', ← mul_assoc, mul_comm _ (q * Z),"
+        },
+        {
+          "line_offset": 97,
+          "text": "have hZle : Z ≤ M + Z / 2 := csSup_le hne (by rintro z ⟨ξ, t, ht, rfl⟩; exact hstep ξ t ht)"
+        },
+        {
+          "line_offset": 98,
+          "text": "intro ξ t ht"
+        },
+        {
+          "line_offset": 99,
+          "text": "have h1 := hZ ξ t ht"
+        },
+        {
+          "line_offset": 100,
+          "text": "rw [exp_neg, inv_mul_le_iff₀ (exp_pos _)] at h1"
+        },
+        {
+          "line_offset": 101,
+          "text": "have h2 : exp (lam * t) ≤ exp (lam * T) := exp_le_exp.mpr (by nlinarith [ht.2])"
+        },
+        {
+          "line_offset": 102,
+          "text": "calc ‖v (ξ, t)‖ * Wt m L ξ ≤ exp (lam * t) * Z := h1"
+        },
+        {
+          "line_offset": 107,
+          "text": "refine ⟨2 * M * exp (lam * T), fun s ζ => ?_⟩"
+        },
+        {
+          "line_offset": 108,
+          "text": "simp only"
+        },
+        {
+          "line_offset": 109,
+          "text": "rw [hv.congela hT ζ s]"
+        },
+        {
+          "line_offset": 110,
+          "text": "have := key ((1 + ‖ζ‖) ^ m) (by positivity) ζ (clamp T s) ⟨clamp_nonneg _ _, clamp_le hT _⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 329,
+      "name": "hasDerivWithinAt_integral",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem hasDerivWithinAt_integral {F F' : ℝ → E3 → C3} {s : Set ℝ} (hs : Convex ℝ s) {t₀ : ℝ}\n    (ht₀ : t₀ ∈ s) (hmeas : ∀ t ∈ s, AEStronglyMeasurable (F t)) (hint : Integrable (F t₀))\n    {b : E3 → ℝ} (hb : Integrable b)\n    (hderiv : ∀ η, ∀ t ∈ s, HasDerivWithinAt (fun t => F t η) (F' t η) s t)\n    (hbound : ∀ η, ∀ t ∈ s, ‖F' t η‖ ≤ b η) :\n    HasDerivWithinAt (fun t => ∫ η, F t η) (∫ η, F' t₀ η) s t₀",
+      "argument_source": " by\n  -- MVT: `‖F t η − F t₀ η‖ ≤ b η |t − t₀|`\n  have hmvt : ∀ η, ∀ t ∈ s, ‖F t η - F t₀ η‖ ≤ b η * ‖t - t₀‖ := fun η t ht =>\n    hs.norm_image_sub_le_of_norm_hasDerivWithin_le (hderiv η) (hbound η) ht₀ ht\n  have hintt : ∀ t ∈ s, Integrable (F t) := by\n    intro t ht\n    have h1 : Integrable (fun η => F t η - F t₀ η) :=\n      (hb.mul_const ‖t - t₀‖).mono' ((hmeas t ht).sub hint.aestronglyMeasurable)\n        (Eventually.of_forall fun η => hmvt η t ht)\n    have := h1.add hint\n    refine this.congr (Eventually.of_forall fun η => ?_)\n    simp\n  rw [hasDerivWithinAt_iff_tendsto_slope]\n  have hev : ∀ᶠ t in 𝓝[s \\ {t₀}] t₀, t ∈ s \\ {t₀} := self_mem_nhdsWithin\n  have hslope : ∀ᶠ t in 𝓝[s \\ {t₀}] t₀,\n      slope (fun t => ∫ η, F t η) t₀ t = ∫ η, slope (fun t => F t η) t₀ t := by\n    filter_upwards [hev] with t ht\n    simp only [slope_def_module]\n    rw [integral_smul, integral_sub (hintt t ht.1) hint]\n  refine Tendsto.congr' (EventuallyEq.symm hslope) ?_\n  refine tendsto_integral_filter_of_dominated_convergence b ?_ ?_ hb ?_\n  · filter_upwards [hev] with t ht\n    simp only [slope_def_module]\n    exact (((hmeas t ht.1).sub hint.aestronglyMeasurable).const_smul (t - t₀)⁻¹)\n  · filter_upwards [hev] with t ht\n    refine Eventually.of_forall fun η => ?_\n    simp only [slope_def_module]\n    have hne : t - t₀ ≠ 0 := sub_ne_zero.mpr ht.2\n    rw [norm_smul, norm_inv]\n    have := hmvt η t ht.1\n    rw [inv_mul_le_iff₀ (norm_pos_iff.mpr hne)]\n    linarith [mul_comm (b η) ‖t - t₀‖]\n  · exact Eventually.of_forall fun η =>\n      (hasDerivWithinAt_iff_tendsto_slope.mp (hderiv η t₀ ht₀))\n\n/-! ### A classe das funções suaves em `t` com todos os pesos -/\n\n/-- `g(·, t)` contínua para cada `t` e cotas de todos os pesos, uniformes em `[0, T]`. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "have hmvt : ∀ η, ∀ t ∈ s, ‖F t η - F t₀ η‖ ≤ b η * ‖t - t₀‖ := fun η t ht =>"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hintt : ∀ t ∈ s, Integrable (F t) := by"
+        },
+        {
+          "line_offset": 5,
+          "text": "intro t ht"
+        },
+        {
+          "line_offset": 6,
+          "text": "have h1 : Integrable (fun η => F t η - F t₀ η) :="
+        },
+        {
+          "line_offset": 9,
+          "text": "have := h1.add hint"
+        },
+        {
+          "line_offset": 10,
+          "text": "refine this.congr (Eventually.of_forall fun η => ?_)"
+        },
+        {
+          "line_offset": 11,
+          "text": "simp"
+        },
+        {
+          "line_offset": 12,
+          "text": "rw [hasDerivWithinAt_iff_tendsto_slope]"
+        },
+        {
+          "line_offset": 13,
+          "text": "have hev : ∀ᶠ t in 𝓝[s \\ {t₀}] t₀, t ∈ s \\ {t₀} := self_mem_nhdsWithin"
+        },
+        {
+          "line_offset": 14,
+          "text": "have hslope : ∀ᶠ t in 𝓝[s \\ {t₀}] t₀,"
+        },
+        {
+          "line_offset": 17,
+          "text": "simp only [slope_def_module]"
+        },
+        {
+          "line_offset": 18,
+          "text": "rw [integral_smul, integral_sub (hintt t ht.1) hint]"
+        },
+        {
+          "line_offset": 19,
+          "text": "refine Tendsto.congr' (EventuallyEq.symm hslope) ?_"
+        },
+        {
+          "line_offset": 20,
+          "text": "refine tendsto_integral_filter_of_dominated_convergence b ?_ ?_ hb ?_"
+        },
+        {
+          "line_offset": 21,
+          "text": "· filter_upwards [hev] with t ht"
+        },
+        {
+          "line_offset": 22,
+          "text": "simp only [slope_def_module]"
+        },
+        {
+          "line_offset": 23,
+          "text": "exact (((hmeas t ht.1).sub hint.aestronglyMeasurable).const_smul (t - t₀)⁻¹)"
+        },
+        {
+          "line_offset": 24,
+          "text": "· filter_upwards [hev] with t ht"
+        },
+        {
+          "line_offset": 25,
+          "text": "refine Eventually.of_forall fun η => ?_"
+        },
+        {
+          "line_offset": 26,
+          "text": "simp only [slope_def_module]"
+        },
+        {
+          "line_offset": 27,
+          "text": "have hne : t - t₀ ≠ 0 := sub_ne_zero.mpr ht.2"
+        },
+        {
+          "line_offset": 28,
+          "text": "rw [norm_smul, norm_inv]"
+        },
+        {
+          "line_offset": 29,
+          "text": "have := hmvt η t ht.1"
+        },
+        {
+          "line_offset": 30,
+          "text": "rw [inv_mul_le_iff₀ (norm_pos_iff.mpr hne)]"
+        },
+        {
+          "line_offset": 32,
+          "text": "· exact Eventually.of_forall fun η =>"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 382,
+      "name": "Suave.reg0",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Suave.reg0 {T : ℝ} : ∀ {k : ℕ} {g : E3 × ℝ → C3}, Suave T k g → Reg0 T g",
+      "argument_source": "\n  | 0, _, h => h\n  | _ + 1, _, h => h.1\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "| 0, _, h => h"
+        },
+        {
+          "line_offset": 2,
+          "text": "| _ + 1, _, h => h.1"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 386,
+      "name": "Suave.mono",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Suave.mono {T : ℝ} : ∀ {k : ℕ} {g : E3 × ℝ → C3}, Suave T (k + 1) g → Suave T k g",
+      "argument_source": "\n  | 0, _, h => h.1\n  | _ + 1, _, h => by\n    obtain ⟨h0, g', hg', hd⟩ := h\n    exact ⟨h0, g', hg'.mono, hd⟩\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "| 0, _, h => h.1"
+        },
+        {
+          "line_offset": 2,
+          "text": "| _ + 1, _, h => by"
+        },
+        {
+          "line_offset": 3,
+          "text": "obtain ⟨h0, g', hg', hd⟩ := h"
+        },
+        {
+          "line_offset": 4,
+          "text": "exact ⟨h0, g', hg'.mono, hd⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 392,
+      "name": "Reg0.add",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Reg0.add {T : ℝ} {f g : E3 × ℝ → C3} (hf : Reg0 T f) (hg : Reg0 T g) :\n    Reg0 T (f + g)",
+      "argument_source": " by\n  refine ⟨fun t ht => (hf.1 t ht).add (hg.1 t ht), fun m => ?_⟩\n  obtain ⟨A, hA⟩ := hf.2 m\n  obtain ⟨B, hB⟩ := hg.2 m\n  refine ⟨A + B, fun t ht ζ => ?_⟩\n  have h1 := hA t ht ζ\n  have h2 := hB t ht ζ\n  have h3 := norm_add_le (f (ζ, t)) (g (ζ, t))\n  simp only [Pi.add_apply]\n  nlinarith [show (0 : ℝ) ≤ (1 + ‖ζ‖) ^ m by positivity]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "refine ⟨fun t ht => (hf.1 t ht).add (hg.1 t ht), fun m => ?_⟩"
+        },
+        {
+          "line_offset": 2,
+          "text": "obtain ⟨A, hA⟩ := hf.2 m"
+        },
+        {
+          "line_offset": 3,
+          "text": "obtain ⟨B, hB⟩ := hg.2 m"
+        },
+        {
+          "line_offset": 4,
+          "text": "refine ⟨A + B, fun t ht ζ => ?_⟩"
+        },
+        {
+          "line_offset": 5,
+          "text": "have h1 := hA t ht ζ"
+        },
+        {
+          "line_offset": 6,
+          "text": "have h2 := hB t ht ζ"
+        },
+        {
+          "line_offset": 7,
+          "text": "have h3 := norm_add_le (f (ζ, t)) (g (ζ, t))"
+        },
+        {
+          "line_offset": 8,
+          "text": "simp only [Pi.add_apply]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 404,
+      "name": "Suave.add",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Suave.add {T : ℝ} : ∀ {k : ℕ} {f g : E3 × ℝ → C3}, Suave T k f → Suave T k g →\n    Suave T k (f + g)",
+      "argument_source": "\n  | 0, _, _, hf, hg => Reg0.add hf hg\n  | _ + 1, _, _, hf, hg => by\n    obtain ⟨hf0, f', hf', hdf⟩ := hf\n    obtain ⟨hg0, g', hg', hdg⟩ := hg\n    exact ⟨Reg0.add hf0 hg0, f' + g', hf'.add hg',\n      fun ξ t ht => (hdf ξ t ht).add (hdg ξ t ht)⟩\n\n/-- Multiplicação por `φ(ξ)` real, contínua e de crescimento polinomial. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "| 0, _, _, hf, hg => Reg0.add hf hg"
+        },
+        {
+          "line_offset": 2,
+          "text": "| _ + 1, _, _, hf, hg => by"
+        },
+        {
+          "line_offset": 3,
+          "text": "obtain ⟨hf0, f', hf', hdf⟩ := hf"
+        },
+        {
+          "line_offset": 4,
+          "text": "obtain ⟨hg0, g', hg', hdg⟩ := hg"
+        },
+        {
+          "line_offset": 5,
+          "text": "exact ⟨Reg0.add hf0 hg0, f' + g', hf'.add hg',"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 414,
+      "name": "Reg0.smul_left",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Reg0.smul_left {T : ℝ} {φ : E3 → ℝ} (hφ : Continuous φ) {K : ℝ} {p : ℕ}\n    (hK : ∀ ξ, |φ ξ| ≤ K * (1 + ‖ξ‖) ^ p) {g : E3 × ℝ → C3} (hg : Reg0 T g) :\n    Reg0 T (fun q => φ q.1 • g q)",
+      "argument_source": " by\n  refine ⟨fun t ht => hφ.smul (hg.1 t ht), fun m => ?_⟩\n  obtain ⟨C, hC⟩ := hg.2 (m + p)\n  refine ⟨K * C, fun t ht ζ => ?_⟩\n  have h1 := hC t ht ζ\n  have h2 := hK ζ\n  simp only\n  rw [norm_smul, Real.norm_eq_abs]\n  have hw : 0 ≤ (1 + ‖ζ‖) ^ m := by positivity\n  calc |φ ζ| * ‖g (ζ, t)‖ * (1 + ‖ζ‖) ^ m\n      ≤ (K * (1 + ‖ζ‖) ^ p) * ‖g (ζ, t)‖ * (1 + ‖ζ‖) ^ m := by gcongr\n    _ = K * (‖g (ζ, t)‖ * (1 + ‖ζ‖) ^ (m + p)) := by ring\n    _ ≤ K * C := by\n        have hK0 : 0 ≤ K := by\n          have := hK 0\n          have h0 : (0 : ℝ) < (1 + ‖(0 : E3)‖) ^ p := by positivity\n          nlinarith [abs_nonneg (φ 0)]\n        gcongr\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "refine ⟨fun t ht => hφ.smul (hg.1 t ht), fun m => ?_⟩"
+        },
+        {
+          "line_offset": 2,
+          "text": "obtain ⟨C, hC⟩ := hg.2 (m + p)"
+        },
+        {
+          "line_offset": 3,
+          "text": "refine ⟨K * C, fun t ht ζ => ?_⟩"
+        },
+        {
+          "line_offset": 4,
+          "text": "have h1 := hC t ht ζ"
+        },
+        {
+          "line_offset": 5,
+          "text": "have h2 := hK ζ"
+        },
+        {
+          "line_offset": 6,
+          "text": "simp only"
+        },
+        {
+          "line_offset": 7,
+          "text": "rw [norm_smul, Real.norm_eq_abs]"
+        },
+        {
+          "line_offset": 8,
+          "text": "have hw : 0 ≤ (1 + ‖ζ‖) ^ m := by positivity"
+        },
+        {
+          "line_offset": 9,
+          "text": "calc |φ ζ| * ‖g (ζ, t)‖ * (1 + ‖ζ‖) ^ m"
+        },
+        {
+          "line_offset": 13,
+          "text": "have hK0 : 0 ≤ K := by"
+        },
+        {
+          "line_offset": 14,
+          "text": "have := hK 0"
+        },
+        {
+          "line_offset": 15,
+          "text": "have h0 : (0 : ℝ) < (1 + ‖(0 : E3)‖) ^ p := by positivity"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 435,
+      "name": "Suave.smul_left",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Suave.smul_left {T : ℝ} {φ : E3 → ℝ} (hφ : Continuous φ) {K : ℝ} {p : ℕ}\n    (hK : ∀ ξ, |φ ξ| ≤ K * (1 + ‖ξ‖) ^ p) :\n    ∀ {k : ℕ} {g : E3 × ℝ → C3}, Suave T k g → Suave T k (fun q => φ q.1 • g q)",
+      "argument_source": "\n  | 0, _, hg => Reg0.smul_left hφ hK hg\n  | _ + 1, _, hg => by\n    obtain ⟨hg0, g', hg', hd⟩ := hg\n    exact ⟨Reg0.smul_left hφ hK hg0, fun q => φ q.1 • g' q, Suave.smul_left hφ hK hg',\n      fun ξ t ht => (hd ξ t ht).const_smul (φ ξ)⟩\n\n/-! ### A forma bilinear projetada -/\n\n/-- `B(f, g)(ξ, t) = 𝐏(ξ)(−2πi N(f(·,t), g(·,t))(ξ))`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "| 0, _, hg => Reg0.smul_left hφ hK hg"
+        },
+        {
+          "line_offset": 2,
+          "text": "| _ + 1, _, hg => by"
+        },
+        {
+          "line_offset": 3,
+          "text": "obtain ⟨hg0, g', hg', hd⟩ := hg"
+        },
+        {
+          "line_offset": 4,
+          "text": "exact ⟨Reg0.smul_left hφ hK hg0, fun q => φ q.1 • g' q, Suave.smul_left hφ hK hg',"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 450,
+      "name": "Gv_eq_Bil",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Gv_eq_Bil (v : E3 × ℝ → C3) : Gv v = Bil v v",
+      "argument_source": " rfl\n",
+      "steps": [
+        {
+          "line_offset": 0,
+          "text": "rfl"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 452,
+      "name": "continuous_nl",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem continuous_nl {f g : E3 → C3} (hf : Continuous f) (hg : Continuous g) {A B : ℝ}\n    (hA : Cota 4 A f) (hB : Cota 4 B g) : Continuous (nl f g)",
+      "argument_source": " by\n  rw [continuous_iff_continuousAt]\n  intro ξ₀\n  unfold nl\n  refine continuousAt_of_dominated\n    (bound := fun η => (‖ξ₀‖ + 1) * (A * (B * ((1 + ‖η‖) ^ 4)⁻¹))) ?_ ?_ ?_ ?_\n  · exact Eventually.of_forall fun ξ => ((continuous_ip_comp hf ξ).smul hg).aestronglyMeasurable\n  · have hev : ∀ᶠ ξ in 𝓝 ξ₀, ‖ξ‖ < ‖ξ₀‖ + 1 :=\n      (continuous_norm.continuousAt).eventually (gt_mem_nhds (lt_add_one _))\n    filter_upwards [hev] with ξ hp\n    refine Eventually.of_forall fun η => ?_\n    rw [norm_smul]\n    have e1 := norm_ip_le ξ (f (ξ - η))\n    have e2 := hA.le (ξ - η)\n    have e3 := hB.le_inv η\n    have hA0 : 0 ≤ A := hA.nonneg\n    calc ‖ip ξ (f (ξ - η))‖ * ‖g η‖ ≤ (‖ξ‖ * ‖f (ξ - η)‖) * ‖g η‖ := by gcongr\n      _ ≤ ((‖ξ₀‖ + 1) * A) * (B * ((1 + ‖η‖) ^ 4)⁻¹) :=\n          mul_le_mul (mul_le_mul hp.le e2 (norm_nonneg _) (by positivity)) e3\n            (norm_nonneg _) (by positivity)\n      _ = (‖ξ₀‖ + 1) * (A * (B * ((1 + ‖η‖) ^ 4)⁻¹)) := by ring\n  · exact (((integrable_inv_pow le_rfl).const_mul B).const_mul A).const_mul _\n  · refine Eventually.of_forall fun η => ?_\n    have h1 : Continuous fun ξ : E3 => ((ξ, f (ξ - η)) : E3 × C3) :=\n      continuous_id.prodMk (hf.comp (by fun_prop))\n    exact ((continuous_ip.comp h1).smul continuous_const).continuousAt\n\n/-- `ξ ↦ 𝐏(ξ) N(ξ)` é contínua se `N` é contínua e `‖N(ξ)‖ ≤ |ξ| Q`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [continuous_iff_continuousAt]"
+        },
+        {
+          "line_offset": 2,
+          "text": "intro ξ₀"
+        },
+        {
+          "line_offset": 4,
+          "text": "refine continuousAt_of_dominated"
+        },
+        {
+          "line_offset": 6,
+          "text": "· exact Eventually.of_forall fun ξ => ((continuous_ip_comp hf ξ).smul hg).aestronglyMeasurable"
+        },
+        {
+          "line_offset": 7,
+          "text": "· have hev : ∀ᶠ ξ in 𝓝 ξ₀, ‖ξ‖ < ‖ξ₀‖ + 1 :="
+        },
+        {
+          "line_offset": 10,
+          "text": "refine Eventually.of_forall fun η => ?_"
+        },
+        {
+          "line_offset": 11,
+          "text": "rw [norm_smul]"
+        },
+        {
+          "line_offset": 12,
+          "text": "have e1 := norm_ip_le ξ (f (ξ - η))"
+        },
+        {
+          "line_offset": 13,
+          "text": "have e2 := hA.le (ξ - η)"
+        },
+        {
+          "line_offset": 14,
+          "text": "have e3 := hB.le_inv η"
+        },
+        {
+          "line_offset": 15,
+          "text": "have hA0 : 0 ≤ A := hA.nonneg"
+        },
+        {
+          "line_offset": 16,
+          "text": "calc ‖ip ξ (f (ξ - η))‖ * ‖g η‖ ≤ (‖ξ‖ * ‖f (ξ - η)‖) * ‖g η‖ := by gcongr"
+        },
+        {
+          "line_offset": 21,
+          "text": "· exact (((integrable_inv_pow le_rfl).const_mul B).const_mul A).const_mul _"
+        },
+        {
+          "line_offset": 22,
+          "text": "· refine Eventually.of_forall fun η => ?_"
+        },
+        {
+          "line_offset": 23,
+          "text": "have h1 : Continuous fun ξ : E3 => ((ξ, f (ξ - η)) : E3 × C3) :="
+        },
+        {
+          "line_offset": 25,
+          "text": "exact ((continuous_ip.comp h1).smul continuous_const).continuousAt"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 481,
+      "name": "continuous_leray_of",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem continuous_leray_of {N : E3 → C3} (hN : Continuous N) {Q : ℝ}\n    (hQ : ∀ ξ, ‖N ξ‖ ≤ ‖ξ‖ * Q) : Continuous fun ξ => leray ξ (N ξ)",
+      "argument_source": " by\n  rw [continuous_iff_continuousAt]\n  intro ξ₀\n  by_cases h0 : ξ₀ = 0\n  · subst h0\n    have hN0 : N 0 = 0 := by\n      have := hQ 0\n      simpa using this\n    rw [ContinuousAt, hN0, map_zero, tendsto_iff_norm_sub_tendsto_zero]\n    simp only [sub_zero]\n    refine squeeze_zero (fun ξ => norm_nonneg _) (fun ξ => (norm_leray_le ξ (N ξ)).trans (hQ ξ)) ?_\n    have : Tendsto (fun ξ : E3 => ‖ξ‖) (𝓝 0) (𝓝 0) := by\n      simpa using (continuous_norm (E := E3)).tendsto 0\n    simpa using this.mul_const Q\n  · have hL := continuousAt_leray h0 (N ξ₀)\n    have hg : ContinuousAt (fun ξ : E3 => ((ξ, N ξ) : E3 × C3)) ξ₀ :=\n      continuousAt_id.prodMk hN.continuousAt\n    have he : (fun ξ => leray ξ (N ξ)) =\n        (fun q : E3 × C3 => leray q.1 q.2) ∘ (fun ξ : E3 => ((ξ, N ξ) : E3 × C3)) := by\n      funext ξ\n      rfl\n    rw [he]\n    exact ContinuousAt.comp (g := fun q : E3 × C3 => leray q.1 q.2) hL hg\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [continuous_iff_continuousAt]"
+        },
+        {
+          "line_offset": 2,
+          "text": "intro ξ₀"
+        },
+        {
+          "line_offset": 3,
+          "text": "by_cases h0 : ξ₀ = 0"
+        },
+        {
+          "line_offset": 4,
+          "text": "· subst h0"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hN0 : N 0 = 0 := by"
+        },
+        {
+          "line_offset": 6,
+          "text": "have := hQ 0"
+        },
+        {
+          "line_offset": 7,
+          "text": "simpa using this"
+        },
+        {
+          "line_offset": 8,
+          "text": "rw [ContinuousAt, hN0, map_zero, tendsto_iff_norm_sub_tendsto_zero]"
+        },
+        {
+          "line_offset": 9,
+          "text": "simp only [sub_zero]"
+        },
+        {
+          "line_offset": 10,
+          "text": "refine squeeze_zero (fun ξ => norm_nonneg _) (fun ξ => (norm_leray_le ξ (N ξ)).trans (hQ ξ)) ?_"
+        },
+        {
+          "line_offset": 11,
+          "text": "have : Tendsto (fun ξ : E3 => ‖ξ‖) (𝓝 0) (𝓝 0) := by"
+        },
+        {
+          "line_offset": 12,
+          "text": "simpa using (continuous_norm (E := E3)).tendsto 0"
+        },
+        {
+          "line_offset": 13,
+          "text": "simpa using this.mul_const Q"
+        },
+        {
+          "line_offset": 14,
+          "text": "· have hL := continuousAt_leray h0 (N ξ₀)"
+        },
+        {
+          "line_offset": 15,
+          "text": "have hg : ContinuousAt (fun ξ : E3 => ((ξ, N ξ) : E3 × C3)) ξ₀ :="
+        },
+        {
+          "line_offset": 17,
+          "text": "have he : (fun ξ => leray ξ (N ξ)) ="
+        },
+        {
+          "line_offset": 20,
+          "text": "rfl"
+        },
+        {
+          "line_offset": 21,
+          "text": "rw [he]"
+        },
+        {
+          "line_offset": 22,
+          "text": "exact ContinuousAt.comp (g := fun q : E3 × C3 => leray q.1 q.2) hL hg"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 506,
+      "name": "norm_cI_nl_le",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_cI_nl_le {f g : E3 → C3} (hf : Continuous f) (hg : Continuous g) {A B : ℝ}\n    (hA : Cota 4 A f) (hB : Cota 4 B g) (ξ : E3) :\n    ‖cI • nl f g ξ‖ ≤ ‖ξ‖ * (2 * π * (32 * Kp 4 * A * B))",
+      "argument_source": " by\n  rw [norm_smul, norm_cI]\n  have h1 := norm_nl_le4 hf hg hA hB ξ\n  have h2 : 1 ≤ (1 + ‖ξ‖) ^ 4 := one_le_pow₀ (by linarith [norm_nonneg ξ])\n  have h3 : ‖nl f g ξ‖ ≤ ‖ξ‖ * (32 * Kp 4 * A * B) := by\n    nlinarith [norm_nonneg (nl f g ξ)]\n  calc 2 * π * ‖nl f g ξ‖ ≤ 2 * π * (‖ξ‖ * (32 * Kp 4 * A * B)) := by gcongr\n    _ = ‖ξ‖ * (2 * π * (32 * Kp 4 * A * B)) := by ring\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [norm_smul, norm_cI]"
+        },
+        {
+          "line_offset": 2,
+          "text": "have h1 := norm_nl_le4 hf hg hA hB ξ"
+        },
+        {
+          "line_offset": 3,
+          "text": "have h2 : 1 ≤ (1 + ‖ξ‖) ^ 4 := one_le_pow₀ (by linarith [norm_nonneg ξ])"
+        },
+        {
+          "line_offset": 4,
+          "text": "have h3 : ‖nl f g ξ‖ ≤ ‖ξ‖ * (32 * Kp 4 * A * B) := by"
+        },
+        {
+          "line_offset": 6,
+          "text": "calc 2 * π * ‖nl f g ξ‖ ≤ 2 * π * (‖ξ‖ * (32 * Kp 4 * A * B)) := by gcongr"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 517,
+      "name": "Reg0.bil",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Reg0.bil {T : ℝ} {f g : E3 × ℝ → C3} (hf : Reg0 T f) (hg : Reg0 T g) :\n    Reg0 T (Bil f g)",
+      "argument_source": " by\n  obtain ⟨A, hA⟩ := hf.2 4\n  obtain ⟨B, hB⟩ := hg.2 4\n  refine ⟨fun t ht => ?_, fun m => ?_⟩\n  · have hN := (continuous_nl (hf.1 t ht) (hg.1 t ht) (hA t ht) (hB t ht)).const_smul cI\n    exact continuous_leray_of hN (norm_cI_nl_le (hf.1 t ht) (hg.1 t ht) (hA t ht) (hB t ht))\n  · obtain ⟨Am, hAm⟩ := hf.2 (m + 1)\n    obtain ⟨Bm, hBm⟩ := hg.2 (m + 1)\n    refine ⟨2 * π * (2 ^ (m + 1) * Kp 4 * (Am * B + A * Bm)), fun t ht ξ => ?_⟩\n    have h1 := norm_nl_le (hf.1 t ht) (hg.1 t ht) (m + 1) (hA t ht) (hAm t ht) (hB t ht)\n      (hBm t ht) ξ\n    have hw : 0 < 1 + ‖ξ‖ := by positivity\n    have hQ0 : 0 ≤ 2 ^ (m + 1) * Kp 4 * (Am * B + A * Bm) := by\n      have := (hAm t ht).nonneg\n      have := (hBm t ht).nonneg\n      have := (hA t ht).nonneg\n      have := (hB t ht).nonneg\n      have := Kp_nonneg 4\n      positivity\n    have h2 : ‖nl (fun η => f (η, t)) (fun η => g (η, t)) ξ‖ * (1 + ‖ξ‖) ^ m ≤\n        2 ^ (m + 1) * Kp 4 * (Am * B + A * Bm) := by\n      rw [pow_succ] at h1\n      have h3 : ‖ξ‖ * (2 ^ (m + 1) * Kp 4 * (Am * B + A * Bm)) ≤\n          (1 + ‖ξ‖) * (2 ^ (m + 1) * Kp 4 * (Am * B + A * Bm)) := by\n        gcongr\n        linarith\n      have h4 : ‖nl (fun η => f (η, t)) (fun η => g (η, t)) ξ‖ * (1 + ‖ξ‖) ^ m * (1 + ‖ξ‖) ≤\n          (2 ^ (m + 1) * Kp 4 * (Am * B + A * Bm)) * (1 + ‖ξ‖) := by\n        rw [← mul_assoc] at h1\n        linarith\n      exact le_of_mul_le_mul_right h4 hw\n    simp only [Bil]\n    calc ‖leray ξ (cI • nl (fun η => f (η, t)) (fun η => g (η, t)) ξ)‖ * (1 + ‖ξ‖) ^ m\n        ≤ 2 * π * ‖nl (fun η => f (η, t)) (fun η => g (η, t)) ξ‖ * (1 + ‖ξ‖) ^ m := by\n          gcongr\n          have := norm_leray_smul_le ξ cI (nl (fun η => f (η, t)) (fun η => g (η, t)) ξ)\n          rwa [norm_cI] at this\n      _ = 2 * π * (‖nl (fun η => f (η, t)) (fun η => g (η, t)) ξ‖ * (1 + ‖ξ‖) ^ m) := by ring\n      _ ≤ 2 * π * (2 ^ (m + 1) * Kp 4 * (Am * B + A * Bm)) := by gcongr\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨A, hA⟩ := hf.2 4"
+        },
+        {
+          "line_offset": 2,
+          "text": "obtain ⟨B, hB⟩ := hg.2 4"
+        },
+        {
+          "line_offset": 3,
+          "text": "refine ⟨fun t ht => ?_, fun m => ?_⟩"
+        },
+        {
+          "line_offset": 4,
+          "text": "· have hN := (continuous_nl (hf.1 t ht) (hg.1 t ht) (hA t ht) (hB t ht)).const_smul cI"
+        },
+        {
+          "line_offset": 5,
+          "text": "exact continuous_leray_of hN (norm_cI_nl_le (hf.1 t ht) (hg.1 t ht) (hA t ht) (hB t ht))"
+        },
+        {
+          "line_offset": 6,
+          "text": "· obtain ⟨Am, hAm⟩ := hf.2 (m + 1)"
+        },
+        {
+          "line_offset": 7,
+          "text": "obtain ⟨Bm, hBm⟩ := hg.2 (m + 1)"
+        },
+        {
+          "line_offset": 8,
+          "text": "refine ⟨2 * π * (2 ^ (m + 1) * Kp 4 * (Am * B + A * Bm)), fun t ht ξ => ?_⟩"
+        },
+        {
+          "line_offset": 9,
+          "text": "have h1 := norm_nl_le (hf.1 t ht) (hg.1 t ht) (m + 1) (hA t ht) (hAm t ht) (hB t ht)"
+        },
+        {
+          "line_offset": 11,
+          "text": "have hw : 0 < 1 + ‖ξ‖ := by positivity"
+        },
+        {
+          "line_offset": 12,
+          "text": "have hQ0 : 0 ≤ 2 ^ (m + 1) * Kp 4 * (Am * B + A * Bm) := by"
+        },
+        {
+          "line_offset": 13,
+          "text": "have := (hAm t ht).nonneg"
+        },
+        {
+          "line_offset": 14,
+          "text": "have := (hBm t ht).nonneg"
+        },
+        {
+          "line_offset": 15,
+          "text": "have := (hA t ht).nonneg"
+        },
+        {
+          "line_offset": 16,
+          "text": "have := (hB t ht).nonneg"
+        },
+        {
+          "line_offset": 17,
+          "text": "have := Kp_nonneg 4"
+        },
+        {
+          "line_offset": 19,
+          "text": "have h2 : ‖nl (fun η => f (η, t)) (fun η => g (η, t)) ξ‖ * (1 + ‖ξ‖) ^ m ≤"
+        },
+        {
+          "line_offset": 21,
+          "text": "rw [pow_succ] at h1"
+        },
+        {
+          "line_offset": 22,
+          "text": "have h3 : ‖ξ‖ * (2 ^ (m + 1) * Kp 4 * (Am * B + A * Bm)) ≤"
+        },
+        {
+          "line_offset": 26,
+          "text": "have h4 : ‖nl (fun η => f (η, t)) (fun η => g (η, t)) ξ‖ * (1 + ‖ξ‖) ^ m * (1 + ‖ξ‖) ≤"
+        },
+        {
+          "line_offset": 28,
+          "text": "rw [← mul_assoc] at h1"
+        },
+        {
+          "line_offset": 30,
+          "text": "exact le_of_mul_le_mul_right h4 hw"
+        },
+        {
+          "line_offset": 31,
+          "text": "simp only [Bil]"
+        },
+        {
+          "line_offset": 32,
+          "text": "calc ‖leray ξ (cI • nl (fun η => f (η, t)) (fun η => g (η, t)) ξ)‖ * (1 + ‖ξ‖) ^ m"
+        },
+        {
+          "line_offset": 35,
+          "text": "have := norm_leray_smul_le ξ cI (nl (fun η => f (η, t)) (fun η => g (η, t)) ξ)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 558,
+      "name": "Bil_add_left",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Bil_add_left (f₁ f₂ g : E3 × ℝ → C3) {T : ℝ} (h₁ : Reg0 T f₁) (h₂ : Reg0 T f₂)\n    (hg : Reg0 T g) (q : E3 × ℝ) (hq : q.2 ∈ Icc 0 T) :\n    Bil f₁ g q + Bil f₂ g q = Bil (f₁ + f₂) g q",
+      "argument_source": " by\n  obtain ⟨A₁, hA₁⟩ := h₁.2 4\n  obtain ⟨A₂, hA₂⟩ := h₂.2 4\n  obtain ⟨B, hB⟩ := hg.2 4\n  simp only [Bil]\n  rw [← map_add, ← smul_add]\n  congr 2\n  unfold nl\n  rw [← integral_add (integrable_nl (h₁.1 _ hq) (hg.1 _ hq) (hA₁ _ hq) (hB _ hq) _)\n    (integrable_nl (h₂.1 _ hq) (hg.1 _ hq) (hA₂ _ hq) (hB _ hq) _)]\n  congr 1\n  funext η\n  simp [ip_add, add_smul]\n\n/-- **Derivada de `B(f, g)` em `t`** (regra do produto sob a integral). -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨A₁, hA₁⟩ := h₁.2 4"
+        },
+        {
+          "line_offset": 2,
+          "text": "obtain ⟨A₂, hA₂⟩ := h₂.2 4"
+        },
+        {
+          "line_offset": 3,
+          "text": "obtain ⟨B, hB⟩ := hg.2 4"
+        },
+        {
+          "line_offset": 4,
+          "text": "simp only [Bil]"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [← map_add, ← smul_add]"
+        },
+        {
+          "line_offset": 8,
+          "text": "rw [← integral_add (integrable_nl (h₁.1 _ hq) (hg.1 _ hq) (hA₁ _ hq) (hB _ hq) _)"
+        },
+        {
+          "line_offset": 12,
+          "text": "simp [ip_add, add_smul]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 575,
+      "name": "hasDerivWithinAt_Bil",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem hasDerivWithinAt_Bil {T : ℝ} {f g f' g' : E3 × ℝ → C3} (hf : Reg0 T f) (hg : Reg0 T g)\n    (hf' : Reg0 T f') (hg' : Reg0 T g')\n    (hdf : ∀ ξ, ∀ t ∈ Icc 0 T, HasDerivWithinAt (fun s => f (ξ, s)) (f' (ξ, t)) (Icc 0 T) t)\n    (hdg : ∀ ξ, ∀ t ∈ Icc 0 T, HasDerivWithinAt (fun s => g (ξ, s)) (g' (ξ, t)) (Icc 0 T) t)\n    (ξ : E3) {t : ℝ} (ht : t ∈ Icc 0 T) :\n    HasDerivWithinAt (fun s => Bil f g (ξ, s)) (Bil f' g (ξ, t) + Bil f g' (ξ, t)) (Icc 0 T) t",
+      "argument_source": " by\n  obtain ⟨A, hA⟩ := hf.2 4\n  obtain ⟨B, hB⟩ := hg.2 4\n  obtain ⟨A', hA'⟩ := hf'.2 4\n  obtain ⟨B', hB'⟩ := hg'.2 4\n  have hA0 : 0 ≤ A := (hA t ht).nonneg\n  have hB0 : 0 ≤ B := (hB t ht).nonneg\n  have hA'0 : 0 ≤ A' := (hA' t ht).nonneg\n  have hB'0 : 0 ≤ B' := (hB' t ht).nonneg\n  set F : ℝ → E3 → C3 := fun s η => ip ξ (f (ξ - η, s)) • g (η, s)\n  set F' : ℝ → E3 → C3 := fun s η =>\n    ip ξ (f' (ξ - η, s)) • g (η, s) + ip ξ (f (ξ - η, s)) • g' (η, s)\n  have hderiv : ∀ η, ∀ s ∈ Icc 0 T, HasDerivWithinAt (fun s => F s η) (F' s η) (Icc 0 T) s := by\n    intro η s hs\n    have h1 : HasDerivWithinAt (fun s => ip ξ (f (ξ - η, s))) (ip ξ (f' (ξ - η, s))) (Icc 0 T) s := by\n      have := ((ipL ξ).restrictScalars ℝ).hasFDerivAt.comp_hasDerivWithinAt s (hdf (ξ - η) s hs)\n      simpa [Function.comp_def, ipL_apply] using this\n    have h2 := h1.smul (hdg η s hs)\n    convert h2 using 1\n    simp only [F']\n    abel\n  have hb : Integrable fun η : E3 => ‖ξ‖ * ((A' * B + A * B') * ((1 + ‖η‖) ^ 4)⁻¹) :=\n    ((integrable_inv_pow (m := 4) le_rfl).const_mul _).const_mul _\n  have hbound : ∀ η, ∀ s ∈ Icc 0 T, ‖F' s η‖ ≤ ‖ξ‖ * ((A' * B + A * B') * ((1 + ‖η‖) ^ 4)⁻¹) := by\n    intro η s hs\n    simp only [F']\n    have e1 := norm_ip_le ξ (f' (ξ - η, s))\n    have e2 := norm_ip_le ξ (f (ξ - η, s))\n    have e3 := (hA' s hs).le (ξ - η)\n    have e4 := (hA s hs).le (ξ - η)\n    have e5 := (hB s hs).le_inv η\n    have e6 := (hB' s hs).le_inv η\n    have hinv : 0 ≤ ((1 + ‖η‖) ^ 4)⁻¹ := by positivity\n    calc ‖ip ξ (f' (ξ - η, s)) • g (η, s) + ip ξ (f (ξ - η, s)) • g' (η, s)‖\n        ≤ ‖ip ξ (f' (ξ - η, s))‖ * ‖g (η, s)‖ + ‖ip ξ (f (ξ - η, s))‖ * ‖g' (η, s)‖ := by\n          refine (norm_add_le _ _).trans ?_\n          rw [norm_smul, norm_smul]\n      _ ≤ (‖ξ‖ * A') * (B * ((1 + ‖η‖) ^ 4)⁻¹) + (‖ξ‖ * A) * (B' * ((1 + ‖η‖) ^ 4)⁻¹) := by\n          gcongr\n          · exact e1.trans (by gcongr)\n          · exact e2.trans (by gcongr)\n      _ = ‖ξ‖ * ((A' * B + A * B') * ((1 + ‖η‖) ^ 4)⁻¹) := by ring\n  have hmeas : ∀ s ∈ Icc 0 T, AEStronglyMeasurable (F s) := fun s hs =>\n    ((continuous_ip_comp (hf.1 s hs) ξ).smul (hg.1 s hs)).aestronglyMeasurable\n  have hint := integrable_nl (hf.1 t ht) (hg.1 t ht) (hA t ht) (hB t ht) ξ\n  have hI := hasDerivWithinAt_integral (convex_Icc 0 T) ht hmeas hint hb hderiv hbound\n  have hI1 := integrable_nl (hf'.1 t ht) (hg.1 t ht) (hA' t ht) (hB t ht) ξ\n  have hI2 := integrable_nl (hf.1 t ht) (hg'.1 t ht) (hA t ht) (hB' t ht) ξ\n  have hsum : ∫ η, F' t η = nl (fun η => f' (η, t)) (fun η => g (η, t)) ξ +\n      nl (fun η => f (η, t)) (fun η => g' (η, t)) ξ := by\n    simp only [F', nl]\n    exact integral_add hI1 hI2\n  rw [hsum] at hI\n  have hI' : HasDerivWithinAt (fun s => cI • ∫ η, F s η)\n      (cI • (nl (fun η => f' (η, t)) (fun η => g (η, t)) ξ +\n        nl (fun η => f (η, t)) (fun η => g' (η, t)) ξ)) (Icc 0 T) t := hI.const_smul cI\n  have hL := ((leray ξ).restrictScalars ℝ).hasFDerivAt.comp_hasDerivWithinAt t hI'\n  have key : (fun s => Bil f g (ξ, s)) =\n      (⇑((leray ξ).restrictScalars ℝ) ∘ fun s => cI • ∫ η, F s η) := by\n    funext s\n    rfl\n  rw [key]\n  convert hL using 1\n  simp [Bil, smul_add, map_add]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨A, hA⟩ := hf.2 4"
+        },
+        {
+          "line_offset": 2,
+          "text": "obtain ⟨B, hB⟩ := hg.2 4"
+        },
+        {
+          "line_offset": 3,
+          "text": "obtain ⟨A', hA'⟩ := hf'.2 4"
+        },
+        {
+          "line_offset": 4,
+          "text": "obtain ⟨B', hB'⟩ := hg'.2 4"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hA0 : 0 ≤ A := (hA t ht).nonneg"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hB0 : 0 ≤ B := (hB t ht).nonneg"
+        },
+        {
+          "line_offset": 7,
+          "text": "have hA'0 : 0 ≤ A' := (hA' t ht).nonneg"
+        },
+        {
+          "line_offset": 8,
+          "text": "have hB'0 : 0 ≤ B' := (hB' t ht).nonneg"
+        },
+        {
+          "line_offset": 9,
+          "text": "set F : ℝ → E3 → C3 := fun s η => ip ξ (f (ξ - η, s)) • g (η, s)"
+        },
+        {
+          "line_offset": 10,
+          "text": "set F' : ℝ → E3 → C3 := fun s η =>"
+        },
+        {
+          "line_offset": 12,
+          "text": "have hderiv : ∀ η, ∀ s ∈ Icc 0 T, HasDerivWithinAt (fun s => F s η) (F' s η) (Icc 0 T) s := by"
+        },
+        {
+          "line_offset": 13,
+          "text": "intro η s hs"
+        },
+        {
+          "line_offset": 14,
+          "text": "have h1 : HasDerivWithinAt (fun s => ip ξ (f (ξ - η, s))) (ip ξ (f' (ξ - η, s))) (Icc 0 T) s := by"
+        },
+        {
+          "line_offset": 15,
+          "text": "have := ((ipL ξ).restrictScalars ℝ).hasFDerivAt.comp_hasDerivWithinAt s (hdf (ξ - η) s hs)"
+        },
+        {
+          "line_offset": 16,
+          "text": "simpa [Function.comp_def, ipL_apply] using this"
+        },
+        {
+          "line_offset": 17,
+          "text": "have h2 := h1.smul (hdg η s hs)"
+        },
+        {
+          "line_offset": 19,
+          "text": "simp only [F']"
+        },
+        {
+          "line_offset": 21,
+          "text": "have hb : Integrable fun η : E3 => ‖ξ‖ * ((A' * B + A * B') * ((1 + ‖η‖) ^ 4)⁻¹) :="
+        },
+        {
+          "line_offset": 23,
+          "text": "have hbound : ∀ η, ∀ s ∈ Icc 0 T, ‖F' s η‖ ≤ ‖ξ‖ * ((A' * B + A * B') * ((1 + ‖η‖) ^ 4)⁻¹) := by"
+        },
+        {
+          "line_offset": 24,
+          "text": "intro η s hs"
+        },
+        {
+          "line_offset": 25,
+          "text": "simp only [F']"
+        },
+        {
+          "line_offset": 26,
+          "text": "have e1 := norm_ip_le ξ (f' (ξ - η, s))"
+        },
+        {
+          "line_offset": 27,
+          "text": "have e2 := norm_ip_le ξ (f (ξ - η, s))"
+        },
+        {
+          "line_offset": 28,
+          "text": "have e3 := (hA' s hs).le (ξ - η)"
+        },
+        {
+          "line_offset": 29,
+          "text": "have e4 := (hA s hs).le (ξ - η)"
+        },
+        {
+          "line_offset": 30,
+          "text": "have e5 := (hB s hs).le_inv η"
+        },
+        {
+          "line_offset": 31,
+          "text": "have e6 := (hB' s hs).le_inv η"
+        },
+        {
+          "line_offset": 32,
+          "text": "have hinv : 0 ≤ ((1 + ‖η‖) ^ 4)⁻¹ := by positivity"
+        },
+        {
+          "line_offset": 33,
+          "text": "calc ‖ip ξ (f' (ξ - η, s)) • g (η, s) + ip ξ (f (ξ - η, s)) • g' (η, s)‖"
+        },
+        {
+          "line_offset": 35,
+          "text": "refine (norm_add_le _ _).trans ?_"
+        },
+        {
+          "line_offset": 36,
+          "text": "rw [norm_smul, norm_smul]"
+        },
+        {
+          "line_offset": 39,
+          "text": "· exact e1.trans (by gcongr)"
+        },
+        {
+          "line_offset": 40,
+          "text": "· exact e2.trans (by gcongr)"
+        },
+        {
+          "line_offset": 42,
+          "text": "have hmeas : ∀ s ∈ Icc 0 T, AEStronglyMeasurable (F s) := fun s hs =>"
+        },
+        {
+          "line_offset": 44,
+          "text": "have hint := integrable_nl (hf.1 t ht) (hg.1 t ht) (hA t ht) (hB t ht) ξ"
+        },
+        {
+          "line_offset": 45,
+          "text": "have hI := hasDerivWithinAt_integral (convex_Icc 0 T) ht hmeas hint hb hderiv hbound"
+        },
+        {
+          "line_offset": 46,
+          "text": "have hI1 := integrable_nl (hf'.1 t ht) (hg.1 t ht) (hA' t ht) (hB t ht) ξ"
+        },
+        {
+          "line_offset": 47,
+          "text": "have hI2 := integrable_nl (hf.1 t ht) (hg'.1 t ht) (hA t ht) (hB' t ht) ξ"
+        },
+        {
+          "line_offset": 48,
+          "text": "have hsum : ∫ η, F' t η = nl (fun η => f' (η, t)) (fun η => g (η, t)) ξ +"
+        },
+        {
+          "line_offset": 50,
+          "text": "simp only [F', nl]"
+        },
+        {
+          "line_offset": 51,
+          "text": "exact integral_add hI1 hI2"
+        },
+        {
+          "line_offset": 52,
+          "text": "rw [hsum] at hI"
+        },
+        {
+          "line_offset": 53,
+          "text": "have hI' : HasDerivWithinAt (fun s => cI • ∫ η, F s η)"
+        },
+        {
+          "line_offset": 56,
+          "text": "have hL := ((leray ξ).restrictScalars ℝ).hasFDerivAt.comp_hasDerivWithinAt t hI'"
+        },
+        {
+          "line_offset": 57,
+          "text": "have key : (fun s => Bil f g (ξ, s)) ="
+        },
+        {
+          "line_offset": 60,
+          "text": "rfl"
+        },
+        {
+          "line_offset": 61,
+          "text": "rw [key]"
+        },
+        {
+          "line_offset": 63,
+          "text": "simp [Bil, smul_add, map_add]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 645,
+      "name": "Suave.bil",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Suave.bil {T : ℝ} : ∀ {k : ℕ} {f g : E3 × ℝ → C3}, Suave T k f → Suave T k g →\n    Suave T k (Bil f g)",
+      "argument_source": "\n  | 0, _, _, hf, hg => Reg0.bil hf hg\n  | _ + 1, f, g, hf, hg => by\n    obtain ⟨hf0, f', hf', hdf⟩ := hf\n    obtain ⟨hg0, g', hg', hdg⟩ := hg\n    refine ⟨Reg0.bil hf0 hg0, Bil f' g + Bil f g', ?_, ?_⟩\n    · exact (Suave.bil hf' (Suave.mono ⟨hg0, g', hg', hdg⟩)).add\n        (Suave.bil (Suave.mono ⟨hf0, f', hf', hdf⟩) hg')\n    · intro ξ t ht\n      exact hasDerivWithinAt_Bil hf0 hg0 hf'.reg0 hg'.reg0 hdf hdg ξ ht\n\n/-! ### A solução é suave em `t` -/\n\n/-- `φ_c(ξ) = −c|ξ|²`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "| 0, _, _, hf, hg => Reg0.bil hf hg"
+        },
+        {
+          "line_offset": 2,
+          "text": "| _ + 1, f, g, hf, hg => by"
+        },
+        {
+          "line_offset": 3,
+          "text": "obtain ⟨hf0, f', hf', hdf⟩ := hf"
+        },
+        {
+          "line_offset": 4,
+          "text": "obtain ⟨hg0, g', hg', hdg⟩ := hg"
+        },
+        {
+          "line_offset": 5,
+          "text": "refine ⟨Reg0.bil hf0 hg0, Bil f' g + Bil f g', ?_, ?_⟩"
+        },
+        {
+          "line_offset": 6,
+          "text": "· exact (Suave.bil hf' (Suave.mono ⟨hg0, g', hg', hdg⟩)).add"
+        },
+        {
+          "line_offset": 8,
+          "text": "· intro ξ t ht"
+        },
+        {
+          "line_offset": 9,
+          "text": "exact hasDerivWithinAt_Bil hf0 hg0 hf'.reg0 hg'.reg0 hdf hdg ξ ht"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 662,
+      "name": "continuous_phiC",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem continuous_phiC (c : ℝ) : Continuous (phiC c)",
+      "argument_source": " by\n  unfold phiC\n  fun_prop\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 666,
+      "name": "abs_phiC_le",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem abs_phiC_le {c : ℝ} (hc : 0 ≤ c) (ξ : E3) : |phiC c ξ| ≤ c * (1 + ‖ξ‖) ^ 2",
+      "argument_source": " by\n  unfold phiC\n  rw [abs_neg, abs_of_nonneg (by positivity)]\n  have : ‖ξ‖ ^ 2 ≤ (1 + ‖ξ‖) ^ 2 := by\n    have := norm_nonneg ξ\n    nlinarith\n  exact mul_le_mul_of_nonneg_left this hc\n\n/-- A derivada temporal: `∂ₜv = −c|ξ|² v + B(v, v)`. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "rw [abs_neg, abs_of_nonneg (by positivity)]"
+        },
+        {
+          "line_offset": 3,
+          "text": "have : ‖ξ‖ ^ 2 ≤ (1 + ‖ξ‖) ^ 2 := by"
+        },
+        {
+          "line_offset": 4,
+          "text": "have := norm_nonneg ξ"
+        },
+        {
+          "line_offset": 6,
+          "text": "exact mul_le_mul_of_nonneg_left this hc"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 679,
+      "name": "sol_hasDerivWithinAt",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem sol_hasDerivWithinAt {D : Dado} {T : ℝ} {v : E3 × ℝ → C3} (hv : Sol D T v) (ξ : E3)\n    {t : ℝ} (ht : t ∈ Icc 0 T) :\n    HasDerivWithinAt (fun s => v (ξ, s)) (dv D.c v (ξ, t)) (Icc 0 T) t",
+      "argument_source": " by\n  obtain ⟨R, hR⟩ := hv.cota\n  set a := D.c * ‖ξ‖ ^ 2\n  set G : ℝ → C3 := fun r => Gv v (ξ, r)\n  have hG : Continuous G := by\n    have h1 : Continuous fun r : ℝ => ((ξ, r) : E3 × ℝ) := continuous_const.prodMk continuous_id\n    exact (continuous_Bq_param hv.cont hR).comp h1\n  set u : ℝ → C3 := fun s => exp (-(a * s)) • (D.v₀ ξ + ∫ r in (0 : ℝ)..s, exp (a * r) • G r)\n  have hu : ∀ s, hk D.c ξ s • D.v₀ ξ + Iduh D.c (Gv v) ξ s = u s := by\n    intro s\n    simp only [u, Iduh, smul_add]\n    congr 1\n    rw [← intervalIntegral.integral_smul]\n    congr 1\n    funext r\n    rw [smul_smul, ← exp_add]\n    simp only [hk, a]\n    congr 2\n    ring\n  have hcont : Continuous fun r : ℝ => exp (a * r) • G r := by\n    have : Continuous fun r : ℝ => exp (a * r) := by fun_prop\n    exact this.smul hG\n  have h1 : HasDerivAt (fun s => exp (-(a * s))) (-a * exp (-(a * t))) t := by\n    have h0 : HasDerivAt (fun s => -(a * s)) (-a) t := by\n      have h00 : HasDerivAt (fun s => -a * s) (-a) t := by\n        simpa using (hasDerivAt_id t).const_mul (-a)\n      convert h00 using 1\n      funext s\n      ring\n    have := h0.exp\n    convert this using 1\n    ring\n  have h2 : HasDerivAt (fun s => ∫ r in (0 : ℝ)..s, exp (a * r) • G r) (exp (a * t) • G t) t :=\n    intervalIntegral.integral_hasDerivAt_right (hcont.intervalIntegrable _ _)\n      (hcont.stronglyMeasurableAtFilter _ _) hcont.continuousAt\n  have h3 := h1.smul (h2.const_add (D.v₀ ξ))\n  have hval : (exp (-(a * t)) • (exp (a * t) • G t) +\n      (-a * exp (-(a * t))) • (D.v₀ ξ + ∫ r in (0 : ℝ)..t, exp (a * r) • G r)) =\n      dv D.c v (ξ, t) := by\n    have hut : u t = v (ξ, t) := by rw [← hu, hv.eq_of_mem ht]\n    rw [smul_smul, ← exp_add, show -(a * t) + a * t = 0 by ring, exp_zero, one_smul, mul_smul]\n    change G t + (-a) • u t = _\n    rw [hut]\n    simp only [dv, Pi.add_apply, phiC, G, Gv_eq_Bil, a]\n    rw [add_comm]\n  rw [hval] at h3\n  refine h3.hasDerivWithinAt.congr (fun s hs => ?_) ?_\n  · show v (ξ, s) = u s\n    rw [hv.eq_of_mem hs, hu]\n  · show v (ξ, t) = u t\n    rw [hv.eq_of_mem ht, hu]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨R, hR⟩ := hv.cota"
+        },
+        {
+          "line_offset": 2,
+          "text": "set a := D.c * ‖ξ‖ ^ 2"
+        },
+        {
+          "line_offset": 3,
+          "text": "set G : ℝ → C3 := fun r => Gv v (ξ, r)"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hG : Continuous G := by"
+        },
+        {
+          "line_offset": 5,
+          "text": "have h1 : Continuous fun r : ℝ => ((ξ, r) : E3 × ℝ) := continuous_const.prodMk continuous_id"
+        },
+        {
+          "line_offset": 6,
+          "text": "exact (continuous_Bq_param hv.cont hR).comp h1"
+        },
+        {
+          "line_offset": 7,
+          "text": "set u : ℝ → C3 := fun s => exp (-(a * s)) • (D.v₀ ξ + ∫ r in (0 : ℝ)..s, exp (a * r) • G r)"
+        },
+        {
+          "line_offset": 8,
+          "text": "have hu : ∀ s, hk D.c ξ s • D.v₀ ξ + Iduh D.c (Gv v) ξ s = u s := by"
+        },
+        {
+          "line_offset": 9,
+          "text": "intro s"
+        },
+        {
+          "line_offset": 10,
+          "text": "simp only [u, Iduh, smul_add]"
+        },
+        {
+          "line_offset": 12,
+          "text": "rw [← intervalIntegral.integral_smul]"
+        },
+        {
+          "line_offset": 15,
+          "text": "rw [smul_smul, ← exp_add]"
+        },
+        {
+          "line_offset": 16,
+          "text": "simp only [hk, a]"
+        },
+        {
+          "line_offset": 19,
+          "text": "have hcont : Continuous fun r : ℝ => exp (a * r) • G r := by"
+        },
+        {
+          "line_offset": 20,
+          "text": "have : Continuous fun r : ℝ => exp (a * r) := by fun_prop"
+        },
+        {
+          "line_offset": 21,
+          "text": "exact this.smul hG"
+        },
+        {
+          "line_offset": 22,
+          "text": "have h1 : HasDerivAt (fun s => exp (-(a * s))) (-a * exp (-(a * t))) t := by"
+        },
+        {
+          "line_offset": 23,
+          "text": "have h0 : HasDerivAt (fun s => -(a * s)) (-a) t := by"
+        },
+        {
+          "line_offset": 24,
+          "text": "have h00 : HasDerivAt (fun s => -a * s) (-a) t := by"
+        },
+        {
+          "line_offset": 25,
+          "text": "simpa using (hasDerivAt_id t).const_mul (-a)"
+        },
+        {
+          "line_offset": 29,
+          "text": "have := h0.exp"
+        },
+        {
+          "line_offset": 32,
+          "text": "have h2 : HasDerivAt (fun s => ∫ r in (0 : ℝ)..s, exp (a * r) • G r) (exp (a * t) • G t) t :="
+        },
+        {
+          "line_offset": 35,
+          "text": "have h3 := h1.smul (h2.const_add (D.v₀ ξ))"
+        },
+        {
+          "line_offset": 36,
+          "text": "have hval : (exp (-(a * t)) • (exp (a * t) • G t) +"
+        },
+        {
+          "line_offset": 39,
+          "text": "have hut : u t = v (ξ, t) := by rw [← hu, hv.eq_of_mem ht]"
+        },
+        {
+          "line_offset": 40,
+          "text": "rw [smul_smul, ← exp_add, show -(a * t) + a * t = 0 by ring, exp_zero, one_smul, mul_smul]"
+        },
+        {
+          "line_offset": 41,
+          "text": "change G t + (-a) • u t = _"
+        },
+        {
+          "line_offset": 42,
+          "text": "rw [hut]"
+        },
+        {
+          "line_offset": 43,
+          "text": "simp only [dv, Pi.add_apply, phiC, G, Gv_eq_Bil, a]"
+        },
+        {
+          "line_offset": 44,
+          "text": "rw [add_comm]"
+        },
+        {
+          "line_offset": 45,
+          "text": "rw [hval] at h3"
+        },
+        {
+          "line_offset": 46,
+          "text": "refine h3.hasDerivWithinAt.congr (fun s hs => ?_) ?_"
+        },
+        {
+          "line_offset": 47,
+          "text": "· show v (ξ, s) = u s"
+        },
+        {
+          "line_offset": 48,
+          "text": "rw [hv.eq_of_mem hs, hu]"
+        },
+        {
+          "line_offset": 49,
+          "text": "· show v (ξ, t) = u t"
+        },
+        {
+          "line_offset": 50,
+          "text": "rw [hv.eq_of_mem ht, hu]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 733,
+      "name": "sol_reg0",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem sol_reg0 {D : Dado} {T : ℝ} (hT : 0 ≤ T) {v : E3 × ℝ → C3} (hv : Sol D T v)\n    (hv₀ : ∀ m : ℕ, ∃ M, Cota m M D.v₀) : Reg0 T v",
+      "argument_source": " by\n  obtain ⟨R, hR⟩ := hv.cota\n  refine ⟨fun t _ => hv.cont.comp (continuous_id.prodMk continuous_const), fun m => ?_⟩\n  obtain ⟨M, hM⟩ := hv₀ m\n  obtain ⟨C, hC⟩ := persist hT hv hR m hM\n  exact ⟨C, fun t _ => hC t⟩\n\n/-- **A solução de Duhamel é `C^∞` em `t` dentro de `[0, T]`**, com todas as derivadas contínuas em\n`ξ` e com cotas de todos os pesos. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨R, hR⟩ := hv.cota"
+        },
+        {
+          "line_offset": 2,
+          "text": "refine ⟨fun t _ => hv.cont.comp (continuous_id.prodMk continuous_const), fun m => ?_⟩"
+        },
+        {
+          "line_offset": 3,
+          "text": "obtain ⟨M, hM⟩ := hv₀ m"
+        },
+        {
+          "line_offset": 4,
+          "text": "obtain ⟨C, hC⟩ := persist hT hv hR m hM"
+        },
+        {
+          "line_offset": 5,
+          "text": "exact ⟨C, fun t _ => hC t⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSRegular.lean",
+      "line": 743,
+      "name": "sol_suave",
+      "sha": "18b1ca52b260d8a3fd27247f43a6d64a6a351a79",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem sol_suave {D : Dado} {T : ℝ} (hT : 0 ≤ T) {v : E3 × ℝ → C3} (hv : Sol D T v)\n    (hv₀ : ∀ m : ℕ, ∃ M, Cota m M D.v₀) : ∀ k, Suave T k v",
+      "argument_source": "\n  | 0 => sol_reg0 hT hv hv₀\n  | k + 1 => by\n    have ih := sol_suave hT hv hv₀ k\n    refine ⟨sol_reg0 hT hv hv₀, dv D.c v, ?_, fun ξ t ht => sol_hasDerivWithinAt hv ξ ht⟩\n    exact (Suave.smul_left (continuous_phiC D.c) (abs_phiC_le D.hc.le) ih).add (Suave.bil ih ih)\n\nend ATK.NSRegular\n\n#print axioms ATK.NSRegular.conv_bound_W\n#print axioms ATK.NSRegular.norm_nl_le_W\n#print axioms ATK.NSRegular.Wt\n#print axioms ATK.NSRegular.Wt_nonneg\n#print axioms ATK.NSRegular.Wt_le_pow\n#print axioms ATK.NSRegular.Wt_le_L\n#print axioms ATK.NSRegular.Wt_of_le\n#print axioms ATK.NSRegular.Wt_peetre\n#print axioms ATK.NSRegular.kernel_exp_bound\n#print axioms ATK.NSRegular.norm_Iduh_le_exp\n#print axioms ATK.NSPicard.Sol.congela\n#print axioms ATK.NSPicard.Sol.eq_of_mem\n#print axioms ATK.NSRegular.persist\n#print axioms ATK.NSRegular.hasDerivWithinAt_integral\n#print axioms ATK.NSRegular.Reg0\n#print axioms ATK.NSRegular.Suave\n#print axioms ATK.NSRegular.Suave.reg0\n#print axioms ATK.NSRegular.Suave.mono\n#print axioms ATK.NSRegular.Reg0.add\n#print axioms ATK.NSRegular.Suave.add\n#print axioms ATK.NSRegular.Reg0.smul_left\n#print axioms ATK.NSRegular.Suave.smul_left\n#print axioms ATK.NSRegular.Bil\n#print axioms ATK.NSRegular.Gv_eq_Bil\n#print axioms ATK.NSRegular.continuous_nl\n#print axioms ATK.NSRegular.continuous_leray_of\n#print axioms ATK.NSRegular.norm_cI_nl_le\n#print axioms ATK.NSRegular.Reg0.bil\n#print axioms ATK.NSRegular.Bil_add_left\n#print axioms ATK.NSRegular.hasDerivWithinAt_Bil\n#print axioms ATK.NSRegular.Suave.bil\n#print axioms ATK.NSRegular.phiC\n#print axioms ATK.NSRegular.continuous_phiC\n#print axioms ATK.NSRegular.abs_phiC_le\n#print axioms ATK.NSRegular.dv\n#print axioms ATK.NSRegular.sol_hasDerivWithinAt\n#print axioms ATK.NSRegular.sol_reg0\n#print axioms ATK.NSRegular.sol_suave\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "| 0 => sol_reg0 hT hv hv₀"
+        },
+        {
+          "line_offset": 2,
+          "text": "| k + 1 => by"
+        },
+        {
+          "line_offset": 3,
+          "text": "have ih := sol_suave hT hv hv₀ k"
+        },
+        {
+          "line_offset": 4,
+          "text": "refine ⟨sol_reg0 hT hv hv₀, dv D.c v, ?_, fun ξ t ht => sol_hasDerivWithinAt hv ξ ht⟩"
+        },
+        {
+          "line_offset": 5,
+          "text": "exact (Suave.smul_left (continuous_phiC D.c) (abs_phiC_le D.hc.le) ih).add (Suave.bil ih ih)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 37,
+      "name": "Cota.nonneg",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Cota.nonneg {m : ℕ} {A : ℝ} {f : E3 → C3} (h : Cota m A f) : 0 ≤ A",
+      "argument_source": "\n  le_trans (by positivity) (h 0)\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 40,
+      "name": "Cota.le",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Cota.le {m : ℕ} {A : ℝ} {f : E3 → C3} (h : Cota m A f) (ζ : E3) : ‖f ζ‖ ≤ A",
+      "argument_source": " by\n  have h1 : 1 ≤ (1 + ‖ζ‖) ^ m := one_le_pow₀ (by linarith [norm_nonneg ζ])\n  have := h ζ\n  nlinarith [norm_nonneg (f ζ)]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have h1 : 1 ≤ (1 + ‖ζ‖) ^ m := one_le_pow₀ (by linarith [norm_nonneg ζ])"
+        },
+        {
+          "line_offset": 2,
+          "text": "have := h ζ"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 45,
+      "name": "Cota.le_inv",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Cota.le_inv {m : ℕ} {A : ℝ} {f : E3 → C3} (h : Cota m A f) (ζ : E3) :\n    ‖f ζ‖ ≤ A * ((1 + ‖ζ‖) ^ m)⁻¹",
+      "argument_source": "\n  le_of_mul_le (f := fun ζ => ‖f ζ‖) h ζ\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 49,
+      "name": "Cota.sub",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Cota.sub {m : ℕ} {A B : ℝ} {f g : E3 → C3} (hf : Cota m A f) (hg : Cota m B g) :\n    Cota m (A + B) (f - g)",
+      "argument_source": " by\n  intro ζ\n  have := norm_sub_le (f ζ) (g ζ)\n  have h1 := hf ζ\n  have h2 := hg ζ\n  simp only [Pi.sub_apply]\n  nlinarith [show (0 : ℝ) ≤ (1 + ‖ζ‖) ^ m by positivity]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "intro ζ"
+        },
+        {
+          "line_offset": 2,
+          "text": "have := norm_sub_le (f ζ) (g ζ)"
+        },
+        {
+          "line_offset": 3,
+          "text": "have h1 := hf ζ"
+        },
+        {
+          "line_offset": 4,
+          "text": "have h2 := hg ζ"
+        },
+        {
+          "line_offset": 5,
+          "text": "simp only [Pi.sub_apply]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 58,
+      "name": "Cota.mono",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Cota.mono {m : ℕ} {A B : ℝ} {f : E3 → C3} (hf : Cota m A f) (h : A ≤ B) : Cota m B f",
+      "argument_source": "\n  fun ζ => (hf ζ).trans h\n\n/-! ### A convolução não linear -/\n\n/-- `N(f, g)(ξ) = ∫ (ξ · f(ξ−η)) g(η) dη`. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 66,
+      "name": "continuous_ip_comp",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem continuous_ip_comp {f : E3 → C3} (hf : Continuous f) (ξ : E3) :\n    Continuous fun η => ip ξ (f (ξ - η))",
+      "argument_source": " by\n  have : (fun η => ip ξ (f (ξ - η))) = fun η => ipL ξ (f (ξ - η)) := by\n    funext η\n    rw [ipL_apply]\n  rw [this]\n  exact (ipL ξ).continuous.comp (hf.comp (continuous_const.sub continuous_id))\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have : (fun η => ip ξ (f (ξ - η))) = fun η => ipL ξ (f (ξ - η)) := by"
+        },
+        {
+          "line_offset": 3,
+          "text": "rw [ipL_apply]"
+        },
+        {
+          "line_offset": 4,
+          "text": "rw [this]"
+        },
+        {
+          "line_offset": 5,
+          "text": "exact (ipL ξ).continuous.comp (hf.comp (continuous_const.sub continuous_id))"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 74,
+      "name": "integrable_nl",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integrable_nl {f g : E3 → C3} (hf : Continuous f) (hg : Continuous g) {A B : ℝ}\n    (hA : Cota 4 A f) (hB : Cota 4 B g) (ξ : E3) :\n    Integrable (fun η => ip ξ (f (ξ - η)) • g η)",
+      "argument_source": " by\n  have hs := integrable_conv (f := fun ζ => ‖f ζ‖) (g := fun ζ => ‖g ζ‖)\n    hf.norm.aestronglyMeasurable hg.norm.aestronglyMeasurable (fun _ => norm_nonneg _)\n    (fun _ => norm_nonneg _) hA hB ξ\n  refine (hs.const_mul ‖ξ‖).mono' ((continuous_ip_comp hf ξ).smul hg).aestronglyMeasurable\n    (Eventually.of_forall fun η => ?_)\n  rw [norm_smul]\n  calc ‖ip ξ (f (ξ - η))‖ * ‖g η‖ ≤ ‖ξ‖ * ‖f (ξ - η)‖ * ‖g η‖ := by\n        gcongr\n        exact norm_ip_le _ _\n    _ = ‖ξ‖ * (‖f (ξ - η)‖ * ‖g η‖) := by ring\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hs := integrable_conv (f := fun ζ => ‖f ζ‖) (g := fun ζ => ‖g ζ‖)"
+        },
+        {
+          "line_offset": 4,
+          "text": "refine (hs.const_mul ‖ξ‖).mono' ((continuous_ip_comp hf ξ).smul hg).aestronglyMeasurable"
+        },
+        {
+          "line_offset": 6,
+          "text": "rw [norm_smul]"
+        },
+        {
+          "line_offset": 7,
+          "text": "calc ‖ip ξ (f (ξ - η))‖ * ‖g η‖ ≤ ‖ξ‖ * ‖f (ξ - η)‖ * ‖g η‖ := by"
+        },
+        {
+          "line_offset": 9,
+          "text": "exact norm_ip_le _ _"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 88,
+      "name": "norm_nl_le_conv",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_nl_le_conv {f g : E3 → C3} (hf : Continuous f) (hg : Continuous g) {A B : ℝ}\n    (hA : Cota 4 A f) (hB : Cota 4 B g) (ξ : E3) :\n    ‖nl f g ξ‖ ≤ ‖ξ‖ * ∫ η, ‖f (ξ - η)‖ * ‖g η‖",
+      "argument_source": " by\n  have hs := integrable_conv (f := fun ζ => ‖f ζ‖) (g := fun ζ => ‖g ζ‖)\n    hf.norm.aestronglyMeasurable hg.norm.aestronglyMeasurable (fun _ => norm_nonneg _)\n    (fun _ => norm_nonneg _) hA hB ξ\n  unfold nl\n  calc ‖∫ η, ip ξ (f (ξ - η)) • g η‖ ≤ ∫ η, ‖ip ξ (f (ξ - η)) • g η‖ :=\n        norm_integral_le_integral_norm _\n    _ ≤ ∫ η, ‖ξ‖ * (‖f (ξ - η)‖ * ‖g η‖) := by\n        refine integral_mono (integrable_nl hf hg hA hB ξ).norm (hs.const_mul _) fun η => ?_\n        simp only\n        rw [norm_smul]\n        calc ‖ip ξ (f (ξ - η))‖ * ‖g η‖ ≤ ‖ξ‖ * ‖f (ξ - η)‖ * ‖g η‖ := by\n              gcongr\n              exact norm_ip_le _ _\n          _ = ‖ξ‖ * (‖f (ξ - η)‖ * ‖g η‖) := by ring\n    _ = ‖ξ‖ * ∫ η, ‖f (ξ - η)‖ * ‖g η‖ := integral_const_mul _ _\n\n/-- **Cota mansa de `N`** com peso `m`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hs := integrable_conv (f := fun ζ => ‖f ζ‖) (g := fun ζ => ‖g ζ‖)"
+        },
+        {
+          "line_offset": 5,
+          "text": "calc ‖∫ η, ip ξ (f (ξ - η)) • g η‖ ≤ ∫ η, ‖ip ξ (f (ξ - η)) • g η‖ :="
+        },
+        {
+          "line_offset": 8,
+          "text": "refine integral_mono (integrable_nl hf hg hA hB ξ).norm (hs.const_mul _) fun η => ?_"
+        },
+        {
+          "line_offset": 9,
+          "text": "simp only"
+        },
+        {
+          "line_offset": 10,
+          "text": "rw [norm_smul]"
+        },
+        {
+          "line_offset": 11,
+          "text": "calc ‖ip ξ (f (ξ - η))‖ * ‖g η‖ ≤ ‖ξ‖ * ‖f (ξ - η)‖ * ‖g η‖ := by"
+        },
+        {
+          "line_offset": 13,
+          "text": "exact norm_ip_le _ _"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 108,
+      "name": "norm_nl_le",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_nl_le {f g : E3 → C3} (hf : Continuous f) (hg : Continuous g) (m : ℕ)\n    {A₄ Am B₄ Bm : ℝ} (hA₄ : Cota 4 A₄ f) (hAm : Cota m Am f) (hB₄ : Cota 4 B₄ g)\n    (hBm : Cota m Bm g) (ξ : E3) :\n    ‖nl f g ξ‖ * (1 + ‖ξ‖) ^ m ≤ ‖ξ‖ * (2 ^ m * Kp 4 * (Am * B₄ + A₄ * Bm))",
+      "argument_source": " by\n  have hc := conv_bound (f := fun ζ => ‖f ζ‖) (g := fun ζ => ‖g ζ‖)\n    hf.norm.aestronglyMeasurable hg.norm.aestronglyMeasurable (fun _ => norm_nonneg _)\n    (fun _ => norm_nonneg _) m hA₄ hAm hB₄ hBm ξ\n  have h1 := norm_nl_le_conv hf hg hA₄ hB₄ ξ\n  calc ‖nl f g ξ‖ * (1 + ‖ξ‖) ^ m ≤ (‖ξ‖ * ∫ η, ‖f (ξ - η)‖ * ‖g η‖) * (1 + ‖ξ‖) ^ m := by\n        gcongr\n    _ = ‖ξ‖ * ((∫ η, ‖f (ξ - η)‖ * ‖g η‖) * (1 + ‖ξ‖) ^ m) := by ring\n    _ ≤ ‖ξ‖ * (2 ^ m * Kp 4 * (Am * B₄ + A₄ * Bm)) := by gcongr\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hc := conv_bound (f := fun ζ => ‖f ζ‖) (g := fun ζ => ‖g ζ‖)"
+        },
+        {
+          "line_offset": 4,
+          "text": "have h1 := norm_nl_le_conv hf hg hA₄ hB₄ ξ"
+        },
+        {
+          "line_offset": 5,
+          "text": "calc ‖nl f g ξ‖ * (1 + ‖ξ‖) ^ m ≤ (‖ξ‖ * ∫ η, ‖f (ξ - η)‖ * ‖g η‖) * (1 + ‖ξ‖) ^ m := by"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 121,
+      "name": "norm_nl_le4",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_nl_le4 {f g : E3 → C3} (hf : Continuous f) (hg : Continuous g) {A B : ℝ}\n    (hA : Cota 4 A f) (hB : Cota 4 B g) (ξ : E3) :\n    ‖nl f g ξ‖ * (1 + ‖ξ‖) ^ 4 ≤ ‖ξ‖ * (32 * Kp 4 * A * B)",
+      "argument_source": " by\n  have := norm_nl_le hf hg 4 hA hA hB hB ξ\n  calc ‖nl f g ξ‖ * (1 + ‖ξ‖) ^ 4 ≤ ‖ξ‖ * (2 ^ 4 * Kp 4 * (A * B + A * B)) := this\n    _ = ‖ξ‖ * (32 * Kp 4 * A * B) := by ring\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have := norm_nl_le hf hg 4 hA hA hB hB ξ"
+        },
+        {
+          "line_offset": 2,
+          "text": "calc ‖nl f g ξ‖ * (1 + ‖ξ‖) ^ 4 ≤ ‖ξ‖ * (2 ^ 4 * Kp 4 * (A * B + A * B)) := this"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 128,
+      "name": "nl_sub_left",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem nl_sub_left {f₁ f₂ g : E3 → C3} (hf₁ : Continuous f₁) (hf₂ : Continuous f₂)\n    (hg : Continuous g) {A₁ A₂ B : ℝ} (h₁ : Cota 4 A₁ f₁) (h₂ : Cota 4 A₂ f₂) (hB : Cota 4 B g)\n    (ξ : E3) : nl (f₁ - f₂) g ξ = nl f₁ g ξ - nl f₂ g ξ",
+      "argument_source": " by\n  unfold nl\n  rw [← integral_sub (integrable_nl hf₁ hg h₁ hB ξ) (integrable_nl hf₂ hg h₂ hB ξ)]\n  congr 1\n  funext η\n  simp [ip_sub, sub_smul]\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "rw [← integral_sub (integrable_nl hf₁ hg h₁ hB ξ) (integrable_nl hf₂ hg h₂ hB ξ)]"
+        },
+        {
+          "line_offset": 5,
+          "text": "simp [ip_sub, sub_smul]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 137,
+      "name": "nl_sub_right",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem nl_sub_right {f g₁ g₂ : E3 → C3} (hf : Continuous f) (hg₁ : Continuous g₁)\n    (hg₂ : Continuous g₂) {A B₁ B₂ : ℝ} (hA : Cota 4 A f) (h₁ : Cota 4 B₁ g₁) (h₂ : Cota 4 B₂ g₂)\n    (ξ : E3) : nl f (g₁ - g₂) ξ = nl f g₁ ξ - nl f g₂ ξ",
+      "argument_source": " by\n  unfold nl\n  rw [← integral_sub (integrable_nl hf hg₁ hA h₁ ξ) (integrable_nl hf hg₂ hA h₂ ξ)]\n  congr 1\n  funext η\n  simp [smul_sub]\n\n/-- `N(f,f) − N(h,h) = N(f−h, f) + N(h, f−h)`. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "rw [← integral_sub (integrable_nl hf hg₁ hA h₁ ξ) (integrable_nl hf hg₂ hA h₂ ξ)]"
+        },
+        {
+          "line_offset": 5,
+          "text": "simp [smul_sub]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 147,
+      "name": "nl_sub_nl",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem nl_sub_nl {f h : E3 → C3} (hf : Continuous f) (hh : Continuous h) {A B : ℝ}\n    (hA : Cota 4 A f) (hB : Cota 4 B h) (ξ : E3) :\n    nl f f ξ - nl h h ξ = nl (f - h) f ξ + nl h (f - h) ξ",
+      "argument_source": " by\n  rw [nl_sub_left hf hh hf hA hB hA, nl_sub_right hh hf hh hB hA hB]\n  abel\n\n/-! ### A não linearidade projetada -/\n\n/-- A constante `−2πi`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [nl_sub_left hf hh hf hA hB hA, nl_sub_right hh hf hh hB hA hB]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 158,
+      "name": "norm_cI",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_cI : ‖cI‖ = 2 * π",
+      "argument_source": " by\n  unfold cI\n  rw [norm_neg, norm_mul, Complex.norm_I, mul_one, norm_mul]\n  simp [abs_of_pos pi_pos]\n\n/-- `B(f)(ξ) = 𝐏(ξ)(−2πi N(f, f)(ξ))`. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "rw [norm_neg, norm_mul, Complex.norm_I, mul_one, norm_mul]"
+        },
+        {
+          "line_offset": 3,
+          "text": "simp [abs_of_pos pi_pos]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 166,
+      "name": "norm_Bq_le_nl",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_Bq_le_nl (f : E3 → C3) (ξ : E3) : ‖Bq f ξ‖ ≤ 2 * π * ‖nl f f ξ‖",
+      "argument_source": " by\n  unfold Bq\n  have := norm_leray_smul_le ξ cI (nl f f ξ)\n  rwa [norm_cI] at this\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "have := norm_leray_smul_le ξ cI (nl f f ξ)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 171,
+      "name": "norm_Bq_le",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_Bq_le {f : E3 → C3} (hf : Continuous f) {A : ℝ} (hA : Cota 4 A f) (ξ : E3) :\n    ‖Bq f ξ‖ * (1 + ‖ξ‖) ^ 4 ≤ ‖ξ‖ * (2 * π * (32 * Kp 4 * A * A))",
+      "argument_source": " by\n  have h1 := norm_Bq_le_nl f ξ\n  have h2 := norm_nl_le4 hf hf hA hA ξ\n  calc ‖Bq f ξ‖ * (1 + ‖ξ‖) ^ 4 ≤ 2 * π * ‖nl f f ξ‖ * (1 + ‖ξ‖) ^ 4 := by gcongr\n    _ = 2 * π * (‖nl f f ξ‖ * (1 + ‖ξ‖) ^ 4) := by ring\n    _ ≤ 2 * π * (‖ξ‖ * (32 * Kp 4 * A * A)) := by gcongr\n    _ = ‖ξ‖ * (2 * π * (32 * Kp 4 * A * A)) := by ring\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have h1 := norm_Bq_le_nl f ξ"
+        },
+        {
+          "line_offset": 2,
+          "text": "have h2 := norm_nl_le4 hf hf hA hA ξ"
+        },
+        {
+          "line_offset": 3,
+          "text": "calc ‖Bq f ξ‖ * (1 + ‖ξ‖) ^ 4 ≤ 2 * π * ‖nl f f ξ‖ * (1 + ‖ξ‖) ^ 4 := by gcongr"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 180,
+      "name": "Bq_sub",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Bq_sub {f h : E3 → C3} (hf : Continuous f) (hh : Continuous h) {A B : ℝ}\n    (hA : Cota 4 A f) (hB : Cota 4 B h) (ξ : E3) :\n    Bq f ξ - Bq h ξ = leray ξ (cI • (nl (f - h) f ξ + nl h (f - h) ξ))",
+      "argument_source": " by\n  unfold Bq\n  rw [← map_sub, ← smul_sub, nl_sub_nl hf hh hA hB]\n\n/-- **Lipschitz de `B`** com peso 4. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "rw [← map_sub, ← smul_sub, nl_sub_nl hf hh hA hB]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 187,
+      "name": "norm_Bq_sub_le",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_Bq_sub_le {f h : E3 → C3} (hf : Continuous f) (hh : Continuous h) {A B D : ℝ}\n    (hA : Cota 4 A f) (hB : Cota 4 B h) (hD : Cota 4 D (f - h)) (ξ : E3) :\n    ‖Bq f ξ - Bq h ξ‖ * (1 + ‖ξ‖) ^ 4 ≤ ‖ξ‖ * (2 * π * (32 * Kp 4 * (D * A + B * D)))",
+      "argument_source": " by\n  rw [Bq_sub hf hh hA hB]\n  have h0 := norm_leray_smul_le ξ cI (nl (f - h) f ξ + nl h (f - h) ξ)\n  rw [norm_cI] at h0\n  have h1 := norm_nl_le4 (hf.sub hh) hf hD hA ξ\n  have h2 := norm_nl_le4 hh (hf.sub hh) hB hD ξ\n  have h3 := norm_add_le (nl (f - h) f ξ) (nl h (f - h) ξ)\n  have hw : 0 ≤ (1 + ‖ξ‖) ^ 4 := by positivity\n  calc ‖leray ξ (cI • (nl (f - h) f ξ + nl h (f - h) ξ))‖ * (1 + ‖ξ‖) ^ 4\n      ≤ 2 * π * (‖nl (f - h) f ξ‖ + ‖nl h (f - h) ξ‖) * (1 + ‖ξ‖) ^ 4 := by\n        gcongr\n        exact h0.trans (by gcongr)\n    _ = 2 * π * (‖nl (f - h) f ξ‖ * (1 + ‖ξ‖) ^ 4 + ‖nl h (f - h) ξ‖ * (1 + ‖ξ‖) ^ 4) := by ring\n    _ ≤ 2 * π * (‖ξ‖ * (32 * Kp 4 * D * A) + ‖ξ‖ * (32 * Kp 4 * B * D)) := by gcongr\n    _ = ‖ξ‖ * (2 * π * (32 * Kp 4 * (D * A + B * D))) := by ring\n\n/-! ### Continuidade conjunta -/\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [Bq_sub hf hh hA hB]"
+        },
+        {
+          "line_offset": 2,
+          "text": "have h0 := norm_leray_smul_le ξ cI (nl (f - h) f ξ + nl h (f - h) ξ)"
+        },
+        {
+          "line_offset": 3,
+          "text": "rw [norm_cI] at h0"
+        },
+        {
+          "line_offset": 4,
+          "text": "have h1 := norm_nl_le4 (hf.sub hh) hf hD hA ξ"
+        },
+        {
+          "line_offset": 5,
+          "text": "have h2 := norm_nl_le4 hh (hf.sub hh) hB hD ξ"
+        },
+        {
+          "line_offset": 6,
+          "text": "have h3 := norm_add_le (nl (f - h) f ξ) (nl h (f - h) ξ)"
+        },
+        {
+          "line_offset": 7,
+          "text": "have hw : 0 ≤ (1 + ‖ξ‖) ^ 4 := by positivity"
+        },
+        {
+          "line_offset": 8,
+          "text": "calc ‖leray ξ (cI • (nl (f - h) f ξ + nl h (f - h) ξ))‖ * (1 + ‖ξ‖) ^ 4"
+        },
+        {
+          "line_offset": 11,
+          "text": "exact h0.trans (by gcongr)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 207,
+      "name": "continuous_cx",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem continuous_cx : Continuous cx",
+      "argument_source": " by\n  let L : E3 →ₗ[ℝ] C3 :=\n    { toFun := cx\n      map_add' := fun a b => by ext j; simp\n      map_smul' := fun r a => by ext j; simp [Complex.real_smul] }\n  exact L.continuous_of_finiteDimensional\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "let L : E3 →ₗ[ℝ] C3 :="
+        },
+        {
+          "line_offset": 5,
+          "text": "exact L.continuous_of_finiteDimensional"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 214,
+      "name": "continuous_ip",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem continuous_ip : Continuous fun q : E3 × C3 => ip q.1 q.2",
+      "argument_source": " by\n  unfold ip\n  refine continuous_finsetSum _ fun j _ => ?_\n  have h1 : Continuous fun q : E3 × C3 => q.1 j :=\n    (EuclideanSpace.proj (𝕜 := ℝ) j).continuous.comp continuous_fst\n  have h2 : Continuous fun q : E3 × C3 => q.2 j :=\n    (EuclideanSpace.proj (𝕜 := ℂ) j).continuous.comp continuous_snd\n  exact (Complex.continuous_ofReal.comp h1).mul h2\n\n/-- `(ξ, a) ↦ 𝐏(ξ) a` é contínua nos pontos com `ξ ≠ 0`. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "refine continuous_finsetSum _ fun j _ => ?_"
+        },
+        {
+          "line_offset": 3,
+          "text": "have h1 : Continuous fun q : E3 × C3 => q.1 j :="
+        },
+        {
+          "line_offset": 5,
+          "text": "have h2 : Continuous fun q : E3 × C3 => q.2 j :="
+        },
+        {
+          "line_offset": 7,
+          "text": "exact (Complex.continuous_ofReal.comp h1).mul h2"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 224,
+      "name": "continuousAt_leray",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem continuousAt_leray {ξ₀ : E3} (hξ₀ : ξ₀ ≠ 0) (a₀ : C3) :\n    ContinuousAt (fun q : E3 × C3 => leray q.1 q.2) (ξ₀, a₀)",
+      "argument_source": " by\n  have he : (fun q : E3 × C3 => leray q.1 q.2) =\n      fun q => q.2 - ((((‖q.1‖ ^ 2 : ℝ) : ℂ))⁻¹ * ip q.1 q.2) • cx q.1 := by\n    funext q\n    rw [leray_apply]\n  rw [he]\n  have hn : ((‖ξ₀‖ ^ 2 : ℝ) : ℂ) ≠ 0 := by\n    have : ‖ξ₀‖ ≠ 0 := norm_ne_zero_iff.mpr hξ₀\n    exact_mod_cast pow_ne_zero 2 this\n  have h1 : ContinuousAt (fun q : E3 × C3 => (((‖q.1‖ ^ 2 : ℝ) : ℂ))⁻¹) (ξ₀, a₀) := by\n    refine ContinuousAt.inv₀ ?_ hn\n    exact (Complex.continuous_ofReal.comp ((continuous_fst.norm).pow 2)).continuousAt\n  exact continuous_snd.continuousAt.sub\n    ((h1.mul continuous_ip.continuousAt).smul (continuous_cx.comp continuous_fst).continuousAt)\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have he : (fun q : E3 × C3 => leray q.1 q.2) ="
+        },
+        {
+          "line_offset": 4,
+          "text": "rw [leray_apply]"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [he]"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hn : ((‖ξ₀‖ ^ 2 : ℝ) : ℂ) ≠ 0 := by"
+        },
+        {
+          "line_offset": 7,
+          "text": "have : ‖ξ₀‖ ≠ 0 := norm_ne_zero_iff.mpr hξ₀"
+        },
+        {
+          "line_offset": 9,
+          "text": "have h1 : ContinuousAt (fun q : E3 × C3 => (((‖q.1‖ ^ 2 : ℝ) : ℂ))⁻¹) (ξ₀, a₀) := by"
+        },
+        {
+          "line_offset": 10,
+          "text": "refine ContinuousAt.inv₀ ?_ hn"
+        },
+        {
+          "line_offset": 11,
+          "text": "exact (Complex.continuous_ofReal.comp ((continuous_fst.norm).pow 2)).continuousAt"
+        },
+        {
+          "line_offset": 12,
+          "text": "exact continuous_snd.continuousAt.sub"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 240,
+      "name": "nl_zero_left",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem nl_zero_left (f g : E3 → C3) : nl f g 0 = 0",
+      "argument_source": " by\n  simp [nl, ip_zero_left]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "simp [nl, ip_zero_left]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 243,
+      "name": "Bq_zero",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Bq_zero (f : E3 → C3) : Bq f 0 = 0",
+      "argument_source": " by\n  simp [Bq, nl_zero_left]\n\n/-- Continuidade conjunta de `(ξ, s) ↦ N(v(·, s), w(·, s))(ξ)`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "simp [Bq, nl_zero_left]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 247,
+      "name": "continuous_nl_param",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem continuous_nl_param {v w : E3 × ℝ → C3} (hv : Continuous v) (hw : Continuous w)\n    {A B : ℝ} (hA : ∀ s, Cota 4 A (fun η => v (η, s))) (hB : ∀ s, Cota 4 B (fun η => w (η, s))) :\n    Continuous fun p : E3 × ℝ => nl (fun η => v (η, p.2)) (fun η => w (η, p.2)) p.1",
+      "argument_source": " by\n  rw [continuous_iff_continuousAt]\n  intro p₀\n  unfold nl\n  have hB0 : 0 ≤ B := (hB 0).nonneg\n  refine continuousAt_of_dominated\n    (bound := fun η => (‖p₀.1‖ + 1) * (A * (B * ((1 + ‖η‖) ^ 4)⁻¹))) ?_ ?_ ?_ ?_\n  · refine Eventually.of_forall fun p => ?_\n    have h1 : Continuous fun η => v (η, p.2) := hv.comp (by fun_prop)\n    have h2 : Continuous fun η => w (η, p.2) := hw.comp (by fun_prop)\n    exact ((continuous_ip_comp h1 p.1).smul h2).aestronglyMeasurable\n  · have hev : ∀ᶠ p in 𝓝 p₀, ‖p.1‖ < ‖p₀.1‖ + 1 :=\n      (continuous_fst.norm.continuousAt).eventually (gt_mem_nhds (lt_add_one _))\n    filter_upwards [hev] with p hp\n    refine Eventually.of_forall fun η => ?_\n    rw [norm_smul]\n    have e1 := norm_ip_le p.1 (v (p.1 - η, p.2))\n    have e2 := (hA p.2).le (p.1 - η)\n    have e3 := (hB p.2).le_inv η\n    calc ‖ip p.1 (v (p.1 - η, p.2))‖ * ‖w (η, p.2)‖\n        ≤ (‖p.1‖ * ‖v (p.1 - η, p.2)‖) * ‖w (η, p.2)‖ := by gcongr\n      _ ≤ ((‖p₀.1‖ + 1) * A) * (B * ((1 + ‖η‖) ^ 4)⁻¹) := by\n          have hA0 : 0 ≤ A := (hA 0).nonneg\n          exact mul_le_mul (mul_le_mul hp.le e2 (norm_nonneg _) (by positivity)) e3\n            (norm_nonneg _) (by positivity)\n      _ = (‖p₀.1‖ + 1) * (A * (B * ((1 + ‖η‖) ^ 4)⁻¹)) := by ring\n  · exact (((integrable_inv_pow le_rfl).const_mul B).const_mul A).const_mul _\n  · refine Eventually.of_forall fun η => ?_\n    have h1 : Continuous fun p : E3 × ℝ => (p.1, v (p.1 - η, p.2)) :=\n      continuous_fst.prodMk (hv.comp (by fun_prop))\n    exact ((continuous_ip.comp h1).smul (hw.comp (by fun_prop))).continuousAt\n\n/-- Continuidade conjunta de `(ξ, s) ↦ B(v(·, s))(ξ)`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [continuous_iff_continuousAt]"
+        },
+        {
+          "line_offset": 2,
+          "text": "intro p₀"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hB0 : 0 ≤ B := (hB 0).nonneg"
+        },
+        {
+          "line_offset": 5,
+          "text": "refine continuousAt_of_dominated"
+        },
+        {
+          "line_offset": 7,
+          "text": "· refine Eventually.of_forall fun p => ?_"
+        },
+        {
+          "line_offset": 8,
+          "text": "have h1 : Continuous fun η => v (η, p.2) := hv.comp (by fun_prop)"
+        },
+        {
+          "line_offset": 9,
+          "text": "have h2 : Continuous fun η => w (η, p.2) := hw.comp (by fun_prop)"
+        },
+        {
+          "line_offset": 10,
+          "text": "exact ((continuous_ip_comp h1 p.1).smul h2).aestronglyMeasurable"
+        },
+        {
+          "line_offset": 11,
+          "text": "· have hev : ∀ᶠ p in 𝓝 p₀, ‖p.1‖ < ‖p₀.1‖ + 1 :="
+        },
+        {
+          "line_offset": 14,
+          "text": "refine Eventually.of_forall fun η => ?_"
+        },
+        {
+          "line_offset": 15,
+          "text": "rw [norm_smul]"
+        },
+        {
+          "line_offset": 16,
+          "text": "have e1 := norm_ip_le p.1 (v (p.1 - η, p.2))"
+        },
+        {
+          "line_offset": 17,
+          "text": "have e2 := (hA p.2).le (p.1 - η)"
+        },
+        {
+          "line_offset": 18,
+          "text": "have e3 := (hB p.2).le_inv η"
+        },
+        {
+          "line_offset": 19,
+          "text": "calc ‖ip p.1 (v (p.1 - η, p.2))‖ * ‖w (η, p.2)‖"
+        },
+        {
+          "line_offset": 22,
+          "text": "have hA0 : 0 ≤ A := (hA 0).nonneg"
+        },
+        {
+          "line_offset": 23,
+          "text": "exact mul_le_mul (mul_le_mul hp.le e2 (norm_nonneg _) (by positivity)) e3"
+        },
+        {
+          "line_offset": 26,
+          "text": "· exact (((integrable_inv_pow le_rfl).const_mul B).const_mul A).const_mul _"
+        },
+        {
+          "line_offset": 27,
+          "text": "· refine Eventually.of_forall fun η => ?_"
+        },
+        {
+          "line_offset": 28,
+          "text": "have h1 : Continuous fun p : E3 × ℝ => (p.1, v (p.1 - η, p.2)) :="
+        },
+        {
+          "line_offset": 30,
+          "text": "exact ((continuous_ip.comp h1).smul (hw.comp (by fun_prop))).continuousAt"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 282,
+      "name": "continuous_Bq_param",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem continuous_Bq_param {v : E3 × ℝ → C3} (hv : Continuous v) {A : ℝ}\n    (hA : ∀ s, Cota 4 A (fun η => v (η, s))) :\n    Continuous fun p : E3 × ℝ => Bq (fun η => v (η, p.2)) p.1",
+      "argument_source": " by\n  have hN := continuous_nl_param hv hv hA hA\n  rw [continuous_iff_continuousAt]\n  intro p₀\n  by_cases h0 : p₀.1 = 0\n  · -- em `ξ = 0`: `B = 0` e `‖B(ξ)‖ ≤ |ξ| Q`\n    have hval : Bq (fun η => v (η, p₀.2)) p₀.1 = 0 := by rw [h0]; exact Bq_zero _\n    rw [ContinuousAt, hval, tendsto_iff_norm_sub_tendsto_zero]\n    simp only [sub_zero]\n    have hQ : ∀ p : E3 × ℝ, ‖Bq (fun η => v (η, p.2)) p.1‖ ≤\n        ‖p.1‖ * (2 * π * (32 * Kp 4 * A * A)) := by\n      intro p\n      have hs : Continuous fun η => v (η, p.2) := hv.comp (by fun_prop)\n      have := norm_Bq_le hs (hA p.2) p.1\n      have h1 : 1 ≤ (1 + ‖p.1‖) ^ 4 := one_le_pow₀ (by linarith [norm_nonneg p.1])\n      nlinarith [norm_nonneg (Bq (fun η => v (η, p.2)) p.1)]\n    refine squeeze_zero (fun p => norm_nonneg _) hQ ?_\n    have : Tendsto (fun p : E3 × ℝ => ‖p.1‖) (𝓝 p₀) (𝓝 0) := by\n      have := (continuous_fst.norm (E := E3)).tendsto p₀\n      simpa [h0] using this\n    simpa using this.mul_const (2 * π * (32 * Kp 4 * A * A))\n  · have hL := continuousAt_leray h0 (cI • nl (fun η => v (η, p₀.2)) (fun η => v (η, p₀.2)) p₀.1)\n    have hg : ContinuousAt (fun p : E3 × ℝ =>\n        (p.1, cI • nl (fun η => v (η, p.2)) (fun η => v (η, p.2)) p.1)) p₀ :=\n      continuous_fst.continuousAt.prodMk (hN.continuousAt.const_smul cI)\n    have he : (fun p : E3 × ℝ => Bq (fun η => v (η, p.2)) p.1) =\n        (fun q : E3 × C3 => leray q.1 q.2) ∘\n          (fun p : E3 × ℝ => (p.1, cI • nl (fun η => v (η, p.2)) (fun η => v (η, p.2)) p.1)) := by\n      funext p\n      rfl\n    rw [he]\n    exact ContinuousAt.comp (g := fun q : E3 × C3 => leray q.1 q.2) hL hg\n\n/-! ### O operador de Duhamel -/\n\n/-- Os dados do problema no lado de Fourier: `c = 4π²ν > 0` e `v₀` contínuo com cota de peso 4. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hN := continuous_nl_param hv hv hA hA"
+        },
+        {
+          "line_offset": 2,
+          "text": "rw [continuous_iff_continuousAt]"
+        },
+        {
+          "line_offset": 3,
+          "text": "intro p₀"
+        },
+        {
+          "line_offset": 4,
+          "text": "by_cases h0 : p₀.1 = 0"
+        },
+        {
+          "line_offset": 5,
+          "text": "· -- em `ξ = 0`: `B = 0` e `‖B(ξ)‖ ≤ |ξ| Q`"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hval : Bq (fun η => v (η, p₀.2)) p₀.1 = 0 := by rw [h0]; exact Bq_zero _"
+        },
+        {
+          "line_offset": 7,
+          "text": "rw [ContinuousAt, hval, tendsto_iff_norm_sub_tendsto_zero]"
+        },
+        {
+          "line_offset": 8,
+          "text": "simp only [sub_zero]"
+        },
+        {
+          "line_offset": 9,
+          "text": "have hQ : ∀ p : E3 × ℝ, ‖Bq (fun η => v (η, p.2)) p.1‖ ≤"
+        },
+        {
+          "line_offset": 11,
+          "text": "intro p"
+        },
+        {
+          "line_offset": 12,
+          "text": "have hs : Continuous fun η => v (η, p.2) := hv.comp (by fun_prop)"
+        },
+        {
+          "line_offset": 13,
+          "text": "have := norm_Bq_le hs (hA p.2) p.1"
+        },
+        {
+          "line_offset": 14,
+          "text": "have h1 : 1 ≤ (1 + ‖p.1‖) ^ 4 := one_le_pow₀ (by linarith [norm_nonneg p.1])"
+        },
+        {
+          "line_offset": 16,
+          "text": "refine squeeze_zero (fun p => norm_nonneg _) hQ ?_"
+        },
+        {
+          "line_offset": 17,
+          "text": "have : Tendsto (fun p : E3 × ℝ => ‖p.1‖) (𝓝 p₀) (𝓝 0) := by"
+        },
+        {
+          "line_offset": 18,
+          "text": "have := (continuous_fst.norm (E := E3)).tendsto p₀"
+        },
+        {
+          "line_offset": 19,
+          "text": "simpa [h0] using this"
+        },
+        {
+          "line_offset": 20,
+          "text": "simpa using this.mul_const (2 * π * (32 * Kp 4 * A * A))"
+        },
+        {
+          "line_offset": 21,
+          "text": "· have hL := continuousAt_leray h0 (cI • nl (fun η => v (η, p₀.2)) (fun η => v (η, p₀.2)) p₀.1)"
+        },
+        {
+          "line_offset": 22,
+          "text": "have hg : ContinuousAt (fun p : E3 × ℝ =>"
+        },
+        {
+          "line_offset": 25,
+          "text": "have he : (fun p : E3 × ℝ => Bq (fun η => v (η, p.2)) p.1) ="
+        },
+        {
+          "line_offset": 29,
+          "text": "rfl"
+        },
+        {
+          "line_offset": 30,
+          "text": "rw [he]"
+        },
+        {
+          "line_offset": 31,
+          "text": "exact ContinuousAt.comp (g := fun q : E3 × C3 => leray q.1 q.2) hL hg"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 331,
+      "name": "clamp_nonneg",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem clamp_nonneg (T t : ℝ) : 0 ≤ clamp T t",
+      "argument_source": " le_max_left _ _\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 333,
+      "name": "clamp_le",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem clamp_le {T : ℝ} (hT : 0 ≤ T) (t : ℝ) : clamp T t ≤ T",
+      "argument_source": "\n  max_le hT (min_le_right _ _)\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 336,
+      "name": "clamp_of_mem",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem clamp_of_mem {T t : ℝ} (ht : t ∈ Set.Icc 0 T) : clamp T t = t",
+      "argument_source": " by\n  unfold clamp\n  rw [min_eq_left ht.2, max_eq_right ht.1]\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "rw [min_eq_left ht.2, max_eq_right ht.1]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 340,
+      "name": "clamp_clamp",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem clamp_clamp {T : ℝ} (hT : 0 ≤ T) (t : ℝ) : clamp T (clamp T t) = clamp T t",
+      "argument_source": "\n  clamp_of_mem ⟨clamp_nonneg _ _, clamp_le hT _⟩\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 343,
+      "name": "continuous_clamp",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem continuous_clamp (T : ℝ) : Continuous (clamp T)",
+      "argument_source": " by\n  unfold clamp\n  fun_prop\n\n/-- O fator do calor `e^{−c|ξ|²τ}`. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 350,
+      "name": "continuous_hk",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem continuous_hk (c : ℝ) : Continuous fun q : E3 × ℝ => hk c q.1 q.2",
+      "argument_source": " by\n  unfold hk\n  fun_prop\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 354,
+      "name": "hk_le_one",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem hk_le_one {c τ : ℝ} (hc : 0 ≤ c) (hτ : 0 ≤ τ) (ξ : E3) : hk c ξ τ ≤ 1",
+      "argument_source": "\n  heat_le_one hc hτ ξ\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 357,
+      "name": "hk_pos",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem hk_pos (c : ℝ) (ξ : E3) (τ : ℝ) : 0 < hk c ξ τ",
+      "argument_source": " exp_pos _\n\n/-- A integral de Duhamel `∫₀^τ e^{−c|ξ|²(τ−s)} G(ξ, s) ds`. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 363,
+      "name": "intervalIntegrable_duh",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem intervalIntegrable_duh (c : ℝ) {G : E3 × ℝ → C3} (hG : Continuous G) (ξ : E3)\n    (τ a b : ℝ) : IntervalIntegrable (fun s => hk c ξ (τ - s) • G (ξ, s)) volume a b",
+      "argument_source": " by\n  refine Continuous.intervalIntegrable ?_ _ _\n  have h1 : Continuous fun s : ℝ => hk c ξ (τ - s) := by\n    unfold hk\n    fun_prop\n  have h2 : Continuous fun s : ℝ => G (ξ, s) := hG.comp (continuous_const.prodMk continuous_id)\n  exact h1.smul h2\n\n/-- **Cota da integral de Duhamel**: se `‖G(ξ,s)‖ (1+|ξ|)^m ≤ |ξ| Q`, então\n`‖∫₀^τ …‖ (1+|ξ|)^m ≤ Q √(τ/c)`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "refine Continuous.intervalIntegrable ?_ _ _"
+        },
+        {
+          "line_offset": 2,
+          "text": "have h1 : Continuous fun s : ℝ => hk c ξ (τ - s) := by"
+        },
+        {
+          "line_offset": 5,
+          "text": "have h2 : Continuous fun s : ℝ => G (ξ, s) := hG.comp (continuous_const.prodMk continuous_id)"
+        },
+        {
+          "line_offset": 6,
+          "text": "exact h1.smul h2"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 374,
+      "name": "norm_Iduh_le",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_Iduh_le {c : ℝ} (hc : 0 < c) {G : E3 × ℝ → C3} {m : ℕ} {Q : ℝ}\n    (hQ0 : 0 ≤ Q) (hQ : ∀ q : E3 × ℝ, ‖G q‖ * (1 + ‖q.1‖) ^ m ≤ ‖q.1‖ * Q) (ξ : E3) {τ : ℝ}\n    (hτ : 0 ≤ τ) : ‖Iduh c G ξ τ‖ * (1 + ‖ξ‖) ^ m ≤ Q * sqrt (τ / c)",
+      "argument_source": " by\n  have hw : 0 < (1 + ‖ξ‖) ^ m := by positivity\n  set k : ℝ := ‖ξ‖ * Q * ((1 + ‖ξ‖) ^ m)⁻¹\n  have hpt : ∀ s, ‖hk c ξ (τ - s) • G (ξ, s)‖ ≤ hk c ξ (τ - s) * k := by\n    intro s\n    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (hk_pos _ _ _)]\n    refine mul_le_mul_of_nonneg_left ?_ (hk_pos _ _ _).le\n    rw [le_mul_inv_iff₀ hw]\n    exact hQ (ξ, s)\n  have hint : IntervalIntegrable (fun s => hk c ξ (τ - s) * k) volume 0 τ := by\n    refine Continuous.intervalIntegrable ?_ _ _\n    have h1 : Continuous fun s : ℝ => hk c ξ (τ - s) := by\n      unfold hk\n      fun_prop\n    exact h1.mul continuous_const\n  have h1 : ‖Iduh c G ξ τ‖ ≤ ∫ s in (0 : ℝ)..τ, hk c ξ (τ - s) * k :=\n    intervalIntegral.norm_integral_le_of_norm_le hτ (Eventually.of_forall fun s _ => hpt s) hint\n  rw [intervalIntegral.integral_mul_const] at h1\n  have hK := kernel_bound hc hτ ξ\n  have hK' : ‖ξ‖ * ∫ s in (0 : ℝ)..τ, hk c ξ (τ - s) ≤ sqrt (τ / c) := by\n    simpa [hk] using hK\n  calc ‖Iduh c G ξ τ‖ * (1 + ‖ξ‖) ^ m\n      ≤ ((∫ s in (0 : ℝ)..τ, hk c ξ (τ - s)) * k) * (1 + ‖ξ‖) ^ m := by gcongr\n    _ = (‖ξ‖ * ∫ s in (0 : ℝ)..τ, hk c ξ (τ - s)) * Q := by\n        simp only [k]\n        field_simp\n    _ ≤ sqrt (τ / c) * Q := by gcongr\n    _ = Q * sqrt (τ / c) := by ring\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hw : 0 < (1 + ‖ξ‖) ^ m := by positivity"
+        },
+        {
+          "line_offset": 2,
+          "text": "set k : ℝ := ‖ξ‖ * Q * ((1 + ‖ξ‖) ^ m)⁻¹"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hpt : ∀ s, ‖hk c ξ (τ - s) • G (ξ, s)‖ ≤ hk c ξ (τ - s) * k := by"
+        },
+        {
+          "line_offset": 4,
+          "text": "intro s"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [norm_smul, Real.norm_eq_abs, abs_of_pos (hk_pos _ _ _)]"
+        },
+        {
+          "line_offset": 6,
+          "text": "refine mul_le_mul_of_nonneg_left ?_ (hk_pos _ _ _).le"
+        },
+        {
+          "line_offset": 7,
+          "text": "rw [le_mul_inv_iff₀ hw]"
+        },
+        {
+          "line_offset": 8,
+          "text": "exact hQ (ξ, s)"
+        },
+        {
+          "line_offset": 9,
+          "text": "have hint : IntervalIntegrable (fun s => hk c ξ (τ - s) * k) volume 0 τ := by"
+        },
+        {
+          "line_offset": 10,
+          "text": "refine Continuous.intervalIntegrable ?_ _ _"
+        },
+        {
+          "line_offset": 11,
+          "text": "have h1 : Continuous fun s : ℝ => hk c ξ (τ - s) := by"
+        },
+        {
+          "line_offset": 14,
+          "text": "exact h1.mul continuous_const"
+        },
+        {
+          "line_offset": 15,
+          "text": "have h1 : ‖Iduh c G ξ τ‖ ≤ ∫ s in (0 : ℝ)..τ, hk c ξ (τ - s) * k :="
+        },
+        {
+          "line_offset": 17,
+          "text": "rw [intervalIntegral.integral_mul_const] at h1"
+        },
+        {
+          "line_offset": 18,
+          "text": "have hK := kernel_bound hc hτ ξ"
+        },
+        {
+          "line_offset": 19,
+          "text": "have hK' : ‖ξ‖ * ∫ s in (0 : ℝ)..τ, hk c ξ (τ - s) ≤ sqrt (τ / c) := by"
+        },
+        {
+          "line_offset": 20,
+          "text": "simpa [hk] using hK"
+        },
+        {
+          "line_offset": 21,
+          "text": "calc ‖Iduh c G ξ τ‖ * (1 + ‖ξ‖) ^ m"
+        },
+        {
+          "line_offset": 24,
+          "text": "simp only [k]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 405,
+      "name": "Iduh_sub",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Iduh_sub (c : ℝ) {G₁ G₂ : E3 × ℝ → C3} (h₁ : Continuous G₁) (h₂ : Continuous G₂)\n    (ξ : E3) (τ : ℝ) : Iduh c G₁ ξ τ - Iduh c G₂ ξ τ = Iduh c (G₁ - G₂) ξ τ",
+      "argument_source": " by\n  unfold Iduh\n  rw [← intervalIntegral.integral_sub (intervalIntegrable_duh c h₁ _ _ _ _)\n    (intervalIntegrable_duh c h₂ _ _ _ _)]\n  congr 1\n  funext s\n  simp only [Pi.sub_apply, smul_sub]\n\n/-- `G_v(ξ, s) = B(v(·, s))(ξ)`. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "rw [← intervalIntegral.integral_sub (intervalIntegrable_duh c h₁ _ _ _ _)"
+        },
+        {
+          "line_offset": 6,
+          "text": "simp only [Pi.sub_apply, smul_sub]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 421,
+      "name": "duh_clamp",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem duh_clamp (D : Dado) {T : ℝ} (hT : 0 ≤ T) (v : E3 × ℝ → C3) (ξ : E3) (t : ℝ) :\n    duh D T v (ξ, clamp T t) = duh D T v (ξ, t)",
+      "argument_source": " by\n  simp only [duh, clamp_clamp hT]\n\n/-! ### O espaço com peso e a aplicação de Picard -/\n\n/-- Funções contínuas limitadas em `ℝ³ × ℝ`; `F` representa `v = (1+|ξ|)^{−4} F`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "simp only [duh, clamp_clamp hT]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 433,
+      "name": "continuous_unw",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem continuous_unw (F : X) : Continuous (unw F)",
+      "argument_source": " by\n  unfold unw\n  have hw : Continuous fun p : E3 × ℝ => ((1 + ‖p.1‖) ^ 4)⁻¹ := by\n    refine Continuous.inv₀ (by fun_prop) fun p => ?_\n    have := norm_nonneg p.1\n    positivity\n  exact hw.smul F.continuous\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "have hw : Continuous fun p : E3 × ℝ => ((1 + ‖p.1‖) ^ 4)⁻¹ := by"
+        },
+        {
+          "line_offset": 3,
+          "text": "refine Continuous.inv₀ (by fun_prop) fun p => ?_"
+        },
+        {
+          "line_offset": 4,
+          "text": "have := norm_nonneg p.1"
+        },
+        {
+          "line_offset": 6,
+          "text": "exact hw.smul F.continuous"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 441,
+      "name": "cota_unw",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem cota_unw (F : X) (s : ℝ) : Cota 4 ‖F‖ (fun η => unw F (η, s))",
+      "argument_source": " by\n  intro ζ\n  simp only [unw]\n  rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity)]\n  have hw : 0 < (1 + ‖ζ‖) ^ 4 := by positivity\n  rw [mul_comm, ← mul_assoc, mul_inv_cancel₀ hw.ne', one_mul]\n  exact F.norm_coe_le_norm _\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "intro ζ"
+        },
+        {
+          "line_offset": 2,
+          "text": "simp only [unw]"
+        },
+        {
+          "line_offset": 3,
+          "text": "rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity)]"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hw : 0 < (1 + ‖ζ‖) ^ 4 := by positivity"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [mul_comm, ← mul_assoc, mul_inv_cancel₀ hw.ne', one_mul]"
+        },
+        {
+          "line_offset": 6,
+          "text": "exact F.norm_coe_le_norm _"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 449,
+      "name": "unw_sub",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem unw_sub (F H : X) : unw (F - H) = unw F - unw H",
+      "argument_source": " by\n  funext p\n  simp [unw, smul_sub]\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "simp [unw, smul_sub]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 453,
+      "name": "weight_unw",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem weight_unw (F : X) (p : E3 × ℝ) : (1 + ‖p.1‖) ^ 4 • unw F p = F p",
+      "argument_source": " by\n  simp only [unw, smul_smul]\n  rw [mul_inv_cancel₀ (by positivity), one_smul]\n\n/-- `G_F(ξ, s) = B(v_F(·, s))(ξ)`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "simp only [unw, smul_smul]"
+        },
+        {
+          "line_offset": 2,
+          "text": "rw [mul_inv_cancel₀ (by positivity), one_smul]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 460,
+      "name": "continuous_GF",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem continuous_GF (F : X) : Continuous (GF F)",
+      "argument_source": "\n  continuous_Bq_param (continuous_unw F) (cota_unw F)\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 463,
+      "name": "norm_GF_le",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_GF_le (F : X) (q : E3 × ℝ) :\n    ‖GF F q‖ * (1 + ‖q.1‖) ^ 4 ≤ ‖q.1‖ * (2 * π * (32 * Kp 4 * ‖F‖ * ‖F‖))",
+      "argument_source": "\n  norm_Bq_le ((continuous_unw F).comp (by fun_prop)) (cota_unw F q.2) q.1\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 467,
+      "name": "norm_GF_sub_le",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_GF_sub_le (F H : X) (q : E3 × ℝ) :\n    ‖(GF F - GF H) q‖ * (1 + ‖q.1‖) ^ 4 ≤\n      ‖q.1‖ * (2 * π * (32 * Kp 4 * (‖F - H‖ * ‖F‖ + ‖H‖ * ‖F - H‖)))",
+      "argument_source": " by\n  have hF : Continuous fun η => unw F (η, q.2) := (continuous_unw F).comp (by fun_prop)\n  have hH : Continuous fun η => unw H (η, q.2) := (continuous_unw H).comp (by fun_prop)\n  have hD : Cota 4 ‖F - H‖ ((fun η => unw F (η, q.2)) - fun η => unw H (η, q.2)) := by\n    have := cota_unw (F - H) q.2\n    rw [unw_sub] at this\n    exact this\n  exact norm_Bq_sub_le hF hH (cota_unw F q.2) (cota_unw H q.2) hD q.1\n\n/-- A função de Picard com peso. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hF : Continuous fun η => unw F (η, q.2) := (continuous_unw F).comp (by fun_prop)"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hH : Continuous fun η => unw H (η, q.2) := (continuous_unw H).comp (by fun_prop)"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hD : Cota 4 ‖F - H‖ ((fun η => unw F (η, q.2)) - fun η => unw H (η, q.2)) := by"
+        },
+        {
+          "line_offset": 4,
+          "text": "have := cota_unw (F - H) q.2"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [unw_sub] at this"
+        },
+        {
+          "line_offset": 6,
+          "text": "exact this"
+        },
+        {
+          "line_offset": 7,
+          "text": "exact norm_Bq_sub_le hF hH (cota_unw F q.2) (cota_unw H q.2) hD q.1"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 482,
+      "name": "continuous_Φfun",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem continuous_Φfun (D : Dado) (T : ℝ) (F : X) : Continuous (Φfun D T F)",
+      "argument_source": " by\n  unfold Φfun duh Iduh\n  have hw : Continuous fun p : E3 × ℝ => (1 + ‖p.1‖) ^ 4 := by fun_prop\n  refine hw.smul (Continuous.add ?_ ?_)\n  · have hc := continuous_clamp T\n    have h1 : Continuous fun p : E3 × ℝ => hk D.c p.1 (clamp T p.2) := by\n      unfold hk\n      fun_prop\n    exact h1.smul (D.cont.comp continuous_fst)\n  · have hf : Continuous (Function.uncurry fun (p : E3 × ℝ) (s : ℝ) =>\n        hk D.c p.1 (clamp T p.2 - s) • Gv (unw F) (p.1, s)) := by\n      have hc := continuous_clamp T\n      have h1 : Continuous fun z : (E3 × ℝ) × ℝ => hk D.c z.1.1 (clamp T z.1.2 - z.2) := by\n        unfold hk\n        fun_prop\n      have h2 : Continuous fun z : (E3 × ℝ) × ℝ => Gv (unw F) (z.1.1, z.2) :=\n        (continuous_GF F).comp (by fun_prop)\n      exact h1.smul h2\n    exact intervalIntegral.continuous_parametric_intervalIntegral_of_continuous hf\n      ((continuous_clamp T).comp continuous_snd)\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "have hw : Continuous fun p : E3 × ℝ => (1 + ‖p.1‖) ^ 4 := by fun_prop"
+        },
+        {
+          "line_offset": 3,
+          "text": "refine hw.smul (Continuous.add ?_ ?_)"
+        },
+        {
+          "line_offset": 4,
+          "text": "· have hc := continuous_clamp T"
+        },
+        {
+          "line_offset": 5,
+          "text": "have h1 : Continuous fun p : E3 × ℝ => hk D.c p.1 (clamp T p.2) := by"
+        },
+        {
+          "line_offset": 8,
+          "text": "exact h1.smul (D.cont.comp continuous_fst)"
+        },
+        {
+          "line_offset": 9,
+          "text": "· have hf : Continuous (Function.uncurry fun (p : E3 × ℝ) (s : ℝ) =>"
+        },
+        {
+          "line_offset": 11,
+          "text": "have hc := continuous_clamp T"
+        },
+        {
+          "line_offset": 12,
+          "text": "have h1 : Continuous fun z : (E3 × ℝ) × ℝ => hk D.c z.1.1 (clamp T z.1.2 - z.2) := by"
+        },
+        {
+          "line_offset": 15,
+          "text": "have h2 : Continuous fun z : (E3 × ℝ) × ℝ => Gv (unw F) (z.1.1, z.2) :="
+        },
+        {
+          "line_offset": 17,
+          "text": "exact h1.smul h2"
+        },
+        {
+          "line_offset": 18,
+          "text": "exact intervalIntegral.continuous_parametric_intervalIntegral_of_continuous hf"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 503,
+      "name": "norm_Φfun_le",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_Φfun_le (D : Dado) {T : ℝ} (hT : 0 ≤ T) (F : X) (p : E3 × ℝ) :\n    ‖Φfun D T F p‖ ≤ D.M₀ + 2 * π * (32 * Kp 4 * ‖F‖ * ‖F‖) * sqrt (T / D.c)",
+      "argument_source": " by\n  have hw : 0 ≤ (1 + ‖p.1‖) ^ 4 := by positivity\n  have hτ := clamp_nonneg T p.2\n  unfold Φfun duh\n  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hw]\n  have h1 : ‖hk D.c p.1 (clamp T p.2) • D.v₀ p.1‖ * (1 + ‖p.1‖) ^ 4 ≤ D.M₀ := by\n    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (hk_pos _ _ _), mul_assoc]\n    calc hk D.c p.1 (clamp T p.2) * (‖D.v₀ p.1‖ * (1 + ‖p.1‖) ^ 4)\n        ≤ 1 * D.M₀ := mul_le_mul (hk_le_one D.hc.le hτ _) (D.cota _) (by positivity) zero_le_one\n      _ = D.M₀ := one_mul _\n  have hQ0 : 0 ≤ 2 * π * (32 * Kp 4 * ‖F‖ * ‖F‖) := by\n    have := Kp_nonneg 4\n    positivity\n  have h2 := norm_Iduh_le D.hc hQ0 (norm_GF_le F) p.1 hτ\n  have h3 : sqrt (clamp T p.2 / D.c) ≤ sqrt (T / D.c) :=\n    Real.sqrt_le_sqrt (div_le_div_of_nonneg_right (clamp_le hT _) D.hc.le)\n  have h2' : ‖Iduh D.c (Gv (unw F)) p.1 (clamp T p.2)‖ *\n      (1 + ‖p.1‖) ^ 4 ≤ 2 * π * (32 * Kp 4 * ‖F‖ * ‖F‖) * sqrt (T / D.c) :=\n    h2.trans (mul_le_mul_of_nonneg_left h3 hQ0)\n  calc (1 + ‖p.1‖) ^ 4 * ‖hk D.c p.1 (clamp T p.2) • D.v₀ p.1 +\n        Iduh D.c (Gv (unw F)) p.1 (clamp T p.2)‖\n      ≤ (1 + ‖p.1‖) ^ 4 * (‖hk D.c p.1 (clamp T p.2) • D.v₀ p.1‖ +\n        ‖Iduh D.c (Gv (unw F)) p.1 (clamp T p.2)‖) := by gcongr; exact norm_add_le _ _\n    _ = ‖hk D.c p.1 (clamp T p.2) • D.v₀ p.1‖ * (1 + ‖p.1‖) ^ 4 +\n        ‖Iduh D.c (Gv (unw F)) p.1 (clamp T p.2)‖ * (1 + ‖p.1‖) ^ 4 := by ring\n    _ ≤ D.M₀ + 2 * π * (32 * Kp 4 * ‖F‖ * ‖F‖) * sqrt (T / D.c) := add_le_add h1 h2'\n\n/-- **A aplicação de Picard** no espaço com peso. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hw : 0 ≤ (1 + ‖p.1‖) ^ 4 := by positivity"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hτ := clamp_nonneg T p.2"
+        },
+        {
+          "line_offset": 4,
+          "text": "rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hw]"
+        },
+        {
+          "line_offset": 5,
+          "text": "have h1 : ‖hk D.c p.1 (clamp T p.2) • D.v₀ p.1‖ * (1 + ‖p.1‖) ^ 4 ≤ D.M₀ := by"
+        },
+        {
+          "line_offset": 6,
+          "text": "rw [norm_smul, Real.norm_eq_abs, abs_of_pos (hk_pos _ _ _), mul_assoc]"
+        },
+        {
+          "line_offset": 7,
+          "text": "calc hk D.c p.1 (clamp T p.2) * (‖D.v₀ p.1‖ * (1 + ‖p.1‖) ^ 4)"
+        },
+        {
+          "line_offset": 10,
+          "text": "have hQ0 : 0 ≤ 2 * π * (32 * Kp 4 * ‖F‖ * ‖F‖) := by"
+        },
+        {
+          "line_offset": 11,
+          "text": "have := Kp_nonneg 4"
+        },
+        {
+          "line_offset": 13,
+          "text": "have h2 := norm_Iduh_le D.hc hQ0 (norm_GF_le F) p.1 hτ"
+        },
+        {
+          "line_offset": 14,
+          "text": "have h3 : sqrt (clamp T p.2 / D.c) ≤ sqrt (T / D.c) :="
+        },
+        {
+          "line_offset": 16,
+          "text": "have h2' : ‖Iduh D.c (Gv (unw F)) p.1 (clamp T p.2)‖ *"
+        },
+        {
+          "line_offset": 19,
+          "text": "calc (1 + ‖p.1‖) ^ 4 * ‖hk D.c p.1 (clamp T p.2) • D.v₀ p.1 +"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 536,
+      "name": "Φ_apply",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Φ_apply (D : Dado) {T : ℝ} (hT : 0 ≤ T) (F : X) (p : E3 × ℝ) :\n    Φ D hT F p = Φfun D T F p",
+      "argument_source": " rfl\n",
+      "steps": [
+        {
+          "line_offset": 0,
+          "text": "rfl"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 539,
+      "name": "Φfun_sub",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Φfun_sub (D : Dado) (T : ℝ) (F H : X) (p : E3 × ℝ) :\n    Φfun D T F p - Φfun D T H p =\n      (1 + ‖p.1‖) ^ 4 • Iduh D.c (GF F - GF H) p.1 (clamp T p.2)",
+      "argument_source": " by\n  unfold Φfun duh\n  rw [← smul_sub, add_sub_add_left_eq_sub]\n  exact congrArg _ (Iduh_sub D.c (continuous_GF F) (continuous_GF H) _ _)\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "rw [← smul_sub, add_sub_add_left_eq_sub]"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact congrArg _ (Iduh_sub D.c (continuous_GF F) (continuous_GF H) _ _)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 546,
+      "name": "dist_Φ_le",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem dist_Φ_le (D : Dado) {T : ℝ} (hT : 0 ≤ T) (F H : X) :\n    dist (Φ D hT F) (Φ D hT H) ≤\n      2 * π * (32 * Kp 4 * (‖F‖ + ‖H‖)) * sqrt (T / D.c) * dist F H",
+      "argument_source": " by\n  have hK := Kp_nonneg 4\n  have hC : 0 ≤ 2 * π * (32 * Kp 4 * (‖F‖ + ‖H‖)) * sqrt (T / D.c) * dist F H := by positivity\n  rw [BoundedContinuousFunction.dist_le hC]\n  intro p\n  rw [Φ_apply, Φ_apply, dist_eq_norm, Φfun_sub, norm_smul, Real.norm_eq_abs,\n    abs_of_nonneg (by positivity), mul_comm]\n  have hQ0 : 0 ≤ 2 * π * (32 * Kp 4 * (‖F - H‖ * ‖F‖ + ‖H‖ * ‖F - H‖)) := by positivity\n  have h1 := norm_Iduh_le D.hc hQ0\n    (norm_GF_sub_le F H) p.1 (clamp_nonneg T p.2)\n  have h3 : sqrt (clamp T p.2 / D.c) ≤ sqrt (T / D.c) :=\n    Real.sqrt_le_sqrt (div_le_div_of_nonneg_right (clamp_le hT _) D.hc.le)\n  rw [dist_eq_norm]\n  calc ‖Iduh D.c (GF F - GF H) p.1 (clamp T p.2)‖ * (1 + ‖p.1‖) ^ 4\n      ≤ 2 * π * (32 * Kp 4 * (‖F - H‖ * ‖F‖ + ‖H‖ * ‖F - H‖)) * sqrt (clamp T p.2 / D.c) := h1\n    _ ≤ 2 * π * (32 * Kp 4 * (‖F - H‖ * ‖F‖ + ‖H‖ * ‖F - H‖)) * sqrt (T / D.c) := by gcongr\n    _ = 2 * π * (32 * Kp 4 * (‖F‖ + ‖H‖)) * sqrt (T / D.c) * ‖F - H‖ := by ring\n\n/-! ### O ponto fixo -/\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hK := Kp_nonneg 4"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hC : 0 ≤ 2 * π * (32 * Kp 4 * (‖F‖ + ‖H‖)) * sqrt (T / D.c) * dist F H := by positivity"
+        },
+        {
+          "line_offset": 3,
+          "text": "rw [BoundedContinuousFunction.dist_le hC]"
+        },
+        {
+          "line_offset": 4,
+          "text": "intro p"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [Φ_apply, Φ_apply, dist_eq_norm, Φfun_sub, norm_smul, Real.norm_eq_abs,"
+        },
+        {
+          "line_offset": 7,
+          "text": "have hQ0 : 0 ≤ 2 * π * (32 * Kp 4 * (‖F - H‖ * ‖F‖ + ‖H‖ * ‖F - H‖)) := by positivity"
+        },
+        {
+          "line_offset": 8,
+          "text": "have h1 := norm_Iduh_le D.hc hQ0"
+        },
+        {
+          "line_offset": 10,
+          "text": "have h3 : sqrt (clamp T p.2 / D.c) ≤ sqrt (T / D.c) :="
+        },
+        {
+          "line_offset": 12,
+          "text": "rw [dist_eq_norm]"
+        },
+        {
+          "line_offset": 13,
+          "text": "calc ‖Iduh D.c (GF F - GF H) p.1 (clamp T p.2)‖ * (1 + ‖p.1‖) ^ 4"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    }
+  ],
+  "semantic_verification": false
+}
