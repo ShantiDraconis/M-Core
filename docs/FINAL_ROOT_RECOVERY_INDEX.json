@@ -2051,7 +2051,7 @@
     "new_kernel_certificates": 0,
     "certified_problems": 0,
     "branch_search_exhaustive": false,
-    "next": "Read Railway deployment a64abccf when it ends: if minimal.passed with sources_sha256 eecbdd8d…69cc52, record rh (PROVA_EXTERNA) as certified at the current pin; the 11 open fields need new mathematics (docs/FINAL_ROOT_CROSS_TYPE_SEARCH_020.json)",
+    "next": "RH at the current pin needs one uninterrupted GATE_MODE=minimal run on a service no other job redeploys (atk-kernel-gate); awaiting the owner's authorization; the 11 open fields need new mathematics",
     "final_root": null,
     "execution_policy": "Preserve, recover, integrate, demonstrate, compile, certify, close, publish, index; terminal values only from genuine audited evidence; no arbitrary parameter assignments.",
     "gate_hardening": {
@@ -2145,13 +2145,23 @@
       "lean_files": 6427,
       "new_fills": 0
     },
-    "rh_run_in_progress": {
+    "rh_run_interrupted": {
       "railway_deployment": "a64abccf-7136-4f06-abe4-2f9cf401ba23",
       "service": "p04-group01-isolated",
       "source_commit": "9f72a0dd8236efde384115aab4f679d45bf449f5",
       "modes": "selftest,bridges,candidates,minimal",
       "started_utc": "2026-12-12T14:54:22Z",
-      "note": "single GRH build for RH at the current pin; do not start another; accept only a certificate with sources_sha256 eecbdd8d…69cc52 and minimal.passed"
+      "note": "single GRH build for RH at the current pin; do not start another; accept only a certificate with sources_sha256 eecbdd8d…69cc52 and minimal.passed",
+      "status": "INTERRUPTED",
+      "checked_utc": "2026-12-12T17:03Z",
+      "cause": "deployment REMOVED when the same service received a new deployment (809a6183, 15:38Z); the minimal step had started the GRH build at 15:12:30Z; no GATE_FAIL, no OOM in the log",
+      "reached": {
+        "selftest": "PASS (real Lean)",
+        "bridges": "CERTIFIED mordellWeil, nsB3 in the log at 15:10:04Z (same result as 184dfd06; no certificate file, the run did not finish)",
+        "candidates": "ATK.BSDUniversalCoefficientBound.global_bound NOT_CERTIFIED at 9f72a0d (cause not printed to stdout)",
+        "minimal": "not completed"
+      },
+      "certificate": null
     }
   },
   "master_protocol_017": {
