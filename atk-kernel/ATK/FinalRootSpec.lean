@@ -1,4 +1,5 @@
 import ATK.FinalRoot
+import ATK.ClosedMathReal
 
 /-!
 # ATK — `FINAL_ROOT` com especificação fixa: o que um testemunho `⟨I, v⟩` exige
@@ -15,6 +16,16 @@ Este arquivo fixa `S` com os enunciados de `ATK.FinalRoot.Produtores M` e prova:
 * `raiz_de_final_root`: com as pontes restantes, entrega os sete enunciados (`Raiz M`);
 * `final_root_nonempty_iff`: o tipo é habitado **exatamente** quando os metadados valem e os oito
   produtores valem.
+
+**Verificação semântica.** `SClay M` vale para qualquer `M`, e o kernel já certificou que nos modelos
+de brinquedo os enunciados paramétricos de NS e P vs NP ficam triviais (`ns_depende_do_modelo`,
+`pnp_depende_do_modelo`). Por isso a especificação fiel é `SReal H Y`: uma obrigação, as lacunas reais
+`ATK.ClosedMathReal.Lacunas H Y` (NS em `modeloNS`, P vs NP em `modeloPNP` com SAT, BSD em
+`modeloCompleto`; Hodge e YM sobre os modelos `H`, `Y`). Provas:
+
+* `lacunas_de_final_root_real`, `alvo_de_final_root_real`: todo testemunho dá as lacunas reais e,
+  por `closedMath_real`, o alvo real;
+* `final_root_real_nonempty_iff`: habitado exatamente quando os metadados e `Lacunas H Y` valem.
 
 `VerificationSpec`, `UniversalIndex`, `VERIFIED_INDEX` e `FINAL_ROOT` repetem os campos da V2,
 porque o `atk-kernel` não importa `lean/MCore`. Nada aqui prova um produtor: o arquivo diz que
@@ -119,6 +130,46 @@ theorem final_root_nonempty_iff (M : Models) (c f pr e : Prop) :
       (produtores_iff M).mpr hO⟩⟩
     exact WellFounded.intro fun a => Acc.intro a fun _ h => False.elim h
 
+/-! ## Especificação fiel: as lacunas reais -/
+
+/-- **Especificação real**: uma obrigação, `ATK.ClosedMathReal.Lacunas H Y` (oito produtores e seis
+pontes publicadas sobre os modelos genuínos de NS, P vs NP e BSD; Hodge e YM sobre `H`, `Y`). -/
+abbrev SReal (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0})
+    (complete faithful provenance empirical : Prop) : VerificationSpec where
+  Obligation := Unit
+  statement := fun _ => ATK.ClosedMathReal.Lacunas H Y
+  complete := complete
+  faithful := faithful
+  provenance := provenance
+  empiricalValidation := empirical
+
+/-- Todo testemunho do `FINAL_ROOT` real entrega as lacunas reais. -/
+theorem lacunas_de_final_root_real {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} {c f pr e : Prop}
+    (r : FINAL_ROOT (SReal H Y c f pr e)) : ATK.ClosedMathReal.Lacunas H Y :=
+  r.2.2.2.2.2.2.2 ()
+
+/-- ... e, por `closedMath_real`, o alvo sobre os enunciados reais. -/
+theorem alvo_de_final_root_real {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} {c f pr e : Prop}
+    (r : FINAL_ROOT (SReal H Y c f pr e)) : ATK.ClosedMathReal.ClosedMathRealAlvo H Y :=
+  ATK.ClosedMathReal.closedMath_real (lacunas_de_final_root_real r)
+
+/-- **Exatidão, versão fiel**: o `FINAL_ROOT` real é habitado exatamente quando os metadados valem
+e as lacunas reais valem. -/
+theorem final_root_real_nonempty_iff (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) (c f pr e : Prop) :
+    Nonempty (FINAL_ROOT (SReal H Y c f pr e)) ↔
+      c ∧ f ∧ pr ∧ e ∧ ATK.ClosedMathReal.Lacunas H Y := by
+  constructor
+  · rintro ⟨r⟩
+    exact ⟨r.2.1, r.2.2.1, r.2.2.2.1, r.2.2.2.2.1, r.2.2.2.2.2.2.2 ()⟩
+  · rintro ⟨hc, hf, hpr, he, hL⟩
+    refine ⟨⟨⟨fun _ => True, fun _ _ => False⟩, hc, hf, hpr, he, fun _ => trivial, ?_,
+      fun _ => hL⟩⟩
+    exact WellFounded.intro fun a => Acc.intro a fun _ h => False.elim h
+
 end ATK.FinalRootSpec
 
 #print axioms ATK.FinalRootSpec.produtores_iff
@@ -126,3 +177,6 @@ end ATK.FinalRootSpec
 #print axioms ATK.FinalRootSpec.fieis_de_final_root
 #print axioms ATK.FinalRootSpec.raiz_de_final_root
 #print axioms ATK.FinalRootSpec.final_root_nonempty_iff
+#print axioms ATK.FinalRootSpec.lacunas_de_final_root_real
+#print axioms ATK.FinalRootSpec.alvo_de_final_root_real
+#print axioms ATK.FinalRootSpec.final_root_real_nonempty_iff
