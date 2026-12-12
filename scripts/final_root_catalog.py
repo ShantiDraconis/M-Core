@@ -23,6 +23,9 @@ def walk(obj, pointer=""):
 def build(root, db):
     docs = root / "docs"
     taxonomy = json.loads((docs / "FINAL_ROOT_TAXONOMY_175.json").read_text())["categories"]
+    alias_path = docs / "FINAL_ROOT_TAXONOMY_ALIASES.json"
+    aliases = {r["id"]: r["aliases"] for r in json.loads(alias_path.read_text())["records"]} if alias_path.exists() else {}
+    terms = {c["id"]: {normalize(x) for x in [c["name"], *aliases.get(c["id"], [])]} for c in taxonomy}
     index = json.loads((docs / "FINAL_ROOT_RECOVERY_INDEX.json").read_text())
     paths = {"FINAL_ROOT_RECOVERY_INDEX.json", "SHANTIDRACONIS_GLOBAL_COORDINATION.json"}
     for _, value in walk(index):
@@ -43,8 +46,7 @@ def build(root, db):
                 normalized = " " + normalize(body) + " "
                 digest = hashlib.sha256(body.encode()).hexdigest()
                 for cat in taxonomy:
-                    term = normalize(cat["name"])
-                    if term and " " + term + " " in normalized:
+                    if any(term and " " + term + " " in normalized for term in terms[cat["id"]]):
                         conn.execute("INSERT OR IGNORE INTO catalog VALUES (?,?,?,?,?,?)",(cat["id"],str(p.relative_to(root)),str(pointer),digest,body,"lexical_candidate_unverified"))
         counts = dict(conn.execute("SELECT category,count(*) FROM catalog GROUP BY category"))
     return {"categories":len(taxonomy),"counts":{c["id"]:counts.get(c["id"],0) for c in taxonomy},"missing_paths":missing,"complete":False,"FINAL_ROOT":None}
