@@ -1,0 +1,48 @@
+{
+  "method": "source-body review, no fresh kernel execution",
+  "verified": false,
+  "RH": {
+    "sources": {
+      "ContracaoDN": "91854e0017361202d0447457339d05d773d559d2",
+      "RiemannStates": "b3f4c5c99c544652fb84a85358e43d27ca561167"
+    },
+    "reusable": [
+      "cert_Dinf",
+      "fecho_RH_iff",
+      "O1_iff_nao_finito"
+    ],
+    "blockers": [
+      "independent inf DN = 0",
+      "numeric bound not kernel checked",
+      "finite samples do not determine limit"
+    ],
+    "next": "search independent uniform approximation or dissipative bound"
+  },
+  "Beal": {
+    "sources": {
+      "BealCompleto": "770590450870c9d792ef9cc675435a1284e9e41c",
+      "BealFermatDescent": "a2486cbcc0662f953873215f6baa85cc1a0a7f20"
+    },
+    "reusable": [
+      "beal_iff_residual_descida_pairwise",
+      "beal_424",
+      "beal_244",
+      "beal_teorema_completo"
+    ],
+    "blockers": [
+      "ExclusaoResidualDescida or ExclusaoResidualFinal with FLT and DarmonMerel",
+      "residual includes (3,4,5),(3,5,7),(5,7,3)"
+    ],
+    "historicalCoverage": {
+      "range": [
+        3,
+        200
+      ],
+      "unconditional": 762844,
+      "conditionalTotal": 1303296,
+      "residual": 6459096,
+      "total": 7762392
+    },
+    "next": "search independent residual exclusion, including odd exponent families"
+  }
+}
