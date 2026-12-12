@@ -21,9 +21,10 @@ theorem global_bound (f : ArithmeticFunction ℤ) (hf : f.IsMultiplicative)
         have hpr : p.Prime := Nat.prime_of_mem_primeFactors (by simpa using hp)
         have hk : 1 ≤ n.factorization p := Nat.one_le_iff_ne_zero.mpr
           (Finsupp.mem_support_iff.mp hp)
-        simpa [pow_mul, Nat.mul_comm] using hlocal p hpr (n.factorization p) hk
+        rw [← pow_mul, Nat.mul_comm (n.factorization p) 2]
+        exact hlocal p hpr (n.factorization p) hk
       _ = (n : ℤ) ^ 2 := by
-        rw [← Finset.prod_pow]
+        rw [Finset.prod_pow]
         have h := Nat.prod_factorization_pow_eq_self hn0
         unfold Finsupp.prod at h
         have h' : (∏ p ∈ n.factorization.support, (p : ℤ) ^ n.factorization p) = (n : ℤ) := by
