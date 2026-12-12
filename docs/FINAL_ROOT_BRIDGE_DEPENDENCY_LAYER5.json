@@ -1,0 +1,113 @@
+{
+  "previous": "FINAL_ROOT_BRIDGE_DEPENDENCY_LAYER4.json",
+  "method": "static inspection only",
+  "verified": false,
+  "modules": [
+    {
+      "n": "IndeterminacyStates",
+      "sha": "b6db6edbafb7a20f613d65275f13ceff3e4fcad2",
+      "imports": [
+        "import ATK.Indeterminacy",
+        "import ATK.Conditional.Riemann",
+        "import Mathlib.Analysis.Calculus.Deriv.ZPow",
+        "import Mathlib.Topology.Algebra.InfiniteSum.ENNReal"
+      ],
+      "declarations": 34,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem dissipacao_total {D δ : ℕ → ℝ} (h0 : ∀ n, 0 ≤ D n) (hstep : ∀ n, D (n + 1) ≤ D n - δ n)",
+        "theorem dissipacao_iff_limite_zero {D : ℕ → ℝ} (hanti : Antitone D) :",
+        "theorem riemann_de_dissipacao (hB : BaezDuarteCriterion) {δ : ℕ → ℝ}"
+      ]
+    },
+    {
+      "n": "NSFracaF",
+      "sha": "1a93a58fe651ee71856427881a9362cb946f2338",
+      "imports": [
+        "import ATK.NSTeste"
+      ],
+      "declarations": 9,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem abs_coord_le (x : E3) (i : Fin 3) : |x i| ≤ ‖x‖ := by",
+        "theorem aesm_Fw (hS : SolucaoLocal ν u₀ T U P) {τ : ℝ} (hτ : τ < T) {t : ℝ} (ht : t ∈ Icc 0 τ)",
+        "theorem fraca_fourier {ν T : ℝ} {u₀ : E3 → E3} {U : E3 × ℝ → E3} {P : E3 × ℝ → ℝ}"
+      ]
+    },
+    {
+      "n": "Fragmentos",
+      "sha": "5652e5c09943420d92780b3e9358cae3806f3dce",
+      "imports": [
+        "import ATK.CookLevinBase"
+      ],
+      "declarations": 10,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem faz_laco {k : K} {rd : σ → Option (Γ k) → σ} {c : σ → Bool} {B : Frag K Γ σ}",
+        "theorem laco_cons {k : K} {rd : σ → Option (Γ k) → σ} {c : σ → Bool} {B : Frag K Γ σ}",
+        "theorem laco_nil {k : K} {rd : σ → Option (Γ k) → σ} {c : σ → Bool} {B : Frag K Γ σ}"
+      ]
+    },
+    {
+      "n": "LigacaoPNP",
+      "sha": "b0b815ef3539444feb16c3ef0228a5dc7ac358e7",
+      "imports": [
+        "import ATK.Conditional.PvsNP",
+        "import Mathlib.Computability.TuringMachine.Computable",
+        "import Mathlib.Computability.Encoding"
+      ],
+      "declarations": 12,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem univ_em_P : (Set.univ : Linguagem) ∈ classeP :=",
+        "theorem vazio_em_NP : (∅ : Linguagem) ∈ classeNP :=",
+        "theorem univ_em_NP : (Set.univ : Linguagem) ∈ classeNP :="
+      ]
+    },
+    {
+      "n": "CookLevinBase",
+      "sha": "4cccebd80f9bb3553d937c5a613e28b3491d7742",
+      "imports": [
+        "import ATK.SATemNP"
+      ],
+      "declarations": 16,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem teste_prof_sat : ∀ l, prof (ATK.SATemNP.prog l) ≤ 2 := by",
+        "theorem teste_emp_sat : ∀ l, emp (ATK.SATemNP.prog l) ≤ 2 := by",
+        "theorem teste_topo_sat (l : ATK.SATemNP.Lb) (v : ATK.SATemNP.Sg)"
+      ]
+    },
+    {
+      "n": "PlancherelL1L2",
+      "sha": "e96feb52f9cbc5e37750dacd4644703ccffa9064",
+      "imports": [
+        "import Mathlib.Analysis.Fourier.LpSpace",
+        "import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff",
+        "import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier"
+      ],
+      "declarations": 6,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem memLp_two_fourier (hf1 : Integrable f) (hf2 : MemLp f 2) : MemLp (𝓕 f) 2 :=",
+        "theorem norm_sq_eq_integral (u : Lp ℂ 2 (volume : Measure ℝ)) :",
+        "theorem integral_norm_sq_fourier (hf1 : Integrable f) (hf2 : MemLp f 2) :"
+      ]
+    },
+    {
+      "n": "ZetaRegiao",
+      "sha": "b303f584ef2fb142255e826d568cdb40ebbb9cdf",
+      "imports": [
+        "import ATK.ZetaRetangulo",
+        "import Mathlib.NumberTheory.LSeries.Nonvanishing"
+      ],
+      "declarations": 10,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem A_neg (t : ℝ) : A (-t) = A t := by unfold A; rw [abs_neg]",
+        "theorem regiao_sem_zeros {β t : ℝ} (ht : 1 / 2 ≤ |t|) (hz : riemannZeta (β + t * I) = 0) :",
+        "theorem faixa_estreitada : ∀ s ∈ Z,"
+      ]
+    }
+  ]
+}
