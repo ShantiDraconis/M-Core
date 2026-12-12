@@ -1,0 +1,51 @@
+{
+ "schema": "final-root.specification-certificates.v1",
+ "batch": "022b",
+ "date": "2026-12-12",
+ "kind": "second closure specification FINAL_ROOT_CLAY_BEAL; no obligation filled",
+ "source_commit": "b2380dba8d875e4683b8c8ce141ce6ffdcdaa09a",
+ "target_sha": "b2380dba8d875e4683b8c8ce141ce6ffdcdaa09a",
+ "sources_sha256": "1b55504be1936503b2818b328f032114dd2e26f8fe294972999309e47b81c8f4",
+ "pin_sha256": {
+  "lakefile.toml": "c353042a943403e217b3b8ef935b38f6a95176c903f56eb3b23ac0bad14967af",
+  "lake-manifest.json": "e483ded8f615ab603fef064576301a4db0aeaec822e0bc7b55cf861cbb712bab",
+  "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+ },
+ "toolchain": "Lean 4.35.0 (commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc)",
+ "executor": {
+  "route": "Railway",
+  "service": "atk-kernel-fidelity 207f891b",
+  "deployment": "fc10d97a-91d0-4793-be82-7c477080d629",
+  "run_id": "20261212T215921Z-1",
+  "window_utc": [
+   "2026-12-12T21:59:21Z",
+   "2026-12-12T22:07:43Z"
+  ],
+  "build": "ATK.FinalRootClayBeal 4671 jobs",
+  "exit": "KERNEL_GATE_EXIT=0"
+ },
+ "reproduce": "TARGET_SHA=b2380dba8d875e4683b8c8ce141ce6ffdcdaa09a GATE_MODE=selftest,claybeal bash atk-kernel/gate/run_targets.sh",
+ "statement_check": "gate/ClayBealTargets.lean: FINAL_ROOT_CLAY_BEAL C ↔ RH ∧ Beal ∧ NS ∧ PNP ∧ ClayBSD ∧ Hodge C ∧ YMNucleo (Iff.rfl)",
+ "certified": [
+  {
+   "theorem": "ATK.FinalRootClayBeal.fecha",
+   "statement": "RH.produtor → ObrigacoesNovas C → TeoremasConhecidos C → FINAL_ROOT_CLAY_BEAL C",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "theorem": "ATK.FinalRootClayBeal.de_sete",
+   "statement": "EnunciadosOficiais.Sete C Corr → FINAL_ROOT_CLAY_BEAL C",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  }
+ ],
+ "meaning": "the six new-mathematics obligations plus the three known theorems and RH suffice for the reduced target, with B3, Cook-Levin and Mordell-Weil as proved terms; the reduced target is implied by the original seven statements",
+ "value": null
+}
