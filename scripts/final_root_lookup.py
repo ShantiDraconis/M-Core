@@ -62,7 +62,12 @@ def build(root, db):
             if not key.startswith(("o1_o2_transverse_", "beal_producer_", "beal_family_crosswalk_", "transverse_declarations_")):
                 continue
             path = docs / entry["path"]
-            data = json.loads(path.read_text())
+            content = path.read_text(encoding="utf-8")
+            if path.suffix.lower() == ".md":
+                conn.execute("INSERT INTO records VALUES (?,?,?)",
+                             (key + "_unverified", entry["path"], content))
+                continue
+            data = json.loads(content)
             records = data.get("records", data.get("rows", [data]))
             for record in records:
                 origin = "{}:{}@{}".format(record.get("path", entry["path"]), record.get("line", ""), record.get("sha", ""))
