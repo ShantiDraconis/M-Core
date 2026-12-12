@@ -30,7 +30,18 @@ theorem produtor : Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 
 
 theorem terminal : RiemannHypothesis := ATK.NecessidadeRH.rh_iff_DN.mpr produtor
 
+/-- Direct producer required by ATK.FinalRoot.Produtores. -/
+theorem produtor_vazio : IsEmpty ATK.ForaDaLinha.ZeroFora :=
+  ATK.ForaDaLinha.riemann_iff_vazio.mp _root_.riemannHypothesis
+
+/-- Recover the same producer through the historical DN route. -/
+theorem produtor_vazio_via_DN : IsEmpty ATK.ForaDaLinha.ZeroFora :=
+  ATK.ForaDaLinha.riemann_iff_vazio.mp terminal
+
 end ATK.Terminal.RH
 
 #print axioms ATK.Terminal.RH.produtor
 #print axioms ATK.Terminal.RH.terminal
+
+#print axioms ATK.Terminal.RH.produtor_vazio
+#print axioms ATK.Terminal.RH.produtor_vazio_via_DN
