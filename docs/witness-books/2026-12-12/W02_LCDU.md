@@ -9,3 +9,9 @@ E(t)\le E(0)\exp(2\int_0^t s_+(s)\,ds).
 A segunda desigualdade segue multiplicando a primeira, após descartar a dissipação, pelo fator integrante. Na ligação do projeto a enstrofia é \(\|\nabla u\|_2^2\), igual a \(\|\omega\|_2^2\) para campos \(H^1\) incompressíveis nas condições usuais de integração por partes.
 
 **Próximo termo faltante.** Provar o controle de \(\int_0^T s_+\) de forma que não dependa da regularidade no instante \(T\), ou produzir outra estimativa que dê diretamente o B requerido. Suavidade em \([0,T)\) não garante a integral até \(T\). Sem verificação Lean desta rota nesta rodada.
+
+## Demonstração individual verificada no Lean
+
+O kernel verificou `of_enstrophy_balance`: da desigualdade escalar de balanço e de uma primitiva diferenciável \(A\) de \(2s\), com \(A(0)=0\) e \(A(t)\le K\) no semiaberto, a prova constrói \(B=E(0)e^K\). O fator \(E(t)e^{-A(t)}\) tem derivada não positiva. A hipótese que falta para O3 é o controle de \(A\) para as soluções reais até \(T\), não a construção de \(B\) a partir dele.
+
+[Fonte Lean](source/W02_FatorIntegrante.lean) · [Relatório de axiomas](source/W02_FatorIntegrante.log).

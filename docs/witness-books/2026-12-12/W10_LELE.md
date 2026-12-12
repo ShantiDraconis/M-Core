@@ -12,3 +12,9 @@ Se as correlações normalizadas e \(\|v_n\|^2\) convergem para as mesmas quanti
 **Por que lacunas finitas isoladas não bastam.** Num espaço com vácuo comum, \(H_ne_k=\max(1/n,1/k)e_k\) e \(He_k=e_k/k\) no ortogonal do vácuo, com ambos zero no vácuo. Temos \(\|H_n-H\|\le1/n\) e cada \(H_n\) tem lacuna \(1/n\), mas o limite não tem lacuna positiva.
 
 **Próximo termo faltante.** Demonstrar a cota uniforme em escala física, construir a medida/teoria contínua genuína e provar que as correlações reconstruídas são as mesmas do limite.
+
+## Demonstração individual verificada no Lean
+
+O kernel verificou a passagem da cota uniforme ao limite de correlações escalares, sob hipóteses de convergência. Também verificou que \(g_n=1/(n+1)>0\) para cada corte não admite uma cota inferior positiva independente de \(n\). A lacuna em unidades físicas e o limite da teoria real continuam por construir.
+
+[Fonte Lean](source/W10_Uniformity.lean) · [Relatório de axiomas](source/W10_Uniformity.log).

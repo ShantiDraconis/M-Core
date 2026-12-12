@@ -6,3 +6,9 @@
 **Reparo preciso.** Exigir para os observáveis densos \(v\) que \(\Re\langle v,P(t)v\rangle\to\|v\|^2\) quando \(t\downarrow0\). Então \(\|P(t)v-v\|^2\le2(\|v\|^2-\Re\langle v,P(t)v\rangle)\to0\). Aproximação densa e a contractividade estendem a convergência a todo o espaço. Para o semigrupo simétrico fortemente contínuo, a teoria espectral fornece o gerador autoadjunto não negativo. Isso valida este passo funcional, não a teoria física inteira. [Osterwalder–Schrader, artigo original](https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-31/issue-2/Axioms-for-Euclidean-Greens-functions/cmp/1103858969.pdf).
 
 **Próximo termo faltante.** Construir os dados OS e verificar a continuidade, as simetrias e observáveis pertinentes e a fidelidade para o modelo quântico 4D.
+
+## Demonstração individual verificada no Lean
+
+O kernel verificou a passagem da convergência diagonal à convergência forte por vetor e sua extensão de observáveis densos a todo o espaço de Hilbert, para contrações não expansivas. O termo formal não recebe um Hamiltoniano pronto, mas ainda recebe o limite diagonal e não reconstrói a teoria 4D.
+
+[Fonte Lean](source/W09_OSDiagonalContinuity.lean) · [Relatório de axiomas](source/W09_OSDiagonalContinuity.log).

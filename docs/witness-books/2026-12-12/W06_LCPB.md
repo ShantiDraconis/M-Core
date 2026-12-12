@@ -8,3 +8,9 @@
 Logo \(|L(E,4)|\ge1/4\). Toda continuação inteira genuína coincide ali com a série de Dirichlet e não é identicamente nula. O teorema da identidade fornece ordem central finita; não dá a ordem em \(s=1\) nem a existência de continuação.
 
 **Próximo termo faltante.** Transportar e verificar os resultados de posto analítico \(0\) e \(1\) para as mesmas curvas, continuação e ordem do modelo. Não tomar como posto analítico o valor de preenchimento usado pelo código quando a continuação não existe.
+
+## Demonstração individual verificada no Lean
+
+O kernel verificou para a função L genuína do ATK \(\|L(E,4)-1\|\le3/4\) e \(\|L(E,4)\|\ge1/4\), inclusive o transporte da segunda desigualdade para toda continuação inteira compatível. A prova aplica uma série telescópica à cauda e usa a normalização \(a_1=1\). Nenhuma existência de continuação nem igualdade de postos é inferida.
+
+[Fonte Lean](source/W06_BSDLValueFour.lean) · [Relatório de axiomas](source/W06_BSDLValueFour.log).
