@@ -150,7 +150,8 @@ def requestedEdges : List (ResidualNode × ResidualNode) :=
   [(o4,o3),(b7,o4),(o8,b5),(o5,b6),(o7,b5),(o6,o3),
    (mod,o2),(o4,rh),(o2,rh),(mod,rh),(o4,o6),(o7,o7),
    (b7,rh),(o8,rh),(b5,rh),
-   (o7,b6),(o7,o6),(b7,o8),(o5,b5),(o3,o3)]
+   (o7,b6),(o7,o6),(b7,o8),(o5,b5),(o3,o3),
+   (o4,b5),(o7,b7),(o6,b6)]
 
 def allNodePairs : Finset (ResidualNode × ResidualNode) :=
   Finset.univ ×ˢ Finset.univ
@@ -180,3 +181,23 @@ end ATK.ConsolidatedProof
 #print axioms ATK.ConsolidatedProof.self_transport
 #print axioms ATK.ConsolidatedProof.pair_composition
 #print axioms ATK.ConsolidatedProof.complement_transport
+
+namespace ATK.ConsolidatedProof
+-- B2 is not a terminal node in the current residual ledger.
+-- Preserve it separately until its exact historical signature is recovered.
+inductive ExtendedNode where
+  | existing : ResidualNode → ExtendedNode
+  | b2
+  deriving DecidableEq, Repr, Fintype
+
+def extendedPairs : Finset (ExtendedNode × ExtendedNode) :=
+  Finset.univ ×ˢ Finset.univ
+
+theorem extended_pair_coverage (a b : ExtendedNode) :
+    (a,b) ∈ extendedPairs := by simp [extendedPairs]
+
+def requestedB2Edge : ExtendedNode × ExtendedNode :=
+  (.existing .o3, .b2)
+
+end ATK.ConsolidatedProof
+#print axioms ATK.ConsolidatedProof.extended_pair_coverage
