@@ -230,6 +230,7 @@ for step in "${STEPS[@]}"; do
     minimal) minimal ;;
     bridges) bridges ;;
     candidates) candidates ;;
+    system) prepare; lake build ATK.FinalRootSystem || fail "system build failed"; check_pin "system pin changed"; lake env lean gate/SystemTargets.lean 2>&1 | tee "$OUT/system.log" || fail "system audit failed"; printf "%s\n" ATK.FinalRootSystem.composition_sound > "$OUT/system.expected"; python3 gate/check_gate.py "$OUT/system.log" "$OUT/system.expected" || fail "system axiom audit failed" ;;
     *) fail "unknown GATE_MODE step: $step" ;;
   esac
 done
