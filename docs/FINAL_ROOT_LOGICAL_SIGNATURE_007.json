@@ -1,0 +1,3219 @@
+{
+  "records": [
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 123,
+      "name": "geraU_forU",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem geraU_forU {x y : Fin R} {body : Cmd R} {E₀ : Env R} {S : List (Fin R)}\n    (hy : y ∉ S) (hx : x ∈ S) (g : ℕ → List Bool)\n    (hb : ∀ k, GeraU w body (update E₀ y k) (y :: S) (g k)) :\n    GeraU w (.forU x y body) E₀ S ((List.range (E₀ x)).flatMap g) ",
+      "binders": [
+        {
+          "text": "{x y : Fin R}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{body : Cmd R}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{E₀ : Env R}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{S : List (Fin R)}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hy : y ∉ S)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hx : x ∈ S)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(g : ℕ → List Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(update E₀ y k)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(y :: S)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(g k)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "GeraU w (.forU x y body) E₀ S ((List.range (E₀ x)).flatMap g)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 117
+        },
+        {
+          "token": "∀",
+          "offset": 140
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 167,
+      "name": "geraU_congr",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem geraU_congr {c : Cmd R} {E₀ : Env R} {S : List (Fin R)} {o o' : List Bool}\n    (h : GeraU w c E₀ S o) (e : o = o') : GeraU w c E₀ S o' ",
+      "binders": [
+        {
+          "text": "{c : Cmd R}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{E₀ : Env R}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{S : List (Fin R)}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{o o' : List Bool}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : GeraU w c E₀ S o)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(e : o = o')",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "GeraU w c E₀ S o'",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 170,
+      "name": "forall₂_map_map",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem forall₂_map_map {α γ δ : Type*} {Rel : γ → δ → Prop} (f : α → γ) (g : α → δ) :\n    ∀ l : List α, (∀ a ∈ l, Rel (f a) (g a)) → List.Forall₂ Rel (l.map f) (l.map g)",
+      "binders": [
+        {
+          "text": "{α γ δ : Type*}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{Rel : γ → δ → Prop}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(f : α → γ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(g : α → δ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ l : List α, (∀ a ∈ l, Rel (f a) (g a)) → List.Forall₂ Rel (l.map f) (l.map g)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 49
+        },
+        {
+          "token": "→",
+          "offset": 53
+        },
+        {
+          "token": "→",
+          "offset": 68
+        },
+        {
+          "token": "→",
+          "offset": 80
+        },
+        {
+          "token": "∀",
+          "offset": 91
+        },
+        {
+          "token": "∀",
+          "offset": 106
+        },
+        {
+          "token": "→",
+          "offset": 132
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 175,
+      "name": "forall₂_append",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem forall₂_append {γ δ : Type*} {Rel : γ → δ → Prop} {l₁ l₂ : List γ} {m₁ m₂ : List δ}\n    (h₁ : List.Forall₂ Rel l₁ m₁) (h₂ : List.Forall₂ Rel l₂ m₂) :\n    List.Forall₂ Rel (l₁ ++ l₂) (m₁ ++ m₂) ",
+      "binders": [
+        {
+          "text": "{γ δ : Type*}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{Rel : γ → δ → Prop}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{l₁ l₂ : List γ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{m₁ m₂ : List δ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h₁ : List.Forall₂ Rel l₁ m₁)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h₂ : List.Forall₂ Rel l₂ m₂)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "List.Forall₂ Rel (l₁ ++ l₂) (m₁ ++ m₂)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 46
+        },
+        {
+          "token": "→",
+          "offset": 50
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 182,
+      "name": "forall₂_flatMap",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem forall₂_flatMap {α γ δ : Type*} {Rel : γ → δ → Prop} (f : α → List γ) (g : α → List δ) :\n    ∀ l : List α, (∀ a ∈ l, List.Forall₂ Rel (f a) (g a)) →\n      List.Forall₂ Rel (l.flatMap f) (l.flatMap g)",
+      "binders": [
+        {
+          "text": "{α γ δ : Type*}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{Rel : γ → δ → Prop}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(f : α → List γ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(g : α → List δ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ l : List α, (∀ a ∈ l, List.Forall₂ Rel (f a) (g a)) →\n      List.Forall₂ Rel (l.flatMap f) (l.flatMap g)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 49
+        },
+        {
+          "token": "→",
+          "offset": 53
+        },
+        {
+          "token": "→",
+          "offset": 68
+        },
+        {
+          "token": "→",
+          "offset": 85
+        },
+        {
+          "token": "∀",
+          "offset": 101
+        },
+        {
+          "token": "∀",
+          "offset": 116
+        },
+        {
+          "token": "→",
+          "offset": 155
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 197,
+      "name": "custoFor_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem custoFor_le (f : Env R → ℕ) (g : Env R → Env R × List Bool) (y : Fin R) (P : Env R → Prop)\n    (B : ℕ) (h : ∀ E, P E → f E ≤ B ∧ P (update (g E).1 y ((g E).1 y + 1))) :\n    ∀ m E, P E → custoFor f g y m E ≤ m * (B + 2) + 1\n  | 0, E, _ => by simp [custoFor]\n  | m + 1, E, hE => by\n    obtain ⟨h1, h2⟩ ",
+      "binders": [
+        {
+          "text": "(f : Env R → ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(g : Env R → Env R × List Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(y : Fin R)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(P : Env R → Prop)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(B : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(g E)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(g E)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ m E, P E → custoFor f g y m E ≤ m * (B + 2) + 1\n  | 0, E, _ => by simp [custoFor]\n  | m + 1, E, hE => by\n    obtain ⟨h1, h2⟩",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 31
+        },
+        {
+          "token": "→",
+          "offset": 47
+        },
+        {
+          "token": "→",
+          "offset": 91
+        },
+        {
+          "token": "∀",
+          "offset": 116
+        },
+        {
+          "token": "→",
+          "offset": 125
+        },
+        {
+          "token": "∀",
+          "offset": 181
+        },
+        {
+          "token": "→",
+          "offset": 192
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 208,
+      "name": "powLoop_spec",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem powLoop_spec (x y : Fin R) : ∀ (cs : List (Fin R)), (x :: y :: cs).Nodup →\n    ∀ (W : ℕ) (E : Env R), E x ≤ W → (∀ c ∈ cs, E c ≤ W) →\n      (sem w (powLoop x y cs) E).2 = [] ∧\n      (sem w (powLoop x y cs) E).1 y = E y + E x ^ cs.length ∧\n      (∀ z, z ≠ y → z ∉ cs → (sem w (powLoop x y cs) E).1 z = E z) ∧\n      (∀ c ∈ cs, (sem w (powLoop x y cs) E).1 c ≤ W) ∧\n      custo w (powLoop x y cs) E ≤ (10 * W + 10) ^ (cs.length + 1)\n  | [], hnd, W, E, hx, _ => by\n    refine ⟨rfl, by simp [powLoop, sem], fun z hz _ => by simp [powLoop, sem, update_of_ne hz], by simp,\n      by simp [powLoop, custo]; try omega⟩\n  | c :: cs, hnd, W, E, hx, hcs => by\n    have hxy : x ≠ y ",
+      "binders": [
+        {
+          "text": "(x y : Fin R)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (cs : List (Fin R)), (x :: y :: cs).Nodup →\n    ∀ (W : ℕ) (E : Env R), E x ≤ W → (∀ c ∈ cs, E c ≤ W) →\n      (sem w (powLoop x y cs) E).2 = [] ∧\n      (sem w (powLoop x y cs) E).1 y = E y + E x ^ cs.length ∧\n      (∀ z, z ≠ y → z ∉ cs → (sem w (powLoop x y cs) E).1 z = E z) ∧\n      (∀ c ∈ cs, (sem w (powLoop x y cs) E).1 c ≤ W) ∧\n      custo w (powLoop x y cs) E ≤ (10 * W + 10) ^ (cs.length + 1)\n  | [], hnd, W, E, hx, _ => by\n    refine ⟨rfl, by simp [powLoop, sem], fun z hz _ => by simp [powLoop, sem, update_of_ne hz], by simp,\n      by simp [powLoop, custo]; try omega⟩\n  | c :: cs, hnd, W, E, hx, hcs => by\n    have hxy : x ≠ y",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 37
+        },
+        {
+          "token": "→",
+          "offset": 81
+        },
+        {
+          "token": "∀",
+          "offset": 87
+        },
+        {
+          "token": "→",
+          "offset": 118
+        },
+        {
+          "token": "∀",
+          "offset": 121
+        },
+        {
+          "token": "→",
+          "offset": 140
+        },
+        {
+          "token": "∀",
+          "offset": 254
+        },
+        {
+          "token": "→",
+          "offset": 265
+        },
+        {
+          "token": "→",
+          "offset": 274
+        },
+        {
+          "token": "∀",
+          "offset": 323
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 295,
+      "name": "one_le_custo_seqC",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem one_le_custo_seqC : ∀ (cs : List (Cmd R)) (E : Env R), 1 ≤ custo w (seqC cs) E\n  | [], _ => by simp [seqC, custo]\n  | c :: cs, E => by\n    simp only [seqC, custo]\n    have ",
+      "binders": [],
+      "conclusion_candidate": "∀ (cs : List (Cmd R)) (E : Env R), 1 ≤ custo w (seqC cs) E\n  | [], _ => by simp [seqC, custo]\n  | c :: cs, E => by\n    simp only [seqC, custo]\n    have",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 28
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 302,
+      "name": "custo_seqC_append",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem custo_seqC_append : ∀ (cs₁ cs₂ : List (Cmd R)) (E : Env R),\n    custo w (seqC (cs₁ ++ cs₂)) E = custo w (seqC cs₂) (sem w (seqC cs₁) E).1 + custo w (seqC cs₁) E - 1\n  | [], cs₂, E => by simp [seqC, sem, custo]\n  | c :: cs, cs₂, E => by\n    simp only [List.cons_append, seqC, sem, custo]\n    rw [custo_seqC_append cs cs₂]\n    have ",
+      "binders": [],
+      "conclusion_candidate": "∀ (cs₁ cs₂ : List (Cmd R)) (E : Env R),\n    custo w (seqC (cs₁ ++ cs₂)) E = custo w (seqC cs₂) (sem w (seqC cs₁) E).1 + custo w (seqC cs₁) E - 1\n  | [], cs₂, E => by simp [seqC, sem, custo]\n  | c :: cs, cs₂, E => by\n    simp only [List.cons_append, seqC, sem, custo]\n    rw [custo_seqC_append cs cs₂]\n    have",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 28
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 312,
+      "name": "seqC_acum",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem seqC_acum {α : Type*} (F : α → Cmd R) (δ : α → ℕ) (y : Fin R) (Inv : Env R → Prop) (B : ℕ) :\n    ∀ (l : List α), (∀ a ∈ l, ∀ E, Inv E → (sem w (F a) E).2 = [] ∧ (sem w (F a) E).1 y = E y + δ a ∧\n      Inv (sem w (F a) E).1 ∧ custo w (F a) E ≤ B) → ∀ (E : Env R), Inv E →\n      (sem w (seqC (l.map F)) E).2 = [] ∧ (sem w (seqC (l.map F)) E).1 y = E y + (l.map δ).sum ∧\n      Inv (sem w (seqC (l.map F)) E).1 ∧ custo w (seqC (l.map F)) E ≤ l.length * B + 1\n  | [], _, E, hE => by simp [seqC, sem, custo, hE]\n  | a :: l, hc, E, hE => by\n    obtain ⟨o1, y1, i1, k1⟩ ",
+      "binders": [
+        {
+          "text": "{α : Type*}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(F : α → Cmd R)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(δ : α → ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(y : Fin R)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(Inv : Env R → Prop)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(B : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (l : List α), (∀ a ∈ l, ∀ E, Inv E → (sem w (F a) E).2 = [] ∧ (sem w (F a) E).1 y = E y + δ a ∧\n      Inv (sem w (F a) E).1 ∧ custo w (F a) E ≤ B) → ∀ (E : Env R), Inv E →\n      (sem w (seqC (l.map F)) E).2 = [] ∧ (sem w (seqC (l.map F)) E).1 y = E y + (l.map δ).sum ∧\n      Inv (sem w (seqC (l.map F)) E).1 ∧ custo w (seqC (l.map F)) E ≤ l.length * B + 1\n  | [], _, E, hE => by simp [seqC, sem, custo, hE]\n  | a :: l, hc, E, hE => by\n    obtain ⟨o1, y1, i1, k1⟩",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 37
+        },
+        {
+          "token": "→",
+          "offset": 53
+        },
+        {
+          "token": "→",
+          "offset": 83
+        },
+        {
+          "token": "∀",
+          "offset": 105
+        },
+        {
+          "token": "∀",
+          "offset": 122
+        },
+        {
+          "token": "∀",
+          "offset": 131
+        },
+        {
+          "token": "→",
+          "offset": 142
+        },
+        {
+          "token": "→",
+          "offset": 254
+        },
+        {
+          "token": "∀",
+          "offset": 256
+        },
+        {
+          "token": "→",
+          "offset": 277
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 332,
+      "name": "sum_range_list",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem sum_range_list (f : ℕ → ℕ) : ∀ n, ((List.range n).map f).sum = ∑ i ∈ Finset.range n, f i",
+      "binders": [
+        {
+          "text": "(f : ℕ → ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ n, ((List.range n).map f).sum = ∑ i ∈ Finset.range n, f i",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 30
+        },
+        {
+          "token": "∀",
+          "offset": 37
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 337,
+      "name": "sum_flatMap_sum",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem sum_flatMap_sum {α : Type*} (f : α → List ℕ) : ∀ l : List α,\n    (l.flatMap f).sum = (l.map fun a => (f a).sum).sum",
+      "binders": [
+        {
+          "text": "{α : Type*}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(f : α → List ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ l : List α,\n    (l.flatMap f).sum = (l.map fun a => (f a).sum).sum",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 43
+        },
+        {
+          "token": "∀",
+          "offset": 55
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 342,
+      "name": "sum_expoentes",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem sum_expoentes (P : Polynomial ℕ) (v : ℕ) : ((expoentes P).map fun k => v ^ k).sum = P.eval v ",
+      "binders": [
+        {
+          "text": "(P : Polynomial ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(v : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "((expoentes P).map fun k => v ^ k).sum = P.eval v",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 348,
+      "name": "le_natDegree_of_mem_expoentes",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem le_natDegree_of_mem_expoentes {P : Polynomial ℕ} {k : ℕ} (h : k ∈ expoentes P) :\n    k ≤ P.natDegree ",
+      "binders": [
+        {
+          "text": "{P : Polynomial ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{k : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : k ∈ expoentes P)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "k ≤ P.natDegree",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 358,
+      "name": "sem_zeros",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem sem_zeros : ∀ (cs : List (Fin R)) (E : Env R),\n    (sem w (seqC (cs.map Cmd.zero)) E).2 = [] ∧\n    (∀ z, z ∉ cs → (sem w (seqC (cs.map Cmd.zero)) E).1 z = E z) ∧\n    (∀ c ∈ cs, (sem w (seqC (cs.map Cmd.zero)) E).1 c = 0) ∧\n    custo w (seqC (cs.map Cmd.zero)) E ≤ (cs.map fun c => 2 * E c + 1).sum + 1\n  | [], E => by simp [seqC, sem, custo]\n  | c :: cs, E => by\n    obtain ⟨o, z, k, h⟩ ",
+      "binders": [],
+      "conclusion_candidate": "∀ (cs : List (Fin R)) (E : Env R),\n    (sem w (seqC (cs.map Cmd.zero)) E).2 = [] ∧\n    (∀ z, z ∉ cs → (sem w (seqC (cs.map Cmd.zero)) E).1 z = E z) ∧\n    (∀ c ∈ cs, (sem w (seqC (cs.map Cmd.zero)) E).1 c = 0) ∧\n    custo w (seqC (cs.map Cmd.zero)) E ≤ (cs.map fun c => 2 * E c + 1).sum + 1\n  | [], E => by simp [seqC, sem, custo]\n  | c :: cs, E => by\n    obtain ⟨o, z, k, h⟩",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 20
+        },
+        {
+          "token": "∀",
+          "offset": 108
+        },
+        {
+          "token": "→",
+          "offset": 120
+        },
+        {
+          "token": "∀",
+          "offset": 175
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 383,
+      "name": "polyZ_spec",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem polyZ_spec (P : Polynomial ℕ) (x y : Fin R) (cs : List (Fin R)) (hnd : (x :: y :: cs).Nodup)\n    (hdeg : P.natDegree ≤ cs.length) (W : ℕ) (E : Env R) (hx : E x ≤ W) (hcs : ∀ c ∈ cs, E c = 0) :\n    sem w (polyZ P x y cs) E = (update E y (E y + P.eval (E x)), []) ∧\n    custo w (polyZ P x y cs) E ≤ (expoentes P).length * (10 * W + 10) ^ (cs.length + 1) + 1 +\n      (cs.length * (2 * W + 1) + 1) ",
+      "binders": [
+        {
+          "text": "(P : Polynomial ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x y : Fin R)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(Fin R)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x :: y :: cs)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hdeg : P.natDegree ≤ cs.length)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(W : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(E : Env R)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hx : E x ≤ W)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hcs : ∀ c ∈ cs, E c = 0)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "sem w (polyZ P x y cs) E = (update E y (E y + P.eval (E x)), []) ∧\n    custo w (polyZ P x y cs) E ≤ (expoentes P).length * (10 * W + 10) ^ (cs.length + 1) + 1 +\n      (cs.length * (2 * W + 1) + 1)",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 180
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 447,
+      "name": "passo_nil",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem passo_nil (E : Env R) : Passo w (seqC []) E E 1 ",
+      "binders": [
+        {
+          "text": "(E : Env R)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Passo w (seqC []) E E 1",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 449,
+      "name": "passo_cons",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem passo_cons {c : Cmd R} {cs : List (Cmd R)} {E E₁ E₂ : Env R} {k₁ k₂ : ℕ}\n    (h₁ : Passo w c E E₁ k₁) (h₂ : Passo w (seqC cs) E₁ E₂ k₂) : Passo w (seqC (c :: cs)) E E₂ (k₁ + k₂) ",
+      "binders": [
+        {
+          "text": "{c : Cmd R}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{cs : List (Cmd R)}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{E E₁ E₂ : Env R}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{k₁ k₂ : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h₁ : Passo w c E E₁ k₁)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(seqC cs)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Passo w (seqC (c :: cs)) E E₂ (k₁ + k₂)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 457,
+      "name": "passo_mono",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem passo_mono {c : Cmd R} {E E' : Env R} {k k' : ℕ} (h : Passo w c E E' k) (hk : k ≤ k') :\n    Passo w c E E' k' ",
+      "binders": [
+        {
+          "text": "{c : Cmd R}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{E E' : Env R}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{k k' : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : Passo w c E E' k)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hk : k ≤ k')",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Passo w c E E' k'",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 460,
+      "name": "passo_lenIn",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem passo_lenIn (x : Fin R) (E : Env R) :\n    Passo w (.lenIn x) E (update E x (E x + w.length)) (4 * w.length + 2) ",
+      "binders": [
+        {
+          "text": "(x : Fin R)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(E : Env R)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Passo w (.lenIn x) E (update E x (E x + w.length)) (4 * w.length + 2)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 468,
+      "name": "passo_incs",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem passo_incs (r : Fin R) : ∀ (k : ℕ) (E : Env R),\n    Passo w (seqC (List.replicate k (Cmd.inc r))) E (update E r (E r + k)) (k + 1)\n  | 0, E => by simpa using passo_nil w E\n  | k + 1, E => by\n    have ",
+      "binders": [
+        {
+          "text": "(r : Fin R)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (k : ℕ) (E : Env R),\n    Passo w (seqC (List.replicate k (Cmd.inc r))) E (update E r (E r + k)) (k + 1)\n  | 0, E => by simpa using passo_nil w E\n  | k + 1, E => by\n    have",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 33
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 479,
+      "name": "passo_lin",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem passo_lin (r : Fin R) : ∀ (ss : List (Fin R)), r ∉ ss → ∀ (k : ℕ) (E : Env R),\n    Passo w (lin r ss k) E (update E r (E r + (ss.map E).sum + k))\n      ((ss.map fun s => 4 * E s + 2).sum + k + 1)\n  | [], _, k, E => by simpa [lin] using passo_incs w r k E\n  | s :: ss, hr, k, E => by\n    have hrs : r ≠ s ",
+      "binders": [
+        {
+          "text": "(r : Fin R)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (ss : List (Fin R)), r ∉ ss → ∀ (k : ℕ) (E : Env R),\n    Passo w (lin r ss k) E (update E r (E r + (ss.map E).sum + k))\n      ((ss.map fun s => 4 * E s + 2).sum + k + 1)\n  | [], _, k, E => by simpa [lin] using passo_incs w r k E\n  | s :: ss, hr, k, E => by\n    have hrs : r ≠ s",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 32
+        },
+        {
+          "token": "→",
+          "offset": 62
+        },
+        {
+          "token": "∀",
+          "offset": 64
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 504,
+      "name": "eval_mono",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem eval_mono (P : Polynomial ℕ) {a b : ℕ} (h : a ≤ b) : P.eval a ≤ P.eval b ",
+      "binders": [
+        {
+          "text": "(P : Polynomial ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{a b : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : a ≤ b)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "P.eval a ≤ P.eval b",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 508,
+      "name": "poli_eval",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem poli_eval (P : Polynomial ℕ) : Poli fun n => P.eval n ",
+      "binders": [
+        {
+          "text": "(P : Polynomial ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Poli fun n => P.eval n",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 510,
+      "name": "poli_const",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem poli_const (c : ℕ) : Poli fun _ => c ",
+      "binders": [
+        {
+          "text": "(c : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Poli fun _ => c",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 512,
+      "name": "poli_id",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem poli_id : Poli fun n => n ",
+      "binders": [],
+      "conclusion_candidate": "Poli fun n => n",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 514,
+      "name": "poli_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem poli_le {f g : ℕ → ℕ} (h : ∀ n, f n ≤ g n) (hg : Poli g) : Poli f ",
+      "binders": [
+        {
+          "text": "{f g : ℕ → ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : ∀ n, f n ≤ g n)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hg : Poli g)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Poli f",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 25
+        },
+        {
+          "token": "∀",
+          "offset": 35
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 518,
+      "name": "poli_add",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem poli_add {f g : ℕ → ℕ} (hf : Poli f) (hg : Poli g) : Poli fun n => f n + g n ",
+      "binders": [
+        {
+          "text": "{f g : ℕ → ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf : Poli f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hg : Poli g)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Poli fun n => f n + g n",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 26
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 523,
+      "name": "poli_mul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem poli_mul {f g : ℕ → ℕ} (hf : Poli f) (hg : Poli g) : Poli fun n => f n * g n ",
+      "binders": [
+        {
+          "text": "{f g : ℕ → ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf : Poli f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hg : Poli g)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Poli fun n => f n * g n",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 26
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 528,
+      "name": "poli_pow",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem poli_pow {f : ℕ → ℕ} (hf : Poli f) : ∀ k : ℕ, Poli fun n => f n ^ k",
+      "binders": [
+        {
+          "text": "{f : ℕ → ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf : Poli f)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ k : ℕ, Poli fun n => f n ^ k",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 24
+        },
+        {
+          "token": "∀",
+          "offset": 45
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 532,
+      "name": "poli_comp",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem poli_comp {f g : ℕ → ℕ} (hf : Poli f) (hg : Poli g) : Poli fun n => f (g n) ",
+      "binders": [
+        {
+          "text": "{f g : ℕ → ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf : Poli f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hg : Poli g)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Poli fun n => f (g n)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 27
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 537,
+      "name": "poli_eval_comp",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem poli_eval_comp (P : Polynomial ℕ) {g : ℕ → ℕ} (hg : Poli g) : Poli fun n => P.eval (g n) ",
+      "binders": [
+        {
+          "text": "(P : Polynomial ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{g : ℕ → ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Poli g)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Poli fun n => P.eval (g n)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 49
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 576,
+      "name": "ctrs_nodup",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem ctrs_nodup : (ctrs L).Nodup ",
+      "binders": [],
+      "conclusion_candidate": "(ctrs L).Nodup",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 578,
+      "name": "length_ctrs",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem length_ctrs : (ctrs L).length = L + 2 ",
+      "binders": [],
+      "conclusion_candidate": "(ctrs L).length = L + 2",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 580,
+      "name": "ge_of_mem_ctrs",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem ge_of_mem_ctrs {c : Fin (RA L)} (h : c ∈ ctrs L) : 9 ≤ c.val ",
+      "binders": [
+        {
+          "text": "{c : Fin (RA L)}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : c ∈ ctrs L)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "9 ≤ c.val",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 584,
+      "name": "nodup_poly",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem nodup_poly {x y : Fin (RA L)} (hx : x.val < 9) (hy : y.val < 9) (hxy : x ≠ y) :\n    (x :: y :: ctrs L).Nodup ",
+      "binders": [
+        {
+          "text": "{x y : Fin (RA L)}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hx : x.val < 9)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy : y.val < 9)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hxy : x ≠ y)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(x :: y :: ctrs L).Nodup",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 605,
+      "name": "passo_polyZ",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem passo_polyZ (P : Polynomial ℕ) {x y : Fin (RA L)} (hx : x.val < 9) (hy : y.val < 9) (hxy : x ≠ y)\n    (hdeg : P.natDegree ≤ L + 2) (E : Env (RA L)) (hcs : ∀ c ∈ ctrs L, E c = 0) :\n    Passo w (polyZ P x y (ctrs L)) E (update E y (E y + P.eval (E x))) (custoZ L P (E x)) ",
+      "binders": [
+        {
+          "text": "(P : Polynomial ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{x y : Fin (RA L)}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hx : x.val < 9)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy : y.val < 9)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hxy : x ≠ y)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hdeg : P.natDegree ≤ L + 2)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(RA L)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hcs : ∀ c ∈ ctrs L, E c = 0)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Passo w (polyZ P x y (ctrs L)) E (update E y (E y + P.eval (E x))) (custoZ L P (E x))",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 163
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 612,
+      "name": "passo_congr",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem passo_congr {c : Cmd R} {E E' E'' : Env R} {k k' : ℕ} (h : Passo w c E E' k) (he : E' = E'')\n    (hk : k ≤ k') : Passo w c E E'' k' ",
+      "binders": [
+        {
+          "text": "{c : Cmd R}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{E E' E'' : Env R}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{k k' : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : Passo w c E E' k)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(he : E' = E'')",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hk : k ≤ k')",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Passo w c E E'' k'",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 630,
+      "name": "arit_spec",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem arit_spec (q p : Polynomial ℕ) (DD dd : ℕ) (hq : q.natDegree ≤ L + 2) (hp : p.natDegree ≤ L + 2) :\n    ∃ Ef : Env (RA L), Passo w (arit L q p DD dd) (fun _ => 0) Ef (custoA L q p DD dd w.length) ∧\n      Ef (rn L) = w.length ∧ Ef (rQ L) = q.eval w.length ∧ Ef (rip L) = 2 * w.length + 2 ∧\n      Ef (rm L) = 2 * w.length + 2 + q.eval w.length ∧\n      Ef (rT L) = p.eval (2 * w.length + 2 + q.eval w.length) ∧\n      Ef (rT1 L) = p.eval (2 * w.length + 2 + q.eval w.length) + 1 ∧\n      Ef (rHb L) = 2 * w.length + 2 + q.eval w.length + DD * p.eval (2 * w.length + 2 + q.eval w.length) + 1 ∧\n      Ef (rRr L) = DD * p.eval (2 * w.length + 2 + q.eval w.length) + (1 + dd + DD) ∧\n      Ef (rH L) = 2 * w.length + 2 + q.eval w.length +\n        (DD * p.eval (2 * w.length + 2 + q.eval w.length) + (1 + dd + DD)) ∧\n      (∀ c ∈ ctrs L, Ef c = 0) ",
+      "binders": [
+        {
+          "text": "(q p : Polynomial ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(DD dd : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hq : q.natDegree ≤ L + 2)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hp : p.natDegree ≤ L + 2)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ Ef : Env (RA L), Passo w (arit L q p DD dd) (fun _ => 0) Ef (custoA L q p DD dd w.length) ∧\n      Ef (rn L) = w.length ∧ Ef (rQ L) = q.eval w.length ∧ Ef (rip L) = 2 * w.length + 2 ∧\n      Ef (rm L) = 2 * w.length + 2 + q.eval w.length ∧\n      Ef (rT L) = p.eval (2 * w.length + 2 + q.eval w.length) ∧\n      Ef (rT1 L) = p.eval (2 * w.length + 2 + q.eval w.length) + 1 ∧\n      Ef (rHb L) = 2 * w.length + 2 + q.eval w.length + DD * p.eval (2 * w.length + 2 + q.eval w.length) + 1 ∧\n      Ef (rRr L) = DD * p.eval (2 * w.length + 2 + q.eval w.length) + (1 + dd + DD) ∧\n      Ef (rH L) = 2 * w.length + 2 + q.eval w.length +\n        (DD * p.eval (2 * w.length + 2 + q.eval w.length) + (1 + dd + DD)) ∧\n      (∀ c ∈ ctrs L, Ef c = 0)",
+      "quantifier_tokens": [
+        {
+          "token": "∃",
+          "offset": 111
+        },
+        {
+          "token": "∀",
+          "offset": 820
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 725,
+      "name": "poli_custoZ",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem poli_custoZ (L : ℕ) (P : Polynomial ℕ) {g : ℕ → ℕ} (hg : Poli g) :\n    Poli fun n => custoZ L P (g n) ",
+      "binders": [
+        {
+          "text": "(L : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(P : Polynomial ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{g : ℕ → ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Poli g)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Poli fun n => custoZ L P (g n)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 54
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 732,
+      "name": "poli_custoA",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem poli_custoA (L : ℕ) (q p : Polynomial ℕ) (DD dd : ℕ) : Poli (custoA L q p DD dd) ",
+      "binders": [
+        {
+          "text": "(L : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(q p : Polynomial ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(DD dd : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Poli (custoA L q p DD dd)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 789,
+      "name": "semFor_nao_escreve",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem semFor_nao_escreve (f : Env R → Env R × List Bool) (y r : Fin R) (hry : r ≠ y)\n    (hf : ∀ E, (f E).1 r = E r) : ∀ m E, (semFor f y m E).1 r = E r",
+      "binders": [
+        {
+          "text": "(f : Env R → Env R × List Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(y r : Fin R)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hry : r ≠ y)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(f E)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ m E, (semFor f y m E).1 r = E r",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 38
+        },
+        {
+          "token": "∀",
+          "offset": 97
+        },
+        {
+          "token": "∀",
+          "offset": 121
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 796,
+      "name": "sem_nao_escreve",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem sem_nao_escreve : ∀ (c : Cmd R), Emis c → ∀ r, ¬ escreve c r → ∀ E, (sem w c E).1 r = E r",
+      "binders": [],
+      "conclusion_candidate": "∀ (c : Cmd R), Emis c → ∀ r, ¬ escreve c r → ∀ E, (sem w c E).1 r = E r",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 26
+        },
+        {
+          "token": "→",
+          "offset": 48
+        },
+        {
+          "token": "∀",
+          "offset": 50
+        },
+        {
+          "token": "→",
+          "offset": 69
+        },
+        {
+          "token": "∀",
+          "offset": 71
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 817,
+      "name": "cota_mono",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem cota_mono {c : Cmd R} {V b o b' o' : ℕ} (h : Cota w c V b o) (hb : b ≤ b') (ho : o ≤ o') :\n    Cota w c V b' o' ",
+      "binders": [
+        {
+          "text": "{c : Cmd R}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{V b o b' o' : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : Cota w c V b o)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hb : b ≤ b')",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ho : o ≤ o')",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Cota w c V b' o'",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 822,
+      "name": "cota_seq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem cota_seq {c₁ c₂ : Cmd R} {V b₁ o₁ b₂ o₂ : ℕ} (h₁ : Cota w c₁ V b₁ o₁) (h₂ : Cota w c₂ V b₂ o₂) :\n    Cota w (.seq c₁ c₂) V (b₁ + b₂) (o₁ + o₂) ",
+      "binders": [
+        {
+          "text": "{c₁ c₂ : Cmd R}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{V b₁ o₁ b₂ o₂ : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h₁ : Cota w c₁ V b₁ o₁)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h₂ : Cota w c₂ V b₂ o₂)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Cota w (.seq c₁ c₂) V (b₁ + b₂) (o₁ + o₂)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 829,
+      "name": "cota_seqC",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem cota_seqC {V : ℕ} : ∀ (cs : List (Cmd R)) (bs os : List ℕ),\n    List.Forall₂ (fun c bo => Cota w c V bo.1 bo.2) cs (bs.zip os) → bs.length = os.length →\n    Cota w (seqC cs) V (bs.sum + 1) os.sum\n  | [], bs, os, h, hl => by\n    rcases bs with _ | ⟨b, bs⟩ <;> rcases os with _ | ⟨o, os⟩\n    · intro E hE; simp [seqC, custo, sem, hE]\n    all_goals simp at hl h\n  | c :: cs, b :: bs, o :: os, h, hl => by\n    rw [List.zip_cons_cons] at h\n    obtain ⟨hc, hcs⟩ ",
+      "binders": [
+        {
+          "text": "{V : ℕ}",
+          "kind": "implicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (cs : List (Cmd R)) (bs os : List ℕ),\n    List.Forall₂ (fun c bo => Cota w c V bo.1 bo.2) cs (bs.zip os) → bs.length = os.length →\n    Cota w (seqC cs) V (bs.sum + 1) os.sum\n  | [], bs, os, h, hl => by\n    rcases bs with _ | ⟨b, bs⟩ <;> rcases os with _ | ⟨o, os⟩\n    · intro E hE; simp [seqC, custo, sem, hE]\n    all_goals simp at hl h\n  | c :: cs, b :: bs, o :: os, h, hl => by\n    rw [List.zip_cons_cons] at h\n    obtain ⟨hc, hcs⟩",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 28
+        },
+        {
+          "token": "→",
+          "offset": 135
+        },
+        {
+          "token": "→",
+          "offset": 159
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 844,
+      "name": "cota_emis",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem cota_emis (V : ℕ) : ∀ c : Cmd R, Emis c →\n    Cota w c V (10 * tam c * (V + 1) ^ (profL c + 1)) (10 * tam c * (V + 1) ^ (profL c + 1))\n  | .emit s, _ => fun E hE => by\n    refine ⟨?_, ?_, hE⟩\n    · simp only [custo, tam, profL, zero_add, pow_one]; nlinarith\n    · simp only [sem, tam, profL, zero_add, pow_one]; nlinarith\n  | .emitU x s, _ => fun E hE => by\n    have hx ",
+      "binders": [
+        {
+          "text": "(V : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ c : Cmd R, Emis c →\n    Cota w c V (10 * tam c * (V + 1) ^ (profL c + 1)) (10 * tam c * (V + 1) ^ (profL c + 1))\n  | .emit s, _ => fun E hE => by\n    refine ⟨?_, ?_, hE⟩\n    · simp only [custo, tam, profL, zero_add, pow_one]; nlinarith\n    · simp only [sem, tam, profL, zero_add, pow_one]; nlinarith\n  | .emitU x s, _ => fun E hE => by\n    have hx",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 28
+        },
+        {
+          "token": "→",
+          "offset": 48
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 921,
+      "name": "emisW_emit",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem emisW_emit (W : List (Fin R)) (k : ℕ) (s : List Bool) : EmisW W k (.emit s) ",
+      "binders": [
+        {
+          "text": "(Fin R)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(k : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(s : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "EmisW W k (.emit s)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 924,
+      "name": "emisW_emitU",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem emisW_emitU (W : List (Fin R)) (k : ℕ) (x : Fin R) (s : List Bool) : EmisW W k (.emitU x s) ",
+      "binders": [
+        {
+          "text": "(Fin R)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(k : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : Fin R)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(s : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "EmisW W k (.emitU x s)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 927,
+      "name": "emisW_seqC",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem emisW_seqC {W : List (Fin R)} {k : ℕ} : ∀ cs : List (Cmd R), (∀ c ∈ cs, EmisW W k c) →\n    EmisW W k (seqC cs)\n  | [], _ => emisW_emit W k []\n  | c :: cs, h => by\n    obtain ⟨e1, p1, w1⟩ ",
+      "binders": [
+        {
+          "text": "{W : List (Fin R)}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{k : ℕ}",
+          "kind": "implicit"
+        }
+      ],
+      "conclusion_candidate": "∀ cs : List (Cmd R), (∀ c ∈ cs, EmisW W k c) →\n    EmisW W k (seqC cs)\n  | [], _ => emisW_emit W k []\n  | c :: cs, h => by\n    obtain ⟨e1, p1, w1⟩",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 48
+        },
+        {
+          "token": "∀",
+          "offset": 70
+        },
+        {
+          "token": "→",
+          "offset": 93
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 938,
+      "name": "emisW_forU",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem emisW_forU {W : List (Fin R)} {k : ℕ} {x y : Fin R} {b : Cmd R} (h : EmisW W k b) (hy : y ∉ W)\n    (hxy : x ≠ y) : EmisW (y :: W) (k + 1) (.forU x y b) ",
+      "binders": [
+        {
+          "text": "{W : List (Fin R)}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{k : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{x y : Fin R}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{b : Cmd R}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : EmisW W k b)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy : y ∉ W)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hxy : x ≠ y)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "EmisW (y :: W) (k + 1) (.forU x y b)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 946,
+      "name": "emisW_mono",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem emisW_mono {W W' : List (Fin R)} {k k' : ℕ} {c : Cmd R} (h : EmisW W k c) (hW : ∀ r ∈ W, r ∈ W')\n    (hk : k ≤ k') : EmisW W' k' c ",
+      "binders": [
+        {
+          "text": "{W W' : List (Fin R)}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{k k' : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{c : Cmd R}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : EmisW W k c)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hW : ∀ r ∈ W, r ∈ W')",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hk : k ≤ k')",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "EmisW W' k' c",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 88
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 950,
+      "name": "wf_emis",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem wf_emis (A : ℕ) (β : Bool) : ∀ (c : Cmd R) (δ : ℕ), Emis c → δ + profL c ≤ A → WF A c δ β",
+      "binders": [
+        {
+          "text": "(A : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(β : Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (c : Cmd R) (δ : ℕ), Emis c → δ + profL c ≤ A → WF A c δ β",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 37
+        },
+        {
+          "token": "→",
+          "offset": 67
+        },
+        {
+          "token": "→",
+          "offset": 85
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 965,
+      "name": "wf_seqC",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem wf_seqC (A : ℕ) (δ : ℕ) (β : Bool) : ∀ cs : List (Cmd R), (∀ c ∈ cs, WF A c δ β) →\n    WF A (seqC cs) δ β",
+      "binders": [
+        {
+          "text": "(A : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(δ : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(β : Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ cs : List (Cmd R), (∀ c ∈ cs, WF A c δ β) →\n    WF A (seqC cs) δ β",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 45
+        },
+        {
+          "token": "∀",
+          "offset": 67
+        },
+        {
+          "token": "→",
+          "offset": 89
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 970,
+      "name": "wf_powLoop",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem wf_powLoop (A : ℕ) (β : Bool) (x y : Fin R) : ∀ (cs : List (Fin R)) (δ : ℕ), x ∉ cs →\n    δ + cs.length ≤ A → WF A (powLoop x y cs) δ β",
+      "binders": [
+        {
+          "text": "(A : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(β : Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x y : Fin R)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (cs : List (Fin R)) (δ : ℕ), x ∉ cs →\n    δ + cs.length ≤ A → WF A (powLoop x y cs) δ β",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 54
+        },
+        {
+          "token": "→",
+          "offset": 92
+        },
+        {
+          "token": "→",
+          "offset": 116
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 978,
+      "name": "wf_polyZ",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem wf_polyZ (A : ℕ) (β : Bool) (P : Polynomial ℕ) (x y : Fin R) (cs : List (Fin R)) (hx : x ∉ cs)\n    (hA : cs.length ≤ A) : WF A (polyZ P x y cs) 0 β ",
+      "binders": [
+        {
+          "text": "(A : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(β : Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(P : Polynomial ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x y : Fin R)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(Fin R)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hx : x ∉ cs)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hA : cs.length ≤ A)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "WF A (polyZ P x y cs) 0 β",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 989,
+      "name": "wf_lin",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem wf_lin (A : ℕ) (δ : ℕ) (β : Bool) (r : Fin R) (ss : List (Fin R)) (hr : r ∉ ss) (k : ℕ) :\n    WF A (lin r ss k) δ β ",
+      "binders": [
+        {
+          "text": "(A : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(δ : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(β : Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(r : Fin R)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(Fin R)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hr : r ∉ ss)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(k : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "WF A (lin r ss k) δ β",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinLacos.lean",
+      "line": 998,
+      "name": "wf_arit",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "statement": "theorem wf_arit (L : ℕ) (q p : Polynomial ℕ) (DD dd : ℕ) : WF (L + 2) (arit L q p DD dd) 0 false ",
+      "binders": [
+        {
+          "text": "(L : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(q p : Polynomial ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(DD dd : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "WF (L + 2) (arit L q p DD dd) 0 false",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 35,
+      "name": "codCNF_mem_SAT",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem codCNF_mem_SAT (φ : CNF) : codCNF φ ∈ SAT ↔ Satisfativel φ ",
+      "binders": [
+        {
+          "text": "(φ : CNF)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "codCNF φ ∈ SAT ↔ Satisfativel φ",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 50
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 54,
+      "name": "unario_append_inj",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem unario_append_inj : ∀ {a b : ℕ} {r s : List Bool}, unario a ++ r = unario b ++ s → a = b ∧ r = s\n  | 0, 0, r, s, h => by simpa [unario] using h\n  | 0, b + 1, r, s, h => by simp [unario, List.replicate_succ] at h\n  | a + 1, 0, r, s, h => by simp [unario, List.replicate_succ] at h\n  | a + 1, b + 1, r, s, h => by\n    simp only [unario, List.replicate_succ, List.cons_append, List.append_assoc,\n      List.cons.injEq, true_and] at h\n    have ",
+      "binders": [],
+      "conclusion_candidate": "∀ {a b : ℕ} {r s : List Bool}, unario a ++ r = unario b ++ s → a = b ∧ r = s\n  | 0, 0, r, s, h => by simpa [unario] using h\n  | 0, b + 1, r, s, h => by simp [unario, List.replicate_succ] at h\n  | a + 1, 0, r, s, h => by simp [unario, List.replicate_succ] at h\n  | a + 1, b + 1, r, s, h => by\n    simp only [unario, List.replicate_succ, List.cons_append, List.append_assoc,\n      List.cons.injEq, true_and] at h\n    have",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 28
+        },
+        {
+          "token": "→",
+          "offset": 89
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 69,
+      "name": "κ_inj",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem κ_inj : Function.Injective (κ (K ",
+      "binders": [],
+      "conclusion_candidate": "Function.Injective (κ (K",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 79,
+      "name": "cadeia_canonica",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem cadeia_canonica (v : Var K) : Canonica (cadeia v) ",
+      "binders": [
+        {
+          "text": "(v : Var K)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Canonica (cadeia v)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 85,
+      "name": "cadeia_inj",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem cadeia_inj : Function.Injective (cadeia (K ",
+      "binders": [],
+      "conclusion_candidate": "Function.Injective (cadeia (K",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 124,
+      "name": "bits_nome",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem bits_nome (v : Var K) : (nome v).bits = cadeia v ",
+      "binders": [
+        {
+          "text": "(v : Var K)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(nome v).bits = cadeia v",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 126,
+      "name": "nome_inj",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem nome_inj : Function.Injective (nome (K ",
+      "binders": [],
+      "conclusion_candidate": "Function.Injective (nome (K",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 134,
+      "name": "satisfativel_renomeia",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem satisfativel_renomeia (φ : List (Cla K)) :\n    Satisfativel (renomeia φ) ↔ ∃ τ, Sat τ φ ",
+      "binders": [
+        {
+          "text": "(Cla K)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Satisfativel (renomeia φ) ↔ ∃ τ, Sat τ φ",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 81
+        },
+        {
+          "token": "∃",
+          "offset": 83
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 169,
+      "name": "simbolosTM_finite",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem simbolosTM_finite : (simbolosTM tm eIn eOut).Finite ",
+      "binders": [],
+      "conclusion_candidate": "(simbolosTM tm eIn eOut).Finite",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 173,
+      "name": "fibra_finite",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem fibra_finite (k : tm.K) : {a : tm.Γ k | (⟨k, a⟩ : Σ k, tm.Γ k) ∈ simbolosTM tm eIn eOut}.Finite ",
+      "binders": [
+        {
+          "text": "(k : tm.K)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "{a : tm.Γ k | (⟨k, a⟩ : Σ k, tm.Γ k) ∈ simbolosTM tm eIn eOut}.Finite",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 191,
+      "name": "mem_vals",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem mem_vals {k : tm.K} {a : tm.Γ k} (h : (⟨k, a⟩ : Σ k, tm.Γ k) ∈ simbolosTM tm eIn eOut) :\n    some a ∈ (tabTM tm eIn eOut).vals k ",
+      "binders": [
+        {
+          "text": "{k : tm.K}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{a : tm.Γ k}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(⟨k, a⟩ : Σ k, tm.Γ k)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "some a ∈ (tabTM tm eIn eOut).vals k",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 197,
+      "name": "bomTM",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem bomTM (pre cands : List (tm.Γ tm.k₀)) (Q T H : ℕ) (acc : tm.Γ tm.k₁)\n    (hpre : ∀ a ∈ pre, ∃ b, a = eIn.symm b) (hcands : ∀ a ∈ cands, ∃ b, a = eIn.symm b)\n    (hacc : ∃ b, acc = eOut.symm b)\n    (hH : pre.length + Q + empTM tm * T + (tabTM tm eIn eOut).d < H) :\n    (tabTM tm eIn eOut).Bom pre cands Q T H (empTM tm) acc where\n  labs_nodup ",
+      "binders": [
+        {
+          "text": "(tm.Γ tm.k₀)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(Q T H : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(acc : tm.Γ tm.k₁)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hpre : ∀ a ∈ pre, ∃ b, a = eIn.symm b)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hcands : ∀ a ∈ cands, ∃ b, a = eIn.symm b)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hacc : ∃ b, acc = eOut.symm b)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(tabTM tm eIn eOut)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(tabTM tm eIn eOut).Bom pre cands Q T H (empTM tm) acc where\n  labs_nodup",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 89
+        },
+        {
+          "token": "∃",
+          "offset": 100
+        },
+        {
+          "token": "∀",
+          "offset": 131
+        },
+        {
+          "token": "∃",
+          "offset": 144
+        },
+        {
+          "token": "∃",
+          "offset": 177
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 224,
+      "name": "init_tabTM",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem init_tabTM (x : List (tm.Γ tm.k₀)) : (tabTM tm eIn eOut).init x = initList tm x ",
+      "binders": [
+        {
+          "text": "(tm.Γ tm.k₀)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(tabTM tm eIn eOut).init x = initList tm x",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 282,
+      "name": "length_preD",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem length_preD (w : Palavra) : (preD D w).length = 2 * w.length + 2 ",
+      "binders": [
+        {
+          "text": "(w : Palavra)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(preD D w).length = 2 * w.length + 2",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 289,
+      "name": "entrada_par",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem entrada_par (w c : Palavra) :\n    List.map D.M.inputAlphabet.invFun (cod (par w c)) =\n      preD D w ++ c.map D.M.inputAlphabet.invFun ",
+      "binders": [
+        {
+          "text": "(w c : Palavra)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "List.map D.M.inputAlphabet.invFun (cod (par w c)) =\n      preD D w ++ c.map D.M.inputAlphabet.invFun",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 294,
+      "name": "length_par",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem length_par (w c : Palavra) : (par w c).length = 2 * w.length + 2 + c.length ",
+      "binders": [
+        {
+          "text": "(w c : Palavra)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(par w c).length = 2 * w.length + 2 + c.length",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 303,
+      "name": "haltList_k₁",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem haltList_k₁ (tm : FinTM2) (l : List (tm.Γ tm.k₁)) : (haltList tm l).stk tm.k₁ = l ",
+      "binders": [
+        {
+          "text": "(tm : FinTM2)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(tm.Γ tm.k₁)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(haltList tm l).stk tm.k₁ = l",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 307,
+      "name": "run_par",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem run_par (T : ℕ → ℕ) (hT : ∀ n, D.M.time.eval (2 * n + 2 + D.q.eval n) ≤ T n)\n    (w c : Palavra) (hc : c.length ≤ D.q.eval w.length) :\n    (tabTM D.M.tm D.M.inputAlphabet D.M.outputAlphabet).run\n        (preD D w ++ c.map D.M.inputAlphabet.invFun) (T w.length) =\n      haltList D.M.tm [D.M.outputAlphabet.invFun (D.χ (par w c))] ",
+      "binders": [
+        {
+          "text": "(T : ℕ → ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(2 * n + 2 + D.q.eval n)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(w c : Palavra)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hc : c.length ≤ D.q.eval w.length)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(tabTM D.M.tm D.M.inputAlphabet D.M.outputAlphabet).run\n        (preD D w ++ c.map D.M.inputAlphabet.invFun) (T w.length) =\n      haltList D.M.tm [D.M.outputAlphabet.invFun (D.χ (par w c))]",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 23
+        },
+        {
+          "token": "∀",
+          "offset": 34
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 326,
+      "name": "reducao_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem reducao_iff (T H : ℕ → ℕ) (hT : ∀ n, D.M.time.eval (2 * n + 2 + D.q.eval n) ≤ T n)\n    (hH : ∀ n, 2 * n + 2 + D.q.eval n + empTM D.M.tm * T n +\n      (tabTM D.M.tm D.M.inputAlphabet D.M.outputAlphabet).d < H n) (w : Palavra) :\n    w ∈ L ↔ reducao D T H w ∈ SAT ",
+      "binders": [
+        {
+          "text": "(T H : ℕ → ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(2 * n + 2 + D.q.eval n)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(tabTM D.M.tm D.M.inputAlphabet D.M.outputAlphabet)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(w : Palavra)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "w ∈ L ↔ reducao D T H w ∈ SAT",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 29
+        },
+        {
+          "token": "∀",
+          "offset": 40
+        },
+        {
+          "token": "∀",
+          "offset": 101
+        },
+        {
+          "token": "↔",
+          "offset": 245
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 365,
+      "name": "teste_cadeia_y",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem teste_cadeia_y : cadeia (K ",
+      "binders": [],
+      "conclusion_candidate": "cadeia (K",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 368,
+      "name": "teste_sat_unit",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem teste_sat_unit : codCNF [[((0 : ℕ), true)]] ∈ SAT ",
+      "binders": [],
+      "conclusion_candidate": "codCNF [[((0 : ℕ), true)]] ∈ SAT",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinReducao.lean",
+      "line": 371,
+      "name": "teste_sat_vazia",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "statement": "theorem teste_sat_vazia : codCNF [[]] ∉ SAT ",
+      "binders": [],
+      "conclusion_candidate": "codCNF [[]] ∉ SAT",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 48,
+      "name": "clamp_mem",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem clamp_mem {τ : ℝ} (hτ : 0 ≤ τ) (σ : ℝ) : clamp τ σ ∈ Icc 0 τ ",
+      "binders": [
+        {
+          "text": "{τ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hτ : 0 ≤ τ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(σ : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "clamp τ σ ∈ Icc 0 τ",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 51,
+      "name": "Bola.mul_mj",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem Bola.mul_mj {ρ M : ℝ} {g : E3 → C3} (hg : Bola ρ M g) (j : Fin 3) :\n    Bola ρ (2 * π * (1 + max ρ 0) * M) (mjg j g) ",
+      "binders": [
+        {
+          "text": "{ρ M : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Bola ρ M g)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Bola ρ (2 * π * (1 + max ρ 0) * M) (mjg j g)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 38
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 73,
+      "name": "Hk_mjg",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem Hk_mjg (c : ℝ) (g : E3 → C3) (j : Fin 3) (k : ℕ) (s : ℝ) :\n    Hk c (mjg j g) k s = mjg j (Hk c g k s) ",
+      "binders": [
+        {
+          "text": "(c : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(g : E3 → C3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(k : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(s : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Hk c (mjg j g) k s = mjg j (Hk c g k s)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 31
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 79,
+      "name": "Teste.pesos_mjg",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem Teste.pesos_mjg {h : E3 → C3} (hh : Teste h) (j : Fin 3) : Pesos (mjg j h) ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Pesos (mjg j h)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 32
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 84,
+      "name": "triangle",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem triangle {F : ℝ → ℝ → ℝ} (hF : Measurable (Function.uncurry F)) {t K : ℝ} (ht : 0 ≤ t)\n    (hK : ∀ σ ∈ Icc 0 t, ∀ r ∈ Icc 0 t, |F σ r| ≤ K) :\n    ∫ σ in (0 : ℝ)..t, (∫ r in σ..t, F σ r) = ∫ r in (0 : ℝ)..t, (∫ σ in (0 : ℝ)..r, F σ r) ",
+      "binders": [
+        {
+          "text": "{F : ℝ → ℝ → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(Function.uncurry F)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t K : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : 0 ≤ t)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hK : ∀ σ ∈ Icc 0 t, ∀ r ∈ Icc 0 t, |F σ r| ≤ K)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∫ σ in (0 : ℝ)..t, (∫ r in σ..t, F σ r) = ∫ r in (0 : ℝ)..t, (∫ σ in (0 : ℝ)..r, F σ r)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 24
+        },
+        {
+          "token": "→",
+          "offset": 28
+        },
+        {
+          "token": "∀",
+          "offset": 105
+        },
+        {
+          "token": "∀",
+          "offset": 120
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 152,
+      "name": "ii_of_bound",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem ii_of_bound {f : ℝ → ℝ} (hm : Measurable f) {t K : ℝ} (ht : 0 ≤ t)\n    (hb : ∀ σ ∈ Icc 0 t, |f σ| ≤ K) : IntervalIntegrable f volume 0 t ",
+      "binders": [
+        {
+          "text": "{f : ℝ → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hm : Measurable f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t K : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : 0 ≤ t)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hb : ∀ σ ∈ Icc 0 t, |f σ| ≤ K)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "IntervalIntegrable f volume 0 t",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 27
+        },
+        {
+          "token": "∀",
+          "offset": 85
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 168,
+      "name": "continuous_clamped",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem continuous_clamped {T : ℝ} {U : E3 × ℝ → E3} (hU : ContDiffOn ℝ ∞ U (univ ×ˢ Ico 0 T))\n    (hτ0 : 0 ≤ τ) (hτ : τ < T) : Continuous fun p : ℝ × E3 => U (p.2, clamp τ p.1) ",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{U : E3 × ℝ → E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(univ ×ˢ Ico 0 T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hτ0 : 0 ≤ τ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hτ : τ < T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Continuous fun p : ℝ × E3 => U (p.2, clamp τ p.1)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 47
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 175,
+      "name": "bounds_clamped",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem bounds_clamped {T : ℝ} {U : E3 × ℝ → E3} {P : E3 × ℝ → ℝ}\n    (hS : SolucaoLocal ν u₀ T U P) (hτ0 : 0 ≤ τ) (hτ : τ < T) :\n    ∃ C, 0 ≤ C ∧ ∀ σ, (Integrable fun x => ‖U (x, clamp τ σ)‖ ^ 2) ∧\n      ∫ x, ‖U (x, clamp τ σ)‖ ^ 2 ≤ C ",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{U : E3 × ℝ → E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{P : E3 × ℝ → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hS : SolucaoLocal ν u₀ T U P)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hτ0 : 0 ≤ τ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hτ : τ < T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ C, 0 ≤ C ∧ ∀ σ, (Integrable fun x => ‖U (x, clamp τ σ)‖ ^ 2) ∧\n      ∫ x, ‖U (x, clamp τ σ)‖ ^ 2 ≤ C",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 43
+        },
+        {
+          "token": "→",
+          "offset": 61
+        },
+        {
+          "token": "∃",
+          "offset": 134
+        },
+        {
+          "token": "∀",
+          "offset": 147
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 184,
+      "name": "Wc_props",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem Wc_props (hS₁ : SolucaoLocal ν u₀ T₁ U₁ P₁) (hS₂ : SolucaoLocal ν u₀ T₂ U₂ P₂)\n    (hτ0 : 0 ≤ τ) (hτ₁ : τ < T₁) (hτ₂ : τ < T₂) :\n    ∃ C, 0 ≤ C ∧ ∀ σ, Continuous (Wc τ U₁ U₂ σ) ∧\n      (Integrable fun x => ‖Wc τ U₁ U₂ σ x‖ ^ 2) ∧ ∫ x, ‖Wc τ U₁ U₂ σ x‖ ^ 2 ≤ C ",
+      "binders": [
+        {
+          "text": "(hS₁ : SolucaoLocal ν u₀ T₁ U₁ P₁)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hS₂ : SolucaoLocal ν u₀ T₂ U₂ P₂)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hτ0 : 0 ≤ τ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hτ₁ : τ < T₁)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hτ₂ : τ < T₂)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ C, 0 ≤ C ∧ ∀ σ, Continuous (Wc τ U₁ U₂ σ) ∧\n      (Integrable fun x => ‖Wc τ U₁ U₂ σ x‖ ^ 2) ∧ ∫ x, ‖Wc τ U₁ U₂ σ x‖ ^ 2 ≤ C",
+      "quantifier_tokens": [
+        {
+          "token": "∃",
+          "offset": 141
+        },
+        {
+          "token": "∀",
+          "offset": 154
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 213,
+      "name": "Nc_props",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem Nc_props {T : ℝ} {U : E3 × ℝ → E3} {P : E3 × ℝ → ℝ} (hS : SolucaoLocal ν u₀ T U P)\n    (hτ0 : 0 ≤ τ) (hτ : τ < T) :\n    ∃ C, 0 ≤ C ∧ ∀ σ j, Continuous (Nc τ U j σ) ∧\n      (Integrable fun x => ‖Nc τ U j σ x‖) ∧ ∫ x, ‖Nc τ U j σ x‖ ≤ C ",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{U : E3 × ℝ → E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{P : E3 × ℝ → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hS : SolucaoLocal ν u₀ T U P)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hτ0 : 0 ≤ τ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hτ : τ < T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ C, 0 ≤ C ∧ ∀ σ j, Continuous (Nc τ U j σ) ∧\n      (Integrable fun x => ‖Nc τ U j σ x‖) ∧ ∫ x, ‖Nc τ U j σ x‖ ≤ C",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 37
+        },
+        {
+          "token": "→",
+          "offset": 55
+        },
+        {
+          "token": "∃",
+          "offset": 128
+        },
+        {
+          "token": "∀",
+          "offset": 141
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 233,
+      "name": "pr_smul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem pr_smul (F : E3 → E3) (G : E3 → C3) (a : ℝ) :\n    pr F (fun η => a • G η) = a * pr F G ",
+      "binders": [
+        {
+          "text": "(F : E3 → E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(G : E3 → C3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "pr F (fun η => a • G η) = a * pr F G",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 24
+        },
+        {
+          "token": "→",
+          "offset": 38
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 246,
+      "name": "sum_mj_sq_smul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem sum_mj_sq_smul (g : E3 → C3) (η : E3) :\n    ∑ j, mj j η • mj j η • g η = (-(4 * π ^ 2) * ‖η‖ ^ 2) • g η ",
+      "binders": [
+        {
+          "text": "(g : E3 → C3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(η : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∑ j, mj j η • mj j η • g η = (-(4 * π ^ 2) * ‖η‖ ^ 2) • g η",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 31
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 268,
+      "name": "Fw_bounded",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem Fw_bounded {T : ℝ} {U : E3 × ℝ → E3} {P : E3 × ℝ → ℝ} (hS : SolucaoLocal ν u₀ T U P)\n    (hτ : τ < T) {g : E3 → C3} (hg : Pesos g) :\n    ∃ K, ∀ σ ∈ Icc 0 τ, |Fw ν U (R0 g) σ| ≤ K ",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{U : E3 × ℝ → E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{P : E3 × ℝ → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hS : SolucaoLocal ν u₀ T U P)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hτ : τ < T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Pesos g)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ K, ∀ σ ∈ Icc 0 τ, |Fw ν U (R0 g) σ| ≤ K",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 39
+        },
+        {
+          "token": "→",
+          "offset": 57
+        },
+        {
+          "token": "→",
+          "offset": 118
+        },
+        {
+          "token": "∃",
+          "offset": 145
+        },
+        {
+          "token": "∀",
+          "offset": 150
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 323,
+      "name": "intervalIntegrable_Fw",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem intervalIntegrable_Fw {T : ℝ} {U : E3 × ℝ → E3} {P : E3 × ℝ → ℝ}\n    (hS : SolucaoLocal ν u₀ T U P) (hτ : τ < T) {g : E3 → C3} (hg : Pesos g) {s : ℝ}\n    (hs : s ∈ Icc 0 τ) : IntervalIntegrable (Fw ν U (R0 g)) volume 0 s ",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{U : E3 × ℝ → E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{P : E3 × ℝ → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hS : SolucaoLocal ν u₀ T U P)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hτ : τ < T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Pesos g)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{s : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hs : s ∈ Icc 0 τ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "IntervalIntegrable (Fw ν U (R0 g)) volume 0 s",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 50
+        },
+        {
+          "token": "→",
+          "offset": 68
+        },
+        {
+          "token": "→",
+          "offset": 129
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 340,
+      "name": "Hk_one_zero",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem Hk_one_zero (c : ℝ) (g : E3 → C3) :\n    Hk c g 1 0 = fun η => c • ((‖η‖ ^ 2 : ℝ) • g η) ",
+      "binders": [
+        {
+          "text": "(c : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(g : E3 → C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Hk c g 1 0 = fun η => c • ((‖η‖ ^ 2 : ℝ) • g η)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 36
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 351,
+      "name": "wP_bound",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem wP_bound : ∃ K, 0 ≤ K ∧ ∀ {ρ M : ℝ} {g : E3 → C3}, Bola ρ M g → ∀ σ,\n    |wP τ U₁ U₂ g σ| ≤ M * (K + Vb ρ) / 2 ",
+      "binders": [],
+      "conclusion_candidate": "∃ K, 0 ≤ K ∧ ∀ {ρ M : ℝ} {g : E3 → C3}, Bola ρ M g → ∀ σ,\n    |wP τ U₁ U₂ g σ| ≤ M * (K + Vb ρ) / 2",
+      "quantifier_tokens": [
+        {
+          "token": "∃",
+          "offset": 19
+        },
+        {
+          "token": "∀",
+          "offset": 32
+        },
+        {
+          "token": "→",
+          "offset": 52
+        },
+        {
+          "token": "→",
+          "offset": 70
+        },
+        {
+          "token": "∀",
+          "offset": 72
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 363,
+      "name": "nP_bound",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem nP_bound : ∃ K, 0 ≤ K ∧ ∀ {ρ M : ℝ} {g : E3 → C3}, Bola ρ M g → ∀ σ,\n    |nP τ U₁ U₂ g σ| ≤ K * (2 * π * (1 + max ρ 0) * M) * Vb ρ ",
+      "binders": [],
+      "conclusion_candidate": "∃ K, 0 ≤ K ∧ ∀ {ρ M : ℝ} {g : E3 → C3}, Bola ρ M g → ∀ σ,\n    |nP τ U₁ U₂ g σ| ≤ K * (2 * π * (1 + max ρ 0) * M) * Vb ρ",
+      "quantifier_tokens": [
+        {
+          "token": "∃",
+          "offset": 19
+        },
+        {
+          "token": "∀",
+          "offset": 32
+        },
+        {
+          "token": "→",
+          "offset": 52
+        },
+        {
+          "token": "→",
+          "offset": 70
+        },
+        {
+          "token": "∀",
+          "offset": 72
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 392,
+      "name": "hasDerivAt_wP",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem hasDerivAt_wP {ρ M : ℝ} {g : E3 → C3} (hg : Bola ρ M g) {c : ℝ} (hc : 0 ≤ c) (k : ℕ)\n    (t σ r : ℝ) :\n    HasDerivAt (fun r => wP τ U₁ U₂ (Hk c g k (t - r)) σ)\n      (wP τ U₁ U₂ (Hk c g (k + 1) (t - r)) σ) r ",
+      "binders": [
+        {
+          "text": "{ρ M : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Bola ρ M g)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{c : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hc : 0 ≤ c)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(k : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(t σ r : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "HasDerivAt (fun r => wP τ U₁ U₂ (Hk c g k (t - r)) σ)\n      (wP τ U₁ U₂ (Hk c g (k + 1) (t - r)) σ) r",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 40
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 416,
+      "name": "hasDerivAt_nP",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem hasDerivAt_nP {ρ M : ℝ} {g : E3 → C3} (hg : Bola ρ M g) {c : ℝ} (hc : 0 ≤ c) (k : ℕ)\n    (t σ r : ℝ) :\n    HasDerivAt (fun r => nP τ U₁ U₂ (Hk c g k (t - r)) σ)\n      (nP τ U₁ U₂ (Hk c g (k + 1) (t - r)) σ) r ",
+      "binders": [
+        {
+          "text": "{ρ M : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Bola ρ M g)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{c : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hc : 0 ≤ c)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(k : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(t σ r : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "HasDerivAt (fun r => nP τ U₁ U₂ (Hk c g k (t - r)) σ)\n      (nP τ U₁ U₂ (Hk c g (k + 1) (t - r)) σ) r",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 40
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 448,
+      "name": "Fw_diff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "statement": "theorem Fw_diff {g : E3 → C3} (hg : Pesos g) {σ : ℝ} (hσ : σ ∈ Icc 0 τ) :\n    Fw ν U₁ (R0 g) σ - Fw ν U₂ (R0 g) σ =\n      -wP τ U₁ U₂ (Hk (4 * π ^ 2 * ν) g 1 0) σ + nP τ U₁ U₂ g σ ",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Pesos g)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{σ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hσ : σ ∈ Icc 0 τ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Fw ν U₁ (R0 g) σ - Fw ν U₂ (R0 g) σ =\n      -wP τ U₁ U₂ (Hk (4 * π ^ 2 * ν) g 1 0) σ + nP τ U₁ U₂ g σ",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 24
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    }
+  ],
+  "semantic_verification": false,
+  "note": "Binders are not necessarily hypotheses; nested binders may be missed."
+}
