@@ -154,6 +154,9 @@ candidates() {
       printf '%s\t%s\tCERTIFIED\n' "$file" "$thm" >>"$OUT/candidates.tsv"
     else
       printf '%s\t%s\tNOT_CERTIFIED\n' "$file" "$thm" >>"$OUT/candidates.tsv"
+      echo "CANDIDATE_FAILURE file=$file theorem=$thm lean_exit=$rc"
+      cat "$OUT/candidate_${tag}.log"
+      if [ -f "$OUT/candidate_${tag}.check" ]; then cat "$OUT/candidate_${tag}.check"; fi
     fi
   done <gate/candidates.txt
   cat "$OUT/candidates.tsv"
