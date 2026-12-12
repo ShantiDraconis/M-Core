@@ -1,0 +1,3649 @@
+{
+  "records": [
+    {
+      "path": "atk-kernel/ATK/CookLevinNP.lean",
+      "line": 509,
+      "name": "poli_oPre",
+      "sha": "140eb0be8dc5c9134cafcaf89b11c7577944e47a",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem poli_oPre (k₀ : K) (rj : Fin R) (j₀ j₁ : ℕ) : Poli fun n => oPre k₀ rj j₀ j₁ (V n) ",
+      "argument_source": "\n  poli_mul hV (poli_Bc hV _ _ _ _)\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinNP.lean",
+      "line": 512,
+      "name": "poli_bI",
+      "sha": "140eb0be8dc5c9134cafcaf89b11c7577944e47a",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem poli_bI (e : Bool → Γ A.k₀) (cands : List (Γ A.k₀)) (rH rn rip rQ rm rRr t : Fin R) :\n    Poli fun n => bI A e cands rH rn rip rQ rm rRr t (V n) ",
+      "argument_source": " by\n  unfold bI\n  exact poli_add (poli_sum_list _ _ (fun c _ => poli_bfE hV (poli_bPre hV _ _ _ _) c)) (poli_const 1)\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "exact poli_add (poli_sum_list _ _ (fun c _ => poli_bfE hV (poli_bPre hV _ _ _ _) c)) (poli_const 1)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinNP.lean",
+      "line": 517,
+      "name": "poli_oI",
+      "sha": "140eb0be8dc5c9134cafcaf89b11c7577944e47a",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem poli_oI (e : Bool → Γ A.k₀) (cands : List (Γ A.k₀)) (rH rn rip rQ rm rRr t : Fin R) :\n    Poli fun n => oI A e cands rH rn rip rQ rm rRr t (V n) ",
+      "argument_source": " by\n  unfold oI\n  exact poli_sum_list _ _ (fun c _ => poli_bfE hV (poli_oPre hV _ _ _ _) c)\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "exact poli_sum_list _ _ (fun c _ => poli_bfE hV (poli_oPre hV _ _ _ _) c)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinNP.lean",
+      "line": 522,
+      "name": "poli_bTab",
+      "sha": "140eb0be8dc5c9134cafcaf89b11c7577944e47a",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem poli_bTab (g : Regs R) (e : Bool → Γ A.k₀) (cands : List (Γ A.k₀)) (acc : Γ A.k₁) (DD : ℕ) :\n    Poli fun n => bTab A g e cands acc DD (V n) ",
+      "argument_source": " by\n  unfold bTab\n  exact poli_add (poli_sum_list _ _ (fun c _ => poli_bfE hV (poli_bI hV A _ _ _ _ _ _ _ _ _) c)) (poli_const 1)\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "exact poli_add (poli_sum_list _ _ (fun c _ => poli_bfE hV (poli_bI hV A _ _ _ _ _ _ _ _ _) c)) (poli_const 1)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinNP.lean",
+      "line": 527,
+      "name": "poli_oTab",
+      "sha": "140eb0be8dc5c9134cafcaf89b11c7577944e47a",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem poli_oTab (g : Regs R) (e : Bool → Γ A.k₀) (cands : List (Γ A.k₀)) (acc : Γ A.k₁) (DD : ℕ) :\n    Poli fun n => oTab A g e cands acc DD (V n) ",
+      "argument_source": " by\n  unfold oTab\n  exact poli_sum_list _ _ (fun c _ => poli_bfE hV (poli_oI hV A _ _ _ _ _ _ _ _ _) c)\n\nend poli\n\n/-! ## O gerador da redução -/\n\nattribute [local instance] FinTM2.kFin FinTM2.ΛFin FinTM2.σFin\n\nsection gerador\n\nvariable {L : Linguagem} (D : DadosNP L)\n\n/-- Número de contadores (menos 2): basta cobrir os graus de `q` e do tempo da máquina. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "exact poli_sum_list _ _ (fun c _ => poli_bfE hV (poli_oI hV A _ _ _ _ _ _ _ _ _) c)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinNP.lean",
+      "line": 563,
+      "name": "aritD",
+      "sha": "140eb0be8dc5c9134cafcaf89b11c7577944e47a",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem aritD (w : List Bool) :\n    ∃ Ef : Env (RA (LL D)), Passo w (arit (LL D) D.q D.M.time (empTM D.M.tm) (tabD D).d) (fun _ => 0) Ef\n        (custoA (LL D) D.q D.M.time (empTM D.M.tm) (tabD D).d w.length) ∧\n      Vals (regs (LL D)) Ef w.length (D.q.eval w.length) (Tf D w.length)\n        (2 * w.length + 2 + D.q.eval w.length + empTM D.M.tm * Tf D w.length + 1)\n        (empTM D.M.tm * Tf D w.length + (1 + (tabD D).d + empTM D.M.tm)) (Hf D w.length) ∧\n      (∀ c ∈ ctrs (LL D), Ef c = 0) ",
+      "argument_source": " by\n  obtain ⟨Ef, hP, e1, e2, e3, e4, e5, e6, e7, e8, e9, ec⟩ := arit_spec w (LL D) D.q D.M.time (empTM D.M.tm)\n    (tabD D).d (by unfold LL; omega) (by unfold LL; omega)\n  exact ⟨Ef, hP, ⟨e5, e6, e9, e7, e1, e3, e2, e4, e8⟩, ec⟩\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨Ef, hP, e1, e2, e3, e4, e5, e6, e7, e8, e9, ec⟩ := arit_spec w (LL D) D.q D.M.time (empTM D.M.tm)"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact ⟨Ef, hP, ⟨e5, e6, e9, e7, e1, e3, e2, e4, e8⟩, ec⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinNP.lean",
+      "line": 574,
+      "name": "saida_gerador",
+      "sha": "140eb0be8dc5c9134cafcaf89b11c7577944e47a",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem saida_gerador (w : List Bool) :\n    (sem w (gerador D) (fun _ => 0)).2 = reducao D (Tf D) (Hf D) w ",
+      "argument_source": " by\n  obtain ⟨Ef, ⟨hs, -⟩, hv, -⟩ := aritD D w\n  have hg := geraU_progTab w (tabD D) (regs (LL D)) D.M.inputAlphabet.invFun (candsD D) (accD D)\n    (DD := empTM D.M.tm) hv (by simp [regs, Regs.params, Fin.ext_iff]) (by simp [regs, Regs.params, Fin.ext_iff])\n    (by simp [regs, Fin.ext_iff]) (by unfold Hf; omega) (by unfold Hf; omega) (by omega)\n    (fun l => Finset.le_sup (f := fun l => emp (D.M.tm.m l)) (Finset.mem_univ l))\n  obtain ⟨ho, -⟩ := hg Ef (fun _ _ => rfl)\n  simp only [gerador, sem, hs, List.nil_append]\n  rw [ho, reducao, codCNF_renomeia_cc, formulaD, preD]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨Ef, ⟨hs, -⟩, hv, -⟩ := aritD D w"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hg := geraU_progTab w (tabD D) (regs (LL D)) D.M.inputAlphabet.invFun (candsD D) (accD D)"
+        },
+        {
+          "line_offset": 6,
+          "text": "obtain ⟨ho, -⟩ := hg Ef (fun _ _ => rfl)"
+        },
+        {
+          "line_offset": 7,
+          "text": "simp only [gerador, sem, hs, List.nil_append]"
+        },
+        {
+          "line_offset": 8,
+          "text": "rw [ho, reducao, codCNF_renomeia_cc, formulaD, preD]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinNP.lean",
+      "line": 585,
+      "name": "distintos_regs",
+      "sha": "140eb0be8dc5c9134cafcaf89b11c7577944e47a",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem distintos_regs (L : ℕ) : Distintos (regs L) ",
+      "argument_source": " by\n  constructor <;> simp [regs, Fin.ext_iff]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor <;> simp [regs, Fin.ext_iff]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinNP.lean",
+      "line": 588,
+      "name": "wf_gerador",
+      "sha": "140eb0be8dc5c9134cafcaf89b11c7577944e47a",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem wf_gerador : WF (LL D + 2) (gerador D) 0 false ",
+      "argument_source": "\n  ⟨wf_arit _ _ _ _ _, wf_progTab _ _ (distintos_regs _) _ _ _ _ _ (by omega)⟩\n\n/-- Cota dos valores dos registradores depois da fase aritmética. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinNP.lean",
+      "line": 594,
+      "name": "limitado",
+      "sha": "140eb0be8dc5c9134cafcaf89b11c7577944e47a",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem limitado (w : List Bool) (Ef : Env (RA (LL D)))\n    (hv : Vals (regs (LL D)) Ef w.length (D.q.eval w.length) (Tf D w.length)\n        (2 * w.length + 2 + D.q.eval w.length + empTM D.M.tm * Tf D w.length + 1)\n        (empTM D.M.tm * Tf D w.length + (1 + (tabD D).d + empTM D.M.tm)) (Hf D w.length))\n    (hz : ∀ c ∈ ctrs (LL D), Ef c = 0) : ∀ r, Ef r ≤ Vf D w.length ",
+      "argument_source": " by\n  intro r\n  obtain ⟨k, hk⟩ := r\n  unfold Vf Hf\n  by_cases h9 : k < 9\n  · interval_cases k\n    · change Ef (regs (LL D)).rn ≤ _; rw [hv.en]; try unfold Hf\n      omega\n    · change Ef (regs (LL D)).rQ ≤ _; rw [hv.eQ]; try unfold Hf\n      omega\n    · change Ef (regs (LL D)).rip ≤ _; rw [hv.eip]; try unfold Hf\n      omega\n    · change Ef (regs (LL D)).rm ≤ _; rw [hv.em]; try unfold Hf\n      omega\n    · change Ef (regs (LL D)).rT ≤ _; rw [hv.eT]; try unfold Hf\n      omega\n    · change Ef (regs (LL D)).rT1 ≤ _; rw [hv.eT1]; try unfold Hf\n      omega\n    · change Ef (regs (LL D)).rHb ≤ _; rw [hv.eHb]; try unfold Hf\n      omega\n    · change Ef (regs (LL D)).rRr ≤ _; rw [hv.eR]; try unfold Hf\n      omega\n    · change Ef (regs (LL D)).rH ≤ _; rw [hv.eH]; try unfold Hf\n      omega\n  · have hm : (⟨k, hk⟩ : Fin (RA (LL D))) ∈ ctrs (LL D) :=\n      List.mem_map.mpr ⟨⟨k - 9, by unfold RA at hk; omega⟩, List.mem_finRange _, Fin.ext (by simp; omega)⟩\n    rw [hz _ hm]; exact Nat.zero_le _\n\n/-- A cota polinomial do custo total da máquina. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "intro r"
+        },
+        {
+          "line_offset": 2,
+          "text": "obtain ⟨k, hk⟩ := r"
+        },
+        {
+          "line_offset": 4,
+          "text": "by_cases h9 : k < 9"
+        },
+        {
+          "line_offset": 5,
+          "text": "· interval_cases k"
+        },
+        {
+          "line_offset": 6,
+          "text": "· change Ef (regs (LL D)).rn ≤ _; rw [hv.en]; try unfold Hf"
+        },
+        {
+          "line_offset": 8,
+          "text": "· change Ef (regs (LL D)).rQ ≤ _; rw [hv.eQ]; try unfold Hf"
+        },
+        {
+          "line_offset": 10,
+          "text": "· change Ef (regs (LL D)).rip ≤ _; rw [hv.eip]; try unfold Hf"
+        },
+        {
+          "line_offset": 12,
+          "text": "· change Ef (regs (LL D)).rm ≤ _; rw [hv.em]; try unfold Hf"
+        },
+        {
+          "line_offset": 14,
+          "text": "· change Ef (regs (LL D)).rT ≤ _; rw [hv.eT]; try unfold Hf"
+        },
+        {
+          "line_offset": 16,
+          "text": "· change Ef (regs (LL D)).rT1 ≤ _; rw [hv.eT1]; try unfold Hf"
+        },
+        {
+          "line_offset": 18,
+          "text": "· change Ef (regs (LL D)).rHb ≤ _; rw [hv.eHb]; try unfold Hf"
+        },
+        {
+          "line_offset": 20,
+          "text": "· change Ef (regs (LL D)).rRr ≤ _; rw [hv.eR]; try unfold Hf"
+        },
+        {
+          "line_offset": 22,
+          "text": "· change Ef (regs (LL D)).rH ≤ _; rw [hv.eH]; try unfold Hf"
+        },
+        {
+          "line_offset": 24,
+          "text": "· have hm : (⟨k, hk⟩ : Fin (RA (LL D))) ∈ ctrs (LL D) :="
+        },
+        {
+          "line_offset": 26,
+          "text": "rw [hz _ hm]; exact Nat.zero_le _"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinNP.lean",
+      "line": 633,
+      "name": "custo_gerador",
+      "sha": "140eb0be8dc5c9134cafcaf89b11c7577944e47a",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem custo_gerador (w : List Bool) :\n    custoLimpa w (sem w (gerador D) (fun _ => 0)).1 (sem w (gerador D) (fun _ => 0)).2 +\n      custo w (gerador D) (fun _ => 0) + 1 ≤ custoTotal D w.length ",
+      "argument_source": " by\n  obtain ⟨Ef, ⟨hs, hc⟩, hv, hz⟩ := aritD D w\n  have hb := limitado D w Ef hv hz\n  have hw : w.length ≤ Vf D w.length := by unfold Vf Hf; omega\n  obtain ⟨c1, o1, r1⟩ := cota_progTab w (tabD D) (regs (LL D)) (distintos_regs _) D.M.inputAlphabet.invFun\n    (candsD D) (accD D) (empTM D.M.tm) (Vf D w.length) hw Ef hb\n  have e1 : (sem w (gerador D) (fun _ => 0)).1 = (sem w (progTab (tabD D) (regs (LL D))\n      D.M.inputAlphabet.invFun (candsD D) (accD D) (empTM D.M.tm)) Ef).1 := by\n    simp [gerador, sem, hs]\n  have e1' : (sem w (gerador D) (fun _ => 0)).2 = (sem w (progTab (tabD D) (regs (LL D))\n      D.M.inputAlphabet.invFun (candsD D) (accD D) (empTM D.M.tm)) Ef).2 := by\n    simp [gerador, sem, hs]\n  have e2 : custo w (gerador D) (fun _ => 0) = custo w (progTab (tabD D) (regs (LL D)) D.M.inputAlphabet.invFun\n      (candsD D) (accD D) (empTM D.M.tm)) Ef + custo w (arit (LL D) D.q D.M.time (empTM D.M.tm) (tabD D).d)\n        (fun _ => 0) := by\n    simp [gerador, custo, hs]\n  rw [e1, e1', e2]\n  have hsum : ((List.finRange (RA (LL D))).map fun r =>\n      2 * (sem w (progTab (tabD D) (regs (LL D)) D.M.inputAlphabet.invFun (candsD D) (accD D)\n        (empTM D.M.tm)) Ef).1 r + 1).sum ≤ RA (LL D) * (2 * Vf D w.length + 1) := by\n    have := List.sum_le_length_nsmul (((List.finRange (RA (LL D))).map fun r =>\n      2 * (sem w (progTab (tabD D) (regs (LL D)) D.M.inputAlphabet.invFun (candsD D) (accD D)\n        (empTM D.M.tm)) Ef).1 r + 1)) (2 * Vf D w.length + 1) (by\n      intro a ha\n      obtain ⟨r, -, rfl⟩ := List.mem_map.mp ha\n      have := r1 r\n      omega)\n    simpa using this\n  unfold custoLimpa custoTotal\n  omega\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨Ef, ⟨hs, hc⟩, hv, hz⟩ := aritD D w"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hb := limitado D w Ef hv hz"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hw : w.length ≤ Vf D w.length := by unfold Vf Hf; omega"
+        },
+        {
+          "line_offset": 4,
+          "text": "obtain ⟨c1, o1, r1⟩ := cota_progTab w (tabD D) (regs (LL D)) (distintos_regs _) D.M.inputAlphabet.invFun"
+        },
+        {
+          "line_offset": 6,
+          "text": "have e1 : (sem w (gerador D) (fun _ => 0)).1 = (sem w (progTab (tabD D) (regs (LL D))"
+        },
+        {
+          "line_offset": 8,
+          "text": "simp [gerador, sem, hs]"
+        },
+        {
+          "line_offset": 9,
+          "text": "have e1' : (sem w (gerador D) (fun _ => 0)).2 = (sem w (progTab (tabD D) (regs (LL D))"
+        },
+        {
+          "line_offset": 11,
+          "text": "simp [gerador, sem, hs]"
+        },
+        {
+          "line_offset": 12,
+          "text": "have e2 : custo w (gerador D) (fun _ => 0) = custo w (progTab (tabD D) (regs (LL D)) D.M.inputAlphabet.invFun"
+        },
+        {
+          "line_offset": 15,
+          "text": "simp [gerador, custo, hs]"
+        },
+        {
+          "line_offset": 16,
+          "text": "rw [e1, e1', e2]"
+        },
+        {
+          "line_offset": 17,
+          "text": "have hsum : ((List.finRange (RA (LL D))).map fun r =>"
+        },
+        {
+          "line_offset": 20,
+          "text": "have := List.sum_le_length_nsmul (((List.finRange (RA (LL D))).map fun r =>"
+        },
+        {
+          "line_offset": 23,
+          "text": "intro a ha"
+        },
+        {
+          "line_offset": 24,
+          "text": "obtain ⟨r, -, rfl⟩ := List.mem_map.mp ha"
+        },
+        {
+          "line_offset": 25,
+          "text": "have := r1 r"
+        },
+        {
+          "line_offset": 27,
+          "text": "simpa using this"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinNP.lean",
+      "line": 666,
+      "name": "poli_Vf",
+      "sha": "140eb0be8dc5c9134cafcaf89b11c7577944e47a",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem poli_Vf : Poli (Vf D) ",
+      "argument_source": " by\n  have hQ : Poli fun n => D.q.eval n := poli_eval _\n  have hm : Poli fun n => 2 * n + 2 + D.q.eval n :=\n    poli_add (poli_add (poli_mul (poli_const 2) poli_id) (poli_const 2)) hQ\n  have hT : Poli (Tf D) := poli_eval_comp _ hm\n  have hH : Poli (Hf D) := poli_add hm (poli_add (poli_mul (poli_const _) hT) (poli_const _))\n  exact poli_add (poli_add hH hT) (poli_const 1)\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hQ : Poli fun n => D.q.eval n := poli_eval _"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hm : Poli fun n => 2 * n + 2 + D.q.eval n :="
+        },
+        {
+          "line_offset": 4,
+          "text": "have hT : Poli (Tf D) := poli_eval_comp _ hm"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hH : Poli (Hf D) := poli_add hm (poli_add (poli_mul (poli_const _) hT) (poli_const _))"
+        },
+        {
+          "line_offset": 6,
+          "text": "exact poli_add (poli_add hH hT) (poli_const 1)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinNP.lean",
+      "line": 674,
+      "name": "poli_custoTotal",
+      "sha": "140eb0be8dc5c9134cafcaf89b11c7577944e47a",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem poli_custoTotal : Poli (custoTotal D) ",
+      "argument_source": " by\n  have hV := poli_Vf D\n  unfold custoTotal\n  exact poli_add (poli_add (poli_add (poli_add (poli_add (poli_mul (poli_const 2) poli_id) (poli_const 1))\n    (poli_add (poli_mul (poli_const _) (poli_add (poli_mul (poli_const 2) hV) (poli_const 1))) (poli_const 1)))\n    (poli_add (poli_mul (poli_const 2) (poli_oTab hV _ _ _ _ _ _)) (poli_const 1)))\n    (poli_add (poli_bTab hV _ _ _ _ _ _) (poli_custoA _ _ _ _ _))) (poli_const 1)\n\n/-- **A máquina da redução**: o gerador compilado, em tempo polinomial. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hV := poli_Vf D"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact poli_add (poli_add (poli_add (poli_add (poli_add (poli_mul (poli_const 2) poli_id) (poli_const 1))"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinNP.lean",
+      "line": 693,
+      "name": "red_SAT",
+      "sha": "140eb0be8dc5c9134cafcaf89b11c7577944e47a",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem red_SAT {L : Linguagem} (hL : L ∈ classeNP) : Red L SAT ",
+      "argument_source": " by\n  let D := dadosNP hL\n  refine ⟨fun w => (sem w (gerador D) (fun _ => 0)).2, fun w => ?_, ⟨maqRed D⟩⟩\n  dsimp only\n  rw [saida_gerador]\n  exact reducao_iff D (Tf D) (Hf D) (fun n => le_rfl) (fun n => by unfold Hf tabD; omega) w\n\n/-- **Teorema de Cook–Levin** no modelo genuíno: SAT ∈ NP e toda L ∈ NP se reduz a SAT. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "let D := dadosNP hL"
+        },
+        {
+          "line_offset": 2,
+          "text": "refine ⟨fun w => (sem w (gerador D) (fun _ => 0)).2, fun w => ?_, ⟨maqRed D⟩⟩"
+        },
+        {
+          "line_offset": 4,
+          "text": "rw [saida_gerador]"
+        },
+        {
+          "line_offset": 5,
+          "text": "exact reducao_iff D (Tf D) (Hf D) (fun n => le_rfl) (fun n => by unfold Hf tabD; omega) w"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinNP.lean",
+      "line": 701,
+      "name": "cookLevin",
+      "sha": "140eb0be8dc5c9134cafcaf89b11c7577944e47a",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem cookLevin : ATK.Conditional.PvsNP.CookLevin modeloPNP SAT ",
+      "argument_source": "\n  cookLevin_iff.mpr fun _ hL => red_SAT hL\n\nend ATK.CookLevinNP\n\n#print axioms ATK.CookLevinNP.emisW_pTermo\n#print axioms ATK.CookLevinNP.emisW_pLit\n#print axioms ATK.CookLevinNP.emisW_lx\n#print axioms ATK.CookLevinNP.emisW_ly\n#print axioms ATK.CookLevinNP.emisW_lz\n#print axioms ATK.CookLevinNP.emisW_pCla\n#print axioms ATK.CookLevinNP.emisW_pNoMax\n#print axioms ATK.CookLevinNP.emisW_pUmSo\n#print axioms ATK.CookLevinNP.emisW_progE\n#print axioms ATK.CookLevinNP.emisW_progP\n#print axioms ATK.CookLevinNP.emisW_progA\n#print axioms ATK.CookLevinNP.emisW_antesC\n#print axioms ATK.CookLevinNP.emisW_progConseq\n#print axioms ATK.CookLevinNP.emisW_progR\n#print axioms ATK.CookLevinNP.progI_eq\n#print axioms ATK.CookLevinNP.nao_emis_progPre\n#print axioms ATK.CookLevinNP.emis_listaI\n#print axioms ATK.CookLevinNP.cota_seqC_gen\n#print axioms ATK.CookLevinNP.cota_emisW\n#print axioms ATK.CookLevinNP.sem_puro\n#print axioms ATK.CookLevinNP.emisW_clPre\n#print axioms ATK.CookLevinNP.custo_corpoPre\n#print axioms ATK.CookLevinNP.cota_progPre\n#print axioms ATK.CookLevinNP.emis_seqC_mem\n#print axioms ATK.CookLevinNP.bfE_emis\n#print axioms ATK.CookLevinNP.bfE_nao\n#print axioms ATK.CookLevinNP.cota_progI\n#print axioms ATK.CookLevinNP.nao_emis_progI\n#print axioms ATK.CookLevinNP.cota_progTab\n#print axioms ATK.CookLevinNP.wf_progTab\n#print axioms ATK.CookLevinNP.poli_sum_list\n#print axioms ATK.CookLevinNP.poli_Cst\n#print axioms ATK.CookLevinNP.poli_bfE\n#print axioms ATK.CookLevinNP.poli_Bc\n#print axioms ATK.CookLevinNP.poli_bPre\n#print axioms ATK.CookLevinNP.poli_oPre\n#print axioms ATK.CookLevinNP.poli_bI\n#print axioms ATK.CookLevinNP.poli_oI\n#print axioms ATK.CookLevinNP.poli_bTab\n#print axioms ATK.CookLevinNP.poli_oTab\n#print axioms ATK.CookLevinNP.aritD\n#print axioms ATK.CookLevinNP.saida_gerador\n#print axioms ATK.CookLevinNP.distintos_regs\n#print axioms ATK.CookLevinNP.wf_gerador\n#print axioms ATK.CookLevinNP.limitado\n#print axioms ATK.CookLevinNP.custo_gerador\n#print axioms ATK.CookLevinNP.poli_Vf\n#print axioms ATK.CookLevinNP.poli_custoTotal\n#print axioms ATK.CookLevinNP.red_SAT\n#print axioms ATK.CookLevinNP.cookLevin\n#print axioms ATK.CookLevinNP.maqRed\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSCriterio.lean",
+      "line": 36,
+      "name": "Ufis_congr",
+      "sha": "f33c167c6b2ae643a7c98a57d6dc65b70bdf2c30",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Ufis_congr {V W : E3 × ℝ → C3} {t : ℝ} (h : ∀ ξ, V (ξ, t) = W (ξ, t)) (x : E3) :\n    Ufis V (x, t) = Ufis W (x, t) ",
+      "argument_source": " by\n  unfold Ufis\n  rw [Fi_apply, Fi_apply]\n  simp only [h]\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "rw [Fi_apply, Fi_apply]"
+        },
+        {
+          "line_offset": 3,
+          "text": "simp only [h]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSCriterio.lean",
+      "line": 42,
+      "name": "Pfis_congr",
+      "sha": "f33c167c6b2ae643a7c98a57d6dc65b70bdf2c30",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Pfis_congr {V W : E3 × ℝ → C3} {t : ℝ} (h : ∀ ξ, V (ξ, t) = W (ξ, t)) (x : E3) :\n    Pfis V (x, t) = Pfis W (x, t) ",
+      "argument_source": " by\n  have e : (fun η => V (η, t)) = fun η => W (η, t) := funext h\n  unfold Pfis NSFisico.Φ\n  simp only [Nl, e]\n\n/-- `‖Ufis v (x, s)‖ ≤ R · Kp 4` para uma solução de Fourier com cota `R`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have e : (fun η => V (η, t)) = fun η => W (η, t) := funext h"
+        },
+        {
+          "line_offset": 3,
+          "text": "simp only [Nl, e]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSCriterio.lean",
+      "line": 49,
+      "name": "norm_Ufis_le",
+      "sha": "f33c167c6b2ae643a7c98a57d6dc65b70bdf2c30",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_Ufis_le {D : Dado} {c T : ℝ} {v : E3 × ℝ → C3} (hv : Sol D T v) (h : SolF c T v)\n    {R : ℝ} (hR : ∀ s, Cota 4 R fun η => v (η, s)) (x : E3) (s : ℝ) :\n    ‖Ufis v (x, s)‖ ≤ R * Kp 4 ",
+      "argument_source": " by\n  rw [norm_Ufis h, Fi_apply]\n  refine (norm_integral_le_integral_norm _).trans ?_\n  have hc : Continuous fun ξ => v (ξ, s) := hv.cont.comp (continuous_id.prodMk continuous_const)\n  have hi := (integrable_inv_pow (le_refl 4)).const_mul R\n  have hle : ∀ ξ, ‖ex ξ x • v (ξ, s)‖ ≤ R * ((1 + ‖ξ‖) ^ 4)⁻¹ := fun ξ => by\n    rw [norm_smul, norm_ex, one_mul]\n    exact (hR s).le_inv ξ\n  have hce : Continuous fun ξ => ex ξ x := continuous_ex.comp (continuous_id.prodMk continuous_const)\n  have hint : Integrable fun ξ => ‖ex ξ x • v (ξ, s)‖ :=\n    hi.mono' (hce.smul hc).norm.aestronglyMeasurable\n      (Eventually.of_forall fun ξ => by rw [norm_norm]; exact hle ξ)\n  calc ∫ ξ, ‖ex ξ x • v (ξ, s)‖ ≤ ∫ ξ : E3, R * ((1 + ‖ξ‖) ^ 4)⁻¹ := integral_mono hint hi hle\n    _ = R * Kp 4 := by rw [integral_const_mul]; rfl\n\n/-! ### Famílias compatíveis de soluções de Fourier -/\n\n/-- `V` coincide, em cada `[0, T]` com `T < Ts`, com uma solução de Fourier simétrica. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [norm_Ufis h, Fi_apply]"
+        },
+        {
+          "line_offset": 2,
+          "text": "refine (norm_integral_le_integral_norm _).trans ?_"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hc : Continuous fun ξ => v (ξ, s) := hv.cont.comp (continuous_id.prodMk continuous_const)"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hi := (integrable_inv_pow (le_refl 4)).const_mul R"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hle : ∀ ξ, ‖ex ξ x • v (ξ, s)‖ ≤ R * ((1 + ‖ξ‖) ^ 4)⁻¹ := fun ξ => by"
+        },
+        {
+          "line_offset": 6,
+          "text": "rw [norm_smul, norm_ex, one_mul]"
+        },
+        {
+          "line_offset": 7,
+          "text": "exact (hR s).le_inv ξ"
+        },
+        {
+          "line_offset": 8,
+          "text": "have hce : Continuous fun ξ => ex ξ x := continuous_ex.comp (continuous_id.prodMk continuous_const)"
+        },
+        {
+          "line_offset": 9,
+          "text": "have hint : Integrable fun ξ => ‖ex ξ x • v (ξ, s)‖ :="
+        },
+        {
+          "line_offset": 12,
+          "text": "calc ∫ ξ, ‖ex ξ x • v (ξ, s)‖ ≤ ∫ ξ : E3, R * ((1 + ‖ξ‖) ^ 4)⁻¹ := integral_mono hint hi hle"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSCriterio.lean",
+      "line": 73,
+      "name": "compat_glue",
+      "sha": "f33c167c6b2ae643a7c98a57d6dc65b70bdf2c30",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem compat_glue (D : Dado) {A : Set ℝ} (h : ∀ t ∈ A, Ext D t) (hA : A ⊆ Ici 0) {Ts : ℝ}\n    (hTs : ∀ T, 0 ≤ T → T < Ts → Icc 0 T ⊆ A) : Compat D Ts (glue D A h) ",
+      "argument_source": " by\n  intro T hT0 hT\n  have hTA : T ∈ A := hTs T hT0 hT ⟨hT0, le_rfl⟩\n  obtain ⟨v, hv, hd, hh⟩ := h T hTA\n  exact ⟨v, hv, hd, hh, fun ξ t ht => glue_eq h hA hv (hTs T hT0 hT ht) ht.2⟩\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "intro T hT0 hT"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hTA : T ∈ A := hTs T hT0 hT ⟨hT0, le_rfl⟩"
+        },
+        {
+          "line_offset": 3,
+          "text": "obtain ⟨v, hv, hd, hh⟩ := h T hTA"
+        },
+        {
+          "line_offset": 4,
+          "text": "exact ⟨v, hv, hd, hh, fun ξ t ht => glue_eq h hA hv (hTs T hT0 hT ht) ht.2⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSCriterio.lean",
+      "line": 80,
+      "name": "nhds_Icc_prod",
+      "sha": "f33c167c6b2ae643a7c98a57d6dc65b70bdf2c30",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem nhds_Icc_prod {Ts T : ℝ} (p : E3 × ℝ) (hp : p.2 < T) :\n    (univ : Set E3) ×ˢ Icc 0 T ∈ 𝓝[(univ : Set E3) ×ˢ Ico 0 Ts] p ",
+      "argument_source": "\n  mem_nhdsWithin.mpr ⟨(univ : Set E3) ×ˢ Iio T, isOpen_univ.prod isOpen_Iio, ⟨mem_univ _, hp⟩,\n    fun _ hq => ⟨mem_univ _, hq.2.2.1, hq.1.2.le⟩⟩\n\nsection Montagem\n\nvariable {ν : ℝ} (hν : 0 < ν) (u₀ : 𝓢(E3, E3))\ninclude hν\n\n/-- **Uma família compatível dá uma `SolucaoLocal` em `[0, Ts)`**, com energia limitada por\n`Q 0 v̂₀` e velocidade limitada em cada `ℝ³ × [0, t]`. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSCriterio.lean",
+      "line": 92,
+      "name": "solucaoLocal_compat",
+      "sha": "f33c167c6b2ae643a7c98a57d6dc65b70bdf2c30",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem solucaoLocal_compat {Ts : ℝ} (hTs : 0 < Ts) {V : E3 × ℝ → C3}\n    (hV : Compat (dadoNS ν hν u₀) Ts V) :\n    SolucaoLocal ν u₀ Ts (Ufis V) (Pfis V) ∧\n      (∀ t ∈ Ico 0 Ts, EnergiaAte (Ufis V) t (Q 0 (v0S u₀))) ∧\n      ∀ t ∈ Ico 0 Ts, ∃ B, ∀ x, ∀ s ∈ Icc 0 t, ‖Ufis V (x, s)‖ ≤ B ",
+      "argument_source": " by\n  set D := dadoNS ν hν u₀\n  -- o esqueleto: para cada `t < Ts`, uma solução `v` em `[0, T]`, `t < T < Ts`\n  have pick : ∀ t ∈ Ico 0 Ts, ∃ T, t < T ∧ T < Ts ∧ ∃ v, Sol D T v ∧\n      (∀ p : E3 × ℝ, ip p.1 (v p) = 0) ∧ (∀ ξ t, v (-ξ, t) = cj (v (ξ, t))) ∧\n      ∀ ξ, ∀ s ∈ Icc 0 T, V (ξ, s) = v (ξ, s) := by\n    intro t ht\n    obtain ⟨T, hT1, hT2⟩ := exists_between ht.2\n    exact ⟨T, hT1, hT2, hV T (ht.1.trans hT1.le) hT2⟩\n  have eU : ∀ {T : ℝ} {v : E3 × ℝ → C3}, (∀ ξ, ∀ s ∈ Icc 0 T, V (ξ, s) = v (ξ, s)) →\n      ∀ s ∈ Icc 0 T, fatia (Ufis V) s = fatia (Ufis v) s := fun he s hs =>\n    funext fun x => Ufis_congr (fun ξ => he ξ s hs) x\n  have eP : ∀ {T : ℝ} {v : E3 × ℝ → C3}, (∀ ξ, ∀ s ∈ Icc 0 T, V (ξ, s) = v (ξ, s)) →\n      ∀ s ∈ Icc 0 T, fatia (Pfis V) s = fatia (Pfis v) s := fun he s hs =>\n    funext fun x => Pfis_congr (fun ξ => he ξ s hs) x\n  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_⟩\n  · intro p hp\n    obtain ⟨T, hT1, hT2, v, hv, hd, hh, he⟩ := pick p.2 hp.2\n    have hF := solF_of_sol hν (hp.2.1.trans_lt hT1) hv hd hh\n    have h1 := (contDiffOn_Ufis hF).contDiffWithinAt ⟨mem_univ _, hp.2.1, hT1.le⟩\n    refine (h1.congr (fun y hy => ?_) ?_).mono_of_mem_nhdsWithin (nhds_Icc_prod p hT1)\n    · obtain ⟨x, s⟩ := y\n      exact Ufis_congr (fun ξ => he ξ s hy.2) x\n    · obtain ⟨x, s⟩ := p\n      exact Ufis_congr (fun ξ => he ξ s ⟨hp.2.1, hT1.le⟩) x\n  · intro p hp\n    obtain ⟨T, hT1, hT2, v, hv, hd, hh, he⟩ := pick p.2 hp.2\n    have hF := solF_of_sol hν (hp.2.1.trans_lt hT1) hv hd hh\n    have h1 := (contDiffOn_Pfis hF).contDiffWithinAt ⟨mem_univ _, hp.2.1, hT1.le⟩\n    refine (h1.congr (fun y hy => ?_) ?_).mono_of_mem_nhdsWithin (nhds_Icc_prod p hT1)\n    · obtain ⟨x, s⟩ := y\n      exact Pfis_congr (fun ξ => he ξ s hy.2) x\n    · obtain ⟨x, s⟩ := p\n      exact Pfis_congr (fun ξ => he ξ s ⟨hp.2.1, hT1.le⟩) x\n  · intro x\n    obtain ⟨T, hT1, hT2, v, hv, hd, hh, he⟩ := pick 0 ⟨le_rfl, hTs⟩\n    rw [Ufis_congr (fun ξ => he ξ 0 ⟨le_rfl, hT1.le⟩) x]\n    exact Ufis_zero hν hT1.le hv x\n  · intro x t ht\n    obtain ⟨T, hT1, hT2, v, hv, hd, hh, he⟩ := pick t ⟨ht.1.le, ht.2⟩\n    have hF := solF_of_sol hν (ht.1.trans hT1) hv hd hh\n    have h1 := NSEq_fis hF x ⟨ht.1, hT1⟩\n    unfold NSEq at h1 ⊢\n    rw [eU he t ⟨ht.1.le, hT1.le⟩, eP he t ⟨ht.1.le, hT1.le⟩]\n    have hder : deriv (fun s => Ufis V (x, s)) t = deriv (fun s => Ufis v (x, s)) t := by\n      apply Filter.EventuallyEq.deriv_eq\n      filter_upwards [isOpen_Ioo.mem_nhds (⟨ht.1, hT1⟩ : t ∈ Ioo 0 T)] with s hs\n      exact Ufis_congr (fun ξ => he ξ s ⟨hs.1.le, hs.2.le⟩) x\n    rw [hder]\n    exact h1\n  · intro x t ht\n    obtain ⟨T, hT1, hT2, v, hv, hd, hh, he⟩ := pick t ht\n    have hF := solF_of_sol hν (ht.1.trans_lt hT1) hv hd hh\n    rw [eU he t ⟨ht.1, hT1.le⟩]\n    exact div_Ufis hF x ⟨ht.1, hT1.le⟩\n  · intro T' hT'\n    rcases lt_or_ge T' 0 with hneg | hpos\n    · exact ⟨0, fun t ht => absurd (ht.1.trans ht.2) (not_le.mpr hneg)⟩\n    obtain ⟨T, hT1, hT2, v, hv, hd, hh, he⟩ := pick T' ⟨hpos, hT'⟩\n    have hS := solucaoLocal_de_sol hν (hpos.trans_lt hT1) hv hd hh\n    obtain ⟨C, hC⟩ := hS.2.2.2.2.2 T' hT1\n    refine ⟨C, fun t ht => ?_⟩\n    have htT : t ∈ Icc 0 T := ⟨ht.1, ht.2.trans hT1.le⟩\n    have hx : ∀ x, Ufis V (x, t) = Ufis v (x, t) := fun x =>\n      Ufis_congr (fun ξ => he ξ t htT) x\n    obtain ⟨⟨i1, i2⟩, i3, i4⟩ := hC t ht\n    refine ⟨⟨?_, ?_⟩, ?_, ?_⟩\n    · simpa only [hx] using i1\n    · simpa only [hx] using i2\n    · rw [eU he t htT]; exact i3\n    · rw [eU he t htT]; exact i4\n  · intro t ht\n    obtain ⟨T, hT1, hT2, v, hv, hd, hh, he⟩ := pick t ht\n    have hT : 0 < T := ht.1.trans_lt hT1\n    have hF := solF_of_sol hν hT hv hd hh\n    have htT : t ∈ Icc 0 T := ⟨ht.1, hT1.le⟩\n    have hx : ∀ x, Ufis V (x, t) = Ufis v (x, t) := fun x =>\n      Ufis_congr (fun ξ => he ξ t htT) x\n    obtain ⟨i1, i2⟩ := energia_Ufis hF htT\n    have hdec := energia_decresce hF htT\n    have h0 : (fun ξ => v (ξ, 0)) = ⇑(v0S u₀) := funext fun ξ => sol_zero hT.le hv ξ\n    rw [h0] at hdec\n    refine ⟨by simpa only [hx] using i1, ?_⟩\n    simp only [hx]\n    rw [i2]\n    refine le_trans (le_of_eq ?_) hdec\n    simp [Q]\n  · intro t ht\n    obtain ⟨T, hT1, hT2, v, hv, hd, hh, he⟩ := pick t ht\n    have hF := solF_of_sol hν (ht.1.trans_lt hT1) hv hd hh\n    obtain ⟨R, hR⟩ := hv.cota\n    refine ⟨R * Kp 4, fun x s hs => ?_⟩\n    rw [Ufis_congr (fun ξ => he ξ s ⟨hs.1, hs.2.trans hT1.le⟩) x]\n    exact norm_Ufis_le hv hF hR x s\n\nomit hν in",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "set D := dadoNS ν hν u₀"
+        },
+        {
+          "line_offset": 3,
+          "text": "have pick : ∀ t ∈ Ico 0 Ts, ∃ T, t < T ∧ T < Ts ∧ ∃ v, Sol D T v ∧"
+        },
+        {
+          "line_offset": 6,
+          "text": "intro t ht"
+        },
+        {
+          "line_offset": 7,
+          "text": "obtain ⟨T, hT1, hT2⟩ := exists_between ht.2"
+        },
+        {
+          "line_offset": 8,
+          "text": "exact ⟨T, hT1, hT2, hV T (ht.1.trans hT1.le) hT2⟩"
+        },
+        {
+          "line_offset": 9,
+          "text": "have eU : ∀ {T : ℝ} {v : E3 × ℝ → C3}, (∀ ξ, ∀ s ∈ Icc 0 T, V (ξ, s) = v (ξ, s)) →"
+        },
+        {
+          "line_offset": 12,
+          "text": "have eP : ∀ {T : ℝ} {v : E3 × ℝ → C3}, (∀ ξ, ∀ s ∈ Icc 0 T, V (ξ, s) = v (ξ, s)) →"
+        },
+        {
+          "line_offset": 15,
+          "text": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_⟩"
+        },
+        {
+          "line_offset": 16,
+          "text": "· intro p hp"
+        },
+        {
+          "line_offset": 17,
+          "text": "obtain ⟨T, hT1, hT2, v, hv, hd, hh, he⟩ := pick p.2 hp.2"
+        },
+        {
+          "line_offset": 18,
+          "text": "have hF := solF_of_sol hν (hp.2.1.trans_lt hT1) hv hd hh"
+        },
+        {
+          "line_offset": 19,
+          "text": "have h1 := (contDiffOn_Ufis hF).contDiffWithinAt ⟨mem_univ _, hp.2.1, hT1.le⟩"
+        },
+        {
+          "line_offset": 20,
+          "text": "refine (h1.congr (fun y hy => ?_) ?_).mono_of_mem_nhdsWithin (nhds_Icc_prod p hT1)"
+        },
+        {
+          "line_offset": 21,
+          "text": "· obtain ⟨x, s⟩ := y"
+        },
+        {
+          "line_offset": 22,
+          "text": "exact Ufis_congr (fun ξ => he ξ s hy.2) x"
+        },
+        {
+          "line_offset": 23,
+          "text": "· obtain ⟨x, s⟩ := p"
+        },
+        {
+          "line_offset": 24,
+          "text": "exact Ufis_congr (fun ξ => he ξ s ⟨hp.2.1, hT1.le⟩) x"
+        },
+        {
+          "line_offset": 25,
+          "text": "· intro p hp"
+        },
+        {
+          "line_offset": 26,
+          "text": "obtain ⟨T, hT1, hT2, v, hv, hd, hh, he⟩ := pick p.2 hp.2"
+        },
+        {
+          "line_offset": 27,
+          "text": "have hF := solF_of_sol hν (hp.2.1.trans_lt hT1) hv hd hh"
+        },
+        {
+          "line_offset": 28,
+          "text": "have h1 := (contDiffOn_Pfis hF).contDiffWithinAt ⟨mem_univ _, hp.2.1, hT1.le⟩"
+        },
+        {
+          "line_offset": 29,
+          "text": "refine (h1.congr (fun y hy => ?_) ?_).mono_of_mem_nhdsWithin (nhds_Icc_prod p hT1)"
+        },
+        {
+          "line_offset": 30,
+          "text": "· obtain ⟨x, s⟩ := y"
+        },
+        {
+          "line_offset": 31,
+          "text": "exact Pfis_congr (fun ξ => he ξ s hy.2) x"
+        },
+        {
+          "line_offset": 32,
+          "text": "· obtain ⟨x, s⟩ := p"
+        },
+        {
+          "line_offset": 33,
+          "text": "exact Pfis_congr (fun ξ => he ξ s ⟨hp.2.1, hT1.le⟩) x"
+        },
+        {
+          "line_offset": 34,
+          "text": "· intro x"
+        },
+        {
+          "line_offset": 35,
+          "text": "obtain ⟨T, hT1, hT2, v, hv, hd, hh, he⟩ := pick 0 ⟨le_rfl, hTs⟩"
+        },
+        {
+          "line_offset": 36,
+          "text": "rw [Ufis_congr (fun ξ => he ξ 0 ⟨le_rfl, hT1.le⟩) x]"
+        },
+        {
+          "line_offset": 37,
+          "text": "exact Ufis_zero hν hT1.le hv x"
+        },
+        {
+          "line_offset": 38,
+          "text": "· intro x t ht"
+        },
+        {
+          "line_offset": 39,
+          "text": "obtain ⟨T, hT1, hT2, v, hv, hd, hh, he⟩ := pick t ⟨ht.1.le, ht.2⟩"
+        },
+        {
+          "line_offset": 40,
+          "text": "have hF := solF_of_sol hν (ht.1.trans hT1) hv hd hh"
+        },
+        {
+          "line_offset": 41,
+          "text": "have h1 := NSEq_fis hF x ⟨ht.1, hT1⟩"
+        },
+        {
+          "line_offset": 43,
+          "text": "rw [eU he t ⟨ht.1.le, hT1.le⟩, eP he t ⟨ht.1.le, hT1.le⟩]"
+        },
+        {
+          "line_offset": 44,
+          "text": "have hder : deriv (fun s => Ufis V (x, s)) t = deriv (fun s => Ufis v (x, s)) t := by"
+        },
+        {
+          "line_offset": 45,
+          "text": "apply Filter.EventuallyEq.deriv_eq"
+        },
+        {
+          "line_offset": 47,
+          "text": "exact Ufis_congr (fun ξ => he ξ s ⟨hs.1.le, hs.2.le⟩) x"
+        },
+        {
+          "line_offset": 48,
+          "text": "rw [hder]"
+        },
+        {
+          "line_offset": 49,
+          "text": "exact h1"
+        },
+        {
+          "line_offset": 50,
+          "text": "· intro x t ht"
+        },
+        {
+          "line_offset": 51,
+          "text": "obtain ⟨T, hT1, hT2, v, hv, hd, hh, he⟩ := pick t ht"
+        },
+        {
+          "line_offset": 52,
+          "text": "have hF := solF_of_sol hν (ht.1.trans_lt hT1) hv hd hh"
+        },
+        {
+          "line_offset": 53,
+          "text": "rw [eU he t ⟨ht.1, hT1.le⟩]"
+        },
+        {
+          "line_offset": 54,
+          "text": "exact div_Ufis hF x ⟨ht.1, hT1.le⟩"
+        },
+        {
+          "line_offset": 55,
+          "text": "· intro T' hT'"
+        },
+        {
+          "line_offset": 57,
+          "text": "· exact ⟨0, fun t ht => absurd (ht.1.trans ht.2) (not_le.mpr hneg)⟩"
+        },
+        {
+          "line_offset": 58,
+          "text": "obtain ⟨T, hT1, hT2, v, hv, hd, hh, he⟩ := pick T' ⟨hpos, hT'⟩"
+        },
+        {
+          "line_offset": 59,
+          "text": "have hS := solucaoLocal_de_sol hν (hpos.trans_lt hT1) hv hd hh"
+        },
+        {
+          "line_offset": 60,
+          "text": "obtain ⟨C, hC⟩ := hS.2.2.2.2.2 T' hT1"
+        },
+        {
+          "line_offset": 61,
+          "text": "refine ⟨C, fun t ht => ?_⟩"
+        },
+        {
+          "line_offset": 62,
+          "text": "have htT : t ∈ Icc 0 T := ⟨ht.1, ht.2.trans hT1.le⟩"
+        },
+        {
+          "line_offset": 63,
+          "text": "have hx : ∀ x, Ufis V (x, t) = Ufis v (x, t) := fun x =>"
+        },
+        {
+          "line_offset": 65,
+          "text": "obtain ⟨⟨i1, i2⟩, i3, i4⟩ := hC t ht"
+        },
+        {
+          "line_offset": 66,
+          "text": "refine ⟨⟨?_, ?_⟩, ?_, ?_⟩"
+        },
+        {
+          "line_offset": 67,
+          "text": "· simpa only [hx] using i1"
+        },
+        {
+          "line_offset": 68,
+          "text": "· simpa only [hx] using i2"
+        },
+        {
+          "line_offset": 69,
+          "text": "· rw [eU he t htT]; exact i3"
+        },
+        {
+          "line_offset": 70,
+          "text": "· rw [eU he t htT]; exact i4"
+        },
+        {
+          "line_offset": 71,
+          "text": "· intro t ht"
+        },
+        {
+          "line_offset": 72,
+          "text": "obtain ⟨T, hT1, hT2, v, hv, hd, hh, he⟩ := pick t ht"
+        },
+        {
+          "line_offset": 73,
+          "text": "have hT : 0 < T := ht.1.trans_lt hT1"
+        },
+        {
+          "line_offset": 74,
+          "text": "have hF := solF_of_sol hν hT hv hd hh"
+        },
+        {
+          "line_offset": 75,
+          "text": "have htT : t ∈ Icc 0 T := ⟨ht.1, hT1.le⟩"
+        },
+        {
+          "line_offset": 76,
+          "text": "have hx : ∀ x, Ufis V (x, t) = Ufis v (x, t) := fun x =>"
+        },
+        {
+          "line_offset": 78,
+          "text": "obtain ⟨i1, i2⟩ := energia_Ufis hF htT"
+        },
+        {
+          "line_offset": 79,
+          "text": "have hdec := energia_decresce hF htT"
+        },
+        {
+          "line_offset": 80,
+          "text": "have h0 : (fun ξ => v (ξ, 0)) = ⇑(v0S u₀) := funext fun ξ => sol_zero hT.le hv ξ"
+        },
+        {
+          "line_offset": 81,
+          "text": "rw [h0] at hdec"
+        },
+        {
+          "line_offset": 82,
+          "text": "refine ⟨by simpa only [hx] using i1, ?_⟩"
+        },
+        {
+          "line_offset": 83,
+          "text": "simp only [hx]"
+        },
+        {
+          "line_offset": 84,
+          "text": "rw [i2]"
+        },
+        {
+          "line_offset": 85,
+          "text": "refine le_trans (le_of_eq ?_) hdec"
+        },
+        {
+          "line_offset": 86,
+          "text": "simp [Q]"
+        },
+        {
+          "line_offset": 87,
+          "text": "· intro t ht"
+        },
+        {
+          "line_offset": 88,
+          "text": "obtain ⟨T, hT1, hT2, v, hv, hd, hh, he⟩ := pick t ht"
+        },
+        {
+          "line_offset": 89,
+          "text": "have hF := solF_of_sol hν (ht.1.trans_lt hT1) hv hd hh"
+        },
+        {
+          "line_offset": 90,
+          "text": "obtain ⟨R, hR⟩ := hv.cota"
+        },
+        {
+          "line_offset": 91,
+          "text": "refine ⟨R * Kp 4, fun x s hs => ?_⟩"
+        },
+        {
+          "line_offset": 92,
+          "text": "rw [Ufis_congr (fun ξ => he ξ s ⟨hs.1, hs.2.trans hT1.le⟩) x]"
+        },
+        {
+          "line_offset": 93,
+          "text": "exact norm_Ufis_le hv hF hR x s"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSCriterio.lean",
+      "line": 192,
+      "name": "nhds_Ico_prod",
+      "sha": "f33c167c6b2ae643a7c98a57d6dc65b70bdf2c30",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem nhds_Ico_prod (p : E3 × ℝ) :\n    (univ : Set E3) ×ˢ Ico 0 (p.2 + 1) ∈ 𝓝[(univ : Set E3) ×ˢ Ici 0] p ",
+      "argument_source": "\n  mem_nhdsWithin.mpr ⟨(univ : Set E3) ×ˢ Iio (p.2 + 1), isOpen_univ.prod isOpen_Iio,\n    ⟨mem_univ _, mem_Iio.mpr (lt_add_one _)⟩, fun _ hq => ⟨mem_univ _, hq.2.2, hq.1.2⟩⟩\n\n/-- **Uma família compatível em todo `[0, Ts)` dá uma `SolucaoGlobal`.** -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSCriterio.lean",
+      "line": 198,
+      "name": "solucaoGlobal_compat",
+      "sha": "f33c167c6b2ae643a7c98a57d6dc65b70bdf2c30",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem solucaoGlobal_compat {V : E3 × ℝ → C3}\n    (hV : ∀ Ts, 0 < Ts → Compat (dadoNS ν hν u₀) Ts V) :\n    SolucaoGlobal ν u₀ (Ufis V) (Pfis V) ",
+      "argument_source": " by\n  have hloc := fun (Ts : ℝ) (hTs : 0 < Ts) => solucaoLocal_compat hν u₀ hTs (hV Ts hTs)\n  refine ⟨?_, ?_, (hloc 1 one_pos).1.2.2.1, fun x t ht => ?_, fun x t ht => ?_,\n    ⟨Q 0 (v0S u₀), fun t ht => (hloc (t + 1) (by linarith)).2.1 t ⟨ht, lt_add_one t⟩⟩⟩\n  · intro p hp\n    have hp2 : (0 : ℝ) ≤ p.2 := hp.2\n    have h := (hloc (p.2 + 1) (by linarith)).1.1.contDiffWithinAt\n      ⟨mem_univ _, hp2, lt_add_one _⟩\n    exact h.mono_of_mem_nhdsWithin (nhds_Ico_prod p)\n  · intro p hp\n    have hp2 : (0 : ℝ) ≤ p.2 := hp.2\n    have h := (hloc (p.2 + 1) (by linarith)).1.2.1.contDiffWithinAt\n      ⟨mem_univ _, hp2, lt_add_one _⟩\n    exact h.mono_of_mem_nhdsWithin (nhds_Ico_prod p)\n  · exact (hloc (t + 1) (by linarith)).1.2.2.2.1 x t ⟨ht, lt_add_one t⟩\n  · exact (hloc (t + 1) (by linarith)).1.2.2.2.2.1 x t ⟨ht, lt_add_one t⟩\n\nend Montagem\n\n/-- `∫ |∇ Ufis v(t)|² = 4π² Q 1 (v(·, t))`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hloc := fun (Ts : ℝ) (hTs : 0 < Ts) => solucaoLocal_compat hν u₀ hTs (hV Ts hTs)"
+        },
+        {
+          "line_offset": 2,
+          "text": "refine ⟨?_, ?_, (hloc 1 one_pos).1.2.2.1, fun x t ht => ?_, fun x t ht => ?_,"
+        },
+        {
+          "line_offset": 4,
+          "text": "· intro p hp"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hp2 : (0 : ℝ) ≤ p.2 := hp.2"
+        },
+        {
+          "line_offset": 6,
+          "text": "have h := (hloc (p.2 + 1) (by linarith)).1.1.contDiffWithinAt"
+        },
+        {
+          "line_offset": 8,
+          "text": "exact h.mono_of_mem_nhdsWithin (nhds_Ico_prod p)"
+        },
+        {
+          "line_offset": 9,
+          "text": "· intro p hp"
+        },
+        {
+          "line_offset": 10,
+          "text": "have hp2 : (0 : ℝ) ≤ p.2 := hp.2"
+        },
+        {
+          "line_offset": 11,
+          "text": "have h := (hloc (p.2 + 1) (by linarith)).1.2.1.contDiffWithinAt"
+        },
+        {
+          "line_offset": 13,
+          "text": "exact h.mono_of_mem_nhdsWithin (nhds_Ico_prod p)"
+        },
+        {
+          "line_offset": 14,
+          "text": "· exact (hloc (t + 1) (by linarith)).1.2.2.2.1 x t ⟨ht, lt_add_one t⟩"
+        },
+        {
+          "line_offset": 15,
+          "text": "· exact (hloc (t + 1) (by linarith)).1.2.2.2.2.1 x t ⟨ht, lt_add_one t⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSCriterio.lean",
+      "line": 220,
+      "name": "enstrofia_eq_Q",
+      "sha": "f33c167c6b2ae643a7c98a57d6dc65b70bdf2c30",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem enstrofia_eq_Q {c T : ℝ} {v : E3 × ℝ → C3} (h : SolF c T v) {t : ℝ} (ht : t ∈ Icc 0 T) :\n    ∫ x, gradSq (fatia (Ufis v) t) x = 4 * π ^ 2 * Q 1 fun ξ => v (ξ, t) ",
+      "argument_source": " by\n  rw [(enstrofia_Ufis h ht).2, Q, ← integral_const_mul]\n  congr 1\n  funext ξ\n  ring\n\n/-- **A ponte B3 no modelo genuíno**: o critério de explosão da enstrofia. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [(enstrofia_Ufis h ht).2, Q, ← integral_const_mul]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSCriterio.lean",
+      "line": 228,
+      "name": "criterio",
+      "sha": "f33c167c6b2ae643a7c98a57d6dc65b70bdf2c30",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem criterio :\n    ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS ",
+      "argument_source": " by\n  rintro ⟨ν, u⟩ ⟨hν, ⟨S, hS⟩, hdiv⟩ hng\n  simp only at hν hS hdiv\n  subst hS\n  set D := dadoNS ν hν S with hD_def\n  have hD : DadoSim D := ⟨ip_v0 S hdiv, herm_v0 S⟩\n  have hw : ∀ m, ∃ M, Cota m M D.v₀ := fun m => cota_v0 S m\n  by_cases hb : BddAbove (Tempos D)\n  swap\n  · exfalso\n    apply hng\n    have h : ∀ t ∈ Ici (0 : ℝ), Ext D t := fun t ht => ext_of_not_bdd hb ht\n    have hV : ∀ Ts, 0 < Ts → Compat D Ts (glue D (Ici 0) h) := fun Ts _ =>\n      compat_glue D h subset_rfl fun T hT0 _ => Icc_subset_Ici_self\n    exact ⟨_, _, solucaoGlobal_compat hν S hV⟩\n  set Ts := sSup (Tempos D) with hTs_def\n  have hTs : 0 < Ts := Tstar_pos hb hD\n  have h : ∀ t ∈ Ico 0 Ts, Ext D t := fun t ht => ext_of_lt hD ht.1 ht.2\n  set V := glue D (Ico 0 Ts) h with hV_def\n  have hV : Compat D Ts V :=\n    compat_glue D h Ico_subset_Ici_self fun T _ hT s hs => ⟨hs.1, hs.2.trans_lt hT⟩\n  obtain ⟨hS, -, hB⟩ := solucaoLocal_compat hν S hTs hV\n  refine ⟨Ts, hTs, ⟨_, _, hS⟩, ?_⟩\n  -- identificação da enstrofia do modelo pela unicidade\n  have hens : ∀ t ∈ Ico 0 Ts, ATK.LigacaoNS.modeloNS.enstrophy (ν, ⇑S) t =\n      ∫ x, gradSq (fatia (Ufis V) t) x := by\n    intro t ht\n    show sSup {E | ∃ T U P, t < T ∧ SolucaoLocal ν (⇑S) T U P ∧\n      E = ∫ x, gradSq (fatia U t) x} = _\n    have e : {E | ∃ T U P, t < T ∧ SolucaoLocal ν (⇑S) T U P ∧ E = ∫ x, gradSq (fatia U t) x} =\n        {∫ x, gradSq (fatia (Ufis V) t) x} := by\n      ext E\n      simp only [Set.mem_ofPred_eq, mem_singleton_iff]\n      constructor\n      · rintro ⟨T, U, P, hT, hU, rfl⟩\n        obtain ⟨B, hB'⟩ := hB t ht\n        have hu := ATK.NSUnico.unicidade hU hS hν ht.1 hT ht.2 hB'\n        have ef : fatia U t = fatia (Ufis V) t := funext fun x => hu x t ⟨ht.1, le_rfl⟩\n        rw [ef]\n      · rintro rfl\n        exact ⟨Ts, _, _, ht.2, hS, rfl⟩\n    rw [e, csSup_singleton]\n  by_contra hcon\n  push Not at hcon\n  obtain ⟨B, hBe⟩ := hcon\n  set E := B / (4 * π ^ 2) with hE_def\n  -- a enstrofia de Fourier de toda solução abaixo de `Ts` é `≤ E`\n  have hQ : ∀ T, 0 ≤ T → T < Ts → ∀ v, Sol D T v → (∀ p : E3 × ℝ, ip p.1 (v p) = 0) →\n      (∀ ξ t, v (-ξ, t) = cj (v (ξ, t))) → ∀ t ∈ Icc 0 T, Q 1 (fun ξ => v (ξ, t)) ≤ E := by\n    intro T hT0 hT v hv hd hh t ht\n    obtain ⟨v', hv', -, -, he⟩ := hV T hT0 hT\n    have hu := sol_unique hv hv' ht.1 ht.2 ht.2\n    have htT : t ∈ Ico 0 Ts := ⟨ht.1, ht.2.trans_lt hT⟩\n    have hx : fatia (Ufis V) t = fatia (Ufis v) t := funext fun x =>\n      Ufis_congr (fun ξ => (he ξ t ht).trans (hu ξ t ⟨ht.1, le_rfl⟩).symm) x\n    rcases eq_or_lt_of_le hT0 with hT0' | hTpos\n    · subst hT0'\n      have ht0 : t = 0 := le_antisymm ht.2 ht.1\n      subst ht0\n      have := hBe 0 htT\n      rw [hens 0 htT, hx] at this\n      obtain ⟨v₁, hv₁, hd₁, hh₁, he₁⟩ := hV (Ts / 2) (by positivity) (by linarith)\n      have hF₁ := solF_of_sol hν (by positivity) hv₁ hd₁ hh₁\n      have hx₁ : fatia (Ufis v) 0 = fatia (Ufis v₁) 0 := funext fun x =>\n        Ufis_congr (fun ξ => (hu ξ 0 ⟨le_rfl, le_rfl⟩).trans\n          ((he ξ 0 ⟨le_rfl, le_rfl⟩).symm.trans (he₁ ξ 0 ⟨le_rfl, by positivity⟩))) x\n      rw [hx₁, enstrofia_eq_Q hF₁ ⟨le_rfl, by positivity⟩] at this\n      have hv0 : (fun ξ => v (ξ, 0)) = fun ξ => v₁ (ξ, 0) := funext fun ξ =>\n        (hu ξ 0 ⟨le_rfl, le_rfl⟩).trans ((he ξ 0 ⟨le_rfl, le_rfl⟩).symm.trans\n          (he₁ ξ 0 ⟨le_rfl, by positivity⟩))\n      rw [hv0, hE_def, le_div_iff₀ (by positivity)]\n      linarith\n    · have hF := solF_of_sol hν hTpos hv hd hh\n      have := hBe t htT\n      rw [hens t htT, hx, enstrofia_eq_Q hF ht] at this\n      rw [hE_def, le_div_iff₀ (by positivity)]\n      linarith\n  -- cota de peso 4 uniforme abaixo de `Ts` ⇒ contradição com a maximalidade\n  refine explosao_peso4 hb hD (M := max D.M₀ (Bnd D.c D.M₀ (Q 0 D.v₀) E Ts)) ?_\n  intro T hT0 hT v hv hd hh\n  rcases eq_or_lt_of_le hT0 with hT0' | hTpos\n  · subst hT0'\n    have h0 : (fun ξ => v (ξ, 0)) = D.v₀ := funext fun ξ => sol_zero le_rfl hv ξ\n    rw [h0]\n    exact D.cota.mono (le_max_left _ _)\n  · have := cota_continua hTpos hv hw hd hh (hQ T hT0 hT v hv hd hh) hT.le T ⟨hT0, le_rfl⟩\n    exact this.mono (le_max_right _ _)\n\nend ATK.NSCriterio\n\n#print axioms ATK.NSCriterio.Ufis_congr\n#print axioms ATK.NSCriterio.Pfis_congr\n#print axioms ATK.NSCriterio.norm_Ufis_le\n#print axioms ATK.NSCriterio.Compat\n#print axioms ATK.NSCriterio.compat_glue\n#print axioms ATK.NSCriterio.nhds_Icc_prod\n#print axioms ATK.NSCriterio.solucaoLocal_compat\n#print axioms ATK.NSCriterio.nhds_Ico_prod\n#print axioms ATK.NSCriterio.solucaoGlobal_compat\n#print axioms ATK.NSCriterio.enstrofia_eq_Q\n#print axioms ATK.NSCriterio.criterio\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "simp only at hν hS hdiv"
+        },
+        {
+          "line_offset": 4,
+          "text": "set D := dadoNS ν hν S with hD_def"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hD : DadoSim D := ⟨ip_v0 S hdiv, herm_v0 S⟩"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hw : ∀ m, ∃ M, Cota m M D.v₀ := fun m => cota_v0 S m"
+        },
+        {
+          "line_offset": 7,
+          "text": "by_cases hb : BddAbove (Tempos D)"
+        },
+        {
+          "line_offset": 9,
+          "text": "· exfalso"
+        },
+        {
+          "line_offset": 10,
+          "text": "apply hng"
+        },
+        {
+          "line_offset": 11,
+          "text": "have h : ∀ t ∈ Ici (0 : ℝ), Ext D t := fun t ht => ext_of_not_bdd hb ht"
+        },
+        {
+          "line_offset": 12,
+          "text": "have hV : ∀ Ts, 0 < Ts → Compat D Ts (glue D (Ici 0) h) := fun Ts _ =>"
+        },
+        {
+          "line_offset": 14,
+          "text": "exact ⟨_, _, solucaoGlobal_compat hν S hV⟩"
+        },
+        {
+          "line_offset": 15,
+          "text": "set Ts := sSup (Tempos D) with hTs_def"
+        },
+        {
+          "line_offset": 16,
+          "text": "have hTs : 0 < Ts := Tstar_pos hb hD"
+        },
+        {
+          "line_offset": 17,
+          "text": "have h : ∀ t ∈ Ico 0 Ts, Ext D t := fun t ht => ext_of_lt hD ht.1 ht.2"
+        },
+        {
+          "line_offset": 18,
+          "text": "set V := glue D (Ico 0 Ts) h with hV_def"
+        },
+        {
+          "line_offset": 19,
+          "text": "have hV : Compat D Ts V :="
+        },
+        {
+          "line_offset": 21,
+          "text": "obtain ⟨hS, -, hB⟩ := solucaoLocal_compat hν S hTs hV"
+        },
+        {
+          "line_offset": 22,
+          "text": "refine ⟨Ts, hTs, ⟨_, _, hS⟩, ?_⟩"
+        },
+        {
+          "line_offset": 24,
+          "text": "have hens : ∀ t ∈ Ico 0 Ts, ATK.LigacaoNS.modeloNS.enstrophy (ν, ⇑S) t ="
+        },
+        {
+          "line_offset": 26,
+          "text": "intro t ht"
+        },
+        {
+          "line_offset": 27,
+          "text": "show sSup {E | ∃ T U P, t < T ∧ SolucaoLocal ν (⇑S) T U P ∧"
+        },
+        {
+          "line_offset": 29,
+          "text": "have e : {E | ∃ T U P, t < T ∧ SolucaoLocal ν (⇑S) T U P ∧ E = ∫ x, gradSq (fatia U t) x} ="
+        },
+        {
+          "line_offset": 32,
+          "text": "simp only [Set.mem_ofPred_eq, mem_singleton_iff]"
+        },
+        {
+          "line_offset": 33,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 34,
+          "text": "· rintro ⟨T, U, P, hT, hU, rfl⟩"
+        },
+        {
+          "line_offset": 35,
+          "text": "obtain ⟨B, hB'⟩ := hB t ht"
+        },
+        {
+          "line_offset": 36,
+          "text": "have hu := ATK.NSUnico.unicidade hU hS hν ht.1 hT ht.2 hB'"
+        },
+        {
+          "line_offset": 37,
+          "text": "have ef : fatia U t = fatia (Ufis V) t := funext fun x => hu x t ⟨ht.1, le_rfl⟩"
+        },
+        {
+          "line_offset": 38,
+          "text": "rw [ef]"
+        },
+        {
+          "line_offset": 39,
+          "text": "· rintro rfl"
+        },
+        {
+          "line_offset": 40,
+          "text": "exact ⟨Ts, _, _, ht.2, hS, rfl⟩"
+        },
+        {
+          "line_offset": 41,
+          "text": "rw [e, csSup_singleton]"
+        },
+        {
+          "line_offset": 44,
+          "text": "obtain ⟨B, hBe⟩ := hcon"
+        },
+        {
+          "line_offset": 45,
+          "text": "set E := B / (4 * π ^ 2) with hE_def"
+        },
+        {
+          "line_offset": 47,
+          "text": "have hQ : ∀ T, 0 ≤ T → T < Ts → ∀ v, Sol D T v → (∀ p : E3 × ℝ, ip p.1 (v p) = 0) →"
+        },
+        {
+          "line_offset": 49,
+          "text": "intro T hT0 hT v hv hd hh t ht"
+        },
+        {
+          "line_offset": 50,
+          "text": "obtain ⟨v', hv', -, -, he⟩ := hV T hT0 hT"
+        },
+        {
+          "line_offset": 51,
+          "text": "have hu := sol_unique hv hv' ht.1 ht.2 ht.2"
+        },
+        {
+          "line_offset": 52,
+          "text": "have htT : t ∈ Ico 0 Ts := ⟨ht.1, ht.2.trans_lt hT⟩"
+        },
+        {
+          "line_offset": 53,
+          "text": "have hx : fatia (Ufis V) t = fatia (Ufis v) t := funext fun x =>"
+        },
+        {
+          "line_offset": 56,
+          "text": "· subst hT0'"
+        },
+        {
+          "line_offset": 57,
+          "text": "have ht0 : t = 0 := le_antisymm ht.2 ht.1"
+        },
+        {
+          "line_offset": 59,
+          "text": "have := hBe 0 htT"
+        },
+        {
+          "line_offset": 60,
+          "text": "rw [hens 0 htT, hx] at this"
+        },
+        {
+          "line_offset": 61,
+          "text": "obtain ⟨v₁, hv₁, hd₁, hh₁, he₁⟩ := hV (Ts / 2) (by positivity) (by linarith)"
+        },
+        {
+          "line_offset": 62,
+          "text": "have hF₁ := solF_of_sol hν (by positivity) hv₁ hd₁ hh₁"
+        },
+        {
+          "line_offset": 63,
+          "text": "have hx₁ : fatia (Ufis v) 0 = fatia (Ufis v₁) 0 := funext fun x =>"
+        },
+        {
+          "line_offset": 66,
+          "text": "rw [hx₁, enstrofia_eq_Q hF₁ ⟨le_rfl, by positivity⟩] at this"
+        },
+        {
+          "line_offset": 67,
+          "text": "have hv0 : (fun ξ => v (ξ, 0)) = fun ξ => v₁ (ξ, 0) := funext fun ξ =>"
+        },
+        {
+          "line_offset": 70,
+          "text": "rw [hv0, hE_def, le_div_iff₀ (by positivity)]"
+        },
+        {
+          "line_offset": 72,
+          "text": "· have hF := solF_of_sol hν hTpos hv hd hh"
+        },
+        {
+          "line_offset": 73,
+          "text": "have := hBe t htT"
+        },
+        {
+          "line_offset": 74,
+          "text": "rw [hens t htT, hx, enstrofia_eq_Q hF ht] at this"
+        },
+        {
+          "line_offset": 75,
+          "text": "rw [hE_def, le_div_iff₀ (by positivity)]"
+        },
+        {
+          "line_offset": 78,
+          "text": "refine explosao_peso4 hb hD (M := max D.M₀ (Bnd D.c D.M₀ (Q 0 D.v₀) E Ts)) ?_"
+        },
+        {
+          "line_offset": 79,
+          "text": "intro T hT0 hT v hv hd hh"
+        },
+        {
+          "line_offset": 81,
+          "text": "· subst hT0'"
+        },
+        {
+          "line_offset": 82,
+          "text": "have h0 : (fun ξ => v (ξ, 0)) = D.v₀ := funext fun ξ => sol_zero le_rfl hv ξ"
+        },
+        {
+          "line_offset": 83,
+          "text": "rw [h0]"
+        },
+        {
+          "line_offset": 84,
+          "text": "exact D.cota.mono (le_max_left _ _)"
+        },
+        {
+          "line_offset": 85,
+          "text": "· have := cota_continua hTpos hv hw hd hh (hQ T hT0 hT v hv hd hh) hT.le T ⟨hT0, le_rfl⟩"
+        },
+        {
+          "line_offset": 86,
+          "text": "exact this.mono (le_max_right _ _)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLProva.lean",
+      "line": 30,
+      "name": "circleMap_coord",
+      "sha": "d26dedcddb9ea8c48accfefd8ecd1567e9c6c63c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem circleMap_coord (y R θ : ℝ) :\n    circleMap (2 + (y : ℂ) * I) R θ =\n      ((2 + R * Real.cos θ : ℝ) : ℂ) + ((y + R * Real.sin θ : ℝ) : ℂ) * I ",
+      "argument_source": " by\n  apply Complex.ext\n  · simp [circleMap, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im,\n      Complex.cos_ofReal_re, Complex.sin_ofReal_re]\n  · simp [circleMap, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im,\n      Complex.cos_ofReal_re, Complex.sin_ofReal_re]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "apply Complex.ext"
+        },
+        {
+          "line_offset": 2,
+          "text": "· simp [circleMap, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im,"
+        },
+        {
+          "line_offset": 4,
+          "text": "· simp [circleMap, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im,"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLProva.lean",
+      "line": 39,
+      "name": "log_le_sq",
+      "sha": "d26dedcddb9ea8c48accfefd8ecd1567e9c6c63c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem log_le_sq (x : ℝ) (hx : 0 ≤ x) : Real.log x ≤ x ^ 2 ",
+      "argument_source": " by\n  rcases hx.eq_or_lt with h | h\n  · rw [← h]; simp\n  · have := Real.log_le_sub_one_of_pos h\n    nlinarith [sq_nonneg (x - 1)]\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "· rw [← h]; simp"
+        },
+        {
+          "line_offset": 3,
+          "text": "· have := Real.log_le_sub_one_of_pos h"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLProva.lean",
+      "line": 45,
+      "name": "dois_menos_pos",
+      "sha": "d26dedcddb9ea8c48accfefd8ecd1567e9c6c63c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem dois_menos_pos : 0 < 2 - Real.pi ^ 2 / 6 ",
+      "argument_source": " by\n  nlinarith [Real.pi_pos, Real.pi_lt_d2]\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLProva.lean",
+      "line": 48,
+      "name": "dois_menos_le_one",
+      "sha": "d26dedcddb9ea8c48accfefd8ecd1567e9c6c63c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem dois_menos_le_one : 2 - Real.pi ^ 2 / 6 ≤ 1 ",
+      "argument_source": " by\n  nlinarith [Real.pi_gt_three]\n\n/-- **Cota inferior** `|ζ(2 + iy)| ≥ 2 − π²/6`. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLProva.lean",
+      "line": 52,
+      "name": "zeta_dois_lb",
+      "sha": "d26dedcddb9ea8c48accfefd8ecd1567e9c6c63c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem zeta_dois_lb (y : ℝ) : 2 - Real.pi ^ 2 / 6 ≤ ‖riemannZeta (2 + (y : ℂ) * I)‖ ",
+      "argument_source": " by\n  set s : ℂ := 2 + (y : ℂ) * I with hs\n  have hre : s.re = 2 := by simp [hs]\n  have hs1 : 1 < s.re := by rw [hre]; norm_num\n  have hz := zeta_eq_tsum_one_div_nat_add_one_cpow hs1\n  set f : ℕ → ℂ := fun n => 1 / ((n : ℂ) + 1) ^ s with hf\n  have hnorm : ∀ n : ℕ, ‖f n‖ = 1 / ((n : ℝ) + 1) ^ 2 := by\n    intro n\n    simp only [hf, norm_div, norm_one]\n    have e : ((n : ℂ) + 1) = ((n + 1 : ℕ) : ℂ) := by push_cast; ring\n    rw [e, Complex.norm_natCast_cpow_of_pos (by omega), hre]\n    push_cast\n    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]\n  have hR : HasSum (fun n : ℕ => 1 / ((n : ℝ) + 1) ^ 2) (Real.pi ^ 2 / 6) := by\n    have := (hasSum_nat_add_iff' 1).mpr hasSum_zeta_two\n    simpa using this\n  have hsum : Summable (fun n => ‖f n‖) := by\n    have : (fun n => ‖f n‖) = fun n : ℕ => 1 / ((n : ℝ) + 1) ^ 2 := funext hnorm\n    rw [this]; exact hR.summable\n  have hfs : Summable f := hsum.of_norm\n  have hf0 : f 0 = 1 := by simp [hf]\n  have htail : ∑' n, ‖f (n + 1)‖ = Real.pi ^ 2 / 6 - 1 := by\n    have h1 := hsum.tsum_eq_zero_add\n    have h2 : ∑' n, ‖f n‖ = Real.pi ^ 2 / 6 := by\n      have : (fun n => ‖f n‖) = fun n : ℕ => 1 / ((n : ℝ) + 1) ^ 2 := funext hnorm\n      rw [this]; exact hR.tsum_eq\n    rw [hf0, norm_one] at h1\n    linarith\n  have hle : ‖∑' n, f (n + 1)‖ ≤ Real.pi ^ 2 / 6 - 1 := by\n    rw [← htail]\n    exact norm_tsum_le_tsum_norm ((summable_nat_add_iff 1).mpr hsum)\n  have hzeta : riemannZeta s = 1 + ∑' n, f (n + 1) := by\n    rw [hz]; change ∑' n, f n = _; rw [hfs.tsum_eq_zero_add, hf0]\n  rw [hzeta]\n  have h := norm_sub_norm_le (1 : ℂ) (-(∑' n, f (n + 1)))\n  rw [norm_neg, sub_neg_eq_add, norm_one] at h\n  linarith\n\n/-- Os zeros de `Re > 1/2 + δ`, `|Im − y| ≤ δ/2` estão no disco fechado de raio `3/2 − 3δ/4`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "set s : ℂ := 2 + (y : ℂ) * I with hs"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hre : s.re = 2 := by simp [hs]"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hs1 : 1 < s.re := by rw [hre]; norm_num"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hz := zeta_eq_tsum_one_div_nat_add_one_cpow hs1"
+        },
+        {
+          "line_offset": 5,
+          "text": "set f : ℕ → ℂ := fun n => 1 / ((n : ℂ) + 1) ^ s with hf"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hnorm : ∀ n : ℕ, ‖f n‖ = 1 / ((n : ℝ) + 1) ^ 2 := by"
+        },
+        {
+          "line_offset": 7,
+          "text": "intro n"
+        },
+        {
+          "line_offset": 8,
+          "text": "simp only [hf, norm_div, norm_one]"
+        },
+        {
+          "line_offset": 9,
+          "text": "have e : ((n : ℂ) + 1) = ((n + 1 : ℕ) : ℂ) := by push_cast; ring"
+        },
+        {
+          "line_offset": 10,
+          "text": "rw [e, Complex.norm_natCast_cpow_of_pos (by omega), hre]"
+        },
+        {
+          "line_offset": 12,
+          "text": "rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]"
+        },
+        {
+          "line_offset": 13,
+          "text": "have hR : HasSum (fun n : ℕ => 1 / ((n : ℝ) + 1) ^ 2) (Real.pi ^ 2 / 6) := by"
+        },
+        {
+          "line_offset": 14,
+          "text": "have := (hasSum_nat_add_iff' 1).mpr hasSum_zeta_two"
+        },
+        {
+          "line_offset": 15,
+          "text": "simpa using this"
+        },
+        {
+          "line_offset": 16,
+          "text": "have hsum : Summable (fun n => ‖f n‖) := by"
+        },
+        {
+          "line_offset": 17,
+          "text": "have : (fun n => ‖f n‖) = fun n : ℕ => 1 / ((n : ℝ) + 1) ^ 2 := funext hnorm"
+        },
+        {
+          "line_offset": 18,
+          "text": "rw [this]; exact hR.summable"
+        },
+        {
+          "line_offset": 19,
+          "text": "have hfs : Summable f := hsum.of_norm"
+        },
+        {
+          "line_offset": 20,
+          "text": "have hf0 : f 0 = 1 := by simp [hf]"
+        },
+        {
+          "line_offset": 21,
+          "text": "have htail : ∑' n, ‖f (n + 1)‖ = Real.pi ^ 2 / 6 - 1 := by"
+        },
+        {
+          "line_offset": 22,
+          "text": "have h1 := hsum.tsum_eq_zero_add"
+        },
+        {
+          "line_offset": 23,
+          "text": "have h2 : ∑' n, ‖f n‖ = Real.pi ^ 2 / 6 := by"
+        },
+        {
+          "line_offset": 24,
+          "text": "have : (fun n => ‖f n‖) = fun n : ℕ => 1 / ((n : ℝ) + 1) ^ 2 := funext hnorm"
+        },
+        {
+          "line_offset": 25,
+          "text": "rw [this]; exact hR.tsum_eq"
+        },
+        {
+          "line_offset": 26,
+          "text": "rw [hf0, norm_one] at h1"
+        },
+        {
+          "line_offset": 28,
+          "text": "have hle : ‖∑' n, f (n + 1)‖ ≤ Real.pi ^ 2 / 6 - 1 := by"
+        },
+        {
+          "line_offset": 29,
+          "text": "rw [← htail]"
+        },
+        {
+          "line_offset": 30,
+          "text": "exact norm_tsum_le_tsum_norm ((summable_nat_add_iff 1).mpr hsum)"
+        },
+        {
+          "line_offset": 31,
+          "text": "have hzeta : riemannZeta s = 1 + ∑' n, f (n + 1) := by"
+        },
+        {
+          "line_offset": 32,
+          "text": "rw [hz]; change ∑' n, f n = _; rw [hfs.tsum_eq_zero_add, hf0]"
+        },
+        {
+          "line_offset": 33,
+          "text": "rw [hzeta]"
+        },
+        {
+          "line_offset": 34,
+          "text": "have h := norm_sub_norm_le (1 : ℂ) (-(∑' n, f (n + 1)))"
+        },
+        {
+          "line_offset": 35,
+          "text": "rw [norm_neg, sub_neg_eq_add, norm_one] at h"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLProva.lean",
+      "line": 91,
+      "name": "zeros_na_bola",
+      "sha": "d26dedcddb9ea8c48accfefd8ecd1567e9c6c63c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem zeros_na_bola {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1 / 4) {y : ℝ} {ρ : ℂ}\n    (h1 : 1 / 2 + δ < ρ.re) (h2 : ρ.re < 1) (h3 : |ρ.im - y| ≤ δ / 2) :\n    ρ ∈ closedBall (2 + (y : ℂ) * I) (3 / 2 - 3 * δ / 4) ",
+      "argument_source": " by\n  rw [mem_closedBall, dist_eq_norm]\n  have hr : 0 < 3 / 2 - 3 * δ / 4 := by linarith\n  have hsq : ‖ρ - (2 + (y : ℂ) * I)‖ ^ 2 ≤ (3 / 2 - 3 * δ / 4) ^ 2 := by\n    rw [Complex.sq_norm, Complex.normSq_apply]\n    simp only [sub_re, add_re, mul_re, I_re, I_im, ofReal_re, ofReal_im, sub_im, add_im, mul_im,\n      re_ofNat, im_ofNat]\n    have ha : (ρ.im - y) ^ 2 ≤ (δ / 2) ^ 2 := by\n      have := abs_le.mp h3; nlinarith\n    nlinarith\n  nlinarith [norm_nonneg (ρ - (2 + (y : ℂ) * I))]\n\n/-- **Jensen num centro `2 + iy`**. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [mem_closedBall, dist_eq_norm]"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hr : 0 < 3 / 2 - 3 * δ / 4 := by linarith"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hsq : ‖ρ - (2 + (y : ℂ) * I)‖ ^ 2 ≤ (3 / 2 - 3 * δ / 4) ^ 2 := by"
+        },
+        {
+          "line_offset": 4,
+          "text": "rw [Complex.sq_norm, Complex.normSq_apply]"
+        },
+        {
+          "line_offset": 5,
+          "text": "simp only [sub_re, add_re, mul_re, I_re, I_im, ofReal_re, ofReal_im, sub_im, add_im, mul_im,"
+        },
+        {
+          "line_offset": 7,
+          "text": "have ha : (ρ.im - y) ^ 2 ≤ (δ / 2) ^ 2 := by"
+        },
+        {
+          "line_offset": 8,
+          "text": "have := abs_le.mp h3; nlinarith"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLProva.lean",
+      "line": 106,
+      "name": "jensen_y",
+      "sha": "d26dedcddb9ea8c48accfefd8ecd1567e9c6c63c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem jensen_y {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1 / 4) {y : ℝ} (hy : 2 ≤ y) {S : Set ℂ}\n    (hS : S.Finite)\n    (hSz : ∀ ρ ∈ S, riemannZeta ρ = 0 ∧ 1 / 2 + δ < ρ.re ∧ ρ.re < 1 ∧ |ρ.im - y| ≤ δ / 2) :\n    (S.ncard : ℝ) * Real.log ((3 / 2 - δ / 2) / (3 / 2 - 3 * δ / 4)) ≤\n      Real.circleAverage (fun z => ‖riemannZeta z‖ ^ 2) (2 + (y : ℂ) * I) (3 / 2 - δ / 2) -\n        Real.log (2 - Real.pi ^ 2 / 6) ",
+      "argument_source": " by\n  set c : ℂ := 2 + (y : ℂ) * I with hc\n  set R : ℝ := 3 / 2 - δ / 2 with hR\n  set r : ℝ := 3 / 2 - 3 * δ / 4 with hr\n  have r_pos : 0 < r := by rw [hr]; linarith\n  have r_lt : r < R := by rw [hr, hR]; linarith\n  have R_pos : 0 < R := r_pos.trans r_lt\n  have h1 : (1 : ℂ) ∉ closedBall c R := by\n    intro h\n    rw [mem_closedBall, dist_eq_norm] at h\n    have := Complex.abs_im_le_norm (1 - c)\n    have him : (1 - c).im = -y := by simp [hc]\n    rw [him, abs_neg, abs_of_pos (by linarith)] at this\n    linarith\n  have hc0 : riemannZeta c ≠ 0 :=\n    riemannZeta_ne_zero_of_one_le_re (by simp [hc])\n  have hSb : S ⊆ closedBall c r := fun ρ hρ => by\n    obtain ⟨-, a, b, d⟩ := hSz ρ hρ\n    exact zeros_na_bola hδ hδ1 a b d\n  have hJ := ncard_zeros_zeta_le r_pos r_lt h1 hc0 hS hSb (fun ρ hρ => (hSz ρ hρ).1)\n  -- média de log ≤ média de |ζ|²\n  have hsph : sphere c |R| ⊆ ({1}ᶜ : Set ℂ) := by\n    intro z hz hz1\n    apply h1\n    rw [Set.mem_singleton_iff] at hz1\n    rw [← hz1]\n    rw [abs_of_pos R_pos] at hz\n    exact sphere_subset_closedBall hz\n  have han : AnalyticOnNhd ℂ riemannZeta (sphere c |R|) :=\n    analyticOn_riemannZeta.mono hsph\n  have hlogI : CircleIntegrable (fun z => Real.log ‖riemannZeta z‖) c R :=\n    han.meromorphicOn.circleIntegrable_log_norm\n  have hsqI : CircleIntegrable (fun z => ‖riemannZeta z‖ ^ 2) c R := by\n    apply ContinuousOn.circleIntegrable'\n    intro z hz\n    exact ((han z hz).continuousAt.norm.pow 2).continuousWithinAt\n  have hmono := Real.circleAverage_mono hlogI hsqI fun z _ => log_le_sq _ (norm_nonneg _)\n  have hlb : Real.log (2 - Real.pi ^ 2 / 6) ≤ Real.log ‖riemannZeta c‖ :=\n    Real.log_le_log dois_menos_pos (zeta_dois_lb y)\n  linarith\n\n/-- O integrando de Fubini, em coordenadas. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "set c : ℂ := 2 + (y : ℂ) * I with hc"
+        },
+        {
+          "line_offset": 2,
+          "text": "set R : ℝ := 3 / 2 - δ / 2 with hR"
+        },
+        {
+          "line_offset": 3,
+          "text": "set r : ℝ := 3 / 2 - 3 * δ / 4 with hr"
+        },
+        {
+          "line_offset": 4,
+          "text": "have r_pos : 0 < r := by rw [hr]; linarith"
+        },
+        {
+          "line_offset": 5,
+          "text": "have r_lt : r < R := by rw [hr, hR]; linarith"
+        },
+        {
+          "line_offset": 6,
+          "text": "have R_pos : 0 < R := r_pos.trans r_lt"
+        },
+        {
+          "line_offset": 7,
+          "text": "have h1 : (1 : ℂ) ∉ closedBall c R := by"
+        },
+        {
+          "line_offset": 8,
+          "text": "intro h"
+        },
+        {
+          "line_offset": 9,
+          "text": "rw [mem_closedBall, dist_eq_norm] at h"
+        },
+        {
+          "line_offset": 10,
+          "text": "have := Complex.abs_im_le_norm (1 - c)"
+        },
+        {
+          "line_offset": 11,
+          "text": "have him : (1 - c).im = -y := by simp [hc]"
+        },
+        {
+          "line_offset": 12,
+          "text": "rw [him, abs_neg, abs_of_pos (by linarith)] at this"
+        },
+        {
+          "line_offset": 14,
+          "text": "have hc0 : riemannZeta c ≠ 0 :="
+        },
+        {
+          "line_offset": 16,
+          "text": "have hSb : S ⊆ closedBall c r := fun ρ hρ => by"
+        },
+        {
+          "line_offset": 17,
+          "text": "obtain ⟨-, a, b, d⟩ := hSz ρ hρ"
+        },
+        {
+          "line_offset": 18,
+          "text": "exact zeros_na_bola hδ hδ1 a b d"
+        },
+        {
+          "line_offset": 19,
+          "text": "have hJ := ncard_zeros_zeta_le r_pos r_lt h1 hc0 hS hSb (fun ρ hρ => (hSz ρ hρ).1)"
+        },
+        {
+          "line_offset": 21,
+          "text": "have hsph : sphere c |R| ⊆ ({1}ᶜ : Set ℂ) := by"
+        },
+        {
+          "line_offset": 22,
+          "text": "intro z hz hz1"
+        },
+        {
+          "line_offset": 23,
+          "text": "apply h1"
+        },
+        {
+          "line_offset": 24,
+          "text": "rw [Set.mem_singleton_iff] at hz1"
+        },
+        {
+          "line_offset": 25,
+          "text": "rw [← hz1]"
+        },
+        {
+          "line_offset": 26,
+          "text": "rw [abs_of_pos R_pos] at hz"
+        },
+        {
+          "line_offset": 27,
+          "text": "exact sphere_subset_closedBall hz"
+        },
+        {
+          "line_offset": 28,
+          "text": "have han : AnalyticOnNhd ℂ riemannZeta (sphere c |R|) :="
+        },
+        {
+          "line_offset": 30,
+          "text": "have hlogI : CircleIntegrable (fun z => Real.log ‖riemannZeta z‖) c R :="
+        },
+        {
+          "line_offset": 32,
+          "text": "have hsqI : CircleIntegrable (fun z => ‖riemannZeta z‖ ^ 2) c R := by"
+        },
+        {
+          "line_offset": 33,
+          "text": "apply ContinuousOn.circleIntegrable'"
+        },
+        {
+          "line_offset": 34,
+          "text": "intro z hz"
+        },
+        {
+          "line_offset": 35,
+          "text": "exact ((han z hz).continuousAt.norm.pow 2).continuousWithinAt"
+        },
+        {
+          "line_offset": 36,
+          "text": "have hmono := Real.circleAverage_mono hlogI hsqI fun z _ => log_le_sq _ (norm_nonneg _)"
+        },
+        {
+          "line_offset": 37,
+          "text": "have hlb : Real.log (2 - Real.pi ^ 2 / 6) ≤ Real.log ‖riemannZeta c‖ :="
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLProva.lean",
+      "line": 156,
+      "name": "cA_eq",
+      "sha": "d26dedcddb9ea8c48accfefd8ecd1567e9c6c63c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem cA_eq (y R : ℝ) :\n    Real.circleAverage (fun z => ‖riemannZeta z‖ ^ 2) (2 + (y : ℂ) * I) R =\n      (2 * Real.pi)⁻¹ * ∫ θ in Ioc 0 (2 * Real.pi), H R y θ ",
+      "argument_source": " by\n  rw [Real.circleAverage_def, smul_eq_mul, intervalIntegral.integral_of_le Real.two_pi_pos.le]\n  simp only [circleMap_coord, H]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [Real.circleAverage_def, smul_eq_mul, intervalIntegral.integral_of_le Real.two_pi_pos.le]"
+        },
+        {
+          "line_offset": 2,
+          "text": "simp only [circleMap_coord, H]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLProva.lean",
+      "line": 162,
+      "name": "H_nonneg",
+      "sha": "d26dedcddb9ea8c48accfefd8ecd1567e9c6c63c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem H_nonneg (R y θ : ℝ) : 0 ≤ H R y θ ",
+      "argument_source": " sq_nonneg _\n\n/-- **Fubini**: `∫_{[2,T+1]} média(|ζ|², 2+iy, R) dy ≤ M (T + 3)`, e a média é integrável em `y`. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLProva.lean",
+      "line": 165,
+      "name": "fubini_media",
+      "sha": "d26dedcddb9ea8c48accfefd8ecd1567e9c6c63c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem fubini_media {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1 / 4) {M : ℝ}\n    (hM : ∀ σ : ℝ, 1 / 2 + δ / 2 ≤ σ → σ ≤ 4 → ∀ Y : ℝ, 1 ≤ Y →\n      ∫ t in (1 / 2 : ℝ)..Y, ‖riemannZeta ((σ : ℂ) + (t : ℂ) * I)‖ ^ 2 ≤ M * Y)\n    {T : ℝ} (hT : 2 ≤ T) :\n    IntegrableOn (fun y => (2 * Real.pi)⁻¹ * ∫ θ in Ioc 0 (2 * Real.pi), H (3 / 2 - δ / 2) y θ)\n        (Icc 2 (T + 1)) ∧\n      ∫ y in Icc 2 (T + 1), (2 * Real.pi)⁻¹ * ∫ θ in Ioc 0 (2 * Real.pi), H (3 / 2 - δ / 2) y θ\n        ≤ M * (T + 3) ",
+      "argument_source": " by\n  set R : ℝ := 3 / 2 - δ / 2 with hR\n  have hR0 : 0 < R := by linarith\n  have hR1 : R ≤ 3 / 2 := by linarith\n  have hcont : ContinuousOn (Function.uncurry (H R)) (Icc 2 (T + 1) ×ˢ Icc 0 (2 * Real.pi)) := by\n    intro p hp\n    have hin : Continuous (fun p : ℝ × ℝ =>\n        ((2 + R * Real.cos p.2 : ℝ) : ℂ) + ((p.1 + R * Real.sin p.2 : ℝ) : ℂ) * I) := by fun_prop\n    have hne : ((2 + R * Real.cos p.2 : ℝ) : ℂ) + ((p.1 + R * Real.sin p.2 : ℝ) : ℂ) * I ≠ 1 := by\n      intro h\n      have := congrArg Complex.im h\n      simp at this\n      rw [Complex.sin_ofReal_re] at this\n      have hs := Real.neg_one_le_sin p.2\n      have hy := hp.1.1\n      nlinarith\n    have hζ : ContinuousAt (fun z => ‖riemannZeta z‖ ^ 2)\n        (((2 + R * Real.cos p.2 : ℝ) : ℂ) + ((p.1 + R * Real.sin p.2 : ℝ) : ℂ) * I) :=\n      (differentiableAt_riemannZeta hne).continuousAt.norm.pow 2\n    have hca : ContinuousAt (fun q : ℝ × ℝ => ‖riemannZeta (((2 + R * Real.cos q.2 : ℝ) : ℂ) +\n        ((q.1 + R * Real.sin q.2 : ℝ) : ℂ) * I)‖ ^ 2) p :=\n      ContinuousAt.comp (g := fun z => ‖riemannZeta z‖ ^ 2)\n        (f := fun q : ℝ × ℝ => ((2 + R * Real.cos q.2 : ℝ) : ℂ) + ((q.1 + R * Real.sin q.2 : ℝ) : ℂ) * I)\n        hζ hin.continuousAt\n    exact hca.continuousWithinAt\n  have hint : Integrable (Function.uncurry (H R))\n      ((volume.restrict (Icc 2 (T + 1))).prod (volume.restrict (Ioc 0 (2 * Real.pi)))) := by\n    rw [Measure.prod_restrict, ← Measure.volume_eq_prod]\n    exact (hcont.integrableOn_compact (isCompact_Icc.prod isCompact_Icc)).mono_set\n      (Set.prod_mono le_rfl Ioc_subset_Icc_self)\n  refine ⟨(hint.integral_prod_left).const_mul _, ?_⟩\n  have hinner : ∀ θ : ℝ, ∫ y in Icc 2 (T + 1), H R y θ ≤ M * (T + 3) := by\n    intro θ\n    have hc1 := Real.neg_one_le_cos θ\n    have hc2 := Real.cos_le_one θ\n    have hs1 := Real.neg_one_le_sin θ\n    have hs2 := Real.sin_le_one θ\n    have hσ0 : 1 / 2 + δ / 2 ≤ 2 + R * Real.cos θ := by nlinarith\n    have hσ4 : 2 + R * Real.cos θ ≤ 4 := by nlinarith\n    have hd1 : -R ≤ R * Real.sin θ := by nlinarith\n    have hd2 : R * Real.sin θ ≤ R := by nlinarith\n    rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le (by linarith)]\n    have hcomp : (∫ y in (2 : ℝ)..T + 1, H R y θ) =\n        ∫ t in (2 + R * Real.sin θ)..(T + 1 + R * Real.sin θ),\n          ‖riemannZeta (((2 + R * Real.cos θ : ℝ) : ℂ) + (t : ℂ) * I)‖ ^ 2 :=\n      intervalIntegral.integral_comp_add_right\n        (fun t => ‖riemannZeta (((2 + R * Real.cos θ : ℝ) : ℂ) + (t : ℂ) * I)‖ ^ 2)\n        (R * Real.sin θ)\n    rw [hcomp]\n    calc ∫ t in (2 + R * Real.sin θ)..(T + 1 + R * Real.sin θ),\n          ‖riemannZeta (((2 + R * Real.cos θ : ℝ) : ℂ) + (t : ℂ) * I)‖ ^ 2\n        ≤ ∫ t in (1 / 2 : ℝ)..(T + 3),\n          ‖riemannZeta (((2 + R * Real.cos θ : ℝ) : ℂ) + (t : ℂ) * I)‖ ^ 2 :=\n          intervalIntegral.integral_mono_interval (by linarith) (by linarith) (by linarith)\n            (Filter.Eventually.of_forall fun t => sq_nonneg _)\n            (intervalIntegrable_sq _ (by norm_num) (by linarith))\n      _ ≤ M * (T + 3) := hM _ hσ0 hσ4 (T + 3) (by linarith)\n  have hswap := integral_integral_swap hint\n  have hpi : 0 < 2 * Real.pi := Real.two_pi_pos\n  rw [integral_const_mul, hswap]\n  have hle : ∫ θ in Ioc 0 (2 * Real.pi), ∫ y in Icc 2 (T + 1), H R y θ ≤\n      ∫ θ in Ioc 0 (2 * Real.pi), M * (T + 3) :=\n    integral_mono_of_nonneg\n      (Filter.Eventually.of_forall fun θ => integral_nonneg fun y => H_nonneg R y θ)\n      (continuous_const.integrableOn_Icc.mono_set Ioc_subset_Icc_self)\n      (Filter.Eventually.of_forall hinner)\n  rw [setIntegral_const, measureReal_def, Real.volume_Ioc, ENNReal.toReal_ofReal (by linarith),\n    smul_eq_mul, sub_zero] at hle\n  calc (2 * Real.pi)⁻¹ * ∫ θ in Ioc 0 (2 * Real.pi), ∫ y in Icc 2 (T + 1), H R y θ\n      ≤ (2 * Real.pi)⁻¹ * (2 * Real.pi * (M * (T + 3))) :=\n        mul_le_mul_of_nonneg_left hle (by positivity)\n    _ = M * (T + 3) := by field_simp\n\n/-- **Bohr–Landau para `0 < δ ≤ 1/4`.** -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "set R : ℝ := 3 / 2 - δ / 2 with hR"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hR0 : 0 < R := by linarith"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hR1 : R ≤ 3 / 2 := by linarith"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hcont : ContinuousOn (Function.uncurry (H R)) (Icc 2 (T + 1) ×ˢ Icc 0 (2 * Real.pi)) := by"
+        },
+        {
+          "line_offset": 5,
+          "text": "intro p hp"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hin : Continuous (fun p : ℝ × ℝ =>"
+        },
+        {
+          "line_offset": 8,
+          "text": "have hne : ((2 + R * Real.cos p.2 : ℝ) : ℂ) + ((p.1 + R * Real.sin p.2 : ℝ) : ℂ) * I ≠ 1 := by"
+        },
+        {
+          "line_offset": 9,
+          "text": "intro h"
+        },
+        {
+          "line_offset": 10,
+          "text": "have := congrArg Complex.im h"
+        },
+        {
+          "line_offset": 11,
+          "text": "simp at this"
+        },
+        {
+          "line_offset": 12,
+          "text": "rw [Complex.sin_ofReal_re] at this"
+        },
+        {
+          "line_offset": 13,
+          "text": "have hs := Real.neg_one_le_sin p.2"
+        },
+        {
+          "line_offset": 14,
+          "text": "have hy := hp.1.1"
+        },
+        {
+          "line_offset": 16,
+          "text": "have hζ : ContinuousAt (fun z => ‖riemannZeta z‖ ^ 2)"
+        },
+        {
+          "line_offset": 19,
+          "text": "have hca : ContinuousAt (fun q : ℝ × ℝ => ‖riemannZeta (((2 + R * Real.cos q.2 : ℝ) : ℂ) +"
+        },
+        {
+          "line_offset": 24,
+          "text": "exact hca.continuousWithinAt"
+        },
+        {
+          "line_offset": 25,
+          "text": "have hint : Integrable (Function.uncurry (H R))"
+        },
+        {
+          "line_offset": 27,
+          "text": "rw [Measure.prod_restrict, ← Measure.volume_eq_prod]"
+        },
+        {
+          "line_offset": 28,
+          "text": "exact (hcont.integrableOn_compact (isCompact_Icc.prod isCompact_Icc)).mono_set"
+        },
+        {
+          "line_offset": 30,
+          "text": "refine ⟨(hint.integral_prod_left).const_mul _, ?_⟩"
+        },
+        {
+          "line_offset": 31,
+          "text": "have hinner : ∀ θ : ℝ, ∫ y in Icc 2 (T + 1), H R y θ ≤ M * (T + 3) := by"
+        },
+        {
+          "line_offset": 32,
+          "text": "intro θ"
+        },
+        {
+          "line_offset": 33,
+          "text": "have hc1 := Real.neg_one_le_cos θ"
+        },
+        {
+          "line_offset": 34,
+          "text": "have hc2 := Real.cos_le_one θ"
+        },
+        {
+          "line_offset": 35,
+          "text": "have hs1 := Real.neg_one_le_sin θ"
+        },
+        {
+          "line_offset": 36,
+          "text": "have hs2 := Real.sin_le_one θ"
+        },
+        {
+          "line_offset": 37,
+          "text": "have hσ0 : 1 / 2 + δ / 2 ≤ 2 + R * Real.cos θ := by nlinarith"
+        },
+        {
+          "line_offset": 38,
+          "text": "have hσ4 : 2 + R * Real.cos θ ≤ 4 := by nlinarith"
+        },
+        {
+          "line_offset": 39,
+          "text": "have hd1 : -R ≤ R * Real.sin θ := by nlinarith"
+        },
+        {
+          "line_offset": 40,
+          "text": "have hd2 : R * Real.sin θ ≤ R := by nlinarith"
+        },
+        {
+          "line_offset": 41,
+          "text": "rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le (by linarith)]"
+        },
+        {
+          "line_offset": 42,
+          "text": "have hcomp : (∫ y in (2 : ℝ)..T + 1, H R y θ) ="
+        },
+        {
+          "line_offset": 48,
+          "text": "rw [hcomp]"
+        },
+        {
+          "line_offset": 49,
+          "text": "calc ∫ t in (2 + R * Real.sin θ)..(T + 1 + R * Real.sin θ),"
+        },
+        {
+          "line_offset": 57,
+          "text": "have hswap := integral_integral_swap hint"
+        },
+        {
+          "line_offset": 58,
+          "text": "have hpi : 0 < 2 * Real.pi := Real.two_pi_pos"
+        },
+        {
+          "line_offset": 59,
+          "text": "rw [integral_const_mul, hswap]"
+        },
+        {
+          "line_offset": 60,
+          "text": "have hle : ∫ θ in Ioc 0 (2 * Real.pi), ∫ y in Icc 2 (T + 1), H R y θ ≤"
+        },
+        {
+          "line_offset": 66,
+          "text": "rw [setIntegral_const, measureReal_def, Real.volume_Ioc, ENNReal.toReal_ofReal (by linarith),"
+        },
+        {
+          "line_offset": 68,
+          "text": "calc (2 * Real.pi)⁻¹ * ∫ θ in Ioc 0 (2 * Real.pi), ∫ y in Icc 2 (T + 1), H R y θ"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLProva.lean",
+      "line": 246,
+      "name": "bohrLandau_pequeno",
+      "sha": "d26dedcddb9ea8c48accfefd8ecd1567e9c6c63c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem bohrLandau_pequeno {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1 / 4) :\n    ∃ C : ℝ, ∀ T : ℝ, 2 ≤ T → ((direita (1 / 2 + δ) T).ncard : ℝ) ≤ C * T ",
+      "argument_source": " by\n  obtain ⟨M, hM0, hM⟩ := media_zeta (σ0 := 1 / 2 + δ / 2) (by linarith) (by linarith)\n  have hr0 : 0 < 3 / 2 - 3 * δ / 4 := by linarith\n  have hlam0 : 0 < Real.log ((3 / 2 - δ / 2) / (3 / 2 - 3 * δ / 4)) :=\n    Real.log_pos ((one_lt_div hr0).mpr (by linarith))\n  set lam : ℝ := Real.log ((3 / 2 - δ / 2) / (3 / 2 - 3 * δ / 4)) with hlam\n  have hL00 : 0 ≤ -Real.log (2 - Real.pi ^ 2 / 6) := by\n    have := Real.log_nonpos dois_menos_pos.le dois_menos_le_one\n    linarith\n  set L0 : ℝ := -Real.log (2 - Real.pi ^ 2 / 6) with hL0\n  have hN30 : (0 : ℝ) ≤ ((todos 3).ncard : ℝ) := Nat.cast_nonneg _\n  refine ⟨((todos 3).ncard : ℝ) + (5 * M / 2 + L0) / (lam * δ), fun T hT => ?_⟩\n  set A : Finset ℂ :=\n    (todos_finite T).toFinset.filter (fun ρ => 1 / 2 + δ < ρ.re ∧ 3 ≤ ρ.im) with hA\n  -- decomposição: alturas `≤ 3` e `≥ 3`\n  have hdec : ((direita (1 / 2 + δ) T).ncard : ℝ) ≤ ((todos 3).ncard : ℝ) + A.card := by\n    have hsub : direita (1 / 2 + δ) T ⊆ todos 3 ∪ (A : Set ℂ) := by\n      rintro ρ ⟨hz, hre, him0, himT⟩\n      by_cases h3 : ρ.im ≤ 3\n      · exact Or.inl ⟨hz, him0, h3⟩\n      · right\n        rw [Finset.mem_coe, hA, Finset.mem_filter, Set.Finite.mem_toFinset]\n        exact ⟨⟨hz, him0, himT⟩, hre, by linarith⟩\n    have := (Set.ncard_le_ncard hsub ((todos_finite 3).union A.finite_toSet)).trans\n      (Set.ncard_union_le _ _)\n    rw [Set.ncard_coe_finset] at this\n    exact_mod_cast this\n  -- cada zero de altura `≥ 3` contribui com `δ`\n  have hφint : ∀ ρ : ℂ, Integrable\n      (Set.indicator (Icc (ρ.im - δ / 2) (ρ.im + δ / 2)) (fun _ => (1 : ℝ)))\n      (volume.restrict (Icc 2 (T + 1))) := fun ρ =>\n    (continuous_const.integrableOn_Icc).indicator measurableSet_Icc\n  have hφval : ∀ ρ ∈ A, ∫ y in Icc 2 (T + 1),\n      Set.indicator (Icc (ρ.im - δ / 2) (ρ.im + δ / 2)) (fun _ => (1 : ℝ)) y = δ := by\n    intro ρ hρ\n    rw [hA, Finset.mem_filter, Set.Finite.mem_toFinset] at hρ\n    obtain ⟨⟨-, -, hle⟩, -, h3⟩ := hρ\n    have hsub : Icc (ρ.im - δ / 2) (ρ.im + δ / 2) ⊆ Icc 2 (T + 1) :=\n      Icc_subset_Icc (by linarith) (by linarith)\n    rw [integral_indicator_const _ measurableSet_Icc, smul_eq_mul, mul_one,\n      measureReal_restrict_apply measurableSet_Icc, inter_eq_left.mpr hsub,\n      Real.volume_real_Icc_of_le (by linarith)]\n    ring\n  have hgint : Integrable (fun y => ∑ ρ ∈ A,\n      Set.indicator (Icc (ρ.im - δ / 2) (ρ.im + δ / 2)) (fun _ => (1 : ℝ)) y)\n      (volume.restrict (Icc 2 (T + 1))) :=\n    integrable_finset_sum A fun ρ _ => hφint ρ\n  have hgval : ∫ y in Icc 2 (T + 1), ∑ ρ ∈ A,\n      Set.indicator (Icc (ρ.im - δ / 2) (ρ.im + δ / 2)) (fun _ => (1 : ℝ)) y = A.card * δ := by\n    rw [integral_finset_sum A fun ρ _ => hφint ρ, Finset.sum_congr rfl hφval, Finset.sum_const,\n      nsmul_eq_mul]\n  -- Jensen em cada altura\n  obtain ⟨hFint, hFbound⟩ := fubini_media hδ hδ1 hM hT\n  have hpt : ∀ y ∈ Icc 2 (T + 1), (∑ ρ ∈ A,\n      Set.indicator (Icc (ρ.im - δ / 2) (ρ.im + δ / 2)) (fun _ => (1 : ℝ)) y) * lam ≤\n      (2 * Real.pi)⁻¹ * (∫ θ in Ioc 0 (2 * Real.pi), H (3 / 2 - δ / 2) y θ) + L0 := by\n    intro y hy\n    set Sy : Finset ℂ := A.filter (fun ρ => y ∈ Icc (ρ.im - δ / 2) (ρ.im + δ / 2)) with hSy\n    have hgy : (∑ ρ ∈ A, Set.indicator (Icc (ρ.im - δ / 2) (ρ.im + δ / 2))\n        (fun _ => (1 : ℝ)) y) = Sy.card := by\n      rw [hSy, Finset.card_filter]\n      push_cast\n      refine Finset.sum_congr rfl fun ρ _ => ?_\n      by_cases hm : y ∈ Icc (ρ.im - δ / 2) (ρ.im + δ / 2)\n      · simp [hm]\n      · simp [hm]\n    have hJ := jensen_y hδ hδ1 hy.1 (S := (Sy : Set ℂ)) Sy.finite_toSet (by\n      intro ρ hρ\n      rw [Finset.mem_coe, hSy, Finset.mem_filter] at hρ\n      obtain ⟨hρA, hy1, hy2⟩ := hρ\n      rw [hA, Finset.mem_filter, Set.Finite.mem_toFinset] at hρA\n      obtain ⟨⟨⟨hz, -, h1⟩, -, -⟩, hre, -⟩ := hρA\n      exact ⟨hz, hre, h1, abs_le.mpr ⟨by linarith, by linarith⟩⟩)\n    rw [Set.ncard_coe_finset, cA_eq] at hJ\n    rw [hgy]\n    linarith\n  have hFL : IntegrableOn (fun y => (2 * Real.pi)⁻¹ *\n      (∫ θ in Ioc 0 (2 * Real.pi), H (3 / 2 - δ / 2) y θ) + L0) (Icc 2 (T + 1)) :=\n    hFint.add (continuous_const.integrableOn_Icc)\n  have hmono := setIntegral_mono_on (hgint.mul_const lam) hFL measurableSet_Icc hpt\n  rw [integral_mul_const, hgval, integral_add hFint (continuous_const.integrableOn_Icc),\n    setIntegral_const, Real.volume_real_Icc_of_le (by linarith), smul_eq_mul] at hmono\n  -- aritmética final\n  have hpos : 0 < lam * δ := mul_pos hlam0 hδ\n  have h1 : (A.card : ℝ) * (lam * δ) ≤ (5 * M / 2 + L0) * T := by nlinarith\n  have hcard : (A.card : ℝ) ≤ (5 * M / 2 + L0) / (lam * δ) * T := by\n    rw [div_mul_eq_mul_div, le_div_iff₀ hpos]\n    linarith\n  have hN3T : ((todos 3).ncard : ℝ) ≤ ((todos 3).ncard : ℝ) * T := by nlinarith\n  nlinarith\n\n/-- **Teorema de Bohr–Landau (1914), incondicional**: `N(1/2 + δ, T) = O(T)` para todo `δ > 0`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨M, hM0, hM⟩ := media_zeta (σ0 := 1 / 2 + δ / 2) (by linarith) (by linarith)"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hr0 : 0 < 3 / 2 - 3 * δ / 4 := by linarith"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hlam0 : 0 < Real.log ((3 / 2 - δ / 2) / (3 / 2 - 3 * δ / 4)) :="
+        },
+        {
+          "line_offset": 5,
+          "text": "set lam : ℝ := Real.log ((3 / 2 - δ / 2) / (3 / 2 - 3 * δ / 4)) with hlam"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hL00 : 0 ≤ -Real.log (2 - Real.pi ^ 2 / 6) := by"
+        },
+        {
+          "line_offset": 7,
+          "text": "have := Real.log_nonpos dois_menos_pos.le dois_menos_le_one"
+        },
+        {
+          "line_offset": 9,
+          "text": "set L0 : ℝ := -Real.log (2 - Real.pi ^ 2 / 6) with hL0"
+        },
+        {
+          "line_offset": 10,
+          "text": "have hN30 : (0 : ℝ) ≤ ((todos 3).ncard : ℝ) := Nat.cast_nonneg _"
+        },
+        {
+          "line_offset": 11,
+          "text": "refine ⟨((todos 3).ncard : ℝ) + (5 * M / 2 + L0) / (lam * δ), fun T hT => ?_⟩"
+        },
+        {
+          "line_offset": 12,
+          "text": "set A : Finset ℂ :="
+        },
+        {
+          "line_offset": 15,
+          "text": "have hdec : ((direita (1 / 2 + δ) T).ncard : ℝ) ≤ ((todos 3).ncard : ℝ) + A.card := by"
+        },
+        {
+          "line_offset": 16,
+          "text": "have hsub : direita (1 / 2 + δ) T ⊆ todos 3 ∪ (A : Set ℂ) := by"
+        },
+        {
+          "line_offset": 18,
+          "text": "by_cases h3 : ρ.im ≤ 3"
+        },
+        {
+          "line_offset": 19,
+          "text": "· exact Or.inl ⟨hz, him0, h3⟩"
+        },
+        {
+          "line_offset": 20,
+          "text": "· right"
+        },
+        {
+          "line_offset": 21,
+          "text": "rw [Finset.mem_coe, hA, Finset.mem_filter, Set.Finite.mem_toFinset]"
+        },
+        {
+          "line_offset": 22,
+          "text": "exact ⟨⟨hz, him0, himT⟩, hre, by linarith⟩"
+        },
+        {
+          "line_offset": 23,
+          "text": "have := (Set.ncard_le_ncard hsub ((todos_finite 3).union A.finite_toSet)).trans"
+        },
+        {
+          "line_offset": 25,
+          "text": "rw [Set.ncard_coe_finset] at this"
+        },
+        {
+          "line_offset": 28,
+          "text": "have hφint : ∀ ρ : ℂ, Integrable"
+        },
+        {
+          "line_offset": 32,
+          "text": "have hφval : ∀ ρ ∈ A, ∫ y in Icc 2 (T + 1),"
+        },
+        {
+          "line_offset": 34,
+          "text": "intro ρ hρ"
+        },
+        {
+          "line_offset": 35,
+          "text": "rw [hA, Finset.mem_filter, Set.Finite.mem_toFinset] at hρ"
+        },
+        {
+          "line_offset": 36,
+          "text": "obtain ⟨⟨-, -, hle⟩, -, h3⟩ := hρ"
+        },
+        {
+          "line_offset": 37,
+          "text": "have hsub : Icc (ρ.im - δ / 2) (ρ.im + δ / 2) ⊆ Icc 2 (T + 1) :="
+        },
+        {
+          "line_offset": 39,
+          "text": "rw [integral_indicator_const _ measurableSet_Icc, smul_eq_mul, mul_one,"
+        },
+        {
+          "line_offset": 43,
+          "text": "have hgint : Integrable (fun y => ∑ ρ ∈ A,"
+        },
+        {
+          "line_offset": 47,
+          "text": "have hgval : ∫ y in Icc 2 (T + 1), ∑ ρ ∈ A,"
+        },
+        {
+          "line_offset": 49,
+          "text": "rw [integral_finset_sum A fun ρ _ => hφint ρ, Finset.sum_congr rfl hφval, Finset.sum_const,"
+        },
+        {
+          "line_offset": 52,
+          "text": "obtain ⟨hFint, hFbound⟩ := fubini_media hδ hδ1 hM hT"
+        },
+        {
+          "line_offset": 53,
+          "text": "have hpt : ∀ y ∈ Icc 2 (T + 1), (∑ ρ ∈ A,"
+        },
+        {
+          "line_offset": 56,
+          "text": "intro y hy"
+        },
+        {
+          "line_offset": 57,
+          "text": "set Sy : Finset ℂ := A.filter (fun ρ => y ∈ Icc (ρ.im - δ / 2) (ρ.im + δ / 2)) with hSy"
+        },
+        {
+          "line_offset": 58,
+          "text": "have hgy : (∑ ρ ∈ A, Set.indicator (Icc (ρ.im - δ / 2) (ρ.im + δ / 2))"
+        },
+        {
+          "line_offset": 60,
+          "text": "rw [hSy, Finset.card_filter]"
+        },
+        {
+          "line_offset": 62,
+          "text": "refine Finset.sum_congr rfl fun ρ _ => ?_"
+        },
+        {
+          "line_offset": 63,
+          "text": "by_cases hm : y ∈ Icc (ρ.im - δ / 2) (ρ.im + δ / 2)"
+        },
+        {
+          "line_offset": 64,
+          "text": "· simp [hm]"
+        },
+        {
+          "line_offset": 65,
+          "text": "· simp [hm]"
+        },
+        {
+          "line_offset": 66,
+          "text": "have hJ := jensen_y hδ hδ1 hy.1 (S := (Sy : Set ℂ)) Sy.finite_toSet (by"
+        },
+        {
+          "line_offset": 67,
+          "text": "intro ρ hρ"
+        },
+        {
+          "line_offset": 68,
+          "text": "rw [Finset.mem_coe, hSy, Finset.mem_filter] at hρ"
+        },
+        {
+          "line_offset": 69,
+          "text": "obtain ⟨hρA, hy1, hy2⟩ := hρ"
+        },
+        {
+          "line_offset": 70,
+          "text": "rw [hA, Finset.mem_filter, Set.Finite.mem_toFinset] at hρA"
+        },
+        {
+          "line_offset": 71,
+          "text": "obtain ⟨⟨⟨hz, -, h1⟩, -, -⟩, hre, -⟩ := hρA"
+        },
+        {
+          "line_offset": 72,
+          "text": "exact ⟨hz, hre, h1, abs_le.mpr ⟨by linarith, by linarith⟩⟩)"
+        },
+        {
+          "line_offset": 73,
+          "text": "rw [Set.ncard_coe_finset, cA_eq] at hJ"
+        },
+        {
+          "line_offset": 74,
+          "text": "rw [hgy]"
+        },
+        {
+          "line_offset": 76,
+          "text": "have hFL : IntegrableOn (fun y => (2 * Real.pi)⁻¹ *"
+        },
+        {
+          "line_offset": 79,
+          "text": "have hmono := setIntegral_mono_on (hgint.mul_const lam) hFL measurableSet_Icc hpt"
+        },
+        {
+          "line_offset": 80,
+          "text": "rw [integral_mul_const, hgval, integral_add hFint (continuous_const.integrableOn_Icc),"
+        },
+        {
+          "line_offset": 83,
+          "text": "have hpos : 0 < lam * δ := mul_pos hlam0 hδ"
+        },
+        {
+          "line_offset": 84,
+          "text": "have h1 : (A.card : ℝ) * (lam * δ) ≤ (5 * M / 2 + L0) * T := by nlinarith"
+        },
+        {
+          "line_offset": 85,
+          "text": "have hcard : (A.card : ℝ) ≤ (5 * M / 2 + L0) / (lam * δ) * T := by"
+        },
+        {
+          "line_offset": 86,
+          "text": "rw [div_mul_eq_mul_div, le_div_iff₀ hpos]"
+        },
+        {
+          "line_offset": 88,
+          "text": "have hN3T : ((todos 3).ncard : ℝ) ≤ ((todos 3).ncard : ℝ) * T := by nlinarith"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLProva.lean",
+      "line": 339,
+      "name": "bohrLandau",
+      "sha": "d26dedcddb9ea8c48accfefd8ecd1567e9c6c63c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem bohrLandau : TeoremaBohrLandau ",
+      "argument_source": " by\n  intro δ hδ\n  by_cases hδ1 : δ ≤ 1 / 4\n  · exact bohrLandau_pequeno hδ hδ1\n  · obtain ⟨C, hC⟩ := bohrLandau_pequeno (δ := 1 / 4) (by norm_num) le_rfl\n    refine ⟨C, fun T hT => le_trans ?_ (hC T hT)⟩\n    have hsub : direita (1 / 2 + δ) T ⊆ direita (1 / 2 + 1 / 4) T :=\n      fun ρ ⟨hz, hre, h0, h1⟩ => ⟨hz, by linarith, h0, h1⟩\n    exact_mod_cast Set.ncard_le_ncard hsub ((todos_finite T).subset (direita_subset _ T))\n\n/-- O lado esquerdo também é `O(T)` (pela reflexão `ρ ↦ 1 − ρ̄`). -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "intro δ hδ"
+        },
+        {
+          "line_offset": 2,
+          "text": "by_cases hδ1 : δ ≤ 1 / 4"
+        },
+        {
+          "line_offset": 3,
+          "text": "· exact bohrLandau_pequeno hδ hδ1"
+        },
+        {
+          "line_offset": 4,
+          "text": "· obtain ⟨C, hC⟩ := bohrLandau_pequeno (δ := 1 / 4) (by norm_num) le_rfl"
+        },
+        {
+          "line_offset": 5,
+          "text": "refine ⟨C, fun T hT => le_trans ?_ (hC T hT)⟩"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hsub : direita (1 / 2 + δ) T ⊆ direita (1 / 2 + 1 / 4) T :="
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLProva.lean",
+      "line": 350,
+      "name": "bohrLandau_esquerda",
+      "sha": "d26dedcddb9ea8c48accfefd8ecd1567e9c6c63c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem bohrLandau_esquerda (δ : ℝ) (hδ : 0 < δ) :\n    ∃ C : ℝ, ∀ T : ℝ, 2 ≤ T → ((esquerda (1 / 2 - δ) T).ncard : ℝ) ≤ C * T ",
+      "argument_source": " by\n  obtain ⟨C, hC⟩ := bohrLandau δ hδ\n  exact ⟨C, fun T hT => by rw [← simetria_contagem]; exact hC T hT⟩\n\n/-- **Fora da faixa `|Re ρ − 1/2| ≤ δ`** há no máximo `O(T)` zeros até a altura `T`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨C, hC⟩ := bohrLandau δ hδ"
+        },
+        {
+          "line_offset": 2,
+          "text": "exact ⟨C, fun T hT => by rw [← simetria_contagem]; exact hC T hT⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLProva.lean",
+      "line": 356,
+      "name": "fora_da_faixa",
+      "sha": "d26dedcddb9ea8c48accfefd8ecd1567e9c6c63c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem fora_da_faixa (δ : ℝ) (hδ : 0 < δ) :\n    ∃ C : ℝ, ∀ T : ℝ, 2 ≤ T →\n      ((direita (1 / 2 + δ) T).ncard : ℝ) + (esquerda (1 / 2 - δ) T).ncard ≤ C * T ",
+      "argument_source": " by\n  obtain ⟨C, hC⟩ := bohrLandau δ hδ\n  refine ⟨2 * C, fun T hT => ?_⟩\n  rw [← simetria_contagem]\n  have := hC T hT\n  linarith\n\n/-- **Condicional, agora só em B10**: crescimento de `N(T)` ⇒ quase todos os zeros perto de `1/2`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨C, hC⟩ := bohrLandau δ hδ"
+        },
+        {
+          "line_offset": 2,
+          "text": "refine ⟨2 * C, fun T hT => ?_⟩"
+        },
+        {
+          "line_offset": 3,
+          "text": "rw [← simetria_contagem]"
+        },
+        {
+          "line_offset": 4,
+          "text": "have := hC T hT"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLProva.lean",
+      "line": 366,
+      "name": "densidade_de_crescimento",
+      "sha": "d26dedcddb9ea8c48accfefd8ecd1567e9c6c63c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem densidade_de_crescimento (hN : CrescimentoN) : Densidade ",
+      "argument_source": "\n  densidade_de_bohrLandau bohrLandau hN\n\n/-- **Zeros isolados**: toda sequência de zeros **distintos** de `ζ` vai para o infinito; não há\nacúmulo em ponto finito (em particular, nenhuma sequência de zeros exatos converge para um ponto). -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLProva.lean",
+      "line": 371,
+      "name": "zeros_escapam",
+      "sha": "d26dedcddb9ea8c48accfefd8ecd1567e9c6c63c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem zeros_escapam {ρ : ℕ → ℂ} (hinj : Function.Injective ρ)\n    (hz : ∀ n, riemannZeta (ρ n) = 0) : Tendsto (fun n => ‖ρ n‖) atTop atTop ",
+      "argument_source": " by\n  rw [Filter.tendsto_atTop]\n  intro B\n  have hK := (isCompact_closedBall (0 : ℂ) B).inter_riemannZetaZeros_finite\n  have hpre : {n | ρ n ∈ closedBall (0 : ℂ) B ∩ riemannZetaZeros}.Finite :=\n    hK.preimage hinj.injOn\n  rw [← Nat.cofinite_eq_atTop]\n  filter_upwards [hpre.compl_mem_cofinite] with n hn\n  by_contra h\n  push Not at h\n  exact hn ⟨by rw [mem_closedBall, dist_zero_right]; exact h.le, hz n⟩\n\nend ATK.BLProva\n\n#print axioms ATK.BLProva.zeta_dois_lb\n#print axioms ATK.BLProva.zeros_na_bola\n#print axioms ATK.BLProva.jensen_y\n#print axioms ATK.BLProva.cA_eq\n#print axioms ATK.BLProva.fubini_media\n#print axioms ATK.BLProva.bohrLandau_pequeno\n#print axioms ATK.BLProva.bohrLandau\n#print axioms ATK.BLProva.bohrLandau_esquerda\n#print axioms ATK.BLProva.fora_da_faixa\n#print axioms ATK.BLProva.densidade_de_crescimento\n#print axioms ATK.BLProva.zeros_escapam\n#print axioms ATK.BLProva.circleMap_coord\n#print axioms ATK.BLProva.log_le_sq\n#print axioms ATK.BLProva.dois_menos_pos\n#print axioms ATK.BLProva.dois_menos_le_one\n#print axioms ATK.BLProva.H_nonneg\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [Filter.tendsto_atTop]"
+        },
+        {
+          "line_offset": 2,
+          "text": "intro B"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hK := (isCompact_closedBall (0 : ℂ) B).inter_riemannZetaZeros_finite"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hpre : {n | ρ n ∈ closedBall (0 : ℂ) B ∩ riemannZetaZeros}.Finite :="
+        },
+        {
+          "line_offset": 6,
+          "text": "rw [← Nat.cofinite_eq_atTop]"
+        },
+        {
+          "line_offset": 10,
+          "text": "exact hn ⟨by rw [mem_closedBall, dist_zero_right]; exact h.le, hz n⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/UniversalTerminalClosure.lean",
+      "line": 35,
+      "name": "terminalInhabitants_iff_allSeven",
+      "sha": "48caa8fd975ac17561c255c9520368070aba6061",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem terminalInhabitants_iff_allSeven\n    (Riemann Beal PvsNP NavierStokes Hodge BSD YangMills : Prop) :\n    TerminalInhabitants Riemann Beal PvsNP NavierStokes Hodge BSD YangMills ↔\n      AllSeven Riemann Beal PvsNP NavierStokes Hodge BSD YangMills ",
+      "argument_source": " by\n  constructor\n  · intro h\n    exact ⟨h.riemann, h.beal, h.pVsNP, h.navierStokes, h.hodge, h.bsd, h.yangMills⟩\n  · rintro ⟨hr, hb, hp, hn, hh, hd, hy⟩\n    exact ⟨hr, hb, hp, hn, hh, hd, hy⟩\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 2,
+          "text": "· intro h"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact ⟨h.riemann, h.beal, h.pVsNP, h.navierStokes, h.hodge, h.bsd, h.yangMills⟩"
+        },
+        {
+          "line_offset": 4,
+          "text": "· rintro ⟨hr, hb, hp, hn, hh, hd, hy⟩"
+        },
+        {
+          "line_offset": 5,
+          "text": "exact ⟨hr, hb, hp, hn, hh, hd, hy⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/UniversalTerminalClosure.lean",
+      "line": 60,
+      "name": "no_escape_riemann",
+      "sha": "48caa8fd975ac17561c255c9520368070aba6061",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem no_escape_riemann\n    {Riemann Beal PvsNP NavierStokes Hodge BSD YangMills : Prop}\n    (h : TerminalInhabitants Riemann Beal PvsNP NavierStokes Hodge BSD YangMills) :\n    Riemann ",
+      "argument_source": " h.riemann\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/UniversalTerminalClosure.lean",
+      "line": 65,
+      "name": "no_escape_beal",
+      "sha": "48caa8fd975ac17561c255c9520368070aba6061",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem no_escape_beal\n    {Riemann Beal PvsNP NavierStokes Hodge BSD YangMills : Prop}\n    (h : TerminalInhabitants Riemann Beal PvsNP NavierStokes Hodge BSD YangMills) :\n    Beal ",
+      "argument_source": " h.beal\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/UniversalTerminalClosure.lean",
+      "line": 70,
+      "name": "no_escape_pVsNP",
+      "sha": "48caa8fd975ac17561c255c9520368070aba6061",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem no_escape_pVsNP\n    {Riemann Beal PvsNP NavierStokes Hodge BSD YangMills : Prop}\n    (h : TerminalInhabitants Riemann Beal PvsNP NavierStokes Hodge BSD YangMills) :\n    PvsNP ",
+      "argument_source": " h.pVsNP\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/UniversalTerminalClosure.lean",
+      "line": 75,
+      "name": "no_escape_navierStokes",
+      "sha": "48caa8fd975ac17561c255c9520368070aba6061",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem no_escape_navierStokes\n    {Riemann Beal PvsNP NavierStokes Hodge BSD YangMills : Prop}\n    (h : TerminalInhabitants Riemann Beal PvsNP NavierStokes Hodge BSD YangMills) :\n    NavierStokes ",
+      "argument_source": " h.navierStokes\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/UniversalTerminalClosure.lean",
+      "line": 80,
+      "name": "no_escape_hodge",
+      "sha": "48caa8fd975ac17561c255c9520368070aba6061",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem no_escape_hodge\n    {Riemann Beal PvsNP NavierStokes Hodge BSD YangMills : Prop}\n    (h : TerminalInhabitants Riemann Beal PvsNP NavierStokes Hodge BSD YangMills) :\n    Hodge ",
+      "argument_source": " h.hodge\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/UniversalTerminalClosure.lean",
+      "line": 85,
+      "name": "no_escape_bsd",
+      "sha": "48caa8fd975ac17561c255c9520368070aba6061",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem no_escape_bsd\n    {Riemann Beal PvsNP NavierStokes Hodge BSD YangMills : Prop}\n    (h : TerminalInhabitants Riemann Beal PvsNP NavierStokes Hodge BSD YangMills) :\n    BSD ",
+      "argument_source": " h.bsd\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/UniversalTerminalClosure.lean",
+      "line": 90,
+      "name": "no_escape_yangMills",
+      "sha": "48caa8fd975ac17561c255c9520368070aba6061",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem no_escape_yangMills\n    {Riemann Beal PvsNP NavierStokes Hodge BSD YangMills : Prop}\n    (h : TerminalInhabitants Riemann Beal PvsNP NavierStokes Hodge BSD YangMills) :\n    YangMills ",
+      "argument_source": " h.yangMills\n\n/-- The universal aggregation layer has exactly seven direct producer cuts. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/UniversalTerminalClosure.lean",
+      "line": 96,
+      "name": "universal_cut_cardinality",
+      "sha": "48caa8fd975ac17561c255c9520368070aba6061",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem universal_cut_cardinality :\n    MCore.FinalFail.Semantic.directProducerCutCount = 7 ",
+      "argument_source": "\n  MCore.FinalFail.Semantic.directProducerCutCount_eq_seven\n\n/-- At the audited frontier, aggregation itself produces none of the seven\nmaterial inhabitants. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/UniversalTerminalClosure.lean",
+      "line": 102,
+      "name": "universal_aggregation_is_fail_closed",
+      "sha": "48caa8fd975ac17561c255c9520368070aba6061",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem universal_aggregation_is_fail_closed :\n    MCore.FinalFail.Semantic.producedDirectCount = 0 ∧\n    MCore.FinalFail.Semantic.openDirectCount = 7 ",
+      "argument_source": " by\n  exact ⟨MCore.FinalFail.Semantic.producedDirectCount_eq_zero,\n    MCore.FinalFail.Semantic.openDirectCount_eq_seven⟩\n\nend MCore.FinalFail.Universal\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "exact ⟨MCore.FinalFail.Semantic.producedDirectCount_eq_zero,"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/RPAConfirmation.lean",
+      "line": 25,
+      "name": "endpoint_roles_distinct",
+      "sha": "f9be2e199946919649f5cf75cae8b8541bdbd177",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem endpoint_roles_distinct :\n    EndpointRole.openEndpoint ≠ EndpointRole.closedEndpoint ",
+      "argument_source": " by\n  decide\n\n/-- Structural bridge between the open and closed propositions. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/RPAConfirmation.lean",
+      "line": 49,
+      "name": "source",
+      "sha": "f9be2e199946919649f5cf75cae8b8541bdbd177",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem source (h : RPAConfirmation OpenMath ClosedMath) : OpenMath ",
+      "argument_source": "\n  h.openWitness\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/RPAConfirmation.lean",
+      "line": 52,
+      "name": "destination",
+      "sha": "f9be2e199946919649f5cf75cae8b8541bdbd177",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem destination (h : RPAConfirmation OpenMath ClosedMath) : ClosedMath ",
+      "argument_source": "\n  h.closedWitness\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/RPAConfirmation.lean",
+      "line": 55,
+      "name": "transition",
+      "sha": "f9be2e199946919649f5cf75cae8b8541bdbd177",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem transition (h : RPAConfirmation OpenMath ClosedMath) :\n    OpenMath ↔ ClosedMath ",
+      "argument_source": "\n  h.frame.identityPreserved\n\n/-- OPEN alone is not an RPA confirmation: a CLOSED witness is still required. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/RPAConfirmation.lean",
+      "line": 60,
+      "name": "open_requires_closed",
+      "sha": "f9be2e199946919649f5cf75cae8b8541bdbd177",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem open_requires_closed\n    (hOpen : OpenMath)\n    (hFrame : RPAFrame OpenMath ClosedMath) :\n    RPAConfirmation OpenMath ClosedMath ↔ ClosedMath ",
+      "argument_source": " by\n  constructor\n  · intro h\n    exact h.closedWitness\n  · intro hClosed\n    exact ⟨endpoint_roles_distinct, hOpen, hClosed, hFrame⟩\n\n/-- CLOSED alone is not an RPA confirmation: an OPEN witness is still required. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 2,
+          "text": "· intro h"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact h.closedWitness"
+        },
+        {
+          "line_offset": 4,
+          "text": "· intro hClosed"
+        },
+        {
+          "line_offset": 5,
+          "text": "exact ⟨endpoint_roles_distinct, hOpen, hClosed, hFrame⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/RPAConfirmation.lean",
+      "line": 71,
+      "name": "closed_requires_open",
+      "sha": "f9be2e199946919649f5cf75cae8b8541bdbd177",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem closed_requires_open\n    (hClosed : ClosedMath)\n    (hFrame : RPAFrame OpenMath ClosedMath) :\n    RPAConfirmation OpenMath ClosedMath ↔ OpenMath ",
+      "argument_source": " by\n  constructor\n  · intro h\n    exact h.openWitness\n  · intro hOpen\n    exact ⟨endpoint_roles_distinct, hOpen, hClosed, hFrame⟩\n\nend RPAConfirmation\n\n/-- Canonical dual-endpoint state: two distinct positions, two witnesses, one preserved identity. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 2,
+          "text": "· intro h"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact h.openWitness"
+        },
+        {
+          "line_offset": 4,
+          "text": "· intro hOpen"
+        },
+        {
+          "line_offset": 5,
+          "text": "exact ⟨endpoint_roles_distinct, hOpen, hClosed, hFrame⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/RPAConfirmation.lean",
+      "line": 107,
+      "name": "dual_endpoint_state_iff_open_closed_math",
+      "sha": "f9be2e199946919649f5cf75cae8b8541bdbd177",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem dual_endpoint_state_iff_open_closed_math\n    (OpenMath ClosedMath : Prop) :\n    DualEndpointState OpenMath ClosedMath ↔\n      OpenClosedMath OpenMath ClosedMath ",
+      "argument_source": "\n  Iff.rfl\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/RPAConfirmation.lean",
+      "line": 113,
+      "name": "five_views_same_identity",
+      "sha": "f9be2e199946919649f5cf75cae8b8541bdbd177",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem five_views_same_identity\n    (OpenMath ClosedMath : Prop) :\n    (OpenClosedMath OpenMath ClosedMath ↔\n      OpenClosedBridge OpenMath ClosedMath) ∧\n    (OpenClosedBridge OpenMath ClosedMath ↔\n      MathFixedPoint OpenMath ClosedMath) ∧\n    (MathFixedPoint OpenMath ClosedMath ↔\n      FinalRoot OpenMath ClosedMath) ∧\n    (FinalRoot OpenMath ClosedMath ↔\n      GlobalExternalCertificate OpenMath ClosedMath) ",
+      "argument_source": " by\n  exact ⟨Iff.rfl, Iff.rfl, Iff.rfl, Iff.rfl⟩\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "exact ⟨Iff.rfl, Iff.rfl, Iff.rfl, Iff.rfl⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/RPAConfirmation.lean",
+      "line": 125,
+      "name": "global_certificate_projects_open",
+      "sha": "f9be2e199946919649f5cf75cae8b8541bdbd177",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem global_certificate_projects_open\n    {OpenMath ClosedMath : Prop}\n    (h : GlobalExternalCertificate OpenMath ClosedMath) :\n    OpenMath ",
+      "argument_source": "\n  h.openWitness\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/RPAConfirmation.lean",
+      "line": 131,
+      "name": "global_certificate_projects_closed",
+      "sha": "f9be2e199946919649f5cf75cae8b8541bdbd177",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem global_certificate_projects_closed\n    {OpenMath ClosedMath : Prop}\n    (h : GlobalExternalCertificate OpenMath ClosedMath) :\n    ClosedMath ",
+      "argument_source": "\n  h.closedWitness\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/RPAConfirmation.lean",
+      "line": 137,
+      "name": "global_certificate_preserves_identity",
+      "sha": "f9be2e199946919649f5cf75cae8b8541bdbd177",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem global_certificate_preserves_identity\n    {OpenMath ClosedMath : Prop}\n    (h : GlobalExternalCertificate OpenMath ClosedMath) :\n    OpenMath ↔ ClosedMath ",
+      "argument_source": "\n  h.frame.identityPreserved\n\n/--\nFail-closed boundary: a frame/equivalence is not itself a completed external\ncertificate.  Completion requires the endpoint witnesses carried by\nRPAConfirmation.\n-/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/RPAConfirmation.lean",
+      "line": 148,
+      "name": "frame_plus_open_and_closed_closes",
+      "sha": "f9be2e199946919649f5cf75cae8b8541bdbd177",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem frame_plus_open_and_closed_closes\n    {OpenMath ClosedMath : Prop}\n    (hFrame : RPAFrame OpenMath ClosedMath)\n    (hOpen : OpenMath)\n    (hClosed : ClosedMath) :\n    GlobalExternalCertificate OpenMath ClosedMath ",
+      "argument_source": "\n  ⟨endpoint_roles_distinct, hOpen, hClosed, hFrame⟩\n\n#print axioms MCore.FinalFail.RPA.endpoint_roles_distinct\n#print axioms MCore.FinalFail.RPA.dual_endpoint_state_iff_open_closed_math\n#print axioms MCore.FinalFail.RPA.five_views_same_identity\n#print axioms MCore.FinalFail.RPA.global_certificate_projects_open\n#print axioms MCore.FinalFail.RPA.global_certificate_projects_closed\n#print axioms MCore.FinalFail.RPA.global_certificate_preserves_identity\n#print axioms MCore.FinalFail.RPA.frame_plus_open_and_closed_closes\n\nend MCore.FinalFail.RPA\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/RPALattice.lean",
+      "line": 75,
+      "name": "full_iff_dual_endpoint_state",
+      "sha": "e88f45fce97d84ed6b72860e3b901a09a47c74d5",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem full_iff_dual_endpoint_state\n    (OpenMath ClosedMath : Prop) :\n    Full OpenMath ClosedMath ↔\n      DualEndpointState OpenMath ClosedMath ",
+      "argument_source": "\n  Iff.rfl\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/RPALattice.lean",
+      "line": 81,
+      "name": "full_iff_global_external_certificate",
+      "sha": "e88f45fce97d84ed6b72860e3b901a09a47c74d5",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem full_iff_global_external_certificate\n    (OpenMath ClosedMath : Prop) :\n    Full OpenMath ClosedMath ↔\n      GlobalExternalCertificate OpenMath ClosedMath ",
+      "argument_source": "\n  Iff.rfl\n\n/-- Under idempotence, every positive OPEN multiplicity collapses to OPEN,\nevery positive CLOSED multiplicity collapses to CLOSED, and joint presence\ncollapses to FULL. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/RPALattice.lean",
+      "line": 90,
+      "name": "normalize_positive_positive_full",
+      "sha": "e88f45fce97d84ed6b72860e3b901a09a47c74d5",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem normalize_positive_positive_full\n    (n m : Nat)\n    (hn : n ≠ 0)\n    (hm : m ≠ 0) :\n    normalizeMultiplicity ⟨n, m⟩ = .full ",
+      "argument_source": " by\n  have h1 : (n == 0) = false := by\n    cases n with\n    | zero => exact absurd rfl hn\n    | succ k => rfl\n  have h2 : (m == 0) = false := by\n    cases m with\n    | zero => exact absurd rfl hm\n    | succ k => rfl\n  unfold normalizeMultiplicity\n  rw [h1, h2]\n\n#print axioms MCore.FinalFail.RPA.normalize_positive_positive_full\n#print axioms MCore.FinalFail.RPA.full_iff_dual_endpoint_state\n#print axioms MCore.FinalFail.RPA.full_iff_global_external_certificate\n\nend MCore.FinalFail.RPA\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have h1 : (n == 0) = false := by"
+        },
+        {
+          "line_offset": 2,
+          "text": "cases n with"
+        },
+        {
+          "line_offset": 3,
+          "text": "| zero => exact absurd rfl hn"
+        },
+        {
+          "line_offset": 4,
+          "text": "| succ k => rfl"
+        },
+        {
+          "line_offset": 5,
+          "text": "have h2 : (m == 0) = false := by"
+        },
+        {
+          "line_offset": 6,
+          "text": "cases m with"
+        },
+        {
+          "line_offset": 7,
+          "text": "| zero => exact absurd rfl hm"
+        },
+        {
+          "line_offset": 8,
+          "text": "| succ k => rfl"
+        },
+        {
+          "line_offset": 10,
+          "text": "rw [h1, h2]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/RPALatticeCube3.lean",
+      "line": 92,
+      "name": "full_word_iff_global_external_certificate",
+      "sha": "6ca8f3c1eeb556611224c8e3d3ab4472e24bbef5",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem full_word_iff_global_external_certificate\n    (OpenMath ClosedMath : Prop) :\n    WordSemantics OpenMath ClosedMath W_FULL ↔\n      GlobalExternalCertificate OpenMath ClosedMath ",
+      "argument_source": " by\n  rfl\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rfl"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/RPALatticeCube3.lean",
+      "line": 98,
+      "name": "all_length3_mixed_words_are_full",
+      "sha": "6ca8f3c1eeb556611224c8e3d3ab4472e24bbef5",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem all_length3_mixed_words_are_full\n    (OpenMath ClosedMath : Prop) :\n    (WordSemantics OpenMath ClosedMath W_OPEN_OPEN_CLOSED ↔\n      GlobalExternalCertificate OpenMath ClosedMath) ∧\n    (WordSemantics OpenMath ClosedMath W_OPEN_CLOSED_OPEN ↔\n      GlobalExternalCertificate OpenMath ClosedMath) ∧\n    (WordSemantics OpenMath ClosedMath W_CLOSED_OPEN_OPEN ↔\n      GlobalExternalCertificate OpenMath ClosedMath) ∧\n    (WordSemantics OpenMath ClosedMath W_OPEN_CLOSED_CLOSED ↔\n      GlobalExternalCertificate OpenMath ClosedMath) ∧\n    (WordSemantics OpenMath ClosedMath W_CLOSED_OPEN_CLOSED ↔\n      GlobalExternalCertificate OpenMath ClosedMath) ∧\n    (WordSemantics OpenMath ClosedMath W_CLOSED_CLOSED_OPEN ↔\n      GlobalExternalCertificate OpenMath ClosedMath) ",
+      "argument_source": " by\n  exact ⟨Iff.rfl, Iff.rfl, Iff.rfl, Iff.rfl, Iff.rfl, Iff.rfl⟩\n\n#print axioms MCore.FinalFail.RPA.norm_OPEN_OPEN\n#print axioms MCore.FinalFail.RPA.norm_CLOSED_CLOSED\n#print axioms MCore.FinalFail.RPA.norm_OPEN_OPEN_OPEN\n#print axioms MCore.FinalFail.RPA.norm_CLOSED_CLOSED_CLOSED\n#print axioms MCore.FinalFail.RPA.all_length3_mixed_words_are_full\n#print axioms MCore.FinalFail.RPA.full_word_iff_global_external_certificate\n\nend MCore.FinalFail.RPA\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "exact ⟨Iff.rfl, Iff.rfl, Iff.rfl, Iff.rfl, Iff.rfl, Iff.rfl⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ClosedMath.lean",
+      "line": 66,
+      "name": "closedMath_of_obligations",
+      "sha": "65c356a34c2db1b97debf5b3892df1303b0f7a3e",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem closedMath_of_obligations {M : Models} (hB : Bridges M) (hO : OpenObligations M) :\n    SevenStatements M ",
+      "argument_source": "\n  ⟨ATK.Conditional.Riemann.riemann_conditional hB.baezDuarte hO.rh,\n   ATK.Conditional.Beal.beal_conditional hB.fermat hO.beal,\n   ATK.Conditional.NavierStokes.ns_conditional hB.leray hO.ns,\n   ATK.Conditional.PvsNP.pvsnp_conditional hB.cookLevin hO.pnp,\n   ATK.Conditional.Hodge.hodge_conditional hB.lefschetz hO.hodge,\n   ATK.Conditional.BSD.bsd_conditional hB.grossZagierKolyvagin hO.bsdRank hO.bsdRefined,\n   ATK.Conditional.YangMills.ym_conditional hB.osterwalderSchrader hO.ym⟩\n\n/-- Parte com enunciado OFICIAL (sem modelo): RH ∧ Beal. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ClosedMath.lean",
+      "line": 81,
+      "name": "closedMathFaithful_of_obligations",
+      "sha": "65c356a34c2db1b97debf5b3892df1303b0f7a3e",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem closedMathFaithful_of_obligations\n    (hBD : ATK.Conditional.Riemann.BaezDuarteCriterion) (hFLT : FermatLastTheorem)\n    (hRH : ATK.Conditional.Riemann.UniformLogBound)\n    (hBeal : ATK.Conditional.Beal.GCDLowerBoundSmallExponents) :\n    ClosedMathFaithful ",
+      "argument_source": "\n  ⟨ATK.Conditional.Riemann.riemann_conditional hBD hRH,\n   ATK.Conditional.Beal.beal_conditional hFLT hBeal⟩\n\n/-! ## Firewall: por que modelos de brinquedo não fecham nada -/\n\n/-- Num modelo de brinquedo (`GlobalSmooth := True`) o enunciado de NS vale trivialmente.\nIsto NÃO é Navier–Stokes; mostra só que um \"CLOSED\" sobre modelo paramétrico sem a\nobrigação de ligação é vazio. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ClosedMath.lean",
+      "line": 94,
+      "name": "ns_toy_model_vacuous",
+      "sha": "65c356a34c2db1b97debf5b3892df1303b0f7a3e",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem ns_toy_model_vacuous :\n    ∃ M : ATK.Conditional.NavierStokes.NSModel.{0},\n      ATK.Conditional.NavierStokes.ClayStatementA M ",
+      "argument_source": "\n  ⟨{ Data := Unit, Admissible := fun _ => True, SmoothOn := fun _ _ => True,\n     GlobalSmooth := fun _ => True, enstrophy := fun _ _ => 0 },\n   fun _ _ => trivial⟩\n\n/-- Num modelo de brinquedo (P = ∅, NP = tudo) \"P ≠ NP\" vale trivialmente. Isto NÃO é\nP vs NP; mostra só que o enunciado paramétrico precisa do modelo genuíno. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ClosedMath.lean",
+      "line": 103,
+      "name": "pnp_toy_model_vacuous",
+      "sha": "65c356a34c2db1b97debf5b3892df1303b0f7a3e",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem pnp_toy_model_vacuous :\n    ∃ M : ATK.Conditional.PvsNP.ComplexityModel.{0}, ATK.Conditional.PvsNP.PneNP M ",
+      "argument_source": "\n  ⟨{ Lang := Bool, P := ∅, NP := Set.univ, Red := fun _ _ => False,\n     P_subset_NP := Set.empty_subset _,\n     P_closed_under_red := fun h _ => False.elim h },\n   Set.empty_ne_univ⟩\n\n/-- Exact points for the eight original obligations, not replacement statements. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ClosedMath.lean",
+      "line": 134,
+      "name": "all_positive_iff_obligations",
+      "sha": "65c356a34c2db1b97debf5b3892df1303b0f7a3e",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem all_positive_iff_obligations (M : Models) :\n    (∀ i, pointEvidence M i .positive) ↔ OpenObligations M ",
+      "argument_source": " by\n  constructor\n  · intro h\n    exact ⟨h .rh, h .beal, h .ns, h .pnp, h .hodge,\n      h .bsdRank, h .bsdRefined, h .ym⟩\n  · intro h i\n    cases i\n    · exact h.rh\n    · exact h.beal\n    · exact h.ns\n    · exact h.pnp\n    · exact h.hodge\n    · exact h.bsdRank\n    · exact h.bsdRefined\n    · exact h.ym\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 2,
+          "text": "· intro h"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact ⟨h .rh, h .beal, h .ns, h .pnp, h .hodge,"
+        },
+        {
+          "line_offset": 5,
+          "text": "· intro h i"
+        },
+        {
+          "line_offset": 6,
+          "text": "cases i"
+        },
+        {
+          "line_offset": 7,
+          "text": "· exact h.rh"
+        },
+        {
+          "line_offset": 8,
+          "text": "· exact h.beal"
+        },
+        {
+          "line_offset": 9,
+          "text": "· exact h.ns"
+        },
+        {
+          "line_offset": 10,
+          "text": "· exact h.pnp"
+        },
+        {
+          "line_offset": 11,
+          "text": "· exact h.hodge"
+        },
+        {
+          "line_offset": 12,
+          "text": "· exact h.bsdRank"
+        },
+        {
+          "line_offset": 13,
+          "text": "· exact h.bsdRefined"
+        },
+        {
+          "line_offset": 14,
+          "text": "· exact h.ym"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ClosedMath.lean",
+      "line": 151,
+      "name": "closedMath_of_positive_points",
+      "sha": "65c356a34c2db1b97debf5b3892df1303b0f7a3e",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem closedMath_of_positive_points {M : Models}\n    (hB : Bridges M) (h : ∀ i, pointEvidence M i .positive) :\n    SevenStatements M ",
+      "argument_source": "\n  closedMath_of_obligations hB ((all_positive_iff_obligations M).mp h)\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ClosedMath.lean",
+      "line": 156,
+      "name": "negative_blocks_all_positive",
+      "sha": "65c356a34c2db1b97debf5b3892df1303b0f7a3e",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem negative_blocks_all_positive {M : Models} {i : ObligationPoint}\n    (h : pointEvidence M i .negative) :\n    ¬ (∀ j, pointEvidence M j .positive) ",
+      "argument_source": "\n  fun hp => h (hp i)\n\nend ATK.ClosedMath\n\n#print axioms ATK.ClosedMath.all_positive_iff_obligations\n#print axioms ATK.ClosedMath.closedMath_of_positive_points\n#print axioms ATK.ClosedMath.negative_blocks_all_positive\n\n#print axioms ATK.ClosedMath.closedMath_of_obligations\n#print axioms ATK.ClosedMath.closedMathFaithful_of_obligations\n#print axioms ATK.ClosedMath.ns_toy_model_vacuous\n#print axioms ATK.ClosedMath.pnp_toy_model_vacuous\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BealCompleto.lean",
+      "line": 45,
+      "name": "dm_iff_final",
+      "sha": "770590450870c9d792ef9cc675435a1284e9e41c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem dm_iff_final (hFLT : FermatLastTheorem) : ExclusaoResidualDM ↔ ExclusaoResidualFinal ",
+      "argument_source": " by\n  constructor\n  · intro h a b c x y z ha hb hc hR hab\n    obtain ⟨hx, hy, hz, hg, h1, h2, h5, h6, h7⟩ := hR\n    have hgpos : 0 < Nat.gcd x (Nat.gcd y z) := Nat.gcd_pos_of_pos_left _ (by omega)\n    exact h a b c x y z ha hb hc hx hy hz (by omega) (by omega) h1 h2 h5 h6 h7 hab\n  · intro h a b c x y z ha hb hc hx hy hz _ _ h1 h2 h5 h6 h7 hab heq\n    have hg := exponent_gcd_le_two hFLT ha.ne' hb.ne' hc.ne' heq\n    exact h a b c x y z ha hb hc ⟨hx, hy, hz, hg, h1, h2, h5, h6, h7⟩ hab heq\n\n/-- **Parte incondicional** (kernel, sem pontes). -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 2,
+          "text": "· intro h a b c x y z ha hb hc hR hab"
+        },
+        {
+          "line_offset": 3,
+          "text": "obtain ⟨hx, hy, hz, hg, h1, h2, h5, h6, h7⟩ := hR"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hgpos : 0 < Nat.gcd x (Nat.gcd y z) := Nat.gcd_pos_of_pos_left _ (by omega)"
+        },
+        {
+          "line_offset": 5,
+          "text": "exact h a b c x y z ha hb hc hx hy hz (by omega) (by omega) h1 h2 h5 h6 h7 hab"
+        },
+        {
+          "line_offset": 6,
+          "text": "· intro h a b c x y z ha hb hc hx hy hz _ _ h1 h2 h5 h6 h7 hab heq"
+        },
+        {
+          "line_offset": 7,
+          "text": "have hg := exponent_gcd_le_two hFLT ha.ne' hb.ne' hc.ne' heq"
+        },
+        {
+          "line_offset": 8,
+          "text": "exact h a b c x y z ha hb hc ⟨hx, hy, hz, hg, h1, h2, h5, h6, h7⟩ hab heq"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BealCompleto.lean",
+      "line": 56,
+      "name": "beal_incondicional",
+      "sha": "770590450870c9d792ef9cc675435a1284e9e41c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem beal_incondicional : BealConjecture ↔ ExclusaoResidualDescida ",
+      "argument_source": "\n  beal_iff_residual_descida\n\n/-- **Teorema completo de Beal no ATK**: sob B2 (FLT) e B8 (Darmon–Merel),\nBeal equivale a excluir soluções coprimas no residual final. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BealCompleto.lean",
+      "line": 61,
+      "name": "beal_teorema_completo",
+      "sha": "770590450870c9d792ef9cc675435a1284e9e41c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem beal_teorema_completo (hFLT : FermatLastTheorem) (hDM : DarmonMerel) :\n    BealConjecture ↔ ExclusaoResidualFinal ",
+      "argument_source": "\n  (beal_iff_residual_dm hDM).trans (dm_iff_final hFLT)\n\n/-- Forma implicativa: faltam exatamente B2, B8 e o residual final. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BealCompleto.lean",
+      "line": 66,
+      "name": "beal_de_pontes_e_residual",
+      "sha": "770590450870c9d792ef9cc675435a1284e9e41c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem beal_de_pontes_e_residual (hFLT : FermatLastTheorem) (hDM : DarmonMerel)\n    (hRes : ExclusaoResidualFinal) : BealConjecture ",
+      "argument_source": "\n  (beal_teorema_completo hFLT hDM).mpr hRes\n\n/-- Beal implica o residual final **sem pontes**: não há atalho que pule a parte aberta. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BealCompleto.lean",
+      "line": 71,
+      "name": "residual_de_beal",
+      "sha": "770590450870c9d792ef9cc675435a1284e9e41c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem residual_de_beal (hB : BealConjecture) : ExclusaoResidualFinal ",
+      "argument_source": " by\n  intro a b c x y z ha hb hc hR hab heq\n  obtain ⟨hx, hy, hz, -⟩ := hR\n  obtain ⟨p, hp, hpa, hpb, -⟩ := hB a b c x y z ha hb hc hx hy hz heq\n  have h1 : p ∣ Nat.gcd a b := Nat.dvd_gcd hpa hpb\n  rw [Nat.Coprime.gcd_eq_one hab] at h1\n  exact hp.ne_one (Nat.dvd_one.mp h1)\n\n/-- O residual final não é vazio e exclui o que deve excluir. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "intro a b c x y z ha hb hc hR hab heq"
+        },
+        {
+          "line_offset": 2,
+          "text": "obtain ⟨hx, hy, hz, -⟩ := hR"
+        },
+        {
+          "line_offset": 3,
+          "text": "obtain ⟨p, hp, hpa, hpb, -⟩ := hB a b c x y z ha hb hc hx hy hz heq"
+        },
+        {
+          "line_offset": 4,
+          "text": "have h1 : p ∣ Nat.gcd a b := Nat.dvd_gcd hpa hpb"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [Nat.Coprime.gcd_eq_one hab] at h1"
+        },
+        {
+          "line_offset": 6,
+          "text": "exact hp.ne_one (Nat.dvd_one.mp h1)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BealCompleto.lean",
+      "line": 80,
+      "name": "residual_final_exemplos",
+      "sha": "770590450870c9d792ef9cc675435a1284e9e41c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem residual_final_exemplos :\n    ResidualFinal 3 4 5 ∧ ResidualFinal 3 5 7 ∧ ResidualFinal 5 7 3 ∧\n      ¬ ResidualFinal 3 3 3 ∧ ¬ ResidualFinal 4 4 6 ∧ ¬ ResidualFinal 4 6 4 ∧\n      ¬ ResidualFinal 4 4 3 ∧ ¬ ResidualFinal 5 5 4 ",
+      "argument_source": " by\n  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp only [ResidualFinal] <;> decide\n\nend ATK.BealCompleto\n\n#print axioms ATK.BealCompleto.dm_iff_final\n#print axioms ATK.BealCompleto.beal_incondicional\n#print axioms ATK.BealCompleto.beal_teorema_completo\n#print axioms ATK.BealCompleto.beal_de_pontes_e_residual\n#print axioms ATK.BealCompleto.residual_de_beal\n#print axioms ATK.BealCompleto.residual_final_exemplos\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp only [ResidualFinal] <;> decide"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ForaDaLinha.lean",
+      "line": 37,
+      "name": "riemann_iff_vazio",
+      "sha": "821f783ba5548ef8035c102ed0ff734fb4a78314",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem riemann_iff_vazio : RiemannHypothesis ↔ IsEmpty ZeroFora ",
+      "argument_source": " by\n  rw [riemann_iff_torcao]\n  constructor\n  · intro h\n    exact ⟨fun ρ => ρ.2.2 ((torcao_fixo_iff _).mp (h _ ρ.2.1))⟩\n  · intro h s hs\n    by_contra hne\n    exact h.false ⟨s, hs, fun hre => hne ((torcao_fixo_iff s).mpr hre)⟩\n\n/-- **¬RH ⟺ existe zero fora da linha** (o anti-produto é completo). -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [riemann_iff_torcao]"
+        },
+        {
+          "line_offset": 2,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 3,
+          "text": "· intro h"
+        },
+        {
+          "line_offset": 4,
+          "text": "exact ⟨fun ρ => ρ.2.2 ((torcao_fixo_iff _).mp (h _ ρ.2.1))⟩"
+        },
+        {
+          "line_offset": 5,
+          "text": "· intro h s hs"
+        },
+        {
+          "line_offset": 7,
+          "text": "exact h.false ⟨s, hs, fun hre => hne ((torcao_fixo_iff s).mpr hre)⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ForaDaLinha.lean",
+      "line": 47,
+      "name": "nao_riemann_iff",
+      "sha": "821f783ba5548ef8035c102ed0ff734fb4a78314",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem nao_riemann_iff : ¬ RiemannHypothesis ↔ Nonempty ZeroFora ",
+      "argument_source": " by\n  rw [riemann_iff_vazio, not_isEmpty_iff]\n\n/-- Um zero fora da linha **evita**: a reta crítica, o eixo real, a faixa baixa e as duas bordas. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [riemann_iff_vazio, not_isEmpty_iff]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ForaDaLinha.lean",
+      "line": 51,
+      "name": "evita",
+      "sha": "821f783ba5548ef8035c102ed0ff734fb4a78314",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem evita (ρ : ZeroFora) :\n    ρ.1.re ≠ 1 / 2 ∧ ρ.1.im ≠ 0 ∧ 3 / 4 ≤ ρ.1.im ^ 2 ∧\n      1 / (256 * A ρ.1.im) < ρ.1.re ∧ ρ.1.re < 1 - 1 / (256 * A ρ.1.im) ",
+      "argument_source": "\n  ⟨ρ.2.2, im_ne_zero_of_mem_Z ρ.2.1, sem_zeros_ate_altura _ ρ.2.1,\n    (faixa_estreitada _ ρ.2.1).1, (faixa_estreitada _ ρ.2.1).2⟩\n\n/-- A tensão de um zero fora da linha é um zero fora da linha. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ForaDaLinha.lean",
+      "line": 73,
+      "name": "quarteto_fora",
+      "sha": "821f783ba5548ef8035c102ed0ff734fb4a78314",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem quarteto_fora (ρ : ZeroFora) :\n    ρ.1 ≠ ρ.tensao.1 ∧ ρ.1 ≠ ρ.espelho.1 ∧ ρ.1 ≠ ρ.torcao.1 ∧ ρ.espelho.1 ≠ ρ.tensao.1 ∧\n      ρ.espelho.1 ≠ ρ.torcao.1 ∧ ρ.tensao.1 ≠ ρ.torcao.1 ",
+      "argument_source": " by\n  obtain ⟨hesp, hten, _, hoff⟩ := quarteto ρ.2.1\n  obtain ⟨htor, h1, h2, h3⟩ := hoff ρ.2.2\n  exact ⟨fun h => hten h.symm, fun h => hesp h.symm, fun h => htor h.symm, h1, h2, h3⟩\n\n/-- Sempre existe um representante no lado direito `1/2 < Re ρ < 1`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨hesp, hten, _, hoff⟩ := quarteto ρ.2.1"
+        },
+        {
+          "line_offset": 2,
+          "text": "obtain ⟨htor, h1, h2, h3⟩ := hoff ρ.2.2"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact ⟨fun h => hten h.symm, fun h => hesp h.symm, fun h => htor h.symm, h1, h2, h3⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ForaDaLinha.lean",
+      "line": 81,
+      "name": "lado_direito",
+      "sha": "821f783ba5548ef8035c102ed0ff734fb4a78314",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem lado_direito (ρ : ZeroFora) : ∃ σ ∈ Z, 1 / 2 < σ.re ",
+      "argument_source": " by\n  rcases lt_or_gt_of_ne ρ.2.2 with h | h\n  · exact ⟨_, tensao_mem_Z ρ.2.1, by rw [re_tensao]; linarith⟩\n  · exact ⟨ρ.1, ρ.2.1, h⟩\n\n/-- O parâmetro de condensação `m(ρ)`. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "· exact ⟨_, tensao_mem_Z ρ.2.1, by rw [re_tensao]; linarith⟩"
+        },
+        {
+          "line_offset": 3,
+          "text": "· exact ⟨ρ.1, ρ.2.1, h⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ForaDaLinha.lean",
+      "line": 90,
+      "name": "m_pos",
+      "sha": "821f783ba5548ef8035c102ed0ff734fb4a78314",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem m_pos {ρ : ℂ} (h0 : 1 / 2 < ρ.re) (h1 : ρ.re < 1) : 0 < m ρ ",
+      "argument_source": " by\n  have hρ : ρ ≠ 0 := by intro h; rw [h, zero_re] at h0; linarith\n  have ha : 0 < Real.sqrt (2 * ρ.re - 1) := Real.sqrt_pos.mpr (by linarith)\n  have hb : 0 < 1 - ρ.re := by linarith\n  unfold m\n  have : 0 < ‖ρ‖ := norm_pos_iff.mpr hρ\n  positivity\n\n/-- **Condensação**: um zero com `1/2 < Re ρ < 1` força `residualSq N c ≥ m(ρ)²` para todo `N, c`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hρ : ρ ≠ 0 := by intro h; rw [h, zero_re] at h0; linarith"
+        },
+        {
+          "line_offset": 2,
+          "text": "have ha : 0 < Real.sqrt (2 * ρ.re - 1) := Real.sqrt_pos.mpr (by linarith)"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hb : 0 < 1 - ρ.re := by linarith"
+        },
+        {
+          "line_offset": 5,
+          "text": "have : 0 < ‖ρ‖ := norm_pos_iff.mpr hρ"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ForaDaLinha.lean",
+      "line": 99,
+      "name": "piso_residual",
+      "sha": "821f783ba5548ef8035c102ed0ff734fb4a78314",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem piso_residual {ρ : ℂ} (hz : riemannZeta ρ = 0) (h0 : 1 / 2 < ρ.re) (h1 : ρ.re < 1)\n    {N : ℕ} (c : Fin N → ℝ) : m ρ ^ 2 ≤ residualSq N c ",
+      "argument_source": " by\n  set R := residualSq N c with hRdef\n  set sa := Real.sqrt (2 * ρ.re - 1) with hsa\n  set b := 1 - ρ.re with hbdef\n  have hρ : ρ ≠ 0 := by intro h; rw [h, zero_re] at h0; linarith\n  have hnorm : 0 < ‖ρ‖ := norm_pos_iff.mpr hρ\n  have hsa0 : 0 < sa := Real.sqrt_pos.mpr (by linarith)\n  have hb0 : 0 < b := by linarith\n  have hR0 : 0 ≤ R := MeasureTheory.integral_nonneg fun _ => sq_nonneg _\n  have hm := m_pos h0 h1\n  set mm := m ρ with hmm\n  have hK : mm * (1 / sa + 1 / b) = 1 / ‖ρ‖ := by\n    rw [hmm, m, ← hsa, ← hbdef]; field_simp\n  by_contra hlt\n  have hlt' : R < mm ^ 2 := not_le.mp hlt\n  have hsq : Real.sqrt R < mm := by\n    rw [show mm = Real.sqrt (mm ^ 2) from (Real.sqrt_sq hm.le).symm]\n    exact Real.sqrt_lt_sqrt hR0 hlt'\n  set l := 1 / (mm * sa) with hl\n  have hl0 : 0 < l := by positivity\n  have hkey := key_ineq c h0 h1 hz hl0\n  have ha2 : 2 * ρ.re - 1 = sa ^ 2 := by rw [hsa, Real.sq_sqrt (by linarith)]\n  have e1 : l * R < mm / sa := by\n    rw [hl, div_mul_eq_mul_div, one_mul, div_lt_div_iff₀ (by positivity) hsa0]\n    nlinarith\n  have e2 : 1 / (l * (2 * ρ.re - 1)) = mm / sa := by\n    rw [ha2, hl]; field_simp\n  have e3 : Real.sqrt R / (1 - ρ.re) < mm / b := by\n    rw [← hbdef]; exact div_lt_div_of_pos_right hsq hb0\n  have hfinal : (l * R + 1 / (l * (2 * ρ.re - 1))) / 2 + Real.sqrt R / (1 - ρ.re) <\n      mm * (1 / sa + 1 / b) := by\n    rw [e2]\n    have : mm * (1 / sa + 1 / b) = mm / sa + mm / b := by ring\n    rw [this]; linarith\n  rw [hK] at hfinal\n  linarith\n\n/-- **Condensação**: `D_N ≥ m(ρ)²` para todo `N`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "set R := residualSq N c with hRdef"
+        },
+        {
+          "line_offset": 2,
+          "text": "set sa := Real.sqrt (2 * ρ.re - 1) with hsa"
+        },
+        {
+          "line_offset": 3,
+          "text": "set b := 1 - ρ.re with hbdef"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hρ : ρ ≠ 0 := by intro h; rw [h, zero_re] at h0; linarith"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hnorm : 0 < ‖ρ‖ := norm_pos_iff.mpr hρ"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hsa0 : 0 < sa := Real.sqrt_pos.mpr (by linarith)"
+        },
+        {
+          "line_offset": 7,
+          "text": "have hb0 : 0 < b := by linarith"
+        },
+        {
+          "line_offset": 8,
+          "text": "have hR0 : 0 ≤ R := MeasureTheory.integral_nonneg fun _ => sq_nonneg _"
+        },
+        {
+          "line_offset": 9,
+          "text": "have hm := m_pos h0 h1"
+        },
+        {
+          "line_offset": 10,
+          "text": "set mm := m ρ with hmm"
+        },
+        {
+          "line_offset": 11,
+          "text": "have hK : mm * (1 / sa + 1 / b) = 1 / ‖ρ‖ := by"
+        },
+        {
+          "line_offset": 12,
+          "text": "rw [hmm, m, ← hsa, ← hbdef]; field_simp"
+        },
+        {
+          "line_offset": 14,
+          "text": "have hlt' : R < mm ^ 2 := not_le.mp hlt"
+        },
+        {
+          "line_offset": 15,
+          "text": "have hsq : Real.sqrt R < mm := by"
+        },
+        {
+          "line_offset": 16,
+          "text": "rw [show mm = Real.sqrt (mm ^ 2) from (Real.sqrt_sq hm.le).symm]"
+        },
+        {
+          "line_offset": 17,
+          "text": "exact Real.sqrt_lt_sqrt hR0 hlt'"
+        },
+        {
+          "line_offset": 18,
+          "text": "set l := 1 / (mm * sa) with hl"
+        },
+        {
+          "line_offset": 19,
+          "text": "have hl0 : 0 < l := by positivity"
+        },
+        {
+          "line_offset": 20,
+          "text": "have hkey := key_ineq c h0 h1 hz hl0"
+        },
+        {
+          "line_offset": 21,
+          "text": "have ha2 : 2 * ρ.re - 1 = sa ^ 2 := by rw [hsa, Real.sq_sqrt (by linarith)]"
+        },
+        {
+          "line_offset": 22,
+          "text": "have e1 : l * R < mm / sa := by"
+        },
+        {
+          "line_offset": 23,
+          "text": "rw [hl, div_mul_eq_mul_div, one_mul, div_lt_div_iff₀ (by positivity) hsa0]"
+        },
+        {
+          "line_offset": 25,
+          "text": "have e2 : 1 / (l * (2 * ρ.re - 1)) = mm / sa := by"
+        },
+        {
+          "line_offset": 26,
+          "text": "rw [ha2, hl]; field_simp"
+        },
+        {
+          "line_offset": 27,
+          "text": "have e3 : Real.sqrt R / (1 - ρ.re) < mm / b := by"
+        },
+        {
+          "line_offset": 28,
+          "text": "rw [← hbdef]; exact div_lt_div_of_pos_right hsq hb0"
+        },
+        {
+          "line_offset": 29,
+          "text": "have hfinal : (l * R + 1 / (l * (2 * ρ.re - 1))) / 2 + Real.sqrt R / (1 - ρ.re) <"
+        },
+        {
+          "line_offset": 31,
+          "text": "rw [e2]"
+        },
+        {
+          "line_offset": 32,
+          "text": "have : mm * (1 / sa + 1 / b) = mm / sa + mm / b := by ring"
+        },
+        {
+          "line_offset": 33,
+          "text": "rw [this]; linarith"
+        },
+        {
+          "line_offset": 34,
+          "text": "rw [hK] at hfinal"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ForaDaLinha.lean",
+      "line": 138,
+      "name": "piso_DN",
+      "sha": "821f783ba5548ef8035c102ed0ff734fb4a78314",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem piso_DN {ρ : ℂ} (hz : riemannZeta ρ = 0) (h0 : 1 / 2 < ρ.re) (h1 : ρ.re < 1) (N : ℕ) :\n    m ρ ^ 2 ≤ DN N ",
+      "argument_source": "\n  le_ciInf fun c => piso_residual hz h0 h1 c\n\n/-- Todo zero fora da linha condensa: existe `μ > 0` com `D_N ≥ μ` para todo `N`. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ForaDaLinha.lean",
+      "line": 143,
+      "name": "condensacao",
+      "sha": "821f783ba5548ef8035c102ed0ff734fb4a78314",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem condensacao (ρ : ZeroFora) : ∃ μ : ℝ, 0 < μ ∧ ∀ N, μ ≤ DN N ",
+      "argument_source": " by\n  obtain ⟨σ, hσ, hre⟩ := lado_direito ρ\n  exact ⟨m σ ^ 2, by have := m_pos hre hσ.2.2; positivity, piso_DN hσ.1 hre hσ.2.2⟩\n\n/-- **Materialização**: um zero fora da linha põe `D_N` no estado `finito`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨σ, hσ, hre⟩ := lado_direito ρ"
+        },
+        {
+          "line_offset": 2,
+          "text": "exact ⟨m σ ^ 2, by have := m_pos hre hσ.2.2; positivity, piso_DN hσ.1 hre hσ.2.2⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ForaDaLinha.lean",
+      "line": 148,
+      "name": "finito_de_zero_fora",
+      "sha": "821f783ba5548ef8035c102ed0ff734fb4a78314",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem finito_de_zero_fora (ρ : ZeroFora) : Comporta atTop DN Estado7.finito ",
+      "argument_source": " by\n  obtain ⟨μ, hμ, hle⟩ := condensacao ρ\n  rw [estado_DN_finito_iff]\n  exact lt_of_lt_of_le hμ (le_ciInf hle)\n\n/-- `¬RH ⇒ D_N` no estado `finito` (a direção incondicional; a recíproca é a necessidade de\nBáez-Duarte, não formalizada). -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨μ, hμ, hle⟩ := condensacao ρ"
+        },
+        {
+          "line_offset": 2,
+          "text": "rw [estado_DN_finito_iff]"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact lt_of_lt_of_le hμ (le_ciInf hle)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ForaDaLinha.lean",
+      "line": 155,
+      "name": "finito_de_nao_riemann",
+      "sha": "821f783ba5548ef8035c102ed0ff734fb4a78314",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem finito_de_nao_riemann (h : ¬ RiemannHypothesis) : Comporta atTop DN Estado7.finito ",
+      "argument_source": " by\n  obtain ⟨ρ⟩ := nao_riemann_iff.mp h\n  exact finito_de_zero_fora ρ\n\nend ATK.ForaDaLinha\n\n#print axioms ATK.ForaDaLinha.riemann_iff_vazio\n#print axioms ATK.ForaDaLinha.nao_riemann_iff\n#print axioms ATK.ForaDaLinha.evita\n#print axioms ATK.ForaDaLinha.quarteto_fora\n#print axioms ATK.ForaDaLinha.lado_direito\n#print axioms ATK.ForaDaLinha.m_pos\n#print axioms ATK.ForaDaLinha.piso_residual\n#print axioms ATK.ForaDaLinha.piso_DN\n#print axioms ATK.ForaDaLinha.condensacao\n#print axioms ATK.ForaDaLinha.finito_de_zero_fora\n#print axioms ATK.ForaDaLinha.finito_de_nao_riemann\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨ρ⟩ := nao_riemann_iff.mp h"
+        },
+        {
+          "line_offset": 2,
+          "text": "exact finito_de_zero_fora ρ"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ContracaoDN.lean",
+      "line": 30,
+      "name": "iter_contracao",
+      "sha": "91854e0017361202d0447457339d05d773d559d2",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem iter_contracao {D : ℕ → ℝ} {q : ℝ} {N₀ : ℕ} (hc : ∀ N ≥ N₀, D (2 * N) ≤ q * D N)\n    (hq0 : 0 ≤ q) {M : ℕ} (hM : N₀ ≤ M) (k : ℕ) : D (2 ^ k * M) ≤ q ^ k * D M ",
+      "argument_source": " by\n  induction k with\n  | zero => simp\n  | succ k ih =>\n    have hk : N₀ ≤ 2 ^ k * M := le_trans hM (Nat.le_mul_of_pos_left M (by positivity))\n    calc D (2 ^ (k + 1) * M) = D (2 * (2 ^ k * M)) := by rw [pow_succ]; ring_nf\n      _ ≤ q * D (2 ^ k * M) := hc _ hk\n      _ ≤ q * (q ^ k * D M) := mul_le_mul_of_nonneg_left ih hq0\n      _ = q ^ (k + 1) * D M := by ring\n\n/-- **Contração por duplicação ⇒ limite zero.** -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "induction k with"
+        },
+        {
+          "line_offset": 2,
+          "text": "| zero => simp"
+        },
+        {
+          "line_offset": 3,
+          "text": "| succ k ih =>"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hk : N₀ ≤ 2 ^ k * M := le_trans hM (Nat.le_mul_of_pos_left M (by positivity))"
+        },
+        {
+          "line_offset": 5,
+          "text": "calc D (2 ^ (k + 1) * M) = D (2 * (2 ^ k * M)) := by rw [pow_succ]; ring_nf"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ContracaoDN.lean",
+      "line": 42,
+      "name": "tendsto_zero_de_contracao",
+      "sha": "91854e0017361202d0447457339d05d773d559d2",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem tendsto_zero_de_contracao {D : ℕ → ℝ} (hD : Antitone D) (h0 : ∀ n, 0 ≤ D n)\n    {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) {N₀ : ℕ}\n    (hc : ∀ N ≥ N₀, D (2 * N) ≤ q * D N) : Tendsto D atTop (𝓝 0) ",
+      "argument_source": " by\n  have hbdd : BddBelow (Set.range D) := ⟨0, by rintro _ ⟨n, rfl⟩; exact h0 n⟩\n  have hL := tendsto_atTop_ciInf hD hbdd\n  have hinf0 : 0 ≤ ⨅ n, D n := le_ciInf h0\n  have hle : ∀ k : ℕ, ⨅ n, D n ≤ q ^ k * D N₀ := fun k =>\n    (ciInf_le hbdd _).trans (iter_contracao hc hq0 le_rfl k)\n  have hlim : Tendsto (fun k : ℕ => q ^ k * D N₀) atTop (𝓝 0) := by\n    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hq0 hq1).mul_const (D N₀)\n  have hinf : ⨅ n, D n = 0 := le_antisymm (ge_of_tendsto' hlim hle) hinf0\n  rwa [hinf] at hL\n\n/-- **Contração de `D_N` ⇒ RH** (via a ponte B1 provada). -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hbdd : BddBelow (Set.range D) := ⟨0, by rintro _ ⟨n, rfl⟩; exact h0 n⟩"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hL := tendsto_atTop_ciInf hD hbdd"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hinf0 : 0 ≤ ⨅ n, D n := le_ciInf h0"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hle : ∀ k : ℕ, ⨅ n, D n ≤ q ^ k * D N₀ := fun k =>"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hlim : Tendsto (fun k : ℕ => q ^ k * D N₀) atTop (𝓝 0) := by"
+        },
+        {
+          "line_offset": 7,
+          "text": "simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hq0 hq1).mul_const (D N₀)"
+        },
+        {
+          "line_offset": 8,
+          "text": "have hinf : ⨅ n, D n = 0 := le_antisymm (ge_of_tendsto' hlim hle) hinf0"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ContracaoDN.lean",
+      "line": 56,
+      "name": "riemann_de_contracao",
+      "sha": "91854e0017361202d0447457339d05d773d559d2",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem riemann_de_contracao {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) {N₀ : ℕ}\n    (hc : ∀ N ≥ N₀, DN (2 * N) ≤ q * DN N) : RiemannHypothesis ",
+      "argument_source": " by\n  have h := tendsto_zero_de_contracao DN_antitone DN_nonneg hq0 hq1 hc\n  exact riemann_of_iInf_zero (tendsto_nhds_unique DN_tendsto_iInf h)\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have h := tendsto_zero_de_contracao DN_antitone DN_nonneg hq0 hq1 hc"
+        },
+        {
+          "line_offset": 2,
+          "text": "exact riemann_of_iInf_zero (tendsto_nhds_unique DN_tendsto_iInf h)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ContracaoDN.lean",
+      "line": 61,
+      "name": "log_pow_mul_le",
+      "sha": "91854e0017361202d0447457339d05d773d559d2",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem log_pow_mul_le {M k : ℕ} (hM : 1 ≤ M) :\n    Real.log (((2 ^ k * M : ℕ) : ℝ) + 2) ≤ (k + 1) * Real.log ((M : ℝ) + 2) ",
+      "argument_source": " by\n  have hM' : (1 : ℝ) ≤ M := by exact_mod_cast hM\n  have h2k : (1 : ℝ) ≤ 2 ^ k := one_le_pow₀ (by norm_num)\n  have hle : ((2 ^ k * M : ℕ) : ℝ) + 2 ≤ 2 ^ k * ((M : ℝ) + 2) := by push_cast; nlinarith\n  have hlog2 : Real.log 2 ≤ Real.log ((M : ℝ) + 2) := Real.log_le_log (by norm_num) (by linarith)\n  calc Real.log (((2 ^ k * M : ℕ) : ℝ) + 2) ≤ Real.log (2 ^ k * ((M : ℝ) + 2)) :=\n        Real.log_le_log (by positivity) hle\n    _ = k * Real.log 2 + Real.log ((M : ℝ) + 2) := by\n        rw [Real.log_mul (by positivity) (by positivity), Real.log_pow]\n    _ ≤ k * Real.log ((M : ℝ) + 2) + Real.log ((M : ℝ) + 2) := by\n        gcongr\n    _ = (k + 1) * Real.log ((M : ℝ) + 2) := by ring\n\n/-- **Contração geométrica é incompatível com um piso logarítmico.** -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hM' : (1 : ℝ) ≤ M := by exact_mod_cast hM"
+        },
+        {
+          "line_offset": 2,
+          "text": "have h2k : (1 : ℝ) ≤ 2 ^ k := one_le_pow₀ (by norm_num)"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hle : ((2 ^ k * M : ℕ) : ℝ) + 2 ≤ 2 ^ k * ((M : ℝ) + 2) := by push_cast; nlinarith"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hlog2 : Real.log 2 ≤ Real.log ((M : ℝ) + 2) := Real.log_le_log (by norm_num) (by linarith)"
+        },
+        {
+          "line_offset": 5,
+          "text": "calc Real.log (((2 ^ k * M : ℕ) : ℝ) + 2) ≤ Real.log (2 ^ k * ((M : ℝ) + 2)) :="
+        },
+        {
+          "line_offset": 8,
+          "text": "rw [Real.log_mul (by positivity) (by positivity), Real.log_pow]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ContracaoDN.lean",
+      "line": 76,
+      "name": "sem_contracao_de_piso_log",
+      "sha": "91854e0017361202d0447457339d05d773d559d2",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem sem_contracao_de_piso_log {D : ℕ → ℝ} {c : ℝ} (hc : 0 < c) {N₁ : ℕ}\n    (hpiso : ∀ N ≥ N₁, c / Real.log ((N : ℝ) + 2) ≤ D N) {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1)\n    (N₀ : ℕ) : ¬ ∀ N ≥ N₀, D (2 * N) ≤ q * D N ",
+      "argument_source": " by\n  intro hcon\n  set M := max (max N₀ N₁) 1 with hMdef\n  have hM1 : 1 ≤ M := le_max_right _ _\n  have hMN₀ : N₀ ≤ M := le_trans (le_max_left _ _) (le_max_left _ _)\n  have hMN₁ : N₁ ≤ M := le_trans (le_max_right _ _) (le_max_left _ _)\n  set L := Real.log ((M : ℝ) + 2) with hLdef\n  have hM1' : (1 : ℝ) ≤ M := by exact_mod_cast hM1\n  have hL : 0 < L := Real.log_pos (by linarith)\n  have key : ∀ k : ℕ, c ≤ ((k : ℝ) + 1) * q ^ k * (L * D M) := by\n    intro k\n    have hN : N₁ ≤ 2 ^ k * M := le_trans hMN₁ (Nat.le_mul_of_pos_left M (by positivity))\n    have h1 := hpiso _ hN\n    have h2 := iter_contracao hcon hq0 hMN₀ k\n    have h3 := log_pow_mul_le (k := k) hM1\n    have hlogpos : 0 < Real.log (((2 ^ k * M : ℕ) : ℝ) + 2) :=\n      Real.log_pos (by have : (0 : ℝ) ≤ ((2 ^ k * M : ℕ) : ℝ) := by positivity\n                       linarith)\n    have h4 : c ≤ D (2 ^ k * M) * Real.log (((2 ^ k * M : ℕ) : ℝ) + 2) := by\n      rwa [div_le_iff₀ hlogpos] at h1\n    have hD0 : 0 ≤ D (2 ^ k * M) := le_trans (div_nonneg hc.le hlogpos.le) h1\n    calc c ≤ D (2 ^ k * M) * Real.log (((2 ^ k * M : ℕ) : ℝ) + 2) := h4\n      _ ≤ D (2 ^ k * M) * ((k + 1) * L) := mul_le_mul_of_nonneg_left h3 hD0\n      _ ≤ (q ^ k * D M) * ((k + 1) * L) :=\n          mul_le_mul_of_nonneg_right h2 (by positivity)\n      _ = ((k : ℝ) + 1) * q ^ k * (L * D M) := by ring\n  have hlim : Tendsto (fun k : ℕ => ((k : ℝ) + 1) * q ^ k * (L * D M)) atTop (𝓝 0) := by\n    have hq : |q| < 1 := by rw [abs_of_nonneg hq0]; exact hq1\n    have a := tendsto_pow_const_mul_const_pow_of_abs_lt_one 1 hq\n    have b := tendsto_pow_atTop_nhds_zero_of_lt_one hq0 hq1\n    have := (a.add b).mul_const (L * D M)\n    simpa [add_mul, pow_one] using this\n  have := ge_of_tendsto' hlim key\n  linarith\n\n/-- O piso de BBLS/Burnol, como hipótese (`liminf D_N log N > 0`). -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "intro hcon"
+        },
+        {
+          "line_offset": 2,
+          "text": "set M := max (max N₀ N₁) 1 with hMdef"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hM1 : 1 ≤ M := le_max_right _ _"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hMN₀ : N₀ ≤ M := le_trans (le_max_left _ _) (le_max_left _ _)"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hMN₁ : N₁ ≤ M := le_trans (le_max_right _ _) (le_max_left _ _)"
+        },
+        {
+          "line_offset": 6,
+          "text": "set L := Real.log ((M : ℝ) + 2) with hLdef"
+        },
+        {
+          "line_offset": 7,
+          "text": "have hM1' : (1 : ℝ) ≤ M := by exact_mod_cast hM1"
+        },
+        {
+          "line_offset": 8,
+          "text": "have hL : 0 < L := Real.log_pos (by linarith)"
+        },
+        {
+          "line_offset": 9,
+          "text": "have key : ∀ k : ℕ, c ≤ ((k : ℝ) + 1) * q ^ k * (L * D M) := by"
+        },
+        {
+          "line_offset": 10,
+          "text": "intro k"
+        },
+        {
+          "line_offset": 11,
+          "text": "have hN : N₁ ≤ 2 ^ k * M := le_trans hMN₁ (Nat.le_mul_of_pos_left M (by positivity))"
+        },
+        {
+          "line_offset": 12,
+          "text": "have h1 := hpiso _ hN"
+        },
+        {
+          "line_offset": 13,
+          "text": "have h2 := iter_contracao hcon hq0 hMN₀ k"
+        },
+        {
+          "line_offset": 14,
+          "text": "have h3 := log_pow_mul_le (k := k) hM1"
+        },
+        {
+          "line_offset": 15,
+          "text": "have hlogpos : 0 < Real.log (((2 ^ k * M : ℕ) : ℝ) + 2) :="
+        },
+        {
+          "line_offset": 18,
+          "text": "have h4 : c ≤ D (2 ^ k * M) * Real.log (((2 ^ k * M : ℕ) : ℝ) + 2) := by"
+        },
+        {
+          "line_offset": 20,
+          "text": "have hD0 : 0 ≤ D (2 ^ k * M) := le_trans (div_nonneg hc.le hlogpos.le) h1"
+        },
+        {
+          "line_offset": 21,
+          "text": "calc c ≤ D (2 ^ k * M) * Real.log (((2 ^ k * M : ℕ) : ℝ) + 2) := h4"
+        },
+        {
+          "line_offset": 26,
+          "text": "have hlim : Tendsto (fun k : ℕ => ((k : ℝ) + 1) * q ^ k * (L * D M)) atTop (𝓝 0) := by"
+        },
+        {
+          "line_offset": 27,
+          "text": "have hq : |q| < 1 := by rw [abs_of_nonneg hq0]; exact hq1"
+        },
+        {
+          "line_offset": 28,
+          "text": "have a := tendsto_pow_const_mul_const_pow_of_abs_lt_one 1 hq"
+        },
+        {
+          "line_offset": 29,
+          "text": "have b := tendsto_pow_atTop_nhds_zero_of_lt_one hq0 hq1"
+        },
+        {
+          "line_offset": 30,
+          "text": "have := (a.add b).mul_const (L * D M)"
+        },
+        {
+          "line_offset": 31,
+          "text": "simpa [add_mul, pow_one] using this"
+        },
+        {
+          "line_offset": 32,
+          "text": "have := ge_of_tendsto' hlim key"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ContracaoDN.lean",
+      "line": 118,
+      "name": "contracao_impossivel",
+      "sha": "91854e0017361202d0447457339d05d773d559d2",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem contracao_impossivel (h : PisoLog) :\n    ¬ ∃ q : ℝ, 0 ≤ q ∧ q < 1 ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, DN (2 * N) ≤ q * DN N ",
+      "argument_source": " by\n  rintro ⟨q, hq0, hq1, N₀, hc⟩\n  obtain ⟨c, hc0, N₁, hp⟩ := h\n  exact sem_contracao_de_piso_log hc0 hp hq0 hq1 N₀ hc\n\n/-- **Uma amostra finita não decide o limite**: todo prefixo decrescente com último valor\npositivo se estende a uma sequência decrescente com limite `0` e a outra com limite positivo. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "obtain ⟨c, hc0, N₁, hp⟩ := h"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact sem_contracao_de_piso_log hc0 hp hq0 hq1 N₀ hc"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ContracaoDN.lean",
+      "line": 126,
+      "name": "amostra_finita_nao_decide",
+      "sha": "91854e0017361202d0447457339d05d773d559d2",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem amostra_finita_nao_decide (d : ℕ → ℝ) (N : ℕ)\n    (hd : ∀ m n, m ≤ n → n ≤ N → d n ≤ d m) (hpos : 0 < d N) :\n    (∃ f : ℕ → ℝ, Antitone f ∧ (∀ n, 0 ≤ f n) ∧ (∀ n ≤ N, f n = d n) ∧\n        Tendsto f atTop (𝓝 0)) ∧\n      (∃ g : ℕ → ℝ, Antitone g ∧ (∀ n, 0 ≤ g n) ∧ (∀ n ≤ N, g n = d n) ∧\n        Tendsto g atTop (𝓝 (d N))) ",
+      "argument_source": " by\n  have hge : ∀ n ≤ N, d N ≤ d n := fun n hn => hd n N hn le_rfl\n  constructor\n  · refine ⟨fun n => if n ≤ N then d n else d N / ((n : ℝ) - N + 1), ?_, ?_, ?_, ?_⟩\n    · intro m n hmn\n      simp only\n      by_cases hn : n ≤ N\n      · simp only [hn, le_trans hmn hn, ↓reduceIte]; exact hd m n hmn hn\n      · simp only [hn, ↓reduceIte]\n        have hn' : (N : ℝ) + 1 ≤ n := by exact_mod_cast (show N + 1 ≤ n by omega)\n        by_cases hm : m ≤ N\n        · simp only [hm, ↓reduceIte]\n          calc d N / ((n : ℝ) - N + 1) ≤ d N / 1 :=\n                div_le_div_of_nonneg_left hpos.le (by norm_num) (by linarith)\n            _ ≤ d m := by rw [div_one]; exact hge m hm\n        · simp only [hm, ↓reduceIte]\n          have hm' : (N : ℝ) + 1 ≤ m := by exact_mod_cast (show N + 1 ≤ m by omega)\n          have hmn' : (m : ℝ) ≤ n := by exact_mod_cast hmn\n          exact div_le_div_of_nonneg_left hpos.le (by linarith) (by linarith)\n    · intro n\n      simp only\n      split_ifs with hn\n      · exact le_trans hpos.le (hge n hn)\n      · have hn' : (N : ℝ) + 1 ≤ n := by exact_mod_cast (show N + 1 ≤ n by omega)\n        exact div_nonneg hpos.le (by linarith)\n    · intro n hn; simp only [hn, ↓reduceIte]\n    · have h1 : Tendsto (fun n : ℕ => (n : ℝ) - N + 1) atTop atTop := by\n        have := tendsto_atTop_add_const_right atTop (1 - (N : ℝ)) tendsto_natCast_atTop_atTop\n        refine this.congr fun n => ?_\n        ring\n      have h2 := (tendsto_const_nhds (x := d N)).div_atTop h1\n      refine h2.congr' ?_\n      filter_upwards [eventually_gt_atTop N] with n hn\n      simp only [not_le.mpr hn, ↓reduceIte]\n  · refine ⟨fun n => if n ≤ N then d n else d N, ?_, ?_, ?_, ?_⟩\n    · intro m n hmn\n      simp only\n      by_cases hn : n ≤ N\n      · simp only [hn, le_trans hmn hn, ↓reduceIte]; exact hd m n hmn hn\n      · simp only [hn, ↓reduceIte]\n        split_ifs with hm\n        · exact hge m hm\n        · exact le_rfl\n    · intro n\n      simp only\n      split_ifs with hn\n      · exact le_trans hpos.le (hge n hn)\n      · exact hpos.le\n    · intro n hn; simp only [hn, ↓reduceIte]\n    · refine tendsto_const_nhds.congr' ?_\n      filter_upwards [eventually_gt_atTop N] with n hn\n      simp only [not_le.mpr hn, ↓reduceIte]\n\n/-! ## Certificados para `D_∞` -/\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hge : ∀ n ≤ N, d N ≤ d n := fun n hn => hd n N hn le_rfl"
+        },
+        {
+          "line_offset": 2,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 3,
+          "text": "· refine ⟨fun n => if n ≤ N then d n else d N / ((n : ℝ) - N + 1), ?_, ?_, ?_, ?_⟩"
+        },
+        {
+          "line_offset": 4,
+          "text": "· intro m n hmn"
+        },
+        {
+          "line_offset": 5,
+          "text": "simp only"
+        },
+        {
+          "line_offset": 6,
+          "text": "by_cases hn : n ≤ N"
+        },
+        {
+          "line_offset": 7,
+          "text": "· simp only [hn, le_trans hmn hn, ↓reduceIte]; exact hd m n hmn hn"
+        },
+        {
+          "line_offset": 8,
+          "text": "· simp only [hn, ↓reduceIte]"
+        },
+        {
+          "line_offset": 9,
+          "text": "have hn' : (N : ℝ) + 1 ≤ n := by exact_mod_cast (show N + 1 ≤ n by omega)"
+        },
+        {
+          "line_offset": 10,
+          "text": "by_cases hm : m ≤ N"
+        },
+        {
+          "line_offset": 11,
+          "text": "· simp only [hm, ↓reduceIte]"
+        },
+        {
+          "line_offset": 12,
+          "text": "calc d N / ((n : ℝ) - N + 1) ≤ d N / 1 :="
+        },
+        {
+          "line_offset": 15,
+          "text": "· simp only [hm, ↓reduceIte]"
+        },
+        {
+          "line_offset": 16,
+          "text": "have hm' : (N : ℝ) + 1 ≤ m := by exact_mod_cast (show N + 1 ≤ m by omega)"
+        },
+        {
+          "line_offset": 17,
+          "text": "have hmn' : (m : ℝ) ≤ n := by exact_mod_cast hmn"
+        },
+        {
+          "line_offset": 18,
+          "text": "exact div_le_div_of_nonneg_left hpos.le (by linarith) (by linarith)"
+        },
+        {
+          "line_offset": 19,
+          "text": "· intro n"
+        },
+        {
+          "line_offset": 20,
+          "text": "simp only"
+        },
+        {
+          "line_offset": 22,
+          "text": "· exact le_trans hpos.le (hge n hn)"
+        },
+        {
+          "line_offset": 23,
+          "text": "· have hn' : (N : ℝ) + 1 ≤ n := by exact_mod_cast (show N + 1 ≤ n by omega)"
+        },
+        {
+          "line_offset": 24,
+          "text": "exact div_nonneg hpos.le (by linarith)"
+        },
+        {
+          "line_offset": 25,
+          "text": "· intro n hn; simp only [hn, ↓reduceIte]"
+        },
+        {
+          "line_offset": 26,
+          "text": "· have h1 : Tendsto (fun n : ℕ => (n : ℝ) - N + 1) atTop atTop := by"
+        },
+        {
+          "line_offset": 27,
+          "text": "have := tendsto_atTop_add_const_right atTop (1 - (N : ℝ)) tendsto_natCast_atTop_atTop"
+        },
+        {
+          "line_offset": 28,
+          "text": "refine this.congr fun n => ?_"
+        },
+        {
+          "line_offset": 30,
+          "text": "have h2 := (tendsto_const_nhds (x := d N)).div_atTop h1"
+        },
+        {
+          "line_offset": 31,
+          "text": "refine h2.congr' ?_"
+        },
+        {
+          "line_offset": 33,
+          "text": "simp only [not_le.mpr hn, ↓reduceIte]"
+        },
+        {
+          "line_offset": 34,
+          "text": "· refine ⟨fun n => if n ≤ N then d n else d N, ?_, ?_, ?_, ?_⟩"
+        },
+        {
+          "line_offset": 35,
+          "text": "· intro m n hmn"
+        },
+        {
+          "line_offset": 36,
+          "text": "simp only"
+        },
+        {
+          "line_offset": 37,
+          "text": "by_cases hn : n ≤ N"
+        },
+        {
+          "line_offset": 38,
+          "text": "· simp only [hn, le_trans hmn hn, ↓reduceIte]; exact hd m n hmn hn"
+        },
+        {
+          "line_offset": 39,
+          "text": "· simp only [hn, ↓reduceIte]"
+        },
+        {
+          "line_offset": 41,
+          "text": "· exact hge m hm"
+        },
+        {
+          "line_offset": 42,
+          "text": "· exact le_rfl"
+        },
+        {
+          "line_offset": 43,
+          "text": "· intro n"
+        },
+        {
+          "line_offset": 44,
+          "text": "simp only"
+        },
+        {
+          "line_offset": 46,
+          "text": "· exact le_trans hpos.le (hge n hn)"
+        },
+        {
+          "line_offset": 47,
+          "text": "· exact hpos.le"
+        },
+        {
+          "line_offset": 48,
+          "text": "· intro n hn; simp only [hn, ↓reduceIte]"
+        },
+        {
+          "line_offset": 49,
+          "text": "· refine tendsto_const_nhds.congr' ?_"
+        },
+        {
+          "line_offset": 51,
+          "text": "simp only [not_le.mpr hn, ↓reduceIte]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ContracaoDN.lean",
+      "line": 186,
+      "name": "bdd_DN",
+      "sha": "91854e0017361202d0447457339d05d773d559d2",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem bdd_DN : BddBelow (Set.range DN) ",
+      "argument_source": " ⟨0, by rintro _ ⟨n, rfl⟩; exact DN_nonneg n⟩\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    }
+  ],
+  "semantic_verification": false
+}
