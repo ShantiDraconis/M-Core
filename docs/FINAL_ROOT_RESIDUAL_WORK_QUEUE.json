@@ -52,10 +52,10 @@
       "field": "nsB3",
       "type": "NS.ponteB3 ATK.LigacaoNS.modeloNS",
       "kind": "BRIDGE",
-      "status": "CLOSED_UNDER_PREVIOUS_PIN_RECOMPILE_PENDING",
+      "status": "CERTIFIED_AT_CURRENT_PIN",
       "composition_reference": "ATK.Termos.NS.fecha_oficial",
       "required_work": "prove enstrophy blowup criterion",
-      "verification": "audits/auditoria_axiomas.tsv: ATK.ObligationsClosed.B3 OK [propext, Classical.choice, Quot.sound] under the previous pin (Lean v4.34.1); not yet compiled at the current pin",
+      "verification": "Railway deployment 184dfd06 (service atk-kernel-gate), M-Core 976198e, Lean v4.35.0, Mathlib 56a00585; exact type asserted in gate/BridgeTargets.lean; axioms [propext, Classical.choice, Quot.sound]",
       "acceptance": [
         "exact elaborated type",
         "independent proof term",
@@ -66,8 +66,9 @@
       "evidence": {
         "targeted_check": {
           "runner": "atk-kernel/gate/run_targets.sh",
-          "assertion": "atk-kernel/gate/MinimalTargets.lean",
-          "run": null
+          "assertion": "atk-kernel/gate/BridgeTargets.lean",
+          "run": "20261212T144931Z-1",
+          "certificate": "docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json"
         },
         "term": "ATK.NSCriterio.criterio : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS",
         "field_type": "ATK.Termos.NS.ponteB3 ATK.LigacaoNS.modeloNS",
@@ -128,10 +129,10 @@
       "field": "mordellWeil",
       "type": "ATK.LigacaoBSD.MordellWeil",
       "kind": "BRIDGE",
-      "status": "CLOSED_UNDER_PREVIOUS_PIN_RECOMPILE_PENDING",
+      "status": "CERTIFIED_AT_CURRENT_PIN",
       "composition_reference": "ATK.LigacaoBSD.MordellWeil",
       "required_work": "formalize Mordell-Weil bridge",
-      "verification": "Railway deployment 2a142953-4412-4517-8599-700bea5c0db3 at M-Core c6eb120 (2026-12-09): build completed (4764 jobs); axioms [propext, Classical.choice, Quot.sound]",
+      "verification": "Railway deployment 184dfd06 (service atk-kernel-gate), M-Core 976198e, Lean v4.35.0, Mathlib 56a00585; exact type asserted in gate/BridgeTargets.lean; axioms [propext, Classical.choice, Quot.sound]",
       "acceptance": [
         "exact elaborated type",
         "independent proof term",
@@ -148,8 +149,9 @@
         "kernel build": "Railway build at c6eb120 used Lean v4.34.1 / Mathlib v4.34.1; main moved to Lean v4.35.0 / Mathlib 56a00585 in 1277ceb (2026-12-08). The 12 ATK modules of the transitive import closure are identical, but the Mathlib pin differs, so the current revision needs a new build.",
         "targeted_check": {
           "runner": "atk-kernel/gate/run_targets.sh",
-          "assertion": "atk-kernel/gate/MinimalTargets.lean",
-          "run": null
+          "assertion": "atk-kernel/gate/BridgeTargets.lean",
+          "run": "20261212T144931Z-1",
+          "certificate": "docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json"
         }
       }
     },
@@ -271,8 +273,8 @@
     "producers": 8,
     "bridges": 6,
     "closed": 3,
-    "certified_at_current_pin": 0,
-    "note": "closed counts statuses starting with CLOSED (external or previous pin); none is certified at the current pin"
+    "certified_at_current_pin": 2,
+    "note": "closed counts CLOSED* and CERTIFIED*; certified_at_current_pin counts kernel certificates at 976198e"
   },
   "certified_in_this_run": 0,
   "final_root_status": "NOT_VERIFIED"

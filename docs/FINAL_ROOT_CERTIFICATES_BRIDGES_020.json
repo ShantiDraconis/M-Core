@@ -1,0 +1,163 @@
+{
+ "schema": "final-root.obligation-certificates.v1",
+ "batch": "020",
+ "date": "2026-12-12",
+ "source_commit": "976198e0b42d1e9ec7c6fb1fb364dc777adfdc53",
+ "target_sha": "976198e0b42d1e9ec7c6fb1fb364dc777adfdc53",
+ "sources_sha256": "eecbdd8d6f8a88de713d3c393b0bbef28a1a2ab6e59c685635f1fddfba69cc52",
+ "pin_sha256": {
+  "lakefile.toml": "c353042a943403e217b3b8ef935b38f6a95176c903f56eb3b23ac0bad14967af",
+  "lake-manifest.json": "e483ded8f615ab603fef064576301a4db0aeaec822e0bc7b55cf861cbb712bab",
+  "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+ },
+ "manifest": {
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "GRH": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+  "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+  "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+  "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+  "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+  "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+  "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+  "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+ },
+ "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+ "runner": "atk-kernel/gate/run_targets.sh",
+ "mode": "selftest,bridges",
+ "executor": {
+  "route": "Railway (accepted kernel route while GitHub Actions is down)",
+  "project": "e9a289ad-c1a9-4078-8b01-18bff0eb96cc",
+  "service": "atk-kernel-gate a9e684f5-88a7-42f5-9a9e-12ad08f295f6",
+  "deployment": "184dfd06-fc23-43ab-b563-a34daf97b3d3",
+  "run_id": "20261212T144931Z-1",
+  "window_utc": [
+   "2026-12-12T14:49:31Z",
+   "2026-12-12T14:56:44Z"
+  ],
+  "build": "Build completed successfully (4202 jobs)",
+  "exit": "KERNEL_GATE_EXIT=0"
+ },
+ "selftest_real_lean": {
+  "type_error": "rejected by lean, exit 1",
+  "sorry": "REJECTED gate_selftest_sorry axioms=['sorryAx']",
+  "missing_theorem": "rejected, exit 1"
+ },
+ "reproduce": "TARGET_SHA=976198e0b42d1e9ec7c6fb1fb364dc777adfdc53 GATE_MODE=selftest,bridges bash atk-kernel/gate/run_targets.sh",
+ "obligations": [
+  {
+   "field": "mordellWeil",
+   "theorem": "ATK.MordellWeilGeral.mordellWeil",
+   "type": "ATK.LigacaoBSD.MordellWeil",
+   "type_check": "example in gate/BridgeTargets.lean compiled (exit 0)",
+   "category": "PROVA_PRÓPRIA",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "atk_dependencies": [
+    "ATK.BSDInvariantes",
+    "ATK.Conditional.BSD",
+    "ATK.CongruentCurve",
+    "ATK.FermatRightTriangle",
+    "ATK.L4Base",
+    "ATK.LigacaoBSD",
+    "ATK.LigacaoBSDTestes",
+    "ATK.MordellWeilCorpo",
+    "ATK.MordellWeilGeral",
+    "ATK.MordellWeilNumero",
+    "ATK.MudancaVariaveis",
+    "ATK.SelmerFinito"
+   ],
+   "external_imports": [
+    "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point",
+    "Mathlib.AlgebraicGeometry.EllipticCurve.LFunction",
+    "Mathlib.Analysis.Analytic.Order",
+    "Mathlib.Analysis.Analytic.Uniqueness",
+    "Mathlib.Analysis.Complex.CauchyIntegral",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Data.Int.Lemmas",
+    "Mathlib.FieldTheory.Cardinality",
+    "Mathlib.FieldTheory.Galois.Basic",
+    "Mathlib.GroupTheory.Descent",
+    "Mathlib.GroupTheory.FiniteAbelian.Basic",
+    "Mathlib.LinearAlgebra.Dimension.StrongRankCondition",
+    "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+    "Mathlib.NumberTheory.FLT.Four",
+    "Mathlib.NumberTheory.Height.EllipticCurve",
+    "Mathlib.NumberTheory.Height.Northcott",
+    "Mathlib.NumberTheory.Height.NumberField",
+    "Mathlib.NumberTheory.LSeries.Convergence",
+    "Mathlib.NumberTheory.LSeries.Injectivity",
+    "Mathlib.NumberTheory.NumberField.ClassNumber",
+    "Mathlib.NumberTheory.NumberField.Units.DirichletTheorem",
+    "Mathlib.Order.Basic",
+    "Mathlib.RingTheory.DedekindDomain.Factorization",
+    "Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing",
+    "Mathlib.RingTheory.DedekindDomain.SelmerGroup"
+   ],
+   "scope": "fills the bridge mordellWeil only; does not close BSD (bsdB6, bsdO6, bsdO7, modularidade open)",
+   "verdict": "CERTIFIED_AT_CURRENT_PIN"
+  },
+  {
+   "field": "nsB3",
+   "theorem": "ATK.NSCriterio.criterio",
+   "type": "ATK.Termos.NS.ponteB3 ATK.LigacaoNS.modeloNS",
+   "type_check": "example in gate/BridgeTargets.lean compiled (exit 0)",
+   "category": "PROVA_PRÓPRIA",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "atk_dependencies": [
+    "ATK.Conditional.NavierStokes",
+    "ATK.LigacaoNS",
+    "ATK.NSCampos",
+    "ATK.NSContinua",
+    "ATK.NSCriterio",
+    "ATK.NSDual",
+    "ATK.NSEnergia",
+    "ATK.NSEquacao",
+    "ATK.NSFisico",
+    "ATK.NSFourierBase",
+    "ATK.NSFraca",
+    "ATK.NSFracaF",
+    "ATK.NSLocal",
+    "ATK.NSMaximal",
+    "ATK.NSMild",
+    "ATK.NSPicard",
+    "ATK.NSPlancherel",
+    "ATK.NSRegular",
+    "ATK.NSTeste",
+    "ATK.NSUnico"
+   ],
+   "external_imports": [
+    "Mathlib.Analysis.Calculus.FDeriv.Symmetric",
+    "Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff",
+    "Mathlib.Analysis.Distribution.SchwartzSpace.Basic",
+    "Mathlib.Analysis.Fourier.Convolution",
+    "Mathlib.Analysis.Fourier.LpSpace",
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Analysis.SpecialFunctions.JapaneseBracket",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Integral",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar",
+    "Mathlib.Order.Interval.Set.Defs",
+    "Mathlib.Topology.ContinuousMap.Bounded.Normed",
+    "Mathlib.Topology.MetricSpace.Contracting"
+   ],
+   "scope": "fills the bridge nsB3 only; does not close NS (nsO3 open)",
+   "verdict": "CERTIFIED_AT_CURRENT_PIN"
+  }
+ ],
+ "not_certified_here": {
+  "rh": "needs GRH Main (subDir grh) build; separate run",
+  "others": "11 open fields: no admissible term (docs/FINAL_ROOT_CROSS_TYPE_SEARCH_020.json)"
+ },
+ "final_root": null
+}
