@@ -1,0 +1,178 @@
+{
+  "schema": "final-root.beal-signature-bridges.v1",
+  "status": "PUBLISHED_THEOREMS_NOT_FORMALIZED",
+  "terminal_certificate_issued": false,
+  "source": {
+    "repository": "ShantiDraconis/M-private",
+    "commit": "2fd54d1",
+    "paths": [
+      "universe/out/beal_bridges.json",
+      "universe/out/beal_coverage.json",
+      "universe/bin/beal_coverage.c"
+    ]
+  },
+  "vector": {
+    "o": 1,
+    "o_note": "bridges are published theorems, not kernel-checked here (they need modularity, absent from Mathlib); FERMAT4 is kernel-audited in ATK",
+    "c": {
+      "window": "x, y, z in 3..200",
+      "size": 7762392,
+      "covered_published": 4998350,
+      "residual_published": 2764042,
+      "covered_same_theorems_as_residualfinal_all_orientations": 1949092,
+      "covered_by_residualfinal_predicate": 1303296
+    },
+    "c_note": "exact for the window only; never extrapolated outside it"
+  },
+  "rule": "a triple (x,y,z) is covered when a bijection of the terms (+a^x, +b^y, -c^z), up to a global sign, onto the slots of a bridge equation makes every slot exponent divide its term's exponent, with the slot sign matched whenever the slot exponent is even",
+  "not_used": "BCDF 2019 (x^5+y^5=3z^n, coefficient 3), results under GRH, (2,3,n) families with known solutions",
+  "bridges": [
+    {
+      "bridge": "FERMAT4",
+      "equation": "x^4 - y^4 = z^2",
+      "scope": "no solutions in nonzero integers",
+      "reference": "Fermat (right-triangle theorem)",
+      "o": 3,
+      "evidence": "kernel-audited in ATK (BealCompleto, unconditional part)"
+    },
+    {
+      "bridge": "B2",
+      "equation": "x^n + y^n = z^n",
+      "scope": "n >= 3, no non-trivial primitive solutions",
+      "reference": "Wiles 1995; Taylor-Wiles 1995",
+      "o": 1
+    },
+    {
+      "bridge": "B8-2",
+      "equation": "x^n + y^n = z^2",
+      "scope": "n >= 4, no non-trivial primitive solutions",
+      "reference": "Darmon-Merel 1997; Poonen 1998",
+      "o": 1
+    },
+    {
+      "bridge": "B8-3",
+      "equation": "x^n + y^n = z^3",
+      "scope": "n >= 3, no non-trivial primitive solutions",
+      "reference": "Darmon-Merel 1997; Poonen 1998",
+      "o": 1
+    },
+    {
+      "bridge": "S-2n2n5",
+      "equation": "x^(2n) + y^(2n) = z^5",
+      "scope": "n >= 2",
+      "reference": "Bennett 2006",
+      "o": 1
+    },
+    {
+      "bridge": "S-24n",
+      "equation": "x^2 + y^4 = z^n",
+      "scope": "n >= 4",
+      "reference": "Ellenberg 2004 (n >= 211); Bennett-Ellenberg-Ng, IJNT 6 (2010) 311-338; Bruin",
+      "o": 1
+    },
+    {
+      "bridge": "S-26n",
+      "equation": "x^2 + y^6 = z^n",
+      "scope": "n >= 3",
+      "reference": "Bennett-Chen, Algebra Number Theory 6 (2012) 707-730; Bruin",
+      "o": 1
+    },
+    {
+      "bridge": "S-2n4",
+      "equation": "x^2 + y^n = z^4",
+      "scope": "n >= 4; solved completely, known solution 7^2 + 2^5 = 3^4 gives no Beal triple",
+      "reference": "Bennett-Skinner 2004; Bruin",
+      "o": 1
+    },
+    {
+      "bridge": "S-BCDY",
+      "equation": "(2,n,6), (2,2n,9), (2,2n,10), (2,2n,15), (3,3,2n), (3,6,n), (4,2n,3)",
+      "scope": "no solutions in coprime nonzero integers; (3,6,n) used for n >= 3 only",
+      "reference": "Bennett-Chen-Dahmen-Yazdani, IJNT (2015)",
+      "o": 1
+    },
+    {
+      "bridge": "S-33n",
+      "equation": "x^3 + y^3 = z^n",
+      "scope": "n in {3,4,5,7,11,13} and primes 17 <= n <= 10^9",
+      "reference": "Euler; Bruin 2000 (4, 5); Dahmen (5, 7, 11, 13); Kraus 1998; Chen-Siksek, J. Algebra 322 (2009) 638-656",
+      "o": 1
+    },
+    {
+      "bridge": "S-345",
+      "equation": "x^3 + y^4 + z^5 = 0",
+      "scope": "only trivial primitive solutions (xyz = 0)",
+      "reference": "Siksek-Stoll 2012",
+      "o": 1
+    },
+    {
+      "bridge": "S-55p",
+      "equation": "x^5 + y^5 = z^7, x^5 + y^5 = z^19, x^7 + y^7 = z^5",
+      "scope": "no non-trivial primitive solutions (unconditional; (5,5,11), (5,5,13), (7,7,11) only under GRH, not used)",
+      "reference": "Dahmen-Siksek 2014",
+      "o": 1
+    }
+  ],
+  "families": [
+    {
+      "family": "x^4 - y^4 = z^2 Fermat (right-triangle theorem; kernel-certified in ATK)",
+      "covers": 370000,
+      "covers_alone": 0
+    },
+    {
+      "family": "(n,n,n) n>=3 Wiles; Taylor-Wiles [B2]",
+      "covers": 502314,
+      "covers_alone": 1812
+    },
+    {
+      "family": "(n,n,2) n>=4 Darmon-Merel; Poonen [B8]",
+      "covers": 1285186,
+      "covers_alone": 135045
+    },
+    {
+      "family": "(n,n,3) n>=3 Darmon-Merel; Poonen [B8]",
+      "covers": 990078,
+      "covers_alone": 71620
+    },
+    {
+      "family": "(2n,2n,5) n>=2 Bennett 2006",
+      "covers": 156520,
+      "covers_alone": 305
+    },
+    {
+      "family": "(2,4,n) n>=4 Ellenberg 2004; Bennett-Ellenberg-Ng 2010; Bruin",
+      "covers": 1457800,
+      "covers_alone": 175401
+    },
+    {
+      "family": "(2,6,n) n>=3 Bennett-Chen 2012; Bruin",
+      "covers": 1078110,
+      "covers_alone": 60044
+    },
+    {
+      "family": "(2,n,4) n>=4 Bennett-Skinner 2004; Bruin",
+      "covers": 2292221,
+      "covers_alone": 517328
+    },
+    {
+      "family": "(2,n,6) n>=3, (2,2n,k) k in {9,10,15}, (4,2n,3), (3,6,n) n>=3 Bennett-Chen-Dahmen-Yazdani 2015",
+      "covers": 2718259,
+      "covers_alone": 150002
+    },
+    {
+      "family": "(3,3,n) n in {3,4,5,7,11,13} and primes 17..1e9: Euler; Bruin 2000; Dahmen; Kraus 1998; Chen-Siksek 2009",
+      "covers": 2012472,
+      "covers_alone": 300567
+    },
+    {
+      "family": "x^3+y^4+z^5=0 Siksek-Stoll 2012",
+      "covers": 711588,
+      "covers_alone": 48802
+    },
+    {
+      "family": "(5,5,7), (5,5,19), (7,7,5) Dahmen-Siksek 2014",
+      "covers": 235543,
+      "covers_alone": 31434
+    }
+  ]
+}
