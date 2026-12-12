@@ -1,0 +1,2548 @@
+{
+  "records": [
+    {
+      "path": "atk-kernel/ATK/CookLevinBase.lean",
+      "line": 253,
+      "name": "passoA_iter_parada",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4cccebd80f9bb3553d937c5a613e28b3491d7742",
+      "statement": "theorem passoA_iter_parada (c : TM2.Cfg Γ Λ σ) (h : c.l = none) : ∀ n, (passoA M)^[n] c = c",
+      "binders": [
+        {
+          "text": "(c : TM2.Cfg Γ Λ σ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h : c.l = none)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ n, (passoA M)^[n] c = c",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 66
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinBase.lean",
+      "line": 258,
+      "name": "iter_some",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4cccebd80f9bb3553d937c5a613e28b3491d7742",
+      "statement": "theorem iter_some (c : TM2.Cfg Γ Λ σ) : ∀ (n : ℕ) (d : TM2.Cfg Γ Λ σ),\n    (flip bind (TM2.step M))^[n] (some c) = some d → (passoA M)^[n] c = d\n  | 0, d, h => by simpa using h\n  | n + 1, d, h => by\n    rw [Function.iterate_succ_apply'] at h\n    rw [Function.iterate_succ_apply']\n    rcases he : (flip bind (TM2.step M))^[n] (some c) with _ | e\n    · rw [he] at h; simp [flip] at h\n    · rw [he] at h\n      rw [iter_some c n e he]\n      have h' : TM2.step M e = some d ",
+      "binders": [
+        {
+          "text": "(c : TM2.Cfg Γ Λ σ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (n : ℕ) (d : TM2.Cfg Γ Λ σ),\n    (flip bind (TM2.step M))^[n] (some c) = some d → (passoA M)^[n] c = d\n  | 0, d, h => by simpa using h\n  | n + 1, d, h => by\n    rw [Function.iterate_succ_apply'] at h\n    rw [Function.iterate_succ_apply']\n    rcases he : (flip bind (TM2.step M))^[n] (some c) with _ | e\n    · rw [he] at h; simp [flip] at h\n    · rw [he] at h\n      rw [iter_some c n e he]\n      have h' : TM2.step M e = some d",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 40
+        },
+        {
+          "token": "→",
+          "offset": 122
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinBase.lean",
+      "line": 273,
+      "name": "acolchoada_de_evals",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4cccebd80f9bb3553d937c5a613e28b3491d7742",
+      "statement": "theorem acolchoada_de_evals (c h : TM2.Cfg Γ Λ σ) (hl : h.l = none) (n T : ℕ) (hn : n ≤ T)\n    (he : (flip bind (TM2.step M))^[n] (some c) = some h) : (passoA M)^[T] c = h ",
+      "binders": [
+        {
+          "text": "(c h : TM2.Cfg Γ Λ σ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hl : h.l = none)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(n T : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hn : n ≤ T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(TM2.step M)",
+          "kind": "explicit"
+        },
+        {
+          "text": "[n]",
+          "kind": "instance"
+        },
+        {
+          "text": "(some c)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(passoA M)^[T] c = h",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinBase.lean",
+      "line": 284,
+      "name": "eval_mono",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4cccebd80f9bb3553d937c5a613e28b3491d7742",
+      "statement": "theorem eval_mono (p : ℕ[X]) {m n : ℕ} (h : m ≤ n) : p.eval m ≤ p.eval n ",
+      "binders": [
+        {
+          "text": "(p : ℕ[X])",
+          "kind": "explicit"
+        },
+        {
+          "text": "{m n : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : m ≤ n)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "p.eval m ≤ p.eval n",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinBase.lean",
+      "line": 289,
+      "name": "cota",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4cccebd80f9bb3553d937c5a613e28b3491d7742",
+      "statement": "theorem cota (p : ℕ[X]) : ∀ n, p.eval n ≤ p.eval 1 * (n + 1) ^ p.natDegree ",
+      "binders": [
+        {
+          "text": "(p : ℕ[X])",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ n, p.eval n ≤ p.eval 1 * (n + 1) ^ p.natDegree",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 26
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinBase.lean",
+      "line": 299,
+      "name": "teste_prof_sat",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4cccebd80f9bb3553d937c5a613e28b3491d7742",
+      "statement": "theorem teste_prof_sat : ∀ l, prof (ATK.SATemNP.prog l) ≤ 2 ",
+      "binders": [],
+      "conclusion_candidate": "∀ l, prof (ATK.SATemNP.prog l) ≤ 2",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 25
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinBase.lean",
+      "line": 302,
+      "name": "teste_emp_sat",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4cccebd80f9bb3553d937c5a613e28b3491d7742",
+      "statement": "theorem teste_emp_sat : ∀ l, emp (ATK.SATemNP.prog l) ≤ 2 ",
+      "binders": [],
+      "conclusion_candidate": "∀ l, emp (ATK.SATemNP.prog l) ≤ 2",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 24
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinBase.lean",
+      "line": 306,
+      "name": "teste_topo_sat",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4cccebd80f9bb3553d937c5a613e28b3491d7742",
+      "statement": "theorem teste_topo_sat (l : ATK.SATemNP.Lb) (v : ATK.SATemNP.Sg)\n    (S : ATK.SATemNP.Pk → List Bool) :\n    stepAux (ATK.SATemNP.prog l) v S =\n      ⟨(stepAux (ATK.SATemNP.prog l) v (fun k => (S k).take 2)).l,\n        (stepAux (ATK.SATemNP.prog l) v (fun k => (S k).take 2)).var,\n        fun k => (stepAux (ATK.SATemNP.prog l) v (fun k => (S k).take 2)).stk k ++ (S k).drop 2⟩ ",
+      "binders": [
+        {
+          "text": "(l : ATK.SATemNP.Lb)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(v : ATK.SATemNP.Sg)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(S : ATK.SATemNP.Pk → List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "stepAux (ATK.SATemNP.prog l) v S =\n      ⟨(stepAux (ATK.SATemNP.prog l) v (fun k => (S k).take 2)).l,\n        (stepAux (ATK.SATemNP.prog l) v (fun k => (S k).take 2)).var,\n        fun k => (stepAux (ATK.SATemNP.prog l) v (fun k => (S k).take 2)).stk k ++ (S k).drop 2⟩",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 89
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFracaF.lean",
+      "line": 26,
+      "name": "dX_fatia_eq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1a93a58fe651ee71856427881a9362cb946f2338",
+      "statement": "theorem dX_fatia_eq {T : ℝ} {U : E3 × ℝ → E3} (hU : ContDiffOn ℝ ∞ U (univ ×ˢ Ico 0 T))\n    {x : E3} {s : ℝ} (hs : s ∈ Ico 0 T) (j : Fin 3) :\n    dX j (fatia U s) x = fderivWithin ℝ U ((univ : Set E3) ×ˢ Ico 0 T) (x, s) (e j, 0) ",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{U : E3 × ℝ → E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(univ ×ˢ Ico 0 T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{x : E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{s : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hs : s ∈ Ico 0 T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "dX j (fatia U s) x = fderivWithin ℝ U ((univ : Set E3) ×ˢ Ico 0 T) (x, s) (e j, 0)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 40
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFracaF.lean",
+      "line": 41,
+      "name": "continuousOn_dX_fatia",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1a93a58fe651ee71856427881a9362cb946f2338",
+      "statement": "theorem continuousOn_dX_fatia {T : ℝ} {U : E3 × ℝ → E3}\n    (hU : ContDiffOn ℝ ∞ U (univ ×ˢ Ico 0 T)) (j : Fin 3) :\n    ContinuousOn (fun z : E3 × ℝ => dX j (fatia U z.2) z.1) (univ ×ˢ Ico 0 T) ",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{U : E3 × ℝ → E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(univ ×ˢ Ico 0 T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ContinuousOn (fun z : E3 × ℝ => dX j (fatia U z.2) z.1) (univ ×ˢ Ico 0 T)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 50
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFracaF.lean",
+      "line": 49,
+      "name": "aesm_slice_integral",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1a93a58fe651ee71856427881a9362cb946f2338",
+      "statement": "theorem aesm_slice_integral {τ t : ℝ} (ht0 : 0 ≤ t) (htτ : t ≤ τ) {F : E3 × ℝ → ℝ}\n    (hF : ContinuousOn F (univ ×ˢ Icc 0 τ)) :\n    AEStronglyMeasurable (fun s => ∫ x, F (x, s)) (volume.restrict (Ι 0 t)) ",
+      "binders": [
+        {
+          "text": "{τ t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht0 : 0 ≤ t)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(htτ : t ≤ τ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{F : E3 × ℝ → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(univ ×ˢ Icc 0 τ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "AEStronglyMeasurable (fun s => ∫ x, F (x, s)) (volume.restrict (Ι 0 t))",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 78
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFracaF.lean",
+      "line": 67,
+      "name": "dc_L2",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1a93a58fe651ee71856427881a9362cb946f2338",
+      "statement": "theorem dc_L2 {a : E3 → E3} (ha : Continuous a) (ha2 : Integrable fun x => ‖a x‖ ^ 2)\n    {f : ℕ → E3 → E3} {g : E3 → E3} (hf : ∀ n, Continuous (f n))\n    (hlim : ∀ x, Tendsto (fun n => f n x) atTop (𝓝 (g x))) {D : E3 → ℝ} (hD : L2B D)\n    (hb : ∀ n x, ‖f n x‖ ≤ D x) :\n    Tendsto (fun n => ∫ x, inner ℝ (a x) (f n x)) atTop (𝓝 (∫ x, inner ℝ (a x) (g x))) ",
+      "binders": [
+        {
+          "text": "{a : E3 → E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ha : Continuous a)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ha2 : Integrable fun x => ‖a x‖ ^ 2)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{f : ℕ → E3 → E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{g : E3 → E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(f n)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(fun n => f n x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(g x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{D : E3 → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hD : L2B D)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hb : ∀ n x, ‖f n x‖ ≤ D x)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Tendsto (fun n => ∫ x, inner ℝ (a x) (f n x)) atTop (𝓝 (∫ x, inner ℝ (a x) (g x)))",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 22
+        },
+        {
+          "token": "→",
+          "offset": 97
+        },
+        {
+          "token": "→",
+          "offset": 102
+        },
+        {
+          "token": "→",
+          "offset": 116
+        },
+        {
+          "token": "∀",
+          "offset": 128
+        },
+        {
+          "token": "∀",
+          "offset": 163
+        },
+        {
+          "token": "→",
+          "offset": 219
+        },
+        {
+          "token": "∀",
+          "offset": 247
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFracaF.lean",
+      "line": 86,
+      "name": "dc_L1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1a93a58fe651ee71856427881a9362cb946f2338",
+      "statement": "theorem dc_L1 {a : E3 → E3} (ha : Continuous a) (ha1 : Integrable fun x => ‖a x‖)\n    {f : ℕ → E3 → E3} {g : E3 → E3} (hf : ∀ n, Continuous (f n))\n    (hlim : ∀ x, Tendsto (fun n => f n x) atTop (𝓝 (g x))) {B : ℝ}\n    (hb : ∀ n x, ‖f n x‖ ≤ B) :\n    Tendsto (fun n => ∫ x, inner ℝ (a x) (f n x)) atTop (𝓝 (∫ x, inner ℝ (a x) (g x))) ",
+      "binders": [
+        {
+          "text": "{a : E3 → E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ha : Continuous a)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ha1 : Integrable fun x => ‖a x‖)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{f : ℕ → E3 → E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{g : E3 → E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(f n)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(fun n => f n x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(g x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{B : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hb : ∀ n x, ‖f n x‖ ≤ B)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Tendsto (fun n => ∫ x, inner ℝ (a x) (f n x)) atTop (𝓝 (∫ x, inner ℝ (a x) (g x)))",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 22
+        },
+        {
+          "token": "→",
+          "offset": 93
+        },
+        {
+          "token": "→",
+          "offset": 98
+        },
+        {
+          "token": "→",
+          "offset": 112
+        },
+        {
+          "token": "∀",
+          "offset": 124
+        },
+        {
+          "token": "∀",
+          "offset": 159
+        },
+        {
+          "token": "∀",
+          "offset": 225
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFracaF.lean",
+      "line": 100,
+      "name": "sol_bounds",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1a93a58fe651ee71856427881a9362cb946f2338",
+      "statement": "theorem sol_bounds {ν T : ℝ} {u₀ : E3 → E3} {U : E3 × ℝ → E3} {P : E3 × ℝ → ℝ}\n    (hS : SolucaoLocal ν u₀ T U P) {τ : ℝ} (hτ : τ < T) :\n    ∃ C, ∀ s ∈ Icc 0 τ, ((Integrable fun x => ‖U (x, s)‖ ^ 2) ∧ ∫ x, ‖U (x, s)‖ ^ 2 ≤ C) ∧\n      ∀ j, (Integrable fun x => ‖dX j (fatia U s) x‖ ^ 2) ∧\n        ∫ x, ‖dX j (fatia U s) x‖ ^ 2 ≤ C ",
+      "binders": [
+        {
+          "text": "{ν T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{u₀ : E3 → E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{U : E3 × ℝ → E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{P : E3 × ℝ → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hS : SolucaoLocal ν u₀ T U P)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{τ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hτ : τ < T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ C, ∀ s ∈ Icc 0 τ, ((Integrable fun x => ‖U (x, s)‖ ^ 2) ∧ ∫ x, ‖U (x, s)‖ ^ 2 ≤ C) ∧\n      ∀ j, (Integrable fun x => ‖dX j (fatia U s) x‖ ^ 2) ∧\n        ∫ x, ‖dX j (fatia U s) x‖ ^ 2 ≤ C",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 38
+        },
+        {
+          "token": "→",
+          "offset": 56
+        },
+        {
+          "token": "→",
+          "offset": 74
+        },
+        {
+          "token": "∃",
+          "offset": 141
+        },
+        {
+          "token": "∀",
+          "offset": 146
+        },
+        {
+          "token": "∀",
+          "offset": 234
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFracaF.lean",
+      "line": 120,
+      "name": "abs_coord_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1a93a58fe651ee71856427881a9362cb946f2338",
+      "statement": "theorem abs_coord_le (x : E3) (i : Fin 3) : |x i| ≤ ‖x‖ ",
+      "binders": [
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(i : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "|x i| ≤ ‖x‖",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFracaF.lean",
+      "line": 130,
+      "name": "aesm_Fw",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1a93a58fe651ee71856427881a9362cb946f2338",
+      "statement": "theorem aesm_Fw (hS : SolucaoLocal ν u₀ T U P) {τ : ℝ} (hτ : τ < T) {t : ℝ} (ht : t ∈ Icc 0 τ)\n    {φ : E3 → E3} (hdφ : ∀ j, Continuous (dX j φ)) :\n    AEStronglyMeasurable (Fw ν U φ) (volume.restrict (Ι 0 t)) ",
+      "binders": [
+        {
+          "text": "(hS : SolucaoLocal ν u₀ T U P)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{τ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hτ : τ < T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ∈ Icc 0 τ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{φ : E3 → E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(dX j φ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "AEStronglyMeasurable (Fw ν U φ) (volume.restrict (Ι 0 t))",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 107
+        },
+        {
+          "token": "∀",
+          "offset": 120
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFracaF.lean",
+      "line": 162,
+      "name": "fraca_fourier",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1a93a58fe651ee71856427881a9362cb946f2338",
+      "statement": "theorem fraca_fourier {ν T : ℝ} {u₀ : E3 → E3} {U : E3 × ℝ → E3} {P : E3 × ℝ → ℝ}\n    (hS : SolucaoLocal ν u₀ T U P) {τ : ℝ} (hτ : τ < T) {h : E3 → C3} (hh : Teste h)\n    {t : ℝ} (ht : t ∈ Icc 0 τ) :\n    (∫ x, inner ℝ (U (x, t)) (R0 h x)) - ∫ x, inner ℝ (u₀ x) (R0 h x) =\n      ∫ s in (0 : ℝ)..t, Fw ν U (R0 h) s ",
+      "binders": [
+        {
+          "text": "{ν T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{u₀ : E3 → E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{U : E3 × ℝ → E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{P : E3 × ℝ → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hS : SolucaoLocal ν u₀ T U P)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{τ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hτ : τ < T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ∈ Icc 0 τ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(∫ x, inner ℝ (U (x, t)) (R0 h x)) - ∫ x, inner ℝ (u₀ x) (R0 h x) =\n      ∫ s in (0 : ℝ)..t, Fw ν U (R0 h) s",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 41
+        },
+        {
+          "token": "→",
+          "offset": 59
+        },
+        {
+          "token": "→",
+          "offset": 77
+        },
+        {
+          "token": "→",
+          "offset": 146
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/BoundaryAtoms.lean",
+      "line": 42,
+      "name": "boundaryAtom_nonempty",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "53f0aadced7c97ee75d80dcb71ad96504de0e60a",
+      "statement": "theorem boundaryAtom_nonempty (p : ProblemId) :\n    Nonempty (BoundaryAtom p) ",
+      "binders": [
+        {
+          "text": "(p : ProblemId)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Nonempty (BoundaryAtom p)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/BoundaryAtoms.lean",
+      "line": 60,
+      "name": "unconditionalFormalInhabitantCount_eq_seven",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "53f0aadced7c97ee75d80dcb71ad96504de0e60a",
+      "statement": "theorem unconditionalFormalInhabitantCount_eq_seven :\n    unconditionalFormalInhabitantCount = 7 ",
+      "binders": [],
+      "conclusion_candidate": "unconditionalFormalInhabitantCount = 7",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/BoundaryAtoms.lean",
+      "line": 78,
+      "name": "interpretedBoundary_nonempty",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "53f0aadced7c97ee75d80dcb71ad96504de0e60a",
+      "statement": "theorem interpretedBoundary_nonempty\n    {p : ProblemId} {Target : Sort u}\n    (I : BoundaryInterpretation p Target) :\n    Nonempty Target ",
+      "binders": [
+        {
+          "text": "{p : ProblemId}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{Target : Sort u}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(I : BoundaryInterpretation p Target)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Nonempty Target",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/BoundaryAtoms.lean",
+      "line": 89,
+      "name": "nonempty_boundaryInterpretation_iff_nonempty_target",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "53f0aadced7c97ee75d80dcb71ad96504de0e60a",
+      "statement": "theorem nonempty_boundaryInterpretation_iff_nonempty_target\n    {p : ProblemId} {Target : Sort u} :\n    Nonempty (BoundaryInterpretation p Target) ↔ Nonempty Target ",
+      "binders": [
+        {
+          "text": "{p : ProblemId}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{Target : Sort u}",
+          "kind": "implicit"
+        }
+      ],
+      "conclusion_candidate": "Nonempty (BoundaryInterpretation p Target) ↔ Nonempty Target",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 147
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealResidual.lean",
+      "line": 28,
+      "name": "sem_solucao_mdc",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bdfaf6ade8cf1498d0dcdb25fcbc1631cc5c78dc",
+      "statement": "theorem sem_solucao_mdc {a b c x y z : ℕ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)\n    (h : 3 ∣ Nat.gcd x (Nat.gcd y z) ∨ 4 ∣ Nat.gcd x (Nat.gcd y z)) :\n    a ^ x + b ^ y ≠ c ^ z ",
+      "binders": [
+        {
+          "text": "{a b c x y z : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ha : 0 < a)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hb : 0 < b)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hc : 0 < c)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(Nat.gcd y z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(Nat.gcd y z)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "a ^ x + b ^ y ≠ c ^ z",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealResidual.lean",
+      "line": 41,
+      "name": "beal_iff_residual",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bdfaf6ade8cf1498d0dcdb25fcbc1631cc5c78dc",
+      "statement": "theorem beal_iff_residual : BealConjecture ↔ ExclusaoResidual ",
+      "binders": [],
+      "conclusion_candidate": "BealConjecture ↔ ExclusaoResidual",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 43
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealResidual.lean",
+      "line": 58,
+      "name": "residual_iff_pairwise",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bdfaf6ade8cf1498d0dcdb25fcbc1631cc5c78dc",
+      "statement": "theorem residual_iff_pairwise : ExclusaoResidual ↔ ExclusaoResidualPairwise ",
+      "binders": [],
+      "conclusion_candidate": "ExclusaoResidual ↔ ExclusaoResidualPairwise",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 49
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealResidual.lean",
+      "line": 68,
+      "name": "beal_iff_residual_pairwise",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bdfaf6ade8cf1498d0dcdb25fcbc1631cc5c78dc",
+      "statement": "theorem beal_iff_residual_pairwise : BealConjecture ↔ ExclusaoResidualPairwise ",
+      "binders": [],
+      "conclusion_candidate": "BealConjecture ↔ ExclusaoResidualPairwise",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 52
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealResidual.lean",
+      "line": 72,
+      "name": "exemplo_residual",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bdfaf6ade8cf1498d0dcdb25fcbc1631cc5c78dc",
+      "statement": "theorem exemplo_residual : ¬ 3 ∣ Nat.gcd 10 (Nat.gcd 14 22) ∧ ¬ 4 ∣ Nat.gcd 10 (Nat.gcd 14 22) ",
+      "binders": [],
+      "conclusion_candidate": "¬ 3 ∣ Nat.gcd 10 (Nat.gcd 14 22) ∧ ¬ 4 ∣ Nat.gcd 10 (Nat.gcd 14 22)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 38,
+      "name": "deBits_bits",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem deBits_bits (n : ℕ) : deBits n.bits = n ",
+      "binders": [
+        {
+          "text": "(n : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "deBits n.bits = n",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 43,
+      "name": "canonica_bits",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem canonica_bits (n : ℕ) : Canonica n.bits ",
+      "binders": [
+        {
+          "text": "(n : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Canonica n.bits",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 61,
+      "name": "deBits_ne_zero",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem deBits_ne_zero {l : List Bool} (hl : l ≠ []) (hc : Canonica l) : deBits l ≠ 0 ",
+      "binders": [
+        {
+          "text": "{l : List Bool}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hl : l ≠ [])",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hc : Canonica l)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "deBits l ≠ 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 74,
+      "name": "bits_deBits",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem bits_deBits {l : List Bool} (hc : Canonica l) : (deBits l).bits = l ",
+      "binders": [
+        {
+          "text": "{l : List Bool}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hc : Canonica l)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(deBits l).bits = l",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 132,
+      "name": "ftr_ec",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem ftr_ec (b : Bool) : ∀ (bs W T : List Bool),\n    ftr b .ec (bs.flatMap simb ++ [true, false] ++ W) T =\n      ftr b .e0 W ((bs.flatMap simb ++ [true, false]).reverse ++ T)\n  | [], W, T => by simp [ftr]\n  | c :: bs, W, T => by\n    have ih ",
+      "binders": [
+        {
+          "text": "(b : Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (bs W T : List Bool),\n    ftr b .ec (bs.flatMap simb ++ [true, false] ++ W) T =\n      ftr b .e0 W ((bs.flatMap simb ++ [true, false]).reverse ++ T)\n  | [], W, T => by simp [ftr]\n  | c :: bs, W, T => by\n    have ih",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 28
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 143,
+      "name": "ftr_es",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem ftr_es (b : Bool) : ∀ (bs W T : List Bool),\n    ftr b .es (bs.flatMap simb ++ [true, false] ++ W) T = ftr b .e0 W T\n  | [], W, T => by simp [ftr]\n  | c :: bs, W, T => by\n    have ih ",
+      "binders": [
+        {
+          "text": "(b : Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (bs W T : List Bool),\n    ftr b .es (bs.flatMap simb ++ [true, false] ++ W) T = ftr b .e0 W T\n  | [], W, T => by simp [ftr]\n  | c :: bs, W, T => by\n    have ih",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 28
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 152,
+      "name": "ftr_cod",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem ftr_cod (b : Bool) : ∀ (E : List Entrada) (W T : List Bool),\n    ftr b .e0 (codEntradas E ++ W) T = ftr b .e0 W ((codEntradas (filtE b E)).reverse ++ T)\n  | [], W, T => by simp [codEntradas, filtE]\n  | (bits, v) :: E, W, T => by\n    rcases bits with _ | ⟨c, bs⟩\n    · have ih ",
+      "binders": [
+        {
+          "text": "(b : Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (E : List Entrada) (W T : List Bool),\n    ftr b .e0 (codEntradas E ++ W) T = ftr b .e0 W ((codEntradas (filtE b E)).reverse ++ T)\n  | [], W, T => by simp [codEntradas, filtE]\n  | (bits, v) :: E, W, T => by\n    rcases bits with _ | ⟨c, bs⟩\n    · have ih",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 29
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 185,
+      "name": "filt_cod",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem filt_cod (b : Bool) (E : List Entrada) : filt b (codEntradas E) = codEntradas (filtE b E) ",
+      "binders": [
+        {
+          "text": "(b : Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(E : List Entrada)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "filt b (codEntradas E) = codEntradas (filtE b E)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 191,
+      "name": "filts_cod",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem filts_cod : ∀ (bs : List Bool) (E : List Entrada),\n    filts bs (codEntradas E) = codEntradas (filtsE bs E)",
+      "binders": [],
+      "conclusion_candidate": "∀ (bs : List Bool) (E : List Entrada),\n    filts bs (codEntradas E) = codEntradas (filtsE bs E)",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 20
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 199,
+      "name": "mem_filtE",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem mem_filtE (b : Bool) (E : List Entrada) (e : Entrada) :\n    e ∈ filtE b E ↔ (b :: e.1, e.2) ∈ E ",
+      "binders": [
+        {
+          "text": "(b : Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(E : List Entrada)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(e : Entrada)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "e ∈ filtE b E ↔ (b :: e.1, e.2) ∈ E",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 82
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 214,
+      "name": "mem_filtsE",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem mem_filtsE : ∀ (bs : List Bool) (E : List Entrada) (e : Entrada),\n    e ∈ filtsE bs E ↔ (bs ++ e.1, e.2) ∈ E\n  | [], E, e => by simp [filtsE]\n  | b :: bs, E, e => by\n    have ih ",
+      "binders": [],
+      "conclusion_candidate": "∀ (bs : List Bool) (E : List Entrada) (e : Entrada),\n    e ∈ filtsE bs E ↔ (bs ++ e.1, e.2) ∈ E\n  | [], E, e => by simp [filtsE]\n  | b :: bs, E, e => by\n    have ih",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 21
+        },
+        {
+          "token": "↔",
+          "offset": 94
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 244,
+      "name": "lk_ls",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem lk_ls : ∀ (bs W : List Bool), lk .ls (bs.flatMap simb ++ [true, false] ++ W) = lk .l0 W\n  | [], W => by simp [lk]\n  | c :: bs, W => by\n    have ih ",
+      "binders": [],
+      "conclusion_candidate": "∀ (bs W : List Bool), lk .ls (bs.flatMap simb ++ [true, false] ++ W) = lk .l0 W\n  | [], W => by simp [lk]\n  | c :: bs, W => by\n    have ih",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 16
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 252,
+      "name": "lk_cod",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem lk_cod : ∀ E : List Entrada, (lk .l0 (codEntradas E)).1 = lookupE E\n  | [] => by simp [codEntradas, lk, lookupE]\n  | (bits, v) :: E => by\n    rcases bits with _ | ⟨c, bs⟩\n    · simp [codEntradas, codEntrada, lk, lookupE]\n    · have ih ",
+      "binders": [],
+      "conclusion_candidate": "∀ E : List Entrada, (lk .l0 (codEntradas E)).1 = lookupE E\n  | [] => by simp [codEntradas, lk, lookupE]\n  | (bits, v) :: E => by\n    rcases bits with _ | ⟨c, bs⟩\n    · simp [codEntradas, codEntrada, lk, lookupE]\n    · have ih",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 17
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 266,
+      "name": "lookupE_eq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem lookupE_eq {v : Bool} : ∀ {E : List Entrada}, (∃ e ∈ E, e.1 = []) →\n    (∀ e ∈ E, e.1 = [] → e.2 = v) → lookupE E = some v",
+      "binders": [
+        {
+          "text": "{v : Bool}",
+          "kind": "implicit"
+        }
+      ],
+      "conclusion_candidate": "∀ {E : List Entrada}, (∃ e ∈ E, e.1 = []) →\n    (∀ e ∈ E, e.1 = [] → e.2 = v) → lookupE E = some v",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 32
+        },
+        {
+          "token": "∃",
+          "offset": 55
+        },
+        {
+          "token": "→",
+          "offset": 74
+        },
+        {
+          "token": "∀",
+          "offset": 81
+        },
+        {
+          "token": "→",
+          "offset": 99
+        },
+        {
+          "token": "→",
+          "offset": 110
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 296,
+      "name": "getLast?_cons_or",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem getLast?_cons_or (c : Bool) (bs : List Bool) :\n    (c :: bs).getLast? = bs.getLast?.or (some c) ",
+      "binders": [
+        {
+          "text": "(c : Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(bs : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(c :: bs).getLast? = bs.getLast?.or (some c)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 304,
+      "name": "acc_lit",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem acc_lit (S : List Bool) (fl : Option Bool) (v : Bool) : ∀ (bs : List Bool) (lb : Option Bool)\n    (W G : List Bool),\n    acc S fl (.p1 v lb W) (bs.flatMap simb ++ [true, false] ++ G) =\n      (!decide (bs.getLast?.or lb = some false) &&\n        acc S (some (fl.getD false || decide ((lk .l0 (filts bs W)).1 = some v))) .p0 G)\n  | [], lb, W, G => by\n    simp only [List.flatMap_nil, List.nil_append, List.cons_append, acc]\n    rfl\n  | c :: bs, lb, W, G => by\n    have ih ",
+      "binders": [
+        {
+          "text": "(S : List Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(fl : Option Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(v : Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (bs : List Bool) (lb : Option Bool)\n    (W G : List Bool),\n    acc S fl (.p1 v lb W) (bs.flatMap simb ++ [true, false] ++ G) =\n      (!decide (bs.getLast?.or lb = some false) &&\n        acc S (some (fl.getD false || decide ((lk .l0 (filts bs W)).1 = some v))) .p0 G)\n  | [], lb, W, G => by\n    simp only [List.flatMap_nil, List.nil_append, List.cons_append, acc]\n    rfl\n  | c :: bs, lb, W, G => by\n    have ih",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 64
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 328,
+      "name": "lb_canon",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem lb_canon (n : ℕ) : (n.bits.getLast?.or none) ≠ some false ",
+      "binders": [
+        {
+          "text": "(n : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(n.bits.getLast?.or none) ≠ some false",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 333,
+      "name": "acc_cla",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem acc_cla (S : List Bool) : ∀ (C : Clausula) (fl : Option Bool) (G : List Bool),\n    acc S fl .p0 (C.flatMap codLiteral ++ G) = acc S (C.foldl (passoFl S) fl) .p0 G\n  | [], fl, G => by simp\n  | ℓ :: C, fl, G => by\n    simp only [List.flatMap_cons, codLiteral, simb, List.cons_append, List.nil_append,\n      List.append_assoc, List.foldl_cons]\n    simp only [acc]\n    have h ",
+      "binders": [
+        {
+          "text": "(S : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (C : Clausula) (fl : Option Bool) (G : List Bool),\n    acc S fl .p0 (C.flatMap codLiteral ++ G) = acc S (C.foldl (passoFl S) fl) .p0 G\n  | [], fl, G => by simp\n  | ℓ :: C, fl, G => by\n    simp only [List.flatMap_cons, codLiteral, simb, List.cons_append, List.nil_append,\n      List.append_assoc, List.foldl_cons]\n    simp only [acc]\n    have h",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 34
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 348,
+      "name": "foldl_passo",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem foldl_passo (S : List Bool) : ∀ (C : Clausula) (fl : Option Bool),\n    C.foldl (passoFl S) fl = if C = [] then fl else some (fl.getD false || C.any (bom S))",
+      "binders": [
+        {
+          "text": "(S : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (C : Clausula) (fl : Option Bool),\n    C.foldl (passoFl S) fl = if C = [] then fl else some (fl.getD false || C.any (bom S))",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 38
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 357,
+      "name": "dec_some",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem dec_some (a : Bool) : decide (some a = some true) = a ",
+      "binders": [
+        {
+          "text": "(a : Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "decide (some a = some true) = a",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 359,
+      "name": "acc_cnf",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem acc_cnf (S : List Bool) : ∀ φ : CNF,\n    acc S none .p0 (codCNF φ) = φ.all fun C => C.any (bom S)\n  | [] => by simp [codCNF, acc]\n  | C :: φ => by\n    simp only [codCNF, List.flatMap_cons, codClausula, List.append_assoc]\n    rw [acc_cla, foldl_passo]\n    have ih ",
+      "binders": [
+        {
+          "text": "(S : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ φ : CNF,\n    acc S none .p0 (codCNF φ) = φ.all fun C => C.any (bom S)\n  | [] => by simp [codCNF, acc]\n  | C :: φ => by\n    simp only [codCNF, List.flatMap_cons, codClausula, List.append_assoc]\n    rw [acc_cla, foldl_passo]\n    have ih",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 34
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 375,
+      "name": "forma",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem forma (S : List Bool) : ∀ (n : ℕ) (G : List Bool), G.length ≤ n →\n    (∀ fl, acc S fl .p0 G = true →\n      (fl = none → ∃ φ : CNF, codCNF φ = G) ∧\n      (fl ≠ none → ∃ (C : Clausula) (φ : CNF), codClausula C ++ codCNF φ = G)) ∧\n    (∀ fl v (pre W : List Bool), acc S fl (.p1 v pre.getLast? W) G = true →\n      ∃ (bs G' : List Bool), G = bs.flatMap simb ++ [true, false] ++ G' ∧ Canonica (pre ++ bs) ∧\n        ∃ fl', fl' ≠ none ∧ acc S fl' .p0 G' = true)\n  | 0, G, hG => by\n    rw [Nat.le_zero, List.length_eq_zero_iff] at hG\n    subst hG\n    refine ⟨fun fl h => ⟨fun _ => ⟨[], rfl⟩, fun hfl => ?_⟩, fun fl v pre W h => ?_⟩\n    · simp [acc] at h; exact absurd h hfl\n    · simp [acc] at h\n  | n + 1, G, hG => by\n    rcases G with _ | ⟨a, _ | ⟨b, G⟩⟩\n    · refine ⟨fun fl h => ⟨fun _ => ⟨[], rfl⟩, fun hfl => ?_⟩, fun fl v pre W h => ?_⟩\n      · simp [acc] at h; exact absurd h hfl\n      · simp [acc] at h\n    · refine ⟨fun fl h => ?_, fun fl v pre W h => ?_⟩\n      · cases a <;> simp [acc] at h\n      · cases a <;> simp [acc] at h\n    · have hG' : G.length ≤ n ",
+      "binders": [
+        {
+          "text": "(S : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (n : ℕ) (G : List Bool), G.length ≤ n →\n    (∀ fl, acc S fl .p0 G = true →\n      (fl = none → ∃ φ : CNF, codCNF φ = G) ∧\n      (fl ≠ none → ∃ (C : Clausula) (φ : CNF), codClausula C ++ codCNF φ = G)) ∧\n    (∀ fl v (pre W : List Bool), acc S fl (.p1 v pre.getLast? W) G = true →\n      ∃ (bs G' : List Bool), G = bs.flatMap simb ++ [true, false] ++ G' ∧ Canonica (pre ++ bs) ∧\n        ∃ fl', fl' ≠ none ∧ acc S fl' .p0 G' = true)\n  | 0, G, hG => by\n    rw [Nat.le_zero, List.length_eq_zero_iff] at hG\n    subst hG\n    refine ⟨fun fl h => ⟨fun _ => ⟨[], rfl⟩, fun hfl => ?_⟩, fun fl v pre W h => ?_⟩\n    · simp [acc] at h; exact absurd h hfl\n    · simp [acc] at h\n  | n + 1, G, hG => by\n    rcases G with _ | ⟨a, _ | ⟨b, G⟩⟩\n    · refine ⟨fun fl h => ⟨fun _ => ⟨[], rfl⟩, fun hfl => ?_⟩, fun fl v pre W h => ?_⟩\n      · simp [acc] at h; exact absurd h hfl\n      · simp [acc] at h\n    · refine ⟨fun fl h => ?_, fun fl v pre W h => ?_⟩\n      · cases a <;> simp [acc] at h\n      · cases a <;> simp [acc] at h\n    · have hG' : G.length ≤ n",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 32
+        },
+        {
+          "token": "→",
+          "offset": 72
+        },
+        {
+          "token": "∀",
+          "offset": 79
+        },
+        {
+          "token": "→",
+          "offset": 107
+        },
+        {
+          "token": "→",
+          "offset": 126
+        },
+        {
+          "token": "∃",
+          "offset": 128
+        },
+        {
+          "token": "→",
+          "offset": 172
+        },
+        {
+          "token": "∃",
+          "offset": 174
+        },
+        {
+          "token": "∀",
+          "offset": 241
+        },
+        {
+          "token": "→",
+          "offset": 310
+        },
+        {
+          "token": "∃",
+          "offset": 318
+        },
+        {
+          "token": "∃",
+          "offset": 417
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 449,
+      "name": "resto_par",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem resto_par (w c : Palavra) : resto (par w c) = c ",
+      "binders": [
+        {
+          "text": "(w c : Palavra)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "resto (par w c) = c",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 456,
+      "name": "resto_length_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem resto_length_le : ∀ x : List Bool, (resto x).length ≤ x.length\n  | a :: b :: r => by\n    simp only [resto, List.length_cons]\n    split_ifs\n    · have ",
+      "binders": [],
+      "conclusion_candidate": "∀ x : List Bool, (resto x).length ≤ x.length\n  | a :: b :: r => by\n    simp only [resto, List.length_cons]\n    split_ifs\n    · have",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 26
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 468,
+      "name": "verif_par",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem verif_par (w c : Palavra) : verif (par w c) = acc c none .p0 w ",
+      "binders": [
+        {
+          "text": "(w c : Palavra)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "verif (par w c) = acc c none .p0 w",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 471,
+      "name": "bits_inj",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem bits_inj {m n : ℕ} (h : m.bits = n.bits) : m = n ",
+      "binders": [
+        {
+          "text": "{m n : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : m.bits = n.bits)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "m = n",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 474,
+      "name": "codEntradas_len",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem codEntradas_len (τ : ℕ → Bool) : ∀ C : Clausula,\n    (codEntradas (C.map fun ℓ => (ℓ.1.bits, τ ℓ.1))).length = (C.flatMap codLiteral).length\n  | [] => by simp [codEntradas]\n  | ℓ :: C => by\n    have ",
+      "binders": [
+        {
+          "text": "(τ : ℕ → Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ C : Clausula,\n    (codEntradas (C.map fun ℓ => (ℓ.1.bits, τ ℓ.1))).length = (C.flatMap codLiteral).length\n  | [] => by simp [codEntradas]\n  | ℓ :: C => by\n    have",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 31
+        },
+        {
+          "token": "∀",
+          "offset": 41
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 482,
+      "name": "len_cert",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem len_cert (τ : ℕ → Bool) : ∀ φ : CNF,\n    (codEntradas (φ.flatMap fun C => C.map fun ℓ => (ℓ.1.bits, τ ℓ.1))).length ≤ (codCNF φ).length\n  | [] => by simp [codEntradas, codCNF]\n  | C :: φ => by\n    have ih ",
+      "binders": [
+        {
+          "text": "(τ : ℕ → Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ φ : CNF,\n    (codEntradas (φ.flatMap fun C => C.map fun ℓ => (ℓ.1.bits, τ ℓ.1))).length ≤ (codCNF φ).length\n  | [] => by simp [codEntradas, codCNF]\n  | C :: φ => by\n    have ih",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 24
+        },
+        {
+          "token": "∀",
+          "offset": 34
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 493,
+      "name": "sat_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem sat_iff (w : Palavra) :\n    w ∈ SAT ↔ ∃ c : Palavra, c.length ≤ w.length ∧ acc c none .p0 w = true ",
+      "binders": [
+        {
+          "text": "(w : Palavra)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "w ∈ SAT ↔ ∃ c : Palavra, c.length ≤ w.length ∧ acc c none .p0 w = true",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 44
+        },
+        {
+          "token": "∃",
+          "offset": 46
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 659,
+      "name": "stp_cf",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem stp_cf (l : Lb) (st : St) (s g w t : List Bool) :\n    stp (cf l st s g w t) = some (TM2.stepAux (prog l) (none, none, st) (stks s g w t)) ",
+      "binders": [
+        {
+          "text": "(l : Lb)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(st : St)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(s g w t : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "stp (cf l st s g w t) = some (TM2.stepAux (prog l) (none, none, st) (stks s g w t))",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 667,
+      "name": "rd2_bit",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem rd2_bit {x : Bool} {W : List Bool} (h : S k = false :: x :: W) :\n    TM2.stepAux (rd2 k bit fim fc mau) (none, none, st) S =\n      TM2.stepAux (bit x) (some false, some x, st) (update S k W) ",
+      "binders": [
+        {
+          "text": "{x : Bool}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{W : List Bool}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : S k = false :: x :: W)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "TM2.stepAux (rd2 k bit fim fc mau) (none, none, st) S =\n      TM2.stepAux (bit x) (some false, some x, st) (update S k W)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 672,
+      "name": "rd2_fim",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem rd2_fim {W : List Bool} (h : S k = true :: false :: W) :\n    TM2.stepAux (rd2 k bit fim fc mau) (none, none, st) S =\n      TM2.stepAux fim (some true, some false, st) (update S k W) ",
+      "binders": [
+        {
+          "text": "{W : List Bool}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : S k = true :: false :: W)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "TM2.stepAux (rd2 k bit fim fc mau) (none, none, st) S =\n      TM2.stepAux fim (some true, some false, st) (update S k W)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 677,
+      "name": "rd2_fc",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem rd2_fc {W : List Bool} (h : S k = true :: true :: W) :\n    TM2.stepAux (rd2 k bit fim fc mau) (none, none, st) S =\n      TM2.stepAux fc (some true, some true, st) (update S k W) ",
+      "binders": [
+        {
+          "text": "{W : List Bool}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : S k = true :: true :: W)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "TM2.stepAux (rd2 k bit fim fc mau) (none, none, st) S =\n      TM2.stepAux fc (some true, some true, st) (update S k W)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 682,
+      "name": "rd2_nil",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem rd2_nil (h : S k = []) :\n    TM2.stepAux (rd2 k bit fim fc mau) (none, none, st) S =\n      TM2.stepAux mau (none, none, st) (update S k []) ",
+      "binders": [
+        {
+          "text": "(h : S k = [])",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "TM2.stepAux (rd2 k bit fim fc mau) (none, none, st) S =\n      TM2.stepAux mau (none, none, st) (update S k [])",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 687,
+      "name": "rd2_one",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem rd2_one {a : Bool} (h : S k = [a]) :\n    TM2.stepAux (rd2 k bit fim fc mau) (none, none, st) S =\n      TM2.stepAux mau (some a, none, st) (update S k []) ",
+      "binders": [
+        {
+          "text": "{a : Bool}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : S k = [a])",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "TM2.stepAux (rd2 k bit fim fc mau) (none, none, st) S =\n      TM2.stepAux mau (some a, none, st) (update S k [])",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 699,
+      "name": "Run.refl",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem Run.refl (c : Cf) : Run c c 0 ",
+      "binders": [
+        {
+          "text": "(c : Cf)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Run c c 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 701,
+      "name": "Run.trans",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem Run.trans {c₁ c₂ c₃ : Cf} {B₁ B₂ : ℕ} (h₁ : Run c₁ c₂ B₁) (h₂ : Run c₂ c₃ B₂) :\n    Run c₁ c₃ (B₁ + B₂) ",
+      "binders": [
+        {
+          "text": "{c₁ c₂ c₃ : Cf}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{B₁ B₂ : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h₁ : Run c₁ c₂ B₁)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h₂ : Run c₂ c₃ B₂)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Run c₁ c₃ (B₁ + B₂)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 707,
+      "name": "Run.mono",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem Run.mono {c c' : Cf} {B B' : ℕ} (h : Run c c' B) (hB : B ≤ B') : Run c c' B' ",
+      "binders": [
+        {
+          "text": "{c c' : Cf}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{B B' : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : Run c c' B)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hB : B ≤ B')",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Run c c' B'",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 711,
+      "name": "Run.passo",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem Run.passo {c c' c'' : Cf} {B : ℕ} (h : stp c = some c') (h' : Run c' c'' B) :\n    Run c c'' (B + 1) ",
+      "binders": [
+        {
+          "text": "{c c' c'' : Cf}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{B : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : stp c = some c')",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h' : Run c' c'' B)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Run c c'' (B + 1)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 716,
+      "name": "Run.um",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem Run.um {c c' : Cf} (h : stp c = some c') : Run c c' 1 ",
+      "binders": [
+        {
+          "text": "{c c' : Cf}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : stp c = some c')",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Run c c' 1",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 724,
+      "name": "runU",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem runU (G W : List Bool) : ∀ x T : List Bool,\n    Run (cf .U st x G W T) (cf .R st (resto x) G W ((dec x).reverse ++ T)) (x.length + 1)\n  | a :: b :: r, T => by\n    by_cases h : a = b\n    · subst h\n      have hs : stp (cf .U st (a :: a :: r) G W T) = some (cf .U st r G W (a :: T)) ",
+      "binders": [
+        {
+          "text": "(G W : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ x T : List Bool,\n    Run (cf .U st x G W T) (cf .R st (resto x) G W ((dec x).reverse ++ T)) (x.length + 1)\n  | a :: b :: r, T => by\n    by_cases h : a = b\n    · subst h\n      have hs : stp (cf .U st (a :: a :: r) G W T) = some (cf .U st r G W (a :: T))",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 33
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 749,
+      "name": "runR",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem runR (S W : List Bool) : ∀ T G : List Bool,\n    Run (cf .R st S G W T) (cf .P0 st S (T.reverse ++ G) W []) (T.length + 1)\n  | a :: T, G => by\n    have hs : stp (cf .R st S G W (a :: T)) = some (cf .R st S (a :: G) W T) ",
+      "binders": [
+        {
+          "text": "(S W : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ T G : List Bool,\n    Run (cf .R st S G W T) (cf .P0 st S (T.reverse ++ G) W []) (T.length + 1)\n  | a :: T, G => by\n    have hs : stp (cf .R st S G W (a :: T)) = some (cf .R st S (a :: G) W T)",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 33
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 761,
+      "name": "runC1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem runC1 (G : List Bool) : ∀ S W T : List Bool,\n    Run (cf .C1 st S G W T) (cf .C2 st [] G (S.reverse ++ W) (S.reverse ++ T)) (S.length + 1)\n  | a :: S, W, T => by\n    have hs : stp (cf .C1 st (a :: S) G W T) = some (cf .C1 st S G (a :: W) (a :: T)) ",
+      "binders": [
+        {
+          "text": "(G : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ S W T : List Bool,\n    Run (cf .C1 st S G W T) (cf .C2 st [] G (S.reverse ++ W) (S.reverse ++ T)) (S.length + 1)\n  | a :: S, W, T => by\n    have hs : stp (cf .C1 st (a :: S) G W T) = some (cf .C1 st S G (a :: W) (a :: T))",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 32
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 773,
+      "name": "runC2",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem runC2 (G W : List Bool) : ∀ T S : List Bool,\n    Run (cf .C2 st S G W T) (cf .P1 st (T.reverse ++ S) G W []) (T.length + 1)\n  | a :: T, S => by\n    have hs : stp (cf .C2 st S G W (a :: T)) = some (cf .C2 st (a :: S) G W T) ",
+      "binders": [
+        {
+          "text": "(G W : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ T S : List Bool,\n    Run (cf .C2 st S G W T) (cf .P1 st (T.reverse ++ S) G W []) (T.length + 1)\n  | a :: T, S => by\n    have hs : stp (cf .C2 st S G W (a :: T)) = some (cf .C2 st (a :: S) G W T)",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 34
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 785,
+      "name": "runF2",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem runF2 (S G : List Bool) : ∀ T W : List Bool,\n    Run (cf .F2 st S G W T) (cf .P1 st S G (T.reverse ++ W) []) (T.length + 1)\n  | a :: T, W => by\n    have hs : stp (cf .F2 st S G W (a :: T)) = some (cf .F2 st S G (a :: W) T) ",
+      "binders": [
+        {
+          "text": "(S G : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ T W : List Bool,\n    Run (cf .F2 st S G W T) (cf .P1 st S G (T.reverse ++ W) []) (T.length + 1)\n  | a :: T, W => by\n    have hs : stp (cf .F2 st S G W (a :: T)) = some (cf .F2 st S G (a :: W) T)",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 34
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 797,
+      "name": "runX",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem runX (S G T : List Bool) : ∀ W : List Bool,\n    Run (cf .X st S G W T) (cf .P0 st S G [] T) (W.length + 1)\n  | a :: W => by\n    have hs : stp (cf .X st S G (a :: W) T) = some (cf .X st S G W T) ",
+      "binders": [
+        {
+          "text": "(S G T : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ W : List Bool,\n    Run (cf .X st S G W T) (cf .P0 st S G [] T) (W.length + 1)\n  | a :: W => by\n    have hs : stp (cf .X st S G (a :: W) T) = some (cf .X st S G W T)",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 35
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 808,
+      "name": "runZs",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem runZs (G W T : List Bool) : ∀ S : List Bool,\n    Run (cf .Zs st S G W T) (cf .Zg st [] G W T) (S.length + 1)\n  | a :: S => by\n    have hs : stp (cf .Zs st (a :: S) G W T) = some (cf .Zs st S G W T) ",
+      "binders": [
+        {
+          "text": "(G W T : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ S : List Bool,\n    Run (cf .Zs st S G W T) (cf .Zg st [] G W T) (S.length + 1)\n  | a :: S => by\n    have hs : stp (cf .Zs st (a :: S) G W T) = some (cf .Zs st S G W T)",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 36
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 819,
+      "name": "runZg",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem runZg (S W T : List Bool) : ∀ G : List Bool,\n    Run (cf .Zg st S G W T) (cf .Zw st S [] W T) (G.length + 1)\n  | a :: G => by\n    have hs : stp (cf .Zg st S (a :: G) W T) = some (cf .Zg st S G W T) ",
+      "binders": [
+        {
+          "text": "(S W T : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ G : List Bool,\n    Run (cf .Zg st S G W T) (cf .Zw st S [] W T) (G.length + 1)\n  | a :: G => by\n    have hs : stp (cf .Zg st S (a :: G) W T) = some (cf .Zg st S G W T)",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 36
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 833,
+      "name": "runZw",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem runZw : ∀ W : List Bool,\n    Run (cf .Zw st [] [] W []) (cfFim st.ok) (W.length + 1)\n  | a :: W => by\n    have hs : stp (cf .Zw st [] [] (a :: W) []) = some (cf .Zw st [] [] W []) ",
+      "binders": [],
+      "conclusion_candidate": "∀ W : List Bool,\n    Run (cf .Zw st [] [] W []) (cfFim st.ok) (W.length + 1)\n  | a :: W => by\n    have hs : stp (cf .Zw st [] [] (a :: W) []) = some (cf .Zw st [] [] W [])",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 16
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 858,
+      "name": "runF",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem runF : ∀ (m : MF) (W T : List Bool),\n    Run (cf (lblF m) st S G W T) (cf .F2 st S G (ftr st.b m W T).1 (ftr st.b m W T).2)\n      (W.length + 1)\n  | .e0, false :: x :: W, T => by\n    have hs : stp (cf .E0 st S G (false :: x :: W) T) = some (cf (.E1 x) st S G W T) ",
+      "binders": [],
+      "conclusion_candidate": "∀ (m : MF) (W T : List Bool),\n    Run (cf (lblF m) st S G W T) (cf .F2 st S G (ftr st.b m W T).1 (ftr st.b m W T).2)\n      (W.length + 1)\n  | .e0, false :: x :: W, T => by\n    have hs : stp (cf .E0 st S G (false :: x :: W) T) = some (cf (.E1 x) st S G W T)",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 15
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 1003,
+      "name": "nf_eq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem nf_eq (w : List Bool) (a b : Option Bool) :\n    TM2.stepAux nf (a, b, st) (stks S G w T) = cf .X (stL st none) S G w T ",
+      "binders": [
+        {
+          "text": "(w : List Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a b : Option Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "TM2.stepAux nf (a, b, st) (stks S G w T) = cf .X (stL st none) S G w T",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 1007,
+      "name": "runL",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem runL : ∀ (m : ML) (W : List Bool),\n    Run (cf (lblL m) st S G W T) (cf .X (stL st (lk m W).1) S G (lk m W).2 T) (W.length + 1)\n  | .l0, false :: x :: W => by\n    have hs : stp (cf .L0 st S G (false :: x :: W) T) = some (cf (.L1 x) st S G W T) ",
+      "binders": [],
+      "conclusion_candidate": "∀ (m : ML) (W : List Bool),\n    Run (cf (lblL m) st S G W T) (cf .X (stL st (lk m W).1) S G (lk m W).2 T) (W.length + 1)\n  | .l0, false :: x :: W => by\n    have hs : stp (cf .L0 st S G (false :: x :: W) T) = some (cf (.L1 x) st S G W T)",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 15
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 1098,
+      "name": "ftr_len",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem ftr_len (b : Bool) (m : MF) (W T : List Bool) :\n    (ftr b m W T).1.length + (ftr b m W T).2.length ≤ W.length + T.length ",
+      "binders": [
+        {
+          "text": "(b : Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(m : MF)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(W T : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(ftr b m W T).1.length + (ftr b m W T).2.length ≤ W.length + T.length",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 1102,
+      "name": "lk_len",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem lk_len (m : ML) (W : List Bool) : (lk m W).2.length ≤ W.length ",
+      "binders": [
+        {
+          "text": "(m : ML)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(W : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(lk m W).2.length ≤ W.length",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 1105,
+      "name": "filt_len",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem filt_len (b : Bool) (W : List Bool) : (filt b W).length ≤ W.length ",
+      "binders": [
+        {
+          "text": "(b : Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(W : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(filt b W).length ≤ W.length",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 1113,
+      "name": "falha_eq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem falha_eq (st : St) (S G W T : List Bool) (a b : Option Bool) :\n    TM2.stepAux falha (a, b, st) (stks S G W T) = cf .Zs {st with ok ",
+      "binders": [
+        {
+          "text": "(st : St)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(S G W T : List Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a b : Option Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "TM2.stepAux falha (a, b, st) (stks S G W T) = cf .Zs {st with ok",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 1117,
+      "name": "cota",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem cota (n M c : ℕ) (hc : c ≤ M) : c + (n + 1) * M ≤ (n + 2 + 1) * M ",
+      "binders": [
+        {
+          "text": "(n M c : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hc : c ≤ M)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "c + (n + 1) * M ≤ (n + 2 + 1) * M",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 1120,
+      "name": "runP",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem runP (S : List Bool) : ∀ (n : ℕ) (G : List Bool), G.length ≤ n →\n    (∀ st : St, ∃ (st' : St) (G' W' : List Bool),\n      Run (cf .P0 st S G [] []) (cf .Zs st' S G' W' []) ((G.length + 1) * (2 * S.length + 3)) ∧\n      st'.ok = acc S st.fl .p0 G ∧ W'.length ≤ S.length ∧ G'.length ≤ G.length) ∧\n    (∀ (st : St) (W : List Bool), W.length ≤ S.length → ∃ (st' : St) (G' W' : List Bool),\n      Run (cf .P1 st S G W []) (cf .Zs st' S G' W' []) ((G.length + 1) * (2 * S.length + 3)) ∧\n      st'.ok = acc S st.fl (.p1 st.v st.lb W) G ∧ W'.length ≤ S.length ∧ G'.length ≤ G.length)\n  | n, [], _ => by\n    refine ⟨fun st => ?_, fun st W hW => ?_⟩\n    · have hs : stp (cf .P0 st S [] [] []) =\n          some (cf .Zs {st with ok ",
+      "binders": [
+        {
+          "text": "(S : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (n : ℕ) (G : List Bool), G.length ≤ n →\n    (∀ st : St, ∃ (st' : St) (G' W' : List Bool),\n      Run (cf .P0 st S G [] []) (cf .Zs st' S G' W' []) ((G.length + 1) * (2 * S.length + 3)) ∧\n      st'.ok = acc S st.fl .p0 G ∧ W'.length ≤ S.length ∧ G'.length ≤ G.length) ∧\n    (∀ (st : St) (W : List Bool), W.length ≤ S.length → ∃ (st' : St) (G' W' : List Bool),\n      Run (cf .P1 st S G W []) (cf .Zs st' S G' W' []) ((G.length + 1) * (2 * S.length + 3)) ∧\n      st'.ok = acc S st.fl (.p1 st.v st.lb W) G ∧ W'.length ≤ S.length ∧ G'.length ≤ G.length)\n  | n, [], _ => by\n    refine ⟨fun st => ?_, fun st W hW => ?_⟩\n    · have hs : stp (cf .P0 st S [] [] []) =\n          some (cf .Zs {st with ok",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 31
+        },
+        {
+          "token": "→",
+          "offset": 71
+        },
+        {
+          "token": "∀",
+          "offset": 78
+        },
+        {
+          "token": "∃",
+          "offset": 89
+        },
+        {
+          "token": "∀",
+          "offset": 306
+        },
+        {
+          "token": "→",
+          "offset": 355
+        },
+        {
+          "token": "∃",
+          "offset": 357
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 1240,
+      "name": "initList_sat",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem initList_sat (x : List Bool) : initList satTM x = cf .U st0 x [] [] [] ",
+      "binders": [
+        {
+          "text": "(x : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "initList satTM x = cf .U st0 x [] [] []",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 1246,
+      "name": "haltList_sat",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem haltList_sat (b : Bool) : haltList satTM [b] = cfFim b ",
+      "binders": [
+        {
+          "text": "(b : Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "haltList satTM [b] = cfFim b",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 1252,
+      "name": "runTotal",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem runTotal (x : List Bool) :\n    Run (cf .U st0 x [] [] []) (cfFim (verif x)) (2 * (x.length + 4) ^ 2) ",
+      "binders": [
+        {
+          "text": "(x : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Run (cf .U st0 x [] [] []) (cfFim (verif x)) (2 * (x.length + 4) ^ 2)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 1291,
+      "name": "sat_em_NP",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem sat_em_NP : SAT ∈ classeNP ",
+      "binders": [],
+      "conclusion_candidate": "SAT ∈ classeNP",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 1304,
+      "name": "sat_em_NP_modelo",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem sat_em_NP_modelo : SAT ∈ modeloPNP.NP ",
+      "binders": [],
+      "conclusion_candidate": "SAT ∈ modeloPNP.NP",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 1308,
+      "name": "cookLevin_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem cookLevin_iff :\n    ATK.Conditional.PvsNP.CookLevin modeloPNP SAT ↔ ∀ L ∈ classeNP, Red L SAT ",
+      "binders": [],
+      "conclusion_candidate": "ATK.Conditional.PvsNP.CookLevin modeloPNP SAT ↔ ∀ L ∈ classeNP, Red L SAT",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 74
+        },
+        {
+          "token": "∀",
+          "offset": 76
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 1315,
+      "name": "teste_aceita",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem teste_aceita :\n    verif (par (codCNF [[(1, true)], [(0, false), (1, true)]])\n      (codEntradas [((1 : ℕ).bits, true)]).reverse) = true ",
+      "binders": [],
+      "conclusion_candidate": "verif (par (codCNF [[(1, true)], [(0, false), (1, true)]])\n      (codEntradas [((1 : ℕ).bits, true)]).reverse) = true",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 1322,
+      "name": "teste_certificado_errado",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem teste_certificado_errado :\n    verif (par (codCNF [[(1, true)]]) (codEntradas [((1 : ℕ).bits, false)]).reverse) = false ",
+      "binders": [],
+      "conclusion_candidate": "verif (par (codCNF [[(1, true)]]) (codEntradas [((1 : ℕ).bits, false)]).reverse) = false",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 1328,
+      "name": "teste_clausula_vazia",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem teste_clausula_vazia (c : Palavra) : verif (par (codCNF [[]]) c) = false ",
+      "binders": [
+        {
+          "text": "(c : Palavra)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "verif (par (codCNF [[]]) c) = false",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/SATemNP.lean",
+      "line": 1333,
+      "name": "teste_contradicao",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d75d8a19b788e91d410c48901c2a95c57088b057",
+      "statement": "theorem teste_contradicao (c : Palavra) :\n    verif (par (codCNF [[(0, true)], [(0, false)]]) c) = false ",
+      "binders": [
+        {
+          "text": "(c : Palavra)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "verif (par (codCNF [[(0, true)], [(0, false)]]) c) = false",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 32,
+      "name": "pesos_of_compact",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem pesos_of_compact {g : E3 → C3} (hg : Continuous g) (hs : HasCompactSupport g) :\n    Pesos g ",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Continuous g)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hs : HasCompactSupport g)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Pesos g",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 33
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 51,
+      "name": "reg0_Vt",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem reg0_Vt {g : E3 → C3} (hg : Pesos g) (T : ℝ) : Reg0 T (Vt g) ",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Pesos g)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(T : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Reg0 T (Vt g)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 24
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 56,
+      "name": "reg0_zero",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem reg0_zero (T : ℝ) : Reg0 T (fun _ : E3 × ℝ => (0 : C3)) ",
+      "binders": [
+        {
+          "text": "(T : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Reg0 T (fun _ : E3 × ℝ => (0 : C3))",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 59,
+      "name": "suave_zero",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem suave_zero (T : ℝ) : ∀ k, Suave T k (fun _ : E3 × ℝ => (0 : C3))",
+      "binders": [
+        {
+          "text": "(T : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ k, Suave T k (fun _ : E3 × ℝ => (0 : C3))",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 29
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 63,
+      "name": "suave_Vt",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem suave_Vt {g : E3 → C3} (hg : Pesos g) (T : ℝ) : ∀ k, Suave T k (Vt g)",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Pesos g)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(T : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ k, Suave T k (Vt g)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 25
+        },
+        {
+          "token": "∀",
+          "offset": 56
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 74,
+      "name": "F0_eq_Fi",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem F0_eq_Fi (g : E3 → C3) (x : E3) (t : ℝ) : F0 g x = Fi (Vt g) (x, t) ",
+      "binders": [
+        {
+          "text": "(g : E3 → C3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(t : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "F0 g x = Fi (Vt g) (x, t)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 25
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    }
+  ],
+  "semantic_verification": false,
+  "note": "Binders are not necessarily hypotheses; nested binders may be missed."
+}
