@@ -1,4 +1,5 @@
 import Std
+import Mathlib.NumberTheory.ArithmeticFunction.LFunction
 
 /-!
 # Bounds for the coefficients of the local Euler recurrences
@@ -102,3 +103,18 @@ end ATK.BSDLocalFactors
 #print axioms ATK.BSDLocalFactors.goodCoeff_unique
 #print axioms ATK.BSDLocalFactors.trace_bound_from_point_count
 #print axioms ATK.BSDLocalFactors.goodCoeff_bound_from_point_count
+
+namespace ATK.BSDLocalFactors
+
+theorem euler_multiplicative {ι : Type*}
+    (q : ι → ℕ) (f : ι → PowerSeries ℤ)
+    (hq : ∀ i, IsPrimePow (q i))
+    (hf : ∀ i, (f i).constantCoeff = 1) :
+    (ArithmeticFunction.eulerProduct
+      (fun i => ArithmeticFunction.ofPowerSeries (q i) (f i))).IsMultiplicative :=
+  ArithmeticFunction.isMultiplicative_eulerProduct _
+    (fun i => ArithmeticFunction.isMultiplicative_ofPowerSeries_of_isPrimePow
+      (q i) (hq i) (f i) (hf i))
+
+end ATK.BSDLocalFactors
+#print axioms ATK.BSDLocalFactors.euler_multiplicative
