@@ -1,0 +1,2778 @@
+{
+  "records": [
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 32,
+      "name": "sol_unique",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem sol_unique {D : Dado} {T₁ T₂ : ℝ} {v₁ v₂ : E3 × ℝ → C3} (h₁ : Sol D T₁ v₁)\n    (h₂ : Sol D T₂ v₂) {τ : ℝ} (hτ : 0 ≤ τ) (hτ₁ : τ ≤ T₁) (hτ₂ : τ ≤ T₂) :\n    ∀ ξ, ∀ t ∈ Icc 0 τ, v₁ (ξ, t) = v₂ (ξ, t)",
+      "binders": [
+        {
+          "text": "{D : Dado}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{T₁ T₂ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v₁ v₂ : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h₁ : Sol D T₁ v₁)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h₂ : Sol D T₂ v₂)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{τ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hτ : 0 ≤ τ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hτ₁ : τ ≤ T₁)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hτ₂ : τ ≤ T₂)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ ξ, ∀ t ∈ Icc 0 τ, v₁ (ξ, t) = v₂ (ξ, t)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 58
+        },
+        {
+          "token": "∀",
+          "offset": 163
+        },
+        {
+          "token": "∀",
+          "offset": 168
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 141,
+      "name": "cat_of_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem cat_of_le {T : ℝ} {v w : E3 × ℝ → C3} {ξ : E3} {s : ℝ} (h : s ≤ T) :\n    cat T v w (ξ, s) = v (ξ, s)",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v w : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{ξ : E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{s : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : s ≤ T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "cat T v w (ξ, s) = v (ξ, s)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 40
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 145,
+      "name": "cat_of_ge",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem cat_of_ge {T : ℝ} {v w : E3 × ℝ → C3} (hvw : ∀ ξ, w (ξ, 0) = v (ξ, T)) {ξ : E3}\n    {s : ℝ} (h : T ≤ s) : cat T v w (ξ, s) = w (ξ, s - T)",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v w : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ξ, 0)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ, T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{ξ : E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{s : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : T ≤ s)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "cat T v w (ξ, s) = w (ξ, s - T)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 40
+        },
+        {
+          "token": "∀",
+          "offset": 53
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 152,
+      "name": "hk_zero",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem hk_zero (c : ℝ) (ξ : E3) : hk c ξ 0 = 1",
+      "binders": [
+        {
+          "text": "(c : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "hk c ξ 0 = 1",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 154,
+      "name": "hk_mul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem hk_mul (c : ℝ) (ξ : E3) (a b : ℝ) : hk c ξ a * hk c ξ b = hk c ξ (a + b)",
+      "binders": [
+        {
+          "text": "(c : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(a b : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "hk c ξ a * hk c ξ b = hk c ξ (a + b)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 159,
+      "name": "clamp_of_neg",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem clamp_of_neg {T t : ℝ} (hT : 0 ≤ T) (ht : t < 0) : clamp T t = 0",
+      "binders": [
+        {
+          "text": "{T t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hT : 0 ≤ T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ht : t < 0)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "clamp T t = 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 164,
+      "name": "clamp_of_gt",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem clamp_of_gt {T t : ℝ} (hT : 0 ≤ T) (ht : T < t) : clamp T t = T",
+      "binders": [
+        {
+          "text": "{T t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hT : 0 ≤ T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ht : T < t)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "clamp T t = T",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 170,
+      "name": "sol_concat",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem sol_concat {D : Dado} {T τ : ℝ} (hT : 0 ≤ T) (hτ : 0 ≤ τ) {v w : E3 × ℝ → C3}\n    (hv : Sol D T v) {M : ℝ} (hM : Cota 4 M fun ξ => v (ξ, T))\n    (hw : Sol (shift D hv.cont T M hM) τ w) : Sol D (T + τ) (cat T v w)",
+      "binders": [
+        {
+          "text": "{D : Dado}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{T τ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hT : 0 ≤ T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hτ : 0 ≤ τ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{v w : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hv : Sol D T v)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{M : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ξ, T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(shift D hv.cont T M hM)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Sol D (T + τ) (cat T v w)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 80
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 278,
+      "name": "cat_div",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem cat_div {T : ℝ} {v w : E3 × ℝ → C3} (hv : ∀ p : E3 × ℝ, ip p.1 (v p) = 0)\n    (hw : ∀ p : E3 × ℝ, ip p.1 (w p) = 0) : ∀ p : E3 × ℝ, ip p.1 (cat T v w p) = 0",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v w : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(v p)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(w p)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ p : E3 × ℝ, ip p.1 (cat T v w p) = 0",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 38
+        },
+        {
+          "token": "∀",
+          "offset": 50
+        },
+        {
+          "token": "∀",
+          "offset": 92
+        },
+        {
+          "token": "∀",
+          "offset": 126
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 286,
+      "name": "cat_herm",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem cat_herm {T : ℝ} {v w : E3 × ℝ → C3} (hv : ∀ ξ t, v (-ξ, t) = cj (v (ξ, t)))\n    (hw : ∀ ξ t, w (-ξ, t) = cj (w (ξ, t))) : ∀ ξ t, cat T v w (-ξ, t) = cj (cat T v w (ξ, t))",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v w : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(-ξ, t)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ, t)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(-ξ, t)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ, t)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ ξ t, cat T v w (-ξ, t) = cj (cat T v w (ξ, t))",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 39
+        },
+        {
+          "token": "∀",
+          "offset": 51
+        },
+        {
+          "token": "∀",
+          "offset": 95
+        },
+        {
+          "token": "∀",
+          "offset": 131
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 303,
+      "name": "ext_local",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem ext_local {D : Dado} (hD : DadoSim D) : Ext D (T₀ D.c D.M₀)",
+      "binders": [
+        {
+          "text": "{D : Dado}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hD : DadoSim D)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Ext D (T₀ D.c D.M₀)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 308,
+      "name": "ext_step",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem ext_step {D : Dado} {T : ℝ} (hT : 0 ≤ T) {v : E3 × ℝ → C3} (hv : Sol D T v)\n    (hd : ∀ p : E3 × ℝ, ip p.1 (v p) = 0) (hh : ∀ ξ t, v (-ξ, t) = cj (v (ξ, t))) {M : ℝ}\n    (hM : Cota 4 M fun ξ => v (ξ, T)) : Ext D (T + T₀ D.c M)",
+      "binders": [
+        {
+          "text": "{D : Dado}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hT : 0 ≤ T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{v : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hv : Sol D T v)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(v p)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(-ξ, t)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ, t)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{M : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ξ, T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Ext D (T + T₀ D.c M)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 61
+        },
+        {
+          "token": "∀",
+          "offset": 94
+        },
+        {
+          "token": "∀",
+          "offset": 132
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 318,
+      "name": "ext_mono",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem ext_mono {D : Dado} {T T' : ℝ} (h : Ext D T) (hT' : 0 ≤ T') (hle : T' ≤ T) :\n    Ext D T'",
+      "binders": [
+        {
+          "text": "{D : Dado}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{T T' : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : Ext D T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hT' : 0 ≤ T')",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hle : T' ≤ T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Ext D T'",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 344,
+      "name": "T₀_mem",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem T₀_mem {D : Dado} (hD : DadoSim D) : T₀ D.c D.M₀ ∈ Tempos D",
+      "binders": [
+        {
+          "text": "{D : Dado}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hD : DadoSim D)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "T₀ D.c D.M₀ ∈ Tempos D",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 348,
+      "name": "ext_of_lt",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem ext_of_lt {D : Dado} (hD : DadoSim D) {T : ℝ} (hT : 0 ≤ T)\n    (hlt : T < sSup (Tempos D)) : Ext D T",
+      "binders": [
+        {
+          "text": "{D : Dado}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hD : DadoSim D)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hT : 0 ≤ T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(Tempos D)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Ext D T",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 353,
+      "name": "Tstar_pos",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem Tstar_pos {D : Dado} (hb : BddAbove (Tempos D)) (hD : DadoSim D) :\n    0 < sSup (Tempos D)",
+      "binders": [
+        {
+          "text": "{D : Dado}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(Tempos D)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hD : DadoSim D)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "0 < sSup (Tempos D)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 359,
+      "name": "explosao_peso4",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem explosao_peso4 {D : Dado} (hb : BddAbove (Tempos D)) (hD : DadoSim D) {M : ℝ}\n    (hM : ∀ T, 0 ≤ T → T < sSup (Tempos D) → ∀ v, Sol D T v →\n      (∀ p : E3 × ℝ, ip p.1 (v p) = 0) → (∀ ξ t, v (-ξ, t) = cj (v (ξ, t))) →\n        Cota 4 M fun ξ => v (ξ, T)) : False",
+      "binders": [
+        {
+          "text": "{D : Dado}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(Tempos D)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hD : DadoSim D)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{M : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(Tempos D)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(v p)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(-ξ, t)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ, t)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ, T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "False",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 96
+        },
+        {
+          "token": "→",
+          "offset": 107
+        },
+        {
+          "token": "→",
+          "offset": 129
+        },
+        {
+          "token": "∀",
+          "offset": 131
+        },
+        {
+          "token": "→",
+          "offset": 146
+        },
+        {
+          "token": "∀",
+          "offset": 155
+        },
+        {
+          "token": "→",
+          "offset": 187
+        },
+        {
+          "token": "∀",
+          "offset": 190
+        },
+        {
+          "token": "→",
+          "offset": 224
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 382,
+      "name": "glue_eq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem glue_eq {D : Dado} {A : Set ℝ} (h : ∀ t ∈ A, Ext D t) (hA : A ⊆ Ici 0) {T : ℝ}\n    {v : E3 × ℝ → C3} (hv : Sol D T v) {ξ : E3} {t : ℝ} (ht : t ∈ A) (htT : t ≤ T) :\n    glue D A h (ξ, t) = v (ξ, t)",
+      "binders": [
+        {
+          "text": "{D : Dado}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{A : Set ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : ∀ t ∈ A, Ext D t)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hA : A ⊆ Ici 0)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hv : Sol D T v)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{ξ : E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ∈ A)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(htT : t ≤ T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "glue D A h (ξ, t) = v (ξ, t)",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 44
+        },
+        {
+          "token": "→",
+          "offset": 103
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 390,
+      "name": "glue_div",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem glue_div {D : Dado} {A : Set ℝ} (h : ∀ t ∈ A, Ext D t) :\n    ∀ p : E3 × ℝ, ip p.1 (glue D A h p) = 0",
+      "binders": [
+        {
+          "text": "{D : Dado}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{A : Set ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : ∀ t ∈ A, Ext D t)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ p : E3 × ℝ, ip p.1 (glue D A h p) = 0",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 45
+        },
+        {
+          "token": "∀",
+          "offset": 69
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 398,
+      "name": "glue_herm",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem glue_herm {D : Dado} {A : Set ℝ} (h : ∀ t ∈ A, Ext D t) :\n    ∀ ξ t, glue D A h (-ξ, t) = cj (glue D A h (ξ, t))",
+      "binders": [
+        {
+          "text": "{D : Dado}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{A : Set ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : ∀ t ∈ A, Ext D t)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ ξ t, glue D A h (-ξ, t) = cj (glue D A h (ξ, t))",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 46
+        },
+        {
+          "token": "∀",
+          "offset": 70
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "line": 409,
+      "name": "ext_of_not_bdd",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "statement": "theorem ext_of_not_bdd {D : Dado} (hb : ¬ BddAbove (Tempos D)) {T : ℝ} (hT : 0 ≤ T) :\n    Ext D T",
+      "binders": [
+        {
+          "text": "{D : Dado}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(Tempos D)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hT : 0 ≤ T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Ext D T",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSLocal.lean",
+      "line": 30,
+      "name": "cota_energia",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "23df77ada429712bf5896bfee109d22303938f56",
+      "statement": "theorem cota_energia {T : ℝ} {v : E3 × ℝ → C3} (hv : Reg0 T v) :\n    ∃ C, ∀ t ∈ Icc 0 T, ∫ ξ, ‖v (ξ, t)‖ ^ 2 ≤ C ∧\n      ∫ ξ, 4 * π ^ 2 * ‖ξ‖ ^ 2 * ‖v (ξ, t)‖ ^ 2 ≤ C",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hv : Reg0 T v)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ C, ∀ t ∈ Icc 0 T, ∫ ξ, ‖v (ξ, t)‖ ^ 2 ≤ C ∧\n      ∫ ξ, 4 * π ^ 2 * ‖ξ‖ ^ 2 * ‖v (ξ, t)‖ ^ 2 ≤ C",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 41
+        },
+        {
+          "token": "∃",
+          "offset": 69
+        },
+        {
+          "token": "∀",
+          "offset": 74
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSLocal.lean",
+      "line": 107,
+      "name": "solucaoLocal_de_sol",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "23df77ada429712bf5896bfee109d22303938f56",
+      "statement": "theorem solucaoLocal_de_sol {ν : ℝ} (hν : 0 < ν) {u₀ : SchwartzMap E3 E3} {T : ℝ} (hT : 0 < T)\n    {v : E3 × ℝ → C3} (hv : Sol (dadoNS ν hν u₀) T v) (hdiv : ∀ p : E3 × ℝ, ip p.1 (v p) = 0)\n    (herm : ∀ ξ t, v (-ξ, t) = cj (v (ξ, t))) :\n    ATK.LigacaoNS.SolucaoLocal ν u₀ T (Ufis v) (Pfis v)",
+      "binders": [
+        {
+          "text": "{ν : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hν : 0 < ν)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{u₀ : SchwartzMap E3 E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hT : 0 < T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{v : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(dadoNS ν hν u₀)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(v p)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(-ξ, t)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ, t)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ATK.LigacaoNS.SolucaoLocal ν u₀ T (Ufis v) (Pfis v)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 111
+        },
+        {
+          "token": "∀",
+          "offset": 157
+        },
+        {
+          "token": "∀",
+          "offset": 201
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSLocal.lean",
+      "line": 126,
+      "name": "existe_solucaoLocal",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "23df77ada429712bf5896bfee109d22303938f56",
+      "statement": "theorem existe_solucaoLocal {ν : ℝ} (hν : 0 < ν) (u₀ : SchwartzMap E3 E3)\n    (hdiv0 : ∀ x, ATK.LigacaoNS.div u₀ x = 0) :\n    ∃ T > 0, ∃ U P, ATK.LigacaoNS.SolucaoLocal ν u₀ T U P",
+      "binders": [
+        {
+          "text": "{ν : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hν : 0 < ν)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(u₀ : SchwartzMap E3 E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hdiv0 : ∀ x, ATK.LigacaoNS.div u₀ x = 0)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ T > 0, ∃ U P, ATK.LigacaoNS.SolucaoLocal ν u₀ T U P",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 87
+        },
+        {
+          "token": "∃",
+          "offset": 126
+        },
+        {
+          "token": "∃",
+          "offset": 135
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSLocal.lean",
+      "line": 135,
+      "name": "smoothOn_local",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "23df77ada429712bf5896bfee109d22303938f56",
+      "statement": "theorem smoothOn_local (d : ℝ × (E3 → E3)) (hd : ATK.LigacaoNS.modeloNS.Admissible d) :\n    ∃ T > 0, ATK.LigacaoNS.modeloNS.SmoothOn d T",
+      "binders": [
+        {
+          "text": "(E3 → E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hd : ATK.LigacaoNS.modeloNS.Admissible d)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ T > 0, ATK.LigacaoNS.modeloNS.SmoothOn d T",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 36
+        },
+        {
+          "token": "∃",
+          "offset": 92
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPlancherel.lean",
+      "line": 33,
+      "name": "continuous_fourier",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "60d6205223e3247046b0f3def16787bf01fe0e0e",
+      "statement": "theorem continuous_fourier (hf : Integrable f) : Continuous (𝓕 f)",
+      "binders": [
+        {
+          "text": "(hf : Integrable f)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Continuous (𝓕 f)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPlancherel.lean",
+      "line": 38,
+      "name": "integral_fourier_smul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "60d6205223e3247046b0f3def16787bf01fe0e0e",
+      "statement": "theorem integral_fourier_smul (hf : Integrable f) {G : E3 → ℂ} (hG : Integrable G) :\n    ∫ x, (𝓕 G) x • f x = ∫ ξ, G ξ • 𝓕 f ξ",
+      "binders": [
+        {
+          "text": "(hf : Integrable f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{G : E3 → ℂ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hG : Integrable G)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∫ x, (𝓕 G) x • f x = ∫ ξ, G ξ • 𝓕 f ξ",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 58
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPlancherel.lean",
+      "line": 50,
+      "name": "fourier_toLp_ae_eq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "60d6205223e3247046b0f3def16787bf01fe0e0e",
+      "statement": "theorem fourier_toLp_ae_eq (hf1 : Integrable f) (hf2 : MemLp f 2) :\n    ((𝓕 (hf2.toLp f) : Lp C3 2 (volume : Measure E3)) : E3 → C3) =ᵐ[volume] 𝓕 f",
+      "binders": [
+        {
+          "text": "(hf1 : Integrable f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hf2 : MemLp f 2)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "((𝓕 (hf2.toLp f) : Lp C3 2 (volume : Measure E3)) : E3 → C3) =ᵐ[volume] 𝓕 f",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 128
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPlancherel.lean",
+      "line": 80,
+      "name": "memLp_two_fourier",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "60d6205223e3247046b0f3def16787bf01fe0e0e",
+      "statement": "theorem memLp_two_fourier (hf1 : Integrable f) (hf2 : MemLp f 2) : MemLp (𝓕 f) 2",
+      "binders": [
+        {
+          "text": "(hf1 : Integrable f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hf2 : MemLp f 2)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "MemLp (𝓕 f) 2",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPlancherel.lean",
+      "line": 84,
+      "name": "norm_sq_eq_integral",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "60d6205223e3247046b0f3def16787bf01fe0e0e",
+      "statement": "theorem norm_sq_eq_integral (u : Lp C3 2 (volume : Measure E3)) :\n    ‖u‖ ^ 2 = ∫ x, ‖(u : E3 → C3) x‖ ^ 2",
+      "binders": [
+        {
+          "text": "(volume : Measure E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖u‖ ^ 2 = ∫ x, ‖(u : E3 → C3) x‖ ^ 2",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 94
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPlancherel.lean",
+      "line": 96,
+      "name": "integral_norm_sq_fourier",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "60d6205223e3247046b0f3def16787bf01fe0e0e",
+      "statement": "theorem integral_norm_sq_fourier (hf1 : Integrable f) (hf2 : MemLp f 2) :\n    ∫ ξ, ‖𝓕 f ξ‖ ^ 2 = ∫ x, ‖f x‖ ^ 2",
+      "binders": [
+        {
+          "text": "(hf1 : Integrable f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hf2 : MemLp f 2)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∫ ξ, ‖𝓕 f ξ‖ ^ 2 = ∫ x, ‖f x‖ ^ 2",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPlancherel.lean",
+      "line": 109,
+      "name": "integrable_norm_sq_fourier",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "60d6205223e3247046b0f3def16787bf01fe0e0e",
+      "statement": "theorem integrable_norm_sq_fourier (hf1 : Integrable f) (hf2 : MemLp f 2) :\n    Integrable fun ξ => ‖𝓕 f ξ‖ ^ 2",
+      "binders": [
+        {
+          "text": "(hf1 : Integrable f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hf2 : MemLp f 2)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable fun ξ => ‖𝓕 f ξ‖ ^ 2",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPlancherel.lean",
+      "line": 114,
+      "name": "integral_norm_sq_fourierInv",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "60d6205223e3247046b0f3def16787bf01fe0e0e",
+      "statement": "theorem integral_norm_sq_fourierInv (hf1 : Integrable f) (hf2 : MemLp f 2) :\n    ∫ x, ‖𝓕⁻ f x‖ ^ 2 = ∫ ξ, ‖f ξ‖ ^ 2",
+      "binders": [
+        {
+          "text": "(hf1 : Integrable f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hf2 : MemLp f 2)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∫ x, ‖𝓕⁻ f x‖ ^ 2 = ∫ ξ, ‖f ξ‖ ^ 2",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPlancherel.lean",
+      "line": 119,
+      "name": "integrable_norm_sq_fourierInv",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "60d6205223e3247046b0f3def16787bf01fe0e0e",
+      "statement": "theorem integrable_norm_sq_fourierInv (hf1 : Integrable f) (hf2 : MemLp f 2) :\n    Integrable fun x => ‖𝓕⁻ f x‖ ^ 2",
+      "binders": [
+        {
+          "text": "(hf1 : Integrable f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hf2 : MemLp f 2)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable fun x => ‖𝓕⁻ f x‖ ^ 2",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPlancherel.lean",
+      "line": 126,
+      "name": "memLp_slice",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "60d6205223e3247046b0f3def16787bf01fe0e0e",
+      "statement": "theorem memLp_slice {T : ℝ} {V : E3 × ℝ → C3} (hV : Reg0 T V) {t : ℝ} (ht : t ∈ Icc 0 T) :\n    MemLp (fun ξ => V (ξ, t)) 2",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{V : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hV : Reg0 T V)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ∈ Icc 0 T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "MemLp (fun ξ => V (ξ, t)) 2",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 40
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPlancherel.lean",
+      "line": 142,
+      "name": "energia_Fi",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "60d6205223e3247046b0f3def16787bf01fe0e0e",
+      "statement": "theorem energia_Fi {T : ℝ} {V : E3 × ℝ → C3} (hV : Reg0 T V) {t : ℝ} (ht : t ∈ Icc 0 T) :\n    Integrable (fun x => ‖Fi V (x, t)‖ ^ 2) ∧\n      ∫ x, ‖Fi V (x, t)‖ ^ 2 = ∫ ξ, ‖V (ξ, t)‖ ^ 2",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{V : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hV : Reg0 T V)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ∈ Icc 0 T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable (fun x => ‖Fi V (x, t)‖ ^ 2) ∧\n      ∫ x, ‖Fi V (x, t)‖ ^ 2 = ∫ ξ, ‖V (ξ, t)‖ ^ 2",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 39
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPlancherel.lean",
+      "line": 150,
+      "name": "norm_Ufis",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "60d6205223e3247046b0f3def16787bf01fe0e0e",
+      "statement": "theorem norm_Ufis {c T : ℝ} {v : E3 × ℝ → C3} (h : SolF c T v) (z : E3 × ℝ) :\n    ‖Ufis v z‖ = ‖Fi v z‖",
+      "binders": [
+        {
+          "text": "{c T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : SolF c T v)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(z : E3 × ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖Ufis v z‖ = ‖Fi v z‖",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 40
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPlancherel.lean",
+      "line": 155,
+      "name": "energia_Ufis",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "60d6205223e3247046b0f3def16787bf01fe0e0e",
+      "statement": "theorem energia_Ufis {c T : ℝ} {v : E3 × ℝ → C3} (h : SolF c T v) {t : ℝ} (ht : t ∈ Icc 0 T) :\n    Integrable (fun x => ‖Ufis v (x, t)‖ ^ 2) ∧\n      ∫ x, ‖Ufis v (x, t)‖ ^ 2 = ∫ ξ, ‖v (ξ, t)‖ ^ 2",
+      "binders": [
+        {
+          "text": "{c T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : SolF c T v)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ∈ Icc 0 T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable (fun x => ‖Ufis v (x, t)‖ ^ 2) ∧\n      ∫ x, ‖Ufis v (x, t)‖ ^ 2 = ∫ ξ, ‖v (ξ, t)‖ ^ 2",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 43
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPlancherel.lean",
+      "line": 161,
+      "name": "herm_mj",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "60d6205223e3247046b0f3def16787bf01fe0e0e",
+      "statement": "theorem herm_mj {V : E3 × ℝ → C3} (hV : ∀ ξ t, V (-ξ, t) = cj (V (ξ, t))) (j : Fin 3) :\n    ∀ ξ t, mj j (-ξ) • V (-ξ, t) = cj (mj j ξ • V (ξ, t))",
+      "binders": [
+        {
+          "text": "{V : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(-ξ, t)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ, t)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ ξ t, mj j (-ξ) • V (-ξ, t) = cj (mj j ξ • V (ξ, t))",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 28
+        },
+        {
+          "token": "∀",
+          "offset": 40
+        },
+        {
+          "token": "∀",
+          "offset": 92
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPlancherel.lean",
+      "line": 169,
+      "name": "norm_dX_Ufis",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "60d6205223e3247046b0f3def16787bf01fe0e0e",
+      "statement": "theorem norm_dX_Ufis {c T : ℝ} {v : E3 × ℝ → C3} (h : SolF c T v) (j : Fin 3) (x : E3) {t : ℝ}\n    (ht : t ∈ Icc 0 T) :\n    ‖ATK.LigacaoNS.dX j (ATK.LigacaoNS.fatia (Ufis v) t) x‖ =\n      ‖Fi (fun q => mj j q.1 • v q) (x, t)‖",
+      "binders": [
+        {
+          "text": "{c T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : SolF c T v)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ∈ Icc 0 T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖ATK.LigacaoNS.dX j (ATK.LigacaoNS.fatia (Ufis v) t) x‖ =\n      ‖Fi (fun q => mj j q.1 • v q) (x, t)‖",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 43
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPlancherel.lean",
+      "line": 179,
+      "name": "enstrofia_Ufis",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "60d6205223e3247046b0f3def16787bf01fe0e0e",
+      "statement": "theorem enstrofia_Ufis {c T : ℝ} {v : E3 × ℝ → C3} (h : SolF c T v) {t : ℝ}\n    (ht : t ∈ Icc 0 T) :\n    Integrable (ATK.LigacaoNS.gradSq (ATK.LigacaoNS.fatia (Ufis v) t)) ∧\n      ∫ x, ATK.LigacaoNS.gradSq (ATK.LigacaoNS.fatia (Ufis v) t) x =\n        ∫ ξ, 4 * π ^ 2 * ‖ξ‖ ^ 2 * ‖v (ξ, t)‖ ^ 2",
+      "binders": [
+        {
+          "text": "{c T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : SolF c T v)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ∈ Icc 0 T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable (ATK.LigacaoNS.gradSq (ATK.LigacaoNS.fatia (Ufis v) t)) ∧\n      ∫ x, ATK.LigacaoNS.gradSq (ATK.LigacaoNS.fatia (Ufis v) t) x =\n        ∫ ξ, 4 * π ^ 2 * ‖ξ‖ ^ 2 * ‖v (ξ, t)‖ ^ 2",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 45
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 41,
+      "name": "cxL_apply",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem cxL_apply (a : E3) : cxL a = cx a",
+      "binders": [
+        {
+          "text": "(a : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "cxL a = cx a",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 43,
+      "name": "reV_cx",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem reV_cx (a : E3) : reV (cx a) = a",
+      "binders": [
+        {
+          "text": "(a : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "reV (cx a) = a",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 50,
+      "name": "u0c_apply",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem u0c_apply (u₀ : 𝓢(E3, E3)) (x : E3) : u0c u₀ x = cx (u₀ x)",
+      "binders": [
+        {
+          "text": "(E3, E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "u0c u₀ x = cx (u₀ x)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 55,
+      "name": "v0S_eq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem v0S_eq (u₀ : 𝓢(E3, E3)) : ⇑(v0S u₀) = 𝓕 ⇑(u0c u₀)",
+      "binders": [
+        {
+          "text": "(E3, E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "⇑(v0S u₀) = 𝓕 ⇑(u0c u₀)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 59,
+      "name": "cota_schwartz",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem cota_schwartz (f : 𝓢(E3, C3)) (m : ℕ) : ∃ M, Cota m M f",
+      "binders": [
+        {
+          "text": "(E3, C3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(m : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ M, Cota m M f",
+      "quantifier_tokens": [
+        {
+          "token": "∃",
+          "offset": 49
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 66,
+      "name": "cota_v0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem cota_v0 (u₀ : 𝓢(E3, E3)) (m : ℕ) : ∃ M, Cota m M (v0S u₀)",
+      "binders": [
+        {
+          "text": "(E3, E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(m : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ M, Cota m M (v0S u₀)",
+      "quantifier_tokens": [
+        {
+          "token": "∃",
+          "offset": 44
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 70,
+      "name": "herm_v0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem herm_v0 (u₀ : 𝓢(E3, E3)) (ξ : E3) : v0S u₀ (-ξ) = cj (v0S u₀ ξ)",
+      "binders": [
+        {
+          "text": "(E3, E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "v0S u₀ (-ξ) = cj (v0S u₀ ξ)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 80,
+      "name": "proj_integral",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem proj_integral {f : E3 → C3} (hf : Integrable f) (j : Fin 3) :\n    (∫ x, f x) j = ∫ x, f x j",
+      "binders": [
+        {
+          "text": "{f : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf : Integrable f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(∫ x, f x) j = ∫ x, f x j",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 30
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 85,
+      "name": "lineDeriv_u0c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem lineDeriv_u0c (u₀ : 𝓢(E3, E3)) (j : Fin 3) (x : E3) :\n    LineDeriv.lineDerivOp (ATK.LigacaoNS.e j) (u0c u₀) x =\n      cx (fderiv ℝ u₀ x (ATK.LigacaoNS.e j))",
+      "binders": [
+        {
+          "text": "(E3, E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "LineDeriv.lineDerivOp (ATK.LigacaoNS.e j) (u0c u₀) x =\n      cx (fderiv ℝ u₀ x (ATK.LigacaoNS.e j))",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 96,
+      "name": "ip_v0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem ip_v0 (u₀ : 𝓢(E3, E3)) (hdiv : ∀ x, ATK.LigacaoNS.div u₀ x = 0) (ξ : E3) :\n    ip ξ (v0S u₀ ξ) = 0",
+      "binders": [
+        {
+          "text": "(E3, E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hdiv : ∀ x, ATK.LigacaoNS.div u₀ x = 0)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ip ξ (v0S u₀ ξ) = 0",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 40
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 141,
+      "name": "integrable_v0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem integrable_v0 (u₀ : 𝓢(E3, E3)) : Integrable (𝓕 ⇑(u0c u₀))",
+      "binders": [
+        {
+          "text": "(E3, E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable (𝓕 ⇑(u0c u₀))",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 146,
+      "name": "fourierInv_v0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem fourierInv_v0 (u₀ : 𝓢(E3, E3)) (x : E3) : 𝓕⁻ (⇑(v0S u₀)) x = cx (u₀ x)",
+      "binders": [
+        {
+          "text": "(E3, E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "𝓕⁻ (⇑(v0S u₀)) x = cx (u₀ x)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 159,
+      "name": "dadoNS_c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem dadoNS_c (ν : ℝ) (hν : 0 < ν) (u₀ : 𝓢(E3, E3)) :\n    (dadoNS ν hν u₀).c = 4 * π ^ 2 * ν",
+      "binders": [
+        {
+          "text": "(ν : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hν : 0 < ν)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(E3, E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(dadoNS ν hν u₀).c = 4 * π ^ 2 * ν",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 162,
+      "name": "dadoNS_v₀",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem dadoNS_v₀ (ν : ℝ) (hν : 0 < ν) (u₀ : 𝓢(E3, E3)) :\n    (dadoNS ν hν u₀).v₀ = v0S u₀",
+      "binders": [
+        {
+          "text": "(ν : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hν : 0 < ν)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(E3, E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(dadoNS ν hν u₀).v₀ = v0S u₀",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 167,
+      "name": "integrable_Fi",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem integrable_Fi {T : ℝ} {V : E3 × ℝ → C3} (hV : Reg0 T V) (x : E3) {t : ℝ}\n    (ht : t ∈ Icc 0 T) : Integrable fun ξ => ex ξ x • V (ξ, t)",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{V : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hV : Reg0 T V)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ∈ Icc 0 T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable fun ξ => ex ξ x • V (ξ, t)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 42
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 172,
+      "name": "integrable_slice",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem integrable_slice {T : ℝ} {V : E3 × ℝ → C3} (hV : Reg0 T V) {t : ℝ}\n    (ht : t ∈ Icc 0 T) : Integrable fun ξ => V (ξ, t)",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{V : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hV : Reg0 T V)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ∈ Icc 0 T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable fun ξ => V (ξ, t)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 45
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 178,
+      "name": "Fi_add",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem Fi_add {T : ℝ} {V V' : E3 × ℝ → C3} (hV : Reg0 T V) (hV' : Reg0 T V') (x : E3)\n    {t : ℝ} (ht : t ∈ Icc 0 T) : Fi (V + V') (x, t) = Fi V (x, t) + Fi V' (x, t)",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{V V' : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hV : Reg0 T V)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hV' : Reg0 T V')",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ∈ Icc 0 T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Fi (V + V') (x, t) = Fi V (x, t) + Fi V' (x, t)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 38
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 183,
+      "name": "Fi_sub",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem Fi_sub {T : ℝ} {V V' : E3 × ℝ → C3} (hV : Reg0 T V) (hV' : Reg0 T V') (x : E3)\n    {t : ℝ} (ht : t ∈ Icc 0 T) : Fi (V - V') (x, t) = Fi V (x, t) - Fi V' (x, t)",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{V V' : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hV : Reg0 T V)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hV' : Reg0 T V')",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ∈ Icc 0 T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Fi (V - V') (x, t) = Fi V (x, t) - Fi V' (x, t)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 38
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 188,
+      "name": "Fi_neg",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem Fi_neg (V : E3 × ℝ → C3) (z : E3 × ℝ) : Fi (-V) z = -Fi V z",
+      "binders": [
+        {
+          "text": "(V : E3 × ℝ → C3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(z : E3 × ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Fi (-V) z = -Fi V z",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 27
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 191,
+      "name": "Fi_real_smul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem Fi_real_smul (r : ℝ) (V : E3 × ℝ → C3) (z : E3 × ℝ) : Fi (r • V) z = r • Fi V z",
+      "binders": [
+        {
+          "text": "(r : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(V : E3 × ℝ → C3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(z : E3 × ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Fi (r • V) z = r • Fi V z",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 41
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 198,
+      "name": "Fi_coord",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem Fi_coord {T : ℝ} {V : E3 × ℝ → C3} (hV : Reg0 T V) (x : E3) {t : ℝ}\n    (ht : t ∈ Icc 0 T) (j : Fin 3) : Fi V (x, t) j = 𝓕⁻ (fun ξ => V (ξ, t) j) x",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{V : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hV : Reg0 T V)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ∈ Icc 0 T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Fi V (x, t) j = 𝓕⁻ (fun ξ => V (ξ, t) j) x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 37
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 203,
+      "name": "ip_sub_left",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem ip_sub_left (a b : E3) (w : C3) : ip (a - b) w = ip a w - ip b w",
+      "binders": [
+        {
+          "text": "(a b : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(w : C3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ip (a - b) w = ip a w - ip b w",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 220,
+      "name": "SolF.reg0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem SolF.reg0 {c T : ℝ} {v : E3 × ℝ → C3} (h : SolF c T v) : Reg0 T v",
+      "binders": [
+        {
+          "text": "{c T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : SolF c T v)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Reg0 T v",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 40
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 222,
+      "name": "SolF.suave_dv",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem SolF.suave_dv {c T : ℝ} {v : E3 × ℝ → C3} (h : SolF c T v) (k : ℕ) :\n    Suave T k (dv c v)",
+      "binders": [
+        {
+          "text": "{c T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : SolF c T v)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(k : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Suave T k (dv c v)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 44
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 227,
+      "name": "SolF.cx_Ufis",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem SolF.cx_Ufis {c T : ℝ} {v : E3 × ℝ → C3} (h : SolF c T v) (z : E3 × ℝ) :\n    cx (Ufis v z) = Fi v z",
+      "binders": [
+        {
+          "text": "{c T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : SolF c T v)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(z : E3 × ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "cx (Ufis v z) = Fi v z",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 43
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 230,
+      "name": "dX_reV",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem dX_reV {f : E3 → C3} {x : E3} (hf : DifferentiableAt ℝ f x) (j : Fin 3) :\n    ATK.LigacaoNS.dX j (fun y => reV (f y)) x = reV (ATK.LigacaoNS.dX j f x)",
+      "binders": [
+        {
+          "text": "{f : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{x : E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf : DifferentiableAt ℝ f x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ATK.LigacaoNS.dX j (fun y => reV (f y)) x = reV (ATK.LigacaoNS.dX j f x)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 23
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 238,
+      "name": "dX_Ufis",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem dX_Ufis {T : ℝ} {V V' : E3 × ℝ → C3} (hV : Reg0 T V) (hV' : Reg0 T V')\n    (hdV : ∀ ξ, ∀ t ∈ Icc 0 T, HasDerivWithinAt (fun s => V (ξ, s)) (V' (ξ, t)) (Icc 0 T) t)\n    (j : Fin 3) (x : E3) {t : ℝ} (ht : t ∈ Icc 0 T) :\n    ATK.LigacaoNS.dX j (ATK.LigacaoNS.fatia (Ufis V) t) x =\n      reV (Fi (fun q => mj j q.1 • V q) (x, t))",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{V V' : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hV : Reg0 T V)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hV' : Reg0 T V')",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ, s)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ, t)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(Icc 0 T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ∈ Icc 0 T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ATK.LigacaoNS.dX j (ATK.LigacaoNS.fatia (Ufis V) t) x =\n      reV (Fi (fun q => mj j q.1 • V q) (x, t))",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 39
+        },
+        {
+          "token": "∀",
+          "offset": 90
+        },
+        {
+          "token": "∀",
+          "offset": 95
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 251,
+      "name": "sum_conv_eq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem sum_conv_eq {f : E3 → C3} (hf : Continuous f) {A : ℝ} (hA : Cota 4 A f)\n    (hdiv : ∀ ξ, ip ξ (f ξ) = 0) (ζ : E3) :\n    ∑ j : Fin 3, ((fun ξ => f ξ j) ⋆[ContinuousLinearMap.lsmul ℂ ℂ] (fun ξ => mj j ξ • f ξ)) ζ =\n      -(cI • nl f f ζ)",
+      "binders": [
+        {
+          "text": "{f : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf : Continuous f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{A : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hA : Cota 4 A f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(f ξ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ζ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∑ j : Fin 3, ((fun ξ => f ξ j) ⋆[ContinuousLinearMap.lsmul ℂ ℂ] (fun ξ => mj j ξ • f ξ)) ζ =\n      -(cI • nl f f ζ)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 28
+        },
+        {
+          "token": "∀",
+          "offset": 92
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 317,
+      "name": "Fi_eq_fourierInv_xt",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem Fi_eq_fourierInv_xt (V : E3 × ℝ → C3) (x : E3) (t : ℝ) :\n    Fi V (x, t) = 𝓕⁻ (fun ξ => V (ξ, t)) x",
+      "binders": [
+        {
+          "text": "(V : E3 × ℝ → C3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(t : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Fi V (x, t) = 𝓕⁻ (fun ξ => V (ξ, t)) x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 40
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 320,
+      "name": "integrable_coord",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem integrable_coord {f : E3 → C3} (hf : Integrable f) (j : Fin 3) :\n    Integrable fun ξ => f ξ j",
+      "binders": [
+        {
+          "text": "{f : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf : Integrable f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable fun ξ => f ξ j",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 33
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 324,
+      "name": "integrable_fourierInv_integrand",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem integrable_fourierInv_integrand {g : E3 → C3} (hg : Integrable g) (x : E3) :\n    Integrable fun v => 𝐞 (inner ℝ v x) • g v",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Integrable g)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable fun v => 𝐞 (inner ℝ v x) • g v",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 48
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 329,
+      "name": "fourierInv_sum",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem fourierInv_sum {g : Fin 3 → E3 → C3} (hg : ∀ j, Integrable (g j)) (x : E3) :\n    ∑ j, 𝓕⁻ (g j) x = 𝓕⁻ (fun ξ => ∑ j, g j ξ) x",
+      "binders": [
+        {
+          "text": "{g : Fin 3 → E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(g j)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∑ j, 𝓕⁻ (g j) x = 𝓕⁻ (fun ξ => ∑ j, g j ξ) x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 34
+        },
+        {
+          "token": "→",
+          "offset": 39
+        },
+        {
+          "token": "∀",
+          "offset": 51
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 338,
+      "name": "conv_Ufis",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem conv_Ufis {c T : ℝ} {v : E3 × ℝ → C3} (h : SolF c T v) (x : E3) {t : ℝ}\n    (ht : t ∈ Icc 0 T) :\n    ATK.LigacaoNS.conv (ATK.LigacaoNS.fatia (Ufis v) t) x = reV (Fi (-(Nl v v)) (x, t))",
+      "binders": [
+        {
+          "text": "{c T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : SolF c T v)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ∈ Icc 0 T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ATK.LigacaoNS.conv (ATK.LigacaoNS.fatia (Ufis v) t) x = reV (Fi (-(Nl v v)) (x, t))",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 40
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 373,
+      "name": "Reg0.mj",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem Reg0.mj {T : ℝ} {V : E3 × ℝ → C3} (hV : Reg0 T V) (j : Fin 3) :\n    Reg0 T (fun q => mj j q.1 • V q)",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{V : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hV : Reg0 T V)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Reg0 T (fun q => mj j q.1 • V q)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 36
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 377,
+      "name": "hasDerivWithinAt_mj",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem hasDerivWithinAt_mj {T : ℝ} {V V' : E3 × ℝ → C3}\n    (hdV : ∀ ξ, ∀ t ∈ Icc 0 T, HasDerivWithinAt (fun s => V (ξ, s)) (V' (ξ, t)) (Icc 0 T) t)\n    (j : Fin 3) : ∀ ξ, ∀ t ∈ Icc 0 T, HasDerivWithinAt (fun s => mj j ξ • V (ξ, s))\n      (mj j ξ • V' (ξ, t)) (Icc 0 T) t",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{V V' : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ξ, s)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ξ, t)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(Icc 0 T)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ ξ, ∀ t ∈ Icc 0 T, HasDerivWithinAt (fun s => mj j ξ • V (ξ, s))\n      (mj j ξ • V' (ξ, t)) (Icc 0 T) t",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 51
+        },
+        {
+          "token": "∀",
+          "offset": 68
+        },
+        {
+          "token": "∀",
+          "offset": 73
+        },
+        {
+          "token": "∀",
+          "offset": 168
+        },
+        {
+          "token": "∀",
+          "offset": 173
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 384,
+      "name": "hasDerivAt_Ufis",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem hasDerivAt_Ufis {c T : ℝ} {v : E3 × ℝ → C3} (h : SolF c T v) (x : E3) {t : ℝ}\n    (ht : t ∈ Ioo 0 T) :\n    HasDerivAt (fun s => Ufis v (x, s)) (reV (Fi (dv c v) (x, t))) t",
+      "binders": [
+        {
+          "text": "{c T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : SolF c T v)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ∈ Ioo 0 T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "HasDerivAt (fun s => Ufis v (x, s)) (reV (Fi (dv c v) (x, t))) t",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 46
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 389,
+      "name": "Fi_sum",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem Fi_sum {T : ℝ} {W : Fin 3 → E3 × ℝ → C3} (hW : ∀ j, Reg0 T (W j)) (x : E3) {t : ℝ}\n    (ht : t ∈ Icc 0 T) : ∑ j, Fi (W j) (x, t) = Fi (fun q => ∑ j, W j q) (x, t)",
+      "binders": [
+        {
+          "text": "{T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{W : Fin 3 → E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(W j)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ∈ Icc 0 T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∑ j, Fi (W j) (x, t) = Fi (fun q => ∑ j, W j q) (x, t)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 34
+        },
+        {
+          "token": "→",
+          "offset": 43
+        },
+        {
+          "token": "∀",
+          "offset": 55
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 397,
+      "name": "sum_mj_sq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem sum_mj_sq (ξ : E3) :\n    ∑ j : Fin 3, mj j ξ * mj j ξ = ((-(4 * π ^ 2 * ‖ξ‖ ^ 2) : ℝ) : ℂ)",
+      "binders": [
+        {
+          "text": "(ξ : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∑ j : Fin 3, mj j ξ * mj j ξ = ((-(4 * π ^ 2 * ‖ξ‖ ^ 2) : ℝ) : ℂ)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSEquacao.lean",
+      "line": 410,
+      "name": "lap_Ufis",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "298afffa2ef523ca747b0f79713ee709e81c2d57",
+      "statement": "theorem lap_Ufis {c T : ℝ} {v : E3 × ℝ → C3} (h : SolF c T v) (x : E3) {t : ℝ}\n    (ht : t ∈ Icc 0 T) :\n    ATK.LigacaoNS.lap (ATK.LigacaoNS.fatia (Ufis v) t) x =\n      reV (Fi (fun q => phiC (4 * π ^ 2) q.1 • v q) (x, t))",
+      "binders": [
+        {
+          "text": "{c T : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v : E3 × ℝ → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : SolF c T v)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ∈ Icc 0 T)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ATK.LigacaoNS.lap (ATK.LigacaoNS.fatia (Ufis v) t) x =\n      reV (Fi (fun q => phiC (4 * π ^ 2) q.1 • v q) (x, t))",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 39
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    }
+  ],
+  "semantic_verification": false,
+  "note": "Binders are not necessarily hypotheses; nested binders may be missed."
+}
