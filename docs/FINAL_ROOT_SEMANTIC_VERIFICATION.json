@@ -1,0 +1,125 @@
+{
+ "schema": "final-root.semantic-verification.v1",
+ "date": "2026-12-12",
+ "source": "M-Core atk-kernel: EnunciadosOficiais.lean, ClosedMathReal.lean, FinalRoot.lean; audits/auditoria_axiomas.tsv",
+ "lanes": [
+  {
+   "lane": "RH",
+   "official": "Mathlib RiemannHypothesis",
+   "fidelity": "REAL",
+   "link": "ATK.ForaDaLinha.riemann_iff_vazio",
+   "link_o": 3
+  },
+  {
+   "lane": "Beal",
+   "official": "a^x + b^y = c^z, x,y,z > 2 => common prime",
+   "fidelity": "REAL",
+   "link": "ATK.BealCompleto.beal_incondicional",
+   "link_o": 3
+  },
+  {
+   "lane": "NS",
+   "official": "Clay (A) on R^3, Schwartz data, div 0",
+   "fidelity": "REAL",
+   "link": "ATK.EnunciadosOficiais.ns_iff_clay (genuine model LigacaoNS.modeloNS)",
+   "link_o": 3
+  },
+  {
+   "lane": "PvsNP",
+   "official": "classeP != classeNP over Turing.FinTM2",
+   "fidelity": "REAL",
+   "link": "ATK.EnunciadosOficiais.pnp_iff_modelo (ModeloPNP.modeloPNP); Cook-Levin ATK.CookLevinNP.cookLevin",
+   "link_o": 3
+  },
+  {
+   "lane": "BSD",
+   "official": "rank and refined formula, all E/Q, WeierstrassCurve.LFunction",
+   "fidelity": "REAL",
+   "link": "BSDRefinada.modeloCompleto inside ClosedMathReal.Lacunas",
+   "link_o": 3
+  },
+  {
+   "lane": "Hodge",
+   "official": "smooth projective over C",
+   "fidelity": "REAL_RELATIVE_TO_PARAMETERS",
+   "parameters": [
+    "analytification",
+    "Hodge decomposition",
+    "cycle class map"
+   ],
+   "link": "ATK.EnunciadosOficiais.hodge_iff_modelo",
+   "link_o": 3
+  },
+  {
+   "lane": "YM",
+   "official": "compact simple g, Wightman theory on R^4, mass gap",
+   "fidelity": "CORE_REAL_RELATIVE_TO_PARAMETER",
+   "parameters": [
+    "correspondence to Yang-Mills (no formal criterion in the Clay text)"
+   ],
+   "link": "ATK.EnunciadosOficiais.ym_nucleo",
+   "link_o": 3
+  }
+ ],
+ "specifications": [
+  {
+   "name": "ATK.FinalRootSpec.SClay M",
+   "faithful": false,
+   "reason": "any model M; ns_depende_do_modelo and pnp_depende_do_modelo (kernel) make NS and P vs NP trivial in toy models"
+  },
+  {
+   "name": "ATK.FinalRootSpec.SReal H Y",
+   "faithful": true,
+   "reason": "ClosedMathReal.Lacunas over modeloNS, modeloPNP + SAT, modeloCompleto; Hodge and YM over H, Y"
+  }
+ ],
+ "kernel_verification": {
+  "state": "BLOCKED",
+  "last_green_run_in_account": "2026-11-25",
+  "already_audited": 7608,
+  "waiting": [
+   "M-Core proof/final-root-spec-20261212 (f24fb0b): 8 theorems",
+   "M-private B8 fragment darmonMerel_sq_of_four_dvd",
+   "M-private DecomposedA3 lemmas in Audit.lean"
+  ]
+ },
+ "global_certificate": {
+  "state": "ABSENT",
+  "deficit": {
+   "producers_open": [
+    "O1 RH.produtor",
+    "O2 Beal.produtor",
+    "O3 NS.produtorO3 modeloNS",
+    "O4 PNP.produtorO4 modeloPNP SAT",
+    "O5 Hodge.produtorO5 H",
+    "O6 BSD.produtorO6",
+    "O7 BSD.produtorO7",
+    "O8 YM.produtorO8 Y"
+   ],
+   "published_bridges_not_formalized": [
+    "B3 Leray/BKM (nsB3)",
+    "Modularity of E/Q",
+    "Mordell-Weil",
+    "B6 Gross-Zagier-Kolyvagin",
+    "B5 Lefschetz (1,1)",
+    "B7 Osterwalder-Schrader"
+   ],
+   "definitional_parameters": [
+    "Hodge: analytification",
+    "Hodge: Hodge decomposition",
+    "Hodge: cycle class map",
+    "YM: correspondence criterion"
+   ],
+   "v2_metadata": [
+    "complete",
+    "faithful",
+    "provenance",
+    "empiricalValidation (Harappan)"
+   ],
+   "universe": {
+    "indexed": 54,
+    "total": 263
+   }
+  }
+ }
+}
