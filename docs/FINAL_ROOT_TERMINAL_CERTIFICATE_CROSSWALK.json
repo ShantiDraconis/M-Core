@@ -1,0 +1,1932 @@
+{
+  "method": "exact blob join and syntactic screening; not semantic verification",
+  "terminalCount": 147,
+  "certificateBlobs": 110,
+  "exactBlobMatches": 0,
+  "counts": {
+    "EXTERNAL_RH_DEPENDENCY": 1,
+    "DERIVED_FROM_EXTERNAL_RH": 1,
+    "EXPLICIT_BINDERS_REVIEW_REQUIRED": 83,
+    "EQUIVALENCE_CANDIDATE": 53,
+    "REVIEW_REQUIRED": 9
+  },
+  "rows": [
+    {
+      "name": "produtor",
+      "path": "atk-kernel/ATK/Terminal/RH.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 28,
+      "statement": "theorem produtor : Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXTERNAL_RH_DEPENDENCY",
+      "verified": false
+    },
+    {
+      "name": "terminal",
+      "path": "atk-kernel/ATK/Terminal/RH.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 31,
+      "statement": "theorem terminal : RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "DERIVED_FROM_EXTERNAL_RH",
+      "verified": false
+    },
+    {
+      "name": "produtores_fieis_de_raiz",
+      "path": "atk-kernel/ATK/FinalRoot.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 95,
+      "statement": "theorem produtores_fieis_de_raiz {M : Models} (h : Raiz M) :\n    IsEmpty ZeroFora ∧ ExclusaoResidualFinal ",
+      "matches": [
+        "RH",
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "verde_fiel_iff",
+      "path": "atk-kernel/ATK/FinalRoot.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 101,
+      "statement": "theorem verde_fiel_iff :\n    VerdeFiel ↔ IsEmpty ZeroFora ∧ ATK.BealFermatDescent.ExclusaoResidualDescida ",
+      "matches": [
+        "RH",
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "verde_fiel_iff_final",
+      "path": "atk-kernel/ATK/FinalRoot.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 106,
+      "statement": "theorem verde_fiel_iff_final (hFLT : FermatLastTheorem) (hDM : ATK.BealDarmonMerel.DarmonMerel) :\n    VerdeFiel ↔ IsEmpty ZeroFora ∧ ExclusaoResidualFinal ",
+      "matches": [
+        "RH",
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "verde_fiel_de_produtores",
+      "path": "atk-kernel/ATK/FinalRoot.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 111,
+      "statement": "theorem verde_fiel_de_produtores (hFLT : FermatLastTheorem)\n    (hDM : ATK.BealDarmonMerel.DarmonMerel) (hRH : IsEmpty ZeroFora)\n    (hB : ExclusaoResidualFinal) : VerdeFiel ",
+      "matches": [
+        "RH",
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "rotas_RH",
+      "path": "atk-kernel/ATK/FinalRoot.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 124,
+      "statement": "theorem rotas_RH :\n    ((⨅ N, DN N) = 0 → RiemannHypothesis) ∧ (UniformLogBound → RiemannHypothesis) ∧\n      (∀ q : ℝ, 0 ≤ q → q < 1 → ∀ N₀ : ℕ, (∀ N ≥ N₀, DN (2 * N) ≤ q * DN N) →\n        RiemannHypothesis) ∧\n      (RiemannHypothesis ↔ IsEmpty ZeroFora) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "ns_depende_do_modelo",
+      "path": "atk-kernel/ATK/FinalRoot.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 139,
+      "statement": "theorem ns_depende_do_modelo :\n    (∃ M : ATK.Conditional.NavierStokes.NSModel.{0},\n        ATK.Conditional.NavierStokes.ClayStatementA M) ∧\n      (∃ M : ATK.Conditional.NavierStokes.NSModel.{0},\n        ¬ ATK.Conditional.NavierStokes.ClayStatementA M) ",
+      "matches": [
+        "NS"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "pnp_depende_do_modelo",
+      "path": "atk-kernel/ATK/FinalRoot.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 151,
+      "statement": "theorem pnp_depende_do_modelo :\n    (∃ M : ATK.Conditional.PvsNP.ComplexityModel.{0}, ATK.Conditional.PvsNP.PneNP M) ∧\n      (∃ M : ATK.Conditional.PvsNP.ComplexityModel.{0}, ¬ ATK.Conditional.PvsNP.PneNP M) ",
+      "matches": [
+        "PNP"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "norm_razao_rho",
+      "path": "atk-kernel/ATK/NecessidadeRH.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 140,
+      "statement": "theorem norm_razao_rho (hRH : RiemannHypothesis) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 4)\n    (τ : ℝ) :\n    ‖riemannZeta (lc τ) * (riemannZeta (lc τ + ε))⁻¹‖ ≤\n      28 * ATK.RazaoZeta.CE * (1 + |τ|) ^ (1 / 8 : ℝ) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "iInf_DN_le_J_RH",
+      "path": "atk-kernel/ATK/NecessidadeRH.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 198,
+      "statement": "theorem iInf_DN_le_J_RH (hRH : RiemannHypothesis) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 4) :\n    ⨅ N, DN N ≤ (2 * π)⁻¹ * J ε ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "tendsto_J_RH",
+      "path": "atk-kernel/ATK/NecessidadeRH.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 328,
+      "statement": "theorem tendsto_J_RH (hRH : RiemannHypothesis) : Tendsto J (𝓝[>] 0) (𝓝 0) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "necessidade",
+      "path": "atk-kernel/ATK/NecessidadeRH.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 385,
+      "statement": "theorem necessidade (hRH : RiemannHypothesis) : Tendsto DN atTop (𝓝 0) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "rh_iff_DN",
+      "path": "atk-kernel/ATK/NecessidadeRH.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 396,
+      "statement": "theorem rh_iff_DN : RiemannHypothesis ↔ Tendsto DN atTop (𝓝 0) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "rh_iff_iInf_DN",
+      "path": "atk-kernel/ATK/NecessidadeRH.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 400,
+      "statement": "theorem rh_iff_iInf_DN : RiemannHypothesis ↔ ⨅ N, DN N = 0 ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "bdDistSq_iff_rh",
+      "path": "atk-kernel/ATK/NecessidadeRH.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 405,
+      "statement": "theorem bdDistSq_iff_rh : Tendsto ATK.Riemann.bdDistSq atTop (𝓝 0) ↔ RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "zeta_ne_zero_strip",
+      "path": "atk-kernel/ATK/BaezDuarteBridge.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 265,
+      "statement": "theorem zeta_ne_zero_strip (hD : Tendsto DN atTop (𝓝 0)) {s : ℂ} (hs0 : 1 / 2 < s.re)\n    (hs1 : s.re < 1) : riemannZeta s ≠ 0 ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "riemannHypothesis_of_strip",
+      "path": "atk-kernel/ATK/BaezDuarteBridge.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 306,
+      "statement": "theorem riemannHypothesis_of_strip (h : ∀ s : ℂ, 1 / 2 < s.re → s.re < 1 → riemannZeta s ≠ 0) :\n    RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "riemann_of_iInf_zero",
+      "path": "atk-kernel/ATK/BaezDuarteBridge.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 374,
+      "statement": "theorem riemann_of_iInf_zero (h : ⨅ N, DN N = 0) : RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "riemann_of_not_finito",
+      "path": "atk-kernel/ATK/BaezDuarteBridge.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 378,
+      "statement": "theorem riemann_of_not_finito\n    (h : ¬ ATK.IndeterminacyStates.Comporta atTop DN ATK.IndeterminacyStates.Estado7.finito) :\n    RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "riemann_of_uniformLogBound",
+      "path": "atk-kernel/ATK/BaezDuarteBridge.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 384,
+      "statement": "theorem riemann_of_uniformLogBound (h : UniformLogBound) : RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "closedMathFaithful_of_obligations",
+      "path": "atk-kernel/ATK/ClosedMath.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 81,
+      "statement": "theorem closedMathFaithful_of_obligations\n    (hBD : ATK.Conditional.Riemann.BaezDuarteCriterion) (hFLT : FermatLastTheorem)\n    (hRH : ATK.Conditional.Riemann.UniformLogBound)\n    (hBeal : ATK.Conditional.Beal.GCDLowerBoundSmallExponents) :\n    ClosedMathFaithful ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "ns_toy_model_vacuous",
+      "path": "atk-kernel/ATK/ClosedMath.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 94,
+      "statement": "theorem ns_toy_model_vacuous :\n    ∃ M : ATK.Conditional.NavierStokes.NSModel.{0},\n      ATK.Conditional.NavierStokes.ClayStatementA M ",
+      "matches": [
+        "NS"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "pnp_toy_model_vacuous",
+      "path": "atk-kernel/ATK/ClosedMath.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 103,
+      "statement": "theorem pnp_toy_model_vacuous :\n    ∃ M : ATK.Conditional.PvsNP.ComplexityModel.{0}, ATK.Conditional.PvsNP.PneNP M ",
+      "matches": [
+        "PNP"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "dm_iff_final",
+      "path": "atk-kernel/ATK/BealCompleto.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 45,
+      "statement": "theorem dm_iff_final (hFLT : FermatLastTheorem) : ExclusaoResidualDM ↔ ExclusaoResidualFinal ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "beal_incondicional",
+      "path": "atk-kernel/ATK/BealCompleto.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 56,
+      "statement": "theorem beal_incondicional : BealConjecture ↔ ExclusaoResidualDescida ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "beal_teorema_completo",
+      "path": "atk-kernel/ATK/BealCompleto.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 61,
+      "statement": "theorem beal_teorema_completo (hFLT : FermatLastTheorem) (hDM : DarmonMerel) :\n    BealConjecture ↔ ExclusaoResidualFinal ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "beal_de_pontes_e_residual",
+      "path": "atk-kernel/ATK/BealCompleto.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 66,
+      "statement": "theorem beal_de_pontes_e_residual (hFLT : FermatLastTheorem) (hDM : DarmonMerel)\n    (hRes : ExclusaoResidualFinal) : BealConjecture ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "residual_de_beal",
+      "path": "atk-kernel/ATK/BealCompleto.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 71,
+      "statement": "theorem residual_de_beal (hB : BealConjecture) : ExclusaoResidualFinal ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "riemann_iff_vazio",
+      "path": "atk-kernel/ATK/ForaDaLinha.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 37,
+      "statement": "theorem riemann_iff_vazio : RiemannHypothesis ↔ IsEmpty ZeroFora ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "nao_riemann_iff",
+      "path": "atk-kernel/ATK/ForaDaLinha.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 47,
+      "statement": "theorem nao_riemann_iff : ¬ RiemannHypothesis ↔ Nonempty ZeroFora ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "evita",
+      "path": "atk-kernel/ATK/ForaDaLinha.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 51,
+      "statement": "theorem evita (ρ : ZeroFora) :\n    ρ.1.re ≠ 1 / 2 ∧ ρ.1.im ≠ 0 ∧ 3 / 4 ≤ ρ.1.im ^ 2 ∧\n      1 / (256 * A ρ.1.im) < ρ.1.re ∧ ρ.1.re < 1 - 1 / (256 * A ρ.1.im) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "quarteto_fora",
+      "path": "atk-kernel/ATK/ForaDaLinha.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 73,
+      "statement": "theorem quarteto_fora (ρ : ZeroFora) :\n    ρ.1 ≠ ρ.tensao.1 ∧ ρ.1 ≠ ρ.espelho.1 ∧ ρ.1 ≠ ρ.torcao.1 ∧ ρ.espelho.1 ≠ ρ.tensao.1 ∧\n      ρ.espelho.1 ≠ ρ.torcao.1 ∧ ρ.tensao.1 ≠ ρ.torcao.1 ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "lado_direito",
+      "path": "atk-kernel/ATK/ForaDaLinha.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 81,
+      "statement": "theorem lado_direito (ρ : ZeroFora) : ∃ σ ∈ Z, 1 / 2 < σ.re ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "condensacao",
+      "path": "atk-kernel/ATK/ForaDaLinha.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 143,
+      "statement": "theorem condensacao (ρ : ZeroFora) : ∃ μ : ℝ, 0 < μ ∧ ∀ N, μ ≤ DN N ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "finito_de_zero_fora",
+      "path": "atk-kernel/ATK/ForaDaLinha.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 148,
+      "statement": "theorem finito_de_zero_fora (ρ : ZeroFora) : Comporta atTop DN Estado7.finito ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "finito_de_nao_riemann",
+      "path": "atk-kernel/ATK/ForaDaLinha.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 155,
+      "statement": "theorem finito_de_nao_riemann (h : ¬ RiemannHypothesis) : Comporta atTop DN Estado7.finito ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "riemann_de_contracao",
+      "path": "atk-kernel/ATK/ContracaoDN.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 56,
+      "statement": "theorem riemann_de_contracao {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) {N₀ : ℕ}\n    (hc : ∀ N ≥ N₀, DN (2 * N) ≤ q * DN N) : RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "fecho_RH",
+      "path": "atk-kernel/ATK/ContracaoDN.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 221,
+      "statement": "theorem fecho_RH (h : ∃ c : Cert (⨅ N, DN N) True, c.I = ponto 0) : RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "DN_tendsto_zero_of_aprox",
+      "path": "atk-kernel/ATK/NecessidadeBD.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 181,
+      "statement": "theorem DN_tendsto_zero_of_aprox {ι : Type*} {l : Filter ι} [l.NeBot]\n    (a : ι → ℕ → ℝ) (m : ι → ℝ → ℂ) (B : ι → ℝ → ℝ)\n    (hap : ∀ᶠ j in l, Integrable (B j) ∧ (∀ N, ∀ᵐ τ, erro (polD (a j) N (lc τ)) τ ≤ B j τ) ∧\n      ∀ᵐ τ, Tendsto (fun N => polD (a j) N (lc τ)) atTop (𝓝 (m j τ)))\n    (hlim : Tendsto (fun j => ∫ τ, erro (m j τ) τ) l (𝓝 0)) :\n    Tendsto DN atTop (𝓝 0) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "iInf_DN_le_J",
+      "path": "atk-kernel/ATK/NecessidadeBD.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 308,
+      "statement": "theorem iInf_DN_le_J {ε : ℝ} (h : EntradaLittlewood ε) : ⨅ N, DN N ≤ (2 * π)⁻¹ * J ε ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "iInf_DN_le_J_of_gt_half",
+      "path": "atk-kernel/ATK/NecessidadeBD.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 314,
+      "statement": "theorem iInf_DN_le_J_of_gt_half {ε : ℝ} (hε : 1 / 2 < ε) : ⨅ N, DN N ≤ (2 * π)⁻¹ * J ε ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "DN_tendsto_zero_of_entradas",
+      "path": "atk-kernel/ATK/NecessidadeBD.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 325,
+      "statement": "theorem DN_tendsto_zero_of_entradas (h : EntradasNecessidade) : Tendsto DN atTop (𝓝 0) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "necessidade_de_entradas",
+      "path": "atk-kernel/ATK/NecessidadeBD.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 335,
+      "statement": "theorem necessidade_de_entradas (h : RiemannHypothesis → EntradasNecessidade) :\n    RiemannHypothesis → Tendsto DN atTop (𝓝 0) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "rh_iff_DN_of_entradas",
+      "path": "atk-kernel/ATK/NecessidadeBD.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 340,
+      "statement": "theorem rh_iff_DN_of_entradas (h : RiemannHypothesis → EntradasNecessidade) :\n    RiemannHypothesis ↔ Tendsto DN atTop (𝓝 0) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "rh_of_entradas",
+      "path": "atk-kernel/ATK/NecessidadeBD.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 345,
+      "statement": "theorem rh_of_entradas (h : EntradasNecessidade) : RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "differentiableAt_phi",
+      "path": "atk-kernel/ATK/PerronSuave.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 563,
+      "statement": "theorem differentiableAt_phi (hRH : RiemannHypothesis) {N : ℕ} (hN : 0 < N) {w z : ℂ}\n    (hz : 1 / 2 < (w + z).re) : DifferentiableAt ℂ (phi N w) z ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "differentiableAt_H1",
+      "path": "atk-kernel/ATK/PerronSuave.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 570,
+      "statement": "theorem differentiableAt_H1 (hRH : RiemannHypothesis) {N : ℕ} (hN : 0 < N) {w z : ℂ}\n    (hw : 1 / 2 < w.re) (hz : 1 / 2 < (w + z).re) (hz1 : z + 1 ≠ 0) :\n    DifferentiableAt ℂ (H1 N w) z ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "continuous_phi_linha",
+      "path": "atk-kernel/ATK/PerronSuave.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 643,
+      "statement": "theorem continuous_phi_linha (hRH : RiemannHypothesis) {N : ℕ} (hN : 0 < N) {w : ℂ} {σ : ℝ}\n    (hσw : 1 / 2 < w.re + σ) : Continuous (fun y : ℝ => phi N w (σ + y * I)) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "integrable_linha",
+      "path": "atk-kernel/ATK/PerronSuave.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 650,
+      "statement": "theorem integrable_linha (hRH : RiemannHypothesis) {N : ℕ} (hN : 0 < N) {w : ℂ} {ε CF η : ℝ}\n    (hε : 0 < ε) (hF : ∀ s : ℂ, 1 / 2 + ε / 2 ≤ s.re → ‖F s‖ ≤ CF * (1 + |s.im|) ^ η)\n    (hη : 0 ≤ η) (hη1 : η < 1) (hCF : 0 ≤ CF) {σ m : ℝ} (hm : 0 < m) (hm1 : m ≤ 1)\n    (hσ : m ≤ |σ|) (hσ1 : 1 / 2 ≤ |σ + 1|) (hσw : 1 / 2 + ε / 2 ≤ w.re + σ) :\n    Integrable (fun y : ℝ => phi N w (σ + y * I) * KK (σ + y * I)) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "desloca_AN",
+      "path": "atk-kernel/ATK/PerronSuave.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 712,
+      "statement": "theorem desloca_AN (hRH : RiemannHypothesis) {N : ℕ} (hN : 0 < N) {ε CF η : ℝ} (hε : 0 < ε)\n    (hε1 : ε ≤ 1 / 4) (hη : 0 ≤ η) (hη1 : η < 1) (hCF : 0 ≤ CF)\n    (hF : ∀ s : ℂ, 1 / 2 + ε / 2 ≤ s.re → ‖F s‖ ≤ CF * (1 + |s.im|) ^ η) {w : ℂ}\n    (hw : w.re = 1 / 2 + ε) :\n    AN N w = F w + ((1 / (2 * π) : ℝ) : ℂ) *\n      ∫ y : ℝ, phi N w ((-(ε / 2) : ℝ) + y * I) * KK ((-(ε / 2) : ℝ) + y * I) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "norm_AN_sub_le",
+      "path": "atk-kernel/ATK/PerronSuave.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 818,
+      "statement": "theorem norm_AN_sub_le (hRH : RiemannHypothesis) {ε η : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 4)\n    (hη : 0 < η) (hη1 : η < 1) :\n    ∃ C, 0 < C ∧ ∀ N : ℕ, 0 < N → ∀ w : ℂ, w.re = 1 / 2 + ε →\n      ‖AN N w - (riemannZeta w)⁻¹‖ ≤ C * (N : ℝ) ^ (-(ε / 2)) * (1 + |w.im|) ^ η ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "differentiableAt_E",
+      "path": "atk-kernel/ATK/RazaoZeta.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 59,
+      "statement": "theorem differentiableAt_E (hRH : RiemannHypothesis) {ε : ℝ} {w : ℂ} (hw : 1 / 2 < (w + ε).re)\n    (hw3 : 0 < (w + 3).re) (hw2 : w + 2 ≠ 0) : DifferentiableAt ℂ (E ε) w ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "norm_E_esq",
+      "path": "atk-kernel/ATK/RazaoZeta.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 77,
+      "statement": "theorem norm_E_esq (hRH : RiemannHypothesis) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 4) {w : ℂ}\n    (hw : w.re = 1 / 2 - ε / 2) : ‖E ε w‖ ≤ 2 * CΓ ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "norm_E_le",
+      "path": "atk-kernel/ATK/RazaoZeta.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 165,
+      "statement": "theorem norm_E_le (hRH : RiemannHypothesis) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 4) {w : ℂ}\n    (h1 : 1 / 2 - ε / 2 ≤ w.re) (h2 : w.re ≤ 5 / 2) : ‖E ε w‖ ≤ CE ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "norm_razao_le",
+      "path": "atk-kernel/ATK/RazaoZeta.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 229,
+      "statement": "theorem norm_razao_le (hRH : RiemannHypothesis) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 4)\n    (τ : ℝ) :\n    ‖riemannZeta (1 / 2 + τ * I) * (riemannZeta (1 / 2 + τ * I + ε))⁻¹‖ ≤\n      7 * CE * ‖1 / 2 + τ * I + 3‖ ^ (ε / 2) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "criterio_bd",
+      "path": "atk-kernel/ATK/BDDistSqPort.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 62,
+      "statement": "theorem criterio_bd : Tendsto bdDistSq atTop (𝓝 0) → RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "rh_of_bd_bound",
+      "path": "atk-kernel/ATK/BDDistSqPort.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 67,
+      "statement": "theorem rh_of_bd_bound (h : ConcreteBDUniformLogBound) : RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "concreteBD_iff_uniformLogBound",
+      "path": "atk-kernel/ATK/BDDistSqPort.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 72,
+      "statement": "theorem concreteBD_iff_uniformLogBound : ConcreteBDUniformLogBound ↔ UniformLogBound ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "rh_of_iInf_bd_zero",
+      "path": "atk-kernel/ATK/BDDistSqPort.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 88,
+      "statement": "theorem rh_of_iInf_bd_zero (h : ⨅ N, bdDistSq N = 0) : RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "iInf_DN_nonneg",
+      "path": "atk-kernel/ATK/RiemannStates.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 24,
+      "statement": "theorem iInf_DN_nonneg : 0 ≤ ⨅ N, DN N ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "iInf_DN_lt_one",
+      "path": "atk-kernel/ATK/RiemannStates.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 27,
+      "statement": "theorem iInf_DN_lt_one : ⨅ N, DN N < 1 ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "limite_DN_em",
+      "path": "atk-kernel/ATK/RiemannStates.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 70,
+      "statement": "theorem limite_DN_em : ∃ L : ℝ, 0 ≤ L ∧ L < 1 ∧ Tendsto DN atTop (𝓝 L) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "O1_iff_nao_finito",
+      "path": "atk-kernel/ATK/RiemannStates.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 74,
+      "statement": "theorem O1_iff_nao_finito : Tendsto DN atTop (𝓝 0) ↔ ¬ Comporta atTop DN Estado7.finito ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "riemann_de_nao_finito",
+      "path": "atk-kernel/ATK/RiemannStates.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 79,
+      "statement": "theorem riemann_de_nao_finito (hB : BaezDuarteCriterion)\n    (h : ¬ Comporta atTop DN Estado7.finito) : RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "direita_vazia_de_rh",
+      "path": "atk-kernel/ATK/BohrLandau.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 106,
+      "statement": "theorem direita_vazia_de_rh (h : RiemannHypothesis) {δ : ℝ} (hδ : 0 < δ) (T : ℝ) :\n    direita (1 / 2 + δ) T = ∅ ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "esquerda_vazia_de_rh",
+      "path": "atk-kernel/ATK/BohrLandau.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 112,
+      "statement": "theorem esquerda_vazia_de_rh (h : RiemannHypothesis) {δ : ℝ} (hδ : 0 < δ) (T : ℝ) :\n    esquerda (1 / 2 - δ) T = ∅ ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "rh_bohrLandau",
+      "path": "atk-kernel/ATK/BohrLandau.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 119,
+      "statement": "theorem rh_bohrLandau (h : RiemannHypothesis) : TeoremaBohrLandau ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "rh_densidade",
+      "path": "atk-kernel/ATK/BohrLandau.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 123,
+      "statement": "theorem rh_densidade (h : RiemannHypothesis) : Densidade ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "descida_iff_dm",
+      "path": "atk-kernel/ATK/BealDarmonMerel.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 85,
+      "statement": "theorem descida_iff_dm (hDM : DarmonMerel) : ExclusaoResidualDescida ↔ ExclusaoResidualDM ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "beal_iff_residual_dm",
+      "path": "atk-kernel/ATK/BealDarmonMerel.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 99,
+      "statement": "theorem beal_iff_residual_dm (hDM : DarmonMerel) : BealConjecture ↔ ExclusaoResidualDM ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "necessidade_iff_espectral",
+      "path": "atk-kernel/ATK/EspectralDN.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 116,
+      "statement": "theorem necessidade_iff_espectral :\n    (RiemannHypothesis → Tendsto DN atTop (𝓝 0)) ↔\n      (RiemannHypothesis → Tendsto DNespectral atTop (𝓝 0)) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "rh_of_espectral",
+      "path": "atk-kernel/ATK/EspectralDN.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 122,
+      "statement": "theorem rh_of_espectral (h : Tendsto DNespectral atTop (𝓝 0)) : RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "DN_tendsto_iInf",
+      "path": "atk-kernel/ATK/RiemannConcrete.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 70,
+      "statement": "theorem DN_tendsto_iInf : Tendsto DN atTop (𝓝 (⨅ N, DN N)) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "O1_iff_iInf_zero",
+      "path": "atk-kernel/ATK/RiemannConcrete.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 74,
+      "statement": "theorem O1_iff_iInf_zero : Tendsto DN atTop (𝓝 0) ↔ ⨅ N, DN N = 0 ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "O1_iff_dissipacao",
+      "path": "atk-kernel/ATK/RiemannConcrete.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 80,
+      "statement": "theorem O1_iff_dissipacao :\n    HasSum (fun n => DN n - DN (n + 1)) (DN 0) ↔ Tendsto DN atTop (𝓝 0) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "riemann_de_iInf_zero",
+      "path": "atk-kernel/ATK/RiemannConcrete.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 85,
+      "statement": "theorem riemann_de_iInf_zero (hB : BaezDuarteCriterion) (h : ⨅ N, DN N = 0) :\n    RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "zeta_ne_zero_of_RH",
+      "path": "atk-kernel/ATK/RHLogZeta.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 36,
+      "statement": "theorem zeta_ne_zero_of_RH (hRH : RiemannHypothesis) {s : ℂ} (hs : 1 / 2 < s.re) :\n    riemannZeta s ≠ 0 ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "zeta₁_ne_zero_of_RH",
+      "path": "atk-kernel/ATK/RHLogZeta.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 54,
+      "statement": "theorem zeta₁_ne_zero_of_RH (hRH : RiemannHypothesis) {s : ℂ} (hs : 1 / 2 < s.re) :\n    riemannZeta₁ s ≠ 0 ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "differentiableAt_F",
+      "path": "atk-kernel/ATK/RHLogZeta.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 71,
+      "statement": "theorem differentiableAt_F (hRH : RiemannHypothesis) {s : ℂ} (hs : 1 / 2 < s.re) :\n    DifferentiableAt ℂ F s ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "existe_log_zeta",
+      "path": "atk-kernel/ATK/RHLogZeta.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 339,
+      "statement": "theorem existe_log_zeta (hRH : RiemannHypothesis) {t : ℝ} (ht : 4 ≤ |t|) :\n    ∃ L : ℂ → ℂ, L (c₀ t) = Complex.log (riemannZeta (c₀ t)) ∧\n      (∀ z ∈ ball (c₀ t) (5 / 2), Complex.exp (L z) = riemannZeta z) ∧\n      ∀ z ∈ ball (c₀ t) (5 / 2), HasDerivAt L (deriv riemannZeta z / riemannZeta z) z ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "L_eq_log",
+      "path": "atk-kernel/ATK/RHLogZeta.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 363,
+      "statement": "theorem L_eq_log (hRH : RiemannHypothesis) {t : ℝ} (ht : 4 ≤ |t|) {L : ℂ → ℂ}\n    (hL0 : L (c₀ t) = Complex.log (riemannZeta (c₀ t)))\n    (hLd : ∀ z ∈ ball (c₀ t) (5 / 2), HasDerivAt L (deriv riemannZeta z / riemannZeta z) z) :\n    EqOn L (fun z => Complex.log (riemannZeta z)) (ball (c₀ t) (1 / 2)) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "norm_L_le",
+      "path": "atk-kernel/ATK/RHLogZeta.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 393,
+      "statement": "theorem norm_L_le (hRH : RiemannHypothesis) {t δ : ℝ} (ht : 4 ≤ |t|) (hδ : 0 < δ) (hδ1 : δ ≤ 1)\n    {L : ℂ → ℂ} (hL0 : L (c₀ t) = Complex.log (riemannZeta (c₀ t)))\n    (hLe : ∀ z ∈ ball (c₀ t) (5 / 2), Complex.exp (L z) = riemannZeta z)\n    (hLd : ∀ z ∈ ball (c₀ t) (5 / 2), HasDerivAt L (deriv riemannZeta z / riemannZeta z) z)\n    {z : ℂ} (hz : ‖z - c₀ t‖ ≤ 5 / 2 - δ) :\n    ‖L z‖ ≤ (10 * (Real.log (2 * (|t| + 6)) + 1) / δ) ^ θ₂ δ ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "norm_F_le",
+      "path": "atk-kernel/ATK/RHLogZeta.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 480,
+      "statement": "theorem norm_F_le (hRH : RiemannHypothesis) {δ η : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hη : 0 < η) :\n    ∃ C, 0 < C ∧ ∀ s : ℂ, 1 / 2 + δ ≤ s.re → ‖F s‖ ≤ C * (1 + |s.im|) ^ η ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "norm_zeta_le_RH",
+      "path": "atk-kernel/ATK/RHLogZeta.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 565,
+      "statement": "theorem norm_zeta_le_RH (hRH : RiemannHypothesis) {δ η : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)\n    (hη : 0 < η) :\n    ∃ C, 0 < C ∧ ∀ s : ℂ, 1 / 2 + δ ≤ s.re → s.re ≤ 3 / 4 →\n      ‖riemannZeta s‖ ≤ C * (1 + |s.im|) ^ η ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "re_de_rh",
+      "path": "atk-kernel/ATK/EixoDeslocado.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 29,
+      "statement": "theorem re_de_rh (h : RiemannHypothesis) {ρ : ℂ} (hρ : ρ ∈ Z) : ρ.re = 1 / 2 ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "rh_um_por_altura",
+      "path": "atk-kernel/ATK/EixoDeslocado.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 35,
+      "statement": "theorem rh_um_por_altura (h : RiemannHypothesis) {ρ₁ ρ₂ : ℂ} (h1 : ρ₁ ∈ Z) (h2 : ρ₂ ∈ Z)\n    (him : ρ₁.im = ρ₂.im) : ρ₁ = ρ₂ ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "par_deslocado_refuta",
+      "path": "atk-kernel/ATK/EixoDeslocado.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 55,
+      "statement": "theorem par_deslocado_refuta {ρ₁ ρ₂ : ℂ} (h1 : ρ₁ ∈ Z) (h2 : ρ₂ ∈ Z) (he : eps ρ₁ ρ₂ ≠ 0) :\n    ¬ RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "DN_tendsto_zero",
+      "path": "atk-kernel/ATK/Conditional/Riemann.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 57,
+      "statement": "theorem DN_tendsto_zero (h : UniformLogBound) : Tendsto DN atTop (𝓝 0) ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "riemann_conditional",
+      "path": "atk-kernel/ATK/Conditional/Riemann.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 67,
+      "statement": "theorem riemann_conditional (hBridge : BaezDuarteCriterion) (hOpen : UniformLogBound) :\n    RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "strong_implies_weak",
+      "path": "atk-kernel/ATK/Conditional/Riemann.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 77,
+      "statement": "theorem strong_implies_weak (h : UniformLogBound) : WeakBound ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "weak_endpoint",
+      "path": "atk-kernel/ATK/Conditional/Riemann.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 81,
+      "statement": "theorem weak_endpoint (hBridge : BaezDuarteCriterion)\n    (hGap : GapCertificate) : RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "ns_conditional",
+      "path": "atk-kernel/ATK/Conditional/NavierStokes.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 56,
+      "statement": "theorem ns_conditional {M : NSModel.{u}}\n    (hBridge : EnstrophyBlowupCriterion M) (hOpen : EnstrophyAPrioriBound M) :\n    ClayStatementA M ",
+      "matches": [
+        "NS"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "pvsnp_conditional",
+      "path": "atk-kernel/ATK/Conditional/PvsNP.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 50,
+      "statement": "theorem pvsnp_conditional {M : ComplexityModel.{u}} {SAT : M.Lang}\n    (hBridge : CookLevin M SAT) (hOpen : SATNotInP M SAT) : PneNP M ",
+      "matches": [
+        "PNP"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "pneNP_iff_sat_not_in_P",
+      "path": "atk-kernel/ATK/Conditional/PvsNP.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 60,
+      "statement": "theorem pneNP_iff_sat_not_in_P {M : ComplexityModel.{u}} {SAT : M.Lang}\n    (hBridge : CookLevin M SAT) : PneNP M ↔ SATNotInP M SAT ",
+      "matches": [
+        "PNP"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "hodge_conditional",
+      "path": "atk-kernel/ATK/Conditional/Hodge.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 51,
+      "statement": "theorem hodge_conditional {M : HodgeModel.{u, v}}\n    (hBridge : KnownCases M) (hOpen : MiddleCodimension M) : HodgeConjecture M ",
+      "matches": [
+        "Hodge"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "bsd_rank_conditional",
+      "path": "atk-kernel/ATK/Conditional/BSD.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 57,
+      "statement": "theorem bsd_rank_conditional {M : BSDModel.{u}}\n    (hBridge : GrossZagierKolyvagin M) (hOpen : RankOpen M) : BSDRank M ",
+      "matches": [
+        "BSDRank"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "bsd_conditional",
+      "path": "atk-kernel/ATK/Conditional/BSD.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 65,
+      "statement": "theorem bsd_conditional {M : BSDModel.{u}}\n    (hBridge : GrossZagierKolyvagin M) (hRank : RankOpen M) (hRefined : RefinedOpen M) :\n    BSDFull M ",
+      "matches": [
+        "BSDRank",
+        "BSDRefined"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "ym_conditional",
+      "path": "atk-kernel/ATK/Conditional/YangMills.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 56,
+      "statement": "theorem ym_conditional {M : YMModel.{u, v, w}}\n    (hBridge : OSReconstruction M) (hOpen : ConstructiveYM4D M) : ClayYM M ",
+      "matches": [
+        "YM"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "beal_iff_gcdLowerBound",
+      "path": "atk-kernel/ATK/Conditional/Beal.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 60,
+      "statement": "theorem beal_iff_gcdLowerBound : BealConjecture ↔ GCDLowerBound ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "beal_conditional",
+      "path": "atk-kernel/ATK/Conditional/Beal.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 88,
+      "statement": "theorem beal_conditional (hBridge : FermatLastTheorem)\n    (hOpen : GCDLowerBoundSmallExponents) : BealConjecture ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "residual442_iff_descida",
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 63,
+      "statement": "theorem residual442_iff_descida : ExclusaoResidual442 ↔ ExclusaoResidualDescida ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "beal_iff_residual_descida",
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 75,
+      "statement": "theorem beal_iff_residual_descida : BealConjecture ↔ ExclusaoResidualDescida ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "descida_iff_pairwise",
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 85,
+      "statement": "theorem descida_iff_pairwise : ExclusaoResidualDescida ↔ ExclusaoResidualDescidaPairwise ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "beal_iff_residual_descida_pairwise",
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 95,
+      "statement": "theorem beal_iff_residual_descida_pairwise : BealConjecture ↔ ExclusaoResidualDescidaPairwise ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "riemann_iff_ate",
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 189,
+      "statement": "theorem riemann_iff_ate : RiemannHypothesis ↔ ∀ T, RiemannAte T ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "riemann_de_estado_zero",
+      "path": "atk-kernel/ATK/IndeterminacyStates.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 374,
+      "statement": "theorem riemann_de_estado_zero (hB : BaezDuarteCriterion) (h : Comporta atTop DN zero) :\n    RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "estado_zero_de_majorante",
+      "path": "atk-kernel/ATK/IndeterminacyStates.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 380,
+      "statement": "theorem estado_zero_de_majorante (h : UniformLogBound) : Comporta atTop DN zero ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "riemann_de_dissipacao",
+      "path": "atk-kernel/ATK/IndeterminacyStates.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 444,
+      "statement": "theorem riemann_de_dissipacao (hB : BaezDuarteCriterion) {δ : ℕ → ℝ}\n    (hstep : ∀ n, DN (n + 1) ≤ DN n - δ n) (hsum : HasSum δ (DN 0)) : RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "offCriticalZero_refutes_RH",
+      "path": "lean/MCore/FinalFail/Semantic/Riemann.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 24,
+      "statement": "theorem offCriticalZero_refutes_RH\n    (w : RiemannOffCriticalZero) : ¬ RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "not_riemannHypothesis_iff_nonempty_offCriticalZero",
+      "path": "lean/MCore/FinalFail/Semantic/Riemann.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 41,
+      "statement": "theorem not_riemannHypothesis_iff_nonempty_offCriticalZero :\n    (¬ RiemannHypothesis) ↔ Nonempty RiemannOffCriticalZero ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "accepted_not_RH_produces_semantic_inhabitant",
+      "path": "lean/MCore/FinalFail/Semantic/Riemann.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 63,
+      "statement": "theorem accepted_not_RH_produces_semantic_inhabitant\n    (hNotRH : ¬ RiemannHypothesis) :\n    Nonempty RiemannOffCriticalZero ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "ym_interpretation_iff_target",
+      "path": "lean/MCore/FinalFail/Semantic/YangMills.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 23,
+      "statement": "theorem ym_interpretation_iff_target\n    (Theory : Type u)\n    (Genuine4D OSReconstructs PositiveMassGap : Theory → Prop) :\n    Nonempty (YangMillsInterpretation Theory Genuine4D OSReconstructs PositiveMassGap) ↔\n      Nonempty (YangMills4DGapTarget Theory Genuine4D OSReconstructs PositiveMassGap) ",
+      "matches": [
+        "YM"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "accepted_ym_produces_semantic_inhabitant",
+      "path": "lean/MCore/FinalFail/AcceptedSemanticActivation.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 78,
+      "statement": "theorem accepted_ym_produces_semantic_inhabitant\n    {Theory : Type u}\n    {Genuine4D OSReconstructs PositiveMassGap : Theory → Prop}\n    (theory : Theory)\n    (h4D : Genuine4D theory)\n    (hOS : OSReconstructs theory)\n    (hGap : PositiveMassGap theory) :\n    Nonempty\n      (YangMills4DGapTarget\n        Theory Genuine4D OSReconstructs PositiveMassGap) ",
+      "matches": [
+        "YM"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "residual_iff_residual442",
+      "path": "atk-kernel/ATK/BealFourFourTwo.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 53,
+      "statement": "theorem residual_iff_residual442 : ExclusaoResidual ↔ ExclusaoResidual442 ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "beal_iff_residual442",
+      "path": "atk-kernel/ATK/BealFourFourTwo.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 63,
+      "statement": "theorem beal_iff_residual442 : BealConjecture ↔ ExclusaoResidual442 ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "riemann_imp_re",
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 349,
+      "statement": "theorem riemann_imp_re {s : ℂ} (hRH : RiemannHypothesis) (hs : s ∈ Z) : s.re = 1 / 2 ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "riemann_iff_fim",
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 355,
+      "statement": "theorem riemann_iff_fim : RiemannHypothesis ↔ ∀ a : ℝ, 1 / 2 < a → FimLivre a ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "riemann_iff_inicio",
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 369,
+      "statement": "theorem riemann_iff_inicio : RiemannHypothesis ↔ ∀ b : ℝ, b < 1 / 2 → InicioLivre b ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "riemann_iff_torcao",
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 397,
+      "statement": "theorem riemann_iff_torcao : RiemannHypothesis ↔ ∀ s ∈ Z, torcao s = s ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "riemann_iff_compressao",
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 408,
+      "statement": "theorem riemann_iff_compressao :\n    RiemannHypothesis ↔ ∀ s ∈ Z, ∀ l : ℝ, (compressao l s).re = s.re ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "riemann_iff_colares",
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 427,
+      "statement": "theorem riemann_iff_colares : RiemannHypothesis ↔ ∀ ε : ℝ, 0 < ε → ∀ s ∈ Z, |s.re - 1 / 2| < ε ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "RH_I_iff",
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 318,
+      "statement": "theorem RH_I_iff : RiemannHypothesisI ↔ RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "beal_iff_residual",
+      "path": "atk-kernel/ATK/BealResidual.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 41,
+      "statement": "theorem beal_iff_residual : BealConjecture ↔ ExclusaoResidual ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "residual_iff_pairwise",
+      "path": "atk-kernel/ATK/BealResidual.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 58,
+      "statement": "theorem residual_iff_pairwise : ExclusaoResidual ↔ ExclusaoResidualPairwise ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "beal_iff_residual_pairwise",
+      "path": "atk-kernel/ATK/BealResidual.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 68,
+      "statement": "theorem beal_iff_residual_pairwise : BealConjecture ↔ ExclusaoResidualPairwise ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "beal_iff_primitive",
+      "path": "atk-kernel/ATK/BealReduction.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 84,
+      "statement": "theorem beal_iff_primitive : BealConjecture ↔ BealPrimitive ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "beal_iff_pairwise",
+      "path": "atk-kernel/ATK/BealReduction.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 106,
+      "statement": "theorem beal_iff_pairwise : BealConjecture ↔ BealPairwise ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "beal_iff_gcdOne",
+      "path": "atk-kernel/ATK/BealReduction.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 110,
+      "statement": "theorem beal_iff_gcdOne : BealConjecture ↔ BealGcdOne ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "bealIgual_de_beal",
+      "path": "atk-kernel/ATK/BealPartial.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 40,
+      "statement": "theorem bealIgual_de_beal (h : BealConjecture) (n : ℕ) : BealIgual n ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "beal_iff_forall_bealFor",
+      "path": "atk-kernel/ATK/BealPartial.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 76,
+      "statement": "theorem beal_iff_forall_bealFor :\n    BealConjecture ↔ ∀ x y z : ℕ, 2 < x → 2 < y → 2 < z → BealFor x y z ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "fiel",
+      "path": "atk-kernel/ATK/ModeloPNP.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 316,
+      "statement": "theorem fiel : ATK.Conditional.PvsNP.PneNP modeloPNP ↔ ATK.LigacaoPNP.PneNP ",
+      "matches": [
+        "PNP"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "fecha",
+      "path": "atk-kernel/ATK/Termos.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 45,
+      "statement": "theorem fecha (h : produtor) : RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "exato",
+      "path": "atk-kernel/ATK/Termos.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 49,
+      "statement": "theorem exato : produtor ↔ RiemannHypothesis ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "refutacao_iff_zero_fora",
+      "path": "atk-kernel/ATK/Termos.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 53,
+      "statement": "theorem refutacao_iff_zero_fora : refutacao ↔ Nonempty ATK.ForaDaLinha.ZeroFora ",
+      "matches": [
+        "RH"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "fecha",
+      "path": "atk-kernel/ATK/Termos.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 81,
+      "statement": "theorem fecha (h : produtor) : BealConjecture ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "exato",
+      "path": "atk-kernel/ATK/Termos.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 85,
+      "statement": "theorem exato : produtor ↔ BealConjecture ",
+      "matches": [
+        "Beal"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "fecha",
+      "path": "atk-kernel/ATK/Termos.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 145,
+      "statement": "theorem fecha {M : NSModel.{u}} (hb : ponteB3 M) (ho : produtorO3 M) : ClayStatementA M ",
+      "matches": [
+        "NS"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "fecha",
+      "path": "atk-kernel/ATK/Termos.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 198,
+      "statement": "theorem fecha {M : ComplexityModel.{u}} {s : M.Lang} (hb : ponteB4 M s) (ho : produtorO4 M s) :\n    PneNP M ",
+      "matches": [
+        "PNP"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "exato",
+      "path": "atk-kernel/ATK/Termos.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 203,
+      "statement": "theorem exato {M : ComplexityModel.{u}} {s : M.Lang} (hb : ponteB4 M s) :\n    produtorO4 M s ↔ PneNP M ",
+      "matches": [
+        "PNP"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "pneNP_de_fiel",
+      "path": "atk-kernel/ATK/Termos.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 228,
+      "statement": "theorem pneNP_de_fiel {M : ComplexityModel.{0}} (h : FielL2 M) :\n    PneNP M ↔ ATK.LigacaoPNP.PneNP ",
+      "matches": [
+        "PNP"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "fecha",
+      "path": "atk-kernel/ATK/Termos.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 273,
+      "statement": "theorem fecha {M : HodgeModel.{u, v}} (hb : ponteB5 M) (ho : produtorO5 M) : HodgeConjecture M ",
+      "matches": [
+        "Hodge"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    },
+    {
+      "name": "decomposicao",
+      "path": "atk-kernel/ATK/Termos.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 278,
+      "statement": "theorem decomposicao (M : HodgeModel.{u, v}) : HodgeConjecture M ↔ ponteB5 M ∧ produtorO5 M ",
+      "matches": [
+        "Hodge"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "L1_fiel",
+      "path": "atk-kernel/ATK/Termos.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 409,
+      "statement": "theorem L1_fiel :\n    ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS ↔\n      ∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap ATK.LigacaoNS.E3 ATK.LigacaoNS.E3,\n        (∀ x, ATK.LigacaoNS.div u₀ x = 0) → ∃ U P, ATK.LigacaoNS.SolucaoGlobal ν u₀ U P ",
+      "matches": [
+        "NS"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "raiz_iff",
+      "path": "atk-kernel/ATK/Termos.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 433,
+      "statement": "theorem raiz_iff (M : ATK.ClosedMath.Models) :\n    ATK.FinalRoot.Raiz M ↔ RH.produtor ∧ Beal.produtor ∧\n      ATK.Conditional.NavierStokes.ClayStatementA M.ns ∧ ATK.Conditional.PvsNP.PneNP M.cx ∧\n      (Hodge.ponteB5 M.hodge ∧ Hodge.produtorO5 M.hodge) ∧\n      (BSD.ponteB6 M.bsd ∧ BSD.produtorO6 M.bsd ∧ BSD.produtorO7 M.bsd) ∧\n      ATK.Conditional.YangMills.ClayYM M.ym ",
+      "matches": [
+        "NS",
+        "PNP"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "clayA_iff",
+      "path": "atk-kernel/ATK/LigacaoNS.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 117,
+      "statement": "theorem clayA_iff :\n    ATK.Conditional.NavierStokes.ClayStatementA modeloNS ↔\n      ∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap E3 E3, (∀ x, div u₀ x = 0) →\n        ∃ U P, SolucaoGlobal ν u₀ U P ",
+      "matches": [
+        "NS"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EQUIVALENCE_CANDIDATE",
+      "verified": false
+    },
+    {
+      "name": "clay_ns_condicional",
+      "path": "atk-kernel/ATK/LigacaoNS.lean",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "line": 229,
+      "statement": "theorem clay_ns_condicional\n    (hB3 : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion modeloNS)\n    (hO3 : ATK.Conditional.NavierStokes.EnstrophyAPrioriBound modeloNS) :\n    ∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap E3 E3, (∀ x, div u₀ x = 0) →\n      ∃ U P, SolucaoGlobal ν u₀ U P ",
+      "matches": [
+        "NS"
+      ],
+      "certificateBlobMatches": [],
+      "classification": "EXPLICIT_BINDERS_REVIEW_REQUIRED",
+      "verified": false
+    }
+  ]
+}
