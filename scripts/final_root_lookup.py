@@ -37,6 +37,22 @@ def build(root, db):
         for query in json.loads(cert_path.read_text())["queries"]:
             for hit in query["hits"]:
                 conn.execute("INSERT INTO records VALUES (?,?,?)", ("certificate_candidate_unverified", hit.get("url") or "", json.dumps(hit, ensure_ascii=False)))
+        # Direct evidence retrieval from the proof index, preserving provenance.
+        for key in ("proof_structure_batches", "logical_signature_batches"):
+            for batch in idx.get(key, []):
+                path = docs / batch["path"]
+                for record in json.loads(path.read_text())["records"]:
+                    origin = "{}:{}@{}".format(record.get("path"), record.get("line"), record.get("ref"))
+                    conn.execute("INSERT INTO records VALUES (?,?,?)",
+                                 (key + "_unverified", origin, json.dumps(record, ensure_ascii=False)))
+        for key in ("harappan_full_records",):
+            for batch in idx.get(key, {}).get("batches", []):
+                path = docs / batch["path"]
+                data = json.loads(path.read_text())
+                records = data if isinstance(data, list) else data["records"]
+                for record in records:
+                    conn.execute("INSERT INTO records VALUES (?,?,?)",
+                                 ("harappan_empirical_unverified", batch["path"], json.dumps(record, ensure_ascii=False)))
         for name in ("FINAL_ROOT_HISTORICAL_CONSOLIDATION_20261211.md", "FINAL_ROOT_INTERNAL_SOURCE_BUNDLE_20261211.json", "FINAL_ROOT_LOOKUP_PROTOCOL.md"):
             path = docs / name
             if path.exists():
