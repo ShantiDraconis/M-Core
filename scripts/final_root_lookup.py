@@ -57,6 +57,17 @@ def build(root, db):
             path = docs / name
             if path.exists():
                 conn.execute("INSERT INTO records VALUES (?,?,?)", ("historical_source", name, path.read_text()))
+        # Index all recent transverse batches and individual declaration fragments.
+        for key, entry in idx.items():
+            if not key.startswith(("o1_o2_transverse_", "beal_producer_", "beal_family_crosswalk_", "transverse_declarations_")):
+                continue
+            path = docs / entry["path"]
+            data = json.loads(path.read_text())
+            records = data.get("records", data.get("rows", [data]))
+            for record in records:
+                origin = "{}:{}@{}".format(record.get("path", entry["path"]), record.get("line", ""), record.get("sha", ""))
+                conn.execute("INSERT INTO records VALUES (?,?,?)",
+                             (key + "_unverified", origin, json.dumps(record, ensure_ascii=False)))
         print(conn.execute("SELECT kind, count(*) FROM records GROUP BY kind").fetchall())
 
 def main():
