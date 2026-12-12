@@ -2816,13 +2816,36 @@
   },
   "residual_witness_integration": {
     "path": "atk-kernel/ATK/GeneratingLaws/ResidualWitnesses.lean",
-    "source_commit": "9e0cedf04c85e1f539dad5019396a7ea70cdd7ef",
-    "status": "CORRECTED_SOURCE_KERNEL_PENDING",
+    "source_commit": "e73ef2a02849ec812a456b158b6f59d4fe871af4",
+    "status": "CERTIFIED_CONDITIONAL_COMPOSITION",
     "prior_revision_deployment": "a44d5b2c-ae36-473b-bce0-a9388819c909",
     "reused_bridge": "ATK.ObligationsClosed.B4",
     "terminal_witnesses_proved": 0,
     "terminal_witnesses_required": 10,
-    "corrected_source_commit": "e73ef2a02849ec812a456b158b6f59d4fe871af4"
+    "corrected_source_commit": "e73ef2a02849ec812a456b158b6f59d4fe871af4",
+    "deployment": "843e6f9a-f206-4e38-bbe0-cc3f86452134",
+    "jobs": 9148,
+    "gate": "RESIDUAL_WITNESS_STRUCTURE_GATE_PASS",
+    "declarations": [
+      {
+        "name": "ATK.GeneratingLaws.derivedLCA",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "ATK.GeneratingLaws.rootFromWitnesses",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    ],
+    "scope": "Conditional composition; zero terminal witnesses discharged",
+    "certificate": "certificates/system/RESIDUAL_WITNESSES_e73ef2a.json"
   },
   "witness_book_certificate_reconciliation": {
     "scope": "Reuse inventory; counts are not terminal proof counts",
