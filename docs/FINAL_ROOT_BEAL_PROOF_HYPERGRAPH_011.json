@@ -1,0 +1,68 @@
+{
+  "sources": [
+    {
+      "path": "atk-kernel/ATK/BealCompleto.lean",
+      "sha": "770590450870c9d792ef9cc675435a1284e9e41c",
+      "content": "import ATK.BealDarmonMerel\n\n/-!\n# ATK — Teorema completo de Beal: o que está provado, o que é ponte, o que resta\n\nJunta num só enunciado tudo o que o kernel certifica sobre Beal:\n\n* `beal_incondicional`: `BealConjecture ↔ ExclusaoResidualDescida`, **sem pontes** (FLT(3) e\n  FLT(4) da Mathlib, `x⁴ + y⁴ ≠ z²`, `x⁴ − y⁴ ≠ z²`, redução a soluções coprimas);\n* `beal_teorema_completo`: sob as pontes publicadas **B2** (`FermatLastTheorem`, Wiles 1995) e\n  **B8** (`DarmonMerel`), `BealConjecture ↔ ExclusaoResidualFinal`;\n* `beal_de_pontes_e_residual`: B2 ∧ B8 ∧ residual final ⇒ Beal;\n* `residual_de_beal`: Beal ⇒ residual final, sem pontes (não há atalho que pule o residual).\n\n`ResidualFinal x y z` é o conjunto de expoentes que nenhum resultado cobre: `x, y, z > 2`,\n`mdc(x, y, z) ≤ 2`, fora das famílias `(4,4,2)`, `(4,2,4)`, `(2,4,4)` e das famílias de\nDarmon–Merel (`mdc(x, y) ≥ 4 ∧ 2 ∣ z`, `mdc(x, y) ≥ 3 ∧ 3 ∣ z`).\n\nCobertura de todos os triplos de expoentes em `3..200` (7.762.392 triplos):\n* incondicional (kernel): 762.844 = **9,83%**;\n* sob B2 + B8: 1.303.296 = **16,79%**;\n* residual final, **aberto**: 6.459.096 = **83,21%**.\n\n**Status.** B2 e B8 são teoremas publicados, não formalizados (dependem de modularidade, ausente da\nMathlib); entram como hipóteses, nunca como axiomas. `ExclusaoResidualFinal` é a parte aberta da\nconjectura de Beal. O2 continua aberta; `CLOSED_MATH = false`.\n-/\n\nnamespace ATK.BealCompleto\n\nopen ATK.Conditional.Beal ATK.BealFermatDescent ATK.BealDarmonMerel\n\n/-- Expoentes que nenhum resultado (provado no kernel ou publicado) cobre. -/\nabbrev ResidualFinal (x y z : ℕ) : Prop :=\n  2 < x ∧ 2 < y ∧ 2 < z ∧ Nat.gcd x (Nat.gcd y z) ≤ 2 ∧\n    ¬ (4 ∣ x ∧ 4 ∣ y ∧ 2 ∣ z) ∧ ¬ (4 ∣ x ∧ 2 ∣ y ∧ 4 ∣ z) ∧ ¬ (2 ∣ x ∧ 4 ∣ y ∧ 4 ∣ z) ∧\n    ¬ (4 ≤ Nat.gcd x y ∧ 2 ∣ z) ∧ ¬ (3 ≤ Nat.gcd x y ∧ 3 ∣ z)\n\n/-- **A parte aberta de Beal**: nenhuma solução com `a, b` coprimos nos expoentes residuais. -/\ndef ExclusaoResidualFinal : Prop :=\n  ∀ a b c x y z : ℕ, 0 < a → 0 < b → 0 < c → ResidualFinal x y z →\n    Nat.Coprime a b → a ^ x + b ^ y ≠ c ^ z\n\n/-- Sob FLT (B2), o residual de Darmon–Merel equivale ao residual final (`mdc ≤ 2`). -/\ntheorem dm_iff_final (hFLT : FermatLastTheorem) : ExclusaoResidualDM ↔ ExclusaoResidualFinal := by\n  constructor\n  · intro h a b c x y z ha hb hc hR hab\n    obtain ⟨hx, hy, hz, hg, h1, h2, h5, h6, h7⟩ := hR\n    have hgpos : 0 < Nat.gcd x (Nat.gcd y z) := Nat.gcd_pos_of_pos_left _ (by omega)\n    exact h a b c x y z ha hb hc hx hy hz (by omega) (by omega) h1 h2 h5 h6 h7 hab\n  · intro h a b c x y z ha hb hc hx hy hz _ _ h1 h2 h5 h6 h7 hab heq\n    have hg := exponent_gcd_le_two hFLT ha.ne' hb.ne' hc.ne' heq\n    exact h a b c x y z ha hb hc ⟨hx, hy, hz, hg, h1, h2, h5, h6, h7⟩ hab heq\n\n/-- **Parte incondicional** (kernel, sem pontes). -/\ntheorem beal_incondicional : BealConjecture ↔ ExclusaoResidualDescida :=\n  beal_iff_residual_descida\n\n/-- **Teorema completo de Beal no ATK**: sob B2 (FLT) e B8 (Darmon–Merel),\nBeal equivale a excluir soluções coprimas no residual final. -/\ntheorem beal_teorema_completo (hFLT : FermatLastTheorem) (hDM : DarmonMerel) :\n    BealConjecture ↔ ExclusaoResidualFinal :=\n  (beal_iff_residual_dm hDM).trans (dm_iff_final hFLT)\n\n/-- Forma implicativa: faltam exatamente B2, B8 e o residual final. -/\ntheorem beal_de_pontes_e_residual (hFLT : FermatLastTheorem) (hDM : DarmonMerel)\n    (hRes : ExclusaoResidualFinal) : BealConjecture :=\n  (beal_teorema_completo hFLT hDM).mpr hRes\n\n/-- Beal implica o residual final **sem pontes**: não há atalho que pule a parte aberta. -/\ntheorem residual_de_beal (hB : BealConjecture) : ExclusaoResidualFinal := by\n  intro a b c x y z ha hb hc hR hab heq\n  obtain ⟨hx, hy, hz, -⟩ := hR\n  obtain ⟨p, hp, hpa, hpb, -⟩ := hB a b c x y z ha hb hc hx hy hz heq\n  have h1 : p ∣ Nat.gcd a b := Nat.dvd_gcd hpa hpb\n  rw [Nat.Coprime.gcd_eq_one hab] at h1\n  exact hp.ne_one (Nat.dvd_one.mp h1)\n\n/-- O residual final não é vazio e exclui o que deve excluir. -/\ntheorem residual_final_exemplos :\n    ResidualFinal 3 4 5 ∧ ResidualFinal 3 5 7 ∧ ResidualFinal 5 7 3 ∧\n      ¬ ResidualFinal 3 3 3 ∧ ¬ ResidualFinal 4 4 6 ∧ ¬ ResidualFinal 4 6 4 ∧\n      ¬ ResidualFinal 4 4 3 ∧ ¬ ResidualFinal 5 5 4 := by\n  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp only [ResidualFinal] <;> decide\n\nend ATK.BealCompleto\n\n#print axioms ATK.BealCompleto.dm_iff_final\n#print axioms ATK.BealCompleto.beal_incondicional\n#print axioms ATK.BealCompleto.beal_teorema_completo\n#print axioms ATK.BealCompleto.beal_de_pontes_e_residual\n#print axioms ATK.BealCompleto.residual_de_beal\n#print axioms ATK.BealCompleto.residual_final_exemplos\n"
+    },
+    {
+      "path": "imports/recovered-20261208/m-core-beal/541c4e5f/lean/MCore/OpenMath/BealQ10ResidualTerminal.lean",
+      "sha": "4044c32c806e481ddaf9e5cd953cee749f29b542",
+      "content": "import MCore.OpenMath.BealQ10ResidualCut\n\nnamespace MCore.OpenMath.BealQ10\n\nstructure ResidualCutCertificate : Prop where\n  t55 : ∀ r : PrimitiveReducedCandidate,\n    OneFourDistinctPrimes r.x r.y r.z → False\n  t56 : ∀ r : PrimitiveReducedCandidate,\n    TwoEqualOddPrimes r.x r.y r.z → False\n  t57 : ∀ r : PrimitiveReducedCandidate,\n    ThreeDistinctOddPrimes r.x r.y r.z → False\n\ntheorem residual_terminal\n    (H3 : QuarticCubeExclusion) (H4 : SquareQuarticExclusion)\n    (HD : QuarticDifferenceExclusion) (HE : SignedEqualPrimeQuarticExclusion)\n    (oddPrime : ∀ p, OddPrimeExponent p → Odd p)\n    (equal : ∀ r : PrimitiveReducedCandidate, EqualOddPrime r.x r.y r.z → False)\n    (K : ResidualCutCertificate) :\n    MCore.OpenMath.BealProbe.MaterialPrimitiveExclusion := by\n  intro d hd\n  rcases primitive_to_primitiveReduced d hd with ⟨r⟩\n  rcases residual_cut H3 H4 HD HE oddPrime equal r with h | h | h\n  · exact K.t55 r h\n  · exact K.t56 r h\n  · exact K.t57 r h\n\n#print axioms MCore.OpenMath.BealQ10.residual_terminal\nend MCore.OpenMath.BealQ10\n"
+    },
+    {
+      "path": "imports/recovered-20261208/m-core-beal/541c4e5f/lean/MCore/OpenMath/BealQ10PrimitiveFamilyClosure.lean",
+      "sha": "55fce1cb64da66618754d46384d5dae88bf7fad0",
+      "content": "import MCore.OpenMath.BealQ10PrimitiveReduced\nimport MCore.OpenMath.BealQ10SixFamilyMinCut\n\nnamespace MCore.OpenMath.BealQ10\n\nstructure PrimitiveSixFamilyCut : Prop where\n  equalOddPrime : ∀ r : PrimitiveReducedCandidate, EqualOddPrime r.x r.y r.z → False\n  twoFourPrime : ∀ r : PrimitiveReducedCandidate, TwoFourPrime r.x r.y r.z → False\n  oneFourEqualPrimes : ∀ r : PrimitiveReducedCandidate, OneFourEqualPrimes r.x r.y r.z → False\n  oneFourDistinctPrimes : ∀ r : PrimitiveReducedCandidate, OneFourDistinctPrimes r.x r.y r.z → False\n  twoEqualOddPrimes : ∀ r : PrimitiveReducedCandidate, TwoEqualOddPrimes r.x r.y r.z → False\n  threeDistinctOddPrimes : ∀ r : PrimitiveReducedCandidate, ThreeDistinctOddPrimes r.x r.y r.z → False\n\ntheorem primitiveCut_closes_Q10 (K : PrimitiveSixFamilyCut) :\n    MCore.OpenMath.BealProbe.MaterialPrimitiveExclusion := by\n  intro d hd\n  rcases primitive_to_primitiveReduced d hd with ⟨r⟩\n  rcases primitiveReduced_seven_family r with h | h | h | h | h | h | h\n  · exact allFour_eliminated_mathlib r.toReducedCandidate h\n  · exact K.equalOddPrime r h\n  · exact K.twoFourPrime r h\n  · exact K.oneFourEqualPrimes r h\n  · exact K.oneFourDistinctPrimes r h\n  · exact K.twoEqualOddPrimes r h\n  · exact K.threeDistinctOddPrimes r h\n\n#print axioms MCore.OpenMath.BealQ10.primitiveCut_closes_Q10\nend MCore.OpenMath.BealQ10\n"
+    },
+    {
+      "path": "imports/recovered-20261208/m-core-beal/541c4e5f/lean/MCore/OpenMath/BealQ10ResidualCut.lean",
+      "sha": "c8b1f59f72f2ed15818bc184d814a49510c0850b",
+      "content": "import MCore.OpenMath.BealQ10IntegratedCoprime\n\nnamespace MCore.OpenMath.BealQ10\n\ntheorem t54_all_from_primitive\n    (H : SignedEqualPrimeQuarticExclusion)\n    (oddPrime : ∀ p, OddPrimeExponent p → Odd p)\n    (r : PrimitiveReducedCandidate)\n    (h : OneFourEqualPrimes r.x r.y r.z) : False := by\n  obtain ⟨hab,hac,hbc⟩ := primitive_pairwise r\n  rcases h with ⟨hx,hp,hz⟩ | ⟨hy,hp,hz⟩ | ⟨hz,hp,hy⟩\n  · have hn : r.a ^ 4 + r.b ^ r.y = r.c ^ r.y := by\n      simpa [hx,hz] using r.equation\n    have hi : (r.a : Int)^4 + (r.b : Int)^r.y = (r.c : Int)^r.y := by exact_mod_cast hn\n    exact H (r.c : Int) (-(r.b : Int)) (r.a : Int) r.y\n      (by positivity) (by have := r.b_pos; omega) (by positivity)\n      (by simpa using hbc.symm) hp\n      (signed_orientation _ _ _ _ (oddPrime _ hp) hi)\n  · have hn : r.b ^ 4 + r.a ^ r.x = r.c ^ r.x := by\n      simpa [hy,hz,Nat.add_comm] using r.equation\n    have hi : (r.b : Int)^4 + (r.a : Int)^r.x = (r.c : Int)^r.x := by exact_mod_cast hn\n    exact H (r.c : Int) (-(r.a : Int)) (r.b : Int) r.x\n      (by positivity) (by have := r.a_pos; omega) (by positivity)\n      (by simpa using hac.symm) hp\n      (signed_orientation _ _ _ _ (oddPrime _ hp) hi)\n  · exact t54_rhs_from_primitive H r hp hy hz\n\ndef ResidualFamilies (r : PrimitiveReducedCandidate) : Prop :=\n  OneFourDistinctPrimes r.x r.y r.z ∨\n  TwoEqualOddPrimes r.x r.y r.z ∨\n  ThreeDistinctOddPrimes r.x r.y r.z\n\ntheorem residual_cut\n    (H3 : QuarticCubeExclusion) (H4 : SquareQuarticExclusion)\n    (HD : QuarticDifferenceExclusion) (HE : SignedEqualPrimeQuarticExclusion)\n    (oddPrime : ∀ p, OddPrimeExponent p → Odd p)\n    (equal : ∀ r : PrimitiveReducedCandidate, EqualOddPrime r.x r.y r.z → False)\n    (r : PrimitiveReducedCandidate) : ResidualFamilies r := by\n  rcases primitiveReduced_seven_family r with h|h|h|h|h|h|h\n  · exact False.elim (allFour_eliminated_mathlib r.toReducedCandidate h)\n  · exact False.elim (equal r h)\n  · exact False.elim (t53_from_primitive H3 H4 HD r h)\n  · exact False.elim (t54_all_from_primitive HE oddPrime r h)\n  · exact Or.inl h\n  · exact Or.inr (Or.inl h)\n  · exact Or.inr (Or.inr h)\n\n#print axioms MCore.OpenMath.BealQ10.residual_cut\nend MCore.OpenMath.BealQ10\n"
+    },
+    {
+      "path": "imports/recovered-20261208/m-core-beal/541c4e5f/lean/MCore/OpenMath/BealQ10T55SquareTransfer.lean",
+      "sha": "41e633e3df30e8e41dde2c3078c6b5a238a9df5d",
+      "content": "import Mathlib\n\nnamespace MCore.OpenMath.BealQ10\n\ntheorem quartic_to_square_signature (a b c p q : Nat)\n    (h : a ^ 4 + b ^ p = c ^ q) :\n    (a ^ 2) ^ 2 + b ^ p = c ^ q := by\n  calc\n    (a ^ 2) ^ 2 + b ^ p = a ^ 4 + b ^ p := by ring\n    _ = c ^ q := h\n\ndef SquareConstrainedExclusion (p q : Nat) : Prop :=\n  ∀ u b c : Nat, 0 < u → 0 < b → 0 < c →\n    Nat.Coprime u b →\n    (∃ a : Nat, u = a ^ 2) →\n    u ^ 2 + b ^ p = c ^ q → False\n\ntheorem t55_square_transfer (p q : Nat)\n    (H : SquareConstrainedExclusion p q)\n    (a b c : Nat) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)\n    (hab : Nat.Coprime a b)\n    (he : a ^ 4 + b ^ p = c ^ q) : False := by\n  exact H (a ^ 2) b c (by positivity) hb hc\n    (hab.pow_left 2) ⟨a, rfl⟩\n    (quartic_to_square_signature a b c p q he)\n\n#print axioms MCore.OpenMath.BealQ10.quartic_to_square_signature\n#print axioms MCore.OpenMath.BealQ10.t55_square_transfer\nend MCore.OpenMath.BealQ10\n"
+    }
+  ],
+  "edges": [
+    {
+      "inputs": [
+        "FermatLastTheorem",
+        "DarmonMerel",
+        "ExclusaoResidualFinal"
+      ],
+      "output": "BealConjecture",
+      "theorem": "beal_de_pontes_e_residual"
+    },
+    {
+      "inputs": [
+        "PrimitiveSixFamilyCut"
+      ],
+      "output": "MaterialPrimitiveExclusion",
+      "theorem": "primitiveCut_closes_Q10"
+    },
+    {
+      "inputs": [
+        "QuarticCubeExclusion",
+        "SquareQuarticExclusion",
+        "QuarticDifferenceExclusion",
+        "SignedEqualPrimeQuarticExclusion",
+        "oddPrime",
+        "equal",
+        "ResidualCutCertificate"
+      ],
+      "output": "MaterialPrimitiveExclusion",
+      "theorem": "residual_terminal"
+    }
+  ],
+  "missing": [
+    "T55",
+    "T56",
+    "T57",
+    "independent producers for remaining inputs",
+    "checked transport between Q10 and ATK endpoint"
+  ],
+  "terminal_closed": false
+}
