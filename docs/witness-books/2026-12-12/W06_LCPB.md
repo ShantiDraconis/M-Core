@@ -14,3 +14,7 @@ Logo \(|L(E,4)|\ge1/4\). Toda continuação inteira genuína coincide ali com a 
 O kernel verificou para a função L genuína do ATK \(\|L(E,4)-1\|\le3/4\) e \(\|L(E,4)\|\ge1/4\), inclusive o transporte da segunda desigualdade para toda continuação inteira compatível. A prova aplica uma série telescópica à cauda e usa a normalização \(a_1=1\). Nenhuma existência de continuação nem igualdade de postos é inferida.
 
 [Fonte Lean](source/W06_BSDLValueFour.lean) · [Relatório de axiomas](source/W06_BSDLValueFour.log).
+
+## Uso no livro de postos altos
+
+O [transporte W06 + W07](W07_LCPS.md#transporte-real-sem-assumir-w08) reúne os dois ramos na afirmação clássica de posto. O termo de Mordell–Weil já demonstrado é reutilizado nesse transporte. A igualdade de posto baixo continua como entrada, não como resultado produzido pelo transporte.

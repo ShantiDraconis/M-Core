@@ -12,3 +12,11 @@
 O kernel verificou o cancelamento exato do coeficiente líder não nulo: \(c=\varepsilon(-1)^r c\) implica \(\varepsilon=(-1)^r\). Também verifica que, sob o sinal negativo e \(r\ge2\), o posto não pode ser 2. Estes termos recebem a igualdade de líderes, que deve ser obtida da equação funcional genuína; não provam a igualdade BSD dos postos.
 
 [Fonte Lean](source/W07_LeadingSign.lean) · [Relatório de axiomas](source/W07_LeadingSign.log).
+
+## Transporte real sem assumir W08
+
+A decomposição que antes retornava 404 está em [BSD_RankConnection.lean](../../../atk-kernel/ATK/Intersections/BSD_RankConnection.lean), com o sublinhado no nome do arquivo. No modelo genuíno do M-Core, sem uma continuação inteira compatível, o ramo de ausência de continuação define o posto analítico como \(r_{\rm alg}+1\). Logo uma prova da igualdade dos postos força a existência de continuação: caso contrário teríamos \(r_{\rm alg}+1=r_{\rm alg}\).
+
+O termo já demonstrado de finitude da ordem de uma continuação e o termo de Mordell–Weil permitem passar dos postos naturais às ordens e postos originais. Assim **W06 e W07, juntos, são equivalentes ao enunciado clássico de posto**, sem assumir o W08 (fórmula refinada) nem uma prova separada de modularidade. No sentido inverso, o enunciado clássico já fornece a continuação de cada curva. Isso elimina uma entrada redundante da passagem entre os enunciados, mas não fornece nenhuma das duas igualdades.
+
+[Fonte Lean](source/BSDRankUnconditionalBridge.lean) · [Axiomas verificados](source/BSDRankUnconditionalBridge.log).
