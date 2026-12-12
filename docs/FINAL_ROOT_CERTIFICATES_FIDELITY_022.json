@@ -1,0 +1,82 @@
+{
+ "schema": "final-root.specification-certificates.v1",
+ "batch": "022",
+ "date": "2026-12-12",
+ "kind": "specification (fidelity of the Yang-Mills model); no obligation filled",
+ "source_commit": "927b1dbe07cbdea4b8a039f54899d1fedc120d36",
+ "target_sha": "927b1dbe07cbdea4b8a039f54899d1fedc120d36",
+ "sources_sha256": "9f0c6a02e4ef6374bbcf1485aa4b468031f86a0602054508dc163fa225feb8a1",
+ "pin_sha256": {
+  "lakefile.toml": "c353042a943403e217b3b8ef935b38f6a95176c903f56eb3b23ac0bad14967af",
+  "lake-manifest.json": "e483ded8f615ab603fef064576301a4db0aeaec822e0bc7b55cf861cbb712bab",
+  "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+ },
+ "toolchain": "Lean 4.35.0 (commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc)",
+ "executor": {
+  "route": "Railway",
+  "service": "atk-kernel-fidelity 207f891b",
+  "deployment": "6705ffd1-3527-4d71-b42c-73089f3f26ec",
+  "run_id": "20261212T210327Z-1",
+  "window_utc": [
+   "2026-12-12T21:03:27Z",
+   "2026-12-12T21:32:07Z"
+  ],
+  "builds": [
+   "ATK.YMFidelidade 3286 jobs",
+   "ATK.YMFidelidadeTestemunhas 9153 jobs"
+  ],
+  "exit": "KERNEL_GATE_EXIT=0"
+ },
+ "reproduce": "TARGET_SHA=927b1dbe07cbdea4b8a039f54899d1fedc120d36 GATE_MODE=selftest,fidelity bash atk-kernel/gate/run_targets.sh",
+ "certified": [
+  {
+   "theorem": "ATK.YMFidelidade.nucleo_de_fiel",
+   "statement": "FielL5 Y → OSReconstruction Y → ConstructiveYM4D Y → YMNucleo",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "theorem": "ATK.YMFidelidade.fiel_vacuo_iff",
+   "statement": "FielL5 modeloVacuo ↔ YMNucleo",
+   "statement_check": "gate/FidelityTargets.lean (Iff.rfl for FielL5; exact type)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "theorem": "ATK.YMFidelidade.livros_ym_no_vacuo",
+   "statement": "LRQ modeloVacuo ∧ LELE modeloVacuo (the loophole, stated)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "theorem": "ATK.YMFidelidade.nucleo_de_testemunhas",
+   "statement": "TestemunhasFieis H Y → YMNucleo",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "theorem": "ATK.YMFidelidade.raiz_de_testemunhas_fieis",
+   "statement": "TestemunhasFieis H Y → RH.produtor → Raiz (concreteModels H Y) ∧ YMNucleo",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  }
+ ],
+ "definition": "FielL5 Y := ClayYM Y ↔ ATK.YMOficial.YMNucleo",
+ "consequence": "W09/W10 can no longer be filled by the vacuous model; the faithful ten-book specification is TestemunhasFieis",
+ "open": "fidelity of the Hodge model (L3) relative to ConstrucoesHodge"
+}

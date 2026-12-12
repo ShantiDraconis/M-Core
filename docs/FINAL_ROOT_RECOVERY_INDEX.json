@@ -2051,7 +2051,7 @@
     "new_kernel_certificates": 0,
     "certified_problems": 0,
     "branch_search_exhaustive": false,
-    "next": "Read the two runs (RH fd533976, fidelity on atk-kernel-fidelity) and record per-obligation certificates; do not deploy to the reserved services; the Hodge model (L3) still needs a fidelity criterion; the 11 open fields need new mathematics",
+    "next": "Read RH run fd533976 and claybeal run on atk-kernel-fidelity; record certificates; FINAL_ROOT and FINAL_ROOT_CLAY_BEAL stay open: R01-R06 need new mathematics, K01-K03 need formalization",
     "final_root": null,
     "execution_policy": "Preserve, recover, integrate, demonstrate, compile, certify, close, publish, index; terminal values only from genuine audited evidence; no arbitrary parameter assignments.",
     "gate_hardening": {
@@ -2338,10 +2338,16 @@
         "selftest": "PASS"
       },
       "fidelity": {
-        "source_commit": "927b1dbe07cbdea4b8a039f54899d1fedc120d36",
-        "modes": "selftest,fidelity",
-        "criterion": "ATK.YMFidelidade.FielL5 Y := ClayYM Y ↔ ATK.YMOficial.YMNucleo",
-        "bundle": "ATK.YMFidelidade.TestemunhasFieis (non-blocking)"
+        "status": "CERTIFIED",
+        "certificate": "docs/FINAL_ROOT_CERTIFICATES_FIDELITY_022.json",
+        "deployment": "6705ffd1",
+        "source_commit": "927b1db"
+      },
+      "claybeal": {
+        "status": "RUNNING",
+        "service": "atk-kernel-fidelity 207f891b",
+        "source_commit": "b2380dba8d875e4683b8c8ce141ce6ffdcdaa09a",
+        "modes": "selftest,claybeal"
       }
     },
     "external_formalizations_023": {
@@ -3210,5 +3216,37 @@
       ]
     ],
     "terminal_discharged": 0
+  },
+  "FINAL_ROOT_CLAY_BEAL": {
+    "status": "SPECIFICATION_KERNEL_PENDING",
+    "module": "atk-kernel/ATK/FinalRootClayBeal.lean",
+    "commit": "b2380dba8d875e4683b8c8ce141ce6ffdcdaa09a",
+    "target": "RH ∧ Beal ∧ NS(Clay A) ∧ P≠NP ∧ ClayBSD (rank part, Wiles's Clay statement) ∧ HodgeOficial C ∧ YMNucleo",
+    "new_mathematics": {
+      "R01": "Beal.produtor (ExclusaoResidualDescida)",
+      "R02": "NS.produtorO3 modeloNS",
+      "R03": "PNP.produtorO4 modeloPNP SAT",
+      "R04": "Hodge.produtorO5 (HodgeOficial.modelo C)",
+      "R05": "BSD.produtorO6 modeloCompleto (analytic rank ≥ 2)",
+      "R06": "YMOficial.YMNucleo"
+    },
+    "known_theorems_to_formalize": {
+      "K01": "Hodge.ponteB5 (modelo C) — Lefschetz",
+      "K02": "BSD.ponteB6 modeloCompleto — Gross-Zagier-Kolyvagin",
+      "K03": "LigacaoBSD.Modularidade — BCDT"
+    },
+    "terms_in_composition": [
+      "ATK.Termos.RH.produtor (rh argument)",
+      "ATK.NSCriterio.criterio (B3)",
+      "ATK.ObligationsClosed.B4 (Cook-Levin)",
+      "ATK.MordellWeilGeral.mordellWeil"
+    ],
+    "theorems": {
+      "fecha": "rh → ObrigacoesNovas C → TeoremasConhecidos C → FINAL_ROOT_CLAY_BEAL C",
+      "de_sete": "EnunciadosOficiais.Sete C Corr → FINAL_ROOT_CLAY_BEAL C"
+    },
+    "relation_to_FINAL_ROOT": "separate target; FINAL_ROOT and the ten books unchanged; the original seven statements imply this target (de_sete)",
+    "independence_note": "no implication is known that removes one of R01-R06; independence is not proved",
+    "value": null
   }
 }
