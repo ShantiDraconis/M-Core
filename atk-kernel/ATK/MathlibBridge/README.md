@@ -13,3 +13,9 @@ lake build ATK.MathlibBridge.HodgeAffine
 O próximo elo é identificar esses pontos e abertos principais com os pontos complexos de esquemas afins e colar as cartas. Isso ainda não fornece `ConstrucoesHodge.an` para variedades projetivas, a decomposição de Hodge, a classe de ciclo nem o teorema de Lefschetz. O módulo não é importado por `FinalRootClayBeal` e não certifica o alvo.
 
 Se o objetivo for somente verificar a composição existente, o alvo direcionado é `lake build ATK.FinalRootClayBeal`, usando o cache da Mathlib da revisão fixada; não se precisa deste módulo para compilar a composição.
+
+## Pontos e anel de coordenadas
+
+[HodgeAffinePoints.lean](HodgeAffinePoints.lean) identifica pontos definidos por equações complexas com os homomorfismos de `ℂ`-álgebras do anel de coordenadas a `ℂ`. A continuidade para dentro da carta equivale à continuidade das avaliações de todas as funções do anel. Um isomorfismo entre anéis de coordenadas, portanto, induz um homeomorfismo entre as cartas; não é preciso escolher os mesmos geradores ou as mesmas coordenadas.
+
+O Lean verificou as três declarações [auditadas aqui](HodgeAffinePoints.audit.txt). Para reproduzir na raiz de `atk-kernel`: `lake build ATK.MathlibBridge.HodgeAffinePoints`. Ainda faltam o transporte para morfismos e localizações de esquemas e a colagem global; não há prova nova da conjectura.
