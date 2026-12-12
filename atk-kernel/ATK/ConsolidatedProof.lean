@@ -139,3 +139,43 @@ end ATK.ConsolidatedProof
 #print axioms ATK.ConsolidatedProof.closure_mono
 #print axioms ATK.ConsolidatedProof.residual_contract
 #print axioms ATK.ConsolidatedProof.global_from_empty_core
+
+namespace ATK.ConsolidatedProof
+inductive ResidualNode where
+  | rh | o2 | o3 | o4 | b5 | o5 | mod | b6 | o6 | o7 | b7 | o8 | core
+  deriving DecidableEq, Repr, Fintype
+
+open ResidualNode in
+def requestedEdges : List (ResidualNode × ResidualNode) :=
+  [(o4,o3),(b7,o4),(o8,b5),(o5,b6),(o7,b5),(o6,o3),
+   (mod,o2),(o4,rh),(o2,rh),(mod,rh),(o4,o6),(o7,o7),
+   (b7,rh),(o8,rh),(b5,rh)]
+
+def allNodePairs : Finset (ResidualNode × ResidualNode) :=
+  Finset.univ ×ˢ Finset.univ
+
+def candidateEdge (a b : ResidualNode) : Prop :=
+  (a,b) ∈ allNodePairs
+
+theorem every_pair_candidate (a b : ResidualNode) :
+    candidateEdge a b := by simp [candidateEdge, allNodePairs]
+
+inductive EdgeEvidence (P : ResidualNode → Prop) (a b : ResidualNode) : Type
+  | unknown
+  | forward : (P a → P b) → EdgeEvidence P a b
+  | equivalent : (P a ↔ P b) → EdgeEvidence P a b
+  | incompatible : (P a → P b → False) → EdgeEvidence P a b
+
+theorem self_transport (P : ResidualNode → Prop) (a : ResidualNode) :
+    P a → P a := id
+
+theorem pair_composition (P : ResidualNode → Prop) (a b c : ResidualNode)
+    (h : P a → P b) (k : P b → P c) : P a → P c := k ∘ h
+
+theorem complement_transport (P : ResidualNode → Prop) (a b c : ResidualNode)
+    (h : P a → P b → P c) (ha : P a) (hb : P b) : P c := h ha hb
+end ATK.ConsolidatedProof
+#print axioms ATK.ConsolidatedProof.every_pair_candidate
+#print axioms ATK.ConsolidatedProof.self_transport
+#print axioms ATK.ConsolidatedProof.pair_composition
+#print axioms ATK.ConsolidatedProof.complement_transport
