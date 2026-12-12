@@ -17,6 +17,8 @@
 #   fidelity    builds ATK.YMFidelidade (criterion FielL5 for the Yang-Mills model) and checks
 #               gate/FidelityTargets.lean; then, non-blocking, the bundle over the ten witness books
 #               (ATK.YMFidelidadeTestemunhas, depends on ATK.GeneratingLaws)
+#   claybeal    builds ATK.FinalRootClayBeal (second closure specification) and checks
+#               gate/ClayBealTargets.lean
 #   candidates  separate run for experimental modules in gate/candidates.txt; reported per theorem,
 #               never blocks and never promotes an obligation (conditional transports)
 #
@@ -40,6 +42,7 @@ MIN_OK=""
 BRIDGE_OK=""
 FID_OK=""
 FID_BUNDLE=""
+CB_OK=""
 CAND_RUN=""
 PREPARED=""
 
@@ -170,6 +173,20 @@ fidelity() {
   echo "FIDELITY_BUNDLE=$FID_BUNDLE"
 }
 
+claybeal() {
+  echo "== claybeal: second closure specification FINAL_ROOT_CLAY_BEAL"
+  prepare
+  lake build ATK.FinalRootClayBeal 2>&1 | tee "$OUT/build_claybeal.log" | tail -40 || fail "lake build failed (claybeal)"
+  check_pin "manifest changed during build"
+  local rc=0
+  lake env lean gate/ClayBealTargets.lean >"$OUT/audit_claybeal.log" 2>&1 || rc=$?
+  cat "$OUT/audit_claybeal.log"
+  [ "$rc" -eq 0 ] || fail "gate/ClayBealTargets.lean does not compile (statement mismatch or error)"
+  python3 gate/check_gate.py "$OUT/audit_claybeal.log" gate/expected_claybeal.txt | tee "$OUT/check_claybeal.log" \
+    || fail "axiom or presence check failed (claybeal)"
+  CB_OK=1
+}
+
 candidates() {
   echo "== candidates (non-blocking; a pass certifies the stated implication only)"
   prepare
@@ -197,7 +214,7 @@ candidates() {
 }
 
 write_certificate() {
-  RUN_ID="$RUN_ID" SRC="$SRC" MODES="$MODES" MIN_OK="$MIN_OK" BRIDGE_OK="$BRIDGE_OK" FID_OK="$FID_OK" FID_BUNDLE="$FID_BUNDLE" OUT="$OUT" TARGET_SHA="${TARGET_SHA:-}" \
+  RUN_ID="$RUN_ID" SRC="$SRC" MODES="$MODES" MIN_OK="$MIN_OK" BRIDGE_OK="$BRIDGE_OK" FID_OK="$FID_OK" FID_BUNDLE="$FID_BUNDLE" CB_OK="$CB_OK" OUT="$OUT" TARGET_SHA="${TARGET_SHA:-}" \
     python3 - "$CERT" <<'PY'
 import glob, hashlib, json, os, re, sys
 out = os.environ["OUT"]
@@ -218,6 +235,8 @@ types = {
     "ATK.Terminal.RH.produtor_vazio": ("ATK.Termos.RH.produtor", "ATK/Terminal/RH.lean from riemannHypothesis (PROVA_EXTERNA)"),
     "ATK.MordellWeilGeral.mordellWeil": ("ATK.LigacaoBSD.MordellWeil", "ATK/MordellWeilGeral.lean (PROVA_PRÓPRIA)"),
     "ATK.NSCriterio.criterio": ("ATK.Termos.NS.ponteB3 ATK.LigacaoNS.modeloNS", "ATK/NSCriterio.lean (PROVA_PRÓPRIA)"),
+    "ATK.FinalRootClayBeal.fecha": ("rh → ObrigacoesNovas C → TeoremasConhecidos C → FINAL_ROOT_CLAY_BEAL C", "ATK/FinalRootClayBeal.lean (specification)"),
+    "ATK.FinalRootClayBeal.de_sete": ("Sete C Corr → FINAL_ROOT_CLAY_BEAL C", "ATK/FinalRootClayBeal.lean (specification)"),
     "ATK.YMFidelidade.fiel_vacuo_iff": ("FielL5 modeloVacuo ↔ YMNucleo", "ATK/YMFidelidade.lean (specification)"),
     "ATK.YMFidelidade.nucleo_de_fiel": ("FielL5 Y → OSReconstruction Y → ConstructiveYM4D Y → YMNucleo", "ATK/YMFidelidade.lean (specification)"),
 }
@@ -249,6 +268,8 @@ cert = {
     "fidelity": {"passed": bool(os.environ["FID_OK"]), "certified": certified_in("check_fidelity.log"),
                  "statements": "gate/FidelityTargets.lean", "bundle": os.environ["FID_BUNDLE"] or None,
                  "bundle_certified": certified_in("check_fidelity_bundle.log")},
+    "claybeal": {"passed": bool(os.environ["CB_OK"]), "certified": certified_in("check_claybeal.log"),
+                 "statements": "gate/ClayBealTargets.lean"},
     "candidates": {"results": cands, "scope": "implication as stated; hypotheses not certified"},
     "logs": sorted(f for f in os.listdir(out) if f.endswith(".log")),
     "reproduce": f"TARGET_SHA={os.environ['SRC']} GATE_MODE={os.environ['MODES']} bash atk-kernel/gate/run_targets.sh",
@@ -268,13 +289,14 @@ for step in "${STEPS[@]}"; do
     minimal) minimal ;;
     bridges) bridges ;;
     fidelity) fidelity ;;
+    claybeal) claybeal ;;
     candidates) candidates ;;
     system) prepare; lake build ATK.FinalRootSystem || fail "system build failed"; check_pin "system pin changed"; lake env lean gate/SystemTargets.lean 2>&1 | tee "$OUT/system.log" || fail "system audit failed"; printf "%s\n" ATK.FinalRootSystem.composition_sound > "$OUT/system.expected"; python3 gate/check_gate.py "$OUT/system.log" "$OUT/system.expected" || fail "system axiom audit failed" ;;
     intersections) prepare; lake build ATK.Intersections.NS_YM_Contraction ATK.Intersections.Beal_BSD_Arithmetic ATK.Intersections.Hodge_BSD_Cycles ATK.Intersections.PNP_Beal_Discrete ATK.Intersections.NS_Hodge_Decomposition ATK.Intersections.Hodge_YM_Curvature ATK.Intersections.BSD_YM_Spectral || fail "intersection build failed"; check_pin "intersection pin changed"; for f in NS_YM_Contraction Beal_BSD_Arithmetic Hodge_BSD_Cycles PNP_Beal_Discrete NS_Hodge_Decomposition Hodge_YM_Curvature BSD_YM_Spectral; do lake env lean "ATK/Intersections/$f.lean" || fail "intersection audit failed"; done > "$OUT/intersections.log" 2>&1; cat "$OUT/intersections.log"; printf '%s\n' ATK.Intersections.NSYM.uniform_bound ATK.Intersections.BealBSD.discriminant_factors ATK.Intersections.HodgeBSD.image_transport ATK.Intersections.PNPBeal.exclusion_transport ATK.Intersections.NSHodge.component_bound ATK.Intersections.HodgeYM.kernel_transport ATK.Intersections.BSDYM.positive_gap_exclusion > "$OUT/intersections.expected"; python3 gate/check_gate.py "$OUT/intersections.log" "$OUT/intersections.expected" || fail "intersection axiom audit failed"; echo INTERSECTIONS_GATE_PASS ;;
     *) fail "unknown GATE_MODE step: $step" ;;
   esac
 done
-if [ -n "$MIN_OK$BRIDGE_OK$FID_OK$CAND_RUN" ]; then
+if [ -n "$MIN_OK$BRIDGE_OK$FID_OK$CB_OK$CAND_RUN" ]; then
   write_certificate
   echo "CERTIFICATE=$CERT"
   cat "$CERT"

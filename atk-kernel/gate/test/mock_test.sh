@@ -61,6 +61,12 @@ case "$1" in
           missing) echo "'ATK.YMFidelidade.nucleo_de_fiel' depends on axioms: [propext]";;
           typeerr) echo "FidelityTargets.lean:12:2: error: type mismatch"; exit 1;;
         esac;;
+      gate/ClayBealTargets.lean)
+        case "${MOCK_CB:-ok}" in
+          ok) printf "%s\n" "'ATK.FinalRootClayBeal.fecha' depends on axioms: [propext, Classical.choice, Quot.sound]" "'ATK.FinalRootClayBeal.de_sete' depends on axioms: [propext, Classical.choice, Quot.sound]";;
+          sorry) printf "%s\n" "'ATK.FinalRootClayBeal.fecha' depends on axioms: [propext, sorryAx]" "'ATK.FinalRootClayBeal.de_sete' depends on axioms: [propext]";;
+          typeerr) echo "ClayBealTargets.lean:8:2: error: type mismatch"; exit 1;;
+        esac;;
       gate/FidelityBundleTargets.lean)
         case "${MOCK_FID_BUNDLE:-ok}" in
           ok) printf "%s\n" "'ATK.YMFidelidade.livros_ym_no_vacuo' depends on axioms: [propext]" "'ATK.YMFidelidade.nucleo_de_testemunhas' depends on axioms: [propext]" "'ATK.YMFidelidade.raiz_de_testemunhas_fieis' depends on axioms: [propext, Classical.choice, Quot.sound]";;
@@ -160,10 +166,11 @@ targets() { # name want_exit want_cert [tamper] env...
   local ok=0
   [ "$rc" -eq "$want" ] && [ "$certs" -eq "$wantcert" ] && [ "$upd" -eq 0 ] && ok=1
   if [ "$certs" -eq 1 ]; then
-    extra="$(python3 -c 'import json,sys; c=json.load(open(sys.argv[1])); print("minimal=%s certified=%d bridges=%s/%d fidelity=%s/%d bundle=%s candidates=%s" % (c["minimal"]["passed"], len(c["minimal"]["certified"]), c["bridges"]["passed"], len(c["bridges"]["certified"]), c["fidelity"]["passed"], len(c["fidelity"]["certified"]), c["fidelity"]["bundle"], [r["verdict"] for r in c["candidates"]["results"]]))' \
+    extra="$(python3 -c 'import json,sys; c=json.load(open(sys.argv[1])); print("minimal=%s certified=%d bridges=%s/%d fidelity=%s/%d bundle=%s claybeal=%s/%d candidates=%s" % (c["minimal"]["passed"], len(c["minimal"]["certified"]), c["bridges"]["passed"], len(c["bridges"]["certified"]), c["fidelity"]["passed"], len(c["fidelity"]["certified"]), c["fidelity"]["bundle"], c["claybeal"]["passed"], len(c["claybeal"]["certified"]), [r["verdict"] for r in c["candidates"]["results"]]))' \
       "$(find "$d/atk-kernel/gate/runs" -name certificate.json)")"
     case "$name" in
       *"candidate fails"*) [[ "$extra" == *"minimal=True certified=4 "*"candidates=['NOT_CERTIFIED']"* ]] || ok=0 ;;
+      *"claybeal"*) [[ "$extra" == *"claybeal=True/2"* ]] || ok=0 ;;
       *"bridges"*) [[ "$extra" == *"bridges=True/2"* ]] || ok=0 ;;
       *"fidelity bundle fails"*) [[ "$extra" == *"fidelity=True/2 bundle=NOT_CERTIFIED"* ]] || ok=0 ;;
       *"fidelity"*) [[ "$extra" == *"fidelity=True/2 bundle=CERTIFIED"* ]] || ok=0 ;;
@@ -210,6 +217,9 @@ targets "fidelity all pass"                0 1 -        GATE_MODE=selftest,fidel
 targets "fidelity bundle fails (non-block)" 0 1 -       GATE_MODE=fidelity MOCK_FID_BUNDLE=fail
 targets "fidelity: theorem missing"        1 0 -        GATE_MODE=fidelity MOCK_FID=missing
 targets "fidelity: statement mismatch"     1 0 -        GATE_MODE=fidelity MOCK_FID=typeerr
+targets "claybeal all pass"                0 1 -        GATE_MODE=selftest,claybeal
+targets "claybeal: sorryAx"                1 0 -        GATE_MODE=claybeal MOCK_CB=sorry
+targets "claybeal: statement mismatch"     1 0 -        GATE_MODE=claybeal MOCK_CB=typeerr
 targets "minimal with candidates"          0 1 -        GATE_MODE=minimal,candidates
 targets "candidate fails, minimal intact"  0 1 -        GATE_MODE=minimal,candidates MOCK_CAND=fail
 echo "PASSES=$PASSES FAILS=$FAILS  fixtures: $WORK"
