@@ -2116,5 +2116,45 @@
     "single_gate": "build atk-kernel at main (lake exe cache get; lake build; check_axioms.py), plus branch proof/final-root-spec-20261212",
     "gate_branch": "ci/kernel-gate-20261212 (4f987aa): Dockerfile.kernel-gate + atk-kernel/scripts/kernel_gate.sh; includes ATK/FinalRootSpec.lean",
     "gate_needs": "user authorization of Railway compute; grh-lean build ~1-2 h on 12 cores per its README"
+  },
+  "dot_coordinated_root_fields_20261212": {
+    "base_sha": "343623692f86c66f5bbed1610a19e7b4cf8370ee",
+    "source_commit": "342b49aa6985d2e43de252022ae6f5d12a2f7aa4",
+    "module": "atk-kernel/ATK/Cert/RecoveredRootFields.lean",
+    "source_status": "TYPED_SOURCE_PENDING_KERNEL",
+    "historical_inputs": [
+      {
+        "field": "rh",
+        "term": "ATK.Terminal.RH.produtor_vazio",
+        "provenance": "external RH; does not close independent RH"
+      },
+      {
+        "field": "nsB3",
+        "term": "ATK.NSCriterio.criterio",
+        "historical_record": "FINAL_ROOT_HISTORICAL_KERNEL_B3_001.json",
+        "provenance": "historical c6eb120; same source blob, current dependencies pending"
+      },
+      {
+        "field": "mordellWeil",
+        "term": "ATK.MordellWeilGeral.mordellWeil",
+        "provenance": "historical c6eb120; current pin pending"
+      }
+    ],
+    "remaining_fields_without_a_compatible_candidate_in_this_batch": 11,
+    "fields_pending_kernel_from_this_batch": 3,
+    "certificates_issued": 0,
+    "final_root": null,
+    "partial_math": {
+      "beal": {
+        "exact_producer": "ATK.BealFermatDescent.ExclusaoResidualDescida",
+        "result": "If odd n>=5 divides x,z and 2 divides y, a positive primitive solution would yield the primitive signed Darmon–Merel equation (c^(z/n))^n+(-a^(x/n))^n=(b^(y/2))^2; symmetric for x and y. This excludes the corresponding subfamily, not O2. The current natural-number bridge cannot express the signed input.",
+        "source": "https://perso.imj-prg.fr/loic-merel/wp-content/uploads/merel-pub/winding.pdf#page=2",
+        "status": "TEXT_ARGUMENT_NO_KERNEL"
+      },
+      "bsd": {
+        "result": "The p^2k bound on genuine local coefficients yields summability at 4 once linked to Mathlib LSeries; universal entire continuation still missing. Historical E32 cannot supply it.",
+        "status": "TEXT_REDUCTION_NO_KERNEL"
+      }
+    }
   }
 }
