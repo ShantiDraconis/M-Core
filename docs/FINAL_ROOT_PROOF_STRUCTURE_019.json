@@ -1,0 +1,1986 @@
+{
+  "records": [
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 568,
+      "name": "norm_Φ_le",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_Φ_le (D : Dado) {T : ℝ} (hT : 0 ≤ T) (F : X) :\n    ‖Φ D hT F‖ ≤ D.M₀ + 2 * π * (32 * Kp 4 * ‖F‖ * ‖F‖) * sqrt (T / D.c)",
+      "argument_source": " by\n  have := D.cota.nonneg\n  have := Kp_nonneg 4\n  exact BoundedContinuousFunction.norm_ofNormedAddCommGroup_le _ (by positivity) _\n\n/-- **Ponto fixo de Banach** na bola de raio `R`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have := D.cota.nonneg"
+        },
+        {
+          "line_offset": 2,
+          "text": "have := Kp_nonneg 4"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact BoundedContinuousFunction.norm_ofNormedAddCommGroup_le _ (by positivity) _"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 575,
+      "name": "ponto_fixo",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem ponto_fixo (D : Dado) {T R : ℝ} (hT : 0 ≤ T) (hR : 2 * D.M₀ ≤ R)\n    (hδ : 128 * π * Kp 4 * R * sqrt (T / D.c) ≤ 1 / 2) :\n    ∃ F : X, ‖F‖ ≤ R ∧ Φ D hT F = F",
+      "argument_source": " by\n  have hM := D.cota.nonneg\n  have hR0 : 0 ≤ R := by linarith\n  have hK := Kp_nonneg 4\n  have hs0 : 0 ≤ sqrt (T / D.c) := sqrt_nonneg _\n  set S : Set X := Metric.closedBall 0 R\n  have hS : IsComplete S := Metric.isClosed_closedBall.isComplete\n  have hmem : ∀ F : X, F ∈ S ↔ ‖F‖ ≤ R := fun F => by\n    rw [Metric.mem_closedBall, dist_zero_right]\n  have hmaps : Set.MapsTo (Φ D hT) S S := by\n    intro F hF\n    rw [hmem] at hF ⊢\n    have h1 := norm_Φ_le D hT F\n    have hFF : ‖F‖ * ‖F‖ ≤ R * R := mul_self_le_mul_self (norm_nonneg _) hF\n    have h2 : 2 * π * (32 * Kp 4 * ‖F‖ * ‖F‖) * sqrt (T / D.c) ≤ R / 4 := by\n      calc 2 * π * (32 * Kp 4 * ‖F‖ * ‖F‖) * sqrt (T / D.c)\n          = (64 * π * Kp 4 * sqrt (T / D.c)) * (‖F‖ * ‖F‖) := by ring\n        _ ≤ (64 * π * Kp 4 * sqrt (T / D.c)) * (R * R) := by gcongr\n        _ = (128 * π * Kp 4 * R * sqrt (T / D.c)) * R / 2 := by ring\n        _ ≤ (1 / 2) * R / 2 := by gcongr\n        _ = R / 4 := by ring\n    linarith\n  have hcont : ContractingWith (1 / 2 : NNReal) (hmaps.restrict (Φ D hT) S S) := by\n    refine ⟨by norm_num, ?_⟩\n    refine LipschitzWith.of_dist_le_mul fun x y => ?_\n    rw [Subtype.dist_eq, Subtype.dist_eq]\n    simp only [Set.MapsTo.val_restrict_apply]\n    have hx : ‖(x : X)‖ ≤ R := (hmem _).mp x.2\n    have hy : ‖(y : X)‖ ≤ R := (hmem _).mp y.2\n    have h := dist_Φ_le D hT (x : X) (y : X)\n    have hd := dist_nonneg (x := (x : X)) (y := (y : X))\n    calc dist (Φ D hT (x : X)) (Φ D hT (y : X))\n        ≤ 2 * π * (32 * Kp 4 * (‖(x : X)‖ + ‖(y : X)‖)) * sqrt (T / D.c) * dist (x : X) y := h\n      _ ≤ 2 * π * (32 * Kp 4 * (R + R)) * sqrt (T / D.c) * dist (x : X) y := by gcongr\n      _ = (128 * π * Kp 4 * R * sqrt (T / D.c)) * dist (x : X) y := by ring\n      _ ≤ (1 / 2) * dist (x : X) y := by gcongr\n      _ = ((1 / 2 : NNReal) : ℝ) * dist (x : X) y := by norm_num\n  obtain ⟨F, hFS, hfix, -, -⟩ :=\n    hcont.exists_fixedPoint' hS hmaps (Metric.mem_closedBall_self hR0) (edist_ne_top _ _)\n  exact ⟨F, (hmem F).mp hFS, hfix⟩\n\n/-- **Unicidade do ponto fixo** na bola de raio `R`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hM := D.cota.nonneg"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hR0 : 0 ≤ R := by linarith"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hK := Kp_nonneg 4"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hs0 : 0 ≤ sqrt (T / D.c) := sqrt_nonneg _"
+        },
+        {
+          "line_offset": 5,
+          "text": "set S : Set X := Metric.closedBall 0 R"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hS : IsComplete S := Metric.isClosed_closedBall.isComplete"
+        },
+        {
+          "line_offset": 7,
+          "text": "have hmem : ∀ F : X, F ∈ S ↔ ‖F‖ ≤ R := fun F => by"
+        },
+        {
+          "line_offset": 8,
+          "text": "rw [Metric.mem_closedBall, dist_zero_right]"
+        },
+        {
+          "line_offset": 9,
+          "text": "have hmaps : Set.MapsTo (Φ D hT) S S := by"
+        },
+        {
+          "line_offset": 10,
+          "text": "intro F hF"
+        },
+        {
+          "line_offset": 11,
+          "text": "rw [hmem] at hF ⊢"
+        },
+        {
+          "line_offset": 12,
+          "text": "have h1 := norm_Φ_le D hT F"
+        },
+        {
+          "line_offset": 13,
+          "text": "have hFF : ‖F‖ * ‖F‖ ≤ R * R := mul_self_le_mul_self (norm_nonneg _) hF"
+        },
+        {
+          "line_offset": 14,
+          "text": "have h2 : 2 * π * (32 * Kp 4 * ‖F‖ * ‖F‖) * sqrt (T / D.c) ≤ R / 4 := by"
+        },
+        {
+          "line_offset": 15,
+          "text": "calc 2 * π * (32 * Kp 4 * ‖F‖ * ‖F‖) * sqrt (T / D.c)"
+        },
+        {
+          "line_offset": 22,
+          "text": "have hcont : ContractingWith (1 / 2 : NNReal) (hmaps.restrict (Φ D hT) S S) := by"
+        },
+        {
+          "line_offset": 23,
+          "text": "refine ⟨by norm_num, ?_⟩"
+        },
+        {
+          "line_offset": 24,
+          "text": "refine LipschitzWith.of_dist_le_mul fun x y => ?_"
+        },
+        {
+          "line_offset": 25,
+          "text": "rw [Subtype.dist_eq, Subtype.dist_eq]"
+        },
+        {
+          "line_offset": 26,
+          "text": "simp only [Set.MapsTo.val_restrict_apply]"
+        },
+        {
+          "line_offset": 27,
+          "text": "have hx : ‖(x : X)‖ ≤ R := (hmem _).mp x.2"
+        },
+        {
+          "line_offset": 28,
+          "text": "have hy : ‖(y : X)‖ ≤ R := (hmem _).mp y.2"
+        },
+        {
+          "line_offset": 29,
+          "text": "have h := dist_Φ_le D hT (x : X) (y : X)"
+        },
+        {
+          "line_offset": 30,
+          "text": "have hd := dist_nonneg (x := (x : X)) (y := (y : X))"
+        },
+        {
+          "line_offset": 31,
+          "text": "calc dist (Φ D hT (x : X)) (Φ D hT (y : X))"
+        },
+        {
+          "line_offset": 37,
+          "text": "obtain ⟨F, hFS, hfix, -, -⟩ :="
+        },
+        {
+          "line_offset": 39,
+          "text": "exact ⟨F, (hmem F).mp hFS, hfix⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 619,
+      "name": "ponto_fixo_unico",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem ponto_fixo_unico (D : Dado) {T R : ℝ} (hT : 0 ≤ T)\n    (hδ : 128 * π * Kp 4 * R * sqrt (T / D.c) ≤ 1 / 2) {F H : X} (hF : ‖F‖ ≤ R) (hH : ‖H‖ ≤ R)\n    (hFf : Φ D hT F = F) (hHf : Φ D hT H = H) : F = H",
+      "argument_source": " by\n  have hK := Kp_nonneg 4\n  have h := dist_Φ_le D hT F H\n  rw [hFf, hHf] at h\n  have hd := dist_nonneg (x := F) (y := H)\n  have h2 : dist F H ≤ (1 / 2) * dist F H := by\n    calc dist F H ≤ 2 * π * (32 * Kp 4 * (‖F‖ + ‖H‖)) * sqrt (T / D.c) * dist F H := h\n      _ ≤ 2 * π * (32 * Kp 4 * (R + R)) * sqrt (T / D.c) * dist F H := by gcongr\n      _ = (128 * π * Kp 4 * R * sqrt (T / D.c)) * dist F H := by ring\n      _ ≤ (1 / 2) * dist F H := by gcongr\n  exact dist_le_zero.mp (by linarith)\n\n/-! ### O tempo de existência -/\n\n/-- O raio da bola: `2 max(M, 0) + 1`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hK := Kp_nonneg 4"
+        },
+        {
+          "line_offset": 2,
+          "text": "have h := dist_Φ_le D hT F H"
+        },
+        {
+          "line_offset": 3,
+          "text": "rw [hFf, hHf] at h"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hd := dist_nonneg (x := F) (y := H)"
+        },
+        {
+          "line_offset": 5,
+          "text": "have h2 : dist F H ≤ (1 / 2) * dist F H := by"
+        },
+        {
+          "line_offset": 6,
+          "text": "calc dist F H ≤ 2 * π * (32 * Kp 4 * (‖F‖ + ‖H‖)) * sqrt (T / D.c) * dist F H := h"
+        },
+        {
+          "line_offset": 10,
+          "text": "exact dist_le_zero.mp (by linarith)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 638,
+      "name": "Rad_pos",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Rad_pos (M : ℝ) : 0 < Rad M",
+      "argument_source": " by\n  unfold Rad\n  have := le_max_right M 0\n  linarith\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "have := le_max_right M 0"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 643,
+      "name": "two_le_Rad",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem two_le_Rad (M : ℝ) : 2 * M ≤ Rad M",
+      "argument_source": " by\n  unfold Rad\n  have := le_max_left M 0\n  linarith\n\n/-- `δ₀(M) = 1 / (256 π (K₄ + 1) R)`. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "have := le_max_left M 0"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 651,
+      "name": "δ₀_pos",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem δ₀_pos (M : ℝ) : 0 < δ₀ M",
+      "argument_source": " by\n  unfold δ₀\n  have := Kp_nonneg 4\n  have := Rad_pos M\n  positivity\n\n/-- **O tempo de existência** `T₀(c, M) = c δ₀(M)²` (depende só de `c` e da cota `M`). -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "have := Kp_nonneg 4"
+        },
+        {
+          "line_offset": 3,
+          "text": "have := Rad_pos M"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 660,
+      "name": "T₀_pos",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem T₀_pos {c : ℝ} (hc : 0 < c) (M : ℝ) : 0 < T₀ c M",
+      "argument_source": " by\n  unfold T₀\n  have := δ₀_pos M\n  positivity\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "have := δ₀_pos M"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 665,
+      "name": "sqrt_T₀",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem sqrt_T₀ {c : ℝ} (hc : 0 < c) (M : ℝ) : sqrt (T₀ c M / c) = δ₀ M",
+      "argument_source": " by\n  unfold T₀\n  rw [mul_div_cancel_left₀ _ hc.ne', Real.sqrt_sq (δ₀_pos M).le]\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "rw [mul_div_cancel_left₀ _ hc.ne', Real.sqrt_sq (δ₀_pos M).le]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 669,
+      "name": "cond_T₀",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem cond_T₀ {c : ℝ} (hc : 0 < c) (M : ℝ) :\n    128 * π * Kp 4 * Rad M * sqrt (T₀ c M / c) ≤ 1 / 2",
+      "argument_source": " by\n  rw [sqrt_T₀ hc]\n  unfold δ₀\n  have hK := Kp_nonneg 4\n  have hR := Rad_pos M\n  rw [mul_one_div, div_le_iff₀ (by positivity)]\n  have := mul_pos pi_pos hR\n  nlinarith\n\n/-! ### A existência local -/\n\n/-- Uma solução contínua da equação de Duhamel em `[0, T]` (tempo congelado fora), com cota\nde peso 4. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [sqrt_T₀ hc]"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hK := Kp_nonneg 4"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hR := Rad_pos M"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [mul_one_div, div_le_iff₀ (by positivity)]"
+        },
+        {
+          "line_offset": 6,
+          "text": "have := mul_pos pi_pos hR"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 688,
+      "name": "unw_eq_duh",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem unw_eq_duh (D : Dado) {T : ℝ} (hT : 0 ≤ T) {F : X} (hF : Φ D hT F = F)\n    (p : E3 × ℝ) : unw F p = duh D T (unw F) p",
+      "argument_source": " by\n  have h : F p = Φfun D T F p := by rw [← Φ_apply D hT F p, hF]\n  show ((1 + ‖p.1‖) ^ 4)⁻¹ • F p = duh D T (unw F) p\n  rw [h, Φfun, smul_smul, inv_mul_cancel₀ (by positivity), one_smul]\n\n/-- **Existência local** no lado de Fourier: existe uma solução de Duhamel em `[0, T₀(c, M₀)]`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have h : F p = Φfun D T F p := by rw [← Φ_apply D hT F p, hF]"
+        },
+        {
+          "line_offset": 2,
+          "text": "show ((1 + ‖p.1‖) ^ 4)⁻¹ • F p = duh D T (unw F) p"
+        },
+        {
+          "line_offset": 3,
+          "text": "rw [h, Φfun, smul_smul, inv_mul_cancel₀ (by positivity), one_smul]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 695,
+      "name": "existe_local",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem existe_local (D : Dado) :\n    ∃ v, Sol D (T₀ D.c D.M₀) v ∧ ∀ s, Cota 4 (Rad D.M₀) (fun η => v (η, s))",
+      "argument_source": " by\n  have hT := (T₀_pos D.hc D.M₀).le\n  obtain ⟨F, hFR, hfix⟩ := ponto_fixo D hT (two_le_Rad D.M₀) (cond_T₀ D.hc D.M₀)\n  refine ⟨unw F, ⟨continuous_unw F, ⟨‖F‖, cota_unw F⟩, unw_eq_duh D hT hfix⟩, fun s => ?_⟩\n  exact (cota_unw F s).mono hFR\n\n/-! ### Divergência nula e simetria hermitiana -/\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hT := (T₀_pos D.hc D.M₀).le"
+        },
+        {
+          "line_offset": 2,
+          "text": "obtain ⟨F, hFR, hfix⟩ := ponto_fixo D hT (two_le_Rad D.M₀) (cond_T₀ D.hc D.M₀)"
+        },
+        {
+          "line_offset": 3,
+          "text": "refine ⟨unw F, ⟨continuous_unw F, ⟨‖F‖, cota_unw F⟩, unw_eq_duh D hT hfix⟩, fun s => ?_⟩"
+        },
+        {
+          "line_offset": 4,
+          "text": "exact (cota_unw F s).mono hFR"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 704,
+      "name": "leray_real_smul",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem leray_real_smul (ξ : E3) (r : ℝ) (a : C3) : leray ξ (r • a) = r • leray ξ a",
+      "argument_source": "\n  (leray ξ).map_smul_of_tower r a\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 707,
+      "name": "ip_real_smul",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem ip_real_smul (ξ : E3) (r : ℝ) (a : C3) : ip ξ (r • a) = (r : ℂ) * ip ξ a",
+      "argument_source": " by\n  rw [show (r • a : C3) = (r : ℂ) • a from (Complex.coe_smul r a).symm, ip_smul]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [show (r • a : C3) = (r : ℂ) • a from (Complex.coe_smul r a).symm, ip_smul]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 710,
+      "name": "continuous_nl_slice",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem continuous_nl_slice {v : E3 × ℝ → C3} (hv : Continuous v) {R : ℝ}\n    (hR : ∀ s, Cota 4 R (fun η => v (η, s))) (ξ : E3) :\n    Continuous fun s : ℝ => nl (fun η => v (η, s)) (fun η => v (η, s)) ξ",
+      "argument_source": " by\n  have h1 : Continuous fun s : ℝ => ((ξ, s) : E3 × ℝ) := continuous_const.prodMk continuous_id\n  refine ((continuous_nl_param hv hv hR hR).comp h1).congr fun s => ?_\n  simp only [Function.comp_apply]\n\n/-- A integral de Duhamel de `B` é `𝐏(ξ)` de uma integral. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have h1 : Continuous fun s : ℝ => ((ξ, s) : E3 × ℝ) := continuous_const.prodMk continuous_id"
+        },
+        {
+          "line_offset": 2,
+          "text": "refine ((continuous_nl_param hv hv hR hR).comp h1).congr fun s => ?_"
+        },
+        {
+          "line_offset": 3,
+          "text": "simp only [Function.comp_apply]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 718,
+      "name": "Iduh_Gv",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Iduh_Gv (c : ℝ) {v : E3 × ℝ → C3} (hv : Continuous v) {R : ℝ}\n    (hR : ∀ s, Cota 4 R (fun η => v (η, s))) (ξ : E3) (τ : ℝ) :\n    Iduh c (Gv v) ξ τ = leray ξ (∫ s in (0 : ℝ)..τ,\n      hk c ξ (τ - s) • (cI • nl (fun η => v (η, s)) (fun η => v (η, s)) ξ))",
+      "argument_source": " by\n  unfold Iduh Gv Bq\n  rw [← ContinuousLinearMap.intervalIntegral_comp_comm]\n  · congr 1\n    funext s\n    rw [leray_real_smul]\n  · refine Continuous.intervalIntegrable ?_ _ _\n    have h1 : Continuous fun s : ℝ => hk c ξ (τ - s) := by\n      unfold hk\n      fun_prop\n    exact h1.smul ((continuous_nl_slice hv hR ξ).const_smul cI)\n\n/-- **A solução tem divergência nula** se o dado tem. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "rw [← ContinuousLinearMap.intervalIntegral_comp_comm]"
+        },
+        {
+          "line_offset": 3,
+          "text": "· congr 1"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [leray_real_smul]"
+        },
+        {
+          "line_offset": 6,
+          "text": "· refine Continuous.intervalIntegrable ?_ _ _"
+        },
+        {
+          "line_offset": 7,
+          "text": "have h1 : Continuous fun s : ℝ => hk c ξ (τ - s) := by"
+        },
+        {
+          "line_offset": 10,
+          "text": "exact h1.smul ((continuous_nl_slice hv hR ξ).const_smul cI)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 734,
+      "name": "ip_sol_eq_zero",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem ip_sol_eq_zero {D : Dado} {T : ℝ} {v : E3 × ℝ → C3} (hv : Sol D T v)\n    (hdiv : ∀ ξ, ip ξ (D.v₀ ξ) = 0) (p : E3 × ℝ) : ip p.1 (v p) = 0",
+      "argument_source": " by\n  obtain ⟨R, hR⟩ := hv.cota\n  rw [hv.duhamel p, duh, ip_add, ip_real_smul, hdiv, mul_zero, zero_add,\n    Iduh_Gv D.c hv.cont hR, ip_leray]\n\n/-- A conjugação como isometria `ℝ`-linear. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨R, hR⟩ := hv.cota"
+        },
+        {
+          "line_offset": 2,
+          "text": "rw [hv.duhamel p, duh, ip_add, ip_real_smul, hdiv, mul_zero, zero_add,"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 744,
+      "name": "cjI_apply",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem cjI_apply (a : C3) : cjI a = cj a",
+      "argument_source": " rfl\n",
+      "steps": [
+        {
+          "line_offset": 0,
+          "text": "rfl"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 746,
+      "name": "cj_integral",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem cj_integral (f : E3 → C3) : ∫ η, cj (f η) = cj (∫ η, f η)",
+      "argument_source": " by\n  have := cjI.integral_comp_comm (μ := (volume : Measure E3)) f\n  simpa [cjI_apply] using this\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have := cjI.integral_comp_comm (μ := (volume : Measure E3)) f"
+        },
+        {
+          "line_offset": 2,
+          "text": "simpa [cjI_apply] using this"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 750,
+      "name": "cj_intervalIntegral",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem cj_intervalIntegral (f : ℝ → C3) (a b : ℝ) :\n    ∫ s in a..b, cj (f s) = cj (∫ s in a..b, f s)",
+      "argument_source": " by\n  simp only [intervalIntegral]\n  have h1 := cjI.integral_comp_comm (μ := (volume.restrict (Set.Ioc a b) : Measure ℝ)) f\n  have h2 := cjI.integral_comp_comm (μ := (volume.restrict (Set.Ioc b a) : Measure ℝ)) f\n  simp only [cjI_apply] at h1 h2\n  rw [h1, h2, cj_sub]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "simp only [intervalIntegral]"
+        },
+        {
+          "line_offset": 2,
+          "text": "have h1 := cjI.integral_comp_comm (μ := (volume.restrict (Set.Ioc a b) : Measure ℝ)) f"
+        },
+        {
+          "line_offset": 3,
+          "text": "have h2 := cjI.integral_comp_comm (μ := (volume.restrict (Set.Ioc b a) : Measure ℝ)) f"
+        },
+        {
+          "line_offset": 4,
+          "text": "simp only [cjI_apply] at h1 h2"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [h1, h2, cj_sub]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 758,
+      "name": "cj_real_smul",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem cj_real_smul (r : ℝ) (a : C3) : cj (r • a) = r • cj a",
+      "argument_source": " by\n  rw [show (r • a : C3) = (r : ℂ) • a from (Complex.coe_smul r a).symm, cj_smul,\n    Complex.conj_ofReal, Complex.coe_smul]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [show (r • a : C3) = (r : ℂ) • a from (Complex.coe_smul r a).symm, cj_smul,"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 762,
+      "name": "conj_cI",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem conj_cI : (starRingEnd ℂ) cI = -cI",
+      "argument_source": " by\n  simp [cI, map_neg, map_mul, Complex.conj_I, Complex.conj_ofReal, map_ofNat]\n\n/-- `N(f̃, f̃)(ξ) = −conj N(f, f)(−ξ)` para `f̃(η) = conj f(−η)`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "simp [cI, map_neg, map_mul, Complex.conj_I, Complex.conj_ofReal, map_ofNat]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 766,
+      "name": "nl_cj",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem nl_cj (f : E3 → C3) (ξ : E3) :\n    nl (fun η => cj (f (-η))) (fun η => cj (f (-η))) ξ = -cj (nl f f (-ξ))",
+      "argument_source": " by\n  unfold nl\n  rw [← cj_integral, ← integral_neg]\n  rw [← integral_neg_eq_self]\n  congr 1\n  funext η\n  have e1 : -(ξ - -η) = -ξ - η := by abel\n  simp only []\n  rw [e1, neg_neg, cj_smul, ip_neg_left, map_neg, neg_smul, neg_neg, ip_cj]\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "rw [← cj_integral, ← integral_neg]"
+        },
+        {
+          "line_offset": 3,
+          "text": "rw [← integral_neg_eq_self]"
+        },
+        {
+          "line_offset": 6,
+          "text": "have e1 : -(ξ - -η) = -ξ - η := by abel"
+        },
+        {
+          "line_offset": 7,
+          "text": "simp only []"
+        },
+        {
+          "line_offset": 8,
+          "text": "rw [e1, neg_neg, cj_smul, ip_neg_left, map_neg, neg_smul, neg_neg, ip_cj]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 777,
+      "name": "Bq_cj",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Bq_cj (f : E3 → C3) (ξ : E3) :\n    Bq (fun η => cj (f (-η))) ξ = cj (Bq f (-ξ))",
+      "argument_source": " by\n  unfold Bq\n  rw [nl_cj, ← leray_cj, leray_neg, cj_smul, conj_cI, smul_neg, neg_smul]\n\n/-- `S F (ξ, t) = conj F(−ξ, t)`. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "rw [nl_cj, ← leray_cj, leray_neg, cj_smul, conj_cI, smul_neg, neg_smul]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 785,
+      "name": "continuous_Sfun",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem continuous_Sfun (F : X) : Continuous (Sfun F)",
+      "argument_source": "\n  cjL.continuous.comp (F.continuous.comp (by fun_prop))\n\n/-- A simetria hermitiana no espaço com peso. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 794,
+      "name": "S_apply",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem S_apply (F : X) (p : E3 × ℝ) : S F p = cj (F (-p.1, p.2))",
+      "argument_source": " rfl\n",
+      "steps": [
+        {
+          "line_offset": 0,
+          "text": "rfl"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 796,
+      "name": "norm_S_le",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_S_le (F : X) : ‖S F‖ ≤ ‖F‖",
+      "argument_source": "\n  BoundedContinuousFunction.norm_ofNormedAddCommGroup_le _ (norm_nonneg _) _\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 799,
+      "name": "unw_S",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem unw_S (F : X) (ξ : E3) (t : ℝ) : unw (S F) (ξ, t) = cj (unw F (-ξ, t))",
+      "argument_source": " by\n  simp only [unw, S_apply, norm_neg, cj_real_smul]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "simp only [unw, S_apply, norm_neg, cj_real_smul]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 802,
+      "name": "Gv_unw_S",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Gv_unw_S (F : X) (ξ : E3) (s : ℝ) :\n    Gv (unw (S F)) (ξ, s) = cj (Gv (unw F) (-ξ, s))",
+      "argument_source": " by\n  unfold Gv\n  simp only [unw_S]\n  exact Bq_cj (fun η => unw F (η, s)) ξ\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "simp only [unw_S]"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact Bq_cj (fun η => unw F (η, s)) ξ"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 808,
+      "name": "hk_neg",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem hk_neg (c : ℝ) (ξ : E3) (τ : ℝ) : hk c (-ξ) τ = hk c ξ τ",
+      "argument_source": " by\n  simp [hk]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "simp [hk]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 811,
+      "name": "Iduh_unw_S",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Iduh_unw_S (c : ℝ) (F : X) (ξ : E3) (τ : ℝ) :\n    Iduh c (Gv (unw (S F))) ξ τ = cj (Iduh c (Gv (unw F)) (-ξ) τ)",
+      "argument_source": " by\n  unfold Iduh\n  rw [← cj_intervalIntegral]\n  congr 1\n  funext s\n  rw [Gv_unw_S, cj_real_smul, hk_neg]\n\n/-- `Φ` comuta com a simetria hermitiana quando o dado é hermitiano. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "rw [← cj_intervalIntegral]"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [Gv_unw_S, cj_real_smul, hk_neg]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 820,
+      "name": "Φ_S",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Φ_S (D : Dado) {T : ℝ} (hT : 0 ≤ T) (hherm : ∀ ξ, D.v₀ (-ξ) = cj (D.v₀ ξ)) (F : X) :\n    Φ D hT (S F) = S (Φ D hT F)",
+      "argument_source": " by\n  ext p\n  obtain ⟨ξ, t⟩ := p\n  rw [Φ_apply, S_apply, Φ_apply]\n  simp only [Φfun, duh, Iduh_unw_S, norm_neg, hk_neg]\n  rw [cj_real_smul, cj_add, cj_real_smul, ← hherm, neg_neg]\n\n/-- **Existência local com divergência nula e simetria hermitiana.** -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "obtain ⟨ξ, t⟩ := p"
+        },
+        {
+          "line_offset": 3,
+          "text": "rw [Φ_apply, S_apply, Φ_apply]"
+        },
+        {
+          "line_offset": 4,
+          "text": "simp only [Φfun, duh, Iduh_unw_S, norm_neg, hk_neg]"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [cj_real_smul, cj_add, cj_real_smul, ← hherm, neg_neg]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "line": 829,
+      "name": "existe_local_sim",
+      "sha": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem existe_local_sim (D : Dado) (hdiv : ∀ ξ, ip ξ (D.v₀ ξ) = 0)\n    (hherm : ∀ ξ, D.v₀ (-ξ) = cj (D.v₀ ξ)) :\n    ∃ v, Sol D (T₀ D.c D.M₀) v ∧ (∀ s, Cota 4 (Rad D.M₀) (fun η => v (η, s))) ∧\n      (∀ p, ip p.1 (v p) = 0) ∧ ∀ ξ t, v (-ξ, t) = cj (v (ξ, t))",
+      "argument_source": " by\n  have hT := (T₀_pos D.hc D.M₀).le\n  obtain ⟨F, hFR, hfix⟩ := ponto_fixo D hT (two_le_Rad D.M₀) (cond_T₀ D.hc D.M₀)\n  have hsol : Sol D (T₀ D.c D.M₀) (unw F) :=\n    ⟨continuous_unw F, ⟨‖F‖, cota_unw F⟩, unw_eq_duh D hT hfix⟩\n  have hSF : S F = F :=\n    ponto_fixo_unico D hT (cond_T₀ D.hc D.M₀) ((norm_S_le F).trans hFR) hFR\n      (by rw [Φ_S D hT hherm, hfix]) hfix\n  refine ⟨unw F, hsol, fun s => (cota_unw F s).mono hFR, ip_sol_eq_zero hsol hdiv,\n    fun ξ t => ?_⟩\n  have := unw_S F (-ξ) t\n  rw [hSF, neg_neg] at this\n  exact this\n\nend ATK.NSPicard\n\n#print axioms ATK.NSPicard.Cota\n#print axioms ATK.NSPicard.Cota.nonneg\n#print axioms ATK.NSPicard.Cota.le\n#print axioms ATK.NSPicard.Cota.le_inv\n#print axioms ATK.NSPicard.Cota.sub\n#print axioms ATK.NSPicard.Cota.mono\n#print axioms ATK.NSPicard.nl\n#print axioms ATK.NSPicard.continuous_ip_comp\n#print axioms ATK.NSPicard.integrable_nl\n#print axioms ATK.NSPicard.norm_nl_le_conv\n#print axioms ATK.NSPicard.norm_nl_le\n#print axioms ATK.NSPicard.norm_nl_le4\n#print axioms ATK.NSPicard.nl_sub_left\n#print axioms ATK.NSPicard.nl_sub_right\n#print axioms ATK.NSPicard.nl_sub_nl\n#print axioms ATK.NSPicard.cI\n#print axioms ATK.NSPicard.norm_cI\n#print axioms ATK.NSPicard.Bq\n#print axioms ATK.NSPicard.norm_Bq_le_nl\n#print axioms ATK.NSPicard.norm_Bq_le\n#print axioms ATK.NSPicard.Bq_sub\n#print axioms ATK.NSPicard.norm_Bq_sub_le\n#print axioms ATK.NSPicard.continuous_cx\n#print axioms ATK.NSPicard.continuous_ip\n#print axioms ATK.NSPicard.continuousAt_leray\n#print axioms ATK.NSPicard.nl_zero_left\n#print axioms ATK.NSPicard.Bq_zero\n#print axioms ATK.NSPicard.continuous_nl_param\n#print axioms ATK.NSPicard.continuous_Bq_param\n#print axioms ATK.NSPicard.Dado\n#print axioms ATK.NSPicard.clamp\n#print axioms ATK.NSPicard.clamp_nonneg\n#print axioms ATK.NSPicard.clamp_le\n#print axioms ATK.NSPicard.clamp_of_mem\n#print axioms ATK.NSPicard.clamp_clamp\n#print axioms ATK.NSPicard.continuous_clamp\n#print axioms ATK.NSPicard.hk\n#print axioms ATK.NSPicard.continuous_hk\n#print axioms ATK.NSPicard.hk_le_one\n#print axioms ATK.NSPicard.hk_pos\n#print axioms ATK.NSPicard.Iduh\n#print axioms ATK.NSPicard.intervalIntegrable_duh\n#print axioms ATK.NSPicard.norm_Iduh_le\n#print axioms ATK.NSPicard.Iduh_sub\n#print axioms ATK.NSPicard.Gv\n#print axioms ATK.NSPicard.duh\n#print axioms ATK.NSPicard.duh_clamp\n#print axioms ATK.NSPicard.X\n#print axioms ATK.NSPicard.unw\n#print axioms ATK.NSPicard.continuous_unw\n#print axioms ATK.NSPicard.cota_unw\n#print axioms ATK.NSPicard.unw_sub\n#print axioms ATK.NSPicard.weight_unw\n#print axioms ATK.NSPicard.GF\n#print axioms ATK.NSPicard.continuous_GF\n#print axioms ATK.NSPicard.norm_GF_le\n#print axioms ATK.NSPicard.norm_GF_sub_le\n#print axioms ATK.NSPicard.Φfun\n#print axioms ATK.NSPicard.continuous_Φfun\n#print axioms ATK.NSPicard.norm_Φfun_le\n#print axioms ATK.NSPicard.Φ\n#print axioms ATK.NSPicard.Φ_apply\n#print axioms ATK.NSPicard.Φfun_sub\n#print axioms ATK.NSPicard.dist_Φ_le\n#print axioms ATK.NSPicard.norm_Φ_le\n#print axioms ATK.NSPicard.ponto_fixo\n#print axioms ATK.NSPicard.ponto_fixo_unico\n#print axioms ATK.NSPicard.Rad\n#print axioms ATK.NSPicard.Rad_pos\n#print axioms ATK.NSPicard.two_le_Rad\n#print axioms ATK.NSPicard.δ₀\n#print axioms ATK.NSPicard.δ₀_pos\n#print axioms ATK.NSPicard.T₀\n#print axioms ATK.NSPicard.T₀_pos\n#print axioms ATK.NSPicard.sqrt_T₀\n#print axioms ATK.NSPicard.cond_T₀\n#print axioms ATK.NSPicard.Sol\n#print axioms ATK.NSPicard.unw_eq_duh\n#print axioms ATK.NSPicard.existe_local\n#print axioms ATK.NSPicard.leray_real_smul\n#print axioms ATK.NSPicard.ip_real_smul\n#print axioms ATK.NSPicard.continuous_nl_slice\n#print axioms ATK.NSPicard.Iduh_Gv\n#print axioms ATK.NSPicard.ip_sol_eq_zero\n#print axioms ATK.NSPicard.cjI\n#print axioms ATK.NSPicard.cjI_apply\n#print axioms ATK.NSPicard.cj_integral\n#print axioms ATK.NSPicard.cj_intervalIntegral\n#print axioms ATK.NSPicard.cj_real_smul\n#print axioms ATK.NSPicard.conj_cI\n#print axioms ATK.NSPicard.nl_cj\n#print axioms ATK.NSPicard.Bq_cj\n#print axioms ATK.NSPicard.Sfun\n#print axioms ATK.NSPicard.continuous_Sfun\n#print axioms ATK.NSPicard.S\n#print axioms ATK.NSPicard.S_apply\n#print axioms ATK.NSPicard.norm_S_le\n#print axioms ATK.NSPicard.unw_S\n#print axioms ATK.NSPicard.Gv_unw_S\n#print axioms ATK.NSPicard.hk_neg\n#print axioms ATK.NSPicard.Iduh_unw_S\n#print axioms ATK.NSPicard.Φ_S\n#print axioms ATK.NSPicard.existe_local_sim\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hT := (T₀_pos D.hc D.M₀).le"
+        },
+        {
+          "line_offset": 2,
+          "text": "obtain ⟨F, hFR, hfix⟩ := ponto_fixo D hT (two_le_Rad D.M₀) (cond_T₀ D.hc D.M₀)"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hsol : Sol D (T₀ D.c D.M₀) (unw F) :="
+        },
+        {
+          "line_offset": 5,
+          "text": "have hSF : S F = F :="
+        },
+        {
+          "line_offset": 8,
+          "text": "refine ⟨unw F, hsol, fun s => (cota_unw F s).mono hFR, ip_sol_eq_zero hsol hdiv,"
+        },
+        {
+          "line_offset": 10,
+          "text": "have := unw_S F (-ξ) t"
+        },
+        {
+          "line_offset": 11,
+          "text": "rw [hSF, neg_neg] at this"
+        },
+        {
+          "line_offset": 12,
+          "text": "exact this"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 48,
+      "name": "norm_cx",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_cx (ξ : E3) : ‖cx ξ‖ = ‖ξ‖",
+      "argument_source": " by\n  rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]\n  simp [cx]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]"
+        },
+        {
+          "line_offset": 2,
+          "text": "simp [cx]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 52,
+      "name": "cx_neg",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem cx_neg (ξ : E3) : cx (-ξ) = -cx ξ",
+      "argument_source": " by\n  ext j\n  simp\n\n/-- O produto `ξ · a = Σ_j ξ_j a_j`. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "simp"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 59,
+      "name": "ip_eq_inner",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem ip_eq_inner (ξ : E3) (a : C3) : ip ξ a = inner ℂ (cx ξ) a",
+      "argument_source": " by\n  simp [ip, PiLp.inner_apply, mul_comm]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "simp [ip, PiLp.inner_apply, mul_comm]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 62,
+      "name": "norm_ip_le",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_ip_le (ξ : E3) (a : C3) : ‖ip ξ a‖ ≤ ‖ξ‖ * ‖a‖",
+      "argument_source": " by\n  rw [ip_eq_inner, ← norm_cx]\n  exact norm_inner_le_norm _ _\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [ip_eq_inner, ← norm_cx]"
+        },
+        {
+          "line_offset": 2,
+          "text": "exact norm_inner_le_norm _ _"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 66,
+      "name": "ip_add",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem ip_add (ξ : E3) (a b : C3) : ip ξ (a + b) = ip ξ a + ip ξ b",
+      "argument_source": " by\n  simp [ip, mul_add, Finset.sum_add_distrib]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "simp [ip, mul_add, Finset.sum_add_distrib]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 69,
+      "name": "ip_sub",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem ip_sub (ξ : E3) (a b : C3) : ip ξ (a - b) = ip ξ a - ip ξ b",
+      "argument_source": " by\n  simp [ip, mul_sub, Finset.sum_sub_distrib]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "simp [ip, mul_sub, Finset.sum_sub_distrib]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 72,
+      "name": "ip_smul",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem ip_smul (ξ : E3) (c : ℂ) (a : C3) : ip ξ (c • a) = c * ip ξ a",
+      "argument_source": " by\n  simp [ip, Finset.mul_sum]\n  exact Finset.sum_congr rfl fun j _ => by ring\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "simp [ip, Finset.mul_sum]"
+        },
+        {
+          "line_offset": 2,
+          "text": "exact Finset.sum_congr rfl fun j _ => by ring"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 76,
+      "name": "ip_zero",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem ip_zero (ξ : E3) : ip ξ 0 = 0",
+      "argument_source": " by simp [ip]\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 78,
+      "name": "ip_zero_left",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem ip_zero_left (a : C3) : ip 0 a = 0",
+      "argument_source": " by simp [ip]\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 80,
+      "name": "ip_neg_left",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem ip_neg_left (ξ : E3) (a : C3) : ip (-ξ) a = -ip ξ a",
+      "argument_source": " by\n  simp [ip, Finset.sum_neg_distrib]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "simp [ip, Finset.sum_neg_distrib]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 83,
+      "name": "ip_cx",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem ip_cx (ξ : E3) : ip ξ (cx ξ) = ((‖ξ‖ ^ 2 : ℝ) : ℂ)",
+      "argument_source": " by\n  rw [EuclideanSpace.norm_sq_eq]\n  simp [ip, sq]\n\n/-- Linearidade de `ip ξ` como aplicação contínua. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [EuclideanSpace.norm_sq_eq]"
+        },
+        {
+          "line_offset": 2,
+          "text": "simp [ip, sq]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 90,
+      "name": "ipL_apply",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem ipL_apply (ξ : E3) (a : C3) : ipL ξ a = ip ξ a",
+      "argument_source": " by\n  rw [ip_eq_inner]\n  rfl\n\n/-! ### Conjugação -/\n\n/-- Conjugação complexa coordenada a coordenada. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [ip_eq_inner]"
+        },
+        {
+          "line_offset": 2,
+          "text": "rfl"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 101,
+      "name": "cj_cj",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem cj_cj (a : C3) : cj (cj a) = a",
+      "argument_source": " by\n  ext j\n  simp\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "simp"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 105,
+      "name": "norm_cj",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_cj (a : C3) : ‖cj a‖ = ‖a‖",
+      "argument_source": " by\n  rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]\n  simp\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]"
+        },
+        {
+          "line_offset": 2,
+          "text": "simp"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 109,
+      "name": "cj_add",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem cj_add (a b : C3) : cj (a + b) = cj a + cj b",
+      "argument_source": " by\n  ext j\n  simp\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "simp"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 113,
+      "name": "cj_sub",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem cj_sub (a b : C3) : cj (a - b) = cj a - cj b",
+      "argument_source": " by\n  ext j\n  simp\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "simp"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 117,
+      "name": "cj_smul",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem cj_smul (c : ℂ) (a : C3) : cj (c • a) = (starRingEnd ℂ) c • cj a",
+      "argument_source": " by\n  ext j\n  simp\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "simp"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 121,
+      "name": "cj_cx",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem cj_cx (ξ : E3) : cj (cx ξ) = cx ξ",
+      "argument_source": " by\n  ext j\n  simp\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "simp"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 125,
+      "name": "cj_zero",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem cj_zero : cj 0 = 0",
+      "argument_source": " by\n  ext j\n  simp\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "simp"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 129,
+      "name": "ip_cj",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem ip_cj (ξ : E3) (a : C3) : ip ξ (cj a) = (starRingEnd ℂ) (ip ξ a)",
+      "argument_source": " by\n  simp [ip, map_sum]\n\n/-- A conjugação como aplicação `ℝ`-linear contínua (para comutar com integrais). -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "simp [ip, map_sum]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 142,
+      "name": "cjL_apply",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem cjL_apply (a : C3) : cjL a = cj a",
+      "argument_source": " rfl\n\n/-! ### O projetor de Leray -/\n\n/-- **Projetor de Leray** `𝐏(ξ) a = a − (ξ·a / |ξ|²) ξ` (em `ξ = 0`, a identidade). -/",
+      "steps": [
+        {
+          "line_offset": 0,
+          "text": "rfl"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 150,
+      "name": "leray_apply",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem leray_apply (ξ : E3) (a : C3) :\n    leray ξ a = a - ((((‖ξ‖ ^ 2 : ℝ) : ℂ))⁻¹ * ip ξ a) • cx ξ",
+      "argument_source": " by\n  simp [leray, ipL_apply, mul_smul]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "simp [leray, ipL_apply, mul_smul]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 154,
+      "name": "leray_zero_left",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem leray_zero_left (a : C3) : leray 0 a = a",
+      "argument_source": " by\n  simp [leray_apply]\n\n/-- A imagem de `𝐏(ξ)` tem divergência nula: `ξ · 𝐏(ξ) a = 0`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "simp [leray_apply]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 158,
+      "name": "ip_leray",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem ip_leray (ξ : E3) (a : C3) : ip ξ (leray ξ a) = 0",
+      "argument_source": " by\n  rw [leray_apply, ip_sub, ip_smul, ip_cx]\n  by_cases hξ : ξ = 0\n  · subst hξ\n    simp [ip_zero_left]\n  · have h : ((‖ξ‖ ^ 2 : ℝ) : ℂ) ≠ 0 := by\n      have : ‖ξ‖ ≠ 0 := norm_ne_zero_iff.mpr hξ\n      exact_mod_cast pow_ne_zero 2 this\n    field_simp\n    ring\n\n/-- `𝐏(ξ)` fixa os vetores de divergência nula. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [leray_apply, ip_sub, ip_smul, ip_cx]"
+        },
+        {
+          "line_offset": 2,
+          "text": "by_cases hξ : ξ = 0"
+        },
+        {
+          "line_offset": 3,
+          "text": "· subst hξ"
+        },
+        {
+          "line_offset": 4,
+          "text": "simp [ip_zero_left]"
+        },
+        {
+          "line_offset": 5,
+          "text": "· have h : ((‖ξ‖ ^ 2 : ℝ) : ℂ) ≠ 0 := by"
+        },
+        {
+          "line_offset": 6,
+          "text": "have : ‖ξ‖ ≠ 0 := norm_ne_zero_iff.mpr hξ"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 170,
+      "name": "leray_of_ip_eq_zero",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem leray_of_ip_eq_zero {ξ : E3} {a : C3} (h : ip ξ a = 0) : leray ξ a = a",
+      "argument_source": " by\n  simp [leray_apply, h]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "simp [leray_apply, h]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 173,
+      "name": "leray_leray",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem leray_leray (ξ : E3) (a : C3) : leray ξ (leray ξ a) = leray ξ a",
+      "argument_source": "\n  leray_of_ip_eq_zero (ip_leray ξ a)\n\n/-- **`‖𝐏(ξ) a‖ ≤ ‖a‖`** (projeção ortogonal). -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 177,
+      "name": "norm_leray_le",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_leray_le (ξ : E3) (a : C3) : ‖leray ξ a‖ ≤ ‖a‖",
+      "argument_source": " by\n  set c : ℂ := (((‖ξ‖ ^ 2 : ℝ) : ℂ))⁻¹ * ip ξ a\n  have hdec : a = leray ξ a + c • cx ξ := by\n    rw [leray_apply]\n    abel\n  have horth : inner ℂ (leray ξ a) (c • cx ξ) = 0 := by\n    rw [inner_smul_right, ← inner_conj_symm, ← ip_eq_inner, ip_leray]\n    simp\n  have hp := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ horth\n  rw [← hdec] at hp\n  have h0 : 0 ≤ ‖c • cx ξ‖ * ‖c • cx ξ‖ := mul_self_nonneg _\n  have : ‖leray ξ a‖ * ‖leray ξ a‖ ≤ ‖a‖ * ‖a‖ := by linarith\n  exact (mul_self_le_mul_self_iff (norm_nonneg _) (norm_nonneg _)).mpr this\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "set c : ℂ := (((‖ξ‖ ^ 2 : ℝ) : ℂ))⁻¹ * ip ξ a"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hdec : a = leray ξ a + c • cx ξ := by"
+        },
+        {
+          "line_offset": 3,
+          "text": "rw [leray_apply]"
+        },
+        {
+          "line_offset": 5,
+          "text": "have horth : inner ℂ (leray ξ a) (c • cx ξ) = 0 := by"
+        },
+        {
+          "line_offset": 6,
+          "text": "rw [inner_smul_right, ← inner_conj_symm, ← ip_eq_inner, ip_leray]"
+        },
+        {
+          "line_offset": 7,
+          "text": "simp"
+        },
+        {
+          "line_offset": 8,
+          "text": "have hp := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ horth"
+        },
+        {
+          "line_offset": 9,
+          "text": "rw [← hdec] at hp"
+        },
+        {
+          "line_offset": 10,
+          "text": "have h0 : 0 ≤ ‖c • cx ξ‖ * ‖c • cx ξ‖ := mul_self_nonneg _"
+        },
+        {
+          "line_offset": 11,
+          "text": "have : ‖leray ξ a‖ * ‖leray ξ a‖ ≤ ‖a‖ * ‖a‖ := by linarith"
+        },
+        {
+          "line_offset": 12,
+          "text": "exact (mul_self_le_mul_self_iff (norm_nonneg _) (norm_nonneg _)).mpr this"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 191,
+      "name": "leray_neg",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem leray_neg (ξ : E3) : leray (-ξ) = leray ξ",
+      "argument_source": " by\n  ext1 a\n  rw [leray_apply, leray_apply, ip_neg_left, cx_neg, norm_neg]\n  simp [smul_neg, neg_smul, mul_neg]\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "rw [leray_apply, leray_apply, ip_neg_left, cx_neg, norm_neg]"
+        },
+        {
+          "line_offset": 3,
+          "text": "simp [smul_neg, neg_smul, mul_neg]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 196,
+      "name": "leray_cj",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem leray_cj (ξ : E3) (a : C3) : leray ξ (cj a) = cj (leray ξ a)",
+      "argument_source": " by\n  rw [leray_apply, leray_apply, cj_sub, cj_smul, ip_cj, cj_cx]\n  congr 2\n  simp [map_mul, map_inv₀]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [leray_apply, leray_apply, cj_sub, cj_smul, ip_cj, cj_cx]"
+        },
+        {
+          "line_offset": 3,
+          "text": "simp [map_mul, map_inv₀]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 201,
+      "name": "norm_leray_smul_le",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_leray_smul_le (ξ : E3) (c : ℂ) (a : C3) : ‖leray ξ (c • a)‖ ≤ ‖c‖ * ‖a‖",
+      "argument_source": " by\n  rw [map_smul, norm_smul]\n  exact mul_le_mul_of_nonneg_left (norm_leray_le ξ a) (norm_nonneg _)\n\n/-! ### Pesos -/\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [map_smul, norm_smul]"
+        },
+        {
+          "line_offset": 2,
+          "text": "exact mul_le_mul_of_nonneg_left (norm_leray_le ξ a) (norm_nonneg _)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 207,
+      "name": "one_add_norm_pos",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem one_add_norm_pos (ξ : E3) : 0 < 1 + ‖ξ‖",
+      "argument_source": " by positivity\n\n/-- Peetre: `1 + |ξ| ≤ (1 + |ξ − η|) + (1 + |η|)`. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 210,
+      "name": "one_add_norm_le_add",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem one_add_norm_le_add (ξ η : E3) : 1 + ‖ξ‖ ≤ (1 + ‖ξ - η‖) + (1 + ‖η‖)",
+      "argument_source": " by\n  have h2 : ‖ξ‖ ≤ ‖ξ - η‖ + ‖η‖ := by\n    calc ‖ξ‖ = ‖(ξ - η) + η‖ := by rw [sub_add_cancel]\n      _ ≤ ‖ξ - η‖ + ‖η‖ := norm_add_le _ _\n  linarith\n\n/-- **Peetre com potência**: `(1+|ξ|)^m ≤ 2^m ((1+|ξ−η|)^m + (1+|η|)^m)`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have h2 : ‖ξ‖ ≤ ‖ξ - η‖ + ‖η‖ := by"
+        },
+        {
+          "line_offset": 2,
+          "text": "calc ‖ξ‖ = ‖(ξ - η) + η‖ := by rw [sub_add_cancel]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 217,
+      "name": "one_add_norm_pow_le",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem one_add_norm_pow_le (ξ η : E3) (m : ℕ) :\n    (1 + ‖ξ‖) ^ m ≤ 2 ^ m * ((1 + ‖ξ - η‖) ^ m + (1 + ‖η‖) ^ m)",
+      "argument_source": " by\n  set a := 1 + ‖ξ - η‖\n  set b := 1 + ‖η‖\n  have ha : 0 ≤ a := by positivity\n  have hb : 0 ≤ b := by positivity\n  have h1 : 1 + ‖ξ‖ ≤ 2 * max a b := by\n    have := one_add_norm_le_add ξ η\n    have := le_max_left a b\n    have := le_max_right a b\n    linarith\n  have h2 : (1 + ‖ξ‖) ^ m ≤ (2 * max a b) ^ m :=\n    pow_le_pow_left₀ (by positivity) h1 m\n  have h3 : (max a b) ^ m ≤ a ^ m + b ^ m := by\n    rcases le_total a b with h | h\n    · rw [max_eq_right h]\n      have := pow_nonneg ha m\n      linarith\n    · rw [max_eq_left h]\n      have := pow_nonneg hb m\n      linarith\n  calc (1 + ‖ξ‖) ^ m ≤ (2 * max a b) ^ m := h2\n    _ = 2 ^ m * (max a b) ^ m := mul_pow _ _ _\n    _ ≤ 2 ^ m * (a ^ m + b ^ m) := mul_le_mul_of_nonneg_left h3 (by positivity)\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "set a := 1 + ‖ξ - η‖"
+        },
+        {
+          "line_offset": 2,
+          "text": "set b := 1 + ‖η‖"
+        },
+        {
+          "line_offset": 3,
+          "text": "have ha : 0 ≤ a := by positivity"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hb : 0 ≤ b := by positivity"
+        },
+        {
+          "line_offset": 5,
+          "text": "have h1 : 1 + ‖ξ‖ ≤ 2 * max a b := by"
+        },
+        {
+          "line_offset": 6,
+          "text": "have := one_add_norm_le_add ξ η"
+        },
+        {
+          "line_offset": 7,
+          "text": "have := le_max_left a b"
+        },
+        {
+          "line_offset": 8,
+          "text": "have := le_max_right a b"
+        },
+        {
+          "line_offset": 10,
+          "text": "have h2 : (1 + ‖ξ‖) ^ m ≤ (2 * max a b) ^ m :="
+        },
+        {
+          "line_offset": 12,
+          "text": "have h3 : (max a b) ^ m ≤ a ^ m + b ^ m := by"
+        },
+        {
+          "line_offset": 14,
+          "text": "· rw [max_eq_right h]"
+        },
+        {
+          "line_offset": 15,
+          "text": "have := pow_nonneg ha m"
+        },
+        {
+          "line_offset": 17,
+          "text": "· rw [max_eq_left h]"
+        },
+        {
+          "line_offset": 18,
+          "text": "have := pow_nonneg hb m"
+        },
+        {
+          "line_offset": 20,
+          "text": "calc (1 + ‖ξ‖) ^ m ≤ (2 * max a b) ^ m := h2"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 242,
+      "name": "finrank_E3",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem finrank_E3 : Module.finrank ℝ E3 = 3",
+      "argument_source": " by simp\n\n/-- `(1+|ξ|)^{−m}` é integrável em `ℝ³` para `m ≥ 4`. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 245,
+      "name": "integrable_inv_pow",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integrable_inv_pow {m : ℕ} (hm : 4 ≤ m) :\n    Integrable (fun ξ : E3 => ((1 + ‖ξ‖) ^ m)⁻¹)",
+      "argument_source": " by\n  have h := integrable_one_add_norm (E := E3) (μ := volume) (r := (m : ℝ))\n    (by rw [finrank_E3]; exact_mod_cast (by omega : 3 < m))\n  refine h.congr (Filter.Eventually.of_forall fun ξ => ?_)\n  simp only\n  rw [Real.rpow_neg (by positivity), Real.rpow_natCast]\n\n/-- `K_m = ∫ (1+|ξ|)^{−m} dξ`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have h := integrable_one_add_norm (E := E3) (μ := volume) (r := (m : ℝ))"
+        },
+        {
+          "line_offset": 3,
+          "text": "refine h.congr (Filter.Eventually.of_forall fun ξ => ?_)"
+        },
+        {
+          "line_offset": 4,
+          "text": "simp only"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [Real.rpow_neg (by positivity), Real.rpow_natCast]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 256,
+      "name": "Kp_nonneg",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Kp_nonneg (m : ℕ) : 0 ≤ Kp m",
+      "argument_source": "\n  integral_nonneg fun ξ => by positivity\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 259,
+      "name": "integral_inv_pow_sub",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integral_inv_pow_sub (m : ℕ) (ξ : E3) :\n    ∫ η : E3, ((1 + ‖ξ - η‖) ^ m)⁻¹ = Kp m",
+      "argument_source": "\n  integral_sub_left_eq_self (fun ζ : E3 => ((1 + ‖ζ‖) ^ m)⁻¹) volume ξ\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 263,
+      "name": "integrable_inv_pow_sub",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integrable_inv_pow_sub {m : ℕ} (hm : 4 ≤ m) (ξ : E3) :\n    Integrable (fun η : E3 => ((1 + ‖ξ - η‖) ^ m)⁻¹)",
+      "argument_source": "\n  (integrable_inv_pow hm).comp_sub_left ξ\n\n/-- Cota com peso ⇒ cota pela função peso. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 268,
+      "name": "le_of_mul_le",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem le_of_mul_le {f : E3 → ℝ} {m : ℕ} {A : ℝ} (hA : ∀ ζ, f ζ * (1 + ‖ζ‖) ^ m ≤ A)\n    (ζ : E3) : f ζ ≤ A * ((1 + ‖ζ‖) ^ m)⁻¹",
+      "argument_source": " by\n  have hp : 0 < (1 + ‖ζ‖) ^ m := by positivity\n  rw [le_mul_inv_iff₀ hp]\n  exact hA ζ\n\n/-! ### A convolução com pesos -/\n\n/-- Integrabilidade do integrando da convolução. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hp : 0 < (1 + ‖ζ‖) ^ m := by positivity"
+        },
+        {
+          "line_offset": 2,
+          "text": "rw [le_mul_inv_iff₀ hp]"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact hA ζ"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 277,
+      "name": "integrable_conv",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integrable_conv {f g : E3 → ℝ} (hf : AEStronglyMeasurable f) (hg : AEStronglyMeasurable g)\n    (hf0 : ∀ ζ, 0 ≤ f ζ) (hg0 : ∀ ζ, 0 ≤ g ζ) {A B : ℝ}\n    (hA : ∀ ζ, f ζ * (1 + ‖ζ‖) ^ 4 ≤ A) (hB : ∀ ζ, g ζ * (1 + ‖ζ‖) ^ 4 ≤ B) (ξ : E3) :\n    Integrable (fun η => f (ξ - η) * g η)",
+      "argument_source": " by\n  have hm : AEStronglyMeasurable (fun η => f (ξ - η) * g η) := by\n    have h1 : AEStronglyMeasurable (fun η => f (ξ - η)) :=\n      hf.comp_measurePreserving (Measure.measurePreserving_sub_left volume ξ)\n    exact h1.mul hg\n  have hA0 : 0 ≤ A := le_trans (mul_nonneg (hf0 0) (by positivity)) (hA 0)\n  refine Integrable.mono' ((integrable_inv_pow le_rfl).const_mul (A * B)) hm\n    (Filter.Eventually.of_forall fun η => ?_)\n  rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (hf0 _) (hg0 _))]\n  have h1 : f (ξ - η) ≤ A := by\n    have := hA (ξ - η)\n    have hp : 1 ≤ (1 + ‖ξ - η‖) ^ 4 := one_le_pow₀ (by linarith [norm_nonneg (ξ - η)])\n    nlinarith [hf0 (ξ - η)]\n  have h2 := le_of_mul_le hB η\n  calc f (ξ - η) * g η ≤ A * (B * ((1 + ‖η‖) ^ 4)⁻¹) :=\n        mul_le_mul h1 h2 (hg0 η) hA0\n    _ = A * B * ((1 + ‖η‖) ^ 4)⁻¹ := by ring\n\n/-- **Estimativa mansa da convolução com pesos.** Se `f, g ≥ 0` têm cotas `A₄, A_m` e `B₄, B_m`\ncom os pesos `(1+|·|)^4` e `(1+|·|)^m`, então\n`(1+|ξ|)^m ∫ f(ξ−η) g(η) dη ≤ 2^m K₄ (A_m B₄ + A₄ B_m)`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hm : AEStronglyMeasurable (fun η => f (ξ - η) * g η) := by"
+        },
+        {
+          "line_offset": 2,
+          "text": "have h1 : AEStronglyMeasurable (fun η => f (ξ - η)) :="
+        },
+        {
+          "line_offset": 4,
+          "text": "exact h1.mul hg"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hA0 : 0 ≤ A := le_trans (mul_nonneg (hf0 0) (by positivity)) (hA 0)"
+        },
+        {
+          "line_offset": 6,
+          "text": "refine Integrable.mono' ((integrable_inv_pow le_rfl).const_mul (A * B)) hm"
+        },
+        {
+          "line_offset": 8,
+          "text": "rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (hf0 _) (hg0 _))]"
+        },
+        {
+          "line_offset": 9,
+          "text": "have h1 : f (ξ - η) ≤ A := by"
+        },
+        {
+          "line_offset": 10,
+          "text": "have := hA (ξ - η)"
+        },
+        {
+          "line_offset": 11,
+          "text": "have hp : 1 ≤ (1 + ‖ξ - η‖) ^ 4 := one_le_pow₀ (by linarith [norm_nonneg (ξ - η)])"
+        },
+        {
+          "line_offset": 13,
+          "text": "have h2 := le_of_mul_le hB η"
+        },
+        {
+          "line_offset": 14,
+          "text": "calc f (ξ - η) * g η ≤ A * (B * ((1 + ‖η‖) ^ 4)⁻¹) :="
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 301,
+      "name": "conv_bound",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem conv_bound {f g : E3 → ℝ} (hf : AEStronglyMeasurable f) (hg : AEStronglyMeasurable g)\n    (hf0 : ∀ ζ, 0 ≤ f ζ) (hg0 : ∀ ζ, 0 ≤ g ζ) (m : ℕ) {A₄ Am B₄ Bm : ℝ}\n    (hA₄ : ∀ ζ, f ζ * (1 + ‖ζ‖) ^ 4 ≤ A₄) (hAm : ∀ ζ, f ζ * (1 + ‖ζ‖) ^ m ≤ Am)\n    (hB₄ : ∀ ζ, g ζ * (1 + ‖ζ‖) ^ 4 ≤ B₄) (hBm : ∀ ζ, g ζ * (1 + ‖ζ‖) ^ m ≤ Bm) (ξ : E3) :\n    (∫ η, f (ξ - η) * g η) * (1 + ‖ξ‖) ^ m ≤ 2 ^ m * Kp 4 * (Am * B₄ + A₄ * Bm)",
+      "argument_source": " by\n  have hint := integrable_conv hf hg hf0 hg0 hA₄ hB₄ ξ\n  have hAm0 : 0 ≤ Am := le_trans (mul_nonneg (hf0 0) (by positivity)) (hAm 0)\n  have hBm0 : 0 ≤ Bm := le_trans (mul_nonneg (hg0 0) (by positivity)) (hBm 0)\n  -- cota pontual do integrando com o peso\n  have hpt : ∀ η, f (ξ - η) * g η * (1 + ‖ξ‖) ^ m ≤\n      2 ^ m * (Am * B₄ * ((1 + ‖η‖) ^ 4)⁻¹ + A₄ * Bm * ((1 + ‖ξ - η‖) ^ 4)⁻¹) := by\n    intro η\n    have hP := one_add_norm_pow_le ξ η m\n    have hfg : 0 ≤ f (ξ - η) * g η := mul_nonneg (hf0 _) (hg0 _)\n    have e1 : f (ξ - η) * (1 + ‖ξ - η‖) ^ m * g η ≤ Am * (B₄ * ((1 + ‖η‖) ^ 4)⁻¹) :=\n      mul_le_mul (hAm _) (le_of_mul_le hB₄ η) (hg0 _) hAm0\n    have e2 : f (ξ - η) * (g η * (1 + ‖η‖) ^ m) ≤ (A₄ * ((1 + ‖ξ - η‖) ^ 4)⁻¹) * Bm :=\n      mul_le_mul (le_of_mul_le hA₄ _) (hBm _) (by positivity [hg0 η])\n        (by have := le_of_mul_le hA₄ (ξ - η); nlinarith [hf0 (ξ - η)])\n    calc f (ξ - η) * g η * (1 + ‖ξ‖) ^ m\n        ≤ f (ξ - η) * g η * (2 ^ m * ((1 + ‖ξ - η‖) ^ m + (1 + ‖η‖) ^ m)) :=\n          mul_le_mul_of_nonneg_left hP hfg\n      _ = 2 ^ m * (f (ξ - η) * (1 + ‖ξ - η‖) ^ m * g η + f (ξ - η) * (g η * (1 + ‖η‖) ^ m)) := by\n          ring\n      _ ≤ 2 ^ m * (Am * (B₄ * ((1 + ‖η‖) ^ 4)⁻¹) + (A₄ * ((1 + ‖ξ - η‖) ^ 4)⁻¹) * Bm) := by\n          gcongr\n      _ = 2 ^ m * (Am * B₄ * ((1 + ‖η‖) ^ 4)⁻¹ + A₄ * Bm * ((1 + ‖ξ - η‖) ^ 4)⁻¹) := by ring\n  have hI1 := integrable_inv_pow le_rfl\n  have hI2 := integrable_inv_pow_sub le_rfl ξ\n  have hR : Integrable (fun η : E3 =>\n      2 ^ m * (Am * B₄ * ((1 + ‖η‖) ^ 4)⁻¹ + A₄ * Bm * ((1 + ‖ξ - η‖) ^ 4)⁻¹)) :=\n    ((hI1.const_mul _).add (hI2.const_mul _)).const_mul _\n  rw [← integral_mul_const]\n  calc ∫ η, f (ξ - η) * g η * (1 + ‖ξ‖) ^ m\n      ≤ ∫ η : E3, 2 ^ m * (Am * B₄ * ((1 + ‖η‖) ^ 4)⁻¹ + A₄ * Bm * ((1 + ‖ξ - η‖) ^ 4)⁻¹) :=\n        integral_mono (hint.mul_const _) hR hpt\n    _ = 2 ^ m * Kp 4 * (Am * B₄ + A₄ * Bm) := by\n        rw [integral_const_mul, integral_add (hI1.const_mul _) (hI2.const_mul _),\n          integral_const_mul, integral_const_mul, integral_inv_pow_sub]\n        unfold Kp\n        ring\n\n/-- A integral de `f` com cota de peso 4: `∫ f ≤ A₄ K₄`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hint := integrable_conv hf hg hf0 hg0 hA₄ hB₄ ξ"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hAm0 : 0 ≤ Am := le_trans (mul_nonneg (hf0 0) (by positivity)) (hAm 0)"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hBm0 : 0 ≤ Bm := le_trans (mul_nonneg (hg0 0) (by positivity)) (hBm 0)"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hpt : ∀ η, f (ξ - η) * g η * (1 + ‖ξ‖) ^ m ≤"
+        },
+        {
+          "line_offset": 7,
+          "text": "intro η"
+        },
+        {
+          "line_offset": 8,
+          "text": "have hP := one_add_norm_pow_le ξ η m"
+        },
+        {
+          "line_offset": 9,
+          "text": "have hfg : 0 ≤ f (ξ - η) * g η := mul_nonneg (hf0 _) (hg0 _)"
+        },
+        {
+          "line_offset": 10,
+          "text": "have e1 : f (ξ - η) * (1 + ‖ξ - η‖) ^ m * g η ≤ Am * (B₄ * ((1 + ‖η‖) ^ 4)⁻¹) :="
+        },
+        {
+          "line_offset": 12,
+          "text": "have e2 : f (ξ - η) * (g η * (1 + ‖η‖) ^ m) ≤ (A₄ * ((1 + ‖ξ - η‖) ^ 4)⁻¹) * Bm :="
+        },
+        {
+          "line_offset": 15,
+          "text": "calc f (ξ - η) * g η * (1 + ‖ξ‖) ^ m"
+        },
+        {
+          "line_offset": 23,
+          "text": "have hI1 := integrable_inv_pow le_rfl"
+        },
+        {
+          "line_offset": 24,
+          "text": "have hI2 := integrable_inv_pow_sub le_rfl ξ"
+        },
+        {
+          "line_offset": 25,
+          "text": "have hR : Integrable (fun η : E3 =>"
+        },
+        {
+          "line_offset": 28,
+          "text": "rw [← integral_mul_const]"
+        },
+        {
+          "line_offset": 29,
+          "text": "calc ∫ η, f (ξ - η) * g η * (1 + ‖ξ‖) ^ m"
+        },
+        {
+          "line_offset": 33,
+          "text": "rw [integral_const_mul, integral_add (hI1.const_mul _) (hI2.const_mul _),"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 344,
+      "name": "integral_le_of_bound",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integral_le_of_bound {f : E3 → ℝ} (hf : AEStronglyMeasurable f) (hf0 : ∀ ζ, 0 ≤ f ζ)\n    {A : ℝ} (hA : ∀ ζ, f ζ * (1 + ‖ζ‖) ^ 4 ≤ A) : Integrable f ∧ ∫ ζ, f ζ ≤ A * Kp 4",
+      "argument_source": " by\n  have hI := (integrable_inv_pow le_rfl).const_mul A\n  have hint : Integrable f := hI.mono' hf (Filter.Eventually.of_forall fun ζ => by\n    rw [Real.norm_eq_abs, abs_of_nonneg (hf0 ζ)]\n    exact le_of_mul_le hA ζ)\n  refine ⟨hint, ?_⟩\n  calc ∫ ζ, f ζ ≤ ∫ ζ : E3, A * ((1 + ‖ζ‖) ^ 4)⁻¹ := integral_mono hint hI (le_of_mul_le hA)\n    _ = A * Kp 4 := by rw [integral_const_mul]; rfl\n\n/-! ### O núcleo do calor -/\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hI := (integrable_inv_pow le_rfl).const_mul A"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hint : Integrable f := hI.mono' hf (Filter.Eventually.of_forall fun ζ => by"
+        },
+        {
+          "line_offset": 3,
+          "text": "rw [Real.norm_eq_abs, abs_of_nonneg (hf0 ζ)]"
+        },
+        {
+          "line_offset": 4,
+          "text": "exact le_of_mul_le hA ζ)"
+        },
+        {
+          "line_offset": 5,
+          "text": "refine ⟨hint, ?_⟩"
+        },
+        {
+          "line_offset": 6,
+          "text": "calc ∫ ζ, f ζ ≤ ∫ ζ : E3, A * ((1 + ‖ζ‖) ^ 4)⁻¹ := integral_mono hint hI (le_of_mul_le hA)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 356,
+      "name": "integral_heat",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integral_heat {A : ℝ} (hA : 0 < A) (t : ℝ) :\n    ∫ s in (0 : ℝ)..t, exp (-(A * (t - s))) = (1 - exp (-(A * t))) / A",
+      "argument_source": " by\n  have hd : ∀ s ∈ Set.uIcc (0 : ℝ) t,\n      HasDerivAt (fun s => exp (-(A * (t - s))) / A) (exp (-(A * (t - s)))) s := by\n    intro s _\n    have h1 : HasDerivAt (fun s => -(A * (t - s))) A s := by\n      have h0 : HasDerivAt (fun s => A * s - A * t) A s := by\n        simpa using ((hasDerivAt_id s).const_mul A).sub_const (A * t)\n      convert h0 using 1\n      funext s\n      ring\n    have h2 := (h1.exp).div_const A\n    convert h2 using 1\n    field_simp\n  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd\n    ((continuous_exp.comp (by fun_prop)).intervalIntegrable _ _)]\n  simp only [sub_self, mul_zero, neg_zero, exp_zero, sub_zero]\n  ring\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hd : ∀ s ∈ Set.uIcc (0 : ℝ) t,"
+        },
+        {
+          "line_offset": 3,
+          "text": "intro s _"
+        },
+        {
+          "line_offset": 4,
+          "text": "have h1 : HasDerivAt (fun s => -(A * (t - s))) A s := by"
+        },
+        {
+          "line_offset": 5,
+          "text": "have h0 : HasDerivAt (fun s => A * s - A * t) A s := by"
+        },
+        {
+          "line_offset": 6,
+          "text": "simpa using ((hasDerivAt_id s).const_mul A).sub_const (A * t)"
+        },
+        {
+          "line_offset": 10,
+          "text": "have h2 := (h1.exp).div_const A"
+        },
+        {
+          "line_offset": 13,
+          "text": "rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd"
+        },
+        {
+          "line_offset": 15,
+          "text": "simp only [sub_self, mul_zero, neg_zero, exp_zero, sub_zero]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 375,
+      "name": "one_sub_exp_neg_le_sqrt",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem one_sub_exp_neg_le_sqrt {x : ℝ} (hx : 0 ≤ x) : 1 - exp (-x) ≤ sqrt x",
+      "argument_source": " by\n  rcases le_total x 1 with h | h\n  · have h1 : 1 - exp (-x) ≤ x := by\n      have := Real.add_one_le_exp (-x)\n      linarith\n    have h2 : x ≤ sqrt x := by\n      rw [Real.le_sqrt hx hx]\n      nlinarith\n    linarith\n  · have h1 : 1 - exp (-x) ≤ 1 := by\n      have := exp_pos (-x)\n      linarith\n    have h2 : 1 ≤ sqrt x := by\n      rw [Real.le_sqrt zero_le_one hx]\n      simpa using h\n    linarith\n\n/-- **`|ξ| ∫₀ᵗ e^{−c|ξ|²(t−s)} ds ≤ √(t/c)`.** -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "· have h1 : 1 - exp (-x) ≤ x := by"
+        },
+        {
+          "line_offset": 3,
+          "text": "have := Real.add_one_le_exp (-x)"
+        },
+        {
+          "line_offset": 5,
+          "text": "have h2 : x ≤ sqrt x := by"
+        },
+        {
+          "line_offset": 6,
+          "text": "rw [Real.le_sqrt hx hx]"
+        },
+        {
+          "line_offset": 9,
+          "text": "· have h1 : 1 - exp (-x) ≤ 1 := by"
+        },
+        {
+          "line_offset": 10,
+          "text": "have := exp_pos (-x)"
+        },
+        {
+          "line_offset": 12,
+          "text": "have h2 : 1 ≤ sqrt x := by"
+        },
+        {
+          "line_offset": 13,
+          "text": "rw [Real.le_sqrt zero_le_one hx]"
+        },
+        {
+          "line_offset": 14,
+          "text": "simpa using h"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 393,
+      "name": "kernel_bound",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem kernel_bound {c t : ℝ} (hc : 0 < c) (ht : 0 ≤ t) (ξ : E3) :\n    ‖ξ‖ * ∫ s in (0 : ℝ)..t, exp (-(c * ‖ξ‖ ^ 2 * (t - s))) ≤ sqrt (t / c)",
+      "argument_source": " by\n  by_cases hξ : ξ = 0\n  · subst hξ\n    simp only [norm_zero, zero_mul]\n    exact sqrt_nonneg _\n  have hn : 0 < ‖ξ‖ := norm_pos_iff.mpr hξ\n  have hA : 0 < c * ‖ξ‖ ^ 2 := by positivity\n  rw [integral_heat hA]\n  have hx : 0 ≤ c * ‖ξ‖ ^ 2 * t := by positivity\n  have h1 := one_sub_exp_neg_le_sqrt hx\n  have hs : sqrt (c * ‖ξ‖ ^ 2 * t) = ‖ξ‖ * sqrt (c * t) := by\n    rw [show c * ‖ξ‖ ^ 2 * t = ‖ξ‖ ^ 2 * (c * t) by ring, Real.sqrt_mul (by positivity),\n      Real.sqrt_sq hn.le]\n  have key : 1 - exp (-(c * ‖ξ‖ ^ 2 * t)) ≤ ‖ξ‖ * sqrt (c * t) := hs ▸ h1\n  calc ‖ξ‖ * ((1 - exp (-(c * ‖ξ‖ ^ 2 * t))) / (c * ‖ξ‖ ^ 2))\n      = (1 - exp (-(c * ‖ξ‖ ^ 2 * t))) / (c * ‖ξ‖) := by\n        field_simp\n    _ ≤ (‖ξ‖ * sqrt (c * t)) / (c * ‖ξ‖) := div_le_div_of_nonneg_right key (by positivity)\n    _ = sqrt (c * t) / c := by\n        field_simp\n    _ = sqrt (t / c) := by\n        rw [show t / c = c * t / c ^ 2 by field_simp, Real.sqrt_div (by positivity),\n          Real.sqrt_sq hc.le]\n\n/-- `x e^{−a x²} ≤ 1/√a`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "by_cases hξ : ξ = 0"
+        },
+        {
+          "line_offset": 2,
+          "text": "· subst hξ"
+        },
+        {
+          "line_offset": 3,
+          "text": "simp only [norm_zero, zero_mul]"
+        },
+        {
+          "line_offset": 4,
+          "text": "exact sqrt_nonneg _"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hn : 0 < ‖ξ‖ := norm_pos_iff.mpr hξ"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hA : 0 < c * ‖ξ‖ ^ 2 := by positivity"
+        },
+        {
+          "line_offset": 7,
+          "text": "rw [integral_heat hA]"
+        },
+        {
+          "line_offset": 8,
+          "text": "have hx : 0 ≤ c * ‖ξ‖ ^ 2 * t := by positivity"
+        },
+        {
+          "line_offset": 9,
+          "text": "have h1 := one_sub_exp_neg_le_sqrt hx"
+        },
+        {
+          "line_offset": 10,
+          "text": "have hs : sqrt (c * ‖ξ‖ ^ 2 * t) = ‖ξ‖ * sqrt (c * t) := by"
+        },
+        {
+          "line_offset": 11,
+          "text": "rw [show c * ‖ξ‖ ^ 2 * t = ‖ξ‖ ^ 2 * (c * t) by ring, Real.sqrt_mul (by positivity),"
+        },
+        {
+          "line_offset": 13,
+          "text": "have key : 1 - exp (-(c * ‖ξ‖ ^ 2 * t)) ≤ ‖ξ‖ * sqrt (c * t) := hs ▸ h1"
+        },
+        {
+          "line_offset": 14,
+          "text": "calc ‖ξ‖ * ((1 - exp (-(c * ‖ξ‖ ^ 2 * t))) / (c * ‖ξ‖ ^ 2))"
+        },
+        {
+          "line_offset": 21,
+          "text": "rw [show t / c = c * t / c ^ 2 by field_simp, Real.sqrt_div (by positivity),"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 419,
+      "name": "mul_exp_neg_sq_le",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem mul_exp_neg_sq_le {a x : ℝ} (ha : 0 < a) (hx : 0 ≤ x) :\n    x * exp (-(a * x ^ 2)) ≤ 1 / sqrt a",
+      "argument_source": " by\n  set y := sqrt a * x\n  have hy : 0 ≤ y := by positivity\n  have hsa : 0 < sqrt a := Real.sqrt_pos.mpr ha\n  have hyy : y ^ 2 = a * x ^ 2 := by\n    simp only [y, mul_pow, Real.sq_sqrt ha.le]\n  have hexp : y ≤ exp (y ^ 2) := by\n    have := Real.add_one_le_exp (y ^ 2)\n    nlinarith [sq_nonneg (y - 1)]\n  have h1 : y * exp (-(y ^ 2)) ≤ 1 := by\n    rw [Real.exp_neg]\n    rw [mul_inv_le_iff₀ (exp_pos _)]\n    simpa using hexp\n  rw [← hyy, le_div_iff₀ hsa]\n  calc x * exp (-y ^ 2) * sqrt a = y * exp (-(y ^ 2)) := by\n        simp only [y]\n        ring\n    _ ≤ 1 := h1\n\n/-- **`|ξ| e^{−c|ξ|²τ} ≤ 1/√(cτ)`** para `τ > 0`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "set y := sqrt a * x"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hy : 0 ≤ y := by positivity"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hsa : 0 < sqrt a := Real.sqrt_pos.mpr ha"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hyy : y ^ 2 = a * x ^ 2 := by"
+        },
+        {
+          "line_offset": 5,
+          "text": "simp only [y, mul_pow, Real.sq_sqrt ha.le]"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hexp : y ≤ exp (y ^ 2) := by"
+        },
+        {
+          "line_offset": 7,
+          "text": "have := Real.add_one_le_exp (y ^ 2)"
+        },
+        {
+          "line_offset": 9,
+          "text": "have h1 : y * exp (-(y ^ 2)) ≤ 1 := by"
+        },
+        {
+          "line_offset": 10,
+          "text": "rw [Real.exp_neg]"
+        },
+        {
+          "line_offset": 11,
+          "text": "rw [mul_inv_le_iff₀ (exp_pos _)]"
+        },
+        {
+          "line_offset": 12,
+          "text": "simpa using hexp"
+        },
+        {
+          "line_offset": 13,
+          "text": "rw [← hyy, le_div_iff₀ hsa]"
+        },
+        {
+          "line_offset": 14,
+          "text": "calc x * exp (-y ^ 2) * sqrt a = y * exp (-(y ^ 2)) := by"
+        },
+        {
+          "line_offset": 15,
+          "text": "simp only [y]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 440,
+      "name": "norm_mul_heat_le",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_mul_heat_le {c τ : ℝ} (hc : 0 < c) (hτ : 0 < τ) (ξ : E3) :\n    ‖ξ‖ * exp (-(c * ‖ξ‖ ^ 2 * τ)) ≤ 1 / sqrt (c * τ)",
+      "argument_source": " by\n  have := mul_exp_neg_sq_le (mul_pos hc hτ) (norm_nonneg ξ)\n  convert this using 3\n  ring\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have := mul_exp_neg_sq_le (mul_pos hc hτ) (norm_nonneg ξ)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSFourierBase.lean",
+      "line": 446,
+      "name": "heat_le_one",
+      "sha": "fa22e278dfc27d5e80775423e8e42bc6877163c7",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem heat_le_one {c τ : ℝ} (hc : 0 ≤ c) (hτ : 0 ≤ τ) (ξ : E3) :\n    exp (-(c * ‖ξ‖ ^ 2 * τ)) ≤ 1",
+      "argument_source": " by\n  rw [Real.exp_le_one_iff]\n  have : 0 ≤ c * ‖ξ‖ ^ 2 * τ := by positivity\n  linarith\n\nend ATK.NSFourierBase\n\n#print axioms ATK.NSFourierBase.C3\n#print axioms ATK.NSFourierBase.cx\n#print axioms ATK.NSFourierBase.cx_apply\n#print axioms ATK.NSFourierBase.norm_cx\n#print axioms ATK.NSFourierBase.cx_neg\n#print axioms ATK.NSFourierBase.ip\n#print axioms ATK.NSFourierBase.ip_eq_inner\n#print axioms ATK.NSFourierBase.norm_ip_le\n#print axioms ATK.NSFourierBase.ip_add\n#print axioms ATK.NSFourierBase.ip_sub\n#print axioms ATK.NSFourierBase.ip_smul\n#print axioms ATK.NSFourierBase.ip_zero\n#print axioms ATK.NSFourierBase.ip_zero_left\n#print axioms ATK.NSFourierBase.ip_neg_left\n#print axioms ATK.NSFourierBase.ip_cx\n#print axioms ATK.NSFourierBase.ipL\n#print axioms ATK.NSFourierBase.ipL_apply\n#print axioms ATK.NSFourierBase.cj\n#print axioms ATK.NSFourierBase.cj_apply\n#print axioms ATK.NSFourierBase.cj_cj\n#print axioms ATK.NSFourierBase.norm_cj\n#print axioms ATK.NSFourierBase.cj_add\n#print axioms ATK.NSFourierBase.cj_sub\n#print axioms ATK.NSFourierBase.cj_smul\n#print axioms ATK.NSFourierBase.cj_cx\n#print axioms ATK.NSFourierBase.cj_zero\n#print axioms ATK.NSFourierBase.ip_cj\n#print axioms ATK.NSFourierBase.cjL\n#print axioms ATK.NSFourierBase.cjL_apply\n#print axioms ATK.NSFourierBase.leray\n#print axioms ATK.NSFourierBase.leray_apply\n#print axioms ATK.NSFourierBase.leray_zero_left\n#print axioms ATK.NSFourierBase.ip_leray\n#print axioms ATK.NSFourierBase.leray_of_ip_eq_zero\n#print axioms ATK.NSFourierBase.leray_leray\n#print axioms ATK.NSFourierBase.norm_leray_le\n#print axioms ATK.NSFourierBase.leray_neg\n#print axioms ATK.NSFourierBase.leray_cj\n#print axioms ATK.NSFourierBase.norm_leray_smul_le\n#print axioms ATK.NSFourierBase.one_add_norm_pos\n#print axioms ATK.NSFourierBase.one_add_norm_le_add\n#print axioms ATK.NSFourierBase.one_add_norm_pow_le\n#print axioms ATK.NSFourierBase.finrank_E3\n#print axioms ATK.NSFourierBase.integrable_inv_pow\n#print axioms ATK.NSFourierBase.Kp\n#print axioms ATK.NSFourierBase.Kp_nonneg\n#print axioms ATK.NSFourierBase.integral_inv_pow_sub\n#print axioms ATK.NSFourierBase.integrable_inv_pow_sub\n#print axioms ATK.NSFourierBase.le_of_mul_le\n#print axioms ATK.NSFourierBase.integrable_conv\n#print axioms ATK.NSFourierBase.conv_bound\n#print axioms ATK.NSFourierBase.integral_le_of_bound\n#print axioms ATK.NSFourierBase.integral_heat\n#print axioms ATK.NSFourierBase.one_sub_exp_neg_le_sqrt\n#print axioms ATK.NSFourierBase.kernel_bound\n#print axioms ATK.NSFourierBase.mul_exp_neg_sq_le\n#print axioms ATK.NSFourierBase.norm_mul_heat_le\n#print axioms ATK.NSFourierBase.heat_le_one\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [Real.exp_le_one_iff]"
+        },
+        {
+          "line_offset": 2,
+          "text": "have : 0 ≤ c * ‖ξ‖ ^ 2 * τ := by positivity"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    }
+  ],
+  "semantic_verification": false
+}
