@@ -1,0 +1,77 @@
+{
+  "method": "manual source statement review of selected terminal routes, not kernel elaboration",
+  "lanes": [
+    {
+      "lane": "RH",
+      "producer": "Tendsto DN atTop (nhds 0)",
+      "bridges": [
+        "rh_iff_DN",
+        "riemann_iff_vazio",
+        "riemann_of_uniformLogBound"
+      ],
+      "blocker": "independent DN convergence or exclusion of off-critical zeros; external RH import not validated"
+    },
+    {
+      "lane": "Beal",
+      "producer": "ExclusaoResidualDescida",
+      "bridges": [
+        "beal_incondicional",
+        "beal_iff_residual_descida_pairwise"
+      ],
+      "blocker": "universal residual exclusion; FLT and DarmonMerel required for alternate final route"
+    },
+    {
+      "lane": "NS",
+      "producer": "EnstrophyAPrioriBound modeloNS",
+      "bridges": [
+        "clayA_iff",
+        "clay_ns_condicional"
+      ],
+      "blocker": "global a priori bound for genuine flow and criterion verification"
+    },
+    {
+      "lane": "PNP",
+      "producer": "SATNotInP modeloPNP SAT",
+      "bridges": [
+        "pneNP_iff_sat_not_in_P",
+        "fiel"
+      ],
+      "blocker": "unrestricted polynomial-time lower bound and exact model fidelity"
+    },
+    {
+      "lane": "Hodge",
+      "producer": "MiddleCodimension M",
+      "bridges": [
+        "hodge_conditional",
+        "decomposicao"
+      ],
+      "blocker": "genuine geometric model, KnownCases and middle codimension algebraicity"
+    },
+    {
+      "lane": "BSD rank",
+      "producer": "RankOpen M",
+      "bridges": [
+        "bsd_rank_conditional"
+      ],
+      "blocker": "genuine elliptic curve model and universal rank equality"
+    },
+    {
+      "lane": "BSD refined",
+      "producer": "RefinedOpen M",
+      "bridges": [
+        "bsd_conditional"
+      ],
+      "blocker": "refined leading coefficient identity and rank producer"
+    },
+    {
+      "lane": "YM",
+      "producer": "ConstructiveYM4D M",
+      "bridges": [
+        "ym_conditional",
+        "accepted_ym_produces_semantic_inhabitant"
+      ],
+      "blocker": "genuine four-dimensional construction, OS reconstruction and positive mass gap"
+    }
+  ],
+  "verified": false
+}
