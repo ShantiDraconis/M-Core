@@ -1,0 +1,51 @@
+{
+  "source_index_sha": "7f07d909c2bf3a5cab5a12496b88d41d6425c792",
+  "sources": [
+    {
+      "url": "https://github.com/ShantiDraconis/m-core-p-vs-np/blob/3146796d9bd702d5d9b6ec07b4afb5db40957c77/agents/README.md",
+      "repository": "ShantiDraconis/m-core-p-vs-np",
+      "ref": "3146796d9bd702d5d9b6ec07b4afb5db40957c77",
+      "path": "agents/README.md",
+      "sha": "4333d933fdc32abacc1855985141d71ee5ef5875",
+      "content": "# ATK Agent Swarm\n\nThis directory defines autonomous missions for the P-vs-NP formalization pipeline.\n\n## Global invariant\n\nEvery agent must iterate:\n\nINSPECT -> IMPLEMENT -> BUILD -> TEST -> DIAGNOSE -> FIX -> REBUILD\n\nDo not stop on an intermediate compiler/test error.\n\nTerminal states are only:\n- GREEN\n- GREEN/FROZEN/CERTIFIED\n- OPEN_MATH\n- RED_BLOCKED\n\nNever obtain GREEN with `sorry`, `admit`, `sorryAx`, a newly introduced axiom that states the missing result, fabricated CI evidence, fabricated SHAs/runs, or by replacing a required physical implementation with an abstract interface.\n\nPreserve previously GREEN/FROZEN/CERTIFIED checkpoints unless a concrete incompatibility is demonstrated.\n\nThe literal fixed-point G2.1 route is CLOSED_BY_FALSIFICATION and must not be reopened.\n\n## Dependency DAG\n\n01 T1 Physical Verifier -> 02 T1 Machine Construction\n03 T5-A1 + 04 T5-A2 -> 05 T5-A3\n02 + 04/05 -> 06 Self-Code / Universal Witness\n06 -> 07 G21 / P02\n02 + 07 -> 08 Final External\n09 Audit/Freeze/Certify validates any GREEN artifact\n00 Orchestrator coordinates the whole DAG\n\n## Activation\n\nUse the GitHub Actions workflow `ATK Agent Mission` and choose an agent id 00-09.\nEach run creates its own `agent/<id>-<run-id>` branch, executes the selected mission, commits changes, and pushes the branch.\n\nRequired repository secret:\n- `OPENAI_API_KEY`\n\nThe workflow deliberately does not merge to main automatically. Promotion into a certified lane must pass the audit agent and existing CI.\n",
+      "status": "RECOVERED_UNVERIFIED"
+    },
+    {
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/08cb5942aaa507c8ec121473e663a122fe97c9bc/open-math/i3-tristable/I3_FREEZE_CERTIFICATE.md",
+      "repository": "ShantiDraconis/M-Core",
+      "ref": "08cb5942aaa507c8ec121473e663a122fe97c9bc",
+      "path": "open-math/i3-tristable/I3_FREEZE_CERTIFICATE.md",
+      "sha": "f9eff82fd645c9c74ed02d195fbea3135765c8de",
+      "content": "# I3 / I-Enriched Freeze Certificate\n\nStatus: FROZEN\n\nSource SHA: db7b110116551e19104ac5b1ccfaf2c483878382\nVerification run: 36174745112\nWorkflow: I3 Open Math Audit\nResult: SUCCESS\n\n## Kernel\n- IRegime.lean: GREEN\n- I3Tristable.lean: GREEN\n- IEnriched.lean: GREEN\n\n## Hygiene\nNo sorry, admit, or sorryAx detected in the audited sources.\n\n## Axiom audit\nThe audited terminal theorems report only:\n- propext\n- Classical.choice\n- Quot.sound\n\nNo project-defined/user axiom was reported.\n\n## Scope\nThis freeze certifies only the encoded I3 and I-Enriched theorems at the pinned source SHA.\nIt does not promote any Millennium Prize or global FINAL_EXTERNAL OPEN_MATH claim.\n\n## Promotion\nSOURCE -> BUILD_PENDING -> GREEN -> FROZEN\n\nCERTIFIED requires a certificate artifact pinned to this freeze.\n",
+      "status": "RECOVERED_UNVERIFIED"
+    },
+    {
+      "url": "https://github.com/ShantiDraconis/clay-navier-stokes-statement/blob/28e33a0d781af5a887e90c90145eced2c9daa531/ClayNavierStokes/Audit.lean",
+      "repository": "ShantiDraconis/clay-navier-stokes-statement",
+      "ref": "28e33a0d781af5a887e90c90145eced2c9daa531",
+      "path": "ClayNavierStokes/Audit.lean",
+      "sha": "93ba1b63d91babd6372d75d4ad8b443fc730000f",
+      "content": "import ClayNavierStokes.Statement\n\n/-!\n# Auditoria de axiomas\n\nCada `#guard_msgs` fixa a saída de `#print axioms`. Se aparecer qualquer axioma diferente\n(inclusive `sorryAx`), a compilação falha.\n\n`Classical.choice`, quando aparece, vem do Mathlib: `#print axioms Real` já dá\n`[propext, Classical.choice, Quot.sound]` (idem `ℂ`, `Polynomial ℕ`, `Turing.TM2`).\n-/\n\n/-- info: 'ClayNavierStokes.ClayA' depends on axioms: [propext, Classical.choice, Quot.sound] -/\n#guard_msgs in #print axioms ClayNavierStokes.ClayA\n\n/-- info: 'ClayNavierStokes.ClayB' depends on axioms: [propext, Classical.choice, Quot.sound] -/\n#guard_msgs in #print axioms ClayNavierStokes.ClayB\n\n/-- info: 'ClayNavierStokes.ClayC' depends on axioms: [propext, Classical.choice, Quot.sound] -/\n#guard_msgs in #print axioms ClayNavierStokes.ClayC\n\n/-- info: 'ClayNavierStokes.ClayD' depends on axioms: [propext, Classical.choice, Quot.sound] -/\n#guard_msgs in #print axioms ClayNavierStokes.ClayD\n\n/-- info: 'ClayNavierStokes.zero_solves' depends on axioms: [propext, Classical.choice, Quot.sound] -/\n#guard_msgs in #print axioms ClayNavierStokes.zero_solves\n\n/-- info: 'ClayNavierStokes.A_or_C' depends on axioms: [propext, Classical.choice, Quot.sound] -/\n#guard_msgs in #print axioms ClayNavierStokes.A_or_C\n",
+      "status": "RECOVERED_UNVERIFIED"
+    },
+    {
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/08cb5942aaa507c8ec121473e663a122fe97c9bc/open-math/i3-tristable/I3_EXTERNAL_CERTIFICATE.md",
+      "repository": "ShantiDraconis/M-Core",
+      "ref": "08cb5942aaa507c8ec121473e663a122fe97c9bc",
+      "path": "open-math/i3-tristable/I3_EXTERNAL_CERTIFICATE.md",
+      "sha": "9f4fd912be0d7d032ed9fc50c0a015ad179fb429",
+      "content": "# I3 / I-Enriched External Certificate\n\nStatus: EXTERNAL_CERTIFICATE_ISSUED\nCertificate type: SCOPED_KERNEL_VERIFIED_EXTERNAL_CERTIFICATE\n\nCertified artifact SHA: 151f77369d4f4fb245502fec51ca717f32ea54b8\nFreeze artifact SHA: ec7446854b4cdb80a487c097630927f702983f43\nAudited source SHA: db7b110116551e19104ac5b1ccfaf2c483878382\nVerification run: 36174745112\nVerification result: SUCCESS\n\n## Verified chain\nSOURCE -> BUILD_PENDING -> GREEN -> FROZEN -> CERTIFIED -> EXTERNAL_CERTIFICATE_ISSUED\n\n## Verified scope\n- I-family regime constructors used by this lane.\n- I3 primitive cube-root formalization.\n- I-Enriched local-limit representation.\n- Kernel verification of the audited terminal theorems.\n- Hygiene audit with no sorry, admit, or sorryAx in the audited sources.\n\n## Axiom footprint\nLean reported:\n- propext\n- Classical.choice\n- Quot.sound\n\nNo project-defined/user axiom was reported by the audit.\n\n## Fail-closed boundary\nThis is a scoped external certificate for the I3 / I-Enriched formalization only.\nIt does not close or alter any Millennium Prize problem, global FINAL_EXTERNAL certificate, or unrelated OPEN_MATH endpoint.\nIt does not define 0/0 as an ordinary real or complex number.\n",
+      "status": "RECOVERED_UNVERIFIED"
+    },
+    {
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/08cb5942aaa507c8ec121473e663a122fe97c9bc/atk-kernel/audits/AuditoriaAxiomas.lean",
+      "repository": "ShantiDraconis/M-Core",
+      "ref": "08cb5942aaa507c8ec121473e663a122fe97c9bc",
+      "path": "atk-kernel/audits/AuditoriaAxiomas.lean",
+      "sha": "8ceeacc75531cad10e2f7603e63d44b36b2a5132",
+      "content": "import Lean\n\n/-!\n# Auditoria de axiomas do `ATK` (meta-programa; não faz parte da biblioteca certificada)\n\n`#auditoria_atk` percorre toda constante importada cujo nome começa com `ATK` e, para cada\nteorema, imprime uma linha separada por tabulação\n\n    TEOREMA <OK|PROIBIDO> <nome> <axiomas>\n\nusando `Lean.collectAxioms` (a mesma travessia de `#print axioms`). Imprime também toda\ndeclaração `axiom` sob `ATK` e uma linha de resumo. Permitidos: `propext`, `Classical.choice`,\n`Quot.sound`. Qualquer outro (incluindo `sorryAx` e `Lean.ofReduceBool`) é PROIBIDO.\n\nUso: um arquivo-driver que importa os módulos a auditar, depois `import audits.AuditoriaAxiomas`\n(ou este arquivo compilado à parte) e o comando `#auditoria_atk`. Ver `scripts/status_calculado.py`.\n-/\n\nopen Lean Elab Command\n\ndef atkPermitidos : List Name := [``propext, ``Classical.choice, ``Quot.sound]\n\nelab \"#auditoria_atk\" : command => do\n  let env ← getEnv\n  let mut tms : Array (String × List Name) := #[]\n  let mut axs : Array String := #[]\n  for (n, ci) in env.constants.map₁.toList do\n    if (`ATK).isPrefixOf n && !n.isInternal then\n      match ci with\n      | .thmInfo _ =>\n          let a ← liftCoreM <| Lean.collectAxioms n\n          tms := tms.push (n.toString, a.toList)\n      | .axiomInfo _ => axs := axs.push n.toString\n      | _ => pure ()\n  let ord := tms.qsort (fun a b => a.1 < b.1)\n  let mut ok := 0\n  let mut bad := 0\n  for (n, a) in ord do\n    let proib := a.filter (fun x => !atkPermitidos.contains x)\n    if proib.isEmpty then ok := ok + 1 else bad := bad + 1\n    IO.println s!\"TEOREMA\\t{if proib.isEmpty then \"OK\" else \"PROIBIDO\"}\\t{n}\\t{a}\"\n  for x in axs.qsort (· < ·) do\n    IO.println s!\"AXIOMA_ATK\\t{x}\"\n  IO.println s!\"RESUMO\\tteoremas={ord.size}\\tok={ok}\\tproibidos={bad}\\taxiomas_atk={axs.size}\"\n",
+      "status": "RECOVERED_UNVERIFIED"
+    }
+  ],
+  "complete": false
+}
