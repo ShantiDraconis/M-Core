@@ -2051,7 +2051,7 @@
     "new_kernel_certificates": 0,
     "certified_problems": 0,
     "branch_search_exhaustive": false,
-    "next": "Add exact #check/type assertions and axiom allowlist for minimal RH external and MW targets; run real pinned kernel only after validating deployment configuration",
+    "next": "Run TARGET_SHA=<commit> GATE_MODE=selftest,minimal bash atk-kernel/gate/run_targets.sh once (local or Railway with RAILWAY_DOCKERFILE_PATH=atk-kernel/gate/Dockerfile); accept only a certificate with 4 certified targets and expected_sources_sha256; then GATE_MODE=candidates separately for the BSD module",
     "final_root": null,
     "execution_policy": "Preserve, recover, integrate, demonstrate, compile, certify, close, publish, index; terminal values only from genuine audited evidence; no arbitrary parameter assignments.",
     "gate_hardening": {
@@ -2088,6 +2088,32 @@
         "railway_latest_status": "CRASHED",
         "new_deployment": false
       }
+    },
+    "targeted_check_019": {
+      "batch": "docs/FINAL_ROOT_BATCH_019.json",
+      "target_pin": "docs/FINAL_ROOT_TARGET_PIN.json",
+      "runner": "atk-kernel/gate/run_targets.sh",
+      "type_assertions": "atk-kernel/gate/MinimalTargets.lean",
+      "targets": [
+        "riemannHypothesis",
+        "ATK.Terminal.RH.produtor_vazio",
+        "ATK.MordellWeilGeral.mordellWeil",
+        "ATK.NSCriterio.criterio"
+      ],
+      "experimental_separate": "atk-kernel/gate/candidates.txt (GATE_MODE=candidates, non-blocking)",
+      "negative_controls": {
+        "command": "bash atk-kernel/gate/test/mock_test.sh",
+        "passes": 25,
+        "fails": 0,
+        "scope": "mock lean/lake, exact script bytes, control flow only"
+      },
+      "expected_sources_sha256": "1042a6009e0f57c41f710edc45e5abcd9bf20803dd4b419b7a32f185b6bff31f",
+      "recovered_by_type": {
+        "nsB3": "ATK.NSCriterio.criterio (closed term; previous-pin audit OK)"
+      },
+      "coordinator": "Shanti Draconis located (Millennium AGENTS.md, agents-orchestrator.yml); not invocable here; its verify handler is a placeholder, so its output is never evidence",
+      "kernel_run": false,
+      "certificate_issued": false
     }
   },
   "master_protocol_017": {

@@ -69,5 +69,23 @@
     "build obligation graph",
     "verify exact statements and compile"
   ],
-  "deployment_authorized_by_this_manifest": false
+  "deployment_authorized_by_this_manifest": false,
+  "runtime_check_2026_12_12": {
+    "located": [
+      "Millennium@2eba2b1:AGENTS.md",
+      "agents/01-orchestrator.md",
+      ".github/workflows/agents-orchestrator.yml",
+      "python/os/orchestrator_engine.py"
+    ],
+    "workflow_runs": 0,
+    "invocable": false,
+    "blockers": [
+      "Actions startup_failure account-wide",
+      "private repository: dispatch uses paid minutes and needs the owner's authorization",
+      "engine verify/build handlers are placeholders returning 'Verified <target>'"
+    ],
+    "runtime_verified": false,
+    "duplicate_created": false,
+    "evidence_policy": "orchestrator output is never certification; only the Lean kernel through atk-kernel/gate/run_targets.sh or the CI audit"
+  }
 }

@@ -1,0 +1,247 @@
+{
+ "schema": "final-root.batch.v1",
+ "batch": "019",
+ "date": "2026-12-12",
+ "resume_from": {
+  "index": "docs/FINAL_ROOT_RECOVERY_INDEX.json closure_checkpoint_002",
+  "queue": "docs/FINAL_ROOT_RESIDUAL_WORK_QUEUE.json",
+  "head": "3436236"
+ },
+ "target": "docs/FINAL_ROOT_TARGET_PIN.json",
+ "gate": {
+  "reproduction_gate": {
+   "path": "scripts/kernel_gate_pinned.sh",
+   "blob": "4858db50dd5d9ff9c0db34b3092c21bb59c163d9",
+   "marker": "REPRODUCTION_BUILD_PASSED attests compilation only",
+   "limits": [
+    "builds the whole project before the targets",
+    "no theorem presence, exact type or axiom check",
+    "a failure of the experimental BSD module withholds the marker for RH and Mordell-Weil"
+   ]
+  },
+  "targeted_check": {
+   "path": "atk-kernel/gate/run_targets.sh",
+   "adds": [
+    "exact-type assertions (gate/MinimalTargets.lean)",
+    "transitive axiom allowlist (gate/check_gate.py)",
+    "expected-theorem presence",
+    "origin check of riemannHypothesis",
+    "certificate only on exit 0",
+    "per-run log directory",
+    "no lake update fallback",
+    "experimental modules only in GATE_MODE=candidates, non-blocking"
+   ],
+   "same_source_checks_as_reproduction_gate": [
+    "TARGET_SHA",
+    "clean tracked tree",
+    "pins before and after each step"
+   ]
+  },
+  "negative_controls": {
+   "method": "mock lean/lake in fresh git fixtures; exact bytes of both scripts; control flow only, not kernel evidence",
+   "command": "bash atk-kernel/gate/test/mock_test.sh",
+   "passes": 25,
+   "fails": 0,
+   "cases": [
+    {
+     "script": "pinned",
+     "case": "all pass",
+     "verdict": "PASS",
+     "observed": "exit=0 marker=1 lake_update=0"
+    },
+    {
+     "script": "pinned",
+     "case": "lake build fails",
+     "verdict": "PASS",
+     "observed": "exit=1 marker=0 lake_update=0"
+    },
+    {
+     "script": "pinned",
+     "case": "manifest changed during build",
+     "verdict": "PASS",
+     "observed": "exit=1 marker=0 lake_update=0"
+    },
+    {
+     "script": "pinned",
+     "case": "cache fails",
+     "verdict": "PASS",
+     "observed": "exit=1 marker=0 lake_update=0"
+    },
+    {
+     "script": "pinned",
+     "case": "RH module fails",
+     "verdict": "PASS",
+     "observed": "exit=1 marker=0 lake_update=0"
+    },
+    {
+     "script": "pinned",
+     "case": "MordellWeilGeral fails",
+     "verdict": "PASS",
+     "observed": "exit=1 marker=0 lake_update=0"
+    },
+    {
+     "script": "pinned",
+     "case": "BSD candidate fails (blocks all)",
+     "verdict": "PASS",
+     "observed": "exit=1 marker=0 lake_update=0"
+    },
+    {
+     "script": "pinned",
+     "case": "TARGET_SHA differs",
+     "verdict": "PASS",
+     "observed": "exit=1 marker=0 lake_update=0"
+    },
+    {
+     "script": "pinned",
+     "case": "tracked tree dirty",
+     "verdict": "PASS",
+     "observed": "exit=1 marker=0 lake_update=0"
+    },
+    {
+     "script": "targets",
+     "case": "selftest only",
+     "verdict": "PASS",
+     "observed": "exit=0 cert=0 lake_update=0"
+    },
+    {
+     "script": "targets",
+     "case": "selftest,minimal all pass",
+     "verdict": "PASS",
+     "observed": "exit=0 cert=1 lake_update=0 minimal=True certified=4 candidates=[]"
+    },
+    {
+     "script": "targets",
+     "case": "lake build fails",
+     "verdict": "PASS",
+     "observed": "exit=1 cert=0 lake_update=0  GATE_FAIL: lake build failed (minimal targets)"
+    },
+    {
+     "script": "targets",
+     "case": "manifest changed during build",
+     "verdict": "PASS",
+     "observed": "exit=1 cert=0 lake_update=0  GATE_FAIL: manifest changed during build"
+    },
+    {
+     "script": "targets",
+     "case": "pin differs at start",
+     "verdict": "PASS",
+     "observed": "exit=1 cert=0 lake_update=0  GATE_FAIL: tracked files differ from d14fea549ecdc0c204d49a90dc98e514c8f9b050"
+    },
+    {
+     "script": "targets",
+     "case": "cache fails (no update fallback)",
+     "verdict": "PASS",
+     "observed": "exit=1 cert=0 lake_update=0  GATE_FAIL: Mathlib cache download failed (no lake update fallback)"
+    },
+    {
+     "script": "targets",
+     "case": "expected theorem missing",
+     "verdict": "PASS",
+     "observed": "exit=1 cert=0 lake_update=0  GATE_FAIL: axiom or presence check failed (minimal)"
+    },
+    {
+     "script": "targets",
+     "case": "sorryAx in transitive axioms",
+     "verdict": "PASS",
+     "observed": "exit=1 cert=0 lake_update=0  GATE_FAIL: axiom or presence check failed (minimal)"
+    },
+    {
+     "script": "targets",
+     "case": "exact-type assertion fails",
+     "verdict": "PASS",
+     "observed": "exit=1 cert=0 lake_update=0  GATE_FAIL: gate/MinimalTargets.lean does not compile (type mismatch or error)"
+    },
+    {
+     "script": "targets",
+     "case": "lean accepts a type error",
+     "verdict": "PASS",
+     "observed": "exit=1 cert=0 lake_update=0  GATE_FAIL: selftest: a type error compiled"
+    },
+    {
+     "script": "targets",
+     "case": "TARGET_SHA differs",
+     "verdict": "PASS",
+     "observed": "exit=1 cert=0 lake_update=0  GATE_FAIL: source 60d8ea82e82ccebeed95a715cd7c303877555698 is not TARGET_SHA 0000000000000000000000000000000000000000"
+    },
+    {
+     "script": "targets",
+     "case": "tracked tree dirty",
+     "verdict": "PASS",
+     "observed": "exit=1 cert=0 lake_update=0  GATE_FAIL: tracked files differ from 60d8ea82e82ccebeed95a715cd7c303877555698"
+    },
+    {
+     "script": "targets",
+     "case": "no .git, no source commit",
+     "verdict": "PASS",
+     "observed": "exit=1 cert=0 lake_update=0  GATE_FAIL: source commit unknown ('')"
+    },
+    {
+     "script": "targets",
+     "case": "unknown mode",
+     "verdict": "PASS",
+     "observed": "exit=1 cert=0 lake_update=0  GATE_FAIL: unknown GATE_MODE step: fast"
+    },
+    {
+     "script": "targets",
+     "case": "minimal with candidates",
+     "verdict": "PASS",
+     "observed": "exit=0 cert=1 lake_update=0 minimal=True certified=4 candidates=['CERTIFIED']"
+    },
+    {
+     "script": "targets",
+     "case": "candidate fails, minimal intact",
+     "verdict": "PASS",
+     "observed": "exit=0 cert=1 lake_update=0 minimal=True certified=4 candidates=['NOT_CERTIFIED']"
+    }
+   ]
+  }
+ },
+ "coordinator": {
+  "name": "Shanti Draconis",
+  "configuration": [
+   "Millennium@2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6:AGENTS.md (registry, 12 agents)",
+   "agents/01-orchestrator.md (system prompt)",
+   ".github/workflows/agents-orchestrator.yml (workflow_dispatch)",
+   "M-Core docs/SHANTIDRACONIS_GLOBAL_COORDINATION.json (status discovery_partial_not_runtime)"
+  ],
+  "invocable_here": false,
+  "workflow_runs": 0,
+  "repository_private": true,
+  "blockers": [
+   "Actions ends in startup_failure account-wide",
+   "dispatch on a private repository uses paid minutes and needs the owner's authorization",
+   "python/os/orchestrator_engine.py verify/build handlers are placeholders that return 'Verified <target>' without checking"
+  ],
+  "consequence": "orchestrator output is never evidence; coordination happens through this index and the work queue; no duplicate agent was created"
+ },
+ "recovered_by_type": {
+  "nsB3": {
+   "term": "ATK.NSCriterio.criterio",
+   "alias": "ATK.ObligationsClosed.B3",
+   "type": "ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS",
+   "field_type": "ATK.Termos.NS.ponteB3 ATK.LigacaoNS.modeloNS",
+   "hypotheses": "none",
+   "previous_evidence": "audits/auditoria_axiomas.tsv OK [propext, Classical.choice, Quot.sound], previous pin v4.34.1",
+   "category": "PROVA_PRÓPRIA",
+   "scope": "bridge only; NS needs nsO3"
+  }
+ },
+ "rejected_by_type": {
+  "ymO8": "ATK.F1YM.vale_no_vacuo holds in modeloVacuo only",
+  "modularidade": "ATK.LigacaoBSDTestes.modularidade_de_continuacao assumes the continuation",
+  "beal/pnp/hodgeO5": "equivalences only"
+ },
+ "certified_this_revision": [],
+ "reused": [
+  "RH: external kernels (Lean FRO and Mathlib Initiative 2026-11-21; independent reproductions of grh-lean@72fead1)",
+  "Mordell-Weil: Railway 2a142953 at c6eb120, Lean v4.34.1 (previous pin)",
+  "nsB3: audits/auditoria_axiomas.tsv (previous pin)"
+ ],
+ "first_blocker": "no Lean kernel execution at the current pin is available: GitHub Actions startup_failure account-wide; Railway latest deployment CRASHED and no new deployment authorized; this workspace has no Lean toolchain and no network for installing one",
+ "next_command": {
+  "local": "git clone https://github.com/ShantiDraconis/M-Core && cd M-Core && git checkout <gate commit> && TARGET_SHA=<gate commit> GATE_MODE=selftest,minimal bash atk-kernel/gate/run_targets.sh",
+  "railway": "service from M-Core main, RAILWAY_DOCKERFILE_PATH=atk-kernel/gate/Dockerfile, TARGET_SHA=<deployed commit>, GATE_MODE=selftest,minimal (one deployment; BSD candidate later with GATE_MODE=candidates)",
+  "acceptance": "certificate.json with minimal.passed=true, certified = 4 theorems, sources_sha256 = expected_sources_sha256 of the target pin, pin_sha256 = gate/PIN.sha256"
+ },
+ "final_root": null
+}

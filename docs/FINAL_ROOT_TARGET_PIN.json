@@ -1,0 +1,207 @@
+{
+ "schema": "final-root.target-pin.v1",
+ "code_sha": "25234e6dadbafef967406fc6e296374f654f0b1b",
+ "lean_toolchain": "leanprover/lean4:v4.35.0",
+ "pin_files_sha256": {
+  "lakefile.toml": "c353042a943403e217b3b8ef935b38f6a95176c903f56eb3b23ac0bad14967af",
+  "lake-manifest.json": "e483ded8f615ab603fef064576301a4db0aeaec822e0bc7b55cf861cbb712bab",
+  "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+ },
+ "manifest": [
+  {
+   "name": "mathlib",
+   "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+   "url": "https://github.com/leanprover-community/mathlib4"
+  },
+  {
+   "name": "GRH",
+   "rev": "72fead102f663d5c7a407964a13dc0cf9d977207",
+   "url": "https://github.com/lsernau/grh-lean"
+  },
+  {
+   "name": "plausible",
+   "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+   "url": "https://github.com/leanprover-community/plausible"
+  },
+  {
+   "name": "LeanSearchClient",
+   "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+   "url": "https://github.com/leanprover-community/LeanSearchClient"
+  },
+  {
+   "name": "importGraph",
+   "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+   "url": "https://github.com/leanprover-community/import-graph"
+  },
+  {
+   "name": "proofwidgets",
+   "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+   "url": "https://github.com/leanprover-community/ProofWidgets4"
+  },
+  {
+   "name": "aesop",
+   "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+   "url": "https://github.com/leanprover-community/aesop"
+  },
+  {
+   "name": "Qq",
+   "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+   "url": "https://github.com/leanprover-community/quote4"
+  },
+  {
+   "name": "batteries",
+   "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+   "url": "https://github.com/leanprover-community/batteries"
+  },
+  {
+   "name": "Cli",
+   "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+   "url": "https://github.com/leanprover/lean4-cli"
+  }
+ ],
+ "spec": "ATK.ClosedMathReal.Lacunas H Y (14 fields); faithful specification ATK.FinalRootSpec.SReal",
+ "categories": {
+  "PROVA_PRÓPRIA": "proof inside the account",
+  "PROVA_EXTERNA": "proof imported from outside the account",
+  "PONTE": "published theorem not formalized here",
+  "EVIDÊNCIA_FINITA": "finite computation, never a proof of the universal statement",
+  "PRODUTOR_ABERTO": "open mathematics, no candidate"
+ },
+ "rule": "a category never promotes another; types listed as declared, elaborated types are printed by the gate",
+ "obligations": [
+  {
+   "field": "rh",
+   "declared_type": "ATK.Termos.RH.produtor := IsEmpty ATK.ForaDaLinha.ZeroFora",
+   "model": "Mathlib riemannZeta (official RiemannHypothesis)",
+   "candidate": "ATK.Terminal.RH.produtor_vazio := riemann_iff_vazio.mp riemannHypothesis",
+   "category": "PROVA_EXTERNA",
+   "first_open_dependency": "kernel build of ATK.Terminal.RH at this pin (imports GRH Main)",
+   "note": "O1 via imported proof; does not count as an independent proof of RH"
+  },
+  {
+   "field": "beal",
+   "declared_type": "ATK.Termos.Beal.produtor := ATK.BealFermatDescent.ExclusaoResidualDescida",
+   "model": "ℕ, official Beal statement (beal_incondicional, unconditional)",
+   "candidate": null,
+   "category": "EVIDÊNCIA_FINITA",
+   "first_open_dependency": "ExclusaoResidualDescida itself (equivalent to Beal); window 3..200 coverage 64.39% under published theorems is finite evidence, not proof",
+   "note": "only equivalences found by type search (descida_iff_*, *_obrigacao_iff): reformulations"
+  },
+  {
+   "field": "nsB3",
+   "declared_type": "ATK.Termos.NS.ponteB3 modeloNS := EnstrophyBlowupCriterion modeloNS",
+   "model": "LigacaoNS.modeloNS (Clay (A), genuine)",
+   "candidate": "ATK.NSCriterio.criterio (alias ATK.ObligationsClosed.B3), closed term, no hypotheses",
+   "category": "PROVA_PRÓPRIA",
+   "first_open_dependency": "kernel build at this pin (previous evidence: audits/auditoria_axiomas.tsv OK, only propext/Classical.choice/Quot.sound, previous pin v4.34.1)",
+   "note": "closes the bridge only; nsO3 (a priori enstrophy bound) stays open, so NS is not closed"
+  },
+  {
+   "field": "nsO3",
+   "declared_type": "ATK.Termos.NS.produtorO3 modeloNS := EnstrophyAPrioriBound modeloNS",
+   "model": "LigacaoNS.modeloNS (Clay (A), genuine)",
+   "candidate": null,
+   "category": "PRODUTOR_ABERTO",
+   "first_open_dependency": "the a priori enstrophy bound itself (with B3 equivalent to Clay (A))",
+   "note": ""
+  },
+  {
+   "field": "pnp",
+   "declared_type": "ATK.Termos.PNP.produtorO4 modeloPNP SAT := SATNotInP",
+   "model": "ModeloPNP.modeloPNP over Turing.FinTM2 (genuine)",
+   "candidate": null,
+   "category": "PRODUTOR_ABERTO",
+   "first_open_dependency": "SAT ∉ P itself (lacuna_pnp_iff: equivalent to P ≠ NP)",
+   "note": "only equivalences found by type search (descida_iff_*, *_obrigacao_iff): reformulations"
+  },
+  {
+   "field": "modularidade",
+   "declared_type": "ATK.LigacaoBSD.Modularidade := ∀ E/ℚ elliptic, ∃ F, Continuacao E F ∧ analyticOrderAt F 1 ≠ ⊤",
+   "model": "WeierstrassCurve ℚ, LSeries (Mathlib)",
+   "candidate": null,
+   "category": "PONTE",
+   "first_open_dependency": "modularity of every E/ℚ (Wiles, Taylor–Wiles, BCDT) giving the entire continuation of L(E,s)",
+   "note": "ATK.LigacaoBSDTestes.modularidade_de_continuacao takes the continuation as hypothesis: transport, not a fill"
+  },
+  {
+   "field": "mordellWeil",
+   "declared_type": "ATK.LigacaoBSD.MordellWeil := ∀ E/ℚ elliptic, postoMW E ≠ ⊤",
+   "model": "WeierstrassCurve ℚ, E.toAffine.Point (Mathlib)",
+   "candidate": "ATK.MordellWeilGeral.mordellWeil := BSDInvariantes.mordellWeil_of_fraco mordellWeilFraco",
+   "category": "PROVA_PRÓPRIA",
+   "first_open_dependency": "kernel build at this pin (previous evidence: Railway c6eb120 under Lean v4.34.1)",
+   "note": "closes the bridge only; does not close BSD"
+  },
+  {
+   "field": "bsdB6",
+   "declared_type": "ATK.Termos.BSD.ponteB6 modeloCompleto := GrossZagierKolyvagin",
+   "model": "BSDRefinada.modeloCompleto (genuine)",
+   "candidate": null,
+   "category": "PONTE",
+   "first_open_dependency": "Gross–Zagier and Kolyvagin (Heegner points, Euler systems)",
+   "note": ""
+  },
+  {
+   "field": "bsdO6",
+   "declared_type": "ATK.Termos.BSD.produtorO6 modeloCompleto := RankOpen",
+   "model": "BSDRefinada.modeloCompleto (genuine)",
+   "candidate": null,
+   "category": "PRODUTOR_ABERTO",
+   "first_open_dependency": "BSD rank part for analytic rank ≥ 2",
+   "note": ""
+  },
+  {
+   "field": "bsdO7",
+   "declared_type": "ATK.Termos.BSD.produtorO7 modeloCompleto := RefinedOpen",
+   "model": "BSDRefinada.modeloCompleto (genuine)",
+   "candidate": null,
+   "category": "PRODUTOR_ABERTO",
+   "first_open_dependency": "refined BSD formula (finiteness of Sha and the identity)",
+   "note": ""
+  },
+  {
+   "field": "hodgeB5",
+   "declared_type": "ATK.Termos.Hodge.ponteB5 H := KnownCases H",
+   "model": "H : HodgeModel (parameter; official only relative to analytification, Hodge decomposition, cycle class)",
+   "candidate": null,
+   "category": "PONTE",
+   "first_open_dependency": "Lefschetz (1,1) on the model; the three constructions are absent from Mathlib",
+   "note": ""
+  },
+  {
+   "field": "hodgeO5",
+   "declared_type": "ATK.Termos.Hodge.produtorO5 H := MiddleCodimension H",
+   "model": "H : HodgeModel (parameter)",
+   "candidate": null,
+   "category": "PRODUTOR_ABERTO",
+   "first_open_dependency": "Hodge conjecture in middle codimension",
+   "note": "only equivalences found by type search (descida_iff_*, *_obrigacao_iff): reformulations"
+  },
+  {
+   "field": "ymB7",
+   "declared_type": "ATK.Termos.YM.ponteB7 Y := OSReconstruction Y",
+   "model": "Y : YMModel (parameter; correspondence criterion undefined in the Clay text)",
+   "candidate": null,
+   "category": "PONTE",
+   "first_open_dependency": "Osterwalder–Schrader reconstruction on the model",
+   "note": ""
+  },
+  {
+   "field": "ymO8",
+   "declared_type": "ATK.Termos.YM.produtorO8 Y := ConstructiveYM4D Y",
+   "model": "Y : YMModel (parameter)",
+   "candidate": null,
+   "category": "PRODUTOR_ABERTO",
+   "first_open_dependency": "constructive 4D Yang–Mills with mass gap",
+   "note": "ATK.F1YM.vale_no_vacuo proves ConstructiveYM4D only for modeloVacuo (vacuous model); not admissible for the field"
+  }
+ ],
+ "code_sha_note": "ATK sources, lakefile, manifest and toolchain unchanged from 25234e6 through the gate commit; a run is valid for this target when its certificate reports expected_sources_sha256 and pin_sha256 below",
+ "expected_sources_sha256": "1042a6009e0f57c41f710edc45e5abcd9bf20803dd4b419b7a32f185b6bff31f",
+ "expected_sources_sha256_method": "sha256 over path NUL bytes for sorted ATK/**/*.lean, ATK.lean and gate/* files (run_targets.sh write_certificate)",
+ "type_search": {
+  "method": "conclusion type of every theorem in ATK/**/*.lean matched against the 14 field types; closed vs hypotheses; audit status from audits/auditoria_axiomas.tsv",
+  "new_fill": "nsB3 by ATK.NSCriterio.criterio",
+  "scope": "M-Core atk-kernel at 25234e6; other repositories are covered by the 54/263 joined graph only"
+ }
+}

@@ -1,0 +1,214 @@
+#!/usr/bin/env bash
+# Targeted kernel check for the recovered minimal targets, at the pinned toolchain and manifest.
+#
+# This is not a second gate. scripts/kernel_gate_pinned.sh reproduces the whole build and writes
+# REPRODUCTION_BUILD_PASSED, which attests compilation only. This runner builds only the modules
+# the targets need and records, per target, the elaborated type, the transitive axioms, the origin
+# of the proof and the log, at the exact source commit.
+#
+# GATE_MODE is a comma list run in order (default: selftest,minimal):
+#   selftest    core Lean only, no Mathlib: a type error must fail, a sorry must be rejected by the
+#               axiom check, a missing theorem must be rejected; never writes a certificate
+#   minimal     builds ATK.Termos, ATK.Terminal.RH (imports GRH Main), ATK.MordellWeilGeral and
+#               ATK.NSCriterio,
+#               compiles gate/MinimalTargets.lean (exact-type assertions) and checks its axioms
+#   candidates  separate run for experimental modules in gate/candidates.txt; reported per theorem,
+#               never blocks and never promotes an obligation (conditional transports)
+#
+# Same source checks as kernel_gate_pinned.sh: TARGET_SHA (optional) must equal the source commit,
+# which is HEAD when .git is present (the tracked tree must then be clean), otherwise
+# RAILWAY_GIT_COMMIT_SHA or SOURCE_COMMIT. No `lake update` fallback.
+# Exit 0 only if every blocking mode passes; any failure exits 1 and removes the certificate.
+# Each run writes to gate/runs/<UTC timestamp>-<pid>/; earlier runs are never touched.
+set -Eeuo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+ROOT="$PWD"
+MODES="${GATE_MODE:-selftest,minimal}"
+RUN_ID="$(date -u +%Y%m%dT%H%M%SZ)-$$"
+OUT="$ROOT/gate/runs/$RUN_ID"
+mkdir -p "$OUT"
+exec > >(tee -a "$OUT/gate.log") 2>&1
+TEE_PID=$!
+CERT="$OUT/certificate.json"
+MIN_OK=""
+CAND_RUN=""
+PREPARED=""
+
+fail() {
+  echo "GATE_FAIL: $*"
+  rm -f "$CERT"
+  echo "KERNEL_GATE_EXIT=1"
+  exit 1
+}
+trap 'exec >&- 2>&-; wait "$TEE_PID" 2>/dev/null || true' EXIT
+trap 'fail "unexpected failure at line $LINENO: $BASH_COMMAND"' ERR
+
+HAS_GIT=""
+if git -C "$ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  HAS_GIT=1
+  SRC="$(git -C "$ROOT" rev-parse HEAD)"
+else
+  SRC="${RAILWAY_GIT_COMMIT_SHA:-${SOURCE_COMMIT:-}}"
+fi
+
+check_source() {
+  [[ "$SRC" =~ ^[0-9a-f]{40}$ ]] || fail "source commit unknown ('$SRC')"
+  [ -z "${TARGET_SHA:-}" ] || [ "$SRC" = "$TARGET_SHA" ] || fail "source $SRC is not TARGET_SHA $TARGET_SHA"
+  if [ -n "$HAS_GIT" ]; then
+    [ "$(git -C "$ROOT" rev-parse HEAD)" = "$SRC" ] || fail "HEAD moved during the run"
+    [ -z "$(git -C "$ROOT" status --porcelain --untracked-files=no)" ] || fail "tracked files differ from $SRC"
+  fi
+}
+
+check_pin() {
+  sha256sum --quiet -c gate/PIN.sha256 || fail "$1"
+  check_source
+}
+
+selftest() {
+  echo "== selftest (core Lean, no Mathlib)"
+  local rc=0
+  lean gate/selftest/TypeError.lean >"$OUT/selftest_typeerror.log" 2>&1 || rc=$?
+  [ "$rc" -ne 0 ] || fail "selftest: a type error compiled"
+  echo "selftest: type error rejected by lean (exit $rc)"
+  lean gate/selftest/UsesSorry.lean >"$OUT/selftest_sorry.log" 2>&1 || fail "selftest: lean failed on a file that only uses sorry"
+  rc=0
+  python3 gate/check_gate.py "$OUT/selftest_sorry.log" gate/selftest/expected_sorry.txt >"$OUT/selftest_sorry_check.log" 2>&1 || rc=$?
+  cat "$OUT/selftest_sorry_check.log"
+  [ "$rc" -ne 0 ] || fail "selftest: a proof using sorry passed the axiom check"
+  echo "selftest: sorryAx rejected by check_gate (exit $rc)"
+  rc=0
+  python3 gate/check_gate.py "$OUT/selftest_typeerror.log" gate/selftest/expected_typeerror.txt >/dev/null 2>&1 || rc=$?
+  [ "$rc" -ne 0 ] || fail "selftest: a missing theorem passed the presence check"
+  echo "selftest: missing theorem rejected by check_gate (exit $rc)"
+  [ ! -e "$CERT" ] || fail "selftest: a certificate exists"
+  echo "SELFTEST=PASS"
+}
+
+prepare() {
+  [ -z "$PREPARED" ] || return 0
+  check_pin "pin or manifest differs from gate/PIN.sha256"
+  lean --version | tee "$OUT/toolchain.txt"
+  lake exe cache get 2>&1 | tee "$OUT/cache.log" || fail "Mathlib cache download failed (no lake update fallback)"
+  check_pin "manifest changed while fetching dependencies"
+  PREPARED=1
+}
+
+origin_check() {
+  if grep -rEnq '^\s*(theorem|lemma|def|abbrev|axiom|opaque)\s+(_root_\.)?riemannHypothesis\b' ATK; then
+    fail "ATK declares riemannHypothesis itself"
+  fi
+  echo "origin: ATK declares no riemannHypothesis; the constant can only come from GRH (Main)" | tee "$OUT/origin.txt"
+  grep -n '^\s*\(name\|rev\|subDir\)' lakefile.toml | tee -a "$OUT/origin.txt"
+}
+
+minimal() {
+  echo "== minimal: RH (imported proof), Mordell-Weil and NS B3 (own proofs)"
+  prepare
+  origin_check
+  lake build ATK.Termos ATK.Terminal.RH ATK.MordellWeilGeral ATK.NSCriterio 2>&1 | tee "$OUT/build_minimal.log" | tail -40 \
+    || fail "lake build failed (minimal targets)"
+  check_pin "manifest changed during build"
+  local rc=0
+  lake env lean gate/MinimalTargets.lean >"$OUT/audit_minimal.log" 2>&1 || rc=$?
+  cat "$OUT/audit_minimal.log"
+  [ "$rc" -eq 0 ] || fail "gate/MinimalTargets.lean does not compile (type mismatch or error)"
+  python3 gate/check_gate.py "$OUT/audit_minimal.log" gate/expected_minimal.txt | tee "$OUT/check_minimal.log" \
+    || fail "axiom or presence check failed (minimal)"
+  MIN_OK=1
+}
+
+candidates() {
+  echo "== candidates (non-blocking; a pass certifies the stated implication only)"
+  prepare
+  local file thm tag rc
+  : >"$OUT/candidates.tsv"
+  while read -r file thm || [ -n "$file" ]; do
+    case "$file" in ''|'#'*) continue ;; esac
+    tag="$(basename "$file" .lean)"
+    rc=0
+    lake env lean "$file" >"$OUT/candidate_${tag}.log" 2>&1 || rc=$?
+    check_pin "manifest changed while checking $file"
+    printf '%s\n' "$thm" >"$OUT/candidate_${tag}.expected"
+    if [ "$rc" -eq 0 ] && python3 gate/check_gate.py "$OUT/candidate_${tag}.log" "$OUT/candidate_${tag}.expected" \
+        >"$OUT/candidate_${tag}.check" 2>&1; then
+      printf '%s\t%s\tCERTIFIED\n' "$file" "$thm" >>"$OUT/candidates.tsv"
+    else
+      printf '%s\t%s\tNOT_CERTIFIED\n' "$file" "$thm" >>"$OUT/candidates.tsv"
+    fi
+  done <gate/candidates.txt
+  cat "$OUT/candidates.tsv"
+  CAND_RUN=1
+}
+
+write_certificate() {
+  RUN_ID="$RUN_ID" SRC="$SRC" MODES="$MODES" MIN_OK="$MIN_OK" OUT="$OUT" TARGET_SHA="${TARGET_SHA:-}" \
+    python3 - "$CERT" <<'PY'
+import glob, hashlib, json, os, re, sys
+out = os.environ["OUT"]
+def read(p):
+    p = os.path.join(out, p)
+    return open(p, encoding="utf-8", errors="replace").read() if os.path.exists(p) else ""
+pins = {}
+for line in open("gate/PIN.sha256"):
+    if line.strip():
+        digest, name = line.split()
+        pins[name] = digest
+h = hashlib.sha256()
+for f in sorted(glob.glob("ATK/**/*.lean", recursive=True)) + ["ATK.lean"] + sorted(glob.glob("gate/*")):
+    if os.path.isfile(f):
+        h.update(f.encode() + b"\0" + open(f, "rb").read())
+types = {
+    "riemannHypothesis": ("RiemannHypothesis", "lsernau/grh-lean Main (PROVA_EXTERNA)"),
+    "ATK.Terminal.RH.produtor_vazio": ("ATK.Termos.RH.produtor", "ATK/Terminal/RH.lean from riemannHypothesis (PROVA_EXTERNA)"),
+    "ATK.MordellWeilGeral.mordellWeil": ("ATK.LigacaoBSD.MordellWeil", "ATK/MordellWeilGeral.lean (PROVA_PRÓPRIA)"),
+    "ATK.NSCriterio.criterio": ("ATK.Termos.NS.ponteB3 ATK.LigacaoNS.modeloNS", "ATK/NSCriterio.lean (PROVA_PRÓPRIA)"),
+}
+certified = []
+for line in read("check_minimal.log").splitlines():
+    m = re.match(r"CERTIFIED\s+(\S+)\s+axioms=(\[.*\])", line)
+    if m:
+        t, o = types.get(m.group(1), (None, None))
+        certified.append({"theorem": m.group(1), "type_asserted": t, "origin": o, "axioms": m.group(2)})
+cands = [dict(zip(("file", "theorem", "verdict"), l.split("\t")))
+         for l in read("candidates.tsv").splitlines() if l.strip()]
+cert = {
+    "schema": "atk-kernel.targeted-certificate.v1",
+    "run_id": os.environ["RUN_ID"],
+    "source_commit": os.environ["SRC"],
+    "target_sha": os.environ["TARGET_SHA"] or None,
+    "sources_sha256": h.hexdigest(),
+    "modes": os.environ["MODES"],
+    "pin_sha256": pins,
+    "toolchain": read("toolchain.txt").strip(),
+    "origin": read("origin.txt").strip(),
+    "minimal": {"passed": bool(os.environ["MIN_OK"]), "certified": certified,
+                "type_assertions": "gate/MinimalTargets.lean"},
+    "candidates": {"results": cands, "scope": "implication as stated; hypotheses not certified"},
+    "logs": sorted(f for f in os.listdir(out) if f.endswith(".log")),
+    "reproduce": f"TARGET_SHA={os.environ['SRC']} GATE_MODE={os.environ['MODES']} bash atk-kernel/gate/run_targets.sh",
+    "scope": "certifies the listed theorems at this commit and pin; an imported RH is not an independent "
+             "proof of RH, Mordell-Weil does not close BSD, B3 does not close NS; promotes no other obligation",
+}
+json.dump(cert, open(sys.argv[1], "w"), indent=1, ensure_ascii=False)
+PY
+}
+
+echo "== run $RUN_ID  source ${SRC:-unknown}  modes $MODES"
+check_source
+IFS=',' read -r -a STEPS <<<"$MODES"
+for step in "${STEPS[@]}"; do
+  case "$step" in
+    selftest) selftest ;;
+    minimal) minimal ;;
+    candidates) candidates ;;
+    *) fail "unknown GATE_MODE step: $step" ;;
+  esac
+done
+if [ -n "$MIN_OK$CAND_RUN" ]; then
+  write_certificate
+  echo "CERTIFICATE=$CERT"
+  cat "$CERT"
+fi
+echo "KERNEL_GATE_EXIT=0"
