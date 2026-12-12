@@ -1,0 +1,2205 @@
+{
+  "records": [
+    {
+      "path": "atk-kernel/ATK/BLMediaZeta.lean",
+      "line": 194,
+      "name": "media_zeta",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "7164ce97da36a3bf66f309ac87e0efaee7d9c29a",
+      "statement": "theorem media_zeta {σ0 : ℝ} (h0 : 1 / 2 < σ0) (h1 : σ0 ≤ 3 / 4) :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ σ : ℝ, σ0 ≤ σ → σ ≤ 4 → ∀ Y : ℝ, 1 ≤ Y →\n      ∫ t in (1 / 2 : ℝ)..Y, ‖riemannZeta ((σ : ℂ) + (t : ℂ) * I)‖ ^ 2 ≤ C * Y ",
+      "binders": [
+        {
+          "text": "{σ0 : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h0 : 1 / 2 < σ0)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h1 : σ0 ≤ 3 / 4)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ C : ℝ, 0 ≤ C ∧ ∀ σ : ℝ, σ0 ≤ σ → σ ≤ 4 → ∀ Y : ℝ, 1 ≤ Y →\n      ∫ t in (1 / 2 : ℝ)..Y, ‖riemannZeta ((σ : ℂ) + (t : ℂ) * I)‖ ^ 2 ≤ C * Y",
+      "quantifier_tokens": [
+        {
+          "token": "∃",
+          "offset": 70
+        },
+        {
+          "token": "∀",
+          "offset": 87
+        },
+        {
+          "token": "→",
+          "offset": 103
+        },
+        {
+          "token": "→",
+          "offset": 111
+        },
+        {
+          "token": "∀",
+          "offset": 113
+        },
+        {
+          "token": "→",
+          "offset": 128
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BohrLandau.lean",
+      "line": 48,
+      "name": "todos_finite",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1347485a8cee7c7055889c5819329d369e0261ce",
+      "statement": "theorem todos_finite (T : ℝ) : (todos T).Finite ",
+      "binders": [
+        {
+          "text": "(T : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(todos T).Finite",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BohrLandau.lean",
+      "line": 59,
+      "name": "direita_subset",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1347485a8cee7c7055889c5819329d369e0261ce",
+      "statement": "theorem direita_subset (σ T : ℝ) : direita σ T ⊆ todos T ",
+      "binders": [
+        {
+          "text": "(σ T : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "direita σ T ⊆ todos T",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BohrLandau.lean",
+      "line": 62,
+      "name": "esquerda_subset",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1347485a8cee7c7055889c5819329d369e0261ce",
+      "statement": "theorem esquerda_subset (σ T : ℝ) : esquerda σ T ⊆ todos T ",
+      "binders": [
+        {
+          "text": "(σ T : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "esquerda σ T ⊆ todos T",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BohrLandau.lean",
+      "line": 65,
+      "name": "torcao_torcao",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1347485a8cee7c7055889c5819329d369e0261ce",
+      "statement": "theorem torcao_torcao (s : ℂ) : torcao (torcao s) = s ",
+      "binders": [
+        {
+          "text": "(s : ℂ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "torcao (torcao s) = s",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BohrLandau.lean",
+      "line": 68,
+      "name": "torcao_injective",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1347485a8cee7c7055889c5819329d369e0261ce",
+      "statement": "theorem torcao_injective : Function.Injective torcao ",
+      "binders": [],
+      "conclusion_candidate": "Function.Injective torcao",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BohrLandau.lean",
+      "line": 72,
+      "name": "torcao_direita",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1347485a8cee7c7055889c5819329d369e0261ce",
+      "statement": "theorem torcao_direita (σ T : ℝ) : torcao '' direita σ T = esquerda (1 - σ) T ",
+      "binders": [
+        {
+          "text": "(σ T : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "torcao '' direita σ T = esquerda (1 - σ) T",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BohrLandau.lean",
+      "line": 87,
+      "name": "simetria_contagem",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1347485a8cee7c7055889c5819329d369e0261ce",
+      "statement": "theorem simetria_contagem (δ T : ℝ) :\n    (direita (1 / 2 + δ) T).ncard = (esquerda (1 / 2 - δ) T).ncard ",
+      "binders": [
+        {
+          "text": "(δ T : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(direita (1 / 2 + δ) T).ncard = (esquerda (1 / 2 - δ) T).ncard",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BohrLandau.lean",
+      "line": 106,
+      "name": "direita_vazia_de_rh",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1347485a8cee7c7055889c5819329d369e0261ce",
+      "statement": "theorem direita_vazia_de_rh (h : RiemannHypothesis) {δ : ℝ} (hδ : 0 < δ) (T : ℝ) :\n    direita (1 / 2 + δ) T = ∅ ",
+      "binders": [
+        {
+          "text": "(h : RiemannHypothesis)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{δ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hδ : 0 < δ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(T : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "direita (1 / 2 + δ) T = ∅",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BohrLandau.lean",
+      "line": 112,
+      "name": "esquerda_vazia_de_rh",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1347485a8cee7c7055889c5819329d369e0261ce",
+      "statement": "theorem esquerda_vazia_de_rh (h : RiemannHypothesis) {δ : ℝ} (hδ : 0 < δ) (T : ℝ) :\n    esquerda (1 / 2 - δ) T = ∅ ",
+      "binders": [
+        {
+          "text": "(h : RiemannHypothesis)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{δ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hδ : 0 < δ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(T : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "esquerda (1 / 2 - δ) T = ∅",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BohrLandau.lean",
+      "line": 119,
+      "name": "rh_bohrLandau",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1347485a8cee7c7055889c5819329d369e0261ce",
+      "statement": "theorem rh_bohrLandau (h : RiemannHypothesis) : TeoremaBohrLandau ",
+      "binders": [
+        {
+          "text": "(h : RiemannHypothesis)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "TeoremaBohrLandau",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BohrLandau.lean",
+      "line": 123,
+      "name": "rh_densidade",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1347485a8cee7c7055889c5819329d369e0261ce",
+      "statement": "theorem rh_densidade (h : RiemannHypothesis) : Densidade ",
+      "binders": [
+        {
+          "text": "(h : RiemannHypothesis)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Densidade",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BohrLandau.lean",
+      "line": 131,
+      "name": "densidade_de_bohrLandau",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1347485a8cee7c7055889c5819329d369e0261ce",
+      "statement": "theorem densidade_de_bohrLandau (hBL : TeoremaBohrLandau) (hN : CrescimentoN) : Densidade ",
+      "binders": [
+        {
+          "text": "(hBL : TeoremaBohrLandau)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hN : CrescimentoN)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Densidade",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/DirectProducerCuts.lean",
+      "line": 73,
+      "name": "directProducerCutCount_eq_seven",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "ad0e6ae8061b81745f49bc8757f815071466ced0",
+      "statement": "theorem directProducerCutCount_eq_seven :\n    directProducerCutCount = 7 ",
+      "binders": [],
+      "conclusion_candidate": "directProducerCutCount = 7",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/DirectProducerCuts.lean",
+      "line": 77,
+      "name": "producedDirectCount_eq_zero",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "ad0e6ae8061b81745f49bc8757f815071466ced0",
+      "statement": "theorem producedDirectCount_eq_zero :\n    producedDirectCount = 0 ",
+      "binders": [],
+      "conclusion_candidate": "producedDirectCount = 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/DirectProducerCuts.lean",
+      "line": 81,
+      "name": "openDirectCount_eq_seven",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "ad0e6ae8061b81745f49bc8757f815071466ced0",
+      "statement": "theorem openDirectCount_eq_seven :\n    openDirectCount = 7 ",
+      "binders": [],
+      "conclusion_candidate": "openDirectCount = 7",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/DirectProducerCuts.lean",
+      "line": 87,
+      "name": "accepted_semantics_do_not_move_direct_count",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "ad0e6ae8061b81745f49bc8757f815071466ced0",
+      "statement": "theorem accepted_semantics_do_not_move_direct_count :\n    assumedSemanticLaneCount = 7 ∧ producedDirectCount = 0 ",
+      "binders": [],
+      "conclusion_candidate": "assumedSemanticLaneCount = 7 ∧ producedDirectCount = 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealDarmonMerel.lean",
+      "line": 55,
+      "name": "sem_solucao_dm_sq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1d3ebfaae735b5ef054c78f221ec342601c14739",
+      "statement": "theorem sem_solucao_dm_sq (hDM : DarmonMerelSq) {a b c x y z n : ℕ} (hn : 4 ≤ n)\n    (hx : n ∣ x) (hy : n ∣ y) (hz : 2 ∣ z) (ha : 0 < a) (hb : 0 < b) (hab : Nat.Coprime a b) :\n    a ^ x + b ^ y ≠ c ^ z ",
+      "binders": [
+        {
+          "text": "(hDM : DarmonMerelSq)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{a b c x y z n : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hn : 4 ≤ n)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hx : n ∣ x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy : n ∣ y)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hz : 2 ∣ z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ha : 0 < a)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hb : 0 < b)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hab : Nat.Coprime a b)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "a ^ x + b ^ y ≠ c ^ z",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealDarmonMerel.lean",
+      "line": 66,
+      "name": "sem_solucao_dm_cube",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1d3ebfaae735b5ef054c78f221ec342601c14739",
+      "statement": "theorem sem_solucao_dm_cube (hDM : DarmonMerelCube) {a b c x y z n : ℕ} (hn : 3 ≤ n)\n    (hx : n ∣ x) (hy : n ∣ y) (hz : 3 ∣ z) (ha : 0 < a) (hb : 0 < b) (hab : Nat.Coprime a b) :\n    a ^ x + b ^ y ≠ c ^ z ",
+      "binders": [
+        {
+          "text": "(hDM : DarmonMerelCube)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{a b c x y z n : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hn : 3 ≤ n)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hx : n ∣ x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy : n ∣ y)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hz : 3 ∣ z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ha : 0 < a)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hb : 0 < b)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hab : Nat.Coprime a b)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "a ^ x + b ^ y ≠ c ^ z",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealDarmonMerel.lean",
+      "line": 85,
+      "name": "descida_iff_dm",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1d3ebfaae735b5ef054c78f221ec342601c14739",
+      "statement": "theorem descida_iff_dm (hDM : DarmonMerel) : ExclusaoResidualDescida ↔ ExclusaoResidualDM ",
+      "binders": [
+        {
+          "text": "(hDM : DarmonMerel)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ExclusaoResidualDescida ↔ ExclusaoResidualDM",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 69
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealDarmonMerel.lean",
+      "line": 99,
+      "name": "beal_iff_residual_dm",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1d3ebfaae735b5ef054c78f221ec342601c14739",
+      "statement": "theorem beal_iff_residual_dm (hDM : DarmonMerel) : BealConjecture ↔ ExclusaoResidualDM ",
+      "binders": [
+        {
+          "text": "(hDM : DarmonMerel)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "BealConjecture ↔ ExclusaoResidualDM",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 66
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealDarmonMerel.lean",
+      "line": 103,
+      "name": "exemplos_dm",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1d3ebfaae735b5ef054c78f221ec342601c14739",
+      "statement": "theorem exemplos_dm (hDM : DarmonMerel) {a b c : ℕ} (ha : 0 < a) (hb : 0 < b)\n    (hab : Nat.Coprime a b) :\n    a ^ 4 + b ^ 4 ≠ c ^ 3 ∧ a ^ 5 + b ^ 5 ≠ c ^ 4 ∧ a ^ 7 + b ^ 14 ≠ c ^ 6 ",
+      "binders": [
+        {
+          "text": "(hDM : DarmonMerel)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{a b c : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ha : 0 < a)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hb : 0 < b)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hab : Nat.Coprime a b)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "a ^ 4 + b ^ 4 ≠ c ^ 3 ∧ a ^ 5 + b ^ 5 ≠ c ^ 4 ∧ a ^ 7 + b ^ 14 ≠ c ^ 6",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealDarmonMerel.lean",
+      "line": 112,
+      "name": "exemplos_dm_novos",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "1d3ebfaae735b5ef054c78f221ec342601c14739",
+      "statement": "theorem exemplos_dm_novos :\n    (¬ 3 ∣ Nat.gcd 4 (Nat.gcd 4 3) ∧ ¬ 4 ∣ Nat.gcd 4 (Nat.gcd 4 3) ∧\n      ¬ (4 ∣ 4 ∧ 4 ∣ 4 ∧ 2 ∣ 3) ∧ ¬ (4 ∣ 4 ∧ 2 ∣ 4 ∧ 4 ∣ 3) ∧ ¬ (2 ∣ 4 ∧ 4 ∣ 4 ∧ 4 ∣ 3)) ∧\n    (¬ 3 ∣ Nat.gcd 5 (Nat.gcd 5 4) ∧ ¬ 4 ∣ Nat.gcd 5 (Nat.gcd 5 4) ∧\n      ¬ (4 ∣ 5 ∧ 4 ∣ 5 ∧ 2 ∣ 4) ∧ ¬ (4 ∣ 5 ∧ 2 ∣ 5 ∧ 4 ∣ 4) ∧ ¬ (2 ∣ 5 ∧ 4 ∣ 5 ∧ 4 ∣ 4)) ∧\n    (¬ 3 ∣ Nat.gcd 7 (Nat.gcd 14 6) ∧ ¬ 4 ∣ Nat.gcd 7 (Nat.gcd 14 6) ∧\n      ¬ (4 ∣ 7 ∧ 4 ∣ 14 ∧ 2 ∣ 6) ∧ ¬ (4 ∣ 7 ∧ 2 ∣ 14 ∧ 4 ∣ 6) ∧ ¬ (2 ∣ 7 ∧ 4 ∣ 14 ∧ 4 ∣ 6)) ",
+      "binders": [],
+      "conclusion_candidate": "(¬ 3 ∣ Nat.gcd 4 (Nat.gcd 4 3) ∧ ¬ 4 ∣ Nat.gcd 4 (Nat.gcd 4 3) ∧\n      ¬ (4 ∣ 4 ∧ 4 ∣ 4 ∧ 2 ∣ 3) ∧ ¬ (4 ∣ 4 ∧ 2 ∣ 4 ∧ 4 ∣ 3) ∧ ¬ (2 ∣ 4 ∧ 4 ∣ 4 ∧ 4 ∣ 3)) ∧\n    (¬ 3 ∣ Nat.gcd 5 (Nat.gcd 5 4) ∧ ¬ 4 ∣ Nat.gcd 5 (Nat.gcd 5 4) ∧\n      ¬ (4 ∣ 5 ∧ 4 ∣ 5 ∧ 2 ∣ 4) ∧ ¬ (4 ∣ 5 ∧ 2 ∣ 5 ∧ 4 ∣ 4) ∧ ¬ (2 ∣ 5 ∧ 4 ∣ 5 ∧ 4 ∣ 4)) ∧\n    (¬ 3 ∣ Nat.gcd 7 (Nat.gcd 14 6) ∧ ¬ 4 ∣ Nat.gcd 7 (Nat.gcd 14 6) ∧\n      ¬ (4 ∣ 7 ∧ 4 ∣ 14 ∧ 2 ∣ 6) ∧ ¬ (4 ∣ 7 ∧ 2 ∣ 14 ∧ 4 ∣ 6) ∧ ¬ (2 ∣ 7 ∧ 4 ∣ 14 ∧ 4 ∣ 6))",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRegiao.lean",
+      "line": 32,
+      "name": "tres_quatro_um",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b303f584ef2fb142255e826d568cdb40ebbb9cdf",
+      "statement": "theorem tres_quatro_um {x : ℝ} (hx : 0 < x) (y : ℝ) :\n    1 ≤ ‖riemannZeta (1 + x)‖ ^ 3 * ‖riemannZeta (1 + x + I * y)‖ ^ 4 *\n      ‖riemannZeta (1 + x + 2 * I * y)‖ ",
+      "binders": [
+        {
+          "text": "{x : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hx : 0 < x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(y : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "1 ≤ ‖riemannZeta (1 + x)‖ ^ 3 * ‖riemannZeta (1 + x + I * y)‖ ^ 4 *\n      ‖riemannZeta (1 + x + 2 * I * y)‖",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRegiao.lean",
+      "line": 42,
+      "name": "zeta_eq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b303f584ef2fb142255e826d568cdb40ebbb9cdf",
+      "statement": "theorem zeta_eq {s : ℂ} (hs : 0 < s.re) (hs1 : s ≠ 1) :\n    riemannZeta s = s / (s - 1) - s * H s ",
+      "binders": [
+        {
+          "text": "{s : ℂ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hs : 0 < s.re)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hs1 : s ≠ 1)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "riemannZeta s = s / (s - 1) - s * H s",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRegiao.lean",
+      "line": 52,
+      "name": "norm_zeta_real_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b303f584ef2fb142255e826d568cdb40ebbb9cdf",
+      "statement": "theorem norm_zeta_real_le {σ : ℝ} (hσ : 1 < σ) : ‖riemannZeta σ‖ ≤ σ / (σ - 1) ",
+      "binders": [
+        {
+          "text": "{σ : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hσ : 1 < σ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖riemannZeta σ‖ ≤ σ / (σ - 1)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRegiao.lean",
+      "line": 74,
+      "name": "norm_zeta_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b303f584ef2fb142255e826d568cdb40ebbb9cdf",
+      "statement": "theorem norm_zeta_le {s : ℂ} (hs : 0 < s.re) (hs1 : s ≠ 1) :\n    ‖riemannZeta s‖ ≤ ‖s‖ / ‖s - 1‖ + ‖s‖ / (2 * s.re) ",
+      "binders": [
+        {
+          "text": "{s : ℂ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hs : 0 < s.re)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hs1 : s ≠ 1)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖riemannZeta s‖ ≤ ‖s‖ / ‖s - 1‖ + ‖s‖ / (2 * s.re)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRegiao.lean",
+      "line": 85,
+      "name": "norm_H_sub_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b303f584ef2fb142255e826d568cdb40ebbb9cdf",
+      "statement": "theorem norm_H_sub_le {β σ t : ℝ} (hβ : 0 < β) (hβσ : β ≤ σ) :\n    ‖H (σ + t * I) - H (β + t * I)‖ ≤ 1 / β - 1 / σ ",
+      "binders": [
+        {
+          "text": "{β σ t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hβ : 0 < β)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hβσ : β ≤ σ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖H (σ + t * I) - H (β + t * I)‖ ≤ 1 / β - 1 / σ",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRegiao.lean",
+      "line": 122,
+      "name": "norm_zeta_le_de_zero",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b303f584ef2fb142255e826d568cdb40ebbb9cdf",
+      "statement": "theorem norm_zeta_le_de_zero {β σ t : ℝ} (hβ : 1 / 2 ≤ β) (hβ1 : β ≤ 1) (hβσ : β ≤ σ)\n    (ht : 1 / 2 ≤ |t|) (hz : riemannZeta (β + t * I) = 0) :\n    ‖riemannZeta (σ + t * I)‖ ≤ (σ - β) * (9 + 4 * |t|) ",
+      "binders": [
+        {
+          "text": "{β σ t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hβ : 1 / 2 ≤ β)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hβ1 : β ≤ 1)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hβσ : β ≤ σ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ht : 1 / 2 ≤ |t|)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(β + t * I)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖riemannZeta (σ + t * I)‖ ≤ (σ - β) * (9 + 4 * |t|)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRegiao.lean",
+      "line": 190,
+      "name": "A_ge",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b303f584ef2fb142255e826d568cdb40ebbb9cdf",
+      "statement": "theorem A_ge (t : ℝ) : 1 ≤ A t ",
+      "binders": [
+        {
+          "text": "(t : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "1 ≤ A t",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRegiao.lean",
+      "line": 196,
+      "name": "A_neg",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b303f584ef2fb142255e826d568cdb40ebbb9cdf",
+      "statement": "theorem A_neg (t : ℝ) : A (-t) = A t ",
+      "binders": [
+        {
+          "text": "(t : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "A (-t) = A t",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRegiao.lean",
+      "line": 199,
+      "name": "regiao_sem_zeros",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b303f584ef2fb142255e826d568cdb40ebbb9cdf",
+      "statement": "theorem regiao_sem_zeros {β t : ℝ} (ht : 1 / 2 ≤ |t|) (hz : riemannZeta (β + t * I) = 0) :\n    β < 1 - 1 / (256 * A t) ",
+      "binders": [
+        {
+          "text": "{β t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : 1 / 2 ≤ |t|)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(β + t * I)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "β < 1 - 1 / (256 * A t)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRegiao.lean",
+      "line": 261,
+      "name": "faixa_estreitada",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b303f584ef2fb142255e826d568cdb40ebbb9cdf",
+      "statement": "theorem faixa_estreitada : ∀ s ∈ Z,\n    1 / (256 * A s.im) < s.re ∧ s.re < 1 - 1 / (256 * A s.im) ",
+      "binders": [],
+      "conclusion_candidate": "∀ s ∈ Z,\n    1 / (256 * A s.im) < s.re ∧ s.re < 1 - 1 / (256 * A s.im)",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 27
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 44,
+      "name": "mem_def",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem mem_def {x : ℝ} {A : Intervalo} : Mem x A ↔ (A.lo : ℝ) ≤ x ∧ x ≤ A.hi ",
+      "binders": [
+        {
+          "text": "{x : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{A : Intervalo}",
+          "kind": "implicit"
+        }
+      ],
+      "conclusion_candidate": "Mem x A ↔ (A.lo : ℝ) ≤ x ∧ x ≤ A.hi",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 50
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 46,
+      "name": "ext_lohi",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem ext_lohi {A B : Intervalo} (h1 : A.lo = B.lo) (h2 : A.hi = B.hi) : A = B ",
+      "binders": [
+        {
+          "text": "{A B : Intervalo}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h1 : A.lo = B.lo)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h2 : A.hi = B.hi)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "A = B",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 49,
+      "name": "lo_mem",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem lo_mem (A : Intervalo) : Mem A.lo A ",
+      "binders": [
+        {
+          "text": "(A : Intervalo)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Mem A.lo A",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 51,
+      "name": "hi_mem",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem hi_mem (A : Intervalo) : Mem A.hi A ",
+      "binders": [
+        {
+          "text": "(A : Intervalo)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Mem A.hi A",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 54,
+      "name": "eq_of_mem_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem eq_of_mem_iff {A B : Intervalo} (h : ∀ x : ℝ, Mem x A ↔ Mem x B) : A = B ",
+      "binders": [
+        {
+          "text": "{A B : Intervalo}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : ∀ x : ℝ, Mem x A ↔ Mem x B)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "A = B",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 45
+        },
+        {
+          "token": "↔",
+          "offset": 62
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 68,
+      "name": "mem_ponto",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem mem_ponto {x : ℝ} {q : ℚ} : Mem x (ponto q) ↔ x = q ",
+      "binders": [
+        {
+          "text": "{x : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{q : ℚ}",
+          "kind": "implicit"
+        }
+      ],
+      "conclusion_candidate": "Mem x (ponto q) ↔ x = q",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 52
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 82,
+      "name": "mlo_le_mhi",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem mlo_le_mhi (A B : Intervalo) : mlo A B ≤ mhi A B ",
+      "binders": [
+        {
+          "text": "(A B : Intervalo)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "mlo A B ≤ mhi A B",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 100,
+      "name": "mem_add",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem mem_add {x y : ℝ} {A B : Intervalo} (hx : Mem x A) (hy : Mem y B) : Mem (x + y) (A + B) ",
+      "binders": [
+        {
+          "text": "{x y : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{A B : Intervalo}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hx : Mem x A)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy : Mem y B)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Mem (x + y) (A + B)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 104,
+      "name": "mem_neg",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem mem_neg {x : ℝ} {A : Intervalo} (hx : Mem x A) : Mem (-x) (-A) ",
+      "binders": [
+        {
+          "text": "{x : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{A : Intervalo}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hx : Mem x A)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Mem (-x) (-A)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 108,
+      "name": "mem_sub",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem mem_sub {x y : ℝ} {A B : Intervalo} (hx : Mem x A) (hy : Mem y B) : Mem (x - y) (A - B) ",
+      "binders": [
+        {
+          "text": "{x y : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{A B : Intervalo}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hx : Mem x A)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy : Mem y B)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Mem (x - y) (A - B)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 112,
+      "name": "min_le_mul_aux",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem min_le_mul_aux {a b x y : ℝ} (h1 : a ≤ x) (h2 : x ≤ b) : min (a * y) (b * y) ≤ x * y ",
+      "binders": [
+        {
+          "text": "{a b x y : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h1 : a ≤ x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h2 : x ≤ b)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "min (a * y) (b * y) ≤ x * y",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 117,
+      "name": "mul_le_max_aux",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem mul_le_max_aux {a b x y : ℝ} (h1 : a ≤ x) (h2 : x ≤ b) : x * y ≤ max (a * y) (b * y) ",
+      "binders": [
+        {
+          "text": "{a b x y : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h1 : a ≤ x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h2 : x ≤ b)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "x * y ≤ max (a * y) (b * y)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 122,
+      "name": "min4_le_mul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem min4_le_mul {a b c d x y : ℝ} (hx1 : a ≤ x) (hx2 : x ≤ b) (hy1 : c ≤ y) (hy2 : y ≤ d) :\n    min (min (a * c) (a * d)) (min (b * c) (b * d)) ≤ x * y ",
+      "binders": [
+        {
+          "text": "{a b c d x y : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hx1 : a ≤ x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hx2 : x ≤ b)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy1 : c ≤ y)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy2 : y ≤ d)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "min (min (a * c) (a * d)) (min (b * c) (b * d)) ≤ x * y",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 131,
+      "name": "mul_le_max4",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem mul_le_max4 {a b c d x y : ℝ} (hx1 : a ≤ x) (hx2 : x ≤ b) (hy1 : c ≤ y) (hy2 : y ≤ d) :\n    x * y ≤ max (max (a * c) (a * d)) (max (b * c) (b * d)) ",
+      "binders": [
+        {
+          "text": "{a b c d x y : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hx1 : a ≤ x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hx2 : x ≤ b)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy1 : c ≤ y)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy2 : y ≤ d)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "x * y ≤ max (max (a * c) (a * d)) (max (b * c) (b * d))",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 140,
+      "name": "cast_mlo",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem cast_mlo (A B : Intervalo) : ((mlo A B : ℚ) : ℝ) =\n    min (min ((A.lo : ℝ) * B.lo) ((A.lo : ℝ) * B.hi)) (min ((A.hi : ℝ) * B.lo) ((A.hi : ℝ) * B.hi)) ",
+      "binders": [
+        {
+          "text": "(A B : Intervalo)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "((mlo A B : ℚ) : ℝ) =\n    min (min ((A.lo : ℝ) * B.lo) ((A.lo : ℝ) * B.hi)) (min ((A.hi : ℝ) * B.lo) ((A.hi : ℝ) * B.hi))",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 144,
+      "name": "cast_mhi",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem cast_mhi (A B : Intervalo) : ((mhi A B : ℚ) : ℝ) =\n    max (max ((A.lo : ℝ) * B.lo) ((A.lo : ℝ) * B.hi)) (max ((A.hi : ℝ) * B.lo) ((A.hi : ℝ) * B.hi)) ",
+      "binders": [
+        {
+          "text": "(A B : Intervalo)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "((mhi A B : ℚ) : ℝ) =\n    max (max ((A.lo : ℝ) * B.lo) ((A.lo : ℝ) * B.hi)) (max ((A.hi : ℝ) * B.lo) ((A.hi : ℝ) * B.hi))",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 148,
+      "name": "mem_mul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem mem_mul {x y : ℝ} {A B : Intervalo} (hx : Mem x A) (hy : Mem y B) : Mem (x * y) (A * B) ",
+      "binders": [
+        {
+          "text": "{x y : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{A B : Intervalo}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hx : Mem x A)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy : Mem y B)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Mem (x * y) (A * B)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 155,
+      "name": "preconexo_imagem",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem preconexo_imagem (f : ℝ × ℝ → ℝ) (hf : Continuous f) (A B : Intervalo) :\n    IsPreconnected (f '' (Icc (A.lo : ℝ) A.hi ×ˢ Icc (B.lo : ℝ) B.hi)) ",
+      "binders": [
+        {
+          "text": "(f : ℝ × ℝ → ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hf : Continuous f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(A B : Intervalo)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "IsPreconnected (f '' (Icc (A.lo : ℝ) A.hi ×ˢ Icc (B.lo : ℝ) B.hi))",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 36
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 159,
+      "name": "canto_mem",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem canto_mem (f : ℝ × ℝ → ℝ) {A B : Intervalo} {u v : ℝ} (hu : Mem u A) (hv : Mem v B) :\n    f (u, v) ∈ f '' (Icc (A.lo : ℝ) A.hi ×ˢ Icc (B.lo : ℝ) B.hi) ",
+      "binders": [
+        {
+          "text": "(f : ℝ × ℝ → ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{A B : Intervalo}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{u v : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hu : Mem u A)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hv : Mem v B)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "f (u, v) ∈ f '' (Icc (A.lo : ℝ) A.hi ×ˢ Icc (B.lo : ℝ) B.hi)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 29
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 163,
+      "name": "mem_add_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem mem_add_iff {z : ℝ} {A B : Intervalo} :\n    Mem z (A + B) ↔ ∃ x y, Mem x A ∧ Mem y B ∧ z = x + y ",
+      "binders": [
+        {
+          "text": "{z : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{A B : Intervalo}",
+          "kind": "implicit"
+        }
+      ],
+      "conclusion_candidate": "Mem z (A + B) ↔ ∃ x y, Mem x A ∧ Mem y B ∧ z = x + y",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 66
+        },
+        {
+          "token": "∃",
+          "offset": 68
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 178,
+      "name": "min4_choice",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem min4_choice (p q r s : ℝ) :\n    min (min p q) (min r s) = p ∨ min (min p q) (min r s) = q ∨\n      min (min p q) (min r s) = r ∨ min (min p q) (min r s) = s ",
+      "binders": [
+        {
+          "text": "(p q r s : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "min (min p q) (min r s) = p ∨ min (min p q) (min r s) = q ∨\n      min (min p q) (min r s) = r ∨ min (min p q) (min r s) = s",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 184,
+      "name": "max4_choice",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem max4_choice (p q r s : ℝ) :\n    max (max p q) (max r s) = p ∨ max (max p q) (max r s) = q ∨\n      max (max p q) (max r s) = r ∨ max (max p q) (max r s) = s ",
+      "binders": [
+        {
+          "text": "(p q r s : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "max (max p q) (max r s) = p ∨ max (max p q) (max r s) = q ∨\n      max (max p q) (max r s) = r ∨ max (max p q) (max r s) = s",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 190,
+      "name": "mem_mul_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem mem_mul_iff {z : ℝ} {A B : Intervalo} :\n    Mem z (A * B) ↔ ∃ x y, Mem x A ∧ Mem y B ∧ z = x * y ",
+      "binders": [
+        {
+          "text": "{z : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{A B : Intervalo}",
+          "kind": "implicit"
+        }
+      ],
+      "conclusion_candidate": "Mem z (A * B) ↔ ∃ x y, Mem x A ∧ Mem y B ∧ z = x * y",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 66
+        },
+        {
+          "token": "∃",
+          "offset": 68
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 215,
+      "name": "add_comm",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem add_comm (A B : Intervalo) : A + B = B + A ",
+      "binders": [
+        {
+          "text": "(A B : Intervalo)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "A + B = B + A",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 217,
+      "name": "add_assoc",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem add_assoc (A B C : Intervalo) : A + B + C = A + (B + C) ",
+      "binders": [
+        {
+          "text": "(A B C : Intervalo)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "A + B + C = A + (B + C)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 220,
+      "name": "add_zero",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem add_zero (A : Intervalo) : A + ponto 0 = A ",
+      "binders": [
+        {
+          "text": "(A : Intervalo)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "A + ponto 0 = A",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 222,
+      "name": "neg_neg",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem neg_neg (A : Intervalo) : - -A = A ",
+      "binders": [
+        {
+          "text": "(A : Intervalo)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "- -A = A",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 224,
+      "name": "mul_comm",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem mul_comm (A B : Intervalo) : A * B = B * A ",
+      "binders": [
+        {
+          "text": "(A B : Intervalo)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "A * B = B * A",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 229,
+      "name": "mul_assoc",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem mul_assoc (A B C : Intervalo) : A * B * C = A * (B * C) ",
+      "binders": [
+        {
+          "text": "(A B C : Intervalo)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "A * B * C = A * (B * C)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 238,
+      "name": "mul_one",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem mul_one (A : Intervalo) : A * ponto 1 = A ",
+      "binders": [
+        {
+          "text": "(A : Intervalo)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "A * ponto 1 = A",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 247,
+      "name": "subdistributiva",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem subdistributiva (A B C : Intervalo) {z : ℝ} (hz : Mem z (A * (B + C))) :\n    Mem z (A * B + A * C) ",
+      "binders": [
+        {
+          "text": "(A B C : Intervalo)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{z : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(B + C)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Mem z (A * B + A * C)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 256,
+      "name": "distributiva_falha",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem distributiva_falha :\n    (⟨-1, 1, by norm_num⟩ : Intervalo) * (ponto 1 + ponto (-1)) ≠\n      (⟨-1, 1, by norm_num⟩ : Intervalo) * ponto 1 + (⟨-1, 1, by norm_num⟩ : Intervalo) * ponto (-1) ",
+      "binders": [],
+      "conclusion_candidate": "(⟨-1, 1, by norm_num⟩ : Intervalo) * (ponto 1 + ponto (-1)) ≠\n      (⟨-1, 1, by norm_num⟩ : Intervalo) * ponto 1 + (⟨-1, 1, by norm_num⟩ : Intervalo) * ponto (-1)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 265,
+      "name": "dependencia",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem dependencia (A : Intervalo) (h : A.lo < A.hi) : A - A ≠ ponto 0 ",
+      "binders": [
+        {
+          "text": "(A : Intervalo)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h : A.lo < A.hi)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "A - A ≠ ponto 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 271,
+      "name": "zero_mem_sub_self",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem zero_mem_sub_self (A : Intervalo) : Mem 0 (A - A) ",
+      "binders": [
+        {
+          "text": "(A : Intervalo)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Mem 0 (A - A)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 283,
+      "name": "mem_inv",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem mem_inv {x : ℝ} {A : Intervalo} (h : 0 < A.lo ∨ A.hi < 0) (hx : Mem x A) :\n    Mem x⁻¹ (inv A h) ",
+      "binders": [
+        {
+          "text": "{x : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{A : Intervalo}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : 0 < A.lo ∨ A.hi < 0)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hx : Mem x A)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Mem x⁻¹ (inv A h)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 299,
+      "name": "mem_div",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem mem_div {x y : ℝ} {A B : Intervalo} (h : 0 < B.lo ∨ B.hi < 0) (hx : Mem x A)\n    (hy : Mem y B) : Mem (x / y) (div A B h) ",
+      "binders": [
+        {
+          "text": "{x y : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{A B : Intervalo}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : 0 < B.lo ∨ B.hi < 0)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hx : Mem x A)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy : Mem y B)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Mem (x / y) (div A B h)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 322,
+      "name": "rank_injective",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem rank_injective : Function.Injective rank ",
+      "binders": [],
+      "conclusion_candidate": "Function.Injective rank",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 327,
+      "name": "le_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem le_iff {s t : Estado} : s ≤ t ↔ s.rank ≤ t.rank ",
+      "binders": [
+        {
+          "text": "{s t : Estado}",
+          "kind": "implicit"
+        }
+      ],
+      "conclusion_candidate": "s ≤ t ↔ s.rank ≤ t.rank",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 38
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 329,
+      "name": "le_P",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem le_P (s : Estado) : s ≤ P ",
+      "binders": [
+        {
+          "text": "(s : Estado)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "s ≤ P",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 331,
+      "name": "U_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem U_le (s : Estado) : U ≤ s ",
+      "binders": [
+        {
+          "text": "(s : Estado)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "U ≤ s",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 336,
+      "name": "comb_le_left",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem comb_le_left (s t : Estado) : comb s t ≤ s ",
+      "binders": [
+        {
+          "text": "(s t : Estado)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "comb s t ≤ s",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 337,
+      "name": "comb_le_right",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem comb_le_right (s t : Estado) : comb s t ≤ t ",
+      "binders": [
+        {
+          "text": "(s t : Estado)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "comb s t ≤ t",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 338,
+      "name": "comb_comm",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem comb_comm (s t : Estado) : comb s t = comb t s ",
+      "binders": [
+        {
+          "text": "(s t : Estado)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "comb s t = comb t s",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 339,
+      "name": "comb_assoc",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem comb_assoc (r s t : Estado) : comb (comb r s) t = comb r (comb s t) ",
+      "binders": [
+        {
+          "text": "(r s t : Estado)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "comb (comb r s) t = comb r (comb s t)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 342,
+      "name": "comb_eq_P_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem comb_eq_P_iff (s t : Estado) : comb s t = P ↔ s = P ∧ t = P ",
+      "binders": [
+        {
+          "text": "(s t : Estado)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "comb s t = P ↔ s = P ∧ t = P",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 52
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 346,
+      "name": "nao_promocao",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem nao_promocao (t : Estado) : comb U t = U ",
+      "binders": [
+        {
+          "text": "(t : Estado)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "comb U t = U",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 377,
+      "name": "descarga",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem descarga {x : ℝ} {H : Prop} (c : Cert x H) (h : H) : Mem x c.I ",
+      "binders": [
+        {
+          "text": "{x : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{H : Prop}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(c : Cert x H)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h : H)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Mem x c.I",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 380,
+      "name": "demonstrado",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem demonstrado {x : ℝ} (c : Cert x True) : Mem x c.I ",
+      "binders": [
+        {
+          "text": "{x : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(c : Cert x True)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Mem x c.I",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 384,
+      "name": "hipotese_nao_e_teorema",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem hipotese_nao_e_teorema : ¬ ∀ (x : ℝ) (H : Prop) (c : Cert x H), Mem x c.I ",
+      "binders": [],
+      "conclusion_candidate": "¬ ∀ (x : ℝ) (H : Prop) (c : Cert x H), Mem x c.I",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 35
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 399,
+      "name": "modelo_A_margem",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem modelo_A_margem : ponto 1 - ponto (1 / 4) - ponto (1 / 3) = ponto (5 / 12) ",
+      "binders": [],
+      "conclusion_candidate": "ponto 1 - ponto (1 / 4) - ponto (1 / 3) = ponto (5 / 12)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 403,
+      "name": "modelo_A_amplificacao",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem modelo_A_amplificacao :\n    inv (ponto (5 / 12)) (Or.inl (by simp [ponto])) = ponto (12 / 5) ",
+      "binders": [],
+      "conclusion_candidate": "inv (ponto (5 / 12)) (Or.inl (by simp [ponto])) = ponto (12 / 5)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 413,
+      "name": "modelo_B_margem",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem modelo_B_margem : ponto 1 - cB - cT = ⟨39 / 100, 44 / 100, by norm_num⟩ ",
+      "binders": [],
+      "conclusion_candidate": "ponto 1 - cB - cT = ⟨39 / 100, 44 / 100, by norm_num⟩",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 417,
+      "name": "modelo_B_amplificacao",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem modelo_B_amplificacao :\n    inv ⟨39 / 100, 44 / 100, by norm_num⟩ (Or.inl (by norm_num)) =\n      ⟨25 / 11, 100 / 39, by norm_num⟩ ",
+      "binders": [],
+      "conclusion_candidate": "inv ⟨39 / 100, 44 / 100, by norm_num⟩ (Or.inl (by norm_num)) =\n      ⟨25 / 11, 100 / 39, by norm_num⟩",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 423,
+      "name": "margem_certificada",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem margem_certificada {b t : ℝ} (hb : Mem b cB) (ht : Mem t cT) :\n    (39 / 100 : ℝ) ≤ 1 - b - t ∧ 1 - b - t ≤ 44 / 100 ",
+      "binders": [
+        {
+          "text": "{b t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hb : Mem b cB)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ht : Mem t cT)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(39 / 100 : ℝ) ≤ 1 - b - t ∧ 1 - b - t ≤ 44 / 100",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/AlgebraTerminal.lean",
+      "line": 431,
+      "name": "leis_satisfeitas",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "13babea0a53b327786dc1816f3b7853ba2e52a6c",
+      "statement": "theorem leis_satisfeitas :\n    (∀ A B : Intervalo, A + B = B + A) ∧ (∀ A B C : Intervalo, A + B + C = A + (B + C)) ∧\n    (∀ A B : Intervalo, A * B = B * A) ∧ (∀ A B C : Intervalo, A * B * C = A * (B * C)) ∧\n    (∀ A : Intervalo, A + ponto 0 = A) ∧ (∀ A : Intervalo, A * ponto 1 = A) ∧\n    (∃ A B C : Intervalo, A * (B + C) ≠ A * B + A * C) ",
+      "binders": [],
+      "conclusion_candidate": "(∀ A B : Intervalo, A + B = B + A) ∧ (∀ A B C : Intervalo, A + B + C = A + (B + C)) ∧\n    (∀ A B : Intervalo, A * B = B * A) ∧ (∀ A B C : Intervalo, A * B * C = A * (B * C)) ∧\n    (∀ A : Intervalo, A + ponto 0 = A) ∧ (∀ A : Intervalo, A * ponto 1 = A) ∧\n    (∃ A B C : Intervalo, A * (B + C) ≠ A * B + A * C)",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 32
+        },
+        {
+          "token": "∀",
+          "offset": 69
+        },
+        {
+          "token": "∀",
+          "offset": 122
+        },
+        {
+          "token": "∀",
+          "offset": 159
+        },
+        {
+          "token": "∀",
+          "offset": 212
+        },
+        {
+          "token": "∀",
+          "offset": 249
+        },
+        {
+          "token": "∃",
+          "offset": 290
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/EspectralDN.lean",
+      "line": 33,
+      "name": "mellin_res_geral",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2789928474bebec3ccdf5bff9c5a9a921b3978ed",
+      "statement": "theorem mellin_res_geral {N : ℕ} (c : Fin N → ℝ) {s : ℂ} (hs0 : 0 < s.re) (hs1 : s.re < 1) :\n    MellinConvergent (fun t => ((res c t : ℝ) : ℂ)) s ∧\n      mellin (fun t => ((res c t : ℝ) : ℂ)) s =\n        (1 + riemannZeta s * ∑ k : Fin N, (c k : ℂ) * ((k.val + 1 : ℕ) : ℂ) ^ (-s)) / s ",
+      "binders": [
+        {
+          "text": "{N : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(c : Fin N → ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{s : ℂ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hs0 : 0 < s.re)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hs1 : s.re < 1)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "MellinConvergent (fun t => ((res c t : ℝ) : ℂ)) s ∧\n      mellin (fun t => ((res c t : ℝ) : ℂ)) s =\n        (1 + riemannZeta s * ∑ k : Fin N, (c k : ℂ) * ((k.val + 1 : ℕ) : ℂ) ^ (-s)) / s",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 44
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/EspectralDN.lean",
+      "line": 77,
+      "name": "residualSq_espectral",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2789928474bebec3ccdf5bff9c5a9a921b3978ed",
+      "statement": "theorem residualSq_espectral {N : ℕ} (c : Fin N → ℝ) :\n    residualSq N c = (2 * π)⁻¹ * ∫ τ : ℝ, espectro c τ ",
+      "binders": [
+        {
+          "text": "{N : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(c : Fin N → ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "residualSq N c = (2 * π)⁻¹ * ∫ τ : ℝ, espectro c τ",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 48
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/EspectralDN.lean",
+      "line": 103,
+      "name": "DN_espectral",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2789928474bebec3ccdf5bff9c5a9a921b3978ed",
+      "statement": "theorem DN_espectral (N : ℕ) :\n    DN N = ⨅ c : Fin N → ℝ, (2 * π)⁻¹ * ∫ τ : ℝ, espectro c τ ",
+      "binders": [
+        {
+          "text": "(N : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "DN N = ⨅ c : Fin N → ℝ, (2 * π)⁻¹ * ∫ τ : ℝ, espectro c τ",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 54
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/EspectralDN.lean",
+      "line": 113,
+      "name": "DN_eq_DNespectral",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2789928474bebec3ccdf5bff9c5a9a921b3978ed",
+      "statement": "theorem DN_eq_DNespectral : DN = DNespectral ",
+      "binders": [],
+      "conclusion_candidate": "DN = DNespectral",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/EspectralDN.lean",
+      "line": 116,
+      "name": "necessidade_iff_espectral",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2789928474bebec3ccdf5bff9c5a9a921b3978ed",
+      "statement": "theorem necessidade_iff_espectral :\n    (RiemannHypothesis → Tendsto DN atTop (𝓝 0)) ↔\n      (RiemannHypothesis → Tendsto DNespectral atTop (𝓝 0)) ",
+      "binders": [],
+      "conclusion_candidate": "(RiemannHypothesis → Tendsto DN atTop (𝓝 0)) ↔\n      (RiemannHypothesis → Tendsto DNespectral atTop (𝓝 0))",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 59
+        },
+        {
+          "token": "↔",
+          "offset": 86
+        },
+        {
+          "token": "→",
+          "offset": 113
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/EspectralDN.lean",
+      "line": 122,
+      "name": "rh_of_espectral",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2789928474bebec3ccdf5bff9c5a9a921b3978ed",
+      "statement": "theorem rh_of_espectral (h : Tendsto DNespectral atTop (𝓝 0)) : RiemannHypothesis ",
+      "binders": [
+        {
+          "text": "(𝓝 0)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "RiemannHypothesis",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/RiemannConcrete.lean",
+      "line": 26,
+      "name": "residualSq_nonneg",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "52406318e62e41c534617ba7de314ccd49e003c1",
+      "statement": "theorem residualSq_nonneg (N : ℕ) (c : Fin N → ℝ) : 0 ≤ residualSq N c ",
+      "binders": [
+        {
+          "text": "(N : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(c : Fin N → ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "0 ≤ residualSq N c",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 45
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/RiemannConcrete.lean",
+      "line": 29,
+      "name": "DN_le_residualSq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "52406318e62e41c534617ba7de314ccd49e003c1",
+      "statement": "theorem DN_le_residualSq (N : ℕ) (c : Fin N → ℝ) : DN N ≤ residualSq N c ",
+      "binders": [
+        {
+          "text": "(N : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(c : Fin N → ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "DN N ≤ residualSq N c",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 44
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/RiemannConcrete.lean",
+      "line": 33,
+      "name": "residualSq_extend",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "52406318e62e41c534617ba7de314ccd49e003c1",
+      "statement": "theorem residualSq_extend (N : ℕ) (c : Fin N → ℝ) :\n    residualSq (N + 1) (Fin.snoc c 0) = residualSq N c ",
+      "binders": [
+        {
+          "text": "(N : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(c : Fin N → ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "residualSq (N + 1) (Fin.snoc c 0) = residualSq N c",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 45
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/RiemannConcrete.lean",
+      "line": 42,
+      "name": "DN_antitone",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "52406318e62e41c534617ba7de314ccd49e003c1",
+      "statement": "theorem DN_antitone : Antitone DN ",
+      "binders": [],
+      "conclusion_candidate": "Antitone DN",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/RiemannConcrete.lean",
+      "line": 46,
+      "name": "DN_le_DN_zero",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "52406318e62e41c534617ba7de314ccd49e003c1",
+      "statement": "theorem DN_le_DN_zero (N : ℕ) : DN N ≤ DN 0 ",
+      "binders": [
+        {
+          "text": "(N : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "DN N ≤ DN 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/RiemannConcrete.lean",
+      "line": 49,
+      "name": "DN_zero_le_one",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "52406318e62e41c534617ba7de314ccd49e003c1",
+      "statement": "theorem DN_zero_le_one : DN 0 ≤ 1 ",
+      "binders": [],
+      "conclusion_candidate": "DN 0 ≤ 1",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    }
+  ],
+  "semantic_verification": false,
+  "note": "Binders are not necessarily hypotheses; nested binders may be missed."
+}
