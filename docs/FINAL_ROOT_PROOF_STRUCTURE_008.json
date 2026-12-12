@@ -1,0 +1,3729 @@
+{
+  "records": [
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 563,
+      "name": "fraca_W",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem fraca_W {h : E3 → C3} (hh : Teste h) {s : ℝ} (hs : s ∈ Icc 0 τ) :\n    wP τ U₁ U₂ h s = ∫ σ in (0 : ℝ)..s,\n      (-wP τ U₁ U₂ (Hk (4 * π ^ 2 * ν) h 1 0) σ + nP τ U₁ U₂ h σ) ",
+      "argument_source": " by\n  have F1 := fraca_fourier hS₁ hτ₁ hh hs\n  have F2 := fraca_fourier hS₂ hτ₂ hh hs\n  have I1 := intervalIntegrable_Fw hS₁ hτ₁ hh.pesos hs\n  have I2 := intervalIntegrable_Fw hS₂ hτ₂ hh.pesos hs\n  obtain ⟨C₁, hC₁⟩ := sol_bounds hS₁ hτ₁\n  obtain ⟨C₂, hC₂⟩ := sol_bounds hS₂ hτ₂\n  have hcl : clamp τ s = s := clamp_of_mem hs\n  have hc₁ : Continuous fun x => U₁ (x, s) :=\n    (slice_contDiff hS₁.1 ⟨hs.1, hs.2.trans_lt hτ₁⟩).continuous\n  have hc₂ : Continuous fun x => U₂ (x, s) :=\n    (slice_contDiff hS₂.1 ⟨hs.1, hs.2.trans_lt hτ₂⟩).continuous\n  have j1 : Integrable fun x => inner ℝ (U₁ (x, s)) (R0 h x) :=\n    integrable_pr_L2 hc₁.aestronglyMeasurable (hC₁ s hs).1.1 hh.pesos\n  have j2 : Integrable fun x => inner ℝ (U₂ (x, s)) (R0 h x) :=\n    integrable_pr_L2 hc₂.aestronglyMeasurable (hC₂ s hs).1.1 hh.pesos\n  have hw : wP τ U₁ U₂ h s =\n      (∫ x, inner ℝ (U₁ (x, s)) (R0 h x)) - ∫ x, inner ℝ (U₂ (x, s)) (R0 h x) := by\n    unfold wP pr Wc\n    rw [hcl, ← integral_sub j1 j2]\n    congr 1\n    funext x\n    rw [inner_sub_left]\n  rw [hw]\n  have e : (∫ x, inner ℝ (U₁ (x, s)) (R0 h x)) - ∫ x, inner ℝ (U₂ (x, s)) (R0 h x) =\n      (∫ σ in (0 : ℝ)..s, Fw ν U₁ (R0 h) σ) - ∫ σ in (0 : ℝ)..s, Fw ν U₂ (R0 h) σ := by\n    rw [← F1, ← F2]\n    ring\n  rw [e, ← intervalIntegral.integral_sub I1 I2]\n  refine intervalIntegral.integral_congr fun σ hσ => ?_\n  rw [uIcc_of_le hs.1] at hσ\n  exact Fw_diff hS₁ hS₂ hτ0 hτ₁ hτ₂ hh.pesos ⟨hσ.1, hσ.2.trans hs.2⟩\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have F1 := fraca_fourier hS₁ hτ₁ hh hs"
+        },
+        {
+          "line_offset": 2,
+          "text": "have F2 := fraca_fourier hS₂ hτ₂ hh hs"
+        },
+        {
+          "line_offset": 3,
+          "text": "have I1 := intervalIntegrable_Fw hS₁ hτ₁ hh.pesos hs"
+        },
+        {
+          "line_offset": 4,
+          "text": "have I2 := intervalIntegrable_Fw hS₂ hτ₂ hh.pesos hs"
+        },
+        {
+          "line_offset": 5,
+          "text": "obtain ⟨C₁, hC₁⟩ := sol_bounds hS₁ hτ₁"
+        },
+        {
+          "line_offset": 6,
+          "text": "obtain ⟨C₂, hC₂⟩ := sol_bounds hS₂ hτ₂"
+        },
+        {
+          "line_offset": 7,
+          "text": "have hcl : clamp τ s = s := clamp_of_mem hs"
+        },
+        {
+          "line_offset": 8,
+          "text": "have hc₁ : Continuous fun x => U₁ (x, s) :="
+        },
+        {
+          "line_offset": 10,
+          "text": "have hc₂ : Continuous fun x => U₂ (x, s) :="
+        },
+        {
+          "line_offset": 12,
+          "text": "have j1 : Integrable fun x => inner ℝ (U₁ (x, s)) (R0 h x) :="
+        },
+        {
+          "line_offset": 14,
+          "text": "have j2 : Integrable fun x => inner ℝ (U₂ (x, s)) (R0 h x) :="
+        },
+        {
+          "line_offset": 16,
+          "text": "have hw : wP τ U₁ U₂ h s ="
+        },
+        {
+          "line_offset": 19,
+          "text": "rw [hcl, ← integral_sub j1 j2]"
+        },
+        {
+          "line_offset": 22,
+          "text": "rw [inner_sub_left]"
+        },
+        {
+          "line_offset": 23,
+          "text": "rw [hw]"
+        },
+        {
+          "line_offset": 24,
+          "text": "have e : (∫ x, inner ℝ (U₁ (x, s)) (R0 h x)) - ∫ x, inner ℝ (U₂ (x, s)) (R0 h x) ="
+        },
+        {
+          "line_offset": 26,
+          "text": "rw [← F1, ← F2]"
+        },
+        {
+          "line_offset": 28,
+          "text": "rw [e, ← intervalIntegral.integral_sub I1 I2]"
+        },
+        {
+          "line_offset": 29,
+          "text": "refine intervalIntegral.integral_congr fun σ hσ => ?_"
+        },
+        {
+          "line_offset": 30,
+          "text": "rw [uIcc_of_le hs.1] at hσ"
+        },
+        {
+          "line_offset": 31,
+          "text": "exact Fw_diff hS₁ hS₂ hτ0 hτ₁ hτ₂ hh.pesos ⟨hσ.1, hσ.2.trans hs.2⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 598,
+      "name": "measurable_wP",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem measurable_wP {g : E3 → C3} (hg : Pesos g) : Measurable fun σ => wP τ U₁ U₂ g σ ",
+      "argument_source": " by\n  have hc₁ := continuous_clamped hS₁.1 hτ0 hτ₁\n  have hc₂ := continuous_clamped hS₂.1 hτ0 hτ₂\n  have hf : Continuous fun p : ℝ × E3 =>\n      inner ℝ (U₁ (p.2, clamp τ p.1) - U₂ (p.2, clamp τ p.1)) (R0 g p.2) :=\n    (hc₁.sub hc₂).inner ((contDiff_R0 hg).continuous.comp continuous_snd)\n  exact (hf.stronglyMeasurable.integral_prod_right' (ν := volume)).measurable\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hc₁ := continuous_clamped hS₁.1 hτ0 hτ₁"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hc₂ := continuous_clamped hS₂.1 hτ0 hτ₂"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hf : Continuous fun p : ℝ × E3 =>"
+        },
+        {
+          "line_offset": 6,
+          "text": "exact (hf.stronglyMeasurable.integral_prod_right' (ν := volume)).measurable"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 606,
+      "name": "measurable_nP",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem measurable_nP {g : E3 → C3} (hg : Pesos g) : Measurable fun σ => nP τ U₁ U₂ g σ ",
+      "argument_source": " by\n  have hm : ∀ {T : ℝ} {U : E3 × ℝ → E3} {P : E3 × ℝ → ℝ}, SolucaoLocal ν u₀ T U P → τ < T →\n      ∀ j, Measurable fun σ => pr (Nc τ U j σ) (mjg j g) := by\n    intro T U P hS hτ j\n    have hc := continuous_clamped hS.1 hτ0 hτ\n    have hf : Continuous fun p : ℝ × E3 =>\n        inner ℝ (U (p.2, clamp τ p.1) j • U (p.2, clamp τ p.1)) (R0 (mjg j g) p.2) :=\n      ((((EuclideanSpace.proj (𝕜 := ℝ) j).continuous.comp hc).smul hc).inner\n        ((contDiff_R0 (pesos_mj hg j)).continuous.comp continuous_snd))\n    exact (hf.stronglyMeasurable.integral_prod_right' (ν := volume)).measurable\n  unfold nP\n  exact Finset.measurable_fun_sum _ fun j _ => (hm hS₁ hτ₁ j).sub (hm hS₂ hτ₂ j)\n\n/-- **A fórmula de Duhamel testada**: a parte viscosa é absorvida pelo calor. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hm : ∀ {T : ℝ} {U : E3 × ℝ → E3} {P : E3 × ℝ → ℝ}, SolucaoLocal ν u₀ T U P → τ < T →"
+        },
+        {
+          "line_offset": 3,
+          "text": "intro T U P hS hτ j"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hc := continuous_clamped hS.1 hτ0 hτ"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hf : Continuous fun p : ℝ × E3 =>"
+        },
+        {
+          "line_offset": 9,
+          "text": "exact (hf.stronglyMeasurable.integral_prod_right' (ν := volume)).measurable"
+        },
+        {
+          "line_offset": 11,
+          "text": "exact Finset.measurable_fun_sum _ fun j _ => (hm hS₁ hτ₁ j).sub (hm hS₂ hτ₂ j)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMild.lean",
+      "line": 620,
+      "name": "duhamel_testado",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem duhamel_testado (hν : 0 ≤ ν) {h : E3 → C3} (hh : Teste h) {t : ℝ} (ht : t ∈ Icc 0 τ) :\n    wP τ U₁ U₂ h t = ∫ σ in (0 : ℝ)..t, nP τ U₁ U₂ (Hk (4 * π ^ 2 * ν) h 0 (t - σ)) σ ",
+      "argument_source": " by\n  set c : ℝ := 4 * π ^ 2 * ν with hc_def\n  have hc : 0 ≤ c := by positivity\n  have ht0 : 0 ≤ t := ht.1\n  obtain ⟨ρ, M, hρ, hB⟩ := Teste.bola hh\n  have hM : 0 ≤ M := (norm_nonneg _).trans (hB.2.2 0)\n  set g : ℕ → ℝ → E3 → C3 := fun k r => Hk c h k (t - r) with hg_def\n  have hgT : ∀ k r, Teste (g k r) := fun k r => Teste.heat hh k (t - r)\n  have hsucc : ∀ k r, Hk c (g k r) 1 0 = g (k + 1) r := by\n    intro k r\n    rw [Hk_one_zero]\n    funext η\n    simp only [hg_def]\n    rw [Hk_succ, smul_smul]\n  have hg0 : g 0 t = h := by\n    funext η\n    simp [hg_def, Hk]\n  have dW : ∀ k σ r, HasDerivAt (fun r => wP τ U₁ U₂ (g k r) σ) (wP τ U₁ U₂ (g (k + 1) r) σ) r :=\n    fun k σ r => hasDerivAt_wP hS₁ hS₂ hτ0 hτ₁ hτ₂ hB hc k t σ r\n  have dN : ∀ k σ r, HasDerivAt (fun r => nP τ U₁ U₂ (g k r) σ) (nP τ U₁ U₂ (g (k + 1) r) σ) r :=\n    fun k σ r => hasDerivAt_nP hS₁ hS₂ hτ0 hτ₁ hτ₂ hB hc k t σ r\n  -- cotas em `[0, t]`\n  obtain ⟨KW, hKW0, hKW⟩ := wP_bound hS₁ hS₂ hτ0 hτ₁ hτ₂\n  obtain ⟨KN, hKN0, hKN⟩ := nP_bound hS₁ hS₂ hτ0 hτ₁ hτ₂\n  set Mk : ℕ → ℝ := fun k => (c * ρ ^ 2) ^ k * exp (c * ρ ^ 2 * t) * M with hMk\n  have hMk0 : ∀ k, 0 ≤ Mk k := fun k => by positivity\n  have hBg : ∀ k, ∀ r ∈ Icc 0 t, Bola ρ (Mk k) (g k r) := by\n    intro k r hr\n    have h1 := hB.heat hc k (t - r)\n    refine ⟨h1.1, h1.2.1, fun η => (h1.2.2 η).trans ?_⟩\n    have : |t - r| ≤ t := by rw [abs_of_nonneg (by linarith [hr.2])]; linarith [hr.1]\n    simp only [hMk]\n    gcongr\n  have bW : ∀ k, ∀ r ∈ Icc 0 t, ∀ σ, |wP τ U₁ U₂ (g k r) σ| ≤ Mk k * (KW + Vb ρ) / 2 :=\n    fun k r hr σ => hKW (hBg k r hr) σ\n  have bN : ∀ k, ∀ r ∈ Icc 0 t, ∀ σ,\n      |nP τ U₁ U₂ (g k r) σ| ≤ KN * (2 * π * (1 + max ρ 0) * Mk k) * Vb ρ :=\n    fun k r hr σ => hKN (hBg k r hr) σ\n  -- mensurabilidade conjunta\n  have mW : ∀ k, Measurable (Function.uncurry fun σ r => wP τ U₁ U₂ (g k r) σ) := by\n    intro k\n    have h1 : Measurable (Function.uncurry fun r σ => wP τ U₁ U₂ (g k r) σ) :=\n      measurable_uncurry_of_continuous_of_measurable\n        (fun σ => continuous_iff_continuousAt.mpr fun r => (dW k σ r).continuousAt)\n        (fun r => measurable_wP hS₁ hS₂ hτ0 hτ₁ hτ₂ (hgT k r).pesos)\n    have e : (Function.uncurry fun σ r => wP τ U₁ U₂ (g k r) σ) =\n        (Function.uncurry fun r σ => wP τ U₁ U₂ (g k r) σ) ∘ Prod.swap := by\n      funext p\n      simp only [Function.comp_apply, Function.uncurry, Prod.fst_swap, Prod.snd_swap]\n    rw [e]\n    exact h1.comp measurable_swap\n  have mN : ∀ k, Measurable (Function.uncurry fun σ r => nP τ U₁ U₂ (g k r) σ) := by\n    intro k\n    have h1 : Measurable (Function.uncurry fun r σ => nP τ U₁ U₂ (g k r) σ) :=\n      measurable_uncurry_of_continuous_of_measurable\n        (fun σ => continuous_iff_continuousAt.mpr fun r => (dN k σ r).continuousAt)\n        (fun r => measurable_nP hS₁ hS₂ hτ0 hτ₁ hτ₂ (hgT k r).pesos)\n    have e : (Function.uncurry fun σ r => nP τ U₁ U₂ (g k r) σ) =\n        (Function.uncurry fun r σ => nP τ U₁ U₂ (g k r) σ) ∘ Prod.swap := by\n      funext p\n      simp only [Function.comp_apply, Function.uncurry, Prod.fst_swap, Prod.snd_swap]\n    rw [e]\n    exact h1.comp measurable_swap\n  have mdiag : ∀ {F : ℝ → ℝ → ℝ}, Measurable (Function.uncurry F) →\n      Measurable fun σ => F σ σ := fun hF => hF.comp (measurable_id.prodMk measurable_id)\n  -- passo 1\n  have s1 : wP τ U₁ U₂ (g 0 t) t = ∫ σ in (0 : ℝ)..t,\n      (-wP τ U₁ U₂ (g 1 t) σ + nP τ U₁ U₂ (g 0 t) σ) := by\n    have := fraca_W hS₁ hS₂ hτ0 hτ₁ hτ₂ (hgT 0 t) ht\n    rw [hsucc] at this\n    exact this\n  have e0 : wP τ U₁ U₂ h t = wP τ U₁ U₂ (g 0 t) t := by rw [hg0]\n  -- passo 2: FTC em `r`\n  set F : ℝ → ℝ → ℝ := fun σ r => -wP τ U₁ U₂ (g 2 r) σ + nP τ U₁ U₂ (g 1 r) σ with hF_def\n  have hFm : Measurable (Function.uncurry F) := ((mW 2).neg).add (mN 1)\n  have s2 : ∀ σ, (-wP τ U₁ U₂ (g 1 t) σ + nP τ U₁ U₂ (g 0 t) σ) =\n      (-wP τ U₁ U₂ (g 1 σ) σ + nP τ U₁ U₂ (g 0 σ) σ) + ∫ r in σ..t, F σ r := by\n    intro σ\n    have hd : ∀ r ∈ uIcc σ t, HasDerivAt (fun r => -wP τ U₁ U₂ (g 1 r) σ + nP τ U₁ U₂ (g 0 r) σ)\n        (F σ r) r := fun r _ => ((dW 1 σ r).neg).add (dN 0 σ r)\n    have hcont : Continuous fun r => F σ r := by\n      refine continuous_iff_continuousAt.mpr fun r => ?_\n      exact ((dW 2 σ r).continuousAt.neg).add (dN 1 σ r).continuousAt\n    have := intervalIntegral.integral_eq_sub_of_hasDerivAt hd (hcont.intervalIntegrable _ _)\n    linarith\n  -- integrabilidades\n  set A : ℝ → ℝ := fun σ => -wP τ U₁ U₂ (g 1 σ) σ + nP τ U₁ U₂ (g 0 σ) σ with hA_def\n  have hAi : IntervalIntegrable A volume 0 t := by\n    refine ii_of_bound ((mdiag (mW 1)).neg.add (mdiag (mN 0))) ht0 (K := Mk 1 * (KW + Vb ρ) / 2 +\n      KN * (2 * π * (1 + max ρ 0) * Mk 0) * Vb ρ) fun σ hσ => ?_\n    show |-wP τ U₁ U₂ (g 1 σ) σ + nP τ U₁ U₂ (g 0 σ) σ| ≤ _\n    refine (abs_add_le _ _).trans (add_le_add ?_ (bN 0 σ hσ σ))\n    rw [abs_neg]\n    exact bW 1 σ hσ σ\n  have hLi : IntervalIntegrable (fun σ => -wP τ U₁ U₂ (g 1 t) σ + nP τ U₁ U₂ (g 0 t) σ)\n      volume 0 t := by\n    refine ii_of_bound ((measurable_wP hS₁ hS₂ hτ0 hτ₁ hτ₂ (hgT 1 t).pesos).neg.add\n      (measurable_nP hS₁ hS₂ hτ0 hτ₁ hτ₂ (hgT 0 t).pesos)) ht0 (K := Mk 1 * (KW + Vb ρ) / 2 +\n      KN * (2 * π * (1 + max ρ 0) * Mk 0) * Vb ρ) fun σ _ => ?_\n    have htt : t ∈ Icc 0 t := ⟨ht0, le_rfl⟩\n    show |-wP τ U₁ U₂ (g 1 t) σ + nP τ U₁ U₂ (g 0 t) σ| ≤ _\n    refine (abs_add_le _ _).trans (add_le_add ?_ (bN 0 t htt σ))\n    rw [abs_neg]\n    exact bW 1 t htt σ\n  have hBi : IntervalIntegrable (fun σ => ∫ r in σ..t, F σ r) volume 0 t := by\n    have : (fun σ => ∫ r in σ..t, F σ r) =\n        fun σ => (-wP τ U₁ U₂ (g 1 t) σ + nP τ U₁ U₂ (g 0 t) σ) - A σ := by\n      funext σ\n      rw [s2 σ]\n      ring\n    rw [this]\n    exact hLi.sub hAi\n  have hDi : IntervalIntegrable (fun r => wP τ U₁ U₂ (g 1 r) r) volume 0 t :=\n    ii_of_bound (mdiag (mW 1)) ht0 fun σ hσ => bW 1 σ hσ σ\n  -- passo 3–5\n  have s3 : ∫ σ in (0 : ℝ)..t, (-wP τ U₁ U₂ (g 1 t) σ + nP τ U₁ U₂ (g 0 t) σ) =\n      (∫ σ in (0 : ℝ)..t, A σ) + ∫ σ in (0 : ℝ)..t, (∫ r in σ..t, F σ r) := by\n    rw [← intervalIntegral.integral_add hAi hBi]\n    exact intervalIntegral.integral_congr fun σ _ => s2 σ\n  have s4 : ∫ σ in (0 : ℝ)..t, (∫ r in σ..t, F σ r) =\n      ∫ r in (0 : ℝ)..t, (∫ σ in (0 : ℝ)..r, F σ r) := by\n    refine triangle hFm ht0 (K := Mk 2 * (KW + Vb ρ) / 2 +\n      KN * (2 * π * (1 + max ρ 0) * Mk 1) * Vb ρ) fun σ _ r hr => ?_\n    refine (abs_add_le _ _).trans (add_le_add ?_ (bN 1 r hr σ))\n    rw [abs_neg]\n    exact bW 2 r hr σ\n  have s5 : ∫ r in (0 : ℝ)..t, (∫ σ in (0 : ℝ)..r, F σ r) =\n      ∫ r in (0 : ℝ)..t, wP τ U₁ U₂ (g 1 r) r := by\n    refine intervalIntegral.integral_congr fun r hr => ?_\n    rw [uIcc_of_le ht0] at hr\n    have := fraca_W hS₁ hS₂ hτ0 hτ₁ hτ₂ (hgT 1 r) ⟨hr.1, hr.2.trans ht.2⟩\n    rw [hsucc] at this\n    exact this.symm\n  rw [e0, s1, s3, s4, s5, ← intervalIntegral.integral_add hAi hDi]\n  refine intervalIntegral.integral_congr fun σ _ => ?_\n  simp only [hA_def]\n  ring\n\nend Hip\n\nend Dois\n\nend ATK.NSMild\n\n#print axioms ATK.NSMild.Wc\n#print axioms ATK.NSMild.Nc\n#print axioms ATK.NSMild.mjg\n#print axioms ATK.NSMild.wP\n#print axioms ATK.NSMild.nP\n#print axioms ATK.NSMild.clamp_mem\n#print axioms ATK.NSMild.Bola.mul_mj\n#print axioms ATK.NSMild.Hk_mjg\n#print axioms ATK.NSMild.Teste.pesos_mjg\n#print axioms ATK.NSMild.triangle\n#print axioms ATK.NSMild.ii_of_bound\n#print axioms ATK.NSMild.continuous_clamped\n#print axioms ATK.NSMild.bounds_clamped\n#print axioms ATK.NSMild.Wc_props\n#print axioms ATK.NSMild.Nc_props\n#print axioms ATK.NSMild.pr_smul\n#print axioms ATK.NSMild.sum_mj_sq_smul\n#print axioms ATK.NSMild.Fw_bounded\n#print axioms ATK.NSMild.intervalIntegrable_Fw\n#print axioms ATK.NSMild.Hk_one_zero\n#print axioms ATK.NSMild.wP_bound\n#print axioms ATK.NSMild.nP_bound\n#print axioms ATK.NSMild.hasDerivAt_wP\n#print axioms ATK.NSMild.hasDerivAt_nP\n#print axioms ATK.NSMild.Fw_diff\n#print axioms ATK.NSMild.fraca_W\n#print axioms ATK.NSMild.measurable_wP\n#print axioms ATK.NSMild.measurable_nP\n#print axioms ATK.NSMild.duhamel_testado\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "set c : ℝ := 4 * π ^ 2 * ν with hc_def"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hc : 0 ≤ c := by positivity"
+        },
+        {
+          "line_offset": 3,
+          "text": "have ht0 : 0 ≤ t := ht.1"
+        },
+        {
+          "line_offset": 4,
+          "text": "obtain ⟨ρ, M, hρ, hB⟩ := Teste.bola hh"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hM : 0 ≤ M := (norm_nonneg _).trans (hB.2.2 0)"
+        },
+        {
+          "line_offset": 6,
+          "text": "set g : ℕ → ℝ → E3 → C3 := fun k r => Hk c h k (t - r) with hg_def"
+        },
+        {
+          "line_offset": 7,
+          "text": "have hgT : ∀ k r, Teste (g k r) := fun k r => Teste.heat hh k (t - r)"
+        },
+        {
+          "line_offset": 8,
+          "text": "have hsucc : ∀ k r, Hk c (g k r) 1 0 = g (k + 1) r := by"
+        },
+        {
+          "line_offset": 9,
+          "text": "intro k r"
+        },
+        {
+          "line_offset": 10,
+          "text": "rw [Hk_one_zero]"
+        },
+        {
+          "line_offset": 12,
+          "text": "simp only [hg_def]"
+        },
+        {
+          "line_offset": 13,
+          "text": "rw [Hk_succ, smul_smul]"
+        },
+        {
+          "line_offset": 14,
+          "text": "have hg0 : g 0 t = h := by"
+        },
+        {
+          "line_offset": 16,
+          "text": "simp [hg_def, Hk]"
+        },
+        {
+          "line_offset": 17,
+          "text": "have dW : ∀ k σ r, HasDerivAt (fun r => wP τ U₁ U₂ (g k r) σ) (wP τ U₁ U₂ (g (k + 1) r) σ) r :="
+        },
+        {
+          "line_offset": 19,
+          "text": "have dN : ∀ k σ r, HasDerivAt (fun r => nP τ U₁ U₂ (g k r) σ) (nP τ U₁ U₂ (g (k + 1) r) σ) r :="
+        },
+        {
+          "line_offset": 22,
+          "text": "obtain ⟨KW, hKW0, hKW⟩ := wP_bound hS₁ hS₂ hτ0 hτ₁ hτ₂"
+        },
+        {
+          "line_offset": 23,
+          "text": "obtain ⟨KN, hKN0, hKN⟩ := nP_bound hS₁ hS₂ hτ0 hτ₁ hτ₂"
+        },
+        {
+          "line_offset": 24,
+          "text": "set Mk : ℕ → ℝ := fun k => (c * ρ ^ 2) ^ k * exp (c * ρ ^ 2 * t) * M with hMk"
+        },
+        {
+          "line_offset": 25,
+          "text": "have hMk0 : ∀ k, 0 ≤ Mk k := fun k => by positivity"
+        },
+        {
+          "line_offset": 26,
+          "text": "have hBg : ∀ k, ∀ r ∈ Icc 0 t, Bola ρ (Mk k) (g k r) := by"
+        },
+        {
+          "line_offset": 27,
+          "text": "intro k r hr"
+        },
+        {
+          "line_offset": 28,
+          "text": "have h1 := hB.heat hc k (t - r)"
+        },
+        {
+          "line_offset": 29,
+          "text": "refine ⟨h1.1, h1.2.1, fun η => (h1.2.2 η).trans ?_⟩"
+        },
+        {
+          "line_offset": 30,
+          "text": "have : |t - r| ≤ t := by rw [abs_of_nonneg (by linarith [hr.2])]; linarith [hr.1]"
+        },
+        {
+          "line_offset": 31,
+          "text": "simp only [hMk]"
+        },
+        {
+          "line_offset": 33,
+          "text": "have bW : ∀ k, ∀ r ∈ Icc 0 t, ∀ σ, |wP τ U₁ U₂ (g k r) σ| ≤ Mk k * (KW + Vb ρ) / 2 :="
+        },
+        {
+          "line_offset": 35,
+          "text": "have bN : ∀ k, ∀ r ∈ Icc 0 t, ∀ σ,"
+        },
+        {
+          "line_offset": 36,
+          "text": "|nP τ U₁ U₂ (g k r) σ| ≤ KN * (2 * π * (1 + max ρ 0) * Mk k) * Vb ρ :="
+        },
+        {
+          "line_offset": 39,
+          "text": "have mW : ∀ k, Measurable (Function.uncurry fun σ r => wP τ U₁ U₂ (g k r) σ) := by"
+        },
+        {
+          "line_offset": 40,
+          "text": "intro k"
+        },
+        {
+          "line_offset": 41,
+          "text": "have h1 : Measurable (Function.uncurry fun r σ => wP τ U₁ U₂ (g k r) σ) :="
+        },
+        {
+          "line_offset": 45,
+          "text": "have e : (Function.uncurry fun σ r => wP τ U₁ U₂ (g k r) σ) ="
+        },
+        {
+          "line_offset": 48,
+          "text": "simp only [Function.comp_apply, Function.uncurry, Prod.fst_swap, Prod.snd_swap]"
+        },
+        {
+          "line_offset": 49,
+          "text": "rw [e]"
+        },
+        {
+          "line_offset": 50,
+          "text": "exact h1.comp measurable_swap"
+        },
+        {
+          "line_offset": 51,
+          "text": "have mN : ∀ k, Measurable (Function.uncurry fun σ r => nP τ U₁ U₂ (g k r) σ) := by"
+        },
+        {
+          "line_offset": 52,
+          "text": "intro k"
+        },
+        {
+          "line_offset": 53,
+          "text": "have h1 : Measurable (Function.uncurry fun r σ => nP τ U₁ U₂ (g k r) σ) :="
+        },
+        {
+          "line_offset": 57,
+          "text": "have e : (Function.uncurry fun σ r => nP τ U₁ U₂ (g k r) σ) ="
+        },
+        {
+          "line_offset": 60,
+          "text": "simp only [Function.comp_apply, Function.uncurry, Prod.fst_swap, Prod.snd_swap]"
+        },
+        {
+          "line_offset": 61,
+          "text": "rw [e]"
+        },
+        {
+          "line_offset": 62,
+          "text": "exact h1.comp measurable_swap"
+        },
+        {
+          "line_offset": 63,
+          "text": "have mdiag : ∀ {F : ℝ → ℝ → ℝ}, Measurable (Function.uncurry F) →"
+        },
+        {
+          "line_offset": 66,
+          "text": "have s1 : wP τ U₁ U₂ (g 0 t) t = ∫ σ in (0 : ℝ)..t,"
+        },
+        {
+          "line_offset": 68,
+          "text": "have := fraca_W hS₁ hS₂ hτ0 hτ₁ hτ₂ (hgT 0 t) ht"
+        },
+        {
+          "line_offset": 69,
+          "text": "rw [hsucc] at this"
+        },
+        {
+          "line_offset": 70,
+          "text": "exact this"
+        },
+        {
+          "line_offset": 71,
+          "text": "have e0 : wP τ U₁ U₂ h t = wP τ U₁ U₂ (g 0 t) t := by rw [hg0]"
+        },
+        {
+          "line_offset": 73,
+          "text": "set F : ℝ → ℝ → ℝ := fun σ r => -wP τ U₁ U₂ (g 2 r) σ + nP τ U₁ U₂ (g 1 r) σ with hF_def"
+        },
+        {
+          "line_offset": 74,
+          "text": "have hFm : Measurable (Function.uncurry F) := ((mW 2).neg).add (mN 1)"
+        },
+        {
+          "line_offset": 75,
+          "text": "have s2 : ∀ σ, (-wP τ U₁ U₂ (g 1 t) σ + nP τ U₁ U₂ (g 0 t) σ) ="
+        },
+        {
+          "line_offset": 77,
+          "text": "intro σ"
+        },
+        {
+          "line_offset": 78,
+          "text": "have hd : ∀ r ∈ uIcc σ t, HasDerivAt (fun r => -wP τ U₁ U₂ (g 1 r) σ + nP τ U₁ U₂ (g 0 r) σ)"
+        },
+        {
+          "line_offset": 80,
+          "text": "have hcont : Continuous fun r => F σ r := by"
+        },
+        {
+          "line_offset": 81,
+          "text": "refine continuous_iff_continuousAt.mpr fun r => ?_"
+        },
+        {
+          "line_offset": 82,
+          "text": "exact ((dW 2 σ r).continuousAt.neg).add (dN 1 σ r).continuousAt"
+        },
+        {
+          "line_offset": 83,
+          "text": "have := intervalIntegral.integral_eq_sub_of_hasDerivAt hd (hcont.intervalIntegrable _ _)"
+        },
+        {
+          "line_offset": 86,
+          "text": "set A : ℝ → ℝ := fun σ => -wP τ U₁ U₂ (g 1 σ) σ + nP τ U₁ U₂ (g 0 σ) σ with hA_def"
+        },
+        {
+          "line_offset": 87,
+          "text": "have hAi : IntervalIntegrable A volume 0 t := by"
+        },
+        {
+          "line_offset": 88,
+          "text": "refine ii_of_bound ((mdiag (mW 1)).neg.add (mdiag (mN 0))) ht0 (K := Mk 1 * (KW + Vb ρ) / 2 +"
+        },
+        {
+          "line_offset": 90,
+          "text": "show |-wP τ U₁ U₂ (g 1 σ) σ + nP τ U₁ U₂ (g 0 σ) σ| ≤ _"
+        },
+        {
+          "line_offset": 91,
+          "text": "refine (abs_add_le _ _).trans (add_le_add ?_ (bN 0 σ hσ σ))"
+        },
+        {
+          "line_offset": 92,
+          "text": "rw [abs_neg]"
+        },
+        {
+          "line_offset": 93,
+          "text": "exact bW 1 σ hσ σ"
+        },
+        {
+          "line_offset": 94,
+          "text": "have hLi : IntervalIntegrable (fun σ => -wP τ U₁ U₂ (g 1 t) σ + nP τ U₁ U₂ (g 0 t) σ)"
+        },
+        {
+          "line_offset": 96,
+          "text": "refine ii_of_bound ((measurable_wP hS₁ hS₂ hτ0 hτ₁ hτ₂ (hgT 1 t).pesos).neg.add"
+        },
+        {
+          "line_offset": 99,
+          "text": "have htt : t ∈ Icc 0 t := ⟨ht0, le_rfl⟩"
+        },
+        {
+          "line_offset": 100,
+          "text": "show |-wP τ U₁ U₂ (g 1 t) σ + nP τ U₁ U₂ (g 0 t) σ| ≤ _"
+        },
+        {
+          "line_offset": 101,
+          "text": "refine (abs_add_le _ _).trans (add_le_add ?_ (bN 0 t htt σ))"
+        },
+        {
+          "line_offset": 102,
+          "text": "rw [abs_neg]"
+        },
+        {
+          "line_offset": 103,
+          "text": "exact bW 1 t htt σ"
+        },
+        {
+          "line_offset": 104,
+          "text": "have hBi : IntervalIntegrable (fun σ => ∫ r in σ..t, F σ r) volume 0 t := by"
+        },
+        {
+          "line_offset": 105,
+          "text": "have : (fun σ => ∫ r in σ..t, F σ r) ="
+        },
+        {
+          "line_offset": 108,
+          "text": "rw [s2 σ]"
+        },
+        {
+          "line_offset": 110,
+          "text": "rw [this]"
+        },
+        {
+          "line_offset": 111,
+          "text": "exact hLi.sub hAi"
+        },
+        {
+          "line_offset": 112,
+          "text": "have hDi : IntervalIntegrable (fun r => wP τ U₁ U₂ (g 1 r) r) volume 0 t :="
+        },
+        {
+          "line_offset": 115,
+          "text": "have s3 : ∫ σ in (0 : ℝ)..t, (-wP τ U₁ U₂ (g 1 t) σ + nP τ U₁ U₂ (g 0 t) σ) ="
+        },
+        {
+          "line_offset": 117,
+          "text": "rw [← intervalIntegral.integral_add hAi hBi]"
+        },
+        {
+          "line_offset": 118,
+          "text": "exact intervalIntegral.integral_congr fun σ _ => s2 σ"
+        },
+        {
+          "line_offset": 119,
+          "text": "have s4 : ∫ σ in (0 : ℝ)..t, (∫ r in σ..t, F σ r) ="
+        },
+        {
+          "line_offset": 121,
+          "text": "refine triangle hFm ht0 (K := Mk 2 * (KW + Vb ρ) / 2 +"
+        },
+        {
+          "line_offset": 123,
+          "text": "refine (abs_add_le _ _).trans (add_le_add ?_ (bN 1 r hr σ))"
+        },
+        {
+          "line_offset": 124,
+          "text": "rw [abs_neg]"
+        },
+        {
+          "line_offset": 125,
+          "text": "exact bW 2 r hr σ"
+        },
+        {
+          "line_offset": 126,
+          "text": "have s5 : ∫ r in (0 : ℝ)..t, (∫ σ in (0 : ℝ)..r, F σ r) ="
+        },
+        {
+          "line_offset": 128,
+          "text": "refine intervalIntegral.integral_congr fun r hr => ?_"
+        },
+        {
+          "line_offset": 129,
+          "text": "rw [uIcc_of_le ht0] at hr"
+        },
+        {
+          "line_offset": 130,
+          "text": "have := fraca_W hS₁ hS₂ hτ0 hτ₁ hτ₂ (hgT 1 r) ⟨hr.1, hr.2.trans ht.2⟩"
+        },
+        {
+          "line_offset": 131,
+          "text": "rw [hsucc] at this"
+        },
+        {
+          "line_offset": 132,
+          "text": "exact this.symm"
+        },
+        {
+          "line_offset": 133,
+          "text": "rw [e0, s1, s3, s4, s5, ← intervalIntegral.integral_add hAi hDi]"
+        },
+        {
+          "line_offset": 134,
+          "text": "refine intervalIntegral.integral_congr fun σ _ => ?_"
+        },
+        {
+          "line_offset": 135,
+          "text": "simp only [hA_def]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLCauda.lean",
+      "line": 26,
+      "name": "norm_fN_le",
+      "sha": "b9d19135ab0fddebd684cf0a6c4cbc4723de15eb",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_fN_le (σ : ℝ) (N : ℕ) (t : ℝ) :\n    ‖fN σ N t‖ ≤ Set.indicator (Ioi (N : ℝ)) (fun u : ℝ => u ^ (-σ - 1 / 2)) t ",
+      "argument_source": " by\n  unfold fN\n  by_cases ht : t ∈ Ioi (N : ℝ)\n  · have ht0 : 0 ≤ t := le_trans (Nat.cast_nonneg N) (le_of_lt ht)\n    rw [Set.indicator_of_mem ht, Set.indicator_of_mem ht, Complex.norm_real, Real.norm_eq_abs,\n      abs_of_nonneg (mul_nonneg (Real.rpow_nonneg ht0 _) (Int.fract_nonneg _))]\n    exact mul_le_of_le_one_right (Real.rpow_nonneg ht0 _) (Int.fract_lt_one _).le\n  · rw [Set.indicator_of_notMem ht, Set.indicator_of_notMem ht, norm_zero]\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "by_cases ht : t ∈ Ioi (N : ℝ)"
+        },
+        {
+          "line_offset": 3,
+          "text": "· have ht0 : 0 ≤ t := le_trans (Nat.cast_nonneg N) (le_of_lt ht)"
+        },
+        {
+          "line_offset": 4,
+          "text": "rw [Set.indicator_of_mem ht, Set.indicator_of_mem ht, Complex.norm_real, Real.norm_eq_abs,"
+        },
+        {
+          "line_offset": 6,
+          "text": "exact mul_le_of_le_one_right (Real.rpow_nonneg ht0 _) (Int.fract_lt_one _).le"
+        },
+        {
+          "line_offset": 7,
+          "text": "· rw [Set.indicator_of_notMem ht, Set.indicator_of_notMem ht, norm_zero]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLCauda.lean",
+      "line": 36,
+      "name": "measurable_fN",
+      "sha": "b9d19135ab0fddebd684cf0a6c4cbc4723de15eb",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem measurable_fN (σ : ℝ) (N : ℕ) : Measurable (fN σ N) ",
+      "argument_source": " by\n  unfold fN\n  refine Measurable.indicator ?_ measurableSet_Ioi\n  exact Complex.measurable_ofReal.comp ((measurable_id.pow_const _).mul measurable_fract)\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "refine Measurable.indicator ?_ measurableSet_Ioi"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact Complex.measurable_ofReal.comp ((measurable_id.pow_const _).mul measurable_fract)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLCauda.lean",
+      "line": 41,
+      "name": "mellinConvergent_fN",
+      "sha": "b9d19135ab0fddebd684cf0a6c4cbc4723de15eb",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem mellinConvergent_fN {σ : ℝ} (hσ : 0 < σ) {N : ℕ} (hN : 1 ≤ N) :\n    MellinConvergent (fN σ N) ((1 / 2 : ℝ) : ℂ) ",
+      "argument_source": " by\n  have hN0 : (0 : ℝ) < N := by exact_mod_cast hN\n  unfold MellinConvergent\n  have hdom : IntegrableOn (fun t : ℝ => Set.indicator (Ioi (N : ℝ)) (fun u : ℝ => u ^ (-σ - 1)) t)\n      (Ioi 0) := by\n    refine (integrable_indicator_iff measurableSet_Ioi).mpr ?_ |>.integrableOn\n    exact integrableOn_Ioi_rpow_of_lt (by linarith) hN0\n  refine Integrable.mono' hdom ?_ ?_\n  · exact (((Complex.measurable_ofReal.pow_const _).smul (measurable_fN σ N))).aestronglyMeasurable\n  · refine (ae_restrict_iff' measurableSet_Ioi).mpr (Filter.Eventually.of_forall fun t ht => ?_)\n    rw [norm_smul, norm_cpow_eq_rpow_re_of_pos ht]\n    have hre : (((1 / 2 : ℝ) : ℂ) - 1).re = -1 / 2 := by norm_num\n    rw [hre]\n    by_cases htN : t ∈ Ioi (N : ℝ)\n    · have := norm_fN_le σ N t\n      rw [Set.indicator_of_mem htN] at this ⊢\n      calc t ^ (-1 / 2 : ℝ) * ‖fN σ N t‖ ≤ t ^ (-1 / 2 : ℝ) * t ^ (-σ - 1 / 2) :=\n            mul_le_mul_of_nonneg_left this (Real.rpow_nonneg ht.le _)\n        _ = t ^ (-σ - 1) := by\n            rw [← Real.rpow_add ht]; congr 1; ring\n    · rw [Set.indicator_of_notMem htN]\n      unfold fN; rw [Set.indicator_of_notMem htN, norm_zero, mul_zero]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hN0 : (0 : ℝ) < N := by exact_mod_cast hN"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hdom : IntegrableOn (fun t : ℝ => Set.indicator (Ioi (N : ℝ)) (fun u : ℝ => u ^ (-σ - 1)) t)"
+        },
+        {
+          "line_offset": 5,
+          "text": "refine (integrable_indicator_iff measurableSet_Ioi).mpr ?_ |>.integrableOn"
+        },
+        {
+          "line_offset": 6,
+          "text": "exact integrableOn_Ioi_rpow_of_lt (by linarith) hN0"
+        },
+        {
+          "line_offset": 7,
+          "text": "refine Integrable.mono' hdom ?_ ?_"
+        },
+        {
+          "line_offset": 8,
+          "text": "· exact (((Complex.measurable_ofReal.pow_const _).smul (measurable_fN σ N))).aestronglyMeasurable"
+        },
+        {
+          "line_offset": 9,
+          "text": "· refine (ae_restrict_iff' measurableSet_Ioi).mpr (Filter.Eventually.of_forall fun t ht => ?_)"
+        },
+        {
+          "line_offset": 10,
+          "text": "rw [norm_smul, norm_cpow_eq_rpow_re_of_pos ht]"
+        },
+        {
+          "line_offset": 11,
+          "text": "have hre : (((1 / 2 : ℝ) : ℂ) - 1).re = -1 / 2 := by norm_num"
+        },
+        {
+          "line_offset": 12,
+          "text": "rw [hre]"
+        },
+        {
+          "line_offset": 13,
+          "text": "by_cases htN : t ∈ Ioi (N : ℝ)"
+        },
+        {
+          "line_offset": 14,
+          "text": "· have := norm_fN_le σ N t"
+        },
+        {
+          "line_offset": 15,
+          "text": "rw [Set.indicator_of_mem htN] at this ⊢"
+        },
+        {
+          "line_offset": 16,
+          "text": "calc t ^ (-1 / 2 : ℝ) * ‖fN σ N t‖ ≤ t ^ (-1 / 2 : ℝ) * t ^ (-σ - 1 / 2) :="
+        },
+        {
+          "line_offset": 19,
+          "text": "rw [← Real.rpow_add ht]; congr 1; ring"
+        },
+        {
+          "line_offset": 20,
+          "text": "· rw [Set.indicator_of_notMem htN]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLCauda.lean",
+      "line": 65,
+      "name": "integrableOn_sq_fN",
+      "sha": "b9d19135ab0fddebd684cf0a6c4cbc4723de15eb",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integrableOn_sq_fN {σ : ℝ} (hσ : 0 < σ) {N : ℕ} (hN : 1 ≤ N) :\n    IntegrableOn (fun t => ‖fN σ N t‖ ^ 2) (Ioi 0) ",
+      "argument_source": " by\n  have hN0 : (0 : ℝ) < N := by exact_mod_cast hN\n  have hdom : IntegrableOn (fun t : ℝ => Set.indicator (Ioi (N : ℝ)) (fun u : ℝ => u ^ (-2 * σ - 1)) t)\n      (Ioi 0) := by\n    refine (integrable_indicator_iff measurableSet_Ioi).mpr ?_ |>.integrableOn\n    exact integrableOn_Ioi_rpow_of_lt (by linarith) hN0\n  refine Integrable.mono' hdom ((measurable_fN σ N).norm.pow_const 2).aestronglyMeasurable ?_\n  refine Filter.Eventually.of_forall fun t => ?_\n  rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]\n  by_cases htN : t ∈ Ioi (N : ℝ)\n  · have ht0 : 0 < t := hN0.trans htN\n    have := norm_fN_le σ N t\n    rw [Set.indicator_of_mem htN] at this ⊢\n    calc ‖fN σ N t‖ ^ 2 ≤ (t ^ (-σ - 1 / 2)) ^ 2 := by gcongr\n      _ = t ^ (-2 * σ - 1) := by\n          rw [← Real.rpow_natCast, ← Real.rpow_mul ht0.le]; congr 1; push_cast; ring\n  · rw [Set.indicator_of_notMem htN]; unfold fN; rw [Set.indicator_of_notMem htN]; simp\n\n/-- `∫_0^∞ |f|² ≤ N^{−2σ}/(2σ)`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hN0 : (0 : ℝ) < N := by exact_mod_cast hN"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hdom : IntegrableOn (fun t : ℝ => Set.indicator (Ioi (N : ℝ)) (fun u : ℝ => u ^ (-2 * σ - 1)) t)"
+        },
+        {
+          "line_offset": 4,
+          "text": "refine (integrable_indicator_iff measurableSet_Ioi).mpr ?_ |>.integrableOn"
+        },
+        {
+          "line_offset": 5,
+          "text": "exact integrableOn_Ioi_rpow_of_lt (by linarith) hN0"
+        },
+        {
+          "line_offset": 6,
+          "text": "refine Integrable.mono' hdom ((measurable_fN σ N).norm.pow_const 2).aestronglyMeasurable ?_"
+        },
+        {
+          "line_offset": 7,
+          "text": "refine Filter.Eventually.of_forall fun t => ?_"
+        },
+        {
+          "line_offset": 8,
+          "text": "rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]"
+        },
+        {
+          "line_offset": 9,
+          "text": "by_cases htN : t ∈ Ioi (N : ℝ)"
+        },
+        {
+          "line_offset": 10,
+          "text": "· have ht0 : 0 < t := hN0.trans htN"
+        },
+        {
+          "line_offset": 11,
+          "text": "have := norm_fN_le σ N t"
+        },
+        {
+          "line_offset": 12,
+          "text": "rw [Set.indicator_of_mem htN] at this ⊢"
+        },
+        {
+          "line_offset": 13,
+          "text": "calc ‖fN σ N t‖ ^ 2 ≤ (t ^ (-σ - 1 / 2)) ^ 2 := by gcongr"
+        },
+        {
+          "line_offset": 15,
+          "text": "rw [← Real.rpow_natCast, ← Real.rpow_mul ht0.le]; congr 1; push_cast; ring"
+        },
+        {
+          "line_offset": 16,
+          "text": "· rw [Set.indicator_of_notMem htN]; unfold fN; rw [Set.indicator_of_notMem htN]; simp"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLCauda.lean",
+      "line": 85,
+      "name": "integral_sq_fN_le",
+      "sha": "b9d19135ab0fddebd684cf0a6c4cbc4723de15eb",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integral_sq_fN_le {σ : ℝ} (hσ : 0 < σ) {N : ℕ} (hN : 1 ≤ N) :\n    ∫ t in Ioi (0 : ℝ), ‖fN σ N t‖ ^ 2 ≤ (N : ℝ) ^ (-2 * σ) / (2 * σ) ",
+      "argument_source": " by\n  have hN0 : (0 : ℝ) < N := by exact_mod_cast hN\n  have hint : IntegrableOn (fun u : ℝ => u ^ (-2 * σ - 1)) (Ioi (N : ℝ)) :=\n    integrableOn_Ioi_rpow_of_lt (by linarith) hN0\n  calc ∫ t in Ioi (0 : ℝ), ‖fN σ N t‖ ^ 2\n      ≤ ∫ t in Ioi (0 : ℝ), Set.indicator (Ioi (N : ℝ)) (fun u : ℝ => u ^ (-2 * σ - 1)) t := by\n        refine setIntegral_mono_on (integrableOn_sq_fN hσ hN)\n          ((integrable_indicator_iff measurableSet_Ioi).mpr hint).integrableOn measurableSet_Ioi\n          fun t ht => ?_\n        by_cases htN : t ∈ Ioi (N : ℝ)\n        · have := norm_fN_le σ N t\n          rw [Set.indicator_of_mem htN] at this ⊢\n          calc ‖fN σ N t‖ ^ 2 ≤ (t ^ (-σ - 1 / 2)) ^ 2 := by gcongr\n            _ = t ^ (-2 * σ - 1) := by\n                rw [← Real.rpow_natCast, ← Real.rpow_mul ht.le]; congr 1; push_cast; ring\n        · rw [Set.indicator_of_notMem htN]; unfold fN; rw [Set.indicator_of_notMem htN]; simp\n    _ = ∫ t in Ioi (N : ℝ), t ^ (-2 * σ - 1) := by\n        rw [setIntegral_indicator measurableSet_Ioi,\n          Set.inter_eq_right.mpr (Ioi_subset_Ioi hN0.le)]\n    _ = (N : ℝ) ^ (-2 * σ) / (2 * σ) := by\n        rw [integral_Ioi_rpow_of_lt (by linarith) hN0]\n        have e : -2 * σ - 1 + 1 = -2 * σ := by ring\n        rw [e]; field_simp\n\n/-- `I_N(σ − iτ) = 𝓜f(1/2 + iτ)`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hN0 : (0 : ℝ) < N := by exact_mod_cast hN"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hint : IntegrableOn (fun u : ℝ => u ^ (-2 * σ - 1)) (Ioi (N : ℝ)) :="
+        },
+        {
+          "line_offset": 4,
+          "text": "calc ∫ t in Ioi (0 : ℝ), ‖fN σ N t‖ ^ 2"
+        },
+        {
+          "line_offset": 6,
+          "text": "refine setIntegral_mono_on (integrableOn_sq_fN hσ hN)"
+        },
+        {
+          "line_offset": 9,
+          "text": "by_cases htN : t ∈ Ioi (N : ℝ)"
+        },
+        {
+          "line_offset": 10,
+          "text": "· have := norm_fN_le σ N t"
+        },
+        {
+          "line_offset": 11,
+          "text": "rw [Set.indicator_of_mem htN] at this ⊢"
+        },
+        {
+          "line_offset": 12,
+          "text": "calc ‖fN σ N t‖ ^ 2 ≤ (t ^ (-σ - 1 / 2)) ^ 2 := by gcongr"
+        },
+        {
+          "line_offset": 14,
+          "text": "rw [← Real.rpow_natCast, ← Real.rpow_mul ht.le]; congr 1; push_cast; ring"
+        },
+        {
+          "line_offset": 15,
+          "text": "· rw [Set.indicator_of_notMem htN]; unfold fN; rw [Set.indicator_of_notMem htN]; simp"
+        },
+        {
+          "line_offset": 17,
+          "text": "rw [setIntegral_indicator measurableSet_Ioi,"
+        },
+        {
+          "line_offset": 20,
+          "text": "rw [integral_Ioi_rpow_of_lt (by linarith) hN0]"
+        },
+        {
+          "line_offset": 21,
+          "text": "have e : -2 * σ - 1 + 1 = -2 * σ := by ring"
+        },
+        {
+          "line_offset": 22,
+          "text": "rw [e]; field_simp"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLCauda.lean",
+      "line": 111,
+      "name": "cauda_eq_mellin",
+      "sha": "b9d19135ab0fddebd684cf0a6c4cbc4723de15eb",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem cauda_eq_mellin (σ : ℝ) {N : ℕ} (hN : 1 ≤ N) (τ : ℝ) :\n    cauda N ((σ : ℂ) - (τ : ℂ) * I) = mellin (fN σ N) (1 / 2 + (τ : ℂ) * I) ",
+      "argument_source": " by\n  have hN0 : (0 : ℝ) < N := by exact_mod_cast hN\n  unfold cauda mellin\n  have hpt : ∀ t : ℝ, (t : ℂ) ^ (1 / 2 + (τ : ℂ) * I - 1) • fN σ N t =\n      Set.indicator (Ioi (N : ℝ))\n        (fun u : ℝ => (u : ℂ) ^ (-((σ : ℂ) - (τ : ℂ) * I) - 1) * ((Int.fract u : ℝ) : ℂ)) t := by\n    intro t\n    unfold fN\n    by_cases htN : t ∈ Ioi (N : ℝ)\n    · have ht0 : 0 < t := hN0.trans htN\n      have htc : (t : ℂ) ≠ 0 := by exact_mod_cast ht0.ne'\n      rw [Set.indicator_of_mem htN, Set.indicator_of_mem htN, smul_eq_mul]\n      push_cast\n      rw [Complex.ofReal_cpow ht0.le, ← mul_assoc, ← cpow_add _ _ htc]\n      congr 2\n      push_cast; ring\n    · rw [Set.indicator_of_notMem htN, Set.indicator_of_notMem htN, smul_zero]\n  simp_rw [hpt]\n  rw [setIntegral_indicator measurableSet_Ioi, Set.inter_eq_right.mpr (Ioi_subset_Ioi hN0.le)]\n\n/-- O lado de Fourier tem quadrado integrável; logo `τ ↦ |𝓜f(1/2+iτ)|²` é integrável. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hN0 : (0 : ℝ) < N := by exact_mod_cast hN"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hpt : ∀ t : ℝ, (t : ℂ) ^ (1 / 2 + (τ : ℂ) * I - 1) • fN σ N t ="
+        },
+        {
+          "line_offset": 6,
+          "text": "intro t"
+        },
+        {
+          "line_offset": 8,
+          "text": "by_cases htN : t ∈ Ioi (N : ℝ)"
+        },
+        {
+          "line_offset": 9,
+          "text": "· have ht0 : 0 < t := hN0.trans htN"
+        },
+        {
+          "line_offset": 10,
+          "text": "have htc : (t : ℂ) ≠ 0 := by exact_mod_cast ht0.ne'"
+        },
+        {
+          "line_offset": 11,
+          "text": "rw [Set.indicator_of_mem htN, Set.indicator_of_mem htN, smul_eq_mul]"
+        },
+        {
+          "line_offset": 13,
+          "text": "rw [Complex.ofReal_cpow ht0.le, ← mul_assoc, ← cpow_add _ _ htc]"
+        },
+        {
+          "line_offset": 16,
+          "text": "· rw [Set.indicator_of_notMem htN, Set.indicator_of_notMem htN, smul_zero]"
+        },
+        {
+          "line_offset": 18,
+          "text": "rw [setIntegral_indicator measurableSet_Ioi, Set.inter_eq_right.mpr (Ioi_subset_Ioi hN0.le)]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLCauda.lean",
+      "line": 133,
+      "name": "integrable_sq_mellin",
+      "sha": "b9d19135ab0fddebd684cf0a6c4cbc4723de15eb",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integrable_sq_mellin {σ : ℝ} (hσ : 0 < σ) {N : ℕ} (hN : 1 ≤ N) :\n    Integrable (fun τ : ℝ => ‖mellin (fN σ N) (1 / 2 + (τ : ℂ) * I)‖ ^ 2) ",
+      "argument_source": " by\n  have hg1 : Integrable (lado (fN σ N)) := integrable_lado (mellinConvergent_fN hσ hN)\n  have hsq : Integrable (fun u => ‖lado (fN σ N) u‖ ^ 2) := by\n    have h := (integrableOn_Ioi_iff (fun t => ‖fN σ N t‖ ^ 2)).mp (integrableOn_sq_fN hσ hN)\n    simpa [norm_sq_lado] using h\n  have hg2 : MemLp (lado (fN σ N)) 2 :=\n    (memLp_two_iff_integrable_sq_norm hg1.aestronglyMeasurable).mpr hsq\n  have hF : MemLp (𝓕 (lado (fN σ N))) 2 := ATK.PlancherelL1L2.memLp_two_fourier hg1 hg2\n  have hFi : Integrable (fun ξ => ‖𝓕 (lado (fN σ N)) ξ‖ ^ 2) :=\n    (memLp_two_iff_integrable_sq_norm hF.aestronglyMeasurable).mp hF\n  have hcomp : Integrable (fun ξ : ℝ =>\n      (fun τ : ℝ => ‖mellin (fN σ N) (1 / 2 + (τ : ℂ) * I)‖ ^ 2) ((2 * π) * ξ)) := by\n    refine hFi.congr (Filter.Eventually.of_forall fun ξ => ?_)\n    simp only\n    rw [fourier_lado]\n  have h2pi : (2 * π) ≠ 0 := by positivity\n  exact (integrable_comp_mul_left_iff _ h2pi).mp hcomp\n\n/-- **A cauda em L²**: `∫_ℝ |I_N(σ+iτ)|² dτ ≤ π N^{−2σ}/σ`, com integrando integrável. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hg1 : Integrable (lado (fN σ N)) := integrable_lado (mellinConvergent_fN hσ hN)"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hsq : Integrable (fun u => ‖lado (fN σ N) u‖ ^ 2) := by"
+        },
+        {
+          "line_offset": 3,
+          "text": "have h := (integrableOn_Ioi_iff (fun t => ‖fN σ N t‖ ^ 2)).mp (integrableOn_sq_fN hσ hN)"
+        },
+        {
+          "line_offset": 4,
+          "text": "simpa [norm_sq_lado] using h"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hg2 : MemLp (lado (fN σ N)) 2 :="
+        },
+        {
+          "line_offset": 7,
+          "text": "have hF : MemLp (𝓕 (lado (fN σ N))) 2 := ATK.PlancherelL1L2.memLp_two_fourier hg1 hg2"
+        },
+        {
+          "line_offset": 8,
+          "text": "have hFi : Integrable (fun ξ => ‖𝓕 (lado (fN σ N)) ξ‖ ^ 2) :="
+        },
+        {
+          "line_offset": 10,
+          "text": "have hcomp : Integrable (fun ξ : ℝ =>"
+        },
+        {
+          "line_offset": 12,
+          "text": "refine hFi.congr (Filter.Eventually.of_forall fun ξ => ?_)"
+        },
+        {
+          "line_offset": 13,
+          "text": "simp only"
+        },
+        {
+          "line_offset": 14,
+          "text": "rw [fourier_lado]"
+        },
+        {
+          "line_offset": 15,
+          "text": "have h2pi : (2 * π) ≠ 0 := by positivity"
+        },
+        {
+          "line_offset": 16,
+          "text": "exact (integrable_comp_mul_left_iff _ h2pi).mp hcomp"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLCauda.lean",
+      "line": 153,
+      "name": "cauda_L2",
+      "sha": "b9d19135ab0fddebd684cf0a6c4cbc4723de15eb",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem cauda_L2 {σ : ℝ} (hσ : 0 < σ) {N : ℕ} (hN : 1 ≤ N) :\n    Integrable (fun τ : ℝ => ‖cauda N ((σ : ℂ) + (τ : ℂ) * I)‖ ^ 2) ∧\n      ∫ τ : ℝ, ‖cauda N ((σ : ℂ) + (τ : ℂ) * I)‖ ^ 2 ≤ π * (N : ℝ) ^ (-2 * σ) / σ ",
+      "argument_source": " by\n  have hfun : (fun τ : ℝ => ‖cauda N ((σ : ℂ) + (τ : ℂ) * I)‖ ^ 2) =\n      fun τ : ℝ => (fun τ' : ℝ => ‖mellin (fN σ N) (1 / 2 + (τ' : ℂ) * I)‖ ^ 2) (-τ) := by\n    funext τ\n    simp only\n    rw [← cauda_eq_mellin σ hN (-τ)]\n    push_cast; ring_nf\n  have hint := integrable_sq_mellin hσ hN\n  refine ⟨?_, ?_⟩\n  · rw [hfun]; exact hint.comp_neg\n  · rw [hfun, integral_neg_eq_self (fun τ' : ℝ => ‖mellin (fN σ N) (1 / 2 + (τ' : ℂ) * I)‖ ^ 2)]\n    have hP := integral_norm_sq_eq_mellin (mellinConvergent_fN hσ hN) (integrableOn_sq_fN hσ hN)\n    have hb := integral_sq_fN_le hσ hN\n    have hpi : 0 < 2 * π := by positivity\n    have e : ∫ τ : ℝ, ‖mellin (fN σ N) (1 / 2 + (τ : ℂ) * I)‖ ^ 2 =\n        2 * π * ∫ t in Ioi (0 : ℝ), ‖fN σ N t‖ ^ 2 := by\n      rw [hP, ← mul_assoc, mul_inv_cancel₀ hpi.ne', one_mul]\n    rw [e]\n    calc 2 * π * ∫ t in Ioi (0 : ℝ), ‖fN σ N t‖ ^ 2 ≤ 2 * π * ((N : ℝ) ^ (-2 * σ) / (2 * σ)) :=\n          mul_le_mul_of_nonneg_left hb hpi.le\n      _ = π * (N : ℝ) ^ (-2 * σ) / σ := by field_simp\n\nend ATK.BLCauda\n\n#print axioms ATK.BLCauda.mellinConvergent_fN\n#print axioms ATK.BLCauda.integral_sq_fN_le\n#print axioms ATK.BLCauda.cauda_eq_mellin\n#print axioms ATK.BLCauda.integrable_sq_mellin\n#print axioms ATK.BLCauda.cauda_L2\n#print axioms ATK.BLCauda.norm_fN_le\n#print axioms ATK.BLCauda.measurable_fN\n#print axioms ATK.BLCauda.integrableOn_sq_fN\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hfun : (fun τ : ℝ => ‖cauda N ((σ : ℂ) + (τ : ℂ) * I)‖ ^ 2) ="
+        },
+        {
+          "line_offset": 4,
+          "text": "simp only"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [← cauda_eq_mellin σ hN (-τ)]"
+        },
+        {
+          "line_offset": 7,
+          "text": "have hint := integrable_sq_mellin hσ hN"
+        },
+        {
+          "line_offset": 8,
+          "text": "refine ⟨?_, ?_⟩"
+        },
+        {
+          "line_offset": 9,
+          "text": "· rw [hfun]; exact hint.comp_neg"
+        },
+        {
+          "line_offset": 10,
+          "text": "· rw [hfun, integral_neg_eq_self (fun τ' : ℝ => ‖mellin (fN σ N) (1 / 2 + (τ' : ℂ) * I)‖ ^ 2)]"
+        },
+        {
+          "line_offset": 11,
+          "text": "have hP := integral_norm_sq_eq_mellin (mellinConvergent_fN hσ hN) (integrableOn_sq_fN hσ hN)"
+        },
+        {
+          "line_offset": 12,
+          "text": "have hb := integral_sq_fN_le hσ hN"
+        },
+        {
+          "line_offset": 13,
+          "text": "have hpi : 0 < 2 * π := by positivity"
+        },
+        {
+          "line_offset": 14,
+          "text": "have e : ∫ τ : ℝ, ‖mellin (fN σ N) (1 / 2 + (τ : ℂ) * I)‖ ^ 2 ="
+        },
+        {
+          "line_offset": 16,
+          "text": "rw [hP, ← mul_assoc, mul_inv_cancel₀ hpi.ne', one_mul]"
+        },
+        {
+          "line_offset": 17,
+          "text": "rw [e]"
+        },
+        {
+          "line_offset": 18,
+          "text": "calc 2 * π * ∫ t in Ioi (0 : ℝ), ‖fN σ N t‖ ^ 2 ≤ 2 * π * ((N : ℝ) ^ (-2 * σ) / (2 * σ)) :="
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 30,
+      "name": "a_nonneg",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem a_nonneg (σ : ℝ) (n : ℕ) : 0 ≤ a σ n ",
+      "argument_source": " Real.rpow_nonneg (by positivity) _\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 32,
+      "name": "term_eq",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem term_eq (σ t : ℝ) (n : ℕ) :\n    ((n : ℂ) + 1) ^ (-((σ : ℂ) + (t : ℂ) * I)) =\n      (a σ n : ℂ) * Complex.exp (-((t * L n : ℝ) : ℂ) * I) ",
+      "argument_source": " by\n  have hpos : (0 : ℝ) < (n : ℝ) + 1 := by positivity\n  have hc : ((n : ℂ) + 1) = (((n : ℝ) + 1 : ℝ) : ℂ) := by push_cast; ring\n  rw [hc, cpow_def_of_ne_zero (by exact_mod_cast hpos.ne'), ← ofReal_log hpos.le]\n  unfold a L\n  rw [Real.rpow_def_of_pos hpos, ofReal_exp, ← Complex.exp_add]\n  congr 1\n  push_cast; ring\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hpos : (0 : ℝ) < (n : ℝ) + 1 := by positivity"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hc : ((n : ℂ) + 1) = (((n : ℝ) + 1 : ℝ) : ℂ) := by push_cast; ring"
+        },
+        {
+          "line_offset": 3,
+          "text": "rw [hc, cpow_def_of_ne_zero (by exact_mod_cast hpos.ne'), ← ofReal_log hpos.le]"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [Real.rpow_def_of_pos hpos, ofReal_exp, ← Complex.exp_add]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 43,
+      "name": "normSq_D",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem normSq_D (N : ℕ) (σ t : ℝ) :\n    ‖D N σ t‖ ^ 2 =\n      ∑ m ∈ range N, ∑ n ∈ range N, a σ m * a σ n * Real.cos (t * (L n - L m)) ",
+      "argument_source": " by\n  have hns : ∀ z : ℂ, ‖z‖ ^ 2 = (z * (starRingEnd ℂ) z).re := by\n    intro z; rw [Complex.mul_conj, Complex.sq_norm]; simp\n  rw [hns]\n  unfold D\n  simp_rw [term_eq]\n  rw [map_sum, Finset.sum_mul_sum, re_sum]\n  refine Finset.sum_congr rfl fun m _ => ?_\n  rw [re_sum]\n  refine Finset.sum_congr rfl fun n _ => ?_\n  have hconj : (starRingEnd ℂ) ((a σ n : ℂ) * Complex.exp (-((t * L n : ℝ) : ℂ) * I)) =\n      (a σ n : ℂ) * Complex.exp (((t * L n : ℝ) : ℂ) * I) := by\n    rw [map_mul, Complex.conj_ofReal, ← Complex.exp_conj, map_mul, map_neg, Complex.conj_I,\n      Complex.conj_ofReal]\n    ring_nf\n  rw [hconj]\n  have key : (a σ m : ℂ) * Complex.exp (-((t * L m : ℝ) : ℂ) * I) *\n      ((a σ n : ℂ) * Complex.exp (((t * L n : ℝ) : ℂ) * I)) =\n      ((a σ m * a σ n : ℝ) : ℂ) * Complex.exp (((t * (L n - L m) : ℝ) : ℂ) * I) := by\n    rw [mul_mul_mul_comm, ← Complex.exp_add]\n    push_cast; ring_nf\n  rw [key, Complex.re_ofReal_mul, Complex.exp_ofReal_mul_I_re]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hns : ∀ z : ℂ, ‖z‖ ^ 2 = (z * (starRingEnd ℂ) z).re := by"
+        },
+        {
+          "line_offset": 2,
+          "text": "intro z; rw [Complex.mul_conj, Complex.sq_norm]; simp"
+        },
+        {
+          "line_offset": 3,
+          "text": "rw [hns]"
+        },
+        {
+          "line_offset": 6,
+          "text": "rw [map_sum, Finset.sum_mul_sum, re_sum]"
+        },
+        {
+          "line_offset": 7,
+          "text": "refine Finset.sum_congr rfl fun m _ => ?_"
+        },
+        {
+          "line_offset": 8,
+          "text": "rw [re_sum]"
+        },
+        {
+          "line_offset": 9,
+          "text": "refine Finset.sum_congr rfl fun n _ => ?_"
+        },
+        {
+          "line_offset": 10,
+          "text": "have hconj : (starRingEnd ℂ) ((a σ n : ℂ) * Complex.exp (-((t * L n : ℝ) : ℂ) * I)) ="
+        },
+        {
+          "line_offset": 12,
+          "text": "rw [map_mul, Complex.conj_ofReal, ← Complex.exp_conj, map_mul, map_neg, Complex.conj_I,"
+        },
+        {
+          "line_offset": 15,
+          "text": "rw [hconj]"
+        },
+        {
+          "line_offset": 16,
+          "text": "have key : (a σ m : ℂ) * Complex.exp (-((t * L m : ℝ) : ℂ) * I) *"
+        },
+        {
+          "line_offset": 19,
+          "text": "rw [mul_mul_mul_comm, ← Complex.exp_add]"
+        },
+        {
+          "line_offset": 21,
+          "text": "rw [key, Complex.re_ofReal_mul, Complex.exp_ofReal_mul_I_re]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 68,
+      "name": "integral_cos_bound",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integral_cos_bound {l U : ℝ} (hl : l ≠ 0) :\n    |∫ t in U..2 * U, Real.cos (t * l)| ≤ 2 / |l| ",
+      "argument_source": " by\n  have h : (fun t : ℝ => Real.cos (t * l)) = fun t => Real.cos (l * t) := by\n    funext t; rw [mul_comm]\n  rw [h, intervalIntegral.integral_comp_mul_left (fun x => Real.cos x) hl, integral_cos,\n    smul_eq_mul, abs_mul, abs_inv]\n  have : |Real.sin (l * (2 * U)) - Real.sin (l * U)| ≤ 2 := by\n    have h1 := Real.abs_sin_le_one (l * (2 * U))\n    have h2 := Real.abs_sin_le_one (l * U)\n    calc _ ≤ |Real.sin (l * (2 * U))| + |Real.sin (l * U)| := abs_sub _ _\n      _ ≤ 2 := by linarith\n  calc |l|⁻¹ * |Real.sin (l * (2 * U)) - Real.sin (l * U)| ≤ |l|⁻¹ * 2 :=\n        mul_le_mul_of_nonneg_left this (inv_nonneg.mpr (abs_nonneg l))\n    _ = 2 / |l| := by ring\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have h : (fun t : ℝ => Real.cos (t * l)) = fun t => Real.cos (l * t) := by"
+        },
+        {
+          "line_offset": 3,
+          "text": "rw [h, intervalIntegral.integral_comp_mul_left (fun x => Real.cos x) hl, integral_cos,"
+        },
+        {
+          "line_offset": 5,
+          "text": "have : |Real.sin (l * (2 * U)) - Real.sin (l * U)| ≤ 2 := by"
+        },
+        {
+          "line_offset": 6,
+          "text": "have h1 := Real.abs_sin_le_one (l * (2 * U))"
+        },
+        {
+          "line_offset": 7,
+          "text": "have h2 := Real.abs_sin_le_one (l * U)"
+        },
+        {
+          "line_offset": 8,
+          "text": "calc _ ≤ |Real.sin (l * (2 * U))| + |Real.sin (l * U)| := abs_sub _ _"
+        },
+        {
+          "line_offset": 10,
+          "text": "calc |l|⁻¹ * |Real.sin (l * (2 * U)) - Real.sin (l * U)| ≤ |l|⁻¹ * 2 :="
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 83,
+      "name": "L_injective",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem L_injective {m n : ℕ} (h : m ≠ n) : L n - L m ≠ 0 ",
+      "argument_source": " by\n  unfold L\n  intro he\n  have hm : (0 : ℝ) < (m : ℝ) + 1 := by positivity\n  have hn : (0 : ℝ) < (n : ℝ) + 1 := by positivity\n  have := Real.log_injOn_pos (Set.mem_Ioi.mpr hn) (Set.mem_Ioi.mpr hm) (by linarith)\n  apply h\n  exact_mod_cast (by linarith : (m : ℝ) = n)\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "intro he"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hm : (0 : ℝ) < (m : ℝ) + 1 := by positivity"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hn : (0 : ℝ) < (n : ℝ) + 1 := by positivity"
+        },
+        {
+          "line_offset": 5,
+          "text": "have := Real.log_injOn_pos (Set.mem_Ioi.mpr hn) (Set.mem_Ioi.mpr hm) (by linarith)"
+        },
+        {
+          "line_offset": 6,
+          "text": "apply h"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 92,
+      "name": "continuous_term",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem continuous_term (σ : ℝ) (m n : ℕ) :\n    Continuous fun t : ℝ => a σ m * a σ n * Real.cos (t * (L n - L m)) ",
+      "argument_source": " by fun_prop\n\n/-- Expansão integrada: diagonal mais fora da diagonal. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 96,
+      "name": "integral_D_sq_le",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integral_D_sq_le (N : ℕ) (σ : ℝ) {U : ℝ} (hU : 0 ≤ U) :\n    ∫ t in U..2 * U, ‖D N σ t‖ ^ 2 ≤\n      U * ∑ m ∈ range N, a σ m ^ 2 +\n        ∑ m ∈ range N, ∑ n ∈ range N,\n          (if m = n then 0 else 2 * (a σ m * a σ n) / |L n - L m|) ",
+      "argument_source": " by\n  simp_rw [normSq_D]\n  rw [intervalIntegral.integral_finsetSum fun m _ =>\n    (Continuous.intervalIntegrable (by fun_prop) _ _)]\n  simp_rw [intervalIntegral.integral_finsetSum fun n _ =>\n    (continuous_term σ _ n).intervalIntegrable _ _]\n  simp_rw [intervalIntegral.integral_const_mul]\n  rw [Finset.mul_sum, ← Finset.sum_add_distrib]\n  refine Finset.sum_le_sum fun m hm => ?_\n  have hsplit : ∀ n ∈ range N, a σ m * a σ n * ∫ t in U..2 * U, Real.cos (t * (L n - L m)) ≤\n      (if m = n then U * a σ m ^ 2 else 0) +\n        (if m = n then 0 else 2 * (a σ m * a σ n) / |L n - L m|) := by\n    intro n _\n    by_cases hmn : m = n\n    · subst hmn\n      simp only [sub_self, mul_zero, Real.cos_zero, intervalIntegral.integral_const, smul_eq_mul,\n        mul_one, if_true, add_zero]\n      nlinarith [a_nonneg σ m]\n    · simp only [hmn, if_false, zero_add]\n      have hl := L_injective hmn\n      have hb := integral_cos_bound (U := U) hl\n      have hpos : 0 ≤ a σ m * a σ n := mul_nonneg (a_nonneg σ m) (a_nonneg σ n)\n      calc a σ m * a σ n * ∫ t in U..2 * U, Real.cos (t * (L n - L m))\n          ≤ a σ m * a σ n * |∫ t in U..2 * U, Real.cos (t * (L n - L m))| :=\n            mul_le_mul_of_nonneg_left (le_abs_self _) hpos\n        _ ≤ a σ m * a σ n * (2 / |L n - L m|) := mul_le_mul_of_nonneg_left hb hpos\n        _ = 2 * (a σ m * a σ n) / |L n - L m| := by ring\n  calc ∑ n ∈ range N, a σ m * a σ n * ∫ t in U..2 * U, Real.cos (t * (L n - L m))\n      ≤ ∑ n ∈ range N, ((if m = n then U * a σ m ^ 2 else 0) +\n          (if m = n then 0 else 2 * (a σ m * a σ n) / |L n - L m|)) := Finset.sum_le_sum hsplit\n    _ = U * a σ m ^ 2 + ∑ n ∈ range N,\n          (if m = n then 0 else 2 * (a σ m * a σ n) / |L n - L m|) := by\n        rw [Finset.sum_add_distrib, Finset.sum_ite_eq _ _ (fun _ => U * a σ m ^ 2)]\n        simp [hm]\n\n/-- `1/|L_n − L_m| ≤ max(m+1,n+1)/|n − m|` para `m ≠ n`. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "rw [intervalIntegral.integral_finsetSum fun m _ =>"
+        },
+        {
+          "line_offset": 7,
+          "text": "rw [Finset.mul_sum, ← Finset.sum_add_distrib]"
+        },
+        {
+          "line_offset": 8,
+          "text": "refine Finset.sum_le_sum fun m hm => ?_"
+        },
+        {
+          "line_offset": 9,
+          "text": "have hsplit : ∀ n ∈ range N, a σ m * a σ n * ∫ t in U..2 * U, Real.cos (t * (L n - L m)) ≤"
+        },
+        {
+          "line_offset": 12,
+          "text": "intro n _"
+        },
+        {
+          "line_offset": 13,
+          "text": "by_cases hmn : m = n"
+        },
+        {
+          "line_offset": 14,
+          "text": "· subst hmn"
+        },
+        {
+          "line_offset": 15,
+          "text": "simp only [sub_self, mul_zero, Real.cos_zero, intervalIntegral.integral_const, smul_eq_mul,"
+        },
+        {
+          "line_offset": 18,
+          "text": "· simp only [hmn, if_false, zero_add]"
+        },
+        {
+          "line_offset": 19,
+          "text": "have hl := L_injective hmn"
+        },
+        {
+          "line_offset": 20,
+          "text": "have hb := integral_cos_bound (U := U) hl"
+        },
+        {
+          "line_offset": 21,
+          "text": "have hpos : 0 ≤ a σ m * a σ n := mul_nonneg (a_nonneg σ m) (a_nonneg σ n)"
+        },
+        {
+          "line_offset": 22,
+          "text": "calc a σ m * a σ n * ∫ t in U..2 * U, Real.cos (t * (L n - L m))"
+        },
+        {
+          "line_offset": 27,
+          "text": "calc ∑ n ∈ range N, a σ m * a σ n * ∫ t in U..2 * U, Real.cos (t * (L n - L m))"
+        },
+        {
+          "line_offset": 32,
+          "text": "rw [Finset.sum_add_distrib, Finset.sum_ite_eq _ _ (fun _ => U * a σ m ^ 2)]"
+        },
+        {
+          "line_offset": 33,
+          "text": "simp [hm]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 136,
+      "name": "inv_abs_L_le",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem inv_abs_L_le {m n : ℕ} (h : m ≠ n) :\n    1 / |L n - L m| ≤ max ((m : ℝ) + 1) ((n : ℝ) + 1) / |(n : ℝ) - m| ",
+      "argument_source": " by\n  have key : ∀ {p q : ℕ}, p < q → 1 / (L q - L p) ≤ ((q : ℝ) + 1) / ((q : ℝ) - p) ∧\n      0 < L q - L p := by\n    intro p q hpq\n    have hp : (0 : ℝ) < (p : ℝ) + 1 := by positivity\n    have hq : (0 : ℝ) < (q : ℝ) + 1 := by positivity\n    have hpq' : (p : ℝ) < q := by exact_mod_cast hpq\n    have hlog : ((q : ℝ) - p) / ((q : ℝ) + 1) ≤ L q - L p := by\n      unfold L\n      rw [← Real.log_div hq.ne' hp.ne']\n      have := Real.one_sub_inv_le_log_of_pos (div_pos hq hp)\n      calc ((q : ℝ) - p) / ((q : ℝ) + 1) = 1 - (((q : ℝ) + 1) / ((p : ℝ) + 1))⁻¹ := by\n            field_simp; ring\n        _ ≤ _ := this\n    have hpos : 0 < ((q : ℝ) - p) / ((q : ℝ) + 1) := div_pos (by linarith) hq\n    refine ⟨?_, lt_of_lt_of_le hpos hlog⟩\n    calc 1 / (L q - L p) ≤ 1 / (((q : ℝ) - p) / ((q : ℝ) + 1)) :=\n          one_div_le_one_div_of_le hpos hlog\n      _ = ((q : ℝ) + 1) / ((q : ℝ) - p) := by field_simp\n  rcases lt_or_gt_of_ne h with hlt | hgt\n  · obtain ⟨h1, h2⟩ := key hlt\n    have hmn : (m : ℝ) < n := by exact_mod_cast hlt\n    rw [abs_of_pos h2, abs_of_pos (by linarith : (0 : ℝ) < (n : ℝ) - m),\n      max_eq_right (by linarith)]\n    exact h1\n  · obtain ⟨h1, h2⟩ := key hgt\n    have hnm : (n : ℝ) < m := by exact_mod_cast hgt\n    rw [abs_of_neg (by linarith : L n - L m < 0), abs_of_neg (by linarith : (n : ℝ) - m < 0),\n      max_eq_left (by linarith)]\n    rw [show -(L n - L m) = L m - L n by ring, show -((n : ℝ) - m) = (m : ℝ) - n by ring]\n    exact h1\n\n/-- O núcleo fora da diagonal. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have key : ∀ {p q : ℕ}, p < q → 1 / (L q - L p) ≤ ((q : ℝ) + 1) / ((q : ℝ) - p) ∧"
+        },
+        {
+          "line_offset": 3,
+          "text": "intro p q hpq"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hp : (0 : ℝ) < (p : ℝ) + 1 := by positivity"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hq : (0 : ℝ) < (q : ℝ) + 1 := by positivity"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hpq' : (p : ℝ) < q := by exact_mod_cast hpq"
+        },
+        {
+          "line_offset": 7,
+          "text": "have hlog : ((q : ℝ) - p) / ((q : ℝ) + 1) ≤ L q - L p := by"
+        },
+        {
+          "line_offset": 9,
+          "text": "rw [← Real.log_div hq.ne' hp.ne']"
+        },
+        {
+          "line_offset": 10,
+          "text": "have := Real.one_sub_inv_le_log_of_pos (div_pos hq hp)"
+        },
+        {
+          "line_offset": 11,
+          "text": "calc ((q : ℝ) - p) / ((q : ℝ) + 1) = 1 - (((q : ℝ) + 1) / ((p : ℝ) + 1))⁻¹ := by"
+        },
+        {
+          "line_offset": 14,
+          "text": "have hpos : 0 < ((q : ℝ) - p) / ((q : ℝ) + 1) := div_pos (by linarith) hq"
+        },
+        {
+          "line_offset": 15,
+          "text": "refine ⟨?_, lt_of_lt_of_le hpos hlog⟩"
+        },
+        {
+          "line_offset": 16,
+          "text": "calc 1 / (L q - L p) ≤ 1 / (((q : ℝ) - p) / ((q : ℝ) + 1)) :="
+        },
+        {
+          "line_offset": 20,
+          "text": "· obtain ⟨h1, h2⟩ := key hlt"
+        },
+        {
+          "line_offset": 21,
+          "text": "have hmn : (m : ℝ) < n := by exact_mod_cast hlt"
+        },
+        {
+          "line_offset": 22,
+          "text": "rw [abs_of_pos h2, abs_of_pos (by linarith : (0 : ℝ) < (n : ℝ) - m),"
+        },
+        {
+          "line_offset": 24,
+          "text": "exact h1"
+        },
+        {
+          "line_offset": 25,
+          "text": "· obtain ⟨h1, h2⟩ := key hgt"
+        },
+        {
+          "line_offset": 26,
+          "text": "have hnm : (n : ℝ) < m := by exact_mod_cast hgt"
+        },
+        {
+          "line_offset": 27,
+          "text": "rw [abs_of_neg (by linarith : L n - L m < 0), abs_of_neg (by linarith : (n : ℝ) - m < 0),"
+        },
+        {
+          "line_offset": 29,
+          "text": "rw [show -(L n - L m) = L m - L n by ring, show -((n : ℝ) - m) = (m : ℝ) - n by ring]"
+        },
+        {
+          "line_offset": 30,
+          "text": "exact h1"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 173,
+      "name": "k_symm",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem k_symm (m n : ℕ) : k m n = k n m ",
+      "argument_source": " by\n  unfold k\n  by_cases h : m = n\n  · subst h; rfl\n  · rw [if_neg h, if_neg (Ne.symm h), max_comm, abs_sub_comm]\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "by_cases h : m = n"
+        },
+        {
+          "line_offset": 3,
+          "text": "· subst h; rfl"
+        },
+        {
+          "line_offset": 4,
+          "text": "· rw [if_neg h, if_neg (Ne.symm h), max_comm, abs_sub_comm]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 179,
+      "name": "k_nonneg",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem k_nonneg (m n : ℕ) : 0 ≤ k m n ",
+      "argument_source": " by\n  unfold k; split_ifs\n  · rfl\n  · positivity\n",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "· rfl"
+        },
+        {
+          "line_offset": 3,
+          "text": "· positivity"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 184,
+      "name": "offdiag_le",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem offdiag_le (σ : ℝ) (m n : ℕ) :\n    (if m = n then 0 else 2 * (a σ m * a σ n) / |L n - L m|) ≤\n      (a σ m ^ 2 + a σ n ^ 2) * k m n ",
+      "argument_source": " by\n  unfold k\n  by_cases h : m = n\n  · simp [h]\n  · rw [if_neg h, if_neg h]\n    have hb := inv_abs_L_le h\n    have hamgm : 2 * (a σ m * a σ n) ≤ a σ m ^ 2 + a σ n ^ 2 := by\n      nlinarith [sq_nonneg (a σ m - a σ n)]\n    have hn2 : 0 ≤ 2 * (a σ m * a σ n) := by\n      have := mul_nonneg (a_nonneg σ m) (a_nonneg σ n); linarith\n    calc 2 * (a σ m * a σ n) / |L n - L m| = 2 * (a σ m * a σ n) * (1 / |L n - L m|) := by ring\n      _ ≤ 2 * (a σ m * a σ n) * (max ((m : ℝ) + 1) ((n : ℝ) + 1) / |(n : ℝ) - m|) :=\n          mul_le_mul_of_nonneg_left hb hn2\n      _ ≤ (a σ m ^ 2 + a σ n ^ 2) * (max ((m : ℝ) + 1) ((n : ℝ) + 1) / |(n : ℝ) - m|) :=\n          mul_le_mul_of_nonneg_right hamgm (by positivity)\n\n/-- Simetrização: `Σ_{m,n} (a_m² + a_n²) k = 2 Σ_m a_m² Σ_n k`. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "by_cases h : m = n"
+        },
+        {
+          "line_offset": 3,
+          "text": "· simp [h]"
+        },
+        {
+          "line_offset": 4,
+          "text": "· rw [if_neg h, if_neg h]"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hb := inv_abs_L_le h"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hamgm : 2 * (a σ m * a σ n) ≤ a σ m ^ 2 + a σ n ^ 2 := by"
+        },
+        {
+          "line_offset": 8,
+          "text": "have hn2 : 0 ≤ 2 * (a σ m * a σ n) := by"
+        },
+        {
+          "line_offset": 9,
+          "text": "have := mul_nonneg (a_nonneg σ m) (a_nonneg σ n); linarith"
+        },
+        {
+          "line_offset": 10,
+          "text": "calc 2 * (a σ m * a σ n) / |L n - L m| = 2 * (a σ m * a σ n) * (1 / |L n - L m|) := by ring"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 203,
+      "name": "sum_sym",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem sum_sym (σ : ℝ) (N : ℕ) :\n    ∑ m ∈ range N, ∑ n ∈ range N, (a σ m ^ 2 + a σ n ^ 2) * k m n =\n      2 * ∑ m ∈ range N, a σ m ^ 2 * ∑ n ∈ range N, k m n ",
+      "argument_source": " by\n  have h1 : ∑ m ∈ range N, ∑ n ∈ range N, a σ n ^ 2 * k m n =\n      ∑ m ∈ range N, ∑ n ∈ range N, a σ m ^ 2 * k m n := by\n    rw [Finset.sum_comm]\n    refine Finset.sum_congr rfl fun m _ => Finset.sum_congr rfl fun n _ => ?_\n    rw [k_symm]\n  calc ∑ m ∈ range N, ∑ n ∈ range N, (a σ m ^ 2 + a σ n ^ 2) * k m n\n      = ∑ m ∈ range N, ∑ n ∈ range N, a σ m ^ 2 * k m n +\n          ∑ m ∈ range N, ∑ n ∈ range N, a σ n ^ 2 * k m n := by\n        simp_rw [add_mul, Finset.sum_add_distrib]\n    _ = 2 * ∑ m ∈ range N, ∑ n ∈ range N, a σ m ^ 2 * k m n := by rw [h1]; ring\n    _ = 2 * ∑ m ∈ range N, a σ m ^ 2 * ∑ n ∈ range N, k m n := by simp_rw [Finset.mul_sum]\n\n/-- `k(m,n) ≤ 1 + (m+1)·h(m,n)`, `h(m,n) = 1/|n − m|` fora da diagonal. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have h1 : ∑ m ∈ range N, ∑ n ∈ range N, a σ n ^ 2 * k m n ="
+        },
+        {
+          "line_offset": 3,
+          "text": "rw [Finset.sum_comm]"
+        },
+        {
+          "line_offset": 4,
+          "text": "refine Finset.sum_congr rfl fun m _ => Finset.sum_congr rfl fun n _ => ?_"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [k_symm]"
+        },
+        {
+          "line_offset": 6,
+          "text": "calc ∑ m ∈ range N, ∑ n ∈ range N, (a σ m ^ 2 + a σ n ^ 2) * k m n"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 219,
+      "name": "k_le",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem k_le (m n : ℕ) :\n    k m n ≤ (if m = n then 0 else 1) + ((m : ℝ) + 1) * (if m = n then 0 else 1 / |(n : ℝ) - m|) ",
+      "argument_source": " by\n  unfold k\n  by_cases h : m = n\n  · simp [h]\n  · simp only [h, if_false]\n    have hpos : 0 < |(n : ℝ) - m| := abs_pos.mpr (sub_ne_zero.mpr (by exact_mod_cast Ne.symm h))\n    rcases le_or_gt n m with hnm | hmn\n    · have hnm' : (n : ℝ) ≤ m := by exact_mod_cast hnm\n      rw [max_eq_left (by linarith)]\n      have : ((m : ℝ) + 1) / |(n : ℝ) - m| = ((m : ℝ) + 1) * (1 / |(n : ℝ) - m|) := by ring\n      linarith\n    · have hmn' : (m : ℝ) < n := by exact_mod_cast hmn\n      rw [max_eq_right (by linarith), abs_of_pos (by linarith : (0 : ℝ) < (n : ℝ) - m)]\n      have hne : (n : ℝ) - m ≠ 0 := by linarith\n      have e : ((n : ℝ) + 1) / ((n : ℝ) - m) = 1 + ((m : ℝ) + 1) * (1 / ((n : ℝ) - m)) := by\n        field_simp; ring\n      linarith\n\n/-- Soma harmônica: `Σ_{d<N} 1/(d+1) ≤ 1 + log N`. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "by_cases h : m = n"
+        },
+        {
+          "line_offset": 3,
+          "text": "· simp [h]"
+        },
+        {
+          "line_offset": 4,
+          "text": "· simp only [h, if_false]"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hpos : 0 < |(n : ℝ) - m| := abs_pos.mpr (sub_ne_zero.mpr (by exact_mod_cast Ne.symm h))"
+        },
+        {
+          "line_offset": 7,
+          "text": "· have hnm' : (n : ℝ) ≤ m := by exact_mod_cast hnm"
+        },
+        {
+          "line_offset": 8,
+          "text": "rw [max_eq_left (by linarith)]"
+        },
+        {
+          "line_offset": 9,
+          "text": "have : ((m : ℝ) + 1) / |(n : ℝ) - m| = ((m : ℝ) + 1) * (1 / |(n : ℝ) - m|) := by ring"
+        },
+        {
+          "line_offset": 11,
+          "text": "· have hmn' : (m : ℝ) < n := by exact_mod_cast hmn"
+        },
+        {
+          "line_offset": 12,
+          "text": "rw [max_eq_right (by linarith), abs_of_pos (by linarith : (0 : ℝ) < (n : ℝ) - m)]"
+        },
+        {
+          "line_offset": 13,
+          "text": "have hne : (n : ℝ) - m ≠ 0 := by linarith"
+        },
+        {
+          "line_offset": 14,
+          "text": "have e : ((n : ℝ) + 1) / ((n : ℝ) - m) = 1 + ((m : ℝ) + 1) * (1 / ((n : ℝ) - m)) := by"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 239,
+      "name": "harm_le",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem harm_le (N : ℕ) : ∑ d ∈ range N, 1 / ((d : ℝ) + 1) ≤ 1 + Real.log N ",
+      "argument_source": " by\n  have h := harmonic_le_one_add_log N\n  have e : ((harmonic N : ℚ) : ℝ) = ∑ d ∈ range N, 1 / ((d : ℝ) + 1) := by\n    unfold harmonic; push_cast; simp\n  rw [← e]; exact h\n\n/-- `Σ_{n<N, n≠m} 1/|n − m| ≤ 2(1 + log N)`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have h := harmonic_le_one_add_log N"
+        },
+        {
+          "line_offset": 2,
+          "text": "have e : ((harmonic N : ℚ) : ℝ) = ∑ d ∈ range N, 1 / ((d : ℝ) + 1) := by"
+        },
+        {
+          "line_offset": 4,
+          "text": "rw [← e]; exact h"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 246,
+      "name": "sum_h_le",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem sum_h_le {m N : ℕ} (hm : m < N) :\n    ∑ n ∈ range N, (if m = n then (0 : ℝ) else 1 / |(n : ℝ) - m|) ≤ 2 * (1 + Real.log N) ",
+      "argument_source": " by\n  obtain ⟨j, rfl⟩ : ∃ j, N = m + 1 + j := ⟨N - m - 1, by omega⟩\n  rw [Finset.sum_range_add, Finset.sum_range_succ]\n  have hleft : ∑ n ∈ range m, (if m = n then (0 : ℝ) else 1 / |(n : ℝ) - m|) =\n      ∑ d ∈ range m, 1 / ((d : ℝ) + 1) := by\n    rw [← Finset.sum_range_reflect]\n    refine Finset.sum_congr rfl fun d hd => ?_\n    rw [Finset.mem_range] at hd\n    rw [if_neg (by omega)]\n    have e : ((m - 1 - d : ℕ) : ℝ) - m = -((d : ℝ) + 1) := by\n      rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; push_cast; ring\n    rw [e, abs_neg, abs_of_pos (by positivity)]\n  have hright : ∑ x ∈ range j, (if m = m + 1 + x then (0 : ℝ) else 1 / |((m + 1 + x : ℕ) : ℝ) - m|) =\n      ∑ d ∈ range j, 1 / ((d : ℝ) + 1) := by\n    refine Finset.sum_congr rfl fun d _ => ?_\n    rw [if_neg (by omega)]\n    rw [show ((m + 1 + d : ℕ) : ℝ) - m = (d : ℝ) + 1 by push_cast; ring,\n      abs_of_pos (by positivity)]\n  rw [hleft, hright, if_pos rfl, add_zero]\n  have hsub1 : ∑ d ∈ range m, 1 / ((d : ℝ) + 1) ≤ ∑ d ∈ range (m + 1 + j), 1 / ((d : ℝ) + 1) :=\n    Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (by omega))\n      fun _ _ _ => by positivity\n  have hsub2 : ∑ d ∈ range j, 1 / ((d : ℝ) + 1) ≤ ∑ d ∈ range (m + 1 + j), 1 / ((d : ℝ) + 1) :=\n    Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (by omega))\n      fun _ _ _ => by positivity\n  have hH := harm_le (m + 1 + j)\n  linarith\n\n/-- `Σ_n k(m,n) ≤ N + 2(m+1)(1 + log N)`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨j, rfl⟩ : ∃ j, N = m + 1 + j := ⟨N - m - 1, by omega⟩"
+        },
+        {
+          "line_offset": 2,
+          "text": "rw [Finset.sum_range_add, Finset.sum_range_succ]"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hleft : ∑ n ∈ range m, (if m = n then (0 : ℝ) else 1 / |(n : ℝ) - m|) ="
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [← Finset.sum_range_reflect]"
+        },
+        {
+          "line_offset": 6,
+          "text": "refine Finset.sum_congr rfl fun d hd => ?_"
+        },
+        {
+          "line_offset": 7,
+          "text": "rw [Finset.mem_range] at hd"
+        },
+        {
+          "line_offset": 8,
+          "text": "rw [if_neg (by omega)]"
+        },
+        {
+          "line_offset": 9,
+          "text": "have e : ((m - 1 - d : ℕ) : ℝ) - m = -((d : ℝ) + 1) := by"
+        },
+        {
+          "line_offset": 10,
+          "text": "rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; push_cast; ring"
+        },
+        {
+          "line_offset": 11,
+          "text": "rw [e, abs_neg, abs_of_pos (by positivity)]"
+        },
+        {
+          "line_offset": 12,
+          "text": "have hright : ∑ x ∈ range j, (if m = m + 1 + x then (0 : ℝ) else 1 / |((m + 1 + x : ℕ) : ℝ) - m|) ="
+        },
+        {
+          "line_offset": 14,
+          "text": "refine Finset.sum_congr rfl fun d _ => ?_"
+        },
+        {
+          "line_offset": 15,
+          "text": "rw [if_neg (by omega)]"
+        },
+        {
+          "line_offset": 16,
+          "text": "rw [show ((m + 1 + d : ℕ) : ℝ) - m = (d : ℝ) + 1 by push_cast; ring,"
+        },
+        {
+          "line_offset": 18,
+          "text": "rw [hleft, hright, if_pos rfl, add_zero]"
+        },
+        {
+          "line_offset": 19,
+          "text": "have hsub1 : ∑ d ∈ range m, 1 / ((d : ℝ) + 1) ≤ ∑ d ∈ range (m + 1 + j), 1 / ((d : ℝ) + 1) :="
+        },
+        {
+          "line_offset": 22,
+          "text": "have hsub2 : ∑ d ∈ range j, 1 / ((d : ℝ) + 1) ≤ ∑ d ∈ range (m + 1 + j), 1 / ((d : ℝ) + 1) :="
+        },
+        {
+          "line_offset": 25,
+          "text": "have hH := harm_le (m + 1 + j)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 276,
+      "name": "sum_k_le",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem sum_k_le {m N : ℕ} (hm : m < N) :\n    ∑ n ∈ range N, k m n ≤ N + 2 * ((m : ℝ) + 1) * (1 + Real.log N) ",
+      "argument_source": " by\n  calc ∑ n ∈ range N, k m n\n      ≤ ∑ n ∈ range N, ((if m = n then (0 : ℝ) else 1) +\n          ((m : ℝ) + 1) * (if m = n then 0 else 1 / |(n : ℝ) - m|)) :=\n        Finset.sum_le_sum fun n _ => k_le m n\n    _ = ∑ n ∈ range N, (if m = n then (0 : ℝ) else 1) +\n          ((m : ℝ) + 1) * ∑ n ∈ range N, (if m = n then (0 : ℝ) else 1 / |(n : ℝ) - m|) := by\n        rw [Finset.sum_add_distrib, Finset.mul_sum]\n    _ ≤ N + ((m : ℝ) + 1) * (2 * (1 + Real.log N)) := by\n        gcongr\n        · calc ∑ n ∈ range N, (if m = n then (0 : ℝ) else 1) ≤ ∑ n ∈ range N, (1 : ℝ) :=\n                Finset.sum_le_sum fun n _ => by split_ifs <;> norm_num\n            _ = N := by simp\n        · exact sum_h_le hm\n    _ = N + 2 * ((m : ℝ) + 1) * (1 + Real.log N) := by ring\n\n/-- `Σ_{m<N} (m+1)^{−q} ≤ 1 + (N^{1−q} − 1)/(1 − q)` para `N ≥ 1` (comparação com integral). -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "calc ∑ n ∈ range N, k m n"
+        },
+        {
+          "line_offset": 7,
+          "text": "rw [Finset.sum_add_distrib, Finset.mul_sum]"
+        },
+        {
+          "line_offset": 10,
+          "text": "· calc ∑ n ∈ range N, (if m = n then (0 : ℝ) else 1) ≤ ∑ n ∈ range N, (1 : ℝ) :="
+        },
+        {
+          "line_offset": 13,
+          "text": "· exact sum_h_le hm"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 294,
+      "name": "sum_rpow_le",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem sum_rpow_le {q : ℝ} (hq0 : 0 < q) (hq1 : q ≠ 1) {N : ℕ} (hN : 1 ≤ N) :\n    ∑ m ∈ range N, ((m : ℝ) + 1) ^ (-q) ≤ 1 + ((N : ℝ) ^ (1 - q) - 1) / (1 - q) ",
+      "argument_source": " by\n  obtain ⟨M, rfl⟩ : ∃ M, N = 1 + M := ⟨N - 1, by omega⟩\n  rw [Finset.sum_range_add, Finset.sum_range_one]\n  simp only [Nat.cast_zero, zero_add, Real.one_rpow]\n  have hanti : AntitoneOn (fun x : ℝ => x ^ (-q)) (Set.Icc (1 : ℝ) (1 + M)) := by\n    intro x hx y hy hxy\n    exact Real.rpow_le_rpow_of_nonpos (by linarith [hx.1]) hxy (by linarith)\n  have hs := hanti.sum_le_integral\n  have hcast : ∀ i : ℕ, (1 : ℝ) + ((i + 1 : ℕ) : ℝ) = ((1 + i : ℕ) : ℝ) + 1 := by\n    intro i; push_cast; ring\n  simp_rw [hcast] at hs\n  have hint : ∫ x in (1 : ℝ)..1 + M, x ^ (-q) = (((1 : ℝ) + M) ^ (1 - q) - 1) / (1 - q) := by\n    rw [integral_rpow (Or.inr ⟨by intro h; apply hq1; linarith, by\n      rw [Set.mem_uIcc]; intro h; rcases h with h | h <;> linarith [h.1, h.2]⟩)]\n    rw [show -q + 1 = 1 - q by ring, Real.one_rpow]\n  have hNc : ((1 + M : ℕ) : ℝ) = 1 + M := by push_cast; ring\n  rw [hNc]\n  linarith [hint ▸ hs]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨M, rfl⟩ : ∃ M, N = 1 + M := ⟨N - 1, by omega⟩"
+        },
+        {
+          "line_offset": 2,
+          "text": "rw [Finset.sum_range_add, Finset.sum_range_one]"
+        },
+        {
+          "line_offset": 3,
+          "text": "simp only [Nat.cast_zero, zero_add, Real.one_rpow]"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hanti : AntitoneOn (fun x : ℝ => x ^ (-q)) (Set.Icc (1 : ℝ) (1 + M)) := by"
+        },
+        {
+          "line_offset": 5,
+          "text": "intro x hx y hy hxy"
+        },
+        {
+          "line_offset": 6,
+          "text": "exact Real.rpow_le_rpow_of_nonpos (by linarith [hx.1]) hxy (by linarith)"
+        },
+        {
+          "line_offset": 7,
+          "text": "have hs := hanti.sum_le_integral"
+        },
+        {
+          "line_offset": 8,
+          "text": "have hcast : ∀ i : ℕ, (1 : ℝ) + ((i + 1 : ℕ) : ℝ) = ((1 + i : ℕ) : ℝ) + 1 := by"
+        },
+        {
+          "line_offset": 9,
+          "text": "intro i; push_cast; ring"
+        },
+        {
+          "line_offset": 11,
+          "text": "have hint : ∫ x in (1 : ℝ)..1 + M, x ^ (-q) = (((1 : ℝ) + M) ^ (1 - q) - 1) / (1 - q) := by"
+        },
+        {
+          "line_offset": 12,
+          "text": "rw [integral_rpow (Or.inr ⟨by intro h; apply hq1; linarith, by"
+        },
+        {
+          "line_offset": 13,
+          "text": "rw [Set.mem_uIcc]; intro h; rcases h with h | h <;> linarith [h.1, h.2]⟩)]"
+        },
+        {
+          "line_offset": 14,
+          "text": "rw [show -q + 1 = 1 - q by ring, Real.one_rpow]"
+        },
+        {
+          "line_offset": 15,
+          "text": "have hNc : ((1 + M : ℕ) : ℝ) = 1 + M := by push_cast; ring"
+        },
+        {
+          "line_offset": 16,
+          "text": "rw [hNc]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 314,
+      "name": "a_sq",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem a_sq (σ : ℝ) (m : ℕ) : a σ m ^ 2 = ((m : ℝ) + 1) ^ (-2 * σ) ",
+      "argument_source": " by\n  unfold a\n  rw [← Real.rpow_natCast, ← Real.rpow_mul (by positivity)]\n  congr 1; push_cast; ring\n\n/-- `(1 + log x)(1 + 2x^{1−ε}) ≤ (4 + 2/ε)·U` para `1 ≤ x ≤ U`. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "rw [← Real.rpow_natCast, ← Real.rpow_mul (by positivity)]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 320,
+      "name": "log_bound",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem log_bound {ε x U : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) (hx : 1 ≤ x) (hxU : x ≤ U) :\n    (1 + Real.log x) * (1 + 2 * x ^ (1 - ε)) ≤ (4 + 2 / ε) * U ",
+      "argument_source": " by\n  have hx0 : 0 ≤ x := by linarith\n  have hlog0 : 0 ≤ Real.log x := Real.log_nonneg hx\n  have hlx : Real.log x ≤ x := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)\n  have hpow : x ^ (1 - ε) ≤ x := by\n    calc x ^ (1 - ε) ≤ x ^ (1 : ℝ) := Real.rpow_le_rpow_of_exponent_le hx (by linarith)\n      _ = x := Real.rpow_one x\n  have hpow0 : 0 ≤ x ^ (1 - ε) := Real.rpow_nonneg hx0 _\n  have hl2 : Real.log x * x ^ (1 - ε) ≤ x / ε := by\n    have h1 := Real.log_le_rpow_div hx0 hε\n    calc Real.log x * x ^ (1 - ε) ≤ x ^ ε / ε * x ^ (1 - ε) := mul_le_mul_of_nonneg_right h1 hpow0\n      _ = x / ε := by\n          rw [div_mul_eq_mul_div, ← Real.rpow_add' hx0 (by norm_num), show ε + (1 - ε) = 1 by ring,\n            Real.rpow_one]\n  have hxU' : x / ε ≤ U / ε := div_le_div_of_nonneg_right hxU hε.le\n  have hU1 : 1 ≤ U := hx.trans hxU\n  calc (1 + Real.log x) * (1 + 2 * x ^ (1 - ε))\n      = 1 + 2 * x ^ (1 - ε) + Real.log x + 2 * (Real.log x * x ^ (1 - ε)) := by ring\n    _ ≤ U + 2 * U + U + 2 * (U / ε) := by nlinarith\n    _ = (4 + 2 / ε) * U := by ring\n\n/-- **Média quadrática do polinômio de Dirichlet** (`N ≤ U`, `σ ≥ σ₀ > 1/2`). -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hx0 : 0 ≤ x := by linarith"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hlog0 : 0 ≤ Real.log x := Real.log_nonneg hx"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hlx : Real.log x ≤ x := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hpow : x ^ (1 - ε) ≤ x := by"
+        },
+        {
+          "line_offset": 5,
+          "text": "calc x ^ (1 - ε) ≤ x ^ (1 : ℝ) := Real.rpow_le_rpow_of_exponent_le hx (by linarith)"
+        },
+        {
+          "line_offset": 7,
+          "text": "have hpow0 : 0 ≤ x ^ (1 - ε) := Real.rpow_nonneg hx0 _"
+        },
+        {
+          "line_offset": 8,
+          "text": "have hl2 : Real.log x * x ^ (1 - ε) ≤ x / ε := by"
+        },
+        {
+          "line_offset": 9,
+          "text": "have h1 := Real.log_le_rpow_div hx0 hε"
+        },
+        {
+          "line_offset": 10,
+          "text": "calc Real.log x * x ^ (1 - ε) ≤ x ^ ε / ε * x ^ (1 - ε) := mul_le_mul_of_nonneg_right h1 hpow0"
+        },
+        {
+          "line_offset": 12,
+          "text": "rw [div_mul_eq_mul_div, ← Real.rpow_add' hx0 (by norm_num), show ε + (1 - ε) = 1 by ring,"
+        },
+        {
+          "line_offset": 14,
+          "text": "have hxU' : x / ε ≤ U / ε := div_le_div_of_nonneg_right hxU hε.le"
+        },
+        {
+          "line_offset": 15,
+          "text": "have hU1 : 1 ≤ U := hx.trans hxU"
+        },
+        {
+          "line_offset": 16,
+          "text": "calc (1 + Real.log x) * (1 + 2 * x ^ (1 - ε))"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BLDirichlet.lean",
+      "line": 343,
+      "name": "media_D",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem media_D {σ0 : ℝ} (h0 : 1 / 2 < σ0) (h1 : σ0 ≤ 3 / 4) :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ σ : ℝ, σ0 ≤ σ → ∀ N : ℕ, ∀ U : ℝ, 1 ≤ U → (N : ℝ) ≤ U →\n      ∫ t in U..2 * U, ‖D N σ t‖ ^ 2 ≤ C * U ",
+      "argument_source": " by\n  set ε := 2 * σ0 - 1 with hεdef\n  have hε : 0 < ε := by linarith\n  have hε1 : ε ≤ 1 / 2 := by linarith\n  set S := 1 + 1 / ε with hS\n  refine ⟨3 * S + 4 * (4 + 2 / ε), by positivity, fun σ hσ N U hU hNU => ?_⟩\n  have hU0 : 0 ≤ U := by linarith\n  rcases Nat.eq_zero_or_pos N with hN0 | hNpos\n  · subst hN0\n    have : (fun t : ℝ => ‖D 0 σ t‖ ^ 2) = fun _ => 0 := by funext t; simp [D]\n    rw [this, intervalIntegral.integral_zero]; positivity\n  have hN1 : 1 ≤ N := hNpos\n  -- soma dos quadrados\n  have hSum : ∑ m ∈ range N, a σ m ^ 2 ≤ S := by\n    calc ∑ m ∈ range N, a σ m ^ 2 ≤ ∑ m ∈ range N, ((m : ℝ) + 1) ^ (-(1 + ε)) := by\n          refine Finset.sum_le_sum fun m _ => ?_\n          rw [a_sq]\n          exact Real.rpow_le_rpow_of_exponent_le (by linarith [(m.cast_nonneg : (0:ℝ) ≤ m)])\n            (by linarith)\n      _ ≤ 1 + ((N : ℝ) ^ (1 - (1 + ε)) - 1) / (1 - (1 + ε)) :=\n          sum_rpow_le (by linarith) (by linarith) hN1\n      _ ≤ S := by\n          rw [show 1 - (1 + ε) = -ε by ring, hS, div_neg, sub_div]\n          have hp : 0 ≤ (N : ℝ) ^ (-ε) / ε :=\n            div_nonneg (Real.rpow_nonneg (Nat.cast_nonneg N) _) hε.le\n          linarith\n  have hSum2 : ∑ m ∈ range N, a σ m ^ 2 * ((m : ℝ) + 1) ≤ 1 + 2 * (N : ℝ) ^ (1 - ε) := by\n    calc ∑ m ∈ range N, a σ m ^ 2 * ((m : ℝ) + 1) ≤ ∑ m ∈ range N, ((m : ℝ) + 1) ^ (-ε) := by\n          refine Finset.sum_le_sum fun m _ => ?_\n          have hm1 : (1 : ℝ) ≤ (m : ℝ) + 1 := by linarith [(m.cast_nonneg : (0:ℝ) ≤ m)]\n          rw [a_sq, ← Real.rpow_add_one (by linarith)]\n          exact Real.rpow_le_rpow_of_exponent_le hm1 (by linarith)\n      _ ≤ 1 + ((N : ℝ) ^ (1 - ε) - 1) / (1 - ε) := sum_rpow_le hε (by linarith) hN1\n      _ ≤ 1 + 2 * (N : ℝ) ^ (1 - ε) := by\n          have hN1r : (1 : ℝ) ≤ N := by exact_mod_cast hN1\n          have hp : 1 ≤ (N : ℝ) ^ (1 - ε) := Real.one_le_rpow hN1r (by linarith)\n          have : ((N : ℝ) ^ (1 - ε) - 1) / (1 - ε) ≤ 2 * ((N : ℝ) ^ (1 - ε) - 1) := by\n            rw [div_le_iff₀ (by linarith)]; nlinarith\n          linarith\n  have hoff : ∑ m ∈ range N, ∑ n ∈ range N,\n      (if m = n then 0 else 2 * (a σ m * a σ n) / |L n - L m|) ≤\n        2 * N * S + 4 * ((4 + 2 / ε) * U) := by\n    calc ∑ m ∈ range N, ∑ n ∈ range N, (if m = n then 0 else 2 * (a σ m * a σ n) / |L n - L m|)\n        ≤ ∑ m ∈ range N, ∑ n ∈ range N, (a σ m ^ 2 + a σ n ^ 2) * k m n :=\n          Finset.sum_le_sum fun m _ => Finset.sum_le_sum fun n _ => offdiag_le σ m n\n      _ = 2 * ∑ m ∈ range N, a σ m ^ 2 * ∑ n ∈ range N, k m n := sum_sym σ N\n      _ ≤ 2 * ∑ m ∈ range N, a σ m ^ 2 * (N + 2 * ((m : ℝ) + 1) * (1 + Real.log N)) := by\n          gcongr with m hm\n          exact sum_k_le (Finset.mem_range.mp hm)\n      _ = 2 * N * ∑ m ∈ range N, a σ m ^ 2 +\n            4 * (1 + Real.log N) * ∑ m ∈ range N, a σ m ^ 2 * ((m : ℝ) + 1) := by\n          simp_rw [Finset.mul_sum]\n          rw [← Finset.sum_add_distrib]\n          exact Finset.sum_congr rfl fun m _ => by ring\n      _ ≤ 2 * N * S + 4 * ((1 + Real.log N) * (1 + 2 * (N : ℝ) ^ (1 - ε))) := by\n          have hlog : 0 ≤ 1 + Real.log N := by\n            have := Real.log_nonneg (show (1 : ℝ) ≤ N by exact_mod_cast hN1); linarith\n          have hN0' : (0 : ℝ) ≤ N := Nat.cast_nonneg N\n          nlinarith [mul_le_mul_of_nonneg_left hSum (by positivity : (0:ℝ) ≤ 2 * N),\n            mul_le_mul_of_nonneg_left hSum2 hlog]\n      _ ≤ 2 * N * S + 4 * ((4 + 2 / ε) * U) := by\n          have hlb := log_bound (x := (N : ℝ)) (U := U) hε (by linarith)\n            (by exact_mod_cast hN1) hNU\n          linarith\n  have hmain := integral_D_sq_le N σ hU0\n  have hS0 : 0 ≤ S := by positivity\n  calc ∫ t in U..2 * U, ‖D N σ t‖ ^ 2\n      ≤ U * ∑ m ∈ range N, a σ m ^ 2 + (2 * N * S + 4 * ((4 + 2 / ε) * U)) := by linarith\n    _ ≤ U * S + (2 * U * S + 4 * ((4 + 2 / ε) * U)) := by\n        gcongr\n    _ = (3 * S + 4 * (4 + 2 / ε)) * U := by ring\n\nend ATK.BLDirichlet\n\n#print axioms ATK.BLDirichlet.normSq_D\n#print axioms ATK.BLDirichlet.integral_D_sq_le\n#print axioms ATK.BLDirichlet.inv_abs_L_le\n#print axioms ATK.BLDirichlet.sum_h_le\n#print axioms ATK.BLDirichlet.sum_rpow_le\n#print axioms ATK.BLDirichlet.media_D\n#print axioms ATK.BLDirichlet.a_nonneg\n#print axioms ATK.BLDirichlet.term_eq\n#print axioms ATK.BLDirichlet.integral_cos_bound\n#print axioms ATK.BLDirichlet.L_injective\n#print axioms ATK.BLDirichlet.continuous_term\n#print axioms ATK.BLDirichlet.k_symm\n#print axioms ATK.BLDirichlet.k_nonneg\n#print axioms ATK.BLDirichlet.offdiag_le\n#print axioms ATK.BLDirichlet.sum_sym\n#print axioms ATK.BLDirichlet.k_le\n#print axioms ATK.BLDirichlet.harm_le\n#print axioms ATK.BLDirichlet.sum_k_le\n#print axioms ATK.BLDirichlet.a_sq\n#print axioms ATK.BLDirichlet.log_bound\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "set ε := 2 * σ0 - 1 with hεdef"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hε : 0 < ε := by linarith"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hε1 : ε ≤ 1 / 2 := by linarith"
+        },
+        {
+          "line_offset": 4,
+          "text": "set S := 1 + 1 / ε with hS"
+        },
+        {
+          "line_offset": 5,
+          "text": "refine ⟨3 * S + 4 * (4 + 2 / ε), by positivity, fun σ hσ N U hU hNU => ?_⟩"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hU0 : 0 ≤ U := by linarith"
+        },
+        {
+          "line_offset": 8,
+          "text": "· subst hN0"
+        },
+        {
+          "line_offset": 9,
+          "text": "have : (fun t : ℝ => ‖D 0 σ t‖ ^ 2) = fun _ => 0 := by funext t; simp [D]"
+        },
+        {
+          "line_offset": 10,
+          "text": "rw [this, intervalIntegral.integral_zero]; positivity"
+        },
+        {
+          "line_offset": 11,
+          "text": "have hN1 : 1 ≤ N := hNpos"
+        },
+        {
+          "line_offset": 13,
+          "text": "have hSum : ∑ m ∈ range N, a σ m ^ 2 ≤ S := by"
+        },
+        {
+          "line_offset": 14,
+          "text": "calc ∑ m ∈ range N, a σ m ^ 2 ≤ ∑ m ∈ range N, ((m : ℝ) + 1) ^ (-(1 + ε)) := by"
+        },
+        {
+          "line_offset": 15,
+          "text": "refine Finset.sum_le_sum fun m _ => ?_"
+        },
+        {
+          "line_offset": 16,
+          "text": "rw [a_sq]"
+        },
+        {
+          "line_offset": 17,
+          "text": "exact Real.rpow_le_rpow_of_exponent_le (by linarith [(m.cast_nonneg : (0:ℝ) ≤ m)])"
+        },
+        {
+          "line_offset": 22,
+          "text": "rw [show 1 - (1 + ε) = -ε by ring, hS, div_neg, sub_div]"
+        },
+        {
+          "line_offset": 23,
+          "text": "have hp : 0 ≤ (N : ℝ) ^ (-ε) / ε :="
+        },
+        {
+          "line_offset": 26,
+          "text": "have hSum2 : ∑ m ∈ range N, a σ m ^ 2 * ((m : ℝ) + 1) ≤ 1 + 2 * (N : ℝ) ^ (1 - ε) := by"
+        },
+        {
+          "line_offset": 27,
+          "text": "calc ∑ m ∈ range N, a σ m ^ 2 * ((m : ℝ) + 1) ≤ ∑ m ∈ range N, ((m : ℝ) + 1) ^ (-ε) := by"
+        },
+        {
+          "line_offset": 28,
+          "text": "refine Finset.sum_le_sum fun m _ => ?_"
+        },
+        {
+          "line_offset": 29,
+          "text": "have hm1 : (1 : ℝ) ≤ (m : ℝ) + 1 := by linarith [(m.cast_nonneg : (0:ℝ) ≤ m)]"
+        },
+        {
+          "line_offset": 30,
+          "text": "rw [a_sq, ← Real.rpow_add_one (by linarith)]"
+        },
+        {
+          "line_offset": 31,
+          "text": "exact Real.rpow_le_rpow_of_exponent_le hm1 (by linarith)"
+        },
+        {
+          "line_offset": 34,
+          "text": "have hN1r : (1 : ℝ) ≤ N := by exact_mod_cast hN1"
+        },
+        {
+          "line_offset": 35,
+          "text": "have hp : 1 ≤ (N : ℝ) ^ (1 - ε) := Real.one_le_rpow hN1r (by linarith)"
+        },
+        {
+          "line_offset": 36,
+          "text": "have : ((N : ℝ) ^ (1 - ε) - 1) / (1 - ε) ≤ 2 * ((N : ℝ) ^ (1 - ε) - 1) := by"
+        },
+        {
+          "line_offset": 37,
+          "text": "rw [div_le_iff₀ (by linarith)]; nlinarith"
+        },
+        {
+          "line_offset": 39,
+          "text": "have hoff : ∑ m ∈ range N, ∑ n ∈ range N,"
+        },
+        {
+          "line_offset": 42,
+          "text": "calc ∑ m ∈ range N, ∑ n ∈ range N, (if m = n then 0 else 2 * (a σ m * a σ n) / |L n - L m|)"
+        },
+        {
+          "line_offset": 48,
+          "text": "exact sum_k_le (Finset.mem_range.mp hm)"
+        },
+        {
+          "line_offset": 52,
+          "text": "rw [← Finset.sum_add_distrib]"
+        },
+        {
+          "line_offset": 53,
+          "text": "exact Finset.sum_congr rfl fun m _ => by ring"
+        },
+        {
+          "line_offset": 55,
+          "text": "have hlog : 0 ≤ 1 + Real.log N := by"
+        },
+        {
+          "line_offset": 56,
+          "text": "have := Real.log_nonneg (show (1 : ℝ) ≤ N by exact_mod_cast hN1); linarith"
+        },
+        {
+          "line_offset": 57,
+          "text": "have hN0' : (0 : ℝ) ≤ N := Nat.cast_nonneg N"
+        },
+        {
+          "line_offset": 61,
+          "text": "have hlb := log_bound (x := (N : ℝ)) (U := U) hε (by linarith)"
+        },
+        {
+          "line_offset": 64,
+          "text": "have hmain := integral_D_sq_le N σ hU0"
+        },
+        {
+          "line_offset": 65,
+          "text": "have hS0 : 0 ≤ S := by positivity"
+        },
+        {
+          "line_offset": 66,
+          "text": "calc ∫ t in U..2 * U, ‖D N σ t‖ ^ 2"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/EixoDeslocado.lean",
+      "line": 26,
+      "name": "im_torcao",
+      "sha": "de29fb3d4a6c25a5919e66406c75ba11a37a87a5",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem im_torcao (s : ℂ) : (torcao s).im = s.im ",
+      "argument_source": " by unfold torcao; simp\n\n/-- Sob RH, todo zero não trivial tem parte real `1/2`. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/EixoDeslocado.lean",
+      "line": 29,
+      "name": "re_de_rh",
+      "sha": "de29fb3d4a6c25a5919e66406c75ba11a37a87a5",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem re_de_rh (h : RiemannHypothesis) {ρ : ℂ} (hρ : ρ ∈ Z) : ρ.re = 1 / 2 ",
+      "argument_source": " by\n  rw [riemann_iff_vazio] at h\n  by_contra hne\n  exact h.false ⟨ρ, hρ, hne⟩\n\n/-- Sob RH, há no máximo um zero não trivial em cada altura. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [riemann_iff_vazio] at h"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact h.false ⟨ρ, hρ, hne⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/EixoDeslocado.lean",
+      "line": 35,
+      "name": "rh_um_por_altura",
+      "sha": "de29fb3d4a6c25a5919e66406c75ba11a37a87a5",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem rh_um_por_altura (h : RiemannHypothesis) {ρ₁ ρ₂ : ℂ} (h1 : ρ₁ ∈ Z) (h2 : ρ₂ ∈ Z)\n    (him : ρ₁.im = ρ₂.im) : ρ₁ = ρ₂ ",
+      "argument_source": "\n  Complex.ext (by rw [re_de_rh h h1, re_de_rh h h2]) him\n\n/-- Desvio do eixo de um par: `ε = (α₁ + α₂)/2 − 1/2`. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/EixoDeslocado.lean",
+      "line": 43,
+      "name": "eps_torcao",
+      "sha": "de29fb3d4a6c25a5919e66406c75ba11a37a87a5",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem eps_torcao (ρ : ℂ) : eps ρ (torcao ρ) = 0 ∧ (torcao ρ).im = ρ.im ",
+      "argument_source": " by\n  refine ⟨?_, im_torcao ρ⟩\n  unfold eps; rw [re_torcao]; ring\n\n/-- Par trivial: `ε(ρ, ρ) ≠ 0 ⟺ Re ρ ≠ 1/2`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "refine ⟨?_, im_torcao ρ⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/EixoDeslocado.lean",
+      "line": 48,
+      "name": "eps_par_trivial",
+      "sha": "de29fb3d4a6c25a5919e66406c75ba11a37a87a5",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem eps_par_trivial (ρ : ℂ) : eps ρ ρ ≠ 0 ↔ ρ.re ≠ 1 / 2 ",
+      "argument_source": " by\n  unfold eps\n  constructor\n  · intro h hr; apply h; rw [hr]; ring\n  · intro h he; apply h; linarith\n\n/-- **H refuta RH**: um par de zeros na mesma altura com `ε ≠ 0` implica `¬RH`. -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 3,
+          "text": "· intro h hr; apply h; rw [hr]; ring"
+        },
+        {
+          "line_offset": 4,
+          "text": "· intro h he; apply h; linarith"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/EixoDeslocado.lean",
+      "line": 55,
+      "name": "par_deslocado_refuta",
+      "sha": "de29fb3d4a6c25a5919e66406c75ba11a37a87a5",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem par_deslocado_refuta {ρ₁ ρ₂ : ℂ} (h1 : ρ₁ ∈ Z) (h2 : ρ₂ ∈ Z) (he : eps ρ₁ ρ₂ ≠ 0) :\n    ¬ RiemannHypothesis ",
+      "argument_source": " by\n  intro h\n  apply he\n  unfold eps; rw [re_de_rh h h1, re_de_rh h h2]; ring\n\n/-- **H com par distinto exige três zeros distintos na mesma altura.** -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "intro h"
+        },
+        {
+          "line_offset": 2,
+          "text": "apply he"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/EixoDeslocado.lean",
+      "line": 62,
+      "name": "tres_zeros",
+      "sha": "de29fb3d4a6c25a5919e66406c75ba11a37a87a5",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem tres_zeros {ρ₁ ρ₂ : ℂ} (h1 : ρ₁ ∈ Z) (h2 : ρ₂ ∈ Z) (him : ρ₁.im = ρ₂.im)\n    (hne : ρ₁ ≠ ρ₂) (he : eps ρ₁ ρ₂ ≠ 0) :\n    ∃ ρ₃ ∈ Z, ρ₃.im = ρ₁.im ∧ ρ₃ ≠ ρ₁ ∧ ρ₃ ≠ ρ₂ ",
+      "argument_source": " by\n  by_cases hr1 : ρ₁.re = 1 / 2\n  · have hr2 : ρ₂.re ≠ 1 / 2 := by\n      intro hr2; exact hne (Complex.ext (by rw [hr1, hr2]) him)\n    refine ⟨torcao ρ₂, torcao_mem_Z h2, by rw [im_torcao, him], ?_, ?_⟩\n    · intro h; apply hr2\n      have := congrArg Complex.re h; rw [re_torcao, hr1] at this; linarith\n    · intro h; apply hr2\n      have := congrArg Complex.re h; rw [re_torcao] at this; linarith\n  · refine ⟨torcao ρ₁, torcao_mem_Z h1, im_torcao ρ₁, ?_, ?_⟩\n    · intro h; apply hr1\n      have := congrArg Complex.re h; rw [re_torcao] at this; linarith\n    · intro h; apply he\n      have := congrArg Complex.re h; rw [re_torcao] at this\n      unfold eps; linarith\n\nend ATK.EixoDeslocado\n\n#print axioms ATK.EixoDeslocado.im_torcao\n#print axioms ATK.EixoDeslocado.re_de_rh\n#print axioms ATK.EixoDeslocado.rh_um_por_altura\n#print axioms ATK.EixoDeslocado.eps_torcao\n#print axioms ATK.EixoDeslocado.eps_par_trivial\n#print axioms ATK.EixoDeslocado.par_deslocado_refuta\n#print axioms ATK.EixoDeslocado.tres_zeros\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "by_cases hr1 : ρ₁.re = 1 / 2"
+        },
+        {
+          "line_offset": 2,
+          "text": "· have hr2 : ρ₂.re ≠ 1 / 2 := by"
+        },
+        {
+          "line_offset": 3,
+          "text": "intro hr2; exact hne (Complex.ext (by rw [hr1, hr2]) him)"
+        },
+        {
+          "line_offset": 4,
+          "text": "refine ⟨torcao ρ₂, torcao_mem_Z h2, by rw [im_torcao, him], ?_, ?_⟩"
+        },
+        {
+          "line_offset": 5,
+          "text": "· intro h; apply hr2"
+        },
+        {
+          "line_offset": 6,
+          "text": "have := congrArg Complex.re h; rw [re_torcao, hr1] at this; linarith"
+        },
+        {
+          "line_offset": 7,
+          "text": "· intro h; apply hr2"
+        },
+        {
+          "line_offset": 8,
+          "text": "have := congrArg Complex.re h; rw [re_torcao] at this; linarith"
+        },
+        {
+          "line_offset": 9,
+          "text": "· refine ⟨torcao ρ₁, torcao_mem_Z h1, im_torcao ρ₁, ?_, ?_⟩"
+        },
+        {
+          "line_offset": 10,
+          "text": "· intro h; apply hr1"
+        },
+        {
+          "line_offset": 11,
+          "text": "have := congrArg Complex.re h; rw [re_torcao] at this; linarith"
+        },
+        {
+          "line_offset": 12,
+          "text": "· intro h; apply he"
+        },
+        {
+          "line_offset": 13,
+          "text": "have := congrArg Complex.re h; rw [re_torcao] at this"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/SemanticParallel.lean",
+      "line": 70,
+      "name": "semanticLaneCount_eq_seven",
+      "sha": "9fc0df1cdc88f0d3cd76ee0322e752cc887373cd",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem semanticLaneCount_eq_seven : semanticLaneCount = 7 ",
+      "argument_source": " by\n  decide\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/SemanticParallel.lean",
+      "line": 73,
+      "name": "concreteTargetBoundCount_eq_two",
+      "sha": "9fc0df1cdc88f0d3cd76ee0322e752cc887373cd",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem concreteTargetBoundCount_eq_two : concreteTargetBoundCount = 2 ",
+      "argument_source": " by\n  decide\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/SemanticParallel.lean",
+      "line": 76,
+      "name": "classicalInterpretationCount_eq_zero",
+      "sha": "9fc0df1cdc88f0d3cd76ee0322e752cc887373cd",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem classicalInterpretationCount_eq_zero :\n    classicalInterpretationCount = 0 ",
+      "argument_source": " by\n  decide\n\nend MCore.FinalFail.Semantic\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/BSDConcreteDomain.lean",
+      "line": 42,
+      "name": "bsdPositiveControlCurve_delta",
+      "sha": "c8b3fc6170756144ef9ff3b73ee2b95e81c05411",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem bsdPositiveControlCurve_delta :\n    bsdPositiveControlCurve.Δ = (64 : ℚ) ",
+      "argument_source": " by\n  norm_num [bsdPositiveControlCurve, WeierstrassCurve.Δ,\n    WeierstrassCurve.b₂, WeierstrassCurve.b₄,\n    WeierstrassCurve.b₆, WeierstrassCurve.b₈]\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/BSDConcreteDomain.lean",
+      "line": 54,
+      "name": "ellipticCurveQ_nonempty",
+      "sha": "c8b3fc6170756144ef9ff3b73ee2b95e81c05411",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem ellipticCurveQ_nonempty : Nonempty EllipticCurveQ ",
+      "argument_source": "\n  ⟨bsdPositiveControl⟩\n\n/-- Administrative source-version boundary.  These booleans are audit data,\nnot mathematical hypotheses and not producers. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/BSDConcreteDomain.lean",
+      "line": 75,
+      "name": "bsd_pinned_has_genuine_domain",
+      "sha": "c8b3fc6170756144ef9ff3b73ee2b95e81c05411",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem bsd_pinned_has_genuine_domain :\n    bsdPinnedApiBoundary.genuineCurveDomain = true ",
+      "argument_source": " rfl\n",
+      "steps": [
+        {
+          "line_offset": 0,
+          "text": "rfl"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/BSDConcreteDomain.lean",
+      "line": 78,
+      "name": "bsd_pinned_missing_lseries",
+      "sha": "c8b3fc6170756144ef9ff3b73ee2b95e81c05411",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem bsd_pinned_missing_lseries :\n    bsdPinnedApiBoundary.ellipticLSeriesAvailable = false ",
+      "argument_source": " rfl\n",
+      "steps": [
+        {
+          "line_offset": 0,
+          "text": "rfl"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/BSDConcreteDomain.lean",
+      "line": 81,
+      "name": "bsd_pinned_missing_point_group",
+      "sha": "c8b3fc6170756144ef9ff3b73ee2b95e81c05411",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem bsd_pinned_missing_point_group :\n    bsdPinnedApiBoundary.rationalPointGroupAvailable = false ",
+      "argument_source": " rfl\n",
+      "steps": [
+        {
+          "line_offset": 0,
+          "text": "rfl"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "lean/MCore/FinalFail/BSDConcreteDomain.lean",
+      "line": 84,
+      "name": "bsd_pinned_missing_descent",
+      "sha": "c8b3fc6170756144ef9ff3b73ee2b95e81c05411",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem bsd_pinned_missing_descent :\n    bsdPinnedApiBoundary.ellipticDescentAvailable = false ",
+      "argument_source": " rfl\n\nend MCore.FinalFail.Semantic\n",
+      "steps": [
+        {
+          "line_offset": 0,
+          "text": "rfl"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Riemann.lean",
+      "line": 45,
+      "name": "DN_nonneg",
+      "sha": "e5ae173e2a05f98f27c2af69efb012cefb804ac0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem DN_nonneg (N : ℕ) : 0 ≤ DN N ",
+      "argument_source": "\n  Real.iInf_nonneg fun _ => integral_nonneg fun _ => sq_nonneg _\n\n/-- PONTE (Nyman–Beurling–Báez-Duarte): `D_N → 0 ⇒ RH`. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Riemann.lean",
+      "line": 57,
+      "name": "DN_tendsto_zero",
+      "sha": "e5ae173e2a05f98f27c2af69efb012cefb804ac0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem DN_tendsto_zero (h : UniformLogBound) : Tendsto DN atTop (𝓝 0) ",
+      "argument_source": " by\n  obtain ⟨K, hK⟩ := h\n  have hlog : Tendsto (fun N : ℕ => Real.log ((N : ℝ) + 2)) atTop atTop :=\n    Real.tendsto_log_atTop.comp\n      (tendsto_atTop_add_const_right atTop (2 : ℝ) tendsto_natCast_atTop_atTop)\n  have hmaj : Tendsto (fun N : ℕ => K / Real.log ((N : ℝ) + 2)) atTop (𝓝 0) :=\n    tendsto_const_nhds.div_atTop hlog\n  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hmaj DN_nonneg hK\n\n/-- **Condicional RH.** -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨K, hK⟩ := h"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hlog : Tendsto (fun N : ℕ => Real.log ((N : ℝ) + 2)) atTop atTop :="
+        },
+        {
+          "line_offset": 5,
+          "text": "have hmaj : Tendsto (fun N : ℕ => K / Real.log ((N : ℝ) + 2)) atTop (𝓝 0) :="
+        },
+        {
+          "line_offset": 7,
+          "text": "exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hmaj DN_nonneg hK"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Riemann.lean",
+      "line": 67,
+      "name": "riemann_conditional",
+      "sha": "e5ae173e2a05f98f27c2af69efb012cefb804ac0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem riemann_conditional (hBridge : BaezDuarteCriterion) (hOpen : UniformLogBound) :\n    RiemannHypothesis ",
+      "argument_source": "\n  hBridge (DN_tendsto_zero hOpen)\n\n/-- Minimal convergence target; no prescribed rate. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Riemann.lean",
+      "line": 77,
+      "name": "strong_implies_weak",
+      "sha": "e5ae173e2a05f98f27c2af69efb012cefb804ac0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem strong_implies_weak (h : UniformLogBound) : WeakBound ",
+      "argument_source": "\n  DN_tendsto_zero h\n\n/-- Conditional endpoint: the published bridge is not yet formalized here. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Riemann.lean",
+      "line": 81,
+      "name": "weak_endpoint",
+      "sha": "e5ae173e2a05f98f27c2af69efb012cefb804ac0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem weak_endpoint (hBridge : BaezDuarteCriterion)\n    (hGap : GapCertificate) : RiemannHypothesis ",
+      "argument_source": "\n  hBridge hGap\n\nend ATK.Conditional.Riemann\n\n#print axioms ATK.Conditional.Riemann.strong_implies_weak\n#print axioms ATK.Conditional.Riemann.weak_endpoint\n\n#print axioms ATK.Conditional.Riemann.DN_nonneg\n#print axioms ATK.Conditional.Riemann.DN_tendsto_zero\n#print axioms ATK.Conditional.Riemann.riemann_conditional\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/NavierStokes.lean",
+      "line": 56,
+      "name": "ns_conditional",
+      "sha": "b00502f3d38d8c5f96893ac95500ea94588f8d61",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem ns_conditional {M : NSModel.{u}}\n    (hBridge : EnstrophyBlowupCriterion M) (hOpen : EnstrophyAPrioriBound M) :\n    ClayStatementA M ",
+      "argument_source": " by\n  intro u₀ hu\n  by_contra hg\n  obtain ⟨T, hT, hS, hblow⟩ := hBridge u₀ hu hg\n  obtain ⟨B, hB⟩ := hOpen u₀ hu T hT hS\n  obtain ⟨t, ht, hlt⟩ := hblow B\n  exact absurd (hB t ht) (not_le.mpr hlt)\n\nend ATK.Conditional.NavierStokes\n\n#print axioms ATK.Conditional.NavierStokes.ns_conditional\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "intro u₀ hu"
+        },
+        {
+          "line_offset": 3,
+          "text": "obtain ⟨T, hT, hS, hblow⟩ := hBridge u₀ hu hg"
+        },
+        {
+          "line_offset": 4,
+          "text": "obtain ⟨B, hB⟩ := hOpen u₀ hu T hT hS"
+        },
+        {
+          "line_offset": 5,
+          "text": "obtain ⟨t, ht, hlt⟩ := hblow B"
+        },
+        {
+          "line_offset": 6,
+          "text": "exact absurd (hB t ht) (not_le.mpr hlt)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/PvsNP.lean",
+      "line": 50,
+      "name": "pvsnp_conditional",
+      "sha": "23282eb24253d5e8ce70f41e814d03b3d57d4b77",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem pvsnp_conditional {M : ComplexityModel.{u}} {SAT : M.Lang}\n    (hBridge : CookLevin M SAT) (hOpen : SATNotInP M SAT) : PneNP M ",
+      "argument_source": " by\n  unfold PneNP\n  unfold SATNotInP at hOpen\n  intro h\n  apply hOpen\n  rw [h]\n  exact hBridge.1\n\n/-- Dada a ponte, a hipótese aberta é equivalente ao enunciado. -/",
+      "steps": [
+        {
+          "line_offset": 3,
+          "text": "intro h"
+        },
+        {
+          "line_offset": 4,
+          "text": "apply hOpen"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [h]"
+        },
+        {
+          "line_offset": 6,
+          "text": "exact hBridge.1"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/PvsNP.lean",
+      "line": 60,
+      "name": "pneNP_iff_sat_not_in_P",
+      "sha": "23282eb24253d5e8ce70f41e814d03b3d57d4b77",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem pneNP_iff_sat_not_in_P {M : ComplexityModel.{u}} {SAT : M.Lang}\n    (hBridge : CookLevin M SAT) : PneNP M ↔ SATNotInP M SAT ",
+      "argument_source": " by\n  constructor\n  · intro hne hSAT\n    apply hne\n    apply Set.Subset.antisymm M.P_subset_NP\n    intro L hL\n    exact M.P_closed_under_red (hBridge.2 L hL) hSAT\n  · exact pvsnp_conditional hBridge\n\nend ATK.Conditional.PvsNP\n\n#print axioms ATK.Conditional.PvsNP.pvsnp_conditional\n#print axioms ATK.Conditional.PvsNP.pneNP_iff_sat_not_in_P\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 2,
+          "text": "· intro hne hSAT"
+        },
+        {
+          "line_offset": 3,
+          "text": "apply hne"
+        },
+        {
+          "line_offset": 4,
+          "text": "apply Set.Subset.antisymm M.P_subset_NP"
+        },
+        {
+          "line_offset": 5,
+          "text": "intro L hL"
+        },
+        {
+          "line_offset": 6,
+          "text": "exact M.P_closed_under_red (hBridge.2 L hL) hSAT"
+        },
+        {
+          "line_offset": 7,
+          "text": "· exact pvsnp_conditional hBridge"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Hodge.lean",
+      "line": 51,
+      "name": "hodge_conditional",
+      "sha": "f26c3869bf176a917901f6718a01cb6512016e25",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem hodge_conditional {M : HodgeModel.{u, v}}\n    (hBridge : KnownCases M) (hOpen : MiddleCodimension M) : HodgeConjecture M ",
+      "argument_source": " by\n  intro X hX p α hα\n  by_cases h1 : p ≤ 1\n  · exact hBridge X hX p α (Or.inl h1) hα\n  by_cases h2 : M.dim X ≤ p + 1\n  · exact hBridge X hX p α (Or.inr h2) hα\n  exact hOpen X hX p α (by omega) (by omega) hα\n\nend ATK.Conditional.Hodge\n\n#print axioms ATK.Conditional.Hodge.hodge_conditional\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "intro X hX p α hα"
+        },
+        {
+          "line_offset": 2,
+          "text": "by_cases h1 : p ≤ 1"
+        },
+        {
+          "line_offset": 3,
+          "text": "· exact hBridge X hX p α (Or.inl h1) hα"
+        },
+        {
+          "line_offset": 4,
+          "text": "by_cases h2 : M.dim X ≤ p + 1"
+        },
+        {
+          "line_offset": 5,
+          "text": "· exact hBridge X hX p α (Or.inr h2) hα"
+        },
+        {
+          "line_offset": 6,
+          "text": "exact hOpen X hX p α (by omega) (by omega) hα"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/BSD.lean",
+      "line": 57,
+      "name": "bsd_rank_conditional",
+      "sha": "16ef2aa8c7d6a807f9d710b63aecb1d82ee58d1c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem bsd_rank_conditional {M : BSDModel.{u}}\n    (hBridge : GrossZagierKolyvagin M) (hOpen : RankOpen M) : BSDRank M ",
+      "argument_source": " by\n  intro E\n  by_cases h : M.analyticRank E ≤ 1\n  · exact (hBridge E h).symm\n  · exact (hOpen E (by omega)).symm\n\n/-- **Condicional BSD.** -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "intro E"
+        },
+        {
+          "line_offset": 2,
+          "text": "by_cases h : M.analyticRank E ≤ 1"
+        },
+        {
+          "line_offset": 3,
+          "text": "· exact (hBridge E h).symm"
+        },
+        {
+          "line_offset": 4,
+          "text": "· exact (hOpen E (by omega)).symm"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/BSD.lean",
+      "line": 65,
+      "name": "bsd_conditional",
+      "sha": "16ef2aa8c7d6a807f9d710b63aecb1d82ee58d1c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem bsd_conditional {M : BSDModel.{u}}\n    (hBridge : GrossZagierKolyvagin M) (hRank : RankOpen M) (hRefined : RefinedOpen M) :\n    BSDFull M ",
+      "argument_source": "\n  ⟨bsd_rank_conditional hBridge hRank, hRefined⟩\n\nend ATK.Conditional.BSD\n\n#print axioms ATK.Conditional.BSD.bsd_rank_conditional\n#print axioms ATK.Conditional.BSD.bsd_conditional\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/YangMills.lean",
+      "line": 56,
+      "name": "ym_conditional",
+      "sha": "6382f995174e47099c67adcd182d91c37fdbe898",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem ym_conditional {M : YMModel.{u, v, w}}\n    (hBridge : OSReconstruction M) (hOpen : ConstructiveYM4D M) : ClayYM M ",
+      "argument_source": " by\n  intro G hG\n  obtain ⟨μ, hOS, m, hm, hc⟩ := hOpen G hG\n  obtain ⟨hQ, hgap⟩ := hBridge G μ hOS\n  exact ⟨M.reconstruct μ, hQ, m, hm, hgap m hc⟩\n\nend ATK.Conditional.YangMills\n\n#print axioms ATK.Conditional.YangMills.ym_conditional\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "intro G hG"
+        },
+        {
+          "line_offset": 2,
+          "text": "obtain ⟨μ, hOS, m, hm, hc⟩ := hOpen G hG"
+        },
+        {
+          "line_offset": 3,
+          "text": "obtain ⟨hQ, hgap⟩ := hBridge G μ hOS"
+        },
+        {
+          "line_offset": 4,
+          "text": "exact ⟨M.reconstruct μ, hQ, m, hm, hgap m hc⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Beal.lean",
+      "line": 43,
+      "name": "one_lt_gcd_iff",
+      "sha": "fff68f2a24cd59b324d2558d87c3be5c46833475",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem one_lt_gcd_iff {a b c : ℕ} (ha : 0 < a) :\n    1 < Nat.gcd a (Nat.gcd b c) ↔ ∃ p : ℕ, p.Prime ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c ",
+      "argument_source": " by\n  constructor\n  · intro h\n    obtain ⟨p, hp, hpd⟩ :=\n      Nat.exists_prime_and_dvd (n := Nat.gcd a (Nat.gcd b c)) (by omega)\n    exact ⟨p, hp, hpd.trans (Nat.gcd_dvd_left _ _),\n      hpd.trans ((Nat.gcd_dvd_right _ _).trans (Nat.gcd_dvd_left _ _)),\n      hpd.trans ((Nat.gcd_dvd_right _ _).trans (Nat.gcd_dvd_right _ _))⟩\n  · rintro ⟨p, hp, hpa, hpb, hpc⟩\n    have hdvd : p ∣ Nat.gcd a (Nat.gcd b c) := Nat.dvd_gcd hpa (Nat.dvd_gcd hpb hpc)\n    have hpos : 0 < Nat.gcd a (Nat.gcd b c) := Nat.gcd_pos_of_pos_left _ ha\n    have h1 := Nat.le_of_dvd hpos hdvd\n    have h2 := hp.two_le\n    omega\n\n/-- A forma gcd é equivalente ao enunciado oficial. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 2,
+          "text": "· intro h"
+        },
+        {
+          "line_offset": 3,
+          "text": "obtain ⟨p, hp, hpd⟩ :="
+        },
+        {
+          "line_offset": 5,
+          "text": "exact ⟨p, hp, hpd.trans (Nat.gcd_dvd_left _ _),"
+        },
+        {
+          "line_offset": 8,
+          "text": "· rintro ⟨p, hp, hpa, hpb, hpc⟩"
+        },
+        {
+          "line_offset": 9,
+          "text": "have hdvd : p ∣ Nat.gcd a (Nat.gcd b c) := Nat.dvd_gcd hpa (Nat.dvd_gcd hpb hpc)"
+        },
+        {
+          "line_offset": 10,
+          "text": "have hpos : 0 < Nat.gcd a (Nat.gcd b c) := Nat.gcd_pos_of_pos_left _ ha"
+        },
+        {
+          "line_offset": 11,
+          "text": "have h1 := Nat.le_of_dvd hpos hdvd"
+        },
+        {
+          "line_offset": 12,
+          "text": "have h2 := hp.two_le"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Beal.lean",
+      "line": 60,
+      "name": "beal_iff_gcdLowerBound",
+      "sha": "fff68f2a24cd59b324d2558d87c3be5c46833475",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem beal_iff_gcdLowerBound : BealConjecture ↔ GCDLowerBound ",
+      "argument_source": " by\n  constructor\n  · intro h a b c x y z ha hb hc hx hy hz he\n    exact (one_lt_gcd_iff ha).2 (h a b c x y z ha hb hc hx hy hz he)\n  · intro h a b c x y z ha hb hc hx hy hz he\n    exact (one_lt_gcd_iff ha).1 (h a b c x y z ha hb hc hx hy hz he)\n\n/-- Fermat ⇒ gcd(x, y, z) ≤ 2 em toda solução (mesma prova de `ATK.Beal.exponent_gcd_le_two`). -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 2,
+          "text": "· intro h a b c x y z ha hb hc hx hy hz he"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact (one_lt_gcd_iff ha).2 (h a b c x y z ha hb hc hx hy hz he)"
+        },
+        {
+          "line_offset": 4,
+          "text": "· intro h a b c x y z ha hb hc hx hy hz he"
+        },
+        {
+          "line_offset": 5,
+          "text": "exact (one_lt_gcd_iff ha).1 (h a b c x y z ha hb hc hx hy hz he)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Beal.lean",
+      "line": 68,
+      "name": "exponent_gcd_le_two",
+      "sha": "fff68f2a24cd59b324d2558d87c3be5c46833475",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem exponent_gcd_le_two (hFLT : FermatLastTheorem)\n    {A B C x y z : ℕ} (hA : A ≠ 0) (hB : B ≠ 0) (hC : C ≠ 0)\n    (hEq : A ^ x + B ^ y = C ^ z) :\n    Nat.gcd x (Nat.gcd y z) ≤ 2 ",
+      "argument_source": " by\n  by_contra hd\n  rw [not_le] at hd\n  obtain ⟨r, hr⟩ : Nat.gcd x (Nat.gcd y z) ∣ x := Nat.gcd_dvd_left _ _\n  obtain ⟨s, hs⟩ : Nat.gcd x (Nat.gcd y z) ∣ y :=\n    (Nat.gcd_dvd_right _ _).trans (Nat.gcd_dvd_left _ _)\n  obtain ⟨t, ht⟩ : Nat.gcd x (Nat.gcd y z) ∣ z :=\n    (Nat.gcd_dvd_right _ _).trans (Nat.gcd_dvd_right _ _)\n  generalize hdd : Nat.gcd x (Nat.gcd y z) = d at hd hr hs ht\n  have key : (A ^ r) ^ d + (B ^ s) ^ d = (C ^ t) ^ d := by\n    rw [← pow_mul, ← pow_mul, ← pow_mul, mul_comm r d, mul_comm s d, mul_comm t d,\n      ← hr, ← hs, ← ht]\n    exact hEq\n  exact hFLT d (by omega) (A ^ r) (B ^ s) (C ^ t)\n    (pow_ne_zero _ hA) (pow_ne_zero _ hB) (pow_ne_zero _ hC) key\n\n/-- **Condicional Beal.** -/",
+      "steps": [
+        {
+          "line_offset": 2,
+          "text": "rw [not_le] at hd"
+        },
+        {
+          "line_offset": 3,
+          "text": "obtain ⟨r, hr⟩ : Nat.gcd x (Nat.gcd y z) ∣ x := Nat.gcd_dvd_left _ _"
+        },
+        {
+          "line_offset": 4,
+          "text": "obtain ⟨s, hs⟩ : Nat.gcd x (Nat.gcd y z) ∣ y :="
+        },
+        {
+          "line_offset": 6,
+          "text": "obtain ⟨t, ht⟩ : Nat.gcd x (Nat.gcd y z) ∣ z :="
+        },
+        {
+          "line_offset": 9,
+          "text": "have key : (A ^ r) ^ d + (B ^ s) ^ d = (C ^ t) ^ d := by"
+        },
+        {
+          "line_offset": 10,
+          "text": "rw [← pow_mul, ← pow_mul, ← pow_mul, mul_comm r d, mul_comm s d, mul_comm t d,"
+        },
+        {
+          "line_offset": 12,
+          "text": "exact hEq"
+        },
+        {
+          "line_offset": 13,
+          "text": "exact hFLT d (by omega) (A ^ r) (B ^ s) (C ^ t)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/Beal.lean",
+      "line": 88,
+      "name": "beal_conditional",
+      "sha": "fff68f2a24cd59b324d2558d87c3be5c46833475",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem beal_conditional (hBridge : FermatLastTheorem)\n    (hOpen : GCDLowerBoundSmallExponents) : BealConjecture ",
+      "argument_source": " by\n  rw [beal_iff_gcdLowerBound]\n  intro a b c x y z ha hb hc hx hy hz he\n  exact hOpen a b c x y z ha hb hc hx hy hz\n    (exponent_gcd_le_two hBridge ha.ne' hb.ne' hc.ne' he) he\n\nend ATK.Conditional.Beal\n\n#print axioms ATK.Conditional.Beal.one_lt_gcd_iff\n#print axioms ATK.Conditional.Beal.beal_iff_gcdLowerBound\n#print axioms ATK.Conditional.Beal.exponent_gcd_le_two\n#print axioms ATK.Conditional.Beal.beal_conditional\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [beal_iff_gcdLowerBound]"
+        },
+        {
+          "line_offset": 2,
+          "text": "intro a b c x y z ha hb hc hx hy hz he"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact hOpen a b c x y z ha hb hc hx hy hz"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 27,
+      "name": "sem_solucao_424",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem sem_solucao_424 {a b c x y z : ℕ} (hx : 4 ∣ x) (hy : 2 ∣ y) (hz : 4 ∣ z)\n    (ha : 0 < a) (hb : 0 < b) : a ^ x + b ^ y ≠ c ^ z ",
+      "argument_source": " by\n  obtain ⟨r, rfl⟩ := hx\n  obtain ⟨s, rfl⟩ := hy\n  obtain ⟨t, rfl⟩ := hz\n  intro heq\n  have hA : ((a : ℤ) ^ r) ≠ 0 := pow_ne_zero _ (by exact_mod_cast ha.ne')\n  have hB : ((b : ℤ) ^ s) ≠ 0 := pow_ne_zero _ (by exact_mod_cast hb.ne')\n  have hZ : (a : ℤ) ^ (4 * r) + (b : ℤ) ^ (2 * s) = (c : ℤ) ^ (4 * t) := by\n    exact_mod_cast heq\n  have e1 : ((a : ℤ) ^ r) ^ 4 = (a : ℤ) ^ (4 * r) := by rw [← pow_mul, mul_comm r 4]\n  have e2 : ((b : ℤ) ^ s) ^ 2 = (b : ℤ) ^ (2 * s) := by rw [← pow_mul, mul_comm s 2]\n  have e3 : ((c : ℤ) ^ t) ^ 4 = (c : ℤ) ^ (4 * t) := by rw [← pow_mul, mul_comm t 4]\n  exact not_fourth_add_sq_eq_fourth (z := (c : ℤ) ^ t) hA hB (by rw [e1, e2, e3]; exact hZ)\n\n/-- **Sem solução** quando `2 ∣ x`, `4 ∣ y`, `4 ∣ z` (simétrico). -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "obtain ⟨r, rfl⟩ := hx"
+        },
+        {
+          "line_offset": 2,
+          "text": "obtain ⟨s, rfl⟩ := hy"
+        },
+        {
+          "line_offset": 3,
+          "text": "obtain ⟨t, rfl⟩ := hz"
+        },
+        {
+          "line_offset": 4,
+          "text": "intro heq"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hA : ((a : ℤ) ^ r) ≠ 0 := pow_ne_zero _ (by exact_mod_cast ha.ne')"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hB : ((b : ℤ) ^ s) ≠ 0 := pow_ne_zero _ (by exact_mod_cast hb.ne')"
+        },
+        {
+          "line_offset": 7,
+          "text": "have hZ : (a : ℤ) ^ (4 * r) + (b : ℤ) ^ (2 * s) = (c : ℤ) ^ (4 * t) := by"
+        },
+        {
+          "line_offset": 9,
+          "text": "have e1 : ((a : ℤ) ^ r) ^ 4 = (a : ℤ) ^ (4 * r) := by rw [← pow_mul, mul_comm r 4]"
+        },
+        {
+          "line_offset": 10,
+          "text": "have e2 : ((b : ℤ) ^ s) ^ 2 = (b : ℤ) ^ (2 * s) := by rw [← pow_mul, mul_comm s 2]"
+        },
+        {
+          "line_offset": 11,
+          "text": "have e3 : ((c : ℤ) ^ t) ^ 4 = (c : ℤ) ^ (4 * t) := by rw [← pow_mul, mul_comm t 4]"
+        },
+        {
+          "line_offset": 12,
+          "text": "exact not_fourth_add_sq_eq_fourth (z := (c : ℤ) ^ t) hA hB (by rw [e1, e2, e3]; exact hZ)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 43,
+      "name": "sem_solucao_244",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem sem_solucao_244 {a b c x y z : ℕ} (hx : 2 ∣ x) (hy : 4 ∣ y) (hz : 4 ∣ z)\n    (ha : 0 < a) (hb : 0 < b) : a ^ x + b ^ y ≠ c ^ z ",
+      "argument_source": " by\n  intro heq\n  exact sem_solucao_424 hy hx hz hb ha (by rw [add_comm]; exact heq)\n\n/-- **Incondicional**: Beal para todo triplo com `4 ∣ x`, `2 ∣ y`, `4 ∣ z`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "intro heq"
+        },
+        {
+          "line_offset": 2,
+          "text": "exact sem_solucao_424 hy hx hz hb ha (by rw [add_comm]; exact heq)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 49,
+      "name": "beal_424",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem beal_424 {x y z : ℕ} (hx : 4 ∣ x) (hy : 2 ∣ y) (hz : 4 ∣ z) : BealFor x y z ",
+      "argument_source": "\n  fun _ _ _ ha hb _ heq => absurd heq (sem_solucao_424 hx hy hz ha hb)\n\n/-- **Incondicional**: Beal para todo triplo com `2 ∣ x`, `4 ∣ y`, `4 ∣ z`. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 53,
+      "name": "beal_244",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem beal_244 {x y z : ℕ} (hx : 2 ∣ x) (hy : 4 ∣ y) (hz : 4 ∣ z) : BealFor x y z ",
+      "argument_source": "\n  fun _ _ _ ha hb _ heq => absurd heq (sem_solucao_244 hx hy hz ha hb)\n\n/-- Residual após FLT(3), FLT(4), `(4,4,2)`, `(4,2,4)` e `(2,4,4)`. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 63,
+      "name": "residual442_iff_descida",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem residual442_iff_descida : ExclusaoResidual442 ↔ ExclusaoResidualDescida ",
+      "argument_source": " by\n  constructor\n  · intro h a b c x y z ha hb hc hx hy hz h3 h4 h442 _ _ hab\n    exact h a b c x y z ha hb hc hx hy hz h3 h4 h442 hab\n  · intro h a b c x y z ha hb hc hx hy hz h3 h4 h442 hab\n    by_cases h424 : 4 ∣ x ∧ 2 ∣ y ∧ 4 ∣ z\n    · exact sem_solucao_424 h424.1 h424.2.1 h424.2.2 ha hb\n    by_cases h244 : 2 ∣ x ∧ 4 ∣ y ∧ 4 ∣ z\n    · exact sem_solucao_244 h244.1 h244.2.1 h244.2.2 ha hb\n    exact h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab\n\n/-- **Beal ⟺ residual reduzido** (incondicional, sem pontes). -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 2,
+          "text": "· intro h a b c x y z ha hb hc hx hy hz h3 h4 h442 _ _ hab"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact h a b c x y z ha hb hc hx hy hz h3 h4 h442 hab"
+        },
+        {
+          "line_offset": 4,
+          "text": "· intro h a b c x y z ha hb hc hx hy hz h3 h4 h442 hab"
+        },
+        {
+          "line_offset": 5,
+          "text": "by_cases h424 : 4 ∣ x ∧ 2 ∣ y ∧ 4 ∣ z"
+        },
+        {
+          "line_offset": 6,
+          "text": "· exact sem_solucao_424 h424.1 h424.2.1 h424.2.2 ha hb"
+        },
+        {
+          "line_offset": 7,
+          "text": "by_cases h244 : 2 ∣ x ∧ 4 ∣ y ∧ 4 ∣ z"
+        },
+        {
+          "line_offset": 8,
+          "text": "· exact sem_solucao_244 h244.1 h244.2.1 h244.2.2 ha hb"
+        },
+        {
+          "line_offset": 9,
+          "text": "exact h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 75,
+      "name": "beal_iff_residual_descida",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem beal_iff_residual_descida : BealConjecture ↔ ExclusaoResidualDescida ",
+      "argument_source": "\n  beal_iff_residual442.trans residual442_iff_descida\n\n/-- Forma dois a dois coprima do residual reduzido. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 85,
+      "name": "descida_iff_pairwise",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem descida_iff_pairwise : ExclusaoResidualDescida ↔ ExclusaoResidualDescidaPairwise ",
+      "argument_source": " by\n  constructor\n  · intro h a b c x y z ha hb hc hx hy hz h3 h4 h1 h2 h5 hab _ _\n    exact h a b c x y z ha hb hc hx hy hz h3 h4 h1 h2 h5 hab\n  · intro h a b c x y z ha hb hc hx hy hz h3 h4 h1 h2 h5 hab heq\n    exact h a b c x y z ha hb hc hx hy hz h3 h4 h1 h2 h5 hab\n      (coprime_ac_de_ab (by omega) (by omega) heq hab)\n      (coprime_bc_de_ab (by omega) (by omega) heq hab) heq\n\n/-- **Beal ⟺ nenhuma solução dois a dois coprima no residual reduzido.** -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 2,
+          "text": "· intro h a b c x y z ha hb hc hx hy hz h3 h4 h1 h2 h5 hab _ _"
+        },
+        {
+          "line_offset": 3,
+          "text": "exact h a b c x y z ha hb hc hx hy hz h3 h4 h1 h2 h5 hab"
+        },
+        {
+          "line_offset": 4,
+          "text": "· intro h a b c x y z ha hb hc hx hy hz h3 h4 h1 h2 h5 hab heq"
+        },
+        {
+          "line_offset": 5,
+          "text": "exact h a b c x y z ha hb hc hx hy hz h3 h4 h1 h2 h5 hab"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 95,
+      "name": "beal_iff_residual_descida_pairwise",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem beal_iff_residual_descida_pairwise : BealConjecture ↔ ExclusaoResidualDescidaPairwise ",
+      "argument_source": "\n  beal_iff_residual_descida.trans descida_iff_pairwise\n\n/-- Instâncias: `(4, 6, 4)`, `(8, 10, 4)`, `(6, 4, 4)`, `(10, 4, 8)`. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 99,
+      "name": "exemplos_descida",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem exemplos_descida :\n    BealFor 4 6 4 ∧ BealFor 8 10 4 ∧ BealFor 6 4 4 ∧ BealFor 10 4 8 ",
+      "argument_source": "\n  ⟨beal_424 (dvd_refl 4) ⟨3, rfl⟩ (dvd_refl 4),\n    beal_424 ⟨2, rfl⟩ ⟨5, rfl⟩ (dvd_refl 4),\n    beal_244 ⟨3, rfl⟩ (dvd_refl 4) (dvd_refl 4),\n    beal_244 ⟨5, rfl⟩ (dvd_refl 4) ⟨2, rfl⟩⟩\n\n/-- Esses triplos **não** eram cobertos por nenhum caso anterior (mdc = 2 e fora de `(4,4,2)`). -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/BealFermatDescent.lean",
+      "line": 107,
+      "name": "exemplos_descida_novos",
+      "sha": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem exemplos_descida_novos :\n    (¬ 3 ∣ Nat.gcd 4 (Nat.gcd 6 4) ∧ ¬ 4 ∣ Nat.gcd 4 (Nat.gcd 6 4) ∧\n      ¬ (4 ∣ 4 ∧ 4 ∣ 6 ∧ 2 ∣ 4)) ∧\n    (¬ 3 ∣ Nat.gcd 8 (Nat.gcd 10 4) ∧ ¬ 4 ∣ Nat.gcd 8 (Nat.gcd 10 4) ∧\n      ¬ (4 ∣ 8 ∧ 4 ∣ 10 ∧ 2 ∣ 4)) ∧\n    (¬ 3 ∣ Nat.gcd 6 (Nat.gcd 4 4) ∧ ¬ 4 ∣ Nat.gcd 6 (Nat.gcd 4 4) ∧\n      ¬ (4 ∣ 6 ∧ 4 ∣ 4 ∧ 2 ∣ 4)) ∧\n    (¬ 3 ∣ Nat.gcd 10 (Nat.gcd 4 8) ∧ ¬ 4 ∣ Nat.gcd 10 (Nat.gcd 4 8) ∧\n      ¬ (4 ∣ 10 ∧ 4 ∣ 4 ∧ 2 ∣ 8)) ",
+      "argument_source": " by\n  decide\n\nend ATK.BealFermatDescent\n\n#print axioms ATK.BealFermatDescent.sem_solucao_424\n#print axioms ATK.BealFermatDescent.sem_solucao_244\n#print axioms ATK.BealFermatDescent.beal_424\n#print axioms ATK.BealFermatDescent.beal_244\n#print axioms ATK.BealFermatDescent.residual442_iff_descida\n#print axioms ATK.BealFermatDescent.beal_iff_residual_descida\n#print axioms ATK.BealFermatDescent.descida_iff_pairwise\n#print axioms ATK.BealFermatDescent.beal_iff_residual_descida_pairwise\n#print axioms ATK.BealFermatDescent.exemplos_descida\n#print axioms ATK.BealFermatDescent.exemplos_descida_novos\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 33,
+      "name": "norm_H_le",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_H_le {s : ℂ} : ‖H s‖ ≤ Hr s.re ",
+      "argument_source": " by\n  rw [H_eq_integral]\n  refine (norm_integral_le_integral_norm _).trans (le_of_eq ?_)\n  unfold Hr\n  refine setIntegral_congr_fun measurableSet_Ioi fun t ht => ?_\n  have ht0 : (0 : ℝ) < t := lt_trans zero_lt_one ht\n  rw [norm_mul, norm_cpow_eq_rpow_re_of_pos ht0, Complex.norm_real, Real.norm_eq_abs,\n    abs_of_nonneg (Int.fract_nonneg t), show (-s - 1).re = -s.re - 1 by simp]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [H_eq_integral]"
+        },
+        {
+          "line_offset": 2,
+          "text": "refine (norm_integral_le_integral_norm _).trans (le_of_eq ?_)"
+        },
+        {
+          "line_offset": 4,
+          "text": "refine setIntegral_congr_fun measurableSet_Ioi fun t ht => ?_"
+        },
+        {
+          "line_offset": 5,
+          "text": "have ht0 : (0 : ℝ) < t := lt_trans zero_lt_one ht"
+        },
+        {
+          "line_offset": 6,
+          "text": "rw [norm_mul, norm_cpow_eq_rpow_re_of_pos ht0, Complex.norm_real, Real.norm_eq_abs,"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 42,
+      "name": "integrableOn_rpow",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integrableOn_rpow {σ : ℝ} (hσ : 0 < σ) :\n    IntegrableOn (fun t : ℝ => t ^ (-σ - 1)) (Ioi 1) ",
+      "argument_source": "\n  integrableOn_Ioi_rpow_of_lt (by linarith) zero_lt_one\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 46,
+      "name": "integrableOn_g",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integrableOn_g {σ : ℝ} (hσ : 0 < σ) : IntegrableOn (g σ) (Ioi 1) ",
+      "argument_source": " by\n  refine Integrable.mono' ((integrableOn_rpow hσ).const_mul (1 / 2)) ?_ ?_\n  · exact ((measurable_fract.sub_const _).mul (measurable_id.pow_const _)).aestronglyMeasurable\n  · refine (ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall fun t ht => ?_)\n    have ht0 : (0 : ℝ) ≤ t := le_of_lt (lt_trans zero_lt_one ht)\n    unfold g\n    rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (Real.rpow_nonneg ht0 _)]\n    have h1 : |Int.fract t - 1 / 2| ≤ 1 / 2 := by\n      rw [abs_le]; constructor <;> linarith [Int.fract_nonneg t, Int.fract_lt_one t]\n    exact mul_le_mul_of_nonneg_right h1 (Real.rpow_nonneg ht0 _)\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "refine Integrable.mono' ((integrableOn_rpow hσ).const_mul (1 / 2)) ?_ ?_"
+        },
+        {
+          "line_offset": 2,
+          "text": "· exact ((measurable_fract.sub_const _).mul (measurable_id.pow_const _)).aestronglyMeasurable"
+        },
+        {
+          "line_offset": 3,
+          "text": "· refine (ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall fun t ht => ?_)"
+        },
+        {
+          "line_offset": 4,
+          "text": "have ht0 : (0 : ℝ) ≤ t := le_of_lt (lt_trans zero_lt_one ht)"
+        },
+        {
+          "line_offset": 6,
+          "text": "rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (Real.rpow_nonneg ht0 _)]"
+        },
+        {
+          "line_offset": 7,
+          "text": "have h1 : |Int.fract t - 1 / 2| ≤ 1 / 2 := by"
+        },
+        {
+          "line_offset": 8,
+          "text": "rw [abs_le]; constructor <;> linarith [Int.fract_nonneg t, Int.fract_lt_one t]"
+        },
+        {
+          "line_offset": 9,
+          "text": "exact mul_le_mul_of_nonneg_right h1 (Real.rpow_nonneg ht0 _)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 57,
+      "name": "integral_rpow",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integral_rpow {σ : ℝ} (hσ : 0 < σ) : ∫ t in Ioi (1 : ℝ), t ^ (-σ - 1) = 1 / σ ",
+      "argument_source": " by\n  rw [integral_Ioi_rpow_of_lt (by linarith) zero_lt_one, Real.one_rpow,\n    show -σ - 1 + 1 = -σ by ring]\n  field_simp\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [integral_Ioi_rpow_of_lt (by linarith) zero_lt_one, Real.one_rpow,"
+        },
+        {
+          "line_offset": 2,
+          "text": "show -σ - 1 + 1 = -σ by ring]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 62,
+      "name": "Hr_eq",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Hr_eq {σ : ℝ} (hσ : 0 < σ) : Hr σ = (∫ t in Ioi (1 : ℝ), g σ t) + 1 / (2 * σ) ",
+      "argument_source": " by\n  have e : (fun t : ℝ => t ^ (-σ - 1) * Int.fract t) =\n      fun t => g σ t + 1 / 2 * t ^ (-σ - 1) := by\n    funext t; unfold g; ring\n  unfold Hr\n  rw [e, integral_add (integrableOn_g hσ) ((integrableOn_rpow hσ).const_mul _),\n    integral_const_mul, integral_rpow hσ]\n  field_simp\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have e : (fun t : ℝ => t ^ (-σ - 1) * Int.fract t) ="
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [e, integral_add (integrableOn_g hσ) ((integrableOn_rpow hσ).const_mul _),"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 71,
+      "name": "fract_on",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem fract_on {m : ℕ} {t : ℝ} (h1 : (m : ℝ) ≤ t) (h2 : t < m + 1) : Int.fract t = t - m ",
+      "argument_source": " by\n  have hf : ⌊t⌋ = (m : ℤ) := Int.floor_eq_iff.mpr ⟨by exact_mod_cast h1, by push_cast; exact h2⟩\n  unfold Int.fract\n  rw [hf]\n  push_cast\n  ring\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hf : ⌊t⌋ = (m : ℤ) := Int.floor_eq_iff.mpr ⟨by exact_mod_cast h1, by push_cast; exact h2⟩"
+        },
+        {
+          "line_offset": 3,
+          "text": "rw [hf]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 78,
+      "name": "intervalIntegrable_g",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem intervalIntegrable_g {σ : ℝ} (hσ : 0 < σ) {a b : ℝ} (ha : 1 ≤ a) (hab : a ≤ b) :\n    IntervalIntegrable (g σ) volume a b ",
+      "argument_source": " by\n  rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hab]\n  exact (integrableOn_g hσ).mono_set fun t ht => lt_of_le_of_lt ha ht.1\n\n/-- Em cada intervalo unitário `[m, m+1]`, `m ≥ 1`: `∫ ({t} − 1/2) t^{-σ-1} ≤ 0`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hab]"
+        },
+        {
+          "line_offset": 2,
+          "text": "exact (integrableOn_g hσ).mono_set fun t ht => lt_of_le_of_lt ha ht.1"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 84,
+      "name": "peca_nonpos",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem peca_nonpos {σ : ℝ} (hσ : 0 < σ) {m : ℕ} (hm : 1 ≤ m) :\n    ∫ t in (m : ℝ)..(m + 1), g σ t ≤ 0 ",
+      "argument_source": " by\n  set c : ℝ := ((m : ℝ) + 1 / 2) ^ (-σ - 1) with hc\n  have hm0 : (1 : ℝ) ≤ m := by exact_mod_cast hm\n  have hint := intervalIntegrable_g hσ hm0 (by linarith : (m : ℝ) ≤ m + 1)\n  have hint2 : IntervalIntegrable (fun t : ℝ => (t - (m + 1 / 2)) * c) volume (m : ℝ) (m + 1) :=\n    ((continuous_id.sub continuous_const).mul continuous_const).intervalIntegrable _ _\n  have hpt : ∀ t ∈ Ioo (m : ℝ) (m + 1), g σ t ≤ (t - (m + 1 / 2)) * c := by\n    rintro t ⟨h1, h2⟩\n    have ht0 : 0 < t := by linarith\n    unfold g\n    rw [fract_on h1.le h2, show t - m - 1 / 2 = t - (m + 1 / 2) by ring]\n    rcases le_total t ((m : ℝ) + 1 / 2) with h | h\n    · have hpow : c ≤ t ^ (-σ - 1) := Real.rpow_le_rpow_of_nonpos ht0 h (by linarith)\n      exact mul_le_mul_of_nonpos_left hpow (by linarith)\n    · have hpow : t ^ (-σ - 1) ≤ c := Real.rpow_le_rpow_of_nonpos (by positivity) h (by linarith)\n      exact mul_le_mul_of_nonneg_left hpow (by linarith)\n  have hle := intervalIntegral.integral_mono_on_of_le_Ioo (by linarith) hint hint2 hpt\n  refine hle.trans (le_of_eq ?_)\n  rw [intervalIntegral.integral_mul_const]\n  have h0 : ∫ t in (m : ℝ)..(m + 1), (t - (m + 1 / 2)) = 0 := by\n    rw [intervalIntegral.integral_comp_sub_right (fun x : ℝ => x), integral_id]\n    ring\n  rw [h0, zero_mul]\n\n/-- `∫_1^∞ ({t} − 1/2) t^{-σ-1} dt ≤ 0`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "set c : ℝ := ((m : ℝ) + 1 / 2) ^ (-σ - 1) with hc"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hm0 : (1 : ℝ) ≤ m := by exact_mod_cast hm"
+        },
+        {
+          "line_offset": 3,
+          "text": "have hint := intervalIntegrable_g hσ hm0 (by linarith : (m : ℝ) ≤ m + 1)"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hint2 : IntervalIntegrable (fun t : ℝ => (t - (m + 1 / 2)) * c) volume (m : ℝ) (m + 1) :="
+        },
+        {
+          "line_offset": 6,
+          "text": "have hpt : ∀ t ∈ Ioo (m : ℝ) (m + 1), g σ t ≤ (t - (m + 1 / 2)) * c := by"
+        },
+        {
+          "line_offset": 8,
+          "text": "have ht0 : 0 < t := by linarith"
+        },
+        {
+          "line_offset": 10,
+          "text": "rw [fract_on h1.le h2, show t - m - 1 / 2 = t - (m + 1 / 2) by ring]"
+        },
+        {
+          "line_offset": 12,
+          "text": "· have hpow : c ≤ t ^ (-σ - 1) := Real.rpow_le_rpow_of_nonpos ht0 h (by linarith)"
+        },
+        {
+          "line_offset": 13,
+          "text": "exact mul_le_mul_of_nonpos_left hpow (by linarith)"
+        },
+        {
+          "line_offset": 14,
+          "text": "· have hpow : t ^ (-σ - 1) ≤ c := Real.rpow_le_rpow_of_nonpos (by positivity) h (by linarith)"
+        },
+        {
+          "line_offset": 15,
+          "text": "exact mul_le_mul_of_nonneg_left hpow (by linarith)"
+        },
+        {
+          "line_offset": 16,
+          "text": "have hle := intervalIntegral.integral_mono_on_of_le_Ioo (by linarith) hint hint2 hpt"
+        },
+        {
+          "line_offset": 17,
+          "text": "refine hle.trans (le_of_eq ?_)"
+        },
+        {
+          "line_offset": 18,
+          "text": "rw [intervalIntegral.integral_mul_const]"
+        },
+        {
+          "line_offset": 19,
+          "text": "have h0 : ∫ t in (m : ℝ)..(m + 1), (t - (m + 1 / 2)) = 0 := by"
+        },
+        {
+          "line_offset": 20,
+          "text": "rw [intervalIntegral.integral_comp_sub_right (fun x : ℝ => x), integral_id]"
+        },
+        {
+          "line_offset": 22,
+          "text": "rw [h0, zero_mul]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 110,
+      "name": "integral_g_nonpos",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integral_g_nonpos {σ : ℝ} (hσ : 0 < σ) : ∫ t in Ioi (1 : ℝ), g σ t ≤ 0 ",
+      "argument_source": " by\n  have hlim := intervalIntegral_tendsto_integral_Ioi (μ := volume) (l := atTop)\n    (b := fun n : ℕ => (n : ℝ) + 1) 1 (integrableOn_g hσ)\n    (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)\n  refine le_of_tendsto' hlim fun n => ?_\n  have hsum := intervalIntegral.sum_integral_adjacent_intervals (f := g σ) (μ := volume)\n    (a := fun k : ℕ => (k : ℝ) + 1) (n := n) fun k _ =>\n      intervalIntegrable_g hσ (by have : (0 : ℝ) ≤ k := Nat.cast_nonneg k; linarith)\n        (by push_cast; linarith)\n  simp only [Nat.cast_zero, zero_add] at hsum\n  rw [← hsum]\n  refine Finset.sum_nonpos fun k _ => ?_\n  have := peca_nonpos hσ (m := k + 1) (by omega)\n  convert this using 2\n  push_cast\n  ring\n\n/-- **`∫_1^∞ {t} t^{-σ-1} dt ≤ 1/(2σ)`.** -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hlim := intervalIntegral_tendsto_integral_Ioi (μ := volume) (l := atTop)"
+        },
+        {
+          "line_offset": 4,
+          "text": "refine le_of_tendsto' hlim fun n => ?_"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hsum := intervalIntegral.sum_integral_adjacent_intervals (f := g σ) (μ := volume)"
+        },
+        {
+          "line_offset": 9,
+          "text": "simp only [Nat.cast_zero, zero_add] at hsum"
+        },
+        {
+          "line_offset": 10,
+          "text": "rw [← hsum]"
+        },
+        {
+          "line_offset": 11,
+          "text": "refine Finset.sum_nonpos fun k _ => ?_"
+        },
+        {
+          "line_offset": 12,
+          "text": "have := peca_nonpos hσ (m := k + 1) (by omega)"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 128,
+      "name": "Hr_le",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem Hr_le {σ : ℝ} (hσ : 0 < σ) : Hr σ ≤ 1 / (2 * σ) ",
+      "argument_source": " by\n  rw [Hr_eq hσ]; linarith [integral_g_nonpos hσ]\n\n/-- **Região sem zeros: `ζ(s) ≠ 0` se `Re s > 0` e `|s − 1| < 2·Re s`.** -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [Hr_eq hσ]; linarith [integral_g_nonpos hσ]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 132,
+      "name": "zeta_ne_zero_disco",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem zeta_ne_zero_disco {s : ℂ} (hs : 0 < s.re) (h1 : ‖s - 1‖ < 2 * s.re) :\n    riemannZeta s ≠ 0 ",
+      "argument_source": " by\n  intro hz\n  rcases le_or_gt 1 s.re with hre | hre\n  · exact riemannZeta_ne_zero_of_one_le_re hre hz\n  have hs1 : s ≠ 1 := by intro h; rw [h, one_re] at hre; exact lt_irrefl _ hre\n  have hH := H_eq_zeta hs hs1\n  rw [hz, zero_div, sub_zero] at hH\n  have hn : 0 < ‖s - 1‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hs1)\n  have h2 : ‖H s‖ = 1 / ‖s - 1‖ := by rw [hH, norm_div, norm_one]\n  have h3 := (norm_H_le (s := s)).trans (Hr_le hs)\n  rw [h2] at h3\n  have := (one_div_le_one_div hn (by positivity)).mp h3\n  linarith\n\n/-- **Nenhum zero na faixa com `(Im s)² < 3/4`.** -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "intro hz"
+        },
+        {
+          "line_offset": 3,
+          "text": "· exact riemannZeta_ne_zero_of_one_le_re hre hz"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hs1 : s ≠ 1 := by intro h; rw [h, one_re] at hre; exact lt_irrefl _ hre"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hH := H_eq_zeta hs hs1"
+        },
+        {
+          "line_offset": 6,
+          "text": "rw [hz, zero_div, sub_zero] at hH"
+        },
+        {
+          "line_offset": 7,
+          "text": "have hn : 0 < ‖s - 1‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hs1)"
+        },
+        {
+          "line_offset": 8,
+          "text": "have h2 : ‖H s‖ = 1 / ‖s - 1‖ := by rw [hH, norm_div, norm_one]"
+        },
+        {
+          "line_offset": 9,
+          "text": "have h3 := (norm_H_le (s := s)).trans (Hr_le hs)"
+        },
+        {
+          "line_offset": 10,
+          "text": "rw [h2] at h3"
+        },
+        {
+          "line_offset": 11,
+          "text": "have := (one_div_le_one_div hn (by positivity)).mp h3"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 148,
+      "name": "zeta_ne_zero_baixo",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem zeta_ne_zero_baixo {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 1) (ht : s.im ^ 2 < 3 / 4) :\n    riemannZeta s ≠ 0 ",
+      "argument_source": " by\n  have key : ∀ w : ℂ, 1 / 2 ≤ w.re → w.im ^ 2 < 3 / 4 → riemannZeta w ≠ 0 := by\n    intro w hw0 hwt\n    apply zeta_ne_zero_disco (by linarith)\n    have hsq : ‖w - 1‖ ^ 2 = (w.re - 1) ^ 2 + w.im ^ 2 := by\n      rw [Complex.sq_norm, Complex.normSq_apply]; simp; ring\n    have hlt : ‖w - 1‖ ^ 2 < (2 * w.re) ^ 2 := by\n      rw [hsq]\n      nlinarith [mul_nonneg (sub_nonneg.mpr hw0) (by linarith : (0 : ℝ) ≤ 3 * w.re + 7 / 2)]\n    exact (sq_lt_sq₀ (norm_nonneg _) (by linarith)).mp hlt\n  rcases le_or_gt (1 / 2) s.re with h | h\n  · exact key s h ht\n  · intro hz\n    have h2 := tensao_mem_Z (⟨hz, h0, h1⟩ : s ∈ Z)\n    have him : (tensao s).im ^ 2 = s.im ^ 2 := by\n      unfold tensao; simp only [sub_im, one_im, zero_sub, neg_sq]\n    exact key (tensao s) (by rw [re_tensao]; linarith) (by rw [him]; exact ht) h2.1\n\n/-- Todo zero não trivial tem `(Im s)² ≥ 3/4`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have key : ∀ w : ℂ, 1 / 2 ≤ w.re → w.im ^ 2 < 3 / 4 → riemannZeta w ≠ 0 := by"
+        },
+        {
+          "line_offset": 2,
+          "text": "intro w hw0 hwt"
+        },
+        {
+          "line_offset": 3,
+          "text": "apply zeta_ne_zero_disco (by linarith)"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hsq : ‖w - 1‖ ^ 2 = (w.re - 1) ^ 2 + w.im ^ 2 := by"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [Complex.sq_norm, Complex.normSq_apply]; simp; ring"
+        },
+        {
+          "line_offset": 6,
+          "text": "have hlt : ‖w - 1‖ ^ 2 < (2 * w.re) ^ 2 := by"
+        },
+        {
+          "line_offset": 7,
+          "text": "rw [hsq]"
+        },
+        {
+          "line_offset": 9,
+          "text": "exact (sq_lt_sq₀ (norm_nonneg _) (by linarith)).mp hlt"
+        },
+        {
+          "line_offset": 11,
+          "text": "· exact key s h ht"
+        },
+        {
+          "line_offset": 12,
+          "text": "· intro hz"
+        },
+        {
+          "line_offset": 13,
+          "text": "have h2 := tensao_mem_Z (⟨hz, h0, h1⟩ : s ∈ Z)"
+        },
+        {
+          "line_offset": 14,
+          "text": "have him : (tensao s).im ^ 2 = s.im ^ 2 := by"
+        },
+        {
+          "line_offset": 16,
+          "text": "exact key (tensao s) (by rw [re_tensao]; linarith) (by rw [him]; exact ht) h2.1"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 168,
+      "name": "sem_zeros_ate_altura",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem sem_zeros_ate_altura : ∀ s ∈ Z, 3 / 4 ≤ s.im ^ 2 ",
+      "argument_source": " by\n  rintro s ⟨hz, h0, h1⟩\n  by_contra h\n  exact zeta_ne_zero_baixo h0 h1 (not_le.mp h) hz\n\n/-- RH até a altura `T`. -/",
+      "steps": [
+        {
+          "line_offset": 3,
+          "text": "exact zeta_ne_zero_baixo h0 h1 (not_le.mp h) hz"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 176,
+      "name": "riemannAte_mono",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem riemannAte_mono {T T' : ℝ} (h : T' ≤ T) (hT : RiemannAte T) : RiemannAte T' ",
+      "argument_source": "\n  fun s hs ht => hT s hs (lt_of_lt_of_le ht h)\n\n/-- **RH vale até a altura `√3/2`** (vacuamente: não há zeros abaixo dela). -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 180,
+      "name": "riemannAte_raiz",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem riemannAte_raiz : RiemannAte (Real.sqrt 3 / 2) ",
+      "argument_source": " by\n  intro s hs ht\n  exfalso\n  have h34 := sem_zeros_ate_altura s hs\n  have hlt : |s.im| ^ 2 < (Real.sqrt 3 / 2) ^ 2 := pow_lt_pow_left₀ ht (abs_nonneg _) two_ne_zero\n  rw [sq_abs, div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)] at hlt\n  linarith\n\n/-- RH é RH em toda altura. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "intro s hs ht"
+        },
+        {
+          "line_offset": 3,
+          "text": "have h34 := sem_zeros_ate_altura s hs"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hlt : |s.im| ^ 2 < (Real.sqrt 3 / 2) ^ 2 := pow_lt_pow_left₀ ht (abs_nonneg _) two_ne_zero"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [sq_abs, div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)] at hlt"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaRetangulo.lean",
+      "line": 189,
+      "name": "riemann_iff_ate",
+      "sha": "3cb4556444fbfe59040211a7d8986449be814cee",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem riemann_iff_ate : RiemannHypothesis ↔ ∀ T, RiemannAte T ",
+      "argument_source": " by\n  rw [riemann_iff_torcao]\n  constructor\n  · intro h T s hs _\n    exact (torcao_fixo_iff s).mp (h s hs)\n  · intro h s hs\n    exact (torcao_fixo_iff s).mpr (h (|s.im| + 1) s hs (by linarith))\n\nend ATK.ZetaRetangulo\n\n#print axioms ATK.ZetaRetangulo.norm_H_le\n#print axioms ATK.ZetaRetangulo.integrableOn_rpow\n#print axioms ATK.ZetaRetangulo.integrableOn_g\n#print axioms ATK.ZetaRetangulo.integral_rpow\n#print axioms ATK.ZetaRetangulo.Hr_eq\n#print axioms ATK.ZetaRetangulo.fract_on\n#print axioms ATK.ZetaRetangulo.intervalIntegrable_g\n#print axioms ATK.ZetaRetangulo.peca_nonpos\n#print axioms ATK.ZetaRetangulo.integral_g_nonpos\n#print axioms ATK.ZetaRetangulo.Hr_le\n#print axioms ATK.ZetaRetangulo.zeta_ne_zero_disco\n#print axioms ATK.ZetaRetangulo.zeta_ne_zero_baixo\n#print axioms ATK.ZetaRetangulo.sem_zeros_ate_altura\n#print axioms ATK.ZetaRetangulo.riemannAte_mono\n#print axioms ATK.ZetaRetangulo.riemannAte_raiz\n#print axioms ATK.ZetaRetangulo.riemann_iff_ate\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [riemann_iff_torcao]"
+        },
+        {
+          "line_offset": 2,
+          "text": "constructor"
+        },
+        {
+          "line_offset": 3,
+          "text": "· intro h T s hs _"
+        },
+        {
+          "line_offset": 4,
+          "text": "exact (torcao_fixo_iff s).mp (h s hs)"
+        },
+        {
+          "line_offset": 5,
+          "text": "· intro h s hs"
+        },
+        {
+          "line_offset": 6,
+          "text": "exact (torcao_fixo_iff s).mpr (h (|s.im| + 1) s hs (by linarith))"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/MellinPlancherel.lean",
+      "line": 22,
+      "name": "rexp_neg_deriv",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem rexp_neg_deriv :\n    ∀ x ∈ (univ : Set ℝ), HasDerivWithinAt (rexp ∘ Neg.neg) (-rexp (-x)) univ x ",
+      "argument_source": "\n  fun x _ ↦ mul_neg_one (rexp (-x)) ▸\n    ((Real.hasDerivAt_exp (-x)).comp x (hasDerivAt_neg x)).hasDerivWithinAt\n",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/MellinPlancherel.lean",
+      "line": 27,
+      "name": "rexp_neg_image",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem rexp_neg_image : rexp ∘ Neg.neg '' (univ : Set ℝ) = Ioi 0 ",
+      "argument_source": " by\n  rw [Set.image_comp, Set.image_univ_of_surjective neg_surjective, Set.image_univ, Real.range_exp]\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [Set.image_comp, Set.image_univ_of_surjective neg_surjective, Set.image_univ, Real.range_exp]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/MellinPlancherel.lean",
+      "line": 30,
+      "name": "rexp_neg_injOn",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem rexp_neg_injOn : (univ : Set ℝ).InjOn (rexp ∘ Neg.neg) ",
+      "argument_source": "\n  Real.exp_injective.injOn.comp neg_injective.injOn (univ.mapsTo_univ _)\n\n/-- Lado de Fourier: `g(u) = e^{−u/2} f(e^{−u})`. -/",
+      "steps": [],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/MellinPlancherel.lean",
+      "line": 37,
+      "name": "integral_Ioi_eq",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integral_Ioi_eq (h : ℝ → ℝ) :\n    ∫ t in Ioi (0 : ℝ), h t = ∫ u, rexp (-u) * h (rexp (-u)) ",
+      "argument_source": " by\n  rw [← rexp_neg_image, integral_image_eq_integral_abs_deriv_smul MeasurableSet.univ\n    rexp_neg_deriv rexp_neg_injOn]\n  simp [abs_of_pos (Real.exp_pos _)]\n\n/-- Integrabilidade na mesma mudança de variável. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [← rexp_neg_image, integral_image_eq_integral_abs_deriv_smul MeasurableSet.univ"
+        },
+        {
+          "line_offset": 3,
+          "text": "simp [abs_of_pos (Real.exp_pos _)]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/MellinPlancherel.lean",
+      "line": 44,
+      "name": "integrableOn_Ioi_iff",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integrableOn_Ioi_iff (h : ℝ → ℝ) :\n    IntegrableOn h (Ioi 0) ↔ Integrable (fun u => rexp (-u) * h (rexp (-u))) ",
+      "argument_source": " by\n  rw [← rexp_neg_image, integrableOn_image_iff_integrableOn_abs_deriv_smul MeasurableSet.univ\n    rexp_neg_deriv rexp_neg_injOn]\n  simp [abs_of_pos (Real.exp_pos _)]\n\n/-- `|g(u)|² = e^{−u} |f(e^{−u})|²`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [← rexp_neg_image, integrableOn_image_iff_integrableOn_abs_deriv_smul MeasurableSet.univ"
+        },
+        {
+          "line_offset": 3,
+          "text": "simp [abs_of_pos (Real.exp_pos _)]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/MellinPlancherel.lean",
+      "line": 51,
+      "name": "norm_sq_lado",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem norm_sq_lado (u : ℝ) : ‖lado f u‖ ^ 2 = rexp (-u) * ‖f (rexp (-u))‖ ^ 2 ",
+      "argument_source": " by\n  have he : rexp (-(1 / 2 : ℝ) * u) ^ 2 = rexp (-u) := by\n    rw [← Real.exp_nat_mul]\n    congr 1\n    push_cast\n    ring\n  rw [lado, norm_smul, mul_pow, Real.norm_of_nonneg (Real.exp_pos _).le, he]\n\n/-- `g ∈ L¹` quando a integral de Mellin converge em `Re s = 1/2`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have he : rexp (-(1 / 2 : ℝ) * u) ^ 2 = rexp (-u) := by"
+        },
+        {
+          "line_offset": 2,
+          "text": "rw [← Real.exp_nat_mul]"
+        },
+        {
+          "line_offset": 6,
+          "text": "rw [lado, norm_smul, mul_pow, Real.norm_of_nonneg (Real.exp_pos _).le, he]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/MellinPlancherel.lean",
+      "line": 60,
+      "name": "integrable_lado",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integrable_lado (hf : MellinConvergent f ((1 / 2 : ℝ) : ℂ)) : Integrable (lado f) ",
+      "argument_source": " by\n  rw [MellinConvergent, ← rexp_neg_image, integrableOn_image_iff_integrableOn_abs_deriv_smul\n    MeasurableSet.univ rexp_neg_deriv rexp_neg_injOn, integrableOn_univ] at hf\n  refine hf.congr (ae_of_all _ fun x => ?_)\n  have hpos : 0 ≤ rexp (-x) := (Real.exp_pos _).le\n  have hexp : ((1 / 2 : ℝ) : ℂ) - 1 = (((1 / 2 : ℝ) - 1 : ℝ) : ℂ) := by push_cast; ring\n  simp only [Function.comp_apply, lado, abs_neg, abs_of_pos (Real.exp_pos _)]\n  rw [hexp, ← Complex.ofReal_cpow hpos]\n  simp only [smul_eq_mul, Complex.real_smul]\n  rw [← mul_assoc, ← Complex.ofReal_mul]\n  congr 2\n  rw [← Real.exp_mul, ← Real.exp_add]\n  congr 1\n  ring\n\n/-- `𝓕 g (ξ) = 𝓜f(1/2 + 2πiξ)`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [MellinConvergent, ← rexp_neg_image, integrableOn_image_iff_integrableOn_abs_deriv_smul"
+        },
+        {
+          "line_offset": 3,
+          "text": "refine hf.congr (ae_of_all _ fun x => ?_)"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hpos : 0 ≤ rexp (-x) := (Real.exp_pos _).le"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hexp : ((1 / 2 : ℝ) : ℂ) - 1 = (((1 / 2 : ℝ) - 1 : ℝ) : ℂ) := by push_cast; ring"
+        },
+        {
+          "line_offset": 6,
+          "text": "simp only [Function.comp_apply, lado, abs_neg, abs_of_pos (Real.exp_pos _)]"
+        },
+        {
+          "line_offset": 7,
+          "text": "rw [hexp, ← Complex.ofReal_cpow hpos]"
+        },
+        {
+          "line_offset": 8,
+          "text": "simp only [smul_eq_mul, Complex.real_smul]"
+        },
+        {
+          "line_offset": 9,
+          "text": "rw [← mul_assoc, ← Complex.ofReal_mul]"
+        },
+        {
+          "line_offset": 11,
+          "text": "rw [← Real.exp_mul, ← Real.exp_add]"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/MellinPlancherel.lean",
+      "line": 76,
+      "name": "fourier_lado",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem fourier_lado (ξ : ℝ) :\n    𝓕 (lado f) ξ = mellin f (1 / 2 + ((2 * π * ξ : ℝ) : ℂ) * Complex.I) ",
+      "argument_source": " by\n  rw [mellin_eq_fourier]\n  have hre : (1 / 2 + ((2 * π * ξ : ℝ) : ℂ) * Complex.I).re = 1 / 2 := by simp\n  have him : (1 / 2 + ((2 * π * ξ : ℝ) : ℂ) * Complex.I).im = 2 * π * ξ := by simp\n  have hξ : 2 * π * ξ / (2 * π) = ξ := by field_simp\n  rw [hre, him, hξ]\n  rfl\n\n/-- **Plancherel de Mellin** na linha `Re s = 1/2`. -/",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "rw [mellin_eq_fourier]"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hre : (1 / 2 + ((2 * π * ξ : ℝ) : ℂ) * Complex.I).re = 1 / 2 := by simp"
+        },
+        {
+          "line_offset": 3,
+          "text": "have him : (1 / 2 + ((2 * π * ξ : ℝ) : ℂ) * Complex.I).im = 2 * π * ξ := by simp"
+        },
+        {
+          "line_offset": 4,
+          "text": "have hξ : 2 * π * ξ / (2 * π) = ξ := by field_simp"
+        },
+        {
+          "line_offset": 5,
+          "text": "rw [hre, him, hξ]"
+        },
+        {
+          "line_offset": 6,
+          "text": "rfl"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/MellinPlancherel.lean",
+      "line": 86,
+      "name": "integral_norm_sq_eq_mellin",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem integral_norm_sq_eq_mellin (h1 : MellinConvergent f ((1 / 2 : ℝ) : ℂ))\n    (h2 : IntegrableOn (fun t => ‖f t‖ ^ 2) (Ioi 0)) :\n    ∫ t in Ioi (0 : ℝ), ‖f t‖ ^ 2 =\n      (2 * π)⁻¹ * ∫ τ : ℝ, ‖mellin f (1 / 2 + (τ : ℂ) * Complex.I)‖ ^ 2 ",
+      "argument_source": " by\n  have hg1 : Integrable (lado f) := integrable_lado h1\n  have hsq : Integrable (fun u => ‖lado f u‖ ^ 2) := by\n    have h := (integrableOn_Ioi_iff (fun t => ‖f t‖ ^ 2)).mp h2\n    simpa [norm_sq_lado] using h\n  have hg2 : MemLp (lado f) 2 :=\n    (memLp_two_iff_integrable_sq_norm hg1.aestronglyMeasurable).mpr hsq\n  have e1 : ∫ t in Ioi (0 : ℝ), ‖f t‖ ^ 2 = ∫ u, ‖lado f u‖ ^ 2 := by\n    rw [integral_Ioi_eq]\n    simp_rw [norm_sq_lado]\n  have e2 : ∫ u, ‖lado f u‖ ^ 2 = ∫ ξ, ‖𝓕 (lado f) ξ‖ ^ 2 :=\n    (ATK.PlancherelL1L2.integral_norm_sq_fourier hg1 hg2).symm\n  have e3 : ∫ ξ, ‖𝓕 (lado f) ξ‖ ^ 2 =\n      ∫ ξ : ℝ, (fun τ : ℝ => ‖mellin f (1 / 2 + (τ : ℂ) * Complex.I)‖ ^ 2) ((2 * π) * ξ) := by\n    congr 1 with ξ\n    rw [fourier_lado]\n  rw [e1, e2, e3, Measure.integral_comp_mul_left\n    (fun τ : ℝ => ‖mellin f (1 / 2 + (τ : ℂ) * Complex.I)‖ ^ 2) (2 * π),\n    abs_of_pos (by positivity), smul_eq_mul]\n\nend ATK.MellinPlancherel\n\n#print axioms ATK.MellinPlancherel.integral_Ioi_eq\n#print axioms ATK.MellinPlancherel.integrableOn_Ioi_iff\n#print axioms ATK.MellinPlancherel.norm_sq_lado\n#print axioms ATK.MellinPlancherel.integrable_lado\n#print axioms ATK.MellinPlancherel.fourier_lado\n#print axioms ATK.MellinPlancherel.integral_norm_sq_eq_mellin\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "have hg1 : Integrable (lado f) := integrable_lado h1"
+        },
+        {
+          "line_offset": 2,
+          "text": "have hsq : Integrable (fun u => ‖lado f u‖ ^ 2) := by"
+        },
+        {
+          "line_offset": 3,
+          "text": "have h := (integrableOn_Ioi_iff (fun t => ‖f t‖ ^ 2)).mp h2"
+        },
+        {
+          "line_offset": 4,
+          "text": "simpa [norm_sq_lado] using h"
+        },
+        {
+          "line_offset": 5,
+          "text": "have hg2 : MemLp (lado f) 2 :="
+        },
+        {
+          "line_offset": 7,
+          "text": "have e1 : ∫ t in Ioi (0 : ℝ), ‖f t‖ ^ 2 = ∫ u, ‖lado f u‖ ^ 2 := by"
+        },
+        {
+          "line_offset": 8,
+          "text": "rw [integral_Ioi_eq]"
+        },
+        {
+          "line_offset": 10,
+          "text": "have e2 : ∫ u, ‖lado f u‖ ^ 2 = ∫ ξ, ‖𝓕 (lado f) ξ‖ ^ 2 :="
+        },
+        {
+          "line_offset": 12,
+          "text": "have e3 : ∫ ξ, ‖𝓕 (lado f) ξ‖ ^ 2 ="
+        },
+        {
+          "line_offset": 15,
+          "text": "rw [fourier_lado]"
+        },
+        {
+          "line_offset": 16,
+          "text": "rw [e1, e2, e3, Measure.integral_comp_mul_left"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    },
+    {
+      "path": "atk-kernel/ATK/IndeterminacyStates.lean",
+      "line": 86,
+      "name": "classificacao_exaustiva",
+      "sha": "b6db6edbafb7a20f613d65275f13ceff3e4fcad2",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "statement_candidate": "theorem classificacao_exaustiva {α : Type*} (l : Filter α) (f : α → ℝ) :\n    ∃ s, eComportamento s = true ∧ Comporta l f s ",
+      "argument_source": " by\n  by_cases h : ∃ L, Tendsto f l (𝓝 L)\n  · obtain ⟨L, hL⟩ := h\n    by_cases h0 : L = 0\n    · subst h0; exact ⟨zero, rfl, hL⟩\n    · exact ⟨finito, rfl, L, h0, hL⟩\n  · by_cases ht : Tendsto f l atTop\n    · exact ⟨maisInf, rfl, ht⟩\n    · by_cases hb : Tendsto f l atBot\n      · exact ⟨menosInf, rfl, hb⟩\n      · exact ⟨oscila, rfl, h, ht, hb⟩\n\nsection Exclusiva\n\nvariable {α : Type*} {l : Filter α} [NeBot l] {f : α → ℝ}\n",
+      "steps": [
+        {
+          "line_offset": 1,
+          "text": "by_cases h : ∃ L, Tendsto f l (𝓝 L)"
+        },
+        {
+          "line_offset": 2,
+          "text": "· obtain ⟨L, hL⟩ := h"
+        },
+        {
+          "line_offset": 3,
+          "text": "by_cases h0 : L = 0"
+        },
+        {
+          "line_offset": 4,
+          "text": "· subst h0; exact ⟨zero, rfl, hL⟩"
+        },
+        {
+          "line_offset": 5,
+          "text": "· exact ⟨finito, rfl, L, h0, hL⟩"
+        },
+        {
+          "line_offset": 6,
+          "text": "· by_cases ht : Tendsto f l atTop"
+        },
+        {
+          "line_offset": 7,
+          "text": "· exact ⟨maisInf, rfl, ht⟩"
+        },
+        {
+          "line_offset": 8,
+          "text": "· by_cases hb : Tendsto f l atBot"
+        },
+        {
+          "line_offset": 9,
+          "text": "· exact ⟨menosInf, rfl, hb⟩"
+        },
+        {
+          "line_offset": 10,
+          "text": "· exact ⟨oscila, rfl, h, ht, hb⟩"
+        }
+      ],
+      "status": "LEXICAL_STRUCTURE_ONLY"
+    }
+  ],
+  "semantic_verification": false
+}
