@@ -1,0 +1,78 @@
+{
+ "schema": "final-root.external-formalizations.v1",
+ "batch": "023",
+ "date": "2026-12-12",
+ "question": "are the known theorems behind W04 (Lefschetz) and W06 (Gross-Zagier-Kolyvagin) formalized anywhere",
+ "atk_pin": {
+  "lean": "v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+ },
+ "sources": {
+  "mathlib@56a00585": {
+   "has": [
+    "elliptic curves over fields: points, group law, reduction",
+    "modular forms: Eisenstein series, congruence subgroups, cusp forms",
+    "Dirichlet L-series with continuation",
+    "PicardGroup (rings)",
+    "differential forms (basic)",
+    "complex manifolds (basic)",
+    "derived categories"
+   ],
+   "absent": [
+    "X0(N) as curve",
+    "Heegner points",
+    "Galois representations",
+    "Euler systems",
+    "Gross-Zagier",
+    "sheaf cohomology of the exponential sequence",
+    "Hodge decomposition",
+    "algebraic cycles and cycle class map",
+    "GAGA"
+   ]
+  },
+  "anthropics/fermats-last-theorem@6e837e7": {
+   "lean": "v4.33.1",
+   "mathlib": "v4.33.0",
+   "files": 60478,
+   "has": [
+    "WeierstrassCurve.modularity_of_semistableModel: every semistable integral Weierstrass model with nonzero discriminant is modular (a_l match a weight-2 eigenform on some Gamma0(N))",
+    "modular curves X0(N), Jacobian, Neron models",
+    "Hecke algebras, Eichler-Shimura",
+    "Galois representations, Selmer groups",
+    "Langlands-Tunnell (octahedral case), Taylor-Wiles patching at p in {3,5}",
+    "Ribet level lowering for the Frey representation"
+   ],
+   "absent": [
+    "modularity of non-semistable curves (BCDT)",
+    "Heegner points",
+    "Gross-Zagier formula",
+    "Kolyvagin Euler system"
+   ]
+  },
+  "ImperialCollegeLondon/FLT@af239fa": {
+   "files": 271,
+   "note": "ongoing blueprint project; no Heegner/GZ/Kolyvagin"
+  },
+  "FormalCommons/symplectic-geometry@562651f": {
+   "lean": "v4.37.0-rc1",
+   "files": 2622,
+   "has": [
+    "Hodge decomposition on compact Kahler manifolds (de Rham)",
+    "Hodge and Betti numbers",
+    "Kahler coordinates",
+    "Chern classes",
+    "Lefschetz operator files"
+   ],
+   "absent": [
+    "algebraic cycles, cycle class map, GAGA",
+    "Lefschetz (1,1) for algebraic classes"
+   ]
+  },
+  "web_search_2026-12-12": "no formalization of Gross-Zagier, Kolyvagin, Lefschetz (1,1) or full modularity found in Lean, Isabelle or Coq"
+ },
+ "consequence": {
+  "W06": "nearest piece: semistable modularity (FLT, other pin); still missing BCDT, Heegner points, Gross-Zagier, Kolyvagin; multi-year",
+  "W04": "nearest piece: Kahler Hodge decomposition (FormalCommons, other pin); missing the algebraic side (cycles, cycle class, exponential sequence, GAGA) and a faithful L3",
+  "pins": "ATK v4.35.0, FLT v4.33.1, FormalCommons v4.37.0-rc1: any reuse needs a port"
+ }
+}
