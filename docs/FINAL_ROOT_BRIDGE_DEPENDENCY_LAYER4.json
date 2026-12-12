@@ -1,0 +1,121 @@
+{
+  "previous": "FINAL_ROOT_BRIDGE_DEPENDENCY_LAYER3.json",
+  "method": "static inspection only",
+  "verified": false,
+  "modules": [
+    {
+      "n": "RiemannConcrete",
+      "sha": "52406318e62e41c534617ba7de314ccd49e003c1",
+      "imports": [
+        "import ATK.IndeterminacyStates"
+      ],
+      "declarations": 11,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem DN_le_one (N : ℕ) : DN N ≤ 1 := (DN_le_DN_zero N).trans DN_zero_le_one",
+        "theorem DN_tendsto_iInf : Tendsto DN atTop (𝓝 (⨅ N, DN N)) :=",
+        "theorem O1_iff_iInf_zero : Tendsto DN atTop (𝓝 0) ↔ ⨅ N, DN N = 0 := by",
+        "theorem O1_iff_dissipacao :",
+        "theorem riemann_de_iInf_zero (hB : BaezDuarteCriterion) (h : ⨅ N, DN N = 0) :"
+      ]
+    },
+    {
+      "n": "NSDual",
+      "sha": "47b26342c16e9e66113823e8b608571d01583506",
+      "imports": [
+        "import ATK.NSFracaF"
+      ],
+      "declarations": 24,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem hasDerivAt_pr_Hk {F : E3 → E3}",
+        "theorem real_smul_C3 (r : ℝ) (a : C3) : r • a = (r : ℂ) • a := by",
+        "theorem Teste.heat {c : ℝ} {h : E3 → C3} (hh : Teste h) (k : ℕ) (s : ℝ) :",
+        "theorem Teste.bola {h : E3 → C3} (hh : Teste h) : ∃ ρ M, 0 ≤ ρ ∧ Bola ρ M h := by",
+        "theorem ibp_L2 {F : E3 → E3} (hF : ContDiff ℝ 1 F) (hF2 : Integrable fun x => ‖F x‖ ^ 2)"
+      ]
+    },
+    {
+      "n": "Compilador",
+      "sha": "cd4686fd6327564fd9d0fa1976f546739a07d8c9",
+      "imports": [
+        "import ATK.Fragmentos",
+        "import ATK.LigacaoPNP"
+      ],
+      "declarations": 22,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem comp_ok : ∀ (c : Cmd R) (δ : ℕ) (β : Bool), WF A c δ β → ∀ (E : Env R) (S : Stk R A)",
+        "theorem faz_zeraRegs : ∀ (rs : List (Fin R)), rs.Nodup → ∀ (S : Stk R A),",
+        "theorem init_pre (c : Cmd R) (w : List Bool) :",
+        "theorem maq_run (c : Cmd R) (hwf : WF A c 0 false) (w : List Bool) :",
+        "theorem sem_unario (w : List Bool) :"
+      ]
+    },
+    {
+      "n": "CookLevinTableau",
+      "sha": "2a576586f7244733d6c9be264b5441f2ed69cad9",
+      "imports": [
+        "import ATK.CookLevinBase"
+      ],
+      "declarations": 46,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem base_correto {pre cands : List (Γ A.k₀)} {Q T H D : ℕ} {acc : Γ A.k₁}",
+        "theorem tableau_iff {pre cands : List (Γ A.k₀)} {Q T H D : ℕ} {acc : Γ A.k₁}",
+        "theorem bom₀ (cands : List Bool) : A₀.Bom [] cands 1 1 2 0 true where",
+        "theorem teste_aceita : ∃ τ, Sat τ (A₀.formula [] [false, true] 1 1 2 true) :=",
+        "theorem teste_recusa : ¬ ∃ τ, Sat τ (A₀.formula [] [false] 1 1 2 true) := by"
+      ]
+    },
+    {
+      "n": "MellinPlancherel",
+      "sha": "1195866bd7826f9ab5bd8785ca22d27fb56fdc5f",
+      "imports": [
+        "import ATK.PlancherelL1L2",
+        "import Mathlib.Analysis.MellinInversion"
+      ],
+      "declarations": 9,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem integrableOn_Ioi_iff (h : ℝ → ℝ) :",
+        "theorem norm_sq_lado (u : ℝ) : ‖lado f u‖ ^ 2 = rexp (-u) * ‖f (rexp (-u))‖ ^ 2 := by",
+        "theorem integrable_lado (hf : MellinConvergent f ((1 / 2 : ℝ) : ℂ)) : Integrable (lado f) := by",
+        "theorem fourier_lado (ξ : ℝ) :",
+        "theorem integral_norm_sq_eq_mellin (h1 : MellinConvergent f ((1 / 2 : ℝ) : ℂ))"
+      ]
+    },
+    {
+      "n": "BLEulerMaclaurin",
+      "sha": "78bb39f1868a56d3a199d9affd819b16a3754697",
+      "imports": [
+        "import ATK.ZetaStrip"
+      ],
+      "declarations": 4,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem integrableOn_cauda {s : ℂ} (hs : 0 < s.re) {a : ℝ} (ha : 1 ≤ a) :",
+        "theorem degrau {s : ℂ} (hs0 : s ≠ 0) (hs1 : s ≠ 1) (N : ℕ) (hN : 1 ≤ N) :",
+        "theorem cauda_split {s : ℂ} (hs : 0 < s.re) (N : ℕ) (hN : 1 ≤ N) :",
+        "theorem zeta_eq {s : ℂ} (hs : 0 < s.re) (hs1 : s ≠ 1) (N : ℕ) (hN : 1 ≤ N) :"
+      ]
+    },
+    {
+      "n": "ForaDaLinha",
+      "sha": "821f783ba5548ef8035c102ed0ff734fb4a78314",
+      "imports": [
+        "import ATK.ZetaRegiao",
+        "import ATK.RiemannStates"
+      ],
+      "declarations": 11,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem piso_residual {ρ : ℂ} (hz : riemannZeta ρ = 0) (h0 : 1 / 2 < ρ.re) (h1 : ρ.re < 1)",
+        "theorem piso_DN {ρ : ℂ} (hz : riemannZeta ρ = 0) (h0 : 1 / 2 < ρ.re) (h1 : ρ.re < 1) (N : ℕ) :",
+        "theorem condensacao (ρ : ZeroFora) : ∃ μ : ℝ, 0 < μ ∧ ∀ N, μ ≤ DN N := by",
+        "theorem finito_de_zero_fora (ρ : ZeroFora) : Comporta atTop DN Estado7.finito := by",
+        "theorem finito_de_nao_riemann (h : ¬ RiemannHypothesis) : Comporta atTop DN Estado7.finito := by"
+      ]
+    }
+  ]
+}
