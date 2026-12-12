@@ -1,0 +1,2422 @@
+{
+  "records": [
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 323,
+      "name": "fimLivre_um",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem fimLivre_um : FimLivre 1 ",
+      "binders": [],
+      "conclusion_candidate": "FimLivre 1",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 326,
+      "name": "inicioLivre_zero",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem inicioLivre_zero : InicioLivre 0 ",
+      "binders": [],
+      "conclusion_candidate": "InicioLivre 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 328,
+      "name": "fimLivre_mono",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem fimLivre_mono {a a' : ℝ} (h : a ≤ a') (ha : FimLivre a) : FimLivre a' ",
+      "binders": [
+        {
+          "text": "{a a' : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : a ≤ a')",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ha : FimLivre a)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "FimLivre a'",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 331,
+      "name": "inicioLivre_mono",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem inicioLivre_mono {b b' : ℝ} (h : b' ≤ b) (hb : InicioLivre b) : InicioLivre b' ",
+      "binders": [
+        {
+          "text": "{b b' : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : b' ≤ b)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hb : InicioLivre b)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "InicioLivre b'",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 336,
+      "name": "fim_iff_inicio",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem fim_iff_inicio {a : ℝ} (ha : 0 < a) : FimLivre a ↔ InicioLivre (1 - a) ",
+      "binders": [
+        {
+          "text": "{a : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ha : 0 < a)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "FimLivre a ↔ InicioLivre (1 - a)",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 57
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 349,
+      "name": "riemann_imp_re",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem riemann_imp_re {s : ℂ} (hRH : RiemannHypothesis) (hs : s ∈ Z) : s.re = 1 / 2 ",
+      "binders": [
+        {
+          "text": "{s : ℂ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hRH : RiemannHypothesis)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hs : s ∈ Z)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "s.re = 1 / 2",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 355,
+      "name": "riemann_iff_fim",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem riemann_iff_fim : RiemannHypothesis ↔ ∀ a : ℝ, 1 / 2 < a → FimLivre a ",
+      "binders": [],
+      "conclusion_candidate": "RiemannHypothesis ↔ ∀ a : ℝ, 1 / 2 < a → FimLivre a",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 44
+        },
+        {
+          "token": "∀",
+          "offset": 46
+        },
+        {
+          "token": "→",
+          "offset": 65
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 369,
+      "name": "riemann_iff_inicio",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem riemann_iff_inicio : RiemannHypothesis ↔ ∀ b : ℝ, b < 1 / 2 → InicioLivre b ",
+      "binders": [],
+      "conclusion_candidate": "RiemannHypothesis ↔ ∀ b : ℝ, b < 1 / 2 → InicioLivre b",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 47
+        },
+        {
+          "token": "∀",
+          "offset": 49
+        },
+        {
+          "token": "→",
+          "offset": 68
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 381,
+      "name": "uniao_fins",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem uniao_fins : ⋃ a ∈ Ioi (1 / 2 : ℝ), Ici a = Ioi (1 / 2 : ℝ) ",
+      "binders": [],
+      "conclusion_candidate": "⋃ a ∈ Ioi (1 / 2 : ℝ), Ici a = Ioi (1 / 2 : ℝ)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 389,
+      "name": "uniao_inicios",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem uniao_inicios : ⋃ b ∈ Iio (1 / 2 : ℝ), Iic b = Iio (1 / 2 : ℝ) ",
+      "binders": [],
+      "conclusion_candidate": "⋃ b ∈ Iio (1 / 2 : ℝ), Iic b = Iio (1 / 2 : ℝ)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 397,
+      "name": "riemann_iff_torcao",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem riemann_iff_torcao : RiemannHypothesis ↔ ∀ s ∈ Z, torcao s = s ",
+      "binders": [],
+      "conclusion_candidate": "RiemannHypothesis ↔ ∀ s ∈ Z, torcao s = s",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 47
+        },
+        {
+          "token": "∀",
+          "offset": 49
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 408,
+      "name": "riemann_iff_compressao",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem riemann_iff_compressao :\n    RiemannHypothesis ↔ ∀ s ∈ Z, ∀ l : ℝ, (compressao l s).re = s.re ",
+      "binders": [],
+      "conclusion_candidate": "RiemannHypothesis ↔ ∀ s ∈ Z, ∀ l : ℝ, (compressao l s).re = s.re",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 55
+        },
+        {
+          "token": "∀",
+          "offset": 57
+        },
+        {
+          "token": "∀",
+          "offset": 66
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 422,
+      "name": "colar_meio",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem colar_meio : ∀ s ∈ Z, |s.re - 1 / 2| < 1 / 2 ",
+      "binders": [],
+      "conclusion_candidate": "∀ s ∈ Z, |s.re - 1 / 2| < 1 / 2",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 21
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/ZetaSimetria.lean",
+      "line": 427,
+      "name": "riemann_iff_colares",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "2683edd1bc779c3be2f7ff037c7df6d981c239e2",
+      "statement": "theorem riemann_iff_colares : RiemannHypothesis ↔ ∀ ε : ℝ, 0 < ε → ∀ s ∈ Z, |s.re - 1 / 2| < ε ",
+      "binders": [],
+      "conclusion_candidate": "RiemannHypothesis ↔ ∀ ε : ℝ, 0 < ε → ∀ s ∈ Z, |s.re - 1 / 2| < ε",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 48
+        },
+        {
+          "token": "∀",
+          "offset": 50
+        },
+        {
+          "token": "→",
+          "offset": 65
+        },
+        {
+          "token": "∀",
+          "offset": 67
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/PlancherelL1L2.lean",
+      "line": 32,
+      "name": "continuous_fourier",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "e96feb52f9cbc5e37750dacd4644703ccffa9064",
+      "statement": "theorem continuous_fourier (hf : Integrable f) : Continuous (𝓕 f) ",
+      "binders": [
+        {
+          "text": "(hf : Integrable f)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Continuous (𝓕 f)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/PlancherelL1L2.lean",
+      "line": 37,
+      "name": "integral_fourier_mul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "e96feb52f9cbc5e37750dacd4644703ccffa9064",
+      "statement": "theorem integral_fourier_mul (hf : Integrable f) {g : ℝ → ℂ} (hg : Integrable g) :\n    ∫ ξ, 𝓕 f ξ * g ξ = ∫ x, f x * 𝓕 g x ",
+      "binders": [
+        {
+          "text": "(hf : Integrable f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{g : ℝ → ℂ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Integrable g)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∫ ξ, 𝓕 f ξ * g ξ = ∫ x, f x * 𝓕 g x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 56
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/PlancherelL1L2.lean",
+      "line": 49,
+      "name": "fourier_toLp_ae_eq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "e96feb52f9cbc5e37750dacd4644703ccffa9064",
+      "statement": "theorem fourier_toLp_ae_eq (hf1 : Integrable f) (hf2 : MemLp f 2) :\n    ((𝓕 (hf2.toLp f) : Lp ℂ 2 (volume : Measure ℝ)) : ℝ → ℂ) =ᵐ[volume] 𝓕 f ",
+      "binders": [
+        {
+          "text": "(hf1 : Integrable f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hf2 : MemLp f 2)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "((𝓕 (hf2.toLp f) : Lp ℂ 2 (volume : Measure ℝ)) : ℝ → ℂ) =ᵐ[volume] 𝓕 f",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 125
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/PlancherelL1L2.lean",
+      "line": 87,
+      "name": "memLp_two_fourier",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "e96feb52f9cbc5e37750dacd4644703ccffa9064",
+      "statement": "theorem memLp_two_fourier (hf1 : Integrable f) (hf2 : MemLp f 2) : MemLp (𝓕 f) 2 ",
+      "binders": [
+        {
+          "text": "(hf1 : Integrable f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hf2 : MemLp f 2)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "MemLp (𝓕 f) 2",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/PlancherelL1L2.lean",
+      "line": 91,
+      "name": "norm_sq_eq_integral",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "e96feb52f9cbc5e37750dacd4644703ccffa9064",
+      "statement": "theorem norm_sq_eq_integral (u : Lp ℂ 2 (volume : Measure ℝ)) :\n    ‖u‖ ^ 2 = ∫ x, ‖(u : ℝ → ℂ) x‖ ^ 2 ",
+      "binders": [
+        {
+          "text": "(volume : Measure ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖u‖ ^ 2 = ∫ x, ‖(u : ℝ → ℂ) x‖ ^ 2",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 91
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/PlancherelL1L2.lean",
+      "line": 103,
+      "name": "integral_norm_sq_fourier",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "e96feb52f9cbc5e37750dacd4644703ccffa9064",
+      "statement": "theorem integral_norm_sq_fourier (hf1 : Integrable f) (hf2 : MemLp f 2) :\n    ∫ ξ, ‖𝓕 f ξ‖ ^ 2 = ∫ x, ‖f x‖ ^ 2 ",
+      "binders": [
+        {
+          "text": "(hf1 : Integrable f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hf2 : MemLp f 2)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∫ ξ, ‖𝓕 f ξ‖ ^ 2 = ∫ x, ‖f x‖ ^ 2",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 82,
+      "name": "germe_mul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem germe_mul (p q : Ponto) {t : ℝ} (ht : t ≠ 0) :\n    (p.mul q).germe t = p.germe t * q.germe t ",
+      "binders": [
+        {
+          "text": "(p q : Ponto)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ≠ 0)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(p.mul q).germe t = p.germe t * q.germe t",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 87,
+      "name": "germe_div",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem germe_div (p q : Ponto) {t : ℝ} (ht : t ≠ 0) :\n    (p.div q).germe t = p.germe t / q.germe t ",
+      "binders": [
+        {
+          "text": "(p q : Ponto)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht : t ≠ 0)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(p.div q).germe t = p.germe t / q.germe t",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 92,
+      "name": "germe_inv",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem germe_inv (p : Ponto) (t : ℝ) : p.inv.germe t = (p.germe t)⁻¹ ",
+      "binders": [
+        {
+          "text": "(p : Ponto)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(t : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "p.inv.germe t = (p.germe t)⁻¹",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 95,
+      "name": "mul_inv_eq_um",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem mul_inv_eq_um (p : Ponto) : p.mul p.inv = um ",
+      "binders": [
+        {
+          "text": "(p : Ponto)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "p.mul p.inv = um",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 98,
+      "name": "estadoOrdem_zero_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem estadoOrdem_zero_iff (m : ℤ) : estadoOrdem m = .zero ↔ 0 < m ",
+      "binders": [
+        {
+          "text": "(m : ℤ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "estadoOrdem m = .zero ↔ 0 < m",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 61
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 104,
+      "name": "estadoOrdem_finito_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem estadoOrdem_finito_iff (m : ℤ) : estadoOrdem m = .finito ↔ m = 0 ",
+      "binders": [
+        {
+          "text": "(m : ℤ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "estadoOrdem m = .finito ↔ m = 0",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 65
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 110,
+      "name": "estadoOrdem_infinito_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem estadoOrdem_infinito_iff (m : ℤ) : estadoOrdem m = .infinito ↔ m < 0 ",
+      "binders": [
+        {
+          "text": "(m : ℤ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "estadoOrdem m = .infinito ↔ m < 0",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 69
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 119,
+      "name": "estado_div_zero_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem estado_div_zero_iff (p q : Ponto) : (p.div q).estado = .zero ↔ q.m < p.m ",
+      "binders": [
+        {
+          "text": "(p q : Ponto)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(p.div q).estado = .zero ↔ q.m < p.m",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 69
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 123,
+      "name": "estado_div_finito_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem estado_div_finito_iff (p q : Ponto) : (p.div q).estado = .finito ↔ p.m = q.m ",
+      "binders": [
+        {
+          "text": "(p q : Ponto)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(p.div q).estado = .finito ↔ p.m = q.m",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 73
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 127,
+      "name": "estado_div_infinito_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem estado_div_infinito_iff (p q : Ponto) : (p.div q).estado = .infinito ↔ p.m < q.m ",
+      "binders": [
+        {
+          "text": "(p q : Ponto)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(p.div q).estado = .infinito ↔ p.m < q.m",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 77
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 132,
+      "name": "estado_inv_infinito_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem estado_inv_infinito_iff (p : Ponto) : p.inv.estado = .infinito ↔ p.estado = .zero ",
+      "binders": [
+        {
+          "text": "(p : Ponto)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "p.inv.estado = .infinito ↔ p.estado = .zero",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 71
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 136,
+      "name": "estado_inv_zero_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem estado_inv_zero_iff (p : Ponto) : p.inv.estado = .zero ↔ p.estado = .infinito ",
+      "binders": [
+        {
+          "text": "(p : Ponto)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "p.inv.estado = .zero ↔ p.estado = .infinito",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 63
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 140,
+      "name": "estado_inv_finito_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem estado_inv_finito_iff (p : Ponto) : p.inv.estado = .finito ↔ p.estado = .finito ",
+      "binders": [
+        {
+          "text": "(p : Ponto)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "p.inv.estado = .finito ↔ p.estado = .finito",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 67
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 147,
+      "name": "medida_finita",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem medida_finita (p q : Ponto) (h : p.m = q.m) :\n    Tendsto (fun t => p.germe t / q.germe t) (𝓝[>] 0) (𝓝 (p.a / q.a)) ",
+      "binders": [
+        {
+          "text": "(p q : Ponto)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h : p.m = q.m)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Tendsto (fun t => p.germe t / q.germe t) (𝓝[>] 0) (𝓝 (p.a / q.a))",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 156,
+      "name": "estado_zero_tendsto",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem estado_zero_tendsto (p : Ponto) (h : 0 < p.m) :\n    Tendsto p.germe (𝓝[>] 0) (𝓝 0) ",
+      "binders": [
+        {
+          "text": "(p : Ponto)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h : 0 < p.m)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Tendsto p.germe (𝓝[>] 0) (𝓝 0)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 166,
+      "name": "estado_infinito_tendsto",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem estado_infinito_tendsto (p : Ponto) (h : p.m < 0) (ha : 0 < p.a) :\n    Tendsto p.germe (𝓝[>] 0) atTop ",
+      "binders": [
+        {
+          "text": "(p : Ponto)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h : p.m < 0)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ha : 0 < p.a)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Tendsto p.germe (𝓝[>] 0) atTop",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 188,
+      "name": "zero_div_zero_tres_estados",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem zero_div_zero_tres_estados (e : Estado) :\n    ∃ p q : Ponto, p.estado = .zero ∧ q.estado = .zero ∧ (p.div q).estado = e ",
+      "binders": [
+        {
+          "text": "(e : Estado)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ p q : Ponto, p.estado = .zero ∧ q.estado = .zero ∧ (p.div q).estado = e",
+      "quantifier_tokens": [
+        {
+          "token": "∃",
+          "offset": 54
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 196,
+      "name": "inf_div_inf_tres_estados",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem inf_div_inf_tres_estados (e : Estado) :\n    ∃ p q : Ponto, p.estado = .infinito ∧ q.estado = .infinito ∧ (p.div q).estado = e ",
+      "binders": [
+        {
+          "text": "(e : Estado)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ p q : Ponto, p.estado = .infinito ∧ q.estado = .infinito ∧ (p.div q).estado = e",
+      "quantifier_tokens": [
+        {
+          "token": "∃",
+          "offset": 52
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 204,
+      "name": "zero_div_zero_qualquer_valor",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem zero_div_zero_qualquer_valor (c : ℝ) :\n    ∃ f g : ℝ → ℝ, Tendsto f (𝓝[>] 0) (𝓝 0) ∧ Tendsto g (𝓝[>] 0) (𝓝 0) ∧\n      Tendsto (fun t => f t / g t) (𝓝[>] 0) (𝓝 c) ",
+      "binders": [
+        {
+          "text": "(c : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ f g : ℝ → ℝ, Tendsto f (𝓝[>] 0) (𝓝 0) ∧ Tendsto g (𝓝[>] 0) (𝓝 0) ∧\n      Tendsto (fun t => f t / g t) (𝓝[>] 0) (𝓝 c)",
+      "quantifier_tokens": [
+        {
+          "token": "∃",
+          "offset": 51
+        },
+        {
+          "token": "→",
+          "offset": 61
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 216,
+      "name": "limite_perde_ordem",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem limite_perde_ordem :\n    let p : Ponto ",
+      "binders": [],
+      "conclusion_candidate": "let p : Ponto",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 225,
+      "name": "lhopital_mede",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem lhopital_mede {f g : ℝ → ℝ} {a b : ℝ} (hf0 : f 0 = 0) (hg0 : g 0 = 0)\n    (hf : HasDerivAt f a 0) (hg : HasDerivAt g b 0) (hb : b ≠ 0) :\n    Tendsto (fun t => f t / g t) (𝓝[≠] 0) (𝓝 (a / b)) ",
+      "binders": [
+        {
+          "text": "{f g : ℝ → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{a b : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf0 : f 0 = 0)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hg0 : g 0 = 0)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hf : HasDerivAt f a 0)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hg : HasDerivAt g b 0)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hb : b ≠ 0)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Tendsto (fun t => f t / g t) (𝓝[≠] 0) (𝓝 (a / b))",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 31
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 238,
+      "name": "exp_sub_one_div_mede",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem exp_sub_one_div_mede :\n    Tendsto (fun t => (Real.exp t - 1) / t) (𝓝[≠] 0) (𝓝 1) ",
+      "binders": [],
+      "conclusion_candidate": "Tendsto (fun t => (Real.exp t - 1) / t) (𝓝[≠] 0) (𝓝 1)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 247,
+      "name": "zero_pow_zero_mede",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem zero_pow_zero_mede (m : ℕ) (c : ℝ) {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) :\n    (t ^ m) ^ (c / -Real.log t) = Real.exp (-(m * c)) ",
+      "binders": [
+        {
+          "text": "(m : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(c : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{t : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ht0 : 0 < t)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ht1 : t < 1)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(t ^ m) ^ (c / -Real.log t) = Real.exp (-(m * c))",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 255,
+      "name": "zero_pow_zero_tendsto",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem zero_pow_zero_tendsto (m : ℕ) (c : ℝ) :\n    Tendsto (fun t : ℝ => (t ^ m) ^ (c / -Real.log t)) (𝓝[>] 0) (𝓝 (Real.exp (-(m * c)))) ",
+      "binders": [
+        {
+          "text": "(m : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(c : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Tendsto (fun t : ℝ => (t ^ m) ^ (c / -Real.log t)) (𝓝[>] 0) (𝓝 (Real.exp (-(m * c))))",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 288,
+      "name": "zero_divI_zero",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem zero_divI_zero : divI (ι 0) (ι 0) = I ",
+      "binders": [],
+      "conclusion_candidate": "divI (ι 0) (ι 0) = I",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 290,
+      "name": "divI_of_ne",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem divI_of_ne {a b : ℝ} (hb : b ≠ 0) : divI (ι a) (ι b) = ι (a / b) ",
+      "binders": [
+        {
+          "text": "{a b : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hb : b ≠ 0)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "divI (ι a) (ι b) = ι (a / b)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 293,
+      "name": "ι_injective",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem ι_injective : Function.Injective ι ",
+      "binders": [],
+      "conclusion_candidate": "Function.Injective ι",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 295,
+      "name": "I_ne_ι",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem I_ne_ι (x : ℝ) : I ≠ ι x ",
+      "binders": [
+        {
+          "text": "(x : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "I ≠ ι x",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 297,
+      "name": "ι_add",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem ι_add (a b : ℝ) : ι (a + b) = addI (ι a) (ι b) ",
+      "binders": [
+        {
+          "text": "(a b : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ι (a + b) = addI (ι a) (ι b)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 299,
+      "name": "ι_mul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem ι_mul (a b : ℝ) : ι (a * b) = mulI (ι a) (ι b) ",
+      "binders": [
+        {
+          "text": "(a b : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ι (a * b) = mulI (ι a) (ι b)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 301,
+      "name": "mulI_I",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem mulI_I (x : RI) : mulI I x = I ",
+      "binders": [
+        {
+          "text": "(x : RI)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "mulI I x = I",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 303,
+      "name": "addI_I",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem addI_I (x : RI) : addI I x = I ",
+      "binders": [
+        {
+          "text": "(x : RI)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "addI I x = I",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 306,
+      "name": "sem_cancelamento",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem sem_cancelamento (d : ℝ) : mulI I (ι d) = mulI I (ι 0) ",
+      "binders": [
+        {
+          "text": "(d : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "mulI I (ι d) = mulI I (ι 0)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 309,
+      "name": "nao_anel",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem nao_anel : mulI (ι 0) I ≠ ι 0 ",
+      "binders": [],
+      "conclusion_candidate": "mulI (ι 0) I ≠ ι 0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 318,
+      "name": "RH_I_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem RH_I_iff : RiemannHypothesisI ↔ RiemannHypothesis ",
+      "binders": [],
+      "conclusion_candidate": "RiemannHypothesisI ↔ RiemannHypothesis",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 38
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 351,
+      "name": "nao_B",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem nao_B : nao B = B ",
+      "binders": [],
+      "conclusion_candidate": "nao B = B",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 352,
+      "name": "nao_N",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem nao_N : nao N = N ",
+      "binders": [],
+      "conclusion_candidate": "nao N = N",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 353,
+      "name": "nao_T",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem nao_T : nao T = F ",
+      "binders": [],
+      "conclusion_candidate": "nao T = F",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 354,
+      "name": "nao_nao",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem nao_nao (s : Quatro) : nao (nao s) = s ",
+      "binders": [
+        {
+          "text": "(s : Quatro)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "nao (nao s) = s",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 356,
+      "name": "junta_comm",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem junta_comm (s r : Quatro) : junta s r = junta r s ",
+      "binders": [
+        {
+          "text": "(s r : Quatro)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "junta s r = junta r s",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 359,
+      "name": "junta_assoc",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem junta_assoc (s r u : Quatro) : junta (junta s r) u = junta s (junta r u) ",
+      "binders": [
+        {
+          "text": "(s r u : Quatro)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "junta (junta s r) u = junta s (junta r u)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 362,
+      "name": "junta_idem",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem junta_idem (s : Quatro) : junta s s = s ",
+      "binders": [
+        {
+          "text": "(s : Quatro)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "junta s s = s",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 366,
+      "name": "nao_explode",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem nao_explode : ∃ p q : Quatro, designado p ∧ designado (nao p) ∧ ¬ designado q ",
+      "binders": [],
+      "conclusion_candidate": "∃ p q : Quatro, designado p ∧ designado (nao p) ∧ ¬ designado q",
+      "quantifier_tokens": [
+        {
+          "token": "∃",
+          "offset": 22
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 381,
+      "name": "closedMath_iff",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem closedMath_iff (P : Prop) : ClosedMath P ↔ P ",
+      "binders": [
+        {
+          "text": "(P : Prop)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ClosedMath P ↔ P",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 49
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 385,
+      "name": "closed_e_refutado_impossivel",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem closed_e_refutado_impossivel (P : Prop) : ¬ (ClosedMath P ∧ ClosedMath (¬ P)) ",
+      "binders": [
+        {
+          "text": "(P : Prop)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "¬ (ClosedMath P ∧ ClosedMath (¬ P))",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 392,
+      "name": "flag_nao_e_prova",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem flag_nao_e_prova : flagClosedMath = true ∧ ¬ ClosedMath False ",
+      "binders": [],
+      "conclusion_candidate": "flagClosedMath = true ∧ ¬ ClosedMath False",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 398,
+      "name": "um_gerador_quadrado",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem um_gerador_quadrado {a b : ℝ} (ha : 0 < a) (c : ℝ) :\n    1 - 2 * b * c + a * c ^ 2 = (1 - b ^ 2 / a) + a * (c - b / a) ^ 2 ",
+      "binders": [
+        {
+          "text": "{a b : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ha : 0 < a)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(c : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "1 - 2 * b * c + a * c ^ 2 = (1 - b ^ 2 / a) + a * (c - b / a) ^ 2",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 403,
+      "name": "um_gerador_otimo",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem um_gerador_otimo {a b : ℝ} (ha : 0 < a) (c : ℝ) :\n    1 - 2 * b * (b / a) + a * (b / a) ^ 2 ≤ 1 - 2 * b * c + a * c ^ 2 ",
+      "binders": [
+        {
+          "text": "{a b : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ha : 0 < a)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(c : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "1 - 2 * b * (b / a) + a * (b / a) ^ 2 ≤ 1 - 2 * b * c + a * c ^ 2",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 410,
+      "name": "log_majorante_tendsto",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem log_majorante_tendsto {D : ℕ → ℝ} (h0 : ∀ N, 0 ≤ D N)\n    (h : ∃ K : ℝ, ∀ N : ℕ, D N ≤ K / Real.log ((N : ℝ) + 2)) : Tendsto D atTop (𝓝 0) ",
+      "binders": [
+        {
+          "text": "{D : ℕ → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h0 : ∀ N, 0 ≤ D N)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(N : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Tendsto D atTop (𝓝 0)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 37
+        },
+        {
+          "token": "∀",
+          "offset": 48
+        },
+        {
+          "token": "∃",
+          "offset": 71
+        },
+        {
+          "token": "∀",
+          "offset": 80
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Indeterminacy.lean",
+      "line": 424,
+      "name": "monotona_nao_basta",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "c3244ac5e335510049e9dbe2797d23e6a7ca8bb4",
+      "statement": "theorem monotona_nao_basta :\n    Antitone Dteste ∧ (∀ N, 0 ≤ Dteste N) ∧ ¬ Tendsto Dteste atTop (𝓝 0) ∧\n      ¬ ∃ K : ℝ, ∀ N : ℕ, Dteste N ≤ K / Real.log ((N : ℝ) + 2) ",
+      "binders": [],
+      "conclusion_candidate": "Antitone Dteste ∧ (∀ N, 0 ≤ Dteste N) ∧ ¬ Tendsto Dteste atTop (𝓝 0) ∧\n      ¬ ∃ K : ℝ, ∀ N : ℕ, Dteste N ≤ K / Real.log ((N : ℝ) + 2)",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 52
+        },
+        {
+          "token": "∃",
+          "offset": 113
+        },
+        {
+          "token": "∀",
+          "offset": 122
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Fragmentos.lean",
+      "line": 39,
+      "name": "stepAux_rel",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "5652e5c09943420d92780b3e9358cae3806f3dce",
+      "statement": "theorem stepAux_rel {Λ Λ' : Type} (f : Λ → Λ') : ∀ (q : Stmt Γ Λ σ) (v : σ) (S : ∀ k, List (Γ k)),\n    stepAux (rel f q) v S = cmap f (stepAux q v S)",
+      "binders": [
+        {
+          "text": "{Λ Λ' : Type}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(f : Λ → Λ')",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (q : Stmt Γ Λ σ) (v : σ) (S : ∀ k, List (Γ k)),\n    stepAux (rel f q) v S = cmap f (stepAux q v S)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 41
+        },
+        {
+          "token": "∀",
+          "offset": 49
+        },
+        {
+          "token": "∀",
+          "offset": 81
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Fragmentos.lean",
+      "line": 76,
+      "name": "embute",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "5652e5c09943420d92780b3e9358cae3806f3dce",
+      "statement": "theorem embute {F : Frag K Γ σ} {Λ' : Type} (M' : Λ' → Stmt Γ Λ' σ) (e : Option F.Λ → Λ')\n    (he : ∀ l, M' (e (some l)) = rel e (F.code l)) :\n    ∀ (n : ℕ) (l : F.Λ) (v : σ) (S : ∀ k, List (Γ k)) (v' : σ) (S' : ∀ k, List (Γ k)),\n      (flip bind (step F.maq))^[n] (some ⟨some (some l), v, S⟩) = some ⟨some none, v', S'⟩ →\n      (flip bind (step M'))^[n] (some ⟨some (e (some l)), v, S⟩) = some ⟨some (e none), v', S'⟩\n  | 0, l, v, S, v', S', h => by simp at h\n  | n + 1, l, v, S, v', S', h => by\n    rw [Function.iterate_succ_apply] at h ⊢\n    have h1 : flip bind (step F.maq) (some ⟨some (some l), v, S⟩) =\n        some (stepAux (F.code l) v S) ",
+      "binders": [
+        {
+          "text": "{F : Frag K Γ σ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{Λ' : Type}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(M' : Λ' → Stmt Γ Λ' σ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(e : Option F.Λ → Λ')",
+          "kind": "explicit"
+        },
+        {
+          "text": "(some l)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(F.code l)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (n : ℕ) (l : F.Λ) (v : σ) (S : ∀ k, List (Γ k)) (v' : σ) (S' : ∀ k, List (Γ k)),\n      (flip bind (step F.maq))^[n] (some ⟨some (some l), v, S⟩) = some ⟨some none, v', S'⟩ →\n      (flip bind (step M'))^[n] (some ⟨some (e (some l)), v, S⟩) = some ⟨some (e none), v', S'⟩\n  | 0, l, v, S, v', S', h => by simp at h\n  | n + 1, l, v, S, v', S', h => by\n    rw [Function.iterate_succ_apply] at h ⊢\n    have h1 : flip bind (step F.maq) (some ⟨some (some l), v, S⟩) =\n        some (stepAux (F.code l) v S)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 53
+        },
+        {
+          "token": "→",
+          "offset": 84
+        },
+        {
+          "token": "∀",
+          "offset": 100
+        },
+        {
+          "token": "∀",
+          "offset": 147
+        },
+        {
+          "token": "∀",
+          "offset": 180
+        },
+        {
+          "token": "∀",
+          "offset": 212
+        },
+        {
+          "token": "→",
+          "offset": 321
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Fragmentos.lean",
+      "line": 128,
+      "name": "iter_none",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "5652e5c09943420d92780b3e9358cae3806f3dce",
+      "statement": "theorem iter_none {Λ : Type} (M : Λ → Stmt Γ Λ σ) :\n    ∀ m, (flip bind (step M))^[m] (none : Option (Cfg Γ Λ σ)) = none",
+      "binders": [
+        {
+          "text": "{Λ : Type}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(M : Λ → Stmt Γ Λ σ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ m, (flip bind (step M))^[m] (none : Option (Cfg Γ Λ σ)) = none",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 36
+        },
+        {
+          "token": "∀",
+          "offset": 56
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Fragmentos.lean",
+      "line": 143,
+      "name": "faz_seq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "5652e5c09943420d92780b3e9358cae3806f3dce",
+      "statement": "theorem faz_seq {F G : Frag K Γ σ} {v v₁ v₂ : σ} {S S₁ S₂ : ∀ k, List (Γ k)} {n m : ℕ}\n    (hF : Faz F v S v₁ S₁ n) (hG : Faz G v₁ S₁ v₂ S₂ m) : Faz (seq F G) v S v₂ S₂ (m + n) ",
+      "binders": [
+        {
+          "text": "{F G : Frag K Γ σ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v v₁ v₂ : σ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{S S₁ S₂ : ∀ k, List (Γ k)}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{n m : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hF : Faz F v S v₁ S₁ n)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hG : Faz G v₁ S₁ v₂ S₂ m)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Faz (seq F G) v S v₂ S₂ (m + n)",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 60
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Fragmentos.lean",
+      "line": 164,
+      "name": "faz_cond_true",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "5652e5c09943420d92780b3e9358cae3806f3dce",
+      "statement": "theorem faz_cond_true {c : σ → Bool} {F G : Frag K Γ σ} {v v' : σ} {S S' : ∀ k, List (Γ k)} {n : ℕ}\n    (hc : c v = true) (hF : Faz F v S v' S' n) : Faz (cond c F G) v S v' S' (n + 1) ",
+      "binders": [
+        {
+          "text": "{c : σ → Bool}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{F G : Frag K Γ σ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v v' : σ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{S S' : ∀ k, List (Γ k)}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{n : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hc : c v = true)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hF : Faz F v S v' S' n)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Faz (cond c F G) v S v' S' (n + 1)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 29
+        },
+        {
+          "token": "∀",
+          "offset": 75
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Fragmentos.lean",
+      "line": 176,
+      "name": "faz_cond_false",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "5652e5c09943420d92780b3e9358cae3806f3dce",
+      "statement": "theorem faz_cond_false {c : σ → Bool} {F G : Frag K Γ σ} {v v' : σ} {S S' : ∀ k, List (Γ k)} {n : ℕ}\n    (hc : c v = false) (hG : Faz G v S v' S' n) : Faz (cond c F G) v S v' S' (n + 1) ",
+      "binders": [
+        {
+          "text": "{c : σ → Bool}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{F G : Frag K Γ σ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v v' : σ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{S S' : ∀ k, List (Γ k)}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{n : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hc : c v = false)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hG : Faz G v S v' S' n)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Faz (cond c F G) v S v' S' (n + 1)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 30
+        },
+        {
+          "token": "∀",
+          "offset": 76
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Fragmentos.lean",
+      "line": 196,
+      "name": "faz_atom",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "5652e5c09943420d92780b3e9358cae3806f3dce",
+      "statement": "theorem faz_atom {q : Stmt Γ Unit σ} {v v' : σ} {S S' : ∀ k, List (Γ k)}\n    (h : stepAux q v S = ⟨some (), v', S'⟩) : Faz (atom q) v S v' S' 1 ",
+      "binders": [
+        {
+          "text": "{q : Stmt Γ Unit σ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v v' : σ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{S S' : ∀ k, List (Γ k)}",
+          "kind": "implicit"
+        },
+        {
+          "text": "()",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Faz (atom q) v S v' S' 1",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 56
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Fragmentos.lean",
+      "line": 213,
+      "name": "faz_laco",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "5652e5c09943420d92780b3e9358cae3806f3dce",
+      "statement": "theorem faz_laco {k : K} {rd : σ → Option (Γ k) → σ} {c : σ → Bool} {B : Frag K Γ σ}\n    (Ss : ℕ → ∀ k, List (Γ k)) (vs : ℕ → σ) (ns : ℕ → ℕ) :\n    ∀ (m i : ℕ), (∀ j, i ≤ j → j < i + m → ∃ a r, (Ss j) k = a :: r ∧ c (rd (vs j) (some a)) = true ∧\n        Faz B (rd (vs j) (some a)) (update (Ss j) k r) (vs (j + 1)) (Ss (j + 1)) (ns j)) →\n      (Ss (i + m)) k = [] → c (rd (vs (i + m)) none) = false →\n      Faz (laco k rd c B) (vs i) (Ss i) (rd (vs (i + m)) none) (Ss (i + m))\n        ((Finset.range m).sum (fun j => ns (i + j) + 1) + 1)\n  | 0, i, _, he, hc => by\n    simp only [add_zero] at he hc\n    unfold Faz\n    simp only [Finset.range_zero, Finset.sum_empty, zero_add, Function.iterate_one, add_zero]\n    show some (stepAux _ (vs i) (Ss i)) = _\n    have hu : update (Ss i) k [] = Ss i ",
+      "binders": [
+        {
+          "text": "{k : K}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{rd : σ → Option (Γ k) → σ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{c : σ → Bool}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{B : Frag K Γ σ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(Γ k)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(vs : ℕ → σ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ns : ℕ → ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (m i : ℕ), (∀ j, i ≤ j → j < i + m → ∃ a r, (Ss j) k = a :: r ∧ c (rd (vs j) (some a)) = true ∧\n        Faz B (rd (vs j) (some a)) (update (Ss j) k r) (vs (j + 1)) (Ss (j + 1)) (ns j)) →\n      (Ss (i + m)) k = [] → c (rd (vs (i + m)) none) = false →\n      Faz (laco k rd c B) (vs i) (Ss i) (rd (vs (i + m)) none) (Ss (i + m))\n        ((Finset.range m).sum (fun j => ns (i + j) + 1) + 1)\n  | 0, i, _, he, hc => by\n    simp only [add_zero] at he hc\n    unfold Faz\n    simp only [Finset.range_zero, Finset.sum_empty, zero_add, Function.iterate_one, add_zero]\n    show some (stepAux _ (vs i) (Ss i)) = _\n    have hu : update (Ss i) k [] = Ss i",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 33
+        },
+        {
+          "token": "→",
+          "offset": 48
+        },
+        {
+          "token": "→",
+          "offset": 60
+        },
+        {
+          "token": "→",
+          "offset": 97
+        },
+        {
+          "token": "∀",
+          "offset": 99
+        },
+        {
+          "token": "→",
+          "offset": 124
+        },
+        {
+          "token": "→",
+          "offset": 137
+        },
+        {
+          "token": "∀",
+          "offset": 148
+        },
+        {
+          "token": "∀",
+          "offset": 162
+        },
+        {
+          "token": "→",
+          "offset": 173
+        },
+        {
+          "token": "→",
+          "offset": 185
+        },
+        {
+          "token": "∃",
+          "offset": 187
+        },
+        {
+          "token": "→",
+          "offset": 335
+        },
+        {
+          "token": "→",
+          "offset": 363
+        },
+        {
+          "token": "→",
+          "offset": 398
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Fragmentos.lean",
+      "line": 254,
+      "name": "laco_cons",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "5652e5c09943420d92780b3e9358cae3806f3dce",
+      "statement": "theorem laco_cons {k : K} {rd : σ → Option (Γ k) → σ} {c : σ → Bool} {B : Frag K Γ σ}\n    {v v₁ v' : σ} {S S₁ S' : ∀ k, List (Γ k)} {a : Γ k} {r : List (Γ k)} {n₁ n₂ : ℕ}\n    (hS : S k = a :: r) (hc : c (rd v (some a)) = true)\n    (hB : Faz B (rd v (some a)) (update S k r) v₁ S₁ n₁)\n    (hL : Faz (laco k rd c B) v₁ S₁ v' S' n₂) : Faz (laco k rd c B) v S v' S' (n₂ + n₁ + 1) ",
+      "binders": [
+        {
+          "text": "{k : K}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{rd : σ → Option (Γ k) → σ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{c : σ → Bool}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{B : Frag K Γ σ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v v₁ v' : σ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{S S₁ S' : ∀ k, List (Γ k)}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{a : Γ k}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{r : List (Γ k)}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{n₁ n₂ : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hS : S k = a :: r)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(some a)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(some a)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(update S k r)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(laco k rd c B)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Faz (laco k rd c B) v S v' S' (n₂ + n₁ + 1)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 34
+        },
+        {
+          "token": "→",
+          "offset": 49
+        },
+        {
+          "token": "→",
+          "offset": 61
+        },
+        {
+          "token": "∀",
+          "offset": 115
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/Fragmentos.lean",
+      "line": 272,
+      "name": "laco_nil",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "5652e5c09943420d92780b3e9358cae3806f3dce",
+      "statement": "theorem laco_nil {k : K} {rd : σ → Option (Γ k) → σ} {c : σ → Bool} {B : Frag K Γ σ}\n    {v : σ} {S : ∀ k, List (Γ k)} (hS : S k = []) (hc : c (rd v none) = false) :\n    Faz (laco k rd c B) v S (rd v none) S 1 ",
+      "binders": [
+        {
+          "text": "{k : K}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{rd : σ → Option (Γ k) → σ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{c : σ → Bool}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{B : Frag K Γ σ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{v : σ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{S : ∀ k, List (Γ k)}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hS : S k = [])",
+          "kind": "explicit"
+        },
+        {
+          "text": "(rd v none)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Faz (laco k rd c B) v S (rd v none) S 1",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 33
+        },
+        {
+          "token": "→",
+          "offset": 48
+        },
+        {
+          "token": "→",
+          "offset": 60
+        },
+        {
+          "token": "∀",
+          "offset": 102
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/LigacaoPNP.lean",
+      "line": 69,
+      "name": "par_injective_aux",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b0b815ef3539444feb16c3ef0228a5dc7ac358e7",
+      "statement": "theorem par_injective_aux :\n    ∀ (w₁ w₂ c₁ c₂ : Palavra), par w₁ c₁ = par w₂ c₂ → w₁ = w₂ ∧ c₁ = c₂\n  | [], [], c₁, c₂, h => by simpa [par] using h\n  | [], b :: w₂, c₁, c₂, h => by cases b <;> simp [par] at h\n  | b :: w₁, [], c₁, c₂, h => by cases b <;> simp [par] at h\n  | a :: w₁, b :: w₂, c₁, c₂, h => by\n      simp only [par, List.flatMap_cons, List.cons_append, List.nil_append, List.append_assoc,\n        List.cons.injEq] at h\n      obtain ⟨hab, -, h⟩ ",
+      "binders": [],
+      "conclusion_candidate": "∀ (w₁ w₂ c₁ c₂ : Palavra), par w₁ c₁ = par w₂ c₂ → w₁ = w₂ ∧ c₁ = c₂\n  | [], [], c₁, c₂, h => by simpa [par] using h\n  | [], b :: w₂, c₁, c₂, h => by cases b <;> simp [par] at h\n  | b :: w₁, [], c₁, c₂, h => by cases b <;> simp [par] at h\n  | a :: w₁, b :: w₂, c₁, c₂, h => by\n      simp only [par, List.flatMap_cons, List.cons_append, List.nil_append, List.append_assoc,\n        List.cons.injEq] at h\n      obtain ⟨hab, -, h⟩",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 32
+        },
+        {
+          "token": "→",
+          "offset": 81
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/LigacaoPNP.lean",
+      "line": 82,
+      "name": "par_injective",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b0b815ef3539444feb16c3ef0228a5dc7ac358e7",
+      "statement": "theorem par_injective {w₁ w₂ c₁ c₂ : Palavra} (h : par w₁ c₁ = par w₂ c₂) :\n    w₁ = w₂ ∧ c₁ = c₂ ",
+      "binders": [
+        {
+          "text": "{w₁ w₂ c₁ c₂ : Palavra}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : par w₁ c₁ = par w₂ c₂)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "w₁ = w₂ ∧ c₁ = c₂",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/LigacaoPNP.lean",
+      "line": 106,
+      "name": "update_unit",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b0b815ef3539444feb16c3ef0228a5dc7ac358e7",
+      "statement": "theorem update_unit (S : Unit → List Bool) (v : List Bool) :\n    Function.update S () v = fun _ => v ",
+      "binders": [
+        {
+          "text": "(S : Unit → List Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(v : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Function.update S () v = fun _ => v",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 30
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/LigacaoPNP.lean",
+      "line": 112,
+      "name": "step_cons",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b0b815ef3539444feb16c3ef0228a5dc7ac358e7",
+      "statement": "theorem step_cons (b : Bool) (s a : Bool) (w : List Bool) :\n    (apagaEscreve b).step (cfg b (some ()) s (a :: w)) = some (cfg b (some ()) true w) ",
+      "binders": [
+        {
+          "text": "(b : Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(s a : Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(w : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(apagaEscreve b).step (cfg b (some ()) s (a :: w)) = some (cfg b (some ()) true w)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/LigacaoPNP.lean",
+      "line": 118,
+      "name": "step_nil",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b0b815ef3539444feb16c3ef0228a5dc7ac358e7",
+      "statement": "theorem step_nil (b : Bool) (s : Bool) :\n    (apagaEscreve b).step (cfg b (some ()) s []) = some (cfg b none false [b]) ",
+      "binders": [
+        {
+          "text": "(b : Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(s : Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(apagaEscreve b).step (cfg b (some ()) s []) = some (cfg b none false [b])",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/LigacaoPNP.lean",
+      "line": 124,
+      "name": "iterate_apaga",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b0b815ef3539444feb16c3ef0228a5dc7ac358e7",
+      "statement": "theorem iterate_apaga (b : Bool) :\n    ∀ (w : List Bool) (s : Bool),\n      (flip bind (apagaEscreve b).step)^[w.length + 1] (some (cfg b (some ()) s w)) =\n        some (cfg b none false [b])\n  | [], s => by\n      rw [List.length_nil, zero_add, Function.iterate_one]\n      exact step_nil b s\n  | a :: w, s => by\n      rw [List.length_cons, Function.iterate_succ_apply]\n      have h1 : flip bind (apagaEscreve b).step (some (cfg b (some ()) s (a :: w))) =\n          some (cfg b (some ()) true w) ",
+      "binders": [
+        {
+          "text": "(b : Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ (w : List Bool) (s : Bool),\n      (flip bind (apagaEscreve b).step)^[w.length + 1] (some (cfg b (some ()) s w)) =\n        some (cfg b none false [b])\n  | [], s => by\n      rw [List.length_nil, zero_add, Function.iterate_one]\n      exact step_nil b s\n  | a :: w, s => by\n      rw [List.length_cons, Function.iterate_succ_apply]\n      have h1 : flip bind (apagaEscreve b).step (some (cfg b (some ()) s (a :: w))) =\n          some (cfg b (some ()) true w)",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 39
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/LigacaoPNP.lean",
+      "line": 138,
+      "name": "initList_apaga",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b0b815ef3539444feb16c3ef0228a5dc7ac358e7",
+      "statement": "theorem initList_apaga (b : Bool) (w : List Bool) :\n    initList (apagaEscreve b) w = cfg b (some ()) false w ",
+      "binders": [
+        {
+          "text": "(b : Bool)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(w : List Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "initList (apagaEscreve b) w = cfg b (some ()) false w",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/LigacaoPNP.lean",
+      "line": 143,
+      "name": "haltList_apaga",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b0b815ef3539444feb16c3ef0228a5dc7ac358e7",
+      "statement": "theorem haltList_apaga (b : Bool) :\n    haltList (apagaEscreve b) [b] = cfg b none false [b] ",
+      "binders": [
+        {
+          "text": "(b : Bool)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "haltList (apagaEscreve b) [b] = cfg b none false [b]",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/LigacaoPNP.lean",
+      "line": 167,
+      "name": "vazio_em_P",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b0b815ef3539444feb16c3ef0228a5dc7ac358e7",
+      "statement": "theorem vazio_em_P : (∅ : Linguagem) ∈ classeP ",
+      "binders": [],
+      "conclusion_candidate": "(∅ : Linguagem) ∈ classeP",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/LigacaoPNP.lean",
+      "line": 171,
+      "name": "univ_em_P",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b0b815ef3539444feb16c3ef0228a5dc7ac358e7",
+      "statement": "theorem univ_em_P : (Set.univ : Linguagem) ∈ classeP ",
+      "binders": [],
+      "conclusion_candidate": "(Set.univ : Linguagem) ∈ classeP",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/LigacaoPNP.lean",
+      "line": 175,
+      "name": "vazio_em_NP",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b0b815ef3539444feb16c3ef0228a5dc7ac358e7",
+      "statement": "theorem vazio_em_NP : (∅ : Linguagem) ∈ classeNP ",
+      "binders": [],
+      "conclusion_candidate": "(∅ : Linguagem) ∈ classeNP",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/LigacaoPNP.lean",
+      "line": 179,
+      "name": "univ_em_NP",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "b0b815ef3539444feb16c3ef0228a5dc7ac358e7",
+      "statement": "theorem univ_em_NP : (Set.univ : Linguagem) ∈ classeNP ",
+      "binders": [],
+      "conclusion_candidate": "(Set.univ : Linguagem) ∈ classeNP",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinBase.lean",
+      "line": 45,
+      "name": "head?_janela",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4cccebd80f9bb3553d937c5a613e28b3491d7742",
+      "statement": "theorem head?_janela {A B : List α} (h : 1 ≤ A.length ∨ B = []) : (A ++ B).head? = A.head? ",
+      "binders": [
+        {
+          "text": "{A B : List α}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : 1 ≤ A.length ∨ B = [])",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(A ++ B).head? = A.head?",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinBase.lean",
+      "line": 52,
+      "name": "tail_janela",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4cccebd80f9bb3553d937c5a613e28b3491d7742",
+      "statement": "theorem tail_janela {A B : List α} (h : 1 ≤ A.length ∨ B = []) : (A ++ B).tail = A.tail ++ B ",
+      "binders": [
+        {
+          "text": "{A B : List α}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h : 1 ≤ A.length ∨ B = [])",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "(A ++ B).tail = A.tail ++ B",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinBase.lean",
+      "line": 61,
+      "name": "stepAux_moldura",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4cccebd80f9bb3553d937c5a613e28b3491d7742",
+      "statement": "theorem stepAux_moldura : ∀ (q : Stmt Γ Λ σ) (v : σ) (A B : ∀ k, List (Γ k)),\n    (∀ k, prof q ≤ (A k).length ∨ B k = []) →\n    stepAux q v (fun k => A k ++ B k) =\n      ⟨(stepAux q v A).l, (stepAux q v A).var, fun k => (stepAux q v A).stk k ++ B k⟩\n  | .push k f q, v, A, B, h => by\n    have hu : update (fun j => A j ++ B j) k (f v :: (A k ++ B k)) =\n        fun j => update A k (f v :: A k) j ++ B j ",
+      "binders": [],
+      "conclusion_candidate": "∀ (q : Stmt Γ Λ σ) (v : σ) (A B : ∀ k, List (Γ k)),\n    (∀ k, prof q ≤ (A k).length ∨ B k = []) →\n    stepAux q v (fun k => A k ++ B k) =\n      ⟨(stepAux q v A).l, (stepAux q v A).var, fun k => (stepAux q v A).stk k ++ B k⟩\n  | .push k f q, v, A, B, h => by\n    have hu : update (fun j => A j ++ B j) k (f v :: (A k ++ B k)) =\n        fun j => update A k (f v :: A k) j ++ B j",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 26
+        },
+        {
+          "token": "∀",
+          "offset": 60
+        },
+        {
+          "token": "∀",
+          "offset": 83
+        },
+        {
+          "token": "→",
+          "offset": 122
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinBase.lean",
+      "line": 132,
+      "name": "stepAux_topo",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4cccebd80f9bb3553d937c5a613e28b3491d7742",
+      "statement": "theorem stepAux_topo (q : Stmt Γ Λ σ) (v : σ) (S : ∀ k, List (Γ k)) {d : ℕ} (hd : prof q ≤ d) :\n    stepAux q v S =\n      ⟨(stepAux q v (fun k => (S k).take d)).l, (stepAux q v (fun k => (S k).take d)).var,\n        fun k => (stepAux q v (fun k => (S k).take d)).stk k ++ (S k).drop d⟩ ",
+      "binders": [
+        {
+          "text": "(q : Stmt Γ Λ σ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(v : σ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(Γ k)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{d : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hd : prof q ≤ d)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "stepAux q v S =\n      ⟨(stepAux q v (fun k => (S k).take d)).l, (stepAux q v (fun k => (S k).take d)).var,\n        fun k => (stepAux q v (fun k => (S k).take d)).stk k ++ (S k).drop d⟩",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 51
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinBase.lean",
+      "line": 157,
+      "name": "length_stepAux_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4cccebd80f9bb3553d937c5a613e28b3491d7742",
+      "statement": "theorem length_stepAux_le : ∀ (q : Stmt Γ Λ σ) (v : σ) (S : ∀ k, List (Γ k)) (k : K),\n    ((stepAux q v S).stk k).length ≤ (S k).length + emp q\n  | .push j f q, v, S, k => by\n    simp only [stepAux, emp]\n    have ",
+      "binders": [],
+      "conclusion_candidate": "∀ (q : Stmt Γ Λ σ) (v : σ) (S : ∀ k, List (Γ k)) (k : K),\n    ((stepAux q v S).stk k).length ≤ (S k).length + emp q\n  | .push j f q, v, S, k => by\n    simp only [stepAux, emp]\n    have",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 28
+        },
+        {
+          "token": "∀",
+          "offset": 60
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinBase.lean",
+      "line": 193,
+      "name": "simbolos_finite",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4cccebd80f9bb3553d937c5a613e28b3491d7742",
+      "statement": "theorem simbolos_finite [Finite σ] : ∀ q : Stmt Γ Λ σ, (simbolos q).Finite",
+      "binders": [
+        {
+          "text": "[Finite σ]",
+          "kind": "instance"
+        }
+      ],
+      "conclusion_candidate": "∀ q : Stmt Γ Λ σ, (simbolos q).Finite",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 37
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinBase.lean",
+      "line": 203,
+      "name": "mem_stepAux",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4cccebd80f9bb3553d937c5a613e28b3491d7742",
+      "statement": "theorem mem_stepAux : ∀ (q : Stmt Γ Λ σ) (v : σ) (S : ∀ k, List (Γ k)) (k : K) (x : Γ k),\n    x ∈ (stepAux q v S).stk k → x ∈ S k ∨ (⟨k, x⟩ : Σ k, Γ k) ∈ simbolos q",
+      "binders": [],
+      "conclusion_candidate": "∀ (q : Stmt Γ Λ σ) (v : σ) (S : ∀ k, List (Γ k)) (k : K) (x : Γ k),\n    x ∈ (stepAux q v S).stk k → x ∈ S k ∨ (⟨k, x⟩ : Σ k, Γ k) ∈ simbolos q",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 22
+        },
+        {
+          "token": "∀",
+          "offset": 54
+        },
+        {
+          "token": "→",
+          "offset": 120
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/CookLevinBase.lean",
+      "line": 248,
+      "name": "passoA_parada",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "4cccebd80f9bb3553d937c5a613e28b3491d7742",
+      "statement": "theorem passoA_parada (c : TM2.Cfg Γ Λ σ) (h : c.l = none) : passoA M c = c ",
+      "binders": [
+        {
+          "text": "(c : TM2.Cfg Γ Λ σ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(h : c.l = none)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "passoA M c = c",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    }
+  ],
+  "semantic_verification": false,
+  "note": "Binders are not necessarily hypotheses; nested binders may be missed."
+}
