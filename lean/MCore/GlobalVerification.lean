@@ -39,4 +39,60 @@ theorem unresolved_blocks_verification (I : ProofIndex)
 #print axioms global_closure
 #print axioms unresolved_blocks_verification
 
+
+/-- Fixed terminal coverage; Harappan is a separate empirical obligation. -/
+inductive RequiredLane where
+  | riemann | beal | navierStokes | hodge | pVsNP | bsd | yangMills | harappan
+  deriving DecidableEq
+
+/-- The specification must be fixed independently of candidate evidence. -/
+structure VerificationSpec where
+  Obligation : Type
+  required : RequiredLane → Obligation
+  statement : Obligation → Prop
+  complete : Prop
+  faithful : Prop
+  provenance : Prop
+  empiricalValidation : Prop
+
+structure UniversalIndex (S : VerificationSpec) where
+  covered : S.Obligation → Prop
+  dependency : S.Obligation → S.Obligation → Prop
+
+def VERIFIED_INDEX {S : VerificationSpec} (I : UniversalIndex S) : Prop :=
+  S.complete ∧ S.faithful ∧ S.provenance ∧ S.empiricalValidation ∧
+  (∀ p, I.covered p) ∧ WellFounded I.dependency ∧
+  (∀ p, S.statement p)
+
+namespace V2
+
+def FINAL_ROOT (S : VerificationSpec) : Type :=
+  { I : UniversalIndex S // VERIFIED_INDEX I }
+
+theorem terminal_sound {S : VerificationSpec} (r : FINAL_ROOT S)
+    (lane : RequiredLane) : S.statement (S.required lane) :=
+  r.property.2.2.2.2.2.2 (S.required lane)
+
+theorem coverage_sound {S : VerificationSpec} (r : FINAL_ROOT S)
+    (p : S.Obligation) : r.val.covered p :=
+  r.property.2.2.2.2.1 p
+
+theorem missing_terminal_blocks {S : VerificationSpec} (lane : RequiredLane)
+    (h : ¬ S.statement (S.required lane)) : IsEmpty (FINAL_ROOT S) :=
+  ⟨fun r => h (terminal_sound r lane)⟩
+
+theorem missing_coverage_blocks {S : VerificationSpec} (I : UniversalIndex S)
+    (p : S.Obligation) (h : ¬ I.covered p) : ¬ VERIFIED_INDEX I :=
+  fun v => h (v.2.2.2.2.1 p)
+
+theorem dependency_sound {S : VerificationSpec} (r : FINAL_ROOT S) :
+    WellFounded r.val.dependency :=
+  r.property.2.2.2.2.2.1
+
+end V2
+
+#print axioms V2.terminal_sound
+#print axioms V2.missing_terminal_blocks
+#print axioms V2.dependency_sound
+
 end MCore.GlobalVerification
