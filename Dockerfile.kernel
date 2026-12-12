@@ -1,0 +1,10 @@
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends bash curl ca-certificates git zstd python3 build-essential && rm -rf /var/lib/apt/lists/*
+ENV ELAN_HOME=/opt/elan
+ENV PATH=/opt/elan/bin:$PATH
+WORKDIR /app
+COPY atk-kernel/lean-toolchain /tmp/kernel-toolchain
+RUN curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan.sh && sh /tmp/elan.sh -y --default-toolchain none && elan toolchain install "$(cat /tmp/kernel-toolchain)" && rm /tmp/elan.sh
+COPY atk-kernel/ /app/atk-kernel/
+RUN cd /app/atk-kernel && lean --version && lake --version && sha256sum -c gate/PIN.sha256
+CMD ["bash", "atk-kernel/gate/run_targets.sh"]
