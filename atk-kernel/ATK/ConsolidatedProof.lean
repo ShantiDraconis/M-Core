@@ -82,7 +82,8 @@ abbrev Problem := Fin 7
 def combinations : Finset (Finset Problem) :=
   (Finset.univ : Finset Problem).powerset.erase ∅
 
-theorem combination_count : combinations.card = 127 := by decide
+theorem combination_count : combinations.card = 127 := by
+  simp [combinations, Finset.card_erase_of_mem (Finset.empty_mem_powerset _), Finset.card_powerset]
 
 inductive EvidenceState (P : Prop) : Type
   | proved : P → EvidenceState P
@@ -160,7 +161,8 @@ def candidateEdge (a b : ResidualNode) : Prop :=
   (a,b) ∈ allNodePairs
 
 theorem every_pair_candidate (a b : ResidualNode) :
-    candidateEdge a b := by simp [candidateEdge, allNodePairs]
+    candidateEdge a b := by
+  exact Finset.mem_product.mpr ⟨Finset.mem_univ _, Finset.mem_univ _⟩
 
 inductive EdgeEvidence (P : ResidualNode → Prop) (a b : ResidualNode) : Type
   | unknown
@@ -194,7 +196,8 @@ def extendedPairs : Finset (ExtendedNode × ExtendedNode) :=
   Finset.univ ×ˢ Finset.univ
 
 theorem extended_pair_coverage (a b : ExtendedNode) :
-    (a,b) ∈ extendedPairs := by simp [extendedPairs]
+    (a,b) ∈ extendedPairs := by
+  exact Finset.mem_product.mpr ⟨Finset.mem_univ _, Finset.mem_univ _⟩
 
 def requestedB2Edge : ExtendedNode × ExtendedNode :=
   (.existing .o3, .b2)
