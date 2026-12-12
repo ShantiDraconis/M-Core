@@ -82,7 +82,10 @@ abbrev Problem := Fin 7
 def combinations : Finset (Finset Problem) :=
   (Finset.univ : Finset Problem).powerset.erase ∅
 
-theorem combination_count : combinations.card = 127 := by decide
+theorem combination_count : combinations.card = 127 := by
+  rw [combinations, Finset.card_erase_of_mem (Finset.empty_mem_powerset _),
+    Finset.card_powerset, Finset.card_univ, Fintype.card_fin]
+  decide
 
 inductive EvidenceState (P : Prop) : Type
   | proved : P → EvidenceState P
