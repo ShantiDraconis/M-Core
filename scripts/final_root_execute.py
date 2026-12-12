@@ -1,4 +1,4 @@
-"""Unified entrypoint. Never certify incomplete inventory or unverified proofs."""
+"""FINAL_ROOT is the recovery index; proof inventory is its direct evidence source."""
 import json
 import subprocess
 import sys
@@ -7,9 +7,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 
-def main():
+def inspect():
     index = json.loads((DOCS / "FINAL_ROOT_RECOVERY_INDEX.json").read_text())
-    subprocess.run([sys.executable, str(ROOT / "scripts/final_root_lookup.py"), "--build"], cwd=ROOT, check=True)
+    proof_path = index["universal_proof_index"]["path"]
+    proof = json.loads((DOCS / proof_path).read_text())
     blockers = []
     if index["repositories_started"] != index["repositories"]:
         blockers.append("Repository enumeration incomplete")
@@ -18,12 +19,31 @@ def main():
     for key in ("source_recovery_complete", "certificate_recovery_complete", "dependency_resolution_complete"):
         if index.get(key) is not True:
             blockers.append(key)
-    if blockers:
-        print(json.dumps({"FINAL_ROOT": None, "blockers": blockers}, indent=2))
+    if proof.get("status") != "VERIFIED":
+        blockers.append("Universal proof index not verified")
+    batches = {}
+    for key in ("proof_structure_batches", "logical_signature_batches"):
+        entries = index.get(key, [])
+        batches[key] = {"listed": len(entries), "missing": [e["path"] for e in entries if not (DOCS / e["path"]).is_file()]}
+        if not entries or batches[key]["missing"]:
+            blockers.append(key + " incomplete")
+    return {"FINAL_ROOT": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+            "proof_index": proof_path, "proof_status": proof.get("status"),
+            "proof_categories": len(proof.get("categories", [])),
+            "proof_structure_coverage": index.get("proof_structure_coverage"),
+            "logical_signature_coverage": index.get("logical_signature_coverage"),
+            "batches": batches, "blockers": blockers, "verified": False}
+
+def main():
+    report = inspect()
+    print(json.dumps(report, indent=2), flush=True)
+    if "--inspect" in sys.argv:
+        return 2 if report["blockers"] else 3
+    subprocess.run([sys.executable, str(ROOT / "scripts/final_root_lookup.py"), "--build"], cwd=ROOT, check=True)
+    if report["blockers"]:
         return 2
-    kernel = ROOT / "atk-kernel"
-    subprocess.run(["lake", "build", "ATK.ClosedMathGate"], cwd=kernel, check=True)
-    print(json.dumps({"build": "SUCCESS", "FINAL_ROOT": None, "next": "Independent exact statement and transitive axiom verification required"}))
+    subprocess.run(["lake", "build", "ATK.ClosedMathGate"], cwd=ROOT / "atk-kernel", check=True)
+    print(json.dumps({"build": "SUCCESS", "verified": False, "next": "Independent exact statement and transitive axiom verification required"}))
     return 3
 
 if __name__ == "__main__":
