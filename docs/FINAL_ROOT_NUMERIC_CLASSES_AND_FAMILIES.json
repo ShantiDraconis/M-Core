@@ -1,0 +1,2204 @@
+{
+  "complete": false,
+  "classification": "candidate source references; not established mathematical equivalences",
+  "required_categories": [
+    "classical number systems",
+    "generalized numerical classes",
+    "null families",
+    "zero families",
+    "indeterminate forms",
+    "indexed constants",
+    "family parameters",
+    "domains",
+    "operations",
+    "laws",
+    "operators",
+    "transitions",
+    "convergence",
+    "tolerances",
+    "generators",
+    "proofs",
+    "certificates"
+  ],
+  "results": [
+    {
+      "query": "NumericClass",
+      "hits": [
+        {
+          "url": "https://github.com/ShantiDraconis/millennium-navier-stokes-I/blob/763e52358c63e7c7eeecada92b135ba2b1622afc/src/ci_framework/CI_numbers.py",
+          "fragments": [
+            "from enum import Enum\n\n\nclass NumericClass(Enum):\n    \"\"\"Classification of elements in Cᵢ.\"\"\"\n    CRITICAL = \"critical\"     # a = 0, s = 0 (isomorphic to ℂ)\n    ANOMALOUS = \"anomalous\"   # a ≠ 0, s = 0"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/universe-00/core/python/universe00_kernel.py",
+          "fragments": [
+            "from typing import Union, Callable\n\n\nclass NumericClass(Enum):\n    \"\"\"\n    The three fundamental numeric classes in Universe-00.\n    "
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/provers/lean/Foundations/NumericClassesI.lean",
+          "fragments": [
+            "def isCritical (x : DeltaSpace) : Prop :=\n  classify x = NumericClass.critical\n",
+            "def isAnomalous (x : DeltaSpace) : Prop :=\n  classify x = NumericClass.anomalous\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/mvei-formal-public/blob/4776e29fe3db431657195f2d376145e1b23859ca/imports/Universe-0-0/provers/lean/Foundations/NumericClassesI.lean",
+          "fragments": [
+            "def isCritical (x : DeltaSpace) : Prop :=\n  classify x = NumericClass.critical\n",
+            "def isAnomalous (x : DeltaSpace) : Prop :=\n  classify x = NumericClass.anomalous\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/provers/lean/README.md",
+          "fragments": [
+            "/-- Numeric classes -/\ninductive NumericClass where\n  | critical   -- I ≈ 0",
+            "/-- Classify a number based on its I-parameter -/\ndef classify (z : ℂ_I) (ε : ℝ) : NumericClass :=\n  if z.I_param < ε then NumericClass.critical"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/core/classes/README.md",
+          "fragments": [
+            "    elif I_val >= 1.0 - EPSILON:\n        return NumericClass.COLLAPSED\n    else:",
+            "    @property\n    def numeric_class(self) -> NumericClass:\n        return detect_class(self)"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/millennium-navier-stokes-I/blob/763e52358c63e7c7eeecada92b135ba2b1622afc/src/coq/CI.v",
+          "fragments": [
+            "(** Numeric classes *)\nInductive NumericClass : Type :=\n  | Critical   (* a = 0, s = 0 - isomorphic to ℂ *)",
+            "(** Classify a CINumber *)\nDefinition classify (x : CINumber) : NumericClass :=\n  if Ceq_dec (s_part x) C0 then"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/provers/coq/foundations/README.md",
+          "fragments": [
+            "- `IConst` - The I-Constant type (parameter)\n- `DeltaSpace` - Sum type: `ofComplex | ofI | ofSum`\n- `NumericClass` - Inductive: `C_crit | C_anom | C_coll`\n- `classify` - Maps `DeltaSpace` to `NumericClass`\n- `Transition` - State transitions T1-T4\n\n## References"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/federated-trivalent-manifold/blob/f74585d67ba19c6913ff90cd63b4ad052413648f/FTM/EvidenceStates.lean",
+          "fragments": [
+            "\ninductive NumericClass\n  | exactInteger",
+            "  uncertainty : Option String\n  numericClass : NumericClass\n  provenance : Provenance"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/provers/lean/Foundations/README.md",
+          "fragments": [
+            "\n### NumericClassesI.lean\nClassification system for Delta-space:\n- `NumericClass`: Critical, Anomalous, Collapsed\n- `classify`: Classification function\n- State transitions T1-T4\n- Properties and theorems"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/millennium-navier-stokes-I/blob/763e52358c63e7c7eeecada92b135ba2b1622afc/src/lean/CI_numbers.lean",
+          "fragments": [
+            "-/\ninductive NumericClass\n  | critical",
+            "/-- Classify a CINumber into its numeric class -/\ndef classify (x : CINumber) : NumericClass :=\n  if x.s ≠ 0 then NumericClass.collapsed"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millennium/blob/2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6/LG-Math-OS/kernel/numeric_classes.md",
+          "fragments": [
+            "```python\nclass NumericClass:\n    def zero(self) -> Self",
+            "    \nclass Field(NumericClass):\n    def sub(self, other: Self) -> Self"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millennium/blob/2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6/coq/delta/DeltaOperators.v",
+          "fragments": [
+            "(* Symbolic addition *)\nAxiom symbolic_add : forall {A : Type} `{NumericClass A}, Delta A -> Delta A -> Delta A.\n",
+            "(* Symbolic subtraction *)\nAxiom symbolic_sub : forall {A : Type} `{NumericClass A}, Delta A -> Delta A -> Delta A.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millennium/blob/2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6/meta/roadmap/roadmap_formalization.md",
+          "fragments": [
+            "## Lean 4\n\n### Current Status\n- [x] Core type definitions (I, Δ, NumericClass)\n- [x] Module structure established\n- [ ] Actual proofs (all TODO)\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/millennium-navier-stokes-I/blob/763e52358c63e7c7eeecada92b135ba2b1622afc/src/ci_framework/__init__.py",
+          "fragments": [
+            "\nfrom .CI_numbers import CINumber, CI_I, CI_S, NumericClass\nfrom .collapse_axioms import CollapseAxioms",
+            "    'CI_S',\n    'NumericClass',\n    'CollapseAxioms',"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millennium/blob/2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6/coq/delta/DeltaCollapseCore.v",
+          "fragments": [
+            "(* Numeric class hierarchy *)\nClass NumericClass (A : Type) := {\n  zero : A;",
+            "(* Delta collapse operation *)\nAxiom delta_collapse : forall {A : Type} `{NumericClass A}, A -> Delta A.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millennium/blob/2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6/agda/Delta/DeltaOperators.agda",
+          "fragments": [
+            "-}\n\n-- Symbolic operations\npostulate symbolic-add : {A : Set} {{NumericClass A}} → Δ A → Δ A → Δ A\npostulate symbolic-sub : {A : Set} {{NumericClass A}} → Δ A → Δ A → Δ A\npostulate symbolic-mul : {A : Set} {{NumericClass A}} → Δ A → Δ A → Δ A\npostulate symbolic-div : {A : Set} {{NumericClass A}} → Δ A → Δ A → Δ A"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/universe-00/os/limit_service.py",
+          "fragments": [
+            "\nfrom universe00_kernel import DeltaNumber, NumericClass, I\nfrom geometric_constants import get_geometric_constants",
+            "        # Riemann: limit on critical line Re(s) = 1/2\n        if expr.numeric_class == NumericClass.CRITICAL:\n            return expr"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/provers/coq/README.md",
+          "fragments": [
+            "(** Numeric class enumeration *)\nInductive NumericClass : Type :=\n  | Critical   (* I ≈ 0 *)",
+            "(** Classification function *)\nDefinition classify (z : C_I) (epsilon : R) : NumericClass :=\n  if Rlt_dec (I_param z) epsilon then Critical"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millennium/blob/2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6/agda/Delta/DeltaCollapseCore.agda",
+          "fragments": [
+            "-- Numeric class hierarchy\nrecord NumericClass (A : Set) : Set₁ where\n  field",
+            "-- Delta collapse operation\npostulate delta-collapse : {A : Set} → {{NumericClass A}} → A → Δ A\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/universe-00/core/coq/Universe00.v",
+          "fragments": [
+            "*)\n\n(** Numeric class enumeration *)\nInductive NumericClass : Set :=\n  | critical   : NumericClass  (* C_crit: I ≈ 0, stable *)\n  | anomalous  : NumericClass  (* C_anom: 0 < I < 1, metastable *)\n  | collapsed  : NumericClass. (* C_coll: I = 1, singular *)"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/universe-00/os/collapse_service.py",
+          "fragments": [
+            "\nfrom universe00_kernel import DeltaNumber, NumericClass, delta_collapse\n",
+            "    complexity_map = {\n        \"P\": NumericClass.CRITICAL,           # Polynomial, stable\n        \"NP\": NumericClass.ANOMALOUS,         # Nondeterministic, metastable"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/universe-00/core/lean/Universe00.lean",
+          "fragments": [
+            "  i_state : ℝ                    -- I-parameter (0 ≤ i_state ≤ 1)\n  numeric_class : NumericClass   -- Classification\n",
+            "axiom transition_T1 : ∀ (x : DeltaNumber),\n  (x.numeric_class = NumericClass.critical) →\n  transition x NumericClass.critical = x"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millennium/blob/2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6/lean4/Millennium/Delta/DeltaOperators.lean",
+          "fragments": [
+            "-- Symbolic addition\ndef symbolic_add {α : Type} [NumericClass α] (x y : Δ α) : Δ α :=\n  sorry -- TODO: Implement symbolic addition",
+            "-- Symbolic subtraction\ndef symbolic_sub {α : Type} [NumericClass α] (x y : Δ α) : Δ α :=\n  sorry -- TODO: Implement symbolic subtraction"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/provers/coq/foundations/LogicAndSetsDelta.v",
+          "fragments": [
+            "(** ** Numeric Classes *)\n\n(** Classification of Delta-space elements *)\nInductive NumericClass : Type :=\n  | C_crit : NumericClass    (* Critical: classical numbers *)\n  | C_anom : NumericClass    (* Anomalous: transitional *)\n  | C_coll : NumericClass.   (* Collapsed: singular *)"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millennium/blob/2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6/lean4/Millennium/Delta/DeltaCollapseCore.lean",
+          "fragments": [
+            "-- Numeric class hierarchy\nclass NumericClass (α : Type) where\n  zero : α",
+            "-- Standard numeric classes\ninstance : NumericClass ℝ where\n  zero := 0"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/millennium-riemann-I/blob/c6deb99b3db20388d834392b6fba7e52724ee1af/lean/millennium/Riemann/NumericTransitions.lean",
+          "fragments": [
+            "/-- Numeric class types in the extended framework -/\ninductive NumericClass\n  | Collapse    -- CollapseComplex: base with indeterminate",
+            "\nnamespace NumericClass\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/provers/lean/Foundations/LogicAndSetsDelta.lean",
+          "fragments": [
+            "* `DeltaOp` - The collapse operator\n* `NumericClass` - Classification into Critical, Anomalous, Collapsed\n",
+            "/-- Classification of Delta-space elements -/\ninductive NumericClass where\n  | critical   -- Classical numbers, I ≈ 0"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/docs/IMPLEMENTATION-SUMMARY.md",
+          "fragments": [
+            "**Lean4** (`universe-00/core/lean/Universe00.lean`):\n- Core types: `I`, `DeltaNumber`, `NumericClass`\n- Operators: `delta_collapse`, `add_I`, `mul_I`, `div_I`",
+            "1. Import kernel: `import Universe00` (Lean) or `from universe00_kernel import ...` (Python)\n2. Use kernel types: `DeltaNumber`, `I`, `NumericClass`\n3. Call OS services: `collapse_service`, `limit_service`"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/docs/kernel-application-architecture.md",
+          "fragments": [
+            "- Import `Universe00.lean`, `Universe00.v`, or `universe00_kernel.py`\n- Use kernel types: `I`, `DeltaNumber`, `NumericClass`\n- Call kernel operators: `delta_collapse`, `add_I`, `mul_I`, `div_I`",
+            "from universe00_kernel import (\n    I, DeltaNumber, NumericClass, \n    delta_collapse, add_I, mul_I"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/docs/ARCHITECTURE-DIAGRAM.md",
+          "fragments": [
+            "│  │  │  • DeltaNumber (value, i_state, numeric_class)                 │ │ │\n│  │  │  • NumericClass (critical, anomalous, collapsed)               │ │ │\n│  │  │                                                                │ │ │",
+            "                   │\n                   ├─→ defines: I, DeltaNumber, NumericClass\n                   ├─→ defines: delta_collapse, add_I, mul_I, ..."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/provers/lean/Foundations/SorrySingularity.lean",
+          "fragments": [
+            "/-- Numeric class enumeration from Universe-00 -/\ninductive NumericClass\n  | critical   -- C_crit: I ≈ 0, stable",
+            "axiom sorry_is_collapsed : \n  ∀ (s : ℝ), s = singularity_value → NumericClass.collapsed = NumericClass.collapsed\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/provers/lean/Foundations/RiemannHypothesis.lean",
+          "fragments": [
+            "  ∀ (z : NonTrivialZero), \n    classify (DeltaSpace.ofComplex z.s) = NumericClass.critical :=\nby",
+            "  (∀ (z : NonTrivialZero), \n    classify (DeltaSpace.ofComplex z.s) = NumericClass.critical) :=\nby"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/universe-00/applications/millennium/riemann/riemann_solver.py",
+          "fragments": [
+            "\nfrom universe00_kernel import DeltaNumber, NumericClass, I, delta_collapse\n",
+            "            i_state=0.0,\n            numeric_class=NumericClass.CRITICAL\n        )"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/universe-00/applications/millennium/riemann/RiemannBridge.lean",
+          "fragments": [
+            "    nonTrivialZero s → \n    (delta_collapse s).numeric_class = NumericClass.critical\n",
+            "theorem critical_line_is_C_crit (s : DeltaNumber) :\n  s ∈ criticalLine → s.numeric_class = NumericClass.critical :=\nby"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/IDENTITY-EMERGENCE-IMPLEMENTATION.md",
+          "fragments": [
+            "\n**Key kernel components used:**\n- `DeltaNumber` — Numbers with collapse awareness\n- `NumericClass` — Critical/anomalous/collapsed classification\n- `delta_collapse` — Collapse operator\n- `collapse_law_C1` — RH-Collapse law\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/axiomatic-millenium/blob/19dd6c2646217f2ad3e71083daba1b049aeb4d04/AxiomaticMillenium/Claims.lean",
+          "fragments": [
+            "  deriving Repr, DecidableEq, BEq\n\n/-- A numerical class is a signature coordinate vector on the exact 5-level depth scale. -/\nstructure NumericClass where\n  signature : Signature\n  status : ClaimStatus\n  label : String"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/mvei-formal-public/blob/4776e29fe3db431657195f2d376145e1b23859ca/imports/Universe-0-0/universe-00/core/lean/Universe00.lean",
+          "fragments": [
+            "  i_state : ℝ                    -- I-parameter (0 ≤ i_state ≤ 1)\n  numeric_class : NumericClass   -- Classification\n",
+            "axiom transition_T1 : ∀ (x : DeltaNumber),\n  (x.numeric_class = NumericClass.critical) →\n  transition x NumericClass.critical = x"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/imports/M-Core/lean/MCore/Research/UserProgram/SemanticProofCore.lean",
+          "fragments": [
+            "\ninductive NumericClass\n  | natural | integer | rational | real | complex | cyclic3",
+            "  Carrier : Type\n  numericClass : NumericClass\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/mvei-formal-public/blob/4776e29fe3db431657195f2d376145e1b23859ca/imports/millennium-navier-stokes-I/src/lean/CI_numbers.lean",
+          "fragments": [
+            "-/\ninductive NumericClass\n  | critical",
+            "/-- Classify a CINumber into its numeric class -/\ndef classify (x : CINumber) : NumericClass :=\n  if x.s ≠ 0 then NumericClass.collapsed"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/mvei-formal-public/blob/4776e29fe3db431657195f2d376145e1b23859ca/imports/federated-trivalent-manifold/FTM/EvidenceStates.lean",
+          "fragments": [
+            "\ninductive NumericClass\n  | exactInteger",
+            "  uncertainty : Option String\n  numericClass : NumericClass\n  provenance : Provenance"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/mvei-formal-public/blob/4776e29fe3db431657195f2d376145e1b23859ca/imports/Millennium/lean4/Millennium/Delta/DeltaOperators.lean",
+          "fragments": [
+            "-- Symbolic addition\ndef symbolic_add {α : Type} [NumericClass α] (x y : Δ α) : Δ α :=\n  sorry -- TODO: Implement symbolic addition",
+            "-- Symbolic subtraction\ndef symbolic_sub {α : Type} [NumericClass α] (x y : Δ α) : Δ α :=\n  sorry -- TODO: Implement symbolic subtraction"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/millennium-navier-stokes-I/blob/763e52358c63e7c7eeecada92b135ba2b1622afc/src/python/simulate_CI_numbers.py",
+          "fragments": [
+            "sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))\nsys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))\n\nfrom ci_framework.CI_numbers import CINumber, CI_I, CI_S, NumericClass, CIField\n\n\ndef demonstrate_CI_arithmetic():"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/core/axioms/sorry-singularity-validation.md",
+          "fragments": [
+            "\n**Status:** ✅ \n- `Architecture` (axiom type)\n- `NumericClass` (inductive)\n- `singularity_value` (noncomputable def)\n- All axioms and theorems properly typed\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/mvei-formal-public/blob/4776e29fe3db431657195f2d376145e1b23859ca/imports/Millennium/lean4/Millennium/Delta/DeltaCollapseCore.lean",
+          "fragments": [
+            "-- Numeric class hierarchy\nclass NumericClass (α : Type) where\n  zero : α",
+            "-- Standard numeric classes\ninstance : NumericClass ℝ where\n  zero := 0"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/navier-stokes-critical-barrier-audit/blob/3904224e49f7b2256d56ce19a5e11e7ddc93f524/formal/lean/CriticalBarrier/NumericClassAudit.lean",
+          "fragments": [
+            "/-\nNumericClassAudit.lean\n",
+            "\ninductive NumericClassTag where\n  | independenceNumber"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/mvei-formal-public/blob/4776e29fe3db431657195f2d376145e1b23859ca/imports/Universe-0-0/provers/lean/Foundations/LogicAndSetsDelta.lean",
+          "fragments": [
+            "* `DeltaOp` - The collapse operator\n* `NumericClass` - Classification into Critical, Anomalous, Collapsed\n",
+            "/-- Classification of Delta-space elements -/\ninductive NumericClass where\n  | critical   -- Classical numbers, I ≈ 0"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/8236562b16ddf66d289308c8fa297a35e9f8dcda/lean/MCore/Research/UserProgram/SemanticProofCore.lean",
+          "fragments": [
+            "\ninductive NumericClass\n  | natural | integer | rational | real | complex | cyclic3 | indeterminate",
+            "  Carrier : Type\n  numericClass : NumericClass\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Meta-mathematical-foundation-00/blob/51382911549ca362b73b24d57d6b62027282ca7b/src/lean/MetaMillennium/DualState/NumericClassesCore.lean",
+          "fragments": [
+            "/-\n  MetaMillennium.DualState.NumericClassesCore\n  ",
+            "\nnamespace MetaMillennium.DualState.NumericClasses\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/mvei-formal-public/blob/4776e29fe3db431657195f2d376145e1b23859ca/imports/millennium-riemann-I/lean/millennium/Riemann/NumericTransitions.lean",
+          "fragments": [
+            "/-- Numeric class types in the extended framework -/\ninductive NumericClass\n  | Collapse    -- CollapseComplex: base with indeterminate",
+            "\nnamespace NumericClass\n"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "NumberClass",
+      "hits": [
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/branches/M-Core/atk_open-math-forward-only-integration-20261001/lean/MCore/MaterialMath/TriCyclicAlgebra.lean",
+          "fragments": [
+            "end FormalRatio\n\n/-- Classification of the material numerical forms introduced by this kernel. -/\ninductive MaterialNumberClass where\n  | scalar\n  | triStable\n  | balancedTriStable"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "NullFamily",
+      "hits": []
+    },
+    {
+      "query": "ZeroFamily",
+      "hits": [
+        {
+          "url": "https://github.com/ShantiDraconis/LA-2008-R-/blob/51e350a68d32e0322f7e6d9de0296e919791953c/anti-rh-research-os/core/zero_model.py",
+          "fragments": [
+            "# ---------------------------------------------------------------------------\n\n@dataclass\nclass ZeroFamily:\n    \"\"\"A finite ordered collection of non-trivial zeros.\n\n    Attributes"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millennium/blob/2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6/src/lean4/RhPnp/ZetaFramework.lean",
+          "fragments": [
+            "-/\nstructure ZeroFamily where\n  zeros : List ZetaZero",
+            "-/\ndef maxDeltaRH (family : ZeroFamily) : DeltaValue :=\n  family.zeros.foldl (fun acc z => Float.max acc (Float.abs (deltaRH z))) 0.0"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/LA-2008-R-/blob/51e350a68d32e0322f7e6d9de0296e919791953c/anti-rh-research-os/core/counting_law.py",
+          "fragments": [
+            "import numpy as np\n\ntry:\n    from .zero_model import ZeroFamily\nexcept ImportError:\n    from zero_model import ZeroFamily  # type: ignore[no-redef]\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/LA-2008-R-/blob/51e350a68d32e0322f7e6d9de0296e919791953c/anti-rh-research-os/core/explicit_formula.py",
+          "fragments": [
+            "import numpy as np\n\ntry:\n    from .zero_model import Zero, ZeroFamily\nexcept ImportError:\n    from zero_model import Zero, ZeroFamily  # type: ignore[no-redef]\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/LA-2008-R-/blob/51e350a68d32e0322f7e6d9de0296e919791953c/anti-rh-research-os/core/quartet_symmetry.py",
+          "fragments": [
+            "import math\n\ntry:\n    from .zero_model import Zero, ZeroFamily\nexcept ImportError:\n    from zero_model import Zero, ZeroFamily  # type: ignore[no-redef]\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/LA-2008-R-/blob/51e350a68d32e0322f7e6d9de0296e919791953c/anti-rh-research-os/core/anti_rh_scenarios.py",
+          "fragments": [
+            "This module bundles the standard research scenarios used throughout the\nsystem.  Each scenario is a named :class:`~zero_model.ZeroFamily` built\nfrom a common set of known γ_n values.",
+            "try:\n    from .zero_model import ZeroFamily\nexcept ImportError:"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/LA-2008-R-/blob/51e350a68d32e0322f7e6d9de0296e919791953c/anti-rh-research-os/app/pages/01_zero_input.py",
+          "fragments": [
+            "\nfrom zero_model import Zero, ZeroFamily\nfrom anti_rh_scenarios import SCENARIOS, KNOWN_GAMMAS, scenario_table",
+            "    gamma_idx = st.sidebar.slider(\"Index of off-line zero (0-based)\", 0, 29, 0)\n    family = ZeroFamily.minimal_anti_rh(KNOWN_GAMMAS, beta_off=beta_off, index_off=gamma_idx)\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/mvei-formal-public/blob/4776e29fe3db431657195f2d376145e1b23859ca/imports/Millennium/src/lean4/RhPnp/ZetaFramework.lean",
+          "fragments": [
+            "-/\nstructure ZeroFamily where\n  zeros : List ZetaZero",
+            "-/\ndef maxDeltaRH (family : ZeroFamily) : DeltaValue :=\n  family.zeros.foldl (fun acc z => Float.max acc (Float.abs (deltaRH z))) 0.0"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/riemann-offcritical-zero-certifier/blob/94ae8e7446c5af5cdd50cd32eade96da30c07cca/lean/ROZC/Family.lean",
+          "fragments": [
+            "/-- A family of nontrivial off-critical zeros in one zeta model. -/\nstructure OffCriticalZeroFamily (M : ZetaModel) where\n  Index : Type u",
+            "/-- Every member of an off-critical family is an individual witness. -/\ndef OffCriticalZeroFamily.witness\n    {M : ZetaModel} (F : OffCriticalZeroFamily M) (j : F.Index) :"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/riemann-offcritical-zero-certifier/blob/94ae8e7446c5af5cdd50cd32eade96da30c07cca/lean/ROZC/FamilyBridges.lean",
+          "fragments": [
+            "    {bilinearDecay : WeightedBilinearDecay}\n    (F : OffCriticalZeroFamily M)\n    (j : F.Index)",
+            "    {bilinearDecay : WeightedBilinearDecay}\n    (F : OffCriticalZeroFamily M)\n    (A : AnalyticClosure M dnDecay bilinearDecay) :"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/riemann-offcritical-zero-certifier/blob/94ae8e7446c5af5cdd50cd32eade96da30c07cca/lean/ROZC/FreeOffCriticalGeometry.lean",
+          "fragments": [
+            "    membership in the family only requires being a nontrivial zero and being off-line.\n    The family itself supplies the chosen states. -/\nstructure FreeOffCriticalTheory (M : ZetaModel) where\n  family : OffCriticalZeroFamily M\n\n/-- Every state selected by a free off-critical theory is excluded from the critical line. -/\ntheorem free_state_off_line"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/riemann-offcritical-zero-certifier/blob/94ae8e7446c5af5cdd50cd32eade96da30c07cca/lean/ROZC/AssumedFamilyCertificate.lean",
+          "fragments": [
+            "/-- Explicitly assumption-scoped theory: the family is accepted as model input,\n    not claimed as externally verified. -/\nstructure AssumedOffCriticalFamilyTheory (M : ZetaModel) where\n  family : OffCriticalZeroFamily M\n\n/-- Family-scoped certificate.  It certifies only consequences of the supplied\n    assumed family and analytic closure package. -/"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/mvei-formal-public/blob/4776e29fe3db431657195f2d376145e1b23859ca/imports/riemann-offcritical-zero-certifier/lean/ROZC/Family.lean",
+          "fragments": [
+            "/-- A family of nontrivial off-critical zeros in one zeta model. -/\nstructure OffCriticalZeroFamily (M : ZetaModel) where\n  Index : Type u",
+            "/-- Every member of an off-critical family is an individual witness. -/\ndef OffCriticalZeroFamily.witness\n    {M : ZetaModel} (F : OffCriticalZeroFamily M) (j : F.Index) :"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/mvei-formal-public/blob/4776e29fe3db431657195f2d376145e1b23859ca/imports/riemann-offcritical-zero-certifier/lean/ROZC/FamilyBridges.lean",
+          "fragments": [
+            "    {bilinearDecay : WeightedBilinearDecay}\n    (F : OffCriticalZeroFamily M)\n    (j : F.Index)",
+            "    {bilinearDecay : WeightedBilinearDecay}\n    (F : OffCriticalZeroFamily M)\n    (A : AnalyticClosure M dnDecay bilinearDecay) :"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/mvei-formal-public/blob/4776e29fe3db431657195f2d376145e1b23859ca/imports/riemann-offcritical-zero-certifier/lean/ROZC/FreeOffCriticalGeometry.lean",
+          "fragments": [
+            "    membership in the family only requires being a nontrivial zero and being off-line.\n    The family itself supplies the chosen states. -/\nstructure FreeOffCriticalTheory (M : ZetaModel) where\n  family : OffCriticalZeroFamily M\n\n/-- Every state selected by a free off-critical theory is excluded from the critical line. -/\ntheorem free_state_off_line"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/mvei-formal-public/blob/4776e29fe3db431657195f2d376145e1b23859ca/imports/riemann-offcritical-zero-certifier/lean/ROZC/AssumedFamilyCertificate.lean",
+          "fragments": [
+            "/-- Explicitly assumption-scoped theory: the family is accepted as model input,\n    not claimed as externally verified. -/\nstructure AssumedOffCriticalFamilyTheory (M : ZetaModel) where\n  family : OffCriticalZeroFamily M\n\n/-- Family-scoped certificate.  It certifies only consequences of the supplied\n    assumed family and analytic closure package. -/"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/mvei-formal-public/blob/4776e29fe3db431657195f2d376145e1b23859ca/mvei/riemann-offcritical-zero-certifier/VERIFICACAO.json",
+          "fragments": [
+            "     \"axioms\": [],\n     \"statement\": \"∀ {M : ROZC.ZetaModel} (family : ROZC.OffCriticalZeroFamily M), sizeOf { family := family } = 1 + sizeOf family\",\n     \"status\": \"fechado\"",
+            "    {\n     \"name\": \"ROZC.OffCriticalZeroFamily.mk.sizeOf_spec\",\n     \"module\": \"ROZC.Family\","
+          ]
+        }
+      ]
+    },
+    {
+      "query": "Indeterminacy",
+      "hits": [
+        {
+          "url": "https://github.com/ShantiDraconis/navier-stokes-critical-barrier-audit/blob/3904224e49f7b2256d56ce19a5e11e7ddc93f524/audit/18_indeterminacy_meta_provenance.md",
+          "fragments": [
+            "# 18 — Indeterminacy / Gap-State Meta-Provenance\n\n## Purpose",
+            "\nThis file records a previously omitted provenance layer connecting the Navier–Stokes audit to the author's broader indeterminacy formalism. It does **not** identify Lean's kernel term `sorry`, IEEE NaN, `None`, undefined mathematical expressions, or classical division `0/0` as literally equal objects in standard mathematics. Instead, it records that the historical repositories introduced a **meta-level collapse convention** in which these heterogeneous gap/error states are represented by one tagged indeterminacy object `I`.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/8236562b16ddf66d289308c8fa297a35e9f8dcda/conditional/INDETERMINACY.md",
+          "fragments": [
+            "# Indeterminações como pontos de 3 estados — formalização verificada pelo kernel\n\nArquivo Lean: [`atk-kernel/ATK/Indeterminacy.lean`](../atk-kernel/ATK/Indeterminacy.lean) ·\n**50 teoremas, todos certificados** (Lean 4.34.1 + Mathlib v4.34.1; axiomas só\n`propext`, `Classical.choice`, `Quot.sound`; nenhum `sorry`, nenhum `axiom`).\n\nEsta é a proposta do autor — *cada indeterminação é um ponto com 3 estados; as interações entre"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/8236562b16ddf66d289308c8fa297a35e9f8dcda/atk-kernel/ATK/Indeterminacy.lean",
+          "fragments": [
+            "\n#print axioms ATK.Indeterminacy.Ponto.germe_mul\n#print axioms ATK.Indeterminacy.Ponto.germe_div",
+            "#print axioms ATK.Indeterminacy.exp_sub_one_div_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_tendsto"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/imports/M-Core/atk-kernel/ATK/Indeterminacy.lean",
+          "fragments": [
+            "\n#print axioms ATK.Indeterminacy.Ponto.germe_mul\n#print axioms ATK.Indeterminacy.Ponto.germe_div",
+            "#print axioms ATK.Indeterminacy.exp_sub_one_div_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_tendsto"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Lunar-Hive/blob/d6266374fefa1729f5603872a54c0bbbb8979d9b/codex-indeterminacy/indeterminacy_models/numeric_indeterminacy.md",
+          "fragments": [
+            "\nExplores the connection between numeric indeterminacy (especially 0/0) and symbolic/linguistic indeterminacy in writing systems.\n",
+            "\n### Structural Indeterminacy\n- Is structure meaningful or accidental?"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Lunar-Hive/blob/d6266374fefa1729f5603872a54c0bbbb8979d9b/codex-indeterminacy/indeterminacy_models/symbolic_indeterminacy.md",
+          "fragments": [
+            "# Symbolic Indeterminacy\n\n## Purpose",
+            "\nExplores symbolic indeterminacy as a theoretical framework for understanding undeciphered scripts and ambiguous symbolic systems.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Lunar-Hive/blob/d6266374fefa1729f5603872a54c0bbbb8979d9b/codex-indeterminacy/indeterminacy_models/linguistic_indeterminacy.md",
+          "fragments": [
+            "# Linguistic Indeterminacy\n\n## Purpose",
+            "\nExamines linguistic indeterminacy specifically—how language-related ambiguity affects interpretation of undeciphered scripts.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/branches/M-Core/atk_discovery-20261024/atk-kernel/ATK/Indeterminacy.lean",
+          "fragments": [
+            "\n#print axioms ATK.Indeterminacy.Ponto.germe_mul\n#print axioms ATK.Indeterminacy.Ponto.germe_div",
+            "#print axioms ATK.Indeterminacy.exp_sub_one_div_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_tendsto"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/branches/M-Core/atk_fracoes-caudas-20261104/atk-kernel/ATK/Indeterminacy.lean",
+          "fragments": [
+            "\n#print axioms ATK.Indeterminacy.Ponto.germe_mul\n#print axioms ATK.Indeterminacy.Ponto.germe_div",
+            "#print axioms ATK.Indeterminacy.exp_sub_one_div_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_tendsto"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/branches/M-Core/atk_language-audit-20261015/atk-kernel/ATK/Indeterminacy.lean",
+          "fragments": [
+            "\n#print axioms ATK.Indeterminacy.Ponto.germe_mul\n#print axioms ATK.Indeterminacy.Ponto.germe_div",
+            "#print axioms ATK.Indeterminacy.exp_sub_one_div_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_tendsto"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/branches/M-Core/atk_b4-m2d2-reducao-20261015/atk-kernel/ATK/Indeterminacy.lean",
+          "fragments": [
+            "\n#print axioms ATK.Indeterminacy.Ponto.germe_mul\n#print axioms ATK.Indeterminacy.Ponto.germe_div",
+            "#print axioms ATK.Indeterminacy.exp_sub_one_div_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_tendsto"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/branches/M-Core/atk_beal-442-fermat42-20261013/atk-kernel/ATK/Indeterminacy.lean",
+          "fragments": [
+            "\n#print axioms ATK.Indeterminacy.Ponto.germe_mul\n#print axioms ATK.Indeterminacy.Ponto.germe_div",
+            "#print axioms ATK.Indeterminacy.exp_sub_one_div_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_tendsto"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/branches/M-Core/atk_reducoes-externas-20261015/atk-kernel/ATK/Indeterminacy.lean",
+          "fragments": [
+            "\n#print axioms ATK.Indeterminacy.Ponto.germe_mul\n#print axioms ATK.Indeterminacy.Ponto.germe_div",
+            "#print axioms ATK.Indeterminacy.exp_sub_one_div_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_tendsto"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/branches/M-Core/atk_cook-levin-janela-20261014/atk-kernel/ATK/Indeterminacy.lean",
+          "fragments": [
+            "\n#print axioms ATK.Indeterminacy.Ponto.germe_mul\n#print axioms ATK.Indeterminacy.Ponto.germe_div",
+            "#print axioms ATK.Indeterminacy.exp_sub_one_div_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_tendsto"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/branches/M-Core/atk_rh-logderiv-bridge-20261023/atk-kernel/ATK/Indeterminacy.lean",
+          "fragments": [
+            "\n#print axioms ATK.Indeterminacy.Ponto.germe_mul\n#print axioms ATK.Indeterminacy.Ponto.germe_div",
+            "#print axioms ATK.Indeterminacy.exp_sub_one_div_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_tendsto"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/branches/M-Core/claude_atk-protocol-setup-wzeajl/atk-kernel/ATK/Indeterminacy.lean",
+          "fragments": [
+            "\n#print axioms ATK.Indeterminacy.Ponto.germe_mul\n#print axioms ATK.Indeterminacy.Ponto.germe_div",
+            "#print axioms ATK.Indeterminacy.exp_sub_one_div_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_tendsto"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/branches/M-Core/atk_ym-wilson-loop-area-law-20261019/atk-kernel/ATK/Indeterminacy.lean",
+          "fragments": [
+            "\n#print axioms ATK.Indeterminacy.Ponto.germe_mul\n#print axioms ATK.Indeterminacy.Ponto.germe_div",
+            "#print axioms ATK.Indeterminacy.exp_sub_one_div_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_tendsto"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Lunar-Hive/blob/d6266374fefa1729f5603872a54c0bbbb8979d9b/codex-indeterminacy/SCOPE.md",
+          "fragments": [
+            "\nThis document explicitly defines what is included and excluded from the Codex Indeterminacy repository.\n",
+            "✅ **Multiple interpretations** - alternative readings and rejected paths  \n✅ **Indeterminacy models** - theoretical frameworks for ambiguity  \n✅ **Open questions** - unresolved symbols and paradoxical cases  "
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Lunar-Hive/blob/d6266374fefa1729f5603872a54c0bbbb8979d9b/codex-indeterminacy/README.md",
+          "fragments": [
+            "# 📘 CODEX INDETERMINACY\n\n**Symbolic · Linguistic · Structural Indeterminacy Repository**\n\nCodex Indeterminacy documents symbols, scripts, and phonetic structures as indeterminate systems — mapping possibilities, not asserting translations.\n\n## What This Is"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/branches/M-Core/atk_o1-hypothetical-formalization-20261019/atk-kernel/ATK/Indeterminacy.lean",
+          "fragments": [
+            "\n#print axioms ATK.Indeterminacy.Ponto.germe_mul\n#print axioms ATK.Indeterminacy.Ponto.germe_div",
+            "#print axioms ATK.Indeterminacy.exp_sub_one_div_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_mede\n#print axioms ATK.Indeterminacy.zero_pow_zero_tendsto"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/mvei/branches/m-core-p-vs-np/brain_ainum-indeterminacy-constant-v1/README.md",
+          "fragments": [
+            "# m-core-p-vs-np — branch `brain/ainum-indeterminacy-constant-v1`\n\nLean sources from the branch `brain/ainum-indeterminacy-constant-v1` of the private repository `ShantiDraconis/m-core-p-vs-np`, commit `4bc9b0e4f0b99fff98dd2254b8a3bf87b291c096` (2026-09-21T22:43:07+01:00), that hold theorems found only on branches (no default branch of any repository has a theorem with the same name). Published here: the files with the theorems the kernel closed, the local files they import and the Lake files of their project.\n\n* Branch state: parada (not in the default branch).\n* Theorems only on branches, in this branch: 4 — closed 4, conditional 0, open 0, proof error 0, not reached 0, no result 0.\n* History: 5 commit(s) of this branch that are not in the default branch, with date and subject, in `certificate.json`."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Lunar-Hive/blob/d6266374fefa1729f5603872a54c0bbbb8979d9b/codex-indeterminacy/STATUS.md",
+          "fragments": [
+            "- To offer final historical truth\n\n**This repository does claim:**\n- To explore symbolic indeterminacy rigorously\n- To maintain multiple hypotheses transparently\n- To document process and alternatives\n- To operate within epistemic limits"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Elyon-Public-Proof/blob/435b7d44574a904f8b8bf77baed0d74be6970b4d/audit/historical-workflows/final-fail-indeterminacy-core-v1.yml",
+          "fragments": [
+            "name: FINAL_FAIL Fundamental Indeterminacy Core v1\n\non:",
+            "    branches:\n      - attack/final-fail-indeterminacy-core-v1-20260921\n  pull_request:"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/8236562b16ddf66d289308c8fa297a35e9f8dcda/atk-kernel/ATK/IndeterminacyStates.lean",
+          "fragments": [
+            "\nExtensão de `ATK.Indeterminacy` seguindo a proposta: `I = 0/0` é apenas **uma face** de uma\nestrutura maior de estados. Um quociente `f/g` é classificado pelo comportamento no limite:",
+            "\nopen ATK.Indeterminacy\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Elyon-Public-Proof/blob/435b7d44574a904f8b8bf77baed0d74be6970b4d/lean/MCore/FinalFail/FundamentalIndeterminacy.lean",
+          "fragments": [
+            "\n/-- Fundamental indeterminacy is structural branching, not a numeric value for 0/0. -/\ndef FundamentalIndeterminacy (R : ResolvedCenter) : Prop :=",
+            "\ntheorem fundamental_indeterminacy_not_determined\n    {R : ResolvedCenter}"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Lunar-Hive/blob/d6266374fefa1729f5603872a54c0bbbb8979d9b/codex-indeterminacy/media/video_index.md",
+          "fragments": [
+            "\nIndex of video content related to Codex Indeterminacy, symbolic analysis, and undeciphered scripts.\n",
+            "### Educational Content\n- Introduction to symbolic indeterminacy\n- Overview of undeciphered scripts"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/imports/M-Core/atk-kernel/ATK/IndeterminacyStates.lean",
+          "fragments": [
+            "\nExtensão de `ATK.Indeterminacy` seguindo a proposta: `I = 0/0` é apenas **uma face** de uma\nestrutura maior de estados. Um quociente `f/g` é classificado pelo comportamento no limite:",
+            "\nopen ATK.Indeterminacy\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Lunar-Hive/blob/d6266374fefa1729f5603872a54c0bbbb8979d9b/codex-indeterminacy/symbols/numeric_symbols.md",
+          "fragments": [
+            "\n## Numeric Indeterminacy and 0/0\n",
+            "\n**Connection to 0/0 indeterminacy:**\n- Zero/zero represents fundamental indeterminacy"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Lunar-Hive/blob/d6266374fefa1729f5603872a54c0bbbb8979d9b/codex-indeterminacy/methodology/principles.md",
+          "fragments": [
+            "\n### 1. Indeterminacy as Foundation\nSymbolic and linguistic systems, especially undeciphered ones, contain inherent ambiguity. This ambiguity is not a problem to solve but a reality to document and explore.",
+            "---\n\n*These principles guide all work in the Codex Indeterminacy.*"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/imports/M-Core/lean/MCore/FinalFail/FundamentalIndeterminacy.lean",
+          "fragments": [
+            "\n/-- Fundamental indeterminacy is structural branching, not a numeric value for 0/0. -/\ndef FundamentalIndeterminacy (R : ResolvedCenter) : Prop :=",
+            "\ntheorem fundamental_indeterminacy_not_determined\n    {R : ResolvedCenter}"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/indeterminate-collapse-core/blob/c2faccb496e6f2023be7706ee261e9d17af5a159/README.md",
+          "fragments": [
+            "- **A meta-mathematical object** that exists outside classical ZFC set theory\n- **A formal symbol** representing structural indeterminacy in unsolved problems\n- **A mapping principle** that unifies patterns across mathematics, physics, and computation",
+            "- `I` represents the **collapse point** where known formal structures meet unknown parameters\n- `I` is **invariant** across different manifestations of indeterminacy\n- `I` is **not a number**, not a limit, not a hyperreal, and not a probability"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/navier-stokes-critical-barrier-audit/blob/3904224e49f7b2256d56ce19a5e11e7ddc93f524/TIMELINE.md",
+          "fragments": [
+            "\n## 2024-03-12T05:06:48Z — symbolic indeterminacy ancestor\n",
+            "\nContinuation of symbolic-indeterminacy reasoning and a reconstructed universal-equation stage. See `audit/16_chat_provenance_ledger.md`.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/mvei-formal-public/blob/4776e29fe3db431657195f2d376145e1b23859ca/mvei/branches/continuum-fields-indeterminacy/copilot_expand-continuum-fields-analysis/README.md",
+          "fragments": [
+            "# continuum-fields-indeterminacy — branch `copilot/expand-continuum-fields-analysis`\n\nLean sources from the branch `copilot/expand-continuum-fields-analysis` of the private repository `ShantiDraconis/continuum-fields-indeterminacy`, commit `0e7def429958fcc4d3e631bcac123eaf9e4e03a2` (2026-02-04T18:47:08+00:00), that hold theorems found only on branches (no default branch of any repository has a theorem with the same name). Published here: the files with the theorems the kernel closed, the local files they import and the Lake files of their project.\n\n* Branch state: parada (not in the default branch).\n* Theorems only on branches, in this branch: 4 — closed 1, conditional 0, open 3, proof error 0, not reached 0, no result 0.\n* History: 5 commit(s) of this branch that are not in the default branch, with date and subject, in `certificate.json`."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/S5-Core-Private/blob/9254e270227373862de35d0f7dea3e6b1a757768/_ecosystem.md",
+          "fragments": [
+            "1. [The Algebra of the Indeterminate](https://amazon.com/dp/PLACEHOLDER1) - Cap. 7\n2. [Urban Architecture Under Indeterminacy](https://amazon.com/dp/PLACEHOLDER5) - Cap. 2-3\n",
+            "#### quantum_urban_model/\n**Livro Base**: [Urban Architecture Under Indeterminacy](https://amazon.com/dp/PLACEHOLDER5)\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Elyon-Public-Proof/blob/435b7d44574a904f8b8bf77baed0d74be6970b4d/EXPORTS/README.md",
+          "fragments": [
+            "\n`EXPORTS/MCORE_READONLY_INTERFACE_V1.json`\n\nThe manifest pins the certified indeterminacy/HARD core and exposes only a small\nallowlist of definitions and proved invariants. Problem-specific attack modules,\nworkflow control, repository mutation, proof promotion, and FINAL_PROOF state are\noutside the interface."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/branches/M-Core/atk_discovery-20261024/atk-kernel/ATK/IndeterminacyStates.lean",
+          "fragments": [
+            "\nExtensão de `ATK.Indeterminacy` seguindo a proposta: `I = 0/0` é apenas **uma face** de uma\nestrutura maior de estados. Um quociente `f/g` é classificado pelo comportamento no limite:",
+            "\nopen ATK.Indeterminacy\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/S5-Core-Private/blob/9254e270227373862de35d0f7dea3e6b1a757768/mqc/INTEGRATION.md",
+          "fragments": [
+            "      ├── PrimordialArch.lean   # Núcleo Arquitetônico-Primordial\n      └── Indeterminacy.lean    # Teoria I=0/0\n```",
+            "  density : Real\n  indeterminacy : Real\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/S5-Core-Private/blob/9254e270227373862de35d0f7dea3e6b1a757768/Projects/README.md",
+          "fragments": [
+            "- \"The Algebra of the Indeterminate\" - Conceito de I=0/0\n- \"Urban Architecture Under Indeterminacy\" - Aplicações urbanas\n",
+            "\n**Base Teórica**: \"Urban Architecture Under Indeterminacy\"  \n📖 [Amazon Link](https://amazon.com/dp/PLACEHOLDER5)"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/The-Algebra-of-Ideterminate-I/blob/3a4ab9aee98067c67cf41164ef237a4c7cc6281e/examples/README.md",
+          "fragments": [
+            "\n# Check for indeterminacy\nif is_indeterminate(result):",
+            "- I × I = I (multiplicative self-consistency)\n- I - I = I (subtraction indeterminacy)\n- I / I = I (division indeterminacy)"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/8236562b16ddf66d289308c8fa297a35e9f8dcda/RELATORIO_HONESTO.md",
+          "fragments": [
+            "\nEm `ATK/Indeterminacy.lean`, seção 4 (Belnap–Dunn), `Quatro` é o par (evidência positiva,\nevidência negativa), `B = ⟨true, true⟩` e `nao` troca as componentes:",
+            "\n* `ATK.Indeterminacy.Quatro.nao_B : nao B = B := rfl`: **`B` é o ponto fixo da negação**. A\n  equação \"open = nao closed\" só é satisfeita com os dois lados iguais quando ambos estão em `B`."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/meta-mathematics-indeterminate-I/blob/a257cb5ea43beaa57d3ae32fbc9278bb560c9718/README.md",
+          "fragments": [
+            "> **Escopo da certificação:** `GREEN_FROZEN` registra que os checks listados passaram para este snapshot de código. Não certifica consistência do sistema, validade de sua interpretação matemática, revisão externa, nem uma solução de problema em aberto. Os rótulos G1–G4 são gates internos do projeto; o próprio README mantém a ponte de Navier–Stokes aberta.\n\n\nThis repository formalizes a typed mathematics of indeterminacy in Lean 4.\n\nThe canonical `I` is an **indeterminate value** generated by the formal zero-over-zero expression\ninside a new three-state domain. Ordinary division in `ℝ` and `ℂ` is not redefined."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/S5-Core-Private/blob/9254e270227373862de35d0f7dea3e6b1a757768/mqc/nucleos/README.md",
+          "fragments": [
+            "  flow : Real → Real\n  indeterminacy : Real\n  ",
+            "  ∀ (city : UrbanQuantumState),\n    city.indeterminacy = 0 / 0 → city.inCollapse\n```"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/branches/m-core-p-vs-np/brain_ainum-indeterminacy-constant-v1/audit/AINUMIndeterminacy.lean",
+          "fragments": [
+            "\ntheorem indeterminacy_blocks_auto_orientation :\n    canAutoOrient IndeterminacyConstant = false := rfl",
+            "\n#print axioms MCore.AINUM.indeterminacy_blocks_auto_orientation\n#print axioms MCore.AINUM.genuine_middle_branches_exclusive"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/indeterminate-collapse-core/blob/c2faccb496e6f2023be7706ee261e9d17af5a159/relations/to_ZFC.md",
+          "fragments": [
+            "\n#### 3. Indeterminacy is Not an Object in ZFC\n",
+            "- \"Unknown-ness\" as a value\n- \"Indeterminacy\" as a mathematical entity\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/S5-Core-Private/blob/9254e270227373862de35d0f7dea3e6b1a757768/mqc/projects/README.md",
+          "fragments": [
+            "```python\n# Exemplo de código\nclass QuantumCity:\n    def __init__(self, initial_population, indeterminacy=0.1):\n        self.population = initial_population\n        self.indeterminacy = indeterminacy\n        self.state = \"stable\""
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/branches/M-Core/atk_language-audit-20261015/atk-kernel/ATK/IndeterminacyStates.lean",
+          "fragments": [
+            "\nExtensão de `ATK.Indeterminacy` seguindo a proposta: `I = 0/0` é apenas **uma face** de uma\nestrutura maior de estados. Um quociente `f/g` é classificado pelo comportamento no limite:",
+            "\nopen ATK.Indeterminacy\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/branches/M-Core/atk_fracoes-caudas-20261104/atk-kernel/ATK/IndeterminacyStates.lean",
+          "fragments": [
+            "\nExtensão de `ATK.Indeterminacy` seguindo a proposta: `I = 0/0` é apenas **uma face** de uma\nestrutura maior de estados. Um quociente `f/g` é classificado pelo comportamento no limite:",
+            "\nopen ATK.Indeterminacy\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/8236562b16ddf66d289308c8fa297a35e9f8dcda/FINAL_CLOSURE_REPORT.md",
+          "fragments": [
+            "GREEN:\n- relational `FailAt` is equivalent to induced-center `FundamentalIndeterminacy`/`IFail`;\n- relational `DeterminedAt` is equivalent to induced-center `CenterDetermined`.",
+            "- relation-level HARD → `ClosedCenterHard`;\n- explicit typed Phi3/numeric-indeterminacy → structural-`IFail` adapter.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Elyon-Public-Proof/blob/435b7d44574a904f8b8bf77baed0d74be6970b4d/FINAL_CLOSURE_REPORT.md",
+          "fragments": [
+            "GREEN:\n- relational `FailAt` is equivalent to induced-center `FundamentalIndeterminacy`/`IFail`;\n- relational `DeterminedAt` is equivalent to induced-center `CenterDetermined`.",
+            "- relation-level HARD → `ClosedCenterHard`;\n- explicit typed Phi3/numeric-indeterminacy → structural-`IFail` adapter.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/d0a567df948494b8139c8de1d120f83372b6bc1f/branches/M-Core/atk_b4-m2d2-reducao-20261015/atk-kernel/ATK/IndeterminacyStates.lean",
+          "fragments": [
+            "\nExtensão de `ATK.Indeterminacy` seguindo a proposta: `I = 0/0` é apenas **uma face** de uma\nestrutura maior de estados. Um quociente `f/g` é classificado pelo comportamento no limite:",
+            "\nopen ATK.Indeterminacy\n"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "MCNF",
+      "hits": [
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/MCNF/README.md",
+          "fragments": [
+            "# MCNF\n\nIndexed families NULL, None, Undefined, NaN, sorry and admit as distinct semantic objects, never proof witnesses. Define operations and consistency before asserting laws.\n\nStatus: research scope; not a certified proof."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/MCNF/Semantics.md",
+          "fragments": [
+            "# MCNF research definitions\nStatus: proposed semantics, not a certified numerical extension.\nDistinguish zero, NULL, None, Undefined, NaN, infinity and indexed generalized indeterminacies. Each proposed class requires a carrier, equality, operations with domains, embedding of classical numbers where applicable, and a consistency model. Missing or invalid values are not automatically zero. A residual must have a specified codomain and a proved relation to the target proposition. No new axioms are assumed for classical RH."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/8236562b16ddf66d289308c8fa297a35e9f8dcda/atk-kernel/ATK/MCNFFalta.lean",
+          "fragments": [
+            "\nnamespace ATK.MCNF\n",
+            "\nend ATK.MCNF\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/Problems/Riemann/MCNFFamilyElimination.md",
+          "fragments": [
+            "# MCNF family elimination and the Riemann hypothesis\n\nTiago Fagliari — Shanti Draconis / M-Core",
+            "\nM-Core commit 43000a9c32f26d8c22da1accce20c53384cecb67, atk-kernel/ATK/MCNFFalta.lean and MCNFParameterRecovery.lean. The former defines typed admissible families, refinement, complete exclusion, strict_cycle and proof evidence. The latter proves parameter recovery and residual lower bounds.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/8236562b16ddf66d289308c8fa297a35e9f8dcda/atk-kernel/ATK/MCNFParameterRecovery.lean",
+          "fragments": [
+            "\nnamespace ATK.MCNF\n",
+            "\nend ATK.MCNF\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/Problems/Riemann/SU210-MCNFCoefficientFibers.md",
+          "fragments": [
+            "# SU210 — MCNF admissible coefficient fibers\nDefine E_N(c)=||chi-sum c_k rho_k||² and F_(N,epsilon)={c in R^N:E_N(c)<=epsilon²}. This is a typed admissible family, not an extra field element. For positive definite Gram G, E_N(c)=D_N+(c-c*)^T G(c-c*), c*=G^-1 b. Hence the fiber is empty iff epsilon²<D_N, singleton at equality, ellipsoid above. Singular case uses pseudoinverse and kernel directions. Zero padding embeds each fiber into the next dimension; decreasing tolerance refines fibers within fixed dimension. For epsilon_j=2^-j, existence of N_j and a witness in every fiber is equivalent to RH by BD. NULL/None/Undefined/NaN tags distinguish absent witness, unassigned parameter, undefined operation and invalid numerical output; none provides a witness. In a nonstandard enlargement, existence of hyperfinite N and hyperreal coefficients with infinitesimal E is equivalent to RH (transfer of finite approximation statement; converse by transfer for each standard tolerance). Merely infinite N or infinitesimal pointwise residual does not imply infinitesimal integral. Uniform integrability sufficient for the balanced construction: if |A_m|<=C m^theta uniformly in N and m>N, theta<1/2, then E<=C² sum_(m>N) m^(2theta-2)<=C² N^(2theta-1)/(1-2theta). This is a target, not established for Mobius coefficients. No Lean run. FINAL_ROOT 0/1."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/Problems/Riemann/SU201-ArithmeticOperatorMCNF.md",
+          "fragments": [
+            "# SU201 — Arithmetic companion operator and MCNF semantic interface\nLet F(w)=xi(1/2+sqrt(w))=sum a_k w^k, entire by evenness, and Q_N(u)=sum_{k=0}^N a_k u^(2k). Q_N converges locally uniformly to xi(1/2+u). For a_N !=0, normalize Q_N to monic degree d=2N with coefficients c_j. On C^d define companion C_N e_j=e_{j+1} for j<d-1 and C_N e_{d-1}=-sum c_j e_j (indices 0..d-1). Its characteristic polynomial is Q_N/a_N. This constructs an arithmetic operator independently of RH, with exact zero/eigenvalue correspondence.\nDefine S_N=(C_N-C_N*)/2, E_N=(C_N+C_N*)/2. S_N skew-adjoint, E_N self-adjoint, |Re lambda|<=||E_N||. However for N>=2, <E_N e_0,e_1>=1/2 (C_N e_1=e_2), so ||E_N||>=1/2. The canonical Euclidean companion cannot satisfy the vanishing-defect sufficient criterion. Similarity changes the norm and may be investigated, but no successful metric is established.",
+            "Alternative local criterion: for each compact K, sup of |Re lambda| over eigenvalues in K tends to zero (empty supremum defined as zero for nonnegative values). By Rouche this implies RH; conversely RH implies it by compactness and local uniform convergence. It is an equivalent obligation, not a proof.\nMCNF typed interface: exact values in C; admissible families subsets of C; approximate zero family {u: |Q_N(u)|<=epsilon}; exact zero fiber epsilon=0; refinement by intersection; transport by image; correlated operations via joint admissible sets, not independent Cartesian products unless independence is justified. Empty set represents incompatibility; unknown information is a separate tag, not empty. Undefined operations use partial maps (Option); NaN, NULL and None remain tagged semantic states, not field elements. Proof holes are proof status, not numbers. Hyperreal standard part is a partial map on finite elements in a separately specified nonstandard extension. Laws: intersection associative/commutative/idempotent; image preserves unions and is monotone; image of intersection is contained in intersection of images; exact fibers nested in approximate fibers. For nonnegative epsilon tending to zero, intersection of all residual fibers equals exact fiber for a fixed function. Changing functions requires uniform convergence and compactness. Quartet reflection preserves Q_N zero set since Q_N even with real coefficients.\nThis establishes a concrete arithmetic operator and a no-go bound for its naive metric. Universal exclusion, independent vanishing defect and Lean verification remain open. No claim that semantic tags form a field or that physical analogies prove RH."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/Formalization/Riemann/Recovered/Archive/MCNFFalta.lean.txt",
+          "fragments": [
+            "\nnamespace ATK.MCNF\n",
+            "\nend ATK.MCNF\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/Formalization/Riemann/Recovered/Archive/MCNFParameterRecovery.lean.txt",
+          "fragments": [
+            "\nnamespace ATK.MCNF\n",
+            "\nend ATK.MCNF\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/THEOREM_INDEX.md",
+          "fragments": [
+            "# Theorem index\nMCNF-R01: finite nonnegative residual sum convergence — elementary written proof in ResidualTheory.\nMCNF-R02: perturbed uniform contraction — elementary written proof in ResidualTheory.\nMCNF-R03: problem-specific residual operators — OPEN.\nFormal certification: not performed."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/PUBLICATION_INDEX.md",
+          "fragments": [
+            "- [GRH/README.md](GRH/README.md)\n- [Hodge/README.md](Hodge/README.md)\n- [LogicalCompression/README.md](LogicalCompression/README.md)\n- [MCNF/README.md](MCNF/README.md)\n- [MCNF/Semantics.md](MCNF/Semantics.md)\n- [Manuscripts/README.md](Manuscripts/README.md)\n- [NavierStokes/README.md](NavierStokes/README.md)"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/8236562b16ddf66d289308c8fa297a35e9f8dcda/docs/INTERNAL_MATHEMATICAL_CLOSURE.md",
+          "fragments": [
+            "Mathematical closure is independent of prior publication, peer approval, community acceptance, prize recognition and novelty. Reuse, reprove, formalize and compose known and original theorems with exact attribution. Do not wait for a third party to discover a result.\n\nPaper proof, rigorous finite computation, conditional theorem and kernel-verified unconditional endpoint are distinct evidence types. Internal VERIFIED/PASS_CLOSED and FINAL_ROOT retain all existing terminal-gate checks: actual proof terms, exact statement, faithful models, dependency/axiom audit, consistency and replay. Refutation requires an equally rigorous certificate. No administrative label, missing-value object, empty search result or equivalence alone produces a proof.\n\nMCNF Falta, NULL, None, Undefined, NaN, Etc and ProofHole are typed, parameterized mathematical families, not interchangeable real numbers or proof terms. Refinement, joint constraints, valuations, elimination, exact interval arithmetic and transport may derive missing parameters. An actual witness or proof must be extracted before discharging a producer. A singleton of candidates needs existence evidence; an empty candidate set proves exclusion only if the candidate space faithfully covers the target.\n\nExternal award and publication requirements are independent of internal closure and remain outside project control."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/ResidualTheory/ResearchScope.md",
+          "fragments": [
+            "# Residual research scope and evidence correction\nMCNF-C denotes convergence-to-zero investigations; MCNF-S denotes separation and obstruction investigations. These are proposed categories, not universal theorems. For RH the exact squared residual has only two terms, central error and tail A²; extra semantic penalties are not part of that identity. MCNF-R01 and R02 are elementary classical lemmas. MCNF-R03 is a research program requiring explicit spaces, operators and independently proved estimates. RH terminal certification 0/1; counts of formal identities are not percentages of a proof. P vs NP and Yang–Mills require appropriate lower-bound or existence arguments, Beal exclusion of primitive solutions; no universal numerical gap is assumed. Hodge and BSD require their exact classical statements."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/ResidualTheory/DyadicToyModel.md",
+          "fragments": [
+            "# MCNF-R04 — Explicit dyadic approximation\nStatus: PROVED_IN_TEXT, classical model; not kernel certified.\nFor f in H¹(0,1), let P_j be the orthogonal projection onto piecewise constants on intervals of length 2^{-j}, given by interval averages. The Poincaré–Wirtinger inequality on each interval gives ||f-P_j f||² ≤ 4^{-j}||f'||²/π² after summing. Hence the residual tends to zero. The majorant contracts by 1/4; the actual residual need not contract by that factor. For f(x)=x, direct integration gives ||f-P_j f||²=4^{-j}/12, so the actual ratio is exactly 1/4 in this example. This proof does not transfer to the Báez–Duarte spaces without an independent approximation estimate. No novelty or RH proof is claimed."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/ResidualTheory/ScopeCorrection.md",
+          "fragments": [
+            "# Residual theory: scope correction\nMCNF-R01 and R02 are elementary classical lemmas, not originality claims. MCNF-R03 is a research program. A six-component exact decomposition requires explicit nonnegative terms and proof of equality without double counting. For RH the exact decomposition is residualSq = integral over (0,1) + |Σ c_k/k|². No extra semantic penalties are part of this classical norm. Distinguish approximation-to-zero, positive separation, nonexistence and obstruction problems. P vs NP requires a classical complexity lower bound, Beal excludes primitive solutions, Yang–Mills requires existence and positive mass gap, Hodge and BSD require their exact classical statements. No universal numerical gap is asserted."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/Problems/Riemann/Book/MASTER.md",
+          "fragments": [
+            "Research edition; FINAL_ROOT 0/1.\n\n## Parts\n1. MCNF foundations and family elimination.\n2. CEZ, toroidal geometry and quartet discriminants.\n3. Baez–Duarte residual energy and Gram projections.\n4. [Interval moments](../Papers/01-IntervalMoments.md)."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/Problems/Riemann/MinimalExternalZero.md",
+          "fragments": [
+            "# Minimal external zero: MCNF descent frontier\n\nAssume the classical RH fails and let E be the nontrivial off-critical zeros. Choose any s0 in E. The nontrivial zeros with |Im s| <= |Im s0| form a finite set: they lie in a compact rectangle, and the completed xi function is entire and not identically zero. The intersection with E is nonempty and finite, so |Im s| attains its minimum on E. Functional equation and conjugation preserve absolute height, so their orbit cannot provide strict descent. A sufficient new analytic lemma is: for every s in E there exists t in E with |Im t| < |Im s|. This contradicts the attained minimum and implies RH. Unlike descent on floor(|Im s|), it allows decreases within the same integer band. The lemma is equivalent to RH by vacuity in the reverse direction and remains unproved. No new Lean audit. Historical dependencies: ATK.CEZ.externos_em_pares, ATK.FechamentoO1 finite-zero lemmas, ATK.Projetores.descida. Independent terminal 0/1."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/Problems/Riemann/SU203-WeightedMetricBridge.md",
+          "fragments": [
+            "# SU203 — Weighted metric spectral bridge and terminal obligations\nFor arithmetic companion C_N, let G_N be positive definite Hermitian. If -2e_N G_N <= C_N* G_N+G_N C_N <= 2e_N G_N in Loewner order, then for any eigenvector v with eigenvalue lambda, evaluation on v gives |Re lambda|<=e_N. Proof uses v*G_N v>0. Conversely for any finite matrix and e strictly larger than max |Re lambda|, Jordan similarity and diagonal scaling make nilpotent superdiagonal entries arbitrarily small; the transformed Hermitian part has norm <=e. Pulling back the Euclidean metric yields G. Thus existence of such metrics with vanishing e_N is not an independent proof of spectral concentration. Global metric bound is stronger than the local compact criterion of SU200; roots escaping to infinity may obstruct it. A local invariant spectral subspace version suffices but must be constructed without assuming RH.\nRemaining: (1) arithmetic metric or alternative local invariant subspace producer; (2) independent vanishing defect bound; (3) local uniform convergence and Rouche transport formalization; (4) typed MCNF operations and laws Lean integration; (5) kernel axiom audit and terminal theorem without RH premises. Historical Horizon Prime model supplies a comparison law, not the metric producer. No new deployment or Lean certification."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/Problems/Riemann/SU211-ExactCoefficientRecovery.md",
+          "fragments": [
+            "# SU211 — Exact MCNF coefficient recovery and remaining limit\nLet T_N:R^N->H map coefficients to sum c_k rho_k. G=T* T and b=T* chi. ker G=ker T since c^T G c=||Tc||². For z in ker G, z^T b=<Tz,chi>=0, so b lies in range G. Thus c*=G^dagger b solves Gc=b; all minimizers are c*+ker G, with unique minimum Euclidean norm representative c*. E(c)=D_N+||T(c-c*)||² and D_N=1-b^T G^dagger b. These identities close finite coefficient recovery even for singular Gram matrices. For nested V_N, projections converge strongly to projection onto V=closure(union V_N): for M>=N, ||P_M chi-P_N chi||²=D_N-D_M, so Cauchy; limit belongs to V and residual is orthogonal to each V_N, hence V. Therefore D_inf=||chi-P_V chi||². The missing assertion chi in V is precisely BD/RH. MCNF tags cannot imply membership. No independent vanishing bound or Lean run. FINAL_ROOT 0/1."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/Problems/Riemann/Book/Volume-III-LeanTerminalAudit.md",
+          "fragments": [
+            "\n/-- MCNF strict-cycle elimination for any covered bad configuration. -/\ntheorem eliminate_family {A : Type*} (bad : A → Prop) (d : A → ℝ)",
+            "  obtain ⟨q, hq, hc⟩ := cycle x hx\n  have hz := ATK.MCNF.strict_cycle (le_of_lt (positive x hx)) hq hc\n  exact (ne_of_gt (positive x hx)) hz"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/Formalization/Riemann/UnconditionalProof.lean",
+          "fragments": [
+            "\n/-- MCNF strict-cycle elimination for any covered bad configuration. -/\ntheorem eliminate_family {A : Type*} (bad : A → Prop) (d : A → ℝ)",
+            "  obtain ⟨q, hq, hc⟩ := cycle x hx\n  have hz := ATK.MCNF.strict_cycle (le_of_lt (positive x hx)) hq hc\n  exact (ne_of_gt (positive x hx)) hz"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/Problems/Riemann/Book/FINAL_ROOT.md",
+          "fragments": [
+            "\n## MCNF–CEZ and Jensen–Toeplitz extensions\n",
+            "# SU211 — Exact MCNF coefficient recovery and remaining limit\nLet T_N:R^N->H map coefficients to sum c_k rho_k. G=T* T and b=T* chi. ker G=ker T since c^T G c=||Tc||². For z in ker G, z^T b=<Tz,chi>=0, so b lies in range G. Thus c*=G^dagger b solves Gc=b; all minimizers are c*+ker G, with unique minimum Euclidean norm representative c*. E(c)=D_N+||T(c-c*)||² and D_N=1-b^T G^dagger b. These identities close finite coefficient recovery even for singular Gram matrices. For nested V_N, projections converge strongly to projection onto V=closure(union V_N): for M>=N, ||P_M chi-P_N chi||²=D_N-D_M, so Cauchy; limit belongs to V and residual is orthogonal to each V_N, hence V. Therefore D_inf=||chi-P_V chi||². The missing assertion chi in V is precisely BD/RH. MCNF tags cannot imply membership. No independent vanishing bound or Lean run. FINAL_ROOT 0/1.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/8236562b16ddf66d289308c8fa297a35e9f8dcda/docs/FINAL_ROOT_HISTORICAL_CONSOLIDATION_20261211.md",
+          "fragments": [
+            "Mathematical closure is independent of prior publication, peer approval, community acceptance, prize recognition and novelty. Reuse, reprove, formalize and compose known and original theorems with exact attribution. Do not wait for a third party to discover a result.\n\nPaper proof, rigorous finite computation, conditional theorem and kernel-verified unconditional endpoint are distinct evidence types. Internal VERIFIED/PASS_CLOSED and FINAL_ROOT retain all existing terminal-gate checks: actual proof terms, exact statement, faithful models, dependency/axiom audit, consistency and replay. Refutation requires an equally rigorous certificate. No administrative label, missing-value object, empty search result or equivalence alone produces a proof.\n\nMCNF Falta, NULL, None, Undefined, NaN, Etc and ProofHole are typed, parameterized mathematical families, not interchangeable real numbers or proof terms. Refinement, joint constraints, valuations, elimination, exact interval arithmetic and transport may derive missing parameters. An actual witness or proof must be extracted before discharging a producer. A singleton of candidates needs existence evidence; an empty candidate set proves exclusion only if the candidate space faithfully covers the target.\n\nExternal award and publication requirements are independent of internal closure and remain outside project control."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/Problems/Riemann/UnifiedResearchArticle.md",
+          "fragments": [
+            "Historical source: atk-riemann-public@fe83a2cc3b1106a0f0851c8844ef2e0bf25e29db, branches/m-core-riemann/atk_rh-material-recovery-20261007.\nStatus: research manuscript; unconditional producer OPEN; independent FINAL_ROOT 0/1.\n\n## MCNF–CEZ and Jensen–Toeplitz extensions\n\nThe external-zero family ZE is empty iff RH. Strict transverse contraction and well-founded descent are alternative sufficient conditions, not established producers. A hypothetical quartet ±a±ib gives the quadratic in w=z² with discriminant −16a²b². The historical ATK.ClosedMath.Jensen.rh_iff_Theta identifies RH with all zeros of Theta being negative real. For ordinary Taylor coefficients a_n, the Pólya-frequency criterion (Edrei) gives a sufficient condition: every finite minor of (a_{j-i}) is nonnegative, with a_k=0 for k<0. Entirety removes poles from the Edrei representation. The factorial-normalized coefficients gamma_n=n!a_n instead enter Jensen polynomials. The historical theorem tp_a_nao_passa_gamma exhibits (1+X)^3: the order-three minor is 10 for a and −3 for gamma. Thus total positivity cannot be transported through factorial normalization. The universal Toeplitz minor inequality for the actual Theta remains open; finite minors or moment log-convexity do not suffice. No independent RH claim.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/Problems/Riemann/Book/Volume-II-IndependentProducer.md",
+          "fragments": [
+            "\n## MCNF–CEZ and Jensen–Toeplitz extensions\n",
+            "## MinimalExternalZero.md\n# Minimal external zero: MCNF descent frontier\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/8236562b16ddf66d289308c8fa297a35e9f8dcda/docs/FINAL_ROOT_BRANCH_PAGINATION_006.json",
+          "fragments": [
+            "        \"branch\": \"research/mathlib-railway-cache-20261208\"\n      },\n      {\n        \"branch\": \"research/mcnf-explicit-producers\"\n      },\n      {\n        \"branch\": \"research/mcore-incremental-build-20261209\""
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/8236562b16ddf66d289308c8fa297a35e9f8dcda/atk-kernel/audits/port_v4_35_certificado.md",
+          "fragments": [
+            "| Toolchain | `leanprover/lean4:v4.35.0` |\n| Mathlib | `56a005855ea17e0b0958f73ec801ae140b0a1679` (a mesma do grh-lean) |\n| grh-lean | `lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207` (`subDir = \"grh\"`) |\n| Módulos do ATK compilados | 503/503 (`lake build`, 0 erros), incluindo MCNFFalta e MCNFParameterRecovery do main 43000a9c |\n| Arquivos auditados (diretórios do workflow) | 448/448 OK |\n| Teoremas esperados certificados | 8920/8920, só `propext`, `Classical.choice`, `Quot.sound` |\n| Fontes com `sorry`/`admit`/`axiom` | 0 |"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/8236562b16ddf66d289308c8fa297a35e9f8dcda/docs/FINAL_ROOT_BRANCH_PAGINATION_005.json",
+          "fragments": [
+            "        \"branch\": \"ci/lacunas-20261208\"\n      },\n      {\n        \"branch\": \"ci/mcnf-estados-20261208\"\n      },\n      {\n        \"branch\": \"ci/rh-replay-20261208\""
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/M-private/blob/4e421c2e14e5e4c45135a59e6b98840b2d9edb1e/universe/out/frontier_prose.json",
+          "fragments": [
+            "  \"line\": 371,\n  \"text\": \"theorem producer_of_mcnf_routes (h : ExternalCycle ∨ ExternalDescent) : Producer := by\"\n },",
+            "  \"line\": 371,\n  \"text\": \"theorem producer_of_mcnf_routes (h : ExternalCycle ∨ ExternalDescent) : Producer := by\"\n },"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/Problems/Riemann/SU191-ParameterRecoveryAudit.md",
+          "fragments": [
+            "# SU191 — Parameter recovery audit\nRecovered exact historical sources at M-Core@43000a9c32f26d8c22da1accce20c53384cecb67 under atk-kernel/ATK: MCNFParameterRecovery (blob 5a5d642ede4248f9db5dc8ceb92b1ab4c3d36637), MCNFFalta (e25876bb6d889483212d4d31d515ba9644c9dd12), Projetores (403784595806f2961fb327579f2b5441be9b58d2), GramExato (d125bd8c16bff1d905cac5fd1291e2ac4bb29d31), ProdutoresTN (4ddddbf711ace8fcdecce909955241543af0b575), ZeroClasses/LagariasHadamard (f441e4451fe8d12e0de43fe5ce55d5f12443ac54).\nFor real linear systems A x=e with 2x2 A, nonzero determinant gives unique Cramer recovery. If determinant zero and A nonzero, compatibility is equivalent to both augmented 2x2 minors vanishing; compatible systems have an affine line of solutions. If A=0, compatibility requires e=0, then every vector is a solution. This completes the rank classification for two linear parameters, not universal nonlinear recovery.\nFor a conjugate spectral pair a±ib, the original centered coordinates satisfy delta²=(sqrt(a²+b²)+a)/2 and gamma²=(sqrt(a²+b²)-a)/2, 2delta gamma=b. Thus the unordered symmetry orbit and absolute horizontal displacement are exactly recoverable, even when b=0. RH requires delta=0 for genuine nontrivial zeros, not merely recoverability.\nMCNFFalta.exclusion_of_complete_empty requires both coverage and emptiness; Projetores.descida requires an actual descending witness. GramExato.residual route needs uniform gain, and ProdutoresTN.kernel_of_rh and LagariasHadamard.Lg_pos explicitly assume RH. No independent global sign proof found.\nRailway deployment 07a7e743: logs at 2026-12-10 00:53:38 UTC confirm all 8908 files decompressed and cache executable 42/42 built. No SU187 or MillenniumLogicalAudit theorem marker observed. No new deployment."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/Problems/Riemann/SU190-GeneralizedZeroRecovery.md",
+          "fragments": [
+            "# SU190 — Generalized zero recovery\nIntegrates SU189 with historical ATK/MCNFFalta.lean and ATK/MCNFParameterRecovery.lean (M-Core@43000a9c32f26d8c22da1accce20c53384cecb67).\nFor analytic germs f,g at c, not identically zero, write f=(z-c)^m u, g=(z-c)^n v with u(c)v(c) != 0. Their quotient has order m-n: removable zero if m>n, nonzero limit u(c)/v(c) if m=n, pole if m<n. Identically zero denominator requires separate treatment. This resolves analytic 0/0 locally, not arbitrary limits.\nFor w=(s-1/2)^2, w-w0=(s-s0)(s+s0-1). At s0 != 1/2 the second factor is nonzero, so multiplicity of xi at s0 equals multiplicity of F at w0. At s0=1/2 the order doubles under pullback. No external zero can be discarded by changing its class.\nNULL, None, Undefined, NaN and proof holes are distinct tagged families, not classical real or complex numbers. Refinement of admissible sets may produce a unique witness only when existence and uniqueness are proved. Empty admissible sets do not provide witnesses. Asymptotic zero, interval containing zero, and exact zero are distinct. Other indeterminate forms require path/domain and rate information; no universal assigned value.\nOpen: unconditional exclusion of external xi zeros, global spectral sign, formalization and kernel audit of this chapter."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/mvei/branches/m-core-p-vs-np/atk_p02-lane4-terminal-densify-20261003/README.md",
+          "fragments": [
+            "\n| Theorem | File | State |\n|---|---|---|\n| `MCore.Real.PNPNTMTableauEncoding.evalNTMCNF_of_all_mem_true` | `lean/MCore/Real/PNPNTMTableauEncoding.lean`:5763 | fechado |\n| `P02.LANE4.AdvancedCertificateReuse.g21Pointwise_of_lowerBound` | `lean/P02/LANE4/AdvancedCertificateReuse.lean`:73 | fechado |\n| `P02.LANE4.AdvancedCertificateReuse.g21_closes_internal_endpoint` | `lean/P02/LANE4/AdvancedCertificateReuse.lean`:87 | fechado |\n| `P02.LANE4.AdvancedCertificateReuse.lowerBound_of_g21Pointwise` | `lean/P02/LANE4/AdvancedCertificateReuse.lean`:81 | fechado |"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/8236562b16ddf66d289308c8fa297a35e9f8dcda/atk-kernel/audits/port_v4_35_certificado.json",
+          "fragments": [
+            "   \"causa\": \"a lista de equivalências incluía fecha_O1, que é implicação (RotaO1 → RH), não ↔\",\n   \"correcao\": \"removida; a equivalência rotaO1_iff_rh continua na lista (98)\"\n  }\n ],\n \"metodo\": \"lake build ATK ATK.HerancaRH + 10 módulos fora do fecho de ATK.lean; os #print axioms vêm da elaboração do próprio build (logs reproduzidos pelo Lake) e são lidos por scripts/check_axioms.py e scripts/universal_green.py\",\n \"main_incorporado\": \"43000a9c (MCNFFalta e MCNFParameterRecovery: 8 teoremas, axiomas ⊆ padrão; o replay de kernel que estava pendente foi feito aqui)\"\n}"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/branches/m-core-p-vs-np/atk_p03-closure-repair-20261025/lean/MCore/Real/P03MaterialLaw.lean",
+          "fragments": [
+            "  deriving DecidableEq, Repr\n\n/-- A CNF is unsatisfiable when no Boolean assignment satisfies it. -/\ndef CNFUnsat (F : NTMCNF) : Prop :=\n  ∀ sigma : Assignment, evalNTMCNF sigma F = false\n\n/-- A CNF is satisfiable when some Boolean assignment satisfies it. -/"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/branches/m-core-p-vs-np/discovery_pnp-open-math-20261004/lean/MCore/Real/P03MaterialLaw.lean",
+          "fragments": [
+            "  deriving DecidableEq, Repr\n\n/-- A CNF is unsatisfiable when no Boolean assignment satisfies it. -/\ndef CNFUnsat (F : NTMCNF) : Prop :=\n  ∀ sigma : Assignment, evalNTMCNF sigma F = false\n\n/-- A CNF is satisfiable when some Boolean assignment satisfies it. -/"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/branches/m-core-p-vs-np/atk_p03-closure-repair-20261025/lean/MCore/Real/TableauTemplate.lean",
+          "fragments": [
+            "    (T : TableauTemplate M)\n    (x : BitString) : NTMCNF :=\n  ntmInitialCNF M x T.t",
+            "    (T : TableauTemplate M)\n    (x : BitString) : NTMCNF :=\n  ntmTransitionsCNF M x T.t"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/branches/m-core-p-vs-np/discovery_pnp-open-math-20261004/lean/MCore/Real/TableauTemplate.lean",
+          "fragments": [
+            "    (T : TableauTemplate M)\n    (x : BitString) : NTMCNF :=\n  ntmInitialCNF M x T.t",
+            "    (T : TableauTemplate M)\n    (x : BitString) : NTMCNF :=\n  ntmTransitionsCNF M x T.t"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/branches/m-core-p-vs-np/atk_p03-closure-repair-20261025/lean/MCore/Real/SourceRecovery.lean",
+          "fragments": [
+            "/-- Inverse of ntmCNFCircuit on its range. -/\ndef decodeNTMCNF : Circuit → Option NTMCNF\n  | .const true => some []",
+            "    (varAt : Option Bool → Nat)\n    (block : NTMCNF) : Option (Option Bool) :=\n  if block = ntmSetSymbolClauses [] varAt none then"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/branches/m-core-p-vs-np/atk_p03-closure-repair-20261025/lean/MCore/Real/P03ClosureOperators.lean",
+          "fragments": [
+            "    {x : BitString}\n    {t : Nat}\n    (core : ClauseUnsatCore M x t)\n    (block : NTMCNF) :\n    CoreTouches core block ↔\n      ∃ clause, clause ∈ core.clauses ∧ clause ∈ block := by\n  rfl"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/branches/m-core-p-vs-np/discovery_pnp-open-math-20261004/lean/MCore/Real/SourceRecovery.lean",
+          "fragments": [
+            "/-- Inverse of ntmCNFCircuit on its range. -/\ndef decodeNTMCNF : Circuit → Option NTMCNF\n  | .const true => some []",
+            "    (varAt : Option Bool → Nat)\n    (block : NTMCNF) : Option (Option Bool) :=\n  if block = ntmSetSymbolClauses [] varAt none then"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/branches/m-core-p-vs-np/atk_p03-closure-repair-20261025/lean/P02/LANE4/AUX/R4_PREFIX_MAXIMAL.lean",
+          "fragments": [
+            "open MCore.Real.PNPNTMTableauEncoding\n\n/-- Extract the maximal initial run of singleton clauses. -/\ndef singletonPrefix : NTMCNF → NTMCNF\n  | [] => []\n  | c :: cs =>\n      if c.length = 1 then"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/branches/m-core-p-vs-np/atk_p03-closure-repair-20261025/lean/P02/LANE4/AUX/R5_PAIR_INJECTIVE.lean",
+          "fragments": [
+            "The default value is irrelevant for the head block, which is nonempty. -/\ndef cnfFirstVar : NTMCNF → Nat\n  | [] => 0",
+            "  have hb := congrArg\n    (fun f : NTMCNF => (f.drop (M.stateCount + 1)).take 3) h\n  rw [boundedExecTableau_extract_head M x tx,"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/branches/m-core-p-vs-np/discovery_pnp-open-math-20261004/lean/MCore/Real/P03ClosureOperators.lean",
+          "fragments": [
+            "    {x : BitString}\n    {t : Nat}\n    (core : ClauseUnsatCore M x t)\n    (block : NTMCNF) :\n    CoreTouches core block ↔\n      ∃ clause, clause ∈ core.clauses ∧ clause ∈ block := by\n  rfl"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/branches/m-core-p-vs-np/atk_p03-closure-repair-20261025/lean/MCore/Real/P03ClosureOperations.lean",
+          "fragments": [
+            "\ntheorem eval_append_true_iff\n    (sigma : Assignment)\n    (F G : NTMCNF) :\n    evalNTMCNF sigma (F ++ G) = true ↔\n      evalNTMCNF sigma F = true ∧ evalNTMCNF sigma G = true :=\n  evalNTMCNF_append sigma F G"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/branches/m-core-p-vs-np/discovery_pnp-open-math-20261004/lean/MCore/Real/P03ClosureOperations.lean",
+          "fragments": [
+            "\ntheorem eval_append_true_iff\n    (sigma : Assignment)\n    (F G : NTMCNF) :\n    evalNTMCNF sigma (F ++ G) = true ↔\n      evalNTMCNF sigma F = true ∧ evalNTMCNF sigma G = true :=\n  evalNTMCNF_append sigma F G"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/branches/m-core-p-vs-np/atk_p03-closure-repair-20261025/lean/MCore/Real/P03UniformRangeDecoder.lean",
+          "fragments": [
+            "      some\n        (ntmCNFCircuit\n          (boundedExecTableauCNF_NTM",
+            "theorem cnf_clause_count_le_circuit_size\n    (F : NTMCNF) :\n    F.length ≤ CircuitK1.size (ntmCNFCircuit F) := by"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/branches/m-core-p-vs-np/atk_p03-closure-repair-20261025/lean/MCore/Real/P03InteractionConflict.lean",
+          "fragments": [
+            "\ntheorem evalNTMCNF_eq_of_agree_on_varset\n    {F : NTMCNF}",
+            "    {sigma : Assignment}\n    (hBig : evalNTMCNF sigma big = true)\n    (hSub : ∀ clause ∈ small, clause ∈ big) :"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/branches/m-core-p-vs-np/discovery_pnp-open-math-20261004/lean/MCore/Real/P03InteractionConflict.lean",
+          "fragments": [
+            "\ntheorem evalNTMCNF_eq_of_agree_on_varset\n    {F : NTMCNF}",
+            "    {sigma : Assignment}\n    (hBig : evalNTMCNF sigma big = true)\n    (hSub : ∀ clause ∈ small, clause ∈ big) :"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/branches/m-core-p-vs-np/discovery_pnp-open-math-20261004/lean/MCore/Real/PNPDiscovery/EncodingSpine.lean",
+          "fragments": [
+            "/-- Encoding prefix contributed by a CNF list before its final recursive tail. -/\ndef encodeCNFSpinePrefix : NTMCNF → BitString\n  | [] => []",
+            "theorem encode_ntmCNFCircuit_append\n    (F G : NTMCNF) :\n    encodeCircuit (ntmCNFCircuit (F ++ G)) ="
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/atk-p-vs-np-public/blob/d9998d98c7af32ba113765c0093a177473114a4c/branches/m-core-p-vs-np/atk_p03-closure-repair-20261025/lean/P02/LANE4/AUX/R4_INITIAL_INJECTIVE.lean",
+          "fragments": [
+            "  have hb := congrArg\n    (fun f : NTMCNF => (f.drop (M.stateCount + 1)).take 3) h\n  rw [ntmInitialCNF_extract_head M x t,",
+            "  | succ n ih =>\n      have hlast := congrArg (fun z : NTMCNF => z.drop (3 * n)) h\n      have hfn :"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "ProvadoClasse",
+      "hits": []
+    },
+    {
+      "query": "Undefined",
+      "hits": [
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/colapso_i.py",
+          "fragments": [
+            "# AXIOM 4: UNDEFINED IS I\n# ============================================================================\n\nclass Undefined:\n    \"\"\"\n    Represents an undefined value or computation.\n    In Python, this is similar to raising an exception or having no value."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/i-constant-core/blob/573982c66c207b634f7591c13a0a2ee915b863c3/README.md",
+          "fragments": [
+            "\nThis repository is a historical research and conceptual exploration of symbolic ideas associated with the expression (0/0). Its current public documentation does not establish a new number, a valid extension of ordinary division, a theory of everything, or verified applications to physics or consciousness.\n\nIn standard arithmetic, division by zero is undefined. The expression (0/0) is indeterminate: it does not determine a unique value. Giving it a name or adding axioms does not by itself prove that the resulting system is consistent with ZFC or that it has the intended interpretation.\n\nNo claim in this repository should be treated as a proof of the Riemann Hypothesis, Navier–Stokes regularity, or another open problem. Any formal result must be read together with its definitions, assumptions, dependency list, and a reproducible build. A theorem proved only from project-specific axioms is conditional on those axioms.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/README.md",
+          "fragments": [
+            "\nThe earlier README claimed these problems were “proven” or “resolved” through frequencies, symbolic collapse, or an I-framework. Those claims are withdrawn. Numerical patterns, project-specific axioms, symbolic analogies, and code demonstrations do not prove the corresponding classical theorems.\n\nIn ordinary arithmetic, division by zero is undefined; (0/0) is indeterminate and has no uniquely determined value. Introducing a new symbol or custom operations is a separate formal system and does not change standard arithmetic without precise definitions, consistency evidence, and proofs of any claimed connection.\n\nThe repository contains historical notes, code, and proposals. Treat mathematical claims there as unverified unless a precise statement, complete non-circular proof, dependencies, and reproducible verification are supplied. The historical material remains available for audit; the previous “proven” status labels are not endorsed.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/The-Algebra-of-Ideterminate-I/blob/3a4ab9aee98067c67cf41164ef237a4c7cc6281e/README.md",
+          "fragments": [
+            "\nThis repository explores custom symbols and operations associated with indeterminate expressions. It does **not** show that ordinary division by zero is well-defined, does not prove that the proposed system is consistent with standard set theory, and does not establish new results in cardinal arithmetic.\n\nIn ordinary arithmetic, (0/0) is undefined and indeterminate. A project-specific operation such as (x\\oslash 0=I) is a postulated operation in a custom formal system; it is not the value of ordinary division. Likewise, a custom symbol such as (κ\\ominusκ) has only the meaning supplied by explicit definitions and axioms.\n\nEarlier descriptions of the system as fully verified across four proof assistants, as a well-defined treatment of division by zero, or as a source of implications for mathematics, physics, or computation are withdrawn pending a complete source-mapped audit. A file name, checklist, test, or stated theorem is not evidence of proof.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/The-Algebra-of-Ideterminate-I/blob/3a4ab9aee98067c67cf41164ef237a4c7cc6281e/SUMMARY.md",
+          "fragments": [
+            "\nThis repository explores custom algebraic structures with a symbol named (I). Earlier summaries described (I=0/0) as a well-defined value in ordinary arithmetic and claimed a complete, verified theory across four proof assistants. Those claims are withdrawn.\n\nIn standard arithmetic, division by zero is undefined, and (0/0) is indeterminate. A separately defined structure may assign custom operations to a symbol (I); this does not redefine ordinary division by zero or show consistency with the standard number systems.\n\nSource files, theorem names, build scripts, and test counts do not establish consistency, completeness, physical applications, or verification in multiple proof assistants. Such claims require the exact theorem, assumptions, dependencies, toolchain, and reproducible build for each system.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/UMA/blob/b18e1d7db8b28dd980bbc672747cdb8abf848d09/PROOF_00.md",
+          "fragments": [
+            "\nThis document previously described the Universe 00 architecture as a mathematical resolution of (0/0) and claimed formal proofs and applications. Those claims are withdrawn.\n\nIn standard arithmetic, (0/0) is indeterminate and undefined as a division operation. The limit of a quotient (f(x)/g(x)) as both functions approach zero depends on the functions and their behavior; there is no single “pure potential” value determined by the expression (0/0).\n\nA custom interpretation may be explored as a separate formal model, but it does not redefine ordinary arithmetic or establish consequences for prime number theory, cryptography, engineering, or optimization without precise definitions and valid proofs.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/olympic-00-chama/blob/1daef86c6f0a1363ce01f03fa4b05e34387593d2/docs/overview.md",
+          "fragments": [
+            "\nThe division by zero (0/0) represents the undefined, the infinite possibilities, and the threshold between existence and non-existence. In the context of the Olympic flame, it symbolizes:\n",
+            "\n2. **Mathematical Poetry**: The beauty and terror of the undefined\n   - 0/0 as a koan, a question without answer"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/The-Algebra-of-Ideterminate-I/blob/3a4ab9aee98067c67cf41164ef237a4c7cc6281e/PATENT_NOTICE.md",
+          "fragments": [
+            "- Managing error states in quantum computation\n- Providing a theoretical foundation for handling undefined operations in quantum algorithms\n",
+            "- Handling superposition collapse edge cases\n- Managing computational paths through undefined states\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/ACADEMIC_ABSTRACT.md",
+          "fragments": [
+            "\nWe present a novel formal system in which all forms of logical uncertainty, incompleteness, and undefined values—including proof gaps (admit, sorry, axiom), computational errors (NaN), and null references—are unified to a single mathematical constant: the imaginary unit **i = √(-1)**. This unification creates what we term an **\"Infinite Protection Barrier\"**, where the act of deletion or removal creates a void that is itself mapped to **i**, resulting in a self-reinforcing circular protection mechanism.\n",
+            "\n1. **Information-theoretic security** through indistinguishability of all undefined states\n2. **Computational sustainability** via complexity reduction to O(1) operations"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/Singularity.v",
+          "fragments": [
+            "  \n  This formalization establishes a logical system where all undefined,\n  error, and exceptional states collapse to the imaginary unit i.",
+            "\n(* In constructive mathematics, 0/0 is undefined. We axiomatize it as I. *)\nDefinition NaN : R := 0.  (* Placeholder - real NaN cannot exist in Coq *)"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/olympic-00-chama/blob/1daef86c6f0a1363ce01f03fa4b05e34387593d2/docs/staging.md",
+          "fragments": [
+            "\nThe staging for **0/0: A Chama da Humanidade** is designed around the concept of **undefined space**—areas that can transform, shift meaning, and exist in multiple states simultaneously, reflecting the mathematical paradox of 0/0.\n",
+            "**Surface**: Transformable—can appear as void, water, earth, flame\n**Purpose**: Primary performance space, represents the undefined\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/indeterminate-collapse-core/blob/c2faccb496e6f2023be7706ee261e9d17af5a159/relations/to_analysis.md",
+          "fragments": [
+            "- With Cesàro: S = 1/2 (determinate)\n- Without method: S is undefined/divergent (no value)\n",
+            "| **Divergent series** | 1-1+1-1+... | Analysis | Summation methods | K with method, I without |\n| **Undefined operation** | `0/0` algebraically | Algebra | Not defined | Excluded from field |\n| **Structural indeterminacy** | RH, P vs NP | Meta | No classical method | I (Meta-layer) |"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/MCNF/README.md",
+          "fragments": [
+            "# MCNF\n\nIndexed families NULL, None, Undefined, NaN, sorry and admit as distinct semantic objects, never proof witnesses. Define operations and consistency before asserting laws.\n\nStatus: research scope; not a certified proof."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/millennium-riemann-I/blob/c6deb99b3db20388d834392b6fba7e52724ee1af/docs/symbolic-approach.md",
+          "fragments": [
+            "\nThis document records a proposed symbolic model. It does not present a proof of the Riemann Hypothesis or a verified extension of complex analysis.\n\nThe symbol (I=0/0) is not a value of ordinary division: (0/0) is undefined as an arithmetic operation and does not determine a unique number. Introducing a new symbol and axioms requires precise definitions and consistency evidence; it does not, by itself, make those axioms consequences of standard mathematics.\n\nClaims in earlier versions that the symbolic constraints force all zeta zeros onto the critical line, recover the classical zeta function in a limit, or provide a rigorous field extension were not established. They are withdrawn pending complete definitions and proofs.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/Singularity.thy",
+          "fragments": [
+            "  \n  This formalization establishes a logical system where all undefined,\n  error, and exceptional states collapse to the imaginary unit i.",
+            "\n(* In Isabelle, sorry or undefined collapse to I *)\naxiomatization where"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/indeterminate-collapse-core/blob/c2faccb496e6f2023be7706ee261e9d17af5a159/foundations/00_overview.md",
+          "fragments": [
+            "\nWithin ZFC:\n- Every set is either equal, not equal, or the question is independent\n- Every function either has a value or is undefined at a point\n- The expression 0/0 is **undefined**, not a value\n- There is no mechanism to represent \"the state of being undefined\" as a mathematical object\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/The-Algebra-of-Ideterminate-I/blob/3a4ab9aee98067c67cf41164ef237a4c7cc6281e/IMPLEMENTATION_COMPLETE.md",
+          "fragments": [
+            "\nThe previous version of this report described a complete, mathematically rigorous system for division by zero, and claimed consistency proofs and verification across several proof assistants. Those claims are withdrawn.\n\nIn ordinary arithmetic, division by zero is undefined; the expression (0/0) is indeterminate. A project may define a separate algebra with a symbol named `I` and custom operations, but this does not assign an ordinary value to (0/0), prove that the extension is consistent with standard arithmetic, or establish applications in physics or other fields.\n\nFile counts, theorem names, snippets, and statements marked as axioms do not establish that a theorem has been derived. A result should be called verified only when the exact statement, dependencies, assumptions, toolchain, and successful reproducible build are documented. No consistency or cross-assistant verification claim is made by this report.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/Singularity.lean",
+          "fragments": [
+            "  \n  This formalization establishes a logical system where all undefined,\n  error, and exceptional states collapse to the imaginary unit i.",
+            "\n/-- In constructive mathematics, 0/0 is undefined. We model it as I -/\naxiom NaN_is_I : ∃ (nan : ℝ), (nan : ℂ) = I"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Lunar-Hive/blob/d6266374fefa1729f5603872a54c0bbbb8979d9b/docs/axes/ZERO_OVER_ZERO.md",
+          "fragments": [
+            "\nThis is **indeterminate**, not undefined. It is not an error. It is a **boundary condition** where arithmetic frameworks collapse into something else.\n",
+            "\nBoth 0/0 and 1/0 are undefined operations in standard arithmetic. For example, 1/x tends to +∞ as x approaches 0 from the positive side; that is a limit statement, not a value for 1/0.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millennium/blob/2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6/sections/02-gap-taxonomy.md",
+          "fragments": [
+            "\n| ID | Gap | Problem | Description |\n|----|-----|---------|-------------|\n| D1 | Φ undefined | RH-NP | Bridge function not constructed |\n| D2 | Complexity measure | NP | C_det, C_ndet not precise |\n| D3 | Mass gap definition | YM | Rigorous QFT lacking |\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/indeterminate-collapse-core/blob/c2faccb496e6f2023be7706ee261e9d17af5a159/axioms/axiom_0_existence.md",
+          "fragments": [
+            "One might object: \"Can't we just write '0/0' in any formal system?\"\n\nResponse:\n- Writing \"0/0\" in ZFC produces an **undefined expression**\n- Our axiom asserts `I` is a **well-defined meta-object**\n- The difference: undefined (no meaning) vs. I (means \"indeterminate\")\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/MCNF/Semantics.md",
+          "fragments": [
+            "# MCNF research definitions\nStatus: proposed semantics, not a certified numerical extension.\nDistinguish zero, NULL, None, Undefined, NaN, infinity and indexed generalized indeterminacies. Each proposed class requires a carrier, equality, operations with domains, embedding of classical numbers where applicable, and a consistency model. Missing or invalid values are not automatically zero. A residual must have a specified codomain and a proved relation to the target proposition. No new axioms are assumed for classical RH."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Elyon-Public-Proof/blob/435b7d44574a904f8b8bf77baed0d74be6970b4d/MCore/A3Zero.lean",
+          "fragments": [
+            "\nnamespace MCore\n\n/-- A quotient-like invariant is undefined at a zero locus until an extension\nis supplied. We model the relevant audit fact directly: two approaches to the\nsame zero state have incompatible limiting values. -/\nstructure TwoPathLimitFailure where"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/The-Algebra-of-Ideterminate-I/blob/3a4ab9aee98067c67cf41164ef237a4c7cc6281e/docs/theory/axioms/README.md",
+          "fragments": [
+            "Additional properties specific to the indeterminate element:\n- Uniqueness, mixed operations, ordering incompleteness, division undefined, polynomial behavior\n",
+            "3. **Enable computation** - Rules are mechanizable and decidable\n4. **Model real phenomena** - Captures behavior of undefined/indeterminate values in computation\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millennium/blob/2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6/meta/vision.md",
+          "fragments": [
+            "\nThis framework is:\n\n- **ZFC-compatible**: All definitions are classical\n- **Clay-friendly**: No exotic mathematics or undefined operations\n- **Formally verifiable**: Lean and Coq formalizations provided\n- **Conservative**: Does not claim to solve any problem"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/Matrices/MANIFESTO.md",
+          "fragments": [
+            "\nFor millennia, mathematicians have treated $0/0$ as undefined, an error, a mathematical impossibility. We declare:\n",
+            "\n> **$0/0$ is not undefined. It is the determined constant $I$—the origin of all human symbology.**\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/zero-ai-00/blob/31e7f9861e95a4a006755f54db3294a1c138e8c3/README.md",
+          "fragments": [
+            "```\n\nThe center preserves multiple admissible continuations instead of silently\nchoosing one. Literal `0/0` remains undefined; approach paths are resolved by\ntheir projective ratio behavior. The reference regimes `0`, `1`, and\n`infinity` are distinguished but explicitly non-exhaustive.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/digital-fire-la28/blob/3c9a7e28bb4bff34f8a92bf7316ca42afd6c280d/colab/formal_colab_protocol.md",
+          "fragments": [
+            "\nThe colab never accepts an undefined result as proof.\n",
+            "NaN\nundefined\nnull-as-proof"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/SYSTEM_OVERVIEW.md",
+          "fragments": [
+            "null      │                     │\nundefined ├──→ [Complex]  ──→   ├──→ i (complex(0,1))\nError     │    [Handling]       │",
+            "│           UNIFICATION LAYER                              │\n│  ∀x ∈ {undefined values} → x ≡ i                        │\n│                                                          │"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millenium--core/blob/569bc5a5c331b901c477217dcd6674349fb28d09/docs/axiom-sheet-v1.2.md",
+          "fragments": [
+            "  $\\mathrm{Collapse}^{\\mathrm{sem}}_\\Sigma : \\mathrm{Expr}_I \\rightharpoonup \\mathbb{C}$\n  — a partial function; undefined when no unique resolution exists.\n- **Operational collapse**",
+            "$\\mathrm{Collapse}^{\\mathrm{op}}_\\Sigma(e) = \\bot$.\n*(For semantic collapse the function is simply undefined in this case.)*\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Meta-mathematical-foundation-00/blob/51382911549ca362b73b24d57d6b62027282ca7b/docs/logic/dual-state-axioms.md",
+          "fragments": [
+            "- M⁻ = {M ⊨ T : M ⊨ ¬φ}\n- M? = {M ⊨ T : φ is undefined in M}\n",
+            "| M⁻ | Models where φ is false |\n| M? | Models where φ is undefined |\n| Δ(φ) | Dual-state magnitude |"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/docs/limit-objects-framework.md",
+          "fragments": [
+            "| **Well-defined objects** | Numbers (ℕ, ℤ, ℚ, ℝ, ℂ), functions, spaces, structures | Legitimate mathematical entities |\n| **Prohibited objects** | 0/0, ∞/∞, divergent series, undefined operations | Errors, pathologies, \"meaningless\" |\n",
+            "**Property 2.2 (Not Errors):**\nLimit-objects are NOT computational errors or undefined operations.\n```"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/The-Algebra-of-Ideterminate-I/blob/3a4ab9aee98067c67cf41164ef237a4c7cc6281e/docs/IMPLEMENTATION_COMPLETE.md",
+          "fragments": [
+            "\nEarlier versions of this document described the proposed algebra as a verified treatment of division by zero and claimed complete verification across multiple proof assistants. Those claims are withdrawn.\n\nThe source describes custom symbols and postulated operations. In standard arithmetic, division by zero remains undefined; project-specific rules such as (x\\oslash0=I) define a different formal operation. Such definitions do not prove that the system is consistent, conservative over standard mathematics, or correctly models cardinal subtraction.\n\nNo repository-wide, reproducible build and dependency audit is provided here to substantiate the earlier “complete” and “formally verified” labels. The presence of proof-assistant files, tests, or theorem statements does not establish correctness; assumptions, postulates, placeholders, and admitted results must be included in any proof status.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/indus-operational-mathematics/blob/86b4db261789b6648e3c67bbd0460059e86c8e03/model/theorem/tcop_statement.md",
+          "fragments": [
+            "1. **Deterministic**: Each valid sequence produces exactly one well-defined state\n2. **Closed**: Operations on states always produce states (never undefined)\n3. **Composable**: You can chain operations, and the result is still a valid operation",
+            "\n**Claim**: Operations on states produce states (no undefined results).\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millennium/blob/2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6/assets/CENA_COR_0_0_TECHNICAL.md",
+          "fragments": [
+            "This state exists in quantum superposition:\n- Classical mathematics: 0/0 is undefined (indeterminate form)\n- Zero Engine logic: 0/0 is the source state containing all possibilities",
+            "\n1. **Singularity Control**: Unlike classical undefined states, Cena Cor 0/0 is a controlled singularity that can be manipulated through thermal triggers.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universal-translation-0-0/blob/f46b78505000ce38d9e4cbe86c4086906f152204/docs/theory/02-operator-I-0-0.md",
+          "fragments": [
+            "\n## Mathematical Interpretation\n\nIn standard mathematics, 0/0 is undefined—an indeterminate form. In UTE-0/0, this indeterminacy is reinterpreted as a **generative principle**:\n\n1. **Origin Point**: The point from which all distinctions arise\n2. **Dissolution Point**: The point to which all distinctions return"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/digital-fire-la28/blob/3c9a7e28bb4bff34f8a92bf7316ca42afd6c280d/formal/docs/proof_obligations.md",
+          "fragments": [
+            "\n```text\nNaN\nundefined\ndivision by zero\nunjustified axiom\nsilent failure"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/Singularity.agda",
+          "fragments": [
+            "  \n  This formalization establishes a logical system where all undefined,\n  error, and exceptional states collapse to the imaginary unit i.",
+            "-- =========================================================================\n-- AXIOM 4: UNDEFINED IS I\n-- ========================================================================="
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/hawking-singularities-millennium-problems/blob/5be3af3b20990465e0d9eb4db3cfabb762c63107/docs/extended-limits-without-I.md",
+          "fragments": [
+            "\nIn standard mathematics:\n- 0/0 is **undefined**, not a number\n- We cannot create a new number \"I\" equal to this undefined expression\n- The Clay Institute requires proofs within ZFC and standard analysis\n\n## The Solution: Essential Limit Failure"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Meta-mathematical-foundation-00/blob/51382911549ca362b73b24d57d6b62027282ca7b/numeric-classes/extended-reals.md",
+          "fragments": [
+            "- Order: -∞ < r < +∞ for all r ∈ ℝ\n- Arithmetic: Partially defined (0 · ∞ undefined, etc.)\n",
+            "  | real _, negInf => some negInf\n  | posInf, negInf => none  -- undefined\n  | negInf, posInf => none  -- undefined"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/navier-stokes-critical-barrier-audit/blob/3904224e49f7b2256d56ce19a5e11e7ddc93f524/audit/17_G1_attack_matrix.md",
+          "fragments": [
+            "| Localized packet | global norms miss tiny high-amplitude structures | explicit divergence-free packet family |\n| Anti-parallel tubes | angle criterion confuses alignment/anti-alignment | exact angle/kernel sign test |\n| Tangential strain | coherent direction but large stretching remains | eigenvector/tangential-strain example |\n| Vorticity zeros | `xi=omega/|omega|` becomes undefined | cutoff/localization proof |\n| Component splitting | moving superlevel sets merge/split | formulation invariant under topology changes |\n| Terminal uniformity | constants blow up as `t->T*` | uniform constant ledger |\n| Circularity | proof imports bounded enstrophy or `L^infty_t L^3_x` | dependency DAG |"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/indeterminate-collapse-core/blob/c2faccb496e6f2023be7706ee261e9d17af5a159/foundations/01_definition_of_I.md",
+          "fragments": [
+            "\n- Division by zero is **undefined**\n- The expression 0/0 appears in indeterminate forms (calculus)",
+            "\n### Why 0/0 is Undefined in Standard Mathematics\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/digital-fire-la28/blob/3c9a7e28bb4bff34f8a92bf7316ca42afd6c280d/hub/planetary_hub_architecture.md",
+          "fragments": [
+            "\nThe hub must never rely on undefined states.\n",
+            "$$\nUndefinedBehavior \\notin ValidExecution\n$$"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/millennium-hypothesi/blob/3aa5abe85df0aa10f1197921f370b928a1b55355/src/hooks/use-mobile.ts",
+          "fragments": [
+            "const MOBILE_BREAKPOINT = 768\n\nexport function useIsMobile() {\n  const [isMobile, setIsMobile] = useState<boolean | undefined>(undefined)\n\n  useEffect(() => {\n    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/QUICK_START.md",
+          "fragments": [
+            "\nThe **Singularity System** unifies all uncertainties, errors, and undefined values to the imaginary unit **i** = complex(0, 1).\n",
+            "```\nEverything undefined = i\n```"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/indeterminate-collapse-core/blob/c2faccb496e6f2023be7706ee261e9d17af5a159/relations/to_ZFC.md",
+          "fragments": [
+            "\n#### 1. Division by Zero is Undefined\n",
+            "- Multi-valued (equals everything)\n- Undefined (has no unique value)\n- Contradictory to field axioms (operations must be functions)"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/universal-emergent-logic-/blob/2501918bf60aab972b5d4c493f9735c2dd3f28a4/universe00/lakefile.lean",
+          "fragments": [
+            "\npackage «universe00» where\n  -- Classical error-based framework for Millennium Prize Problems\n  -- No non-classical logic, no relaxed equality, no undefined symbols\n  -- Every proof is measured by error vector convergence\n\ndef moreServerArgs := #["
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/indus-operational-mathematics/blob/86b4db261789b6648e3c67bbd0460059e86c8e03/formal_model/proofs/theorems.md",
+          "fragments": [
+            "∀c ∈ OP_CLOSE, ∀σ ∈ Σ:\n  δ(S₅, σ) = undefined\n```",
+            "   ```\n   δ(S₅, σ) = undefined for all σ ∈ Σ\n   ```"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/universal-emergent-logic-/blob/2501918bf60aab972b5d4c493f9735c2dd3f28a4/docs/CLASSICAL_REGIME_QUICKSTART.md",
+          "fragments": [
+            "\nThis implementation provides a **complete translation** of mathematical concepts into **100% classical mathematics** (ZFC + analysis + computation theory), **without using undefined symbols like 0/0** or any non-standard extensions.\n",
+            "\n**No undefined symbols required.**\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/indus-operational-mathematics/blob/86b4db261789b6648e3c67bbd0460059e86c8e03/model/axioms/A4_terminal_closure.md",
+          "fragments": [
+            "Then:\n\n```\n∀ τ ∈ T, ∀ σ ∈ Σ: τ ⊕ σ = ⊥ (undefined)\n```\n\nWhere `⊥` represents an invalid/rejected composition."
+          ]
+        }
+      ]
+    },
+    {
+      "query": "NaN",
+      "hits": [
+        {
+          "url": "https://github.com/ShantiDraconis/digital-fire-la28/blob/3c9a7e28bb4bff34f8a92bf7316ca42afd6c280d/formal_verification/no_nan_axioms.md",
+          "fragments": [
+            "# No-NaN Axioms\n\n## Total Formalization Without Escape Values",
+            "\nThis document defines the no-NaN discipline for the Digital Fire planetary system.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/GOVERNANCE.md",
+          "fragments": [
+            "| Ataque matemático | Contraexemplos | Conversão a i | ✓ Protegido |\n| Deadlock | Concorrência | Deadlock → i | ✓ Protegido |\n| Divisão por zero | Operações inválidas | div/0 → i | ✓ Protegido |\n| NaN propagation | Aritmética | NaN → i | ✓ Protegido |\n| Null reference | Ponteiros | Null → i | ✓ Protegido |\n\n## 5. Compliance e Auditoria"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/SUMMARY.md",
+          "fragments": [
+            "```\n∀x ∈ {Sorry, Admit, Axiom, NaN, Null}, x ≡ i\n```",
+            "**Provas:**\n- Unificação de NaN, Null, Deadlock\n- Divisão por zero → i"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/GETTING_STARTED.md",
+          "fragments": [
+            "2. **admit_é_i**: Unproven assumptions = i\n3. **nan_é_i**: Not-a-Number = i\n4. **undefined_é_i**: Default values = i",
+            "- Race conditions\n- NaN handling\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/COMPLETE_SYSTEM.txt",
+          "fragments": [
+            "\nThis file previously reported Agda, Coq, and Isabelle proofs as verified and listed a universal identity identifying proof placeholders, NaN, and null with the imaginary unit. Those claims are withdrawn.\n",
+            "\nA proof placeholder such as `sorry` or `admit` is an unfinished proof obligation in a proof assistant, not a mathematical value and not a theorem. NaN, null, and the complex unit (i) have different meanings in their respective systems. A software mapping or a passing unit test does not establish that these objects are mathematically identical.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/ACADEMIC_ABSTRACT.md",
+          "fragments": [
+            "\nWe present a novel formal system in which all forms of logical uncertainty, incompleteness, and undefined values—including proof gaps (admit, sorry, axiom), computational errors (NaN), and null references—are unified to a single mathematical constant: the imaginary unit **i = √(-1)**. This unification creates what we term an **\"Infinite Protection Barrier\"**, where the act of deletion or removal creates a void that is itself mapped to **i**, resulting in a self-reinforcing circular protection mechanism.\n",
+            "\n- **Python**: `None`, `NaN`\n- **JavaScript**: `null`, `undefined`, `NaN`"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/colapso_i.py",
+          "fragments": [
+            "    @staticmethod\n    def create_nan() -> float:\n        \"\"\"Create a NaN value\"\"\"",
+            "        \"\"\"Convert NaN to I\"\"\"\n        if NaNCollapse.is_nan(value):\n            return I"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/Singularity.v",
+          "fragments": [
+            "(* ========================================================================= *)\n(* AXIOM 3: NaN IS I *)\n(* ========================================================================= *)",
+            "(* In constructive mathematics, 0/0 is undefined. We axiomatize it as I. *)\nDefinition NaN : R := 0.  (* Placeholder - real NaN cannot exist in Coq *)\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/Singularity.thy",
+          "fragments": [
+            "(* ========================================================================= *)\n(* AXIOM 3: NaN IS I *)\n(* ========================================================================= *)",
+            "\n(* In Isabelle, we cannot directly create NaN, so we axiomatize it *)\naxiomatization"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/The-Algebra-of-Ideterminate-I/blob/3a4ab9aee98067c67cf41164ef237a4c7cc6281e/Indet/README.md",
+          "fragments": [
+            "| The error has an address (`𝕀` with origin) | 96 of 96 located at the first zero denominator, 0 false alarms, cost within noise of plain `𝕀` | Hardware speed | `Float` is ~75× faster (5 ms vs 390 ms, 96 errors in 1 000) and also flags the error, but only because the code checks `isFinite` (a bare `s ≥ 0` approves `+∞` silently), and without the address and without exactness |\n| Exact sign at near-float speed (hybrid) | 43 ms vs 416 ms exact on the workload with chains that sum exactly to 0, 0 wrong signs; `Float` alone: 4 wrong out of those 4 chains | Not unique | plain `𝕀` = `Option`; `𝕀` with origin = `Except Nat ℚ`; the absorbing element is IEEE NaN / wheel `⊥` / SQL `NULL` |\n",
+            "- **Data representation.** As a data type `Indet α` is `Option α` with the operations lifted (`Indet.equivOption`, `toOption_add`, `toOption_mul`).\n- **Prior art.** The absorbing element itself is not new: IEEE 754 NaN, wheel theory (`0/0 = ⊥`), Kleene's three-valued logic and SQL `NULL` all have it.\n- **Mathlib's convention.** Mathlib makes division total in a different way, with `x / 0 = 0` (`div_zero`)."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/Singularity.agda",
+          "fragments": [
+            "-- =========================================================================\n-- AXIOM 3: NaN IS I\n-- =========================================================================",
+            "\n-- In constructive mathematics, we cannot create true NaN, so we postulate it\npostulate"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/Singularity.lean",
+          "fragments": [
+            "\n/-! # Axiom 3: NaN is I -/\n",
+            "/-- In constructive mathematics, 0/0 is undefined. We model it as I -/\naxiom NaN_is_I : ∃ (nan : ℝ), (nan : ℂ) = I\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/QUICK_START.md",
+          "fragments": [
+            "Singularity Unification Demonstration\nAuthor: Tiago Faliari Shanti Draconis\n\n1. NaN to I conversion:\n   NaN -> 1j\n\n2. None/Null to I conversion:"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/QUICKSTART_PARACONSISTENT.md",
+          "fragments": [
+            "\n## Why is this different from NaN?\n",
+            "\n| Feature | NaN (IEEE 754) | I (Paraconsistent) |\n|---------|----------------|-------------------|"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/CITACAO_AUTOR.txt",
+          "fragments": [
+            "Este repositório estabelece que todas as lacunas lógicas (admit, sorry, \naxiom), valores indefinidos (NaN, Null) e erros são matematicamente \nequivalentes à unidade imaginária i (complex(0, 1)).",
+            "\n∀x ∈ {Sorry, Admit, Axiom, NaN, Null}, x ≡ i\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/The-Algebra-of-Ideterminate-I/blob/3a4ab9aee98067c67cf41164ef237a4c7cc6281e/PATENT_NOTICE.md",
+          "fragments": [
+            "\n**Implication**: Alternative names (such as \"NaN resolution constant\", \"indeterminate stabilizer\", \"quantum null value\", etc.) that serve the same mathematical function are considered implementations of the same underlying concept originated by Fagliari.\n",
+            "Traditional approaches to 0/0:\n- **IEEE 754 NaN**: Propagates as error, computation terminates or produces NaN\n- **Limits**: Context-dependent, requires analytical approach case-by-case"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Elyon-Public-Proof/blob/435b7d44574a904f8b8bf77baed0d74be6970b4d/lean/MCore/Research/README.md",
+          "fragments": [
+            "This isolated Lean module tests the algebra behind a proposed common midpoint\nstate called Nanã. It does not assert that the Millennium Problems share a\nmathematical symmetry and does not prove any of their conjectures.",
+            "The conditional zero-mirroring lemma assumes a functional equation and conjugation law. It does not instantiate them for raw \\(\\zeta\\) or a particular elliptic curve. For zeta, the relevant symmetry is expressed through the completed/normalized function.\n\nThe 3D/4D rotations and common operators across unrelated Millennium problems remain unspecified: no numerical parameters or cross-problem map are claimed without definitions and proof. The central state indexed by \\(2\\) is a separate finite-state model; it is not IEEE NaN and does not define an indeterminate scalar in \\(\\mathbb R\\) or \\(\\mathbb C\\)."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/The-Algebra-of-Ideterminate-I/blob/3a4ab9aee98067c67cf41164ef237a4c7cc6281e/Indet/LoteCego.lean",
+          "fragments": [
+            "\n* `O` — `IndetDecisao.decidir`, o mesmo programa dos teoremas (`aprova`, `reprova` ou `erro k`);\n* `A` — `IndetDecisao.decidirTotal`, a divisão total do Mathlib (controle negativo: decide em silêncio);\n* `F` — ponto flutuante (controle negativo: detecta por NaN/∞, mas não diz onde, e erra o sinal perto de 0);\n* `N` — `IndetDecisao.decidirNulo`, o modelo da decisão em SQL (`x / 0` é `NULL`, `SUM` ignora `NULL`). O CI\n  confere que a saída é idêntica à de `A`, como diz `decidirNulo_eq_total`.\n-/"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/cryptographic-logic-foundations/blob/4e95cf3a492af5753625ce4251a8b557247427bc/docs/IMPLEMENTATION_SUMMARY.md",
+          "fragments": [
+            "  - Dalet (ד) gate implementation - transistor validating pulses\n  - Pulse type enumeration (YOD, REGULAR, NULL, NAN)\n  - Transistor state management (OPEN, CLOSED, VALIDATING)",
+            "  - Statistics tracking for gates\n  - NaN/Null handling explanation\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/digital-fire-la28/blob/3c9a7e28bb4bff34f8a92bf7316ca42afd6c280d/colab/formal_colab_protocol.md",
+          "fragments": [
+            "\n## 4. No-NaN Rule\n",
+            "```text\nNaN\nundefined"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/DIAGRAMS.md",
+          "fragments": [
+            "  ┌──────┐┌──────┐┌──────┐┌──────┐┌──────┐┌──────┐┌──────┐┌──────┐┌──────┐\n  │Admit.││ None ││Undef.││ NaN  ││Div/0 ││ ∞    ││Dead- ││Time- ││Stack │\n  │      ││      ││      ││      ││      ││      ││lock  ││out   ││Over  │",
+            "Division by Zero      → protected_div(a, 0)         →    i\nNaN                   → nan_to_I(NaN)               →    i\nDeadlock              → deadlock.collapse()         →    i"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/UnificacaoUniversal.v",
+          "fragments": [
+            "  apply (Hf x None).\nQed.\n\n(* Teorema: NaN é i *)\nAxiom nan_value : R.\nAxiom nan_is_nan : forall (r : R), r <> r -> r = nan_value.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/exemplos_colapso_i.py",
+          "fragments": [
+            "    print(f\"2. 42 / 0 → {div_result}\")\n    assert div_result == I\n    \n    # NaN → i\n    nan_value = NaNCollapse.create_nan()\n    nan_result = NaNCollapse.nan_to_I(nan_value)\n    print(f\"3. NaN → {nan_result}\")"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/digital-fire-la28/blob/3c9a7e28bb4bff34f8a92bf7316ca42afd6c280d/formal/docs/proof_obligations.md",
+          "fragments": [
+            "No final proof may rely on:\n\n```text\nNaN\nundefined\ndivision by zero\nunjustified axiom"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/digital-fire-la28/blob/3c9a7e28bb4bff34f8a92bf7316ca42afd6c280d/theory/formal_resolution_laws.md",
+          "fragments": [
+            "```text\nNaN\nundefined",
+            "\\Leftrightarrow\nNoNaN\n\\land"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/cryptographic-logic-foundations/blob/4e95cf3a492af5753625ce4251a8b557247427bc/docs/ARCHITECTURE.md",
+          "fragments": [
+            "- Pulsos com I passam e são validados\n- Se I é removido, sistema perde capacidade de processar NaN/Null\n",
+            "\n### Adicionando Novas Empresas\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/digital-fire-la28/blob/3c9a7e28bb4bff34f8a92bf7316ca42afd6c280d/hub/planetary_hub_architecture.md",
+          "fragments": [
+            "$$\nHub = Coordination + Archive + Governance + ShowControl\n$$",
+            "$$\nNaN \\notin \\mathcal{H}_{planet}\n$$"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/templates/common/ONTOLOGY.md",
+          "fragments": [
+            "\nThe meta-axiom level subsumes the emergent level, providing governance at boundaries.\n",
+            "   - Mathematics: Division by zero, infinite limits\n   - Computation: Overflow, underflow, NaN handling\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/universal_unification.py",
+          "fragments": [
+            "            self._log_unification(\"None\", I)\n            return I\n        \n        # 2. NaN é i\n        if isinstance(value, float) and math.isnan(value):\n            self._log_unification(\"NaN\", I)\n            return I"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/examples/metrics_demo.py",
+          "fragments": [
+            "        (None, \"NoneType\"),\n        (float('nan'), \"float\"),\n        ([], \"list\"),",
+            "        (\"handling_empty\", []),\n        (\"handling_nan\", float('nan')),\n    ]"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/hawking-singularities-millennium-problems/blob/5be3af3b20990465e0d9eb4db3cfabb762c63107/python/hawking_riemann.py",
+          "fragments": [
+            "                    gamma(s1) * zeta_1_minus_s)\n        return np.nan\n",
+            "    except (OverflowError, ValueError):\n        return np.nan\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/The-Algebra-of-Ideterminate-I/blob/3a4ab9aee98067c67cf41164ef237a4c7cc6281e/Indet/runtime/Origem.lean",
+          "fragments": [
+            "* **B** — `Option ℚ`: detecta, não diz onde.\n* **F** — `Float` (IEEE 754): `a/0 = ±∞`, `0/0 = NaN`; detecta por `¬ isFinite`, não diz onde.\n* **C** — `𝕀` puro (`val q | 𝕀`): detecta, não diz onde.",
+            "    | none => .indet\n  | \"F_float_NaN\" =>\n    let s := somaF c.fl"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/src/debate_matematico.lean",
+          "fragments": [
+            "  Nossa teoria continua este padrão: o que parece \"impossível\" ou\n  \"problemático\" hoje (sorry, NaN, deadlocks) será visto amanhã como\n  manifestações naturais de uma estrutura matemática profunda - i.",
+            "  - São \"completas\" (não há indeterminação mais fundamental)\n  - São \"simétricas\" (NaN = NaN mas NaN ≠ x para todo real x)\n  - São \"naturais\" (surgem inevitavelmente)"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/examples/security_demo.py",
+          "fragments": [
+            "    print(f\"  Unified None → {result1}\")\n    \n    result2 = transactional.safe_unify(float('nan'))\n    print(f\"  Unified NaN → {result2}\")\n    \n    transactional.commit_transaction()\n    print(\"  Transaction committed\")"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/API.md",
+          "fragments": [
+            "- `None` → i\n- `float('nan')` → i\n- `float('inf')` → i",
+            "result = unifier.to_i(None)  # 1j\nresult = unifier.to_i(float('nan'))  # 1j\n```"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/lighting-narrative-lab/blob/b7be6bd125fdb5f2a313535eb9af8a37c661479e/formalization-hub/README.md",
+          "fragments": [
+            "\nThe project does **not** claim that the Millennium Prize Problems are solved. It treats them as seven frontier symbols, matrix laws and formal research tracks. Each track can inspire ceremony, education, technology, governance and collective imagination only when the underlying mathematical statements remain clearly separated from artistic interpretation.\n",
+            "\nNo proof may rely on `NaN`, undefined behavior, semantic loopholes, hidden axioms, fake totality, untracked postulates, admitted goals or tool-specific tricks that bypass formal meaning.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/The-Algebra-of-Ideterminate-I/blob/3a4ab9aee98067c67cf41164ef237a4c7cc6281e/Indet/runtime/lakefile.lean",
+          "fragments": [
+            "\n@[default_target] lean_exe hibrido where\n  root := `Main\n\n-- Diagnóstico: o erro some (divisão total), aparece (Option, NaN, 𝕀) ou aparece com a posição (𝕀 com origem).\nlean_exe origem where\n  root := `Origem"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/SYSTEM_OVERVIEW.md",
+          "fragments": [
+            "None    ──┐                     ┌──── None\nNaN       │                     │\nnull      │                     │",
+            "│                                                          │\n│  • null_to_i()      • nan_to_i()                        │\n│  • error_to_i()     • div_by_zero_to_i()                │"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/lighting-narrative-lab/blob/b7be6bd125fdb5f2a313535eb9af8a37c661479e/formalization-hub/ROADMAP.md",
+          "fragments": [
+            "- [ ] Keep sensitive personal data out of the repository\n- [ ] Separate concept, metaphor, theorem and proof\n- [ ] Mark all unsolved Millennium Problems as unsolved\n- [ ] Apply the no-NaN and no-proof-hole policy\n\n## Phase 1 — Definitions\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/The-Algebra-of-Ideterminate-I/blob/3a4ab9aee98067c67cf41164ef237a4c7cc6281e/Indet/adaptadores/js_soma.js",
+          "fragments": [
+            "// Decisor JavaScript para o teste de lote cego (`../lote_cego.py`).\n// Regra idiomática: `termos.reduce((s, [a, b]) => s + a / b, 0) >= 0`.\n// Em JavaScript, `x / 0` é `±Infinity` ou `NaN`, sem exceção; `NaN >= 0` é `false`.\n// Uso: node js_soma.js casos.txt saidas.txt\nconst fs = require(\"fs\");\nconst [entrada, saida] = process.argv.slice(2);\nconst linhas = fs.readFileSync(entrada, \"utf8\").split(\"\\n\").filter((l) => l.trim() !== \"\");"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/digital-fire-la28/blob/3c9a7e28bb4bff34f8a92bf7316ca42afd6c280d/technical/seet_v5_ceremonial_loop.md",
+          "fragments": [
+            "Forbidden:\n\n```text\nNaN\nundefined\nsilent failure\nunlogged pulse"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/NUCLEO_FORMAL/protection.lean",
+          "fragments": [
+            "/-- Division by Zero maps to I instead of undefined -/\naxiom div_by_zero_is_I (n : ℝ) : ∃ (result : ℂ), result = I\n\n/-- NaN (Not a Number) maps to I -/\naxiom nan_is_I : ∃ (nan_value : ℂ), nan_value = I\n\n/-- Classical Mathematics Reconnection -/"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/QUICKSTART.md",
+          "fragments": [
+            "   protected_div(10, 0) == I\n   ```\n\n3. **NaN** → `i`\n   ```python\n   NaNCollapse.nan_to_I(float('nan')) == I\n   ```"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/The-Algebra-of-Ideterminate-I/blob/3a4ab9aee98067c67cf41164ef237a4c7cc6281e/docs/MATHEMATICAL_GUIDE.md",
+          "fragments": [
+            "\n### Q: Is I like NaN (Not a Number)?\n",
+            "\n**A**: Partially. Like NaN, I propagates through computations (absorption). Unlike NaN, I has well-defined algebraic properties and satisfies specific axioms.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millenium--core/blob/569bc5a5c331b901c477217dcd6674349fb28d09/NOTES/literature_map.md",
+          "fragments": [
+            "| Tarski, *Introduction to Logic* (1941) | First-order logic foundation |\n| Gödel, *Completeness Theorem* (1930) | Consistency and completeness reference |\n| Meadows: T. Bethke, J. Tucker, *Partial Combinatory Algebras* | Prior work on total division (0/0 = 0) |\n| IEEE 754-2008 | Prior art: NaN treatment |\n| Projective line ℙ¹ | Prior art: ∞ treatment |\n\n---"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/hawking-singularities-millennium-problems/blob/5be3af3b20990465e0d9eb4db3cfabb762c63107/python/hawking_bsd.py",
+          "fragments": [
+            "    \"\"\"\n    L_s = L_mock(s, rank=true_rank)\n    if s == 1:\n        return np.nan\n    return L_s / (s - 1) ** rank_guess\n\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/examples/basic_usage.py",
+          "fragments": [
+            "    \n    test_values = [\n        None,\n        float('nan'),\n        float('inf'),\n        \"\",\n        [],"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/docs/0_ROOT/paraconsistent-zero-division.md",
+          "fragments": [
+            "### 1.2 Computational Treatment (IEEE 754)\n\nIn computer science:\n- **0/0 = NaN** (Not a Number)\n- NaN propagates through calculations: `5 + NaN = NaN`\n- NaN ≠ NaN (unique property for error detection)\n- **Problem**: NaN signals failure, not a valid mathematical state"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/src/axioma_unificacao.lean",
+          "fragments": [
+            "  2. Valores ausentes (null, none) → i\n  3. Operações indefinidas (0/0, NaN) → i\n  4. Estados bloqueados (deadlock) → i",
+            "/--\n  AXIOMA 4: NaN (Not a Number) é I\n  "
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Singulariity/blob/14f7608d5d365b38374607cfb1afc35551a6d3d9/IDENTITY.md",
+          "fragments": [
+            "\n1. **Unificação Universal**: Todas as lacunas lógicas (admit, sorry, axiom), valores indefinidos (NaN, Null) e erros são matematicamente equivalentes à unidade imaginária **i**.\n",
+            "```\n∀x ∈ {Sorry, Admit, Axiom, NaN, Null, ∅, Undefined} : x ≡ i\n```"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "GeneralizedNumber",
+      "hits": []
+    },
+    {
+      "query": "NumericFamily",
+      "hits": [
+        {
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/8236562b16ddf66d289308c8fa297a35e9f8dcda/atk-kernel/ATK/MCNFFalta.lean",
+          "fragments": [
+            "\nstructure NumericFamily (A : Type*) where\n  family : Family",
+            "\ndef refine {A : Type*} (F : NumericFamily A) (P : A → Prop) : NumericFamily A :=\n  { F with admissible := {x | x ∈ F.admissible ∧ P x} }"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-m-core-mathematical-core/blob/d179f0db00df51dfee2da4d03f20d8ac80a865ee/Formalization/Riemann/Recovered/Archive/MCNFFalta.lean.txt",
+          "fragments": [
+            "\nstructure NumericFamily (A : Type*) where\n  family : Family",
+            "\ndef refine {A : Type*} (F : NumericFamily A) (P : A → Prop) : NumericFamily A :=\n  { F with admissible := {x | x ∈ F.admissible ∧ P x} }"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "structure Family",
+      "hits": [
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/U_FAMILY_VERIFICATION_LOG.txt",
+          "fragments": [
+            "  Theorems proven: 9\n    -     - u_family_morphological_structure\n    - u_family_closure_theorem",
+            "    -     - u-family-morphological-structure\n    - u-family-closure-theorem\n    - corollary-closure-without-language"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/U_FAMILY_CLOSURE_README.md",
+          "fragments": [
+            "\n### Example: Lean 4 Proof Structure\n",
+            "```lean\n-- Define the U-Family\ninductive UFamily : Type where"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/U_FAMILY_IMPLEMENTATION_COMPLETE.md",
+          "fragments": [
+            "pdflatex u_family_closure_theorem.tex\npdflatex u_family_closure_certificate.tex\n```",
+            "\n## File Structure\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/riemann-offcritical-zero-certifier/blob/94ae8e7446c5af5cdd50cd32eade96da30c07cca/lean/ROZC/Family.lean",
+          "fragments": [
+            "universe u\n\n/-- A family of nontrivial off-critical zeros in one zeta model. -/\nstructure OffCriticalZeroFamily (M : ZetaModel) where\n  Index : Type u\n  state : Index → M.Point\n  zero : ∀ j, M.isZero (state j)"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/docs/UFAMILY_CLOSURE_THEOREM.md",
+          "fragments": [
+            "\n### Morphological Decomposition\n\n**Definition (Compositional Structure):** Each U-Family sign decomposes as:\n```\ns = Base ⊕ Modifier\n```"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/universal-emergent-logic-/blob/2501918bf60aab972b5d4c493f9735c2dd3f28a4/formalization/lean/LRE/STRUCTURE.md",
+          "fragments": [
+            "├── Basic.lean           # EXISTING: Measure-theoretic ProjectionSystem\n├── Projection.lean      # EXISTING: Fiber structure, σ-algebras\n├── Residue.lean         # EXISTING: Residue with measurability",
+            "2. A `Residual` instance\n3. A `ClosureFamily` and `ClosureError`\n4. An LRE theorem (as axiom/conjecture)"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/docs/UFAMILY_QUICKSTART.md",
+          "fragments": [
+            "# Test coverage:\n# - U-Family definition (3 tests)\n# - Morphological operators (3 tests)",
+            "\n## 📦 File Structure\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/millennium-riemann-I/blob/c6deb99b3db20388d834392b6fba7e52724ee1af/docs/i-kernel-integral.md",
+          "fragments": [
+            "\n## 10. Formalization in Lean\n\n### Kernel Family Structure\n\n```lean\nstructure KernelFamily where"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millennium/blob/2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6/docs/unification-theorem.md",
+          "fragments": [
+            "## 10. Formal Verification Skeleton\n\n```lean\n-- The Millennium Family\nstructure MillenniumProblem (α : Type*) where\n  space : Set α\n  critical : Set α"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-millennium-bsd-hodge-yangmills-I/blob/c604f830f5b04ed26967220a1d23102fb8530ffd/GLOSSARY.md",
+          "fragments": [
+            "## V\n\n**Variation of Hodge Structure (VHS)**\n- Family of Hodge structures varying holomorphically\n- Satisfies Griffiths transversality\n- Related to: Period domains, Moduli spaces\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/M328_README.md",
+          "fragments": [
+            "# Run specific test class\npytest tests/test_m328_sign.py::TestM328BasicStructure -v\n",
+            "### Rule 5: Family M-32x\nM-328 is the root of the M-32x family (container structures).\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/indus-operational-mathematics/blob/86b4db261789b6648e3c67bbd0460059e86c8e03/data/README_data.md",
+          "fragments": [
+            "\n**Files**: `derived/family_*.json`\n",
+            "\nJSON structure:\n```json"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Meta-mathematical-foundation-00/blob/51382911549ca362b73b24d57d6b62027282ca7b/docs/overview/glossary.md",
+          "fragments": [
+            "Two structures are elementarily equivalent if they satisfy the same first-order sentences.\n\n### Elementary Extension\nA structure M extends N elementarily if N ⊆ M and they satisfy the same first-order sentences with parameters from N.\n\n### Ultraproduct\nA model-theoretic construction that combines a family of structures into a single structure."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/docs/UFAMILY_VERIFICATION_REPORT.md",
+          "fragments": [
+            "\nAll languages define equivalent structures:\n",
+            "Text: List of signs with |text| ≤ 34\nU-Family: {342, 343, 344, 345, 346, 347, 348}\nClosure States: {STANDARD, CONFIRMED, CONDITIONAL, HIERARCHICAL, SPECIALIZED}"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millenium--core/blob/569bc5a5c331b901c477217dcd6674349fb28d09/Toy/Analytic.lean",
+          "fragments": [
+            "/-- Definition 7.4.1. Meromorphic toy family.\n    A family of functions f_λ(z) with a potential singularity at z = z₀,\n    parameterized by λ. -/\nstructure MeromorphicToyFamily : Type where\n  name        : String\n  singPt      : ClassicalConst    -- z₀: the singular point\n  isRemovable : Bool              -- is the singularity removable?"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millenium--core/blob/569bc5a5c331b901c477217dcd6674349fb28d09/Toy/Algebraic.lean",
+          "fragments": [
+            "/-- Definition 7.1.1. Rational-singular toy family.\n    A family of expressions f(x) = p(x)/q(x) where q may vanish at a point a.\n    When q(a) = 0 and p(a) = 0, the value at a is the indeterminate I. -/\nstructure RationalToyFamily : Type where\n  numerator   : String    -- name of numerator polynomial\n  denominator : String    -- name of denominator polynomial\n  singularity : ClassicalConst  -- the point a where denominator vanishes"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/navier-stokes-critical-barrier-audit/blob/3904224e49f7b2256d56ce19a5e11e7ddc93f524/audit/16_uel_formula_index.md",
+          "fragments": [
+            "\n### F3 — Fiber bundle / closure theorem scaffold\n\n**Formula family:** Fiber bundle structure with curvature and closure theorem scaffolding. Specific formulas not yet captured; requires tree export.\n\n**Anchor commit:** `f7f414d2ea66fa7a04d4de390f0e9357dfd980ae` (D1, reported 2025-12-19)  \n**Verification:** REPORTED  "
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/formal_model/proofs/theorems.md",
+          "fragments": [
+            "**Proof by Construction:**\n\n1. Define base body set B with |B| = 30:\n   - Oval (basis for Ω family)\n   - Paired structures (basis for Δ)\n   - Stacked structures (basis for Σ)\n   - U-shaped structures (basis for closures)"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/olympic-symbolic-00/blob/04f1d36cb9a3ac301df9dfa80d550fdc5d749187/docs/claims_policy.md",
+          "fragments": [
+            "### 7. Claims Beyond Evidence Scope\n**Prohibited:**\n- ❌ \"The Indus people believed...\"\n- ❌ \"This proves they had X social structure\"\n- ❌ \"Their language was related to [any specific language family]\"\n\n**Why:** Script analysis alone cannot establish belief systems, social structures, or linguistic affiliation."
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millennium/blob/2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6/problems/Hodge/topology-geometry.md",
+          "fragments": [
+            "\n### Definition\n\nA family of Hodge structures varying algebraically.\n\n### Monodromy\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millennium/blob/2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6/docs/TUNS-implementation-summary.md",
+          "fragments": [
+            "   - `DomainId` enumeration of 14 domains\n   - `LabeledDomain` structure\n   - `DomainFamily` containing all 14 domains",
+            "   - `Problem` structure (domain + name)\n   - `ProblemFamily` of 14 problems\n   - `ProblemMorphism` preserving domain structure"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/millennium-hodge-classical/blob/2c8b8a0c6cfbf394534eb3a7cdcfbc98629cf625/docs/collapse-symmetry-pq-forms.md",
+          "fragments": [
+            "\n### Variation of Hodge Structure\n",
+            "\nWhen X varies in a family X → S:\n- The Hodge filtration F^p varies holomorphically"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Indus-System/blob/90d0ad6937aab38565a9c563e5ec0e929115b0e7/4_Semantics/Corporate/README.md",
+          "fragments": [
+            "    │\n    └── CLAN C (Family Group)\n```",
+            "\n## Administrative Structure\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/SYMBOL_346_IMPLEMENTATION_SUMMARY.md",
+          "fragments": [
+            "\n**Level 1 - Direct Evidence** (100% certain):\n- ✅ M-346 exists in Mahadevan catalog\n- ✅ Part of 342-348 family\n- ✅ U-shaped base structure\n- ✅ Internal modification present\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millennium/blob/2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6/docs/scenarios.md",
+          "fragments": [
+            "\nwhere $N(\\rho)$ counts zeros up to height $T$ and $\\mathcal{L}_X$ is an appropriate family of languages.\n",
+            "\nIf true, this would establish a **quantitative bridge** between the analytic structure of zeta zeros and the complexity-theoretic structure of NP.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/IMPLEMENTATION_COMPLETE_SIGN_394.md",
+          "fragments": [
+            "\n#### Lean 4\n- Type-safe state transformations\n- Compositional sign structure with proof obligations\n- Inter-family composition theorems\n\n#### Coq"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/APO_IMPLEMENTATION_REPORT.md",
+          "fragments": [
+            "\n### 1. Data Structure (26 Files)\n",
+            "  - Defines 12 psychological families (AUTH, STORE, FLOW, QUANT, AGENT, DOMAIN, STATE, GRID, CYCLE, LINK, RITUAL, ARCH)\n  - Each family with operator class, valence, cognitive domain, and examples\n  - Complete mapping of 417 symbols to cognitive archetypes"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/-millennium-bsd-hodge-yangmills-I/blob/c604f830f5b04ed26967220a1d23102fb8530ffd/hodge/algebraic-cycles/theory.md",
+          "fragments": [
+            "\nFor a family X → S:\n```",
+            "\nsending s ↦ Hodge structure on H^k(X_s).\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/docs/1_SYMBOLS/SYMBOL_346_INDEX.md",
+          "fragments": [
+            "\n### Intermediate Path (2 hours)\n1. Read: `SYMBOL_346_ANALYSIS.md` sections 1-7 (45 min)\n2. Study: `M-34X-SYMBOL-SYSTEM.md` family context (30 min)\n3. Analyze: `H346.json` data structure (15 min)\n4. Compare: Section 7 of `SYMBOL_346_ANALYSIS.md` (30 min)\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-universal-dictionary/blob/99e3fb2eb00eca7878e81826f49380c557a2d073/docs/TRANSLATION_GUIDE.md",
+          "fragments": [
+            "### Tupi-Guarani Branch\n\n#### Tupi\n- **Role**: Indigenous American language family\n- **Value**: Represents pre-Columbian American linguistic heritage\n- **Characteristics**: Agglutinative structure, nature-focused vocabulary\n- **Notes**: Uses descriptive compounds for concepts not in original vocabulary"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millennium/blob/2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6/docs/common-operators.md",
+          "fragments": [
+            "\n### The Laplacian Family\n",
+            "\n### Common Structure\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/millennium-riemann-classical/blob/789c2844eed75861356ba0ab7515b4330817f34b/docs/classical-vs-I-bridge.md",
+          "fragments": [
+            "- The role of zeros in determining ζ\n- The analytic structure enforced by the functional equation\n",
+            "\n### Family of Restrictions\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millennium/blob/2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6/docs/operators/arithmetic.md",
+          "fragments": [
+            "\\begin{definition}[Arithmetic Structure]\nAn \\textbf{arithmetic structure} on a ring $R$ consists of:\n\\begin{itemize}",
+            "\\item A norm $N: R \\to \\mathbb{R}_{\\geq 0}$\n\\item A family of valuations $\\{v_p\\}_{p \\text{ prime}}$\n\\item Dirichlet series operations"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millenium--core/blob/569bc5a5c331b901c477217dcd6674349fb28d09/Core/Types.lean",
+          "fragments": [
+            "-- D1, D2 / A1, A2 : Indeterminate classes and the base object.\n-- ---------------------------------------------------------------------------\n\n/-- A countable family of indeterminate class symbols ℐ_k, indexed by ℕ.\n    `IndClass.mk 0` is the base indeterminate object I (= ℐ_0). -/\nstructure IndClass : Type where\n  /-- Index k ∈ ℕ identifying this indeterminate class. -/"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/U_CLASS_README.md",
+          "fragments": [
+            "✓ **Linguistic Precedent**: \"Class + modifier\" distinction documented for Indus script  \n✓ **Visual Evidence**: Sign catalogues recognize the family relationship  \n✓ **Syntactic Support**: Corpus analysis shows consistent positional behavior  ",
+            "✓ **Archaeological Alignment**: Administrative context fits validation functions  \n✓ **Comparative Analysis**: Parallel structures in other ancient scripts  \n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universal-translation-0-0/blob/f46b78505000ce38d9e4cbe86c4086906f152204/docs/02-dictionary-00-link.md",
+          "fragments": [
+            "\n### Token Structure\n",
+            "- Semantic meaning\n- Language family associations\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/sfh-formalization-lab/blob/a970cbf387df71d2a62686f0672ecf39433ac27b/docs/integration-synthesis.md",
+          "fragments": [
+            "\n**Intuitive slogan**: \"I read hidden structure through likelihood ratios\"\n",
+            "   - Parameter space: $\\Theta$\n   - Parametric family: $\\{p(\\cdot \\mid \\theta) : \\theta \\in \\Theta\\}$\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/docs/i18n-gloss-system.md",
+          "fragments": [
+            "\n### Data Structure\n",
+            "    \"opcode_guess\": \"ENTITY\",\n    \"functional_family\": \"HUMAN_AGENT\"\n  },"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universe-0-0/blob/2139adde4ffb908e90a39b1927a254d00b830f1c/FORMAL-INVITATION-SPECS.md",
+          "fragments": [
+            "    ip_royalties: \"Percentage of commercial applications\"\n    equity_options: \"If applicable to organizational structure\"\n    ",
+            "    relocation: \"Fully covered\"\n    family_support: \"Housing, education, healthcare\"\n    "
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/SIGNS_328_372_QUICKSTART.md",
+          "fragments": [
+            "\n### Monoid Structure\n",
+            "\n| Family | Range | Description |\n|--------|-------|-------------|"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/millennium-riemann-I/blob/c6deb99b3db20388d834392b6fba7e52724ee1af/docs/i-operator-regularization.md",
+          "fragments": [
+            "2. **Integrability**: The integral converges in the extended sense\n3. **Analytic compatibility**: Respects analytic structure of original function\n",
+            "\n**Key Claim**: There exists a kernel family {f_s}_{s∈ℭℭ} such that:\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/docs/2_GRAMMAR/INDEX.md",
+          "fragments": [
+            "\n- **Sign classification**: Morphology + position + context → family\n- **Positional validation**: Check initial/medial/final constraints",
+            "- **State construction**: Build institutional state from families\n- **Translation generation**: Apply templates based on state structure\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Millennium/blob/2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6/docs/universal-tree/07-operators.md",
+          "fragments": [
+            "\nThe universal framework for Millennium Problems relies on four fundamental families of operators: **Arithmetic**, **Algebraic**, **Topological**, and **Analytic**. This document provides detailed definitions for each family.\n",
+            "\nArithmetic operators encode the numerical and valuation-theoretic structure. They are fundamental for problems involving number theory and L-functions.\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/demo_m34x_symbols.py",
+          "fragments": [
+            "    where each graphic variation encodes a distinct formal state of\n    administrative validation. This is not a \"symbol family\" in the\n    traditional sense, but a functional grammatical class.",
+            "    ────────────────────────\n    - Shared base structure (U-form with V-inverted closure)\n    - Differentiation by internal modifiers (bars, cross patterns)"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/Universal-translation-0-0/blob/f46b78505000ce38d9e4cbe86c4086906f152204/docs/data-standards.md",
+          "fragments": [
+            "  \"tokens\": [\"list\", \"of\", \"tokens\"],\n  \"phonemes\": [{\"token\": \"...\", \"ipa\": \"...\", \"family\": \"...\"}],\n  \"symbolic\": [{\"token\": \"...\", \"symbolic_tags\": [...]}],",
+            "- `MAJOR.MINOR.PATCH`\n- Major: Breaking changes to structure\n- Minor: New fields, backward compatible"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/SIGN_394_INTEGRATION_GUIDE.md",
+          "fragments": [
+            "**Features:**\n- Cache-aligned structures\n- Zero-overhead abstractions",
+            "   family(343) = Qualified\n   family(394) = Entity (compositional)\n   ```"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/research/README.md",
+          "fragments": [
+            "\n#### Structure of Each Glyph File\n",
+            "- Cross-linguistic mapping (Hebrew, Sanskrit, Tamil, Sumerian)\n- Domain classification (functional family, POS)\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/m-core-hodge/blob/31d96f3dae43aac29393f8502927f5376fffbfa2/audit/repro_R1.lean",
+          "fragments": [
+            "\n/-- Abstract algebraic spread family attached to one variety X.\n    The proposition fields are obligations; this structure does not manufacture",
+            "    proofs of them. -/\nstructure AlgebraicSpreadFamily\n    (G : GradedRationalHodgeData) (X : G.Variety) where"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/harappan-00-universal/blob/3e921fe66f6ec3e63a56b2ad00b6aef080cf6933/U_CLASS_IMPLEMENTATION_COMPLETE.md",
+          "fragments": [
+            "   - \"Class + modifier\" distinction documented for Indus\n   - Visual family recognized in sign catalogues\n   - Syntactic patterns support interpretation",
+            "\n### Data Structure (7 Symbols)\n"
+          ]
+        },
+        {
+          "url": "https://github.com/ShantiDraconis/universal-emergent-logic-/blob/2501918bf60aab972b5d4c493f9735c2dd3f28a4/docs/FORMALIZATION_COMPLETE.md",
+          "fragments": [
+            "\n**Theorem (LC ⟹ RH):**\n\nIf the family {B_T}_{T≥T₀} satisfies:\n1. **Arithmetic encoding:** Weights from Λ(n), explicit formula structure\n2. **Error control:** Truncation/smoothing uniformly controlled\n3. **Uniform coercivity:** ∃c > 0: λ_min(T) ≥ c for all T ≥ T₀"
+          ]
+        }
+      ]
+    }
+  ]
+}
