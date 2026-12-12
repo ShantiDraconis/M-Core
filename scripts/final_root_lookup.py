@@ -10,11 +10,24 @@ def build(root, db):
     with sqlite3.connect(db) as conn:
         conn.execute("CREATE VIRTUAL TABLE IF NOT EXISTS records USING fts5(kind, origin, body)")
         conn.execute("DELETE FROM records")
-        for batch in idx["batches"]:
+        # Use the reconciled inventory as membership; preserve pagination metadata
+        # where available. Initial search batches alone omit recovered branches.
+        branch_metadata = {}
+        for batch in idx["batches"] + idx["pagination_batches"]:
             path = docs / batch["path"]
             for record in json.loads(path.read_text()):
                 for branch in record["branches"]:
-                    conn.execute("INSERT INTO records VALUES (?,?,?)", ("branch", record["repo"], json.dumps(branch, ensure_ascii=False)))
+                    branch_metadata[record["repo"], branch["branch"]] = branch
+        reconciled = json.loads((docs / idx["deduplication"]["path"]).read_text())
+        branch_keys = [(record["repo"], name) for record in reconciled["rows"]
+                       for name in record["branches"]]
+        if len(branch_keys) != idx["branch_entries"] or len(set(branch_keys)) != len(branch_keys):
+            raise ValueError("Reconciled inventory differs from declared unique branch count")
+        if not branch_metadata.keys() <= set(branch_keys):
+            raise ValueError("Reconciled inventory dropped a branch from its source batches")
+        conn.executemany("INSERT INTO records VALUES (?,?,?)",
+                         (("branch", repo, json.dumps(branch_metadata.get((repo, name),
+                             {"branch": name}), ensure_ascii=False)) for repo, name in branch_keys))
         concept_path = docs / idx["concept_index"]["path"]
         for concept in json.loads(concept_path.read_text())["concepts"]:
             conn.execute("INSERT INTO records VALUES (?,?,?)", ("concept_unverified", concept["problem"], json.dumps(concept, ensure_ascii=False)))
