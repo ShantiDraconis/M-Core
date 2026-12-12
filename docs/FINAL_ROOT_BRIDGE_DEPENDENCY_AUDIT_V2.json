@@ -1,0 +1,110 @@
+{
+  "method": "static source inspection; no kernel or transitive axiom certification",
+  "verified": false,
+  "modules": [
+    {
+      "n": "MellinRho",
+      "sha": "d0921cac925f77c5223014ccca60b478fe696646",
+      "imports": [
+        "import ATK.ZetaStrip",
+        "import ATK.RiemannFaithful"
+      ],
+      "declarations": 10,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem mellin_rho {k : ℕ} (hk : 1 ≤ k) {s : ℂ} (hs0 : 0 < s.re) (hs1 : s.re < 1) :",
+        "theorem mellinConvergent_rho {k : ℕ} (hk : 1 ≤ k) {s : ℂ} (hs0 : 0 < s.re) (hs1 : s.re < 1) :",
+        "theorem mellin_rho_eq_zero {k : ℕ} (hk : 1 ≤ k) {s : ℂ} (hs0 : 0 < s.re) (hs1 : s.re < 1)"
+      ]
+    },
+    {
+      "n": "RiemannStates",
+      "sha": "b3f4c5c99c544652fb84a85358e43d27ca561167",
+      "imports": [
+        "import ATK.RiemannFaithful"
+      ],
+      "declarations": 9,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem limite_DN_em : ∃ L : ℝ, 0 ≤ L ∧ L < 1 ∧ Tendsto DN atTop (𝓝 L) :=",
+        "theorem O1_iff_nao_finito : Tendsto DN atTop (𝓝 0) ↔ ¬ Comporta atTop DN Estado7.finito := by",
+        "theorem riemann_de_nao_finito (hB : BaezDuarteCriterion)"
+      ]
+    },
+    {
+      "n": "NSUnico",
+      "sha": "f32754d7a6001d3c5e8969c08ad6a64988c36e2b",
+      "imports": [
+        "import ATK.NSMild",
+        "import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform"
+      ],
+      "declarations": 39,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem div_sub_fields {u₁ u₂ : E3 → E3} (hu₁ : ContDiff ℝ ∞ u₁) (hu₂ : ContDiff ℝ ∞ u₂)",
+        "theorem Wc_campo (hS₁ : SolucaoLocal ν u₀ T₁ U₁ P₁) (hS₂ : SolucaoLocal ν u₀ T₂ U₂ P₂)",
+        "theorem unicidade (hS₁ : SolucaoLocal ν u₀ T₁ U₁ P₁) (hS₂ : SolucaoLocal ν u₀ T₂ U₂ P₂)"
+      ]
+    },
+    {
+      "n": "CookLevinGerador",
+      "sha": "0b3d3d5e50aadec2b786c9c84716e02c2f320ccb",
+      "imports": [
+        "import ATK.CookLevinLacos",
+        "import ATK.CookLevinReducao"
+      ],
+      "declarations": 45,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem fR_saida {DD T Hb H : ℕ} (hH : H = Hb + A.d + DD) (hemp : ∀ l, ATK.CookLevinBase.emp (A.M l) ≤ DD) :",
+        "theorem geraU_progR {rT rHb t i : Fin R} {DD : ℕ} {E₀ : Env R} {S : List (Fin R)} {T Hb : ℕ}",
+        "theorem geraU_progTab (g : Regs R) (e : Bool → Γ A.k₀) (cands : List (Γ A.k₀)) (acc : Γ A.k₁)"
+      ]
+    },
+    {
+      "n": "BLJensen",
+      "sha": "27e1a8208e64fc50d0ca90bf5e505b0128234d5d",
+      "imports": [
+        "import Mathlib.Analysis.Complex.JensenFormula",
+        "import Mathlib.NumberTheory.LSeries.ZetaZeros"
+      ],
+      "declarations": 4,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem ncard_le_sum_divisor {c : ℂ} {r : ℝ} {f : ℂ → ℂ} {S : Set ℂ} (hS : S.Finite)",
+        "theorem zeta_order_ne_top {u : ℂ} (hu : u ≠ 1) : analyticOrderAt riemannZeta u ≠ ⊤ := by",
+        "theorem ncard_zeros_zeta_le {c : ℂ} {r R : ℝ} {S : Set ℂ} (r_pos : 0 < r) (r_lt_R : r < R)"
+      ]
+    },
+    {
+      "n": "BLMediaZeta",
+      "sha": "7164ce97da36a3bf66f309ac87e0efaee7d9c29a",
+      "imports": [
+        "import ATK.BLCauda",
+        "import ATK.BLDirichlet"
+      ],
+      "declarations": 6,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem bloco {σ0 : ℝ} (h0 : 1 / 2 < σ0) (h1 : σ0 ≤ 3 / 4) :",
+        "theorem parte_baixa (σ0 : ℝ) :",
+        "theorem media_zeta {σ0 : ℝ} (h0 : 1 / 2 < σ0) (h1 : σ0 ≤ 3 / 4) :"
+      ]
+    },
+    {
+      "n": "BohrLandau",
+      "sha": "1347485a8cee7c7055889c5819329d369e0261ce",
+      "imports": [
+        "import ATK.EixoDeslocado",
+        "import Mathlib.NumberTheory.LSeries.ZetaZeros"
+      ],
+      "declarations": 12,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem rh_bohrLandau (h : RiemannHypothesis) : TeoremaBohrLandau :=",
+        "theorem rh_densidade (h : RiemannHypothesis) : Densidade := by",
+        "theorem densidade_de_bohrLandau (hBL : TeoremaBohrLandau) (hN : CrescimentoN) : Densidade := by"
+      ]
+    }
+  ]
+}
