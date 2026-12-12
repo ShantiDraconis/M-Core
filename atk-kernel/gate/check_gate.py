@@ -16,11 +16,15 @@ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 def main(log_path, expected_path):
     text = open(log_path, encoding="utf-8", errors="replace").read()
     expected = [l.strip() for l in open(expected_path) if l.strip() and not l.startswith("#")]
+    if not expected:
+        print("EMPTY_EXPECTED_LIST\nCHECK_GATE=FAIL")
+        return 1
     axioms = {}
     for m in re.finditer(r"'(\S+?)' depends on axioms: \[([^\]]*)\]", text, re.S):
-        axioms[m.group(1)] = [a.strip() for a in m.group(2).replace("\n", " ").split(",") if a.strip()]
+        names = frozenset(a.strip() for a in m.group(2).replace("\n", " ").split(",") if a.strip())
+        axioms.setdefault(m.group(1), set()).add(names)
     for m in re.finditer(r"'(\S+?)' does not depend on any axioms", text):
-        axioms[m.group(1)] = []
+        axioms.setdefault(m.group(1), set()).add(frozenset())
     errors = [l for l in text.splitlines() if re.search(r"(^|:\s*)error\b", l)]
     ok = True
     for name in expected:
@@ -28,10 +32,15 @@ def main(log_path, expected_path):
             print(f"MISSING   {name}")
             ok = False
             continue
-        bad = [a for a in axioms[name] if a not in ALLOWED]
+        if len(axioms[name]) != 1:
+            print(f"CONFLICT  {name}")
+            ok = False
+            continue
+        reported = sorted(next(iter(axioms[name])))
+        bad = [a for a in reported if a not in ALLOWED]
         status = "CERTIFIED" if not bad else "REJECTED"
         ok = ok and not bad
-        print(f"{status:9} {name}  axioms={axioms[name]}" + (f"  forbidden={bad}" if bad else ""))
+        print(f"{status:9} {name}  axioms={reported}" + (f"  forbidden={bad}" if bad else ""))
     if errors:
         ok = False
         print(f"ERRORS    {len(errors)}")
