@@ -82,7 +82,10 @@ abbrev Problem := Fin 7
 def combinations : Finset (Finset Problem) :=
   (Finset.univ : Finset Problem).powerset.erase ∅
 
-theorem combination_count : combinations.card = 127 := by decide
+theorem combination_count : combinations.card = 127 := by
+  rw [combinations, Finset.card_erase_of_mem (Finset.empty_mem_powerset _),
+    Finset.card_powerset, Finset.card_univ, Fintype.card_fin]
+  decide
 
 inductive EvidenceState (P : Prop) : Type
   | proved : P → EvidenceState P
@@ -143,7 +146,12 @@ end ATK.ConsolidatedProof
 namespace ATK.ConsolidatedProof
 inductive ResidualNode where
   | rh | o2 | o3 | o4 | b5 | o5 | mod | b6 | o6 | o7 | b7 | o8 | core
-  deriving DecidableEq, Repr, Fintype
+  deriving DecidableEq, Repr
+
+open ResidualNode in
+instance : Fintype ResidualNode where
+  elems := {rh, o2, o3, o4, b5, o5, mod, b6, o6, o7, b7, o8, core}
+  complete x := by cases x <;> decide
 
 open ResidualNode in
 def requestedEdges : List (ResidualNode × ResidualNode) :=
@@ -160,7 +168,8 @@ def candidateEdge (a b : ResidualNode) : Prop :=
   (a,b) ∈ allNodePairs
 
 theorem every_pair_candidate (a b : ResidualNode) :
-    candidateEdge a b := by simp [candidateEdge, allNodePairs]
+    candidateEdge a b :=
+  Finset.mem_product.mpr ⟨Finset.mem_univ a, Finset.mem_univ b⟩
 
 inductive EdgeEvidence (P : ResidualNode → Prop) (a b : ResidualNode) : Type
   | unknown
@@ -188,13 +197,21 @@ namespace ATK.ConsolidatedProof
 inductive ExtendedNode where
   | existing : ResidualNode → ExtendedNode
   | b2
-  deriving DecidableEq, Repr, Fintype
+  deriving DecidableEq, Repr
+
+instance : Fintype ExtendedNode where
+  elems := {.existing .rh, .existing .o2, .existing .o3, .existing .o4, .existing .b5, .existing .o5, .existing .mod, .existing .b6, .existing .o6, .existing .o7, .existing .b7, .existing .o8, .existing .core, .b2}
+  complete x := by
+    cases x with
+    | b2 => decide
+    | existing x => cases x <;> decide
 
 def extendedPairs : Finset (ExtendedNode × ExtendedNode) :=
   Finset.univ ×ˢ Finset.univ
 
 theorem extended_pair_coverage (a b : ExtendedNode) :
-    (a,b) ∈ extendedPairs := by simp [extendedPairs]
+    (a,b) ∈ extendedPairs :=
+  Finset.mem_product.mpr ⟨Finset.mem_univ a, Finset.mem_univ b⟩
 
 def requestedB2Edge : ExtendedNode × ExtendedNode :=
   (.existing .o3, .b2)
