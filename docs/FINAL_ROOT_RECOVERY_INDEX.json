@@ -2051,7 +2051,7 @@
     "new_kernel_certificates": 0,
     "certified_problems": 0,
     "branch_search_exhaustive": false,
-    "next": "Run pinned gate on compatible checkout with RH and MordellWeil modules; verify exact types and axioms; reconcile B3 historical evidence with residual queue; do not promote on build alone",
+    "next": "Add exact #check/type assertions and axiom allowlist for minimal RH external and MW targets; run real pinned kernel only after validating deployment configuration",
     "final_root": null,
     "execution_policy": "Preserve, recover, integrate, demonstrate, compile, certify, close, publish, index; terminal values only from genuine audited evidence; no arbitrary parameter assignments.",
     "gate_hardening": {
@@ -2070,7 +2070,24 @@
         "exact theorem type",
         "transitive axiom audit",
         "faithful model"
-      ]
+      ],
+      "local_control_test": {
+        "target": "25234e6dadbafef967406fc6e296374f654f0b1b",
+        "toolchain": "v4.35.0",
+        "manifest_blob": "e635445f5e02dbb82dc172b9a72017e16bb95f53",
+        "method": "local shell reproduction of gate control flow with mock lake/lean, not actual Lean or exact script bytes",
+        "results": {
+          "build_failure": 1,
+          "manifest_mutation": 1,
+          "module_check_failure": 1,
+          "success": 0
+        },
+        "failure_status_absent": true,
+        "actual_kernel_test": false,
+        "railway_recent_active_jobs": 0,
+        "railway_latest_status": "CRASHED",
+        "new_deployment": false
+      }
     }
   },
   "master_protocol_017": {
