@@ -59,6 +59,9 @@ logs de compilação, hashes de arquivos e commits, índice atualizado, instruç
 - À espera de kernel: `ATK/Terminal/RH.lean`; branch `proof/final-root-spec-20261212`
   (`ATK/FinalRootSpec.lean`); `M-private` (fragmento B8, lemas A3).
 - GitHub Actions da conta: `startup_failure` desde 2026-11-25. Rota alternativa: Railway.
+- Pin atual (Lean v4.35.0, Mathlib `56a00585`, desde `1277ceb`, 2026-12-08): nenhum build ainda.
+  O certificado Railway de Mordell–Weil é do pin anterior (v4.34.1); um build do `main` resolve
+  tudo de uma vez: os teoremas do ATK, Mordell–Weil, `Terminal/RH` e, no branch, `FinalRootSpec`.
 
 Nenhum protocolo garante a resolução de conjecturas abertas. Se uma obrigação continuar aberta, o
 registro dá o enunciado exato e a execução recomeça dela.
