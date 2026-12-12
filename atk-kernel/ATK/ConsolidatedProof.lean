@@ -42,3 +42,37 @@ theorem final_root_of_exact_terms (M : ATK.ClosedMath.Models)
 end ATK.ConsolidatedProof
 #print axioms ATK.ConsolidatedProof.historical_witness
 #print axioms ATK.ConsolidatedProof.final_root_of_exact_terms
+
+namespace ATK.ConsolidatedProof
+/-- Residual obligations are precisely those not discharged by available evidence. -/
+def rigidCore {I : Type*} (U C : Set I) : Set I := U \ C
+
+theorem rigidCore_empty_iff {I : Type*} (U C : Set I) :
+    rigidCore U C = ∅ ↔ U ⊆ C := by
+  classical
+  constructor
+  · intro h i hi
+    by_contra hn
+    have hm : i ∈ rigidCore U C := ⟨hi, hn⟩
+    rw [h] at hm
+    exact hm
+  · intro h
+    ext i
+    constructor
+    · intro hi
+      exact (hi.2 (h hi.1)).elim
+    · intro hi
+      exact hi.elim
+
+theorem rigidCore_antitone {I : Type*} (U C D : Set I) (h : C ⊆ D) :
+    rigidCore U D ⊆ rigidCore U C :=
+  fun _ hi => ⟨hi.1, fun hc => hi.2 (h hc)⟩
+
+theorem closure_from_evidence {I : Type*} (U C : Set I) (P : I → Prop)
+    (sound : ∀ i ∈ C, P i) (closed : rigidCore U C = ∅) :
+    ∀ i ∈ U, P i :=
+  fun i hi => sound i ((rigidCore_empty_iff U C).mp closed hi)
+end ATK.ConsolidatedProof
+#print axioms ATK.ConsolidatedProof.rigidCore_empty_iff
+#print axioms ATK.ConsolidatedProof.rigidCore_antitone
+#print axioms ATK.ConsolidatedProof.closure_from_evidence
