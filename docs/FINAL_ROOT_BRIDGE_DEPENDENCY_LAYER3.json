@@ -1,0 +1,131 @@
+{
+  "previous": "FINAL_ROOT_BRIDGE_DEPENDENCY_AUDIT_V2.json",
+  "method": "static inspection only",
+  "verified": false,
+  "modules": [
+    {
+      "n": "ZetaStrip",
+      "sha": "f35c76c864b8e91e4ee1c5b74459a0402d58504e",
+      "imports": [
+        "import Mathlib.NumberTheory.Harmonic.ZetaAsymp",
+        "import Mathlib.NumberTheory.LSeries.SumCoeff",
+        "import Mathlib.NumberTheory.LSeries.Dirichlet",
+        "import Mathlib.Analysis.MellinTransform",
+        "import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+        "import Mathlib.MeasureTheory.Function.Floor",
+        "import Mathlib.Analysis.Complex.Convex"
+      ],
+      "declarations": 14,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem H_eq_of_one_lt {s : ℂ} (hs : 1 < s.re) : H s = 1 / (s - 1) - riemannZeta s / s := by",
+        "theorem H_eq {s : ℂ} (hs : 0 < s.re) : H s = (1 - riemannZeta₀ s) / s := by",
+        "theorem H_eq_zeta {s : ℂ} (hs : 0 < s.re) (hs1 : s ≠ 1) : H s = 1 / (s - 1) - riemannZeta s / s := by"
+      ]
+    },
+    {
+      "n": "RiemannFaithful",
+      "sha": "b8632631cc82cb5e58cae0057ebe7202ed169564",
+      "imports": [
+        "import ATK.RiemannConcrete",
+        "import Mathlib.MeasureTheory.Function.Floor",
+        "import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals"
+      ],
+      "declarations": 25,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem DN_one_lt_one : DN 1 < 1 := by",
+        "theorem primeiro_delta_pos : 0 < DN 0 - DN 1 := by",
+        "theorem DN_lt_one {N : ℕ} (hN : 1 ≤ N) : DN N < 1 :="
+      ]
+    },
+    {
+      "n": "NSMild",
+      "sha": "4621f4f195da3f91536420f81a5e2fd226aabde9",
+      "imports": [
+        "import ATK.NSDual"
+      ],
+      "declarations": 24,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem measurable_wP {g : E3 → C3} (hg : Pesos g) : Measurable fun σ => wP τ U₁ U₂ g σ := by",
+        "theorem measurable_nP {g : E3 → C3} (hg : Pesos g) : Measurable fun σ => nP τ U₁ U₂ g σ := by",
+        "theorem duhamel_testado (hν : 0 ≤ ν) {h : E3 → C3} (hh : Teste h) {t : ℝ} (ht : t ∈ Icc 0 τ) :"
+      ]
+    },
+    {
+      "n": "CookLevinLacos",
+      "sha": "874c2cba6b2785f36dcea886f340ae7b6487e6e5",
+      "imports": [
+        "import ATK.Compilador"
+      ],
+      "declarations": 71,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem wf_polyZ (A : ℕ) (β : Bool) (P : Polynomial ℕ) (x y : Fin R) (cs : List (Fin R)) (hx : x ∉ cs)",
+        "theorem wf_lin (A : ℕ) (δ : ℕ) (β : Bool) (r : Fin R) (ss : List (Fin R)) (hr : r ∉ ss) (k : ℕ) :",
+        "theorem wf_arit (L : ℕ) (q p : Polynomial ℕ) (DD dd : ℕ) : WF (L + 2) (arit L q p DD dd) 0 false := by"
+      ]
+    },
+    {
+      "n": "CookLevinReducao",
+      "sha": "a75015dc9aeb3b93d856ccf89270547f4f153143",
+      "imports": [
+        "import ATK.CookLevinTableau"
+      ],
+      "declarations": 22,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem teste_cadeia_y : cadeia (K := Unit) (.y 2 1) = [true, false, true, true, false, true, false, true] := by",
+        "theorem teste_sat_unit : codCNF [[((0 : ℕ), true)]] ∈ SAT :=",
+        "theorem teste_sat_vazia : codCNF [[]] ∉ SAT := by"
+      ]
+    },
+    {
+      "n": "BLCauda",
+      "sha": "b9d19135ab0fddebd684cf0a6c4cbc4723de15eb",
+      "imports": [
+        "import ATK.MellinPlancherel",
+        "import ATK.BLEulerMaclaurin"
+      ],
+      "declarations": 8,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem cauda_eq_mellin (σ : ℝ) {N : ℕ} (hN : 1 ≤ N) (τ : ℝ) :",
+        "theorem integrable_sq_mellin {σ : ℝ} (hσ : 0 < σ) {N : ℕ} (hN : 1 ≤ N) :",
+        "theorem cauda_L2 {σ : ℝ} (hσ : 0 < σ) {N : ℕ} (hN : 1 ≤ N) :"
+      ]
+    },
+    {
+      "n": "BLDirichlet",
+      "sha": "b505710941c30c3ff52b4a70d501a75c05ab75e1",
+      "imports": [
+        "import Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "import Mathlib.Analysis.SumIntegralComparisons",
+        "import Mathlib.NumberTheory.Harmonic.Bounds",
+        "import Mathlib.Analysis.SpecialFunctions.Pow.Complex"
+      ],
+      "declarations": 20,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem a_sq (σ : ℝ) (m : ℕ) : a σ m ^ 2 = ((m : ℝ) + 1) ^ (-2 * σ) := by",
+        "theorem log_bound {ε x U : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) (hx : 1 ≤ x) (hxU : x ≤ U) :",
+        "theorem media_D {σ0 : ℝ} (h0 : 1 / 2 < σ0) (h1 : σ0 ≤ 3 / 4) :"
+      ]
+    },
+    {
+      "n": "EixoDeslocado",
+      "sha": "de29fb3d4a6c25a5919e66406c75ba11a37a87a5",
+      "imports": [
+        "import ATK.ForaDaLinha"
+      ],
+      "declarations": 7,
+      "placeholderLines": [],
+      "lastTheorems": [
+        "theorem eps_par_trivial (ρ : ℂ) : eps ρ ρ ≠ 0 ↔ ρ.re ≠ 1 / 2 := by",
+        "theorem par_deslocado_refuta {ρ₁ ρ₂ : ℂ} (h1 : ρ₁ ∈ Z) (h2 : ρ₂ ∈ Z) (he : eps ρ₁ ρ₂ ≠ 0) :",
+        "theorem tres_zeros {ρ₁ ρ₂ : ℂ} (h1 : ρ₁ ∈ Z) (h2 : ρ₂ ∈ Z) (him : ρ₁.im = ρ₂.im)"
+      ]
+    }
+  ]
+}
