@@ -1,0 +1,14 @@
+import ATK.Conditional.Hodge
+namespace ATK.Intersections.HodgeCodimensionConnection
+open ATK.Conditional.Hodge
+universe u v
+theorem hodge_iff_branches (M : HodgeModel.{u,v}) :
+    HodgeConjecture M ↔ KnownCases M ∧ MiddleCodimension M := by
+  constructor
+  · intro h
+    exact ⟨fun X hX p a _ ha => h X hX p a ha,
+      fun X hX p a _ _ ha => h X hX p a ha⟩
+  · rintro ⟨hB, hO⟩
+    exact hodge_conditional hB hO
+end ATK.Intersections.HodgeCodimensionConnection
+#print axioms ATK.Intersections.HodgeCodimensionConnection.hodge_iff_branches
