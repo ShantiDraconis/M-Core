@@ -144,7 +144,11 @@ end ATK.ConsolidatedProof
 namespace ATK.ConsolidatedProof
 inductive ResidualNode where
   | rh | o2 | o3 | o4 | b5 | o5 | mod | b6 | o6 | o7 | b7 | o8 | core
-  deriving DecidableEq, Repr, Fintype
+  deriving DecidableEq, Repr
+
+instance : Fintype ResidualNode where
+  elems := {.rh, .o2, .o3, .o4, .b5, .o5, .mod, .b6, .o6, .o7, .b7, .o8, .core}
+  complete x := by cases x <;> simp
 
 open ResidualNode in
 def requestedEdges : List (ResidualNode × ResidualNode) :=
@@ -190,7 +194,11 @@ namespace ATK.ConsolidatedProof
 inductive ExtendedNode where
   | existing : ResidualNode → ExtendedNode
   | b2
-  deriving DecidableEq, Repr, Fintype
+  deriving DecidableEq, Repr
+
+instance : Fintype ExtendedNode where
+  elems := insert .b2 (Finset.univ.image ExtendedNode.existing)
+  complete x := by cases x <;> simp
 
 def extendedPairs : Finset (ExtendedNode × ExtendedNode) :=
   Finset.univ ×ˢ Finset.univ
