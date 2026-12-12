@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "coordinator": "ShantiDraconis",
+  "status": "discovery_partial_not_runtime",
+  "checkpoint": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+  "resume": "latest indexed batch; never reset",
+  "sources": [
+    {
+      "repo": "Millennium",
+      "ref": "2eba2b103ede0568a2b5d5e0eedaf2cf13f637d6",
+      "path": "AGENTS.md",
+      "agents": [
+        "AGENT-ORCHESTRATOR",
+        "AGENT-RH",
+        "AGENT-NS",
+        "AGENT-HODGE",
+        "AGENT-BSD",
+        "AGENT-YM",
+        "AGENT-PvsNP",
+        "AGENT-POINCARE",
+        "AGENT-FORMAL",
+        "AGENT-LATEX",
+        "AGENT-CRITIC",
+        "AGENT-SECURITY-GUARDIAN"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "repo": "zero-ai-00",
+      "ref": "31e7f9861e95a4a006755f54db3294a1c138e8c3",
+      "path": "docs/overview.md"
+    },
+    {
+      "repo": "S5-Core-Private",
+      "ref": "9254e270227373862de35d0f7dea3e6b1a757768",
+      "path": "src/peer_review_system.py"
+    },
+    {
+      "repo": "M-Core",
+      "path": "evidence/dependency_report.json"
+    }
+  ],
+  "pending_discovery": [
+    "A01–A42 and successors",
+    "Beal specialists",
+    "historical branches",
+    "runtime adapters"
+  ],
+  "entrypoints": {
+    "lookup": "scripts/final_root_lookup.py",
+    "declarations": "scripts/final_root_declarations.py",
+    "gate": "scripts/final_root_execute.py"
+  },
+  "policy": {
+    "preserve_history": true,
+    "deduplicate_by_source_and_statement": true,
+    "dispatch_only_verified_adapters": true,
+    "allow_parallel_independent_obligations": true,
+    "require_exact_terminal_statement": true,
+    "require_transitive_axiom_audit": true,
+    "reject_circular_proofs": true,
+    "never_promote_conditional_to_unconditional": true,
+    "final_root": null
+  },
+  "next": [
+    "resolve imports from latest batch",
+    "recover missing terminals",
+    "discover agent adapters",
+    "build obligation graph",
+    "verify exact statements and compile"
+  ],
+  "deployment_authorized_by_this_manifest": false
+}
