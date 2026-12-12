@@ -149,7 +149,8 @@ open ResidualNode in
 def requestedEdges : List (ResidualNode × ResidualNode) :=
   [(o4,o3),(b7,o4),(o8,b5),(o5,b6),(o7,b5),(o6,o3),
    (mod,o2),(o4,rh),(o2,rh),(mod,rh),(o4,o6),(o7,o7),
-   (b7,rh),(o8,rh),(b5,rh)]
+   (b7,rh),(o8,rh),(b5,rh),
+   (o7,b6),(o7,o6),(b7,o8),(o5,b5),(o3,o3)]
 
 def allNodePairs : Finset (ResidualNode × ResidualNode) :=
   Finset.univ ×ˢ Finset.univ
