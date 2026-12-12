@@ -1,4 +1,4 @@
-"""FINAL_ROOT is the recovery index; proof inventory is its direct evidence source."""
+"""V2: FINAL_ROOT is a verified index, never an administrative status."""
 import json
 import subprocess
 import sys
@@ -27,7 +27,11 @@ def inspect():
         batches[key] = {"listed": len(entries), "missing": [e["path"] for e in entries if not (DOCS / e["path"]).is_file()]}
         if not entries or batches[key]["missing"]:
             blockers.append(key + " incomplete")
-    return {"FINAL_ROOT": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+    blockers.append("Concrete V2 verification witness not implemented or checked")
+    return {"FINAL_ROOT": None,
+            "FINAL_ROOT_TYPE": "MCore.GlobalVerification.V2.FINAL_ROOT",
+            "INDEX": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+            "verification_state": "UNVERIFIED",
             "proof_index": proof_path, "proof_status": proof.get("status"),
             "proof_categories": len(proof.get("categories", [])),
             "proof_structure_coverage": index.get("proof_structure_coverage"),
@@ -40,11 +44,9 @@ def main():
     if "--inspect" in sys.argv:
         return 2 if report["blockers"] else 3
     subprocess.run([sys.executable, str(ROOT / "scripts/final_root_lookup.py"), "--build"], cwd=ROOT, check=True)
-    if report["blockers"]:
-        return 2
-    subprocess.run(["lake", "build", "ATK.ClosedMathGate"], cwd=ROOT / "atk-kernel", check=True)
-    print(json.dumps({"build": "SUCCESS", "verified": False, "next": "Independent exact statement and transitive axiom verification required"}))
-    return 3
+    # No certificate issuance until a concrete, independently fixed specification
+    # and its kernel-checked witness are connected. Metadata cannot discharge this.
+    return 2
 
 if __name__ == "__main__":
     sys.exit(main())
