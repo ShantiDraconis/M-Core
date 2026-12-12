@@ -1,0 +1,2863 @@
+{
+  "records": [
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 76,
+      "name": "contDiff_F0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem contDiff_F0 {g : E3 → C3} (hg : Pesos g) : ContDiff ℝ ∞ (F0 g) ",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Pesos g)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ContDiff ℝ ∞ (F0 g)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 28
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 82,
+      "name": "pesos_mj",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem pesos_mj {g : E3 → C3} (hg : Pesos g) (j : Fin 3) :\n    Pesos (fun ξ => mj j ξ • g ξ) ",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Pesos g)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Pesos (fun ξ => mj j ξ • g ξ)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 25
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 95,
+      "name": "dX_F0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem dX_F0 {g : E3 → C3} (hg : Pesos g) (j : Fin 3) (x : E3) :\n    dX j (F0 g) x = F0 (fun ξ => mj j ξ • g ξ) x ",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Pesos g)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "dX j (F0 g) x = F0 (fun ξ => mj j ξ • g ξ) x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 22
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 103,
+      "name": "integrable_pesos",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem integrable_pesos {g : E3 → C3} (hg : Pesos g) : Integrable g ",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Pesos g)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable g",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 33
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 108,
+      "name": "norm_F0_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem norm_F0_le (g : E3 → C3) (x : E3) : ‖F0 g x‖ ≤ ∫ ξ, ‖g ξ‖ ",
+      "binders": [
+        {
+          "text": "(g : E3 → C3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖F0 g x‖ ≤ ∫ ξ, ‖g ξ‖",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 27
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 114,
+      "name": "plancherel_F0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem plancherel_F0 {g : E3 → C3} (hg : Pesos g) :\n    Integrable (fun x => ‖F0 g x‖ ^ 2) ∧ ∫ x, ‖F0 g x‖ ^ 2 = ∫ ξ, ‖g ξ‖ ^ 2 ",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Pesos g)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable (fun x => ‖F0 g x‖ ^ 2) ∧ ∫ x, ‖F0 g x‖ ^ 2 = ∫ ξ, ‖g ξ‖ ^ 2",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 30
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 118,
+      "name": "cj_F0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem cj_F0 {g : E3 → C3} (hh : ∀ ξ, g (-ξ) = cj (g ξ)) (x : E3) : cj (F0 g x) = F0 g x ",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(-ξ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(g ξ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "cj (F0 g x) = F0 g x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 22
+        },
+        {
+          "token": "∀",
+          "offset": 34
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 121,
+      "name": "herm_mj",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem herm_mj {g : E3 → C3} (hh : ∀ ξ, g (-ξ) = cj (g ξ)) (j : Fin 3) :\n    ∀ ξ, mj j (-ξ) • g (-ξ) = cj (mj j ξ • g ξ) ",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(-ξ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(g ξ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ ξ, mj j (-ξ) • g (-ξ) = cj (mj j ξ • g ξ)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 24
+        },
+        {
+          "token": "∀",
+          "offset": 36
+        },
+        {
+          "token": "∀",
+          "offset": 78
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 138,
+      "name": "contDiff_R0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem contDiff_R0 {g : E3 → C3} (hg : Pesos g) : ContDiff ℝ ∞ (R0 g) ",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Pesos g)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ContDiff ℝ ∞ (R0 g)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 28
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 141,
+      "name": "dX_R0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem dX_R0 {g : E3 → C3} (hg : Pesos g) (j : Fin 3) (x : E3) :\n    dX j (R0 g) x = R0 (fun ξ => mj j ξ • g ξ) x ",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Pesos g)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "dX j (R0 g) x = R0 (fun ξ => mj j ξ • g ξ) x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 22
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 151,
+      "name": "cx_R0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem cx_R0 {g : E3 → C3} (hh : ∀ ξ, g (-ξ) = cj (g ξ)) (x : E3) : cx (R0 g x) = F0 g x ",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(-ξ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(g ξ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "cx (R0 g x) = F0 g x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 22
+        },
+        {
+          "token": "∀",
+          "offset": 34
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 154,
+      "name": "norm_R0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem norm_R0 {g : E3 → C3} (hh : ∀ ξ, g (-ξ) = cj (g ξ)) (x : E3) : ‖R0 g x‖ = ‖F0 g x‖ ",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(-ξ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(g ξ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖R0 g x‖ = ‖F0 g x‖",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 24
+        },
+        {
+          "token": "∀",
+          "offset": 36
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 157,
+      "name": "norm_R0_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem norm_R0_le (g : E3 → C3) (x : E3) : ‖R0 g x‖ ≤ ‖F0 g x‖ ",
+      "binders": [
+        {
+          "text": "(g : E3 → C3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖R0 g x‖ ≤ ‖F0 g x‖",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 27
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 168,
+      "name": "dX_comp_smul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem dX_comp_smul {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {f : E3 → V}\n    (hf : Differentiable ℝ f) (R : ℝ) (j : Fin 3) (x : E3) :\n    dX j (fun y => f (R • y)) x = R • dX j f (R • x) ",
+      "binders": [
+        {
+          "text": "{V : Type*}",
+          "kind": "implicit"
+        },
+        {
+          "text": "[NormedAddCommGroup V]",
+          "kind": "instance"
+        },
+        {
+          "text": "[NormedSpace ℝ V]",
+          "kind": "instance"
+        },
+        {
+          "text": "{f : E3 → V}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf : Differentiable ℝ f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(R : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "dX j (fun y => f (R • y)) x = R • dX j f (R • x)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 82
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 176,
+      "name": "dX_const_mul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem dX_const_mul {f : E3 → ℝ} (hf : Differentiable ℝ f) (c : ℝ) (j : Fin 3) (x : E3) :\n    dX j (fun y => c * f y) x = c * dX j f x ",
+      "binders": [
+        {
+          "text": "{f : E3 → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf : Differentiable ℝ f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(c : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "dX j (fun y => c * f y) x = c * dX j f x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 29
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 187,
+      "name": "contDiff_kap0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem contDiff_kap0 : ContDiff ℝ ∞ kap0 ",
+      "binders": [],
+      "conclusion_candidate": "ContDiff ℝ ∞ kap0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 189,
+      "name": "kap0_le_one",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem kap0_le_one (x : E3) : kap0 x ≤ 1 ",
+      "binders": [
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "kap0 x ≤ 1",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 191,
+      "name": "kap0_nonneg",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem kap0_nonneg (x : E3) : 0 ≤ kap0 x ",
+      "binders": [
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "0 ≤ kap0 x",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 193,
+      "name": "hasCompactSupport_kap0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem hasCompactSupport_kap0 : HasCompactSupport kap0 ",
+      "binders": [],
+      "conclusion_candidate": "HasCompactSupport kap0",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 195,
+      "name": "kap0_one",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem kap0_one {x : E3} (hx : ‖x‖ ≤ 1) : kap0 x = 1 ",
+      "binders": [
+        {
+          "text": "{x : E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hx : ‖x‖ ≤ 1)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "kap0 x = 1",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 201,
+      "name": "contDiff_kR",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem contDiff_kR (R : ℝ) : ContDiff ℝ ∞ (kR R) ",
+      "binders": [
+        {
+          "text": "(R : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ContDiff ℝ ∞ (kR R)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 204,
+      "name": "hasCompactSupport_kR",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem hasCompactSupport_kR {R : ℝ} (hR : R ≠ 0) : HasCompactSupport (kR R) ",
+      "binders": [
+        {
+          "text": "{R : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hR : R ≠ 0)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "HasCompactSupport (kR R)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 208,
+      "name": "kR_bound",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem kR_bound (R : ℝ) (x : E3) : |kR R x| ≤ 1 ",
+      "binders": [
+        {
+          "text": "(R : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "|kR R x| ≤ 1",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 213,
+      "name": "dX_kap0_cont",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem dX_kap0_cont (j : Fin 3) : ContDiff ℝ ∞ (dX j kap0) ",
+      "binders": [
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ContDiff ℝ ∞ (dX j kap0)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 215,
+      "name": "dX_kR",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem dX_kR (R : ℝ) (j : Fin 3) (x : E3) : dX j (kR R) x = R⁻¹ * dX j kap0 (R⁻¹ • x) ",
+      "binders": [
+        {
+          "text": "(R : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "dX j (kR R) x = R⁻¹ * dX j kap0 (R⁻¹ • x)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 218,
+      "name": "dX_dX_kR",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem dX_dX_kR (R : ℝ) (i j : Fin 3) (x : E3) :\n    dX i (dX j (kR R)) x = R⁻¹ * (R⁻¹ * dX i (dX j kap0) (R⁻¹ • x)) ",
+      "binders": [
+        {
+          "text": "(R : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(i j : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "dX i (dX j (kR R)) x = R⁻¹ * (R⁻¹ * dX i (dX j kap0) (R⁻¹ • x))",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 226,
+      "name": "exists_bound_dX_kap0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem exists_bound_dX_kap0 : ∃ C, 0 ≤ C ∧ ∀ j y, |dX j kap0 y| ≤ C ",
+      "binders": [],
+      "conclusion_candidate": "∃ C, 0 ≤ C ∧ ∀ j y, |dX j kap0 y| ≤ C",
+      "quantifier_tokens": [
+        {
+          "token": "∃",
+          "offset": 31
+        },
+        {
+          "token": "∀",
+          "offset": 44
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 237,
+      "name": "exists_bound_dX_dX_kap0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem exists_bound_dX_dX_kap0 : ∃ C, 0 ≤ C ∧ ∀ i j y, |dX i (dX j kap0) y| ≤ C ",
+      "binders": [],
+      "conclusion_candidate": "∃ C, 0 ≤ C ∧ ∀ i j y, |dX i (dX j kap0) y| ≤ C",
+      "quantifier_tokens": [
+        {
+          "token": "∃",
+          "offset": 34
+        },
+        {
+          "token": "∀",
+          "offset": 47
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 248,
+      "name": "kR_eventually_one",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem kR_eventually_one (x : E3) : ∀ᶠ n : ℕ in atTop, kR (n + 1) x = 1 ",
+      "binders": [
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∀ᶠ n : ℕ in atTop, kR (n + 1) x = 1",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 37
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 257,
+      "name": "tendsto_kR",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem tendsto_kR (x : E3) : Tendsto (fun n : ℕ => kR (n + 1) x) atTop (𝓝 1) ",
+      "binders": [
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Tendsto (fun n : ℕ => kR (n + 1) x) atTop (𝓝 1)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 260,
+      "name": "inv_succ_le_one",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem inv_succ_le_one (n : ℕ) : ((n : ℝ) + 1)⁻¹ ≤ 1 ",
+      "binders": [
+        {
+          "text": "(n : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "((n : ℝ) + 1)⁻¹ ≤ 1",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 263,
+      "name": "tendsto_C_inv",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem tendsto_C_inv (C : ℝ) : Tendsto (fun n : ℕ => C * ((n : ℝ) + 1)⁻¹) atTop (𝓝 0) ",
+      "binders": [
+        {
+          "text": "(C : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Tendsto (fun n : ℕ => C * ((n : ℝ) + 1)⁻¹) atTop (𝓝 0)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 267,
+      "name": "dX_kR_bound",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem dX_kR_bound {C : ℝ} (hC : ∀ j y, |dX j kap0 y| ≤ C) (n : ℕ) (j : Fin 3)\n    (x : E3) : |dX j (kR (n + 1)) x| ≤ C * ((n : ℝ) + 1)⁻¹ ",
+      "binders": [
+        {
+          "text": "{C : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hC : ∀ j y, |dX j kap0 y| ≤ C)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(n : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "|dX j (kR (n + 1)) x| ≤ C * ((n : ℝ) + 1)⁻¹",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 34
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 273,
+      "name": "dX_dX_kR_bound",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem dX_dX_kR_bound {C : ℝ} (hC : ∀ i j y, |dX i (dX j kap0) y| ≤ C) (n : ℕ)\n    (i j : Fin 3) (x : E3) : |dX i (dX j (kR (n + 1))) x| ≤ C * ((n : ℝ) + 1)⁻¹ ",
+      "binders": [
+        {
+          "text": "{C : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(dX j kap0)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(n : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(i j : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "|dX i (dX j (kR (n + 1))) x| ≤ C * ((n : ℝ) + 1)⁻¹",
+      "quantifier_tokens": [
+        {
+          "token": "∀",
+          "offset": 37
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 283,
+      "name": "tendsto_dX_kR",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem tendsto_dX_kR (j : Fin 3) (x : E3) :\n    Tendsto (fun n : ℕ => dX j (kR (n + 1)) x) atTop (𝓝 0) ",
+      "binders": [
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Tendsto (fun n : ℕ => dX j (kR (n + 1)) x) atTop (𝓝 0)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 290,
+      "name": "tendsto_dX_dX_kR",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem tendsto_dX_dX_kR (i j : Fin 3) (x : E3) :\n    Tendsto (fun n : ℕ => dX i (dX j (kR (n + 1))) x) atTop (𝓝 0) ",
+      "binders": [
+        {
+          "text": "(i j : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Tendsto (fun n : ℕ => dX i (dX j (kR (n + 1))) x) atTop (𝓝 0)",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 300,
+      "name": "continuous_ex_left",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem continuous_ex_left (x : E3) : Continuous fun ξ => ex ξ x ",
+      "binders": [
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Continuous fun ξ => ex ξ x",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 303,
+      "name": "integrable_ex_smul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem integrable_ex_smul {g : E3 → C3} (hg : Integrable g) (x : E3) :\n    Integrable fun ξ => ex ξ x • g ξ ",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Integrable g)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Integrable fun ξ => ex ξ x • g ξ",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 35
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 308,
+      "name": "F0_add",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem F0_add {f g : E3 → C3} (hf : Integrable f) (hg : Integrable g) (x : E3) :\n    F0 (fun ξ => f ξ + g ξ) x = F0 f x + F0 g x ",
+      "binders": [
+        {
+          "text": "{f g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf : Integrable f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hg : Integrable g)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "F0 (fun ξ => f ξ + g ξ) x = F0 f x + F0 g x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 25
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 314,
+      "name": "F0_sum",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem F0_sum {g : Fin 3 → E3 → C3} (hg : ∀ k, Integrable (g k)) (x : E3) :\n    F0 (fun ξ => ∑ k, g k ξ) x = ∑ k, F0 (g k) x ",
+      "binders": [
+        {
+          "text": "{g : Fin 3 → E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(g k)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "F0 (fun ξ => ∑ k, g k ξ) x = ∑ k, F0 (g k) x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 26
+        },
+        {
+          "token": "→",
+          "offset": 31
+        },
+        {
+          "token": "∀",
+          "offset": 43
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 320,
+      "name": "R0_sum",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem R0_sum {g : Fin 3 → E3 → C3} (hg : ∀ k, Integrable (g k)) (x : E3) :\n    R0 (fun ξ => ∑ k, g k ξ) x = ∑ k, R0 (g k) x ",
+      "binders": [
+        {
+          "text": "{g : Fin 3 → E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(g k)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "R0 (fun ξ => ∑ k, g k ξ) x = ∑ k, R0 (g k) x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 26
+        },
+        {
+          "token": "→",
+          "offset": 31
+        },
+        {
+          "token": "∀",
+          "offset": 43
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 325,
+      "name": "F0_coord",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem F0_coord (g : E3 → C3) (hg : Integrable g) (x : E3) (i : Fin 3) :\n    F0 g x i = ∫ ξ, ex ξ x * g ξ i ",
+      "binders": [
+        {
+          "text": "(g : E3 → C3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hg : Integrable g)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(i : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "F0 g x i = ∫ ξ, ex ξ x * g ξ i",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 25
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 333,
+      "name": "R0_coord",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem R0_coord (g : E3 → C3) (hg : Integrable g) (x : E3) (i : Fin 3) :\n    R0 g x i = (∫ ξ, ex ξ x * g ξ i).re ",
+      "binders": [
+        {
+          "text": "(g : E3 → C3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hg : Integrable g)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(i : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "R0 g x i = (∫ ξ, ex ξ x * g ξ i).re",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 25
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 349,
+      "name": "Teste.pesos",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem Teste.pesos {h : E3 → C3} (hh : Teste h) : Pesos h ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Pesos h",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 28
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 355,
+      "name": "Gk_zero",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem Gk_zero {h : E3 → C3} {η : E3} (h0 : h η = 0) (k : Fin 3) : Gk h k η = 0 ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{η : E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h0 : h η = 0)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(k : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Gk h k η = 0",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 24
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 358,
+      "name": "continuous_Gk",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem continuous_Gk {h : E3 → C3} (hh : Teste h) (k : Fin 3) : Continuous (Gk h k) ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(k : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Continuous (Gk h k)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 30
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 384,
+      "name": "hasCompactSupport_Gk",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem hasCompactSupport_Gk {h : E3 → C3} (hh : Teste h) (k : Fin 3) :\n    HasCompactSupport (Gk h k) ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(k : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "HasCompactSupport (Gk h k)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 37
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 388,
+      "name": "pesos_Gk",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem pesos_Gk {h : E3 → C3} (hh : Teste h) (k : Fin 3) : Pesos (Gk h k) ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(k : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Pesos (Gk h k)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 25
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 391,
+      "name": "Gk_antisymm",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem Gk_antisymm (h : E3 → C3) (k i : Fin 3) (η : E3) : Gk h k η i = -(Gk h i η k) ",
+      "binders": [
+        {
+          "text": "(h : E3 → C3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(k i : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(η : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Gk h k η i = -(Gk h i η k)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 28
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 395,
+      "name": "sum_mj_Gk",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem sum_mj_Gk {h : E3 → C3} (hh : Teste h) (η : E3) : ∑ k, mj k η • Gk h k η = h η ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(η : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∑ k, mj k η • Gk h k η = h η",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 26
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 420,
+      "name": "herm_Gk",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem herm_Gk {h : E3 → C3} (hh : Teste h) (k : Fin 3) (η : E3) :\n    Gk h k (-η) = cj (Gk h k η) ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(k : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(η : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Gk h k (-η) = cj (Gk h k η)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 24
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 440,
+      "name": "R0_eq_sum_dX",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem R0_eq_sum_dX {h : E3 → C3} (hh : Teste h) (x : E3) :\n    R0 h x = ∑ k, dX k (R0 (Gk h k)) x ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "R0 h x = ∑ k, dX k (R0 (Gk h k)) x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 29
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 450,
+      "name": "R0_Gk_antisymm",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem R0_Gk_antisymm {h : E3 → C3} (hh : Teste h) (k i : Fin 3) (x : E3) :\n    R0 (Gk h k) x i = -(R0 (Gk h i) x k) ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(k i : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "R0 (Gk h k) x i = -(R0 (Gk h i) x k)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 31
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 460,
+      "name": "hcs_dX_gen",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem hcs_dX_gen {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {F : E3 → V}\n    (hF : HasCompactSupport F) (j : Fin 3) : HasCompactSupport (dX j F) ",
+      "binders": [
+        {
+          "text": "{V : Type*}",
+          "kind": "implicit"
+        },
+        {
+          "text": "[NormedAddCommGroup V]",
+          "kind": "instance"
+        },
+        {
+          "text": "[NormedSpace ℝ V]",
+          "kind": "instance"
+        },
+        {
+          "text": "{F : E3 → V}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hF : HasCompactSupport F)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "HasCompactSupport (dX j F)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 80
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 467,
+      "name": "dX_fun_sum",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem dX_fun_sum {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {f : Fin 3 → E3 → V}\n    {x : E3} (hf : ∀ k, DifferentiableAt ℝ (f k) x)\n    (i : Fin 3) : dX i (fun y => ∑ k, f k y) x = ∑ k, dX i (f k) x ",
+      "binders": [
+        {
+          "text": "{V : Type*}",
+          "kind": "implicit"
+        },
+        {
+          "text": "[NormedAddCommGroup V]",
+          "kind": "instance"
+        },
+        {
+          "text": "[NormedSpace ℝ V]",
+          "kind": "instance"
+        },
+        {
+          "text": "{f : Fin 3 → E3 → V}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{x : E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(f k)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(i : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "dX i (fun y => ∑ k, f k y) x = ∑ k, dX i (f k) x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 83
+        },
+        {
+          "token": "→",
+          "offset": 88
+        },
+        {
+          "token": "∀",
+          "offset": 112
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 474,
+      "name": "dX_fun_neg",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem dX_fun_neg {f : E3 → ℝ} (i : Fin 3) (x : E3) : dX i (fun y => -f y) x = -dX i f x ",
+      "binders": [
+        {
+          "text": "{f : E3 → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(i : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "dX i (fun y => -f y) x = -dX i f x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 27
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 479,
+      "name": "dX_dX_eq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem dX_dX_eq {f : E3 → ℝ} (hf : ContDiff ℝ 2 f) (i k : Fin 3) (x : E3) :\n    dX i (dX k f) x = fderiv ℝ (fderiv ℝ f) x (e i) (e k) ",
+      "binders": [
+        {
+          "text": "{f : E3 → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf : ContDiff ℝ 2 f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(i k : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "dX i (dX k f) x = fderiv ℝ (fderiv ℝ f) x (e i) (e k)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 25
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 489,
+      "name": "dX_dX_comm",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem dX_dX_comm {f : E3 → ℝ} (hf : ContDiff ℝ 2 f) (i k : Fin 3) (x : E3) :\n    dX i (dX k f) x = dX k (dX i f) x ",
+      "binders": [
+        {
+          "text": "{f : E3 → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf : ContDiff ℝ 2 f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(i k : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "dX i (dX k f) x = dX k (dX i f) x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 27
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 503,
+      "name": "contDiff_Gr",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem contDiff_Gr {h : E3 → C3} (hh : Teste h) (k : Fin 3) : ContDiff ℝ ∞ (Gr h k) ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(k : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ContDiff ℝ ∞ (Gr h k)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 28
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 506,
+      "name": "contDiff_kG",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem contDiff_kG {h : E3 → C3} (hh : Teste h) (n : ℕ) (k : Fin 3) :\n    ContDiff ℝ ∞ (fun y => kR (n + 1) y • Gr h k y) ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(n : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(k : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ContDiff ℝ ∞ (fun y => kR (n + 1) y • Gr h k y)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 28
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 510,
+      "name": "contDiff_phiN",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem contDiff_phiN {h : E3 → C3} (hh : Teste h) (n : ℕ) : ContDiff ℝ ∞ (phiN h n) ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(n : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "ContDiff ℝ ∞ (phiN h n)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 30
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 514,
+      "name": "hasCompactSupport_phiN",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem hasCompactSupport_phiN {h : E3 → C3} (_hh : Teste h) (n : ℕ) :\n    HasCompactSupport (phiN h n) ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(_hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(n : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "HasCompactSupport (phiN h n)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 39
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 529,
+      "name": "div_phiN",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem div_phiN {h : E3 → C3} (hh : Teste h) (n : ℕ) (x : E3) :\n    div (phiN h n) x = 0 ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(n : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "div (phiN h n) x = 0",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 25
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 572,
+      "name": "dX_fun_add",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem dX_fun_add {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {f g : E3 → V} {x : E3}\n    (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x) (i : Fin 3) :\n    dX i (fun y => f y + g y) x = dX i f x + dX i g x ",
+      "binders": [
+        {
+          "text": "{V : Type*}",
+          "kind": "implicit"
+        },
+        {
+          "text": "[NormedAddCommGroup V]",
+          "kind": "instance"
+        },
+        {
+          "text": "[NormedSpace ℝ V]",
+          "kind": "instance"
+        },
+        {
+          "text": "{f g : E3 → V}",
+          "kind": "implicit"
+        },
+        {
+          "text": "{x : E3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf : DifferentiableAt ℝ f x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hg : DifferentiableAt ℝ g x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(i : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "dX i (fun y => f y + g y) x = dX i f x + dX i g x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 82
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 580,
+      "name": "phiN_eq",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem phiN_eq {h : E3 → C3} (hh : Teste h) (n : ℕ) (x : E3) :\n    phiN h n x = ∑ k, dX k (kR (n + 1)) x • Gr h k x + kR (n + 1) x • R0 h x ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(n : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "phiN h n x = ∑ k, dX k (kR (n + 1)) x • Gr h k x + kR (n + 1) x • R0 h x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 24
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 589,
+      "name": "dX_phiN",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem dX_phiN {h : E3 → C3} (hh : Teste h) (n : ℕ) (j : Fin 3) (x : E3) :\n    dX j (phiN h n) x = ∑ k, (dX j (dX k (kR (n + 1))) x • Gr h k x +\n      dX k (kR (n + 1)) x • dX j (Gr h k) x) +\n      (dX j (kR (n + 1)) x • R0 h x + kR (n + 1) x • dX j (R0 h) x) ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(n : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "dX j (phiN h n) x = ∑ k, (dX j (dX k (kR (n + 1))) x • Gr h k x +\n      dX k (kR (n + 1)) x • dX j (Gr h k) x) +\n      (dX j (kR (n + 1)) x • R0 h x + kR (n + 1) x • dX j (R0 h) x)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 24
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 611,
+      "name": "tendsto_phiN",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem tendsto_phiN {h : E3 → C3} (hh : Teste h) (x : E3) :\n    Tendsto (fun n => phiN h n x) atTop (𝓝 (R0 h x)) ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Tendsto (fun n => phiN h n x) atTop (𝓝 (R0 h x))",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 29
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 623,
+      "name": "tendsto_dX_phiN",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem tendsto_dX_phiN {h : E3 → C3} (hh : Teste h) (j : Fin 3) (x : E3) :\n    Tendsto (fun n => dX j (phiN h n) x) atTop (𝓝 (dX j (R0 h) x)) ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Tendsto (fun n => dX j (phiN h n) x) atTop (𝓝 (dX j (R0 h) x))",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 32
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 647,
+      "name": "norm_phiN_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem norm_phiN_le {h : E3 → C3} (hh : Teste h) {C1 : ℝ}\n    (hC1 : ∀ j y, |dX j kap0 y| ≤ C1) (n : ℕ) (x : E3) : ‖phiN h n x‖ ≤ Dphi h C1 x ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{C1 : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hC1 : ∀ j y, |dX j kap0 y| ≤ C1)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(n : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖phiN h n x‖ ≤ Dphi h C1 x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 29
+        },
+        {
+          "token": "∀",
+          "offset": 70
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 667,
+      "name": "norm_dX_phiN_le",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem norm_dX_phiN_le {h : E3 → C3} (hh : Teste h) {C1 C2 : ℝ}\n    (hC1 : ∀ j y, |dX j kap0 y| ≤ C1) (hC2 : ∀ i j y, |dX i (dX j kap0) y| ≤ C2) (n : ℕ)\n    (j : Fin 3) (x : E3) : ‖dX j (phiN h n) x‖ ≤ DdPhi h C1 C2 j x ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "{C1 C2 : ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hC1 : ∀ j y, |dX j kap0 y| ≤ C1)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(dX j kap0)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(n : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(x : E3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "‖dX j (phiN h n) x‖ ≤ DdPhi h C1 C2 j x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 32
+        },
+        {
+          "token": "∀",
+          "offset": 76
+        },
+        {
+          "token": "∀",
+          "offset": 110
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 698,
+      "name": "L2B.add",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem L2B.add {f g : E3 → ℝ} (hf : L2B f) (hg : L2B g) : L2B fun x => f x + g x ",
+      "binders": [
+        {
+          "text": "{f g : E3 → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf : L2B f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hg : L2B g)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "L2B fun x => f x + g x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 26
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 708,
+      "name": "L2B.const_mul",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem L2B.const_mul {f : E3 → ℝ} (hf : L2B f) (c : ℝ) : L2B fun x => c * f x ",
+      "binders": [
+        {
+          "text": "{f : E3 → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hf : L2B f)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(c : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "L2B fun x => c * f x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 30
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 715,
+      "name": "L2B.sum",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem L2B.sum {f : Fin 3 → E3 → ℝ} (hf : ∀ k, L2B (f k)) : L2B fun x => ∑ k, f k x ",
+      "binders": [
+        {
+          "text": "{f : Fin 3 → E3 → ℝ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(f k)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "L2B fun x => ∑ k, f k x",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 27
+        },
+        {
+          "token": "→",
+          "offset": 32
+        },
+        {
+          "token": "∀",
+          "offset": 43
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 722,
+      "name": "L2B_R0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem L2B_R0 {g : E3 → C3} (hg : Pesos g) : L2B fun x => ‖R0 g x‖ ",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Pesos g)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "L2B fun x => ‖R0 g x‖",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 23
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 731,
+      "name": "L2B_dX_R0",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem L2B_dX_R0 {g : E3 → C3} (hg : Pesos g) (j : Fin 3) : L2B fun x => ‖dX j (R0 g) x‖ ",
+      "binders": [
+        {
+          "text": "{g : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hg : Pesos g)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "L2B fun x => ‖dX j (R0 g) x‖",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 26
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 738,
+      "name": "L2B_Dphi",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem L2B_Dphi {h : E3 → C3} (hh : Teste h) (C1 : ℝ) : L2B (Dphi h C1) ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(C1 : ℝ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "L2B (Dphi h C1)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 25
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/NSTeste.lean",
+      "line": 741,
+      "name": "L2B_DdPhi",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "bcc533ff6405774fe73bcfbd0b3f0925d49f4ce1",
+      "statement": "theorem L2B_DdPhi {h : E3 → C3} (hh : Teste h) (C1 C2 : ℝ) (j : Fin 3) : L2B (DdPhi h C1 C2 j) ",
+      "binders": [
+        {
+          "text": "{h : E3 → C3}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hh : Teste h)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(C1 C2 : ℝ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(j : Fin 3)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "L2B (DdPhi h C1 C2 j)",
+      "quantifier_tokens": [
+        {
+          "token": "→",
+          "offset": 26
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/SevenLocalNuclei.lean",
+      "line": 31,
+      "name": "obstruction_assignment_total",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "0593dbb2d798aeb3aa88d9d8591b8315a2ece933",
+      "statement": "theorem obstruction_assignment_total (p : ProblemId) :\n    ∃ o : TerminalObstruction, obstructionOf p = o ",
+      "binders": [
+        {
+          "text": "(p : ProblemId)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ o : TerminalObstruction, obstructionOf p = o",
+      "quantifier_tokens": [
+        {
+          "token": "∃",
+          "offset": 59
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/SevenLocalNuclei.lean",
+      "line": 37,
+      "name": "obstruction_assignment_injective",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "0593dbb2d798aeb3aa88d9d8591b8315a2ece933",
+      "statement": "theorem obstruction_assignment_injective :\n    Function.Injective obstructionOf ",
+      "binders": [],
+      "conclusion_candidate": "Function.Injective obstructionOf",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/SevenLocalNuclei.lean",
+      "line": 69,
+      "name": "close_local_nucleus",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "0593dbb2d798aeb3aa88d9d8591b8315a2ece933",
+      "statement": "theorem close_local_nucleus (N : OpenRigidNucleus) (hCore : N.Core) :\n    N.Endpoint ",
+      "binders": [
+        {
+          "text": "(N : OpenRigidNucleus)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hCore : N.Core)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "N.Endpoint",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/SevenLocalNuclei.lean",
+      "line": 87,
+      "name": "slotOf_range",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "0593dbb2d798aeb3aa88d9d8591b8315a2ece933",
+      "statement": "theorem slotOf_range (p : ProblemId) :\n    3 ≤ slotOf p ∧ slotOf p < 10 ",
+      "binders": [
+        {
+          "text": "(p : ProblemId)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "3 ≤ slotOf p ∧ slotOf p < 10",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "lean/MCore/FinalFail/SevenLocalNuclei.lean",
+      "line": 91,
+      "name": "slotOf_injective",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "0593dbb2d798aeb3aa88d9d8591b8315a2ece933",
+      "statement": "theorem slotOf_injective : Function.Injective slotOf ",
+      "binders": [],
+      "conclusion_candidate": "Function.Injective slotOf",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealReduction.lean",
+      "line": 42,
+      "name": "primo_ab_divide_c",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d2dae37c9486e9ef0c1231c484a2a7468fd136ab",
+      "statement": "theorem primo_ab_divide_c {a b c x y z p : ℕ} (hp : p.Prime) (hx : 0 < x) (hy : 0 < y)\n    (heq : a ^ x + b ^ y = c ^ z) (ha : p ∣ a) (hb : p ∣ b) : p ∣ c ",
+      "binders": [
+        {
+          "text": "{a b c x y z p : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hp : p.Prime)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hx : 0 < x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy : 0 < y)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(heq : a ^ x + b ^ y = c ^ z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ha : p ∣ a)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hb : p ∣ b)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "p ∣ c",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealReduction.lean",
+      "line": 50,
+      "name": "primo_ac_divide_b",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d2dae37c9486e9ef0c1231c484a2a7468fd136ab",
+      "statement": "theorem primo_ac_divide_b {a b c x y z p : ℕ} (hp : p.Prime) (hx : 0 < x) (hz : 0 < z)\n    (heq : a ^ x + b ^ y = c ^ z) (ha : p ∣ a) (hc : p ∣ c) : p ∣ b ",
+      "binders": [
+        {
+          "text": "{a b c x y z p : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hp : p.Prime)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hx : 0 < x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hz : 0 < z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(heq : a ^ x + b ^ y = c ^ z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(ha : p ∣ a)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hc : p ∣ c)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "p ∣ b",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealReduction.lean",
+      "line": 58,
+      "name": "primo_bc_divide_a",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d2dae37c9486e9ef0c1231c484a2a7468fd136ab",
+      "statement": "theorem primo_bc_divide_a {a b c x y z p : ℕ} (hp : p.Prime) (hy : 0 < y) (hz : 0 < z)\n    (heq : a ^ x + b ^ y = c ^ z) (hb : p ∣ b) (hc : p ∣ c) : p ∣ a ",
+      "binders": [
+        {
+          "text": "{a b c x y z p : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hp : p.Prime)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy : 0 < y)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hz : 0 < z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(heq : a ^ x + b ^ y = c ^ z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hb : p ∣ b)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hc : p ∣ c)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "p ∣ a",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealReduction.lean",
+      "line": 66,
+      "name": "coprime_ac_de_ab",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d2dae37c9486e9ef0c1231c484a2a7468fd136ab",
+      "statement": "theorem coprime_ac_de_ab {a b c x y z : ℕ} (hx : 0 < x) (hz : 0 < z)\n    (heq : a ^ x + b ^ y = c ^ z) (hab : Nat.Coprime a b) : Nat.Coprime a c ",
+      "binders": [
+        {
+          "text": "{a b c x y z : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hx : 0 < x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hz : 0 < z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(heq : a ^ x + b ^ y = c ^ z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hab : Nat.Coprime a b)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Nat.Coprime a c",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealReduction.lean",
+      "line": 74,
+      "name": "coprime_bc_de_ab",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d2dae37c9486e9ef0c1231c484a2a7468fd136ab",
+      "statement": "theorem coprime_bc_de_ab {a b c x y z : ℕ} (hy : 0 < y) (hz : 0 < z)\n    (heq : a ^ x + b ^ y = c ^ z) (hab : Nat.Coprime a b) : Nat.Coprime b c ",
+      "binders": [
+        {
+          "text": "{a b c x y z : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hy : 0 < y)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hz : 0 < z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(heq : a ^ x + b ^ y = c ^ z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hab : Nat.Coprime a b)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "Nat.Coprime b c",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealReduction.lean",
+      "line": 84,
+      "name": "beal_iff_primitive",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d2dae37c9486e9ef0c1231c484a2a7468fd136ab",
+      "statement": "theorem beal_iff_primitive : BealConjecture ↔ BealPrimitive ",
+      "binders": [],
+      "conclusion_candidate": "BealConjecture ↔ BealPrimitive",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 44
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealReduction.lean",
+      "line": 96,
+      "name": "primitive_iff_pairwise",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d2dae37c9486e9ef0c1231c484a2a7468fd136ab",
+      "statement": "theorem primitive_iff_pairwise : BealPrimitive ↔ BealPairwise ",
+      "binders": [],
+      "conclusion_candidate": "BealPrimitive ↔ BealPairwise",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 47
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealReduction.lean",
+      "line": 106,
+      "name": "beal_iff_pairwise",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d2dae37c9486e9ef0c1231c484a2a7468fd136ab",
+      "statement": "theorem beal_iff_pairwise : BealConjecture ↔ BealPairwise ",
+      "binders": [],
+      "conclusion_candidate": "BealConjecture ↔ BealPairwise",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 43
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealReduction.lean",
+      "line": 110,
+      "name": "beal_iff_gcdOne",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d2dae37c9486e9ef0c1231c484a2a7468fd136ab",
+      "statement": "theorem beal_iff_gcdOne : BealConjecture ↔ BealGcdOne ",
+      "binders": [],
+      "conclusion_candidate": "BealConjecture ↔ BealGcdOne",
+      "quantifier_tokens": [
+        {
+          "token": "↔",
+          "offset": 41
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealReduction.lean",
+      "line": 124,
+      "name": "beal_diagonal",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d2dae37c9486e9ef0c1231c484a2a7468fd136ab",
+      "statement": "theorem beal_diagonal {a c x y z : ℕ} (ha : 0 < a) (hc : 0 < c) (hx : 0 < x) (hy : 0 < y)\n    (hz : 2 < z) (heq : a ^ x + a ^ y = c ^ z) :\n    ∃ p : ℕ, p.Prime ∧ p ∣ a ∧ p ∣ a ∧ p ∣ c ",
+      "binders": [
+        {
+          "text": "{a c x y z : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(ha : 0 < a)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hc : 0 < c)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hx : 0 < x)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hy : 0 < y)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hz : 2 < z)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(heq : a ^ x + a ^ y = c ^ z)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "∃ p : ℕ, p.Prime ∧ p ∣ a ∧ p ∣ a ∧ p ∣ c",
+      "quantifier_tokens": [
+        {
+          "token": "∃",
+          "offset": 143
+        }
+      ],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealReduction.lean",
+      "line": 141,
+      "name": "exemplo_nao_primitivo",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d2dae37c9486e9ef0c1231c484a2a7468fd136ab",
+      "statement": "theorem exemplo_nao_primitivo : (2 : ℕ) ^ 3 + 2 ^ 3 = 2 ^ 4 ",
+      "binders": [],
+      "conclusion_candidate": "(2 : ℕ) ^ 3 + 2 ^ 3 = 2 ^ 4",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealReduction.lean",
+      "line": 144,
+      "name": "contraexemplo_expoente_dois",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "d2dae37c9486e9ef0c1231c484a2a7468fd136ab",
+      "statement": "theorem contraexemplo_expoente_dois : (3 : ℕ) ^ 2 + 4 ^ 2 = 5 ^ 2 ∧ Nat.Coprime 3 4 ",
+      "binders": [],
+      "conclusion_candidate": "(3 : ℕ) ^ 2 + 4 ^ 2 = 5 ^ 2 ∧ Nat.Coprime 3 4",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealPartial.lean",
+      "line": 40,
+      "name": "bealIgual_de_beal",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "449d336a2fd617254f0252e442a27b2a9ab7a6b8",
+      "statement": "theorem bealIgual_de_beal (h : BealConjecture) (n : ℕ) : BealIgual n ",
+      "binders": [
+        {
+          "text": "(h : BealConjecture)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(n : ℕ)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "BealIgual n",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealPartial.lean",
+      "line": 44,
+      "name": "beal_expoentes_iguais_de_flt",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "449d336a2fd617254f0252e442a27b2a9ab7a6b8",
+      "statement": "theorem beal_expoentes_iguais_de_flt {n : ℕ} (hF : FermatLastTheoremFor n) : BealIgual n ",
+      "binders": [
+        {
+          "text": "{n : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(hF : FermatLastTheoremFor n)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "BealIgual n",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealPartial.lean",
+      "line": 50,
+      "name": "beal_expoentes_iguais_mult3",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "449d336a2fd617254f0252e442a27b2a9ab7a6b8",
+      "statement": "theorem beal_expoentes_iguais_mult3 {n : ℕ} (h3 : 3 ∣ n) : BealIgual n ",
+      "binders": [
+        {
+          "text": "{n : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h3 : 3 ∣ n)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "BealIgual n",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealPartial.lean",
+      "line": 54,
+      "name": "beal_expoentes_iguais_mult4",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "449d336a2fd617254f0252e442a27b2a9ab7a6b8",
+      "statement": "theorem beal_expoentes_iguais_mult4 {n : ℕ} (h4 : 4 ∣ n) : BealIgual n ",
+      "binders": [
+        {
+          "text": "{n : ℕ}",
+          "kind": "implicit"
+        },
+        {
+          "text": "(h4 : 4 ∣ n)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "BealIgual n",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealPartial.lean",
+      "line": 58,
+      "name": "beal_igual_pequenos",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "449d336a2fd617254f0252e442a27b2a9ab7a6b8",
+      "statement": "theorem beal_igual_pequenos :\n    BealIgual 3 ∧ BealIgual 4 ∧ BealIgual 6 ∧ BealIgual 8 ∧ BealIgual 9 ∧ BealIgual 12 ",
+      "binders": [],
+      "conclusion_candidate": "BealIgual 3 ∧ BealIgual 4 ∧ BealIgual 6 ∧ BealIgual 8 ∧ BealIgual 9 ∧ BealIgual 12",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    },
+    {
+      "path": "atk-kernel/ATK/BealPartial.lean",
+      "line": 65,
+      "name": "beal_igual_de_FLT",
+      "ref": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+      "sha": "449d336a2fd617254f0252e442a27b2a9ab7a6b8",
+      "statement": "theorem beal_igual_de_FLT (hF : FermatLastTheorem) (n : ℕ) (hn : 3 ≤ n) : BealIgual n ",
+      "binders": [
+        {
+          "text": "(hF : FermatLastTheorem)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(n : ℕ)",
+          "kind": "explicit"
+        },
+        {
+          "text": "(hn : 3 ≤ n)",
+          "kind": "explicit"
+        }
+      ],
+      "conclusion_candidate": "BealIgual n",
+      "quantifier_tokens": [],
+      "status": "LEXICAL_UNVERIFIED"
+    }
+  ],
+  "semantic_verification": false,
+  "note": "Binders are not necessarily hypotheses; nested binders may be missed."
+}
