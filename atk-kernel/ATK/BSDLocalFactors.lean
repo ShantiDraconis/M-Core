@@ -77,8 +77,28 @@ theorem badCoeff_bound_primePower {p : Nat} {a : Int} (hp : 2 ≤ p)
     (ha : a.natAbs ≤ 1) (k : Nat) : (badCoeff a k).natAbs ≤ p ^ (2 * k) :=
   Nat.le_trans (badCoeff_bound ha k) (Nat.one_le_pow _ _ (by omega))
 
+/-- An elementary estimate for the trace, given geometric bounds on the point count. -/
+theorem trace_bound_from_point_count (p n : Nat) (hl : 1 ≤ n) (hu : n ≤ 2 * p + 1) :
+    ((p : Int) + 1 - (n : Int)).natAbs ≤ p := by
+  let a : Int := (p : Int) + 1 - (n : Int)
+  change a.natAbs ≤ p
+  by_cases h : 0 ≤ a
+  · have e := Int.ofNat_natAbs_of_nonneg h
+    omega
+  · have hn : 0 ≤ -a := by omega
+    have e := Int.ofNat_natAbs_of_nonneg hn
+    rw [Int.natAbs_neg] at e
+    omega
+
+theorem goodCoeff_bound_from_point_count {p n : Nat} (hp : 2 ≤ p)
+    (hl : 1 ≤ n) (hu : n ≤ 2 * p + 1) (k : Nat) :
+    (goodCoeff p ((p : Int) + 1 - (n : Int)) k).natAbs ≤ p ^ (2 * k) :=
+  goodCoeff_bound hp (trace_bound_from_point_count p n hl hu) k
+
 end ATK.BSDLocalFactors
 
 #print axioms ATK.BSDLocalFactors.goodCoeff_bound
 #print axioms ATK.BSDLocalFactors.badCoeff_bound_primePower
 #print axioms ATK.BSDLocalFactors.goodCoeff_unique
+#print axioms ATK.BSDLocalFactors.trace_bound_from_point_count
+#print axioms ATK.BSDLocalFactors.goodCoeff_bound_from_point_count
