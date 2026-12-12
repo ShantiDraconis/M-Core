@@ -2051,7 +2051,7 @@
     "new_kernel_certificates": 0,
     "certified_problems": 0,
     "branch_search_exhaustive": false,
-    "next": "Run TARGET_SHA=<commit> GATE_MODE=selftest,minimal bash atk-kernel/gate/run_targets.sh once (local or Railway with RAILWAY_DOCKERFILE_PATH=atk-kernel/gate/Dockerfile); accept only a certificate with 4 certified targets and expected_sources_sha256; then GATE_MODE=candidates separately for the BSD module",
+    "next": "Railway service atk-kernel-gate (RAILWAY_DOCKERFILE_PATH=atk-kernel/gate/Dockerfile): GATE_MODE=selftest,bridges first (mordellWeil, nsB3); then GATE_MODE=minimal for RH; accept only certificates with expected_sources_sha256",
     "final_root": null,
     "execution_policy": "Preserve, recover, integrate, demonstrate, compile, certify, close, publish, index; terminal values only from genuine audited evidence; no arbitrary parameter assignments.",
     "gate_hardening": {
@@ -2103,17 +2103,30 @@
       "experimental_separate": "atk-kernel/gate/candidates.txt (GATE_MODE=candidates, non-blocking)",
       "negative_controls": {
         "command": "bash atk-kernel/gate/test/mock_test.sh",
-        "passes": 25,
+        "passes": 30,
         "fails": 0,
         "scope": "mock lean/lake, exact script bytes, control flow only"
       },
-      "expected_sources_sha256": "1042a6009e0f57c41f710edc45e5abcd9bf20803dd4b419b7a32f185b6bff31f",
+      "expected_sources_sha256": "eecbdd8d6f8a88de713d3c393b0bbef28a1a2ab6e59c685635f1fddfba69cc52",
       "recovered_by_type": {
         "nsB3": "ATK.NSCriterio.criterio (closed term; previous-pin audit OK)"
       },
       "coordinator": "Shanti Draconis located (Millennium AGENTS.md, agents-orchestrator.yml); not invocable here; its verify handler is a placeholder, so its output is never evidence",
       "kernel_run": false,
-      "certificate_issued": false
+      "certificate_issued": false,
+      "modes": {
+        "bridges": "mordellWeil + nsB3 (Mathlib only, no GRH)",
+        "minimal": "rh + mordellWeil + nsB3 (builds GRH Main)",
+        "candidates": "BSD module, non-blocking"
+      },
+      "railway_reuse_check": {
+        "e0e17fa8 (m-core-grh-compact, bc09970)": "Lean v4.35.0, Mathlib 56a00585, GRH 72fead1 subDir grh-compact; riemannHypothesis and Terminal.RH.produtor with the three axioms; NOT the current pin (current subDir grh, lakefile and manifest differ; Terminal.RH changed)",
+        "80407166 (m-core-atk-rh, b96f27a)": "full ATK build at Lean v4.34.1 (previous pin)",
+        "closures identical to HEAD": {
+          "ATK.MordellWeilGeral": 12,
+          "ATK.NSCriterio": 20
+        }
+      }
     }
   },
   "master_protocol_017": {

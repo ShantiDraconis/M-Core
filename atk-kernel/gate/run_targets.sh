@@ -12,6 +12,8 @@
 #   minimal     builds ATK.Termos, ATK.Terminal.RH (imports GRH Main), ATK.MordellWeilGeral and
 #               ATK.NSCriterio,
 #               compiles gate/MinimalTargets.lean (exact-type assertions) and checks its axioms
+#   bridges     builds ATK.Termos, ATK.MordellWeilGeral and ATK.NSCriterio only (Mathlib, no GRH),
+#               compiles gate/BridgeTargets.lean and checks its axioms
 #   candidates  separate run for experimental modules in gate/candidates.txt; reported per theorem,
 #               never blocks and never promotes an obligation (conditional transports)
 #
@@ -32,6 +34,7 @@ exec > >(tee -a "$OUT/gate.log") 2>&1
 TEE_PID=$!
 CERT="$OUT/certificate.json"
 MIN_OK=""
+BRIDGE_OK=""
 CAND_RUN=""
 PREPARED=""
 
@@ -119,6 +122,21 @@ minimal() {
   MIN_OK=1
 }
 
+bridges() {
+  echo "== bridges: Mordell-Weil and NS B3 (own proofs; no GRH build)"
+  prepare
+  lake build ATK.Termos ATK.MordellWeilGeral ATK.NSCriterio 2>&1 | tee "$OUT/build_bridges.log" | tail -40 \
+    || fail "lake build failed (bridge targets)"
+  check_pin "manifest changed during build"
+  local rc=0
+  lake env lean gate/BridgeTargets.lean >"$OUT/audit_bridges.log" 2>&1 || rc=$?
+  cat "$OUT/audit_bridges.log"
+  [ "$rc" -eq 0 ] || fail "gate/BridgeTargets.lean does not compile (type mismatch or error)"
+  python3 gate/check_gate.py "$OUT/audit_bridges.log" gate/expected_bridges.txt | tee "$OUT/check_bridges.log" \
+    || fail "axiom or presence check failed (bridges)"
+  BRIDGE_OK=1
+}
+
 candidates() {
   echo "== candidates (non-blocking; a pass certifies the stated implication only)"
   prepare
@@ -143,7 +161,7 @@ candidates() {
 }
 
 write_certificate() {
-  RUN_ID="$RUN_ID" SRC="$SRC" MODES="$MODES" MIN_OK="$MIN_OK" OUT="$OUT" TARGET_SHA="${TARGET_SHA:-}" \
+  RUN_ID="$RUN_ID" SRC="$SRC" MODES="$MODES" MIN_OK="$MIN_OK" BRIDGE_OK="$BRIDGE_OK" OUT="$OUT" TARGET_SHA="${TARGET_SHA:-}" \
     python3 - "$CERT" <<'PY'
 import glob, hashlib, json, os, re, sys
 out = os.environ["OUT"]
@@ -165,12 +183,15 @@ types = {
     "ATK.MordellWeilGeral.mordellWeil": ("ATK.LigacaoBSD.MordellWeil", "ATK/MordellWeilGeral.lean (PROVA_PRÓPRIA)"),
     "ATK.NSCriterio.criterio": ("ATK.Termos.NS.ponteB3 ATK.LigacaoNS.modeloNS", "ATK/NSCriterio.lean (PROVA_PRÓPRIA)"),
 }
-certified = []
-for line in read("check_minimal.log").splitlines():
-    m = re.match(r"CERTIFIED\s+(\S+)\s+axioms=(\[.*\])", line)
-    if m:
-        t, o = types.get(m.group(1), (None, None))
-        certified.append({"theorem": m.group(1), "type_asserted": t, "origin": o, "axioms": m.group(2)})
+def certified_in(log):
+    out_ = []
+    for line in read(log).splitlines():
+        m = re.match(r"CERTIFIED\s+(\S+)\s+axioms=(\[.*\])", line)
+        if m:
+            t, o = types.get(m.group(1), (None, None))
+            out_.append({"theorem": m.group(1), "type_asserted": t, "origin": o, "axioms": m.group(2)})
+    return out_
+certified = certified_in("check_minimal.log")
 cands = [dict(zip(("file", "theorem", "verdict"), l.split("\t")))
          for l in read("candidates.tsv").splitlines() if l.strip()]
 cert = {
@@ -185,6 +206,8 @@ cert = {
     "origin": read("origin.txt").strip(),
     "minimal": {"passed": bool(os.environ["MIN_OK"]), "certified": certified,
                 "type_assertions": "gate/MinimalTargets.lean"},
+    "bridges": {"passed": bool(os.environ["BRIDGE_OK"]), "certified": certified_in("check_bridges.log"),
+                "type_assertions": "gate/BridgeTargets.lean"},
     "candidates": {"results": cands, "scope": "implication as stated; hypotheses not certified"},
     "logs": sorted(f for f in os.listdir(out) if f.endswith(".log")),
     "reproduce": f"TARGET_SHA={os.environ['SRC']} GATE_MODE={os.environ['MODES']} bash atk-kernel/gate/run_targets.sh",
@@ -202,11 +225,12 @@ for step in "${STEPS[@]}"; do
   case "$step" in
     selftest) selftest ;;
     minimal) minimal ;;
+    bridges) bridges ;;
     candidates) candidates ;;
     *) fail "unknown GATE_MODE step: $step" ;;
   esac
 done
-if [ -n "$MIN_OK$CAND_RUN" ]; then
+if [ -n "$MIN_OK$BRIDGE_OK$CAND_RUN" ]; then
   write_certificate
   echo "CERTIFICATE=$CERT"
   cat "$CERT"

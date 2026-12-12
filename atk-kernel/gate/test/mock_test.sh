@@ -48,6 +48,13 @@ case "$1" in
           sorry) ok3 | sed '3s/propext,/propext, sorryAx,/';;
           typeerr) echo "MinimalTargets.lean:22:0: error: type mismatch"; exit 1;;
         esac;;
+      gate/BridgeTargets.lean)
+        case "${MOCK_AUDIT:-ok}" in
+          ok) ok3 | sed -n '3,4p';;
+          missing) ok3 | sed -n '3p';;
+          sorry) ok3 | sed -n '3,4p' | sed '2s/propext,/propext, sorryAx,/';;
+          typeerr) echo "BridgeTargets.lean:15:0: error: type mismatch"; exit 1;;
+        esac;;
       ATK/BSDUniversalCoefficientBound.lean)
         case "${MOCK_CAND:-ok}" in
           ok) echo "'ATK.BSDUniversalCoefficientBound.global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]";;
@@ -142,11 +149,12 @@ targets() { # name want_exit want_cert [tamper] env...
   local ok=0
   [ "$rc" -eq "$want" ] && [ "$certs" -eq "$wantcert" ] && [ "$upd" -eq 0 ] && ok=1
   if [ "$certs" -eq 1 ]; then
-    extra="$(python3 -c 'import json,sys; c=json.load(open(sys.argv[1])); print("minimal=%s certified=%d candidates=%s" % (c["minimal"]["passed"], len(c["minimal"]["certified"]), [r["verdict"] for r in c["candidates"]["results"]]))' \
+    extra="$(python3 -c 'import json,sys; c=json.load(open(sys.argv[1])); print("minimal=%s certified=%d bridges=%s/%d candidates=%s" % (c["minimal"]["passed"], len(c["minimal"]["certified"]), c["bridges"]["passed"], len(c["bridges"]["certified"]), [r["verdict"] for r in c["candidates"]["results"]]))' \
       "$(find "$d/atk-kernel/gate/runs" -name certificate.json)")"
     case "$name" in
-      *"candidate fails"*) [[ "$extra" == *"minimal=True certified=4 candidates=['NOT_CERTIFIED']"* ]] || ok=0 ;;
-      *"with candidates"*) [[ "$extra" == *"minimal=True certified=4 candidates=['CERTIFIED']"* ]] || ok=0 ;;
+      *"candidate fails"*) [[ "$extra" == *"minimal=True certified=4 "*"candidates=['NOT_CERTIFIED']"* ]] || ok=0 ;;
+      *"bridges"*) [[ "$extra" == *"bridges=True/2"* ]] || ok=0 ;;
+      *"with candidates"*) [[ "$extra" == *"minimal=True certified=4 "*"candidates=['CERTIFIED']"* ]] || ok=0 ;;
       *) [[ "$extra" == *"minimal=True certified=4"* ]] || ok=0 ;;
     esac
   fi
@@ -180,6 +188,11 @@ targets "TARGET_SHA differs"               1 0 wrongsha GATE_MODE=minimal
 targets "tracked tree dirty"               1 0 dirty    GATE_MODE=minimal
 targets "no .git, no source commit"        1 0 nogit    GATE_MODE=minimal TARGET_SHA=
 targets "unknown mode"                     1 0 -        GATE_MODE=fast
+targets "bridges all pass"                 0 1 -        GATE_MODE=selftest,bridges
+targets "bridges: theorem missing"         1 0 -        GATE_MODE=bridges MOCK_AUDIT=missing
+targets "bridges: sorryAx"                 1 0 -        GATE_MODE=bridges MOCK_AUDIT=sorry
+targets "bridges: type assertion fails"    1 0 -        GATE_MODE=bridges MOCK_AUDIT=typeerr
+targets "bridges: build fails"             1 0 -        GATE_MODE=bridges MOCK_BUILD=fail
 targets "minimal with candidates"          0 1 -        GATE_MODE=minimal,candidates
 targets "candidate fails, minimal intact"  0 1 -        GATE_MODE=minimal,candidates MOCK_CAND=fail
 echo "PASSES=$PASSES FAILS=$FAILS  fixtures: $WORK"
