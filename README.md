@@ -2,6 +2,8 @@
 
 M-Core is Tiago Paschoalatto Fagliari’s (Shanti Draconis) Lean 4 project for checking mathematical claims, tracing their dependencies and distinguishing a verified proof from a conditional result. The original v1 specification is preserved below.
 
+**Project author and citation:** Tiago Paschoalatto Fagliari (Shanti Draconis), [ORCID 0009-0006-6874-3910](https://orcid.org/0009-0006-6874-3910). See the [dated Riemann contribution and attribution record](docs/RH_PROVENANCE_2026-12-12.md#atribuição-das-contribuições-do-projeto) for the specific work carried out in M-Core and the boundaries of those claims.
+
 ## What this project contributes
 
 - **Audit and composition:** the M-Core framework makes assumptions and proof dependencies explicit. A checked implication is recorded separately from a proof of its premises.
