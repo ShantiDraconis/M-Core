@@ -1,5 +1,20 @@
 # Riemann: cronologia e dependências da prova no M-Core
 
+## Atribuição das contribuições do projeto
+
+**Tiago Paschoalatto Fagliari (Shanti Draconis)** · [ORCID 0009-0006-6874-3910](https://orcid.org/0009-0006-6874-3910). O [registro de citação do M-Core](../CITATION.cff) identifica Tiago como autor do projeto. As contribuições abaixo são atribuídas ao desenvolvimento no M-Core, sem reivindicar autoria exclusiva de toda a cadeia, invenção do método clássico de Gram ou uma prova independente de RH.
+
+| Registro no Git | Contribuição documentada | Limite |
+| --- | --- | --- |
+| [21/09/2026](https://github.com/ShantiDraconis/m-core-riemann/blob/ad3011f14bdab32161205e053fa925bc8c851ad4/research/r2/DNLimitZeroAttack.md#L351-L393) | Formulação do alvo quantitativo e investigação de aproximantes concretos na rota do projeto. | O alvo é enunciado; não está demonstrado. |
+| [04/10/2026](https://github.com/ShantiDraconis/m-core-riemann/blob/7c86ce7f9e0210527eb29666ac5e44eaad11bf9b/lean/MCore/RH/R0/ConcreteGramLogRate.lean#L81-L153) | Desenvolvimento do módulo da rota de Gram: coeficientes ótimos, identidade de energia e transporte da cota. | O transporte recebe a cota quantitativa. A [reprodução posterior](https://github.com/ShantiDraconis/m-core-riemann/tree/02895511efde3212d7ec4be36a20200027a76246/audit/ConcreteGramLogRate) corrige problemas de compilação sem suprir essa hipótese. |
+| [22/10/2026](https://github.com/ShantiDraconis/M-Core/commit/ae84a2105a0e76e63ceabe7daeba112d250d039d) | Registro dos cálculos da rota de Gram até N=8000. | Evidência finita; o commit registra assistência de Claude. |
+| [21/11/2026, Gram por blocos](https://github.com/ShantiDraconis/atk-riemann-public/commit/e797387accbb99301a6cf3ede10e4a332170c56f) e [déficits assinados](https://github.com/ShantiDraconis/atk-riemann-public/commit/b01ac4e83625d4cdff722f2f52f591232b1fa033) | Reduções que especificam quais ganhos bastariam para obter uma cota global. | Não demonstram a estimativa para os blocos concretos. |
+
+**Crédito externo.** O critério clássico é de [Báez–Duarte](https://arxiv.org/abs/math/0202141), na linha de Nyman e Beurling. O relatório numérico credita as fórmulas de entradas a Vasyunin e à literatura que cita. A integração externa é creditada separadamente ao trabalho referenciado em `lsernau/grh-lean`, cujo README credita a base a Levent Alpöge com Claude. A assistência de IA registrada nos commits deve ser preservada nas citações do desenvolvimento. As datas acima são de revisões recuperadas, não declarações da primeira divulgação pública nem de prioridade sobre resultados alheios.
+
+**Como citar:** para a autoria do projeto, use [`CITATION.cff`](../CITATION.cff). Para uma contribuição específica, cite também a linha da tabela, o arquivo e a revisão que contêm o resultado.
+
 ## O que está documentado antes
 
 O [commit `7c86ce7`](https://github.com/ShantiDraconis/m-core-riemann/commit/7c86ce7f9e0210527eb29666ac5e44eaad11bf9b) tem data de **4 de outubro de 2026** no histórico Git. Ele documenta o desenvolvimento da rota de Gram no M-Core antes da revisão externa específica abaixo. A data do commit é um registro de histórico, não uma verificação independente de quando ele se tornou público.
