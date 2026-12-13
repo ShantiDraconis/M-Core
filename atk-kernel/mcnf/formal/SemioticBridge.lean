@@ -15,7 +15,9 @@ theorem approximate_bridge [MetricSpace X] (I : S → X) (J : T → X) (f : S �
     dist (J (f a)) (J (f b)) ≤ u + dist (I a) (I b) + v := by
   calc
     _ ≤ dist (J (f a)) (I a) + dist (I a) (J (f b)) := dist_triangle _ _ _
-    _ ≤ dist (J (f a)) (I a) + (dist (I a) (I b) + dist (I b) (J (f b))) := add_le_add_left (dist_triangle _ _ _) _
+    _ ≤ dist (J (f a)) (I a) + (dist (I a) (I b) + dist (I b) (J (f b))) := by
+      have ht := dist_triangle (I a) (I b) (J (f b))
+      linarith
     _ ≤ _ := by linarith
 inductive MissingKind | nullValue | noneValue | undefinedValue | nanValue
 inductive Observation (A : Type*) | measured (a : A) | missing (k : MissingKind)
