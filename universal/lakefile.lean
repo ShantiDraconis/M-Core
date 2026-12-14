@@ -39,3 +39,6 @@ lean_lib LogicExpressions
 
 @[default_target]
 lean_lib OrionUCIF
+
+@[default_target]
+lean_lib RootVector
