@@ -321,6 +321,38 @@
       ],
       "kernel": "NOT_RUN",
       "scope": "recursive syntax; partial semantics; phi uninterpreted; infinity indexed by Nat"
+    },
+    "ShantiDraconis": {
+      "path": "ShantiDraconis.lean",
+      "theorems": [
+        "noClosureWithObligations"
+      ],
+      "kernel": "NOT_RUN"
+    },
+    "Rosetta": {
+      "path": "Rosetta.lean",
+      "theorems": [
+        "identity_injective",
+        "numeral_equivalence"
+      ],
+      "kernel": "NOT_RUN"
+    },
+    "RosettaTransport": {
+      "path": "RosettaTransport.lean",
+      "theorems": [
+        "transport_comp",
+        "fundamental_distinct"
+      ],
+      "kernel": "NOT_RUN"
+    },
+    "FinalClosure": {
+      "path": "FinalClosure.lean",
+      "theorems": [
+        "no_root_with_obligations",
+        "closure_exclusive",
+        "root_requires_kernel"
+      ],
+      "kernel": "NOT_RUN"
     }
   },
   "integration_scope": {
@@ -335,5 +367,49 @@
       "logic extensions"
     ],
     "status": "REGISTERED_NOT_FULLY_INTEGRATED"
+  },
+  "build": {
+    "root": "ShantiDraconis",
+    "toolchain": "leanprover/lean4:v4.19.0",
+    "targets": [
+      "ShantiDraconis",
+      "Rosetta",
+      "RosettaTransport",
+      "FinalClosure",
+      "ExactTruncation",
+      "NumericTransport",
+      "ContextualEquality",
+      "ExpandedEquality",
+      "ExtendedLogic",
+      "LogicExpressions",
+      "shantidraconis"
+    ],
+    "kernel": "NOT_RUN",
+    "scope": "current universal package"
+  },
+  "logic_extensions": {
+    "truth": [
+      "falsehood",
+      "indeterminate",
+      "truth"
+    ],
+    "constructors": [
+      "atom",
+      "phi",
+      "infinity",
+      "neg",
+      "power",
+      "ratio",
+      "meet"
+    ],
+    "semantics": {
+      "neg": "K3",
+      "meet": "K3",
+      "power": "UNDEFINED",
+      "ratio": "UNDEFINED",
+      "phi": "UNINTERPRETED",
+      "infinity": "INDEXED_SYMBOL"
+    },
+    "certification": "NOT_RUN"
   }
 }
