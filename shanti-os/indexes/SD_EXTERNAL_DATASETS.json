@@ -1,0 +1,41 @@
+{
+  "schema": "SD-ExternalDatasets/v1",
+  "datasets": [
+    {
+      "id": "SD-Pi-314T",
+      "provider": "Backblaze/StorageReview",
+      "historical_source": "2026-09-16T11:42:38Z user supplied access instructions",
+      "endpoint": "https://s3.us-west-004.backblazeb2.com",
+      "region": "us-west-004",
+      "bucket": "pi-314-trillion",
+      "prefix": "data",
+      "expected_objects": 628,
+      "decimal_digits": "314000000000000",
+      "format": "ycd",
+      "secrets": [
+        "PI_S3_ACCESS_KEY_ID",
+        "PI_S3_SECRET_ACCESS_KEY"
+      ],
+      "credential_status": "historically supplied; values not recovered or configured",
+      "pipeline": [
+        "inventory",
+        "validate decoder",
+        "stream objects",
+        "hash",
+        "count digits",
+        "reduce through last zero",
+        "audit"
+      ],
+      "processed_objects": 0
+    },
+    {
+      "id": "SD-Turbulence",
+      "provider": "JHTDB",
+      "index": "SD_TURBULENCE_INDEX.json",
+      "secret": "JHTDB_TOKEN",
+      "max_concurrency": 1,
+      "credential_status": "supplied in conversation; not configured"
+    }
+  ],
+  "policy": "Never commit credentials. No new paid resources without authorization. Numerical evidence is distinct from mathematical proof."
+}
