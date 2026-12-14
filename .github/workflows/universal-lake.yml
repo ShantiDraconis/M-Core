@@ -1,0 +1,16 @@
+name: Universal Lake
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: universal
+      - run: lake build
+        working-directory: universal
+      - run: lake exe shantidraconis rosetta
+        working-directory: universal
