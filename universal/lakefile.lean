@@ -1,0 +1,8 @@
+import Lake
+open Lake DSL
+package shantidraconis where
+@[default_target]
+lean_lib ShantiDraconis
+@[default_target]
+lean_exe shantidraconis where
+  root := `Main
