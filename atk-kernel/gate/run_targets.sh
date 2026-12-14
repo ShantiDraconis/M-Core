@@ -306,6 +306,22 @@ for step in "${STEPS[@]}"; do
     candidates) candidates ;;
     system) prepare; lake build ATK.FinalRootSystem || fail "system build failed"; check_pin "system pin changed"; lake env lean gate/SystemTargets.lean 2>&1 | tee "$OUT/system.log" || fail "system audit failed"; printf "%s\n" ATK.FinalRootSystem.composition_sound > "$OUT/system.expected"; python3 gate/check_gate.py "$OUT/system.log" "$OUT/system.expected" || fail "system axiom audit failed" ;;
     intersections) prepare; lake build ATK.Intersections.NS_YM_Contraction ATK.Intersections.Beal_BSD_Arithmetic ATK.Intersections.Hodge_BSD_Cycles ATK.Intersections.PNP_Beal_Discrete ATK.Intersections.NS_Hodge_Decomposition ATK.Intersections.Hodge_YM_Curvature ATK.Intersections.BSD_YM_Spectral || fail "intersection build failed"; check_pin "intersection pin changed"; for f in NS_YM_Contraction Beal_BSD_Arithmetic Hodge_BSD_Cycles PNP_Beal_Discrete NS_Hodge_Decomposition Hodge_YM_Curvature BSD_YM_Spectral; do lake env lean "ATK/Intersections/$f.lean" || fail "intersection audit failed"; done > "$OUT/intersections.log" 2>&1; cat "$OUT/intersections.log"; printf '%s\n' ATK.Intersections.NSYM.uniform_bound ATK.Intersections.BealBSD.discriminant_factors ATK.Intersections.HodgeBSD.image_transport ATK.Intersections.PNPBeal.exclusion_transport ATK.Intersections.NSHodge.component_bound ATK.Intersections.HodgeYM.kernel_transport ATK.Intersections.BSDYM.positive_gap_exclusion > "$OUT/intersections.expected"; python3 gate/check_gate.py "$OUT/intersections.log" "$OUT/intersections.expected" || fail "intersection axiom audit failed"; echo INTERSECTIONS_GATE_PASS ;;
+    census) prepare
+      python3 - "$OUT" <<'PY'
+import json, pathlib, sys
+out = pathlib.Path(sys.argv[1])
+idx = json.load(open("../docs/TERMINAL_FILE_CERTIFICATION_INDEX.json"))
+mods = sorted({f["path"].removeprefix("atk-kernel/").removesuffix(".lean").replace("/", ".") for f in idx["files"]})
+(out / "census.modules").write_text("\n".join(mods) + "\n")
+(out / "KernelCensus.lean").write_text("".join("import " + m + "\n" for m in mods) + pathlib.Path("gate/KernelCensusBody.lean").read_text())
+PY
+      mapfile -t census_modules < "$OUT/census.modules"
+      lake build "${census_modules[@]}" >"$OUT/census.build" 2>&1 || { tail -60 "$OUT/census.build"; fail "census build failed"; }
+      check_pin "census pin changed"
+      lake env lean "$OUT/KernelCensus.lean" >"$OUT/census.log" 2>&1 || { tail -60 "$OUT/census.log"; fail "census elaboration failed"; }
+      grep '^CENSUS_' "$OUT/census.log" | grep -v '^CENSUS_DECL' 
+      echo "CENSUS_INVENTORY_PASS"
+      ;;
     *) fail "unknown GATE_MODE step: $step" ;;
   esac
 done
