@@ -37,7 +37,7 @@ def index():
     return records
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("command",choices=["discover","recover","index","agents","reconcile","prove","audit","certify","final-root","universal","think","quantum","superintelligence"])
+    parser.add_argument("command",choices=["discover","recover","index","agents","reconcile","prove","audit","certify","final-root","universal","think","quantum","superintelligence","rosetta"])
     parser.add_argument("--all",action="store_true")
     args=parser.parse_args()
     if args.command in {"quantum","superintelligence"}:
@@ -46,6 +46,12 @@ def main():
         save("sqci.json",report)
         print(json.dumps(report,indent=2))
         return 0 if args.command == "quantum" else 2
+    if args.command == "rosetta":
+        from rosetta import selftest
+        report = selftest()
+        save("rosetta.json",report)
+        print(json.dumps(report,indent=2))
+        return 0
     if args.command == "think":
         from cognitive import decide
         print(json.dumps(decide(), indent=2))
