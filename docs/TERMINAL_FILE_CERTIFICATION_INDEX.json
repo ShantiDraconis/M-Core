@@ -841,6 +841,143 @@
       ],
       "status": "PENDING_KERNEL",
       "scope": "auxiliary results; no terminal credit"
+    },
+    {
+      "path": "atk-kernel/ATK/Closure/ExactCoverage.lean",
+      "blob": "3c92d34cca49ab0b3b06f0c68337a1eaff05b1f0",
+      "declarations": [
+        "ATK.Closure.ExactCoverage.zero_iff",
+        "ATK.Closure.ExactCoverage.sound_closure"
+      ],
+      "imports": [
+        "Mathlib"
+      ],
+      "status": "PENDING_KERNEL",
+      "scope": "SDLogic foundation; no terminal credit"
+    },
+    {
+      "path": "atk-kernel/ATK/SDLogic/Logic.lean",
+      "blob": "69074d552d2d8cebba6c226a4f5d5e68b22f4eb5",
+      "declarations": [],
+      "imports": [
+        "Mathlib"
+      ],
+      "status": "PENDING_KERNEL",
+      "scope": "SDLogic foundation; no terminal credit"
+    },
+    {
+      "path": "atk-kernel/ATK/SDLogic/Equivalence.lean",
+      "blob": "e9d6d24857cd1dd1220b7423160132c7b84eae8f",
+      "declarations": [
+        "SDLogic.transfer"
+      ],
+      "imports": [
+        "ATK.SDLogic.Logic"
+      ],
+      "status": "PENDING_KERNEL",
+      "scope": "SDLogic foundation; no terminal credit"
+    },
+    {
+      "path": "atk-kernel/ATK/SDLogic/Zero.lean",
+      "blob": "68b66928ed43ffd90555b189ea5c2f3d1d74e70f",
+      "declarations": [
+        "SDLogic.zeroClass_exact"
+      ],
+      "imports": [
+        "ATK.SDLogic.Logic"
+      ],
+      "status": "PENDING_KERNEL",
+      "scope": "SDLogic foundation; no terminal credit"
+    },
+    {
+      "path": "atk-kernel/ATK/SDLogic/Infinity.lean",
+      "blob": "fd582c95eca0c80bdb3f521caaa295db212d866a",
+      "declarations": [
+        "SDLogic.endpoint_equivalence",
+        "SDLogic.nontrivial"
+      ],
+      "imports": [
+        "ATK.SDLogic.Logic"
+      ],
+      "status": "PENDING_KERNEL",
+      "scope": "SDLogic foundation; no terminal credit"
+    },
+    {
+      "path": "atk-kernel/ATK/SDLogic/Unity.lean",
+      "blob": "8fded093dba175f83e6d992852955b1b663080af",
+      "declarations": [
+        "SDLogic.no_faithful_endpoint_inverse"
+      ],
+      "imports": [
+        "ATK.SDLogic.Infinity"
+      ],
+      "status": "PENDING_KERNEL",
+      "scope": "SDLogic foundation; no terminal credit"
+    },
+    {
+      "path": "atk-kernel/ATK/SDLogic/Indeterminate.lean",
+      "blob": "f86305fb944ee1db077f2c73e50c121a94f8dbd4",
+      "declarations": [
+        "SDLogic.unknown_not_zero"
+      ],
+      "imports": [
+        "ATK.SDLogic.Logic"
+      ],
+      "status": "PENDING_KERNEL",
+      "scope": "SDLogic foundation; no terminal credit"
+    },
+    {
+      "path": "atk-kernel/ATK/SDLogic/Residual.lean",
+      "blob": "5238d68cfe701a457f82180970a7b00a8cd7c1d1",
+      "declarations": [
+        "SDLogic.exact_residual"
+      ],
+      "imports": [
+        "ATK.Closure.ExactCoverage"
+      ],
+      "status": "PENDING_KERNEL",
+      "scope": "SDLogic foundation; no terminal credit"
+    },
+    {
+      "path": "atk-kernel/ATK/SDLogic/Transport.lean",
+      "blob": "6f4b2f6954663516e9feef20e21b13a621e41bac",
+      "declarations": [
+        "SDLogic.chain"
+      ],
+      "imports": [
+        "ATK.SDLogic.Equivalence"
+      ],
+      "status": "PENDING_KERNEL",
+      "scope": "SDLogic foundation; no terminal credit"
+    },
+    {
+      "path": "atk-kernel/ATK/SDLogic/Closure.lean",
+      "blob": "b9eb8dcc9928bd764cf65cdcdc6c843bb75b867f",
+      "declarations": [
+        "SDLogic.certified_closure"
+      ],
+      "imports": [
+        "ATK.SDLogic.Transport",
+        "ATK.SDLogic.Residual"
+      ],
+      "status": "PENDING_KERNEL",
+      "scope": "SDLogic foundation; no terminal credit"
+    },
+    {
+      "path": "atk-kernel/ATK/SDLogic/Meta.lean",
+      "blob": "5ff3d328d563c7f89fd3154a9f82afd1621b786f",
+      "declarations": [
+        "SDLogic.return_to_classical",
+        "SDLogic.nonvacuous_model"
+      ],
+      "imports": [
+        "ATK.SDLogic.Closure",
+        "ATK.SDLogic.Zero",
+        "ATK.SDLogic.Unity",
+        "ATK.SDLogic.Indeterminate"
+      ],
+      "status": "PENDING_KERNEL",
+      "scope": "SDLogic foundation; no terminal credit"
     }
   ],
   "terminal_verified": 0,
