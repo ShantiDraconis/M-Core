@@ -18,3 +18,6 @@ lean_lib FinalClosure
 
 @[default_target]
 lean_lib ExactTruncation
+
+@[default_target]
+lean_lib NumericTransport
