@@ -14,7 +14,7 @@ theorem continuation_of_rank (hRank : BSDRank modeloCompleto)
   have h := hRank ⟨E, hE⟩
   change postoAnalitico ⟨E, hE⟩ = (postoMW E).toNat at h
   unfold postoAnalitico at h
-  rw [dite_eq_right hex] at h
+  rw [dif_neg hex] at h
   change (postoMW E).toNat + 1 = (postoMW E).toNat at h
   exact (Nat.ne_of_lt (Nat.lt_succ_self _)) h.symm
 
@@ -46,6 +46,7 @@ theorem full_iff_clay_full : BSDFull modeloCompleto ↔ ClayBSDCompleto := by
   exact and_congr rank_iff_clay ATK.BSDRefinada.refinedOpen_iff
 
 #print axioms ATK.BSDRankUnconditionalBridge.continuation_of_rank
+#print axioms ATK.BSDRankUnconditionalBridge.modularidade_of_rank
 #print axioms ATK.BSDRankUnconditionalBridge.rank_iff_clay
 #print axioms ATK.BSDRankUnconditionalBridge.clay_rank_iff_w06_w07
 #print axioms ATK.BSDRankUnconditionalBridge.full_iff_clay_full
