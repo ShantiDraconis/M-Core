@@ -12,3 +12,6 @@ lean_lib Rosetta
 
 @[default_target]
 lean_lib RosettaTransport
+
+@[default_target]
+lean_lib FinalClosure
