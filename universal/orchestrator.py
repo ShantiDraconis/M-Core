@@ -36,9 +36,13 @@ def index():
     return records
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("command",choices=["discover","recover","index","agents","reconcile","prove","audit","certify","final-root","universal"])
+    parser.add_argument("command",choices=["discover","recover","index","agents","reconcile","prove","audit","certify","final-root","universal","think"])
     parser.add_argument("--all",action="store_true")
     args=parser.parse_args()
+    if args.command == "think":
+        from cognitive import decide
+        print(json.dumps(decide(), indent=2))
+        return 0
     if args.command in {"discover","universal"}: discover()
     if args.command in {"recover","index","universal"}: index()
     report={"categories":{c:"PENDING" for c in CATEGORIES},"proof_policy":POLICY,"global_certification":"NOT_VERIFIED","final_root":"NOT_VERIFIED","blockers":["Remote source recovery and per-toolchain builds not implemented","Agent execution and transitive axiom audit not implemented","Mathematical obligations not established"]}
