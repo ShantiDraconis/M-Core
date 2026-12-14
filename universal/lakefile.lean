@@ -1,6 +1,9 @@
 import Lake
 open Lake DSL
 package shantidraconis where
+
+require «m-core» from git
+  "https://github.com/ShantiDraconis/Elyon-Public-Proof.git" @ "main"
 @[default_target]
 lean_lib ShantiDraconis
 @[default_target]
