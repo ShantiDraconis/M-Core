@@ -1,0 +1,929 @@
+{
+  "schema": "mcore.terminal.integrated.v1",
+  "scope": "research inventory, not terminal proof",
+  "states": {
+    "exact_zero": "requires proof of equality",
+    "nonzero": "requires proof of inequality",
+    "undefined": "domain failure",
+    "indeterminate": "expression requires additional analysis",
+    "missing_evidence": "no proof supplied",
+    "verified": "kernel and fidelity evidence required"
+  },
+  "laws": [
+    "identity",
+    "associativity where defined",
+    "distributivity where defined",
+    "domain preservation",
+    "reflection of target truth",
+    "exact residual zero iff original zero",
+    "no inference from arbitrary quotient to original equality",
+    "no inference from finite tests to universal bounds"
+  ],
+  "witnesses": [
+    {
+      "name": "RH",
+      "target": "ATK.Termos.RH.produtor",
+      "components": [
+        {
+          "component": "DOMAIN",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "NUMERIC_CLASSES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "SETS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "DEFINITIONS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "SEMANTICS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "TARGET",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "QUANTIFIERS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "OPERATORS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "OPERATIONS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "INVARIANTS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "IDENTITIES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EQUIVALENCES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "GENERATORS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "TRANSPORT",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "BRIDGES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "LEMMAS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "ESTIMATES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "BOUNDS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "RESIDUAL",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CONVERGENCE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EXCLUSION",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EXISTENCE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "FIDELITY",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "DEPENDENCIES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "PROOF_TERM",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "WITNESS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "AXIOM_AUDIT",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "KERNEL_VERIFICATION",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CERTIFICATE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CLAIM",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        }
+      ]
+    },
+    {
+      "name": "Beal",
+      "target": "ATK.Termos.Beal.produtor",
+      "components": [
+        {
+          "component": "DOMAIN",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "NUMERIC_CLASSES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "SETS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "DEFINITIONS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "SEMANTICS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "TARGET",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "QUANTIFIERS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "OPERATORS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "OPERATIONS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "INVARIANTS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "IDENTITIES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EQUIVALENCES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "GENERATORS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "TRANSPORT",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "BRIDGES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "LEMMAS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "ESTIMATES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "BOUNDS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "RESIDUAL",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CONVERGENCE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EXCLUSION",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EXISTENCE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "FIDELITY",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "DEPENDENCIES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "PROOF_TERM",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "WITNESS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "AXIOM_AUDIT",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "KERNEL_VERIFICATION",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CERTIFICATE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CLAIM",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        }
+      ]
+    },
+    {
+      "name": "NS",
+      "target": "ATK.Termos.NS.produtorO3 ATK.LigacaoNS.modeloNS",
+      "components": [
+        {
+          "component": "DOMAIN",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "NUMERIC_CLASSES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "SETS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "DEFINITIONS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "SEMANTICS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "TARGET",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "QUANTIFIERS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "OPERATORS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "OPERATIONS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "INVARIANTS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "IDENTITIES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EQUIVALENCES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "GENERATORS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "TRANSPORT",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "BRIDGES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "LEMMAS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "ESTIMATES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "BOUNDS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "RESIDUAL",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CONVERGENCE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EXCLUSION",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EXISTENCE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "FIDELITY",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "DEPENDENCIES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "PROOF_TERM",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "WITNESS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "AXIOM_AUDIT",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "KERNEL_VERIFICATION",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CERTIFICATE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CLAIM",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        }
+      ]
+    },
+    {
+      "name": "PNP",
+      "target": "ATK.Termos.PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+      "components": [
+        {
+          "component": "DOMAIN",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "NUMERIC_CLASSES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "SETS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "DEFINITIONS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "SEMANTICS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "TARGET",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "QUANTIFIERS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "OPERATORS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "OPERATIONS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "INVARIANTS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "IDENTITIES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EQUIVALENCES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "GENERATORS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "TRANSPORT",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "BRIDGES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "LEMMAS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "ESTIMATES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "BOUNDS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "RESIDUAL",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CONVERGENCE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EXCLUSION",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EXISTENCE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "FIDELITY",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "DEPENDENCIES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "PROOF_TERM",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "WITNESS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "AXIOM_AUDIT",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "KERNEL_VERIFICATION",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CERTIFICATE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CLAIM",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        }
+      ]
+    },
+    {
+      "name": "Hodge",
+      "target": "ATK.Termos.Hodge.produtorO5 (ATK.HodgeOficial.modelo C)",
+      "components": [
+        {
+          "component": "DOMAIN",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "NUMERIC_CLASSES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "SETS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "DEFINITIONS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "SEMANTICS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "TARGET",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "QUANTIFIERS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "OPERATORS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "OPERATIONS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "INVARIANTS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "IDENTITIES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EQUIVALENCES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "GENERATORS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "TRANSPORT",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "BRIDGES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "LEMMAS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "ESTIMATES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "BOUNDS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "RESIDUAL",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CONVERGENCE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EXCLUSION",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EXISTENCE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "FIDELITY",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "DEPENDENCIES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "PROOF_TERM",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "WITNESS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "AXIOM_AUDIT",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "KERNEL_VERIFICATION",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CERTIFICATE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CLAIM",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        }
+      ]
+    },
+    {
+      "name": "BSD",
+      "target": "ATK.Termos.BSD.produtorO6 ATK.BSDRefinada.modeloCompleto",
+      "components": [
+        {
+          "component": "DOMAIN",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "NUMERIC_CLASSES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "SETS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "DEFINITIONS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "SEMANTICS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "TARGET",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "QUANTIFIERS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "OPERATORS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "OPERATIONS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "INVARIANTS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "IDENTITIES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EQUIVALENCES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "GENERATORS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "TRANSPORT",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "BRIDGES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "LEMMAS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "ESTIMATES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "BOUNDS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "RESIDUAL",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CONVERGENCE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EXCLUSION",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EXISTENCE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "FIDELITY",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "DEPENDENCIES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "PROOF_TERM",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "WITNESS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "AXIOM_AUDIT",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "KERNEL_VERIFICATION",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CERTIFICATE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CLAIM",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        }
+      ]
+    },
+    {
+      "name": "YM",
+      "target": "ATK.YMOficial.YMNucleo",
+      "components": [
+        {
+          "component": "DOMAIN",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "NUMERIC_CLASSES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "SETS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "DEFINITIONS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "SEMANTICS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "TARGET",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "QUANTIFIERS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "OPERATORS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "OPERATIONS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "INVARIANTS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "IDENTITIES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EQUIVALENCES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "GENERATORS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "TRANSPORT",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "BRIDGES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "LEMMAS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "ESTIMATES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "BOUNDS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "RESIDUAL",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CONVERGENCE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EXCLUSION",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "EXISTENCE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "FIDELITY",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "DEPENDENCIES",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "PROOF_TERM",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "WITNESS",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "AXIOM_AUDIT",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "KERNEL_VERIFICATION",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CERTIFICATE",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        },
+        {
+          "component": "CLAIM",
+          "status": "REQUIRES_INDIVIDUAL_AUDIT"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "docs/SD001_ZERO_TAXONOMY.json",
+      "blob": "c4209a15c7d9204555d1773d7c5f10b9cb2109f1"
+    },
+    {
+      "path": "docs/SD001_EXTENDED_NUMERIC_CLASSES.json",
+      "blob": "c4a0e2c400e074f2fc94c3075f32c3940c1c9596"
+    },
+    {
+      "path": "docs/SD001_SEMANTIC_OPERATOR_MATRIX.json",
+      "blob": "4b4f398ac3e85c59846516142f731d0c2733b9f7"
+    },
+    {
+      "path": "docs/TERMINAL_WITNESSES_EXACT_MASTER.md",
+      "blob": "09ddaea70c32eb449cd7db31917fd69b057241dd"
+    },
+    {
+      "path": "atk-kernel/ATK/Termos.lean",
+      "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44"
+    }
+  ],
+  "terminal_verified": 0
+}
