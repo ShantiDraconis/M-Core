@@ -45,8 +45,8 @@ theorem full_iff_clay_full : BSDFull modeloCompleto ↔ ClayBSDCompleto := by
     (ClayBSD ∧ ∀ E : WeierstrassCurve ℚ, E.IsElliptic → FormulaRefinada E)
   exact and_congr rank_iff_clay ATK.BSDRefinada.refinedOpen_iff
 
-#print axioms continuation_of_rank
-#print axioms rank_iff_clay
-#print axioms clay_rank_iff_w06_w07
-#print axioms full_iff_clay_full
+#print axioms ATK.BSDRankUnconditionalBridge.continuation_of_rank
+#print axioms ATK.BSDRankUnconditionalBridge.rank_iff_clay
+#print axioms ATK.BSDRankUnconditionalBridge.clay_rank_iff_w06_w07
+#print axioms ATK.BSDRankUnconditionalBridge.full_iff_clay_full
 end ATK.BSDRankUnconditionalBridge
