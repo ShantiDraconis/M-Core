@@ -6,3 +6,6 @@ lean_lib ShantiDraconis
 @[default_target]
 lean_exe shantidraconis where
   root := `Main
+
+@[default_target]
+lean_lib Rosetta
