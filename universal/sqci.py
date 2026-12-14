@@ -13,6 +13,7 @@ def symbolic():
     assert Fraction(1,3)+Fraction(1,6)==Fraction(1,2)
     return {"backend":"exact_rational","test":"PASS"}
 def main():
-    return {"quantum":quantum(),"symbolic":symbolic(),"neural":"NOT_CONFIGURED","proof_kernel":"NOT_RUN","superintelligence":"NOT_ESTABLISHED"}
+    from logic_core import selftest
+    return {"logic":selftest(),"quantum":quantum(),"symbolic":symbolic(),"neural":"NOT_CONFIGURED","proof_kernel":"NOT_RUN","superintelligence":"NOT_ESTABLISHED"}
 if __name__=="__main__":
     print(json.dumps(main(),indent=2))
