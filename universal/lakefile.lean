@@ -27,3 +27,6 @@ lean_lib ContextualEquality
 
 @[default_target]
 lean_lib ExpandedEquality
+
+@[default_target]
+lean_lib ExtendedLogic
