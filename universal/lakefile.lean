@@ -33,3 +33,6 @@ lean_lib ExtendedLogic
 
 @[default_target]
 lean_lib LogicExpressions
+
+@[default_target]
+lean_lib OrionUCIF
