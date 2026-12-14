@@ -9,3 +9,6 @@ lean_exe shantidraconis where
 
 @[default_target]
 lean_lib Rosetta
+
+@[default_target]
+lean_lib RosettaTransport
