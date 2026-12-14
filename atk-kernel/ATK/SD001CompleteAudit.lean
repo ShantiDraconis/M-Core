@@ -29,7 +29,7 @@ theorem branch_identity (x : ℝ) : (x/(1+x^2))^2 = (x^2/(1+x^2))*(1-x^2/(1+x^2)
 end SD001Zero
 
 namespace SD001Transport
-def B (r : ℝ) : ℝ := r^2 / (1+r^2)
+noncomputable def B (r : ℝ) : ℝ := r^2 / (1+r^2)
 theorem zero_iff (r : ℝ) : B r = 0 ↔ r = 0 := by
   have hd : 1+r^2 ≠ 0 := by positivity
   simp [B, div_eq_zero_iff, hd]
@@ -105,9 +105,9 @@ end SD001PrecisionGate
 #print axioms SD001PrecisionGate.no_witness_from_identity
 
 namespace SD001Geometry
-def A (r : ℝ) := 1 / (1+r^2)
-def B (r : ℝ) := r^2 / (1+r^2)
-def D (r : ℝ) := r / (1+r^2)
+noncomputable def A (r : ℝ) := 1 / (1+r^2)
+noncomputable def B (r : ℝ) := r^2 / (1+r^2)
+noncomputable def D (r : ℝ) := r / (1+r^2)
 theorem partition (r : ℝ) : A r + B r = 1 := by
   have h : 1+r^2 ≠ 0 := by positivity
   unfold A B
@@ -141,9 +141,9 @@ end SD001Geometry
 
 namespace SD001SphereTorus
 def q (x y : ℝ) : ℝ := 1+x^2+y^2
-def X (x y : ℝ) : ℝ := 2*x/q x y
-def Y (x y : ℝ) : ℝ := 2*y/q x y
-def Z (x y : ℝ) : ℝ := (1-x^2-y^2)/q x y
+noncomputable def X (x y : ℝ) : ℝ := 2*x/q x y
+noncomputable def Y (x y : ℝ) : ℝ := 2*y/q x y
+noncomputable def Z (x y : ℝ) : ℝ := (1-x^2-y^2)/q x y
 theorem sphere (x y : ℝ) : X x y ^ 2 + Y x y ^ 2 + Z x y ^ 2 = 1 := by
   have h : q x y ≠ 0 := by unfold q; positivity
   unfold X Y Z
