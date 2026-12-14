@@ -2,7 +2,7 @@ import ATK.SD001DiscreteGap
 
 namespace ATK.Closure.ExactBoundEvidence
 
-def residual (d : ℝ) : ℝ := d^2 / (1+d^2)
+noncomputable def residual (d : ℝ) : ℝ := d^2 / (1+d^2)
 
 theorem residual_nonneg (d : ℝ) : 0 ≤ residual d := by
   unfold residual
@@ -22,7 +22,7 @@ theorem residual_complement (d : ℝ) :
 
 theorem residual_threshold (m n : ℕ) :
     residual ((m : ℝ)-(n : ℝ)) < 1/2 ↔ m = n :=
-  SD001DiscreteGap.rank_threshold m n
+  by simpa only [residual] using SD001DiscreteGap.rank_threshold m n
 
 theorem residual_gap (m n : ℕ) (h : m ≠ n) :
     1/2 ≤ residual ((m : ℝ)-(n : ℝ)) :=
