@@ -37,7 +37,7 @@ def index():
     return records
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("command",choices=["discover","recover","index","agents","reconcile","prove","audit","certify","final-root","universal","think","quantum","superintelligence","rosetta"])
+    parser.add_argument("command",choices=["discover","recover","index","agents","reconcile","prove","audit","certify","final-root","universal","think","quantum","superintelligence","rosetta","validate-index"])
     parser.add_argument("--all",action="store_true")
     args=parser.parse_args()
     if args.command in {"quantum","superintelligence"}:
@@ -46,6 +46,18 @@ def main():
         save("sqci.json",report)
         print(json.dumps(report,indent=2))
         return 0 if args.command == "quantum" else 2
+    if args.command == "validate-index":
+        missing = [p for p in MASTER["existing_registries"] if not (ROOT / p).is_file()]
+        for p in MASTER["existing_registries"]:
+            if (ROOT / p).is_file(): json.loads((ROOT / p).read_text())
+        modules = MASTER["formal_modules"]
+        missing += [v["path"] for v in modules.values() if not (ROOT / v["path"]).is_file()]
+        root = (ROOT / "ShantiDraconis.lean").read_text().splitlines()
+        missing_imports = [n for n in modules if n != "ShantiDraconis" and "import "+n not in root]
+        report = {"modules":len(modules),"theorems":sum(len(v["theorems"]) for v in modules.values()),"missing":missing,"missing_imports":missing_imports,"kernel":"NOT_RUN"}
+        save("index-validation.json",report)
+        print(json.dumps(report,indent=2))
+        return 2 if missing or missing_imports else 0
     if args.command == "rosetta":
         from rosetta import selftest
         report = selftest()
