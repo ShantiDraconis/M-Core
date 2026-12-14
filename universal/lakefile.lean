@@ -30,3 +30,6 @@ lean_lib ExpandedEquality
 
 @[default_target]
 lean_lib ExtendedLogic
+
+@[default_target]
+lean_lib LogicExpressions
