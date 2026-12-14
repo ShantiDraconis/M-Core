@@ -17,20 +17,17 @@ theorem union_closed {I : Type*} (P Q : I → Prop) :
   ⟨fun h => ⟨fun i => (h i).1, fun i => (h i).2⟩,
     fun h i => ⟨h.1 i, h.2 i⟩⟩
 
-def residual (x : ℝ) : ℝ := x^2 / (1+x^2)
+noncomputable def residual (x : ℝ) : ℝ := x^2 / (1+x^2)
 
 theorem residual_zero (x : ℝ) : residual x = 0 ↔ x = 0 := by
   unfold residual
   have h : 1+x^2 ≠ 0 := ne_of_gt (by positivity)
-  rw [div_eq_zero_iff]
   constructor
   · intro hz
-    rcases hz with hz | hz
-    · nlinarith
-    · exact (h hz).elim
-  · intro hz
-    left
-    simp [hz]
+    have hz' := (div_eq_iff h).mp hz
+    nlinarith
+  · rintro rfl
+    norm_num
 
 theorem two_axes_zero (x y : ℝ) :
     residual (x^2+y^2) = 0 ↔ x = 0 ∧ y = 0 := by
