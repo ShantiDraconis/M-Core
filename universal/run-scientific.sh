@@ -22,3 +22,6 @@ pathlib.Path("state/AxiomImports.lean").write_text("\n".join(lines)+"\n")
 PY
 lake env lean state/AxiomImports.lean
 printf 'BUILD_AND_IMPORT_PASS; AXIOM_CLOSURE_NOT_CERTIFIED\n'
+
+python3 audit-axioms.py
+printf 'INDEXED_AXIOM_AUDIT_PASS; GLOBAL_CERTIFICATION_NOT_ESTABLISHED\n'
