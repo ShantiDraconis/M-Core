@@ -21,3 +21,6 @@ lean_lib ExactTruncation
 
 @[default_target]
 lean_lib NumericTransport
+
+@[default_target]
+lean_lib ContextualEquality
