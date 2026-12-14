@@ -9,3 +9,7 @@ require mathlib from git
 @[default_target]
 lean_lib MCore where
   srcDir := "lean"
+
+@[default_target]
+lean_lib SDPiEvidence where
+  srcDir := "lean"
