@@ -1,0 +1,36 @@
+{
+  "schema": "ShantiDraconisOS/ResearchHub/v1",
+  "source": {
+    "dataset": "pi-314-trillion",
+    "files": 628,
+    "mode": "streaming",
+    "retainRaw": false
+  },
+  "indexes": [
+    "SD_PI_EVIDENCE_STREAMING.json",
+    "SD_PI_MASTER_REPORT_V2.json",
+    "SD_NUMERIC_CLASS_EVIDENCE.json"
+  ],
+  "formal": {
+    "target": "SDPiEvidence",
+    "command": "lake build SDPiEvidence",
+    "status": "not_verified"
+  },
+  "services": {
+    "cloudflare": "sd-integration-hub",
+    "database": "sd-scientific-index",
+    "storage": "sd-scientific-evidence"
+  },
+  "reports": {
+    "individual": 628,
+    "master": 1
+  },
+  "gates": {
+    "completeExtraction": false,
+    "kernelVerified": false,
+    "globalCertification": false
+  },
+  "budget": {
+    "newPaidResources": false
+  }
+}
