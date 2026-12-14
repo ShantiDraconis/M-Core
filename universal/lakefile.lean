@@ -24,3 +24,6 @@ lean_lib NumericTransport
 
 @[default_target]
 lean_lib ContextualEquality
+
+@[default_target]
+lean_lib ExpandedEquality
