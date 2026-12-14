@@ -15,3 +15,6 @@ lean_lib RosettaTransport
 
 @[default_target]
 lean_lib FinalClosure
+
+@[default_target]
+lean_lib ExactTruncation
