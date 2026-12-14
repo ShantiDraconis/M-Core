@@ -31,6 +31,28 @@ theorem residual_gap (m n : ℕ) (h : m ≠ n) :
 theorem sharp_gap : residual 1 = 1/2 := by
   norm_num [residual]
 
+/-- Exact upper threshold for the normalized squared residual. -/
+theorem residual_le_threshold (d t : ℝ) :
+    residual d ≤ t ↔ d^2 ≤ t * (1+d^2) := by
+  unfold residual
+  exact div_le_iff₀ (by positivity)
+
+/-- Quantitative inversion for every threshold strictly below one. -/
+theorem residual_inverse_bound (d t : ℝ) (ht : t < 1) :
+    residual d ≤ t ↔ d^2 ≤ t / (1-t) := by
+  rw [residual_le_threshold, le_div_iff₀ (sub_pos.mpr ht)]
+  constructor <;> intro h <;> nlinarith only [h]
+
+/-- Zero residual detects exact equality over the reals. -/
+theorem residual_eq_zero (d : ℝ) : residual d = 0 ↔ d = 0 := by
+  unfold residual
+  constructor
+  · intro h
+    have he := (div_eq_iff (ne_of_gt (by positivity : 0 < 1+d^2))).mp h
+    nlinarith
+  · rintro rfl
+    norm_num
+
 end ATK.Closure.ExactBoundEvidence
 
 #print axioms ATK.Closure.ExactBoundEvidence.residual_nonneg
@@ -39,3 +61,7 @@ end ATK.Closure.ExactBoundEvidence
 #print axioms ATK.Closure.ExactBoundEvidence.residual_threshold
 #print axioms ATK.Closure.ExactBoundEvidence.residual_gap
 #print axioms ATK.Closure.ExactBoundEvidence.sharp_gap
+
+#print axioms ATK.Closure.ExactBoundEvidence.residual_le_threshold
+#print axioms ATK.Closure.ExactBoundEvidence.residual_inverse_bound
+#print axioms ATK.Closure.ExactBoundEvidence.residual_eq_zero
