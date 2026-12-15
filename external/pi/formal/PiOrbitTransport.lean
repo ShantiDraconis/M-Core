@@ -1,7 +1,7 @@
 import Mathlib
 namespace PiOrbitTransport
-def digit (x : ℝ) : ℤ := ⌊10*x⌋
-def orbit (x : ℝ) : ℝ := 10*x - digit x
+noncomputable def digit (x : ℝ) : ℤ := ⌊10*x⌋
+noncomputable def orbit (x : ℝ) : ℝ := 10*x - digit x
 theorem orbit_range (x : ℝ) : 0 ≤ orbit x ∧ orbit x < 1 := by
   unfold orbit digit
   constructor
