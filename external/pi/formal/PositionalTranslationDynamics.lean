@@ -10,7 +10,6 @@ theorem diff_translate (x : Nat → Digit) (c : Digit) :
     diff (translate x c) = diff x := by
   funext n
   simp [diff, translate]
-  ring
 theorem diff_shift (x : Nat → Digit) (L : Nat) :
     diff (shift x L) = shift (diff x) L := by
   funext n
