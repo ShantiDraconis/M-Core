@@ -9,7 +9,8 @@ def baseline (n k : Nat) : ℚ := (Nat.choose n k : ℚ) * 9^(n-k) / 10^n
 theorem delta_self (a : List Int) : delta a a = List.replicate a.length 0 := by
   induction a with
   | nil => rfl
-  | cons x xs ih => simp [delta, List.zipWith, ← delta, ih]
+  | cons x xs ih => simp only [delta] at ih ⊢
+                    simp [List.zipWith, ih]
 
 theorem witness_delta :
     delta [1,4,9,5,2,2,7,9,2,6,0,0] [1,4,9,6,2,2,8,8,8,8,4,9]
