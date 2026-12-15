@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repo": "ShantiDraconis/M-Core",
+    "branch": "universal-lake-build",
+    "commit_sha": "97821d763fee53f321d5215478225a977bf9bbdf",
+    "blob_sha": "035a453181e1c5f0176b231f607c0c612255b1d2",
+    "arquivo": "universal/ContextualEquality.lean"
+  },
+  "imports": [],
+  "records": [
+    {
+      "linha": 2,
+      "header": "def EqIn {A B : Type} (f : A → B) (a b : A) : Prop := f a = f b"
+    },
+    {
+      "linha": 3,
+      "header": "def successor (a b : Nat) : Prop := b = a + 1"
+    },
+    {
+      "linha": 4,
+      "header": "def prime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p"
+    },
+    {
+      "linha": 5,
+      "header": "def nextPrime (p q : Nat) : Prop :="
+    },
+    {
+      "linha": 7,
+      "header": "def collapsed (a b : Nat) : Prop := EqIn (fun _ : Nat => ()) a b"
+    },
+    {
+      "linha": 8,
+      "header": "theorem zero_one : collapsed 0 1 := rfl"
+    },
+    {
+      "linha": 9,
+      "header": "theorem two_three : collapsed 2 3 := rfl"
+    },
+    {
+      "linha": 10,
+      "header": "theorem three_four : collapsed 3 4 := rfl"
+    },
+    {
+      "linha": 11,
+      "header": "theorem three_five : collapsed 3 5 := rfl"
+    },
+    {
+      "linha": 12,
+      "header": "theorem successor_zero_one : successor 0 1 := rfl"
+    },
+    {
+      "linha": 13,
+      "header": "theorem successor_two_three : successor 2 3 := rfl"
+    },
+    {
+      "linha": 14,
+      "header": "theorem successor_three_four : successor 3 4 := rfl"
+    },
+    {
+      "linha": 15,
+      "header": "theorem contextual_trans {A B : Type} (f : A → B) (a b c : A)"
+    },
+    {
+      "linha": 17,
+      "header": "theorem arithmetic_distinct : (0 : Nat) ≠ 1 := by decide"
+    },
+    {
+      "linha": 18,
+      "header": "theorem nextPrime_increasing (p q : Nat) (h : nextPrime p q) : p < q := h.2.2.1"
+    }
+  ],
+  "record_count": 15,
+  "mode": "LEXICAL_HEADERS_NOT_ELABORATED",
+  "kernel_status": "NOT_EXECUTED"
+}

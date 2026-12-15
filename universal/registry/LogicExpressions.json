@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repo": "ShantiDraconis/M-Core",
+    "branch": "universal-lake-build",
+    "commit_sha": "97821d763fee53f321d5215478225a977bf9bbdf",
+    "blob_sha": "bd9d1f7f5c2553a24a8eb37cf7f65c164c5c631d",
+    "arquivo": "universal/LogicExpressions.lean"
+  },
+  "imports": [
+    {
+      "linha": 1,
+      "text": "import ExtendedLogic"
+    }
+  ],
+  "records": [
+    {
+      "linha": 4,
+      "header": "inductive Expr where"
+    },
+    {
+      "linha": 13,
+      "header": "def eval : Expr → Option Truth"
+    },
+    {
+      "linha": 21,
+      "header": "def trueFalse := Expr.power (.atom .truth) (.atom .falsehood)"
+    },
+    {
+      "linha": 22,
+      "header": "def trueNegative := Expr.neg (.atom .truth)"
+    },
+    {
+      "linha": 23,
+      "header": "def falseIndeterminate := Expr.power (.atom .falsehood) (.atom .indeterminate)"
+    },
+    {
+      "linha": 24,
+      "header": "def truePhi := Expr.power (.atom .truth) .phi"
+    },
+    {
+      "linha": 25,
+      "header": "def indeterminateTrue := Expr.ratio (.atom .indeterminate) (.atom .truth)"
+    },
+    {
+      "linha": 26,
+      "header": "theorem negative_truth : eval trueNegative = some .falsehood := rfl"
+    },
+    {
+      "linha": 27,
+      "header": "theorem power_preserved : eval trueFalse = none := rfl"
+    },
+    {
+      "linha": 28,
+      "header": "theorem ratio_preserved : eval indeterminateTrue = none := rfl"
+    }
+  ],
+  "record_count": 10,
+  "mode": "LEXICAL_HEADERS_NOT_ELABORATED",
+  "kernel_status": "NOT_EXECUTED"
+}

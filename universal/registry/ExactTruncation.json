@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repo": "ShantiDraconis/M-Core",
+    "branch": "universal-lake-build",
+    "commit_sha": "97821d763fee53f321d5215478225a977bf9bbdf",
+    "blob_sha": "b2cd1c5ea0e3fd51f77960ea0d780ff2ad741a7d",
+    "arquivo": "universal/ExactTruncation.lean"
+  },
+  "imports": [],
+  "records": [
+    {
+      "linha": 2,
+      "header": "structure Truncation where"
+    },
+    {
+      "linha": 6,
+      "header": "def value (t : Truncation) : Nat := t.quotient * t.radix + t.remainder"
+    },
+    {
+      "linha": 7,
+      "header": "def canonical (t : Truncation) : Prop := t.remainder < t.radix"
+    },
+    {
+      "linha": 8,
+      "header": "def truncate (n b : Nat) : Truncation := ⟨n / b, n % b, b⟩"
+    },
+    {
+      "linha": 9,
+      "header": "theorem reconstruction (n b : Nat) : value (truncate n b) = n := by"
+    },
+    {
+      "linha": 12,
+      "header": "theorem bounded_remainder (n b : Nat) (h : 0 < b) : canonical (truncate n b) := by"
+    },
+    {
+      "linha": 14,
+      "header": "inductive NumericPoint where"
+    },
+    {
+      "linha": 18,
+      "header": "inductive EvidenceState where"
+    }
+  ],
+  "record_count": 8,
+  "mode": "LEXICAL_HEADERS_NOT_ELABORATED",
+  "kernel_status": "NOT_EXECUTED"
+}
