@@ -15,7 +15,8 @@ theorem reconstruct (x : ℝ) (n : ℕ) :
 theorem transport (x : ℝ) (n : ℕ) :
     (10:ℝ)^n * remnant x n = tail x n := by
   unfold remnant trunc tail
-  field_simp
+  have h : (10:ℝ)^n ≠ 0 := by positivity
+  rw [mul_sub, mul_div_cancel₀ _ h]
   <;> ring
 
 theorem scale_recovery (c eta : ℝ) (h : eta ≠ 0) :
