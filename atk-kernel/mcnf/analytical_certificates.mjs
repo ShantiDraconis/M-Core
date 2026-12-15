@@ -1,0 +1,10 @@
+import {mkdirSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+const dir=process.argv[2]||'/data/analytical-v1';mkdirSync(dir,{recursive:true});
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const units=[1,3,5,7];const pow=(a,n,m)=>{let r=1;while(n--)r=r*a%m;return r;};
+const residues=[...new Set(units.map(a=>pow(a,4,8)))];
+if(residues.length!==1||residues[0]!==1||units.some(c=>pow(c,4,8)===2))throw Error('verification failed');
+const cert={id:'BEAL-LOCAL-ODD-FOURTH-POWERS-MOD8',statement:'For odd integers a,b,c and positive integers x,y,z divisible by 4, a^x+b^y is not equal to c^z.',proof:['Every odd integer u has u^2 congruent to 1 modulo 8: u=2k+1, u^2=4k(k+1)+1 and k(k+1) is even.','Consequently u^(4n) is congruent to 1 modulo 8 for every positive integer n.','The left side is congruent to 2 modulo 8 and the right side to 1, a contradiction.'],verification:{method:'exhaustive odd residue check modulo 8',residues,scope:'local lemma only; no Lean kernel verification'},terminal_certificate:false};
+writeFileSync(join(dir,cert.id+'.json'),JSON.stringify(cert,null,2));
+console.log(JSON.stringify({local_analytical_results:1,terminal_certificates:0}));

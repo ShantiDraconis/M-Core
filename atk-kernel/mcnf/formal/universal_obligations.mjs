@@ -1,0 +1,10 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+const base='atk-kernel/mcnf/formal/';
+const inv=JSON.parse(readFileSync(base+'universal_inventory.json','utf8'));
+const p=JSON.parse(readFileSync(base+'universal_constitution.json','utf8'));
+const obligations=p.families.flatMap(family=>p.required.map(kind=>({id:family+':'+kind,family,kind,status:'OPEN',evidence:[]})));
+const eligible=inv.files.filter(f=>!f.quarantine);
+const report={sourceCommit:inv.sourceCommit,inventoryTruncated:inv.truncated,eligibleFiles:eligible.length,quarantinedFiles:inv.files.length-eligible.length,obligations,semanticInventoryComplete:false,OPEN_MATH:true,CLOSED_MATH:false,OPEN_BRIDGE:true,CLOSED_BRIDGE:false,FINAL_ROOT:'OPEN',CERTIFICATE:'NOT_ISSUED'};
+mkdirSync('/data/formal/final-root',{recursive:true});
+writeFileSync('/data/formal/final-root/obligations.json',JSON.stringify(report,null,2));
+console.log(JSON.stringify({event:'UNIVERSAL_OBLIGATIONS',eligibleFiles:eligible.length,quarantinedFiles:report.quarantinedFiles,openObligations:obligations.length,FINAL_ROOT:report.FINAL_ROOT}));

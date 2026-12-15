@@ -1,0 +1,253 @@
+{
+  "sourceCommit": "b81cb6ad7f4ecea2e2d06e94d62404140facdb72",
+  "deployment": "6921899f-01a5-4546-a249-0a1bcfc19ce6",
+  "rawLogs": [
+    "ATK.TranscodificadoresFC.encFC_nil : ATK.IntegracaoFCPNP.encFC [] = []",
+    "'ATK.TranscodificadoresFC.encFC_nil' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "P04_TYPE_DEPS ATK.TranscodificadoresFC.encFC_nil: Eq,List,Bool,ATK.IntegracaoFCPNP.encFC,List.nil",
+    "P04_BODY_DEPS ATK.TranscodificadoresFC.encFC_nil: rfl,List,Bool,ATK.IntegracaoFCPNP.encFC,List.nil",
+    "ATK.TranscodificadoresFC.encFC_cons : ∀ (b : Bool) (w : ATK.LigacaoPNP.Palavra),",
+    "  ATK.IntegracaoFCPNP.encFC (b :: w) = Bool.true :: b :: Bool.false :: ATK.IntegracaoFCPNP.encFC w",
+    "'ATK.TranscodificadoresFC.encFC_cons' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "P04_TYPE_DEPS ATK.TranscodificadoresFC.encFC_cons: Bool,ATK.LigacaoPNP.Palavra,Eq,List,ATK.IntegracaoFCPNP.encFC,List.cons,Bool.true,Bool.false",
+    "P04_BODY_DEPS ATK.TranscodificadoresFC.encFC_cons: Bool,ATK.LigacaoPNP.Palavra,rfl,List,ATK.IntegracaoFCPNP.encFC,List.cons",
+    "ATK.TranscodificadoresFC.length_encFC : ∀ (w : ATK.LigacaoPNP.Palavra),",
+    "  (ATK.IntegracaoFCPNP.encFC w).length = 3 * List.length w",
+    "'ATK.TranscodificadoresFC.length_encFC' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "P04_TYPE_DEPS ATK.TranscodificadoresFC.length_encFC: ATK.LigacaoPNP.Palavra,Eq,Nat,List.length,Bool,ATK.IntegracaoFCPNP.encFC,HMul.hMul,instHMul,instMulNat,OfNat.ofNat,instOfNatNat",
+    "P04_BODY_DEPS ATK.TranscodificadoresFC.length_encFC: ATK.LigacaoPNP.Palavra,List.brecOn,Bool,Eq,Nat,List.length,ATK.IntegracaoFCPNP.encFC,HMul.hMul,instHMul,instMulNat,OfNat.ofNat,instOfNatNat,ATK.TranscodificadoresFC.length_encFC._f",
+    "ATK.TranscodificadoresFC.encFCPar_eq : ∀ (w c : ATK.LigacaoPNP.Palavra),",
+    "  ATK.IntegracaoFCPNP.encFCPar (w, c) =",
+    "    ATK.FC.BitstringEncoding.delimit (ATK.IntegracaoFCPNP.encFC w) ++ ATK.IntegracaoFCPNP.encFC c",
+    "'ATK.TranscodificadoresFC.encFCPar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "P04_TYPE_DEPS ATK.TranscodificadoresFC.encFCPar_eq: ATK.LigacaoPNP.Palavra,Eq,List,Bool,ATK.IntegracaoFCPNP.encFCPar,Prod.mk,HAppend.hAppend,instHAppendOfAppend,List.instAppend,ATK.FC.BitstringEncoding.delimit,ATK.IntegracaoFCPNP.encFC",
+    "P04_BODY_DEPS ATK.TranscodificadoresFC.encFCPar_eq: ATK.LigacaoPNP.Palavra,rfl,List,Bool,ATK.IntegracaoFCPNP.encFCPar,Prod.mk",
+    "ATK.TranscodificadoresFC.delimit_encFC_nil : ATK.FC.BitstringEncoding.delimit (ATK.IntegracaoFCPNP.encFC []) =",
+    "  [Bool.false]",
+    "'ATK.TranscodificadoresFC.delimit_encFC_nil' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "P04_TYPE_DEPS ATK.TranscodificadoresFC.delimit_encFC_nil: Eq,List,Bool,ATK.FC.BitstringEncoding.delimit,ATK.IntegracaoFCPNP.encFC,List.nil,List.cons,Bool.false",
+    "P04_BODY_DEPS ATK.TranscodificadoresFC.delimit_encFC_nil: rfl,List,Bool,ATK.FC.BitstringEncoding.delimit,ATK.IntegracaoFCPNP.encFC,List.nil"
+  ],
+  "rows": [
+    {
+      "name": "ATK.TranscodificadoresFC.encFC_nil",
+      "module": "ATK.TranscodificadoresFC",
+      "type": "encFC [] = []",
+      "typeDeps": [
+        "Eq",
+        "List",
+        "Bool",
+        "ATK.IntegracaoFCPNP.encFC",
+        "List.nil"
+      ],
+      "bodyDeps": [
+        "rfl",
+        "List",
+        "Bool",
+        "ATK.IntegracaoFCPNP.encFC",
+        "List.nil"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "semantic": "Preserves empty word",
+      "family": "zero_types",
+      "domain": "fixed empty word",
+      "codomain": "List Bool equality",
+      "hypotheses": [],
+      "rules": {
+        "SD-R01": "Present: proposed family mapping alongside Lean list semantics",
+        "SD-R02": "Present: exact theorem; classification provisional",
+        "SD-R03": "Present: empty word operational zero; approximation absent",
+        "SD-R04": "Exact equality; metric, numerical error and tolerance not required; semantic classification provisional",
+        "SD-R05": "No varying parameter; trend/direction not applicable",
+        "SD-R06": "No truncation or residual operation in statement; information recovery not established"
+      },
+      "status": "EXTRACTED_SEMANTIC_DRAFT"
+    },
+    {
+      "name": "ATK.TranscodificadoresFC.encFC_cons",
+      "module": "ATK.TranscodificadoresFC",
+      "type": "∀ (b : Bool) (w : Palavra), encFC (b :: w) = true :: b :: false :: encFC w",
+      "typeDeps": [
+        "Bool",
+        "ATK.LigacaoPNP.Palavra",
+        "Eq",
+        "List",
+        "ATK.IntegracaoFCPNP.encFC",
+        "List.cons",
+        "Bool.true",
+        "Bool.false"
+      ],
+      "bodyDeps": [
+        "Bool",
+        "ATK.LigacaoPNP.Palavra",
+        "rfl",
+        "List",
+        "ATK.IntegracaoFCPNP.encFC",
+        "List.cons"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "semantic": "Encodes each Boolean as an ordered triple before encoded tail",
+      "family": "transformations",
+      "domain": "Bool × Palavra",
+      "codomain": "List Bool equality",
+      "hypotheses": [],
+      "rules": {
+        "SD-R01": "Present: proposed family mapping alongside Lean list semantics",
+        "SD-R02": "Present: exact theorem; classification provisional",
+        "SD-R03": "Approximation absent; generalized zero not asserted",
+        "SD-R04": "Exact equality; metric, numerical error and tolerance not required; semantic classification provisional",
+        "SD-R05": "Present: ordered list composition; no asymptotic trend",
+        "SD-R06": "No truncation or residual operation in statement; information recovery not established"
+      },
+      "status": "EXTRACTED_SEMANTIC_DRAFT"
+    },
+    {
+      "name": "ATK.TranscodificadoresFC.length_encFC",
+      "module": "ATK.TranscodificadoresFC",
+      "type": "∀ (w : Palavra), (encFC w).length = 3 * w.length",
+      "typeDeps": [
+        "ATK.LigacaoPNP.Palavra",
+        "Eq",
+        "Nat",
+        "List.length",
+        "Bool",
+        "ATK.IntegracaoFCPNP.encFC",
+        "HMul.hMul",
+        "instHMul",
+        "instMulNat",
+        "OfNat.ofNat",
+        "instOfNatNat"
+      ],
+      "bodyDeps": [
+        "ATK.LigacaoPNP.Palavra",
+        "List.brecOn",
+        "Bool",
+        "Eq",
+        "Nat",
+        "List.length",
+        "ATK.IntegracaoFCPNP.encFC",
+        "HMul.hMul",
+        "instHMul",
+        "instMulNat",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "ATK.TranscodificadoresFC.length_encFC._f"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "semantic": "Encoded length equals three times input length",
+      "family": "scales",
+      "domain": "Palavra",
+      "codomain": "Nat length equality",
+      "hypotheses": [],
+      "rules": {
+        "SD-R01": "Present: proposed family mapping alongside Lean list semantics",
+        "SD-R02": "Present: exact theorem; classification provisional",
+        "SD-R03": "Approximation absent; generalized zero not asserted",
+        "SD-R04": "Exact equality; metric, numerical error and tolerance not required; semantic classification provisional",
+        "SD-R05": "Present: length scaling by 3; no asymptotic limit asserted",
+        "SD-R06": "No truncation or residual operation in statement; information recovery not established"
+      },
+      "status": "EXTRACTED_SEMANTIC_DRAFT"
+    },
+    {
+      "name": "ATK.TranscodificadoresFC.encFCPar_eq",
+      "module": "ATK.TranscodificadoresFC",
+      "type": "∀ (w c : Palavra), encFCPar (w,c) = delimit (encFC w) ++ encFC c",
+      "typeDeps": [
+        "ATK.LigacaoPNP.Palavra",
+        "Eq",
+        "List",
+        "Bool",
+        "ATK.IntegracaoFCPNP.encFCPar",
+        "Prod.mk",
+        "HAppend.hAppend",
+        "instHAppendOfAppend",
+        "List.instAppend",
+        "ATK.FC.BitstringEncoding.delimit",
+        "ATK.IntegracaoFCPNP.encFC"
+      ],
+      "bodyDeps": [
+        "ATK.LigacaoPNP.Palavra",
+        "rfl",
+        "List",
+        "Bool",
+        "ATK.IntegracaoFCPNP.encFCPar",
+        "Prod.mk"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "semantic": "Pair encoding is delimited first encoding concatenated with second encoding",
+      "family": "composition",
+      "domain": "Palavra × Palavra",
+      "codomain": "List Bool equality",
+      "hypotheses": [],
+      "rules": {
+        "SD-R01": "Present: proposed family mapping alongside Lean list semantics",
+        "SD-R02": "Present: exact theorem; classification provisional",
+        "SD-R03": "Approximation absent; generalized zero not asserted",
+        "SD-R04": "Exact equality; metric, numerical error and tolerance not required; semantic classification provisional",
+        "SD-R05": "Present: ordered list composition; no asymptotic trend",
+        "SD-R06": "No truncation or residual operation in statement; information recovery not established"
+      },
+      "status": "EXTRACTED_SEMANTIC_DRAFT"
+    },
+    {
+      "name": "ATK.TranscodificadoresFC.delimit_encFC_nil",
+      "module": "ATK.TranscodificadoresFC",
+      "type": "delimit (encFC []) = [false]",
+      "typeDeps": [
+        "Eq",
+        "List",
+        "Bool",
+        "ATK.FC.BitstringEncoding.delimit",
+        "ATK.IntegracaoFCPNP.encFC",
+        "List.nil",
+        "List.cons",
+        "Bool.false"
+      ],
+      "bodyDeps": [
+        "rfl",
+        "List",
+        "Bool",
+        "ATK.FC.BitstringEncoding.delimit",
+        "ATK.IntegracaoFCPNP.encFC",
+        "List.nil"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "semantic": "Delimiter of encoded empty word is singleton false",
+      "family": "boundaries",
+      "domain": "fixed empty word",
+      "codomain": "List Bool equality",
+      "hypotheses": [],
+      "rules": {
+        "SD-R01": "Present: proposed family mapping alongside Lean list semantics",
+        "SD-R02": "Present: exact theorem; classification provisional",
+        "SD-R03": "Present: empty word operational zero; approximation absent",
+        "SD-R04": "Exact equality; metric, numerical error and tolerance not required; semantic classification provisional",
+        "SD-R05": "No varying parameter; trend/direction not applicable",
+        "SD-R06": "No truncation or residual operation in statement; information recovery not established"
+      },
+      "status": "EXTRACTED_SEMANTIC_DRAFT"
+    }
+  ],
+  "independentCertificate": false
+}

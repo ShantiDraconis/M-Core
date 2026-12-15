@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "policy": "RECOVERY_FIRST",
+  "source": {
+    "repository": "lsernau/grh-lean",
+    "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "path": "grh-compact/src/Main.lean",
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "license": "Apache-2.0",
+    "attribution": "Levent Alpöge with Claude; compact rewriting by Anthropic collaborators and Claude",
+    "verification": "SOURCE_REPORTED_KERNEL_AND_COMPARATOR_ACCEPTED"
+  },
+  "targets": [
+    {
+      "external": "riemannHypothesis",
+      "type": "RiemannHypothesis",
+      "internal": "ATK.Terminal.RH.terminal",
+      "producer": "ATK.NecessidadeRH.rh_iff_DN.mp riemannHypothesis"
+    },
+    {
+      "external": "LFunction_eq_zero_re",
+      "type": "DirichletLZerosOnLine",
+      "internal": null
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "integration": {
+    "status": "SOURCE_INDEXED_TYPE_CHECK_PENDING",
+    "local_lean": "4.34.1",
+    "blockers": [
+      "toolchain compatibility",
+      "independent local replay"
+    ],
+    "terminal_certified": false
+  },
+  "final_root": null
+}
