@@ -12,7 +12,24 @@
     "reference": {
       "id": "OBL-06",
       "path": "FINAL_ROOT/OBL-06.json"
-    }
+    },
+    "source": {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "universal-lake-build",
+      "commit_sha": "9a608c676dfc5136191c7145977e92bac19d8f2f",
+      "blob_sha": "1ded2d683d7bc1ceafb36eb121f1910c717a268b",
+      "arquivo_origem": "FINAL_ROOT/OBL-06.json",
+      "linha": 26
+    },
+    "registered_requirements": [
+      {
+        "id": "TO_RECOVER",
+        "selector": "premissas[0]",
+        "status": "TO_RECOVER",
+        "scope": null
+      }
+    ],
+    "classification": "LEGACY_REQUIREMENTS_NOT_ELABORATED_LOGICAL_PREMISES"
   },
   "conclusao": {
     "tipo_alvo": "ATK.LigacaoBSD.Modularidade",
@@ -67,6 +84,14 @@
       "blob_sha": "483dcaa51021440a2631c42bfe4065806bc8a99e",
       "arquivo_origem": "atk-kernel/ATK/LigacaoBSD.lean",
       "linha": 42
+    },
+    {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "universal-lake-build",
+      "commit_sha": "9a608c676dfc5136191c7145977e92bac19d8f2f",
+      "blob_sha": "1ded2d683d7bc1ceafb36eb121f1910c717a268b",
+      "arquivo_origem": "FINAL_ROOT/OBL-06.json",
+      "linha": 26
     }
   ],
   "certificacao": {
@@ -175,6 +200,28 @@
       },
       "definition": "def Modularidade : Prop :=\n  ∀ E : WeierstrassCurve ℚ, E.IsElliptic → ∃ F : ℂ → ℂ, Continuacao E F ∧ analyticOrderAt F 1 ≠ ⊤",
       "classification": "SOURCE_TEXT_NOT_KERNEL_ELABORATED"
+    },
+    "obligation_dependency_reference": {
+      "source": {
+        "repo_origem": "ShantiDraconis/M-Core",
+        "branch_origem": "universal-lake-build",
+        "commit_sha": "9a608c676dfc5136191c7145977e92bac19d8f2f",
+        "blob_sha": "1ded2d683d7bc1ceafb36eb121f1910c717a268b",
+        "arquivo_origem": "FINAL_ROOT/OBL-06.json",
+        "linha": 26
+      },
+      "selector": "dependencias",
+      "declared_dependencies": {
+        "descarrega": [],
+        "depende_de": [
+          "OBL-10"
+        ],
+        "composicao_condicional": {
+          "path": "atk-kernel/ATK/GeneratingLaws/Composition.lean",
+          "commit": "2137cf4a9ce1fec92d81c49fd018e29a13afc0b8",
+          "declaration": "modularity_from_LIAA"
+        }
+      }
     }
   },
   "hash": null,
