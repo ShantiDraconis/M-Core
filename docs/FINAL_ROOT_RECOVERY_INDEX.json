@@ -3551,6 +3551,94 @@
         "LINKINGS_OPEN": "3/5"
       }
     },
-    "terminal_closures": 0
+    "terminal_closures": 0,
+    "fechamento": {
+      "command": "node mcnf/shanti_director.mjs fechamento REPO.git ...",
+      "module": "atk-kernel/mcnf/composicao.py",
+      "last_run": "atk-kernel/mcnf/execucoes/fechamento-main-20261215.json",
+      "implications": 1157,
+      "unconditional_theorems": 3734,
+      "established_by_composition": 162,
+      "False_established": false,
+      "lines": {
+        "RH": {
+          "reaches_target": true,
+          "without_external_proof": false,
+          "chains": [
+            "rh_externa (external)",
+            "exact_limit (external)",
+            "herdado_DN (external)"
+          ],
+          "remaining_routes": 37,
+          "most_shared_open_premises": [
+            "UniformLogBound",
+            "BddBelow S",
+            "∀ s ∈ S, ∀ t, s ≤ t → t ∈ S"
+          ]
+        },
+        "Beal": {
+          "reaches_target": true,
+          "without_external_proof": false,
+          "chains": [
+            "fermat (external)"
+          ],
+          "remaining_routes": 40,
+          "most_shared_open_premises": [
+            "MCore.BealConjecture",
+            "DarmonMerel",
+            "ExclusaoResidualDescida"
+          ]
+        },
+        "NS": {
+          "reaches_target": false,
+          "without_external_proof": false,
+          "chains": [],
+          "remaining_routes": 5,
+          "most_shared_open_premises": [
+            "∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap ATK.LigacaoNS.E3 ATK.LigacaoNS.E3, (∀ x, ATK.LigacaoNS.div u₀ x = 0) → ∃ U P, ATK.LigacaoNS.SolucaoGlobal ν u₀ U P",
+            "EnstrofiaGlobal",
+            "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS"
+          ]
+        },
+        "PNP": {
+          "reaches_target": false,
+          "without_external_proof": false,
+          "chains": [],
+          "remaining_routes": 10,
+          "most_shared_open_premises": [
+            "ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP",
+            "PneNP",
+            "NPnaoEmPpoly"
+          ]
+        },
+        "Hodge": {
+          "reaches_target": false,
+          "without_external_proof": false,
+          "chains": [],
+          "remaining_routes": 0,
+          "most_shared_open_premises": []
+        },
+        "BSD": {
+          "reaches_target": false,
+          "without_external_proof": false,
+          "chains": [],
+          "remaining_routes": 16,
+          "most_shared_open_premises": [
+            "ATK.LigacaoBSD.Modularidade",
+            "ATK.Conditional.BSD.BSDFull modeloCompleto",
+            "ClayBSDCompleto"
+          ]
+        },
+        "YM": {
+          "reaches_target": false,
+          "without_external_proof": false,
+          "chains": [],
+          "remaining_routes": 1,
+          "most_shared_open_premises": [
+            "ATK.YMOficial.YMNucleo"
+          ]
+        }
+      }
+    }
   }
 }

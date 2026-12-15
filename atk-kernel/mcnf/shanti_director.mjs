@@ -72,6 +72,10 @@ else if(cmd==='arquiteto'){
  try{process.stdout.write(execFileSync('python3',[fileURLToPath(new URL('./arquiteto.py',import.meta.url)),...args],{encoding:'utf8',maxBuffer:128*1024*1024}));}
  catch(e){process.stdout.write(e.stdout||'');process.stderr.write(e.stderr||'');process.exitCode=e.status||1;}
 }
+else if(cmd==='fechamento'){
+ try{process.stdout.write(execFileSync('python3',['-B',fileURLToPath(new URL('./composicao.py',import.meta.url)),...args],{encoding:'utf8',maxBuffer:512*1024*1024}));}
+ catch(e){process.stdout.write(e.stdout||'');process.stderr.write(e.stderr||'');process.exitCode=e.status||1;}
+}
 else if(cmd==='obrigacao'){
  process.stdout.write(execFileSync('python3',['-B',fileURLToPath(new URL('./agentes_obrigacoes.py',import.meta.url)),...args],{encoding:'utf8',maxBuffer:128*1024*1024}));
 }
@@ -92,4 +96,4 @@ else if(cmd==='scan'){
  const all=args.flatMap(scan),h=git(args[0],['rev-parse','HEAD']).trim(),base=all.find(r=>r.repo===args[0]&&r.sha===h);
  if(!base)throw Error('HEAD not found in local refs');
  out({base:{repo:base.repo,sha:h},refs:all.map(({files,...r})=>({...r,lean_count:files.length})),comparison:compare(base,all.filter(r=>r.repo!==base.repo||r.sha!==base.sha)),scope:'locally available refs; read only, no fetch, merge, proof or certificate'});
-}else throw Error('obrigacao [ID|expor] | arquiteto [REPO.git...] | terminal [SDX09|SDX10|SDX11] | root [all|SDX10|SDX11|SDX09] | team plan|probe|job|run | mathematics | workload [LINE|all] | snapshot | delegate LINE | route FILE | scan REPO [REPO...]');
+}else throw Error('obrigacao [ID|expor] | arquiteto [REPO.git...] | fechamento REPO.git [REPO.git...] | terminal [SDX09|SDX10|SDX11] | root [all|SDX10|SDX11|SDX09] | team plan|probe|job|run | mathematics | workload [LINE|all] | snapshot | delegate LINE | route FILE | scan REPO [REPO...]');

@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""Composição total das rotas (Shanti Draconis, comando `fechamento`).
+
+Encadeia TODAS as implicações de todas as branches até o ponto fixo: um enunciado conta como
+estabelecido se há um teorema sem argumentos com esse enunciado ou se ele é a conclusão de uma
+implicação cujas premissas já estão todas estabelecidas. Para cada linha responde:
+  * existe cadeia que chega a um alvo (fechamento exato)? qual é a árvore inteira?
+  * a cadeia usa prova externa (`import Main`, integração externa)?
+  * se não fecha: quais premissas exatas faltam nas melhores rotas, depois da composição completa,
+    e como cada premissa aberta se decompõe um nível abaixo.
+Também procura `False` estabelecido (inconsistência no conjunto de fontes).
+
+Leitura TEXTUAL, como nos.py: mesma exclusão de arquivos com sorry/admit/axiom/native_decide.
+Implicações com variáveis ligadas no enunciado (esquemas) ficam de fora: casar texto com variáveis
+livres entre arquivos diferentes não é dedução. Todo resultado é candidato para o kernel, nunca
+certificado.
+
+Uso (de atk-kernel/): python3 -I mcnf/composicao.py REPO.git [REPO.git ...]
+"""
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import closure as C  # noqa: E402
+import nos as N  # noqa: E402
+
+LINHAS = ("RH", "Beal", "NS", "PNP", "Hodge", "BSD", "YM")
+LOCAL = re.compile(r"[a-z_]\w*")
+# imports de provas externas: grh-lean (`Main`), anthropics/fermats-last-theorem (`Theorems.*`, `FLT*`)
+EXTERNO = re.compile(r"^import\s+(?:Main|Theorems\.|FLT|GRH)\b", re.M)
+
+
+def variaveis(binders):
+    nomes = set()
+    for g in re.findall(r"[({\[⦃]\s*([^:(){}\[\]⦃⦄]+?)\s*:", binders):
+        nomes.update(x for x in g.split() if re.fullmatch(r"[^\W\d]\w*'*", x))
+    return nomes
+
+
+def tem_livre(texto, nomes):
+    return bool(nomes) and any(t in nomes for t in re.findall(r"[^\W\d][\w']*", texto))
+
+
+def externo(reg):
+    return reg["importa_prova_externa"] or (reg["repo"].startswith("clay-riemann-proof")
+                                            and reg["arquivo"].startswith("integration/"))
+
+
+def coletar(repos):
+    textos, onde, todos = N.fontes(repos)
+    com_axiomas = {N.projeto(*loc) for sha, txt in textos.items()
+                   if re.search(r"^\s*axiom\s", C.sem_comentarios(txt), re.M) for loc in todos[sha]} - {None}
+    fatos, cru, alvos, regras, esquemas = {}, {}, {}, [], 0
+    for sha, txt in textos.items():
+        if any(N.projeto(*loc) in com_axiomas for loc in todos[sha]):
+            continue
+        s = C.sem_comentarios(txt)
+        if re.search(r"\bsorry\b|\badmit\b|^\s*axiom\s|native_decide", s, re.M):
+            continue
+        ext = bool(EXTERNO.search(s))
+        for m in C.DECL.finditer(s):
+            a = C.assinatura(s, m.end())
+            if not a:
+                continue
+            b, tipo = a[0], " ".join(a[1].split())
+            reg = {"teorema": m.group(1), "repo": onde[sha][0], "ramo": onde[sha][1], "arquivo": onde[sha][2],
+                   "importa_prova_externa": ext}
+
+            def anota(raw):
+                n = N.norm(raw)
+                cru.setdefault(n, raw)
+                al = C.alvo_direto(raw)
+                if al:
+                    alvos.setdefault(n, set()).add((al[1], al[0]))
+                return n
+
+            if not b.strip() and not any(c in tipo for c in "→↔"):
+                n = anota(tipo)
+                if n and not LOCAL.fullmatch(n) and (n not in fatos or externo(fatos[n]) > externo(reg)):
+                    fatos[n] = reg
+                continue
+            if tipo.startswith(("∀", "∃")):
+                continue
+            livres = variaveis(b)
+            lados = N.topo(tipo, "↔")
+            pares = [([lados[0]], lados[1]), ([lados[1]], lados[0])] if len(lados) == 2 else \
+                [(N.topo(tipo, "→")[:-1], N.topo(tipo, "→")[-1])]
+            for ante, concl in pares:
+                hips = N.premissas_dos_binders(b) + [x for x in ante if x]
+                if not hips or not concl:
+                    continue
+                if tem_livre(concl, livres) or any(tem_livre(h, livres) for h in hips):
+                    esquemas += 1
+                    continue
+                cn = anota(concl)
+                pn = tuple(dict.fromkeys(anota(h) for h in hips))
+                if not cn or cn in pn or LOCAL.fullmatch(cn) or any(LOCAL.fullmatch(p) for p in pn):
+                    continue
+                regras.append({"premissas": pn, "conclusao": cn, "reg": reg})
+    return len(textos), fatos, cru, alvos, regras, esquemas
+
+
+def ponto_fixo(fatos, regras):
+    # fase 1: fecho por encadeamento para frente (cada enunciado entra uma vez)
+    est = {n: {"fato": reg} for n, reg in fatos.items()}
+    falta = [sum(p not in est for p in r["premissas"]) for r in regras]
+    por_premissa = {}
+    for i, r in enumerate(regras):
+        for p in r["premissas"]:
+            por_premissa.setdefault(p, []).append(i)
+    fila = []
+    for i, r in enumerate(regras):
+        if falta[i] == 0 and r["conclusao"] not in est:
+            est[r["conclusao"]] = {"regra": i}
+            fila.append(r["conclusao"])
+    while fila:
+        n = fila.pop()
+        for i in por_premissa.get(n, []):
+            falta[i] -= 1
+            if falta[i] == 0 and regras[i]["conclusao"] not in est:
+                est[regras[i]["conclusao"]] = {"regra": i}
+                fila.append(regras[i]["conclusao"])
+    # fase 2: preferir derivações sem prova externa (True -> False, monótono)
+    ext = {n: (externo(e["fato"]) if "fato" in e else True) for n, e in est.items()}
+    prontas = [i for i, r in enumerate(regras) if all(p in est for p in r["premissas"])]
+    mudou = True
+    while mudou:
+        mudou = False
+        for i in prontas:
+            r = regras[i]
+            c = r["conclusao"]
+            if ext[c] and not externo(r["reg"]) and not any(ext[p] for p in r["premissas"]):
+                ext[c] = False
+                est[c] = {"regra": i}
+                mudou = True
+    for n in est:
+        est[n]["externa"] = ext[n]
+    return est
+
+
+def arvore(n, est, regras, cru, vistos, prof=0):
+    if n in vistos or prof > 40:
+        return {"enunciado": cru.get(n, n), "ver_acima": True}
+    vistos.add(n)
+    e = est[n]
+    if "fato" in e:
+        f = e["fato"]
+        return {"enunciado": cru.get(n, n), "por": {k: f[k] for k in ("teorema", "repo", "ramo", "arquivo")},
+                "tipo": "teorema sem hipóteses", "externa": e["externa"]}
+    r = regras[e["regra"]]
+    return {"enunciado": cru.get(n, n), "por": {k: r["reg"][k] for k in ("teorema", "repo", "ramo", "arquivo")},
+            "tipo": "implicação", "externa": e["externa"],
+            "premissas": [arvore(p, est, regras, cru, vistos, prof + 1) for p in r["premissas"]]}
+
+
+def analisar(repos):
+    arquivos, fatos, cru, alvos, regras, esquemas = coletar(repos)
+    est = ponto_fixo(fatos, regras)
+    por_conclusao = {}
+    for i, r in enumerate(regras):
+        por_conclusao.setdefault(r["conclusao"], []).append(i)
+
+    def rotas_para(n, k=3):
+        out = []
+        for i in por_conclusao.get(n, []):
+            r = regras[i]
+            abertas = [p for p in r["premissas"] if p not in est]
+            out.append({"teorema": r["reg"]["teorema"], "arquivo": r["reg"]["arquivo"], "ramo": r["reg"]["ramo"],
+                        "abertas": [cru.get(p, p) for p in abertas], "n_abertas": len(abertas)})
+        out.sort(key=lambda x: (x["n_abertas"], x["teorema"]))
+        return out[:k]
+
+    resultado = {}
+    for linha in LINHAS:
+        nos_alvo = [n for n, s in alvos.items() if any(l == linha for l, _ in s)]
+        fechados = [n for n in nos_alvo if n in est]
+        sem_ext = [n for n in fechados if not est[n]["externa"]]
+        melhores = []
+        for n in nos_alvo:
+            for i in por_conclusao.get(n, []):
+                r = regras[i]
+                abertas = [p for p in r["premissas"] if p not in est]
+                if not abertas:
+                    continue
+                melhores.append({"alvo": cru.get(n, n), "papel": sorted(p for l, p in alvos[n] if l == linha),
+                                 "teorema": r["reg"]["teorema"], "arquivo": r["reg"]["arquivo"], "ramo": r["reg"]["ramo"],
+                                 "repo": r["reg"]["repo"], "n_abertas": len(abertas),
+                                 "abertas": [{"premissa": cru.get(p, p), "decomposicao": rotas_para(p)} for p in abertas]})
+        melhores.sort(key=lambda x: (x["n_abertas"], x["teorema"], x["arquivo"]))
+        dedup, vistos = [], set()
+        for x in melhores:
+            chave = (x["alvo"], tuple(a["premissa"] for a in x["abertas"]))
+            if chave not in vistos:
+                vistos.add(chave)
+                dedup.append(x)
+        abertas_freq = {}
+        for x in melhores:
+            for a in x["abertas"]:
+                abertas_freq[a["premissa"]] = abertas_freq.get(a["premissa"], 0) + 1
+        resultado[linha] = {
+            "alvos_textuais": len(nos_alvo),
+            "fecha": bool(fechados), "fecha_sem_prova_externa": bool(sem_ext),
+            "cadeias": [arvore(n, est, regras, cru, set()) for n in (sem_ext or fechados)[:3]],
+            "rotas_restantes": len(dedup),
+            "melhores_rotas": dedup[:8],
+            "premissas_abertas_mais_frequentes": sorted(abertas_freq.items(), key=lambda kv: -kv[1])[:12],
+        }
+    falso = [n for n in ("False", "false = true") if n in est]
+    return {
+        "arquivos": arquivos, "teoremas_sem_hipoteses": len(fatos), "implicacoes": len(regras),
+        "esquemas_descartados": esquemas,
+        "estabelecidos": len(est), "estabelecidos_por_composicao": sum(1 for e in est.values() if "regra" in e),
+        "inconsistencia": {"False_estabelecido": bool(falso),
+                           "cadeia": arvore(falso[0], est, regras, cru, set()) if falso else None},
+        "por_linha": resultado,
+        "escopo": "leitura textual sobre a ponta de cada branch; cadeia encontrada = candidata para o kernel, nao certificado",
+        "certificado_emitido": False,
+    }
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print(__doc__)
+        sys.exit(1)
+    print(json.dumps(analisar(sys.argv[1:]), ensure_ascii=False, indent=1))
