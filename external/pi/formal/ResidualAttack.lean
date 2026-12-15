@@ -1,7 +1,7 @@
 import Mathlib
 namespace ResidualAttack
 
-def residual (p : ℝ) (n : ℕ) : ℝ := p / 10^n
+noncomputable def residual (p : ℝ) (n : ℕ) : ℝ := p / 10^n
 
 theorem removal (p : ℝ) (n : ℕ) :
     p - p * (1 - 1 / (10:ℝ)^n) = residual p n := by
