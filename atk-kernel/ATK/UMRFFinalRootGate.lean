@@ -36,3 +36,18 @@ theorem reject_missing_gap (O : Obligations) (h : ¬ O.ym) :
 #print axioms reject_missing_gap
 
 end ATK.UMRFFinalRootGate
+
+namespace ATK.UMRFFinalRootGate
+theorem projections (O : Obligations) (h : Closed O) :
+    O.rh ∧ O.beal ∧ O.ns ∧ O.pnp ∧ O.hodge ∧ O.bsdRank ∧ O.bsdLeading ∧ O.ym := h
+
+theorem obstruction (O : Obligations) :
+    ¬ Closed O ↔
+    (¬ O.rh ∨ ¬ O.beal ∨ ¬ O.ns ∨ ¬ O.pnp ∨ ¬ O.hodge ∨ ¬ O.bsdRank ∨ ¬ O.bsdLeading ∨ ¬ O.ym) := by
+  classical
+  unfold Closed
+  simp only [not_and_or]
+
+#print axioms projections
+#print axioms obstruction
+end ATK.UMRFFinalRootGate
