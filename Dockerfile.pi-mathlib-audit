@@ -5,4 +5,5 @@ ENV PATH=/opt/lean-4.19.0-linux/bin:$PATH
 WORKDIR /audit
 COPY lakefile.lean lean-toolchain ./
 COPY external/pi/formal/ external/pi/formal/
-CMD ["bash","-c","set -e; lean --version; lake update; lake exe cache get; lake build PiPrefixAudit; lake env lean external/pi/formal/PiPrefixCertificate.lean; LEAN_PATH=external/pi/formal:$(lake env printenv LEAN_PATH) bash -c 'for m in PiScale PiScaleBounds PiEnergyDyad PiHaarReconvergence PiRunningEnvelope PiFibonacciTransport UniversalTailControls TailExactWitnesses TruncationPrimeOperators DifferentialReconvergence PositionalTranslationDynamics UnifiedResidualDynamics; do lean -o external/pi/formal/$m.olean external/pi/formal/$m.lean || exit 1; done; lean external/pi/formal/PiExistingAudit.lean' && echo MATHLIB_EXISTING_AUDIT_PASS"]
+COPY external/pi/run-exact-audit.sh /audit/run-exact-audit.sh
+CMD ["bash","/audit/run-exact-audit.sh"]
