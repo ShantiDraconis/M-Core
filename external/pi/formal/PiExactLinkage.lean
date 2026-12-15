@@ -1,7 +1,7 @@
 import Mathlib
 namespace PiExactLinkage
-def decimalPrefix (x : ℝ) (n : ℕ) : ℤ := ⌊(10 : ℝ)^n * x⌋
-def digit (x : ℝ) (n : ℕ) : ℤ := decimalPrefix x (n+1) - 10 * decimalPrefix x n
+noncomputable def decimalPrefix (x : ℝ) (n : ℕ) : ℤ := ⌊(10 : ℝ)^n * x⌋
+noncomputable def digit (x : ℝ) (n : ℕ) : ℤ := decimalPrefix x (n+1) - 10 * decimalPrefix x n
 theorem reconstruction (x : ℝ) (n : ℕ) :
     decimalPrefix x (n+1) = 10 * decimalPrefix x n + digit x n := by
   unfold digit
