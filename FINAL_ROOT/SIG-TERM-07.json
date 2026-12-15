@@ -42,6 +42,14 @@
       "blob_sha": "483dcaa51021440a2631c42bfe4065806bc8a99e",
       "arquivo_origem": "atk-kernel/ATK/LigacaoBSD.lean",
       "linha": 89
+    },
+    {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "universal-lake-build",
+      "commit_sha": "a0c6e0cdb720044192b6b7115ccd8cf9998e08e3",
+      "blob_sha": "483dcaa51021440a2631c42bfe4065806bc8a99e",
+      "arquivo_origem": "atk-kernel/ATK/LigacaoBSD.lean",
+      "linha": 46
     }
   ],
   "certificacao": {
@@ -56,5 +64,19 @@
   "assinatura_formal": "ATK.LigacaoBSD.MordellWeil",
   "escopo": "STRUCTURE_FIELD_TEXT_NOT_ELABORATED",
   "historico": [],
-  "definicao_textual": "def MordellWeil : Prop :=\n  ∀ E : WeierstrassCurve ℚ, E.IsElliptic → postoMW E ≠ ⊤"
+  "definicao_textual": "def MordellWeil : Prop :=\n  ∀ E : WeierstrassCurve ℚ, E.IsElliptic → postoMW E ≠ ⊤",
+  "target_dependency_definition": {
+    "source": {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "universal-lake-build",
+      "commit_sha": "a0c6e0cdb720044192b6b7115ccd8cf9998e08e3",
+      "blob_sha": "483dcaa51021440a2631c42bfe4065806bc8a99e",
+      "arquivo_origem": "atk-kernel/ATK/LigacaoBSD.lean",
+      "linha": 46
+    },
+    "definition": "noncomputable def postoMW (E : WeierstrassCurve ℚ) : ℕ∞ :=\n  Cardinal.toENat (Module.rank ℤ E.toAffine.Point)",
+    "scope": "Integral module rank converted to ENat; finite rank alone does not entail finite generation.",
+    "semantic_fidelity_verified": false,
+    "signature_elaborated": false
+  }
 }

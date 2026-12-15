@@ -59,6 +59,14 @@
       "blob_sha": "483dcaa51021440a2631c42bfe4065806bc8a99e",
       "arquivo_origem": "atk-kernel/ATK/LigacaoBSD.lean",
       "linha": 85
+    },
+    {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "universal-lake-build",
+      "commit_sha": "a0c6e0cdb720044192b6b7115ccd8cf9998e08e3",
+      "blob_sha": "483dcaa51021440a2631c42bfe4065806bc8a99e",
+      "arquivo_origem": "atk-kernel/ATK/LigacaoBSD.lean",
+      "linha": 42
     }
   ],
   "certificacao": {
@@ -104,7 +112,9 @@
     "toolchain": null,
     "manifest": null,
     "certificate_hash": null,
-    "lacuna_matematica_exata": "continuation of L(E,s) for every E/Q (Wiles, BCDT) not formalized"
+    "lacuna_matematica_exata": "continuation of L(E,s) for every E/Q (Wiles, BCDT) not formalized",
+    "semantic_fidelity_verified": false,
+    "signature_elaborated": false
   },
   "status": "CERTIFICATE_NOT_ISSUED",
   "certifica": [],
@@ -168,5 +178,19 @@
     }
   },
   "hash": null,
-  "historico": []
+  "historico": [],
+  "target_dependency_definition": {
+    "source": {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "universal-lake-build",
+      "commit_sha": "a0c6e0cdb720044192b6b7115ccd8cf9998e08e3",
+      "blob_sha": "483dcaa51021440a2631c42bfe4065806bc8a99e",
+      "arquivo_origem": "atk-kernel/ATK/LigacaoBSD.lean",
+      "linha": 42
+    },
+    "definition": "def Continuacao (E : WeierstrassCurve ℚ) (F : ℂ → ℂ) : Prop :=\n  Differentiable ℂ F ∧ ∀ s : ℂ, 3 / 2 < s.re → F s = E.LSeries s",
+    "scope": "Entire continuation agreeing with actual LSeries on Re(s)>3/2; not a statement of modular-form correspondence.",
+    "semantic_fidelity_verified": false,
+    "signature_elaborated": false
+  }
 }
