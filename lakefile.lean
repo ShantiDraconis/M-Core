@@ -12,4 +12,4 @@ lean_lib MCore where
 
 lean_lib PiResearch where
   srcDir := "external/pi/formal"
-  roots := #[`TailProducers, `RuptureClosureWitnesses, `ReconvergenceBridge, `PiSymmetry, `UniversalRuptureTensor, `DiscreteRepresentationRecovery, `AffineTemporalDynamics, `UnifiedResidualDynamics, `PositionalTranslationDynamics, `UniversalInvariantWitnesses, `TruncationPrimeOperators, `DifferentialReconvergence, `PiScale, `PiScaleBounds, `PiEnergyDyad, `PiHaarReconvergence]
+  roots := #[`TailProducers, `RuptureClosureWitnesses, `ReconvergenceBridge, `PiSymmetry, `UniversalRuptureTensor, `DiscreteRepresentationRecovery, `AffineTemporalDynamics, `UnifiedResidualDynamics, `PositionalTranslationDynamics, `UniversalInvariantWitnesses, `TruncationPrimeOperators, `DifferentialReconvergence, `PiScale, `PiScaleBounds, `PiEnergyDyad, `PiHaarReconvergence, `PiRunningEnvelope]
