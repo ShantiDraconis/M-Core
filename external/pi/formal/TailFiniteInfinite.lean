@@ -14,7 +14,7 @@ theorem energy_extension (S a B : Nat → Int)
     (transport : ∀ n, S n ^ 2 ≤ B n →
       2*S n*a n+1 ≤ B (n+1)-S n^2) :
     ∀ n, S n ^ 2 ≤ B n := by
-  apply invariant_extension _ base
+  apply invariant_extension (fun n => S n ^ 2 ≤ B n) base
   intro n hn
   have ht := transport n hn
   have hu := unit n
