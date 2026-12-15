@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repo": "ShantiDraconis/M-Core",
+    "branch": "universal-lake-build",
+    "commit_sha": "548774d3b2880636b496e229d0eb8e2efc29b95a",
+    "blob_sha": "2fc1633a1e8520dde811d7425468051e95d94280",
+    "arquivo": "universal/ExtendedLogic.lean"
+  },
+  "kernel_status": "NOT_EXECUTED",
+  "records": [
+    {
+      "linha": 3,
+      "header": "inductive Truth where"
+    },
+    {
+      "linha": 8,
+      "header": "def neg : Truth → Truth"
+    },
+    {
+      "linha": 12,
+      "header": "def meet : Truth → Truth → Truth"
+    },
+    {
+      "linha": 18,
+      "header": "def join (a b : Truth) : Truth := neg (meet (neg a) (neg b))"
+    },
+    {
+      "linha": 19,
+      "header": "def implies (a b : Truth) : Truth := join (neg a) b"
+    },
+    {
+      "linha": 20,
+      "header": "theorem double_neg (a : Truth) : neg (neg a) = a := by cases a <;> rfl"
+    },
+    {
+      "linha": 21,
+      "header": "theorem indeterminate_fixed : neg .indeterminate = .indeterminate := rfl"
+    },
+    {
+      "linha": 22,
+      "header": "theorem de_morgan (a b : Truth) : neg (meet a b) = join (neg a) (neg b) := by"
+    },
+    {
+      "linha": 24,
+      "header": "structure PrecisionContext where"
+    },
+    {
+      "linha": 28,
+      "header": "def accepted (p : PrecisionContext) : Prop := p.error ≤ p.tolerance"
+    },
+    {
+      "linha": 29,
+      "header": "theorem tolerance_monotone (p : PrecisionContext) (t : Nat)"
+    },
+    {
+      "linha": 31,
+      "header": "inductive ExtensionPoint where"
+    },
+    {
+      "linha": 38,
+      "header": "structure Evidence where"
+    },
+    {
+      "linha": 41,
+      "header": "def contradictory (e : Evidence) : Bool := e.positive && e.negative"
+    }
+  ],
+  "mode": "LEXICAL_HEADERS_NOT_ELABORATED",
+  "record_count": 14
+}
