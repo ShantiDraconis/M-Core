@@ -1581,21 +1581,70 @@
         "id": "RH-LW-01",
         "statement": "∃ B : ℝ → ℝ, Integrable B ∧ ∀ N, ∀ᵐ τ, erro (polD (moll ε) N (lc τ)) τ ≤ B τ",
         "parameter": "ε eventually in 𝓝[>] 0",
-        "status": "OPEN"
+        "status": "OPEN_CORE",
+        "kernel_verified": false,
+        "obstruction": "Absolute p-series majorant fails for 0 < ε ≤ 1/2; alternative majorants not excluded",
+        "witness_needed": "∃ B : ℝ → ℝ, Integrable B ∧ ∀ N, ∀ᵐ τ, erro (polD (moll ε) N (lc τ)) τ ≤ B τ",
+        "axiom_audit": "NOT_EXECUTED",
+        "promotion_policy": "Requires elaborated proof of exact proposition, discharged premises and transitive axiom audit; textual match insufficient",
+        "domain": "τ : ℝ, N : ℕ, ε : ℝ",
+        "codomain": "ℝ"
       },
       {
         "id": "RH-LW-02",
         "statement": "∀ᵐ τ, Tendsto (fun N => polD (moll ε) N (lc τ)) atTop (𝓝 (riemannZeta (lc τ + ε))⁻¹)",
         "parameter": "ε eventually in 𝓝[>] 0",
-        "status": "OPEN"
+        "status": "OPEN_CORE",
+        "kernel_verified": false,
+        "obstruction": "Existing absolute Dirichlet series argument only covers ε > 1/2; no general impossibility established",
+        "witness_needed": "∀ᵐ τ, Tendsto (fun N => polD (moll ε) N (lc τ)) atTop (𝓝 (riemannZeta (lc τ + ε))⁻¹)",
+        "axiom_audit": "NOT_EXECUTED",
+        "promotion_policy": "Requires elaborated proof of exact proposition, discharged premises and transitive axiom audit; textual match insufficient",
+        "domain": "τ : ℝ, N : ℕ, ε : ℝ",
+        "codomain": "ℂ"
       },
       {
         "id": "RH-J-01",
         "statement": "Tendsto J (𝓝[>] 0) (𝓝 0)",
-        "status": "OPEN"
+        "status": "OPEN_CORE",
+        "kernel_verified": false,
+        "obstruction": "Limit ε → 0+ not established unconditionally",
+        "witness_needed": "Tendsto J (𝓝[>] 0) (𝓝 0)",
+        "axiom_audit": "NOT_EXECUTED",
+        "promotion_policy": "Requires elaborated proof of exact proposition, discharged premises and transitive axiom audit; textual match insufficient",
+        "domain": "ε : ℝ",
+        "codomain": "ℝ"
       }
     ],
     "obstruction": "Absolute majorant series diverges for 0 < ε ≤ 1/2",
-    "kernel_audit": "NOT_EXECUTED"
+    "kernel_audit": "NOT_EXECUTED",
+    "dependency_model": {
+      "nodes": [
+        "RH-LW-01",
+        "RH-LW-02",
+        "RH-J-01",
+        "EntradasNecessidade",
+        "RH-O1-INFIMUM"
+      ],
+      "edges": [
+        {
+          "inputs": [
+            "RH-LW-01",
+            "RH-LW-02",
+            "RH-J-01"
+          ],
+          "output": "EntradasNecessidade",
+          "condition": "LW conditions hold jointly eventually as ε → 0+"
+        },
+        {
+          "inputs": [
+            "EntradasNecessidade"
+          ],
+          "output": "RH-O1-INFIMUM",
+          "via": "ATK.NecessidadeBD.DN_tendsto_zero_of_entradas and ATK.RiemannConcrete.O1_iff_iInf_zero"
+        }
+      ],
+      "independence_note": "No logical implication between individual input conditions established"
+    }
   }
 }
