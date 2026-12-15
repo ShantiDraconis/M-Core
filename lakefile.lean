@@ -12,7 +12,7 @@ lean_lib MCore where
 
 lean_lib PiResearch where
   srcDir := "external/pi/formal"
-  roots := #[`TailProducers, `RuptureClosureWitnesses, `ReconvergenceBridge, `PiSymmetry, `UniversalRuptureTensor, `DiscreteRepresentationRecovery, `AffineTemporalDynamics, `UnifiedResidualDynamics, `PositionalTranslationDynamics, `UniversalInvariantWitnesses, `TruncationPrimeOperators, `DifferentialReconvergence, `PiScale, `PiScaleBounds, `PiEnergyDyad, `PiHaarReconvergence, `PiRunningEnvelope, `PiFibonacciTransport, `UniversalTailControls, `TailExactWitnesses, `PiExistingAudit, `PiExactLinkage, `PiIntervalLinkage, `PiExtendedPrefixCertificate, `PiPositionalReturns, `PiWindow312M, `PiReturnDifferential, `PiTailClosure, `PiInteractionClosure, `TailPeriodicControl, `TailFiniteInfinite, `PiOrbitTransport, `PiAsymptoticClosure]
+  roots := #[`TailProducers, `RuptureClosureWitnesses, `ReconvergenceBridge, `PiSymmetry, `UniversalRuptureTensor, `DiscreteRepresentationRecovery, `AffineTemporalDynamics, `UnifiedResidualDynamics, `PositionalTranslationDynamics, `UniversalInvariantWitnesses, `TruncationPrimeOperators, `DifferentialReconvergence, `PiScale, `PiScaleBounds, `PiEnergyDyad, `PiHaarReconvergence, `PiRunningEnvelope, `PiFibonacciTransport, `UniversalTailControls, `TailExactWitnesses, `PiExistingAudit, `PiExactLinkage, `PiIntervalLinkage, `PiExtendedPrefixCertificate, `PiPositionalReturns, `PiWindow312M, `PiReturnDifferential, `PiTailClosure, `PiInteractionClosure, `TailPeriodicControl, `TailFiniteInfinite, `PiOrbitTransport, `PiAsymptoticClosure, `PiMultiBalance, `ResidualAttack, `ResidualFoundations]
 
 lean_lib PiPrefixAudit where
   srcDir := "external/pi/formal"
