@@ -1,0 +1,19 @@
+#!/bin/bash
+set -eu
+lean --version
+lake update
+lake exe cache get
+export LEAN_PATH="external/pi/formal:$(lake env printenv LEAN_PATH)"
+failed=0
+for m in PiExactLinkage PiScale PiScaleBounds PiEnergyDyad PiHaarReconvergence PiRunningEnvelope PiFibonacciTransport UniversalTailControls TailExactWitnesses TruncationPrimeOperators DifferentialReconvergence PositionalTranslationDynamics UnifiedResidualDynamics UniversalRuptureTensor DiscreteRepresentationRecovery AffineTemporalDynamics UniversalInvariantWitnesses TailProducers RuptureClosureWitnesses ReconvergenceBridge PiSymmetry; do
+  echo "AUDIT_BEGIN $m"
+  if lean -o "external/pi/formal/$m.olean" "external/pi/formal/$m.lean"; then
+    echo "MODULE_PASS $m"
+  else
+    echo "MODULE_FAIL $m"
+    failed=1
+  fi
+done
+if lean external/pi/formal/PiExistingAudit.lean; then echo EXISTING_AXIOM_AUDIT_PASS; else failed=1; fi
+if lean external/pi/formal/PiPrefixCertificate.lean; then echo PREFIX_AXIOM_AUDIT_PASS; else failed=1; fi
+exit "$failed"
