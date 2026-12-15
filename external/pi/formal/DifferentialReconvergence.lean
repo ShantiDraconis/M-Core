@@ -3,7 +3,7 @@ namespace DifferentialReconvergence
 
 def delta (a b : List Int) : List Int := List.zipWith (fun x y => y - x) a b
 def mismatches (a b : List Int) : Nat := ((delta a b).filter (· != 0)).length
-def matches (a b : List Int) : Nat := ((delta a b).filter (· == 0)).length
+def matchCount (a b : List Int) : Nat := ((delta a b).filter (· == 0)).length
 def baseline (n k : Nat) : ℚ := (Nat.choose n k : ℚ) * 9^(n-k) / 10^n
 
 theorem delta_self (a : List Int) : delta a a = List.replicate a.length 0 := by
@@ -20,7 +20,7 @@ theorem witness_mask :
       [1,2,3,4,5,6,1,4,9,6,2,2] = 1 := by decide
 
 theorem witness_matches :
-    matches [1,2,3,4,5,6,1,4,9,5,2,2]
+    matchCount [1,2,3,4,5,6,1,4,9,5,2,2]
       [1,2,3,4,5,6,1,4,9,6,2,2] = 11 := by decide
 
 theorem witness_gap : (260783215 : Nat) - 259388682 = 1394533 := by decide
