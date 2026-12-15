@@ -3,7 +3,7 @@
     "id": "OBL-07",
     "schema_version": "FINAL_ROOT-1",
     "tipo": "OBRIGACAO",
-    "status": "Aberta",
+    "status": "HISTORICAL_CERTIFICATE_RECOVERED",
     "created_commit": "RESOLVE_FROM_GIT_CREATION_HISTORY",
     "created_hash": "RESOLVE_FROM_CREATION_COMMIT_TREE",
     "ultima_atualizacao": "2026-12-15",
@@ -25,16 +25,45 @@
   },
   "premissas": [
     {
-      "id": "TO_RECOVER",
-      "status": "TO_RECOVER",
-      "fonte": "TO_RECOVER"
+      "id": "OBL-07-P01",
+      "status": "HISTORICAL_TYPE_AND_AXIOM_AUDIT_PASS",
+      "fonte": {
+        "path": "docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json",
+        "commit": "353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43",
+        "blob": "1e07e3abdd5ce3aa3462554f769c5747fe2caf56"
+      },
+      "scope": "Closed term at exact historical revision"
+    },
+    {
+      "id": "OBL-07-P02",
+      "status": "CURRENT_DEPENDENCY_REUSE_PENDING",
+      "fonte": {
+        "path": "docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json",
+        "commit": "353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43",
+        "blob": "1e07e3abdd5ce3aa3462554f769c5747fe2caf56"
+      },
+      "scope": "Compare complete dependency closure and toolchain before promotion"
     }
   ],
   "cadeia_certificada": {
-    "commit": "TO_RECOVER",
-    "hash": "TO_RECOVER",
-    "arquivo_origem": "TO_RECOVER",
-    "print_axioms": "TO_RECOVER"
+    "commit": "976198e0b42d1e9ec7c6fb1fb364dc777adfdc53",
+    "hash": "a2fa38c96d59300f6eb9b0b51628ad33b52d98ab",
+    "arquivo_origem": "atk-kernel/ATK/MordellWeilGeral.lean",
+    "linha": 277,
+    "declaracao": "ATK.MordellWeilGeral.mordellWeil",
+    "print_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "certificate": {
+      "path": "docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json",
+      "commit": "353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43",
+      "blob": "1e07e3abdd5ce3aa3462554f769c5747fe2caf56"
+    },
+    "status": "CERTIFIED_AT_HISTORICAL_PIN_CURRENT_REUSE_PENDING",
+    "scope": "Mordell-Weil bridge only",
+    "dependency_manifest": "See certificate obligations.mordellWeil"
   },
   "candidato_historico": {
     "candidate": "ATK.MordellWeilGeral.mordellWeil",
@@ -59,6 +88,10 @@
     {
       "acao": "Registro inicial; proveniencia da criacao no Git",
       "base_commit": "8e17541fb6e09c639217c1dad005daa0c977be15"
+    },
+    {
+      "acao": "Recovered exact typed bridge certificate without re-running kernel",
+      "base_commit": "353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43"
     }
   ]
 }
