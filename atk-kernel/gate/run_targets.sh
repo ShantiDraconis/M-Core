@@ -303,6 +303,27 @@ for step in "${STEPS[@]}"; do
       else tail -30 "$OUT/$f.build"; echo "INDIVIDUAL_BUILD_FAILED $f"; fi
       check_pin "individual pin changed"
     done ;;
+    umrf) prepare
+      for f in TransversalSaturation CrossDomainCoercivity UCTF UMRFFinalRootGate UMRFRealBinding UMRFBSDAttack; do
+        echo "UMRF_START $f source=$SRC"
+        lake build "ATK.$f" >"$OUT/$f.build" 2>&1 || { tail -60 "$OUT/$f.build"; fail "UMRF build failed: $f"; }
+        lake env lean "ATK/$f.lean" >"$OUT/$f.audit" 2>&1 || { cat "$OUT/$f.audit"; fail "UMRF elaboration failed: $f"; }
+        python3 - "$f" >"$OUT/$f.expected" <<'PY'
+import re,sys,pathlib
+ns=""
+for line in pathlib.Path("ATK/"+sys.argv[1]+".lean").read_text().splitlines():
+    if line.startswith("namespace "): ns=line.split()[1]
+    if line.startswith("#print axioms "):
+        t=line.split()[2]
+        print(t if "." in t else ns+"."+t)
+PY
+        [ -s "$OUT/$f.expected" ] || fail "empty UMRF audit: $f"
+        cat "$OUT/$f.audit"
+        python3 gate/check_gate.py "$OUT/$f.audit" "$OUT/$f.expected" || fail "UMRF axiom audit failed: $f"
+        check_pin "UMRF pin changed"
+        echo "UMRF_PASS $f"
+      done
+      echo UMRF_GATE_PASS ;;
     candidates) candidates ;;
     system) prepare; lake build ATK.FinalRootSystem || fail "system build failed"; check_pin "system pin changed"; lake env lean gate/SystemTargets.lean 2>&1 | tee "$OUT/system.log" || fail "system audit failed"; printf "%s\n" ATK.FinalRootSystem.composition_sound > "$OUT/system.expected"; python3 gate/check_gate.py "$OUT/system.log" "$OUT/system.expected" || fail "system axiom audit failed" ;;
     intersections) prepare; lake build ATK.Intersections.NS_YM_Contraction ATK.Intersections.Beal_BSD_Arithmetic ATK.Intersections.Hodge_BSD_Cycles ATK.Intersections.PNP_Beal_Discrete ATK.Intersections.NS_Hodge_Decomposition ATK.Intersections.Hodge_YM_Curvature ATK.Intersections.BSD_YM_Spectral || fail "intersection build failed"; check_pin "intersection pin changed"; for f in NS_YM_Contraction Beal_BSD_Arithmetic Hodge_BSD_Cycles PNP_Beal_Discrete NS_Hodge_Decomposition Hodge_YM_Curvature BSD_YM_Spectral; do lake env lean "ATK/Intersections/$f.lean" || fail "intersection audit failed"; done > "$OUT/intersections.log" 2>&1; cat "$OUT/intersections.log"; printf '%s\n' ATK.Intersections.NSYM.uniform_bound ATK.Intersections.BealBSD.discriminant_factors ATK.Intersections.HodgeBSD.image_transport ATK.Intersections.PNPBeal.exclusion_transport ATK.Intersections.NSHodge.component_bound ATK.Intersections.HodgeYM.kernel_transport ATK.Intersections.BSDYM.positive_gap_exclusion > "$OUT/intersections.expected"; python3 gate/check_gate.py "$OUT/intersections.log" "$OUT/intersections.expected" || fail "intersection axiom audit failed"; echo INTERSECTIONS_GATE_PASS ;;
