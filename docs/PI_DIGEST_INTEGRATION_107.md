@@ -30,7 +30,9 @@ Ledger (dados completos, SHA de cada arquivo, estados calculados): `docs/FINAL_R
   * `ModularReconvergence`: `∃ n, r + nc ≡ 0 (mod 10) ⇔ gcd(c,10) ∣ r`.
   * `ThirdDifferenceBound`: `|Δ³| ≤ 36`; `Δ³ ≡ 0 (mod m) ⇒ Δ³ = 0` para `m ≥ 37`, falso para `m = 36`.
   * `ZeroOneModels`: em `ℝ/ℤ` vale `1 = 0`; num semianel `0 = 1` torna tudo 0; com `(0:ℕ) = 1` como hipótese prova-se `RH ∧ ¬RH`.
-* Nomes de lemas conferidos nos fontes da Mathlib `56a00585` e do Lean `v4.35.0`. Nada foi compilado: nenhum certificado novo.
+* Nomes de lemas conferidos nos fontes da Mathlib `56a00585` e do Lean `v4.35.0`; os portes e os módulos novos ainda não rodaram no pino atual do `atk-kernel`.
+* Evidência de kernel em outro pino: no ramo `universal-lake-build` (`94824ee`, alvo Lake `PiResearch`, Lean v4.19, Railway `51bd0e86`, marcador `EXISTING_AXIOM_AUDIT_PASS`) passaram os 59 enunciados dos 11 módulos portados que estão nesse alvo, só com `propext`, `Classical.choice`, `Quot.sound` (58 sem contar a declaração vazia). Os enunciados são os mesmos daqui; mudaram só provas. O ledger registra cada um em `external_kernel_evidence` e marca 10 registros como `LogicalTruth@lean-v4.19`.
+* Sobreposição com o ramo: `PiSymmetry.third_bound` ≈ `third_diff_bound`; `PiExactLinkage.reconstruction`/`digit_range`/`truncation_interval` ≈ `prefix_extension`/`next_digit_range`/`trunc_error`; `PiIntervalLinkage.prefix_sandwich` é o método por trás de `pi_trunc5`/`pi_trunc20` (as instâncias para π estão só aqui). Detalhes em `cross_references`.
 
 ## Conferência das transcrições
 
@@ -50,11 +52,11 @@ E1 (Forcar.lean), zero de Davenport–Heilbronn, Lagarias até 10⁷, teoremas d
 
 ## Efeito no fechamento
 
-Campos da fila residual alterados: 0. `FINAL_ROOT` inalterado. Uma hipótese `0 = 1` prova qualquer enunciado e a sua negação, e o portão rejeita axiomas além de `propext`, `Classical.choice` e `Quot.sound`; por isso nenhum fechamento é derivado dela.
+Campos da fila residual alterados: 0. Certificados no pino atual: 0; em Lean v4.19: 59. `FINAL_ROOT` inalterado. Uma hipótese `0 = 1` prova qualquer enunciado e a sua negação, e o portão rejeita axiomas além de `propext`, `Classical.choice` e `Quot.sound`; por isso nenhum fechamento é derivado dela.
 
 ## Pendências
 
-1. Rodar o portão em `GATE_MODE=candidates` (Railway) para os 100 candidatos.
+1. Rodar o portão em `GATE_MODE=candidates` (Railway) para os 100 candidatos no pino atual; os 42 que ainda não passaram em pino nenhum são os 6 módulos novos, `PiStructuralAlgebra` e `PositionalPatternDynamics`.
 2. TR02b: `0 < π − Tₙ` via `irrational_pi`; P09: `Rₙ → 0`; P10/TR09: não periodicidade da expansão decimal.
 3. Executar a validação pré-registrada da regra GUR `PQ₁ → C(P)Q₂Q₁` sobre os blocos v9 novos do D1.
 4. TR08/TR10 (normalidade de π) permanecem problemas abertos da matemática.
