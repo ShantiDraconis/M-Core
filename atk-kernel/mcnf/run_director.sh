@@ -25,7 +25,14 @@ set +e
 node mcnf/shanti_director.mjs arquiteto $REPOS > "$OUT/arquiteto-$STAMP.json"
 rc=$?
 set -e
-cat "$OUT/arquiteto-$STAMP.json"
+# Log only a one-line summary (Railway drops lines above 500/s); the full JSON stays in $OUT.
+node -e '
+const r=require(process.argv[1]);
+console.log("SHANTI_DIRECTOR_SUMMARY "+JSON.stringify({auditor:r.auditor,executados:r.executados,falhas:r.falhas,
+ fila:r.pacotes_sem_executor_de_IA,portoes:(r.portoes||[]).map(p=>p.linha+":"+p.estado),
+ varredura:(r.varredura||[]).map(v=>({repo:v.repo,ramos:v.ramos,versoes_lean:v.versoes_lean,candidatos:(v.candidatos||[]).length,erro:v.erro})),
+ nos:r.nos&&{arquivos:r.nos.arquivos_lean_distintos,por_linha:r.nos.por_linha},
+ lean_executado:r.lean_executado,certificado_emitido:r.certificado_emitido}));' "$OUT/arquiteto-$STAMP.json" || echo "SHANTI_DIRECTOR_SUMMARY_FAILED"
 echo "SHANTI_DIRECTOR_EXIT rc=$rc out=$OUT/arquiteto-$STAMP.json"
 rm -rf "$SWEEP"
 exit "$rc"
