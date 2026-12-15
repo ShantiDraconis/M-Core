@@ -1,17 +1,17 @@
 import Mathlib
 namespace PiScaleBounds
-def partial (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ i ∈ Finset.range n, a i
+def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ i ∈ Finset.range n, a i
 theorem partial_succ (a : ℕ → ℝ) (n : ℕ) :
-    partial a (n+1) = partial a n + a n := by
-  simp [partial, Finset.sum_range_succ]
+    partialSum a (n+1) = partialSum a n + a n := by
+  simp [partialSum, Finset.sum_range_succ]
 theorem uniform_linear (a : ℕ → ℝ) (C : ℝ) (h : ∀ i, |a i| ≤ C) (n : ℕ) :
-    |partial a n| ≤ (n : ℝ)*C := by
+    |partialSum a n| ≤ (n : ℝ)*C := by
   induction n with
-  | zero => simp [partial]
+  | zero => simp [partialSum]
   | succ n ih =>
     rw [partial_succ]
     calc
-      |partial a n + a n| ≤ |partial a n| + |a n| := abs_add _ _
+      |partialSum a n + a n| ≤ |partialSum a n| + |a n| := abs_add _ _
       _ ≤ (n : ℝ)*C + C := add_le_add ih (h n)
       _ = ((n+1 : ℕ) : ℝ)*C := by push_cast; ring
 theorem transport_bound (s t C D : ℝ) (hs : |s| ≤ C) (he : |t-s| ≤ D) :
