@@ -1,0 +1,95 @@
+{
+ "schema": "final-root.obligation-certificates.v1",
+ "batch": "025",
+ "date_run": "2026-12-12/13",
+ "source_commit": "976198e0b42d1e9ec7c6fb1fb364dc777adfdc53",
+ "target_sha": "976198e0b42d1e9ec7c6fb1fb364dc777adfdc53",
+ "sources_sha256": "eecbdd8d6f8a88de713d3c393b0bbef28a1a2ab6e59c685635f1fddfba69cc52",
+ "pin_sha256": {
+  "lakefile.toml": "c353042a943403e217b3b8ef935b38f6a95176c903f56eb3b23ac0bad14967af",
+  "lake-manifest.json": "e483ded8f615ab603fef064576301a4db0aeaec822e0bc7b55cf861cbb712bab",
+  "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+ },
+ "manifest": {
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "GRH": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+  "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+  "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+  "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+  "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+  "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+  "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+  "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+ },
+ "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+ "executor": {
+  "route": "Railway (accepted kernel route)",
+  "service": "atk-kernel-gate a9e684f5",
+  "resources": "8 vCPU, 24 GB",
+  "deployment": "fd533976-9eb3-48f0-83a3-76af4e5cfa49",
+  "run_id": "20261212T210033Z-1",
+  "window_utc": [
+   "2026-12-12T21:00:33Z",
+   "2026-12-13T06:18:51Z"
+  ],
+  "build": "Build completed successfully (9924 jobs), including GRH Main (subDir grh)",
+  "exit": "KERNEL_GATE_EXIT=0",
+  "selftest": "PASS (real Lean)"
+ },
+ "origin_check": "ATK declares no riemannHypothesis; the constant comes from GRH Main (lsernau/grh-lean@72fead1, subDir grh)",
+ "reproduce": "TARGET_SHA=976198e0b42d1e9ec7c6fb1fb364dc777adfdc53 GATE_MODE=selftest,minimal bash atk-kernel/gate/run_targets.sh",
+ "obligations": [
+  {
+   "field": "rh",
+   "theorem": "ATK.Terminal.RH.produtor_vazio",
+   "type": "ATK.Termos.RH.produtor (IsEmpty ATK.ForaDaLinha.ZeroFora)",
+   "type_check": "gate/MinimalTargets.lean example (exit 0)",
+   "category": "PROVA_EXTERNA",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "verdict": "CERTIFIED_AT_CURRENT_PIN",
+   "scope": "imported proof (Alpöge–Claude, grh-lean); not an independent ATK proof of RH"
+  },
+  {
+   "field": "(source)",
+   "theorem": "riemannHypothesis",
+   "type": "RiemannHypothesis (Mathlib)",
+   "category": "PROVA_EXTERNA",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "verdict": "CERTIFIED_AT_CURRENT_PIN"
+  },
+  {
+   "field": "mordellWeil",
+   "theorem": "ATK.MordellWeilGeral.mordellWeil",
+   "type": "ATK.LigacaoBSD.MordellWeil",
+   "category": "PROVA_PRÓPRIA",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "verdict": "CERTIFIED_AT_CURRENT_PIN (second run, same revision)"
+  },
+  {
+   "field": "nsB3",
+   "theorem": "ATK.NSCriterio.criterio",
+   "type": "ATK.Termos.NS.ponteB3 ATK.LigacaoNS.modeloNS",
+   "category": "PROVA_PRÓPRIA",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "verdict": "CERTIFIED_AT_CURRENT_PIN (second run, same revision)"
+  }
+ ],
+ "final_root": null
+}

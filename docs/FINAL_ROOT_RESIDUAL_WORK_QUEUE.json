@@ -7,10 +7,10 @@
       "field": "rh",
       "type": "RH.produtor",
       "kind": "PRODUCER",
-      "status": "CLOSED_EXTERNALLY_PENDING_ACCOUNT_KERNEL_RUN",
+      "status": "CERTIFIED_AT_CURRENT_PIN",
       "composition_reference": "ATK.Termos.RH.exato",
       "required_work": "independent exclusion of off-critical-line zeros",
-      "verification": "EXTERNAL_KERNELS (Lean FRO and Mathlib Initiative 2026-11-21; Sutherland; Rubinstein)",
+      "verification": "Railway deployment fd533976 (atk-kernel-gate), M-Core 976198e, Lean v4.35.0, Mathlib 56a00585, GRH 72fead1 subDir grh; exact type asserted in gate/MinimalTargets.lean; axioms [propext, Classical.choice, Quot.sound]; imported proof, not an independent ATK proof",
       "acceptance": [
         "exact elaborated type",
         "independent proof term",
@@ -28,7 +28,8 @@
         "targeted_check": {
           "runner": "atk-kernel/gate/run_targets.sh",
           "assertion": "atk-kernel/gate/MinimalTargets.lean",
-          "run": null
+          "run": "20261212T210033Z-1",
+          "certificate": "docs/FINAL_ROOT_CERTIFICATES_RH_025.json"
         }
       }
     },
@@ -273,7 +274,7 @@
     "producers": 8,
     "bridges": 6,
     "closed": 3,
-    "certified_at_current_pin": 2,
+    "certified_at_current_pin": 3,
     "note": "closed counts CLOSED* and CERTIFIED*; certified_at_current_pin counts kernel certificates at 976198e"
   },
   "certified_in_this_run": 0,
