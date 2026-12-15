@@ -1,3 +1,11 @@
+import UniversalRuptureTensor
+import DiscreteRepresentationRecovery
+import AffineTemporalDynamics
+import UniversalInvariantWitnesses
+import TailProducers
+import RuptureClosureWitnesses
+import ReconvergenceBridge
+import PiSymmetry
 import PiScale
 import PiScaleBounds
 import PiEnergyDyad
@@ -82,3 +90,50 @@ import UnifiedResidualDynamics
 #print axioms UnifiedResidualDynamics.composition
 #print axioms UnifiedResidualDynamics.telescoping
 #print axioms UnifiedResidualDynamics.stability
+
+#print axioms TURR.shift_comp
+#print axioms TURR.affine_comp
+#print axioms TURR.diff_affine
+#print axioms TURR.residual_comp
+#print axioms TURR.residual_zero
+#print axioms TURR.insertion_length
+#print axioms DiscreteRepresentationRecovery.recover_next
+#print axioms DiscreteRepresentationRecovery.recover_curvature
+#print axioms DiscreteRepresentationRecovery.equal_velocity_iff_translation
+#print axioms DiscreteRepresentationRecovery.curvature_affine
+#print axioms AffineTemporalDynamics.affine_comp
+#print axioms AffineTemporalDynamics.reflection_involution
+#print axioms AffineTemporalDynamics.diff_covariance
+#print axioms AffineTemporalDynamics.witnessA
+#print axioms AffineTemporalDynamics.witnessB
+#print axioms AffineTemporalDynamics.witnessC
+#print axioms UniversalInvariantWitnesses.W01
+#print axioms UniversalInvariantWitnesses.W02
+#print axioms UniversalInvariantWitnesses.W03
+#print axioms UniversalInvariantWitnesses.W04
+#print axioms UniversalInvariantWitnesses.W05
+#print axioms UniversalInvariantWitnesses.invariant_difference
+#print axioms UniversalInvariantWitnesses.residual_composition
+#print axioms UniversalInvariantWitnesses.residual_reversal
+#print axioms TailProducers.join_comp
+#print axioms TailProducers.append_mod
+#print axioms TailProducers.tail_reconstruct
+#print axioms TailProducers.tail_bound
+#print axioms TailProducers.finite_witness
+#print axioms TailProducers.segment_divisibility
+#print axioms RuptureClosure.compensation
+#print axioms RuptureClosure.inverse
+#print axioms RuptureClosure.comp_involution
+#print axioms RuptureClosure.translation_diff
+#print axioms RuptureClosure.residual_bound
+#print axioms RuptureClosure.witness_complement
+#print axioms RuptureClosure.witness_reconvergence
+#print axioms ReconvergenceBridge.residual_telescoping
+#print axioms ReconvergenceBridge.block_bound
+#print axioms ReconvergenceBridge.descent_bound
+#print axioms PiSymmetry.complement_involution
+#print axioms PiSymmetry.complement_midpoint
+#print axioms PiSymmetry.curvature_complement
+#print axioms PiSymmetry.curvature_bound
+#print axioms PiSymmetry.third_bound
+#print axioms PiSymmetry.zero_of_small_multiple
