@@ -1,0 +1,74 @@
+{
+  "id": "RH_INTERNAL_TERMINAL_POLICY",
+  "external_proof_allowed": false,
+  "excluded": [
+    "ATK.Terminal.RH.produtor",
+    "ATK.Terminal.RH.produtor_vazio",
+    "ATK.Terminal.RH.produtor_vazio_via_DN",
+    "_root_.riemannHypothesis",
+    "lsernau/grh-lean"
+  ],
+  "allowed_foundations": [
+    "Lean",
+    "Mathlib"
+  ],
+  "requirements": [
+    "No imported external proof of RH",
+    "Audit full transitive declaration and module dependencies, not only axioms",
+    "No assumed RH or equivalent residual premise",
+    "Exact terminal type and semantic fidelity"
+  ],
+  "internal_routes": [
+    {
+      "source_pointer": {
+        "repo": "ShantiDraconis/M-Core",
+        "branch": "universal-lake-build",
+        "commit": "d6f02f5925440f0b8539aebc777c3f2dfaca42d4",
+        "blob": "39b2e11ba86c1e1e27444f3d04edb41d9c41e586",
+        "arquivo": "atk-kernel/ATK/BaezDuarteBridge.lean",
+        "linha": 374,
+        "trecho_exato": "theorem riemann_of_iInf_zero (h : ⨅ N, DN N = 0) : RiemannHypothesis :="
+      },
+      "premise": "⨅ N, DN N = 0",
+      "status": "OPEN_CORE"
+    },
+    {
+      "source_pointer": {
+        "repo": "ShantiDraconis/M-Core",
+        "branch": "universal-lake-build",
+        "commit": "d6f02f5925440f0b8539aebc777c3f2dfaca42d4",
+        "blob": "39b2e11ba86c1e1e27444f3d04edb41d9c41e586",
+        "arquivo": "atk-kernel/ATK/BaezDuarteBridge.lean",
+        "linha": 384,
+        "trecho_exato": "theorem riemann_of_uniformLogBound (h : UniformLogBound) : RiemannHypothesis :="
+      },
+      "premise": "UniformLogBound",
+      "status": "OPEN_CORE"
+    },
+    {
+      "source_pointer": {
+        "repo": "ShantiDraconis/M-Core",
+        "branch": "universal-lake-build",
+        "commit": "d6f02f5925440f0b8539aebc777c3f2dfaca42d4",
+        "blob": "82005caa12342cf28de72c5d0977a1a91b1fa917",
+        "arquivo": "atk-kernel/ATK/NecessidadeRH.lean",
+        "linha": 396,
+        "trecho_exato": "theorem rh_iff_DN : RiemannHypothesis ↔ Tendsto DN atTop (𝓝 0) :="
+      },
+      "status": "EQUIVALENCE_NOT_WITNESS"
+    },
+    {
+      "source_pointer": {
+        "repo": "ShantiDraconis/M-Core",
+        "branch": "universal-lake-build",
+        "commit": "d6f02f5925440f0b8539aebc777c3f2dfaca42d4",
+        "blob": "82005caa12342cf28de72c5d0977a1a91b1fa917",
+        "arquivo": "atk-kernel/ATK/NecessidadeRH.lean",
+        "linha": 400,
+        "trecho_exato": "theorem rh_iff_iInf_DN : RiemannHypothesis ↔ ⨅ N, DN N = 0 :="
+      },
+      "status": "EQUIVALENCE_NOT_WITNESS"
+    }
+  ],
+  "terminal": "NOT_VERIFIED"
+}

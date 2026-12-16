@@ -303,13 +303,14 @@ for step in "${STEPS[@]}"; do
       else tail -30 "$OUT/$f.build"; echo "INDIVIDUAL_BUILD_FAILED $f"; fi
       check_pin "individual pin changed"
     done ;;
-    terminal01) prepare; origin_check
-      lake build ATK.Terminal.RH || fail "RH candidate build failed"
-      check_pin "RH pin changed"
-      lake env lean gate/terminal/TERM01.lean >"$OUT/TERM01.log" 2>&1 || { cat "$OUT/TERM01.log"; fail "RH exact type audit failed"; }
-      cat "$OUT/TERM01.log"
-      python3 gate/check_gate.py "$OUT/TERM01.log" gate/terminal/TERM01.expected || fail "RH axioms rejected"
-      echo "TERM01_FORMAL_PASS origin=EXTERNAL_GRH independent_proof=false"
+    terminal01) fail "External RH witness prohibited by internal-only terminal policy" ;;
+    terminal01internalroute) prepare
+      lake build ATK.BaezDuarteBridge || fail "internal RH route build failed"
+      check_pin "internal RH pin changed"
+      lake env lean gate/terminal/TERM01InternalRoute.lean >"$OUT/TERM01InternalRoute.log" 2>&1 || { cat "$OUT/TERM01InternalRoute.log"; fail "internal RH route audit failed"; }
+      cat "$OUT/TERM01InternalRoute.log"
+      python3 gate/check_gate.py "$OUT/TERM01InternalRoute.log" gate/terminal/TERM01InternalRoute.expected || fail "internal RH route axioms rejected"
+      echo "TERM01_INTERNAL_ROUTE_PASS premise_discharged=false terminal_verified=false"
       ;;
     terminal06route) prepare
       lake build ATK.GeneratingLaws.Composition || fail "BSD route build failed"
