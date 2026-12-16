@@ -1,3 +1,4 @@
+import UniversalSets
 import Coexistence
 import Interface_ExactTruncation
 import Interface_NumericTransport
@@ -84,3 +85,14 @@ import Interface_ShantiDraconis
 #print axioms ShantiCoexistence.InterfaceRootVector.independent_preserved
 #print axioms ShantiCoexistence.InterfaceShantiDraconis.no_internal_gap
 #print axioms ShantiCoexistence.InterfaceShantiDraconis.eligible_complete
+
+#print axioms ShantiCoexistence.UniversalSets.retag_object
+#print axioms ShantiCoexistence.UniversalSets.retag_state
+#print axioms ShantiCoexistence.UniversalSets.partition
+#print axioms ShantiCoexistence.UniversalSets.partition_disjoint
+#print axioms ShantiCoexistence.UniversalSets.residual_empty_iff
+#print axioms ShantiCoexistence.UniversalSets.transport_membership
+#print axioms ShantiCoexistence.UniversalSets.transport_composition
+#print axioms ShantiCoexistence.UniversalSets.equivalence_membership
+#print axioms ShantiCoexistence.UniversalSets.difference_empty_iff
+#print axioms ShantiCoexistence.UniversalSets.beal_empty_iff
