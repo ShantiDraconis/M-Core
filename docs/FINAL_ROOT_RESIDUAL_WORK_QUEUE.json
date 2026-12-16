@@ -233,7 +233,155 @@
         "transitive axiom audit",
         "faithful canonical statement",
         "kernel build"
-      ]
+      ],
+      "lcdu_chain_20261216": {
+        "target": "ATK.Termos.NS.produtorO3 ATK.LigacaoNS.modeloNS",
+        "definition": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+          "path": "atk-kernel/ATK/GeneratingLaws/LCDU.lean",
+          "blob": "8d261761a9bc9cdd9b5eade770d6ff461853c2eb",
+          "declarations": [
+            "ATK.GeneratingLaws.LCDU"
+          ],
+          "scope": "Alias, not proof"
+        },
+        "steps": [
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+            "path": "atk-kernel/ATK/LigacaoNS.lean",
+            "blob": "55d2c45dc2556ac387a5f1d333e44f76f928ead7",
+            "declarations": [
+              "modeloNS",
+              "clayA_iff"
+            ],
+            "scope": "Faithful model"
+          },
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+            "path": "atk-kernel/ATK/NSEnergia.lean",
+            "blob": "d7c8de3e827f3d4096c6808be5955620efad9905",
+            "declarations": [
+              "Q",
+              "L1",
+              "integral_inner_Bq",
+              "termo_enstrofia_le"
+            ],
+            "scope": "Energy cancellation and Fourier estimate"
+          },
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+            "path": "atk-kernel/ATK/NSContinua.lean",
+            "blob": "bfd144b1752a7d5083795b4d68caff171934c4bf",
+            "declarations": [
+              "deriv_Q_eq",
+              "energia_decresce",
+              "enstrofia_deriv_le",
+              "enstrofia_deriv_abs",
+              "cota_continua"
+            ],
+            "scope": "Continuation requires enstrophy bound; not producer"
+          },
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+            "path": "atk-kernel/ATK/NSPequeno.lean",
+            "blob": "336b76e8f67b13be33847fdcb8be865285008c3f",
+            "declarations": [
+              "barreira_exponencial",
+              "enstrofia_limitada",
+              "enstrofia_estado_zero"
+            ],
+            "scope": "Scalar small-data theorem under explicit inequalities; not arbitrary data"
+          },
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+            "path": "docs/witness-books/2026-12-12/source/W02_FatorIntegrante.lean",
+            "blob": "cf6937fe84178dd6fda4a8db13d96150ddcf1ddc",
+            "declarations": [
+              "ShantiDraconis.W02.factor_bound",
+              "ShantiDraconis.W02.uniform_bound",
+              "ShantiDraconis.W02.of_enstrophy_balance"
+            ],
+            "scope": "Historically audited conditional integrating factor theorem",
+            "historical_log": {
+              "repository": "ShantiDraconis/M-Core",
+              "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+              "path": "docs/witness-books/2026-12-12/source/W02_FatorIntegrante.log",
+              "blob": "361a63530dd8ab71e1f5fb04e28dba1a7ebbedb1",
+              "declarations": [],
+              "scope": "Axiom report: propext, Classical.choice, Quot.sound"
+            },
+            "witness": "B=E(0)*exp(K)",
+            "premises": [
+              "balance inequality",
+              "A'=2s",
+              "A(0)=0",
+              "A(t)<=K"
+            ],
+            "reproduced_this_run": false
+          },
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+            "path": "docs/witness-books/2026-12-12/W02_LCDU.md",
+            "blob": "274db3d08c52f275778b77d0aa19d2647ff84be6",
+            "declarations": [],
+            "scope": "Physical strain bound and remaining control of its primitive"
+          },
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+            "path": "atk-kernel/ATK/NSCriterio.lean",
+            "blob": "f33c167c6b2ae643a7c98a57d6dc65b70bdf2c30",
+            "declarations": [
+              "ATK.NSCriterio.criterio"
+            ],
+            "scope": "B3 reproduced at isolated SHA 03af6064"
+          },
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+            "path": "atk-kernel/ATK/Conditional/NavierStokes.lean",
+            "blob": "b00502f3d38d8c5f96893ac95500ea94588f8d61",
+            "declarations": [
+              "ns_conditional"
+            ],
+            "scope": "Composition consumes B3 and O3"
+          }
+        ],
+        "rejected_routes": [
+          {
+            "id": "G5",
+            "source": {
+              "repository": "ShantiDraconis/M-Core",
+              "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+              "path": "atk-kernel/ATK/Conditional/NavierStokes.lean",
+              "blob": "b00502f3d38d8c5f96893ac95500ea94588f8d61",
+              "declarations": [],
+              "scope": "Historical report of scaling refutation on fix/ns-scaling-false; branch not independently inspected this run"
+            }
+          },
+          {
+            "id": "scalar_energy_only",
+            "source": {
+              "repository": "ShantiDraconis/M-Core",
+              "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+              "path": "atk-kernel/ATK/Lemas/NS/CotaGrande.lean",
+              "blob": "63b7ee3ae2c633c690538432bd09b9a0a7f75ceb",
+              "declarations": [],
+              "scope": "Historical scalar obstruction"
+            },
+            "counterexample": "E(t)=(1-t)^(-1/2), E'=E^3/2, integral <=2; unbounded"
+          }
+        ],
+        "active_exact_work": "Prove uniform bound of positive strain primitive for arbitrary genuine unforced smooth solution, or independent O3 proof. Do not assume K; also bind physical enstrophy and scalar balance to concrete model.",
+        "terminal_discharged": false
+      }
     },
     {
       "field": "pnp",
