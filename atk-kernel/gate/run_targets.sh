@@ -304,6 +304,15 @@ for step in "${STEPS[@]}"; do
       check_pin "individual pin changed"
     done ;;
     terminal01) fail "External RH witness prohibited by internal-only terminal policy" ;;
+    rhthreshold) prepare
+      lake build ATK.RHThresholdGain || fail "RH threshold build failed"
+      check_pin "RH threshold pin changed"
+      lake env lean ATK/RHThresholdGain.lean >"$OUT/rhthreshold.log" 2>&1 || { cat "$OUT/rhthreshold.log"; fail "RH threshold audit failed"; }
+      cat "$OUT/rhthreshold.log"
+      printf '%s\n' ATK.RHThresholdGain.gain_iff_zero ATK.RHThresholdGain.rh_of_gain ATK.RHThresholdGain.gain_iff_dissipation >"$OUT/rhthreshold.expected"
+      python3 gate/check_gate.py "$OUT/rhthreshold.log" "$OUT/rhthreshold.expected" || fail "RH threshold axioms rejected"
+      echo "RH_THRESHOLD_ROUTE_PASS premise_discharged=false"
+      ;;
     rhsu219) prepare
       lake build ATK.RHSU219 || fail "SU219 build failed"
       check_pin "SU219 pin changed"
