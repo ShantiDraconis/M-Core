@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-16",
+  "database": "sd-scientific-index",
+  "table": "block_metrics",
+  "coordinate": "19 * metrics_json.word",
+  "interval": "half-open",
+  "blocks": 6585,
+  "digits": 2081762816,
+  "start": 0,
+  "end_exclusive": 2081762816,
+  "gaps": 0,
+  "overlaps": 0,
+  "missing_digits": 0,
+  "missing_or_wrong_length_hashes": 0,
+  "v9": {
+    "blocks": 5804,
+    "start": 275000832,
+    "end_exclusive": 2081762816,
+    "digits": 1806761984,
+    "gaps": 0,
+    "overlaps": 0
+  },
+  "status": "METADATA_INTERVAL_CONTINUITY_VERIFIED",
+  "raw_ycd_hash_reproduction": "NOT_RUN",
+  "kernel": "NOT_RUN",
+  "terminal_discharged": 0,
+  "sql": "WITH b AS (SELECT cast(json_extract(metrics_json,'$.word') as integer)*19 s,digit_count n,source_hash h FROM block_metrics), c AS (SELECT *,lag(s+n) over(order by s) prev FROM b) SELECT count(*) blocks,sum(n) digits,min(s) first_start,max(s+n) end_exclusive,sum(case when s>prev then 1 else 0 end) gaps,sum(case when s<prev then 1 else 0 end) overlaps,sum(case when s>prev then s-prev else 0 end) missing_digits,sum(case when h is null or length(h)!=64 then 1 else 0 end) invalid_hash FROM c"
+}
