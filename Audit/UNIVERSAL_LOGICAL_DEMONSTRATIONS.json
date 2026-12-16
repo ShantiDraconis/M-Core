@@ -18,17 +18,12 @@
         "D.GeneratorFamily",
         "D.DNToZero rho"
       ],
-      "proof_body": null,
+      "proof_body": "For arbitrary ε>0, convergence of the nonnegative squared projection defect DN to zero gives N with DN(N)<ε². Since DN(N)=dN(N)² and dN(N)≥0, dN(N)<ε. Choose v=P_N χ in the finite span. By definition dN(N)=‖χ−v‖, so the required approximant exists.",
       "inference_steps": [
-        {
-          "rule": "CONDITIONAL_APPLICATION",
-          "inputs": [
-            "D.GeneratorFamily",
-            "D.DNToZero rho"
-          ],
-          "output": "D.FiniteSpanApproximatesChi rho",
-          "status": "HISTORICAL_CONDITIONAL"
-        }
+        "Choose ε>0",
+        "Apply convergence with ε²",
+        "Use nonnegativity and square identity",
+        "Choose orthogonal projection as witness"
       ],
       "subsequent_logic": [
         {
@@ -47,8 +42,7 @@
       ],
       "transversal_paths": [],
       "missing_logic": [
-        "D.GeneratorFamily",
-        "D.DNToZero rho"
+        "Prove DN→0 for the genuine generator family; verify fidelity of the concrete model"
       ],
       "completion_candidates": [],
       "negative_proofs": [],
@@ -60,7 +54,15 @@
         "path": "FINAL_ROOT.json",
         "json_pointer": "/conditional_routes/0",
         "historical_theorem_commit": "f6d2ff21fc48a968c741a6de26de2ad6c1080c20",
-        "source_record": "FINAL_ROOT/COND-TERM-01.json"
+        "source_record": "FINAL_ROOT/COND-TERM-01.json",
+        "original": {
+          "repository": "ShantiDraconis/m-core-riemann",
+          "commit_sha": "f6d2ff21fc48a968c741a6de26de2ad6c1080c20",
+          "blob_sha": "32a8270f55a3c25668b7e7a5eca68d5c8532ca45",
+          "path": "lean/MCore/RH/NB/ZeroLimitFrontier.lean",
+          "line_start": 86,
+          "line_end": 103
+        }
       },
       "final_root_paths": [
         "O1",
@@ -68,9 +70,11 @@
       ],
       "verification": {
         "logical_status": "HISTORICAL_CONDITIONAL_PREMISES_NOT_DISCHARGED",
-        "kernel_status": "HISTORICAL_REPORTED_NOT_REEXECUTED",
-        "proof_body_status": "PENDING_RECOVERY"
-      }
+        "kernel_status": "NOT_REEXECUTED",
+        "proof_body_status": "SOURCE_RECOVERED_AND_MATHEMATICALLY_EXPLICATED",
+        "route_class": "CONDITIONAL_GEOMETRIC_TRANSPORT"
+      },
+      "formal_source": "theorem finiteSpanApproximatesChi_of_DNToZero\n    (rho : D.GeneratorFamily)\n    (hzero : D.DNToZero rho) :\n    D.FiniteSpanApproximatesChi rho := by\n  intro ε hε\n  have hεsq : 0 < ε ^ 2 := sq_pos_of_pos hε\n  have hevent : ∀ᶠ N in Filter.atTop, D.DN rho N < ε ^ 2 :=\n    (tendsto_order.1 hzero).2 (ε ^ 2) hεsq\n  rcases (Filter.eventually_atTop.1 hevent) with ⟨N0, hN0⟩\n  refine ⟨N0, D.P rho N0 D.chi, ?_⟩\n  have hDN : D.DN rho N0 < ε ^ 2 :=\n    hN0 N0 (le_rfl)\n  have hdN : D.dN rho N0 < ε := by\n    have hnonneg : 0 ≤ D.dN rho N0 := D.dN_nonneg rho N0\n    unfold DN at hDN\n    nlinarith\n  simpa [dN] using hdN"
     },
     {
       "id": "ROUTE-02",
@@ -84,16 +88,10 @@
       "previous_logic": [
         "RHAdapterObligations"
       ],
-      "proof_body": null,
+      "proof_body": "The adapter contains main: OfficialSpecRH, and OfficialSpecRH is definitionally RiemannHypothesis. Project main. This is not an independent proof of RH.",
       "inference_steps": [
-        {
-          "rule": "CONDITIONAL_APPLICATION",
-          "inputs": [
-            "RHAdapterObligations"
-          ],
-          "output": "RiemannHypothesis",
-          "status": "HISTORICAL_CONDITIONAL"
-        }
+        "Unfold OfficialSpecRH",
+        "Project main"
       ],
       "subsequent_logic": [
         {
@@ -111,7 +109,7 @@
       ],
       "transversal_paths": [],
       "missing_logic": [
-        "RHAdapterObligations"
+        "Supply RH itself; adapter projection cannot discharge this premise"
       ],
       "completion_candidates": [],
       "negative_proofs": [],
@@ -123,7 +121,15 @@
         "path": "FINAL_ROOT.json",
         "json_pointer": "/conditional_routes/1",
         "historical_theorem_commit": "f6d2ff21fc48a968c741a6de26de2ad6c1080c20",
-        "source_record": "FINAL_ROOT/COND-TERM-02.json"
+        "source_record": "FINAL_ROOT/COND-TERM-02.json",
+        "original": {
+          "repository": "ShantiDraconis/m-core-riemann",
+          "commit_sha": "f6d2ff21fc48a968c741a6de26de2ad6c1080c20",
+          "blob_sha": "a7cf6b72264c3381d77460cf009d2a70210a6904",
+          "path": "lean/MCore/K8.lean",
+          "line_start": 17,
+          "line_end": 19
+        }
       },
       "final_root_paths": [
         "O1",
@@ -131,9 +137,11 @@
       ],
       "verification": {
         "logical_status": "HISTORICAL_CONDITIONAL_PREMISES_NOT_DISCHARGED",
-        "kernel_status": "HISTORICAL_REPORTED_NOT_REEXECUTED",
-        "proof_body_status": "PENDING_RECOVERY"
-      }
+        "kernel_status": "NOT_REEXECUTED",
+        "proof_body_status": "SOURCE_RECOVERED_AND_MATHEMATICALLY_EXPLICATED",
+        "route_class": "TARGET_PROJECTION_NOT_INDEPENDENT"
+      },
+      "formal_source": "theorem rh_endpoint_of_adapter (h : RHAdapterObligations) : RiemannHypothesis :=\n  h.main"
     },
     {
       "id": "ROUTE-03",
@@ -1693,12 +1701,21 @@
   "coverage": {
     "conditional_routes": 19,
     "terminal_obligations": 14,
-    "full_proof_bodies": 0
+    "full_proof_bodies": 2
   },
   "policy": {
     "backward_navigation_not_reverse_implication": true,
     "require_proof_for_transport": true,
     "exclude_circular_discharge": true
   },
-  "final_root_math": "NOT_VERIFIED"
+  "final_root_math": "NOT_VERIFIED",
+  "checkpoint": {
+    "base": "022ab495ccbc0fc3b89797ee9fa18faffc7f9827",
+    "source_commit": "f6d2ff21fc48a968c741a6de26de2ad6c1080c20",
+    "source_blobs": [
+      "32a8270f55a3c25668b7e7a5eca68d5c8532ca45",
+      "a7cf6b72264c3381d77460cf009d2a70210a6904"
+    ],
+    "kernel_run": false
+  }
 }
