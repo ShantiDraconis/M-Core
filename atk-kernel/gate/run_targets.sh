@@ -304,6 +304,15 @@ for step in "${STEPS[@]}"; do
       check_pin "individual pin changed"
     done ;;
     terminal01) fail "External RH witness prohibited by internal-only terminal policy" ;;
+    rhsu219) prepare
+      lake build ATK.RHSU219 || fail "SU219 build failed"
+      check_pin "SU219 pin changed"
+      lake env lean ATK/RHSU219.lean >"$OUT/rhsu219.log" 2>&1 || { cat "$OUT/rhsu219.log"; fail "SU219 elaboration failed"; }
+      cat "$OUT/rhsu219.log"
+      printf '%s\n' ATK.RHSU219.signed_deficit ATK.RHSU219.interpolate >"$OUT/rhsu219.expected"
+      python3 gate/check_gate.py "$OUT/rhsu219.log" "$OUT/rhsu219.expected" || fail "SU219 axioms rejected"
+      echo "SU219_CONDITIONAL_PASS arithmetic_witness=false"
+      ;;
     rhgrambound) prepare
       lake build ATK.RHInternalGramBound || fail "RH Gram bound build failed"
       check_pin "RH Gram pin changed"
