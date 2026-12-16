@@ -155,7 +155,10 @@
       "previous_logic": [
         "SeparationCertificate"
       ],
-      "proof_body": null,
+      "proof_body": {
+        "mathematical": "A certificate supplies a fixed language L, membership L∈NP and ∀ polynomial deterministic candidates M, ∃ input x where M fails. If P=NP, L∈P, so a realization M decides L on every input. Its failure witness contradicts correctness.",
+        "formal_source": "theorem separation_certificate_closes\n    (cert : SeparationCertificate) :\n    PneqNP :=\n  target_failure_implies_p_ne_np cert.target_in_np cert.fail_proof"
+      },
       "inference_steps": [
         {
           "rule": "CONDITIONAL_APPLICATION",
@@ -180,9 +183,15 @@
       "backward_paths": [
         "SeparationCertificate"
       ],
-      "transversal_paths": [],
+      "transversal_paths": [
+        {
+          "target": "ROUTE-04",
+          "type": "CERTIFICATE_PACKAGING",
+          "status": "SOURCE_INSPECTED"
+        }
+      ],
       "missing_logic": [
-        "SeparationCertificate"
+        "Construct a fixed NP language with universal deterministic failure; for OBL-05 additionally establish faithful SAT encoding and transport."
       ],
       "completion_candidates": [],
       "negative_proofs": [],
@@ -194,7 +203,15 @@
         "path": "FINAL_ROOT.json",
         "json_pointer": "/conditional_routes/2",
         "historical_theorem_commit": "9baa089b551d724d10874de66fcc3770067f208a",
-        "source_record": "FINAL_ROOT/COND-TERM-03.json"
+        "source_record": "FINAL_ROOT/COND-TERM-03.json",
+        "historical_source": {
+          "repository": "ShantiDraconis/m-core-p-vs-np",
+          "commit_sha": "9baa089b551d724d10874de66fcc3770067f208a",
+          "blob_sha": "247f0e5cef8314c3a3cf3fd6bab87f48eb867c43",
+          "path": "lean/MCore/Real/CanonicalFinalProof.lean",
+          "branch_status": "NOT_RECOVERED",
+          "line": 154
+        }
       },
       "final_root_paths": [
         "O4",
@@ -202,8 +219,8 @@
       ],
       "verification": {
         "logical_status": "HISTORICAL_CONDITIONAL_PREMISES_NOT_DISCHARGED",
-        "kernel_status": "HISTORICAL_REPORTED_NOT_REEXECUTED",
-        "proof_body_status": "PENDING_RECOVERY"
+        "kernel_status": "NOT_REEXECUTED",
+        "proof_body_status": "RECOVERED_SOURCE_MATCH"
       }
     },
     {
@@ -220,7 +237,10 @@
         "InNP language",
         "UniversalFailure language"
       ],
-      "proof_body": null,
+      "proof_body": {
+        "mathematical": "Assume equality of classes. Membership L∈NP gives L∈P. Unpack a deterministic realization M; universal failure yields x with ¬CorrectAt(M,L,x), contradicting its universal correctness.",
+        "formal_source": "theorem target_failure_implies_p_ne_np\n    {language : BitLanguage}\n    (hNP : InNP language)\n    (hFail : UniversalFailure language) :\n    PneqNP := by\n  intro hEq\n  have hP : InP language :=\n    (hEq language).mpr hNP\n  exact (universal_failure_implies_not_in_p hFail) hP"
+      },
       "inference_steps": [
         {
           "rule": "CONDITIONAL_APPLICATION",
@@ -247,10 +267,15 @@
         "InNP language",
         "UniversalFailure language"
       ],
-      "transversal_paths": [],
+      "transversal_paths": [
+        {
+          "target": "ROUTE-03",
+          "type": "CERTIFICATE_PACKAGING",
+          "status": "SOURCE_INSPECTED"
+        }
+      ],
       "missing_logic": [
-        "InNP language",
-        "UniversalFailure language"
+        "Construct a fixed NP language with universal deterministic failure; for OBL-05 additionally establish faithful SAT encoding and transport."
       ],
       "completion_candidates": [],
       "negative_proofs": [],
@@ -262,7 +287,15 @@
         "path": "FINAL_ROOT.json",
         "json_pointer": "/conditional_routes/3",
         "historical_theorem_commit": "9baa089b551d724d10874de66fcc3770067f208a",
-        "source_record": "FINAL_ROOT/COND-TERM-04.json"
+        "source_record": "FINAL_ROOT/COND-TERM-04.json",
+        "historical_source": {
+          "repository": "ShantiDraconis/m-core-p-vs-np",
+          "commit_sha": "9baa089b551d724d10874de66fcc3770067f208a",
+          "blob_sha": "247f0e5cef8314c3a3cf3fd6bab87f48eb867c43",
+          "path": "lean/MCore/Real/CanonicalFinalProof.lean",
+          "branch_status": "NOT_RECOVERED",
+          "line": 137
+        }
       },
       "final_root_paths": [
         "O4",
@@ -270,8 +303,8 @@
       ],
       "verification": {
         "logical_status": "HISTORICAL_CONDITIONAL_PREMISES_NOT_DISCHARGED",
-        "kernel_status": "HISTORICAL_REPORTED_NOT_REEXECUTED",
-        "proof_body_status": "PENDING_RECOVERY"
+        "kernel_status": "NOT_REEXECUTED",
+        "proof_body_status": "RECOVERED_SOURCE_MATCH"
       }
     },
     {
@@ -1701,7 +1734,7 @@
   "coverage": {
     "conditional_routes": 19,
     "terminal_obligations": 14,
-    "full_proof_bodies": 2
+    "full_proof_bodies": 4
   },
   "policy": {
     "backward_navigation_not_reverse_implication": true,
@@ -1731,5 +1764,14 @@
     "status": "PAPER_PROOF_NOT_KERNEL_CHECKED",
     "terminal_discharged": false,
     "scope": "Source reference; no certification promotion"
+  },
+  "pnp_source_context": {
+    "repository": "ShantiDraconis/m-core-p-vs-np",
+    "commit_sha": "9baa089b551d724d10874de66fcc3770067f208a",
+    "blob_sha": "247f0e5cef8314c3a3cf3fd6bab87f48eb867c43",
+    "path": "lean/MCore/Real/CanonicalFinalProof.lean",
+    "branch_status": "NOT_RECOVERED",
+    "source": "import MCore.Real.Model\n\nnamespace MCore\nnamespace Real\nnamespace CanonicalFinalProof\n\nabbrev BitString := List Bool\nabbrev BitLanguage := BitString → Prop\n\n/-- Canonical tape encoding. none is the blank/end marker, so the empty input\n    is distinct from an input beginning with false. -/\ndef inputTape : BitString → Tape (Option Bool)\n  | [] =>\n      { left := []\n        head := none\n        right := [] }\n  | b :: bs =>\n      { left := []\n        head := some b\n        right := bs.map some }\n\ndef initialTMConfig\n    {stateCount : Nat}\n    (machine : TM (Fin (stateCount + 1)) (Option Bool))\n    (x : BitString) :\n    Configuration (Fin (stateCount + 1)) (Option Bool) :=\n  { state := machine.initial\n    tape := inputTape x }\n\ndef initialNTMConfig\n    {stateCount : Nat}\n    (machine : NTM (Fin (stateCount + 1)) (Option Bool))\n    (x : BitString) :\n    Configuration (Fin (stateCount + 1)) (Option Bool) :=\n  { state := machine.initial\n    tape := inputTape x }\n\n/-- Polynomial bound with constants fixed per machine. -/\ndef PolynomialTimeBound (T : TimeBound) : Prop :=\n  ∃ coefficient exponent : Nat, ∀ n : Nat,\n    T n ≤ coefficient * (n + 1) ^ exponent\n\n/-- Hardened deterministic candidate:\n    finite control, fixed alphabet, canonical input, blank = none,\n    and no arbitrary input encoder field. -/\nstructure PolyDTMCandidate where\n  stateCount : Nat\n  machine : TM (Fin (stateCount + 1)) (Option Bool)\n  blank_none : machine.blank = none\n  accepting : Fin (stateCount + 1) → Bool\n  timeBound : TimeBound\n  time_poly : PolynomialTimeBound timeBound\n\ndef PolyDTMCandidate.CorrectAt\n    (candidate : PolyDTMCandidate)\n    (language : BitLanguage)\n    (x : BitString) : Prop :=\n  let config := initialTMConfig candidate.machine x\n  candidate.machine.HaltsWithin (candidate.timeBound x.length) config ∧\n    (candidate.accepting\n        (candidate.machine.run (candidate.timeBound x.length) config).state = true\n      ↔ language x)\n\nstructure PolyDTMRealization (language : BitLanguage) where\n  candidate : PolyDTMCandidate\n  decides : ∀ x : BitString, candidate.CorrectAt language x\n\n/-- Hardened nondeterministic candidate with the same finite/canonical model. -/\nstructure PolyNTMCandidate where\n  stateCount : Nat\n  machine : NTM (Fin (stateCount + 1)) (Option Bool)\n  blank_none : machine.blank = none\n  timeBound : TimeBound\n  time_poly : PolynomialTimeBound timeBound\n\ndef PolyNTMCandidate.CorrectAt\n    (candidate : PolyNTMCandidate)\n    (language : BitLanguage)\n    (x : BitString) : Prop :=\n  let config := initialNTMConfig candidate.machine x\n  candidate.machine.HaltsWithin (candidate.timeBound x.length) config ∧\n    (candidate.machine.AcceptsWithin (candidate.timeBound x.length) config\n      ↔ language x)\n\nstructure PolyNTMRealization (language : BitLanguage) where\n  candidate : PolyNTMCandidate\n  decides : ∀ x : BitString, candidate.CorrectAt language x\n\ndef InP (language : BitLanguage) : Prop :=\n  Nonempty (PolyDTMRealization language)\n\ndef InNP (language : BitLanguage) : Prop :=\n  Nonempty (PolyNTMRealization language)\n\ndef PneqNP : Prop :=\n  ¬ ∀ language : BitLanguage, InP language ↔ InNP language\n\n/-- Operational fail proof for one fixed language:\n    every finite-control deterministic polynomial-time candidate has a concrete\n    bitstring input on which it fails. -/\ndef UniversalFailure (language : BitLanguage) : Prop :=\n  ∀ candidate : PolyDTMCandidate,\n    ∃ x : BitString, ¬ candidate.CorrectAt language x\n\ntheorem universal_failure_implies_not_in_p\n    {language : BitLanguage}\n    (hFail : UniversalFailure language) :\n    ¬ InP language := by\n  intro hP\n  rcases hP with ⟨realization⟩\n  rcases hFail realization.candidate with ⟨x, hBad⟩\n  exact hBad (realization.decides x)\n\ntheorem not_in_p_implies_universal_failure\n    {language : BitLanguage}\n    (hNotP : ¬ InP language) :\n    UniversalFailure language := by\n  intro candidate\n  apply Classical.byContradiction\n  intro hNoFailure\n  apply hNotP\n  refine ⟨{ candidate := candidate, decides := ?_ }⟩\n  intro x\n  apply Classical.byContradiction\n  intro hBad\n  exact hNoFailure ⟨x, hBad⟩\n\ntheorem universal_failure_iff_not_in_p\n    {language : BitLanguage} :\n    UniversalFailure language ↔ ¬ InP language := by\n  constructor\n  · exact universal_failure_implies_not_in_p\n  · exact not_in_p_implies_universal_failure\n\n/-- One genuine NP language plus a universal deterministic fail proof is exactly\n    enough to separate the two machine classes. -/\ntheorem target_failure_implies_p_ne_np\n    {language : BitLanguage}\n    (hNP : InNP language)\n    (hFail : UniversalFailure language) :\n    PneqNP := by\n  intro hEq\n  have hP : InP language :=\n    (hEq language).mpr hNP\n  exact (universal_failure_implies_not_in_p hFail) hP\n\n/-- Hardened endpoint payload. The target language is explicit rather than\n    assumed to be SAT until a certified bitstring SAT encoding is supplied. -/\nstructure SeparationCertificate where\n  target : BitLanguage\n  target_in_np : InNP target\n  fail_proof : UniversalFailure target\n\ntheorem separation_certificate_closes\n    (cert : SeparationCertificate) :\n    PneqNP :=\n  target_failure_implies_p_ne_np cert.target_in_np cert.fail_proof\n\n#print axioms MCore.Real.CanonicalFinalProof.universal_failure_implies_not_in_p\n#print axioms MCore.Real.CanonicalFinalProof.not_in_p_implies_universal_failure\n#print axioms MCore.Real.CanonicalFinalProof.universal_failure_iff_not_in_p\n#print axioms MCore.Real.CanonicalFinalProof.target_failure_implies_p_ne_np\n#print axioms MCore.Real.CanonicalFinalProof.separation_certificate_closes\n\nend CanonicalFinalProof\nend Real\nend MCore\n",
+    "negative_route_note": "UniversalFailure iff not InP is an equivalence, not independent evidence of either side."
   }
 }
