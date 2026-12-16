@@ -6,5 +6,5 @@ WORKDIR /app
 COPY . .
 RUN lean --version
 RUN lake build
-RUN lake env lean Coexistence.lean > /tmp/axioms.log 2>&1 && cat /tmp/axioms.log && ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/axioms.log
+RUN lake env lean AxiomAudit.lean > /tmp/axioms.log 2>&1 && cat /tmp/axioms.log && test "$(grep -Ec 'does not depend on any axioms|depends on axioms:' /tmp/axioms.log)" -eq 31 && ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/axioms.log && awk '/depends on axioms:/{s=$0; sub(/^.*depends on axioms: *\[/,"",s); sub(/\].*$/,"",s); n=split(s,a,","); for(i=1;i<=n;i++){gsub(/^[ \t]+|[ \t]+$/,"",a[i]); if(a[i]!="propext" && a[i]!="Classical.choice" && a[i]!="Quot.sound") exit 1}}' /tmp/axioms.log
 CMD ["sh","-c","cat /tmp/axioms.log; echo COEXISTENCE_KERNEL_PASS"]
