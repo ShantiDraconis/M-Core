@@ -12,4 +12,4 @@ RUN curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-ini
 ENV PATH=/root/.elan/bin:$PATH
 COPY . /src
 WORKDIR /src/atk-kernel
-CMD ["bash", "gate/run_internal_capture.sh"]
+CMD ["bash", "gate/run_lcdu.sh"]
