@@ -550,7 +550,7 @@
       "previous_logic": [
         "AllExactThreeResidues M"
       ],
-      "proof_body": null,
+      "proof_body": "theorem all_exact_three_residues_yield_concrete_payload\n    {G : GradedRationalHodgeData}\n    {M : CycleSpanMechanics G}\n    (H : AllExactThreeResidues M) :\n    ConcreteAlgebraicityPayload M := by\n  intro X p α hX hα\n  exact exact_three_residues_at_yield_concrete_span\n    (H X p α hX hα)",
       "inference_steps": [
         {
           "rule": "CONDITIONAL_APPLICATION",
@@ -597,9 +597,23 @@
       ],
       "verification": {
         "logical_status": "HISTORICAL_CONDITIONAL_PREMISES_NOT_DISCHARGED",
-        "kernel_status": "HISTORICAL_REPORTED_NOT_REEXECUTED",
-        "proof_body_status": "PENDING_RECOVERY"
-      }
+        "kernel_status": "NOT_REEXECUTED",
+        "proof_body_status": "SOURCE_RECOVERED_BLOB_MATCH",
+        "route_classification": "CONDITIONAL_RESIDUE_TRANSPORT"
+      },
+      "recovered_source": {
+        "repo": "ShantiDraconis/m-core-hodge",
+        "commit": "dcf769ab738a60121fa39b02f7297887f4561ffa",
+        "blob": "97f128f1c5bc5fa3e5aae8dc0a3dab5cdbc1ebcc",
+        "path": "lean/MCore/BackwardAudit/ThreeResidueFailProofExact.lean",
+        "line": 59,
+        "declaration": "MCore.BackwardAudit.all_exact_three_residues_yield_concrete_payload"
+      },
+      "direct_imports": [
+        "import MCore.BackwardAudit.ThreeResidueFailProof",
+        "import MCore.BackwardAudit.R3CombinationMinimal"
+      ],
+      "recovered_line": 59
     },
     {
       "id": "ROUTE-09",
@@ -613,7 +627,7 @@
       "previous_logic": [
         "AllThreeResidues M"
       ],
-      "proof_body": null,
+      "proof_body": "theorem all_three_residues_yield_concrete_payload\n    {G : GradedRationalHodgeData}\n    {M : CycleSpanMechanics G}\n    (H : AllThreeResidues M) :\n    ConcreteAlgebraicityPayload M := by\n  intro X p α hX hα\n  exact three_residues_at_yield_concrete_span (H X p α hX hα)",
       "inference_steps": [
         {
           "rule": "CONDITIONAL_APPLICATION",
@@ -660,9 +674,24 @@
       ],
       "verification": {
         "logical_status": "HISTORICAL_CONDITIONAL_PREMISES_NOT_DISCHARGED",
-        "kernel_status": "HISTORICAL_REPORTED_NOT_REEXECUTED",
-        "proof_body_status": "PENDING_RECOVERY"
-      }
+        "kernel_status": "NOT_REEXECUTED",
+        "proof_body_status": "SOURCE_RECOVERED_BLOB_MATCH",
+        "route_classification": "CONDITIONAL_RESIDUE_TRANSPORT"
+      },
+      "recovered_source": {
+        "repo": "ShantiDraconis/m-core-hodge",
+        "commit": "dcf769ab738a60121fa39b02f7297887f4561ffa",
+        "blob": "242d3cead0eadee2aa9568a59b6ea7c51554f94a",
+        "path": "lean/MCore/BackwardAudit/ThreeResidueFailProof.lean",
+        "line": 61,
+        "declaration": "MCore.BackwardAudit.all_three_residues_yield_concrete_payload"
+      },
+      "direct_imports": [
+        "import MCore.K18",
+        "import MCore.BackwardAudit.R2FiberAlgebraicityBoundary",
+        "import MCore.BackwardAudit.R3AtomicSpecialization"
+      ],
+      "recovered_line": 61
     },
     {
       "id": "ROUTE-10",
@@ -676,7 +705,7 @@
       "previous_logic": [
         "HodgeCertificationBoundary G M"
       ],
-      "proof_body": null,
+      "proof_body": "theorem fa_hodge_to_algebraicity\n    {G : GradedRationalHodgeData} {M : CycleSpanMechanics G}\n    (B : HodgeCertificationBoundary G M) :\n    GradedRationalHodgeConjecture G → ConcreteAlgebraicityPayload M :=\n  (k26_minimal_cut B).1",
       "inference_steps": [
         {
           "rule": "CONDITIONAL_APPLICATION",
@@ -723,9 +752,22 @@
       ],
       "verification": {
         "logical_status": "HISTORICAL_CONDITIONAL_PREMISES_NOT_DISCHARGED",
-        "kernel_status": "HISTORICAL_REPORTED_NOT_REEXECUTED",
-        "proof_body_status": "PENDING_RECOVERY"
-      }
+        "kernel_status": "NOT_REEXECUTED",
+        "proof_body_status": "SOURCE_RECOVERED_BLOB_MATCH",
+        "route_classification": "TARGET_ASSUMED_NOT_INDEPENDENT"
+      },
+      "recovered_source": {
+        "repo": "ShantiDraconis/m-core-hodge",
+        "commit": "dcf769ab738a60121fa39b02f7297887f4561ffa",
+        "blob": "c3634c8534cceec67900dc0f40486d7fd7e31288",
+        "path": "lean/MCore/FinalAttack.lean",
+        "line": 35,
+        "declaration": "MCore.fa_hodge_to_algebraicity"
+      },
+      "direct_imports": [
+        "import MCore.K26"
+      ],
+      "recovered_line": 35
     },
     {
       "id": "ROUTE-11",
@@ -741,7 +783,7 @@
         "HodgeCertificationBoundary G M",
         "GradedRationalHodgeConjecture G"
       ],
-      "proof_body": null,
+      "proof_body": "theorem hodge_implies_payload_at_boundary\n    {G : GradedRationalHodgeData} {M : CycleSpanMechanics G}\n    (B : HodgeCertificationBoundary G M)\n    (h : GradedRationalHodgeConjecture G) :\n    ConcreteAlgebraicityPayload M :=\n  (hodge_iff_concretePayload B.spanAdapter).1 h",
       "inference_steps": [
         {
           "rule": "CONDITIONAL_APPLICATION",
@@ -791,9 +833,22 @@
       ],
       "verification": {
         "logical_status": "HISTORICAL_CONDITIONAL_PREMISES_NOT_DISCHARGED",
-        "kernel_status": "HISTORICAL_REPORTED_NOT_REEXECUTED",
-        "proof_body_status": "PENDING_RECOVERY"
-      }
+        "kernel_status": "NOT_REEXECUTED",
+        "proof_body_status": "SOURCE_RECOVERED_BLOB_MATCH",
+        "route_classification": "TARGET_ASSUMED_NOT_INDEPENDENT"
+      },
+      "recovered_source": {
+        "repo": "ShantiDraconis/m-core-hodge",
+        "commit": "dcf769ab738a60121fa39b02f7297887f4561ffa",
+        "blob": "9d88e9ee7094f9844cd0866aa5f12f1bd503a760",
+        "path": "lean/MCore/K20.lean",
+        "line": 23,
+        "declaration": "MCore.hodge_implies_payload_at_boundary"
+      },
+      "direct_imports": [
+        "import MCore.K19"
+      ],
+      "recovered_line": 23
     },
     {
       "id": "ROUTE-12",
@@ -811,7 +866,7 @@
         "GeometryObligation G M",
         "GradedRationalHodgeConjecture G"
       ],
-      "proof_body": null,
+      "proof_body": "theorem k22_hodge_recovers_payload\n    {G : GradedRationalHodgeData} {M : CycleSpanMechanics G}\n    (model : ConcreteModelObligation G M)\n    (geometry : GeometryObligation G M)\n    (h : GradedRationalHodgeConjecture G) :\n    ConcreteAlgebraicityPayload M :=\n  hodge_implies_payload_at_boundary (k22_boundary model geometry) h",
       "inference_steps": [
         {
           "rule": "CONDITIONAL_APPLICATION",
@@ -864,9 +919,22 @@
       ],
       "verification": {
         "logical_status": "HISTORICAL_CONDITIONAL_PREMISES_NOT_DISCHARGED",
-        "kernel_status": "HISTORICAL_REPORTED_NOT_REEXECUTED",
-        "proof_body_status": "PENDING_RECOVERY"
-      }
+        "kernel_status": "NOT_REEXECUTED",
+        "proof_body_status": "SOURCE_RECOVERED_BLOB_MATCH",
+        "route_classification": "TARGET_ASSUMED_NOT_INDEPENDENT"
+      },
+      "recovered_source": {
+        "repo": "ShantiDraconis/m-core-hodge",
+        "commit": "dcf769ab738a60121fa39b02f7297887f4561ffa",
+        "blob": "02b1e49da05d67e4409d4bcee34e1062900bb1da",
+        "path": "lean/MCore/K22.lean",
+        "line": 42,
+        "declaration": "MCore.k22_hodge_recovers_payload"
+      },
+      "direct_imports": [
+        "import MCore.K21"
+      ],
+      "recovered_line": 42
     },
     {
       "id": "ROUTE-13",
@@ -1776,7 +1844,7 @@
   "coverage": {
     "conditional_routes": 19,
     "terminal_obligations": 14,
-    "full_proof_bodies": 7
+    "full_proof_bodies": 12
   },
   "policy": {
     "backward_navigation_not_reverse_implication": true,
@@ -1854,5 +1922,100 @@
     "selector": "records[].exact_location; exact_location_shared; records[field=nsO3].lcdu_chain_20261216",
     "url": "https://github.com/ShantiDraconis/M-Core/blob/e97378b91067494837fc2c03858910a4cfd07106/docs/FINAL_ROOT_RESIDUAL_WORK_QUEUE.json",
     "policy": "Reference only. LCDU auxiliary 12/12 certified; O3 remains open; two isolated bridge certificates, twelve open."
+  },
+  "hodge_source_context": {
+    "routes": [
+      {
+        "id": "ROUTE-08",
+        "source": {
+          "repo": "ShantiDraconis/m-core-hodge",
+          "commit": "dcf769ab738a60121fa39b02f7297887f4561ffa",
+          "blob": "97f128f1c5bc5fa3e5aae8dc0a3dab5cdbc1ebcc",
+          "path": "lean/MCore/BackwardAudit/ThreeResidueFailProofExact.lean",
+          "line": 59,
+          "declaration": "MCore.BackwardAudit.all_exact_three_residues_yield_concrete_payload"
+        },
+        "imports": [
+          "import MCore.BackwardAudit.ThreeResidueFailProof",
+          "import MCore.BackwardAudit.R3CombinationMinimal"
+        ],
+        "classification": "CONDITIONAL_RESIDUE_TRANSPORT",
+        "line": 59
+      },
+      {
+        "id": "ROUTE-09",
+        "source": {
+          "repo": "ShantiDraconis/m-core-hodge",
+          "commit": "dcf769ab738a60121fa39b02f7297887f4561ffa",
+          "blob": "242d3cead0eadee2aa9568a59b6ea7c51554f94a",
+          "path": "lean/MCore/BackwardAudit/ThreeResidueFailProof.lean",
+          "line": 61,
+          "declaration": "MCore.BackwardAudit.all_three_residues_yield_concrete_payload"
+        },
+        "imports": [
+          "import MCore.K18",
+          "import MCore.BackwardAudit.R2FiberAlgebraicityBoundary",
+          "import MCore.BackwardAudit.R3AtomicSpecialization"
+        ],
+        "classification": "CONDITIONAL_RESIDUE_TRANSPORT",
+        "line": 61
+      },
+      {
+        "id": "ROUTE-10",
+        "source": {
+          "repo": "ShantiDraconis/m-core-hodge",
+          "commit": "dcf769ab738a60121fa39b02f7297887f4561ffa",
+          "blob": "c3634c8534cceec67900dc0f40486d7fd7e31288",
+          "path": "lean/MCore/FinalAttack.lean",
+          "line": 35,
+          "declaration": "MCore.fa_hodge_to_algebraicity"
+        },
+        "imports": [
+          "import MCore.K26"
+        ],
+        "classification": "TARGET_ASSUMED_NOT_INDEPENDENT",
+        "line": 35
+      },
+      {
+        "id": "ROUTE-11",
+        "source": {
+          "repo": "ShantiDraconis/m-core-hodge",
+          "commit": "dcf769ab738a60121fa39b02f7297887f4561ffa",
+          "blob": "9d88e9ee7094f9844cd0866aa5f12f1bd503a760",
+          "path": "lean/MCore/K20.lean",
+          "line": 23,
+          "declaration": "MCore.hodge_implies_payload_at_boundary"
+        },
+        "imports": [
+          "import MCore.K19"
+        ],
+        "classification": "TARGET_ASSUMED_NOT_INDEPENDENT",
+        "line": 23
+      },
+      {
+        "id": "ROUTE-12",
+        "source": {
+          "repo": "ShantiDraconis/m-core-hodge",
+          "commit": "dcf769ab738a60121fa39b02f7297887f4561ffa",
+          "blob": "02b1e49da05d67e4409d4bcee34e1062900bb1da",
+          "path": "lean/MCore/K22.lean",
+          "line": 42,
+          "declaration": "MCore.k22_hodge_recovers_payload"
+        },
+        "imports": [
+          "import MCore.K21"
+        ],
+        "classification": "TARGET_ASSUMED_NOT_INDEPENDENT",
+        "line": 42
+      }
+    ],
+    "open_residues": [
+      "R1DescentPointContract",
+      "R2FiberAlgebraicityTarget",
+      "R3VariationalAlgebraicityPayload"
+    ],
+    "transport": "AllThreeResidues implies AllExactThreeResidues via all_three_residues_imply_all_exact; reverse not established here",
+    "terminal_status": "OPEN_CORE",
+    "axiom_audit": "NOT_REEXECUTED"
   }
 }
