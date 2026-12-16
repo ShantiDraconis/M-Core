@@ -1,0 +1,33 @@
+{
+  "status": "PAPER_PROOF",
+  "kernel": "NOT_RUN",
+  "depends_on": "universal/registry/PI_RECURRENCE_LAWS.json",
+  "results": [
+    {
+      "statement": "For N>=2 occurrences and m continuation coordinates, |mean_i D(i,j)| <= 9/(N-1).",
+      "proof": "Telescoping gives sum_i D(i,j)=M(N,j)-M(1,j); digits lie in [0,9]. Divide by N-1.",
+      "sharp": "Endpoints 0 and 9."
+    },
+    {
+      "statement": "||mean_i D(i,:)||_2² <= 81m/(N-1)²",
+      "proof": "Sum squared coordinate bounds."
+    },
+    {
+      "statement": "For arbitrary occurrence values, sum_{i<j} ||V_i-V_j||²=N sum_i ||V_i-mean(V)||²",
+      "proof": "Expand both sides using inner product bilinearity."
+    },
+    {
+      "statement": "Vanishing mean differential does not imply vanishing energy or positive coercivity.",
+      "proof": "Take V_i alternating between the zero vector and 9 times the first coordinate vector. Mean differential tends to zero, each adjacent squared norm is 81, Gram rank is one."
+    }
+  ],
+  "terminal_discharged": 0,
+  "cloudflare_block": {
+    "code": 7500,
+    "http": 400,
+    "reason": "daily free tier row read limit exceeded",
+    "retry": "after midnight UTC",
+    "paid_upgrade": false
+  },
+  "final_root_math": "NOT_VERIFIED"
+}
