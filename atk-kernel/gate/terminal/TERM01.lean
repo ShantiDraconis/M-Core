@@ -1,0 +1,6 @@
+import ATK.Terminal.RH
+import ATK.Termos
+
+example : ATK.Termos.RH.produtor := ATK.Terminal.RH.produtor_vazio
+#print axioms ATK.Terminal.RH.produtor_vazio
+#print axioms riemannHypothesis
