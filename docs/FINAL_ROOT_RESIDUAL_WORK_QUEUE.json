@@ -380,7 +380,45 @@
           }
         ],
         "active_exact_work": "Prove uniform bound of positive strain primitive for arbitrary genuine unforced smooth solution, or independent O3 proof. Do not assume K; also bind physical enstrophy and scalar balance to concrete model.",
-        "terminal_discharged": false
+        "terminal_discharged": false,
+        "cross_repository_signed_route": {
+          "sources": [
+            {
+              "repository": "ShantiDraconis/navier-stokes-critical-barrier-audit",
+              "commit": "3904224e49f7b2256d56ce19a5e11e7ddc93f524",
+              "path": "audit/65_exact_failure_and_minimal_closure_obligations.md",
+              "blob": "18cbe21a0831e9696866ee4792ca53c58c039f24",
+              "scope": "Refuted insufficient scalar/trace-free alignment/flux shortcuts and isolates G1-G4"
+            },
+            {
+              "repository": "ShantiDraconis/navier-stokes-critical-barrier-audit",
+              "commit": "3904224e49f7b2256d56ce19a5e11e7ddc93f524",
+              "path": "audit/69_critical_loop_signature_and_flexible_g1.md",
+              "blob": "9eb6f000a0f6dfbb8672fde9c2617da407b2c1d4",
+              "scope": "Flexible signed stretching, dissipation and temporal budget, conditional"
+            },
+            {
+              "repository": "ShantiDraconis/navier-stokes-critical-barrier-audit",
+              "commit": "3904224e49f7b2256d56ce19a5e11e7ddc93f524",
+              "path": "G1_KAdmissible_to_SignedDepletion.lean",
+              "blob": "6fea329bd0b1311dbdfe50d75ab6a764c893344f",
+              "scope": "G1bc_bulk_tail_to_signed_depletion, G2a_enstrophy_differential; explicit analytic certificate premises, not reproduced here"
+            }
+          ],
+          "exact_algebraic_construction": {
+            "theta": "1/2",
+            "coefficient": "a(t) = max(0,V(t)-nu*Z(t)/2)/Y(t) if Y(t)>0; 0 if Y(t)=0",
+            "proof": [
+              "For Y>0, Y*a=max(0,V-nu*Z/2)>=V-nu*Z/2.",
+              "For Y=0 in a smooth square-integrable vorticity slice, omega vanishes identically; hence Z=V=0.",
+              "For Y>0, any nonnegative b with V<=nu*Z/2+b*Y satisfies b>=a, by subtracting and dividing by positive Y.",
+              "Under the genuine spatial-temporal NS scaling u_lambda(x,t)=lambda*u(lambda*x,lambda^2*t), lambda>0, Y_lambda=lambda*Y, Z_lambda=lambda^3*Z, V_lambda=lambda^3*V, so a_lambda=lambda^2*a; its time integral is invariant after scaling the horizon."
+            ],
+            "scope": "Exact pointwise minimum coefficient for fixed theta, not a proof of time integrability or O3. Paper derivation; no kernel run."
+          },
+          "remaining": "Prove independent finite temporal budget of the signed coefficient for arbitrary admissible actual NS, or another independent O3 construction; do not assume regularity or treat the coefficient definition as its integrability proof.",
+          "terminal_discharged": false
+        }
       }
     },
     {
