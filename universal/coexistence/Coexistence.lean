@@ -195,3 +195,95 @@ theorem internal_structural_witness :
 #print axioms internal_structural_witness
 
 end ShantiCoexistence
+
+namespace ShantiCoexistence
+
+theorem merge_comm (s t : State) : merge s t = merge t s := by
+  cases s <;> cases t <;> rfl
+
+theorem merge_idem (s : State) : merge s s = s := by
+  cases s <;> rfl
+
+theorem merge_absorbs_c (s : State) : merge s .c = .c := by
+  cases s <;> rfl
+
+theorem lift_associative {A : Type} (op : A → A → A)
+    (h : ∀ a b c, op (op a b) c = op a (op b c))
+    (x y z : Carrier A) :
+    liftBinary op (liftBinary op x y) z =
+      liftBinary op x (liftBinary op y z) := by
+  exact Prod.ext (h x.1 y.1 z.1) (merge_assoc x.2 y.2 z.2)
+
+theorem transport_binary {A B : Type} (f : A → B)
+    (opA : A → A → A) (opB : B → B → B)
+    (h : ∀ a b, f (opA a b) = opB (f a) (f b))
+    (x y : Carrier A) :
+    transport f (liftBinary opA x y) =
+      liftBinary opB (transport f x) (transport f y) := by
+  exact Prod.ext (h x.1 y.1) rfl
+
+theorem transport_injective {A B : Type} (f : A → B)
+    (h : ∀ a b, f a = f b → a = b) (x y : Carrier A)
+    (e : transport f x = transport f y) : x = y := by
+  exact Prod.ext (h _ _ (congrArg Prod.fst e)) (congrArg Prod.snd e)
+
+def NaturalCarrier := Carrier Nat
+def IntegerCarrier := Carrier Int
+
+theorem natural_add_associative (x y z : NaturalCarrier) :
+    liftBinary Nat.add (liftBinary Nat.add x y) z =
+      liftBinary Nat.add x (liftBinary Nat.add y z) :=
+  lift_associative Nat.add Nat.add_assoc x y z
+
+theorem integer_add_associative (x y z : IntegerCarrier) :
+    liftBinary Int.add (liftBinary Int.add x y) z =
+      liftBinary Int.add x (liftBinary Int.add y z) :=
+  lift_associative Int.add Int.add_assoc x y z
+
+-- Bounded temporal semantics over the present and the next k instants.
+def alwaysWithin (v : Nat → State) : Nat → State
+  | 0 => v 0
+  | k+1 => conj (v 0) (alwaysWithin (fun i => v (i+1)) k)
+
+def eventuallyWithin (v : Nat → State) : Nat → State
+  | 0 => v 0
+  | k+1 => disj (v 0) (eventuallyWithin (fun i => v (i+1)) k)
+
+-- Strong bounded until: q must occur within the horizon.
+def untilWithin (p q : Nat → State) : Nat → State
+  | 0 => q 0
+  | k+1 => disj (q 0) (conj (p 0)
+      (untilWithin (fun i => p (i+1)) (fun i => q (i+1)) k))
+
+-- Since uses the same recurrence over a history indexed backwards.
+def sinceWithin (p q : Int → State) (t : Int) (k : Nat) : State :=
+  untilWithin (fun i => p (t - Int.ofNat i))
+    (fun i => q (t - Int.ofNat i)) k
+
+theorem temporal_duality (v : Nat → State) (k : Nat) :
+    neg (alwaysWithin v k) = eventuallyWithin (fun i => neg (v i)) k := by
+  induction k generalizing v with
+  | zero => rfl
+  | succ k ih =>
+    simp only [alwaysWithin, eventuallyWithin, de_morgan]
+    rw [ih]
+
+theorem always_constant_c (k : Nat) :
+    alwaysWithin (fun _ => .c) k = .c := by
+  induction k with
+  | zero => rfl
+  | succ k ih => simp only [alwaysWithin, ih, conj]
+
+theorem eventually_constant_c (k : Nat) :
+    eventuallyWithin (fun _ => .c) k = .c := by
+  induction k with
+  | zero => rfl
+  | succ k ih => simp only [eventuallyWithin, ih, disj]
+
+theorem until_immediate (p q : Nat → State) :
+    untilWithin p q 0 = q 0 := rfl
+
+theorem since_immediate (p q : Int → State) (t : Int) :
+    sinceWithin p q t 0 = q t := by simp [sinceWithin, untilWithin]
+
+end ShantiCoexistence
