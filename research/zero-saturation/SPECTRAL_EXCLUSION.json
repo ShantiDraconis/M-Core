@@ -1,0 +1,34 @@
+{
+  "id": "ZERO-SPECTRAL-01",
+  "alphabet": 10,
+  "length": 1000000,
+  "formula": "e0^T A_w^n 1",
+  "construction": "States are proper prefixes of w; append each digit and transition to longest suffix that is a prefix; omit transitions completing w.",
+  "proof": "Induction on length counts exactly the avoiding words. Every state is reachable by its proper prefix. Nonnegative matrix growth gives spectral radius as exponential growth rate. For an infinite word avoiding w, its factor language is a subset. Disjoint blocks give rho <= (10^k-1)^(1/k) < 10.",
+  "results": [
+    [
+      "0000003",
+      "9.99999899999939999943",
+      "0.0951620978754066871"
+    ],
+    [
+      "0000000",
+      "9.999999099999432999439",
+      "0.0860683858659849081"
+    ],
+    [
+      "1234567",
+      "9.99999899999939999943",
+      "0.0951620978754066871"
+    ],
+    [
+      "1212121",
+      "9.999999009999404019431",
+      "0.0942568141952041551"
+    ]
+  ],
+  "numerics": "mpmath 45 decimal digits; normalized matrix exponentiation; not interval-certified",
+  "pi_absence": "UNPROVEN",
+  "kernel": "NOT_RUN",
+  "terminal_obligations_discharged": 0
+}
