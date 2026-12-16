@@ -1,0 +1,14 @@
+import HistoricalIntegrated
+#print axioms ShantiCoexistence.HistoricalIntegrated.rational_add_assoc
+#print axioms ShantiCoexistence.HistoricalIntegrated.real_add_assoc
+#print axioms ShantiCoexistence.HistoricalIntegrated.complex_add_assoc
+#print axioms ShantiCoexistence.HistoricalIntegrated.rational_mul_assoc
+#print axioms ShantiCoexistence.HistoricalIntegrated.real_mul_assoc
+#print axioms ShantiCoexistence.HistoricalIntegrated.complex_mul_assoc
+#print axioms ShantiCoexistence.HistoricalIntegrated.no_merge_identity
+#print axioms ShantiCoexistence.HistoricalIntegrated.historical_seven_claims
+#print axioms ShantiDraconis.noClosureWithObligations
+#print axioms MCore.Real.Claim1To7Only.canonicalClaim1To7
+#print axioms MCore.Real.Claim1To7Only.canonicalExternalCertificate
+#print axioms MCore.Real.Claim1To7Only.canonicalFinalRoot
+#print axioms MCore.Real.Claim1To7Only.canonicalFinalProof
