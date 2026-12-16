@@ -1,0 +1,75 @@
+{
+  "id": "RH_INTERNAL_GAIN_ROUTE",
+  "status": "OPEN_CORE",
+  "source_pointers": [
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "257cef1d46d6bde7a15faa746a92337972ed72aa",
+      "blob": "573921e5885c3e9283a9c1a405f0f4f260c74328",
+      "arquivo": "atk-kernel/ATK/LeisDeGanho.lean",
+      "linha": 36,
+      "trecho_exato": "def LeiLog (c : ℝ) : Prop :=\n  ∃ N₀ : ℕ, ∀ N ≥ N₀, c / (((N : ℝ) + 2) * Real.log ((N : ℝ) + 2)) ≤ η N"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "257cef1d46d6bde7a15faa746a92337972ed72aa",
+      "blob": "573921e5885c3e9283a9c1a405f0f4f260c74328",
+      "arquivo": "atk-kernel/ATK/LeisDeGanho.lean",
+      "linha": 149,
+      "trecho_exato": "theorem lei_log_suficiente {c : ℝ} (hc : 0 < c) (hL : LeiLog c) : Tendsto DN atTop (𝓝 0) := by"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "257cef1d46d6bde7a15faa746a92337972ed72aa",
+      "blob": "573921e5885c3e9283a9c1a405f0f4f260c74328",
+      "arquivo": "atk-kernel/ATK/LeisDeGanho.lean",
+      "linha": 185,
+      "trecho_exato": "theorem rh_de_lei_log {c : ℝ} (hc : 0 < c) (hL : LeiLog c) : RiemannHypothesis :="
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "257cef1d46d6bde7a15faa746a92337972ed72aa",
+      "blob": "573921e5885c3e9283a9c1a405f0f4f260c74328",
+      "arquivo": "atk-kernel/ATK/LeisDeGanho.lean",
+      "linha": 224,
+      "trecho_exato": "theorem sem_lei_log_forte (hP : PisoLog) {c : ℝ} (hc : 1 < c) : ¬ LeiLog c := by"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "257cef1d46d6bde7a15faa746a92337972ed72aa",
+      "blob": "1042a181901b81901f24748384372884122cee74",
+      "arquivo": "atk-kernel/ATK/CapturaRH.lean",
+      "linha": 34,
+      "trecho_exato": "noncomputable def η (N : ℕ) : ℝ := q N / DN N"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "257cef1d46d6bde7a15faa746a92337972ed72aa",
+      "blob": "1042a181901b81901f24748384372884122cee74",
+      "arquivo": "atk-kernel/ATK/CapturaRH.lean",
+      "linha": 72,
+      "trecho_exato": "theorem le_exp (N : ℕ) : DN N ≤ DN 0 * Real.exp (-∑ j ∈ range N, η j) := by"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "257cef1d46d6bde7a15faa746a92337972ed72aa",
+      "blob": "d2dfbc1ad5fdeb1dae3bbf357ccf978362d4eac4",
+      "arquivo": "atk-kernel/ATK/CapturaIncondicional.lean",
+      "linha": 27,
+      "trecho_exato": "theorem captura_log_iff_incondicional :\n    UniformLogBound ↔ ∃ C : ℝ, ∀ N : ℕ,\n      Real.log (Real.log ((N : ℝ) + 2)) - C ≤ ∑ j ∈ range N, -Real.log (1 - η j) :=\n  captura_log_iff ATK.RelacionalDN.DN_pos"
+    }
+  ],
+  "target": "∃ c : ℝ, 0 < c ∧ ATK.LeisDeGanho.LeiLog c",
+  "alternative": "Unbounded accumulated relative gain Σ η_j (sufficient by le_exp); no uniform pointwise rate required",
+  "scope": "Conditional internal RH route. No proof of the gain lower bound or accumulated divergence recovered.",
+  "external_proof_allowed": false,
+  "kernel_status": "SOURCE_RECOVERED_NOT_REEXECUTED",
+  "terminal_verified": false
+}
