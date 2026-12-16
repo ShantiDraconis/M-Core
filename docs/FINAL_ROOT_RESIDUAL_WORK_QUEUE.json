@@ -31,6 +31,59 @@
           "run": "20261212T210033Z-1",
           "certificate": "docs/FINAL_ROOT_CERTIFICATES_RH_025.json"
         }
+      },
+      "internal_route": {
+        "status": "OPEN_MATH",
+        "external_certificate_eligible": false,
+        "target": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+        "scope": "Same concrete DN; no external RH proof; no rate required",
+        "reduction": {
+          "id": "RH_RELATIVE_CAPTURE_IFF",
+          "status": "PAPER_PROOF_NOT_KERNEL_CHECKED",
+          "hypotheses": [
+            "N0 >= 2",
+            "N_j=N0^(2^j)",
+            "D_N nonnegative and antitone",
+            "d_j=D_(N_j)>0 for all j (zero case separately closes by monotonicity)"
+          ],
+          "statement": "Tendsto D atTop (nhds 0) iff partial sums of a_j=(d_j-d_(j+1))/d_j tend to +infinity",
+          "proof": [
+            "0<=a_j<1 and d_(j+1)=d_j*(1-a_j).",
+            "Induction gives d_k=d_0*product_{j<k}(1-a_j).",
+            "1-x<=exp(-x) implies d_k<=d_0*exp(-sum_{j<k}a_j); divergence implies d_k->0, then monotonicity and cofinality imply D_N->0.",
+            "Conversely, if sum a_j is finite, eventually a_j<=1/2. Since -log(1-a_j)<=2*a_j, the log series is finite, including the finite initial segment, so the product tends to a positive limit, contradicting d_k->0.",
+            "If any d_j=0, all subsequent D_N vanish."
+          ]
+        },
+        "sources": [
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+            "blob": "52406318e62e41c534617ba7de314ccd49e003c1",
+            "path": "atk-kernel/ATK/RiemannConcrete.lean",
+            "declarations": [
+              "DN_antitone",
+              "DN_tendsto_iInf",
+              "O1_iff_iInf_zero",
+              "O1_iff_dissipacao"
+            ]
+          },
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "987a78dc18351717aa91d02250e510bdc3419d39",
+            "blob": "82005caa12342cf28de72c5d0977a1a91b1fa917",
+            "path": "atk-kernel/ATK/NecessidadeRH.lean",
+            "lines": [
+              395,
+              397
+            ],
+            "consumer": "ATK.NecessidadeRH.rh_iff_DN.mpr"
+          }
+        ],
+        "first_unproved_premise": "For the concrete generators, either a finite d_j=0 or the relative capture partial sums diverge. No independent arithmetic proof supplied.",
+        "kernel": "NOT_RUN",
+        "transitive_axioms": "NOT_AUDITED",
+        "terminal_discharged": false
       }
     },
     {
@@ -382,5 +435,11 @@
         "next_proof": "Construct the continuum 4D model satisfying OS axioms with exponential decay in the same physical sector."
       }
     }
+  },
+  "internal_route_counts": {
+    "eligible_historical": 2,
+    "open": 12,
+    "new_certified": 0,
+    "external_rh_excluded": 1
   }
 }
