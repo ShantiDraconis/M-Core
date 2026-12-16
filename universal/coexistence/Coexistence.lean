@@ -225,7 +225,9 @@ theorem transport_binary {A B : Type} (f : A → B)
 theorem transport_injective {A B : Type} (f : A → B)
     (h : ∀ a b, f a = f b → a = b) (x y : Carrier A)
     (e : transport f x = transport f y) : x = y := by
-  exact Prod.ext (h _ _ (congrArg Prod.fst e)) (congrArg Prod.snd e)
+  have hv : f x.1 = f y.1 := congrArg (fun z : Carrier B => z.1) e
+  have hs : x.2 = y.2 := congrArg (fun z : Carrier B => z.2) e
+  exact Prod.ext (h x.1 y.1 hv) hs
 
 def NaturalCarrier := Carrier Nat
 def IntegerCarrier := Carrier Int
@@ -256,8 +258,8 @@ def eventuallyWithin (v : Nat → State) (k : Nat) : State := eventuallyRec k v
 -- Strong bounded until.
 def untilRec : Nat → (Nat → State) → (Nat → State) → State
   | 0, _, q => q 0
-  | k+1, p, q => disj (q 0) (conj (p 0)
-      (untilRec k (fun i => p (i+1)) (fun i => q (i+1)))
+  | k+1, p, q =>
+    disj (q 0) (conj (p 0) (untilRec k (fun i => p (i+1)) (fun i => q (i+1))))
 
 def untilWithin (p q : Nat → State) (k : Nat) : State := untilRec k p q
 
