@@ -557,7 +557,7 @@
                 "NS-T4",
                 "actual balance identity"
               ],
-              "status": "HISTORICAL_CONDITIONAL_PROOF"
+              "status": "CONDITIONAL_PROOF_REPRODUCED"
             },
             {
               "id": "NS-O3",
@@ -569,7 +569,7 @@
             },
             {
               "id": "NS-B3",
-              "status": "REPRODUCED_AT_03af6064"
+              "status": "REPRODUCED_AT_33002a01"
             },
             {
               "id": "NS-CLAY",
@@ -577,7 +577,7 @@
                 "NS-O3",
                 "NS-B3"
               ],
-              "status": "COMPOSITION_SOURCE_PUBLISHED_NOT_RUN"
+              "status": "CONDITIONAL_COMPOSITION_KERNEL_CERTIFIED"
             },
             {
               "id": "NS-GLOBAL",
@@ -626,33 +626,34 @@
               "path": "atk-kernel/ATK/LCDU/Pointwise.lean",
               "commit": "23746755674332a316be858d1dd2b4684c6c1235",
               "blob": "c53e7855d2050efbf4434ce901c23f8b09087e04",
-              "kernel": "NOT_RUN"
+              "kernel": "EXECUTED_SUCCESSFULLY_AT_33002a01"
             },
             {
               "repository": "ShantiDraconis/M-Core",
               "path": "atk-kernel/ATK/LCDU/Tests.lean",
               "commit": "f91a65496e82f08880fdf3ff4102748d4d342022",
               "blob": "f549318fc6368875e610a4c9c41cb542058bdf88",
-              "kernel": "NOT_RUN"
+              "kernel": "EXECUTED_SUCCESSFULLY_AT_33002a01"
             },
             {
               "repository": "ShantiDraconis/M-Core",
               "path": "atk-kernel/gate/run_lcdu.sh",
               "commit": "35d55519ee7b3aebd9ede5860d4bb46b0cdfe0af",
               "blob": "cd672e475fc2eca9445458dcbe32b72bbeedf862",
-              "kernel": "NOT_RUN"
+              "kernel": "EXECUTED_SUCCESSFULLY_AT_33002a01"
             },
             {
               "repository": "ShantiDraconis/M-Core",
               "path": "atk-kernel/ATK/LCDUTerminalComposition.lean",
               "commit": "f7e58717fc0384c3c57299f06a5fa8e334959336",
               "blob": "9491d0cc57f640b264305c8f775fabcd58944911",
-              "kernel": "NOT_RUN"
+              "kernel": "EXECUTED_SUCCESSFULLY_AT_33002a01"
             }
           ],
           "warning": "Minimal excess quotient is a pointwise diagnostic only, not a non-circular T4 budget. Historical T12 matrix notes previous empty builds; no certification inferred.",
           "terminal_discharged": false
-        }
+        },
+        "execution_audit_ref": "exact_location_shared.audit"
       },
       "exact_location": {
         "root": {
@@ -1444,10 +1445,37 @@
       }
     ],
     "audit": {
-      "deployment": "ed4d22bc-70a9-4242-990b-3baa362e3dbe",
       "source_commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+      "deployment": "ed4d22bc-70a9-4242-990b-3baa362e3dbe",
       "runner": "atk-kernel/gate/run_lcdu.sh",
-      "status": "RESULT_NOT_VERIFIED_IN_THIS_RECORD"
+      "completed_utc": "2026-12-16T15:24:24.622Z",
+      "build_jobs": 9111,
+      "tests": 4,
+      "gate_passes": 3,
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified": [
+        "ATK.LCDU.excess_nonneg",
+        "ATK.LCDU.excess_bound",
+        "ATK.LCDU.excess_minimal",
+        "ATK.LCDU.excess_bound_zero",
+        "ATK.LCDU.balance_absorption",
+        "ATK.LCDUTerminalComposition.b3",
+        "ATK.LCDUTerminalComposition.clay_of_lcdu",
+        "ATK.LCDUTerminalComposition.clay_official_of_lcdu",
+        "ATK.LCDUTerminalComposition.not_lcdu_of_not_clay",
+        "ShantiDraconis.W02.factor_bound",
+        "ShantiDraconis.W02.uniform_bound",
+        "ShantiDraconis.W02.of_enstrophy_balance"
+      ],
+      "markers": [
+        "LCDU_AUXILIARY_BUILD_PASS",
+        "LCDU_TERMINAL_NOT_ASSERTED"
+      ],
+      "scope": "Auxiliary and conditional composition only; universal temporal budget remains unproved."
     }
   }
 }
