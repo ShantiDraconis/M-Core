@@ -7,7 +7,7 @@
       "field": "rh",
       "type": "RH.produtor",
       "kind": "PRODUCER",
-      "status": "CERTIFIED_AT_CURRENT_PIN",
+      "status": "INTERNAL_PRODUCER_REQUIRED_EXTERNAL_EXCLUDED",
       "composition_reference": "ATK.Termos.RH.exato",
       "required_work": "independent exclusion of off-critical-line zeros",
       "verification": "Railway deployment fd533976 (atk-kernel-gate), M-Core 976198e, Lean v4.35.0, Mathlib 56a00585, GRH 72fead1 subDir grh; exact type asserted in gate/MinimalTargets.lean; axioms [propext, Classical.choice, Quot.sound]; imported proof, not an independent ATK proof",
@@ -149,8 +149,20 @@
           "source_commit": "03af6064ac29351c968ca05b9374e9b383a2df1b",
           "deployment_id": "31d35b2a-6ece-48d5-aa6f-881de4a96f2b",
           "status": "AUXILIARY_7_CERTIFIED_TERMINAL_OPEN"
+        },
+        "asymptotic_module": {
+          "path": "atk-kernel/ATK/RHCaptureAsymptotic.lean",
+          "commit": "aa82c629e04b4e43b9df7333c32e49ecfecf413d",
+          "blob": "5d54f1749154ea426a8e410c200b58c64dfe6b6a",
+          "declarations": [
+            "tendsto_of_divergent_capture",
+            "concrete_relative_step"
+          ],
+          "kernel": "NOT_RUN",
+          "scope": "Conditional asymptotic implication and recurrence; no independent divergence proof"
         }
-      }
+      },
+      "historical_external_status": "CERTIFIED_AT_CURRENT_PIN"
     },
     {
       "field": "beal",
@@ -412,9 +424,14 @@
     "total": 14,
     "producers": 8,
     "bridges": 6,
-    "closed": 3,
-    "certified_at_current_pin": 3,
-    "note": "closed counts CLOSED* and CERTIFIED*; certified_at_current_pin counts kernel certificates at 976198e"
+    "closed": 2,
+    "certified_at_current_pin": 2,
+    "note": "Two exact internal bridges reproduced at isolated SHA 03af6064; historical external RH excluded; no global witness. Not universal-branch certification.",
+    "historical_snapshot": {
+      "closed": 3,
+      "certified_at_current_pin": 3,
+      "note": "closed counts CLOSED* and CERTIFIED*; certified_at_current_pin counts kernel certificates at 976198e"
+    }
   },
   "certified_in_this_run": 0,
   "final_root_status": "NOT_VERIFIED",
@@ -526,7 +543,9 @@
     "eligible_historical": 2,
     "open": 12,
     "new_certified": 0,
-    "external_rh_excluded": 1
+    "external_rh_excluded": 1,
+    "reproduced_internal_bridges": 2,
+    "global_witnesses": 0
   },
   "internal_capture_audit_20261216": {
     "source_commit": "03af6064ac29351c968ca05b9374e9b383a2df1b",
