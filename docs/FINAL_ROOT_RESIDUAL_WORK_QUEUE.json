@@ -418,6 +418,132 @@
           },
           "remaining": "Prove independent finite temporal budget of the signed coefficient for arbitrary admissible actual NS, or another independent O3 construction; do not assume regularity or treat the coefficient definition as its integrability proof.",
           "terminal_discharged": false
+        },
+        "exact_dependency_graph": {
+          "nodes": [
+            {
+              "id": "NS-T3",
+              "source": "ThreeGateToG1Flex.lean",
+              "requires": [
+                "actual signed decomposition",
+                "low",
+                "cross",
+                "alignment",
+                "same PDE objects"
+              ],
+              "status": "PDE_PROOF_REQUIRED"
+            },
+            {
+              "id": "NS-T4",
+              "source": "T4ReducedBudget.lean",
+              "requires": [
+                "independent temporal budgets of same T3 coefficients",
+                "valid low elimination or low budget"
+              ],
+              "status": "PDE_PROOF_REQUIRED"
+            },
+            {
+              "id": "NS-W02",
+              "requires": [
+                "NS-T3",
+                "NS-T4",
+                "actual balance identity"
+              ],
+              "status": "HISTORICAL_CONDITIONAL_PROOF"
+            },
+            {
+              "id": "NS-O3",
+              "requires": [
+                "NS-W02",
+                "concrete model identification"
+              ],
+              "status": "NO_TERMINAL_INHABITANT"
+            },
+            {
+              "id": "NS-B3",
+              "status": "REPRODUCED_AT_03af6064"
+            },
+            {
+              "id": "NS-CLAY",
+              "requires": [
+                "NS-O3",
+                "NS-B3"
+              ],
+              "status": "COMPOSITION_SOURCE_PUBLISHED_NOT_RUN"
+            },
+            {
+              "id": "NS-GLOBAL",
+              "requires": [
+                "NS-CLAY",
+                "clayA_iff"
+              ],
+              "status": "NO_TERMINAL_INHABITANT"
+            }
+          ],
+          "historical_refs": [
+            {
+              "repository": "ShantiDraconis/M-private",
+              "commit": "c1cf6b73e0787ec441befc3833d02879dcfe17b1",
+              "path": "MPrivate/NS/ThirdCoefficient/ThreeGatePDETargets.lean",
+              "blob": "95a951948cbfac81cf7485e19587f34555c93d66"
+            },
+            {
+              "repository": "ShantiDraconis/M-private",
+              "commit": "c1cf6b73e0787ec441befc3833d02879dcfe17b1",
+              "path": "MPrivate/NS/ThirdCoefficient/ThreeGateToG1Flex.lean",
+              "blob": "b1e312eeb4f687c8bb5146ddf4351a65a182a713"
+            },
+            {
+              "repository": "ShantiDraconis/M-private",
+              "commit": "c1cf6b73e0787ec441befc3833d02879dcfe17b1",
+              "path": "MPrivate/NS/ThirdCoefficient/T4ReducedBudget.lean",
+              "blob": "c7f1eaf3b57a5128627436cd32691946f61f8d69"
+            },
+            {
+              "repository": "ShantiDraconis/M-private",
+              "commit": "c1cf6b73e0787ec441befc3833d02879dcfe17b1",
+              "path": "MPrivate/NS/ThirdCoefficient/ActualCrossBudget.lean",
+              "blob": "243b96ea9ba695f8f764780f76f6ac6030226d53"
+            },
+            {
+              "repository": "ShantiDraconis/M-private",
+              "commit": "c1cf6b73e0787ec441befc3833d02879dcfe17b1",
+              "path": "MPrivate/NS/ThirdCoefficient/T1_T12_STATUS.md",
+              "blob": "3b8e90f17c974a193f88cbe9eeefe42ba6b4c77c"
+            }
+          ],
+          "new_files": [
+            {
+              "repository": "ShantiDraconis/M-Core",
+              "path": "atk-kernel/ATK/LCDU/Pointwise.lean",
+              "commit": "23746755674332a316be858d1dd2b4684c6c1235",
+              "blob": "c53e7855d2050efbf4434ce901c23f8b09087e04",
+              "kernel": "NOT_RUN"
+            },
+            {
+              "repository": "ShantiDraconis/M-Core",
+              "path": "atk-kernel/ATK/LCDU/Tests.lean",
+              "commit": "f91a65496e82f08880fdf3ff4102748d4d342022",
+              "blob": "f549318fc6368875e610a4c9c41cb542058bdf88",
+              "kernel": "NOT_RUN"
+            },
+            {
+              "repository": "ShantiDraconis/M-Core",
+              "path": "atk-kernel/gate/run_lcdu.sh",
+              "commit": "35d55519ee7b3aebd9ede5860d4bb46b0cdfe0af",
+              "blob": "cd672e475fc2eca9445458dcbe32b72bbeedf862",
+              "kernel": "NOT_RUN"
+            },
+            {
+              "repository": "ShantiDraconis/M-Core",
+              "path": "atk-kernel/ATK/LCDUTerminalComposition.lean",
+              "commit": "f7e58717fc0384c3c57299f06a5fa8e334959336",
+              "blob": "9491d0cc57f640b264305c8f775fabcd58944911",
+              "kernel": "NOT_RUN"
+            }
+          ],
+          "warning": "Minimal excess quotient is a pointwise diagnostic only, not a non-circular T4 budget. Historical T12 matrix notes previous empty builds; no certification inferred.",
+          "terminal_discharged": false
         }
       }
     },
