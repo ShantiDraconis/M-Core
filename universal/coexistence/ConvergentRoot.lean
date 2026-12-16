@@ -47,7 +47,7 @@ theorem rank_bound (a : Evidence) : rank a ≤ 2 := by
 
 theorem same_rank_join (a b : Evidence)
     (h : rank a = rank (join a b)) : a = join a b := by
-  cases a <;> cases b <;> first | contradiction | decide
+  cases a <;> cases b <;> simp_all [rank, join]
 
 def Accumulative (v : Nat → Evidence) : Prop :=
   ∀ m n, m ≤ n → join (v m) (v n) = v n
@@ -147,7 +147,7 @@ def joint (a b : Bool) : Evidence := embed (entangle a b)
 
 theorem join_eq_t (a b : Evidence) (h : join a b = .t) :
     (a = .u ∨ a = .t) ∧ (b = .u ∨ b = .t) := by
-  cases a <;> cases b <;> first | contradiction | decide
+  cases a <;> cases b <;> simp_all [rank, join]
 
 theorem joint_nonseparable :
     ¬ ∃ f g : Bool → Evidence, ∀ a b, joint a b = join (f a) (g b) := by
