@@ -54,8 +54,7 @@ theorem difference_empty_iff {α : Type} (P Q : α → Prop) :
   classical
   constructor
   · intro h x hx
-    by_contra hn
-    exact h ⟨x, hx, hn⟩
+    exact Classical.byContradiction (fun hn => h ⟨x, hx, hn⟩)
   · intro h ⟨x, hq, hp⟩
     exact hp (h x hq)
 
