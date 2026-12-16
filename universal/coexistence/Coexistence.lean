@@ -241,19 +241,25 @@ theorem integer_add_associative (x y z : IntegerCarrier) :
   lift_associative Int.add Int.add_assoc x y z
 
 -- Bounded temporal semantics over the present and the next k instants.
-def alwaysWithin (v : Nat → State) : Nat → State
-  | 0 => v 0
-  | k+1 => conj (v 0) (alwaysWithin (fun i => v (i+1)) k)
+def alwaysRec : Nat → (Nat → State) → State
+  | 0, v => v 0
+  | k+1, v => conj (v 0) (alwaysRec k (fun i => v (i+1)))
 
-def eventuallyWithin (v : Nat → State) : Nat → State
-  | 0 => v 0
-  | k+1 => disj (v 0) (eventuallyWithin (fun i => v (i+1)) k)
+def alwaysWithin (v : Nat → State) (k : Nat) : State := alwaysRec k v
 
--- Strong bounded until: q must occur within the horizon.
-def untilWithin (p q : Nat → State) : Nat → State
-  | 0 => q 0
-  | k+1 => disj (q 0) (conj (p 0)
-      (untilWithin (fun i => p (i+1)) (fun i => q (i+1)) k))
+def eventuallyRec : Nat → (Nat → State) → State
+  | 0, v => v 0
+  | k+1, v => disj (v 0) (eventuallyRec k (fun i => v (i+1)))
+
+def eventuallyWithin (v : Nat → State) (k : Nat) : State := eventuallyRec k v
+
+-- Strong bounded until.
+def untilRec : Nat → (Nat → State) → (Nat → State) → State
+  | 0, _, q => q 0
+  | k+1, p, q => disj (q 0) (conj (p 0)
+      (untilRec k (fun i => p (i+1)) (fun i => q (i+1)))
+
+def untilWithin (p q : Nat → State) (k : Nat) : State := untilRec k p q
 
 -- Since uses the same recurrence over a history indexed backwards.
 def sinceWithin (p q : Int → State) (t : Int) (k : Nat) : State :=
