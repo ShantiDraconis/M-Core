@@ -30,3 +30,16 @@ import Coexistence
 #print axioms ShantiCoexistence.merge_eq_t
 #print axioms ShantiCoexistence.nonseparable
 #print axioms ShantiCoexistence.internal_structural_witness
+#print axioms ShantiCoexistence.merge_comm
+#print axioms ShantiCoexistence.merge_idem
+#print axioms ShantiCoexistence.merge_absorbs_c
+#print axioms ShantiCoexistence.lift_associative
+#print axioms ShantiCoexistence.transport_binary
+#print axioms ShantiCoexistence.transport_injective
+#print axioms ShantiCoexistence.natural_add_associative
+#print axioms ShantiCoexistence.integer_add_associative
+#print axioms ShantiCoexistence.temporal_duality
+#print axioms ShantiCoexistence.always_constant_c
+#print axioms ShantiCoexistence.eventually_constant_c
+#print axioms ShantiCoexistence.until_immediate
+#print axioms ShantiCoexistence.since_immediate
