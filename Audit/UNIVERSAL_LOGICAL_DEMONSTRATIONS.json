@@ -319,7 +319,7 @@
       "previous_logic": [
         "SATInternalClosure"
       ],
-      "proof_body": null,
+      "proof_body": "theorem sat_internal_closure_implies_p_ne_np\n    (C : SATInternalClosure) :\n    PneqNP := by\n  have hFail : UniversalFailure (SATBits C.encoding) :=\n    failure_generator_implies_universal_failure C.fail_generator\n  exact target_failure_implies_p_ne_np C.sat_in_np hFail",
       "inference_steps": [
         {
           "rule": "CONDITIONAL_APPLICATION",
@@ -344,9 +344,16 @@
       "backward_paths": [
         "SATInternalClosure"
       ],
-      "transversal_paths": [],
+      "transversal_paths": [
+        {
+          "target": "ROUTE-03",
+          "status": "SHARED_UNIVERSAL_FAILURE_PREMISE_NOT_DISCHARGED"
+        }
+      ],
       "missing_logic": [
-        "SATInternalClosure"
+        "CircuitBitEncoding",
+        "InNP (SATBits encoding)",
+        "FailureGenerator (SATBits encoding)"
       ],
       "completion_candidates": [],
       "negative_proofs": [],
@@ -358,16 +365,24 @@
         "path": "FINAL_ROOT.json",
         "json_pointer": "/conditional_routes/4",
         "historical_theorem_commit": "9baa089b551d724d10874de66fcc3770067f208a",
-        "source_record": "FINAL_ROOT/COND-TERM-05.json"
+        "source_record": "FINAL_ROOT/COND-TERM-05.json",
+        "recovered_source": {
+          "repository": "ShantiDraconis/m-core-p-vs-np",
+          "commit_sha": "9baa089b551d724d10874de66fcc3770067f208a",
+          "blob_sha": "10df41e32aaa8b08f650b8d76b8a85db0ef7afc4",
+          "path": "lean/MCore/Real/CanonicalSATBoundary.lean",
+          "line_start": 58,
+          "line_end": 63
+        }
       },
       "final_root_paths": [
         "O4",
         "FINAL_ROOT"
       ],
       "verification": {
-        "logical_status": "HISTORICAL_CONDITIONAL_PREMISES_NOT_DISCHARGED",
-        "kernel_status": "HISTORICAL_REPORTED_NOT_REEXECUTED",
-        "proof_body_status": "PENDING_RECOVERY"
+        "logical_status": "CONDITIONAL_TRANSPORT_NOT_TERMINAL",
+        "kernel_status": "NOT_REEXECUTED",
+        "proof_body_status": "RECOVERED_BLOB_MATCH"
       }
     },
     {
@@ -382,7 +397,7 @@
       "previous_logic": [
         "FailureGenerator language"
       ],
-      "proof_body": null,
+      "proof_body": "theorem failure_generator_implies_universal_failure\n    {language : BitLanguage}\n    (G : FailureGenerator language) :\n    UniversalFailure language := by\n  intro candidate\n  exact ⟨G.counterexample candidate, G.fails candidate⟩",
       "inference_steps": [
         {
           "rule": "CONDITIONAL_APPLICATION",
@@ -407,9 +422,14 @@
       "backward_paths": [
         "FailureGenerator language"
       ],
-      "transversal_paths": [],
+      "transversal_paths": [
+        {
+          "target": "ROUTE-03",
+          "status": "SHARED_UNIVERSAL_FAILURE_PREMISE_NOT_DISCHARGED"
+        }
+      ],
       "missing_logic": [
-        "FailureGenerator language"
+        "FailureGenerator language; equivalent to UniversalFailure via Classical.choose"
       ],
       "completion_candidates": [],
       "negative_proofs": [],
@@ -421,16 +441,24 @@
         "path": "FINAL_ROOT.json",
         "json_pointer": "/conditional_routes/5",
         "historical_theorem_commit": "9baa089b551d724d10874de66fcc3770067f208a",
-        "source_record": "FINAL_ROOT/COND-TERM-06.json"
+        "source_record": "FINAL_ROOT/COND-TERM-06.json",
+        "recovered_source": {
+          "repository": "ShantiDraconis/m-core-p-vs-np",
+          "commit_sha": "9baa089b551d724d10874de66fcc3770067f208a",
+          "blob_sha": "e2c29e2b8311b64b34b4531ee3c425d9c1f0d091",
+          "path": "lean/MCore/Real/FailProofAllGaps.lean",
+          "line_start": 17,
+          "line_end": 22
+        }
       },
       "final_root_paths": [
         "O4",
         "FINAL_ROOT"
       ],
       "verification": {
-        "logical_status": "HISTORICAL_CONDITIONAL_PREMISES_NOT_DISCHARGED",
-        "kernel_status": "HISTORICAL_REPORTED_NOT_REEXECUTED",
-        "proof_body_status": "PENDING_RECOVERY"
+        "logical_status": "CONDITIONAL_TRANSPORT_NOT_TERMINAL",
+        "kernel_status": "NOT_REEXECUTED",
+        "proof_body_status": "RECOVERED_BLOB_MATCH"
       }
     },
     {
@@ -445,7 +473,7 @@
       "previous_logic": [
         "MinimalSeparationInhabitant"
       ],
-      "proof_body": null,
+      "proof_body": "theorem minimalSeparationInhabitant_closes\n    (h : MinimalSeparationInhabitant) :\n    PneqNP :=\n  target_failure_implies_p_ne_np h.1 h.2",
       "inference_steps": [
         {
           "rule": "CONDITIONAL_APPLICATION",
@@ -470,9 +498,15 @@
       "backward_paths": [
         "MinimalSeparationInhabitant"
       ],
-      "transversal_paths": [],
+      "transversal_paths": [
+        {
+          "target": "ROUTE-03",
+          "status": "SHARED_UNIVERSAL_FAILURE_PREMISE_NOT_DISCHARGED"
+        }
+      ],
       "missing_logic": [
-        "MinimalSeparationInhabitant"
+        "InNP (SATBits circuitBitEncoding)",
+        "UniversalFailure (SATBits circuitBitEncoding)"
       ],
       "completion_candidates": [],
       "negative_proofs": [],
@@ -484,16 +518,24 @@
         "path": "FINAL_ROOT.json",
         "json_pointer": "/conditional_routes/6",
         "historical_theorem_commit": "9baa089b551d724d10874de66fcc3770067f208a",
-        "source_record": "FINAL_ROOT/COND-TERM-07.json"
+        "source_record": "FINAL_ROOT/COND-TERM-07.json",
+        "recovered_source": {
+          "repository": "ShantiDraconis/m-core-p-vs-np",
+          "commit_sha": "9baa089b551d724d10874de66fcc3770067f208a",
+          "blob_sha": "79aafb81f96950d76d6fd8ca33d9d4e389f8df7d",
+          "path": "lean/MCore/MinimalInhabitant.lean",
+          "line_start": 19,
+          "line_end": 22
+        }
       },
       "final_root_paths": [
         "O4",
         "FINAL_ROOT"
       ],
       "verification": {
-        "logical_status": "HISTORICAL_CONDITIONAL_PREMISES_NOT_DISCHARGED",
-        "kernel_status": "HISTORICAL_REPORTED_NOT_REEXECUTED",
-        "proof_body_status": "PENDING_RECOVERY"
+        "logical_status": "CONDITIONAL_TRANSPORT_NOT_TERMINAL",
+        "kernel_status": "NOT_REEXECUTED",
+        "proof_body_status": "RECOVERED_BLOB_MATCH"
       }
     },
     {
@@ -1734,7 +1776,7 @@
   "coverage": {
     "conditional_routes": 19,
     "terminal_obligations": 14,
-    "full_proof_bodies": 4
+    "full_proof_bodies": 7
   },
   "policy": {
     "backward_navigation_not_reverse_implication": true,
