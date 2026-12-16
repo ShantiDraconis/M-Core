@@ -272,8 +272,7 @@ theorem temporal_duality (v : Nat → State) (k : Nat) :
   | zero => rfl
   | succ k ih =>
     change neg (conj (v 0) (alwaysWithin (fun i => v (i+1)) k)) = disj (neg (v 0)) (eventuallyWithin (fun i => neg (v (i+1))) k)
-    rw [de_morgan]
-    exact congrArg (disj (neg (v 0))) (ih (fun i => v (i+1)))
+    exact (de_morgan _ _).trans (congrArg (disj (neg (v 0))) (ih (fun i => v (i+1))))
 
 theorem always_constant_c (k : Nat) :
     alwaysWithin (fun _ => .c) k = .c := by
@@ -289,13 +288,12 @@ theorem eventually_constant_c (k : Nat) :
   | zero => rfl
   | succ k ih =>
     change disj .c (eventuallyWithin (fun _ => .c) k) = .c
-    rw [ih]
-    rfl
+    rw [ih] <;> rfl
 
 theorem until_immediate (p q : Nat → State) :
     untilWithin p q 0 = q 0 := rfl
 
 theorem since_immediate (p q : Int → State) (t : Int) :
-    sinceWithin p q t 0 = q t := by simp [sinceWithin, untilWithin]
+    sinceWithin p q t 0 = q t := by simp [sinceWithin, untilWithin, untilRec]
 
 end ShantiCoexistence
