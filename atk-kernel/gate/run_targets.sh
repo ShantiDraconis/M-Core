@@ -304,6 +304,15 @@ for step in "${STEPS[@]}"; do
       check_pin "individual pin changed"
     done ;;
     terminal01) fail "External RH witness prohibited by internal-only terminal policy" ;;
+    rhgrambound) prepare
+      lake build ATK.RHInternalGramBound || fail "RH Gram bound build failed"
+      check_pin "RH Gram pin changed"
+      lake env lean ATK/RHInternalGramBound.lean >"$OUT/rhgrambound.log" 2>&1 || { cat "$OUT/rhgrambound.log"; fail "RH Gram audit failed"; }
+      cat "$OUT/rhgrambound.log"
+      printf '%s\n' ATK.RHInternalGramBound.uniform_iff_gram ATK.RHInternalGramBound.finite_prefix >"$OUT/rhgrambound.expected"
+      python3 gate/check_gate.py "$OUT/rhgrambound.log" "$OUT/rhgrambound.expected" || fail "RH Gram axioms rejected"
+      echo "RH_GRAM_REDUCTION_PASS uniform_bound_proved=false"
+      ;;
     terminal01internalroute) prepare
       lake build ATK.BaezDuarteBridge || fail "internal RH route build failed"
       check_pin "internal RH pin changed"

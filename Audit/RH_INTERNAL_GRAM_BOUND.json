@@ -1,0 +1,58 @@
+{
+  "id": "RH_INTERNAL_GRAM_BOUND",
+  "status": "OPEN_CORE",
+  "external_proof_allowed": false,
+  "source_pointers": [
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "4501cd1aa94699a2a11febf9f119a7601f1264e2",
+      "blob": "e5ae173e2a05f98f27c2af69efb012cefb804ac0",
+      "arquivo": "atk-kernel/ATK/Conditional/Riemann.lean",
+      "linha": 53,
+      "trecho_exato": "def UniformLogBound : Prop :=\n  ∃ K : ℝ, ∀ N : ℕ, DN N ≤ K / Real.log ((N : ℝ) + 2)"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "4501cd1aa94699a2a11febf9f119a7601f1264e2",
+      "blob": "69525c3fd564fb94b860f1578920788a5baa776b",
+      "arquivo": "atk-kernel/ATK/GramBaezDuarte.lean",
+      "linha": 307,
+      "trecho_exato": "theorem DN_eq_gram (N : ℕ) : DN N = 1 - b N ⬝ᵥ ((G N)⁻¹ *ᵥ b N) := by\n  have hcs : (gram ip (rhoL N)).mulVec ((G N)⁻¹ *ᵥ b N) = bvec ip (rhoL N) chiL := by"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "4501cd1aa94699a2a11febf9f119a7601f1264e2",
+      "blob": "69525c3fd564fb94b860f1578920788a5baa776b",
+      "arquivo": "atk-kernel/ATK/GramBaezDuarte.lean",
+      "linha": 299,
+      "trecho_exato": "theorem DN_attained (N : ℕ) : DN N = residualSq N ((G N)⁻¹ *ᵥ b N) := by"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "4501cd1aa94699a2a11febf9f119a7601f1264e2",
+      "blob": "52406318e62e41c534617ba7de314ccd49e003c1",
+      "arquivo": "atk-kernel/ATK/RiemannConcrete.lean",
+      "linha": 67,
+      "trecho_exato": "theorem DN_le_one (N : ℕ) : DN N ≤ 1 := (DN_le_DN_zero N).trans DN_zero_le_one"
+    }
+  ],
+  "exact_target": "∃ K : ℝ, ∀ N : ℕ, DN N ≤ K / Real.log ((N : ℝ) + 2)",
+  "canonical_candidate": "sup_N (Real.log (N + 2) * DN N); finite existence not proved",
+  "finite_prefix": {
+    "constant": "Real.log ((M : ℝ) + 2)",
+    "scope": "∀ N ≤ M; not uniform in M",
+    "status": "LEAN_PREPARED_NOT_EXECUTED"
+  },
+  "gram_reduction": {
+    "target": "∃ K : ℝ, ∀ N : ℕ, 1 - b N ⬝ᵥ ((G N)⁻¹ *ᵥ b N) ≤ K / Real.log ((N : ℝ) + 2)",
+    "status": "LEAN_PREPARED_NOT_EXECUTED"
+  },
+  "proof_module": "atk-kernel/ATK/RHInternalGramBound.lean",
+  "kernel_status": "NOT_EXECUTED",
+  "terminal_verified": false,
+  "unresolved": "Boundedness of the weighted optimal residual over all N; no finite constant proved"
+}
