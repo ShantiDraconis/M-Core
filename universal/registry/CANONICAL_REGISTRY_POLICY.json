@@ -52,5 +52,26 @@
     "certificate_verified"
   ],
   "closure_rule": "ALL_TERMINAL_CONTROLS_TRUE_AND_ALL_TARGETS_VERIFIED",
-  "document_indexes_are_not_canonical_objects": true
+  "document_indexes_are_not_canonical_objects": true,
+  "pointer_mode": {
+    "required": [
+      "id",
+      "repo",
+      "branch",
+      "commit",
+      "blob",
+      "arquivo",
+      "linha",
+      "trecho_exato"
+    ],
+    "unresolved": {
+      "resultado": "TO_RECOVER",
+      "required": [
+        "procurou_em"
+      ]
+    },
+    "exact_source": "git show <commit>:<path>",
+    "no_unverified_promotion": true,
+    "empty_values": "explicit unresolved evidence; preserve meaningful empty collections and typed booleans"
+  }
 }
