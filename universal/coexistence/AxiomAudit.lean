@@ -1,3 +1,4 @@
+import ConvergentRoot
 import UniversalSets
 import Coexistence
 import Interface_ExactTruncation
@@ -96,3 +97,23 @@ import Interface_ShantiDraconis
 #print axioms ShantiCoexistence.UniversalSets.equivalence_membership
 #print axioms ShantiCoexistence.UniversalSets.difference_empty_iff
 #print axioms ShantiCoexistence.UniversalSets.beal_empty_iff
+
+#print axioms ShantiCoexistence.Convergent.join_assoc
+#print axioms ShantiCoexistence.Convergent.join_comm
+#print axioms ShantiCoexistence.Convergent.join_idem
+#print axioms ShantiCoexistence.Convergent.embed_merge
+#print axioms ShantiCoexistence.Convergent.unknown_distinct
+#print axioms ShantiCoexistence.Convergent.rank_monotone
+#print axioms ShantiCoexistence.Convergent.rank_bound
+#print axioms ShantiCoexistence.Convergent.same_rank_join
+#print axioms ShantiCoexistence.Convergent.accumulation_stabilizes
+#print axioms ShantiCoexistence.Convergent.limit_unique
+#print axioms ShantiCoexistence.Convergent.conflict_never_promoted
+#print axioms ShantiCoexistence.Convergent.unknown_never_promoted
+#print axioms ShantiCoexistence.Convergent.proven_gate
+#print axioms ShantiCoexistence.Convergent.refuted_gate
+#print axioms ShantiCoexistence.Convergent.witnesses_incompatible
+#print axioms ShantiCoexistence.Convergent.obstruction_duality
+#print axioms ShantiCoexistence.Convergent.join_eq_t
+#print axioms ShantiCoexistence.Convergent.joint_nonseparable
+#print axioms ShantiCoexistence.Convergent.convergent_internal_root
