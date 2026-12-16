@@ -1,3 +1,4 @@
+import ComplementaryRoot
 import ConvergentRoot
 import UniversalSets
 import Coexistence
@@ -117,3 +118,22 @@ import Interface_ShantiDraconis
 #print axioms ShantiCoexistence.Convergent.join_eq_t
 #print axioms ShantiCoexistence.Convergent.joint_nonseparable
 #print axioms ShantiCoexistence.Convergent.convergent_internal_root
+
+#print axioms ShantiCoexistence.Complementary.complement_involution
+#print axioms ShantiCoexistence.Complementary.complement_union
+#print axioms ShantiCoexistence.Complementary.complement_intersection
+#print axioms ShantiCoexistence.Complementary.complement_liminf
+#print axioms ShantiCoexistence.Complementary.complement_limsup
+#print axioms ShantiCoexistence.Complementary.transport_complement
+#print axioms ShantiCoexistence.Complementary.triple_exact
+#print axioms ShantiCoexistence.Complementary.triple_complement
+#print axioms ShantiCoexistence.Complementary.universal_pullback
+#print axioms ShantiCoexistence.Complementary.universal_pushforward
+#print axioms ShantiCoexistence.Complementary.obstruction_pushforward
+#print axioms ShantiCoexistence.Complementary.obstruction_pullback
+#print axioms ShantiCoexistence.Complementary.coverage_necessary_example
+#print axioms ShantiCoexistence.Complementary.swap_involution
+#print axioms ShantiCoexistence.Complementary.swap_join
+#print axioms ShantiCoexistence.Complementary.swap_stabilizes
+#print axioms ShantiCoexistence.Complementary.complementary_joint_nonseparable
+#print axioms ShantiCoexistence.Complementary.complementary_root
