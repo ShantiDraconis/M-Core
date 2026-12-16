@@ -83,7 +83,53 @@
         "first_unproved_premise": "For the concrete generators, either a finite d_j=0 or the relative capture partial sums diverge. No independent arithmetic proof supplied.",
         "kernel": "NOT_RUN",
         "transitive_axioms": "NOT_AUDITED",
-        "terminal_discharged": false
+        "terminal_discharged": false,
+        "additional_reductions": [
+          {
+            "id": "RH_RAW_RHO_INDEPENDENCE_AE",
+            "status": "PAPER_PROOF_NOT_KERNEL_CHECKED",
+            "statement": "For each N, the raw generators rho_k(t)=fract(1/(kt)), 1<=k<=N, are linearly independent in real L2((0,infty),dt).",
+            "proof": [
+              "The functions are square integrable by the bounds 0<=rho_k<=1 on (0,1] and rho_k<=1/t for t>1.",
+              "If a finite linear combination vanishes a.e., it vanishes identically on every open continuity interval, since a continuous function vanishing a.e. on an interval is zero there.",
+              "At t=1/m, m=1,...,N, the right limit minus left limit of rho_k is 1 if k divides m, and 0 otherwise. There are only finitely many discontinuities in a neighborhood of each such point, so both one-sided limits of the combination are zero.",
+              "Thus sum_{k|m,k<=N} c_k=0; induction on m gives c_m=0. Consequently the Gram matrix is positive definite."
+            ],
+            "sources": [
+              {
+                "repository": "ShantiDraconis/M-Core",
+                "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+                "path": "atk-kernel/ATK/RhoIndependente.lean",
+                "blob": "0ff8ddfc59bba552fa7ef9d4dcb36befb6adf37d",
+                "scope": "Related modified pointwise family only; not an L2 proof of the raw family"
+              },
+              {
+                "repository": "ShantiDraconis/M-Core",
+                "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+                "path": "atk-kernel/ATK/Conditional/Riemann.lean",
+                "blob": "e5ae173e2a05f98f27c2af69efb012cefb804ac0",
+                "lines": [
+                  33,
+                  43
+                ]
+              }
+            ]
+          },
+          {
+            "id": "RH_SCHUR_CAPTURE",
+            "status": "PAPER_PROOF_NOT_KERNEL_CHECKED",
+            "statement": "For 1<=N<M, partition the concrete Gram matrix into G_N,B,B^T,C and chi correlations into b_old,b_new. Then S=C-B^T G_N^{-1}B is positive definite, u=b_new-B^T G_N^{-1}b_old, and D_N-D_M=u^T S^{-1}u.",
+            "proof": [
+              "Minimize the quadratic 1-2b^Tc+c^TG_Mc over old coefficients with new coefficients y fixed. The minimizing old vector is G_N^{-1}(b_old-By).",
+              "Substitution yields D_N-2u^Ty+y^TSy. Positive definiteness of S follows by testing G_M on (-G_N^{-1}By,y) for y nonzero.",
+              "Minimize at y=S^{-1}u to obtain the identity.",
+              "The spectral inequality gives u^TS^{-1}u >= ||u||^2/lambda_max(S)."
+            ],
+            "open_premise": "For M=N_j^2 and N_j=N0^(2^j), establish ||u||^2 >= c D_(N_j) lambda_max(S)/(j+1) eventually for some c>0, or prove another sufficient accumulated capture bound.",
+            "kernel": "NOT_RUN",
+            "terminal_discharged": false
+          }
+        ]
       }
     },
     {
