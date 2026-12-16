@@ -266,19 +266,25 @@ theorem temporal_duality (v : Nat → State) (k : Nat) :
   | zero => rfl
   | succ k ih =>
     simp only [alwaysWithin, eventuallyWithin, de_morgan]
-    rw [ih]
+    exact congrArg (disj (neg (v 0))) (ih (fun i => v (i+1)))
 
 theorem always_constant_c (k : Nat) :
     alwaysWithin (fun _ => .c) k = .c := by
   induction k with
   | zero => rfl
-  | succ k ih => simp only [alwaysWithin, ih, conj]
+  | succ k ih =>
+    change conj .c (alwaysWithin (fun _ => .c) k) = .c
+    rw [ih]
+    rfl
 
 theorem eventually_constant_c (k : Nat) :
     eventuallyWithin (fun _ => .c) k = .c := by
   induction k with
   | zero => rfl
-  | succ k ih => simp only [eventuallyWithin, ih, disj]
+  | succ k ih =>
+    change disj .c (eventuallyWithin (fun _ => .c) k) = .c
+    rw [ih]
+    rfl
 
 theorem until_immediate (p q : Nat → State) :
     untilWithin p q 0 = q 0 := rfl
