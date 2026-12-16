@@ -16,10 +16,13 @@ theorem uniform_iff_gram :
 /-- An explicit prefix constant; it is not a uniform asymptotic bound. -/
 theorem finite_prefix (M N : ℕ) (hNM : N ≤ M) :
     DN N ≤ Real.log ((M : ℝ) + 2) / Real.log ((N : ℝ) + 2) := by
-  have hp : 0 < Real.log ((N : ℝ) + 2) := Real.log_pos (by positivity)
+  have hp : 0 < Real.log ((N : ℝ) + 2) := Real.log_pos (by have h : (0 : ℝ) ≤ (N : ℝ) := Nat.cast_nonneg N; linarith)
   have hcast : (N : ℝ) ≤ (M : ℝ) := by exact_mod_cast hNM
   have hl : Real.log ((N : ℝ) + 2) ≤ Real.log ((M : ℝ) + 2) :=
-    Real.strictMonoOn_log.monotoneOn (by positivity) (by positivity) (by linarith)
+    Real.strictMonoOn_log.monotoneOn
+      (show (N : ℝ) + 2 ∈ Set.Ioi (0 : ℝ) from Set.mem_Ioi.mpr (by have h : (0 : ℝ) ≤ (N : ℝ) := Nat.cast_nonneg N; linarith))
+      (show (M : ℝ) + 2 ∈ Set.Ioi (0 : ℝ) from Set.mem_Ioi.mpr (by have h : (0 : ℝ) ≤ (M : ℝ) := Nat.cast_nonneg M; linarith))
+      (by linarith)
   calc
     DN N ≤ 1 := ATK.RiemannConcrete.DN_le_one N
     _ ≤ Real.log ((M : ℝ) + 2) / Real.log ((N : ℝ) + 2) := (le_div_iff₀ hp).2 (by simpa using hl)
