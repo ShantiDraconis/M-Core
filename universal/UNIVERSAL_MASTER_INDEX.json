@@ -2860,19 +2860,31 @@
           "path": "Audit/RH_INTERNAL_GRAM_BOUND.json",
           "module": "atk-kernel/ATK/RHInternalGramBound.lean",
           "runner_mode": "rhgrambound",
-          "status": "PATCHED_RETEST_REQUIRED"
+          "status": "FORMAL_REDUCTION_PASS"
         },
         "gain_route": {
           "path": "Audit/RH_INTERNAL_GAIN_ROUTE.json",
           "status": "OPEN_CORE"
+        },
+        "internal_route_audit": {
+          "path": "Audit/RH_INTERNAL_KERNEL_RUN_20261216.json",
+          "status": "CONDITIONAL_PASS",
+          "terminal_verified": false
         }
       },
       "BSD_modularity": {
         "path": "Audit/TERMINAL_ROUTE_BSD_O7_MODULARIDADE.json",
-        "status": "CONDITIONAL_NOT_KERNEL_VERIFIED_AT_THIS_PIN",
+        "status": "CONDITIONAL_ROUTE_KERNEL_PASS_PREMISE_OPEN",
         "runner_mode": "terminal06route",
         "audit_target": "atk-kernel/gate/terminal/TERM06Route.lean"
       }
+    },
+    "internal_terminal_atlas_links": {
+      "gram": "Audit/RH_INTERNAL_GRAM_BOUND.json",
+      "gain": "Audit/RH_INTERNAL_GAIN_ROUTE.json",
+      "policy": "Audit/RH_INTERNAL_TERMINAL_POLICY.json",
+      "kernel": "Audit/RH_INTERNAL_KERNEL_RUN_20261216.json",
+      "bsd": "Audit/TERMINAL_ROUTE_BSD_O7_MODULARIDADE.json"
     }
   },
   "branch_source_references": [
