@@ -154,3 +154,44 @@ theorem finite_internal_root :
 #print axioms non_explosion_witness
 
 end ShantiCoexistence
+
+namespace ShantiCoexistence
+
+def transport {A B : Type} (f : A → B) (x : Carrier A) : Carrier B :=
+  (f x.1, x.2)
+
+theorem transport_state {A B : Type} (f : A → B) (x : Carrier A) :
+    (transport f x).2 = x.2 := rfl
+
+theorem transport_comp {A B D : Type} (f : A → B) (g : B → D) (x : Carrier A) :
+    transport g (transport f x) = transport (g ∘ f) x := rfl
+
+def Separable {A B : Type} (e : A → B → State) : Prop :=
+  ∃ f : A → State, ∃ g : B → State, ∀ a b, e a b = merge (f a) (g b)
+
+def entangle (a b : Bool) : State := if a = b then .t else .f
+
+theorem merge_eq_t (a b : State) : merge a b = .t → a = .t ∧ b = .t := by
+  cases a <;> cases b <;> decide
+
+theorem nonseparable : ¬ Separable entangle := by
+  intro h
+  obtain ⟨f, g, h⟩ := h
+  have h0 : merge (f false) (g false) = .t := (h false false).symm
+  have h1 : merge (f true) (g true) = .t := (h true true).symm
+  have hf := (merge_eq_t _ _ h0).1
+  have hg := (merge_eq_t _ _ h1).2
+  have hx := h false true
+  rw [hf, hg] at hx
+  contradiction
+
+theorem internal_structural_witness :
+    (∀ x : State, produce (supports x).1 (supports x).2 = some x) ∧
+    (∀ x : Carrier Nat, (transport Int.ofNat x).2 = x.2) ∧
+    (¬ Separable entangle) ∧
+    (∀ p, researchState p = .c) :=
+  ⟨producer_roundtrip, transport_state Int.ofNat, nonseparable, all_frontiers_coexistent⟩
+
+#print axioms internal_structural_witness
+
+end ShantiCoexistence
