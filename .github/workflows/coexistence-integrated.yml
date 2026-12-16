@@ -1,0 +1,44 @@
+name: Coexistence integrated diagnostics
+on:
+  push:
+    branches: [universal-lake-build]
+    paths:
+      - '.github/workflows/coexistence-integrated.yml'
+      - 'universal/coexistence/**'
+  workflow_dispatch:
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: universal/coexistence
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan.sh
+          sh /tmp/elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Clean build
+        run: |
+          set -o pipefail
+          lean --version
+          lake clean
+          lake build 2>&1 | tee build.log
+      - name: Axiom audit
+        run: |
+          set -o pipefail
+          lake env lean AxiomAudit.lean 2>&1 | tee axioms.log
+          test "$(grep -Ec 'does not depend on any axioms|depends on axioms:' axioms.log)" -eq 73
+          ! grep -E 'sorryAx|declaration uses .sorry.' axioms.log
+          python3 - <<'PY'
+          import re
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          for group in re.findall(r'depends on axioms:\s*\[([^\]]*)\]',open('axioms.log').read()):
+              assert set(map(str.strip,group.split(','))) <= allowed, group
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kernel-logs-${{ github.sha }}
+          path: universal/coexistence/*.log
