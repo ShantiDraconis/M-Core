@@ -1,0 +1,325 @@
+{
+  "schema": "pi-structural-atlas-v1",
+  "source": {
+    "dataset": "pi-integrated-v9",
+    "blocks": 2048,
+    "quartets": 637528064,
+    "scope": "within-block overlapping windows; continuity not audited"
+  },
+  "classes": [
+    {
+      "id": "E01",
+      "name": "constant",
+      "count": 637298,
+      "uniform_types": 10
+    },
+    {
+      "id": "E02",
+      "name": "palindrome",
+      "count": 6379006,
+      "uniform_types": 100
+    },
+    {
+      "id": "E03",
+      "name": "alternating",
+      "count": 5735568,
+      "uniform_types": 90
+    },
+    {
+      "id": "E04",
+      "name": "strictIncreasing",
+      "count": 13388282,
+      "uniform_types": 210
+    },
+    {
+      "id": "E05",
+      "name": "strictDecreasing",
+      "count": 13389176,
+      "uniform_types": 210
+    },
+    {
+      "id": "E06",
+      "name": "arithmetic",
+      "count": 2167191,
+      "uniform_types": 34
+    },
+    {
+      "id": "E07",
+      "name": "modular",
+      "count": 6373744,
+      "uniform_types": 100
+    },
+    {
+      "id": "E08",
+      "name": "antiPalindrome",
+      "count": 6375702,
+      "uniform_types": 100
+    },
+    {
+      "id": "E09",
+      "name": "balanced",
+      "count": 42714545,
+      "uniform_types": 670
+    },
+    {
+      "id": "E10",
+      "name": "equalHalves",
+      "count": 42704176,
+      "uniform_types": 670
+    },
+    {
+      "id": "E11",
+      "name": "permutation",
+      "count": 12114574,
+      "uniform_types": 190
+    },
+    {
+      "id": "E12",
+      "name": "allDistinct",
+      "count": 321310879,
+      "uniform_types": 5040
+    },
+    {
+      "id": "E13",
+      "name": "allEven",
+      "count": 39853273,
+      "uniform_types": 625
+    },
+    {
+      "id": "E14",
+      "name": "allOdd",
+      "count": 39850526,
+      "uniform_types": 625
+    },
+    {
+      "id": "E15",
+      "name": "parityAlternating",
+      "count": 79670933,
+      "uniform_types": 1250
+    },
+    {
+      "id": "E16",
+      "name": "fibonacciMod",
+      "count": 6372880,
+      "uniform_types": 100
+    },
+    {
+      "id": "E17",
+      "name": "zeroSumMod",
+      "count": 63752585,
+      "uniform_types": 1000
+    },
+    {
+      "id": "E18",
+      "name": "containsZero",
+      "count": 219215361,
+      "uniform_types": 3439
+    },
+    {
+      "id": "E19",
+      "name": "exactlyTwoSymbols",
+      "count": 40167601,
+      "uniform_types": 630
+    },
+    {
+      "id": "E20",
+      "name": "exactlyThreeSymbols",
+      "count": 275412286,
+      "uniform_types": 4320
+    }
+  ],
+  "gate": {
+    "path": "Audit/TERMINAL_OBLIGATION_GATE.json",
+    "blob": "49f892a19ad08fe9d7e1335522fd0004a15478e2"
+  },
+  "routes": [
+    {
+      "field": "rh",
+      "type": "RH.produtor",
+      "certificate": {
+        "id": "CERT-TERM-01",
+        "path": "FINAL_ROOT/CERT-TERM-01.json"
+      },
+      "method": "spectral cancellation",
+      "missing_bridge": "Prove a bridge from digit observables to the genuine zeta zero criterion; no such bridge established",
+      "status": "ANALOGY_ONLY",
+      "terminal_discharged": false
+    },
+    {
+      "field": "beal",
+      "type": "Beal.produtor",
+      "certificate": {
+        "id": "CERT-TERM-02",
+        "path": "FINAL_ROOT/CERT-TERM-02.json"
+      },
+      "method": "modular exclusion",
+      "missing_bridge": "Prove uniform exclusion for genuine coprime exponential Diophantine solutions",
+      "status": "ANALOGY_ONLY",
+      "terminal_discharged": false
+    },
+    {
+      "field": "nsB3",
+      "type": "NS.ponteB3 ATK.LigacaoNS.modeloNS",
+      "certificate": {
+        "id": "CERT-TERM-03",
+        "path": "FINAL_ROOT/CERT-TERM-03.json"
+      },
+      "method": "energy decomposition",
+      "missing_bridge": "Reuse existing bridge only after compatibility audit",
+      "status": "ANALOGY_ONLY",
+      "terminal_discharged": false
+    },
+    {
+      "field": "nsO3",
+      "type": "NS.produtorO3 ATK.LigacaoNS.modeloNS",
+      "certificate": {
+        "id": "CERT-TERM-04",
+        "path": "FINAL_ROOT/CERT-TERM-04.json"
+      },
+      "method": "multiscale energy",
+      "missing_bridge": "Prove PDE a priori bound controlling actual nonlinear transfer",
+      "status": "ANALOGY_ONLY",
+      "terminal_discharged": false
+    },
+    {
+      "field": "pnp",
+      "type": "PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+      "certificate": {
+        "id": "CERT-TERM-05",
+        "path": "FINAL_ROOT/CERT-TERM-05.json"
+      },
+      "method": "compression and finite automata",
+      "missing_bridge": "Prove worst-case complexity lower bound for SAT, not digit prediction",
+      "status": "ANALOGY_ONLY",
+      "terminal_discharged": false
+    },
+    {
+      "field": "modularidade",
+      "type": "ATK.LigacaoBSD.Modularidade",
+      "certificate": {
+        "id": "CERT-TERM-06",
+        "path": "FINAL_ROOT/CERT-TERM-06.json"
+      },
+      "method": "modular invariants",
+      "missing_bridge": "Establish actual elliptic curve modularity interface",
+      "status": "ANALOGY_ONLY",
+      "terminal_discharged": false
+    },
+    {
+      "field": "mordellWeil",
+      "type": "ATK.LigacaoBSD.MordellWeil",
+      "certificate": {
+        "id": "CERT-TERM-07",
+        "path": "FINAL_ROOT/CERT-TERM-07.json"
+      },
+      "method": "finite generation",
+      "missing_bridge": "Audit existing bridge; digit patterns do not imply finite generation",
+      "status": "ANALOGY_ONLY",
+      "terminal_discharged": false
+    },
+    {
+      "field": "bsdB6",
+      "type": "BSD.ponteB6 ATK.BSDRefinada.modeloCompleto",
+      "certificate": {
+        "id": "CERT-TERM-08",
+        "path": "FINAL_ROOT/CERT-TERM-08.json"
+      },
+      "method": "rank and kernel",
+      "missing_bridge": "Prove exact arithmetic-analytic bridge",
+      "status": "ANALOGY_ONLY",
+      "terminal_discharged": false
+    },
+    {
+      "field": "bsdO6",
+      "type": "BSD.produtorO6 ATK.BSDRefinada.modeloCompleto",
+      "certificate": {
+        "id": "CERT-TERM-09",
+        "path": "FINAL_ROOT/CERT-TERM-09.json"
+      },
+      "method": "spectral nonvanishing",
+      "missing_bridge": "Prove genuine L-function order of vanishing equals rank",
+      "status": "ANALOGY_ONLY",
+      "terminal_discharged": false
+    },
+    {
+      "field": "bsdO7",
+      "type": "BSD.produtorO7 ATK.BSDRefinada.modeloCompleto",
+      "certificate": {
+        "id": "CERT-TERM-10",
+        "path": "FINAL_ROOT/CERT-TERM-10.json"
+      },
+      "method": "arithmetic invariants",
+      "missing_bridge": "Prove exact refined leading coefficient identity",
+      "status": "ANALOGY_ONLY",
+      "terminal_discharged": false
+    },
+    {
+      "field": "hodgeB5",
+      "type": "Hodge.ponteB5 H",
+      "certificate": {
+        "id": "CERT-TERM-11",
+        "path": "FINAL_ROOT/CERT-TERM-11.json"
+      },
+      "method": "invariant subspaces",
+      "missing_bridge": "Prove bridge to rational Hodge classes",
+      "status": "ANALOGY_ONLY",
+      "terminal_discharged": false
+    },
+    {
+      "field": "hodgeO5",
+      "type": "Hodge.produtorO5 H",
+      "certificate": {
+        "id": "CERT-TERM-12",
+        "path": "FINAL_ROOT/CERT-TERM-12.json"
+      },
+      "method": "decomposition",
+      "missing_bridge": "Construct algebraic cycles representing genuine Hodge classes",
+      "status": "ANALOGY_ONLY",
+      "terminal_discharged": false
+    },
+    {
+      "field": "ymB7",
+      "type": "YM.ponteB7 Y",
+      "certificate": {
+        "id": "CERT-TERM-13",
+        "path": "FINAL_ROOT/CERT-TERM-13.json"
+      },
+      "method": "spectral coercivity",
+      "missing_bridge": "Prove bridge for actual gauge-theory construction",
+      "status": "ANALOGY_ONLY",
+      "terminal_discharged": false
+    },
+    {
+      "field": "ymO8",
+      "type": "YM.produtorO8 Y",
+      "certificate": {
+        "id": "CERT-TERM-14",
+        "path": "FINAL_ROOT/CERT-TERM-14.json"
+      },
+      "method": "spectral gap",
+      "missing_bridge": "Construct continuum theory and prove positive mass gap",
+      "status": "ANALOGY_ONLY",
+      "terminal_discharged": false
+    }
+  ],
+  "auxiliary": [
+    {
+      "id": "PI-AUX-01",
+      "statement": "For any finite alphabet word, sum of class counts equals sum over words of histogram times class indicator.",
+      "proof": "Partition window indices by their word; sum indicator on each fiber."
+    },
+    {
+      "id": "PI-AUX-02",
+      "statement": "Under iid uniform decimal digits, probability of any length-k class A is |A|/10^k.",
+      "proof": "Each word has probability 10^-k; sum disjoint singleton events."
+    },
+    {
+      "id": "PI-AUX-03",
+      "statement": "For centered prefix sum S, interval residual is S_j-S_i; zero iff S_i=S_j.",
+      "proof": "Subtract finite sums."
+    }
+  ],
+  "kernel": "NOT_RUN",
+  "terminal_discharged": 0,
+  "final_root_math": "NOT_VERIFIED"
+}
