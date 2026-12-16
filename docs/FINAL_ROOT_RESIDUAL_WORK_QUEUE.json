@@ -80,7 +80,7 @@
             "consumer": "ATK.NecessidadeRH.rh_iff_DN.mpr"
           }
         ],
-        "first_unproved_premise": "For the concrete generators, either a finite d_j=0 or the relative capture partial sums diverge. No independent arithmetic proof supplied.",
+        "first_unproved_premise": "Prove divergence of concrete relative capture partial sums, or independently establish ThresholdGain. Finite zero alternative excluded by paper proof pending Lean.",
         "kernel": "NOT_RUN",
         "transitive_axioms": "NOT_AUDITED",
         "terminal_discharged": false,
@@ -126,6 +126,21 @@
               "The spectral inequality gives u^TS^{-1}u >= ||u||^2/lambda_max(S)."
             ],
             "open_premise": "For M=N_j^2 and N_j=N0^(2^j), establish ||u||^2 >= c D_(N_j) lambda_max(S)/(j+1) eventually for some c>0, or prove another sufficient accumulated capture bound.",
+            "kernel": "NOT_RUN",
+            "terminal_discharged": false
+          },
+          {
+            "id": "RH_FINITE_RESIDUAL_POSITIVE",
+            "status": "PAPER_PROOF_NOT_KERNEL_CHECKED",
+            "statement": "For every natural N, the concrete squared distance DN N is strictly positive.",
+            "proof": [
+              "For N=0, the squared norm of chi equals 1.",
+              "For N>=1, each rho_k is square integrable; the finite-dimensional span is closed in L2.",
+              "If DN N=0 then chi equals a finite linear combination of rho_k almost everywhere. On each open continuity interval equality holds pointwise by continuity and positive measure of open subintervals.",
+              "At t=1 the right-minus-left jump of chi is -1; only rho_1 jumps, by +1, so c_1=-1.",
+              "Choose prime p>N. At t=1/p chi has no jump, and among k<=N only k=1 divides p, so c_1=0, contradiction."
+            ],
+            "scope": "Excludes finite exact representation only, not positive asymptotic residual.",
             "kernel": "NOT_RUN",
             "terminal_discharged": false
           }
