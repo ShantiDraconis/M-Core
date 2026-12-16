@@ -191,9 +191,9 @@ theorem law1_projection_from_hypothesis
   exact h (fun _ _ => Wheel.bot, fun _ _ => Wheel.bot)
 
 theorem lemma_l1_identity_checker
-    (E d Π ν : Nat)
-    (h : E + ν * d = Π) :
-    E + ν * d = Π := by
+    (E d flux ν : Nat)
+    (h : E + ν * d = flux) :
+    E + ν * d = flux := by
   exact h
 
 theorem law7_closure_from_detection
