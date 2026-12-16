@@ -1,0 +1,228 @@
+{
+  "schema": "pi-recurrence-laws-v1",
+  "definitions": {
+    "M": "M(i,j)=x[p_i+k+j], zero-based j",
+    "D": "M(i+1,j)-M(i,j)",
+    "H": "number of nonzero coordinates",
+    "E": "sum of squared differences",
+    "S": "prefix sum"
+  },
+  "laws": [
+    {
+      "id": "REC01",
+      "name": "Limite diferencial",
+      "statement": "|D(i,j)| ≤ 9",
+      "proof": "Digits belong to [0,9].",
+      "status": "PAPER_ARGUMENT",
+      "kernel": "NOT_RUN"
+    },
+    {
+      "id": "REC02",
+      "name": "Energia",
+      "statement": "0 ≤ sum_j D(i,j)^2 ≤ 81m",
+      "proof": "Sum coordinate square bounds.",
+      "status": "PAPER_ARGUMENT",
+      "kernel": "NOT_RUN"
+    },
+    {
+      "id": "REC03",
+      "name": "Compensação",
+      "statement": "(sum_j D(i,j))² ≤ m sum_j D(i,j)²",
+      "proof": "Cauchy–Schwarz.",
+      "status": "PAPER_ARGUMENT",
+      "kernel": "NOT_RUN"
+    },
+    {
+      "id": "REC04",
+      "name": "Telescopagem",
+      "statement": "sum_i D(i,j)=M(N,j)-M(1,j)",
+      "proof": "Adjacent differences telescope.",
+      "status": "PAPER_ARGUMENT",
+      "kernel": "NOT_RUN"
+    },
+    {
+      "id": "REC05",
+      "name": "Cota de ruptura",
+      "statement": "H ≤ E ≤ 81H",
+      "proof": "Each nonzero integer difference has square between 1 and 81.",
+      "status": "PAPER_ARGUMENT",
+      "kernel": "NOT_RUN"
+    },
+    {
+      "id": "REC06",
+      "name": "Gram",
+      "statement": "vᵀDᵀDv=||Dv||²",
+      "proof": "Matrix multiplication and transpose.",
+      "status": "PAPER_ARGUMENT",
+      "kernel": "NOT_RUN"
+    },
+    {
+      "id": "REC07",
+      "name": "Núcleo",
+      "statement": "ker(DᵀD)=ker(D)",
+      "proof": "Gram identity and definiteness of Euclidean norm.",
+      "status": "PAPER_ARGUMENT",
+      "kernel": "NOT_RUN"
+    },
+    {
+      "id": "REC08",
+      "name": "Posto",
+      "statement": "rank(D)≤min(N−1,m)",
+      "proof": "Matrix dimensions.",
+      "status": "PAPER_ARGUMENT",
+      "kernel": "NOT_RUN"
+    },
+    {
+      "id": "REC09",
+      "name": "Reconvergência",
+      "statement": "S(b)=S(a) iff sum_{a<j≤b}D(i,j)=0",
+      "proof": "Prefix sum subtraction.",
+      "status": "PAPER_ARGUMENT",
+      "kernel": "NOT_RUN"
+    },
+    {
+      "id": "REC10",
+      "name": "Energia multiescalar",
+      "statement": "(a+b)²+(a−b)²=2(a²+b²)",
+      "proof": "Polynomial identity; unnormalized Haar.",
+      "status": "PAPER_ARGUMENT",
+      "kernel": "NOT_RUN"
+    },
+    {
+      "id": "REC11",
+      "name": "Schur",
+      "statement": "G positive definite iff C−BᵀA⁻¹B positive definite, assuming A positive definite",
+      "proof": "Complete square.",
+      "status": "PAPER_ARGUMENT",
+      "kernel": "NOT_RUN"
+    },
+    {
+      "id": "REC12",
+      "name": "Obstrução uniforme",
+      "statement": "diag(1,1/n) positive definite for n≥1 but inf_n lambda_min=0",
+      "proof": "Explicit counterexample to finite-to-uniform coercivity.",
+      "status": "PAPER_ARGUMENT",
+      "kernel": "NOT_RUN"
+    },
+    {
+      "id": "REC13",
+      "name": "Distribuição nula",
+      "statement": "P(D=d)=(10−|d|)/100 for |d|≤9",
+      "proof": "Independent uniform decimal digits only.",
+      "status": "PAPER_ARGUMENT",
+      "kernel": "NOT_RUN"
+    },
+    {
+      "id": "REC14",
+      "name": "Energia nula esperada",
+      "statement": "E[D²]=33/2",
+      "proof": "Independent uniform digits; twice variance 33/4.",
+      "status": "PAPER_ARGUMENT",
+      "kernel": "NOT_RUN"
+    },
+    {
+      "id": "REC15",
+      "name": "Diferenças de segunda ordem",
+      "statement": "|D(i,j+1)−D(i,j)|≤18",
+      "proof": "Triangle inequality.",
+      "status": "PAPER_ARGUMENT",
+      "kernel": "NOT_RUN"
+    },
+    {
+      "id": "REC16",
+      "name": "Distância entre ocorrências",
+      "statement": "p(i+1)−p(i)>0",
+      "proof": "Strictly ordered occurrence positions.",
+      "status": "PAPER_ARGUMENT",
+      "kernel": "NOT_RUN"
+    }
+  ],
+  "terminal_routes": [
+    {
+      "target": "RH",
+      "operators": "REC03 REC06 REC07 REC11 REC12",
+      "missing": "uniform capture for genuine zeta criterion",
+      "status": "ANALOGY_ONLY"
+    },
+    {
+      "target": "Beal",
+      "operators": "REC01 REC05",
+      "missing": "independent exhaustive arithmetic exclusion",
+      "status": "ANALOGY_ONLY"
+    },
+    {
+      "target": "NS B3",
+      "operators": "REC06 REC10",
+      "missing": "genuine PDE bridge",
+      "status": "ANALOGY_ONLY"
+    },
+    {
+      "target": "NS O3",
+      "operators": "REC03 REC10 REC12",
+      "missing": "uniform nonlinear PDE estimate",
+      "status": "ANALOGY_ONLY"
+    },
+    {
+      "target": "PNP O4",
+      "operators": "REC08",
+      "missing": "worst-case computational lower bound",
+      "status": "ANALOGY_ONLY"
+    },
+    {
+      "target": "Modularity",
+      "operators": "REC06",
+      "missing": "genuine elliptic modularity interface",
+      "status": "ANALOGY_ONLY"
+    },
+    {
+      "target": "MordellWeil",
+      "operators": "REC07 REC08",
+      "missing": "genuine arithmetic bridge",
+      "status": "ANALOGY_ONLY"
+    },
+    {
+      "target": "BSD B6",
+      "operators": "REC06 REC07",
+      "missing": "arithmetic analytic bridge",
+      "status": "ANALOGY_ONLY"
+    },
+    {
+      "target": "BSD O6",
+      "operators": "REC07 REC08",
+      "missing": "rank equals L order",
+      "status": "ANALOGY_ONLY"
+    },
+    {
+      "target": "BSD O7",
+      "operators": "REC11",
+      "missing": "leading coefficient formula",
+      "status": "ANALOGY_ONLY"
+    },
+    {
+      "target": "Hodge B5",
+      "operators": "REC06",
+      "missing": "genuine rational Hodge class bridge",
+      "status": "ANALOGY_ONLY"
+    },
+    {
+      "target": "Hodge O5",
+      "operators": "REC07",
+      "missing": "algebraic cycle representation",
+      "status": "ANALOGY_ONLY"
+    },
+    {
+      "target": "YM B7",
+      "operators": "REC06 REC10",
+      "missing": "gauge theory construction",
+      "status": "ANALOGY_ONLY"
+    },
+    {
+      "target": "YM O8",
+      "operators": "REC11 REC12",
+      "missing": "uniform positive mass gap and continuum existence",
+      "status": "ANALOGY_ONLY"
+    }
+  ],
+  "terminal_discharged": 0,
+  "final_root_math": "NOT_VERIFIED"
+}
