@@ -129,7 +129,12 @@
             "kernel": "NOT_RUN",
             "terminal_discharged": false
           }
-        ]
+        ],
+        "audit_reference": {
+          "source_commit": "03af6064ac29351c968ca05b9374e9b383a2df1b",
+          "deployment_id": "31d35b2a-6ece-48d5-aa6f-881de4a96f2b",
+          "status": "AUXILIARY_7_CERTIFIED_TERMINAL_OPEN"
+        }
       }
     },
     {
@@ -175,6 +180,16 @@
         "hypotheses": "none",
         "category": "PROVA_PRÓPRIA",
         "scope": "bridge only; NS also needs nsO3"
+      },
+      "reproduction_20261216": {
+        "source_commit": "03af6064ac29351c968ca05b9374e9b383a2df1b",
+        "deployment_id": "31d35b2a-6ece-48d5-aa6f-881de4a96f2b",
+        "status": "CERTIFIED_AT_EXECUTION_SHA",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
       }
     },
     {
@@ -253,6 +268,16 @@
           "run": "20261212T144931Z-1",
           "certificate": "docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json"
         }
+      },
+      "reproduction_20261216": {
+        "source_commit": "03af6064ac29351c968ca05b9374e9b383a2df1b",
+        "deployment_id": "31d35b2a-6ece-48d5-aa6f-881de4a96f2b",
+        "status": "CERTIFIED_AT_EXECUTION_SHA",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
       }
     },
     {
@@ -487,5 +512,31 @@
     "open": 12,
     "new_certified": 0,
     "external_rh_excluded": 1
+  },
+  "internal_capture_audit_20261216": {
+    "source_commit": "03af6064ac29351c968ca05b9374e9b383a2df1b",
+    "deployment_id": "31d35b2a-6ece-48d5-aa6f-881de4a96f2b",
+    "runner": "atk-kernel/gate/run_internal_capture.sh",
+    "build_jobs": 4244,
+    "gate": "INTERNAL_CAPTURE_AUDIT_PASS",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "certified_auxiliary": [
+      "ATK.RHCaptureAlgebra.quadratic_capture",
+      "ATK.RHCaptureAlgebra.quadratic_capture_attained",
+      "ATK.RHCaptureAlgebra.relative_capture_step",
+      "ATK.RHCaptureAlgebra.finite_capture_bound",
+      "ATK.RHThresholdGain.gain_iff_zero",
+      "ATK.RHThresholdGain.rh_of_gain",
+      "ATK.RHThresholdGain.gain_iff_dissipation"
+    ],
+    "certified_bridges": [
+      "ATK.MordellWeilGeral.mordellWeil",
+      "ATK.NSCriterio.criterio"
+    ],
+    "scope": "Seven auxiliary theorems/conditional implications and two exact historical bridge types reproduced at isolated execution SHA. Not RH proof; raw L2 independence, full matrix Schur and arithmetic gain remain open for kernel or mathematical closure. No promotion of global witnesses."
   }
 }
