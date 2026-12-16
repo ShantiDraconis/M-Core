@@ -1,4 +1,16 @@
 import Coexistence
+import Interface_ExactTruncation
+import Interface_NumericTransport
+import Interface_ContextualEquality
+import Interface_ExpandedEquality
+import Interface_ExtendedLogic
+import Interface_LogicExpressions
+import Interface_Rosetta
+import Interface_RosettaTransport
+import Interface_FinalClosure
+import Interface_OrionUCIF
+import Interface_RootVector
+import Interface_ShantiDraconis
 #print axioms ShantiCoexistence.neg_involutive
 #print axioms ShantiCoexistence.coexistence_fixed
 #print axioms ShantiCoexistence.de_morgan
@@ -43,3 +55,32 @@ import Coexistence
 #print axioms ShantiCoexistence.eventually_constant_c
 #print axioms ShantiCoexistence.until_immediate
 #print axioms ShantiCoexistence.since_immediate
+#print axioms ShantiCoexistence.InterfaceExactTruncation.reconstruction
+#print axioms ShantiCoexistence.InterfaceExactTruncation.canonical
+#print axioms ShantiCoexistence.InterfaceExactTruncation.encode_state
+#print axioms ShantiCoexistence.InterfaceExactTruncation.decode_state
+#print axioms ShantiCoexistence.InterfaceExactTruncation.recode_preserves_value
+#print axioms ShantiCoexistence.InterfaceExactTruncation.recode_state
+#print axioms ShantiCoexistence.InterfaceExactTruncation.add_preserves_value_and_state
+#print axioms ShantiCoexistence.InterfaceExactTruncation.add_conflict
+#print axioms ShantiCoexistence.InterfaceNumericTransport.value_preserved
+#print axioms ShantiCoexistence.InterfaceNumericTransport.state_preserved
+#print axioms ShantiCoexistence.InterfaceContextualEquality.context_preserved
+#print axioms ShantiCoexistence.InterfaceContextualEquality.arithmetic_distinct
+#print axioms ShantiCoexistence.InterfaceExpandedEquality.invert_twice
+#print axioms ShantiCoexistence.InterfaceExpandedEquality.state_preserved
+#print axioms ShantiCoexistence.InterfaceExtendedLogic.unknown_separate
+#print axioms ShantiCoexistence.InterfaceExtendedLogic.coexistence_exact
+#print axioms ShantiCoexistence.InterfaceExtendedLogic.indeterminate_not_c
+#print axioms ShantiCoexistence.InterfaceLogicExpressions.state_preserved
+#print axioms ShantiCoexistence.InterfaceLogicExpressions.undefined_preserved
+#print axioms ShantiCoexistence.InterfaceRosetta.identity_injective
+#print axioms ShantiCoexistence.InterfaceRosettaTransport.decoder_preserved
+#print axioms ShantiCoexistence.InterfaceFinalClosure.no_close_with_gap
+#print axioms ShantiCoexistence.InterfaceFinalClosure.close_complete
+#print axioms ShantiCoexistence.InterfaceOrionUCIF.projection
+#print axioms ShantiCoexistence.InterfaceOrionUCIF.pointwise_merge
+#print axioms ShantiCoexistence.InterfaceRootVector.global_unchanged
+#print axioms ShantiCoexistence.InterfaceRootVector.independent_preserved
+#print axioms ShantiCoexistence.InterfaceShantiDraconis.no_internal_gap
+#print axioms ShantiCoexistence.InterfaceShantiDraconis.eligible_complete
