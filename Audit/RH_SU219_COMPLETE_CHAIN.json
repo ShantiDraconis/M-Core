@@ -193,7 +193,7 @@
         12,
         13
       ],
-      "status": "TEXT_PROOF"
+      "status": "IDENTITY_KERNEL_PASS_TELESCOPING_TEXT"
     },
     {
       "id": "G4",
@@ -217,7 +217,7 @@
         1,
         2
       ],
-      "status": "CONDITIONAL_TEXT_PROOF"
+      "status": "INTERPOLATION_KERNEL_PASS_CONDITIONAL"
     },
     {
       "id": "G6",
@@ -247,7 +247,176 @@
   "formalization": {
     "path": "atk-kernel/ATK/RHSU219.lean",
     "mode": "rhsu219",
-    "status": "PREPARED_NOT_EXECUTED",
-    "scope": "Exact signed deficit telescoping, general interpolation, conditional RH endpoint; no arithmetic witness assumed proved"
-  }
+    "status": "KERNEL_PASS_CONDITIONAL",
+    "scope": "Exact signed deficit telescoping, general interpolation, conditional RH endpoint; no arithmetic witness assumed proved",
+    "evidence": "Audit/RH_SU219_KERNEL_RUN_20261216.json",
+    "target_sha": "e8950acdb74c8a057333365c26b2b3d69c5131b4"
+  },
+  "complementary_source_pointers": [
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "e8950acdb74c8a057333365c26b2b3d69c5131b4",
+      "blob": "d125bd8c16bff1d905cac5fd1291e2ac4bb29d31",
+      "arquivo": "atk-kernel/ATK/GramExato.lean",
+      "linha": 266,
+      "linha_final": 267,
+      "trecho_exato": "theorem cauda (N : ℕ) :\n    HasSum (fun k => DN (N + k) - DN (N + k + 1)) (DN N - ATK.DInfinito.dInf) := by",
+      "status": "SOURCE_RECOVERED_CURRENT_AUDIT_NOT_EXECUTED"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "e8950acdb74c8a057333365c26b2b3d69c5131b4",
+      "blob": "d125bd8c16bff1d905cac5fd1291e2ac4bb29d31",
+      "arquivo": "atk-kernel/ATK/GramExato.lean",
+      "linha": 281,
+      "linha_final": 281,
+      "trecho_exato": "theorem dInf_eq (N : ℕ) : ATK.DInfinito.dInf = DN N - ∑' k, (DN (N + k) - DN (N + k + 1)) := by",
+      "status": "SOURCE_RECOVERED_CURRENT_AUDIT_NOT_EXECUTED"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "e8950acdb74c8a057333365c26b2b3d69c5131b4",
+      "blob": "d125bd8c16bff1d905cac5fd1291e2ac4bb29d31",
+      "arquivo": "atk-kernel/ATK/GramExato.lean",
+      "linha": 286,
+      "linha_final": 288,
+      "trecho_exato": "theorem tende_zero_iff_ganho (D : ℕ → ℝ) (hD : Antitone D) (h0 : ∀ N, 0 ≤ D N) :\n    Tendsto D atTop (𝓝 0) ↔\n      ∀ ε > 0, ∃ δ > 0, ∀ N, ε ≤ D N → ∃ M > N, D M ≤ D N - δ := by",
+      "status": "SOURCE_RECOVERED_CURRENT_AUDIT_NOT_EXECUTED"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "e8950acdb74c8a057333365c26b2b3d69c5131b4",
+      "blob": "d125bd8c16bff1d905cac5fd1291e2ac4bb29d31",
+      "arquivo": "atk-kernel/ATK/GramExato.lean",
+      "linha": 322,
+      "linha_final": 323,
+      "trecho_exato": "theorem ganho_estrito_nao_basta :\n    let D : ℕ → ℝ := fun N => 1 / 2 + 1 / ((N : ℝ) + 1)",
+      "status": "SOURCE_RECOVERED_CURRENT_AUDIT_NOT_EXECUTED"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "e8950acdb74c8a057333365c26b2b3d69c5131b4",
+      "blob": "d125bd8c16bff1d905cac5fd1291e2ac4bb29d31",
+      "arquivo": "atk-kernel/ATK/GramExato.lean",
+      "linha": 382,
+      "linha_final": 383,
+      "trecho_exato": "theorem DN_ge_ortogonal (N : ℕ) (h : L2) (horth : ∀ i, ip.B (rhoL N i) h = 0) (hh : 0 < ip.B h h) :\n    ip.B chiL h ^ 2 / ip.B h h ≤ DN N := by",
+      "status": "SOURCE_RECOVERED_CURRENT_AUDIT_NOT_EXECUTED"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "e8950acdb74c8a057333365c26b2b3d69c5131b4",
+      "blob": "ab480e23e0455ba18ed24d123cc7ca1f7e91a217",
+      "arquivo": "atk-kernel/ATK/ErrosGram.lean",
+      "linha": 81,
+      "linha_final": 82,
+      "trecho_exato": "theorem residuo_split (x : ℝ) :\n    residualSq 1 (fun _ => x) = (∫ t in Ioc (0 : ℝ) 1, (1 - x * fr t) ^ 2) + x ^ 2 := by",
+      "status": "SOURCE_RECOVERED_CURRENT_AUDIT_NOT_EXECUTED"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "e8950acdb74c8a057333365c26b2b3d69c5131b4",
+      "blob": "ab480e23e0455ba18ed24d123cc7ca1f7e91a217",
+      "arquivo": "atk-kernel/ATK/ErrosGram.lean",
+      "linha": 350,
+      "linha_final": 350,
+      "trecho_exato": "theorem produtos_abaixo_C0 : D256 * Real.log 256 < C0 ∧ D8000 * Real.log 8000 < C0 := by",
+      "status": "SOURCE_RECOVERED_CURRENT_AUDIT_NOT_EXECUTED"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "e8950acdb74c8a057333365c26b2b3d69c5131b4",
+      "blob": "ab480e23e0455ba18ed24d123cc7ca1f7e91a217",
+      "arquivo": "atk-kernel/ATK/ErrosGram.lean",
+      "linha": 385,
+      "linha_final": 385,
+      "trecho_exato": "theorem sem_C_unico : ¬ ∃ C : ℝ, D256 = C / Real.log 256 ∧ D8000 = C / Real.log 8000 := by",
+      "status": "SOURCE_RECOVERED_CURRENT_AUDIT_NOT_EXECUTED"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "e8950acdb74c8a057333365c26b2b3d69c5131b4",
+      "blob": "4e598f3217986af07ea4adfc4f86c533ca686da0",
+      "arquivo": "atk-kernel/ATK/FechamentoO1.lean",
+      "linha": 191,
+      "linha_final": 197,
+      "trecho_exato": "theorem fecha_O1 : RotaO1 → RiemannHypothesis\n  | .semZeroFora h => riemann_iff_vazio.mpr h\n  | .baezDuarte h => baezDuarteCriterion h\n  | .entradas h => rh_of_entradas h\n\n/-- **Toda rota tem exatamente a força de RH**: não existe produtor de O1 mais fraco que RH. -/\ntheorem rotaO1_iff_rh : RotaO1 ↔ RiemannHypothesis :=",
+      "status": "SOURCE_RECOVERED_CURRENT_AUDIT_NOT_EXECUTED"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "e8950acdb74c8a057333365c26b2b3d69c5131b4",
+      "blob": "4e598f3217986af07ea4adfc4f86c533ca686da0",
+      "arquivo": "atk-kernel/ATK/FechamentoO1.lean",
+      "linha": 197,
+      "linha_final": 197,
+      "trecho_exato": "theorem rotaO1_iff_rh : RotaO1 ↔ RiemannHypothesis :=",
+      "status": "SOURCE_RECOVERED_CURRENT_AUDIT_NOT_EXECUTED"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "e8950acdb74c8a057333365c26b2b3d69c5131b4",
+      "blob": "b9d19135ab0fddebd684cf0a6c4cbc4723de15eb",
+      "arquivo": "atk-kernel/ATK/BLCauda.lean",
+      "linha": 153,
+      "linha_final": 155,
+      "trecho_exato": "theorem cauda_L2 {σ : ℝ} (hσ : 0 < σ) {N : ℕ} (hN : 1 ≤ N) :\n    Integrable (fun τ : ℝ => ‖cauda N ((σ : ℂ) + (τ : ℂ) * I)‖ ^ 2) ∧\n      ∫ τ : ℝ, ‖cauda N ((σ : ℂ) + (τ : ℂ) * I)‖ ^ 2 ≤ π * (N : ℝ) ^ (-2 * σ) / σ := by",
+      "status": "SOURCE_RECOVERED_CURRENT_AUDIT_NOT_EXECUTED"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "e8950acdb74c8a057333365c26b2b3d69c5131b4",
+      "blob": "4d99c00ebd48781d5ad2610b4f2868d34393f83d",
+      "arquivo": "atk-kernel/ATK/CaudaMeio.lean",
+      "linha": 70,
+      "linha_final": 72,
+      "trecho_exato": "theorem cauda_piso {ρ : ℂ} (hρ : ρ ∈ Z) {ε : ℝ} (hε : ρ.re = 1 / 2 + ε) (h0 : ε ≠ 0) :\n    ∃ σ ∈ Z, σ.re = 1 / 2 + |ε| ∧ σ.im = ρ.im ∧ 0 < barreira σ ∧\n      barreira σ ≤ ATK.DInfinito.dInf ∧ barreira σ ≤ 2 * |ε| / ρ.im ^ 2 := by",
+      "status": "SOURCE_RECOVERED_CURRENT_AUDIT_NOT_EXECUTED"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "e8950acdb74c8a057333365c26b2b3d69c5131b4",
+      "blob": "4d99c00ebd48781d5ad2610b4f2868d34393f83d",
+      "arquivo": "atk-kernel/ATK/CaudaMeio.lean",
+      "linha": 91,
+      "linha_final": 92,
+      "trecho_exato": "theorem deteccao_exige {ρ : ℂ} (h0 : 1 / 2 < ρ.re) (hγ : ρ.im ≠ 0) {N : ℕ}\n    (h : DN N < barreira ρ) : DN N < (2 * ρ.re - 1) / ρ.im ^ 2 :=",
+      "status": "SOURCE_RECOVERED_CURRENT_AUDIT_NOT_EXECUTED"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "e8950acdb74c8a057333365c26b2b3d69c5131b4",
+      "blob": "500dd2549598d59e210436c17567515af10dae08",
+      "arquivo": "atk-kernel/ATK/RHSU219.lean",
+      "linha": 9,
+      "linha_final": 11,
+      "trecho_exato": "theorem signed_deficit (D L : ℕ → ℝ) (k : ℕ) :\n    (L (k+1) - L k) * D k - L (k+1) * (D k - D (k+1)) =\n      L (k+1) * D (k+1) - L k * D k := by ring",
+      "status": "CURRENT_KERNEL_PASS_CONDITIONAL_SCOPE"
+    },
+    {
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "e8950acdb74c8a057333365c26b2b3d69c5131b4",
+      "blob": "500dd2549598d59e210436c17567515af10dae08",
+      "arquivo": "atk-kernel/ATK/RHSU219.lean",
+      "linha": 15,
+      "linha_final": 20,
+      "trecho_exato": "theorem interpolate (n : ℕ → ℕ) (B r : ℝ)\n    (hB : 0 ≤ B)\n    (hcover : ∀ N : ℕ, ∃ k : ℕ, n k ≤ N ∧ N ≤ n (k+1))\n    (hr : ∀ k : ℕ, Real.log ((n (k+1) : ℝ) + 2) ≤ r * Real.log ((n k : ℝ) + 2))\n    (hblock : ∀ k : ℕ, Real.log ((n k : ℝ) + 2) * DN (n k) ≤ B)\n    (hr0 : 0 ≤ r) : UniformLogBound := by",
+      "status": "CURRENT_KERNEL_PASS_CONDITIONAL_SCOPE"
+    }
+  ]
 }
