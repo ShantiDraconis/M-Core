@@ -1,0 +1,7 @@
+import ContextualTerminal
+#print axioms ShantiCoexistence.Terminal.projection_available
+#print axioms ShantiCoexistence.Terminal.projections_recover
+#print axioms ShantiCoexistence.Terminal.contextual_views
+#print axioms ShantiCoexistence.Terminal.optimum_exists
+#print axioms ShantiCoexistence.Terminal.coexistent_dominates
+#print axioms ShantiCoexistence.Terminal.contextual_final_root
