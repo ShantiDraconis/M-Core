@@ -1,4 +1,5 @@
 import ComplementaryRoot
+import Lean
 namespace ShantiCoexistence.PiStructural
 
 def centered (x : Nat) : Int := 2 * Int.ofNat x - 9
@@ -14,7 +15,10 @@ theorem prefix_interval (x : Nat → Nat) (a n : Nat) :
   induction n with
   | zero => simp [prefix, interval]
   | succ n ih =>
-    rw [Nat.add_succ, prefix, interval, ih, Int.add_assoc]
+    change prefix x (a+(n+1)) = prefix x a + (interval x a n + centered (x (a+n)))
+    rw [Nat.add_succ]
+    change prefix x (a+n) + centered (x (a+n)) = _
+    rw [ih, Int.add_assoc]
 
 theorem residual_zero_iff (x : Nat → Nat) (a n : Nat) :
     interval x a n = 0 ↔ prefix x (a+n) = prefix x a := by
@@ -61,7 +65,7 @@ theorem even_length_reconvergence (x : Nat → Nat) (a n : Nat)
   have hp : ∀ k, ∃ z : Int, interval x a k = 2*z - 9*Int.ofNat k := by
     intro k
     induction k with
-    | zero => exact ⟨0,rfl⟩
+    | zero => exact ⟨0, by decide⟩
     | succ k ih =>
       obtain ⟨z,hz⟩ := ih
       refine ⟨z + Int.ofNat (x (a+k)), ?_⟩
