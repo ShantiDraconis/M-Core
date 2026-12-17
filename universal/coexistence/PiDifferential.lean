@@ -1,5 +1,5 @@
 import ComplementaryRoot
-import Lean.Elab.Tactic.Omega
+import Lean
 namespace ShantiCoexistence.PiDifferential
 
 def continuation (x : Nat → Nat) (p : Nat → Nat) (k i j : Nat) : Int :=
@@ -17,7 +17,8 @@ theorem telescoping (M : Nat → Nat → Int) (a j n : Nat) :
   induction n with
   | zero => simp [displacement]
   | succ n ih =>
-    simp only [displacement, ih, delta, Nat.add_succ]
+    change displacement M a j n + delta M (a+n) j = M (a+(n+1)) j - M a j
+    rw [ih, delta, Nat.add_succ]
     omega
 
 theorem reconvergence (M : Nat → Nat → Int) (a j n : Nat) :
@@ -59,15 +60,16 @@ def energy (M : Nat → Nat → Int) (a j : Nat) : Nat → Nat
 
 theorem energy_monotone_step (M : Nat → Nat → Int) (a j n : Nat) :
     energy M a j n ≤ energy M a j (n+1) := by
-  simp only [energy]
-  omega
+  change energy M a j n ≤ energy M a j n + (delta M (a+n) j).natAbs ^ 2
+  exact Nat.le_add_right _ _
 
 theorem complement_energy (M : Nat → Nat → Int) (a j n : Nat) :
     energy (fun i k => 9 - M i k) a j n = energy M a j n := by
   induction n with
   | zero => rfl
   | succ n ih =>
-    simp only [energy, ih, complement_delta, Int.natAbs_neg]
+    change energy (fun i k => 9 - M i k) a j n + (delta (fun i k => 9 - M i k) (a+n) j).natAbs ^ 2 = energy M a j n + (delta M (a+n) j).natAbs ^ 2
+    rw [ih, complement_delta, Int.natAbs_neg]
 
 def exampleRows (i : Nat) (_ : Nat) : Int := if i = 1 then 1 else 0
 
