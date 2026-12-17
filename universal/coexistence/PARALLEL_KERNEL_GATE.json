@@ -12,24 +12,30 @@
       "count": 8,
       "service": "e87b2f4b-a415-482b-92cc-941891015937",
       "deployment": "99613519-3885-499f-961d-17be624d86b7",
-      "status": "INITIALIZING",
-      "docker": "universal/coexistence/Dockerfile.PiStructural"
+      "status": "FAILED",
+      "docker": "universal/coexistence/Dockerfile.PiStructural",
+      "failure_stage": "BUILD_IMAGE",
+      "diagnosis": "UNAVAILABLE"
     },
     {
       "module": "PiDifferential",
       "count": 10,
       "service": "6896841c-a182-4b15-919c-88885d94d100",
       "deployment": "edc24eaf-7eec-4e90-bbe5-db861da0f2a0",
-      "status": "INITIALIZING",
-      "docker": "universal/coexistence/Dockerfile.PiDifferential"
+      "status": "FAILED",
+      "docker": "universal/coexistence/Dockerfile.PiDifferential",
+      "failure_stage": "BUILD_IMAGE",
+      "diagnosis": "UNAVAILABLE"
     },
     {
       "module": "HistoricalMathlib",
       "count": 13,
       "service": "0a856d02-fbf4-40b7-8be1-4a4969d7bbe7",
       "deployment": "d8a83222-6961-4155-95eb-4196561d8dae",
-      "status": "INITIALIZING",
-      "docker": "universal/coexistence/Dockerfile.historical"
+      "status": "FAILED",
+      "docker": "universal/coexistence/Dockerfile.historical",
+      "failure_stage": "BUILD_IMAGE",
+      "diagnosis": "UNAVAILABLE"
     }
   ],
   "policy": "Independent selected audit targets; no terminal promotion; counts are audit entries, not necessarily distinct new theorems across all historical scopes",
@@ -41,5 +47,7 @@
   ],
   "OPEN_MATH": true,
   "CLOSED_MATH": false,
-  "FINAL_ROOT_MATH": "NOT_VERIFIED"
+  "FINAL_ROOT_MATH": "NOT_VERIFIED",
+  "parallel_result": "0/3",
+  "historical_start_command_mismatch": "timeout 3600 bash /audit/run-exact-audit.sh; runtime mismatch, not established build failure cause"
 }
