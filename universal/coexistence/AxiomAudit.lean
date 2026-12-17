@@ -1,3 +1,4 @@
+import PiDifferential
 import PiStructural
 import ComplementaryRoot
 import ConvergentRoot
@@ -147,3 +148,14 @@ import Interface_ShantiDraconis
 #print axioms ShantiCoexistence.PiStructural.count_append
 #print axioms ShantiCoexistence.PiStructural.balanced_pair
 #print axioms ShantiCoexistence.PiStructural.even_length_reconvergence
+
+#print axioms ShantiCoexistence.PiDifferential.telescoping
+#print axioms ShantiCoexistence.PiDifferential.reconvergence
+#print axioms ShantiCoexistence.PiDifferential.row_reconvergence
+#print axioms ShantiCoexistence.PiDifferential.displacement_comp
+#print axioms ShantiCoexistence.PiDifferential.modular_reconvergence
+#print axioms ShantiCoexistence.PiDifferential.decimal_delta_bound
+#print axioms ShantiCoexistence.PiDifferential.complement_delta
+#print axioms ShantiCoexistence.PiDifferential.energy_monotone_step
+#print axioms ShantiCoexistence.PiDifferential.complement_energy
+#print axioms ShantiCoexistence.PiDifferential.return_nonzero_energy
