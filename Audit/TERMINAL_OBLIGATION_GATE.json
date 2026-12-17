@@ -527,7 +527,7 @@
       }
     }
   ],
-  "policy": "All controls require independent evidence; recovered type is not a proof. Historical certificates remain separate.",
+  "policy": "All controls require independent evidence for the route being certified. Recovered type is not a proof. Historical certificates remain separate. The fourteen historical fields are not universal necessary conditions for alternative exact terminal proofs.",
   "final_root_math": "NOT_VERIFIED",
   "historical_crosswalk": {
     "path": "docs/FINAL_ROOT_TERMINAL_CERTIFICATE_CROSSWALK.json",
@@ -559,5 +559,23 @@
     "selector": "records[].exact_location; exact_location_shared; records[field=nsO3].lcdu_chain_20261216",
     "url": "https://github.com/ShantiDraconis/M-Core/blob/e97378b91067494837fc2c03858910a4cfd07106/docs/FINAL_ROOT_RESIDUAL_WORK_QUEUE.json",
     "policy": "Reference only. LCDU auxiliary 12/12 certified; O3 remains open; two isolated bridge certificates, twelve open."
+  },
+  "historical_route_policy": {
+    "effective": "2026-12-17",
+    "scope": "14 historical fields only",
+    "mandatory_for_using_this_route": true,
+    "mandatory_for_all_possible_proofs": false,
+    "alternative_route_allowed": true,
+    "alternative_route_requirements": [
+      "exact terminal statement",
+      "unconditional proof term",
+      "faithful semantics",
+      "kernel verification",
+      "transitive axiom audit",
+      "dependency closure",
+      "no circularity"
+    ],
+    "global_promotion": "Requires all seven exact terminal witnesses; no promotion based on historical field counts",
+    "open_math_inventory_independent": true
   }
 }
