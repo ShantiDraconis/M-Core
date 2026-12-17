@@ -1,0 +1,43 @@
+{
+  "scope": "Finite real continuation matrices, algebraic text proofs only; no Lean promotion",
+  "results": [
+    {
+      "id": "DR08",
+      "statement": "For X any real finite matrix, P orthogonal projection onto range X, every Yv decomposes into P Yv and (I-P)Yv, orthogonal.",
+      "proof": "P is self-adjoint and idempotent; P(I-P)=0. Inner product of the two terms is zero; their sum is Yv."
+    },
+    {
+      "id": "DR12",
+      "statement": "For b>a, norm(M_b-M_a)^2 <= (b-a) sum_{i=a}^{b-1} norm(D_i)^2.",
+      "proof": "Telescoping gives M_b-M_a=sum D_i. Apply scalar Cauchy-Schwarz to each coordinate against the all-ones vector and sum coordinates."
+    },
+    {
+      "id": "DR11-FIXED",
+      "statement": "For a fixed positive-rank D, positive coercivity on ker(D)^perp holds; rank zero makes this restriction vacuous.",
+      "proof": "The unit sphere of ker(D)^perp is compact when rank positive. The continuous function norm(Dv)^2 is strictly positive there by definition of kernel, hence has positive minimum."
+    },
+    {
+      "id": "DR11-FIXED-WIDTH",
+      "statement": "For fixed h>=1 and integer D with h columns, entries bounded by 9, and arbitrary number of rows, norm(Dv)^2 >= c_h norm(v)^2 on ker(D)^perp, where c_h=(81*h*h)^(-(h-1)), including c_1=1.",
+      "proof": "Let r=rank D>0. Select r independent rows R; then ker R=ker D, and D^T D>=R^T R. H=RR^T is a positive definite integer r-by-r matrix, so det H is a positive integer >=1. All eigenvalues <= trace H <=81*r*h <=81*h². Thus lambda_min(H)>= (81*h²)^(-(r-1)) >= c_h. Nonzero eigenvalues of R^T R coincide with those of H; apply on ker(D)^perp. Rank zero vacuous. This is uniform in occurrence count, not in continuation width, consistent with path-incidence counterexample."
+    }
+  ],
+  "replay": {
+    "executed": "2026-12-17",
+    "engine": "local Python exact Fraction",
+    "schur_identity_checks": 17550,
+    "rayleigh_checks": 7,
+    "result": "PASS",
+    "qualification": "replayed prior finite tests, not new universal proof or Lean evidence"
+  },
+  "sources": [
+    "universal/coexistence/PI_DIFFERENTIAL_GRAM_OBSTRUCTION.json",
+    "universal/coexistence/PI_DIFFERENTIAL_SCHUR_REDUCTION.json",
+    "universal/coexistence/PiDifferential.lean"
+  ],
+  "status": "TEXT_PROOF_KERNEL_PENDING",
+  "finite_scope_text_complete": "SELECTED_RESULTS_ONLY",
+  "OPEN_MATH": true,
+  "CLOSED_MATH": false,
+  "terminal_discharged": 0
+}
