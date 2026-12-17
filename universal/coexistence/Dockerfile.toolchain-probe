@@ -1,0 +1,9 @@
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates git zstd && rm -rf /var/lib/apt/lists/*
+RUN curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan.sh && sh /tmp/elan.sh -y --default-toolchain none
+ENV PATH="/root/.elan/bin:$PATH"
+WORKDIR /probe
+COPY lean-toolchain .
+RUN lean --version && lake --version
+RUN printf 'theorem probe : (1 : Nat) + 1 = 2 := by decide\n#print axioms probe\n' > Probe.lean && lean Probe.lean > /tmp/probe.log && cat /tmp/probe.log && grep -F 'does not depend on any axioms' /tmp/probe.log
+CMD ["sh","-c","cat /tmp/probe.log; echo TOOLCHAIN_PROBE_PASS"]
