@@ -17,3 +17,7 @@ lean_lib PiResearch where
 lean_lib PiPrefixAudit where
   srcDir := "external/pi/formal"
   roots := #[`PiPrefixCertificate]
+
+lean_lib AquarianTransport where
+  srcDir := "lean"
+  roots := #[`AquarianTransport]
