@@ -326,26 +326,20 @@ def quociente (a b : α) : NumI α :=
 
 /-- `0/0 = I`, o indeterminado exato. -/
 theorem zero_div_zero : quociente (0 : α) 0 = indet I := by
-  unfold quociente
-  rw [if_pos rfl, if_pos rfl]
+  simp [quociente]
 
 /-- `a/0 = polo a` para `a ≠ 0`. -/
 theorem div_zero_polo (a : α) (ha : a ≠ 0) : quociente a 0 = polo a := by
-  unfold quociente
-  rw [if_pos rfl, if_neg ha]
+  simp [quociente, ha]
 
 /-- Nada se trunca: `a/0` determina `a`. (Com `a/0 = 0`, isto falha.) -/
 theorem nao_trunca (a b : α) (h : quociente a 0 = quociente b 0) : a = b := by
-  unfold quociente at h
-  rw [if_pos rfl, if_pos rfl] at h
   by_cases ha : a = 0 <;> by_cases hb : b = 0
   · rw [ha, hb]
-  · rw [if_pos ha, if_neg hb] at h
-    cases h
-  · rw [if_neg ha, if_pos hb] at h
-    cases h
-  · rw [if_neg ha, if_neg hb] at h
-    exact NumI.polo.inj h
+  · simp [quociente, ha, hb] at h
+  · simp [quociente, ha, hb] at h
+  · simp [quociente, ha, hb] at h
+    exact h
 
 end NumI
 
@@ -356,3 +350,4 @@ end ShantiDraconis.Veritas
 
 #print axioms ShantiDraconis.Veritas.bool_nao_basta
 #print axioms ShantiDraconis.Veritas.Ev100.soma_100
+#print axioms ShantiDraconis.Veritas.NumI.nao_trunca

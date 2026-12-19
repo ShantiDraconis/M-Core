@@ -76,4 +76,6 @@ Enunciado: Tendsto ATK.Conditional.Riemann.DN atTop (nhds 0)
 | `contraexemplo_kernel` | 100 | refutação aceita pelo kernel com registro de compilação |
 | `inconsistencia_explicita` | 50 | derivação de False a partir dos axiomas do arquivo, escrita e não checada no kernel; a teoria do arquivo fica coexistente |
 | `argumento_escrito` | 50 | argumento matemático completo escrito em prosa, não formalizado |
+| `contraexemplo_kernel_local` | 50 | refutação aceita pelo kernel só em build local, ainda não reproduzida em CI |
+| `inconsistencia_kernel_local` | 50 | derivação de False aceita pelo kernel só em build local; a teoria do arquivo fica coexistente |
 | `nenhuma` | 0 | sem evidência registrada |
