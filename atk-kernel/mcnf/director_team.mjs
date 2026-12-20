@@ -75,7 +75,7 @@ else if(cmd==='job'){
  const queue=Array.from({length:Math.min(limit,eligible.length)},(_,k)=>eligible[(offset+k)%eligible.length]);let cursor=0;
  const concurrency=Math.max(1,Math.min(4,Number(process.env.MCORE_WORKERS)||2));
  async function runOne(job){
-  const packet={...job,tasks:work.tasks.filter(t=>job.task_ids.includes(t.id))};
+  const packet={...job,ordem:eligible.indexOf(job),tasks:work.tasks.filter(t=>job.task_ids.includes(t.id))};
   const r=await new Promise(resolveResult=>{
    const child=spawn(executable,[],{shell:false});let stdout='',stderr='',error=null;
    const timer=setTimeout(()=>{error='timeout';child.kill('SIGKILL');},120000);

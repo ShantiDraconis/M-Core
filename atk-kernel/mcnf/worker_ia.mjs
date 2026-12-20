@@ -5,18 +5,19 @@
 // kernel do Lean (verificar_lean.mjs) aceita ou recusa o código proposto. Nenhuma bandeira terminal
 // (CLOSED_MATH, OPEN_MATH, verde) é lida ou escrita por este executor.
 //
-// Variáveis:
-//   MCORE_PROVIDER   anthropic (padrão) | openai | mock
-//   MCORE_MODEL      modelo; padrão claude-sonnet-5-5 para anthropic; obrigatório para openai
-//   ANTHROPIC_API_KEY / OPENAI_API_KEY   chave do provedor (definida no painel do Railway, nunca no código)
-//   OPENAI_BASE_URL  endpoint compatível com a API da OpenAI (padrão https://api.openai.com/v1)
-//   MCORE_MAX_TOKENS teto de tokens de saída por tarefa (padrão 6000)
+// Variáveis (cada pacote vai para um provedor, em rodízio pela ordem do pacote na fila):
+//   MCORE_PROVIDERS  lista separada por vírgula: anthropic, openai, compat, mock (padrão: anthropic)
+//   ANTHROPIC_API_KEY, ANTHROPIC_MODEL (padrão claude-sonnet-5-5)
+//   OPENAI_API_KEY, OPENAI_MODEL (obrigatório), OPENAI_BASE_URL (padrão https://api.openai.com/v1)
+//   COMPAT_API_KEY, COMPAT_MODEL, COMPAT_BASE_URL (endpoint compatível com a API da OpenAI; os três obrigatórios)
+//   As chaves são postas no painel do Railway pelo dono da conta, nunca no código.
+//   MCORE_MAX_TOKENS teto de tokens de saída por pacote (padrão 6000)
 //   MCORE_TIMEOUT_MS tempo máximo da chamada (padrão 110000; o diretor mata o processo em 120 s)
 //   MCORE_MOCK       só para testes: ok | ruim
 import {readFileSync} from 'node:fs';
 
-const provider = (process.env.MCORE_PROVIDER || 'anthropic').toLowerCase();
-const model = process.env.MCORE_MODEL || (provider === 'anthropic' ? 'claude-sonnet-5-5' : provider === 'mock' ? 'mock' : '');
+const providers = (process.env.MCORE_PROVIDERS || process.env.MCORE_PROVIDER || 'anthropic')
+  .split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
 const maxTokens = Number(process.env.MCORE_MAX_TOKENS || 6000);
 const timeoutMs = Number(process.env.MCORE_TIMEOUT_MS || 110000);
 
@@ -45,6 +46,7 @@ function mock(pacote) {
 async function anthropic(sistema, usuario) {
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) throw Error('ANTHROPIC_API_KEY ausente');
+  const model = process.env.ANTHROPIC_MODEL || process.env.MCORE_MODEL || 'claude-sonnet-5-5';
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: {'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'},
@@ -53,15 +55,14 @@ async function anthropic(sistema, usuario) {
   });
   const j = await r.json();
   if (!r.ok) throw Error(`anthropic HTTP ${r.status}: ${JSON.stringify(j).slice(0, 500)}`);
-  return {texto: (j.content || []).filter(c => c.type === 'text').map(c => c.text).join(''), uso: j.usage || null};
+  return {texto: (j.content || []).filter(c => c.type === 'text').map(c => c.text).join(''), uso: j.usage || null, model};
 }
 
-async function openai(sistema, usuario) {
-  const key = process.env.OPENAI_API_KEY;
-  if (!key) throw Error('OPENAI_API_KEY ausente');
-  if (!model) throw Error('MCORE_MODEL é obrigatório para o provedor openai');
-  const base = (process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '');
-  const r = await fetch(base + '/chat/completions', {
+async function compativel(nome, key, base, model, sistema, usuario) {
+  if (!key) throw Error(nome.toUpperCase() + '_API_KEY ausente');
+  if (!model) throw Error(nome.toUpperCase() + '_MODEL é obrigatório');
+  if (!base) throw Error(nome.toUpperCase() + '_BASE_URL é obrigatório');
+  const r = await fetch(base.replace(/\/$/, '') + '/chat/completions', {
     method: 'POST',
     headers: {authorization: 'Bearer ' + key, 'content-type': 'application/json'},
     body: JSON.stringify({model, max_completion_tokens: maxTokens,
@@ -69,8 +70,8 @@ async function openai(sistema, usuario) {
     signal: AbortSignal.timeout(timeoutMs),
   });
   const j = await r.json();
-  if (!r.ok) throw Error(`openai HTTP ${r.status}: ${JSON.stringify(j).slice(0, 500)}`);
-  return {texto: j.choices?.[0]?.message?.content || '', uso: j.usage || null};
+  if (!r.ok) throw Error(`${nome} HTTP ${r.status}: ${JSON.stringify(j).slice(0, 500)}`);
+  return {texto: j.choices?.[0]?.message?.content || '', uso: j.usage || null, model};
 }
 
 function extrairJson(texto) {
@@ -83,14 +84,19 @@ function extrairJson(texto) {
 
 async function main() {
   const pacote = JSON.parse(readFileSync(0, 'utf8'));
+  const ordem = Number.isInteger(pacote.ordem) ? pacote.ordem : 0;
+  const provider = providers[ordem % providers.length];
   const usuario = 'Pacote do diretor (JSON):\n' + JSON.stringify(pacote);
   let saida;
-  if (provider === 'mock') saida = mock(pacote);
+  if (provider === 'mock') saida = {...mock(pacote), model: 'mock'};
   else if (provider === 'anthropic') saida = await anthropic(SISTEMA, usuario);
-  else if (provider === 'openai') saida = await openai(SISTEMA, usuario);
-  else throw Error('MCORE_PROVIDER desconhecido: ' + provider);
+  else if (provider === 'openai') saida = await compativel('openai', process.env.OPENAI_API_KEY,
+    process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1', process.env.OPENAI_MODEL || process.env.MCORE_MODEL, SISTEMA, usuario);
+  else if (provider === 'compat') saida = await compativel('compat', process.env.COMPAT_API_KEY,
+    process.env.COMPAT_BASE_URL, process.env.COMPAT_MODEL, SISTEMA, usuario);
+  else throw Error('provedor desconhecido em MCORE_PROVIDERS: ' + provider);
   const resposta = extrairJson(saida.texto);
-  process.stdout.write(JSON.stringify({executor: {provider, model}, uso: saida.uso, resposta,
+  process.stdout.write(JSON.stringify({executor: {provider, model: saida.model}, uso: saida.uso, resposta,
     estado: 'nao_verificado', certificate_issued: false}));
 }
 
