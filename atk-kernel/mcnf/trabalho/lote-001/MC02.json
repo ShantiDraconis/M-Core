@@ -1,0 +1,33 @@
+{
+ "id": "MC02",
+ "state": "worker_returned_unverified",
+ "returned": {
+  "executor": {
+   "provider": "claude-conversa",
+   "model": "claude-opus-5-5",
+   "nota": "executado manualmente na conversa de 20/12/2026; compilado antes com Lean 4.35.0 core (exit 0, sem avisos)"
+  },
+  "resposta": {
+   "papel": "Construtor de modelos",
+   "tarefas": [
+    "MC02"
+   ],
+   "proposicao": "Modelos e contraexemplos para leis com hipóteses explícitas: a forma de overspill usada em horizon-prime deriva False para qualquer tipo; goldbach_via_angles falha em k = 20 e vale exatamente para 1 ≤ k ≤ 19; axiomas vácuos (transfer_principle, conservativity_over_pa, computational_collapse) são prováveis.",
+   "tipo": "prova",
+   "argumento": "Formas lógicas reproduzidas em Lean core e decididas no kernel (overspill_inconsistente, goldbach_angulos_falso, goldbach_angulos_cota, transfer_vacuo, conservatividade_vacua).",
+   "primeira_inferencia_aberta": "Construir Hyperint como ultrapotência (Filter.Germ (hyperfilter ℕ) ℤ) para substituir os 7 axiomas de tipo do horizon-prime.",
+   "dependencias": [
+    "Lean 4 core"
+   ],
+   "literatura": [],
+   "lean": "/-\n  Auditoria Veritas do horizon-prime---framework.\n  Só Lean 4 core: sem Mathlib, sem sorry, sem `axiom`. Verificar com `lean veritas/Auditoria.lean`.\n\n  Cada bloco reproduz a FORMA LÓGICA de um axioma ou teorema dos arquivos\n  formal/lean, formal_verification/lean e lean/ (que importam Mathlib e não têm lakefile)\n  e decide essa forma no kernel: remoção (o axioma é provável) ou refutação.\n  O estado vetorial de cada item está em veritas/ESTADO.md.\n-/\n\nnamespace HorizonPrimeAuditoria\n\n/-! ## 1. `overspill` (formal/lean/HorizonPrime.lean) é contraditório\n\nPara QUALQUER tipo `H`, qualquer `ofNat : ℕ → H` e qualquer `zero : H`, a forma do arquivo\nderiva `False`: basta tomar o predicado externo \"ser padrão\". O overspill verdadeiro só vale\npara predicados internos. Com esse axioma, a teoria do arquivo é coexistente (C). -/\n\ndef OverspillComoNoArquivo (H : Type) (ofNat : Nat → H) (zero : H) : Prop :=\n  ∀ P : H → Prop, (∀ n : Nat, P (ofNat n)) →\n    ∃ h : H, h ≠ zero ∧ P h ∧ ∀ n : Nat, h ≠ ofNat n\n\ntheorem overspill_inconsistente (H : Type) (ofNat : Nat → H) (zero : H)\n    (hov : OverspillComoNoArquivo H ofNat zero) : False := by\n  obtain ⟨h, _, ⟨n, hn⟩, hns⟩ := hov (fun h => ∃ n : Nat, h = ofNat n) (fun n => ⟨n, rfl⟩)\n  exact hns n hn\n\n/-! ## 2. Axiomas e teoremas vácuos: prováveis, logo removíveis (mas não dizem o que o nome diz) -/\n\n/-- `transfer_principle`: basta escolher `n = 0`. Não é o princípio de transferência. -/\ntheorem transfer_vacuo {H : Type} (ofNat : Nat → H) (φ : Nat → Prop) (hφ : ∀ n, φ n) :\n    ∀ h : H, ∃ n : Nat, h = ofNat n → φ n :=\n  fun _ => ⟨0, fun _ => hφ 0⟩\n\n/-- `conservativity_over_pa`: basta tomar `axiomas_pa := True`. Não é conservatividade. -/\ntheorem conservatividade_vacua (PiEquiv φ : Prop) :\n    (PiEquiv → φ) → (∀ axiomas_pa : Prop, axiomas_pa → φ) → φ :=\n  fun _ h => h True trivial\n\ninductive ComplexityClass where\n  | P\n  | NP\n  | Collapse\n  deriving DecidableEq\n\n/-- `computational_collapse`: a relação \"sempre verdadeira\" serve. -/\ntheorem computational_collapse_vacuo :\n    ∃ R : ComplexityClass → ComplexityClass → Prop,\n      R ComplexityClass.P ComplexityClass.Collapse ∧ R ComplexityClass.NP ComplexityClass.Collapse :=\n  ⟨fun _ _ => True, trivial, trivial⟩\n\n/-- `p_neq_np_via_collapse`: verdadeiro só porque `P` e `NP` são rótulos distintos de um tipo\n    indutivo. Não é o problema P vs NP (fidelidade 0). -/\ntheorem p_neq_np_rotulos :\n    ∃ c : ComplexityClass, c = ComplexityClass.Collapse ∧ ComplexityClass.P ≠ ComplexityClass.NP :=\n  ⟨ComplexityClass.Collapse, rfl, by decide⟩\n\n/-- `crt_solvable`: `r = 1` resolve (`Nat.ModEq` é `a % n = b % n`). -/\ntheorem crt_trivial (ps : List Nat) (K : Nat) :\n    ∃ r : Nat, (∀ p ∈ ps, r % p = 1 % p) ∧ r % 5 ^ K = 1 % 5 ^ K :=\n  ⟨1, fun _ _ => rfl, rfl⟩\n\n/-! ## 3. `goldbach_via_angles` (formal_verification): falso, e verdadeiro com cota k ≤ 19\n\n`prime_angle p = 18·(p mod 20)`, então a equação é `p mod 20 + q mod 20 = 2k`.\nComo `p mod 20 ≤ 19`, ela falha para `k = 20` (mesmo sem exigir primalidade);\npara `1 ≤ k ≤ 19` há primos que a satisfazem. A cota exata é `k ≤ 19`. -/\n\ntheorem goldbach_angulos_falso :\n    ¬ ∀ k : Nat, k > 0 → ∃ p q : Nat, 18 * (p % 20) + 18 * (q % 20) = 18 * (2 * k) := by\n  intro h\n  obtain ⟨p, q, hpq⟩ := h 20 (by decide)\n  have hp := Nat.mod_lt p (show 20 > 0 by decide)\n  have hq := Nat.mod_lt q (show 20 > 0 by decide)\n  omega\n\n/-- Primalidade por divisão, decidível no kernel para números pequenos. -/\ndef ehPrimo (n : Nat) : Bool :=\n  2 ≤ n && (List.range (n - 2)).all (fun d => n % (d + 2) != 0)\n\n/-- Testemunhas `(k, p, q)`: `p`, `q` primos com `p mod 20 + q mod 20 = 2k`. -/\ndef testemunhas : List (Nat × Nat × Nat) :=\n  [(1, 41, 41), (2, 2, 2), (3, 3, 3), (4, 41, 7), (5, 5, 5), (6, 41, 11), (7, 7, 7),\n   (8, 3, 13), (9, 29, 29), (10, 41, 19), (11, 11, 11), (12, 11, 13), (13, 13, 13),\n   (14, 29, 19), (15, 13, 17), (16, 13, 19), (17, 17, 17), (18, 17, 19), (19, 19, 19)]\n\ntheorem goldbach_angulos_cota :\n    testemunhas.map (fun t => t.1) = List.range' 1 19 ∧\n    testemunhas.all (fun t => ehPrimo t.2.1 && ehPrimo t.2.2 && (t.2.1 % 20 + t.2.2 % 20 == 2 * t.1))\n      = true := by\n  decide\n\n/-! ## 4. Dados de contraexemplos (a refutação completa usa `Nat.Prime`, da Mathlib) -/\n\n/-- `hyperprime_crt_property`: a estrutura só exige primalidade. Com `stages = [(3, 0)]` e\n    `primes = [5]`, tem-se `p = 3 ≤ 3` e `5 ≢ 1 (mod 3)`. -/\nexample : ehPrimo 3 = true ∧ ehPrimo 5 = true ∧ 5 % 3 ≠ 1 % 3 := by decide\n\n/-- `hyperprime_decimal_tail`: com `stages = [(0, 1)]` e `primes = [3]`, `3 ≢ 1 (mod 10)`. -/\nexample : ehPrimo 3 = true ∧ 3 % 10 ^ 1 ≠ 1 % 10 ^ 1 := by decide\n\n/-- `crt_exists` pede unicidade em ℕ: com `m = [2]`, `a = [1]`, tanto `1` quanto `3` resolvem. -/\nexample : 1 % 2 = 1 % 2 ∧ 3 % 2 = 1 % 2 ∧ (1 : Nat) ≠ 3 := by decide\n\nend HorizonPrimeAuditoria\n\n#print axioms HorizonPrimeAuditoria.overspill_inconsistente\n#print axioms HorizonPrimeAuditoria.goldbach_angulos_falso\n#print axioms HorizonPrimeAuditoria.goldbach_angulos_cota\n",
+   "verificacao_feita": "lean Auditoria.lean com Lean 4.35.0: exit 0, sem erros nem avisos"
+  },
+  "estado": "nao_verificado",
+  "certificate_issued": false
+ },
+ "certificate_issued": false,
+ "tarefas": [
+  "MC02"
+ ]
+}

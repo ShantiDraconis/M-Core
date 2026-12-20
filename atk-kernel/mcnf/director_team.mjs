@@ -78,7 +78,7 @@ else if(cmd==='job'){
   const packet={...job,ordem:eligible.indexOf(job),tasks:work.tasks.filter(t=>job.task_ids.includes(t.id))};
   const r=await new Promise(resolveResult=>{
    const child=spawn(executable,[],{shell:false});let stdout='',stderr='',error=null;
-   const timer=setTimeout(()=>{error='timeout';child.kill('SIGKILL');},120000);
+   const timer=setTimeout(()=>{error='timeout';child.kill('SIGKILL');},Math.max(10000,Number(process.env.MCORE_JOB_TIMEOUT_MS)||120000));
    child.stdout.on('data',d=>{stdout+=d;if(stdout.length>4*1024*1024){error='output limit';child.kill('SIGKILL');}});
    child.stderr.on('data',d=>{stderr+=d;if(stderr.length>4*1024*1024){error='output limit';child.kill('SIGKILL');}});
    child.on('error',e=>{error=e.message;});child.stdin.on('error',e=>{error=e.message;});
