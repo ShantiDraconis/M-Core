@@ -1,0 +1,93 @@
+#!/usr/bin/env node
+// Verificador independente das respostas dos executores de IA: o kernel do Lean decide.
+// uso: node atk-kernel/mcnf/verificar_lean.mjs DIRETORIO_DO_CICLO
+// Para cada <job>.json do ciclo com código em returned.resposta.lean:
+//   1. recusa o fonte se tiver sorry, admit, axiom, native_decide, implemented_by, extern ou unsafe;
+//   2. grava <ciclo>/lean/<job>.lean, acrescenta `#print axioms` de cada teorema e compila
+//      (padrão: `lake env lean` dentro de atk-kernel; MCORE_LEAN_CMD troca o comando, para testes);
+//   3. KERNEL_OK só se compilou sem erro, sem `sorry` e todo teorema usa no máximo
+//      propext, Classical.choice e Quot.sound.
+// KERNEL_OK não é certificado nem muda bandeira terminal: é compilação local, sem CI (grau 50 no Veritas).
+import {readFileSync, writeFileSync, readdirSync, mkdirSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {join, resolve, dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const PERMITIDOS = new Set(['propext', 'Classical.choice', 'Quot.sound']);
+const PROIBIDOS = /\b(sorry|admit|native_decide|implemented_by|unsafe)\b|^\s*(private\s+|protected\s+)?axiom\s|@\[\s*extern/m;
+const kernelDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const timeoutS = Number(process.env.MCORE_LEAN_TIMEOUT || 900);
+
+function semComentarios(s) {
+  let out = '', i = 0, prof = 0;
+  while (i < s.length) {
+    if (s.startsWith('/-', i)) { prof++; i += 2; continue; }
+    if (prof && s.startsWith('-/', i)) { prof--; i += 2; continue; }
+    if (prof) { out += s[i] === '\n' ? '\n' : ' '; i++; continue; }
+    if (s.startsWith('--', i)) { const j = s.indexOf('\n', i); i = j < 0 ? s.length : j; continue; }
+    out += s[i++];
+  }
+  return out;
+}
+
+function teoremas(fonte) {
+  const nomes = [], pilha = [];
+  for (const linha of semComentarios(fonte).split('\n')) {
+    let m;
+    if ((m = linha.match(/^\s*namespace\s+(\S+)/))) pilha.push(m[1]);
+    else if ((m = linha.match(/^\s*end\s+(\S+)/)) && pilha.length && pilha[pilha.length - 1] === m[1]) pilha.pop();
+    else if ((m = linha.match(/^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable)\s+)*(?:theorem|lemma)\s+([^\s:({\[]+)/))) {
+      const n = m[1].startsWith('_root_.') ? m[1].slice(7) : [...pilha, m[1]].join('.');
+      nomes.push(n);
+    }
+  }
+  return [...new Set(nomes)];
+}
+
+function compilar(arquivo) {
+  const cmd = process.env.MCORE_LEAN_CMD;
+  const [exe, ...args] = cmd ? [cmd, arquivo] : ['lake', 'env', 'lean', arquivo];
+  const r = spawnSync(exe, args, {cwd: kernelDir, encoding: 'utf8', timeout: timeoutS * 1000, maxBuffer: 64 * 1024 * 1024});
+  return {status: r.status, sinal: r.signal, erro: r.error ? String(r.error) : null, log: (r.stdout || '') + (r.stderr || '')};
+}
+
+function verificar(job, fonte, dirLean) {
+  const nomes = teoremas(fonte);
+  if (PROIBIDOS.test(semComentarios(fonte))) return {estado: 'RECUSADO_FONTE', motivo: 'sorry/admit/axiom/native_decide/implemented_by/extern/unsafe no código', teoremas: nomes};
+  if (!nomes.length) return {estado: 'RECUSADO_FONTE', motivo: 'nenhum theorem/lemma', teoremas: nomes};
+  const arquivo = join(dirLean, job.replace(/[^A-Za-z0-9_.-]/g, '_') + '.lean');
+  writeFileSync(arquivo, fonte + '\n\n-- acrescentado pelo verificador\n' + nomes.map(n => `#print axioms ${n}`).join('\n') + '\n');
+  const c = compilar(arquivo);
+  const log = c.log;
+  const erros = log.split('\n').filter(l => /(^|:\s*)error\b/.test(l));
+  const axiomas = {};
+  for (const m of log.matchAll(/'(\S+?)' depends on axioms: \[([^\]]*)\]/g))
+    axiomas[m[1]] = m[2].split(',').map(a => a.trim()).filter(Boolean);
+  for (const m of log.matchAll(/'(\S+?)' does not depend on any axioms/g)) axiomas[m[1]] = [];
+  const faltando = nomes.filter(n => !(n in axiomas));
+  const ruins = Object.entries(axiomas).filter(([, ax]) => ax.some(a => !PERMITIDOS.has(a)));
+  const ok = c.status === 0 && !c.erro && !erros.length && !/declaration uses 'sorry'/.test(log) && !faltando.length && !ruins.length;
+  return {estado: ok ? 'KERNEL_OK' : 'KERNEL_FALHOU', arquivo, teoremas: nomes, axiomas,
+    motivo: ok ? '' : [c.erro, c.sinal && 'sinal ' + c.sinal, c.status !== 0 && 'exit ' + c.status, erros.length && erros.slice(0, 5).join(' | '),
+      faltando.length && 'sem #print axioms: ' + faltando.join(', '), ruins.length && 'axiomas fora do padrão: ' + JSON.stringify(ruins)].filter(Boolean).join('; '),
+    log: log.slice(-8000)};
+}
+
+const dir = resolve(process.argv[2] || '');
+if (!process.argv[2]) { console.error('uso: verificar_lean.mjs DIRETORIO_DO_CICLO'); process.exit(2); }
+const dirLean = join(dir, 'lean');
+mkdirSync(dirLean, {recursive: true});
+const resultados = [];
+for (const f of readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'verificacao.json').sort()) {
+  let r; try { r = JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { continue; }
+  const job = r.id || f.replace(/\.json$/, '');
+  const resp = r.returned?.resposta;
+  if (r.state !== 'worker_returned_unverified' || !resp) { resultados.push({job, estado: 'SEM_RESPOSTA', motivo: r.error || r.stderr?.slice(0, 300) || ''}); continue; }
+  if (!resp.lean || !String(resp.lean).trim()) { resultados.push({job, estado: 'SEM_LEAN', tipo: resp.tipo || null}); continue; }
+  resultados.push({job, tipo: resp.tipo || null, ...verificar(job, String(resp.lean), dirLean)});
+}
+const resumo = {};
+for (const r of resultados) resumo[r.estado] = (resumo[r.estado] || 0) + 1;
+const saida = {resumo, resultados, kernel: process.env.MCORE_LEAN_CMD || 'lake env lean', certificate_issued: false};
+writeFileSync(join(dir, 'verificacao.json'), JSON.stringify(saida, null, 2));
+console.log(JSON.stringify({resumo, certificate_issued: false}));
