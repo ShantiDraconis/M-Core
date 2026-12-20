@@ -6,7 +6,10 @@
 // (CLOSED_MATH, OPEN_MATH, verde) é lida ou escrita por este executor.
 //
 // Variáveis (cada pacote vai para um provedor, em rodízio pela ordem do pacote na fila):
-//   MCORE_PROVIDERS  lista separada por vírgula: anthropic, openai, compat, mock (padrão: anthropic)
+//   MCORE_PROVIDERS  lista separada por vírgula: claude-code, anthropic, openai, compat, mock (padrão: anthropic)
+//   claude-code: roda o Claude Code (`claude -p`) com CLAUDE_CODE_OAUTH_TOKEN, o token da ASSINATURA do Claude
+//                (gerado uma vez com `claude setup-token`); CLAUDE_CODE_MODEL opcional (ex.: opus, sonnet).
+//                ANTHROPIC_API_KEY é removida do ambiente desse processo para o consumo sair do plano, não da API.
 //   ANTHROPIC_API_KEY, ANTHROPIC_MODEL (padrão claude-sonnet-5-5)
 //   OPENAI_API_KEY, OPENAI_MODEL (obrigatório), OPENAI_BASE_URL (padrão https://api.openai.com/v1)
 //   COMPAT_API_KEY, COMPAT_MODEL, COMPAT_BASE_URL (endpoint compatível com a API da OpenAI; os três obrigatórios)
@@ -15,6 +18,7 @@
 //   MCORE_TIMEOUT_MS tempo máximo da chamada (padrão 110000; o diretor mata o processo em 120 s)
 //   MCORE_MOCK       só para testes: ok | ruim
 import {readFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
 
 const providers = (process.env.MCORE_PROVIDERS || process.env.MCORE_PROVIDER || 'anthropic')
   .split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
@@ -27,7 +31,12 @@ Execute as tarefas do pacote seguindo o contrato e a política de evidência del
 2. Nunca declare estado terminal (CLOSED_MATH, OPEN_MATH, verde, certificado). Quem decide é o kernel do Lean e o auditor.
 3. Cite literatura só quando tiver certeza da referência; se não tiver, diga que não tem.
 4. Prefira formalizar lemas já conhecidos da literatura que estejam no caminho das tarefas: pequenos, um por arquivo.
-5. Código Lean, se houver: arquivo completo para Lean 4.35.0 com Mathlib (pode usar \`import Mathlib\`), sem sorry, admit,
+5. Lógicas do projeto: nenhum estado é só verdadeiro ou só falso. Separe o que está provado, o que está refutado, o que
+   coexiste (evidência dos dois lados) e o que falta (nada); o "falta" deve ser a classe exata do comportamento que falta.
+   Pode usar a lógica vetorial (Belnap/LPA2v) e o indeterminado exato 0/0 = I como ferramentas, desde que tudo seja
+   definido em Lean e nada disso substitua uma prova do enunciado clássico. Você NÃO declara percentuais: o verificador
+   os calcula a partir do que passar no kernel.
+6. Código Lean, se houver: arquivo completo para Lean 4.35.0 com Mathlib (pode usar \`import Mathlib\`), sem sorry, admit,
    axiom, native_decide, implemented_by ou extern; declarações dentro de \`namespace ShantiDraconis.Trabalho\`; e ao final
    um \`#print axioms\` para cada teorema. Código que não compila será recusado; não proponha o que não verificou mentalmente.
 Responda SOMENTE com um objeto JSON, sem texto fora dele, com as chaves:
@@ -74,6 +83,22 @@ async function compativel(nome, key, base, model, sistema, usuario) {
   return {texto: j.choices?.[0]?.message?.content || '', uso: j.usage || null, model};
 }
 
+function claudeCode(sistema, usuario) {
+  if (!process.env.CLAUDE_CODE_OAUTH_TOKEN) throw Error('CLAUDE_CODE_OAUTH_TOKEN ausente (gere com `claude setup-token`)');
+  const args = ['-p', '--output-format', 'json', '--append-system-prompt', sistema,
+    '--max-turns', String(process.env.CLAUDE_CODE_MAX_TURNS || 1)];
+  if (process.env.CLAUDE_CODE_MODEL) args.push('--model', process.env.CLAUDE_CODE_MODEL);
+  const env = {...process.env};
+  delete env.ANTHROPIC_API_KEY;
+  const r = spawnSync(process.env.CLAUDE_CODE_BIN || 'claude', args,
+    {input: usuario, encoding: 'utf8', timeout: timeoutMs, maxBuffer: 32 * 1024 * 1024, env});
+  if (r.error) throw Error('claude-code: ' + String(r.error));
+  let j; try { j = JSON.parse(r.stdout); } catch { throw Error('claude-code: saída não-JSON: ' + (r.stdout || r.stderr || '').slice(0, 500)); }
+  if (r.status !== 0 || j.is_error) throw Error('claude-code: ' + JSON.stringify(j).slice(0, 500));
+  return {texto: String(j.result || ''), uso: {usage: j.usage || null, total_cost_usd: j.total_cost_usd ?? null},
+    model: process.env.CLAUDE_CODE_MODEL || 'claude-code'};
+}
+
 function extrairJson(texto) {
   const a = texto.indexOf('{'), b = texto.lastIndexOf('}');
   if (a >= 0 && b > a) {
@@ -89,6 +114,7 @@ async function main() {
   const usuario = 'Pacote do diretor (JSON):\n' + JSON.stringify(pacote);
   let saida;
   if (provider === 'mock') saida = {...mock(pacote), model: 'mock'};
+  else if (provider === 'claude-code') saida = claudeCode(SISTEMA, usuario);
   else if (provider === 'anthropic') saida = await anthropic(SISTEMA, usuario);
   else if (provider === 'openai') saida = await compativel('openai', process.env.OPENAI_API_KEY,
     process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1', process.env.OPENAI_MODEL || process.env.MCORE_MODEL, SISTEMA, usuario);

@@ -16,7 +16,9 @@ Cada pacote vai para um provedor, em rodízio pela ordem do pacote na fila.
 
 | variável | padrão | para quê |
 |---|---|---|
-| `MCORE_PROVIDERS` | `anthropic` | lista: `anthropic`, `openai`, `compat` (ex.: `anthropic,openai,compat`) |
+| `MCORE_PROVIDERS` | `anthropic` | lista: `claude-code`, `anthropic`, `openai`, `compat` (ex.: `claude-code` ou `anthropic,openai,compat`) |
+| `CLAUDE_CODE_OAUTH_TOKEN`, `CLAUDE_CODE_MODEL` | — | Claude Code com o token da **assinatura** do Claude, gerado uma vez com `claude setup-token`; sem chave de API |
+| `MCORE_JOB_TIMEOUT_MS`, `MCORE_TIMEOUT_MS` | 120000, 110000 | tempo por pacote no diretor e no executor (para `claude-code`, 600000 e 590000) |
 | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | modelo `claude-sonnet-5-5` | Claude |
 | `OPENAI_API_KEY`, `OPENAI_MODEL` | modelo obrigatório | OpenAI |
 | `COMPAT_API_KEY`, `COMPAT_BASE_URL`, `COMPAT_MODEL` | os três obrigatórios | outro endpoint compatível com a API da OpenAI |
@@ -33,6 +35,12 @@ As chaves são postas no painel do Railway pelo dono da conta, nunca no código.
 
 Com o ciclo contínuo nos padrões, o teto é de 4 ciclos × 5 pacotes = 20 chamadas por dia, cada uma com no máximo
 6000 tokens de saída; a fila gira e passa pelas 136 tarefas em cerca de 7 dias.
+
+## Lotes manuais
+
+Respostas produzidas fora do ciclo (por exemplo, por Claude na conversa) ficam em
+`atk-kernel/mcnf/trabalho/<lote>/<tarefa>.json`, no mesmo formato que o diretor grava. A cada deploy, `run_agentes.sh`
+passa todos os lotes pelo kernel e publica `SHANTI_LOTE_MANUAL <lote> {...}` no log.
 
 ## Estados
 

@@ -1,7 +1,7 @@
 # Shanti Draconis + executores de IA + verificação no kernel (Lean 4.35.0 e Mathlib do atk-kernel).
 # Railway: RAILWAY_DOCKERFILE_PATH=Dockerfile.agentes; volume em /data; variáveis em atk-kernel/mcnf/AGENTES_IA.md.
 FROM debian:bookworm-slim
-RUN apt-get update && apt-get install -y --no-install-recommends bash curl ca-certificates git zstd python3 build-essential nodejs \
+RUN apt-get update && apt-get install -y --no-install-recommends bash curl ca-certificates git zstd python3 build-essential nodejs npm \
  && rm -rf /var/lib/apt/lists/*
 ENV ELAN_HOME=/opt/elan
 ENV PATH=/opt/elan/bin:$PATH
@@ -9,6 +9,8 @@ WORKDIR /src
 COPY atk-kernel/lean-toolchain /tmp/kernel-toolchain
 RUN curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan.sh \
  && sh /tmp/elan.sh -y --default-toolchain none && elan toolchain install "$(cat /tmp/kernel-toolchain)" && rm /tmp/elan.sh
+# Claude Code, para o provedor claude-code (token da assinatura em CLAUDE_CODE_OAUTH_TOKEN).
+RUN (npm install -g @anthropic-ai/claude-code && claude --version) || echo "CLAUDE_CODE_INSTALL_FAILED"
 COPY . /src
 RUN chmod +x atk-kernel/mcnf/worker_ia.mjs atk-kernel/mcnf/run_agentes.sh && node --version
 CMD ["sh", "atk-kernel/mcnf/run_agentes.sh"]
