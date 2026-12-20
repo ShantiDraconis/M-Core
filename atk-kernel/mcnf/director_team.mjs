@@ -67,14 +67,15 @@ else if(cmd==='job'){
 }else if(cmd==='run'){
  // Explicit opt-in worker command. No shell; a worker reads JSON from stdin and writes JSON stdout.
  // No automatic promotion or interpretation of returned claims. Use an isolated worker environment.
- const executable=args[0],directory=args[1],limit=Number(args[2]||'1');
- if(!executable||!directory||!Number.isInteger(limit)||limit<1||limit>dispatch.jobs.length)throw Error('run EXECUTABLE OUTPUT_DIR MAX_JOBS');
+ const executable=args[0],directory=args[1],limit=Number(args[2]||'1'),offset=Number(args[3]||'0');
+ if(!executable||!directory||!Number.isInteger(limit)||limit<1||limit>dispatch.jobs.length||!Number.isInteger(offset)||offset<0)throw Error('run EXECUTABLE OUTPUT_DIR MAX_JOBS [OFFSET]');
  const path=resolve(directory);mkdirSync(path,{recursive:true});
  const eligible=dispatch.jobs.filter(j=>j.state==='queued'),results=[];
- const queue=eligible.slice(0,limit);let cursor=0;
+ // OFFSET faz a fila girar entre ciclos: cada ciclo pega os próximos MAX_JOBS pacotes.
+ const queue=Array.from({length:Math.min(limit,eligible.length)},(_,k)=>eligible[(offset+k)%eligible.length]);let cursor=0;
  const concurrency=Math.max(1,Math.min(4,Number(process.env.MCORE_WORKERS)||2));
  async function runOne(job){
-  const packet={...job,tasks:work.tasks.filter(t=>job.task_ids.includes(t.id))};
+  const packet={...job,ordem:eligible.indexOf(job),tasks:work.tasks.filter(t=>job.task_ids.includes(t.id))};
   const r=await new Promise(resolveResult=>{
    const child=spawn(executable,[],{shell:false});let stdout='',stderr='',error=null;
    const timer=setTimeout(()=>{error='timeout';child.kill('SIGKILL');},120000);
@@ -91,4 +92,4 @@ else if(cmd==='job'){
  }
  await Promise.all(Array.from({length:concurrency},async()=>{while(cursor<queue.length){const job=queue[cursor++];await runOne(job);}}));
  out({results,not_dispatched:eligible.length-results.length,deferred:dispatch.jobs.length-eligible.length,certificate_issued:false});
-}else throw Error('plan | probe | job ID | run EXECUTABLE OUTPUT_DIR MAX_JOBS');
+}else throw Error('plan | probe | job ID | run EXECUTABLE OUTPUT_DIR MAX_JOBS [OFFSET]');

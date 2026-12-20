@@ -1,0 +1,54 @@
+# Executores de IA do Shanti Draconis
+
+O diretor (`shanti_director.mjs`) monta os pacotes de trabalho do time; até aqui nenhum agente os executava
+(`BLOCKED_NO_MATHEMATICAL_WORKER`). Estes arquivos ligam os executores:
+
+| arquivo | papel |
+|---|---|
+| `worker_ia.mjs` | executor: lê um pacote JSON no stdin, chama o modelo de IA e devolve JSON no stdout |
+| `verificar_lean.mjs` | verificador: compila no kernel do Lean todo código devolvido e recusa sorry, axiomas novos e erros |
+| `continuous_runner.mjs` | ciclo: plano → próximos pacotes → executores → kernel, com teto de gasto |
+| `run_agentes.sh` + `Dockerfile.agentes` | serviço do Railway (Lean 4.35.0 + Mathlib do atk-kernel + Node) |
+
+## Variáveis do serviço
+
+Cada pacote vai para um provedor, em rodízio pela ordem do pacote na fila.
+
+| variável | padrão | para quê |
+|---|---|---|
+| `MCORE_PROVIDERS` | `anthropic` | lista: `anthropic`, `openai`, `compat` (ex.: `anthropic,openai,compat`) |
+| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | modelo `claude-sonnet-5-5` | Claude |
+| `OPENAI_API_KEY`, `OPENAI_MODEL` | modelo obrigatório | OpenAI |
+| `COMPAT_API_KEY`, `COMPAT_BASE_URL`, `COMPAT_MODEL` | os três obrigatórios | outro endpoint compatível com a API da OpenAI |
+| `MCORE_MAX_JOBS` | 5 | pacotes por ciclo (teto de gasto) |
+| `MCORE_CYCLE_SECONDS` | 21600 | intervalo entre ciclos (6 h) |
+| `MCORE_MAX_CYCLES` | 0 | ciclos por deploy (0 = sem limite; 1 = ciclo de teste) |
+| `MCORE_MAX_TOKENS` | 6000 | tokens de saída por pacote |
+| `MCORE_VERIFY` | 1 | compila o código devolvido no kernel |
+
+As chaves são postas no painel do Railway pelo dono da conta, nunca no código.
+
+**Ciclo de teste:** `MCORE_PROVIDERS=anthropic,openai,compat`, `MCORE_MAX_JOBS=5`, `MCORE_MAX_CYCLES=1`: cinco pacotes
+(Claude, OpenAI, compatível, Claude, OpenAI), uma vez, e o serviço para.
+
+Com o ciclo contínuo nos padrões, o teto é de 4 ciclos × 5 pacotes = 20 chamadas por dia, cada uma com no máximo
+6000 tokens de saída; a fila gira e passa pelas 136 tarefas em cerca de 7 dias.
+
+## Estados
+
+- `worker_failed`: o executor não respondeu (chave ausente, erro HTTP, tempo esgotado).
+- `SEM_LEAN`: a resposta não trouxe código (por exemplo, `inferencia_aberta` com a primeira lacuna).
+- `RECUSADO_FONTE`: o código tem `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern` ou `unsafe`.
+- `KERNEL_FALHOU`: não compilou, ou usa axioma fora de propext, Classical.choice e Quot.sound.
+- `KERNEL_OK`: compilou no kernel local. **Não é certificado**: nenhuma bandeira terminal muda, e o resultado
+  só entra no repositório depois de revisão e do portão `universal_green.py`.
+
+Tudo fica em `$MCORE_STATE_DIR/cycle-N/` (`<job>.json`, `lean/<job>.lean`, `verificacao.json`) e o resumo
+de cada ciclo sai no log como `SHANTI_AGENTES_CICLO {...}`.
+
+## Teste local sem custo
+
+```sh
+MCORE_STATE_DIR=/tmp/agentes MCORE_WORKER=$PWD/atk-kernel/mcnf/worker_ia.mjs MCORE_PROVIDERS=mock \
+MCORE_MAX_JOBS=3 MCORE_MAX_CYCLES=1 MCORE_VERIFY=1 MCORE_LEAN_CMD=lean node atk-kernel/mcnf/continuous_runner.mjs
+```
