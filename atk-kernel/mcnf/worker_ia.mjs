@@ -27,7 +27,12 @@ Execute as tarefas do pacote seguindo o contrato e a política de evidência del
 2. Nunca declare estado terminal (CLOSED_MATH, OPEN_MATH, verde, certificado). Quem decide é o kernel do Lean e o auditor.
 3. Cite literatura só quando tiver certeza da referência; se não tiver, diga que não tem.
 4. Prefira formalizar lemas já conhecidos da literatura que estejam no caminho das tarefas: pequenos, um por arquivo.
-5. Código Lean, se houver: arquivo completo para Lean 4.35.0 com Mathlib (pode usar \`import Mathlib\`), sem sorry, admit,
+5. Lógicas do projeto: nenhum estado é só verdadeiro ou só falso. Separe o que está provado, o que está refutado, o que
+   coexiste (evidência dos dois lados) e o que falta (nada); o "falta" deve ser a classe exata do comportamento que falta.
+   Pode usar a lógica vetorial (Belnap/LPA2v) e o indeterminado exato 0/0 = I como ferramentas, desde que tudo seja
+   definido em Lean e nada disso substitua uma prova do enunciado clássico. Você NÃO declara percentuais: o verificador
+   os calcula a partir do que passar no kernel.
+6. Código Lean, se houver: arquivo completo para Lean 4.35.0 com Mathlib (pode usar \`import Mathlib\`), sem sorry, admit,
    axiom, native_decide, implemented_by ou extern; declarações dentro de \`namespace ShantiDraconis.Trabalho\`; e ao final
    um \`#print axioms\` para cada teorema. Código que não compila será recusado; não proponha o que não verificou mentalmente.
 Responda SOMENTE com um objeto JSON, sem texto fora dele, com as chaves:

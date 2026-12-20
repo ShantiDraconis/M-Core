@@ -8,6 +8,7 @@
 //   3. KERNEL_OK só se compilou sem erro, sem `sorry` e todo teorema usa no máximo
 //      propext, Classical.choice e Quot.sound.
 // KERNEL_OK não é certificado nem muda bandeira terminal: é compilação local, sem CI (grau 50 no Veritas).
+// Cada resultado sai com vetor (pró, contra) e relatório V/F/C/N que soma 100.
 import {readFileSync, writeFileSync, readdirSync, mkdirSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {join, resolve, dirname} from 'node:path';
@@ -86,8 +87,22 @@ for (const f of readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'verif
   if (!resp.lean || !String(resp.lean).trim()) { resultados.push({job, estado: 'SEM_LEAN', tipo: resp.tipo || null}); continue; }
   resultados.push({job, tipo: resp.tipo || null, ...verificar(job, String(resp.lean), dirLean)});
 }
+// Vetor Veritas (pró, contra) em %, CALCULADO pelo verificador, nunca declarado pela IA.
+// Graus como em veritas/regras.json: kernel local sem CI = 50; resposta sem código checado = 0.
+// Uma refutação ou contraexemplo que passa no kernel conta do lado contra.
+function vetor(r) {
+  if (r.estado !== 'KERNEL_OK') return {pro: 0, contra: 0};
+  return (r.tipo === 'refutacao' || r.tipo === 'contraexemplo') ? {pro: 0, contra: 50} : {pro: 50, contra: 0};
+}
+function relatorio({pro, contra}) {
+  const c = Math.min(pro, contra);
+  return {verdadeiro: pro - c, falso: contra - c, coexistente: c, nada: 100 - Math.max(pro, contra)};
+}
+for (const r of resultados) { r.vetor = vetor(r); r.relatorio = relatorio(r.vetor); }
 const resumo = {};
 for (const r of resultados) resumo[r.estado] = (resumo[r.estado] || 0) + 1;
+const media = k => resultados.length ? Math.round(resultados.reduce((a, r) => a + r.relatorio[k], 0) / resultados.length) : 0;
+resumo.relatorio_medio = {verdadeiro: media('verdadeiro'), falso: media('falso'), coexistente: media('coexistente'), nada: media('nada')};
 const saida = {resumo, resultados, kernel: process.env.MCORE_LEAN_CMD || 'lake env lean', certificate_issued: false};
 writeFileSync(join(dir, 'verificacao.json'), JSON.stringify(saida, null, 2));
 console.log(JSON.stringify({resumo, certificate_issued: false}));
