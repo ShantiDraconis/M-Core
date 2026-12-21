@@ -80,10 +80,21 @@ def main():
         v = STATUS.get(reg[ob]["status"], (0, 0)) if ob in reg else (0, 0)
         fr[campo] = {"obrigacao": ob or "sem_registro", "vetor": list(v), "relatorio": rel(*v)}
     fr_conj = conj([tuple(x["vetor"]) for x in fr.values()])
+    # (1,1) = conflito de evidência (prova e refutação sob as mesmas hipóteses dariam False): auditoria imediata,
+    # nunca certificado terminal.
+    conflitos = [ob for ob in reg if all(x > 0 for x in STATUS.get(reg[ob]["status"], (0, 0)))]
+    if conflitos:
+        alerta = (alerta + "; " if alerta else "") + "CONFLITO_DE_EVIDENCIA em " + ",".join(conflitos) + ": auditar enunciado, hipóteses, axiomas"
     final_root_real = {"lacunas": fr, "fechadas": sum(1 for x in fr.values() if tuple(x["vetor"]) == (100, 0)), "total": 14,
-                       "logico": list(fr_conj), "relatorio": rel(*fr_conj), "habitado": final(fr_conj) is True,
+                       "logico": list(fr_conj), "relatorio": rel(*fr_conj), "habitado": False, "historical_coverage_complete": final(fr_conj) is True,
                        "sem_registro": [c for c, x in fr.items() if x["obrigacao"] == "sem_registro"],
-                       "criterio": "ATK.FinalRootSpec.final_root_real_nonempty_iff"}
+                       "criterio": "historical_coverage_only_not_a_terminal_certificate"}
+    direto = None
+    if os.environ.get("MCORE_DIRECT_REPORT"):
+        try:
+            direto = json.load(open(os.environ["MCORE_DIRECT_REPORT"], encoding="utf-8")).get("summary")
+        except (OSError, ValueError):
+            pass
     censo = None
     if a.censo and os.path.exists(a.censo):
         r = json.load(open(a.censo, encoding="utf-8")).get("resumo") or {}
@@ -92,7 +103,8 @@ def main():
     ponto = {"em": agora,
              "CLOSED_MATH": {"logico": list(closed), "relatorio": rel(*closed), "booleano": final(closed), "quantitativo": q_closed},
              "OPEN_MATH": {"logico": list(opened), "relatorio": rel(*opened), "booleano": final(opened), "quantitativo": 100 - q_closed},
-             "residual": residual, "censo": censo, "alerta": alerta, "FINAL_ROOT_real": final_root_real}
+             "residual": residual, "censo": censo, "alerta": alerta, "FINAL_ROOT_real": final_root_real,
+             "FINAL_ROOT_direct": direto, "active_route": "DIRECT", "coverage_metrics": "historical_only"}
     hist = json.load(open(a.historico, encoding="utf-8")) if os.path.exists(a.historico) else {"pontos": []}
     anterior = hist["pontos"][-1] if hist["pontos"] else None
     ponto["delta_quantitativo"] = q_closed - anterior["CLOSED_MATH"]["quantitativo"] if anterior else 0
@@ -116,7 +128,7 @@ def main():
         "delta_quantitativo": ponto["delta_quantitativo"], "delta_teoremas_kernel": ponto["delta_teoremas_kernel"],
         "FINAL_ROOT_real": {"fechadas": f"{final_root_real['fechadas']}/14", "habitado": final_root_real["habitado"],
                             "V/F/C/N": list(final_root_real["relatorio"].values()), "sem_registro": final_root_real["sem_registro"]},
-        "alerta": alerta, "certificate_issued": False}, ensure_ascii=False))
+        "FINAL_ROOT_direct": direto, "active_route": "DIRECT", "alerta": alerta, "certificate_issued": bool(direto and direto.get("certificate_issued"))}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
