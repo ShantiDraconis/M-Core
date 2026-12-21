@@ -1,8 +1,153 @@
 {
- "atualizado": "2026-12-21T20:00:59Z",
- "fonte": "conversa Claude + ciclo Railway 2026-12-21T02:38Z (deploy 613035d)",
+ "schema": "mcore.registro.v1",
+ "gerado_em": "2026-12-21T03:40:00+00:00",
+ "gerado_por": "atk-kernel/mcnf/registro_unico.py",
+ "entradas": {
+  "obligations": {
+   "arquivo": "atk-kernel/scripts/obligations.json",
+   "blob": "3328cb5d2b1048c18d7a442924369d58f3c953f6"
+  },
+  "terminal_gates": {
+   "arquivo": "atk-kernel/scripts/terminal_gates.json",
+   "blob": "1ab76c57524df6051793c1f70e8d4b2051c83df4"
+  },
+  "registro_calculado": {
+   "arquivo": "atk-kernel/mcnf/registro_calculado.json",
+   "blob": "26fbb5c95f7d4fc55f9560885d304d0224328bd8"
+  },
+  "status_calculado": {
+   "arquivo": "atk-kernel/audits/status_calculado.json",
+   "blob": "c6461e0b57d1aaa231654336dab6f77ea96ee792"
+  },
+  "auditoria_axiomas": {
+   "arquivo": "atk-kernel/audits/auditoria_axiomas.tsv",
+   "blob": "684f71ed103dbaf8471754b8633053c25208cf6a"
+  },
+  "provenance": {
+   "arquivo": "atk-kernel/audits/provenance.json",
+   "blob": "1d20779d40ab4d5a7639ef5fcd80f19cb3d6bbf6"
+  },
+  "composicao": {
+   "arquivo": "atk-kernel/mcnf/execucoes/fechamento-12repos-20261221.json",
+   "blob": "b2ae501f79de1ee6db4468a86b6e65dd2de15e4e"
+  }
+ },
+ "estados_permitidos": [
+  "OPEN_MATH",
+  "PARAMETER_UNRESOLVED",
+  "WITNESS_REQUIRED",
+  "PROOF_REQUIRED",
+  "VERIFICATION_REQUIRED",
+  "REFUTED",
+  "VERIFIED",
+  "CLOSED_MATH"
+ ],
  "FINAL_ROOT": {
-  "tipo": "ATK.FinalRootSpec.FINAL_ROOT (SReal H Y c f pr e)  (espelho de MCore.GlobalVerification.V2.FINAL_ROOT)",
+  "tipo": "MCore.GlobalVerification.V2.FINAL_ROOT S := { I : UniversalIndex S // VERIFIED_INDEX I }",
+  "arquivo": {
+   "arquivo": "lean/MCore/GlobalVerification.lean",
+   "blob": "2262ab61ad2db849e0ea737c5ea0a1cd9dfb82aa"
+  },
+  "objetivo": "Nonempty (FINAL_ROOT S): construir ⟨I, v⟩",
+  "estado": "OPEN_MATH",
+  "vetor": {
+   "verdadeiro": 0,
+   "falso": 0,
+   "coexistente": 0,
+   "nada": 100
+  },
+  "condicoes_VERIFIED_INDEX": {
+   "complete": {
+    "estado": "WITNESS_REQUIRED",
+    "exige_provar_problema_aberto": false,
+    "motivo": "enumeração do snapshot cobre 12 repositórios públicos; privados e demais não lidos"
+   },
+   "faithful": {
+    "estado": "PARAMETER_UNRESOLVED",
+    "exige_provar_problema_aberto": false,
+    "motivo": "L3 (Hodge) e L5 (Yang–Mills) sem modelo genuíno na Mathlib",
+    "pendentes": [
+     "L3",
+     "L5"
+    ]
+   },
+   "provenance": {
+    "estado": "VERIFICATION_REQUIRED",
+    "exige_provar_problema_aberto": false,
+    "motivo": "este registro dá arquivo, commit e blob por evidência; falta testemunha Lean"
+   },
+   "empiricalValidation": {
+    "estado": "WITNESS_REQUIRED",
+    "exige_provar_problema_aberto": false,
+    "motivo": "via Harappan (RequiredLane.harappan): obrigação empírica separada"
+   },
+   "covered": {
+    "estado": "WITNESS_REQUIRED",
+    "exige_provar_problema_aberto": false,
+    "motivo": "∀ p, I.covered p: falta o índice concreto I"
+   },
+   "wellFounded_dependency": {
+    "estado": "VERIFICATION_REQUIRED",
+    "exige_provar_problema_aberto": false,
+    "motivo": "a composição não encontrou ciclo, mas a boa fundação não está provada em Lean"
+   },
+   "statement": {
+    "estado": "OPEN_MATH",
+    "exige_provar_problema_aberto": true,
+    "motivo": "∀ p, S.statement p inclui RiemannHypothesis, Beal, NS, P≠NP, Hodge, BSD, YM",
+    "obrigacoes_abertas": [
+     "O1",
+     "O1m",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "O6",
+     "O7",
+     "O8"
+    ]
+   }
+  },
+  "C_external": "dependências fixadas por revisão (Lean v4.35.0, Mathlib 56a005855ea1); nunca prova externa de obrigação",
+  "CLOSED_MATH": {
+   "estado": "OPEN_MATH",
+   "portao": "atk-kernel/ATK/ClosedMathGate.lean",
+   "portao_existe": false
+  },
+  "residual_R_n": [
+   "B10",
+   "B2",
+   "B5",
+   "B6",
+   "B7",
+   "B8",
+   "L3",
+   "L4",
+   "L5",
+   "MW",
+   "Mod",
+   "O1",
+   "O1m",
+   "O2",
+   "O3",
+   "O4",
+   "O5",
+   "O6",
+   "O7",
+   "O8"
+  ],
+  "obrigacoes_que_sao_os_problemas_abertos": [
+   "O1",
+   "O1m",
+   "O2",
+   "O3",
+   "O4",
+   "O5",
+   "O6",
+   "O7",
+   "O8"
+  ],
+  "tipo_espelho_ATK": "ATK.FinalRootSpec.FINAL_ROOT (SReal H Y c f pr e)  (espelho de MCore.GlobalVerification.V2.FINAL_ROOT)",
   "exatidao": "ATK.FinalRootSpec.final_root_real_nonempty_iff: habitado ⟺ c ∧ f ∧ pr ∧ e ∧ ATK.ClosedMathReal.Lacunas H Y",
   "leitura": "índice, cobertura e boa fundação são construídos dentro da própria prova; a testemunha ⟨I,v⟩ é exatamente tão difícil quanto as 14 lacunas. Metadados (c f pr e) são proposições livres e não fecham nada.",
   "guarda_contra_vacuidade": "com especificação arbitrária (statement := fun _ => True) FINAL_ROOT é habitado de graça; só SReal conta.",
@@ -18,13 +163,3116 @@
    "mordellWeil"
   ]
  },
+ "linhas": {
+  "RH": {
+   "id": "RH",
+   "problema": "Riemann",
+   "enunciado": "RiemannHypothesis",
+   "portao": {
+    "arquivo": "atk-kernel/ATK/Terminal/RH.lean",
+    "teorema": "ATK.Terminal.RH.terminal",
+    "existe_no_main": true
+   },
+   "portao_refutacao": {
+    "arquivo": "atk-kernel/ATK/Terminal/RHRefutacao.lean",
+    "enunciado": "¬ RiemannHypothesis"
+   },
+   "pecas": [
+    "B1",
+    "O1m",
+    "O1",
+    "B9",
+    "B10"
+   ],
+   "estado": "OPEN_MATH",
+   "vetor_logico": {
+    "verdadeiro": 0,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 100
+   },
+   "quantitativo": 50,
+   "residual": [
+    "O1m",
+    "O1",
+    "B10"
+   ],
+   "composicao": {
+    "fecha_sem_prova_externa": false,
+    "fecha_so_com_prova_externa": true,
+    "rotas_restantes": 57
+   },
+   "auditor_22_10": {
+    "linha": "RH",
+    "produtor": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+    "equivalencia": "ATK.NecessidadeRH.rh_iff_DN",
+    "equivalencia_certificada": true,
+    "arquivo_portao": "ATK/Terminal/RH.lean",
+    "arquivo_portao_existe": false,
+    "teorema_portao_certificado": false,
+    "produtor_material": false
+   },
+   "distancia_proved": 17
+  },
+  "Beal": {
+   "id": "Beal",
+   "problema": "Beal",
+   "enunciado": "ATK.Conditional.Beal.BealConjecture",
+   "portao": {
+    "arquivo": "atk-kernel/ATK/Terminal/Beal.lean",
+    "teorema": "ATK.Terminal.Beal.terminal",
+    "existe_no_main": false
+   },
+   "portao_refutacao": {
+    "arquivo": "atk-kernel/ATK/Terminal/BealRefutacao.lean",
+    "enunciado": "¬ ATK.Conditional.Beal.BealConjecture"
+   },
+   "pecas": [
+    "O2",
+    "B2",
+    "B8"
+   ],
+   "estado": "OPEN_MATH",
+   "vetor_logico": {
+    "verdadeiro": 0,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 100
+   },
+   "quantitativo": 33,
+   "residual": [
+    "O2",
+    "B2",
+    "B8"
+   ],
+   "composicao": {
+    "fecha_sem_prova_externa": false,
+    "fecha_so_com_prova_externa": false,
+    "rotas_restantes": 130
+   },
+   "auditor_22_10": {
+    "linha": "Beal",
+    "produtor": "ATK.BealCompleto.ExclusaoResidualFinal",
+    "equivalencia": "ATK.BealCompleto.beal_teorema_completo",
+    "equivalencia_certificada": true,
+    "arquivo_portao": "ATK/Terminal/Beal.lean",
+    "arquivo_portao_existe": false,
+    "teorema_portao_certificado": false,
+    "produtor_material": false
+   },
+   "distancia_proved": 19
+  },
+  "NS": {
+   "id": "NS",
+   "problema": "Navier–Stokes",
+   "enunciado": "ClayStatementA modeloGenuino",
+   "portao": {
+    "arquivo": "atk-kernel/ATK/Terminal/NS.lean",
+    "teorema": "ATK.Terminal.NS.terminal",
+    "existe_no_main": false
+   },
+   "portao_refutacao": {
+    "arquivo": "atk-kernel/ATK/Terminal/NSRefutacao.lean",
+    "enunciado": "¬ (ClayStatementA modeloGenuino)"
+   },
+   "pecas": [
+    "B3",
+    "O3",
+    "L1"
+   ],
+   "estado": "OPEN_MATH",
+   "vetor_logico": {
+    "verdadeiro": 0,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 100
+   },
+   "quantitativo": 67,
+   "residual": [
+    "O3"
+   ],
+   "composicao": {
+    "fecha_sem_prova_externa": false,
+    "fecha_so_com_prova_externa": false,
+    "rotas_restantes": 8
+   },
+   "auditor_22_10": {
+    "linha": "NS",
+    "produtor": "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound M.ns",
+    "arquivo_portao": "ATK/Terminal/NS.lean",
+    "arquivo_portao_existe": false,
+    "teorema_portao_certificado": false,
+    "produtor_material": false
+   },
+   "distancia_proved": 17
+  },
+  "PNP": {
+   "id": "PNP",
+   "problema": "P vs NP",
+   "enunciado": "PneNP modeloGenuino",
+   "portao": {
+    "arquivo": "atk-kernel/ATK/Terminal/PNP.lean",
+    "teorema": "ATK.Terminal.PNP.terminal",
+    "existe_no_main": false
+   },
+   "portao_refutacao": {
+    "arquivo": "atk-kernel/ATK/Terminal/PNPRefutacao.lean",
+    "enunciado": "¬ (PneNP modeloGenuino)"
+   },
+   "pecas": [
+    "B4",
+    "O4",
+    "L2"
+   ],
+   "estado": "OPEN_MATH",
+   "vetor_logico": {
+    "verdadeiro": 0,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 100
+   },
+   "quantitativo": 67,
+   "residual": [
+    "O4"
+   ],
+   "composicao": {
+    "fecha_sem_prova_externa": false,
+    "fecha_so_com_prova_externa": false,
+    "rotas_restantes": 20
+   },
+   "auditor_22_10": {
+    "linha": "PNP",
+    "produtor": "ATK.Conditional.PvsNP.SATNotInP M.cx M.sat",
+    "arquivo_portao": "ATK/Terminal/PNP.lean",
+    "arquivo_portao_existe": false,
+    "teorema_portao_certificado": false,
+    "produtor_material": false
+   },
+   "distancia_proved": 17
+  },
+  "Hodge": {
+   "id": "Hodge",
+   "problema": "Hodge",
+   "enunciado": "HodgeConjecture modeloGenuino",
+   "portao": {
+    "arquivo": "atk-kernel/ATK/Terminal/Hodge.lean",
+    "teorema": "ATK.Terminal.Hodge.terminal",
+    "existe_no_main": false
+   },
+   "portao_refutacao": {
+    "arquivo": "atk-kernel/ATK/Terminal/HodgeRefutacao.lean",
+    "enunciado": "¬ (HodgeConjecture modeloGenuino)"
+   },
+   "pecas": [
+    "B5",
+    "O5",
+    "L3"
+   ],
+   "estado": "OPEN_MATH",
+   "vetor_logico": {
+    "verdadeiro": 0,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 100
+   },
+   "quantitativo": 17,
+   "residual": [
+    "B5",
+    "O5",
+    "L3"
+   ],
+   "composicao": {
+    "fecha_sem_prova_externa": false,
+    "fecha_so_com_prova_externa": false,
+    "rotas_restantes": 0
+   },
+   "auditor_22_10": {
+    "linha": "Hodge",
+    "produtor": "ATK.Conditional.Hodge.MiddleCodimension M.hodge",
+    "arquivo_portao": "ATK/Terminal/Hodge.lean",
+    "arquivo_portao_existe": false,
+    "teorema_portao_certificado": false,
+    "produtor_material": false
+   },
+   "distancia_proved": 23
+  },
+  "BSD": {
+   "id": "BSD",
+   "problema": "BSD",
+   "enunciado": "BSDFull modeloGenuino",
+   "portao": {
+    "arquivo": "atk-kernel/ATK/Terminal/BSD.lean",
+    "teorema": "ATK.Terminal.BSD.terminal",
+    "existe_no_main": false
+   },
+   "portao_refutacao": {
+    "arquivo": "atk-kernel/ATK/Terminal/BSDRefutacao.lean",
+    "enunciado": "¬ (BSDFull modeloGenuino)"
+   },
+   "pecas": [
+    "B6",
+    "O6",
+    "O7",
+    "L4",
+    "Mod",
+    "MW"
+   ],
+   "estado": "OPEN_MATH",
+   "vetor_logico": {
+    "verdadeiro": 0,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 100
+   },
+   "quantitativo": 33,
+   "residual": [
+    "B6",
+    "O6",
+    "O7",
+    "L4",
+    "Mod",
+    "MW"
+   ],
+   "composicao": {
+    "fecha_sem_prova_externa": false,
+    "fecha_so_com_prova_externa": false,
+    "rotas_restantes": 18
+   },
+   "auditor_22_10": {
+    "linha": "BSD",
+    "produtor": "ATK.Conditional.BSD.RankOpen M.bsd ∧ ATK.Conditional.BSD.RefinedOpen M.bsd",
+    "arquivo_portao": "ATK/Terminal/BSD.lean",
+    "arquivo_portao_existe": false,
+    "teorema_portao_certificado": false,
+    "produtor_material": false
+   },
+   "distancia_proved": 23
+  },
+  "YM": {
+   "id": "YM",
+   "problema": "Yang–Mills",
+   "enunciado": "ClayYM modeloGenuino",
+   "portao": {
+    "arquivo": "atk-kernel/ATK/Terminal/YM.lean",
+    "teorema": "ATK.Terminal.YM.terminal",
+    "existe_no_main": false
+   },
+   "portao_refutacao": {
+    "arquivo": "atk-kernel/ATK/Terminal/YMRefutacao.lean",
+    "enunciado": "¬ (ClayYM modeloGenuino)"
+   },
+   "pecas": [
+    "B7",
+    "O8",
+    "L5"
+   ],
+   "estado": "OPEN_MATH",
+   "vetor_logico": {
+    "verdadeiro": 0,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 100
+   },
+   "quantitativo": 17,
+   "residual": [
+    "B7",
+    "O8",
+    "L5"
+   ],
+   "composicao": {
+    "fecha_sem_prova_externa": false,
+    "fecha_so_com_prova_externa": false,
+    "rotas_restantes": 1
+   },
+   "auditor_22_10": {
+    "linha": "YM",
+    "produtor": "ATK.Conditional.YangMills.ConstructiveYM4D M.ym",
+    "arquivo_portao": "ATK/Terminal/YM.lean",
+    "arquivo_portao_existe": false,
+    "teorema_portao_certificado": false,
+    "produtor_material": false
+   },
+   "distancia_proved": 23
+  }
+ },
+ "lacunas_ClosedMathReal": [
+  {
+   "campo": "rh",
+   "obrigacao": "O1m",
+   "estado": "OPEN_MATH"
+  },
+  {
+   "campo": "beal",
+   "obrigacao": "O2",
+   "estado": "OPEN_MATH"
+  },
+  {
+   "campo": "nsB3",
+   "obrigacao": "B3",
+   "estado": "VERIFIED"
+  },
+  {
+   "campo": "nsO3",
+   "obrigacao": "O3",
+   "estado": "OPEN_MATH"
+  },
+  {
+   "campo": "pnp",
+   "obrigacao": "O4",
+   "estado": "OPEN_MATH"
+  },
+  {
+   "campo": "modularidade",
+   "obrigacao": "Mod",
+   "estado": "PROOF_REQUIRED"
+  },
+  {
+   "campo": "mordellWeil",
+   "obrigacao": "MW",
+   "estado": "PROOF_REQUIRED"
+  },
+  {
+   "campo": "bsdB6",
+   "obrigacao": "B6",
+   "estado": "PROOF_REQUIRED"
+  },
+  {
+   "campo": "bsdO6",
+   "obrigacao": "O6",
+   "estado": "OPEN_MATH"
+  },
+  {
+   "campo": "bsdO7",
+   "obrigacao": "O7",
+   "estado": "OPEN_MATH"
+  },
+  {
+   "campo": "hodgeB5",
+   "obrigacao": "B5",
+   "estado": "PROOF_REQUIRED"
+  },
+  {
+   "campo": "hodgeO5",
+   "obrigacao": "O5",
+   "estado": "OPEN_MATH"
+  },
+  {
+   "campo": "ymB7",
+   "obrigacao": "B7",
+   "estado": "PROOF_REQUIRED"
+  },
+  {
+   "campo": "ymO8",
+   "obrigacao": "O8",
+   "estado": "OPEN_MATH"
+  }
+ ],
+ "obrigacoes": {
+  "B1": {
+   "id": "B1",
+   "linha": "RH",
+   "papel": "ponte",
+   "enunciado_lean": "ATK.Conditional.Riemann.BaezDuarteCriterion",
+   "referencia": "Nyman 1950; Beurling 1955; Báez-Duarte 2003",
+   "estado": "VERIFIED",
+   "vetor": {
+    "verdadeiro": 100,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 0
+   },
+   "estado_declarado_original": "PROVADA_NO_KERNEL",
+   "verificado_pelo_kernel": true,
+   "evidencia_kernel": [
+    {
+     "teorema": "ATK.ObligationsClosed.B1",
+     "designado": true,
+     "resultado_kernel": "OK",
+     "axiomas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axiomas_padrao": true,
+     "arquivo": "ATK/ObligationsClosed.lean",
+     "sha256_auditado": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
+     "sha256_atual": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
+     "fecho_imports": 75,
+     "fecho_alterado_ou_nao_auditado": [],
+     "fonte_inalterada": true,
+     "registro": "atk-kernel/audits/auditoria_axiomas.tsv"
+    },
+    {
+     "teorema": "ATK.BaezDuarteBridge.baezDuarteCriterion",
+     "designado": false,
+     "resultado_kernel": "OK",
+     "axiomas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axiomas_padrao": true,
+     "arquivo": "ATK/BaezDuarteBridge.lean",
+     "sha256_auditado": "6cb5d5346a77a4bb236de5c8dd10bfa1753492dc43016a87424d69c148f355a7",
+     "sha256_atual": "6cb5d5346a77a4bb236de5c8dd10bfa1753492dc43016a87424d69c148f355a7",
+     "fecho_imports": 9,
+     "fecho_alterado_ou_nao_auditado": [],
+     "fonte_inalterada": true,
+     "registro": "atk-kernel/audits/auditoria_axiomas.tsv"
+    }
+   ],
+   "CertValid": true,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "RH",
+     "modelo": "ATK.Conditional.Riemann.BaezDuarteCriterion"
+    },
+    "P_parametros": [],
+    "D_dependencias": [
+     "O1m",
+     "O1",
+     "B9",
+     "B10"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 57,
+     "rotas_desta_obrigacao": 0
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.Riemann.BaezDuarteCriterion` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.Conditional.Riemann.BaezDuarteCriterion",
+    "E_evidencias": {
+     "kernel": 2,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [],
+   "tentativa_refutacao": [],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "PROVADA_NO_KERNEL",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/B1.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "IN_KERNEL_REPORTED"
+    }
+   ]
+  },
+  "B2": {
+   "id": "B2",
+   "linha": "Beal",
+   "papel": "ponte",
+   "enunciado_lean": "FermatLastTheorem",
+   "referencia": "Wiles 1995; Taylor–Wiles 1995 (formalização em andamento: ImperialCollegeLondon/FLT) — FLT(3) e FLT(4) já estão na Mathlib; no lane Beal (m-core-beal atk/beal-parity-to-t59-partition-20261001, T59_beyondThree_and_residual_close_beal) a ponte necessária cai para FLT em primos > 3 — no kernel (ATK.BridgeReduction.flt_iff_primos_ge_cinco): FermatLastTheorem ⟺ FLT(p) para todo primo p ≥ 5; a ponte efetiva é só FLTPrimosGeCinco. Teorema-mestre reduzido: closedMath_of_restantes (6 pontes restantes + 8 obrigações); RH ∧ Beal sem pontes: closedMathFaithful_sem_pontes (O1 + ExclusaoResidualDescida).",
+   "estado": "PROOF_REQUIRED",
+   "vetor": {
+    "verdadeiro": 50,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 50
+   },
+   "estado_declarado_original": "PARCIAL_NO_MODELO_DO_LANE",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "Beal",
+     "modelo": "FermatLastTheorem"
+    },
+    "P_parametros": [
+     "BealConjecture",
+     "ExclusaoResidualDescida",
+     "FirstRealOpenMath",
+     "produtor",
+     "GCDLowerBoundSmallExponents"
+    ],
+    "D_dependencias": [
+     "O2",
+     "B8"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 130,
+     "rotas_desta_obrigacao": 0
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `FermatLastTheorem` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "FermatLastTheorem",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 1,
+     "pecas_externas": 1
+    }
+   },
+   "tentativa_prova": [],
+   "tentativa_refutacao": [],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "PARCIAL_NO_MODELO_DO_LANE",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/B2.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "PROVED_EXTERNAL_NOT_BUILT"
+    }
+   ]
+  },
+  "B3": {
+   "id": "B3",
+   "linha": "NS",
+   "papel": "ponte",
+   "enunciado_lean": "ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS",
+   "referencia": "Leray 1934 + teoria local clássica",
+   "estado": "VERIFIED",
+   "vetor": {
+    "verdadeiro": 100,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 0
+   },
+   "estado_declarado_original": "PROVADA_NO_KERNEL",
+   "verificado_pelo_kernel": true,
+   "evidencia_kernel": [
+    {
+     "teorema": "ATK.ObligationsClosed.B3",
+     "designado": true,
+     "resultado_kernel": "OK",
+     "axiomas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axiomas_padrao": true,
+     "arquivo": "ATK/ObligationsClosed.lean",
+     "sha256_auditado": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
+     "sha256_atual": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
+     "fecho_imports": 75,
+     "fecho_alterado_ou_nao_auditado": [],
+     "fonte_inalterada": true,
+     "registro": "atk-kernel/audits/auditoria_axiomas.tsv"
+    },
+    {
+     "teorema": "ATK.NSCriterio.criterio",
+     "designado": false,
+     "resultado_kernel": "OK",
+     "axiomas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axiomas_padrao": true,
+     "arquivo": "ATK/NSCriterio.lean",
+     "sha256_auditado": "4e1bf4a6f2ce4eb4e066af6db2fae750a244c9aca79febd44d02e19e87541cf4",
+     "sha256_atual": "4e1bf4a6f2ce4eb4e066af6db2fae750a244c9aca79febd44d02e19e87541cf4",
+     "fecho_imports": 20,
+     "fecho_alterado_ou_nao_auditado": [],
+     "fonte_inalterada": true,
+     "registro": "atk-kernel/audits/auditoria_axiomas.tsv"
+    }
+   ],
+   "CertValid": true,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "NS",
+     "modelo": "ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS"
+    },
+    "P_parametros": [],
+    "D_dependencias": [
+     "O3",
+     "L1"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 8,
+     "rotas_desta_obrigacao": 0
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS",
+    "E_evidencias": {
+     "kernel": 2,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [],
+   "tentativa_refutacao": [],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "PROVADA_NO_KERNEL",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/B3.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "IN_KERNEL_REPORTED"
+    }
+   ]
+  },
+  "B4": {
+   "id": "B4",
+   "linha": "PNP",
+   "papel": "ponte",
+   "enunciado_lean": "ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+   "referencia": "Cook 1971; Levin 1973 — provada no kernel sobre o modelo genuíno da ligação L2 (ATK.ModeloPNP.modeloPNP): SAT ∈ NP (ATK.SATemNP.sat_em_NP) e toda L ∈ NP reduz a SAT por redução de Karp computada por uma FinTM2 em tempo polinomial (ATK.CookLevinNP.red_SAT)",
+   "estado": "VERIFIED",
+   "vetor": {
+    "verdadeiro": 100,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 0
+   },
+   "estado_declarado_original": "PROVADA_NO_KERNEL",
+   "verificado_pelo_kernel": true,
+   "evidencia_kernel": [
+    {
+     "teorema": "ATK.ObligationsClosed.B4",
+     "designado": true,
+     "resultado_kernel": "OK",
+     "axiomas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axiomas_padrao": true,
+     "arquivo": "ATK/ObligationsClosed.lean",
+     "sha256_auditado": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
+     "sha256_atual": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
+     "fecho_imports": 75,
+     "fecho_alterado_ou_nao_auditado": [],
+     "fonte_inalterada": true,
+     "registro": "atk-kernel/audits/auditoria_axiomas.tsv"
+    },
+    {
+     "teorema": "ATK.CookLevinNP.cookLevin",
+     "designado": false,
+     "resultado_kernel": "OK",
+     "axiomas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axiomas_padrao": true,
+     "arquivo": "ATK/CookLevinNP.lean",
+     "sha256_auditado": "a26cca2c6d2158b4cf2a2c9694e6c972544228582e990f0aef42bb6535e0b21b",
+     "sha256_atual": "a26cca2c6d2158b4cf2a2c9694e6c972544228582e990f0aef42bb6535e0b21b",
+     "fecho_imports": 46,
+     "fecho_alterado_ou_nao_auditado": [],
+     "fonte_inalterada": true,
+     "registro": "atk-kernel/audits/auditoria_axiomas.tsv"
+    }
+   ],
+   "CertValid": true,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "PNP",
+     "modelo": "ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT"
+    },
+    "P_parametros": [],
+    "D_dependencias": [
+     "O4",
+     "L2"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 20,
+     "rotas_desta_obrigacao": 0
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+    "E_evidencias": {
+     "kernel": 2,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [],
+   "tentativa_refutacao": [],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "PROVADA_NO_KERNEL",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/B4.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "IN_KERNEL_REPORTED"
+    }
+   ]
+  },
+  "B5": {
+   "id": "B5",
+   "linha": "Hodge",
+   "papel": "ponte",
+   "enunciado_lean": "ATK.Conditional.Hodge.KnownCases",
+   "referencia": "Lefschetz (1,1) 1924; Lefschetz difícil",
+   "estado": "PROOF_REQUIRED",
+   "vetor": {
+    "verdadeiro": 50,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 50
+   },
+   "estado_declarado_original": "PUBLICADA_NAO_FORMALIZADA",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "Hodge",
+     "modelo": "ATK.Conditional.Hodge.KnownCases"
+    },
+    "P_parametros": [],
+    "D_dependencias": [
+     "O5",
+     "L3"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 0,
+     "rotas_desta_obrigacao": 0
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.Hodge.KnownCases` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.Conditional.Hodge.KnownCases",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [],
+   "tentativa_refutacao": [],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "PUBLICADA_NAO_FORMALIZADA",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/B5.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "PUBLISHED_NOT_FORMALIZED"
+    }
+   ]
+  },
+  "B6": {
+   "id": "B6",
+   "linha": "BSD",
+   "papel": "ponte",
+   "enunciado_lean": "ATK.Conditional.BSD.GrossZagierKolyvagin",
+   "referencia": "Gross–Zagier 1986; Kolyvagin 1988–89; Breuil–Conrad–Diamond–Taylor 2001",
+   "estado": "PROOF_REQUIRED",
+   "vetor": {
+    "verdadeiro": 50,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 50
+   },
+   "estado_declarado_original": "PUBLICADA_NAO_FORMALIZADA",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "BSD",
+     "modelo": "ATK.Conditional.BSD.GrossZagierKolyvagin"
+    },
+    "P_parametros": [
+     "ATK.LigacaoBSD.Modularidade",
+     "ATK.Conditional.BSD.BSDFull modeloCompleto",
+     "ClayBSDCompleto",
+     "Weak ℚ",
+     "HasseWeilQ"
+    ],
+    "D_dependencias": [
+     "O6",
+     "O7",
+     "L4",
+     "Mod",
+     "MW"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 18,
+     "rotas_desta_obrigacao": 0
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.BSD.GrossZagierKolyvagin` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.Conditional.BSD.GrossZagierKolyvagin",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [],
+   "tentativa_refutacao": [],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "PUBLICADA_NAO_FORMALIZADA",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/B6.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "PUBLISHED_NOT_FORMALIZED"
+    }
+   ]
+  },
+  "B7": {
+   "id": "B7",
+   "linha": "YM",
+   "papel": "ponte",
+   "enunciado_lean": "ATK.Conditional.YangMills.OSReconstruction",
+   "referencia": "Osterwalder–Schrader 1973/75",
+   "estado": "PROOF_REQUIRED",
+   "vetor": {
+    "verdadeiro": 50,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 50
+   },
+   "estado_declarado_original": "PUBLICADA_NAO_FORMALIZADA",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "YM",
+     "modelo": "ATK.Conditional.YangMills.OSReconstruction"
+    },
+    "P_parametros": [
+     "ATK.YMOficial.YMNucleo"
+    ],
+    "D_dependencias": [
+     "O8",
+     "L5"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 1,
+     "rotas_desta_obrigacao": 0
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.YangMills.OSReconstruction` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.Conditional.YangMills.OSReconstruction",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [],
+   "tentativa_refutacao": [],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "PUBLICADA_NAO_FORMALIZADA",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/B7.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "PUBLISHED_NOT_FORMALIZED"
+    }
+   ]
+  },
+  "B8": {
+   "id": "B8",
+   "linha": "Beal",
+   "papel": "ponte",
+   "enunciado_lean": "ATK.BealDarmonMerel.DarmonMerel",
+   "referencia": "Darmon–Merel 1997 (Aⁿ+Bⁿ=C², n≥4; Aⁿ+Bⁿ=C³, n≥3, este com modularidade — BCDT 2001); Poonen 1998; Lucas; Euler. Forma fraca: A, B > 0 coprimos.",
+   "estado": "PROOF_REQUIRED",
+   "vetor": {
+    "verdadeiro": 50,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 50
+   },
+   "estado_declarado_original": "PUBLICADA_NAO_FORMALIZADA",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "Beal",
+     "modelo": "ATK.BealDarmonMerel.DarmonMerel"
+    },
+    "P_parametros": [
+     "BealConjecture",
+     "ExclusaoResidualDescida",
+     "FirstRealOpenMath",
+     "produtor",
+     "GCDLowerBoundSmallExponents"
+    ],
+    "D_dependencias": [
+     "O2",
+     "B2"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 130,
+     "rotas_desta_obrigacao": 0
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.BealDarmonMerel.DarmonMerel` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.BealDarmonMerel.DarmonMerel",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [],
+   "tentativa_refutacao": [],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "PUBLICADA_NAO_FORMALIZADA",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/B8.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "OPEN_PARTIAL"
+    }
+   ]
+  },
+  "O1": {
+   "id": "O1",
+   "linha": "RH",
+   "papel": "aberta",
+   "enunciado_lean": "ATK.Conditional.Riemann.UniformLogBound",
+   "referencia": "∃K ∀N, D_N ≤ K/log(N+2) — mais forte que RH",
+   "estado": "OPEN_MATH",
+   "vetor": {
+    "verdadeiro": 0,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 100
+   },
+   "estado_declarado_original": "OPEN_MATH",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "RH",
+     "modelo": "ATK.Conditional.Riemann.UniformLogBound"
+    },
+    "P_parametros": [
+     "Fronteira.RodgersTao",
+     "Fronteira.RH_iff_Lambda",
+     "Fronteira.deBruijnNewman = 0",
+     "PlattTrudgian2021",
+     "JanelaArb2026"
+    ],
+    "D_dependencias": [
+     "B1",
+     "O1m",
+     "B9",
+     "B10"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 57,
+     "rotas_desta_obrigacao": 6
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.Riemann.UniformLogBound` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.Conditional.Riemann.UniformLogBound",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [
+    {
+     "teorema": "DN_tendsto_zero",
+     "repo": "M-Core",
+     "ramo": "audit/closure-calculus-20261125",
+     "arquivo": "atk-kernel/ATK/Conditional/Riemann.lean",
+     "alvo": "Tendsto DN atTop (𝓝 0)",
+     "papel": [
+      "O1m"
+     ],
+     "premissas_abertas": [
+      "UniformLogBound"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "246d336c899886b0b0884d2406437b6260c4dcfa",
+     "blob": "e5ae173e2a05f98f27c2af69efb012cefb804ac0",
+     "data_commit": "2026-11-25T11:03:40+00:00"
+    },
+    {
+     "teorema": "DN_tendsto_zero_of_entradas",
+     "repo": "clay-riemann-proof",
+     "ramo": "absorcao-meio",
+     "arquivo": "ClayRiemannProof/BaezDuarte/NecessityFramework.lean",
+     "alvo": "Tendsto BaezDuarte.DN atTop (𝓝 0)",
+     "papel": [
+      "O1m"
+     ],
+     "premissas_abertas": [
+      "EntradasNecessidade"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "798cc34a0f058d22caa98d1cd8c17c180f880a24",
+     "blob": "3a5ebfb821d243224356c2baccbed776ef4a5cf5",
+     "data_commit": "2026-11-04T01:08:05+00:00"
+    },
+    {
+     "teorema": "HabitanteContracao.rh",
+     "repo": "M-Core",
+     "ramo": "atk/discovery-20261024",
+     "arquivo": "atk-kernel/ATK/Discovery/Produtores.lean",
+     "alvo": "RiemannHypothesis",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "HabitanteContracao"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "2a6dba0a04ca99d3b265a786e71e9448c640e49a",
+     "blob": "c5581b7c19709c23d72858393661b0446e0a1cab",
+     "data_commit": "2026-10-25T01:30:17+01:00"
+    },
+    {
+     "teorema": "HabitanteCotaLog.rh",
+     "repo": "M-Core",
+     "ramo": "atk/discovery-20261024",
+     "arquivo": "atk-kernel/ATK/Discovery/Produtores.lean",
+     "alvo": "RiemannHypothesis",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "HabitanteCotaLog"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "2a6dba0a04ca99d3b265a786e71e9448c640e49a",
+     "blob": "c5581b7c19709c23d72858393661b0446e0a1cab",
+     "data_commit": "2026-10-25T01:30:17+01:00"
+    },
+    {
+     "teorema": "logDerivPositivity_implies_RH",
+     "repo": "M-Core",
+     "ramo": "atk/rh-logderiv-bridge-20261023",
+     "arquivo": "atk-kernel/ATK/Conditional/RiemannLogDerivative.lean",
+     "alvo": "RiemannHypothesis",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "LogDerivPositivity"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "d5b60b06a2c4876aff2a2acb8fc3a5429c6b7183",
+     "blob": "088e74a1d7edb6623e98f24a9d63d9fefcf89f62",
+     "data_commit": "2026-10-23T02:04:11+00:00"
+    },
+    {
+     "teorema": "mcore_riemann_hypothesis_of_certificate",
+     "repo": "m-core-riemann",
+     "ramo": "atk/auto-compose-terminal-20260930",
+     "arquivo": "lean/MCore/RH/K9_RiemannHypothesis.lean",
+     "alvo": "RiemannHypothesis",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "MCoreRHCertificate"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "d10406134ff71f54465943ee6420523c3d21604a",
+     "blob": "16e3797048f273c557bc3d22893dc9fda178338e",
+     "data_commit": "2026-10-01T01:48:56+02:00"
+    }
+   ],
+   "tentativa_refutacao": [],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "OPEN_MATH",
+     "data_snapshot": "2026-10-13"
+    }
+   ]
+  },
+  "O1m": {
+   "id": "O1m",
+   "linha": "RH",
+   "papel": "produtor",
+   "enunciado_lean": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+   "referencia": "Báez-Duarte 2003: RH ⟺ D_N → 0 (formalizado: ATK.NecessidadeRH.rh_iff_DN)",
+   "estado": "OPEN_MATH",
+   "vetor": {
+    "verdadeiro": 0,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 100
+   },
+   "estado_declarado_original": "OPEN_MATH",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "RH",
+     "modelo": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)"
+    },
+    "P_parametros": [
+     "Fronteira.RodgersTao",
+     "Fronteira.RH_iff_Lambda",
+     "Fronteira.deBruijnNewman = 0",
+     "PlattTrudgian2021",
+     "JanelaArb2026"
+    ],
+    "D_dependencias": [
+     "B1",
+     "O1",
+     "B9",
+     "B10"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 57,
+     "rotas_desta_obrigacao": 6
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 4,
+     "pecas_externas": 4
+    }
+   },
+   "tentativa_prova": [
+    {
+     "teorema": "DN_tendsto_zero",
+     "repo": "M-Core",
+     "ramo": "audit/closure-calculus-20261125",
+     "arquivo": "atk-kernel/ATK/Conditional/Riemann.lean",
+     "alvo": "Tendsto DN atTop (𝓝 0)",
+     "papel": [
+      "O1m"
+     ],
+     "premissas_abertas": [
+      "UniformLogBound"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "246d336c899886b0b0884d2406437b6260c4dcfa",
+     "blob": "e5ae173e2a05f98f27c2af69efb012cefb804ac0",
+     "data_commit": "2026-11-25T11:03:40+00:00"
+    },
+    {
+     "teorema": "DN_tendsto_zero_of_entradas",
+     "repo": "clay-riemann-proof",
+     "ramo": "absorcao-meio",
+     "arquivo": "ClayRiemannProof/BaezDuarte/NecessityFramework.lean",
+     "alvo": "Tendsto BaezDuarte.DN atTop (𝓝 0)",
+     "papel": [
+      "O1m"
+     ],
+     "premissas_abertas": [
+      "EntradasNecessidade"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "798cc34a0f058d22caa98d1cd8c17c180f880a24",
+     "blob": "3a5ebfb821d243224356c2baccbed776ef4a5cf5",
+     "data_commit": "2026-11-04T01:08:05+00:00"
+    },
+    {
+     "teorema": "HabitanteContracao.rh",
+     "repo": "M-Core",
+     "ramo": "atk/discovery-20261024",
+     "arquivo": "atk-kernel/ATK/Discovery/Produtores.lean",
+     "alvo": "RiemannHypothesis",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "HabitanteContracao"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "2a6dba0a04ca99d3b265a786e71e9448c640e49a",
+     "blob": "c5581b7c19709c23d72858393661b0446e0a1cab",
+     "data_commit": "2026-10-25T01:30:17+01:00"
+    },
+    {
+     "teorema": "HabitanteCotaLog.rh",
+     "repo": "M-Core",
+     "ramo": "atk/discovery-20261024",
+     "arquivo": "atk-kernel/ATK/Discovery/Produtores.lean",
+     "alvo": "RiemannHypothesis",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "HabitanteCotaLog"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "2a6dba0a04ca99d3b265a786e71e9448c640e49a",
+     "blob": "c5581b7c19709c23d72858393661b0446e0a1cab",
+     "data_commit": "2026-10-25T01:30:17+01:00"
+    },
+    {
+     "teorema": "logDerivPositivity_implies_RH",
+     "repo": "M-Core",
+     "ramo": "atk/rh-logderiv-bridge-20261023",
+     "arquivo": "atk-kernel/ATK/Conditional/RiemannLogDerivative.lean",
+     "alvo": "RiemannHypothesis",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "LogDerivPositivity"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "d5b60b06a2c4876aff2a2acb8fc3a5429c6b7183",
+     "blob": "088e74a1d7edb6623e98f24a9d63d9fefcf89f62",
+     "data_commit": "2026-10-23T02:04:11+00:00"
+    },
+    {
+     "teorema": "mcore_riemann_hypothesis_of_certificate",
+     "repo": "m-core-riemann",
+     "ramo": "atk/auto-compose-terminal-20260930",
+     "arquivo": "lean/MCore/RH/K9_RiemannHypothesis.lean",
+     "alvo": "RiemannHypothesis",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "MCoreRHCertificate"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "d10406134ff71f54465943ee6420523c3d21604a",
+     "blob": "16e3797048f273c557bc3d22893dc9fda178338e",
+     "data_commit": "2026-10-01T01:48:56+02:00"
+    }
+   ],
+   "tentativa_refutacao": [
+    {
+     "repo": "M-Core",
+     "ramo": "atk/abscissa-20261027",
+     "arquivo": "atk-kernel/ATK/TruncamentoZero.lean",
+     "linha": 98,
+     "declaracao": "theorem aproximante_refuta {ρ : ℂ} (hz : ρ ∈ Z) (hfora : ρ.re ≠ 1 / 2) : ¬ RiemannHypothesis :=",
+     "com_hipoteses": true,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "f56238608aa2b642a29523cd12be505edc689ffa",
+     "blob": "c822151ef170bafeb7d0e35734a2ffa599527ca0",
+     "data_commit": "2026-10-27T05:28:16+00:00"
+    },
+    {
+     "repo": "M-Core",
+     "ramo": "atk/abscissa-20261027",
+     "arquivo": "atk-kernel/ATK/ZeroClasses/Forcar.lean",
+     "linha": 284,
+     "declaracao": "theorem hext_refuta (h : Hext) : ¬ RiemannHypothesis := by",
+     "com_hipoteses": true,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "f56238608aa2b642a29523cd12be505edc689ffa",
+     "blob": "2666514b5fcfc5de6c61483c069248ed309deaa5",
+     "data_commit": "2026-10-27T05:28:16+00:00"
+    },
+    {
+     "repo": "M-Core",
+     "ramo": "atk/abscissa-20261027",
+     "arquivo": "atk-kernel/ATK/ZeroClasses/Hipotetico.lean",
+     "linha": 157,
+     "declaracao": "theorem ramo_racional_refuta (h : ∃ ρ, ForaCritico ρ ∧ RatRe riemannZeta ρ) : ¬ RiemannHypothesis :=",
+     "com_hipoteses": true,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "f56238608aa2b642a29523cd12be505edc689ffa",
+     "blob": "8b2aea66f1265f23acf8276ab840b6f40c607826",
+     "data_commit": "2026-10-27T05:28:16+00:00"
+    },
+    {
+     "repo": "M-Core",
+     "ramo": "atk/abscissa-20261027",
+     "arquivo": "atk-kernel/ATK/ZeroClasses/Hipotetico.lean",
+     "linha": 160,
+     "declaracao": "theorem ramo_irracional_refuta (h : ∃ ρ, ForaCritico ρ ∧ IrrRe riemannZeta ρ) : ¬ RiemannHypothesis :=",
+     "com_hipoteses": true,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "f56238608aa2b642a29523cd12be505edc689ffa",
+     "blob": "8b2aea66f1265f23acf8276ab840b6f40c607826",
+     "data_commit": "2026-10-27T05:28:16+00:00"
+    },
+    {
+     "repo": "M-Core",
+     "ramo": "atk/abscissa-20261027",
+     "arquivo": "atk-kernel/ATK/ZeroClasses/Zeta.lean",
+     "linha": 339,
+     "declaracao": "theorem irr_refuta {s : ℂ} (hs : NaoTrivial s) (hi : IrrRe riemannZeta s) : ¬ RiemannHypothesis :=",
+     "com_hipoteses": true,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "f56238608aa2b642a29523cd12be505edc689ffa",
+     "blob": "6e610776480c1bfa238418a3814f76b6f2b62683",
+     "data_commit": "2026-10-27T05:28:16+00:00"
+    }
+   ],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "OPEN_MATH",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/O1m.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "PROVED_EXTERNAL_NOT_REPRODUCED"
+    }
+   ]
+  },
+  "O2": {
+   "id": "O2",
+   "linha": "Beal",
+   "papel": "produtor",
+   "enunciado_lean": "ATK.BealFermatDescent.ExclusaoResidualDescida",
+   "referencia": "Exclusão residual (mdc(x,y,z) sem fator 3 nem 4), equivalente a Beal sem hipóteses: ATK.BealCompleto.beal_incondicional. Mesmo produtor de terminal_gates.json e de terminal-templates/Beal.lean.tpl.",
+   "estado": "OPEN_MATH",
+   "vetor": {
+    "verdadeiro": 0,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 100
+   },
+   "estado_declarado_original": "OPEN_MATH",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "Beal",
+     "modelo": "ATK.BealFermatDescent.ExclusaoResidualDescida"
+    },
+    "P_parametros": [
+     "BealConjecture",
+     "ExclusaoResidualDescida",
+     "FirstRealOpenMath",
+     "produtor",
+     "GCDLowerBoundSmallExponents"
+    ],
+    "D_dependencias": [
+     "B2",
+     "B8"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 130,
+     "rotas_desta_obrigacao": 6
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.BealFermatDescent.ExclusaoResidualDescida` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.BealFermatDescent.ExclusaoResidualDescida",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [
+    {
+     "teorema": "BealExternalProofPayload.closes",
+     "repo": "m-core-beal",
+     "ramo": "atk/auto-compose-terminal-20260930",
+     "arquivo": "lean/MCore/BealFinalExternalCertificate.lean",
+     "alvo": "MCore.BealConjecture",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "BealExternalProofPayload"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "a5cdee1b1d7fab66cccfdb9c75d3a7ecca49b9c4",
+     "blob": "66cc9227b6f7dea75bd2eea9af297e0d98a74d37",
+     "data_commit": "2026-10-01T01:45:58+02:00"
+    },
+    {
+     "teorema": "BealFastExternalProof.closes",
+     "repo": "m-core-beal",
+     "ramo": "atk/auto-compose-terminal-20260930",
+     "arquivo": "lean/MCore/BealFastExternalEndpoint.lean",
+     "alvo": "MCore.BealConjecture",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "BealFastExternalProof"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "a5cdee1b1d7fab66cccfdb9c75d3a7ecca49b9c4",
+     "blob": "f584c59f85ad5e8c634c2c5e71d6a2b9a3d430ca",
+     "data_commit": "2026-10-01T01:45:58+02:00"
+    },
+    {
+     "teorema": "BealUnconditionalClaimCertificate.enableTheorem",
+     "repo": "m-core-beal",
+     "ramo": "attack/beal-b01-o1-conductor-bridge-20260926",
+     "arquivo": "lean/MCore/BealUnconditionalClaimCertificate.lean",
+     "alvo": "MCore.BealConjecture",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "BealUnconditionalClaimCertificate"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "e9909baf5280144b497e9a0525758b896f037196",
+     "blob": "aa06ff3099c9d7c3d69358353aed5b4f19be1b87",
+     "data_commit": "2026-09-26T23:45:05+01:00"
+    },
+    {
+     "teorema": "BealUnifiedClosurePayload.closes",
+     "repo": "m-core-beal",
+     "ramo": "attack/beal-b01-o1-conductor-bridge-20260926",
+     "arquivo": "lean/MCore/BealUnifiedClosureRouter.lean",
+     "alvo": "MCore.BealConjecture",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "BealUnifiedClosurePayload"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "e9909baf5280144b497e9a0525758b896f037196",
+     "blob": "71736912ba0c0dacd88a188ec1298794312b2a08",
+     "data_commit": "2026-09-26T23:45:05+01:00"
+    },
+    {
+     "teorema": "BealUniversalControl.closes",
+     "repo": "m-core-beal",
+     "ramo": "attack/beal-b01-o1-conductor-bridge-20260926",
+     "arquivo": "lean/MCore/BealProducer.lean",
+     "alvo": "MCore.BealConjecture",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "BealUniversalControl"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "e9909baf5280144b497e9a0525758b896f037196",
+     "blob": "59cd8e656499c1a99ea2fcb0cdefd87d813fb686",
+     "data_commit": "2026-09-26T23:45:05+01:00"
+    },
+    {
+     "teorema": "T10_beal_iff_reduced_frontier",
+     "repo": "m-core-beal",
+     "ramo": "atk/auto-compose-terminal-20260930",
+     "arquivo": "lean/MCore/T10.lean",
+     "alvo": "MCore.BealConjecture",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "T10ReducedScientificFrontier"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "a5cdee1b1d7fab66cccfdb9c75d3a7ecca49b9c4",
+     "blob": "af1e67dcc403815f342506b572bec91e7c989beb",
+     "data_commit": "2026-10-01T01:45:58+02:00"
+    }
+   ],
+   "tentativa_refutacao": [
+    {
+     "repo": "M-Core",
+     "ramo": "atk-kernel-check",
+     "arquivo": "imports/final-proof/BEAL/d039136f/lean/MCore/BealSpecification.lean",
+     "linha": 34,
+     "declaracao": "theorem counterexample_refutes (d : BealData) (h : BealCounterexample d) : ¬ BealConjecture := by",
+     "com_hipoteses": true,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "0572b8b344d2d8a4e6fc6c29df8dc9bee810e532",
+     "blob": "1bd06babd269e9ccfa88c5eefbc0041bbfc88673",
+     "data_commit": "2026-10-13T02:35:23+01:00"
+    },
+    {
+     "repo": "m-core-beal",
+     "ramo": "atk-kernel-check",
+     "arquivo": "lean/MCore/BealSpecification.lean",
+     "linha": 34,
+     "declaracao": "theorem counterexample_refutes (d : BealData) (h : BealCounterexample d) : ¬ BealConjecture := by",
+     "com_hipoteses": true,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "36f4c915552bdd7057cacfc025eab2f531a52e69",
+     "blob": "1bd06babd269e9ccfa88c5eefbc0041bbfc88673",
+     "data_commit": "2026-10-12T21:14:50+01:00"
+    }
+   ],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "OPEN_MATH",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/O2.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "OPEN"
+    }
+   ]
+  },
+  "O3": {
+   "id": "O3",
+   "linha": "NS",
+   "papel": "produtor",
+   "enunciado_lean": "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound",
+   "referencia": "cota a priori da enstrofia — a rota G5 do lane (S ≤ θνz + C·y²) foi refutada em 12/10 (M-Core fix/ns-scaling-false, ns_19_false)",
+   "estado": "OPEN_MATH",
+   "vetor": {
+    "verdadeiro": 0,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 100
+   },
+   "estado_declarado_original": "OPEN_MATH",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "NS",
+     "modelo": "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound"
+    },
+    "P_parametros": [
+     "∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap ATK.LigacaoNS.E3 ATK.LigacaoNS.E3, (∀ x, ATK.LigacaoNS.div u₀ x = 0) → ∃ U P, ATK.LigacaoNS.SolucaoGlobal ν u₀ U P",
+     "EnstrophyAPrioriBound modeloNS",
+     "EnstrofiaGlobal",
+     "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS",
+     "ATK.FC.NS.ExistenceAndSmoothnessR3"
+    ],
+    "D_dependencias": [
+     "B3",
+     "L1"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 8,
+     "rotas_desta_obrigacao": 6
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.NavierStokes.EnstrophyAPrioriBound` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [
+    {
+     "teorema": "L1_fiel",
+     "repo": "M-Core",
+     "ramo": "atk/abscissa-20261027",
+     "arquivo": "atk-kernel/ATK/Termos.lean",
+     "alvo": "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap ATK.LigacaoNS.E3 ATK.LigacaoNS.E3, (∀ x, ATK.LigacaoNS.div u₀ x = 0) → ∃ U P, ATK.LigacaoNS.SolucaoGlobal ν u₀ U P"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "f56238608aa2b642a29523cd12be505edc689ffa",
+     "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+     "data_commit": "2026-10-27T05:28:16+00:00"
+    },
+    {
+     "teorema": "clayA_iff_fc",
+     "repo": "M-Core",
+     "ramo": "atk/abscissa-20261027",
+     "arquivo": "atk-kernel/ATK/IntegracaoFCNS.lean",
+     "alvo": "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "ATK.FC.NS.ExistenceAndSmoothnessR3"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "f56238608aa2b642a29523cd12be505edc689ffa",
+     "blob": "979921693d0e8d888da217a02d2369780bc84c0f",
+     "data_commit": "2026-10-27T05:28:16+00:00"
+    },
+    {
+     "teorema": "clay_of_lcdu",
+     "repo": "M-Core",
+     "ramo": "final-root-internal-capture-20261216",
+     "arquivo": "atk-kernel/ATK/LCDUTerminalComposition.lean",
+     "alvo": "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "ATK.GeneratingLaws.LCDU"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "e97378b91067494837fc2c03858910a4cfd07106",
+     "blob": "9491d0cc57f640b264305c8f775fabcd58944911",
+     "data_commit": "2026-12-16T15:43:40+00:00"
+    },
+    {
+     "teorema": "ns_concrete",
+     "repo": "M-Core",
+     "ramo": "audit/dot-provenance-20261212",
+     "arquivo": "atk-kernel/ATK/ProducerPropagation.lean",
+     "alvo": "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "EnstrophyAPrioriBound modeloNS"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "3f69872f90c44a3fdfe0c342c1c2d761c5788172",
+     "blob": "6952e354c432172196baa530fa3a9a1bb684b95b",
+     "data_commit": "2026-12-12T14:51:09+00:00"
+    },
+    {
+     "teorema": "ns_iff_clay",
+     "repo": "M-Core",
+     "ramo": "atk/abscissa-20261027",
+     "arquivo": "atk-kernel/ATK/EnunciadosOficiais.lean",
+     "alvo": "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "NS"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "f56238608aa2b642a29523cd12be505edc689ffa",
+     "blob": "0bc937ec586baf92aedbceb9290018301a15e868",
+     "data_commit": "2026-10-27T05:28:16+00:00"
+    },
+    {
+     "teorema": "ns_of_O3",
+     "repo": "-m-core-mathematical-core",
+     "ramo": "main",
+     "arquivo": "Formalization/Obligations.lean",
+     "alvo": "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "O3"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "blob": "59e1317189c5e2def04a84dd41a4acf0463ebc94",
+     "data_commit": "2026-12-16T15:20:48+00:00"
+    }
+   ],
+   "tentativa_refutacao": [
+    {
+     "repo": "M-Core",
+     "ramo": "main",
+     "arquivo": "atk-kernel/ATK/Terminal/NSRefutacao.lean",
+     "declaracao": "¬ (ClayStatementA modeloGenuino)",
+     "estado": "WITNESS_REQUIRED",
+     "verificado_pelo_kernel": false
+    }
+   ],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "OPEN_MATH",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/O3.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "OPEN"
+    }
+   ]
+  },
+  "O4": {
+   "id": "O4",
+   "linha": "PNP",
+   "papel": "produtor",
+   "enunciado_lean": "ATK.Conditional.PvsNP.SATNotInP",
+   "referencia": "SAT ∉ P (equivalente a P ≠ NP dada B4) — no lane: G2.1 = UniversalFailure(SATBits), aberta",
+   "estado": "OPEN_MATH",
+   "vetor": {
+    "verdadeiro": 0,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 100
+   },
+   "estado_declarado_original": "OPEN_MATH",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "PNP",
+     "modelo": "ATK.Conditional.PvsNP.SATNotInP"
+    },
+    "P_parametros": [
+     "SATLowerBoundCertificate",
+     "UniversalSATFailure",
+     "ATK.LigacaoPNP.PneNP",
+     "ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+     "ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP"
+    ],
+    "D_dependencias": [
+     "B4",
+     "L2"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 20,
+     "rotas_desta_obrigacao": 6
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.PvsNP.SATNotInP` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.Conditional.PvsNP.SATNotInP",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [
+    {
+     "teorema": "fiel",
+     "repo": "clay-p-vs-np-proof",
+     "ramo": "autoria-orcid",
+     "arquivo": "ClayPvsNPProof/ATK/ModeloPNP.lean",
+     "alvo": "ClayPvsNPProof.ATK.LigacaoPNP.PneNP",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "ClayPvsNPProof.ATK.Conditional.PvsNP.PneNP modeloPNP"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "e46b240cf2128d84299f50620760403d14d4ba13",
+     "blob": "49972d7bcf813841db8dd4536dba8f9a9ada6f89",
+     "data_commit": "2026-11-11T22:49:53+00:00"
+    },
+    {
+     "teorema": "fiel",
+     "repo": "clay-p-vs-np-proof",
+     "ramo": "autoria-orcid",
+     "arquivo": "ClayPvsNPProof/ATK/ModeloPNP.lean",
+     "alvo": "ClayPvsNPProof.ATK.Conditional.PvsNP.PneNP modeloPNP",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "ClayPvsNPProof.ATK.LigacaoPNP.PneNP"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "e46b240cf2128d84299f50620760403d14d4ba13",
+     "blob": "49972d7bcf813841db8dd4536dba8f9a9ada6f89",
+     "data_commit": "2026-11-11T22:49:53+00:00"
+    },
+    {
+     "teorema": "fiel",
+     "repo": "M-Core",
+     "ramo": "atk/abscissa-20261027",
+     "arquivo": "atk-kernel/ATK/ModeloPNP.lean",
+     "alvo": "ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "ATK.LigacaoPNP.PneNP"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "f56238608aa2b642a29523cd12be505edc689ffa",
+     "blob": "d2039c0fc06fcd9a6e7faf0439503003083867c9",
+     "data_commit": "2026-10-27T05:28:16+00:00"
+    },
+    {
+     "teorema": "fiel",
+     "repo": "M-Core",
+     "ramo": "atk/cook-levin-janela-20261014",
+     "arquivo": "atk-kernel/ATK/ModeloPNP.lean",
+     "alvo": "ATK.LigacaoPNP.PneNP",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "ATK.Conditional.PvsNP.PneNP modeloPNP"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "c196c649b3ffa7299297d2efc061b4427af03f90",
+     "blob": "0d7c467113fdff91fccf079c3b3e992ade69035e",
+     "data_commit": "2026-10-14T20:50:54+01:00"
+    },
+    {
+     "teorema": "fiel",
+     "repo": "M-Core",
+     "ramo": "atk/abscissa-20261027",
+     "arquivo": "atk-kernel/ATK/ModeloPNP.lean",
+     "alvo": "ATK.LigacaoPNP.PneNP",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "f56238608aa2b642a29523cd12be505edc689ffa",
+     "blob": "d2039c0fc06fcd9a6e7faf0439503003083867c9",
+     "data_commit": "2026-10-27T05:28:16+00:00"
+    },
+    {
+     "teorema": "fiel",
+     "repo": "M-Core",
+     "ramo": "atk/cook-levin-janela-20261014",
+     "arquivo": "atk-kernel/ATK/ModeloPNP.lean",
+     "alvo": "ATK.Conditional.PvsNP.PneNP modeloPNP",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "ATK.LigacaoPNP.PneNP"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "c196c649b3ffa7299297d2efc061b4427af03f90",
+     "blob": "0d7c467113fdff91fccf079c3b3e992ade69035e",
+     "data_commit": "2026-10-14T20:50:54+01:00"
+    }
+   ],
+   "tentativa_refutacao": [
+    {
+     "repo": "M-Core",
+     "ramo": "main",
+     "arquivo": "atk-kernel/ATK/Terminal/PNPRefutacao.lean",
+     "declaracao": "¬ (PneNP modeloGenuino)",
+     "estado": "WITNESS_REQUIRED",
+     "verificado_pelo_kernel": false
+    }
+   ],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "OPEN_MATH",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/O4.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "OPEN"
+    }
+   ]
+  },
+  "O5": {
+   "id": "O5",
+   "linha": "Hodge",
+   "papel": "produtor",
+   "enunciado_lean": "ATK.Conditional.Hodge.MiddleCodimension",
+   "referencia": "2 ≤ p ≤ dim X − 2",
+   "estado": "OPEN_MATH",
+   "vetor": {
+    "verdadeiro": 0,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 100
+   },
+   "estado_declarado_original": "OPEN_MATH",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "Hodge",
+     "modelo": "ATK.Conditional.Hodge.MiddleCodimension"
+    },
+    "P_parametros": [],
+    "D_dependencias": [
+     "B5",
+     "L3"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 0,
+     "rotas_desta_obrigacao": 0
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.Hodge.MiddleCodimension` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.Conditional.Hodge.MiddleCodimension",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [],
+   "tentativa_refutacao": [
+    {
+     "repo": "M-Core",
+     "ramo": "main",
+     "arquivo": "atk-kernel/ATK/Terminal/HodgeRefutacao.lean",
+     "declaracao": "¬ (HodgeConjecture modeloGenuino)",
+     "estado": "WITNESS_REQUIRED",
+     "verificado_pelo_kernel": false
+    }
+   ],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "OPEN_MATH",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/O5.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "OPEN_NO_FAITHFUL_SIGNATURE"
+    }
+   ]
+  },
+  "O6": {
+   "id": "O6",
+   "linha": "BSD",
+   "papel": "produtor",
+   "enunciado_lean": "ATK.Conditional.BSD.RankOpen",
+   "referencia": "posto analítico ≥ 2",
+   "estado": "OPEN_MATH",
+   "vetor": {
+    "verdadeiro": 0,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 100
+   },
+   "estado_declarado_original": "OPEN_MATH",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "BSD",
+     "modelo": "ATK.Conditional.BSD.RankOpen"
+    },
+    "P_parametros": [
+     "ATK.LigacaoBSD.Modularidade",
+     "ATK.Conditional.BSD.BSDFull modeloCompleto",
+     "ClayBSDCompleto",
+     "Weak ℚ",
+     "HasseWeilQ"
+    ],
+    "D_dependencias": [
+     "B6",
+     "O7",
+     "L4",
+     "Mod",
+     "MW"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 18,
+     "rotas_desta_obrigacao": 6
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.BSD.RankOpen` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.Conditional.BSD.RankOpen",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [
+    {
+     "teorema": "classical_rank_iff_directions",
+     "repo": "M-Core",
+     "ramo": "proof/transversal-saturation-20261215",
+     "arquivo": "atk-kernel/ATK/UMRFBSDAttack.lean",
+     "alvo": "ClayBSD",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "GrossZagierKolyvagin modeloCompleto ∧ (UpperRank modeloCompleto ∧ LowerRank modeloCompleto)"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "8e651225550301a6a21210252dd4a36d726c686c",
+     "blob": "6482c016260a01642c154e354aad7502c8cb0ebb",
+     "data_commit": "2026-12-15T21:19:55+00:00"
+    },
+    {
+     "teorema": "clayBSD_iff",
+     "repo": "M-Core",
+     "ramo": "atk/abscissa-20261027",
+     "arquivo": "atk-kernel/ATK/L4Base.lean",
+     "alvo": "ClayBSD",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "∀ E : WeierstrassCurve ℚ, E.IsElliptic → BSDConjecture E"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "f56238608aa2b642a29523cd12be505edc689ffa",
+     "blob": "21211fd5a2041f97386a9b55cb8f85be3c82f404",
+     "data_commit": "2026-10-27T05:28:16+00:00"
+    },
+    {
+     "teorema": "clay_of_taylor",
+     "repo": "M-Core",
+     "ramo": "atk/abscissa-20261027",
+     "arquivo": "atk-kernel/ATK/LigacaoBSDTestes.lean",
+     "alvo": "ClayBSD",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "ATK.LigacaoBSDTestes.ClayBSDTaylor"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "f56238608aa2b642a29523cd12be505edc689ffa",
+     "blob": "c41f9961a06386b714f8b701b5f95d32ee7d0085",
+     "data_commit": "2026-10-27T05:28:16+00:00"
+    },
+    {
+     "teorema": "clay_rank_iff_w06_w07",
+     "repo": "M-Core",
+     "ramo": "final-root-internal-capture-20261216",
+     "arquivo": "atk-kernel/ATK/BSDRankUnconditionalBridge.lean",
+     "alvo": "ClayBSD",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "GrossZagierKolyvagin modeloCompleto ∧ RankOpen modeloCompleto"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "e97378b91067494837fc2c03858910a4cfd07106",
+     "blob": "f976d1e296088472472edb71f23b3f71f021a904",
+     "data_commit": "2026-12-16T15:43:40+00:00"
+    },
+    {
+     "teorema": "full_iff_branches",
+     "repo": "M-Core",
+     "ramo": "proof/bsd-e32-odd-reduction-20261212",
+     "arquivo": "atk-kernel/ATK/Intersections/BSDCertifiedEdges.lean",
+     "alvo": "ClayBSDCompleto",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "GrossZagierKolyvagin actual ∧ RankOpen actual ∧ RefinedOpen actual"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "cca35a2ac4d649104055d10ccee5ca8eccc9b5b2",
+     "blob": "fa6b2c41aa06b767e2c65d4735c12348e67217ba",
+     "data_commit": "2026-12-12T17:38:51+00:00"
+    },
+    {
+     "teorema": "full_iff_clay_full",
+     "repo": "M-Core",
+     "ramo": "final-root-internal-capture-20261216",
+     "arquivo": "atk-kernel/ATK/BSDRankUnconditionalBridge.lean",
+     "alvo": "ClayBSDCompleto",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "ATK.Conditional.BSD.BSDFull modeloCompleto"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "e97378b91067494837fc2c03858910a4cfd07106",
+     "blob": "f976d1e296088472472edb71f23b3f71f021a904",
+     "data_commit": "2026-12-16T15:43:40+00:00"
+    }
+   ],
+   "tentativa_refutacao": [
+    {
+     "repo": "M-Core",
+     "ramo": "main",
+     "arquivo": "atk-kernel/ATK/Terminal/BSDRefutacao.lean",
+     "declaracao": "¬ (BSDFull modeloGenuino)",
+     "estado": "WITNESS_REQUIRED",
+     "verificado_pelo_kernel": false
+    }
+   ],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "OPEN_MATH",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/O6.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "OPEN_NO_FAITHFUL_SIGNATURE"
+    }
+   ]
+  },
+  "O7": {
+   "id": "O7",
+   "linha": "BSD",
+   "papel": "produtor",
+   "enunciado_lean": "ATK.Conditional.BSD.RefinedOpen",
+   "referencia": "Ш finito + fórmula do termo líder",
+   "estado": "OPEN_MATH",
+   "vetor": {
+    "verdadeiro": 0,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 100
+   },
+   "estado_declarado_original": "OPEN_MATH",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "BSD",
+     "modelo": "ATK.Conditional.BSD.RefinedOpen"
+    },
+    "P_parametros": [
+     "ATK.LigacaoBSD.Modularidade",
+     "ATK.Conditional.BSD.BSDFull modeloCompleto",
+     "ClayBSDCompleto",
+     "Weak ℚ",
+     "HasseWeilQ"
+    ],
+    "D_dependencias": [
+     "B6",
+     "O6",
+     "L4",
+     "Mod",
+     "MW"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 18,
+     "rotas_desta_obrigacao": 6
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.BSD.RefinedOpen` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.Conditional.BSD.RefinedOpen",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [
+    {
+     "teorema": "classical_rank_iff_directions",
+     "repo": "M-Core",
+     "ramo": "proof/transversal-saturation-20261215",
+     "arquivo": "atk-kernel/ATK/UMRFBSDAttack.lean",
+     "alvo": "ClayBSD",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "GrossZagierKolyvagin modeloCompleto ∧ (UpperRank modeloCompleto ∧ LowerRank modeloCompleto)"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "8e651225550301a6a21210252dd4a36d726c686c",
+     "blob": "6482c016260a01642c154e354aad7502c8cb0ebb",
+     "data_commit": "2026-12-15T21:19:55+00:00"
+    },
+    {
+     "teorema": "clayBSD_iff",
+     "repo": "M-Core",
+     "ramo": "atk/abscissa-20261027",
+     "arquivo": "atk-kernel/ATK/L4Base.lean",
+     "alvo": "ClayBSD",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "∀ E : WeierstrassCurve ℚ, E.IsElliptic → BSDConjecture E"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "f56238608aa2b642a29523cd12be505edc689ffa",
+     "blob": "21211fd5a2041f97386a9b55cb8f85be3c82f404",
+     "data_commit": "2026-10-27T05:28:16+00:00"
+    },
+    {
+     "teorema": "clay_of_taylor",
+     "repo": "M-Core",
+     "ramo": "atk/abscissa-20261027",
+     "arquivo": "atk-kernel/ATK/LigacaoBSDTestes.lean",
+     "alvo": "ClayBSD",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "ATK.LigacaoBSDTestes.ClayBSDTaylor"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "f56238608aa2b642a29523cd12be505edc689ffa",
+     "blob": "c41f9961a06386b714f8b701b5f95d32ee7d0085",
+     "data_commit": "2026-10-27T05:28:16+00:00"
+    },
+    {
+     "teorema": "clay_rank_iff_w06_w07",
+     "repo": "M-Core",
+     "ramo": "final-root-internal-capture-20261216",
+     "arquivo": "atk-kernel/ATK/BSDRankUnconditionalBridge.lean",
+     "alvo": "ClayBSD",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "GrossZagierKolyvagin modeloCompleto ∧ RankOpen modeloCompleto"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "e97378b91067494837fc2c03858910a4cfd07106",
+     "blob": "f976d1e296088472472edb71f23b3f71f021a904",
+     "data_commit": "2026-12-16T15:43:40+00:00"
+    },
+    {
+     "teorema": "full_iff_branches",
+     "repo": "M-Core",
+     "ramo": "proof/bsd-e32-odd-reduction-20261212",
+     "arquivo": "atk-kernel/ATK/Intersections/BSDCertifiedEdges.lean",
+     "alvo": "ClayBSDCompleto",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "GrossZagierKolyvagin actual ∧ RankOpen actual ∧ RefinedOpen actual"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "cca35a2ac4d649104055d10ccee5ca8eccc9b5b2",
+     "blob": "fa6b2c41aa06b767e2c65d4735c12348e67217ba",
+     "data_commit": "2026-12-12T17:38:51+00:00"
+    },
+    {
+     "teorema": "full_iff_clay_full",
+     "repo": "M-Core",
+     "ramo": "final-root-internal-capture-20261216",
+     "arquivo": "atk-kernel/ATK/BSDRankUnconditionalBridge.lean",
+     "alvo": "ClayBSDCompleto",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "ATK.Conditional.BSD.BSDFull modeloCompleto"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "e97378b91067494837fc2c03858910a4cfd07106",
+     "blob": "f976d1e296088472472edb71f23b3f71f021a904",
+     "data_commit": "2026-12-16T15:43:40+00:00"
+    }
+   ],
+   "tentativa_refutacao": [
+    {
+     "repo": "M-Core",
+     "ramo": "main",
+     "arquivo": "atk-kernel/ATK/Terminal/BSDRefutacao.lean",
+     "declaracao": "¬ (BSDFull modeloGenuino)",
+     "estado": "WITNESS_REQUIRED",
+     "verificado_pelo_kernel": false
+    }
+   ],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "OPEN_MATH",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/O7.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "OPEN_NO_FAITHFUL_SIGNATURE"
+    }
+   ]
+  },
+  "O8": {
+   "id": "O8",
+   "linha": "YM",
+   "papel": "produtor",
+   "enunciado_lean": "ATK.Conditional.YangMills.ConstructiveYM4D",
+   "referencia": "construção 4D com axiomas OS e clustering exponencial",
+   "estado": "OPEN_MATH",
+   "vetor": {
+    "verdadeiro": 0,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 100
+   },
+   "estado_declarado_original": "OPEN_MATH",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "YM",
+     "modelo": "ATK.Conditional.YangMills.ConstructiveYM4D"
+    },
+    "P_parametros": [
+     "ATK.YMOficial.YMNucleo"
+    ],
+    "D_dependencias": [
+     "B7",
+     "L5"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 1,
+     "rotas_desta_obrigacao": 1
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.YangMills.ConstructiveYM4D` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.Conditional.YangMills.ConstructiveYM4D",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [
+    {
+     "teorema": "nucleo_sem_g",
+     "repo": "M-Core",
+     "ramo": "atk/abscissa-20261027",
+     "arquivo": "atk-kernel/ATK/YMOficial.lean",
+     "alvo": "YMClay (fun _ _ _ _ _ _ _ _ => True)",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "ATK.YMOficial.YMNucleo"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "f56238608aa2b642a29523cd12be505edc689ffa",
+     "blob": "f5314a4ef69ed1c283c648852516bf2b848921d6",
+     "data_commit": "2026-10-27T05:28:16+00:00"
+    }
+   ],
+   "tentativa_refutacao": [
+    {
+     "repo": "M-Core",
+     "ramo": "main",
+     "arquivo": "atk-kernel/ATK/Terminal/YMRefutacao.lean",
+     "declaracao": "¬ (ClayYM modeloGenuino)",
+     "estado": "WITNESS_REQUIRED",
+     "verificado_pelo_kernel": false
+    }
+   ],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "OPEN_MATH",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/O8.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "OPEN_NO_FAITHFUL_SIGNATURE"
+    }
+   ]
+  },
+  "L1": {
+   "id": "L1",
+   "linha": "NS",
+   "papel": "ligacao",
+   "enunciado_lean": "ATK.LigacaoNS.modeloNS",
+   "referencia": "soluções suaves/fracas de NS em ℝ³ e enstrofia, a partir de objetos da Mathlib",
+   "estado": "VERIFIED",
+   "vetor": {
+    "verdadeiro": 100,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 0
+   },
+   "estado_declarado_original": "CLOSED",
+   "verificado_pelo_kernel": true,
+   "evidencia_kernel": [
+    {
+     "teorema": "ATK.LigacaoNS.clayA_iff",
+     "designado": true,
+     "resultado_kernel": "OK",
+     "axiomas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axiomas_padrao": true,
+     "arquivo": "ATK/LigacaoNS.lean",
+     "sha256_auditado": "3f3783fc28394feb2d42b2bc6a0b8960ccf9b72217ed4e23560578be20bddf76",
+     "sha256_atual": "3f3783fc28394feb2d42b2bc6a0b8960ccf9b72217ed4e23560578be20bddf76",
+     "fecho_imports": 2,
+     "fecho_alterado_ou_nao_auditado": [],
+     "fonte_inalterada": true,
+     "registro": "atk-kernel/audits/auditoria_axiomas.tsv"
+    }
+   ],
+   "CertValid": true,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "NS",
+     "modelo": "ATK.LigacaoNS.modeloNS"
+    },
+    "P_parametros": [],
+    "D_dependencias": [
+     "B3",
+     "O3"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 8,
+     "rotas_desta_obrigacao": 0
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.LigacaoNS.modeloNS` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.LigacaoNS.modeloNS",
+    "E_evidencias": {
+     "kernel": 1,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [],
+   "tentativa_refutacao": [],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "CLOSED",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/L1.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "IN_KERNEL_REPORTED"
+    }
+   ]
+  },
+  "L2": {
+   "id": "L2",
+   "linha": "PNP",
+   "papel": "ligacao",
+   "enunciado_lean": "ATK.ModeloPNP.modeloPNP",
+   "referencia": "classe NP, SAT e reduções de Karp sobre máquinas de Turing (a Mathlib tem TM2ComputableInPolyTime)",
+   "estado": "VERIFIED",
+   "vetor": {
+    "verdadeiro": 100,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 0
+   },
+   "estado_declarado_original": "CLOSED",
+   "verificado_pelo_kernel": true,
+   "evidencia_kernel": [
+    {
+     "teorema": "ATK.ModeloPNP.fielL2",
+     "designado": true,
+     "resultado_kernel": "OK",
+     "axiomas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axiomas_padrao": true,
+     "arquivo": "ATK/ModeloPNP.lean",
+     "sha256_auditado": "878719f9129625068bba8b1e3b34e87bf30858207bec3c3595a8307e9cfbd524",
+     "sha256_atual": "878719f9129625068bba8b1e3b34e87bf30858207bec3c3595a8307e9cfbd524",
+     "fecho_imports": 37,
+     "fecho_alterado_ou_nao_auditado": [],
+     "fonte_inalterada": true,
+     "registro": "atk-kernel/audits/auditoria_axiomas.tsv"
+    },
+    {
+     "teorema": "ATK.ModeloPNP.fiel",
+     "designado": false,
+     "resultado_kernel": "OK",
+     "axiomas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axiomas_padrao": true,
+     "arquivo": "ATK/ModeloPNP.lean",
+     "sha256_auditado": "878719f9129625068bba8b1e3b34e87bf30858207bec3c3595a8307e9cfbd524",
+     "sha256_atual": "878719f9129625068bba8b1e3b34e87bf30858207bec3c3595a8307e9cfbd524",
+     "fecho_imports": 37,
+     "fecho_alterado_ou_nao_auditado": [],
+     "fonte_inalterada": true,
+     "registro": "atk-kernel/audits/auditoria_axiomas.tsv"
+    }
+   ],
+   "CertValid": true,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "PNP",
+     "modelo": "ATK.ModeloPNP.modeloPNP"
+    },
+    "P_parametros": [],
+    "D_dependencias": [
+     "B4",
+     "O4"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 20,
+     "rotas_desta_obrigacao": 0
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.ModeloPNP.modeloPNP` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.ModeloPNP.modeloPNP",
+    "E_evidencias": {
+     "kernel": 2,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [],
+   "tentativa_refutacao": [],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "CLOSED",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/L2.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "IN_KERNEL_REPORTED"
+    }
+   ]
+  },
+  "L3": {
+   "id": "L3",
+   "linha": "Hodge",
+   "papel": "ligacao",
+   "enunciado_lean": "ATK.Conditional.Hodge.HodgeModel",
+   "referencia": "cohomologia racional e decomposição de Hodge de variedades projetivas complexas",
+   "estado": "PARAMETER_UNRESOLVED",
+   "vetor": {
+    "verdadeiro": 0,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 100
+   },
+   "estado_declarado_original": "NAO_EXISTE_NA_MATHLIB",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "Hodge",
+     "modelo": "ATK.Conditional.Hodge.HodgeModel"
+    },
+    "P_parametros": [],
+    "D_dependencias": [
+     "B5",
+     "O5"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 0,
+     "rotas_desta_obrigacao": 0
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.Hodge.HodgeModel` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.Conditional.Hodge.HodgeModel",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [],
+   "tentativa_refutacao": [],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "NAO_EXISTE_NA_MATHLIB",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/L3.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "MISSING"
+    }
+   ]
+  },
+  "L4": {
+   "id": "L4",
+   "linha": "BSD",
+   "papel": "ligacao",
+   "enunciado_lean": "ATK.LigacaoBSD.modeloPosto",
+   "referencia": "função L de E/ℚ e posto de Mordell–Weil (a Mathlib tem curvas de Weierstrass)",
+   "estado": "PROOF_REQUIRED",
+   "vetor": {
+    "verdadeiro": 50,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 50
+   },
+   "estado_declarado_original": "PARTE_DO_POSTO_NO_KERNEL",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "BSD",
+     "modelo": "ATK.LigacaoBSD.modeloPosto"
+    },
+    "P_parametros": [
+     "ATK.LigacaoBSD.Modularidade",
+     "ATK.Conditional.BSD.BSDFull modeloCompleto",
+     "ClayBSDCompleto",
+     "Weak ℚ",
+     "HasseWeilQ"
+    ],
+    "D_dependencias": [
+     "B6",
+     "O6",
+     "O7",
+     "Mod",
+     "MW"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 18,
+     "rotas_desta_obrigacao": 0
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.LigacaoBSD.modeloPosto` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.LigacaoBSD.modeloPosto",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [],
+   "tentativa_refutacao": [],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "PARTE_DO_POSTO_NO_KERNEL",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/L4.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "PARTIAL"
+    }
+   ]
+  },
+  "L5": {
+   "id": "L5",
+   "linha": "YM",
+   "papel": "ligacao",
+   "enunciado_lean": "ATK.Conditional.YangMills.YMModel",
+   "referencia": "axiomas OS/Wightman e o espectro do Hamiltoniano",
+   "estado": "PARAMETER_UNRESOLVED",
+   "vetor": {
+    "verdadeiro": 0,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 100
+   },
+   "estado_declarado_original": "NAO_EXISTE_NA_MATHLIB",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "YM",
+     "modelo": "ATK.Conditional.YangMills.YMModel"
+    },
+    "P_parametros": [
+     "ATK.YMOficial.YMNucleo"
+    ],
+    "D_dependencias": [
+     "B7",
+     "O8"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 1,
+     "rotas_desta_obrigacao": 0
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.YangMills.YMModel` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.Conditional.YangMills.YMModel",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [],
+   "tentativa_refutacao": [],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "NAO_EXISTE_NA_MATHLIB",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/L5.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "MISSING"
+    }
+   ]
+  },
+  "B9": {
+   "id": "B9",
+   "linha": "RH",
+   "papel": "ponte",
+   "enunciado_lean": "ATK.BohrLandau.TeoremaBohrLandau",
+   "referencia": "Bohr–Landau 1914; Titchmarsh, The Theory of the Riemann Zeta-Function, §9.15",
+   "estado": "VERIFIED",
+   "vetor": {
+    "verdadeiro": 100,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 0
+   },
+   "estado_declarado_original": "PROVADA_NO_KERNEL",
+   "verificado_pelo_kernel": true,
+   "evidencia_kernel": [
+    {
+     "teorema": "ATK.ObligationsClosed.B9",
+     "designado": true,
+     "resultado_kernel": "OK",
+     "axiomas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axiomas_padrao": true,
+     "arquivo": "ATK/ObligationsClosed.lean",
+     "sha256_auditado": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
+     "sha256_atual": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
+     "fecho_imports": 75,
+     "fecho_alterado_ou_nao_auditado": [],
+     "fonte_inalterada": true,
+     "registro": "atk-kernel/audits/auditoria_axiomas.tsv"
+    },
+    {
+     "teorema": "ATK.BLProva.bohrLandau",
+     "designado": false,
+     "resultado_kernel": "OK",
+     "axiomas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axiomas_padrao": true,
+     "arquivo": "ATK/BLProva.lean",
+     "sha256_auditado": "21bd39d959bf64f0c282ac09569bd5cd32b3c289c48795d1b9f25904aaac7f77",
+     "sha256_atual": "21bd39d959bf64f0c282ac09569bd5cd32b3c289c48795d1b9f25904aaac7f77",
+     "fecho_imports": 23,
+     "fecho_alterado_ou_nao_auditado": [],
+     "fonte_inalterada": true,
+     "registro": "atk-kernel/audits/auditoria_axiomas.tsv"
+    }
+   ],
+   "CertValid": true,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "RH",
+     "modelo": "ATK.BohrLandau.TeoremaBohrLandau"
+    },
+    "P_parametros": [],
+    "D_dependencias": [
+     "B1",
+     "O1m",
+     "O1",
+     "B10"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 57,
+     "rotas_desta_obrigacao": 0
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.BohrLandau.TeoremaBohrLandau` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.BohrLandau.TeoremaBohrLandau",
+    "E_evidencias": {
+     "kernel": 2,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [],
+   "tentativa_refutacao": [],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "PROVADA_NO_KERNEL",
+     "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "-m-core-mathematical-core:Obligations/certification/B9.json",
+     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "estado_declarado": "IN_KERNEL_REPORTED"
+    }
+   ]
+  },
+  "B10": {
+   "id": "B10",
+   "linha": "RH",
+   "papel": "ponte",
+   "enunciado_lean": "ATK.BohrLandau.CrescimentoN",
+   "referencia": "Riemann–von Mangoldt: N(T) = (T/2π) log(T/2πe) + O(log T)",
+   "estado": "PROOF_REQUIRED",
+   "vetor": {
+    "verdadeiro": 50,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 50
+   },
+   "estado_declarado_original": "PUBLICADA_NAO_FORMALIZADA",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "RH",
+     "modelo": "ATK.BohrLandau.CrescimentoN"
+    },
+    "P_parametros": [
+     "Fronteira.RodgersTao",
+     "Fronteira.RH_iff_Lambda",
+     "Fronteira.deBruijnNewman = 0",
+     "PlattTrudgian2021",
+     "JanelaArb2026"
+    ],
+    "D_dependencias": [
+     "B1",
+     "O1m",
+     "O1",
+     "B9"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 57,
+     "rotas_desta_obrigacao": 0
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.BohrLandau.CrescimentoN` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.BohrLandau.CrescimentoN",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [],
+   "tentativa_refutacao": [],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "PUBLICADA_NAO_FORMALIZADA",
+     "data_snapshot": "2026-10-13"
+    }
+   ]
+  },
+  "Mod": {
+   "id": "Mod",
+   "linha": "BSD",
+   "papel": "ponte",
+   "enunciado_lean": "ATK.LigacaoBSD.Modularidade",
+   "referencia": "Wiles 1995; Taylor–Wiles 1995; Breuil–Conrad–Diamond–Taylor 2001 (publicado)",
+   "estado": "PROOF_REQUIRED",
+   "vetor": {
+    "verdadeiro": 50,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 50
+   },
+   "estado_declarado_original": "PUBLICADA_NAO_FORMALIZADA",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "BSD",
+     "modelo": "ATK.LigacaoBSD.Modularidade"
+    },
+    "P_parametros": [
+     "ATK.LigacaoBSD.Modularidade",
+     "ATK.Conditional.BSD.BSDFull modeloCompleto",
+     "ClayBSDCompleto",
+     "Weak ℚ",
+     "HasseWeilQ"
+    ],
+    "D_dependencias": [
+     "B6",
+     "O6",
+     "O7",
+     "L4",
+     "MW"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 18,
+     "rotas_desta_obrigacao": 0
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.LigacaoBSD.Modularidade` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.LigacaoBSD.Modularidade",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [],
+   "tentativa_refutacao": [],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "PUBLICADA_NAO_FORMALIZADA",
+     "data_snapshot": "2026-10-13"
+    }
+   ]
+  },
+  "MW": {
+   "id": "MW",
+   "linha": "BSD",
+   "papel": "ponte",
+   "enunciado_lean": "ATK.LigacaoBSD.MordellWeil",
+   "referencia": "Mordell 1922; Weil 1929 (publicado)",
+   "estado": "PROOF_REQUIRED",
+   "vetor": {
+    "verdadeiro": 50,
+    "falso": 0,
+    "coexistente": 0,
+    "nada": 50
+   },
+   "estado_declarado_original": "PUBLICADA_NAO_FORMALIZADA",
+   "verificado_pelo_kernel": false,
+   "evidencia_kernel": [],
+   "CertValid": false,
+   "falta_parametrizada": {
+    "C_contexto": {
+     "linha": "BSD",
+     "modelo": "ATK.LigacaoBSD.MordellWeil"
+    },
+    "P_parametros": [
+     "ATK.LigacaoBSD.Modularidade",
+     "ATK.Conditional.BSD.BSDFull modeloCompleto",
+     "ClayBSDCompleto",
+     "Weak ℚ",
+     "HasseWeilQ"
+    ],
+    "D_dependencias": [
+     "B6",
+     "O6",
+     "O7",
+     "L4",
+     "Mod"
+    ],
+    "S_solucoes_admissiveis": {
+     "rotas_restantes_da_linha": 18,
+     "rotas_desta_obrigacao": 0
+    },
+    "V_certificado_exigido": "teorema sem hipóteses `ATK.LigacaoBSD.MordellWeil` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
+    "O_objeto": "ATK.LigacaoBSD.MordellWeil",
+    "E_evidencias": {
+     "kernel": 0,
+     "pecas_estabelecidas_por_composicao": 0,
+     "pecas_externas": 0
+    }
+   },
+   "tentativa_prova": [],
+   "tentativa_refutacao": [],
+   "historico": [
+    {
+     "fonte": "atk-kernel/scripts/obligations.json",
+     "estado_declarado": "PUBLICADA_NAO_FORMALIZADA",
+     "data_snapshot": "2026-10-13"
+    }
+   ]
+  }
+ },
+ "resumo": {
+  "linhas_fechadas_sem_prova_externa": 0,
+  "linhas": 7,
+  "obrigacoes": 26,
+  "por_estado": {
+   "OPEN_MATH": 9,
+   "PARAMETER_UNRESOLVED": 2,
+   "WITNESS_REQUIRED": 0,
+   "PROOF_REQUIRED": 9,
+   "VERIFICATION_REQUIRED": 0,
+   "REFUTED": 0,
+   "VERIFIED": 6,
+   "CLOSED_MATH": 0
+  },
+  "False_estabelecido_pela_composicao": false
+ },
+ "atualizado": "2026-12-21T20:00:59Z",
+ "fonte": "conversa Claude + ciclo Railway 2026-12-21T02:38Z (deploy 613035d)",
  "auditor_kernel": {
   "LINES_GREEN": "0/7",
   "BRIDGES_IN_KERNEL": "3/6",
   "PRODUCERS_OPEN": "8/8",
   "LINKINGS_OPEN": "3/5",
   "CLOSED_MATH": false,
-  "FINAL_ROOT": null
+  "FINAL_ROOT": "OPEN_MATH",
+  "FINAL_ROOT_nota": "o auditor grava null; aqui vale o estado calculado de FINAL_ROOT"
  },
  "lacunas": [
   {
@@ -38,7 +3286,9 @@
     0,
     0,
     100
-   ]
+   ],
+   "estado": "OPEN_MATH",
+   "obrigacao_registro": "O1m"
   },
   {
    "id": "O2",
@@ -51,7 +3301,9 @@
     0,
     0,
     100
-   ]
+   ],
+   "estado": "OPEN_MATH",
+   "obrigacao_registro": "O2"
   },
   {
    "id": "B3",
@@ -59,7 +3311,9 @@
    "lean": "NS.ponteB3 modeloNS",
    "tipo": "ponte publicada",
    "descricao": "Leray: critério de explosão",
-   "V/F/C/N": "sem evidência consolidada"
+   "V/F/C/N": "sem evidência consolidada",
+   "estado": "VERIFIED",
+   "obrigacao_registro": "B3"
   },
   {
    "id": "O3",
@@ -72,7 +3326,9 @@
     0,
     0,
     100
-   ]
+   ],
+   "estado": "OPEN_MATH",
+   "obrigacao_registro": "O3"
   },
   {
    "id": "O4",
@@ -85,7 +3341,9 @@
     0,
     0,
     100
-   ]
+   ],
+   "estado": "OPEN_MATH",
+   "obrigacao_registro": "O4"
   },
   {
    "id": "Mmod",
@@ -93,7 +3351,9 @@
    "lean": "LigacaoBSD.Modularidade",
    "tipo": "ponte publicada",
    "descricao": "Wiles, Taylor–Wiles, BCDT",
-   "V/F/C/N": "sem evidência consolidada"
+   "V/F/C/N": "sem evidência consolidada",
+   "estado": "PROOF_REQUIRED",
+   "obrigacao_registro": "Mod"
   },
   {
    "id": "MW",
@@ -101,7 +3361,9 @@
    "lean": "LigacaoBSD.MordellWeil",
    "tipo": "ponte publicada",
    "descricao": "Mordell–Weil",
-   "V/F/C/N": "sem evidência consolidada"
+   "V/F/C/N": "sem evidência consolidada",
+   "estado": "PROOF_REQUIRED",
+   "obrigacao_registro": "MW"
   },
   {
    "id": "B6",
@@ -114,7 +3376,9 @@
     0,
     0,
     50
-   ]
+   ],
+   "estado": "PROOF_REQUIRED",
+   "obrigacao_registro": "B6"
   },
   {
    "id": "O6",
@@ -127,7 +3391,9 @@
     0,
     0,
     100
-   ]
+   ],
+   "estado": "OPEN_MATH",
+   "obrigacao_registro": "O6"
   },
   {
    "id": "O7",
@@ -140,7 +3406,9 @@
     0,
     0,
     100
-   ]
+   ],
+   "estado": "OPEN_MATH",
+   "obrigacao_registro": "O7"
   },
   {
    "id": "B5",
@@ -153,7 +3421,9 @@
     0,
     0,
     50
-   ]
+   ],
+   "estado": "PROOF_REQUIRED",
+   "obrigacao_registro": "B5"
   },
   {
    "id": "O5",
@@ -166,7 +3436,9 @@
     0,
     0,
     100
-   ]
+   ],
+   "estado": "OPEN_MATH",
+   "obrigacao_registro": "O5"
   },
   {
    "id": "B7",
@@ -179,7 +3451,9 @@
     0,
     0,
     50
-   ]
+   ],
+   "estado": "PROOF_REQUIRED",
+   "obrigacao_registro": "B7"
   },
   {
    "id": "O8",
@@ -192,7 +3466,9 @@
     0,
     0,
     100
-   ]
+   ],
+   "estado": "OPEN_MATH",
+   "obrigacao_registro": "O8"
   }
  ],
  "varredura": {
@@ -218,7 +3494,7 @@
     0,
     100
    ],
-   "booleano": null,
+   "booleano": "PARAMETER_UNRESOLVED",
    "quantitativo": 35
   },
   "OPEN_MATH": {
@@ -228,7 +3504,7 @@
     0,
     100
    ],
-   "booleano": null,
+   "booleano": "PARAMETER_UNRESOLVED",
    "quantitativo": 65
   },
   "linhas": {
@@ -279,11 +3555,11 @@
    "INCONSISTENT": 0,
    "CLOSED_MATH": false,
    "OPEN_MATH": true,
-   "FINAL_ROOT": null,
+   "FINAL_ROOT": "PARAMETER_UNRESOLVED",
    "certificate_issued": false
   },
   "active_route": "DIRECT",
-  "alerta": null,
+  "alerta": "PARAMETER_UNRESOLVED",
   "certificate_issued": false
  },
  "lotes_manuais": {

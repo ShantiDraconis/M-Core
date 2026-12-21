@@ -1,0 +1,453 @@
+\documentclass[11pt]{article}
+\usepackage{../common/mcore-paper}
+
+\title{Evidence vectors with a friction field:\\
+a kernel-checked nine-valued bilattice extending Belnap--Dunn}
+\author{\mcoreauthor\\ \small\mcoreorcid}
+\date{Draft of 21 December 2026 \\ \small Source snapshot: \repo{} at commit \basecommit}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a small many-valued semantics used in the M-Core project to annotate the status of
+mathematical claims. A truth value is a pair $(\mu,\lambda)$ of graded evidence for and against
+a claim, with grades in $\{0,\tfrac12,1\}$; the nine values form the product bilattice of the
+three-element chain, and its four corners are Belnap's \textsf{FOUR}. On the corners the logic
+coincides with first-degree entailment. We record, with machine-checked proofs in Lean~4 using
+only the core library, the De Morgan and interlacing laws that we use, failure of explosion and of
+excluded middle, the fact that negation is a reflection whose fixed points are exactly the
+diagonal $\mu=\lambda$ (the \emph{coexistence axis}), a lossless decomposition of an evidence
+vector into net-true, net-false, contradictory and missing parts, and the linear
+\emph{friction field} $F(x)=\neg x-x$, which conserves $\mu+\lambda$, contracts $\mu-\lambda$
+at rate $2$, and vanishes exactly on the axis. We also describe a total division in which
+$0/0$ and $0\cdot\infty$ are a designated indeterminate value rather than $0$, and prove in Lean
+that it maps onto Carlstr\"om's wheel of fractions by a multiplicative homomorphism that forgets
+exactly the provenance of degenerate quotients, which the image together with the recorded
+provenance recovers; a calculus of \emph{exact points}, in which a formal
+equation ``$a=b$'' is a constant of its own while $0\ne1$ remains a theorem; and the
+eight-axis product state (seven problem lines and Poincar\'e) with separate classical and
+coexistence layers. The algebra is
+classical; the contribution is a dependency-free formal development and its use as a status
+layer that is kept strictly separate from the kernel's closure criterion. In particular we show
+that the axis carries no Boolean verdict, so the coexistence layer cannot by itself certify any
+closure.
+\end{abstract}
+
+\statusbox{\textbf{Status of the claims in this paper.} All named theorems are in
+\file{papers/02-veritas/Veritas_lote003.lean} (62 theorems, Lean~4 core only, no Mathlib, no
+\lean{sorry}, no \lean{axiom}). A local check with Lean~4.35.0 is recorded in the repository
+(exit code 0, no errors or warnings, \texttt{KERNEL\_OK}; for the earlier subset the recorded
+\lean{\#print axioms} output is \lean{propext}, \lean{Quot.sound}); there is no CI build record, so in the project's vocabulary these
+results are \st{VERIFICATION\_REQUIRED}. The wheel comparison of Section~\ref{sec:div} is in
+\file{atk-kernel/ATK/VeritasWheel.lean} (pull request \#228), checked locally with Lean~4.35.0,
+same state. The exact-point theorems of Section~\ref{sec:points} are in
+\file{atk-kernel/ATK/PontoExato.lean} (open pull request \#222), also core-only, with a recorded
+local Lean~4.35.0 check and the same state. Every theorem is a finite case check or a linear
+arithmetic identity; the reader can re-check it in seconds with \texttt{lean Veritas\_lote003.lean}.
+No build was re-run for this paper.}
+
+\section{Motivation}
+
+Proof assistants are two-valued at the level that matters: a proposition is either proved or it
+is not. Project management around a proof assistant is not. For a single open statement one may
+have numerical evidence for it, a conditional proof of it, a failed attempt at a refutation, and
+an unresolved modelling choice, all at once. A Boolean flag forces this into ``open'' or
+``closed''. Belnap's four-valued logic \cite{Belnap1977useful,Dunn1976} was designed for
+exactly this situation (a database receiving possibly conflicting reports), and bilattices
+\cite{Ginsberg1988,Fitting1991,ArieliAvron1996} give the algebraic framework. We use a graded
+version and add one ingredient, a linear ``friction'' flow that measures how far a value is
+from self-duality.
+
+The semantics is an object \emph{inside} Lean: the kernel's own logic stays classical, and all
+statements below are ordinary theorems about a finite type.
+
+\section{Values and operations}
+
+Let $G=\{0,\tfrac12,1\}$ with its order, $\min$ and $\max$. Lean encodes $G$ as an inductive type
+with constructors \lean{zero}, \lean{meio}, \lean{um}, and uses the doubled integer scale
+$0,1,2$ for arithmetic.
+
+\begin{definition}
+An \emph{evidence vector} is $x=(\mu,\lambda)\in G\times G$ (Lean: \lean{Ev}, fields \lean{pro},
+\lean{contra}). Define
+for $x=(\mu,\lambda)$, $y=(\mu',\lambda')$:
+\begin{align*}
+\neg(\mu,\lambda) &= (\lambda,\mu), & &\\
+x\wedge y &= (\min(\mu,\mu'),\ \max(\lambda,\lambda')), &
+x\vee y &= (\max(\mu,\mu'),\ \min(\lambda,\lambda')),\\
+x\otimes y &= (\min(\mu,\mu'),\ \min(\lambda,\lambda')), &
+x\oplus y &= (\max(\mu,\mu'),\ \max(\lambda,\lambda')),
+\end{align*}
+the truth order $x\le_t y\iff \mu\le\mu'\wedge\lambda'\le\lambda$, the knowledge order
+$x\le_k y\iff \mu\le\mu'\wedge\lambda\le\lambda'$, the designated set $D=\{x:\mu=1\}$, the
+certainty $c(x)=\mu-\lambda$ and the contradiction $k(x)=\mu+\lambda-1$.
+\end{definition}
+
+Named values: $V=(1,0)$, $F=(0,1)$, $C=(1,1)$ (``both'', \lean{Ambos}),
+$N=(0,0)$ (``neither'', \lean{Nada}) and $I=(\tfrac12,\tfrac12)$.
+The four corners $\{V,F,C,N\}$ are Belnap's values $\mathbf t,\mathbf f,\mathbf{both},
+\mathbf{none}$; the structure $(G\times G,\le_t,\le_k,\neg)$ is the product bilattice
+$G\odot G$ in the sense of Ginsberg and Fitting \cite{Ginsberg1988,Fitting1991}.
+
+\begin{table}[h]\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{c|ccccc}
+$x$ & $V$ & $F$ & $C$ & $N$ & $I$\\\hline
+$\neg x$ & $F$ & $V$ & $C$ & $N$ & $I$\\
+$x\in D$ & yes & no & yes & no & no\\
+$c(x)$ & $1$ & $-1$ & $0$ & $0$ & $0$\\
+$k(x)$ & $0$ & $0$ & $1$ & $-1$ & $0$
+\end{tabular}
+\qquad
+\\[1em]
+\input{and.tex}
+\qquad
+\input{or.tex}
+\\[1em]
+\input{cons.tex}
+\caption{Negation, designation, certainty and contradiction on the five named values, and the
+tables of $\wedge$, $\vee$, $\otimes$ restricted to them (generated from the definitions by
+\file{gen_tables.py}). Entries outside the named values are written as pairs.}
+\label{tab:ops}
+\end{table}
+
+\section{Laws}
+
+\begin{theorem}[bilattice laws used in the project]\label{thm:laws}
+For all $x,y,z$:
+\begin{enumerate}[label=(\roman*)]
+\item $\neg\neg x=x$ \hfill\lean{neg\_neg}
+\item $\neg(x\wedge y)=\neg x\vee\neg y$ and $\neg(x\vee y)=\neg x\wedge\neg y$ \hfill\lean{deMorgan\_e}, \lean{deMorgan\_ou}
+\item $\neg(x\otimes y)=\neg x\otimes\neg y$ \hfill\lean{neg\_consenso}
+\item $\wedge$ is commutative and associative, and $x\wedge(x\vee y)=x$ \hfill\lean{e\_comm}, \lean{e\_assoc}, \lean{absorcao}
+\item if $x\le_k y$ then $x\wedge z\le_k y\wedge z$ (interlacing) \hfill\lean{e\_mono\_K}
+\item if $x\le_t y$ then $\neg y\le_t\neg x$ \hfill\lean{neg\_antitona\_T}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Each statement is checked on all $3^2$, $3^4$ or $3^6$ cases by \lean{cases} and \lean{decide};
+the De Morgan laws hold definitionally (\lean{rfl}).
+\end{proof}
+
+These are standard properties of product bilattices
+\cite{Ginsberg1988,Fitting1991}; the theorem records exactly the instances that the
+project's tooling relies on, not a complete axiomatisation.
+
+\section{Explosion and excluded middle}
+
+\begin{theorem}[\lean{nao\_explode}, \lean{sem\_terceiro\_excluido}]\label{thm:para}
+\begin{enumerate}[label=(\alph*)]
+\item It is not the case that $p\wedge\neg p\in D$ implies $q\in D$ for all $p,q$: take $p=C$
+  (then $C\wedge\neg C=C\in D$) and $q=F\notin D$.
+\item $N\vee\neg N=N\notin D$ and $I\vee\neg I=I\notin D$.
+\end{enumerate}
+\end{theorem}
+
+So the consequence relation ``designation is preserved'' is paraconsistent (in the sense of
+\cite{daCosta1974,Priest1979}) and paracomplete. Part (a) is the non-triviality model: a
+contradiction can be designated without every formula being designated.
+
+\begin{proposition}\label{prop:fde}
+The corners $\{V,F,C,N\}$ are closed under $\neg,\wedge,\vee,\otimes,\oplus$, and
+$D\cap\{V,F,C,N\}=\{V,C\}=\{\mathbf t,\mathbf{both}\}$. Hence the restriction of the
+semantics to the corners is Belnap's \textsf{FOUR} with its usual designated set, and the
+induced consequence relation between formulas built from $\neg,\wedge,\vee$ is first-degree
+entailment \cite{Belnap1977useful,Dunn1976}.
+\end{proposition}
+
+\begin{proof}
+$\min$ and $\max$ of elements of $\{0,1\}$ lie in $\{0,1\}$, and $\neg$ swaps coordinates.
+The operations then coincide with Belnap's tables, which is the definition of FDE's
+four-valued semantics. (Pen-and-paper; not a separate Lean theorem.)
+\end{proof}
+
+\section{Booleans, and what they lose}
+
+Let $\iota:\{\mathrm{true},\mathrm{false}\}\to G\times G$, $\iota(\mathrm{true})=V$,
+$\iota(\mathrm{false})=F$, and let $\mathrm{final}(x)$ be $\mathrm{true}$ if $x=V$,
+$\mathrm{false}$ if $x=F$, and undefined otherwise (Lean: \lean{Option Bool}).
+
+\begin{theorem}\label{thm:bool}
+\begin{enumerate}[label=(\alph*)]
+\item $\iota$ is a homomorphism for $\wedge,\vee,\neg$, and $\mathrm{final}\circ\iota=\mathrm{id}$.
+  \hfill\lean{ofBool\_e}, \lean{ofBool\_ou}, \lean{ofBool\_not}, \lean{final\_ofBool}
+\item $\mathrm{final}(x)=b$ implies $x=\iota(b)$. \hfill\lean{final\_some}
+\item $\mathrm{final}(\neg x)$ is the Boolean negation of $\mathrm{final}(x)$, both being
+  undefined together. \hfill\lean{open\_closed\_convergem}
+\item There is no $f:\mathrm{Bool}\to\mathrm{Bool}$ with $[\neg x\in D]=f([x\in D])$ for all $x$.
+  \hfill\lean{bool\_nao\_basta}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(d) $V$ and $C$ are both designated, but $\neg V=F\notin D$ while $\neg C=C\in D$. The rest are
+case checks.
+\end{proof}
+
+Item (d) is the precise sense in which a two-valued status flag is insufficient: whether the
+negation of a claim is supported is not a function of whether the claim is supported.
+
+\section{The coexistence axis}\label{sec:axis-sec}
+
+\begin{theorem}[\lean{encontro\_iff}, \lean{encontro\_sem\_booleano}, \lean{eixo\_iff}]\label{thm:axis}
+$\neg x=x$ if and only if $x\in\{N,I,C\}$, i.e.\ $\mu=\lambda$. For such $x$,
+$\mathrm{final}(x)$ is undefined.
+\end{theorem}
+
+We call $\Delta=\{\mu=\lambda\}$ the \emph{coexistence axis}. It is closed under $\neg$,
+$\otimes$ and $\oplus$ (\lean{eixo\_fechado\_neg}, \lean{eixo\_fechado\_conhecimento}),
+it is the chain $N\le_k I\le_k C$ (\lean{eixo\_cadeia}), and the truth operations leave it:
+$N\vee C=V$ and $N\wedge C=F$ (\lean{nascem\_V\_e\_F}; this is a familiar feature of
+\textsf{FOUR}). The three axis points share certainty $0$ and are separated by contradiction
+$-1,0,1$ (\lean{indeterminados\_distintos}); the nine values split into three classes of three
+by the sign of $c$ (\lean{tres\_classes\_de\_tres}).
+
+\paragraph{Two coordinate pictures.}
+Write $z=\mu+i\lambda$ in the doubled integer scale. Then $\neg$ is $z\mapsto i\bar z$, the
+reflection in the line $\operatorname{Re}z=\operatorname{Im}z$, and $\Delta$ is that line
+(\lean{neg\_e\_i\_vezes\_conjugado}, \lean{eixo\_e\_reta\_re\_im}). Equivalently, with the
+indefinite quadratic form $Q(\mu,\lambda)=\lambda^2-\mu^2$, negation changes the sign of $Q$,
+and for $\mu,\lambda\ge0$ one has $Q=0\iff\mu=\lambda$ (\lean{troca\_inverte\_intervalo},
+\lean{cone\_de\_luz\_iff}, \lean{eixo\_e\_cone\_de\_luz}); $V$ and $F$ lie on opposite sides
+(\lean{lados\_do\_cone}). The source file names these facts after the light cone of a
+two-dimensional Minkowski plane; we use them only as identities on $\mathbb Z^2$ and attach no
+physical claim to them.
+
+\section{Lossless percentage decomposition}
+
+For integer percentages $\mu,\lambda\in\{0,\dots,100\}$ (Lean: \lean{Ev100}) define
+\[
+\mathrm{true}=\mu-m,\quad \mathrm{false}=\lambda-m,\quad \mathrm{coex}=m,\quad
+\mathrm{gap}=100-\max(\mu,\lambda),\qquad m=\min(\mu,\lambda).
+\]
+
+\begin{theorem}[\lean{soma\_100}, \lean{reconstroi}, \lean{v\_ou\_f\_zero}]
+$\mathrm{true}+\mathrm{false}+\mathrm{coex}+\mathrm{gap}=100$;
+$\mathrm{true}+\mathrm{coex}=\mu$ and $\mathrm{false}+\mathrm{coex}=\lambda$; and
+$\mathrm{true}=0$ or $\mathrm{false}=0$.
+\end{theorem}
+
+\begin{example}
+$(\mu,\lambda)=(70,40)$ decomposes as $30\%$ net true, $0\%$ net false, $40\%$ contradictory,
+$30\%$ missing; $I$ decomposes as $(0,0,50,50)$ and $C$ as $(0,0,100,0)$.
+\end{example}
+
+In the project, each obligation's status is displayed through this decomposition; the
+convention fixed in the repository is that only a kernel proof with a build record may raise
+$\mu$ to $100$.
+
+\section{The friction field}
+
+\begin{definition}
+On $\mathbb Z^2$ (or $\mathbb R^2$) let $F(p,c)=\neg(p,c)-(p,c)=(c-p,\ p-c)$.
+\end{definition}
+
+\begin{theorem}[\lean{atrito\_conserva\_soma}, \lean{atrito\_tensao}, \lean{atrito\_parado\_iff}, \lean{meio\_passo\_no\_eixo}]\label{thm:friction}
+Write $s=p+c$ and $d=p-c$. Then $F$ has zero component along $s$, its component along $d$ is
+$-2d$, $F(p,c)=0$ iff $p=c$, and the half step $(p,c)+\tfrac12F(p,c)$ equals
+$(\tfrac s2,\tfrac s2)$.
+\end{theorem}
+
+For the flow $\dot x=F(x)$ this gives $\dot s=0$ and $\dot d=-2d$, hence
+\[
+x(t)=\Bigl(\tfrac s2+\tfrac{d_0}2e^{-2t},\ \tfrac s2-\tfrac{d_0}2e^{-2t}\Bigr)\longrightarrow
+\Bigl(\tfrac s2,\tfrac s2\Bigr)\qquad(t\to\infty),
+\]
+the orthogonal projection of the initial value onto $\Delta$ (pen-and-paper; the Lean file proves
+the algebraic identities only). On the discrete scale the axis point reached is $N$, $I$ or $C$
+according as $s=0,2,4$ (\lean{eixo\_por\_soma}). Thus friction is the gradient-like flow that
+removes the certainty of a vector while keeping its total evidence; its stationary set is
+exactly the set of self-dual values.
+
+\section{Total division without truncation, and wheels}\label{sec:div}
+
+Mathlib uses the convention $a/0=0$, which loses $a$. The file defines
+$\mathrm{NumI}\,\alpha$ with three constructors: ordinary values $\mathrm{val}(a)$, poles
+$\mathrm{polo}(a)$ standing for $a/0$, and indeterminates $\mathrm{indet}(x)$ for
+$x\in G\times G$; and $\mathrm{quot}(a,b)=\mathrm{val}(a/b)$ if $b\ne0$, $\mathrm{polo}(a)$ if
+$b=0\ne a$, $\mathrm{indet}(I)$ if $a=b=0$. The extended product is
+$\mathrm{val}(a)\cdot\mathrm{val}(b)=\mathrm{val}(ab)$;
+$\mathrm{val}(a)\cdot\mathrm{polo}(b)=\mathrm{indet}(I)$ if $a=0$ and $\mathrm{polo}(ab)$ otherwise
+(symmetrically); $\mathrm{polo}(a)\cdot\mathrm{polo}(b)=\mathrm{polo}(ab)$; and an
+indeterminate absorbs.
+
+\begin{theorem}[\lean{zero\_div\_zero}, \lean{div\_zero\_polo}, \lean{nao\_trunca}, \lean{zero\_vezes\_infinito}, \lean{infinito\_ne\_zero}]
+$0/0=\mathrm{indet}(I)$; $a/0=\mathrm{polo}(a)$ for $a\ne0$; $a/0=b/0$ implies $a=b$; with
+$\infty:=\mathrm{polo}(1)$, $0\cdot\infty=\mathrm{indet}(I)$; and $\infty\neq0$.
+\end{theorem}
+
+\paragraph{Comparison with wheels.}
+A wheel \cite{Carlstrom2004} is a commutative monoid for $+$ and for $\cdot$ with an
+involution $/$ that is multiplicative, satisfying weakened distributive laws, and in which
+$0/0$ is absorbing for addition. For a field $K$, the wheel of fractions $K_\odot$ consists of
+the pairs $a:b$ under $a:b\sim c:d\iff ad=bc$, with the extra rule that $0:0$ is equivalent only
+to itself; $a:b\cdot c:d=ac:bd$, $/(a:b)=b:a$. One writes $\infty=1:0$ and $\bot=0:0$; every
+$a:0$ with $a\ne0$ equals $\infty$, $0\cdot\infty=0:0=\bot$, $\bot$ absorbs, and $0\ne1$.
+
+\begin{proposition}[\lean{phi\_mul}, \lean{phi\_zero\_div\_zero}, \lean{phi\_zero\_vezes\_infinito}, \lean{phi\_div\_zero}, \lean{phi\_div\_exata}]\label{prop:wheel}
+Let $K$ be a field and define $\varphi:\mathrm{NumI}\,K\to K_\odot$ by
+$\varphi(\mathrm{val}\,a)=a:1$, $\varphi(\mathrm{polo}\,a)=a:0$, $\varphi(\mathrm{indet}\,x)=0:0$.
+Then $\varphi(xy)=\varphi(x)\varphi(y)$ for all $x,y$, $\varphi(\mathrm{val}\,1)=1$, and
+$\varphi(\mathrm{quot}(a,b))=a:b$ for all $a,b\in K$. The map is not injective: it identifies
+all poles $\mathrm{polo}(a)$, $a\ne0$, with $\infty$, and all indeterminates with $\bot$.
+\end{proposition}
+
+\begin{proof}
+Check the product case by case. $\mathrm{val}\cdot\mathrm{val}$: $(a:1)(b:1)=ab:1$.
+$\mathrm{val}(a)\cdot\mathrm{polo}(b)$: if $a=0$ the left side is $\mathrm{indet}(I)\mapsto0:0$ and
+$(0:1)(b:0)=0:0$; otherwise $\mathrm{polo}(ab)\mapsto ab:0=(a:1)(b:0)$. The symmetric case is the
+same. $(a:0)(b:0)=ab:0=\varphi(\mathrm{polo}(ab))$. An indeterminate maps to $0:0$, and
+$(0:0)(c:d)=0:0$. For the quotient: if $b\ne0$, $(a/b):1\sim a:b$ because $(a/b)b=a$ and neither
+pair is $0:0$; if $b=0\ne a$, $\varphi(\mathrm{polo}\,a)=a:0$; if $a=b=0$,
+$\varphi(\mathrm{indet}\,I)=0:0$.
+\end{proof}
+
+\paragraph{Formal version.} The file \file{atk-kernel/ATK/VeritasWheel.lean} (pull request
+\#228) proves this for $\mathrm{NumI}\,\mathbb Z$ mapped into integer pairs under the wheel
+equivalence above, which is the wheel of fractions of $\mathbb Q$. There $\varphi$ is
+multiplicative as an \emph{equality} of pairs (\lean{phi\_mul}), the relation is an equivalence
+(\lean{equiv\_refl}, \lean{equiv\_symm}, \lean{equiv\_trans}), $0\cdot\infty=\bot$ in the wheel
+(\lean{wheel\_zero\_vezes\_infinito}), $0/0$ and $0\cdot\infty$ have the same image $\bot$
+(\lean{phi\_mesmo\_valor}), and $0\ne1$, $\infty\ne0$ hold in the wheel
+(\lean{wheel\_zero\_ne\_one}, \lean{wheel\_inf\_ne\_zero}). Because integer division truncates,
+the quotient clause is proved for $b=0$ and for exact division $b\mid a$
+(\lean{phi\_div\_zero}, \lean{phi\_div\_exata}).
+
+\begin{theorem}[nothing is forgotten]\label{thm:forget}
+\begin{enumerate}[label=(\alph*)]
+\item The wheel identifies $1/0$ with $2/0$, while in $\mathrm{NumI}$ they are distinct and have
+  different numerators. \hfill\lean{nada\_esquecido\_polo}
+\item $\mathrm{indet}(N)$ and $\mathrm{indet}(C)$ have the same image $\bot$, are distinct, and
+  their evidence vectors are recovered. \hfill\lean{nada\_esquecido\_indet}, \lean{vetor\_indet}
+\item The triple $(\varphi(x),\ \mathrm{numerator}(x),\ \mathrm{vector}(x))$ determines $x$.
+  \hfill\lean{nada\_esquecido}
+\item $\varphi(x)=\bot$ iff $x$ is an indeterminate or the pole $\mathrm{polo}(0)$.
+  \hfill\lean{phi\_eq\_bot\_iff}
+\end{enumerate}
+\end{theorem}
+
+Item (c) is the precise form of the principle that nothing is forgotten: the wheel image plus
+the recorded provenance reconstructs the element.
+
+So $\mathrm{NumI}$ refines the multiplicative part of the wheel of fractions: it computes the same
+degenerate quotients, $0/0$ and $0\cdot\infty$ both land on the absorbing value, and $0\ne1$ and
+$\infty\ne0$ hold in both, but $\mathrm{NumI}$ keeps the numerator of a pole
+(\lean{nao\_trunca}) and an evidence vector on an indeterminate, which the wheel quotient
+forgets. $\mathrm{NumI}$ has no addition in the file, so the additive wheel axioms do not
+arise; we make no claim that $\mathrm{NumI}$ is a wheel.
+
+\section{Exact points}\label{sec:points}
+
+The file \file{atk-kernel/ATK/PontoExato.lean} treats a formal equation as an object. Let
+$\mathrm{Valor}=\mathbb Z\cup\{\infty\}$ (constructors \lean{fin}, \lean{inf}) and let the
+\emph{exact point} $P(a,b)$ be the pair $(a,b)\in\mathrm{Valor}^2$, read as the formal equation
+``$a=b$''. A \emph{law} is a partial map $\mathrm{Ponto}\rightharpoonup\mathrm{Valor}$, and
+$\mathrm{resolve}(\mathcal L,p)$ returns the value given by the first law in the list
+$\mathcal L$ that resolves $p$.
+
+\begin{theorem}[exact points]\label{thm:points}
+\begin{enumerate}[label=(\alph*)]
+\item The point $P(0,1)$ exists, and $(0:\mathbb Z)\ne1$.
+\item $P(a,b)=P(c,d)$ implies $a=c$ and $b=d$; in particular $P(0,1)\ne P(2,1)$ and
+  $P(0,1)\neq P(\infty,0)$.
+\item With no laws, no point is resolved.
+\item The diagonal law ($P(a,a)\mapsto a$, undefined elsewhere) resolves exactly the diagonal; it
+  leaves $P(0,1)$ and $P(\infty,0)$ unresolved.
+\item Appending a law never undoes a resolution: if $\mathrm{resolve}(\mathcal L,p)=v$ then
+  $\mathrm{resolve}(\mathcal L\mathbin{+\!\!+}[\ell],p)=v$.
+\end{enumerate}
+\end{theorem}
+
+\noindent Lean names: (a) \lean{nucleo\_intacto}; (b) \lean{P\_inj}, \lean{zeroUm\_ne\_doisUm},
+\lean{zeroUm\_ne\_infZero}; (c) \lean{sem\_leis\_nao\_resolve}; (d) \lean{diagonal\_resolve\_eixo},
+\lean{zeroUm\_nao\_resolvido}, \lean{infZero\_nao\_resolvido}; (e) \lean{resolve\_monotono}. The
+recorded \lean{\#print axioms} output: none for (a) and \lean{infZero\_nao\_resolvido};
+\lean{propext}, \lean{Quot.sound} for (e).
+
+Point (a) is the precise sense in which the rigid core is preserved: introducing a constant
+named ``$0=1$'' is a definition, adds no axiom, and therefore cannot make $0=1$ provable; the
+Lean file is itself a model of the theory. The diagonal plays the role of the coexistence axis
+of Section~\ref{sec:axis-sec}. Compared with the wheel of fractions, exact points are the
+\emph{unquotiented} pairs: $0:1=0:2$ in $K_\odot$, but $P(0,1)\ne P(0,2)$. A law is the
+mechanism by which a point may later receive a value; in the project's registry an open
+obligation is an unresolved point, and the only admissible law is a kernel-checked implication
+from another problem's declarations that does not depend, even transitively, on the point
+itself.
+
+\section{The eight-axis product}\label{sec:axes}
+
+The project attaches one evidence vector to each of eight \emph{axes}: the seven problem lines
+(RH, Beal, Navier--Stokes, P vs NP, Hodge, BSD, Yang--Mills) and the Poincar\'e conjecture. The
+global coexistence state is an element of
+\[
+\Sigma=\prod_{\ell\in\mathcal A}(G\odot G),\qquad |\mathcal A|=8,
+\]
+with $\neg,\wedge,\vee,\otimes,\oplus$ and both orders taken componentwise. A product of
+bilattices is a bilattice, and every law of Theorems~\ref{thm:laws} and~\ref{thm:para} holds in
+$\Sigma$ because it holds in each component (pen-and-paper). The axes interact only through
+\emph{cross edges}: kernel-checked implications from declarations of one line to a statement of
+another, admissible only if the declaration graph stays acyclic. At the snapshot no cross edge is
+formalised, so $\Sigma$ is a product of eight independent factors.
+
+Each axis has two layers that never mix in the closure criterion: a \emph{classical} layer, which
+is the state of the registry, and a \emph{coexistence} layer, which is the evidence vector with
+its friction. The state recorded in \file{registro/EIXOS.json} (pull request \#222) is:
+
+\begin{center}\small
+\begin{tabular}{@{}p{5.2cm}lp{4.6cm}@{}}\toprule
+Axis & Classical layer & Coexistence vector\newline(true, false, coex., gap)\\\midrule
+RH, Beal, NS, P vs NP, Hodge, BSD, YM & \st{OPEN\_MATH} & $(0,0,0,100)$, i.e.\ $N$\\
+Poincar\'e & \st{PROOF\_REQUIRED} & $(50,0,0,50)$, i.e.\ $(\tfrac12,0)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+Two remarks keep these numbers honest. First, the seven open lines sit \emph{on} the axis with
+zero friction because they carry no evidence either way ($N=(0,0)$): membership of the axis
+records balance, including the balance of having nothing, and is not progress. Second,
+Poincar\'e is a theorem: Perelman's proof
+\cite{Perelman2002,Perelman2003surgery,Perelman2003extinction} is accepted, so its classical layer
+is \st{PROOF\_REQUIRED} only because neither Mathlib nor the project has a formal proof; no
+refutation exists, and the coexistence vector records the missing formalisation, not doubt about
+the theorem. For every axis the registry also lists a ``numerical class of refutation'' (the
+type of object whose existence would refute the statement) as \st{PARAMETER\_UNRESOLVED}.
+
+\section{What the layer cannot do}
+
+The project considered the thesis that open and closed ``meet'' at a value where nothing and
+everything coexist. In this semantics the meeting points of a value and its negation are the axis
+points, and the value matching the description ``half missing, half contradictory'' is $I$
+(\lean{R111\_nada\_e\_tudo\_em\_I}). By Theorem~\ref{thm:axis}, $\mathrm{final}(I)$ is undefined;
+in particular $\mathrm{final}(I)\ne\mathrm{true}$ (\lean{R111\_forma1\_refutada}). So, in this
+formalisation, the thesis does not yield a closure verdict. More generally the coexistence layer
+assigns annotations to claims; it never produces a proof term, and the kernel criterion of the
+companion paper on \lean{FINAL\_ROOT} is unaffected by it. In the project, points of non-zero
+friction are used heuristically to propose candidate lemmas, each of which is recorded as a
+hypothesis until the kernel accepts a proof or a refutation.
+
+The source file also contains combinatorial facts named after two-state quantum systems
+(e.g.\ the values with $\mu+\lambda=1$ are exactly $V,F,I$, \lean{qubit\_V\_F\_I}); these are
+statements about the nine-element set and carry no physical content.
+
+\section{Evidence}
+
+\begin{center}\small
+\begin{tabular}{@{}lp{9.4cm}@{}}\toprule
+Item & Value\\\midrule
+Source used here & \file{papers/02-veritas/Veritas_lote003.lean}, SHA-256
+\sha{22740632564eba5a8aaacb8e05468eef}\allowbreak\sha{23315395924a0407267c9dfebdc070f8}, 613 lines, 62 theorems\\
+Origin & field \lean{returned.resposta.lean} of \file{atk-kernel/mcnf/trabalho/lote-003/MC05.json}
+(blob \sha{edac824154}, commit \sha{9f07f7f}, 2026-12-21), extracted byte for byte\\
+Recorded check & same JSON, field \lean{verificacao\_feita}: Lean 4.35.0, exit 0, 0 errors, 0 warnings, \texttt{KERNEL\_OK}; registry state \lean{worker\_returned\_unverified}\\
+Earlier subset & \file{atk-kernel/ATK/Veritas.lean}, merged into main from pull request \#209 (commit \sha{6ff06eb}), 28 theorems, recorded local check on 2026-12-19\\
+State & \st{VERIFICATION\_REQUIRED} (no CI record)\\
+Exact points & \file{atk-kernel/ATK/PontoExato.lean}, blob \sha{a939872662}, pull request \#222 (head \sha{9469eaebb1}, stacked on \#219), recorded local Lean~4.35.0 check; \st{VERIFICATION\_REQUIRED}\\
+Wheel comparison & \file{atk-kernel/ATK/VeritasWheel.lean}, blob \sha{e92a3ca03d}, pull request \#228 (head \sha{0a9b29b}); 21 theorems, Lean~4.35.0 core against \file{ATK/Veritas.lean} of main: exit 0, no warnings, axioms $\subseteq\{\lean{propext},\lean{Classical.choice},\lean{Quot.sound}\}$; recorded as \file{mcnf/trabalho/lote-004/MC09.json} (verifier output \file{verificacao-MC09.json}) and entry E11 of \file{registro/EVIDENCE_REGISTRY.json}; \st{VERIFICATION\_REQUIRED}\\
+Eight axes & \file{atk-kernel/mcnf/eixos.py} (blob \sha{b011ecb1e9}) and its output \file{registro/EIXOS.json} (blob \sha{f89bf650c8}), same pull request; bookkeeping, not a kernel artefact\\\bottomrule
+\end{tabular}
+\end{center}
+
+\bibliographystyle{plain}
+\bibliography{../common/refs}
+
+\end{document}

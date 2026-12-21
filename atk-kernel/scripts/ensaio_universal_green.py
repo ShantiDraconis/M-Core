@@ -18,6 +18,8 @@ import subprocess
 import sys
 import tempfile
 
+ug_sentinela = "WITNESS_NOT_VERIFIED"
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import universal_green as ug  # noqa: E402
 
@@ -183,11 +185,14 @@ def run(lean=None):
                     if not r and l["linking"] and l["linking"]["status"] != "CLOSED":
                         r = "ligação " + l["linking"]["id"] + " " + l["linking"]["status"]
                     reasons[l["id"]] = r
+            # FINAL_ROOT sem certificado é a sentinela WITNESS_NOT_VERIFIED (universal_green, e430a57), não None:
+            # raiz presente = qualquer valor que não seja None nem a sentinela.
+            tem_raiz = s["FINAL_ROOT"] not in (None, ug_sentinela)
             passed = s["UNIVERSAL_GREEN"] == expect["UNIVERSAL_GREEN"]
             if "root" in expect:
-                passed = passed and ((s["FINAL_ROOT"] is not None) == expect["root"])
+                passed = passed and (tem_raiz == expect["root"])
             if "red" in expect:
-                passed = passed and red == [expect["red"]] and s["FINAL_ROOT"] is None
+                passed = passed and red == [expect["red"]] and not tem_raiz
             if "resolved" in expect:
                 passed = passed and s["RESOLVED"] == expect["resolved"]
             if "estado" in expect:
@@ -211,7 +216,7 @@ def markdown(res):
           "|---|---|---|---|---|---|---|"]
     for r in res["scenarios"]:
         why = "; ".join(f"{k}: {v}" for k, v in r["reasons"].items()) or "—"
-        root = (r["FINAL_ROOT"][:16] + "…") if r["FINAL_ROOT"] else "null"
+        root = (r["FINAL_ROOT"][:16] + "…") if r["FINAL_ROOT"] not in (None, ug_sentinela) else (r["FINAL_ROOT"] or "null")
         md.append(f"| `{r['id']}` | {r['description']} | `{str(r['UNIVERSAL_GREEN']).lower()}` | {r['LINES_GREEN']} / {r['RESOLVED']} | "
                   f"`{root}` | {why} | {'✅' if r['passed'] else '❌'} |")
     md += ["", "O ensaio usa fatos triviais (`AlvoRH := 2 + 2 = 4`, …) no lugar das conjecturas: mostra que a "

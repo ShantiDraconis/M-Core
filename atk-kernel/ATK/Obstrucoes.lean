@@ -1,0 +1,150 @@
+import ATK.ResiduosExatos
+
+/-!
+# Espaços de obstrução: enunciado ⟺ obstrução vazia (prova) e elemento da obstrução ⟹ refutação
+
+Cada problema recebe um espaço de obstrução 𝒪ᵢ definido literalmente a partir de `ATK.Conditional.*`, com
+`enunciado ↔ ¬ 𝒪ᵢ` demonstrado. Um habitante de 𝒪ᵢ é exatamente uma testemunha de refutação; a ausência de
+habitantes é exatamente a prova. Quando há resíduo exato (`ATK.ResiduosExatos`), a obstrução encolhe para a do
+resíduo (Hodge: só codimensão do meio; BSD: só posto ≥ 2 e fórmula refinada).
+
+O produto dos sete não é estrutura nova: é `ATK.ClosureLinks.TerminalWitness (fun i => ¬ 𝒪ᵢ)`, transportado aos
+enunciados por `transferTerminal` com as equivalências abaixo.
+
+Riemann: `inf_zero_iff_sem_obstrucao` é o lema geral; com `ATK.NecessidadeRH.rh_iff_iInf_DN` e `DN_nonneg` dá
+`RH ↔ ¬ ∃ ε > 0, ∀ N, ε ≤ D_N` (uma linha; fica fora deste arquivo para não puxar a cadeia pesada para a auditoria).
+-/
+
+namespace ATK.Obstrucoes
+
+universe u v w
+
+section Beal
+open ATK.Conditional.Beal
+
+/-- Obstrução de Beal: solução primitiva com expoentes maiores que 2. -/
+def ObstrucaoBeal (a b c x y z : ℕ) : Prop :=
+  0 < a ∧ 0 < b ∧ 0 < c ∧ 2 < x ∧ 2 < y ∧ 2 < z ∧ a ^ x + b ^ y = c ^ z ∧ Nat.gcd a (Nat.gcd b c) = 1
+
+theorem beal_iff_sem_obstrucao : BealConjecture ↔ ∀ a b c x y z, ¬ ObstrucaoBeal a b c x y z := by
+  rw [beal_iff_gcdLowerBound]
+  constructor
+  · rintro h a b c x y z ⟨ha, hb, hc, hx, hy, hz, he, hg⟩
+    have h1 := h a b c x y z ha hb hc hx hy hz he
+    omega
+  · intro h a b c x y z ha hb hc hx hy hz he
+    have hpos : 0 < Nat.gcd a (Nat.gcd b c) := Nat.gcd_pos_of_pos_left _ ha
+    by_contra hle
+    exact h a b c x y z ⟨ha, hb, hc, hx, hy, hz, he, by omega⟩
+
+/-- Um habitante da obstrução refuta Beal. -/
+theorem refuta_beal {a b c x y z : ℕ} (h : ObstrucaoBeal a b c x y z) : ¬ BealConjecture :=
+  fun hB => beal_iff_sem_obstrucao.mp hB a b c x y z h
+
+end Beal
+
+section Hodge
+open ATK.Conditional.Hodge
+
+/-- Obstrução de Hodge: classe de Hodge não algébrica numa variedade projetiva lisa. -/
+def ObstrucaoHodge (M : HodgeModel.{u, v}) : Prop :=
+  ∃ X, M.SmoothProjective X ∧ ∃ (p : ℕ) (α : M.Class X p), M.IsHodge α ∧ ¬ M.IsAlgebraic α
+
+theorem hodge_iff_sem_obstrucao (M : HodgeModel.{u, v}) : HodgeConjecture M ↔ ¬ ObstrucaoHodge M := by
+  constructor
+  · rintro h ⟨X, hX, p, α, hH, hA⟩
+    exact hA (h X hX p α hH)
+  · intro h X hX p α hH
+    by_contra hA
+    exact h ⟨X, hX, p, α, hH, hA⟩
+
+/-- Obstrução residual de Hodge: só codimensão do meio (2 ≤ p, p + 2 ≤ dim). -/
+def ObstrucaoHodgeMeio (M : HodgeModel.{u, v}) : Prop :=
+  ∃ X, M.SmoothProjective X ∧ ∃ (p : ℕ) (α : M.Class X p),
+    2 ≤ p ∧ p + 2 ≤ M.dim X ∧ M.IsHodge α ∧ ¬ M.IsAlgebraic α
+
+/-- **Com B5, a obstrução de Hodge encolhe para a do meio.** -/
+theorem hodge_iff_sem_obstrucao_meio {M : HodgeModel.{u, v}} (hB5 : KnownCases M) :
+    HodgeConjecture M ↔ ¬ ObstrucaoHodgeMeio M := by
+  rw [ATK.ResiduosExatos.hodge_residuo hB5]
+  constructor
+  · rintro h ⟨X, hX, p, α, h2, hd, hH, hA⟩
+    exact hA (h X hX p α h2 hd hH)
+  · intro h X hX p α h2 hd hH
+    by_contra hA
+    exact h ⟨X, hX, p, α, h2, hd, hH, hA⟩
+
+end Hodge
+
+section BSD
+open ATK.Conditional.BSD
+
+/-- Obstrução de BSD: curva com posto analítico ≠ posto, ou sem a fórmula refinada. -/
+def ObstrucaoBSD (M : BSDModel.{u}) : Prop :=
+  ∃ E, M.analyticRank E ≠ M.rank E ∨ ¬ M.RefinedFormula E
+
+theorem bsd_iff_sem_obstrucao (M : BSDModel.{u}) : BSDFull M ↔ ¬ ObstrucaoBSD M := by
+  unfold BSDFull BSDRank
+  constructor
+  · rintro ⟨hR, hF⟩ ⟨E, hE | hE⟩
+    · exact hE (hR E)
+    · exact hE (hF E)
+  · intro h
+    refine ⟨fun E => ?_, fun E => ?_⟩
+    · by_contra hE
+      exact h ⟨E, Or.inl hE⟩
+    · by_contra hE
+      exact h ⟨E, Or.inr hE⟩
+
+/-- Obstrução residual de BSD: posto analítico ≥ 2 com posto diferente, ou fórmula refinada falhando. -/
+def ObstrucaoBSDResiduo (M : BSDModel.{u}) : Prop :=
+  ∃ E, (2 ≤ M.analyticRank E ∧ M.rank E ≠ M.analyticRank E) ∨ ¬ M.RefinedFormula E
+
+/-- **Com B6 (GZK), a obstrução de BSD encolhe para posto ≥ 2 e fórmula refinada.** -/
+theorem bsd_iff_sem_obstrucao_residuo {M : BSDModel.{u}} (hB6 : GrossZagierKolyvagin M) :
+    BSDFull M ↔ ¬ ObstrucaoBSDResiduo M := by
+  rw [ATK.ResiduosExatos.bsd_residuo hB6]
+  unfold RankOpen RefinedOpen
+  constructor
+  · rintro ⟨hR, hF⟩ ⟨E, ⟨h2, hne⟩ | hE⟩
+    · exact hne (hR E h2)
+    · exact hE (hF E)
+  · intro h
+    refine ⟨fun E h2 => ?_, fun E => ?_⟩
+    · by_contra hne
+      exact h ⟨E, Or.inl ⟨h2, hne⟩⟩
+    · by_contra hE
+      exact h ⟨E, Or.inr hE⟩
+
+end BSD
+
+section PvsNP
+open ATK.Conditional.PvsNP
+
+/-- Obstrução à separação: SAT em P. Com Cook–Levin, P ≠ NP ⟺ não há essa obstrução. -/
+theorem pnp_iff_sem_obstrucao {M : ComplexityModel.{u}} {SAT : M.Lang} (hB4 : CookLevin M SAT) :
+    PneNP M ↔ ¬ (SAT ∈ M.P) :=
+  pneNP_iff_sat_not_in_P hB4
+
+end PvsNP
+
+section Riemann
+
+/-- Lema geral para a linha de Riemann: para `D ≥ 0`, `inf D = 0` ⟺ não existe `ε > 0` abaixo de todo `D N`.
+Com `rh_iff_iInf_DN`, a obstrução de RH é um `ε > 0` com `ε ≤ D_N` para todo `N`. -/
+theorem inf_zero_iff_sem_obstrucao (D : ℕ → ℝ) (hD : ∀ N, 0 ≤ D N) :
+    (⨅ N, D N) = 0 ↔ ¬ ∃ ε : ℝ, 0 < ε ∧ ∀ N, ε ≤ D N := by
+  have hB : BddBelow (Set.range D) := ⟨0, by rintro _ ⟨N, rfl⟩; exact hD N⟩
+  constructor
+  · rintro h ⟨ε, hε, hle⟩
+    obtain ⟨N, hN⟩ := exists_lt_of_ciInf_lt (show (⨅ N, D N) < ε by rw [h]; exact hε)
+    exact absurd (hle N) (not_le.mpr hN)
+  · intro h
+    apply le_antisymm
+    · by_contra hpos
+      exact h ⟨⨅ N, D N, not_le.mp hpos, fun N => ciInf_le hB N⟩
+    · exact le_ciInf hD
+
+end Riemann
+
+end ATK.Obstrucoes

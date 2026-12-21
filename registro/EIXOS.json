@@ -1,0 +1,572 @@
+{
+ "schema": "mcore.registro.v1/eixos",
+ "fontes": {
+  "registro": {
+   "arquivo": "registro/GLOBAL_STATE.json",
+   "blob": "73c14b1e52229c6024de15f51f860b4c48c891ab"
+  },
+  "grafo": {
+   "arquivo": "atk-kernel/mcnf/execucoes/grafo-12repos-20261221.json",
+   "blob": "7c9d5080e7789cc7da9b15fc951d295611785b22"
+  },
+  "pontos_exatos": {
+   "arquivo": "atk-kernel/ATK/PontoExato.lean",
+   "blob": "a939872662bb5b10610e95291f0d29334c3b8489"
+  }
+ },
+ "estado_global": "produto dos 8 bireticulados (um vetor V/F/C/N por eixo); ¬, ∧, ∨ componente a componente",
+ "acoplamento": {
+  "rotas_condicionais_cruzadas": {
+   "RH": 0,
+   "Beal": 0,
+   "NS": 0,
+   "PNP": 0,
+   "Hodge": 0,
+   "BSD": 0,
+   "YM": 0
+  },
+  "nota": "as arestas cruzadas são os únicos operadores entre eixos; hoje nenhuma formalizada"
+ },
+ "eixos": {
+  "RH": {
+   "camada_classica": {
+    "estado": "OPEN_MATH",
+    "residual": [
+     "O1m",
+     "O1",
+     "B10"
+    ]
+   },
+   "camada_coexistencia": {
+    "vetor": {
+     "verdadeiro": 0,
+     "falso": 0,
+     "coexistente": 0,
+     "nada": 100
+    },
+    "atrito": [
+     0,
+     0
+    ],
+    "no_eixo": true,
+    "refutacao_interna": {
+     "candidatas": 5,
+     "aceitas_pelo_kernel": 0,
+     "portao": {
+      "arquivo": "atk-kernel/ATK/Terminal/RHRefutacao.lean",
+      "enunciado": "¬ RiemannHypothesis"
+     }
+    },
+    "classe_numerica_de_refutacao": {
+     "estado": "PARAMETER_UNRESOLVED",
+     "falta_definir": "o tipo exato do objeto que refuta RH (a testemunha de `¬ RiemannHypothesis`) como classe numérica com leis próprias, ligada a ATK/PontoExato.lean"
+    }
+   },
+   "ponto_exato": {
+    "pontos": [
+     "O1m"
+    ],
+    "resolve": "nao_resolvido",
+    "estado": "PARAMETER_UNRESOLVED",
+    "conexoes_que_entram": {
+     "Beal": 4
+    },
+    "conexoes_candidatas": [
+     {
+      "de": "NS",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "PNP",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "Hodge",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "BSD",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "YM",
+      "estado": "a_investigar"
+     }
+    ],
+    "criterio": "existe declaração com resultado de kernel cuja conclusão é o enunciado de RH, com premissas de outras linhas que fecham sem RH (nenhum ciclo no grafo de declarações)"
+   }
+  },
+  "Beal": {
+   "camada_classica": {
+    "estado": "OPEN_MATH",
+    "residual": [
+     "O2",
+     "B2",
+     "B8"
+    ]
+   },
+   "camada_coexistencia": {
+    "vetor": {
+     "verdadeiro": 0,
+     "falso": 0,
+     "coexistente": 0,
+     "nada": 100
+    },
+    "atrito": [
+     0,
+     0
+    ],
+    "no_eixo": true,
+    "refutacao_interna": {
+     "candidatas": 2,
+     "aceitas_pelo_kernel": 0,
+     "portao": {
+      "arquivo": "atk-kernel/ATK/Terminal/BealRefutacao.lean",
+      "enunciado": "¬ ATK.Conditional.Beal.BealConjecture"
+     }
+    },
+    "classe_numerica_de_refutacao": {
+     "estado": "PARAMETER_UNRESOLVED",
+     "falta_definir": "o tipo exato do objeto que refuta Beal (a testemunha de `¬ ATK.Conditional.Beal.BealConjecture`) como classe numérica com leis próprias, ligada a ATK/PontoExato.lean"
+    }
+   },
+   "ponto_exato": {
+    "pontos": [
+     "O2"
+    ],
+    "resolve": "nao_resolvido",
+    "estado": "PARAMETER_UNRESOLVED",
+    "conexoes_que_entram": {
+     "RH": 4
+    },
+    "conexoes_candidatas": [
+     {
+      "de": "NS",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "PNP",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "Hodge",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "BSD",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "YM",
+      "estado": "a_investigar"
+     }
+    ],
+    "criterio": "existe declaração com resultado de kernel cuja conclusão é o enunciado de Beal, com premissas de outras linhas que fecham sem Beal (nenhum ciclo no grafo de declarações)"
+   }
+  },
+  "NS": {
+   "camada_classica": {
+    "estado": "OPEN_MATH",
+    "residual": [
+     "O3"
+    ]
+   },
+   "camada_coexistencia": {
+    "vetor": {
+     "verdadeiro": 0,
+     "falso": 0,
+     "coexistente": 0,
+     "nada": 100
+    },
+    "atrito": [
+     0,
+     0
+    ],
+    "no_eixo": true,
+    "refutacao_interna": {
+     "candidatas": 1,
+     "aceitas_pelo_kernel": 0,
+     "portao": {
+      "arquivo": "atk-kernel/ATK/Terminal/NSRefutacao.lean",
+      "enunciado": "¬ (ClayStatementA modeloGenuino)"
+     }
+    },
+    "classe_numerica_de_refutacao": {
+     "estado": "PARAMETER_UNRESOLVED",
+     "falta_definir": "o tipo exato do objeto que refuta NS (a testemunha de `¬ (ClayStatementA modeloGenuino)`) como classe numérica com leis próprias, ligada a ATK/PontoExato.lean"
+    }
+   },
+   "ponto_exato": {
+    "pontos": [
+     "O3"
+    ],
+    "resolve": "nao_resolvido",
+    "estado": "PARAMETER_UNRESOLVED",
+    "conexoes_que_entram": "nenhuma",
+    "conexoes_candidatas": [
+     {
+      "de": "RH",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "Beal",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "PNP",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "Hodge",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "BSD",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "YM",
+      "estado": "a_investigar"
+     }
+    ],
+    "criterio": "existe declaração com resultado de kernel cuja conclusão é o enunciado de NS, com premissas de outras linhas que fecham sem NS (nenhum ciclo no grafo de declarações)"
+   }
+  },
+  "PNP": {
+   "camada_classica": {
+    "estado": "OPEN_MATH",
+    "residual": [
+     "O4"
+    ]
+   },
+   "camada_coexistencia": {
+    "vetor": {
+     "verdadeiro": 0,
+     "falso": 0,
+     "coexistente": 0,
+     "nada": 100
+    },
+    "atrito": [
+     0,
+     0
+    ],
+    "no_eixo": true,
+    "refutacao_interna": {
+     "candidatas": 1,
+     "aceitas_pelo_kernel": 0,
+     "portao": {
+      "arquivo": "atk-kernel/ATK/Terminal/PNPRefutacao.lean",
+      "enunciado": "¬ (PneNP modeloGenuino)"
+     }
+    },
+    "classe_numerica_de_refutacao": {
+     "estado": "PARAMETER_UNRESOLVED",
+     "falta_definir": "o tipo exato do objeto que refuta PNP (a testemunha de `¬ (PneNP modeloGenuino)`) como classe numérica com leis próprias, ligada a ATK/PontoExato.lean"
+    }
+   },
+   "ponto_exato": {
+    "pontos": [
+     "O4"
+    ],
+    "resolve": "nao_resolvido",
+    "estado": "PARAMETER_UNRESOLVED",
+    "conexoes_que_entram": "nenhuma",
+    "conexoes_candidatas": [
+     {
+      "de": "RH",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "Beal",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "NS",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "Hodge",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "BSD",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "YM",
+      "estado": "a_investigar"
+     }
+    ],
+    "criterio": "existe declaração com resultado de kernel cuja conclusão é o enunciado de PNP, com premissas de outras linhas que fecham sem PNP (nenhum ciclo no grafo de declarações)"
+   }
+  },
+  "Hodge": {
+   "camada_classica": {
+    "estado": "OPEN_MATH",
+    "residual": [
+     "B5",
+     "O5",
+     "L3"
+    ]
+   },
+   "camada_coexistencia": {
+    "vetor": {
+     "verdadeiro": 0,
+     "falso": 0,
+     "coexistente": 0,
+     "nada": 100
+    },
+    "atrito": [
+     0,
+     0
+    ],
+    "no_eixo": true,
+    "refutacao_interna": {
+     "candidatas": 1,
+     "aceitas_pelo_kernel": 0,
+     "portao": {
+      "arquivo": "atk-kernel/ATK/Terminal/HodgeRefutacao.lean",
+      "enunciado": "¬ (HodgeConjecture modeloGenuino)"
+     }
+    },
+    "classe_numerica_de_refutacao": {
+     "estado": "PARAMETER_UNRESOLVED",
+     "falta_definir": "o tipo exato do objeto que refuta Hodge (a testemunha de `¬ (HodgeConjecture modeloGenuino)`) como classe numérica com leis próprias, ligada a ATK/PontoExato.lean"
+    }
+   },
+   "ponto_exato": {
+    "pontos": [
+     "O5"
+    ],
+    "resolve": "nao_resolvido",
+    "estado": "PARAMETER_UNRESOLVED",
+    "conexoes_que_entram": "nenhuma",
+    "conexoes_candidatas": [
+     {
+      "de": "RH",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "Beal",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "NS",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "PNP",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "BSD",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "YM",
+      "estado": "a_investigar"
+     }
+    ],
+    "criterio": "existe declaração com resultado de kernel cuja conclusão é o enunciado de Hodge, com premissas de outras linhas que fecham sem Hodge (nenhum ciclo no grafo de declarações)"
+   }
+  },
+  "BSD": {
+   "camada_classica": {
+    "estado": "OPEN_MATH",
+    "residual": [
+     "B6",
+     "O6",
+     "O7",
+     "L4",
+     "Mod",
+     "MW"
+    ]
+   },
+   "camada_coexistencia": {
+    "vetor": {
+     "verdadeiro": 0,
+     "falso": 0,
+     "coexistente": 0,
+     "nada": 100
+    },
+    "atrito": [
+     0,
+     0
+    ],
+    "no_eixo": true,
+    "refutacao_interna": {
+     "candidatas": 1,
+     "aceitas_pelo_kernel": 0,
+     "portao": {
+      "arquivo": "atk-kernel/ATK/Terminal/BSDRefutacao.lean",
+      "enunciado": "¬ (BSDFull modeloGenuino)"
+     }
+    },
+    "classe_numerica_de_refutacao": {
+     "estado": "PARAMETER_UNRESOLVED",
+     "falta_definir": "o tipo exato do objeto que refuta BSD (a testemunha de `¬ (BSDFull modeloGenuino)`) como classe numérica com leis próprias, ligada a ATK/PontoExato.lean"
+    }
+   },
+   "ponto_exato": {
+    "pontos": [
+     "O6",
+     "O7"
+    ],
+    "resolve": "nao_resolvido",
+    "estado": "PARAMETER_UNRESOLVED",
+    "conexoes_que_entram": "nenhuma",
+    "conexoes_candidatas": [
+     {
+      "de": "RH",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "Beal",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "NS",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "PNP",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "Hodge",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "YM",
+      "estado": "a_investigar"
+     }
+    ],
+    "criterio": "existe declaração com resultado de kernel cuja conclusão é o enunciado de BSD, com premissas de outras linhas que fecham sem BSD (nenhum ciclo no grafo de declarações)"
+   }
+  },
+  "YM": {
+   "camada_classica": {
+    "estado": "OPEN_MATH",
+    "residual": [
+     "B7",
+     "O8",
+     "L5"
+    ]
+   },
+   "camada_coexistencia": {
+    "vetor": {
+     "verdadeiro": 0,
+     "falso": 0,
+     "coexistente": 0,
+     "nada": 100
+    },
+    "atrito": [
+     0,
+     0
+    ],
+    "no_eixo": true,
+    "refutacao_interna": {
+     "candidatas": 1,
+     "aceitas_pelo_kernel": 0,
+     "portao": {
+      "arquivo": "atk-kernel/ATK/Terminal/YMRefutacao.lean",
+      "enunciado": "¬ (ClayYM modeloGenuino)"
+     }
+    },
+    "classe_numerica_de_refutacao": {
+     "estado": "PARAMETER_UNRESOLVED",
+     "falta_definir": "o tipo exato do objeto que refuta YM (a testemunha de `¬ (ClayYM modeloGenuino)`) como classe numérica com leis próprias, ligada a ATK/PontoExato.lean"
+    }
+   },
+   "ponto_exato": {
+    "pontos": [
+     "O8"
+    ],
+    "resolve": "nao_resolvido",
+    "estado": "PARAMETER_UNRESOLVED",
+    "conexoes_que_entram": "nenhuma",
+    "conexoes_candidatas": [
+     {
+      "de": "RH",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "Beal",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "NS",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "PNP",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "Hodge",
+      "estado": "a_investigar"
+     },
+     {
+      "de": "BSD",
+      "estado": "a_investigar"
+     }
+    ],
+    "criterio": "existe declaração com resultado de kernel cuja conclusão é o enunciado de YM, com premissas de outras linhas que fecham sem YM (nenhum ciclo no grafo de declarações)"
+   }
+  },
+  "Poincare": {
+   "camada_classica": {
+    "estado": "PROOF_REQUIRED",
+    "literatura": "Perelman 2002–2003 (fluxo de Ricci com cirurgia); aceito em 2006",
+    "nota": "prova publicada e aceita; sem formalização na Mathlib nem prova interna: não é CLOSED_MATH pelo kernel"
+   },
+   "camada_coexistencia": {
+    "vetor": {
+     "verdadeiro": 50,
+     "falso": 0,
+     "coexistente": 0,
+     "nada": 50
+    },
+    "atrito": [
+     -50,
+     50
+    ],
+    "no_eixo": false,
+    "refutacao_interna": {
+     "candidatas": 0,
+     "aceitas_pelo_kernel": 0,
+     "nota": "com a prova clássica válida, uma refutação clássica implicaria inconsistência de ZFC; a refutação aqui vive na camada de coexistência"
+    },
+    "classe_numerica_de_refutacao": {
+     "estado": "PARAMETER_UNRESOLVED",
+     "falta_definir": "a classe numérica do comportamento que refutaria: uma 3-variedade fechada simplesmente conexa não homeomorfa a S³, como objeto com leis próprias (não encontrada nos repositórios)"
+    }
+   },
+   "ponto_exato": {
+    "pontos": [
+     "Poincaré"
+    ],
+    "resolve": "nao_resolvido",
+    "estado": "PARAMETER_UNRESOLVED",
+    "criterio": "formalização interna com resultado de kernel do enunciado fiel de POINCARE_T2.md"
+   },
+   "fontes_internas": [
+    {
+     "arquivo": "pesquisa/testes/POINCARE_T2.md",
+     "blob": "8aff210a7301f1e2e1aaa0c073a19834ca14b1e1",
+     "conteudo": "enunciados fiéis com classes da Mathlib"
+    },
+    {
+     "arquivo": "pesquisa/fronteira/POINCARE_frontier.md",
+     "blob": "197ea3180eb1b0666fab827ac02c732dabe6afcb",
+     "conteudo": "fronteira e perguntas (AK(3), Andrews–Curtis)"
+    },
+    {
+     "arquivo": "Contaminated/NotImported/lean-MCore/Poincare.lean",
+     "blob": "5217f23356beba769e559acd0c2654f01869e23c",
+     "conteudo": "interface com `constant` (não importada; fora do kernel)"
+    }
+   ]
+  }
+ }
+}
