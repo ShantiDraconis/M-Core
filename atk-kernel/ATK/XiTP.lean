@@ -308,3 +308,12 @@ namespace ATK.XiTP
   have hm := mul_nonneg ha (sub_nonneg.mpr ht)
   nlinarith only [h, hm]
 end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem toeplitz_three_normalized_identity (u v w : ℝ) :
+    1-2*v+v^2*w+u*v^2-u*v^2*w = (1-v)^2-v^2*(1-u)*(1-w) := by ring
+ theorem toeplitz_three_normalized_nonneg_iff (u v w : ℝ) :
+    0 ≤ 1-2*v+v^2*w+u*v^2-u*v^2*w ↔ v^2*(1-u)*(1-w) ≤ (1-v)^2 := by
+  rw [toeplitz_three_normalized_identity]
+  exact sub_nonneg
+end ATK.XiTP
