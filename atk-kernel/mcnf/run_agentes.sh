@@ -43,4 +43,5 @@ fi
 python3 atk-kernel/mcnf/convergencia.py --obrigacoes atk-kernel/scripts/obligations.json --portoes atk-kernel/scripts/terminal_gates.json \
   --arquiteto "$(ls -1t "$MCORE_STATE_DIR"/diretor/arquiteto-*.json 2>/dev/null | head -1)" \
   --censo "$MCORE_STATE_DIR/censo/catalogo.json" --historico "$MCORE_STATE_DIR/convergencia.json" || echo "SHANTI_CONVERGENCIA_FALHOU"
+python3 atk-kernel/mcnf/registro.py "$MCORE_STATE_DIR" || echo "SHANTI_REGISTRO_FALHOU"
 exec node atk-kernel/mcnf/continuous_runner.mjs
