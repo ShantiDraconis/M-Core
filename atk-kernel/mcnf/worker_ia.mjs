@@ -43,6 +43,9 @@ Execute as tarefas do pacote seguindo o contrato e a política de evidência del
    um \`#print axioms\` para cada teorema. Código que não compila será recusado; não proponha o que não verificou mentalmente.
 8. Se o pacote trouxer "foco" (ex.: ["B5"]), comece por essa peça: são pontes já publicadas na literatura que faltam
    formalizar; formalize-as em lemas pequenos antes do resto.
+9. Se o pacote trouxer "papel": "reconstrucao_independente", outro agente já provou este enunciado no kernel e você NÃO
+   vê a prova dele: faça uma prova independente (outra rota, se souber) ou aponte uma hipótese oculta. Concordar sem
+   prova própria não conta; só o kernel conta.
 7. Ataque nos dois sentidos: para a obrigação do pacote, tente a PROVA e também a REFUTAÇÃO (contraexemplo ou
    derivação da negação). Diga qual lado avançou. Se os dois lados avançarem no mesmo modelo, relate como possível
    inconsistência (estado coexistente), nunca como fechamento.
@@ -130,7 +133,10 @@ async function main() {
   const ordem = Number.isInteger(pacote.ordem) ? pacote.ordem : 0;
   const ativos = providers.filter(disponivel);
   if (!ativos.length) throw Error('nenhum provedor com credencial configurada entre: ' + providers.join(', '));
-  const provider = ativos[ordem % ativos.length];
+  // Agente C: usa um provedor diferente do agente A quando houver outro com credencial.
+  const outros = pacote.evitar_provedor ? ativos.filter(p => p !== pacote.evitar_provedor) : ativos;
+  const provider = (outros.length ? outros : ativos)[ordem % (outros.length || ativos.length)];
+  const independencia = pacote.papel === 'reconstrucao_independente' ? (outros.length ? 'outro_provedor' : 'mesmo_provedor') : undefined;
   const usuario = 'Pacote do diretor (JSON):\n' + JSON.stringify(pacote);
   let saida;
   if (provider === 'mock') saida = {...mock(pacote), model: 'mock'};
@@ -142,7 +148,7 @@ async function main() {
     process.env.COMPAT_BASE_URL, process.env.COMPAT_MODEL, SISTEMA, usuario);
   else throw Error('provedor desconhecido em MCORE_PROVIDERS: ' + provider);
   const resposta = extrairJson(saida.texto);
-  process.stdout.write(JSON.stringify({executor: {provider, model: saida.model}, uso: saida.uso, resposta,
+  process.stdout.write(JSON.stringify({executor: {provider, model: saida.model, ...(independencia ? {independencia} : {})}, uso: saida.uso, resposta,
     estado: 'nao_verificado', certificate_issued: false}));
 }
 

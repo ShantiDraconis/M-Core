@@ -41,8 +41,22 @@ python3 atk-kernel/mcnf/registro.py "$MCORE_STATE_DIR" --historico --etapa=antes
 if [ "${MCORE_CENSO:-0}" = 1 ] && [ "$MCORE_VERIFY" = 1 ] && [ -f "$MCORE_STATE_DIR/diretor/censo/indice.json" ]; then
   # Build da ATK só por opção explícita: com 8 GB ele morreu por memória (21/12) depois de ~40 min de CPU paga.
   # Arquivos que importam o projeto são registrados sem compilar (DEPENDE_DO_PROJETO).
+  # MCORE_CENSO_ATK=1: build incremental da ATK com a saída no volume (delta entre ciclos). Um build morto por memória
+  # ou pelo limite de tempo não perde os módulos prontos; o próximo ciclo continua. Exige espaço livre no volume.
   if [ "${MCORE_CENSO_ATK:-0}" = 1 ] && [ -z "${MCORE_LEAN_CMD:-}" ]; then
-    (cd atk-kernel && LEAN_NUM_THREADS=2 lake build ATK >/dev/null 2>&1) && echo "SHANTI_CENSO_ATK_PRONTO" || echo "SHANTI_CENSO_ATK_SEM_BUILD"
+    ATKB="$MCORE_STATE_DIR/atk-build"; livre=$(df -m "$MCORE_STATE_DIR" | awk 'NR==2{print $4}')
+    if [ "${livre:-0}" -lt "${MCORE_ATK_MIN_LIVRE_MB:-2500}" ]; then
+      echo "SHANTI_CENSO_ATK_SEM_ESPACO livre_mb=$livre (precisa de ${MCORE_ATK_MIN_LIVRE_MB:-2500}; aumentar o volume é decisão do usuário)"
+    else
+      mkdir -p "$ATKB" atk-kernel/.lake && rm -rf atk-kernel/.lake/build && ln -s "$ATKB" atk-kernel/.lake/build
+      if (cd atk-kernel && LEAN_NUM_THREADS=1 timeout "${MCORE_ATK_MAX_MIN:-30}m" lake build ATK >/dev/null 2>&1); then
+        touch "$ATKB/.completo"; export MCORE_CENSO_ATK_PRONTO=1
+        echo "SHANTI_CENSO_ATK_PRONTO oleans=$(find "$ATKB" -name '*.olean' | wc -l)"
+      else
+        rm -f "$ATKB/.completo"
+        echo "SHANTI_CENSO_ATK_PARCIAL oleans=$(find "$ATKB" -name '*.olean' | wc -l) (continua no próximo ciclo)"
+      fi
+    fi
   fi
   MCORE_LEAN_TIMEOUT="${MCORE_CENSO_TIMEOUT:-300}" node atk-kernel/mcnf/censo.mjs "$MCORE_STATE_DIR/diretor/censo" "$MCORE_STATE_DIR/censo" \
     || echo "SHANTI_CENSO_FALHOU"
