@@ -94,27 +94,53 @@ def analisar(repos):
         o = origem(r["reg"]["repo"] + " " + r["reg"]["arquivo"])
         for n in (r["conclusao"], *r["premissas"]):
             orig.setdefault(n, linha_de.get(n, [origem(cru.get(n, n))] if origem(cru.get(n, n)) != "fundamentos" else [o])[0])
-    # adjacência sem os pares da mesma ↔ (uma equivalência não é circularidade)
-    adj, pares_iff = {}, set()
-    for r in regras:
-        if r["tipo"] == "equivalencia" and len(r["premissas"]) == 1:
-            pares_iff.add(frozenset((r["premissas"][0], r["conclusao"])))
+    # todas as arestas, cada uma com a declaração que a produz
+    def decl(r):
+        return (r["reg"]["teorema"], r["reg"]["repo"], r["reg"]["ramo"], r["reg"]["arquivo"])
+
+    adj, por_aresta = {}, {}
     for r in regras:
         for p in r["premissas"]:
-            if r["tipo"] == "equivalencia" and frozenset((p, r["conclusao"])) in pares_iff and len(r["premissas"]) == 1:
-                continue
             adj.setdefault(p, set()).add(r["conclusao"])
-    comps = scc(list(adj), adj)
+            por_aresta.setdefault((p, r["conclusao"]), set()).add(decl(r))
+    comps = []
+    for c in scc(list(adj), adj):
+        if len(c) == 2:
+            a, b = c
+            # só o par de uma mesma ↔ (inclusive condicional, H → (A ↔ B)) não é ciclo de declarações distintas
+            if por_aresta.get((a, b), set()) == por_aresta.get((b, a), set()) and len(por_aresta.get((a, b), ())) == 1:
+                continue
+        comps.append(c)
+
+    def ancorado(cs):
+        """o componente recebe derivação estabelecida de fora (fato, ou regra com todas as premissas fora)?"""
+        for n in cs:
+            e = est.get(n)
+            if not e:
+                continue
+            if "fato" in e or not any(p in cs for p in regras[e["regra"]]["premissas"]):
+                return True
+        return False
+
     ciclos = []
     for c in sorted(comps, key=len, reverse=True)[:25]:
         cs = set(c)
-        decl = sorted({(r["reg"]["teorema"], r["reg"]["repo"], r["reg"]["ramo"], r["reg"]["arquivo"]) for r in regras
-                       if r["conclusao"] in cs and any(p in cs for p in r["premissas"])})[:8]
+        ds = sorted({decl(r) for r in regras if r["conclusao"] in cs and any(p in cs for p in r["premissas"])})
         ciclos.append({"tamanho": len(c), "enunciados": [cru.get(n, n)[:140] for n in c[:8]],
                        "origens": sorted({orig.get(n, "fundamentos") for n in c}),
-                       "estabelecido_fora_do_ciclo": any(n in est and "fato" in est[n] for n in c),
+                       "declaracoes_distintas": len(ds), "estabelecido_fora_do_ciclo": ancorado(cs),
                        "declaracoes": [{"teorema": t, "repo": rp.removesuffix(".git"), "ramo": rm, "arquivo": a}
-                                       for t, rp, rm, a in decl]})
+                                       for t, rp, rm, a in ds[:8]]})
+    sem_conclusao = {}
+
+    def estabelecidos_sem(conc):
+        """ponto fixo sem a própria conclusão: uma hipótese só conta se fecha por rota que não use `conc`."""
+        if conc not in sem_conclusao:
+            sem_conclusao[conc] = K.ponto_fixo({n: v for n, v in fatos.items() if n != conc},
+                                               [r for r in regras if r["conclusao"] != conc
+                                                and conc not in r["premissas"]])
+        return sem_conclusao[conc]
+
     nomes = list(LINHAS) + ["fundamentos"]
     matriz = {i: {j: {"arestas": 0, "exemplos": []} for j in nomes} for i in nomes}
     cruzadas = {l: [] for l in LINHAS}
@@ -132,7 +158,8 @@ def analisar(repos):
             outras = sorted({ol for p in r["premissas"] for ol in linha_de.get(p, []) if ol != l})
             if not outras:
                 continue
-            abertas = [cru.get(p, p) for p in r["premissas"] if p not in est]
+            est_sem = estabelecidos_sem(r["conclusao"])
+            abertas = [cru.get(p, p) for p in r["premissas"] if p not in est_sem]
             cruzadas[l].append({"teorema": r["reg"]["teorema"], "repo": r["reg"]["repo"].removesuffix(".git"),
                                 "ramo": r["reg"]["ramo"], "arquivo": r["reg"]["arquivo"], "tipo": r["tipo"],
                                 "conclusao": cru.get(r["conclusao"], r["conclusao"])[:140],
