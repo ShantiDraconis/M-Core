@@ -9,7 +9,8 @@
 //      propext, Classical.choice e Quot.sound.
 // KERNEL_OK não é certificado nem muda bandeira terminal: é compilação local, sem CI (grau 50 no Veritas).
 // Cada resultado sai com vetor (pró, contra) e relatório V/F/C/N que soma 100.
-import {readFileSync, writeFileSync, readdirSync, mkdirSync} from 'node:fs';
+import {readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, renameSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {join, resolve, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -52,6 +53,32 @@ function compilar(arquivo) {
   return {status: r.status, sinal: r.signal, erro: r.error ? String(r.error) : null, log: (r.stdout || '') + (r.stderr || '')};
 }
 
+// Cache do kernel: a mesma fonte com o mesmo Lean e o mesmo Mathlib não é compilada duas vezes (lotes, censo e IA).
+// Chave = sha256(fonte + lean-toolchain + lake-manifest). Só resultados determinísticos entram (não timeout nem sinal).
+const cachePath = process.env.MCORE_KERNEL_CACHE || (process.env.MCORE_STATE_DIR ? join(process.env.MCORE_STATE_DIR, 'kernel_cache.json') : '');
+const ambiente = (() => { try { return readFileSync(join(kernelDir, 'lean-toolchain'), 'utf8') + readFileSync(join(kernelDir, 'lake-manifest.json'), 'utf8'); } catch { return ''; } })()
+  + (process.env.MCORE_LEAN_CMD || 'lake env lean');
+let cache = {};
+try { if (cachePath && existsSync(cachePath)) cache = JSON.parse(readFileSync(cachePath, 'utf8')); } catch { cache = {}; }
+const chave = fonte => createHash('sha256').update(fonte).update('\0').update(ambiente).digest('hex');
+function gravarCache() {
+  if (!cachePath) return;
+  try { writeFileSync(cachePath + '.tmp', JSON.stringify(cache)); renameSync(cachePath + '.tmp', cachePath); } catch { /* cache é otimização */ }
+}
+let acertos = 0;
+function verificarComCache(job, fonte, dirLean) {
+  const k = chave(fonte);
+  if (cache[k]) { acertos++; return {...cache[k], cache: true}; }
+  const r = verificar(job, fonte, dirLean);
+  const deterministico = r.estado !== 'KERNEL_FALHOU' || !/sinal |ETIMEDOUT|spawnSync|exit null/.test(r.motivo || '');
+  if (deterministico) {
+    const {log, arquivo, ...guardar} = r;
+    cache[k] = {...guardar, verificado_em: new Date().toISOString()};
+    gravarCache();
+  }
+  return r;
+}
+
 function verificar(job, fonte, dirLean) {
   const nomes = teoremas(fonte);
   if (PROIBIDOS.test(semComentarios(fonte))) return {estado: 'RECUSADO_FONTE', motivo: 'sorry/admit/axiom/native_decide/implemented_by/extern/unsafe no código', teoremas: nomes};
@@ -85,7 +112,7 @@ for (const f of readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'verif
   const resp = r.returned?.resposta;
   if (r.state !== 'worker_returned_unverified' || !resp) { resultados.push({job, estado: 'SEM_RESPOSTA', motivo: r.error || r.stderr?.slice(0, 300) || ''}); continue; }
   if (!resp.lean || !String(resp.lean).trim()) { resultados.push({job, estado: 'SEM_LEAN', tipo: resp.tipo || null}); continue; }
-  resultados.push({job, tipo: resp.tipo || null, ...verificar(job, String(resp.lean), dirLean)});
+  resultados.push({job, tipo: resp.tipo || null, ...verificarComCache(job, String(resp.lean), dirLean)});
 }
 // Vetor Veritas (pró, contra) em %, CALCULADO pelo verificador, nunca declarado pela IA.
 // Graus como em veritas/regras.json: kernel local sem CI = 50; resposta sem código checado = 0.
@@ -103,6 +130,8 @@ const resumo = {};
 for (const r of resultados) resumo[r.estado] = (resumo[r.estado] || 0) + 1;
 const media = k => resultados.length ? Math.round(resultados.reduce((a, r) => a + r.relatorio[k], 0) / resultados.length) : 0;
 resumo.relatorio_medio = {verdadeiro: media('verdadeiro'), falso: media('falso'), coexistente: media('coexistente'), nada: media('nada')};
+resumo.do_cache = acertos;
 const saida = {resumo, resultados, kernel: process.env.MCORE_LEAN_CMD || 'lake env lean', certificate_issued: false};
-writeFileSync(join(dir, 'verificacao.json'), JSON.stringify(saida, null, 2));
+writeFileSync(join(dir, 'verificacao.json.tmp'), JSON.stringify(saida, null, 2));
+renameSync(join(dir, 'verificacao.json.tmp'), join(dir, 'verificacao.json'));
 console.log(JSON.stringify({resumo, certificate_issued: false}));

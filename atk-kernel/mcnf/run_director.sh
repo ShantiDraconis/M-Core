@@ -44,6 +44,18 @@ const tok=process.env.GITHUB_TOKEN,owner=process.env.DIRECTOR_OWNER||"ShantiDrac
  for(const x of j){if(x.owner.login.toLowerCase()!==owner.toLowerCase()||x.archived||(x.fork&&!forks))continue;out.push(x.full_name);}}
  console.log(out.join(" "));})().catch(e=>{console.error("SHANTI_SWEEP_LIST_FAILED "+e.message);process.exit(1);});')" || LISTA="ShantiDraconis/M-Core"
 fi
+# Impressão digital barata (git ls-remote, sem clonar): se nenhum ramo de nenhum repositório mudou e o código do
+# diretor é o mesmo, a varredura anterior continua válida e nada é refeito (DIRECTOR_FORCAR=1 força).
+IMPRESSAO="$( { for r in $LISTA; do
+    if [ -n "$B64" ]; then git -c "http.https://github.com/.extraheader=Authorization: Basic $B64" ls-remote --heads "https://github.com/$r" 2>/dev/null
+    else git ls-remote --heads "https://github.com/$r" 2>/dev/null; fi | sed "s|^|$r |"
+  done; cat "$KERNEL"/mcnf/*.py "$KERNEL"/mcnf/*.mjs "$KERNEL"/mcnf/*.sh 2>/dev/null; echo "$DEPTH ${DIRECTOR_CENSO:-0} ${MCORE_SEM_PROVA_EXTERNA:-0}"; } | sha256sum | cut -c1-16)"
+if [ "${DIRECTOR_FORCAR:-0}" != 1 ] && [ -f "$OUT/impressao.txt" ] && [ "$(cat "$OUT/impressao.txt")" = "$IMPRESSAO" ] \
+   && ls "$OUT"/arquiteto-*.json >/dev/null 2>&1; then
+  echo "SHANTI_DIRETOR_SEM_MUDANCA impressao=$IMPRESSAO (varredura anterior reaproveitada; nada recompilado)"
+  rm -rf "$SWEEP"
+  exit 0
+fi
 total=0; ok=0
 for r in $LISTA; do
   total=$((total+1))
@@ -82,9 +94,11 @@ const r=require(process.argv[1]);
 const linhas=Object.fromEntries(Object.entries(r.por_linha).map(([l,x])=>[l,{fecha:x.fecha,sem_prova_externa:x.fecha_sem_prova_externa,
  cadeias:x.cadeias.map(c=>c.por.teorema+(c.externa?" (externa)":"")),
  pecas:(x.pecas_estabelecidas||[]).map(p=>p.papel.join("+")+":"+p.alvo.slice(0,40)+(p.externa?" (externa)":"")),rotas:x.rotas_restantes,
- faltam:x.premissas_abertas_mais_frequentes.slice(0,3).map(([p,n])=>p.slice(0,60)+" x"+n)}]));
+ faltam:x.premissas_abertas_mais_frequentes.slice(0,3).map(([p,n])=>p.slice(0,60)+" x"+n),
+ vacuo:x.fecha_vacuo_por_False,folhas:(x.folhas||[]).slice(0,6)}]));
 console.log("SHANTI_FECHAMENTO_SUMMARY "+JSON.stringify({implicacoes:r.implicacoes,teoremas_sem_hipoteses:r.teoremas_sem_hipoteses,
- estabelecidos_por_composicao:r.estabelecidos_por_composicao,False_estabelecido:r.inconsistencia.False_estabelecido,linhas,
+ estabelecidos_por_composicao:r.estabelecidos_por_composicao,False_estabelecido:r.inconsistencia.False_estabelecido,
+ False_folhas:r.inconsistencia.folhas,filtros:r.filtros,linhas,
  certificado_emitido:r.certificado_emitido}));' "$OUT/fechamento-$STAMP.json" || echo "SHANTI_FECHAMENTO_SUMMARY_FAILED"
   echo "SHANTI_FECHAMENTO_EXIT rc=$rf out=$OUT/fechamento-$STAMP.json"
   [ "$rc" -ne 0 ] || rc=$rf
@@ -101,11 +115,15 @@ if [ -n "$REPOS" ]; then
     # shellcheck disable=SC2086
     python3 mcnf/censo_extrair.py --saida "$OUT/censo" $REPOS || echo "SHANTI_CENSO_EXTRACAO_FALHOU"
   fi
-  # Guarda só as 3 rodadas mais recentes de cada saída.
+  # Preserva tudo: as 3 rodadas mais recentes ficam abertas; as anteriores vão compactadas para historico/.
+  mkdir -p "$OUT/historico"
   for pfx in arquiteto fechamento evidencias; do
-    ls -1t "$OUT/$pfx"-*.json 2>/dev/null | tail -n +4 | while read -r f; do rm -f "$f"; done
+    ls -1t "$OUT/$pfx"-*.json 2>/dev/null | tail -n +4 | while read -r f; do gzip -9 -c "$f" > "$OUT/historico/$(basename "$f").gz" && rm -f "$f"; done
   done
+  echo "SHANTI_HISTORICO $(du -sh "$OUT/historico" 2>/dev/null | cut -f1) livre=$(df -h "$OUT" 2>/dev/null | awk 'NR==2{print $4}')"
   set -e
 fi
+# Só grava a impressão se tudo foi clonado e analisado: repositório que falhou é tentado de novo no próximo ciclo.
+[ "$rc" -eq 0 ] && [ "$ok" -eq "$total" ] && echo "$IMPRESSAO" > "$OUT/impressao.txt"
 rm -rf "$SWEEP"
 exit "$rc"

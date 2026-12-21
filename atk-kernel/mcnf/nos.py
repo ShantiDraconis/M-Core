@@ -42,10 +42,16 @@ def premissas_dos_binders(b):
         elif c in ")]}⦄":
             d -= 1
             g = b[ini:j + 1] if d == 0 and ini is not None else ""
-            if g.startswith("(") and ":" in g:
-                nomes, tipo = g[1:-1].split(":", 1)
-                if re.match(r"\s*_?[hH]", nomes):
+            # Todo binder é hipótese: (h : P), mas também (K : Kernel), (r : Candidato), {x : T}, [Fact P].
+            # Descartar binders de dados transformava "∀ r : Candidato, False" em "False" (ver lote Beal Q10).
+            if g[:1] in "({⦃" and ":" in g:
+                tipo = g[1:-1].split(":", 1)[1]
+                if not re.fullmatch(r"\s*(?:Type|Sort)\b.*", tipo):
                     hips.append(" ".join(tipo.split()))
+            elif g.startswith("["):
+                corpo = g[1:-1]
+                tipo = corpo.split(":", 1)[1] if re.match(r"\s*[^\W\d][\w']*\s*:", corpo) else corpo
+                hips.append(" ".join(tipo.split()))
     return hips
 
 
@@ -63,18 +69,24 @@ def projeto(repo, path):
     return None
 
 
+# (repo, ramo) -> {caminho: sha}, preenchido por fontes(); usado para seguir imports dentro do mesmo ramo.
+RAMOS = {}
+
+
 def fontes(repos):
     textos, onde, todos = {}, {}, {}
     for d in repos:
         nome = os.path.basename(d.rstrip("/"))
         vistos = set()
         for r in C.git(d, "for-each-ref", "--format=%(refname:short)", "refs/heads").split():
+            mapa = RAMOS.setdefault((nome, r), {})
             for ln in C.git(d, "ls-tree", "-r", r).splitlines():
                 m, p = ln.split("\t", 1)
                 if p.endswith(".lean"):
                     sha = m.split()[2]
                     onde.setdefault(sha, (nome, r, p))
                     todos.setdefault(sha, set()).add((nome, p))
+                    mapa[p] = sha
                     vistos.add(sha)
         novos = sorted(s for s in vistos if s not in textos)
         if not novos:

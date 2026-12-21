@@ -1,4 +1,4 @@
-import {mkdirSync,writeFileSync,renameSync,existsSync,readFileSync} from 'node:fs';
+import {mkdirSync,writeFileSync,renameSync,existsSync,readFileSync,readdirSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {join} from 'node:path';
 // Ciclo contínuo do diretor com executores de IA.
@@ -15,7 +15,48 @@ const maxJobs=Math.max(1,Math.floor(num(process.env.MCORE_MAX_JOBS,5)));
 const cycleSeconds=Math.max(60,num(process.env.MCORE_CYCLE_SECONDS,21600));
 const maxCycles=Math.max(0,Math.floor(num(process.env.MCORE_MAX_CYCLES,0)));
 const verify=process.env.MCORE_VERIFY==='1';
-let cycle=0;const state=join(dir,'runtime.json');if(existsSync(state))cycle=JSON.parse(readFileSync(state,'utf8')).cycle||0;
+// Memória do delta: por tarefa e por hash do pacote, quantas tentativas respondidas e o último estado no kernel.
+const memPath=join(dir,'agentes_memoria.json');process.env.MCORE_AGENTES_MEMORIA=memPath;
+function atualizarMemoria(output,verificacao,ciclo){
+ let mem={};if(existsSync(memPath))mem=JSON.parse(readFileSync(memPath,'utf8')); // falha fechada: nunca sobrescreve memória corrompida
+ const porJob=Object.fromEntries(((verificacao&&verificacao.resultados)||[]).map(r=>[r.job,r]));
+ for(const f of readdirSync(output).filter(f=>f.endsWith('.json')&&f!=='verificacao.json')){
+  let r;try{r=JSON.parse(readFileSync(join(output,f),'utf8'));}catch{continue;}
+  if(!r.id||!r.packet_hash||r.state!=='worker_returned_unverified')continue;  // falha de infraestrutura não conta
+  const v=porJob[r.id]||{};const e=((mem[r.id]=mem[r.id]||{})[r.packet_hash]=mem[r.id][r.packet_hash]||{tentativas:0,motivos:[]});
+  if ((e.ultimo_ciclo||0) >= ciclo) continue; // replay idempotente
+  e.ultimo_ciclo=ciclo;e.tentativas++;e.ultimo=v.estado||'SEM_VERIFICACAO';e.quando=new Date().toISOString();
+  e.provedor=r.returned?.executor?.provider||e.provedor;if(r.returned?.executor?.independencia)e.independencia=r.returned.executor.independencia;
+  if(v.estado&&v.estado!=='KERNEL_OK')e.motivos=[...e.motivos,`${v.estado}: ${(v.motivo||'').slice(0,300)}`].slice(-5);
+ }
+ save('agentes_memoria.json',mem);
+}
+function verificar(output){
+ if(!verify)return null;
+ const v=spawnSync(process.execPath,['atk-kernel/mcnf/verificar_lean.mjs',output],{encoding:'utf8',maxBuffer:64*1024*1024});
+ if(v.status!==0)throw Error('verificador indisponivel: '+(v.stderr||String(v.error)).slice(0,1000));
+ const resultado=JSON.parse(readFileSync(join(output,'verificacao.json'),'utf8'));
+ if(!Array.isArray(resultado.resultados))throw Error('verificacao incompleta');
+ return resultado;
+}
+let cycle=0;const state=join(dir,'runtime.json');
+const anterior=existsSync(state)?JSON.parse(readFileSync(state,'utf8')):{};
+cycle=anterior.cycle||0;
+// Recupera ciclos abandonados (inclusive de versões antigas) sem reenviar respostas já gravadas.
+// Novos ciclos nunca reutilizam diretórios existentes. Um worker interrompido antes de gravar pode ser reenviado.
+const pendentes=readdirSync(dir,{withFileTypes:true})
+ .filter(e=>e.isDirectory()&&/^cycle-\d+$/.test(e.name)).map(e=>Number(e.name.slice(6))).sort((a,b)=>a-b);
+const finalizado=!['IN_PROGRESS','ERROR','RECOVERY_IN_PROGRESS'].includes(anterior.status);
+for(const c of pendentes.filter(n=>n>cycle||(!finalizado&&n===cycle))){
+ const output=join(dir,'cycle-'+c);
+ save('runtime.json',{cycle:c,status:'RECOVERY_IN_PROGRESS',certificate_issued:false});
+ const verificacao=verificar(output);
+ atualizarMemoria(output,verificacao,c);
+ cycle=c;
+ save('runtime.json',{cycle,status:'CYCLE_RECOVERED',verificacao,certificate_issued:false});
+ console.log('SHANTI_CICLO_RECUPERADO '+JSON.stringify({cycle,verificacao:verificacao?.resumo||null}));
+}
+cycle=Math.max(cycle,...pendentes,0);
 const worker=process.env.MCORE_WORKER;
 const startCycle=cycle;
 while(true){
@@ -27,16 +68,14 @@ while(true){
  if(!eligible.length){save('runtime.json',{cycle,status:'NO_QUEUED_JOBS',certificate_issued:false});console.log('NO_QUEUED_JOBS');process.exit(0);}
  cycle++;const output=join(dir,'cycle-'+cycle);mkdirSync(output,{recursive:true});
  const n=Math.min(maxJobs,eligible.length),offset=((cycle-1)*maxJobs)%eligible.length;
+ save('runtime.json',{cycle,status:'IN_PROGRESS',jobs:n,offset,queued:eligible.length,certificate_issued:false});
  const result=run(['team','run',worker,output,String(n),String(offset)]);
- let verificacao=null;
- if(verify){
-  const v=spawnSync(process.execPath,['atk-kernel/mcnf/verificar_lean.mjs',output],{encoding:'utf8',maxBuffer:64*1024*1024});
-  try{verificacao=JSON.parse(v.stdout.trim().split('\n').pop());}catch{verificacao={erro:(v.stderr||String(v.error)).slice(0,2000)};}
- }
+ const verificacao=verificar(output);
+ atualizarMemoria(output,verificacao,cycle);
  const status=verify?'WORKER_RESULTS_KERNEL_CHECKED':'WORKER_RESULTS_UNVERIFIED';
  save('runtime.json',{cycle,status,jobs:n,offset,queued:eligible.length,result,verificacao,certificate_issued:false});
  console.log('SHANTI_AGENTES_CICLO '+JSON.stringify({cycle,status,jobs:n,offset,queued:eligible.length,
-  estados:result.results.reduce((a,r)=>(a[r.state]=(a[r.state]||0)+1,a),{}),verificacao:verificacao&&(verificacao.resumo||verificacao)}));
+  estados:result.results.reduce((a,r)=>(a[r.state]=(a[r.state]||0)+1,a),{}),delta:result.delta,verificacao:verificacao&&(verificacao.resumo||verificacao)}));
  }catch(e){save('runtime.json',{cycle,status:'ERROR',error:String(e),certificate_issued:false});console.error(e);process.exit(1);}
  // No saved root flag is accepted as proof. KERNEL_OK only means a local kernel compile.
  if(maxCycles&&cycle-startCycle>=maxCycles){console.log('SHANTI_AGENTES_FIM '+JSON.stringify({ciclos:cycle-startCycle}));process.exit(0);}
