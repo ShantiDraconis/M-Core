@@ -342,3 +342,17 @@ namespace ATK.XiTP
   rw [toeplitz_three_matrix_det]
   ring
 end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem toeplitz_three_condensation_iff (a b c d e : ℝ) (hc : 0 < c) :
+    0 ≤ Matrix.det (!![c, b, a; d, c, b; e, d, c] : Matrix (Fin 3) (Fin 3) ℝ) ↔
+      (b^2-a*c)*(d^2-c*e) ≤ (c^2-b*d)^2 := by
+  have h := toeplitz_three_condensation a b c d e
+  constructor
+  · intro hp
+    have hm := mul_nonneg (le_of_lt hc) hp
+    linarith only [h, hm]
+  · intro hp
+    have hm : 0 ≤ c * Matrix.det (!![c, b, a; d, c, b; e, d, c] : Matrix (Fin 3) (Fin 3) ℝ) := by linarith only [h, hp]
+    exact nonneg_of_mul_nonneg_right hm hc
+end ATK.XiTP
