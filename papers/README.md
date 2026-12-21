@@ -7,7 +7,7 @@ stated as open, conditional statements as conditional.
 
 | PDF | Title | Pages | Main sources |
 |---|---|---|---|
-| [`pdf/01-final-root.pdf`](pdf/01-final-root.pdf) | FINAL_ROOT: a kernel-checked closure criterion and a no-null status discipline | 6 | `lean/MCore/GlobalVerification.lean`, `atk-kernel/ATK/FinalRootSpec.lean`, `ClosedMathReal.lean`, `scripts/obligations.json` |
+| [`pdf/01-final-root.pdf`](pdf/01-final-root.pdf) | FINAL_ROOT: a kernel-checked closure criterion and a no-null status discipline | 9 | `lean/MCore/GlobalVerification.lean`, `atk-kernel/ATK/FinalRootSpec.lean`, `ClosedMathReal.lean`, `scripts/obligations.json`; addendum: `ClosureLinks.lean`, `UnifiedPolarity.lean`, `ResidualResolution.lean`, PR #232 (`FinalRootDirect*.lean`, `ModelFidelity.lean`, `AxiomaticRoot.lean`), `01-final-root/OutcomeClassical.lean` |
 | [`pdf/02-veritas.pdf`](pdf/02-veritas.pdf) | Evidence vectors with a friction field: a kernel-checked nine-valued bilattice extending Belnap–Dunn (with wheels, exact points and the eight-axis product) | 9 | `02-veritas/Veritas_lote003.lean` (from `mcnf/trabalho/lote-003/MC05.json`); `ATK/PontoExato.lean`, `mcnf/eixos.py`, `registro/EIXOS.json` from open PR #222; `ATK/VeritasWheel.lean` from open PR #228 |
 | [`pdf/03-rh-criteria.pdf`](pdf/03-rh-criteria.pdf) | The Nyman–Beurling–Báez-Duarte criterion in both directions, Bohr–Landau, and the conditional routes | 5 | `BaezDuarteBridge.lean`, `NecessidadeRH.lean`, `BLProva.lean`, `NSCriterio.lean`, `CookLevinNP.lean` |
 
