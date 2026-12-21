@@ -1,0 +1,124 @@
+{
+ "schema": "mcore.convergence-states.v1",
+ "date": "2026-12-21",
+ "branch": "shanti/convergencia-unificada-20261221",
+ "kernel_local": "Lean 4.35.0 + Mathlib 56a0058 (compilada localmente; cache oficial bloqueado na rede do ambiente)",
+ "new_state": "CONVERGING (ATK.ConvergenceLedger.ObState); nunca implica VERIFIED/CLOSED_MATH (converging_never_closes)",
+ "final_root": {
+  "classical": "ATK.ConvergenceLedger.FINAL_ROOT (Σ I, VERIFIED_INDEX I com lado literal)",
+  "math": "ATK.Coexistence.FINAL_ROOT_MATH (∏ᵢ D⁺ᵢ ⊕ D⁻ᵢ)",
+  "fde_value_final_root_inhabited": "(0,0)",
+  "lines_certified": "0/7",
+  "correspondence": "obrigação ATK.Coexistence.Correspondencia (não provada)"
+ },
+ "obligations": [
+  {
+   "id": "O1m",
+   "lean": "Filter.Tendsto ATK.Conditional.Riemann.DN atTop (𝓝 0)",
+   "state": "CONVERGING",
+   "kernel": [
+    "rh_unificada: RH ⟺ D_∞ = 0",
+    "nao_rh_unificada: ¬RH ⟺ D_∞ > 0",
+    "rh_refutacao_de_margem",
+    "rh_prova_de_cota"
+   ],
+   "observed": "D_1500 ≈ 0.0062441, decrescente",
+   "missing": "valor de D_∞"
+  },
+  {
+   "id": "O1",
+   "lean": "ATK.Conditional.Riemann.UniformLogBound",
+   "state": "CONVERGING",
+   "kernel": [
+    "O1_iff_limitada",
+    "O1_implica_rh",
+    "O1_exclui_margem (conflito RH × O1)"
+   ],
+   "observed": "D_N·log(N+2) ∈ [0.0442, 0.0474], 100 ≤ N ≤ 1500",
+   "missing": "cota uniforme; RH ⇒ O1 desconhecido"
+  },
+  {
+   "id": "O2",
+   "lean": "ATK.BealFermatDescent.ExclusaoResidualDescida",
+   "state": "OPEN_MATH",
+   "kernel": [
+    "O2_iff_caixas",
+    "O2_lado_refutacao (contraexemplo finito)",
+    "PiOneRoute.ind_tendsto"
+   ],
+   "observed": null,
+   "missing": "todas as caixas; reformulação decidível para checar caixas pequenas no kernel"
+  },
+  {
+   "id": "O3",
+   "lean": "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound",
+   "state": "PROOF_REQUIRED",
+   "kernel": [
+    "ns_regime_abaixo",
+    "ns_ponto_exato (b y₀² = a)",
+    "ns_regime_acima (explosão)"
+   ],
+   "note": "fronteira do modelo de comparação, não de NS",
+   "missing": "y' ≤ −a y + b y³ a partir de NS no modelo genuíno; remover b M² < a"
+  },
+  {
+   "id": "O4",
+   "lean": "ATK.Conditional.PvsNP.SATNotInP",
+   "state": "OPEN_MATH",
+   "kernel": [],
+   "missing": "cota inferior superpolinomial para família em NP"
+  },
+  {
+   "id": "O5",
+   "lean": "ATK.Conditional.Hodge.MiddleCodimension",
+   "state": "PARAMETER_UNRESOLVED",
+   "kernel": [],
+   "missing": "L3: cohomologia racional e mapa de classe de ciclo na Mathlib"
+  },
+  {
+   "id": "O6",
+   "lean": "ATK.Conditional.BSD.RankOpen",
+   "state": "OPEN_MATH",
+   "kernel": [],
+   "missing": "lado analítico L(E,s)"
+  },
+  {
+   "id": "O7",
+   "lean": "ATK.Conditional.BSD.RefinedOpen",
+   "state": "OPEN_MATH",
+   "kernel": [],
+   "missing": "Ш finito e termo líder"
+  },
+  {
+   "id": "O8",
+   "lean": "ATK.Conditional.YangMills.ConstructiveYM4D",
+   "state": "PARAMETER_UNRESOLVED",
+   "kernel": [],
+   "missing": "L5: teoria quântica 4D e espectro do hamiltoniano"
+  }
+ ],
+ "rh_shared_components": {
+  "kernel": [
+   "RHEnergyAlgebra.detJ_intersecao/detJ_nonpos/detJ_zero_iff (u>0)",
+   "RHEnergyAlgebra.hessiana_intersecao/det_hessiana",
+   "RHEnergyAlgebra.detA3_vandermonde/detA3_neg",
+   "ZeroDeviation.M_mono/testemunha_finita/M_zero_iff_linha",
+   "ResidualModel.E_le/E_tendsto/ordem_um/ordem_tres/ordem_seis/exatidao/R_eq_zero_iff (modelo condicional)"
+  ],
+  "observed": "cD₃ ≥ 0 e d²−ce > 0 nas janelas n=0..40 dos coeficientes de Ξ (numerics/xi_condensation_n40.json); 2ac ≤ b² falha para n ≥ 1",
+  "proof_required": [
+   "Herglotz: Σ 1/(cⱼ−t) Herglotz ⟺ cⱼ ∈ ℝ; RH ⟺ 𝒮 Herglotz (Hadamard)",
+   "momentos: (∀N, A_N ⪰ 0 ∧ B_N ⪰ 0) ⟺ w_j > 0",
+   "testemunha por interpolação",
+   "M ligado a riemannZeta",
+   "𝓡 = 0 ⟺ RH (Hadamard)"
+  ],
+  "correction": "Q_B((x−1)(x−3/4)) = 0, não −3/512; o polinômio viola só a forma A"
+ },
+ "conflict_resolution": {
+  "commit": "c5fa8cb",
+  "matches_report": true,
+  "note": "importa ATK.ResidualResolution, que importa Mathlib inteira; Coexistence verificado localmente contra cópia idêntica dos 4 enunciados, certificação completa pelo gate (modo unified)"
+ },
+ "rules_205": "não encontradas como arquivo neste repositório"
+}
