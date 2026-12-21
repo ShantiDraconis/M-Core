@@ -1,5 +1,5 @@
 #!/bin/sh
-# Shanti Draconis (diretor): varre os ramos dos repositórios públicos e roda o arquiteto
+# Shanti Draconis (diretor): varre os ramos dos repositórios e roda o arquiteto
 # (auditor universal_green.py + agentes) numa cópia descartável de atk-kernel.
 # Somente leitura: nenhum Lean é executado, nenhum arquivo versionado muda, nenhum certificado é emitido.
 set -eu
@@ -11,14 +11,46 @@ mkdir -p "$OUT"
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 SWEEP="$(mktemp -d)"
 REPOS=""
-for r in ${DIRECTOR_REPOS:-ShantiDraconis/M-Core}; do
+# Repositórios a varrer (todas as branches de cada um, profundidade 1):
+#   DIRECTOR_REPOS="dono/repo dono/repo2"  lista explícita (padrão: ShantiDraconis/M-Core)
+#   DIRECTOR_REPOS=all                       todos os repositórios de DIRECTOR_OWNER (padrão ShantiDraconis);
+#                                            sem GITHUB_TOKEN só os públicos; com ele, também os privados.
+#   DIRECTOR_INCLUDE_FORKS=1                 inclui forks (por padrão ficam fora: código externo)
+#   GITHUB_TOKEN                             token do GitHub só de leitura (Contents e Metadata: Read)
+export GIT_TERMINAL_PROMPT=0
+B64=""
+if [ -n "${GITHUB_TOKEN:-}" ]; then B64="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')"; fi
+clonar() {
+  if [ -n "$B64" ]; then
+    git -c "http.https://github.com/.extraheader=Authorization: Basic $B64" clone -q --bare --depth 1 --no-single-branch "https://github.com/$1" "$2"
+  else
+    git clone -q --bare --depth 1 --no-single-branch "https://github.com/$1" "$2"
+  fi
+}
+LISTA="${DIRECTOR_REPOS:-ShantiDraconis/M-Core}"
+if [ "$LISTA" = all ]; then
+  LISTA="$(node -e '
+const tok=process.env.GITHUB_TOKEN,owner=process.env.DIRECTOR_OWNER||"ShantiDraconis",forks=process.env.DIRECTOR_INCLUDE_FORKS==="1";
+(async()=>{const out=[];for(let p=1;p<=50;p++){
+ const url=tok?`https://api.github.com/user/repos?per_page=100&page=${p}&affiliation=owner`
+             :`https://api.github.com/users/${owner}/repos?per_page=100&page=${p}&type=owner`;
+ const r=await fetch(url,{headers:{accept:"application/vnd.github+json","user-agent":"shanti-director",...(tok?{authorization:"Bearer "+tok}:{})}});
+ if(!r.ok){console.error("SHANTI_SWEEP_LIST_FAILED http "+r.status);process.exit(1);}
+ const j=await r.json();if(!j.length)break;
+ for(const x of j){if(x.owner.login.toLowerCase()!==owner.toLowerCase()||x.archived||(x.fork&&!forks))continue;out.push(x.full_name);}}
+ console.log(out.join(" "));})().catch(e=>{console.error("SHANTI_SWEEP_LIST_FAILED "+e.message);process.exit(1);});')" || LISTA="ShantiDraconis/M-Core"
+fi
+total=0; ok=0
+for r in $LISTA; do
+  total=$((total+1))
   d="$SWEEP/$(basename "$r").git"
-  if git clone -q --bare --depth 1 --no-single-branch "https://github.com/$r" "$d"; then
-    REPOS="$REPOS $d"
+  if clonar "$r" "$d" 2>/dev/null; then
+    REPOS="$REPOS $d"; ok=$((ok+1))
   else
     echo "SHANTI_SWEEP_CLONE_FAILED $r" >&2
   fi
 done
+echo "SHANTI_SWEEP_REPOS total=$total clonados=$ok privados_incluidos=$([ -n "$B64" ] && echo sim || echo nao)"
 cd "$KERNEL"
 set +e
 # shellcheck disable=SC2086
