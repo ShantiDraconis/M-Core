@@ -31,6 +31,7 @@ import ATK.ConditionalClassification
 import ATK.ConflictResolution
 import ATK.ConsolidatedProof
 import ATK.ConvergenceLedger
+import ATK.Correcao_20261012
 import ATK.CycleElimination
 import ATK.DeclarationRegistry
 import ATK.DependencyClosure
