@@ -16,28 +16,64 @@ mkdirSync(estadoDir, {recursive: true});
 const indice = JSON.parse(readFileSync(join(extraido, 'indice.json'), 'utf8'));
 const catPath = join(estadoDir, 'catalogo.json');
 const cat = existsSync(catPath) ? JSON.parse(readFileSync(catPath, 'utf8')) : {arquivos: {}};
-const pendentes = indice.filter(e => !cat.arquivos[e.blob]).slice(0, porCiclo);
-const tmp = join(estadoDir, 'lote-censo');
-rmSync(tmp, {recursive: true, force: true}); mkdirSync(tmp, {recursive: true});
-for (const e of pendentes) {
-  const lean = readFileSync(join(extraido, 'lean', e.blob + '.lean'), 'utf8');
-  writeFileSync(join(tmp, e.blob + '.json'), JSON.stringify({id: e.blob, state: 'worker_returned_unverified',
-    returned: {resposta: {tipo: 'prova', lean}}}));
+// Só compila sozinho o que importa apenas bibliotecas presentes no kernel (Mathlib, Std, Lean, Init, Batteries...).
+// Arquivo que importa módulo do próprio projeto (ATK.*, MCore.*, ...) não compila fora do seu projeto e ramo:
+// fica registrado como DEPENDE_DO_PROJETO, com a lista de imports, sem gastar CPU (o build do projeto o verifica).
+const BASE = /^(Mathlib|Std|Lean|Init|Batteries|Aesop|Qq|Plausible|ProofWidgets|ImportGraph|LeanSearchClient)(\.|$)/;
+const orcamentoMs = Math.max(1, Number(process.env.MCORE_CENSO_MAX_MIN) || 20) * 60000;
+const pedaco = Math.max(1, Number(process.env.MCORE_CENSO_PEDACO) || 10);
+const inicio = Date.now();
+const salvar = () => { writeFileSync(catPath + '.tmp', JSON.stringify(cat)); renameSync(catPath + '.tmp', catPath); };
+// Reclassifica (sem recompilar) o que ciclos antigos marcaram KERNEL_FALHOU só por faltar o build do projeto.
+let reclass = 0;
+for (const e of indice) {
+  const a = cat.arquivos[e.blob];
+  if (!a || a.estado !== 'KERNEL_FALHOU') continue;
+  let lean; try { lean = readFileSync(join(extraido, 'lean', e.blob + '.lean'), 'utf8'); } catch { continue; }
+  const doProj = [...lean.matchAll(/^import\s+(\S+)/gm)].map(m => m[1]).filter(m => !/^(Mathlib|Std|Lean|Init|Batteries|Aesop|Qq|Plausible|ProofWidgets|ImportGraph|LeanSearchClient)(\.|$)/.test(m));
+  if (doProj.length) { cat.arquivos[e.blob] = {...a, estado: 'DEPENDE_DO_PROJETO', imports_do_projeto: doProj.slice(0, 20), motivo_anterior: a.motivo}; reclass++; }
 }
-if (pendentes.length) {
+// Pontas dos ramos antes do histórico; foco por caminho, não como atestado matemático.
+const foco = /hodge|bsd|birch|yang.?mills|riemann|navier|beal|pvsnp|terminal|closedmath|finalroot/i;
+const fila = indice.filter(e => !cat.arquivos[e.blob]).sort((a,b) =>
+  Number(Boolean(b.atual))-Number(Boolean(a.atual)) ||
+  Number(foco.test(b.caminho))-Number(foco.test(a.caminho)) ||
+  a.caminho.localeCompare(b.caminho));
+const compilaveis = [];
+let semCpu = 0;
+for (const e of fila) {
+  const lean = readFileSync(join(extraido, 'lean', e.blob + '.lean'), 'utf8');
+  const imports = [...lean.matchAll(/^import\s+(\S+)/gm)].map(m => m[1]);
+  const doProjeto = imports.filter(m => !BASE.test(m));
+  if (doProjeto.length) {
+    cat.arquivos[e.blob] = {repo: e.repo, caminho: e.caminho, estado: 'DEPENDE_DO_PROJETO', imports_do_projeto: doProjeto.slice(0, 20),
+      teoremas: [], axiomas: {}, relatorio: {verdadeiro: 0, falso: 0, coexistente: 0, nada: 100}, motivo: '', testado_em: new Date().toISOString()};
+    semCpu++;
+  } else if (compilaveis.length < porCiclo) compilaveis.push({e, lean});
+}
+if (semCpu || reclass) salvar();
+const pendentes = [];
+const tmp = join(estadoDir, 'lote-censo');
+for (let i = 0; i < compilaveis.length && Date.now() - inicio < orcamentoMs; i += pedaco) {
+  const parte = compilaveis.slice(i, i + pedaco);
+  rmSync(tmp, {recursive: true, force: true}); mkdirSync(tmp, {recursive: true});
+  for (const {e, lean} of parte)
+    writeFileSync(join(tmp, e.blob + '.json'), JSON.stringify({id: e.blob, state: 'worker_returned_unverified', returned: {resposta: {tipo: 'prova', lean}}}));
   const v = spawnSync(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), 'verificar_lean.mjs'), tmp],
     {encoding: 'utf8', maxBuffer: 256 * 1024 * 1024});
-  if (v.status !== 0) { console.error('SHANTI_CENSO_VERIFICADOR_FALHOU ' + (v.stderr || '').slice(0, 500)); process.exit(1); }
+  if (v.status !== 0) { console.error('SHANTI_CENSO_VERIFICADOR_FALHOU ' + (v.stderr || '').slice(0, 500)); break; }
   const ver = JSON.parse(readFileSync(join(tmp, 'verificacao.json'), 'utf8'));
   const porBlob = Object.fromEntries(ver.resultados.map(r => [r.job, r]));
   const agora = new Date().toISOString();
-  for (const e of pendentes) {
+  for (const {e} of parte) {
     const r = porBlob[e.blob] || {estado: 'SEM_RESPOSTA'};
     const estado = r.estado === 'RECUSADO_FONTE' && r.motivo === 'nenhum theorem/lemma' ? 'SEM_TEOREMA' : r.estado;
     cat.arquivos[e.blob] = {repo: e.repo, caminho: e.caminho, estado, teoremas: r.teoremas || [], axiomas: r.axiomas || {},
       relatorio: r.relatorio || {verdadeiro: 0, falso: 0, coexistente: 0, nada: 100},
-      motivo: (r.motivo || '').slice(0, 400), testado_em: agora};
+      motivo: (r.motivo || '').slice(0, 400), testado_em: agora, ...(r.cache ? {do_cache: true} : {})};
+    pendentes.push(e);
   }
+  salvar();  // a cada pedaço: um ciclo interrompido não perde o que já compilou
 }
 const todos = Object.values(cat.arquivos);
 const porEstado = {};
@@ -48,4 +84,5 @@ cat.resumo = {arquivos_distintos: indice.length, testados: todos.length, faltam:
   relatorio_medio: {verdadeiro: media('verdadeiro'), falso: media('falso'), coexistente: media('coexistente'), nada: media('nada')},
   atualizado_em: new Date().toISOString(), certificate_issued: false};
 writeFileSync(catPath + '.tmp', JSON.stringify(cat)); renameSync(catPath + '.tmp', catPath);
-console.log('SHANTI_CENSO_SUMMARY ' + JSON.stringify({...cat.resumo, neste_ciclo: pendentes.length}));
+console.log('SHANTI_CENSO_SUMMARY ' + JSON.stringify({...cat.resumo, compilados_neste_ciclo: pendentes.length,
+  registrados_sem_cpu: semCpu, reclassificados: reclass, minutos: Math.round((Date.now() - inicio) / 60000)}));

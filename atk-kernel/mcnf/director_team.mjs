@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,existsSync,renameSync,openSync,fsyncSync,closeSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {spawnSync,spawn} from 'node:child_process';
 import {resolve} from 'node:path';
 // Evidências consolidadas pelo diretor (evidencias.py), entregues junto com cada pacote:
@@ -98,12 +99,27 @@ else if(cmd==='job'){
  const executable=args[0],directory=args[1],limit=Number(args[2]||'1'),offset=Number(args[3]||'0');
  if(!executable||!directory||!Number.isInteger(limit)||limit<1||limit>dispatch.jobs.length||!Number.isInteger(offset)||offset<0)throw Error('run EXECUTABLE OUTPUT_DIR MAX_JOBS [OFFSET]');
  const path=resolve(directory);mkdirSync(path,{recursive:true});
- const eligible=ordenarPorFoco(dispatch.jobs.filter(j=>j.state==='queued')),results=[];
+ const todos=ordenarPorFoco(dispatch.jobs.filter(j=>j.state==='queued')),results=[];
+ // Delta: um pacote idêntico (mesma tarefa, mesmas evidências) não é reenviado se já passou no kernel ou se
+ // esgotou MCORE_TENTATIVAS_MAX tentativas respondidas; falha de infraestrutura (worker_failed) não conta.
+ const memPath=process.env.MCORE_AGENTES_MEMORIA||'';
+ let memoria={};if(memPath&&existsSync(memPath))memoria=JSON.parse(readFileSync(memPath,'utf8'));
+ const maxTent=Math.max(1,Number(process.env.MCORE_TENTATIVAS_MAX)||2);
+ const base=job=>({id:job.id,task_ids:job.task_ids,tasks:work.tasks.filter(t=>job.task_ids.includes(t.id)),evidencias:evidenciasDo(job),foco:focoDo(job)});
+ const hashDe=job=>createHash('sha256').update(JSON.stringify(base(job))).digest('hex').slice(0,16);
+ const esgotado=job=>{const m=memoria[job.id]?.[hashDe(job)];return !!m&&(m.ultimo==='KERNEL_OK'||m.tentativas>=maxTent);};
+ const eligible=todos.filter(j=>!esgotado(j));
+ const delta={na_fila:todos.length,ja_resolvidos_ou_esgotados:todos.length-eligible.length,elegiveis:eligible.length};
  // OFFSET faz a fila girar entre ciclos: cada ciclo pega os próximos MAX_JOBS pacotes.
- const queue=Array.from({length:Math.min(limit,eligible.length)},(_,k)=>eligible[(offset+k)%eligible.length]);let cursor=0;
+ const queue=eligible.length?Array.from({length:Math.min(limit,eligible.length)},(_,k)=>eligible[(offset+k)%eligible.length]):[];let cursor=0;
  const concurrency=Math.max(1,Math.min(4,Number(process.env.MCORE_WORKERS)||2));
  async function runOne(job){
-  const packet={...job,ordem:eligible.indexOf(job),tasks:work.tasks.filter(t=>job.task_ids.includes(t.id)),evidencias:evidenciasDo(job),foco:focoDo(job)};
+  const h=hashDe(job);
+  if(existsSync(resolve(path,job.id+'.json')))throw Error('checkpoint existente; use um novo ciclo: '+job.id);
+  // Tentativas anteriores (de qualquer versão do pacote) vão junto: a IA não repete o caminho que já falhou.
+  const anteriores=Object.values(memoria[job.id]||{}).flatMap(m=>m.motivos||[]).slice(-5);
+  const packet={...job,ordem:eligible.indexOf(job),tasks:work.tasks.filter(t=>job.task_ids.includes(t.id)),evidencias:evidenciasDo(job),foco:focoDo(job),
+   tentativas_anteriores:anteriores,packet_hash:h};
   const r=await new Promise(resolveResult=>{
    const child=spawn(executable,[],{shell:false});let stdout='',stderr='',error=null;
    const timer=setTimeout(()=>{error='timeout';child.kill('SIGKILL');},Math.max(10000,Number(process.env.MCORE_JOB_TIMEOUT_MS)||120000));
@@ -114,10 +130,15 @@ else if(cmd==='job'){
    child.stdin.end(JSON.stringify(packet));
   });
   let returned=null;try{returned=JSON.parse(r.stdout);}catch{}
-  const result={id:job.id,exit:r.status,error:r.error,signal:r.signal,stdout:r.stdout,stderr:r.stderr,returned,state:r.status===0&&returned!==null&&!r.error?'worker_returned_unverified':'worker_failed',certificate_issued:false};
-  writeFileSync(resolve(path,job.id+'.json'),JSON.stringify(result,null,2),{flag:'wx'});results.push({id:job.id,state:result.state});
+  const result={id:job.id,exit:r.status,error:r.error,signal:r.signal,stdout:r.stdout,stderr:r.stderr,returned,state:r.status===0&&returned!==null&&!r.error?'worker_returned_unverified':'worker_failed',packet_hash:h,certificate_issued:false};
+  const dest=resolve(path,job.id+'.json'),tmp=dest+'.tmp';
+  const fd=openSync(tmp,'wx');
+  try{writeFileSync(fd,JSON.stringify(result,null,2));fsyncSync(fd);}finally{closeSync(fd);}
+  renameSync(tmp,dest);
+  const dfd=openSync(path,'r');try{fsyncSync(dfd);}finally{closeSync(dfd);}
+  results.push({id:job.id,state:result.state});
   console.error(JSON.stringify({worker:job.id,state:result.state,completed:results.length,total:queue.length}));
  }
  await Promise.all(Array.from({length:concurrency},async()=>{while(cursor<queue.length){const job=queue[cursor++];await runOne(job);}}));
- out({results,not_dispatched:eligible.length-results.length,deferred:dispatch.jobs.length-eligible.length,certificate_issued:false});
+ out({results,delta,not_dispatched:eligible.length-results.length,deferred:dispatch.jobs.length-todos.length,certificate_issued:false});
 }else throw Error('plan | probe | job ID | run EXECUTABLE OUTPUT_DIR MAX_JOBS [OFFSET]');

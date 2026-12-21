@@ -11,7 +11,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from evidencias import blobs_json  # noqa: E402
+from evidencias import blobs_json, git  # noqa: E402
 
 
 def main():
@@ -26,8 +26,20 @@ def main():
         for e in json.load(open(caminho_ind, encoding="utf-8")):
             indice[e["blob"]] = e
     novos = 0
+    atuais = set()
     for repo in a.repos:
         nome = repo.rstrip("/").split("/")[-1]
+        tips = set(git(repo, "for-each-ref", "--format=%(objectname)", "refs/heads").stdout.decode().splitlines())
+        for tip in sorted(tips):
+            r = git(repo, "ls-tree", "-r", "-z", tip)
+            if r.returncode != 0:
+                continue
+            for entrada in r.stdout.split(b"\x00"):
+                meta, sep, caminho = entrada.partition(b"\t")
+                if sep and caminho.endswith(b".lean"):
+                    partes = meta.split()
+                    if len(partes) == 3 and partes[1] == b"blob":
+                        atuais.add(partes[2].decode())
         for sha, (caminho, txt) in blobs_json(repo, ".lean").items():
             if sha in indice:
                 continue
@@ -36,7 +48,9 @@ def main():
                 f.write(txt)
             indice[sha] = {"blob": sha, "repo": nome, "caminho": caminho, "bytes": len(txt.encode())}
             novos += 1
-    json.dump(sorted(indice.values(), key=lambda e: (e["repo"] != "M-Core.git", e["repo"], e["caminho"])),
+    for e in indice.values():
+        e["atual"] = e["blob"] in atuais
+    json.dump(sorted(indice.values(), key=lambda e: (not e["atual"], e["repo"] != "M-Core.git", e["repo"], e["caminho"])),
               open(caminho_ind, "w", encoding="utf-8"), ensure_ascii=False)
     print("SHANTI_CENSO_EXTRAIDO " + json.dumps({"arquivos_lean_distintos": len(indice), "novos": novos}))
 

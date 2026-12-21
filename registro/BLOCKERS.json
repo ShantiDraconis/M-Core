@@ -33,5 +33,46 @@
    "quem_destrava": "dono da conta",
    "estado": "ABERTO"
   }
+ ],
+ "atualizado": "2026-12-21",
+ "bloqueios": [
+  {
+   "id": "B1",
+   "o_que": "CLAUDE_CODE_OAUTH_TOKEN ausente no serviço shanti-agentes-ia",
+   "efeito": "todo executor de IA termina em worker_failed",
+   "quem_resolve": "usuário",
+   "como": "npx @anthropic-ai/claude-code setup-token; colar em Railway Variables"
+  },
+  {
+   "id": "B2",
+   "o_que": "GITHUB_TOKEN ausente",
+   "efeito": "repositórios privados fora da varredura",
+   "quem_resolve": "usuário",
+   "como": "token fine-grained, Contents: Read-only, All repositories"
+  },
+  {
+   "id": "B3",
+   "o_que": "GitHub Actions travado por cobrança",
+   "efeito": "sem CI no GitHub; Railway faz a verificação",
+   "quem_resolve": "usuário"
+  },
+  {
+   "id": "B4",
+   "o_que": "ATK recompilado do zero a cada ciclo",
+   "efeito": "~25 min por ciclo antes do censo e dos lotes",
+   "quem_resolve": "Claude (Q3)"
+  },
+  {
+   "id": "B5",
+   "o_que": "L3, L5: teoria não existe na Mathlib",
+   "efeito": "pontes dependem de formalização grande",
+   "quem_resolve": "agentes, longo prazo"
+  },
+  {
+   "id": "B6",
+   "o_que": "14 lacunas matemáticas abertas (O1–O8 são problemas em aberto)",
+   "efeito": "FINAL_ROOT real vazio até prova ou refutação",
+   "quem_resolve": "matemática; nenhuma automação garante"
+  }
  ]
 }

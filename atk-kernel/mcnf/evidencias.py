@@ -21,6 +21,8 @@ uso: evidencias.py --obrigacoes scripts/obligations.json --portoes scripts/termi
 """
 import argparse
 import json
+import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -44,7 +46,7 @@ def git(repo, *args, entrada=None):
     return subprocess.run(["git", "-C", repo, *args], input=entrada, capture_output=True, check=False)
 
 
-def blobs_json(repo, ext=".json"):
+def blobs_json(repo, ext=".json", cached=None):
     r = git(repo, "rev-list", "--objects", "--all")
     caminhos = {}
     for linha in r.stdout.decode("utf-8", "replace").splitlines():
@@ -59,7 +61,9 @@ def blobs_json(repo, ext=".json"):
         p = linha.split()
         if len(p) == 3 and p[1] == "blob" and int(p[2]) <= MAX_BLOB:
             ok.append(p[0])
-    conteudo = {}
+    cached = cached or {}
+    conteudo = {sha: None for sha in ok if sha in cached}
+    ok = [sha for sha in ok if sha not in cached]
     if ok:
         r = git(repo, "cat-file", "--batch", entrada="\n".join(ok).encode())
         dados, i = r.stdout, 0
@@ -107,35 +111,57 @@ def main():
         if ln.get("linking"):
             pecas += ln["linking"] if isinstance(ln["linking"], list) else [ln["linking"]]
         por_linha[ln["id"]] = pecas
+    cache_path = os.path.join(os.path.dirname(a.saida), "evidencias-cache.json")
+    with open(__file__, "rb") as fonte:
+        versao = hashlib.sha256(fonte.read() + json.dumps(sorted(obrig)).encode()).hexdigest()
+    try:
+        with open(cache_path, encoding="utf-8") as f:
+            anterior = json.load(f)
+        cache = anterior["blobs"] if anterior["versao"] == versao else {}
+    except (OSError, ValueError, KeyError, TypeError):
+        cache = {}
+    novo_cache = {}
+    hits = misses = 0
     ev = {k: [] for k in obrig}
     lidos, por_repo = 0, []
     for repo in a.repos:
         nome = repo.rstrip("/").split("/")[-1]
         try:
-            blobs = blobs_json(repo)
+            blobs = blobs_json(repo, cached=cache | novo_cache)
         except Exception as e:  # noqa: BLE001
             por_repo.append({"repo": nome, "erro": str(e)[:200]})
             continue
         usados = 0
         for sha, (caminho, txt) in blobs.items():
             lidos += 1
-            if not MARCAS.search(txt):
-                continue
-            ids = set(id_re.findall(txt))
-            if not ids:
-                continue
-            tipo, padrao = classificar(txt)
-            externa = bool(EXTERNA.search(txt) or EXTERNA.search(caminho))
-            usados += 1
-            for k in ids:
-                m = re.search(r"(?<![A-Za-z0-9_])" + re.escape(k) + r"(?![A-Za-z0-9_])", txt)
-                ini = max(0, m.start() - 120) if m else 0
+            if sha in novo_cache or sha in cache:
+                dados = novo_cache.get(sha, cache.get(sha))
+                hits += 1
+            else:
+                misses += 1
+                ids = sorted(set(id_re.findall(txt))) if MARCAS.search(txt) else []
+                dados = []
+                if ids:
+                    tipo, padrao = classificar(txt)
+                    externa = bool(EXTERNA.search(txt))
+                    for k in ids:
+                        m = re.search(r"(?<![A-Za-z0-9_])" + re.escape(k) + r"(?![A-Za-z0-9_])", txt)
+                        ini = max(0, m.start() - 120) if m else 0
+                        dados.append([k, tipo, padrao, externa, re.sub(r"\s+", " ", txt[ini:ini + 300])])
+            novo_cache[sha] = dados
+            if dados:
+                usados += 1
+            for k, tipo, padrao, externa, trecho in dados:
                 ev[k].append({"repo": nome, "caminho": caminho, "blob": sha[:12], "tipo": tipo,
-                              "axiomas_padrao": padrao, "externa": externa,
-                              "trecho": re.sub(r"\s+", " ", txt[ini:ini + 300])})
+                              "axiomas_padrao": padrao, "externa": bool(externa or EXTERNA.search(caminho)),
+                              "trecho": trecho})
         por_repo.append({"repo": nome, "json_lidos": len(blobs), "json_com_obrigacao": usados})
+    tmp = cache_path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump({"versao": versao, "blobs": novo_cache}, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, cache_path)
     ordem = {"cita_prova_kernel": 0, "cita_refutacao": 1, "numerico": 2, "auditoria": 3}
-    saida = {"obrigacoes": {}, "por_linha": por_linha, "repos": por_repo, "json_lidos": lidos,
+    saida = {"obrigacoes": {}, "por_linha": por_linha, "repos": por_repo, "json_lidos": lidos, "delta": {"cache_hits": hits, "blobs_reprocessados": misses},
              "nota": "vetor = registro (obligations.json); evidências JSON são material para os agentes, não prova",
              "certificate_issued": False}
     for k, o in obrig.items():
@@ -154,7 +180,7 @@ def main():
                   "internas": v["internas"], "citam_prova_kernel": v["por_tipo"].get("cita_prova_kernel", 0),
                   "citam_refutacao": v["por_tipo"].get("cita_refutacao", 0)}
               for k, v in saida["obrigacoes"].items() if v["lacuna"]}
-    print("SHANTI_EVIDENCIAS_SUMMARY " + json.dumps({"json_lidos": lidos, "lacunas": resumo, "certificate_issued": False},
+    print("SHANTI_EVIDENCIAS_SUMMARY " + json.dumps({"json_lidos": lidos, "cache_hits": hits, "blobs_reprocessados": misses, "lacunas": resumo, "certificate_issued": False},
                                                      ensure_ascii=False))
 
 

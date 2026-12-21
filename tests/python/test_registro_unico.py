@@ -50,3 +50,23 @@ def test_evidencia_railway_sem_nulos_e_separada_de_verified():
     for i in ev["modulos"]:
         if i["estado"] == "COMPILADO_NO_KERNEL":
             assert i["evidencia"]["commit"] and i["evidencia"]["implantacao"]
+
+
+def test_unir_preserva_registro_do_ciclo_sem_nulos():
+    import sys
+    sys.path.insert(0, os.path.join(RAIZ, "atk-kernel", "mcnf"))
+    import registro_unico as R
+    novo = {"schema": "mcore.registro.v1/estado", "FINAL_ROOT": {"tipo": "V2", "estado": "OPEN_MATH"},
+            "lacunas_ClosedMathReal": [{"campo": "rh", "obrigacao": "O1m", "estado": "OPEN_MATH"}],
+            "itens": [{"x": 1}], "regra": "kernel"}
+    ciclo = {"atualizado": "2026-12-21", "FINAL_ROOT": {"tipo": "espelho", "testemunha_construida": False},
+             "auditor_kernel": {"FINAL_ROOT": None}, "lacunas": [{"id": "O1", "campo": "rh", "V/F/C/N": [0, 0, 0, 100]}],
+             "itens": [{"id": "E1"}], "regra": "reprodutível"}
+    u = R.unir(novo, ciclo)
+    R.sem_nulos(u, "u")
+    assert u["FINAL_ROOT"]["tipo"] == "V2" and u["FINAL_ROOT"]["tipo_espelho_ATK"] == "espelho"
+    assert u["FINAL_ROOT"]["testemunha_construida"] is False and u["atualizado"] == "2026-12-21"
+    assert u["auditor_kernel"]["FINAL_ROOT"] == "OPEN_MATH" and u["regra_ciclo"] == "reprodutível"
+    assert u["lacunas"][0]["estado"] == "OPEN_MATH" and u["lacunas"][0]["V/F/C/N"] == [0, 0, 0, 100]
+    assert {"x": 1} in u["itens"] and any(i.get("id") == "E1" for i in u["itens"])
+    assert R.unir(novo, u) == u

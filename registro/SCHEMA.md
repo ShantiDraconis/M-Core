@@ -28,6 +28,20 @@ python3 -I atk-kernel/mcnf/registro_unico.py --composicao atk-kernel/mcnf/execuc
 
 Ficam de fora deste repositório, por serem de outra natureza: orçamento, oportunidades comerciais e carreira.
 
+## Um esquema só com o registro do ciclo
+
+`registro/` em `main` também é escrito pelo ciclo do Railway (`atk-kernel/mcnf/registro.py`, que relê
+`GLOBAL_STATE.json` como semente). Os dois formatos convivem num arquivo só, sem perder nada
+(`registro_unico.unir`):
+
+- as chaves deste gerador (`schema`, `obrigacoes`, `linhas`, `FINAL_ROOT`...) são reescritas a cada geração;
+- as chaves do ciclo (`atualizado`, `lacunas`, `auditor_kernel`, `composicao_textual`, `fila`, `bloqueios`,
+  `decisoes`, `tentativas`, `transferencias`...) ficam como estão, e `registro.py` continua lendo a semente;
+- valor diferente na mesma chave: o do ciclo vai para `<chave>_ciclo` (no `FINAL_ROOT`, `<chave>_espelho_ATK`);
+- itens de `EVIDENCE_REGISTRY` vindos do ciclo ficam com `origem`;
+- cada uma das 14 `lacunas` do ciclo ganha `estado` e `obrigacao_registro` deste registro;
+- o `null` que o auditor grava em `auditor_kernel.FINAL_ROOT` vira o estado calculado de `FINAL_ROOT`.
+
 ## Estados (sem NULL)
 
 Nenhum valor é nulo; o gerador falha se encontrar um. Cada ausência é um estado nomeado:
