@@ -1,0 +1,24 @@
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends bash curl ca-certificates git zstd build-essential && rm -rf /var/lib/apt/lists/*
+ENV ELAN_HOME=/opt/elan
+ENV PATH=/opt/elan/bin:$PATH
+WORKDIR /src
+COPY atk-kernel/lean-toolchain /tmp/kernel-toolchain
+RUN curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan.sh && sh /tmp/elan.sh -y --default-toolchain none && elan toolchain install "$(cat /tmp/kernel-toolchain)"
+COPY atk-kernel /src/atk-kernel
+WORKDIR /src/atk-kernel
+RUN lake exe cache get
+RUN lake build ATK.XiTP
+RUN printf 'import ATK.XiTP\n#print axioms ATK.XiTP.contiguous_minor_three_polynomial\n#print axioms ATK.XiTP.minor_three_pos_of_gap\n#print axioms ATK.XiTP.minor_three_square_identity\n#print axioms ATK.XiTP.minor_three_nonneg_iff\n#print axioms ATK.XiTP.minor_ratio_deficit_identity\n#print axioms ATK.XiTP.minor_ratio_deficit_iff\n#print axioms ATK.XiTP.toeplitz_three_full_expansion\n#print axioms ATK.XiTP.toeplitz_three_full_nonneg\n#print axioms ATK.XiTP.toeplitz_three_normalized_identity\n#print axioms ATK.XiTP.toeplitz_three_normalized_nonneg_iff\n#print axioms ATK.XiTP.toeplitz_three_matrix_det\n#print axioms ATK.XiTP.toeplitz_three_matrix_nonneg\n#print axioms ATK.XiTP.toeplitz_three_condensation\n#print axioms ATK.XiTP.toeplitz_three_condensation_iff\n#print axioms ATK.XiTP.logconcavity_not_sufficient_three\n#print axioms ATK.XiTP.strict_logconcavity_not_sufficient_three\n#print axioms ATK.XiTP.toeplitz_three_strong_gap_pos\n' > AuditXiTP.lean && lake env lean AuditXiTP.lean > /tmp/xi-axioms.log && cat /tmp/xi-axioms.log && ! grep -q sorryAx /tmp/xi-axioms.log
+RUN lake build ATK.ClosureLinks
+RUN printf 'import ATK.ClosureLinks\n#print axioms ATK.ClosureLinks.chain_transfer\n#print axioms ATK.ClosureLinks.refutation_backwards\n#print axioms ATK.ClosureLinks.compose\n' > AuditClosure.lean && lake env lean AuditClosure.lean > /tmp/closure-axioms.log && cat /tmp/closure-axioms.log && ! grep -q sorryAx /tmp/closure-axioms.log
+RUN lake build ATK.UnifiedPolarity
+RUN printf 'import ATK.UnifiedPolarity\n#print axioms ATK.ClosureLinks.transferOutcome\n#print axioms ATK.ClosureLinks.exclusive\n#print axioms ATK.ClosureLinks.transferTerminal\n' > AuditPolarity.lean && lake env lean AuditPolarity.lean > /tmp/polarity-axioms.log && cat /tmp/polarity-axioms.log && ! grep -q sorryAx /tmp/polarity-axioms.log
+RUN lake build ATK.ResidualResolution
+RUN printf 'import ATK.ResidualResolution\n#print axioms ATK.ClosureLinks.residual_equiv\n#print axioms ATK.ClosureLinks.residualResolution\n#print axioms ATK.ClosureLinks.conjunctionResolution\n#print axioms ATK.ClosureLinks.incompatible\n#print axioms ATK.ClosureLinks.residual_lower_bound\n' > AuditResidual.lean && lake env lean AuditResidual.lean > /tmp/residual-axioms.log && cat /tmp/residual-axioms.log && ! grep -q sorryAx /tmp/residual-axioms.log
+RUN lake build ATK.UniversalResolution
+RUN printf 'import ATK.UniversalResolution\n#print axioms ATK.UniversalResolution.resolveResiduals\n#print axioms ATK.UniversalResolution.positiveTransfer\n#print axioms ATK.UniversalResolution.negativeTransfer\n#print axioms ATK.UniversalResolution.noConflict\n#print axioms ATK.UniversalResolution.rootFromResolution\n' > AuditUniversalResolution.lean && lake env lean AuditUniversalResolution.lean > /tmp/universal-resolution-axioms.log && cat /tmp/universal-resolution-axioms.log && ! grep -q sorryAx /tmp/universal-resolution-axioms.log
+RUN lake build ATK.ResiduosExatos
+RUN printf 'import ATK.ResiduosExatos\n#print axioms ATK.ResiduosExatos.hodge_iff_pontas_e_meio\n#print axioms ATK.ResiduosExatos.hodge_residuo\n#print axioms ATK.ResiduosExatos.hodge_resolucao\n#print axioms ATK.ResiduosExatos.bsdRank_iff\n#print axioms ATK.ResiduosExatos.bsdFull_iff\n#print axioms ATK.ResiduosExatos.bsd_residuo\n#print axioms ATK.ResiduosExatos.bsd_resolucao\n#print axioms ATK.ResiduosExatos.pnp_resolucao\n#print axioms ATK.ResiduosExatos.beal_residuo\n#print axioms ATK.ResiduosExatos.beal_resolucao\n' > AuditResiduos.lean && lake env lean AuditResiduos.lean > /tmp/residuos-axioms.log && cat /tmp/residuos-axioms.log && ! grep -q sorryAx /tmp/residuos-axioms.log
+RUN lake build ATK.ConflictResolution > /tmp/conflict-axioms.log 2>&1 && cat /tmp/conflict-axioms.log && ! grep -q sorryAx /tmp/conflict-axioms.log
+CMD ["cat", "/tmp/xi-axioms.log", "/tmp/closure-axioms.log", "/tmp/polarity-axioms.log", "/tmp/residual-axioms.log", "/tmp/universal-resolution-axioms.log", "/tmp/residuos-axioms.log", "/tmp/conflict-axioms.log"]

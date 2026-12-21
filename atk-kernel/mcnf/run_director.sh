@@ -82,6 +82,15 @@ console.log("SHANTI_DIRECTOR_SUMMARY "+JSON.stringify({auditor:r.auditor,executa
  nos:r.nos&&{arquivos:r.nos.arquivos_lean_distintos,por_linha:r.nos.por_linha},
  lean_executado:r.lean_executado,certificado_emitido:r.certificado_emitido}));' "$OUT/arquiteto-$STAMP.json" || echo "SHANTI_DIRECTOR_SUMMARY_FAILED"
 echo "SHANTI_DIRECTOR_EXIT rc=$rc out=$OUT/arquiteto-$STAMP.json"
+# Registro de commits: checkpoint por repositório, com índice inverso de JSONs e candidatos por obrigação.
+if [ -n "$REPOS" ]; then
+  if python3 mcnf/commit_registry.py --saida "$OUT/commits" $REPOS; then
+    echo "SHANTI_COMMITS_EXIT rc=0 out=$OUT/commits/COMMIT_INDEX.json"
+  else
+    echo "SHANTI_COMMITS_EXIT rc=1 (checkpoints preservados; nova tentativa na próxima rodada)"
+    [ "$rc" -ne 0 ] || rc=1
+  fi
+fi
 # Composição total das rotas: procura a cadeia exata que fecha cada linha.
 if [ -n "$REPOS" ]; then
   set +e

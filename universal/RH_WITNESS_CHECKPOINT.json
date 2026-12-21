@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-21",
+  "target": "RiemannHypothesis",
+  "status": "OPEN_MATH",
+  "terminal_certified": false,
+  "kernel": "PARTIAL_LEMMA_VERIFIED",
+  "source_commit": "77a2d81ad68a7f417e0571456dae1981c4bc6dee",
+  "nodes": [
+    {
+      "id": "RH_MINOR3",
+      "file": "atk-kernel/ATK/XiTP.lean",
+      "declaration": "ATK.XiTP.contiguous_minor_three_polynomial",
+      "identity": "b^3-2*a*b*c+a^2*d",
+      "status": "KERNEL_VERIFIED",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "evidence": {
+        "commit": "c439b3cbd1fdc8fcd26bdd9f1c93a343c6ff591d",
+        "deployment": "d061241a-7740-4946-a1ca-d6f92190a79d",
+        "timestamp": "2026-12-21T17:49:01.387Z",
+        "log": "'ATK.XiTP.contiguous_minor_three_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "id": "RH_TN",
+      "statement": "All admissible Toeplitz minors are nonnegative",
+      "status": "OPEN_MATH"
+    },
+    {
+      "id": "RH",
+      "statement": "RiemannHypothesis",
+      "status": "OPEN_MATH"
+    },
+    {
+      "id": "RH_MINOR3_POS_GAP",
+      "declaration": "ATK.XiTP.minor_three_pos_of_gap",
+      "file": "atk-kernel/ATK/XiTP.lean",
+      "status": "KERNEL_VERIFIED",
+      "source_commit": "8d855e4f9f97660a102489b2bc47cdb4d7910d9e",
+      "condition": "a>0, b>0, d>0, 2*a*c<=b^2",
+      "conclusion": "b^3-2*a*b*c+a^2*d>0",
+      "evidence": {
+        "deployment": "0003a1e0-041f-41ab-85ed-ee9cb1899087",
+        "timestamp": "2026-12-21T18:04:40.197Z",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "id": "RH_MINOR3_EQUIV",
+      "declarations": [
+        "ATK.XiTP.minor_three_square_identity",
+        "ATK.XiTP.minor_three_nonneg_iff"
+      ],
+      "status": "KERNEL_PENDING",
+      "source_commit": "f660c0dba0e829561aa6e11ce95fe2e9292c6ca9",
+      "statement": "For b>0, D3>=0 iff a^2*(c^2-b*d)<=(b^2-a*c)^2"
+    },
+    {
+      "id": "RH_TOEPLITZ3_FULL",
+      "declarations": [
+        "ATK.XiTP.toeplitz_three_full_expansion",
+        "ATK.XiTP.toeplitz_three_full_nonneg",
+        "ATK.XiTP.toeplitz_three_normalized_identity",
+        "ATK.XiTP.toeplitz_three_normalized_nonneg_iff"
+      ],
+      "status": "KERNEL_PENDING",
+      "source_commit": "8964c0e8404460ad16c3b143391667e920d55ab8",
+      "limitation": "Polynomial identities only; matrix determinant and coefficient substitution not yet formally linked."
+    },
+    {
+      "id": "RH_SCALAR_RATIO",
+      "declarations": [
+        "ATK.XiTP.minor_ratio_deficit_identity",
+        "ATK.XiTP.minor_ratio_deficit_iff"
+      ],
+      "status": "KERNEL_PENDING",
+      "source_commit": "d3bdd14ac5b7803c2a9b59c62ba26118153fb1a2"
+    },
+    {
+      "id": "RH_MATRIX3",
+      "declarations": [
+        "ATK.XiTP.toeplitz_three_matrix_det",
+        "ATK.XiTP.toeplitz_three_matrix_nonneg"
+      ],
+      "status": "KERNEL_PENDING",
+      "source_commits": [
+        "744b636a6dc091f96a1aea1916211aa337afdbc8",
+        "b8a2d90baf80e8332a6eb0f9d3bd11adadb71de3"
+      ],
+      "limitation": "Explicit matrix determinant and conditional positivity; actual Xi coefficient conditions and universal minors remain open."
+    },
+    {
+      "id": "RH_MATRIX3_CONDENSATION",
+      "declarations": [
+        "ATK.XiTP.toeplitz_three_condensation",
+        "ATK.XiTP.toeplitz_three_condensation_iff"
+      ],
+      "status": "KERNEL_PENDING",
+      "source_commits": [
+        "4fd69db65ccb625c5a7465af916caa4b80f0bd70",
+        "645abc76e095b66064ee29acb7647111ed32b989"
+      ],
+      "limitation": "Exact order-three equivalence, not proof of Xi inequalities or all minors."
+    }
+  ],
+  "edges": [
+    {
+      "from": "RH_MINOR3",
+      "to": "RH_TN",
+      "kind": "partial investigation, not implication"
+    },
+    {
+      "from": "RH_TN",
+      "to": "RH",
+      "kind": "existing conditional theorem ATK.XiTP.rh_de_tn"
+    },
+    {
+      "from": "RH_MINOR3_POS_GAP",
+      "to": "RH_TN",
+      "kind": "conditional scalar positivity only; coefficient applicability and arbitrary minors unproved"
+    },
+    {
+      "from": "RH_MINOR3_EQUIV",
+      "to": "RH_TN",
+      "kind": "scalar equivalence only; no general TN implication"
+    },
+    {
+      "from": "RH_TOEPLITZ3_FULL",
+      "to": "RH_TN",
+      "kind": "partial algebraic reduction, not implication"
+    },
+    {
+      "from": "RH_TOEPLITZ3_FULL",
+      "to": "RH_MATRIX3",
+      "kind": "polynomial to explicit matrix transfer"
+    },
+    {
+      "from": "RH_MATRIX3",
+      "to": "RH_TN",
+      "kind": "partial conditional result only"
+    },
+    {
+      "from": "RH_MATRIX3",
+      "to": "RH_MATRIX3_CONDENSATION",
+      "kind": "determinant identity"
+    }
+  ],
+  "external_candidate": {
+    "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "audit": "FETCH_404_NOT_VERIFIED"
+  },
+  "resume": "Prove independent positivity estimates or pursue alternative route; scalar identity verified, no terminal implication.",
+  "scope_correction": "Earlier four-coefficient expressions are scalar or boundary cases, not general contiguous Toeplitz minors."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "UF02",
+  "state": "worker_returned_unverified",
+  "source_path": "atk-kernel/ATK/UniversalNumericTower.lean",
+  "source_sha256": "bfb6c8257020caf845e960be49b96a222f2cc1b0d3c88fbdedd006541a0ad32e",
+  "returned": {
+    "resposta": {
+      "tipo": "prova",
+      "lean": "import Mathlib\n\nnamespace ShantiDraconis.Trabalho.UniversalNumericTower\n\n-- Standard numeric tower, without claiming new results about its members.\ntheorem nat_int_injective (a b : ℕ) (h : (a : ℤ) = (b : ℤ)) : a = b := by\n  exact_mod_cast h\ntheorem int_rat_injective (a b : ℤ) (h : (a : ℚ) = (b : ℚ)) : a = b := by\n  exact_mod_cast h\ntheorem rat_real_injective (a b : ℚ) (h : (a : ℝ) = (b : ℝ)) : a = b := by\n  exact_mod_cast h\ntheorem real_complex_injective (a b : ℝ) (h : (a : ℂ) = (b : ℂ)) : a = b := by\n  exact_mod_cast h\n\ntheorem tower_nat_real_add (a b : ℕ) : ((a+b : ℕ) : ℝ) = (a : ℝ)+(b : ℝ) := by\n  norm_cast\ntheorem tower_nat_real_mul (a b : ℕ) : ((a*b : ℕ) : ℝ) = (a : ℝ)*(b : ℝ) := by\n  norm_cast\ntheorem complex_i_square : Complex.I * Complex.I = -1 := Complex.I_mul_I\n\ndef RationalClass (r : ℝ) : Prop := ∃ q : ℚ, (q : ℝ) = r\ndef IrrationalClass (r : ℝ) : Prop := ¬ RationalClass r\n\ntheorem real_class_partition (r : ℝ) : RationalClass r ∨ IrrationalClass r :=\n  Classical.em _\ntheorem real_class_disjoint (r : ℝ) (h : RationalClass r) : ¬ IrrationalClass r :=\n  fun hn => hn h\ntheorem rational_embedded (q : ℚ) : RationalClass (q : ℝ) := ⟨q, rfl⟩\n\n-- Typed real constants and magnitude.\ntheorem pi_positive : 0 < Real.pi := Real.pi_pos\ntheorem exp_zero_constant : Real.exp 0 = 1 := Real.exp_zero\ntheorem pi_nonzero : Real.pi ≠ 0 := ne_of_gt Real.pi_pos\ntheorem real_abs_nonnegative (x : ℝ) : 0 ≤ |x| := abs_nonneg x\ntheorem real_abs_triangle (x y : ℝ) : |x+y| ≤ |x|+|y| := abs_add_le x y\n\nend ShantiDraconis.Trabalho.UniversalNumericTower\n"
+    }
+  }
+}
