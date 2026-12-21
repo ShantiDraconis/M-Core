@@ -26,6 +26,7 @@ function atualizarMemoria(output,verificacao,ciclo){
   const v=porJob[r.id]||{};const e=((mem[r.id]=mem[r.id]||{})[r.packet_hash]=mem[r.id][r.packet_hash]||{tentativas:0,motivos:[]});
   if ((e.ultimo_ciclo||0) >= ciclo) continue; // replay idempotente
   e.ultimo_ciclo=ciclo;e.tentativas++;e.ultimo=v.estado||'SEM_VERIFICACAO';e.quando=new Date().toISOString();
+  e.provedor=r.returned?.executor?.provider||e.provedor;if(r.returned?.executor?.independencia)e.independencia=r.returned.executor.independencia;
   if(v.estado&&v.estado!=='KERNEL_OK')e.motivos=[...e.motivos,`${v.estado}: ${(v.motivo||'').slice(0,300)}`].slice(-5);
  }
  save('agentes_memoria.json',mem);
