@@ -1,0 +1,162 @@
+{
+ "schema": "mcore.registro.v1/proveniencia",
+ "linha": "RH",
+ "referencia": "lsernau/grh-lean@72fead102f66 (fork ShantiDraconis/grh-lean, commit 2026-11-25)",
+ "regra": "correspondência de ideia ou de enunciado não é prova interna; só conta passo interno com resultado de kernel (ou formalizado sem sorry/axiomas extras)",
+ "conclusao": "A rota interna de RH tem, aceitos pelo kernel e anteriores ao commit do grh-lean (25/11/2026), o enunciado, a reformulação por zeros fora da reta e três critérios que reduzem RH a uma cota (Báez-Duarte, necessidade, Bohr–Landau). Não tem o equivalente dos passos 4 a 7: a cota em si (O1m) segue OPEN_MATH, e a maquinaria do grh-lean (levantamentos theta, determinante, Lib) não existe no ecossistema.",
+ "passos": [
+  {
+   "passo": 1,
+   "grh_lean": {
+    "teorema": "Statements: RiemannHypothesis (Mathlib)",
+    "arquivo": "grh/src/Statements.lean",
+    "blob": "1cd1bce93344065936b2b392b23306254e0785ef"
+   },
+   "interno": [
+    {
+     "teorema": "enunciado da linha RH = _root_.RiemannHypothesis",
+     "repo": "M-Core",
+     "arquivo": "atk-kernel/scripts/terminal_gates.json",
+     "nota": "mesmo enunciado da Mathlib"
+    }
+   ],
+   "situacao": "COMPLETO",
+   "tipo": "mesmo enunciado"
+  },
+  {
+   "passo": 2,
+   "grh_lean": {
+    "teorema": "Main: RH a partir de grh (nenhuma L(s,χ) se anula em re s > 1/2)",
+    "arquivo": "grh/src/Main.lean",
+    "blob": "1adf4187a938510363cdb0dde0a6d628ff39c600"
+   },
+   "interno": [
+    {
+     "teorema": "ATK.ForaDaLinha.riemann_iff_vazio",
+     "repo": "M-Core",
+     "arquivo": "atk-kernel/ATK/ForaDaLinha.lean",
+     "blob_no_main_613035d": "821f783ba5548ef8035c102ed0ff734fb4a78314",
+     "sha256": "5a7baee5430f…",
+     "primeiro_commit": "cca5d4b59e",
+     "data_primeiro_commit": "2026-10-14T01:02:10Z",
+     "resultado_kernel": "OK, axiomas padrão (audits/auditoria_axiomas.tsv)",
+     "fonte_inalterada_desde_auditoria": true
+    }
+   ],
+   "situacao": "COMPLETO_COMO_REFORMULACAO",
+   "tipo": "RH ⇔ nenhum zero não trivial fora da reta (só ζ; grh-lean cobre todas as L de Dirichlet)"
+  },
+  {
+   "passo": 3,
+   "grh_lean": {
+    "teorema": "LFunction_ne_zero_of_primeRemainder_le (cota unilateral ⇒ semiplano sem zeros; Landau, Suzuki)",
+    "arquivo": "grh/src/New/Reduction/Zeros/Criterion.lean",
+    "blob": "5c06362a50e044d491423fb3d830bae6a50c0075"
+   },
+   "interno": [
+    {
+     "teorema": "ATK.BaezDuarteBridge.baezDuarteCriterion (B1: D_N → 0 ⇒ RH)",
+     "repo": "M-Core",
+     "arquivo": "atk-kernel/ATK/BaezDuarteBridge.lean",
+     "blob_no_main_613035d": "39b2e11ba86c1e1e27444f3d04edb41d9c41e586",
+     "sha256": "6cb5d5346a77…",
+     "primeiro_commit": "9e27bb5fee",
+     "data_primeiro_commit": "2026-10-13T22:08:29Z",
+     "resultado_kernel": "OK, axiomas padrão (audits/auditoria_axiomas.tsv)",
+     "fonte_inalterada_desde_auditoria": true
+    },
+    {
+     "teorema": "ATK.NecessidadeRH.rh_iff_DN (RH ⇔ D_N → 0)",
+     "repo": "M-Core",
+     "arquivo": "atk-kernel/ATK/NecessidadeRH.lean",
+     "blob_no_main_613035d": "82005caa12342cf28de72c5d0977a1a91b1fa917",
+     "sha256": "1d6dbb3d928b…",
+     "primeiro_commit": "f81c6efd07",
+     "data_primeiro_commit": "2026-10-15T20:14:00Z",
+     "resultado_kernel": "OK, axiomas padrão (audits/auditoria_axiomas.tsv)",
+     "fonte_inalterada_desde_auditoria": true
+    },
+    {
+     "teorema": "ATK.BohrLandau.rh_bohrLandau (B9)",
+     "repo": "M-Core",
+     "arquivo": "atk-kernel/ATK/BohrLandau.lean",
+     "blob_no_main_613035d": "1347485a8cee7c7055889c5819329d369e0261ce",
+     "sha256": "9cc1f0ab7046…",
+     "primeiro_commit": "0459eff59a",
+     "data_primeiro_commit": "2026-10-22T10:53:49Z",
+     "resultado_kernel": "OK, axiomas padrão (audits/auditoria_axiomas.tsv)",
+     "fonte_inalterada_desde_auditoria": true
+    },
+    {
+     "teorema": "ATK.ATKIBagchi.rh_of_texto (ponte de Bagchi)",
+     "repo": "M-Core",
+     "arquivo": "atk-kernel/ATK/ATKIBagchi.lean",
+     "blob_no_main_613035d": "7478358fb7e57d1b81ada022feea95e7ec2226dd",
+     "sha256": "d95c01955fe4…",
+     "primeiro_commit": "aa0bc8d249",
+     "data_primeiro_commit": "2026-10-15T01:46:09Z",
+     "resultado_kernel": "OK, axiomas padrão (audits/auditoria_axiomas.tsv)",
+     "fonte_inalterada_desde_auditoria": true
+    }
+   ],
+   "situacao": "COMPLETO_POR_CRITERIO_DIFERENTE",
+   "tipo": "mesma função (critério que reduz RH a uma cota), outro critério: Nyman–Beurling/Báez-Duarte e Bohr–Landau no lugar do critério unilateral de Landau/Suzuki"
+  },
+  {
+   "passo": 4,
+   "grh_lean": {
+    "teorema": "eventually_abs_primeRemainder_le (teorema dos números primos para o resto)",
+    "arquivo": "grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean",
+    "blob": "6618aced1c8dea8422627ee688fc323a005ba96c"
+   },
+   "interno": [],
+   "situacao": "FALTA",
+   "tipo": "não usado pela rota interna (a rota de Báez-Duarte não passa por somas de primos)"
+  },
+  {
+   "passo": 5,
+   "grh_lean": {
+    "teorema": "eventually_primeRemainder_le_rpow (cota x^(−1/2+ε)) e grh",
+    "arquivo": "grh/src/New/Reduction/OneSidedBound.lean",
+    "blob": "99e5240de112527b739068b692e5007720d310c1"
+   },
+   "interno": [
+    {
+     "teorema": "O1m: Tendsto DN atTop (𝓝 0)",
+     "estado": "OPEN_MATH",
+     "nota": "é a entrada equivalente a RH na rota interna; premissa aberta mais citada: UniformLogBound (DN_tendsto_zero, -m-core-mathematical-core main ff9c31d, Formalization/Riemann/RecoveredResidual.lean)"
+    }
+   ],
+   "situacao": "FALTA",
+   "tipo": "é o próprio conteúdo de RH: a rota interna para aqui"
+  },
+  {
+   "passo": 6,
+   "grh_lean": {
+    "teorema": "Teoremas A, B, C e star_inequality (levantamentos theta, segundo momento, determinante)",
+    "arquivo": "grh/src/New/Reduction/ShortAndEnough.lean, New/Determinant/Twist/LongForms.lean, New/Reduction/MainInequality.lean",
+    "blob": "5cdf6a9a61c2 / bc473640e088 / 97f83ab52b2f"
+   },
+   "interno": [],
+   "situacao": "FALTA",
+   "tipo": "nenhuma declaração interna sobre levantamentos theta, séries de Poincaré, seesaw ou grupos unitários (busca em 12 repositórios)"
+  },
+  {
+   "passo": 7,
+   "grh_lean": {
+    "teorema": "Lib: corpos de classe, representações de Galois, variedades de Shimura, Siegel–Weil, Hodge p-ádico (495 arquivos)",
+    "arquivo": "grh/src/Lib/",
+    "blob": "várias"
+   },
+   "interno": [],
+   "situacao": "FALTA",
+   "tipo": "teoria de base ausente do ecossistema e, em boa parte, da Mathlib"
+  }
+ ],
+ "resumo": {
+  "COMPLETO": 1,
+  "COMPLETO_COMO_REFORMULACAO": 1,
+  "COMPLETO_POR_CRITERIO_DIFERENTE": 1,
+  "FALTA": 4
+ }
+}

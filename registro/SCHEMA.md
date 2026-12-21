@@ -21,6 +21,8 @@ python3 -I atk-kernel/mcnf/registro_unico.py --composicao atk-kernel/mcnf/execuc
 | `BLOCKERS.json` | impedimentos e quem destrava | à mão |
 | `DECISION_REGISTRY.json` | decisões de método do dono do projeto | à mão |
 | `AGENT_HANDOFF.json` | onde cada agente parou e o próximo passo | à mão / agentes |
+| `PROVENANCE_RH.json` | rota do grh-lean (referência) → passo interno equivalente, com blob, commit e data | à mão, SHAs conferidos |
+| `ATRITO.json` | camada do atrito (eixo C, lote 003): tabelas dos operadores, leis, não trivialidade, atrito por obrigação e lemas candidatos | gerado por `atk-kernel/mcnf/atrito.py` |
 
 Ficam de fora deste repositório, por serem de outra natureza: orçamento, oportunidades comerciais e carreira.
 
@@ -85,3 +87,5 @@ como conjunto de obrigações abertas):
 2. Estado só sobe com resultado de kernel; a composição textual só propõe rotas.
 3. Um resultado de kernel só vale para a fonte que foi auditada (`sha256_auditado == sha256_atual`).
 4. Circularidade é checada no grafo de declarações, não no de problemas (decisão DC-008).
+5. A camada do atrito é separada do critério de fechamento: candidato gerado pelo atrito é hipótese de trabalho e
+   só muda de estado com aceitação do kernel.
