@@ -317,3 +317,11 @@ namespace ATK.XiTP
   rw [toeplitz_three_normalized_identity]
   exact sub_nonneg
 end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem toeplitz_three_matrix_det (a b c d e : ℝ) :
+    Matrix.det (!![c, b, a; d, c, b; e, d, c] : Matrix (Fin 3) (Fin 3) ℝ) =
+      c^3-2*b*c*d+b^2*e+a*d^2-a*c*e := by
+  rw [Matrix.det_fin_three]
+  simp <;> ring
+end ATK.XiTP
