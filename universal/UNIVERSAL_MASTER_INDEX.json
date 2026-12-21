@@ -10379,5 +10379,14 @@
       },
       "status": "SOURCE_READ_NOT_SEMANTICALLY_REVALIDATED"
     }
+  },
+  "terminal_source_routes": {
+    "RH": {
+      "path": "atk-kernel/ATK/Terminal/RH.lean",
+      "commit": "54bf0c9b71a22ba59559166e9f2010f1551307db",
+      "blob": "c2e0fe7d81a01731470a378eb9a9453e52724f25",
+      "source_text": "import ATK.FinalRoot\nimport ATK.NecessidadeRH\nimport Main\n\n/-!\n# Portão terminal de RH\n\nInstancia o modelo `terminal-templates/RH.lean.tpl` com a prova externa\n`lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207` (Lean v4.35.0, Mathlib `56a00585`),\ncujo módulo `Main` prova `riemannHypothesis : RiemannHypothesis` no namespace raiz, com o\n`RiemannHypothesis` da própria Mathlib.\n\n* `produtor`: `D_N → 0` (O1m), pela direção da necessidade de `ATK.NecessidadeRH.rh_iff_DN`.\n* `terminal`: o enunciado oficial, pela direção da suficiência (B1, Báez-Duarte).\n\nO caminho RH → `D_N → 0` → RH não acrescenta matemática: serve para o portão ter a forma\nregistrada em `scripts/terminal_gates.json` (produtor `D_N → 0`, equivalência `rh_iff_DN`).\nClasse: consequência.\n\nInstalação: `python3 scripts/instalar_portao.py RH`. O instalador compila, confere\n`#print axioms` ⊆ {propext, Classical.choice, Quot.sound} e o tipo elaborado; só então\nacrescenta o `import` em `ATK.lean` e os teoremas em `scripts/expected_theorems.txt`.\nEste arquivo NÃO altera `OPEN_MATH`/`CLOSED_MATH`: isso é recalculado pelo CI.\n-/\n\nnamespace ATK.Terminal.RH\n\ntheorem produtor : Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) :=\n  ATK.NecessidadeRH.rh_iff_DN.mp _root_.riemannHypothesis\n\ntheorem terminal : RiemannHypothesis := ATK.NecessidadeRH.rh_iff_DN.mpr produtor\n\nend ATK.Terminal.RH\n\n#print axioms ATK.Terminal.RH.produtor\n#print axioms ATK.Terminal.RH.terminal\n",
+      "status": "SOURCE_RECOVERED_NOT_TERMINAL_PROOF"
+    }
   }
 }
