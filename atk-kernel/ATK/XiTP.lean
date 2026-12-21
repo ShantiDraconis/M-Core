@@ -272,3 +272,18 @@ namespace ATK.XiTP
   nlinarith only [h₁, h₂]
 
 end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem minor_three_square_identity (a b c d : ℝ) :
+    b*(b^3-2*a*b*c+a^2*d) = (b^2-a*c)^2+a^2*(b*d-c^2) := by ring
+ theorem minor_three_nonneg_iff (a b c d : ℝ) (hb : 0 < b) :
+    0 ≤ b^3-2*a*b*c+a^2*d ↔ a^2*(c^2-b*d) ≤ (b^2-a*c)^2 := by
+  have h := minor_three_square_identity a b c d
+  constructor
+  · intro hp
+    have hm := mul_nonneg (le_of_lt hb) hp
+    nlinarith only [h, hm]
+  · intro hp
+    have hm : 0 ≤ b*(b^3-2*a*b*c+a^2*d) := by nlinarith only [h, hp]
+    exact nonneg_of_mul_nonneg_right hm hb
+end ATK.XiTP
