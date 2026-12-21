@@ -23,6 +23,8 @@ python3 -I atk-kernel/mcnf/registro_unico.py --composicao atk-kernel/mcnf/execuc
 | `AGENT_HANDOFF.json` | onde cada agente parou e o próximo passo | à mão / agentes |
 | `PROVENANCE_RH.json` | rota do grh-lean (referência) → passo interno equivalente, com blob, commit e data | à mão, SHAs conferidos |
 | `ATRITO.json` | camada do atrito (eixo C, lote 003): tabelas dos operadores, leis, não trivialidade, atrito por obrigação e lemas candidatos | gerado por `atk-kernel/mcnf/atrito.py` |
+| `RAILWAY_BUILDS_BRUTOS.json` | linhas `Built ATK.X` dos logs do Railway (30 dias), por implantação, serviço e commit | lido dos logs, sem edição |
+| `RAILWAY_KERNEL_EVIDENCE.json` | por módulo: `COMPILADO_NO_KERNEL` quando o build vale para a fonte atual (pins, fonte e fecho de imports idênticos), e a lista do delta já compilada | gerado por `atk-kernel/mcnf/evidencia_railway.py` |
 
 Ficam de fora deste repositório, por serem de outra natureza: orçamento, oportunidades comerciais e carreira.
 
@@ -87,5 +89,7 @@ como conjunto de obrigações abertas):
 2. Estado só sobe com resultado de kernel; a composição textual só propõe rotas.
 3. Um resultado de kernel só vale para a fonte que foi auditada (`sha256_auditado == sha256_atual`).
 4. Circularidade é checada no grafo de declarações, não no de problemas (decisão DC-008).
-5. A camada do atrito é separada do critério de fechamento: candidato gerado pelo atrito é hipótese de trabalho e
+5. `COMPILADO_NO_KERNEL` (evidência do Railway) tira o módulo do build, mas não é `VERIFIED`: falta o `#print axioms`
+   por teorema gravado. Nenhum estado de obrigação sobe só por ele.
+6. A camada do atrito é separada do critério de fechamento: candidato gerado pelo atrito é hipótese de trabalho e
    só muda de estado com aceitação do kernel.

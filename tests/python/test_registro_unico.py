@@ -39,3 +39,14 @@ def test_estados_e_kernel():
     assert g["FINAL_ROOT"]["CLOSED_MATH"]["estado"] != "CLOSED_MATH" or g["FINAL_ROOT"]["CLOSED_MATH"]["portao_existe"]
     v = g["FINAL_ROOT"]["condicoes_VERIFIED_INDEX"]
     assert len(v) == 7
+
+
+def test_evidencia_railway_sem_nulos_e_separada_de_verified():
+    for n in ("RAILWAY_BUILDS_BRUTOS.json", "RAILWAY_KERNEL_EVIDENCE.json"):
+        assert not nulos(carregar(n)), n
+    ev = carregar("RAILWAY_KERNEL_EVIDENCE.json")
+    estados = {i["estado"] for i in ev["modulos"]}
+    assert "VERIFIED" not in estados and "CLOSED_MATH" not in estados
+    for i in ev["modulos"]:
+        if i["estado"] == "COMPILADO_NO_KERNEL":
+            assert i["evidencia"]["commit"] and i["evidencia"]["implantacao"]
