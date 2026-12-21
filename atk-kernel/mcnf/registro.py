@@ -61,7 +61,13 @@ def main(estado):
     os.makedirs(os.path.join(estado, "registro"), exist_ok=True)
     try:
         uso = shutil.disk_usage(estado)
-        g["volume"] = {"livre_mb": uso.free // 2**20, "total_mb": uso.total // 2**20}
+        pct = round(100 * (uso.total - uso.free) / uso.total) if uso.total else 0
+        g["volume"] = {"livre_mb": uso.free // 2**20, "total_mb": uso.total // 2**20, "uso_pct": pct}
+        if pct >= int(os.environ.get("MCORE_VOLUME_ALERTA_PCT", "80")):
+            # Alerta, não ação: aumentar o volume custa dinheiro e é decisão do usuário.
+            print("SHANTI_VOLUME_ALERTA " + json.dumps({"uso_pct": pct, "livre_mb": uso.free // 2**20,
+                                                        "acao": "decidir: aumentar o volume ou reduzir historico/censo"}))
+            g.setdefault("alertas", []).append(f"volume em {pct}%")
     except OSError:
         pass
     destino = os.path.join(estado, "registro", "GLOBAL_STATE.json")
@@ -81,7 +87,9 @@ def main(estado):
                                 "lotes": g.get("lotes_manuais"), "volume": g.get("volume")}, ensure_ascii=False) + "\n")
             h.flush()
             os.fsync(h.fileno())
-    print("SHANTI_REGISTRO " + json.dumps({"auditor": g.get("auditor_kernel"), "lotes": lotes,
+    fr = (g.get("convergencia") or {}).get("FINAL_ROOT_real") or {}
+    print("SHANTI_REGISTRO " + json.dumps({"auditor": g.get("auditor_kernel"), "lotes": lotes, "volume": g.get("volume"),
+                                           "FINAL_ROOT_real": {k: fr.get(k) for k in ("fechadas", "habitado", "sem_registro")} if fr else None,
                                            "composicao": g.get("composicao_textual"),
                                            "testemunha_FINAL_ROOT": False}, ensure_ascii=False))
 
