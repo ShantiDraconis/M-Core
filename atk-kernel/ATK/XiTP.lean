@@ -366,3 +366,13 @@ namespace ATK.XiTP
   rw [toeplitz_three_matrix_det]
   norm_num
 end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem strict_logconcavity_not_sufficient_three :
+    ∃ a b c d e : ℝ, 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ 0 < e ∧
+      a*c < b^2 ∧ b*d < c^2 ∧ c*e < d^2 ∧
+      Matrix.det (!![c, b, a; d, c, b; e, d, c] : Matrix (Fin 3) (Fin 3) ℝ) < 0 := by
+  refine ⟨1, 4, 8, 15, 20, ?_⟩
+  rw [toeplitz_three_matrix_det]
+  norm_num
+end ATK.XiTP
