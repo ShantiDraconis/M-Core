@@ -12,7 +12,8 @@ O diretor (`shanti_director.mjs`) monta os pacotes de trabalho do time; até aqu
 
 ## Variáveis do serviço
 
-Cada pacote vai para um provedor, em rodízio pela ordem do pacote na fila.
+Cada pacote vai para um provedor, em rodízio pela ordem do pacote na fila. Só entram no rodízio os provedores cuja
+credencial está configurada; os demais da lista são pulados até a credencial existir.
 
 | variável | padrão | para quê |
 |---|---|---|
@@ -35,6 +36,12 @@ As chaves são postas no painel do Railway pelo dono da conta, nunca no código.
 
 Com o ciclo contínuo nos padrões, o teto é de 4 ciclos × 5 pacotes = 20 chamadas por dia, cada uma com no máximo
 6000 tokens de saída; a fila gira e passa pelas 136 tarefas em cerca de 7 dias.
+
+## Prova e refutação
+
+Cada agente ataca a obrigação do pacote nos dois sentidos: tenta a prova e também a refutação (contraexemplo ou
+derivação da negação). O verificador põe o que passa no kernel no lado pró (prova) ou contra (refutação/contraexemplo);
+os dois lados juntos no mesmo modelo dão o estado coexistente, que é relatado como possível inconsistência.
 
 ## Lotes manuais
 

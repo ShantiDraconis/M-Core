@@ -41,6 +41,9 @@ Execute as tarefas do pacote seguindo o contrato e a política de evidência del
 6. Código Lean, se houver: arquivo completo para Lean 4.35.0 com Mathlib (pode usar \`import Mathlib\`), sem sorry, admit,
    axiom, native_decide, implemented_by ou extern; declarações dentro de \`namespace ShantiDraconis.Trabalho\`; e ao final
    um \`#print axioms\` para cada teorema. Código que não compila será recusado; não proponha o que não verificou mentalmente.
+7. Ataque nos dois sentidos: para a obrigação do pacote, tente a PROVA e também a REFUTAÇÃO (contraexemplo ou
+   derivação da negação). Diga qual lado avançou. Se os dois lados avançarem no mesmo modelo, relate como possível
+   inconsistência (estado coexistente), nunca como fechamento.
 Responda SOMENTE com um objeto JSON, sem texto fora dele, com as chaves:
 {"papel": str, "tarefas": [ids], "proposicao": str, "tipo": "prova"|"inferencia_aberta"|"refutacao"|"contraexemplo"|"sem_progresso",
  "argumento": str, "primeira_inferencia_aberta": str, "dependencias": [str], "literatura": [str], "lean": str, "verificacao_feita": str}`;
@@ -109,10 +112,23 @@ function extrairJson(texto) {
   return {tipo: 'sem_progresso', erro: 'resposta não-JSON', bruto: texto.slice(0, 20000)};
 }
 
+// Um provedor só entra no rodízio se a credencial dele estiver configurada no serviço.
+function disponivel(p) {
+  const e = process.env;
+  if (p === 'mock') return true;
+  if (p === 'claude-code') return !!e.CLAUDE_CODE_OAUTH_TOKEN;
+  if (p === 'anthropic') return !!e.ANTHROPIC_API_KEY;
+  if (p === 'openai') return !!(e.OPENAI_API_KEY && (e.OPENAI_MODEL || e.MCORE_MODEL));
+  if (p === 'compat') return !!(e.COMPAT_API_KEY && e.COMPAT_BASE_URL && e.COMPAT_MODEL);
+  return false;
+}
+
 async function main() {
   const pacote = JSON.parse(readFileSync(0, 'utf8'));
   const ordem = Number.isInteger(pacote.ordem) ? pacote.ordem : 0;
-  const provider = providers[ordem % providers.length];
+  const ativos = providers.filter(disponivel);
+  if (!ativos.length) throw Error('nenhum provedor com credencial configurada entre: ' + providers.join(', '));
+  const provider = ativos[ordem % ativos.length];
   const usuario = 'Pacote do diretor (JSON):\n' + JSON.stringify(pacote);
   let saida;
   if (provider === 'mock') saida = {...mock(pacote), model: 'mock'};
