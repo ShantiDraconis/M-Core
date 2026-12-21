@@ -54,7 +54,8 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
-          lake build 2>&1 | tee reports/build.log
+          # alvo padrão (ATK, sem a GRH externa) + os módulos que nenhum alvo compilava (ATKExtra)
+          lake build ATK ATKExtra 2>&1 | tee reports/build.log
 
       - name: "Auditoria por arquivo (kernel + #print axioms)"
         shell: bash
@@ -62,7 +63,9 @@ jobs:
           : > reports/file_status.txt
           # auditoria em paralelo (4 processos): cada arquivo é reverificado pelo kernel com #print axioms
           shopt -s nullglob
-          arquivos=(ATK/*.lean ATK/Conditional/*.lean ATK/Terminal/*.lean ATK/Cert/*.lean ATK/ZeroClasses/*.lean)
+          # todos os módulos ATK, menos os que importam a prova externa (ATKExterno.lean)
+          mapfile -t externos < <(sed -n 's/^import \(.*\)$/\1/p' ATKExterno.lean | sed 's|\.|/|g; s|$|.lean|')
+          mapfile -t arquivos < <(find ATK -name '*.lean' | sort | grep -vxF -f <(printf '%s\n' "${externos[@]}"))
           printf '%s\n' "${arquivos[@]}" \
             | xargs -P 4 -I{} bash -c 'f="{}"; m=${f#ATK/}; m=${m%.lean}; m=${m//\//_};
                 if lake env lean "$f" > "reports/audit_${m}.log" 2>&1; then echo "$f OK"; else echo "$f FAIL"; fi' \
