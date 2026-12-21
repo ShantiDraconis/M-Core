@@ -33,6 +33,15 @@
       "id": "RH",
       "statement": "RiemannHypothesis",
       "status": "OPEN_MATH"
+    },
+    {
+      "id": "RH_MINOR3_POS_GAP",
+      "declaration": "ATK.XiTP.minor_three_pos_of_gap",
+      "file": "atk-kernel/ATK/XiTP.lean",
+      "status": "KERNEL_PENDING",
+      "source_commit": "8d855e4f9f97660a102489b2bc47cdb4d7910d9e",
+      "condition": "a>0, b>0, d>0, 2*a*c<=b^2",
+      "conclusion": "b^3-2*a*b*c+a^2*d>0"
     }
   ],
   "edges": [
@@ -45,6 +54,11 @@
       "from": "RH_TN",
       "to": "RH",
       "kind": "existing conditional theorem ATK.XiTP.rh_de_tn"
+    },
+    {
+      "from": "RH_MINOR3_POS_GAP",
+      "to": "RH_TN",
+      "kind": "conditional scalar positivity only; coefficient applicability and arbitrary minors unproved"
     }
   ],
   "external_candidate": {
