@@ -82,6 +82,19 @@
       ],
       "status": "KERNEL_PENDING",
       "source_commit": "d3bdd14ac5b7803c2a9b59c62ba26118153fb1a2"
+    },
+    {
+      "id": "RH_MATRIX3",
+      "declarations": [
+        "ATK.XiTP.toeplitz_three_matrix_det",
+        "ATK.XiTP.toeplitz_three_matrix_nonneg"
+      ],
+      "status": "KERNEL_PENDING",
+      "source_commits": [
+        "744b636a6dc091f96a1aea1916211aa337afdbc8",
+        "b8a2d90baf80e8332a6eb0f9d3bd11adadb71de3"
+      ],
+      "limitation": "Explicit matrix determinant and conditional positivity; actual Xi coefficient conditions and universal minors remain open."
     }
   ],
   "edges": [
@@ -109,6 +122,16 @@
       "from": "RH_TOEPLITZ3_FULL",
       "to": "RH_TN",
       "kind": "partial algebraic reduction, not implication"
+    },
+    {
+      "from": "RH_TOEPLITZ3_FULL",
+      "to": "RH_MATRIX3",
+      "kind": "polynomial to explicit matrix transfer"
+    },
+    {
+      "from": "RH_MATRIX3",
+      "to": "RH_TN",
+      "kind": "partial conditional result only"
     }
   ],
   "external_candidate": {
