@@ -82,9 +82,11 @@ const r=require(process.argv[1]);
 const linhas=Object.fromEntries(Object.entries(r.por_linha).map(([l,x])=>[l,{fecha:x.fecha,sem_prova_externa:x.fecha_sem_prova_externa,
  cadeias:x.cadeias.map(c=>c.por.teorema+(c.externa?" (externa)":"")),
  pecas:(x.pecas_estabelecidas||[]).map(p=>p.papel.join("+")+":"+p.alvo.slice(0,40)+(p.externa?" (externa)":"")),rotas:x.rotas_restantes,
- faltam:x.premissas_abertas_mais_frequentes.slice(0,3).map(([p,n])=>p.slice(0,60)+" x"+n)}]));
+ faltam:x.premissas_abertas_mais_frequentes.slice(0,3).map(([p,n])=>p.slice(0,60)+" x"+n),
+ vacuo:x.fecha_vacuo_por_False,folhas:(x.folhas||[]).slice(0,6)}]));
 console.log("SHANTI_FECHAMENTO_SUMMARY "+JSON.stringify({implicacoes:r.implicacoes,teoremas_sem_hipoteses:r.teoremas_sem_hipoteses,
- estabelecidos_por_composicao:r.estabelecidos_por_composicao,False_estabelecido:r.inconsistencia.False_estabelecido,linhas,
+ estabelecidos_por_composicao:r.estabelecidos_por_composicao,False_estabelecido:r.inconsistencia.False_estabelecido,
+ False_folhas:r.inconsistencia.folhas,filtros:r.filtros,linhas,
  certificado_emitido:r.certificado_emitido}));' "$OUT/fechamento-$STAMP.json" || echo "SHANTI_FECHAMENTO_SUMMARY_FAILED"
   echo "SHANTI_FECHAMENTO_EXIT rc=$rf out=$OUT/fechamento-$STAMP.json"
   [ "$rc" -ne 0 ] || rc=$rf
