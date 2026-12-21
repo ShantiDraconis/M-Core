@@ -141,6 +141,10 @@ import ATK.RHCaptureAlgebra
 import ATK.RHEnergyAlgebra
 import ATK.RHExternalBridge
 import ATK.RHThresholdGain
+import ATK.ResidualFrontier
+import ATK.ResidualFrontierRH
+import ATK.ResidualFrontierRHPoli
+import ATK.ResidualFrontierRotas
 import ATK.ResidualModel
 import ATK.ResidualResolution
 import ATK.ResiduosExatos

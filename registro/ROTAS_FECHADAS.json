@@ -1,0 +1,362 @@
+{
+ "schema": "mcore.registro.v1/rotas_fechadas",
+ "gerado_em": "2026-12-21",
+ "congelamento": {
+  "commit": "e69ee84b9b83",
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea1",
+  "teoremas": 8920,
+  "fonte": "atk-kernel/audits/axioms.txt"
+ },
+ "regra": "uma rota termina num teorema KERNEL_OK (congelamento ou Railway) ou num resíduo aberto com nome. Ponte publicada sem formalização não é teoria fechada no kernel.",
+ "cadeia_fronteira_residual": [
+  {
+   "elo": "cobertura e conflito",
+   "rota": "ATK.ResidualFrontierRotas.coverage_disjunta -> ATK.ConflictResolution.conflict_theorem",
+   "fecha_em": "ATK.ConflictResolution (compilado no mcore-lean-audit, commit ef4ec3f9, 21/12)",
+   "novo": {
+    "teorema": "ATK.ResidualFrontierRotas.coverage_disjunta",
+    "diz": "¬(A ∧ B)",
+    "estado": "PENDENTE_KERNEL",
+    "onde": "PR #250"
+   }
+  },
+  {
+   "elo": "eliminação por polaridade",
+   "rota": "Or.resolve_right / Or.resolve_left (Lean core)",
+   "fecha_em": "Lean core",
+   "novo": {
+    "teorema": "ATK.ResidualFrontierRotas.eliminate_negative_core",
+    "diz": "P de A ∨ B, ¬B, A → P",
+    "estado": "PENDENTE_KERNEL",
+    "onde": "PR #250"
+   }
+  },
+  {
+   "elo": "energia positiva",
+   "rota": "ATK.ResidualFrontierRotas.energia_zero_iff -> Finset.sum_eq_zero_iff_of_nonneg",
+   "fecha_em": "Mathlib",
+   "novo": {
+    "teorema": "ATK.ResidualFrontierRotas.energia_zero_iff",
+    "diz": "Σ wᵢxᵢ = 0 ⟺ ∀ i, xᵢ = 0 (wᵢ > 0, xᵢ ≥ 0)",
+    "estado": "PENDENTE_KERNEL",
+    "onde": "PR #250"
+   }
+  },
+  {
+   "elo": "Schur 2×2",
+   "rota": "ATK.ResidualFrontierRotas.schur_iff_det -> Matrix.det_fin_two_of",
+   "fecha_em": "Mathlib",
+   "novo": {
+    "teorema": "ATK.ResidualFrontierRotas.schur_iff_det",
+    "diz": "d − r²/s ≥ 0 ⟺ det [[s,r],[r,d]] ≥ 0 (s > 0)",
+    "estado": "PENDENTE_KERNEL",
+    "onde": "PR #250"
+   }
+  },
+  {
+   "elo": "Schur 3×3 (Toeplitz)",
+   "rota": "ATK.XiTP.toeplitz_three_condensation",
+   "fecha_em": "ATK.XiTP (compilado no mcore-lean-audit)",
+   "novo": null
+  },
+  {
+   "elo": "matrizes completas",
+   "rota": "ATK.XiCresc.rh_iff_tn / rh_iff_menores",
+   "fecha_em": [
+    {
+     "teorema": "ATK.XiCresc.rh_iff_tn",
+     "diz": "RH ⟺ Toeplitz dos aₙ de Ξ totalmente não negativa",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.XiCrescimento",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    },
+    {
+     "teorema": "ATK.XiCresc.rh_iff_menores",
+     "diz": "RH ⟺ todos os menores de Toeplitz dos aₙ ≥ 0",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.XiCrescimento",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    }
+   ]
+  },
+  {
+   "elo": "testemunha terminal",
+   "rota": "nenhuma: o tipo é habitado para toda P com Classical.choice",
+   "novo": {
+    "teorema": "ATK.ResidualFrontierRotas.terminalWitness_nonempty",
+    "diz": "Nonempty (TerminalWitness P) para toda P",
+    "estado": "PENDENTE_KERNEL",
+    "onde": "PR #250"
+   },
+   "consequencia": "ClosureLinks.TerminalWitness e UniversalResolution.JointResolution também são habitados para qualquer família; certificado = teorema com lado literal (Lado P true / Lado P false)"
+  },
+  {
+   "elo": "integrais exatas",
+   "rota": "ATK.XiCresc.gXi_eq_HPhi (Ξ como integral de Φ) e crescimento_B",
+   "fecha_em": [
+    {
+     "teorema": "ATK.XiCresc.gXi_eq_HPhi",
+     "diz": "ξ(1/2+iz) = 2∫₀^∞ Φ(u) cos(zu) du",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.XiCrescimento",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    },
+    {
+     "teorema": "ATK.XiCresc.crescimento_B",
+     "diz": "‖B(w)‖ ≤ 320·exp(320‖w‖^{3/4})",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.XiCrescimento",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    }
+   ]
+  }
+ ],
+ "problemas": {
+  "RH": {
+   "fechado": [
+    {
+     "teorema": "ATK.NecessidadeRH.rh_iff_DN",
+     "diz": "RH ⟺ D_N → 0 (Báez-Duarte), sem pontes",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.NecessidadeRH",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    },
+    {
+     "teorema": "ATK.XiCresc.rh_iff_tn",
+     "diz": "RH ⟺ PF∞ dos aₙ de Ξ (Hadamard gênero 0 + Edrei)",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.XiCrescimento",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    },
+    {
+     "teorema": "ATK.XiCresc.rh_iff_genero0",
+     "diz": "RH ⟺ B(w) = a₀∏(1+αⱼw), αⱼ ≥ 0, Σαⱼ < ∞",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.XiCrescimento",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    },
+    {
+     "teorema": "ATK.Hadamard.hadamard_tn",
+     "diz": "zeros reais negativos + crescimento ⇒ TN",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.HadamardGenero0",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    },
+    {
+     "teorema": "ATK.Edrei.edrei_inteira",
+     "diz": "TN ⇒ zeros reais negativos",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.EdreiInteira",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    },
+    {
+     "teorema": "ATK.ToeplitzTN.tn_de_raizes",
+     "diz": "ASW (⇐) para polinômios",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.ToeplitzTN",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    }
+   ],
+   "novo": [
+    {
+     "teorema": "ATK.ResidualFrontierRH.menor3_de_rh",
+     "diz": "RH ⇒ D₃(n) ≥ 0 ∀ n",
+     "estado": "PENDENTE_KERNEL",
+     "onde": "PR #250"
+    },
+    {
+     "teorema": "ATK.ResidualFrontierRH.cD3_poli_de_rh",
+     "diz": "RH ⇒ (c²−bd)²−(b²−ac)(d²−ce) ≥ 0 ∀ n",
+     "estado": "PENDENTE_KERNEL",
+     "onde": "PR #250"
+    }
+   ],
+   "residuo": "O1: TN dos aₙ (equivalente a RH). cD₃ ≥ 0 ∀ n é condição necessária, não suficiente."
+  },
+  "Beal": {
+   "fechado": [
+    {
+     "teorema": "ATK.FermatRegular.flt_primo_regular",
+     "diz": "FLT para primos regulares",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.FermatRegular",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    },
+    {
+     "teorema": "ATK.GermainLegendre.germain",
+     "diz": "caso I de Sophie Germain",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.GermainLegendre",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    },
+    {
+     "teorema": "ATK.DarmonMerelSeis.darmonMerel_iff_reduzido",
+     "diz": "Darmon–Merel n = 6 reduzido via FLT(3)",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.DarmonMerelSeis",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    },
+    {
+     "teorema": "ATK.BealFermatRegular.beal_igual_cinco",
+     "diz": "Beal com expoentes iguais a 5",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.BealFermatRegular",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    }
+   ],
+   "residuo": "O2 (resíduo de descida); pontes B2 (FLT geral, Wiles–Taylor) e B8 (Darmon–Merel geral) não formalizadas"
+  },
+  "NS": {
+   "fechado": [
+    {
+     "teorema": "ATK.LigacaoNS.clayA_iff",
+     "diz": "modelo genuíno em ℝ³ (L1)",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.LigacaoNS",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    },
+    {
+     "teorema": "ATK.NSReducao.b3_de_classe",
+     "diz": "B3 ⟸ existência local, unicidade fraca–forte, continuação, energia",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.NSReducao",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    },
+    {
+     "teorema": "ATK.NSExplosao.taxa_leray",
+     "diz": "taxa de Leray a partir da desigualdade cúbica",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.NSExplosao",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    },
+    {
+     "teorema": "ATK.Termos.NS.refutacao_iff",
+     "diz": "forma exata da refutação",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.Termos",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    }
+   ],
+   "novo": [
+    {
+     "teorema": "ATK.Correcao_20261012.ns_19_false",
+     "diz": "rota G5 S ≤ θνz + C·y² refutada por escala",
+     "estado": "PENDENTE_KERNEL",
+     "onde": "PR #249, lote 11"
+    }
+   ],
+   "residuo": "O3: y′ ≤ −a·y + b·y³ a partir de NS sem b·M² < a; os quatro enunciados de NSReducao"
+  },
+  "PNP": {
+   "fechado": [
+    {
+     "teorema": "ATK.CookLevinNP.cookLevin",
+     "diz": "Cook–Levin (B4)",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.CookLevinNP",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    },
+    {
+     "teorema": "ATK.ModeloPNP.fiel",
+     "diz": "modelo sobre Turing.FinTM2 (L2)",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.ModeloPNP",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    }
+   ],
+   "residuo": "O4: cota superpolinomial para SAT"
+  },
+  "Hodge": {
+   "fechado": [
+    {
+     "teorema": "ATK.HodgeFiltracao.isHodgeClass_iff_filtracao",
+     "diz": "metade linear de B5",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.HodgeFiltracao",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    }
+   ],
+   "residuo": "L3 (cohomologia de Hodge de variedades projetivas: não existe na Mathlib), B5, O5"
+  },
+  "BSD": {
+   "fechado": [
+    {
+     "teorema": "ATK.MordellWeilGeral.mordellWeil",
+     "diz": "Mordell–Weil",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.MordellWeilGeral",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    },
+    {
+     "teorema": "ATK.LigacaoBSDMW.posto_iff_mod",
+     "diz": "posto, dada Modularidade",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.LigacaoBSDMW",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    },
+    {
+     "teorema": "ATK.PonteModularCurva32.ponteModular_curva32",
+     "diz": "modularidade de y² = x³ − x (P1)",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.PonteModularCurva32",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    },
+    {
+     "teorema": "ATK.PonteFatoresCurva32.cotaCoef_curva32",
+     "diz": "|aₙ| ≤ n para y² = x³ − x (P2)",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.PonteFatoresCurva32",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    }
+   ],
+   "residuo": "Modularidade geral (Wiles/BCDT), B6 (Gross–Zagier–Kolyvagin), O6, O7"
+  },
+  "YM": {
+   "fechado": [
+    {
+     "teorema": "ATK.OSLacuna.lacuna_de_decaimento",
+     "diz": "decaimento exponencial ⇒ lacuna (OS, forma temporal)",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.OSLacuna",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    },
+    {
+     "teorema": "ATK.YMReconstrucao.lacuna_igual_taxa",
+     "diz": "miniatura 2D",
+     "estado": "KERNEL_OK_CONGELAMENTO",
+     "axiomas": "propext, Classical.choice, Quot.sound",
+     "modulo": "ATK.YMReconstrucao",
+     "fonte": "CONGELADO_MESMA_FONTE"
+    }
+   ],
+   "residuo": "L5 (campos de calibre), boosts de Lorentz em B7, O8"
+  }
+ }
+}

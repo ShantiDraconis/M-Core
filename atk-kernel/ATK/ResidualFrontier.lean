@@ -1,5 +1,14 @@
 import Mathlib
-import ATK.Coexistence
+
+/-!
+# ATK — fronteira residual: cobertura, eliminação, energia positiva, Schur e testemunhas
+
+Rotas até teorias já fechadas (Mathlib e módulos ATK auditados): `ATK.ResidualFrontierRotas`.
+Aplicação na linha RH (menores de Toeplitz dos coeficientes de `Ξ`): `ATK.ResidualFrontierRH`.
+
+`TerminalWitness P` é habitado para toda `P` com `Classical.choice`
+(`ATK.ResidualFrontierRotas.terminalWitness_nonempty`): um termo desse tipo não certifica nada.
+-/
 
 namespace ATK.ResidualFrontier
 
@@ -46,7 +55,7 @@ theorem two_energy_zero (x y a b : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y)
 theorem schur_step (d r s : ℝ) (hs : 0 < s) (h : r^2 ≤ s*d) :
     0 ≤ d-r^2/s ∧ d-r^2/s ≤ d := by
   constructor
-  · have hh : r^2/s ≤ d := (div_le_iff₀ hs).2 h
+  · have hh : r^2/s ≤ d := (div_le_iff₀ hs).2 (by linarith [mul_comm s d])
     linarith
   · have hh : 0 ≤ r^2/s := div_nonneg (sq_nonneg r) hs.le
     linarith
