@@ -59,12 +59,17 @@ def main(estado):
         g["lotes_manuais"] = lotes
     g["FINAL_ROOT"]["testemunha_construida"] = False
     os.makedirs(os.path.join(estado, "registro"), exist_ok=True)
-    json.dump(g, open(os.path.join(estado, "registro", "GLOBAL_STATE.json"), "w"), ensure_ascii=False, indent=1)
     try:
         uso = shutil.disk_usage(estado)
         g["volume"] = {"livre_mb": uso.free // 2**20, "total_mb": uso.total // 2**20}
     except OSError:
         pass
+    destino = os.path.join(estado, "registro", "GLOBAL_STATE.json")
+    with open(destino + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(g, f, ensure_ascii=False, indent=1)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(destino + ".tmp", destino)
     if "--historico" in sys.argv:
         # Uma linha por ciclo, para sempre: o estado de cada execução fica preservado.
         with open(os.path.join(estado, "registro", "historico.jsonl"), "a") as h:
@@ -74,6 +79,8 @@ def main(estado):
                                 "lacunas": {l["id"]: l["V/F/C/N"] for l in g.get("lacunas", [])},
                                 "composicao": g.get("composicao_textual"), "convergencia": g.get("convergencia"),
                                 "lotes": g.get("lotes_manuais"), "volume": g.get("volume")}, ensure_ascii=False) + "\n")
+            h.flush()
+            os.fsync(h.fileno())
     print("SHANTI_REGISTRO " + json.dumps({"auditor": g.get("auditor_kernel"), "lotes": lotes,
                                            "composicao": g.get("composicao_textual"),
                                            "testemunha_FINAL_ROOT": False}, ensure_ascii=False))
