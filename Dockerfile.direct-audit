@@ -23,4 +23,5 @@ RUN printf 'import ATK.ResiduosExatos\n#print axioms ATK.ResiduosExatos.hodge_if
 RUN lake build ATK.ConflictResolution > /tmp/conflict-axioms.log 2>&1 && cat /tmp/conflict-axioms.log && ! grep -q sorryAx /tmp/conflict-axioms.log
 RUN lake build ATK.EvidenciaCertificados
 RUN printf 'import ATK.EvidenciaCertificados\n#print axioms ATK.EvidenciaCertificados.nunca_ambos\n#print axioms ATK.EvidenciaCertificados.acumulo_concorda\n#print axioms ATK.EvidenciaCertificados.final_de_certificado\n' > AuditEvidencia.lean && lake env lean AuditEvidencia.lean > /tmp/evidencia-axioms.log && cat /tmp/evidencia-axioms.log && ! grep -q sorryAx /tmp/evidencia-axioms.log
-CMD ["cat", "/tmp/xi-axioms.log", "/tmp/closure-axioms.log", "/tmp/polarity-axioms.log", "/tmp/residual-axioms.log", "/tmp/universal-resolution-axioms.log", "/tmp/residuos-axioms.log", "/tmp/conflict-axioms.log", "/tmp/evidencia-axioms.log"]
+RUN lake build ATK.SpectralCoexistence && lake env lean ATK/SpectralCoexistence.lean > /tmp/spectral-axioms.log && cat /tmp/spectral-axioms.log && ! grep -q sorryAx /tmp/spectral-axioms.log
+CMD ["cat", "/tmp/xi-axioms.log", "/tmp/closure-axioms.log", "/tmp/polarity-axioms.log", "/tmp/residual-axioms.log", "/tmp/universal-resolution-axioms.log", "/tmp/residuos-axioms.log", "/tmp/conflict-axioms.log", "/tmp/evidencia-axioms.log", "/tmp/spectral-axioms.log"]
