@@ -9,5 +9,5 @@ COPY atk-kernel /src/atk-kernel
 WORKDIR /src/atk-kernel
 RUN lake exe cache get
 RUN lake build ATK.XiTP
-RUN printf 'import ATK.XiTP\n#print axioms ATK.XiTP.contiguous_minor_three_polynomial\n' > AuditXiTP.lean && lake env lean AuditXiTP.lean > /tmp/xi-axioms.log && cat /tmp/xi-axioms.log && ! grep -q sorryAx /tmp/xi-axioms.log
+RUN printf 'import ATK.XiTP\n#print axioms ATK.XiTP.contiguous_minor_three_polynomial\n#print axioms ATK.XiTP.minor_three_pos_of_gap\n' > AuditXiTP.lean && lake env lean AuditXiTP.lean > /tmp/xi-axioms.log && cat /tmp/xi-axioms.log && ! grep -q sorryAx /tmp/xi-axioms.log
 CMD ["cat", "/tmp/xi-axioms.log"]
