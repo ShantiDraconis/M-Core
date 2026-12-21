@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p audit-direct
-for module in FinalRootDirect FinalRootDirectV2 DirectConvergence StructuralWitness AxiomaticRoot RouteEmergence ProofFrontier FrontierComposition DependencyNormalization; do
+for module in FinalRootDirect FinalRootDirectV2 DirectConvergence StructuralWitness AxiomaticRoot RouteEmergence ProofFrontier FrontierComposition DependencyNormalization NormalizedWitness; do
   echo "AUDIT_START ATK.$module"
   lake build "ATK.$module" 2>&1 | tee "audit-direct/$module.build.log"
   lake env lean "ATK/$module.lean" 2>&1 | tee "audit-direct/$module.axioms.log"
