@@ -1,9 +1,11 @@
-import Mathlib
+import ATK.FinalRootDirectV2
 namespace ATK.AxiomaticRoot
-variable (Index : Type) (Verified : Index → Prop)
-axiom rootExistence : ∃ i : Index, Verified i
-noncomputable def witness : { i : Index // Verified i } :=
-  ⟨Classical.choose (rootExistence Index Verified),
-   Classical.choose_spec (rootExistence Index Verified)⟩
+open ATK.FinalRootDirectV2
+axiom H : ATK.Conditional.Hodge.HodgeModel.{0, 0}
+axiom Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}
+def Verified (i : Unit) : Prop := Closed H Y
+axiom rootExistence : ∃ i : Unit, Verified i
+noncomputable def witness : { i : Unit // Verified i } :=
+  ⟨Classical.choose rootExistence, Classical.choose_spec rootExistence⟩
 #print axioms witness
 end ATK.AxiomaticRoot
