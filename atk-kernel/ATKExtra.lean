@@ -147,6 +147,7 @@ import ATK.StructuralCoverage
 import ATK.StructuralUniverse
 import ATK.TransitiveDependencyGraph
 import ATK.VerifiedRootComposition
+import ATK.Veritas
 import ATK.YMFidelidade
 import ATK.YMFidelidadeTestemunhas
 import ATK.YMPhysicalScale
