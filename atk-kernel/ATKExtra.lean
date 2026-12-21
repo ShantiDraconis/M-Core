@@ -1,7 +1,7 @@
 /-
   Raiz dos módulos ATK que nenhum alvo compilava (fora de ATK.lean e dos globs do workflow).
   `lake build ATKExtra` compila todos; o build padrão (`ATK`) não muda.
-  Gerado de atk-kernel/ATK (21/12/2026): módulos não alcançados por ATK.lean, menos os que importam prova externa.
+  Gerado por gate/gerar_extra.py: módulos não alcançados por ATK.lean, menos os que importam prova externa.
 -/
 import ATK.AxiomAudit
 import ATK.BSDContinuationBound
@@ -13,6 +13,7 @@ import ATK.BSDLocalFactors
 import ATK.BSDLocalPowerSeries
 import ATK.BSDRankUnconditionalBridge
 import ATK.BSDUniversalCoefficientBound
+import ATK.BealCrossSieve
 import ATK.CertificateCompatibility
 import ATK.CertificateIntegration
 import ATK.CertifiedPromotion
@@ -22,15 +23,21 @@ import ATK.Closure.ExactCoverage
 import ATK.Closure.ResidualEquivalences
 import ATK.Closure.UniversalCore
 import ATK.Closure.WeightedContraction
+import ATK.ClosureLinks
 import ATK.ConcreteIndex
 import ATK.ConcreteVerification
 import ATK.ConditionalClassification
+import ATK.ConflictResolution
 import ATK.ConsolidatedProof
 import ATK.CycleElimination
 import ATK.DeclarationRegistry
 import ATK.DependencyClosure
 import ATK.DependencyRanking
+import ATK.DirectConvergence
+import ATK.EvidenciaCertificados
 import ATK.FinalRootClayBeal
+import ATK.FinalRootDirect
+import ATK.FinalRootDirectV2
 import ATK.FinalRootReducedNine
 import ATK.FinalRootSpec
 import ATK.FinalRootSystem
@@ -122,6 +129,8 @@ import ATK.ProducerPropagation
 import ATK.ProofTermRegistry
 import ATK.R01TerminalAudit
 import ATK.RHExternalBridge
+import ATK.ResidualResolution
+import ATK.ResiduosExatos
 import ATK.SD001BSDResidualThreshold
 import ATK.SD001CompleteAudit
 import ATK.SD001DiscreteGap
@@ -143,9 +152,14 @@ import ATK.SDLogic.Unity
 import ATK.SDLogic.Zero
 import ATK.SemanticAudit
 import ATK.SemanticDependencyGraph
+import ATK.SpectralCoexistence
 import ATK.StructuralCoverage
 import ATK.StructuralUniverse
 import ATK.TransitiveDependencyGraph
+import ATK.UnifiedPolarity
+import ATK.UniversalFormalism
+import ATK.UniversalNumericTower
+import ATK.UniversalResolution
 import ATK.VerifiedRootComposition
 import ATK.Veritas
 import ATK.YMFidelidade

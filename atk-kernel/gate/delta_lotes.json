@@ -1,9 +1,9 @@
 {
  "schema": "mcore.gate.v1/lotes",
  "fonte": "gate/delta_modules.txt",
- "total": 67,
+ "total": 100,
  "regra": "ordem topológica; dependências do delta sempre antes; falha de dependência bloqueia só os dependentes",
- "dependencias_ATK_fora_do_delta": 107,
+ "dependencias_ATK_fora_do_delta": 122,
  "lotes": [
   {
    "lote": 1,
@@ -13,16 +13,24 @@
    ],
    "modulos": [
     {
-     "modulo": "ATK.FinalRootReducedNine",
-     "arquivo": "atk-kernel/ATK/FinalRootReducedNine.lean",
+     "modulo": "ATK.BealCrossSieve",
+     "arquivo": "atk-kernel/ATK/BealCrossSieve.lean",
      "profundidade": 0,
      "depende_no_delta": []
     },
     {
-     "modulo": "ATK.FinalRootSpec",
-     "arquivo": "atk-kernel/ATK/FinalRootSpec.lean",
+     "modulo": "ATK.FinalRoot",
+     "arquivo": "atk-kernel/ATK/FinalRoot.lean",
      "profundidade": 0,
      "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.FinalRootClayBeal",
+     "arquivo": "atk-kernel/ATK/FinalRootClayBeal.lean",
+     "profundidade": 0,
+     "depende_no_delta": [
+      "ATK.FinalRoot"
+     ]
     },
     {
      "modulo": "ATK.SD001CompleteAudit",
@@ -73,14 +81,8 @@
      "depende_no_delta": []
     },
     {
-     "modulo": "ATK.SemanticDependencyGraph",
-     "arquivo": "atk-kernel/ATK/SemanticDependencyGraph.lean",
-     "profundidade": 0,
-     "depende_no_delta": []
-    },
-    {
-     "modulo": "ATK.VerifiedRootComposition",
-     "arquivo": "atk-kernel/ATK/VerifiedRootComposition.lean",
+     "modulo": "ATK.SpectralCoexistence",
+     "arquivo": "atk-kernel/ATK/SpectralCoexistence.lean",
      "profundidade": 0,
      "depende_no_delta": []
     }
@@ -93,6 +95,18 @@
     0
    ],
    "modulos": [
+    {
+     "modulo": "ATK.UniversalFormalism",
+     "arquivo": "atk-kernel/ATK/UniversalFormalism.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.UniversalNumericTower",
+     "arquivo": "atk-kernel/ATK/UniversalNumericTower.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
     {
      "modulo": "ATK.Veritas",
      "arquivo": "atk-kernel/ATK/Veritas.lean",
@@ -115,7 +129,9 @@
      "modulo": "ATK.Closure.ResidualEquivalences",
      "arquivo": "atk-kernel/ATK/Closure/ResidualEquivalences.lean",
      "profundidade": 0,
-     "depende_no_delta": []
+     "depende_no_delta": [
+      "ATK.FinalRoot"
+     ]
     },
     {
      "modulo": "ATK.Closure.UniversalCore",
@@ -128,6 +144,103 @@
      "arquivo": "atk-kernel/ATK/Closure/WeightedContraction.lean",
      "profundidade": 0,
      "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.GeneratingLaws.LCA",
+     "arquivo": "atk-kernel/ATK/GeneratingLaws/LCA.lean",
+     "profundidade": 0,
+     "depende_no_delta": [
+      "ATK.FinalRoot"
+     ]
+    },
+    {
+     "modulo": "ATK.GeneratingLaws.LCDU",
+     "arquivo": "atk-kernel/ATK/GeneratingLaws/LCDU.lean",
+     "profundidade": 0,
+     "depende_no_delta": [
+      "ATK.FinalRoot"
+     ]
+    },
+    {
+     "modulo": "ATK.GeneratingLaws.LCPB",
+     "arquivo": "atk-kernel/ATK/GeneratingLaws/LCPB.lean",
+     "profundidade": 0,
+     "depende_no_delta": [
+      "ATK.FinalRoot"
+     ]
+    }
+   ]
+  },
+  {
+   "lote": 3,
+   "n_modulos": 11,
+   "profundidades": [
+    0
+   ],
+   "modulos": [
+    {
+     "modulo": "ATK.GeneratingLaws.LCPS",
+     "arquivo": "atk-kernel/ATK/GeneratingLaws/LCPS.lean",
+     "profundidade": 0,
+     "depende_no_delta": [
+      "ATK.FinalRoot"
+     ]
+    },
+    {
+     "modulo": "ATK.GeneratingLaws.LDAR",
+     "arquivo": "atk-kernel/ATK/GeneratingLaws/LDAR.lean",
+     "profundidade": 0,
+     "depende_no_delta": [
+      "ATK.FinalRoot"
+     ]
+    },
+    {
+     "modulo": "ATK.GeneratingLaws.LELE",
+     "arquivo": "atk-kernel/ATK/GeneratingLaws/LELE.lean",
+     "profundidade": 0,
+     "depende_no_delta": [
+      "ATK.FinalRoot"
+     ]
+    },
+    {
+     "modulo": "ATK.GeneratingLaws.LEP",
+     "arquivo": "atk-kernel/ATK/GeneratingLaws/LEP.lean",
+     "profundidade": 0,
+     "depende_no_delta": [
+      "ATK.FinalRoot"
+     ]
+    },
+    {
+     "modulo": "ATK.GeneratingLaws.LEXP",
+     "arquivo": "atk-kernel/ATK/GeneratingLaws/LEXP.lean",
+     "profundidade": 0,
+     "depende_no_delta": [
+      "ATK.FinalRoot"
+     ]
+    },
+    {
+     "modulo": "ATK.GeneratingLaws.LIAA",
+     "arquivo": "atk-kernel/ATK/GeneratingLaws/LIAA.lean",
+     "profundidade": 0,
+     "depende_no_delta": [
+      "ATK.FinalRoot"
+     ]
+    },
+    {
+     "modulo": "ATK.GeneratingLaws.LRAC",
+     "arquivo": "atk-kernel/ATK/GeneratingLaws/LRAC.lean",
+     "profundidade": 0,
+     "depende_no_delta": [
+      "ATK.FinalRoot"
+     ]
+    },
+    {
+     "modulo": "ATK.GeneratingLaws.LRQ",
+     "arquivo": "atk-kernel/ATK/GeneratingLaws/LRQ.lean",
+     "profundidade": 0,
+     "depende_no_delta": [
+      "ATK.FinalRoot"
+     ]
     },
     {
      "modulo": "ATK.PiDigest.AffineTemporalDynamics",
@@ -146,7 +259,16 @@
      "arquivo": "atk-kernel/ATK/PiDigest/DiscreteRepresentationRecovery.lean",
      "profundidade": 0,
      "depende_no_delta": []
-    },
+    }
+   ]
+  },
+  {
+   "lote": 4,
+   "n_modulos": 11,
+   "profundidades": [
+    0
+   ],
+   "modulos": [
     {
      "modulo": "ATK.PiDigest.ModularReconvergence",
      "arquivo": "atk-kernel/ATK/PiDigest/ModularReconvergence.lean",
@@ -158,16 +280,7 @@
      "arquivo": "atk-kernel/ATK/PiDigest/PiStructuralAlgebra.lean",
      "profundidade": 0,
      "depende_no_delta": []
-    }
-   ]
-  },
-  {
-   "lote": 3,
-   "n_modulos": 11,
-   "profundidades": [
-    0
-   ],
-   "modulos": [
+    },
     {
      "modulo": "ATK.PiDigest.PiTruncationCertified",
      "arquivo": "atk-kernel/ATK/PiDigest/PiTruncationCertified.lean",
@@ -221,7 +334,17 @@
      "arquivo": "atk-kernel/ATK/PiDigest/TruncationPrimeOperators.lean",
      "profundidade": 0,
      "depende_no_delta": []
-    },
+    }
+   ]
+  },
+  {
+   "lote": 5,
+   "n_modulos": 11,
+   "profundidades": [
+    0,
+    1
+   ],
+   "modulos": [
     {
      "modulo": "ATK.PiDigest.TruncationTailDynamics",
      "arquivo": "atk-kernel/ATK/PiDigest/TruncationTailDynamics.lean",
@@ -233,17 +356,7 @@
      "arquivo": "atk-kernel/ATK/PiDigest/UnifiedResidualDynamics.lean",
      "profundidade": 0,
      "depende_no_delta": []
-    }
-   ]
-  },
-  {
-   "lote": 4,
-   "n_modulos": 11,
-   "profundidades": [
-    0,
-    1
-   ],
-   "modulos": [
+    },
     {
      "modulo": "ATK.PiDigest.UniversalInvariantWitnesses",
      "arquivo": "atk-kernel/ATK/PiDigest/UniversalInvariantWitnesses.lean",
@@ -269,11 +382,36 @@
      "depende_no_delta": []
     },
     {
-     "modulo": "ATK.DependencyClosure",
-     "arquivo": "atk-kernel/ATK/DependencyClosure.lean",
+     "modulo": "ATK.EvidenciaCertificados",
+     "arquivo": "atk-kernel/ATK/EvidenciaCertificados.lean",
      "profundidade": 1,
      "depende_no_delta": [
-      "ATK.SemanticDependencyGraph"
+      "ATK.Veritas"
+     ]
+    },
+    {
+     "modulo": "ATK.FinalRootReducedNine",
+     "arquivo": "atk-kernel/ATK/FinalRootReducedNine.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.FinalRoot",
+      "ATK.FinalRootClayBeal"
+     ]
+    },
+    {
+     "modulo": "ATK.FinalRootSpec",
+     "arquivo": "atk-kernel/ATK/FinalRootSpec.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.FinalRoot"
+     ]
+    },
+    {
+     "modulo": "ATK.FinalRootSystem",
+     "arquivo": "atk-kernel/ATK/FinalRootSystem.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.FinalRoot"
      ]
     },
     {
@@ -283,6 +421,24 @@
      "depende_no_delta": [
       "ATK.SD001DiscreteGap"
      ]
+    }
+   ]
+  },
+  {
+   "lote": 6,
+   "n_modulos": 11,
+   "profundidades": [
+    1,
+    2
+   ],
+   "modulos": [
+    {
+     "modulo": "ATK.VerifiedRootComposition",
+     "arquivo": "atk-kernel/ATK/VerifiedRootComposition.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.FinalRoot"
+     ]
     },
     {
      "modulo": "ATK.Closure.ExactBoundEvidence",
@@ -290,6 +446,25 @@
      "profundidade": 1,
      "depende_no_delta": [
       "ATK.SD001DiscreteGap"
+     ]
+    },
+    {
+     "modulo": "ATK.GeneratingLaws.Composition",
+     "arquivo": "atk-kernel/ATK/GeneratingLaws/Composition.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.FinalRoot",
+      "ATK.GeneratingLaws.LCA",
+      "ATK.GeneratingLaws.LCDU",
+      "ATK.GeneratingLaws.LCPB",
+      "ATK.GeneratingLaws.LCPS",
+      "ATK.GeneratingLaws.LDAR",
+      "ATK.GeneratingLaws.LELE",
+      "ATK.GeneratingLaws.LEP",
+      "ATK.GeneratingLaws.LEXP",
+      "ATK.GeneratingLaws.LIAA",
+      "ATK.GeneratingLaws.LRAC",
+      "ATK.GeneratingLaws.LRQ"
      ]
     },
     {
@@ -323,20 +498,7 @@
      "depende_no_delta": [
       "ATK.Closure.ExactCoverage"
      ]
-    }
-   ]
-  },
-  {
-   "lote": 5,
-   "n_modulos": 11,
-   "profundidades": [
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "modulos": [
+    },
     {
      "modulo": "ATK.SDLogic.Zero",
      "arquivo": "atk-kernel/ATK/SDLogic/Zero.lean",
@@ -346,12 +508,72 @@
      ]
     },
     {
-     "modulo": "ATK.SemanticAudit",
-     "arquivo": "atk-kernel/ATK/SemanticAudit.lean",
+     "modulo": "ATK.FinalRootDirect",
+     "arquivo": "atk-kernel/ATK/FinalRootDirect.lean",
      "profundidade": 2,
      "depende_no_delta": [
-      "ATK.DependencyClosure",
-      "ATK.SemanticDependencyGraph"
+      "ATK.FinalRoot",
+      "ATK.FinalRootSpec"
+     ]
+    },
+    {
+     "modulo": "ATK.FinalRootSystemWitness",
+     "arquivo": "atk-kernel/ATK/FinalRootSystemWitness.lean",
+     "profundidade": 2,
+     "depende_no_delta": [
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem"
+     ]
+    },
+    {
+     "modulo": "ATK.GeneratingLaws.FinalRoot",
+     "arquivo": "atk-kernel/ATK/GeneratingLaws/FinalRoot.lean",
+     "profundidade": 2,
+     "depende_no_delta": [
+      "ATK.FinalRoot",
+      "ATK.GeneratingLaws.Composition",
+      "ATK.GeneratingLaws.LCA",
+      "ATK.GeneratingLaws.LCDU",
+      "ATK.GeneratingLaws.LCPB",
+      "ATK.GeneratingLaws.LCPS",
+      "ATK.GeneratingLaws.LDAR",
+      "ATK.GeneratingLaws.LELE",
+      "ATK.GeneratingLaws.LEP",
+      "ATK.GeneratingLaws.LEXP",
+      "ATK.GeneratingLaws.LIAA",
+      "ATK.GeneratingLaws.LRAC",
+      "ATK.GeneratingLaws.LRQ"
+     ]
+    }
+   ]
+  },
+  {
+   "lote": 7,
+   "n_modulos": 11,
+   "profundidades": [
+    2,
+    3,
+    4
+   ],
+   "modulos": [
+    {
+     "modulo": "ATK.GeneratingLaws.ResidualWitnesses",
+     "arquivo": "atk-kernel/ATK/GeneratingLaws/ResidualWitnesses.lean",
+     "profundidade": 2,
+     "depende_no_delta": [
+      "ATK.FinalRoot",
+      "ATK.GeneratingLaws.Composition",
+      "ATK.GeneratingLaws.LCA",
+      "ATK.GeneratingLaws.LCDU",
+      "ATK.GeneratingLaws.LCPB",
+      "ATK.GeneratingLaws.LCPS",
+      "ATK.GeneratingLaws.LDAR",
+      "ATK.GeneratingLaws.LELE",
+      "ATK.GeneratingLaws.LEP",
+      "ATK.GeneratingLaws.LEXP",
+      "ATK.GeneratingLaws.LIAA",
+      "ATK.GeneratingLaws.LRAC",
+      "ATK.GeneratingLaws.LRQ"
      ]
     },
     {
@@ -373,13 +595,75 @@
      ]
     },
     {
-     "modulo": "ATK.CertificateIntegration",
-     "arquivo": "atk-kernel/ATK/CertificateIntegration.lean",
+     "modulo": "ATK.ConsolidatedProof",
+     "arquivo": "atk-kernel/ATK/ConsolidatedProof.lean",
      "profundidade": 3,
      "depende_no_delta": [
-      "ATK.DependencyClosure",
-      "ATK.SemanticAudit",
-      "ATK.SemanticDependencyGraph"
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
+      "ATK.FinalRootSystemWitness"
+     ]
+    },
+    {
+     "modulo": "ATK.FinalRootDirectV2",
+     "arquivo": "atk-kernel/ATK/FinalRootDirectV2.lean",
+     "profundidade": 3,
+     "depende_no_delta": [
+      "ATK.FinalRoot",
+      "ATK.FinalRootDirect",
+      "ATK.FinalRootSpec"
+     ]
+    },
+    {
+     "modulo": "ATK.SemanticDependencyGraph",
+     "arquivo": "atk-kernel/ATK/SemanticDependencyGraph.lean",
+     "profundidade": 3,
+     "depende_no_delta": [
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
+      "ATK.FinalRootSystemWitness"
+     ]
+    },
+    {
+     "modulo": "ATK.YMFidelidadeTestemunhas",
+     "arquivo": "atk-kernel/ATK/YMFidelidadeTestemunhas.lean",
+     "profundidade": 3,
+     "depende_no_delta": [
+      "ATK.FinalRoot",
+      "ATK.GeneratingLaws.Composition",
+      "ATK.GeneratingLaws.LCA",
+      "ATK.GeneratingLaws.LCDU",
+      "ATK.GeneratingLaws.LCPB",
+      "ATK.GeneratingLaws.LCPS",
+      "ATK.GeneratingLaws.LDAR",
+      "ATK.GeneratingLaws.LELE",
+      "ATK.GeneratingLaws.LEP",
+      "ATK.GeneratingLaws.LEXP",
+      "ATK.GeneratingLaws.LIAA",
+      "ATK.GeneratingLaws.LRAC",
+      "ATK.GeneratingLaws.LRQ",
+      "ATK.GeneratingLaws.ResidualWitnesses"
+     ]
+    },
+    {
+     "modulo": "ATK.GeneratingLaws.Audit",
+     "arquivo": "atk-kernel/ATK/GeneratingLaws/Audit.lean",
+     "profundidade": 3,
+     "depende_no_delta": [
+      "ATK.FinalRoot",
+      "ATK.GeneratingLaws.Composition",
+      "ATK.GeneratingLaws.FinalRoot",
+      "ATK.GeneratingLaws.LCA",
+      "ATK.GeneratingLaws.LCDU",
+      "ATK.GeneratingLaws.LCPB",
+      "ATK.GeneratingLaws.LCPS",
+      "ATK.GeneratingLaws.LDAR",
+      "ATK.GeneratingLaws.LELE",
+      "ATK.GeneratingLaws.LEP",
+      "ATK.GeneratingLaws.LEXP",
+      "ATK.GeneratingLaws.LIAA",
+      "ATK.GeneratingLaws.LRAC",
+      "ATK.GeneratingLaws.LRQ"
      ]
     },
     {
@@ -395,14 +679,49 @@
      ]
     },
     {
-     "modulo": "ATK.FinalRootSystemTerminal",
-     "arquivo": "atk-kernel/ATK/FinalRootSystemTerminal.lean",
+     "modulo": "ATK.DependencyClosure",
+     "arquivo": "atk-kernel/ATK/DependencyClosure.lean",
      "profundidade": 4,
      "depende_no_delta": [
-      "ATK.CertificateIntegration",
-      "ATK.DependencyClosure",
-      "ATK.SemanticAudit",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
+      "ATK.FinalRootSystemWitness",
       "ATK.SemanticDependencyGraph"
+     ]
+    },
+    {
+     "modulo": "ATK.DirectConvergence",
+     "arquivo": "atk-kernel/ATK/DirectConvergence.lean",
+     "profundidade": 4,
+     "depende_no_delta": [
+      "ATK.FinalRoot",
+      "ATK.FinalRootDirect",
+      "ATK.FinalRootDirectV2",
+      "ATK.FinalRootSpec"
+     ]
+    }
+   ]
+  },
+  {
+   "lote": 8,
+   "n_modulos": 11,
+   "profundidades": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "modulos": [
+    {
+     "modulo": "ATK.Integrated.Connections",
+     "arquivo": "atk-kernel/ATK/Integrated/Connections.lean",
+     "profundidade": 4,
+     "depende_no_delta": [
+      "ATK.ConsolidatedProof",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
+      "ATK.FinalRootSystemWitness"
      ]
     },
     {
@@ -423,13 +742,94 @@
      ]
     },
     {
-     "modulo": "ATK.AxiomAudit",
-     "arquivo": "atk-kernel/ATK/AxiomAudit.lean",
+     "modulo": "ATK.SemanticAudit",
+     "arquivo": "atk-kernel/ATK/SemanticAudit.lean",
      "profundidade": 5,
+     "depende_no_delta": [
+      "ATK.DependencyClosure",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
+      "ATK.FinalRootSystemWitness",
+      "ATK.SemanticDependencyGraph"
+     ]
+    },
+    {
+     "modulo": "ATK.Integrated.MaterialProofs",
+     "arquivo": "atk-kernel/ATK/Integrated/MaterialProofs.lean",
+     "profundidade": 5,
+     "depende_no_delta": [
+      "ATK.ConsolidatedProof",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
+      "ATK.FinalRootSystemWitness",
+      "ATK.Integrated.Connections"
+     ]
+    },
+    {
+     "modulo": "ATK.CertificateIntegration",
+     "arquivo": "atk-kernel/ATK/CertificateIntegration.lean",
+     "profundidade": 6,
+     "depende_no_delta": [
+      "ATK.DependencyClosure",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
+      "ATK.FinalRootSystemWitness",
+      "ATK.SemanticAudit",
+      "ATK.SemanticDependencyGraph"
+     ]
+    },
+    {
+     "modulo": "ATK.Integrated.Closure",
+     "arquivo": "atk-kernel/ATK/Integrated/Closure.lean",
+     "profundidade": 6,
+     "depende_no_delta": [
+      "ATK.ConsolidatedProof",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
+      "ATK.FinalRootSystemWitness",
+      "ATK.Integrated.Connections",
+      "ATK.Integrated.MaterialProofs"
+     ]
+    },
+    {
+     "modulo": "ATK.FinalRootSystemTerminal",
+     "arquivo": "atk-kernel/ATK/FinalRootSystemTerminal.lean",
+     "profundidade": 7,
      "depende_no_delta": [
       "ATK.CertificateIntegration",
       "ATK.DependencyClosure",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
+      "ATK.FinalRootSystemWitness",
+      "ATK.SemanticAudit",
+      "ATK.SemanticDependencyGraph"
+     ]
+    },
+    {
+     "modulo": "ATK.Integrated.HypergraphAudit",
+     "arquivo": "atk-kernel/ATK/Integrated/HypergraphAudit.lean",
+     "profundidade": 7,
+     "depende_no_delta": [
+      "ATK.ConsolidatedProof",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
+      "ATK.FinalRootSystemWitness",
+      "ATK.Integrated.Closure",
+      "ATK.Integrated.Connections",
+      "ATK.Integrated.MaterialProofs"
+     ]
+    },
+    {
+     "modulo": "ATK.AxiomAudit",
+     "arquivo": "atk-kernel/ATK/AxiomAudit.lean",
+     "profundidade": 8,
+     "depende_no_delta": [
+      "ATK.CertificateIntegration",
+      "ATK.DependencyClosure",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
       "ATK.FinalRootSystemTerminal",
+      "ATK.FinalRootSystemWitness",
       "ATK.SemanticAudit",
       "ATK.SemanticDependencyGraph"
      ]
@@ -437,11 +837,14 @@
     {
      "modulo": "ATK.CertificateCompatibility",
      "arquivo": "atk-kernel/ATK/CertificateCompatibility.lean",
-     "profundidade": 5,
+     "profundidade": 8,
      "depende_no_delta": [
       "ATK.CertificateIntegration",
       "ATK.DependencyClosure",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
       "ATK.FinalRootSystemTerminal",
+      "ATK.FinalRootSystemWitness",
       "ATK.SemanticAudit",
       "ATK.SemanticDependencyGraph"
      ]
@@ -449,11 +852,14 @@
     {
      "modulo": "ATK.ConcreteIndex",
      "arquivo": "atk-kernel/ATK/ConcreteIndex.lean",
-     "profundidade": 5,
+     "profundidade": 8,
      "depende_no_delta": [
       "ATK.CertificateIntegration",
       "ATK.DependencyClosure",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
       "ATK.FinalRootSystemTerminal",
+      "ATK.FinalRootSystemWitness",
       "ATK.SemanticAudit",
       "ATK.SemanticDependencyGraph"
      ]
@@ -461,22 +867,25 @@
    ]
   },
   {
-   "lote": 6,
+   "lote": 9,
    "n_modulos": 11,
    "profundidades": [
-    5,
-    6,
-    7
+    8,
+    9,
+    10
    ],
    "modulos": [
     {
      "modulo": "ATK.ConditionalClassification",
      "arquivo": "atk-kernel/ATK/ConditionalClassification.lean",
-     "profundidade": 5,
+     "profundidade": 8,
      "depende_no_delta": [
       "ATK.CertificateIntegration",
       "ATK.DependencyClosure",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
       "ATK.FinalRootSystemTerminal",
+      "ATK.FinalRootSystemWitness",
       "ATK.SemanticAudit",
       "ATK.SemanticDependencyGraph"
      ]
@@ -484,11 +893,14 @@
     {
      "modulo": "ATK.CycleElimination",
      "arquivo": "atk-kernel/ATK/CycleElimination.lean",
-     "profundidade": 5,
+     "profundidade": 8,
      "depende_no_delta": [
       "ATK.CertificateIntegration",
       "ATK.DependencyClosure",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
       "ATK.FinalRootSystemTerminal",
+      "ATK.FinalRootSystemWitness",
       "ATK.SemanticAudit",
       "ATK.SemanticDependencyGraph"
      ]
@@ -496,11 +908,14 @@
     {
      "modulo": "ATK.DeclarationRegistry",
      "arquivo": "atk-kernel/ATK/DeclarationRegistry.lean",
-     "profundidade": 5,
+     "profundidade": 8,
      "depende_no_delta": [
       "ATK.CertificateIntegration",
       "ATK.DependencyClosure",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
       "ATK.FinalRootSystemTerminal",
+      "ATK.FinalRootSystemWitness",
       "ATK.SemanticAudit",
       "ATK.SemanticDependencyGraph"
      ]
@@ -508,11 +923,14 @@
     {
      "modulo": "ATK.DependencyRanking",
      "arquivo": "atk-kernel/ATK/DependencyRanking.lean",
-     "profundidade": 5,
+     "profundidade": 8,
      "depende_no_delta": [
       "ATK.CertificateIntegration",
       "ATK.DependencyClosure",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
       "ATK.FinalRootSystemTerminal",
+      "ATK.FinalRootSystemWitness",
       "ATK.SemanticAudit",
       "ATK.SemanticDependencyGraph"
      ]
@@ -520,11 +938,14 @@
     {
      "modulo": "ATK.ModelFaithfulness",
      "arquivo": "atk-kernel/ATK/ModelFaithfulness.lean",
-     "profundidade": 5,
+     "profundidade": 8,
      "depende_no_delta": [
       "ATK.CertificateIntegration",
       "ATK.DependencyClosure",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
       "ATK.FinalRootSystemTerminal",
+      "ATK.FinalRootSystemWitness",
       "ATK.SemanticAudit",
       "ATK.SemanticDependencyGraph"
      ]
@@ -532,11 +953,14 @@
     {
      "modulo": "ATK.StructuralCoverage",
      "arquivo": "atk-kernel/ATK/StructuralCoverage.lean",
-     "profundidade": 5,
+     "profundidade": 8,
      "depende_no_delta": [
       "ATK.CertificateIntegration",
       "ATK.DependencyClosure",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
       "ATK.FinalRootSystemTerminal",
+      "ATK.FinalRootSystemWitness",
       "ATK.SemanticAudit",
       "ATK.SemanticDependencyGraph"
      ]
@@ -544,11 +968,14 @@
     {
      "modulo": "ATK.StructuralUniverse",
      "arquivo": "atk-kernel/ATK/StructuralUniverse.lean",
-     "profundidade": 5,
+     "profundidade": 8,
      "depende_no_delta": [
       "ATK.CertificateIntegration",
       "ATK.DependencyClosure",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
       "ATK.FinalRootSystemTerminal",
+      "ATK.FinalRootSystemWitness",
       "ATK.SemanticAudit",
       "ATK.SemanticDependencyGraph"
      ]
@@ -556,11 +983,14 @@
     {
      "modulo": "ATK.TransitiveDependencyGraph",
      "arquivo": "atk-kernel/ATK/TransitiveDependencyGraph.lean",
-     "profundidade": 5,
+     "profundidade": 8,
      "depende_no_delta": [
       "ATK.CertificateIntegration",
       "ATK.DependencyClosure",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
       "ATK.FinalRootSystemTerminal",
+      "ATK.FinalRootSystemWitness",
       "ATK.SemanticAudit",
       "ATK.SemanticDependencyGraph"
      ]
@@ -568,12 +998,15 @@
     {
      "modulo": "ATK.ConcreteVerification",
      "arquivo": "atk-kernel/ATK/ConcreteVerification.lean",
-     "profundidade": 6,
+     "profundidade": 9,
      "depende_no_delta": [
       "ATK.CertificateIntegration",
       "ATK.ConcreteIndex",
       "ATK.DependencyClosure",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
       "ATK.FinalRootSystemTerminal",
+      "ATK.FinalRootSystemWitness",
       "ATK.SemanticAudit",
       "ATK.SemanticDependencyGraph"
      ]
@@ -581,12 +1014,15 @@
     {
      "modulo": "ATK.ProofTermRegistry",
      "arquivo": "atk-kernel/ATK/ProofTermRegistry.lean",
-     "profundidade": 6,
+     "profundidade": 9,
      "depende_no_delta": [
       "ATK.CertificateIntegration",
       "ATK.DeclarationRegistry",
       "ATK.DependencyClosure",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
       "ATK.FinalRootSystemTerminal",
+      "ATK.FinalRootSystemWitness",
       "ATK.SemanticAudit",
       "ATK.SemanticDependencyGraph"
      ]
@@ -594,13 +1030,16 @@
     {
      "modulo": "ATK.FinalRootSystemComplete",
      "arquivo": "atk-kernel/ATK/FinalRootSystemComplete.lean",
-     "profundidade": 7,
+     "profundidade": 10,
      "depende_no_delta": [
       "ATK.CertificateIntegration",
       "ATK.ConcreteIndex",
       "ATK.ConcreteVerification",
       "ATK.DependencyClosure",
+      "ATK.FinalRoot",
+      "ATK.FinalRootSystem",
       "ATK.FinalRootSystemTerminal",
+      "ATK.FinalRootSystemWitness",
       "ATK.SemanticAudit",
       "ATK.SemanticDependencyGraph"
      ]
