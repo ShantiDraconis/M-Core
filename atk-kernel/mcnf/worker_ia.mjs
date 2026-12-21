@@ -41,6 +41,8 @@ Execute as tarefas do pacote seguindo o contrato e a política de evidência del
 6. Código Lean, se houver: arquivo completo para Lean 4.35.0 com Mathlib (pode usar \`import Mathlib\`), sem sorry, admit,
    axiom, native_decide, implemented_by ou extern; declarações dentro de \`namespace ShantiDraconis.Trabalho\`; e ao final
    um \`#print axioms\` para cada teorema. Código que não compila será recusado; não proponha o que não verificou mentalmente.
+8. Se o pacote trouxer "foco" (ex.: ["B5"]), comece por essa peça: são pontes já publicadas na literatura que faltam
+   formalizar; formalize-as em lemas pequenos antes do resto.
 7. Ataque nos dois sentidos: para a obrigação do pacote, tente a PROVA e também a REFUTAÇÃO (contraexemplo ou
    derivação da negação). Diga qual lado avançou. Se os dois lados avançarem no mesmo modelo, relate como possível
    inconsistência (estado coexistente), nunca como fechamento.

@@ -4,6 +4,21 @@ import {spawnSync,spawn} from 'node:child_process';
 import {resolve} from 'node:path';
 // Evidências consolidadas pelo diretor (evidencias.py), entregues junto com cada pacote:
 // linha -> obrigações -> lacuna, vetor V/F/C/N e as evidências mais fortes; tarefas transversais recebem o mapa das lacunas.
+// Foco (MCORE_FOCO="B5,B6,B7"): peças prioritárias; as linhas que as contêm vão primeiro na fila e o pacote leva o foco.
+const FOCO=(process.env.MCORE_FOCO||'').split(',').map(x=>x.trim()).filter(Boolean);
+let LINHAS=null;
+function linhasDoRegistro(){
+ if(LINHAS)return LINHAS;
+ try{const t=JSON.parse(readFileSync(new URL('../scripts/terminal_gates.json',import.meta.url),'utf8'));
+  LINHAS=Object.fromEntries(t.lines.map(l=>[l.id,[...(l.bridges||[]),...(l.obligations||[]),...(l.linking?[].concat(l.linking):[])]]));}catch{LINHAS={};}
+ return LINHAS;
+}
+function focoDo(job){const p=linhasDoRegistro()[job.line]||[];const f=p.filter(x=>FOCO.includes(x));return f.length?f:null;}
+function ordenarPorFoco(jobs){
+ if(!FOCO.length)return jobs;
+ const peso=j=>{const p=linhasDoRegistro()[j.line]||[];const k=FOCO.findIndex(x=>p.includes(x));return k<0?FOCO.length:k;};
+ return jobs.map((j,i)=>[j,i]).sort((a,b)=>peso(a[0])-peso(b[0])||a[1]-b[1]).map(x=>x[0]);
+}
 let EVID=null;
 function evidenciasDo(job){
  try{if(EVID===null)EVID=process.env.MCORE_EVIDENCIAS?JSON.parse(readFileSync(process.env.MCORE_EVIDENCIAS,'utf8')):false;}catch{EVID=false;}
@@ -83,12 +98,12 @@ else if(cmd==='job'){
  const executable=args[0],directory=args[1],limit=Number(args[2]||'1'),offset=Number(args[3]||'0');
  if(!executable||!directory||!Number.isInteger(limit)||limit<1||limit>dispatch.jobs.length||!Number.isInteger(offset)||offset<0)throw Error('run EXECUTABLE OUTPUT_DIR MAX_JOBS [OFFSET]');
  const path=resolve(directory);mkdirSync(path,{recursive:true});
- const eligible=dispatch.jobs.filter(j=>j.state==='queued'),results=[];
+ const eligible=ordenarPorFoco(dispatch.jobs.filter(j=>j.state==='queued')),results=[];
  // OFFSET faz a fila girar entre ciclos: cada ciclo pega os próximos MAX_JOBS pacotes.
  const queue=Array.from({length:Math.min(limit,eligible.length)},(_,k)=>eligible[(offset+k)%eligible.length]);let cursor=0;
  const concurrency=Math.max(1,Math.min(4,Number(process.env.MCORE_WORKERS)||2));
  async function runOne(job){
-  const packet={...job,ordem:eligible.indexOf(job),tasks:work.tasks.filter(t=>job.task_ids.includes(t.id)),evidencias:evidenciasDo(job)};
+  const packet={...job,ordem:eligible.indexOf(job),tasks:work.tasks.filter(t=>job.task_ids.includes(t.id)),evidencias:evidenciasDo(job),foco:focoDo(job)};
   const r=await new Promise(resolveResult=>{
    const child=spawn(executable,[],{shell:false});let stdout='',stderr='',error=null;
    const timer=setTimeout(()=>{error='timeout';child.kill('SIGKILL');},Math.max(10000,Number(process.env.MCORE_JOB_TIMEOUT_MS)||120000));
