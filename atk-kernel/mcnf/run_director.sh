@@ -17,14 +17,18 @@ REPOS=""
 #                                            sem GITHUB_TOKEN só os públicos; com ele, também os privados.
 #   DIRECTOR_INCLUDE_FORKS=1                 inclui forks (por padrão ficam fora: código externo)
 #   GITHUB_TOKEN                             token do GitHub só de leitura (Contents e Metadata: Read)
+#   DIRECTOR_DEPTH                           commits de histórico por branch (padrão 1 = só a ponta; 0 = histórico todo)
 export GIT_TERMINAL_PROMPT=0
 B64=""
 if [ -n "${GITHUB_TOKEN:-}" ]; then B64="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')"; fi
+DEPTH="${DIRECTOR_DEPTH:-1}"
+PROF="--depth $DEPTH"; [ "$DEPTH" = 0 ] && PROF=""
 clonar() {
+  # shellcheck disable=SC2086
   if [ -n "$B64" ]; then
-    git -c "http.https://github.com/.extraheader=Authorization: Basic $B64" clone -q --bare --depth 1 --no-single-branch "https://github.com/$1" "$2"
+    git -c "http.https://github.com/.extraheader=Authorization: Basic $B64" clone -q --bare $PROF --no-single-branch "https://github.com/$1" "$2"
   else
-    git clone -q --bare --depth 1 --no-single-branch "https://github.com/$1" "$2"
+    git clone -q --bare $PROF --no-single-branch "https://github.com/$1" "$2"
   fi
 }
 LISTA="${DIRECTOR_REPOS:-ShantiDraconis/M-Core}"
@@ -50,7 +54,7 @@ for r in $LISTA; do
     echo "SHANTI_SWEEP_CLONE_FAILED $r" >&2
   fi
 done
-echo "SHANTI_SWEEP_REPOS total=$total clonados=$ok privados_incluidos=$([ -n "$B64" ] && echo sim || echo nao)"
+echo "SHANTI_SWEEP_REPOS total=$total clonados=$ok profundidade=$DEPTH privados_incluidos=$([ -n "$B64" ] && echo sim || echo nao)"
 cd "$KERNEL"
 set +e
 # shellcheck disable=SC2086
@@ -84,6 +88,24 @@ console.log("SHANTI_FECHAMENTO_SUMMARY "+JSON.stringify({implicacoes:r.implicaco
  certificado_emitido:r.certificado_emitido}));' "$OUT/fechamento-$STAMP.json" || echo "SHANTI_FECHAMENTO_SUMMARY_FAILED"
   echo "SHANTI_FECHAMENTO_EXIT rc=$rf out=$OUT/fechamento-$STAMP.json"
   [ "$rc" -ne 0 ] || rc=$rf
+fi
+# Evidências JSON de todos os repositórios, branches e histórico, consolidadas por obrigação.
+if [ -n "$REPOS" ]; then
+  set +e
+  # shellcheck disable=SC2086
+  python3 mcnf/evidencias.py --obrigacoes scripts/obligations.json --portoes scripts/terminal_gates.json \
+    --saida "$OUT/evidencias-$STAMP.json" $REPOS && cp "$OUT/evidencias-$STAMP.json" "$OUT/evidencias.json"
+  echo "SHANTI_EVIDENCIAS_EXIT rc=$? out=$OUT/evidencias-$STAMP.json"
+  # Censo: todo .lean distinto (todas as branches e histórico) extraído para ser testado no kernel aos poucos.
+  if [ "${DIRECTOR_CENSO:-0}" = 1 ]; then
+    # shellcheck disable=SC2086
+    python3 mcnf/censo_extrair.py --saida "$OUT/censo" $REPOS || echo "SHANTI_CENSO_EXTRACAO_FALHOU"
+  fi
+  # Guarda só as 3 rodadas mais recentes de cada saída.
+  for pfx in arquiteto fechamento evidencias; do
+    ls -1t "$OUT/$pfx"-*.json 2>/dev/null | tail -n +4 | while read -r f; do rm -f "$f"; done
+  done
+  set -e
 fi
 rm -rf "$SWEEP"
 exit "$rc"

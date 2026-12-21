@@ -37,6 +37,18 @@ As chaves são postas no painel do Railway pelo dono da conta, nunca no código.
 Com o ciclo contínuo nos padrões, o teto é de 4 ciclos × 5 pacotes = 20 chamadas por dia, cada uma com no máximo
 6000 tokens de saída; a fila gira e passa pelas 136 tarefas em cerca de 7 dias.
 
+## Orquestrador único
+
+Com `MCORE_DIRETOR_INLINE=1`, cada execução do serviço faz, nesta ordem:
+1. **Diretor** sobre todos os repositórios (`DIRECTOR_REPOS=all`), todas as branches e `DIRECTOR_DEPTH` commits de histórico;
+   `MCORE_SEM_PROVA_EXTERNA=1` faz prova externa contar só como peça.
+2. **Evidências** (`evidencias.py`): todo JSON de branch e histórico que cita uma obrigação, consolidado por obrigação
+   (`diretor/evidencias.json`), com as lacunas; vai dentro de cada pacote dos agentes.
+3. **Censo** (`MCORE_CENSO=1`): todo `.lean` distinto é extraído (`censo_extrair.py`) e `MCORE_CENSO_POR_CICLO` deles são
+   compilados no kernel a cada execução (`censo.mjs`); o catálogo `censo/catalogo.json` acumula estado e V/F/C/N de cada
+   arquivo e de cada teorema, até cobrir tudo.
+4. **Lotes manuais** e **ciclo dos agentes** (prova e refutação de cada obrigação).
+
 ## Prova e refutação
 
 Cada agente ataca a obrigação do pacote nos dois sentidos: tenta a prova e também a refutação (contraexemplo ou

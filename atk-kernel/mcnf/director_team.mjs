@@ -2,6 +2,19 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {spawnSync,spawn} from 'node:child_process';
 import {resolve} from 'node:path';
+// Evidências consolidadas pelo diretor (evidencias.py), entregues junto com cada pacote:
+// linha -> obrigações -> lacuna, vetor V/F/C/N e as evidências mais fortes; tarefas transversais recebem o mapa das lacunas.
+let EVID=null;
+function evidenciasDo(job){
+ try{if(EVID===null)EVID=process.env.MCORE_EVIDENCIAS?JSON.parse(readFileSync(process.env.MCORE_EVIDENCIAS,'utf8')):false;}catch{EVID=false;}
+ if(!EVID)return null;
+ const resumo=(id,n)=>{const o=EVID.obrigacoes[id];if(!o)return {id,ausente:true};
+  return {id,status:o.status,enunciado:o.enunciado,relatorio:o.relatorio,lacuna:o.lacuna,por_tipo:o.por_tipo,
+   evidencias:o.evidencias.filter(e=>!e.externa).slice(0,n).map(e=>({repo:e.repo,caminho:e.caminho,tipo:e.tipo,trecho:e.trecho.slice(0,240)}))};};
+ const pecas=EVID.por_linha?.[job.line];
+ if(pecas)return {linha:job.line,pecas:pecas.map(id=>resumo(id,8))};
+ return {lacunas:Object.keys(EVID.obrigacoes).filter(id=>EVID.obrigacoes[id].lacuna).map(id=>resumo(id,2))};
+}
 function buildDispatch(roles,workload,source){
  const ids=new Set();const tasks=workload.tasks,lanes=["RH","Beal","NS","PNP","Hodge","BSD","YM"];
  const jobs=roles.map(a=>{
@@ -75,7 +88,7 @@ else if(cmd==='job'){
  const queue=Array.from({length:Math.min(limit,eligible.length)},(_,k)=>eligible[(offset+k)%eligible.length]);let cursor=0;
  const concurrency=Math.max(1,Math.min(4,Number(process.env.MCORE_WORKERS)||2));
  async function runOne(job){
-  const packet={...job,ordem:eligible.indexOf(job),tasks:work.tasks.filter(t=>job.task_ids.includes(t.id))};
+  const packet={...job,ordem:eligible.indexOf(job),tasks:work.tasks.filter(t=>job.task_ids.includes(t.id)),evidencias:evidenciasDo(job)};
   const r=await new Promise(resolveResult=>{
    const child=spawn(executable,[],{shell:false});let stdout='',stderr='',error=null;
    const timer=setTimeout(()=>{error='timeout';child.kill('SIGKILL');},Math.max(10000,Number(process.env.MCORE_JOB_TIMEOUT_MS)||120000));
