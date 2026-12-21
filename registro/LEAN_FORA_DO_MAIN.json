@@ -1,7 +1,7 @@
 {
  "schema": "mcore.registro.v1/fora_do_main",
  "gerado_em": "2026-12-21",
- "regra": "demonstrações Lean em branches remotas que não estão no main; o gate (modo delta) só vê o main. Cada item entra no main por PR e só conta com KERNEL_OK no pino atual (Lean 4.35.0, Mathlib 56a0058).",
+ "regra": "demonstrações Lean que estavam só em branches remotas, trazidas para o main na versão mais recente de cada arquivo (PR #249). Nada aqui é resultado: cada módulo só conta com KERNEL_OK no pino atual (Lean 4.35.0, Mathlib 56a0058), pelo gate em modo delta.",
  "total": 152,
  "itens": [
   {
@@ -17,7 +17,12 @@
    "branches": [
     "atk/atki-teste-20261015"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_12",
+   "versao_trazida": {
+    "branch": "atk/atki-teste-20261015",
+    "commit": "a59a15ee5213"
+   },
+   "lote": 12
   },
   {
    "arquivo": "atk-kernel/ATK/AdaptiveCore.lean",
@@ -32,7 +37,12 @@
    "branches": [
     "research/mcnf-explicit-producers"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_12",
+   "versao_trazida": {
+    "branch": "research/mcnf-explicit-producers",
+    "commit": "e276eb42fea9"
+   },
+   "lote": 12
   },
   {
    "arquivo": "atk-kernel/ATK/AdaptiveRoutes.lean",
@@ -47,7 +57,18 @@
    "branches": [
     "research/mcnf-explicit-producers"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_18",
+   "versao_trazida": {
+    "branch": "research/mcnf-explicit-producers",
+    "commit": "e276eb42fea9"
+   },
+   "lote": 18,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.FinalRoot"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/AnaliseInversao.lean",
@@ -62,7 +83,12 @@
    "branches": [
     "atk/belnap-honest-status-20261020"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_18",
+   "versao_trazida": {
+    "branch": "atk/belnap-honest-status-20261020",
+    "commit": "3dbad0b718c4"
+   },
+   "lote": 18
   },
   {
    "arquivo": "atk-kernel/ATK/AuditoriaBelnapReal.lean",
@@ -77,7 +103,12 @@
    "branches": [
     "atk/belnap-honest-status-20261020"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_18",
+   "versao_trazida": {
+    "branch": "atk/belnap-honest-status-20261020",
+    "commit": "3e9debbd62c1"
+   },
+   "lote": 18
   },
   {
    "arquivo": "atk-kernel/ATK/AxiomaticRoot.lean",
@@ -92,7 +123,12 @@
    "branches": [
     "shanti/final-root-direto-20261221"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_FORA_DO_DELTA_RECUSADO_FONTE",
+   "versao_trazida": {
+    "branch": "shanti/final-root-direto-20261221",
+    "commit": "083c390611b7"
+   },
+   "motivo": "declara axiom; o verificador recusa (só propext, Classical.choice, Quot.sound)"
   },
   {
    "arquivo": "atk-kernel/ATK/BSDE32CompletionBridge.lean",
@@ -107,7 +143,12 @@
    "branches": [
     "proof/bsd-e32-tamagawa-at-two-20261212"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_24",
+   "versao_trazida": {
+    "branch": "proof/bsd-e32-tamagawa-at-two-20261212",
+    "commit": "2c80adaec5b7"
+   },
+   "lote": 24
   },
   {
    "arquivo": "atk-kernel/ATK/BSDE32OddReduction.lean",
@@ -123,7 +164,12 @@
     "proof/bsd-e32-odd-reduction-20261212",
     "proof/bsd-e32-tamagawa-at-two-20261212"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_12",
+   "versao_trazida": {
+    "branch": "proof/bsd-e32-odd-reduction-20261212",
+    "commit": "1bdb3711b7a1"
+   },
+   "lote": 12
   },
   {
    "arquivo": "atk-kernel/ATK/BSDE32PointSubgroup.lean",
@@ -138,7 +184,12 @@
    "branches": [
     "proof/bsd-e32-tamagawa-at-two-20261212"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_22",
+   "versao_trazida": {
+    "branch": "proof/bsd-e32-tamagawa-at-two-20261212",
+    "commit": "6f8dab6b3ef9"
+   },
+   "lote": 22
   },
   {
    "arquivo": "atk-kernel/ATK/BSDE32PointTranslation.lean",
@@ -153,7 +204,12 @@
    "branches": [
     "proof/bsd-e32-tamagawa-at-two-20261212"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_21",
+   "versao_trazida": {
+    "branch": "proof/bsd-e32-tamagawa-at-two-20261212",
+    "commit": "fc13bca44432"
+   },
+   "lote": 21
   },
   {
    "arquivo": "atk-kernel/ATK/BSDE32RefinedFrontier.lean",
@@ -168,7 +224,12 @@
    "branches": [
     "proof/bsd-e32-tamagawa-at-two-20261212"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_24",
+   "versao_trazida": {
+    "branch": "proof/bsd-e32-tamagawa-at-two-20261212",
+    "commit": "d11a3f887308"
+   },
+   "lote": 24
   },
   {
    "arquivo": "atk-kernel/ATK/BSDE32SmoothSet.lean",
@@ -183,7 +244,12 @@
    "branches": [
     "proof/bsd-e32-tamagawa-at-two-20261212"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_23",
+   "versao_trazida": {
+    "branch": "proof/bsd-e32-tamagawa-at-two-20261212",
+    "commit": "eebd7c7e3a22"
+   },
+   "lote": 23
   },
   {
    "arquivo": "atk-kernel/ATK/BSDE32TamagawaCosets.lean",
@@ -198,7 +264,12 @@
    "branches": [
     "proof/bsd-e32-tamagawa-at-two-20261212"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_19",
+   "versao_trazida": {
+    "branch": "proof/bsd-e32-tamagawa-at-two-20261212",
+    "commit": "a17b19f07e77"
+   },
+   "lote": 19
   },
   {
    "arquivo": "atk-kernel/ATK/BSDMinimalModelTransport.lean",
@@ -213,7 +284,12 @@
    "branches": [
     "proof/bsd-e32-tamagawa-at-two-20261212"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_12",
+   "versao_trazida": {
+    "branch": "proof/bsd-e32-tamagawa-at-two-20261212",
+    "commit": "9a68fb5d54ff"
+   },
+   "lote": 12
   },
   {
    "arquivo": "atk-kernel/ATK/BSDPointChangeEquiv.lean",
@@ -228,7 +304,12 @@
    "branches": [
     "proof/bsd-e32-tamagawa-at-two-20261212"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_21",
+   "versao_trazida": {
+    "branch": "proof/bsd-e32-tamagawa-at-two-20261212",
+    "commit": "3972cfe9a356"
+   },
+   "lote": 21
   },
   {
    "arquivo": "atk-kernel/ATK/BSDPointSmoothEquiv.lean",
@@ -243,7 +324,12 @@
    "branches": [
     "proof/bsd-e32-tamagawa-at-two-20261212"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_23",
+   "versao_trazida": {
+    "branch": "proof/bsd-e32-tamagawa-at-two-20261212",
+    "commit": "548d111b5fe1"
+   },
+   "lote": 23
   },
   {
    "arquivo": "atk-kernel/ATK/BSDReductionSmoothTransport.lean",
@@ -258,7 +344,12 @@
    "branches": [
     "proof/bsd-e32-tamagawa-at-two-20261212"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_19",
+   "versao_trazida": {
+    "branch": "proof/bsd-e32-tamagawa-at-two-20261212",
+    "commit": "40af1b8fe5ad"
+   },
+   "lote": 19
   },
   {
    "arquivo": "atk-kernel/ATK/BSDShaFiniteLayers.lean",
@@ -273,7 +364,12 @@
    "branches": [
     "proof/bsd-o7-sha-layers-20261212"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_12",
+   "versao_trazida": {
+    "branch": "proof/bsd-o7-sha-layers-20261212",
+    "commit": "5241b0c347f3"
+   },
+   "lote": 12
   },
   {
    "arquivo": "atk-kernel/ATK/BSDShaPrimaryTransport.lean",
@@ -288,7 +384,12 @@
    "branches": [
     "proof/bsd-o7-sha-layers-20261212"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_19",
+   "versao_trazida": {
+    "branch": "proof/bsd-o7-sha-layers-20261212",
+    "commit": "44af8ff4ea17"
+   },
+   "lote": 19
   },
   {
    "arquivo": "atk-kernel/ATK/BealConfronto.lean",
@@ -303,7 +404,12 @@
    "branches": [
     "verificar/pontes-20261208"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_12",
+   "versao_trazida": {
+    "branch": "verificar/pontes-20261208",
+    "commit": "5ad32218242c"
+   },
+   "lote": 12
   },
   {
    "arquivo": "atk-kernel/ATK/BealDescent.lean",
@@ -319,7 +425,12 @@
     "atk-kernel-check",
     "fix/ns-scaling-false"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_12",
+   "versao_trazida": {
+    "branch": "atk-kernel-check",
+    "commit": "1bf3183c6a87"
+   },
+   "lote": 12
   },
   {
    "arquivo": "atk-kernel/ATK/BealFermat.lean",
@@ -334,7 +445,12 @@
    "branches": [
     "atk/reducoes-externas-20261015"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_12",
+   "versao_trazida": {
+    "branch": "atk/reducoes-externas-20261015",
+    "commit": "ed02eb2bb234"
+   },
+   "lote": 12
   },
   {
    "arquivo": "atk-kernel/ATK/BealProducerComparison.lean",
@@ -354,7 +470,12 @@
     "research/shanti-full-executor-20261209",
     "research/shanti-railway-20261208"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_12",
+   "versao_trazida": {
+    "branch": "audit/status-calculado-2026-12-08",
+    "commit": "91e85c9c034c"
+   },
+   "lote": 12
   },
   {
    "arquivo": "atk-kernel/ATK/Cert/RecoveredRootFields.lean",
@@ -369,7 +490,12 @@
    "branches": [
     "proof/dot-certified-fields-20261212"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_EM_ATKExterno_FORA_DO_DELTA",
+   "versao_trazida": {
+    "branch": "proof/dot-certified-fields-20261212",
+    "commit": "342b49aa6985"
+   },
+   "motivo": "importa ATK.Terminal.RH (prova externa grh-lean); fora de rota de fechamento"
   },
   {
    "arquivo": "atk-kernel/ATK/Closure.lean",
@@ -384,7 +510,12 @@
    "branches": [
     "atk-kernel-check"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_21",
+   "versao_trazida": {
+    "branch": "atk-kernel-check",
+    "commit": "c7d86d89cf32"
+   },
+   "lote": 21
   },
   {
    "arquivo": "atk-kernel/ATK/Coexistencia.lean",
@@ -399,7 +530,12 @@
    "branches": [
     "shanti/coexistencia"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_12",
+   "versao_trazida": {
+    "branch": "shanti/coexistencia",
+    "commit": "569fe0060802"
+   },
+   "lote": 12
   },
   {
    "arquivo": "atk-kernel/ATK/CoexistenciaPontes.lean",
@@ -414,7 +550,12 @@
    "branches": [
     "shanti/coexistencia"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_19",
+   "versao_trazida": {
+    "branch": "shanti/coexistencia",
+    "commit": "569fe0060802"
+   },
+   "lote": 19
   },
   {
    "arquivo": "atk-kernel/ATK/ConcreteProofGraph.lean",
@@ -429,7 +570,18 @@
    "branches": [
     "proof/typed-hypergraph-descent-20261212"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_12",
+   "versao_trazida": {
+    "branch": "proof/typed-hypergraph-descent-20261212",
+    "commit": "7e1f3b307478"
+   },
+   "lote": 12,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.ConsolidatedProof"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/ConcreteTerminalCertificate.lean",
@@ -444,7 +596,12 @@
    "branches": [
     "shanti/final-root-direto-20261221"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_23",
+   "versao_trazida": {
+    "branch": "shanti/final-root-direto-20261221",
+    "commit": "1a7fc09c6ad4"
+   },
+   "lote": 23
   },
   {
    "arquivo": "atk-kernel/ATK/Conditional/BSDResearchProgram.lean",
@@ -459,7 +616,12 @@
    "branches": [
     "atk/research-program-parameters-20261019"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_17",
+   "versao_trazida": {
+    "branch": "atk/research-program-parameters-20261019",
+    "commit": "070cff7dfd13"
+   },
+   "lote": 17
   },
   {
    "arquivo": "atk-kernel/ATK/Conditional/NavierStokesResearchProgram.lean",
@@ -474,7 +636,12 @@
    "branches": [
     "atk/research-program-parameters-20261019"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_17",
+   "versao_trazida": {
+    "branch": "atk/research-program-parameters-20261019",
+    "commit": "070cff7dfd13"
+   },
+   "lote": 17
   },
   {
    "arquivo": "atk-kernel/ATK/Conditional/RiemannLogDerivative.lean",
@@ -489,7 +656,12 @@
    "branches": [
     "atk/rh-logderiv-bridge-20261023"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_17",
+   "versao_trazida": {
+    "branch": "atk/rh-logderiv-bridge-20261023",
+    "commit": "d5b60b06a2c4"
+   },
+   "lote": 17
   },
   {
    "arquivo": "atk-kernel/ATK/Conditional/YangMillsResearchProgram.lean",
@@ -504,7 +676,12 @@
    "branches": [
     "atk/research-program-parameters-20261019"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_18",
+   "versao_trazida": {
+    "branch": "atk/research-program-parameters-20261019",
+    "commit": "b59e29f6ad02"
+   },
+   "lote": 18
   },
   {
    "arquivo": "atk-kernel/ATK/CookLevinFinal.lean",
@@ -521,7 +698,12 @@
     "atk/ponte-B4-sat-np-20261014",
     "atk/cook-levin-janela-20261014-backup"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_23",
+   "versao_trazida": {
+    "branch": "atk/cook-levin-janela-20261014",
+    "commit": "f332a905e9fd"
+   },
+   "lote": 23
   },
   {
    "arquivo": "atk-kernel/ATK/CookLevinGen.lean",
@@ -536,7 +718,12 @@
    "branches": [
     "atk/b4-m2d2-reducao-20261015"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_21",
+   "versao_trazida": {
+    "branch": "atk/b4-m2d2-reducao-20261015",
+    "commit": "cdc39600e102"
+   },
+   "lote": 21
   },
   {
    "arquivo": "atk-kernel/ATK/CookLevinInicio.lean",
@@ -553,7 +740,18 @@
     "atk/cook-levin-janela-20261014-backup",
     "atk/ponte-B4-sat-np-20261014"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_12",
+   "versao_trazida": {
+    "branch": "atk/cook-levin-janela-20261014",
+    "commit": "8b1e931bd778"
+   },
+   "lote": 12,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.CookLevinTableau"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/CookLevinJanela.lean",
@@ -570,7 +768,12 @@
     "atk/cook-levin-janela-20261014-backup",
     "atk/ponte-B4-sat-np-20261014"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_13",
+   "versao_trazida": {
+    "branch": "atk/cook-levin-janela-20261014",
+    "commit": "01c8b5c31469"
+   },
+   "lote": 13
   },
   {
    "arquivo": "atk-kernel/ATK/CookLevinMolde.lean",
@@ -587,7 +790,18 @@
     "atk/ponte-B4-sat-np-20261014",
     "atk/cook-levin-janela-20261014-backup"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_22",
+   "versao_trazida": {
+    "branch": "atk/cook-levin-janela-20261014",
+    "commit": "5bcf5605739c"
+   },
+   "lote": 22,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.CookLevinReducao"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/CookLevinPrograma.lean",
@@ -604,7 +818,12 @@
     "atk/ponte-B4-sat-np-20261014",
     "atk/cook-levin-janela-20261014-backup"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_23",
+   "versao_trazida": {
+    "branch": "atk/cook-levin-janela-20261014",
+    "commit": "f332a905e9fd"
+   },
+   "lote": 23
   },
   {
    "arquivo": "atk-kernel/ATK/CookLevinRestricao.lean",
@@ -621,7 +840,18 @@
     "atk/cook-levin-janela-20261014-backup",
     "atk/ponte-B4-sat-np-20261014"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_13",
+   "versao_trazida": {
+    "branch": "atk/cook-levin-janela-20261014",
+    "commit": "ee97c2075b47"
+   },
+   "lote": 13,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.CookLevinTableau"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/CookLevinVerificador.lean",
@@ -638,7 +868,12 @@
     "atk/ponte-B4-sat-np-20261014",
     "atk/cook-levin-janela-20261014-backup"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_19",
+   "versao_trazida": {
+    "branch": "atk/cook-levin-janela-20261014",
+    "commit": "72867344231a"
+   },
+   "lote": 19
   },
   {
    "arquivo": "atk-kernel/ATK/Correcao_20261012.lean",
@@ -653,7 +888,12 @@
    "branches": [
     "fix/ns-scaling-false"
    ],
-   "estado": "TRAZIDO_PARA_O_MAIN_LOTE_11"
+   "estado": "NO_MAIN_DELTA_LOTE_11",
+   "versao_trazida": {
+    "branch": "fix/ns-scaling-false",
+    "commit": "342d21760d10"
+   },
+   "lote": 11
   },
   {
    "arquivo": "atk-kernel/ATK/CrossDomainCoercivity.lean",
@@ -668,7 +908,12 @@
    "branches": [
     "proof/transversal-saturation-20261215"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_13",
+   "versao_trazida": {
+    "branch": "proof/transversal-saturation-20261215",
+    "commit": "7fe2b411b708"
+   },
+   "lote": 13
   },
   {
    "arquivo": "atk-kernel/ATK/CurvaCongruente.lean",
@@ -683,7 +928,12 @@
    "branches": [
     "atk/beal-442-fermat42-20261013"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_13",
+   "versao_trazida": {
+    "branch": "atk/beal-442-fermat42-20261013",
+    "commit": "c26487bd27b7"
+   },
+   "lote": 13
   },
   {
    "arquivo": "atk-kernel/ATK/DependencyNormalization.lean",
@@ -698,7 +948,12 @@
    "branches": [
     "shanti/final-root-direto-20261221"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_21",
+   "versao_trazida": {
+    "branch": "shanti/final-root-direto-20261221",
+    "commit": "8bfcb02d7fc3"
+   },
+   "lote": 21
   },
   {
    "arquivo": "atk-kernel/ATK/DiagonalWitness.lean",
@@ -716,7 +971,12 @@
     "research/zero-saturation",
     "universal-lake-build"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_13",
+   "versao_trazida": {
+    "branch": "research/historical-obligation-decomposition",
+    "commit": "f4e680c600e3"
+   },
+   "lote": 13
   },
   {
    "arquivo": "atk-kernel/ATK/DirectDissipation.lean",
@@ -731,7 +991,12 @@
    "branches": [
     "shanti/final-root-direto-20261221"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_13",
+   "versao_trazida": {
+    "branch": "shanti/final-root-direto-20261221",
+    "commit": "793214d43d4a"
+   },
+   "lote": 13
   },
   {
    "arquivo": "atk-kernel/ATK/Discovery/Contracao.lean",
@@ -746,7 +1011,12 @@
    "branches": [
     "atk/discovery-20261024"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_18",
+   "versao_trazida": {
+    "branch": "atk/discovery-20261024",
+    "commit": "a2dbac6b421e"
+   },
+   "lote": 18
   },
   {
    "arquivo": "atk-kernel/ATK/Discovery/Habitante.lean",
@@ -761,7 +1031,12 @@
    "branches": [
     "atk/discovery-20261024"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_20",
+   "versao_trazida": {
+    "branch": "atk/discovery-20261024",
+    "commit": "a2dbac6b421e"
+   },
+   "lote": 20
   },
   {
    "arquivo": "atk-kernel/ATK/Discovery/Hilbert.lean",
@@ -776,7 +1051,12 @@
    "branches": [
     "atk/discovery-20261024"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_18",
+   "versao_trazida": {
+    "branch": "atk/discovery-20261024",
+    "commit": "a2dbac6b421e"
+   },
+   "lote": 18
   },
   {
    "arquivo": "atk-kernel/ATK/Discovery/Infinitesimal.lean",
@@ -791,7 +1071,12 @@
    "branches": [
     "atk/discovery-20261024"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_18",
+   "versao_trazida": {
+    "branch": "atk/discovery-20261024",
+    "commit": "a2dbac6b421e"
+   },
+   "lote": 18
   },
   {
    "arquivo": "atk-kernel/ATK/Discovery/LeisInfinitesimais.lean",
@@ -806,7 +1091,12 @@
    "branches": [
     "atk/discovery-20261024"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_20",
+   "versao_trazida": {
+    "branch": "atk/discovery-20261024",
+    "commit": "2a6dba0a04ca"
+   },
+   "lote": 20
   },
   {
    "arquivo": "atk-kernel/ATK/Discovery/Operadores.lean",
@@ -821,7 +1111,12 @@
    "branches": [
     "atk/discovery-20261024"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_20",
+   "versao_trazida": {
+    "branch": "atk/discovery-20261024",
+    "commit": "2a6dba0a04ca"
+   },
+   "lote": 20
   },
   {
    "arquivo": "atk-kernel/ATK/Discovery/Produtores.lean",
@@ -836,7 +1131,12 @@
    "branches": [
     "atk/discovery-20261024"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_22",
+   "versao_trazida": {
+    "branch": "atk/discovery-20261024",
+    "commit": "2a6dba0a04ca"
+   },
+   "lote": 22
   },
   {
    "arquivo": "atk-kernel/ATK/Discovery/RhoMeio.lean",
@@ -851,7 +1151,12 @@
    "branches": [
     "atk/discovery-20261024"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_18",
+   "versao_trazida": {
+    "branch": "atk/discovery-20261024",
+    "commit": "a2dbac6b421e"
+   },
+   "lote": 18
   },
   {
    "arquivo": "atk-kernel/ATK/Discovery/Truncamento.lean",
@@ -866,7 +1171,12 @@
    "branches": [
     "atk/discovery-20261024"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_18",
+   "versao_trazida": {
+    "branch": "atk/discovery-20261024",
+    "commit": "a2dbac6b421e"
+   },
+   "lote": 18
   },
   {
    "arquivo": "atk-kernel/ATK/DuasFaces.lean",
@@ -882,7 +1192,12 @@
     "atk/duas-faces-20261015",
     "conditional"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_13",
+   "versao_trazida": {
+    "branch": "atk/duas-faces-20261015",
+    "commit": "9c163952b94b"
+   },
+   "lote": 13
   },
   {
    "arquivo": "atk-kernel/ATK/Enstrophy.lean",
@@ -897,7 +1212,12 @@
    "branches": [
     "atk-kernel-check"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_13",
+   "versao_trazida": {
+    "branch": "atk-kernel-check",
+    "commit": "0572b8b344d2"
+   },
+   "lote": 13
   },
   {
    "arquivo": "atk-kernel/ATK/EvidenceCompression.lean",
@@ -912,7 +1232,12 @@
    "branches": [
     "research/shanti-railway-20261208"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_13",
+   "versao_trazida": {
+    "branch": "research/shanti-railway-20261208",
+    "commit": "303d07956b27"
+   },
+   "lote": 13
   },
   {
    "arquivo": "atk-kernel/ATK/Exact.lean",
@@ -928,7 +1253,12 @@
     "atk-kernel-check",
     "fix/ns-scaling-false"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_19",
+   "versao_trazida": {
+    "branch": "atk-kernel-check",
+    "commit": "f7271512cfe1"
+   },
+   "lote": 19
   },
   {
    "arquivo": "atk-kernel/ATK/FCNavierStokes.lean",
@@ -943,7 +1273,12 @@
    "branches": [
     "atk-kernel-check"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_13",
+   "versao_trazida": {
+    "branch": "atk-kernel-check",
+    "commit": "1f600f01ad40"
+   },
+   "lote": 13
   },
   {
    "arquivo": "atk-kernel/ATK/FermatAux.lean",
@@ -958,7 +1293,12 @@
    "branches": [
     "atk/beal-442-fermat42-20261013"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_13",
+   "versao_trazida": {
+    "branch": "atk/beal-442-fermat42-20261013",
+    "commit": "c26487bd27b7"
+   },
+   "lote": 13
   },
   {
    "arquivo": "atk-kernel/ATK/FrontierComposition.lean",
@@ -973,7 +1313,12 @@
    "branches": [
     "shanti/final-root-direto-20261221"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_19",
+   "versao_trazida": {
+    "branch": "shanti/final-root-direto-20261221",
+    "commit": "66cff518cb69"
+   },
+   "lote": 19
   },
   {
    "arquivo": "atk-kernel/ATK/Gerador.lean",
@@ -990,7 +1335,12 @@
     "atk/cook-levin-janela-20261014-backup",
     "atk/ponte-B4-sat-np-20261014"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_13",
+   "versao_trazida": {
+    "branch": "atk/cook-levin-janela-20261014",
+    "commit": "fe9763c924f3"
+   },
+   "lote": 13
   },
   {
    "arquivo": "atk-kernel/ATK/GeradorArit.lean",
@@ -1007,7 +1357,12 @@
     "atk/ponte-B4-sat-np-20261014",
     "atk/cook-levin-janela-20261014-backup"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_22",
+   "versao_trazida": {
+    "branch": "atk/cook-levin-janela-20261014",
+    "commit": "90cf60542dc9"
+   },
+   "lote": 22
   },
   {
    "arquivo": "atk-kernel/ATK/GeradorForm.lean",
@@ -1024,7 +1379,12 @@
     "atk/cook-levin-janela-20261014-backup",
     "atk/ponte-B4-sat-np-20261014"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_21",
+   "versao_trazida": {
+    "branch": "atk/cook-levin-janela-20261014",
+    "commit": "a8b681c56e59"
+   },
+   "lote": 21
   },
   {
    "arquivo": "atk-kernel/ATK/GeradorTM.lean",
@@ -1041,7 +1401,12 @@
     "atk/cook-levin-janela-20261014-backup",
     "atk/ponte-B4-sat-np-20261014"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_19",
+   "versao_trazida": {
+    "branch": "atk/cook-levin-janela-20261014",
+    "commit": "88dd7e573e72"
+   },
+   "lote": 19
   },
   {
    "arquivo": "atk-kernel/ATK/GlobalClosureGate.lean",
@@ -1056,7 +1421,12 @@
    "branches": [
     "audit/global-closure-exact-witness-gate-20261122"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_14",
+   "versao_trazida": {
+    "branch": "audit/global-closure-exact-witness-gate-20261122",
+    "commit": "86bee405627f"
+   },
+   "lote": 14
   },
   {
    "arquivo": "atk-kernel/ATK/GramMdc.lean",
@@ -1071,7 +1441,12 @@
    "branches": [
     "claude/atk-protocol-setup-wzeajl"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_14",
+   "versao_trazida": {
+    "branch": "claude/atk-protocol-setup-wzeajl",
+    "commit": "93bc8686ca09"
+   },
+   "lote": 14
   },
   {
    "arquivo": "atk-kernel/ATK/Horizon.lean",
@@ -1087,7 +1462,12 @@
     "atk-kernel-check",
     "fix/ns-scaling-false"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_14",
+   "versao_trazida": {
+    "branch": "atk-kernel-check",
+    "commit": "613b4ddfe485"
+   },
+   "lote": 14
   },
   {
    "arquivo": "atk-kernel/ATK/HypergraphBSDExample.lean",
@@ -1102,7 +1482,18 @@
    "branches": [
     "proof/typed-hypergraph-descent-20261212"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_19",
+   "versao_trazida": {
+    "branch": "proof/typed-hypergraph-descent-20261212",
+    "commit": "c76f9205bf0d"
+   },
+   "lote": 19,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.ConsolidatedProof"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/HypergraphTermination.lean",
@@ -1117,7 +1508,12 @@
    "branches": [
     "proof/typed-hypergraph-descent-20261212"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_14",
+   "versao_trazida": {
+    "branch": "proof/typed-hypergraph-descent-20261212",
+    "commit": "1a900c210ccd"
+   },
+   "lote": 14
   },
   {
    "arquivo": "atk-kernel/ATK/HypotheticalClosed.lean",
@@ -1132,7 +1528,12 @@
    "branches": [
     "atk/o1-hypothetical-formalization-20261019"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_14",
+   "versao_trazida": {
+    "branch": "atk/o1-hypothetical-formalization-20261019",
+    "commit": "6a54f8517bfb"
+   },
+   "lote": 14
   },
   {
    "arquivo": "atk-kernel/ATK/IntegralCertificate.lean",
@@ -1147,7 +1548,12 @@
    "branches": [
     "shanti/final-root-direto-20261221"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_23",
+   "versao_trazida": {
+    "branch": "shanti/final-root-direto-20261221",
+    "commit": "f5fdafe7ab52"
+   },
+   "lote": 23
   },
   {
    "arquivo": "atk-kernel/ATK/Intersections/BSDCertifiedEdges.lean",
@@ -1164,7 +1570,12 @@
     "proof/bsd-e32-tamagawa-at-two-20261212",
     "proof/bsd-typed-edges-20261212"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_18",
+   "versao_trazida": {
+    "branch": "proof/bsd-e32-odd-reduction-20261212",
+    "commit": "a6261cb80549"
+   },
+   "lote": 18
   },
   {
    "arquivo": "atk-kernel/ATK/LacosGen.lean",
@@ -1179,7 +1590,12 @@
    "branches": [
     "atk/b4-m2d2-reducao-20261015"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_19",
+   "versao_trazida": {
+    "branch": "atk/b4-m2d2-reducao-20261015",
+    "commit": "cdc39600e102"
+   },
+   "lote": 19
   },
   {
    "arquivo": "atk-kernel/ATK/LacosLp.lean",
@@ -1194,7 +1610,12 @@
    "branches": [
     "atk/b4-m2d2-reducao-20261015"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_14",
+   "versao_trazida": {
+    "branch": "atk/b4-m2d2-reducao-20261015",
+    "commit": "cdc39600e102"
+   },
+   "lote": 14
   },
   {
    "arquivo": "atk-kernel/ATK/LaplacianoCiclo.lean",
@@ -1209,7 +1630,12 @@
    "branches": [
     "parametros-modelo"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_14",
+   "versao_trazida": {
+    "branch": "parametros-modelo",
+    "commit": "0fb3f92a7ca2"
+   },
+   "lote": 14
   },
   {
    "arquivo": "atk-kernel/ATK/LiTruncado.lean",
@@ -1224,7 +1650,12 @@
    "branches": [
     "atk/li-truncado-20261105"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_14",
+   "versao_trazida": {
+    "branch": "atk/li-truncado-20261105",
+    "commit": "11425838de0c"
+   },
+   "lote": 14
   },
   {
    "arquivo": "atk-kernel/ATK/LiTruncadoPonte.lean",
@@ -1239,7 +1670,12 @@
    "branches": [
     "atk/li-truncado-20261105"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_19",
+   "versao_trazida": {
+    "branch": "atk/li-truncado-20261105",
+    "commit": "11425838de0c"
+   },
+   "lote": 19
   },
   {
    "arquivo": "atk-kernel/ATK/LogicAudit.lean",
@@ -1255,7 +1691,12 @@
     "atk-kernel-check",
     "fix/ns-scaling-false"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_14",
+   "versao_trazida": {
+    "branch": "atk-kernel-check",
+    "commit": "6e69855e5a29"
+   },
+   "lote": 14
   },
   {
    "arquivo": "atk-kernel/ATK/MathlibBridge/HodgeAffine.lean",
@@ -1270,7 +1711,12 @@
    "branches": [
     "mathlib/hodge-affine"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_18",
+   "versao_trazida": {
+    "branch": "mathlib/hodge-affine",
+    "commit": "2468cdc8b6d2"
+   },
+   "lote": 18
   },
   {
    "arquivo": "atk-kernel/ATK/MathlibBridge/HodgeAffinePoints.lean",
@@ -1285,7 +1731,12 @@
    "branches": [
     "mathlib/hodge-affine"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_20",
+   "versao_trazida": {
+    "branch": "mathlib/hodge-affine",
+    "commit": "eb612136bfd4"
+   },
+   "lote": 20
   },
   {
    "arquivo": "atk-kernel/ATK/MathlibBridge/HodgeChartTransition.lean",
@@ -1300,7 +1751,12 @@
    "branches": [
     "mathlib/hodge-affine"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_20",
+   "versao_trazida": {
+    "branch": "mathlib/hodge-affine",
+    "commit": "9b88c2a4ef32"
+   },
+   "lote": 20
   },
   {
    "arquivo": "atk-kernel/ATK/MathlibBridge/HodgeGluing.lean",
@@ -1315,7 +1771,12 @@
    "branches": [
     "mathlib/hodge-affine"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_22",
+   "versao_trazida": {
+    "branch": "mathlib/hodge-affine",
+    "commit": "7401e8455d59"
+   },
+   "lote": 22
   },
   {
    "arquivo": "atk-kernel/ATK/MathlibBridge/HodgeLocalization.lean",
@@ -1330,7 +1791,12 @@
    "branches": [
     "mathlib/hodge-affine"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_18",
+   "versao_trazida": {
+    "branch": "mathlib/hodge-affine",
+    "commit": "f3af41322421"
+   },
+   "lote": 18
   },
   {
    "arquivo": "atk-kernel/ATK/MathlibBridge/HodgePrincipalOpen.lean",
@@ -1345,7 +1811,12 @@
    "branches": [
     "mathlib/hodge-affine"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_21",
+   "versao_trazida": {
+    "branch": "mathlib/hodge-affine",
+    "commit": "d91479469157"
+   },
+   "lote": 21
   },
   {
    "arquivo": "atk-kernel/ATK/MathlibBridge/HodgePrincipalOpenTopology.lean",
@@ -1360,7 +1831,12 @@
    "branches": [
     "mathlib/hodge-affine"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_22",
+   "versao_trazida": {
+    "branch": "mathlib/hodge-affine",
+    "commit": "d91479469157"
+   },
+   "lote": 22
   },
   {
    "arquivo": "atk-kernel/ATK/MathlibBridge/HodgeSchemePoints.lean",
@@ -1375,7 +1851,12 @@
    "branches": [
     "mathlib/hodge-affine"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_23",
+   "versao_trazida": {
+    "branch": "mathlib/hodge-affine",
+    "commit": "7ee8b6ffabd9"
+   },
+   "lote": 23
   },
   {
    "arquivo": "atk-kernel/ATK/MathlibBridge/HodgeSchemePrincipalOpen.lean",
@@ -1390,7 +1871,12 @@
    "branches": [
     "mathlib/hodge-affine"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_23",
+   "versao_trazida": {
+    "branch": "mathlib/hodge-affine",
+    "commit": "340d6bb309c3"
+   },
+   "lote": 23
   },
   {
    "arquivo": "atk-kernel/ATK/ModelFidelity.lean",
@@ -1405,7 +1891,12 @@
    "branches": [
     "shanti/final-root-direto-20261221"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_14",
+   "versao_trazida": {
+    "branch": "shanti/final-root-direto-20261221",
+    "commit": "e92ccc5b27cd"
+   },
+   "lote": 14
   },
   {
    "arquivo": "atk-kernel/ATK/NSAltaOrdem.lean",
@@ -1420,7 +1911,12 @@
    "branches": [
     "atk/rh-rho-independent"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_19",
+   "versao_trazida": {
+    "branch": "atk/rh-rho-independent",
+    "commit": "8495d75faf18"
+   },
+   "lote": 19
   },
   {
    "arquivo": "atk-kernel/ATK/NSB3.lean",
@@ -1435,7 +1931,12 @@
    "branches": [
     "atk/rh-rho-independent"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_24",
+   "versao_trazida": {
+    "branch": "atk/rh-rho-independent",
+    "commit": "6e40d28460d4"
+   },
+   "lote": 24
   },
   {
    "arquivo": "atk-kernel/ATK/NSBridge.lean",
@@ -1450,7 +1951,12 @@
    "branches": [
     "atk-kernel-check"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_21",
+   "versao_trazida": {
+    "branch": "atk-kernel-check",
+    "commit": "1f600f01ad40"
+   },
+   "lote": 21
   },
   {
    "arquivo": "atk-kernel/ATK/NSClasse.lean",
@@ -1465,7 +1971,18 @@
    "branches": [
     "atk/rh-rho-independent"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_14",
+   "versao_trazida": {
+    "branch": "atk/rh-rho-independent",
+    "commit": "87d61bd40476"
+   },
+   "lote": 14,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.NSEnergia"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/NSContinuacao.lean",
@@ -1480,7 +1997,12 @@
    "branches": [
     "atk/rh-rho-independent"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_22",
+   "versao_trazida": {
+    "branch": "atk/rh-rho-independent",
+    "commit": "8495d75faf18"
+   },
+   "lote": 22
   },
   {
    "arquivo": "atk-kernel/ATK/NSControl.lean",
@@ -1496,7 +2018,12 @@
     "atk-kernel-check",
     "fix/ns-scaling-false"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_14",
+   "versao_trazida": {
+    "branch": "atk-kernel-check",
+    "commit": "1bf3183c6a87"
+   },
+   "lote": 14
   },
   {
    "arquivo": "atk-kernel/ATK/NSCorte.lean",
@@ -1511,7 +2038,18 @@
    "branches": [
     "atk/rh-rho-independent"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_15",
+   "versao_trazida": {
+    "branch": "atk/rh-rho-independent",
+    "commit": "8780fc4c8f67"
+   },
+   "lote": 15,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.NSFraca"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/NSCotaUniforme.lean",
@@ -1526,7 +2064,12 @@
    "branches": [
     "atk/rh-rho-independent"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_21",
+   "versao_trazida": {
+    "branch": "atk/rh-rho-independent",
+    "commit": "8495d75faf18"
+   },
+   "lote": 21
   },
   {
    "arquivo": "atk-kernel/ATK/NSDado.lean",
@@ -1541,7 +2084,19 @@
    "branches": [
     "atk/rh-rho-independent"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_15",
+   "versao_trazida": {
+    "branch": "atk/rh-rho-independent",
+    "commit": "c2164e5d9dec"
+   },
+   "lote": 15,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.NSFisico",
+     "ATK.NSMild"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/NSDuhamel.lean",
@@ -1556,7 +2111,12 @@
    "branches": [
     "atk/rh-rho-independent"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_22",
+   "versao_trazida": {
+    "branch": "atk/rh-rho-independent",
+    "commit": "e74d4765702b"
+   },
+   "lote": 22
   },
   {
    "arquivo": "atk-kernel/ATK/NSEnergyBarrier.lean",
@@ -1571,7 +2131,12 @@
    "branches": [
     "final-root-internal-capture-20261216"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_15",
+   "versao_trazida": {
+    "branch": "final-root-internal-capture-20261216",
+    "commit": "9734b418ac2b"
+   },
+   "lote": 15
   },
   {
    "arquivo": "atk-kernel/ATK/NSEstimativas.lean",
@@ -1586,7 +2151,18 @@
    "branches": [
     "atk/rh-rho-independent"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_15",
+   "versao_trazida": {
+    "branch": "atk/rh-rho-independent",
+    "commit": "8495d75faf18"
+   },
+   "lote": 15,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.NSEnergia"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/NSExistencia.lean",
@@ -1601,7 +2177,18 @@
    "branches": [
     "atk/rh-rho-independent"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_22",
+   "versao_trazida": {
+    "branch": "atk/rh-rho-independent",
+    "commit": "c2164e5d9dec"
+   },
+   "lote": 22,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.NSPlancherel"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/NSFracaFourier.lean",
@@ -1616,7 +2203,12 @@
    "branches": [
     "atk/rh-rho-independent"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_21",
+   "versao_trazida": {
+    "branch": "atk/rh-rho-independent",
+    "commit": "e74d4765702b"
+   },
+   "lote": 21
   },
   {
    "arquivo": "atk-kernel/ATK/NSIdent.lean",
@@ -1631,7 +2223,12 @@
    "branches": [
     "atk/rh-rho-independent"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_23",
+   "versao_trazida": {
+    "branch": "atk/rh-rho-independent",
+    "commit": "6e40d28460d4"
+   },
+   "lote": 23
   },
   {
    "arquivo": "atk-kernel/ATK/NSL2.lean",
@@ -1646,7 +2243,18 @@
    "branches": [
     "atk/rh-rho-independent"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_20",
+   "versao_trazida": {
+    "branch": "atk/rh-rho-independent",
+    "commit": "0f605be01927"
+   },
+   "lote": 20,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.NSPlancherel"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/NSLaminar.lean",
@@ -1661,7 +2269,12 @@
    "branches": [
     "atk-kernel-check"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_22",
+   "versao_trazida": {
+    "branch": "atk-kernel-check",
+    "commit": "1d09943a7c59"
+   },
+   "lote": 22
   },
   {
    "arquivo": "atk-kernel/ATK/NSPressao.lean",
@@ -1676,7 +2289,18 @@
    "branches": [
     "atk/rh-rho-independent"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_21",
+   "versao_trazida": {
+    "branch": "atk/rh-rho-independent",
+    "commit": "c2164e5d9dec"
+   },
+   "lote": 21,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.NSFisico"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/NSSimetria.lean",
@@ -1691,7 +2315,18 @@
    "branches": [
     "atk/rh-rho-independent"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_15",
+   "versao_trazida": {
+    "branch": "atk/rh-rho-independent",
+    "commit": "cae6b2e54b8c"
+   },
+   "lote": 15,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.NSMild"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/NSSuave.lean",
@@ -1706,7 +2341,18 @@
    "branches": [
     "atk/rh-rho-independent"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_15",
+   "versao_trazida": {
+    "branch": "atk/rh-rho-independent",
+    "commit": "cae6b2e54b8c"
+   },
+   "lote": 15,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.NSFourierBase"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/NSTempo.lean",
@@ -1721,7 +2367,18 @@
    "branches": [
     "atk/rh-rho-independent"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_20",
+   "versao_trazida": {
+    "branch": "atk/rh-rho-independent",
+    "commit": "cae6b2e54b8c"
+   },
+   "lote": 20,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.NSMild"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/NSTrilinear.lean",
@@ -1736,7 +2393,12 @@
    "branches": [
     "atk/rh-rho-independent"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_24",
+   "versao_trazida": {
+    "branch": "atk/rh-rho-independent",
+    "commit": "6e40d28460d4"
+   },
+   "lote": 24
   },
   {
    "arquivo": "atk-kernel/ATK/NSUnicidade.lean",
@@ -1751,7 +2413,12 @@
    "branches": [
     "atk/rh-rho-independent"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_24",
+   "versao_trazida": {
+    "branch": "atk/rh-rho-independent",
+    "commit": "6e40d28460d4"
+   },
+   "lote": 24
   },
   {
    "arquivo": "atk-kernel/ATK/NS_YM_Contraction.lean",
@@ -1766,7 +2433,12 @@
    "branches": [
     "proof/ns-ym-dyadic-contraction-20261212"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_15",
+   "versao_trazida": {
+    "branch": "proof/ns-ym-dyadic-contraction-20261212",
+    "commit": "d7d45fa4628b"
+   },
+   "lote": 15
   },
   {
    "arquivo": "atk-kernel/ATK/NormalizedWitness.lean",
@@ -1781,7 +2453,12 @@
    "branches": [
     "shanti/final-root-direto-20261221"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_22",
+   "versao_trazida": {
+    "branch": "shanti/final-root-direto-20261221",
+    "commit": "43c4354ac78c"
+   },
+   "lote": 22
   },
   {
    "arquivo": "atk-kernel/ATK/O1Hypothetical.lean",
@@ -1796,7 +2473,12 @@
    "branches": [
     "atk/o1-hypothetical-formalization-20261019"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_15",
+   "versao_trazida": {
+    "branch": "atk/o1-hypothetical-formalization-20261019",
+    "commit": "852450c8c5b0"
+   },
+   "lote": 15
   },
   {
    "arquivo": "atk-kernel/ATK/ParametrosModelo.lean",
@@ -1811,7 +2493,12 @@
    "branches": [
     "parametros-modelo"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_15",
+   "versao_trazida": {
+    "branch": "parametros-modelo",
+    "commit": "79918e2c4712"
+   },
+   "lote": 15
   },
   {
    "arquivo": "atk-kernel/ATK/PonteBSDRestante.lean",
@@ -1826,7 +2513,12 @@
    "branches": [
     "claude/atk-protocol-setup-wzeajl"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_15",
+   "versao_trazida": {
+    "branch": "claude/atk-protocol-setup-wzeajl",
+    "commit": "b1fefa086f13"
+   },
+   "lote": 15
   },
   {
    "arquivo": "atk-kernel/ATK/PonteHodgeRestante.lean",
@@ -1841,7 +2533,12 @@
    "branches": [
     "claude/atk-protocol-setup-wzeajl"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_15",
+   "versao_trazida": {
+    "branch": "claude/atk-protocol-setup-wzeajl",
+    "commit": "811b179195f4"
+   },
+   "lote": 15
   },
   {
    "arquivo": "atk-kernel/ATK/PonteNS.lean",
@@ -1856,7 +2553,12 @@
    "branches": [
     "verificar/pontes-20261208"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_15",
+   "versao_trazida": {
+    "branch": "verificar/pontes-20261208",
+    "commit": "0a11e436f30d"
+   },
+   "lote": 15
   },
   {
    "arquivo": "atk-kernel/ATK/ProdutorO1.lean",
@@ -1871,7 +2573,12 @@
    "branches": [
     "produtores/o1-20261208"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_16",
+   "versao_trazida": {
+    "branch": "produtores/o1-20261208",
+    "commit": "fd18cb8cb651"
+   },
+   "lote": 16
   },
   {
    "arquivo": "atk-kernel/ATK/ProdutorO1Burnol.lean",
@@ -1886,7 +2593,12 @@
    "branches": [
     "produtores/o1-20261208"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_20",
+   "versao_trazida": {
+    "branch": "produtores/o1-20261208",
+    "commit": "fd18cb8cb651"
+   },
+   "lote": 20
   },
   {
    "arquivo": "atk-kernel/ATK/ProofFrontier.lean",
@@ -1901,7 +2613,12 @@
    "branches": [
     "shanti/final-root-direto-20261221"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_16",
+   "versao_trazida": {
+    "branch": "shanti/final-root-direto-20261221",
+    "commit": "4723c4646762"
+   },
+   "lote": 16
   },
   {
    "arquivo": "atk-kernel/ATK/QuasiRiemann.lean",
@@ -1916,7 +2633,12 @@
    "branches": [
     "atk/reducoes-externas-20261015"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_16",
+   "versao_trazida": {
+    "branch": "atk/reducoes-externas-20261015",
+    "commit": "e63a6dba916b"
+   },
+   "lote": 16
   },
   {
    "arquivo": "atk-kernel/ATK/RHCaptureAsymptotic.lean",
@@ -1931,7 +2653,12 @@
    "branches": [
     "final-root-internal-capture-20261216"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_16",
+   "versao_trazida": {
+    "branch": "final-root-internal-capture-20261216",
+    "commit": "aa82c629e04b"
+   },
+   "lote": 16
   },
   {
    "arquivo": "atk-kernel/ATK/RHConvergence.lean",
@@ -1947,7 +2674,18 @@
     "atk-kernel-check",
     "fix/ns-scaling-false"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_16",
+   "versao_trazida": {
+    "branch": "atk-kernel-check",
+    "commit": "1bf3183c6a87"
+   },
+   "lote": 16,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.Riemann"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/RHInternalGramBound.lean",
@@ -1965,7 +2703,12 @@
     "research/zero-saturation",
     "universal-lake-build"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_16",
+   "versao_trazida": {
+    "branch": "research/historical-obligation-decomposition",
+    "commit": "257cef1d46d6"
+   },
+   "lote": 16
   },
   {
    "arquivo": "atk-kernel/ATK/RHSU219.lean",
@@ -1983,7 +2726,12 @@
     "research/zero-saturation",
     "universal-lake-build"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_16",
+   "versao_trazida": {
+    "branch": "research/historical-obligation-decomposition",
+    "commit": "e8950acdb74c"
+   },
+   "lote": 16
   },
   {
    "arquivo": "atk-kernel/ATK/RecoveredComposition.lean",
@@ -1998,7 +2746,12 @@
    "branches": [
     "research/shanti-railway-20261208"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_16",
+   "versao_trazida": {
+    "branch": "research/shanti-railway-20261208",
+    "commit": "c6eb12069b03"
+   },
+   "lote": 16
   },
   {
    "arquivo": "atk-kernel/ATK/RecoveryEvidenceIntegration.lean",
@@ -2013,7 +2766,12 @@
    "branches": [
     "research/shanti-railway-20261208"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_20",
+   "versao_trazida": {
+    "branch": "research/shanti-railway-20261208",
+    "commit": "28102d7d6b5a"
+   },
+   "lote": 20
   },
   {
    "arquivo": "atk-kernel/ATK/RefutacaoTri.lean",
@@ -2028,7 +2786,18 @@
    "branches": [
     "atk/belnap-honest-status-20261020"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_16",
+   "versao_trazida": {
+    "branch": "atk/belnap-honest-status-20261020",
+    "commit": "3dbad0b718c4"
+   },
+   "lote": 16,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.ClosedMath"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/Rotas.lean",
@@ -2043,7 +2812,12 @@
    "branches": [
     "verificar/pontes-20261208"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_16",
+   "versao_trazida": {
+    "branch": "verificar/pontes-20261208",
+    "commit": "5ad32218242c"
+   },
+   "lote": 16
   },
   {
    "arquivo": "atk-kernel/ATK/RouteEmergence.lean",
@@ -2058,7 +2832,12 @@
    "branches": [
     "shanti/final-root-direto-20261221"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_16",
+   "versao_trazida": {
+    "branch": "shanti/final-root-direto-20261221",
+    "commit": "d59a7e16fd35"
+   },
+   "lote": 16
   },
   {
    "arquivo": "atk-kernel/ATK/SatNPMaquina.lean",
@@ -2075,7 +2854,12 @@
     "atk/cook-levin-janela-20261014-backup",
     "atk/ponte-B4-sat-np-20261014"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_20",
+   "versao_trazida": {
+    "branch": "atk/cook-levin-janela-20261014",
+    "commit": "9d387b4a3028"
+   },
+   "lote": 20
   },
   {
    "arquivo": "atk-kernel/ATK/SatNPSemantica.lean",
@@ -2092,7 +2876,18 @@
     "atk/cook-levin-janela-20261014-backup",
     "atk/ponte-B4-sat-np-20261014"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_16",
+   "versao_trazida": {
+    "branch": "atk/cook-levin-janela-20261014",
+    "commit": "9d387b4a3028"
+   },
+   "lote": 16,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.ModeloPNP"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/ScaffoldHeegner.lean",
@@ -2107,7 +2902,12 @@
    "branches": [
     "claude/atk-protocol-setup-wzeajl"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_17",
+   "versao_trazida": {
+    "branch": "claude/atk-protocol-setup-wzeajl",
+    "commit": "4f8f7daef7c8"
+   },
+   "lote": 17
   },
   {
    "arquivo": "atk-kernel/ATK/ScaffoldHodge.lean",
@@ -2122,7 +2922,12 @@
    "branches": [
     "claude/atk-protocol-setup-wzeajl"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_17",
+   "versao_trazida": {
+    "branch": "claude/atk-protocol-setup-wzeajl",
+    "commit": "073cff1d2210"
+   },
+   "lote": 17
   },
   {
    "arquivo": "atk-kernel/ATK/ScaffoldWightman.lean",
@@ -2137,7 +2942,12 @@
    "branches": [
     "claude/atk-protocol-setup-wzeajl"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_20",
+   "versao_trazida": {
+    "branch": "claude/atk-protocol-setup-wzeajl",
+    "commit": "ae79241c6669"
+   },
+   "lote": 20
   },
   {
    "arquivo": "atk-kernel/ATK/SpectralBridge.lean",
@@ -2152,7 +2962,12 @@
    "branches": [
     "claude/atk-protocol-setup-wzeajl"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_17",
+   "versao_trazida": {
+    "branch": "claude/atk-protocol-setup-wzeajl",
+    "commit": "5ce7798eb387"
+   },
+   "lote": 17
   },
   {
    "arquivo": "atk-kernel/ATK/StatusHonesto.lean",
@@ -2168,7 +2983,12 @@
     "research/shanti-railway-20261208",
     "atk/belnap-honest-status-20261020"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_17",
+   "versao_trazida": {
+    "branch": "research/shanti-railway-20261208",
+    "commit": "efe985010e9f"
+   },
+   "lote": 17
   },
   {
    "arquivo": "atk-kernel/ATK/StructuralWitness.lean",
@@ -2183,7 +3003,12 @@
    "branches": [
     "shanti/final-root-direto-20261221"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_17",
+   "versao_trazida": {
+    "branch": "shanti/final-root-direto-20261221",
+    "commit": "09ce2baacbf3"
+   },
+   "lote": 17
   },
   {
    "arquivo": "atk-kernel/ATK/TeoriaI.lean",
@@ -2198,7 +3023,12 @@
    "branches": [
     "atk/beal-442-fermat42-20261013"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_17",
+   "versao_trazida": {
+    "branch": "atk/beal-442-fermat42-20261013",
+    "commit": "c26487bd27b7"
+   },
+   "lote": 17
   },
   {
    "arquivo": "atk-kernel/ATK/TerminalLanguage.lean",
@@ -2213,7 +3043,18 @@
    "branches": [
     "atk/language-audit-20261015"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_17",
+   "versao_trazida": {
+    "branch": "atk/language-audit-20261015",
+    "commit": "f0fafd969b19"
+   },
+   "lote": 17,
+   "risco": {
+    "imports_com_versao_diferente_no_main": [
+     "ATK.FinalRoot"
+    ],
+    "leitura": "na branch de origem esses módulos tinham outra versão; pode falhar no main"
+   }
   },
   {
    "arquivo": "atk-kernel/ATK/Transition.lean",
@@ -2228,7 +3069,12 @@
    "branches": [
     "atk-kernel-check"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_23",
+   "versao_trazida": {
+    "branch": "atk-kernel-check",
+    "commit": "553d7d7b629f"
+   },
+   "lote": 23
   },
   {
    "arquivo": "atk-kernel/ATK/TransversalSaturation.lean",
@@ -2243,7 +3089,12 @@
    "branches": [
     "proof/transversal-saturation-20261215"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_17",
+   "versao_trazida": {
+    "branch": "proof/transversal-saturation-20261215",
+    "commit": "c35c25dc3ece"
+   },
+   "lote": 17
   },
   {
    "arquivo": "atk-kernel/ATK/UCTF.lean",
@@ -2258,7 +3109,12 @@
    "branches": [
     "proof/transversal-saturation-20261215"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_20",
+   "versao_trazida": {
+    "branch": "proof/transversal-saturation-20261215",
+    "commit": "19c8df38efbc"
+   },
+   "lote": 20
   },
   {
    "arquivo": "atk-kernel/ATK/UCTFFinalRoot.lean",
@@ -2273,7 +3129,12 @@
    "branches": [
     "proof/transversal-saturation-20261215"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_21",
+   "versao_trazida": {
+    "branch": "proof/transversal-saturation-20261215",
+    "commit": "7b6c97658b36"
+   },
+   "lote": 21
   },
   {
    "arquivo": "atk-kernel/ATK/UMRFBSDAttack.lean",
@@ -2288,7 +3149,12 @@
    "branches": [
     "proof/transversal-saturation-20261215"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_23",
+   "versao_trazida": {
+    "branch": "proof/transversal-saturation-20261215",
+    "commit": "a4b8d5d19da2"
+   },
+   "lote": 23
   },
   {
    "arquivo": "atk-kernel/ATK/UMRFFinalRootGate.lean",
@@ -2303,7 +3169,12 @@
    "branches": [
     "proof/transversal-saturation-20261215"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_22",
+   "versao_trazida": {
+    "branch": "proof/transversal-saturation-20261215",
+    "commit": "aa8e4c2c86eb"
+   },
+   "lote": 22
   },
   {
    "arquivo": "atk-kernel/ATK/UMRFRealBinding.lean",
@@ -2318,7 +3189,12 @@
    "branches": [
     "proof/transversal-saturation-20261215"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_23",
+   "versao_trazida": {
+    "branch": "proof/transversal-saturation-20261215",
+    "commit": "0c451ab81169"
+   },
+   "lote": 23
   },
   {
    "arquivo": "atk-kernel/ATK/YMWilsonLoop.lean",
@@ -2333,7 +3209,22 @@
    "branches": [
     "atk/ym-wilson-loop-area-law-20261019"
    ],
-   "estado": "FORA_DO_MAIN_NAO_COMPILADO_NESTE_PINO"
+   "estado": "NO_MAIN_DELTA_LOTE_17",
+   "versao_trazida": {
+    "branch": "atk/ym-wilson-loop-area-law-20261019",
+    "commit": "19d4ef369ac0"
+   },
+   "lote": 17
   }
- ]
+ ],
+ "resumo": {
+  "NO_MAIN_DELTA": 150,
+  "NO_MAIN_FORA_DO_DELTA_RECUSADO_FONTE": 1,
+  "NO_MAIN_EM_ATKExterno_FORA_DO_DELTA": 1
+ },
+ "prs_abertos_cobertos": {
+  "#232": "shanti/final-root-direto-20261221 (11 arquivos .lean)",
+  "#244": "shanti/coexistencia (2)",
+  "#197": "audit/global-closure-exact-witness-gate-20261122 (1)"
+ }
 }
