@@ -14,6 +14,21 @@ if [ "$MCORE_VERIFY" = 1 ] && [ -z "${MCORE_LEAN_CMD:-}" ]; then
   fi
 fi
 mkdir -p "$MCORE_STATE_DIR"
+# Orquestrador único: o diretor roda aqui mesmo (todas as branches, histórico, evidências e extração do censo),
+# e as evidências por obrigação vão dentro de cada pacote dos agentes.
+if [ "${MCORE_DIRETOR_INLINE:-0}" = 1 ]; then
+  DIRECTOR_OUT="$MCORE_STATE_DIR/diretor" DIRECTOR_CENSO="${MCORE_CENSO:-0}" sh atk-kernel/mcnf/run_director.sh \
+    || echo "SHANTI_DIRETOR_FALHOU (seguindo com o que existir)"
+  [ -f "$MCORE_STATE_DIR/diretor/evidencias.json" ] && export MCORE_EVIDENCIAS="$MCORE_STATE_DIR/diretor/evidencias.json"
+fi
+# Censo: compila no kernel os próximos MCORE_CENSO_POR_CICLO arquivos .lean e atualiza o catálogo V/F/C/N.
+if [ "${MCORE_CENSO:-0}" = 1 ] && [ "$MCORE_VERIFY" = 1 ] && [ -f "$MCORE_STATE_DIR/diretor/censo/indice.json" ]; then
+  if [ -z "${MCORE_LEAN_CMD:-}" ]; then
+    (cd atk-kernel && lake build ATK >/dev/null 2>&1) && echo "SHANTI_CENSO_ATK_PRONTO" || echo "SHANTI_CENSO_ATK_SEM_BUILD (arquivos que importam ATK.* vão falhar)"
+  fi
+  MCORE_LEAN_TIMEOUT="${MCORE_CENSO_TIMEOUT:-300}" node atk-kernel/mcnf/censo.mjs "$MCORE_STATE_DIR/diretor/censo" "$MCORE_STATE_DIR/censo" \
+    || echo "SHANTI_CENSO_FALHOU"
+fi
 # Lotes manuais (executor = Claude na conversa): atk-kernel/mcnf/trabalho/<lote>/<tarefa>.json, no mesmo formato
 # que o diretor grava; o kernel verifica cada um a cada deploy.
 if [ "$MCORE_VERIFY" = 1 ] && [ -d atk-kernel/mcnf/trabalho ]; then
@@ -24,4 +39,8 @@ if [ "$MCORE_VERIFY" = 1 ] && [ -d atk-kernel/mcnf/trabalho ]; then
     echo "SHANTI_LOTE_MANUAL $nome $(node atk-kernel/mcnf/verificar_lean.mjs "$dest")"
   done
 fi
+# OPEN_MATH e CLOSED_MATH como vetores que convergem (lógico, quantitativo, residual), com histórico por execução.
+python3 atk-kernel/mcnf/convergencia.py --obrigacoes atk-kernel/scripts/obligations.json --portoes atk-kernel/scripts/terminal_gates.json \
+  --arquiteto "$(ls -1t "$MCORE_STATE_DIR"/diretor/arquiteto-*.json 2>/dev/null | head -1)" \
+  --censo "$MCORE_STATE_DIR/censo/catalogo.json" --historico "$MCORE_STATE_DIR/convergencia.json" || echo "SHANTI_CONVERGENCIA_FALHOU"
 exec node atk-kernel/mcnf/continuous_runner.mjs

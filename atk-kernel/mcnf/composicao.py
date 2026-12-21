@@ -175,7 +175,11 @@ def analisar(repos):
     resultado = {}
     for linha in LINHAS:
         nos_alvo = [n for n, s in alvos.items() if any(l == linha for l, _ in s)]
-        fechados = [n for n in nos_alvo if n in est]
+        # A linha só fecha quando o ENUNCIADO dela está estabelecido. Uma ponte, um produtor ou
+        # uma ligação estabelecidos (ex.: FermatLastTheorem = B2 de Beal) são peças, não fechamento.
+        enunciados = [n for n in nos_alvo if any(l == linha and p == "enunciado" for l, p in alvos[n])]
+        fechados = [n for n in enunciados if n in est]
+        pecas = [n for n in nos_alvo if n in est and n not in enunciados]
         sem_ext = [n for n in fechados if not est[n]["externa"]]
         melhores = []
         for n in nos_alvo:
@@ -201,8 +205,12 @@ def analisar(repos):
                 abertas_freq[a["premissa"]] = abertas_freq.get(a["premissa"], 0) + 1
         resultado[linha] = {
             "alvos_textuais": len(nos_alvo),
-            "fecha": bool(fechados), "fecha_sem_prova_externa": bool(sem_ext),
+            # MCORE_SEM_PROVA_EXTERNA=1: prova externa (fora do ShantiDraconis) não fecha linha; fica como peça.
+            "fecha": bool(sem_ext) if os.environ.get("MCORE_SEM_PROVA_EXTERNA") == "1" else bool(fechados),
+            "fecha_com_prova_externa": bool(fechados), "fecha_sem_prova_externa": bool(sem_ext),
             "cadeias": [arvore(n, est, regras, cru, set()) for n in (sem_ext or fechados)[:3]],
+            "pecas_estabelecidas": [{"alvo": cru.get(n, n), "papel": sorted(p for l, p in alvos[n] if l == linha),
+                                     "externa": est[n]["externa"]} for n in pecas],
             "rotas_restantes": len(dedup),
             "melhores_rotas": dedup[:8],
             "premissas_abertas_mais_frequentes": sorted(abertas_freq.items(), key=lambda kv: -kv[1])[:12],
