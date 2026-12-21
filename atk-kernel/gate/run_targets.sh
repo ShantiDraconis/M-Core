@@ -22,6 +22,9 @@
 #   delta       only modules new or changed since audits/provenance.json, in dependency batches
 #               (gate/delta_lotes.json): one DELTA_RESULT JSON line per module as soon as it finishes and one
 #               DELTA_LOTE_RESULT per batch; never stops at the first error; cost ceilings per batch and total
+#   unified     builds and audits the convergence/unification modules (ConvergenceLedger,
+#               UnifiedObligations, FinalCertificate, Coexistence, RHEnergyAlgebra, ZeroDeviation,
+#               ResidualModel) and prints the generated prova/refutação cross map
 #   candidates  separate run for experimental modules in gate/candidates.txt; reported per theorem,
 #               never blocks and never promotes an obligation (conditional transports)
 #
@@ -307,6 +310,23 @@ for step in "${STEPS[@]}"; do
       else tail -30 "$OUT/$f.build"; echo "INDIVIDUAL_BUILD_FAILED $f"; fi
       check_pin "individual pin changed"
     done ;;
+    unified) prepare
+      for f in ConvergenceLedger UnifiedObligations FinalCertificate Coexistence RHEnergyAlgebra ZeroDeviation ResidualModel; do
+        echo "UNIFIED_START $f source=$SRC"
+        lake build "ATK.$f" >"$OUT/$f.build" 2>&1 || { tail -60 "$OUT/$f.build"; fail "unified build failed: $f"; }
+        rc=0; lake env lean "ATK/$f.lean" >"$OUT/$f.audit" 2>&1 || rc=$?
+        cat "$OUT/$f.audit"
+        [ "$rc" -eq 0 ] || fail "unified elaboration failed: $f"
+        awk '/^#print axioms / {print $3}' "ATK/$f.lean" >"$OUT/$f.expected"
+        if [ -s "$OUT/$f.expected" ]; then
+          python3 gate/check_gate.py "$OUT/$f.audit" "$OUT/$f.expected" | tee "$OUT/$f.check" || fail "unified axiom audit failed: $f"
+        fi
+        check_pin "unified pin changed"
+        echo "UNIFIED_PASS $f"
+      done
+      lake env lean scripts/CrossMap.lean >"$OUT/CROSS_MAP_PROVA_REFUTACAO.json" 2>"$OUT/crossmap.err" || fail "cross map failed"
+      cat "$OUT/CROSS_MAP_PROVA_REFUTACAO.json"
+      echo UNIFIED_GATE_PASS ;;
     candidates) candidates ;;
     delta) prepare
       # Delta por lotes (gate/delta_lotes.json, gerado por gate/gerar_lotes.py): cada lote é uma etapa completa,

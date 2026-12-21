@@ -1,4 +1,26 @@
 {
+ "schema": "mcore.registro.v1/handoff",
+ "regra": "ao parar, o agente grava onde parou; quem retoma lê isto, a fila e GLOBAL_STATE antes de agir",
+ "formato": {
+  "tarefa": "id em AGENT_TASK_QUEUE.json",
+  "agente": "nome do agente",
+  "parou_em": "ISO 8601",
+  "feito": "o que mudou (arquivo, commit)",
+  "proximo_passo": "ação concreta",
+  "evidencias": "ids em EVIDENCE_REGISTRY.json",
+  "tentativas_descartadas": "ids em FAILED_ATTEMPTS.json"
+ },
+ "entradas": [
+  {
+   "tarefa": "T-O1m",
+   "agente": "Shanti Draconis (composição)",
+   "parou_em": "2026-12-21T03:20:00Z",
+   "feito": "composição corrigida (PR #218) e registro único gerado",
+   "proximo_passo": "grafo de declarações e rotas condicionais cruzadas; tabela de proveniência da rota de RH",
+   "evidencias": "EVIDENCE_REGISTRY.json",
+   "tentativas_descartadas": "FA-001..FA-005"
+  }
+ ],
  "atualizado": "2026-12-21",
  "protocolo": {
   "campos": [
