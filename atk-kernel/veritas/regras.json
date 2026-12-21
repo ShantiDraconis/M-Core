@@ -1,0 +1,87 @@
+{
+  "descricao": "Graus de evidência (0, 50, 100), os mesmos da escala Grau de Veritas.lean (zero, meio, um). Só o kernel com registro de compilação dá 100.",
+  "evidencias": {
+    "prova_kernel_ci": {
+      "grau": 100,
+      "significado": "prova aceita pelo kernel do Lean, com registro de compilação (CI ou certificado do portão), só axiomas padrão"
+    },
+    "prova_kernel_local": {
+      "grau": 50,
+      "significado": "prova aceita pelo kernel só em build local, ainda não reproduzida"
+    },
+    "prova_explicita_nao_compilada": {
+      "grau": 50,
+      "significado": "termo de prova escrito, sem sorry, que ainda não passou pelo kernel"
+    },
+    "teorema_mathlib": {
+      "grau": 50,
+      "significado": "o enunciado (ou um equivalente direto) já é teorema da Mathlib, mas não está ligado aqui"
+    },
+    "literatura": {
+      "grau": 50,
+      "significado": "resultado publicado e aceito, não formalizado"
+    },
+    "verificacao_intervalar": {
+      "grau": 50,
+      "significado": "verificação numérica rigorosa (aritmética intervalar) fora do kernel; vale só até a cota"
+    },
+    "contraexemplo_explicito": {
+      "grau": 50,
+      "significado": "contraexemplo concreto escrito, ainda não checado no kernel"
+    },
+    "contraexemplo_kernel": {
+      "grau": 100,
+      "significado": "refutação aceita pelo kernel com registro de compilação"
+    },
+    "inconsistencia_explicita": {
+      "grau": 50,
+      "significado": "derivação de False a partir dos axiomas do arquivo, escrita e não checada no kernel; a teoria do arquivo fica coexistente"
+    },
+    "argumento_escrito": {
+      "grau": 50,
+      "significado": "argumento matemático completo escrito em prosa, não formalizado"
+    },
+    "contraexemplo_kernel_local": {
+      "grau": 50,
+      "significado": "refutação aceita pelo kernel só em build local, ainda não reproduzida em CI"
+    },
+    "inconsistencia_kernel_local": {
+      "grau": 50,
+      "significado": "derivação de False aceita pelo kernel só em build local; a teoria do arquivo fica coexistente"
+    },
+    "nenhuma": {
+      "grau": 0,
+      "significado": "sem evidência registrada"
+    }
+  },
+  "status_obrigacoes": {
+    "PROVADA_NO_KERNEL": [
+      100,
+      0
+    ],
+    "CLOSED": [
+      100,
+      0
+    ],
+    "PARCIAL_NO_MODELO_DO_LANE": [
+      50,
+      0
+    ],
+    "PARTE_DO_POSTO_NO_KERNEL": [
+      50,
+      0
+    ],
+    "PUBLICADA_NAO_FORMALIZADA": [
+      50,
+      0
+    ],
+    "OPEN_MATH": [
+      0,
+      0
+    ],
+    "NAO_EXISTE_NA_MATHLIB": [
+      0,
+      0
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "repositorio": "ShantiDraconis/M-Core (atk-kernel)",
+ "nota": "Obrigações, pontes e ligações vêm de `scripts/obligations.json`; as linhas, de `scripts/terminal_gates.json`. O juiz continua sendo `scripts/universal_green.py`, que não foi alterado. Os quatro estados do juiz (PROVADA, REFUTADA, ABERTA, INCONSISTENTE) são exatamente os quatro vetores puros de Belnap: (100,0), (0,100), (0,0) e (100,100). A varredura cobre `ATK/`.",
+ "itens": [
+  {
+   "id": "O1m",
+   "tipo": "obrigação ABERTA",
+   "locais": [],
+   "enunciado": "Tendsto ATK.Conditional.Riemann.DN atTop (nhds 0)",
+   "evidencias": [
+    {
+     "tipo": "prova_kernel_local",
+     "lado": "pro",
+     "nota": "audits/rh_portao_certificado.json: ATK.Terminal.RH.produtor := rh_iff_DN.mp riemannHypothesis (lsernau/grh-lean@72fead1), Lean 4.35.0, Mathlib 56a0058, 9898 jobs, 0 erros, axiomas padrão; build local de 2 CPUs, não reproduzido em CI"
+    }
+   ],
+   "cota": "",
+   "remocao": "reproduzir o portão RH em CI (sobe para 100) e corrigir o status OPEN_MATH em obligations.json"
+  }
+ ]
+}
