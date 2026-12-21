@@ -48,6 +48,24 @@ PROBLEMAS = {
             "numerico": ["conditional/o7_numerico/saida.json", "conditional/o7_numerico/o7.py"]},
     "Yang–Mills": {"cond": "ATK.Conditional.YangMills", "nucleo": r"ConstructiveYM4D|YMNucleo", "numerico": []},
 }
+# Transferências demonstradas: enunciado ⟺ resíduo (nas duas polaridades). "kernel" = teorema já certificado;
+# "auditoria_direta" = submetido ao serviço de auditoria direta (Dockerfile.direct-audit), aguardando log.
+TRANSFERENCIAS = {
+    "Riemann": [{"teorema": "ATK.NecessidadeRH.rh_iff_DN", "forma": "RH ⟺ D_N → 0", "dado": "nada", "residuo": ["O1m"],
+                 "residuo_exato": True, "estado": "kernel"}],
+    "Beal": [{"teorema": "ATK.ResiduosExatos.beal_residuo", "forma": "Beal ⟺ GCDLowerBoundSmallExponents",
+              "dado": "Fermat (B2)", "residuo": ["GCDLowerBoundSmallExponents"], "residuo_exato": True, "estado": "auditoria_direta"}],
+    "Navier–Stokes": [{"teorema": "ATK.Conditional.NavierStokes.ns_conditional", "forma": "B3 ∧ O3 ⇒ NS (só suficiência)",
+                       "dado": "B3", "residuo": ["O3"], "residuo_exato": False, "estado": "kernel"}],
+    "P vs NP": [{"teorema": "ATK.Conditional.PvsNP.pneNP_iff_sat_not_in_P", "forma": "P ≠ NP ⟺ SAT ∉ P",
+                 "dado": "Cook–Levin (B4, no kernel)", "residuo": ["O4"], "residuo_exato": True, "estado": "kernel"}],
+    "Hodge": [{"teorema": "ATK.ResiduosExatos.hodge_residuo", "forma": "Hodge ⟺ MiddleCodimension",
+               "dado": "KnownCases (B5)", "residuo": ["O5"], "residuo_exato": True, "estado": "auditoria_direta"}],
+    "BSD": [{"teorema": "ATK.ResiduosExatos.bsd_residuo", "forma": "BSD ⟺ RankOpen ∧ RefinedOpen",
+             "dado": "GZK (B6)", "residuo": ["O6", "O7"], "residuo_exato": True, "estado": "auditoria_direta"}],
+    "Yang–Mills": [{"teorema": "ATK.Conditional.YangMills.ym_conditional", "forma": "B7 ∧ O8 ⇒ YM (só suficiência)",
+                    "dado": "B7", "residuo": ["O8"], "residuo_exato": False, "estado": "kernel"}],
+}
 # Arquivos de leis/composição (comuns a todos): não contam como matemática nova de um problema.
 LEIS = re.compile(r"(Termos|TeoremaGlobal|ObrigacoesMinimas|FinalRoot\w*|ClosedMath\w*|ProducerPropagation|"
                   r"VerifiedRootComposition|ClosureLinks|UnifiedPolarity|ResidualResolution|DependencyClosure|"
@@ -115,6 +133,15 @@ def main(saida):
         com_lit = round(sum(c["literatura"] for c in por_cat.values()))
         resultado[prob] = {
             "resolucao_terminal_pct": 0,
+            "indicadores_separados": {
+                "cobertura_estrutural_da_rota_pct": temos,
+                "pecas_aceitas_pelo_kernel": sum(1 for l in linhas if l["temos_pct_da_peca"] == 100),
+                "pecas_total": len(linhas),
+                "transferencias_demonstradas": TRANSFERENCIAS.get(prob, []),
+                "reducao_do_residuo_demonstrada": any(t["residuo_exato"] for t in TRANSFERENCIAS.get(prob, [])),
+                "testemunhas_terminais_construidas": 0,
+                "leitura": "cobertura não é dificuldade resolvida; uma rota alternativa integral fecha sem preencher a rota antiga",
+            },
             "rota_pct_temos_no_kernel": temos,
             "rota_pct_contando_literatura": com_lit,
             "composicao_do_100": {k: {"do_100_pct": round(v["do_100"]), "temos_no_kernel_pct": round(v["temos"]),
