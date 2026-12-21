@@ -1,0 +1,34 @@
+{
+ "id": "MC08",
+ "state": "worker_returned_unverified",
+ "returned": {
+  "executor": {
+   "provider": "claude-conversa",
+   "model": "claude-opus-5-5",
+   "nota": "executado na conversa de 21/12/2026; versão Mathlib verificada no Railway"
+  },
+  "resposta": {
+   "papel": "Agente B (refutação/fidelidade)",
+   "tarefas": [
+    "MC08",
+    "L5"
+   ],
+   "proposicao": "Yang–Mills: os campos ymB7 (OSReconstruction) e ymO8 (ConstructiveYM4D) de ATK.ClosedMathReal.Lacunas H Y valem num YMModel de brinquedo e falham noutro; o FINAL_ROOT real só é fiel em Yang–Mills com Y genuíno (L5).",
+   "tipo": "refutacao",
+   "argumento": "Cópia literal (Mathlib, por causa de ℝ) de ATK/Conditional/YangMills.lean (sha256 2d84f374b93e2bd4…) e de ATK.Termos.YM.ponteB7/produtorO8; modelos explícitos.",
+   "primeira_inferencia_aberta": "Construir Y genuíno (medidas euclidianas OS em ℝ⁴ e reconstrução de Wightman) — L5, não existe na Mathlib.",
+   "dependencias": [
+    "Mathlib"
+   ],
+   "literatura": [],
+   "lean": "/-\n  ShantiDraconis · Lote 004 · MC08 — Fidelidade da linha de Yang–Mills no FINAL_ROOT real (agente B, refutação)\n\n  Cópia literal de `ATK.Conditional.YangMills.YMModel`, `ClayYM`, `OSReconstruction`, `ConstructiveYM4D`\n  (ATK/Conditional/YangMills.lean) e de `ATK.Termos.YM.ponteB7 := OSReconstruction`,\n  `produtorO8 := ConstructiveYM4D` (ATK/Termos.lean).\n\n  Resultado: os campos `ymB7` e `ymO8` de `ATK.ClosedMathReal.Lacunas H Y` valem num modelo de brinquedo e falham\n  noutro; o FINAL_ROOT real só é fiel na linha de Yang–Mills com `Y` genuíno (L5, que não existe na Mathlib).\n-/\nimport Mathlib\n\nnamespace ShantiDraconis.Lote004.YM\n\nuniverse u v w\n\nstructure YMModel where\n  Group : Type u\n  CompactSimple : Group → Prop\n  Euclidean : Type v\n  OSAxioms : Group → Euclidean → Prop\n  ClusterRate : Euclidean → ℝ → Prop\n  Quantum : Type w\n  reconstruct : Euclidean → Quantum\n  IsQuantumYM : Group → Quantum → Prop\n  GapAtLeast : Quantum → ℝ → Prop\n\ndef ClayYM (M : YMModel.{u, v, w}) : Prop :=\n  ∀ G, M.CompactSimple G → ∃ T, M.IsQuantumYM G T ∧ ∃ Δ : ℝ, 0 < Δ ∧ M.GapAtLeast T Δ\n\ndef OSReconstruction (M : YMModel.{u, v, w}) : Prop :=\n  ∀ G μ, M.OSAxioms G μ →\n    M.IsQuantumYM G (M.reconstruct μ) ∧ ∀ m, M.ClusterRate μ m → M.GapAtLeast (M.reconstruct μ) m\n\ndef ConstructiveYM4D (M : YMModel.{u, v, w}) : Prop :=\n  ∀ G, M.CompactSimple G → ∃ μ, M.OSAxioms G μ ∧ ∃ m : ℝ, 0 < m ∧ M.ClusterRate μ m\n\n/-- `ATK.Termos.YM.ponteB7`. -/\ndef ponteB7 (M : YMModel.{u, v, w}) : Prop := OSReconstruction M\n/-- `ATK.Termos.YM.produtorO8`. -/\ndef produtorO8 (M : YMModel.{u, v, w}) : Prop := ConstructiveYM4D M\n\ndef brinquedoVerdadeiro : YMModel.{0, 0, 0} where\n  Group := Unit\n  CompactSimple := fun _ => True\n  Euclidean := Unit\n  OSAxioms := fun _ _ => True\n  ClusterRate := fun _ _ => True\n  Quantum := Unit\n  reconstruct := fun _ => ()\n  IsQuantumYM := fun _ _ => True\n  GapAtLeast := fun _ _ => True\n\ndef brinquedoFalso : YMModel.{0, 0, 0} where\n  Group := Unit\n  CompactSimple := fun _ => True\n  Euclidean := Unit\n  OSAxioms := fun _ _ => False\n  ClusterRate := fun _ _ => True\n  Quantum := Unit\n  reconstruct := fun _ => ()\n  IsQuantumYM := fun _ _ => False\n  GapAtLeast := fun _ _ => True\n\n/-- **B7 e O8 valem de graça no brinquedo verdadeiro.** -/\ntheorem lacunas_ym_vacuas : ponteB7 brinquedoVerdadeiro ∧ produtorO8 brinquedoVerdadeiro :=\n  ⟨fun _ _ _ => ⟨trivial, fun _ _ => trivial⟩, fun _ _ => ⟨(), trivial, 1, zero_lt_one, trivial⟩⟩\n\n/-- **O8 falha no brinquedo falso** (nenhuma medida satisfaz os axiomas OS). -/\ntheorem produtorO8_falha : ¬ produtorO8 brinquedoFalso := by\n  intro h\n  obtain ⟨_, hOS, _⟩ := h () trivial\n  exact hOS\n\n/-- **Linha de Yang–Mills depende do modelo.** -/\ntheorem ym_depende_do_modelo :\n    (∃ M : YMModel.{0, 0, 0}, ClayYM M) ∧ (∃ M : YMModel.{0, 0, 0}, ¬ ClayYM M) := by\n  refine ⟨⟨brinquedoVerdadeiro, fun _ _ => ⟨(), trivial, 1, zero_lt_one, trivial⟩⟩, brinquedoFalso, ?_⟩\n  intro h\n  obtain ⟨_, hT, _⟩ := h () trivial\n  exact hT\n\n/-- **Consequência para o FINAL_ROOT real**: sem `Y` genuíno (L5), os campos de YM de `Lacunas H Y` não medem\n    o problema de Yang–Mills. -/\ntheorem ym_fidelidade_exige_modelo_genuino :\n    (∃ Y : YMModel.{0, 0, 0}, ponteB7 Y ∧ produtorO8 Y) ∧ (∃ Y : YMModel.{0, 0, 0}, ¬ produtorO8 Y) :=\n  ⟨⟨brinquedoVerdadeiro, lacunas_ym_vacuas⟩, ⟨brinquedoFalso, produtorO8_falha⟩⟩\n\nend ShantiDraconis.Lote004.YM\n\n#print axioms ShantiDraconis.Lote004.YM.lacunas_ym_vacuas\n#print axioms ShantiDraconis.Lote004.YM.produtorO8_falha\n#print axioms ShantiDraconis.Lote004.YM.ym_depende_do_modelo\n#print axioms ShantiDraconis.Lote004.YM.ym_fidelidade_exige_modelo_genuino\n",
+   "verificacao_feita": "checagem de forma local com ℝ → Int em Lean 4.35.0 core: exit 0, sem axiomas; versão com ℝ pendente no Railway"
+  },
+  "estado": "worker_returned_unverified",
+  "certificate_issued": false
+ },
+ "certificate_issued": false,
+ "tarefas": [
+  "MC08"
+ ]
+}

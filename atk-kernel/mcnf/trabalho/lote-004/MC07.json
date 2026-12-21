@@ -1,0 +1,34 @@
+{
+ "id": "MC07",
+ "state": "worker_returned_unverified",
+ "returned": {
+  "executor": {
+   "provider": "claude-conversa",
+   "model": "claude-opus-5-5",
+   "nota": "executado na conversa de 21/12/2026; compilado com Lean 4.35.0 core"
+  },
+  "resposta": {
+   "papel": "Agente B (refutação/fidelidade)",
+   "tarefas": [
+    "MC07",
+    "L3"
+   ],
+   "proposicao": "Hodge: os campos hodgeB5 (KnownCases) e hodgeO5 (MiddleCodimension) de ATK.ClosedMathReal.Lacunas H Y valem num HodgeModel de brinquedo e falham noutro; o FINAL_ROOT real só é fiel em Hodge com H genuíno (L3).",
+   "tipo": "refutacao",
+   "argumento": "Cópia literal (Lean core) de ATK/Conditional/Hodge.lean (sha256 aa3719783ab8e671…) e de ATK.Termos.Hodge.ponteB5/produtorO5; modelos explícitos.",
+   "primeira_inferencia_aberta": "Construir H genuíno (cohomologia de Hodge de variedades projetivas lisas) — L3, não existe na Mathlib.",
+   "dependencias": [
+    "Lean 4 core"
+   ],
+   "literatura": [],
+   "lean": "/-\n  ShantiDraconis · Lote 004 · MC07 — Fidelidade da linha de Hodge no FINAL_ROOT real (agente B, refutação)\n\n  Cópia literal (só Lean core) de `ATK.Conditional.Hodge.HodgeModel`, `HodgeConjecture`, `KnownCases`,\n  `MiddleCodimension` (ATK/Conditional/Hodge.lean) e de `ATK.Termos.Hodge.ponteB5 := KnownCases`,\n  `produtorO5 := MiddleCodimension` (ATK/Termos.lean).\n\n  Resultado: os campos `hodgeB5` e `hodgeO5` de `ATK.ClosedMathReal.Lacunas H Y` valem num modelo de brinquedo e\n  falham noutro. Então o FINAL_ROOT real (`SReal H Y`) só é fiel na linha de Hodge com `H` genuíno (L3, que não\n  existe na Mathlib). Mesmo padrão de `ATK.FinalRoot.ns_depende_do_modelo` e `pnp_depende_do_modelo`.\n-/\nnamespace ShantiDraconis.Lote004.Hodge\n\nuniverse u v\n\nstructure HodgeModel where\n  Variety : Type u\n  SmoothProjective : Variety → Prop\n  dim : Variety → Nat\n  Class : Variety → Nat → Type v\n  IsHodge : {X : Variety} → {p : Nat} → Class X p → Prop\n  IsAlgebraic : {X : Variety} → {p : Nat} → Class X p → Prop\n\ndef HodgeConjecture (M : HodgeModel.{u, v}) : Prop :=\n  ∀ X, M.SmoothProjective X → ∀ (p : Nat) (α : M.Class X p), M.IsHodge α → M.IsAlgebraic α\n\ndef KnownCases (M : HodgeModel.{u, v}) : Prop :=\n  ∀ X, M.SmoothProjective X → ∀ (p : Nat) (α : M.Class X p),\n    (p ≤ 1 ∨ M.dim X ≤ p + 1) → M.IsHodge α → M.IsAlgebraic α\n\ndef MiddleCodimension (M : HodgeModel.{u, v}) : Prop :=\n  ∀ X, M.SmoothProjective X → ∀ (p : Nat) (α : M.Class X p),\n    2 ≤ p → p + 2 ≤ M.dim X → M.IsHodge α → M.IsAlgebraic α\n\n/-- `ATK.Termos.Hodge.ponteB5`. -/\ndef ponteB5 (M : HodgeModel.{u, v}) : Prop := KnownCases M\n/-- `ATK.Termos.Hodge.produtorO5`. -/\ndef produtorO5 (M : HodgeModel.{u, v}) : Prop := MiddleCodimension M\n\n/-- Modelo em que toda classe é algébrica. -/\ndef brinquedoVerdadeiro : HodgeModel.{0, 0} where\n  Variety := Unit\n  SmoothProjective := fun _ => True\n  dim := fun _ => 4\n  Class := fun _ _ => Unit\n  IsHodge := fun _ => True\n  IsAlgebraic := fun _ => True\n\n/-- Modelo com uma variedade de dimensão 4 e uma classe de Hodge não algébrica em codimensão 2. -/\ndef brinquedoFalso : HodgeModel.{0, 0} where\n  Variety := Unit\n  SmoothProjective := fun _ => True\n  dim := fun _ => 4\n  Class := fun _ _ => Unit\n  IsHodge := fun _ => True\n  IsAlgebraic := fun _ => False\n\n/-- **B5 e O5 valem de graça no brinquedo verdadeiro.** -/\ntheorem lacunas_hodge_vacuas : ponteB5 brinquedoVerdadeiro ∧ produtorO5 brinquedoVerdadeiro :=\n  ⟨fun _ _ _ _ _ _ => trivial, fun _ _ _ _ _ _ _ => trivial⟩\n\n/-- **O5 falha no brinquedo falso** (p = 2, dim = 4). -/\ntheorem produtorO5_falha : ¬ produtorO5 brinquedoFalso :=\n  fun h => h () trivial 2 () (Nat.le_refl 2) (Nat.le_refl 4) trivial\n\n/-- **Linha de Hodge depende do modelo**: o enunciado paramétrico é verdadeiro num modelo e falso noutro. -/\ntheorem hodge_depende_do_modelo :\n    (∃ M : HodgeModel.{0, 0}, HodgeConjecture M) ∧ (∃ M : HodgeModel.{0, 0}, ¬ HodgeConjecture M) :=\n  ⟨⟨brinquedoVerdadeiro, fun _ _ _ _ _ => trivial⟩,\n   ⟨brinquedoFalso, fun h => h () trivial 2 () trivial⟩⟩\n\n/-- **Consequência para o FINAL_ROOT real**: existem modelos em que os campos de Hodge de `Lacunas H Y` são\n    triviais e modelos em que são falsos; sem `H` genuíno (L3) esses campos não medem a conjectura de Hodge. -/\ntheorem hodge_fidelidade_exige_modelo_genuino :\n    (∃ H : HodgeModel.{0, 0}, ponteB5 H ∧ produtorO5 H) ∧ (∃ H : HodgeModel.{0, 0}, ¬ produtorO5 H) :=\n  ⟨⟨brinquedoVerdadeiro, lacunas_hodge_vacuas⟩, ⟨brinquedoFalso, produtorO5_falha⟩⟩\n\nend ShantiDraconis.Lote004.Hodge\n\n#print axioms ShantiDraconis.Lote004.Hodge.lacunas_hodge_vacuas\n#print axioms ShantiDraconis.Lote004.Hodge.produtorO5_falha\n#print axioms ShantiDraconis.Lote004.Hodge.hodge_depende_do_modelo\n#print axioms ShantiDraconis.Lote004.Hodge.hodge_fidelidade_exige_modelo_genuino\n",
+   "verificacao_feita": "lean MC07_hodge.lean com Lean 4.35.0 core: exit 0; os 4 teoremas sem nenhum axioma"
+  },
+  "estado": "worker_returned_unverified",
+  "certificate_issued": false
+ },
+ "certificate_issued": false,
+ "tarefas": [
+  "MC07"
+ ]
+}

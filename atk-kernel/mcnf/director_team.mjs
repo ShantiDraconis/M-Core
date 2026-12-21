@@ -108,10 +108,19 @@ else if(cmd==='job'){
  const base=job=>({id:job.id,task_ids:job.task_ids,tasks:work.tasks.filter(t=>job.task_ids.includes(t.id)),evidencias:evidenciasDo(job),foco:focoDo(job)});
  const hashDe=job=>createHash('sha256').update(JSON.stringify(base(job))).digest('hex').slice(0,16);
  const esgotado=job=>{const m=memoria[job.id]?.[hashDe(job)];return !!m&&(m.ultimo==='KERNEL_OK'||m.tentativas>=maxTent);};
- const eligible=todos.filter(j=>!esgotado(j));
- const delta={na_fila:todos.length,ja_resolvidos_ou_esgotados:todos.length-eligible.length,elegiveis:eligible.length};
+ // Agente C (reconstrução independente): para cada pacote que passou no kernel, uma tarefa "C-<id>" com o mesmo
+ // enunciado, sem a prova de A, por outro provedor. Entra na frente da fila: confirma antes de avançar.
+ const okDe=id=>Object.values(memoria[id]||{}).find(m=>m.ultimo==='KERNEL_OK');
+ const reconstrucoes=dispatch.jobs.filter(j=>!String(j.id).startsWith('C-')&&okDe(j.id))
+  .map(j=>({...j,id:'C-'+j.id,base_id:j.id,papel:'reconstrucao_independente',evitar_provedor:okDe(j.id).provedor||null}));
+ const eligible=[...reconstrucoes,...todos].filter(j=>!esgotado(j));
+ const delta={na_fila:todos.length,ja_resolvidos_ou_esgotados:todos.length+reconstrucoes.length-eligible.length,elegiveis:eligible.length,
+  reconstrucoes_C:{pendentes:reconstrucoes.filter(j=>!esgotado(j)).length,confirmadas:reconstrucoes.filter(j=>okDe(j.id)).length}};
  // OFFSET faz a fila girar entre ciclos: cada ciclo pega os próximos MAX_JOBS pacotes.
- const queue=eligible.length?Array.from({length:Math.min(limit,eligible.length)},(_,k)=>eligible[(offset+k)%eligible.length]):[];let cursor=0;
+ // Até metade das vagas vai para reconstruções C (prioridade); o resto gira sobre a fila normal pelo OFFSET.
+ const cElig=eligible.filter(j=>j.papel==='reconstrucao_independente'),aElig=eligible.filter(j=>j.papel!=='reconstrucao_independente');
+ const cVagas=Math.min(cElig.length,Math.ceil(limit/2)),aVagas=Math.min(aElig.length,limit-cVagas);
+ const queue=[...cElig.slice(0,cVagas),...Array.from({length:aVagas},(_,k)=>aElig[(offset+k)%aElig.length])];let cursor=0;
  const concurrency=Math.max(1,Math.min(4,Number(process.env.MCORE_WORKERS)||2));
  async function runOne(job){
   const h=hashDe(job);
