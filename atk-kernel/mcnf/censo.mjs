@@ -33,7 +33,12 @@ for (const e of indice) {
   const doProj = [...lean.matchAll(/^import\s+(\S+)/gm)].map(m => m[1]).filter(m => !/^(Mathlib|Std|Lean|Init|Batteries|Aesop|Qq|Plausible|ProofWidgets|ImportGraph|LeanSearchClient)(\.|$)/.test(m));
   if (doProj.length) { cat.arquivos[e.blob] = {...a, estado: 'DEPENDE_DO_PROJETO', imports_do_projeto: doProj.slice(0, 20), motivo_anterior: a.motivo}; reclass++; }
 }
-const fila = indice.filter(e => !cat.arquivos[e.blob]);
+// Pontas dos ramos antes do histórico; foco por caminho, não como atestado matemático.
+const foco = /hodge|bsd|birch|yang.?mills|riemann|navier|beal|pvsnp|terminal|closedmath|finalroot/i;
+const fila = indice.filter(e => !cat.arquivos[e.blob]).sort((a,b) =>
+  Number(Boolean(b.atual))-Number(Boolean(a.atual)) ||
+  Number(foco.test(b.caminho))-Number(foco.test(a.caminho)) ||
+  a.caminho.localeCompare(b.caminho));
 const compilaveis = [];
 let semCpu = 0;
 for (const e of fila) {
