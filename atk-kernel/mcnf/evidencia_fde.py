@@ -33,6 +33,22 @@ DIFERENCA_DE_MODELOS = [
     {"linha": "Hodge", "teorema": "ShantiDraconis.Lote004.Hodge.hodge_depende_do_modelo (lote-004 MC07)"},
     {"linha": "Yang–Mills", "teorema": "ShantiDraconis.Lote004.YM.ym_depende_do_modelo (lote-004 MC08)"},
 ]
+# Espaço de obstrução de cada problema (ATK.Obstrucoes): enunciado ⟺ obstrução vazia; habitante = refutação.
+OBSTRUCAO = {
+    "Riemann": {"lean": "ATK.Obstrucoes.inf_zero_iff_sem_obstrucao + ATK.NecessidadeRH.rh_iff_iInf_DN",
+                "refutacao": "ε > 0 com ε ≤ D_N para todo N"},
+    "Beal": {"lean": "ATK.Obstrucoes.ObstrucaoBeal / beal_iff_sem_obstrucao / refuta_beal",
+             "refutacao": "(a,b,c,x,y,z) com x,y,z > 2, a^x + b^y = c^z e mdc(a,b,c) = 1"},
+    "Navier–Stokes": {"lean": "ATK.Obstrucoes.ObstrucaoNS / ns_iff_sem_obstrucao",
+                      "refutacao": "dado admissível sem solução suave global"},
+    "P vs NP": {"lean": "ATK.Obstrucoes.pnp_iff_sem_obstrucao (dado Cook–Levin)", "refutacao": "SAT ∈ P"},
+    "Hodge": {"lean": "ATK.Obstrucoes.ObstrucaoHodgeMeio / hodge_iff_sem_obstrucao_meio (dado B5)",
+              "refutacao": "classe de Hodge não algébrica com 2 ≤ p e p + 2 ≤ dim X"},
+    "BSD": {"lean": "ATK.Obstrucoes.ObstrucaoBSDResiduo / bsd_iff_sem_obstrucao_residuo (dado B6)",
+            "refutacao": "curva com posto analítico ≥ 2 e posto diferente, ou fórmula refinada falhando"},
+    "Yang–Mills": {"lean": "ATK.Obstrucoes.ObstrucaoYM / ym_iff_sem_obstrucao",
+                   "refutacao": "grupo compacto simples sem teoria quântica com lacuna positiva"},
+}
 DIFERENCA_DE_FORMULACOES = [
     {"o_que": "R111 forma 1 (o ponto de encontro I dá final verdadeiro)", "teorema": "R111_forma1_refutada", "valor": [0, 1]},
 ]
@@ -64,6 +80,7 @@ def main(saida):
                            "via": exata["teorema"] if exata else "sem transferência exata (só suficiência)",
                            "residuo": exata["residuo"] if exata else [t["residuo"] for t in ts],
                            "numerico_arquivos": len(numerico.get(prob, {}).get("tendencia", {}).get("arquivos", [])),
+                           "obstrucao": OBSTRUCAO.get(prob),
                            "nota": "numérico e literatura não contam como prova"}
     acc = (max(p["valor_formal"][0] for p in problemas.values()), max(p["valor_formal"][1] for p in problemas.values()))
     out = {"definicao": __doc__.split("\n\n")[1].strip(),
