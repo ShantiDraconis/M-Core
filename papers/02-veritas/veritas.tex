@@ -40,9 +40,9 @@ closure.
 (exit code 0, no errors or warnings, \texttt{KERNEL\_OK}; for the earlier subset the recorded
 \lean{\#print axioms} output is \lean{propext}, \lean{Quot.sound}); there is no CI build record, so in the project's vocabulary these
 results are \st{VERIFICATION\_REQUIRED}. The wheel comparison of Section~\ref{sec:div} is in
-\file{atk-kernel/ATK/VeritasWheel.lean} (pull request \#228), checked locally with Lean~4.35.0,
+\file{atk-kernel/ATK/VeritasWheel.lean} (in main since \sha{039f159}, pull request \#228), checked locally with Lean~4.35.0,
 same state. The exact-point theorems of Section~\ref{sec:points} are in
-\file{atk-kernel/ATK/PontoExato.lean} (open pull request \#222), also core-only, with a recorded
+\file{atk-kernel/ATK/PontoExato.lean} (in main since \sha{c492ee9}, pull request \#222), also core-only, with a recorded
 local Lean~4.35.0 check and the same state. Every theorem is a finite case check or a linear
 arithmetic identity; the reader can re-check it in seconds with \texttt{lean Veritas\_lote003.lean}.
 No build was re-run for this paper.}
@@ -392,7 +392,7 @@ formalised, so $\Sigma$ is a product of eight independent factors.
 
 Each axis has two layers that never mix in the closure criterion: a \emph{classical} layer, which
 is the state of the registry, and a \emph{coexistence} layer, which is the evidence vector with
-its friction. The state recorded in \file{registro/EIXOS.json} (pull request \#222) is:
+its friction. The state recorded in \file{registro/EIXOS.json} (in main since \sha{c492ee9}) is:
 
 \begin{center}\small
 \begin{tabular}{@{}p{5.2cm}lp{4.6cm}@{}}\toprule
@@ -441,8 +441,8 @@ Origin & field \lean{returned.resposta.lean} of \file{atk-kernel/mcnf/trabalho/l
 Recorded check & same JSON, field \lean{verificacao\_feita}: Lean 4.35.0, exit 0, 0 errors, 0 warnings, \texttt{KERNEL\_OK}; registry state \lean{worker\_returned\_unverified}\\
 Earlier subset & \file{atk-kernel/ATK/Veritas.lean}, merged into main from pull request \#209 (commit \sha{6ff06eb}), 28 theorems, recorded local check on 2026-12-19\\
 State & \st{VERIFICATION\_REQUIRED} (no CI record)\\
-Exact points & \file{atk-kernel/ATK/PontoExato.lean}, blob \sha{a939872662}, pull request \#222 (head \sha{9469eaebb1}, stacked on \#219), recorded local Lean~4.35.0 check; \st{VERIFICATION\_REQUIRED}\\
-Wheel comparison & \file{atk-kernel/ATK/VeritasWheel.lean}, blob \sha{e92a3ca03d}, pull request \#228 (head \sha{5e85e52}); 21 theorems, Lean~4.35.0 core against \file{ATK/Veritas.lean} of main: exit 0, no warnings, axioms $\subseteq\{\lean{propext},\lean{Classical.choice},\lean{Quot.sound}\}$; recorded as \file{mcnf/trabalho/lote-004/MC09.json} (verifier output \file{verificacao-MC09.json}) and entry E13 of \file{registro/EVIDENCE_REGISTRY.json} (numbered E11 before main was merged into the pull request); \st{VERIFICATION\_REQUIRED}\\
+Exact points & \file{atk-kernel/ATK/PontoExato.lean}, blob \sha{a939872662}, in main since \sha{c492ee9} (pull request \#222, head \sha{9469eaebb1}), recorded local Lean~4.35.0 check; \st{VERIFICATION\_REQUIRED}\\
+Wheel comparison & \file{atk-kernel/ATK/VeritasWheel.lean}, blob \sha{e92a3ca03d}, in main since \sha{039f159} (pull request \#228, head \sha{5e85e52}); 21 theorems, Lean~4.35.0 core against \file{ATK/Veritas.lean} of main: exit 0, no warnings, axioms $\subseteq\{\lean{propext},\lean{Classical.choice},\lean{Quot.sound}\}$; recorded as \file{mcnf/trabalho/lote-004/MC09.json} (verifier output \file{verificacao-MC09.json}) and entry E13 of \file{registro/EVIDENCE_REGISTRY.json} (numbered E11 before main was merged into the pull request); \st{VERIFICATION\_REQUIRED}\\
 Eight axes & \file{atk-kernel/mcnf/eixos.py} (blob \sha{b011ecb1e9}) and its output \file{registro/EIXOS.json} (blob \sha{f89bf650c8}), same pull request; bookkeeping, not a kernel artefact\\\bottomrule
 \end{tabular}
 \end{center}
