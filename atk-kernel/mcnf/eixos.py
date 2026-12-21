@@ -19,6 +19,7 @@ import argparse
 import hashlib
 import json
 import os
+import subprocess
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LINHAS = ["RH", "Beal", "NS", "PNP", "Hodge", "BSD", "YM"]
@@ -37,6 +38,17 @@ def blob(caminho):
     return hashlib.sha1(b"blob %d\0" % len(d) + d).hexdigest()
 
 
+def caminho_fonte(caminho):
+    """Caminho do arquivo dado em --grafo, relativo à raiz do repositório git que o contém (esta árvore ou outra)."""
+    absoluto = os.path.abspath(caminho)
+    raiz = RAIZ
+    if os.path.relpath(absoluto, RAIZ).startswith(".."):
+        r = subprocess.run(["git", "-C", os.path.dirname(absoluto), "rev-parse", "--show-toplevel"],
+                           capture_output=True, text=True)
+        raiz = r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else os.path.dirname(absoluto)
+    return os.path.relpath(absoluto, raiz)
+
+
 def vetor(pro, contra):
     c = min(pro, contra)
     return {"verdadeiro": pro - c, "falso": contra - c, "coexistente": c, "nada": 100 - max(pro, contra)}
@@ -53,7 +65,8 @@ def main():
     for l in LINHAS:
         x = est["linhas"][l]
         prods = [i for i in x["pecas"] if est["obrigacoes"][i]["papel"] == "produtor"]
-        ref = [r for i in prods for r in est["obrigacoes"][i]["tentativa_refutacao"]]
+        ref = list({(r["repo"], r["ramo"], r["arquivo"], r["declaracao"]): r
+                    for i in prods for r in est["obrigacoes"][i]["tentativa_refutacao"]}.values())
         ref_kernel = [r for r in ref if r.get("verificado_pelo_kernel")]
         pro = x["vetor_logico"]["verdadeiro"] + x["vetor_logico"]["coexistente"]
         contra = 100 if ref_kernel else 0
@@ -95,7 +108,7 @@ def main():
     saida = {
         "schema": "mcore.registro.v1/eixos",
         "fontes": {"registro": {"arquivo": "registro/GLOBAL_STATE.json", "blob": blob(os.path.join(RAIZ, "registro/GLOBAL_STATE.json"))},
-                   "grafo": {"arquivo": "atk-kernel/mcnf/execucoes/grafo-12repos-20261221.json (PR #220)", "blob": blob(a.grafo)},
+                   "grafo": {"arquivo": caminho_fonte(a.grafo), "blob": blob(a.grafo)},
                    "pontos_exatos": {"arquivo": "atk-kernel/ATK/PontoExato.lean",
                                      "blob": blob(os.path.join(RAIZ, "atk-kernel/ATK/PontoExato.lean"))}},
         "estado_global": "produto dos 8 bireticulados (um vetor V/F/C/N por eixo); ¬, ∧, ∨ componente a componente",
