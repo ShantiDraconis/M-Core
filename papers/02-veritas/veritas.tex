@@ -21,9 +21,10 @@ diagonal $\mu=\lambda$ (the \emph{coexistence axis}), a lossless decomposition o
 vector into net-true, net-false, contradictory and missing parts, and the linear
 \emph{friction field} $F(x)=\neg x-x$, which conserves $\mu+\lambda$, contracts $\mu-\lambda$
 at rate $2$, and vanishes exactly on the axis. We also describe a total division in which
-$0/0$ and $0\cdot\infty$ are a designated indeterminate value rather than $0$, and show that it
-maps onto Carlstr\"om's wheel of fractions by a multiplicative homomorphism that forgets exactly
-the provenance of degenerate quotients; a calculus of \emph{exact points}, in which a formal
+$0/0$ and $0\cdot\infty$ are a designated indeterminate value rather than $0$, and prove in Lean
+that it maps onto Carlstr\"om's wheel of fractions by a multiplicative homomorphism that forgets
+exactly the provenance of degenerate quotients, which the image together with the recorded
+provenance recovers; a calculus of \emph{exact points}, in which a formal
 equation ``$a=b$'' is a constant of its own while $0\ne1$ remains a theorem; and the
 eight-axis product state (seven problem lines and Poincar\'e) with separate classical and
 coexistence layers. The algebra is
@@ -38,7 +39,9 @@ closure.
 \lean{sorry}, no \lean{axiom}). A local check with Lean~4.35.0 is recorded in the repository
 (exit code 0, no errors or warnings, \texttt{KERNEL\_OK}; for the earlier subset the recorded
 \lean{\#print axioms} output is \lean{propext}, \lean{Quot.sound}); there is no CI build record, so in the project's vocabulary these
-results are \st{VERIFICATION\_REQUIRED}. The exact-point theorems of Section~\ref{sec:points} are in
+results are \st{VERIFICATION\_REQUIRED}. The wheel comparison of Section~\ref{sec:div} is in
+\file{atk-kernel/ATK/VeritasWheel.lean} (pull request \#228), checked locally with Lean~4.35.0,
+same state. The exact-point theorems of Section~\ref{sec:points} are in
 \file{atk-kernel/ATK/PontoExato.lean} (open pull request \#222), also core-only, with a recorded
 local Lean~4.35.0 check and the same state. Every theorem is a finite case check or a linear
 arithmetic identity; the reader can re-check it in seconds with \texttt{lean Veritas\_lote003.lean}.
@@ -282,7 +285,7 @@ the pairs $a:b$ under $a:b\sim c:d\iff ad=bc$, with the extra rule that $0:0$ is
 to itself; $a:b\cdot c:d=ac:bd$, $/(a:b)=b:a$. One writes $\infty=1:0$ and $\bot=0:0$; every
 $a:0$ with $a\ne0$ equals $\infty$, $0\cdot\infty=0:0=\bot$, $\bot$ absorbs, and $0\ne1$.
 
-\begin{proposition}\label{prop:wheel}
+\begin{proposition}[\lean{phi\_mul}, \lean{phi\_zero\_div\_zero}, \lean{phi\_zero\_vezes\_infinito}, \lean{phi\_div\_zero}, \lean{phi\_div\_exata}]\label{prop:wheel}
 Let $K$ be a field and define $\varphi:\mathrm{NumI}\,K\to K_\odot$ by
 $\varphi(\mathrm{val}\,a)=a:1$, $\varphi(\mathrm{polo}\,a)=a:0$, $\varphi(\mathrm{indet}\,x)=0:0$.
 Then $\varphi(xy)=\varphi(x)\varphi(y)$ for all $x,y$, $\varphi(\mathrm{val}\,1)=1$, and
@@ -297,8 +300,35 @@ $(0:1)(b:0)=0:0$; otherwise $\mathrm{polo}(ab)\mapsto ab:0=(a:1)(b:0)$. The symm
 same. $(a:0)(b:0)=ab:0=\varphi(\mathrm{polo}(ab))$. An indeterminate maps to $0:0$, and
 $(0:0)(c:d)=0:0$. For the quotient: if $b\ne0$, $(a/b):1\sim a:b$ because $(a/b)b=a$ and neither
 pair is $0:0$; if $b=0\ne a$, $\varphi(\mathrm{polo}\,a)=a:0$; if $a=b=0$,
-$\varphi(\mathrm{indet}\,I)=0:0$. (Pen-and-paper; not a Lean theorem.)
+$\varphi(\mathrm{indet}\,I)=0:0$.
 \end{proof}
+
+\paragraph{Formal version.} The file \file{atk-kernel/ATK/VeritasWheel.lean} (pull request
+\#228) proves this for $\mathrm{NumI}\,\mathbb Z$ mapped into integer pairs under the wheel
+equivalence above, which is the wheel of fractions of $\mathbb Q$. There $\varphi$ is
+multiplicative as an \emph{equality} of pairs (\lean{phi\_mul}), the relation is an equivalence
+(\lean{equiv\_refl}, \lean{equiv\_symm}, \lean{equiv\_trans}), $0\cdot\infty=\bot$ in the wheel
+(\lean{wheel\_zero\_vezes\_infinito}), $0/0$ and $0\cdot\infty$ have the same image $\bot$
+(\lean{phi\_mesmo\_valor}), and $0\ne1$, $\infty\ne0$ hold in the wheel
+(\lean{wheel\_zero\_ne\_one}, \lean{wheel\_inf\_ne\_zero}). Because integer division truncates,
+the quotient clause is proved for $b=0$ and for exact division $b\mid a$
+(\lean{phi\_div\_zero}, \lean{phi\_div\_exata}).
+
+\begin{theorem}[nothing is forgotten]\label{thm:forget}
+\begin{enumerate}[label=(\alph*)]
+\item The wheel identifies $1/0$ with $2/0$, while in $\mathrm{NumI}$ they are distinct and have
+  different numerators. \hfill\lean{nada\_esquecido\_polo}
+\item $\mathrm{indet}(N)$ and $\mathrm{indet}(C)$ have the same image $\bot$, are distinct, and
+  their evidence vectors are recovered. \hfill\lean{nada\_esquecido\_indet}, \lean{vetor\_indet}
+\item The triple $(\varphi(x),\ \mathrm{numerator}(x),\ \mathrm{vector}(x))$ determines $x$.
+  \hfill\lean{nada\_esquecido}
+\item $\varphi(x)=\bot$ iff $x$ is an indeterminate or the pole $\mathrm{polo}(0)$.
+  \hfill\lean{phi\_eq\_bot\_iff}
+\end{enumerate}
+\end{theorem}
+
+Item (c) is the precise form of the principle that nothing is forgotten: the wheel image plus
+the recorded provenance reconstructs the element.
 
 So $\mathrm{NumI}$ refines the multiplicative part of the wheel of fractions: it computes the same
 degenerate quotients, $0/0$ and $0\cdot\infty$ both land on the absorbing value, and $0\ne1$ and
@@ -409,9 +439,10 @@ Source used here & \file{papers/02-veritas/Veritas_lote003.lean}, SHA-256
 Origin & field \lean{returned.resposta.lean} of \file{atk-kernel/mcnf/trabalho/lote-003/MC05.json}
 (blob \sha{edac824154}, commit \sha{9f07f7f}, 2026-12-21), extracted byte for byte\\
 Recorded check & same JSON, field \lean{verificacao\_feita}: Lean 4.35.0, exit 0, 0 errors, 0 warnings, \texttt{KERNEL\_OK}; registry state \lean{worker\_returned\_unverified}\\
-Earlier subset & \file{atk-kernel/ATK/Veritas.lean} in open pull request \#209 (head \sha{6ff06eb95f}), 28 theorems, recorded local check on 2026-12-19\\
+Earlier subset & \file{atk-kernel/ATK/Veritas.lean}, merged into main from pull request \#209 (commit \sha{6ff06eb}), 28 theorems, recorded local check on 2026-12-19\\
 State & \st{VERIFICATION\_REQUIRED} (no CI record)\\
 Exact points & \file{atk-kernel/ATK/PontoExato.lean}, blob \sha{a939872662}, pull request \#222 (head \sha{9469eaebb1}, stacked on \#219), recorded local Lean~4.35.0 check; \st{VERIFICATION\_REQUIRED}\\
+Wheel comparison & \file{atk-kernel/ATK/VeritasWheel.lean}, blob \sha{e92a3ca03d}, pull request \#228 (head \sha{e46f63c}); 21 theorems, Lean~4.35.0 core against \file{ATK/Veritas.lean} of main \sha{befacee}: exit 0, no warnings, axioms $\subseteq\{\lean{propext},\lean{Classical.choice},\lean{Quot.sound}\}$; recorded as \file{mcnf/trabalho/lote-004/MC07.json} and entry E8 of \file{registro/EVIDENCE_REGISTRY.json}; \st{VERIFICATION\_REQUIRED}\\
 Eight axes & \file{atk-kernel/mcnf/eixos.py} (blob \sha{b011ecb1e9}) and its output \file{registro/EIXOS.json} (blob \sha{f89bf650c8}), same pull request; bookkeeping, not a kernel artefact\\\bottomrule
 \end{tabular}
 \end{center}
