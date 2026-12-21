@@ -132,5 +132,6 @@ const media = k => resultados.length ? Math.round(resultados.reduce((a, r) => a 
 resumo.relatorio_medio = {verdadeiro: media('verdadeiro'), falso: media('falso'), coexistente: media('coexistente'), nada: media('nada')};
 resumo.do_cache = acertos;
 const saida = {resumo, resultados, kernel: process.env.MCORE_LEAN_CMD || 'lake env lean', certificate_issued: false};
-writeFileSync(join(dir, 'verificacao.json'), JSON.stringify(saida, null, 2));
+writeFileSync(join(dir, 'verificacao.json.tmp'), JSON.stringify(saida, null, 2));
+renameSync(join(dir, 'verificacao.json.tmp'), join(dir, 'verificacao.json'));
 console.log(JSON.stringify({resumo, certificate_issued: false}));
