@@ -8,7 +8,7 @@ stated as open, conditional statements as conditional.
 | PDF | Title | Pages | Main sources |
 |---|---|---|---|
 | [`pdf/01-final-root.pdf`](pdf/01-final-root.pdf) | FINAL_ROOT: a kernel-checked closure criterion and a no-null status discipline | 6 | `lean/MCore/GlobalVerification.lean`, `atk-kernel/ATK/FinalRootSpec.lean`, `ClosedMathReal.lean`, `scripts/obligations.json` |
-| [`pdf/02-veritas.pdf`](pdf/02-veritas.pdf) | Evidence vectors with a friction field: a kernel-checked nine-valued bilattice extending Belnap–Dunn | 6 | `02-veritas/Veritas_lote003.lean` (from `mcnf/trabalho/lote-003/MC05.json`) |
+| [`pdf/02-veritas.pdf`](pdf/02-veritas.pdf) | Evidence vectors with a friction field: a kernel-checked nine-valued bilattice extending Belnap–Dunn (with wheels, exact points and the eight-axis product) | 8 | `02-veritas/Veritas_lote003.lean` (from `mcnf/trabalho/lote-003/MC05.json`); `ATK/PontoExato.lean`, `mcnf/eixos.py`, `registro/EIXOS.json` from open PR #222 |
 | [`pdf/03-rh-criteria.pdf`](pdf/03-rh-criteria.pdf) | The Nyman–Beurling–Báez-Duarte criterion in both directions, Bohr–Landau, and the conditional routes | 5 | `BaezDuarteBridge.lean`, `NecessidadeRH.lean`, `BLProva.lean`, `NSCriterio.lean`, `CookLevinNP.lean` |
 
 ## Status vocabulary
@@ -22,7 +22,7 @@ record committed to the repository for its current content:
 * `atk-kernel/audits/port_v4_35_certificado.md` (commit `8fd79d7`, 2026-12-09, Lean 4.35.0,
   503/503 modules).
 
-`GlobalVerification.lean`, `FinalRootSpec.lean` and the Veritas file have no such record and are
+`GlobalVerification.lean`, `FinalRootSpec.lean`, the Veritas file and `PontoExato.lean` (PR #222) have no such record and are
 reported as `VERIFICATION_REQUIRED`. No Lean build was run to write these papers.
 
 ## Building

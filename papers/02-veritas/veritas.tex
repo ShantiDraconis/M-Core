@@ -21,7 +21,12 @@ diagonal $\mu=\lambda$ (the \emph{coexistence axis}), a lossless decomposition o
 vector into net-true, net-false, contradictory and missing parts, and the linear
 \emph{friction field} $F(x)=\neg x-x$, which conserves $\mu+\lambda$, contracts $\mu-\lambda$
 at rate $2$, and vanishes exactly on the axis. We also describe a total division in which
-$0/0$ and $0\cdot\infty$ are a designated indeterminate value rather than $0$. The algebra is
+$0/0$ and $0\cdot\infty$ are a designated indeterminate value rather than $0$, and show that it
+maps onto Carlstr\"om's wheel of fractions by a multiplicative homomorphism that forgets exactly
+the provenance of degenerate quotients; a calculus of \emph{exact points}, in which a formal
+equation ``$a=b$'' is a constant of its own while $0\ne1$ remains a theorem; and the
+eight-axis product state (seven problem lines and Poincar\'e) with separate classical and
+coexistence layers. The algebra is
 classical; the contribution is a dependency-free formal development and its use as a status
 layer that is kept strictly separate from the kernel's closure criterion. In particular we show
 that the axis carries no Boolean verdict, so the coexistence layer cannot by itself certify any
@@ -33,7 +38,9 @@ closure.
 \lean{sorry}, no \lean{axiom}). A local check with Lean~4.35.0 is recorded in the repository
 (exit code 0, no errors or warnings, \texttt{KERNEL\_OK}; for the earlier subset the recorded
 \lean{\#print axioms} output is \lean{propext}, \lean{Quot.sound}); there is no CI build record, so in the project's vocabulary these
-results are \st{VERIFICATION\_REQUIRED}. Every theorem is a finite case check or a linear
+results are \st{VERIFICATION\_REQUIRED}. The exact-point theorems of Section~\ref{sec:points} are in
+\file{atk-kernel/ATK/PontoExato.lean} (open pull request \#222), also core-only, with a recorded
+local Lean~4.35.0 check and the same state. Every theorem is a finite case check or a linear
 arithmetic identity; the reader can re-check it in seconds with \texttt{lean Veritas\_lote003.lean}.
 No build was re-run for this paper.}
 
@@ -178,7 +185,7 @@ case checks.
 Item (d) is the precise sense in which a two-valued status flag is insufficient: whether the
 negation of a claim is supported is not a function of whether the claim is supported.
 
-\section{The coexistence axis}
+\section{The coexistence axis}\label{sec:axis-sec}
 
 \begin{theorem}[\lean{encontro\_iff}, \lean{encontro\_sem\_booleano}, \lean{eixo\_iff}]\label{thm:axis}
 $\neg x=x$ if and only if $x\in\{N,I,C\}$, i.e.\ $\mu=\lambda$. For such $x$,
@@ -250,24 +257,130 @@ according as $s=0,2,4$ (\lean{eixo\_por\_soma}). Thus friction is the gradient-l
 removes the certainty of a vector while keeping its total evidence; its stationary set is
 exactly the set of self-dual values.
 
-\section{Total division without truncation}
+\section{Total division without truncation, and wheels}\label{sec:div}
 
 Mathlib uses the convention $a/0=0$, which loses $a$. The file defines
 $\mathrm{NumI}\,\alpha$ with three constructors: ordinary values $\mathrm{val}(a)$, poles
 $\mathrm{polo}(a)$ standing for $a/0$, and indeterminates $\mathrm{indet}(x)$ for
 $x\in G\times G$; and $\mathrm{quot}(a,b)=\mathrm{val}(a/b)$ if $b\ne0$, $\mathrm{polo}(a)$ if
-$b=0\ne a$, $\mathrm{indet}(I)$ if $a=b=0$.
+$b=0\ne a$, $\mathrm{indet}(I)$ if $a=b=0$. The extended product is
+$\mathrm{val}(a)\cdot\mathrm{val}(b)=\mathrm{val}(ab)$;
+$\mathrm{val}(a)\cdot\mathrm{polo}(b)=\mathrm{indet}(I)$ if $a=0$ and $\mathrm{polo}(ab)$ otherwise
+(symmetrically); $\mathrm{polo}(a)\cdot\mathrm{polo}(b)=\mathrm{polo}(ab)$; and an
+indeterminate absorbs.
 
 \begin{theorem}[\lean{zero\_div\_zero}, \lean{div\_zero\_polo}, \lean{nao\_trunca}, \lean{zero\_vezes\_infinito}, \lean{infinito\_ne\_zero}]
 $0/0=\mathrm{indet}(I)$; $a/0=\mathrm{polo}(a)$ for $a\ne0$; $a/0=b/0$ implies $a=b$; with
-$\infty:=\mathrm{polo}(1)$ and the extended product, $0\cdot\infty=\mathrm{indet}(I)$; and
-$\infty\neq0$.
+$\infty:=\mathrm{polo}(1)$, $0\cdot\infty=\mathrm{indet}(I)$; and $\infty\neq0$.
 \end{theorem}
 
-This is in the spirit of wheels \cite{Carlstrom2004}, where $0/0$ and $0\cdot\infty$ equal a
-distinguished element $\bot$. We do not claim that $\mathrm{NumI}$ satisfies the wheel axioms;
-it is a provenance-preserving total extension, used to keep track of degenerate quotients that
-arise in the project's numerical bookkeeping.
+\paragraph{Comparison with wheels.}
+A wheel \cite{Carlstrom2004} is a commutative monoid for $+$ and for $\cdot$ with an
+involution $/$ that is multiplicative, satisfying weakened distributive laws, and in which
+$0/0$ is absorbing for addition. For a field $K$, the wheel of fractions $K_\odot$ consists of
+the pairs $a:b$ under $a:b\sim c:d\iff ad=bc$, with the extra rule that $0:0$ is equivalent only
+to itself; $a:b\cdot c:d=ac:bd$, $/(a:b)=b:a$. One writes $\infty=1:0$ and $\bot=0:0$; every
+$a:0$ with $a\ne0$ equals $\infty$, $0\cdot\infty=0:0=\bot$, $\bot$ absorbs, and $0\ne1$.
+
+\begin{proposition}\label{prop:wheel}
+Let $K$ be a field and define $\varphi:\mathrm{NumI}\,K\to K_\odot$ by
+$\varphi(\mathrm{val}\,a)=a:1$, $\varphi(\mathrm{polo}\,a)=a:0$, $\varphi(\mathrm{indet}\,x)=0:0$.
+Then $\varphi(xy)=\varphi(x)\varphi(y)$ for all $x,y$, $\varphi(\mathrm{val}\,1)=1$, and
+$\varphi(\mathrm{quot}(a,b))=a:b$ for all $a,b\in K$. The map is not injective: it identifies
+all poles $\mathrm{polo}(a)$, $a\ne0$, with $\infty$, and all indeterminates with $\bot$.
+\end{proposition}
+
+\begin{proof}
+Check the product case by case. $\mathrm{val}\cdot\mathrm{val}$: $(a:1)(b:1)=ab:1$.
+$\mathrm{val}(a)\cdot\mathrm{polo}(b)$: if $a=0$ the left side is $\mathrm{indet}(I)\mapsto0:0$ and
+$(0:1)(b:0)=0:0$; otherwise $\mathrm{polo}(ab)\mapsto ab:0=(a:1)(b:0)$. The symmetric case is the
+same. $(a:0)(b:0)=ab:0=\varphi(\mathrm{polo}(ab))$. An indeterminate maps to $0:0$, and
+$(0:0)(c:d)=0:0$. For the quotient: if $b\ne0$, $(a/b):1\sim a:b$ because $(a/b)b=a$ and neither
+pair is $0:0$; if $b=0\ne a$, $\varphi(\mathrm{polo}\,a)=a:0$; if $a=b=0$,
+$\varphi(\mathrm{indet}\,I)=0:0$. (Pen-and-paper; not a Lean theorem.)
+\end{proof}
+
+So $\mathrm{NumI}$ refines the multiplicative part of the wheel of fractions: it computes the same
+degenerate quotients, $0/0$ and $0\cdot\infty$ both land on the absorbing value, and $0\ne1$ and
+$\infty\ne0$ hold in both, but $\mathrm{NumI}$ keeps the numerator of a pole
+(\lean{nao\_trunca}) and an evidence vector on an indeterminate, which the wheel quotient
+forgets. $\mathrm{NumI}$ has no addition in the file, so the additive wheel axioms do not
+arise; we make no claim that $\mathrm{NumI}$ is a wheel.
+
+\section{Exact points}\label{sec:points}
+
+The file \file{atk-kernel/ATK/PontoExato.lean} treats a formal equation as an object. Let
+$\mathrm{Valor}=\mathbb Z\cup\{\infty\}$ (constructors \lean{fin}, \lean{inf}) and let the
+\emph{exact point} $P(a,b)$ be the pair $(a,b)\in\mathrm{Valor}^2$, read as the formal equation
+``$a=b$''. A \emph{law} is a partial map $\mathrm{Ponto}\rightharpoonup\mathrm{Valor}$, and
+$\mathrm{resolve}(\mathcal L,p)$ returns the value given by the first law in the list
+$\mathcal L$ that resolves $p$.
+
+\begin{theorem}[exact points]\label{thm:points}
+\begin{enumerate}[label=(\alph*)]
+\item The point $P(0,1)$ exists, and $(0:\mathbb Z)\ne1$.
+\item $P(a,b)=P(c,d)$ implies $a=c$ and $b=d$; in particular $P(0,1)\ne P(2,1)$ and
+  $P(0,1)\neq P(\infty,0)$.
+\item With no laws, no point is resolved.
+\item The diagonal law ($P(a,a)\mapsto a$, undefined elsewhere) resolves exactly the diagonal; it
+  leaves $P(0,1)$ and $P(\infty,0)$ unresolved.
+\item Appending a law never undoes a resolution: if $\mathrm{resolve}(\mathcal L,p)=v$ then
+  $\mathrm{resolve}(\mathcal L\mathbin{+\!\!+}[\ell],p)=v$.
+\end{enumerate}
+\end{theorem}
+
+\noindent Lean names: (a) \lean{nucleo\_intacto}; (b) \lean{P\_inj}, \lean{zeroUm\_ne\_doisUm},
+\lean{zeroUm\_ne\_infZero}; (c) \lean{sem\_leis\_nao\_resolve}; (d) \lean{diagonal\_resolve\_eixo},
+\lean{zeroUm\_nao\_resolvido}, \lean{infZero\_nao\_resolvido}; (e) \lean{resolve\_monotono}. The
+recorded \lean{\#print axioms} output: none for (a) and \lean{infZero\_nao\_resolvido};
+\lean{propext}, \lean{Quot.sound} for (e).
+
+Point (a) is the precise sense in which the rigid core is preserved: introducing a constant
+named ``$0=1$'' is a definition, adds no axiom, and therefore cannot make $0=1$ provable; the
+Lean file is itself a model of the theory. The diagonal plays the role of the coexistence axis
+of Section~\ref{sec:axis-sec}. Compared with the wheel of fractions, exact points are the
+\emph{unquotiented} pairs: $0:1=0:2$ in $K_\odot$, but $P(0,1)\ne P(0,2)$. A law is the
+mechanism by which a point may later receive a value; in the project's registry an open
+obligation is an unresolved point, and the only admissible law is a kernel-checked implication
+from another problem's declarations that does not depend, even transitively, on the point
+itself.
+
+\section{The eight-axis product}\label{sec:axes}
+
+The project attaches one evidence vector to each of eight \emph{axes}: the seven problem lines
+(RH, Beal, Navier--Stokes, P vs NP, Hodge, BSD, Yang--Mills) and the Poincar\'e conjecture. The
+global coexistence state is an element of
+\[
+\Sigma=\prod_{\ell\in\mathcal A}(G\odot G),\qquad |\mathcal A|=8,
+\]
+with $\neg,\wedge,\vee,\otimes,\oplus$ and both orders taken componentwise. A product of
+bilattices is a bilattice, and every law of Theorems~\ref{thm:laws} and~\ref{thm:para} holds in
+$\Sigma$ because it holds in each component (pen-and-paper). The axes interact only through
+\emph{cross edges}: kernel-checked implications from declarations of one line to a statement of
+another, admissible only if the declaration graph stays acyclic. At the snapshot no cross edge is
+formalised, so $\Sigma$ is a product of eight independent factors.
+
+Each axis has two layers that never mix in the closure criterion: a \emph{classical} layer, which
+is the state of the registry, and a \emph{coexistence} layer, which is the evidence vector with
+its friction. The state recorded in \file{registro/EIXOS.json} (pull request \#222) is:
+
+\begin{center}\small
+\begin{tabular}{@{}p{5.2cm}lp{4.6cm}@{}}\toprule
+Axis & Classical layer & Coexistence vector\newline(true, false, coex., gap)\\\midrule
+RH, Beal, NS, P vs NP, Hodge, BSD, YM & \st{OPEN\_MATH} & $(0,0,0,100)$, i.e.\ $N$\\
+Poincar\'e & \st{PROOF\_REQUIRED} & $(50,0,0,50)$, i.e.\ $(\tfrac12,0)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+Two remarks keep these numbers honest. First, the seven open lines sit \emph{on} the axis with
+zero friction because they carry no evidence either way ($N=(0,0)$): membership of the axis
+records balance, including the balance of having nothing, and is not progress. Second,
+Poincar\'e is a theorem: Perelman's proof
+\cite{Perelman2002,Perelman2003surgery,Perelman2003extinction} is accepted, so its classical layer
+is \st{PROOF\_REQUIRED} only because neither Mathlib nor the project has a formal proof; no
+refutation exists, and the coexistence vector records the missing formalisation, not doubt about
+the theorem. For every axis the registry also lists a ``numerical class of refutation'' (the
+type of object whose existence would refute the statement) as \st{PARAMETER\_UNRESOLVED}.
 
 \section{What the layer cannot do}
 
@@ -297,7 +410,9 @@ Origin & field \lean{returned.resposta.lean} of \file{atk-kernel/mcnf/trabalho/l
 (blob \sha{edac824154}, commit \sha{9f07f7f}, 2026-12-21), extracted byte for byte\\
 Recorded check & same JSON, field \lean{verificacao\_feita}: Lean 4.35.0, exit 0, 0 errors, 0 warnings, \texttt{KERNEL\_OK}; registry state \lean{worker\_returned\_unverified}\\
 Earlier subset & \file{atk-kernel/ATK/Veritas.lean} in open pull request \#209 (head \sha{6ff06eb95f}), 28 theorems, recorded local check on 2026-12-19\\
-State & \st{VERIFICATION\_REQUIRED} (no CI record)\\\bottomrule
+State & \st{VERIFICATION\_REQUIRED} (no CI record)\\
+Exact points & \file{atk-kernel/ATK/PontoExato.lean}, blob \sha{a939872662}, pull request \#222 (head \sha{9469eaebb1}, stacked on \#219), recorded local Lean~4.35.0 check; \st{VERIFICATION\_REQUIRED}\\
+Eight axes & \file{atk-kernel/mcnf/eixos.py} (blob \sha{b011ecb1e9}) and its output \file{registro/EIXOS.json} (blob \sha{f89bf650c8}), same pull request; bookkeeping, not a kernel artefact\\\bottomrule
 \end{tabular}
 \end{center}
 

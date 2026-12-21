@@ -8,6 +8,8 @@ all: $(addsuffix .pdf,$(PAPERS))
 	cp 02-veritas/veritas.pdf pdf/02-veritas.pdf
 	cp 03-rh-criteria/rh-criteria.pdf pdf/03-rh-criteria.pdf
 
+02-veritas/veritas.pdf: 02-veritas/and.tex 02-veritas/or.tex 02-veritas/cons.tex
+
 %.pdf: %.tex common/mcore-paper.sty common/refs.bib
 	cd $(dir $<) && latexmk -pdf -interaction=nonstopmode -halt-on-error $(notdir $<)
 
