@@ -35,7 +35,7 @@ fi
 python3 atk-kernel/mcnf/convergencia.py --obrigacoes atk-kernel/scripts/obligations.json --portoes atk-kernel/scripts/terminal_gates.json \
   --arquiteto "$(ls -1t "$MCORE_STATE_DIR"/diretor/arquiteto-*.json 2>/dev/null | head -1)" \
   --censo "$MCORE_STATE_DIR/censo/catalogo.json" --historico "$MCORE_STATE_DIR/convergencia.json" || echo "SHANTI_CONVERGENCIA_FALHOU"
-python3 atk-kernel/mcnf/registro.py "$MCORE_STATE_DIR" || echo "SHANTI_REGISTRO_FALHOU"
+python3 atk-kernel/mcnf/registro.py "$MCORE_STATE_DIR" --historico --etapa=antes_do_censo || echo "SHANTI_REGISTRO_FALHOU"
 # Censo por último (cauda longa): resultados dos lotes e da convergência já saíram e estão gravados.
 # Censo: compila no kernel os próximos MCORE_CENSO_POR_CICLO arquivos .lean e atualiza o catálogo V/F/C/N.
 if [ "${MCORE_CENSO:-0}" = 1 ] && [ "$MCORE_VERIFY" = 1 ] && [ -f "$MCORE_STATE_DIR/diretor/censo/indice.json" ]; then
@@ -47,5 +47,5 @@ if [ "${MCORE_CENSO:-0}" = 1 ] && [ "$MCORE_VERIFY" = 1 ] && [ -f "$MCORE_STATE_
   MCORE_LEAN_TIMEOUT="${MCORE_CENSO_TIMEOUT:-300}" node atk-kernel/mcnf/censo.mjs "$MCORE_STATE_DIR/diretor/censo" "$MCORE_STATE_DIR/censo" \
     || echo "SHANTI_CENSO_FALHOU"
 fi
-python3 atk-kernel/mcnf/registro.py "$MCORE_STATE_DIR" --historico || echo "SHANTI_REGISTRO_FALHOU"
+python3 atk-kernel/mcnf/registro.py "$MCORE_STATE_DIR" --historico --etapa=fim || echo "SHANTI_REGISTRO_FALHOU"
 exec node atk-kernel/mcnf/continuous_runner.mjs
