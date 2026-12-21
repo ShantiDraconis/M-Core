@@ -68,7 +68,9 @@ def main(estado):
     if "--historico" in sys.argv:
         # Uma linha por ciclo, para sempre: o estado de cada execução fica preservado.
         with open(os.path.join(estado, "registro", "historico.jsonl"), "a") as h:
-            h.write(json.dumps({"quando": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "auditor": g.get("auditor_kernel"),
+            etapa = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--etapa=")), "fim")
+            h.write(json.dumps({"quando": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "etapa": etapa,
+                                "auditor": g.get("auditor_kernel"),
                                 "lacunas": {l["id"]: l["V/F/C/N"] for l in g.get("lacunas", [])},
                                 "composicao": g.get("composicao_textual"), "convergencia": g.get("convergencia"),
                                 "lotes": g.get("lotes_manuais"), "volume": g.get("volume")}, ensure_ascii=False) + "\n")
