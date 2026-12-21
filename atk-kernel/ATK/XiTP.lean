@@ -325,3 +325,12 @@ namespace ATK.XiTP
   rw [Matrix.det_fin_three]
   simp <;> ring
 end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem toeplitz_three_matrix_nonneg (a b c d e : ℝ)
+    (ha : 0 ≤ a) (h : 0 ≤ c^3-2*b*c*d+b^2*e)
+    (ht : c*e ≤ d^2) :
+    0 ≤ Matrix.det (!![c, b, a; d, c, b; e, d, c] : Matrix (Fin 3) (Fin 3) ℝ) := by
+  rw [toeplitz_three_matrix_det]
+  exact toeplitz_three_full_nonneg a b c d e ha h ht
+end ATK.XiTP
