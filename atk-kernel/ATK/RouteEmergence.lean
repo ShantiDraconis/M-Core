@@ -20,6 +20,23 @@ theorem stage_derivation (n : Nat) (P : Prop) (h : Stage B n P) : Derivation B P
     · exact Derivation.mp (ih (Q → P) hf) (ih Q hp)
 theorem stage_mono (n : Nat) (P : Prop) : Stage B n P → Stage B (n+1) P :=
   fun h => Or.inl h
+theorem stage_le (n m : Nat) (P : Prop) (hle : n ≤ m)
+    (h : Stage B n P) : Stage B m P := by
+  induction hle with
+  | refl => exact h
+  | step _ ih => exact stage_mono B _ P ih
+theorem derivation_stage {P : Prop} (d : Derivation B P) :
+    ∃ n, Stage B n P := by
+  induction d with
+  | base hb => exact ⟨0, hb⟩
+  | mp df dp ihf ihp =>
+    obtain ⟨n, hn⟩ := ihf
+    obtain ⟨m, hm⟩ := ihp
+    exact ⟨max n m + 1, Or.inr ⟨_, stage_le B n (max n m) _ (Nat.le_max_left ..) hn,
+      stage_le B m (max n m) _ (Nat.le_max_right ..) hm⟩⟩
+theorem emergence (P : Prop) : Derivation B P ↔ ∃ n, Stage B n P :=
+  ⟨derivation_stage B, fun ⟨n,h⟩ => stage_derivation B n P h⟩
+#print axioms emergence
 #print axioms sound
 #print axioms stage_derivation
 #print axioms stage_mono
