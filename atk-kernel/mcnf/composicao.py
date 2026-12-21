@@ -309,7 +309,8 @@ def coletar(repos):
                     pn = tuple(dict.fromkeys(anota(h) for h in hips))
                     if not cn or cn in pn or LOCAL.fullmatch(cn) or any(LOCAL.fullmatch(p) for p in pn):
                         continue
-                    regras.append({"premissas": pn, "conclusao": cn, "reg": reg})
+                    regras.append({"premissas": pn, "conclusao": cn, "reg": reg,
+                                   "tipo": "equivalencia" if len(lados) == 2 else "implicacao"})
     return len(textos), fatos, cru, alvos, regras, esquemas
 
 
