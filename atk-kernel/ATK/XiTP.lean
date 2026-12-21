@@ -261,3 +261,14 @@ theorem contiguous_minor_three_polynomial (a b c d : ℝ) :
     b * (b*b-a*c) - a*(c*b-a*d) = b^3-2*a*b*c+a^2*d := by ring
 
 end ATK.XiTP
+
+namespace ATK.XiTP
+
+ theorem minor_three_pos_of_gap (a b c d : ℝ)
+    (ha : 0 < a) (hb : 0 < b) (hd : 0 < d)
+    (hgap : 2*a*c ≤ b^2) : 0 < b^3-2*a*b*c+a^2*d := by
+  have h₁ : 0 ≤ b * (b^2-2*a*c) := mul_nonneg (le_of_lt hb) (sub_nonneg.mpr hgap)
+  have h₂ : 0 < a^2*d := mul_pos (pow_pos ha 2) hd
+  nlinarith only [h₁, h₂]
+
+end ATK.XiTP
