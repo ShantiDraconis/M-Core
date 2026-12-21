@@ -1,0 +1,898 @@
+{
+ "definicao": "100 % = a rota condicional completa do problema no ATK: pontes e ligações (matemática padrão), a lei de composição\n(o teorema condicional `<problema>_conditional`) e os produtores (núcleo rígido). Peso igual por peça; o \"já temos\"\nusa o mesmo mapa de estados da convergência (convergencia.STATUS), então nada é digitado à mão.",
+ "resolucao_terminal": "0/7",
+ "por_problema": {
+  "Riemann": {
+   "resolucao_terminal_pct": 0,
+   "rota_pct_temos_no_kernel": 50,
+   "rota_pct_contando_literatura": 58,
+   "composicao_do_100": {
+    "matemática padrão": {
+     "do_100_pct": 50,
+     "temos_no_kernel_pct": 33,
+     "com_literatura_pct": 42,
+     "pecas": [
+      "B1",
+      "B9",
+      "B10"
+     ]
+    },
+    "núcleo rígido": {
+     "do_100_pct": 33,
+     "temos_no_kernel_pct": 0,
+     "com_literatura_pct": 0,
+     "pecas": [
+      "O1",
+      "O1m"
+     ]
+    },
+    "leis": {
+     "do_100_pct": 17,
+     "temos_no_kernel_pct": 17,
+     "com_literatura_pct": 17,
+     "pecas": [
+      "composição"
+     ]
+    }
+   },
+   "pecas": [
+    {
+     "peca": "B1",
+     "categoria": "matemática padrão",
+     "tipo": "PONTE",
+     "estado": "PROVADA_NO_KERNEL",
+     "lean": "ATK.Conditional.Riemann.BaezDuarteCriterion",
+     "temos_pct_da_peca": 100,
+     "literatura_pct_da_peca": 100,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/BaezDuarteBridge.lean",
+      "ATK/MellinRho.lean",
+      "ATK/ZetaStrip.lean"
+     ],
+     "referencia": "Nyman 1950; Beurling 1955; Báez-Duarte 2003"
+    },
+    {
+     "peca": "O1",
+     "categoria": "núcleo rígido",
+     "tipo": "ABERTA",
+     "estado": "OPEN_MATH",
+     "lean": "ATK.Conditional.Riemann.UniformLogBound",
+     "temos_pct_da_peca": 0,
+     "literatura_pct_da_peca": 0,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/Conditional/Riemann.lean"
+     ],
+     "referencia": "∃K ∀N, D_N ≤ K/log(N+2) — mais forte que RH"
+    },
+    {
+     "peca": "O1m",
+     "categoria": "núcleo rígido",
+     "tipo": "ABERTA",
+     "estado": "OPEN_MATH",
+     "lean": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+     "temos_pct_da_peca": 0,
+     "literatura_pct_da_peca": 0,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/Conditional/Riemann.lean"
+     ],
+     "referencia": "Báez-Duarte 2003: RH ⟺ D_N → 0 (formalizado: ATK.NecessidadeRH.rh_iff_DN)"
+    },
+    {
+     "peca": "B9",
+     "categoria": "matemática padrão",
+     "tipo": "PONTE",
+     "estado": "PROVADA_NO_KERNEL",
+     "lean": "ATK.BohrLandau.TeoremaBohrLandau",
+     "temos_pct_da_peca": 100,
+     "literatura_pct_da_peca": 100,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/BLCauda.lean",
+      "ATK/BLDirichlet.lean",
+      "ATK/BLEulerMaclaurin.lean",
+      "ATK/BLJensen.lean",
+      "ATK/BLMediaZeta.lean",
+      "ATK/BLProva.lean"
+     ],
+     "referencia": "Bohr–Landau 1914; Titchmarsh, The Theory of the Riemann Zeta-Function, §9.15"
+    },
+    {
+     "peca": "B10",
+     "categoria": "matemática padrão",
+     "tipo": "PONTE",
+     "estado": "PUBLICADA_NAO_FORMALIZADA",
+     "lean": "ATK.BohrLandau.CrescimentoN",
+     "temos_pct_da_peca": 0,
+     "literatura_pct_da_peca": 50,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/BohrLandau.lean"
+     ],
+     "referencia": "Riemann–von Mangoldt: N(T) = (T/2π) log(T/2πe) + O(log T)"
+    },
+    {
+     "peca": "composição",
+     "categoria": "leis",
+     "tipo": "LEI",
+     "estado": "PROVADA_NO_KERNEL",
+     "lean": "riemann_conditional",
+     "temos_pct_da_peca": 100,
+     "literatura_pct_da_peca": 100,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/Conditional/Riemann.lean"
+     ],
+     "referencia": "lógica: (pontes ∧ produtores) ⇒ enunciado"
+    }
+   ],
+   "matematica_nova": {
+    "arquivos_que_atacam_o_nucleo": 80,
+    "exemplos": [
+     "ATK/ASWReciproca.lean",
+     "ATK/ATKIBagchi.lean",
+     "ATK/BDDistSqPort.lean",
+     "ATK/BarreiraZero.lean",
+     "ATK/BridgeReduction.lean",
+     "ATK/CapturaIncondicional.lean",
+     "ATK/CapturaRH.lean",
+     "ATK/CaudaMeio.lean",
+     "ATK/ContracaoDN.lean",
+     "ATK/DBNFechado.lean",
+     "ATK/DInfinito.lean",
+     "ATK/DeBruijnNewman.lean"
+    ],
+    "credito": "0 % até descarregar um produtor no kernel"
+   },
+   "tendencia": {
+    "arquivos": [
+     "atk-kernel/numerics/dn_N1500_prec45.csv",
+     "atk-kernel/numerics/run_dn.py",
+     "atk-kernel/numerics/nb_gram.py",
+     "atk-kernel/numerics/verify_vasyunin.py"
+    ],
+    "credito": "evidência numérica; não é prova"
+   }
+  },
+  "Beal": {
+   "resolucao_terminal_pct": 0,
+   "rota_pct_temos_no_kernel": 38,
+   "rota_pct_contando_literatura": 50,
+   "composicao_do_100": {
+    "matemática padrão": {
+     "do_100_pct": 50,
+     "temos_no_kernel_pct": 12,
+     "com_literatura_pct": 25,
+     "pecas": [
+      "B2",
+      "B8"
+     ]
+    },
+    "núcleo rígido": {
+     "do_100_pct": 25,
+     "temos_no_kernel_pct": 0,
+     "com_literatura_pct": 0,
+     "pecas": [
+      "O2"
+     ]
+    },
+    "leis": {
+     "do_100_pct": 25,
+     "temos_no_kernel_pct": 25,
+     "com_literatura_pct": 25,
+     "pecas": [
+      "composição"
+     ]
+    }
+   },
+   "pecas": [
+    {
+     "peca": "B2",
+     "categoria": "matemática padrão",
+     "tipo": "PONTE",
+     "estado": "PARCIAL_NO_MODELO_DO_LANE",
+     "lean": "FermatLastTheorem",
+     "temos_pct_da_peca": 50,
+     "literatura_pct_da_peca": 50,
+     "contra_pct_da_peca": 0,
+     "arquivos": [],
+     "referencia": "Wiles 1995; Taylor–Wiles 1995 (formalização em andamento: ImperialCollegeLondon/FLT) — FLT(3) e FLT(4) já estão na Mathlib; no lane Beal (m-core-beal atk/beal-parity-to-t59-partition-20261001, T59_beyondThree_and_residual_close_beal) a ponte necessária cai para FLT em primos > 3 — no kernel (ATK.BridgeReduction.flt_iff_primos_ge_cinco): FermatLastTheorem ⟺ FLT(p) para todo primo p ≥ 5; a ponte efetiva é só FLTPrimosGeCinco. Teorema-mestre reduzido: closedMath_of_restantes (6 pontes restantes + 8 obrigações); RH ∧ Beal sem pontes: closedMathFaithful_sem_pontes (O1 + ExclusaoResidualDescida)."
+    },
+    {
+     "peca": "B8",
+     "categoria": "matemática padrão",
+     "tipo": "PONTE",
+     "estado": "PUBLICADA_NAO_FORMALIZADA",
+     "lean": "ATK.BealDarmonMerel.DarmonMerel",
+     "temos_pct_da_peca": 0,
+     "literatura_pct_da_peca": 50,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/BealDarmonMerel.lean"
+     ],
+     "referencia": "Darmon–Merel 1997 (Aⁿ+Bⁿ=C², n≥4; Aⁿ+Bⁿ=C³, n≥3, este com modularidade — BCDT 2001); Poonen 1998; Lucas; Euler. Forma fraca: A, B > 0 coprimos."
+    },
+    {
+     "peca": "O2",
+     "categoria": "núcleo rígido",
+     "tipo": "ABERTA",
+     "estado": "OPEN_MATH",
+     "lean": "ATK.BealFermatDescent.ExclusaoResidualDescida",
+     "temos_pct_da_peca": 0,
+     "literatura_pct_da_peca": 0,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/BealFermatDescent.lean"
+     ],
+     "referencia": "Exclusão residual (mdc(x,y,z) sem fator 3 nem 4), equivalente a Beal sem hipóteses: ATK.BealCompleto.beal_incondicional. Mesmo produtor de terminal_gates.json e de terminal-templates/Beal.lean.tpl."
+    },
+    {
+     "peca": "composição",
+     "categoria": "leis",
+     "tipo": "LEI",
+     "estado": "PROVADA_NO_KERNEL",
+     "lean": "beal_conditional",
+     "temos_pct_da_peca": 100,
+     "literatura_pct_da_peca": 100,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/Conditional/Beal.lean"
+     ],
+     "referencia": "lógica: (pontes ∧ produtores) ⇒ enunciado"
+    }
+   ],
+   "matematica_nova": {
+    "arquivos_que_atacam_o_nucleo": 10,
+    "exemplos": [
+     "ATK/BealCompleto.lean",
+     "ATK/BealFLT.lean",
+     "ATK/BealFermatRegular.lean",
+     "ATK/BealFourFourTwo.lean",
+     "ATK/BealResidual.lean",
+     "ATK/BealSeisSeisDois.lean",
+     "ATK/BridgeReduction.lean",
+     "ATK/DarmonMerelReducao.lean",
+     "ATK/DarmonMerelSeis.lean",
+     "ATK/Fichas.lean"
+    ],
+    "credito": "0 % até descarregar um produtor no kernel"
+   },
+   "tendencia": {
+    "arquivos": [
+     "atk-kernel/numerics/irregulares_p10000.csv",
+     "atk-kernel/numerics/hmenos_p300.csv",
+     "atk-kernel/numerics/classes_ciclotomicas.py"
+    ],
+    "credito": "evidência numérica; não é prova"
+   }
+  },
+  "Navier–Stokes": {
+   "resolucao_terminal_pct": 0,
+   "rota_pct_temos_no_kernel": 75,
+   "rota_pct_contando_literatura": 75,
+   "composicao_do_100": {
+    "matemática padrão": {
+     "do_100_pct": 50,
+     "temos_no_kernel_pct": 50,
+     "com_literatura_pct": 50,
+     "pecas": [
+      "B3",
+      "L1"
+     ]
+    },
+    "núcleo rígido": {
+     "do_100_pct": 25,
+     "temos_no_kernel_pct": 0,
+     "com_literatura_pct": 0,
+     "pecas": [
+      "O3"
+     ]
+    },
+    "leis": {
+     "do_100_pct": 25,
+     "temos_no_kernel_pct": 25,
+     "com_literatura_pct": 25,
+     "pecas": [
+      "composição"
+     ]
+    }
+   },
+   "pecas": [
+    {
+     "peca": "B3",
+     "categoria": "matemática padrão",
+     "tipo": "PONTE",
+     "estado": "PROVADA_NO_KERNEL",
+     "lean": "ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS",
+     "temos_pct_da_peca": 100,
+     "literatura_pct_da_peca": 100,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/ObligationsClosed.lean"
+     ],
+     "referencia": "Leray 1934 + teoria local clássica"
+    },
+    {
+     "peca": "O3",
+     "categoria": "núcleo rígido",
+     "tipo": "ABERTA",
+     "estado": "OPEN_MATH",
+     "lean": "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound",
+     "temos_pct_da_peca": 0,
+     "literatura_pct_da_peca": 0,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/Conditional/NavierStokes.lean"
+     ],
+     "referencia": "cota a priori da enstrofia — a rota G5 do lane (S ≤ θνz + C·y²) foi refutada em 12/10 (M-Core fix/ns-scaling-false, ns_19_false)"
+    },
+    {
+     "peca": "L1",
+     "categoria": "matemática padrão",
+     "tipo": "LIGAÇÃO",
+     "estado": "CLOSED",
+     "lean": "ATK.LigacaoNS.modeloNS",
+     "temos_pct_da_peca": 100,
+     "literatura_pct_da_peca": 100,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/IntegracaoFCNS.lean",
+      "ATK/LigacaoNS.lean"
+     ],
+     "referencia": "soluções suaves/fracas de NS em ℝ³ e enstrofia, a partir de objetos da Mathlib"
+    },
+    {
+     "peca": "composição",
+     "categoria": "leis",
+     "tipo": "LEI",
+     "estado": "PROVADA_NO_KERNEL",
+     "lean": "ns_conditional",
+     "temos_pct_da_peca": 100,
+     "literatura_pct_da_peca": 100,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/Conditional/NavierStokes.lean"
+     ],
+     "referencia": "lógica: (pontes ∧ produtores) ⇒ enunciado"
+    }
+   ],
+   "matematica_nova": {
+    "arquivos_que_atacam_o_nucleo": 3,
+    "exemplos": [
+     "ATK/AtaqueNS.lean",
+     "ATK/Lemas/NS/CotaGrande.lean",
+     "ATK/ProducerExactness.lean"
+    ],
+    "credito": "0 % até descarregar um produtor no kernel"
+   },
+   "tendencia": {
+    "arquivos": [],
+    "credito": "evidência numérica; não é prova"
+   }
+  },
+  "P vs NP": {
+   "resolucao_terminal_pct": 0,
+   "rota_pct_temos_no_kernel": 75,
+   "rota_pct_contando_literatura": 75,
+   "composicao_do_100": {
+    "matemática padrão": {
+     "do_100_pct": 50,
+     "temos_no_kernel_pct": 50,
+     "com_literatura_pct": 50,
+     "pecas": [
+      "B4",
+      "L2"
+     ]
+    },
+    "núcleo rígido": {
+     "do_100_pct": 25,
+     "temos_no_kernel_pct": 0,
+     "com_literatura_pct": 0,
+     "pecas": [
+      "O4"
+     ]
+    },
+    "leis": {
+     "do_100_pct": 25,
+     "temos_no_kernel_pct": 25,
+     "com_literatura_pct": 25,
+     "pecas": [
+      "composição"
+     ]
+    }
+   },
+   "pecas": [
+    {
+     "peca": "B4",
+     "categoria": "matemática padrão",
+     "tipo": "PONTE",
+     "estado": "PROVADA_NO_KERNEL",
+     "lean": "ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+     "temos_pct_da_peca": 100,
+     "literatura_pct_da_peca": 100,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/Compilador.lean",
+      "ATK/CookLevinBase.lean",
+      "ATK/CookLevinGerador.lean",
+      "ATK/CookLevinLacos.lean",
+      "ATK/CookLevinNP.lean",
+      "ATK/CookLevinReducao.lean",
+      "ATK/CookLevinTableau.lean",
+      "ATK/Fragmentos.lean",
+      "ATK/SATemNP.lean"
+     ],
+     "referencia": "Cook 1971; Levin 1973 — provada no kernel sobre o modelo genuíno da ligação L2 (ATK.ModeloPNP.modeloPNP): SAT ∈ NP (ATK.SATemNP.sat_em_NP) e toda L ∈ NP reduz a SAT por redução de Karp computada por uma FinTM2 em tempo polinomial (ATK.CookLevinNP.red_SAT)"
+    },
+    {
+     "peca": "O4",
+     "categoria": "núcleo rígido",
+     "tipo": "ABERTA",
+     "estado": "OPEN_MATH",
+     "lean": "ATK.Conditional.PvsNP.SATNotInP",
+     "temos_pct_da_peca": 0,
+     "literatura_pct_da_peca": 0,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/Conditional/PvsNP.lean"
+     ],
+     "referencia": "SAT ∉ P (equivalente a P ≠ NP dada B4) — no lane: G2.1 = UniversalFailure(SATBits), aberta"
+    },
+    {
+     "peca": "L2",
+     "categoria": "matemática padrão",
+     "tipo": "LIGAÇÃO",
+     "estado": "CLOSED",
+     "lean": "ATK.ModeloPNP.modeloPNP",
+     "temos_pct_da_peca": 100,
+     "literatura_pct_da_peca": 100,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/ComposicaoTM2.lean",
+      "ATK/Externo/FCComplexidade.lean",
+      "ATK/LigacaoPNP.lean",
+      "ATK/ModeloPNP.lean",
+      "ATK/TranscodificadoresFC.lean"
+     ],
+     "referencia": "classe NP, SAT e reduções de Karp sobre máquinas de Turing (a Mathlib tem TM2ComputableInPolyTime)"
+    },
+    {
+     "peca": "composição",
+     "categoria": "leis",
+     "tipo": "LEI",
+     "estado": "PROVADA_NO_KERNEL",
+     "lean": "pvsnp_conditional",
+     "temos_pct_da_peca": 100,
+     "literatura_pct_da_peca": 100,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/Conditional/PvsNP.lean"
+     ],
+     "referencia": "lógica: (pontes ∧ produtores) ⇒ enunciado"
+    }
+   ],
+   "matematica_nova": {
+    "arquivos_que_atacam_o_nucleo": 3,
+    "exemplos": [
+     "ATK/AtaquePvsNP.lean",
+     "ATK/PemPpoly.lean",
+     "ATK/ProducerExactness.lean"
+    ],
+    "credito": "0 % até descarregar um produtor no kernel"
+   },
+   "tendencia": {
+    "arquivos": [],
+    "credito": "evidência numérica; não é prova"
+   }
+  },
+  "Hodge": {
+   "resolucao_terminal_pct": 0,
+   "rota_pct_temos_no_kernel": 25,
+   "rota_pct_contando_literatura": 38,
+   "composicao_do_100": {
+    "matemática padrão": {
+     "do_100_pct": 50,
+     "temos_no_kernel_pct": 0,
+     "com_literatura_pct": 12,
+     "pecas": [
+      "B5",
+      "L3"
+     ]
+    },
+    "núcleo rígido": {
+     "do_100_pct": 25,
+     "temos_no_kernel_pct": 0,
+     "com_literatura_pct": 0,
+     "pecas": [
+      "O5"
+     ]
+    },
+    "leis": {
+     "do_100_pct": 25,
+     "temos_no_kernel_pct": 25,
+     "com_literatura_pct": 25,
+     "pecas": [
+      "composição"
+     ]
+    }
+   },
+   "pecas": [
+    {
+     "peca": "B5",
+     "categoria": "matemática padrão",
+     "tipo": "PONTE",
+     "estado": "PUBLICADA_NAO_FORMALIZADA",
+     "lean": "ATK.Conditional.Hodge.KnownCases",
+     "temos_pct_da_peca": 0,
+     "literatura_pct_da_peca": 50,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/Conditional/Hodge.lean"
+     ],
+     "referencia": "Lefschetz (1,1) 1924; Lefschetz difícil"
+    },
+    {
+     "peca": "O5",
+     "categoria": "núcleo rígido",
+     "tipo": "ABERTA",
+     "estado": "OPEN_MATH",
+     "lean": "ATK.Conditional.Hodge.MiddleCodimension",
+     "temos_pct_da_peca": 0,
+     "literatura_pct_da_peca": 0,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/Conditional/Hodge.lean"
+     ],
+     "referencia": "2 ≤ p ≤ dim X − 2"
+    },
+    {
+     "peca": "L3",
+     "categoria": "matemática padrão",
+     "tipo": "LIGAÇÃO",
+     "estado": "NAO_EXISTE_NA_MATHLIB",
+     "lean": "ATK.Conditional.Hodge.HodgeModel",
+     "temos_pct_da_peca": 0,
+     "literatura_pct_da_peca": 0,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/L3Base.lean"
+     ],
+     "referencia": "cohomologia racional e decomposição de Hodge de variedades projetivas complexas"
+    },
+    {
+     "peca": "composição",
+     "categoria": "leis",
+     "tipo": "LEI",
+     "estado": "PROVADA_NO_KERNEL",
+     "lean": "hodge_conditional",
+     "temos_pct_da_peca": 100,
+     "literatura_pct_da_peca": 100,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/Conditional/Hodge.lean"
+     ],
+     "referencia": "lógica: (pontes ∧ produtores) ⇒ enunciado"
+    }
+   ],
+   "matematica_nova": {
+    "arquivos_que_atacam_o_nucleo": 2,
+    "exemplos": [
+     "ATK/Intersections/Hodge_CodimensionConnection.lean",
+     "ATK/ProducerExactness.lean"
+    ],
+    "credito": "0 % até descarregar um produtor no kernel"
+   },
+   "tendencia": {
+    "arquivos": [],
+    "credito": "evidência numérica; não é prova"
+   }
+  },
+  "BSD": {
+   "resolucao_terminal_pct": 0,
+   "rota_pct_temos_no_kernel": 30,
+   "rota_pct_contando_literatura": 40,
+   "composicao_do_100": {
+    "matemática padrão": {
+     "do_100_pct": 40,
+     "temos_no_kernel_pct": 10,
+     "com_literatura_pct": 20,
+     "pecas": [
+      "B6",
+      "L4"
+     ]
+    },
+    "núcleo rígido": {
+     "do_100_pct": 40,
+     "temos_no_kernel_pct": 0,
+     "com_literatura_pct": 0,
+     "pecas": [
+      "O6",
+      "O7"
+     ]
+    },
+    "leis": {
+     "do_100_pct": 20,
+     "temos_no_kernel_pct": 20,
+     "com_literatura_pct": 20,
+     "pecas": [
+      "composição"
+     ]
+    }
+   },
+   "pecas": [
+    {
+     "peca": "B6",
+     "categoria": "matemática padrão",
+     "tipo": "PONTE",
+     "estado": "PUBLICADA_NAO_FORMALIZADA",
+     "lean": "ATK.Conditional.BSD.GrossZagierKolyvagin",
+     "temos_pct_da_peca": 0,
+     "literatura_pct_da_peca": 50,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/Conditional/BSD.lean"
+     ],
+     "referencia": "Gross–Zagier 1986; Kolyvagin 1988–89; Breuil–Conrad–Diamond–Taylor 2001"
+    },
+    {
+     "peca": "O6",
+     "categoria": "núcleo rígido",
+     "tipo": "ABERTA",
+     "estado": "OPEN_MATH",
+     "lean": "ATK.Conditional.BSD.RankOpen",
+     "temos_pct_da_peca": 0,
+     "literatura_pct_da_peca": 0,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/Conditional/BSD.lean"
+     ],
+     "referencia": "posto analítico ≥ 2"
+    },
+    {
+     "peca": "O7",
+     "categoria": "núcleo rígido",
+     "tipo": "ABERTA",
+     "estado": "OPEN_MATH",
+     "lean": "ATK.Conditional.BSD.RefinedOpen",
+     "temos_pct_da_peca": 0,
+     "literatura_pct_da_peca": 0,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/Conditional/BSD.lean"
+     ],
+     "referencia": "Ш finito + fórmula do termo líder"
+    },
+    {
+     "peca": "L4",
+     "categoria": "matemática padrão",
+     "tipo": "LIGAÇÃO",
+     "estado": "PARTE_DO_POSTO_NO_KERNEL",
+     "lean": "ATK.LigacaoBSD.modeloPosto",
+     "temos_pct_da_peca": 50,
+     "literatura_pct_da_peca": 50,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/L4Base.lean",
+      "ATK/LigacaoBSD.lean",
+      "ATK/LigacaoBSDTestes.lean"
+     ],
+     "referencia": "função L de E/ℚ e posto de Mordell–Weil (a Mathlib tem curvas de Weierstrass)"
+    },
+    {
+     "peca": "composição",
+     "categoria": "leis",
+     "tipo": "LEI",
+     "estado": "PROVADA_NO_KERNEL",
+     "lean": "bsd_conditional",
+     "temos_pct_da_peca": 100,
+     "literatura_pct_da_peca": 100,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/Conditional/BSD.lean"
+     ],
+     "referencia": "lógica: (pontes ∧ produtores) ⇒ enunciado"
+    }
+   ],
+   "matematica_nova": {
+    "arquivos_que_atacam_o_nucleo": 8,
+    "exemplos": [
+     "ATK/BSDContinuationBound.lean",
+     "ATK/BSDPortoes.lean",
+     "ATK/BSDRankUnconditionalBridge.lean",
+     "ATK/BSDRefinada.lean",
+     "ATK/IntegracaoFCBSD.lean",
+     "ATK/Intersections/BSD_RankConnection.lean",
+     "ATK/ProducerExactness.lean",
+     "ATK/SD001BSDResidualThreshold.lean"
+    ],
+    "credito": "0 % até descarregar um produtor no kernel"
+   },
+   "tendencia": {
+    "arquivos": [
+     "conditional/o7_numerico/saida.json",
+     "conditional/o7_numerico/o7.py"
+    ],
+    "credito": "evidência numérica; não é prova"
+   }
+  },
+  "Yang–Mills": {
+   "resolucao_terminal_pct": 0,
+   "rota_pct_temos_no_kernel": 25,
+   "rota_pct_contando_literatura": 38,
+   "composicao_do_100": {
+    "matemática padrão": {
+     "do_100_pct": 50,
+     "temos_no_kernel_pct": 0,
+     "com_literatura_pct": 12,
+     "pecas": [
+      "B7",
+      "L5"
+     ]
+    },
+    "núcleo rígido": {
+     "do_100_pct": 25,
+     "temos_no_kernel_pct": 0,
+     "com_literatura_pct": 0,
+     "pecas": [
+      "O8"
+     ]
+    },
+    "leis": {
+     "do_100_pct": 25,
+     "temos_no_kernel_pct": 25,
+     "com_literatura_pct": 25,
+     "pecas": [
+      "composição"
+     ]
+    }
+   },
+   "pecas": [
+    {
+     "peca": "B7",
+     "categoria": "matemática padrão",
+     "tipo": "PONTE",
+     "estado": "PUBLICADA_NAO_FORMALIZADA",
+     "lean": "ATK.Conditional.YangMills.OSReconstruction",
+     "temos_pct_da_peca": 0,
+     "literatura_pct_da_peca": 50,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/Conditional/YangMills.lean"
+     ],
+     "referencia": "Osterwalder–Schrader 1973/75"
+    },
+    {
+     "peca": "O8",
+     "categoria": "núcleo rígido",
+     "tipo": "ABERTA",
+     "estado": "OPEN_MATH",
+     "lean": "ATK.Conditional.YangMills.ConstructiveYM4D",
+     "temos_pct_da_peca": 0,
+     "literatura_pct_da_peca": 0,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/Conditional/YangMills.lean"
+     ],
+     "referencia": "construção 4D com axiomas OS e clustering exponencial"
+    },
+    {
+     "peca": "L5",
+     "categoria": "matemática padrão",
+     "tipo": "LIGAÇÃO",
+     "estado": "NAO_EXISTE_NA_MATHLIB",
+     "lean": "ATK.Conditional.YangMills.YMModel",
+     "temos_pct_da_peca": 0,
+     "literatura_pct_da_peca": 0,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/L5Base.lean"
+     ],
+     "referencia": "axiomas OS/Wightman e o espectro do Hamiltoniano"
+    },
+    {
+     "peca": "composição",
+     "categoria": "leis",
+     "tipo": "LEI",
+     "estado": "PROVADA_NO_KERNEL",
+     "lean": "ym_conditional",
+     "temos_pct_da_peca": 100,
+     "literatura_pct_da_peca": 100,
+     "contra_pct_da_peca": 0,
+     "arquivos": [
+      "ATK/Conditional/YangMills.lean"
+     ],
+     "referencia": "lógica: (pontes ∧ produtores) ⇒ enunciado"
+    }
+   ],
+   "matematica_nova": {
+    "arquivos_que_atacam_o_nucleo": 4,
+    "exemplos": [
+     "ATK/F1YM.lean",
+     "ATK/YMFidelidade.lean",
+     "ATK/YMFidelidadeTestemunhas.lean",
+     "ATK/YMOficial.lean"
+    ],
+    "credito": "0 % até descarregar um produtor no kernel"
+   },
+   "tendencia": {
+    "arquivos": [],
+    "credito": "evidência numérica; não é prova"
+   }
+  }
+ },
+ "resumo": [
+  {
+   "problema": "Riemann",
+   "kernel": 50,
+   "com_literatura": 58,
+   "matemática padrão": "33/50",
+   "núcleo rígido": "0/33",
+   "leis": "17/17",
+   "nova_arquivos": 80,
+   "tendencia_arquivos": 4
+  },
+  {
+   "problema": "Beal",
+   "kernel": 38,
+   "com_literatura": 50,
+   "matemática padrão": "12/50",
+   "núcleo rígido": "0/25",
+   "leis": "25/25",
+   "nova_arquivos": 10,
+   "tendencia_arquivos": 3
+  },
+  {
+   "problema": "Navier–Stokes",
+   "kernel": 75,
+   "com_literatura": 75,
+   "matemática padrão": "50/50",
+   "núcleo rígido": "0/25",
+   "leis": "25/25",
+   "nova_arquivos": 3,
+   "tendencia_arquivos": 0
+  },
+  {
+   "problema": "P vs NP",
+   "kernel": 75,
+   "com_literatura": 75,
+   "matemática padrão": "50/50",
+   "núcleo rígido": "0/25",
+   "leis": "25/25",
+   "nova_arquivos": 3,
+   "tendencia_arquivos": 0
+  },
+  {
+   "problema": "Hodge",
+   "kernel": 25,
+   "com_literatura": 38,
+   "matemática padrão": "0/50",
+   "núcleo rígido": "0/25",
+   "leis": "25/25",
+   "nova_arquivos": 2,
+   "tendencia_arquivos": 0
+  },
+  {
+   "problema": "BSD",
+   "kernel": 30,
+   "com_literatura": 40,
+   "matemática padrão": "10/40",
+   "núcleo rígido": "0/40",
+   "leis": "20/20",
+   "nova_arquivos": 8,
+   "tendencia_arquivos": 2
+  },
+  {
+   "problema": "Yang–Mills",
+   "kernel": 25,
+   "com_literatura": 38,
+   "matemática padrão": "0/50",
+   "núcleo rígido": "0/25",
+   "leis": "25/25",
+   "nova_arquivos": 4,
+   "tendencia_arquivos": 0
+  }
+ ],
+ "certificate_issued": false
+}

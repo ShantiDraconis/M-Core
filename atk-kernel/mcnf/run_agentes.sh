@@ -51,12 +51,15 @@ if [ "$MCORE_VERIFY" = 1 ] && [ -d atk-kernel/mcnf/trabalho ]; then
     nome=$(basename "$lote"); dest="$MCORE_STATE_DIR/manual/$nome"
     rm -rf "$dest"; mkdir -p "$dest"; cp "$lote"*.json "$dest"/
     echo "SHANTI_LOTE_MANUAL $nome $(node atk-kernel/mcnf/verificar_lean.mjs "$dest")"
+    # Motivo de cada falha no log (sem isso só o resumo aparece e a correção fica às cegas).
+    node -e 'const v=require(require("path").resolve(process.argv[1]));for(const r of v.resultados||[])if(r.estado!=="KERNEL_OK")console.log("SHANTI_LOTE_FALHA "+JSON.stringify({lote:process.argv[2],job:r.job,estado:r.estado,motivo:String(r.motivo||"").slice(0,600)}))' "$dest/verificacao.json" "$nome" 2>/dev/null || true
   done
 fi
 # OPEN_MATH e CLOSED_MATH como vetores que convergem (lógico, quantitativo, residual), com histórico por execução.
 python3 atk-kernel/mcnf/convergencia.py --obrigacoes atk-kernel/scripts/obligations.json --portoes atk-kernel/scripts/terminal_gates.json \
   --arquiteto "$(ls -1t "$MCORE_STATE_DIR"/diretor/arquiteto-*.json 2>/dev/null | head -1)" \
   --censo "$MCORE_STATE_DIR/censo/catalogo.json" --historico "$MCORE_STATE_DIR/convergencia.json" || echo "SHANTI_CONVERGENCIA_FALHOU"
+python3 atk-kernel/mcnf/resolucao.py "$MCORE_STATE_DIR/registro/RESOLUCAO_100.json" || echo "SHANTI_RESOLUCAO_FALHOU"
 python3 atk-kernel/mcnf/registro.py "$MCORE_STATE_DIR" --historico --etapa=antes_do_censo || echo "SHANTI_REGISTRO_FALHOU"
 # Censo por último (cauda longa): resultados dos lotes e da convergência já saíram e estão gravados.
 # Censo: compila no kernel os próximos MCORE_CENSO_POR_CICLO arquivos .lean e atualiza o catálogo V/F/C/N.
