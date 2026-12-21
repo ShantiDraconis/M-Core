@@ -87,12 +87,164 @@ def contaminados(textos, todos):
 ESTATISTICA = {}
 
 
+# Bibliotecas de base: import delas não torna o arquivo dependente de pacote do ecossistema.
+BASE = ("Mathlib", "Std", "Batteries", "Lean", "Init", "Aesop", "Qq", "Plausible", "ProofWidgets",
+        "LeanSearchClient", "ImportGraph", "Lake")
+DEFINE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:noncomputable|protected|private|partial|unsafe)\s+)*"
+                    r"(?:def|abbrev|structure|class(?:\s+inductive)?|inductive|opaque|axiom|instance)\s+"
+                    r"([^\s({\[:]+)", re.M)
+IDENT = re.compile(r"[^\W\d][\w']*")
+BLOCO = re.compile(r"^\s*(namespace|section|end)\b[ \t]*([^\s-]*)", re.M)
+
+
+def espacos(t):
+    """[(posição, namespace corrente)] em ordem: segue namespace/section/end."""
+    pilha, out = [], [(0, "")]
+    for m in BLOCO.finditer(t):
+        tipo, nome = m.group(1), m.group(2)
+        if tipo == "namespace":
+            pilha.extend(("n", x) for x in nome.split(".") if x)
+        elif tipo == "section":
+            pilha.append(("s", nome))
+        elif pilha:
+            k = len(nome.split(".")) if nome and pilha[-1][0] == "n" else 1
+            del pilha[-k:]
+        out.append((m.end(), ".".join(x for k, x in pilha if k == "n")))
+    return out
+
+
+def ns_em(marcas, pos):
+    atual = ""
+    for p, ns in marcas:
+        if p > pos:
+            break
+        atual = ns
+    return atual
+
+
+def definicoes(t):
+    """{nome curto: {nome qualificado}} das definições do arquivo."""
+    marcas, out = espacos(t), {}
+    for m in DEFINE.finditer(t):
+        ns, nome = ns_em(marcas, m.start()), m.group(1).replace("_root_.", "")
+        q = (ns + "." + nome) if ns and not m.group(1).startswith("_root_.") else nome
+        out.setdefault(nome.split(".")[-1], set()).add(q)
+    return out
+
+
+def resolver(defs_curto, ns):
+    """Escolhe, como o Lean, a definição do namespace mais interno que contém `ns`; sem escolha, todas."""
+    melhores, prof = [], -1
+    for q, sha in defs_curto:
+        pref = q.rsplit(".", 1)[0] if "." in q else ""
+        if pref == "" or ns == pref or ns.startswith(pref + "."):
+            d = len(pref.split(".")) if pref else 0
+            if d > prof:
+                melhores, prof = [(q, sha)], d
+            elif d == prof:
+                melhores.append((q, sha))
+    return tuple(sorted(melhores or defs_curto))
+
+
+def contexto_por_ramo(textos):
+    """Para cada (repo, ramo, sha) devolve (externo, definicoes_visiveis).
+
+    externo: o arquivo, NESTE ramo, importa (transitivamente) prova externa (Main, GRH, FLT, Theorems.*) ou um
+    módulo que não está no ramo e não é biblioteca de base (pacote: outro repositório fixado por commit). Nos dois
+    casos o que o arquivo prova não é prova interna verificável a partir deste ramo.
+    definicoes_visiveis: nome curto -> tupla dos blobs do ramo que o definem (para não casar `Gap` de um
+    repositório com `Gap` de outro: o mesmo texto com definições diferentes é outro enunciado)."""
+    limpo = {sha: C.sem_comentarios(t) for sha, t in textos.items()}
+    direto = {sha: bool(EXTERNO.search(t)) for sha, t in limpo.items()}
+    imps = {sha: IMPORT.findall(t) for sha, t in limpo.items()}
+    nomes = {sha: definicoes(t) for sha, t in limpo.items()}
+    out = {}
+    for (repo, ramo), mapa in N.RAMOS.items():
+        sufixos, defs = {}, {}
+        for caminho, sha in mapa.items():
+            partes = caminho.split("/")
+            for i in range(len(partes)):
+                sufixos.setdefault("/".join(partes[i:]), []).append(sha)
+            for n, qs in nomes.get(sha, {}).items():
+                defs.setdefault(n, set()).update((q, sha) for q in qs)
+        defs = {n: tuple(sorted(v)) for n, v in defs.items()}
+        memo, chave_de = {}, {}
+
+        def fecho(sha, pilha=()):
+            """id do fecho de imports de `sha` neste ramo (internado em FECHOS: id -> frozenset de blobs)."""
+            if sha in chave_de:
+                return chave_de[sha]
+            if sha in pilha:
+                return None
+            filhos = []
+            for m in imps.get(sha, ()):
+                for d in sufixos.get(m.replace(".", "/") + ".lean", ()):
+                    f = fecho(d, pilha + (sha,))
+                    if f is not None:
+                        filhos.append(f)
+            k = (sha, tuple(sorted(set(filhos))))
+            if k not in FECHO_ID:
+                FECHO_ID[k] = len(FECHOS)
+                FECHOS.append(frozenset({sha}).union(*(FECHOS[f] for f in k[1])))
+            chave_de[sha] = FECHO_ID[k]
+            return chave_de[sha]
+
+        def visita(sha, pilha=()):
+            if sha in memo:
+                return memo[sha]
+            if sha in pilha or sha not in limpo:
+                return False
+            r = direto[sha]
+            for m in imps[sha]:
+                alvo = m.replace(".", "/") + ".lean"
+                if alvo in sufixos:
+                    r = r or any(visita(d, pilha + (sha,)) for d in sufixos[alvo])
+                elif m.split(".")[0] not in BASE:
+                    r = True
+            memo[sha] = r
+            return r
+
+        for caminho, sha in mapa.items():
+            out[(repo, ramo, sha)] = (visita(sha), defs, caminho, FECHOS[fecho(sha)])
+    return out
+
+
+# fechos de import internados entre ramos: o mesmo arquivo com os mesmos imports resolvidos tem o mesmo fecho
+FECHOS, FECHO_ID = [], {}
+
+
+QUALIF = re.compile(r"[^\W\d][\w']*(?:\.[^\W\d][\w']*)*")
+
+
+def chave(n, defs_usadas, ns="", raw=None):
+    """Enunciado normalizado + as definições locais (nome qualificado@blob) de que ele depende, resolvidas como o
+    Lean: o nome escrito (`Beal.produtor`) é sufixo do qualificado e, entre os candidatos, vence o namespace mais
+    interno que contém o da declaração. Sem definição local = só nomes de base (Mathlib): chave global."""
+    comps = set()
+    for tok in QUALIF.findall((raw or n).replace("_root_.", "")):
+        curto = tok.split(".")[-1]
+        if curto not in defs_usadas:
+            continue
+        cand = [(q, sha) for q, sha in defs_usadas[curto] if q == tok or q.endswith("." + tok)]
+        if not cand and "." in tok:
+            continue  # nome qualificado que não é de nenhuma definição visível: é de biblioteca (global)
+        comps.add(",".join(f"{q}@{sha[:7]}" for q, sha in resolver(cand or defs_usadas[curto], ns)))
+    if not comps:
+        return n
+    return n + " ⟦" + ";".join(sorted(comps)) + "⟧"
+
+
 def coletar(repos):
     textos, onde, todos = N.fontes(repos)
     com_axiomas = {N.projeto(*loc) for sha, txt in textos.items()
                    if re.search(r"^\s*axiom\s", C.sem_comentarios(txt), re.M) for loc in todos[sha]} - {None}
     ruim = contaminados(textos, todos)
-    ESTATISTICA.update(arquivos_sujos_ou_que_importam_sujos=sum(ruim.values()), arquivos_com_hipotese_oculta=0)
+    ctx = contexto_por_ramo(textos)
+    ocorr = {}
+    for (repo, ramo, sha), v in ctx.items():
+        ocorr.setdefault(sha, []).append((repo, ramo, v))
+    ESTATISTICA.update(arquivos_sujos_ou_que_importam_sujos=sum(ruim.values()), arquivos_com_hipotese_oculta=0,
+                       contextos_de_definicao=0)
     fatos, cru, alvos, regras, esquemas = {}, {}, {}, [], 0
     for sha, txt in textos.items():
         if any(N.projeto(*loc) in com_axiomas for loc in todos[sha]):
@@ -103,46 +255,61 @@ def coletar(repos):
         if OCULTA.search(s):
             ESTATISTICA["arquivos_com_hipotese_oculta"] += 1
             continue
-        ext = bool(EXTERNO.search(s))
+        decls, marcas = [], espacos(s)
         for m in C.DECL.finditer(s):
             a = C.assinatura(s, m.end())
-            if not a:
-                continue
-            b, tipo = a[0], " ".join(a[1].split())
-            reg = {"teorema": m.group(1), "repo": onde[sha][0], "ramo": onde[sha][1], "arquivo": onde[sha][2],
-                   "importa_prova_externa": ext}
+            if a:
+                decls.append((m.group(1), a[0], " ".join(a[1].split()), ns_em(marcas, m.start())))
+        if not decls:
+            continue
+        usados = {i.split(".")[-1] for i in QUALIF.findall(" ".join(b + " " + t for _, b, t, _ in decls))} | \
+            set(IDENT.findall(" ".join(b + " " + t for _, b, t, _ in decls)))
+        contextos = {}
+        for repo, ramo, (ext_ramo, defs, caminho, alcance) in ocorr.get(sha, []):
+            # só definições do próprio arquivo e do seu fecho de imports neste ramo são visíveis
+            visiveis = {i: v for i in usados if i in defs for v in [tuple(x for x in defs[i] if x[1] in alcance)] if v}
+            k = (ext_ramo, tuple(sorted(visiveis.items())))
+            contextos.setdefault(k, (repo, ramo, caminho, visiveis, ext_ramo))
+        ESTATISTICA["contextos_de_definicao"] += len(contextos)
+        for repo, ramo, caminho, visiveis, ext_ramo in contextos.values():
+            for nome, b, tipo, ns in decls:
+                reg = {"teorema": nome, "repo": repo, "ramo": ramo, "arquivo": caminho,
+                       "importa_prova_externa": ext_ramo}
 
-            def anota(raw):
-                n = N.norm(raw)
-                cru.setdefault(n, raw)
-                al = C.alvo_direto(raw)
-                if al:
-                    alvos.setdefault(n, set()).add((al[1], al[0]))
-                return n
+                def anota(raw):
+                    n = N.norm(raw)
+                    if not n:
+                        return n
+                    k = chave(n, visiveis, ns, raw)
+                    cru.setdefault(k, raw)
+                    al = C.alvo_direto(raw)
+                    if al:
+                        alvos.setdefault(k, set()).add((al[1], al[0]))
+                    return k
 
-            if not b.strip() and not any(c in tipo for c in "→↔"):
-                n = anota(tipo)
-                if n and not LOCAL.fullmatch(n) and (n not in fatos or externo(fatos[n]) > externo(reg)):
-                    fatos[n] = reg
-                continue
-            if tipo.startswith(("∀", "∃")):
-                continue
-            livres = variaveis(b)
-            lados = N.topo(tipo, "↔")
-            pares = [([lados[0]], lados[1]), ([lados[1]], lados[0])] if len(lados) == 2 else \
-                [(N.topo(tipo, "→")[:-1], N.topo(tipo, "→")[-1])]
-            for ante, concl in pares:
-                hips = N.premissas_dos_binders(b) + [x for x in ante if x]
-                if not hips or not concl:
+                if not b.strip() and not any(c in tipo for c in "→↔"):
+                    n = anota(tipo)
+                    if n and not LOCAL.fullmatch(n) and (n not in fatos or externo(fatos[n]) > externo(reg)):
+                        fatos[n] = reg
                     continue
-                if tem_livre(concl, livres) or any(tem_livre(h, livres) for h in hips):
-                    esquemas += 1
+                if tipo.startswith(("∀", "∃")):
                     continue
-                cn = anota(concl)
-                pn = tuple(dict.fromkeys(anota(h) for h in hips))
-                if not cn or cn in pn or LOCAL.fullmatch(cn) or any(LOCAL.fullmatch(p) for p in pn):
-                    continue
-                regras.append({"premissas": pn, "conclusao": cn, "reg": reg})
+                livres = variaveis(b)
+                lados = N.topo(tipo, "↔")
+                pares = [([lados[0]], lados[1]), ([lados[1]], lados[0])] if len(lados) == 2 else \
+                    [(N.topo(tipo, "→")[:-1], N.topo(tipo, "→")[-1])]
+                for ante, concl in pares:
+                    hips = N.premissas_dos_binders(b) + [x for x in ante if x]
+                    if not hips or not concl:
+                        continue
+                    if tem_livre(concl, livres) or any(tem_livre(h, livres) for h in hips):
+                        esquemas += 1
+                        continue
+                    cn = anota(concl)
+                    pn = tuple(dict.fromkeys(anota(h) for h in hips))
+                    if not cn or cn in pn or LOCAL.fullmatch(cn) or any(LOCAL.fullmatch(p) for p in pn):
+                        continue
+                    regras.append({"premissas": pn, "conclusao": cn, "reg": reg})
     return len(textos), fatos, cru, alvos, regras, esquemas
 
 
