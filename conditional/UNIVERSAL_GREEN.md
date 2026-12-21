@@ -138,8 +138,8 @@ condições valem:
 5. nas linhas paramétricas, a ligação (L1–L5) está `CLOSED` no relatório.
 
 `FINAL_ROOT` = SHA-256 do certificado terminal (fontes, portões, axiomas, commit) **só** quando as 7
-linhas estão verdes **e** o portão de `CLOSED_MATH` passa; senão `null`. O resultado aparece no
-relatório do CI e numa anotação `UNIVERSAL_GREEN false 0/7 · FINAL_ROOT null`.
+linhas estão verdes **e** o portão de `CLOSED_MATH` passa; senão `WITNESS_NOT_VERIFIED` (estado de evidência, não valor matemático). O resultado aparece no
+relatório do CI e numa anotação `UNIVERSAL_GREEN false 0/7 · FINAL_ROOT WITNESS_NOT_VERIFIED`.
 
 Testado contra fraude: um portão `theorem terminal : RiemannHypothesis := by sorry` fica vermelho
 (axioma `sorryAx`); um portão com hipótese (`theorem terminal (h : …) : BealConjecture`) fica
