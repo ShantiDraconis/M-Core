@@ -52,6 +52,27 @@
       "status": "KERNEL_PENDING",
       "source_commit": "f660c0dba0e829561aa6e11ce95fe2e9292c6ca9",
       "statement": "For b>0, D3>=0 iff a^2*(c^2-b*d)<=(b^2-a*c)^2"
+    },
+    {
+      "id": "RH_TOEPLITZ3_FULL",
+      "declarations": [
+        "ATK.XiTP.toeplitz_three_full_expansion",
+        "ATK.XiTP.toeplitz_three_full_nonneg",
+        "ATK.XiTP.toeplitz_three_normalized_identity",
+        "ATK.XiTP.toeplitz_three_normalized_nonneg_iff"
+      ],
+      "status": "KERNEL_PENDING",
+      "source_commit": "8964c0e8404460ad16c3b143391667e920d55ab8",
+      "limitation": "Polynomial identities only; matrix determinant and coefficient substitution not yet formally linked."
+    },
+    {
+      "id": "RH_SCALAR_RATIO",
+      "declarations": [
+        "ATK.XiTP.minor_ratio_deficit_identity",
+        "ATK.XiTP.minor_ratio_deficit_iff"
+      ],
+      "status": "KERNEL_PENDING",
+      "source_commit": "d3bdd14ac5b7803c2a9b59c62ba26118153fb1a2"
     }
   ],
   "edges": [
@@ -74,11 +95,17 @@
       "from": "RH_MINOR3_EQUIV",
       "to": "RH_TN",
       "kind": "scalar equivalence only; no general TN implication"
+    },
+    {
+      "from": "RH_TOEPLITZ3_FULL",
+      "to": "RH_TN",
+      "kind": "partial algebraic reduction, not implication"
     }
   ],
   "external_candidate": {
     "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
     "audit": "FETCH_404_NOT_VERIFIED"
   },
-  "resume": "Prove independent positivity estimates or pursue alternative route; scalar identity verified, no terminal implication."
+  "resume": "Prove independent positivity estimates or pursue alternative route; scalar identity verified, no terminal implication.",
+  "scope_correction": "Earlier four-coefficient expressions are scalar or boundary cases, not general contiguous Toeplitz minors."
 }
