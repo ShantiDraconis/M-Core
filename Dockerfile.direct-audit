@@ -1,0 +1,13 @@
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends bash curl ca-certificates git zstd build-essential && rm -rf /var/lib/apt/lists/*
+ENV ELAN_HOME=/opt/elan
+ENV PATH=/opt/elan/bin:$PATH
+WORKDIR /src
+COPY atk-kernel/lean-toolchain /tmp/kernel-toolchain
+RUN curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan.sh && sh /tmp/elan.sh -y --default-toolchain none && elan toolchain install "$(cat /tmp/kernel-toolchain)"
+COPY atk-kernel /src/atk-kernel
+WORKDIR /src/atk-kernel
+RUN lake exe cache get
+RUN lake build ATK.XiTP
+RUN printf 'import ATK.XiTP\n#print axioms ATK.XiTP.contiguous_minor_three_polynomial\n' > AuditXiTP.lean && lake env lean AuditXiTP.lean > /tmp/xi-axioms.log && cat /tmp/xi-axioms.log && ! grep -q sorryAx /tmp/xi-axioms.log
+CMD ["cat", "/tmp/xi-axioms.log"]
