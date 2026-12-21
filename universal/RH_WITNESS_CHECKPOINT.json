@@ -42,6 +42,16 @@
       "source_commit": "8d855e4f9f97660a102489b2bc47cdb4d7910d9e",
       "condition": "a>0, b>0, d>0, 2*a*c<=b^2",
       "conclusion": "b^3-2*a*b*c+a^2*d>0"
+    },
+    {
+      "id": "RH_MINOR3_EQUIV",
+      "declarations": [
+        "ATK.XiTP.minor_three_square_identity",
+        "ATK.XiTP.minor_three_nonneg_iff"
+      ],
+      "status": "KERNEL_PENDING",
+      "source_commit": "f660c0dba0e829561aa6e11ce95fe2e9292c6ca9",
+      "statement": "For b>0, D3>=0 iff a^2*(c^2-b*d)<=(b^2-a*c)^2"
     }
   ],
   "edges": [
@@ -59,6 +69,11 @@
       "from": "RH_MINOR3_POS_GAP",
       "to": "RH_TN",
       "kind": "conditional scalar positivity only; coefficient applicability and arbitrary minors unproved"
+    },
+    {
+      "from": "RH_MINOR3_EQUIV",
+      "to": "RH_TN",
+      "kind": "scalar equivalence only; no general TN implication"
     }
   ],
   "external_candidate": {
