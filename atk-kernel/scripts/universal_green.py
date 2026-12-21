@@ -10,7 +10,7 @@ Para cada uma das 7 linhas de `scripts/terminal_gates.json`, a linha só é verd
      compila num arquivo à parte (bloqueia sombreamento de nomes no namespace do portão);
   6. nas linhas paramétricas, a ligação (L1–L5) está CLOSED no relatório do auditor.
 UNIVERSAL_GREEN = as 7 linhas verdes. FINAL_ROOT = SHA-256 do certificado terminal só se
-UNIVERSAL_GREEN e o portão de CLOSED_MATH estiverem verdes; senão `null`.
+UNIVERSAL_GREEN e o portão de CLOSED_MATH estiverem verdes. Sem certificado, o estado explícito é WITNESS_NOT_VERIFIED; não representa inabitabilidade.
 
 Uso: chamado por `check_axioms.py` (função `compute`) ou sozinho, depois dele.
 """
@@ -191,7 +191,7 @@ def compute(root, report=None, axioms=None, fstatus=None, runner="default"):
     n_incons = sum(l["estado"] == "INCONSISTENTE" for l in lines)
     universal = n_green == len(lines) and n_incons == 0
     fiel_green = gf["ok"] or all(l["green"] for l in lines if l["faithful"])
-    final_root = None
+    final_root = "WITNESS_NOT_VERIFIED"
     if universal and closed_math and n_incons == 0:
         payload = {"sources_sha256": report.get("sources_sha256"),
                    "gates": sorted((l["gate"]["theorem"], tuple(l["gate"]["axioms"] or ())) for l in lines),
@@ -217,7 +217,7 @@ def compute(root, report=None, axioms=None, fstatus=None, runner="default"):
                           f"{sum(len(l['subgates']) for l in lines)}",
     }
     md = [f"### Verde universal e raiz final — `UNIVERSAL_GREEN = {str(universal).lower()}` · "
-          f"`FINAL_ROOT = {final_root or 'null'}`",
+          f"`FINAL_ROOT = {final_root}`",
           "",
           f"Linhas verdes: **{summary['LINES_GREEN']}** · pontes no kernel: {summary['BRIDGES_IN_KERNEL']} · "
           f"produtores abertos: {summary['PRODUCERS_OPEN']} · ligações abertas: {summary['LINKINGS_OPEN']} · "
