@@ -19,8 +19,9 @@
 #               (ATK.YMFidelidadeTestemunhas, depends on ATK.GeneratingLaws)
 #   claybeal    builds ATK.FinalRootClayBeal (second closure specification) and checks
 #               gate/ClayBealTargets.lean
-#   delta       only modules new or changed since audits/provenance.json (gate/delta_modules.txt), one
-#               DELTA_RESULT JSON line per module as soon as it finishes; never stops at the first error
+#   delta       only modules new or changed since audits/provenance.json, in dependency batches
+#               (gate/delta_lotes.json): one DELTA_RESULT JSON line per module as soon as it finishes and one
+#               DELTA_LOTE_RESULT per batch; never stops at the first error; cost ceilings per batch and total
 #   candidates  separate run for experimental modules in gate/candidates.txt; reported per theorem,
 #               never blocks and never promotes an obligation (conditional transports)
 #
@@ -47,6 +48,7 @@ FID_BUNDLE=""
 CB_OK=""
 CAND_RUN=""
 PREPARED=""
+INICIO="$(date +%s)"  # início do serviço, para a estimativa de custo do delta
 
 fail() {
   echo "GATE_FAIL: $*"
@@ -307,38 +309,15 @@ for step in "${STEPS[@]}"; do
     done ;;
     candidates) candidates ;;
     delta) prepare
-      # Só o que ainda não passou pelo kernel (gate/delta_modules.txt, gerado por gate/gerar_delta.py).
-      # Resultado incremental: uma linha DELTA_RESULT (JSON) por módulo, no log e em delta.jsonl, assim
-      # que o módulo termina; um corte no meio não perde o que já foi checado. Nunca para no primeiro erro.
+      # Delta por lotes (gate/delta_lotes.json, gerado por gate/gerar_lotes.py): cada lote é uma etapa completa,
+      # checar → compilar → auditar → gravar (DELTA_RESULT por módulo, ao terminar) → correções (DELTA_LOTE_RESULT).
+      # Um corte não perde o que já foi checado; dependência com falha bloqueia só os dependentes; tetos de custo
+      # GATE_USD_TOTAL (2) e GATE_USD_LOTE (0,40); GATE_LOTES escolhe os lotes. Ver gate/delta_lotes.py.
       : >"$OUT/delta.jsonl"
-      while IFS= read -r m; do
-        case "$m" in ''|'#'*) continue ;; esac
-        f="ATK/${m#ATK.}"; f="${f//.//}.lean"; tag="${m//./_}"
-        echo "DELTA_START $m source=$SRC"
-        rcb=0; lake build "$m" >"$OUT/$tag.build" 2>&1 || rcb=$?
-        rca=1; ax="[]"
-        if [ "$rcb" -eq 0 ]; then
-          # o próprio arquivo traz os seus `#print axioms` (convenção do repositório)
-          rca=0; lake env lean "$f" >"$OUT/$tag.audit" 2>&1 || rca=$?
-        fi
-        python3 - "$m" "$f" "$rcb" "$rca" "$OUT/$tag.build" "$OUT/$tag.audit" <<'PY' | tee -a "$OUT/delta.jsonl"
-import hashlib, json, os, re, sys
-m, f, rcb, rca, build, audit = sys.argv[1:]
-def ler(p): return open(p, encoding="utf-8", errors="replace").read() if os.path.exists(p) else ""
-erros = [l for l in ler(build).splitlines() if re.search(r":\d+:\d+: error", l)][:20]
-axs = {}
-for l in ler(audit).splitlines():
-    mm = re.match(r"'(\S+)' (?:depends on axioms: \[(.*)\]|does not depend on any axioms)", l)
-    if mm: axs[mm.group(1)] = [a.strip() for a in (mm.group(2) or "").split(",") if a.strip()]
-padrao = {"propext", "Classical.choice", "Quot.sound"}
-print("DELTA_RESULT " + json.dumps({"modulo": m, "arquivo": "atk-kernel/" + f,
-      "sha256": hashlib.sha256(open(f, "rb").read()).hexdigest() if os.path.exists(f) else "ausente",
-      "compilou": rcb == "0", "auditoria_ok": rca == "0", "erros": erros, "axiomas": axs,
-      "todos_padrao": bool(axs) and all(set(v) <= padrao for v in axs.values())}, ensure_ascii=False), flush=True)
-PY
-        check_pin "delta pin changed"
-      done < gate/delta_modules.txt
-      echo "DELTA_DONE $(wc -l <"$OUT/delta.jsonl") modules" ;;
+      rcd=0; GATE_INICIO="$INICIO" python3 -I gate/delta_lotes.py "$OUT" || rcd=$?
+      check_pin "delta pin changed"
+      [ "$rcd" -eq 0 ] || [ "$rcd" -eq 2 ] || fail "delta stopped (code $rcd)"
+      echo "DELTA_FIM $(wc -l <"$OUT/delta.jsonl") linhas" ;;
     system) prepare; lake build ATK.FinalRootSystem || fail "system build failed"; check_pin "system pin changed"; lake env lean gate/SystemTargets.lean 2>&1 | tee "$OUT/system.log" || fail "system audit failed"; printf "%s\n" ATK.FinalRootSystem.composition_sound > "$OUT/system.expected"; python3 gate/check_gate.py "$OUT/system.log" "$OUT/system.expected" || fail "system axiom audit failed" ;;
     intersections) prepare; lake build ATK.Intersections.NS_YM_Contraction ATK.Intersections.Beal_BSD_Arithmetic ATK.Intersections.Hodge_BSD_Cycles ATK.Intersections.PNP_Beal_Discrete ATK.Intersections.NS_Hodge_Decomposition ATK.Intersections.Hodge_YM_Curvature ATK.Intersections.BSD_YM_Spectral || fail "intersection build failed"; check_pin "intersection pin changed"; for f in NS_YM_Contraction Beal_BSD_Arithmetic Hodge_BSD_Cycles PNP_Beal_Discrete NS_Hodge_Decomposition Hodge_YM_Curvature BSD_YM_Spectral; do lake env lean "ATK/Intersections/$f.lean" || fail "intersection audit failed"; done > "$OUT/intersections.log" 2>&1; cat "$OUT/intersections.log"; printf '%s\n' ATK.Intersections.NSYM.uniform_bound ATK.Intersections.BealBSD.discriminant_factors ATK.Intersections.HodgeBSD.image_transport ATK.Intersections.PNPBeal.exclusion_transport ATK.Intersections.NSHodge.component_bound ATK.Intersections.HodgeYM.kernel_transport ATK.Intersections.BSDYM.positive_gap_exclusion > "$OUT/intersections.expected"; python3 gate/check_gate.py "$OUT/intersections.log" "$OUT/intersections.expected" || fail "intersection axiom audit failed"; echo INTERSECTIONS_GATE_PASS ;;
     closureaudit) prepare
