@@ -95,6 +95,19 @@
         "b8a2d90baf80e8332a6eb0f9d3bd11adadb71de3"
       ],
       "limitation": "Explicit matrix determinant and conditional positivity; actual Xi coefficient conditions and universal minors remain open."
+    },
+    {
+      "id": "RH_MATRIX3_CONDENSATION",
+      "declarations": [
+        "ATK.XiTP.toeplitz_three_condensation",
+        "ATK.XiTP.toeplitz_three_condensation_iff"
+      ],
+      "status": "KERNEL_PENDING",
+      "source_commits": [
+        "4fd69db65ccb625c5a7465af916caa4b80f0bd70",
+        "645abc76e095b66064ee29acb7647111ed32b989"
+      ],
+      "limitation": "Exact order-three equivalence, not proof of Xi inequalities or all minors."
     }
   ],
   "edges": [
@@ -132,6 +145,11 @@
       "from": "RH_MATRIX3",
       "to": "RH_TN",
       "kind": "partial conditional result only"
+    },
+    {
+      "from": "RH_MATRIX3",
+      "to": "RH_MATRIX3_CONDENSATION",
+      "kind": "determinant identity"
     }
   ],
   "external_candidate": {
