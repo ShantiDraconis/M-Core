@@ -12749,6 +12749,33 @@
     "regression_rule": "Reject operational reinstatement of historical gates, mandatory bridges or prescribed proof routes. Preserve historical evidence for optional reuse. Changes to this policy require explicit user authorization.",
     "validation": "Exact faithful statements or negations, audited proof terms, explicit axioms, no circularity; actual premises must be discharged.",
     "status": "CHECKPOINT_REGISTERED",
-    "terminal_results_verified": 0
+    "terminal_results_verified": 0,
+    "update_protocol": {
+      "mandatory_after_each_verified_advance": true,
+      "mandatory_after_each_conclusion": true,
+      "append_only_history": true,
+      "record_fields": [
+        "previous_checkpoint_commit",
+        "source_commit",
+        "date",
+        "mathematical_result",
+        "evidence",
+        "axiom_scope",
+        "verification_status",
+        "remaining_open_targets"
+      ],
+      "policy_mutation": "EXPLICIT_USER_AUTHORIZATION_ONLY",
+      "resume": "LATEST_VERIFIED_CHECKPOINT",
+      "deduplicate": true
+    },
+    "history": [
+      {
+        "previous_checkpoint_commit": "93fc9275975397bbeb19fb058151c6a365946533",
+        "date": "2026-12-21",
+        "mathematical_result": "Universal checkpoint update protocol registered",
+        "verification_status": "POLICY_ONLY",
+        "terminal_results_verified": 0
+      }
+    ]
   }
 }
