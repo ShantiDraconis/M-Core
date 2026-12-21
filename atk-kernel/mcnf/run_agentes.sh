@@ -60,6 +60,7 @@ python3 atk-kernel/mcnf/convergencia.py --obrigacoes atk-kernel/scripts/obligati
   --arquiteto "$(ls -1t "$MCORE_STATE_DIR"/diretor/arquiteto-*.json 2>/dev/null | head -1)" \
   --censo "$MCORE_STATE_DIR/censo/catalogo.json" --historico "$MCORE_STATE_DIR/convergencia.json" || echo "SHANTI_CONVERGENCIA_FALHOU"
 python3 atk-kernel/mcnf/resolucao.py "$MCORE_STATE_DIR/registro/RESOLUCAO_100.json" || echo "SHANTI_RESOLUCAO_FALHOU"
+python3 atk-kernel/mcnf/evidencia_fde.py "$MCORE_STATE_DIR/registro/EVIDENCIA_FDE.json" || echo "SHANTI_EVIDENCIA_FDE_FALHOU"
 python3 atk-kernel/mcnf/registro.py "$MCORE_STATE_DIR" --historico --etapa=antes_do_censo || echo "SHANTI_REGISTRO_FALHOU"
 # Censo por último (cauda longa): resultados dos lotes e da convergência já saíram e estão gravados.
 # Censo: compila no kernel os próximos MCORE_CENSO_POR_CICLO arquivos .lean e atualiza o catálogo V/F/C/N.
