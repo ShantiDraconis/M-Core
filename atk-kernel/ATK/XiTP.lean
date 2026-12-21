@@ -253,3 +253,11 @@ end ATK.XiTP
 #print axioms ATK.XiTP.ev_aXi
 #print axioms ATK.XiTP.rh_de_tn
 #print axioms ATK.XiTP.rh_de_menores
+
+namespace ATK.XiTP
+
+/-- Exact cubic polynomial for the contiguous third Toeplitz minor. -/
+theorem contiguous_minor_three_polynomial (a b c d : ℝ) :
+    b * (b*b-a*c) - a*(c*b-a*d) = b^3-2*a*b*c+a^2*d := by ring
+
+end ATK.XiTP

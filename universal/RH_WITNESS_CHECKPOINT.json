@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-21",
+  "target": "RiemannHypothesis",
+  "status": "OPEN_MATH",
+  "terminal_certified": false,
+  "kernel": "PENDING",
+  "source_commit": "77a2d81ad68a7f417e0571456dae1981c4bc6dee",
+  "nodes": [
+    {
+      "id": "RH_MINOR3",
+      "file": "atk-kernel/ATK/XiTP.lean",
+      "declaration": "ATK.XiTP.contiguous_minor_three_polynomial",
+      "identity": "b^3-2*a*b*c+a^2*d",
+      "status": "SOURCE_WRITTEN_KERNEL_PENDING"
+    },
+    {
+      "id": "RH_TN",
+      "statement": "All admissible Toeplitz minors are nonnegative",
+      "status": "OPEN_MATH"
+    },
+    {
+      "id": "RH",
+      "statement": "RiemannHypothesis",
+      "status": "OPEN_MATH"
+    }
+  ],
+  "edges": [
+    {
+      "from": "RH_MINOR3",
+      "to": "RH_TN",
+      "kind": "partial investigation, not implication"
+    },
+    {
+      "from": "RH_TN",
+      "to": "RH",
+      "kind": "existing conditional theorem ATK.XiTP.rh_de_tn"
+    }
+  ],
+  "external_candidate": {
+    "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "audit": "FETCH_404_NOT_VERIFIED"
+  },
+  "resume": "Prove independent positivity estimates or pursue alternative route; verify new lemma in Lean."
+}
