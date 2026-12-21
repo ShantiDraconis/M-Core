@@ -2476,9 +2476,7 @@
     "status": "NOT_VERIFIED",
     "terminal_witnesses_verified": 0,
     "terminal_witnesses_required": 7,
-    "auxiliary_umrf_certificates": 24,
-    "reason": "Terminal proofs and transitive audits not established",
-    "new_kernel_run": false
+    "mandatory_historical_routes": 0
   },
   "full_source_atlas_recovery": {
     "transport": {
@@ -2505,21 +2503,6 @@
       "terminal proofs"
     ],
     "final_root_math": "NOT_VERIFIED"
-  },
-  "terminal_obligation_gate": {
-    "path": "Audit/TERMINAL_OBLIGATION_GATE.json",
-    "commit": "79f45319e6d47a10fb34c8cb46892c3490d6b2e2",
-    "active_historical_obligations": 0,
-    "terminal_targets": 7,
-    "status": "REGISTERED_NOT_EXECUTED",
-    "final_root_math": "NOT_VERIFIED",
-    "executor": {
-      "path": "Audit/terminal_gate.py",
-      "commit": "a3ff727bac644c38688a7c9ab86e08a271fd4861",
-      "scope": "STRUCTURAL_PREFLIGHT_ONLY",
-      "execution": "NOT_EXECUTED",
-      "open_exit_code": 2
-    }
   },
   "rh_direct_producer_reconciliation": {
     "path": "Audit/RH_DIRECT_PRODUCER_RECONCILIATION.json",
@@ -2592,64 +2575,9 @@
     "semantic_links": 6
   },
   "integration_complete": false,
-  "historical_terminal_routes": {
-    "atlas": {
-      "path": "Audit/EXACT_POINT_ATLAS.json",
-      "commit": "ac18ba9846006d33520cdedfa43a27b7128857e0",
-      "blob": "9791d3615590039de9caff025ce932a629cf961e"
-    },
-    "certificate_recovery": {
-      "path": "Audit/HISTORICAL_TERMINAL_CERTIFICATE_RECOVERY.json",
-      "commit": "e90bbc154a66898aad158b5522e3a6791d064d06"
-    },
-    "declarations": 786,
-    "historical_closed": 382,
-    "advanced_recovery": {
-      "path": "Audit/ADVANCED_ROUTE_RECOVERY.json",
-      "commit": "d0ddc97bfe6bdf6e2a800700fb6e27ee70e87f7a",
-      "blob": "8111f132d42383c533307c503f710a4f5d876688",
-      "source_files": 7,
-      "historical_inventory_count": 2440,
-      "projection_count": 653,
-      "conditional_terminal_count": 19,
-      "discharged_terminal_count": 0
-    },
-    "scope": "HISTORICAL_OVERLAPPING_INVENTORIES_NOT_ADDITIVE",
-    "terminal_verified": false
-  },
   "final_root_research_mission": {
     "status": "ACTIVE",
-    "objective": "Recover existing proofs and complementary routes, discharge exact terminal premises where mathematically justified, preserve all evidence and obstructions",
-    "automation": "Lake Universal",
-    "catalogs": [
-      "Audit/EXACT_POINT_ATLAS.json",
-      "Audit/UNIVERSAL_LAW_ATLAS.json"
-    ],
-    "priority_sources": [
-      "Audit/HISTORICAL_TERMINAL_CERTIFICATE_RECOVERY.json",
-      "Audit/ADVANCED_ROUTE_RECOVERY.json",
-      "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json"
-    ],
-    "rules": [
-      "source provenance and full statement",
-      "deduplicate historical evidence",
-      "audit model fidelity and transitive axioms",
-      "separate route refutation from terminal refutation",
-      "independent integration and mathematical gates"
-    ],
-    "terminal_closure_guaranteed": false
-  },
-  "final_root_closure_index": {
-    "path": "FINAL_ROOT.json",
-    "commit": "88eb13c216f40ceea8c681a47456c16f63882daf",
-    "blob": "1cb5b2b808cb353c1a7ad3e942eb34521a01a1b4",
-    "scope": "PINNED_CLOSURE_SNAPSHOT_NOT_PROOF",
-    "integration_complete": false,
-    "final_root_math": "NOT_VERIFIED",
-    "terminal_witnesses": "0/7",
-    "conditional_routes": 19,
-    "permanent_records": 134,
-    "active_historical_obligations": 0
+    "objective": "Recover proofs and refutations of exact statements without mandatory historical routes; reuse verified lemmas only where relevant."
   },
   "branch_inventory_delta": {
     "path": "Audit/BRANCH_DELTA_INDEX.json",
@@ -3212,16 +3140,6 @@
     "requested_isolated_branch": "final-root-internal-capture-20261216",
     "new_execution": false
   },
-  "exact_terminal_location_registry": {
-    "repository": "ShantiDraconis/M-Core",
-    "branch": "final-root-internal-capture-20261216",
-    "commit": "e97378b91067494837fc2c03858910a4cfd07106",
-    "blob": "6144a77675b1fc7e00e8d268f60f87283aed9d06",
-    "path": "docs/FINAL_ROOT_RESIDUAL_WORK_QUEUE.json",
-    "selector": "records[].exact_location; exact_location_shared; records[field=nsO3].lcdu_chain_20261216",
-    "url": "https://github.com/ShantiDraconis/M-Core/blob/e97378b91067494837fc2c03858910a4cfd07106/docs/FINAL_ROOT_RESIDUAL_WORK_QUEUE.json",
-    "policy": "Reference only. LCDU auxiliary 12/12 certified; O3 remains open; two isolated bridge certificates, twelve open."
-  },
   "development_policy": {
     "version": 1,
     "effective_date": "2026-12-16",
@@ -3229,9 +3147,11 @@
     "global_math_dependency": false,
     "mathematical_obligations": {
       "blocking_global": false,
-      "blocking_dependent_claims": true,
+      "blocking_dependent_claims": false,
       "preserve_history": true,
-      "research_continues": true
+      "research_continues": true,
+      "mandatory_historical_routes": 0,
+      "actual_proof_premises_must_be_discharged": true
     },
     "development": {
       "allow_independent_modules": true,
@@ -3487,22 +3407,23 @@
     "audit_target": 128,
     "terminal_discharged": 0
   },
-  "differential_closure": {
-    "path": "universal/coexistence/DIFFERENTIAL_CLOSURE_ROUTES.json",
-    "commit": "8e037dac8547e741d2ca7f44edda60c472879f92",
-    "audit_target": 130,
-    "status": "SOURCE_WRITTEN_KERNEL_PENDING"
-  },
   "terminal_closure_policy": {
-    "source": "Audit/TERMINAL_OBLIGATION_GATE.json",
-    "policy_commit": "79f45319e6d47a10fb34c8cb46892c3490d6b2e2",
+    "mode": "DIRECT_EXACT_STATEMENTS_ONLY",
     "active_historical_obligations": 0,
-    "historical_archive_count": 14,
-    "required_exact_terminal_witnesses": 7,
+    "mandatory_intermediate_routes": 0,
+    "targets": [
+      "RH",
+      "Beal",
+      "NS",
+      "PNP",
+      "Hodge",
+      "BSD",
+      "YM"
+    ],
     "verified_terminal_witnesses": 0,
-    "open_math_inventory_independent": true,
     "status": "NOT_VERIFIED",
-    "scope": "Exact unconditional terminal proofs by any valid route; all actual premises of selected proof must be discharged."
+    "historical_material": "ARCHIVE_ONLY_OPTIONAL_LEMMAS",
+    "requirement": "Kernel-checked faithful exact statements; discharge actual premises of any chosen proof; distinguish proof from refutation."
   },
   "differential_recovery": {
     "path": "universal/coexistence/DIFFERENTIAL_CLOSURE_ROUTES.json",
@@ -3510,12 +3431,6 @@
     "audit_target": 138,
     "status": "CORRECTED_SOURCE_KERNEL_PENDING",
     "previous_approved": 120
-  },
-  "parallel_kernel_gate": {
-    "path": "universal/coexistence/PARALLEL_KERNEL_GATE.json",
-    "commit": "0abd00c99ba3e7bd754f1b09138d39b11e5982d6",
-    "status": "PARALLEL_GATES_STARTED",
-    "audit_entries": 31
   },
   "coexistent_terminal_certificate": {
     "path": "universal/coexistence/FINAL_ROOT_COEXISTENT_CERTIFICATE.json",
@@ -10393,677 +10308,6 @@
       }
     }
   },
-  "terminal_source_routes": {
-    "RH": {
-      "path": "atk-kernel/ATK/Terminal/RH.lean",
-      "commit": "54bf0c9b71a22ba59559166e9f2010f1551307db",
-      "blob": "c2e0fe7d81a01731470a378eb9a9453e52724f25",
-      "source_text": "import ATK.FinalRoot\nimport ATK.NecessidadeRH\nimport Main\n\n/-!\n# Portão terminal de RH\n\nInstancia o modelo `terminal-templates/RH.lean.tpl` com a prova externa\n`lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207` (Lean v4.35.0, Mathlib `56a00585`),\ncujo módulo `Main` prova `riemannHypothesis : RiemannHypothesis` no namespace raiz, com o\n`RiemannHypothesis` da própria Mathlib.\n\n* `produtor`: `D_N → 0` (O1m), pela direção da necessidade de `ATK.NecessidadeRH.rh_iff_DN`.\n* `terminal`: o enunciado oficial, pela direção da suficiência (B1, Báez-Duarte).\n\nO caminho RH → `D_N → 0` → RH não acrescenta matemática: serve para o portão ter a forma\nregistrada em `scripts/terminal_gates.json` (produtor `D_N → 0`, equivalência `rh_iff_DN`).\nClasse: consequência.\n\nInstalação: `python3 scripts/instalar_portao.py RH`. O instalador compila, confere\n`#print axioms` ⊆ {propext, Classical.choice, Quot.sound} e o tipo elaborado; só então\nacrescenta o `import` em `ATK.lean` e os teoremas em `scripts/expected_theorems.txt`.\nEste arquivo NÃO altera `OPEN_MATH`/`CLOSED_MATH`: isso é recalculado pelo CI.\n-/\n\nnamespace ATK.Terminal.RH\n\ntheorem produtor : Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) :=\n  ATK.NecessidadeRH.rh_iff_DN.mp _root_.riemannHypothesis\n\ntheorem terminal : RiemannHypothesis := ATK.NecessidadeRH.rh_iff_DN.mpr produtor\n\nend ATK.Terminal.RH\n\n#print axioms ATK.Terminal.RH.produtor\n#print axioms ATK.Terminal.RH.terminal\n",
-      "status": "SOURCE_RECOVERED_NOT_TERMINAL_PROOF"
-    }
-  },
-  "historical_terminal_records": {
-    "terminal_source_bundle": {
-      "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
-      "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
-      "record": {
-        "path": "FINAL_ROOT_TERMINAL_SOURCE_BUNDLE.json",
-        "commit": "918014ab119398688a0356db6959192518953412",
-        "recovered": 4,
-        "total": 12
-      },
-      "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
-    },
-    "terminal_matches": {
-      "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
-      "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
-      "record": {
-        "batches": [
-          {
-            "path": "FINAL_ROOT_TERMINAL_MATCHES_001.json",
-            "commit": "b39eb074b1f6b91288b9ac7ad2e37054db4dc902",
-            "count": 116
-          },
-          {
-            "path": "FINAL_ROOT_TERMINAL_MATCHES_002.json",
-            "commit": "9c9179ac8536a28502131c535228d36f3f79eabd",
-            "count": 31
-          }
-        ],
-        "scanned": 1819,
-        "semantic_verification": false
-      },
-      "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
-    },
-    "terminal_body_audit": {
-      "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
-      "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
-      "record": {
-        "batches": [
-          {
-            "path": "FINAL_ROOT_TERMINAL_BODY_AUDIT_001.json",
-            "commit": "9a1587586ee137a617d6ade2379359e39e6269e1",
-            "count": 116
-          },
-          {
-            "path": "FINAL_ROOT_TERMINAL_BODY_AUDIT_002.json",
-            "commit": "d768a6cfa9209a40d82823adb9ce0d09a97e16e5",
-            "count": 31
-          }
-        ],
-        "semantic_verification": false,
-        "external_RH_fetch": "404"
-      },
-      "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
-    },
-    "terminal_certificate_crosswalk": {
-      "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
-      "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
-      "record": {
-        "path": "FINAL_ROOT_TERMINAL_CERTIFICATE_CROSSWALK.json",
-        "commit": "36070a2dca2359d2baf596ade30a5a63bd4d53f5",
-        "terminal_count": 147,
-        "certificate_blobs": 110,
-        "exact_blob_matches": 0,
-        "counts": {
-          "EXTERNAL_RH_DEPENDENCY": 1,
-          "DERIVED_FROM_EXTERNAL_RH": 1,
-          "EXPLICIT_BINDERS_REVIEW_REQUIRED": 83,
-          "EQUIVALENCE_CANDIDATE": 53,
-          "REVIEW_REQUIRED": 9
-        },
-        "verified": false
-      },
-      "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
-    },
-    "historical_kernel_mw_001": {
-      "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
-      "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
-      "record": {
-        "path": "docs/FINAL_ROOT_HISTORICAL_KERNEL_MW_001.json",
-        "commit": "2695f38b9000abf257905a08884b96071f44cb23",
-        "deployment": "2a142953-4412-4517-8599-700bea5c0db3",
-        "historical_kernel_verified": true,
-        "current_revision_verified": false
-      },
-      "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
-    },
-    "historical_kernel_b3_001": {
-      "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
-      "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
-      "record": {
-        "path": "docs/FINAL_ROOT_HISTORICAL_KERNEL_B3_001.json",
-        "commit": "4dd8dfb75e01cb50b1e26b97a84913f636bd5983",
-        "historical_verified": true,
-        "identical": true,
-        "remaining_inputs_candidate": 12
-      },
-      "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
-    },
-    "closure_checkpoint_002": {
-      "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
-      "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
-      "record": {
-        "date": "2026-12-12",
-        "policy": "Read checkpoint before search; deduplicate by repository, revision, path and declaration; reuse historical certificates; reopen only on dependency changes; record each completed operation and next action; closure requires exact genuine statement and kernel dependency audit.",
-        "historical_reuse": [
-          "historical_kernel_mw_001",
-          "historical_kernel_b3_001"
-        ],
-        "fields": {
-          "B5": {
-            "state": "PARTIAL",
-            "completed": [
-              "KnownCases type located",
-              "ProducerExactness equivalence located",
-              "LefschetzOperator candidate triaged: True placeholder"
-            ],
-            "next": "Recover actual Chern class and hard Lefschetz proofs across branches"
-          },
-          "B6": {
-            "state": "PARTIAL",
-            "completed": [
-              "Pipeline read",
-              "GrossZagier/Formula.lean returned 404 at a970cbf387df71d2a62686f0672ecf39433ac27b",
-              "KnownCases.lean contains axioms",
-              "Millennium BridgeTheorem contains sorry",
-              "clay-bsd-proof@781ab5827759b9bf53d2b691ea23694b1abfc00a ClayBSDProof/RankDecomposition.lean blob 480b145761e6708ef71b1bfeb021b0e2590cb3f5: exact rank-only decomposition conjecture_iff; ContinuationExists and LowRankTheorem are Prop definitions with published references, not proof terms; RankOpen remains open; refined BSD not covered.",
-              "Exact model comparison: ATK Conditional/BSD blob 16ef2aa8c7d6a807f9d710b63aecb1d82ee58d1c uses Nat ranks and arbitrary RefinedFormula; clay-bsd-statement@09f1c87da45d3a6028a8ee2f5c41021653b7c108 Statement.lean blob 7dad5befdf05cc31e231955c65038b063d2b5699 uses genuine WeierstrassCurve, Cardinal algebraicRank, extended analyticOrderAt and unique entire continuation. Transport requires finite algebraic rank, finite analytic order/nonzero L, continuation existence, exact refined formula binding. continuation_unique proof recovered, not newly kernel checked."
-            ],
-            "next": "Compare ClayBSD fixed model with ATK BSDModel and recover actual LowRankTheorem proof, not equivalence"
-          },
-          "B7": {
-            "state": "PARTIAL",
-            "completed": [
-              "F1YM vacuous model rejected",
-              "OS_Axioms contains sorry",
-              "HardeningV2 candidate located",
-              "HardeningV2 full source read; blob 096f1b883b997172512c5d020b6abf5dd9dc78af; five uniform gap auxiliary theorems and witness exposure conditional on supplied physical data, positivity and uniform mass; not OS reconstruction",
-              "MaterialHardeningV3 full source recovered from atk-yang-mills-public@6c84ef7ae2ecd1b64e817a3dab827e6cbaec853d, blob 33174a714482ca81605a9cc7458797dc05f66f7f; toV2 and a1_material_v3_implies_v2 conditional transport; positive mass and excitation are witness fields. Search located V4,V5,V6,V7,V14 and historical certificate.json; no unconditional constructor located.",
-              "V14 full source blob 9cb3724d5ea49d5c25901bdba0bd709c4af2afab; historical certificate blob 74c5de58e1fcd7385fee32e00de90e4b8ca1d120, source head a916f6ce03b305f61040fd3dd08e6c6cd98c84f6, Lean 4.19.0, 324 closed declarations reported; exact V14 and V3 conditional statements recorded with no extra axioms. V15 full source blob 34a38d3035fbfe1ea837405d12c02dc1a177a85d; finite-dimensional conditional gap route bypasses K30 but assumes uniform mass and energy identification; no genuine global B7 closure.",
-              "V13 continuum source 8a5cbb312f5c97012bdf615173a55a743f30aa00 and K14 source fb885fe492632c35f88891071e7e08a2d051cbb3 audited: fixed finite dimension, energy convergence assumed, no explicit cutoff-to-zero or volume-to-infinity sequence; bounded Hamiltonian, vacuum normalization but no vacuum zero energy law. Exact identification search returned interface and historical audit, no constructor. Historical audit recovered: b21d9bdf164ccc99f834750114056f878c23e74f"
-            ],
-            "next": "Audit genuine infinite-dimensional OS reconstruction and regulator limits; pursue B5/B6/L4 independently rather than repeat V15 interface search"
-          },
-          "L4": {
-            "state": "PARTIAL",
-            "completed": [
-              "ModularityTheoremStub.lean read and rejected: axiom and placeholder",
-              "semistable modularity reference located",
-              "clay-bsd-proof@781ab5827759b9bf53d2b691ea23694b1abfc00a ClayBSDProof/RankDecomposition.lean blob 480b145761e6708ef71b1bfeb021b0e2590cb3f5: exact rank-only decomposition conjecture_iff; ContinuationExists and LowRankTheorem are Prop definitions with published references, not proof terms; RankOpen remains open; refined BSD not covered.",
-              "Exact model comparison: ATK Conditional/BSD blob 16ef2aa8c7d6a807f9d710b63aecb1d82ee58d1c uses Nat ranks and arbitrary RefinedFormula; clay-bsd-statement@09f1c87da45d3a6028a8ee2f5c41021653b7c108 Statement.lean blob 7dad5befdf05cc31e231955c65038b063d2b5699 uses genuine WeierstrassCurve, Cardinal algebraicRank, extended analyticOrderAt and unique entire continuation. Transport requires finite algebraic rank, finite analytic order/nonzero L, continuation existence, exact refined formula binding. continuation_unique proof recovered, not newly kernel checked.",
-              "Located existing LigacaoBSDTestes.lean blob c41f9961a06386b714f8b701b5f95d32ee7d0085 with ordem_ne_top and zero_nao_e_continuacao conditional on LSeriesSummable; existing mordell_weil_transport_001 already covers postoMW_ne_top; do not duplicate.",
-              "E32 special case: clay-bsd-proof@781ab5827759b9bf53d2b691ea23694b1abfc00a ModularE32.lean blob 25927468c2a61c3402588f731859550943d184eb proves lseriesSummable_curva32 and existe_continuacao using Gaussian Hecke character; Audit.lean blob d65d561693b14a4cc508dc5bfb7a39139c051f9f records expected standard axioms for both. Not a universal proof; no fresh kernel run. General convergence at some point needs only crude local bounds: good primes |a_p|≤p from at most 2p affine points plus infinity, local recurrence gives |a_{p^k}|≤(2p)^k by induction, multiplicativity gives |a_n|≤n², hence absolute convergence at s=4. This is a mathematical proof route, not Lean certified; formalize local factors and point count. General continuation remains separate.",
-              "CoefBoundE32.lean recovered at clay-bsd-proof@781ab5827759b9bf53d2b691ea23694b1abfc00a blob 533c1e766905531bb7e62eeee27fde588f4f562d. Generic lfun_mult and hecke recurrence; cota_inteira provides exact factorization proof template but is E32-specific. Universal adaptation requires local bound for every prime and identification of actual local Euler factors. No Lean compilation. Search found existing Unilateral/MertensRH summability techniques.",
-              "Implemented candidate ATK/BSDUniversalCoefficientBound.lean at commit 084ed2e20444335190d0226a4926f6f06433d7a6: global_bound transports prime-power bounds to n² via multiplicative factorization; #print axioms included; not compiled. Local Euler bounds remain assumptions."
-            ],
-            "next": "Recover actual ContinuationExists proof and analytic L-function bridge"
-          }
-        },
-        "projected_remaining_inputs": 12,
-        "open_producers": 8,
-        "new_kernel_certificates": 0,
-        "certified_problems": 0,
-        "branch_search_exhaustive": false,
-        "next": "rh, mordellWeil and nsB3 are certified at 976198e in one run; FINAL_ROOT (14 fields) has 11 open; FINAL_ROOT_CLAY_BEAL needs R01-R06 (new mathematics) and K01-K03 (formalization)",
-        "final_root": null,
-        "execution_policy": "Preserve, recover, integrate, demonstrate, compile, certify, close, publish, index; terminal values only from genuine audited evidence; no arbitrary parameter assignments.",
-        "gate_hardening": {
-          "historical_gate_ref": "4f987aa11508b25b2d1b3355abfbaa4a2159a5fd",
-          "historical_gate_blob": "6b02e983b837df3b9d196010592a6e9daa237a1b",
-          "default_gate_missing": true,
-          "new_gate": "scripts/kernel_gate_pinned.sh",
-          "commit": "7d0f773e21f1677112b7b406368610bdc1457061",
-          "tested": false,
-          "certificate_issued": false,
-          "requirements": [
-            "exact commit",
-            "unchanged manifest and toolchain",
-            "fresh logs",
-            "successful build",
-            "exact theorem type",
-            "transitive axiom audit",
-            "faithful model"
-          ],
-          "local_control_test": {
-            "target": "25234e6dadbafef967406fc6e296374f654f0b1b",
-            "toolchain": "v4.35.0",
-            "manifest_blob": "e635445f5e02dbb82dc172b9a72017e16bb95f53",
-            "method": "local shell reproduction of gate control flow with mock lake/lean, not actual Lean or exact script bytes",
-            "results": {
-              "build_failure": 1,
-              "manifest_mutation": 1,
-              "module_check_failure": 1,
-              "success": 0
-            },
-            "failure_status_absent": true,
-            "actual_kernel_test": false,
-            "railway_recent_active_jobs": 0,
-            "railway_latest_status": "CRASHED",
-            "new_deployment": false
-          }
-        },
-        "targeted_check_019": {
-          "batch": "docs/FINAL_ROOT_BATCH_019.json",
-          "target_pin": "docs/FINAL_ROOT_TARGET_PIN.json",
-          "runner": "atk-kernel/gate/run_targets.sh",
-          "type_assertions": "atk-kernel/gate/MinimalTargets.lean",
-          "targets": [
-            "riemannHypothesis",
-            "ATK.Terminal.RH.produtor_vazio",
-            "ATK.MordellWeilGeral.mordellWeil",
-            "ATK.NSCriterio.criterio"
-          ],
-          "experimental_separate": "atk-kernel/gate/candidates.txt (GATE_MODE=candidates, non-blocking)",
-          "negative_controls": {
-            "command": "bash atk-kernel/gate/test/mock_test.sh",
-            "passes": 30,
-            "fails": 0,
-            "scope": "mock lean/lake, exact script bytes, control flow only"
-          },
-          "expected_sources_sha256": "eecbdd8d6f8a88de713d3c393b0bbef28a1a2ab6e59c685635f1fddfba69cc52",
-          "recovered_by_type": {
-            "nsB3": "ATK.NSCriterio.criterio (closed term; previous-pin audit OK)"
-          },
-          "coordinator": "Shanti Draconis located (Millennium AGENTS.md, agents-orchestrator.yml); not invocable here; its verify handler is a placeholder, so its output is never evidence",
-          "kernel_run": true,
-          "certificate_issued": true,
-          "modes": {
-            "bridges": "mordellWeil + nsB3 (Mathlib only, no GRH)",
-            "minimal": "rh + mordellWeil + nsB3 (builds GRH Main)",
-            "candidates": "BSD module, non-blocking"
-          },
-          "railway_reuse_check": {
-            "e0e17fa8 (m-core-grh-compact, bc09970)": "Lean v4.35.0, Mathlib 56a00585, GRH 72fead1 subDir grh-compact; riemannHypothesis and Terminal.RH.produtor with the three axioms; NOT the current pin (current subDir grh, lakefile and manifest differ; Terminal.RH changed)",
-            "80407166 (m-core-atk-rh, b96f27a)": "full ATK build at Lean v4.34.1 (previous pin)",
-            "closures identical to HEAD": {
-              "ATK.MordellWeilGeral": 12,
-              "ATK.NSCriterio": 20
-            }
-          }
-        },
-        "certificates_020": {
-          "file": "docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json",
-          "certified_at_current_pin": [
-            "mordellWeil",
-            "nsB3"
-          ],
-          "railway_deployment": "184dfd06-fc23-43ab-b563-a34daf97b3d3",
-          "source_commit": "976198e0b42d1e9ec7c6fb1fb364dc777adfdc53",
-          "sources_sha256": "eecbdd8d6f8a88de713d3c393b0bbef28a1a2ab6e59c685635f1fddfba69cc52",
-          "exit": 0
-        },
-        "cross_type_search_020": {
-          "file": "docs/FINAL_ROOT_CROSS_TYPE_SEARCH_020.json",
-          "repositories_read": 5,
-          "lean_files": 6427,
-          "new_fills": 0
-        },
-        "rh_run_interrupted": {
-          "railway_deployment": "a64abccf-7136-4f06-abe4-2f9cf401ba23",
-          "service": "p04-group01-isolated",
-          "source_commit": "9f72a0dd8236efde384115aab4f679d45bf449f5",
-          "modes": "selftest,bridges,candidates,minimal",
-          "started_utc": "2026-12-12T14:54:22Z",
-          "note": "single GRH build for RH at the current pin; do not start another; accept only a certificate with sources_sha256 eecbdd8d…69cc52 and minimal.passed",
-          "status": "INTERRUPTED",
-          "checked_utc": "2026-12-12T17:03Z",
-          "cause": "deployment REMOVED when the same service received a new deployment (809a6183, 15:38Z); the minimal step had started the GRH build at 15:12:30Z; no GATE_FAIL, no OOM in the log",
-          "reached": {
-            "selftest": "PASS (real Lean)",
-            "bridges": "CERTIFIED mordellWeil, nsB3 in the log at 15:10:04Z (same result as 184dfd06; no certificate file, the run did not finish)",
-            "candidates": "ATK.BSDUniversalCoefficientBound.global_bound NOT_CERTIFIED at 9f72a0d (cause not printed to stdout)",
-            "minimal": "not completed"
-          },
-          "certificate": null
-        },
-        "witness_books_fidelity_021": {
-          "checked_at": "976198e0b42d1e9ec7c6fb1fb364dc777adfdc53",
-          "source": "atk-kernel/ATK/GeneratingLaws/*.lean (abbrev of each law) against ATK.Termos field types",
-          "type_fidelity": "each law is an abbrev of exactly its Lacunas field type",
-          "model_fidelity_defect": "ResidualWitnesses H Y leaves H : L3 and Y : L5 free; with Y := ATK.F1YM.modeloVacuo, LRQ and LELE hold by vale_no_vacuo; statement in atk-kernel/gate/FidelityAudit.lean (kernel pending)",
-          "rh": "outside the ten books; rootFromWitnesses takes it as an argument; certificate pending (run interrupted)",
-          "modularidade": "not a separate book: derived from W08 by modularidade_of_refined (valid implication)",
-          "books": {
-            "W01": {
-              "law": "LEP",
-              "field": "beal",
-              "type": "ATK.Termos.Beal.produtor",
-              "statement": "fixed (ℕ, official statement)",
-              "states": {
-                "statement_fixed": true,
-                "prior_proofs_integrated": false,
-                "residual_hypotheses_proved": false,
-                "terminal_witness": false,
-                "kernel_axioms": false,
-                "certificate_published": false
-              },
-              "first_gap": "ExclusaoResidualDescida itself; found only equivalences"
-            },
-            "W02": {
-              "law": "LCDU",
-              "field": "nsO3",
-              "type": "NS.produtorO3 modeloNS",
-              "statement": "fixed (modeloNS, L1_fiel)",
-              "states": {
-                "statement_fixed": true,
-                "prior_proofs_integrated": true,
-                "residual_hypotheses_proved": false,
-                "terminal_witness": false,
-                "kernel_axioms": false,
-                "certificate_published": false
-              },
-              "first_gap": "enstrophy a priori bound; B3 certified at 976198e is integrated"
-            },
-            "W03": {
-              "law": "LEXP",
-              "field": "pnp",
-              "type": "PNP.produtorO4 modeloPNP SAT",
-              "statement": "fixed (modeloPNP, FielL2 criterion)",
-              "states": {
-                "statement_fixed": true,
-                "prior_proofs_integrated": true,
-                "residual_hypotheses_proved": false,
-                "terminal_witness": false,
-                "kernel_axioms": false,
-                "certificate_published": false
-              },
-              "first_gap": "SAT ∉ P; B4 Cook–Levin integrated (not a Lacunas field)"
-            },
-            "W04": {
-              "law": "LRAC",
-              "field": "hodgeB5",
-              "type": "Hodge.ponteB5 H",
-              "statement": "NOT fixed: H : L3 free, no genuine HodgeModel constructed",
-              "states": {
-                "statement_fixed": false,
-                "prior_proofs_integrated": false,
-                "residual_hypotheses_proved": false,
-                "terminal_witness": false,
-                "kernel_axioms": false,
-                "certificate_published": false
-              },
-              "first_gap": "construct L3 from Mathlib (analytification, Hodge decomposition, cycle class) with a fidelity theorem"
-            },
-            "W05": {
-              "law": "LDAR",
-              "field": "hodgeO5",
-              "type": "Hodge.produtorO5 H",
-              "statement": "NOT fixed: H : L3 free",
-              "states": {
-                "statement_fixed": false,
-                "prior_proofs_integrated": false,
-                "residual_hypotheses_proved": false,
-                "terminal_witness": false,
-                "kernel_axioms": false,
-                "certificate_published": false
-              },
-              "first_gap": "same as W04, then the Hodge conjecture in middle codimension"
-            },
-            "W06": {
-              "law": "LCPB",
-              "field": "bsdB6",
-              "type": "BSD.ponteB6 modeloCompleto",
-              "statement": "fixed (modeloCompleto)",
-              "states": {
-                "statement_fixed": true,
-                "prior_proofs_integrated": true,
-                "residual_hypotheses_proved": false,
-                "terminal_witness": false,
-                "kernel_axioms": false,
-                "certificate_published": false
-              },
-              "first_gap": "Gross–Zagier and Kolyvagin; Mordell–Weil certified at 976198e is integrated"
-            },
-            "W07": {
-              "law": "LCPS",
-              "field": "bsdO6",
-              "type": "BSD.produtorO6 modeloCompleto",
-              "statement": "fixed",
-              "states": {
-                "statement_fixed": true,
-                "prior_proofs_integrated": false,
-                "residual_hypotheses_proved": false,
-                "terminal_witness": false,
-                "kernel_axioms": false,
-                "certificate_published": false
-              },
-              "first_gap": "rank equality for analytic rank ≥ 2; rank_iff_branches is an equivalence"
-            },
-            "W08": {
-              "law": "LIAA",
-              "field": "bsdO7",
-              "type": "BSD.produtorO7 modeloCompleto",
-              "statement": "fixed",
-              "states": {
-                "statement_fixed": true,
-                "prior_proofs_integrated": false,
-                "residual_hypotheses_proved": false,
-                "terminal_witness": false,
-                "kernel_axioms": false,
-                "certificate_published": false
-              },
-              "first_gap": "refined formula; it carries the continuation of L(E,s), so it implies modularidade (modularidade_of_refined) and is at least as hard"
-            },
-            "W09": {
-              "law": "LRQ",
-              "field": "ymB7",
-              "type": "YM.ponteB7 Y",
-              "statement": "NOT fixed: Y : L5 free; vale_no_vacuo inhabits it for modeloVacuo",
-              "states": {
-                "statement_fixed": false,
-                "prior_proofs_integrated": false,
-                "residual_hypotheses_proved": false,
-                "terminal_witness": false,
-                "kernel_axioms": false,
-                "certificate_published": false
-              },
-              "first_gap": "construct a faithful L5 with a fidelity theorem"
-            },
-            "W10": {
-              "law": "LELE",
-              "field": "ymO8",
-              "type": "YM.produtorO8 Y",
-              "statement": "NOT fixed: Y : L5 free; vale_no_vacuo inhabits it for modeloVacuo",
-              "states": {
-                "statement_fixed": false,
-                "prior_proofs_integrated": false,
-                "residual_hypotheses_proved": false,
-                "terminal_witness": false,
-                "kernel_axioms": false,
-                "certificate_published": false
-              },
-              "first_gap": "same as W09, then constructive 4D YM with mass gap"
-            }
-          },
-          "note": "states are booleans backed by evidence; no book has a residual hypothesis proved; percentages would be administrative"
-        },
-        "runs_in_progress_022": {
-          "reserved_services": {
-            "atk-kernel-gate (a9e684f5)": "RH run, do not deploy to this service",
-            "atk-kernel-fidelity (207f891b)": "Yang-Mills fidelity check, do not deploy to this service"
-          },
-          "rh": {
-            "status": "CERTIFIED",
-            "deployment": "fd533976",
-            "finished_utc": "2026-12-13T06:18:51Z",
-            "certificate": "docs/FINAL_ROOT_CERTIFICATES_RH_025.json"
-          },
-          "fidelity": {
-            "status": "CERTIFIED",
-            "certificate": "docs/FINAL_ROOT_CERTIFICATES_FIDELITY_022.json",
-            "deployment": "6705ffd1",
-            "source_commit": "927b1db"
-          },
-          "claybeal": {
-            "status": "CERTIFIED",
-            "deployment": "fc10d97a",
-            "certificate": "docs/FINAL_ROOT_CERTIFICATES_CLAY_BEAL_022.json"
-          }
-        },
-        "external_formalizations_023": {
-          "file": "docs/FINAL_ROOT_EXTERNAL_FORMALIZATIONS_023.json",
-          "W06_nearest": "FLT modularity_of_semistableModel (v4.33.1)",
-          "W04_nearest": "FormalCommons Kahler Hodge decomposition (v4.37.0-rc1)",
-          "formalized_anywhere": {
-            "Gross-Zagier-Kolyvagin": false,
-            "Lefschetz (1,1)": false,
-            "full modularity (BCDT)": false
-          }
-        },
-        "external_dependencies_024": {
-          "file": "docs/FINAL_ROOT_EXTERNAL_DEPENDENCIES_024.json",
-          "forks_needed": 0,
-          "pinned_lake_packages": 10,
-          "unpinned_in_certification_path": [
-            "elan installer (master)",
-            "debian base image tag"
-          ],
-          "mirror_priority_1": "lsernau/grh-lean@72fead1",
-          "m_private_manifest_missing": true
-        },
-        "certificates_025": {
-          "file": "docs/FINAL_ROOT_CERTIFICATES_RH_025.json",
-          "certified_at_current_pin": [
-            "rh",
-            "mordellWeil",
-            "nsB3"
-          ],
-          "source_commit": "976198e0b42d1e9ec7c6fb1fb364dc777adfdc53",
-          "exit": 0
-        }
-      },
-      "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
-    },
-    "terminal_integrated_chain": {
-      "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
-      "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
-      "record": {
-        "path": "docs/TERMINAL_INTEGRATED_CHAIN_CLAIM.json",
-        "commit": "71c149364f0147d3deaca86abbd9cd763439bebb",
-        "architecture": "docs/TERMINAL_INTEGRATED_ARCHITECTURE.json",
-        "registered_components": 210,
-        "auxiliary_certified": 31,
-        "conditional_composition_certified": 2,
-        "terminal_certified": 0
-      },
-      "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
-    },
-    "terminal_file_certification": {
-      "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
-      "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
-      "record": {
-        "path": "docs/TERMINAL_FILE_CERTIFICATION_INDEX.json",
-        "commit": "3faab1a2e86c491a909e2a2f6d17e27d0b2cde36",
-        "files": 23,
-        "historical_certified_declarations": 40,
-        "terminal_verified": 0,
-        "additional_historical_log_modules": 3
-      },
-      "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
-    },
-    "individual_kernel_audit": {
-      "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
-      "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
-      "record": {
-        "source_commit": "05ea48db4200079219e4ce8c5a0a466d27783ca5",
-        "deployment": "deadc420-3b9b-4ff2-974f-df1ec43224f7",
-        "mode": "selftest,individual",
-        "modules": {
-          "SD001SemanticComposition": "INDIVIDUAL_PASS SD001SemanticComposition",
-          "SD001DiscreteGap": "INDIVIDUAL_PASS SD001DiscreteGap",
-          "SD001ExactParameters": "INDIVIDUAL_PASS SD001ExactParameters",
-          "Termos": "INDIVIDUAL_PASS Termos",
-          "BSDContinuationBound": "INDIVIDUAL_PASS BSDContinuationBound",
-          "BSDRankUnconditionalBridge": "INDIVIDUAL_NOT_CERTIFIED BSDRankUnconditionalBridge",
-          "ObligationsClosed": "INDIVIDUAL_PASS ObligationsClosed",
-          "HodgeOficial": "INDIVIDUAL_PASS HodgeOficial",
-          "EnunciadosOficiais": "INDIVIDUAL_PASS EnunciadosOficiais",
-          "YMFidelidade": "INDIVIDUAL_PASS YMFidelidade",
-          "FinalRootReducedNine": "INDIVIDUAL_PASS FinalRootReducedNine"
-        },
-        "status": "COMPLETED_WITH_FAILURES",
-        "promotion_rule": "Require module pass, exact declaration axiom report and source pin; conditional statements remain conditional",
-        "new_certificates": 0,
-        "certificate": "certificates/individual/INDIVIDUAL_05ea48d.json",
-        "certificate_commit": "8a7fd0b4197f9660bce261b5348a9dbdb48fe816",
-        "certified_declarations": 72,
-        "terminal_closures": 0
-      },
-      "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
-    },
-    "witness_book_certificate_reconciliation": {
-      "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
-      "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
-      "record": {
-        "scope": "Reuse inventory; counts are not terminal proof counts",
-        "historical_records": 121,
-        "unique_certificate_blobs": 110,
-        "terminal_candidates": 147,
-        "reported_declaration_counts": {
-          "YM_V14": 324,
-          "Beal_auxiliary": 7,
-          "BSD_local": 9,
-          "BSD_global": 12,
-          "hypergraph": 13,
-          "generating_laws": 9,
-          "intersections": 7,
-          "consolidated": 2,
-          "structural_recovered_results": 4,
-          "Hodge_equivalence": 1,
-          "BSD_rank_equivalence": 1,
-          "MordellWeil": 1,
-          "NS_B3": 1
-        },
-        "gross_count": 391,
-        "deduplicated": false,
-        "book_reuse": {
-          "W01": [
-            "Beal auxiliary historical certificate"
-          ],
-          "W02": [
-            "NS B3",
-            "NS_YM contraction"
-          ],
-          "W03": [
-            "ATK.ObligationsClosed.B4"
-          ],
-          "W04": [
-            "Hodge equivalence"
-          ],
-          "W05": [
-            "HodgeLDAR auxiliary lemmas"
-          ],
-          "W06": [
-            "MordellWeil",
-            "BSD rank equivalence"
-          ],
-          "W07": [
-            "BSD rank equivalence"
-          ],
-          "W08": [
-            "BSD local and global Euler",
-            "BSDContinuationBound"
-          ],
-          "W09": [
-            "YM V14 historical reported",
-            "OS transfer"
-          ],
-          "W10": [
-            "YM V14 historical reported",
-            "NS_YM contraction"
-          ]
-        },
-        "terminal_witnesses_confirmed": 0,
-        "terminal_witnesses_required": 10,
-        "derived_obligation": {
-          "field": "modularidade",
-          "from": "W08",
-          "status": "conditional reduction, not discharged"
-        },
-        "policy": "Reuse exact certified terms without rerunning unchanged dependencies; historical reports require scope reconciliation; no promotion of terminal status."
-      },
-      "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
-    },
-    "residual_witness_integration": {
-      "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
-      "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
-      "record": {
-        "path": "atk-kernel/ATK/GeneratingLaws/ResidualWitnesses.lean",
-        "source_commit": "e73ef2a02849ec812a456b158b6f59d4fe871af4",
-        "status": "CERTIFIED_CONDITIONAL_COMPOSITION",
-        "prior_revision_deployment": "a44d5b2c-ae36-473b-bce0-a9388819c909",
-        "reused_bridge": "ATK.ObligationsClosed.B4",
-        "terminal_witnesses_proved": 0,
-        "terminal_witnesses_required": 10,
-        "corrected_source_commit": "e73ef2a02849ec812a456b158b6f59d4fe871af4",
-        "deployment": "843e6f9a-f206-4e38-bbe0-cc3f86452134",
-        "jobs": 9148,
-        "gate": "RESIDUAL_WITNESS_STRUCTURE_GATE_PASS",
-        "declarations": [
-          {
-            "name": "ATK.GeneratingLaws.derivedLCA",
-            "axioms": [
-              "Classical.choice",
-              "Quot.sound",
-              "propext"
-            ]
-          },
-          {
-            "name": "ATK.GeneratingLaws.rootFromWitnesses",
-            "axioms": [
-              "Classical.choice",
-              "Quot.sound",
-              "propext"
-            ]
-          }
-        ],
-        "scope": "Conditional composition; zero terminal witnesses discharged",
-        "certificate": "certificates/system/RESIDUAL_WITNESSES_e73ef2a.json"
-      },
-      "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
-    }
-  },
   "historical_certificate_recovery": {
     "historical_kernel_mw_001": {
       "source": {
@@ -12659,6 +11903,753 @@
         "scope": "individual source inventory with historical certificate references; not a new kernel run"
       },
       "status": "HISTORICAL_EVIDENCE_NOT_FRESH_VERIFICATION"
+    }
+  },
+  "archived_route_metadata": {
+    "terminal_obligation_gate": {
+      "path": "Audit/TERMINAL_OBLIGATION_GATE.json",
+      "commit": "79f45319e6d47a10fb34c8cb46892c3490d6b2e2",
+      "active_historical_obligations": 0,
+      "terminal_targets": 7,
+      "status": "REGISTERED_NOT_EXECUTED",
+      "final_root_math": "NOT_VERIFIED",
+      "executor": {
+        "path": "Audit/terminal_gate.py",
+        "commit": "a3ff727bac644c38688a7c9ab86e08a271fd4861",
+        "scope": "STRUCTURAL_PREFLIGHT_ONLY",
+        "execution": "NOT_EXECUTED",
+        "open_exit_code": 2
+      }
+    },
+    "historical_terminal_routes": {
+      "atlas": {
+        "path": "Audit/EXACT_POINT_ATLAS.json",
+        "commit": "ac18ba9846006d33520cdedfa43a27b7128857e0",
+        "blob": "9791d3615590039de9caff025ce932a629cf961e"
+      },
+      "certificate_recovery": {
+        "path": "Audit/HISTORICAL_TERMINAL_CERTIFICATE_RECOVERY.json",
+        "commit": "e90bbc154a66898aad158b5522e3a6791d064d06"
+      },
+      "declarations": 786,
+      "historical_closed": 382,
+      "advanced_recovery": {
+        "path": "Audit/ADVANCED_ROUTE_RECOVERY.json",
+        "commit": "d0ddc97bfe6bdf6e2a800700fb6e27ee70e87f7a",
+        "blob": "8111f132d42383c533307c503f710a4f5d876688",
+        "source_files": 7,
+        "historical_inventory_count": 2440,
+        "projection_count": 653,
+        "conditional_terminal_count": 19,
+        "discharged_terminal_count": 0
+      },
+      "scope": "HISTORICAL_OVERLAPPING_INVENTORIES_NOT_ADDITIVE",
+      "terminal_verified": false
+    },
+    "terminal_source_routes": {
+      "RH": {
+        "path": "atk-kernel/ATK/Terminal/RH.lean",
+        "commit": "54bf0c9b71a22ba59559166e9f2010f1551307db",
+        "blob": "c2e0fe7d81a01731470a378eb9a9453e52724f25",
+        "source_text": "import ATK.FinalRoot\nimport ATK.NecessidadeRH\nimport Main\n\n/-!\n# Portão terminal de RH\n\nInstancia o modelo `terminal-templates/RH.lean.tpl` com a prova externa\n`lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207` (Lean v4.35.0, Mathlib `56a00585`),\ncujo módulo `Main` prova `riemannHypothesis : RiemannHypothesis` no namespace raiz, com o\n`RiemannHypothesis` da própria Mathlib.\n\n* `produtor`: `D_N → 0` (O1m), pela direção da necessidade de `ATK.NecessidadeRH.rh_iff_DN`.\n* `terminal`: o enunciado oficial, pela direção da suficiência (B1, Báez-Duarte).\n\nO caminho RH → `D_N → 0` → RH não acrescenta matemática: serve para o portão ter a forma\nregistrada em `scripts/terminal_gates.json` (produtor `D_N → 0`, equivalência `rh_iff_DN`).\nClasse: consequência.\n\nInstalação: `python3 scripts/instalar_portao.py RH`. O instalador compila, confere\n`#print axioms` ⊆ {propext, Classical.choice, Quot.sound} e o tipo elaborado; só então\nacrescenta o `import` em `ATK.lean` e os teoremas em `scripts/expected_theorems.txt`.\nEste arquivo NÃO altera `OPEN_MATH`/`CLOSED_MATH`: isso é recalculado pelo CI.\n-/\n\nnamespace ATK.Terminal.RH\n\ntheorem produtor : Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) :=\n  ATK.NecessidadeRH.rh_iff_DN.mp _root_.riemannHypothesis\n\ntheorem terminal : RiemannHypothesis := ATK.NecessidadeRH.rh_iff_DN.mpr produtor\n\nend ATK.Terminal.RH\n\n#print axioms ATK.Terminal.RH.produtor\n#print axioms ATK.Terminal.RH.terminal\n",
+        "status": "SOURCE_RECOVERED_NOT_TERMINAL_PROOF"
+      }
+    },
+    "historical_terminal_records": {
+      "terminal_source_bundle": {
+        "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+        "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
+        "record": {
+          "path": "FINAL_ROOT_TERMINAL_SOURCE_BUNDLE.json",
+          "commit": "918014ab119398688a0356db6959192518953412",
+          "recovered": 4,
+          "total": 12
+        },
+        "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
+      },
+      "terminal_matches": {
+        "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+        "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
+        "record": {
+          "batches": [
+            {
+              "path": "FINAL_ROOT_TERMINAL_MATCHES_001.json",
+              "commit": "b39eb074b1f6b91288b9ac7ad2e37054db4dc902",
+              "count": 116
+            },
+            {
+              "path": "FINAL_ROOT_TERMINAL_MATCHES_002.json",
+              "commit": "9c9179ac8536a28502131c535228d36f3f79eabd",
+              "count": 31
+            }
+          ],
+          "scanned": 1819,
+          "semantic_verification": false
+        },
+        "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
+      },
+      "terminal_body_audit": {
+        "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+        "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
+        "record": {
+          "batches": [
+            {
+              "path": "FINAL_ROOT_TERMINAL_BODY_AUDIT_001.json",
+              "commit": "9a1587586ee137a617d6ade2379359e39e6269e1",
+              "count": 116
+            },
+            {
+              "path": "FINAL_ROOT_TERMINAL_BODY_AUDIT_002.json",
+              "commit": "d768a6cfa9209a40d82823adb9ce0d09a97e16e5",
+              "count": 31
+            }
+          ],
+          "semantic_verification": false,
+          "external_RH_fetch": "404"
+        },
+        "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
+      },
+      "terminal_certificate_crosswalk": {
+        "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+        "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
+        "record": {
+          "path": "FINAL_ROOT_TERMINAL_CERTIFICATE_CROSSWALK.json",
+          "commit": "36070a2dca2359d2baf596ade30a5a63bd4d53f5",
+          "terminal_count": 147,
+          "certificate_blobs": 110,
+          "exact_blob_matches": 0,
+          "counts": {
+            "EXTERNAL_RH_DEPENDENCY": 1,
+            "DERIVED_FROM_EXTERNAL_RH": 1,
+            "EXPLICIT_BINDERS_REVIEW_REQUIRED": 83,
+            "EQUIVALENCE_CANDIDATE": 53,
+            "REVIEW_REQUIRED": 9
+          },
+          "verified": false
+        },
+        "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
+      },
+      "historical_kernel_mw_001": {
+        "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+        "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
+        "record": {
+          "path": "docs/FINAL_ROOT_HISTORICAL_KERNEL_MW_001.json",
+          "commit": "2695f38b9000abf257905a08884b96071f44cb23",
+          "deployment": "2a142953-4412-4517-8599-700bea5c0db3",
+          "historical_kernel_verified": true,
+          "current_revision_verified": false
+        },
+        "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
+      },
+      "historical_kernel_b3_001": {
+        "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+        "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
+        "record": {
+          "path": "docs/FINAL_ROOT_HISTORICAL_KERNEL_B3_001.json",
+          "commit": "4dd8dfb75e01cb50b1e26b97a84913f636bd5983",
+          "historical_verified": true,
+          "identical": true,
+          "remaining_inputs_candidate": 12
+        },
+        "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
+      },
+      "closure_checkpoint_002": {
+        "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+        "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
+        "record": {
+          "date": "2026-12-12",
+          "policy": "Read checkpoint before search; deduplicate by repository, revision, path and declaration; reuse historical certificates; reopen only on dependency changes; record each completed operation and next action; closure requires exact genuine statement and kernel dependency audit.",
+          "historical_reuse": [
+            "historical_kernel_mw_001",
+            "historical_kernel_b3_001"
+          ],
+          "fields": {
+            "B5": {
+              "state": "PARTIAL",
+              "completed": [
+                "KnownCases type located",
+                "ProducerExactness equivalence located",
+                "LefschetzOperator candidate triaged: True placeholder"
+              ],
+              "next": "Recover actual Chern class and hard Lefschetz proofs across branches"
+            },
+            "B6": {
+              "state": "PARTIAL",
+              "completed": [
+                "Pipeline read",
+                "GrossZagier/Formula.lean returned 404 at a970cbf387df71d2a62686f0672ecf39433ac27b",
+                "KnownCases.lean contains axioms",
+                "Millennium BridgeTheorem contains sorry",
+                "clay-bsd-proof@781ab5827759b9bf53d2b691ea23694b1abfc00a ClayBSDProof/RankDecomposition.lean blob 480b145761e6708ef71b1bfeb021b0e2590cb3f5: exact rank-only decomposition conjecture_iff; ContinuationExists and LowRankTheorem are Prop definitions with published references, not proof terms; RankOpen remains open; refined BSD not covered.",
+                "Exact model comparison: ATK Conditional/BSD blob 16ef2aa8c7d6a807f9d710b63aecb1d82ee58d1c uses Nat ranks and arbitrary RefinedFormula; clay-bsd-statement@09f1c87da45d3a6028a8ee2f5c41021653b7c108 Statement.lean blob 7dad5befdf05cc31e231955c65038b063d2b5699 uses genuine WeierstrassCurve, Cardinal algebraicRank, extended analyticOrderAt and unique entire continuation. Transport requires finite algebraic rank, finite analytic order/nonzero L, continuation existence, exact refined formula binding. continuation_unique proof recovered, not newly kernel checked."
+              ],
+              "next": "Compare ClayBSD fixed model with ATK BSDModel and recover actual LowRankTheorem proof, not equivalence"
+            },
+            "B7": {
+              "state": "PARTIAL",
+              "completed": [
+                "F1YM vacuous model rejected",
+                "OS_Axioms contains sorry",
+                "HardeningV2 candidate located",
+                "HardeningV2 full source read; blob 096f1b883b997172512c5d020b6abf5dd9dc78af; five uniform gap auxiliary theorems and witness exposure conditional on supplied physical data, positivity and uniform mass; not OS reconstruction",
+                "MaterialHardeningV3 full source recovered from atk-yang-mills-public@6c84ef7ae2ecd1b64e817a3dab827e6cbaec853d, blob 33174a714482ca81605a9cc7458797dc05f66f7f; toV2 and a1_material_v3_implies_v2 conditional transport; positive mass and excitation are witness fields. Search located V4,V5,V6,V7,V14 and historical certificate.json; no unconditional constructor located.",
+                "V14 full source blob 9cb3724d5ea49d5c25901bdba0bd709c4af2afab; historical certificate blob 74c5de58e1fcd7385fee32e00de90e4b8ca1d120, source head a916f6ce03b305f61040fd3dd08e6c6cd98c84f6, Lean 4.19.0, 324 closed declarations reported; exact V14 and V3 conditional statements recorded with no extra axioms. V15 full source blob 34a38d3035fbfe1ea837405d12c02dc1a177a85d; finite-dimensional conditional gap route bypasses K30 but assumes uniform mass and energy identification; no genuine global B7 closure.",
+                "V13 continuum source 8a5cbb312f5c97012bdf615173a55a743f30aa00 and K14 source fb885fe492632c35f88891071e7e08a2d051cbb3 audited: fixed finite dimension, energy convergence assumed, no explicit cutoff-to-zero or volume-to-infinity sequence; bounded Hamiltonian, vacuum normalization but no vacuum zero energy law. Exact identification search returned interface and historical audit, no constructor. Historical audit recovered: b21d9bdf164ccc99f834750114056f878c23e74f"
+              ],
+              "next": "Audit genuine infinite-dimensional OS reconstruction and regulator limits; pursue B5/B6/L4 independently rather than repeat V15 interface search"
+            },
+            "L4": {
+              "state": "PARTIAL",
+              "completed": [
+                "ModularityTheoremStub.lean read and rejected: axiom and placeholder",
+                "semistable modularity reference located",
+                "clay-bsd-proof@781ab5827759b9bf53d2b691ea23694b1abfc00a ClayBSDProof/RankDecomposition.lean blob 480b145761e6708ef71b1bfeb021b0e2590cb3f5: exact rank-only decomposition conjecture_iff; ContinuationExists and LowRankTheorem are Prop definitions with published references, not proof terms; RankOpen remains open; refined BSD not covered.",
+                "Exact model comparison: ATK Conditional/BSD blob 16ef2aa8c7d6a807f9d710b63aecb1d82ee58d1c uses Nat ranks and arbitrary RefinedFormula; clay-bsd-statement@09f1c87da45d3a6028a8ee2f5c41021653b7c108 Statement.lean blob 7dad5befdf05cc31e231955c65038b063d2b5699 uses genuine WeierstrassCurve, Cardinal algebraicRank, extended analyticOrderAt and unique entire continuation. Transport requires finite algebraic rank, finite analytic order/nonzero L, continuation existence, exact refined formula binding. continuation_unique proof recovered, not newly kernel checked.",
+                "Located existing LigacaoBSDTestes.lean blob c41f9961a06386b714f8b701b5f95d32ee7d0085 with ordem_ne_top and zero_nao_e_continuacao conditional on LSeriesSummable; existing mordell_weil_transport_001 already covers postoMW_ne_top; do not duplicate.",
+                "E32 special case: clay-bsd-proof@781ab5827759b9bf53d2b691ea23694b1abfc00a ModularE32.lean blob 25927468c2a61c3402588f731859550943d184eb proves lseriesSummable_curva32 and existe_continuacao using Gaussian Hecke character; Audit.lean blob d65d561693b14a4cc508dc5bfb7a39139c051f9f records expected standard axioms for both. Not a universal proof; no fresh kernel run. General convergence at some point needs only crude local bounds: good primes |a_p|≤p from at most 2p affine points plus infinity, local recurrence gives |a_{p^k}|≤(2p)^k by induction, multiplicativity gives |a_n|≤n², hence absolute convergence at s=4. This is a mathematical proof route, not Lean certified; formalize local factors and point count. General continuation remains separate.",
+                "CoefBoundE32.lean recovered at clay-bsd-proof@781ab5827759b9bf53d2b691ea23694b1abfc00a blob 533c1e766905531bb7e62eeee27fde588f4f562d. Generic lfun_mult and hecke recurrence; cota_inteira provides exact factorization proof template but is E32-specific. Universal adaptation requires local bound for every prime and identification of actual local Euler factors. No Lean compilation. Search found existing Unilateral/MertensRH summability techniques.",
+                "Implemented candidate ATK/BSDUniversalCoefficientBound.lean at commit 084ed2e20444335190d0226a4926f6f06433d7a6: global_bound transports prime-power bounds to n² via multiplicative factorization; #print axioms included; not compiled. Local Euler bounds remain assumptions."
+              ],
+              "next": "Recover actual ContinuationExists proof and analytic L-function bridge"
+            }
+          },
+          "projected_remaining_inputs": 12,
+          "open_producers": 8,
+          "new_kernel_certificates": 0,
+          "certified_problems": 0,
+          "branch_search_exhaustive": false,
+          "next": "rh, mordellWeil and nsB3 are certified at 976198e in one run; FINAL_ROOT (14 fields) has 11 open; FINAL_ROOT_CLAY_BEAL needs R01-R06 (new mathematics) and K01-K03 (formalization)",
+          "final_root": null,
+          "execution_policy": "Preserve, recover, integrate, demonstrate, compile, certify, close, publish, index; terminal values only from genuine audited evidence; no arbitrary parameter assignments.",
+          "gate_hardening": {
+            "historical_gate_ref": "4f987aa11508b25b2d1b3355abfbaa4a2159a5fd",
+            "historical_gate_blob": "6b02e983b837df3b9d196010592a6e9daa237a1b",
+            "default_gate_missing": true,
+            "new_gate": "scripts/kernel_gate_pinned.sh",
+            "commit": "7d0f773e21f1677112b7b406368610bdc1457061",
+            "tested": false,
+            "certificate_issued": false,
+            "requirements": [
+              "exact commit",
+              "unchanged manifest and toolchain",
+              "fresh logs",
+              "successful build",
+              "exact theorem type",
+              "transitive axiom audit",
+              "faithful model"
+            ],
+            "local_control_test": {
+              "target": "25234e6dadbafef967406fc6e296374f654f0b1b",
+              "toolchain": "v4.35.0",
+              "manifest_blob": "e635445f5e02dbb82dc172b9a72017e16bb95f53",
+              "method": "local shell reproduction of gate control flow with mock lake/lean, not actual Lean or exact script bytes",
+              "results": {
+                "build_failure": 1,
+                "manifest_mutation": 1,
+                "module_check_failure": 1,
+                "success": 0
+              },
+              "failure_status_absent": true,
+              "actual_kernel_test": false,
+              "railway_recent_active_jobs": 0,
+              "railway_latest_status": "CRASHED",
+              "new_deployment": false
+            }
+          },
+          "targeted_check_019": {
+            "batch": "docs/FINAL_ROOT_BATCH_019.json",
+            "target_pin": "docs/FINAL_ROOT_TARGET_PIN.json",
+            "runner": "atk-kernel/gate/run_targets.sh",
+            "type_assertions": "atk-kernel/gate/MinimalTargets.lean",
+            "targets": [
+              "riemannHypothesis",
+              "ATK.Terminal.RH.produtor_vazio",
+              "ATK.MordellWeilGeral.mordellWeil",
+              "ATK.NSCriterio.criterio"
+            ],
+            "experimental_separate": "atk-kernel/gate/candidates.txt (GATE_MODE=candidates, non-blocking)",
+            "negative_controls": {
+              "command": "bash atk-kernel/gate/test/mock_test.sh",
+              "passes": 30,
+              "fails": 0,
+              "scope": "mock lean/lake, exact script bytes, control flow only"
+            },
+            "expected_sources_sha256": "eecbdd8d6f8a88de713d3c393b0bbef28a1a2ab6e59c685635f1fddfba69cc52",
+            "recovered_by_type": {
+              "nsB3": "ATK.NSCriterio.criterio (closed term; previous-pin audit OK)"
+            },
+            "coordinator": "Shanti Draconis located (Millennium AGENTS.md, agents-orchestrator.yml); not invocable here; its verify handler is a placeholder, so its output is never evidence",
+            "kernel_run": true,
+            "certificate_issued": true,
+            "modes": {
+              "bridges": "mordellWeil + nsB3 (Mathlib only, no GRH)",
+              "minimal": "rh + mordellWeil + nsB3 (builds GRH Main)",
+              "candidates": "BSD module, non-blocking"
+            },
+            "railway_reuse_check": {
+              "e0e17fa8 (m-core-grh-compact, bc09970)": "Lean v4.35.0, Mathlib 56a00585, GRH 72fead1 subDir grh-compact; riemannHypothesis and Terminal.RH.produtor with the three axioms; NOT the current pin (current subDir grh, lakefile and manifest differ; Terminal.RH changed)",
+              "80407166 (m-core-atk-rh, b96f27a)": "full ATK build at Lean v4.34.1 (previous pin)",
+              "closures identical to HEAD": {
+                "ATK.MordellWeilGeral": 12,
+                "ATK.NSCriterio": 20
+              }
+            }
+          },
+          "certificates_020": {
+            "file": "docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json",
+            "certified_at_current_pin": [
+              "mordellWeil",
+              "nsB3"
+            ],
+            "railway_deployment": "184dfd06-fc23-43ab-b563-a34daf97b3d3",
+            "source_commit": "976198e0b42d1e9ec7c6fb1fb364dc777adfdc53",
+            "sources_sha256": "eecbdd8d6f8a88de713d3c393b0bbef28a1a2ab6e59c685635f1fddfba69cc52",
+            "exit": 0
+          },
+          "cross_type_search_020": {
+            "file": "docs/FINAL_ROOT_CROSS_TYPE_SEARCH_020.json",
+            "repositories_read": 5,
+            "lean_files": 6427,
+            "new_fills": 0
+          },
+          "rh_run_interrupted": {
+            "railway_deployment": "a64abccf-7136-4f06-abe4-2f9cf401ba23",
+            "service": "p04-group01-isolated",
+            "source_commit": "9f72a0dd8236efde384115aab4f679d45bf449f5",
+            "modes": "selftest,bridges,candidates,minimal",
+            "started_utc": "2026-12-12T14:54:22Z",
+            "note": "single GRH build for RH at the current pin; do not start another; accept only a certificate with sources_sha256 eecbdd8d…69cc52 and minimal.passed",
+            "status": "INTERRUPTED",
+            "checked_utc": "2026-12-12T17:03Z",
+            "cause": "deployment REMOVED when the same service received a new deployment (809a6183, 15:38Z); the minimal step had started the GRH build at 15:12:30Z; no GATE_FAIL, no OOM in the log",
+            "reached": {
+              "selftest": "PASS (real Lean)",
+              "bridges": "CERTIFIED mordellWeil, nsB3 in the log at 15:10:04Z (same result as 184dfd06; no certificate file, the run did not finish)",
+              "candidates": "ATK.BSDUniversalCoefficientBound.global_bound NOT_CERTIFIED at 9f72a0d (cause not printed to stdout)",
+              "minimal": "not completed"
+            },
+            "certificate": null
+          },
+          "witness_books_fidelity_021": {
+            "checked_at": "976198e0b42d1e9ec7c6fb1fb364dc777adfdc53",
+            "source": "atk-kernel/ATK/GeneratingLaws/*.lean (abbrev of each law) against ATK.Termos field types",
+            "type_fidelity": "each law is an abbrev of exactly its Lacunas field type",
+            "model_fidelity_defect": "ResidualWitnesses H Y leaves H : L3 and Y : L5 free; with Y := ATK.F1YM.modeloVacuo, LRQ and LELE hold by vale_no_vacuo; statement in atk-kernel/gate/FidelityAudit.lean (kernel pending)",
+            "rh": "outside the ten books; rootFromWitnesses takes it as an argument; certificate pending (run interrupted)",
+            "modularidade": "not a separate book: derived from W08 by modularidade_of_refined (valid implication)",
+            "books": {
+              "W01": {
+                "law": "LEP",
+                "field": "beal",
+                "type": "ATK.Termos.Beal.produtor",
+                "statement": "fixed (ℕ, official statement)",
+                "states": {
+                  "statement_fixed": true,
+                  "prior_proofs_integrated": false,
+                  "residual_hypotheses_proved": false,
+                  "terminal_witness": false,
+                  "kernel_axioms": false,
+                  "certificate_published": false
+                },
+                "first_gap": "ExclusaoResidualDescida itself; found only equivalences"
+              },
+              "W02": {
+                "law": "LCDU",
+                "field": "nsO3",
+                "type": "NS.produtorO3 modeloNS",
+                "statement": "fixed (modeloNS, L1_fiel)",
+                "states": {
+                  "statement_fixed": true,
+                  "prior_proofs_integrated": true,
+                  "residual_hypotheses_proved": false,
+                  "terminal_witness": false,
+                  "kernel_axioms": false,
+                  "certificate_published": false
+                },
+                "first_gap": "enstrophy a priori bound; B3 certified at 976198e is integrated"
+              },
+              "W03": {
+                "law": "LEXP",
+                "field": "pnp",
+                "type": "PNP.produtorO4 modeloPNP SAT",
+                "statement": "fixed (modeloPNP, FielL2 criterion)",
+                "states": {
+                  "statement_fixed": true,
+                  "prior_proofs_integrated": true,
+                  "residual_hypotheses_proved": false,
+                  "terminal_witness": false,
+                  "kernel_axioms": false,
+                  "certificate_published": false
+                },
+                "first_gap": "SAT ∉ P; B4 Cook–Levin integrated (not a Lacunas field)"
+              },
+              "W04": {
+                "law": "LRAC",
+                "field": "hodgeB5",
+                "type": "Hodge.ponteB5 H",
+                "statement": "NOT fixed: H : L3 free, no genuine HodgeModel constructed",
+                "states": {
+                  "statement_fixed": false,
+                  "prior_proofs_integrated": false,
+                  "residual_hypotheses_proved": false,
+                  "terminal_witness": false,
+                  "kernel_axioms": false,
+                  "certificate_published": false
+                },
+                "first_gap": "construct L3 from Mathlib (analytification, Hodge decomposition, cycle class) with a fidelity theorem"
+              },
+              "W05": {
+                "law": "LDAR",
+                "field": "hodgeO5",
+                "type": "Hodge.produtorO5 H",
+                "statement": "NOT fixed: H : L3 free",
+                "states": {
+                  "statement_fixed": false,
+                  "prior_proofs_integrated": false,
+                  "residual_hypotheses_proved": false,
+                  "terminal_witness": false,
+                  "kernel_axioms": false,
+                  "certificate_published": false
+                },
+                "first_gap": "same as W04, then the Hodge conjecture in middle codimension"
+              },
+              "W06": {
+                "law": "LCPB",
+                "field": "bsdB6",
+                "type": "BSD.ponteB6 modeloCompleto",
+                "statement": "fixed (modeloCompleto)",
+                "states": {
+                  "statement_fixed": true,
+                  "prior_proofs_integrated": true,
+                  "residual_hypotheses_proved": false,
+                  "terminal_witness": false,
+                  "kernel_axioms": false,
+                  "certificate_published": false
+                },
+                "first_gap": "Gross–Zagier and Kolyvagin; Mordell–Weil certified at 976198e is integrated"
+              },
+              "W07": {
+                "law": "LCPS",
+                "field": "bsdO6",
+                "type": "BSD.produtorO6 modeloCompleto",
+                "statement": "fixed",
+                "states": {
+                  "statement_fixed": true,
+                  "prior_proofs_integrated": false,
+                  "residual_hypotheses_proved": false,
+                  "terminal_witness": false,
+                  "kernel_axioms": false,
+                  "certificate_published": false
+                },
+                "first_gap": "rank equality for analytic rank ≥ 2; rank_iff_branches is an equivalence"
+              },
+              "W08": {
+                "law": "LIAA",
+                "field": "bsdO7",
+                "type": "BSD.produtorO7 modeloCompleto",
+                "statement": "fixed",
+                "states": {
+                  "statement_fixed": true,
+                  "prior_proofs_integrated": false,
+                  "residual_hypotheses_proved": false,
+                  "terminal_witness": false,
+                  "kernel_axioms": false,
+                  "certificate_published": false
+                },
+                "first_gap": "refined formula; it carries the continuation of L(E,s), so it implies modularidade (modularidade_of_refined) and is at least as hard"
+              },
+              "W09": {
+                "law": "LRQ",
+                "field": "ymB7",
+                "type": "YM.ponteB7 Y",
+                "statement": "NOT fixed: Y : L5 free; vale_no_vacuo inhabits it for modeloVacuo",
+                "states": {
+                  "statement_fixed": false,
+                  "prior_proofs_integrated": false,
+                  "residual_hypotheses_proved": false,
+                  "terminal_witness": false,
+                  "kernel_axioms": false,
+                  "certificate_published": false
+                },
+                "first_gap": "construct a faithful L5 with a fidelity theorem"
+              },
+              "W10": {
+                "law": "LELE",
+                "field": "ymO8",
+                "type": "YM.produtorO8 Y",
+                "statement": "NOT fixed: Y : L5 free; vale_no_vacuo inhabits it for modeloVacuo",
+                "states": {
+                  "statement_fixed": false,
+                  "prior_proofs_integrated": false,
+                  "residual_hypotheses_proved": false,
+                  "terminal_witness": false,
+                  "kernel_axioms": false,
+                  "certificate_published": false
+                },
+                "first_gap": "same as W09, then constructive 4D YM with mass gap"
+              }
+            },
+            "note": "states are booleans backed by evidence; no book has a residual hypothesis proved; percentages would be administrative"
+          },
+          "runs_in_progress_022": {
+            "reserved_services": {
+              "atk-kernel-gate (a9e684f5)": "RH run, do not deploy to this service",
+              "atk-kernel-fidelity (207f891b)": "Yang-Mills fidelity check, do not deploy to this service"
+            },
+            "rh": {
+              "status": "CERTIFIED",
+              "deployment": "fd533976",
+              "finished_utc": "2026-12-13T06:18:51Z",
+              "certificate": "docs/FINAL_ROOT_CERTIFICATES_RH_025.json"
+            },
+            "fidelity": {
+              "status": "CERTIFIED",
+              "certificate": "docs/FINAL_ROOT_CERTIFICATES_FIDELITY_022.json",
+              "deployment": "6705ffd1",
+              "source_commit": "927b1db"
+            },
+            "claybeal": {
+              "status": "CERTIFIED",
+              "deployment": "fc10d97a",
+              "certificate": "docs/FINAL_ROOT_CERTIFICATES_CLAY_BEAL_022.json"
+            }
+          },
+          "external_formalizations_023": {
+            "file": "docs/FINAL_ROOT_EXTERNAL_FORMALIZATIONS_023.json",
+            "W06_nearest": "FLT modularity_of_semistableModel (v4.33.1)",
+            "W04_nearest": "FormalCommons Kahler Hodge decomposition (v4.37.0-rc1)",
+            "formalized_anywhere": {
+              "Gross-Zagier-Kolyvagin": false,
+              "Lefschetz (1,1)": false,
+              "full modularity (BCDT)": false
+            }
+          },
+          "external_dependencies_024": {
+            "file": "docs/FINAL_ROOT_EXTERNAL_DEPENDENCIES_024.json",
+            "forks_needed": 0,
+            "pinned_lake_packages": 10,
+            "unpinned_in_certification_path": [
+              "elan installer (master)",
+              "debian base image tag"
+            ],
+            "mirror_priority_1": "lsernau/grh-lean@72fead1",
+            "m_private_manifest_missing": true
+          },
+          "certificates_025": {
+            "file": "docs/FINAL_ROOT_CERTIFICATES_RH_025.json",
+            "certified_at_current_pin": [
+              "rh",
+              "mordellWeil",
+              "nsB3"
+            ],
+            "source_commit": "976198e0b42d1e9ec7c6fb1fb364dc777adfdc53",
+            "exit": 0
+          }
+        },
+        "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
+      },
+      "terminal_integrated_chain": {
+        "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+        "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
+        "record": {
+          "path": "docs/TERMINAL_INTEGRATED_CHAIN_CLAIM.json",
+          "commit": "71c149364f0147d3deaca86abbd9cd763439bebb",
+          "architecture": "docs/TERMINAL_INTEGRATED_ARCHITECTURE.json",
+          "registered_components": 210,
+          "auxiliary_certified": 31,
+          "conditional_composition_certified": 2,
+          "terminal_certified": 0
+        },
+        "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
+      },
+      "terminal_file_certification": {
+        "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+        "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
+        "record": {
+          "path": "docs/TERMINAL_FILE_CERTIFICATION_INDEX.json",
+          "commit": "3faab1a2e86c491a909e2a2f6d17e27d0b2cde36",
+          "files": 23,
+          "historical_certified_declarations": 40,
+          "terminal_verified": 0,
+          "additional_historical_log_modules": 3
+        },
+        "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
+      },
+      "individual_kernel_audit": {
+        "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+        "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
+        "record": {
+          "source_commit": "05ea48db4200079219e4ce8c5a0a466d27783ca5",
+          "deployment": "deadc420-3b9b-4ff2-974f-df1ec43224f7",
+          "mode": "selftest,individual",
+          "modules": {
+            "SD001SemanticComposition": "INDIVIDUAL_PASS SD001SemanticComposition",
+            "SD001DiscreteGap": "INDIVIDUAL_PASS SD001DiscreteGap",
+            "SD001ExactParameters": "INDIVIDUAL_PASS SD001ExactParameters",
+            "Termos": "INDIVIDUAL_PASS Termos",
+            "BSDContinuationBound": "INDIVIDUAL_PASS BSDContinuationBound",
+            "BSDRankUnconditionalBridge": "INDIVIDUAL_NOT_CERTIFIED BSDRankUnconditionalBridge",
+            "ObligationsClosed": "INDIVIDUAL_PASS ObligationsClosed",
+            "HodgeOficial": "INDIVIDUAL_PASS HodgeOficial",
+            "EnunciadosOficiais": "INDIVIDUAL_PASS EnunciadosOficiais",
+            "YMFidelidade": "INDIVIDUAL_PASS YMFidelidade",
+            "FinalRootReducedNine": "INDIVIDUAL_PASS FinalRootReducedNine"
+          },
+          "status": "COMPLETED_WITH_FAILURES",
+          "promotion_rule": "Require module pass, exact declaration axiom report and source pin; conditional statements remain conditional",
+          "new_certificates": 0,
+          "certificate": "certificates/individual/INDIVIDUAL_05ea48d.json",
+          "certificate_commit": "8a7fd0b4197f9660bce261b5348a9dbdb48fe816",
+          "certified_declarations": 72,
+          "terminal_closures": 0
+        },
+        "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
+      },
+      "witness_book_certificate_reconciliation": {
+        "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+        "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
+        "record": {
+          "scope": "Reuse inventory; counts are not terminal proof counts",
+          "historical_records": 121,
+          "unique_certificate_blobs": 110,
+          "terminal_candidates": 147,
+          "reported_declaration_counts": {
+            "YM_V14": 324,
+            "Beal_auxiliary": 7,
+            "BSD_local": 9,
+            "BSD_global": 12,
+            "hypergraph": 13,
+            "generating_laws": 9,
+            "intersections": 7,
+            "consolidated": 2,
+            "structural_recovered_results": 4,
+            "Hodge_equivalence": 1,
+            "BSD_rank_equivalence": 1,
+            "MordellWeil": 1,
+            "NS_B3": 1
+          },
+          "gross_count": 391,
+          "deduplicated": false,
+          "book_reuse": {
+            "W01": [
+              "Beal auxiliary historical certificate"
+            ],
+            "W02": [
+              "NS B3",
+              "NS_YM contraction"
+            ],
+            "W03": [
+              "ATK.ObligationsClosed.B4"
+            ],
+            "W04": [
+              "Hodge equivalence"
+            ],
+            "W05": [
+              "HodgeLDAR auxiliary lemmas"
+            ],
+            "W06": [
+              "MordellWeil",
+              "BSD rank equivalence"
+            ],
+            "W07": [
+              "BSD rank equivalence"
+            ],
+            "W08": [
+              "BSD local and global Euler",
+              "BSDContinuationBound"
+            ],
+            "W09": [
+              "YM V14 historical reported",
+              "OS transfer"
+            ],
+            "W10": [
+              "YM V14 historical reported",
+              "NS_YM contraction"
+            ]
+          },
+          "terminal_witnesses_confirmed": 0,
+          "terminal_witnesses_required": 10,
+          "derived_obligation": {
+            "field": "modularidade",
+            "from": "W08",
+            "status": "conditional reduction, not discharged"
+          },
+          "policy": "Reuse exact certified terms without rerunning unchanged dependencies; historical reports require scope reconciliation; no promotion of terminal status."
+        },
+        "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
+      },
+      "residual_witness_integration": {
+        "source_path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+        "source_commit": "ccfe4d4de16145cda05569d463051e723321597f",
+        "record": {
+          "path": "atk-kernel/ATK/GeneratingLaws/ResidualWitnesses.lean",
+          "source_commit": "e73ef2a02849ec812a456b158b6f59d4fe871af4",
+          "status": "CERTIFIED_CONDITIONAL_COMPOSITION",
+          "prior_revision_deployment": "a44d5b2c-ae36-473b-bce0-a9388819c909",
+          "reused_bridge": "ATK.ObligationsClosed.B4",
+          "terminal_witnesses_proved": 0,
+          "terminal_witnesses_required": 10,
+          "corrected_source_commit": "e73ef2a02849ec812a456b158b6f59d4fe871af4",
+          "deployment": "843e6f9a-f206-4e38-bbe0-cc3f86452134",
+          "jobs": 9148,
+          "gate": "RESIDUAL_WITNESS_STRUCTURE_GATE_PASS",
+          "declarations": [
+            {
+              "name": "ATK.GeneratingLaws.derivedLCA",
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            },
+            {
+              "name": "ATK.GeneratingLaws.rootFromWitnesses",
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          ],
+          "scope": "Conditional composition; zero terminal witnesses discharged",
+          "certificate": "certificates/system/RESIDUAL_WITNESSES_e73ef2a.json"
+        },
+        "status": "HISTORICAL_RECORD_NOT_NEW_CERTIFICATION"
+      }
+    },
+    "exact_terminal_location_registry": {
+      "repository": "ShantiDraconis/M-Core",
+      "branch": "final-root-internal-capture-20261216",
+      "commit": "e97378b91067494837fc2c03858910a4cfd07106",
+      "blob": "6144a77675b1fc7e00e8d268f60f87283aed9d06",
+      "path": "docs/FINAL_ROOT_RESIDUAL_WORK_QUEUE.json",
+      "selector": "records[].exact_location; exact_location_shared; records[field=nsO3].lcdu_chain_20261216",
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/e97378b91067494837fc2c03858910a4cfd07106/docs/FINAL_ROOT_RESIDUAL_WORK_QUEUE.json",
+      "policy": "Reference only. LCDU auxiliary 12/12 certified; O3 remains open; two isolated bridge certificates, twelve open."
+    },
+    "differential_closure": {
+      "path": "universal/coexistence/DIFFERENTIAL_CLOSURE_ROUTES.json",
+      "commit": "8e037dac8547e741d2ca7f44edda60c472879f92",
+      "audit_target": 130,
+      "status": "SOURCE_WRITTEN_KERNEL_PENDING"
+    },
+    "parallel_kernel_gate": {
+      "path": "universal/coexistence/PARALLEL_KERNEL_GATE.json",
+      "commit": "0abd00c99ba3e7bd754f1b09138d39b11e5982d6",
+      "status": "PARALLEL_GATES_STARTED",
+      "audit_entries": 31
+    },
+    "final_root_closure_index": {
+      "path": "FINAL_ROOT.json",
+      "commit": "88eb13c216f40ceea8c681a47456c16f63882daf",
+      "blob": "1cb5b2b808cb353c1a7ad3e942eb34521a01a1b4",
+      "scope": "PINNED_CLOSURE_SNAPSHOT_NOT_PROOF",
+      "integration_complete": false,
+      "final_root_math": "NOT_VERIFIED",
+      "terminal_witnesses": "0/7",
+      "conditional_routes": 19,
+      "permanent_records": 134,
+      "active_historical_obligations": 0
     }
   }
 }
