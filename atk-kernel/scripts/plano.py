@@ -30,9 +30,10 @@ def _toolchain(path):
 
 def compute(root, report):
     st = report.get("status", {})
-    certified, total = report.get("certified", 0), report.get("total", 0)
+    # exigidos: esperados menos os de módulos com prova externa (EXTERNAL_EXCLUDED, nunca contados como certificados)
+    certified, total = report.get("certified", 0), report.get("required", report.get("total", 0))
     flags = report.get("source_flags") or {}
-    rows = report.get("theorems") or []
+    rows = [r for r in (report.get("theorems") or []) if r.get("verdict") != "EXTERNAL_EXCLUDED"]
     ug = report.get("universal_green") or {}
     fia = report.get("fiacao") or {}
     ens = report.get("ensaio") or {}
@@ -58,7 +59,9 @@ def compute(root, report):
         steps[k] = {"criterio": CRITERIOS[k], "estado": state, "detalhe": detail}
 
     put("T1", "GREEN" if total and certified == total else "OPEN",
-        f"{certified}/{total} teoremas certificados; sources_sha256 {src}")
+        f"{certified}/{total} teoremas exigidos certificados"
+        + (f" (+{report['external_excluded']} externos fora da exigência)" if report.get("external_excluded") else "")
+        + f"; sources_sha256 {src}")
     if not prov:
         put("T2", "OPEN", "audits/provenance.json ausente — rode scripts/congelar.py")
     elif prov.get("sources_sha256") == src:

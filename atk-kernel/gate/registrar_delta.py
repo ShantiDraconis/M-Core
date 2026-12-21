@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Checkpoint do delta: lê as linhas DELTA_* (delta.jsonl do gate ou o log do Railway) e grava
+registro/KERNEL_DELTA.json, sem apagar nada que já esteja lá. Rodar após cada lote e commitar o arquivo.
+
+- resultado por módulo (o último resultado real para aquele sha256), com histórico de todas as tentativas;
+- resumo e lista de correções de cada lote;
+- COMPILADO = compilou e o kernel aceitou o arquivo; não é VERIFIED (isso exige a prova designada com axiomas
+  padrão e o fecho de imports, como no registro único); BLOQUEADO e NAO_EXECUTADO não são falhas do módulo.
+
+uso (da raiz do repositório): python3 -I atk-kernel/gate/registrar_delta.py LOG [--commit SHA]
+"""
+import argparse
+import json
+import os
+import time
+
+REAIS = ("COMPILADO", "FALHOU", "BLOQUEADO_POR_DEPENDENCIA", "NAO_EXECUTADO_TETO_LOTE")
+ap = argparse.ArgumentParser()
+ap.add_argument("log")
+ap.add_argument("--commit", default="desconhecido")
+ap.add_argument("--saida", default="registro/KERNEL_DELTA.json")
+a = ap.parse_args()
+
+reg = json.load(open(a.saida, encoding="utf-8")) if os.path.exists(a.saida) else {
+    "schema": "mcore.registro.v1/kernel-delta",
+    "regra": "COMPILADO não é VERIFIED; só o kernel move um estado; nenhuma linha é apagada",
+    "modulos": {}, "lotes": [], "paradas": []}
+novos = 0
+for linha in open(a.log, encoding="utf-8", errors="replace"):
+    for tipo in ("DELTA_RESULT ", "DELTA_LOTE_RESULT ", "DELTA_PARADO "):
+        k = linha.find(tipo)
+        if k < 0:
+            continue
+        d = json.loads(linha[k + len(tipo):])
+        d["commit_fonte"] = a.commit
+        if tipo == "DELTA_RESULT ":
+            if d["estado"] not in REAIS:
+                continue
+            m = reg["modulos"].setdefault(d["modulo"], {"historico": []})
+            if d in m["historico"]:
+                continue
+            m["historico"].append(d)
+            atual = {x: d[x] for x in d if x != "commit_fonte"}
+            if m.get("estado") == "COMPILADO" and m.get("sha256") == d["sha256"] and d["estado"] != "COMPILADO":
+                continue  # um resultado aceito pelo kernel para a mesma fonte não é rebaixado
+            m.update(atual, commit_fonte=a.commit)
+            novos += 1
+        elif tipo == "DELTA_LOTE_RESULT ":
+            if d not in reg["lotes"]:
+                reg["lotes"].append(d)
+        elif d not in reg["paradas"]:
+            reg["paradas"].append(d)
+cont = {}
+for m in reg["modulos"].values():
+    cont[m["estado"]] = cont.get(m["estado"], 0) + 1
+reg["resumo"] = {"atualizado_em": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "contagem": cont,
+                 "corrigir": sorted(n for n, m in reg["modulos"].items() if m["estado"] == "FALHOU"),
+                 "sem_print_axioms": sorted(n for n, m in reg["modulos"].items() if m.get("sem_print_axioms"))}
+os.makedirs(os.path.dirname(a.saida), exist_ok=True)
+with open(a.saida + ".tmp", "w", encoding="utf-8") as f:
+    json.dump(reg, f, ensure_ascii=False, indent=1)
+    f.write("\n")
+os.replace(a.saida + ".tmp", a.saida)
+print(json.dumps({"novos": novos, **reg["resumo"]}, ensure_ascii=False))

@@ -19,6 +19,9 @@
 #               (ATK.YMFidelidadeTestemunhas, depends on ATK.GeneratingLaws)
 #   claybeal    builds ATK.FinalRootClayBeal (second closure specification) and checks
 #               gate/ClayBealTargets.lean
+#   delta       only modules new or changed since audits/provenance.json, in dependency batches
+#               (gate/delta_lotes.json): one DELTA_RESULT JSON line per module as soon as it finishes and one
+#               DELTA_LOTE_RESULT per batch; never stops at the first error; cost ceilings per batch and total
 #   unified     builds and audits the convergence/unification modules (ConvergenceLedger,
 #               UnifiedObligations, FinalCertificate, Coexistence, RHEnergyAlgebra, ZeroDeviation,
 #               ResidualModel) and prints the generated prova/refutação cross map
@@ -48,6 +51,7 @@ FID_BUNDLE=""
 CB_OK=""
 CAND_RUN=""
 PREPARED=""
+INICIO="$(date +%s)"  # início do serviço, para a estimativa de custo do delta
 
 fail() {
   echo "GATE_FAIL: $*"
@@ -324,6 +328,16 @@ for step in "${STEPS[@]}"; do
       cat "$OUT/CROSS_MAP_PROVA_REFUTACAO.json"
       echo UNIFIED_GATE_PASS ;;
     candidates) candidates ;;
+    delta) prepare
+      # Delta por lotes (gate/delta_lotes.json, gerado por gate/gerar_lotes.py): cada lote é uma etapa completa,
+      # checar → compilar → auditar → gravar (DELTA_RESULT por módulo, ao terminar) → correções (DELTA_LOTE_RESULT).
+      # Um corte não perde o que já foi checado; dependência com falha bloqueia só os dependentes; tetos de custo
+      # GATE_USD_TOTAL (2) e GATE_USD_LOTE (0,40); GATE_LOTES escolhe os lotes. Ver gate/delta_lotes.py.
+      : >"$OUT/delta.jsonl"
+      rcd=0; GATE_INICIO="$INICIO" python3 -I gate/delta_lotes.py "$OUT" || rcd=$?
+      check_pin "delta pin changed"
+      [ "$rcd" -eq 0 ] || [ "$rcd" -eq 2 ] || fail "delta stopped (code $rcd)"
+      echo "DELTA_FIM $(wc -l <"$OUT/delta.jsonl") linhas" ;;
     system) prepare; lake build ATK.FinalRootSystem || fail "system build failed"; check_pin "system pin changed"; lake env lean gate/SystemTargets.lean 2>&1 | tee "$OUT/system.log" || fail "system audit failed"; printf "%s\n" ATK.FinalRootSystem.composition_sound > "$OUT/system.expected"; python3 gate/check_gate.py "$OUT/system.log" "$OUT/system.expected" || fail "system axiom audit failed" ;;
     intersections) prepare; lake build ATK.Intersections.NS_YM_Contraction ATK.Intersections.Beal_BSD_Arithmetic ATK.Intersections.Hodge_BSD_Cycles ATK.Intersections.PNP_Beal_Discrete ATK.Intersections.NS_Hodge_Decomposition ATK.Intersections.Hodge_YM_Curvature ATK.Intersections.BSD_YM_Spectral || fail "intersection build failed"; check_pin "intersection pin changed"; for f in NS_YM_Contraction Beal_BSD_Arithmetic Hodge_BSD_Cycles PNP_Beal_Discrete NS_Hodge_Decomposition Hodge_YM_Curvature BSD_YM_Spectral; do lake env lean "ATK/Intersections/$f.lean" || fail "intersection audit failed"; done > "$OUT/intersections.log" 2>&1; cat "$OUT/intersections.log"; printf '%s\n' ATK.Intersections.NSYM.uniform_bound ATK.Intersections.BealBSD.discriminant_factors ATK.Intersections.HodgeBSD.image_transport ATK.Intersections.PNPBeal.exclusion_transport ATK.Intersections.NSHodge.component_bound ATK.Intersections.HodgeYM.kernel_transport ATK.Intersections.BSDYM.positive_gap_exclusion > "$OUT/intersections.expected"; python3 gate/check_gate.py "$OUT/intersections.log" "$OUT/intersections.expected" || fail "intersection axiom audit failed"; echo INTERSECTIONS_GATE_PASS ;;
     closureaudit) prepare
