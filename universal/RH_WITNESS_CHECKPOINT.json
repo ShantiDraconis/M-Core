@@ -3,7 +3,7 @@
   "target": "RiemannHypothesis",
   "status": "OPEN_MATH",
   "terminal_certified": false,
-  "kernel": "PENDING",
+  "kernel": "PARTIAL_LEMMA_VERIFIED",
   "source_commit": "77a2d81ad68a7f417e0571456dae1981c4bc6dee",
   "nodes": [
     {
@@ -11,7 +11,18 @@
       "file": "atk-kernel/ATK/XiTP.lean",
       "declaration": "ATK.XiTP.contiguous_minor_three_polynomial",
       "identity": "b^3-2*a*b*c+a^2*d",
-      "status": "SOURCE_WRITTEN_KERNEL_PENDING"
+      "status": "KERNEL_VERIFIED",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "evidence": {
+        "commit": "c439b3cbd1fdc8fcd26bdd9f1c93a343c6ff591d",
+        "deployment": "d061241a-7740-4946-a1ca-d6f92190a79d",
+        "timestamp": "2026-12-21T17:49:01.387Z",
+        "log": "'ATK.XiTP.contiguous_minor_three_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
     },
     {
       "id": "RH_TN",
@@ -40,5 +51,5 @@
     "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
     "audit": "FETCH_404_NOT_VERIFIED"
   },
-  "resume": "Prove independent positivity estimates or pursue alternative route; verify new lemma in Lean."
+  "resume": "Prove independent positivity estimates or pursue alternative route; scalar identity verified, no terminal implication."
 }
