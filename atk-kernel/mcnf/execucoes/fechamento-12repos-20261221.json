@@ -1,10 +1,10 @@
 {
  "arquivos": 4735,
- "teoremas_sem_hipoteses": 6548,
- "implicacoes": 17897,
- "esquemas_descartados": 161200,
- "estabelecidos": 6859,
- "estabelecidos_por_composicao": 311,
+ "teoremas_sem_hipoteses": 6032,
+ "implicacoes": 5164,
+ "esquemas_descartados": 28281,
+ "estabelecidos": 6332,
+ "estabelecidos_por_composicao": 300,
  "inconsistencia": {
   "False_estabelecido": false,
   "cadeia": null,
@@ -13,15 +13,14 @@
  "filtros": {
   "arquivos_sujos_ou_que_importam_sujos": 152,
   "arquivos_com_hipotese_oculta": 38,
-  "contextos_de_definicao": 14027
+  "contextos_de_definicao": 4644
  },
  "por_linha": {
   "RH": {
-   "alvos_textuais": 10,
+   "alvos_textuais": 7,
    "fecha": false,
    "fecha_vacuo_por_False": false,
    "folhas": [
-    "rh@M-Core.git:proof/dot-certified-fields-20261212:atk-kernel/ATK/Cert/RecoveredRootFields.lean",
     "rh_externa@M-Core.git:research/grh-extended-recovery-20261209:atk-kernel/ATK/HerancaRH.lean"
    ],
    "fecha_com_prova_externa": true,
@@ -37,30 +36,6 @@
      },
      "tipo": "teorema sem hipóteses",
      "externa": true
-    },
-    {
-     "enunciado": "RiemannHypothesis",
-     "por": {
-      "teorema": "fecha",
-      "repo": "M-Core.git",
-      "ramo": "atk/kernel-21-registros",
-      "arquivo": "atk-kernel/ATK/Termos.lean"
-     },
-     "tipo": "implicação",
-     "externa": true,
-     "premissas": [
-      {
-       "enunciado": "produtor",
-       "por": {
-        "teorema": "rh",
-        "repo": "M-Core.git",
-        "ramo": "proof/dot-certified-fields-20261212",
-        "arquivo": "atk-kernel/ATK/Cert/RecoveredRootFields.lean"
-       },
-       "tipo": "teorema sem hipóteses",
-       "externa": true
-      }
-     ]
     }
    ],
    "pecas_estabelecidas": [
@@ -93,7 +68,7 @@
      "externa": true
     }
    ],
-   "rotas_restantes": 59,
+   "rotas_restantes": 57,
    "melhores_rotas": [
     {
      "alvo": "Tendsto DN atTop (𝓝 0)",
@@ -101,9 +76,9 @@
       "O1m"
      ],
      "teorema": "DN_tendsto_zero",
-     "arquivo": "Formalization/Riemann/RecoveredResidual.lean",
-     "ramo": "main",
-     "repo": "-m-core-mathematical-core.git",
+     "arquivo": "atk-kernel/ATK/Conditional/Riemann.lean",
+     "ramo": "audit/closure-calculus-20261125",
+     "repo": "M-Core.git",
      "n_abertas": 1,
      "abertas": [
       {
@@ -196,42 +171,6 @@
      "papel": [
       "enunciado"
      ],
-     "teorema": "RH_of_transformedRH",
-     "arquivo": "experiments/indeterminate-transform/IndeterminateRiemann/RiemannTest.lean",
-     "ramo": "atk/riemann-indeterminate-transform-test-20261011",
-     "repo": "m-core-riemann.git",
-     "n_abertas": 1,
-     "abertas": [
-      {
-       "premissa": "TransformedRH",
-       "decomposicao": [
-        {
-         "teorema": "transformedRH_iff_RH",
-         "arquivo": "experiments/indeterminate-transform/IndeterminateRiemann/RiemannTest.lean",
-         "ramo": "atk/riemann-indeterminate-transform-test-20261011",
-         "abertas": [
-          "RiemannHypothesis"
-         ],
-         "n_abertas": 1
-        },
-        {
-         "teorema": "transformedRH_of_RH",
-         "arquivo": "experiments/indeterminate-transform/IndeterminateRiemann/RiemannTest.lean",
-         "ramo": "atk/riemann-indeterminate-transform-test-20261011",
-         "abertas": [
-          "RiemannHypothesis"
-         ],
-         "n_abertas": 1
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "alvo": "RiemannHypothesis",
-     "papel": [
-      "enunciado"
-     ],
      "teorema": "logDerivPositivity_implies_RH",
      "arquivo": "atk-kernel/ATK/Conditional/RiemannLogDerivative.lean",
      "ramo": "atk/rh-logderiv-bridge-20261023",
@@ -277,61 +216,78 @@
        "decomposicao": []
       }
      ]
+    },
+    {
+     "alvo": "Tendsto DN atTop (𝓝 0)",
+     "papel": [
+      "O1m"
+     ],
+     "teorema": "necessidade_de_entradas",
+     "arquivo": "atk-kernel/ATK/NecessidadeBD.lean",
+     "ramo": "audit/closure-calculus-20261125",
+     "repo": "M-Core.git",
+     "n_abertas": 1,
+     "abertas": [
+      {
+       "premissa": "RiemannHypothesis → EntradasNecessidade",
+       "decomposicao": []
+      }
+     ]
     }
    ],
    "premissas_abertas_mais_frequentes": [
     [
-     "RiemannHypothesis → EntradasNecessidade",
-     102
-    ],
-    [
-     "UniformLogBound",
-     59
-    ],
-    [
-     "∑' N, (Defeito wTexto gTexto N - Defeito wTexto gTexto (N + 1)) = 1",
-     35
-    ],
-    [
-     "∑' N, (Defeito wTexto gTexto N - Defeito wTexto gTexto (N + 1)) = Defeito wTexto gTexto 0",
-     35
-    ],
-    [
-     "BddBelow S",
-     33
-    ],
-    [
-     "∀ s ∈ S, ∀ t, s ≤ t → t ∈ S",
-     33
-    ],
-    [
      "Fronteira.RodgersTao",
-     27
+     24
     ],
     [
      "Fronteira.RH_iff_Lambda",
-     27
+     24
     ],
     [
      "Fronteira.deBruijnNewman = 0",
-     27
+     24
     ],
     [
-     "Lambda ≤ 0",
-     26
+     "PlattTrudgian2021",
+     20
     ],
     [
-     "numeroD.vale",
-     22
+     "JanelaArb2026",
+     20
     ],
     [
-     "∀ s : ℂ, 1 / 2 < s.re → xiE s ≠ 0 → 0 < (logDeriv xiE s).re",
-     21
+     "Resto",
+     20
+    ],
+    [
+     "UniformLogBound",
+     18
+    ],
+    [
+     "Continuacao.JanelaContinuacao2026",
+     14
+    ],
+    [
+     "Continuacao.JanelaContinuacao2026b",
+     11
+    ],
+    [
+     "Continuacao.JanelaContinuacao2026c",
+     11
+    ],
+    [
+     "Continuacao.JanelaContinuacao2026d",
+     11
+    ],
+    [
+     "Continuacao.JanelaContinuacao2026e",
+     11
     ]
    ]
   },
   "Beal": {
-   "alvos_textuais": 15,
+   "alvos_textuais": 13,
    "fecha": false,
    "fecha_vacuo_por_False": false,
    "folhas": [],
@@ -347,7 +303,7 @@
      "externa": true
     }
    ],
-   "rotas_restantes": 135,
+   "rotas_restantes": 130,
    "melhores_rotas": [
     {
      "alvo": "MCore.BealConjecture",
@@ -537,52 +493,52 @@
    ],
    "premissas_abertas_mais_frequentes": [
     [
-     "produtor",
-     111
+     "BealConjecture",
+     19
     ],
     [
      "ExclusaoResidualDescida",
-     46
+     15
     ],
     [
-     "DarmonMerel",
-     35
+     "FirstRealOpenMath",
+     14
     ],
     [
-     "BealConjecture",
-     34
+     "produtor",
+     13
     ],
     [
      "GCDLowerBoundSmallExponents",
-     31
+     9
+    ],
+    [
+     "DarmonMerel",
+     9
+    ],
+    [
+     "V0EquationToCommonDivisor",
+     8
+    ],
+    [
+     "CommonDivisorProducer",
+     5
+    ],
+    [
+     "∀ x y z : ℕ, 2 < x → 2 < y → 2 < z → BealFor x y z",
+     4
+    ],
+    [
+     "∀ d : BealData, CommonPrime d.a d.b d.c",
+     4
     ],
     [
      "ExclusaoResidualDM",
-     26
+     4
     ],
     [
-     "ExclusaoResidual442",
-     22
-    ],
-    [
-     "ExclusaoResidualDescidaPairwise",
-     22
-    ],
-    [
-     "ATK.Conditional.Beal.BealConjecture",
-     20
-    ],
-    [
-     "ExclusaoMdcPequeno",
-     19
-    ],
-    [
-     "ExclusaoMdcPequenoPairwise",
-     19
-    ],
-    [
-     "gEstrela = 2",
-     18
+     "ExclusaoResidualFinal",
+     4
     ]
    ]
   },
@@ -623,7 +579,7 @@
         {
          "teorema": "L1_fiel",
          "arquivo": "atk-kernel/ATK/Termos.lean",
-         "ramo": "atk/all-repos-all-branches-mining-20261019",
+         "ramo": "atk/kernel-21-registros",
          "abertas": [
           "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS"
          ],
@@ -632,7 +588,7 @@
         {
          "teorema": "L1_fiel",
          "arquivo": "atk-kernel/ATK/Termos.lean",
-         "ramo": "atk/arg-retangulo-20261027",
+         "ramo": "audit/closure-calculus-20261125",
          "abertas": [
           "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS"
          ],
@@ -660,24 +616,6 @@
          "teorema": "clayA_iff_fc",
          "arquivo": "atk-kernel/ATK/IntegracaoFCNS.lean",
          "ramo": "atk/abscissa-20261027",
-         "abertas": [
-          "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS"
-         ],
-         "n_abertas": 1
-        },
-        {
-         "teorema": "clayA_iff_fc",
-         "arquivo": "atk-kernel/ATK/IntegracaoFCNS.lean",
-         "ramo": "atk/arg-retangulo-20261027",
-         "abertas": [
-          "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS"
-         ],
-         "n_abertas": 1
-        },
-        {
-         "teorema": "clayA_iff_fc",
-         "arquivo": "atk-kernel/ATK/IntegracaoFCNS.lean",
-         "ramo": "atk/asw-reciproca-20261023",
          "abertas": [
           "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS"
          ],
@@ -764,24 +702,6 @@
           "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS"
          ],
          "n_abertas": 1
-        },
-        {
-         "teorema": "ns_iff_clay",
-         "arquivo": "atk-kernel/ATK/EnunciadosOficiais.lean",
-         "ramo": "atk/barreira-zero-20261022",
-         "abertas": [
-          "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS"
-         ],
-         "n_abertas": 1
-        },
-        {
-         "teorema": "ns_iff_clay",
-         "arquivo": "atk-kernel/ATK/EnunciadosOficiais.lean",
-         "ramo": "ci/lacunas-20261208",
-         "abertas": [
-          "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS"
-         ],
-         "n_abertas": 1
         }
        ]
       }
@@ -834,7 +754,7 @@
         {
          "teorema": "L1_fiel",
          "arquivo": "atk-kernel/ATK/Termos.lean",
-         "ramo": "atk/all-repos-all-branches-mining-20261019",
+         "ramo": "atk/kernel-21-registros",
          "abertas": [
           "∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap ATK.LigacaoNS.E3 ATK.LigacaoNS.E3, (∀ x, ATK.LigacaoNS.div u₀ x = 0) → ∃ U P, ATK.LigacaoNS.SolucaoGlobal ν u₀ U P"
          ],
@@ -843,7 +763,7 @@
         {
          "teorema": "L1_fiel",
          "arquivo": "atk-kernel/ATK/Termos.lean",
-         "ramo": "atk/arg-retangulo-20261027",
+         "ramo": "audit/closure-calculus-20261125",
          "abertas": [
           "∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap ATK.LigacaoNS.E3 ATK.LigacaoNS.E3, (∀ x, ATK.LigacaoNS.div u₀ x = 0) → ∃ U P, ATK.LigacaoNS.SolucaoGlobal ν u₀ U P"
          ],
@@ -899,18 +819,10 @@
    "premissas_abertas_mais_frequentes": [
     [
      "∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap ATK.LigacaoNS.E3 ATK.LigacaoNS.E3, (∀ x, ATK.LigacaoNS.div u₀ x = 0) → ∃ U P, ATK.LigacaoNS.SolucaoGlobal ν u₀ U P",
-     79
-    ],
-    [
-     "ATK.FC.NS.ExistenceAndSmoothnessR3",
-     33
+     7
     ],
     [
      "EnstrophyAPrioriBound modeloNS",
-     4
-    ],
-    [
-     "NS",
      3
     ],
     [
@@ -922,7 +834,15 @@
      2
     ],
     [
+     "ATK.FC.NS.ExistenceAndSmoothnessR3",
+     1
+    ],
+    [
      "ATK.GeneratingLaws.LCDU",
+     1
+    ],
+    [
+     "NS",
      1
     ],
     [
@@ -940,7 +860,7 @@
    "fecha_sem_prova_externa": false,
    "cadeias": [],
    "pecas_estabelecidas": [],
-   "rotas_restantes": 21,
+   "rotas_restantes": 20,
    "melhores_rotas": [
     {
      "alvo": "ClayPvsNPProof.ATK.LigacaoPNP.PneNP",
@@ -1031,7 +951,7 @@
         {
          "teorema": "fiel",
          "arquivo": "atk-kernel/ATK/ModeloPNP.lean",
-         "ramo": "atk/all-repos-all-branches-mining-20261019",
+         "ramo": "atk/atki-alg-probe",
          "abertas": [
           "ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP"
          ],
@@ -1094,18 +1014,18 @@
         {
          "teorema": "fiel",
          "arquivo": "atk-kernel/ATK/ModeloPNP.lean",
-         "ramo": "atk/all-repos-all-branches-mining-20261019",
+         "ramo": "atk/atki-alg-probe",
          "abertas": [
           "ATK.LigacaoPNP.PneNP"
          ],
          "n_abertas": 1
         },
         {
-         "teorema": "fiel",
-         "arquivo": "atk-kernel/ATK/ModeloPNP.lean",
-         "ramo": "atk/atki-alg-probe",
+         "teorema": "pnp_concrete",
+         "arquivo": "atk-kernel/ATK/ProducerPropagation.lean",
+         "ramo": "audit/dot-provenance-20261212",
          "abertas": [
-          "ATK.LigacaoPNP.PneNP"
+          "ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT"
          ],
          "n_abertas": 1
         }
@@ -1148,7 +1068,7 @@
         {
          "teorema": "fiel",
          "arquivo": "atk-kernel/ATK/ModeloPNP.lean",
-         "ramo": "atk/all-repos-all-branches-mining-20261019",
+         "ramo": "atk/atki-alg-probe",
          "abertas": [
           "ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP"
          ],
@@ -1176,24 +1096,6 @@
          "teorema": "lacuna_pnp_iff",
          "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
          "ramo": "atk/abscissa-20261027",
-         "abertas": [
-          "ATK.LigacaoPNP.PneNP"
-         ],
-         "n_abertas": 1
-        },
-        {
-         "teorema": "lacuna_pnp_iff",
-         "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
-         "ramo": "atk/asw-reciproca-20261023",
-         "abertas": [
-          "ATK.LigacaoPNP.PneNP"
-         ],
-         "n_abertas": 1
-        },
-        {
-         "teorema": "lacuna_pnp_iff",
-         "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
-         "ramo": "atk/barreira-zero-20261022",
          "abertas": [
           "ATK.LigacaoPNP.PneNP"
          ],
@@ -1242,52 +1144,52 @@
    ],
    "premissas_abertas_mais_frequentes": [
     [
-     "NPnaoEmPpoly",
-     45
-    ],
-    [
-     "ATK.LigacaoPNP.PneNP",
-     25
-    ],
-    [
-     "ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP",
-     24
-    ],
-    [
-     "ATK.FC.ComplexityTheory.P ≠ ATK.FC.ComplexityTheory.NP",
-     24
-    ],
-    [
-     "P ≠ NP",
-     23
-    ],
-    [
      "SATLowerBoundCertificate",
-     10
+     4
     ],
     [
      "UniversalSATFailure",
-     10
+     4
     ],
     [
-     "PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
-     7
+     "ATK.LigacaoPNP.PneNP",
+     3
     ],
     [
      "ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
-     5
+     3
     ],
     [
-     "PNP",
-     3
+     "ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP",
+     2
+    ],
+    [
+     "NPnaoEmPpoly",
+     2
     ],
     [
      "(ExistsPerfectFlip → SATNotInP)",
      2
     ],
     [
-     "PneNP ATK.ModeloPNP.modeloPNP",
+     "ATK.FC.ComplexityTheory.P ≠ ATK.FC.ComplexityTheory.NP",
      2
+    ],
+    [
+     "ClayPvsNPProof.ATK.Conditional.PvsNP.PneNP modeloPNP",
+     1
+    ],
+    [
+     "ClayPvsNPProof.ATK.LigacaoPNP.PneNP",
+     1
+    ],
+    [
+     "ATK.Conditional.PvsNP.PneNP modeloPNP",
+     1
+    ],
+    [
+     "PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+     1
     ]
    ]
   },
@@ -1305,7 +1207,7 @@
    "premissas_abertas_mais_frequentes": []
   },
   "BSD": {
-   "alvos_textuais": 10,
+   "alvos_textuais": 8,
    "fecha": false,
    "fecha_vacuo_por_False": false,
    "folhas": [],
@@ -1364,24 +1266,6 @@
           "ClayBSD"
          ],
          "n_abertas": 1
-        },
-        {
-         "teorema": "clayBSD_iff",
-         "arquivo": "atk-kernel/ATK/L4Base.lean",
-         "ramo": "atk/all-repos-all-branches-mining-20261019",
-         "abertas": [
-          "ClayBSD"
-         ],
-         "n_abertas": 1
-        },
-        {
-         "teorema": "clayBSD_iff",
-         "arquivo": "atk-kernel/ATK/L4Base.lean",
-         "ramo": "atk/arg-retangulo-20261027",
-         "abertas": [
-          "ClayBSD"
-         ],
-         "n_abertas": 1
         }
        ]
       }
@@ -1411,18 +1295,18 @@
          "n_abertas": 1
         },
         {
-         "teorema": "taylor_iff",
-         "arquivo": "atk-kernel/ATK/LigacaoBSDTestes.lean",
-         "ramo": "atk/all-repos-all-branches-mining-20261019",
+         "teorema": "taylor_iff_incondicional",
+         "arquivo": "atk-kernel/ATK/LigacaoBSDMW.lean",
+         "ramo": "atk/abscissa-20261027",
          "abertas": [
           "ClayBSD"
          ],
          "n_abertas": 1
         },
         {
-         "teorema": "taylor_iff",
+         "teorema": "taylor_of_clay",
          "arquivo": "atk-kernel/ATK/LigacaoBSDTestes.lean",
-         "ramo": "atk/arg-retangulo-20261027",
+         "ramo": "atk/abscissa-20261027",
          "abertas": [
           "ClayBSD"
          ],
@@ -1450,15 +1334,6 @@
          "teorema": "clay_rank_iff_w06_w07",
          "arquivo": "atk-kernel/ATK/BSDRankUnconditionalBridge.lean",
          "ramo": "final-root-internal-capture-20261216",
-         "abertas": [
-          "ClayBSD"
-         ],
-         "n_abertas": 1
-        },
-        {
-         "teorema": "clay_rank_iff_w06_w07",
-         "arquivo": "atk-kernel/ATK/BSDRankUnconditionalBridge.lean",
-         "ramo": "veritas/logica-vetorial",
          "abertas": [
           "ClayBSD"
          ],
@@ -1499,15 +1374,6 @@
           "ClayBSDCompleto"
          ],
          "n_abertas": 1
-        },
-        {
-         "teorema": "full_iff_branches",
-         "arquivo": "atk-kernel/ATK/Intersections/BSDCertifiedEdges.lean",
-         "ramo": "proof/bsd-e32-tamagawa-at-two-20261212",
-         "abertas": [
-          "ClayBSDCompleto"
-         ],
-         "n_abertas": 1
         }
        ]
       }
@@ -1538,21 +1404,22 @@
         },
         {
          "teorema": "full_iff_clay_full",
-         "arquivo": "atk-kernel/ATK/BSDRankUnconditionalBridge.lean",
-         "ramo": "veritas/logica-vetorial",
-         "abertas": [
-          "ClayBSDCompleto"
-         ],
-         "n_abertas": 1
-        },
-        {
-         "teorema": "full_iff_clay_full",
          "arquivo": "docs/witness-books/2026-12-12/source/BSDRankUnconditionalBridge.lean",
          "ramo": "final-root-internal-capture-20261216",
          "abertas": [
           "ClayBSDCompleto"
          ],
          "n_abertas": 1
+        },
+        {
+         "teorema": "bsdFull_iff",
+         "arquivo": "atk-kernel/ATK/BSDRefinada.lean",
+         "ramo": "atk/abscissa-20261027",
+         "abertas": [
+          "ATK.LigacaoBSD.Modularidade",
+          "ClayBSDCompleto"
+         ],
+         "n_abertas": 2
         }
        ]
       }
@@ -1582,17 +1449,17 @@
          "n_abertas": 1
         },
         {
-         "teorema": "full_iff_branches",
-         "arquivo": "atk-kernel/ATK/Intersections/BSDCertifiedEdges.lean",
-         "ramo": "proof/bsd-e32-tamagawa-at-two-20261212",
+         "teorema": "full_iff_clay_full",
+         "arquivo": "atk-kernel/ATK/BSDRankUnconditionalBridge.lean",
+         "ramo": "final-root-internal-capture-20261216",
          "abertas": [
-          "GrossZagierKolyvagin actual ∧ RankOpen actual ∧ RefinedOpen actual"
+          "ATK.Conditional.BSD.BSDFull modeloCompleto"
          ],
          "n_abertas": 1
         },
         {
          "teorema": "full_iff_clay_full",
-         "arquivo": "atk-kernel/ATK/BSDRankUnconditionalBridge.lean",
+         "arquivo": "docs/witness-books/2026-12-12/source/BSDRankUnconditionalBridge.lean",
          "ramo": "final-root-internal-capture-20261216",
          "abertas": [
           "ATK.Conditional.BSD.BSDFull modeloCompleto"
@@ -1625,24 +1492,6 @@
           "RankOpen ATK.BSDRefinada.modeloCompleto"
          ],
          "n_abertas": 1
-        },
-        {
-         "teorema": "genuine_R05_directions",
-         "arquivo": "atk-kernel/ATK/SD001BSDResidualThreshold.lean",
-         "ramo": "proof/transversal-saturation-20261215",
-         "abertas": [
-          "RankOpen ATK.BSDRefinada.modeloCompleto"
-         ],
-         "n_abertas": 1
-        },
-        {
-         "teorema": "genuine_R05_directions",
-         "arquivo": "atk-kernel/ATK/SD001BSDResidualThreshold.lean",
-         "ramo": "research/historical-obligation-decomposition",
-         "abertas": [
-          "RankOpen ATK.BSDRefinada.modeloCompleto"
-         ],
-         "n_abertas": 1
         }
        ]
       }
@@ -1652,51 +1501,51 @@
    "premissas_abertas_mais_frequentes": [
     [
      "ATK.LigacaoBSD.Modularidade",
-     187
+     8
     ],
     [
      "ATK.Conditional.BSD.BSDFull modeloCompleto",
-     95
+     5
     ],
     [
      "ClayBSDCompleto",
-     95
-    ],
-    [
-     "ATK.LigacaoBSDTestes.ClayBSDTaylor",
-     75
-    ],
-    [
-     "∀ E : WeierstrassCurve ℚ, E.IsElliptic → FormulaRefinada E",
-     42
+     5
     ],
     [
      "Weak ℚ",
-     39
+     5
     ],
     [
      "HasseWeilQ",
-     36
+     4
     ],
     [
-     "∀ E : WeierstrassCurve ℚ, E.IsElliptic → BSDConjecture E",
-     12
+     "ATK.LigacaoBSDTestes.ClayBSDTaylor",
+     3
     ],
     [
      "GrossZagierKolyvagin modeloCompleto ∧ RankOpen modeloCompleto",
-     4
-    ],
-    [
-     "UpperRank ATK.BSDRefinada.modeloCompleto ∧ LowerRank ATK.BSDRefinada.modeloCompleto",
-     4
-    ],
-    [
-     "∀ E, 2 ≤ ATK.BSDRefinada.modeloCompleto.analyticRank E → residual ATK.BSDRefinada.modeloCompleto E < 1/2",
-     4
+     2
     ],
     [
      "BSDRank modeloCompleto",
-     4
+     2
+    ],
+    [
+     "GrossZagierKolyvagin modeloCompleto ∧ (UpperRank modeloCompleto ∧ LowerRank modeloCompleto)",
+     1
+    ],
+    [
+     "∀ E : WeierstrassCurve ℚ, E.IsElliptic → BSDConjecture E",
+     1
+    ],
+    [
+     "GrossZagierKolyvagin actual ∧ RankOpen actual ∧ RefinedOpen actual",
+     1
+    ],
+    [
+     "UpperRank ATK.BSDRefinada.modeloCompleto ∧ LowerRank ATK.BSDRefinada.modeloCompleto",
+     1
     ]
    ]
   },
@@ -1735,15 +1584,6 @@
          "n_abertas": 1
         },
         {
-         "teorema": "fiel_vacuo_iff",
-         "arquivo": "atk-kernel/ATK/YMFidelidade.lean",
-         "ramo": "mathlib/hodge-affine",
-         "abertas": [
-          "FielL5 ATK.F1YM.modeloVacuo"
-         ],
-         "n_abertas": 1
-        },
-        {
          "teorema": "nucleo_sem_g",
          "arquivo": "atk-kernel/ATK/YMOficial.lean",
          "ramo": "atk/abscissa-20261027",
@@ -1760,7 +1600,7 @@
    "premissas_abertas_mais_frequentes": [
     [
      "ATK.YMOficial.YMNucleo",
-     8
+     1
     ]
    ]
   }

@@ -1,6 +1,6 @@
 {
  "schema": "mcore.registro.v1",
- "gerado_em": "2026-12-21T03:34:15+00:00",
+ "gerado_em": "2026-12-21T03:40:00+00:00",
  "gerado_por": "atk-kernel/mcnf/registro_unico.py",
  "entradas": {
   "obligations": {
@@ -29,7 +29,7 @@
   },
   "composicao": {
    "arquivo": "atk-kernel/mcnf/execucoes/fechamento-12repos-20261221.json",
-   "blob": "592d26ac113cc54e14cc719aade58b931f213b31"
+   "blob": "b2ae501f79de1ee6db4468a86b6e65dd2de15e4e"
   }
  },
  "estados_permitidos": [
@@ -185,7 +185,7 @@
    "composicao": {
     "fecha_sem_prova_externa": false,
     "fecha_so_com_prova_externa": true,
-    "rotas_restantes": 59
+    "rotas_restantes": 57
    },
    "auditor_22_10": {
     "linha": "RH",
@@ -233,7 +233,7 @@
    "composicao": {
     "fecha_sem_prova_externa": false,
     "fecha_so_com_prova_externa": false,
-    "rotas_restantes": 135
+    "rotas_restantes": 130
    },
    "auditor_22_10": {
     "linha": "Beal",
@@ -323,7 +323,7 @@
    "composicao": {
     "fecha_sem_prova_externa": false,
     "fecha_so_com_prova_externa": false,
-    "rotas_restantes": 21
+    "rotas_restantes": 20
    },
    "auditor_22_10": {
     "linha": "PNP",
@@ -620,7 +620,7 @@
      "B10"
     ],
     "S_solucoes_admissiveis": {
-     "rotas_restantes_da_linha": 59,
+     "rotas_restantes_da_linha": 57,
      "rotas_desta_obrigacao": 0
     },
     "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.Riemann.BaezDuarteCriterion` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
@@ -669,10 +669,10 @@
      "modelo": "FermatLastTheorem"
     },
     "P_parametros": [
-     "produtor",
-     "ExclusaoResidualDescida",
-     "DarmonMerel",
      "BealConjecture",
+     "ExclusaoResidualDescida",
+     "FirstRealOpenMath",
+     "produtor",
      "GCDLowerBoundSmallExponents"
     ],
     "D_dependencias": [
@@ -680,7 +680,7 @@
      "B8"
     ],
     "S_solucoes_admissiveis": {
-     "rotas_restantes_da_linha": 135,
+     "rotas_restantes_da_linha": 130,
      "rotas_desta_obrigacao": 0
     },
     "V_certificado_exigido": "teorema sem hipóteses `FermatLastTheorem` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
@@ -862,7 +862,7 @@
      "L2"
     ],
     "S_solucoes_admissiveis": {
-     "rotas_restantes_da_linha": 21,
+     "rotas_restantes_da_linha": 20,
      "rotas_desta_obrigacao": 0
     },
     "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
@@ -968,8 +968,8 @@
      "ATK.LigacaoBSD.Modularidade",
      "ATK.Conditional.BSD.BSDFull modeloCompleto",
      "ClayBSDCompleto",
-     "ATK.LigacaoBSDTestes.ClayBSDTaylor",
-     "∀ E : WeierstrassCurve ℚ, E.IsElliptic → FormulaRefinada E"
+     "Weak ℚ",
+     "HasseWeilQ"
     ],
     "D_dependencias": [
      "O6",
@@ -1084,10 +1084,10 @@
      "modelo": "ATK.BealDarmonMerel.DarmonMerel"
     },
     "P_parametros": [
-     "produtor",
-     "ExclusaoResidualDescida",
-     "DarmonMerel",
      "BealConjecture",
+     "ExclusaoResidualDescida",
+     "FirstRealOpenMath",
+     "produtor",
      "GCDLowerBoundSmallExponents"
     ],
     "D_dependencias": [
@@ -1095,7 +1095,7 @@
      "B2"
     ],
     "S_solucoes_admissiveis": {
-     "rotas_restantes_da_linha": 135,
+     "rotas_restantes_da_linha": 130,
      "rotas_desta_obrigacao": 0
     },
     "V_certificado_exigido": "teorema sem hipóteses `ATK.BealDarmonMerel.DarmonMerel` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
@@ -1144,11 +1144,11 @@
      "modelo": "ATK.Conditional.Riemann.UniformLogBound"
     },
     "P_parametros": [
-     "RiemannHypothesis → EntradasNecessidade",
-     "UniformLogBound",
-     "∑' N, (Defeito wTexto gTexto N - Defeito wTexto gTexto (N + 1)) = 1",
-     "∑' N, (Defeito wTexto gTexto N - Defeito wTexto gTexto (N + 1)) = Defeito wTexto gTexto 0",
-     "BddBelow S"
+     "Fronteira.RodgersTao",
+     "Fronteira.RH_iff_Lambda",
+     "Fronteira.deBruijnNewman = 0",
+     "PlattTrudgian2021",
+     "JanelaArb2026"
     ],
     "D_dependencias": [
      "B1",
@@ -1157,7 +1157,7 @@
      "B10"
     ],
     "S_solucoes_admissiveis": {
-     "rotas_restantes_da_linha": 59,
+     "rotas_restantes_da_linha": 57,
      "rotas_desta_obrigacao": 6
     },
     "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.Riemann.UniformLogBound` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
@@ -1171,9 +1171,9 @@
    "tentativa_prova": [
     {
      "teorema": "DN_tendsto_zero",
-     "repo": "-m-core-mathematical-core",
-     "ramo": "main",
-     "arquivo": "Formalization/Riemann/RecoveredResidual.lean",
+     "repo": "M-Core",
+     "ramo": "audit/closure-calculus-20261125",
+     "arquivo": "atk-kernel/ATK/Conditional/Riemann.lean",
      "alvo": "Tendsto DN atTop (𝓝 0)",
      "papel": [
       "O1m"
@@ -1184,9 +1184,9 @@
      "n_abertas": 1,
      "estado": "PROOF_REQUIRED",
      "verificado_pelo_kernel": false,
-     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "commit": "246d336c899886b0b0884d2406437b6260c4dcfa",
      "blob": "e5ae173e2a05f98f27c2af69efb012cefb804ac0",
-     "data_commit": "2026-12-16T15:20:48+00:00"
+     "data_commit": "2026-11-25T11:03:40+00:00"
     },
     {
      "teorema": "DN_tendsto_zero_of_entradas",
@@ -1246,25 +1246,6 @@
      "data_commit": "2026-10-25T01:30:17+01:00"
     },
     {
-     "teorema": "RH_of_transformedRH",
-     "repo": "m-core-riemann",
-     "ramo": "atk/riemann-indeterminate-transform-test-20261011",
-     "arquivo": "experiments/indeterminate-transform/IndeterminateRiemann/RiemannTest.lean",
-     "alvo": "RiemannHypothesis",
-     "papel": [
-      "enunciado"
-     ],
-     "premissas_abertas": [
-      "TransformedRH"
-     ],
-     "n_abertas": 1,
-     "estado": "PROOF_REQUIRED",
-     "verificado_pelo_kernel": false,
-     "commit": "f258e54d498cb46c08c6a6229c443162e8f39a4b",
-     "blob": "5060148adad9e23a77f9d67f4dc291113838f91a",
-     "data_commit": "2026-10-11T16:52:42+01:00"
-    },
-    {
      "teorema": "logDerivPositivity_implies_RH",
      "repo": "M-Core",
      "ramo": "atk/rh-logderiv-bridge-20261023",
@@ -1282,6 +1263,25 @@
      "commit": "d5b60b06a2c4876aff2a2acb8fc3a5429c6b7183",
      "blob": "088e74a1d7edb6623e98f24a9d63d9fefcf89f62",
      "data_commit": "2026-10-23T02:04:11+00:00"
+    },
+    {
+     "teorema": "mcore_riemann_hypothesis_of_certificate",
+     "repo": "m-core-riemann",
+     "ramo": "atk/auto-compose-terminal-20260930",
+     "arquivo": "lean/MCore/RH/K9_RiemannHypothesis.lean",
+     "alvo": "RiemannHypothesis",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "MCoreRHCertificate"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "d10406134ff71f54465943ee6420523c3d21604a",
+     "blob": "16e3797048f273c557bc3d22893dc9fda178338e",
+     "data_commit": "2026-10-01T01:48:56+02:00"
     }
    ],
    "tentativa_refutacao": [],
@@ -1316,11 +1316,11 @@
      "modelo": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)"
     },
     "P_parametros": [
-     "RiemannHypothesis → EntradasNecessidade",
-     "UniformLogBound",
-     "∑' N, (Defeito wTexto gTexto N - Defeito wTexto gTexto (N + 1)) = 1",
-     "∑' N, (Defeito wTexto gTexto N - Defeito wTexto gTexto (N + 1)) = Defeito wTexto gTexto 0",
-     "BddBelow S"
+     "Fronteira.RodgersTao",
+     "Fronteira.RH_iff_Lambda",
+     "Fronteira.deBruijnNewman = 0",
+     "PlattTrudgian2021",
+     "JanelaArb2026"
     ],
     "D_dependencias": [
      "B1",
@@ -1329,7 +1329,7 @@
      "B10"
     ],
     "S_solucoes_admissiveis": {
-     "rotas_restantes_da_linha": 59,
+     "rotas_restantes_da_linha": 57,
      "rotas_desta_obrigacao": 6
     },
     "V_certificado_exigido": "teorema sem hipóteses `Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
@@ -1343,9 +1343,9 @@
    "tentativa_prova": [
     {
      "teorema": "DN_tendsto_zero",
-     "repo": "-m-core-mathematical-core",
-     "ramo": "main",
-     "arquivo": "Formalization/Riemann/RecoveredResidual.lean",
+     "repo": "M-Core",
+     "ramo": "audit/closure-calculus-20261125",
+     "arquivo": "atk-kernel/ATK/Conditional/Riemann.lean",
      "alvo": "Tendsto DN atTop (𝓝 0)",
      "papel": [
       "O1m"
@@ -1356,9 +1356,9 @@
      "n_abertas": 1,
      "estado": "PROOF_REQUIRED",
      "verificado_pelo_kernel": false,
-     "commit": "ff9c31d360102590b4c4d4e2487a1dde2e0cbd23",
+     "commit": "246d336c899886b0b0884d2406437b6260c4dcfa",
      "blob": "e5ae173e2a05f98f27c2af69efb012cefb804ac0",
-     "data_commit": "2026-12-16T15:20:48+00:00"
+     "data_commit": "2026-11-25T11:03:40+00:00"
     },
     {
      "teorema": "DN_tendsto_zero_of_entradas",
@@ -1418,25 +1418,6 @@
      "data_commit": "2026-10-25T01:30:17+01:00"
     },
     {
-     "teorema": "RH_of_transformedRH",
-     "repo": "m-core-riemann",
-     "ramo": "atk/riemann-indeterminate-transform-test-20261011",
-     "arquivo": "experiments/indeterminate-transform/IndeterminateRiemann/RiemannTest.lean",
-     "alvo": "RiemannHypothesis",
-     "papel": [
-      "enunciado"
-     ],
-     "premissas_abertas": [
-      "TransformedRH"
-     ],
-     "n_abertas": 1,
-     "estado": "PROOF_REQUIRED",
-     "verificado_pelo_kernel": false,
-     "commit": "f258e54d498cb46c08c6a6229c443162e8f39a4b",
-     "blob": "5060148adad9e23a77f9d67f4dc291113838f91a",
-     "data_commit": "2026-10-11T16:52:42+01:00"
-    },
-    {
      "teorema": "logDerivPositivity_implies_RH",
      "repo": "M-Core",
      "ramo": "atk/rh-logderiv-bridge-20261023",
@@ -1454,6 +1435,25 @@
      "commit": "d5b60b06a2c4876aff2a2acb8fc3a5429c6b7183",
      "blob": "088e74a1d7edb6623e98f24a9d63d9fefcf89f62",
      "data_commit": "2026-10-23T02:04:11+00:00"
+    },
+    {
+     "teorema": "mcore_riemann_hypothesis_of_certificate",
+     "repo": "m-core-riemann",
+     "ramo": "atk/auto-compose-terminal-20260930",
+     "arquivo": "lean/MCore/RH/K9_RiemannHypothesis.lean",
+     "alvo": "RiemannHypothesis",
+     "papel": [
+      "enunciado"
+     ],
+     "premissas_abertas": [
+      "MCoreRHCertificate"
+     ],
+     "n_abertas": 1,
+     "estado": "PROOF_REQUIRED",
+     "verificado_pelo_kernel": false,
+     "commit": "d10406134ff71f54465943ee6420523c3d21604a",
+     "blob": "16e3797048f273c557bc3d22893dc9fda178338e",
+     "data_commit": "2026-10-01T01:48:56+02:00"
     }
    ],
    "tentativa_refutacao": [
@@ -1559,10 +1559,10 @@
      "modelo": "ATK.BealFermatDescent.ExclusaoResidualDescida"
     },
     "P_parametros": [
-     "produtor",
-     "ExclusaoResidualDescida",
-     "DarmonMerel",
      "BealConjecture",
+     "ExclusaoResidualDescida",
+     "FirstRealOpenMath",
+     "produtor",
      "GCDLowerBoundSmallExponents"
     ],
     "D_dependencias": [
@@ -1570,7 +1570,7 @@
      "B8"
     ],
     "S_solucoes_admissiveis": {
-     "rotas_restantes_da_linha": 135,
+     "rotas_restantes_da_linha": 130,
      "rotas_desta_obrigacao": 6
     },
     "V_certificado_exigido": "teorema sem hipóteses `ATK.BealFermatDescent.ExclusaoResidualDescida` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
@@ -1762,10 +1762,10 @@
     },
     "P_parametros": [
      "∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap ATK.LigacaoNS.E3 ATK.LigacaoNS.E3, (∀ x, ATK.LigacaoNS.div u₀ x = 0) → ∃ U P, ATK.LigacaoNS.SolucaoGlobal ν u₀ U P",
-     "ATK.FC.NS.ExistenceAndSmoothnessR3",
      "EnstrophyAPrioriBound modeloNS",
-     "NS",
-     "EnstrofiaGlobal"
+     "EnstrofiaGlobal",
+     "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS",
+     "ATK.FC.NS.ExistenceAndSmoothnessR3"
     ],
     "D_dependencias": [
      "B3",
@@ -1945,18 +1945,18 @@
      "modelo": "ATK.Conditional.PvsNP.SATNotInP"
     },
     "P_parametros": [
-     "NPnaoEmPpoly",
+     "SATLowerBoundCertificate",
+     "UniversalSATFailure",
      "ATK.LigacaoPNP.PneNP",
-     "ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP",
-     "ATK.FC.ComplexityTheory.P ≠ ATK.FC.ComplexityTheory.NP",
-     "P ≠ NP"
+     "ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+     "ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP"
     ],
     "D_dependencias": [
      "B4",
      "L2"
     ],
     "S_solucoes_admissiveis": {
-     "rotas_restantes_da_linha": 21,
+     "rotas_restantes_da_linha": 20,
      "rotas_desta_obrigacao": 6
     },
     "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.PvsNP.SATNotInP` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
@@ -2195,8 +2195,8 @@
      "ATK.LigacaoBSD.Modularidade",
      "ATK.Conditional.BSD.BSDFull modeloCompleto",
      "ClayBSDCompleto",
-     "ATK.LigacaoBSDTestes.ClayBSDTaylor",
-     "∀ E : WeierstrassCurve ℚ, E.IsElliptic → FormulaRefinada E"
+     "Weak ℚ",
+     "HasseWeilQ"
     ],
     "D_dependencias": [
      "B6",
@@ -2382,8 +2382,8 @@
      "ATK.LigacaoBSD.Modularidade",
      "ATK.Conditional.BSD.BSDFull modeloCompleto",
      "ClayBSDCompleto",
-     "ATK.LigacaoBSDTestes.ClayBSDTaylor",
-     "∀ E : WeierstrassCurve ℚ, E.IsElliptic → FormulaRefinada E"
+     "Weak ℚ",
+     "HasseWeilQ"
     ],
     "D_dependencias": [
      "B6",
@@ -2766,7 +2766,7 @@
      "O4"
     ],
     "S_solucoes_admissiveis": {
-     "rotas_restantes_da_linha": 21,
+     "rotas_restantes_da_linha": 20,
      "rotas_desta_obrigacao": 0
     },
     "V_certificado_exigido": "teorema sem hipóteses `ATK.ModeloPNP.modeloPNP` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
@@ -2872,8 +2872,8 @@
      "ATK.LigacaoBSD.Modularidade",
      "ATK.Conditional.BSD.BSDFull modeloCompleto",
      "ClayBSDCompleto",
-     "ATK.LigacaoBSDTestes.ClayBSDTaylor",
-     "∀ E : WeierstrassCurve ℚ, E.IsElliptic → FormulaRefinada E"
+     "Weak ℚ",
+     "HasseWeilQ"
     ],
     "D_dependencias": [
      "B6",
@@ -3032,7 +3032,7 @@
      "B10"
     ],
     "S_solucoes_admissiveis": {
-     "rotas_restantes_da_linha": 59,
+     "rotas_restantes_da_linha": 57,
      "rotas_desta_obrigacao": 0
     },
     "V_certificado_exigido": "teorema sem hipóteses `ATK.BohrLandau.TeoremaBohrLandau` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
@@ -3081,11 +3081,11 @@
      "modelo": "ATK.BohrLandau.CrescimentoN"
     },
     "P_parametros": [
-     "RiemannHypothesis → EntradasNecessidade",
-     "UniformLogBound",
-     "∑' N, (Defeito wTexto gTexto N - Defeito wTexto gTexto (N + 1)) = 1",
-     "∑' N, (Defeito wTexto gTexto N - Defeito wTexto gTexto (N + 1)) = Defeito wTexto gTexto 0",
-     "BddBelow S"
+     "Fronteira.RodgersTao",
+     "Fronteira.RH_iff_Lambda",
+     "Fronteira.deBruijnNewman = 0",
+     "PlattTrudgian2021",
+     "JanelaArb2026"
     ],
     "D_dependencias": [
      "B1",
@@ -3094,7 +3094,7 @@
      "B9"
     ],
     "S_solucoes_admissiveis": {
-     "rotas_restantes_da_linha": 59,
+     "rotas_restantes_da_linha": 57,
      "rotas_desta_obrigacao": 0
     },
     "V_certificado_exigido": "teorema sem hipóteses `ATK.BohrLandau.CrescimentoN` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
@@ -3141,8 +3141,8 @@
      "ATK.LigacaoBSD.Modularidade",
      "ATK.Conditional.BSD.BSDFull modeloCompleto",
      "ClayBSDCompleto",
-     "ATK.LigacaoBSDTestes.ClayBSDTaylor",
-     "∀ E : WeierstrassCurve ℚ, E.IsElliptic → FormulaRefinada E"
+     "Weak ℚ",
+     "HasseWeilQ"
     ],
     "D_dependencias": [
      "B6",
@@ -3199,8 +3199,8 @@
      "ATK.LigacaoBSD.Modularidade",
      "ATK.Conditional.BSD.BSDFull modeloCompleto",
      "ClayBSDCompleto",
-     "ATK.LigacaoBSDTestes.ClayBSDTaylor",
-     "∀ E : WeierstrassCurve ℚ, E.IsElliptic → FormulaRefinada E"
+     "Weak ℚ",
+     "HasseWeilQ"
     ],
     "D_dependencias": [
      "B6",
