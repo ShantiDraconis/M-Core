@@ -11,7 +11,9 @@ Uso (da raiz do repositório): python3 atk-kernel/mcnf/registro.py <MCORE_STATE_
 import glob
 import json
 import os
+import shutil
 import sys
+import time
 
 
 def ultimo(padrao):
@@ -58,10 +60,23 @@ def main(estado):
     g["FINAL_ROOT"]["testemunha_construida"] = False
     os.makedirs(os.path.join(estado, "registro"), exist_ok=True)
     json.dump(g, open(os.path.join(estado, "registro", "GLOBAL_STATE.json"), "w"), ensure_ascii=False, indent=1)
+    try:
+        uso = shutil.disk_usage(estado)
+        g["volume"] = {"livre_mb": uso.free // 2**20, "total_mb": uso.total // 2**20}
+    except OSError:
+        pass
+    if "--historico" in sys.argv:
+        # Uma linha por ciclo, para sempre: o estado de cada execução fica preservado.
+        with open(os.path.join(estado, "registro", "historico.jsonl"), "a") as h:
+            h.write(json.dumps({"quando": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "auditor": g.get("auditor_kernel"),
+                                "lacunas": {l["id"]: l["V/F/C/N"] for l in g.get("lacunas", [])},
+                                "composicao": g.get("composicao_textual"), "convergencia": g.get("convergencia"),
+                                "lotes": g.get("lotes_manuais"), "volume": g.get("volume")}, ensure_ascii=False) + "\n")
     print("SHANTI_REGISTRO " + json.dumps({"auditor": g.get("auditor_kernel"), "lotes": lotes,
                                            "composicao": g.get("composicao_textual"),
                                            "testemunha_FINAL_ROOT": False}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("MCORE_STATE_DIR", "/data/agentes"))
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    main(args[0] if args else os.environ.get("MCORE_STATE_DIR", "/data/agentes"))
