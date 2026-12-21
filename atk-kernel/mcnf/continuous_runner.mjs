@@ -1,4 +1,4 @@
-import {mkdirSync,writeFileSync,renameSync,existsSync,readFileSync} from 'node:fs';
+import {mkdirSync,writeFileSync,renameSync,existsSync,readFileSync,readdirSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {join} from 'node:path';
 // Ciclo contínuo do diretor com executores de IA.
@@ -15,6 +15,20 @@ const maxJobs=Math.max(1,Math.floor(num(process.env.MCORE_MAX_JOBS,5)));
 const cycleSeconds=Math.max(60,num(process.env.MCORE_CYCLE_SECONDS,21600));
 const maxCycles=Math.max(0,Math.floor(num(process.env.MCORE_MAX_CYCLES,0)));
 const verify=process.env.MCORE_VERIFY==='1';
+// Memória do delta: por tarefa e por hash do pacote, quantas tentativas respondidas e o último estado no kernel.
+const memPath=join(dir,'agentes_memoria.json');process.env.MCORE_AGENTES_MEMORIA=memPath;
+function atualizarMemoria(output,verificacao){
+ let mem={};try{if(existsSync(memPath))mem=JSON.parse(readFileSync(memPath,'utf8'));}catch{mem={};}
+ const porJob=Object.fromEntries(((verificacao&&verificacao.resultados)||[]).map(r=>[r.job,r]));
+ for(const f of readdirSync(output).filter(f=>f.endsWith('.json')&&f!=='verificacao.json')){
+  let r;try{r=JSON.parse(readFileSync(join(output,f),'utf8'));}catch{continue;}
+  if(!r.id||!r.packet_hash||r.state!=='worker_returned_unverified')continue;  // falha de infraestrutura não conta
+  const v=porJob[r.id]||{};const e=((mem[r.id]=mem[r.id]||{})[r.packet_hash]=mem[r.id][r.packet_hash]||{tentativas:0,motivos:[]});
+  e.tentativas++;e.ultimo=v.estado||'SEM_VERIFICACAO';e.quando=new Date().toISOString();
+  if(v.estado&&v.estado!=='KERNEL_OK')e.motivos=[...e.motivos,`${v.estado}: ${(v.motivo||'').slice(0,300)}`].slice(-5);
+ }
+ save('agentes_memoria.json',mem);
+}
 let cycle=0;const state=join(dir,'runtime.json');if(existsSync(state))cycle=JSON.parse(readFileSync(state,'utf8')).cycle||0;
 const worker=process.env.MCORE_WORKER;
 const startCycle=cycle;
@@ -32,11 +46,13 @@ while(true){
  if(verify){
   const v=spawnSync(process.execPath,['atk-kernel/mcnf/verificar_lean.mjs',output],{encoding:'utf8',maxBuffer:64*1024*1024});
   try{verificacao=JSON.parse(v.stdout.trim().split('\n').pop());}catch{verificacao={erro:(v.stderr||String(v.error)).slice(0,2000)};}
+  try{verificacao=JSON.parse(readFileSync(join(output,'verificacao.json'),'utf8'));}catch{}
  }
+ atualizarMemoria(output,verificacao);
  const status=verify?'WORKER_RESULTS_KERNEL_CHECKED':'WORKER_RESULTS_UNVERIFIED';
  save('runtime.json',{cycle,status,jobs:n,offset,queued:eligible.length,result,verificacao,certificate_issued:false});
  console.log('SHANTI_AGENTES_CICLO '+JSON.stringify({cycle,status,jobs:n,offset,queued:eligible.length,
-  estados:result.results.reduce((a,r)=>(a[r.state]=(a[r.state]||0)+1,a),{}),verificacao:verificacao&&(verificacao.resumo||verificacao)}));
+  estados:result.results.reduce((a,r)=>(a[r.state]=(a[r.state]||0)+1,a),{}),delta:result.delta,verificacao:verificacao&&(verificacao.resumo||verificacao)}));
  }catch(e){save('runtime.json',{cycle,status:'ERROR',error:String(e),certificate_issued:false});console.error(e);process.exit(1);}
  // No saved root flag is accepted as proof. KERNEL_OK only means a local kernel compile.
  if(maxCycles&&cycle-startCycle>=maxCycles){console.log('SHANTI_AGENTES_FIM '+JSON.stringify({ciclos:cycle-startCycle}));process.exit(0);}
