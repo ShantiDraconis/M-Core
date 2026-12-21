@@ -8,7 +8,9 @@ Entradas (em reports/):
   build.log         saída de `lake build`
 Saídas:
   reports/report.md, reports/report.json
-Código de saída 0 só se TODOS os teoremas esperados estiverem CERTIFIED.
+Código de saída 0 só se TODOS os teoremas esperados exigidos estiverem CERTIFIED.
+Exigidos = esperados menos os dos módulos que importam a prova externa (listados em ATKExterno.lean): esses
+continuam no relatório como EXTERNAL_EXCLUDED, nunca como CERTIFIED, e não contam no total exigido.
 
 CERTIFIED  = arquivo compilou sem erro E #print axioms ⊆ {propext, Classical.choice, Quot.sound}
 NOT_CERTIFIED = qualquer outra coisa (erro, sorryAx, axioma próprio, teorema ausente)
@@ -20,6 +22,15 @@ REP = os.path.join(ROOT, "reports")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 expected = [l.strip() for l in open(os.path.join(ROOT, "scripts", "expected_theorems.txt")) if l.strip()]
+
+# módulos que importam a prova externa (GRH): fora do alvo padrão e da auditoria, logo fora da exigência
+EXTERNOS = set()
+_ext = os.path.join(ROOT, "ATKExterno.lean")
+if os.path.exists(_ext):
+    for line in open(_ext, encoding="utf-8"):
+        m = re.match(r"\s*import\s+(\S+)", line)
+        if m:
+            EXTERNOS.add(m.group(1).replace(".", "/") + ".lean")
 
 status = {}
 fs = os.path.join(REP, "file_status.txt")
@@ -74,12 +85,15 @@ def file_of(thm):
         return mod2file[origin[thm]]
     return module_file(thm)
 
-rows, certified = [], 0
+rows, certified, excluded = [], 0, 0
 for thm in expected:
     f = file_of(thm)
     fstat = status.get(f, "NOT_RUN")
     ax = axioms.get(thm)
-    if fstat != "OK":
+    if f in EXTERNOS:
+        verdict, why = "EXTERNAL_EXCLUDED", "módulo com prova externa (ATKExterno.lean): fora da exigência, não certificado"
+        excluded += 1
+    elif fstat != "OK":
         verdict, why = "NOT_CERTIFIED", f"arquivo {fstat}"
     elif ax is None:
         verdict, why = "NOT_CERTIFIED", "sem saída de #print axioms"
@@ -110,8 +124,9 @@ def mathlib_rev():
     except Exception:
         return "?"
 
+required = len(expected) - excluded
 report = {
-    "certified": certified, "total": len(expected),
+    "certified": certified, "total": len(expected), "required": required, "external_excluded": excluded,
     "lean_toolchain": read("lean-toolchain"),
     "lean_version": read("reports/toolchain.txt"),
     "mathlib_rev": mathlib_rev(),
@@ -121,8 +136,9 @@ report = {
 }
 json.dump(report, open(os.path.join(REP, "report.json"), "w"), indent=2, ensure_ascii=False)
 
-state = "CERTIFIED" if certified == len(expected) else "PARTIAL" if certified else "NOT_CERTIFIED"
-md = [f"## ATK-KERNEL: {state} — {certified}/{len(expected)} teoremas",
+state = "CERTIFIED" if certified == required else "PARTIAL" if certified else "NOT_CERTIFIED"
+md = [f"## ATK-KERNEL: {state} — {certified}/{required} teoremas exigidos"
+      + (f" (+{excluded} de módulos com prova externa, fora da exigência e não certificados)" if excluded else ""),
       "",
       f"- Lean: `{report['lean_version']}` · Mathlib `{report['mathlib_rev']}`",
       f"- SHA-256 das fontes: `{src_sha}`",
@@ -132,7 +148,8 @@ md = [f"## ATK-KERNEL: {state} — {certified}/{len(expected)} teoremas",
       "|---|---|---|---|"]
 for r in rows:
     ax = "—" if r["axioms"] is None else (", ".join(r["axioms"]) or "nenhum")
-    md.append(f"| `{r['theorem']}` | {'✅' if r['verdict']=='CERTIFIED' else '❌'} {r['verdict']} | {ax} | {r['reason']} |")
+    marca = "✅" if r["verdict"] == "CERTIFIED" else "⏸" if r["verdict"] == "EXTERNAL_EXCLUDED" else "❌"
+    md.append(f"| `{r['theorem']}` | {marca} {r['verdict']} | {ax} | {r['reason']} |")
 cond_path = os.path.join(ROOT, "scripts", "conditionals.json")
 conditionals = json.load(open(cond_path, encoding="utf-8")) if os.path.exists(cond_path) else []
 verdict_of = {r["theorem"]: r["verdict"] for r in rows}
@@ -254,7 +271,7 @@ print("\n".join(md))
 if os.environ.get("GITHUB_ACTIONS"):
     def esc(s):
         return s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-    print(f"::notice title=ATK-KERNEL {state} {certified}/{len(expected)}::"
+    print(f"::notice title=ATK-KERNEL {state} {certified}/{required} (+{excluded} externos fora)::"
           + esc(f"sha256 fontes {src_sha}\nlean {report['lean_version']} · mathlib {report['mathlib_rev']}"))
     if ug:
         u = ug["summary"]
@@ -294,4 +311,4 @@ if os.environ.get("GITHUB_ACTIONS"):
         lines = [f"{r['verdict']} {r['theorem']} [{', '.join(r['axioms']) if r['axioms'] is not None else '—'}]"
                  + (f" ({r['reason']})" if r["reason"] else "") for r in rs]
         print(f"::notice title={f} {ok}/{len(rs)}::" + esc("\n".join(lines)))
-sys.exit(0 if certified == len(expected) else 1)
+sys.exit(0 if certified == required else 1)
