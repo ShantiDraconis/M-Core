@@ -39,4 +39,8 @@ if [ "$MCORE_VERIFY" = 1 ] && [ -d atk-kernel/mcnf/trabalho ]; then
     echo "SHANTI_LOTE_MANUAL $nome $(node atk-kernel/mcnf/verificar_lean.mjs "$dest")"
   done
 fi
+# OPEN_MATH e CLOSED_MATH como vetores que convergem (lógico, quantitativo, residual), com histórico por execução.
+python3 atk-kernel/mcnf/convergencia.py --obrigacoes atk-kernel/scripts/obligations.json --portoes atk-kernel/scripts/terminal_gates.json \
+  --arquiteto "$(ls -1t "$MCORE_STATE_DIR"/diretor/arquiteto-*.json 2>/dev/null | head -1)" \
+  --censo "$MCORE_STATE_DIR/censo/catalogo.json" --historico "$MCORE_STATE_DIR/convergencia.json" || echo "SHANTI_CONVERGENCIA_FALHOU"
 exec node atk-kernel/mcnf/continuous_runner.mjs

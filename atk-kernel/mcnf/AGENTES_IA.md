@@ -47,7 +47,10 @@ Com `MCORE_DIRETOR_INLINE=1`, cada execução do serviço faz, nesta ordem:
 3. **Censo** (`MCORE_CENSO=1`): todo `.lean` distinto é extraído (`censo_extrair.py`) e `MCORE_CENSO_POR_CICLO` deles são
    compilados no kernel a cada execução (`censo.mjs`); o catálogo `censo/catalogo.json` acumula estado e V/F/C/N de cada
    arquivo e de cada teorema, até cobrir tudo.
-4. **Lotes manuais** e **ciclo dos agentes** (prova e refutação de cada obrigação).
+4. **Convergência** (`convergencia.py`): `CLOSED_MATH` = ∧ das 7 linhas (lógico), média das peças (quantitativo) e peças
+   que faltam (residual); `OPEN_MATH` = ¬`CLOSED_MATH`. Os dois só viram booleanos juntos e um é a negação do outro
+   (teorema `open_closed_convergem` em Veritas.lean). Histórico em `convergencia.json`; divergência com o auditor = alerta.
+5. **Lotes manuais** e **ciclo dos agentes** (prova e refutação de cada obrigação).
 
 ## Prova e refutação
 
