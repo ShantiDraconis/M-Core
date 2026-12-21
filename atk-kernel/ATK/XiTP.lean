@@ -296,3 +296,15 @@ namespace ATK.XiTP
   rw [minor_ratio_deficit_identity]
   exact sub_nonneg
 end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem toeplitz_three_full_expansion (a b c d e : ℝ) :
+    c*(c*c-b*d)-b*(d*c-b*e)+a*(d*d-c*e) =
+      c^3-2*b*c*d+b^2*e+a*d^2-a*c*e := by ring
+ theorem toeplitz_three_full_nonneg (a b c d e : ℝ)
+    (ha : 0 ≤ a) (h : 0 ≤ c^3-2*b*c*d+b^2*e)
+    (ht : c*e ≤ d^2) :
+    0 ≤ c^3-2*b*c*d+b^2*e+a*d^2-a*c*e := by
+  have hm := mul_nonneg ha (sub_nonneg.mpr ht)
+  nlinarith only [h, hm]
+end ATK.XiTP
