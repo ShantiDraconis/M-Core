@@ -334,3 +334,11 @@ namespace ATK.XiTP
   rw [toeplitz_three_matrix_det]
   exact toeplitz_three_full_nonneg a b c d e ha h ht
 end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem toeplitz_three_condensation (a b c d e : ℝ) :
+    c * Matrix.det (!![c, b, a; d, c, b; e, d, c] : Matrix (Fin 3) (Fin 3) ℝ) =
+      (c^2-b*d)^2-(b^2-a*c)*(d^2-c*e) := by
+  rw [toeplitz_three_matrix_det]
+  ring
+end ATK.XiTP
