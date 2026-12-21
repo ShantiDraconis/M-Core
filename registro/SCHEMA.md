@@ -22,6 +22,7 @@ python3 -I atk-kernel/mcnf/registro_unico.py --composicao atk-kernel/mcnf/execuc
 | `DECISION_REGISTRY.json` | decisões de método do dono do projeto | à mão |
 | `AGENT_HANDOFF.json` | onde cada agente parou e o próximo passo | à mão / agentes |
 | `PROVENANCE_RH.json` | rota do grh-lean (referência) → passo interno equivalente, com blob, commit e data | à mão, SHAs conferidos |
+| `EIXOS.json` | 8 eixos de coexistência (7 linhas + Poincaré): camada clássica, camada de coexistência com refutação interna e classe numérica de refutação, ponto exato e critério de resolução | gerado por `atk-kernel/mcnf/eixos.py` |
 | `ATRITO.json` | camada do atrito (eixo C, lote 003): tabelas dos operadores, leis, não trivialidade, atrito por obrigação e lemas candidatos | gerado por `atk-kernel/mcnf/atrito.py` |
 | `RAILWAY_BUILDS_BRUTOS.json` | linhas `Built ATK.X` dos logs do Railway (30 dias), por implantação, serviço e commit | lido dos logs, sem edição |
 | `RAILWAY_KERNEL_EVIDENCE.json` | por módulo: `COMPILADO_NO_KERNEL` quando o build vale para a fonte atual (pins, fonte e fecho de imports idênticos), e a lista do delta já compilada | gerado por `atk-kernel/mcnf/evidencia_railway.py` |
