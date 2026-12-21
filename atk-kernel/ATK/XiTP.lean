@@ -287,3 +287,12 @@ namespace ATK.XiTP
     have hm : 0 ≤ b*(b^3-2*a*b*c+a^2*d) := by nlinarith only [h, hp]
     exact nonneg_of_mul_nonneg_right hm hb
 end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem minor_ratio_deficit_identity (r s : ℝ) :
+    1-2*r+r^2*s = (1-r)^2-r^2*(1-s) := by ring
+ theorem minor_ratio_deficit_iff (r s : ℝ) :
+    0 ≤ 1-2*r+r^2*s ↔ r^2*(1-s) ≤ (1-r)^2 := by
+  rw [minor_ratio_deficit_identity]
+  exact sub_nonneg
+end ATK.XiTP
