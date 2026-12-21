@@ -376,3 +376,15 @@ namespace ATK.XiTP
   rw [toeplitz_three_matrix_det]
   norm_num
 end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem toeplitz_three_strong_gap_pos (a b c d e : ℝ)
+    (ha : 0 ≤ a) (hb : 0 < b) (hc : 0 ≤ c) (he : 0 < e)
+    (hg : 2*b*d ≤ c^2) (ht : c*e ≤ d^2) :
+    0 < Matrix.det (!![c, b, a; d, c, b; e, d, c] : Matrix (Fin 3) (Fin 3) ℝ) := by
+  rw [toeplitz_three_matrix_det]
+  have h1 := mul_nonneg hc (sub_nonneg.mpr hg)
+  have h2 := mul_pos (pow_pos hb 2) he
+  have h3 := mul_nonneg ha (sub_nonneg.mpr ht)
+  nlinarith only [h1, h2, h3]
+end ATK.XiTP
