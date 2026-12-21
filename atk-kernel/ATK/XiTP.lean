@@ -356,3 +356,13 @@ namespace ATK.XiTP
     have hm : 0 ≤ c * Matrix.det (!![c, b, a; d, c, b; e, d, c] : Matrix (Fin 3) (Fin 3) ℝ) := by linarith only [h, hp]
     exact nonneg_of_mul_nonneg_right hm hc
 end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem logconcavity_not_sufficient_three :
+    ∃ a b c d e : ℝ, 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ 0 < e ∧
+      a*c ≤ b^2 ∧ b*d ≤ c^2 ∧ c*e ≤ d^2 ∧
+      Matrix.det (!![c, b, a; d, c, b; e, d, c] : Matrix (Fin 3) (Fin 3) ℝ) < 0 := by
+  refine ⟨1, 3, 6, 12, 12, ?_⟩
+  rw [toeplitz_three_matrix_det]
+  norm_num
+end ATK.XiTP
