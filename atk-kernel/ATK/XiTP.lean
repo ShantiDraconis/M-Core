@@ -253,3 +253,138 @@ end ATK.XiTP
 #print axioms ATK.XiTP.ev_aXi
 #print axioms ATK.XiTP.rh_de_tn
 #print axioms ATK.XiTP.rh_de_menores
+
+namespace ATK.XiTP
+
+/-- Exact cubic polynomial for the contiguous third Toeplitz minor. -/
+theorem contiguous_minor_three_polynomial (a b c d : ℝ) :
+    b * (b*b-a*c) - a*(c*b-a*d) = b^3-2*a*b*c+a^2*d := by ring
+
+end ATK.XiTP
+
+namespace ATK.XiTP
+
+ theorem minor_three_pos_of_gap (a b c d : ℝ)
+    (ha : 0 < a) (hb : 0 < b) (hd : 0 < d)
+    (hgap : 2*a*c ≤ b^2) : 0 < b^3-2*a*b*c+a^2*d := by
+  have h₁ : 0 ≤ b * (b^2-2*a*c) := mul_nonneg (le_of_lt hb) (sub_nonneg.mpr hgap)
+  have h₂ : 0 < a^2*d := mul_pos (pow_pos ha 2) hd
+  nlinarith only [h₁, h₂]
+
+end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem minor_three_square_identity (a b c d : ℝ) :
+    b*(b^3-2*a*b*c+a^2*d) = (b^2-a*c)^2+a^2*(b*d-c^2) := by ring
+ theorem minor_three_nonneg_iff (a b c d : ℝ) (hb : 0 < b) :
+    0 ≤ b^3-2*a*b*c+a^2*d ↔ a^2*(c^2-b*d) ≤ (b^2-a*c)^2 := by
+  have h := minor_three_square_identity a b c d
+  constructor
+  · intro hp
+    have hm := mul_nonneg (le_of_lt hb) hp
+    nlinarith only [h, hm]
+  · intro hp
+    have hm : 0 ≤ b*(b^3-2*a*b*c+a^2*d) := by nlinarith only [h, hp]
+    exact nonneg_of_mul_nonneg_right hm hb
+end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem minor_ratio_deficit_identity (r s : ℝ) :
+    1-2*r+r^2*s = (1-r)^2-r^2*(1-s) := by ring
+ theorem minor_ratio_deficit_iff (r s : ℝ) :
+    0 ≤ 1-2*r+r^2*s ↔ r^2*(1-s) ≤ (1-r)^2 := by
+  rw [minor_ratio_deficit_identity]
+  exact sub_nonneg
+end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem toeplitz_three_full_expansion (a b c d e : ℝ) :
+    c*(c*c-b*d)-b*(d*c-b*e)+a*(d*d-c*e) =
+      c^3-2*b*c*d+b^2*e+a*d^2-a*c*e := by ring
+ theorem toeplitz_three_full_nonneg (a b c d e : ℝ)
+    (ha : 0 ≤ a) (h : 0 ≤ c^3-2*b*c*d+b^2*e)
+    (ht : c*e ≤ d^2) :
+    0 ≤ c^3-2*b*c*d+b^2*e+a*d^2-a*c*e := by
+  have hm := mul_nonneg ha (sub_nonneg.mpr ht)
+  nlinarith only [h, hm]
+end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem toeplitz_three_normalized_identity (u v w : ℝ) :
+    1-2*v+v^2*w+u*v^2-u*v^2*w = (1-v)^2-v^2*(1-u)*(1-w) := by ring
+ theorem toeplitz_three_normalized_nonneg_iff (u v w : ℝ) :
+    0 ≤ 1-2*v+v^2*w+u*v^2-u*v^2*w ↔ v^2*(1-u)*(1-w) ≤ (1-v)^2 := by
+  rw [toeplitz_three_normalized_identity]
+  exact sub_nonneg
+end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem toeplitz_three_matrix_det (a b c d e : ℝ) :
+    Matrix.det (!![c, b, a; d, c, b; e, d, c] : Matrix (Fin 3) (Fin 3) ℝ) =
+      c^3-2*b*c*d+b^2*e+a*d^2-a*c*e := by
+  rw [Matrix.det_fin_three]
+  simp <;> ring
+end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem toeplitz_three_matrix_nonneg (a b c d e : ℝ)
+    (ha : 0 ≤ a) (h : 0 ≤ c^3-2*b*c*d+b^2*e)
+    (ht : c*e ≤ d^2) :
+    0 ≤ Matrix.det (!![c, b, a; d, c, b; e, d, c] : Matrix (Fin 3) (Fin 3) ℝ) := by
+  rw [toeplitz_three_matrix_det]
+  exact toeplitz_three_full_nonneg a b c d e ha h ht
+end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem toeplitz_three_condensation (a b c d e : ℝ) :
+    c * Matrix.det (!![c, b, a; d, c, b; e, d, c] : Matrix (Fin 3) (Fin 3) ℝ) =
+      (c^2-b*d)^2-(b^2-a*c)*(d^2-c*e) := by
+  rw [toeplitz_three_matrix_det]
+  ring
+end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem toeplitz_three_condensation_iff (a b c d e : ℝ) (hc : 0 < c) :
+    0 ≤ Matrix.det (!![c, b, a; d, c, b; e, d, c] : Matrix (Fin 3) (Fin 3) ℝ) ↔
+      (b^2-a*c)*(d^2-c*e) ≤ (c^2-b*d)^2 := by
+  have h := toeplitz_three_condensation a b c d e
+  constructor
+  · intro hp
+    have hm := mul_nonneg (le_of_lt hc) hp
+    linarith only [h, hm]
+  · intro hp
+    have hm : 0 ≤ c * Matrix.det (!![c, b, a; d, c, b; e, d, c] : Matrix (Fin 3) (Fin 3) ℝ) := by linarith only [h, hp]
+    exact nonneg_of_mul_nonneg_right hm hc
+end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem logconcavity_not_sufficient_three :
+    ∃ a b c d e : ℝ, 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ 0 < e ∧
+      a*c ≤ b^2 ∧ b*d ≤ c^2 ∧ c*e ≤ d^2 ∧
+      Matrix.det (!![c, b, a; d, c, b; e, d, c] : Matrix (Fin 3) (Fin 3) ℝ) < 0 := by
+  refine ⟨1, 3, 6, 12, 12, ?_⟩
+  rw [toeplitz_three_matrix_det]
+  norm_num
+end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem strict_logconcavity_not_sufficient_three :
+    ∃ a b c d e : ℝ, 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ 0 < e ∧
+      a*c < b^2 ∧ b*d < c^2 ∧ c*e < d^2 ∧
+      Matrix.det (!![c, b, a; d, c, b; e, d, c] : Matrix (Fin 3) (Fin 3) ℝ) < 0 := by
+  refine ⟨1, 4, 8, 15, 20, ?_⟩
+  rw [toeplitz_three_matrix_det]
+  norm_num
+end ATK.XiTP
+
+namespace ATK.XiTP
+ theorem toeplitz_three_strong_gap_pos (a b c d e : ℝ)
+    (ha : 0 ≤ a) (hb : 0 < b) (hc : 0 ≤ c) (he : 0 < e)
+    (hg : 2*b*d ≤ c^2) (ht : c*e ≤ d^2) :
+    0 < Matrix.det (!![c, b, a; d, c, b; e, d, c] : Matrix (Fin 3) (Fin 3) ℝ) := by
+  rw [toeplitz_three_matrix_det]
+  have h1 := mul_nonneg hc (sub_nonneg.mpr hg)
+  have h2 := mul_pos (pow_pos hb 2) he
+  have h3 := mul_nonneg ha (sub_nonneg.mpr ht)
+  nlinarith only [h1, h2, h3]
+end ATK.XiTP

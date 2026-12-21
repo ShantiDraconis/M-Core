@@ -6,14 +6,36 @@ export MCORE_STATE_DIR="${MCORE_STATE_DIR:-/data/agentes}"
 export MCORE_WORKER="${MCORE_WORKER:-$PWD/atk-kernel/mcnf/worker_ia.mjs}"
 export MCORE_VERIFY="${MCORE_VERIFY:-1}"
 if [ "$MCORE_VERIFY" = 1 ] && [ -z "${MCORE_LEAN_CMD:-}" ]; then
-  if (cd atk-kernel && lean --version && lake exe cache get); then
+  # HTTP/2 Git failures are transient; bound retry time and preserve existing Git config.
+  prepara_kernel() (
+    cd atk-kernel
+    lean --version || exit 1
+    limite="${MCORE_KERNEL_PREP_TIMEOUT:-240}"
+    timeout "${limite}s" lake exe cache get && exit 0
+    n="${GIT_CONFIG_COUNT:-0}"
+    case "$n" in ''|*[!0-9]*) n=0;; esac
+    for tentativa in 2 3; do
+      echo "SHANTI_KERNEL_RETRY tentativa=$tentativa http=1.1" >&2
+      sleep 3
+      env "GIT_CONFIG_KEY_$n=http.version" "GIT_CONFIG_VALUE_$n=HTTP/1.1" GIT_CONFIG_COUNT="$((n+1))" \
+        timeout "${limite}s" lake exe cache get && exit 0
+    done
+    exit 1
+  )
+  if prepara_kernel; then
     echo "SHANTI_AGENTES_KERNEL_PRONTO"
   else
     echo "SHANTI_AGENTES_KERNEL_INDISPONIVEL: respostas ficam sem verificação" >&2
     export MCORE_VERIFY=0
   fi
 fi
-mkdir -p "$MCORE_STATE_DIR"
+mkdir -p "$MCORE_STATE_DIR/registro"
+export MCORE_DIRECT_REPORT="$MCORE_STATE_DIR/registro/direct-terminal-$(date -u +%Y%m%dT%H%M%SZ)-$.json"
+# Direct route is independent of director history and manual auxiliary batches.
+direto_indisponivel=""
+[ "$MCORE_VERIFY" = 1 ] && [ -z "${MCORE_LEAN_CMD:-}" ] || direto_indisponivel="--kernel-unavailable"
+python3 atk-kernel/scripts/direct_terminal.py --root atk-kernel --output "$MCORE_DIRECT_REPORT" \
+  --timeout "${MCORE_DIRECT_TIMEOUT:-180}" $direto_indisponivel || echo "SHANTI_DIRECT_TERMINAL_FALHOU"
 # Orquestrador único: o diretor roda aqui mesmo (todas as branches, histórico, evidências e extração do censo),
 # e as evidências por obrigação vão dentro de cada pacote dos agentes.
 if [ "${MCORE_DIRETOR_INLINE:-0}" = 1 ]; then
@@ -29,12 +51,16 @@ if [ "$MCORE_VERIFY" = 1 ] && [ -d atk-kernel/mcnf/trabalho ]; then
     nome=$(basename "$lote"); dest="$MCORE_STATE_DIR/manual/$nome"
     rm -rf "$dest"; mkdir -p "$dest"; cp "$lote"*.json "$dest"/
     echo "SHANTI_LOTE_MANUAL $nome $(node atk-kernel/mcnf/verificar_lean.mjs "$dest")"
+    # Motivo de cada falha no log (sem isso só o resumo aparece e a correção fica às cegas).
+    node -e 'const v=require(require("path").resolve(process.argv[1]));for(const r of v.resultados||[])if(r.estado!=="KERNEL_OK")console.log("SHANTI_LOTE_FALHA "+JSON.stringify({lote:process.argv[2],job:r.job,estado:r.estado,motivo:String(r.motivo||"").slice(0,600)}))' "$dest/verificacao.json" "$nome" 2>/dev/null || true
   done
 fi
 # OPEN_MATH e CLOSED_MATH como vetores que convergem (lógico, quantitativo, residual), com histórico por execução.
 python3 atk-kernel/mcnf/convergencia.py --obrigacoes atk-kernel/scripts/obligations.json --portoes atk-kernel/scripts/terminal_gates.json \
   --arquiteto "$(ls -1t "$MCORE_STATE_DIR"/diretor/arquiteto-*.json 2>/dev/null | head -1)" \
   --censo "$MCORE_STATE_DIR/censo/catalogo.json" --historico "$MCORE_STATE_DIR/convergencia.json" || echo "SHANTI_CONVERGENCIA_FALHOU"
+python3 atk-kernel/mcnf/resolucao.py "$MCORE_STATE_DIR/registro/RESOLUCAO_100.json" || echo "SHANTI_RESOLUCAO_FALHOU"
+python3 atk-kernel/mcnf/evidencia_fde.py "$MCORE_STATE_DIR/registro/EVIDENCIA_FDE.json" || echo "SHANTI_EVIDENCIA_FDE_FALHOU"
 python3 atk-kernel/mcnf/registro.py "$MCORE_STATE_DIR" --historico --etapa=antes_do_censo || echo "SHANTI_REGISTRO_FALHOU"
 # Censo por último (cauda longa): resultados dos lotes e da convergência já saíram e estão gravados.
 # Censo: compila no kernel os próximos MCORE_CENSO_POR_CICLO arquivos .lean e atualiza o catálogo V/F/C/N.
