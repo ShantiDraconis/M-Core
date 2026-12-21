@@ -28,8 +28,16 @@ function evidenciasDo(job){
   return {id,status:o.status,enunciado:o.enunciado,relatorio:o.relatorio,lacuna:o.lacuna,por_tipo:o.por_tipo,
    evidencias:o.evidencias.filter(e=>!e.externa).slice(0,n).map(e=>({repo:e.repo,caminho:e.caminho,tipo:e.tipo,trecho:e.trecho.slice(0,240)}))};};
  const pecas=EVID.por_linha?.[job.line];
- if(pecas)return {linha:job.line,pecas:pecas.map(id=>resumo(id,8))};
- return {lacunas:Object.keys(EVID.obrigacoes).filter(id=>EVID.obrigacoes[id].lacuna).map(id=>resumo(id,2))};
+ if(pecas){
+  const alvo=new Set(pecas);
+  const transversais=Object.entries(EVID.por_linha||{}).filter(([linha])=>linha!==job.line).map(([linha,ids])=>{
+   const candidatos=ids.filter(id=>!alvo.has(id)&&EVID.obrigacoes[id]?.problema!==job.line)
+    .flatMap(id=>{const o=EVID.obrigacoes[id];return (o?.evidencias||[]).filter(e=>!e.externa&&e.tipo==='cita_prova_kernel'&&e.axiomas_padrao===true).slice(0,1).map(e=>({id,linha,status:o.status,repo:e.repo,caminho:e.caminho,blob:e.blob,trecho:e.trecho.slice(0,240),estado:'PISTA_REQUER_VERIFICACAO'}));});
+   return {linha,candidatos:candidatos.slice(0,2)};
+  });
+  return {linha:job.line,pecas:pecas.map(id=>resumo(id,8)),cirurgia_transversal:{versao:1,alvo:job.line,proibido_usar_alvo_como_premissa:true,outras_linhas:transversais,leis_universais:'registro/UNIVERSAL_FORMALISM_INDEX.json',nota:'Cada pista requer prova, independência e transporte; não constitui certificado.'}};
+ }
+ return {cirurgia_transversal:{versao:1,alvo:'selecionar uma linha antes de provar',proibido_usar_alvo_como_premissa:true,leis_universais:'registro/UNIVERSAL_FORMALISM_INDEX.json'},lacunas:Object.keys(EVID.obrigacoes).filter(id=>EVID.obrigacoes[id].lacuna).map(id=>resumo(id,2))};
 }
 function buildDispatch(roles,workload,source){
  const ids=new Set();const tasks=workload.tasks,lanes=["RH","Beal","NS","PNP","Hodge","BSD","YM"];
