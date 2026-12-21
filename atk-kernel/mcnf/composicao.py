@@ -205,7 +205,9 @@ def analisar(repos):
                 abertas_freq[a["premissa"]] = abertas_freq.get(a["premissa"], 0) + 1
         resultado[linha] = {
             "alvos_textuais": len(nos_alvo),
-            "fecha": bool(fechados), "fecha_sem_prova_externa": bool(sem_ext),
+            # MCORE_SEM_PROVA_EXTERNA=1: prova externa (fora do ShantiDraconis) não fecha linha; fica como peça.
+            "fecha": bool(sem_ext) if os.environ.get("MCORE_SEM_PROVA_EXTERNA") == "1" else bool(fechados),
+            "fecha_com_prova_externa": bool(fechados), "fecha_sem_prova_externa": bool(sem_ext),
             "cadeias": [arvore(n, est, regras, cru, set()) for n in (sem_ext or fechados)[:3]],
             "pecas_estabelecidas": [{"alvo": cru.get(n, n), "papel": sorted(p for l, p in alvos[n] if l == linha),
                                      "externa": est[n]["externa"]} for n in pecas],
