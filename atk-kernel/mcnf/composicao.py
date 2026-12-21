@@ -168,7 +168,26 @@ def contexto_por_ramo(textos):
             for n, qs in nomes.get(sha, {}).items():
                 defs.setdefault(n, set()).update((q, sha) for q in qs)
         defs = {n: tuple(sorted(v)) for n, v in defs.items()}
-        memo = {}
+        memo, chave_de = {}, {}
+
+        def fecho(sha, pilha=()):
+            """id do fecho de imports de `sha` neste ramo (internado em FECHOS: id -> frozenset de blobs)."""
+            if sha in chave_de:
+                return chave_de[sha]
+            if sha in pilha:
+                return None
+            filhos = []
+            for m in imps.get(sha, ()):
+                for d in sufixos.get(m.replace(".", "/") + ".lean", ()):
+                    f = fecho(d, pilha + (sha,))
+                    if f is not None:
+                        filhos.append(f)
+            k = (sha, tuple(sorted(set(filhos))))
+            if k not in FECHO_ID:
+                FECHO_ID[k] = len(FECHOS)
+                FECHOS.append(frozenset({sha}).union(*(FECHOS[f] for f in k[1])))
+            chave_de[sha] = FECHO_ID[k]
+            return chave_de[sha]
 
         def visita(sha, pilha=()):
             if sha in memo:
@@ -186,11 +205,15 @@ def contexto_por_ramo(textos):
             return r
 
         for caminho, sha in mapa.items():
-            out[(repo, ramo, sha)] = (visita(sha), defs, caminho)
+            out[(repo, ramo, sha)] = (visita(sha), defs, caminho, FECHOS[fecho(sha)])
     return out
 
 
-QUALIF = re.compile(r"[^\W\d][\w'.]*[\w']")
+# fechos de import internados entre ramos: o mesmo arquivo com os mesmos imports resolvidos tem o mesmo fecho
+FECHOS, FECHO_ID = [], {}
+
+
+QUALIF = re.compile(r"[^\W\d][\w']*(?:\.[^\W\d][\w']*)*")
 
 
 def chave(n, defs_usadas, ns="", raw=None):
@@ -203,6 +226,8 @@ def chave(n, defs_usadas, ns="", raw=None):
         if curto not in defs_usadas:
             continue
         cand = [(q, sha) for q, sha in defs_usadas[curto] if q == tok or q.endswith("." + tok)]
+        if not cand and "." in tok:
+            continue  # nome qualificado que não é de nenhuma definição visível: é de biblioteca (global)
         comps.add(",".join(f"{q}@{sha[:7]}" for q, sha in resolver(cand or defs_usadas[curto], ns)))
     if not comps:
         return n
@@ -240,8 +265,9 @@ def coletar(repos):
         usados = {i.split(".")[-1] for i in QUALIF.findall(" ".join(b + " " + t for _, b, t, _ in decls))} | \
             set(IDENT.findall(" ".join(b + " " + t for _, b, t, _ in decls)))
         contextos = {}
-        for repo, ramo, (ext_ramo, defs, caminho) in ocorr.get(sha, []):
-            visiveis = {i: defs[i] for i in usados if i in defs}
+        for repo, ramo, (ext_ramo, defs, caminho, alcance) in ocorr.get(sha, []):
+            # só definições do próprio arquivo e do seu fecho de imports neste ramo são visíveis
+            visiveis = {i: v for i in usados if i in defs for v in [tuple(x for x in defs[i] if x[1] in alcance)] if v}
             k = (ext_ramo, tuple(sorted(visiveis.items())))
             contextos.setdefault(k, (repo, ramo, caminho, visiveis, ext_ramo))
         ESTATISTICA["contextos_de_definicao"] += len(contextos)

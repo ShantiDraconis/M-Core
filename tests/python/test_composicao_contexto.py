@@ -66,3 +66,18 @@ def test_import_de_pacote_fora_do_ramo_e_externo(tmp_path):
     f = compor(a)
     assert f["por_linha"]["RH"]["fecha_sem_prova_externa"] is False
     assert f["por_linha"]["RH"]["fecha_com_prova_externa"] is True
+
+
+def test_nome_de_uma_letra_qualificado_ou_nao(tmp_path):
+    texto = ("namespace Demo\ndef P : Prop := True\ntheorem p : P := trivial\n"
+             "theorem rh_de_P (h : Demo.P) : RiemannHypothesis := sorry_free_placeholder h\nend Demo\n")
+    f = compor(repo(tmp_path, "e", {"Demo.lean": texto.replace("sorry_free_placeholder h", "absurd h id")}))
+    assert f["por_linha"]["RH"]["fecha_sem_prova_externa"] is True
+
+
+def test_definicao_nao_importada_nao_entra_no_contexto(tmp_path):
+    a = repo(tmp_path, "f", {"Fato.lean": "theorem dois_primo : Nat.Prime 2 := Nat.prime_two\n",
+                             "Solto.lean": "namespace Unused\ndef Prime (n : Nat) : Prop := True\nend Unused\n"})
+    b = repo(tmp_path, "g", {"Usa.lean": "theorem rh_de_primo (h : Nat.Prime 2) : RiemannHypothesis := absurd h id\n"})
+    f = compor(a, b)
+    assert f["por_linha"]["RH"]["fecha_sem_prova_externa"] is True
