@@ -1,0 +1,214 @@
+{
+ "atualizado": "2026-12-21",
+ "regra": "uma tarefa só sai da fila com resultado verificado no kernel (KERNEL_OK com #print axioms padrão) ou com bloqueio registrado",
+ "fila": [
+  {
+   "id": "Q1",
+   "tarefa": "Compilar MC04 e MC06 (Mathlib) no Railway e corrigir nomes se falharem",
+   "depende": [],
+   "estado": "em execução (ciclo 02:38)",
+   "dono": "Railway agentes"
+  },
+  {
+   "id": "Q2",
+   "tarefa": "Merge do #216 (composição que fabricava False) e novo ciclo",
+   "depende": [
+    "Q1"
+   ],
+   "estado": "aprovado pelo usuário ('avançar'); espera o ciclo terminar",
+   "dono": "Claude"
+  },
+  {
+   "id": "Q3",
+   "tarefa": "Pré-compilar ATK na imagem Docker (hoje ~25 min de lake build por ciclo)",
+   "depende": [],
+   "estado": "proposto",
+   "dono": "Claude"
+  },
+  {
+   "id": "Q4",
+   "tarefa": "Agente C (reconstrução independente): todo KERNEL_OK gera tarefa de prova independente por outro provedor",
+   "depende": [
+    "B1"
+   ],
+   "estado": "proposto",
+   "dono": "Claude"
+  },
+  {
+   "id": "L-O1",
+   "tarefa": "Provar ou refutar RH.produtor (RH: nenhum zero não trivial fora da reta crítica)",
+   "direcoes": [
+    "prova",
+    "refutacao"
+   ],
+   "depende": [
+    "B1"
+   ],
+   "estado": "aberta",
+   "dono": "agentes de IA + kernel"
+  },
+  {
+   "id": "L-O2",
+   "tarefa": "Provar ou refutar Beal.produtor (Beal: exclusão do resíduo de descida)",
+   "direcoes": [
+    "prova",
+    "refutacao"
+   ],
+   "depende": [
+    "B1"
+   ],
+   "estado": "aberta",
+   "dono": "agentes de IA + kernel"
+  },
+  {
+   "id": "L-B3",
+   "tarefa": "Formalizar NS.ponteB3 modeloNS (Leray: critério de explosão)",
+   "direcoes": [
+    "formalizacao"
+   ],
+   "depende": [
+    "B1"
+   ],
+   "estado": "aberta",
+   "dono": "agentes de IA + kernel"
+  },
+  {
+   "id": "L-O3",
+   "tarefa": "Provar ou refutar NS.produtorO3 modeloNS (NS: cota a priori de enstrofia)",
+   "direcoes": [
+    "prova",
+    "refutacao"
+   ],
+   "depende": [
+    "B1"
+   ],
+   "estado": "aberta",
+   "dono": "agentes de IA + kernel"
+  },
+  {
+   "id": "L-O4",
+   "tarefa": "Provar ou refutar PNP.produtorO4 modeloPNP SAT (SAT ∉ P sobre as máquinas da Mathlib)",
+   "direcoes": [
+    "prova",
+    "refutacao"
+   ],
+   "depende": [
+    "B1"
+   ],
+   "estado": "aberta",
+   "dono": "agentes de IA + kernel"
+  },
+  {
+   "id": "L-Mmod",
+   "tarefa": "Formalizar LigacaoBSD.Modularidade (Wiles, Taylor–Wiles, BCDT)",
+   "direcoes": [
+    "formalizacao"
+   ],
+   "depende": [
+    "B1"
+   ],
+   "estado": "aberta",
+   "dono": "agentes de IA + kernel"
+  },
+  {
+   "id": "L-MW",
+   "tarefa": "Formalizar LigacaoBSD.MordellWeil (Mordell–Weil)",
+   "direcoes": [
+    "formalizacao"
+   ],
+   "depende": [
+    "B1"
+   ],
+   "estado": "aberta",
+   "dono": "agentes de IA + kernel"
+  },
+  {
+   "id": "L-B6",
+   "tarefa": "Formalizar BSD.ponteB6 modeloCompleto (Gross–Zagier–Kolyvagin)",
+   "direcoes": [
+    "formalizacao"
+   ],
+   "depende": [
+    "B1"
+   ],
+   "estado": "aberta",
+   "dono": "agentes de IA + kernel"
+  },
+  {
+   "id": "L-O6",
+   "tarefa": "Provar ou refutar BSD.produtorO6 modeloCompleto (BSD para posto ≥ 2)",
+   "direcoes": [
+    "prova",
+    "refutacao"
+   ],
+   "depende": [
+    "B1"
+   ],
+   "estado": "aberta",
+   "dono": "agentes de IA + kernel"
+  },
+  {
+   "id": "L-O7",
+   "tarefa": "Provar ou refutar BSD.produtorO7 modeloCompleto (BSD: fórmula refinada)",
+   "direcoes": [
+    "prova",
+    "refutacao"
+   ],
+   "depende": [
+    "B1"
+   ],
+   "estado": "aberta",
+   "dono": "agentes de IA + kernel"
+  },
+  {
+   "id": "L-B5",
+   "tarefa": "Formalizar Hodge.ponteB5 H (Hodge: Lefschetz)",
+   "direcoes": [
+    "formalizacao"
+   ],
+   "depende": [
+    "B1"
+   ],
+   "estado": "aberta",
+   "dono": "agentes de IA + kernel"
+  },
+  {
+   "id": "L-O5",
+   "tarefa": "Provar ou refutar Hodge.produtorO5 H (Hodge: codimensão intermediária)",
+   "direcoes": [
+    "prova",
+    "refutacao"
+   ],
+   "depende": [
+    "B1"
+   ],
+   "estado": "aberta",
+   "dono": "agentes de IA + kernel"
+  },
+  {
+   "id": "L-B7",
+   "tarefa": "Formalizar YM.ponteB7 Y (Osterwalder–Schrader)",
+   "direcoes": [
+    "formalizacao"
+   ],
+   "depende": [
+    "B1"
+   ],
+   "estado": "aberta",
+   "dono": "agentes de IA + kernel"
+  },
+  {
+   "id": "L-O8",
+   "tarefa": "Provar ou refutar YM.produtorO8 Y (YM: construção 4D com gap)",
+   "direcoes": [
+    "prova",
+    "refutacao"
+   ],
+   "depende": [
+    "B1"
+   ],
+   "estado": "aberta",
+   "dono": "agentes de IA + kernel"
+  }
+ ]
+}
