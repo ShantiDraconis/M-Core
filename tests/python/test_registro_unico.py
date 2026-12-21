@@ -1,0 +1,72 @@
+"""registro/: sem NULL, só estados permitidos, VERIFIED só com resultado de kernel."""
+import json
+import os
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+REG = os.path.join(RAIZ, "registro")
+
+
+def carregar(n):
+    return json.load(open(os.path.join(REG, n), encoding="utf-8"))
+
+
+def nulos(x, onde=""):
+    if x is None:
+        return [onde]
+    if isinstance(x, dict):
+        return [p for k, v in x.items() for p in nulos(v, f"{onde}.{k}")]
+    if isinstance(x, list):
+        return [p for i, v in enumerate(x) for p in nulos(v, f"{onde}[{i}]")]
+    return []
+
+
+def test_sem_nulos():
+    for n in os.listdir(REG):
+        if n.endswith(".json"):
+            assert nulos(carregar(n), n) == []
+
+
+def test_estados_e_kernel():
+    g = carregar("GLOBAL_STATE.json")
+    permitidos = set(g["estados_permitidos"])
+    for o in g["obrigacoes"].values():
+        assert o["estado"] in permitidos
+        if o["estado"] in ("VERIFIED", "CLOSED_MATH"):
+            assert any(e["designado"] and e["resultado_kernel"] == "OK" and e["axiomas_padrao"]
+                       and e["fonte_inalterada"] and not e["fecho_alterado_ou_nao_auditado"]
+                       for e in o["evidencia_kernel"])
+        assert o["CertValid"] == (o["estado"] in ("VERIFIED", "CLOSED_MATH"))
+    assert g["FINAL_ROOT"]["CLOSED_MATH"]["estado"] != "CLOSED_MATH" or g["FINAL_ROOT"]["CLOSED_MATH"]["portao_existe"]
+    v = g["FINAL_ROOT"]["condicoes_VERIFIED_INDEX"]
+    assert len(v) == 7
+
+
+def test_evidencia_railway_sem_nulos_e_separada_de_verified():
+    for n in ("RAILWAY_BUILDS_BRUTOS.json", "RAILWAY_KERNEL_EVIDENCE.json"):
+        assert not nulos(carregar(n)), n
+    ev = carregar("RAILWAY_KERNEL_EVIDENCE.json")
+    estados = {i["estado"] for i in ev["modulos"]}
+    assert "VERIFIED" not in estados and "CLOSED_MATH" not in estados
+    for i in ev["modulos"]:
+        if i["estado"] == "COMPILADO_NO_KERNEL":
+            assert i["evidencia"]["commit"] and i["evidencia"]["implantacao"]
+
+
+def test_unir_preserva_registro_do_ciclo_sem_nulos():
+    import sys
+    sys.path.insert(0, os.path.join(RAIZ, "atk-kernel", "mcnf"))
+    import registro_unico as R
+    novo = {"schema": "mcore.registro.v1/estado", "FINAL_ROOT": {"tipo": "V2", "estado": "OPEN_MATH"},
+            "lacunas_ClosedMathReal": [{"campo": "rh", "obrigacao": "O1m", "estado": "OPEN_MATH"}],
+            "itens": [{"x": 1}], "regra": "kernel"}
+    ciclo = {"atualizado": "2026-12-21", "FINAL_ROOT": {"tipo": "espelho", "testemunha_construida": False},
+             "auditor_kernel": {"FINAL_ROOT": None}, "lacunas": [{"id": "O1", "campo": "rh", "V/F/C/N": [0, 0, 0, 100]}],
+             "itens": [{"id": "E1"}], "regra": "reprodutível"}
+    u = R.unir(novo, ciclo)
+    R.sem_nulos(u, "u")
+    assert u["FINAL_ROOT"]["tipo"] == "V2" and u["FINAL_ROOT"]["tipo_espelho_ATK"] == "espelho"
+    assert u["FINAL_ROOT"]["testemunha_construida"] is False and u["atualizado"] == "2026-12-21"
+    assert u["auditor_kernel"]["FINAL_ROOT"] == "OPEN_MATH" and u["regra_ciclo"] == "reprodutível"
+    assert u["lacunas"][0]["estado"] == "OPEN_MATH" and u["lacunas"][0]["V/F/C/N"] == [0, 0, 0, 100]
+    assert {"x": 1} in u["itens"] and any(i.get("id") == "E1" for i in u["itens"])
+    assert R.unir(novo, u) == u

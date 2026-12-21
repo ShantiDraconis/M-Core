@@ -1,0 +1,1072 @@
+{
+ "schema": "mcore.registro.v1/atrito",
+ "fonte": {
+  "lote_003": {
+   "arquivo": "atk-kernel/mcnf/trabalho/lote-003/MC05.json",
+   "blob": "edac824154b2510893f300779fb107977e7a6390"
+  },
+  "registro": {
+   "arquivo": "registro/GLOBAL_STATE.json",
+   "blob": "9d09a187f472831fd9d1cfba3acbe3a2ad50b52e"
+  }
+ },
+ "separado_do_fechamento": "esta camada não muda estado: CLOSED_MATH segue o portão do kernel",
+ "operadores": {
+  "neg": {
+   "V": "F",
+   "F": "V",
+   "Ambos": "Ambos",
+   "Nada": "Nada",
+   "I": "I"
+  },
+  "e": {
+   "V": {
+    "V": "V",
+    "F": "F",
+    "Ambos": "Ambos",
+    "Nada": "Nada",
+    "I": "I"
+   },
+   "F": {
+    "V": "F",
+    "F": "F",
+    "Ambos": "F",
+    "Nada": "F",
+    "I": "F"
+   },
+   "Ambos": {
+    "V": "Ambos",
+    "F": "F",
+    "Ambos": "Ambos",
+    "Nada": "F",
+    "I": "(1,2)"
+   },
+   "Nada": {
+    "V": "Nada",
+    "F": "F",
+    "Ambos": "F",
+    "Nada": "Nada",
+    "I": "(0,1)"
+   },
+   "I": {
+    "V": "I",
+    "F": "F",
+    "Ambos": "(1,2)",
+    "Nada": "(0,1)",
+    "I": "I"
+   }
+  },
+  "ou": {
+   "V": {
+    "V": "V",
+    "F": "V",
+    "Ambos": "V",
+    "Nada": "V",
+    "I": "V"
+   },
+   "F": {
+    "V": "V",
+    "F": "F",
+    "Ambos": "Ambos",
+    "Nada": "Nada",
+    "I": "I"
+   },
+   "Ambos": {
+    "V": "V",
+    "F": "Ambos",
+    "Ambos": "Ambos",
+    "Nada": "V",
+    "I": "(2,1)"
+   },
+   "Nada": {
+    "V": "V",
+    "F": "Nada",
+    "Ambos": "V",
+    "Nada": "Nada",
+    "I": "(1,0)"
+   },
+   "I": {
+    "V": "V",
+    "F": "I",
+    "Ambos": "(2,1)",
+    "Nada": "(1,0)",
+    "I": "I"
+   }
+  },
+  "consenso": {
+   "V": {
+    "V": "V",
+    "F": "Nada",
+    "Ambos": "V",
+    "Nada": "Nada",
+    "I": "(1,0)"
+   },
+   "F": {
+    "V": "Nada",
+    "F": "F",
+    "Ambos": "F",
+    "Nada": "Nada",
+    "I": "(0,1)"
+   },
+   "Ambos": {
+    "V": "V",
+    "F": "F",
+    "Ambos": "Ambos",
+    "Nada": "Nada",
+    "I": "I"
+   },
+   "Nada": {
+    "V": "Nada",
+    "F": "Nada",
+    "Ambos": "Nada",
+    "Nada": "Nada",
+    "I": "Nada"
+   },
+   "I": {
+    "V": "(1,0)",
+    "F": "(0,1)",
+    "Ambos": "I",
+    "Nada": "Nada",
+    "I": "I"
+   }
+  },
+  "acumulo": {
+   "V": {
+    "V": "V",
+    "F": "Ambos",
+    "Ambos": "Ambos",
+    "Nada": "V",
+    "I": "(2,1)"
+   },
+   "F": {
+    "V": "Ambos",
+    "F": "F",
+    "Ambos": "Ambos",
+    "Nada": "F",
+    "I": "(1,2)"
+   },
+   "Ambos": {
+    "V": "Ambos",
+    "F": "Ambos",
+    "Ambos": "Ambos",
+    "Nada": "Ambos",
+    "I": "Ambos"
+   },
+   "Nada": {
+    "V": "V",
+    "F": "F",
+    "Ambos": "Ambos",
+    "Nada": "Nada",
+    "I": "I"
+   },
+   "I": {
+    "V": "(2,1)",
+    "F": "(1,2)",
+    "Ambos": "Ambos",
+    "Nada": "I",
+    "I": "I"
+   }
+  },
+  "designado": {
+   "V": true,
+   "F": false,
+   "Ambos": true,
+   "Nada": false,
+   "I": false
+  },
+  "atrito": {
+   "V": [
+    -2,
+    2
+   ],
+   "F": [
+    2,
+    -2
+   ],
+   "Ambos": [
+    0,
+    0
+   ],
+   "Nada": [
+    0,
+    0
+   ],
+   "I": [
+    0,
+    0
+   ]
+  },
+  "eixo": {
+   "V": false,
+   "F": false,
+   "Ambos": true,
+   "Nada": true,
+   "I": true
+  }
+ },
+ "leis": [
+  {
+   "teorema": "pct_le",
+   "enunciado": "(g : Grau) : g.pct ≤ 100 := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "neg_neg",
+   "enunciado": "(x : Ev) : neg (neg x) = x := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "deMorgan_e",
+   "enunciado": "(x y : Ev) : neg (e x y) = ou (neg x) (neg y) := rfl",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "deMorgan_ou",
+   "enunciado": "(x y : Ev) : neg (ou x y) = e (neg x) (neg y) := rfl",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "neg_consenso",
+   "enunciado": "(x y : Ev) : neg (consenso x y) = consenso (neg x) (neg y) := rfl",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "e_comm",
+   "enunciado": ": ∀ x y : Ev, e x y = e y x",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "e_assoc",
+   "enunciado": ": ∀ x y z : Ev, e (e x y) z = e x (e y z)",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "absorcao",
+   "enunciado": ": ∀ x y : Ev, e x (ou x y) = x",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "e_mono_K",
+   "enunciado": ": ∀ x y z : Ev, leK x y = true → leK (e x z) (e y z) = true",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "neg_antitona_T",
+   "enunciado": ": ∀ x y : Ev, leT x y = true → leT (neg y) (neg x) = true",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "nao_explode",
+   "enunciado": ":",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "sem_terceiro_excluido",
+   "enunciado": ":",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "ofBool_e",
+   "enunciado": "(a b : Bool) : ofBool (a && b) = e (ofBool a) (ofBool b) := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "ofBool_ou",
+   "enunciado": "(a b : Bool) : ofBool (a || b) = ou (ofBool a) (ofBool b) := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "ofBool_not",
+   "enunciado": "(a : Bool) : ofBool (!a) = neg (ofBool a) := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "final_ofBool",
+   "enunciado": "(b : Bool) : final (ofBool b) = some b := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "final_some",
+   "enunciado": ": ∀ (x : Ev) (b : Bool), final x = some b → x = ofBool b",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "open_closed_convergem",
+   "enunciado": ": ∀ x : Ev, final (neg x) = (final x).map (fun b => !b)",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "encontro_iff",
+   "enunciado": ": ∀ x : Ev, neg x = x ↔ (x = Nada ∨ x = I ∨ x = Ambos)",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "encontro_sem_booleano",
+   "enunciado": ": ∀ x : Ev, neg x = x → final x = none",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "fechamento_longe_do_encontro",
+   "enunciado": ": final V = some true ∧ final (neg V) = some false ∧ neg V ≠ V := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "bool_nao_basta",
+   "enunciado": ":",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "indeterminados_distintos",
+   "enunciado": ":",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "verdadeiros_distintos",
+   "enunciado": ":",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "todos_completo",
+   "enunciado": ": ∀ x : Ev, x ∈ todos",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "tres_classes_de_tres",
+   "enunciado": ":",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "soma_100",
+   "enunciado": "(x : Ev100) :",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "reconstroi",
+   "enunciado": "(x : Ev100) :",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "v_ou_f_zero",
+   "enunciado": "(x : Ev100) : x.verdadeiro = 0 ∨ x.falso = 0 := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "zero_div_zero",
+   "enunciado": ": quociente (0 : α) 0 = indet I := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "div_zero_polo",
+   "enunciado": "(a : α) (ha : a ≠ 0) : quociente a 0 = polo a := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "nao_trunca",
+   "enunciado": "(a b : α) (h : quociente a 0 = quociente b 0) : a = b := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "R111_nada_e_tudo_em_I",
+   "enunciado": ": neg I = I ∧ (Ev.pct I).relatorio = (0, 0, 50, 50) := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "R111_forma1_refutada",
+   "enunciado": ": ¬ (final I = some true) := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "eixo_iff",
+   "enunciado": ": ∀ x : Ev, eixo x = true ↔ (x = Nada ∨ x = I ∨ x = Ambos)",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "eixo_fechado_neg",
+   "enunciado": ": ∀ x : Ev, eixo x = true → eixo (neg x) = true",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "eixo_fechado_conhecimento",
+   "enunciado": ": ∀ x y : Ev, eixo x = true → eixo y = true →",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "eixo_cadeia",
+   "enunciado": ": leK Nada I = true ∧ leK I Ambos = true := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "nascem_V_e_F",
+   "enunciado": ": ou Nada Ambos = V ∧ e Nada Ambos = F := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "V_F_fora_do_eixo",
+   "enunciado": ": eixo V = false ∧ eixo F = false := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "zero_vezes_infinito",
+   "enunciado": ": mul (val (0 : α)) infinito = indet I := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "infinito_ne_zero",
+   "enunciado": ": (infinito : NumI α) ≠ val 0 := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "qubit_V_F_I",
+   "enunciado": ": ∀ x : Ev, x.pro.toNat + x.contra.toNat = 2 ↔ (x = V ∨ x = F ∨ x = I)",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "i_quadrado",
+   "enunciado": ": mul i i = ⟨-1, 0⟩ := by decide",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "wick",
+   "enunciado": "(τ : Int) : -(mul (mul ⟨0, -1⟩ ⟨τ, 0⟩) (mul ⟨0, -1⟩ ⟨τ, 0⟩)).re = τ * τ := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "neg_e_i_vezes_conjugado",
+   "enunciado": ": ∀ x : Ev, (neg x).toZI = ZI.mul ZI.i (ZI.conj x.toZI)",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "eixo_e_reta_re_im",
+   "enunciado": ": ∀ x : Ev, eixo x = true ↔ x.toZI.re = x.toZI.im",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "troca_inverte_intervalo",
+   "enunciado": "(p c : Int) : intervaloM c p = - intervaloM p c := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "cone_de_luz_iff",
+   "enunciado": "(p c : Nat) : intervaloM p c = 0 ↔ p = c := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "neg_inverte_intervalo",
+   "enunciado": ": ∀ x : Ev, (neg x).intervalo = - x.intervalo",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "eixo_e_cone_de_luz",
+   "enunciado": ": ∀ x : Ev, eixo x = true ↔ x.intervalo = 0",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "lados_do_cone",
+   "enunciado": ": V.intervalo < 0 ∧ 0 < F.intervalo ∧",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "atrito_conserva_soma",
+   "enunciado": "(p c : Int) : (atrito p c).1 + (atrito p c).2 = 0 := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "atrito_tensao",
+   "enunciado": "(p c : Int) : (atrito p c).1 - (atrito p c).2 = -2 * (p - c) := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "atrito_parado_iff",
+   "enunciado": "(p c : Int) : atrito p c = (0, 0) ↔ p = c := by",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "meio_passo_no_eixo",
+   "enunciado": "(p c : Int) :",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "eixo_por_soma",
+   "enunciado": ": ∀ x : Ev, eixo x = true →",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "qubit_no_eixo_e_I",
+   "enunciado": ": ∀ x : Ev, x.soma = 2 → eixo x = true → x = I",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "gato_e_I",
+   "enunciado": ": qubitEv 1 1 = I := by decide",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "gato_nao_e_Ambos",
+   "enunciado": ": qubitEv 1 1 ≠ Ambos := by decide",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "bell_partes_em_I",
+   "enunciado": ": bell.parteA = I ∧ bell.parteB = I := by decide",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  },
+  {
+   "teorema": "bell_correlacao",
+   "enunciado": ": bell.p01 + bell.p10 = 0 ∧ bell.p00 + bell.p11 = 2 := by decide",
+   "estado": "VERIFICATION_REQUIRED",
+   "resultado_kernel": "sem resultado gravado em audits/auditoria_axiomas.tsv"
+  }
+ ],
+ "nao_trivialidade": {
+  "teorema": "nao_explode",
+  "presente_no_lote": true,
+  "enunciado": "¬ ∀ p q : Ev, designado (e p (neg p)) = true → designado q = true",
+  "modelos_calculados": [
+   {
+    "p": "Ambos",
+    "q": "F"
+   },
+   {
+    "p": "Ambos",
+    "q": "Nada"
+   },
+   {
+    "p": "Ambos",
+    "q": "I"
+   }
+  ],
+  "estado": "VERIFICATION_REQUIRED"
+ },
+ "por_obrigacao": {
+  "B1": {
+   "estado": "VERIFIED",
+   "vetor_pro_contra": [
+    100,
+    0
+   ],
+   "atrito": [
+    -100,
+    100
+   ],
+   "no_eixo": false,
+   "candidatos_gerados": 0,
+   "candidatos": []
+  },
+  "B2": {
+   "estado": "PROOF_REQUIRED",
+   "vetor_pro_contra": [
+    50,
+    0
+   ],
+   "atrito": [
+    -50,
+    50
+   ],
+   "no_eixo": false,
+   "candidatos_gerados": 1,
+   "candidatos": [
+    {
+     "enunciado_lean": "FermatLastTheorem",
+     "origem": {
+      "registro": "B2",
+      "referencia": "Wiles 1995; Taylor–Wiles 1995 (formalização em andamento: ImperialCollegeLondon/FLT) — FLT(3) e FLT(4) já estão na Mathlib; no lane Beal (m-core-beal atk/beal-parity-to-t59-partition-20261001, T59_beyondThree_and_residual_close_beal) a ponte necessária cai para FLT em primos > 3 — no kernel (ATK.BridgeReduction.flt_iff_primos_ge_cinco): FermatLastTheorem ⟺ FLT(p) para todo primo p ≥ 5; a ponte efetiva é só FLTPrimosGeCinco. Teorema-mestre reduzido: closedMath_of_restantes (6 pontes restantes + 8 obrigações); RH ∧ Beal sem pontes: closedMathFaithful_sem_pontes (O1 + ExclusaoResidualDescida)."
+     },
+     "estado": "PROOF_REQUIRED",
+     "tentativa_prova": [],
+     "tentativa_refutacao": []
+    }
+   ]
+  },
+  "B3": {
+   "estado": "VERIFIED",
+   "vetor_pro_contra": [
+    100,
+    0
+   ],
+   "atrito": [
+    -100,
+    100
+   ],
+   "no_eixo": false,
+   "candidatos_gerados": 0,
+   "candidatos": []
+  },
+  "B4": {
+   "estado": "VERIFIED",
+   "vetor_pro_contra": [
+    100,
+    0
+   ],
+   "atrito": [
+    -100,
+    100
+   ],
+   "no_eixo": false,
+   "candidatos_gerados": 0,
+   "candidatos": []
+  },
+  "B5": {
+   "estado": "PROOF_REQUIRED",
+   "vetor_pro_contra": [
+    50,
+    0
+   ],
+   "atrito": [
+    -50,
+    50
+   ],
+   "no_eixo": false,
+   "candidatos_gerados": 1,
+   "candidatos": [
+    {
+     "enunciado_lean": "ATK.Conditional.Hodge.KnownCases",
+     "origem": {
+      "registro": "B5",
+      "referencia": "Lefschetz (1,1) 1924; Lefschetz difícil"
+     },
+     "estado": "PROOF_REQUIRED",
+     "tentativa_prova": [],
+     "tentativa_refutacao": []
+    }
+   ]
+  },
+  "B6": {
+   "estado": "PROOF_REQUIRED",
+   "vetor_pro_contra": [
+    50,
+    0
+   ],
+   "atrito": [
+    -50,
+    50
+   ],
+   "no_eixo": false,
+   "candidatos_gerados": 1,
+   "candidatos": [
+    {
+     "enunciado_lean": "ATK.Conditional.BSD.GrossZagierKolyvagin",
+     "origem": {
+      "registro": "B6",
+      "referencia": "Gross–Zagier 1986; Kolyvagin 1988–89; Breuil–Conrad–Diamond–Taylor 2001"
+     },
+     "estado": "PROOF_REQUIRED",
+     "tentativa_prova": [],
+     "tentativa_refutacao": []
+    }
+   ]
+  },
+  "B7": {
+   "estado": "PROOF_REQUIRED",
+   "vetor_pro_contra": [
+    50,
+    0
+   ],
+   "atrito": [
+    -50,
+    50
+   ],
+   "no_eixo": false,
+   "candidatos_gerados": 1,
+   "candidatos": [
+    {
+     "enunciado_lean": "ATK.Conditional.YangMills.OSReconstruction",
+     "origem": {
+      "registro": "B7",
+      "referencia": "Osterwalder–Schrader 1973/75"
+     },
+     "estado": "PROOF_REQUIRED",
+     "tentativa_prova": [],
+     "tentativa_refutacao": []
+    }
+   ]
+  },
+  "B8": {
+   "estado": "PROOF_REQUIRED",
+   "vetor_pro_contra": [
+    50,
+    0
+   ],
+   "atrito": [
+    -50,
+    50
+   ],
+   "no_eixo": false,
+   "candidatos_gerados": 1,
+   "candidatos": [
+    {
+     "enunciado_lean": "ATK.BealDarmonMerel.DarmonMerel",
+     "origem": {
+      "registro": "B8",
+      "referencia": "Darmon–Merel 1997 (Aⁿ+Bⁿ=C², n≥4; Aⁿ+Bⁿ=C³, n≥3, este com modularidade — BCDT 2001); Poonen 1998; Lucas; Euler. Forma fraca: A, B > 0 coprimos."
+     },
+     "estado": "PROOF_REQUIRED",
+     "tentativa_prova": [],
+     "tentativa_refutacao": []
+    }
+   ]
+  },
+  "O1": {
+   "estado": "OPEN_MATH",
+   "vetor_pro_contra": [
+    0,
+    0
+   ],
+   "atrito": [
+    0,
+    0
+   ],
+   "no_eixo": true,
+   "candidatos_gerados": 0,
+   "candidatos": []
+  },
+  "O1m": {
+   "estado": "OPEN_MATH",
+   "vetor_pro_contra": [
+    0,
+    0
+   ],
+   "atrito": [
+    0,
+    0
+   ],
+   "no_eixo": true,
+   "candidatos_gerados": 0,
+   "candidatos": []
+  },
+  "O2": {
+   "estado": "OPEN_MATH",
+   "vetor_pro_contra": [
+    0,
+    0
+   ],
+   "atrito": [
+    0,
+    0
+   ],
+   "no_eixo": true,
+   "candidatos_gerados": 0,
+   "candidatos": []
+  },
+  "O3": {
+   "estado": "OPEN_MATH",
+   "vetor_pro_contra": [
+    0,
+    0
+   ],
+   "atrito": [
+    0,
+    0
+   ],
+   "no_eixo": true,
+   "candidatos_gerados": 0,
+   "candidatos": []
+  },
+  "O4": {
+   "estado": "OPEN_MATH",
+   "vetor_pro_contra": [
+    0,
+    0
+   ],
+   "atrito": [
+    0,
+    0
+   ],
+   "no_eixo": true,
+   "candidatos_gerados": 0,
+   "candidatos": []
+  },
+  "O5": {
+   "estado": "OPEN_MATH",
+   "vetor_pro_contra": [
+    0,
+    0
+   ],
+   "atrito": [
+    0,
+    0
+   ],
+   "no_eixo": true,
+   "candidatos_gerados": 0,
+   "candidatos": []
+  },
+  "O6": {
+   "estado": "OPEN_MATH",
+   "vetor_pro_contra": [
+    0,
+    0
+   ],
+   "atrito": [
+    0,
+    0
+   ],
+   "no_eixo": true,
+   "candidatos_gerados": 0,
+   "candidatos": []
+  },
+  "O7": {
+   "estado": "OPEN_MATH",
+   "vetor_pro_contra": [
+    0,
+    0
+   ],
+   "atrito": [
+    0,
+    0
+   ],
+   "no_eixo": true,
+   "candidatos_gerados": 0,
+   "candidatos": []
+  },
+  "O8": {
+   "estado": "OPEN_MATH",
+   "vetor_pro_contra": [
+    0,
+    0
+   ],
+   "atrito": [
+    0,
+    0
+   ],
+   "no_eixo": true,
+   "candidatos_gerados": 0,
+   "candidatos": []
+  },
+  "L1": {
+   "estado": "VERIFIED",
+   "vetor_pro_contra": [
+    100,
+    0
+   ],
+   "atrito": [
+    -100,
+    100
+   ],
+   "no_eixo": false,
+   "candidatos_gerados": 0,
+   "candidatos": []
+  },
+  "L2": {
+   "estado": "VERIFIED",
+   "vetor_pro_contra": [
+    100,
+    0
+   ],
+   "atrito": [
+    -100,
+    100
+   ],
+   "no_eixo": false,
+   "candidatos_gerados": 0,
+   "candidatos": []
+  },
+  "L3": {
+   "estado": "PARAMETER_UNRESOLVED",
+   "vetor_pro_contra": [
+    0,
+    0
+   ],
+   "atrito": [
+    0,
+    0
+   ],
+   "no_eixo": true,
+   "candidatos_gerados": 0,
+   "candidatos": []
+  },
+  "L4": {
+   "estado": "PROOF_REQUIRED",
+   "vetor_pro_contra": [
+    50,
+    0
+   ],
+   "atrito": [
+    -50,
+    50
+   ],
+   "no_eixo": false,
+   "candidatos_gerados": 1,
+   "candidatos": [
+    {
+     "enunciado_lean": "ATK.LigacaoBSD.modeloPosto",
+     "origem": {
+      "registro": "L4",
+      "referencia": "função L de E/ℚ e posto de Mordell–Weil (a Mathlib tem curvas de Weierstrass)"
+     },
+     "estado": "PROOF_REQUIRED",
+     "tentativa_prova": [],
+     "tentativa_refutacao": []
+    }
+   ]
+  },
+  "L5": {
+   "estado": "PARAMETER_UNRESOLVED",
+   "vetor_pro_contra": [
+    0,
+    0
+   ],
+   "atrito": [
+    0,
+    0
+   ],
+   "no_eixo": true,
+   "candidatos_gerados": 0,
+   "candidatos": []
+  },
+  "B9": {
+   "estado": "VERIFIED",
+   "vetor_pro_contra": [
+    100,
+    0
+   ],
+   "atrito": [
+    -100,
+    100
+   ],
+   "no_eixo": false,
+   "candidatos_gerados": 0,
+   "candidatos": []
+  },
+  "B10": {
+   "estado": "PROOF_REQUIRED",
+   "vetor_pro_contra": [
+    50,
+    0
+   ],
+   "atrito": [
+    -50,
+    50
+   ],
+   "no_eixo": false,
+   "candidatos_gerados": 1,
+   "candidatos": [
+    {
+     "enunciado_lean": "ATK.BohrLandau.CrescimentoN",
+     "origem": {
+      "registro": "B10",
+      "referencia": "Riemann–von Mangoldt: N(T) = (T/2π) log(T/2πe) + O(log T)"
+     },
+     "estado": "PROOF_REQUIRED",
+     "tentativa_prova": [],
+     "tentativa_refutacao": []
+    }
+   ]
+  },
+  "Mod": {
+   "estado": "PROOF_REQUIRED",
+   "vetor_pro_contra": [
+    50,
+    0
+   ],
+   "atrito": [
+    -50,
+    50
+   ],
+   "no_eixo": false,
+   "candidatos_gerados": 1,
+   "candidatos": [
+    {
+     "enunciado_lean": "ATK.LigacaoBSD.Modularidade",
+     "origem": {
+      "registro": "Mod",
+      "referencia": "Wiles 1995; Taylor–Wiles 1995; Breuil–Conrad–Diamond–Taylor 2001 (publicado)"
+     },
+     "estado": "PROOF_REQUIRED",
+     "tentativa_prova": [],
+     "tentativa_refutacao": []
+    }
+   ]
+  },
+  "MW": {
+   "estado": "PROOF_REQUIRED",
+   "vetor_pro_contra": [
+    50,
+    0
+   ],
+   "atrito": [
+    -50,
+    50
+   ],
+   "no_eixo": false,
+   "candidatos_gerados": 1,
+   "candidatos": [
+    {
+     "enunciado_lean": "ATK.LigacaoBSD.MordellWeil",
+     "origem": {
+      "registro": "MW",
+      "referencia": "Mordell 1922; Weil 1929 (publicado)"
+     },
+     "estado": "PROOF_REQUIRED",
+     "tentativa_prova": [],
+     "tentativa_refutacao": []
+    }
+   ]
+  }
+ },
+ "resumo": {
+  "leis": 62,
+  "obrigacoes_no_eixo": 11,
+  "obrigacoes_com_atrito": 15,
+  "candidatos_total": 9
+ }
+}
