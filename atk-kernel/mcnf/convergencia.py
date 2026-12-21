@@ -80,6 +80,11 @@ def main():
         v = STATUS.get(reg[ob]["status"], (0, 0)) if ob in reg else (0, 0)
         fr[campo] = {"obrigacao": ob or "sem_registro", "vetor": list(v), "relatorio": rel(*v)}
     fr_conj = conj([tuple(x["vetor"]) for x in fr.values()])
+    # (1,1) = conflito de evidência (prova e refutação sob as mesmas hipóteses dariam False): auditoria imediata,
+    # nunca certificado terminal.
+    conflitos = [ob for ob in reg if all(x > 0 for x in STATUS.get(reg[ob]["status"], (0, 0)))]
+    if conflitos:
+        alerta = (alerta + "; " if alerta else "") + "CONFLITO_DE_EVIDENCIA em " + ",".join(conflitos) + ": auditar enunciado, hipóteses, axiomas"
     final_root_real = {"lacunas": fr, "fechadas": sum(1 for x in fr.values() if tuple(x["vetor"]) == (100, 0)), "total": 14,
                        "logico": list(fr_conj), "relatorio": rel(*fr_conj), "habitado": False, "historical_coverage_complete": final(fr_conj) is True,
                        "sem_registro": [c for c, x in fr.items() if x["obrigacao"] == "sem_registro"],
