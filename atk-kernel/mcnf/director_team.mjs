@@ -8,6 +8,11 @@ import {resolve} from 'node:path';
 // Foco (MCORE_FOCO="B5,B6,B7"): peças prioritárias; as linhas que as contêm vão primeiro na fila e o pacote leva o foco.
 const FOCO=(process.env.MCORE_FOCO||'').split(',').map(x=>x.trim()).filter(Boolean);
 let LINHAS=null;
+let TERMINAIS=null;
+function terminalDo(job){
+ if(TERMINAIS===null){try{TERMINAIS=JSON.parse(readFileSync(new URL('../scripts/direct_terminal_gates.json',import.meta.url),'utf8')).lines;}catch{TERMINAIS=[];}}
+ return TERMINAIS.find(l=>l.id===job.line)||{mode:'select_exact_one_of_seven',lines:TERMINAIS};
+}
 function linhasDoRegistro(){
  if(LINHAS)return LINHAS;
  try{const t=JSON.parse(readFileSync(new URL('../scripts/terminal_gates.json',import.meta.url),'utf8'));
@@ -113,7 +118,7 @@ else if(cmd==='job'){
  const memPath=process.env.MCORE_AGENTES_MEMORIA||'';
  let memoria={};if(memPath&&existsSync(memPath))memoria=JSON.parse(readFileSync(memPath,'utf8'));
  const maxTent=Math.max(1,Number(process.env.MCORE_TENTATIVAS_MAX)||2);
- const base=job=>({id:job.id,task_ids:job.task_ids,tasks:work.tasks.filter(t=>job.task_ids.includes(t.id)),evidencias:evidenciasDo(job),foco:focoDo(job)});
+ const base=job=>({id:job.id,task_ids:job.task_ids,tasks:work.tasks.filter(t=>job.task_ids.includes(t.id)),evidencias:evidenciasDo(job),foco:focoDo(job),terminal_target:terminalDo(job),route:'DIRECT_TERMINAL_V1'});
  const hashDe=job=>createHash('sha256').update(JSON.stringify(base(job))).digest('hex').slice(0,16);
  const esgotado=job=>{const m=memoria[job.id]?.[hashDe(job)];return !!m&&(m.ultimo==='KERNEL_OK'||m.tentativas>=maxTent);};
  // Agente C (reconstrução independente): para cada pacote que passou no kernel, uma tarefa "C-<id>" com o mesmo
@@ -135,7 +140,7 @@ else if(cmd==='job'){
   if(existsSync(resolve(path,job.id+'.json')))throw Error('checkpoint existente; use um novo ciclo: '+job.id);
   // Tentativas anteriores (de qualquer versão do pacote) vão junto: a IA não repete o caminho que já falhou.
   const anteriores=Object.values(memoria[job.id]||{}).flatMap(m=>m.motivos||[]).slice(-5);
-  const packet={...job,ordem:eligible.indexOf(job),tasks:work.tasks.filter(t=>job.task_ids.includes(t.id)),evidencias:evidenciasDo(job),foco:focoDo(job),
+  const packet={...job,ordem:eligible.indexOf(job),tasks:work.tasks.filter(t=>job.task_ids.includes(t.id)),evidencias:evidenciasDo(job),foco:focoDo(job),terminal_target:terminalDo(job),route:'DIRECT_TERMINAL_V1',
    tentativas_anteriores:anteriores,packet_hash:h};
   const r=await new Promise(resolveResult=>{
    const child=spawn(executable,[],{shell:false});let stdout='',stderr='',error=null;

@@ -57,7 +57,15 @@ def main(estado):
             pass
     if lotes:
         g["lotes_manuais"] = lotes
+    # Legacy root is a separate historical specification. Direct certificate is read
+    # only from this cycle's unique report, never from stale status or coverage.
     g["FINAL_ROOT"]["testemunha_construida"] = False
+    direto = ultimo(os.environ["MCORE_DIRECT_REPORT"]) if os.environ.get("MCORE_DIRECT_REPORT") else None
+    g["FINAL_ROOT_direct"] = (direto or {}).get("summary")
+    g["rota_ativa"] = "DIRECT"
+    g["FINAL_ROOT_direct_report"] = os.environ.get("MCORE_DIRECT_REPORT")
+    g["testemunha_direta"] = bool(direto and direto.get("summary", {}).get("certificate_issued")
+                                  and direto.get("root_witness_lean"))
     os.makedirs(os.path.join(estado, "registro"), exist_ok=True)
     try:
         uso = shutil.disk_usage(estado)
@@ -81,7 +89,7 @@ def main(estado):
         with open(os.path.join(estado, "registro", "historico.jsonl"), "a") as h:
             etapa = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--etapa=")), "fim")
             h.write(json.dumps({"quando": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "etapa": etapa,
-                                "auditor": g.get("auditor_kernel"),
+                                "auditor": g.get("auditor_kernel"), "auditor_direct": g.get("FINAL_ROOT_direct"),
                                 "lacunas": {l["id"]: l["V/F/C/N"] for l in g.get("lacunas", [])},
                                 "composicao": g.get("composicao_textual"), "convergencia": g.get("convergencia"),
                                 "lotes": g.get("lotes_manuais"), "volume": g.get("volume")}, ensure_ascii=False) + "\n")
@@ -91,6 +99,8 @@ def main(estado):
     print("SHANTI_REGISTRO " + json.dumps({"auditor": g.get("auditor_kernel"), "lotes": lotes, "volume": g.get("volume"),
                                            "FINAL_ROOT_real": {k: fr.get(k) for k in ("fechadas", "habitado", "sem_registro")} if fr else None,
                                            "composicao": g.get("composicao_textual"),
+                                           "FINAL_ROOT_direct": g.get("FINAL_ROOT_direct"),
+                                           "testemunha_FINAL_ROOT_direct": g["testemunha_direta"],
                                            "testemunha_FINAL_ROOT": False}, ensure_ascii=False))
 
 

@@ -6,14 +6,36 @@ export MCORE_STATE_DIR="${MCORE_STATE_DIR:-/data/agentes}"
 export MCORE_WORKER="${MCORE_WORKER:-$PWD/atk-kernel/mcnf/worker_ia.mjs}"
 export MCORE_VERIFY="${MCORE_VERIFY:-1}"
 if [ "$MCORE_VERIFY" = 1 ] && [ -z "${MCORE_LEAN_CMD:-}" ]; then
-  if (cd atk-kernel && lean --version && lake exe cache get); then
+  # HTTP/2 Git failures are transient; bound retry time and preserve existing Git config.
+  prepara_kernel() (
+    cd atk-kernel
+    lean --version || exit 1
+    limite="${MCORE_KERNEL_PREP_TIMEOUT:-240}"
+    timeout "${limite}s" lake exe cache get && exit 0
+    n="${GIT_CONFIG_COUNT:-0}"
+    case "$n" in ''|*[!0-9]*) n=0;; esac
+    for tentativa in 2 3; do
+      echo "SHANTI_KERNEL_RETRY tentativa=$tentativa http=1.1" >&2
+      sleep 3
+      env "GIT_CONFIG_KEY_$n=http.version" "GIT_CONFIG_VALUE_$n=HTTP/1.1" GIT_CONFIG_COUNT="$((n+1))" \
+        timeout "${limite}s" lake exe cache get && exit 0
+    done
+    exit 1
+  )
+  if prepara_kernel; then
     echo "SHANTI_AGENTES_KERNEL_PRONTO"
   else
     echo "SHANTI_AGENTES_KERNEL_INDISPONIVEL: respostas ficam sem verificação" >&2
     export MCORE_VERIFY=0
   fi
 fi
-mkdir -p "$MCORE_STATE_DIR"
+mkdir -p "$MCORE_STATE_DIR/registro"
+export MCORE_DIRECT_REPORT="$MCORE_STATE_DIR/registro/direct-terminal-$(date -u +%Y%m%dT%H%M%SZ)-$.json"
+# Direct route is independent of director history and manual auxiliary batches.
+direto_indisponivel=""
+[ "$MCORE_VERIFY" = 1 ] && [ -z "${MCORE_LEAN_CMD:-}" ] || direto_indisponivel="--kernel-unavailable"
+python3 atk-kernel/scripts/direct_terminal.py --root atk-kernel --output "$MCORE_DIRECT_REPORT" \
+  --timeout "${MCORE_DIRECT_TIMEOUT:-180}" $direto_indisponivel || echo "SHANTI_DIRECT_TERMINAL_FALHOU"
 # Orquestrador único: o diretor roda aqui mesmo (todas as branches, histórico, evidências e extração do censo),
 # e as evidências por obrigação vão dentro de cada pacote dos agentes.
 if [ "${MCORE_DIRETOR_INLINE:-0}" = 1 ]; then
