@@ -1,0 +1,437 @@
+{
+ "definicao": "Camada FDE: organiza a evidência, não fecha enunciado clássico (ATK.EvidenciaCertificados).\n- formal: só o kernel. Prova certificada ↦ (1,0); refutação certificada ↦ (0,1); parcial no kernel ↦ (½,0);\n  nada ↦ (0,0) = ausência de evidência, não falsidade.\n- literatura e numérico: colunas próprias, sem valor de prova formal.\n- problema: o valor do enunciado vem do resíduo pela transferência exata demonstrada (resolucao.TRANSFERENCIAS);\n  sem transferência exata, o problema fica (0,0) mesmo com peças provadas.\n- (1,1): nunca prova e refutação do mesmo enunciado sob as mesmas hipóteses (`nunca_ambos`); é classificado como\n  diferença de modelos, de formulações ou de forças de evidência, e pede auditoria.\nFINAL_ROOT_FDE é auxiliar: não é condição para fechar nada.",
+ "obrigacoes": [
+  {
+   "obrigacao": "B1",
+   "problema": "Riemann",
+   "estado": "PROVADA_NO_KERNEL",
+   "formal": [
+    1,
+    0
+   ],
+   "valor": "V",
+   "literatura": false,
+   "referencia": "Nyman 1950; Beurling 1955; Báez-Duarte 2003"
+  },
+  {
+   "obrigacao": "B2",
+   "problema": "Beal",
+   "estado": "PARCIAL_NO_MODELO_DO_LANE",
+   "formal": [
+    0.5,
+    0
+   ],
+   "valor": "V½",
+   "literatura": true,
+   "referencia": "Wiles 1995; Taylor–Wiles 1995 (formalização em andamento: ImperialCollegeLondon/FLT) — FLT(3) e FLT(4) já estão na Mathlib; no lane Beal (m-core-beal atk/beal-parity-to-t59-partition-20261001, T59_beyondThree_and_residual_close_beal) a ponte necessária cai para FLT em primos > 3 — no kernel (ATK.BridgeReduction.flt_iff_primos_ge_cinco): FermatLastTheorem ⟺ FLT(p) para todo primo p ≥ 5; a ponte efetiva é só FLTPrimosGeCinco. Teorema-mestre reduzido: closedMath_of_restantes (6 pontes restantes + 8 obrigações); RH ∧ Beal sem pontes: closedMathFaithful_sem_pontes (O1 + ExclusaoResidualDescida)."
+  },
+  {
+   "obrigacao": "B3",
+   "problema": "Navier–Stokes",
+   "estado": "PROVADA_NO_KERNEL",
+   "formal": [
+    1,
+    0
+   ],
+   "valor": "V",
+   "literatura": false,
+   "referencia": "Leray 1934 + teoria local clássica"
+  },
+  {
+   "obrigacao": "B4",
+   "problema": "P vs NP",
+   "estado": "PROVADA_NO_KERNEL",
+   "formal": [
+    1,
+    0
+   ],
+   "valor": "V",
+   "literatura": false,
+   "referencia": "Cook 1971; Levin 1973 — provada no kernel sobre o modelo genuíno da ligação L2 (ATK.ModeloPNP.modeloPNP): SAT ∈ NP (ATK.SATemNP.sat_em_NP) e toda L ∈ NP reduz a SAT por redução de Karp computada por uma FinTM2 em tempo polinomial (ATK.CookLevinNP.red_SAT)"
+  },
+  {
+   "obrigacao": "B5",
+   "problema": "Hodge",
+   "estado": "PUBLICADA_NAO_FORMALIZADA",
+   "formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "literatura": true,
+   "referencia": "Lefschetz (1,1) 1924; Lefschetz difícil"
+  },
+  {
+   "obrigacao": "B6",
+   "problema": "BSD",
+   "estado": "PUBLICADA_NAO_FORMALIZADA",
+   "formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "literatura": true,
+   "referencia": "Gross–Zagier 1986; Kolyvagin 1988–89; Breuil–Conrad–Diamond–Taylor 2001"
+  },
+  {
+   "obrigacao": "B7",
+   "problema": "Yang–Mills",
+   "estado": "PUBLICADA_NAO_FORMALIZADA",
+   "formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "literatura": true,
+   "referencia": "Osterwalder–Schrader 1973/75"
+  },
+  {
+   "obrigacao": "B8",
+   "problema": "Beal",
+   "estado": "PUBLICADA_NAO_FORMALIZADA",
+   "formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "literatura": true,
+   "referencia": "Darmon–Merel 1997 (Aⁿ+Bⁿ=C², n≥4; Aⁿ+Bⁿ=C³, n≥3, este com modularidade — BCDT 2001); Poonen 1998; Lucas; Euler. Forma fraca: A, B > 0 coprimos."
+  },
+  {
+   "obrigacao": "O1",
+   "problema": "Riemann",
+   "estado": "OPEN_MATH",
+   "formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "literatura": false,
+   "referencia": "∃K ∀N, D_N ≤ K/log(N+2) — mais forte que RH"
+  },
+  {
+   "obrigacao": "O1m",
+   "problema": "Riemann",
+   "estado": "OPEN_MATH",
+   "formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "literatura": false,
+   "referencia": "Báez-Duarte 2003: RH ⟺ D_N → 0 (formalizado: ATK.NecessidadeRH.rh_iff_DN)"
+  },
+  {
+   "obrigacao": "O2",
+   "problema": "Beal",
+   "estado": "OPEN_MATH",
+   "formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "literatura": false,
+   "referencia": "Exclusão residual (mdc(x,y,z) sem fator 3 nem 4), equivalente a Beal sem hipóteses: ATK.BealCompleto.beal_incondicional. Mesmo produtor de terminal_gates.json e de terminal-templates/Beal.lean.tpl."
+  },
+  {
+   "obrigacao": "O3",
+   "problema": "Navier–Stokes",
+   "estado": "OPEN_MATH",
+   "formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "literatura": false,
+   "referencia": "cota a priori da enstrofia — a rota G5 do lane (S ≤ θνz + C·y²) foi refutada em 12/10 (M-Core fix/ns-scaling-false, ns_19_false)"
+  },
+  {
+   "obrigacao": "O4",
+   "problema": "P vs NP",
+   "estado": "OPEN_MATH",
+   "formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "literatura": false,
+   "referencia": "SAT ∉ P (equivalente a P ≠ NP dada B4) — no lane: G2.1 = UniversalFailure(SATBits), aberta"
+  },
+  {
+   "obrigacao": "O5",
+   "problema": "Hodge",
+   "estado": "OPEN_MATH",
+   "formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "literatura": false,
+   "referencia": "2 ≤ p ≤ dim X − 2"
+  },
+  {
+   "obrigacao": "O6",
+   "problema": "BSD",
+   "estado": "OPEN_MATH",
+   "formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "literatura": false,
+   "referencia": "posto analítico ≥ 2"
+  },
+  {
+   "obrigacao": "O7",
+   "problema": "BSD",
+   "estado": "OPEN_MATH",
+   "formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "literatura": false,
+   "referencia": "Ш finito + fórmula do termo líder"
+  },
+  {
+   "obrigacao": "O8",
+   "problema": "Yang–Mills",
+   "estado": "OPEN_MATH",
+   "formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "literatura": false,
+   "referencia": "construção 4D com axiomas OS e clustering exponencial"
+  },
+  {
+   "obrigacao": "L1",
+   "problema": "Navier–Stokes",
+   "estado": "CLOSED",
+   "formal": [
+    1,
+    0
+   ],
+   "valor": "V",
+   "literatura": false,
+   "referencia": "soluções suaves/fracas de NS em ℝ³ e enstrofia, a partir de objetos da Mathlib"
+  },
+  {
+   "obrigacao": "L2",
+   "problema": "P vs NP",
+   "estado": "CLOSED",
+   "formal": [
+    1,
+    0
+   ],
+   "valor": "V",
+   "literatura": false,
+   "referencia": "classe NP, SAT e reduções de Karp sobre máquinas de Turing (a Mathlib tem TM2ComputableInPolyTime)"
+  },
+  {
+   "obrigacao": "L3",
+   "problema": "Hodge",
+   "estado": "NAO_EXISTE_NA_MATHLIB",
+   "formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "literatura": false,
+   "referencia": "cohomologia racional e decomposição de Hodge de variedades projetivas complexas"
+  },
+  {
+   "obrigacao": "L4",
+   "problema": "BSD",
+   "estado": "PARTE_DO_POSTO_NO_KERNEL",
+   "formal": [
+    0.5,
+    0
+   ],
+   "valor": "V½",
+   "literatura": false,
+   "referencia": "função L de E/ℚ e posto de Mordell–Weil (a Mathlib tem curvas de Weierstrass)"
+  },
+  {
+   "obrigacao": "L5",
+   "problema": "Yang–Mills",
+   "estado": "NAO_EXISTE_NA_MATHLIB",
+   "formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "literatura": false,
+   "referencia": "axiomas OS/Wightman e o espectro do Hamiltoniano"
+  },
+  {
+   "obrigacao": "B9",
+   "problema": "Riemann",
+   "estado": "PROVADA_NO_KERNEL",
+   "formal": [
+    1,
+    0
+   ],
+   "valor": "V",
+   "literatura": false,
+   "referencia": "Bohr–Landau 1914; Titchmarsh, The Theory of the Riemann Zeta-Function, §9.15"
+  },
+  {
+   "obrigacao": "B10",
+   "problema": "Riemann",
+   "estado": "PUBLICADA_NAO_FORMALIZADA",
+   "formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "literatura": true,
+   "referencia": "Riemann–von Mangoldt: N(T) = (T/2π) log(T/2πe) + O(log T)"
+  }
+ ],
+ "problemas": {
+  "Riemann": {
+   "valor_formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "via": "ATK.NecessidadeRH.rh_iff_DN",
+   "residuo": [
+    "O1m"
+   ],
+   "numerico_arquivos": 4,
+   "nota": "numérico e literatura não contam como prova"
+  },
+  "Beal": {
+   "valor_formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "via": "ATK.ResiduosExatos.beal_residuo",
+   "residuo": [
+    "GCDLowerBoundSmallExponents"
+   ],
+   "numerico_arquivos": 3,
+   "nota": "numérico e literatura não contam como prova"
+  },
+  "Navier–Stokes": {
+   "valor_formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "via": "sem transferência exata (só suficiência)",
+   "residuo": [
+    [
+     "O3"
+    ]
+   ],
+   "numerico_arquivos": 0,
+   "nota": "numérico e literatura não contam como prova"
+  },
+  "P vs NP": {
+   "valor_formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "via": "ATK.Conditional.PvsNP.pneNP_iff_sat_not_in_P",
+   "residuo": [
+    "O4"
+   ],
+   "numerico_arquivos": 0,
+   "nota": "numérico e literatura não contam como prova"
+  },
+  "Hodge": {
+   "valor_formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "via": "ATK.ResiduosExatos.hodge_residuo",
+   "residuo": [
+    "O5"
+   ],
+   "numerico_arquivos": 0,
+   "nota": "numérico e literatura não contam como prova"
+  },
+  "BSD": {
+   "valor_formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "via": "ATK.ResiduosExatos.bsd_residuo",
+   "residuo": [
+    "O6",
+    "O7"
+   ],
+   "numerico_arquivos": 2,
+   "nota": "numérico e literatura não contam como prova"
+  },
+  "Yang–Mills": {
+   "valor_formal": [
+    0,
+    0
+   ],
+   "valor": "Nada",
+   "via": "sem transferência exata (só suficiência)",
+   "residuo": [
+    [
+     "O8"
+    ]
+   ],
+   "numerico_arquivos": 0,
+   "nota": "numérico e literatura não contam como prova"
+  }
+ },
+ "conflitos_1_1": {
+  "contradicao_mesmas_hipoteses": [],
+  "diferenca_de_modelos": [
+   {
+    "linha": "Navier–Stokes",
+    "teorema": "ATK.FinalRoot.ns_depende_do_modelo"
+   },
+   {
+    "linha": "P vs NP",
+    "teorema": "ATK.FinalRoot.pnp_depende_do_modelo"
+   },
+   {
+    "linha": "Hodge",
+    "teorema": "ShantiDraconis.Lote004.Hodge.hodge_depende_do_modelo (lote-004 MC07)"
+   },
+   {
+    "linha": "Yang–Mills",
+    "teorema": "ShantiDraconis.Lote004.YM.ym_depende_do_modelo (lote-004 MC08)"
+   }
+  ],
+  "diferenca_de_formulacoes": [
+   {
+    "o_que": "R111 forma 1 (o ponto de encontro I dá final verdadeiro)",
+    "teorema": "R111_forma1_refutada",
+    "valor": [
+     0,
+     1
+    ]
+   }
+  ],
+  "diferenca_de_forca_de_evidencia": [
+   "B2",
+   "B5",
+   "B6",
+   "B7",
+   "B8",
+   "B10"
+  ],
+  "regra": "ATK.EvidenciaCertificados.nunca_ambos: o mesmo enunciado nunca acumula (1,1) no kernel"
+ },
+ "FINAL_ROOT_FDE_auxiliar": {
+  "acumulo_dos_7": "Nada",
+  "papel": "auxiliar de investigação; não é condição de fechamento"
+ },
+ "FINAL_ROOT_classico": "0/7 testemunhas",
+ "certificate_issued": false
+}
