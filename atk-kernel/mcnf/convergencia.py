@@ -69,6 +69,21 @@ def main():
             alerta = f"COEXISTENTE: auditor CLOSED_MATH={cm}, vetor dá {final(closed)}"
         if om is not None and cm is not None and bool(om) == bool(cm):
             alerta = f"COEXISTENTE: auditor com OPEN_MATH={om} e CLOSED_MATH={cm} ao mesmo tempo"
+    # Critério de parada formal: ATK.FinalRootSpec.final_root_real_nonempty_iff — o FINAL_ROOT real é habitado
+    # exatamente quando as 14 lacunas de ATK.ClosedMathReal.Lacunas H Y valem. Cada lacuna aponta para a obrigação
+    # do registro; Modularidade e Mordell–Weil ainda não têm obrigação própria (aparecem como sem_registro).
+    lacunas14 = [("O1", "rh"), ("O2", "beal"), ("B3", "nsB3"), ("O3", "nsO3"), ("O4", "pnp"), (None, "modularidade"),
+                 (None, "mordellWeil"), ("B6", "bsdB6"), ("O6", "bsdO6"), ("O7", "bsdO7"), ("B5", "hodgeB5"),
+                 ("O5", "hodgeO5"), ("B7", "ymB7"), ("O8", "ymO8")]
+    fr = {}
+    for ob, campo in lacunas14:
+        v = STATUS.get(reg[ob]["status"], (0, 0)) if ob in reg else (0, 0)
+        fr[campo] = {"obrigacao": ob or "sem_registro", "vetor": list(v), "relatorio": rel(*v)}
+    fr_conj = conj([tuple(x["vetor"]) for x in fr.values()])
+    final_root_real = {"lacunas": fr, "fechadas": sum(1 for x in fr.values() if tuple(x["vetor"]) == (100, 0)), "total": 14,
+                       "logico": list(fr_conj), "relatorio": rel(*fr_conj), "habitado": final(fr_conj) is True,
+                       "sem_registro": [c for c, x in fr.items() if x["obrigacao"] == "sem_registro"],
+                       "criterio": "ATK.FinalRootSpec.final_root_real_nonempty_iff"}
     censo = None
     if a.censo and os.path.exists(a.censo):
         r = json.load(open(a.censo, encoding="utf-8")).get("resumo") or {}
@@ -77,12 +92,17 @@ def main():
     ponto = {"em": agora,
              "CLOSED_MATH": {"logico": list(closed), "relatorio": rel(*closed), "booleano": final(closed), "quantitativo": q_closed},
              "OPEN_MATH": {"logico": list(opened), "relatorio": rel(*opened), "booleano": final(opened), "quantitativo": 100 - q_closed},
-             "residual": residual, "censo": censo, "alerta": alerta}
+             "residual": residual, "censo": censo, "alerta": alerta, "FINAL_ROOT_real": final_root_real}
     hist = json.load(open(a.historico, encoding="utf-8")) if os.path.exists(a.historico) else {"pontos": []}
     anterior = hist["pontos"][-1] if hist["pontos"] else None
     ponto["delta_quantitativo"] = q_closed - anterior["CLOSED_MATH"]["quantitativo"] if anterior else 0
     ponto["delta_teoremas_kernel"] = ((censo or {}).get("teoremas_no_kernel") or 0) - (((anterior or {}).get("censo") or {}).get("teoremas_no_kernel") or 0) if anterior else 0
-    hist["pontos"] = (hist["pontos"] + [ponto])[-500:]
+    hist["pontos"] = hist["pontos"] + [ponto]
+    if len(hist["pontos"]) > 500:  # nada se perde: os pontos mais antigos vão para o arquivo, em ordem
+        with open(a.historico + ".arquivo.jsonl", "a", encoding="utf-8") as arq:
+            for p in hist["pontos"][:-500]:
+                arq.write(json.dumps(p, ensure_ascii=False) + "\n")
+        hist["pontos"] = hist["pontos"][-500:]
     hist["linhas"] = linhas
     tmp = a.historico + ".tmp"
     json.dump(hist, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -94,6 +114,8 @@ def main():
                       "quantitativo": 100 - q_closed},
         "linhas": {k: v["quantitativo"] for k, v in linhas.items()}, "residual": residual,
         "delta_quantitativo": ponto["delta_quantitativo"], "delta_teoremas_kernel": ponto["delta_teoremas_kernel"],
+        "FINAL_ROOT_real": {"fechadas": f"{final_root_real['fechadas']}/14", "habitado": final_root_real["habitado"],
+                            "V/F/C/N": list(final_root_real["relatorio"].values()), "sem_registro": final_root_real["sem_registro"]},
         "alerta": alerta, "certificate_issued": False}, ensure_ascii=False))
 
 
