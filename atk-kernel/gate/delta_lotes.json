@@ -1,9 +1,9 @@
 {
  "schema": "mcore.gate.v1/lotes",
  "fonte": "gate/delta_modules.txt",
- "total": 100,
+ "total": 117,
  "regra": "ordem topológica; dependências do delta sempre antes; falha de dependência bloqueia só os dependentes",
- "dependencias_ATK_fora_do_delta": 122,
+ "dependencias_ATK_fora_do_delta": 144,
  "lotes": [
   {
    "lote": 1,
@@ -15,6 +15,12 @@
     {
      "modulo": "ATK.BealCrossSieve",
      "arquivo": "atk-kernel/ATK/BealCrossSieve.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.ConvergenceLedger",
+     "arquivo": "atk-kernel/ATK/ConvergenceLedger.lean",
      "profundidade": 0,
      "depende_no_delta": []
     },
@@ -33,11 +39,62 @@
      ]
     },
     {
+     "modulo": "ATK.Obstrucoes",
+     "arquivo": "atk-kernel/ATK/Obstrucoes.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.ObstrucoesNSYM",
+     "arquivo": "atk-kernel/ATK/ObstrucoesNSYM.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.PontoExato",
+     "arquivo": "atk-kernel/ATK/PontoExato.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.RHCaptureAlgebra",
+     "arquivo": "atk-kernel/ATK/RHCaptureAlgebra.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.RHEnergyAlgebra",
+     "arquivo": "atk-kernel/ATK/RHEnergyAlgebra.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.RHThresholdGain",
+     "arquivo": "atk-kernel/ATK/RHThresholdGain.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.ResidualModel",
+     "arquivo": "atk-kernel/ATK/ResidualModel.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
      "modulo": "ATK.SD001CompleteAudit",
      "arquivo": "atk-kernel/ATK/SD001CompleteAudit.lean",
      "profundidade": 0,
      "depende_no_delta": []
-    },
+    }
+   ]
+  },
+  {
+   "lote": 2,
+   "n_modulos": 12,
+   "profundidades": [
+    0
+   ],
+   "modulos": [
     {
      "modulo": "ATK.SD001DiscreteGap",
      "arquivo": "atk-kernel/ATK/SD001DiscreteGap.lean",
@@ -85,16 +142,13 @@
      "arquivo": "atk-kernel/ATK/SpectralCoexistence.lean",
      "profundidade": 0,
      "depende_no_delta": []
-    }
-   ]
-  },
-  {
-   "lote": 2,
-   "n_modulos": 11,
-   "profundidades": [
-    0
-   ],
-   "modulos": [
+    },
+    {
+     "modulo": "ATK.SpectralResidualLimit",
+     "arquivo": "atk-kernel/ATK/SpectralResidualLimit.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
     {
      "modulo": "ATK.UniversalFormalism",
      "arquivo": "atk-kernel/ATK/UniversalFormalism.lean",
@@ -110,6 +164,21 @@
     {
      "modulo": "ATK.Veritas",
      "arquivo": "atk-kernel/ATK/Veritas.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    }
+   ]
+  },
+  {
+   "lote": 3,
+   "n_modulos": 12,
+   "profundidades": [
+    0
+   ],
+   "modulos": [
+    {
+     "modulo": "ATK.ZeroDeviation",
+     "arquivo": "atk-kernel/ATK/ZeroDeviation.lean",
      "profundidade": 0,
      "depende_no_delta": []
     },
@@ -168,16 +237,7 @@
      "depende_no_delta": [
       "ATK.FinalRoot"
      ]
-    }
-   ]
-  },
-  {
-   "lote": 3,
-   "n_modulos": 11,
-   "profundidades": [
-    0
-   ],
-   "modulos": [
+    },
     {
      "modulo": "ATK.GeneratingLaws.LCPS",
      "arquivo": "atk-kernel/ATK/GeneratingLaws/LCPS.lean",
@@ -201,7 +261,16 @@
      "depende_no_delta": [
       "ATK.FinalRoot"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "lote": 4,
+   "n_modulos": 12,
+   "profundidades": [
+    0
+   ],
+   "modulos": [
     {
      "modulo": "ATK.GeneratingLaws.LEP",
      "arquivo": "atk-kernel/ATK/GeneratingLaws/LEP.lean",
@@ -243,6 +312,12 @@
      ]
     },
     {
+     "modulo": "ATK.LCDU.Pointwise",
+     "arquivo": "atk-kernel/ATK/LCDU/Pointwise.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
      "modulo": "ATK.PiDigest.AffineTemporalDynamics",
      "arquivo": "atk-kernel/ATK/PiDigest/AffineTemporalDynamics.lean",
      "profundidade": 0,
@@ -259,16 +334,7 @@
      "arquivo": "atk-kernel/ATK/PiDigest/DiscreteRepresentationRecovery.lean",
      "profundidade": 0,
      "depende_no_delta": []
-    }
-   ]
-  },
-  {
-   "lote": 4,
-   "n_modulos": 11,
-   "profundidades": [
-    0
-   ],
-   "modulos": [
+    },
     {
      "modulo": "ATK.PiDigest.ModularReconvergence",
      "arquivo": "atk-kernel/ATK/PiDigest/ModularReconvergence.lean",
@@ -286,7 +352,16 @@
      "arquivo": "atk-kernel/ATK/PiDigest/PiTruncationCertified.lean",
      "profundidade": 0,
      "depende_no_delta": []
-    },
+    }
+   ]
+  },
+  {
+   "lote": 5,
+   "n_modulos": 12,
+   "profundidades": [
+    0
+   ],
+   "modulos": [
     {
      "modulo": "ATK.PiDigest.PositionalPatternDynamics",
      "arquivo": "atk-kernel/ATK/PiDigest/PositionalPatternDynamics.lean",
@@ -334,17 +409,7 @@
      "arquivo": "atk-kernel/ATK/PiDigest/TruncationPrimeOperators.lean",
      "profundidade": 0,
      "depende_no_delta": []
-    }
-   ]
-  },
-  {
-   "lote": 5,
-   "n_modulos": 11,
-   "profundidades": [
-    0,
-    1
-   ],
-   "modulos": [
+    },
     {
      "modulo": "ATK.PiDigest.TruncationTailDynamics",
      "arquivo": "atk-kernel/ATK/PiDigest/TruncationTailDynamics.lean",
@@ -368,7 +433,17 @@
      "arquivo": "atk-kernel/ATK/PiDigest/UniversalRuptureTensor.lean",
      "profundidade": 0,
      "depende_no_delta": []
-    },
+    }
+   ]
+  },
+  {
+   "lote": 6,
+   "n_modulos": 12,
+   "profundidades": [
+    0,
+    1
+   ],
+   "modulos": [
     {
      "modulo": "ATK.PiDigest.ZeroOneModels",
      "arquivo": "atk-kernel/ATK/PiDigest/ZeroOneModels.lean",
@@ -415,23 +490,30 @@
      ]
     },
     {
+     "modulo": "ATK.LCDUTerminalComposition",
+     "arquivo": "atk-kernel/ATK/LCDUTerminalComposition.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.FinalRoot",
+      "ATK.GeneratingLaws.LCDU"
+     ]
+    },
+    {
      "modulo": "ATK.SD001BSDResidualThreshold",
      "arquivo": "atk-kernel/ATK/SD001BSDResidualThreshold.lean",
      "profundidade": 1,
      "depende_no_delta": [
       "ATK.SD001DiscreteGap"
      ]
-    }
-   ]
-  },
-  {
-   "lote": 6,
-   "n_modulos": 11,
-   "profundidades": [
-    1,
-    2
-   ],
-   "modulos": [
+    },
+    {
+     "modulo": "ATK.UnifiedObligations",
+     "arquivo": "atk-kernel/ATK/UnifiedObligations.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.ConvergenceLedger"
+     ]
+    },
     {
      "modulo": "ATK.VerifiedRootComposition",
      "arquivo": "atk-kernel/ATK/VerifiedRootComposition.lean",
@@ -441,13 +523,31 @@
      ]
     },
     {
+     "modulo": "ATK.VeritasWheel",
+     "arquivo": "atk-kernel/ATK/VeritasWheel.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.Veritas"
+     ]
+    },
+    {
      "modulo": "ATK.Closure.ExactBoundEvidence",
      "arquivo": "atk-kernel/ATK/Closure/ExactBoundEvidence.lean",
      "profundidade": 1,
      "depende_no_delta": [
       "ATK.SD001DiscreteGap"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "lote": 7,
+   "n_modulos": 12,
+   "profundidades": [
+    1,
+    2
+   ],
+   "modulos": [
     {
      "modulo": "ATK.GeneratingLaws.Composition",
      "arquivo": "atk-kernel/ATK/GeneratingLaws/Composition.lean",
@@ -508,6 +608,15 @@
      ]
     },
     {
+     "modulo": "ATK.FinalCertificate",
+     "arquivo": "atk-kernel/ATK/FinalCertificate.lean",
+     "profundidade": 2,
+     "depende_no_delta": [
+      "ATK.ConvergenceLedger",
+      "ATK.UnifiedObligations"
+     ]
+    },
+    {
      "modulo": "ATK.FinalRootDirect",
      "arquivo": "atk-kernel/ATK/FinalRootDirect.lean",
      "profundidade": 2,
@@ -544,18 +653,7 @@
       "ATK.GeneratingLaws.LRAC",
       "ATK.GeneratingLaws.LRQ"
      ]
-    }
-   ]
-  },
-  {
-   "lote": 7,
-   "n_modulos": 11,
-   "profundidades": [
-    2,
-    3,
-    4
-   ],
-   "modulos": [
+    },
     {
      "modulo": "ATK.GeneratingLaws.ResidualWitnesses",
      "arquivo": "atk-kernel/ATK/GeneratingLaws/ResidualWitnesses.lean",
@@ -577,6 +675,28 @@
      ]
     },
     {
+     "modulo": "ATK.LCDU.Tests",
+     "arquivo": "atk-kernel/ATK/LCDU/Tests.lean",
+     "profundidade": 2,
+     "depende_no_delta": [
+      "ATK.FinalRoot",
+      "ATK.GeneratingLaws.LCDU",
+      "ATK.LCDU.Pointwise",
+      "ATK.LCDUTerminalComposition"
+     ]
+    }
+   ]
+  },
+  {
+   "lote": 8,
+   "n_modulos": 11,
+   "profundidades": [
+    2,
+    3,
+    4
+   ],
+   "modulos": [
+    {
      "modulo": "ATK.SDLogic.Transport",
      "arquivo": "atk-kernel/ATK/SDLogic/Transport.lean",
      "profundidade": 2,
@@ -592,6 +712,16 @@
      "depende_no_delta": [
       "ATK.SDLogic.Infinity",
       "ATK.SDLogic.Logic"
+     ]
+    },
+    {
+     "modulo": "ATK.Coexistence",
+     "arquivo": "atk-kernel/ATK/Coexistence.lean",
+     "profundidade": 3,
+     "depende_no_delta": [
+      "ATK.ConvergenceLedger",
+      "ATK.FinalCertificate",
+      "ATK.UnifiedObligations"
      ]
     },
     {
@@ -703,7 +833,7 @@
    ]
   },
   {
-   "lote": 8,
+   "lote": 9,
    "n_modulos": 11,
    "profundidades": [
     4,
@@ -867,7 +997,7 @@
    ]
   },
   {
-   "lote": 9,
+   "lote": 10,
    "n_modulos": 11,
    "profundidades": [
     8,
