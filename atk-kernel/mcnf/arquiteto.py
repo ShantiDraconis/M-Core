@@ -72,7 +72,12 @@ def main(repos):
                               "candidatos": [{k: a[k] for k in ("linha", "papel", "teorema", "arquivo", "ramo",
                                                                 "sorry_ou_axiom", "usa_axioma")} for a in achados]})
         except Exception as e:  # repositório sem .lean ou ilegível: registrar e seguir
-            varredura.append({"repo": os.path.basename(repo), "erro": type(e).__name__})
+            refs = subprocess.run(["git", "-C", repo, "for-each-ref", "--format=%(refname:short)", "refs/heads"],
+                                  capture_output=True, text=True).stdout.split()
+            tem_lean = any(p.endswith(".lean") for r in refs for p in subprocess.run(
+                ["git", "-C", repo, "ls-tree", "-r", "--name-only", r], capture_output=True, text=True).stdout.split("\n"))
+            varredura.append({"repo": os.path.basename(repo), "ramos": len(refs), "sem_lean": True} if not tem_lean
+                             else {"repo": os.path.basename(repo), "erro": type(e).__name__, "detalhe": str(e)[:200]})
 
     grafo = None
     if repos:

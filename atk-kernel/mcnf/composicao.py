@@ -48,16 +48,60 @@ def externo(reg):
                                             and reg["arquivo"].startswith("integration/"))
 
 
+SUJO = re.compile(r"\bsorry\b|\badmit\b|^\s*(?:private\s+|protected\s+)?axiom\s|native_decide|implemented_by|"
+                  r"@\[\s*extern|\bunsafe\b", re.M)
+# Hipóteses que não aparecem no enunciado: `include h` e `variable [Fact P]` entram em todo teorema da seção.
+OCULTA = re.compile(r"^\s*include\s|^\s*variable\b[^\n]*\[\s*(?:\w+\s*:\s*)?Fact\b", re.M)
+IMPORT = re.compile(r"^import\s+([\w.«»']+)", re.M)
+
+
+def contaminados(textos, todos):
+    """sha -> True se, em TODOS os ramos onde aparece, o arquivo é sujo ou importa (transitivamente,
+    no mesmo ramo) um arquivo sujo. Import resolvido por sufixo de caminho (A.B.C -> .../A/B/C.lean)."""
+    limpo = {sha: C.sem_comentarios(t) for sha, t in textos.items()}
+    sujo = {sha: bool(SUJO.search(t)) for sha, t in limpo.items()}
+    imps = {sha: [m.replace(".", "/") + ".lean" for m in IMPORT.findall(t)] for sha, t in limpo.items()}
+    ruim = {}
+    for (repo, ramo), mapa in N.RAMOS.items():
+        sufixos = {}
+        for caminho, sha in mapa.items():
+            partes = caminho.split("/")
+            for i in range(len(partes)):
+                sufixos.setdefault("/".join(partes[i:]), []).append(sha)
+        memo = {}
+
+        def visita(sha, pilha=()):
+            if sha in memo:
+                return memo[sha]
+            if sha in pilha or sha not in sujo:
+                return False
+            r = sujo[sha] or any(visita(d, pilha + (sha,)) for alvo in imps[sha] for d in sufixos.get(alvo, []))
+            memo[sha] = r
+            return r
+
+        for sha in set(mapa.values()):
+            ruim.setdefault(sha, []).append(visita(sha))
+    return {sha: all(v) for sha, v in ruim.items()}
+
+
+ESTATISTICA = {}
+
+
 def coletar(repos):
     textos, onde, todos = N.fontes(repos)
     com_axiomas = {N.projeto(*loc) for sha, txt in textos.items()
                    if re.search(r"^\s*axiom\s", C.sem_comentarios(txt), re.M) for loc in todos[sha]} - {None}
+    ruim = contaminados(textos, todos)
+    ESTATISTICA.update(arquivos_sujos_ou_que_importam_sujos=sum(ruim.values()), arquivos_com_hipotese_oculta=0)
     fatos, cru, alvos, regras, esquemas = {}, {}, {}, [], 0
     for sha, txt in textos.items():
         if any(N.projeto(*loc) in com_axiomas for loc in todos[sha]):
             continue
         s = C.sem_comentarios(txt)
-        if re.search(r"\bsorry\b|\badmit\b|^\s*axiom\s|native_decide", s, re.M):
+        if SUJO.search(s) or ruim.get(sha, False):
+            continue
+        if OCULTA.search(s):
+            ESTATISTICA["arquivos_com_hipotese_oculta"] += 1
             continue
         ext = bool(EXTERNO.search(s))
         for m in C.DECL.finditer(s):
@@ -155,6 +199,15 @@ def arvore(n, est, regras, cru, vistos, prof=0):
             "premissas": [arvore(p, est, regras, cru, vistos, prof + 1) for p in r["premissas"]]}
 
 
+def folhas(no):
+    """Teoremas sem hipóteses na base de uma árvore de derivação (o que o kernel precisa conferir)."""
+    if no.get("ver_acima"):
+        return []
+    if "premissas" not in no:
+        return [no["por"]]
+    return [f for p in no["premissas"] for f in folhas(p)]
+
+
 def analisar(repos):
     arquivos, fatos, cru, alvos, regras, esquemas = coletar(repos)
     est = ponto_fixo(fatos, regras)
@@ -172,6 +225,7 @@ def analisar(repos):
         out.sort(key=lambda x: (x["n_abertas"], x["teorema"]))
         return out[:k]
 
+    falso = [n for n in ("False", "false = true") if n in est]
     resultado = {}
     for linha in LINHAS:
         nos_alvo = [n for n, s in alvos.items() if any(l == linha for l, _ in s)]
@@ -206,7 +260,11 @@ def analisar(repos):
         resultado[linha] = {
             "alvos_textuais": len(nos_alvo),
             # MCORE_SEM_PROVA_EXTERNA=1: prova externa (fora do ShantiDraconis) não fecha linha; fica como peça.
-            "fecha": bool(sem_ext) if os.environ.get("MCORE_SEM_PROVA_EXTERNA") == "1" else bool(fechados),
+            # Com False estabelecido, todo fechamento é vácuo: nenhuma linha fecha até a inconsistência sair.
+            "fecha": (not falso) and (bool(sem_ext) if os.environ.get("MCORE_SEM_PROVA_EXTERNA") == "1" else bool(fechados)),
+            "fecha_vacuo_por_False": bool(falso) and bool(fechados),
+            "folhas": sorted({f"{x['teorema']}@{x['repo']}:{x['ramo']}:{x['arquivo']}" for n in (sem_ext or fechados)[:3]
+                              for x in folhas(arvore(n, est, regras, cru, set()))})[:12],
             "fecha_com_prova_externa": bool(fechados), "fecha_sem_prova_externa": bool(sem_ext),
             "cadeias": [arvore(n, est, regras, cru, set()) for n in (sem_ext or fechados)[:3]],
             "pecas_estabelecidas": [{"alvo": cru.get(n, n), "papel": sorted(p for l, p in alvos[n] if l == linha),
@@ -215,13 +273,15 @@ def analisar(repos):
             "melhores_rotas": dedup[:8],
             "premissas_abertas_mais_frequentes": sorted(abertas_freq.items(), key=lambda kv: -kv[1])[:12],
         }
-    falso = [n for n in ("False", "false = true") if n in est]
     return {
         "arquivos": arquivos, "teoremas_sem_hipoteses": len(fatos), "implicacoes": len(regras),
         "esquemas_descartados": esquemas,
         "estabelecidos": len(est), "estabelecidos_por_composicao": sum(1 for e in est.values() if "regra" in e),
         "inconsistencia": {"False_estabelecido": bool(falso),
-                           "cadeia": arvore(falso[0], est, regras, cru, set()) if falso else None},
+                           "cadeia": arvore(falso[0], est, regras, cru, set()) if falso else None,
+                           "folhas": sorted({f"{x['teorema']}@{x['repo']}:{x['ramo']}:{x['arquivo']}"
+                                             for x in folhas(arvore(falso[0], est, regras, cru, set()))})[:20] if falso else []},
+        "filtros": dict(ESTATISTICA),
         "por_linha": resultado,
         "escopo": "leitura textual sobre a ponta de cada branch; cadeia encontrada = candidata para o kernel, nao certificado",
         "certificado_emitido": False,

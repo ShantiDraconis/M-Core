@@ -146,7 +146,12 @@
    "O6",
    "O7",
    "O8"
-  ]
+  ],
+  "tipo_espelho_ATK": "ATK.FinalRootSpec.FINAL_ROOT (SReal H Y c f pr e)  (espelho de MCore.GlobalVerification.V2.FINAL_ROOT)",
+  "exatidao": "ATK.FinalRootSpec.final_root_real_nonempty_iff: habitado ⟺ c ∧ f ∧ pr ∧ e ∧ ATK.ClosedMathReal.Lacunas H Y",
+  "leitura": "índice, cobertura e boa fundação são construídos dentro da própria prova; a testemunha ⟨I,v⟩ é exatamente tão difícil quanto as 14 lacunas. Metadados (c f pr e) são proposições livres e não fecham nada.",
+  "guarda_contra_vacuidade": "com especificação arbitrária (statement := fun _ => True) FINAL_ROOT é habitado de graça; só SReal conta.",
+  "testemunha_construida": false
  },
  "linhas": {
   "RH": {
@@ -3247,5 +3252,222 @@
    "CLOSED_MATH": 0
   },
   "False_estabelecido_pela_composicao": false
- }
+ },
+ "atualizado": "2026-12-21",
+ "fonte": "conversa Claude + ciclo Railway 2026-12-21T02:38Z (deploy 613035d)",
+ "auditor_kernel": {
+  "LINES_GREEN": "0/7",
+  "BRIDGES_IN_KERNEL": "3/6",
+  "PRODUCERS_OPEN": "8/8",
+  "LINKINGS_OPEN": "3/5",
+  "CLOSED_MATH": false,
+  "FINAL_ROOT": "OPEN_MATH",
+  "FINAL_ROOT_nota": "o auditor grava null; aqui vale o estado calculado de FINAL_ROOT"
+ },
+ "lacunas": [
+  {
+   "id": "O1",
+   "campo": "rh",
+   "lean": "RH.produtor",
+   "tipo": "produtor",
+   "descricao": "RH: nenhum zero não trivial fora da reta crítica",
+   "V/F/C/N": [
+    0,
+    0,
+    0,
+    100
+   ],
+   "estado": "OPEN_MATH",
+   "obrigacao_registro": "O1m"
+  },
+  {
+   "id": "O2",
+   "campo": "beal",
+   "lean": "Beal.produtor",
+   "tipo": "produtor",
+   "descricao": "Beal: exclusão do resíduo de descida",
+   "V/F/C/N": [
+    0,
+    0,
+    0,
+    100
+   ],
+   "estado": "OPEN_MATH",
+   "obrigacao_registro": "O2"
+  },
+  {
+   "id": "B3",
+   "campo": "nsB3",
+   "lean": "NS.ponteB3 modeloNS",
+   "tipo": "ponte publicada",
+   "descricao": "Leray: critério de explosão",
+   "V/F/C/N": "sem evidência consolidada",
+   "estado": "VERIFIED",
+   "obrigacao_registro": "B3"
+  },
+  {
+   "id": "O3",
+   "campo": "nsO3",
+   "lean": "NS.produtorO3 modeloNS",
+   "tipo": "produtor",
+   "descricao": "NS: cota a priori de enstrofia",
+   "V/F/C/N": [
+    0,
+    0,
+    0,
+    100
+   ],
+   "estado": "OPEN_MATH",
+   "obrigacao_registro": "O3"
+  },
+  {
+   "id": "O4",
+   "campo": "pnp",
+   "lean": "PNP.produtorO4 modeloPNP SAT",
+   "tipo": "produtor",
+   "descricao": "SAT ∉ P sobre as máquinas da Mathlib",
+   "V/F/C/N": [
+    0,
+    0,
+    0,
+    100
+   ],
+   "estado": "OPEN_MATH",
+   "obrigacao_registro": "O4"
+  },
+  {
+   "id": "Mmod",
+   "campo": "modularidade",
+   "lean": "LigacaoBSD.Modularidade",
+   "tipo": "ponte publicada",
+   "descricao": "Wiles, Taylor–Wiles, BCDT",
+   "V/F/C/N": "sem evidência consolidada",
+   "estado": "PROOF_REQUIRED",
+   "obrigacao_registro": "Mod"
+  },
+  {
+   "id": "MW",
+   "campo": "mordellWeil",
+   "lean": "LigacaoBSD.MordellWeil",
+   "tipo": "ponte publicada",
+   "descricao": "Mordell–Weil",
+   "V/F/C/N": "sem evidência consolidada",
+   "estado": "PROOF_REQUIRED",
+   "obrigacao_registro": "MW"
+  },
+  {
+   "id": "B6",
+   "campo": "bsdB6",
+   "lean": "BSD.ponteB6 modeloCompleto",
+   "tipo": "ponte publicada",
+   "descricao": "Gross–Zagier–Kolyvagin",
+   "V/F/C/N": [
+    50,
+    0,
+    0,
+    50
+   ],
+   "estado": "PROOF_REQUIRED",
+   "obrigacao_registro": "B6"
+  },
+  {
+   "id": "O6",
+   "campo": "bsdO6",
+   "lean": "BSD.produtorO6 modeloCompleto",
+   "tipo": "produtor",
+   "descricao": "BSD para posto ≥ 2",
+   "V/F/C/N": [
+    0,
+    0,
+    0,
+    100
+   ],
+   "estado": "OPEN_MATH",
+   "obrigacao_registro": "O6"
+  },
+  {
+   "id": "O7",
+   "campo": "bsdO7",
+   "lean": "BSD.produtorO7 modeloCompleto",
+   "tipo": "produtor",
+   "descricao": "BSD: fórmula refinada",
+   "V/F/C/N": [
+    0,
+    0,
+    0,
+    100
+   ],
+   "estado": "OPEN_MATH",
+   "obrigacao_registro": "O7"
+  },
+  {
+   "id": "B5",
+   "campo": "hodgeB5",
+   "lean": "Hodge.ponteB5 H",
+   "tipo": "ponte publicada",
+   "descricao": "Hodge: Lefschetz",
+   "V/F/C/N": [
+    50,
+    0,
+    0,
+    50
+   ],
+   "estado": "PROOF_REQUIRED",
+   "obrigacao_registro": "B5"
+  },
+  {
+   "id": "O5",
+   "campo": "hodgeO5",
+   "lean": "Hodge.produtorO5 H",
+   "tipo": "produtor",
+   "descricao": "Hodge: codimensão intermediária",
+   "V/F/C/N": [
+    0,
+    0,
+    0,
+    100
+   ],
+   "estado": "OPEN_MATH",
+   "obrigacao_registro": "O5"
+  },
+  {
+   "id": "B7",
+   "campo": "ymB7",
+   "lean": "YM.ponteB7 Y",
+   "tipo": "ponte publicada",
+   "descricao": "Osterwalder–Schrader",
+   "V/F/C/N": [
+    50,
+    0,
+    0,
+    50
+   ],
+   "estado": "PROOF_REQUIRED",
+   "obrigacao_registro": "B7"
+  },
+  {
+   "id": "O8",
+   "campo": "ymO8",
+   "lean": "YM.produtorO8 Y",
+   "tipo": "produtor",
+   "descricao": "YM: construção 4D com gap",
+   "V/F/C/N": [
+    0,
+    0,
+    0,
+    100
+   ],
+   "estado": "OPEN_MATH",
+   "obrigacao_registro": "O8"
+  }
+ ],
+ "varredura": {
+  "repositorios": 51,
+  "privados_incluidos": false,
+  "json_de_evidencia": 7465,
+  "arquivos_lean_distintos": 9952
+ },
+ "composicao_textual": "0/7 linhas fecham sem prova externa depois da correção do #216 (antes: False fabricado)",
+ "hipoteses_fisicas": "atk-kernel/mcnf/hipoteses_fisicas.json (fora de OPEN_MATH/CLOSED_MATH)",
+ "atualizacao_automatica": "atk-kernel/mcnf/registro.py grava /data/agentes/registro/GLOBAL_STATE.json a cada ciclo"
 }

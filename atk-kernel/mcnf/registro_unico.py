@@ -404,11 +404,65 @@ def main():
             "situacao": "PENDENTE", "responsavel": "livre"})
     os.makedirs(SAIDA, exist_ok=True)
     for nome, d in (("GLOBAL_STATE.json", estado), ("EVIDENCE_REGISTRY.json", evid), ("AGENT_TASK_QUEUE.json", fila)):
+        caminho = os.path.join(SAIDA, nome)
+        if os.path.exists(caminho):
+            d = unir(d, json.load(open(caminho, encoding="utf-8")))
         sem_nulos(d, nome)
         with open(os.path.join(SAIDA, nome), "w", encoding="utf-8") as f:
             json.dump(d, f, ensure_ascii=False, indent=1)
             f.write("\n")
     print(json.dumps(estado["resumo"], ensure_ascii=False))
+
+
+CICLO = "registro compartilhado do ciclo (atk-kernel/mcnf/registro.py)"
+
+
+def unir(novo, anterior):
+    """Um esquema só, sem perder nada: as chaves deste gerador são reescritas; as do registro do ciclo
+    (registro.py, que o Railway relê como semente: FINAL_ROOT, lacunas, auditor_kernel...) ficam como estão.
+    Colisão de valor diferente guarda o valor anterior em <chave>_ciclo (ou <chave>_espelho_ATK no FINAL_ROOT);
+    itens de outra origem são mantidos com `origem`; NULL do ciclo vira estado nomeado."""
+    u = dict(novo)
+    formato_ciclo = "schema" not in anterior
+    for k, v in anterior.items():
+        if k not in novo:
+            u[k] = v
+        elif k == "itens" and isinstance(v, list):
+            meus = {json.dumps(i, sort_keys=True) for i in novo[k]}
+            fora = [dict(i, origem=i.get("origem", CICLO)) for i in v
+                    if isinstance(i, dict) and (formato_ciclo or i.get("origem") == CICLO)
+                    and json.dumps(i, sort_keys=True) not in meus]
+            u[k] = novo[k] + fora
+        elif k == "FINAL_ROOT" and isinstance(v, dict) and isinstance(novo[k], dict):
+            f = dict(novo[k])
+            for kk, vv in v.items():
+                if kk not in f:
+                    f[kk] = vv
+                elif f[kk] != vv and f"{kk}_espelho_ATK" not in v:
+                    f[f"{kk}_espelho_ATK"] = vv
+            u[k] = f
+        elif v != novo[k] and f"{k}_ciclo" not in anterior:
+            u[f"{k}_ciclo"] = v
+    if isinstance(u.get("auditor_kernel"), dict) and u["auditor_kernel"].get("FINAL_ROOT") is None and "FINAL_ROOT" in u:
+        u["auditor_kernel"]["FINAL_ROOT"] = u["FINAL_ROOT"].get("estado", "OPEN_MATH")
+        u["auditor_kernel"]["FINAL_ROOT_nota"] = "o auditor grava null; aqui vale o estado calculado de FINAL_ROOT"
+    if isinstance(u.get("lacunas"), list) and "lacunas_ClosedMathReal" in u:
+        por_campo = {x["campo"]: x for x in u["lacunas_ClosedMathReal"]}
+        for lac in u["lacunas"]:
+            x = por_campo.get(lac.get("campo"))
+            if x:
+                lac["estado"], lac["obrigacao_registro"] = x["estado"], x["obrigacao"]
+    return nomear_nulos(u)
+
+
+def nomear_nulos(x):
+    if x is None:
+        return "PARAMETER_UNRESOLVED"
+    if isinstance(x, dict):
+        return {k: nomear_nulos(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [nomear_nulos(v) for v in x]
+    return x
 
 
 def sem_nulos(x, onde):
