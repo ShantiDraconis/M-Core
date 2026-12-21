@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,existsSync,renameSync,openSync,fsyncSync,closeSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {spawnSync,spawn} from 'node:child_process';
 import {resolve} from 'node:path';
@@ -103,7 +103,7 @@ else if(cmd==='job'){
  // Delta: um pacote idêntico (mesma tarefa, mesmas evidências) não é reenviado se já passou no kernel ou se
  // esgotou MCORE_TENTATIVAS_MAX tentativas respondidas; falha de infraestrutura (worker_failed) não conta.
  const memPath=process.env.MCORE_AGENTES_MEMORIA||'';
- let memoria={};try{if(memPath&&existsSync(memPath))memoria=JSON.parse(readFileSync(memPath,'utf8'));}catch{memoria={};}
+ let memoria={};if(memPath&&existsSync(memPath))memoria=JSON.parse(readFileSync(memPath,'utf8'));
  const maxTent=Math.max(1,Number(process.env.MCORE_TENTATIVAS_MAX)||2);
  const base=job=>({id:job.id,task_ids:job.task_ids,tasks:work.tasks.filter(t=>job.task_ids.includes(t.id)),evidencias:evidenciasDo(job),foco:focoDo(job)});
  const hashDe=job=>createHash('sha256').update(JSON.stringify(base(job))).digest('hex').slice(0,16);
@@ -115,6 +115,7 @@ else if(cmd==='job'){
  const concurrency=Math.max(1,Math.min(4,Number(process.env.MCORE_WORKERS)||2));
  async function runOne(job){
   const h=hashDe(job);
+  if(existsSync(resolve(path,job.id+'.json')))throw Error('checkpoint existente; use um novo ciclo: '+job.id);
   // Tentativas anteriores (de qualquer versão do pacote) vão junto: a IA não repete o caminho que já falhou.
   const anteriores=Object.values(memoria[job.id]||{}).flatMap(m=>m.motivos||[]).slice(-5);
   const packet={...job,ordem:eligible.indexOf(job),tasks:work.tasks.filter(t=>job.task_ids.includes(t.id)),evidencias:evidenciasDo(job),foco:focoDo(job),
@@ -130,7 +131,12 @@ else if(cmd==='job'){
   });
   let returned=null;try{returned=JSON.parse(r.stdout);}catch{}
   const result={id:job.id,exit:r.status,error:r.error,signal:r.signal,stdout:r.stdout,stderr:r.stderr,returned,state:r.status===0&&returned!==null&&!r.error?'worker_returned_unverified':'worker_failed',packet_hash:h,certificate_issued:false};
-  writeFileSync(resolve(path,job.id+'.json'),JSON.stringify(result,null,2),{flag:'wx'});results.push({id:job.id,state:result.state});
+  const dest=resolve(path,job.id+'.json'),tmp=dest+'.tmp';
+  const fd=openSync(tmp,'wx');
+  try{writeFileSync(fd,JSON.stringify(result,null,2));fsyncSync(fd);}finally{closeSync(fd);}
+  renameSync(tmp,dest);
+  const dfd=openSync(path,'r');try{fsyncSync(dfd);}finally{closeSync(dfd);}
+  results.push({id:job.id,state:result.state});
   console.error(JSON.stringify({worker:job.id,state:result.state,completed:results.length,total:queue.length}));
  }
  await Promise.all(Array.from({length:concurrency},async()=>{while(cursor<queue.length){const job=queue[cursor++];await runOne(job);}}));
