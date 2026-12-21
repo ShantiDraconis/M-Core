@@ -96,18 +96,43 @@ def modulo_de(nome, prov):
     return ""
 
 
-def evidencia_kernel(nomes, tsv, prov):
+IMPORT = re.compile(r"^import\s+(ATK(?:\.[\w']+)+)", re.M)
+
+
+def fecho_imports(arq):
+    """Arquivos ATK alcançados por import a partir de `arq` (incluído), lidos do disco."""
+    vistos, pilha = set(), [arq]
+    while pilha:
+        a = pilha.pop()
+        if a in vistos:
+            continue
+        vistos.add(a)
+        caminho = os.path.join(RAIZ, a)
+        if os.path.exists(caminho):
+            for m in IMPORT.findall(open(caminho, encoding="utf-8").read()):
+                pilha.append(m.replace(".", "/") + ".lean")
+    return sorted(vistos)
+
+
+def evidencia_kernel(nomes, tsv, prov, designado=""):
+    """Resultado de kernel gravado por teorema. Vale só se o arquivo que declara E todo o seu fecho de imports
+    ATK têm hoje o sha256 auditado em provenance.json (fonte e dependências inalteradas)."""
     ev = []
     for n in nomes:
         if n not in tsv:
             continue
         ok, ax = tsv[n]
         arq = modulo_de(n, prov)
+        fecho = fecho_imports(arq) if arq else []
+        mudados = [f for f in fecho if not os.path.exists(os.path.join(RAIZ, f))
+                   or prov.get(f) != sha256(os.path.join(RAIZ, f))]
         atual = sha256(os.path.join(RAIZ, arq)) if arq and os.path.exists(os.path.join(RAIZ, arq)) else ""
-        ev.append({"teorema": n, "resultado_kernel": ok, "axiomas": ax, "axiomas_padrao": set(ax) <= PADRAO,
+        ev.append({"teorema": n, "designado": n == designado, "resultado_kernel": ok, "axiomas": ax,
+                   "axiomas_padrao": set(ax) <= PADRAO,
                    "arquivo": arq or "nao_localizado_pelo_namespace",
                    "sha256_auditado": prov.get(arq, "nao_registrado"), "sha256_atual": atual or "nao_localizado",
-                   "fonte_inalterada": bool(arq) and prov.get(arq) == atual,
+                   "fecho_imports": len(fecho), "fecho_alterado_ou_nao_auditado": mudados[:10],
+                   "fonte_inalterada": bool(arq) and not mudados,
                    "registro": "atk-kernel/audits/auditoria_axiomas.tsv"})
     return ev
 
@@ -238,9 +263,12 @@ def main():
         linha = linha_de.get(oid, o.get("problem", ""))
         nomes = [o[k] for k in ("proof_theorem", "fidelity_theorem") if o.get(k)]
         nomes += re.findall(r"\bATK(?:\.[\w']+)+", o.get("proof", ""))
-        ev = evidencia_kernel(list(dict.fromkeys(nomes)), tsv, prov)
+        ev = evidencia_kernel(list(dict.fromkeys(nomes)), tsv, prov, o.get("proof_theorem", o.get("fidelity_theorem", "")))
         decl = DECLARADO.get(o["status"], "VERIFICATION_REQUIRED")
-        ok_kernel = any(e["resultado_kernel"] == "OK" and e["axiomas_padrao"] and e["fonte_inalterada"] for e in ev)
+        # só a prova designada (proof_theorem; nas ligações, fidelity_theorem se não houver) certifica;
+        # os demais teoremas ficam como evidência auxiliar
+        ok_kernel = any(e["designado"] and e["resultado_kernel"] == "OK" and e["axiomas_padrao"]
+                        and e["fonte_inalterada"] for e in ev)
         if decl == "VERIFIED" and not ok_kernel:
             decl = "VERIFICATION_REQUIRED"
         ids_papel = [oid] + (["O1m"] if oid == "O1" else []) + (["enunciado"] if o.get("kind") == "ABERTA" else [])

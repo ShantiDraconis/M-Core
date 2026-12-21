@@ -32,7 +32,8 @@ def test_estados_e_kernel():
     for o in g["obrigacoes"].values():
         assert o["estado"] in permitidos
         if o["estado"] in ("VERIFIED", "CLOSED_MATH"):
-            assert any(e["resultado_kernel"] == "OK" and e["axiomas_padrao"] and e["fonte_inalterada"]
+            assert any(e["designado"] and e["resultado_kernel"] == "OK" and e["axiomas_padrao"]
+                       and e["fonte_inalterada"] and not e["fecho_alterado_ou_nao_auditado"]
                        for e in o["evidencia_kernel"])
         assert o["CertValid"] == (o["estado"] in ("VERIFIED", "CLOSED_MATH"))
     assert g["FINAL_ROOT"]["CLOSED_MATH"]["estado"] != "CLOSED_MATH" or g["FINAL_ROOT"]["CLOSED_MATH"]["portao_existe"]
