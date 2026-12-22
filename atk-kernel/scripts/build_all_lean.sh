@@ -2,7 +2,16 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.elan/bin:$PATH"
-git rev-parse HEAD
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  actual_sha="$(git rev-parse HEAD)"
+else
+  actual_sha="${RAILWAY_GIT_COMMIT_SHA:-}"
+fi
+[[ "$actual_sha" =~ ^[0-9a-f]{40}$ ]] || { echo "SOURCE_SHA_UNVERIFIED"; exit 1; }
+if [[ -n "${TARGET_SHA:-}" && "$actual_sha" != "$TARGET_SHA" ]]; then
+  echo "SOURCE_SHA_MISMATCH actual=$actual_sha expected=$TARGET_SHA"; exit 1
+fi
+echo "SOURCE_SHA=$actual_sha"
 cat lean-toolchain
 lake env lean --version
 if [[ "${CLEAN_BUILD:-0}" == 1 ]]; then lake clean; fi
