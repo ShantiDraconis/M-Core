@@ -199,6 +199,14 @@
           "declaration": "IsEmpty ZeroFora"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "RH_LOCAL",
+          "LOG_RATIO"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -252,6 +260,13 @@
           "declaration": "ExclusaoResidualDescida"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "MONOMIAL"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -325,6 +340,13 @@
           "declaration": "criterio"
         },
         "classification": "BRIDGE_REPRODUCED_ISOLATED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "LOG_RATIO"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -691,6 +713,13 @@
           "declaration": "EnstrophyAPrioriBound"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "LOG_RATIO"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -744,6 +773,13 @@
           "declaration": "SATNotInP"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "MONOMIAL"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -787,6 +823,13 @@
           "declaration": "Modularidade"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "BSD_LOCAL"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -854,6 +897,11 @@
           "declaration": "MordellWeil"
         },
         "classification": "BRIDGE_REPRODUCED_ISOLATED"
+      },
+      "preserved_limit_calculus": {
+        "references": [],
+        "status": "NO_DEMONSTRATED_TRANSFER",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -907,6 +955,13 @@
           "declaration": "GrossZagierKolyvagin"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "BSD_LOCAL"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -960,6 +1015,13 @@
           "declaration": "RankOpen"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "BSD_LOCAL"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -1013,6 +1075,13 @@
           "declaration": "RefinedOpen"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "BSD_LOCAL"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -1066,6 +1135,11 @@
           "declaration": "KnownCases"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [],
+        "status": "NO_DEMONSTRATED_TRANSFER",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -1119,6 +1193,11 @@
           "declaration": "MiddleCodimension"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [],
+        "status": "NO_DEMONSTRATED_TRANSFER",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -1172,6 +1251,11 @@
           "declaration": "OSReconstruction"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [],
+        "status": "NO_DEMONSTRATED_TRANSFER",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -1225,6 +1309,13 @@
           "declaration": "ConstructiveYM4D"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "EXPONENTIAL"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     }
   ],
@@ -1476,6 +1567,416 @@
         "LCDU_TERMINAL_NOT_ASSERTED"
       ],
       "scope": "Auxiliary and conditional composition only; universal temporal budget remains unproved."
+    }
+  },
+  "preserved_limit_calculus_20261222": {
+    "status": "ANALYTIC_AUXILIARY_NOT_KERNEL_CHECKED",
+    "terminal_certified": 0,
+    "results": {
+      "MONOMIAL": {
+        "statement": "H=1+(xD)^2; H^n(x^a)=(1+a^2)^n x^a for x>0, real a, natural n",
+        "normalization": "H^n(x^a)/(1+a^2)^n=x^a",
+        "quotient_limit": "A/B*x^(a-b); zero if a>b, A/B if a=b, signed infinity if a<b; A,B nonzero",
+        "examples": [
+          "1/6",
+          "3/7",
+          "0",
+          "+infinity",
+          "0",
+          "3",
+          "1",
+          "exp(6)",
+          "1"
+        ],
+        "example_scope": "Values from distinct illustrative limits, not universal terminal parameters"
+      },
+      "LOG_RATIO": {
+        "statement": "For positive C1 f,g, Q=f/g, J=integral from x0 to x of (f'/f-g'/g), Q=Q(x0)*exp(J)",
+        "limits": {
+          "negative_infinity": "0",
+          "positive_infinity": "+infinity",
+          "finite_c": "Q(x0)*exp(c)"
+        }
+      },
+      "RH_LOCAL": {
+        "statement": "For analytic xi(s)=(s-rho)^m h(s), h(rho)!=0, E=(s-rho)D, limit E^n xi/xi=m^n and limit (1+E^2)^n xi/xi=(1+m^2)^n",
+        "multiplicity_examples": [
+          {
+            "m": 1,
+            "values": [
+              "2",
+              "4",
+              "8",
+              "1024"
+            ]
+          },
+          {
+            "m": 2,
+            "values": [
+              "5",
+              "25",
+              "125",
+              "9765625"
+            ]
+          },
+          {
+            "m": 3,
+            "values": [
+              "10",
+              "100",
+              "1000",
+              "10000000000"
+            ]
+          },
+          {
+            "m": 4,
+            "values": [
+              "17",
+              "289",
+              "4913",
+              "2015993900449"
+            ]
+          }
+        ],
+        "proof": "Taylor expansion: E acts diagonally on powers of s-rho; leading coefficient multiplied by m^n or (1+m^2)^n. Divide by original leading term.",
+        "blocker": "Does not locate zeros or establish concrete DN convergence."
+      },
+      "BSD_LOCAL": {
+        "statement": "For analytic nonzero L near 1 with order r, limit (s-1)L'/L=r; leading coefficient=L^(r)(1)/r!",
+        "blocker": "No arithmetic rank equality or refined arithmetic coefficient established."
+      },
+      "EXPONENTIAL": {
+        "statement": "For p>0, T=x^(p+1)D, T^n exp(±a/x^p)=(∓ap)^n exp(±a/x^p)",
+        "blocker": "Does not establish exponential clustering for genuine Yang-Mills theory."
+      }
+    },
+    "policy": "No terminal proof or certification inferred from these identities; existing evidence and statuses preserved."
+  },
+  "compression_expansion_deduction_20261222": {
+    "status": "ANALYTIC_PROTOCOL_NOT_KERNEL_CHECKED",
+    "compression": "Preserve derivability of each original target; remove dependencies only with proof of redundancy. No claim of globally minimal or computable compression.",
+    "expansion": "Deductive closure under fixed sound rules; incremental proof enumeration and independent refutation; no guaranteed termination.",
+    "terminal_decision": {
+      "PROVED": "checked proof of original proposition",
+      "REFUTED": "checked proof of negation",
+      "OPEN": "neither checked witness available"
+    },
+    "shared_error": "Transfer certified bounds only through demonstrated equality or quantified inequalities; include additional numerical errors.",
+    "rh": {
+      "target": "D_N -> 0",
+      "sufficient": "limsup log(N)*W_N < infinity",
+      "not_equivalent_without_proof": "Convergence of fixed corrected Mobius approximant is sufficient, not established necessary.",
+      "rejected": "Polynomial decay of D_N incompatible with applicable Burnol lower bound; periodic variance o(N) false for corrected Mobius coefficients.",
+      "identities": [
+        "W_N=sum B_N(m)^2/(m(m+1))",
+        "B_N periodic with lcm(1,...,N)",
+        "Cov(g_a,g_b)=(gcd(a,b)^2-1)/(12ab)",
+        "D_infinity=norm(chi-P_V chi)^2",
+        "D_infinity=sup_{h in V_perp, norm(h)<=1}|inner(h,chi)|^2"
+      ],
+      "remaining": "Exclude h orthogonal to every generator but not to chi; or prove weighted energy convergence independently."
+    },
+    "validation": "No Lean build performed in this update. Preserve all prior terminal states. Prior numerical claims not independently reproduced."
+  },
+  "semantic_terminal_checkpoint_20261222": {
+    "status": "DIRECT_TYPES_AUDITED_TERMINAL_OPEN",
+    "priority": "NEXT_TERMINAL_GATE",
+    "baseline": {
+      "commit": "0a0c21d929d6c90223b37d8fda1a693262937a18",
+      "deployment": "987df89c-90a0-492e-b738-a6a06aa2d4c0",
+      "build_jobs": 3263,
+      "marker": "CADEIA_OK",
+      "audited_chain_declarations": 17
+    },
+    "mc04_fix": {
+      "commit": "4899fb2a53a203f7cf5b16abe3cd9fa5fa0ebde9",
+      "deployment": "bc5814f5-75cc-413c-a398-859f18c95cad",
+      "status": "FAILED_BUILD_IMAGE_CAUSE_UNAVAILABLE"
+    },
+    "targets": [
+      {
+        "declaration": "ATK.CadeiaCompleta.zero_fora_esvazia",
+        "status": "OBSTRUCTION_IMPLIES_EMPTY_FINAL_ROOT_NOT_OBSTRUCTION_EXCLUSION"
+      },
+      {
+        "declaration": "ATK.CadeiaCompleta.beal_esvazia",
+        "status": "OBSTRUCTION_IMPLIES_EMPTY_FINAL_ROOT_NOT_OBSTRUCTION_EXCLUSION"
+      },
+      {
+        "declaration": "ATK.CadeiaCompleta.ns_esvazia",
+        "status": "OBSTRUCTION_IMPLIES_EMPTY_FINAL_ROOT_NOT_OBSTRUCTION_EXCLUSION"
+      },
+      {
+        "declaration": "ATK.CadeiaCompleta.pnp_esvazia",
+        "status": "OBSTRUCTION_IMPLIES_EMPTY_FINAL_ROOT_NOT_OBSTRUCTION_EXCLUSION"
+      },
+      {
+        "declaration": "ATK.CadeiaCompleta.bsd_esvazia",
+        "status": "OBSTRUCTION_IMPLIES_EMPTY_FINAL_ROOT_NOT_OBSTRUCTION_EXCLUSION"
+      },
+      {
+        "declaration": "ATK.CadeiaCompleta.hodge_esvazia",
+        "status": "OBSTRUCTION_IMPLIES_EMPTY_FINAL_ROOT_NOT_OBSTRUCTION_EXCLUSION"
+      },
+      {
+        "declaration": "ATK.CadeiaCompleta.ym_esvazia",
+        "status": "OBSTRUCTION_IMPLIES_EMPTY_FINAL_ROOT_NOT_OBSTRUCTION_EXCLUSION"
+      },
+      {
+        "declaration": "ATK.CadeiaCompleta.final_root_real_iff",
+        "status": "CONDITIONAL_EQUIVALENCE"
+      }
+    ],
+    "required": [
+      "Recover full declaration types and proof bodies at exact audited SHA",
+      "Enumerate explicit and implicit premises and transitive dependencies",
+      "Distinguish unconditional exclusion from conditional implication and equivalence",
+      "Check correspondence to original classical statements",
+      "Audit axioms and absence of sorryAx; reject circular dependencies and unproved witnesses",
+      "Record exact remaining premises and independent proof or refutation routes",
+      "Issue terminal certificate only with checked unconditional proof of original target or its negation"
+    ],
+    "resume_rule": "Do not repeat successful unchanged builds; validate MC04 delta and perform semantic audit before any terminal claim.",
+    "terminal_promotion": false,
+    "source": "atk-kernel/ATK/CadeiaCompleta.lean@0a0c21d929d6c90223b37d8fda1a693262937a18",
+    "findings": {
+      "refutation": "Each esvazia takes an obstruction witness and returns IsEmpty FINAL_ROOT; no unconditional exclusion.",
+      "equivalence_premises": [
+        "EnstrofiaGlobal",
+        "OSConverse Y"
+      ],
+      "bridges": [
+        "modularidade",
+        "bsdB6",
+        "hodgeB5",
+        "ymB7"
+      ],
+      "metadata": [
+        "c",
+        "f",
+        "pr",
+        "e"
+      ],
+      "next": "Prove original targets independently; audit imported bridge fidelity and transitive dependencies."
+    }
+  },
+  "terminal_proof_tree": {
+    "status": "OPEN",
+    "nodes": [
+      {
+        "id": "RH",
+        "refutation": "ATK.CadeiaCompleta.zero_fora_esvazia",
+        "target": "IsEmpty ATK.ForaDaLinha.ZeroFora",
+        "status": "OPEN",
+        "certificate": "NOT_ISSUED",
+        "required": [
+          "independent proof or counterexample",
+          "original statement correspondence",
+          "kernel build",
+          "transitive axiom audit"
+        ]
+      },
+      {
+        "id": "BEAL",
+        "refutation": "ATK.CadeiaCompleta.beal_esvazia",
+        "target": "forall a b c x y z, not ObstrucaoBeal a b c x y z",
+        "status": "OPEN",
+        "certificate": "NOT_ISSUED",
+        "required": [
+          "independent proof or counterexample",
+          "original statement correspondence",
+          "kernel build",
+          "transitive axiom audit"
+        ]
+      },
+      {
+        "id": "NS",
+        "refutation": "ATK.CadeiaCompleta.ns_esvazia",
+        "target": "not ObstrucaoNS",
+        "status": "OPEN",
+        "certificate": "NOT_ISSUED",
+        "required": [
+          "independent proof or counterexample",
+          "original statement correspondence",
+          "kernel build",
+          "transitive axiom audit"
+        ]
+      },
+      {
+        "id": "PNP",
+        "refutation": "ATK.CadeiaCompleta.pnp_esvazia",
+        "target": "not ObstrucaoPNP",
+        "status": "OPEN",
+        "certificate": "NOT_ISSUED",
+        "required": [
+          "independent proof or counterexample",
+          "original statement correspondence",
+          "kernel build",
+          "transitive axiom audit"
+        ]
+      },
+      {
+        "id": "BSD",
+        "refutation": "ATK.CadeiaCompleta.bsd_esvazia",
+        "target": "not ObstrucaoBSD modeloCompleto",
+        "status": "OPEN",
+        "certificate": "NOT_ISSUED",
+        "required": [
+          "independent proof or counterexample",
+          "original statement correspondence",
+          "kernel build",
+          "transitive axiom audit"
+        ]
+      },
+      {
+        "id": "HODGE",
+        "refutation": "ATK.CadeiaCompleta.hodge_esvazia",
+        "target": "not ObstrucaoHodge H",
+        "status": "OPEN",
+        "certificate": "NOT_ISSUED",
+        "required": [
+          "independent proof or counterexample",
+          "original statement correspondence",
+          "kernel build",
+          "transitive axiom audit"
+        ]
+      },
+      {
+        "id": "YM",
+        "refutation": "ATK.CadeiaCompleta.ym_esvazia",
+        "target": "not ObstrucaoYM Y",
+        "status": "OPEN",
+        "certificate": "NOT_ISSUED",
+        "required": [
+          "independent proof or counterexample",
+          "original statement correspondence",
+          "kernel build",
+          "transitive axiom audit"
+        ]
+      }
+    ],
+    "root": {
+      "status": "NOT_VERIFIED",
+      "requires": [
+        "seven original target proofs",
+        "required bridge witnesses or independently justified replacement",
+        "metadata witnesses"
+      ],
+      "certificate": "NOT_ISSUED"
+    },
+    "build": {
+      "last_success": "987df89c-90a0-492e-b738-a6a06aa2d4c0",
+      "last_failed": "bc5814f5-75cc-413c-a398-859f18c95cad",
+      "failure": "BUILD_IMAGE",
+      "cause": "UNAVAILABLE"
+    },
+    "claim_policy": "No terminal claim without verified witness."
+  },
+  "zero_infinity_publication_20261222": {
+    "status": "ANALYTIC_RESULTS_LEAN_VALIDATION_PENDING",
+    "sources": {
+      "duality": "9821577c89cdca4d7a319edbd03ab6584896431f",
+      "build": "24ece05e06ff8e2af106fb14c3fcc02f66d8cca2",
+      "mc04": "7aab5c3086dc848c63a03d7260de81aba3c026fe",
+      "witnesses": "408f36397bfc103365272355e6252163a56e65a0"
+    },
+    "results": [
+      "For positive D_n, convergence to zero iff reciprocal divergence to infinity.",
+      "For positive nonincreasing D_n, limit equals infimum.",
+      "For x >= 0, x/(1+x)+1/(1+x)=1.",
+      "For a_n=1-D_(n+1)/D_n, sum -log(1-a_n)=log(D_1/D_N) over n=1,...,N-1.",
+      "Uniform contraction along an unbounded subsequence implies convergence to zero for nonincreasing D_n; existence of such subsequence remains open for RH.",
+      "For corrected unsmoothed Mobius residual supported in (0,1/N], a zero rho with Re rho=sigma>1/2 implies W_N >= (2sigma-1)N^(2sigma-1)/|rho|^2.",
+      "Analytic refutation of W_N -> 0 for that fixed unsmoothed family: on [N,2N), B_N=M-C_N; overlapping windows imply C_(2N)-C_N=o(sqrt N) if W_N->0; dyadic telescoping implies integral_N^2N |M|^2=o(N^2); Mellin transform then has delta F(rho+delta)->0 at a critical-line zero, contradicting pole of 1/(s zeta(s)). Requires independent formal audit."
+    ],
+    "mc04": "Positive infinitesimal and zero standard part coexist; not equality of infinitesimal and zero.",
+    "terminal_certificates_issued": 0,
+    "terminal_status": "NOT_VERIFIED",
+    "numerical_evidence": "Earlier numerical tables not independently reproduced; not certified."
+  },
+  "terminal_foundation_20261222": {
+    "status": "SOURCE_PUBLISHED_KERNEL_PENDING",
+    "sha": "65a2ceac9312570135f0e8a86d0bb0f4be7d85ae",
+    "path": "atk-kernel/ATK/TerminalFoundation.lean",
+    "dependencies": [
+      "ATK.TerminalWitnesses",
+      "ATK.CompressionFoundation"
+    ],
+    "theorems": [
+      "inhabitant_exists",
+      "inhabitant_transfer",
+      "inhabitant_composition",
+      "inhabitant_refutation",
+      "bilateral_exclusion",
+      "proposition_witness"
+    ],
+    "chain": [
+      "original_statement",
+      "independent_proof_or_refutation",
+      "inhabitant",
+      "kernel_validation",
+      "transitive_axiom_audit",
+      "semantic_fidelity",
+      "certificate",
+      "claim"
+    ],
+    "targets": {
+      "RH": {
+        "inhabitant": "OPEN",
+        "certificate": "NOT_ISSUED",
+        "claim": "NOT_AUTHORIZED"
+      },
+      "Beal": {
+        "inhabitant": "OPEN",
+        "certificate": "NOT_ISSUED",
+        "claim": "NOT_AUTHORIZED"
+      },
+      "NS": {
+        "inhabitant": "OPEN",
+        "certificate": "NOT_ISSUED",
+        "claim": "NOT_AUTHORIZED"
+      },
+      "PNP": {
+        "inhabitant": "OPEN",
+        "certificate": "NOT_ISSUED",
+        "claim": "NOT_AUTHORIZED"
+      },
+      "BSD": {
+        "inhabitant": "OPEN",
+        "certificate": "NOT_ISSUED",
+        "claim": "NOT_AUTHORIZED"
+      },
+      "Hodge": {
+        "inhabitant": "OPEN",
+        "certificate": "NOT_ISSUED",
+        "claim": "NOT_AUTHORIZED"
+      },
+      "YM": {
+        "inhabitant": "OPEN",
+        "certificate": "NOT_ISSUED",
+        "claim": "NOT_AUTHORIZED"
+      }
+    },
+    "terminal_status": "NOT_VERIFIED"
+  },
+  "foundation_python_validation_20261222": {
+    "status": "FINITE_EXACT_RATIONAL_TESTS_PASS",
+    "total": 23900,
+    "checks": {
+      "reciprocal": 10000,
+      "coexistence": 100,
+      "relative_step": 10000,
+      "contraction": 1900,
+      "obstruction": 1900
+    },
+    "lean": "NOT_VERIFIED",
+    "terminal_certificates": 0,
+    "scope": "Finite rational identities and constructed sequences, not actual RH residual or conjecture witnesses",
+    "railway": {
+      "compression": "BUILDING",
+      "duality": "FAILED_BUILD_IMAGE",
+      "witnesses": "FAILED_BUILD_IMAGE",
+      "mc04_previous": "FAILED_BUILD_IMAGE"
     }
   }
 }
