@@ -6,7 +6,7 @@ export LEAN_NUM_THREADS=2
 lean --version && lake --version && python3 --version || exit 1
 lake exe cache get || exit 1
 failed=0
-for m in DiscreteLoss MC04Audit XiTP ClosureLinks UnifiedPolarity ResidualResolution UniversalResolution ResiduosExatos ConflictResolution EvidenciaCertificados SpectralCoexistence SpectralResidualLimit Obstrucoes ObstrucoesNSYM ResiduoYM PonteNS ZeroInfinityDuality CompressionFoundation SymmetricDissipation RiemannConcrete NecessidadeRH RHCaptureAsymptotic CadeiaCompleta TerminalWitnesses TerminalFoundation; do
+for m in LogarithmicLoss DiscreteLoss MC04Audit XiTP ClosureLinks UnifiedPolarity ResidualResolution UniversalResolution ResiduosExatos ConflictResolution EvidenciaCertificados SpectralCoexistence SpectralResidualLimit Obstrucoes ObstrucoesNSYM ResiduoYM PonteNS ZeroInfinityDuality CompressionFoundation SymmetricDissipation RiemannConcrete NecessidadeRH RHCaptureAsymptotic CadeiaCompleta TerminalWitnesses TerminalFoundation; do
   echo "START $m"
   if lake build ATK.$m 2>&1 | tee /tmp/atk-audit/$m.log; then
     echo "BUILD_OK $m"
