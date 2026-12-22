@@ -29,6 +29,36 @@ def sub (x y : TState) : TState := x + (-y)
     sub x x = 0 := by
   exact MCore.FinalFail.MaterialAlgebra.TriState.add_neg x
 
+/-- Additive right cancellation in the explicit three-element group. -/
+theorem add_right_cancel
+    (a b c : TState) (h : a + c = b + c) :
+    a = b := by
+  have h' := congrArg (fun t : TState => t + (-c)) h
+  have ha : (a + c) + (-c) = a := by
+    rw [
+      MCore.FinalFail.MaterialAlgebra.TriState.add_assoc,
+      MCore.FinalFail.MaterialAlgebra.TriState.add_neg,
+      MCore.FinalFail.MaterialAlgebra.TriState.add_seed
+    ]
+  have hb : (b + c) + (-c) = b := by
+    rw [
+      MCore.FinalFail.MaterialAlgebra.TriState.add_assoc,
+      MCore.FinalFail.MaterialAlgebra.TriState.add_neg,
+      MCore.FinalFail.MaterialAlgebra.TriState.add_seed
+    ]
+  calc
+    a = (a + c) + (-c) := ha.symm
+    _ = (b + c) + (-c) := h'
+    _ = b := hb
+
+/-- Additive left cancellation. -/
+theorem add_left_cancel
+    (a b c : TState) (h : c + a = c + b) :
+    a = b := by
+  rw [MCore.FinalFail.MaterialAlgebra.TriState.add_comm c a,
+      MCore.FinalFail.MaterialAlgebra.TriState.add_comm c b] at h
+  exact add_right_cancel a b c h
+
 /-- Square. -/
 def sq (x : TState) : TState := x * x
 
@@ -98,7 +128,31 @@ explicit degree-at-most-two Lagrange formula. -/
 theorem interpolate_exact (f : TState → TState) :
     ∀ x, interpolate f x = f x := by
   intro x
-  cases x <;> rfl
+  cases x with
+  | seed =>
+      simp only [
+        interpolate,
+        basis0_seed, basis1_seed, basis2_seed,
+        MCore.FinalFail.MaterialAlgebra.TriState.mul_one,
+        MCore.FinalFail.MaterialAlgebra.TriState.mul_zero
+      ]
+      cases h : f .seed <;> rfl
+  | transit =>
+      simp only [
+        interpolate,
+        basis0_transit, basis1_transit, basis2_transit,
+        MCore.FinalFail.MaterialAlgebra.TriState.mul_zero,
+        MCore.FinalFail.MaterialAlgebra.TriState.mul_one
+      ]
+      cases h : f .transit <;> rfl
+  | manifest =>
+      simp only [
+        interpolate,
+        basis0_manifest, basis1_manifest, basis2_manifest,
+        MCore.FinalFail.MaterialAlgebra.TriState.mul_zero,
+        MCore.FinalFail.MaterialAlgebra.TriState.mul_one
+      ]
+      cases h : f .manifest <;> rfl
 
 /-- Functional extensional form: every endomorphism is its quadratic
 interpolant. -/
@@ -142,15 +196,23 @@ theorem affine_injective
     (a b : TState) (ha : a ≠ 0) :
     Function.Injective (affine a b) := by
   intro x y h
-  cases a <;> cases b <;> cases x <;> cases y <;> simp [affine] at ha h ⊢
+  have hm : a * x = a * y := by
+    exact add_right_cancel (a * x) (a * y) b h
+  exact MCore.FinalFail.MaterialDerived.TriState.mul_left_cancel_nonzero ha hm
 
 /-- Every nonzero affine slope yields a surjective operator. -/
 theorem affine_surjective
     (a b : TState) (ha : a ≠ 0) :
     Function.Surjective (affine a b) := by
   intro y
-  cases a <;> cases b <;> cases y <;> simp [affine] at ha ⊢ <;>
-    first | exact ⟨.seed, rfl⟩ | exact ⟨.transit, rfl⟩ | exact ⟨.manifest, rfl⟩
+  refine ⟨a * (y + (-b)), ?_⟩
+  cases a with
+  | seed =>
+      exact False.elim (ha rfl)
+  | transit =>
+      cases b <;> cases y <;> rfl
+  | manifest =>
+      cases b <;> cases y <;> rfl
 
 theorem affine_bijective
     (a b : TState) (ha : a ≠ 0) :
@@ -186,20 +248,20 @@ theorem affine_injective
     Function.Injective (affine a b) := by
   intro x y h
   apply MCore.FinalFail.MaterialAlgebra.SevenLaneVector.extensionality
-  · exact TriState.affine_injective a b.riemann ha
-      (congrArg (fun z : LaneVector => z.riemann) h)
-  · exact TriState.affine_injective a b.beal ha
-      (congrArg (fun z : LaneVector => z.beal) h)
-  · exact TriState.affine_injective a b.pvsnp ha
-      (congrArg (fun z : LaneVector => z.pvsnp) h)
-  · exact TriState.affine_injective a b.navierStokes ha
-      (congrArg (fun z : LaneVector => z.navierStokes) h)
-  · exact TriState.affine_injective a b.hodge ha
-      (congrArg (fun z : LaneVector => z.hodge) h)
-  · exact TriState.affine_injective a b.bsd ha
-      (congrArg (fun z : LaneVector => z.bsd) h)
-  · exact TriState.affine_injective a b.yangMills ha
-      (congrArg (fun z : LaneVector => z.yangMills) h)
+  · apply TriState.affine_injective a b.riemann ha
+    exact congrArg (fun z : LaneVector => z.riemann) h
+  · apply TriState.affine_injective a b.beal ha
+    exact congrArg (fun z : LaneVector => z.beal) h
+  · apply TriState.affine_injective a b.pvsnp ha
+    exact congrArg (fun z : LaneVector => z.pvsnp) h
+  · apply TriState.affine_injective a b.navierStokes ha
+    exact congrArg (fun z : LaneVector => z.navierStokes) h
+  · apply TriState.affine_injective a b.hodge ha
+    exact congrArg (fun z : LaneVector => z.hodge) h
+  · apply TriState.affine_injective a b.bsd ha
+    exact congrArg (fun z : LaneVector => z.bsd) h
+  · apply TriState.affine_injective a b.yangMills ha
+    exact congrArg (fun z : LaneVector => z.yangMills) h
 
 /-- Hamming geometry is invariant under a common nondegenerate affine change
 of coordinates. -/
@@ -214,7 +276,9 @@ theorem hamming_affine
           TriState.affine a b.riemann y.riemann ↔
         x.riemann = y.riemann := by
     constructor
-    · exact TriState.affine_injective a b.riemann ha
+    · intro h
+      apply TriState.affine_injective a b.riemann ha
+      exact h
     · intro h
       exact congrArg (TriState.affine a b.riemann) h
   have hB :
@@ -222,7 +286,9 @@ theorem hamming_affine
           TriState.affine a b.beal y.beal ↔
         x.beal = y.beal := by
     constructor
-    · exact TriState.affine_injective a b.beal ha
+    · intro h
+      apply TriState.affine_injective a b.beal ha
+      exact h
     · intro h
       exact congrArg (TriState.affine a b.beal) h
   have hP :
@@ -230,7 +296,9 @@ theorem hamming_affine
           TriState.affine a b.pvsnp y.pvsnp ↔
         x.pvsnp = y.pvsnp := by
     constructor
-    · exact TriState.affine_injective a b.pvsnp ha
+    · intro h
+      apply TriState.affine_injective a b.pvsnp ha
+      exact h
     · intro h
       exact congrArg (TriState.affine a b.pvsnp) h
   have hN :
@@ -238,7 +306,9 @@ theorem hamming_affine
           TriState.affine a b.navierStokes y.navierStokes ↔
         x.navierStokes = y.navierStokes := by
     constructor
-    · exact TriState.affine_injective a b.navierStokes ha
+    · intro h
+      apply TriState.affine_injective a b.navierStokes ha
+      exact h
     · intro h
       exact congrArg (TriState.affine a b.navierStokes) h
   have hH :
@@ -246,7 +316,9 @@ theorem hamming_affine
           TriState.affine a b.hodge y.hodge ↔
         x.hodge = y.hodge := by
     constructor
-    · exact TriState.affine_injective a b.hodge ha
+    · intro h
+      apply TriState.affine_injective a b.hodge ha
+      exact h
     · intro h
       exact congrArg (TriState.affine a b.hodge) h
   have hD :
@@ -254,7 +326,9 @@ theorem hamming_affine
           TriState.affine a b.bsd y.bsd ↔
         x.bsd = y.bsd := by
     constructor
-    · exact TriState.affine_injective a b.bsd ha
+    · intro h
+      apply TriState.affine_injective a b.bsd ha
+      exact h
     · intro h
       exact congrArg (TriState.affine a b.bsd) h
   have hY :
@@ -262,7 +336,9 @@ theorem hamming_affine
           TriState.affine a b.yangMills y.yangMills ↔
         x.yangMills = y.yangMills := by
     constructor
-    · exact TriState.affine_injective a b.yangMills ha
+    · intro h
+      apply TriState.affine_injective a b.yangMills ha
+      exact h
     · intro h
       exact congrArg (TriState.affine a b.yangMills) h
   simp [hR, hB, hP, hN, hH, hD, hY]
@@ -270,6 +346,7 @@ theorem hamming_affine
 end SevenLaneVector
 
 #print axioms MCore.FinalFail.MaterialPolynomial.TriState.every_unary_operator_is_quadratic
+#print axioms MCore.FinalFail.MaterialPolynomial.TriState.add_right_cancel
 #print axioms MCore.FinalFail.MaterialPolynomial.TriState.affine_comp
 #print axioms MCore.FinalFail.MaterialPolynomial.TriState.affine_bijective
 #print axioms MCore.FinalFail.MaterialPolynomial.TriState.frobenius_eq_id
