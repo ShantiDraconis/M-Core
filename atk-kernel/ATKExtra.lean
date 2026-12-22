@@ -346,6 +346,7 @@ import ATK.ResiduoPontual
 import ATK.MapaLacunas
 import ATK.SubelosRH
 import ATK.SubelosBeal
+import ATK.SubelosOutros
 import ATK.EsferaInversao
 import ATK.QuebraNaoRH
 import ATK.ZerosTruncados
