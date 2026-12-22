@@ -1,34 +1,18 @@
 {
-  "schema": "elyon.claim1-7-only.v1",
+  "schema": "elyon.claim1-7-only.v3",
   "scope": "CLAIM1_TO_CLAIM7_ONLY",
-  "source_final_chain_sha": "e7f317db45fc944226d9dce6223de45ad05bc01c",
-  "source_final_chain_run": 36024920522,
-  "include": [
-    "MCore.Real.BridgeSeven",
-    "MCore.Real.SevenRealProducer",
-    "MCore.Real.SevenExternalCertificate",
-    "MCore.Real.FinalChain"
-  ],
-  "exclude": [
-    "P01ConstructionGap",
-    "G21Pointwise",
-    "P02Target",
-    "FinalExternalTwoGap",
-    "all unrelated proof lanes"
-  ],
-  "endpoint_chain": [
+  "source": "MCore.Real.Claim1To7Only",
+  "claims": [
     "Claim1",
     "Claim2",
     "Claim3",
     "Claim4",
     "Claim5",
     "Claim6",
-    "Claim7",
-    "SevenGreenEvidenceConcrete",
-    "RealProducer",
-    "EXTERNAL_CERTIFICATE",
-    "FINAL_ROOT",
-    "FINAL_PROOF"
+    "Claim7"
   ],
-  "policy": "No cross-lane imports or promotion from unrelated producers. This lane certifies only the concrete Claim1-7 chain already kernel-checked at the pinned source."
+  "external_certificate": "MCore.Real.Claim1To7Only.canonicalExternalCertificate",
+  "final_root": "MCore.Real.Claim1To7Only.canonicalFinalRoot",
+  "final_proof": "MCore.Real.Claim1To7Only.canonicalFinalProof",
+  "policy": "All three endpoints are aliases/theorems over Claim1To7Evidence only. No P01, G21, P02Target, FinalExternalTwoGap, unrelated producer, or external lane is part of this package."
 }
