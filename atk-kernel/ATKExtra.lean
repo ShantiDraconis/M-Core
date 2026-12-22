@@ -342,6 +342,7 @@ import ATK.VarreduraHipoteses
 import ATK.SetaDN
 import ATK.ResiduoMoebius
 import ATK.RotaNaoSuavizada
+import ATK.ResiduoPontual
 import ATK.EsferaInversao
 import ATK.QuebraNaoRH
 import ATK.ZerosTruncados
