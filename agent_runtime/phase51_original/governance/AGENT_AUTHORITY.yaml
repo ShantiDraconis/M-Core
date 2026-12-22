@@ -1,0 +1,43 @@
+version: '1.0'
+status: proposed
+policy: GREEN_CONSTITUTION.md
+default_permission: deny
+roles:
+  Shanti: [orchestrate, request_transition, request_route]
+  FinalRoot: [select_route, request_route, request_transition]
+  A01: [commit_state, read_state]
+  A02: [write_checkpoint, request_recovery, request_transition]
+  A03: [diagnose_build, request_transition]
+  A04: [repair_candidate, request_transition, request_route]
+  A05: [propose_policy, validate_policy]
+  A06: [authorize_certificate, authorize_revocation, request_transition]
+  A07: [authorize_production, flag_contamination, request_transition]
+  A08: [audit_provenance, flag_contamination, request_transition]
+  A09: [append_evidence, attest_manifest]
+  A10: [reproduce_independently, attest_reproduction]
+  A11: [propose_obstruction, request_transition]
+  A12: [attest_route_exhaustion, request_route, request_transition]
+  Producer: [produce_candidate, request_transition]
+  Formalizer: [formalize_candidate, request_transition]
+  Maintainer: [approve_policy_version]
+resources:
+  state/obligations.jsonl:
+    writers: [A01]
+  state/checkpoints/:
+    writers: [A02]
+  evidence/:
+    writers: [A09]
+    mode: append_only
+  governance/:
+    proposers: [A05]
+    approvers: [Maintainer]
+constraints:
+  - All agents may read authorized state snapshots; candidate access is scoped by firewall policy.
+  - A01 validates transition authorization, evidence, expected revision and policy hash before atomic append.
+  - A02 cannot overwrite state or restore a stale certification; recovery is committed through A01.
+  - A06 cannot produce or repair the candidate it certifies.
+  - A10 must be independent of candidate production and certification.
+  - Producers and formalizers cannot authorize certificates or write state directly.
+  - A09 stores authenticated attestations without changing their contents.
+  - Missing authentication, permissions or evidence denies the operation.
+  - Role separation must be enforced by runtime identities and protected storage, not names alone.
