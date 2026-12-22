@@ -32,11 +32,14 @@ import ATK.BSDReductionSmoothTransport
 import ATK.BSDShaFiniteLayers
 import ATK.BSDShaPrimaryTransport
 import ATK.BSDUniversalCoefficientBound
+import ATK.BealCaixasReflexao
 import ATK.BealConfronto
 import ATK.BealCrossSieve
 import ATK.BealDescent
 import ATK.BealFermat
 import ATK.BealProducerComparison
+import ATK.BealUniforme
+import ATK.BilateralConvergence
 import ATK.CertificateCompatibility
 import ATK.CertificateIntegration
 import ATK.CertifiedPromotion
@@ -51,6 +54,9 @@ import ATK.ClosureLinks
 import ATK.Coexistence
 import ATK.Coexistencia
 import ATK.CoexistenciaPontes
+import ATK.ComplementaryBounds
+import ATK.ComplementaryDynamics
+import ATK.ComplementaryRoot
 import ATK.ConcreteIndex
 import ATK.ConcreteProofGraph
 import ATK.ConcreteTerminalCertificate
@@ -62,6 +68,7 @@ import ATK.Conditional.YangMillsResearchProgram
 import ATK.ConditionalClassification
 import ATK.ConflictResolution
 import ATK.ConsolidatedProof
+import ATK.ContracaoMultiescala
 import ATK.ConvergenceLedger
 import ATK.CookLevinFinal
 import ATK.CookLevinGen
@@ -92,11 +99,14 @@ import ATK.Discovery.Produtores
 import ATK.Discovery.RhoMeio
 import ATK.Discovery.Truncamento
 import ATK.DuasFaces
+import ATK.ElosFortalecidos
 import ATK.Enstrophy
 import ATK.EvidenceCompression
 import ATK.EvidenciaCertificados
 import ATK.Exact
+import ATK.Experiments.CoexistenceKernel
 import ATK.FCNavierStokes
+import ATK.FDEClosure
 import ATK.FermatAux
 import ATK.FinalCertificate
 import ATK.FinalRootClayBeal
@@ -135,7 +145,10 @@ import ATK.GeradorArit
 import ATK.GeradorForm
 import ATK.GeradorTM
 import ATK.GlobalClosureGate
+import ATK.GramCorrelacao
 import ATK.GramMdc
+import ATK.HodgeAnalitico
+import ATK.HodgeCartas
 import ATK.Horizon
 import ATK.HypergraphBSDExample
 import ATK.HypergraphTermination
@@ -161,6 +174,8 @@ import ATK.Intersections.NS_Hodge_Decomposition
 import ATK.Intersections.NS_YM_Contraction
 import ATK.Intersections.PNP_Beal_Discrete
 import ATK.Intersections.ResidualTransportLemmas
+import ATK.JanelasOrdemK
+import ATK.JointFunctionals
 import ATK.LCDU.Pointwise
 import ATK.LCDU.Tests
 import ATK.LCDUTerminalComposition
@@ -196,6 +211,7 @@ import ATK.MathlibBridge.HodgePrincipalOpen
 import ATK.MathlibBridge.HodgePrincipalOpenTopology
 import ATK.MathlibBridge.HodgeSchemePoints
 import ATK.MathlibBridge.HodgeSchemePrincipalOpen
+import ATK.MissingParameters
 import ATK.ModelFaithfulness
 import ATK.ModelFidelity
 import ATK.NSAltaOrdem
@@ -224,8 +240,10 @@ import ATK.NSUnicidade
 import ATK.NS_YM_Contraction
 import ATK.NormalizedWitness
 import ATK.O1Hypothetical
+import ATK.ObligationChains
 import ATK.Obstrucoes
 import ATK.ObstrucoesNSYM
+import ATK.ParameterCertificate
 import ATK.ParametrosModelo
 import ATK.PassPropagation
 import ATK.PassRoot
@@ -261,6 +279,7 @@ import ATK.ProofFrontier
 import ATK.ProofTermRegistry
 import ATK.QuasiRiemann
 import ATK.R01TerminalAudit
+import ATK.RHCD3Insuficiente
 import ATK.RHCaptureAlgebra
 import ATK.RHCaptureAsymptotic
 import ATK.RHConvergence
@@ -272,6 +291,10 @@ import ATK.RHThresholdGain
 import ATK.RecoveredComposition
 import ATK.RecoveryEvidenceIntegration
 import ATK.RefutacaoTri
+import ATK.ResidualFrontier
+import ATK.ResidualFrontierRH
+import ATK.ResidualFrontierRHPoli
+import ATK.ResidualFrontierRotas
 import ATK.ResidualModel
 import ATK.ResidualResolution
 import ATK.ResiduosExatos
@@ -312,6 +335,7 @@ import ATK.StructuralUniverse
 import ATK.StructuralWitness
 import ATK.TeoriaI
 import ATK.TerminalLanguage
+import ATK.TerminalObligationAudit
 import ATK.Transition
 import ATK.TransitiveDependencyGraph
 import ATK.TransversalSaturation
@@ -330,6 +354,7 @@ import ATK.Veritas
 import ATK.VeritasWheel
 import ATK.YMFidelidade
 import ATK.YMFidelidadeTestemunhas
+import ATK.YMOsterwalderSchrader
 import ATK.YMPhysicalScale
 import ATK.YMWilsonLoop
 import ATK.ZeroDeviation
