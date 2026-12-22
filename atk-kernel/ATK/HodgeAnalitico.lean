@@ -113,6 +113,84 @@ theorem compactSpace_PN (N : ℕ) : CompactSpace (PN N) := by
   have : CompactSpace (Metric.sphere (0 : V N) 1) := isCompact_iff_compactSpace.mp hS
   exact ⟨by simpa [Set.image_univ, hsurj.range_eq] using isCompact_univ.image hg⟩
 
+
+/-! ## Hausdorff -/
+
+/-- Projeção ortogonal (normalizada) sobre a reta de `v`: `P(v)ᵢⱼ = vᵢ conj(vⱼ) / ‖v‖²`. -/
+noncomputable def projV {N : ℕ} (v : V N) : Fin (N + 1) → Fin (N + 1) → ℂ :=
+  fun i j => v i * star (v j) / ((‖v‖ : ℂ) ^ 2)
+
+theorem projV_smul {N : ℕ} (v : V N) (hv : v ≠ 0) {t : ℂ} (ht : t ≠ 0) :
+    projV (t • v) = projV v := by
+  have hn : (‖v‖ : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.mpr hv
+  have ht' : (‖t‖ : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.mpr ht
+  have htt : t * star t = ((‖t‖ : ℂ)) ^ 2 := Complex.mul_conj' t
+  funext i j
+  simp only [projV, Pi.smul_apply, smul_eq_mul, norm_smul, star_mul']
+  push_cast
+  rw [div_eq_div_iff (pow_ne_zero _ (mul_ne_zero ht' hn)) (pow_ne_zero _ hn)]
+  linear_combination (v i * star (v j) * (‖v‖ : ℂ) ^ 2) * htt
+
+/-- A projeção como função em `ℙᴺ(ℂ)`. -/
+noncomputable def proj {N : ℕ} : PN N → (Fin (N + 1) → Fin (N + 1) → ℂ) :=
+  Projectivization.lift (fun v => projV v.1) (by
+    rintro ⟨a, ha⟩ ⟨b, hb⟩ t rfl
+    have ht : t ≠ 0 := by rintro rfl; simp at ha
+    exact projV_smul b hb ht)
+
+theorem continuous_proj (N : ℕ) : Continuous (proj (N := N)) := by
+  rw [(isQuotientMap_mk' N).continuous_iff]
+  have hc : Continuous (fun v : {v : V N // v ≠ 0} => projV v.1) := by
+    refine continuous_pi fun i => continuous_pi fun j => ?_
+    refine Continuous.div ?_ ?_ ?_
+    · exact ((continuous_apply i).comp continuous_subtype_val).mul
+        ((continuous_star.comp (continuous_apply j)).comp continuous_subtype_val)
+    · exact (Complex.continuous_ofReal.comp (continuous_norm.comp continuous_subtype_val)).pow 2
+    · intro v
+      exact pow_ne_zero _ (by exact_mod_cast norm_ne_zero_iff.mpr v.2)
+  exact hc
+
+theorem proj_injective (N : ℕ) : Function.Injective (proj (N := N)) := by
+  intro p q h
+  induction p using Projectivization.ind with
+  | h v hv =>
+  induction q using Projectivization.ind with
+  | h w hw =>
+  simp only [proj, Projectivization.lift_mk] at h
+  obtain ⟨k, hk⟩ : ∃ k, w k ≠ 0 := by
+    by_contra hc; push Not at hc; exact hw (funext hc)
+  have hnv : (‖v‖ : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.mpr hv
+  have hnw : (‖w‖ : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.mpr hw
+  have hkk := congrFun (congrFun h k) k
+  simp only [projV] at hkk
+  have hwk : w k * star (w k) ≠ 0 := mul_ne_zero hk (star_ne_zero.mpr hk)
+  have hvk : v k ≠ 0 := by
+    intro h0
+    rw [h0, zero_mul, zero_div, eq_comm, div_eq_zero_iff] at hkk
+    rcases hkk with h1 | h1
+    · exact hwk h1
+    · exact pow_ne_zero _ hnw h1
+  set c : ℂ := (star (w k) / (‖w‖ : ℂ) ^ 2) * ((‖v‖ : ℂ) ^ 2 / star (v k)) with hc
+  have hc0 : c ≠ 0 := by
+    simp only [hc]
+    exact mul_ne_zero (div_ne_zero (star_ne_zero.mpr hk) (pow_ne_zero _ hnw))
+      (div_ne_zero (pow_ne_zero _ hnv) (star_ne_zero.mpr hvk))
+  rw [Projectivization.mk_eq_mk_iff]
+  refine ⟨Units.mk0 c hc0, ?_⟩
+  funext i
+  have hi := congrFun (congrFun h i) k
+  simp only [projV] at hi
+  have hsv : star (v k) ≠ 0 := star_ne_zero.mpr hvk
+  show c * w i = v i
+  calc c * w i = (w i * star (w k) / (‖w‖ : ℂ) ^ 2) * ((‖v‖ : ℂ) ^ 2 / star (v k)) := by
+        rw [hc]; ring
+    _ = (v i * star (v k) / (‖v‖ : ℂ) ^ 2) * ((‖v‖ : ℂ) ^ 2 / star (v k)) := by rw [hi]
+    _ = v i := by field_simp
+
+/-- `ℙᴺ(ℂ)` é Hausdorff: a projeção é contínua e injetiva num espaço de Hausdorff. -/
+theorem t2Space_PN (N : ℕ) : T2Space (PN N) :=
+  T2Space.of_injective_continuous (proj_injective N) (continuous_proj N)
+
 /-! ## `X(ℂ)` -/
 
 /-- `X(ℂ)` com a topologia clássica, para a variedade dada pelo ideal homogêneo `I`. -/
@@ -131,3 +209,6 @@ end ATK.HodgeAnalitico
 #print axioms ATK.HodgeAnalitico.isClosed_zeros
 #print axioms ATK.HodgeAnalitico.compactSpace_PN
 #print axioms ATK.HodgeAnalitico.compactSpace_XC
+#print axioms ATK.HodgeAnalitico.continuous_proj
+#print axioms ATK.HodgeAnalitico.proj_injective
+#print axioms ATK.HodgeAnalitico.t2Space_PN
