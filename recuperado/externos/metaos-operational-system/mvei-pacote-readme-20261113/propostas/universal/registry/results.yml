@@ -1,0 +1,513 @@
+# =============================================================================
+# RESULTS REGISTRY — Minimal Theorem Registry
+# =============================================================================
+# Tracks theorems and formal results in the Universal system.
+#
+# Status values:
+#   - proved: Formally verified/complete
+#   - partial: Partial progress
+#   - conjectural: Conjectured but not proved
+#   - proposed: Initial formulation
+#   - statement-only: Formal statement exists, proof not formalized
+#   - formalized: Definition/statement fully formalized
+#   - draft: Work in progress
+#   - checked: Externally verified (e.g., by proof assistant)
+#
+# Format:
+#   - id: Unique result identifier
+#     problem: Which Millennium Problem this result belongs to
+#     title: Brief description of the result
+#     status: Status value from above
+#     type: definition | theorem | lemma | conjecture
+#     mode: classical | symbolic
+#     description: Detailed description
+#     repos: Related repository references
+#     reviewers: Agents responsible for reviewing
+#     depends_on: Dependencies on other results
+#     axioms_used: Mathematical axioms used
+#     created: Creation date
+#     updated: Last update date
+# Status values: proposed | partial | proved | formalized
+# =============================================================================
+
+results:
+  - id: RH-ZETA-DEF
+    problem: RH
+    mode: classical
+    title: "Definition of Riemann Zeta Function"
+    type: "definition"
+    status: "formalized"
+    description: "Formal definition of ζ(s) for Re(s) > 1 and analytic continuation"
+    repos:
+      - name: universal
+        path: "lean4/Zeta/ZetaFunction.lean"
+        branch: main
+    reviewers:
+      - agent-RH
+      - agent-SPECTRAL
+    axioms_used:
+      - "ZFC"
+      - "Analytic continuation principle"
+    created: "2025-11-01"
+    updated: "2025-11-15"
+
+  - id: RH-XI-DEF
+    problem: RH
+    mode: classical
+    title: "Definition of Xi Function"
+    type: "definition"
+    status: "formalized"
+    description: "Formal definition of ξ(s) = (1/2)s(s-1)π^(-s/2)Γ(s/2)ζ(s)"
+    repos:
+      - name: universal
+        path: "lean4/Zeta/XiFunction.lean"
+        branch: main
+    reviewers:
+      - agent-RH
+    depends_on:
+      - RH-ZETA-DEF
+    axioms_used:
+      - "ZFC"
+      - "Gamma function properties"
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  - id: RH-FUNCTIONAL-EQ
+    problem: RH
+    mode: classical
+    title: "Functional Equation"
+    type: "theorem"
+    status: "statement-only"
+    description: "ξ(s) = ξ(1-s) functional equation"
+    repos:
+      - name: universal
+        path: "lean4/Zeta/FunctionalEquation.lean"
+        branch: main
+    reviewers:
+      - agent-RH
+      - agent-BSD
+    depends_on:
+      - RH-XI-DEF
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  - id: RH-CRITICAL-LINE
+    problem: RH
+    mode: classical
+    title: "Critical Line Formulation"
+    type: "theorem"
+    status: "statement-only"
+    description: "Statement that all non-trivial zeros lie on Re(s) = 1/2"
+    repos:
+      - name: universal
+        path: "lean4/Zeta/CriticalLineFormulation.lean"
+        branch: main
+    reviewers:
+      - agent-RH
+      - agent-SPECTRAL
+      - agent-BSD
+    depends_on:
+      - RH-ZETA-DEF
+      - RH-FUNCTIONAL-EQ
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  - id: RH-BALANCE-FUNC
+    problem: RH
+    mode: classical
+    title: "Energy Balance Functional for ξ(s)"
+    type: "theorem"
+    status: "proposed"
+    description: "Variational formulation using energy balance in critical strip"
+    repos:
+      - name: universal
+        path: "lean4/Zeta/"
+        branch: main
+    reviewers:
+      - agent-RH
+      - agent-SPECTRAL
+    reviews_triggered:
+      - target: BSD
+        action: "Verify compatibility with special L-values L(E,1)"
+        priority: high
+      - target: YM
+        action: "Test spectral analogy with mass spectrum"
+        priority: medium
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  - id: RH-SPECTRAL-OP
+    problem: RH
+    mode: classical
+    title: "Spectral Operator Formulation"
+    type: "theorem"
+    status: "proposed"
+    description: "Hilbert-Pólya operator construction for zeta zeros"
+    repos:
+      - name: universal
+        path: "lean4/Zeta/"
+        branch: main
+    reviewers:
+      - agent-RH
+      - agent-SPECTRAL
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  # ============================================
+  # Navier-Stokes (NS) Results
+  # ============================================
+
+  - id: NS-SETUP
+    problem: NS
+    mode: classical
+    title: "Navier-Stokes Equations Setup"
+    type: "definition"
+    status: "formalized"
+    description: "Formal statement of 3D incompressible Navier-Stokes"
+    repos:
+      - name: universal
+        path: "lean4/Fluid/NavierStokes/Setup.lean"
+        branch: main
+    reviewers:
+      - agent-NS
+    axioms_used:
+      - "ZFC"
+      - "Sobolev spaces"
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  - id: NS-ENERGY-INEQ
+    problem: NS
+    mode: classical
+    title: "Energy Inequalities"
+    type: "lemma"
+    status: "partial"
+    description: "Basic energy inequality for weak solutions; energy dissipation bounds"
+    repos:
+      - name: universal
+        path: "lean4/Fluid/NavierStokes/EnergyInequalities.lean"
+        branch: main
+    reviewers:
+      - agent-NS
+      - agent-YM
+    depends_on:
+      - NS-SETUP
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  - id: NS-LOCAL-EXIST
+    problem: NS
+    mode: classical
+    title: "Local Existence Theorem"
+    type: "theorem"
+    status: "proved"
+    description: "Short-time existence of smooth solutions; local-in-time existence for smooth initial data"
+    repos:
+      - name: universal
+        path: "lean4/Fluid/NavierStokes/LocalExistence.lean"
+        branch: main
+    reviewers:
+      - agent-NS
+    depends_on:
+      - NS-SETUP
+      - NS-ENERGY-INEQ
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  # ============================================
+  # Yang-Mills (YM) Results
+  # ============================================
+
+  - id: YM-GAUGE-DEF
+    problem: YM
+    mode: classical
+    title: "Gauge Field Definitions"
+    type: "definition"
+    status: "formalized"
+    description: "Formal definition of gauge fields and connections"
+    repos:
+      - name: universal
+        path: "lean4/YangMills/GaugeFields.lean"
+        branch: main
+    reviewers:
+      - agent-YM
+      - agent-GEOMETRY
+    axioms_used:
+      - "ZFC"
+      - "Principal bundle theory"
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  - id: YM-ACTION
+    problem: YM
+    mode: classical
+    title: "Yang-Mills Action"
+    type: "definition"
+    status: "formalized"
+    description: "S[A] = ∫ |F|² action functional"
+    repos:
+      - name: universal
+        path: "lean4/YangMills/YMAction.lean"
+        branch: main
+    reviewers:
+      - agent-YM
+    depends_on:
+      - YM-GAUGE-DEF
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  - id: YM-MASS-GAP
+    problem: YM
+    mode: classical
+    title: "Mass Gap Formulation"
+    type: "conjecture"
+    status: "statement-only"
+    description: "Statement of mass gap existence"
+    repos:
+      - name: universal
+        path: "lean4/YangMills/MassGapFormulation.lean"
+        branch: main
+    reviewers:
+      - agent-YM
+      - agent-SPECTRAL
+      - agent-RH
+    depends_on:
+      - YM-ACTION
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  - id: YM-ACTION-FORM
+    problem: YM
+    mode: classical
+    title: "Yang-Mills Action Formulation"
+    type: "theorem"
+    status: "proposed"
+    description: "Variational principle for mass gap"
+    repos:
+      - name: universal
+        path: "lean4/YangMills/"
+        branch: main
+    reviewers:
+      - agent-YM
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  - id: YM-SPECTRAL-GAP
+    problem: YM
+    mode: classical
+    title: "Spectral Gap Analysis"
+    type: "theorem"
+    status: "proposed"
+    description: "Lower bound on eigenvalue spectrum"
+    repos:
+      - name: universal
+        path: "lean4/YangMills/"
+        branch: main
+    reviewers:
+      - agent-YM
+      - agent-SPECTRAL
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  # ============================================
+  # BSD Results
+  # ============================================
+
+  - id: BSD-EC-DEF
+    problem: BSD
+    mode: classical
+    title: "Elliptic Curve Definition"
+    type: "definition"
+    status: "formalized"
+    description: "Weierstrass form of elliptic curves"
+    repos:
+      - name: universal
+        path: "lean4/BSD/EllipticCurves.lean"
+        branch: main
+    reviewers:
+      - agent-BSD
+    axioms_used:
+      - "ZFC"
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  - id: BSD-LFUNC
+    problem: BSD
+    mode: classical
+    title: "L-function of Elliptic Curve"
+    type: "definition"
+    status: "formalized"
+    description: "Definition of L(E,s)"
+    repos:
+      - name: universal
+        path: "lean4/BSD/LFunctionDefinition.lean"
+        branch: main
+    reviewers:
+      - agent-BSD
+      - agent-RH
+    depends_on:
+      - BSD-EC-DEF
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  - id: BSD-STATEMENT
+    problem: BSD
+    mode: classical
+    title: "BSD Conjecture Statement"
+    type: "conjecture"
+    status: "statement-only"
+    description: "rank(E) = ord_{s=1}(L(E,s))"
+    repos:
+      - name: universal
+        path: "lean4/BSD/BSDStatementFormal.lean"
+        branch: main
+    reviewers:
+      - agent-BSD
+      - agent-RH
+      - agent-HODGE
+    depends_on:
+      - BSD-LFUNC
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  # ============================================
+  # Complexity (PVSNP) Results
+  # ============================================
+
+  - id: PVSNP-CLASSES
+    problem: PVSNP
+    mode: classical
+    title: "Complexity Classes Definition"
+    type: "definition"
+    status: "formalized"
+    description: "Formal definitions of P, NP, coNP"
+    repos:
+      - name: universal
+        path: "lean4/Complexity/ComplexityMeasures.lean"
+        branch: main
+    reviewers:
+      - agent-PVSNP
+      - agent-COMPLEXITY
+    axioms_used:
+      - "ZFC"
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  - id: PVSNP-SAT
+    problem: PVSNP
+    mode: classical
+    title: "SAT Completeness"
+    type: "theorem"
+    status: "statement-only"
+    description: "SAT is NP-complete (Cook-Levin)"
+    repos:
+      - name: universal
+        path: "lean4/Complexity/SATCompleteness.lean"
+        branch: main
+    reviewers:
+      - agent-PVSNP
+      - agent-COMPLEXITY
+    depends_on:
+      - PVSNP-CLASSES
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  # ============================================
+  # Hodge Results
+  # ============================================
+
+  - id: HODGE-DECOMP
+    problem: HODGE
+    mode: classical
+    title: "Hodge Decomposition"
+    type: "theorem"
+    status: "statement-only"
+    description: "Decomposition of cohomology on Kähler manifolds"
+    repos:
+      - name: universal
+        path: "lean4/Hodge/HarmonicForms.lean"
+        branch: main
+    reviewers:
+      - agent-HODGE
+      - agent-GEOMETRY
+    axioms_used:
+      - "ZFC"
+      - "Riemannian geometry"
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  - id: HODGE-CONJECTURE
+    problem: HODGE
+    mode: classical
+    title: "Hodge Conjecture Statement"
+    type: "conjecture"
+    status: "statement-only"
+    description: "Hodge classes are algebraic"
+    repos:
+      - name: universal
+        path: "lean4/Hodge/HodgeConjectureFormal.lean"
+        branch: main
+    reviewers:
+      - agent-HODGE
+      - agent-BSD
+      - agent-GEOMETRY
+    depends_on:
+      - HODGE-DECOMP
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  # ============================================
+  # Fluid-Gravity-Hawking (FGH) Results
+  # ============================================
+
+  - id: FGH-MEMBRANE
+    problem: FGH
+    mode: classical
+    title: "Membrane Paradigm Formulation"
+    type: "theorem"
+    status: "partial"
+    description: "Horizon as viscous membrane"
+    repos:
+      - name: universal
+        path: "lean4/Horizon/"
+        branch: main
+    reviewers:
+      - agent-COSMOLOGY
+      - agent-NS
+    created: "2025-11-01"
+    updated: "2025-11-01"
+
+  - id: FGH-HAWKING-TEMP
+    problem: FGH
+    mode: classical
+    title: "Hawking Temperature Derivation"
+    type: "theorem"
+    status: "proved"
+    description: "Surface gravity to temperature correspondence"
+    repos:
+      - name: universal
+        path: "lean4/Horizon/HawkingTemperature.lean"
+        branch: main
+    reviewers:
+      - agent-COSMOLOGY
+    created: "2025-11-01"
+    updated: "2025-11-01"
+    name: "Definition of Riemann Zeta Function"
+    repo: universal
+    path: "lean4/Zeta/ZetaFunction.lean"
+    status: formalized
+    proof_assistant: Lean4
+
+  - id: NS-LOCAL-EXIST
+    name: "Local Existence Theorem for Navier-Stokes"
+    repo: universal
+    path: "lean4/Fluid/NavierStokes/LocalExistence.lean"
+    status: proposed
+    proof_assistant: Lean4
+
+  - id: YM-ACTION
+    name: "Yang-Mills Action Functional"
+    repo: universal
+    path: "lean4/YangMills/YMAction.lean"
+    status: formalized
+    proof_assistant: Lean4

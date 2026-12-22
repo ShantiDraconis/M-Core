@@ -1,0 +1,22 @@
+{
+  "schema": "rozc.manifest.v1",
+  "project": "Riemann Off-Critical Zero Certifier",
+  "alias": "ROZC",
+  "claim_target": "EXTERNAL_CERTIFICATE",
+  "claim_policy": {
+    "conditional_claim_allowed": true,
+    "unconditional_rh_negation_requires_verified_zero": true,
+    "external_certificate_requires_all_gates_green": true
+  },
+  "gates": [
+    "G0_PROJECT_BUILD",
+    "G1_ANALYTIC_ZETA_ADAPTER",
+    "G2_OFFCRITICAL_WITNESS_VERIFIER",
+    "G3_ZERO_SYMMETRY",
+    "G4_RH_NEGATION",
+    "G5_DN_CHARACTERIZATION",
+    "G6_WEIGHTED_BILINEAR_TO_DN",
+    "G7_OBSTRUCTION_CHAIN",
+    "G8_EXTERNAL_PROVENANCE"
+  ]
+}

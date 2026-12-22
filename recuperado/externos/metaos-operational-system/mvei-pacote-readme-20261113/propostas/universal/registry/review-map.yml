@@ -1,0 +1,97 @@
+# Cross-Review Map
+# ================
+# Mapping between classical (universal) and symbolic (universal-00) results.
+# This file tracks the review status of each result across both repositories.
+#
+# Classical Status:
+#   - proved: Formal proof complete
+#   - partial: Partial classical proof
+#   - missing-proof: Classical proof needed
+#   - mismatch: Inconsistency with symbolic version
+#
+# Symbolic Status:
+#   - aligned: Symbolic version aligned with classical
+#   - proved-symbolic: Symbolic proof complete
+#   - proposed: Initial symbolic formulation
+#   - missing-symbolic-version: Needs symbolic interpretation
+#   - divergent: Symbolic version differs from classical
+
+results:
+  # Riemann Hypothesis
+  - id: RH-BALANCE-FUNC
+    classical_repo: "universal"
+    classical_status: "proposed"
+    symbolic_repo: "universal-00"
+    symbolic_status: "proposed"
+    universal_complete: false
+    notes: "Initial formulation in both frameworks"
+
+  - id: RH-SPECTRAL-OP
+    classical_repo: "universal"
+    classical_status: "proposed"
+    symbolic_repo: "universal-00"
+    symbolic_status: "proposed"
+    universal_complete: false
+    notes: "Hilbert-Pólya construction pending"
+
+  # Navier-Stokes
+  - id: NS-ENERGY-INEQ
+    classical_repo: "universal"
+    classical_status: "partial"
+    symbolic_repo: "universal-00"
+    symbolic_status: "missing-symbolic-version"
+    universal_complete: false
+    notes: "Classical progress - needs symbolic interpretation"
+
+  - id: NS-LOCAL-EXIST
+    classical_repo: "universal"
+    classical_status: "proved"
+    symbolic_repo: "universal-00"
+    symbolic_status: "aligned"
+    universal_complete: true
+    notes: "Universal complete - classical proved, symbolic aligned"
+
+  # Yang-Mills
+  - id: YM-ACTION-FORM
+    classical_repo: "universal"
+    classical_status: "proposed"
+    symbolic_repo: "universal-00"
+    symbolic_status: "proposed"
+    universal_complete: false
+    notes: "Initial formulation stage"
+
+  - id: YM-SPECTRAL-GAP
+    classical_repo: "universal"
+    classical_status: "proposed"
+    symbolic_repo: "universal-00"
+    symbolic_status: "proposed"
+    universal_complete: false
+    notes: "Spectral gap analysis in progress"
+
+  # Fluid-Gravity-Hawking
+  - id: FGH-MEMBRANE
+    classical_repo: "universal"
+    classical_status: "partial"
+    symbolic_repo: "universal-00"
+    symbolic_status: "proposed"
+    universal_complete: false
+    notes: "Classical membrane paradigm in progress"
+
+  - id: FGH-HAWKING-TEMP
+    classical_repo: "universal"
+    classical_status: "proved"
+    symbolic_repo: "universal-00"
+    symbolic_status: "aligned"
+    universal_complete: true
+    notes: "Surface gravity derivation complete in both frameworks"
+
+# Summary Statistics
+summary:
+  total_results: 8
+  universal_complete: 2
+  classical_proved: 2
+  classical_partial: 2
+  classical_proposed: 4
+  symbolic_aligned: 2
+  symbolic_proposed: 5
+  symbolic_missing: 1

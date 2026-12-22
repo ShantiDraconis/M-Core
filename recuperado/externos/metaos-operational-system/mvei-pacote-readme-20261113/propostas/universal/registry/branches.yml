@@ -1,0 +1,115 @@
+# ============================================================================
+# UNIVERSAL BRANCH DEFINITIONS
+# ============================================================================
+# Standard branches for all repositories in the universal ecosystem
+# Each repository MUST follow this exact branch model for consistency
+
+branches:
+  # ---------------------------------------------------------------------------
+  # MAIN BRANCHES
+  # ---------------------------------------------------------------------------
+  main:
+    description: "Stable, published version of the repository"
+    purpose: "Production-ready code, verified proofs, published content"
+    merge_from: ["develop"]
+    protected: true
+    require_reviews: true
+
+  develop:
+    description: "Integration branch for all work"
+    purpose: "Most up-to-date state, receives merges from all feature branches"
+    merge_from:
+      - classical
+      - symbolic-I
+      - lean
+      - coq
+      - isabelle
+      - experimental
+    protected: false
+    default_branch: true
+
+  # ---------------------------------------------------------------------------
+  # MATHEMATICAL BRANCHES
+  # ---------------------------------------------------------------------------
+  classical:
+    description: "100% classical mathematics (Clay-compliant)"
+    purpose: "Proofs using only classical methods, suitable for Clay Prize submissions"
+    style: "rigorous classical analysis"
+    audience: "traditional mathematicians, Clay Institute"
+    requirements:
+      - "No symbolic-I extensions"
+      - "Standard ZFC foundations"
+      - "Classical real/complex analysis"
+
+  symbolic-I:
+    description: "Symbolic-I theory (SBFE, Δ-collapse, I-collapse)"
+    purpose: "Extended mathematical framework using 0/0 and symbolic operators"
+    style: "extended symbolic analysis"
+    extensions:
+      - "SBFE (Singular Boundary Field Equations)"
+      - "Δ-collapse operators"
+      - "I-collapse transformations"
+      - "Variational extension fields"
+
+  # ---------------------------------------------------------------------------
+  # FORMALIZATION BRANCHES
+  # ---------------------------------------------------------------------------
+  lean:
+    description: "Lean 4 formalizations"
+    purpose: "Machine-verified proofs in Lean theorem prover"
+    toolchain: "lean4"
+    files:
+      - "lean4/**/*.lean"
+      - "lakefile.lean"
+      - "lean-toolchain"
+
+  coq:
+    description: "Coq formalizations"
+    purpose: "Machine-verified proofs in Coq theorem prover"
+    toolchain: "coq"
+    files:
+      - "coq/**/*.v"
+      - "coq-project"
+      - "_CoqProject"
+
+  isabelle:
+    description: "Isabelle/HOL formalizations"
+    purpose: "Machine-verified proofs in Isabelle theorem prover"
+    toolchain: "isabelle"
+    files:
+      - "isabelle/**/*.thy"
+      - "isabelle-session"
+      - "ROOT"
+
+  # ---------------------------------------------------------------------------
+  # EXPERIMENTAL BRANCH
+  # ---------------------------------------------------------------------------
+  experimental:
+    description: "Scripts, tests, simulations, Python experiments"
+    purpose: "Numerical experiments, visualizations, exploratory work"
+    languages:
+      - python
+      - jupyter
+      - shell
+    files:
+      - "python/**/*.py"
+      - "notebooks/**/*.ipynb"
+      - "scripts/**/*.sh"
+
+# ============================================================================
+# PAPER BRANCHES (CREATED AS NEEDED)
+# ============================================================================
+# When writing papers, create a snapshot branch from develop:
+#   git checkout develop
+#   git checkout -b paper-PAPER_NAME
+#
+# Examples:
+#   paper-riemann          → Riemann Hypothesis paper
+#   paper-navier-stokes    → Navier-Stokes paper
+#   paper-yang-mills       → Yang-Mills paper
+#   paper-p-vs-np          → P vs NP paper
+#   paper-hodge            → Hodge Conjecture paper
+#   paper-bsd              → BSD Conjecture paper
+
+paper_branch_pattern: "paper-{name}"
+paper_branch_base: "develop"

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://millennium-research-os.local/schemas/certificate.schema.json",
+  "title": "ResearchCertificate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["certificate_id","subject","status","source","statement","dependencies","checks","created_at"],
+  "properties": {
+    "certificate_id": {"type":"string","minLength":1},
+    "subject": {"type":"string","minLength":1},
+    "status": {"enum":["PROVED_FORMAL","PROVED_EXTERNAL","NUMERICAL_EVIDENCE","CONJECTURE","OPEN_BRIDGE","REFUTED","UNKNOWN"]},
+    "source": {
+      "type":"object",
+      "additionalProperties":false,
+      "required":["repository","commit_sha"],
+      "properties": {
+        "repository":{"type":"string","minLength":1},
+        "commit_sha":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+        "path":{"type":"string"},
+        "symbol":{"type":"string"}
+      }
+    },
+    "statement":{"type":"string","minLength":1},
+    "assumptions":{"type":"array","items":{"type":"string"},"default":[]},
+    "dependencies":{"type":"array","items":{"type":"string"}},
+    "checks": {
+      "type":"object",
+      "additionalProperties":false,
+      "properties": {
+        "build":{"enum":["PASS","FAIL","NOT_RUN"]},
+        "tests":{"enum":["PASS","FAIL","NOT_RUN"]},
+        "axiom_audit":{"enum":["PASS","FAIL","NOT_RUN","N/A"]},
+        "workflow_run":{"type":["string","null"]}
+      },
+      "required":["build","tests","axiom_audit"]
+    },
+    "evidence":{"type":"array","items":{"type":"string"}},
+    "created_at":{"type":"string","format":"date-time"}
+  }
+}
