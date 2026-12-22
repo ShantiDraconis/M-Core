@@ -43,7 +43,7 @@ theorem residual_zero (x y : Nat → Digit) (n : Nat) :
  exact sub_eq_zero
 theorem insertion_length (p q r : List Digit) :
  (p ++ q ++ r).length = p.length + q.length + r.length := by
- simp
+ simp only [List.length_append]
 #print axioms shift_comp
 #print axioms affine_comp
 #print axioms diff_affine

@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Teorema}
+\newtheorem{definition}{Definição}
+\newtheorem{proposition}{Proposição}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{Prova e refutação numa mesma estrutura:\\ uma arquitetura formal com semântica FDE verificada em Lean~4}
+\author{Tiago Fagliari (Shanti Draconis)}
+\date{Rascunho técnico, 21 de dezembro de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Descrevemos uma arquitetura formal, verificada em Lean~4 sobre a Mathlib, em que o
+desenvolvimento da prova e o da refutação de um enunciado vivem num mesmo objeto
+$\mathcal T = (C, D^+, D^-, R)$: uma estrutura comum $C$, derivações contextualizadas
+$D^+ : C \wedge H^+ \to P$ e $D^- : C \wedge H^- \to \neg P$ e a relação de unidade $R$.
+O teorema central, verificado pelo kernel, é que todo tal objeto produz $\neg(H^+ \wedge H^-)$
+sem inconsistência. Acrescentamos uma camada de quatro valores (Belnap--Dunn, FDE) com não
+explosão verificada, um estado de convergência observada que provadamente nunca fecha, e um
+certificado terminal que bloqueia o fechamento vazio por terceiro excluído. Aplicamos a
+arquitetura a sete problemas abertos como \emph{organização} das rotas existentes.
+\textbf{Nenhum desses problemas é resolvido aqui.}
+\end{abstract}
+
+\section{Motivação}
+Programas de formalização acumulam, para um mesmo problema aberto, rotas de prova e rotas
+de refutação em arquivos separados, que compartilham lemas sem que isso fique visível.
+Propomos um objeto único que guarda as duas polaridades, um grafo de dependências gerado do
+kernel e um vocabulário de estados que separa o que foi provado do que foi apenas observado.
+
+\section{Definições}
+\begin{definition}[Estados]
+\lean{ObState} tem os construtores \lean{OPEN\_MATH}, \lean{PARAMETER\_UNRESOLVED},
+\lean{WITNESS\_REQUIRED}, \lean{PROOF\_REQUIRED}, \lean{VERIFICATION\_REQUIRED},
+\lean{REFUTED}, \lean{VERIFIED}, \lean{CLOSED\_MATH}, \lean{CONVERGING} e \lean{CLOSED\_FDE}
+(\lean{ATK.ConvergenceLedger}). A evidência que um registro carrega depende do estado.
+\end{definition}
+
+\begin{proposition}[\lean{converging\_never\_closes}]
+Há registro \lean{CONVERGING} para \lean{False}, e nenhum registro de \lean{False} está em
+\lean{CLOSED\_MATH} ou \lean{VERIFIED}.
+\end{proposition}
+
+\begin{definition}[Objeto unificado, \lean{ATK.Coexistence.UnifiedTheorem}]
+$\mathcal T = (C, D^+, D^-, R)$ com $C$ um contexto com testemunha,
+$D^+ : C \wedge H^+ \to P$, $D^- : C \wedge H^- \to \neg P$ e $R$: os dois usam o mesmo $C$.
+\end{definition}
+
+\begin{theorem}[Coexistência fundamentada, \lean{UnifiedTheorem.residuo\_incompativel}]
+Todo objeto unificado satisfaz $\neg(H^+ \wedge H^-)$. O axioma usado é nenhum.
+\end{theorem}
+
+\begin{definition}[\lean{FINAL\_ROOT\_MATH}]
+Para uma família $P : \iota \to \mathrm{Prop}$ com contexto e hipóteses residuais fixados
+(\lean{MathSpec}), $\mathrm{FINAL\_ROOT\_MATH}(S) := \prod_i (D^+_i \oplus D^-_i)$.
+\end{definition}
+
+\begin{theorem}[\lean{ATK.FDEClosure.coexistencia\_final\_root\_math}]
+$(\forall i,\ \mathrm{Coexist\hat encia}(S,i)) \Rightarrow \mathrm{FINAL\_ROOT\_MATH}(S)$ habitado.
+\end{theorem}
+
+\section{Camada FDE}
+Fórmulas \lean{Fml}, valores $V4 = (t,f)$ com $(0,0)$ indeterminado, $(1,0)$ prova,
+$(0,1)$ refutação, $(1,1)$ ambos; consequência por preservação de $t$.
+\begin{theorem}[\lean{no\_explosion}, \lean{terminal\_nontrivial}]
+$p, \neg p \not\models q$. A teoria terminal formada pelos ramos certificados, inclusive com os
+dois ramos de um mesmo componente, não acarreta um átomo novo.
+\end{theorem}
+
+\begin{definition}[\lean{CLOSED\_FDE}]
+Testemunha de $\mathrm{FINAL\_ROOT\_MATH}(S)$ com todos os componentes em $(1,1)$ e a não
+trivialidade da teoria terminal certificada.
+\end{definition}
+
+\begin{proposition}[\lean{closed\_fde\_nao\_decide}]
+\lean{CLOSED\_FDE} vale para uma especificação com $P = \bot$ e para uma com $P = \top$.
+Logo \lean{CLOSED\_FDE} não decide o enunciado clássico e não é \lean{CLOSED\_MATH}.
+\end{proposition}
+
+\section{Claim}
+\begin{theorem}[\lean{ATK.FDEClosure.closedFDE\_RH\_Beal}]
+$\mathrm{FINAL\_ROOT\_MATH}$ está no estado \lean{CLOSED\_FDE} para as linhas RH e Beal: os dois
+componentes em $(1,1)$, objetos unificados construídos e teoria terminal não trivial.
+\end{theorem}
+Escopo: \lean{CLOSED\_FDE} não decide o enunciado clássico (\lean{closed\_fde\_nao\_decide});
+$\mathrm{FINAL\_ROOT}$ clássico permanece $0/7$; as outras cinco linhas não têm ainda
+desenvolvimentos de prova e refutação no kernel.
+
+\section{Funcionais conjuntos (\lean{ATK.JointFunctionals})}
+$\mathrm{RH} \iff \forall\varepsilon>0\ \exists N,\ D_N<\varepsilon$ e
+$\neg\mathrm{RH} \iff \exists\varepsilon>0\ \forall N,\ D_N\ge\varepsilon$ (\lean{rh\_iff\_eps},
+\lean{nao\_rh\_iff\_eps}); com $0\le D_N\le K/\log(N+2)$, o índice $N=\lceil e^{K/\varepsilon}\rceil$
+dá $D_N<\varepsilon$ (\lean{indice\_explicito}); $\sum\Delta_n = D_0-L$ e
+$\mathrm{RH}\iff\sum\Delta_n=D_0$ (\lean{hasSum\_Δ}, \lean{rh\_iff\_esgota}); Beal $\iff E=0$
+com $E=\sum e_n 2^{-(n+1)}\in[0,1]$ (\lean{beal\_iff\_E}); $F = L/(1+L)+E$,
+$F=0\iff \mathrm{RH}\wedge\mathrm{Beal}$ (\lean{F\_eq\_zero\_iff}); soma ponderada
+(\lean{soma\_ponderada\_zero\_iff}). Parâmetro $K$: necessariamente $K\ge D_N\log(N+2)$ para
+todo $N$ (\lean{K\_ge}), numericamente $K\ge D_1\log 3\approx 0{,}943$.
+
+\section{O experimento clássico $\times$ FDE}
+Em \lean{ATK.Experiments.CoexistenceKernel}, com $h : P \wedge \neg P$ como variável de seção:
+(a) o kernel deriva qualquer $Q$, inclusive $\mathrm{FINAL\_ROOT}(S)$ habitado e vazio
+(\lean{explosao\_final\_root}); (b) na camada FDE o estado $(1,1)$ é satisfazível e não acarreta
+um átomo arbitrário (\lean{fde\_nao\_explode}).
+
+\section{Guarda contra fechamento vazio}
+Em Lean clássico $P \vee \neg P$ e \lean{Outcome} $P$ são habitados para toda $P$
+(\lean{outcome\_trivial\_classically}). A guarda adotada é que o lado de cada componente seja
+um literal que reduz por \lean{rfl}; o teste \lean{lado\_classico\_rejeitado} confirma que o lado
+escolhido por \lean{Classical.em} é rejeitado.
+
+\section{Contribuições lema a lema}
+\begin{itemize}
+\item RH: $\mathrm{RH} \iff D_\infty = 0$ e $\neg\mathrm{RH} \iff D_\infty > 0$
+  (\lean{rh\_unificada}, \lean{nao\_rh\_unificada}); TN dos coeficientes de $\Xi$ implica
+  $c\,D_3 \ge 0$ em toda janela (\lean{tn\_cd3}); com a ponte de Edrei, uma janela negativa
+  refuta RH (\lean{nao\_rh\_de\_janela}).
+\item Modelo de três polos: $\det A_3 = -4b^2(a^2+b^2)((1-a)^2+b^2)^2$ (\lean{detA3\_vandermonde}).
+\item $M(T)$: monotonicidade e testemunha numa altura finita (\lean{testemunha\_finita}).
+\item Residual $E_k = 100(576/625)^k$: cota de Bernoulli, limite $0$ e ordens mínimas
+  $85, 142, 226$ em $\mathbb Q$ (\lean{ordem\_um}, \lean{ordem\_tres}, \lean{ordem\_seis});
+  $\mathcal R = 0 \iff \forall d,\ \Lambda_d \ge 0$ (\lean{R\_eq\_zero\_iff}).
+\item Beal: rota $\Pi^1$ (\lean{O2\_iff\_caixas}) e a caixa $B = 4$ verificada pelo kernel
+  (\lean{caixa4}).
+\item Grafo de dependências e mapa prova/refutação gerados do ambiente do kernel
+  (\lean{scripts/CrossMap.lean}, \lean{scripts/ChainGraph.lean}).
+\end{itemize}
+
+\section{Trabalhos relacionados}
+Lógica de quatro valores de Belnap e Dunn; lógicas paraconsistentes de da Costa e de Priest.
+Critérios para RH: Li, Nyman--Beurling--Báez-Duarte, positividade total de Toeplitz
+(Pólya--Schur, Aissen--Schoenberg--Whitney, Edrei), hiperbolicidade dos polinômios de Jensen
+(Pólya; Griffin, Ono, Rolen e Zagier), funções de Herglotz.
+
+\section{Reprodutibilidade}
+Lean 4.35.0, Mathlib na revisão \lean{56a005855ea17e0b0958f73ec801ae140b0a1679}, repositório
+\lean{ShantiDraconis/M-Core}, diretório \lean{atk-kernel}. Comandos: \lean{lake build} do
+módulo e \lean{lake env lean} do arquivo, que imprime \lean{\#print axioms} de cada teorema.
+Axiomas admitidos: \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}. Modo
+\lean{unified} de \lean{gate/run\_targets.sh}.
+
+\section{Limites}
+$\mathrm{FINAL\_ROOT}$ clássico: $0/7$. Elos abertos: 11 (RH.1--RH.4, Beal.1, NS.1, NS.2,
+P vs NP, BSD, Hodge, Yang--Mills). \lean{CLOSED\_FDE} não decide nenhum enunciado clássico
+(\lean{closed\_fde\_nao\_decide}). Observações numéricas ($c\,D_3 \ge 0$ nas janelas observadas,
+$D_N \log(N+2) \approx 0{,}045$, caixas de Beal até $60$ sem contraexemplo) estão no estado
+\lean{CONVERGING} e não fecham nada.
+
+\section*{Alvo}
+arXiv math.LO / cs.LO e um workshop de provas formais. Nada foi submetido.
+\end{document}
