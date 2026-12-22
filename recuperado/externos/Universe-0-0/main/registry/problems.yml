@@ -1,0 +1,603 @@
+---
+# Universe-0-0 Problems Registry
+#
+# This file catalogs all problems/theorems with unique IDs shared between
+# the classical (universal) and symbolic (universal-00) frameworks.
+#
+# Each problem has:
+#   - id: Unique identifier used in both universals
+#   - name: Human-readable name
+#   - category: Problem category
+#   - mode: Framework mode ("classical" or "I-framework")
+#   - status: Current status in this repository
+#
+
+problems:
+  # Millennium Problems (Application Layer)
+  - id: RH
+    name: "Riemann Hypothesis"
+    category: "MILLENNIUM"
+    mode: "I-framework"
+    status: "in-progress"
+    kernel: "universe-00"
+    classical_spec: "articles/millennium-riemann-I/"
+    universe00_spec: "universe-00/applications/millennium/riemann/"
+    lean_module: "provers/lean/millennium/Riemann/"
+    coq_module: "provers/coq/millennium/Riemann/"
+    articles:
+      - "millennium-riemann-I"
+    os_services:
+      - "universe-00/os/collapse_service.py"
+      - "universe-00/os/limit_service.py"
+
+  - id: PNP
+    name: "P vs NP"
+    category: "MILLENNIUM"
+    mode: "I-framework"
+    status: "in-progress"
+    kernel: "universe-00"
+    classical_spec: "articles/millennium-p-vs-np-I/"
+    universe00_spec: "universe-00/applications/millennium/p-vs-np/"
+    lean_module: "provers/lean/millennium/PvsNP/"
+    coq_module: "provers/coq/millennium/PvsNP/"
+    articles:
+      - "millennium-p-vs-np-I"
+      - "p-vs-np-symbolic-axioms"
+    os_services:
+      - "universe-00/os/collapse_service.py"
+
+  - id: NS
+    name: "Navier-Stokes Existence and Smoothness"
+    category: "MILLENNIUM"
+    mode: "I-framework"
+    status: "in-progress"
+    kernel: "universe-00"
+    classical_spec: "articles/millennium-navier-stokes-I/"
+    universe00_spec: "universe-00/applications/millennium/navier-stokes/"
+    lean_module: "provers/lean/millennium/NavierStokes/"
+    coq_module: "provers/coq/millennium/NavierStokes/"
+    articles:
+      - "millennium-navier-stokes-I"
+      - "lre-projection-framework"
+    os_services:
+      - "universe-00/os/collapse_service.py"
+      - "universe-00/os/limit_service.py"
+    frameworks:
+      - "LRE (Lei do Resíduo Estrutural)"
+      - "I-Constant Dynamics"
+
+  - id: BSD
+    name: "Birch and Swinnerton-Dyer Conjecture"
+    category: "MILLENNIUM"
+    mode: "I-framework"
+    status: "in-progress"
+    kernel: "universe-00"
+    classical_spec: "articles/millennium-bsd-hodge-yangmills-I/"
+    universe00_spec: "universe-00/applications/millennium/bsd/"
+    lean_module: "provers/lean/millennium/BSD/"
+    coq_module: "provers/coq/millennium/BSD/"
+    articles:
+      - "millennium-bsd-hodge-yangmills-I"
+    os_services:
+      - "universe-00/os/collapse_service.py"
+
+  - id: HODGE
+    name: "Hodge Conjecture"
+    category: "MILLENNIUM"
+    mode: "I-framework"
+    status: "in-progress"
+    kernel: "universe-00"
+    classical_spec: "articles/millennium-bsd-hodge-yangmills-I/"
+    universe00_spec: "universe-00/applications/millennium/hodge/"
+    lean_module: "provers/lean/millennium/Hodge/"
+    coq_module: "provers/coq/millennium/Hodge/"
+    articles:
+      - "millennium-bsd-hodge-yangmills-I"
+    os_services:
+      - "universe-00/os/collapse_service.py"
+
+  - id: YM
+    name: "Yang-Mills Existence and Mass Gap"
+    category: "MILLENNIUM"
+    mode: "I-framework"
+    status: "in-progress"
+    kernel: "universe-00"
+    classical_spec: "articles/millennium-bsd-hodge-yangmills-I/"
+    universe00_spec: "universe-00/applications/millennium/yang-mills/"
+    lean_module: "provers/lean/millennium/YangMills/"
+    coq_module: "provers/coq/millennium/YangMills/"
+    articles:
+      - "millennium-bsd-hodge-yangmills-I"
+    os_services:
+      - "universe-00/os/collapse_service.py"
+
+  # Core Framework (Kernel Layer)
+  - id: I-CONST
+    name: "I-Constant Core Framework"
+    category: "FOUNDATION"
+    mode: "I-framework"
+    status: "active"
+    layer: "kernel"
+    kernel_location: "universe-00/foundations/"
+    articles:
+      - "i-constant-core"
+      - "millennium-symbolic-program"
+    provides:
+      - "universe-00/core/lean/Universe00.lean"
+      - "universe-00/core/coq/Universe00.v"
+      - "universe-00/core/python/universe00_kernel.py"
+
+  - id: LRE
+    name: "Structural Residue Law (Lei do Resíduo Estrutural)"
+    category: "FOUNDATION"
+    mode: "I-framework"
+    status: "active"
+    layer: "kernel"
+    description: "Fundamental law governing residues in continuous→discrete projections"
+    kernel_location: "core/axioms/structural-residue-law.md"
+    foundations_location: "foundations/07-structural-residue-law.tex"
+    cross_problems:
+      - "RH"
+      - "PNP"
+      - "NS"
+      - "BSD"
+      - "YM"
+      - "HODGE"
+    operators:
+      - "π (projection)"
+      - "ι (lift)"
+      - "𝒞 (closure)"
+      - "R (residue)"
+      - "R_I (I-residue)"
+    key_theorem: "Non-injective projection ⟹ inevitable residue"
+
+  # Physics & Geometry
+  - id: SBFE
+    name: "Symbolic-Behavioral Field Equation"
+    category: "PHYSICS"
+    mode: "I-framework"
+    status: "in-progress"
+    articles:
+      - "sbfe-field-equation"
+      - "cosmic-geometry-00"
+
+  - id: TIME-CURV
+    name: "Time as Curvature"
+    category: "PHYSICS"
+    mode: "I-framework"
+    status: "in-progress"
+    articles:
+      - "time-curvature"
+
+  - id: FRACTAL
+    name: "Fractal Collapse Dynamics"
+    category: "PHYSICS"
+    mode: "I-framework"
+    status: "in-progress"
+    articles:
+      - "fractal-collapse-00"
+
+  - id: LRE
+    name: "Lei do Resíduo Estrutural (Law of Structural Residue)"
+    category: "FOUNDATION"
+    mode: "classical"
+    status: "active"
+    layer: "meta-theory"
+    articles:
+      - "lre-projection-framework"
+    applies_to:
+      - NS
+      - YM
+      - "nonlinear-schrodinger"
+      - "einstein-equations"
+      - "geometric-flows"
+    key_concepts:
+      - "projection-obstruction paradigm"
+      - "structural residue"
+      - "non-injectivity theorem"
+      - "bridge theorems"
+      - "compression barriers"
+      - "cascade residue"
+    provides:
+      - "meta-theoretical framework for PDE regularity"
+      - "obstruction theorems"
+      - "residue quantification"
+# Problems Registry — Universe-0-0
+#
+# This file defines the Millennium Problems and other major research problems
+# as "guardians" of the system. Each problem has associated agents and modules.
+#
+
+problems:
+  # ============================================
+  # MILLENNIUM PROBLEMS (Clay Mathematics Institute)
+  # ============================================
+  
+  - id: "RH"
+    name: "Riemann Hypothesis"
+    description: "All non-trivial zeros of the Riemann zeta function have real part 1/2"
+    category: "millennium"
+    status: "open"
+    domains:
+      - "number-theory"
+      - "complex-analysis"
+      - "spectral-theory"
+    key_objects:
+      - "ζ(s) - Riemann zeta function"
+      - "ξ(s) - Riemann xi function"
+      - "L-functions"
+      - "prime distribution"
+    primary_agent: "agent-RH"
+    cross_reviewers:
+      - "agent-BSD"
+      - "agent-COMPLEXITY"
+      - "agent-YM"
+    repositories:
+      - "millennium-riemann-I"
+      - "prime-harmonics"
+    articles:
+      - "millennium-riemann-I"
+      - "i-constant-core"
+
+  - id: "NS"
+    name: "Navier-Stokes Existence and Smoothness"
+    description: "Prove existence and smoothness of solutions to 3D Navier-Stokes equations"
+    category: "millennium"
+    status: "open"
+    domains:
+      - "pde"
+      - "fluid-dynamics"
+      - "functional-analysis"
+    key_objects:
+      - "Navier-Stokes equations"
+      - "energy functionals"
+      - "regularity"
+      - "blow-up"
+    primary_agent: "agent-NS"
+    cross_reviewers:
+      - "agent-YM"
+      - "agent-GEOMETRY"
+      - "agent-SBFE"
+    repositories:
+      - "millennium-navier-stokes-I"
+    articles:
+      - "millennium-navier-stokes-I"
+      - "sbfe-field-equation"
+
+  - id: "BSD"
+    name: "Birch and Swinnerton-Dyer Conjecture"
+    description: "Relates algebraic and analytic rank of elliptic curves"
+    category: "millennium"
+    status: "open"
+    domains:
+      - "algebraic-geometry"
+      - "number-theory"
+      - "arithmetic"
+    key_objects:
+      - "elliptic curves"
+      - "L(E,s) - L-function of elliptic curve"
+      - "rank"
+      - "Mordell-Weil group"
+    primary_agent: "agent-BSD"
+    cross_reviewers:
+      - "agent-RH"
+      - "agent-HODGE"
+      - "agent-COMPLEXITY"
+    repositories:
+      - "millennium-bsd-hodge-yangmills-I"
+    articles:
+      - "millennium-bsd-hodge-yangmills-I"
+
+  - id: "PVSNP"
+    name: "P versus NP"
+    description: "Determine whether every problem whose solution can be verified quickly can also be solved quickly"
+    category: "millennium"
+    status: "open"
+    domains:
+      - "complexity-theory"
+      - "algorithms"
+      - "logic"
+    key_objects:
+      - "complexity classes P, NP"
+      - "SAT problem"
+      - "NP-completeness"
+      - "polynomial time"
+    primary_agent: "agent-PVSNP"
+    cross_reviewers:
+      - "agent-COMPLEXITY"
+      - "agent-RH"
+    repositories:
+      - "millennium-p-vs-np-I"
+      - "p-vs-np-symbolic-axioms"
+    articles:
+      - "millennium-p-vs-np-I"
+      - "p-vs-np-symbolic-axioms"
+
+  - id: "YM"
+    name: "Yang-Mills Existence and Mass Gap"
+    description: "Prove existence of Yang-Mills theory and mass gap in quantum field theory"
+    category: "millennium"
+    status: "open"
+    domains:
+      - "quantum-field-theory"
+      - "gauge-theory"
+      - "mathematical-physics"
+    key_objects:
+      - "gauge fields"
+      - "mass gap"
+      - "discrete spectrum"
+      - "confinement"
+    primary_agent: "agent-YM"
+    cross_reviewers:
+      - "agent-NS"
+      - "agent-GEOMETRY"
+      - "agent-SBFE"
+    repositories:
+      - "millennium-bsd-hodge-yangmills-I"
+    articles:
+      - "millennium-bsd-hodge-yangmills-I"
+      - "sbfe-field-equation"
+
+  - id: "HODGE"
+    name: "Hodge Conjecture"
+    description: "Certain de Rham cohomology classes are algebraic"
+    category: "millennium"
+    status: "open"
+    domains:
+      - "algebraic-geometry"
+      - "topology"
+      - "differential-geometry"
+    key_objects:
+      - "Hodge decomposition"
+      - "cohomology classes"
+      - "algebraic cycles"
+      - "Kähler manifolds"
+    primary_agent: "agent-HODGE"
+    cross_reviewers:
+      - "agent-BSD"
+      - "agent-GEOMETRY"
+    repositories:
+      - "millennium-bsd-hodge-yangmills-I"
+    articles:
+      - "millennium-bsd-hodge-yangmills-I"
+      - "cosmic-geometry-00"
+
+  # ============================================
+  # UNIVERSE-0-0 CORE PROBLEMS
+  # ============================================
+
+  - id: "LRE"
+    name: "Structural Residue Law (Lei do Resíduo Estrutural)"
+    description: "Fundamental law of inevitable residue in continuous→discrete projections"
+    category: "core"
+    status: "active"
+    domains:
+      - "abstract-algebra"
+      - "functional-analysis"
+      - "homological-algebra"
+      - "foundations"
+    key_objects:
+      - "projection π: C → D"
+      - "lift ι: D → C"
+      - "closure 𝒞 = ι ∘ π"
+      - "residue R(x) = x - 𝒞(x)"
+      - "kernel H = ker(π)"
+    primary_agent: "agent-UNIVERSAL"
+    cross_reviewers:
+      - "agent-RH"
+      - "agent-NS"
+      - "agent-PVSNP"
+      - "agent-BSD"
+      - "agent-YM"
+      - "agent-HODGE"
+    key_theorem: "π not injective ⟹ ∃x: R(x) ≠ 0"
+    applications:
+      - "RH: analytic → arithmetic"
+      - "P vs NP: search → verification"
+      - "NS: smooth → energy-bounded"
+    repositories:
+      - "Universe-0-0"
+    documents:
+      - "core/axioms/structural-residue-law.md"
+      - "foundations/07-structural-residue-law.tex"
+
+  - id: "SBFE"
+    name: "Symbolic-Balance Field Equation"
+    description: "Core equation of Universe-0-0 system: I = 0/0"
+    category: "core"
+    status: "active"
+    domains:
+      - "symbolic-mathematics"
+      - "physics"
+      - "metaphysics"
+    key_objects:
+      - "I = 0/0"
+      - "collapse operator Δ"
+      - "symbolic fields"
+      - "balance equation"
+    primary_agent: "agent-SBFE"
+    cross_reviewers:
+      - "agent-RH"
+      - "agent-NS"
+      - "agent-YM"
+      - "agent-UNIVERSAL"
+    repositories:
+      - "sbfe-field-equation"
+      - "i-constant-core"
+    articles:
+      - "sbfe-field-equation"
+      - "i-constant-core"
+
+  - id: "COSMOLOGY"
+    name: "Symbolic Cosmology"
+    description: "Cosmological implications of Universe-0-0 framework"
+    category: "extended"
+    status: "active"
+    domains:
+      - "cosmology"
+      - "physics"
+      - "symbolic-mathematics"
+    key_objects:
+      - "singularities"
+      - "expansion"
+      - "dark matter"
+      - "cosmic geometry"
+    primary_agent: "agent-COSMOLOGY"
+    cross_reviewers:
+      - "agent-GEOMETRY"
+      - "agent-SBFE"
+    repositories:
+      - "cosmic-geometry-00"
+      - "time-curvature"
+    articles:
+      - "cosmic-geometry-00"
+      - "time-curvature"
+      - "fractal-collapse-00"
+
+  - id: "LINGUISTICS"
+    name: "Universal Symbolic Linguistics"
+    description: "Linguistic structures within Universe-0-0"
+    category: "extended"
+    status: "active"
+    domains:
+      - "linguistics"
+      - "semiotics"
+      - "anthropology"
+    key_objects:
+      - "phonemes"
+      - "Harappan script"
+      - "Hebrew symbolism"
+      - "proto-language"
+    primary_agent: "agent-LINGUISTICS"
+    cross_reviewers:
+      - "agent-PSYCHOLOGY"
+      - "agent-UNIVERSAL"
+    repositories:
+      - "symbolic-linguistics-00"
+      - "harappan-mirror-00"
+    articles:
+      - "symbolic-linguistics-00"
+      - "harappan-mirror-00"
+      - "hebrew-symbolic-inversion"
+      - "proto-universal-language"
+
+  - id: "PSYCHOLOGY"
+    name: "Symbolic Psychology"
+    description: "Psychological archetypes and consciousness within Universe-0-0"
+    category: "extended"
+    status: "active"
+    domains:
+      - "psychology"
+      - "consciousness"
+      - "archetypes"
+    key_objects:
+      - "archetypes"
+      - "multi-consciousness"
+      - "symbolic patterns"
+    primary_agent: "agent-PSYCHOLOGY"
+    cross_reviewers:
+      - "agent-LINGUISTICS"
+      - "agent-UNIVERSAL"
+    repositories:
+      - "psychology-symbolic-00"
+      - "archetype-map"
+    articles:
+      - "psychology-symbolic-00"
+      - "archetype-map"
+      - "multi-consciousness-systems"
+      - "ancestral-silence-manifesto"
+
+  - id: "SUSTAINABILITY"
+    name: "Sustainable Engineering"
+    description: "Engineering applications of Universe-0-0 principles"
+    category: "extended"
+    status: "active"
+    domains:
+      - "engineering"
+      - "sustainability"
+      - "space-systems"
+    key_objects:
+      - "closed-cycle systems"
+      - "lunar architecture"
+      - "energy systems"
+    primary_agent: "agent-SUSTAINABILITY"
+    cross_reviewers:
+      - "agent-SBFE"
+      - "agent-UNIVERSAL"
+    repositories:
+      - "universal-sustainable-engineering"
+      - "lunar-hotel-00"
+    articles:
+      - "universal-sustainable-engineering"
+      - "lunar-hotel-00"
+      - "lunar-recycle-00"
+      - "ship-hotel-closed-cycle"
+
+  - id: "MUSIC"
+    name: "Harmonic Structures"
+    description: "Musical and harmonic aspects of Universe-0-0"
+    category: "extended"
+    status: "active"
+    domains:
+      - "music-theory"
+      - "harmonics"
+      - "number-theory"
+    key_objects:
+      - "prime harmonics"
+      - "tension structures"
+      - "collapse scales"
+    primary_agent: "agent-MUSIC"
+    cross_reviewers:
+      - "agent-RH"
+      - "agent-UNIVERSAL"
+    repositories:
+      - "music-harmonic-00"
+      - "prime-harmonics"
+    articles:
+      - "music-harmonic-00"
+      - "prime-harmonics"
+      - "collapse-scales"
+      - "symbolic-tension-structures"
+
+  - id: "DISCRETE-GEOMETRY"
+    name: "Discrete Geometry and Combinatorial Structures"
+    description: "Square decomposition, tiling patterns, and structural overlaps"
+    category: "core-mathematics"
+    status: "active"
+    domains:
+      - "discrete-geometry"
+      - "combinatorics"
+      - "geometric-arithmetic"
+    key_objects:
+      - "square decomposition"
+      - "structural overlap O(n)"
+      - "tiling patterns"
+      - "discrete invariants"
+    primary_agent: "agent-MATH"
+    cross_reviewers:
+      - "agent-RH"
+      - "agent-GEOMETRY"
+      - "agent-UNIVERSAL"
+    mode: "classical"
+    kernel: "universe-00"
+    implementation:
+      - "core/discrete-geometry/square_decomposition.py"
+    documentation:
+      - "core/discrete-geometry/README.md"
+      - "docs/square-decomposition-sequences.md"
+      - "foundations/10-discrete-geometry-square-decomposition.tex"
+    formulas:
+      - "O(n) = 3n² - 8n + 4"
+      - "Δ₁O(n) = 6n - 5"
+      - "Δ₂O(n) = 6 (constant)"
+    sequences:
+      - "Overlap: 0, 7, 20, 39, 64, 95, 132, 175, ..."
+      - "First diff: 7, 13, 19, 25, 31, 37, 43, ..."
+      - "Second diff: 6, 6, 6, 6, 6, 6, ..."
+    connections:
+      - framework: "LRE (Structural Residue Law)"
+        description: "O(n) as structural residue from projection"
+      - framework: "Riemann Hypothesis"
+        description: "Discrete invariants analogous to prime gaps"
+      - framework: "Ancient Mathematics"
+        description: "Figurate numbers and geometric arithmetic"

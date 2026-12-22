@@ -1,0 +1,100 @@
+{
+  "$schema": "../schemas/repos.schema.json",
+  "version": "1.0.0",
+  "last_updated": "2026-01-11",
+  "description": "Dependency mapping between problems, theorems, and sources",
+  "mappings": [
+    {
+      "problem_id": "riemann_hypothesis",
+      "formal_spec": "Millennium/Riemann/Spec.lean",
+      "dependencies": {
+        "mathlib": [
+          "Analysis.SpecialFunctions.Zeta",
+          "Analysis.Complex.Basic",
+          "Topology.Algebra.InfiniteSum"
+        ],
+        "internal": [
+          "IFramework/Axioms",
+          "Riemann/Classical"
+        ],
+        "external_papers": []
+      },
+      "status": "partial_formalization",
+      "proof_dependencies": []
+    },
+    {
+      "problem_id": "p_vs_np",
+      "formal_spec": "Millennium/PvsNP/Spec.lean",
+      "dependencies": {
+        "mathlib": [
+          "Computability.TuringMachine"
+        ],
+        "internal": [
+          "PvsNP/Classical",
+          "PvsNP/Verifier"
+        ],
+        "external_papers": []
+      },
+      "status": "interface_only",
+      "proof_dependencies": []
+    },
+    {
+      "problem_id": "navier_stokes",
+      "formal_spec": "Millennium/NavierStokes/Spec.lean",
+      "dependencies": {
+        "mathlib": [
+          "Analysis.NormedSpace.Basic",
+          "Analysis.Calculus.Deriv"
+        ],
+        "internal": [
+          "NavierStokes/Classical",
+          "NavierStokes/Energy"
+        ],
+        "external_papers": []
+      },
+      "status": "interface_only",
+      "proof_dependencies": []
+    },
+    {
+      "problem_id": "yang_mills",
+      "formal_spec": "Millennium/YangMills/Spec.lean",
+      "dependencies": {
+        "mathlib": [],
+        "internal": [
+          "YangMills/Interfaces"
+        ],
+        "external_papers": []
+      },
+      "status": "placeholder",
+      "proof_dependencies": []
+    },
+    {
+      "problem_id": "bsd_conjecture",
+      "formal_spec": "Millennium/BSD/Spec.lean",
+      "dependencies": {
+        "mathlib": [
+          "NumberTheory.EllipticCurve"
+        ],
+        "internal": [
+          "BSD/Interfaces"
+        ],
+        "external_papers": []
+      },
+      "status": "placeholder",
+      "proof_dependencies": []
+    },
+    {
+      "problem_id": "hodge_conjecture",
+      "formal_spec": "Millennium/Hodge/Spec.lean",
+      "dependencies": {
+        "mathlib": [],
+        "internal": [
+          "Hodge/Interfaces"
+        ],
+        "external_papers": []
+      },
+      "status": "placeholder",
+      "proof_dependencies": []
+    }
+  ]
+}

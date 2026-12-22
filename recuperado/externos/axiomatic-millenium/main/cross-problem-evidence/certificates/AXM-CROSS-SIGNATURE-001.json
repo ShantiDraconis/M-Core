@@ -1,0 +1,92 @@
+{
+  "schema": "axiomatic.cross-signature-certificate.v1",
+  "certificate_id": "AXM-CROSS-SIGNATURE-001",
+  "certified_source_sha": "ec93843c4d2c922c44e519974e999901573023b6",
+  "branch": "meta/pattern-calculator-v1",
+  "green_run": 36186596248,
+  "publication_matrix": "cross-problem-evidence/data/producers_verified.json",
+  "source_coverage": {
+    "evidence_records": {
+      "verified": 10,
+      "total": 10,
+      "pct": 100
+    },
+    "producer_signature_edges": {
+      "verified": 20,
+      "total": 20,
+      "pct": 100
+    }
+  },
+  "certified_metrics_file": "cross-problem-evidence/analysis/verified_structure_metrics.json",
+  "certified_scope": {
+    "producer_count": 8,
+    "patterns_supported": [
+      "B",
+      "C",
+      "F",
+      "R",
+      "U",
+      "Z"
+    ],
+    "common_core": [
+      "B"
+    ],
+    "exact_repeated_signature": {
+      "members": [
+        "HODGE",
+        "PNP_P01"
+      ],
+      "signature": [
+        "B",
+        "R",
+        "U"
+      ]
+    },
+    "closest_pair": {
+      "a": "HODGE",
+      "b": "PNP_P01",
+      "jaccard_pct": 100
+    },
+    "most_different_pair": {
+      "a": "BSD",
+      "b": "YM",
+      "jaccard_pct": 20,
+      "difference_pct": 80
+    }
+  },
+  "excluded_scope": {
+    "exploratory_declared_matrix": "cross-problem-evidence/data/producers.json",
+    "exploratory_edges": {
+      "source_covered": 20,
+      "total": 33,
+      "pct": 60.6060606061
+    },
+    "excluded_claims": [
+      "unverified declared pattern edges",
+      "causal repair metrics with no verified domain intersection",
+      "external registry seeds with MISSING sources",
+      "resolution or equivalence of any named open problem",
+      "existence of R/N/C closure operators for named open problems"
+    ]
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.24.0",
+    "no_sorry_admit_axiom_in_axiomatic_core": true,
+    "modules": [
+      "Pattern",
+      "Closure",
+      "Registry",
+      "Audit",
+      "Transfer",
+      "Claims",
+      "DomainChecklist",
+      "ClosureBasis"
+    ]
+  },
+  "repair_audit": {
+    "publication_scope": "GREEN_SCOPED",
+    "verified_repair_events": 0,
+    "actor_attributable_repairs": 0
+  },
+  "status": "GREEN_FROZEN_CERTIFIED"
+}

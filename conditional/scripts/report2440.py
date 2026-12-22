@@ -116,7 +116,7 @@ L += ["", "\"Mencionam\" = o nome ou a conclusão contém o vocabulário da obri
       "Quando existir, o portão calculado `ATK.ClosedMathGate.closed_math` muda `CLOSED_MATH` sozinho.", ""]
 open(out_md, "w").write("\n".join(L) + "\n")
 
-slim = [{k: r.get(k) for k in ("lane", "name", "module", "path", "line", "kind", "shape", "conclusion", "hyps",
+slim = [{k: r.get(k, "NAO_APLICAVEL" if k == "field_of" else None) for k in ("lane", "name", "module", "path", "line", "kind", "shape", "conclusion", "hyps",
                                "obligations", "fully_discharged", "field_of", "commit", "repo")} for r in T]
 json.dump({"summary": S, "props": P, "theorems": slim}, open(out_json, "w"), ensure_ascii=False, indent=0)
 print(f"ok: {len(T)} teoremas -> {out_md}, {out_json}")

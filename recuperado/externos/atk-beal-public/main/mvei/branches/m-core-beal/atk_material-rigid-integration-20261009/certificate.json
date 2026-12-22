@@ -1,0 +1,85 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/m-core-beal",
+ "branch": "atk/material-rigid-integration-20261009",
+ "branch_state": "parada",
+ "head_commit": "500fc4d8025e09b7c7cf82145a4d6889955e18e4",
+ "head_commit_date": "2026-10-09T12:58:57+02:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "500fc4d8025e09b7c7cf82145a4d6889955e18e4",
+   "date": "2026-10-09T12:58:57+02:00",
+   "subject": "ci(atk): add Beal dense material kernel audit"
+  },
+  {
+   "commit": "4354cc289ffaf8ba6cdf69fa7b03f77821c3eb81",
+   "date": "2026-10-09T12:56:25+02:00",
+   "subject": "feat(atk): integrate concrete material closure interface and axiom check"
+  },
+  {
+   "commit": "63f65ef9ddb23e7ee4daedfa1d550bc4f8840093",
+   "date": "2026-10-09T12:11:13+02:00",
+   "subject": "feat(atk): add non-circular dense Lean consolidation entrypoint"
+  },
+  {
+   "commit": "acb28ba2f6494753775d6323264e7516c9e86585",
+   "date": "2026-10-09T12:09:28+02:00",
+   "subject": "chore(atk): establish material-only integration and certification gate"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-10T04:38:10+00:00",
+  "lean": [
+   "leanprover/lean4:v4.19.0"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "ATK.Beal.producer_of_concrete",
+   "file": "lean/ATK/Beal_MaterialDense.lean",
+   "line": 5,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{C M : Type} [LT M] (h : MCore.Material.BealDescentClosure C M) : Material C M"
+  }
+ ],
+ "closed": 1,
+ "files_sha256": {
+  "lake-manifest.json": "b32a0f59f0ac9408fa55d483e9c6c32ca4a6acdc41282f361044f79f51e56dfc",
+  "lakefile.toml": "ff71024013d8f21b4908035d9c3296be64c19b1a54ade041a62e9d7264a1a741",
+  "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+  "lean/ATK/Beal_MaterialDense.lean": "92b10fda43fce8795efa0179cf8b802af765d07c3bca1ae9ac7af9f05273641f",
+  "lean/MCore.lean": "c6b970fec82a5c3d0abb4be4df4564fd4fe530df1d0ccde3c970847de6398521",
+  "lean/MCore/AttackDAG/K3AlgebraAttacks.lean": "c76c177447069d02936aaf3bcc243225459baf94c756d8ce11313ea63d57eaf1",
+  "lean/MCore/Audit.lean": "2073dffa499a29e19d8171c07d175606a327263f81e52c3e34b8adb183efe7c6",
+  "lean/MCore/BealDirectProducer.lean": "1be0ec747e37d7cfc6ba4ca291648b3ab3a7d6e2ff1cf51ae76b7787cec4b857",
+  "lean/MCore/BealSpecification.lean": "6f880a8c71b13e46cfd2783a8d236ec03818ab7f379d0246dd2e5dfdfaf3a80a",
+  "lean/MCore/Boundary.lean": "e2a3396e0236c51b66163fb5bb7c21bc92a0dd629688082668d1089a8bfe591a",
+  "lean/MCore/DiscreteBoundary.lean": "d44d3a0ada1efbf5c27306e53cd73e0888fe1ea787d548770f990f488ada8ca9",
+  "lean/MCore/Frontier/K3Gaps.lean": "02d594363d98ebade1bd21a486c49129fe1fe780f58b18ce925fd28a2da7fbd0",
+  "lean/MCore/GCDLowerBoundProducer.lean": "524c340829ede7037786a269987fd32587c5d22a7fed98078a3e4d3644fa34c8",
+  "lean/MCore/GCDSignature.lean": "3b763f780c5bbdd68b01acb1d233732448d38dfccda92339202b670a3dbcf0c7",
+  "lean/MCore/K0.lean": "487e36e32fd0b0838b64f3d491e32f369a094308eb3730d031019102ad1263b4",
+  "lean/MCore/K1.lean": "f943d2541202fd0eecd99ae2539ca70ddbd59a9fd8438c2ed81046aa7e2441fb",
+  "lean/MCore/K10.lean": "53437ddea05e8fe41c63ebccba8211036998cab7b7ad3bb2bbb28b540ddc7f0c",
+  "lean/MCore/K2.lean": "3f1a0e012517f9e673b49f4c422b992ba480adfe768f7c36314a80a3bc753343",
+  "lean/MCore/K3.lean": "dfdcfbafe415cd62707f5eaff511aa18c1725d6374d433fc5696c20cb8c58b1f",
+  "lean/MCore/K4.lean": "c37128beda714ef4e9336461a9bde0a194f3b1b1557c97c030b3aba594190533",
+  "lean/MCore/K5.lean": "ec71bf2b5c20db2979c4b596a3210280a0dffa0f919e8ae47eb0c6285e85edf9",
+  "lean/MCore/K6.lean": "9c4512319152a050c3396d673e6d97baefda358fb71cf2c3138d0a9d4d1c3d0e",
+  "lean/MCore/K7.lean": "0238d3ccaf8586df995d581e1b5528e362248b3cf570ce215cf9c7e5b5f3995e",
+  "lean/MCore/K8.lean": "b54676410879afbd8896e8196df63cd511c29973229010596e362e3bdecbf4cd",
+  "lean/MCore/K9.lean": "959c7c05f5c913be70bfc2ac6cc09c768f46b02dc9a82cec214363a7249b0975",
+  "lean/MCore/K9/Core/Arith.lean": "8b5e0a520afdec6b8a57e302ae16bac0ed24e874e8e775fb327cd7445abfac03",
+  "lean/MCore/Material/Closure.lean": "6cb71b1c40ffb7175693b737db0c2bf96cd43bd854bacf29237b9c3616557d94",
+  "lean/MCore/Signature.lean": "b295056afe7d8b4832377e0cbc67ceede72688c344705474d3803dba5a0d15ad"
+ },
+ "published_at": "2026-11-11T15:17:24Z",
+ "certificate_sha256": "1ae63a1eab78701cf0a0b6373325c339464e32a5cb9c3c5a6254ebdf08ec55f4"
+}

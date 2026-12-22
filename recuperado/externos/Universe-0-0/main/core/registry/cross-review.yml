@@ -1,0 +1,357 @@
+# Cross-Review System — Classical Mathematics
+#
+# This file defines how each Millennium Problem reviews the others
+# using standard mathematical language and concepts.
+#
+# Philosophy: Each problem becomes a "reviewer-guardian" for the others,
+# using its own discoveries and methods as review criteria.
+#
+# Version: 1.0.0
+# Status: Active
+# Last Updated: 2025-11-26
+
+# ============================================================================
+# RIEMANN HYPOTHESIS (RH)
+# ============================================================================
+# RH reviews everything involving: prime distribution, L-functions,
+# Dirichlet series, and spectral properties.
+
+- id: RH
+  name: "Riemann Hypothesis"
+  role: "Spectral Guardian of Prime Distribution"
+  reviews:
+    - target: BSD
+      focus:
+        - "consistency of L-functions L(E,s) with ζ(s) framework"
+        - "special values L(E,1) and their arithmetic meaning"
+        - "functional equations and symmetry properties"
+        - "conductor-discriminant relationships"
+      questions:
+        - "Do L(E,s) zeros align with RH predictions?"
+        - "Is the BSD rank formula consistent with prime distribution?"
+
+    - target: YM
+      focus:
+        - "spectral analogy: zeros ↔ eigenvalues"
+        - "mass gap as spectral gap phenomenon"
+        - "zeta-regularization in QFT"
+        - "connections between ζ(s) and path integrals"
+      questions:
+        - "Can Yang-Mills mass gap be expressed spectrally like RH?"
+        - "Are there hidden zeta functions in gauge theory?"
+
+    - target: PVSNP
+      focus:
+        - "complexity of primality testing algorithms"
+        - "computational aspects of zero-finding"
+        - "derandomization via GRH"
+        - "prime factorization hardness"
+      questions:
+        - "Does RH truth affect complexity class separations?"
+        - "What is the complexity of verifying RH-related statements?"
+
+    - target: HODGE
+      focus:
+        - "geometric interpretation of zeta zeros"
+        - "varieties and their associated L-functions"
+        - "motivic structures connecting geometry to analysis"
+        - "period relations and special values"
+      questions:
+        - "Do Hodge structures explain zeta zero patterns?"
+        - "What geometric object has ζ(s) as its period?"
+
+    - target: NS
+      focus:
+        - "spectral analysis of Navier-Stokes operators"
+        - "eigenvalue distributions in fluid dynamics"
+        - "turbulence and quasi-random prime-like phenomena"
+      questions:
+        - "Can NS regularity be approached spectrally?"
+        - "Is there a zeta function for fluid flows?"
+
+# ============================================================================
+# BIRCH–SWINNERTON-DYER (BSD)
+# ============================================================================
+# BSD reviews everything involving: elliptic curves, arithmetic structure,
+# heights, rational points, and finite groups.
+
+- id: BSD
+  name: "Birch–Swinnerton-Dyer Conjecture"
+  role: "Arithmetic Guardian of Elliptic Structures"
+  reviews:
+    - target: RH
+      focus:
+        - "compatibility between zeros of L(E,s) and ζ(s)"
+        - "Hasse-Weil bound and its implications"
+        - "modularity and Taniyama-Shimura connections"
+        - "analytic rank vs algebraic rank"
+      questions:
+        - "Does RH for L(E,s) imply RH for ζ(s)?"
+        - "Can elliptic curve methods prove RH?"
+
+    - target: YM
+      focus:
+        - "arithmetic structure of gauge bundles"
+        - "moduli spaces and their arithmetic"
+        - "instantons and their counting functions"
+        - "p-adic methods in gauge theory"
+      questions:
+        - "Do gauge bundles have BSD-like invariants?"
+        - "Can YM mass gap be computed arithmetically?"
+
+    - target: NS
+      focus:
+        - "analogy between energy of solutions and heights"
+        - "rational points on solution manifolds"
+        - "elliptic regularity and fluid regularity"
+      questions:
+        - "Can NS solutions be parametrized by curves?"
+        - "Is there an arithmetic obstruction to blow-up?"
+
+    - target: HODGE
+      focus:
+        - "cycles, motives, and elliptic curves"
+        - "Abel-Jacobi maps and BSD"
+        - "Chow groups and rational points"
+        - "height pairings and intersection theory"
+      questions:
+        - "Does Hodge theory constrain BSD predictions?"
+        - "Can motivic methods prove BSD?"
+
+    - target: PVSNP
+      focus:
+        - "complexity of computing ranks"
+        - "hardness of rational point finding"
+        - "elliptic curve cryptography implications"
+      questions:
+        - "Is computing BSD rank in P or NP-hard?"
+        - "Does BSD affect cryptographic assumptions?"
+
+# ============================================================================
+# P vs NP (PVSNP)
+# ============================================================================
+# P vs NP reviews everything claiming: efficient algorithms, decidability,
+# or computational tractability.
+
+- id: PVSNP
+  name: "P vs NP Problem"
+  role: "Complexity Guardian of Computability"
+  reviews:
+    - target: RH
+      focus:
+        - "complexity of testing zeros"
+        - "primality testing and factoring"
+        - "derandomization consequences of GRH"
+        - "computational number theory algorithms"
+      questions:
+        - "Does P=NP trivialize RH verification?"
+        - "Is zero verification NP-complete?"
+
+    - target: NS
+      focus:
+        - "complexity of fluid simulation"
+        - "decidability of regularity questions"
+        - "P-completeness of NS approximations"
+        - "computational cost of blow-up detection"
+      questions:
+        - "Is NS blow-up prediction decidable?"
+        - "What complexity class captures fluid simulation?"
+
+    - target: HODGE
+      focus:
+        - "decidability of cycle algebraicity"
+        - "complexity of computing Hodge numbers"
+        - "algorithmic algebraic geometry"
+        - "effective computation in cohomology"
+      questions:
+        - "Is Hodge class detection decidable?"
+        - "What is the complexity of checking algebraicity?"
+
+    - target: BSD
+      focus:
+        - "complexity of rank computation"
+        - "hardness of rational point search"
+        - "effective BSD bounds"
+        - "computational Mordell-Weil"
+      questions:
+        - "Is BSD rank in P under GRH?"
+        - "Does BSD constrain cryptography?"
+
+    - target: YM
+      focus:
+        - "complexity of lattice QCD"
+        - "computational mass gap verification"
+        - "P-completeness of gauge computations"
+      questions:
+        - "Can mass gap be verified efficiently?"
+        - "What is the complexity of QFT computations?"
+
+# ============================================================================
+# NAVIER–STOKES (NS)
+# ============================================================================
+# NS reviews everything involving: field regularity, smooth solutions,
+# energy bounds, and blow-up analysis.
+
+- id: NS
+  name: "Navier–Stokes Regularity"
+  role: "Regularity Guardian of Continuous Fields"
+  reviews:
+    - target: YM
+      focus:
+        - "analogy between fluids and gauge fields"
+        - "energy scaling and mass scales"
+        - "regularity of gauge field solutions"
+        - "blow-up vs confinement"
+      questions:
+        - "Do gauge fields have NS-like regularity issues?"
+        - "Can fluid methods prove mass gap?"
+
+    - target: RH
+      focus:
+        - "spectral analysis and turbulence analogy"
+        - "eigenvalue distribution of NS operators"
+        - "quasi-random behavior in prime and fluid patterns"
+      questions:
+        - "Is there a zeta function for NS?"
+        - "Do RH zeros relate to turbulence scales?"
+
+    - target: BSD
+      focus:
+        - "energy-height analogies"
+        - "flow interpretation of arithmetic invariants"
+        - "geometric flows on moduli spaces"
+      questions:
+        - "Can BSD invariants be computed via flows?"
+        - "Is there a fluid model for rational points?"
+
+    - target: HODGE
+      focus:
+        - "differential forms in fluid dynamics"
+        - "de Rham cohomology of flow fields"
+        - "harmonic forms and steady states"
+      questions:
+        - "Do Hodge-theoretic methods apply to NS?"
+        - "Are steady flows Hodge-harmonic?"
+
+    - target: PVSNP
+      focus:
+        - "computational tractability of NS"
+        - "complexity lower bounds for simulation"
+        - "decidability of qualitative behavior"
+      questions:
+        - "Can NS be simulated in P?"
+        - "Is blow-up detection in NP?"
+
+# ============================================================================
+# YANG–MILLS (YM)
+# ============================================================================
+# YM reviews everything involving: gauge structures, mass gaps,
+# discrete spectra, and high-energy behavior.
+
+- id: YM
+  name: "Yang–Mills Mass Gap"
+  role: "Spectral Guardian of Gauge Fields"
+  reviews:
+    - target: NS
+      focus:
+        - "consistency of energy scales"
+        - "gauge-fluid analogies"
+        - "regularity in gauge vs fluid fields"
+        - "energy concentration phenomena"
+      questions:
+        - "Can gauge methods regularize NS?"
+        - "Is there a gauge theory for fluids?"
+
+    - target: RH
+      focus:
+        - "discrete spectra vs critical zeros"
+        - "spectral gap vs zero-free region"
+        - "zeta regularization in gauge theory"
+        - "random matrix connections"
+      questions:
+        - "Does YM mass gap imply spectral constraints like RH?"
+        - "Can RH methods compute mass gap?"
+
+    - target: BSD
+      focus:
+        - "instantons and arithmetic"
+        - "gauge bundles over elliptic curves"
+        - "moduli arithmetic and BSD"
+      questions:
+        - "Do gauge instantons have BSD-like counts?"
+        - "Can BSD methods compute instanton numbers?"
+
+    - target: HODGE
+      focus:
+        - "gauge theory and algebraic geometry"
+        - "Donaldson-Uhlenbeck compactification"
+        - "period integrals in gauge theory"
+      questions:
+        - "Do Hodge structures constrain gauge theories?"
+        - "Can Hodge theory prove mass gap?"
+
+    - target: PVSNP
+      focus:
+        - "complexity of gauge computations"
+        - "BQP and quantum gauge simulation"
+        - "computational aspects of confinement"
+      questions:
+        - "Is mass gap verification efficient?"
+        - "What is the complexity of gauge theory?"
+
+# ============================================================================
+# HODGE CONJECTURE (HODGE)
+# ============================================================================
+# Hodge reviews everything involving: algebraic cycles, differential forms,
+# cohomology decomposition, and geometric structures.
+
+- id: HODGE
+  name: "Hodge Conjecture"
+  role: "Geometric Guardian of Cycles"
+  reviews:
+    - target: RH
+      focus:
+        - "geometric structure of varieties linked to ζ(s)"
+        - "motivic interpretation of zeta zeros"
+        - "period relations and special L-values"
+        - "arithmetic geometry of zeta varieties"
+      questions:
+        - "What variety has ζ(s) as its L-function?"
+        - "Do Hodge cycles explain RH?"
+
+    - target: BSD
+      focus:
+        - "cycles, motives, and elliptic curves"
+        - "Abel-Jacobi maps"
+        - "Chow groups and BSD rank"
+        - "height pairings and Hodge theory"
+      questions:
+        - "Does Hodge theory constrain BSD?"
+        - "Can motivic methods compute ranks?"
+
+    - target: YM
+      focus:
+        - "algebraic cycles in gauge moduli"
+        - "Hodge structures on instanton spaces"
+        - "geometric Langlands and gauge theory"
+      questions:
+        - "Do gauge moduli satisfy Hodge?"
+        - "Can Hodge methods prove mass gap?"
+
+    - target: NS
+      focus:
+        - "differential forms in fluid dynamics"
+        - "cohomological methods for PDE"
+        - "geometric analysis of solution spaces"
+      questions:
+        - "Do NS solution spaces have Hodge structure?"
+        - "Can algebraic methods prove regularity?"
+
+    - target: PVSNP
+      focus:
+        - "decidability of algebraic cycle detection"
+        - "complexity of Hodge number computation"
+        - "effective methods in algebraic geometry"
+      questions:
+        - "Is Hodge class detection decidable?"
+        - "What complexity class captures algebraic geometry?"

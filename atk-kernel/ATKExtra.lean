@@ -339,6 +339,9 @@ import ATK.TruncamentoCauda
 import ATK.CertificadosZeta
 import ATK.ZeroInfinito
 import ATK.VarreduraHipoteses
+import ATK.SetaDN
+import ATK.ResiduoMoebius
+import ATK.RotaNaoSuavizada
 import ATK.EsferaInversao
 import ATK.QuebraNaoRH
 import ATK.ZerosTruncados

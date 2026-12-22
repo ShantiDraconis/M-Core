@@ -1,0 +1,262 @@
+# Universe 00 Laws Registry
+
+## Purpose
+This registry tracks all laws (formal principles) in the Universe 00 system.
+Laws are more fundamental than axioms - they structure how the system operates.
+
+---
+
+## The Five Core Laws
+
+### Law 0: Conservativity
+```yaml
+law_id: LAW-0-CONSERVATIVITY
+name: Conservativity
+priority: 0 (highest)
+statement: "Nothing of the classical is invalidated"
+formal: "If valid in Classical regime, remains valid in Universe 00"
+scope: All regimes
+implications:
+  - Classical mathematics is preserved
+  - Universe 00 is a conservative extension
+  - No classical theorem becomes false
+violations:
+  - Would break: Trust in classical foundations
+  - Would require: Rewriting all mathematics
+implementation:
+  - provers/lean/Universe00/Laws/Conservativity.lean
+tests:
+  - All classical theorems remain provable
+  - Classical operations preserve semantics
+related_axioms:
+  - CONSERVATIVITY
+status: active
+introduced: 2025-12-31
+```
+
+### Law 1: Preservation (Limit Preservative)
+```yaml
+law_id: LAW-1-PRESERVATION
+name: Limit Preservative
+priority: 1
+statement: "When extension would require arbitrary choice, loss of uniqueness, contradiction, or impossible decision, return limit state"
+formal: "∀ operation, (arbitrary | nonunique | contradictory | undecidable) → limit state"
+scope: All regimes
+implications:
+  - No ad-hoc choices
+  - Explicit boundaries
+  - Limits propagate through operations
+violations:
+  - Would allow: Hidden conventions
+  - Would lose: Traceability
+implementation:
+  - provers/lean/Universe00/Laws/Preservation.lean
+  - provers/lean/Universe00/Core/Outcome.lean
+tests:
+  - Division by zero returns limit
+  - Undecidable propositions return limit
+  - Limits propagate in monadic bind
+related_axioms:
+  - PRESERVATION
+status: active
+introduced: 2025-12-31
+```
+
+### Law 2: Non-Explosion
+```yaml
+law_id: LAW-2-NON-EXPLOSION
+name: Non-Explosion
+priority: 2
+statement: "From a limit state, nothing arbitrary can be derived"
+formal: "limit ≠ False, limit ⊬ arbitrary proposition"
+scope: All regimes
+implications:
+  - Limits are data, not contradictions
+  - No explosion principle from limits
+  - Paraconsistent-like behavior at boundaries
+violations:
+  - Would allow: Deriving 1=2 from 0/0
+  - Would lose: Soundness
+implementation:
+  - provers/lean/Universe00/Laws/NonExplosion.lean
+tests:
+  - Cannot derive arbitrary value from limit
+  - Cannot prove False from limit
+  - Limits don't contaminate value space
+related_axioms:
+  - NON-EXPLOSION
+status: active
+introduced: 2025-12-31
+```
+
+### Law 3: Explicit Regimes
+```yaml
+law_id: LAW-3-EXPLICIT-REGIMES
+name: Explicit Regimes
+priority: 3
+statement: "Every law has scope: valid in a regime (domain) and this is declared"
+formal: "∀ law, ∃ regime(s), law.scope = regime(s)"
+scope: Meta-level (about all statements)
+implications:
+  - No implicit universalization
+  - Clear boundaries between regimes
+  - Explicit about assumptions
+violations:
+  - Would allow: "Always valid" claims
+  - Would lose: Clarity about scope
+implementation:
+  - provers/lean/Universe00/Laws/ExplicitRegimes.lean
+  - provers/lean/Universe00/Core/Regime.lean
+tests:
+  - Every operation declares regime
+  - LEM marked Classical-only
+  - Total division marked Meadow
+related_axioms:
+  - EXPLICIT-REGIMES
+  - LEM
+  - MEADOW-AXIOMS
+status: active
+introduced: 2025-12-31
+```
+
+### Law 4: Anti-ad hoc
+```yaml
+law_id: LAW-4-ANTI-AD-HOC
+name: Anti-ad hoc (Regularization Declared)
+priority: 4
+statement: "Any limit resolution becomes either new regime or explicit axiom, never hidden"
+formal: "limit resolution → (new regime | ASSUMED axiom), never implicit"
+scope: All regimes
+implications:
+  - All regularizations explicit
+  - No hidden conventions
+  - Traceability of choices
+violations:
+  - Would allow: "Just define 0/0=1" without declaration
+  - Would lose: Intellectual honesty
+implementation:
+  - provers/lean/Universe00/Laws/AntiAdHoc.lean
+tests:
+  - Meadow division is explicit regularization
+  - L'Hôpital rule is declared regularization
+  - Principal value is explicit convention
+related_axioms:
+  - ANTI-AD-HOC
+  - MEADOW-AXIOMS
+  - PRINCIPAL-VALUE
+status: active
+introduced: 2025-12-31
+```
+
+### Law 5: Traceability
+```yaml
+law_id: LAW-5-TRACEABILITY
+name: Traceability (Status Discipline)
+priority: 5
+statement: "Everything affirmed is labeled PROVED, ASSUMED, or CONJECTURAL"
+formal: "∀ statement, statement.status ∈ {PROVED, ASSUMED, CONJECTURAL}"
+scope: All claims in the system
+implications:
+  - Anti-sect principle
+  - Intellectual honesty
+  - Clear epistemic status
+violations:
+  - Would allow: Unlabeled claims
+  - Would become: Dogma/sect
+implementation:
+  - provers/lean/Universe00/Laws/Traceability.lean
+  - provers/lean/Universe00/Core/Status.lean
+tests:
+  - All theorems have proof paths
+  - All axioms declared ASSUMED
+  - All conjectures labeled
+related_axioms:
+  - TRACEABILITY
+status: active
+introduced: 2025-12-31
+```
+
+---
+
+## Law Interactions
+
+### Consistency Matrix
+```yaml
+LAW-0 + LAW-1: ✓ Compatible (classical operations return values)
+LAW-0 + LAW-2: ✓ Compatible (classical never reaches limits)
+LAW-0 + LAW-3: ✓ Compatible (classical is a regime)
+LAW-0 + LAW-4: ✓ Compatible (classical has no ad-hoc)
+LAW-0 + LAW-5: ✓ Compatible (classical proofs are PROVED)
+
+LAW-1 + LAW-2: ✓ Compatible (limits don't explode)
+LAW-1 + LAW-3: ✓ Compatible (limits are regime-specific)
+LAW-1 + LAW-4: ✓ Compatible (limit resolution explicit)
+LAW-1 + LAW-5: ✓ Compatible (limits traceable)
+
+LAW-2 + LAW-3: ✓ Compatible (non-explosion per regime)
+LAW-2 + LAW-4: ✓ Compatible (regularization doesn't explode)
+LAW-2 + LAW-5: ✓ Compatible (limits have status)
+
+LAW-3 + LAW-4: ✓ Compatible (regularization creates regime)
+LAW-3 + LAW-5: ✓ Compatible (regime declarations traceable)
+
+LAW-4 + LAW-5: ✓ Compatible (regularizations labeled)
+```
+
+All laws are mutually compatible. This is a design requirement.
+
+---
+
+## Enforcement
+
+### How Laws Are Enforced
+
+1. **Type System**: Outcome type enforces Law 1 & 2
+2. **Regime Type**: Regime type enforces Law 3
+3. **Status Type**: Status type enforces Law 5
+4. **Code Review**: Human review enforces Law 4
+5. **CI/CD**: Automated checks for all laws
+
+### Violation Detection
+
+```yaml
+violation_type: unlabeled_statement
+law: LAW-5-TRACEABILITY
+detection: Static analysis
+severity: CRITICAL
+action: Reject PR
+
+violation_type: hidden_convention
+law: LAW-4-ANTI-AD-HOC
+detection: Code review
+severity: HIGH
+action: Request explicit declaration
+
+violation_type: implicit_scope
+law: LAW-3-EXPLICIT-REGIMES
+detection: Type checker
+severity: MEDIUM
+action: Require regime annotation
+```
+
+---
+
+## Amendment Process
+
+Laws can only be changed through:
+1. Formal proposal with justification
+2. Proof of consistency with other laws
+3. Community review period (30 days minimum)
+4. Unanimous maintainer approval
+5. Migration plan for existing code
+
+**Note**: Laws have never been changed since introduction. This is by design.
+
+---
+
+## References
+
+- [ANCHOR-PAPER.md](../../docs/universe00/ANCHOR-PAPER.md) - Introduction to laws
+- [FALSIFICATION.md](../../docs/universe00/FALSIFICATION.md) - How to refute laws
+- [Core/](../../provers/lean/Universe00/Core/) - Type-level enforcement
+- [Laws/](../../provers/lean/Universe00/Laws/) - Formal implementations

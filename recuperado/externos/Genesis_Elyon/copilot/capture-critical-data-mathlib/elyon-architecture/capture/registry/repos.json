@@ -1,0 +1,55 @@
+{
+  "$schema": "../schemas/repos.schema.json",
+  "version": "1.0.0",
+  "last_updated": "2026-01-11",
+  "description": "External repository registry with commit hashes and licenses",
+  "repositories": [
+    {
+      "id": "mathlib4",
+      "name": "Lean Mathematical Library 4",
+      "type": "lean_library",
+      "trust_level": "A",
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "commit": null,
+      "license": "Apache-2.0",
+      "capture_method": "lake_dependency",
+      "purpose": "Foundation for formal mathematics",
+      "modules_used": [],
+      "status": "active",
+      "notes": "Primary dependency - commit hash to be set in lakefile.lean"
+    },
+    {
+      "id": "lean-complexity",
+      "name": "Lean Complexity Theory",
+      "type": "lean_library",
+      "trust_level": "A",
+      "url": "https://github.com/leanprover-community/complexity",
+      "commit": null,
+      "license": "Apache-2.0",
+      "capture_method": "git_submodule",
+      "purpose": "P vs NP formalization support",
+      "modules_used": [],
+      "status": "planned",
+      "notes": "To be added when P vs NP formalization begins"
+    },
+    {
+      "id": "lean-pde",
+      "name": "Lean PDE Formalizations",
+      "type": "lean_library",
+      "trust_level": "A",
+      "url": "https://github.com/leanprover-community/pde",
+      "commit": null,
+      "license": "Apache-2.0",
+      "capture_method": "git_submodule",
+      "purpose": "Navier-Stokes formalization support",
+      "modules_used": [],
+      "status": "planned",
+      "notes": "To be added when PDE infrastructure is mature enough"
+    }
+  ],
+  "cross_verification": {
+    "coq_repos": [],
+    "isabelle_repos": [],
+    "hol_light_repos": []
+  }
+}

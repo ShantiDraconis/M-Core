@@ -1,0 +1,327 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/harappan-00-universal",
+ "branch": "copilot/create-harappan-symbols-repo",
+ "branch_state": "parada",
+ "head_commit": "2c5177dd5e9fa413cbac5e68aad7fbb5f65e8b2e",
+ "head_commit_date": "2025-11-30T11:35:56+00:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "2c5177dd5e9fa413cbac5e68aad7fbb5f65e8b2e",
+   "date": "2025-11-30T11:35:56+00:00",
+   "subject": "Add remaining notebooks, LaTeX book structure, formal tests, and documentation"
+  },
+  {
+   "commit": "bce7b547a6b502eacf0ab0db4f92f1c6339c2679",
+   "date": "2025-11-30T11:32:39+00:00",
+   "subject": "Add Lean and Coq formal test files"
+  },
+  {
+   "commit": "360c7458938ca9be8caf5915626c9962f62e7dc8",
+   "date": "2025-11-30T11:29:39+00:00",
+   "subject": "Add comprehensive Python tests, golden files, and regression tests"
+  },
+  {
+   "commit": "13c9763030eaf28ee692530a5831998dcf599e9e",
+   "date": "2025-11-30T11:24:08+00:00",
+   "subject": "Add Lean and Coq formal proof files for Harappan symbol system"
+  },
+  {
+   "commit": "1ec2f0c3b2d68ca6db10c7475a9b7d562f8f82bc",
+   "date": "2025-11-30T11:18:24+00:00",
+   "subject": "Add API server with routes, models, and CLI with commands"
+  },
+  {
+   "commit": "647f043f4894ef8355b3c4195eeef07d2f2d012a",
+   "date": "2025-11-30T11:08:58+00:00",
+   "subject": "Add phonology, glyphs, semantics, and collapse modules"
+  },
+  {
+   "commit": "7b4123a44af180563989014deb76165b2804d8c2",
+   "date": "2025-11-30T11:00:58+00:00",
+   "subject": "Add Python source modules: io, core, and analysis packages"
+  },
+  {
+   "commit": "28aaba64c37a1640a8fc66aa7df2922ef3b0d8c0",
+   "date": "2025-11-30T10:54:10+00:00",
+   "subject": "Add data directory with CSV files, schemas, and symbolic YAML configurations"
+  },
+  {
+   "commit": "12683b5a71535c4937bfad7bbd1f9356da26ffc3",
+   "date": "2025-11-30T10:43:54+00:00",
+   "subject": "Initial plan"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-05T15:19:16+00:00",
+  "lean": [
+   "leanprover/lean4:v4.19.0"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "Harappan.Collapse.annihilate_voids",
+   "file": "src/lean/Harappan/CollapseAxioms.lean",
+   "line": 69,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(st : SymbolicState) : (applyOperator .annihilate st).state = CollapseState.void"
+  },
+  {
+   "name": "Harappan.Collapse.annihilate_zero_energy",
+   "file": "src/lean/Harappan/CollapseAxioms.lean",
+   "line": 74,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(st : SymbolicState) : (applyOperator .annihilate st).energy = 0.0"
+  },
+  {
+   "name": "Harappan.Collapse.collapse_reduces_superposition",
+   "file": "src/lean/Harappan/CollapseAxioms.lean",
+   "line": 142,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(st : SymbolicState) : st.state = CollapseState.superposed → st.meanings.length > 1 → (applyOperator .unify st).meanings.length ≤ 1"
+  },
+  {
+   "name": "Harappan.Collapse.dual_annihilation_void",
+   "file": "src/lean/Harappan/CollapseAxioms.lean",
+   "line": 107,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(s1 s2 : SymbolicState) : areDual s1 s2 = true → ∃ result, annihilateDual s1 s2 = some result ∧ result.state = CollapseState.void"
+  },
+  {
+   "name": "Harappan.Collapse.empty_sequence_identity",
+   "file": "src/lean/Harappan/CollapseAxioms.lean",
+   "line": 118,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(st : SymbolicState) : collapseSequence [] st = st"
+  },
+  {
+   "name": "Harappan.Collapse.energy_nonneg",
+   "file": "src/lean/Harappan/CollapseAxioms.lean",
+   "line": 79,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(st : SymbolicState) (op : CollapseOperator) : st.energy ≥ 0 → (applyOperator op st).energy ≥ 0"
+  },
+  {
+   "name": "Harappan.Collapse.no_deadlock",
+   "file": "src/lean/Harappan/CollapseAxioms.lean",
+   "line": 133,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(st : SymbolicState) : canTransition st = true"
+  },
+  {
+   "name": "Harappan.Collapse.observe_collapses",
+   "file": "src/lean/Harappan/CollapseAxioms.lean",
+   "line": 64,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(st : SymbolicState) : (applyOperator .observe st).state = CollapseState.collapsed"
+  },
+  {
+   "name": "Harappan.Collapse.unify_idempotent",
+   "file": "src/lean/Harappan/CollapseAxioms.lean",
+   "line": 57,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(st : SymbolicState) : st.state = CollapseState.collapsed → (applyOperator .unify st).state = CollapseState.collapsed"
+  },
+  {
+   "name": "Harappan.Consistency.add_consistent_preserves",
+   "file": "src/lean/Harappan/ConsistencyTheorems.lean",
+   "line": 107,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(tc : TotalConsistency) (sid : SignId) (p : String) : hypothesisConsistent tc sid p = true → hypothesisConsistent tc sid p = true"
+  },
+  {
+   "name": "Harappan.Consistency.mapping_is_function",
+   "file": "src/lean/Harappan/ConsistencyTheorems.lean",
+   "line": 66,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(f : SignId → Option String) : ∀ sid, (∃! v, f sid = some v) ∨ f sid = none"
+  },
+  {
+   "name": "Harappan.Consistency.phoneme_mapping_deterministic",
+   "file": "src/lean/Harappan/ConsistencyTheorems.lean",
+   "line": 40,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(pc : PhonemeConsistency) (sid : SignId) : ∀ p1 p2 : String, pc.mapping sid = some p1 → pc.mapping sid = some p2 → p1 = p2"
+  },
+  {
+   "name": "Harappan.Consistency.position_valid",
+   "file": "src/lean/Harappan/ConsistencyTheorems.lean",
+   "line": 127,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(p : Position) : p = Position.initial ∨ p = Position.medial ∨ p = Position.final ∨ p = Position.any"
+  },
+  {
+   "name": "Harappan.Consistency.sign_identity_unique",
+   "file": "src/lean/Harappan/ConsistencyTheorems.lean",
+   "line": 25,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(s1 s2 : Sign) : s1.id = s2.id → s1 = s2 → s1.id = s2.id"
+  },
+  {
+   "name": "Harappan.Consistency.wellformed_no_selfloops",
+   "file": "src/lean/Harappan/ConsistencyTheorems.lean",
+   "line": 86,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(g : Semantics.SemanticGraph) : hasNoSelfLoops g = true → ∀ e ∈ g.edges, e.from ≠ e.to"
+  },
+  {
+   "name": "Harappan.Phonology.PhonemeInventory.count_sum",
+   "file": "src/lean/Harappan/Phonology.lean",
+   "line": 137,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(inv : PhonemeInventory) : inv.phonemes.length = inv.vowelCount + inv.consonantCount"
+  },
+  {
+   "name": "Harappan.Phonology.phonemeDistance_nonneg",
+   "file": "src/lean/Harappan/Phonology.lean",
+   "line": 82,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(p1 p2 : Phoneme) : phonemeDistance p1 p2 ≥ 0"
+  },
+  {
+   "name": "Harappan.Phonology.phonemeDistance_self",
+   "file": "src/lean/Harappan/Phonology.lean",
+   "line": 105,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(p : Phoneme) : phonemeDistance p p = 0"
+  },
+  {
+   "name": "Harappan.Phonology.phonemeDistance_symm",
+   "file": "src/lean/Harappan/Phonology.lean",
+   "line": 91,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(p1 p2 : Phoneme) : phonemeDistance p1 p2 = phonemeDistance p2 p1"
+  },
+  {
+   "name": "Harappan.Phonotactics.empty_violates_standard",
+   "file": "src/lean/Harappan/Phonotactics.lean",
+   "line": 107,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "Harappan.Phonotactics.standardPhonotactics.validate [] Harappan.SignSet.empty = true"
+  },
+  {
+   "name": "Harappan.Phonotactics.singleton_wellformed",
+   "file": "src/lean/Harappan/Phonotactics.lean",
+   "line": 113,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ (s : SignId), Harappan.Phonotactics.checkLengthConstraint [s] 1 26 = true"
+  },
+  {
+   "name": "Harappan.Semantics.SemanticGraph.edge_nodes_exist",
+   "file": "src/lean/Harappan/Semantics.lean",
+   "line": 117,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "∀ (g : Harappan.Semantics.SemanticGraph) (e : Harappan.Semantics.SemanticEdge),   e ∈ g.edges → g.hasNode e.from = true ∧ g.hasNode e.to = true"
+  },
+  {
+   "name": "Harappan.Semantics.SemanticSystem.category_partition",
+   "file": "src/lean/Harappan/Semantics.lean",
+   "line": 134,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "∀ (sys : Harappan.Semantics.SemanticSystem),   sys.hypotheses.length =     sys.categoryCount Harappan.Semantics.SemanticCategory.noun +                   sys.categoryCount Harappan.Semantics.SemanticCategory.verb +                 sys.categoryCount Harappan.Semantics.SemanticCategory.adjective +               sys.categoryCount Harappan.Semantics.SemanticCategory.determinative +             sys.cat"
+  },
+  {
+   "name": "Harappan.SignSet.lookup_deterministic",
+   "file": "src/lean/Harappan/SignSet.lean",
+   "line": 38,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "∀ (ss : Harappan.SignSet) (sid : SignId) (s1 s2 : Sign), ss.get sid = some s1 → ss.get sid = some s2 → s1 = s2"
+  },
+  {
+   "name": "Harappan.UniversalGrammar.universal_vowels_consonants",
+   "file": "src/lean/Harappan/UniversalGrammar.lean",
+   "line": 84,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(inv : Phonology.PhonemeInventory) : inv.vowelCount > 0 ∨ inv.consonantCount > 0"
+  },
+  {
+   "name": "Harappan.standardCorpus_finite",
+   "file": "src/lean/Harappan/SignSet.lean",
+   "line": 80,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "Harappan.standardSignIds.length = 15"
+  },
+  {
+   "name": "Harappan.standardSignIds_valid",
+   "file": "src/lean/Harappan/SignSet.lean",
+   "line": 89,
+   "state": "condicional",
+   "axioms_beyond_standard": [
+    "Lean.ofReduceBool"
+   ],
+   "statement": "(Harappan.standardSignIds.all fun s => Harappan.isValidSignId { value := s }) = true"
+  }
+ ],
+ "closed": 13,
+ "files_sha256": {
+  "lakefile.lean": "dac04bcef04812beb8e0bc40af06de64042cd87fe10e4d2aeecd7aac72bf875d",
+  "lean-toolchain": "6d47400dd103f39df811f48ed6262152fffc71fb6b8d927704f1410099b5f7f1",
+  "src/lean/Harappan/BasicTypes.lean": "5bd70df0c25bb0454b3df65d788b48d6e2ef96f912a9eb6f157ba15b3d541614",
+  "src/lean/Harappan/CollapseAxioms.lean": "0c84adc9053c76ea131b28942abbef09e8026d7b90ffec336ab5f40de118e66e",
+  "src/lean/Harappan/ConsistencyTheorems.lean": "e023aaf3d6eddff3b7e08d21f594e32a42323787b3ff96ecd63e077a9ef61d93",
+  "src/lean/Harappan/Phonology.lean": "bab4a219e274a88ea23bf659adcc41b052be6cf547d29cf16af482cfdc836c5e",
+  "src/lean/Harappan/Phonotactics.lean": "f04012da6c60d5815541ff9ae0862783d9e990f12c58a74e54a3d59acb6159cc",
+  "src/lean/Harappan/Semantics.lean": "e58f48320397b1968fdcd0ca6821ee599f406dfc6cb8ef9313d0c8e7d6e1e399",
+  "src/lean/Harappan/SignSet.lean": "bfe442220ca7835e517bac2450d2bc2e051a8758c09e3a37e627a5d7fbd4872b"
+ },
+ "published_at": "2026-11-05T17:43:00Z",
+ "certificate_sha256": "2118cdaf1fb78104b36d34bd8712134eb7ecf0b6a33c3838222f6b5633a424a2"
+}

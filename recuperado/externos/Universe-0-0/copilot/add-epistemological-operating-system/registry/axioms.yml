@@ -1,0 +1,106 @@
+# Universe-00 Axioms Registry
+#
+# All explicit axioms in the Universe-00 system.
+# Every ASSUMED claim must be registered here.
+
+version: "1.0.0"
+last_updated: "2025-12-31"
+
+axioms:
+  - id: "axiom-outcome-type"
+    name: "Outcome Type"
+    category: "core-types"
+    statement: |
+      The Outcome type with constructors:
+      - value : α → Outcome α
+      - limit : LimitState → Outcome α
+    regime: "Universal"
+    status: "PROVED"
+    file: "Universe00/Core/Outcome.lean"
+    justification: "Core type definition, verified by Lean type checker"
+    
+  - id: "axiom-regime-type"
+    name: "Regime Type"
+    category: "core-types"
+    statement: |
+      The Regime type with variants:
+      Classical, Constructive, Meadow, Paraconsistent, Extreme, Regularized
+    regime: "Universal"
+    status: "PROVED"
+    file: "Universe00/Core/Regime.lean"
+    justification: "Core type definition, verified by Lean type checker"
+    
+  - id: "axiom-epistemic-status"
+    name: "Epistemic Status Type"
+    category: "core-types"
+    statement: |
+      The EpistemicStatus type with variants:
+      Proved, Assumed, Conjectural, Computational
+    regime: "Universal"
+    status: "PROVED"
+    file: "Universe00/Core/Status.lean"
+    justification: "Core type definition, verified by Lean type checker"
+
+  # Meadow-specific axioms
+  
+  - id: "meadow-division"
+    name: "Meadow Total Division"
+    category: "meadow-regime"
+    statement: "∀ a b : ℝ, ∃! c : ℝ, a / b = c (including b = 0)"
+    regime: "Meadow"
+    convention: "0 / 0 = 0"
+    status: "ASSUMED"
+    file: "Universe00/Operators/SafeDiv.lean"
+    justification: |
+      Explicit convention in Meadow regime to make division total.
+      This is the standard Meadow approach (Bergstra & Tucker).
+    references:
+      - "Bergstra, J.A., & Tucker, J.V. (2007). The rational numbers as an abstract data type."
+    
+  - id: "meadow-inverse"
+    name: "Meadow Total Inverse"
+    category: "meadow-regime"
+    statement: "∀ a : ℝ, ∃! b : ℝ, a⁻¹ = b"
+    regime: "Meadow"
+    convention: "0⁻¹ = 0"
+    status: "ASSUMED"
+    file: "Universe00/Operators/SafeInv.lean"
+    justification: |
+      Consequence of total division in Meadow regime.
+
+  # Conservative extension axioms
+  
+  - id: "conservative-extension"
+    name: "Conservative Extension Principle"
+    category: "regime-relations"
+    statement: |
+      If φ is provable in regime R₁, and R₂ conservatively extends R₁,
+      then φ remains provable in R₂.
+    regime: "Universal"
+    status: "ASSUMED"
+    file: "Universe00/Laws/Conservativity.lean"
+    justification: "Foundational principle ensuring compatibility"
+
+metadata:
+  governance:
+    maintainer: "Universe-00 Kernel Team"
+    review_process: |
+      New axioms require:
+      1. Guardian-Core approval
+      2. Explicit regime declaration
+      3. Justification and references
+      4. Non-contradiction check with existing axioms
+    
+  verification:
+    lean_version: "4.x"
+    ci_enforcement: true
+    theorem_proving: "All PROVED axioms verified by Lean type checker"
+    
+  epistemology:
+    policy: |
+      Every axiom is either:
+      - PROVED (type definition, verified by compiler)
+      - ASSUMED (explicit convention with justification)
+      
+      No hidden axioms. No implicit assumptions.
+      All conventions documented and regime-scoped.

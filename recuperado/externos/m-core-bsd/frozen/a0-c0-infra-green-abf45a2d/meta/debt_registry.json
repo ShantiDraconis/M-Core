@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "policy": {
+    "proof_origin": ["INTERNAL_PROVED", "EXTERNAL_PROVED", "EXTERNAL_OPEN", "ABSENT"],
+    "math_status": ["PROVED", "OPEN"],
+    "math_debt": "Nonzero only for mathematically unresolved content used or targeted by the node.",
+    "formalization_debt": "Nonzero for mathematically established content not yet kernel-closed in the pinned environment.",
+    "audit_debt": "Nonzero while provenance, exact statement equivalence, dependency closure, or executable evidence is incomplete.",
+    "unconditional_claim_rule": "Reject if dependency closure contains EXTERNAL_OPEN, math_status OPEN, undeclared assumptions, or unresolved source/provenance fields.",
+    "source_rule": "null means not yet pinned and blocks promotion; it is not permission to infer a source."
+  },
+  "nodes": [
+    {"id":"MODULARITY_Q","proof_origin":"EXTERNAL_PROVED","math_status":"PROVED","math_debt":0,"formalization_debt":1,"audit_debt":1,"role":"analytic continuation bridge prerequisite","source":null,"declared":true,"discharge_condition":"Pin exact external theorem/source and prove project statement equivalence; kernel-close any imported formal delta.","does_not_imply":["BSD_RANK","BSD_REFINED","SHA_FINITE_GENERAL"]},
+    {"id":"MORDELL_WEIL_Q","proof_origin":"EXTERNAL_PROVED","math_status":"PROVED","math_debt":0,"formalization_debt":1,"audit_debt":1,"role":"algebraic rank prerequisite","source":null,"declared":true,"discharge_condition":"Pin exact external theorem/source and prove project statement equivalence; kernel-close any imported formal delta.","does_not_imply":["BSD_RANK","BSD_REFINED","SHA_FINITE_GENERAL"]},
+    {"id":"SHA_FINITE_GENERAL","proof_origin":"EXTERNAL_OPEN","math_status":"OPEN","math_debt":1,"formalization_debt":0,"audit_debt":1,"role":"refined BSD prerequisite","source":null,"declared":true,"discharge_condition":"Unconditional proof for the project target domain plus dependency/axiom audit.","does_not_imply":["BSD_RANK","BSD_REFINED"]},
+    {"id":"BSD_RANK","proof_origin":"EXTERNAL_OPEN","math_status":"OPEN","math_debt":1,"formalization_debt":0,"audit_debt":1,"role":"target bridge","source":null,"declared":true,"discharge_condition":"Unconditional proof of analytic rank = algebraic rank for every elliptic curve over Q in the target statement, with no target-equivalent assumption in closure.","does_not_imply":["SHA_FINITE_GENERAL"]},
+    {"id":"BSD_REFINED","proof_origin":"EXTERNAL_OPEN","math_status":"OPEN","math_debt":1,"formalization_debt":0,"audit_debt":1,"role":"target bridge","source":null,"declared":true,"discharge_condition":"Unconditional normalized leading-term formula for every elliptic curve over Q in the target statement, after explicit RankBSD dependency and finiteness firewall are discharged.","does_not_imply":[]}
+  ]
+}

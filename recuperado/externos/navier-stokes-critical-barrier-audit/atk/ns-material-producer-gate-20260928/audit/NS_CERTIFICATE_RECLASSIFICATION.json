@@ -1,0 +1,33 @@
+{
+  "schema": "ATK_MATERIAL_RECLASSIFICATION_V1",
+  "problem": "NAVIER_STOKES",
+  "endpoint_packaging_found": [
+    {
+      "type": "DynamicCoherenceBridge ActualNS",
+      "field": "dynamics_to_kernel_coherence : ActualNS → KernelWeightedCoherence",
+      "classification": "CONDITIONAL_WRAPPER"
+    },
+    {
+      "type": "KernelToDepletionBridge ν d",
+      "field": "kernel_to_depletion : KernelWeightedCoherence → GeometricDepletion ν d",
+      "classification": "CONDITIONAL_WRAPPER"
+    }
+  ],
+  "green_but_not_material": [
+    "conditional_G1_closure",
+    "CH95_conditional_G1",
+    "depletion_to_differential",
+    "endpoint_chain"
+  ],
+  "stable_hole": "ActualNS -> genuine critical coherence / signed depletion with a strict uniform absorption budget below one",
+  "fences": [
+    "no supplied DynamicCoherenceBridge counts as producer",
+    "no supplied KernelToDepletionBridge counts as producer",
+    "no empirical CH95 percentile counts as analytic kernel control without a proved tail bridge",
+    "no critical endpoint quantity may be assumed in disguised form",
+    "the strict budget must be derived from actual PDE dynamics"
+  ],
+  "audit_status": "GREEN",
+  "material_status": "OPEN_MATH",
+  "material_green": false
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "axiomatic.formalization-certificate.v1",
+  "certificate_id": "AXM-PATTERN-CALCULATOR-LEAN4-001",
+  "certified_source_sha": "b0dc3b096f5098caf54ad0100ab497564328c521",
+  "branch": "meta/pattern-calculator-v1",
+  "lean_toolchain": "leanprover/lean4:v4.24.0",
+  "green_runs": [
+    36180158116,
+    36180158175
+  ],
+  "gates": {
+    "lake_build": "GREEN",
+    "no_sorry_admit": "GREEN",
+    "registry_validation": "GREEN",
+    "pattern_calculator": "GREEN",
+    "system_auditor": "GREEN",
+    "repair_metrics": "GREEN"
+  },
+  "formalized_modules": [
+    "AxiomaticMillenium.Pattern",
+    "AxiomaticMillenium.Closure",
+    "AxiomaticMillenium.Registry",
+    "AxiomaticMillenium.Audit",
+    "AxiomaticMillenium.Transfer"
+  ],
+  "mathematical_scope": {
+    "patterns": [
+      "U",
+      "B",
+      "R",
+      "N",
+      "C",
+      "F",
+      "Z",
+      "P",
+      "I"
+    ],
+    "transfer_relevant_core": [
+      "R",
+      "N",
+      "C"
+    ],
+    "closure_interfaces": [
+      "RealizationOperator",
+      "UniformizationOperator",
+      "GlobalizationOperator",
+      "EndpointBridge",
+      "PreservationOperator",
+      "InvarianceOperator"
+    ],
+    "proves": [
+      "generic closure consequences once the corresponding operator/interface is inhabited",
+      "fail-closed repair-event validity conditions",
+      "fail-closed transfer-candidate evidence conditions",
+      "distance self-zero and weighted signature machinery"
+    ],
+    "does_not_prove": [
+      "existence of a closure operator for any named open problem",
+      "resolution of any Millennium problem",
+      "transfer of a technique solely from signature similarity",
+      "publication-grade external problem distances while registry evidence is MISSING"
+    ]
+  },
+  "evidence_state": {
+    "verified_source_records": 2,
+    "history_reported_records": 7,
+    "external_registry": "MISSING_SOURCE_FAIL_CLOSED",
+    "publication_grade": false
+  },
+  "status": "GREEN_FROZEN_CERTIFIED_FORMALIZATION_ONLY"
+}

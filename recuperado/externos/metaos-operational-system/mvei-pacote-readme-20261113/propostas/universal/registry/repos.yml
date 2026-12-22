@@ -1,0 +1,194 @@
+# ============================================================================
+# UNIVERSAL REPOSITORY REGISTRY
+# ============================================================================
+# Catalog of all repositories in the universal mathematical ecosystem
+# Each repository follows the standard 8-branch model defined in branches.yml
+
+# Repository configuration template
+defaults:
+  organization: "ShantiDraconis"
+  branch_model: "8-branch-universal"
+  required_branches:
+    - main
+    - develop
+    - classical
+    - symbolic-I
+    - lean
+    - coq
+    - isabelle
+    - experimental
+
+# ============================================================================
+# CORE REPOSITORIES
+# ============================================================================
+repositories:
+  # ---------------------------------------------------------------------------
+  # UNIVERSAL FRAMEWORK (THE BRAIN)
+  # ---------------------------------------------------------------------------
+  universal:
+    description: "Universal Variational Millennium Framework - Central Control Repository"
+    type: "core"
+    role: "central-hub"
+    purpose: "Maps the complete system, controls versions, catalogs all repositories"
+    url: "https://github.com/ShantiDraconis/universal"
+    status: "active"
+    contains:
+      - "registry/"      # Registry files (this file, papers.yml, etc.)
+      - "docs/"          # Documentation
+      - "scripts/"       # Automation scripts
+      - "lean4/"         # Lean formalizations
+      - "coq/"           # Coq formalizations
+      - "isabelle/"      # Isabelle formalizations
+      - "python/"        # Python simulations
+      - "latex/"         # LaTeX documents
+      - "notebooks/"     # Jupyter notebooks
+
+  # ---------------------------------------------------------------------------
+  # MILLENNIUM PROBLEM REPOSITORIES
+  # ---------------------------------------------------------------------------
+  navier-stokes-framework:
+    description: "Navier-Stokes existence and regularity framework"
+    type: "millennium"
+    problem: "navier-stokes"
+    url: "https://github.com/ShantiDraconis/navier-stokes-framework"
+    status: "planned"
+    dependencies:
+      - universal
+    topics:
+      - "fluid dynamics"
+      - "regularity theory"
+      - "weak solutions"
+
+  yang-mills-framework:
+    description: "Yang-Mills existence and mass gap framework"
+    type: "millennium"
+    problem: "yang-mills"
+    url: "https://github.com/ShantiDraconis/yang-mills-framework"
+    status: "planned"
+    dependencies:
+      - universal
+    topics:
+      - "gauge theory"
+      - "quantum field theory"
+      - "mass gap"
+
+  riemann-hypothesis-framework:
+    description: "Riemann Hypothesis proof framework"
+    type: "millennium"
+    problem: "riemann"
+    url: "https://github.com/ShantiDraconis/riemann-hypothesis-framework"
+    status: "planned"
+    dependencies:
+      - universal
+    topics:
+      - "zeta function"
+      - "analytic number theory"
+      - "spectral theory"
+
+  p-vs-np-framework:
+    description: "P vs NP problem framework"
+    type: "millennium"
+    problem: "p-vs-np"
+    url: "https://github.com/ShantiDraconis/p-vs-np-framework"
+    status: "planned"
+    dependencies:
+      - universal
+    topics:
+      - "complexity theory"
+      - "circuit complexity"
+      - "SAT problem"
+
+  hodge-conjecture-framework:
+    description: "Hodge Conjecture proof framework"
+    type: "millennium"
+    problem: "hodge"
+    url: "https://github.com/ShantiDraconis/hodge-conjecture-framework"
+    status: "planned"
+    dependencies:
+      - universal
+    topics:
+      - "algebraic geometry"
+      - "Kähler manifolds"
+      - "cohomology"
+
+  bsd-conjecture-framework:
+    description: "Birch and Swinnerton-Dyer Conjecture framework"
+    type: "millennium"
+    problem: "bsd"
+    url: "https://github.com/ShantiDraconis/bsd-conjecture-framework"
+    status: "planned"
+    dependencies:
+      - universal
+    topics:
+      - "elliptic curves"
+      - "L-functions"
+      - "Mordell-Weil theorem"
+
+  # ---------------------------------------------------------------------------
+  # SUPPORTING REPOSITORIES
+  # ---------------------------------------------------------------------------
+  fluid-gravity-hawking:
+    description: "Fluid-Gravity-Hawking chain derivations"
+    type: "supporting"
+    url: "https://github.com/ShantiDraconis/fluid-gravity-hawking"
+    status: "planned"
+    dependencies:
+      - universal
+      - navier-stokes-framework
+    topics:
+      - "membrane paradigm"
+      - "Hawking radiation"
+      - "horizon thermodynamics"
+
+  spectral-operators:
+    description: "Spectral operator theory and connections"
+    type: "supporting"
+    url: "https://github.com/ShantiDraconis/spectral-operators"
+    status: "planned"
+    dependencies:
+      - universal
+    topics:
+      - "spectral theory"
+      - "operator algebras"
+      - "functional analysis"
+
+  universal-variational:
+    description: "Universal variational principle and master action"
+    type: "supporting"
+    url: "https://github.com/ShantiDraconis/universal-variational"
+    status: "planned"
+    dependencies:
+      - universal
+    topics:
+      - "variational principles"
+      - "action functionals"
+      - "field theory"
+
+# ============================================================================
+# REPOSITORY GROUPS
+# ============================================================================
+groups:
+  millennium:
+    description: "All Millennium Problem repositories"
+    members:
+      - navier-stokes-framework
+      - yang-mills-framework
+      - riemann-hypothesis-framework
+      - p-vs-np-framework
+      - hodge-conjecture-framework
+      - bsd-conjecture-framework
+
+  formalization:
+    description: "Repositories with formal proofs"
+    members:
+      - universal
+      - navier-stokes-framework
+      - yang-mills-framework
+      - riemann-hypothesis-framework
+
+  supporting:
+    description: "Supporting theory repositories"
+    members:
+      - fluid-gravity-hawking
+      - spectral-operators
+      - universal-variational

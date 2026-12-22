@@ -1,0 +1,116 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/m-core-hodge",
+ "branch": "atk/hodge-relative-cycle-to-variational-20261001",
+ "branch_state": "parada",
+ "head_commit": "311889de3fbff95cfd0ffe5e66d5cdbe16f2f6fe",
+ "head_commit_date": "2026-10-01T20:22:04+02:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "311889de3fbff95cfd0ffe5e66d5cdbe16f2f6fe",
+   "date": "2026-10-01T20:22:04+02:00",
+   "subject": "hodge: formalize concrete positive-negative decision objects"
+  },
+  {
+   "commit": "b11b0054d58596699a05702c1df902cfd7491f19",
+   "date": "2026-10-01T19:25:52+02:00",
+   "subject": "hodge: connect relative-cycle backend directly to exact variational payload"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-03T08:19:01+00:00",
+  "lean": [
+   "leanprover/lean4:v4.19.0"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "MCore.BackwardAudit.combination_payload_of_relative_cycle_backend",
+   "file": "lean/MCore/BackwardAudit/R3RelativeToVariational.lean",
+   "line": 34,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{G : GradedRationalHodgeData} {M : CycleSpanMechanics G} {X : G.Variety} {p : Nat} {α : G.CohomologyQ X (2 * p)} {hX : G.isSmoothProjective X} {hα : G.isTypePP p α} {S : SpreadData G X p α hX hα} (P : PathGroupoidLaws S) (L : ParallelTransportLinearLaws M S) (B : RelativeCycleBackend M (reverseTransportOfPathGroupoid P)) : R3CombinationPayload M S"
+  },
+  {
+   "name": "MCore.BackwardAudit.relative_cycle_backend_closes_r3",
+   "file": "lean/MCore/BackwardAudit/R3RelativeToVariational.lean",
+   "line": 55,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{G : GradedRationalHodgeData} {M : CycleSpanMechanics G} {X : G.Variety} {p : Nat} {α : G.CohomologyQ X (2 * p)} {hX : G.isSmoothProjective X} {hα : G.isTypePP p α} {S : SpreadData G X p α hX hα} (P : PathGroupoidLaws S) (L : ParallelTransportLinearLaws M S) : RelativeCycleBackend M (reverseTransportOfPathGroupoid P) → R3VariationalAlgebraicityPayload M S"
+  },
+  {
+   "name": "MCore.BackwardAudit.variational_algebraicity_of_relative_cycle_backend",
+   "file": "lean/MCore/BackwardAudit/R3RelativeToVariational.lean",
+   "line": 5,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{G : GradedRationalHodgeData} {M : CycleSpanMechanics G} {X : G.Variety} {p : Nat} {α : G.CohomologyQ X (2 * p)} {hX : G.isSmoothProjective X} {hα : G.isTypePP p α} {S : SpreadData G X p α hX hα} (P : PathGroupoidLaws S) (L : ParallelTransportLinearLaws M S) (B : RelativeCycleBackend M (reverseTransportOfPathGroupoid P)) : R3VariationalAlgebraicityPayload M S"
+  },
+  {
+   "name": "MCore.ConcreteCycleSpanCounterexample.no_combination_represents",
+   "file": "lean/MCore/BackwardAudit/MaterialDecisionObjects.lean",
+   "line": 50,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{G : GradedRationalHodgeData} {M : CycleSpanMechanics G} (C : ConcreteCycleSpanCounterexample G M) : ∀ z : CycleCombination G M C.X C.p, z.eval M ≠ C.alpha"
+  },
+  {
+   "name": "MCore.GradedHodgeCounterexample.refutes",
+   "file": "lean/MCore/BackwardAudit/MaterialDecisionObjects.lean",
+   "line": 20,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{G : GradedRationalHodgeData} (C : GradedHodgeCounterexample G) : ¬ GradedRationalHodgeConjecture G"
+  },
+  {
+   "name": "MCore.concrete_cycle_positive_negative_incompatible",
+   "file": "lean/MCore/BackwardAudit/MaterialDecisionObjects.lean",
+   "line": 64,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{G : GradedRationalHodgeData} {M : CycleSpanMechanics G} {X : G.Variety} {p : Nat} {alpha : G.CohomologyQ X (2 * p)} (z : CycleCombination G M X p) (hz : z.eval M = alpha) (hneg : ¬ InConcreteCycleSpan M alpha) : False"
+  }
+ ],
+ "closed": 6,
+ "files_sha256": {
+  "lake-manifest.json": "b32a0f59f0ac9408fa55d483e9c6c32ca4a6acdc41282f361044f79f51e56dfc",
+  "lakefile.toml": "63f53dc5304c2826b7477679caac46392ab7634e4ac851eaf4177a05c3dec797",
+  "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+  "lean/MCore/BackwardAudit/MaterialDecisionObjects.lean": "76bb33c99c00de3aff6e516db67c0c3029d16ef048f65aa029a051119d432365",
+  "lean/MCore/BackwardAudit/R3AtomicSpecialization.lean": "88a4a5b1b3a164d43b3a0040c252aec52ceeed871cbf1ccd4835023e1b9d33e2",
+  "lean/MCore/BackwardAudit/R3BackTransport.lean": "7ad35922e54f0aa6cbb37ca3e2fc138e1684c78392da75777613cff930c393e0",
+  "lean/MCore/BackwardAudit/R3CombinationMinimal.lean": "eaa26a78e0ac4308fc4a7cf2d6db1e786b57fe1a9c7b5fbad03c3e397d6340dd",
+  "lean/MCore/BackwardAudit/R3Contract.lean": "ce8213bd912e6fdf58da94c866624ac66293263307c78d7b49eb0a0d7600c07b",
+  "lean/MCore/BackwardAudit/R3RelativeCycleCut.lean": "c6a8564fe08d51575562134c43fd1f678aa66333ee56ae3f5ed6421444a3dafe",
+  "lean/MCore/BackwardAudit/R3RelativeToVariational.lean": "c70f576b79834045305f547ef3b2a871738ec2691c7b99f7b8819f34448ff537",
+  "lean/MCore/BackwardAudit/R3StandardBackend.lean": "777c498060baac152599d14d495bd749e527e406fcb0cac968f2406b3c7b2057",
+  "lean/MCore/BackwardAudit/TypedVariationalGeometry.lean": "417462de2aa7d8cdfeaa951abf14b7308e03c449dd354761166016be1ec3759b",
+  "lean/MCore/Boundary.lean": "e2a3396e0236c51b66163fb5bb7c21bc92a0dd629688082668d1089a8bfe591a",
+  "lean/MCore/Hodge.lean": "ad547f28bd9d4efd104a470c1f02b3fa8a2e096ef9bed82d60c23d5c848b6e57",
+  "lean/MCore/HodgeDecomposition.lean": "41f2a50a9b5aedff2ce543217c598c2df9ff77c00f68b982b280745004a57ad7",
+  "lean/MCore/HodgeReduction.lean": "d7866b8952937cd25ed20910fe0fb873acdf5dbc8ebcf60853510d0327cefb30",
+  "lean/MCore/K0.lean": "487e36e32fd0b0838b64f3d491e32f369a094308eb3730d031019102ad1263b4",
+  "lean/MCore/K1.lean": "273c1a3686b01cdeb8746aa8b8c679c864679a50b7b9b855bcbf99f6ecdd8f19",
+  "lean/MCore/K11.lean": "4a3c83c7e4f7d24540512322737c6c8f47e079670d3af69bf8b0bc51e1f14799",
+  "lean/MCore/K12.lean": "a532f18415a766aaa4a4737649c644763404851244a8ea323477dcba6314c6f2",
+  "lean/MCore/K13.lean": "ece5938282d291b55a9e4413168d54f25bf49ce23320dc7bb659a782e5951664",
+  "lean/MCore/K14.lean": "5aeb4c52f3744b90253e20fe7c623130e8e0d423327948adedb95ac0aab451aa",
+  "lean/MCore/K15.lean": "de99c1ec3b446705162da87de6e730d389133680c35e59646b3b0eb0ce7095aa",
+  "lean/MCore/K2.lean": "3f1a0e012517f9e673b49f4c422b992ba480adfe768f7c36314a80a3bc753343",
+  "lean/MCore/K3.lean": "dfdcfbafe415cd62707f5eaff511aa18c1725d6374d433fc5696c20cb8c58b1f",
+  "lean/MCore/K4.lean": "c37128beda714ef4e9336461a9bde0a194f3b1b1557c97c030b3aba594190533",
+  "lean/MCore/K5.lean": "ec71bf2b5c20db2979c4b596a3210280a0dffa0f919e8ae47eb0c6285e85edf9",
+  "lean/MCore/K6.lean": "9c4512319152a050c3396d673e6d97baefda358fb71cf2c3138d0a9d4d1c3d0e",
+  "lean/MCore/Signature.lean": "8bc546e078ebe4a1e95d478645f3e75bf82a2d972cb82fe96ac71ccfa7aecde9"
+ },
+ "published_at": "2026-11-03T11:28:02Z",
+ "certificate_sha256": "76333606f15ad822c78ad6cd47d51e27d60c79c8252ab5df9e6c5bd2328f075c"
+}

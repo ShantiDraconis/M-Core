@@ -1,0 +1,123 @@
+schema_version: 1
+protocol: BSD_RANK2_DENSE_3_GATE
+status: ACTIVE_RESEARCH_PROTOCOL
+scientific_status: OPEN
+claim: "Compression of audit topology only; mathematical obligations are not removed."
+
+invariant:
+  audit_green_is_not_BSD_proof: true
+  open_math_cannot_be_promoted_by_compilation: true
+  first_failure_only_spawns_child_if_it_reduces_a_real_gap: true
+  no_duplicate_gate_for_same_obligation: true
+
+GATE_A_CERTIFIED_INPUT_PACKAGE:
+  objective: "One provenance-complete rank-2 input package."
+  fields:
+    curve: [identifier, global_minimal_model, conductor, isogeny_transport]
+    analytic: [L_normalization, completed_L_normalization, functional_equation, root_number, analytic_rank_status, leading_second_derivative_interval, algorithm, software_version]
+    mordell_weil: [algebraic_rank_status, generators, generator_provenance, saturation_or_subgroup_index, height_pairing_convention, height_matrix, regulator]
+    local_global: [neron_differential, real_period, period_convention, torsion, tamagawa_by_prime, manin_constant_status]
+    sha: [finiteness_status, primary_components, provenance, independence_from_BSD]
+  mandatory_tests:
+    - exact_curve_identity
+    - rank_domain_consistency
+    - interval_rigor
+    - height_matrix_symmetry
+    - height_matrix_positive_semidefinite
+    - determinant_equals_reported_regulator_after_index_correction
+    - GL2Z_basis_change_law
+    - unsaturated_index_square_law
+    - local_factor_reproduction
+    - period_differential_convention_match
+    - BSD_derived_Sha_rejection
+    - circularity_scan
+  output_statuses: [GREEN, RED, BLOCKED]
+  failure_output: "FIRST_FAILURE plus complete dependency/provenance vector"
+
+GATE_B_RANK2_BRIDGE_PACKAGE:
+  objective: "Compress K-R2.5..K-R2.9 into one typed bridge package while retaining independent subclaims."
+  package:
+    cycle_object: Z2
+    cycle_target_space: REQUIRED_EXACT_TYPE
+    height_or_intersection_pairing: H2
+    analytic_map: Phi_an
+    mordell_weil_map: Phi_MW
+    padic_map: Phi_p
+    arch_padic_comparison: Phi_inf_p
+    local_global_normalization: C_loc
+  mandatory_claim_tests:
+    B1_OBJECT_CONSTRUCTED: "Z2 is a genuine sourced/formal arithmetic object in the same domain, not a symbol."
+    B2_HEIGHT_IDENTITY: "H2(Z2) equals the appropriate normalized second derivative invariant under exact hypotheses."
+    B3_DETERMINANT_BRIDGE: "The height/intersection invariant maps to the rank-2 Neron-Tate determinant/regulator without BSD input."
+    B4_NONDEGENERACY: "Required nonvanishing/primitivity/independence implication is theorem-backed."
+    B5_PADIC_BRIDGE: "If used, p-adic second-order data and regulator/Selmer-Sha data are linked in the exact restricted domain."
+    B6_ARCH_PADIC: "Archimedean and p-adic realizations are compared by an explicit theorem, not analogy."
+    B7_LOCAL_GLOBAL: "Every local/global correction factor is typed and normalization-compatible."
+  epistemic_vector: [PROVED_FORMAL, PROVED_EXTERNAL, EXTERNAL_CONDITIONAL, CERTIFIED_ARITHMETIC, CERTIFIED_INTERVAL, OPEN_BRIDGE, DOMAIN_GAP, REFUTED]
+  restricted_instances_allowed: true
+  restricted_instance_rule: "A restricted CM/plectic/p-adic GREEN remains domain-labelled and cannot promote the general E/Q bridge."
+
+GATE_C_FINAL_CLOSURE:
+  objective: "Final composition and universalization gate."
+  arithmetic_identity:
+    analytic_side: "A_E = L^(2)(E,1)/2!"
+    arithmetic_side: "B_E = Omega_E * Reg_E * |Sha(E/Q)| * product_p(c_p) / |E(Q)_tors|^2"
+    diagnostic_ratio: "Q_E = A_E * |tors|^2 / (Omega_E * Reg_E * product_p(c_p))"
+  tests:
+    - analytic_arithmetic_interval_consistency
+    - rank_bridge_proof_dependency
+    - leading_bridge_proof_dependency
+    - sha_finiteness_dependency
+    - all_normalizations_resolved
+    - all_domain_hypotheses_discharged
+    - no_BSD_equivalent_input
+    - no_OPEN_BRIDGE_in_proof_DAG
+    - no_EXTERNAL_CONDITIONAL_without_discharged_hypotheses
+    - universal_quantifier_domain_matches_target_statement
+  outputs:
+    CERTIFIED_CONSISTENT: "numerical/arithmetic consistency only"
+    RESTRICTED_THEOREM_PACKAGE: "mathematical closure on explicitly restricted domain"
+    GENERAL_CLOSURE: "allowed only when universal proof DAG is closed"
+    COUNTEREXAMPLE_CANDIDATE: "requires independently certified disjoint sides and all provenance/domain gates; never inferred from raw decimals"
+
+DENSE_EVIDENCE_VECTOR:
+  fields: [claim_id, statement, domain, hypotheses, source, theorem_identifier, exact_or_interval_value, normalization, dependencies, independence, circularity_status, countertests, software, version, commit_sha, workflow_run, effective_axioms, epistemic_status]
+  rule: "Every tested claim emits this vector; PASS without evidence metadata is invalid."
+
+ALGEBRAIC_GEOMETRIC_KERNEL:
+  rank2_height_matrix: "H=[[h11,h12],[h12,h22]]"
+  regulator: "det(H)=h11*h22-h12^2"
+  wedge_geometry: "||P1 wedge P2||^2 = det(H), when the induced metric/exterior-power identification is explicitly established"
+  basis_change: "H' = M^T H M; det(H') = det(M)^2 det(H)"
+  integral_basis_invariance: "M in GL_2(Z) => det(M)=+-1 => det(H')=det(H)"
+  finite_index: "If generators span a subgroup of index m, their regulator is m^2 times the saturated regulator"
+  negative_tests:
+    - "det(H)<0 rejects a claimed positive-semidefinite Neron-Tate Gram matrix"
+    - "non-symmetric H rejects the pairing record"
+    - "scalar self-height alone cannot be promoted to a rank-2 regulator without a determinant comparison theorem"
+
+FAIL_FAST:
+  algorithm:
+    - evaluate_all_dependency_free_tests_in_parallel
+    - collect_all_failures
+    - choose_first_failure_by_DAG_distance_to_final_closure
+    - repair_or_refute_that_failure
+    - rerun_affected_transitive_dependents_only
+    - never_spawn_cosmetic_children
+  priority_order:
+    - circularity_or_domain_failure
+    - missing_object_or_theorem
+    - normalization_failure
+    - independence_failure
+    - exact_arithmetic_failure
+    - certified_interval_failure
+    - numerical_diagnostic_failure
+
+CURRENT_STATE:
+  legacy_audit_checkpoints_green: 5
+  dense_gate_A: PARTIAL
+  dense_gate_B: OPEN_MATH
+  dense_gate_C: BLOCKED_BY_B
+  first_real_blocker: KR2_Z2_NUMBER_FIELD_CONSTRUCTION_AND_HEIGHT_IDENTITY
+  STEPS_REMAINING_ESTIMATE: 3
+  estimate_semantics: "Three dense supergates to the declared closure architecture, not three promised steps to a proof of BSD."

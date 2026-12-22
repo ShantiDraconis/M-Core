@@ -1,0 +1,547 @@
+# =============================================================================
+# MILLENNIUM PROBLEMS REGISTRY
+# =============================================================================
+# Central registry defining each Millennium Problem with its unique identifier,
+# domain, and core mathematical focus.
+#
+# These IDs are used consistently across:
+# - cross-review.yml (classical mathematical cross-review)
+# - cross-review-symbolic.yml (symbolic/SBFE cross-review)
+# - results.yml (discovered results tracking)
+# =============================================================================
+
+# =============================================================================
+# MILLENNIUM PRIZE PROBLEMS (7 official)
+# =============================================================================
+
+problems:
+  # ---------------------------------------------------------------------------
+  # RIEMANN HYPOTHESIS (RH)
+  # ---------------------------------------------------------------------------
+  - id: RH
+    name: "Riemann Hypothesis"
+    full_name: "The Riemann Hypothesis"
+    clay_id: "riemann"
+    domain: "Number Theory / Complex Analysis"
+    status: "open"
+    prize: "$1,000,000 USD"
+    organization: "Clay Mathematics Institute"
+    guardian: "agent-RH"
+    mode: "classical"
+    statement: "All non-trivial zeros of the Riemann zeta function lie on the critical line Re(s) = 1/2"
+    description: |
+      Prove that all non-trivial zeros of the Riemann zeta function 
+      ζ(s) have real part equal to 1/2.
+    domains:
+      - "number_theory"
+      - "complex_analysis"
+      - "spectral_theory"
+    core_structures:
+      - "Riemann zeta function ζ(s)"
+      - "Critical line and strip"
+      - "Prime distribution"
+      - "L-functions"
+      - "Dirichlet series"
+      - "Spectral analysis"
+    key_objects:
+      - "ζ(s) — Riemann zeta function"
+      - "ξ(s) — Riemann xi function"
+      - "L-functions"
+      - "Prime distribution"
+    paths:
+      lean4: "lean4/Zeta/"
+      coq: "coq/Zeta/"
+      python: "python/zeta/"
+      latex: "latex/volume-II-millennium-classical/mpp-03-riemann-classical.tex"
+    lean4_module: "Zeta"
+    formulation:
+      classical: "docs/millennium/mpp-03-riemann-hypothesis.md"
+      symbolic-I: "docs/millennium/mpp-07-universal-variational-view.md"
+    repositories:
+      primary: "riemann-hypothesis-framework"
+      supporting:
+        - "spectral-operators"
+    formalizations:
+      lean4:
+        - "lean4/Zeta/*.lean"
+      coq:
+        - "coq/Zeta/*.v"
+      isabelle:
+        - "isabelle/Zeta/*.thy"
+    papers:
+      - "clay-riemann"
+    key_results:
+      - "Zeta function definition"
+      - "Functional equation"
+      - "Hadamard product"
+      - "Critical strip analysis"
+      - "Critical line formulation"
+    cross_review:
+      - BSD   # L-functions connection
+      - YM    # Spectral analogy
+      - PVSNP # Complexity of primality
+
+  # ---------------------------------------------------------------------------
+  # NAVIER-STOKES EXISTENCE AND SMOOTHNESS (NS)
+  # ---------------------------------------------------------------------------
+  - id: NS
+    name: "Navier-Stokes"
+    full_name: "Navier-Stokes Existence and Smoothness"
+    clay_id: "navier-stokes"
+    domain: "Partial Differential Equations / Fluid Dynamics"
+    status: "open"
+    prize: "$1,000,000 USD"
+    organization: "Clay Mathematics Institute"
+    guardian: "agent-NS"
+    mode: "classical"
+    statement: "Existence and smoothness of solutions to the Navier-Stokes equations in 3D"
+    description: |
+      Prove or disprove that in three space dimensions and time, given an 
+      initial velocity field, there exists a vector velocity and a scalar 
+      pressure field which are both smooth and globally defined, that solve 
+      the Navier-Stokes equations.
+    domains:
+      - "pde"
+      - "fluid_dynamics"
+      - "functional_analysis"
+    core_structures:
+      - "Navier-Stokes equations"
+      - "Velocity fields u(x,t)"
+      - "Energy bounds"
+      - "Regularity"
+      - "Blow-up analysis"
+      - "Weak and strong solutions"
+    key_objects:
+      - "Navier-Stokes equations"
+      - "Energy inequalities"
+      - "Weak solutions"
+      - "Regularity criteria"
+    paths:
+      lean4: "lean4/Fluid/"
+      coq: "coq/Fluid/"
+      python: "python/fluid/"
+      latex: "latex/volume-II-millennium-classical/mpp-01-navier-stokes-classical.tex"
+    lean4_module: "Fluid"
+    formulation:
+      classical: "docs/millennium/mpp-01-navier-stokes.md"
+      symbolic-I: "docs/millennium/mpp-07-universal-variational-view.md"
+    repositories:
+      primary: "navier-stokes-framework"
+      supporting:
+        - "fluid-gravity-hawking"
+        - "spectral-operators"
+    formalizations:
+      lean4:
+        - "lean4/Fluid/NavierStokes/*.lean"
+      coq:
+        - "coq/Fluid/NavierStokes.v"
+      isabelle:
+        - "isabelle/Fluid/Navier_Stokes.thy"
+    papers:
+      - "clay-navier-stokes"
+    key_results:
+      - "Local existence theorem"
+      - "Energy inequalities"
+      - "Regularity criteria"
+      - "Blowup analysis"
+    cross_review:
+      - YM    # Energy functional analogy
+      - RH    # Spectral theory connection
+
+  # ---------------------------------------------------------------------------
+  # BIRCH AND SWINNERTON-DYER CONJECTURE (BSD)
+  # ---------------------------------------------------------------------------
+  - id: BSD
+    name: "BSD Conjecture"
+    full_name: "Birch and Swinnerton-Dyer Conjecture"
+    clay_id: "bsd"
+    domain: "Algebraic Geometry / Number Theory"
+    status: "open"
+    prize: "$1,000,000 USD"
+    organization: "Clay Mathematics Institute"
+    guardian: "agent-BSD"
+    mode: "classical"
+    statement: "The rank of an elliptic curve equals the order of vanishing of its L-function at s=1"
+    description: |
+      The rank of the group of rational points of an elliptic curve 
+      is the order of the zero of its L-function L(E, s) at s = 1.
+    domains:
+      - "algebraic_geometry"
+      - "number_theory"
+      - "arithmetic_geometry"
+    core_structures:
+      - "Elliptic curves E"
+      - "L-function L(E,s)"
+      - "Mordell-Weil rank"
+      - "Tate-Shafarevich group"
+      - "Height pairings"
+      - "Rational points"
+    key_objects:
+      - "Elliptic curves"
+      - "L(E,s) — L-function of elliptic curve"
+      - "Mordell-Weil group"
+      - "Selmer group"
+    paths:
+      lean4: "lean4/BSD/"
+      coq: "coq/BSD/"
+      python: "python/bsd/"
+      latex: "latex/volume-II-millennium-classical/mpp-06-bsd-classical.tex"
+    lean4_module: "BSD"
+    formulation:
+      classical: "docs/millennium/mpp-06-birch-swinnerton-dyer.md"
+      symbolic-I: "docs/millennium/mpp-07-universal-variational-view.md"
+    repositories:
+      primary: "bsd-conjecture-framework"
+      supporting:
+        - "spectral-operators"
+    formalizations:
+      lean4:
+        - "lean4/BSD/*.lean"
+      coq:
+        - "coq/BSD/*.v"
+      isabelle:
+        - "isabelle/BSD/*.thy"
+    papers:
+      - "clay-bsd"
+    key_results:
+      - "Elliptic curve definitions"
+      - "Mordell-Weil theorem"
+      - "L-function definition"
+      - "Order of vanishing"
+      - "BSD statement formulation"
+    cross_review:
+      - RH    # L-functions
+      - HODGE # Algebraic cycles
+
+  # ---------------------------------------------------------------------------
+  # P VS NP (PVSNP)
+  # ---------------------------------------------------------------------------
+  - id: PVSNP
+    name: "P vs NP"
+    full_name: "P versus NP Problem"
+    clay_id: "p-vs-np"
+    domain: "Computational Complexity"
+    status: "open"
+    prize: "$1,000,000 USD"
+    organization: "Clay Mathematics Institute"
+    guardian: "agent-PVSNP"
+    mode: "classical"
+    statement: "Whether every problem whose solution can be verified quickly can also be solved quickly"
+    description: |
+      Determine whether P = NP or P ≠ NP, i.e., whether every problem 
+      whose solution can be quickly verified can also be quickly solved.
+    domains:
+      - "complexity_theory"
+      - "algorithms"
+      - "logic"
+    core_structures:
+      - "Polynomial time algorithms"
+      - "NP-complete problems"
+      - "Reducibility"
+      - "Circuit complexity"
+      - "Decidability"
+      - "Computational hardness"
+    key_objects:
+      - "Complexity classes P, NP"
+      - "SAT problem"
+      - "Polynomial reductions"
+      - "Circuit complexity"
+    paths:
+      lean4: "lean4/Complexity/"
+      coq: "coq/Complexity/"
+      python: "python/complexity/"
+      latex: "latex/volume-II-millennium-classical/mpp-04-p-vs-np-classical.tex"
+    lean4_module: "Complexity"
+    formulation:
+      classical: "docs/millennium/mpp-04-p-vs-np.md"
+      symbolic-I: "docs/millennium/mpp-07-universal-variational-view.md"
+    repositories:
+      primary: "p-vs-np-framework"
+      supporting:
+        - "spectral-operators"
+    formalizations:
+      lean4:
+        - "lean4/Complexity/*.lean"
+      coq:
+        - "coq/Complexity/*.v"
+      isabelle:
+        - "isabelle/Complexity/*.thy"
+    papers:
+      - "clay-p-vs-np"
+    key_results:
+      - "Boolean function framework"
+      - "Circuit complexity"
+      - "SAT completeness"
+      - "Relativization barriers"
+      - "Separation program"
+    cross_review:
+      - RH    # Primality testing
+
+  # ---------------------------------------------------------------------------
+  # YANG-MILLS EXISTENCE AND MASS GAP (YM)
+  # ---------------------------------------------------------------------------
+  - id: YM
+    name: "Yang-Mills"
+    full_name: "Yang-Mills Existence and Mass Gap"
+    clay_id: "yang-mills"
+    domain: "Quantum Field Theory / Mathematical Physics"
+    status: "open"
+    prize: "$1,000,000 USD"
+    organization: "Clay Mathematics Institute"
+    guardian: "agent-YM"
+    mode: "classical"
+    statement: "Existence of Yang-Mills theory with a mass gap in 4D"
+    description: |
+      Prove that for any compact simple gauge group G, a non-trivial 
+      quantum Yang-Mills theory exists on R^4 and has a mass gap Δ > 0.
+    domains:
+      - "quantum_field_theory"
+      - "gauge_theory"
+      - "spectral_theory"
+    core_structures:
+      - "Gauge fields"
+      - "SU(N) bundles"
+      - "Mass gap"
+      - "Discrete spectrum"
+      - "Quantum vacua"
+      - "Confinement"
+    key_objects:
+      - "Gauge fields"
+      - "Yang-Mills action"
+      - "Mass gap"
+      - "Glueballs"
+    paths:
+      lean4: "lean4/YangMills/"
+      coq: "coq/YangMills/"
+      python: "python/yangmills/"
+      latex: "latex/volume-II-millennium-classical/mpp-02-yang-mills-gap.tex"
+    lean4_module: "YangMills"
+    formulation:
+      classical: "docs/millennium/mpp-02-yang-mills-gap.md"
+      symbolic-I: "docs/millennium/mpp-07-universal-variational-view.md"
+    repositories:
+      primary: "yang-mills-framework"
+      supporting:
+        - "spectral-operators"
+        - "universal-variational"
+    formalizations:
+      lean4:
+        - "lean4/YangMills/*.lean"
+      coq:
+        - "coq/YangMills/*.v"
+    papers:
+      - "clay-yang-mills"
+    key_results:
+      - "Gauge field formulation"
+      - "Curvature tensor"
+      - "Energy spectrum analysis"
+      - "Mass gap formulation"
+    cross_review:
+      - NS    # Energy functional
+      - RH    # Spectral analysis
+
+  # ---------------------------------------------------------------------------
+  # HODGE CONJECTURE (HODGE)
+  # ---------------------------------------------------------------------------
+  - id: HODGE
+    name: "Hodge Conjecture"
+    full_name: "The Hodge Conjecture"
+    clay_id: "hodge"
+    domain: "Algebraic Geometry / Topology"
+    status: "open"
+    prize: "$1,000,000 USD"
+    organization: "Clay Mathematics Institute"
+    guardian: "agent-HODGE"
+    mode: "classical"
+    statement: "Hodge classes on projective algebraic varieties are algebraic"
+    description: |
+      On a projective non-singular algebraic variety over C, any 
+      Hodge class is a rational linear combination of classes of 
+      algebraic cycles.
+    domains:
+      - "algebraic_geometry"
+      - "differential_geometry"
+      - "topology"
+    core_structures:
+      - "Hodge decomposition"
+      - "Cohomology classes"
+      - "Algebraic cycles"
+      - "Differential forms"
+      - "Projective varieties"
+      - "Motives"
+    key_objects:
+      - "Hodge decomposition"
+      - "Algebraic cycles"
+      - "Kähler manifolds"
+      - "Cohomology"
+    paths:
+      lean4: "lean4/Hodge/"
+      coq: "coq/Hodge/"
+      python: "python/hodge/"
+      latex: "latex/volume-II-millennium-classical/mpp-05-hodge-classical.tex"
+    lean4_module: "Hodge"
+    formulation:
+      classical: "docs/millennium/mpp-05-hodge-conjecture.md"
+      symbolic-I: "docs/millennium/mpp-07-universal-variational-view.md"
+    repositories:
+      primary: "hodge-conjecture-framework"
+      supporting:
+        - "spectral-operators"
+    formalizations:
+      lean4:
+        - "lean4/Hodge/*.lean"
+      coq:
+        - "coq/Hodge/*.v"
+      isabelle:
+        - "isabelle/Hodge/*.thy"
+    papers:
+      - "clay-hodge"
+    key_results:
+      - "Kähler manifold theory"
+      - "Laplacian operators"
+      - "Harmonic forms"
+      - "Algebraic cycles"
+      - "Hodge conjecture formulation"
+    cross_review:
+      - BSD   # Algebraic cycles on curves
+      - YM    # Chern classes
+
+  # ---------------------------------------------------------------------------
+  # POINCARÉ CONJECTURE (SOLVED)
+  # ---------------------------------------------------------------------------
+  - id: POINCARE
+    name: "Poincaré Conjecture"
+    full_name: "The Poincaré Conjecture"
+    status: "solved"
+    solver: "Grigori Perelman (2002-2003)"
+    prize: "$1,000,000 USD (declined)"
+    organization: "Clay Mathematics Institute"
+    description: |
+      Every simply connected, closed 3-manifold is homeomorphic 
+      to the 3-sphere.
+    domains:
+      - "topology"
+      - "differential_geometry"
+    reference: true  # Solved, used as reference
+
+# =============================================================================
+# EXTENDED DOMAIN PROBLEMS (transversal)
+# =============================================================================
+
+extended_problems:
+  # ---------------------------------------------------------------------------
+  # FLUID-GRAVITY-HAWKING CHAIN
+  # ---------------------------------------------------------------------------
+  - id: FGH
+    name: "Fluid-Gravity-Hawking Chain"
+    status: "in-progress"
+    mode: "classical"
+    description: "Unified framework connecting fluid dynamics, gravity, and Hawking radiation"
+    domains:
+      - "fluid_dynamics"
+      - "general_relativity"
+      - "thermodynamics"
+
+  # ---------------------------------------------------------------------------
+  # UNIVERSAL VARIATIONAL CATHEDRAL
+  # ---------------------------------------------------------------------------
+  - id: UVC
+    name: "Universal Variational Cathedral"
+    status: "in-progress"
+    mode: "classical"
+    description: "Master conjecture unifying all problems through variational principle"
+    domains:
+      - "variational_calculus"
+      - "mathematical_physics"
+
+  # ---------------------------------------------------------------------------
+  # GRAVITY AND HORIZONS
+  # ---------------------------------------------------------------------------
+  - id: GRAVITY
+    name: "Gravity and Horizons"
+    status: "research"
+    guardian: "agent-COSMOLOGY"
+    description: "Einstein equations, black holes, horizon physics"
+    domains:
+      - "general_relativity"
+      - "cosmology"
+    paths:
+      lean4: "lean4/Gravity/"
+      coq: "coq/Gravity/"
+      python: "python/gravity/"
+
+  # ---------------------------------------------------------------------------
+  # UNIVERSAL VARIATIONAL FRAMEWORK
+  # ---------------------------------------------------------------------------
+  - id: UNIFIED
+    name: "Universal Variational Framework"
+    status: "research"
+    guardian: "agent-UNIVERSAL"
+    description: "Master action, universal operator, spectral correspondence"
+    domains:
+      - "mathematical_physics"
+      - "spectral_theory"
+    paths:
+      lean4: "lean4/Unified/"
+      python: "python/unified/"
+
+  # ---------------------------------------------------------------------------
+  # SYMBOLIC BALANCE FIELD EQUATION
+  # ---------------------------------------------------------------------------
+  - id: SBFE
+    name: "Symbolic Balance Field Equation"
+    status: "research"
+    guardian: "agent-SBFE"
+    description: "I = 0/0 operators, symbolic collapse, balance equations"
+    domains:
+      - "symbolic_mathematics"
+      - "0/0_framework"
+    cross_review:
+      - RH
+      - NS
+      - YM
+      - BSD
+
+# =============================================================================
+# PROBLEM CONNECTIONS
+# =============================================================================
+connections:
+  - from: "navier-stokes"
+    to: "yang-mills"
+    type: "spectral"
+    description: "Both involve spectral gaps and regularity"
+
+  - from: "riemann"
+    to: "bsd"
+    type: "L-function"
+    description: "Both involve L-functions and zeros"
+
+  - from: "hodge"
+    to: "bsd"
+    type: "algebraic"
+    description: "Both involve algebraic geometry structures"
+
+  - from: "p-vs-np"
+    to: "all"
+    type: "complexity"
+    description: "Complexity bounds for all proof searches"
+
+# =============================================================================
+# UNIVERSAL FRAMEWORK
+# =============================================================================
+universal_framework:
+  name: "Universal Variational Millennium Framework"
+  description: |
+    A unified mathematical framework that connects all Millennium Problems
+    through spectral operators, variational principles, and symbolic-I theory.
+
+  principles:
+    - "Spectral correspondence between problems"
+    - "Universal variational action"
+    - "Symbolic-I extensions"
+    - "Operator lattice structure"
+
+  key_operators:
+    master_operator: "lean4/Unified/UniversalOperator.lean"
+    master_action: "lean4/Unified/MasterAction.lean"
+    spectral_correspondence: "lean4/Unified/SpectralCorrespondence.lean"

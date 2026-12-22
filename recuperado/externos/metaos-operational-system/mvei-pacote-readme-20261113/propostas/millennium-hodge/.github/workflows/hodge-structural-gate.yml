@@ -1,0 +1,29 @@
+name: Hodge Structural Gate
+
+on:
+  push:
+    branches: [main, atk-hodge-structural-core]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  structural-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Run fail-closed structural gate
+        shell: bash
+        run: bash scripts/run_hodge_structural_gate.sh
+      - name: Upload GREEN certificate
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hodge-structural-green
+          path: certificates/HODGE_STRUCTURAL_GREEN.txt

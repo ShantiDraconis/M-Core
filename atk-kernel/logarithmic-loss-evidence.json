@@ -1,0 +1,31 @@
+{
+  "status": "SOURCE_PUBLISHED_KERNEL_PENDING",
+  "module": "ATK.LogarithmicLoss",
+  "declarations": [
+    {
+      "name": "lower",
+      "type": "∀ d e : ℝ, 0 < e → e ≤ d → 1 - e/d ≤ Real.log (d/e)",
+      "dependency": "Real.log_le_sub_one_of_pos"
+    },
+    {
+      "name": "upper",
+      "type": "∀ d e : ℝ, 0 < e → e ≤ d → Real.log (d/e) ≤ d/e - 1",
+      "dependency": "Real.log_le_sub_one_of_pos"
+    },
+    {
+      "name": "telescoping",
+      "type": "∀ (D : ℕ → ℝ), (∀ n, 0 < D n) → ∀ N : ℕ, (∑ n ∈ Finset.range N, Real.log (D n / D (n+1))) = Real.log (D 0 / D N)"
+    }
+  ],
+  "source": "import Mathlib\nnamespace ATK.LogarithmicLoss\ntheorem lower (d e : ℝ) (he : 0 < e) (hed : e ≤ d) :\n    1 - e/d ≤ Real.log (d/e) := by\n  have hd : 0 < d := lt_of_lt_of_le he hed\n  have h := Real.log_le_sub_one_of_pos (div_pos he hd)\n  rw [Real.log_div (ne_of_gt he) (ne_of_gt hd)] at h\n  rw [Real.log_div (ne_of_gt hd) (ne_of_gt he)]\n  linarith\ntheorem upper (d e : ℝ) (he : 0 < e) (hed : e ≤ d) :\n    Real.log (d/e) ≤ d/e - 1 :=\n  Real.log_le_sub_one_of_pos (div_pos (lt_of_lt_of_le he hed) he)\ntheorem telescoping (D : ℕ → ℝ) (hp : ∀ n, 0 < D n) (N : ℕ) :\n    (∑ n ∈ Finset.range N, Real.log (D n / D (n+1))) =\n      Real.log (D 0 / D N) := by\n  induction N with\n  | zero => simp [ne_of_gt (hp 0)]\n  | succ n ih =>\n    rw [Finset.sum_range_succ, ih]\n    rw [Real.log_div (ne_of_gt (hp 0)) (ne_of_gt (hp n)),\n        Real.log_div (ne_of_gt (hp n)) (ne_of_gt (hp (n+1))),\n        Real.log_div (ne_of_gt (hp 0)) (ne_of_gt (hp (n+1)))]\n    ring\nend ATK.LogarithmicLoss\n#print axioms ATK.LogarithmicLoss.lower\n#print axioms ATK.LogarithmicLoss.upper\n#print axioms ATK.LogarithmicLoss.telescoping\n",
+  "terminal": {
+    "RH": "OPEN",
+    "FINAL_ROOT": "OPEN"
+  },
+  "remaining": [
+    "concrete unbounded relative loss",
+    "symmetric logarithmic inequality",
+    "infinite product convergence",
+    "independent terminal witnesses"
+  ]
+}

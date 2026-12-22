@@ -1,0 +1,24 @@
+{
+  "schema": "axiomatic.registry-export-spec.v1",
+  "target_repository": "ShantiDraconis/axiomatic-signature-registry",
+  "target_state": "NOT_CREATED",
+  "source_repository": "ShantiDraconis/axiomatic-millenium",
+  "certificate": "AXM-CROSS-SIGNATURE-001",
+  "include": [
+    "cross-problem-evidence/data/producers_verified.json",
+    "cross-problem-evidence/ledger_evidence_publication_verified.json",
+    "cross-problem-evidence/analysis/verified_structure_metrics.json",
+    "cross-problem-evidence/analysis/source_coverage.json",
+    "cross-problem-evidence/analysis/signature_edge_coverage.json",
+    "cross-problem-evidence/certificates/AXM-CROSS-SIGNATURE-001.json",
+    "cross-problem-evidence/registry/open/**",
+    "cross-problem-evidence/registry/domains/**"
+  ],
+  "exclude": [
+    "cross-problem-evidence/data/producers.json",
+    "candidate repair causality metrics",
+    "unverified exploratory edges",
+    "generated CI logs"
+  ],
+  "rule": "Mirror creation must not modify or broaden the certified mathematical scope."
+}

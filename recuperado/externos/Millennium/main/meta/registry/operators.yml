@@ -1,0 +1,97 @@
+# Operators Registry
+
+operators:
+  - id: plus
+    symbol: "+"
+    latex: "+"
+    name: "Addition"
+    type: binary
+    associative: true
+    commutative: true
+    identity: "0"
+    modules:
+      lean4: "Millennium.Delta.DeltaOperators.symbolic_add"
+      coq: "DeltaOperators.symbolic_add"
+      isabelle: "symbolic_add"
+      python: "python.core.delta_symbolic.symbolic_add"
+    
+  - id: minus
+    symbol: "-"
+    latex: "-"
+    name: "Subtraction"
+    type: binary
+    associative: false
+    commutative: false
+    modules:
+      lean4: "Millennium.Delta.DeltaOperators.symbolic_sub"
+      coq: "DeltaOperators.symbolic_sub"
+      isabelle: "symbolic_sub"
+      python: "python.core.delta_symbolic.symbolic_sub"
+    
+  - id: times
+    symbol: "×"
+    latex: "\\times"
+    name: "Multiplication"
+    type: binary
+    associative: true
+    commutative: true
+    identity: "1"
+    modules:
+      lean4: "Millennium.Delta.DeltaOperators.symbolic_mul"
+      coq: "DeltaOperators.symbolic_mul"
+      isabelle: "symbolic_mul"
+      python: "python.core.delta_symbolic.symbolic_mul"
+    
+  - id: divide
+    symbol: "÷"
+    latex: "\\div"
+    name: "Division"
+    type: binary
+    associative: false
+    commutative: false
+    special_cases:
+      - "0/0 = I"
+      - "x/0 = undefined (classical) or I-extended (delta)"
+    modules:
+      lean4: "Millennium.Delta.DeltaOperators.symbolic_div"
+      coq: "DeltaOperators.symbolic_div"
+      isabelle: "symbolic_div"
+      python: "python.core.delta_symbolic.symbolic_div"
+    
+  - id: equals
+    symbol: "="
+    latex: "="
+    name: "Equality"
+    type: relation
+    reflexive: true
+    symmetric: true
+    transitive: true
+    modules:
+      lean4: "Millennium.Delta.DeltaOperators.symbolic_eq"
+      coq: "DeltaOperators.symbolic_eq"
+      isabelle: "symbolic_eq"
+      python: "python.core.delta_symbolic.symbolic_eq"
+    
+  - id: indeterminate
+    symbol: "I"
+    latex: "I"
+    name: "Symbolic Indetermination"
+    type: constant
+    description: "Represents 0/0, 0·∞, ∞-∞"
+    modules:
+      lean4: "Millennium.Delta.DeltaCollapseCore.I"
+      coq: "DeltaCollapseCore.I"
+      isabelle: "I"
+      python: "python.core.delta_symbolic.I"
+    
+  - id: delta
+    symbol: "Δ"
+    latex: "\\Delta"
+    name: "Delta Collapse Operator"
+    type: unary
+    description: "Collapses continuous to symbolic/discrete"
+    modules:
+      lean4: "Millennium.Delta.DeltaCollapseCore.Δ"
+      coq: "DeltaCollapseCore.Delta"
+      isabelle: "Delta"
+      python: "python.core.delta_symbolic.Delta"

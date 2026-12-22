@@ -1,0 +1,173 @@
+{
+  "title": "Universal Axiom Registry for P vs NP Symbolic Separation Program",
+  "version": "1.0.0",
+  "date": "2025-01-01",
+  "description": "Complete registry of classical axioms A1-A17 used in the formal proof of the Symbolic Separation Program theorem",
+  "axioms": {
+    "A1": {
+      "name": "Cook-Levin Theorem",
+      "statement": "SAT is NP-complete",
+      "formal": "NPComplete(SAT) ≡ inNP(SAT) ∧ NPHard(SAT)",
+      "reference": "Cook (1971), Levin (1973)",
+      "status": "classical_theorem",
+      "used_in": ["Branch B", "Master Theorem"]
+    },
+    "A2": {
+      "name": "Time Hierarchy Theorem",
+      "statement": "If f(n)·log(f(n)) = o(g(n)) then TIME(f) ⊊ TIME(g)",
+      "formal": "∀f,g. time_constructible(f) ∧ time_constructible(g) ∧ f·log(f) = o(g) → TIME(f) ⊂ TIME(g)",
+      "reference": "Hartmanis-Stearns (1965)",
+      "status": "classical_theorem",
+      "used_in": ["Hierarchy", "P ⊊ EXP"]
+    },
+    "A3": {
+      "name": "Space Hierarchy Theorem",
+      "statement": "If f(n) = o(g(n)) then SPACE(f) ⊊ SPACE(g)",
+      "formal": "∀f,g. space_constructible(f) ∧ space_constructible(g) ∧ f = o(g) → SPACE(f) ⊂ SPACE(g)",
+      "reference": "Stearns-Hartmanis-Lewis (1965)",
+      "status": "classical_theorem",
+      "used_in": ["Hierarchy", "L ⊊ PSPACE"]
+    },
+    "A4": {
+      "name": "Circuit Separation Implication",
+      "statement": "NP ⊄ P/poly implies P ≠ NP",
+      "formal": "(∃L. inNP(L) ∧ ¬inP/poly(L)) → P ≠ NP",
+      "reference": "Karp-Lipton (1980), contrapositive",
+      "status": "classical_theorem",
+      "used_in": ["Branch A", "Branch C", "Stone Lemma"]
+    },
+    "A5": {
+      "name": "Baker-Gill-Solovay Oracle Separation",
+      "statement": "∃A,B oracles: P^A ≠ NP^A and P^B = NP^B",
+      "formal": "∃A:Oracle. P^A ≠ NP^A ∧ ∃B:Oracle. P^B = NP^B",
+      "reference": "Baker-Gill-Solovay (1975)",
+      "status": "classical_theorem",
+      "used_in": ["Relativization Barrier"]
+    },
+    "A6": {
+      "name": "Razborov-Rudich Natural Proofs Barrier",
+      "statement": "Natural proofs cannot prove super-polynomial lower bounds if PRFs exist",
+      "formal": "PRFs_exist → ¬(natural_proof_gives_superpolynomial_bound)",
+      "reference": "Razborov-Rudich (1997)",
+      "status": "classical_theorem",
+      "used_in": ["Natural Proofs Barrier"]
+    },
+    "A7": {
+      "name": "Aaronson-Wigderson Algebrization Barrier",
+      "statement": "Algebrizing techniques cannot resolve P vs NP",
+      "formal": "∃O:Oracle. P^O ≠ NP^O ∧ P̃^O = ÑP^O",
+      "reference": "Aaronson-Wigderson (2008)",
+      "status": "classical_theorem",
+      "used_in": ["Algebrization Barrier"]
+    },
+    "A8": {
+      "name": "Closure Properties of P",
+      "statement": "P is closed under complement, union, intersection, and polynomial reductions",
+      "formal": "L ∈ P → complement(L) ∈ P ∧ (L₁ ∈ P ∧ L₂ ∈ P → L₁ ∪ L₂ ∈ P ∧ L₁ ∩ L₂ ∈ P)",
+      "reference": "Standard complexity theory",
+      "status": "classical_theorem",
+      "used_in": ["Complexity Classes", "Reductions"]
+    },
+    "A9": {
+      "name": "Closure Properties of NP",
+      "statement": "NP is closed under union, intersection, and polynomial reductions",
+      "formal": "L₁ ∈ NP ∧ L₂ ∈ NP → L₁ ∪ L₂ ∈ NP ∧ L₁ ∩ L₂ ∈ NP",
+      "reference": "Standard complexity theory",
+      "status": "classical_theorem",
+      "used_in": ["Complexity Classes", "Reductions"]
+    },
+    "A10": {
+      "name": "Many-One Polynomial Reductions",
+      "statement": "Polynomial-time many-one reductions are reflexive and transitive",
+      "formal": "L ≤ₚ L ∧ (L₁ ≤ₚ L₂ ∧ L₂ ≤ₚ L₃ → L₁ ≤ₚ L₃)",
+      "reference": "Karp (1972)",
+      "status": "classical_theorem",
+      "used_in": ["Reductions", "NP-Completeness"]
+    },
+    "A11": {
+      "name": "Verifier Characterization of NP",
+      "statement": "L ∈ NP iff ∃ polynomial-time verifier V and polynomial p: x ∈ L ↔ ∃c.|c|≤p(|x|) ∧ V(x,c)=1",
+      "formal": "inNP(L) ↔ ∃V:DTM. ∃p:polynomial. poly_time(V) ∧ ∀x. L(x) ↔ ∃c. |c| ≤ p(|x|) ∧ V(x,c) = accept",
+      "reference": "Standard characterization",
+      "status": "classical_theorem",
+      "used_in": ["NP definition", "SAT NP-completeness"]
+    },
+    "A12": {
+      "name": "Deterministic TM Simulation",
+      "statement": "Any DTM can be simulated by a universal DTM with polynomial overhead",
+      "formal": "∀M:DTM. ∃U:UniversalDTM. ∀x. U(encode(M),x) = M(x) in time O(T_M(|x|)²)",
+      "reference": "Hennie-Stearns (1966)",
+      "status": "classical_theorem",
+      "used_in": ["Turing Machines", "Simulation"]
+    },
+    "A13": {
+      "name": "Turing Machine Definition",
+      "statement": "A DTM is a tuple (Q, Σ, Γ, δ, q₀, q_accept, q_reject)",
+      "formal": "DTM := ⟨Q:FinSet, Σ:Alphabet, Γ:TapeAlphabet, δ:Q×Γ→Q×Γ×{L,R}, q₀:Q, q_a:Q, q_r:Q⟩",
+      "reference": "Turing (1936)",
+      "status": "definition",
+      "used_in": ["All complexity definitions"]
+    },
+    "A14": {
+      "name": "Language Definition",
+      "statement": "A language is a subset of Σ* (or equivalently, a predicate Word → Prop)",
+      "formal": "Language := Word → Prop where Word := List(Alphabet)",
+      "reference": "Standard definition",
+      "status": "definition",
+      "used_in": ["All complexity classes"]
+    },
+    "A15": {
+      "name": "P Subset NP",
+      "statement": "Every language in P is also in NP",
+      "formal": "P ⊆ NP",
+      "reference": "Trivial: DTM is special case of NTM",
+      "status": "classical_theorem",
+      "used_in": ["Complexity hierarchy"]
+    },
+    "A16": {
+      "name": "NP-Complete Reduction Property",
+      "statement": "If L is NP-complete and L ∈ P then P = NP",
+      "formal": "NPComplete(L) ∧ inP(L) → P = NP",
+      "reference": "Definition of NP-completeness",
+      "status": "classical_theorem",
+      "used_in": ["Branch B", "SAT algorithm"]
+    },
+    "A17": {
+      "name": "NP-Hard Reduction Completeness",
+      "statement": "L is NP-hard iff every NP language reduces to L",
+      "formal": "NPHard(L) ↔ ∀L' ∈ NP. L' ≤ₚ L",
+      "reference": "Definition",
+      "status": "definition",
+      "used_in": ["NP-completeness proofs"]
+    }
+  },
+  "stone_lemma": {
+    "name": "Stone Lemma (Conjectural)",
+    "statement": "There exists an explicit L* ∈ NP such that L* ∉ P/poly",
+    "formal": "∃L:Language. inNP(L) ∧ ¬inP/poly(L)",
+    "status": "OPEN_CONJECTURE",
+    "implication": "Stone Lemma → P ≠ NP",
+    "note": "Proving this would resolve P vs NP in the negative"
+  },
+  "master_theorem": {
+    "name": "Symbolic Separation Program",
+    "branches": {
+      "A": {
+        "hypothesis": "Stone Lemma",
+        "conclusion": "P ≠ NP",
+        "axioms_used": ["A4", "A14", "A15"]
+      },
+      "B": {
+        "hypothesis": "SAT ∈ P",
+        "conclusion": "P = NP",
+        "axioms_used": ["A1", "A10", "A16"]
+      },
+      "C": {
+        "hypothesis": "NP ⊄ P/poly",
+        "conclusion": "P ≠ NP",
+        "axioms_used": ["A4", "A14", "A15"]
+      }
+    },
+    "consistency": "All three branches are logically consistent and derive from classical axioms A1-A17"
+  }
+}

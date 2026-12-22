@@ -1,0 +1,18 @@
+version: "0.1"
+id: gate.weil-explicit
+title: "AxiomGate: Operational Weil Explicit Formula"
+description: >
+  Gate capturing the operational Weil Explicit Formula required by the analysis kernel.
+contexts:
+  - language: lean
+    stub: ../../../formal/lean/LcRh/AxiomGates/WeilExplicitGate.lean
+  - language: latex
+    stub: ../../../docs/theorem_index.tex
+assumptions:
+  - name: wef_exists
+    statement: Existence of a Weil Explicit Formula instance compatible with BT window.
+  - name: trivial_terms_controlled
+    statement: Trivial terms are normalized to zero on BT.
+obligations:
+  - name: gate_linked
+    description: The gate must be referenced by coercivity and contradiction modules.

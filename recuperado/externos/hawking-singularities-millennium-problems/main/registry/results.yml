@@ -1,0 +1,69 @@
+# Registry of Results
+# Known results and connections in the Hawking framework
+
+results:
+  - id: universal-singularity-principle
+    name: Universal Singularity Principle
+    type: theorem
+    statement: |
+      Every Millennium Problem P admits a Hawking Functional H_P such that:
+        P is true ⟺ lim_{x→x₀} H_P(x) exists and is finite
+        P is false ⟺ lim_{x→x₀} H_P(x) fails essentially
+    status: framework
+    formalizations:
+      - lean/MainTheorem.lean
+      - coq/Hawking/UniversalFunctional.v
+      - isabelle/Hawking-Universal-Functional.thy
+    
+  - id: rh-hawking-equivalence
+    name: Riemann-Hawking Equivalence
+    type: theorem
+    statement: |
+      RH is equivalent to: no essential singularities of ξ off critical line
+    problem: riemann
+    status: framework
+    
+  - id: ns-hawking-equivalence
+    name: Navier-Stokes Hawking Equivalence
+    type: theorem
+    statement: |
+      Global regularity ⟺ H_NS bounded for all T
+    problem: navier-stokes
+    status: framework
+    related: Beale-Kato-Majda
+    
+  - id: pnp-relativization-barrier
+    name: P-NP Relativization as Essential Indeterminacy
+    type: observation
+    statement: |
+      The Baker-Gill-Solovay theorem shows the asymptotic limit is 
+      essentially indeterminate for relativizable methods
+    problem: p-vs-np
+    status: established
+    reference: Baker-Gill-Solovay (1975)
+    
+  - id: bsd-hawking-equivalence
+    name: BSD-Hawking Equivalence
+    type: theorem
+    statement: |
+      BSD ⟺ lim_{s→1} H_BSD(s) exists and equals BSD constant
+    problem: bsd
+    status: framework
+    
+  - id: hodge-lefschetz
+    name: Lefschetz (1,1) Theorem
+    type: theorem
+    statement: |
+      For (1,1)-classes, Hodge = Algebraic (H_Hodge regular)
+    problem: hodge
+    status: proven
+    note: Partial result for the Hodge conjecture
+    
+  - id: ym-asymptotic-freedom
+    name: Asymptotic Freedom
+    type: theorem
+    statement: |
+      Yang-Mills coupling decreases at high energies (UV)
+    problem: yang-mills
+    status: proven
+    reference: Gross-Politzer-Wilczek (1973)

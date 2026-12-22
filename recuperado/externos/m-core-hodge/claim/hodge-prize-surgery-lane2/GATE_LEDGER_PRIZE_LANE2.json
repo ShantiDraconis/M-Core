@@ -1,0 +1,342 @@
+{
+  "schema": "ATK_GATE_LEDGER_V12_HODGE_SCIENTIFIC_FINAL_PROOF",
+  "repo": "m-core-hodge",
+  "queue": "HODGE_PRIZE_SURGERY",
+  "lane": 2,
+  "state_math": "OPEN_MATH",
+  "open_math_count": 1,
+  "critical_balance": "GREEN_REUSED",
+  "minimal_cut": "GREEN_REUSED",
+  "required_payload": "concrete faithful D + G + C with p>1 + O + complete + I + vanishes + detects",
+  "final_root": "SOURCE_CONDITIONAL_ON_HodgeFinalFail",
+  "final_proof": "SOURCE_CONDITIONAL_ON_HodgeFinalFail",
+  "external_certificate": "SOURCE_CONDITIONAL_ON_HodgeFinalFail",
+  "hodge_proved": false,
+  "hodge_refuted": false,
+  "promotion_rule": "Only a kernel-checked PrizeCounterexampleConstruction may promote hodge_refuted=true.",
+  "reused_certificates": {
+    "structural_lane_sha": "e1ef0f53bc80c5593ef96b21f5ad58160391a4a6",
+    "frontier_certificate_sha": "337ac80fa5e500029790c59ab501317fa10846c8",
+    "k26_certificate_sha": "8cc6a5f004457a47e11e981cbd1852c98f2bd5c0",
+    "k26_run": 35211471728,
+    "kummer_candidate_sha": "e1d5e6a4d7a75630a4c17a141d667c1961187e7e",
+    "r3_relative_cycle_sha": "8ba37af144f9baa5b1920766fdf10bb193729cdd",
+    "r3a_valuative_sha": "0677b4f0235009f58f5622a97df5c90e7e90e833"
+  },
+  "claim": "HodgePrizeClaim",
+  "claim_chain": [
+    "HODGE_PRIZE_CLAIM_ANCHORS",
+    "CriticalBalance",
+    "HodgeStructuralMinimalCut",
+    "PrizeCounterexampleConstruction",
+    "ClayHodgeCounterexample",
+    "HodgePrizeFinalRoot",
+    "HodgePrizeFinalProof",
+    "HodgePrizeExternalCertificate"
+  ],
+  "head_claim_sha": "59d53d586fd45445d7f55260cc730289313e8703",
+  "current_gate": "HODGE_CONCRETE_INHABITATION_PLUS_SEPARATOR_P_GT_1",
+  "readiness": "READY_CONDITIONAL_ON_HodgeFinalFail",
+  "middle_frontier": "CriticalBalance -> HodgeStructuralMinimalCut",
+  "proof_lane": {
+    "target": "HodgeProofLane",
+    "required_payload": "ClayHodgeStatement",
+    "state": "OPEN_MATH"
+  },
+  "refutation_lane": {
+    "target": "HodgeRefutationLane",
+    "required_payload": "PrizeCounterexampleConstruction",
+    "state": "OPEN_MATH"
+  },
+  "final_fail": {
+    "target": "HodgeFinalFail",
+    "state": "READY_CONDITIONAL",
+    "closure": "one lane inhabited + opposite lane formally noninhabited"
+  },
+  "open_math_semantics": "bothFalse: neither scientific lane is inhabited.",
+  "closed_pair": {
+    "target": "HodgeClosedPair",
+    "state": "READY_CONDITIONAL"
+  },
+  "four_way_state": {
+    "proof_true_refutation_false": "TERMINAL_PROVED",
+    "proof_false_refutation_true": "TERMINAL_REFUTED",
+    "both_false": "OPEN_MATH",
+    "both_true": "FORMALLY_IMPOSSIBLE_FOR_SAME_D"
+  },
+  "terminal_semantics": "OPEN_MATH closes only by transition from bothFalse to exactly one terminal surviving lane.",
+  "current_four_way_state": "bothFalse",
+  "current_four_way_interpretation": "OPEN_MATH: neither ClayHodgeStatement nor PrizeCounterexampleConstruction is currently inhabited on this lane.",
+  "scientific_boundary": "ACTIVE",
+  "final_certificate_status": "GREEN_WIRING_BLOCKED_ONLY_BY_D_G_C_O_complete_I_vanishes_detects",
+  "final_fail_status": "READY_CONDITIONAL_ON_D_G_C_O_complete_I_vanishes_detects",
+  "final_artifacts": {
+    "root": "HodgeScientificFinalRoot",
+    "proof": "HodgeScientificFinalProof",
+    "external": "HodgeScientificExternalCertificate",
+    "constructor_root": "scientific_final_root",
+    "constructor_proof": "scientific_final_proof",
+    "constructor_external": "scientific_external_certificate"
+  },
+  "final_wiring": {
+    "state": "GREEN_FROZEN_CERTIFIED",
+    "certified_sha": "e0fca4f1326b86382e1b4b3021c57e831e5d3f18",
+    "certificate_run": 36165016840,
+    "claim_test_run": 36165016853,
+    "artifacts": [
+      "HodgeScientificFinalRoot",
+      "HodgeScientificFinalProof",
+      "HodgeScientificExternalCertificate"
+    ]
+  },
+  "current_gate_state": "OPEN_MATH",
+  "scientific_payload": {
+    "target": "HodgeTerminalScientificPayload",
+    "state": "OPEN_INHABITATION",
+    "explicit_branch_required": true,
+    "anti_shortcut": "mere Nonempty(HodgeScientificPayload D) is insufficient because classical excluded-middle can inhabit the disjunction without a terminal scientific claim",
+    "routes": {
+      "proved": "ClayHodgeStatement D",
+      "refuted": "PrizeCounterexampleConstruction D"
+    }
+  },
+  "refutation_decomposition": {
+    "state": "GREEN_FROZEN_CERTIFIED",
+    "certified_sha": "1a06c0e6754d103371587bfaaf06aca2016afac2",
+    "certificate_run": 36167340720,
+    "claim_test_run": 36167340796,
+    "payloads": [
+      "HodgePrizeGeometryPayload",
+      "HodgePrizeClassPayload",
+      "HodgePrizeSeparationPayload"
+    ],
+    "assembler": "assemblePrizeCounterexample",
+    "terminal_promotion": "refutationPayloadsToTerminal",
+    "noncircular": true
+  },
+  "geometry_core": {
+    "state": "GREEN_FROZEN_CERTIFIED",
+    "certified_sha": "30bb9610f6367a8b6d4fc389f06aed7ba00daf8a",
+    "certificate_run": 36168175003,
+    "claim_test_run": 36168175031,
+    "target": "HodgePrizeGeometryCore",
+    "promotion": "geometryPayloadFromCore"
+  },
+  "class_core": {
+    "state": "GREEN_INTERFACE_FROZEN",
+    "certified_source_sha": "89ffa12168bbd943f4c2a87ebc7fadfefd581240",
+    "claim_test_run": 36168443340,
+    "certificate_note": "Lean build passed; prior certificate RED was ledger assertion drift only",
+    "target": "HodgePrizeClassCore",
+    "promotion": "classPayloadFromCore"
+  },
+  "separation_core": {
+    "state": "GREEN_INTERFACE_FROZEN",
+    "certified_sha": "a73739b7ccb9f93c35f47ba7aafdab7383b824dc",
+    "certificate_run": 36168698394,
+    "claim_test_run": 36168698435,
+    "target": "HodgePrizeSeparationCore",
+    "exact_open_field": "notAlgebraic : ¬ D.isRationalLinearCombinationOfCycleClasses C.h"
+  },
+  "separator_core": {
+    "state": "GREEN_FROZEN_CERTIFIED",
+    "certified_sha": "21b585b76e175d1ada795f1038f32426ad25c1da",
+    "certificate_run": 36170389562,
+    "claim_test_run": 36170389589,
+    "target": "HodgePrizeSeparatorCore",
+    "theorem": "separator_proves_notAlgebraic",
+    "semantic_classification": "EQUIVALENT_REFORMULATION_UNDER_CLASSICAL_LOGIC"
+  },
+  "historical_cut_convergence": {
+    "source_sha": "e1d5e6a4d7a75630a4c17a141d667c1961187e7e",
+    "theorem": "k26_algebraicity_terminal",
+    "status": "TERMINAL_OPEN_MATHEMATICS",
+    "note": "Historical K26 identifies the same algebraicity cut; no witness is imported."
+  },
+  "anti_circularity_audit": {
+    "state": "GREEN_FROZEN_CERTIFIED",
+    "certified_sha": "1c3a9c5b9e3e2851a24cb600155fd42dff671059",
+    "certificate_run": 36172607079,
+    "claim_test_run": 36172607028,
+    "theorem": "separator_iff_notAlgebraic",
+    "classification": "EQUIVALENT_REFORMULATION_ONLY"
+  },
+  "concrete_span_separation_model": {
+    "state": "GREEN_FROZEN_INTERFACE",
+    "certified_sha": "dca48a9ecaa3043c4127c6a297edfeb4bce9f35f",
+    "certificate_run": 36174856840,
+    "claim_test_run": 36174856844,
+    "target": "HodgeConcreteSpanSeparationModel",
+    "theorem": "concrete_span_model_proves_notAlgebraic",
+    "fields": [
+      "SpanWitness",
+      "realize",
+      "spanComplete",
+      "I",
+      "vanishesOnRealizedSpan",
+      "detectsH"
+    ],
+    "mathematical_promotion": false
+  },
+  "finite_span_syntax": {
+    "state": "GREEN_FROZEN_CERTIFIED",
+    "certified_sha": "7392823798be92801f4a8fb361b7b59adad74d8f",
+    "certificate_run": 36175310601,
+    "claim_test_run": 36175310453,
+    "types": [
+      "HodgeRationalCoeffEncoding",
+      "HodgeCycleSpanTerm",
+      "HodgeFiniteCycleSpanSemantics"
+    ]
+  },
+  "subgates": {
+    "span_semantics": {
+      "state": "OPEN_MATH",
+      "required": [
+        "complete"
+      ],
+      "resolved": [
+        "eval",
+        "sound"
+      ],
+      "interface_frozen": true
+    },
+    "separation": {
+      "state": "OPEN_MATH",
+      "required": [
+        "I",
+        "vanishes",
+        "detects"
+      ]
+    }
+  },
+  "span_semantic_core": {
+    "state": "GREEN_FROZEN_INTERFACE",
+    "certified_sha": "7fb37dc7e70029fff91f385ddc33099391ff8c74",
+    "certificate_run": 36176169490,
+    "claim_test_run": 36176169581,
+    "target": "HodgeFiniteSpanSemanticCore",
+    "mathematical_promotion": false
+  },
+  "eval_sound": {
+    "state": "GREEN_FROZEN_CERTIFIED",
+    "certified_sha": "b968d100a2b726d2d53430f0f8a75b8189ec05ce",
+    "certificate_run": 36178136933,
+    "claim_test_run": 36178137047,
+    "definitions": [
+      "finiteSpanEval",
+      "finiteSpanEval_sound"
+    ]
+  },
+  "completeness_adapter": {
+    "state": "GREEN_FROZEN_INTERFACE",
+    "certified_sha": "820563b699d7b0e64607f9040e37a27ac47c5537",
+    "certificate_run": 36179739948,
+    "claim_test_run": 36179739890,
+    "target": "HodgeFiniteSpanCompleteness",
+    "theorem": "finiteSpan_iff_abstract_given_complete",
+    "mathematical_promotion": false
+  },
+  "finite_witness_separator": {
+    "state": "GREEN_FROZEN_INTERFACE",
+    "certified_sha": "4d5b1bba70fe396085a6ae6398bc681ad5c0a5ef",
+    "certificate_run": 36179964153,
+    "claim_test_run": 36179964199,
+    "target": "HodgeFiniteWitnessSeparator",
+    "theorem": "finiteWitnessSeparator_proves_notAlgebraic",
+    "mathematical_promotion": false
+  },
+  "current_checkpoint": {
+    "state": "GREEN_FROZEN_CERTIFIED",
+    "certified_sha": "2e8035fe2302f9c557d9ec5fdf21c30787b5516b",
+    "certificate_run": 36183783837,
+    "claim_test_run": 36183783931
+  },
+  "advanced_branch_audit": {
+    "state": "GREEN_FROZEN_AUDIT",
+    "checked": [
+      "attack/hard-hodge-general-algebraicity-theoremkernel@42eaf7d4d639871f82eceb121ee525a6c4f30d84",
+      "attack/h01-general-algebraicity-parallel-20260921@f0fffbe0eed8bfaf0bd060317fa13f648b3790fd",
+      "attack/hodge-r2-fiber-algebraicity-v1@dbea78e64e65215203be5b34357607fcc2f6deab"
+    ],
+    "conclusions": [
+      "R2HardCore is endpoint-equivalent, not a producer.",
+      "H01MinimalForwardPayload still requires R2 and R3 payloads.",
+      "BackwardWitnessExtraction requires a hypothetical closure oracle.",
+      "No concrete invariant I or finite-span completeness witness was found."
+    ],
+    "reopen": false
+  },
+  "inhabitation_audit": {
+    "state": "FAIL_CLOSED",
+    "audited_scope": [
+      "lean/MCore/Hodge.lean",
+      "lean/MCore/OpenMath/HodgePrizePayloadDecomposition.lean",
+      "lean/MCore/OpenMath/HodgePrizeSurgeryLane2.lean",
+      "lean/MCore/OpenMath/HodgeDualLaneFinalFail.lean",
+      "lean/MCore/OpenMath/HodgeFinalCertificateChain.lean",
+      "lean/MCore/OpenMath/HodgeCriticalClosure.lean",
+      "lean/MCore/OpenMath/HodgeStructuralFinalCertificate.lean"
+    ],
+    "concrete_clay_hodge_data": "NOT_FOUND_IN_AUDITED_CHAIN",
+    "geometry_core_inhabitant": "NOT_FOUND",
+    "class_core_inhabitant": "NOT_FOUND",
+    "cohomology_operations_inhabitant": "NOT_FOUND",
+    "note": "GREEN interfaces are not scientific witnesses and must not be counted as inhabited."
+  },
+  "codim_one_refutation_audit": {
+    "state": "CLOSED_FOR_REFUTATION",
+    "sources": [
+      "cert/hodge-codim1-lefschetz11-v11-dbd99487",
+      "cert/hodge-codim1-adapter-firewall-v12-3ca66fb5"
+    ],
+    "reason": "Lefschetz (1,1) is the codimension-one positive theorem; abstract Bool/Empty countermodels are explicitly non-geometric firewalls and cannot instantiate the Clay Hodge problem.",
+    "refutation_search_scope": "p > 1",
+    "reopen": false
+  },
+  "p_gt_1_candidate_audit": {
+    "state": "NO_CONCRETE_CANDIDATE_FOUND",
+    "searched": [
+      "cert/frozen codim1 branches",
+      "K3/Kummer branches",
+      "advanced Hodge attack branches",
+      "repository content queries: p := 2, p = 2, codim2, codimension two, p>1"
+    ],
+    "result": "No faithful concrete p>1 ClayHodgeData/GeometryCore/ClassCore inhabitant or separator producer found.",
+    "excluded": [
+      "codimension-one Lefschetz routes",
+      "abstract Bool/Empty countermodels"
+    ],
+    "reopen": false
+  },
+  "acceleration": {
+    "state": "BUILD_PENDING",
+    "registry_sha": "bfb1e3308e418a321c7e4aedbd3f81d60ef8ae0c",
+    "router_sha": "a51c59858d4c88daeacd28b935702065ab681777",
+    "consolidated_workflow_sha": "6a877c7573f32be9e02c5be8863bd565606c51bb",
+    "first_consolidated_green_run": 36187767321,
+    "fast_external_route_source_sha": "1250bcb7f41755e734a675150d8270bfad7940e9",
+    "fast_external_route_import_sha": "f8431dd0e19f165cfde05a5f8c7adab09b463ed4",
+    "latest_audit_sha": "d8ec08f2f0a2afafdaa44187d606f939a2f2ad5d",
+    "latest_atk_run": 36187946983,
+    "latest_certificate_run": 36187947026,
+    "fast_bundle": "HodgeConcreteRefutationBundle",
+    "direct_external_constructor": "concreteBundleScientificExternal",
+    "required_scientific_fields": [
+      "G",
+      "C",
+      "p_gt_one",
+      "O",
+      "complete",
+      "separator(I,vanishes,detects)"
+    ],
+    "optimization": [
+      "single build for all claims",
+      "single kernel audit",
+      "fail-closed router",
+      "cache reuse",
+      "cancel obsolete runs",
+      "manual-only legacy claim-test"
+    ]
+  }
+}

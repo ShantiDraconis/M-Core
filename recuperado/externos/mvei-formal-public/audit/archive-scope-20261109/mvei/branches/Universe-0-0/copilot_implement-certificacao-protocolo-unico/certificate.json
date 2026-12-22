@@ -1,0 +1,398 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/Universe-0-0",
+ "branch": "copilot/implement-certificacao-protocolo-unico",
+ "branch_state": "parada",
+ "head_commit": "e8743b337d9ece01ac193ca7eb9cc26b0a03b3cb",
+ "head_commit_date": "2025-12-27T15:53:24+00:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "e8743b337d9ece01ac193ca7eb9cc26b0a03b3cb",
+   "date": "2025-12-27T15:53:24+00:00",
+   "subject": "Final Phase 1 completion: Add comprehensive implementation summary"
+  },
+  {
+   "commit": "fbbe4d9c92df8cd57d1102f31608a55cc309083f",
+   "date": "2025-12-27T15:51:03+00:00",
+   "subject": "Add sorry analysis script and comprehensive tracking system - 136 sorries identified"
+  },
+  {
+   "commit": "5f5981e29c07d9c7dc0cdd210e8dc81bedcb23d2",
+   "date": "2025-12-27T15:49:22+00:00",
+   "subject": "Complete Phase 1: Replace OperatorCore sorry statements and add comprehensive documentation"
+  },
+  {
+   "commit": "8f5cd6d9e59b26fa3f616d321a795837ba12cc60",
+   "date": "2025-12-27T15:45:48+00:00",
+   "subject": "Add core TOE infrastructure: Calabi-Yau, Dirac operator, Gödel decidability, and audit system"
+  },
+  {
+   "commit": "5a16a0d1bc5eed8c6b84bae4bc61af4a1b6ecade",
+   "date": "2025-12-27T15:04:58+00:00",
+   "subject": "Initial plan"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-05T15:19:16+00:00",
+  "lean": [
+   "leanprover/lean4:v4.19.0",
+   "padrão do elan"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "CalabiYau41D.calabi_yau_is_ricci_flat",
+   "file": "provers/lean/CalabiYau/Manifold41D.lean",
+   "line": 107,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(θ : ConfigSpace41D) : let g"
+  },
+  {
+   "name": "CalabiYau41D.compactification_preserves_susy",
+   "file": "provers/lean/CalabiYau/Manifold41D.lean",
+   "line": 139,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(S : SupersymmetryOperator) (θ : ConfigSpace41D) : ∃ S4D : Spacetime4D → Spacetime4D, compactify (S.Q θ) = S4D (compactify θ)"
+  },
+  {
+   "name": "CalabiYau41D.dimension_is_prime",
+   "file": "provers/lean/CalabiYau/Manifold41D.lean",
+   "line": 42,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": Nat.Prime 41"
+  },
+  {
+   "name": "CalabiYau41D.holomorphic_volume_form_exists",
+   "file": "provers/lean/CalabiYau/Manifold41D.lean",
+   "line": 205,
+   "state": "erro",
+   "axioms_beyond_standard": [],
+   "statement": ": ∃ ω : HolomorphicVolumeForm, True"
+  },
+  {
+   "name": "CalabiYau41D.mass_gap_from_geometry",
+   "file": "provers/lean/CalabiYau/Manifold41D.lean",
+   "line": 157,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(θ : ConfigSpace41D) : ∃ (coupling : ℝ), coupling > 0 ∧ mass_gap θ = golden_ratio * coupling"
+  },
+  {
+   "name": "CalabiYau41D.moduli_real_dimension",
+   "file": "provers/lean/CalabiYau/Manifold41D.lean",
+   "line": 190,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": 2 * complex_dimension + 1 = dimension"
+  },
+  {
+   "name": "CalabiYau41D.respects_I_axioms",
+   "file": "provers/lean/CalabiYau/Manifold41D.lean",
+   "line": 221,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(θ : ConfigSpace41D) : 0 ≤ to_I_framework θ"
+  },
+  {
+   "name": "GodelDecidability.PvsNP_decidable",
+   "file": "provers/lean/LogicFoundations/GodelDecidability.lean",
+   "line": 171,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": IsDecidable PvsNP_statement"
+  },
+  {
+   "name": "GodelDecidability.RH_decidable",
+   "file": "provers/lean/LogicFoundations/GodelDecidability.lean",
+   "line": 158,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": IsDecidable RH_statement"
+  },
+  {
+   "name": "GodelDecidability.decidability_respects_I",
+   "file": "provers/lean/LogicFoundations/GodelDecidability.lean",
+   "line": 242,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(P : Prop) [h : IsDecidable P] : ∀ I : ℝ, I * I = I → IsDecidable (I = 0 ∨ I = 1)"
+  },
+  {
+   "name": "GodelDecidability.eigenvalue_decidable",
+   "file": "provers/lean/LogicFoundations/GodelDecidability.lean",
+   "line": 91,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(A : Fin 41 → Fin 41 → ℂ) (λ : ℂ) : IsDecidable (∃ (ψ : HilbertSpace41), ∀ i, (Finset.univ.sum fun j => A i j * ψ.state j) = λ * ψ.state i)"
+  },
+  {
+   "name": "GodelDecidability.finite_dimensional_decidable",
+   "file": "provers/lean/LogicFoundations/GodelDecidability.lean",
+   "line": 76,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": ∀ (P : HilbertSpace41 → Prop), (∃ (matrix : Fin 41 → Fin 41 → ℂ), True) → IsDecidable (∃ ψ, P ψ)"
+  },
+  {
+   "name": "GodelDecidability.godel_ensures_consistency",
+   "file": "provers/lean/LogicFoundations/GodelDecidability.lean",
+   "line": 113,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": godel_invariant > 0 → ¬ (∃ (P : Prop), P ∧ ¬P)"
+  },
+  {
+   "name": "GodelDecidability.godel_positive",
+   "file": "provers/lean/LogicFoundations/GodelDecidability.lean",
+   "line": 106,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": godel_invariant > 0"
+  },
+  {
+   "name": "GodelDecidability.ground_state_decidable",
+   "file": "provers/lean/LogicFoundations/GodelDecidability.lean",
+   "line": 129,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(H : TOEHamiltonian) : IsDecidable (∃ (ψ₀ : HilbertSpace41), ∀ ψ, H.H ψ₀ ≤ H.H ψ)"
+  },
+  {
+   "name": "GodelDecidability.physics_realizable",
+   "file": "provers/lean/LogicFoundations/GodelDecidability.lean",
+   "line": 207,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(P : PhysicsProposition) : ∃ (r : ComputationallyRealizable True), r.steps ≤ 41^41"
+  },
+  {
+   "name": "GodelDecidability.spectral_gap_decidable",
+   "file": "provers/lean/LogicFoundations/GodelDecidability.lean",
+   "line": 141,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(H : TOEHamiltonian) : IsDecidable (∃ Δ > 0, ∃ E₀ E₁, E₁ = E₀ + Δ ∧ (∀ E, E = E₀ ∨ E ≥ E₁))"
+  },
+  {
+   "name": "GodelDecidability.toe_avoids_halting",
+   "file": "provers/lean/LogicFoundations/GodelDecidability.lean",
+   "line": 218,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": ∀ (computation : ℕ → Bool), (∃ bound, ∀ n > bound, computation n = false) → IsDecidable (∃ n, computation n = true)"
+  },
+  {
+   "name": "GodelDecidability.toe_completely_decidable",
+   "file": "provers/lean/LogicFoundations/GodelDecidability.lean",
+   "line": 264,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": ∀ (P : PhysicsProposition), ∃ (algorithm : ℕ → Bool) (bound : ℕ), (algorithm bound = true ↔ True) ∧ bound ≤ 41^41"
+  },
+  {
+   "name": "NonCommutativeGeometry.atiyah_singer_index",
+   "file": "provers/lean/SpectralGeometry/DiracOperator.lean",
+   "line": 219,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(D : DiracOperator) (K : K0Group) : analytical_index D = topological_index K"
+  },
+  {
+   "name": "NonCommutativeGeometry.beta_zero_conformal",
+   "file": "provers/lean/SpectralGeometry/DiracOperator.lean",
+   "line": 132,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(D : DiracOperator) : (∀ Λ > 0, beta_function D Λ = 0) → ∃ (fixed_point : DiracOperator), ∀ Λ > 0, renormalized_operator D Λ = fixed_point"
+  },
+  {
+   "name": "NonCommutativeGeometry.compact_resolvent_prevents_singularities",
+   "file": "provers/lean/SpectralGeometry/DiracOperator.lean",
+   "line": 178,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(D : DiracOperator) : D.compact_resolvent = True.intro → ¬ (∃ (ψ : HilbertSpace), has_singularity ψ ∧ ∃ λ, D.apply ψ = ψ)"
+  },
+  {
+   "name": "NonCommutativeGeometry.dimensional_regularization_finite",
+   "file": "provers/lean/SpectralGeometry/DiracOperator.lean",
+   "line": 201,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(f : ℂ → ℂ) : (∃ poles : Finset ℂ, ∀ d ∉ poles, dimensional_integral f d ≠ ∞)"
+  },
+  {
+   "name": "NonCommutativeGeometry.k_theory_prevents_singularities",
+   "file": "provers/lean/SpectralGeometry/DiracOperator.lean",
+   "line": 83,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(T : SpectralTriple) : ∀ (K₀ : K0Group) (K₁ : K1Group), (∃ (obstruction : ℕ), obstruction ≠ 0) → ¬ (∃ (singularity : HilbertSpace), True)"
+  },
+  {
+   "name": "NonCommutativeGeometry.spectral_action_gives_einstein",
+   "file": "provers/lean/SpectralGeometry/DiracOperator.lean",
+   "line": 103,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(D : DiracOperator) : ∃ (G R : ℝ), spectral_action D 1 = G * R + sorry"
+  },
+  {
+   "name": "NonCommutativeGeometry.spectral_respects_I_axioms",
+   "file": "provers/lean/SpectralGeometry/DiracOperator.lean",
+   "line": 240,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(T : SpectralTriple) : ∀ (I : ℝ), I * I = I → ∃ (projection : HilbertSpace → HilbertSpace), projection ∘ projection = projection"
+  },
+  {
+   "name": "NonCommutativeGeometry.spectral_zeta_connects_riemann",
+   "file": "provers/lean/SpectralGeometry/DiracOperator.lean",
+   "line": 233,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(D : DiracOperator) : ∃ (ξ : ℂ → ℂ), ∀ s, spectral_zeta D s = ξ s + sorry"
+  },
+  {
+   "name": "NonCommutativeGeometry.universal_has_spectral_decomposition",
+   "file": "provers/lean/SpectralGeometry/DiracOperator.lean",
+   "line": 160,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": ∃ (decomp : SpectralDecomposition), universal_as_dirac = decomp.total"
+  },
+  {
+   "name": "TOEAudit.audit_implies_soundness",
+   "file": "provers/lean/TOEAudit/AuditScript.lean",
+   "line": 160,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": let result"
+  },
+  {
+   "name": "TOEAudit.axioms_independent",
+   "file": "provers/lean/TOEAudit/AuditScript.lean",
+   "line": 60,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": ∀ (ax : BaseAxiom), ¬ (∃ (other_axioms : List BaseAxiom), ax ∉ other_axioms ∧ True)"
+  },
+  {
+   "name": "TOEAudit.dimension_must_be_41",
+   "file": "provers/lean/TOEAudit/AuditScript.lean",
+   "line": 127,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(n : ℕ) : n ≠ 41 → ¬ (Nat.Prime n ∧ n ∈ Finset.range 50)"
+  },
+  {
+   "name": "TOEAudit.parameter_stress_test",
+   "file": "provers/lean/TOEAudit/AuditScript.lean",
+   "line": 113,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": (∃ (c : Config41), test_41D c) ∧ ¬ (∃ (c : Config40), test_40D c ∧ True)"
+  },
+  {
+   "name": "TOEAudit.proof_search_terminates",
+   "file": "provers/lean/TOEAudit/AuditScript.lean",
+   "line": 210,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": ∀ (goal : Prop) [Decidable goal], ∃ (steps : ℕ), steps ≤ max_search_depth"
+  },
+  {
+   "name": "TOEAudit.regression_test_1",
+   "file": "provers/lean/TOEAudit/AuditScript.lean",
+   "line": 191,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": ∀ (n : ℕ), n < 41 → n ≤ 40"
+  },
+  {
+   "name": "TOEAudit.regression_test_2",
+   "file": "provers/lean/TOEAudit/AuditScript.lean",
+   "line": 199,
+   "state": "erro",
+   "axioms_beyond_standard": [],
+   "statement": ": ∀ (c : Config41), ∃ (i : Fin 41), c.params i = c.params i"
+  },
+  {
+   "name": "TOEAudit.toe_certified",
+   "file": "provers/lean/TOEAudit/AuditScript.lean",
+   "line": 219,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": let audit"
+  },
+  {
+   "name": "TOEAudit.toe_well_founded",
+   "file": "provers/lean/TOEAudit/AuditScript.lean",
+   "line": 87,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": ∀ (module₁ module₂ : Nat), toe_dependencies.edges module₁ module₂ → module₁ < module₂"
+  }
+ ],
+ "closed": 13,
+ "files_sha256": {
+  "provers/lean/CalabiYau/Manifold41D.lean": "0ec5497361eaafce2cbfc6abc343feb60295d2d1e6ee025de37f5652eb44d4cb",
+  "provers/lean/LogicFoundations/GodelDecidability.lean": "2d4ef11822f67c0eed94f7f7cf7b257300a9178689b9cc4d42bdd3c257e72adc",
+  "provers/lean/TOEAudit/AuditScript.lean": "4847453437aba3cfcd18df12ff1ce27d296472cd5b3efa4e61b16c3c0f2d0942"
+ },
+ "published_at": "2026-11-05T17:43:10Z",
+ "certificate_sha256": "e29ede94266bee0733d10a59f453ab3b3c068a1740666657892d584a885f843a"
+}

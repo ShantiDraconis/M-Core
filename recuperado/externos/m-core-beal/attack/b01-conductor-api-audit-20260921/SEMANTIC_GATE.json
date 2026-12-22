@@ -1,0 +1,36 @@
+{
+  "schema": "ATK_SEMANTIC_GATE_V1",
+  "date": "2026-09-21",
+  "gate": "B01",
+  "audited_head": "87fa283f1a80f7d2f4af484b64a95cac1aebb139",
+  "kernel_gate": "MULTIPLICATIVE_REDUCTION_PREFIX_GREEN; B01_HARD_OPEN",
+  "semantic_status": "OPEN_FORMAL_AND_MATH",
+  "promotion_allowed": false,
+  "promotion_scope": "B01_ONLY",
+  "endpoint": "Beal conjecture",
+  "established_prefix": [
+    "Concrete Frey model Y^2 = X(X-A)(X+B)",
+    "Odd-prime c4/discriminant local arithmetic",
+    "Genuine Mathlib HasMultiplicativeReduction at relevant odd primes"
+  ],
+  "api_audit": {
+    "has_multiplicative_reduction": "FOUND",
+    "local_L_factor_by_reduction_type": "FOUND",
+    "elliptic_curve_conductor_or_conductorExponent": "NOT_FOUND_IN_MATHLIB_CODE_SEARCH",
+    "artifact": "audit/B01_CONDUCTOR_FRONTIER_20260921.json"
+  },
+  "first_open_bridge": "Define/verify the genuine local elliptic-curve conductor exponent and prove multiplicative reduction gives the exact exponent required by level lowering",
+  "downstream_open": [
+    "Assemble exact global conductor including the 2-adic place",
+    "Verify level-lowering hypotheses for each residual candidate",
+    "Derive the exact lowered level"
+  ],
+  "provenance": {
+    "barrios_minimal_models": "VERIFIED_SUBCLAIM_ONLY",
+    "barrios_roy_local_data": "VERIFIED_SUBCLAIM_ONLY",
+    "warning": "2-adic local classifications do not by themselves establish the global conductor or level-lowering conclusion"
+  },
+  "nontriviality": "PASS_FOR_PREFIX_ONLY",
+  "semantic_equivalence": "A project-defined proxy exponent is not promotable unless it is proved equivalent to the genuine conductor notion",
+  "freeze_rule": "No B01 HARD freeze before genuine conductor semantics + exact global conductor + level-lowering bridge"
+}

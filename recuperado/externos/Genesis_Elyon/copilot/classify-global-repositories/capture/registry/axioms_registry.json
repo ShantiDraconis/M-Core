@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "version": "1.0.0",
+  "metadata": {
+    "description": "Unified registry of axioms from foundational repositories",
+    "created": "2026-01-11",
+    "source_repositories": [
+      "Meta-mathematical-foundation-00",
+      "unified-classical-foundations",
+      "The-Algebra-of-Indeterminate-I",
+      "Universe-0-0"
+    ]
+  },
+  "axioms": [
+    {
+      "id": "MMF-001",
+      "name": "Operator Identity",
+      "source_repository": "Meta-mathematical-foundation-00",
+      "category": "fundamental_operators",
+      "confidence_level": "A",
+      "description": "Os operadores matemáticos básicos (+, -, ×, ÷, =) são entidades ontológicas primárias",
+      "formal_statement": "∀ op ∈ {+, -, ×, ÷, =}: op é uma entidade fundamental do sistema matemático",
+      "dependencies": [],
+      "used_in_problems": [
+        "all"
+      ],
+      "lean_representation": "axiom operator_identity : ∀ (op : Operator), IsFundamental op"
+    },
+    {
+      "id": "MMF-002",
+      "name": "Equality Axiom",
+      "source_repository": "Meta-mathematical-foundation-00",
+      "category": "fundamental_operators",
+      "confidence_level": "A",
+      "description": "Igualdade como relação de equivalência ontológica",
+      "formal_statement": "= é reflexiva, simétrica e transitiva",
+      "dependencies": [],
+      "used_in_problems": [
+        "all"
+      ],
+      "lean_representation": "axiom equality_equivalence : Equivalence (@Eq α)"
+    },
+    {
+      "id": "MMF-003",
+      "name": "Arithmetic Closure",
+      "source_repository": "Meta-mathematical-foundation-00",
+      "category": "fundamental_operators",
+      "confidence_level": "A",
+      "description": "Fechamento das operações aritméticas básicas",
+      "formal_statement": "∀ a, b ∈ ℝ: a + b, a - b, a × b ∈ ℝ; ∀ a, b ∈ ℝ, b ≠ 0: a ÷ b ∈ ℝ",
+      "dependencies": [
+        "MMF-001"
+      ],
+      "used_in_problems": [
+        "all"
+      ],
+      "lean_representation": "axiom arithmetic_closure : ∀ (a b : ℝ), (a + b : ℝ) ∧ (a - b : ℝ) ∧ (a * b : ℝ)"
+    },
+    {
+      "id": "UCF-001",
+      "name": "Classical Logic",
+      "source_repository": "unified-classical-foundations",
+      "category": "logic",
+      "confidence_level": "A",
+      "description": "Lei do terceiro excluído e lógica clássica",
+      "formal_statement": "∀ P: P ∨ ¬P",
+      "dependencies": [],
+      "used_in_problems": [
+        "millennium-riemann-classical",
+        "millennium-navier-stokes-classical",
+        "millennium-p-vs-np-classical"
+      ],
+      "lean_representation": "axiom classical_lem : ∀ (P : Prop), P ∨ ¬P"
+    },
+    {
+      "id": "UCF-002",
+      "name": "Set Theory ZFC",
+      "source_repository": "unified-classical-foundations",
+      "category": "set_theory",
+      "confidence_level": "A",
+      "description": "Axiomas de Zermelo-Fraenkel com axioma da escolha",
+      "formal_statement": "ZFC axioms",
+      "dependencies": [],
+      "used_in_problems": [
+        "all"
+      ],
+      "lean_representation": "-- ZFC is implicit in Lean's Type theory foundation"
+    },
+    {
+      "id": "UCF-003",
+      "name": "Real Numbers Completeness",
+      "source_repository": "unified-classical-foundations",
+      "category": "analysis",
+      "confidence_level": "A",
+      "description": "Completude dos números reais",
+      "formal_statement": "Todo conjunto não vazio limitado superiormente de ℝ tem supremo",
+      "dependencies": [
+        "UCF-002"
+      ],
+      "used_in_problems": [
+        "millennium-riemann-classical",
+        "millennium-navier-stokes-classical"
+      ],
+      "lean_representation": "axiom real_completeness : ∀ (S : Set ℝ), S.Nonempty → BddAbove S → ∃ (sup : ℝ), IsLUB S sup"
+    },
+    {
+      "id": "UCF-004",
+      "name": "Algebraic Structure Axioms",
+      "source_repository": "unified-classical-foundations",
+      "category": "algebra",
+      "confidence_level": "A",
+      "description": "Axiomas de estruturas algébricas (grupos, anéis, corpos)",
+      "formal_statement": "Definições de Group, Ring, Field",
+      "dependencies": [
+        "UCF-002"
+      ],
+      "used_in_problems": [
+        "all"
+      ],
+      "lean_representation": "-- Algebraic structures from Mathlib"
+    },
+    {
+      "id": "I-001",
+      "name": "Indeterminate I Definition",
+      "source_repository": "The-Algebra-of-Indeterminate-I",
+      "category": "i_framework",
+      "confidence_level": "A",
+      "description": "Definição fundamental do indeterminado I",
+      "formal_statement": "I é um elemento algébrico tal que I × 0 = I, I + 0 = I",
+      "dependencies": [],
+      "used_in_problems": [
+        "millennium-riemann-I",
+        "millennium-navier-stokes-I"
+      ],
+      "conditional": true,
+      "lean_representation": "axiom I_definition : ∃ (I : 𝕀), I * 0 = I ∧ I + 0 = I",
+      "notes": "Este axioma é explicitamente não-clássico e marca soluções como condicionais"
+    },
+    {
+      "id": "I-002",
+      "name": "I Algebraic Rules",
+      "source_repository": "The-Algebra-of-Indeterminate-I",
+      "category": "i_framework",
+      "confidence_level": "A",
+      "description": "Regras algébricas para operações com I",
+      "formal_statement": "Regras de adição, multiplicação e composição envolvendo I",
+      "dependencies": [
+        "I-001"
+      ],
+      "used_in_problems": [
+        "millennium-riemann-I",
+        "millennium-navier-stokes-I"
+      ],
+      "conditional": true,
+      "lean_representation": "axiom I_algebraic_rules : ∀ (a : ℝ) (I : 𝕀), (a + I = I) ∧ (a * I = I when a ≠ 0)"
+    },
+    {
+      "id": "I-003",
+      "name": "I Collapse Property",
+      "source_repository": "The-Algebra-of-Indeterminate-I",
+      "category": "i_framework",
+      "confidence_level": "A",
+      "description": "Propriedade de colapso do indeterminado I",
+      "formal_statement": "Sob condições específicas, I pode colapsar para valores determinados",
+      "dependencies": [
+        "I-001",
+        "I-002"
+      ],
+      "used_in_problems": [
+        "millennium-riemann-I",
+        "millennium-navier-stokes-I"
+      ],
+      "conditional": true,
+      "lean_representation": "axiom I_collapse : ∀ (I : 𝕀) (cond : Condition), CollapseCondition cond → ∃ (v : ℝ), I.collapse cond = v"
+    },
+    {
+      "id": "U00-001",
+      "name": "Universal Naming Convention",
+      "source_repository": "Universe-0-0",
+      "category": "metamodel",
+      "confidence_level": "A",
+      "description": "Convenção de nomes para o ecossistema",
+      "formal_statement": "Todos os artefatos seguem o padrão {domain}-{version}-{variant}",
+      "dependencies": [],
+      "used_in_problems": [],
+      "metadata": true,
+      "lean_representation": "-- Naming convention enforced at CI level"
+    },
+    {
+      "id": "U00-002",
+      "name": "Ecosystem Identity",
+      "source_repository": "Universe-0-0",
+      "category": "metamodel",
+      "confidence_level": "A",
+      "description": "Identidade e estrutura global do sistema",
+      "formal_statement": "O ecossistema é estruturado hierarquicamente em 5 classes",
+      "dependencies": [],
+      "used_in_problems": [],
+      "metadata": true,
+      "lean_representation": "-- System structure defined in internal_catalog.json"
+    },
+    {
+      "id": "U00-003",
+      "name": "Dependency Integrity",
+      "source_repository": "Universe-0-0",
+      "category": "metamodel",
+      "confidence_level": "A",
+      "description": "Integridade das dependências entre repositórios",
+      "formal_statement": "Repositórios de classe N só podem depender de classes ≤ N",
+      "dependencies": [],
+      "used_in_problems": [
+        "all"
+      ],
+      "metadata": true,
+      "lean_representation": "-- Enforced by CI validation"
+    }
+  ],
+  "categories": {
+    "fundamental_operators": {
+      "description": "Operadores matemáticos básicos como entidades ontológicas",
+      "axiom_count": 3,
+      "confidence": "A"
+    },
+    "logic": {
+      "description": "Axiomas de lógica clássica",
+      "axiom_count": 1,
+      "confidence": "A"
+    },
+    "set_theory": {
+      "description": "Teoria de conjuntos ZFC",
+      "axiom_count": 1,
+      "confidence": "A"
+    },
+    "analysis": {
+      "description": "Análise real e completude",
+      "axiom_count": 1,
+      "confidence": "A"
+    },
+    "algebra": {
+      "description": "Estruturas algébricas",
+      "axiom_count": 1,
+      "confidence": "A"
+    },
+    "i_framework": {
+      "description": "Framework do indeterminado I (condicional)",
+      "axiom_count": 3,
+      "confidence": "A",
+      "conditional": true
+    },
+    "metamodel": {
+      "description": "Metamodelo e estrutura do ecossistema",
+      "axiom_count": 3,
+      "confidence": "A",
+      "metadata": true
+    }
+  },
+  "summary": {
+    "total_axioms": 13,
+    "classical_axioms": 7,
+    "i_framework_axioms": 3,
+    "metamodel_axioms": 3,
+    "by_confidence": {
+      "A": 13
+    },
+    "conditional_axioms": 3
+  }
+}

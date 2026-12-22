@@ -1,0 +1,70 @@
+{
+  "schema": "axiomatic.theorem-catalog.v1",
+  "classes": {
+    "numerical": "Signature coordinates in Depth={0,.25,.50,.75,1}; binary support; weighted distance; Jaccard support similarity",
+    "operators": [
+      "RealizationOperator R",
+      "UniformizationOperator N",
+      "GlobalizationOperator C",
+      "EndpointBridge B",
+      "PreservationOperator P",
+      "InvarianceOperator I"
+    ],
+    "operations": [
+      "realize/project",
+      "choose",
+      "closeGlobal",
+      "bridge",
+      "preserves",
+      "invariant",
+      "support/intersection/union",
+      "distanceSq10",
+      "transferCandidate"
+    ]
+  },
+  "proved_in_framework": [
+    "distanceSq10(s,s)=0",
+    "R operator implies generic realizability closure",
+    "N operator implies existence of one selector F satisfying all indexed obligations",
+    "C operator implies Global from certified local family",
+    "B operator closes endpoint once its premises are supplied",
+    "P operator preserves the required predicate",
+    "I operator preserves the required observable exactly",
+    "missing source evidence blocks transferCandidate",
+    "repair event requires ancestry + domain intersection + subsequent GREEN"
+  ],
+  "conditional_research_claims": [
+    {
+      "id": "R-TRANSFER",
+      "form": "If a domain-specific RealizationOperator is constructed and its target assumptions are verified, the R-gap is closed for that instantiation.",
+      "status": "DERIVABLE_IF_OPERATOR_EXISTS"
+    },
+    {
+      "id": "N-TRANSFER",
+      "form": "If a domain-specific UniformizationOperator exists, pointwise obligations can be represented by one certified selector.",
+      "status": "DERIVABLE_IF_OPERATOR_EXISTS"
+    },
+    {
+      "id": "C-TRANSFER",
+      "form": "If a domain-specific GlobalizationOperator exists, certified local/finite data closes the selected Global proposition.",
+      "status": "DERIVABLE_IF_OPERATOR_EXISTS"
+    },
+    {
+      "id": "RNC-PIPELINE",
+      "form": "A composed R→N→C→B pipeline is a candidate architecture for problems whose obligations occur in that dependency order.",
+      "status": "RESEARCH_CLAIM"
+    },
+    {
+      "id": "GRAPH-TRANSFER",
+      "form": "Transfer should require matching gap order/dependencies, not only set similarity.",
+      "status": "RESEARCH_CLAIM"
+    }
+  ],
+  "prohibited_upgrades": [
+    "signature similarity => theorem equivalence",
+    "shared R/N/C => same mathematical proof",
+    "operator interface definition => operator existence",
+    "workflow failure => mathematical falsification",
+    "framework GREEN => Millennium/open problem solved"
+  ]
+}
