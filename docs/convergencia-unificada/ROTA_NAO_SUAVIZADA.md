@@ -42,10 +42,31 @@ periódica `ē` (Franel + `J₂`) mais Abel (`ATK.ResiduoMoebius.cauda_abel`), m
 | 100 | 3·10⁶ | 0,178475 ± 1e−6 | 0,8219 |
 | 300 | 10⁷ | 0,11687 ± 1,2e−5 | [0,6665; 0,6667] |
 | 1000 | 2·10⁷ | 0,08129 ± 1,6e−4 | [0,5605; 0,5626] |
-| 3000 | 4·10⁷ | 0,0610 ± 2,0e−3 | [0,4731; 0,5044] |
+| 3000 | 4·10⁷ | 0,061040 ± 6e−6 | 0,4887 |
+| 5000 | 4·10⁷ | 0,05433 ± 4e−5 | [0,4624; 0,4630] |
+| 10000 | 6·10⁷ | 0,04688 ± 2,2e−4 | [0,4298; 0,4337] |
+
+(Reexecução de 22/12, 21:45: cumsum em precisão estendida e erro de arredondamento somado termo a termo;
+os raios de N ≤ 3000 caíram.)
 
 `‖r_N‖²` é cota superior de `D_N` (com a lacuna `‖r‖² = integral` já registrada). A distância cai em
-toda a faixa; `‖r_N‖²·ln N` ainda decresce em `N = 3000`, sem estabilizar. A constante prevista por
+toda a faixa; `‖r_N‖²·ln N` ainda decresce em `N = 10⁴` (0,43), sem estabilizar. Entre `N = 10³` e `10⁴`,
+`‖r_N‖²` cai como `(ln N)^{−1,9}`, mais rápido que `1/ln N`; isso é compatível com o piso de Burnol
+(`D_N ≳ Σ 1/|ρ|²/ln N`, mesma constante 0,0462) porque os valores ainda estão cerca de 9 vezes acima dele. A constante prevista por
 Bettin–Conrey–Farmer para esta escolha (sob RH e uma conjectura sobre somas de `1/|ζ'(ρ)|²`) é
 `2 + γ − ln 4π ≈ 0,046`; os valores observados estão acima dela, e os termos de ordem `1/ln² N`
 explicam a diferença só se a queda continuar. Estado: CONVERGING (observado); não fecha w_RH.
+
+## 3. Integral → série no kernel (`ATK.ResiduoPontual`)
+
+Fecha a lacuna `‖R_N‖² = W_N` registrada em `SETA_DN_E_RESIDUO_MOEBIUS.md`:
+
+* `residuo_maior_que_um`: `r(t) = 0` para `t > 1` (`Σ cB_k/(k+1) = 0`, `soma_cB_div`).
+* `residuo_no_intervalo`: `r(t) = B_N(m)` para `1/(m+1) < t ≤ 1/m`.
+* `B_cota`: `|B_N(m)| ≤ 1 + N + N·|A_N|`; `integrableOn_r_sq`: `r²` integrável em `(0, 1]`.
+* `residualSq_serie`: `residualSq N cB = Σ_{m≥1} B_N(m)²·(1/m − 1/(m+1))` (soma das integrais em
+  `(1/(m+1), 1/m]`, `MeasureTheory.integral_iUnion`).
+* `DN_le_serie`: `D_N ≤ Σ_{m≥1} B_N(m)²/(m(m+1)) = W_N` (os termos `m < N` são nulos por `B_nulo_abaixo`).
+
+Estado: CLOSED_MATH (3 axiomas padrão). O intervalo certificado de `W_N` é, portanto, cota superior
+certificada de `D_N` para o resíduo corrigido; para o suavizado a mesma redução ainda não está no kernel.
