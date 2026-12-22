@@ -1,0 +1,32 @@
+name: Terminal exhaustive Lake build
+on:
+  workflow_dispatch:
+  push:
+    branches: [mathlib-residual-frontier-20261221]
+    paths:
+      - 'atk-kernel/**'
+      - '.github/workflows/terminal-exhaustive-build.yml'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare pinned dependencies
+        working-directory: atk-kernel
+        run: lake exe cache get
+      - name: Compile every module
+        working-directory: atk-kernel
+        env:
+          CLEAN_BUILD: '1'
+        run: bash scripts/build_all_lean.sh
+      - name: Preserve audit logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: terminal-build-audit
+          path: atk-kernel/audit-build/
