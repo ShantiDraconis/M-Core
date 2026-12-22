@@ -1,0 +1,42 @@
+schema: BSD_NORMALIZATION_REGISTRY_V1
+scientific_status: AUDIT_INFRASTRUCTURE
+required_curve_record:
+  - label
+  - global_minimal_model
+  - model_source
+  - conductor
+  - neron_differential
+  - period_convention
+  - omega_value
+  - omega_provenance
+  - mw_generators
+  - generator_source
+  - subgroup_index
+  - height_pairing_convention
+  - height_matrix
+  - regulator_value
+  - regulator_provenance
+  - torsion_structure
+  - tamagawa_by_prime
+  - manin_constant_status
+  - sha_status
+  - sha_provenance
+  - analytic_rank_status
+  - algebraic_rank_status
+  - leading_coefficient_interval
+  - computation_software_and_version
+provenance_classes: [PROVED_FORMAL, PROVED_EXTERNAL, EXTERNAL_CONDITIONAL, CERTIFIED_INTERVAL, CERTIFIED_ARITHMETIC, NUMERICAL_EVIDENCE, BSD_DERIVED, EXTERNAL_UNREFEREED, UNKNOWN]
+rules:
+  - "Every numeric invariant carries its convention and provenance."
+  - "Changing a convention creates a new record/version; it does not silently overwrite the old value."
+  - "A diagnostic scaling ratio does not identify which invariant changed."
+  - "Normalization action has nontrivial kernel and is not treated as faithful."
+  - "BSD_DERIVED Sha is forbidden as independent evidence in CounterexampleGate."
+  - "Rank disagreement blocks evaluation of the rank-conditioned leading residual."
+known_reconstruction_targets:
+  37a1:
+    state: REBUILD_FROM_PRIMARY_OR_DATABASE_SOURCES
+    blockers: [certify_period_convention, independently_recompute_leading_coefficient, cross_check_regulator_and_generators]
+  389a1:
+    state: REBUILD_FROM_PRIMARY_OR_DATABASE_SOURCES
+    blockers: [resolve_previous_regulator_height_matrix_mismatch, certify_generators_and_subgroup_index, independently_recompute_leading_coefficient]

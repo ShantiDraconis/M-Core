@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "route_id": "PLECTIC_BSD_ROUTE",
+  "role": "research_route_registry",
+  "status": "OPEN_BRIDGE",
+  "claim_policy": "This registry records a candidate conditional route toward BSD. It does not assert that the route is established, that the proposed universal cycle exists, or that BSD is proved.",
+  "target": "elliptic_curves_over_Q",
+  "nodes": [
+    {
+      "id": "PLECTIC_CONSTRUCTION",
+      "status": "OPEN_BRIDGE",
+      "proposed_object": "For each E/Q and r >= 0, construct a precisely specified plectic codimension-r arithmetic cycle Z_r(E) in an appropriate Shimura-type geometric setting.",
+      "audit_note": "The universal Z_r formulation is a project research specification, not currently registered as a theorem of Nekovar-Scholl. Existing plectic literature motivates the route but does not by itself discharge this node."
+    },
+    {
+      "id": "ARITHMETIC_HEIGHT_IDENTITY",
+      "status": "OPEN_BRIDGE",
+      "target_statement": "L^(r)(E,1)/r! equals an explicit normalization constant times an arithmetic height pairing of Z_r(E).",
+      "dependencies": ["PLECTIC_CONSTRUCTION"],
+      "audit_note": "Relative trace formula, local comparison, and arithmetic fundamental-lemma-type inputs must be stated separately and their exact proven/conjectural scope audited."
+    },
+    {
+      "id": "PLECTIC_NONVANISHING",
+      "status": "OPEN_BRIDGE",
+      "target_statement": "A non-vanishing criterion for the plectic cycle/projection sufficient for the later arithmetic rank bridge.",
+      "dependencies": ["PLECTIC_CONSTRUCTION"],
+      "audit_note": "Do not encode ord_{s=1} L(E,s) = rank E(Q) into this node or into the definition of Z_r. Positivity/nondegeneracy assumptions require independent justification."
+    },
+    {
+      "id": "PLECTIC_TO_RANK_BRIDGE",
+      "status": "OPEN_BRIDGE",
+      "dependencies": ["PLECTIC_NONVANISHING"],
+      "target_statement": "Derive the BSD rank equality without assuming BSD rank, an equivalent Bloch-Kato statement, or an equivalent non-vanishing statement as an undeclared hypothesis.",
+      "does_not_follow_merely_from": ["MORDELL_WEIL_Q", "TATE_DUALITY"]
+    },
+    {
+      "id": "PLECTIC_TO_LEADING_BRIDGE",
+      "status": "OPEN_BRIDGE",
+      "dependencies": ["ARITHMETIC_HEIGHT_IDENTITY", "PLECTIC_TO_RANK_BRIDGE"],
+      "target_statement": "Identify the height/local factors with the normalized BSD arithmetic invariant independently of the BSD formula itself."
+    },
+    {
+      "id": "SHA_FINITENESS_FROM_ROUTE",
+      "status": "OPEN_BRIDGE",
+      "dependencies": ["PLECTIC_TO_LEADING_BRIDGE"],
+      "target_statement": "Establish finiteness of Sha by an independent arithmetic argument sufficient to interpret |Sha| as a finite cardinality.",
+      "circularity_firewall": "A finite positive real produced by a formula may not be defined or reinterpreted as |Sha| and then used to prove Sha finite."
+    },
+    {
+      "id": "BSD_FULL_FROM_PLECTIC_ROUTE",
+      "status": "CONDITIONAL",
+      "dependencies": ["PLECTIC_TO_RANK_BRIDGE", "PLECTIC_TO_LEADING_BRIDGE", "SHA_FINITENESS_FROM_ROUTE"],
+      "target_statement": "Full BSD follows only after every preceding open bridge required by the chosen normalization is genuinely discharged."
+    }
+  ],
+  "dependency_chain": [
+    "PLECTIC_CONSTRUCTION",
+    "ARITHMETIC_HEIGHT_IDENTITY",
+    "PLECTIC_NONVANISHING",
+    "PLECTIC_TO_RANK_BRIDGE",
+    "PLECTIC_TO_LEADING_BRIDGE",
+    "SHA_FINITENESS_FROM_ROUTE",
+    "BSD_FULL_FROM_PLECTIC_ROUTE"
+  ],
+  "external_inputs_to_audit": [
+    "modularity_for_elliptic_curves_over_Q",
+    "Mordell-Weil",
+    "Gross-Zagier_and_Kolyvagin_rank_one_scope",
+    "Cassels-Tate_pairing_and_exact_finiteness_hypotheses",
+    "Jacquet-Rallis_relative_trace_formula_exact_variant",
+    "fundamental_lemma_versus_arithmetic_fundamental_lemma_exact_variants",
+    "Nekovar-Scholl_plectic_conjectures_exact_statement_and_scope",
+    "arithmetic_Gan-Gross-Prasad_exact_variant"
+  ],
+  "mandatory_firewalls": {
+    "BSD_PROVED": false,
+    "RANK_BRIDGE_PROVED": false,
+    "LEADING_BRIDGE_PROVED": false,
+    "OPEN_MATH_USED_AS_PROOF": false
+  },
+  "promotion_rule": "Any result depending on an OPEN_BRIDGE remains CONDITIONAL. No node may be promoted by textual similarity, naming, numerical consistency, or by assuming a statement equivalent to its target.",
+  "next_audit_target": "PLECTIC_CONSTRUCTION"
+}

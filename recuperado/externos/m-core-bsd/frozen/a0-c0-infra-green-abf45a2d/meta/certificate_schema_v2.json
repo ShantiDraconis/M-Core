@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "required_top_level": ["stage","audit_status","mathematical_status","bsd_proved","open_mathematical_nodes","evidence_complete","independent_reproduction"],
+  "audit_status_values": ["GREEN","RED","PARTIAL","PENDING"],
+  "mathematical_status_values": ["INTERNAL_PROVED","EXTERNAL_PROVED","EXTERNAL_OPEN","CONDITIONAL","ABSENT","NOT_APPLICABLE"],
+  "rules": [
+    "audit_status and mathematical_status are independent and MUST be rendered side by side in every executive summary.",
+    "audit_status GREEN MUST NOT imply mathematical_status INTERNAL_PROVED.",
+    "bsd_proved=true is forbidden while BSD_RANK, BSD_REFINED, or SHA_FINITENESS_GENERAL is open in the transitive trust closure.",
+    "independent reproduction is never inferred from CI or a second proof assistant; it requires an explicitly identified independent human/group review record.",
+    "missing evidence makes a subgate PARTIAL, never GREEN."
+  ],
+  "binding_open_nodes": ["BSD_RANK","BSD_REFINED","SHA_FINITENESS_GENERAL"],
+  "evidence_reference_schema": {
+    "required": ["commit_sha","path","artifact_hash"],
+    "optional": ["run_id","job_id","output_path","external_reference","reviewer"]
+  },
+  "c0_subgate_schema": {
+    "required_evidence_classes": ["statement","dependencies","mathematical_status","formalization_status","adversarial_test"],
+    "green_condition": "all five evidence classes contain resolvable evidence references"
+  },
+  "independent_reproduction_schema": {
+    "status_values": ["PENDING","COMPLETE","FAILED"],
+    "required_for_complete": ["independent_reviewer_or_group","statement_review","check_reproduction","print_axioms_reproduction","signed_or_persistent_review_record"]
+  }
+}
