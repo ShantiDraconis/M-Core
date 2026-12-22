@@ -338,6 +338,7 @@ import ATK.TransversalSaturation
 import ATK.TruncamentoCauda
 import ATK.CertificadosZeta
 import ATK.ZeroInfinito
+import ATK.VarreduraHipoteses
 import ATK.EsferaInversao
 import ATK.QuebraNaoRH
 import ATK.ZerosTruncados
