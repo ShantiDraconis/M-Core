@@ -1,5 +1,5 @@
 FROM debian:bookworm-slim
-RUN apt-get update && apt-get install -y --no-install-recommends bash curl ca-certificates git zstd build-essential && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends bash curl ca-certificates git zstd build-essential python3 && rm -rf /var/lib/apt/lists/*
 ENV ELAN_HOME=/opt/elan
 ENV PATH=/opt/elan/bin:$PATH
 WORKDIR /src
@@ -7,7 +7,7 @@ COPY atk-kernel/lean-toolchain /tmp/kernel-toolchain
 RUN curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan.sh && sh /tmp/elan.sh -y --default-toolchain none && elan toolchain install "$(cat /tmp/kernel-toolchain)"
 COPY atk-kernel /src/atk-kernel
 WORKDIR /src/atk-kernel
-RUN lake exe cache get
+RUN lean --version && lake --version && python3 --version && lake exe cache get
 RUN lake build ATK.XiTP
 RUN printf 'import ATK.XiTP\n#print axioms ATK.XiTP.contiguous_minor_three_polynomial\n#print axioms ATK.XiTP.minor_three_pos_of_gap\n#print axioms ATK.XiTP.minor_three_square_identity\n#print axioms ATK.XiTP.minor_three_nonneg_iff\n#print axioms ATK.XiTP.minor_ratio_deficit_identity\n#print axioms ATK.XiTP.minor_ratio_deficit_iff\n#print axioms ATK.XiTP.toeplitz_three_full_expansion\n#print axioms ATK.XiTP.toeplitz_three_full_nonneg\n#print axioms ATK.XiTP.toeplitz_three_normalized_identity\n#print axioms ATK.XiTP.toeplitz_three_normalized_nonneg_iff\n#print axioms ATK.XiTP.toeplitz_three_matrix_det\n#print axioms ATK.XiTP.toeplitz_three_matrix_nonneg\n#print axioms ATK.XiTP.toeplitz_three_condensation\n#print axioms ATK.XiTP.toeplitz_three_condensation_iff\n#print axioms ATK.XiTP.logconcavity_not_sufficient_three\n#print axioms ATK.XiTP.strict_logconcavity_not_sufficient_three\n#print axioms ATK.XiTP.toeplitz_three_strong_gap_pos\n' > AuditXiTP.lean && lake env lean AuditXiTP.lean > /tmp/xi-axioms.log && cat /tmp/xi-axioms.log && ! grep -q sorryAx /tmp/xi-axioms.log
 RUN lake build ATK.ClosureLinks
@@ -35,5 +35,5 @@ RUN (printf 'import Mathlib\n#check @Hyperreal.epsilon_pos\n#check @Hyperreal.ep
 RUN lake build ATK.TerminalWitnesses && lake env lean ATK/TerminalWitnesses.lean > /tmp/terminal-witnesses.log 2>&1 && ! grep -q sorryAx /tmp/terminal-witnesses.log
 RUN lake build ATK.ZeroInfinityDuality && lake env lean ATK/ZeroInfinityDuality.lean > /tmp/zero-infinity-duality.log 2>&1 && ! grep -q sorryAx /tmp/zero-infinity-duality.log
 RUN lake build ATK.CompressionFoundation && lake env lean ATK/CompressionFoundation.lean > /tmp/compression-foundation.log 2>&1 && ! grep -q sorryAx /tmp/compression-foundation.log
-RUN lake build ATK.TerminalFoundation && lake env lean ATK/TerminalFoundation.lean > /tmp/terminal-foundation.log 2>&1 && ! grep -q sorryAx /tmp/terminal-foundation.log
+RUN lake build ATK.TerminalFoundation && lake env lean ATK/TerminalFoundation.lean > /tmp/terminal-foundation.log 2>&1 && cat /tmp/terminal-foundation.log && ! grep -q sorryAx /tmp/terminal-foundation.log
 CMD ["cat", "/tmp/terminal-foundation.log", "/tmp/compression-foundation.log", "/tmp/zero-infinity-duality.log", "/tmp/terminal-witnesses.log", "/tmp/xi-axioms.log", "/tmp/closure-axioms.log", "/tmp/polarity-axioms.log", "/tmp/residual-axioms.log", "/tmp/universal-resolution-axioms.log", "/tmp/residuos-axioms.log", "/tmp/conflict-axioms.log", "/tmp/evidencia-axioms.log", "/tmp/spectral-axioms.log", "/tmp/spectral-limit-axioms.log", "/tmp/obstrucoes-axioms.log", "/tmp/obstrucoes-nsym-axioms.log", "/tmp/residuo-ym-axioms.log", "/tmp/ponte-ns-axioms.log", "/tmp/sonda-mc04.log", "/tmp/cadeia-axioms.log"]
