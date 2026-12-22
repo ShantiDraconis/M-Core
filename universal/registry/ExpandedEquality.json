@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repo": "ShantiDraconis/M-Core",
+    "branch": "universal-lake-build",
+    "commit_sha": "97821d763fee53f321d5215478225a977bf9bbdf",
+    "blob_sha": "a6723b55e745a691e137474f3068edc9125c5b75",
+    "arquivo": "universal/ExpandedEquality.lean"
+  },
+  "imports": [
+    {
+      "linha": 1,
+      "text": "import ContextualEquality"
+    }
+  ],
+  "records": [
+    {
+      "linha": 3,
+      "header": "inductive Closure {A : Type} (R : A → A → Prop) : A → A → Prop where"
+    },
+    {
+      "linha": 8,
+      "header": "theorem minimal {A : Type} {R S : A → A → Prop}"
+    },
+    {
+      "linha": 19,
+      "header": "inductive Endpoint where"
+    },
+    {
+      "linha": 23,
+      "header": "def invert : Endpoint → Endpoint"
+    },
+    {
+      "linha": 26,
+      "header": "def orbitEdge (a b : Endpoint) : Prop := invert a = b"
+    },
+    {
+      "linha": 27,
+      "header": "theorem inversion_involutive (a : Endpoint) : invert (invert a) = a := by"
+    },
+    {
+      "linha": 29,
+      "header": "theorem zero_infinity_orbit : Closure orbitEdge .zero .infinity :="
+    },
+    {
+      "linha": 31,
+      "header": "theorem endpoints_distinct : Endpoint.zero ≠ Endpoint.infinity := by decide"
+    }
+  ],
+  "record_count": 8,
+  "mode": "LEXICAL_HEADERS_NOT_ELABORATED",
+  "kernel_status": "NOT_EXECUTED"
+}

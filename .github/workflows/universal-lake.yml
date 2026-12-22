@@ -1,0 +1,64 @@
+name: Universal Lake
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Lean build target
+        type: choice
+        options:
+          - Rosetta
+          - RosettaTransport
+          - full
+        default: Rosetta
+permissions:
+  contents: read
+concurrency:
+  group: universal-lake-${{ github.sha }}-${{ inputs.target }}
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/universal-lake-build'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: universal
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: universal
+          build: false
+          test: false
+          lint: false
+      - name: Compile selected target
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          set -euo pipefail
+          mkdir -p state
+          exec > >(tee state/ci-build.log) 2>&1
+          git rev-parse HEAD
+          lean --version
+          lake --version
+          sha256sum lean-toolchain lake-manifest.json
+          if [ "$TARGET" = full ]; then
+            lake build
+            lake exe shantidraconis validate-index
+            python3 audit-axioms.py
+          else
+            lake build "$TARGET"
+            printf 'import %s\n#print axioms Rosetta.identity_injective\n#print axioms Rosetta.numeral_equivalence\n' "$TARGET" > state/CI_Audit.lean
+            if [ "$TARGET" = RosettaTransport ]; then
+              printf '#print axioms Rosetta.transport_comp\n#print axioms Rosetta.fundamental_distinct\n' >> state/CI_Audit.lean
+            fi
+            lake env lean state/CI_Audit.lean
+          fi
+          git diff --exit-code -- lake-manifest.json lean-toolchain
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: universal-${{ github.sha }}-${{ inputs.target }}
+          path: universal/state/
+          retention-days: 3

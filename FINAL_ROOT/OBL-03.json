@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "id": "OBL-03",
+    "schema_version": "FINAL_ROOT-1",
+    "tipo": "OBRIGACAO",
+    "status": "HISTORICAL_CERTIFICATE_RECOVERED",
+    "created_commit": "RESOLVE_FROM_GIT_CREATION_HISTORY",
+    "created_hash": "RESOLVE_FROM_CREATION_COMMIT_TREE",
+    "ultima_atualizacao": "2026-12-15",
+    "responsavel": {
+      "path": "FINAL_ROOT.json",
+      "commit": "8e17541fb6e09c639217c1dad005daa0c977be15",
+      "blob": "f5647572a955d066ceb310219eb36a77db8dfe45"
+    }
+  },
+  "obrigacao": {
+    "nome": "NS-B3",
+    "enunciado_exato": "NS.ponteB3 ATK.LigacaoNS.modeloNS",
+    "fonte_original": {
+      "path": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+      "commit": "c29e19de5fed393d198c08771378de040d9bd86b",
+      "blob": "7742d094629eb748f0fe6d3938c65f879f207377"
+    },
+    "fidelidade_lp12": "TO_RECOVER"
+  },
+  "premissas": [
+    {
+      "id": "OBL-03-P01",
+      "status": "HISTORICAL_TYPE_AND_AXIOM_AUDIT_PASS",
+      "fonte": {
+        "path": "docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json",
+        "commit": "353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43",
+        "blob": "1e07e3abdd5ce3aa3462554f769c5747fe2caf56"
+      },
+      "scope": "Closed term at exact historical revision"
+    },
+    {
+      "id": "OBL-03-P02",
+      "status": "CURRENT_DEPENDENCY_REUSE_PENDING",
+      "fonte": {
+        "path": "docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json",
+        "commit": "353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43",
+        "blob": "1e07e3abdd5ce3aa3462554f769c5747fe2caf56"
+      },
+      "scope": "Compare complete dependency closure and toolchain before promotion"
+    }
+  ],
+  "cadeia_certificada": {
+    "commit": "976198e0b42d1e9ec7c6fb1fb364dc777adfdc53",
+    "hash": "f33c167c6b2ae643a7c98a57d6dc65b70bdf2c30",
+    "arquivo_origem": "atk-kernel/ATK/NSCriterio.lean",
+    "linha": 228,
+    "declaracao": "ATK.NSCriterio.criterio",
+    "print_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "certificate": {
+      "path": "docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json",
+      "commit": "353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43",
+      "blob": "1e07e3abdd5ce3aa3462554f769c5747fe2caf56"
+    },
+    "status": "CERTIFIED_AT_HISTORICAL_PIN_CURRENT_REUSE_PENDING",
+    "scope": "Bridge B3 only",
+    "dependency_manifest": "See certificate obligations.nsB3"
+  },
+  "candidato_historico": {
+    "candidate": "ATK.ObligationsClosed.B3",
+    "source": "atk-kernel/ATK/ObligationsClosed.lean",
+    "blob": "d10b8a1817f55e7f94970795e6725a7ad292c6c0",
+    "historical_certificate": "ATK.NSCriterio.criterio",
+    "classification": "HISTORICAL_BRIDGE_CANDIDATE",
+    "source_commit": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+    "current_kernel_audit": "NOT_EXECUTED"
+  },
+  "dependencias": {
+    "descarrega": [],
+    "depende_de": [],
+    "composicao_condicional": null
+  },
+  "gate": {
+    "path": "Audit/TERMINAL_OBLIGATION_GATE.json",
+    "commit": "8e17541fb6e09c639217c1dad005daa0c977be15",
+    "blob": "5898841eff20aa0fde65d11c80e4a264ccabcca4"
+  },
+  "descarregada": false,
+  "historico": [
+    {
+      "acao": "Registro inicial; proveniencia da criacao no Git",
+      "base_commit": "8e17541fb6e09c639217c1dad005daa0c977be15"
+    },
+    {
+      "acao": "Recovered exact typed bridge certificate without re-running kernel",
+      "base_commit": "353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43"
+    }
+  ],
+  "identidade": {
+    "id": "OBL-03",
+    "tipo": "OBL",
+    "titulo": "NS-B3",
+    "caminho_canonico": "FINAL_ROOT/OBL-03.json",
+    "alias": []
+  },
+  "tipo_terminal_recuperado": "NS.ponteB3 ATK.LigacaoNS.modeloNS",
+  "assinatura_textual_recuperada": true,
+  "fontes": [
+    {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "universal-lake-build",
+      "commit_sha": "58e56bfd1c1dfb123607f9864cc35315838aa759",
+      "blob_sha": "7742d094629eb748f0fe6d3938c65f879f207377",
+      "arquivo_origem": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+      "linha": 1
+    },
+    {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "universal-lake-build",
+      "commit_sha": "58e56bfd1c1dfb123607f9864cc35315838aa759",
+      "blob_sha": "3f95c2eafd1f2c9a8a3791fb99eef8ef34613139",
+      "arquivo_origem": "Audit/TERMINAL_OBLIGATION_GATE.json",
+      "linha": 67
+    }
+  ],
+  "reconciliacao_terminal": {
+    "campo": "nsB3",
+    "classe": "BRIDGE",
+    "tipo_exato": "NS.ponteB3 ATK.LigacaoNS.modeloNS",
+    "controles_pendentes": [
+      "provenance_verified",
+      "signature_elaborated",
+      "inhabitant_found",
+      "semantic_fidelity_verified",
+      "premises_discharged",
+      "transitive_axioms_verified",
+      "circularity_excluded",
+      "dependency_closure_verified",
+      "reproducible_build_verified",
+      "certificate_verified"
+    ],
+    "gate_declarado": false,
+    "kernel_reexecutado": false
+  },
+  "certificado_terminal_historico": {
+    "id": "CERT-TERM-03",
+    "path": "FINAL_ROOT/CERT-TERM-03.json",
+    "status": "CERTIFIED_AT_HISTORICAL_PIN_CURRENT_REUSE_PENDING",
+    "current_kernel_verified": false
+  },
+  "testemunha_terminal": {
+    "candidato_id": "WIT-TERM-03",
+    "certificado_historico_id": "CERT-TERM-03",
+    "current_terminal_verified": false
+  },
+  "source_pointers": [
+    {
+      "id": "OBL-03",
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "TO_RECOVER",
+      "commit": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+      "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+      "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+      "linha": 59,
+      "trecho_exato": "  nsB3 : NS.ponteB3 ATK.LigacaoNS.modeloNS"
+    },
+    {
+      "id": "OBL-03",
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "58e56bfd1c1dfb123607f9864cc35315838aa759",
+      "blob": "3f95c2eafd1f2c9a8a3791fb99eef8ef34613139",
+      "arquivo": "Audit/TERMINAL_OBLIGATION_GATE.json",
+      "linha": 67,
+      "trecho_exato": "      \"field\": \"nsB3\","
+    }
+  ],
+  "canonical_links": {
+    "signature": {
+      "id": "SIG-TERM-03",
+      "path": "FINAL_ROOT/SIG-TERM-03.json"
+    },
+    "certificate": {
+      "id": "CERT-TERM-03",
+      "path": "FINAL_ROOT/CERT-TERM-03.json"
+    },
+    "witness": {
+      "id": "WIT-TERM-03",
+      "path": "FINAL_ROOT/WIT-TERM-03.json"
+    }
+  }
+}

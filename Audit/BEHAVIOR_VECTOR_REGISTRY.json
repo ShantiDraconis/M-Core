@@ -1,0 +1,793 @@
+{
+  "schema_version": 1,
+  "source": {
+    "path": "docs/SD001_PRECISION_VECTOR_INDEX.json",
+    "commit": "2de596cfcd0811306d746b1f2ad0afc006587be1",
+    "blob": "610cd951136af8da39d8eec0fad3daa99ddd27a4",
+    "status": "SOURCE_RECOVERED",
+    "catalog": {
+      "policy": "No rounded, truncated or underflowed zero is accepted as exact zero without proof. Preserve exact source or certified enclosure; if unavailable mark unknown.",
+      "tolerances": [
+        0,
+        "1e-3",
+        "1e-6",
+        "1e-9",
+        "1e-12",
+        "1e-16",
+        "1e-32",
+        "1e-64",
+        "1e-128",
+        "1e-256",
+        "1e-512",
+        "1e-1024",
+        "epsilon->0+"
+      ],
+      "vectors": {
+        "algebraic": [
+          "scalar",
+          "integer",
+          "rational",
+          "real",
+          "complex",
+          "Boolean",
+          "modular",
+          "polynomial",
+          "coefficient",
+          "basis",
+          "coordinate",
+          "zero"
+        ],
+        "geometric": [
+          "position",
+          "direction",
+          "unit",
+          "normal",
+          "tangent",
+          "gradient",
+          "curvature",
+          "covariant",
+          "contravariant",
+          "tensor components"
+        ],
+        "analytic": [
+          "residual",
+          "error",
+          "limit",
+          "sequence",
+          "derivative",
+          "integral",
+          "Fourier coefficients",
+          "spectral coefficients",
+          "eigenvector",
+          "energy",
+          "vorticity",
+          "Mertens samples"
+        ],
+        "certification": [
+          "tolerance",
+          "interval enclosure",
+          "rounding error",
+          "truncation error",
+          "underflow flag",
+          "exactness witness",
+          "axiom audit",
+          "dependency",
+          "obligation",
+          "certificate status",
+          "branch discriminator",
+          "normalized residual"
+        ],
+        "transport": [
+          "projection",
+          "orthogonal residual",
+          "kernel",
+          "image",
+          "inversion orbit",
+          "quotient representative",
+          "contraction",
+          "discrete gap",
+          "inverse bound",
+          "monotonicity"
+        ],
+        "problem": [
+          "RH arithmetic",
+          "Beal descent",
+          "NS enstrophy",
+          "PNP complexity",
+          "Hodge algebraicity",
+          "BSD rank difference",
+          "YM spectral gap"
+        ]
+      },
+      "vector_count": 63,
+      "record_fields": [
+        "original_value_or_expression",
+        "computed_value",
+        "error_bound",
+        "tolerance",
+        "interval",
+        "exact_zero_proof",
+        "branch",
+        "kernel_status"
+      ],
+      "closure": "exact proof or certified bound strictly below a proved positive discrete gap",
+      "status": "catalogue and policy; not kernel certified"
+    }
+  },
+  "states": {
+    "path": "atk-kernel/ATK/IndeterminacyStates.lean",
+    "commit": "d997af441e282e18e217687491d4c86a7fba4d5a",
+    "blob": "b6db6edbafb7a20f613d65275f13ceff3e4fcad2",
+    "data": {
+      "states": [
+        "zero",
+        "finito",
+        "maisInf",
+        "menosInf",
+        "oscila",
+        "indeterminado",
+        "foraDominio"
+      ],
+      "declarations": [
+        {
+          "name": "ATK.IndeterminacyStates.Estado7",
+          "kind": "inductive",
+          "line": 51,
+          "signature": "inductive Estado7\n  | zero\n  | finito\n  | maisInf\n  | menosInf\n  | oscila\n  | indeterminado\n  | foraDominio",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.Comporta",
+          "kind": "def",
+          "line": 68,
+          "signature": "def Comporta {α : Type*} (l : Filter α) (f : α → ℝ) : Estado7 → Prop\n  | zero => Tendsto f l (𝓝 0)\n  | finito => ∃ L : ℝ, L ≠ 0 ∧ Tendsto f l (𝓝 L)\n  | maisInf => Tendsto f l atTop\n  | menosInf => Tendsto f l atBot\n  | oscila => (¬ ∃ L, Tendsto f l (𝓝 L)) ∧ ¬ Tendsto f l atTop ∧ ¬ Tendsto f l atBot\n  | indeterminado => True\n  | foraDominio => False",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.eComportamento",
+          "kind": "def",
+          "line": 78,
+          "signature": "def eComportamento : Estado7 → Bool\n  | indeterminado => false\n  | foraDominio => false\n  | _ => true\n\n/-! ## Classificação -/\n\n/-- **Exaustiva**: toda função está em algum dos 5 comportamentos. -/",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.classificacao_exaustiva",
+          "kind": "theorem",
+          "line": 86,
+          "signature": "theorem classificacao_exaustiva {α : Type*} (l : Filter α) (f : α → ℝ) :\n    ∃ s, eComportamento s = true ∧ Comporta l f s := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.nao_zero_finito",
+          "kind": "theorem",
+          "line": 103,
+          "signature": "theorem nao_zero_finito (h1 : Comporta l f zero) (h2 : Comporta l f finito) : False := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.nao_lim_maisInf",
+          "kind": "theorem",
+          "line": 107,
+          "signature": "theorem nao_lim_maisInf {L : ℝ} (h1 : Tendsto f l (𝓝 L)) (h2 : Tendsto f l atTop) : False :=\n  h1.not_tendsto (disjoint_nhds_atTop L) h2\n\ntheorem nao_lim_menosInf {L : ℝ} (h1 : Tendsto f l (𝓝 L)) (h2 : Tendsto f l atBot) : False :=\n  h1.not_tendsto (disjoint_nhds_atBot L) h2\n\ntheorem nao_maisInf_menosInf (h1 : Tendsto f l atTop) (h2 : Tendsto f l atBot) : False :=\n  h1.not_tendsto Filter.disjoint_atTop_atBot h2",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.nao_lim_menosInf",
+          "kind": "theorem",
+          "line": 110,
+          "signature": "theorem nao_lim_menosInf {L : ℝ} (h1 : Tendsto f l (𝓝 L)) (h2 : Tendsto f l atBot) : False :=\n  h1.not_tendsto (disjoint_nhds_atBot L) h2\n\ntheorem nao_maisInf_menosInf (h1 : Tendsto f l atTop) (h2 : Tendsto f l atBot) : False :=\n  h1.not_tendsto Filter.disjoint_atTop_atBot h2\n\n/-- **Exclusiva**: em filtro não trivial, uma função está em no máximo um comportamento. -/\ntheorem classificacao_exclusiva {s r : Estado7} (hs : eComportamento s = true)",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.nao_maisInf_menosInf",
+          "kind": "theorem",
+          "line": 113,
+          "signature": "theorem nao_maisInf_menosInf (h1 : Tendsto f l atTop) (h2 : Tendsto f l atBot) : False :=\n  h1.not_tendsto Filter.disjoint_atTop_atBot h2\n\n/-- **Exclusiva**: em filtro não trivial, uma função está em no máximo um comportamento. -/\ntheorem classificacao_exclusiva {s r : Estado7} (hs : eComportamento s = true)\n    (hr : eComportamento r = true) (h1 : Comporta l f s) (h2 : Comporta l f r) : s = r := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.classificacao_exclusiva",
+          "kind": "theorem",
+          "line": 117,
+          "signature": "theorem classificacao_exclusiva {s r : Estado7} (hs : eComportamento s = true)\n    (hr : eComportamento r = true) (h1 : Comporta l f s) (h2 : Comporta l f r) : s = r := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.comporta_congr",
+          "kind": "theorem",
+          "line": 148,
+          "signature": "theorem comporta_congr {α : Type*} {l : Filter α} {f g : α → ℝ} (h : f =ᶠ[l] g) {s : Estado7}\n    (hf : Comporta l f s) : Comporta l g s := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.refina",
+          "kind": "def",
+          "line": 164,
+          "signature": "def refina : Estado7 → Estado7 → Bool\n  | indeterminado, _ => true\n  | s, r => decide (s = r)\n\ntheorem refina_refl : ∀ s, refina s s = true := by decide",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.refina_refl",
+          "kind": "theorem",
+          "line": 168,
+          "signature": "theorem refina_refl : ∀ s, refina s s = true := by decide",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.refina_antisymm",
+          "kind": "theorem",
+          "line": 169,
+          "signature": "theorem refina_antisymm : ∀ s r, refina s r = true → refina r s = true → s = r := by decide",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.refina_trans",
+          "kind": "theorem",
+          "line": 170,
+          "signature": "theorem refina_trans : ∀ s r u, refina s r = true → refina r u = true → refina s u = true := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.indeterminado_minimo",
+          "kind": "theorem",
+          "line": 172,
+          "signature": "theorem indeterminado_minimo : ∀ s, refina indeterminado s = true := by decide",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.comporta_de_refina",
+          "kind": "theorem",
+          "line": 175,
+          "signature": "theorem comporta_de_refina {α : Type*} {l : Filter α} {f : α → ℝ} {s r : Estado7}\n    (hsr : refina s r = true) (h : Comporta l f r) : Comporta l f s := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.mulTab",
+          "kind": "def",
+          "line": 182,
+          "signature": "def mulTab : Estado7 → Estado7 → Estado7\n  | foraDominio, _ => foraDominio\n  | _, foraDominio => foraDominio\n  | zero, zero => zero\n  | zero, finito => zero\n  | finito, zero => zero\n  | finito, finito => finito\n  | maisInf, maisInf => maisInf",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.divTab",
+          "kind": "def",
+          "line": 196,
+          "signature": "def divTab : Estado7 → Estado7 → Estado7\n  | foraDominio, _ => foraDominio\n  | _, foraDominio => foraDominio\n  | zero, finito => zero\n  | finito, finito => finito\n  | zero, maisInf => zero\n  | zero, menosInf => zero\n  | finito, maisInf => zero",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.formas_indeterminadas",
+          "kind": "theorem",
+          "line": 208,
+          "signature": "theorem formas_indeterminadas :\n    mulTab zero maisInf = indeterminado ∧ divTab zero zero = indeterminado ∧\n      divTab maisInf maisInf = indeterminado := ⟨rfl, rfl, rfl⟩\n\n/-- **Correção do produto**: o estado da tabela vale para qualquer par de funções. -/\ntheorem mulTab_correta {α : Type*} {l : Filter α} {f g : α → ℝ} {s r : Estado7}\n    (hf : Comporta l f s) (hg : Comporta l g r) :\n    Comporta l (fun x => f x * g x) (mulTab s r) := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.mulTab_correta",
+          "kind": "theorem",
+          "line": 213,
+          "signature": "theorem mulTab_correta {α : Type*} {l : Filter α} {f g : α → ℝ} {s r : Estado7}\n    (hf : Comporta l f s) (hg : Comporta l g r) :\n    Comporta l (fun x => f x * g x) (mulTab s r) := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.divTab_correta",
+          "kind": "theorem",
+          "line": 231,
+          "signature": "theorem divTab_correta {α : Type*} {l : Filter α} {f g : α → ℝ} {s r : Estado7}\n    (hf : Comporta l f s) (hg : Comporta l g r) :\n    Comporta l (fun x => f x / g x) (divTab s r) := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.mulTab_mono",
+          "kind": "theorem",
+          "line": 247,
+          "signature": "theorem mulTab_mono : ∀ s s' r r', refina s s' = true → refina r r' = true →\n    refina (mulTab s r) (mulTab s' r') = true := by decide",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.divTab_mono",
+          "kind": "theorem",
+          "line": 250,
+          "signature": "theorem divTab_mono : ∀ s s' r r', refina s s' = true → refina r r' = true →\n    refina (divTab s r) (divTab s' r') = true := by decide",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.ponto7",
+          "kind": "def",
+          "line": 256,
+          "signature": "noncomputable def ponto7 (p : Ponto) : Estado7 :=\n  if 0 < p.m then zero else if p.m = 0 then finito else if 0 < p.a then maisInf else menosInf\n\ntheorem comporta_germe (p : Ponto) : Comporta (𝓝[>] (0 : ℝ)) p.germe (ponto7 p) := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.comporta_germe",
+          "kind": "theorem",
+          "line": 259,
+          "signature": "theorem comporta_germe (p : Ponto) : Comporta (𝓝[>] (0 : ℝ)) p.germe (ponto7 p) := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.comporta_div_germes",
+          "kind": "theorem",
+          "line": 281,
+          "signature": "theorem comporta_div_germes (p q : Ponto) :\n    Comporta (𝓝[>] (0 : ℝ)) (fun t => p.germe t / q.germe t) (ponto7 (p.div q)) := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.sinalAlt",
+          "kind": "def",
+          "line": 290,
+          "signature": "noncomputable def sinalAlt (t : ℝ) : ℝ := (-1) ^ ⌊t⁻¹⌋₊\n\ntheorem sinalAlt_inv_nat (k : ℕ) : sinalAlt ((k : ℝ)⁻¹) = (-1) ^ k := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.sinalAlt_inv_nat",
+          "kind": "theorem",
+          "line": 292,
+          "signature": "theorem sinalAlt_inv_nat (k : ℕ) : sinalAlt ((k : ℝ)⁻¹) = (-1) ^ k := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.seq_tendsto",
+          "kind": "theorem",
+          "line": 295,
+          "signature": "theorem seq_tendsto (a : ℕ) :\n    Tendsto (fun n : ℕ => (((2 * n + a + 1 : ℕ) : ℝ))⁻¹) atTop (𝓝[>] 0) := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.sinalAlt_par",
+          "kind": "theorem",
+          "line": 304,
+          "signature": "theorem sinalAlt_par (n : ℕ) : sinalAlt (((2 * n + 1 + 1 : ℕ) : ℝ))⁻¹ = 1 := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.sinalAlt_impar",
+          "kind": "theorem",
+          "line": 307,
+          "signature": "theorem sinalAlt_impar (n : ℕ) : sinalAlt (((2 * n + 2 + 1 : ℕ) : ℝ))⁻¹ = -1 := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.sinalAlt_oscila",
+          "kind": "theorem",
+          "line": 311,
+          "signature": "theorem sinalAlt_oscila : Comporta (𝓝[>] (0 : ℝ)) sinalAlt oscila := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.zero_div_zero_cinco_faces",
+          "kind": "theorem",
+          "line": 327,
+          "signature": "theorem zero_div_zero_cinco_faces (s : Estado7) (hs : eComportamento s = true) :\n    ∃ f g : ℝ → ℝ, Comporta (𝓝[>] (0 : ℝ)) f zero ∧ Comporta (𝓝[>] (0 : ℝ)) g zero ∧\n      Comporta (𝓝[>] (0 : ℝ)) (fun t => f t / g t) s := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.zero_div_zero_sem_estado_correto",
+          "kind": "theorem",
+          "line": 357,
+          "signature": "theorem zero_div_zero_sem_estado_correto :\n    ¬ ∃ s, eComportamento s = true ∧ ∀ f g : ℝ → ℝ,\n      Comporta (𝓝[>] (0 : ℝ)) f zero → Comporta (𝓝[>] (0 : ℝ)) g zero →\n        Comporta (𝓝[>] (0 : ℝ)) (fun t => f t / g t) s := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.riemann_de_estado_zero",
+          "kind": "theorem",
+          "line": 374,
+          "signature": "theorem riemann_de_estado_zero (hB : BaezDuarteCriterion) (h : Comporta atTop DN zero) :\n    RiemannHypothesis :=\n  hB h\n\nopen ATK.Conditional.Riemann in\n/-- O majorante logarítmico coloca `D_N` no estado `zero`. -/\ntheorem estado_zero_de_majorante (h : UniformLogBound) : Comporta atTop DN zero :=\n  DN_tendsto_zero h",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.estado_zero_de_majorante",
+          "kind": "theorem",
+          "line": 380,
+          "signature": "theorem estado_zero_de_majorante (h : UniformLogBound) : Comporta atTop DN zero :=\n  DN_tendsto_zero h\n\nopen ATK.Conditional.Riemann in\n/-- Sem informação, a estrutura só garante `indeterminado` para `D_N` (que vale para qualquer função). -/\ntheorem DN_indeterminado : Comporta atTop DN indeterminado := trivial\n\n/-! ## Derivação de pontos -/",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.DN_indeterminado",
+          "kind": "theorem",
+          "line": 385,
+          "signature": "theorem DN_indeterminado : Comporta atTop DN indeterminado := trivial\n\n/-! ## Derivação de pontos -/\n\n/-- Derivada de um ponto de ordem não nula: `(a·tᵐ)' = (a·m)·t^(m−1)`. -/\nnoncomputable def derivPonto (p : Ponto) (hm : p.m ≠ 0) : Ponto :=\n  ⟨p.a * p.m, p.m - 1, mul_ne_zero p.a_ne (Int.cast_ne_zero.mpr hm)⟩\n",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.derivPonto",
+          "kind": "def",
+          "line": 390,
+          "signature": "noncomputable def derivPonto (p : Ponto) (hm : p.m ≠ 0) : Ponto :=\n  ⟨p.a * p.m, p.m - 1, mul_ne_zero p.a_ne (Int.cast_ne_zero.mpr hm)⟩\n\n/-- **Lei de derivação**: o germe é derivável fora de 0 e a derivada é o germe do ponto derivado. -/\ntheorem germe_hasDerivAt (p : Ponto) (hm : p.m ≠ 0) {t : ℝ} (ht : t ≠ 0) :\n    HasDerivAt p.germe ((derivPonto p hm).germe t) t := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.germe_hasDerivAt",
+          "kind": "theorem",
+          "line": 394,
+          "signature": "theorem germe_hasDerivAt (p : Ponto) (hm : p.m ≠ 0) {t : ℝ} (ht : t ≠ 0) :\n    HasDerivAt p.germe ((derivPonto p hm).germe t) t := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.lhopital_preserva_estado",
+          "kind": "theorem",
+          "line": 404,
+          "signature": "theorem lhopital_preserva_estado (p q : Ponto) (hp : p.m ≠ 0) (hq : q.m ≠ 0) :\n    ((derivPonto p hp).div (derivPonto q hq)).m = (p.div q).m ∧\n      ((derivPonto p hp).div (derivPonto q hq)).estado = (p.div q).estado := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.dissipacao_total",
+          "kind": "theorem",
+          "line": 415,
+          "signature": "theorem dissipacao_total {D δ : ℕ → ℝ} (h0 : ∀ n, 0 ≤ D n) (hstep : ∀ n, D (n + 1) ≤ D n - δ n)\n    (hsum : HasSum δ (D 0)) : Tendsto D atTop (𝓝 0) := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.dissipacao_iff_limite_zero",
+          "kind": "theorem",
+          "line": 429,
+          "signature": "theorem dissipacao_iff_limite_zero {D : ℕ → ℝ} (hanti : Antitone D) :\n    HasSum (fun n => D n - D (n + 1)) (D 0) ↔ Tendsto D atTop (𝓝 0) := by",
+          "status": "SOURCE_RECOVERED"
+        },
+        {
+          "name": "ATK.IndeterminacyStates.riemann_de_dissipacao",
+          "kind": "theorem",
+          "line": 444,
+          "signature": "theorem riemann_de_dissipacao (hB : BaezDuarteCriterion) {δ : ℕ → ℝ}",
+          "status": "SOURCE_RECOVERED"
+        }
+      ]
+    },
+    "status": "SOURCE_RECOVERED"
+  },
+  "status": "SOURCE_RECOVERED",
+  "final_root_math": "NOT_VERIFIED",
+  "estado7_source_recovery": {
+    "source": {
+      "path": "atk-kernel/ATK/IndeterminacyStates.lean",
+      "commit": "d997af441e282e18e217687491d4c86a7fba4d5a",
+      "blob": "b6db6edbafb7a20f613d65275f13ceff3e4fcad2"
+    },
+    "records": [
+      {
+        "name": "ATK.IndeterminacyStates.Estado7",
+        "kind": "inductive",
+        "line": 51,
+        "source_block": "inductive Estado7\n  | zero\n  | finito\n  | maisInf\n  | menosInf\n  | oscila\n  | indeterminado\n  | foraDominio\n  deriving DecidableEq, Repr\n\nopen Estado7\n\ninstance : Fintype Estado7 :=\n  Fintype.ofList [zero, finito, maisInf, menosInf, oscila, indeterminado, foraDominio]\n    (fun x => by cases x <;> simp)\n\n/-- Semântica: o que cada estado afirma sobre `f` ao longo do filtro `l`. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.Comporta",
+        "kind": "def",
+        "line": 68,
+        "source_block": "def Comporta {α : Type*} (l : Filter α) (f : α → ℝ) : Estado7 → Prop\n  | zero => Tendsto f l (𝓝 0)\n  | finito => ∃ L : ℝ, L ≠ 0 ∧ Tendsto f l (𝓝 L)\n  | maisInf => Tendsto f l atTop\n  | menosInf => Tendsto f l atBot\n  | oscila => (¬ ∃ L, Tendsto f l (𝓝 L)) ∧ ¬ Tendsto f l atTop ∧ ¬ Tendsto f l atBot\n  | indeterminado => True\n  | foraDominio => False\n\n/-- Os 5 estados de comportamento (os outros dois são estados de informação). -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.eComportamento",
+        "kind": "def",
+        "line": 78,
+        "source_block": "def eComportamento : Estado7 → Bool\n  | indeterminado => false\n  | foraDominio => false\n  | _ => true\n\n/-! ## Classificação -/\n\n/-- **Exaustiva**: toda função está em algum dos 5 comportamentos. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.classificacao_exaustiva",
+        "kind": "theorem",
+        "line": 86,
+        "source_block": "theorem classificacao_exaustiva {α : Type*} (l : Filter α) (f : α → ℝ) :\n    ∃ s, eComportamento s = true ∧ Comporta l f s := by\n  by_cases h : ∃ L, Tendsto f l (𝓝 L)\n  · obtain ⟨L, hL⟩ := h\n    by_cases h0 : L = 0\n    · subst h0; exact ⟨zero, rfl, hL⟩\n    · exact ⟨finito, rfl, L, h0, hL⟩\n  · by_cases ht : Tendsto f l atTop\n    · exact ⟨maisInf, rfl, ht⟩\n    · by_cases hb : Tendsto f l atBot\n      · exact ⟨menosInf, rfl, hb⟩\n      · exact ⟨oscila, rfl, h, ht, hb⟩\n\nsection Exclusiva\n\nvariable {α : Type*} {l : Filter α} [NeBot l] {f : α → ℝ}",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.nao_zero_finito",
+        "kind": "theorem",
+        "line": 103,
+        "source_block": "theorem nao_zero_finito (h1 : Comporta l f zero) (h2 : Comporta l f finito) : False := by\n  obtain ⟨L, hL0, hL⟩ := h2\n  exact hL0 (tendsto_nhds_unique hL h1)",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.nao_lim_maisInf",
+        "kind": "theorem",
+        "line": 107,
+        "source_block": "theorem nao_lim_maisInf {L : ℝ} (h1 : Tendsto f l (𝓝 L)) (h2 : Tendsto f l atTop) : False :=\n  h1.not_tendsto (disjoint_nhds_atTop L) h2",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.nao_lim_menosInf",
+        "kind": "theorem",
+        "line": 110,
+        "source_block": "theorem nao_lim_menosInf {L : ℝ} (h1 : Tendsto f l (𝓝 L)) (h2 : Tendsto f l atBot) : False :=\n  h1.not_tendsto (disjoint_nhds_atBot L) h2",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.nao_maisInf_menosInf",
+        "kind": "theorem",
+        "line": 113,
+        "source_block": "theorem nao_maisInf_menosInf (h1 : Tendsto f l atTop) (h2 : Tendsto f l atBot) : False :=\n  h1.not_tendsto Filter.disjoint_atTop_atBot h2\n\n/-- **Exclusiva**: em filtro não trivial, uma função está em no máximo um comportamento. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.classificacao_exclusiva",
+        "kind": "theorem",
+        "line": 117,
+        "source_block": "theorem classificacao_exclusiva {s r : Estado7} (hs : eComportamento s = true)\n    (hr : eComportamento r = true) (h1 : Comporta l f s) (h2 : Comporta l f r) : s = r := by\n  cases s <;> cases r <;> (try simp [eComportamento] at hs) <;> (try simp [eComportamento] at hr) <;>\n    simp only [Comporta] at h1 h2 <;> first\n    | rfl\n    | exact (nao_zero_finito h1 h2).elim\n    | exact (nao_zero_finito h2 h1).elim\n    | exact (nao_lim_maisInf h1 h2).elim\n    | exact (nao_lim_maisInf h2 h1).elim\n    | exact (nao_lim_menosInf h1 h2).elim\n    | exact (nao_lim_menosInf h2 h1).elim\n    | exact (nao_maisInf_menosInf h1 h2).elim\n    | exact (nao_maisInf_menosInf h2 h1).elim\n    | exact (h2.1 ⟨0, h1⟩).elim\n    | exact (h1.1 ⟨0, h2⟩).elim\n    | exact (h2.2.1 h1).elim\n    | exact (h1.2.1 h2).elim\n    | exact (h2.2.2 h1).elim\n    | exact (h1.2.2 h2).elim\n    | (obtain ⟨L, -, hL⟩ := h1; first\n        | exact (nao_lim_maisInf hL h2).elim\n        | exact (nao_lim_menosInf hL h2).elim\n        | exact (h2.1 ⟨L, hL⟩).elim)\n    | (obtain ⟨L, -, hL⟩ := h2; first\n        | exact (nao_lim_maisInf hL h1).elim\n        | exact (nao_lim_menosInf hL h1).elim\n        | exact (h1.1 ⟨L, hL⟩).elim)\n\nend Exclusiva\n\n/-- Comportamento respeita igualdade eventual. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.comporta_congr",
+        "kind": "theorem",
+        "line": 148,
+        "source_block": "theorem comporta_congr {α : Type*} {l : Filter α} {f g : α → ℝ} (h : f =ᶠ[l] g) {s : Estado7}\n    (hf : Comporta l f s) : Comporta l g s := by\n  cases s\n  · exact Tendsto.congr' h hf\n  · obtain ⟨L, hL0, hL⟩ := hf; exact ⟨L, hL0, hL.congr' h⟩\n  · exact Tendsto.congr' h hf\n  · exact Tendsto.congr' h hf\n  · obtain ⟨h1, h2, h3⟩ := hf\n    exact ⟨fun ⟨L, hL⟩ => h1 ⟨L, hL.congr' h.symm⟩, fun ht => h2 (ht.congr' h.symm),\n      fun hb => h3 (hb.congr' h.symm)⟩\n  · trivial\n  · exact hf\n\n/-! ## Ordem de informação -/\n\n/-- `refina s r`: `r` tem pelo menos a informação de `s`. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.refina",
+        "kind": "def",
+        "line": 164,
+        "source_block": "def refina : Estado7 → Estado7 → Bool\n  | indeterminado, _ => true\n  | s, r => decide (s = r)",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.refina_refl",
+        "kind": "theorem",
+        "line": 168,
+        "source_block": "theorem refina_refl : ∀ s, refina s s = true := by decide",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.refina_antisymm",
+        "kind": "theorem",
+        "line": 169,
+        "source_block": "theorem refina_antisymm : ∀ s r, refina s r = true → refina r s = true → s = r := by decide",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.refina_trans",
+        "kind": "theorem",
+        "line": 170,
+        "source_block": "theorem refina_trans : ∀ s r u, refina s r = true → refina r u = true → refina s u = true := by\n  decide",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.indeterminado_minimo",
+        "kind": "theorem",
+        "line": 172,
+        "source_block": "theorem indeterminado_minimo : ∀ s, refina indeterminado s = true := by decide\n\n/-- Menos informação é consequência de mais. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.comporta_de_refina",
+        "kind": "theorem",
+        "line": 175,
+        "source_block": "theorem comporta_de_refina {α : Type*} {l : Filter α} {f : α → ℝ} {s r : Estado7}\n    (hsr : refina s r = true) (h : Comporta l f r) : Comporta l f s := by\n  cases s <;> cases r <;> simp [refina] at hsr <;> first | exact h | trivial\n\n/-! ## Leis de composição -/\n\n/-- Tabela do produto. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.mulTab",
+        "kind": "def",
+        "line": 182,
+        "source_block": "def mulTab : Estado7 → Estado7 → Estado7\n  | foraDominio, _ => foraDominio\n  | _, foraDominio => foraDominio\n  | zero, zero => zero\n  | zero, finito => zero\n  | finito, zero => zero\n  | finito, finito => finito\n  | maisInf, maisInf => maisInf\n  | menosInf, menosInf => maisInf\n  | maisInf, menosInf => menosInf\n  | menosInf, maisInf => menosInf\n  | _, _ => indeterminado\n\n/-- Tabela do quociente. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.divTab",
+        "kind": "def",
+        "line": 196,
+        "source_block": "def divTab : Estado7 → Estado7 → Estado7\n  | foraDominio, _ => foraDominio\n  | _, foraDominio => foraDominio\n  | zero, finito => zero\n  | finito, finito => finito\n  | zero, maisInf => zero\n  | zero, menosInf => zero\n  | finito, maisInf => zero\n  | finito, menosInf => zero\n  | _, _ => indeterminado\n\n/-- `0·∞`, `0/0`, `∞/∞` são `indeterminado` na tabela. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.formas_indeterminadas",
+        "kind": "theorem",
+        "line": 208,
+        "source_block": "theorem formas_indeterminadas :\n    mulTab zero maisInf = indeterminado ∧ divTab zero zero = indeterminado ∧\n      divTab maisInf maisInf = indeterminado := ⟨rfl, rfl, rfl⟩\n\n/-- **Correção do produto**: o estado da tabela vale para qualquer par de funções. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.mulTab_correta",
+        "kind": "theorem",
+        "line": 213,
+        "source_block": "theorem mulTab_correta {α : Type*} {l : Filter α} {f g : α → ℝ} {s r : Estado7}\n    (hf : Comporta l f s) (hg : Comporta l g r) :\n    Comporta l (fun x => f x * g x) (mulTab s r) := by\n  cases s <;> cases r <;> simp only [mulTab, Comporta] at hf hg ⊢ <;> first\n    | trivial\n    | exact hf.elim\n    | exact hg.elim\n    | simpa using hf.mul hg\n    | (obtain ⟨L, hL0, hL⟩ := hg; simpa using hf.mul hL)\n    | (obtain ⟨L, hL0, hL⟩ := hf; simpa using hL.mul hg)\n    | (obtain ⟨L, hL0, hL⟩ := hf; obtain ⟨M, hM0, hM⟩ := hg\n       exact ⟨L * M, mul_ne_zero hL0 hM0, hL.mul hM⟩)\n    | exact hf.atTop_mul_atTop₀ hg\n    | exact hf.atBot_mul_atBot₀ hg\n    | exact hf.atTop_mul_atBot₀ hg\n    | exact hf.atBot_mul_atTop₀ hg\n\n/-- **Correção do quociente.** -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.divTab_correta",
+        "kind": "theorem",
+        "line": 231,
+        "source_block": "theorem divTab_correta {α : Type*} {l : Filter α} {f g : α → ℝ} {s r : Estado7}\n    (hf : Comporta l f s) (hg : Comporta l g r) :\n    Comporta l (fun x => f x / g x) (divTab s r) := by\n  cases s <;> cases r <;> simp only [divTab, Comporta] at hf hg ⊢ <;> first\n    | trivial\n    | exact hf.elim\n    | exact hg.elim\n    | (obtain ⟨M, hM0, hM⟩ := hg; have h := hf.div hM hM0; rw [zero_div] at h; exact h)\n    | (obtain ⟨L, hL0, hL⟩ := hf; obtain ⟨M, hM0, hM⟩ := hg\n       exact ⟨L / M, div_ne_zero hL0 hM0, hL.div hM hM0⟩)\n    | exact hf.div_atTop hg\n    | exact hf.div_atBot hg\n    | (obtain ⟨L, hL0, hL⟩ := hf; exact hL.div_atTop hg)\n    | (obtain ⟨L, hL0, hL⟩ := hf; exact hL.div_atBot hg)\n\n/-- **Monotonia**: mais informação na entrada nunca dá menos informação na saída. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.mulTab_mono",
+        "kind": "theorem",
+        "line": 247,
+        "source_block": "theorem mulTab_mono : ∀ s s' r r', refina s s' = true → refina r r' = true →\n    refina (mulTab s r) (mulTab s' r') = true := by decide",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.divTab_mono",
+        "kind": "theorem",
+        "line": 250,
+        "source_block": "theorem divTab_mono : ∀ s s' r r', refina s s' = true → refina r r' = true →\n    refina (divTab s r) (divTab s' r') = true := by decide\n\n/-! ## Ponte com os pontos de 3 estados -/\n\n/-- Estado de 7 de um ponto `a·tᵐ` (o sinal de `a` separa `+∞` de `−∞`). -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.ponto7",
+        "kind": "def",
+        "line": 256,
+        "source_block": "noncomputable def ponto7 (p : Ponto) : Estado7 :=\n  if 0 < p.m then zero else if p.m = 0 then finito else if 0 < p.a then maisInf else menosInf",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.comporta_germe",
+        "kind": "theorem",
+        "line": 259,
+        "source_block": "theorem comporta_germe (p : Ponto) : Comporta (𝓝[>] (0 : ℝ)) p.germe (ponto7 p) := by\n  unfold ponto7\n  split_ifs with h1 h2 h3\n  · exact Ponto.estado_zero_tendsto p h1\n  · refine ⟨p.a, p.a_ne, tendsto_const_nhds.congr' ?_⟩\n    filter_upwards with t\n    simp [Ponto.germe, h2]\n  · exact Ponto.estado_infinito_tendsto p (by omega) h3\n  · have ha : 0 < -p.a := by\n      have := p.a_ne\n      rcases lt_or_gt_of_ne this with h | h\n      · linarith\n      · exact absurd h h3\n    let q : Ponto := ⟨-p.a, p.m, neg_ne_zero.mpr p.a_ne⟩\n    have hq := Ponto.estado_infinito_tendsto q (by show p.m < 0; omega) ha\n    have : p.germe = fun t => -(q.germe t) := by\n      funext t; simp [Ponto.germe, q]\n    show Tendsto p.germe _ atBot\n    rw [this]\n    exact tendsto_neg_atTop_atBot.comp hq\n\n/-- Quociente de germes, como função. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.comporta_div_germes",
+        "kind": "theorem",
+        "line": 281,
+        "source_block": "theorem comporta_div_germes (p q : Ponto) :\n    Comporta (𝓝[>] (0 : ℝ)) (fun t => p.germe t / q.germe t) (ponto7 (p.div q)) := by\n  refine comporta_congr ?_ (comporta_germe (p.div q))\n  filter_upwards [self_mem_nhdsWithin] with t ht\n  exact Ponto.germe_div p q (ne_of_gt ht)\n\n/-! ## Otimalidade: as 5 faces de `0/0` -/\n\n/-- Sinal alternante `(-1)^⌊1/t⌋`, que oscila quando `t → 0⁺`. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.sinalAlt",
+        "kind": "def",
+        "line": 290,
+        "source_block": "noncomputable def sinalAlt (t : ℝ) : ℝ := (-1) ^ ⌊t⁻¹⌋₊",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.sinalAlt_inv_nat",
+        "kind": "theorem",
+        "line": 292,
+        "source_block": "theorem sinalAlt_inv_nat (k : ℕ) : sinalAlt ((k : ℝ)⁻¹) = (-1) ^ k := by\n  simp [sinalAlt, inv_inv, Nat.floor_natCast]",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.seq_tendsto",
+        "kind": "theorem",
+        "line": 295,
+        "source_block": "theorem seq_tendsto (a : ℕ) :\n    Tendsto (fun n : ℕ => (((2 * n + a + 1 : ℕ) : ℝ))⁻¹) atTop (𝓝[>] 0) := by\n  refine tendsto_nhdsWithin_iff.mpr ⟨?_, Eventually.of_forall fun n => ?_⟩\n  · have h : Tendsto (fun n : ℕ => 2 * n + a + 1) atTop atTop :=\n      tendsto_atTop_mono (fun n => show n ≤ 2 * n + a + 1 by omega) tendsto_id\n    exact tendsto_inv_atTop_zero.comp (tendsto_natCast_atTop_atTop.comp h)\n  · show (0 : ℝ) < _\n    positivity",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.sinalAlt_par",
+        "kind": "theorem",
+        "line": 304,
+        "source_block": "theorem sinalAlt_par (n : ℕ) : sinalAlt (((2 * n + 1 + 1 : ℕ) : ℝ))⁻¹ = 1 := by\n  rw [sinalAlt_inv_nat]; exact Even.neg_one_pow ⟨n + 1, by ring⟩",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.sinalAlt_impar",
+        "kind": "theorem",
+        "line": 307,
+        "source_block": "theorem sinalAlt_impar (n : ℕ) : sinalAlt (((2 * n + 2 + 1 : ℕ) : ℝ))⁻¹ = -1 := by\n  rw [sinalAlt_inv_nat]; exact Odd.neg_one_pow ⟨n + 1, by ring⟩\n\n/-- `sinalAlt` está no estado `oscila` quando `t → 0⁺`. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.sinalAlt_oscila",
+        "kind": "theorem",
+        "line": 311,
+        "source_block": "theorem sinalAlt_oscila : Comporta (𝓝[>] (0 : ℝ)) sinalAlt oscila := by\n  have hp : Tendsto (fun n : ℕ => sinalAlt (((2 * n + 1 + 1 : ℕ) : ℝ))⁻¹) atTop (𝓝 1) := by\n    simp only [sinalAlt_par]; exact tendsto_const_nhds\n  have hi : Tendsto (fun n : ℕ => sinalAlt (((2 * n + 2 + 1 : ℕ) : ℝ))⁻¹) atTop (𝓝 (-1)) := by\n    simp only [sinalAlt_impar]; exact tendsto_const_nhds\n  refine ⟨?_, ?_, ?_⟩\n  · rintro ⟨L, hL⟩\n    have h1 := tendsto_nhds_unique (hL.comp (seq_tendsto 1)) hp\n    have h2 := tendsto_nhds_unique (hL.comp (seq_tendsto 2)) hi\n    linarith\n  · intro ht\n    exact nao_lim_maisInf hp (ht.comp (seq_tendsto 1))\n  · intro hb\n    exact nao_lim_menosInf hp (hb.comp (seq_tendsto 1))\n\n/-- **As 5 faces de `0/0`**: para cada comportamento existe um par `f, g → 0` cujo quociente o realiza. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.zero_div_zero_cinco_faces",
+        "kind": "theorem",
+        "line": 327,
+        "source_block": "theorem zero_div_zero_cinco_faces (s : Estado7) (hs : eComportamento s = true) :\n    ∃ f g : ℝ → ℝ, Comporta (𝓝[>] (0 : ℝ)) f zero ∧ Comporta (𝓝[>] (0 : ℝ)) g zero ∧\n      Comporta (𝓝[>] (0 : ℝ)) (fun t => f t / g t) s := by\n  have face : ∀ p q : Ponto, 0 < p.m → 0 < q.m →\n      ∃ f g : ℝ → ℝ, Comporta (𝓝[>] (0 : ℝ)) f zero ∧ Comporta (𝓝[>] (0 : ℝ)) g zero ∧\n        Comporta (𝓝[>] (0 : ℝ)) (fun t => f t / g t) (ponto7 (p.div q)) := fun p q hp hq =>\n    ⟨p.germe, q.germe, Ponto.estado_zero_tendsto p hp, Ponto.estado_zero_tendsto q hq,\n      comporta_div_germes p q⟩\n  cases s\n  · have := face ⟨1, 2, one_ne_zero⟩ ⟨1, 1, one_ne_zero⟩ (by norm_num) (by norm_num)\n    simpa [ponto7, Ponto.div] using this\n  · have := face ⟨1, 1, one_ne_zero⟩ ⟨1, 1, one_ne_zero⟩ (by norm_num) (by norm_num)\n    simpa [ponto7, Ponto.div] using this\n  · have := face ⟨1, 1, one_ne_zero⟩ ⟨1, 2, one_ne_zero⟩ (by norm_num) (by norm_num)\n    simpa [ponto7, Ponto.div] using this\n  · have := face ⟨-1, 1, by norm_num⟩ ⟨1, 2, one_ne_zero⟩ (by norm_num) (by norm_num)\n    norm_num [ponto7, Ponto.div] at this ⊢; exact this\n  · refine ⟨fun t => t * sinalAlt t, fun t => t, ?_, ?_, ?_⟩\n    · show Tendsto _ _ _\n      refine squeeze_zero_norm (a := fun t => ‖t‖) (fun t => ?_)\n        (tendsto_norm_zero.mono_left nhdsWithin_le_nhds)\n      simp [sinalAlt, norm_mul, norm_pow]\n    · exact tendsto_id.mono_left nhdsWithin_le_nhds\n    · refine comporta_congr ?_ sinalAlt_oscila\n      filter_upwards [self_mem_nhdsWithin] with t ht\n      field_simp [ne_of_gt (show (0 : ℝ) < t from ht)]\n  · simp [eComportamento] at hs\n  · simp [eComportamento] at hs\n\n/-- **Otimalidade**: nenhum estado de comportamento é correto para todo `0/0`; `indeterminado` é forçado. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.zero_div_zero_sem_estado_correto",
+        "kind": "theorem",
+        "line": 357,
+        "source_block": "theorem zero_div_zero_sem_estado_correto :\n    ¬ ∃ s, eComportamento s = true ∧ ∀ f g : ℝ → ℝ,\n      Comporta (𝓝[>] (0 : ℝ)) f zero → Comporta (𝓝[>] (0 : ℝ)) g zero →\n        Comporta (𝓝[>] (0 : ℝ)) (fun t => f t / g t) s := by\n  rintro ⟨s, hs, hall⟩\n  -- escolhe uma face diferente de s\n  have key : ∀ r, eComportamento r = true → r ≠ s → False := fun r hr hrs => by\n    obtain ⟨f, g, hf, hg, hq⟩ := zero_div_zero_cinco_faces r hr\n    exact hrs (classificacao_exclusiva hr hs hq (hall f g hf hg))\n  by_cases h : s = zero\n  · exact key finito rfl (by rw [h]; decide)\n  · exact key zero rfl (Ne.symm h)\n\n/-! ## A obrigação O1 na linguagem de estados -/\n\nopen ATK.Conditional.Riemann in\n/-- `D_N` no estado `zero` + ponte de Báez-Duarte ⇒ RH. O antecedente é a obrigação O1. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.riemann_de_estado_zero",
+        "kind": "theorem",
+        "line": 374,
+        "source_block": "theorem riemann_de_estado_zero (hB : BaezDuarteCriterion) (h : Comporta atTop DN zero) :\n    RiemannHypothesis :=\n  hB h\n\nopen ATK.Conditional.Riemann in\n/-- O majorante logarítmico coloca `D_N` no estado `zero`. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.estado_zero_de_majorante",
+        "kind": "theorem",
+        "line": 380,
+        "source_block": "theorem estado_zero_de_majorante (h : UniformLogBound) : Comporta atTop DN zero :=\n  DN_tendsto_zero h\n\nopen ATK.Conditional.Riemann in\n/-- Sem informação, a estrutura só garante `indeterminado` para `D_N` (que vale para qualquer função). -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.DN_indeterminado",
+        "kind": "theorem",
+        "line": 385,
+        "source_block": "theorem DN_indeterminado : Comporta atTop DN indeterminado := trivial\n\n/-! ## Derivação de pontos -/\n\n/-- Derivada de um ponto de ordem não nula: `(a·tᵐ)' = (a·m)·t^(m−1)`. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.derivPonto",
+        "kind": "def",
+        "line": 390,
+        "source_block": "noncomputable def derivPonto (p : Ponto) (hm : p.m ≠ 0) : Ponto :=\n  ⟨p.a * p.m, p.m - 1, mul_ne_zero p.a_ne (Int.cast_ne_zero.mpr hm)⟩\n\n/-- **Lei de derivação**: o germe é derivável fora de 0 e a derivada é o germe do ponto derivado. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.germe_hasDerivAt",
+        "kind": "theorem",
+        "line": 394,
+        "source_block": "theorem germe_hasDerivAt (p : Ponto) (hm : p.m ≠ 0) {t : ℝ} (ht : t ≠ 0) :\n    HasDerivAt p.germe ((derivPonto p hm).germe t) t := by\n  have h := (hasDerivAt_zpow p.m t (Or.inl ht)).const_mul p.a\n  have hg : p.germe = fun y => p.a * y ^ p.m := rfl\n  rw [hg]\n  convert h using 1\n  simp only [derivPonto, Ponto.germe]\n  ring\n\n/-- **L'Hôpital preserva o estado**: o quociente das derivadas tem a mesma ordem relativa. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.lhopital_preserva_estado",
+        "kind": "theorem",
+        "line": 404,
+        "source_block": "theorem lhopital_preserva_estado (p q : Ponto) (hp : p.m ≠ 0) (hq : q.m ≠ 0) :\n    ((derivPonto p hp).div (derivPonto q hq)).m = (p.div q).m ∧\n      ((derivPonto p hp).div (derivPonto q hq)).estado = (p.div q).estado := by\n  have : ((derivPonto p hp).div (derivPonto q hq)).m = (p.div q).m := by\n    simp only [derivPonto, Ponto.div]; ring\n  exact ⟨this, by simp only [Ponto.estado, this]⟩\n\n/-! ## Operador de dissipação -/\n\n/-- **Anulação por dissipação total**: `D_{n+1} ≤ D_n − δ_n`, `D ≥ 0`, `Σ δ = D_0` ⇒ `D_n → 0`.\n(O sinal de `δ` nem é necessário.) -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.dissipacao_total",
+        "kind": "theorem",
+        "line": 415,
+        "source_block": "theorem dissipacao_total {D δ : ℕ → ℝ} (h0 : ∀ n, 0 ≤ D n) (hstep : ∀ n, D (n + 1) ≤ D n - δ n)\n    (hsum : HasSum δ (D 0)) : Tendsto D atTop (𝓝 0) := by\n  have hle : ∀ M, D M ≤ D 0 - ∑ n ∈ Finset.range M, δ n := by\n    intro M\n    induction M with\n    | zero => simp\n    | succ M ih => rw [Finset.sum_range_succ]; linarith [hstep M]\n  have hup : Tendsto (fun M => D 0 - ∑ n ∈ Finset.range M, δ n) atTop (𝓝 0) := by\n    have := (tendsto_const_nhds (x := D 0)).sub hsum.tendsto_sum_nat\n    simpa using this\n  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hup h0 hle\n\n/-- **Dissipação total ⟺ limite zero** (para `D` decrescente, com `δ_n = D_n − D_{n+1}`): a rota da\ndissipação é uma reformulação da obrigação `D_n → 0`, não uma estimativa nova. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.dissipacao_iff_limite_zero",
+        "kind": "theorem",
+        "line": 429,
+        "source_block": "theorem dissipacao_iff_limite_zero {D : ℕ → ℝ} (hanti : Antitone D) :\n    HasSum (fun n => D n - D (n + 1)) (D 0) ↔ Tendsto D atTop (𝓝 0) := by\n  have hnn : ∀ n, 0 ≤ D n - D (n + 1) := fun n => sub_nonneg.mpr (hanti (Nat.le_succ n))\n  rw [hasSum_iff_tendsto_nat_of_nonneg hnn]\n  simp_rw [Finset.sum_range_sub']\n  constructor\n  · intro h\n    have := (tendsto_const_nhds (x := D 0)).sub h\n    simpa using this\n  · intro h\n    have := (tendsto_const_nhds (x := D 0)).sub h\n    simpa using this\n\nopen ATK.Conditional.Riemann in\n/-- Rota da dissipação até RH: ponte de Báez-Duarte + dissipação total de `D_N` ⇒ RH. -/",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      },
+      {
+        "name": "ATK.IndeterminacyStates.riemann_de_dissipacao",
+        "kind": "theorem",
+        "line": 444,
+        "source_block": "theorem riemann_de_dissipacao (hB : BaezDuarteCriterion) {δ : ℕ → ℝ}\n    (hstep : ∀ n, DN (n + 1) ≤ DN n - δ n) (hsum : HasSum δ (DN 0)) : RiemannHypothesis :=\n  hB (dissipacao_total DN_nonneg hstep hsum)\n\nend ATK.IndeterminacyStates\n\n#print axioms ATK.IndeterminacyStates.classificacao_exaustiva\n#print axioms ATK.IndeterminacyStates.nao_zero_finito\n#print axioms ATK.IndeterminacyStates.nao_lim_maisInf\n#print axioms ATK.IndeterminacyStates.nao_lim_menosInf\n#print axioms ATK.IndeterminacyStates.nao_maisInf_menosInf\n#print axioms ATK.IndeterminacyStates.classificacao_exclusiva\n#print axioms ATK.IndeterminacyStates.comporta_congr\n#print axioms ATK.IndeterminacyStates.refina_refl\n#print axioms ATK.IndeterminacyStates.refina_antisymm\n#print axioms ATK.IndeterminacyStates.refina_trans\n#print axioms ATK.IndeterminacyStates.indeterminado_minimo\n#print axioms ATK.IndeterminacyStates.comporta_de_refina\n#print axioms ATK.IndeterminacyStates.formas_indeterminadas\n#print axioms ATK.IndeterminacyStates.mulTab_correta\n#print axioms ATK.IndeterminacyStates.divTab_correta\n#print axioms ATK.IndeterminacyStates.mulTab_mono\n#print axioms ATK.IndeterminacyStates.divTab_mono\n#print axioms ATK.IndeterminacyStates.comporta_germe\n#print axioms ATK.IndeterminacyStates.comporta_div_germes\n#print axioms ATK.IndeterminacyStates.sinalAlt_inv_nat\n#print axioms ATK.IndeterminacyStates.seq_tendsto\n#print axioms ATK.IndeterminacyStates.sinalAlt_par\n#print axioms ATK.IndeterminacyStates.sinalAlt_impar\n#print axioms ATK.IndeterminacyStates.sinalAlt_oscila\n#print axioms ATK.IndeterminacyStates.zero_div_zero_cinco_faces\n#print axioms ATK.IndeterminacyStates.zero_div_zero_sem_estado_correto\n#print axioms ATK.IndeterminacyStates.riemann_de_estado_zero\n#print axioms ATK.IndeterminacyStates.estado_zero_de_majorante\n#print axioms ATK.IndeterminacyStates.DN_indeterminado\n#print axioms ATK.IndeterminacyStates.germe_hasDerivAt\n#print axioms ATK.IndeterminacyStates.lhopital_preserva_estado\n#print axioms ATK.IndeterminacyStates.dissipacao_total\n#print axioms ATK.IndeterminacyStates.dissipacao_iff_limite_zero\n#print axioms ATK.IndeterminacyStates.riemann_de_dissipacao",
+        "status": "SOURCE_RECOVERED",
+        "kernel_audit": "NOT_EXECUTED"
+      }
+    ],
+    "full_source": "import ATK.Indeterminacy\nimport ATK.Conditional.Riemann\nimport Mathlib.Analysis.Calculus.Deriv.ZPow\nimport Mathlib.Topology.Algebra.InfiniteSum.ENNReal\n\n/-!\n# ATK — Estrutura de estados das indeterminações (7 estados, ordem de informação, leis de composição)\n\nExtensão de `ATK.Indeterminacy` seguindo a proposta: `I = 0/0` é apenas **uma face** de uma\nestrutura maior de estados. Um quociente `f/g` é classificado pelo comportamento no limite:\n\n| estado | significado |\n|---|---|\n| `zero` | limite 0 |\n| `finito` | limite finito não nulo |\n| `maisInf` | diverge para +∞ |\n| `menosInf` | diverge para −∞ |\n| `oscila` | nenhum dos anteriores (sem limite em ℝ ∪ {±∞}) |\n| `indeterminado` | informação insuficiente (não afirma nada) |\n| `foraDominio` | expressão fora do domínio (nenhuma função real o realiza) |\n\nResultados verificados pelo kernel:\n\n* **classificação**: os 5 comportamentos são exaustivos (`classificacao_exaustiva`) e mutuamente\n  exclusivos (`classificacao_exclusiva`) em qualquer filtro não trivial;\n* **ordem de informação**: `indeterminado` abaixo de tudo; ordem parcial (`refina_*`); menos informação\n  é consequência de mais (`comporta_de_refina`);\n* **leis de composição**: tabelas `mulTab` e `divTab` com **correção** provada\n  (`mulTab_correta`, `divTab_correta`): o estado da tabela vale para *qualquer* par de funções nos estados\n  de entrada; e **monotonia** na ordem de informação (`mulTab_mono`, `divTab_mono`);\n* **otimalidade**: para `0/0` não existe estado determinado correto — as 5 faces ocorrem\n  (`zero_div_zero_cinco_faces`), logo `indeterminado` é forçado (`zero_div_zero_sem_estado_correto`);\n* **ponte com os pontos de 3 estados**: o germe `a·tᵐ` está no estado `ponto7 p` (`comporta_germe`);\n* **derivação**: a derivada de um ponto é um ponto, com ordem `m − 1` (`germe_hasDerivAt`); o quociente\n  das derivadas tem a mesma ordem relativa — L'Hôpital preserva o estado (`lhopital_preserva_estado`);\n* **dissipação**: `D_{n+1} ≤ D_n − δ_n`, `D ≥ 0`, `Σ δ = D_0` ⇒ `D_n → 0` (`dissipacao_total`); e, com\n  `δ_n = D_n − D_{n+1}`, dissipação total **equivale** a `D_n → 0` (`dissipacao_iff_limite_zero`) —\n  é uma reformulação da obrigação, não uma estimativa nova;\n* **a obrigação O1 na linguagem de estados**: `D_N` no estado `zero` + ponte de Báez-Duarte ⇒ RH\n  (`riemann_de_estado_zero`). Que `D_N` esteja no estado `zero` **é** a obrigação aberta: a tabela\n  não a decide, porque `D_N` não é dado como composição de estados conhecidos.\n-/\n\nopen Filter Topology Set\n\nnamespace ATK.IndeterminacyStates\n\nopen ATK.Indeterminacy\n\n/-- Os 7 estados. -/\ninductive Estado7\n  | zero\n  | finito\n  | maisInf\n  | menosInf\n  | oscila\n  | indeterminado\n  | foraDominio\n  deriving DecidableEq, Repr\n\nopen Estado7\n\ninstance : Fintype Estado7 :=\n  Fintype.ofList [zero, finito, maisInf, menosInf, oscila, indeterminado, foraDominio]\n    (fun x => by cases x <;> simp)\n\n/-- Semântica: o que cada estado afirma sobre `f` ao longo do filtro `l`. -/\ndef Comporta {α : Type*} (l : Filter α) (f : α → ℝ) : Estado7 → Prop\n  | zero => Tendsto f l (𝓝 0)\n  | finito => ∃ L : ℝ, L ≠ 0 ∧ Tendsto f l (𝓝 L)\n  | maisInf => Tendsto f l atTop\n  | menosInf => Tendsto f l atBot\n  | oscila => (¬ ∃ L, Tendsto f l (𝓝 L)) ∧ ¬ Tendsto f l atTop ∧ ¬ Tendsto f l atBot\n  | indeterminado => True\n  | foraDominio => False\n\n/-- Os 5 estados de comportamento (os outros dois são estados de informação). -/\ndef eComportamento : Estado7 → Bool\n  | indeterminado => false\n  | foraDominio => false\n  | _ => true\n\n/-! ## Classificação -/\n\n/-- **Exaustiva**: toda função está em algum dos 5 comportamentos. -/\ntheorem classificacao_exaustiva {α : Type*} (l : Filter α) (f : α → ℝ) :\n    ∃ s, eComportamento s = true ∧ Comporta l f s := by\n  by_cases h : ∃ L, Tendsto f l (𝓝 L)\n  · obtain ⟨L, hL⟩ := h\n    by_cases h0 : L = 0\n    · subst h0; exact ⟨zero, rfl, hL⟩\n    · exact ⟨finito, rfl, L, h0, hL⟩\n  · by_cases ht : Tendsto f l atTop\n    · exact ⟨maisInf, rfl, ht⟩\n    · by_cases hb : Tendsto f l atBot\n      · exact ⟨menosInf, rfl, hb⟩\n      · exact ⟨oscila, rfl, h, ht, hb⟩\n\nsection Exclusiva\n\nvariable {α : Type*} {l : Filter α} [NeBot l] {f : α → ℝ}\n\ntheorem nao_zero_finito (h1 : Comporta l f zero) (h2 : Comporta l f finito) : False := by\n  obtain ⟨L, hL0, hL⟩ := h2\n  exact hL0 (tendsto_nhds_unique hL h1)\n\ntheorem nao_lim_maisInf {L : ℝ} (h1 : Tendsto f l (𝓝 L)) (h2 : Tendsto f l atTop) : False :=\n  h1.not_tendsto (disjoint_nhds_atTop L) h2\n\ntheorem nao_lim_menosInf {L : ℝ} (h1 : Tendsto f l (𝓝 L)) (h2 : Tendsto f l atBot) : False :=\n  h1.not_tendsto (disjoint_nhds_atBot L) h2\n\ntheorem nao_maisInf_menosInf (h1 : Tendsto f l atTop) (h2 : Tendsto f l atBot) : False :=\n  h1.not_tendsto Filter.disjoint_atTop_atBot h2\n\n/-- **Exclusiva**: em filtro não trivial, uma função está em no máximo um comportamento. -/\ntheorem classificacao_exclusiva {s r : Estado7} (hs : eComportamento s = true)\n    (hr : eComportamento r = true) (h1 : Comporta l f s) (h2 : Comporta l f r) : s = r := by\n  cases s <;> cases r <;> (try simp [eComportamento] at hs) <;> (try simp [eComportamento] at hr) <;>\n    simp only [Comporta] at h1 h2 <;> first\n    | rfl\n    | exact (nao_zero_finito h1 h2).elim\n    | exact (nao_zero_finito h2 h1).elim\n    | exact (nao_lim_maisInf h1 h2).elim\n    | exact (nao_lim_maisInf h2 h1).elim\n    | exact (nao_lim_menosInf h1 h2).elim\n    | exact (nao_lim_menosInf h2 h1).elim\n    | exact (nao_maisInf_menosInf h1 h2).elim\n    | exact (nao_maisInf_menosInf h2 h1).elim\n    | exact (h2.1 ⟨0, h1⟩).elim\n    | exact (h1.1 ⟨0, h2⟩).elim\n    | exact (h2.2.1 h1).elim\n    | exact (h1.2.1 h2).elim\n    | exact (h2.2.2 h1).elim\n    | exact (h1.2.2 h2).elim\n    | (obtain ⟨L, -, hL⟩ := h1; first\n        | exact (nao_lim_maisInf hL h2).elim\n        | exact (nao_lim_menosInf hL h2).elim\n        | exact (h2.1 ⟨L, hL⟩).elim)\n    | (obtain ⟨L, -, hL⟩ := h2; first\n        | exact (nao_lim_maisInf hL h1).elim\n        | exact (nao_lim_menosInf hL h1).elim\n        | exact (h1.1 ⟨L, hL⟩).elim)\n\nend Exclusiva\n\n/-- Comportamento respeita igualdade eventual. -/\ntheorem comporta_congr {α : Type*} {l : Filter α} {f g : α → ℝ} (h : f =ᶠ[l] g) {s : Estado7}\n    (hf : Comporta l f s) : Comporta l g s := by\n  cases s\n  · exact Tendsto.congr' h hf\n  · obtain ⟨L, hL0, hL⟩ := hf; exact ⟨L, hL0, hL.congr' h⟩\n  · exact Tendsto.congr' h hf\n  · exact Tendsto.congr' h hf\n  · obtain ⟨h1, h2, h3⟩ := hf\n    exact ⟨fun ⟨L, hL⟩ => h1 ⟨L, hL.congr' h.symm⟩, fun ht => h2 (ht.congr' h.symm),\n      fun hb => h3 (hb.congr' h.symm)⟩\n  · trivial\n  · exact hf\n\n/-! ## Ordem de informação -/\n\n/-- `refina s r`: `r` tem pelo menos a informação de `s`. -/\ndef refina : Estado7 → Estado7 → Bool\n  | indeterminado, _ => true\n  | s, r => decide (s = r)\n\ntheorem refina_refl : ∀ s, refina s s = true := by decide\ntheorem refina_antisymm : ∀ s r, refina s r = true → refina r s = true → s = r := by decide\ntheorem refina_trans : ∀ s r u, refina s r = true → refina r u = true → refina s u = true := by\n  decide\ntheorem indeterminado_minimo : ∀ s, refina indeterminado s = true := by decide\n\n/-- Menos informação é consequência de mais. -/\ntheorem comporta_de_refina {α : Type*} {l : Filter α} {f : α → ℝ} {s r : Estado7}\n    (hsr : refina s r = true) (h : Comporta l f r) : Comporta l f s := by\n  cases s <;> cases r <;> simp [refina] at hsr <;> first | exact h | trivial\n\n/-! ## Leis de composição -/\n\n/-- Tabela do produto. -/\ndef mulTab : Estado7 → Estado7 → Estado7\n  | foraDominio, _ => foraDominio\n  | _, foraDominio => foraDominio\n  | zero, zero => zero\n  | zero, finito => zero\n  | finito, zero => zero\n  | finito, finito => finito\n  | maisInf, maisInf => maisInf\n  | menosInf, menosInf => maisInf\n  | maisInf, menosInf => menosInf\n  | menosInf, maisInf => menosInf\n  | _, _ => indeterminado\n\n/-- Tabela do quociente. -/\ndef divTab : Estado7 → Estado7 → Estado7\n  | foraDominio, _ => foraDominio\n  | _, foraDominio => foraDominio\n  | zero, finito => zero\n  | finito, finito => finito\n  | zero, maisInf => zero\n  | zero, menosInf => zero\n  | finito, maisInf => zero\n  | finito, menosInf => zero\n  | _, _ => indeterminado\n\n/-- `0·∞`, `0/0`, `∞/∞` são `indeterminado` na tabela. -/\ntheorem formas_indeterminadas :\n    mulTab zero maisInf = indeterminado ∧ divTab zero zero = indeterminado ∧\n      divTab maisInf maisInf = indeterminado := ⟨rfl, rfl, rfl⟩\n\n/-- **Correção do produto**: o estado da tabela vale para qualquer par de funções. -/\ntheorem mulTab_correta {α : Type*} {l : Filter α} {f g : α → ℝ} {s r : Estado7}\n    (hf : Comporta l f s) (hg : Comporta l g r) :\n    Comporta l (fun x => f x * g x) (mulTab s r) := by\n  cases s <;> cases r <;> simp only [mulTab, Comporta] at hf hg ⊢ <;> first\n    | trivial\n    | exact hf.elim\n    | exact hg.elim\n    | simpa using hf.mul hg\n    | (obtain ⟨L, hL0, hL⟩ := hg; simpa using hf.mul hL)\n    | (obtain ⟨L, hL0, hL⟩ := hf; simpa using hL.mul hg)\n    | (obtain ⟨L, hL0, hL⟩ := hf; obtain ⟨M, hM0, hM⟩ := hg\n       exact ⟨L * M, mul_ne_zero hL0 hM0, hL.mul hM⟩)\n    | exact hf.atTop_mul_atTop₀ hg\n    | exact hf.atBot_mul_atBot₀ hg\n    | exact hf.atTop_mul_atBot₀ hg\n    | exact hf.atBot_mul_atTop₀ hg\n\n/-- **Correção do quociente.** -/\ntheorem divTab_correta {α : Type*} {l : Filter α} {f g : α → ℝ} {s r : Estado7}\n    (hf : Comporta l f s) (hg : Comporta l g r) :\n    Comporta l (fun x => f x / g x) (divTab s r) := by\n  cases s <;> cases r <;> simp only [divTab, Comporta] at hf hg ⊢ <;> first\n    | trivial\n    | exact hf.elim\n    | exact hg.elim\n    | (obtain ⟨M, hM0, hM⟩ := hg; have h := hf.div hM hM0; rw [zero_div] at h; exact h)\n    | (obtain ⟨L, hL0, hL⟩ := hf; obtain ⟨M, hM0, hM⟩ := hg\n       exact ⟨L / M, div_ne_zero hL0 hM0, hL.div hM hM0⟩)\n    | exact hf.div_atTop hg\n    | exact hf.div_atBot hg\n    | (obtain ⟨L, hL0, hL⟩ := hf; exact hL.div_atTop hg)\n    | (obtain ⟨L, hL0, hL⟩ := hf; exact hL.div_atBot hg)\n\n/-- **Monotonia**: mais informação na entrada nunca dá menos informação na saída. -/\ntheorem mulTab_mono : ∀ s s' r r', refina s s' = true → refina r r' = true →\n    refina (mulTab s r) (mulTab s' r') = true := by decide\n\ntheorem divTab_mono : ∀ s s' r r', refina s s' = true → refina r r' = true →\n    refina (divTab s r) (divTab s' r') = true := by decide\n\n/-! ## Ponte com os pontos de 3 estados -/\n\n/-- Estado de 7 de um ponto `a·tᵐ` (o sinal de `a` separa `+∞` de `−∞`). -/\nnoncomputable def ponto7 (p : Ponto) : Estado7 :=\n  if 0 < p.m then zero else if p.m = 0 then finito else if 0 < p.a then maisInf else menosInf\n\ntheorem comporta_germe (p : Ponto) : Comporta (𝓝[>] (0 : ℝ)) p.germe (ponto7 p) := by\n  unfold ponto7\n  split_ifs with h1 h2 h3\n  · exact Ponto.estado_zero_tendsto p h1\n  · refine ⟨p.a, p.a_ne, tendsto_const_nhds.congr' ?_⟩\n    filter_upwards with t\n    simp [Ponto.germe, h2]\n  · exact Ponto.estado_infinito_tendsto p (by omega) h3\n  · have ha : 0 < -p.a := by\n      have := p.a_ne\n      rcases lt_or_gt_of_ne this with h | h\n      · linarith\n      · exact absurd h h3\n    let q : Ponto := ⟨-p.a, p.m, neg_ne_zero.mpr p.a_ne⟩\n    have hq := Ponto.estado_infinito_tendsto q (by show p.m < 0; omega) ha\n    have : p.germe = fun t => -(q.germe t) := by\n      funext t; simp [Ponto.germe, q]\n    show Tendsto p.germe _ atBot\n    rw [this]\n    exact tendsto_neg_atTop_atBot.comp hq\n\n/-- Quociente de germes, como função. -/\ntheorem comporta_div_germes (p q : Ponto) :\n    Comporta (𝓝[>] (0 : ℝ)) (fun t => p.germe t / q.germe t) (ponto7 (p.div q)) := by\n  refine comporta_congr ?_ (comporta_germe (p.div q))\n  filter_upwards [self_mem_nhdsWithin] with t ht\n  exact Ponto.germe_div p q (ne_of_gt ht)\n\n/-! ## Otimalidade: as 5 faces de `0/0` -/\n\n/-- Sinal alternante `(-1)^⌊1/t⌋`, que oscila quando `t → 0⁺`. -/\nnoncomputable def sinalAlt (t : ℝ) : ℝ := (-1) ^ ⌊t⁻¹⌋₊\n\ntheorem sinalAlt_inv_nat (k : ℕ) : sinalAlt ((k : ℝ)⁻¹) = (-1) ^ k := by\n  simp [sinalAlt, inv_inv, Nat.floor_natCast]\n\ntheorem seq_tendsto (a : ℕ) :\n    Tendsto (fun n : ℕ => (((2 * n + a + 1 : ℕ) : ℝ))⁻¹) atTop (𝓝[>] 0) := by\n  refine tendsto_nhdsWithin_iff.mpr ⟨?_, Eventually.of_forall fun n => ?_⟩\n  · have h : Tendsto (fun n : ℕ => 2 * n + a + 1) atTop atTop :=\n      tendsto_atTop_mono (fun n => show n ≤ 2 * n + a + 1 by omega) tendsto_id\n    exact tendsto_inv_atTop_zero.comp (tendsto_natCast_atTop_atTop.comp h)\n  · show (0 : ℝ) < _\n    positivity\n\ntheorem sinalAlt_par (n : ℕ) : sinalAlt (((2 * n + 1 + 1 : ℕ) : ℝ))⁻¹ = 1 := by\n  rw [sinalAlt_inv_nat]; exact Even.neg_one_pow ⟨n + 1, by ring⟩\n\ntheorem sinalAlt_impar (n : ℕ) : sinalAlt (((2 * n + 2 + 1 : ℕ) : ℝ))⁻¹ = -1 := by\n  rw [sinalAlt_inv_nat]; exact Odd.neg_one_pow ⟨n + 1, by ring⟩\n\n/-- `sinalAlt` está no estado `oscila` quando `t → 0⁺`. -/\ntheorem sinalAlt_oscila : Comporta (𝓝[>] (0 : ℝ)) sinalAlt oscila := by\n  have hp : Tendsto (fun n : ℕ => sinalAlt (((2 * n + 1 + 1 : ℕ) : ℝ))⁻¹) atTop (𝓝 1) := by\n    simp only [sinalAlt_par]; exact tendsto_const_nhds\n  have hi : Tendsto (fun n : ℕ => sinalAlt (((2 * n + 2 + 1 : ℕ) : ℝ))⁻¹) atTop (𝓝 (-1)) := by\n    simp only [sinalAlt_impar]; exact tendsto_const_nhds\n  refine ⟨?_, ?_, ?_⟩\n  · rintro ⟨L, hL⟩\n    have h1 := tendsto_nhds_unique (hL.comp (seq_tendsto 1)) hp\n    have h2 := tendsto_nhds_unique (hL.comp (seq_tendsto 2)) hi\n    linarith\n  · intro ht\n    exact nao_lim_maisInf hp (ht.comp (seq_tendsto 1))\n  · intro hb\n    exact nao_lim_menosInf hp (hb.comp (seq_tendsto 1))\n\n/-- **As 5 faces de `0/0`**: para cada comportamento existe um par `f, g → 0` cujo quociente o realiza. -/\ntheorem zero_div_zero_cinco_faces (s : Estado7) (hs : eComportamento s = true) :\n    ∃ f g : ℝ → ℝ, Comporta (𝓝[>] (0 : ℝ)) f zero ∧ Comporta (𝓝[>] (0 : ℝ)) g zero ∧\n      Comporta (𝓝[>] (0 : ℝ)) (fun t => f t / g t) s := by\n  have face : ∀ p q : Ponto, 0 < p.m → 0 < q.m →\n      ∃ f g : ℝ → ℝ, Comporta (𝓝[>] (0 : ℝ)) f zero ∧ Comporta (𝓝[>] (0 : ℝ)) g zero ∧\n        Comporta (𝓝[>] (0 : ℝ)) (fun t => f t / g t) (ponto7 (p.div q)) := fun p q hp hq =>\n    ⟨p.germe, q.germe, Ponto.estado_zero_tendsto p hp, Ponto.estado_zero_tendsto q hq,\n      comporta_div_germes p q⟩\n  cases s\n  · have := face ⟨1, 2, one_ne_zero⟩ ⟨1, 1, one_ne_zero⟩ (by norm_num) (by norm_num)\n    simpa [ponto7, Ponto.div] using this\n  · have := face ⟨1, 1, one_ne_zero⟩ ⟨1, 1, one_ne_zero⟩ (by norm_num) (by norm_num)\n    simpa [ponto7, Ponto.div] using this\n  · have := face ⟨1, 1, one_ne_zero⟩ ⟨1, 2, one_ne_zero⟩ (by norm_num) (by norm_num)\n    simpa [ponto7, Ponto.div] using this\n  · have := face ⟨-1, 1, by norm_num⟩ ⟨1, 2, one_ne_zero⟩ (by norm_num) (by norm_num)\n    norm_num [ponto7, Ponto.div] at this ⊢; exact this\n  · refine ⟨fun t => t * sinalAlt t, fun t => t, ?_, ?_, ?_⟩\n    · show Tendsto _ _ _\n      refine squeeze_zero_norm (a := fun t => ‖t‖) (fun t => ?_)\n        (tendsto_norm_zero.mono_left nhdsWithin_le_nhds)\n      simp [sinalAlt, norm_mul, norm_pow]\n    · exact tendsto_id.mono_left nhdsWithin_le_nhds\n    · refine comporta_congr ?_ sinalAlt_oscila\n      filter_upwards [self_mem_nhdsWithin] with t ht\n      field_simp [ne_of_gt (show (0 : ℝ) < t from ht)]\n  · simp [eComportamento] at hs\n  · simp [eComportamento] at hs\n\n/-- **Otimalidade**: nenhum estado de comportamento é correto para todo `0/0`; `indeterminado` é forçado. -/\ntheorem zero_div_zero_sem_estado_correto :\n    ¬ ∃ s, eComportamento s = true ∧ ∀ f g : ℝ → ℝ,\n      Comporta (𝓝[>] (0 : ℝ)) f zero → Comporta (𝓝[>] (0 : ℝ)) g zero →\n        Comporta (𝓝[>] (0 : ℝ)) (fun t => f t / g t) s := by\n  rintro ⟨s, hs, hall⟩\n  -- escolhe uma face diferente de s\n  have key : ∀ r, eComportamento r = true → r ≠ s → False := fun r hr hrs => by\n    obtain ⟨f, g, hf, hg, hq⟩ := zero_div_zero_cinco_faces r hr\n    exact hrs (classificacao_exclusiva hr hs hq (hall f g hf hg))\n  by_cases h : s = zero\n  · exact key finito rfl (by rw [h]; decide)\n  · exact key zero rfl (Ne.symm h)\n\n/-! ## A obrigação O1 na linguagem de estados -/\n\nopen ATK.Conditional.Riemann in\n/-- `D_N` no estado `zero` + ponte de Báez-Duarte ⇒ RH. O antecedente é a obrigação O1. -/\ntheorem riemann_de_estado_zero (hB : BaezDuarteCriterion) (h : Comporta atTop DN zero) :\n    RiemannHypothesis :=\n  hB h\n\nopen ATK.Conditional.Riemann in\n/-- O majorante logarítmico coloca `D_N` no estado `zero`. -/\ntheorem estado_zero_de_majorante (h : UniformLogBound) : Comporta atTop DN zero :=\n  DN_tendsto_zero h\n\nopen ATK.Conditional.Riemann in\n/-- Sem informação, a estrutura só garante `indeterminado` para `D_N` (que vale para qualquer função). -/\ntheorem DN_indeterminado : Comporta atTop DN indeterminado := trivial\n\n/-! ## Derivação de pontos -/\n\n/-- Derivada de um ponto de ordem não nula: `(a·tᵐ)' = (a·m)·t^(m−1)`. -/\nnoncomputable def derivPonto (p : Ponto) (hm : p.m ≠ 0) : Ponto :=\n  ⟨p.a * p.m, p.m - 1, mul_ne_zero p.a_ne (Int.cast_ne_zero.mpr hm)⟩\n\n/-- **Lei de derivação**: o germe é derivável fora de 0 e a derivada é o germe do ponto derivado. -/\ntheorem germe_hasDerivAt (p : Ponto) (hm : p.m ≠ 0) {t : ℝ} (ht : t ≠ 0) :\n    HasDerivAt p.germe ((derivPonto p hm).germe t) t := by\n  have h := (hasDerivAt_zpow p.m t (Or.inl ht)).const_mul p.a\n  have hg : p.germe = fun y => p.a * y ^ p.m := rfl\n  rw [hg]\n  convert h using 1\n  simp only [derivPonto, Ponto.germe]\n  ring\n\n/-- **L'Hôpital preserva o estado**: o quociente das derivadas tem a mesma ordem relativa. -/\ntheorem lhopital_preserva_estado (p q : Ponto) (hp : p.m ≠ 0) (hq : q.m ≠ 0) :\n    ((derivPonto p hp).div (derivPonto q hq)).m = (p.div q).m ∧\n      ((derivPonto p hp).div (derivPonto q hq)).estado = (p.div q).estado := by\n  have : ((derivPonto p hp).div (derivPonto q hq)).m = (p.div q).m := by\n    simp only [derivPonto, Ponto.div]; ring\n  exact ⟨this, by simp only [Ponto.estado, this]⟩\n\n/-! ## Operador de dissipação -/\n\n/-- **Anulação por dissipação total**: `D_{n+1} ≤ D_n − δ_n`, `D ≥ 0`, `Σ δ = D_0` ⇒ `D_n → 0`.\n(O sinal de `δ` nem é necessário.) -/\ntheorem dissipacao_total {D δ : ℕ → ℝ} (h0 : ∀ n, 0 ≤ D n) (hstep : ∀ n, D (n + 1) ≤ D n - δ n)\n    (hsum : HasSum δ (D 0)) : Tendsto D atTop (𝓝 0) := by\n  have hle : ∀ M, D M ≤ D 0 - ∑ n ∈ Finset.range M, δ n := by\n    intro M\n    induction M with\n    | zero => simp\n    | succ M ih => rw [Finset.sum_range_succ]; linarith [hstep M]\n  have hup : Tendsto (fun M => D 0 - ∑ n ∈ Finset.range M, δ n) atTop (𝓝 0) := by\n    have := (tendsto_const_nhds (x := D 0)).sub hsum.tendsto_sum_nat\n    simpa using this\n  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hup h0 hle\n\n/-- **Dissipação total ⟺ limite zero** (para `D` decrescente, com `δ_n = D_n − D_{n+1}`): a rota da\ndissipação é uma reformulação da obrigação `D_n → 0`, não uma estimativa nova. -/\ntheorem dissipacao_iff_limite_zero {D : ℕ → ℝ} (hanti : Antitone D) :\n    HasSum (fun n => D n - D (n + 1)) (D 0) ↔ Tendsto D atTop (𝓝 0) := by\n  have hnn : ∀ n, 0 ≤ D n - D (n + 1) := fun n => sub_nonneg.mpr (hanti (Nat.le_succ n))\n  rw [hasSum_iff_tendsto_nat_of_nonneg hnn]\n  simp_rw [Finset.sum_range_sub']\n  constructor\n  · intro h\n    have := (tendsto_const_nhds (x := D 0)).sub h\n    simpa using this\n  · intro h\n    have := (tendsto_const_nhds (x := D 0)).sub h\n    simpa using this\n\nopen ATK.Conditional.Riemann in\n/-- Rota da dissipação até RH: ponte de Báez-Duarte + dissipação total de `D_N` ⇒ RH. -/\ntheorem riemann_de_dissipacao (hB : BaezDuarteCriterion) {δ : ℕ → ℝ}\n    (hstep : ∀ n, DN (n + 1) ≤ DN n - δ n) (hsum : HasSum δ (DN 0)) : RiemannHypothesis :=\n  hB (dissipacao_total DN_nonneg hstep hsum)\n\nend ATK.IndeterminacyStates\n\n#print axioms ATK.IndeterminacyStates.classificacao_exaustiva\n#print axioms ATK.IndeterminacyStates.nao_zero_finito\n#print axioms ATK.IndeterminacyStates.nao_lim_maisInf\n#print axioms ATK.IndeterminacyStates.nao_lim_menosInf\n#print axioms ATK.IndeterminacyStates.nao_maisInf_menosInf\n#print axioms ATK.IndeterminacyStates.classificacao_exclusiva\n#print axioms ATK.IndeterminacyStates.comporta_congr\n#print axioms ATK.IndeterminacyStates.refina_refl\n#print axioms ATK.IndeterminacyStates.refina_antisymm\n#print axioms ATK.IndeterminacyStates.refina_trans\n#print axioms ATK.IndeterminacyStates.indeterminado_minimo\n#print axioms ATK.IndeterminacyStates.comporta_de_refina\n#print axioms ATK.IndeterminacyStates.formas_indeterminadas\n#print axioms ATK.IndeterminacyStates.mulTab_correta\n#print axioms ATK.IndeterminacyStates.divTab_correta\n#print axioms ATK.IndeterminacyStates.mulTab_mono\n#print axioms ATK.IndeterminacyStates.divTab_mono\n#print axioms ATK.IndeterminacyStates.comporta_germe\n#print axioms ATK.IndeterminacyStates.comporta_div_germes\n#print axioms ATK.IndeterminacyStates.sinalAlt_inv_nat\n#print axioms ATK.IndeterminacyStates.seq_tendsto\n#print axioms ATK.IndeterminacyStates.sinalAlt_par\n#print axioms ATK.IndeterminacyStates.sinalAlt_impar\n#print axioms ATK.IndeterminacyStates.sinalAlt_oscila\n#print axioms ATK.IndeterminacyStates.zero_div_zero_cinco_faces\n#print axioms ATK.IndeterminacyStates.zero_div_zero_sem_estado_correto\n#print axioms ATK.IndeterminacyStates.riemann_de_estado_zero\n#print axioms ATK.IndeterminacyStates.estado_zero_de_majorante\n#print axioms ATK.IndeterminacyStates.DN_indeterminado\n#print axioms ATK.IndeterminacyStates.germe_hasDerivAt\n#print axioms ATK.IndeterminacyStates.lhopital_preserva_estado\n#print axioms ATK.IndeterminacyStates.dissipacao_total\n#print axioms ATK.IndeterminacyStates.dissipacao_iff_limite_zero\n#print axioms ATK.IndeterminacyStates.riemann_de_dissipacao\n"
+  }
+}

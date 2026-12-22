@@ -172,3 +172,32 @@ end ATK.FinalRoot
 #print axioms ATK.FinalRoot.rota_contracao_morta
 #print axioms ATK.FinalRoot.ns_depende_do_modelo
 #print axioms ATK.FinalRoot.pnp_depende_do_modelo
+
+/-!
+## FINAL_ROOT — checkpoint de recuperação 2026-12-15
+
+Integração documental não implica demonstração matemática. Os inventários são
+sobrepostos, não aditivos. Nenhum certificado auxiliar é promovido a produtor.
+
+* `Audit/EXACT_POINT_ATLAS.json` — blob `9791d3615590039de9caff025ce932a629cf961e`: 786 historical declarations; finite residual witnesses.
+* `Audit/UNIVERSAL_LAW_ATLAS.json` — blob `c7ff30bb7df8f5b0de558e64deb63f72d79b258f`: 73 conceptual laws, 18 historical modules, 17 transport source files.
+* `Audit/HISTORICAL_TERMINAL_CERTIFICATE_RECOVERY.json` — blob `06211da3ed0e77782c31a8a36f2e3e822803f46c`: 382 historically closed records of 786.
+* `Audit/ADVANCED_ROUTE_RECOVERY.json` — blob `8111f132d42383c533307c503f710a4f5d876688`: 2440 historical inventory; 19 conditional terminal routes.
+* `Audit/TERMINAL_OBLIGATION_GATE.json` — blob `5898841eff20aa0fde65d11c80e4a264ccabcca4`: 14 exact obligation audit.
+* `docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json` — blob `7742d094629eb748f0fe6d3938c65f879f207377`: 14 exact field signatures.
+* `universal/UNIVERSAL_MASTER_INDEX.json` — blob `44437597c62ba32317baa6e1a3d236442979f5af`: central index.
+
+Campos concretos do ledger: rh, beal, nsB3, nsO3, pnp, modularidade,
+mordellWeil, bsdB6, bsdO6, bsdO7, hodgeB5, hodgeO5, ymB7, ymO8.
+Este ledger é distinto da interface paramétrica PontesRestantes/Produtores acima;
+a correspondência exige adaptação e fidelidade, não mera igualdade de nomes.
+
+Rotas prioritárias: RH (Gram, Mellin, dissipação, majorante); Beal (MDC e descida);
+NS (B3 e enstrofia, excluindo a rota G5 refutada por escala); PNP (SAT de Cook);
+Hodge (casos conhecidos e codimensão intermediária); BSD (posto e termo dominante,
+LIAA implica LCA); YM (reconstrução OS e fidelidade do modelo genuíno).
+
+Estado deste checkpoint: INTEGRATION_COMPLETE=false; TERMINAL_WITNESSES=0/7;
+FINAL_ROOT_MATH=NOT_VERIFIED. Não são proposições nem certificados Lean.
+As metas de encerramento exigem testemunhas reais, auditoria transitiva e reprodução.
+-/

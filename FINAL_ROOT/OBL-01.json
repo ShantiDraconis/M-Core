@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "id": "OBL-01",
+    "schema_version": "FINAL_ROOT-1",
+    "tipo": "OBRIGACAO",
+    "status": "Aberta",
+    "created_commit": "RESOLVE_FROM_GIT_CREATION_HISTORY",
+    "created_hash": "RESOLVE_FROM_CREATION_COMMIT_TREE",
+    "ultima_atualizacao": "2026-12-15",
+    "responsavel": {
+      "path": "FINAL_ROOT.json",
+      "commit": "8e17541fb6e09c639217c1dad005daa0c977be15",
+      "blob": "f5647572a955d066ceb310219eb36a77db8dfe45"
+    }
+  },
+  "obrigacao": {
+    "nome": "RH",
+    "enunciado_exato": "RH.produtor",
+    "fonte_original": {
+      "path": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+      "commit": "c29e19de5fed393d198c08771378de040d9bd86b",
+      "blob": "7742d094629eb748f0fe6d3938c65f879f207377"
+    },
+    "fidelidade_lp12": "TO_RECOVER"
+  },
+  "premissas": [
+    {
+      "id": "OBL-01-P01",
+      "status": "EXCLUDED_EXTERNAL_PROOF_BY_USER_POLICY",
+      "enunciado": "_root_.riemannHypothesis",
+      "fonte": {
+        "repo": "lsernau/grh-lean",
+        "commit": "72fead102f663d5c7a407964a13dc0cf9d977207"
+      },
+      "scope": "External proof requires faithful statement and dependency audit"
+    },
+    {
+      "id": "OBL-01-P02",
+      "status": "OPEN_CORE",
+      "enunciado": "∃ K : ℝ, ∀ N : ℕ, DN N ≤ K / Real.log ((N : ℝ) + 2)",
+      "fonte": "BRANCH-A-22-01",
+      "source_registry": "Audit/RH_INTERNAL_GRAM_BOUND.json"
+    }
+  ],
+  "cadeia_certificada": {
+    "commit": "TO_RECOVER",
+    "hash": "TO_RECOVER",
+    "arquivo_origem": "TO_RECOVER",
+    "print_axioms": "TO_RECOVER"
+  },
+  "candidato_historico": {
+    "candidate": "ATK.Terminal.RH.produtor",
+    "source": "atk-kernel/ATK/Terminal/RH.lean",
+    "blob": "c2e0fe7d81a01731470a378eb9a9453e52724f25",
+    "classification": "EXTERNAL_DEPENDENCY_UNVERIFIED",
+    "dependency": "lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207",
+    "source_commit": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+    "current_kernel_audit": "NOT_EXECUTED"
+  },
+  "dependencias": {
+    "descarrega": [],
+    "depende_de": [],
+    "composicao_condicional": null
+  },
+  "gate": {
+    "path": "Audit/TERMINAL_OBLIGATION_GATE.json",
+    "commit": "8e17541fb6e09c639217c1dad005daa0c977be15",
+    "blob": "5898841eff20aa0fde65d11c80e4a264ccabcca4"
+  },
+  "descarregada": false,
+  "historico": [
+    {
+      "acao": "Registro inicial; proveniencia da criacao no Git",
+      "base_commit": "8e17541fb6e09c639217c1dad005daa0c977be15"
+    }
+  ],
+  "branch_source_references": [
+    {
+      "id": "BRANCH-A-21-01",
+      "repo": "ShantiDraconis/m-core-riemann",
+      "branch": "audit/concrete-gram-7c86ce7",
+      "commit": "02895511efde3212d7ec4be36a20200027a76246",
+      "blob": "7f19aeced071f315ecb2fa84c512e40908e98de9",
+      "path": "lean/MCore/RH/R0/ConcreteGramFinitePrefix.lean",
+      "lines": [
+        8,
+        14,
+        20,
+        31
+      ],
+      "destination": "FINAL_ROOT/OBL-01.json",
+      "scope": "Finite-prefix bound and conditional tail extension; no decay proof",
+      "status": "SOURCE_REFERENCE_RECOVERED_CURRENT_KERNEL_PENDING"
+    },
+    {
+      "id": "BRANCH-A-22-01",
+      "repo": "ShantiDraconis/m-core-riemann",
+      "branch": "audit/gram-residual-exact",
+      "commit": "e7345c1254c993c48b32e9e4d2f67e08bf8cad3d",
+      "blob": "24aead9b89dd20efd2b824ff15f4e3330ed59e9d",
+      "path": "lean/MCore/RH/R0/ConcreteGramLogRate.lean",
+      "lines": [
+        164,
+        177
+      ],
+      "destination": "FINAL_ROOT/OBL-01.json",
+      "scope": "Exact residual equivalence; uniform bound remains open",
+      "status": "SOURCE_REFERENCE_RECOVERED_CURRENT_KERNEL_PENDING"
+    }
+  ],
+  "candidate_chain": {
+    "commit": "52eb8aa76401f0c78e96a6ca0a6ac56c2d4dfdf5",
+    "blob": "c2e0fe7d81a01731470a378eb9a9453e52724f25",
+    "path": "atk-kernel/ATK/Terminal/RH.lean",
+    "line": 28,
+    "scope": "Conditional on external imported theorem"
+  },
+  "identidade": {
+    "id": "OBL-01",
+    "tipo": "OBL",
+    "titulo": "RH",
+    "caminho_canonico": "FINAL_ROOT/OBL-01.json",
+    "alias": []
+  },
+  "tipo_terminal_recuperado": "RH.produtor",
+  "assinatura_textual_recuperada": true,
+  "fontes": [
+    {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "universal-lake-build",
+      "commit_sha": "58e56bfd1c1dfb123607f9864cc35315838aa759",
+      "blob_sha": "7742d094629eb748f0fe6d3938c65f879f207377",
+      "arquivo_origem": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+      "linha": 1
+    },
+    {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "universal-lake-build",
+      "commit_sha": "58e56bfd1c1dfb123607f9864cc35315838aa759",
+      "blob_sha": "3f95c2eafd1f2c9a8a3791fb99eef8ef34613139",
+      "arquivo_origem": "Audit/TERMINAL_OBLIGATION_GATE.json",
+      "linha": 20
+    }
+  ],
+  "reconciliacao_terminal": {
+    "campo": "rh",
+    "classe": "PRODUCER",
+    "tipo_exato": "RH.produtor",
+    "controles_pendentes": [
+      "provenance_verified",
+      "signature_elaborated",
+      "inhabitant_found",
+      "semantic_fidelity_verified",
+      "premises_discharged",
+      "transitive_axioms_verified",
+      "circularity_excluded",
+      "dependency_closure_verified",
+      "reproducible_build_verified",
+      "certificate_verified"
+    ],
+    "gate_declarado": false,
+    "kernel_reexecutado": false
+  },
+  "source_pointers": [
+    {
+      "id": "OBL-01",
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "TO_RECOVER",
+      "commit": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+      "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+      "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+      "linha": 55,
+      "trecho_exato": "  rh : RH.produtor"
+    },
+    {
+      "id": "OBL-01",
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "58e56bfd1c1dfb123607f9864cc35315838aa759",
+      "blob": "3f95c2eafd1f2c9a8a3791fb99eef8ef34613139",
+      "arquivo": "Audit/TERMINAL_OBLIGATION_GATE.json",
+      "linha": 20,
+      "trecho_exato": "      \"field\": \"rh\","
+    }
+  ],
+  "canonical_links": {
+    "signature": {
+      "id": "SIG-TERM-01",
+      "path": "FINAL_ROOT/SIG-TERM-01.json"
+    },
+    "certificate": {
+      "id": "CERT-TERM-01",
+      "path": "FINAL_ROOT/CERT-TERM-01.json"
+    },
+    "witness": {
+      "id": "WIT-TERM-01",
+      "path": "FINAL_ROOT/WIT-TERM-01.json"
+    }
+  },
+  "internal_gram_bound": "Audit/RH_INTERNAL_GRAM_BOUND.json",
+  "internal_su219": {
+    "path": "Audit/RH_SU219_COMPLETE_CHAIN.json",
+    "source_commit": "d6fec8b0081c8079cea23ba9ffbac09f89f40b3b",
+    "source_blob": "9b9d39300ae7fba87197408e6d4c3c3095c035da",
+    "status": "OPEN_CORE",
+    "formalization": "atk-kernel/ATK/RHSU219.lean",
+    "kernel": "CONDITIONAL_PASS",
+    "evidence": "Audit/RH_SU219_KERNEL_RUN_20261216.json",
+    "source_pointer_count": 33
+  },
+  "internal_threshold_gain": {
+    "path": "Audit/RH_THRESHOLD_GAIN.json",
+    "status": "OPEN_CORE",
+    "formalization": "atk-kernel/ATK/RHThresholdGain.lean"
+  }
+}

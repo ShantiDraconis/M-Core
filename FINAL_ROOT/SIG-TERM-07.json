@@ -1,0 +1,123 @@
+{
+  "identidade": {
+    "id": "SIG-TERM-07",
+    "tipo": "SIG",
+    "titulo": "mordellWeil : ATK.LigacaoBSD.MordellWeil",
+    "caminho_canonico": "FINAL_ROOT/SIG-TERM-07.json",
+    "alias": []
+  },
+  "enunciado": "mordellWeil : ATK.LigacaoBSD.MordellWeil",
+  "premissas": {
+    "status": "ELABORATION_PENDING",
+    "contexto_por_referencia": {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "HISTORICAL_COMMIT_PINNED",
+      "commit_sha": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+      "blob_sha": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+      "arquivo_origem": "atk-kernel/ATK/ClosedMathReal.lean",
+      "linha": 67
+    }
+  },
+  "conclusao": "ATK.LigacaoBSD.MordellWeil",
+  "dependencias": {
+    "depende_de": [
+      "DEF-BSD-POSTO-MW"
+    ],
+    "dependem_dele": [
+      "OBL-07"
+    ],
+    "completude": "NOT_VERIFIED",
+    "definition_pointer": {
+      "id": "DEF-BSD-POSTO-MW",
+      "path": "FINAL_ROOT/DEF-BSD-POSTO-MW.json"
+    }
+  },
+  "fontes": [
+    {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "HISTORICAL_COMMIT_PINNED",
+      "commit_sha": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+      "blob_sha": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+      "arquivo_origem": "atk-kernel/ATK/ClosedMathReal.lean",
+      "linha": 67
+    },
+    {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "universal-lake-build",
+      "commit_sha": "496c5ab2c0b94fd51fe61a1ea411a0e8024f58be",
+      "blob_sha": "483dcaa51021440a2631c42bfe4065806bc8a99e",
+      "arquivo_origem": "atk-kernel/ATK/LigacaoBSD.lean",
+      "linha": 89
+    },
+    {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "universal-lake-build",
+      "commit_sha": "a0c6e0cdb720044192b6b7115ccd8cf9998e08e3",
+      "blob_sha": "483dcaa51021440a2631c42bfe4065806bc8a99e",
+      "arquivo_origem": "atk-kernel/ATK/LigacaoBSD.lean",
+      "linha": 46
+    }
+  ],
+  "certificacao": {
+    "source_blob_verified": true,
+    "signature_elaborated": false,
+    "kernel_executed": false,
+    "semantic_fidelity_verified": false,
+    "definition_source_recovered": true
+  },
+  "status": "SOURCE_RECOVERED",
+  "declaracao": "mordellWeil",
+  "assinatura_formal": "ATK.LigacaoBSD.MordellWeil",
+  "escopo": "STRUCTURE_FIELD_TEXT_NOT_ELABORATED",
+  "historico": [],
+  "definicao_textual": "def MordellWeil : Prop :=\n  ∀ E : WeierstrassCurve ℚ, E.IsElliptic → postoMW E ≠ ⊤",
+  "target_dependency_definition": {
+    "source": {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "universal-lake-build",
+      "commit_sha": "a0c6e0cdb720044192b6b7115ccd8cf9998e08e3",
+      "blob_sha": "483dcaa51021440a2631c42bfe4065806bc8a99e",
+      "arquivo_origem": "atk-kernel/ATK/LigacaoBSD.lean",
+      "linha": 46
+    },
+    "definition": "noncomputable def postoMW (E : WeierstrassCurve ℚ) : ℕ∞ :=\n  Cardinal.toENat (Module.rank ℤ E.toAffine.Point)",
+    "scope": "Integral module rank converted to ENat; finite rank alone does not entail finite generation.",
+    "semantic_fidelity_verified": false,
+    "signature_elaborated": false
+  },
+  "source_pointers": [
+    {
+      "id": "SIG-TERM-07",
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "HISTORICAL_COMMIT_PINNED",
+      "commit": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+      "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+      "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+      "linha": 67,
+      "linha_final": 67,
+      "trecho_exato": "  mordellWeil : ATK.LigacaoBSD.MordellWeil"
+    },
+    {
+      "id": "SIG-TERM-07",
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "496c5ab2c0b94fd51fe61a1ea411a0e8024f58be",
+      "blob": "483dcaa51021440a2631c42bfe4065806bc8a99e",
+      "arquivo": "atk-kernel/ATK/LigacaoBSD.lean",
+      "linha": 89,
+      "linha_final": 90,
+      "trecho_exato": "def MordellWeil : Prop :=\n  ∀ E : WeierstrassCurve ℚ, E.IsElliptic → postoMW E ≠ ⊤"
+    },
+    {
+      "id": "SIG-TERM-07",
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "a0c6e0cdb720044192b6b7115ccd8cf9998e08e3",
+      "blob": "483dcaa51021440a2631c42bfe4065806bc8a99e",
+      "arquivo": "atk-kernel/ATK/LigacaoBSD.lean",
+      "linha": 46,
+      "linha_final": 47,
+      "trecho_exato": "noncomputable def postoMW (E : WeierstrassCurve ℚ) : ℕ∞ :=\n  Cardinal.toENat (Module.rank ℤ E.toAffine.Point)"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+FROM ubuntu:24.04
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates zstd git build-essential && rm -rf /var/lib/apt/lists/*
+RUN curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o /tmp/lean.tar.zst && tar --zstd -xf /tmp/lean.tar.zst -C /opt && rm /tmp/lean.tar.zst
+ENV PATH=/opt/lean-4.19.0-linux/bin:$PATH
+WORKDIR /audit
+COPY lakefile.lean lean-toolchain ./
+COPY external/pi/formal/ external/pi/formal/
+COPY external/pi/run-exact-audit.sh /audit/run-exact-audit.sh
+CMD ["bash","/audit/run-exact-audit.sh"]

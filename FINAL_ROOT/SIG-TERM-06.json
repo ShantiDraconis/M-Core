@@ -1,0 +1,123 @@
+{
+  "identidade": {
+    "id": "SIG-TERM-06",
+    "tipo": "SIG",
+    "titulo": "modularidade : ATK.LigacaoBSD.Modularidade",
+    "caminho_canonico": "FINAL_ROOT/SIG-TERM-06.json",
+    "alias": []
+  },
+  "enunciado": "modularidade : ATK.LigacaoBSD.Modularidade",
+  "premissas": {
+    "status": "ELABORATION_PENDING",
+    "contexto_por_referencia": {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "HISTORICAL_COMMIT_PINNED",
+      "commit_sha": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+      "blob_sha": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+      "arquivo_origem": "atk-kernel/ATK/ClosedMathReal.lean",
+      "linha": 65
+    }
+  },
+  "conclusao": "ATK.LigacaoBSD.Modularidade",
+  "dependencias": {
+    "depende_de": [
+      "DEF-BSD-CONTINUACAO"
+    ],
+    "dependem_dele": [
+      "OBL-06"
+    ],
+    "completude": "NOT_VERIFIED",
+    "definition_pointer": {
+      "id": "DEF-BSD-CONTINUACAO",
+      "path": "FINAL_ROOT/DEF-BSD-CONTINUACAO.json"
+    }
+  },
+  "fontes": [
+    {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "HISTORICAL_COMMIT_PINNED",
+      "commit_sha": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+      "blob_sha": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+      "arquivo_origem": "atk-kernel/ATK/ClosedMathReal.lean",
+      "linha": 65
+    },
+    {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "universal-lake-build",
+      "commit_sha": "496c5ab2c0b94fd51fe61a1ea411a0e8024f58be",
+      "blob_sha": "483dcaa51021440a2631c42bfe4065806bc8a99e",
+      "arquivo_origem": "atk-kernel/ATK/LigacaoBSD.lean",
+      "linha": 85
+    },
+    {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "universal-lake-build",
+      "commit_sha": "a0c6e0cdb720044192b6b7115ccd8cf9998e08e3",
+      "blob_sha": "483dcaa51021440a2631c42bfe4065806bc8a99e",
+      "arquivo_origem": "atk-kernel/ATK/LigacaoBSD.lean",
+      "linha": 42
+    }
+  ],
+  "certificacao": {
+    "source_blob_verified": true,
+    "signature_elaborated": false,
+    "kernel_executed": false,
+    "semantic_fidelity_verified": false,
+    "definition_source_recovered": true
+  },
+  "status": "SOURCE_RECOVERED",
+  "declaracao": "modularidade",
+  "assinatura_formal": "ATK.LigacaoBSD.Modularidade",
+  "escopo": "STRUCTURE_FIELD_TEXT_NOT_ELABORATED",
+  "historico": [],
+  "definicao_textual": "def Modularidade : Prop :=\n  ∀ E : WeierstrassCurve ℚ, E.IsElliptic → ∃ F : ℂ → ℂ, Continuacao E F ∧ analyticOrderAt F 1 ≠ ⊤",
+  "target_dependency_definition": {
+    "source": {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "universal-lake-build",
+      "commit_sha": "a0c6e0cdb720044192b6b7115ccd8cf9998e08e3",
+      "blob_sha": "483dcaa51021440a2631c42bfe4065806bc8a99e",
+      "arquivo_origem": "atk-kernel/ATK/LigacaoBSD.lean",
+      "linha": 42
+    },
+    "definition": "def Continuacao (E : WeierstrassCurve ℚ) (F : ℂ → ℂ) : Prop :=\n  Differentiable ℂ F ∧ ∀ s : ℂ, 3 / 2 < s.re → F s = E.LSeries s",
+    "scope": "Entire continuation agreeing with actual LSeries on Re(s)>3/2; not a statement of modular-form correspondence.",
+    "semantic_fidelity_verified": false,
+    "signature_elaborated": false
+  },
+  "source_pointers": [
+    {
+      "id": "SIG-TERM-06",
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "HISTORICAL_COMMIT_PINNED",
+      "commit": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+      "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+      "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+      "linha": 65,
+      "linha_final": 65,
+      "trecho_exato": "  modularidade : ATK.LigacaoBSD.Modularidade"
+    },
+    {
+      "id": "SIG-TERM-06",
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "496c5ab2c0b94fd51fe61a1ea411a0e8024f58be",
+      "blob": "483dcaa51021440a2631c42bfe4065806bc8a99e",
+      "arquivo": "atk-kernel/ATK/LigacaoBSD.lean",
+      "linha": 85,
+      "linha_final": 86,
+      "trecho_exato": "def Modularidade : Prop :=\n  ∀ E : WeierstrassCurve ℚ, E.IsElliptic → ∃ F : ℂ → ℂ, Continuacao E F ∧ analyticOrderAt F 1 ≠ ⊤"
+    },
+    {
+      "id": "SIG-TERM-06",
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "a0c6e0cdb720044192b6b7115ccd8cf9998e08e3",
+      "blob": "483dcaa51021440a2631c42bfe4065806bc8a99e",
+      "arquivo": "atk-kernel/ATK/LigacaoBSD.lean",
+      "linha": 42,
+      "linha_final": 43,
+      "trecho_exato": "def Continuacao (E : WeierstrassCurve ℚ) (F : ℂ → ℂ) : Prop :=\n  Differentiable ℂ F ∧ ∀ s : ℂ, 3 / 2 < s.re → F s = E.LSeries s"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "meta": {
+    "id": "OBL-10",
+    "schema_version": "FINAL_ROOT-1",
+    "tipo": "OBRIGACAO",
+    "status": "Aberta",
+    "created_commit": "RESOLVE_FROM_GIT_CREATION_HISTORY",
+    "created_hash": "RESOLVE_FROM_CREATION_COMMIT_TREE",
+    "ultima_atualizacao": "2026-12-15",
+    "responsavel": {
+      "path": "FINAL_ROOT.json",
+      "commit": "8e17541fb6e09c639217c1dad005daa0c977be15",
+      "blob": "f5647572a955d066ceb310219eb36a77db8dfe45"
+    }
+  },
+  "obrigacao": {
+    "nome": "BSD-O7",
+    "enunciado_exato": "BSD.produtorO7 ATK.BSDRefinada.modeloCompleto",
+    "fonte_original": {
+      "path": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+      "commit": "c29e19de5fed393d198c08771378de040d9bd86b",
+      "blob": "7742d094629eb748f0fe6d3938c65f879f207377"
+    },
+    "fidelidade_lp12": "TO_RECOVER"
+  },
+  "premissas": [
+    {
+      "id": "OBL-10-P01",
+      "status": "OPEN_CORE",
+      "enunciado": "Universal finiteness of Sha and exact leading coefficient identity",
+      "fonte": "BRANCH-A-07-01"
+    },
+    {
+      "id": "OBL-10-P02",
+      "status": "PARTIAL_LOCAL_TO_GLOBAL_TRANSPORT",
+      "fonte": "BRANCH-A-05-01",
+      "scope": "Local coefficient bounds must be proved"
+    }
+  ],
+  "cadeia_certificada": {
+    "commit": "TO_RECOVER",
+    "hash": "TO_RECOVER",
+    "arquivo_origem": "TO_RECOVER",
+    "print_axioms": "TO_RECOVER"
+  },
+  "candidato_historico": null,
+  "dependencias": {
+    "descarrega": [
+      "OBL-06"
+    ],
+    "depende_de": [],
+    "composicao_condicional": {
+      "path": "atk-kernel/ATK/GeneratingLaws/Composition.lean",
+      "commit": "2137cf4a9ce1fec92d81c49fd018e29a13afc0b8",
+      "declaration": "modularity_from_LIAA",
+      "blob": "de8c39cfdd288d6db4f626dcf4e629d2beab4c7e",
+      "line": 15
+    }
+  },
+  "gate": {
+    "path": "Audit/TERMINAL_OBLIGATION_GATE.json",
+    "commit": "8e17541fb6e09c639217c1dad005daa0c977be15",
+    "blob": "5898841eff20aa0fde65d11c80e4a264ccabcca4"
+  },
+  "descarregada": false,
+  "historico": [
+    {
+      "acao": "Registro inicial; proveniencia da criacao no Git",
+      "base_commit": "8e17541fb6e09c639217c1dad005daa0c977be15"
+    }
+  ],
+  "branch_source_references": [
+    {
+      "id": "BRANCH-A-05-01",
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "proof/bsd-coefficient-bound-retry-20261212",
+      "commit": "856d2fab429db0356080f53709a70265ab419cbb",
+      "blob": "6076ff8c88324ed4d7c2c6e3bce647e539efa577",
+      "path": "atk-kernel/ATK/BSDUniversalCoefficientBound.lean",
+      "lines": [
+        7
+      ],
+      "destination": "FINAL_ROOT/OBL-10.json",
+      "scope": "Local-to-global coefficient transport conditional on local bounds",
+      "status": "SOURCE_REFERENCE_RECOVERED_CURRENT_KERNEL_PENDING"
+    },
+    {
+      "id": "BRANCH-A-06-01",
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "proof/bsd-e32-odd-reduction-20261212",
+      "commit": "cca35a2ac4d649104055d10ccee5ca8eccc9b5b2",
+      "blob": "4e301641bf2f6aed41f9d37c2083ab8fa6a7908c",
+      "path": "certificates/bsd/E32_ODD_REDUCTION_1bdb371.json",
+      "lines": [
+        2,
+        3,
+        57
+      ],
+      "destination": "FINAL_ROOT/OBL-10.json",
+      "scope": "Historical certificate for E32 odd reduction; not general BSD",
+      "status": "SOURCE_REFERENCE_RECOVERED_CURRENT_KERNEL_PENDING"
+    },
+    {
+      "id": "BRANCH-A-07-01",
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "proof/bsd-e32-tamagawa-at-two-20261212",
+      "commit": "3f42220d8bb1ed3f5188e4dd502b69a41428c90d",
+      "blob": "db6c77633bdd04e4d37313628cef703b1bfe7096",
+      "path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+      "lines": [
+        18,
+        19,
+        24,
+        26
+      ],
+      "destination": "FINAL_ROOT/OBL-10.json",
+      "scope": "Historical E32 Tamagawa checkpoint, single curve",
+      "status": "SOURCE_REFERENCE_RECOVERED_CURRENT_KERNEL_PENDING"
+    },
+    {
+      "id": "BRANCH-A-08-01",
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "proof/bsd-local-factors-20261212",
+      "commit": "1fd9448dea7b07bea7200e840173474f3068b3a5",
+      "blob": "8faf4377d8a6249805420559ee966d6dd429fbfe",
+      "path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+      "lines": [
+        2278
+      ],
+      "destination": "FINAL_ROOT/OBL-10.json",
+      "scope": "Historical local factor checkpoint, further certificate tracing pending",
+      "status": "SOURCE_REFERENCE_RECOVERED_CURRENT_KERNEL_PENDING"
+    },
+    {
+      "id": "BRANCH-A-09-01",
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "proof/bsd-o7-sha-layers-20261212",
+      "commit": "d6b2d8f3a667b28870ad53a58dd141ffb673dcf9",
+      "blob": "eb4504cb08c84816a2fa200f0c19a3a3162bdd67",
+      "path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+      "lines": [
+        2278
+      ],
+      "destination": "FINAL_ROOT/OBL-10.json",
+      "scope": "Branch index reference; exact Sha-layer certificate still to trace",
+      "status": "SOURCE_REFERENCE_RECOVERED_CURRENT_KERNEL_PENDING"
+    }
+  ],
+  "identidade": {
+    "id": "OBL-10",
+    "tipo": "OBL",
+    "titulo": "BSD-O7",
+    "caminho_canonico": "FINAL_ROOT/OBL-10.json",
+    "alias": []
+  },
+  "tipo_terminal_recuperado": "BSD.produtorO7 ATK.BSDRefinada.modeloCompleto",
+  "assinatura_textual_recuperada": true,
+  "fontes": [
+    {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "universal-lake-build",
+      "commit_sha": "308735139e438c447771faefea8a56fecffb01eb",
+      "blob_sha": "7742d094629eb748f0fe6d3938c65f879f207377",
+      "arquivo_origem": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+      "linha": 1
+    },
+    {
+      "repo_origem": "ShantiDraconis/M-Core",
+      "branch_origem": "universal-lake-build",
+      "commit_sha": "308735139e438c447771faefea8a56fecffb01eb",
+      "blob_sha": "3f95c2eafd1f2c9a8a3791fb99eef8ef34613139",
+      "arquivo_origem": "Audit/TERMINAL_OBLIGATION_GATE.json",
+      "linha": 257
+    }
+  ],
+  "reconciliacao_terminal": {
+    "campo": "bsdO7",
+    "classe": "PRODUCER",
+    "tipo_exato": "BSD.produtorO7 ATK.BSDRefinada.modeloCompleto",
+    "controles_pendentes": [
+      "provenance_verified",
+      "signature_elaborated",
+      "inhabitant_found",
+      "semantic_fidelity_verified",
+      "premises_discharged",
+      "transitive_axioms_verified",
+      "circularity_excluded",
+      "dependency_closure_verified",
+      "reproducible_build_verified",
+      "certificate_verified"
+    ],
+    "gate_declarado": false,
+    "kernel_reexecutado": false
+  },
+  "source_pointers": [
+    {
+      "id": "OBL-10",
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "TO_RECOVER",
+      "commit": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+      "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+      "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+      "linha": 73,
+      "trecho_exato": "  bsdO7 : BSD.produtorO7 ATK.BSDRefinada.modeloCompleto"
+    },
+    {
+      "id": "OBL-10",
+      "repo": "ShantiDraconis/M-Core",
+      "branch": "universal-lake-build",
+      "commit": "308735139e438c447771faefea8a56fecffb01eb",
+      "blob": "3f95c2eafd1f2c9a8a3791fb99eef8ef34613139",
+      "arquivo": "Audit/TERMINAL_OBLIGATION_GATE.json",
+      "linha": 257,
+      "trecho_exato": "      \"field\": \"bsdO7\","
+    }
+  ],
+  "canonical_links": {
+    "signature": {
+      "id": "SIG-TERM-10",
+      "path": "FINAL_ROOT/SIG-TERM-10.json"
+    },
+    "certificate": {
+      "id": "CERT-TERM-10",
+      "path": "FINAL_ROOT/CERT-TERM-10.json"
+    },
+    "witness": {
+      "resultado": "TO_RECOVER",
+      "procurou_em": [
+        {
+          "arquivo": "universal/UNIVERSAL_MASTER_INDEX.json",
+          "campo": "canonical_registry.terminal_witness_candidates"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "name": "GUR",
+  "version": 1,
+  "terminals": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "eventTypes": [
+    "P",
+    "Q",
+    "R",
+    "C",
+    "S",
+    "I",
+    "D",
+    "T",
+    "K",
+    "Z",
+    "E",
+    "G"
+  ],
+  "productions": [
+    [
+      "P",
+      "PQ"
+    ],
+    [
+      "Q",
+      "QQ"
+    ],
+    [
+      "Q",
+      "QR"
+    ],
+    [
+      "P",
+      "C(P)"
+    ],
+    [
+      "PQ",
+      "PIQ"
+    ],
+    [
+      "Q",
+      "T(Q)"
+    ],
+    [
+      "QR",
+      "QRK"
+    ],
+    [
+      "Q",
+      "QGQ"
+    ],
+    [
+      "Q",
+      "S(Q)"
+    ],
+    [
+      "Q",
+      "D(Q)"
+    ],
+    [
+      "TQ",
+      "TZ"
+    ],
+    [
+      "TQ",
+      "TE"
+    ]
+  ],
+  "semantics": {
+    "complement": "digitwise 9-x",
+    "insertion": "concatenation",
+    "reconvergence": "exact equality of aligned suffix",
+    "rupture": "nonzero residual relative to declared predictor"
+  },
+  "witness": {
+    "p": "012345",
+    "complement": "987654",
+    "q1": "0382689",
+    "q2": "89709",
+    "positions": [
+      279021473,
+      288065655
+    ],
+    "status": "observed pair; not causal rule"
+  },
+  "validation": {
+    "freezeBeforeHoldout": true,
+    "baseline": "iid uniform plus selection-matched controls",
+    "metrics": [
+      "held-out log loss",
+      "total description length including grammar",
+      "coverage",
+      "false positives"
+    ],
+    "externalObligations": "open"
+  }
+}
