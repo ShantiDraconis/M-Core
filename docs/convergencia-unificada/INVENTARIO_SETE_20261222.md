@@ -62,3 +62,17 @@ YM: o texto do Clay não define "corresponde a Yang–Mills clássico"; a forma 
 - `ATK/HodgeAnalitico.lean`: `PN N = ℙᴺ(ℂ)` com a topologia quociente de `ℂ^{N+1} ∖ 0`; `Zeros I` (zeros dos homogêneos de `I`, independentes do representante: `eval_smul_homog`, `mem_zeros_mk`); `XC I : TopCat`. Teoremas: `isClosed_zeros`, `compactSpace_PN`, `compactSpace_XC`. Gate PASS.
 - Falta neste objeto: Hausdorff de `ℙᴺ(ℂ)` (ação própria de `ℂˣ`) e a ponte com o esquema (imersão fechada em `Proj` ↔ ideal homogêneo), ausente da Mathlib.
 - Objetos 2 e 3 (de Rham em `X(ℂ)` com comparação com a singular; classe de ciclo) exigem estrutura de variedade complexa em `ℙᴺ(ℂ)` e formas diferenciais em variedades, também ausentes. Não iniciados nesta rodada.
+
+## Elos RH.1, RH.2, RH.4, NS.1: variantes fortalecidas
+
+- `ATK/ElosFortalecidos.lean` (gate PASS):
+  - RH.2 sem gênero refutada: `e^{w²}` não tem zeros, tem coeficientes `≥ 0` e o menor `[[c₁,c₀],[c₂,c₁]] = −1`; a ponte RH.2 precisa da hipótese de gênero (Hadamard/Edrei), não só da localização dos zeros (`rh2_sem_genero_refutado`).
+  - RH.4 finito refutada: `¬ ∃ N, D_N = 0` (`rh4_finito_refutado`, de `RelacionalDN.DN_pos`).
+  - RH.1: só a variante estrita (todas as entradas > 0), que falha trivialmente (`toep_nao_estrita`); nenhuma variante fortalecida informativa encontrada.
+  - NS.1: a variante "NS.1 controla dados grandes" já estava refutada (`NSExplosao.explosao_comparacao`); nenhuma nova.
+
+## RH.3 em ordem ≥ 4
+
+- `ATK/JanelasOrdemK.lean` (gate PASS): janelas `k×k` contíguas como menores de `toep aXi`; `tn_janelaK` (RH.1 ⇒ todas ≥ 0), `nao_rh_de_janelaK` (com RH.2, uma negativa refuta RH), elo `RH_CDk k`.
+- Observado (CONVERGING): `numerics/xi_janelas_ordem4_6.json`, janelas de ordem 4, 5 e 6 positivas em n = 0–40 (dps 80); 3000 menores gerais de ordem 4 (índices < 24) sem negativo.
+- Sem prova no kernel da positividade para todo n: exige cotas certificadas dos coeficientes de Ξ (integrais), não disponíveis.

@@ -37,6 +37,7 @@ import ATK.DeclarationRegistry
 import ATK.DependencyClosure
 import ATK.DependencyRanking
 import ATK.DirectConvergence
+import ATK.ElosFortalecidos
 import ATK.EvidenciaCertificados
 import ATK.FinalCertificate
 import ATK.FinalRootClayBeal
@@ -89,6 +90,7 @@ import ATK.Intersections.NS_Hodge_Decomposition
 import ATK.Intersections.NS_YM_Contraction
 import ATK.Intersections.PNP_Beal_Discrete
 import ATK.Intersections.ResidualTransportLemmas
+import ATK.JanelasOrdemK
 import ATK.LCDU.Pointwise
 import ATK.LCDU.Tests
 import ATK.LCDUTerminalComposition
