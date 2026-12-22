@@ -1,6 +1,6 @@
 import Mathlib
 namespace ATK.DiscreteLoss
-def loss (d e : ℝ) : ℝ := (d-e)/d
+noncomputable def loss (d e : ℝ) : ℝ := (d-e)/d
 theorem step (d e : ℝ) (hd : d ≠ 0) : e = d*(1-loss d e) := by
   unfold loss
   field_simp [hd] <;> ring
