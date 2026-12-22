@@ -1,9 +1,9 @@
 import Mathlib
 namespace SD001SphereTorus
 def q (x y : ℝ) : ℝ := 1+x^2+y^2
-def X (x y : ℝ) : ℝ := 2*x/q x y
-def Y (x y : ℝ) : ℝ := 2*y/q x y
-def Z (x y : ℝ) : ℝ := (1-x^2-y^2)/q x y
+noncomputable def X (x y : ℝ) : ℝ := 2*x/q x y
+noncomputable def Y (x y : ℝ) : ℝ := 2*y/q x y
+noncomputable def Z (x y : ℝ) : ℝ := (1-x^2-y^2)/q x y
 theorem sphere (x y : ℝ) : X x y ^ 2 + Y x y ^ 2 + Z x y ^ 2 = 1 := by
   have h : q x y ≠ 0 := by unfold q; positivity
   unfold X Y Z

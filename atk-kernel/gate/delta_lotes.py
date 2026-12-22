@@ -119,7 +119,9 @@ def main():
             t1 = time.time()
             rcb = rodar([LAKE, "build", m], os.path.join(OUT, tag + ".build"))
             rca = rodar([LAKE, "env", "lean", f], os.path.join(OUT, tag + ".audit")) if rcb == 0 else 1
-            erros = [l for l in ler(os.path.join(OUT, tag + ".build")).splitlines() if re.search(r":\d+:\d+: error", l)][:20]
+            erros = [l for l in ler(os.path.join(OUT, tag + ".build")).splitlines() if re.search(r"(?:^|\s)error: \S+:\d+:\d+|:\d+:\d+: error", l)][:20]
+            if rcb != 0 and not erros:
+                erros = [l for l in ler(os.path.join(OUT, tag + ".build")).splitlines() if l.strip()][-20:]
             axs = {}
             for l in ler(os.path.join(OUT, tag + ".audit")).splitlines():
                 mm = re.match(r"'(\S+)' (?:depends on axioms: \[(.*)\]|does not depend on any axioms)", l)
