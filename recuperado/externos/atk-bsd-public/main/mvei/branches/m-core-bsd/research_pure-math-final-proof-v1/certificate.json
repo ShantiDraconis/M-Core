@@ -1,0 +1,154 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/m-core-bsd",
+ "branch": "research/pure-math-final-proof-v1",
+ "branch_state": "parada",
+ "head_commit": "0ef6b929df77326a90533b56e53dc4987f8855e6",
+ "head_commit_date": "2026-09-20T09:04:24+01:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "0ef6b929df77326a90533b56e53dc4987f8855e6",
+   "date": "2026-09-20T09:04:24+01:00",
+   "subject": "audit: preserve stabilization-kernel exact-crossing line"
+  },
+  {
+   "commit": "f45d3bf65e4070ab8095c9100e9fff92b6c2fb55",
+   "date": "2026-09-20T08:42:02+01:00",
+   "subject": "audit: record observed state-2 behavioral signature"
+  },
+  {
+   "commit": "8bdcd93802096dca3732ac6a93fe198e66732150",
+   "date": "2026-09-20T08:38:58+01:00",
+   "subject": "audit: install behavioral signature calculator protocol"
+  },
+  {
+   "commit": "d4323fe48eacc16a60200c4ff915a8dab5d15250",
+   "date": "2026-09-20T04:06:19+01:00",
+   "subject": "audit: install behavioral signature calculator contract"
+  },
+  {
+   "commit": "57b32c374e2bc4719c9d3232f05b0017bc3d12cb",
+   "date": "2026-09-20T01:46:25+01:00",
+   "subject": "cert: freeze GREEN 32979ceb"
+  },
+  {
+   "commit": "32979cebcb5e6e95f23b2f9812ab4fcdfa0ba130",
+   "date": "2026-09-20T00:50:58+01:00",
+   "subject": "research: add Lean parallel residual return interface"
+  },
+  {
+   "commit": "49e1a2a9114b937ff3b0cd8a3b38f75bfdabf984",
+   "date": "2026-09-20T00:48:50+01:00",
+   "subject": "research: wire parallel closure chain to exact frontier"
+  },
+  {
+   "commit": "c9ea1e6e522ecd5c6fc455e1a28d3310fcd16393",
+   "date": "2026-09-20T00:31:25+01:00",
+   "subject": "research: map pure-math path to exact final frontier"
+  },
+  {
+   "commit": "fd9401e7c05b5fcb2a84e6ea22418c596e55b650",
+   "date": "2026-09-19T11:24:46+02:00",
+   "subject": "cert: record green frontier certificate 2026-09-19"
+  },
+  {
+   "commit": "f98be3a7f6dccdb01aa09fa83915cef97c85adfa",
+   "date": "2026-09-19T10:46:29+02:00",
+   "subject": "ci: explicitly certify witness kernel"
+  },
+  {
+   "commit": "2c218efc5b457511a0f43288ad03bdb069429f56",
+   "date": "2026-09-19T10:43:02+02:00",
+   "subject": "attack: isolate BSD rank witness constructor kernel"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-10T04:38:10+00:00",
+  "lean": [
+   "leanprover/lean4:v4.19.0"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "MCore.BackwardAudit.bsd_constructor_closes_rank_part",
+   "file": "lean/MCore/BackwardAudit/WitnessKernel.lean",
+   "line": 25,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(W : BSDWitnessConstructor) : ∀ d : MCore.BSDArithmeticAnalyticData, MCore.BSDOpenCore d"
+  },
+  {
+   "name": "MCore.BackwardAudit.bsd_constructor_iff_rank_contract",
+   "file": "lean/MCore/BackwardAudit/WitnessKernel.lean",
+   "line": 21,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": BSDWitnessConstructor ↔ RankPartWitnessContract"
+  },
+  {
+   "name": "MCore.BackwardAudit.bsd_witness_constructor_still_open",
+   "file": "lean/MCore/BackwardAudit/WitnessKernel.lean",
+   "line": 32,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": bsdWitnessConstructorBuilt = false"
+  },
+  {
+   "name": "MCore.BackwardAudit.constructor_to_rank_contract",
+   "file": "lean/MCore/BackwardAudit/WitnessKernel.lean",
+   "line": 11,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(W : BSDWitnessConstructor) : RankPartWitnessContract"
+  },
+  {
+   "name": "MCore.BackwardAudit.rank_contract_to_constructor",
+   "file": "lean/MCore/BackwardAudit/WitnessKernel.lean",
+   "line": 16,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(W : RankPartWitnessContract) : BSDWitnessConstructor"
+  },
+  {
+   "name": "MCore.Research.return_to_primary",
+   "file": "lean/MCore/Research/ParallelClosure.lean",
+   "line": 10,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{Goal : Prop} (a : ParallelAttack Goal) (h : a.Residual) : Goal"
+  }
+ ],
+ "closed": 6,
+ "files_sha256": {
+  "lake-manifest.json": "b32a0f59f0ac9408fa55d483e9c6c32ca4a6acdc41282f361044f79f51e56dfc",
+  "lakefile.toml": "c344a9ff55bf54d696edd227b2c7be0242fd52112c61edb838969a08113d78ae",
+  "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+  "lean/MCore/BackwardAudit/WithoutOracle.lean": "3f8a3a4dd94a7d1bb5522a26851445cb14f18d326da6bca196bd7c051c523936",
+  "lean/MCore/BackwardAudit/WitnessKernel.lean": "e4d6ce7a9363e2db90147afb098f34338e8c3f976d91b5dbde0cdbf9af2446c8",
+  "lean/MCore/Boundary.lean": "e2a3396e0236c51b66163fb5bb7c21bc92a0dd629688082668d1089a8bfe591a",
+  "lean/MCore/K0.lean": "487e36e32fd0b0838b64f3d491e32f369a094308eb3730d031019102ad1263b4",
+  "lean/MCore/K1.lean": "222fae467b808ffb2fc0d5f3aca17863c9c2c4d7957e8fb3dd9866e4e4398477",
+  "lean/MCore/K10.lean": "32d370334e0ce06fa2a09319f5372020c03ab59875749432f0dc4bf1ee1a906c",
+  "lean/MCore/K11.lean": "6d91a498abf1dd8e254587c5f3a437b20f322b6ae8890e5cc0156b416418a084",
+  "lean/MCore/K12.lean": "03732ff56fca051e4e0a17dcb64f052f9edae443870ea0ce7254679ab10d4d9b",
+  "lean/MCore/K13.lean": "4060682f609b024d6203744fc4bdc4c9ba0d2e47f4a53bc299d0eb208a261a1c",
+  "lean/MCore/K2.lean": "3f1a0e012517f9e673b49f4c422b992ba480adfe768f7c36314a80a3bc753343",
+  "lean/MCore/K3.lean": "dfdcfbafe415cd62707f5eaff511aa18c1725d6374d433fc5696c20cb8c58b1f",
+  "lean/MCore/K4.lean": "c37128beda714ef4e9336461a9bde0a194f3b1b1557c97c030b3aba594190533",
+  "lean/MCore/K5.lean": "ec71bf2b5c20db2979c4b596a3210280a0dffa0f919e8ae47eb0c6285e85edf9",
+  "lean/MCore/K6.lean": "9c4512319152a050c3396d673e6d97baefda358fb71cf2c3138d0a9d4d1c3d0e",
+  "lean/MCore/K7.lean": "159574b0e6a109f924cc66f4dca93f38d58a56fa09d74fee9e85112ec09dc3c6",
+  "lean/MCore/K8.lean": "267c4083d71295cbe98b1fd1e16f02484a03ab15aa2acd3d899b4fe254d33af9",
+  "lean/MCore/K9.lean": "a1d556b7b3f043ba922c6abe9abbe5713e2025eb519b7ee4cb069863f80a2d89",
+  "lean/MCore/Research/ParallelClosure.lean": "0f9b91a26222e1fe7299d37a24d394082889720616d5a6944d1ddacf97177b6a",
+  "lean/MCore/Signature.lean": "8bc546e078ebe4a1e95d478645f3e75bf82a2d972cb82fe96ac71ccfa7aecde9"
+ },
+ "published_at": "2026-11-11T15:17:09Z",
+ "certificate_sha256": "cf3a94d5597c5d45e4593f2c135f83e40253de42f5a2b7cb11cd24e0110802b5"
+}
