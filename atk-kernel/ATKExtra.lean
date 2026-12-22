@@ -337,6 +337,7 @@ import ATK.TransitiveDependencyGraph
 import ATK.TransversalSaturation
 import ATK.TruncamentoCauda
 import ATK.CertificadosZeta
+import ATK.ZeroInfinito
 import ATK.EsferaInversao
 import ATK.QuebraNaoRH
 import ATK.ZerosTruncados
