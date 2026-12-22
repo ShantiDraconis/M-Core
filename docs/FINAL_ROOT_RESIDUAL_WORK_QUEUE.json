@@ -1679,7 +1679,7 @@
     "validation": "No Lean build performed in this update. Preserve all prior terminal states. Prior numerical claims not independently reproduced."
   },
   "semantic_terminal_checkpoint_20261222": {
-    "status": "OPEN",
+    "status": "DIRECT_TYPES_AUDITED_TERMINAL_OPEN",
     "priority": "NEXT_TERMINAL_GATE",
     "baseline": {
       "commit": "0a0c21d929d6c90223b37d8fda1a693262937a18",
@@ -1691,40 +1691,40 @@
     "mc04_fix": {
       "commit": "4899fb2a53a203f7cf5b16abe3cd9fa5fa0ebde9",
       "deployment": "bc5814f5-75cc-413c-a398-859f18c95cad",
-      "status": "VALIDATION_PENDING_AT_CHECKPOINT"
+      "status": "FAILED_BUILD_IMAGE_CAUSE_UNAVAILABLE"
     },
     "targets": [
       {
         "declaration": "ATK.CadeiaCompleta.zero_fora_esvazia",
-        "status": "SEMANTIC_AUDIT_REQUIRED"
+        "status": "OBSTRUCTION_IMPLIES_EMPTY_FINAL_ROOT_NOT_OBSTRUCTION_EXCLUSION"
       },
       {
         "declaration": "ATK.CadeiaCompleta.beal_esvazia",
-        "status": "SEMANTIC_AUDIT_REQUIRED"
+        "status": "OBSTRUCTION_IMPLIES_EMPTY_FINAL_ROOT_NOT_OBSTRUCTION_EXCLUSION"
       },
       {
         "declaration": "ATK.CadeiaCompleta.ns_esvazia",
-        "status": "SEMANTIC_AUDIT_REQUIRED"
+        "status": "OBSTRUCTION_IMPLIES_EMPTY_FINAL_ROOT_NOT_OBSTRUCTION_EXCLUSION"
       },
       {
         "declaration": "ATK.CadeiaCompleta.pnp_esvazia",
-        "status": "SEMANTIC_AUDIT_REQUIRED"
+        "status": "OBSTRUCTION_IMPLIES_EMPTY_FINAL_ROOT_NOT_OBSTRUCTION_EXCLUSION"
       },
       {
         "declaration": "ATK.CadeiaCompleta.bsd_esvazia",
-        "status": "SEMANTIC_AUDIT_REQUIRED"
+        "status": "OBSTRUCTION_IMPLIES_EMPTY_FINAL_ROOT_NOT_OBSTRUCTION_EXCLUSION"
       },
       {
         "declaration": "ATK.CadeiaCompleta.hodge_esvazia",
-        "status": "SEMANTIC_AUDIT_REQUIRED"
+        "status": "OBSTRUCTION_IMPLIES_EMPTY_FINAL_ROOT_NOT_OBSTRUCTION_EXCLUSION"
       },
       {
         "declaration": "ATK.CadeiaCompleta.ym_esvazia",
-        "status": "SEMANTIC_AUDIT_REQUIRED"
+        "status": "OBSTRUCTION_IMPLIES_EMPTY_FINAL_ROOT_NOT_OBSTRUCTION_EXCLUSION"
       },
       {
         "declaration": "ATK.CadeiaCompleta.final_root_real_iff",
-        "status": "SEMANTIC_AUDIT_REQUIRED"
+        "status": "CONDITIONAL_EQUIVALENCE"
       }
     ],
     "required": [
@@ -1737,6 +1737,27 @@
       "Issue terminal certificate only with checked unconditional proof of original target or its negation"
     ],
     "resume_rule": "Do not repeat successful unchanged builds; validate MC04 delta and perform semantic audit before any terminal claim.",
-    "terminal_promotion": false
+    "terminal_promotion": false,
+    "source": "atk-kernel/ATK/CadeiaCompleta.lean@0a0c21d929d6c90223b37d8fda1a693262937a18",
+    "findings": {
+      "refutation": "Each esvazia takes an obstruction witness and returns IsEmpty FINAL_ROOT; no unconditional exclusion.",
+      "equivalence_premises": [
+        "EnstrofiaGlobal",
+        "OSConverse Y"
+      ],
+      "bridges": [
+        "modularidade",
+        "bsdB6",
+        "hodgeB5",
+        "ymB7"
+      ],
+      "metadata": [
+        "c",
+        "f",
+        "pr",
+        "e"
+      ],
+      "next": "Prove original targets independently; audit imported bridge fidelity and transitive dependencies."
+    }
   }
 }
