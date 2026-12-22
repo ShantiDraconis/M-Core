@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\usepackage{../common/mcore-paper}
+
+\title{The Nyman--Beurling--B\'aez-Duarte criterion in both directions,\\
+Bohr--Landau, and the status of the conditional routes:\\
+a Lean~4/Mathlib formalisation report}
+\author{\mcoreauthor\\ \small\mcoreorcid}
+\date{Draft of 21 December 2026 \\ \small Source snapshot: \repo{} at commit \basecommit}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We report kernel-checked formalisations, in Lean~4 with Mathlib, of classical results around
+the Riemann hypothesis (RH) and of three ``bridge'' theorems used elsewhere in the M-Core
+project. For the B\'aez-Duarte distance
+$D_N=\inf_{c}\int_0^\infty\bigl(\chi(t)-\sum_{k\le N}c_k\{1/(kt)\}\bigr)^2dt$ we formalise
+both directions of the criterion $\mathrm{RH}\iff D_N\to0$, with RH taken verbatim from
+Mathlib; the sufficiency direction follows the Mellin-transform argument of Nyman and
+Beurling, and the necessity direction uses a smoothed M\"obius mollifier, a smoothed Perron
+formula and convergence-dominated limits. We also formalise the Bohr--Landau theorem
+$N(\tfrac12+\delta,T)=O(T)$ unconditionally, the enstrophy blow-up criterion and the
+Cook--Levin theorem over faithful models, and two fidelity theorems linking those models to
+the official problem statements. Every result cited is either unconditional or an equivalence;
+\textbf{none of them proves RH or any other open problem}, and we list the conditional routes
+present in the repository together with their premises, all of which are RH itself, an
+equivalent of it, or a statement stronger than it.
+\end{abstract}
+
+\statusbox{\textbf{Status of the claims in this paper.} Every theorem marked \st{VERIFIED} appears
+as \texttt{OK} with axioms $\subseteq\{\lean{propext},\lean{Classical.choice},\lean{Quot.sound}\}$
+in the repository's kernel audit \file{atk-kernel/audits/auditoria_axiomas.tsv} (commit
+\sha{f21df9b}, 2026-10-22), and its module was rebuilt in the recorded Lean~4.35.0 port
+(commit \sha{8fd79d7}, 2026-12-09); the source files have not changed since the port. These are
+local builds recorded in the repository; independent reproduction from the pinned manifest is
+pending. No build was re-run for this paper.}
+
+\section{Setting}
+
+Mathlib defines $\zeta$ on $\mathbb C$ and the proposition
+\[
+\lean{RiemannHypothesis}:\quad \forall s,\ \zeta(s)=0\ \wedge\ s\notin\{-2,-4,\dots\}\ \wedge\ s\ne1
+\ \Longrightarrow\ \operatorname{Re}s=\tfrac12 .
+\]
+All statements below refer to this proposition; no other formulation of RH is used. Let
+$\chi=\mathbf 1_{(0,1]}$ and $\rho_k(t)=\{1/(kt)\}$ (fractional part), $k\ge1$. In
+\file{atk-kernel/ATK/Conditional/Riemann.lean} (blob \sha{e5ae173e2a}):
+\[
+\mathrm{residualSq}(N,c)=\int_{(0,\infty)}\Bigl(\chi(t)-\sum_{k=1}^{N}c_k\rho_k(t)\Bigr)^2dt,
+\qquad
+D_N=\inf_{c\in\mathbb R^N}\mathrm{residualSq}(N,c).
+\]
+The integrand is integrable for every $c$ (bounded near $0$ and $O(t^{-2})$ at infinity,
+\lean{BaezDuarteBridge.integrable\_res\_sq}), so the Lean integral is the genuine squared
+$L^2$ distance; in Mathlib's conventions a non-integrable function would have integral $0$,
+which is why this check matters. Also $D_0=\|\chi\|^2=1$.
+
+\section{Sufficiency: \texorpdfstring{$D_N\to0\Rightarrow\mathrm{RH}$}{D_N -> 0 implies RH}}
+
+\begin{theorem}[\lean{ATK.BaezDuarteBridge.baezDuarteCriterion}, \st{VERIFIED}]
+If $D_N\to0$ then \lean{RiemannHypothesis}.
+\end{theorem}
+
+This is the ``easy'' direction of the Nyman--Beurling criterion
+\cite{Nyman1950,Beurling1955} in B\'aez-Duarte's discrete form \cite{BaezDuarte2003}.
+The formal proof (file \file{atk-kernel/ATK/BaezDuarteBridge.lean}, blob \sha{39b2e11ba8},
+commit \sha{9e27bb5}) follows the standard argument.
+\begin{enumerate}
+\item For $0<\operatorname{Re}s<1$, $\int_0^\infty\rho_k(t)t^{s-1}dt=-\zeta(s)/(s\,k^{s})$; in
+  particular it vanishes at a zero of $\zeta$ (\lean{MellinRho.mellin\_rho\_eq\_zero}),
+  while $\int_0^\infty\chi(t)t^{s-1}dt=1/s$ (\lean{hasMellin\_chi}).
+\item Hence for $f=\chi-\sum c_k\rho_k$ and a zero $s$ with $\tfrac12<\sigma=\operatorname{Re}s<1$,
+  $\int_0^\infty f(t)t^{s-1}dt=1/s$ (\lean{mellin\_res}).
+\item Split the integral at $1$. On $(1,\infty)$, $f(t)=-S/t$ with $S=\sum c_k/k$ and
+  $S^2\le\|f\|^2$ (\lean{tailS\_sq\_le}); on $(0,1]$ use Cauchy--Schwarz with a free
+  parameter $l>0$. This gives
+  $|\int f t^{s-1}|\le\tfrac12\bigl(l\|f\|^2+\tfrac{1}{l(2\sigma-1)}\bigr)+\tfrac{\|f\|}{1-\sigma}$
+  (\lean{key\_ineq}).
+\item If $D_N\to0$, choose $N$, $c$ and $l$ so that the right side is $<1/|s|$: contradiction.
+  So $\zeta\ne0$ in $\tfrac12<\operatorname{Re}s<1$ (\lean{zeta\_ne\_zero\_strip}).
+\item Non-vanishing on $\operatorname{Re}s\ge1$ and the functional equation are taken from
+  Mathlib (\lean{riemannHypothesis\_of\_strip}).
+\end{enumerate}
+
+\section{Necessity: \texorpdfstring{$\mathrm{RH}\Rightarrow D_N\to0$}{RH implies D_N -> 0}}
+
+\begin{theorem}[\lean{ATK.NecessidadeRH.necessidade}, \lean{rh\_iff\_DN}, \lean{rh\_iff\_iInf\_DN}, \st{VERIFIED}]
+\lean{RiemannHypothesis} implies $D_N\to0$. Consequently
+\[
+\mathrm{RH}\iff D_N\to0\iff \inf_N D_N=0 .
+\]
+\end{theorem}
+
+The necessity direction is B\'aez-Duarte's strengthening of the Nyman--Beurling theorem
+\cite{BaezDuarte2003}; see also \cite{Bagchi2006} for a Hilbert-space account. The
+formalisation (file \file{atk-kernel/ATK/NecessidadeRH.lean}, blob \sha{82005caa12}, commit
+\sha{f81c6ef}, 2026-10-15) avoids the sharp-cutoff mollifier, which would require finer
+information on $1/\zeta$, and uses instead the smoothed coefficients
+\[
+a_{\varepsilon,N}(n)=\mu(n)\Bigl(1-\frac nN\Bigr)_+n^{-\varepsilon},\qquad
+\sum_{n\le N}a_{\varepsilon,N}(n)n^{-s}=A_N(s+\varepsilon).
+\]
+Under RH, with $s=\tfrac12+i\tau$, $w=s+\varepsilon$, $\varrho=1+|\tau|$ and
+$0<\varepsilon\le\tfrac14$, the following bounds are proved:
+\begin{itemize}
+\item $|A_N(w)-1/\zeta(w)|\le C_A N^{-\varepsilon/2}\varrho^{1/16}$, from a smoothed Perron formula
+  and a contour shift (\lean{PerronSuave.norm\_AN\_sub\_le}, file \file{atk-kernel/ATK/PerronSuave.lean});
+\item $|\zeta(w)|\le C_Z\varrho^{1/16}$ to the right of the critical line under RH
+  (\lean{RHLogZeta.norm\_zeta\_le\_RH}; cf.\ \cite[\S14.2]{Titchmarsh1986});
+\item $|\zeta(s)/\zeta(s+\varepsilon)|\le 28\,C_E\varrho^{1/8}$ uniformly in $\varepsilon$, by
+  Phragm\'en--Lindel\"of (\lean{RazaoZeta.norm\_razao\_le}).
+\end{itemize}
+Hence the spectral error $|1-\zeta(s)A_N(w)|^2/|s|^2$ is dominated by an integrable
+$8K^2\varrho^{-3/2}$, and dominated convergence gives
+$\inf_ND_N\le(2\pi)^{-1}J(\varepsilon)$ for every $\varepsilon\in(0,\tfrac14]$
+(\lean{iInf\_DN\_le\_J\_RH}), where $J(\varepsilon)$ is the integral of
+$|1-\zeta(s)/\zeta(s+\varepsilon)|^2/|s|^2$ over the critical line. Since the zeros on the
+line are countable, $\zeta(s)/\zeta(s+\varepsilon)\to1$ almost everywhere, and a second
+application of dominated convergence gives $J(\varepsilon)\to0$ (\lean{tendsto\_J\_RH}).
+
+\begin{remark}
+The equivalence is a reformulation: it moves the difficulty of RH into the statement
+$D_N\to0$ (registry obligation O1m), which is therefore exactly as open as RH. The stronger
+rate $D_N\le K/\log(N+2)$ (obligation O1, \lean{UniformLogBound}) implies RH
+(\lean{riemann\_of\_uniformLogBound}, \st{VERIFIED}); a rate of order $1/\log N$ is the
+conjectured behaviour, and lower bounds of this order for the related distances are known
+\cite{BBLS2000,Burnol2002}.
+\end{remark}
+
+\begin{remark}[numerics]
+The repository contains a high-precision computation giving
+$D_{1500}=0.006244124\ldots<1/100$ (\file{atk-kernel/numerics/dn_N1500_prec45.csv},
+recorded as \emph{numerical truth} in \file{atk-kernel/audits/lemas_certificado_v4_35.json}).
+This is a single value of $N$, is not a kernel proof, and says nothing about the limit.
+\end{remark}
+
+\section{Bohr--Landau}
+
+\begin{theorem}[\lean{ATK.BLProva.bohrLandau} = \lean{ObligationsClosed.B9}, \st{VERIFIED}]
+For every $\delta>0$ there is $C$ such that for all $T\ge2$ the number of non-trivial zeros
+$\rho$ with $\operatorname{Re}\rho>\tfrac12+\delta$ and $0<\operatorname{Im}\rho\le T$ is at
+most $CT$.
+\end{theorem}
+
+This is the theorem of Bohr and Landau \cite{BohrLandau1914}; see
+\cite[\S9.15]{Titchmarsh1986}. The formal proof (\file{atk-kernel/ATK/BLProva.lean} and the
+files \file{BLJensen}, \file{BLEulerMaclaurin}, \file{BLCauda}, \file{BLDirichlet},
+\file{BLMediaZeta}; commit \sha{3a58352}, 2026-10-22) uses Jensen's formula on discs centred
+at $2+iy$, the lower bound $|\zeta(2+iy)|\ge2-\pi^2/6$, a mean-square bound for $\zeta$ to the
+right of $\tfrac12$, and Fubini in $y$. It is unconditional. By the functional equation the
+same bound holds to the left of $\tfrac12-\delta$ (\lean{simetria\_contagem}). It shows that
+almost all zeros are near the critical line in the sense of density; it does not exclude a
+single zero off the line.
+
+\section{Other bridges and fidelity links}
+
+These are used as hypotheses elsewhere in the project and are recorded here because they are
+proved.
+
+\begin{theorem}[\st{VERIFIED}]
+\begin{enumerate}[label=(\alph*)]
+\item (B3, \lean{ObligationsClosed.B3} via \lean{NSCriterio.criterio}) In the model
+  \lean{LigacaoNS.modeloNS} (divergence-free Schwartz data on $\mathbb R^3$, $\nu>0$): if a datum
+  has no global smooth solution, there is a maximal $T>0$ with a smooth solution on $[0,T)$
+  whose enstrophy is unbounded on $[0,T)$. This is the classical blow-up criterion going back to
+  Leray \cite{Leray1934}.
+\item (L1, \lean{LigacaoNS.clayA\_iff}) The model's global-existence statement is equivalent to
+  statement (A) of the official Navier--Stokes problem \cite{ClayMillennium2006}.
+\item (B4, \lean{ObligationsClosed.B4} via \lean{CookLevinNP.cookLevin}) In the model
+  \lean{ModeloPNP.modeloPNP} (languages over a binary alphabet, $P$ and $NP$ defined with
+  Mathlib's \lean{Turing.FinTM2}, Karp reductions), SAT is in $NP$ and every language in $NP$
+  reduces to SAT \cite{Cook1971,Levin1973}.
+\item (L2, \lean{ModeloPNP.fielL2}) The model's $P\ne NP$ is, by definition, the statement over
+  Turing machines.
+\end{enumerate}
+\end{theorem}
+
+None of (a)--(d) bears on the open producers: the Navier--Stokes producer is an a~priori
+enstrophy bound (O3) and the P vs NP producer is $\mathrm{SAT}\notin P$ (O4); both are open.
+
+\section{Conditional routes to RH in the repository}
+
+A search of the project's repositories for internal routes ending in \lean{RiemannHypothesis}
+finds only implications whose premise is RH, an equivalent of RH, or a statement stronger than
+RH. Representative kernel-checked instances:
+\begin{center}\small
+\begin{tabular}{@{}p{5.3cm}p{4.4cm}p{4.6cm}@{}}\toprule
+Declaration & Premise & Relation to RH\\\midrule
+\lean{BaezDuarteBridge.riemann\_of\_iInf\_zero} & $\inf_N D_N=0$ & equivalent (\lean{rh\_iff\_iInf\_DN})\\
+\lean{BaezDuarteBridge.riemann\_of\_uniformLogBound} & $D_N\le K/\log(N+2)$ & stronger than RH; open\\
+\lean{ForaDaLinha.riemann\_iff\_vazio} & no zero off the line & equivalent by definition\\
+\lean{NecessidadeRH.bdDistSq\_iff\_rh} & distance in a second encoding $\to0$ & equivalent\\\bottomrule
+\end{tabular}
+\end{center}
+A conditional theorem $H\Rightarrow\mathrm{RH}$ closes RH only if $H$ is proved by a route
+that does not use RH; no such route exists in the repository at the snapshot. No file proves
+$\neg\mathrm{RH}$. The repository also contains a gate module that imports a third-party
+development; it is outside the scope of this report and nothing here depends on it.
+
+\section{Evidence}
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+File & Blob & Last change & Audit\\\midrule
+\file{atk-kernel/ATK/Conditional/Riemann.lean} & \sha{e5ae173e2a} & \sha{6db28d2}, 2026-11-25$^{*}$ & OK\\
+\file{atk-kernel/ATK/BaezDuarteBridge.lean} & \sha{39b2e11ba8} & \sha{9e27bb5}, 2026-10-13 & OK\\
+\file{atk-kernel/ATK/NecessidadeRH.lean} & \sha{82005caa12} & \sha{f81c6ef}, 2026-10-15 & OK\\
+\file{atk-kernel/ATK/BLProva.lean} & \sha{d26dedcddb} & \sha{3a58352}, 2026-10-22 & OK\\
+\file{atk-kernel/ATK/BohrLandau.lean} & \sha{1347485a8c} & \sha{3a58352}, 2026-10-22 & OK\\
+\file{atk-kernel/ATK/NSCriterio.lean} & \sha{f33c167c6b} & \sha{b4d8719}, 2026-10-15 & OK\\
+\file{atk-kernel/ATK/CookLevinNP.lean} & \sha{140eb0be8d} & \sha{bbc073e}, 2026-10-14 & OK\\
+\file{atk-kernel/ATK/LigacaoNS.lean} & \sha{55d2c45dc2} & \sha{3b33861}, 2026-10-14 & OK\\
+\file{atk-kernel/ATK/ModeloPNP.lean} & \sha{d2039c0fc0} & \sha{783e2c1}, 2026-10-14 & OK\\
+\file{atk-kernel/audits/auditoria_axiomas.tsv} & \sha{684f71ed10} & \sha{f21df9b}, 2026-10-22 & ---\\\bottomrule
+\end{tabular}
+\end{center}
+$^{*}$Additive change after the audit (four new declarations; the definitions of $D_N$ and
+the criterion are unchanged); included in the Lean~4.35.0 port.
+All commits in the table are ancestors of the port commit \sha{8fd79d7}, which is an ancestor
+of the snapshot \basecommit; the files have not changed after the commits listed.
+Pinned toolchain for the Lean~4.35.0 port: Mathlib revision \sha{56a005855ea17e0b0958f73ec801ae140b0a1679}.
+
+\bibliographystyle{plain}
+\bibliography{../common/refs}
+
+\end{document}

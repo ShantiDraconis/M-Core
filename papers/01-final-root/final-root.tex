@@ -1,0 +1,476 @@
+\documentclass[11pt]{article}
+\usepackage{../common/mcore-paper}
+
+\title{\textsf{FINAL\_ROOT}: a kernel-checked closure criterion and a\\
+no-null status discipline for proof obligations\\
+in a multi-repository Lean~4 development}
+\author{\mcoreauthor\\ \small\mcoreorcid}
+\date{Draft of 21 December 2026 \\ \small Source snapshot: \repo{} at commit \basecommit}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We describe the verification layer of \emph{M-Core}, a Lean~4/Mathlib development that
+organises work on several open problems as a finite list of \emph{proof obligations}.
+The layer has two parts. The first is a small piece of formal mathematics: an obligation
+index, a closure predicate, and a dependent type \lean{FINAL\_ROOT} whose inhabitants are
+exactly the certified closures. We prove that closure is equivalent to the absence of an open
+obligation, that every inhabitant of \lean{FINAL\_ROOT} yields every terminal statement it covers,
+and, conversely, that the indexing conditions (coverage and well-founded dependency) impose
+no restriction on inhabitation: $\lean{FINAL\_ROOT}\,S$ is inhabited if and only if the
+specification $S$ is satisfied. Consequently all mathematical content sits in the choice of $S$,
+and we explain how the project pins $S$ to official statements. The second part is a bookkeeping
+discipline: every obligation carries one of eight explicit states (no ``null''), a
+parametrised description of what is missing, and an evidence record
+(file, declaration, content hash, build record, axiom list). We report the state of the
+24 registered obligations at the snapshot. Nothing in this paper proves or claims any open
+conjecture: \emph{at the snapshot \lean{FINAL\_ROOT} is not inhabited for the pinned
+specification}, and the nine producer obligations remain open problems. An addendum describes the proof/refutation transfer calculus and a candidate direct route added on 21 December 2026, with the kernel state of each declaration, and shows why the mere existence of a proof-or-refutation term is not evidence.
+\end{abstract}
+
+\statusbox{\textbf{Status of the claims in this paper.} Theorems marked \st{VERIFIED} were accepted by the
+Lean kernel in a recorded build with only the standard axioms \lean{propext},
+\lean{Classical.choice}, \lean{Quot.sound}. Theorems marked \st{VERIFICATION\_REQUIRED} are
+complete Lean proofs (no \lean{sorry}, no new \lean{axiom}) for which no build record exists
+in the repository at the snapshot; their pen-and-paper proofs are given here in full. No repository build was re-run for this paper; one illustrative file was checked locally (Section~\ref{sec:addendum}). Section~\ref{sec:evidence} lists every source.}
+
+\section{Introduction}
+
+Large formalisation efforts need a way to say, precisely and checkably, what has been
+proved and what has not. Blueprint tools \cite{LeanBlueprint} track dependencies between
+informal statements and their formal counterparts. M-Core faces a sharper version of the
+problem: its targets include statements that are \emph{open} (for instance the Riemann
+hypothesis, as stated in Mathlib \cite{Mathlib2020}), so the bookkeeping must make it
+impossible to record an unproved target as closed, and must expose every hidden hypothesis.
+
+The design choices are:
+\begin{enumerate}[label=(\roman*)]
+\item closure is a \emph{type}, not a flag: the project is closed exactly when a certain type
+  has an inhabitant, which must be constructed in Lean and accepted by the kernel \cite{Lean4};
+\item the specification $S$ (which obligations exist and what each one states) is fixed
+  independently of any candidate proof, and is tied to official statements by separate
+  fidelity theorems;
+\item no obligation is ever in an unspecified state.
+\end{enumerate}
+Sections~\ref{sec:index}--\ref{sec:fixed} formalise (i) and (ii); Section~\ref{sec:states}
+describes (iii); Section~\ref{sec:snapshot} gives the state at the snapshot.
+
+\section{Preliminaries: what ``kernel-checked'' means here}\label{sec:prelim}
+
+A Lean declaration is accepted by the kernel when its proof term type-checks. Lean can
+report the axioms a declaration depends on (\lean{\#print axioms}). The project accepts a
+theorem as certified only if the report is a subset of
+$\{\lean{propext},\lean{Classical.choice},\lean{Quot.sound}\}$, the standard axioms used
+throughout Mathlib, and if the source contains no \lean{sorry}, \lean{admit} or \lean{axiom}.
+A theorem with hypotheses is certified \emph{as an implication}; it says nothing about its
+hypotheses. This distinction is the reason for the explicit states of Section~\ref{sec:states}.
+
+\section{Index-level closure}\label{sec:index}
+
+\begin{definition}[file \file{lean/MCore/GlobalVerification.lean}]
+A \emph{proof index} is a pair $I=(\mathrm{Ob}_I,\mathrm{Valid}_I)$ of a type of obligations and
+a predicate $\mathrm{Valid}_I:\mathrm{Ob}_I\to\mathrm{Prop}$. Put
+\[
+\mathrm{VERIFIED}(I) :\Longleftrightarrow \forall p,\ \mathrm{Valid}_I(p),
+\qquad
+\mathrm{OPEN}(I) :\Longleftrightarrow \exists p,\ \neg\mathrm{Valid}_I(p).
+\]
+\end{definition}
+
+\begin{proposition}[\lean{global\_closure}, \lean{unresolved\_blocks\_verification}]
+For every proof index $I$, $\mathrm{VERIFIED}(I)\iff\neg\,\mathrm{OPEN}(I)$; and if some $p$
+satisfies $\neg\mathrm{Valid}_I(p)$ then $\neg\mathrm{VERIFIED}(I)$.
+\end{proposition}
+
+\begin{proof}
+($\Rightarrow$) a witness $p$ of $\mathrm{OPEN}$ contradicts $\mathrm{Valid}_I(p)$.
+($\Leftarrow$) for each $p$, if $\neg\mathrm{Valid}_I(p)$ then $\mathrm{OPEN}(I)$; by excluded
+middle $\mathrm{Valid}_I(p)$. The second statement is the first instance of ($\Rightarrow$).
+\end{proof}
+
+The backward direction uses classical logic (\lean{by\_contra}); this is the only place where
+\lean{Classical.choice} enters. The statement is elementary; its role is to fix the vocabulary
+used by the tooling: ``closed'' means \emph{every} obligation is valid, and a single open
+obligation blocks closure.
+
+\section{Specification, universal index and \texorpdfstring{\lean{FINAL\_ROOT}}{FINAL\_ROOT}}\label{sec:v2}
+
+\begin{definition}[\lean{VerificationSpec}, \lean{UniversalIndex}, \lean{VERIFIED\_INDEX}]
+A \emph{specification} $S$ consists of a type $\mathrm{Ob}_S$ of obligations, a map
+$\mathrm{required}_S$ from a fixed finite set of \emph{lanes} into $\mathrm{Ob}_S$, a
+statement $\mathrm{stmt}_S:\mathrm{Ob}_S\to\mathrm{Prop}$, and four propositions
+$\mathrm{complete}_S$, $\mathrm{faithful}_S$, $\mathrm{prov}_S$, $\mathrm{emp}_S$
+(completeness of the obligation list, faithfulness to the official statements, provenance,
+and empirical validation where applicable). A \emph{universal index} for $S$ is a pair
+$(\mathrm{cov},\mathrm{dep})$ with $\mathrm{cov}:\mathrm{Ob}_S\to\mathrm{Prop}$ and
+$\mathrm{dep}:\mathrm{Ob}_S\to\mathrm{Ob}_S\to\mathrm{Prop}$. Define
+\[
+\begin{aligned}
+\mathrm{VERIFIED\_INDEX}(I) :\Longleftrightarrow{}&
+\mathrm{complete}_S\wedge\mathrm{faithful}_S\wedge\mathrm{prov}_S\wedge\mathrm{emp}_S\\
+&\wedge(\forall p,\ \mathrm{cov}(p))\wedge\mathrm{WellFounded}(\mathrm{dep})
+\wedge(\forall p,\ \mathrm{stmt}_S(p)),
+\end{aligned}
+\]
+and $\mathrm{FINAL\_ROOT}(S) := \{\, I : \mathrm{UniversalIndex}(S) \mid \mathrm{VERIFIED\_INDEX}(I)\,\}$.
+The project's notion of global closure is $\mathrm{Nonempty}(\mathrm{FINAL\_ROOT}(S))$.
+\end{definition}
+
+The lanes are the seven Clay-type lines (Riemann, Beal, Navier--Stokes, Hodge, P vs NP, BSD,
+Yang--Mills) and one separate empirical lane. In Lean, \lean{FINAL\_ROOT} is the subtype
+\lean{\{ I : UniversalIndex S // VERIFIED\_INDEX I \}} in namespace
+\lean{MCore.GlobalVerification.V2}.
+
+\begin{proposition}[soundness: \lean{terminal\_sound}, \lean{coverage\_sound}, \lean{dependency\_sound}, \lean{missing\_terminal\_blocks}]
+Let $r\in\mathrm{FINAL\_ROOT}(S)$. Then $\mathrm{stmt}_S(\mathrm{required}_S(\ell))$ holds for
+every lane $\ell$; every obligation is covered by $r$; and the dependency relation of $r$ is
+well founded. Conversely, if $\neg\,\mathrm{stmt}_S(\mathrm{required}_S(\ell))$ for some lane
+$\ell$, then $\mathrm{FINAL\_ROOT}(S)$ is empty.
+\end{proposition}
+
+\begin{proof}
+Projections of the seven conjuncts of $\mathrm{VERIFIED\_INDEX}$; the last claim follows from
+the first.
+\end{proof}
+
+The next observation is, in our view, the most important point for a reader who wants to
+know what \lean{FINAL\_ROOT} does and does not certify.
+
+\begin{theorem}[inhabitation is exactly the specification]\label{thm:exact}
+For every specification $S$,
+\[
+\begin{aligned}
+\mathrm{Nonempty}(\mathrm{FINAL\_ROOT}(S)) \iff{}&
+\mathrm{complete}_S\wedge\mathrm{faithful}_S\wedge\mathrm{prov}_S\wedge\mathrm{emp}_S\\
+&\wedge\forall p\in\mathrm{Ob}_S,\ \mathrm{stmt}_S(p).
+\end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$) projections. ($\Leftarrow$) take $\mathrm{cov}(p):=\top$ and
+$\mathrm{dep}(p,q):=\bot$. The empty relation is well founded: every element is accessible
+because it has no predecessor. All seven conjuncts then hold.
+\end{proof}
+
+Theorem~\ref{thm:exact} is proved in Lean for the two pinned specifications of
+Section~\ref{sec:fixed} (\lean{final\_root\_nonempty\_iff},
+\lean{final\_root\_real\_nonempty\_iff}, with exactly the witness above). Its consequences:
+\begin{enumerate}[label=(\alph*)]
+\item The coverage and well-foundedness fields record \emph{how} a closure was assembled
+  (they are useful to reject circular reasoning in a concrete index), but they never make
+  $\mathrm{FINAL\_ROOT}(S)$ harder to inhabit. The burden is entirely in $\mathrm{stmt}_S$
+  and the four metadata propositions.
+\item For an \emph{unpinned} $S$ the type certifies nothing: with
+  $\mathrm{stmt}_S := \lambda\_.\,\top$ and true metadata it is inhabited. Hence any claim of
+  the form ``$\mathrm{FINAL\_ROOT}=\mathrm{some}\ \langle I,v\rangle$'' is meaningful only
+  together with a pinned $S$.
+\end{enumerate}
+
+\section{Pinning the specification}\label{sec:fixed}
+
+The file \file{atk-kernel/ATK/FinalRootSpec.lean} fixes $S$ in two ways.
+
+\paragraph{The producer specification.}
+Let $\mathcal M$ be a tuple of models (one per lane). The type \lean{Ponto} has eight
+constructors, one for each \emph{producer} statement, and
+$\mathrm{stmt}(p)$ is the corresponding field of the structure \lean{Produtores}~$\mathcal M$:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Producer & Lean statement & Obligation\\\midrule
+RH & \lean{IsEmpty ATK.ForaDaLinha.ZeroFora} & O1m (via the equivalences of \S\ref{sec:snapshot})\\
+Beal & \lean{ATK.BealCompleto.ExclusaoResidualFinal} & O2\\
+NS & \lean{EnstrophyAPrioriBound M.ns} & O3\\
+P vs NP & \lean{SATNotInP M.cx M.sat} & O4\\
+Hodge & \lean{MiddleCodimension M.hodge} & O5\\
+BSD rank & \lean{RankOpen M.bsd} & O6\\
+BSD refined & \lean{RefinedOpen M.bsd} & O7\\
+Yang--Mills & \lean{ConstructiveYM4D M.ym} & O8\\\bottomrule
+\end{tabular}
+\end{center}
+The theorem \lean{produtores\_iff} states that the eight statements together are equivalent
+to \lean{Produtores}~$\mathcal M$, and \lean{raiz\_de\_final\_root} derives the seven terminal
+statements from a \lean{FINAL\_ROOT} witness \emph{together with} the published bridges
+(\lean{PontesRestantes}: Fermat's Last Theorem, Darmon--Merel, the enstrophy blow-up
+criterion, Cook--Levin, Lefschetz $(1,1)$, Gross--Zagier--Kolyvagin, \dots). Those bridges
+are hypotheses of the derivation and are tracked as obligations of their own.
+
+\paragraph{The faithful specification.}
+Because a statement about an arbitrary model can be trivial (the repository contains
+kernel-checked examples of toy models in which the Navier--Stokes and P vs NP producer
+statements become trivial), the specification actually used is
+$S_{\mathrm{real}}(H,Y)$: one obligation whose statement is the structure
+\lean{ATK.ClosedMathReal.Lacunas H Y}. Its fields are the producer statements over the
+\emph{genuine} models (\lean{LigacaoNS.modeloNS} for Navier--Stokes, built on Schwartz data on
+$\mathbb R^3$; \lean{ModeloPNP.modeloPNP} for P vs NP, built on Mathlib's
+\lean{Turing.FinTM2} with Karp reductions; \lean{BSDRefinada.modeloCompleto} for BSD), the
+published bridges stated over the same models, and the Hodge and Yang--Mills data over model
+parameters $H$, $Y$ for which Mathlib does not yet provide the objects (obligations L3, L5).
+\lean{closedMath\_real} (\st{VERIFIED}) derives the target statements from \lean{Lacunas};
+\lean{final\_root\_real\_nonempty\_iff} is Theorem~\ref{thm:exact} for this $S$.
+
+The faithfulness of the genuine models is itself a theorem. For example,
+\lean{ATK.LigacaoNS.clayA\_iff} (\st{VERIFIED}) states that the parametric statement over
+\lean{modeloNS} is equivalent to: for every $\nu>0$ and every divergence-free Schwartz field
+$u_0$ on $\mathbb R^3$ there is a global smooth solution with finite energy, which is
+statement (A) of the official problem description \cite{ClayMillennium2006}. Similarly
+\lean{ATK.ModeloPNP.fielL2} (\st{VERIFIED}) identifies the parametric $P\neq NP$ with the
+statement over Turing machines.
+
+\section{A status discipline without ``null''}\label{sec:states}
+
+Each obligation $p$ carries exactly one of the following states.
+\begin{center}\small
+\begin{tabular}{@{}p{4.1cm}p{10.4cm}@{}}\toprule
+State & Meaning\\\midrule
+\st{OPEN\_MATH} & The statement is an open mathematical problem; no proof or refutation is known.\\
+\st{PARAMETER\_UNRESOLVED} & The statement cannot yet be written faithfully because a required
+object is missing from the library (e.g.\ the cycle class map for Hodge).\\
+\st{WITNESS\_REQUIRED} & The statement is fixed and an explicit witness (an inhabitant) is what is missing.\\
+\st{PROOF\_REQUIRED} & The statement is fixed and published mathematics proves it, but no kernel-checked proof exists in the project.\\
+\st{VERIFICATION\_REQUIRED} & A complete Lean proof exists in the sources but there is no build record for its current content.\\
+\st{REFUTED} & The kernel accepted a proof of the negation.\\
+\st{VERIFIED} & The kernel accepted a proof, with standard axioms only, in a recorded build of the current content.\\
+\st{CLOSED\_MATH} & Reserved for a terminal statement whose \lean{FINAL\_ROOT} lane is verified.\\\bottomrule
+\end{tabular}
+\end{center}
+The rule ``no null'' means that unknown is not a state: a missing build record is
+\st{VERIFICATION\_REQUIRED}, a missing library object is \st{PARAMETER\_UNRESOLVED}, and so on.
+Each state that is not \st{VERIFIED}/\st{REFUTED}/\st{CLOSED\_MATH} is accompanied by a
+\emph{parametrised gap}: a record of the domain, parameters, constraints, admissible
+solutions and evidence for what is missing (the Lean structure
+\lean{ATK.MCNF.NumericFamily} in \file{atk-kernel/ATK/MCNFFalta.lean} is the existing
+prototype). An obligation $p$ is closed iff there is a certificate $r$ in its admissible set
+$R_p$ with $\mathrm{CertValid}(r,C_p)$, and $\mathrm{CertValid}$ is true only for a kernel
+certificate in the sense of Section~\ref{sec:prelim}. A conditional theorem $H\Rightarrow T$
+is recorded as such; it closes $T$ only when every hypothesis in $H$ is closed by a route
+that does not use $T$, directly or transitively, in the dependency graph of declarations.
+
+The \emph{external} metadata conjunct is interpreted narrowly: it requires that external
+dependencies (the Lean toolchain and the Mathlib revision) are pinned by hash. It is never
+satisfied by importing a third-party proof of an obligation.
+
+\section{State of the registry at the snapshot}\label{sec:snapshot}
+
+The registry \file{atk-kernel/scripts/obligations.json} lists 24 obligations: eight producers
+O1--O8 plus the variant O1m, ten bridges B1--B10 (published theorems used as hypotheses), and
+five fidelity links L1--L5.
+
+\begin{center}\small
+\begin{longtable}{@{}lp{6.6cm}p{5.6cm}@{}}\toprule
+Id & Statement (Lean) & State and evidence\\\midrule\endhead
+B1 & \lean{BaezDuarteCriterion} ($D_N\to0\Rightarrow$ RH) & \st{VERIFIED}: \lean{ObligationsClosed.B1}\\
+B3 & \lean{EnstrophyBlowupCriterion modeloNS} (Leray \cite{Leray1934}) & \st{VERIFIED}: \lean{ObligationsClosed.B3}\\
+B4 & \lean{CookLevin modeloPNP SAT} \cite{Cook1971,Levin1973} & \st{VERIFIED}: \lean{ObligationsClosed.B4}\\
+B9 & \lean{TeoremaBohrLandau} \cite{BohrLandau1914} & \st{VERIFIED}: \lean{ObligationsClosed.B9}\\
+L1 & \lean{modeloNS} faithful to Clay (A) & \st{VERIFIED}: \lean{LigacaoNS.clayA\_iff}\\
+L2 & \lean{modeloPNP} faithful to $P\ne NP$ & \st{VERIFIED}: \lean{ModeloPNP.fielL2}\\
+B2 & Fermat's Last Theorem & \st{PROOF\_REQUIRED} (partial in the lane model)\\
+B5--B8, B10 & Lefschetz $(1,1)$; Gross--Zagier--Kolyvagin; Osterwalder--Schrader reconstruction; Darmon--Merel; zero-counting growth & \st{PROOF\_REQUIRED} (published, not formalised)\\
+L4 & BSD model faithful & \st{PROOF\_REQUIRED} (rank part in the kernel)\\
+L3, L5 & Hodge and Yang--Mills models & \st{PARAMETER\_UNRESOLVED} (objects absent from Mathlib)\\
+O1, O1m & \lean{UniformLogBound}; $D_N\to0$ & \st{OPEN\_MATH} (O1m is equivalent to RH, Paper~III)\\
+O2--O8 & producers listed in \S\ref{sec:fixed} & \st{OPEN\_MATH}\\
+\lean{FINAL\_ROOT} & $\mathrm{Nonempty}(\mathrm{FINAL\_ROOT}(S_{\mathrm{real}}))$ & \st{WITNESS\_REQUIRED}: by Theorem~\ref{thm:exact} it is equivalent to the open producers\\\bottomrule
+\end{longtable}
+\end{center}
+
+Counting: 6 \st{VERIFIED}, 7 \st{PROOF\_REQUIRED}, 2 \st{PARAMETER\_UNRESOLVED},
+9 \st{OPEN\_MATH}, and 2 statements of this paper (\lean{GlobalVerification},
+\lean{FinalRootSpec}) in \st{VERIFICATION\_REQUIRED}. No obligation is \st{REFUTED} and no
+lane is \st{CLOSED\_MATH}.
+
+\section{Addendum: proof/refutation transfer and the direct route}\label{sec:addendum}
+
+This section reports declarations added on 21 December 2026, after the snapshot
+\basecommit. They are cited from \repo{} at commit \sha{fa2389e} (main) and, for the
+direct route, at commit \sha{be82615} of the open pull request~\#232 (not merged). Each item
+carries its own kernel state; Table~\ref{tab:addendum} gives the build records.
+
+\subsection{Outcomes and their transport}
+\begin{definition}[\lean{ATK.ClosureLinks.Outcome}]
+For a proposition $P$, the type $\mathrm{Outcome}(P)$ has two constructors,
+$\mathsf{proved}: P\to\mathrm{Outcome}(P)$ and $\mathsf{refuted}: \neg P\to\mathrm{Outcome}(P)$.
+For a family $P:\mathrm{Fin}\,7\to\mathrm{Prop}$, a \emph{terminal witness} is a dependent
+function $\prod_{i}\mathrm{Outcome}(P\,i)$ (\lean{TerminalWitness}).
+\end{definition}
+
+\begin{proposition}[\st{VERIFIED}]\label{prop:transfer}
+\begin{enumerate}[label=(\alph*)]
+\item If $P\,k\to P\,(k+1)$ for all $k<n$ and $P\,0$, then $P\,n$ (\lean{chain\_transfer}).
+\item If $P\to Q$ and $\neg Q$, then $\neg P$ (\lean{refutation\_backwards}).
+\item If $P\leftrightarrow Q$, every $\mathrm{Outcome}(P)$ yields an $\mathrm{Outcome}(Q)$ with the
+  same constructor (\lean{transferOutcome}); the same holds pointwise for terminal witnesses
+  (\lean{transferTerminal}).
+\item $P$ and $\neg P$ together give $\bot$ (\lean{exclusive}).
+\end{enumerate}
+\end{proposition}
+\noindent The proofs are one-line term proofs. The build record shows all six declarations
+(\lean{chain\_transfer}, \lean{refutation\_backwards}, \lean{compose}, \lean{transferOutcome},
+\lean{exclusive}, \lean{transferTerminal}) with no axioms at all.
+
+\begin{proposition}[residual resolution; \st{VERIFIED}]\label{prop:residual}
+If $P\leftrightarrow C\wedge R$ and $C$ holds, then $P\leftrightarrow R$
+(\lean{residual\_equiv}); hence every $\mathrm{Outcome}(R)$ yields an $\mathrm{Outcome}(P)$
+(\lean{residualResolution}). Outcomes of $P$ and $Q$ yield an outcome of $P\wedge Q$, refuted
+as soon as one factor is refuted (\lean{conjunctionResolution}).
+\end{proposition}
+\begin{proof}
+From $p:P$ take the second component of the decomposition; from $r:R$ apply the converse to
+$\langle C, r\rangle$. Then apply Proposition~\ref{prop:transfer}(c). The conjunction case
+is by cases on the two constructors.
+\end{proof}
+
+\begin{remark}[what transfer does not do]\label{rem:transfer}
+Every map in Propositions~\ref{prop:transfer}--\ref{prop:residual} takes an outcome as
+\emph{input}. None produces an outcome of a terminal statement from nothing; reducing a
+terminal statement $P$ to a residual $R$ moves the open problem from $P$ to $R$ and does not
+shrink it. Moreover, with the standard axioms the type $\mathrm{Outcome}(P)$ is inhabited for
+\emph{every} $P$: by classical case analysis,
+$\mathsf{if}\ h:P\ \mathsf{then}\ \mathsf{proved}\,h\ \mathsf{else}\ \mathsf{refuted}\,h$ is a
+(noncomputable) term, and hence so is a terminal witness for every family. The file
+\file{papers/01-final-root/OutcomeClassical.lean} checks this with Lean~4.35.0 (core only);
+\lean{\#print axioms} reports exactly \lean{propext}, \lean{Classical.choice},
+\lean{Quot.sound}. The same holds for the disjunction $\bigwedge_i (P_i\vee\neg P_i)$, which
+is an instance of excluded middle (cf.\ \lean{ProofFrontier.split}). Consequently the
+existence of a term of type \lean{TerminalWitness} is \emph{not} evidence. Evidence is a named
+declaration whose value is a constructor applied to an explicit proof or refutation, together
+with a build record of that declaration with the standard axioms only.
+\end{remark}
+
+\subsection{The direct route (PR \#232)}
+The specification of Section~\ref{sec:fixed} closes the project through a decomposition into
+fourteen gap fields. Pull request~\#232 adds an alternative specification \lean{SDirect}
+whose single obligation is the target conjunction itself, and a seven-way version.
+
+\begin{proposition}[\st{VERIFIED} at \sha{ed181b4}]\label{prop:direct}
+For Hodge and Yang--Mills models $H$, $Y$ and metadata propositions $c,f,pr,e$:
+\begin{enumerate}[label=(\alph*)]
+\item $\mathrm{Nonempty}(\lean{FINAL\_ROOT}\,(\lean{SDirect}\,H\,Y\,c\,f\,pr\,e))
+  \iff c\wedge f\wedge pr\wedge e\wedge \lean{ClosedMathRealAlvo}\,H\,Y$
+  (\lean{direct\_nonempty\_iff});
+\item closure for the legacy specification implies closure for \lean{SDirect}
+  (\lean{legacy\_implies\_direct}); the converse is not claimed;
+\item $\lean{Closed}\,H\,Y := \forall t,\ \mathrm{statement}\,H\,Y\,t$, over the seven targets
+  (RH, Beal, Navier--Stokes, $\mathrm{P}\neq\mathrm{NP}$, Hodge, BSD, Yang--Mills), is
+  equivalent to \lean{ClosedMathRealAlvo}\,H\,Y (\lean{closed\_iff});
+\item a refutation of any one target blocks closure (\lean{refutation\_blocks\_closure}).
+\end{enumerate}
+\end{proposition}
+\noindent Part~(a) is Theorem~\ref{thm:exact} specialised to a one-obligation index: the
+direct route changes the bookkeeping, not the mathematics that remains to be done.
+
+\begin{remark}[fidelity is still required]\label{rem:fidelity}
+Removing the decomposition does not remove the parameters $H$ and $Y$. The file
+\file{atk-kernel/ATK/ModelFidelity.lean} of PR~\#232 (\st{VERIFICATION\_REQUIRED}: not in the
+audit list of the pull request) defines a vacuous and a trivial Hodge model and Yang--Mills
+model in which \lean{HodgeConjecture} and \lean{ClayYM} hold by a one-line proof; the trivial
+models have a non-empty class of varieties and of gauge groups. So $\lean{Closed}\,H\,Y$ for
+unconstrained $H,Y$ says nothing about the Clay statements. A closure counts only for models
+pinned by fidelity theorems. Such theorems exist for Navier--Stokes and
+$\mathrm{P}$ versus $\mathrm{NP}$ (L1, L2 of Section~\ref{sec:snapshot}); none exists yet for
+Hodge or Yang--Mills.
+\end{remark}
+
+\begin{remark}[an excluded declaration]\label{rem:axiomatic}
+The file \file{atk-kernel/ATK/AxiomaticRoot.lean} of PR~\#232 declares three axioms,
+$H$, $Y$ and $\lean{rootExistence} : \exists i:\mathrm{Unit},\ \lean{Closed}\,H\,Y$, and
+derives a term \lean{witness} from them. The axiom \lean{rootExistence} is the closure itself,
+so \lean{witness} assumes what it would certify. It lies outside the standard-axiom discipline
+of Section~\ref{sec:prelim} and is not counted as evidence of anything, whatever a log says
+about its compilation. Likewise \lean{StructuralWitness.equivalence} identifies two
+definitionally equal predicates (\lean{Iff.rfl}) and carries no mathematical content.
+\end{remark}
+
+\subsection{State of the thesis}
+The thesis of the project, in the form that the kernel can check, is: \emph{each of the seven
+terminal statements, for pinned and faithful statements, has an outcome given by a named
+declaration built with the standard axioms only.} At commit \sha{fa2389e}:
+\begin{itemize}
+\item the closure criterion is exact (Theorem~\ref{thm:exact}), and the transfer calculus
+  (Propositions~\ref{prop:transfer}--\ref{prop:direct}) is in place;
+\item the number of terminal statements with such an outcome is $0$ of $7$: the registry
+  \file{lean/MCore/FinalProofRegistry.lean} (blob \sha{da146e9aff}) records all seven slots
+  as \st{OPEN\_MATH} (\lean{provedCount\_eq\_zero}, \lean{openMathCount\_eq\_seven}), and the
+  kernel log \file{universal/UNIFIED_KERNEL_LOG_20261221.json} (blob \sha{ad91941068})
+  records no terminal certificate;
+\item fidelity theorems exist for Navier--Stokes and $\mathrm{P}$ versus $\mathrm{NP}$ (L1, L2),
+  the Riemann hypothesis is Mathlib's own statement, and no fidelity theorem exists for Hodge
+  or Yang--Mills (Remark~\ref{rem:fidelity});
+\item counts of candidate routes or configurations kept elsewhere in the repository enumerate a
+  search space, not results.
+\end{itemize}
+The thesis is therefore grounded as a \emph{criterion and a method}; it is not established as
+a result for any terminal statement.
+
+\begin{table}[ht]\centering\footnotesize
+\caption{Build records for the addendum (Railway, environment ``research'').}\label{tab:addendum}
+\begin{tabular}{@{}p{0.36\linewidth}p{0.1\linewidth}p{0.46\linewidth}@{}}\toprule
+File (blob) & Commit & Record and state\\\midrule
+\file{ATK/ClosureLinks.lean} (\sha{c461d92aa4}) & \sha{9f8da83} &
+  deployment \sha{5c03b14a} at \sha{8d9f11f}, SUCCESS; no axioms. \st{VERIFIED}\\
+\file{ATK/UnifiedPolarity.lean} (\sha{1314e71623}) & \sha{9618a71} &
+  same deployment; no axioms. \st{VERIFIED}\\
+\file{ATK/ResidualResolution.lean} (\sha{55d9fcb605}) & \sha{0553372} &
+  deployment \sha{7c1b5b8f} at \sha{5182e73}, SUCCESS (log 20:30~UTC); four declarations with
+  no axioms, \lean{residual\_lower\_bound} with the standard axioms. \st{VERIFIED}\\
+\file{ATK/FinalRootDirect.lean} (\sha{d83daa076f}), \file{ATK/FinalRootDirectV2.lean}
+  (\sha{1f4f2bfa59}) & \sha{ed181b4} &
+  deployment \sha{b7aceb49}, standard axioms; unchanged at PR head \sha{be82615}.
+  \st{VERIFIED}, PR not merged\\
+\file{ATK/ModelFidelity.lean} (\sha{329222fe53}) & \sha{be82615} &
+  not in the audit list. \st{VERIFICATION\_REQUIRED}\\
+\file{ATK/AxiomaticRoot.lean} (\sha{aa4771bd00}) & \sha{be82615} &
+  custom axioms; excluded (Remark~\ref{rem:axiomatic})\\
+\file{papers/01-final-root/} \file{OutcomeClassical.lean} & this paper &
+  local check, Lean~4.35.0 core, standard axioms; no repository build record.
+  \st{VERIFICATION\_REQUIRED}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Evidence}\label{sec:evidence}
+
+All sources are at \repo, commit \basecommitfull. Blob hashes are git object ids (first ten
+hex digits).
+
+\begin{center}\small
+\begin{tabular}{@{}llp{6.2cm}@{}}\toprule
+File & Blob & Build record\\\midrule
+\file{lean/MCore/GlobalVerification.lean} & \sha{2262ab61ad} & none at snapshot (\st{VERIFICATION\_REQUIRED}); last change \sha{9d3085d}, 2026-12-12\\
+\file{atk-kernel/ATK/FinalRootSpec.lean} & \sha{4d2c96ef39} & none at snapshot (\st{VERIFICATION\_REQUIRED}); last change \sha{cc8bd5b}, 2026-12-12\\
+\file{atk-kernel/ATK/ClosedMathReal.lean} & \sha{aff242a170} & audit TSV and Lean 4.35 port (below)\\
+\file{atk-kernel/ATK/ObligationsClosed.lean} & \sha{d10b8a1817} & audit TSV and Lean 4.35 port\\
+\file{atk-kernel/ATK/LigacaoNS.lean} & \sha{55d2c45dc2} & audit TSV and Lean 4.35 port\\
+\file{atk-kernel/ATK/ModeloPNP.lean} & \sha{d2039c0fc0} & audit TSV and Lean 4.35 port\\
+\file{atk-kernel/scripts/obligations.json} & \sha{3328cb5d2b} & registry\\\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Build records.}
+(1) \file{atk-kernel/audits/auditoria\_axiomas.tsv} (blob \sha{684f71ed10}, commit
+\sha{f21df9b}, 2026-10-22): 7135 theorems in namespace \lean{ATK}, all with standard axioms
+only. (2) \file{atk-kernel/audits/port\_v4\_35\_certificado.md} (blob \sha{e97df80817},
+commit \sha{8fd79d7}, 2026-12-09): Lean 4.35.0, Mathlib \sha{56a00585}, 503/503 modules
+built, 8920 expected theorems certified with standard axioms, \lean{sources\_sha256} =
+\sha{c75d7fe8\dots}. Both are local builds recorded in the repository; the project's
+continuous-integration runners were unavailable at those dates, so independent reproduction
+from the pinned manifest is still pending. The ATK files cited above have not changed since
+before record (1).
+
+\section{Limitations}
+
+\begin{itemize}
+\item The architecture certifies nothing by itself; Theorem~\ref{thm:exact} shows it is
+  exactly as strong as the pinned specification.
+\item The four metadata propositions are, at present, propositions supplied by the user of the
+  specification; formalising ``complete'' and ``faithful'' as checkable predicates is future
+  work (the fidelity theorems L1, L2 are the first instances).
+\item The build records are local. A clean rebuild from the pinned manifest would upgrade them
+  to independently reproduced evidence.
+\end{itemize}
+
+\bibliographystyle{plain}
+\bibliography{../common/refs}
+
+\end{document}

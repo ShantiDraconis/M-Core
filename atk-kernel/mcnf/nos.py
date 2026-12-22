@@ -56,7 +56,10 @@ def premissas_dos_binders(b):
 
 
 def norm(t):
-    return re.sub(r"(?:_root_\.)?(?:[A-Za-z_]\w*\.)+(?=[A-Za-z_])", "", " ".join(t.split())).strip("() ")
+    # Tira só prefixos de namespace (maiúsculos: ATK., Filter., MCore.Beal.). Notação de ponto sobre termos
+    # (`numeroD.vale`, `h.1`, `r.x`) fica: tirá-la fazia `numeroD.vale` e `um.vale` virarem o mesmo `vale`.
+    t = " ".join(t.replace("_root_.", "").split())
+    return re.sub(r"(?<![\w.'])(?:[A-Z][\w']*\.)+(?=[^\W\d])", "", t).strip("() ")
 
 
 def projeto(repo, path):

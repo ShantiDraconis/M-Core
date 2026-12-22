@@ -19,5 +19,34 @@
     "shallow_scope": "histórico alcançável no clone; fronteiras rasas explícitas; não reivindicar cobertura total até varredura integral",
     "proof_status": "associação de commit não demonstra teorema; certificação independente por declaração e dependências"
   },
-  "certificate_issued": false
+  "certificate_issued": false,
+  "cross_problem_derivation": {
+    "version": 1,
+    "mode": "target_excluded_as_premise",
+    "target_definition_allowed": true,
+    "target_proposition_or_equivalent_as_assumption_allowed": false,
+    "unproved_other_conjectures_allowed": false,
+    "allowed_inputs": "independently proved lemmas from other lines, universal laws and standard mathematics; each transported with a proof",
+    "require_transitive_dependency_audit": true,
+    "certificate_rule": "provenance is a candidate until proof and fidelity are checked; do not mark terminal based on cross-line references",
+    "example": "RH: no RH or stronger/equivalent assumption; use independently proved components from Beal, NS, PNP, Hodge, BSD, YM, and universal math as applicable."
+  },
+  "active_route": {
+    "mode": "DIRECT_TERMINAL_V1",
+    "config": "atk-kernel/scripts/direct_terminal_gates.json",
+    "auditor": "atk-kernel/scripts/direct_terminal.py",
+    "historical_obligations": "optional diagnostic routes",
+    "terminal_only_artifacts": true,
+    "canonical_target_weakening_allowed": false,
+    "unbound_targets": [
+      "Hodge",
+      "YM"
+    ],
+    "positive_proof_required_for_closed_math": true,
+    "proof_or_refutation_required_for_resolved": true,
+    "excluded_middle_not_resolution": true,
+    "commit_inventory_independent": true,
+    "empirical_validation_not_required_for_deductive_proof": true,
+    "certificate_issued": false
+  }
 }

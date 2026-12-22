@@ -1,0 +1,94 @@
+% Shared preamble for the M-Core expository papers.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mcore-paper}[2026/12/21 M-Core papers]
+
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage[a4paper,margin=2.6cm]{geometry}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{booktabs,longtable,array}
+\RequirePackage{enumitem}
+\RequirePackage{xcolor}
+\RequirePackage{listings}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{url}
+\RequirePackage[htt]{hyphenat}
+\setlength{\emergencystretch}{4em}
+\tolerance=2000
+\hbadness=10000
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+% Lean identifiers and file references
+\newcommand{\lean}[1]{\texttt{#1}}
+\AtBeginDocument{\DeclareRobustCommand{\_}{\ifmmode\text{\textunderscore}\else\textunderscore\allowbreak\fi}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\sha}[1]{\texttt{#1}}
+
+% Kernel-status tags (the project's eight-state vocabulary)
+\newcommand{\st}[1]{\textsf{\small #1}}
+
+% Lean listings: plain ASCII + a table of the Unicode characters used in excerpts
+\lstdefinelanguage{Lean}{
+  morekeywords={theorem,def,structure,inductive,where,namespace,end,open,abbrev,
+    deriving,fun,by,intro,exact,cases,decide,rfl,omega,simp,constructor,instance,
+    variable,Prop,Type,Sort,match,with,let,have,show,from,at,obtain,refine},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[s]{/-}{-/},
+  morestring=[b]"
+}
+\lstset{
+  language=Lean,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape\color{black!60},
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  framerule=0.3pt,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em,
+  extendedchars=true,
+  inputencoding=utf8,
+  literate=
+    {→}{{$\to$}}1 {←}{{$\leftarrow$}}1 {↔}{{$\leftrightarrow$}}1
+    {∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1
+    {¬}{{$\neg$}}1 {≤}{{$\le$}}1 {≥}{{$\ge$}}1 {≠}{{$\ne$}}1
+    {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {ℝ}{{$\mathbb{R}$}}1
+    {ℕ}{{$\mathbb{N}$}}1 {ℤ}{{$\mathbb{Z}$}}1 {𝓝}{{$\mathcal{N}$}}1
+    {∈}{{$\in$}}1 {×}{{$\times$}}1 {⨅}{{$\bigsqcap$}}1 {∑}{{$\sum$}}1
+    {∫}{{$\int$}}1 {χ}{{$\chi$}}1 {ρ}{{$\rho$}}1 {μ}{{$\mu$}}1
+    {λ}{{$\lambda$}}1 {½}{{$\frac12$}}1 {·}{{$\cdot$}}1 {⊗}{{$\otimes$}}1
+    {⊕}{{$\oplus$}}1 {≤t}{{$\le_t$}}2 {≤k}{{$\le_k$}}2 {₀}{{$_0$}}1
+    {−}{{$-$}}1 {∘}{{$\circ$}}1 {⊆}{{$\subseteq$}}1 {∅}{{$\emptyset$}}1
+    {′}{{$'$}}1 {τ}{{$\tau$}}1 {ε}{{$\varepsilon$}}1 {δ}{{$\delta$}}1
+    {ζ}{{$\zeta$}}1 {π}{{$\pi$}}1 {⁻¹}{{$^{-1}$}}2 {²}{{$^2$}}1
+    {𝟙}{{$\mathbf{1}$}}1 {≡}{{$\equiv$}}1 {⟺}{{$\Longleftrightarrow$}}2
+    {⇒}{{$\Rightarrow$}}1 {∞}{{$\infty$}}1 {ç}{{\c{c}}}1 {ã}{{\~a}}1
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ê}{{\^e}}1
+    {õ}{{\~o}}1 {â}{{\^a}}1
+}
+
+% Fixed provenance of every paper in this series
+\newcommand{\repo}{\url{https://github.com/ShantiDraconis/M-Core}}
+\newcommand{\basecommit}{\sha{613035d}}
+\newcommand{\basecommitfull}{\sha{613035db68149fc5d02c3b9898350b6ace4feddb}}
+
+% Author block (single place to change; see papers/README.md)
+\newcommand{\mcoreauthor}{Tiago Paschoalatto Fagliari}
+\newcommand{\mcoreorcid}{ORCID \href{https://orcid.org/0009-0006-6874-3910}{0009-0006-6874-3910}}
+
+\newcommand{\statusbox}[1]{%
+  \begin{center}\fbox{\parbox{0.92\linewidth}{\small #1}}\end{center}}
+
+\endinput

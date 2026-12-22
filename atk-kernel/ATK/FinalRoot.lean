@@ -29,7 +29,7 @@ provado. Não há `sorry`, `admit` nem `axiom`: o que está aberto entra como **
 
 O portão continua o mesmo: `UNIVERSAL_GREEN` e `FINAL_ROOT` só são calculados como verdes pelo
 auditor (`scripts/universal_green.py`) quando existirem os teoremas terminais **sem hipóteses** de
-`scripts/terminal_gates.json`. Hoje nenhum existe: `UNIVERSAL_GREEN = false`, `FINAL_ROOT = null`.
+`scripts/terminal_gates.json`. Hoje nenhum existe: `UNIVERSAL_GREEN = false`, `FINAL_ROOT_STATUS = WITNESS_NOT_VERIFIED`.
 -/
 
 namespace ATK.FinalRoot

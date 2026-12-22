@@ -1,0 +1,237 @@
+{
+ "schema": "mcore.registro.v1/coexistencia",
+ "fonte_texto": "formulação colada pelo usuário em 21/12/2026 (material de referência, não prova)",
+ "estrutura": "𝔆ᵢ = (Eᵢ, Oᵢ, Rᵢ, Wᵢ⁺, Wᵢ⁻) em atk-kernel/ATK/Coexistencia.lean (compilado aqui: Lean 4.35.0, só núcleo)",
+ "FINAL_ROOT_MATH": {
+  "lean": "ATK.Coexistencia.FinalRootMath C = (i : Fin 7) → Resolvida (C i)",
+  "estado": "OPEN_MATH",
+  "formulas_perdidas": {
+   "estado": "PARAMETER_UNRESOLVED",
+   "nota": "as linhas 'Prova' e 'Refutação' do FINAL_ROOT_MATH chegaram sem fórmula"
+  }
+ },
+ "nao_fecha": "Oᵢ = ∅ ∨ Oᵢ ≠ ∅ vale por terceiro excluído (classico_decide, outcome_classico); só conta uma Resolvida construída: prova nomeada de Oᵢ = ∅ ou testemunha explícita em Oᵢ",
+ "pendente_kernel": "atk-kernel/ATK/CoexistenciaPontes.lean usa Mathlib e não foi compilado aqui: VERIFICATION_REQUIRED",
+ "linhas": {
+  "RH": {
+   "E": "espectro (função geradora S(t) = -∂ₜ log Ξ(√t))",
+   "O_texto": "p com Q(p) < 0, Q(p) = Σⱼ wⱼ p(wⱼ)²; resíduo R_RH = Σ_d 2^{-d} λ_min(A_d)⁻/(1+λ_min(A_d)⁻)",
+   "lean": "ATK.Coexistencia.Pontes.rh = deEnunciado RiemannHypothesis",
+   "prova_iff": "rh_prova_iff : Prova rh ↔ RiemannHypothesis",
+   "fidelidade_O": {
+    "estado": "PARAMETER_UNRESOLVED",
+    "falta": "definir wⱼ, Q e A_d em Lean e provar Q ≥ 0 ↔ RH; candidato a investigar: as menores de Toeplitz de ATK.XiTP"
+   },
+   "resolucao": {
+    "estado": "OPEN_MATH",
+    "W_mais": "nenhuma prova nomeada de O = ∅",
+    "W_menos": "nenhuma testemunha explícita em O"
+   },
+   "formulas_perdidas": {
+    "estado": "PARAMETER_UNRESOLVED",
+    "nota": "as linhas 'Prova: .' e 'Refutação: .' do texto chegaram sem fórmula; não foram reconstruídas"
+   },
+   "residual": {
+    "construcao_R": {
+     "estado": "PARAMETER_UNRESOLVED",
+     "candidato": "R_RH = Σ_d 2^{-d} λ_min(A_d)⁻/(1+λ_min(A_d)⁻) (texto anterior); A_d não definido em Lean"
+    },
+    "fidelidade_R": {
+     "estado": "PROOF_REQUIRED",
+     "enunciado": "R_RH = 0 ↔ P_RH (ATK.Coexistencia.Residual.Fidelidade)"
+    },
+    "testemunha_certificada": {
+     "estado": "OPEN_MATH",
+     "forma": "Testemunha: R = 0 ou R > 0, com certificado do kernel; (1,1) é conflito a investigar"
+    }
+   }
+  },
+  "NS": {
+   "E": "dados iniciais admissíveis do modelo NSModel",
+   "O_texto": "dados admissíveis com singularidade em tempo finito; fronteira = alongamento ∫ω·(ω·∇)u contra dissipação ν‖∇ω‖²",
+   "lean": "ATK.Coexistencia.Pontes.ns M = deForall M.Admissible M.GlobalSmooth",
+   "prova_iff": "ns_prova_iff : Prova (ns M) ↔ ClayStatementA M",
+   "fidelidade_O": {
+    "estado": "PARAMETER_UNRESOLVED",
+    "falta": "a identidade E'(t) = alongamento − dissipação para o campo enstrophy do NSModel; o NSModel é interface, não a EDP"
+   },
+   "resolucao": {
+    "estado": "OPEN_MATH",
+    "W_mais": "nenhuma prova nomeada de O = ∅",
+    "W_menos": "nenhuma testemunha explícita em O"
+   },
+   "residual": {
+    "construcao_R": {
+     "estado": "PARAMETER_UNRESOLVED",
+     "candidato": "enstrofia existe como campo do NSModel; falta o funcional R_NS"
+    },
+    "fidelidade_R": {
+     "estado": "PROOF_REQUIRED",
+     "enunciado": "R_NS = 0 ↔ P_NS (ATK.Coexistencia.Residual.Fidelidade)"
+    },
+    "testemunha_certificada": {
+     "estado": "OPEN_MATH",
+     "forma": "Testemunha: R = 0 ou R > 0, com certificado do kernel; (1,1) é conflito a investigar"
+    }
+   }
+  },
+  "YM": {
+   "E": "grupos compactos simples do YMModel",
+   "O_texto": "Δ = 0 (sem lacuna) ou impossibilidade das condições",
+   "lean": "ATK.Coexistencia.Pontes.ym M = deForall M.CompactSimple (teoria com lacuna Δ > 0)",
+   "prova_iff": "ym_prova_iff : Prova (ym M) ↔ ClayYM M",
+   "fidelidade_O": {
+    "estado": "PARAMETER_UNRESOLVED",
+    "falta": "a lacuna de fidelidade L5 do modelo de Yang–Mills continua aberta"
+   },
+   "resolucao": {
+    "estado": "OPEN_MATH",
+    "W_mais": "nenhuma prova nomeada de O = ∅",
+    "W_menos": "nenhuma testemunha explícita em O"
+   },
+   "residual": {
+    "construcao_R": {
+     "estado": "PARAMETER_UNRESOLVED",
+     "candidato": "Δ = inf(σ(H) \\ {0}) do texto; falta R_YM no YMModel"
+    },
+    "fidelidade_R": {
+     "estado": "PROOF_REQUIRED",
+     "enunciado": "R_YM = 0 ↔ P_YM (ATK.Coexistencia.Residual.Fidelidade)"
+    },
+    "testemunha_certificada": {
+     "estado": "OPEN_MATH",
+     "forma": "Testemunha: R = 0 ou R > 0, com certificado do kernel; (1,1) é conflito a investigar"
+    }
+   }
+  },
+  "Hodge": {
+   "E": "cl : CH^p(X)_ℚ → Hdg^p(X)",
+   "O_texto": "R_H(X,p) = Hdg^p(X)/Im(cl) ≠ 0",
+   "lean": "ATK.Coexistencia.Pontes.hodge M = deEnunciado (HodgeConjecture M)",
+   "prova_iff": "hodge_prova_iff : Prova (hodge M) ↔ HodgeConjecture M",
+   "fidelidade_O": {
+    "estado": "PARAMETER_UNRESOLVED",
+    "falta": "o cokernel de cl como espaço em Lean; a lacuna de fidelidade L3 do modelo de Hodge continua aberta"
+   },
+   "resolucao": {
+    "estado": "OPEN_MATH",
+    "W_mais": "nenhuma prova nomeada de O = ∅",
+    "W_menos": "nenhuma testemunha explícita em O"
+   },
+   "residual": {
+    "construcao_R": {
+     "estado": "PARAMETER_UNRESOLVED",
+     "candidato": "dim do coker(cl) do texto; falta em Lean"
+    },
+    "fidelidade_R": {
+     "estado": "PROOF_REQUIRED",
+     "enunciado": "R_Hodge = 0 ↔ P_Hodge (ATK.Coexistencia.Residual.Fidelidade)"
+    },
+    "testemunha_certificada": {
+     "estado": "OPEN_MATH",
+     "forma": "Testemunha: R = 0 ou R > 0, com certificado do kernel; (1,1) é conflito a investigar"
+    }
+   }
+  },
+  "BSD": {
+   "E": "r_a = ord_{s=1} L(E,s), r_g = rank E(ℚ)",
+   "O_texto": "R₁(E) + R₂(E) > 0, R₁ = (r_a − r_g)², R₂ = (C_analítico − C_aritmético)²",
+   "lean": "ATK.Coexistencia.Pontes.bsd M = deEnunciado (BSDFull M)",
+   "prova_iff": "bsd_prova_iff : Prova (bsd M) ↔ BSDFull M",
+   "fidelidade_O": {
+    "estado": "PARAMETER_UNRESOLVED",
+    "falta": "R₁ e R₂ como funções da curva no BSDModel"
+   },
+   "resolucao": {
+    "estado": "OPEN_MATH",
+    "W_mais": "nenhuma prova nomeada de O = ∅",
+    "W_menos": "nenhuma testemunha explícita em O"
+   },
+   "residual": {
+    "construcao_R": {
+     "estado": "PARAMETER_UNRESOLVED",
+     "candidato": "R₁ = (r_a − r_g)², R₂ = (C_analítico − C_aritmético)² (texto); r_a, r_g e os coeficientes não estão no BSDModel"
+    },
+    "fidelidade_R": {
+     "estado": "PROOF_REQUIRED",
+     "enunciado": "R_BSD = 0 ↔ P_BSD (ATK.Coexistencia.Residual.Fidelidade)"
+    },
+    "testemunha_certificada": {
+     "estado": "OPEN_MATH",
+     "forma": "Testemunha: R = 0 ou R > 0, com certificado do kernel; (1,1) é conflito a investigar"
+    }
+   }
+  },
+  "PNP": {
+   "E": "algoritmos corretos para SAT",
+   "O_texto": "𝒫_SAT ≠ ∅ (algoritmo polinomial para SAT)",
+   "lean": "ATK.Coexistencia.Pontes.pnp M = deEnunciado (PneNP M)",
+   "prova_iff": "pnp_prova_iff : Prova (pnp M) ↔ PneNP M",
+   "fidelidade_O": {
+    "estado": "PARAMETER_UNRESOLVED",
+    "falta": "algoritmos e tempo T_A(n) no ComplexityModel; hoje só linguagens"
+   },
+   "resolucao": {
+    "estado": "OPEN_MATH",
+    "W_mais": "nenhuma prova nomeada de O = ∅",
+    "W_menos": "nenhuma testemunha explícita em O"
+   },
+   "residual": {
+    "construcao_R": {
+     "estado": "PARAMETER_UNRESOLVED",
+     "candidato": "𝒫_SAT do texto; algoritmos não modelados"
+    },
+    "fidelidade_R": {
+     "estado": "PROOF_REQUIRED",
+     "enunciado": "R_PNP = 0 ↔ P_PNP (ATK.Coexistencia.Residual.Fidelidade)"
+    },
+    "testemunha_certificada": {
+     "estado": "OPEN_MATH",
+     "forma": "Testemunha: R = 0 ou R > 0, com certificado do kernel; (1,1) é conflito a investigar"
+    }
+   }
+  },
+  "Beal": {
+   "E": "ênuplas (A,B,C,x,y,z) de naturais",
+   "O_texto": "𝓑 = {Aˣ+Bʸ=Cᶻ, gcd(A,B,C)=1, x,y,z>2} ≠ ∅",
+   "lean": "ATK.Coexistencia.beal = ⟨EnuplaBeal, ObstrucaoBeal⟩",
+   "prova_iff": "beal_prova_iff (compilado aqui, Lean 4.35.0, axiomas propext e Quot.sound); beal_prova_iff_oficial : Prova beal ↔ BealConjecture",
+   "fidelidade_O": {
+    "estado": "VERIFICATION_REQUIRED",
+    "falta": "compilar ATK/CoexistenciaPontes.lean no kernel (usa Mathlib)"
+   },
+   "resolucao": {
+    "estado": "OPEN_MATH",
+    "W_mais": "nenhuma prova nomeada de O = ∅",
+    "W_menos": "nenhuma testemunha explícita em O"
+   },
+   "residual": {
+    "construcao_R": {
+     "estado": "PARAMETER_UNRESOLVED",
+     "candidato": "𝓑 já está em Lean (ATK.Coexistencia.beal); falta o funcional real com R_Beal = 0 ⟺ 𝓑 = ∅"
+    },
+    "fidelidade_R": {
+     "estado": "PROOF_REQUIRED",
+     "enunciado": "R_Beal = 0 ↔ P_Beal (ATK.Coexistencia.Residual.Fidelidade)"
+    },
+    "testemunha_certificada": {
+     "estado": "OPEN_MATH",
+     "forma": "Testemunha: R = 0 ou R > 0, com certificado do kernel; (1,1) é conflito a investigar"
+    }
+   }
+  }
+ },
+ "operador_residual": {
+  "arquivo": "atk-kernel/ATK/CoexistenciaResidual.lean (compilado aqui: Lean 4.35.0, só núcleo)",
+  "particao": "𝟙_{0}(R) + 𝟙_{(0,∞)}(R) = 1 (particao, matriz_linha): trivial, não fecha nada",
+  "fecha_so": "Fidelidade (R = 0 ↔ P) mais Testemunha (R = 0 ou R > 0): resolve",
+  "tabela": {
+   "(0,0)": "indeterminado / FDE Nada",
+   "(1,0)": "provado / FDE V",
+   "(0,1)": "refutado / FDE F",
+   "(1,1)": "conflito a investigar / FDE Ambos; inconsistente com fidelidade (conflito_inconsistente), nunca fechamento"
+  },
+  "estado_atual": "atual_indeterminado: as 7 linhas em (0,0)",
+  "obrigacoes": 21
+ }
+}

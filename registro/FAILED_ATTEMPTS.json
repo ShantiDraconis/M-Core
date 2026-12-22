@@ -1,6 +1,77 @@
 {
+ "schema": "mcore.registro.v1/tentativas",
+ "regra": "rota já investigada e descartada; não repetir sem fato novo",
+ "itens": [
+  {
+   "id": "FA-001",
+   "data": "2026-12-21",
+   "tipo": "falso_fechamento_textual",
+   "linha": "global",
+   "resultado": "False estabelecido pela composição",
+   "cadeia": [
+    "allFour_eliminated_mathlib@m-core-beal:atk/beal-full-toolchain-20261006:lean/MCore/OpenMath/BealQ10SixFamilyMinCut.lean",
+    "sixFamilyMinCut_closes_Q10_with_diagonal@m-core-beal:repair/beal-q10-primitivity-20261220:lean/MCore/OpenMath/BealQ10PrimitiveFamilyCut.lean",
+    "materialPrimitiveExclusion_closes_beal@m-core-beal:repair/beal-q10-primitivity-20261220:lean/MCore/OpenMath/BealQ10FinalRoot.lean",
+    "primitiveReduced_impossible_of_beal@m-core-beal:repair/beal-q10-primitivity-20261220:lean/MCore/OpenMath/BealQ10PrimitiveFamilyCut.lean"
+   ],
+   "causa": "binders K (seis famílias) e r (candidato) descartados pelo leitor",
+   "corrigido_em": "PR #216"
+  },
+  {
+   "id": "FA-002",
+   "data": "2026-12-21",
+   "tipo": "falso_fechamento_textual",
+   "linha": "PNP",
+   "resultado": "P≠NP 'fechava' passando por RH",
+   "cadeia": [
+    "not_P_eq_NP_iff_Gap@clay-p-vs-np-proof:autoria-orcid:ClayPvsNPProof/SAT.lean",
+    "gap_iff_tendsto@clay-riemann-proof:absorcao-meio:ClayRiemannProof/BaezDuarteGap.lean"
+   ],
+   "causa": "`Gap` de dois repositórios com definições diferentes casado por texto",
+   "corrigido_em": "PR #218"
+  },
+  {
+   "id": "FA-003",
+   "data": "2026-12-21",
+   "tipo": "falso_fechamento_textual",
+   "linha": "RH",
+   "resultado": "RH 'fechava' por vale_um",
+   "cadeia": [
+    "vale_um@M-Core:atk/abscissa-20261027:atk-kernel/ATK/ATKIAlgebra.lean",
+    "vale_D_infinito_RH@M-Core:atk/abscissa-20261027:atk-kernel/ATK/ATKINormal.lean"
+   ],
+   "causa": "`um.vale` e `numeroD.vale` normalizados para o mesmo `vale`",
+   "corrigido_em": "PR #218"
+  },
+  {
+   "id": "FA-004",
+   "data": "2026-12-21",
+   "tipo": "falso_fechamento_textual",
+   "linha": "Beal",
+   "resultado": "Beal 'fechava' por RH",
+   "cadeia": [
+    "rh@M-Core:proof/dot-certified-fields-20261212:atk-kernel/ATK/Cert/RecoveredRootFields.lean",
+    "lacuna_beal_iff@M-Core:atk/abscissa-20261027:atk-kernel/ATK/ClosedMathReal.lean"
+   ],
+   "causa": "`Beal.produtor` e `RH.produtor` de ATK/Termos.lean confundidos",
+   "corrigido_em": "PR #218"
+  },
+  {
+   "id": "FA-005",
+   "data": "2026-12-21",
+   "tipo": "prova_externa_fora_de_rota",
+   "linha": "RH",
+   "resultado": "RH fecha só com lsernau/grh-lean@72fead1",
+   "cadeia": [
+    "rh_externa@M-Core:research/grh-extended-recovery-20261209:atk-kernel/ATK/HerancaRH.lean",
+    "rh@-m-core-mathematical-core:main:Formalization/Obligations.lean (via ATK.Terminal.RH, pacote M-Core)"
+   ],
+   "causa": "decisão: prova de fora do ecossistema não fecha obrigação",
+   "corrigido_em": "PR #218 (marcado externo)"
+  }
+ ],
  "atualizado": "2026-12-21",
- "regra": "caminho descartado fica aqui para não ser repetido; reabrir exige fato novo",
+ "regra_ciclo": "caminho descartado fica aqui para não ser repetido; reabrir exige fato novo",
  "tentativas": [
   {
    "id": "X1",
@@ -59,6 +130,13 @@
    "id": "X11",
    "caminho": "compilar a ATK inteira dentro do ciclo dos agentes com 8 GB",
    "por_que_falhou": "morto por memória (21/12 03:24) após ~40 min; agora incremental no volume, opcional (MCORE_CENSO_ATK=1)"
+  },
+  {
+   "id": "X13",
+   "caminho": "RH O1 por contração por duplicação de D_N: D_{2N} ≤ q·D_N com q < 1 fixo",
+   "por_que_falhou": "incompatível com o piso liminf D_N·log N > 0 (Báez-Duarte–Balazard–Landreau–Saias 2000, Burnol 2002): ATK.ContracaoDN.sem_contracao_de_piso_log e contracao_impossivel, auditados; na tabela até N = 7999, D_{2N}/D_N sobe para 1 (máximo 0,9457 em [2000, 3999])",
+   "o_que_continua_aberto": "contração por quadrado D_{N²} ≤ q·D_N com 1/2 ≤ q < 1 (ATK.ContracaoMultiescala): suficiente para RH e compatível com o piso",
+   "dados": "atk-kernel/numerics/dn_escalas.json"
   }
  ]
 }
