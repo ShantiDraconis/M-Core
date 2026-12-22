@@ -1,0 +1,11 @@
+Auditoria local do kernel — 22/12/2026 (ambiente do thread, sem Railway)
+Toolchain: leanprover/lean4:v4.35.0 · Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Alvos: ATK, ATKExtra, ATK.SD001CompleteAudit — Build completed successfully (9713 jobs)
+#print axioms no log: 9246 declarações com axiomas, todas dentro de {propext, Classical.choice, Quot.sound}; 257 sem axioma; sorryAx: 0
+Recusados no primeiro build e corrigidos nesta branch:
+- ATK.Closure.ExactCoverage: argumento implícito de Finset.single_le_sum (f explícito)
+- ATK.Closure.ResidualEquivalences: `theorem x : _ :=` não é aceito; trocado por `alias`
+- ATK.PiDigest.UniversalRuptureTensor: associatividade da soma (simp only [List.length_append])
+- ATK.SD001Geometry, ATK.SD001SphereTorus: `noncomputable`, mesma correção do PR #253
+- ATKExtra: ATK.SD001CompleteAudit redeclarava SD001Geometry/SD001SphereTorus; saiu do ATKExtra e é compilado como alvo próprio
+Módulos fora: os 3 de ATKExterno (grh-lean), por regra.

@@ -10,7 +10,8 @@ theorem zero_iff {I : Type*} [Fintype I] (v : I → Bool) :
   · intro h i
     have hi : (if v i then 0 else 1 : ℕ) ≤ residual v := by
       unfold residual
-      exact Finset.single_le_sum (fun j _ => Nat.zero_le _) (Finset.mem_univ i)
+      exact Finset.single_le_sum (f := fun j => if v j then 0 else 1) (fun j _ => Nat.zero_le _)
+        (Finset.mem_univ i)
     rw [h] at hi
     cases hv : v i <;> simp_all
   · intro h

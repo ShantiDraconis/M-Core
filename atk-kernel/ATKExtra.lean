@@ -155,7 +155,6 @@ import ATK.ResidualModel
 import ATK.ResidualResolution
 import ATK.ResiduosExatos
 import ATK.SD001BSDResidualThreshold
-import ATK.SD001CompleteAudit
 import ATK.SD001DiscreteGap
 import ATK.SD001ExactParameters
 import ATK.SD001Geometry

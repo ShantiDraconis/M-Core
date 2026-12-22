@@ -1,8 +1,8 @@
 import Mathlib
 namespace SD001Geometry
-def A (r : ℝ) := 1 / (1+r^2)
-def B (r : ℝ) := r^2 / (1+r^2)
-def D (r : ℝ) := r / (1+r^2)
+noncomputable def A (r : ℝ) := 1 / (1+r^2)
+noncomputable def B (r : ℝ) := r^2 / (1+r^2)
+noncomputable def D (r : ℝ) := r / (1+r^2)
 theorem partition (r : ℝ) : A r + B r = 1 := by
   have h : 1+r^2 ≠ 0 := by positivity
   unfold A B
@@ -18,6 +18,7 @@ theorem positive_complement (r : ℝ) : 0 < A r := by
   positivity
 theorem inverse_energy (r : ℝ) : B r = r^2 * A r := by
   unfold A B
+  rw [div_eq_mul_inv, div_eq_mul_inv]
   ring
 theorem zero_detector (r : ℝ) : B r = 0 ↔ r = 0 := by
   have h : 1+r^2 ≠ 0 := by positivity
