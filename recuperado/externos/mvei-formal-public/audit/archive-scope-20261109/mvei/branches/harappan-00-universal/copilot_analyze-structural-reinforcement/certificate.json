@@ -1,0 +1,132 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/harappan-00-universal",
+ "branch": "copilot/analyze-structural-reinforcement",
+ "branch_state": "parada",
+ "head_commit": "64b82486d5ffd14f5431b0b179607a845dfde773",
+ "head_commit_date": "2026-02-28T18:55:50+00:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "64b82486d5ffd14f5431b0b179607a845dfde773",
+   "date": "2026-02-28T18:55:50+00:00",
+   "subject": "feat: add M202 structural stability formalization in LaTeX, Lean 4, Coq, Isabelle/HOL, and Agda"
+  },
+  {
+   "commit": "93be49cd8efe64267842e4274184d4ea00a9a4f3",
+   "date": "2026-02-28T18:47:36+00:00",
+   "subject": "Initial plan"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-05T15:19:16+00:00",
+  "lean": [
+   "leanprover/lean4:v4.19.0",
+   "leanprover/lean4:v4.3.0",
+   "padrão do elan"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "Harappan.M202.m202_idempotent",
+   "file": "formal/lean/M202StructuralStability.lean",
+   "line": 128,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ (m : Harappan.M202.M202Sign) (s : Harappan.M202.SystemState),   Harappan.M202.M202Sign.apply m (Harappan.M202.M202Sign.apply m s) = Harappan.M202.M202Sign.apply m s"
+  },
+  {
+   "name": "Harappan.M202.m202_is_infrastructure",
+   "file": "formal/lean/M202StructuralStability.lean",
+   "line": 124,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ (m : Harappan.M202.M202Sign) (s : Harappan.M202.SystemState),   (Harappan.M202.M202Sign.apply m s).role = Harappan.M202.SignRole.Infrastructure"
+  },
+  {
+   "name": "Harappan.M202.m202_is_most_mature",
+   "file": "formal/lean/M202StructuralStability.lean",
+   "line": 149,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "Harappan.M202.m202Stage = Harappan.M202.StructuralStage.WithReinforcement"
+  },
+  {
+   "name": "Harappan.M202.m202_load_capacity_eq_two",
+   "file": "formal/lean/M202StructuralStability.lean",
+   "line": 189,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "Harappan.M202.m202LoadCapacity = 2"
+  },
+  {
+   "name": "Harappan.M202.m202_no_emission",
+   "file": "formal/lean/M202StructuralStability.lean",
+   "line": 175,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "Harappan.M202.m202Absences.has_emission = false"
+  },
+  {
+   "name": "Harappan.M202.m202_no_internal_division",
+   "file": "formal/lean/M202StructuralStability.lean",
+   "line": 167,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "Harappan.M202.m202Absences.has_internal_division = false"
+  },
+  {
+   "name": "Harappan.M202.m202_no_projection",
+   "file": "formal/lean/M202StructuralStability.lean",
+   "line": 171,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "Harappan.M202.m202Absences.has_projection = false"
+  },
+  {
+   "name": "Harappan.M202.m202_prevents_collapse",
+   "file": "formal/lean/M202StructuralStability.lean",
+   "line": 120,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ (m : Harappan.M202.M202Sign) (s : Harappan.M202.SystemState), (Harappan.M202.M202Sign.apply m s).collapse = false"
+  },
+  {
+   "name": "Harappan.M202.m202_produces_reinforced",
+   "file": "formal/lean/M202StructuralStability.lean",
+   "line": 108,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ (m : Harappan.M202.M202Sign) (s : Harappan.M202.SystemState),   (Harappan.M202.M202Sign.apply m s).stability = Harappan.M202.StabilityLevel.Reinforced"
+  },
+  {
+   "name": "Harappan.M202.m202_redundancy_guarantee",
+   "file": "formal/lean/M202StructuralStability.lean",
+   "line": 193,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ (beams_ok : Nat), beams_ok ≥ 1 → Harappan.M202.m202LoadCapacity - 1 ≥ Harappan.M202.beamCapacity"
+  },
+  {
+   "name": "Harappan.M202.m202_redundancy_two",
+   "file": "formal/lean/M202StructuralStability.lean",
+   "line": 116,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ (m : Harappan.M202.M202Sign) (s : Harappan.M202.SystemState), (Harappan.M202.M202Sign.apply m s).redundancy = 2"
+  }
+ ],
+ "closed": 11,
+ "files_sha256": {
+  "formal/lean/M202StructuralStability.lean": "0e4860593fbe51a78e1377d935d184a3d31874c0753b9a3147e3ffbcf5fb24a6",
+  "formal/lean/lakefile.lean": "3089d69b4fe27e7bd028558e19211b27221f5c3b09886beca0044bc6ad77a8f8",
+  "formal/lean/lean-toolchain": "a9f5595ac2ea7bacd4ca4573162569a778a02212bf914ed492513921a91d77ba"
+ },
+ "published_at": "2026-11-05T17:43:00Z",
+ "certificate_sha256": "3c1c5ab28175a04411f64320f007f46153af86db5af5712a30baa31b0ae39d5c"
+}

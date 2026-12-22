@@ -1,0 +1,638 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/indeterminate-collapse-core",
+ "branch": "copilot/create-formal-proof-framework",
+ "branch_state": "parada",
+ "head_commit": "5f078034fe36baf16b70e0ac0ae06605383f4e4c",
+ "head_commit_date": "2026-03-26T03:23:54+00:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "5f078034fe36baf16b70e0ac0ae06605383f4e4c",
+   "date": "2026-03-26T03:23:54+00:00",
+   "subject": "Add complete formal proof framework: I_foundations, domain cores, Python validation, papers, tests, Makefile"
+  },
+  {
+   "commit": "0b1d26bfeee3887f2f4222da7776448371884b27",
+   "date": "2026-03-26T03:08:57+00:00",
+   "subject": "Initial plan"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-05T15:19:16+00:00",
+  "lean": [
+   "leanprover/lean4:v4.19.0"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "BSDCore_I_bridge",
+   "file": "BSDCore/MainBridge.lean",
+   "line": 12,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": IsIndeterminate BSDCore_state ∧ IsDeterminate BSDCore_known_state ∧ BSDCore_known_state ≠ BSDCore_state"
+  },
+  {
+   "name": "BSDCore_collapse_idempotent",
+   "file": "BSDCore/IntermediateLemmas.lean",
+   "line": 20,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": Collapse BSDCore_collapse = BSDCore_collapse"
+  },
+  {
+   "name": "BSDCore_decomposition_nontrivial",
+   "file": "BSDCore/IntermediateLemmas.lean",
+   "line": 16,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": BSDCore_known_state ≠ BSDCore_state"
+  },
+  {
+   "name": "BSDCore_known_consistent",
+   "file": "BSDCore/IntermediateLemmas.lean",
+   "line": 12,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": BSDCore_known_state ≠ OpState.Indet"
+  },
+  {
+   "name": "BSDCore_unknown_collapses_to_I",
+   "file": "BSDCore/IReformulation.lean",
+   "line": 21,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": BSDCore_collapse = OpState.Indet"
+  },
+  {
+   "name": "BSDCore_unknown_is_indet",
+   "file": "BSDCore/IReformulation.lean",
+   "line": 24,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": IsIndeterminate BSDCore_state"
+  },
+  {
+   "name": "ComplexityCore_I_bridge",
+   "file": "ComplexityCore/MainBridge.lean",
+   "line": 12,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": IsIndeterminate ComplexityCore_state ∧ IsDeterminate ComplexityCore_known_state ∧ ComplexityCore_known_state ≠ ComplexityCore_state"
+  },
+  {
+   "name": "ComplexityCore_collapse_idempotent",
+   "file": "ComplexityCore/IntermediateLemmas.lean",
+   "line": 20,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": Collapse ComplexityCore_collapse = ComplexityCore_collapse"
+  },
+  {
+   "name": "ComplexityCore_decomposition_nontrivial",
+   "file": "ComplexityCore/IntermediateLemmas.lean",
+   "line": 16,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": ComplexityCore_known_state ≠ ComplexityCore_state"
+  },
+  {
+   "name": "ComplexityCore_known_consistent",
+   "file": "ComplexityCore/IntermediateLemmas.lean",
+   "line": 12,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": ComplexityCore_known_state ≠ OpState.Indet"
+  },
+  {
+   "name": "ComplexityCore_unknown_collapses_to_I",
+   "file": "ComplexityCore/IReformulation.lean",
+   "line": 21,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": ComplexityCore_collapse = OpState.Indet"
+  },
+  {
+   "name": "ComplexityCore_unknown_is_indet",
+   "file": "ComplexityCore/IReformulation.lean",
+   "line": 24,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": IsIndeterminate ComplexityCore_state"
+  },
+  {
+   "name": "HodgeCore_I_bridge",
+   "file": "HodgeCore/MainBridge.lean",
+   "line": 12,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": IsIndeterminate HodgeCore_state ∧ IsDeterminate HodgeCore_known_state ∧ HodgeCore_known_state ≠ HodgeCore_state"
+  },
+  {
+   "name": "HodgeCore_collapse_idempotent",
+   "file": "HodgeCore/IntermediateLemmas.lean",
+   "line": 20,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": Collapse HodgeCore_collapse = HodgeCore_collapse"
+  },
+  {
+   "name": "HodgeCore_decomposition_nontrivial",
+   "file": "HodgeCore/IntermediateLemmas.lean",
+   "line": 16,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": HodgeCore_known_state ≠ HodgeCore_state"
+  },
+  {
+   "name": "HodgeCore_known_consistent",
+   "file": "HodgeCore/IntermediateLemmas.lean",
+   "line": 12,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": HodgeCore_known_state ≠ OpState.Indet"
+  },
+  {
+   "name": "HodgeCore_unknown_collapses_to_I",
+   "file": "HodgeCore/IReformulation.lean",
+   "line": 21,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": HodgeCore_collapse = OpState.Indet"
+  },
+  {
+   "name": "HodgeCore_unknown_is_indet",
+   "file": "HodgeCore/IReformulation.lean",
+   "line": 24,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": IsIndeterminate HodgeCore_state"
+  },
+  {
+   "name": "NavierStokesCore_I_bridge",
+   "file": "NavierStokesCore/MainBridge.lean",
+   "line": 12,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": IsIndeterminate NavierStokesCore_state ∧ IsDeterminate NavierStokesCore_known_state ∧ NavierStokesCore_known_state ≠ NavierStokesCore_state"
+  },
+  {
+   "name": "NavierStokesCore_collapse_idempotent",
+   "file": "NavierStokesCore/IntermediateLemmas.lean",
+   "line": 20,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": Collapse NavierStokesCore_collapse = NavierStokesCore_collapse"
+  },
+  {
+   "name": "NavierStokesCore_decomposition_nontrivial",
+   "file": "NavierStokesCore/IntermediateLemmas.lean",
+   "line": 16,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": NavierStokesCore_known_state ≠ NavierStokesCore_state"
+  },
+  {
+   "name": "NavierStokesCore_known_consistent",
+   "file": "NavierStokesCore/IntermediateLemmas.lean",
+   "line": 12,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": NavierStokesCore_known_state ≠ OpState.Indet"
+  },
+  {
+   "name": "NavierStokesCore_unknown_collapses_to_I",
+   "file": "NavierStokesCore/IReformulation.lean",
+   "line": 21,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": NavierStokesCore_collapse = OpState.Indet"
+  },
+  {
+   "name": "NavierStokesCore_unknown_is_indet",
+   "file": "NavierStokesCore/IReformulation.lean",
+   "line": 24,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": IsIndeterminate NavierStokesCore_state"
+  },
+  {
+   "name": "RH_I_bridge",
+   "file": "RiemannCore/MainBridge.lean",
+   "line": 20,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": IsIndeterminate RH_state ∧ IsDeterminate RH_known_state ∧ RH_known_state ≠ RH_state"
+  },
+  {
+   "name": "RH_collapse_idempotent",
+   "file": "RiemannCore/IntermediateLemmas.lean",
+   "line": 42,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": Collapse RH_collapse = RH_collapse"
+  },
+  {
+   "name": "RH_collapse_structural_coherence",
+   "file": "RiemannCore/MainBridge.lean",
+   "line": 39,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": Collapse RH_state = RH_collapse"
+  },
+  {
+   "name": "RH_decomposition_nontrivial",
+   "file": "RiemannCore/IntermediateLemmas.lean",
+   "line": 33,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": RH_known_state ≠ RH_state"
+  },
+  {
+   "name": "RH_indet_stable_under_idT",
+   "file": "RiemannCore/IntermediateLemmas.lean",
+   "line": 25,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": idT RH_state = RH_state"
+  },
+  {
+   "name": "RH_known_consistent_with_I",
+   "file": "RiemannCore/IntermediateLemmas.lean",
+   "line": 16,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": RH_known_state ≠ OpState.Indet"
+  },
+  {
+   "name": "RH_unknown_collapses_to_I",
+   "file": "RiemannCore/IReformulation.lean",
+   "line": 34,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": RH_collapse = OpState.Indet"
+  },
+  {
+   "name": "RH_unknown_is_indet",
+   "file": "RiemannCore/IReformulation.lean",
+   "line": 46,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": IsIndeterminate RH_state"
+  },
+  {
+   "name": "YangMillsCore_I_bridge",
+   "file": "YangMillsCore/MainBridge.lean",
+   "line": 12,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": IsIndeterminate YangMillsCore_state ∧ IsDeterminate YangMillsCore_known_state ∧ YangMillsCore_known_state ≠ YangMillsCore_state"
+  },
+  {
+   "name": "YangMillsCore_collapse_idempotent",
+   "file": "YangMillsCore/IntermediateLemmas.lean",
+   "line": 20,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": Collapse YangMillsCore_collapse = YangMillsCore_collapse"
+  },
+  {
+   "name": "YangMillsCore_decomposition_nontrivial",
+   "file": "YangMillsCore/IntermediateLemmas.lean",
+   "line": 16,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": YangMillsCore_known_state ≠ YangMillsCore_state"
+  },
+  {
+   "name": "YangMillsCore_known_consistent",
+   "file": "YangMillsCore/IntermediateLemmas.lean",
+   "line": 12,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": YangMillsCore_known_state ≠ OpState.Indet"
+  },
+  {
+   "name": "YangMillsCore_unknown_collapses_to_I",
+   "file": "YangMillsCore/IReformulation.lean",
+   "line": 21,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": YangMillsCore_collapse = OpState.Indet"
+  },
+  {
+   "name": "YangMillsCore_unknown_is_indet",
+   "file": "YangMillsCore/IReformulation.lean",
+   "line": 24,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": IsIndeterminate YangMillsCore_state"
+  },
+  {
+   "name": "closure_under_transformation",
+   "file": "I_foundations/Propagation.lean",
+   "line": 34,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α β : Type} (T : Transformation α β) (hT : Propagates T) (s : OpState α) (hs : IsIndeterminate s) : IsIndeterminate (T s)"
+  },
+  {
+   "name": "collapse_invariant",
+   "file": "I_foundations/Operators.lean",
+   "line": 87,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type} (T : Transformation α α) (s : OpState α) : Collapse (T s) = Collapse s"
+  },
+  {
+   "name": "collapse_is_consistent",
+   "file": "I_foundations/Consistency.lean",
+   "line": 58,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "{α : Type} (s : OpState α) (x : α) : Collapse s ≠ OpState.Det x"
+  },
+  {
+   "name": "compT_preserves_indet",
+   "file": "I_foundations/Operators.lean",
+   "line": 45,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α β γ : Type} (T : Transformation α β) (U : Transformation β γ) (hT : Propagates T) (hU : Propagates U) : Propagates (compT T U)"
+  },
+  {
+   "name": "comp_preserves_identity",
+   "file": "I_foundations/Transformations.lean",
+   "line": 36,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [],
+   "statement": "{α β γ : Type} (T : Transformation α β) (U : Transformation β γ) (hT : PreservesIdentity T) (hU : PreservesIdentity U) : PreservesIdentity (compT T U)"
+  },
+  {
+   "name": "comp_wellBehaved",
+   "file": "I_foundations/Transformations.lean",
+   "line": 86,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type} (T U : Transformation α α) (hT : WellBehaved T) (hU : WellBehaved U) : WellBehaved (compT T U)"
+  },
+  {
+   "name": "consistency_of_I_system",
+   "file": "I_foundations/Consistency.lean",
+   "line": 20,
+   "state": "condicional",
+   "axioms_beyond_standard": [
+    "axiom_C1_existence"
+   ],
+   "statement": "{α : Type} (x : α) : IState (α"
+  },
+  {
+   "name": "constIndet_propagates",
+   "file": "I_foundations/Operators.lean",
+   "line": 62,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α β : Type} : Propagates (constIndet (α"
+  },
+  {
+   "name": "det_indet_disjoint",
+   "file": "I_foundations/Consistency.lean",
+   "line": 47,
+   "state": "condicional",
+   "axioms_beyond_standard": [
+    "axiom_I3_separation"
+   ],
+   "statement": "{α : Type} (x : α) : OpState.Det x ≠ OpState.Indet"
+  },
+  {
+   "name": "det_initial_is_consistent",
+   "file": "I_foundations/Consistency.lean",
+   "line": 52,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(α : Type) (x : α) (P : OpState α → Prop) (h : P (OpState.Det x)) : Consistent ⟨α, OpState.Det x, P⟩"
+  },
+  {
+   "name": "idT_preserves_identity",
+   "file": "I_foundations/Transformations.lean",
+   "line": 30,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type} : PreservesIdentity (idT (α"
+  },
+  {
+   "name": "idT_propagates",
+   "file": "I_foundations/Operators.lean",
+   "line": 57,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type} : Propagates (idT (α"
+  },
+  {
+   "name": "idT_wellBehaved",
+   "file": "I_foundations/Transformations.lean",
+   "line": 82,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type} : WellBehaved (idT (α"
+  },
+  {
+   "name": "identity_preserved_under_valid_transition",
+   "file": "I_foundations/Stability.lean",
+   "line": 21,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α β : Type} (T : Transformation α β) (hT : PreservesIdentity T) (x : α) : IsDeterminate (T (OpState.Det x))"
+  },
+  {
+   "name": "indet_is_fixed_point",
+   "file": "I_foundations/Stability.lean",
+   "line": 77,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type} (T : Transformation α α) (hT : Propagates T) : T OpState.Indet = OpState.Indet"
+  },
+  {
+   "name": "indet_stable_under_iter",
+   "file": "I_foundations/Stability.lean",
+   "line": 85,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type} (T : Transformation α α) (hT : Propagates T) (n : Nat) : iterT T n OpState.Indet = OpState.Indet"
+  },
+  {
+   "name": "indet_unique",
+   "file": "I_foundations/States.lean",
+   "line": 33,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type} (s t : { s : OpState α // IsIndeterminate s }) : s = t"
+  },
+  {
+   "name": "isIndet_invariant_of_propagating",
+   "file": "I_foundations/Operators.lean",
+   "line": 75,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type} (T : Transformation α α) (hT : Propagates T) : IsInvariant IsIndeterminate T"
+  },
+  {
+   "name": "iterT_propagates",
+   "file": "I_foundations/States.lean",
+   "line": 82,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type} (T : Transformation α α) (hT : Propagates T) (n : Nat) : Propagates (iterT T n)"
+  },
+  {
+   "name": "iter_closure",
+   "file": "I_foundations/Propagation.lean",
+   "line": 62,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type} (T : Transformation α α) (hT : Propagates T) (n : Nat) : Propagates (iterT T n)"
+  },
+  {
+   "name": "no_immediate_contradiction",
+   "file": "I_foundations/Consistency.lean",
+   "line": 33,
+   "state": "condicional",
+   "axioms_beyond_standard": [
+    "axiom_C1_existence"
+   ],
+   "statement": "{α : Type} (x : α) : ¬(IState (α"
+  },
+  {
+   "name": "opAdd_propagates_left",
+   "file": "I_foundations/Propagation.lean",
+   "line": 68,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type} [Add α] (t : OpState α) : opAdd OpState.Indet t = OpState.Indet"
+  },
+  {
+   "name": "opAdd_propagates_right",
+   "file": "I_foundations/Propagation.lean",
+   "line": 76,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type} [Add α] (s : OpState α) : opAdd s OpState.Indet = OpState.Indet"
+  },
+  {
+   "name": "opMul_propagates_left",
+   "file": "I_foundations/Propagation.lean",
+   "line": 82,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type} [Mul α] (t : OpState α) : opMul OpState.Indet t = OpState.Indet"
+  },
+  {
+   "name": "propagation_no_collapse",
+   "file": "I_foundations/Propagation.lean",
+   "line": 88,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "{α β : Type} (T : Transformation α β) (hT : Propagates T) (x : β) : T OpState.Indet ≠ OpState.Det x"
+  },
+  {
+   "name": "propagation_preserves_structure",
+   "file": "I_foundations/Propagation.lean",
+   "line": 21,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α β : Type} (T : Transformation α β) (hT : Propagates T) : T OpState.Indet = OpState.Indet"
+  },
+  {
+   "name": "seq_closure",
+   "file": "I_foundations/Propagation.lean",
+   "line": 53,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α β γ : Type} (T : Transformation α β) (U : Transformation β γ) (hT : Propagates T) (hU : Propagates U) : Propagates (compT T U)"
+  },
+  {
+   "name": "stability_under_iter",
+   "file": "I_foundations/Stability.lean",
+   "line": 61,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(sys : System) (T : Transformation sys.State sys.State) (hV : ValidTransformation sys T) (s : OpState sys.State) (hs : sys.valid s) (n : Nat) : sys.valid (iterT T n s)"
+  },
+  {
+   "name": "stable_transition_exists",
+   "file": "I_foundations/Stability.lean",
+   "line": 37,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(α : Type) (x : α) (P : OpState α → Prop) (hP : P (OpState.Det x)) (T : Transformation α α) (hW : WellBehaved T) : ∃ tr : Transition T, ValidTransition ⟨α, OpState.Det x, P⟩ tr ∧ IsDeterminate tr.target"
+  },
+  {
+   "name": "transformedIndet",
+   "file": "I_foundations/States.lean",
+   "line": 58,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α β : Type} (T : Transformation α β) (hT : Propagates T) (ts : TransformedState T) (h : IsIndeterminate ts.source) : IsIndeterminate ts.result"
+  },
+  {
+   "name": "valid_preserves_consistency",
+   "file": "I_foundations/Transformations.lean",
+   "line": 53,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(sys : System) (T : Transformation sys.State sys.State) (hV : ValidTransformation sys T) : PreservesConsistency sys T"
+  }
+ ],
+ "closed": 55,
+ "files_sha256": {
+  "BSDCore/IReformulation.lean": "fb126ca676da2f069b8629bc5b91b3721b7f9d2ceb9bdb0892ae42d3f61ba51f",
+  "BSDCore/IntermediateLemmas.lean": "1459f28e1e9ca4a5cb110bbba2b0c909eb6eb989ce1be08bbb0aca2d176adc07",
+  "BSDCore/MainBridge.lean": "a2a78218e170662f287ffdf90b44fd4dca3fdcb7af6f40fe207dc9cec5787bd4",
+  "ComplexityCore/IReformulation.lean": "aa538c6b785ad88394b355f6db19174745b227b66da597ed715f207bc33d5814",
+  "ComplexityCore/IntermediateLemmas.lean": "21aded26d671f42babd472a7dc27324820f72c1f43d9e72808b9b463ae1ea476",
+  "ComplexityCore/MainBridge.lean": "688ae289743526ae891d9e46af5022d91a130b2f4676234d8bfcc41dc4ec0096",
+  "HodgeCore/IReformulation.lean": "14d7a204949573ef8168167b95f5b84ee9475e8591ed281ca58ced12465da88f",
+  "HodgeCore/IntermediateLemmas.lean": "41f2bfdcbc416d09b161604e126a797c13e6500e4ecef39fe887c99ece71f3ab",
+  "HodgeCore/MainBridge.lean": "a57b0ff83df336289d284eb5c2865b3b619773a35a9b46b8f566832503ac9214",
+  "I_foundations/Axioms.lean": "d801ce6d16101eb5c5224560f2222a0e292226163132ffd5f4c59c3440001c97",
+  "I_foundations/Consistency.lean": "f67252d31c62b13fda734f0f449c9cb246d9e4d4931a54d0461394b829008c70",
+  "I_foundations/Definitions.lean": "e648089105d2aee3cd1e503e949bbc0bb1c2c1082bc5a9913f35497ae5c062bf",
+  "I_foundations/Operators.lean": "7c1af3d12fabd0e6eb59b18459055b10d8815b7c2570f5050d8ae5aecba70a72",
+  "I_foundations/Propagation.lean": "2f811af6c8bd86217c13968ecf27b74abfa5b5bbe838f181682f4c64e8b90e3c",
+  "I_foundations/Stability.lean": "d0173d6ade336c0560bdd26843979803177d14a63d9f2ce2b94de059e2a94d59",
+  "I_foundations/States.lean": "20f2c38e5f51b271258a17d75742ccf49726179c5f8555057c1cfe027d1285fb",
+  "I_foundations/Transformations.lean": "78c10ba3faef9dc37e8c47f4d64a2167d4594c5c1225f6cd5a83f236bd773abc",
+  "NavierStokesCore/IReformulation.lean": "75b67d1fa29d99edded4428b689d2158811751772fb6753aa152fafe8e893085",
+  "NavierStokesCore/IntermediateLemmas.lean": "be7c62d3d2f0f2c3840dfc48f633b84ccef74ef0ea756af4679f63660b0160c7",
+  "NavierStokesCore/MainBridge.lean": "ea9580397bb0e938705e51a1a1d992c4e4aa4eeb5efca1e51ee6101565570635",
+  "RiemannCore/ClassicalFormulation.lean": "902a16e4880d47c09da82158bfc6bc35226ae525b11e6f05f4bd13f4b585a4aa",
+  "RiemannCore/IReformulation.lean": "f769b0504f917b93644a4b6f187a27c6c8291df4333f6e3f2e1d61574ab07d50",
+  "RiemannCore/IntermediateLemmas.lean": "62ba91e688ea60da623cb92a994e978102cfaf4110c088c7cedee8a8bd47f1e0",
+  "RiemannCore/MainBridge.lean": "f029b6646dfcec425f517d8444a87941e41f1ec3b8ca0daaed526fb9c863c12c",
+  "YangMillsCore/IReformulation.lean": "c9e8fc326b51df15ee03a581213a76672f4139f9514c86786179e3bac03dd671",
+  "YangMillsCore/IntermediateLemmas.lean": "05ea97b3848241f2164b47b1004b30614caadce88c2978e643be14b184089871",
+  "YangMillsCore/MainBridge.lean": "fa6757ebd24710139ae9772763bf90a34a5458a06b533dc960e70e28037e9b4a"
+ },
+ "published_at": "2026-11-05T17:43:00Z",
+ "certificate_sha256": "6df01b7d49f846258dd4101e47d410e71b3e74c58d564a3dd0035029c301108a"
+}

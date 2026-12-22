@@ -1,0 +1,76 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/m-core-beal",
+ "branch": "k7-BEAL",
+ "branch_state": "parada",
+ "head_commit": "f2047022c11e6b37739c29c77288795a9b0c2e03",
+ "head_commit_date": "2026-09-15T22:07:45+02:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "f2047022c11e6b37739c29c77288795a9b0c2e03",
+   "date": "2026-09-15T22:07:45+02:00",
+   "subject": "K7: certify explicit structural gates"
+  },
+  {
+   "commit": "4436546338f63940d294abc2959d7df6e41af04f",
+   "date": "2026-09-15T21:29:35+02:00",
+   "subject": "K7: add audit reachability checkpoint"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-10T04:38:10+00:00",
+  "lean": [
+   "leanprover/lean4:v4.19.0"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "MCore.k7_dependency_reachable",
+   "file": "lean/MCore/K7.lean",
+   "line": 9,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": K7Reachable k6_dependency.source k6_dependency.target"
+  },
+  {
+   "name": "MCore.k7_source_open",
+   "file": "lean/MCore/K7.lean",
+   "line": 11,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": k6_dependency.source.status = .openBridge"
+  },
+  {
+   "name": "MCore.k7_target_open",
+   "file": "lean/MCore/K7.lean",
+   "line": 13,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": k6_dependency.target.status = .openBridge"
+  }
+ ],
+ "closed": 3,
+ "files_sha256": {
+  "lake-manifest.json": "b32a0f59f0ac9408fa55d483e9c6c32ca4a6acdc41282f361044f79f51e56dfc",
+  "lakefile.toml": "ff71024013d8f21b4908035d9c3296be64c19b1a54ade041a62e9d7264a1a741",
+  "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+  "lean/MCore/Boundary.lean": "e2a3396e0236c51b66163fb5bb7c21bc92a0dd629688082668d1089a8bfe591a",
+  "lean/MCore/K0.lean": "487e36e32fd0b0838b64f3d491e32f369a094308eb3730d031019102ad1263b4",
+  "lean/MCore/K1.lean": "f943d2541202fd0eecd99ae2539ca70ddbd59a9fd8438c2ed81046aa7e2441fb",
+  "lean/MCore/K2.lean": "3f1a0e012517f9e673b49f4c422b992ba480adfe768f7c36314a80a3bc753343",
+  "lean/MCore/K3.lean": "dfdcfbafe415cd62707f5eaff511aa18c1725d6374d433fc5696c20cb8c58b1f",
+  "lean/MCore/K4.lean": "c37128beda714ef4e9336461a9bde0a194f3b1b1557c97c030b3aba594190533",
+  "lean/MCore/K5.lean": "ec71bf2b5c20db2979c4b596a3210280a0dffa0f919e8ae47eb0c6285e85edf9",
+  "lean/MCore/K6.lean": "9c4512319152a050c3396d673e6d97baefda358fb71cf2c3138d0a9d4d1c3d0e",
+  "lean/MCore/K7.lean": "edd7cd015d08bc26c314f8bbf019f5ab6b9d6c911e302b834bc4e8778480bd05",
+  "lean/MCore/Signature.lean": "b295056afe7d8b4832377e0cbc67ceede72688c344705474d3803dba5a0d15ad"
+ },
+ "published_at": "2026-11-11T15:17:24Z",
+ "certificate_sha256": "e7176698feadb0528444c8e4598c65f7e16a83dae9d29afc5e3bd3575c91a9fb"
+}

@@ -1,0 +1,510 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/0-0-FORMAL-SUITE",
+ "branch": "atk/master-nand-ci-repair-20260930",
+ "branch_state": "parada",
+ "head_commit": "6a1a449fa63fd619ffd6e1df80505b428e76e995",
+ "head_commit_date": "2026-09-30T11:46:11+02:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "6a1a449fa63fd619ffd6e1df80505b428e76e995",
+   "date": "2026-09-30T11:46:11+02:00",
+   "subject": "fix: avoid false-positive placeholder audit in NAND header"
+  },
+  {
+   "commit": "967dbc5a108389184bbe82779fc1e6c45279ef6a",
+   "date": "2026-09-30T11:43:07+02:00",
+   "subject": "ci: resolve NAND module through Lake"
+  },
+  {
+   "commit": "1e58844e1d7bc0baa7156c22c41f57ec7754d4e1",
+   "date": "2026-09-29T23:00:04+02:00",
+   "subject": "ci: add isolated NAND complements audit"
+  },
+  {
+   "commit": "822da70db94d9a3a4dee10cb7adb42900a624b07",
+   "date": "2026-09-29T22:59:56+02:00",
+   "subject": "formal: add isolated NAND-complete Boolean basis"
+  },
+  {
+   "commit": "aff768bffac56cef6fb89d97ac28d9d8c6ac67ff",
+   "date": "2026-09-29T21:47:17+02:00",
+   "subject": "ci: add isolated Lean audit for multistate kernel"
+  },
+  {
+   "commit": "09957091023965ed1ae47de51baa4f4474ac2009",
+   "date": "2026-09-29T21:47:08+02:00",
+   "subject": "fix: make terminal encoding note a regular comment"
+  },
+  {
+   "commit": "8916c30ea74bd0e797d5ad6392b14c25115ebdc4",
+   "date": "2026-09-29T21:46:58+02:00",
+   "subject": "formal: add equivalent multistate encodings and certificate lemmas"
+  },
+  {
+   "commit": "e20d58c8a0342ae436f4bc2676dcea4069505372",
+   "date": "2026-09-29T21:45:29+02:00",
+   "subject": "fix: make terminal kernel note a regular comment"
+  },
+  {
+   "commit": "c3a448c9e57fcfd9a6079a67c924322525972678",
+   "date": "2026-09-29T21:36:58+02:00",
+   "subject": "fix: remove unattached duplicate doc comment"
+  },
+  {
+   "commit": "94363adc3cb06766ef7ba95e120d206cd0c01293",
+   "date": "2026-09-29T21:36:55+02:00",
+   "subject": "fix: make unattached L2 note a regular comment"
+  },
+  {
+   "commit": "e1adffb82928e02ba656c5e886c775b5e27f0fca",
+   "date": "2026-09-29T21:36:53+02:00",
+   "subject": "fix: keep imports before module documentation"
+  },
+  {
+   "commit": "a36bc7744fac0e73a0fe4b484835e39ddfe4075f",
+   "date": "2026-09-29T21:30:44+02:00",
+   "subject": "build: wire multistate kernel into FormalSuite"
+  },
+  {
+   "commit": "7ac6511de172ccb468fc74aaae8f53fa0a59d7a0",
+   "date": "2026-09-29T21:30:31+02:00",
+   "subject": "formal: add three-state kernel and exact finite producer"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-05T15:19:16+00:00",
+  "lean": [
+   "leanprover/lean4:v4.12.0"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "FormalSuite.IMultiState.certificate_nonempty_iff_exists",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 197,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type u} {check : α → Bool} : Nonempty (ManifestCertificate α check) ↔ ∃ x : α, check x = true"
+  },
+  {
+   "name": "FormalSuite.IMultiState.certificate_roundtrip",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 185,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type u} {check : α → Bool} (c : ManifestCertificate α check) : subtypeToCertificate (certificateToSubtype c) = c"
+  },
+  {
+   "name": "FormalSuite.IMultiState.decodeBits_encodeBits",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 129,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(p : Phase) : decodeBits (encodeBits p) = some p"
+  },
+  {
+   "name": "FormalSuite.IMultiState.decodeBits_invalid",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 133,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": decodeBits (true, true) = none"
+  },
+  {
+   "name": "FormalSuite.IMultiState.edge_complete",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 107,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{a b : Phase} (h : Step a b) : edge a b = true"
+  },
+  {
+   "name": "FormalSuite.IMultiState.edge_rotate",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 97,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(a : Phase) : edge a (rotate a) = true"
+  },
+  {
+   "name": "FormalSuite.IMultiState.edge_sound",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 101,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{a b : Phase} (h : edge a b = true) : Step a b"
+  },
+  {
+   "name": "FormalSuite.IMultiState.encodeBits_valid",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 140,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(p : Phase) : ValidBits (encodeBits p)"
+  },
+  {
+   "name": "FormalSuite.IMultiState.findFirst_exists_iff",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 244,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "{α : Type u} (check : α → Bool) (xs : List α) : (∃ x, findFirst check xs = some x) ↔ ∃ x, x ∈ xs ∧ check x = true"
+  },
+  {
+   "name": "FormalSuite.IMultiState.findFirst_mem",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 207,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type u} (check : α → Bool) (xs : List α) (x : α) (h : findFirst check xs = some x) : x ∈ xs"
+  },
+  {
+   "name": "FormalSuite.IMultiState.findFirst_none_iff",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 229,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type u} (check : α → Bool) (xs : List α) : findFirst check xs = none ↔ ∀ x ∈ xs, check x = false"
+  },
+  {
+   "name": "FormalSuite.IMultiState.findFirst_sound",
+   "file": "src/FormalSuite/I/MultiStateKernel.lean",
+   "line": 75,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ {α : Type u} (check : α → Bool) (xs : List α) (x : α),   FormalSuite.IMultiState.findFirst check xs = some x → check x = true"
+  },
+  {
+   "name": "FormalSuite.IMultiState.nand_as_not",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 301,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(a : Bool) : gateNand a a = gateNot a"
+  },
+  {
+   "name": "FormalSuite.IMultiState.nand_builds_and",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 305,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(a b : Bool) : gateNand (gateNand a b) (gateNand a b) = gateAnd a b"
+  },
+  {
+   "name": "FormalSuite.IMultiState.nand_builds_or",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 309,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(a b : Bool) : gateNand (gateNand a a) (gateNand b b) = gateOr a b"
+  },
+  {
+   "name": "FormalSuite.IMultiState.ofOptionBool_toOptionBool",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 32,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(p : Phase) : ofOptionBool (toOptionBool p) = p"
+  },
+  {
+   "name": "FormalSuite.IMultiState.oneHot_valid",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 162,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(p : Phase) : OneHotValid (oneHot p)"
+  },
+  {
+   "name": "FormalSuite.IMultiState.rotate_manifest",
+   "file": "src/FormalSuite/I/MultiStateKernel.lean",
+   "line": 37,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "FormalSuite.IMultiState.rotate FormalSuite.IMultiState.Phase.manifest = FormalSuite.IMultiState.Phase.seed"
+  },
+  {
+   "name": "FormalSuite.IMultiState.rotate_ne_self",
+   "file": "src/FormalSuite/I/MultiStateKernel.lean",
+   "line": 43,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ (p : FormalSuite.IMultiState.Phase), FormalSuite.IMultiState.rotate p ≠ p"
+  },
+  {
+   "name": "FormalSuite.IMultiState.rotate_seed",
+   "file": "src/FormalSuite/I/MultiStateKernel.lean",
+   "line": 34,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "FormalSuite.IMultiState.rotate FormalSuite.IMultiState.Phase.seed = FormalSuite.IMultiState.Phase.transit"
+  },
+  {
+   "name": "FormalSuite.IMultiState.rotate_three",
+   "file": "src/FormalSuite/I/MultiStateKernel.lean",
+   "line": 38,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ (p : FormalSuite.IMultiState.Phase),   FormalSuite.IMultiState.rotate (FormalSuite.IMultiState.rotate (FormalSuite.IMultiState.rotate p)) = p"
+  },
+  {
+   "name": "FormalSuite.IMultiState.rotate_transit",
+   "file": "src/FormalSuite/I/MultiStateKernel.lean",
+   "line": 36,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "FormalSuite.IMultiState.rotate FormalSuite.IMultiState.Phase.transit = FormalSuite.IMultiState.Phase.manifest"
+  },
+  {
+   "name": "FormalSuite.IMultiState.rotation_invariant_bool_constant",
+   "file": "src/FormalSuite/I/MultiStateKernel.lean",
+   "line": 48,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ (π : FormalSuite.IMultiState.Phase → Bool),   (∀ (p : FormalSuite.IMultiState.Phase), π (FormalSuite.IMultiState.rotate p) = π p) →     ∀ (p q : FormalSuite.IMultiState.Phase), π p = π q"
+  },
+  {
+   "name": "FormalSuite.IMultiState.runTwo_phase",
+   "file": "src/FormalSuite/I/MultiStateKernel.lean",
+   "line": 134,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ {α : Type u} (check : α → Bool) (xs : List α),   (FormalSuite.IMultiState.runTwo check xs).phase = FormalSuite.IMultiState.Phase.manifest"
+  },
+  {
+   "name": "FormalSuite.IMultiState.runTwo_result",
+   "file": "src/FormalSuite/I/MultiStateKernel.lean",
+   "line": 140,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ {α : Type u} (check : α → Bool) (xs : List α),   (FormalSuite.IMultiState.runTwo check xs).result = FormalSuite.IMultiState.findFirst check xs"
+  },
+  {
+   "name": "FormalSuite.IMultiState.runTwo_sound",
+   "file": "src/FormalSuite/I/MultiStateKernel.lean",
+   "line": 146,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ {α : Type u} (check : α → Bool) (xs : List α) (x : α),   (FormalSuite.IMultiState.runTwo check xs).result = some x → check x = true"
+  },
+  {
+   "name": "FormalSuite.IMultiState.semanticProduce_sound",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 287,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type u} (S : Semantics α) (xs : List α) (w : {x : α // S.Meaning x}) (h : semanticProduce S xs = some w) : S.Meaning w.1"
+  },
+  {
+   "name": "FormalSuite.IMultiState.step_deterministic",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 79,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{a b c : Phase} (hab : Step a b) (hac : Step a c) : b = c"
+  },
+  {
+   "name": "FormalSuite.IMultiState.step_iff_eq_rotate",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 58,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{a b : Phase} : Step a b ↔ b = rotate a"
+  },
+  {
+   "name": "FormalSuite.IMultiState.step_total",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 87,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(a : Phase) : ∃ b, Step a b"
+  },
+  {
+   "name": "FormalSuite.IMultiState.subtype_roundtrip",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 191,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type u} {check : α → Bool} (c : WitnessSubtype α check) : certificateToSubtype (subtypeToCertificate c) = c"
+  },
+  {
+   "name": "FormalSuite.IMultiState.toOptionBool_ofOptionBool",
+   "file": "src/FormalSuite/I/MultiStateEncodings.lean",
+   "line": 36,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(x : Option Bool) : toOptionBool (ofOptionBool x) = x"
+  },
+  {
+   "name": "FormalSuite.INand.NandExpr.eval_nandAnd",
+   "file": "src/FormalSuite/I/NandCompleteBasis.lean",
+   "line": 128,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{n : Nat} (ρ : Fin n → Bool) (a b : NandExpr n) : eval ρ (nandAnd a b) = (eval ρ a && eval ρ b)"
+  },
+  {
+   "name": "FormalSuite.INand.NandExpr.eval_nandImp",
+   "file": "src/FormalSuite/I/NandCompleteBasis.lean",
+   "line": 158,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{n : Nat} (ρ : Fin n → Bool) (a b : NandExpr n) : eval ρ (nandImp a b) = (!(eval ρ a) || eval ρ b)"
+  },
+  {
+   "name": "FormalSuite.INand.NandExpr.eval_nandNor",
+   "file": "src/FormalSuite/I/NandCompleteBasis.lean",
+   "line": 140,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{n : Nat} (ρ : Fin n → Bool) (a b : NandExpr n) : eval ρ (nandNor a b) = !(eval ρ a || eval ρ b)"
+  },
+  {
+   "name": "FormalSuite.INand.NandExpr.eval_nandOr",
+   "file": "src/FormalSuite/I/NandCompleteBasis.lean",
+   "line": 134,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{n : Nat} (ρ : Fin n → Bool) (a b : NandExpr n) : eval ρ (nandOr a b) = (eval ρ a || eval ρ b)"
+  },
+  {
+   "name": "FormalSuite.INand.NandExpr.eval_nandXnor",
+   "file": "src/FormalSuite/I/NandCompleteBasis.lean",
+   "line": 152,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{n : Nat} (ρ : Fin n → Bool) (a b : NandExpr n) : eval ρ (nandXnor a b) = !(Bool.xor (eval ρ a) (eval ρ b))"
+  },
+  {
+   "name": "FormalSuite.INand.NandExpr.eval_nandXor",
+   "file": "src/FormalSuite/I/NandCompleteBasis.lean",
+   "line": 146,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{n : Nat} (ρ : Fin n → Bool) (a b : NandExpr n) : eval ρ (nandXor a b) = Bool.xor (eval ρ a) (eval ρ b)"
+  },
+  {
+   "name": "FormalSuite.INand.NandExpr.eval_nnot",
+   "file": "src/FormalSuite/I/NandCompleteBasis.lean",
+   "line": 124,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{n : Nat} (ρ : Fin n → Bool) (a : NandExpr n) : eval ρ (nnot a) = !(eval ρ a)"
+  },
+  {
+   "name": "FormalSuite.INand.bandN_eq",
+   "file": "src/FormalSuite/I/NandCompleteBasis.lean",
+   "line": 51,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(a b : Bool) : bandN a b = (a && b)"
+  },
+  {
+   "name": "FormalSuite.INand.bimpN_eq",
+   "file": "src/FormalSuite/I/NandCompleteBasis.lean",
+   "line": 71,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(a b : Bool) : bimpN a b = ((!a) || b)"
+  },
+  {
+   "name": "FormalSuite.INand.bnorN_eq",
+   "file": "src/FormalSuite/I/NandCompleteBasis.lean",
+   "line": 59,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(a b : Bool) : bnorN a b = !(a || b)"
+  },
+  {
+   "name": "FormalSuite.INand.bnotN_eq",
+   "file": "src/FormalSuite/I/NandCompleteBasis.lean",
+   "line": 47,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(a : Bool) : bnotN a = !a"
+  },
+  {
+   "name": "FormalSuite.INand.borN_eq",
+   "file": "src/FormalSuite/I/NandCompleteBasis.lean",
+   "line": 55,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(a b : Bool) : borN a b = (a || b)"
+  },
+  {
+   "name": "FormalSuite.INand.bxnorN_eq",
+   "file": "src/FormalSuite/I/NandCompleteBasis.lean",
+   "line": 67,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(a b : Bool) : bxnorN a b = !(Bool.xor a b)"
+  },
+  {
+   "name": "FormalSuite.INand.bxorN_eq",
+   "file": "src/FormalSuite/I/NandCompleteBasis.lean",
+   "line": 63,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(a b : Bool) : bxorN a b = Bool.xor a b"
+  },
+  {
+   "name": "FormalSuite.INand.compileNand_sound",
+   "file": "src/FormalSuite/I/NandCompleteBasis.lean",
+   "line": 208,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{n : Nat} (ρ : Fin n → Bool) (c : Circuit n) : NandExpr.eval ρ (compileNand c) = Circuit.eval ρ c"
+  },
+  {
+   "name": "FormalSuite.INand.exists_nand_realization",
+   "file": "src/FormalSuite/I/NandCompleteBasis.lean",
+   "line": 230,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{n : Nat} (c : Circuit n) : ∃ e : NandExpr n, ∀ ρ : Fin n → Bool, NandExpr.eval ρ e = Circuit.eval ρ c"
+  },
+  {
+   "name": "FormalSuite.INand.nand_is_not_and",
+   "file": "src/FormalSuite/I/NandCompleteBasis.lean",
+   "line": 75,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(a b : Bool) : bnand a b = !(a && b)"
+  },
+  {
+   "name": "FormalSuite.INand.nor_is_not_or",
+   "file": "src/FormalSuite/I/NandCompleteBasis.lean",
+   "line": 78,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(a b : Bool) : bnorN a b = !(a || b)"
+  },
+  {
+   "name": "FormalSuite.INand.xnor_is_not_xor",
+   "file": "src/FormalSuite/I/NandCompleteBasis.lean",
+   "line": 82,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(a b : Bool) : bxnorN a b = !(Bool.xor a b)"
+  }
+ ],
+ "closed": 50,
+ "files_sha256": {
+  "lakefile.lean": "81d500170a9dd8cafeeb4e3b7624ad7a1ce2b34d2fa69fbb8b806c8566850dea",
+  "lean-toolchain": "e6930c662006db4d6dc76c651d60a608e4f6a18bcfd53e6b0167d70a125285d5",
+  "src/FormalSuite/Core/Prelude.lean": "ec3eec9dafa1a53ccc30c5dc54c6ee04806fea4ff0470271a93401add2a81491",
+  "src/FormalSuite/I/MultiStateEncodings.lean": "bec52e690a3d33eda9c33798171ee8e15c13545234c01da19867dce9b9bfaa2f",
+  "src/FormalSuite/I/MultiStateKernel.lean": "b4ffbfbe41adf8efd17db7226b0bea8dffc324ff5f9ced5d02165f21766d1031",
+  "src/FormalSuite/I/NandCompleteBasis.lean": "9358e51f5376475aed15309f3bf9feecd43f3beaea010745c1ea7e8b2b2034be"
+ },
+ "published_at": "2026-11-05T17:42:59Z",
+ "certificate_sha256": "11673b8757323715c514b0954903a10854053bcadd9644a2629cf2b00a130b73"
+}

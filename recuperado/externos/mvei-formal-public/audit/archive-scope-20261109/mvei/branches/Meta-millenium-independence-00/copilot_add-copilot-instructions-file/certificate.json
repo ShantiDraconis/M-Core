@@ -1,0 +1,40 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/Meta-millenium-independence-00",
+ "branch": "copilot/add-copilot-instructions-file",
+ "branch_state": "incorporada",
+ "head_commit": "9d8e581f31cecb87ecadc59e33c2474a5c6cbd34",
+ "head_commit_date": "2025-12-01T21:11:36+00:00",
+ "history_not_on_default_branch": [],
+ "verification": {
+  "generated_at": "2026-11-05T15:19:16+00:00",
+  "lean": [
+   "leanprover/lean4:v4.3.0"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "MetaMillennium.independent_implies_not_decidable",
+   "file": "src/lean/MetaMillennium/Core/ConsistencyAndIndependence.lean",
+   "line": 41,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ {T : MetaMillennium.Theory} [inst : MetaMillennium.Provable T] {φ : MetaMillennium.Sentence T},   MetaMillennium.Independent T φ → ¬(MetaMillennium.Provable.proves φ ∨ MetaMillennium.Provable.proves (∼φ))"
+  }
+ ],
+ "closed": 1,
+ "files_sha256": {
+  "src/lean/MetaMillennium/Core/ConsistencyAndIndependence.lean": "1935fc469309aa5140eb58ac648c9a49ed5c55a6b27998edba87a6eb73c18577",
+  "src/lean/MetaMillennium/Core/TheoryAndModel.lean": "3825c85e8526d40de46a894de19b2f7df04dd4ced54978ed314dfa424f3eea3b",
+  "src/lean/lakefile.lean": "43634f7c474f7603d4adc73e94f1832eba6ac8f5ac19897ebe5fae4c2a5139ac",
+  "src/lean/lean-toolchain": "6d47400dd103f39df811f48ed6262152fffc71fb6b8d927704f1410099b5f7f1"
+ },
+ "published_at": "2026-11-05T17:43:15Z",
+ "certificate_sha256": "6006a5b5b677419896e8027154adc90008283a2c3451b554bc1d8eed6fc03f57"
+}

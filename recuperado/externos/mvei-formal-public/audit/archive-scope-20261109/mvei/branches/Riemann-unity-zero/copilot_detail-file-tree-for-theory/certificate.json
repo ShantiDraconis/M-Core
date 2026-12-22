@@ -1,0 +1,455 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/Riemann-unity-zero",
+ "branch": "copilot/detail-file-tree-for-theory",
+ "branch_state": "parada",
+ "head_commit": "b030c53f3f18df3ff48675f0300a74057565fa21",
+ "head_commit_date": "2026-01-17T05:00:29+00:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "b030c53f3f18df3ff48675f0300a74057565fa21",
+   "date": "2026-01-17T05:00:29+00:00",
+   "subject": "Add project completion summary and final documentation"
+  },
+  {
+   "commit": "9b6cb1d090490785c495855faf00233c2804cede",
+   "date": "2026-01-17T04:59:01+00:00",
+   "subject": "Complete comprehensive proof documentation and structure"
+  },
+  {
+   "commit": "e92503d73552dc2e873d4d5dfbbf7fe2ebf931b8",
+   "date": "2026-01-17T04:54:41+00:00",
+   "subject": "Add comprehensive Riemann Unity Zero theory implementation"
+  },
+  {
+   "commit": "c4294e86c26b52d9f2784ecab1c0ea1ab6854d70",
+   "date": "2026-01-17T04:43:36+00:00",
+   "subject": "Initial plan"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-05T15:19:16+00:00",
+  "lean": [
+   "leanprover/lean4:v4.3.0"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "RiemannUnityZero.complete_transubstantiation",
+   "file": "lean/RiemannUnityZero/MainTheorem.lean",
+   "line": 129,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": (∃ h : ℝ, h = criticalHeight ∧ h > 0) ∧ (∃ u : ℝ, u = unityValue ∧ u = 1) ∧ (1 / (2 * criticalHeight) = unityValue) ∧ (Tendsto (fun x : ℝ => sqrt (x^2 + criticalHeight^2)) (nhds 0) (nhds criticalHeight))"
+  },
+  {
+   "name": "RiemannUnityZero.critical_base_height_ratio_limit",
+   "file": "lean/RiemannUnityZero/TriangleGeometry.lean",
+   "line": 50,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(s : ℕ → ℝ) (h_pos : ∀ n, s n > 0) (h_lim : Filter.Tendsto s Filter.atTop (nhds 0)) : Filter.Tendsto (fun n => s n / criticalHeight) Filter.atTop (nhds 0)"
+  },
+  {
+   "name": "RiemannUnityZero.critical_height_unity_exact",
+   "file": "lean/RiemannUnityZero/MainTheorem.lean",
+   "line": 52,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": 1 / (2 * criticalHeight) = unityValue"
+  },
+  {
+   "name": "RiemannUnityZero.critical_hypotenuse_at_zero",
+   "file": "lean/RiemannUnityZero/TriangleGeometry.lean",
+   "line": 105,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": sqrt (0 ^ 2 + criticalHeight ^ 2) = criticalHeight"
+  },
+  {
+   "name": "RiemannUnityZero.critical_hypotenuse_gt_height",
+   "file": "lean/RiemannUnityZero/TriangleGeometry.lean",
+   "line": 118,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(x : ℝ) (hx : x > 0) : sqrt (x ^ 2 + criticalHeight ^ 2) > criticalHeight"
+  },
+  {
+   "name": "RiemannUnityZero.critical_hypotenuse_minimum",
+   "file": "lean/RiemannUnityZero/TriangleGeometry.lean",
+   "line": 95,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": ∀ x : ℝ, x ≥ 0 → sqrt (x ^ 2 + criticalHeight ^ 2) ≥ criticalHeight"
+  },
+  {
+   "name": "RiemannUnityZero.critical_line_boundary",
+   "file": "lean/RiemannUnityZero/Symmetry.lean",
+   "line": 132,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(s : ℂ) : isCriticalLine s ↔ ¬isConvergentRegion s ∧ ¬isDivergentRegion s"
+  },
+  {
+   "name": "RiemannUnityZero.critical_line_conj_symmetric",
+   "file": "lean/RiemannUnityZero/Symmetry.lean",
+   "line": 66,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(s : ℂ) (h : isCriticalLine s) : isCriticalLine (conjugatePoint s)"
+  },
+  {
+   "name": "RiemannUnityZero.critical_line_conjugate",
+   "file": "lean/RiemannUnityZero/Symmetry.lean",
+   "line": 59,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(t : ℝ) : conjugatePoint ⟨criticalValue, t⟩ = ⟨criticalValue, -t⟩"
+  },
+  {
+   "name": "RiemannUnityZero.critical_line_exhibits_unity",
+   "file": "lean/RiemannUnityZero/MainTheorem.lean",
+   "line": 93,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(p : CriticalLinePoint) : 1 / (2 * criticalHeight) = unityValue"
+  },
+  {
+   "name": "RiemannUnityZero.critical_line_functional_partner",
+   "file": "lean/RiemannUnityZero/Symmetry.lean",
+   "line": 103,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(t : ℝ) : let s : ℂ"
+  },
+  {
+   "name": "RiemannUnityZero.critical_line_modulus_formula",
+   "file": "lean/RiemannUnityZero/BasicDefinitions.lean",
+   "line": 137,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(p : CriticalLinePoint) : p.modulus = Real.sqrt (criticalValue ^ 2 + p.imagPart ^ 2)"
+  },
+  {
+   "name": "RiemannUnityZero.critical_line_natural_center",
+   "file": "lean/RiemannUnityZero/Symmetry.lean",
+   "line": 147,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": ∀ δ > 0, ∃ s1 s2 : ℂ, s1.re = criticalValue - δ ∧ s2.re = criticalValue + δ ∧ isConvergentRegion s1 ∧ isDivergentRegion s2"
+  },
+  {
+   "name": "RiemannUnityZero.critical_line_self_symmetric",
+   "file": "lean/RiemannUnityZero/Symmetry.lean",
+   "line": 26,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(s : ℂ) (h : isCriticalLine s) : isCriticalLine (reflectAcrossCritical s)"
+  },
+  {
+   "name": "RiemannUnityZero.critical_line_unique",
+   "file": "lean/RiemannUnityZero/MainTheorem.lean",
+   "line": 177,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": ∃! σ : ℝ, σ > 0 ∧ σ < 1 ∧ σ = criticalValue"
+  },
+  {
+   "name": "RiemannUnityZero.critical_line_uniqueness",
+   "file": "lean/RiemannUnityZero/MainTheorem.lean",
+   "line": 81,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": ∀ σ : ℝ, (∀ t : ℝ, 1 / (2 * σ) = unityValue) → σ = criticalValue"
+  },
+  {
+   "name": "RiemannUnityZero.critical_line_zero_distance",
+   "file": "lean/RiemannUnityZero/Symmetry.lean",
+   "line": 47,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(s : ℂ) (h : isCriticalLine s) : distanceToCriticalLine s = 0"
+  },
+  {
+   "name": "RiemannUnityZero.critical_sequence_hypotenuse_limit",
+   "file": "lean/RiemannUnityZero/TriangleGeometry.lean",
+   "line": 131,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [],
+   "statement": "(s : ℕ → ℝ) (h_pos : ∀ n, s n ≥ 0) (h_lim : Filter.Tendsto s Filter.atTop (nhds 0)) : Filter.Tendsto (fun n => (criticalTriangle (s n) (h_pos n)).hypotenuse) Filter.atTop (nhds criticalHeight)"
+  },
+  {
+   "name": "RiemannUnityZero.critical_triangle_height",
+   "file": "lean/RiemannUnityZero/BasicDefinitions.lean",
+   "line": 113,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(base : ℝ) (h : base ≥ 0) : (criticalTriangle base h).height = criticalHeight"
+  },
+  {
+   "name": "RiemannUnityZero.critical_triangle_pythagorean",
+   "file": "lean/RiemannUnityZero/TriangleGeometry.lean",
+   "line": 82,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(x : ℝ) (hx : x ≥ 0) : let t"
+  },
+  {
+   "name": "RiemannUnityZero.critical_triangle_small_base_limit",
+   "file": "lean/RiemannUnityZero/BasicDefinitions.lean",
+   "line": 119,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [],
+   "statement": ": Filter.Tendsto (fun (x : ℝ) => (Real.sqrt (x ^ 2 + criticalHeight ^ 2))) (nhds 0) (nhds criticalHeight)"
+  },
+  {
+   "name": "RiemannUnityZero.critical_value_special",
+   "file": "lean/RiemannUnityZero/Symmetry.lean",
+   "line": 95,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": criticalValue = 1 - criticalValue"
+  },
+  {
+   "name": "RiemannUnityZero.difference_quadratic_order",
+   "file": "lean/RiemannUnityZero/MainTheorem.lean",
+   "line": 31,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(C : ℝ) (hC : C = 1 / (2 * criticalHeight)) : ∀ x : ℝ, 0 ≤ x → x ≤ 1 → sqrt (x^2 + criticalHeight^2) - criticalHeight ≤ C * x^2 + x^4"
+  },
+  {
+   "name": "RiemannUnityZero.functional_equation_critical_line",
+   "file": "lean/RiemannUnityZero/Symmetry.lean",
+   "line": 118,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(t : ℝ) : let s : ℂ"
+  },
+  {
+   "name": "RiemannUnityZero.hypotenuse_approaches_height",
+   "file": "lean/RiemannUnityZero/TriangleGeometry.lean",
+   "line": 35,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(h : ℝ) (h_pos : h > 0) : Filter.Tendsto (fun x : ℝ => sqrt (x ^ 2 + h ^ 2)) (nhds 0) (nhds h)"
+  },
+  {
+   "name": "RiemannUnityZero.hypotenuse_base_ratio_diverges_at_zero",
+   "file": "lean/RiemannUnityZero/TriangleGeometry.lean",
+   "line": 17,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [],
+   "statement": "(h : ℝ) (h_pos : h > 0) : Filter.Tendsto (fun x : ℝ => sqrt (x ^ 2 + h ^ 2) / x) (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop"
+  },
+  {
+   "name": "RiemannUnityZero.hypotenuse_base_ratio_ge_one",
+   "file": "lean/RiemannUnityZero/TriangleGeometry.lean",
+   "line": 110,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(t : Triangle) (h : t.height ≥ t.baseLength) (hb : t.baseLength > 0) : t.hypotenuse / t.baseLength ≥ 1"
+  },
+  {
+   "name": "RiemannUnityZero.hypotenuse_ge_base",
+   "file": "lean/RiemannUnityZero/BasicDefinitions.lean",
+   "line": 93,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(t : Triangle) : t.hypotenuse ≥ t.baseLength"
+  },
+  {
+   "name": "RiemannUnityZero.hypotenuse_ge_height",
+   "file": "lean/RiemannUnityZero/BasicDefinitions.lean",
+   "line": 80,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(t : Triangle) : t.hypotenuse ≥ t.height"
+  },
+  {
+   "name": "RiemannUnityZero.hypotenuse_height_difference_quadratic",
+   "file": "lean/RiemannUnityZero/TriangleGeometry.lean",
+   "line": 72,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [],
+   "statement": "(h : ℝ) (h_pos : h > 0) : ∃ C > 0, ∀ x : ℝ, 0 ≤ x → x ≤ 1 → sqrt (x ^ 2 + h ^ 2) - h ≤ C * x ^ 2"
+  },
+  {
+   "name": "RiemannUnityZero.hypotenuse_taylor_approximation",
+   "file": "lean/RiemannUnityZero/TriangleGeometry.lean",
+   "line": 64,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(h : ℝ) (h_pos : h > 0) : ∀ ε > 0, ∃ δ > 0, ∀ x : ℝ, 0 < x → x < δ → |sqrt (x ^ 2 + h ^ 2) - (h + x ^ 2 / (2 * h))| < ε * x ^ 2"
+  },
+  {
+   "name": "RiemannUnityZero.imaginary_becomes_substance",
+   "file": "lean/RiemannUnityZero/MainTheorem.lean",
+   "line": 60,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": Tendsto (fun x : ℝ => sqrt (x^2 + criticalHeight^2)) (nhds 0) (nhds criticalHeight)"
+  },
+  {
+   "name": "RiemannUnityZero.imaginary_not_abstract",
+   "file": "lean/RiemannUnityZero/MainTheorem.lean",
+   "line": 154,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": ∃ h : ℝ, h > 0 ∧ Tendsto (fun x : ℝ => sqrt (x^2 + h^2)) (nhds 0) (nhds h)"
+  },
+  {
+   "name": "RiemannUnityZero.modulus_symmetric_about_critical",
+   "file": "lean/RiemannUnityZero/Symmetry.lean",
+   "line": 73,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(σ t : ℝ) (h : σ ≥ 0) : let s1 : ℂ"
+  },
+  {
+   "name": "RiemannUnityZero.pythagorean",
+   "file": "lean/RiemannUnityZero/BasicDefinitions.lean",
+   "line": 104,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(t : Triangle) : t.hypotenuse ^ 2 = t.baseLength ^ 2 + t.height ^ 2"
+  },
+  {
+   "name": "RiemannUnityZero.ratio_approaches_unity",
+   "file": "lean/RiemannUnityZero/MainTheorem.lean",
+   "line": 42,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": Tendsto (fun x : ℝ => (sqrt (x^2 + criticalHeight^2) - criticalHeight) / x^2) (nhdsWithin 0 (Set.Ioi 0)) (nhds unityValue)"
+  },
+  {
+   "name": "RiemannUnityZero.reflection_equidistant",
+   "file": "lean/RiemannUnityZero/Symmetry.lean",
+   "line": 37,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(s : ℂ) : distanceToCriticalLine s = distanceToCriticalLine (reflectAcrossCritical s)"
+  },
+  {
+   "name": "RiemannUnityZero.reflection_preserves_distance",
+   "file": "lean/RiemannUnityZero/BasicDefinitions.lean",
+   "line": 147,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(z : ℂ) : |z.re - criticalValue| = |(reflectAcrossCriticalLine z).re - criticalValue|"
+  },
+  {
+   "name": "RiemannUnityZero.step1_base_to_zero",
+   "file": "lean/RiemannUnityZero/MainTheorem.lean",
+   "line": 98,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(s : ℕ → ℝ) (h_pos : ∀ n, s n > 0) (h_lim : Tendsto s atTop (nhds 0)) : ∀ ε > 0, ∃ N, ∀ n ≥ N, s n < ε"
+  },
+  {
+   "name": "RiemannUnityZero.step2_hypotenuse_to_height",
+   "file": "lean/RiemannUnityZero/MainTheorem.lean",
+   "line": 114,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(s : ℕ → ℝ) (h_pos : ∀ n, s n ≥ 0) (h_lim : Tendsto s atTop (nhds 0)) : Tendsto (fun n => (criticalTriangle (s n) (h_pos n)).hypotenuse) atTop (nhds criticalHeight)"
+  },
+  {
+   "name": "RiemannUnityZero.step3_ratio_to_unity",
+   "file": "lean/RiemannUnityZero/MainTheorem.lean",
+   "line": 123,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": ∀ ε > 0, ∃ δ > 0, ∀ x : ℝ, 0 < x → x < δ → |(sqrt (x^2 + criticalHeight^2) - criticalHeight) / x^2 - unityValue| < ε"
+  },
+  {
+   "name": "RiemannUnityZero.transubstantiation_of_unity",
+   "file": "lean/RiemannUnityZero/MainTheorem.lean",
+   "line": 20,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": ∀ ε > 0, ∃ δ > 0, ∀ x : ℝ, 0 < x → x < δ → |((sqrt (x^2 + criticalHeight^2) - criticalHeight) / x^2) - unityValue| < ε"
+  },
+  {
+   "name": "RiemannUnityZero.unity_from_geometry",
+   "file": "lean/RiemannUnityZero/MainTheorem.lean",
+   "line": 68,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": ∃! h : ℝ, h > 0 ∧ 1 / (2 * h) = unityValue"
+  },
+  {
+   "name": "RiemannUnityZero.unity_natural_limit",
+   "file": "lean/RiemannUnityZero/MainTheorem.lean",
+   "line": 165,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": ∃! h : ℝ, h > 0 ∧ 1 / (2 * h) = 1"
+  }
+ ],
+ "closed": 16,
+ "files_sha256": {
+  "lean/RiemannUnityZero/BasicDefinitions.lean": "03197ba12ea323c037d3f40958892c333f9d2f75ffb53a186e9b5f16c1030455",
+  "lean/RiemannUnityZero/MainTheorem.lean": "787d9430b93ea87456848804aaa459e44fa29cbf234a89570aeae5ea4d2eeced",
+  "lean/RiemannUnityZero/Symmetry.lean": "44b06b2c55acbafc79d0d0f2f439af335d8b974dca82a2bfe9bc26f8ceba44ee",
+  "lean/RiemannUnityZero/TriangleGeometry.lean": "af8733a72f5097ceca7c5d8a2eed495eeafb1d67fa6363d3da1e159d92f422bc",
+  "lean/lakefile.lean": "c589eb7dfb74e5bcda3ace56c248675639fc3c90e5ab544b1db2dd386a58ce84",
+  "lean/lean-toolchain": "6d47400dd103f39df811f48ed6262152fffc71fb6b8d927704f1410099b5f7f1"
+ },
+ "published_at": "2026-11-05T17:43:10Z",
+ "certificate_sha256": "350d76dfaa46ac7073412d0df3d2c1b8e933b22c76d98b6c474460a636b4f842"
+}
