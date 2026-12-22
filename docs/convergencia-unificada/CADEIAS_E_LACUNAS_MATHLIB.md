@@ -10,9 +10,9 @@ Arquivo Lean: `atk-kernel/ATK/ObligationChains.lean`. Grafo gerado por
 | `ATK.XiTP.rh_de_tn` | TN(aₙ de Ξ) ⇒ RH | aceito (já na main) |
 | `rh_unificada` | RH ⟺ D_∞ = 0 | aceito (#246) |
 | `tn_janela`, `tn_cd3` | TN ⇒ menor 3×3 de cada janela ≥ 0 ⇒ cD₃ ≥ 0 | aceito |
-| `rh_iff_tn`, `nao_rh_de_menor`, `nao_rh_de_janela`, `dinf_iff_tn` | com RH.2: RH ⟺ TN; menor/janela negativa ⇒ ¬RH; D_∞ = 0 ⟺ TN | aceitos, condicionais a RH.2 |
+| `rh_iff_tn`, `nao_rh_de_menor`, `nao_rh_de_janela`, `dinf_iff_tn` | com RH.2: RH ⟺ TN; menor/janela negativa ⇒ ¬RH; D_∞ = 0 ⟺ TN | aceitos; RH.2 fechado (`rh_edrei := ATK.XiCresc.tn_de_rh`), versões incondicionais `rh_iff_tn_incond`, `nao_rh_de_menor_incond`, `nao_rh_de_janela_incond` |
 | RH.1 `RH_TN` | TN(aₙ) | PROOF_REQUIRED |
-| RH.2 `RH_Edrei` | RH ⇒ TN | PROOF_REQUIRED (Edrei para séries inteiras + fatoração de Hadamard de Ξ) |
+| RH.2 `RH_Edrei` | RH ⇒ TN | VERIFIED (`ATK.ObligationChains.rh_edrei := ATK.XiCresc.tn_de_rh`, 3 axiomas padrão) |
 | RH.3 `RH_CD3` | cD₃ ≥ 0 em toda janela | PROOF_REQUIRED; necessário para RH.1, não suficiente; observado n = 0…40 |
 | RH.4 `RH_DInf` | D_∞ = 0 | PROOF_REQUIRED |
 
