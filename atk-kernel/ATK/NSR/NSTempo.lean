@@ -1,10 +1,11 @@
-import ATK.NSMild
-import ATK.NSSuave
+-- Linhagem NSR: versão de origin/atk/rh-rho-independent (consolidação #258), namespace renomeado para não colidir com o main.
+import ATK.NSR.NSMild
+import ATK.NSR.NSSuave
 
 /-!
 # ATK — Navier–Stokes: as derivadas temporais da solução branda
 
-Camada 4 do ataque a B3. A solução branda `a(t, ξ)` de `ATK.NSMild.existe_branda` satisfaz, no
+Camada 4 do ataque a B3. A solução branda `a(t, ξ)` de `ATK.NSR.NSMild.existe_branda` satisfaz, no
 lado de Fourier, a EDO `∂ₜa = −κ(ξ) a − P(ξ) Nl(a, a)`, `κ(ξ) = 4π²ν‖ξ‖²`. Derivando de novo
 (regra de Leibniz para o termo bilinear `Nl`), as derivadas temporais são
 
@@ -17,7 +18,7 @@ Aqui:
 * **regra do produto para `Nl`** (`Nl_integral`): se `f t = f 0 + ∫₀ᵗ f'` e `g t = g 0 + ∫₀ᵗ g'`
   pontualmente, então `Nl(f t, g t) = Nl(f 0, g 0) + ∫₀ᵗ (Nl(f', g) + Nl(f, g'))` (Fubini);
 * **a EDO na forma integral** a partir da forma branda (`ader_zero_integral`);
-* **`amp_ader`**: a sequência `ader` é uma amplitude suave (`ATK.NSSuave.Amp`) em `[0, T]`.
+* **`amp_ader`**: a sequência `ader` é uma amplitude suave (`ATK.NSR.NSSuave.Amp`) em `[0, T]`.
 
 Nada aqui conclui B3; **CLOSED_MATH continua false.**
 -/
@@ -25,9 +26,9 @@ Nada aqui conclui B3; **CLOSED_MATH continua false.**
 open MeasureTheory Set Filter Topology Finset
 open scoped Real
 
-namespace ATK.NSTempo
+namespace ATK.NSR.NSTempo
 
-open ATK.LigacaoNS ATK.NSFourierBase ATK.NSPicard ATK.NSSuave
+open ATK.LigacaoNS ATK.NSR.NSFourierBase ATK.NSR.NSPicard ATK.NSR.NSSuave
 
 /-! ### Amplitudes boas em todos os pesos -/
 
@@ -575,36 +576,36 @@ theorem amp_ader {ν T : ℝ} {a₀ : E3 → C3} {a : ℝ → E3 → C3} (ha : B
     exact ⟨C, hC0, fun t _ ξ => hC t ξ⟩
   deriv k ξ t ht := ader_integral ha hmild k ξ t ht
 
-end ATK.NSTempo
+end ATK.NSR.NSTempo
 
-#print axioms ATK.NSTempo.BoaW.boa4
-#print axioms ATK.NSTempo.BoaW.cont_s
-#print axioms ATK.NSTempo.BoaW.cont_t
-#print axioms ATK.NSTempo.BoaW.bound_le
-#print axioms ATK.NSTempo.BoaW.add
-#print axioms ATK.NSTempo.BoaW.neg
-#print axioms ATK.NSTempo.BoaW.sub
-#print axioms ATK.NSTempo.BoaW.nsmul
-#print axioms ATK.NSTempo.BoaW.zero
-#print axioms ATK.NSTempo.BoaW.sum
-#print axioms ATK.NSTempo.continuous_kappa
-#print axioms ATK.NSTempo.norm_kappa_le
-#print axioms ATK.NSTempo.BoaW.mulKappa
-#print axioms ATK.NSTempo.norm_Nl_le_w
-#print axioms ATK.NSTempo.BoaW.nl
-#print axioms ATK.NSTempo.BoaW.lpNl
-#print axioms ATK.NSTempo.lpL_apply
-#print axioms ATK.NSTempo.lp_integral
-#print axioms ATK.NSTempo.hasDerivAt_of_integral
-#print axioms ATK.NSTempo.Nl_integral
-#print axioms ATK.NSTempo.heat_sub
-#print axioms ATK.NSTempo.hasDerivAt_heat
-#print axioms ATK.NSTempo.edo_integral
-#print axioms ATK.NSTempo.ader_zero
-#print axioms ATK.NSTempo.ader_succ
-#print axioms ATK.NSTempo.boaW_ader
-#print axioms ATK.NSTempo.Nk_succ
-#print axioms ATK.NSTempo.Nk_zero
-#print axioms ATK.NSTempo.nsmul_eq_cast_smul
-#print axioms ATK.NSTempo.ader_integral
-#print axioms ATK.NSTempo.amp_ader
+#print axioms ATK.NSR.NSTempo.BoaW.boa4
+#print axioms ATK.NSR.NSTempo.BoaW.cont_s
+#print axioms ATK.NSR.NSTempo.BoaW.cont_t
+#print axioms ATK.NSR.NSTempo.BoaW.bound_le
+#print axioms ATK.NSR.NSTempo.BoaW.add
+#print axioms ATK.NSR.NSTempo.BoaW.neg
+#print axioms ATK.NSR.NSTempo.BoaW.sub
+#print axioms ATK.NSR.NSTempo.BoaW.nsmul
+#print axioms ATK.NSR.NSTempo.BoaW.zero
+#print axioms ATK.NSR.NSTempo.BoaW.sum
+#print axioms ATK.NSR.NSTempo.continuous_kappa
+#print axioms ATK.NSR.NSTempo.norm_kappa_le
+#print axioms ATK.NSR.NSTempo.BoaW.mulKappa
+#print axioms ATK.NSR.NSTempo.norm_Nl_le_w
+#print axioms ATK.NSR.NSTempo.BoaW.nl
+#print axioms ATK.NSR.NSTempo.BoaW.lpNl
+#print axioms ATK.NSR.NSTempo.lpL_apply
+#print axioms ATK.NSR.NSTempo.lp_integral
+#print axioms ATK.NSR.NSTempo.hasDerivAt_of_integral
+#print axioms ATK.NSR.NSTempo.Nl_integral
+#print axioms ATK.NSR.NSTempo.heat_sub
+#print axioms ATK.NSR.NSTempo.hasDerivAt_heat
+#print axioms ATK.NSR.NSTempo.edo_integral
+#print axioms ATK.NSR.NSTempo.ader_zero
+#print axioms ATK.NSR.NSTempo.ader_succ
+#print axioms ATK.NSR.NSTempo.boaW_ader
+#print axioms ATK.NSR.NSTempo.Nk_succ
+#print axioms ATK.NSR.NSTempo.Nk_zero
+#print axioms ATK.NSR.NSTempo.nsmul_eq_cast_smul
+#print axioms ATK.NSR.NSTempo.ader_integral
+#print axioms ATK.NSR.NSTempo.amp_ader

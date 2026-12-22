@@ -1,4 +1,5 @@
-import ATK.NSAltaOrdem
+-- Linhagem NSR: versão de origin/atk/rh-rho-independent (consolidação #258), namespace renomeado para não colidir com o main.
+import ATK.NSR.NSAltaOrdem
 
 /-!
 # ATK — Navier–Stokes: cota uniforme a partir da enstrofia (para a continuação)
@@ -19,10 +20,10 @@ superior `T_b ≥ T`, de `M₁` e do dado `â(0)`:
 open MeasureTheory Set Filter Topology
 open scoped Real
 
-namespace ATK.NSCotaUniforme
+namespace ATK.NSR.NSCotaUniforme
 
-open ATK.LigacaoNS ATK.NSFourierBase ATK.NSPicard ATK.NSMild ATK.NSSuave ATK.NSTempo
-  ATK.NSSimetria ATK.NSFisico ATK.NSEnergia ATK.NSEstimativas ATK.NSAltaOrdem
+open ATK.LigacaoNS ATK.NSR.NSFourierBase ATK.NSR.NSPicard ATK.NSR.NSMild ATK.NSR.NSSuave ATK.NSR.NSTempo
+  ATK.NSR.NSSimetria ATK.NSR.NSFisico ATK.NSR.NSEnergia ATK.NSR.NSEstimativas ATK.NSR.NSAltaOrdem
 
 /-! ### Monotonia e Cauchy–Schwarz para convoluções -/
 
@@ -350,15 +351,15 @@ theorem cota_de_J3 (hν : 0 < ν) (ha : BoaW a) (hdivF : ∀ t ξ, inner ℂ (cp
 
 end
 
-end ATK.NSCotaUniforme
+end ATK.NSR.NSCotaUniforme
 
-#print axioms ATK.NSCotaUniforme.J_mono
-#print axioms ATK.NSCotaUniforme.J_mono_le
-#print axioms ATK.NSCotaUniforme.cv_le_half
-#print axioms ATK.NSCotaUniforme.w2_norm_Nl_le
-#print axioms ATK.NSCotaUniforme.w2_int_heat_le
-#print axioms ATK.NSCotaUniforme.int_J2_le
-#print axioms ATK.NSCotaUniforme.J2_le
-#print axioms ATK.NSCotaUniforme.J3_le
-#print axioms ATK.NSCotaUniforme.norm_le_duhamel
-#print axioms ATK.NSCotaUniforme.cota_de_J3
+#print axioms ATK.NSR.NSCotaUniforme.J_mono
+#print axioms ATK.NSR.NSCotaUniforme.J_mono_le
+#print axioms ATK.NSR.NSCotaUniforme.cv_le_half
+#print axioms ATK.NSR.NSCotaUniforme.w2_norm_Nl_le
+#print axioms ATK.NSR.NSCotaUniforme.w2_int_heat_le
+#print axioms ATK.NSR.NSCotaUniforme.int_J2_le
+#print axioms ATK.NSR.NSCotaUniforme.J2_le
+#print axioms ATK.NSR.NSCotaUniforme.J3_le
+#print axioms ATK.NSR.NSCotaUniforme.norm_le_duhamel
+#print axioms ATK.NSR.NSCotaUniforme.cota_de_J3

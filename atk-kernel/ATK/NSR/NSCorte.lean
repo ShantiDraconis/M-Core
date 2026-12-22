@@ -1,10 +1,11 @@
-import ATK.NSFraca
+-- Linhagem NSR: versão de origin/atk/rh-rho-independent (consolidação #258), namespace renomeado para não colidir com o main.
+import ATK.NSR.NSFraca
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
 /-!
 # ATK — Navier–Stokes: a formulação fraca para campos-teste de Schwartz
 
-Camada 17 do ataque a B3. A formulação fraca `ATK.NSFraca.formulacao_fraca` vale para campos-teste
+Camada 17 do ataque a B3. A formulação fraca `ATK.NSR.NSFraca.formulacao_fraca` vale para campos-teste
 de suporte compacto; aqui ela é estendida a **rotacionais de campos de Schwartz** `Φ = rot Ψ`,
 por corte `Ψ_R = χ(·/R) Ψ` (o rotacional mantém a divergência nula) e convergência dominada:
 
@@ -20,9 +21,9 @@ por corte `Ψ_R = χ(·/R) Ψ` (o rotacional mantém a divergência nula) e conv
 open MeasureTheory Set Filter Topology
 open scoped ContDiff Real
 
-namespace ATK.NSCorte
+namespace ATK.NSR.NSCorte
 
-open ATK.LigacaoNS ATK.NSReducao ATK.NSFraca
+open ATK.LigacaoNS ATK.NSReducao ATK.NSR.NSFraca
 
 /-! ### O rotacional como aplicação linear da derivada -/
 
@@ -258,7 +259,7 @@ theorem lap_eq_of_eventuallyEq {G₁ G₂ : E3 → E3} {x : E3} (h : G₁ =ᶠ[�
 
 /-! ### Cotas pontuais dos integrandos -/
 
-open ATK.NSFourierBase in
+open ATK.NSR.NSFourierBase in
 theorem S3_schwartz (Ψ : SchwartzMap E3 E3) : ∃ C, 0 ≤ C ∧ ∀ x, S3 Ψ x ≤ C * (w 4 x)⁻¹ := by
   set C₀ := 2 ^ 4 * (Finset.Iic ((4 : ℕ), (3 : ℕ))).sup
     (fun m => SchwartzMap.seminorm ℝ m.1 m.2) Ψ with hC₀
@@ -306,7 +307,7 @@ section
 
 variable {ν T : ℝ} {u₀ : E3 → E3} {U : E3 × ℝ → E3} {P : E3 × ℝ → ℝ}
 
-open ATK.NSFourierBase in
+open ATK.NSR.NSFourierBase in
 /-- **Formulação fraca para rotacionais de campos de Schwartz.** -/
 theorem formulacao_fraca_rot (h : SolucaoLocal ν u₀ T U P) (Ψ : SchwartzMap E3 E3) {t : ℝ}
     (ht : t ∈ Ico 0 T) :
@@ -506,34 +507,34 @@ theorem formulacao_fraca_rot (h : SolucaoLocal ν u₀ T U P) (Ψ : SchwartzMap 
 
 end
 
-end ATK.NSCorte
+end ATK.NSR.NSCorte
 
-#print axioms ATK.NSCorte.cmp_apply
-#print axioms ATK.NSCorte.rotL_apply
-#print axioms ATK.NSCorte.contDiff_rot
-#print axioms ATK.NSCorte.hasCompactSupport_rot
-#print axioms ATK.NSCorte.dX_rot
-#print axioms ATK.NSCorte.div_rot
-#print axioms ATK.NSCorte.norm_iteratedFDeriv_rot_le
-#print axioms ATK.NSCorte.norm_dX_le
-#print axioms ATK.NSCorte.dX_dX_eq
-#print axioms ATK.NSCorte.norm_lap_le
-#print axioms ATK.NSCorte.chi_eq_comp
-#print axioms ATK.NSCorte.contDiff_chi
-#print axioms ATK.NSCorte.hasCompactSupport_chi
-#print axioms ATK.NSCorte.chi_eq_one
-#print axioms ATK.NSCorte.exists_bound_bump0
-#print axioms ATK.NSCorte.norm_iteratedFDeriv_chi_le
-#print axioms ATK.NSCorte.contDiff_corte
-#print axioms ATK.NSCorte.hasCompactSupport_corte
-#print axioms ATK.NSCorte.S3_nonneg
-#print axioms ATK.NSCorte.le_S3
-#print axioms ATK.NSCorte.exists_bound_corte
-#print axioms ATK.NSCorte.corte_eventuallyEq
-#print axioms ATK.NSCorte.dX_eventuallyEq
-#print axioms ATK.NSCorte.rot_eventuallyEq
-#print axioms ATK.NSCorte.lap_eq_of_eventuallyEq
-#print axioms ATK.NSCorte.S3_schwartz
-#print axioms ATK.NSCorte.continuous_S3
-#print axioms ATK.NSCorte.abs_conv_term_le
-#print axioms ATK.NSCorte.formulacao_fraca_rot
+#print axioms ATK.NSR.NSCorte.cmp_apply
+#print axioms ATK.NSR.NSCorte.rotL_apply
+#print axioms ATK.NSR.NSCorte.contDiff_rot
+#print axioms ATK.NSR.NSCorte.hasCompactSupport_rot
+#print axioms ATK.NSR.NSCorte.dX_rot
+#print axioms ATK.NSR.NSCorte.div_rot
+#print axioms ATK.NSR.NSCorte.norm_iteratedFDeriv_rot_le
+#print axioms ATK.NSR.NSCorte.norm_dX_le
+#print axioms ATK.NSR.NSCorte.dX_dX_eq
+#print axioms ATK.NSR.NSCorte.norm_lap_le
+#print axioms ATK.NSR.NSCorte.chi_eq_comp
+#print axioms ATK.NSR.NSCorte.contDiff_chi
+#print axioms ATK.NSR.NSCorte.hasCompactSupport_chi
+#print axioms ATK.NSR.NSCorte.chi_eq_one
+#print axioms ATK.NSR.NSCorte.exists_bound_bump0
+#print axioms ATK.NSR.NSCorte.norm_iteratedFDeriv_chi_le
+#print axioms ATK.NSR.NSCorte.contDiff_corte
+#print axioms ATK.NSR.NSCorte.hasCompactSupport_corte
+#print axioms ATK.NSR.NSCorte.S3_nonneg
+#print axioms ATK.NSR.NSCorte.le_S3
+#print axioms ATK.NSR.NSCorte.exists_bound_corte
+#print axioms ATK.NSR.NSCorte.corte_eventuallyEq
+#print axioms ATK.NSR.NSCorte.dX_eventuallyEq
+#print axioms ATK.NSR.NSCorte.rot_eventuallyEq
+#print axioms ATK.NSR.NSCorte.lap_eq_of_eventuallyEq
+#print axioms ATK.NSR.NSCorte.S3_schwartz
+#print axioms ATK.NSR.NSCorte.continuous_S3
+#print axioms ATK.NSR.NSCorte.abs_conv_term_le
+#print axioms ATK.NSR.NSCorte.formulacao_fraca_rot

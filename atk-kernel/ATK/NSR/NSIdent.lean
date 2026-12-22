@@ -1,4 +1,5 @@
-import ATK.NSDuhamel
+-- Linhagem NSR: versão de origin/atk/rh-rho-independent (consolidação #258), namespace renomeado para não colidir com o main.
+import ATK.NSR.NSDuhamel
 
 /-!
 # ATK — Navier–Stokes: a solução suave qualquer no lado de Fourier
@@ -20,10 +21,10 @@ Camada 21 do ataque a B3 (unicidade fraca–forte, passo U-5). Para uma soluçã
 open MeasureTheory FourierTransform SchwartzMap Filter Set ComplexConjugate
 open scoped ContDiff InnerProductSpace Real
 
-namespace ATK.NSIdent
+namespace ATK.NSR.NSIdent
 
-open ATK.LigacaoNS ATK.NSFourierBase ATK.NSSuave ATK.NSFisico ATK.NSFraca ATK.NSCorte ATK.NSL2
-  ATK.NSDado ATK.NSPicard ATK.NSFracaFourier ATK.NSDuhamel
+open ATK.LigacaoNS ATK.NSR.NSFourierBase ATK.NSR.NSSuave ATK.NSR.NSFisico ATK.NSR.NSFraca ATK.NSR.NSCorte ATK.NSR.NSL2
+  ATK.NSR.NSDado ATK.NSR.NSPicard ATK.NSR.NSFracaFourier ATK.NSR.NSDuhamel
 
 /-! ### Divergência nula no lado de Fourier -/
 
@@ -173,7 +174,7 @@ theorem inner_cpx_mtf (G : E3 → C3) (ξ : E3) : ⟪cpx ξ, mtf G ξ⟫_ℂ = 0
 
 theorem inner_lp_mtf (G : E3 → C3) (ξ : E3) (v : C3) :
     ⟪lp ξ v, mtf G ξ⟫_ℂ = ⟪v, mtf G ξ⟫_ℂ := by
-  rw [← inner_conj_symm, ATK.NSEnergia.inner_lp_of_div (inner_cpx_mtf G ξ) v, inner_conj_symm]
+  rw [← inner_conj_symm, ATK.NSR.NSEnergia.inner_lp_of_div (inner_cpx_mtf G ξ) v, inner_conj_symm]
 
 section Sol
 
@@ -246,15 +247,15 @@ end Sol
 
 /-- `bt(t, ξ) = e^{−q t} â₀(ξ) − ∫₀ᵗ e^{−q(t−s)} P(ξ) N(s, ξ) ds`. -/
 noncomputable def bt (ν : ℝ) (U : E3 × ℝ → E3) (u₀S : SchwartzMap E3 E3) (t : ℝ) (ξ : E3) : C3 :=
-  heat ν t ξ • ahat u₀S ξ - ∫ s in (0 : ℝ)..t, heat ν (t - s) ξ • ATK.NSFourierBase.lp ξ (NU U s ξ)
+  heat ν t ξ • ahat u₀S ξ - ∫ s in (0 : ℝ)..t, heat ν (t - s) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U s ξ)
 
-theorem measurable_lp : Measurable fun p : E3 × C3 => ATK.NSFourierBase.lp p.1 p.2 := by
+theorem measurable_lp : Measurable fun p : E3 × C3 => ATK.NSR.NSFourierBase.lp p.1 p.2 := by
   have h1 : Measurable fun p : E3 × C3 => ⟪cpx p.1, p.2⟫_ℂ :=
     ((continuous_cpx.comp continuous_fst).inner continuous_snd).measurable
   have h2 : Measurable fun p : E3 × C3 => (((‖p.1‖ ^ 2 : ℝ)) : ℂ) :=
     (Complex.continuous_ofReal.comp ((continuous_norm.comp continuous_fst).pow 2)).measurable
   have h3 : Measurable fun p : E3 × C3 => cpx p.1 := (continuous_cpx.comp continuous_fst).measurable
-  unfold ATK.NSFourierBase.lp
+  unfold ATK.NSR.NSFourierBase.lp
   exact measurable_snd.sub ((h1.div h2).smul h3)
 
 theorem norm_np_integrand_le {ν T : ℝ} {u₀ : E3 → E3} {U : E3 × ℝ → E3} {P : E3 × ℝ → ℝ}
@@ -299,26 +300,26 @@ variable {ν T : ℝ} {u₀ : E3 → E3} {U : E3 × ℝ → E3} {P : E3 × ℝ �
 
 theorem np_integrand_eq (G : E3 → C3) (t s : ℝ) (ξ : E3) :
     ⟪NU U s ξ, mtf (tst G (hk ν (t - s))) ξ⟫_ℂ =
-      ⟪heat ν (t - s) ξ • ATK.NSFourierBase.lp ξ (NU U s ξ), mtf G ξ⟫_ℂ := by
+      ⟪heat ν (t - s) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U s ξ), mtf G ξ⟫_ℂ := by
   rw [mtf_tst_hk, inner_smul_right, inner_real_smul_left, inner_lp_mtf, hk]
 
 /-- O integrando de Duhamel truncado no tempo é conjuntamente mensurável. -/
 theorem stronglyMeasurable_gc (h : SolucaoLocal ν u₀ T U P) {t : ℝ} (ht0 : 0 ≤ t) (ht : t < T) :
     StronglyMeasurable fun p : ℝ × E3 =>
-      heat ν (t - p.1) p.2 • ATK.NSFourierBase.lp p.2 (NU U (max 0 (min p.1 t)) p.2) := by
+      heat ν (t - p.1) p.2 • ATK.NSR.NSFourierBase.lp p.2 (NU U (max 0 (min p.1 t)) p.2) := by
   have h1 : Measurable fun p : ℝ × E3 => heat ν (t - p.1) p.2 :=
     ((continuous_heat ν).comp ((continuous_const.sub continuous_fst).prodMk continuous_snd)).measurable
   have h2 : Measurable fun p : ℝ × E3 =>
-      ATK.NSFourierBase.lp p.2 (NU U (max 0 (min p.1 t)) p.2) :=
+      ATK.NSR.NSFourierBase.lp p.2 (NU U (max 0 (min p.1 t)) p.2) :=
     measurable_lp.comp (measurable_snd.prodMk (stronglyMeasurable_NUc h ht0 ht).measurable)
   exact (h1.smul h2).stronglyMeasurable
 
 theorem norm_g_le (h : SolucaoLocal ν u₀ T U P) {t : ℝ} (hν : 0 ≤ ν) {s : ℝ} (hs : s ∈ Icc 0 t)
     (ht : t < T) {C : ℝ} (hC : ∫ x, ‖U (x, s)‖ ^ 2 ≤ C) (ξ : E3) :
-    ‖heat ν (t - s) ξ • ATK.NSFourierBase.lp ξ (NU U s ξ)‖ ≤ 2 * π * ‖ξ‖ * C := by
+    ‖heat ν (t - s) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U s ξ)‖ ≤ 2 * π * ‖ξ‖ * C := by
   have hs' : s ∈ Ico 0 T := ⟨hs.1, hs.2.trans_lt ht⟩
   rw [norm_smul, Real.norm_of_nonneg (heat_pos _ _ _).le]
-  calc heat ν (t - s) ξ * ‖ATK.NSFourierBase.lp ξ (NU U s ξ)‖ ≤ 1 * ‖NU U s ξ‖ :=
+  calc heat ν (t - s) ξ * ‖ATK.NSR.NSFourierBase.lp ξ (NU U s ξ)‖ ≤ 1 * ‖NU U s ξ‖ :=
         mul_le_mul (heat_le_one hν (by linarith [hs.2]) ξ) (norm_lp_le _ _) (norm_nonneg _)
           zero_le_one
     _ ≤ 2 * π * ‖ξ‖ * C := by
@@ -327,17 +328,17 @@ theorem norm_g_le (h : SolucaoLocal ν u₀ T U P) {t : ℝ} (hν : 0 ≤ ν) {s
 
 theorem integrableOn_g (h : SolucaoLocal ν u₀ T U P) (hν : 0 ≤ ν) {t : ℝ} (ht0 : 0 ≤ t)
     (ht : t < T) (ξ : E3) :
-    IntegrableOn (fun s => heat ν (t - s) ξ • ATK.NSFourierBase.lp ξ (NU U s ξ)) (Ioc 0 t) := by
+    IntegrableOn (fun s => heat ν (t - s) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U s ξ)) (Ioc 0 t) := by
   obtain ⟨C, hC0, hC⟩ := exists_energy h ht
   have hm : StronglyMeasurable fun s : ℝ =>
-      heat ν (t - s) ξ • ATK.NSFourierBase.lp ξ (NU U (max 0 (min s t)) ξ) :=
+      heat ν (t - s) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U (max 0 (min s t)) ξ) :=
     by
       have h0 := (stronglyMeasurable_gc h ht0 ht).comp_measurable
         (measurable_id.prodMk (measurable_const (a := ξ)))
       exact h0
   have heq : EqOn (fun s : ℝ =>
-      heat ν (t - s) ξ • ATK.NSFourierBase.lp ξ (NU U (max 0 (min s t)) ξ))
-      (fun s => heat ν (t - s) ξ • ATK.NSFourierBase.lp ξ (NU U s ξ)) (Ioc 0 t) := by
+      heat ν (t - s) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U (max 0 (min s t)) ξ))
+      (fun s => heat ν (t - s) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U s ξ)) (Ioc 0 t) := by
     intro s hs
     simp only [min_eq_left hs.2, max_eq_right hs.1.le]
   refine (Measure.integrableOn_of_bounded (M := 2 * π * ‖ξ‖ * C) (by simp)
@@ -358,7 +359,7 @@ theorem pair_bt (h : SolucaoLocal ν u₀ T U P) (hν : 0 ≤ ν) (u₀S : Schwa
   have ht0' : 0 ≤ t := ht.1
   have hD := duhamel h hν u₀S hu₀ hG hGs ht
   unfold Ap at hD
-  set g : ℝ → E3 → C3 := fun s ξ => heat ν (t - s) ξ • ATK.NSFourierBase.lp ξ (NU U s ξ)
+  set g : ℝ → E3 → C3 := fun s ξ => heat ν (t - s) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U s ξ)
     with hg_def
   have hmc : Continuous (mtf G) := continuous_mt hG.continuous
   have hmcs : HasCompactSupport (mtf G) := by
@@ -394,7 +395,7 @@ theorem pair_bt (h : SolucaoLocal ν u₀ T U P) (hν : 0 ≤ ν) (u₀S : Schwa
     have hmeas : AEStronglyMeasurable (Function.uncurry fun s ξ => ⟪g s ξ, mtf G ξ⟫_ℂ)
         ((volume.restrict (Ioc 0 t)).prod volume) := by
       have hm : StronglyMeasurable fun p : ℝ × E3 =>
-          ⟪heat ν (t - p.1) p.2 • ATK.NSFourierBase.lp p.2 (NU U (c p.1) p.2), mtf G p.2⟫_ℂ :=
+          ⟪heat ν (t - p.1) p.2 • ATK.NSR.NSFourierBase.lp p.2 (NU U (c p.1) p.2), mtf G p.2⟫_ℂ :=
         StronglyMeasurable.inner (𝕜 := ℂ) (stronglyMeasurable_gc h ht.1 ht.2)
           (hmc.comp continuous_snd).stronglyMeasurable
       refine hm.aestronglyMeasurable.congr ?_
@@ -430,11 +431,11 @@ theorem pair_bt (h : SolucaoLocal ν u₀ T U P) (hν : 0 ≤ ν) (u₀S : Schwa
           mul_le_mul (heat_le_one hν ht.1 ξ) h1 (norm_nonneg _) zero_le_one
       _ = Ca := one_mul _
   have hgm : StronglyMeasurable fun ξ => ∫ s in Ioc 0 t,
-      heat ν (t - s) ξ • ATK.NSFourierBase.lp ξ (NU U (max 0 (min s t)) ξ) :=
+      heat ν (t - s) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U (max 0 (min s t)) ξ) :=
     MeasureTheory.StronglyMeasurable.integral_prod_left' (μ := volume.restrict (Ioc (0 : ℝ) t))
       (stronglyMeasurable_gc h ht.1 ht.2)
   have hgeq : ∀ ξ, ∫ s in (0 : ℝ)..t, g s ξ = ∫ s in Ioc 0 t,
-      heat ν (t - s) ξ • ATK.NSFourierBase.lp ξ (NU U (max 0 (min s t)) ξ) := by
+      heat ν (t - s) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U (max 0 (min s t)) ξ) := by
     intro ξ
     rw [intervalIntegral.integral_of_le ht.1]
     refine setIntegral_congr_fun measurableSet_Ioc (fun s hs => ?_)
@@ -562,24 +563,24 @@ variable {ν T : ℝ} {u₀ : E3 → E3} {U : E3 × ℝ → E3} {P : E3 × ℝ �
 /-- A parte de Duhamel de `bt` é mensurável em `ξ` e limitada por `2π‖ξ‖Ct`. -/
 theorem duh_part (h : SolucaoLocal ν u₀ T U P) (hν : 0 ≤ ν) {t : ℝ} (ht : t ∈ Ico 0 T) :
     StronglyMeasurable (fun ξ => ∫ s in (0 : ℝ)..t,
-      heat ν (t - s) ξ • ATK.NSFourierBase.lp ξ (NU U s ξ)) ∧
+      heat ν (t - s) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U s ξ)) ∧
     ∃ C, 0 ≤ C ∧ ∀ ξ, ‖∫ s in (0 : ℝ)..t,
-      heat ν (t - s) ξ • ATK.NSFourierBase.lp ξ (NU U s ξ)‖ ≤ 2 * π * ‖ξ‖ * C * t := by
+      heat ν (t - s) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U s ξ)‖ ≤ 2 * π * ‖ξ‖ * C * t := by
   obtain ⟨C, hC0, hC⟩ := exists_energy h ht.2
   have hgm : StronglyMeasurable fun ξ => ∫ s in Ioc 0 t,
-      heat ν (t - s) ξ • ATK.NSFourierBase.lp ξ (NU U (max 0 (min s t)) ξ) :=
+      heat ν (t - s) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U (max 0 (min s t)) ξ) :=
     MeasureTheory.StronglyMeasurable.integral_prod_left' (μ := volume.restrict (Ioc (0 : ℝ) t))
       (stronglyMeasurable_gc h ht.1 ht.2)
   have hgeq : (fun ξ => ∫ s in (0 : ℝ)..t,
-      heat ν (t - s) ξ • ATK.NSFourierBase.lp ξ (NU U s ξ)) = fun ξ => ∫ s in Ioc 0 t,
-      heat ν (t - s) ξ • ATK.NSFourierBase.lp ξ (NU U (max 0 (min s t)) ξ) := by
+      heat ν (t - s) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U s ξ)) = fun ξ => ∫ s in Ioc 0 t,
+      heat ν (t - s) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U (max 0 (min s t)) ξ) := by
     funext ξ
     rw [intervalIntegral.integral_of_le ht.1]
     refine setIntegral_congr_fun measurableSet_Ioc (fun s hs => ?_)
     simp only [min_eq_left hs.2, max_eq_right hs.1.le]
   refine ⟨by rw [hgeq]; exact hgm, C, hC0, fun ξ => ?_⟩
   have hb := intervalIntegral.norm_integral_le_of_norm_le_const (a := 0) (b := t)
-    (f := fun s => heat ν (t - s) ξ • ATK.NSFourierBase.lp ξ (NU U s ξ))
+    (f := fun s => heat ν (t - s) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U s ξ))
     (C := 2 * π * ‖ξ‖ * C) (fun s hs => by
       rw [uIoc_of_le ht.1] at hs
       exact norm_g_le h hν (Ioc_subset_Icc_self hs) ht.2 (hC s (Ioc_subset_Icc_self hs)) ξ)
@@ -593,7 +594,7 @@ theorem locInt_bt (h : SolucaoLocal ν u₀ T U P) (hν : 0 ≤ ν) (u₀S : Sch
     ((continuous_heat ν).comp (continuous_const.prodMk continuous_id)).smul (ahat_cont u₀S)
   have hbm : StronglyMeasurable (bt ν U u₀S t) := by
     have e : bt ν U u₀S t = fun ξ => heat ν t ξ • ahat u₀S ξ - ∫ s in (0 : ℝ)..t,
-        heat ν (t - s) ξ • ATK.NSFourierBase.lp ξ (NU U s ξ) := rfl
+        heat ν (t - s) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U s ξ) := rfl
     rw [e]; exact hc1.stronglyMeasurable.sub hm
   refine (locallyIntegrable_iff).mpr fun K hK => ?_
   obtain ⟨r, hr⟩ := hK.isBounded.subset_closedBall 0
@@ -614,7 +615,7 @@ theorem locInt_bt (h : SolucaoLocal ν u₀ T U P) (hν : 0 ≤ ν) (u₀S : Sch
     have h4 : 2 * π * ‖ξ‖ ≤ 2 * π * |r| := mul_le_mul_of_nonneg_left hξr (by positivity)
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h4 hC0) ht.1
   calc ‖bt ν U u₀S t ξ‖ ≤ ‖heat ν t ξ • ahat u₀S ξ‖ + ‖∫ s in (0 : ℝ)..t,
-        heat ν (t - s) ξ • ATK.NSFourierBase.lp ξ (NU U s ξ)‖ := norm_sub_le _ _
+        heat ν (t - s) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U s ξ)‖ := norm_sub_le _ _
     _ ≤ Ca + 2 * π * |r| * C * t := add_le_add h1 ((hC ξ).trans h3)
 
 /-- `⟪ξ, bt(t, ξ)⟫ = 0`. -/
@@ -682,22 +683,22 @@ theorem inner_cpx_cpx (a b : E3) : ⟪cpx a, cpx b⟫_ℂ = ((inner ℝ a b : �
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [cpx_apply]
 
-theorem cj3_cpx (v : E3) : ATK.NSSimetria.cj3 (cpx v) = cpx v := by
-  ext k; simp [cpx_apply, ATK.NSSimetria.cj3_apply]
+theorem cj3_cpx (v : E3) : ATK.NSR.NSSimetria.cj3 (cpx v) = cpx v := by
+  ext k; simp [cpx_apply, ATK.NSR.NSSimetria.cj3_apply]
 
 /-- `N` é hermitiano: `N(s, −ξ) = conj N(s, ξ)`. -/
 theorem NU_herm (U : E3 × ℝ → E3) (s : ℝ) (ξ : E3) :
-    NU U s (-ξ) = ATK.NSSimetria.cj3 (NU U s ξ) := by
-  rw [NU, NU, Real.fourier_eq', Real.fourier_eq', ATK.NSSimetria.cj3_smul,
-    ← ATK.NSSimetria.integral_cj3]
+    NU U s (-ξ) = ATK.NSR.NSSimetria.cj3 (NU U s ξ) := by
+  rw [NU, NU, Real.fourier_eq', Real.fourier_eq', ATK.NSR.NSSimetria.cj3_smul,
+    ← ATK.NSR.NSSimetria.integral_cj3]
   set c : ℂ := ((2 * π : ℝ) * Complex.I : ℂ) with hc
   have hcc : conj c = -c := by rw [hc, map_mul, Complex.conj_ofReal, Complex.conj_I]; ring
   have hf : ∀ x, Complex.exp (↑(-2 * π * ⟪x, -ξ⟫_ℝ) * Complex.I) •
       (⟪cpx (-ξ), cpx (U (x, s))⟫_ℂ • cpx (U (x, s))) =
-      -ATK.NSSimetria.cj3 (Complex.exp (↑(-2 * π * ⟪x, ξ⟫_ℝ) * Complex.I) •
+      -ATK.NSR.NSSimetria.cj3 (Complex.exp (↑(-2 * π * ⟪x, ξ⟫_ℝ) * Complex.I) •
         (⟪cpx ξ, cpx (U (x, s))⟫_ℂ • cpx (U (x, s)))) := by
     intro x
-    rw [ATK.NSSimetria.cj3_smul, ATK.NSSimetria.cj3_smul, cj3_cpx, ATK.NSSimetria.cpx_neg, inner_neg_left,
+    rw [ATK.NSR.NSSimetria.cj3_smul, ATK.NSR.NSSimetria.cj3_smul, cj3_cpx, ATK.NSR.NSSimetria.cpx_neg, inner_neg_left,
       inner_cpx_cpx, Complex.conj_ofReal, ← Complex.exp_conj, map_mul, Complex.conj_ofReal,
       Complex.conj_I, inner_neg_right, neg_smul, smul_neg]
     congr 2
@@ -711,14 +712,14 @@ variable {ν T : ℝ} {u₀ : E3 → E3} {U : E3 × ℝ → E3} {P : E3 × ℝ �
 
 /-- `bt(t)` é hermitiana. -/
 theorem bt_herm (u₀S : SchwartzMap E3 E3) (t : ℝ) :
-    ATK.NSSimetria.Herm (bt ν U u₀S t) := by
+    ATK.NSR.NSSimetria.Herm (bt ν U u₀S t) := by
   intro ξ
-  rw [bt, bt, heat_neg, ATK.NSDado.ahat_herm u₀S ξ, ATK.NSSimetria.cj3_sub,
-    ATK.NSSimetria.cj3_real_smul, ← ATK.NSSimetria.intervalIntegral_cj3]
+  rw [bt, bt, heat_neg, ATK.NSR.NSDado.ahat_herm u₀S ξ, ATK.NSR.NSSimetria.cj3_sub,
+    ATK.NSR.NSSimetria.cj3_real_smul, ← ATK.NSR.NSSimetria.intervalIntegral_cj3]
   congr 1
   refine intervalIntegral.integral_congr (fun s _ => ?_)
   try dsimp only
-  rw [heat_neg, NU_herm, ATK.NSSimetria.lp_herm, ATK.NSSimetria.cj3_real_smul]
+  rw [heat_neg, NU_herm, ATK.NSR.NSSimetria.lp_herm, ATK.NSR.NSSimetria.cj3_real_smul]
 
 theorem bt_zero (u₀S : SchwartzMap E3 E3) (ξ : E3) : bt ν U u₀S 0 ξ = ahat u₀S ξ := by
   rw [bt, heat_zero, one_smul, intervalIntegral.integral_same, sub_zero]
@@ -780,49 +781,49 @@ theorem bt_mild (h : SolucaoLocal ν u₀ T U P) (hν : 0 ≤ ν) (u₀S : Schwa
 
 end Props
 
-end ATK.NSIdent
+end ATK.NSR.NSIdent
 
-#print axioms ATK.NSIdent.fourierInv_tkS
-#print axioms ATK.NSIdent.integrable_FL_coord
-#print axioms ATK.NSIdent.inner_cpx_FL_eq_zero
-#print axioms ATK.NSIdent.norm_cj
-#print axioms ATK.NSIdent.enstrofia_FL
-#print axioms ATK.NSIdent.inner_cpx_mtf
-#print axioms ATK.NSIdent.inner_lp_mtf
-#print axioms ATK.NSIdent.contDiff_cU
-#print axioms ATK.NSIdent.dX_cU
-#print axioms ATK.NSIdent.exists_grad
-#print axioms ATK.NSIdent.exists_enstrophy
-#print axioms ATK.NSIdent.memLp_dX_cU
-#print axioms ATK.NSIdent.div_bF
-#print axioms ATK.NSIdent.enstrofia_bF
-#print axioms ATK.NSIdent.measurable_lp
-#print axioms ATK.NSIdent.norm_np_integrand_le
-#print axioms ATK.NSIdent.integral_inner_left
-#print axioms ATK.NSIdent.inner_real_smul_left
-#print axioms ATK.NSIdent.mtf_tst_hk
-#print axioms ATK.NSIdent.np_integrand_eq
-#print axioms ATK.NSIdent.stronglyMeasurable_gc
-#print axioms ATK.NSIdent.norm_g_le
-#print axioms ATK.NSIdent.integrableOn_g
-#print axioms ATK.NSIdent.pair_bt
-#print axioms ATK.NSIdent.inner_cr_e0
-#print axioms ATK.NSIdent.inner_cr_e1
-#print axioms ATK.NSIdent.inner_cr_e2
-#print axioms ATK.NSIdent.eq_zero_of_perp
-#print axioms ATK.NSIdent.locInt_inner_cont
-#print axioms ATK.NSIdent.hasCompactSupport_mtf
-#print axioms ATK.NSIdent.duh_part
-#print axioms ATK.NSIdent.locInt_bt
-#print axioms ATK.NSIdent.div_bt
-#print axioms ATK.NSIdent.bF_ae_eq_bt
-#print axioms ATK.NSIdent.inner_cpx_cpx
-#print axioms ATK.NSIdent.cj3_cpx
-#print axioms ATK.NSIdent.NU_herm
-#print axioms ATK.NSIdent.bt_herm
-#print axioms ATK.NSIdent.bt_zero
-#print axioms ATK.NSIdent.integral_norm_sq_bt
-#print axioms ATK.NSIdent.memLp_bt
-#print axioms ATK.NSIdent.enstrofia_bt
-#print axioms ATK.NSIdent.NU_eq_Nl
-#print axioms ATK.NSIdent.bt_mild
+#print axioms ATK.NSR.NSIdent.fourierInv_tkS
+#print axioms ATK.NSR.NSIdent.integrable_FL_coord
+#print axioms ATK.NSR.NSIdent.inner_cpx_FL_eq_zero
+#print axioms ATK.NSR.NSIdent.norm_cj
+#print axioms ATK.NSR.NSIdent.enstrofia_FL
+#print axioms ATK.NSR.NSIdent.inner_cpx_mtf
+#print axioms ATK.NSR.NSIdent.inner_lp_mtf
+#print axioms ATK.NSR.NSIdent.contDiff_cU
+#print axioms ATK.NSR.NSIdent.dX_cU
+#print axioms ATK.NSR.NSIdent.exists_grad
+#print axioms ATK.NSR.NSIdent.exists_enstrophy
+#print axioms ATK.NSR.NSIdent.memLp_dX_cU
+#print axioms ATK.NSR.NSIdent.div_bF
+#print axioms ATK.NSR.NSIdent.enstrofia_bF
+#print axioms ATK.NSR.NSIdent.measurable_lp
+#print axioms ATK.NSR.NSIdent.norm_np_integrand_le
+#print axioms ATK.NSR.NSIdent.integral_inner_left
+#print axioms ATK.NSR.NSIdent.inner_real_smul_left
+#print axioms ATK.NSR.NSIdent.mtf_tst_hk
+#print axioms ATK.NSR.NSIdent.np_integrand_eq
+#print axioms ATK.NSR.NSIdent.stronglyMeasurable_gc
+#print axioms ATK.NSR.NSIdent.norm_g_le
+#print axioms ATK.NSR.NSIdent.integrableOn_g
+#print axioms ATK.NSR.NSIdent.pair_bt
+#print axioms ATK.NSR.NSIdent.inner_cr_e0
+#print axioms ATK.NSR.NSIdent.inner_cr_e1
+#print axioms ATK.NSR.NSIdent.inner_cr_e2
+#print axioms ATK.NSR.NSIdent.eq_zero_of_perp
+#print axioms ATK.NSR.NSIdent.locInt_inner_cont
+#print axioms ATK.NSR.NSIdent.hasCompactSupport_mtf
+#print axioms ATK.NSR.NSIdent.duh_part
+#print axioms ATK.NSR.NSIdent.locInt_bt
+#print axioms ATK.NSR.NSIdent.div_bt
+#print axioms ATK.NSR.NSIdent.bF_ae_eq_bt
+#print axioms ATK.NSR.NSIdent.inner_cpx_cpx
+#print axioms ATK.NSR.NSIdent.cj3_cpx
+#print axioms ATK.NSR.NSIdent.NU_herm
+#print axioms ATK.NSR.NSIdent.bt_herm
+#print axioms ATK.NSR.NSIdent.bt_zero
+#print axioms ATK.NSR.NSIdent.integral_norm_sq_bt
+#print axioms ATK.NSR.NSIdent.memLp_bt
+#print axioms ATK.NSR.NSIdent.enstrofia_bt
+#print axioms ATK.NSR.NSIdent.NU_eq_Nl
+#print axioms ATK.NSR.NSIdent.bt_mild

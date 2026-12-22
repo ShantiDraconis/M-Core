@@ -1,12 +1,13 @@
-import ATK.NSL2
-import ATK.NSCorte
-import ATK.NSDado
+-- Linhagem NSR: versão de origin/atk/rh-rho-independent (consolidação #258), namespace renomeado para não colidir com o main.
+import ATK.NSR.NSL2
+import ATK.NSR.NSCorte
+import ATK.NSR.NSDado
 
 /-!
 # ATK — Navier–Stokes: a formulação fraca no lado de Fourier
 
 Camada 19 do ataque a B3 (unicidade fraca–forte, passo U-3). A formulação fraca
-`ATK.NSCorte.formulacao_fraca_rot` (campos-teste `rot Ψ`, `Ψ` real de Schwartz) é combinada em
+`ATK.NSR.NSCorte.formulacao_fraca_rot` (campos-teste `rot Ψ`, `Ψ` real de Schwartz) é combinada em
 campos-teste complexos e lida no lado de Fourier: para `G` de Schwartz (no lado de Fourier), o
 campo físico `Φ = 𝓕⁻(2πi ξ × G)` é o rotacional de `𝓕⁻ G`, e
 
@@ -21,10 +22,10 @@ de `div(u ⊗ u)`). Nenhuma hipótese sobre a pressão.
 open MeasureTheory FourierTransform SchwartzMap Filter Set ComplexConjugate
 open scoped ContDiff InnerProductSpace Real
 
-namespace ATK.NSFracaFourier
+namespace ATK.NSR.NSFracaFourier
 
-open ATK.LigacaoNS ATK.NSFourierBase ATK.NSSuave ATK.NSFisico ATK.NSFraca ATK.NSCorte ATK.NSL2
-  ATK.NSDado
+open ATK.LigacaoNS ATK.NSR.NSFourierBase ATK.NSR.NSSuave ATK.NSR.NSFisico ATK.NSR.NSFraca ATK.NSR.NSCorte ATK.NSR.NSL2
+  ATK.NSR.NSDado
 
 /-! ### Álgebra em `ℂ³`: parte imaginária e produto vetorial -/
 
@@ -577,7 +578,7 @@ theorem integral_inner_fourier_L1 {f g : E3 → C3} (hf : Integrable f) (hg : In
     continuous_inner hf hg
   have hflip : (-(innerₗ E3 : E3 →ₗ[ℝ] E3 →ₗ[ℝ] ℝ).flip) = -innerₗ E3 := by
     ext x y; simp
-  rw [hflip, ← ATK.NSPlancherel.fourierInv_eq_vector] at h
+  rw [hflip, ← ATK.NSR.NSPlancherel.fourierInv_eq_vector] at h
   simp only [innerSL_apply_apply] at h
   exact h
 
@@ -723,71 +724,71 @@ theorem fraca_fourier (h : SolucaoLocal ν u₀ T U P) (u₀S : SchwartzMap E3 E
 
 end Trad
 
-end ATK.NSFracaFourier
+end ATK.NSR.NSFracaFourier
 
-#print axioms ATK.NSFracaFourier.im3L_apply
-#print axioms ATK.NSFracaFourier.decomp
-#print axioms ATK.NSFracaFourier.cr_apply0
-#print axioms ATK.NSFracaFourier.cr_apply1
-#print axioms ATK.NSFracaFourier.cr_apply2
-#print axioms ATK.NSFracaFourier.cr_add_right
-#print axioms ATK.NSFracaFourier.cr_smul_right
-#print axioms ATK.NSFracaFourier.crL_apply
-#print axioms ATK.NSFracaFourier.Ms_apply
-#print axioms ATK.NSFracaFourier.lapS_apply
-#print axioms ATK.NSFracaFourier.fourierInv_postcomp
-#print axioms ATK.NSFracaFourier.fourierInv_add_apply
-#print axioms ATK.NSFracaFourier.fourierInv_Ms
-#print axioms ATK.NSFracaFourier.fderiv_postcomp
-#print axioms ATK.NSFracaFourier.rot_Psr
-#print axioms ATK.NSFracaFourier.rot_Psi
-#print axioms ATK.NSFracaFourier.dX_fourierInv_fun
-#print axioms ATK.NSFracaFourier.lap_fourierInv
-#print axioms ATK.NSFracaFourier.dX_re3
-#print axioms ATK.NSFracaFourier.dX_im3
-#print axioms ATK.NSFracaFourier.re3_add
-#print axioms ATK.NSFracaFourier.im3_add
-#print axioms ATK.NSFracaFourier.lap_re3
-#print axioms ATK.NSFracaFourier.lap_im3
-#print axioms ATK.NSFracaFourier.rot_Psr_fun
-#print axioms ATK.NSFracaFourier.rot_Psi_fun
-#print axioms ATK.NSFracaFourier.inner_cpx_eq
-#print axioms ATK.NSFracaFourier.memLp_U
-#print axioms ATK.NSFracaFourier.memLp_cU
-#print axioms ATK.NSFracaFourier.exists_energy
-#print axioms ATK.NSFracaFourier.integrable_sq_U
-#print axioms ATK.NSFracaFourier.integrable_inner_real
-#print axioms ATK.NSFracaFourier.memLp_re3_schwartz
-#print axioms ATK.NSFracaFourier.memLp_im3_schwartz
-#print axioms ATK.NSFracaFourier.exists_bound_schwartz
-#print axioms ATK.NSFracaFourier.abs_mul_le_sq
-#print axioms ATK.NSFracaFourier.continuous_coord
-#print axioms ATK.NSFracaFourier.integrable_conv_term
-#print axioms ATK.NSFracaFourier.integrable_conv_term_real
-#print axioms ATK.NSFracaFourier.intervalIntegrable_param
-#print axioms ATK.NSFracaFourier.norm_re3_le
-#print axioms ATK.NSFracaFourier.norm_im3_le
-#print axioms ATK.NSFracaFourier.norm_inner_le_half
-#print axioms ATK.NSFracaFourier.abs_conv_sum_le
-#print axioms ATK.NSFracaFourier.intervalIntegrable_Bw
-#print axioms ATK.NSFracaFourier.integral_cpx_inner
-#print axioms ATK.NSFracaFourier.dX_rot_Psr
-#print axioms ATK.NSFracaFourier.dX_rot_Psi
-#print axioms ATK.NSFracaFourier.lap_rot_Psr
-#print axioms ATK.NSFracaFourier.lap_rot_Psi
-#print axioms ATK.NSFracaFourier.exists_bound_D
-#print axioms ATK.NSFracaFourier.Bw_combo
-#print axioms ATK.NSFracaFourier.fraca_complexa
-#print axioms ATK.NSFracaFourier.integral_inner_fourier_L1
-#print axioms ATK.NSFracaFourier.integrable_cpx_mul
-#print axioms ATK.NSFracaFourier.integral_inner_bounded
-#print axioms ATK.NSFracaFourier.norm_fourier_le_L1
-#print axioms ATK.NSFracaFourier.fourier_smul_sum
-#print axioms ATK.NSFracaFourier.cj_sum_cpx
-#print axioms ATK.NSFracaFourier.NU_eq
-#print axioms ATK.NSFracaFourier.continuous_fourier_L1
-#print axioms ATK.NSFracaFourier.integrable_inner_of_bounded_left
-#print axioms ATK.NSFracaFourier.term_A
-#print axioms ATK.NSFracaFourier.term_C
-#print axioms ATK.NSFracaFourier.term_D
-#print axioms ATK.NSFracaFourier.fraca_fourier
+#print axioms ATK.NSR.NSFracaFourier.im3L_apply
+#print axioms ATK.NSR.NSFracaFourier.decomp
+#print axioms ATK.NSR.NSFracaFourier.cr_apply0
+#print axioms ATK.NSR.NSFracaFourier.cr_apply1
+#print axioms ATK.NSR.NSFracaFourier.cr_apply2
+#print axioms ATK.NSR.NSFracaFourier.cr_add_right
+#print axioms ATK.NSR.NSFracaFourier.cr_smul_right
+#print axioms ATK.NSR.NSFracaFourier.crL_apply
+#print axioms ATK.NSR.NSFracaFourier.Ms_apply
+#print axioms ATK.NSR.NSFracaFourier.lapS_apply
+#print axioms ATK.NSR.NSFracaFourier.fourierInv_postcomp
+#print axioms ATK.NSR.NSFracaFourier.fourierInv_add_apply
+#print axioms ATK.NSR.NSFracaFourier.fourierInv_Ms
+#print axioms ATK.NSR.NSFracaFourier.fderiv_postcomp
+#print axioms ATK.NSR.NSFracaFourier.rot_Psr
+#print axioms ATK.NSR.NSFracaFourier.rot_Psi
+#print axioms ATK.NSR.NSFracaFourier.dX_fourierInv_fun
+#print axioms ATK.NSR.NSFracaFourier.lap_fourierInv
+#print axioms ATK.NSR.NSFracaFourier.dX_re3
+#print axioms ATK.NSR.NSFracaFourier.dX_im3
+#print axioms ATK.NSR.NSFracaFourier.re3_add
+#print axioms ATK.NSR.NSFracaFourier.im3_add
+#print axioms ATK.NSR.NSFracaFourier.lap_re3
+#print axioms ATK.NSR.NSFracaFourier.lap_im3
+#print axioms ATK.NSR.NSFracaFourier.rot_Psr_fun
+#print axioms ATK.NSR.NSFracaFourier.rot_Psi_fun
+#print axioms ATK.NSR.NSFracaFourier.inner_cpx_eq
+#print axioms ATK.NSR.NSFracaFourier.memLp_U
+#print axioms ATK.NSR.NSFracaFourier.memLp_cU
+#print axioms ATK.NSR.NSFracaFourier.exists_energy
+#print axioms ATK.NSR.NSFracaFourier.integrable_sq_U
+#print axioms ATK.NSR.NSFracaFourier.integrable_inner_real
+#print axioms ATK.NSR.NSFracaFourier.memLp_re3_schwartz
+#print axioms ATK.NSR.NSFracaFourier.memLp_im3_schwartz
+#print axioms ATK.NSR.NSFracaFourier.exists_bound_schwartz
+#print axioms ATK.NSR.NSFracaFourier.abs_mul_le_sq
+#print axioms ATK.NSR.NSFracaFourier.continuous_coord
+#print axioms ATK.NSR.NSFracaFourier.integrable_conv_term
+#print axioms ATK.NSR.NSFracaFourier.integrable_conv_term_real
+#print axioms ATK.NSR.NSFracaFourier.intervalIntegrable_param
+#print axioms ATK.NSR.NSFracaFourier.norm_re3_le
+#print axioms ATK.NSR.NSFracaFourier.norm_im3_le
+#print axioms ATK.NSR.NSFracaFourier.norm_inner_le_half
+#print axioms ATK.NSR.NSFracaFourier.abs_conv_sum_le
+#print axioms ATK.NSR.NSFracaFourier.intervalIntegrable_Bw
+#print axioms ATK.NSR.NSFracaFourier.integral_cpx_inner
+#print axioms ATK.NSR.NSFracaFourier.dX_rot_Psr
+#print axioms ATK.NSR.NSFracaFourier.dX_rot_Psi
+#print axioms ATK.NSR.NSFracaFourier.lap_rot_Psr
+#print axioms ATK.NSR.NSFracaFourier.lap_rot_Psi
+#print axioms ATK.NSR.NSFracaFourier.exists_bound_D
+#print axioms ATK.NSR.NSFracaFourier.Bw_combo
+#print axioms ATK.NSR.NSFracaFourier.fraca_complexa
+#print axioms ATK.NSR.NSFracaFourier.integral_inner_fourier_L1
+#print axioms ATK.NSR.NSFracaFourier.integrable_cpx_mul
+#print axioms ATK.NSR.NSFracaFourier.integral_inner_bounded
+#print axioms ATK.NSR.NSFracaFourier.norm_fourier_le_L1
+#print axioms ATK.NSR.NSFracaFourier.fourier_smul_sum
+#print axioms ATK.NSR.NSFracaFourier.cj_sum_cpx
+#print axioms ATK.NSR.NSFracaFourier.NU_eq
+#print axioms ATK.NSR.NSFracaFourier.continuous_fourier_L1
+#print axioms ATK.NSR.NSFracaFourier.integrable_inner_of_bounded_left
+#print axioms ATK.NSR.NSFracaFourier.term_A
+#print axioms ATK.NSR.NSFracaFourier.term_C
+#print axioms ATK.NSR.NSFracaFourier.term_D
+#print axioms ATK.NSR.NSFracaFourier.fraca_fourier

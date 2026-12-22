@@ -1,5 +1,6 @@
-import ATK.NSEstimativas
-import ATK.NSClasse
+-- Linhagem NSR: versão de origin/atk/rh-rho-independent (consolidação #258), namespace renomeado para não colidir com o main.
+import ATK.NSR.NSEstimativas
+import ATK.NSR.NSClasse
 
 /-!
 # ATK — Navier–Stokes: estimativas de energia de ordem alta (para a continuação)
@@ -17,10 +18,10 @@ Camada 13 do ataque a B3. Normas de Sobolev com peso no lado de Fourier
 open MeasureTheory Set Filter Topology ComplexConjugate
 open scoped Real
 
-namespace ATK.NSAltaOrdem
+namespace ATK.NSR.NSAltaOrdem
 
-open ATK.LigacaoNS ATK.NSFourierBase ATK.NSPicard ATK.NSMild ATK.NSSuave ATK.NSTempo
-  ATK.NSSimetria ATK.NSFisico ATK.NSEnergia ATK.NSEstimativas
+open ATK.LigacaoNS ATK.NSR.NSFourierBase ATK.NSR.NSPicard ATK.NSR.NSMild ATK.NSR.NSSuave ATK.NSR.NSTempo
+  ATK.NSR.NSSimetria ATK.NSR.NSFisico ATK.NSR.NSEnergia ATK.NSR.NSEstimativas
 
 /-! ### Pesos -/
 
@@ -766,54 +767,54 @@ theorem T3_le {ν : ℝ} (hν : 0 < ν) :
 
 end
 
-end ATK.NSAltaOrdem
+end ATK.NSR.NSAltaOrdem
 
-#print axioms ATK.NSAltaOrdem.w_sq
-#print axioms ATK.NSAltaOrdem.w_inv_mul_w_sq
-#print axioms ATK.NSAltaOrdem.wsq_mul_le
-#print axioms ATK.NSAltaOrdem.J_nonneg
-#print axioms ATK.NSAltaOrdem.BoaW.integrable_J
-#print axioms ATK.NSAltaOrdem.BoaW.wsq_re_inner_bound
-#print axioms ATK.NSAltaOrdem.BoaW.continuous_wsq_re_inner
-#print axioms ATK.NSAltaOrdem.continuous_D
-#print axioms ATK.NSAltaOrdem.continuous_J
-#print axioms ATK.NSAltaOrdem.J_sub_eq
-#print axioms ATK.NSAltaOrdem.hasDerivAt_J
-#print axioms ATK.NSAltaOrdem.gronwall
-#print axioms ATK.NSAltaOrdem.Rapida.mansa
-#print axioms ATK.NSAltaOrdem.Rapida.integrable
-#print axioms ATK.NSAltaOrdem.Rapida.C_nonneg
-#print axioms ATK.NSAltaOrdem.Rapida.mul_w
-#print axioms ATK.NSAltaOrdem.Rapida.norm_mul
-#print axioms ATK.NSAltaOrdem.Rapida.of_norm
-#print axioms ATK.NSAltaOrdem.BoaW.rapida
-#print axioms ATK.NSAltaOrdem.cv_eq_convolution
-#print axioms ATK.NSAltaOrdem.Rapida.integrable_cv_integrand
-#print axioms ATK.NSAltaOrdem.Rapida.cv
-#print axioms ATK.NSAltaOrdem.integral_mul_cv
-#print axioms ATK.NSAltaOrdem.w_mul_cv_le
-#print axioms ATK.NSAltaOrdem.norm_Nl_le_cv
-#print axioms ATK.NSAltaOrdem.Tn_nonneg
-#print axioms ATK.NSAltaOrdem.BoaW.integrable_wsq_mul_norm
-#print axioms ATK.NSAltaOrdem.dissip_le
-#print axioms ATK.NSAltaOrdem.D_le
-#print axioms ATK.NSAltaOrdem.S3_nonneg
-#print axioms ATK.NSAltaOrdem.Rapida.mul
-#print axioms ATK.NSAltaOrdem.Tn_le
-#print axioms ATK.NSAltaOrdem.w_zero
-#print axioms ATK.NSAltaOrdem.integral_wA_sq
-#print axioms ATK.NSAltaOrdem.integral_wP_sq_le
-#print axioms ATK.NSAltaOrdem.integral_P_sq_le
-#print axioms ATK.NSAltaOrdem.integral_sq_le_I4
-#print axioms ATK.NSAltaOrdem.L0_sq_le
-#print axioms ATK.NSAltaOrdem.L1_sq_le
-#print axioms ATK.NSAltaOrdem.L0_pow8_le
-#print axioms ATK.NSAltaOrdem.L1w_pow8_le
-#print axioms ATK.NSAltaOrdem.ep_pos
-#print axioms ATK.NSAltaOrdem.K1_nonneg
-#print axioms ATK.NSAltaOrdem.K2_nonneg
-#print axioms ATK.NSAltaOrdem.K2b_nonneg
-#print axioms ATK.NSAltaOrdem.K3_nonneg
-#print axioms ATK.NSAltaOrdem.T1_le
-#print axioms ATK.NSAltaOrdem.T2_le
-#print axioms ATK.NSAltaOrdem.T3_le
+#print axioms ATK.NSR.NSAltaOrdem.w_sq
+#print axioms ATK.NSR.NSAltaOrdem.w_inv_mul_w_sq
+#print axioms ATK.NSR.NSAltaOrdem.wsq_mul_le
+#print axioms ATK.NSR.NSAltaOrdem.J_nonneg
+#print axioms ATK.NSR.NSAltaOrdem.BoaW.integrable_J
+#print axioms ATK.NSR.NSAltaOrdem.BoaW.wsq_re_inner_bound
+#print axioms ATK.NSR.NSAltaOrdem.BoaW.continuous_wsq_re_inner
+#print axioms ATK.NSR.NSAltaOrdem.continuous_D
+#print axioms ATK.NSR.NSAltaOrdem.continuous_J
+#print axioms ATK.NSR.NSAltaOrdem.J_sub_eq
+#print axioms ATK.NSR.NSAltaOrdem.hasDerivAt_J
+#print axioms ATK.NSR.NSAltaOrdem.gronwall
+#print axioms ATK.NSR.NSAltaOrdem.Rapida.mansa
+#print axioms ATK.NSR.NSAltaOrdem.Rapida.integrable
+#print axioms ATK.NSR.NSAltaOrdem.Rapida.C_nonneg
+#print axioms ATK.NSR.NSAltaOrdem.Rapida.mul_w
+#print axioms ATK.NSR.NSAltaOrdem.Rapida.norm_mul
+#print axioms ATK.NSR.NSAltaOrdem.Rapida.of_norm
+#print axioms ATK.NSR.NSAltaOrdem.BoaW.rapida
+#print axioms ATK.NSR.NSAltaOrdem.cv_eq_convolution
+#print axioms ATK.NSR.NSAltaOrdem.Rapida.integrable_cv_integrand
+#print axioms ATK.NSR.NSAltaOrdem.Rapida.cv
+#print axioms ATK.NSR.NSAltaOrdem.integral_mul_cv
+#print axioms ATK.NSR.NSAltaOrdem.w_mul_cv_le
+#print axioms ATK.NSR.NSAltaOrdem.norm_Nl_le_cv
+#print axioms ATK.NSR.NSAltaOrdem.Tn_nonneg
+#print axioms ATK.NSR.NSAltaOrdem.BoaW.integrable_wsq_mul_norm
+#print axioms ATK.NSR.NSAltaOrdem.dissip_le
+#print axioms ATK.NSR.NSAltaOrdem.D_le
+#print axioms ATK.NSR.NSAltaOrdem.S3_nonneg
+#print axioms ATK.NSR.NSAltaOrdem.Rapida.mul
+#print axioms ATK.NSR.NSAltaOrdem.Tn_le
+#print axioms ATK.NSR.NSAltaOrdem.w_zero
+#print axioms ATK.NSR.NSAltaOrdem.integral_wA_sq
+#print axioms ATK.NSR.NSAltaOrdem.integral_wP_sq_le
+#print axioms ATK.NSR.NSAltaOrdem.integral_P_sq_le
+#print axioms ATK.NSR.NSAltaOrdem.integral_sq_le_I4
+#print axioms ATK.NSR.NSAltaOrdem.L0_sq_le
+#print axioms ATK.NSR.NSAltaOrdem.L1_sq_le
+#print axioms ATK.NSR.NSAltaOrdem.L0_pow8_le
+#print axioms ATK.NSR.NSAltaOrdem.L1w_pow8_le
+#print axioms ATK.NSR.NSAltaOrdem.ep_pos
+#print axioms ATK.NSR.NSAltaOrdem.K1_nonneg
+#print axioms ATK.NSR.NSAltaOrdem.K2_nonneg
+#print axioms ATK.NSR.NSAltaOrdem.K2b_nonneg
+#print axioms ATK.NSR.NSAltaOrdem.K3_nonneg
+#print axioms ATK.NSR.NSAltaOrdem.T1_le
+#print axioms ATK.NSR.NSAltaOrdem.T2_le
+#print axioms ATK.NSR.NSAltaOrdem.T3_le

@@ -1,4 +1,5 @@
-import ATK.NSIdent
+-- Linhagem NSR: versão de origin/atk/rh-rho-independent (consolidação #258), namespace renomeado para não colidir com o main.
+import ATK.NSR.NSIdent
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 
 /-!
@@ -24,9 +25,9 @@ pesos `w₁ = 1 + ‖ξ‖` e a integrabilidade de `w₄⁻¹` em `ℝ³`.
 open MeasureTheory Filter Set ComplexConjugate
 open scoped InnerProductSpace Real
 
-namespace ATK.NSTrilinear
+namespace ATK.NSR.NSTrilinear
 
-open ATK.LigacaoNS ATK.NSFourierBase ATK.NSSuave ATK.NSL2 ATK.NSSimetria
+open ATK.LigacaoNS ATK.NSR.NSFourierBase ATK.NSR.NSSuave ATK.NSR.NSL2 ATK.NSR.NSSimetria
 
 /-! ### Integrais no produto `ℝ³ × ℝ³` -/
 
@@ -264,7 +265,7 @@ theorem integrable_Nl_L2 {f g : E3 → C3} (hf : MemLp f 2) (hg : MemLp g 2) (ξ
 theorem measurable_Nl {f g : E3 → C3} (hf : Measurable f) (hg : Measurable g) :
     Measurable (Nl f g) := by
   have hm : StronglyMeasurable fun p : E3 × E3 => ⟪cpx p.1, f p.2⟫_ℂ • g (p.1 - p.2) :=
-    ((Measurable.inner (𝕜 := ℂ) (ATK.NSPicard.continuous_cpx.measurable.comp measurable_fst)
+    ((Measurable.inner (𝕜 := ℂ) (ATK.NSR.NSPicard.continuous_cpx.measurable.comp measurable_fst)
       (hf.comp measurable_snd)).smul (hg.comp (measurable_fst.sub measurable_snd))).stronglyMeasurable
   have h : Measurable fun ξ => ∫ η, ⟪cpx ξ, f η⟫_ℂ • g (ξ - η) :=
     (hm.integral_prod_right' (ν := (volume : Measure E3))).measurable
@@ -326,12 +327,12 @@ theorem integral_Ftri2_eq_zero {b d : E3 → C3} (hdh : Herm d) (η : E3)
   set G : E3 → ℂ := fun p => ⟪cpx p, b η⟫_ℂ * ⟪d (p + η), d p⟫_ℂ with hG
   have h1 : ∀ ξ, Ftri2 b d (ξ, η) = G (ξ - η) := by
     intro ξ
-    simp only [Ftri2, hG, sub_add_cancel, ATK.NSEnergia.cpx_sub, inner_sub_left, hbη, sub_zero]
+    simp only [Ftri2, hG, sub_add_cancel, ATK.NSR.NSEnergia.cpx_sub, inner_sub_left, hbη, sub_zero]
   have h2 : ∀ ξ, G (-ξ) = -Ftri2 b d (ξ, η) := by
     intro ξ
     have e1 : -ξ + η = -(ξ - η) := by abel
     simp only [hG, Ftri2, cpx_neg, inner_neg_left]
-    rw [e1, hdh, hdh ξ, ATK.NSEnergia.inner_cj3_cj3]
+    rw [e1, hdh, hdh ξ, ATK.NSR.NSEnergia.inner_cj3_cj3]
     ring
   have h3 : ∫ ξ, Ftri2 b d (ξ, η) = -∫ ξ, Ftri2 b d (ξ, η) := by
     calc ∫ ξ, Ftri2 b d (ξ, η) = ∫ ξ, G (ξ - η) := integral_congr_ae (Eventually.of_forall h1)
@@ -356,7 +357,7 @@ theorem integral_inner_Nl_cancel {b d : E3 → C3} (hbm : Measurable b) (hdm : M
     ∫ ξ, ⟪d ξ, Nl b d ξ⟫_ℂ = 0 := by
   have hF : Integrable (Ftri2 b d) (volume.prod volume) := by
     refine hint.mono' ?_ (Eventually.of_forall fun p => ?_)
-    · exact ((Measurable.inner (𝕜 := ℂ) (ATK.NSPicard.continuous_cpx.measurable.comp measurable_fst)
+    · exact ((Measurable.inner (𝕜 := ℂ) (ATK.NSR.NSPicard.continuous_cpx.measurable.comp measurable_fst)
         (hbm.comp measurable_snd)).mul (Measurable.inner (𝕜 := ℂ) (hdm.comp measurable_fst)
           (hdm.comp (measurable_fst.sub measurable_snd)))).aestronglyMeasurable
     · unfold Ftri2 Psi
@@ -459,7 +460,7 @@ theorem norm_integral_inner_Nl_le {d f : E3 → C3} (hdm : Measurable d) (hd : M
         (integral_mono_of_nonneg (Eventually.of_forall fun _ => norm_nonneg _) (hrow ξ)
           (Eventually.of_forall fun η => ?_))) (by positivity)
       have e1 : ⟪cpx ξ, d η⟫_ℂ = ⟪cpx (ξ - η), d η⟫_ℂ := by
-        rw [ATK.NSEnergia.cpx_sub, inner_sub_left, hdd η, sub_zero]
+        rw [ATK.NSR.NSEnergia.cpx_sub, inner_sub_left, hdd η, sub_zero]
       dsimp only
       rw [norm_smul, e1]
       calc ‖⟪cpx (ξ - η), d η⟫_ℂ‖ * ‖f (ξ - η)‖ ≤ (‖ξ - η‖ * ‖d η‖) * (A * (w 5 (ξ - η))⁻¹) :=
@@ -467,7 +468,7 @@ theorem norm_integral_inner_Nl_le {d f : E3 → C3} (hdm : Measurable d) (hd : M
         _ = ‖d η‖ * (A * (‖ξ - η‖ * (w 5 (ξ - η))⁻¹)) := by ring
         _ ≤ ‖d η‖ * (A * k (ξ - η)) := by
             gcongr
-            exact ATK.NSEnergia.norm_mul_w5_le _
+            exact ATK.NSR.NSEnergia.norm_mul_w5_le _
     calc ‖⟪d ξ, Nl d f ξ⟫_ℂ‖ ≤ ‖d ξ‖ * ‖Nl d f ξ‖ := norm_inner_le_norm _ _
       _ ≤ ‖d ξ‖ * (2 * π * ∫ η, ‖d η‖ * (A * k (ξ - η))) :=
           mul_le_mul_of_nonneg_left hN (norm_nonneg _)
@@ -537,12 +538,12 @@ theorem H1_sub {f g : E3 → C3} (hfm : Measurable f) (hgm : Measurable g) (hf :
 
 /-- `φ(ξ) = 2 Re⟪(f − g)(ξ), −P(ξ)(N(f, f) − N(g, g))(ξ)⟫`. -/
 noncomputable def phiE (f g : E3 → C3) (ξ : E3) : ℝ :=
-  2 * (⟪f ξ - g ξ, -ATK.NSFourierBase.lp ξ (Nl f f ξ - Nl g g ξ)⟫_ℂ).re
+  2 * (⟪f ξ - g ξ, -ATK.NSR.NSFourierBase.lp ξ (Nl f f ξ - Nl g g ξ)⟫_ℂ).re
 
 theorem measurable_phiE {f g : E3 → C3} (hfm : Measurable f) (hgm : Measurable g) :
     Measurable (phiE f g) := by
-  have h1 : Measurable fun ξ => ATK.NSFourierBase.lp ξ (Nl f f ξ - Nl g g ξ) :=
-    ATK.NSIdent.measurable_lp.comp
+  have h1 : Measurable fun ξ => ATK.NSR.NSFourierBase.lp ξ (Nl f f ξ - Nl g g ξ) :=
+    ATK.NSR.NSIdent.measurable_lp.comp
       (measurable_id.prodMk ((measurable_Nl hfm hfm).sub (measurable_Nl hgm hgm)))
   unfold phiE
   exact measurable_const.mul (Complex.measurable_re.comp
@@ -557,7 +558,7 @@ theorem phiE_props {f g : E3 → C3} (hfm : Measurable f) (hgm : Measurable g) {
     Integrable (phiE f g) ∧
       ∫ ξ, ‖phiE f g ξ‖ ≤ 2 * π * (2 * I4 * nH1 (f - g) + nH1 f ^ 2 + nH1 g ^ 2) ∧
       ∫ ξ, phiE f g ξ ≤ 4 * π * (A * I4 * ∫ ξ, ‖f ξ - g ξ‖ ^ 2) := by
-  have hf2 : MemLp f 2 := ATK.NSPlancherel.memLp_two_of_bound hfm.aestronglyMeasurable
+  have hf2 : MemLp f 2 := ATK.NSR.NSPlancherel.memLp_two_of_bound hfm.aestronglyMeasurable
     (fun ζ => (hA ζ).trans (mul_le_mul_of_nonneg_left (w_inv_anti (by norm_num) ζ) hA0))
   have hfH : H1 f := (H1_of_bound hfm hA).1
   have hdm : Measurable (f - g) := hfm.sub hgm
@@ -577,15 +578,15 @@ theorem phiE_props {f g : E3 → C3} (hfm : Measurable f) (hgm : Measurable g) {
     intro ξ
     have h1 := norm_mul_Nl_le (d := f - g) hf2 hf2 ξ
     have h2 := norm_mul_Nl_le (d := f - g) hg hg ξ
-    have h3 : ‖⟪f ξ - g ξ, -ATK.NSFourierBase.lp ξ (Nl f f ξ - Nl g g ξ)⟫_ℂ‖ ≤
+    have h3 : ‖⟪f ξ - g ξ, -ATK.NSR.NSFourierBase.lp ξ (Nl f f ξ - Nl g g ξ)⟫_ℂ‖ ≤
         ‖(f - g) ξ‖ * (‖Nl f f ξ‖ + ‖Nl g g ξ‖) := by
       refine (norm_inner_le_norm (𝕜 := ℂ) _ _).trans ?_
       rw [norm_neg]
       exact mul_le_mul_of_nonneg_left ((norm_lp_le _ _).trans (norm_sub_le _ _)) (norm_nonneg _)
     unfold phiE
     rw [Real.norm_eq_abs, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
-    calc 2 * |(⟪f ξ - g ξ, -ATK.NSFourierBase.lp ξ (Nl f f ξ - Nl g g ξ)⟫_ℂ).re|
-        ≤ 2 * ‖⟪f ξ - g ξ, -ATK.NSFourierBase.lp ξ (Nl f f ξ - Nl g g ξ)⟫_ℂ‖ :=
+    calc 2 * |(⟪f ξ - g ξ, -ATK.NSR.NSFourierBase.lp ξ (Nl f f ξ - Nl g g ξ)⟫_ℂ).re|
+        ≤ 2 * ‖⟪f ξ - g ξ, -ATK.NSR.NSFourierBase.lp ξ (Nl f f ξ - Nl g g ξ)⟫_ℂ‖ :=
           mul_le_mul_of_nonneg_left (Complex.abs_re_le_norm _) (by norm_num)
       _ ≤ 2 * (‖(f - g) ξ‖ * ‖Nl f f ξ‖ + ‖(f - g) ξ‖ * ‖Nl g g ξ‖) := by
           rw [← mul_add]; exact mul_le_mul_of_nonneg_left h3 (by norm_num)
@@ -620,7 +621,7 @@ theorem phiE_props {f g : E3 → C3} (hfm : Measurable f) (hgm : Measurable g) {
       intro ξ
       have hdξ : ⟪cpx ξ, f ξ - g ξ⟫_ℂ = 0 := hdd ξ
       unfold phiE
-      rw [inner_neg_right, ATK.NSEnergia.inner_lp_of_div hdξ, Nl_split hf2 hg, inner_add_right]
+      rw [inner_neg_right, ATK.NSR.NSEnergia.inner_lp_of_div hdξ, Nl_split hf2 hg, inner_add_right]
       simp only [Complex.neg_re, RCLike.re_to_complex, Pi.sub_apply]
       ring
     have hXY : Integrable fun ξ => ⟪(f - g) ξ, Nl (f - g) f ξ⟫_ℂ +
@@ -633,36 +634,36 @@ theorem phiE_props {f g : E3 → C3} (hfm : Measurable f) (hgm : Measurable g) {
     rw [h3] at hXb
     nlinarith [hXb, h1, h2]
 
-end ATK.NSTrilinear
+end ATK.NSR.NSTrilinear
 
-#print axioms ATK.NSTrilinear.integrable_fst_mul_sub
-#print axioms ATK.NSTrilinear.integral_fst_mul_sub
-#print axioms ATK.NSTrilinear.integrable_snd_mul_sub
-#print axioms ATK.NSTrilinear.integral_snd_mul_sub
-#print axioms ATK.NSTrilinear.w1_inv_pow4
-#print axioms ATK.NSTrilinear.measurable_w_inv
-#print axioms ATK.NSTrilinear.tri_pt
-#print axioms ATK.NSTrilinear.tri_bound
-#print axioms ATK.NSTrilinear.nH1_nonneg
-#print axioms ATK.NSTrilinear.Psi_nonneg
-#print axioms ATK.NSTrilinear.measurable_Psi
-#print axioms ATK.NSTrilinear.integrable_Psi
-#print axioms ATK.NSTrilinear.aesm_sub_left
-#print axioms ATK.NSTrilinear.integrable_Nl_L2
-#print axioms ATK.NSTrilinear.measurable_Nl
-#print axioms ATK.NSTrilinear.Nl_split
-#print axioms ATK.NSTrilinear.norm_Nl_le_L2
-#print axioms ATK.NSTrilinear.integral_Psi_right
-#print axioms ATK.NSTrilinear.norm_mul_Nl_le
-#print axioms ATK.NSTrilinear.norm_inner_Nl_le
-#print axioms ATK.NSTrilinear.integrable_inner_Nl
-#print axioms ATK.NSTrilinear.integral_Ftri2_eq_zero
-#print axioms ATK.NSTrilinear.inner_Nl_eq
-#print axioms ATK.NSTrilinear.integral_inner_Nl_cancel
-#print axioms ATK.NSTrilinear.w4_inv_le_one
-#print axioms ATK.NSTrilinear.norm_integral_inner_Nl_le
-#print axioms ATK.NSTrilinear.measurable_w
-#print axioms ATK.NSTrilinear.H1_of_bound
-#print axioms ATK.NSTrilinear.H1_sub
-#print axioms ATK.NSTrilinear.measurable_phiE
-#print axioms ATK.NSTrilinear.phiE_props
+#print axioms ATK.NSR.NSTrilinear.integrable_fst_mul_sub
+#print axioms ATK.NSR.NSTrilinear.integral_fst_mul_sub
+#print axioms ATK.NSR.NSTrilinear.integrable_snd_mul_sub
+#print axioms ATK.NSR.NSTrilinear.integral_snd_mul_sub
+#print axioms ATK.NSR.NSTrilinear.w1_inv_pow4
+#print axioms ATK.NSR.NSTrilinear.measurable_w_inv
+#print axioms ATK.NSR.NSTrilinear.tri_pt
+#print axioms ATK.NSR.NSTrilinear.tri_bound
+#print axioms ATK.NSR.NSTrilinear.nH1_nonneg
+#print axioms ATK.NSR.NSTrilinear.Psi_nonneg
+#print axioms ATK.NSR.NSTrilinear.measurable_Psi
+#print axioms ATK.NSR.NSTrilinear.integrable_Psi
+#print axioms ATK.NSR.NSTrilinear.aesm_sub_left
+#print axioms ATK.NSR.NSTrilinear.integrable_Nl_L2
+#print axioms ATK.NSR.NSTrilinear.measurable_Nl
+#print axioms ATK.NSR.NSTrilinear.Nl_split
+#print axioms ATK.NSR.NSTrilinear.norm_Nl_le_L2
+#print axioms ATK.NSR.NSTrilinear.integral_Psi_right
+#print axioms ATK.NSR.NSTrilinear.norm_mul_Nl_le
+#print axioms ATK.NSR.NSTrilinear.norm_inner_Nl_le
+#print axioms ATK.NSR.NSTrilinear.integrable_inner_Nl
+#print axioms ATK.NSR.NSTrilinear.integral_Ftri2_eq_zero
+#print axioms ATK.NSR.NSTrilinear.inner_Nl_eq
+#print axioms ATK.NSR.NSTrilinear.integral_inner_Nl_cancel
+#print axioms ATK.NSR.NSTrilinear.w4_inv_le_one
+#print axioms ATK.NSR.NSTrilinear.norm_integral_inner_Nl_le
+#print axioms ATK.NSR.NSTrilinear.measurable_w
+#print axioms ATK.NSR.NSTrilinear.H1_of_bound
+#print axioms ATK.NSR.NSTrilinear.H1_sub
+#print axioms ATK.NSR.NSTrilinear.measurable_phiE
+#print axioms ATK.NSR.NSTrilinear.phiE_props
