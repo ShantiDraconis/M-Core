@@ -199,6 +199,14 @@
           "declaration": "IsEmpty ZeroFora"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "RH_LOCAL",
+          "LOG_RATIO"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -252,6 +260,13 @@
           "declaration": "ExclusaoResidualDescida"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "MONOMIAL"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -325,6 +340,13 @@
           "declaration": "criterio"
         },
         "classification": "BRIDGE_REPRODUCED_ISOLATED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "LOG_RATIO"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -691,6 +713,13 @@
           "declaration": "EnstrophyAPrioriBound"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "LOG_RATIO"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -744,6 +773,13 @@
           "declaration": "SATNotInP"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "MONOMIAL"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -787,6 +823,13 @@
           "declaration": "Modularidade"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "BSD_LOCAL"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -854,6 +897,11 @@
           "declaration": "MordellWeil"
         },
         "classification": "BRIDGE_REPRODUCED_ISOLATED"
+      },
+      "preserved_limit_calculus": {
+        "references": [],
+        "status": "NO_DEMONSTRATED_TRANSFER",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -907,6 +955,13 @@
           "declaration": "GrossZagierKolyvagin"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "BSD_LOCAL"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -960,6 +1015,13 @@
           "declaration": "RankOpen"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "BSD_LOCAL"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -1013,6 +1075,13 @@
           "declaration": "RefinedOpen"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "BSD_LOCAL"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -1066,6 +1135,11 @@
           "declaration": "KnownCases"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [],
+        "status": "NO_DEMONSTRATED_TRANSFER",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -1119,6 +1193,11 @@
           "declaration": "MiddleCodimension"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [],
+        "status": "NO_DEMONSTRATED_TRANSFER",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -1172,6 +1251,11 @@
           "declaration": "OSReconstruction"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [],
+        "status": "NO_DEMONSTRATED_TRANSFER",
+        "terminal_status_unchanged": true
       }
     },
     {
@@ -1225,6 +1309,13 @@
           "declaration": "ConstructiveYM4D"
         },
         "classification": "PROOF_REQUIRED"
+      },
+      "preserved_limit_calculus": {
+        "references": [
+          "EXPONENTIAL"
+        ],
+        "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
+        "terminal_status_unchanged": true
       }
     }
   ],
@@ -1477,5 +1568,88 @@
       ],
       "scope": "Auxiliary and conditional composition only; universal temporal budget remains unproved."
     }
+  },
+  "preserved_limit_calculus_20261222": {
+    "status": "ANALYTIC_AUXILIARY_NOT_KERNEL_CHECKED",
+    "terminal_certified": 0,
+    "results": {
+      "MONOMIAL": {
+        "statement": "H=1+(xD)^2; H^n(x^a)=(1+a^2)^n x^a for x>0, real a, natural n",
+        "normalization": "H^n(x^a)/(1+a^2)^n=x^a",
+        "quotient_limit": "A/B*x^(a-b); zero if a>b, A/B if a=b, signed infinity if a<b; A,B nonzero",
+        "examples": [
+          "1/6",
+          "3/7",
+          "0",
+          "+infinity",
+          "0",
+          "3",
+          "1",
+          "exp(6)",
+          "1"
+        ],
+        "example_scope": "Values from distinct illustrative limits, not universal terminal parameters"
+      },
+      "LOG_RATIO": {
+        "statement": "For positive C1 f,g, Q=f/g, J=integral from x0 to x of (f'/f-g'/g), Q=Q(x0)*exp(J)",
+        "limits": {
+          "negative_infinity": "0",
+          "positive_infinity": "+infinity",
+          "finite_c": "Q(x0)*exp(c)"
+        }
+      },
+      "RH_LOCAL": {
+        "statement": "For analytic xi(s)=(s-rho)^m h(s), h(rho)!=0, E=(s-rho)D, limit E^n xi/xi=m^n and limit (1+E^2)^n xi/xi=(1+m^2)^n",
+        "multiplicity_examples": [
+          {
+            "m": 1,
+            "values": [
+              "2",
+              "4",
+              "8",
+              "1024"
+            ]
+          },
+          {
+            "m": 2,
+            "values": [
+              "5",
+              "25",
+              "125",
+              "9765625"
+            ]
+          },
+          {
+            "m": 3,
+            "values": [
+              "10",
+              "100",
+              "1000",
+              "10000000000"
+            ]
+          },
+          {
+            "m": 4,
+            "values": [
+              "17",
+              "289",
+              "4913",
+              "2015993900449"
+            ]
+          }
+        ],
+        "proof": "Taylor expansion: E acts diagonally on powers of s-rho; leading coefficient multiplied by m^n or (1+m^2)^n. Divide by original leading term.",
+        "blocker": "Does not locate zeros or establish concrete DN convergence."
+      },
+      "BSD_LOCAL": {
+        "statement": "For analytic nonzero L near 1 with order r, limit (s-1)L'/L=r; leading coefficient=L^(r)(1)/r!",
+        "blocker": "No arithmetic rank equality or refined arithmetic coefficient established."
+      },
+      "EXPONENTIAL": {
+        "statement": "For p>0, T=x^(p+1)D, T^n exp(±a/x^p)=(∓ap)^n exp(±a/x^p)",
+        "blocker": "Does not establish exponential clustering for genuine Yang-Mills theory."
+      }
+    },
+    "policy": "No terminal proof or certification inferred from these identities; existing evidence and statuses preserved."
   }
 }
