@@ -36,7 +36,7 @@ theorem equilibrium_exact (x w : ℝ) (h : x+w=1) :
     have hz : (x-w)^2=0 := by
       nlinarith [congrArg (fun z : ℝ => z^2) h]
     have hz' : x-w=0 := by
-      exact pow_eq_zero hz
+      exact (pow_eq_zero_iff two_ne_zero).mp hz
     linarith
   · intro he
     have hx : x=1/2 := by linarith
