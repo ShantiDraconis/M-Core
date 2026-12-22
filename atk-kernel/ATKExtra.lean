@@ -13,7 +13,9 @@ import ATK.BSDLocalFactors
 import ATK.BSDLocalPowerSeries
 import ATK.BSDRankUnconditionalBridge
 import ATK.BSDUniversalCoefficientBound
+import ATK.BealCaixasReflexao
 import ATK.BealCrossSieve
+import ATK.BealUniforme
 import ATK.CertificateCompatibility
 import ATK.CertificateIntegration
 import ATK.CertifiedPromotion
@@ -36,6 +38,7 @@ import ATK.DeclarationRegistry
 import ATK.DependencyClosure
 import ATK.DependencyRanking
 import ATK.DirectConvergence
+import ATK.ElosFortalecidos
 import ATK.EvidenciaCertificados
 import ATK.FinalCertificate
 import ATK.FinalRootClayBeal
@@ -68,6 +71,8 @@ import ATK.GeneratingLaws.LRQ
 import ATK.GeneratingLaws.Operations
 import ATK.GeneratingLaws.Operators
 import ATK.GeneratingLaws.ResidualWitnesses
+import ATK.HodgeAnalitico
+import ATK.HodgeCartas
 import ATK.Integrated.Closure
 import ATK.Integrated.Connections
 import ATK.Integrated.Foundations
@@ -87,6 +92,7 @@ import ATK.Intersections.NS_Hodge_Decomposition
 import ATK.Intersections.NS_YM_Contraction
 import ATK.Intersections.PNP_Beal_Discrete
 import ATK.Intersections.ResidualTransportLemmas
+import ATK.JanelasOrdemK
 import ATK.LCDU.Pointwise
 import ATK.LCDU.Tests
 import ATK.LCDUTerminalComposition
@@ -138,6 +144,7 @@ import ATK.ProducerPropagation
 import ATK.ProofTermRegistry
 import ATK.R01TerminalAudit
 import ATK.RHCaptureAlgebra
+import ATK.RHCD3Insuficiente
 import ATK.RHEnergyAlgebra
 import ATK.RHExternalBridge
 import ATK.RHThresholdGain
@@ -149,7 +156,6 @@ import ATK.ResidualModel
 import ATK.ResidualResolution
 import ATK.ResiduosExatos
 import ATK.SD001BSDResidualThreshold
-import ATK.SD001CompleteAudit
 import ATK.SD001DiscreteGap
 import ATK.SD001ExactParameters
 import ATK.SD001Geometry
@@ -184,5 +190,6 @@ import ATK.Veritas
 import ATK.VeritasWheel
 import ATK.YMFidelidade
 import ATK.YMFidelidadeTestemunhas
+import ATK.YMOsterwalderSchrader
 import ATK.YMPhysicalScale
 import ATK.ZeroDeviation

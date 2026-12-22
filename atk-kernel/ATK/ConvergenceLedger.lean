@@ -40,6 +40,9 @@ inductive ObState where
   | VERIFIED
   | CLOSED_MATH
   | CONVERGING
+  /-- Fechamento na camada FDE (decisão do titular, 21/12/2026). Não é `CLOSED_MATH`:
+  ver `ATK.FDEClosure.closed_fde_nao_decide`. -/
+  | CLOSED_FDE
   deriving DecidableEq, Repr
 
 /-- Lado de um fechamento. -/

@@ -7,7 +7,7 @@ Source: `ShantiDraconis/pi-border-primes`, branch `pi-digest-audit-107`, commit 
 path `formal/UniversalRuptureTensor.lean`, blob `2d1cb5ba85b803a54fc5702aa43cd44105d5ad69`.
 
 Namespace moved to `ATK.PiDigest.TURR`. Edits:
-* none (namespace only)
+* namespace only; `residual_zero` unfolds `residual` before `sub_eq_zero`, as in `RuptureClosureWitnesses`
 
 Candidate module: listed in `gate/candidates.txt`, not imported by `ATK.lean`. The statements are
 about finite digit words, `ZMod 10` or real sums; none of them implies a Millennium statement.
@@ -39,10 +39,11 @@ theorem residual_comp (x y z : Nat → Digit) (n : Nat) :
  ring
 theorem residual_zero (x y : Nat → Digit) (n : Nat) :
  residual x y n = 0 ↔ y n = x n := by
+ simp only [residual]
  exact sub_eq_zero
 theorem insertion_length (p q r : List Digit) :
  (p ++ q ++ r).length = p.length + q.length + r.length := by
- simp
+ simp only [List.length_append]
 #print axioms shift_comp
 #print axioms affine_comp
 #print axioms diff_affine

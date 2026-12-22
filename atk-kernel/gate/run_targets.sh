@@ -311,21 +311,24 @@ for step in "${STEPS[@]}"; do
       check_pin "individual pin changed"
     done ;;
     unified) prepare
-      for f in ConvergenceLedger UnifiedObligations FinalCertificate Coexistence RHEnergyAlgebra ZeroDeviation ResidualModel; do
+      for f in ConvergenceLedger UnifiedObligations FinalCertificate Coexistence RHEnergyAlgebra ZeroDeviation ResidualModel ObligationChains JointFunctionals MissingParameters FDEClosure ResidualFrontier Experiments/CoexistenceKernel BealCaixasReflexao RHCD3Insuficiente YMOsterwalderSchrader HodgeAnalitico HodgeCartas ElosFortalecidos JanelasOrdemK BealUniforme TerminalObligationAudit; do
+        n="${f//\//_}"; m="${f//\//.}"
         echo "UNIFIED_START $f source=$SRC"
-        lake build "ATK.$f" >"$OUT/$f.build" 2>&1 || { tail -60 "$OUT/$f.build"; fail "unified build failed: $f"; }
-        rc=0; lake env lean "ATK/$f.lean" >"$OUT/$f.audit" 2>&1 || rc=$?
-        cat "$OUT/$f.audit"
+        lake build "ATK.$m" >"$OUT/$n.build" 2>&1 || { tail -60 "$OUT/$n.build"; fail "unified build failed: $f"; }
+        rc=0; lake env lean "ATK/$f.lean" >"$OUT/$n.audit" 2>&1 || rc=$?
+        cat "$OUT/$n.audit"
         [ "$rc" -eq 0 ] || fail "unified elaboration failed: $f"
-        awk '/^#print axioms / {print $3}' "ATK/$f.lean" >"$OUT/$f.expected"
-        if [ -s "$OUT/$f.expected" ]; then
-          python3 gate/check_gate.py "$OUT/$f.audit" "$OUT/$f.expected" | tee "$OUT/$f.check" || fail "unified axiom audit failed: $f"
+        awk '/^#print axioms / {print $3}' "ATK/$f.lean" >"$OUT/$n.expected"
+        if [ -s "$OUT/$n.expected" ]; then
+          python3 gate/check_gate.py "$OUT/$n.audit" "$OUT/$n.expected" | tee "$OUT/$n.check" || fail "unified axiom audit failed: $f"
         fi
         check_pin "unified pin changed"
         echo "UNIFIED_PASS $f"
       done
       lake env lean scripts/CrossMap.lean >"$OUT/CROSS_MAP_PROVA_REFUTACAO.json" 2>"$OUT/crossmap.err" || fail "cross map failed"
       cat "$OUT/CROSS_MAP_PROVA_REFUTACAO.json"
+      lake env lean scripts/ChainGraph.lean >"$OUT/CHAIN_GRAPH.json" 2>"$OUT/chaingraph.err" || fail "chain graph failed"
+      cat "$OUT/CHAIN_GRAPH.json"
       echo UNIFIED_GATE_PASS ;;
     candidates) candidates ;;
     delta) prepare
