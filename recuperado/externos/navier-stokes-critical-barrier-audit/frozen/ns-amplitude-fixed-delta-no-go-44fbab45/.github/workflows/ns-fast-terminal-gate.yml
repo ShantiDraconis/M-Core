@@ -1,0 +1,81 @@
+name: NS Fast Terminal Gate
+
+on:
+  push:
+    branches:
+      - open-math/ns-final-empty
+    paths:
+      - 'open-math/navier-stokes/claim/G1ProducerFastPath.lean'
+      - 'open-math/navier-stokes/claim/OpenMathCoreToG1Producer.lean'
+      - 'open-math/navier-stokes/claim/ProofProducer.lean'
+      - 'open-math/navier-stokes/claim/RefutationProducer.lean'
+      - 'open-math/navier-stokes/claim/FinalRootAssembler.lean'
+      - 'open-math/navier-stokes/claim/DualLaneTerminal.lean'
+      - '.github/workflows/ns-fast-terminal-gate.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ns-fast-terminal-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  fast-terminal-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Resolve dependencies
+        working-directory: formal/lean
+        run: lake update
+
+      - name: Compile live terminals
+        working-directory: formal/lean
+        run: |
+          set -euo pipefail
+          lake env lean ../../open-math/navier-stokes/claim/G1ProducerFastPath.lean 2>&1 | tee ns-g1-fastpath.log
+          lake env lean ../../open-math/navier-stokes/claim/OpenMathCoreToG1Producer.lean 2>&1 | tee ns-openmath-g1-adapter.log
+          lake env lean ../../open-math/navier-stokes/claim/ProofProducer.lean 2>&1 | tee ns-proof-producer.log
+          lake env lean ../../open-math/navier-stokes/claim/RefutationProducer.lean 2>&1 | tee ns-refutation-producer.log
+          lake env lean ../../open-math/navier-stokes/claim/FinalRootAssembler.lean 2>&1 | tee ns-final-root-assembler.log
+          lake env lean ../../open-math/navier-stokes/claim/DualLaneTerminal.lean 2>&1 | tee ns-dual-lane-terminal.log
+
+      - name: Proof escape scan
+        run: |
+          set -euo pipefail
+          files="open-math/navier-stokes/claim/G1ProducerFastPath.lean open-math/navier-stokes/claim/OpenMathCoreToG1Producer.lean open-math/navier-stokes/claim/ProofProducer.lean open-math/navier-stokes/claim/RefutationProducer.lean open-math/navier-stokes/claim/FinalRootAssembler.lean open-math/navier-stokes/claim/DualLaneTerminal.lean"
+          if grep -nE '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' $files; then exit 1; fi
+          if grep -nE '^[[:space:]]*(axiom|constant|constants)[[:space:]]' $files; then exit 1; fi
+
+      - name: Axiom footprint
+        working-directory: formal/lean
+        run: |
+          set -euo pipefail
+          if grep -F 'sorryAx' ns-g1-fastpath.log ns-openmath-g1-adapter.log ns-proof-producer.log ns-refutation-producer.log ns-final-root-assembler.log ns-dual-lane-terminal.log; then exit 1; fi
+          echo "FAST_AXIOM_POLICY=GREEN"
+
+      - name: Fail-closed status
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path("open-math/navier-stokes/claim/DUAL_LANE_STATUS.json").read_text())
+          r=json.loads(Path("open-math/navier-stokes/claim/FINAL_ROOT.json").read_text())
+          c=json.loads(Path("open-math/navier-stokes/claim/EXTERNAL_CERTIFICATE.json").read_text())
+          if not s["claims"]["proof_lane_habitability_proved"] and not s["claims"]["refutation_lane_exclusion_proved"]:
+              assert r["root"] is None
+              assert c["clay_problem_solved"] is False
+          print("FAST_SCOPE_LOCK=GREEN")
+          PY
+
+      - name: Fast marker
+        run: |
+          echo "NS_FAST_TERMINAL_GATE=GREEN"
+          echo "NEXT=FULL_GATE_ONLY_ON_PROMOTION"

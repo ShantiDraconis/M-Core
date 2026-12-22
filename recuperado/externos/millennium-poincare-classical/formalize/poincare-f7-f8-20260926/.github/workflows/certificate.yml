@@ -1,0 +1,22 @@
+name: certificate
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  poincare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: Source hygiene
+        run: |
+          set -euo pipefail
+          if grep -R -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          if grep -R -n -E '^[[:space:]]*(@\[[^]]*\][[:space:]]*)?(axiom|constant|constants)[[:space:]]' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+      - name: Build Poincare ATK
+        run: lake build PoincareATK
+      - name: Axiom audit
+        run: |
+          printf 'import PoincareATK\n#print axioms PoincareATK.PoincareGeometry.poincare_classification\n#print axioms PoincareATK.PoincareGeometry.poincare_ricci_extinction\n#print axioms PoincareATK.PoincareGeometry.openMathProducerPoincare_closes\n' > AxiomAudit.lean
+          lake env lean AxiomAudit.lean 2>&1 | tee AxiomAudit.log
+          if grep -E 'sorryAx' AxiomAudit.log; then exit 1; fi

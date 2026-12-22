@@ -1,0 +1,27 @@
+# Example CI configuration for a meta registry repository
+#
+# Copy this file to .github/workflows/ci.yml in a registry repository that needs
+# to validate files and notify other repositories on successful updates.
+#
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    uses: ShantiDraconis/universe-00-ci-templates/.github/workflows/meta-registry-template.yml@main
+    with:
+      registry_path: "."
+
+  notify:
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    uses: ShantiDraconis/universe-00-ci-templates/.github/workflows/cross-repo-notify-template.yml@main
+    with:
+      target_repo: "ShantiDraconis/universe-0-0"
+      event_type: "registry-updated"
+    secrets:
+      dispatch_token: ${{ secrets.DISPATCH_TOKEN }}

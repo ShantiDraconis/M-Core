@@ -1,0 +1,339 @@
+name: Meta Registry Template
+# Reusable workflow template for meta registry validation
+name: Meta Registry CI Template
+
+on:
+  workflow_call:
+    inputs:
+      yamllint_config:
+        description: "Optional path to .yamllint config file"
+        required: false
+        default: ""
+        type: string
+      check_links:
+        description: "Whether to check repository links via GitHub API (true/false)"
+        required: false
+        default: "false"
+        type: string
+
+jobs:
+  meta-registry:
+    runs-on: ubuntu-latest
+      registry_path:
+        description: 'Path to the registry configuration file'
+      registry_file:
+        description: 'Path to the registry JSON/YAML file'
+        required: false
+        default: 'registry.json'
+        type: string
+      validate_schema:
+        description: 'Whether to validate the registry schema'
+        required: false
+        default: true
+        type: boolean
+      generate_index:
+        description: 'Whether to generate an index file'
+        required: false
+        default: true
+        type: boolean
+      output_path:
+        description: 'Path for generated output files'
+        required: false
+        default: 'docs'
+        type: string
+    outputs:
+      registry_valid:
+        description: 'Whether the registry is valid'
+        value: ${{ jobs.validate.outputs.valid }}
+      total_entries:
+        description: 'Total number of entries in the registry'
+        value: ${{ jobs.validate.outputs.total_entries }}
+      schema_file:
+        description: 'Path to the JSON schema file for validation'
+        required: false
+        default: 'schema.json'
+        type: string
+      generate_docs:
+        description: 'Whether to generate documentation from registry'
+        required: false
+        default: false
+        type: boolean
+    outputs:
+      registry_hash:
+        description: 'Hash of the registry file for cache invalidation'
+        value: ${{ jobs.validate.outputs.registry_hash }}
+
+jobs:
+  validate:
+    name: Validate Meta Registry
+    runs-on: ubuntu-latest
+    outputs:
+      valid: ${{ steps.validate.outputs.valid }}
+      total_entries: ${{ steps.validate.outputs.total_entries }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install yamllint and python deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 python3-pip
+          pip install yamllint pyyaml
+
+      - name: Lint YAML files
+        run: |
+          if [ -n "${{ inputs.yamllint_config }}" ] && [ -f "${{ inputs.yamllint_config }}" ]; then
+            yamllint -c "${{ inputs.yamllint_config }}" .
+          else
+            yamllint .
+          fi
+
+      - name: (Optional) Check GitHub repo links in YAML
+        if: ${{ inputs.check_links == 'true' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - << 'EOF'
+          import os, yaml, requests, glob
+
+          token = os.environ.get("GITHUB_TOKEN", "")
+          headers = {"Authorization": f"token {token}"} if token else {}
+
+          def check_repo_exists(full_name):
+              url = f"https://api.github.com/repos/{full_name}"
+              r = requests.get(url, headers=headers)
+              return r.status_code == 200
+
+          yaml_files = glob.glob("**/*.yml", recursive=True) + glob.glob("**/*.yaml", recursive=True)
+          for path in yaml_files:
+              with open(path, "r", encoding="utf-8") as f:
+                  try:
+                      data = yaml.safe_load(f)
+                  except Exception as e:
+                      print(f"[WARN] Cannot parse {path}: {e}")
+                      continue
+
+                  def walk(x):
+                      if isinstance(x, dict):
+                          for k, v in x.items():
+                              check_str = "/" in v and " " not in v
+                              if isinstance(v, str) and check_str and not v.startswith("http"):
+                                  if check_repo_exists(v):
+                                      print(f"[OK] {v} exists (from {path})")
+                                  else:
+                                      print(f"[WARN] {v} not exist or not accessible (from {path})")
+                              else:
+                                  walk(v)
+                      elif isinstance(x, list):
+                          for i in x:
+                              walk(i)
+
+                  walk(data)
+          EOF
+      registry_hash: ${{ steps.hash.outputs.hash }}
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: |
+          npm install -g ajv-cli json-schema-to-markdown
+
+      - name: Validate registry schema
+        id: validate
+        if: ${{ inputs.validate_schema }}
+        run: |
+          if [ -f "${{ inputs.registry_path }}" ]; then
+            # Basic JSON validation
+            if jq empty "${{ inputs.registry_path }}" 2>/dev/null; then
+              echo "valid=true" >> $GITHUB_OUTPUT
+              ENTRIES=$(jq 'if type == "array" then length elif type == "object" and has("entries") then .entries | length else 1 end' "${{ inputs.registry_path }}")
+              echo "total_entries=${ENTRIES}" >> $GITHUB_OUTPUT
+              echo "✅ Registry is valid JSON with ${ENTRIES} entries"
+            else
+              echo "valid=false" >> $GITHUB_OUTPUT
+              echo "total_entries=0" >> $GITHUB_OUTPUT
+              echo "❌ Registry is not valid JSON"
+              exit 1
+            fi
+          else
+            echo "valid=false" >> $GITHUB_OUTPUT
+            echo "total_entries=0" >> $GITHUB_OUTPUT
+            echo "❌ Registry file not found at ${{ inputs.registry_path }}"
+            exit 1
+          fi
+
+      - name: Generate index
+        if: ${{ inputs.generate_index && steps.validate.outputs.valid == 'true' }}
+        run: |
+          mkdir -p "${{ inputs.output_path }}"
+          
+          # Generate a simple markdown index from the registry
+          echo "# Registry Index" > "${{ inputs.output_path }}/index.md"
+          echo "" >> "${{ inputs.output_path }}/index.md"
+          echo "Generated on: $(date -u +"%Y-%m-%d %H:%M:%S UTC")" >> "${{ inputs.output_path }}/index.md"
+          echo "" >> "${{ inputs.output_path }}/index.md"
+          echo "Total entries: ${{ steps.validate.outputs.total_entries }}" >> "${{ inputs.output_path }}/index.md"
+          echo "" >> "${{ inputs.output_path }}/index.md"
+          
+          if [ -f "${{ inputs.registry_path }}" ]; then
+            echo "## Entries" >> "${{ inputs.output_path }}/index.md"
+            jq -r 'if type == "array" then .[] else . end | "- \(.name // .id // "Entry"): \(.description // "No description")"' "${{ inputs.registry_path }}" >> "${{ inputs.output_path }}/index.md" 2>/dev/null || echo "- See registry.json for details" >> "${{ inputs.output_path }}/index.md"
+          fi
+
+      - name: Upload registry artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: registry-output-${{ github.sha }}
+          path: |
+            ${{ inputs.output_path }}
+          retention-days: 30
+          if-no-files-found: ignore
+      
+      - name: Cache npm packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-node-20-registry-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-20-registry-
+      
+      - name: Install validation tools
+        run: |
+          npm install -g ajv-cli json-schema-to-typescript || true
+      
+      - name: Calculate registry hash
+        id: hash
+        run: |
+          if [ -f "${{ inputs.registry_file }}" ]; then
+            HASH=$(sha256sum "${{ inputs.registry_file }}" | cut -d ' ' -f 1)
+            echo "hash=$HASH" >> $GITHUB_OUTPUT
+          else
+            echo "hash=no-registry" >> $GITHUB_OUTPUT
+          fi
+      
+      - name: Validate JSON syntax
+        run: |
+          if [ -f "${{ inputs.registry_file }}" ]; then
+            if [[ "${{ inputs.registry_file }}" == *.json ]]; then
+              python3 -m json.tool "${{ inputs.registry_file }}" > /dev/null
+              echo "✅ JSON syntax is valid"
+            elif [[ "${{ inputs.registry_file }}" == *.yaml ]] || [[ "${{ inputs.registry_file }}" == *.yml ]]; then
+              python3 -c "import yaml; yaml.safe_load(open('${{ inputs.registry_file }}'))"
+              echo "✅ YAML syntax is valid"
+            fi
+          else
+            echo "⚠️ Registry file not found: ${{ inputs.registry_file }}"
+          fi
+      
+      - name: Validate against schema
+        if: ${{ inputs.validate_schema }}
+        run: |
+          if [ -f "${{ inputs.schema_file }}" ] && [ -f "${{ inputs.registry_file }}" ]; then
+            if [[ "${{ inputs.registry_file }}" == *.json ]]; then
+              ajv validate -s "${{ inputs.schema_file }}" -d "${{ inputs.registry_file }}" || echo "Schema validation failed or ajv not installed"
+            fi
+          else
+            echo "⚠️ Schema or registry file not found, skipping schema validation"
+          fi
+      
+      - name: Generate documentation
+        if: ${{ inputs.generate_docs }}
+        run: |
+          if [ -f "${{ inputs.registry_file }}" ]; then
+            echo "# Registry Contents" > registry-docs.md
+            echo "" >> registry-docs.md
+            echo "Generated from: ${{ inputs.registry_file }}" >> registry-docs.md
+            echo "" >> registry-docs.md
+            if [[ "${{ inputs.registry_file }}" == *.json ]]; then
+              python3 -c "
+          import json
+          with open('${{ inputs.registry_file }}') as f:
+              data = json.load(f)
+          print('## Registry Structure\n')
+          print('\`\`\`json')
+          print(json.dumps(data, indent=2)[:2000])
+          print('\`\`\`')
+          " >> registry-docs.md
+            fi
+          fi
+      
+      - name: Upload registry documentation
+        if: ${{ inputs.generate_docs }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: registry-docs
+          path: registry-docs.md
+          retention-days: 30
+      registry_path:
+        description: 'Path to the registry directory or file'
+        required: false
+        type: string
+        default: '.'
+      schema_file:
+        description: 'Path to the JSON schema file for validation'
+        required: false
+        type: string
+        default: ''
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install jsonschema pyyaml
+
+      - name: Validate registry files
+        working-directory: ${{ inputs.registry_path }}
+        run: |
+          echo "Validating registry files..."
+          # Validate JSON files
+          for f in *.json; do
+            if [ -e "$f" ]; then
+              python -c "import json; json.load(open('$f'))" && echo "✓ $f is valid JSON"
+            fi
+          done
+          # Validate YAML files
+          for f in *.yml *.yaml; do
+            if [ -e "$f" ]; then
+              python -c "import yaml; yaml.safe_load(open('$f'))" && echo "✓ $f is valid YAML"
+            fi
+          done
+
+      - name: Validate against schema
+        if: inputs.schema_file != ''
+        run: |
+          python -c "
+          import json
+          import jsonschema
+          import glob
+          import os
+
+          schema_path = '${{ inputs.schema_file }}'
+          registry_path = '${{ inputs.registry_path }}'
+
+          with open(schema_path) as f:
+              schema = json.load(f)
+
+          for json_file in glob.glob(os.path.join(registry_path, '*.json')):
+              with open(json_file) as f:
+                  data = json.load(f)
+              jsonschema.validate(data, schema)
+              print(f'✓ {json_file} validates against schema')
+          "

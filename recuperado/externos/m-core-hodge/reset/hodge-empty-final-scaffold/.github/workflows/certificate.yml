@@ -1,0 +1,39 @@
+name: certificate
+on: [push, pull_request]
+jobs:
+  empty-hodge-scaffold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: Restore Mathlib build cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .lake/packages/mathlib/.lake/build
+            .lake/packages/batteries/.lake/build
+          key: lean-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lakefile.lean') }}
+          restore-keys: |
+            lean-${{ runner.os }}-
+      - name: Resolve pinned dependencies
+        run: |
+          set -euo pipefail
+          lake update
+      - name: Fail-closed source hygiene
+        run: |
+          set -euo pipefail
+          if grep -R -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          if grep -R -n -E '^[[:space:]]*(@\[[^]]*\][[:space:]]*)?(axiom|constant|constants)[[:space:]]' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+      - name: Build empty Hodge scaffold
+        run: lake build MCore
+      - name: Verify FINAL slots are empty
+        run: |
+          cat > EmptyFinalAudit.lean <<'EOF'
+          import MCore.OpenMath.HodgeFinalCertificateChain
+          open MCore
+          example : FINAL_ROOT.payload = none := final_root_empty
+          example : FINAL_PROOF.payload = none := final_proof_empty
+          example : EXTERNAL_CERTIFICATE.payload = none := external_certificate_empty
+          EOF
+          lake env lean EmptyFinalAudit.lean

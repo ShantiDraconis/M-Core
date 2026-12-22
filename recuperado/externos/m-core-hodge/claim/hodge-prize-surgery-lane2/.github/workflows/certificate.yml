@@ -1,0 +1,192 @@
+# Superseded automatic route: preserved as manual fallback. Canonical automatic path is atk-all-claims.yml.
+name: certificate
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: certificate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hodge-structural-critical-closure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: leanprover/lean-action@v1
+
+      - name: Restore Mathlib build cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .lake/packages/mathlib/.lake/build
+            .lake/packages/batteries/.lake/build
+          key: lean-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lakefile.lean') }}
+          restore-keys: |
+            lean-${{ runner.os }}-
+
+      - name: Resolve pinned dependencies
+        run: |
+          set -euo pipefail
+          lake update
+
+      - name: Fail-closed source hygiene
+        run: |
+          set -euo pipefail
+          if grep -R -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' --include='*.lean' lean; then
+            exit 1
+          else
+            rc=$?
+            [ "$rc" -eq 1 ] || exit "$rc"
+          fi
+          if grep -R -n -E '^[[:space:]]*(@\[[^]]*\][[:space:]]*)?(axiom|constant|constants)[[:space:]]' --include='*.lean' lean; then
+            exit 1
+          else
+            rc=$?
+            [ "$rc" -eq 1 ] || exit "$rc"
+          fi
+
+      - name: Build Hodge structural claim
+        run: lake build MCore
+
+      - name: Audit refutation chain
+        run: |
+          cat > HodgeClayRefutationAudit.lean <<'EOF'
+          import MCore.HodgeReduction
+          import MCore.OpenMath.HodgeFinalCertificateChain
+          open MCore
+          #print axioms MCore.clay_logic_refutation_implies_not_statement
+          #print axioms MCore.not_statement_to_counterexample
+          #print axioms MCore.clay_refutation_exact
+          #print axioms MCore.certify_clay_logic_refutation
+          #print axioms MCore.clay_refutation_to_final_root
+          #print axioms MCore.final_root_to_final_proof
+          #print axioms MCore.final_proof_to_external
+          EOF
+          lake env lean HodgeClayRefutationAudit.lean 2>&1 | tee HodgeClayRefutationAudit.log
+          python - <<'PY'
+          from pathlib import Path
+          log = Path("HodgeClayRefutationAudit.log").read_text()
+          if "sorryAx" in log:
+              raise SystemExit(1)
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for line in log.splitlines():
+              if "depends on axioms:" not in line:
+                  continue
+              payload = line.split("depends on axioms:", 1)[1].strip()
+              if not (payload.startswith("[") and payload.endswith("]")):
+                  raise SystemExit(1)
+              found = {x.strip() for x in payload[1:-1].split(",") if x.strip()}
+              if not found.issubset(allowed):
+                  raise SystemExit(1)
+          PY
+
+      - name: Audit structural final chain
+        run: |
+          cat > HodgeStructuralAudit.lean <<'EOF'
+          import MCore.OpenMath.HodgeStructuralFinalCertificate
+          open MCore
+          #check MCore.STRUCTURAL_FINAL_ROOT
+          #check MCore.STRUCTURAL_FINAL_PROOF
+          #check MCore.STRUCTURAL_EXTERNAL_CERTIFICATE
+          #print axioms MCore.canonicalCriticalBalance
+          #print axioms MCore.critical_transition_reaches_minimal_cut
+          #print axioms MCore.structural_external_is_not_hodge_proof
+          #print axioms MCore.structural_external_is_not_hodge_refutation
+          EOF
+          lake env lean HodgeStructuralAudit.lean 2>&1 | tee HodgeStructuralAudit.log
+          if grep -q 'sorryAx' HodgeStructuralAudit.log; then exit 1; fi
+
+      - name: Audit prize surgery lane 2
+        run: |
+          cat > HodgePrizeLane2Audit.lean <<'EOF'
+          import MCore.OpenMath.HodgePrizeSurgeryLane2
+          open MCore
+          #print axioms MCore.prize_construction_yields_clay_counterexample
+          #print axioms MCore.prize_construction_to_final_root
+          #print axioms MCore.prize_final_root_to_final_proof
+          #print axioms MCore.prize_final_proof_to_external
+          EOF
+          lake env lean HodgePrizeLane2Audit.lean 2>&1 | tee HodgePrizeLane2Audit.log
+          if grep -q 'sorryAx' HodgePrizeLane2Audit.log; then exit 1; fi
+
+      - name: Audit dual-lane final-fail closure
+        run: |
+          cat > HodgeDualLaneAudit.lean <<'EOF'
+          import MCore.OpenMath.HodgeDualLaneFinalFail
+          open MCore
+          #check MCore.HODGE_DUAL_LANE_READY
+          #print axioms MCore.refutation_lane_counterexample
+          #print axioms MCore.refutation_lane_excludes_proof
+          #print axioms MCore.proof_lane_excludes_refutation
+          #print axioms MCore.final_fail_refutation_excludes_proof
+          #print axioms MCore.close_pair_from_final_fail
+          #print axioms MCore.both_true_impossible
+          #print axioms MCore.both_false_is_open_math
+          #print axioms MCore.proof_true_refutation_false_is_terminal
+          #print axioms MCore.proof_false_refutation_true_is_terminal
+          #check MCore.dual_lane_final_certificate
+          #check MCore.scientific_final_root
+          #check MCore.scientific_final_proof
+          #check MCore.scientific_external_certificate
+          #check MCore.HodgeScientificPayload
+          #check MCore.scientificPayloadToFinalFail
+          #print axioms MCore.scientific_payload_final_fail_roundtrip
+          #check MCore.HodgeTerminalScientificPayload
+          #check MCore.terminalPayloadToFinalFail
+          #print axioms MCore.terminal_payload_excludes_opposite
+          #check MCore.HodgePrizeGeometryPayload
+          #check MCore.HodgePrizeClassPayload
+          #check MCore.HodgePrizeSeparationPayload
+          #check MCore.assemblePrizeCounterexample
+          #print axioms MCore.assembled_prize_yields_counterexample
+          #check MCore.refutationPayloadsToTerminal
+          #print axioms MCore.scientific_final_proof_reaches_root
+          #print axioms MCore.scientific_external_rejects_both_false
+          EOF
+          lake env lean HodgeDualLaneAudit.lean 2>&1 | tee HodgeDualLaneAudit.log
+          if grep -q 'sorryAx' HodgeDualLaneAudit.log; then exit 1; fi
+
+      - name: Assert prize lane fail-closed ledger
+        run: |
+          python - <<'PY'
+          import json
+          x = json.load(open("GATE_LEDGER_PRIZE_LANE2.json"))
+          assert x["lane"] == 2
+          assert x["state_math"] == "OPEN_MATH"
+          assert x["open_math_count"] == 1
+          assert x["current_gate"] == "HODGE_CONCRETE_INHABITATION_PLUS_SEPARATOR_P_GT_1"
+          assert x["required_payload"] == "concrete faithful D + G + C with p>1 + O + complete + I + vanishes + detects"
+          assert x["final_root"] == "SOURCE_CONDITIONAL_ON_HodgeFinalFail"
+          assert x["final_proof"] == "SOURCE_CONDITIONAL_ON_HodgeFinalFail"
+          assert x["external_certificate"] == "SOURCE_CONDITIONAL_ON_HodgeFinalFail"
+          assert x["hodge_proved"] is False
+          assert x["hodge_refuted"] is False
+          assert x["current_four_way_state"] == "bothFalse"
+          assert x["scientific_boundary"] == "ACTIVE"
+          assert x["final_certificate_status"] == "GREEN_WIRING_BLOCKED_ONLY_BY_D_G_C_O_complete_I_vanishes_detects"
+          assert x["final_fail_status"] == "READY_CONDITIONAL_ON_D_G_C_O_complete_I_vanishes_detects"
+          PY
+
+      - name: ATK all-claims router
+        run: |
+          set -euo pipefail
+          python scripts/atk_claim_router.py
+          cat ATK_ALL_CLAIMS_STATUS.json
+
+      - name: Assert structural closure ledger
+        run: |
+          python - <<'PY'
+          import json
+          x = json.load(open("GATE_LEDGER.json"))
+          assert x["structural_open_math_count"] == 0
+          assert x["structural_minimal_cut"] == "HodgeStructuralMinimalCut"
+          assert x["structural_final_root"] == "SOURCE"
+          assert x["structural_final_proof"] == "SOURCE"
+          assert x["structural_external_certificate"] == "SOURCE"
+          assert x["hodge_conjecture_math_state"] == "OPEN_MATH"
+          assert x["clay_hodge_counterexample"] == "NOT_PROVED"
+          assert x["hodge_proved"] is False
+          assert x["hodge_refuted"] is False
+          PY
