@@ -9,3 +9,5 @@ import ATK.NecessidadeRH
 import ATK.TerminalFoundation
 import ATK.TerminalWitnesses
 import ATK.CadeiaCompleta
+
+import ATK.LogarithmicLoss
