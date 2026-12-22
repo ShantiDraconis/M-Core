@@ -62,7 +62,7 @@ for m in ConcreteSolutionEvidence ConcreteDissipationChain FinalRootSolutionChai
 done
 # Lake schedules independent dependencies concurrently and deduplicates shared imports.
 set +e
-lake build "${targets[@]}" 2>&1 | tee audit-build/parallel-build.log
+python3 scripts/parallel_supervisor.py "${targets[@]}" 2>&1 | tee audit-build/parallel-build.log
 rc=${PIPESTATUS[0]}
 set -e
 # Audit each target separately after the shared build, including independent targets
