@@ -49,6 +49,10 @@ A regularidade exigiria usar a estrutura fina do termo não linear (barreira de 
 | F2.4 | Equação do perfil autossimilar (Euler com fronteira ou em `T³`) e resíduo certificado | ⬜ | — |
 | F2.5 | Estabilidade linear certificada do perfil (cotas espectrais intervalares) | ⬜ | — |
 | F2.6 | Soluções fracas de Leray (N4–N5) | ⬜ | — |
+| F2.7 | **Existência local de soluções suaves em ℝ³** (Leray; Kato–Fujita) no modelo genuíno: dado de Schwartz de divergência nula ⇒ (u, p) suaves em ℝ³ × [0, T) com energia e enstrofia finitas | ✅ | `NSExistencia.existenciaLocal` |
+| F2.8 | **Desigualdade de energia** ∫|u(t)|² ≤ ∫|u₀|² na classe de Fourier (o termo não linear não troca energia: ∫⟪â, N(â, â)⟫ = 0) e redução de B3 com classe dependente do dado | ✅ | `NSEnergia.energia_decresce`, `NSClasse.desigualdadeEnergiaF`, `NSClasse.existenciaLocalF`, `NSClasse.b3_de_classeD` |
+| F2.9 | **Continuação com enstrofia limitada** (critério de Leray) na classe de Fourier: estimativas de energia de ordem alta no lado de Fourier (Cauchy–Schwarz trilinear, interpolação L¹, Gronwall), cota pontual uniforme, reinício e colagem | ✅ | `NSContinuacao.continuacaoF` |
+| F2.10 | **Unicidade fraca–forte** (classe de Fourier contra qualquer solução suave, sem hipótese sobre a pressão): formulação fraca sem pressão (U-1), rotacionais de campos de Schwartz (U-2), lado de Fourier com a transformada L² (U-3), Duhamel integrada (U-4), identificação b = bt e N = N(bt, bt) (U-5, U-6), estimativas trilineares com pesos e cancelamento (U-7), identidade de energia, Fubini e Gronwall (U-8). **Com F2.7–F2.10, B3 está provada no modelo genuíno** (`NSB3.b3_modeloNS`) | ✅ | `NSFraca.formulacao_fraca`, `NSCorte.formulacao_fraca_rot`, `NSFracaFourier.fraca_fourier`, `NSDuhamel.duhamel`, `NSIdent.bt_mild`, `NSTrilinear.integral_inner_Nl_cancel`, `NSUnicidade.unicidadeF`, `NSB3.b3_modeloNS` |
 
 ## Frente 3 — Hipótese de Riemann
 
@@ -92,6 +96,8 @@ o limite contínuo em 4D exige controle não perturbativo que ninguém tem. 3D c
 | F5.2 | `FormaRefletida ⇒` positividade; estável por soma de ações | ✅ | `AtaqueYM.rp_de_forma`, `forma_soma` |
 | F5.3 | `FormaRefletida` para a ação de Wilson numa rede refletida | ⬜ | `AtaqueYM.FormaRefletida` |
 | F5.4 | Gap em acoplamento forte (expansão em cluster) | ⬜ | — |
+| F5.5 | **Reconstrução de Osterwalder–Schrader no tempo** (parte de B7): medida euclidiana estacionária e positiva por reflexão ⇒ espaço de Hilbert físico, translações temporais como contrações, matriz de transferência e^{−tH} autoadjunta e positiva, simetrias do tempo zero como isometrias; **mistura exponencial ⇒ lacuna ≥ m e vácuo único** (sem teorema espectral); exemplo em ℂ² com a cota atingida | ✅ | `OSProcesso.lacuna_processo`, `OSTransferencia.lacuna_OS`, `OSLacuna.lacuna_de_decaimento`, `OSSimetria`, `OSExemplo.exemplo_otimo` |
+| F5.6 | Boosts de Lorentz por continuação analítica e campos de Wightman a partir das funções de Schwinger (o resto de B7) | ⬜ | — |
 
 ## Frentes 6 e 7 — Beal e Hodge
 
