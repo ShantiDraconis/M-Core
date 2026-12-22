@@ -1,0 +1,130 @@
+{
+  "schema": "ATK_GATE_LEDGER_V5",
+  "repo": "m-core-hodge",
+  "queue": "HODGE",
+  "branch": "atk/hodge-rejection-involution-20261006",
+  "state_source": "GREEN",
+  "state_kernel": "GREEN",
+  "state_root_build": "GREEN",
+  "state_hygiene": "GREEN",
+  "state_math": "OPEN_MATH",
+  "structural_open_gaps": 0,
+  "hidden_scaffold_gaps": 0,
+  "exact_terminal_cut": {
+    "type": "HodgeFastR2OpenMath",
+    "equivalent_to": "ConcreteAlgebraicityPayload",
+    "theorem": "MCore.BackwardAudit.hodge_fast_r2_iff_concrete_payload",
+    "status": "OPEN_MATH",
+    "note": "Fast path closes R1d and R3 on trivial Qbar regression; universal R2 is the sole remaining mathematical obligation."
+  },
+  "canonical_terminal": {
+    "model": "canonicalHodgeSemanticData G M",
+    "theorem": "canonicalTerminal_iff_concretePayload",
+    "semantic_adapter_required": false,
+    "status": "GREEN_REDUCTION"
+  },
+  "span_adapter_compression": {
+    "k24_constructor": "cycleSpanAdapterOfK24",
+    "k25_constructor": "cycleSpanAdapterOfK25",
+    "independent_span_adapter_required_when_K24_or_K25_model_exists": false,
+    "status": "GREEN_REDUCTION"
+  },
+  "constructive_sufficient_route": {
+    "type": "HodgeConstructiveMaterial",
+    "status": "UNINHABITED",
+    "relation_to_terminal": "SUFFICIENT_NOT_EQUIVALENT",
+    "p0": "CodimZeroComponentBackend",
+    "p1": "Lefschetz11DivisorBackend",
+    "p_ge_2": [
+      "HigherSpreadProducer",
+      "HigherQbarPointProducer",
+      "HigherFiberCycleProducer",
+      "HigherTransportProducer"
+    ]
+  },
+  "higher_route_exact_internal_cuts": {
+    "R1d": "QbarIntersectsHodgeLocus",
+    "R2": "R2FiberAlgebraicityTarget",
+    "R3": "R3VariationalAlgebraicityPayload"
+  },
+  "realization_status": {
+    "K25_type": "RealizedConcreteModelObligation",
+    "inhabitant": "NONE_FOUND",
+    "state": "OPEN_REALIZATION"
+  },
+  "closed_reductions": [
+    "concretePayload_iff_materialSplit",
+    "CodimZeroComponentBackend.toCycleProducer",
+    "Lefschetz11DivisorBackend.toCycleProducer",
+    "HigherGeometricBackend.toMaterialProducer",
+    "HodgeGeometricBackend.toConcretePayload",
+    "HodgeConstructiveMaterial.toConcretePayload",
+    "higher_exact_material_closes",
+    "exact_r1d_cut",
+    "exact_r2_cut",
+    "exact_r3_cut",
+    "cycleSpanAdapterOfK24",
+    "cycleSpanAdapterOfK25",
+    "canonicalRationalHodge_iff_concretePayload",
+    "canonicalTerminal_iff_concretePayload"
+  ],
+  "axiom_policy": {
+    "sorry": 0,
+    "admit": 0,
+    "axiom_declarations_allowed": false,
+    "equivalent_prop_as_producer_allowed": false
+  },
+  "important_boundary": "Closing universal R2 here is endpoint-equivalent to the unresolved general Hodge conjecture. Do not mark Hodge GREEN without a genuine proof or counterexample.",
+  "fast_r2_route": {
+    "r1d": "GREEN",
+    "r2": "OPEN_MATH",
+    "r3": "GREEN",
+    "r1d_theorem": "MCore.BackwardAudit.hodge_fast_r1d_closed",
+    "r3_theorem": "MCore.BackwardAudit.hodge_fast_r3_closed",
+    "r2_equivalence": "MCore.BackwardAudit.hodge_fast_r2_iff_concrete_payload",
+    "candidate_firewall": "GREEN",
+    "firewall_theorem": "MCore.BackwardAudit.candidate_holding_on_counterexample_cannot_force_fast_r2",
+    "certified_run": 37493319982,
+    "certified_sha": "b8f65fa0ecf34e349e67fb464cff73ccb8a585b0"
+  },
+  "next": "Await decisive terminal-cycle inhabitance countermodel gate. Do not reopen certified reductions.",
+  "last_bit_frontier": {
+    "status": "CERTIFIED_NO_REOPEN",
+    "theorem": "MCore.BackwardAudit.hodge_terminal_truncation_exact",
+    "last_bit": "HodgeLastBit",
+    "equivalent_to": "ConcreteAlgebraicityPayload",
+    "run": 37497301566,
+    "sha": "e3f9b3369d734272e17be94df48d39816df716c3",
+    "r1d": "GREEN",
+    "r3": "GREEN",
+    "candidate_firewall": "GREEN",
+    "root_build": "GREEN",
+    "note": "All structural reductions are closed and must not be reopened. Only a genuine inhabitant of HodgeLastBit may close OPEN_MATH."
+  },
+  "terminal_normal_form": {
+    "status": "CERTIFIED",
+    "theorem": "MCore.BackwardAudit.hodge_terminal_normal_form_fixed_point",
+    "sha": "37598e84013d339b72ae0cfbc47aba5d3e4b9d6f",
+    "run": 37502465085
+  },
+  "gap_signature": {
+    "status": "CERTIFIED",
+    "theorem": "MCore.BackwardAudit.hodge_gap_signature_closed_normal_form",
+    "sha": "b2dc4bb0fe1a66fd57df205943c942f9291dcf55",
+    "run": 37502815893
+  },
+  "terminal_wheel": {
+    "status": "CERTIFIED",
+    "theorem": "MCore.BackwardAudit.hodge_terminal_cycle",
+    "sha": "c73917b9195cc20aeebe1281673de1a60390d7fd",
+    "run": 37505412296,
+    "cycle": "Endpoint ↔ Gap ↔ Habitant ↔ Inhabitant ↔ Endpoint",
+    "no_new_parameters": true
+  },
+  "terminal_cycle_inhabitance_test": {
+    "status": "PENDING",
+    "theorem": "MCore.BackwardAudit.terminal_cycle_does_not_imply_endpoint",
+    "sha": "6072e43affd4db2a3f444b56c8e8192c9a1c658c",
+    "run": 37505589565
+  }
+}

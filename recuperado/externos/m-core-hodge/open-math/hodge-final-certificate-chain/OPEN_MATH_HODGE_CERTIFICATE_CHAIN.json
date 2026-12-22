@@ -1,0 +1,54 @@
+{
+  "schema": "HODGE_OPEN_MATH_CERTIFICATE_CHAIN_V1",
+  "problem": "Hodge conjecture (rational form relative to HodgeSemanticData)",
+  "branch": "open-math/hodge-final-certificate-chain",
+  "state_math": "OPEN_MATH",
+  "final_proof": false,
+  "certificates": [
+    {
+      "id": "C0",
+      "name": "HodgeSemanticInterfaceCertificate",
+      "state": "STRUCTURE",
+      "role": "typed semantic model"
+    },
+    {
+      "id": "C1",
+      "name": "HodgeCycleClassDirectionCertificate",
+      "state": "REQUIRES_EXISTING_FORWARD_DIRECTION",
+      "role": "algebraic cycle class -> rational Hodge class"
+    },
+    {
+      "id": "C2",
+      "name": "HodgeReductionCertificate",
+      "state": "PROVED",
+      "role": "RationalHodgeConjecture <-> PointwiseHodgeAlgebraicity"
+    },
+    {
+      "id": "C3-H01",
+      "name": "H01MinimalForwardPayload",
+      "state": "OPEN_MATH",
+      "role": "prove pointwise algebraicity for every admissible rational Hodge class"
+    },
+    {
+      "id": "C4",
+      "name": "HodgeAlgebraicitySurjectivityCertificate",
+      "state": "READY_CONDITIONAL",
+      "depends_on": ["C3-H01"]
+    },
+    {
+      "id": "C5",
+      "name": "HodgeTheoremCertificate",
+      "state": "READY_CONDITIONAL",
+      "depends_on": ["C1", "C4"]
+    },
+    {
+      "id": "C6",
+      "name": "HodgeFinalExternalCertificate",
+      "state": "READY_CONDITIONAL",
+      "depends_on": ["C5"]
+    }
+  ],
+  "terminal_theorem": "final_external_implies_rational_hodge",
+  "positive_route": "H01MinimalForwardPayload -> HodgeAlgebraicitySurjectivityCertificate -> HodgeTheoremCertificate -> HodgeFinalExternalCertificate",
+  "forbidden_shortcuts": ["axiom", "sorry", "admit", "status-only promotion", "cross-repository proof import"]
+}

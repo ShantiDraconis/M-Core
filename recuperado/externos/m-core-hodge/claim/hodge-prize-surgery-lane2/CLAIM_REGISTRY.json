@@ -1,0 +1,71 @@
+{
+  "schema": "mcore.hodge.claim-registry.v1",
+  "repo": "m-core-hodge",
+  "promotion_policy": {
+    "fail_closed": true,
+    "forbidden": [
+      "sorry",
+      "admit",
+      "new axioms/constants used as scientific payload",
+      "metadata-only promotion",
+      "abstract non-geometric countermodels as Clay witnesses"
+    ],
+    "transition": "SOURCE -> GREEN -> FROZEN -> CERTIFIED -> EXTERNAL",
+    "scientific_external_rule": "A scientific EXTERNAL certificate requires exactly one kernel-checked terminal lane inhabitant for the same faithful ClayHodgeData.",
+    "reuse_first": true,
+    "reuse_rule": "Reference/import existing GREEN/FROZEN/CERTIFIED artifacts before creating any replacement; rebuild only when no faithful reusable artifact exists."
+  },
+  "claims": [
+    {
+      "id": "HODGE_STRUCTURAL_CRITICAL_BALANCE",
+      "scope": "symbolic critical-balance closure 0/1 -> 0/0",
+      "ledger": "GATE_LEDGER.json",
+      "external_type": "HodgeStructuralExternalCertificate",
+      "state": "CERTIFIABLE",
+      "scientific": false,
+      "prerequisites": []
+    },
+    {
+      "id": "HODGE_PRIZE_REFUTATION",
+      "scope": "Clay Hodge refutation via PrizeCounterexampleConstruction",
+      "ledger": "GATE_LEDGER_PRIZE_LANE2.json",
+      "external_type": "HodgePrizeExternalCertificate",
+      "state": "OPEN_MATH",
+      "scientific": true,
+      "prerequisites": [
+        "faithful ClayHodgeData D",
+        "HodgePrizeGeometryCore D inhabitant G with p>1 route",
+        "HodgePrizeClassCore D G inhabitant C",
+        "HodgeRationalCohomologyOperations D G C inhabitant O",
+        "HodgeFiniteSpanCompleteness O",
+        "HodgeFiniteWitnessSeparator O: I + vanishes + detects"
+      ],
+      "fast_path_input": "HodgeConcreteExternalInput",
+      "fast_path_output": "HodgeScientificExternalCertificate",
+      "fast_path_state": "SOURCE_READY_CONDITIONAL_ON_INHABITANT"
+    },
+    {
+      "id": "HODGE_SCIENTIFIC_FINAL",
+      "scope": "terminal proof-or-refutation scientific certificate",
+      "ledger": "CLAIM_TEST_HODGE.json",
+      "external_type": "HodgeScientificExternalCertificate",
+      "state": "OPEN_MATH",
+      "scientific": true,
+      "prerequisites": [
+        "exactly one of ClayHodgeStatement D or PrizeCounterexampleConstruction D is kernel-checked",
+        "opposite lane is formally excluded"
+      ]
+    },
+    {
+      "id": "HODGE_LEGACY_REFUTATION_CHAIN",
+      "scope": "ClayLogicRefutationClaim -> HodgeExternalCertificate",
+      "ledger": "OPEN_MATH_HODGE_CERTIFICATE_CHAIN.json",
+      "external_type": "HodgeExternalCertificate",
+      "state": "READY_CONDITIONAL",
+      "scientific": true,
+      "prerequisites": [
+        "HODGE_RESOLUTION_OPEN_MATH D inhabitant"
+      ]
+    }
+  ]
+}

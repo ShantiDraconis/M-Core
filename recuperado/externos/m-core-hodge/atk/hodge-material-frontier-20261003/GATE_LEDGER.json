@@ -1,0 +1,76 @@
+{
+  "schema": "ATK_GATE_LEDGER_V5",
+  "repo": "m-core-hodge",
+  "queue": "HODGE",
+  "branch": "atk/hodge-material-frontier-20261003",
+  "state_source": "GREEN",
+  "state_kernel": "GREEN_PREFIX",
+  "state_root_build": "GREEN_PREFIX",
+  "state_hygiene": "GREEN_PREFIX",
+  "state_math": "OPEN_MATH",
+  "structural_open_gaps": 0,
+  "hidden_scaffold_gaps": 0,
+  "exact_terminal_cut": {
+    "type": "ConcreteAlgebraicityPayload",
+    "status": "OPEN_MATH",
+    "note": "This is the unique endpoint-equivalent material cut certified by K18/K26."
+  },
+  "canonical_terminal": {
+    "model": "canonicalHodgeSemanticData G M",
+    "theorem": "canonicalTerminal_iff_concretePayload",
+    "semantic_adapter_required": false,
+    "status": "GREEN_REDUCTION"
+  },
+  "span_adapter_compression": {
+    "k24_constructor": "cycleSpanAdapterOfK24",
+    "k25_constructor": "cycleSpanAdapterOfK25",
+    "independent_span_adapter_required_when_K24_or_K25_model_exists": false,
+    "status": "GREEN_REDUCTION"
+  },
+  "constructive_sufficient_route": {
+    "type": "HodgeConstructiveMaterial",
+    "status": "UNINHABITED",
+    "relation_to_terminal": "SUFFICIENT_NOT_EQUIVALENT",
+    "p0": "CodimZeroComponentBackend",
+    "p1": "Lefschetz11DivisorBackend",
+    "p_ge_2": [
+      "HigherSpreadProducer",
+      "HigherQbarPointProducer",
+      "HigherFiberCycleProducer",
+      "HigherTransportProducer"
+    ]
+  },
+  "higher_route_exact_internal_cuts": {
+    "R1d": "QbarIntersectsHodgeLocus",
+    "R2": "R2FiberAlgebraicityTarget",
+    "R3": "R3VariationalAlgebraicityPayload"
+  },
+  "realization_status": {
+    "K25_type": "RealizedConcreteModelObligation",
+    "inhabitant": "NONE_FOUND",
+    "state": "OPEN_REALIZATION"
+  },
+  "closed_reductions": [
+    "concretePayload_iff_materialSplit",
+    "CodimZeroComponentBackend.toCycleProducer",
+    "Lefschetz11DivisorBackend.toCycleProducer",
+    "HigherGeometricBackend.toMaterialProducer",
+    "HodgeGeometricBackend.toConcretePayload",
+    "HodgeConstructiveMaterial.toConcretePayload",
+    "higher_exact_material_closes",
+    "exact_r1d_cut",
+    "exact_r2_cut",
+    "exact_r3_cut",
+    "cycleSpanAdapterOfK24",
+    "cycleSpanAdapterOfK25",
+    "canonicalRationalHodge_iff_concretePayload",
+    "canonicalTerminal_iff_concretePayload"
+  ],
+  "axiom_policy": {
+    "sorry": 0,
+    "admit": 0,
+    "axiom_declarations_allowed": false,
+    "equivalent_prop_as_producer_allowed": false
+  },
+  "important_boundary": "Closing ConcreteAlgebraicityPayload unconditionally for genuine smooth projective complex varieties is the unresolved general Hodge conjecture; the repository must not mark this GREEN without a genuine proof or counterexample."
+}

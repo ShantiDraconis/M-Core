@@ -1,0 +1,73 @@
+{
+  "schema": "ATK_GATE_LEDGER_V3",
+  "repo": "m-core-hodge",
+  "queue": "HODGE",
+  "branch": "atk/hodge-material-frontier-20261003",
+  "integration_base": {
+    "branch": "frozen/h01-minimal-forward-payload-green-42eaf7d4",
+    "sha": "42eaf7d4d639871f82eceb121ee525a6c4f30d84",
+    "state": "GREEN_FROZEN_REUSED"
+  },
+  "terminal_law_source": {
+    "branch": "atk/concrete-terminal-law",
+    "sha": "1c649b84dcdc04810ee325a61470299c24064506",
+    "state": "REUSED"
+  },
+  "state_source": "SOURCE_WIRED",
+  "state_build": "BUILD_PENDING",
+  "state_math": "OPEN_MATH",
+  "target": "ConcreteAlgebraicityPayload",
+  "material_split": {
+    "theorem": "MCore.concretePayload_iff_materialSplit",
+    "codim_0": {
+      "target": "CodimZeroConcretePayload",
+      "producer": "CodimZeroH01Producer",
+      "inhabitant": "NONE",
+      "state": "OPEN_MATH"
+    },
+    "codim_1": {
+      "target": "CodimOneConcretePayload",
+      "reduction": "codimOnePayload_of_lefschetz11",
+      "classical_input": "Lefschetz11ConcreteLaw",
+      "semantic_adapter": "NONE",
+      "state": "REDUCTION_GREEN_ADAPTER_OPEN"
+    },
+    "codim_ge_2": {
+      "target": "HigherCodimConcretePayload",
+      "producer": "HigherH01Producer",
+      "inhabitant": "NONE",
+      "state": "OPEN_MATH"
+    }
+  },
+  "forward_route": [
+    "CycleSpanAdapter",
+    "CodimZeroH01Producer",
+    "Lefschetz11ConcreteLaw",
+    "HigherH01Producer",
+    "concretePayload_of_h01_split",
+    "ConcreteAlgebraicityPayload",
+    "Hodge terminal"
+  ],
+  "reused_green": [
+    "K14 gradedHodge_iff_algebraicityPayload",
+    "K18 hodge_iff_concretePayload",
+    "K26 k26_minimal_cut",
+    "H01 h01_minimal_forward_payload_closes_pointwise",
+    "R1d r1d_contract_iff_target",
+    "R1d r1d_contract_of_qbar_basepoint",
+    "R2 r2_contract_iff_fiber_algebraicity",
+    "R3 r3_contract_iff_variational_algebraicity",
+    "codim1 Lefschetz reductions"
+  ],
+  "prohibited_promotions": [
+    "axiom payload existence",
+    "sorry/admit",
+    "equivalent Hodge hypothesis as producer",
+    "abstract-interface shortcut",
+    "promote codim1 reduction without concrete semantic adapter"
+  ],
+  "kernel_entrypoints": [
+    "lake env lean audit/HodgeMaterialFrontierAudit.lean",
+    "lake build MCore"
+  ]
+}
