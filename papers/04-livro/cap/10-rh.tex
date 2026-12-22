@@ -111,6 +111,40 @@ $\exists\varepsilon>0,\ \forall N,\ D_N\ge\varepsilon$ são incompatíveis.
 Também \D{ATK.UnifiedObligations.O1_iff_limitada}: a cota uniforme equivale a
 $D_N\log(N+2)$ limitada; e \D{ATK.UnifiedObligations.nao_rh_refuta_O1}: $\neg\RH$ refuta a cota.
 
+\section{$\neg\RH$ como hipótese explícita}
+
+Em vez de supor RH, a frente lógica também trabalha com a sua negação na forma mais concreta:
+\D{ATK.ZerosTruncados.ZeroForaDaLinha} (um zero de $\zeta$ com $0<\operatorname{Re}<1$ e
+$\operatorname{Re}\ne\tfrac12$), com $\neg\RH\iff$ \D{ATK.ZerosTruncados.ZeroForaDaLinha}
+(\D{ATK.ZerosTruncados.naoRH_iff}).
+
+\begin{teorema}[Quebra de critérios]
+\leannames{\D{ATK.QuebraNaoRH.quebra}, \D{ATK.QuebraNaoRH.quebra_DN}, \D{ATK.QuebraNaoRH.quebra_jensen}, \D{ATK.QuebraNaoRH.quebra_eta}, \D{ATK.QuebraNaoRH.quebra_energia}, \D{ATK.QuebraNaoRH.quebra_colares}, \D{ATK.QuebraNaoRH.quebra_kdy}, \D{ATK.QuebraNaoRH.quebra_dispersao}}
+Cada equivalência $\RH\iff X$ do kernel dá $\mathrm{ZeroForaDaLinha}\to\neg X$. Instâncias:
+$D_N\to0$, os polinômios de Jensen de $\Xi$ com raízes reais, o critério $\eta$, a energia do
+hexagrama, os colares, o sistema $(k,d,y)$ e a dispersão.
+\end{teorema}
+
+\section{Zero e infinito: a inversão da esfera de Riemann}
+
+\begin{teorema}
+\leannames{\D{ATK.EsferaInversao.homeoInv}, \D{ATK.EsferaInversao.troca_zero_infinito}, \D{ATK.EsferaInversao.w_one_sub}, \D{ATK.EsferaInversao.norm_w_eq_one_iff}, \D{ATK.EsferaInversao.rh_iff_circulo}, \D{ATK.EsferaInversao.naoRH_iff_disco}}
+A inversão $z\mapsto1/z$ é um homeomorfismo involutivo da esfera $\mathbb C\cup\{\infty\}$ que
+troca $0$ e $\infty$. Com $w(s)=s/(1-s)$, a simetria $s\mapsto1-s$ da equação funcional vira
+$w\mapsto1/w$, e $|w(s)|=1\iff\operatorname{Re}s=\tfrac12$. Logo $\RH\iff$ todo zero da faixa
+está no círculo unitário em $w$, e $\neg\RH\iff$ há zero da faixa no disco aberto $|w|<1$.
+\end{teorema}
+
+\begin{teorema}[Ordens e resíduo de $\zeta'/\zeta$]
+\leannames{\D{ATK.ZeroInfinito.lhopital_ordem}, \D{ATK.ZeroInfinito.lhopital_quociente}, \D{ATK.ZeroInfinito.germe_zeta_um}, \D{ATK.ZeroInfinito.ordem_zeta_finita}, \D{ATK.ZeroInfinito.ordem_pos_de_zero}, \D{ATK.ZeroInfinito.residuo_log_deriv}}
+Guardando cada quantidade como germe com ordem $m\in\mathbb Z$ e coeficiente líder não nulo,
+$0\cdot\infty$ e $0/0$ com ordem total nula tendem à razão dos coeficientes líderes; $\zeta$ tem
+ordem $-1$ e coeficiente $1$ em $s=1$; em $\rho\ne1$ a ordem é finita, $\ge1$ num zero, e
+$(s-\rho)\zeta'(s)/\zeta(s)\to\operatorname{ord}_\rho\zeta$.
+\end{teorema}
+Nesta linguagem, um zero fora da linha é um ponto com $\operatorname{Re}\rho\ne\tfrac12$ e
+resíduo positivo de $\zeta'/\zeta$. Nenhum foi encontrado.
+
 \section{Onde a frente A para em RH}
 
 Todas as formas acima são equivalentes a RH ou mais fortes que RH. A frente lógica moveu o alvo
@@ -172,6 +206,45 @@ igualdade exatamente quando $F_u=G_u=0$ para $u>0$ (\D{ATK.RHEnergyAlgebra.detJ_
 hessiana com $\det=16uK^2$ (\D{ATK.RHEnergyAlgebra.det_hessiana}).
 \end{itemize}
 
+\section{Truncamentos de $\zeta$ e a cauda}
+
+Com $P_N(s)=\sum_{n\le N}n^{-s}$ e a cauda $T_N=\zeta-P_N$
+(\D{ATK.ZerosTruncados.P}, \D{ATK.ZerosTruncados.T}, \D{ATK.ZerosTruncados.decomposicao}):
+\begin{itemize}
+\item num zero de $P_N$, a cauda é $\zeta$ inteira (\D{ATK.ZerosTruncados.cauda_no_zero}); zeros
+de $P_N$ com $\operatorname{Re}\ge1$ ou $\operatorname{Re}\le0$ nunca são zeros de $\zeta$
+(\D{ATK.ZerosTruncados.zero_truncado_re_ge_one}, \D{ATK.ZerosTruncados.zero_truncado_re_nonpos});
+\item os zeros de $P_2=1+2^{-s}$ são $(2k+1)\pi i/\log2$, no eixo imaginário, onde $\zeta\ne0$
+(\D{ATK.ZerosTruncados.cauda_zeroP2});
+\item num zero de $\zeta_N$, $|\zeta(s)|\le|s|N^{-\sigma}/\sigma$
+(\D{ATK.QuebraNaoRH.cota_no_zero_truncado});
+\item Hurwitz no kernel: zeros truncados que convergem para um ponto da faixa fora da linha
+refutam RH (\D{ATK.QuebraNaoRH.indicio_vira_zero}); sob RH, todo limite desses fica na linha
+(\D{ATK.QuebraNaoRH.rh_limite_na_linha}).
+\end{itemize}
+Observado (\st{CONVERGING}, \F{numerics/hurwitz_zeros_truncados_em_T50.json}): com
+Euler--Maclaurin corrigido, $\max|\sigma-\tfrac12|$ dos zeros truncados até a altura $50$ cai de
+$2{,}5\cdot10^{-2}$ ($N=10$) a $2{,}1\cdot10^{-13}$ ($N=1000$); os zeros que não se aproximam da
+linha saem pela borda $\sigma\to0$.
+
+\section{Certificados de $\zeta$}
+
+\begin{center}\small
+\begin{tabular}{@{}lp{6.6cm}p{5.2cm}@{}}
+\toprule
+Item & Enunciado & Situação\\
+\midrule
+(A) & $s-1\to0$, $|\zeta(s)|\to\infty$, $(s-1)\zeta(s)\to1$ em $s\to1$ & kernel, \D{ATK.CertificadosZeta.zero_vezes_infinito}\\
+(B) & primeiro zero: único na faixa até altura $14{,}5$, na linha, simples, $14{,}13<\operatorname{Im}<14{,}14$ (\D{ATK.CertificadosZeta.PrimeiroZero}) & certificado Arb (\F{registro/certificados_arb/}); no kernel, \st{VERIFICATION_REQUIRED}\\
+(C) & zero simples $z$ de $P_{50}$ perto de $0{,}75168+14{,}05138\,i$, com $|\zeta|\ge0{,}189$ no disco & Arb para a parte numérica; kernel: \D{ATK.CertificadosZeta.cauda_C}, \D{ATK.CertificadosZeta.cC_longe_da_linha}, \D{ATK.ZeroInfinito.ordem_C}\\
+\bottomrule
+\end{tabular}
+\end{center}
+O kernel não avalia $n^{-s}$ com expoente complexo de forma certificada nem tem a contagem de
+Turing $N(T)$; por isso (B) e a parte numérica de (C) ficam no certificado externo. O item (C)
+mostra, no kernel e dado o certificado, que o zero do truncamento não é zero de $\zeta$: ali
+$T_{50}=\zeta\ne0$ e a ordem de $\zeta$ é $0$.
+
 \section{FDE}
 RH está em \st{CLOSED_FDE} por \D{ATK.FDEClosure.closedFDE_RH_Beal}, com $H^+=(D_\infty=0)$ e
 $H^-=(D_\infty>0)$. Pelo Capítulo~\ref{cap:fde}, isso não decide RH.
@@ -210,6 +283,14 @@ A sequência $1,6,6,3$ tem todas as janelas $3\times3$ com determinante $\ge0$
 isolada (\D{ATK.XiTP.strict_logconcavity_not_sufficient_three}). \emph{Lição:} qualquer rota por
 janelas precisa de informação de ordem $\ge4$ ou da estrutura específica dos coeficientes de
 $\Xi$.
+\end{refutacao}
+
+\begin{refutacao}[Positividade de $\operatorname{Re}\zeta'/\zeta$]
+\leannames{\D{ATK.VarreduraHipoteses.re_logDeriv_dois_neg}, \D{ATK.VarreduraHipoteses.nao_logDerivPositivity}}
+A hipótese \D{ATK.Conditional.RiemannLogDerivative.LogDerivPositivity}, usada por uma rota
+condicional para RH, é falsa: $\operatorname{Re}(\zeta'/\zeta)(2)=-\sum\Lambda(n)/n^2<0$. A rota é
+vácua. \emph{Lição:} uma hipótese que implica RH pode ser simplesmente falsa; a varredura do
+Capítulo~\ref{cap:frente-logica} serve para encontrar esses casos.
 \end{refutacao}
 
 \begin{refutacao}[Contração geométrica de $D_N$]
