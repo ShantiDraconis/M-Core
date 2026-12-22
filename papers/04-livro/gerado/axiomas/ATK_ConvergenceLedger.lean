@@ -26,7 +26,6 @@ import ATK.ConvergenceLedger
 #print axioms ATK.ConvergenceLedger.Entails
 #print axioms ATK.ConvergenceLedger.no_explosion
 #print axioms ATK.ConvergenceLedger.terminal_nontrivial
-#print axioms ATK.ConvergenceLedger.PiOneRoute.refutacao_of_witness
 #print axioms ATK.ConvergenceLedger.PiOneRoute.ind_tendsto
 #print axioms ATK.ConvergenceLedger.PiOneRoute
 #print axioms ATK.ConvergenceLedger.UnifiedRoute

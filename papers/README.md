@@ -11,6 +11,16 @@ stated as open, conditional statements as conditional.
 | [`pdf/02-veritas.pdf`](pdf/02-veritas.pdf) | Evidence vectors with a friction field: a kernel-checked nine-valued bilattice extending Belnap–Dunn (with wheels, exact points and the eight-axis product) | 9 | `02-veritas/Veritas_lote003.lean` (from `mcnf/trabalho/lote-003/MC05.json`); `ATK/PontoExato.lean`, `mcnf/eixos.py`, `registro/EIXOS.json` from open PR #222; `ATK/VeritasWheel.lean` from open PR #228 |
 | [`pdf/03-rh-criteria.pdf`](pdf/03-rh-criteria.pdf) | The Nyman–Beurling–Báez-Duarte criterion in both directions, Bohr–Landau, and the conditional routes | 5 | `BaezDuarteBridge.lean`, `NecessidadeRH.lean`, `BLProva.lean`, `NSCriterio.lean`, `CookLevinNP.lean` |
 
+## Livro (rascunho, 22/12/2026)
+
+[`pdf/04-livro.pdf`](pdf/04-livro.pdf) — *M-Core: formalização dos sete problemas por todas as
+frentes* (português). Uma parte por problema (RH, P vs NP, NS, YM, BSD, Hodge, Beal) e, dentro de
+cada parte, um capítulo por frente: lógica (redução, contradição, transferência), classe lógica e
+independência, convergência e FDE, refutações; cada parte termina com a lacuna exata de `w_i`.
+Fonte em `04-livro/`. O Apêndice A é gerado por `04-livro/gerado/gen_decls.py`: confere cada
+declaração citada contra o código e registra a saída de `#print axioms` de um `lake build` local
+(`make livro-axiomas`). Nenhuma afirmação de solução clássica: `FINAL_ROOT_CLASSICAL` continua 0/7.
+
 ## Status vocabulary
 
 The papers use the project's eight states (no null): `OPEN_MATH`, `PARAMETER_UNRESOLVED`,
