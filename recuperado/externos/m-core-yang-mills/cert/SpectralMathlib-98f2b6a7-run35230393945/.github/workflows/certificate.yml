@@ -1,0 +1,84 @@
+name: certificate
+on: [push, pull_request]
+jobs:
+  final-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+      - name: G0 resolve pinned Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          grep -q 'c44e0c8ee63ca166450922a373c7409c5d26b00b' lake-manifest.json
+      - name: G1 compile compatible spectral infrastructure
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat >/tmp/MathlibSpectralProbe.lean <<'EOF'
+          import Mathlib.Analysis.InnerProductSpace.Spectrum
+          import Mathlib.Analysis.CStarAlgebra.Spectrum
+          #check LinearMap.IsSymmetric.conj_eigenvalue_eq_self
+          #check LinearMap.IsSymmetric.orthogonalFamily_eigenspaces
+          EOF
+          lake env lean /tmp/MathlibSpectralProbe.lean
+      - name: G2 fail-closed hygiene
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -R -n -E '\b(sorry|admit)\b' lean MCore --include='*.lean'; then exit 1; fi
+          if grep -R -n -E '^[[:space:]]*(axiom|constant|constants)[[:space:]]' lean MCore --include='*.lean'; then exit 1; fi
+      - name: G3 preserve frozen K30 boundary
+        run: lake build MCore.K29 MCore.K30
+      - name: G4 compressed spectral core
+        run: lake build MCore.FinalCore MCore.SpectralCore
+      - name: G5 axiom closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat >/tmp/CoreAxioms.lean <<'EOF'
+          import MCore.SpectralCore
+          #print axioms MCore.final_frontier_blocks_close_k20
+          #print axioms MCore.final_spectral_realization_implies_mass_gap
+          #print axioms MCore.final_core_closes_conditional_chain
+          #print axioms MCore.final_core_target_still_open
+          #print axioms MCore.final_core_no_promotion
+          #print axioms MCore.decay_implies_exclusion
+          EOF
+          lake env lean /tmp/CoreAxioms.lean | tee /tmp/core-axioms.log
+          test "$(grep -c 'does not depend on any axioms' /tmp/core-axioms.log || true)" -eq 6
+      - name: G6 endpoint and analytic-frontier firewall
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat >/tmp/CoreChecks.lean <<'EOF'
+          import MCore.SpectralCore
+          open MCore
+          example : ¬ Nonempty (ProofCertificate k6_dependency.target) := final_core_no_promotion
+          example : k6_dependency.target.status = .openBridge := final_core_target_still_open
+          example {M : SpectralDecayModel}
+              (T : DecayToSpectralExclusion M)
+              (m : M.Rate) (psi : M.State)
+              (hm : M.positiveRate m)
+              (hp : M.physical psi)
+              (ho : M.orthogonalToVacuum psi)
+              (hd : M.matrixElementDecay m psi) :
+              M.excludesBelow m psi := decay_implies_exclusion T m psi hm hp ho hd
+          EOF
+          lake env lean /tmp/CoreChecks.lean
+          grep -q 'def SpectralAnalyticOpenBridge' lean/MCore/SpectralCore.lean
+          if grep -R -n -E 'def SpectralAnalyticOpenBridge.*:= *True' lean/MCore/SpectralCore.lean; then exit 1; fi
+      - name: G7 umbrella and clean reproduction
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake build MCore
+          lake clean
+          lake build MCore.SpectralCore
+          lake build MCore

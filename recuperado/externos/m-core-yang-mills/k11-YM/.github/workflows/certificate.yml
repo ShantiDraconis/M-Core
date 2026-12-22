@@ -1,0 +1,63 @@
+name: certificate
+on:
+  push:
+  pull_request:
+jobs:
+  k11:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: G0 fail-closed hygiene
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -R -n -E '\b(sorry|admit)\b' lean MCore --include='*.lean'; then exit 1; fi
+          if grep -R -n -E '^[[:space:]]*(axiom|constant|constants)[[:space:]]' lean MCore --include='*.lean'; then exit 1; fi
+      - name: G1 preserve K3-K10
+        run: |
+          lake build MCore.K3
+          lake build MCore.K4
+          lake build MCore.K5
+          lake build MCore.K6
+          lake build MCore.K7
+          lake build MCore.K8
+          lake build MCore.K9.Classical
+          lake build MCore.K9
+          lake build MCore.K10
+      - name: G2 explicit K11 build
+        run: lake build MCore.K11
+      - name: G3 K11 semantic axiom closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > /tmp/K11Axioms.lean <<'EOF'
+          import MCore.K11
+          #print axioms MCore.k11_quantum_scope
+          #print axioms MCore.k11_hilbert_still_separate
+          #print axioms MCore.k11_gap_still_separate
+          #print axioms MCore.k11_target_still_open
+          #print axioms MCore.k11_no_promotion
+          EOF
+          lake env lean /tmp/K11Axioms.lean | tee /tmp/k11_axioms.log
+          test "$(grep -c 'does not depend on any axioms' /tmp/k11_axioms.log || true)" -eq 5
+      - name: G4 negative K11 firewall
+        shell: bash
+        run: |
+          cat > /tmp/K11Negative.lean <<'EOF'
+          import MCore.K11
+          open MCore
+          example : ¬ Nonempty (ProofCertificate k6_dependency.target) := k11_no_promotion
+          example : k6_dependency.target.status = .openBridge := k11_target_still_open
+          example : k8_target.hilbert = .physicalHilbertSpace := k11_hilbert_still_separate
+          example : k8_target.gap = .positiveMassGap := k11_gap_still_separate
+          EOF
+          lake env lean /tmp/K11Negative.lean
+      - name: G5 umbrella build
+        run: lake build MCore
+      - name: G6 clean reproduction
+        run: |
+          lake clean
+          lake build MCore.K10
+          lake build MCore.K11
+          lake build MCore

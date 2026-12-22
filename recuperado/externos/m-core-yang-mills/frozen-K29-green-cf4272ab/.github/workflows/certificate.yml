@@ -1,0 +1,56 @@
+name: certificate
+on: [push, pull_request]
+jobs:
+  k29:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: G0 fail-closed hygiene
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -R -n -E '\b(sorry|admit)\b' lean MCore --include='*.lean'; then exit 1; fi
+          if grep -R -n -E '^[[:space:]]*(axiom|constant|constants)[[:space:]]' lean MCore --include='*.lean'; then exit 1; fi
+      - name: G1 preserve exact K28 boundary
+        run: lake build MCore.K27 MCore.K28
+      - name: G2 explicit K29 build
+        run: lake build MCore.K29
+      - name: G3 K29 semantic axiom closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat >/tmp/K29Axioms.lean <<'EOF'
+          import MCore.K29
+          #print axioms MCore.k29_realization_is_mass_gap
+          #print axioms MCore.k29_transfer_builds_k20_bridge
+          #print axioms MCore.k29_blocks_and_transfer_yield_mass_gap
+          #print axioms MCore.k29_target_still_open
+          #print axioms MCore.k29_no_promotion
+          EOF
+          lake env lean /tmp/K29Axioms.lean | tee /tmp/k29.log
+          test "$(grep -c 'does not depend on any axioms' /tmp/k29.log || true)" -eq 5
+      - name: G4 spectral-realization firewall
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat >/tmp/K29Negative.lean <<'EOF'
+          import MCore.K29
+          open MCore
+          example : ¬ Nonempty (ProofCertificate k6_dependency.target) := k29_no_promotion
+          example : k6_dependency.target.status = .openBridge := k29_target_still_open
+          -- K20FrontierClosed alone cannot construct K29SpectralGapRealization.
+          -- Positivity and exclusion of low spectrum remain explicit witness fields.
+          EOF
+          lake env lean /tmp/K29Negative.lean
+          if grep -R -n -E '^theorem .*K20FrontierClosed.*K29SpectralGapRealization' lean/MCore/K29.lean; then exit 1; fi
+      - name: G5 umbrella build
+        run: lake build MCore
+      - name: G6 clean reproduction
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake clean
+          lake build MCore.K28
+          lake build MCore.K29
+          lake build MCore
