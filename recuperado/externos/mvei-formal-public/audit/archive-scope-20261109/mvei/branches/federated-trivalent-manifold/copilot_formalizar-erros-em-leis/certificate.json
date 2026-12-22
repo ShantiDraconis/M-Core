@@ -1,0 +1,294 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/federated-trivalent-manifold",
+ "branch": "copilot/formalizar-erros-em-leis",
+ "branch_state": "parada",
+ "head_commit": "1f75acedead2db4f6339a427c7551196bcc59f8d",
+ "head_commit_date": "2026-07-15T11:03:46+00:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "1f75acedead2db4f6339a427c7551196bcc59f8d",
+   "date": "2026-07-15T11:03:46+00:00",
+   "subject": "feat: add Lean 4 formalization — Regra1–7 + Pesquisa + lake build files"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-05T15:19:16+00:00",
+  "lean": [
+   "leanprover/lean4:v4.19.0"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "Pesquisa.cada_erro_vira_regra",
+   "file": "lean/Pesquisa.lean",
+   "line": 73,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": ∀ e : ErroIsolado, nome_regra e ≠ \"\""
+  },
+  {
+   "name": "Pesquisa.colapso_com_novo_axioma",
+   "file": "lean/Pesquisa.lean",
+   "line": 105,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(ax : NovoAxiomaMatematico) : ∃ regime_novo : Trivalente, regime_novo = Trivalente.Verdade"
+  },
+  {
+   "name": "Pesquisa.regime_e_meio",
+   "file": "lean/Pesquisa.lean",
+   "line": 83,
+   "state": "condicional",
+   "axioms_beyond_standard": [
+    "Regra6.Regra6_RiemannZerosAxiom",
+    "Regra6.zeta"
+   ],
+   "statement": ": pesquisa_atual.regime = Trivalente.Meio"
+  },
+  {
+   "name": "Pesquisa.sem_novo_axioma_regime_e_meio",
+   "file": "lean/Pesquisa.lean",
+   "line": 110,
+   "state": "condicional",
+   "axioms_beyond_standard": [
+    "Regra6.Regra6_RiemannZerosAxiom",
+    "Regra6.zeta"
+   ],
+   "statement": ": pesquisa_atual.regime = Trivalente.Meio"
+  },
+  {
+   "name": "Regra1.teardown_idempotente",
+   "file": "lean/Regra1.lean",
+   "line": 35,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ (s : Regra1.SystemState), Regra1.teardown (Regra1.teardown s) = Regra1.teardown s"
+  },
+  {
+   "name": "Regra1.teardown_obrigatorio",
+   "file": "lean/Regra1.lean",
+   "line": 26,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ (s : Regra1.SystemState),   s.port = \"0.0.0.0:5555\" → s.port_open = true → ∃ s', s' = Regra1.teardown s ∧ s'.port_open = false"
+  },
+  {
+   "name": "Regra2.cifracao_obrigatoria",
+   "file": "lean/Regra2.lean",
+   "line": 37,
+   "state": "condicional",
+   "axioms_beyond_standard": [
+    "Regra2.aes_gcm_256"
+   ],
+   "statement": "(log : String) (k : Key) (h : log ≠ \"\") : ∃ el : EncryptedLog, el = cifrar_exodus log k"
+  },
+  {
+   "name": "Regra2.exodus_nao_perde_dados",
+   "file": "lean/Regra2.lean",
+   "line": 44,
+   "state": "condicional",
+   "axioms_beyond_standard": [
+    "Regra2.aes_gcm_256"
+   ],
+   "statement": "(log : String) (k : Key) : ∃ _ : EncryptedLog, True"
+  },
+  {
+   "name": "Regra3.separacao_gpt_claude_llama",
+   "file": "lean/Regra3.lean",
+   "line": 47,
+   "state": "condicional",
+   "axioms_beyond_standard": [
+    "Regra3.hkdf",
+    "Regra3.hkdf_separacao"
+   ],
+   "statement": "(m : MasterSecret) : k_gpt_claude m ≠ k_claude_llama m"
+  },
+  {
+   "name": "Regra3.separacao_llama_claude",
+   "file": "lean/Regra3.lean",
+   "line": 53,
+   "state": "condicional",
+   "axioms_beyond_standard": [
+    "Regra3.hkdf",
+    "Regra3.hkdf_separacao"
+   ],
+   "statement": "(m : MasterSecret) : k_llama_gpt m ≠ k_claude_llama m"
+  },
+  {
+   "name": "Regra3.separacao_llama_gpt_claude",
+   "file": "lean/Regra3.lean",
+   "line": 40,
+   "state": "condicional",
+   "axioms_beyond_standard": [
+    "Regra3.hkdf",
+    "Regra3.hkdf_separacao"
+   ],
+   "statement": "(m : MasterSecret) : k_llama_gpt m ≠ k_gpt_claude m"
+  },
+  {
+   "name": "Regra3.todos_dominios_distintos",
+   "file": "lean/Regra3.lean",
+   "line": 59,
+   "state": "condicional",
+   "axioms_beyond_standard": [
+    "Regra3.hkdf",
+    "Regra3.hkdf_separacao"
+   ],
+   "statement": "(m : MasterSecret) : k_llama_gpt m ≠ k_gpt_claude m ∧ k_gpt_claude m ≠ k_claude_llama m ∧ k_llama_gpt m ≠ k_claude_llama m"
+  },
+  {
+   "name": "Regra4.corolario_novo_axioma_necessario",
+   "file": "lean/Regra4.lean",
+   "line": 59,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": ¬ (∃ (crypto : CryptoAxiom), P_ne_NP)"
+  },
+  {
+   "name": "Regra4.regra4_barreira",
+   "file": "lean/Regra4.lean",
+   "line": 52,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": ¬ (CryptoAxiom → P_ne_NP)"
+  },
+  {
+   "name": "Regra5.integral_monotone",
+   "file": "lean/Regra5.lean",
+   "line": 52,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ (e : Regra5.Trajectory) (t : Regra5.Time), Regra5.integral_e e t ≤ Regra5.integral_e e (t + 1)"
+  },
+  {
+   "name": "Regra5.regime_meio_implica_integral_positivo",
+   "file": "lean/Regra5.lean",
+   "line": 61,
+   "state": "condicional",
+   "axioms_beyond_standard": [
+    "Regra5.conservacao_exodus"
+   ],
+   "statement": "∀ (e : Regra5.Trajectory) (t₀ : Regra5.Time),   Regra5.regime_meio e t₀ → ∀ (T : Regra5.Time), T > t₀ → Regra5.integral_e e T ≠ 0"
+  },
+  {
+   "name": "Regra5.sistema_nao_colapsa_sem_novo_axioma",
+   "file": "lean/Regra5.lean",
+   "line": 43,
+   "state": "condicional",
+   "axioms_beyond_standard": [
+    "Regra5.conservacao_exodus"
+   ],
+   "statement": "∀ (e : Regra5.Trajectory) (t₀ : Regra5.Time), e t₀ ≠ 0 → ¬∀ (T : Regra5.Time), T > t₀ → Regra5.integral_e e T = 0"
+  },
+  {
+   "name": "Regra6.rh_from_axiom",
+   "file": "lean/Regra6.lean",
+   "line": 57,
+   "state": "condicional",
+   "axioms_beyond_standard": [
+    "Regra6.Regra6_RiemannZerosAxiom",
+    "Regra6.zeta"
+   ],
+   "statement": "Regra6.RH"
+  },
+  {
+   "name": "Regra6.zero_nontrivial_re_um_meio",
+   "file": "lean/Regra6.lean",
+   "line": 47,
+   "state": "condicional",
+   "axioms_beyond_standard": [
+    "Regra6.Regra6_RiemannZerosAxiom",
+    "Regra6.zeta"
+   ],
+   "statement": "∀ (s : Regra6.Complex), Regra6.zeta s = 0 → Regra6.nontrivial_zero s → s.re = 1"
+  },
+  {
+   "name": "Regra7.conj_comm",
+   "file": "lean/Regra7.lean",
+   "line": 54,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(a b : Trivalente) : conj a b = conj b a"
+  },
+  {
+   "name": "Regra7.disj_comm",
+   "file": "lean/Regra7.lean",
+   "line": 57,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(a b : Trivalente) : disj a b = disj b a"
+  },
+  {
+   "name": "Regra7.meio_nao_e_falso",
+   "file": "lean/Regra7.lean",
+   "line": 60,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": Trivalente.Meio ≠ Trivalente.Falso"
+  },
+  {
+   "name": "Regra7.meio_nao_e_verdade",
+   "file": "lean/Regra7.lean",
+   "line": 63,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": Trivalente.Meio ≠ Trivalente.Verdade"
+  },
+  {
+   "name": "Regra7.neg_neg",
+   "file": "lean/Regra7.lean",
+   "line": 49,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(v : Trivalente) : neg (neg v) = v"
+  },
+  {
+   "name": "Regra7.poincare_provado",
+   "file": "lean/Regra7.lean",
+   "line": 91,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": Poincare.status = Trivalente.Verdade"
+  },
+  {
+   "name": "Regra7.pvsnp_aberto",
+   "file": "lean/Regra7.lean",
+   "line": 93,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": PvsNP.status = Trivalente.Meio"
+  }
+ ],
+ "closed": 9,
+ "files_sha256": {
+  "lakefile.lean": "b7762f866732db8f2858941fa06686d9fae6a51d484646cfb64079de1cdb720c",
+  "lean-toolchain": "780c5b3424b12629ebe77451eda1ac2a2079bc7b81b6fa37969892afb8d32c0e",
+  "lean/Pesquisa.lean": "3dbff49491faaeb2290fd60d7fe86fdff0cfd62404db79f55acf69919c90a249",
+  "lean/Regra1.lean": "919aaa6726ff4a0f51fd639bfc8d230c3b65f9116711a9c99a0621e66eb0422a",
+  "lean/Regra2.lean": "a2b8bc4b6d739fd35dd31c141acfe339a1044604d9c86edb9ece51da32ec72e4",
+  "lean/Regra3.lean": "36c4bbca15f8d4d5876d04e47fd4362ad06ea8a220ce9fcb1d716fff9132bc73",
+  "lean/Regra4.lean": "cbfd12fff1621b9f62f99e976100af06bec84f99e05c38de9c779c3ff2ea033d",
+  "lean/Regra5.lean": "8b1079b962f0b99465dcf8df643b4ad7afc3d894dd8a2cd65aa1f922403b62f4",
+  "lean/Regra6.lean": "3d2bf47006467303533610f12e09f32479ef7ad6cae8ce080ab3213df0beb702",
+  "lean/Regra7.lean": "45d8054ef2f4a062a4bac638b4fabea50d5eeca9a3219eefab2d7cab1296cba4"
+ },
+ "published_at": "2026-11-05T17:42:59Z",
+ "certificate_sha256": "698811052facbf3c369130d2732408013e1a577eb3148fa084d6fbc950746929"
+}

@@ -1,0 +1,299 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/Universe-0-0",
+ "branch": "copilot/add-epistemological-operating-system",
+ "branch_state": "parada",
+ "head_commit": "b9651bdc51be9b976e1aa33be4c698b8256a75f3",
+ "head_commit_date": "2025-12-31T02:10:30+00:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "b9651bdc51be9b976e1aa33be4c698b8256a75f3",
+   "date": "2025-12-31T02:10:30+00:00",
+   "subject": "Add comprehensive implementation summary for Universe-00 system"
+  },
+  {
+   "commit": "b9bed8cdf4977bf5f23e54d216134277602b7907",
+   "date": "2025-12-31T02:08:39+00:00",
+   "subject": "Add Universe-00 integration documentation and update AGENTS.md governance"
+  },
+  {
+   "commit": "71f4b2f825c3ce1c02e48b6802b03e29ca4befc3",
+   "date": "2025-12-31T02:05:14+00:00",
+   "subject": "Implement Universe-00 epistemological operating system core"
+  },
+  {
+   "commit": "8457d96895dccc46a48ec946382b7fe353628799",
+   "date": "2025-12-31T01:52:19+00:00",
+   "subject": "Initial plan"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-05T15:19:16+00:00",
+  "lean": [
+   "leanprover/lean4:v4.19.0"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "Universe00.Core.Outcome.associativity",
+   "file": "Universe00/Core/Outcome.lean",
+   "line": 164,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ {α β γ : Type u} (oa : Universe00.Core.Outcome α) (f : α → Universe00.Core.Outcome β)   (g : β → Universe00.Core.Outcome γ), oa >>= f >>= g = oa >>= fun x => f x >>= g"
+  },
+  {
+   "name": "Universe00.Core.Outcome.first_limit_dominates",
+   "file": "Universe00/Core/Outcome.lean",
+   "line": 178,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ {α β : Type u} (ℓ : Universe00.Core.LimitState),   α → ∀ (f : α → Universe00.Core.Outcome β), Universe00.Core.Outcome.limit ℓ >>= f = Universe00.Core.Outcome.limit ℓ"
+  },
+  {
+   "name": "Universe00.Core.Outcome.left_identity",
+   "file": "Universe00/Core/Outcome.lean",
+   "line": 148,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ {α β : Type u} (a : α) (f : α → Universe00.Core.Outcome β), Universe00.Core.Outcome.pure a >>= f = f a"
+  },
+  {
+   "name": "Universe00.Core.Outcome.limit_preserves_through_bind",
+   "file": "Universe00/Core/Outcome.lean",
+   "line": 174,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ {α β : Type u} (ℓ : Universe00.Core.LimitState) (f : α → Universe00.Core.Outcome β),   Universe00.Core.Outcome.limit ℓ >>= f = Universe00.Core.Outcome.limit ℓ"
+  },
+  {
+   "name": "Universe00.Core.Outcome.limit_preserves_through_map",
+   "file": "Universe00/Core/Outcome.lean",
+   "line": 169,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ {α β : Type u} (f : α → β) (ℓ : Universe00.Core.LimitState),   Universe00.Core.Outcome.map f (Universe00.Core.Outcome.limit ℓ) = Universe00.Core.Outcome.limit ℓ"
+  },
+  {
+   "name": "Universe00.Core.Outcome.right_identity",
+   "file": "Universe00/Core/Outcome.lean",
+   "line": 160,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ {α : Type u} (oa : Universe00.Core.Outcome α), oa >>= Universe00.Core.Outcome.pure = oa"
+  },
+  {
+   "name": "Universe00.Core.Regime.conservativeExtension_refl",
+   "file": "Universe00/Core/Regime.lean",
+   "line": 126,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(r : Regime) : conservativeExtension r r = true"
+  },
+  {
+   "name": "Universe00.Core.Regime.conservativeExtension_trans",
+   "file": "Universe00/Core/Regime.lean",
+   "line": 134,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(r1 r2 r3 : Regime) : conservativeExtension r1 r2 = true → conservativeExtension r2 r3 = true → conservativeExtension r1 r3 = true"
+  },
+  {
+   "name": "Universe00.Examples.claimIsVerified",
+   "file": "Universe00/Examples/Division.lean",
+   "line": 122,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": divisionClaim.isProved = true"
+  },
+  {
+   "name": "Universe00.Examples.classicalCompositionIsLimit",
+   "file": "Universe00/Examples/Division.lean",
+   "line": 69,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [],
+   "statement": ": ∃ ℓ : LimitState, classicalComposition = Outcome.limit ℓ"
+  },
+  {
+   "name": "Universe00.Examples.classicalIsLimit",
+   "file": "Universe00/Examples/Division.lean",
+   "line": 41,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [],
+   "statement": ": ∃ ℓ : LimitState, classicalExample = Outcome.limit ℓ"
+  },
+  {
+   "name": "Universe00.Examples.meadowCompositionIsValue",
+   "file": "Universe00/Examples/Division.lean",
+   "line": 79,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": meadowComposition = Outcome.value 0"
+  },
+  {
+   "name": "Universe00.Examples.meadowIsValue",
+   "file": "Universe00/Examples/Division.lean",
+   "line": 56,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": meadowExample = Outcome.value 0"
+  },
+  {
+   "name": "Universe00.Examples.normalPreserved",
+   "file": "Universe00/Examples/Division.lean",
+   "line": 91,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": normalDivision = Outcome.value 10"
+  },
+  {
+   "name": "Universe00.Laws.classical_embedding_preserves",
+   "file": "Universe00/Laws/Conservativity.lean",
+   "line": 99,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type u} (x : α) : (classical_embedding x).isValue = true"
+  },
+  {
+   "name": "Universe00.Laws.classical_logic_preserved",
+   "file": "Universe00/Laws/NonExplosion.lean",
+   "line": 104,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": False → ∀ (P : Prop), P"
+  },
+  {
+   "name": "Universe00.Laws.classical_regime_faithful",
+   "file": "Universe00/Laws/Conservativity.lean",
+   "line": 51,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type u} : Universe00.Core.Regime.Classical = Universe00.Core.Regime.Classical"
+  },
+  {
+   "name": "Universe00.Laws.composition_preserves_first_limit",
+   "file": "Universe00/Laws/Preservation.lean",
+   "line": 90,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "{α β γ : Type u} (f : α → Outcome β) (g : β → Outcome γ) (ℓ : LimitState) : ((Outcome.limit ℓ : Outcome α) >>= f) >>= g = (Outcome.limit ℓ : Outcome γ)"
+  },
+  {
+   "name": "Universe00.Laws.incompatible_regimes_detected",
+   "file": "Universe00/Laws/ExplicitRegimes.lean",
+   "line": 107,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α β γ : Type u} (op1 : RegimeIndexedOp α β) (op2 : RegimeIndexedOp β γ) : ¬regimesCompatible op1.regime op2.regime → ∃ ℓ : LimitState, True"
+  },
+  {
+   "name": "Universe00.Laws.limit_excludes_value",
+   "file": "Universe00/Laws/Preservation.lean",
+   "line": 104,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type u} (ℓ : LimitState) : ¬ ∃ (a : α), (Outcome.limit ℓ : Outcome α) = Outcome.value a"
+  },
+  {
+   "name": "Universe00.Laws.limit_no_explosion",
+   "file": "Universe00/Laws/NonExplosion.lean",
+   "line": 60,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type u} (ℓ : LimitState) (P Q : Prop) : (∃ (x : Outcome α), x = Outcome.limit ℓ) → ¬(P ∧ Q) ∨ (P ∧ Q)"
+  },
+  {
+   "name": "Universe00.Laws.limit_not_false",
+   "file": "Universe00/Laws/NonExplosion.lean",
+   "line": 36,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type u} (ℓ : LimitState) (arb : α) : ¬ ((Outcome.limit ℓ : Outcome α) = Outcome.value arb)"
+  },
+  {
+   "name": "Universe00.Laws.limits_have_structure",
+   "file": "Universe00/Laws/NonExplosion.lean",
+   "line": 79,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(ℓ : LimitState) : ∃ reason : String, ℓ = LimitState.ArbitraryChoice reason ∨ ℓ = LimitState.LostUniqueness reason ∨ ℓ = LimitState.Contradiction reason ∨ ℓ = LimitState.Undecidable reason ∨ ℓ = LimitState.RegimeBoundary reason"
+  },
+  {
+   "name": "Universe00.Laws.map_preserves_limit",
+   "file": "Universe00/Laws/Preservation.lean",
+   "line": 136,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α β : Type u} (f : α → β) (ℓ : LimitState) : Outcome.map f (Outcome.limit ℓ : Outcome α) = (Outcome.limit ℓ : Outcome β)"
+  },
+  {
+   "name": "Universe00.Laws.no_unlabeled_claims",
+   "file": "Universe00/Laws/Traceability.lean",
+   "line": 116,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{α : Type u} : ∀ (x : α), ∃ (c : Claim α), c.statement = x"
+  },
+  {
+   "name": "Universe00.Laws.status_weakens",
+   "file": "Universe00/Laws/Traceability.lean",
+   "line": 67,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "{α β : Type u} (c1 : Claim α) (c2 : Claim β) : let combined"
+  },
+  {
+   "name": "Universe00.Operators.sdiv_boundary_at_zero",
+   "file": "Universe00/Operators/SafeDiv.lean",
+   "line": 96,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "{α : Type u} [Div α] [BEq α] [OfNat α 0] (n : α) : ∃ ℓ : LimitState, sdiv Regime.Classical α n 0 = Outcome.limit ℓ"
+  },
+  {
+   "name": "Universe00.Operators.sdiv_preserves_classical",
+   "file": "Universe00/Operators/SafeDiv.lean",
+   "line": 82,
+   "state": "nao_alcancado",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "{α : Type u} [Div α] [BEq α] [OfNat α 0] (n d : α) (h : d ≠ 0) : ∃ v : α, sdiv Regime.Classical α n d = Outcome.value v"
+  }
+ ],
+ "closed": 18,
+ "files_sha256": {
+  "Universe00/Core/Outcome.lean": "aa1739c4e42e8d2b1ec7629867618a64c6b0d4bc64d66087c78030c406e61df6",
+  "Universe00/Core/Regime.lean": "5f84386a06058d5c9cf4cfa5e835bf87ae14a53dcbed2a8a6a85c0f9b62149e6",
+  "Universe00/Core/Status.lean": "ae8759d24fbd7e2dd476c81f52c99df2488869e6a19d69e4fb78e01ac64c8b46",
+  "Universe00/Examples/Division.lean": "3bebf883d93617a92999f191a2a2ebe2da57960e00d136a1ff76489c6ab3fe3c",
+  "Universe00/Laws/Conservativity.lean": "06c6a81e59fb76b95f03bacf9b4e43f01d78efdfaa9e82cad2fe9eb9b80763ff",
+  "Universe00/Laws/ExplicitRegimes.lean": "f796527a16bb904831a37c54403979a6bf4ca8cccf9831d0eecce27876cf1b26",
+  "Universe00/Laws/NonExplosion.lean": "97802fe493e3339efc8692175c86992139024d1472d3785f4f9143793fe079db",
+  "Universe00/Laws/Preservation.lean": "e2e8e24784e16bf101d3308b266a31071ab3f1ee04aaa1b9242f620c5f7102d9",
+  "Universe00/Laws/Traceability.lean": "92fc53efcf9969ba6e699807e8df3eab5a6a9fe491f56b4d1f7e8aeaabc13316",
+  "Universe00/Operators/SafeDiv.lean": "953f74f3d454654902285312f7972c92365b8458dac7fde9d7cc21573d18575f"
+ },
+ "published_at": "2026-11-05T17:43:10Z",
+ "certificate_sha256": "11d8e7f3ef61b2308ae12546f4bb8194fb4852152ab0d2ba50e013265e5508bd"
+}
