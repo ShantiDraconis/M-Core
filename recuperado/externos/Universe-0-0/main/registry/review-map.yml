@@ -1,0 +1,106 @@
+---
+# Universe-0-0 Review Map
+#
+# This file tracks the cross-review status between the classical (universal)
+# and symbolic (universal-00) frameworks.
+#
+# For each result/theorem:
+#   - id: Unique identifier (shared between both universals)
+#   - problem: Parent problem ID
+#   - title: Human-readable title
+#   - symbolic_repo: Repository for symbolic version
+#   - symbolic_status: Status in symbolic framework
+#   - classical_repo: Repository for classical version
+#   - classical_status: Status in classical framework
+#
+# Status values:
+#   - "proved"              : Formally proved
+#   - "proved-symbolic"     : Proved in symbolic/I-framework
+#   - "partial"             : Partially complete
+#   - "proposed"            : Proposed but not proved
+#   - "conjectural"         : Conjectured
+#   - "aligned"             : Aligned between both frameworks
+#   - "divergent"           : Frameworks diverge on this result
+#   - "missing-proof"       : Classical proof missing
+#   - "missing-symbolic"    : Symbolic version missing
+#   - "under-review"        : Currently being reviewed
+#
+
+results:
+  # Riemann Hypothesis Results
+  - id: RH-I-COLLAPSE
+    problem: RH
+    title: "Riemann Zeros via I-Collapse"
+    symbolic_repo: "millennium-riemann-I"
+    symbolic_status: "proposed"
+    classical_repo: null
+    classical_status: "missing-proof"
+    mode_used: "symbolic"
+
+  - id: RH-BALANCE-FUNC
+    problem: RH
+    title: "Energy Balance Functional for ξ(s)"
+    symbolic_repo: "millennium-riemann-I"
+    symbolic_status: "proposed"
+    classical_repo: null
+    classical_status: "missing-proof"
+    mode_used: "symbolic"
+
+  # P vs NP Results
+  - id: PNP-SYMBOLIC-AXIOMS
+    problem: PNP
+    title: "P vs NP Symbolic Axioms Framework"
+    symbolic_repo: "p-vs-np-symbolic-axioms"
+    symbolic_status: "proposed"
+    classical_repo: null
+    classical_status: "missing-proof"
+    mode_used: "symbolic"
+
+  - id: PNP-COMPLEXITY
+    problem: PNP
+    title: "Symbolic Complexity Framework"
+    symbolic_repo: "millennium-p-vs-np-I"
+    symbolic_status: "proposed"
+    classical_repo: null
+    classical_status: "missing-proof"
+    mode_used: "symbolic"
+
+  # Navier-Stokes Results
+  - id: NS-I-DYNAMICS
+    problem: NS
+    title: "Navier-Stokes via I-Constant Dynamics"
+    symbolic_repo: "millennium-navier-stokes-I"
+    symbolic_status: "proposed"
+    classical_repo: null
+    classical_status: "missing-proof"
+    mode_used: "symbolic"
+
+  # Core Framework Results
+  - id: I-CONST-CORE
+    problem: I-CONST
+    title: "I-Constant Core Definition"
+    symbolic_repo: "i-constant-core"
+    symbolic_status: "proved-symbolic"
+    classical_repo: null
+    classical_status: "missing-proof"
+    mode_used: "symbolic"
+
+  - id: SBFE-FIELD
+    problem: SBFE
+    title: "SBFE Field Equation Formulation"
+    symbolic_repo: "sbfe-field-equation"
+    symbolic_status: "proposed"
+    classical_repo: null
+    classical_status: "missing-proof"
+    mode_used: "symbolic"
+
+# Review summary statistics
+# (Can be computed manually or by a future consistency check script)
+summary:
+  total_results: 7
+  symbolic_proved: 1
+  classical_proved: 0
+  aligned: 0
+  missing_classical: 7
+  missing_symbolic: 0
+  under_review: 0

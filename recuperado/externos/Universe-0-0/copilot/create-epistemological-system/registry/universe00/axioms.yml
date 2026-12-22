@@ -1,0 +1,227 @@
+# Universe 00 Axioms Registry
+
+## Purpose
+This registry tracks all axioms (ASSUMED statements) in the Universe 00 system.
+Every axiom must be explicitly declared and justified.
+
+## Format
+```yaml
+axiom_id: AXIOM-ID
+name: Human-readable name
+statement: Formal statement
+justification: Why we assume this
+regime: Which regime(s) this applies to
+alternatives: What happens if we don't assume this
+status: active | deprecated | replaced
+introduced: YYYY-MM-DD
+references: [list of documents]
+```
+
+---
+
+## Core Axioms
+
+### CONSERVATIVITY
+```yaml
+axiom_id: CONSERVATIVITY
+name: Law 0 - Conservativity
+statement: "All classical mathematics remains valid in Universe 00"
+justification: "Conservative extension principle - we extend, not replace"
+regime: [Classical, all]
+alternatives: "Reject classical mathematics (radical constructivism)"
+status: active
+introduced: 2025-12-31
+references:
+  - provers/lean/Universe00/Laws/Conservativity.lean
+  - docs/universe00/ANCHOR-PAPER.md
+```
+
+### PRESERVATION
+```yaml
+axiom_id: PRESERVATION
+name: Law 1 - Limit Preservative
+statement: "When structural impossibility occurs, return limit state not arbitrary value"
+justification: "Prevents ad-hoc choices and maintains mathematical honesty"
+regime: [all]
+alternatives: "Allow arbitrary choices (breaks traceability)"
+status: active
+introduced: 2025-12-31
+references:
+  - provers/lean/Universe00/Laws/Preservation.lean
+```
+
+### NON-EXPLOSION
+```yaml
+axiom_id: NON-EXPLOSION
+name: Law 2 - Non-Explosion
+statement: "From a limit state, we cannot derive arbitrary conclusions"
+justification: "Limits are boundary data, not contradictions"
+regime: [all]
+alternatives: "Use explosion principle (classical logic approach)"
+status: active
+introduced: 2025-12-31
+references:
+  - provers/lean/Universe00/Laws/NonExplosion.lean
+```
+
+### EXPLICIT-REGIMES
+```yaml
+axiom_id: EXPLICIT-REGIMES
+name: Law 3 - Explicit Regimes
+statement: "Every law must declare its regime (domain of validity)"
+justification: "Prevents implicit universalization"
+regime: [all]
+alternatives: "Allow implicit scope (leads to confusion)"
+status: active
+introduced: 2025-12-31
+references:
+  - provers/lean/Universe00/Laws/ExplicitRegimes.lean
+```
+
+### ANTI-AD-HOC
+```yaml
+axiom_id: ANTI-AD-HOC
+name: Law 4 - Anti-ad hoc
+statement: "Every limit resolution must be explicitly declared as regime or axiom"
+justification: "No hidden conventions"
+regime: [all]
+alternatives: "Allow hidden conventions (breaks traceability)"
+status: active
+introduced: 2025-12-31
+references:
+  - provers/lean/Universe00/Laws/AntiAdHoc.lean
+```
+
+### TRACEABILITY
+```yaml
+axiom_id: TRACEABILITY
+name: Law 5 - Traceability
+statement: "Every statement must be labeled PROVED, ASSUMED, or CONJECTURAL"
+justification: "Maintains intellectual honesty (anti-sect principle)"
+regime: [all]
+alternatives: "Allow unlabeled claims (becomes dogma)"
+status: active
+introduced: 2025-12-31
+references:
+  - provers/lean/Universe00/Laws/Traceability.lean
+  - provers/lean/Universe00/Core/Status.lean
+```
+
+---
+
+## Regime-Specific Axioms
+
+### LEM (Law of Excluded Middle)
+```yaml
+axiom_id: LEM
+name: Law of Excluded Middle
+statement: "∀ p : Prop, p ∨ ¬p"
+justification: "Standard classical logic"
+regime: [Classical]
+alternatives: "Reject LEM (constructive mathematics)"
+status: active
+introduced: 2025-12-31
+references:
+  - provers/lean/Universe00/Laws/ExplicitRegimes.lean
+notes: "NOT valid in Constructive regime"
+```
+
+### MEADOW-AXIOMS
+```yaml
+axiom_id: MEADOW-AXIOMS
+name: Meadow Algebra Axioms
+statement: "Division is total: 0/0 = 0, a/0 = 0 for all a"
+justification: "Regularization for total division"
+regime: [Meadow]
+alternatives: "Partial division (Classical approach)"
+status: active
+introduced: 2025-12-31
+references:
+  - provers/lean/Universe00/Operators/SafeDivision.lean
+  - provers/lean/Universe00/Laws/AntiAdHoc.lean
+notes: "This is an explicit regularization, not hidden convention"
+```
+
+### PRINCIPAL-VALUE
+```yaml
+axiom_id: PRINCIPAL-VALUE
+name: Principal Value Convention
+statement: "Choose root with smallest positive argument for complex multivalued functions"
+justification: "Convention for resolving loss of uniqueness"
+regime: [Custom: complex-principal]
+alternatives: "Return all roots (multivalued functions)"
+status: active
+introduced: 2025-12-31
+references:
+  - provers/lean/Universe00/Laws/AntiAdHoc.lean
+notes: "Explicit convention for complex analysis"
+```
+
+---
+
+## I-Framework Axioms (Universe-0-0 Integration)
+
+### I-CONSTANT
+```yaml
+axiom_id: I-CONSTANT
+name: I = 0/0 Constant
+statement: "I = 0/0 is a well-defined symbolic constant with I² = I"
+justification: "Extends division to indeterminate forms"
+regime: [Symbolic, I-Framework]
+alternatives: "Reject 0/0 as meaningless (classical)"
+status: active
+introduced: 2025-12-31
+references:
+  - universe-00/foundations/axioms/A1-A9.md
+  - provers/lean/Universe00/Operators/SafeDivision.lean
+notes: "Core axiom of Universe-0-0 I-framework"
+```
+
+---
+
+## Meta-Axioms (About the System)
+
+### INESCAPABILITY
+```yaml
+axiom_id: INESCAPABILITY
+name: Inescapability of Limits
+statement: "Any consistent, non-trivial, expressive system must have limits or equivalent mechanism"
+justification: "Generalization of incompleteness and undecidability results"
+regime: [Meta]
+alternatives: "Claim a universal system exists (contradicts Gödel)"
+status: active
+introduced: 2025-12-31
+references:
+  - docs/universe00/FALSIFICATION.md
+notes: "This is the 'defense' axiom - if refuted, Universe 00 fails"
+```
+
+---
+
+## Deprecated/Historical Axioms
+
+(None yet)
+
+---
+
+## Notes
+
+1. **Adding New Axioms**: Must go through review process
+   - File PR with justification
+   - Explain alternatives
+   - Show why needed
+   - Get approval from maintainers
+
+2. **Removing Axioms**: Even more careful
+   - Show what breaks
+   - Provide migration path
+   - Deprecate first, then remove
+
+3. **Axiom Dependencies**: Track in dependency graph
+   - See registry/axiom-dependencies.yml
+   - Prevent circular dependencies
+
+4. **Review Schedule**: Quarterly review of all axioms
+   - Are they still needed?
+   - Can any be proved instead?
+   - Should any be deprecated?

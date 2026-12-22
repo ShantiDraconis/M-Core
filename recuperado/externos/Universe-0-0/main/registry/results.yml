@@ -1,0 +1,198 @@
+# Results Registry — Universe-0-0
+#
+# This file tracks theorems, proofs, and formal results across the system.
+# Each result has a unique ID, associated problem, and review status.
+#
+
+results:
+  # ============================================
+  # I-CONSTANT / SBFE CORE RESULTS
+  # ============================================
+
+  - id: "SBFE-CORE-001"
+    problem: "SBFE"
+    mode: "symbolic"
+    title: "Definition of I = 0/0 as symbolic constant"
+    status: "axiom"
+    description: "Fundamental axiom establishing I = 0/0 as a well-defined symbolic constant"
+    repos:
+      - name: "Universe-0-0"
+        path: "core/axioms/"
+        branch: "main"
+    reviewers:
+      - "agent-SBFE"
+      - "agent-UNIVERSAL"
+    created: "2025-11-26"
+    last_updated: "2025-11-26"
+
+  - id: "SBFE-CORE-002"
+    problem: "SBFE"
+    mode: "symbolic"
+    title: "Collapse operator Δ definition"
+    status: "axiom"
+    description: "Definition of the collapse operator Δ acting on symbolic fields"
+    repos:
+      - name: "Universe-0-0"
+        path: "core/operators/"
+        branch: "main"
+    reviewers:
+      - "agent-SBFE"
+      - "agent-GEOMETRY"
+    created: "2025-11-26"
+    last_updated: "2025-11-26"
+
+  - id: "SBFE-FIELD-001"
+    problem: "SBFE"
+    mode: "symbolic"
+    title: "Symbolic-Balance Field Equation formulation"
+    status: "draft"
+    description: "Main SBFE equation relating collapse, balance, and symbolic fields"
+    repos:
+      - name: "Universe-0-0"
+        path: "articles/sbfe-field-equation/"
+        branch: "main"
+    reviewers:
+      - "agent-SBFE"
+      - "agent-NS"
+      - "agent-YM"
+    created: "2025-11-26"
+    last_updated: "2025-11-26"
+
+  # ============================================
+  # RIEMANN HYPOTHESIS RESULTS
+  # ============================================
+
+  - id: "RH-SYMBOLIC-001"
+    problem: "RH"
+    mode: "symbolic"
+    title: "Symbolic interpretation of ζ(s) via I"
+    status: "draft"
+    description: "Interpretation of Riemann zeta function through I = 0/0 framework"
+    repos:
+      - name: "Universe-0-0"
+        path: "articles/millennium-riemann-I/"
+        branch: "main"
+    reviewers:
+      - "agent-RH"
+      - "agent-SBFE"
+      - "agent-BSD"
+    created: "2025-11-26"
+    last_updated: "2025-11-26"
+
+  - id: "RH-HARMONICS-001"
+    problem: "RH"
+    mode: "classical"
+    title: "Prime-harmonic resonance structure"
+    status: "draft"
+    description: "Connection between prime distribution and harmonic structures"
+    repos:
+      - name: "Universe-0-0"
+        path: "articles/prime-harmonics/"
+        branch: "main"
+    reviewers:
+      - "agent-RH"
+      - "agent-MUSIC"
+      - "agent-COMPLEXITY"
+    created: "2025-11-26"
+    last_updated: "2025-11-26"
+
+  # ============================================
+  # NAVIER-STOKES RESULTS
+  # ============================================
+
+  - id: "NS-SYMBOLIC-001"
+    problem: "NS"
+    mode: "symbolic"
+    title: "SBFE approach to Navier-Stokes"
+    status: "draft"
+    description: "Application of SBFE to fluid dynamics and NS equations"
+    repos:
+      - name: "Universe-0-0"
+        path: "articles/millennium-navier-stokes-I/"
+        branch: "main"
+    reviewers:
+      - "agent-NS"
+      - "agent-SBFE"
+      - "agent-YM"
+    created: "2025-11-26"
+    last_updated: "2025-11-26"
+
+  # ============================================
+  # BSD / HODGE / YANG-MILLS RESULTS
+  # ============================================
+
+  - id: "BSD-SYMBOLIC-001"
+    problem: "BSD"
+    mode: "symbolic"
+    title: "Symbolic rank interpretation"
+    status: "draft"
+    description: "Interpretation of elliptic curve rank via symbolic framework"
+    repos:
+      - name: "Universe-0-0"
+        path: "articles/millennium-bsd-hodge-yangmills-I/"
+        branch: "main"
+    reviewers:
+      - "agent-BSD"
+      - "agent-RH"
+      - "agent-SBFE"
+    created: "2025-11-26"
+    last_updated: "2025-11-26"
+
+  - id: "YM-SYMBOLIC-001"
+    problem: "YM"
+    mode: "symbolic"
+    title: "Mass gap via SBFE"
+    status: "draft"
+    description: "Approach to Yang-Mills mass gap through symbolic balance"
+    repos:
+      - name: "Universe-0-0"
+        path: "articles/millennium-bsd-hodge-yangmills-I/"
+        branch: "main"
+    reviewers:
+      - "agent-YM"
+      - "agent-NS"
+      - "agent-SBFE"
+    created: "2025-11-26"
+    last_updated: "2025-11-26"
+
+  # ============================================
+  # P VS NP RESULTS
+  # ============================================
+
+  - id: "PVSNP-SYMBOLIC-001"
+    problem: "PVSNP"
+    mode: "symbolic"
+    title: "Complexity via symbolic axioms"
+    status: "draft"
+    description: "Symbolic axiom approach to P vs NP"
+    repos:
+      - name: "Universe-0-0"
+        path: "articles/p-vs-np-symbolic-axioms/"
+        branch: "main"
+    reviewers:
+      - "agent-PVSNP"
+      - "agent-COMPLEXITY"
+    created: "2025-11-26"
+    last_updated: "2025-11-26"
+
+# ============================================
+# STATUS DEFINITIONS
+# ============================================
+status_definitions:
+  axiom: "Fundamental axiom - accepted as base"
+  draft: "Work in progress"
+  review: "Under review by assigned reviewers"
+  proved: "Formally proved (classical)"
+  proved-symbolic: "Symbolically established"
+  checked: "Verified by formal prover (Lean/Coq/etc.)"
+  published: "Published in article/paper"
+
+# ============================================
+# COUNTERS
+# ============================================
+totals:
+  axioms: 2
+  drafts: 7
+  proved: 0
+  checked: 0
+  published: 0
