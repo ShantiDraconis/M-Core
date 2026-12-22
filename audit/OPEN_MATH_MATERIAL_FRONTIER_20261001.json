@@ -1,0 +1,152 @@
+{
+  "schema": "ATK_OPEN_MATH_MATERIAL_FRONTIER_V3",
+  "date": "2026-10-01",
+  "policy": {
+    "reuse_before_construct": true,
+    "wrapper_is_not_producer": true,
+    "structural_tristate_is_not_terminal_math": true,
+    "no_hidden_endpoint_assumptions": true,
+    "no_ci_triggered_by_this_audit": true
+  },
+  "global": {
+    "structural_wiring": "CLOSED",
+    "material_lanes": 7,
+    "material_producers_inhabited": 0,
+    "note": "P01 is a closed subgap inside the P-vs-NP lane; the lane remains OPEN_MATH only at the universal SAT lower bound."
+  },
+  "p_vs_np": {
+    "p01": "CLOSED_KERNEL_GREEN_FROZEN_CERTIFIED",
+    "terminal": "UniversalSATLowerBound / UniversalFailure on canonical SAT",
+    "valid_constructive_route": "EffectiveDiagonalCompiler + CanonicalSATFixedPointRealizer.flips_of_fixed -> CandidateKleeneBridge -> universal counterexample producer",
+    "falsified_routes": [
+      "literal fixed point",
+      "SemanticAlignmentCore/output-alignment weakening"
+    ],
+    "semantic_alignment_countermodel_sha": "83ac4e21eb0873e9c2422b7f34f873c72ba1c5d5",
+    "effective_adapter_commit": "72149cc18b144260c41681da9c972e6d09e2e77f",
+    "open_math": true
+  },
+  "riemann": {
+    "canonical_terminal": "Concrete Gram residual / DNToZero / FiniteSpanApproximatesChi",
+    "direct_sufficient_material": "ConcreteLogMajorantCertificate",
+    "concrete_inequality": "∃ K ≥ 0, ∀ N, DN(N) ≤ K / log(N+2)",
+    "adapter_commit": "38509bc8171af702baacc4503f52134db05709bf",
+    "downstream_closed": [
+      "logMajorant tends to zero",
+      "LogMajorantCertificate -> VanishingUpperBound",
+      "VanishingUpperBound -> DNToZero",
+      "DNToZero <-> DNLimit=0",
+      "DNLimit=0 <-> concrete Gram residual",
+      "concrete residual -> FINAL_ROOT"
+    ],
+    "strongest_analytic_attack": "ZERO_RESIDUE_SUM_UNCONDITIONAL_CONTROL via the unconditional BCF decomposition",
+    "warning": "finite-N Gram certificates and observed DN(N) log N behavior do not prove the uniform logarithmic bound",
+    "open_math": true
+  },
+  "beal": {
+    "canonical_terminal": "UniversalTripleGCDLowerBound",
+    "proposition": "∀ d : BealData, 1 < gcd(d.a, gcd(d.b,d.c))",
+    "downstream_closed": [
+      "triple gcd divides all three bases",
+      "nontrivial common divisor -> triple gcd > 1",
+      "triple gcd > 1 -> CommonDivisor",
+      "CommonDivisor <-> CommonPrime",
+      "UniversalTripleGCDLowerBound <-> BealConjecture"
+    ],
+    "open_math": true
+  },
+  "navier_stokes": {
+    "canonical_terminal": "ActualNSToSignedGainCore",
+    "downstream_closed": [
+      "G1 bulk/tail/subcritical budget -> canonical SignedGainCore",
+      "G1 rich EnstrophyData -> NSProducerFirst.EnstrophyData projection",
+      "exact enstrophy balance + strict bulk/tail -> differential inequality with zero quadratic residual",
+      "SignedGainCore normalization -> SignedGainCertificate",
+      "signed gain -> positive dissipation margin"
+    ],
+    "deepest_analytic_residue": [
+      "O1: ActualNS -> uniform joint coherence / analytic joint law",
+      "O2: actual singular-kernel weighted exceptional-tail control",
+      "O3: nonlinear power gain yielding an energy-integrable lower-order coefficient / strict subcritical budget"
+    ],
+    "representation_note": "StrictSignedDepletionProducer and NSProducerFirst use distinct EnstrophyData representations; a canonical alignment adapter is still required before this decomposition can replace the canonical terminal type mechanically.",
+    "open_math": true,
+    "representation_adapter_commit": "03ad152dc61c65542003a257cbdc17399b73d948",
+    "representation_adapter_status": "BUILD_PENDING",
+    "representation_adapter_result": "G1KAdmissible.EnstrophyData -> NSProducerFirst.EnstrophyData, and BulkAbsorption + ExceptionalTailControl + SubcriticalBudget -> canonical SignedGainCore with C=0",
+    "unified_branch": "atk/ns-material-unified-20261001",
+    "unified_commit": "2e4fe05d9f20a9635f179f2a146008bf604c7328"
+  },
+  "hodge": {
+    "terminal": "Nonempty (ConcreteHodgeMaterialTarget G M) on intended nonempty geometry",
+    "hardening_commit": "f1f0f848d97c32221c2d929451b0f05b907a1ee0",
+    "formalization_residue": [
+      "R0: bind actual rational cohomology, algebraic cycles, cycle-class map and span adapter",
+      "R1: uniform spread construction depending on X,p,alpha",
+      "R2: spread -> algebraic point/cycle-production witness",
+      "R3: specialization/variational algebraicity -> concrete cycle-span payload"
+    ],
+    "downstream_closed": "Concrete payload + certified boundary closes graded Hodge endpoint",
+    "open_math": true,
+    "universal_material_producer_commit": "7e834bb99add47f2eea8af582cdd1e3f0b8f9e30",
+    "universal_operator": "H01UniversalMaterialProducer -> ConcreteAlgebraicityPayload -> ConcreteHodgeMaterialTarget -> GradedRationalHodgeConjecture"
+  },
+  "bsd": {
+    "terminal": "realizable elliptic-curve family + rank equality + refined leading-coefficient identity on the same data",
+    "known_reduction": "on a realizable domain, low-rank contract + high-rank residual reconstructs universal rank; high-rank residual remains open and does not address the refined formula",
+    "warning": "the abstract BSDArithmeticAnalyticData interface is not itself a genuine elliptic-curve model",
+    "open_math": true
+  },
+  "yang_mills": {
+    "rejected_terminal": "B60ConcretePhysicalAdapter / B60FieldBundle alone",
+    "rejection_reason": "YMCurrentModelCollapse gives a trivial Unit physical realization for every regulated construction",
+    "hardened_terminal": "A1MaterialWitnessV3 + faithful spectral transfer to K14/K30",
+    "hardening_commit": "ea22910e5b737d1236fbde7ad129cc5d8c8c0b8a",
+    "required": [
+      "A1PhysicalData on the same regulated construction",
+      "ReflectionPositivityDataV2 on the same regulated measure",
+      "PositiveTransferDataV2 from the same regulated action kernel",
+      "UniformRegulatorControlV2 with m0>0",
+      "positive-norm regulated excitation orthogonal to vacuum",
+      "faithful Hilbert/reconstruction and K30 spectral transfer"
+    ],
+    "open_math": true
+  },
+  "tristate": {
+    "structural_theorem": "C0 -> O -> C2 / common three-state signature",
+    "valid_use": "normalization, route classification, same-object invariance, adapter bookkeeping",
+    "invalid_use": "derive a terminal conjecture without a problem-specific exact materializer",
+    "material_rule": "each lane still needs an extract map into its fixed terminal inhabitant"
+  },
+  "last_material_compression_commits": {
+    "central_direct_cuts": "705f1a2974df9cd98e6b84ec17f1cf0d097646ac",
+    "central_registry": "62a8ebc0e3c79839f63ddcdc97f6cabc935d7e6b",
+    "rh_concrete_log_majorant": "38509bc8171af702baacc4503f52134db05709bf",
+    "ym_field_bundle": "119ba78a2feb442c33ae08b3a8639e841ff83705",
+    "hodge_hardening": "f1f0f848d97c32221c2d929451b0f05b907a1ee0",
+    "p02_effective_bridge": "72149cc18b144260c41681da9c972e6d09e2e77f",
+    "ns_g1_to_producerfirst_adapter": "03ad152dc61c65542003a257cbdc17399b73d948"
+  },
+  "expansion_ledger_commit": "34216b533a02a934aa1d9c8bd49fe7f23d637908",
+  "operator_index_commit": "996a5e36d21843d14148386aca60c70f542e9eb5",
+  "material_multistate": {
+    "branch": "atk/material-multistate-dynamics-20261001",
+    "commit": "1c6422658d57d86c303d50b4de494ad5018ccdd2",
+    "algebra": {
+      "combine": "closed iff both component gates are closed",
+      "open_closed": "open",
+      "closed_open": "open",
+      "open_open": "open",
+      "closed_closed": "closed"
+    },
+    "operators": {
+      "traction": "strictly decreases positive defect",
+      "contraction": "strictly decreases positive defect",
+      "repression": "nonexpansive; prunes invalid/falsified routes",
+      "torsion": "preserves defect; representation change only",
+      "excitation": "counts as progress only with ExcitationCertified and strict defect decrease"
+    },
+    "terminal_firewall": "zero defect alone cannot manufacture an arbitrary terminal inhabitant; C2 requires ExactMaterializer / MaterialClosureWitness",
+    "role": "global composition/control algebra only; does not replace any lane-specific material producer"
+  }
+}
