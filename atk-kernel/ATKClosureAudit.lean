@@ -13,3 +13,8 @@ import ATK.CadeiaCompleta
 import ATK.LogarithmicLoss
 
 import ATK.ArithmeticClosure
+
+import ATK.RecoveredResidualAttack
+import ATK.RecoveredResidualFoundations
+import ATK.ResidualFrontier
+import ATK.ResidualFrontierRotas
