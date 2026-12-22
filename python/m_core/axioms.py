@@ -36,7 +36,13 @@ def audit_A3(I, sample_sizes=(10,100,1000,10000), tol=1e-3):
         seq=[]; gh_to_zero=True
         for n in sample_sizes:
             g,h=p.samples(n); gh_to_zero &= abs(g) <= 1/n + tol and abs(h) <= 1/n + tol
-            seq.append(_ratio(g,h))
+            if h == 0:
+                return {"pass":False,
+                        "reason":f"denominator hit zero on path {p.name}",
+                        "obstruction":{"path":p.name,"sample":n,
+                            "numerator":repr(g),"denominator":repr(h),
+                            "cause":"zero_over_zero" if g == 0 else "nonzero_over_zero"}}
+            seq.append(g/h)
         if any(math.isnan(x) for x in seq): return {"pass":False,"reason":f"denominator hit zero on path {p.name}"}
         L=seq[-1]; limits.append(L); details.append((p.name,seq,gh_to_zero))
     separated=max(limits)-min(limits)>tol
@@ -51,3 +57,16 @@ def audit_A4(I, lambdas=LAM_TEST_VALUES, tol=1e-9):
             "phi_samples":PHI_SAMPLES,"phi_reference":PHI_REFERENCE,
             "tau_rigid":None,"eps0_rigid":None,
             "status":"scale invariance tested; Phi/eps0/tau rigidity deliberately NOT inferred"}
+
+def audit_A4_explicit(I, lambdas=LAM_TEST_VALUES, tol=1e-9):
+    """Explicit semantic view; legacy audit_A4 schema remains unchanged."""
+    result = audit_A4(I, lambdas, tol)
+    result["tau_rigid"] = {
+        "state": "rigidity_not_established",
+        "object": "tau",
+        "reason": "scale invariance samples do not establish tau rigidity"}
+    result["eps0_rigid"] = {
+        "state": "rigidity_not_established",
+        "object": "epsilon_0",
+        "reason": "scale invariance samples do not establish epsilon_0 rigidity"}
+    return result
