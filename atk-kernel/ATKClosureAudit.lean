@@ -11,3 +11,5 @@ import ATK.TerminalWitnesses
 import ATK.CadeiaCompleta
 
 import ATK.LogarithmicLoss
+
+import ATK.ArithmeticClosure
