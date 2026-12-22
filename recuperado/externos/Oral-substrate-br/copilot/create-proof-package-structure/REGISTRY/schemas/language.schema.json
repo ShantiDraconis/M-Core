@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ShantiDraconis/Oral-substrate-br/schemas/language.schema.json",
+  "title": "Language Schema",
+  "description": "Schema para metadados de línguas",
+  "type": "object",
+  "required": ["language_id", "family", "region", "is_tonal", "has_nasal_vowels", "syllable_templates"],
+  "properties": {
+    "language_id": {
+      "type": "string",
+      "description": "Identificador único da língua",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "description": "Nome da língua"
+    },
+    "family": {
+      "type": "string",
+      "description": "Família linguística"
+    },
+    "branch": {
+      "type": "string",
+      "description": "Ramo dentro da família"
+    },
+    "region": {
+      "type": "string",
+      "description": "Região geográfica"
+    },
+    "iso_639_3": {
+      "type": "string",
+      "description": "Código ISO 639-3",
+      "pattern": "^[a-z]{3}$"
+    },
+    "glottocode": {
+      "type": "string",
+      "description": "Código Glottolog"
+    },
+    "is_tonal": {
+      "type": "boolean",
+      "description": "Se a língua é tonal"
+    },
+    "tone_count": {
+      "type": "integer",
+      "description": "Número de tons (se tonal)",
+      "minimum": 2
+    },
+    "has_nasal_vowels": {
+      "type": "boolean",
+      "description": "Se tem vogais nasais"
+    },
+    "syllable_templates": {
+      "type": "array",
+      "description": "Templates silábicos permitidos",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["V", "CV", "CVC", "VC", "CCV", "CCVC", "VCC", "CVCC", "N"]
+      }
+    },
+    "phoneme_inventory_ref": {
+      "type": "string",
+      "description": "Caminho para arquivo de inventário fonético",
+      "pattern": "\\.(csv|tsv)$"
+    },
+    "syllable_rules_ref": {
+      "type": "string",
+      "description": "Caminho para regras silábicas"
+    },
+    "speakers": {
+      "type": "integer",
+      "description": "Número de falantes (aproximado)",
+      "minimum": 0
+    },
+    "status": {
+      "type": "string",
+      "description": "Status da língua",
+      "enum": ["living", "endangered", "extinct", "revitalization", "ancient"]
+    },
+    "sources": {
+      "type": "array",
+      "description": "Fontes de dados",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Notas adicionais"
+    }
+  }
+}

@@ -1,0 +1,110 @@
+name: Meta Registry CI
+on:
+  workflow_call:
+    inputs:
+      registry_path:
+        type: string
+        required: false
+        default: "."
+      registry_file:
+        type: string
+        required: false
+        default: "registry.json"
+      schema_file:
+        type: string
+        required: false
+        default: ""
+      validate_schema:
+        type: boolean
+        required: false
+        default: true
+      generate_index:
+        type: boolean
+        required: false
+        default: false
+      generate_docs:
+        type: boolean
+        required: false
+        default: false
+      output_path:
+        type: string
+        required: false
+        default: "docs"
+      yamllint_config:
+        type: string
+        required: false
+        default: ""
+      check_links:
+        type: string
+        required: false
+        default: "false"
+    outputs:
+      registry_valid:
+        value: ${{ jobs.validate.outputs.valid }}
+      total_entries:
+        value: ${{ jobs.validate.outputs.total_entries }}
+      registry_hash:
+        value: ${{ jobs.validate.outputs.registry_hash }}
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    outputs:
+      valid: ${{ steps.registry.outputs.valid }}
+      total_entries: ${{ steps.registry.outputs.total_entries }}
+      registry_hash: ${{ steps.registry.outputs.registry_hash }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pyyaml jsonschema yamllint
+      - name: Validate registry
+        id: registry
+        env:
+          REGISTRY_PATH: ${{ inputs.registry_path }}
+          REGISTRY_FILE: ${{ inputs.registry_file }}
+          SCHEMA: ${{ inputs.schema_file }}
+          VALIDATE_SCHEMA: ${{ inputs.validate_schema }}
+          CHECK_LINKS: ${{ inputs.check_links }}
+          LINT_CONFIG: ${{ inputs.yamllint_config }}
+          GENERATE: ${{ inputs.generate_index || inputs.generate_docs }}
+          OUTPUT_PATH: ${{ inputs.output_path }}
+        run: |
+          python - <<'PY'
+          import os, json, hashlib, pathlib, subprocess
+          import yaml, jsonschema
+          root = pathlib.Path.cwd().resolve()
+          def safe(value):
+              p = (root / value).resolve()
+              if not p.is_relative_to(root):
+                  raise ValueError("Path outside workspace")
+              return p
+          p = safe(os.environ["REGISTRY_PATH"])
+          if p.is_dir():
+              p = safe(str(p / os.environ["REGISTRY_FILE"]))
+          raw = p.read_bytes()
+          data = yaml.safe_load(raw) if p.suffix in (".yaml", ".yml") else json.loads(raw)
+          if not isinstance(data, (dict, list)):
+              raise ValueError("Registry must be an object or array")
+          schema = os.environ["SCHEMA"]
+          if os.environ["VALIDATE_SCHEMA"] == "true" and schema:
+              jsonschema.validate(data, json.loads(safe(schema).read_text()))
+          if os.environ["CHECK_LINKS"].lower() == "true":
+              raise ValueError("Remote link checking is not implemented in this revision")
+          config = os.environ["LINT_CONFIG"]
+          if config:
+              subprocess.run(["yamllint", "-c", str(safe(config)), "."], check=True)
+          entries = data.get("entries", [data]) if isinstance(data, dict) else data
+          if not isinstance(entries, list):
+              raise ValueError("Entries must be an array")
+          if os.environ["GENERATE"] == "true":
+              out = safe(os.environ["OUTPUT_PATH"])
+              out.mkdir(parents=True, exist_ok=True)
+              (out / "registry-summary.md").write_text("# Registry summary\n\nEntries: " + str(len(entries)) + "\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write("valid=true\ntotal_entries=" + str(len(entries)) + "\nregistry_hash=" + hashlib.sha256(raw).hexdigest() + "\n")
+          PY

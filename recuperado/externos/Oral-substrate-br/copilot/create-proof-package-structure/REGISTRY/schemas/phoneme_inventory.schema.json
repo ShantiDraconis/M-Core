@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ShantiDraconis/Oral-substrate-br/schemas/phoneme_inventory.schema.json",
+  "title": "Phoneme Inventory Schema",
+  "description": "Schema para inventários fonéticos (formato CSV/TSV convertido)",
+  "type": "object",
+  "required": ["language_id", "phonemes"],
+  "properties": {
+    "language_id": {
+      "type": "string",
+      "description": "ID da língua"
+    },
+    "phonemes": {
+      "type": "array",
+      "description": "Lista de fonemas",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["ipa", "type"],
+        "properties": {
+          "ipa": {
+            "type": "string",
+            "description": "Símbolo IPA",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "description": "Tipo de fonema",
+            "enum": ["vowel", "consonant", "tone", "other"]
+          },
+          "place": {
+            "type": "string",
+            "description": "Ponto de articulação (consoantes)",
+            "enum": [
+              "bilabial",
+              "labiodental",
+              "dental",
+              "alveolar",
+              "postalveolar",
+              "retroflex",
+              "palatal",
+              "velar",
+              "uvular",
+              "pharyngeal",
+              "glottal"
+            ]
+          },
+          "manner": {
+            "type": "string",
+            "description": "Modo de articulação (consoantes)",
+            "enum": [
+              "stop",
+              "fricative",
+              "affricate",
+              "nasal",
+              "trill",
+              "tap",
+              "approximant",
+              "lateral_approximant",
+              "lateral_fricative",
+              "click"
+            ]
+          },
+          "voice": {
+            "type": "string",
+            "description": "Vozeamento",
+            "enum": ["voiced", "voiceless"]
+          },
+          "height": {
+            "type": "string",
+            "description": "Altura (vogais)",
+            "enum": ["high", "mid-high", "mid", "mid-low", "low"]
+          },
+          "backness": {
+            "type": "string",
+            "description": "Recuo (vogais)",
+            "enum": ["front", "central", "back"]
+          },
+          "roundness": {
+            "type": "string",
+            "description": "Arredondamento (vogais)",
+            "enum": ["rounded", "unrounded"]
+          },
+          "nasal": {
+            "type": "boolean",
+            "description": "Se é nasalizado"
+          },
+          "ejective": {
+            "type": "boolean",
+            "description": "Se é ejetiva"
+          },
+          "tone_value": {
+            "type": "string",
+            "description": "Valor tonal (se for tom)",
+            "enum": ["high", "mid", "low", "rising", "falling", "high-falling", "low-rising"]
+          },
+          "frequency": {
+            "type": "number",
+            "description": "Frequência de ocorrência (opcional)",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "examples": {
+            "type": "array",
+            "description": "Exemplos de palavras",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "description": "Fontes do inventário",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

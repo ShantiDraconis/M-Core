@@ -1,0 +1,88 @@
+name: Validate Registry
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+
+jobs:
+  validate-registry:
+    name: Validate Article Registry
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install yq
+        run: |
+          sudo wget https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 \
+            -O /usr/bin/yq
+          sudo chmod +x /usr/bin/yq
+
+      - name: Verify yq installation
+        run: |
+          yq --version
+          echo "yq installed successfully"
+
+      - name: Check registry structure
+        run: |
+          echo "Checking registry structure..."
+          REPO_COUNT=$(yq '.articles | length' index/articles-index.yml)
+          echo "Found ${REPO_COUNT} repositories in registry"
+
+          for i in $(seq 0 $((REPO_COUNT-1))); do
+            ID=$(yq ".articles[$i].id" index/articles-index.yml)
+            PATH=$(yq ".articles[$i].path" index/articles-index.yml)
+
+            echo "Checking entry $((i+1)): $ID"
+
+            if [ ! -d "$PATH" ]; then
+              echo "::error::Missing article directory: $PATH"
+              exit 1
+            fi
+
+            for folder in latex docs scripts meta; do
+              if [ ! -d "$PATH/$folder" ]; then
+                echo "::error::Missing required directory '$folder' in $PATH"
+                exit 1
+              fi
+            done
+
+          done
+
+          echo "Registry structure OK."
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: pip install pyyaml
+
+      - name: Validate theorem registry
+        run: |
+          echo "Validating theorem registry..."
+          python scripts/check-registry.py
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "## Registry Validation Complete" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Articles Registry" >> $GITHUB_STEP_SUMMARY
+          echo "*Total articles:* $(yq '.articles | length' index/articles-index.yml)" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Theorem Registry" >> $GITHUB_STEP_SUMMARY
+          echo "*Problems:* $(yq '.problems | length' index/registry/problems.yml)" >> $GITHUB_STEP_SUMMARY
+          echo "*Agents:* $(yq '.agents | length' index/registry/agents.yml)" >> $GITHUB_STEP_SUMMARY
+          echo "*Results:* $(yq '.results | length' index/registry/results.yml)" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "*Workflow executed:* validate-registry.yml" >> $GITHUB_STEP_SUMMARY

@@ -1,0 +1,79 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/ShantiDraconis/oral-substrate-br/schemas/citations.schema.json",
+  "title": "Citations Schema",
+  "description": "Schema for bibliographic and source citations",
+  "type": "object",
+  "required": ["id", "type", "title"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^cite\\.[a-z0-9_-]+$",
+      "description": "Unique citation identifier"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "book",
+        "article",
+        "thesis",
+        "interview",
+        "audio_recording",
+        "field_notes",
+        "corpus",
+        "database"
+      ],
+      "description": "Type of source"
+    },
+    "title": {
+      "type": "string",
+      "description": "Title of the work"
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of authors"
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 1500,
+      "maximum": 2100,
+      "description": "Year of publication/recording"
+    },
+    "publisher": {
+      "type": "string",
+      "description": "Publisher or institution"
+    },
+    "location": {
+      "type": "string",
+      "description": "Publication location"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL if available online"
+    },
+    "doi": {
+      "type": "string",
+      "description": "DOI if available"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    },
+    "relevance": {
+      "type": "string",
+      "enum": ["primary", "secondary", "supporting"],
+      "description": "Relevance level for this project"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags from REGISTRY/tags.yml"
+    }
+  }
+}

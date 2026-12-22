@@ -1,0 +1,25 @@
+name: Dual route Navier-Stokes audit gate
+on:
+  push:
+    paths:
+      - 'audit/dual-route-regularity/**'
+      - 'scripts/check_dual_route_regularity_gate.py'
+      - '.github/workflows/dual-route-regularity-gate.yml'
+  pull_request:
+    paths:
+      - 'audit/dual-route-regularity/**'
+      - 'scripts/check_dual_route_regularity_gate.py'
+      - '.github/workflows/dual-route-regularity-gate.yml'
+  workflow_dispatch:
+jobs:
+  fail-closed-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Syntax check
+        run: python -m py_compile scripts/check_dual_route_regularity_gate.py
+      - name: Verify open obligations and no false certification
+        run: python scripts/check_dual_route_regularity_gate.py

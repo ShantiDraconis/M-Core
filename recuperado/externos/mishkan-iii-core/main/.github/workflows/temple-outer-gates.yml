@@ -1,0 +1,38 @@
+name: Temple Outer Gates T0-G8
+
+on:
+  push:
+    branches:
+      - 'audit/temple-outer-gates'
+  pull_request:
+    branches:
+      - 'cert/third-temple-full-20260918'
+
+jobs:
+  outer-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: T0 and gate policy verifier
+        run: python3 audit/temple-outer-gates/verify_outer_gates.py
+
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Compile Temple route kernel
+        working-directory: audit/temple-outer-gates
+        run: lean TempleOuterGates.lean
+
+      - name: Adversarial suite — expected RED cases
+        run: python3 audit/temple-outer-gates/adversarial_tests.py
+
+      - name: Clean reproduction summary
+        run: |
+          git status --porcelain
+          python3 audit/temple-outer-gates/verify_outer_gates.py

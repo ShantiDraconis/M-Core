@@ -1,0 +1,43 @@
+name: NS Three Case Gate
+
+on:
+  push:
+    branches:
+      - open-math/ns-final-empty
+    paths:
+      - 'open-math/navier-stokes/claim/ThreeCaseClosure.lean'
+      - '.github/workflows/ns-threecase-gate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  threecase:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve dependencies
+        working-directory: formal/lean
+        run: lake update
+      - name: Compile three-case closure
+        working-directory: formal/lean
+        run: |
+          set -euo pipefail
+          lake env lean ../../open-math/navier-stokes/claim/ThreeCaseClosure.lean 2>&1 | tee ns-threecase.log
+          grep -F "NSThreeCaseClosure.true_true_excluded" ns-threecase.log
+          grep -F "NSThreeCaseClosure.close_open_math_of_admissible" ns-threecase.log
+          grep -F "NSThreeCaseClosure.enable_final_theorem" ns-threecase.log
+          if grep -F "sorryAx" ns-threecase.log; then exit 1; fi
+      - name: Proof escape scan
+        run: |
+          set -euo pipefail
+          f=open-math/navier-stokes/claim/ThreeCaseClosure.lean
+          if grep -nE '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' "$f"; then exit 1; fi
+          if grep -nE '^[[:space:]]*(axiom|constant|constants)[[:space:]]' "$f"; then exit 1; fi
+      - name: GREEN marker
+        run: echo "NS_THREECASE_CLOSURE=GREEN"

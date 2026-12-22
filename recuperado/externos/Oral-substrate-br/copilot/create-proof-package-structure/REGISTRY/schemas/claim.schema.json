@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ShantiDraconis/Oral-substrate-br/schemas/claim.schema.json",
+  "title": "Claim Schema",
+  "description": "Schema para claims (afirmações) com níveis de evidência",
+  "type": "object",
+  "required": ["claim_id", "claim_type", "statement", "evidence_level", "sources"],
+  "properties": {
+    "claim_id": {
+      "type": "string",
+      "description": "Identificador único do claim",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "claim_type": {
+      "type": "string",
+      "description": "Tipo de claim",
+      "enum": [
+        "phonetic_feature",
+        "syllable_pattern",
+        "micro_unit",
+        "pragmatic_function",
+        "symbolic_motif",
+        "system_property",
+        "functional_convergence",
+        "historical_contact",
+        "hypothesis_bridge"
+      ]
+    },
+    "statement": {
+      "type": "string",
+      "description": "A afirmação em si (texto livre)",
+      "minLength": 10
+    },
+    "evidence_level": {
+      "type": "string",
+      "description": "Nível de evidência",
+      "enum": ["A", "B", "C", "D"]
+    },
+    "sources": {
+      "type": "array",
+      "description": "Fontes que sustentam o claim",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source_id", "relevance"],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "description": "ID da fonte (referência para source.yml)"
+          },
+          "relevance": {
+            "type": "string",
+            "description": "Como esta fonte sustenta o claim"
+          },
+          "page": {
+            "type": "string",
+            "description": "Página(s) específica(s)"
+          }
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "description": "Links para dados/análises relacionados",
+      "items": {
+        "type": "string",
+        "format": "uri-reference"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "description": "Tags para classificação",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "description": "Nível de confiança (0-1)",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "notes": {
+      "type": "string",
+      "description": "Notas adicionais"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "claim_type": {
+            "const": "historical_contact"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence_level": {
+            "enum": ["A", "B"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidence_level": {
+            "const": "D"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "notes": {
+            "pattern": "(?i)(hypothesis|speculative|isolated)"
+          }
+        }
+      }
+    }
+  ]
+}

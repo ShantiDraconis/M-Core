@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ShantiDraconis/Oral-substrate-br/schemas/motif.schema.json",
+  "title": "Archaeological Motif Schema",
+  "description": "Schema para motivos arqueológicos (espirais, grades, cruzes, etc.)",
+  "type": "object",
+  "required": ["motif_id", "type", "region"],
+  "properties": {
+    "motif_id": {
+      "type": "string",
+      "description": "Identificador único do motivo",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "type": {
+      "type": "string",
+      "description": "Tipo de motivo",
+      "enum": [
+        "spiral",
+        "grid",
+        "cross",
+        "circle",
+        "zigzag",
+        "tally_lines",
+        "anthropomorphic",
+        "zoomorphic",
+        "geometric",
+        "composite"
+      ]
+    },
+    "variant": {
+      "type": "string",
+      "description": "Variante do tipo",
+      "enum": [
+        "simple",
+        "double",
+        "concentric",
+        "with_appendage",
+        "with_dots",
+        "swastika",
+        "maltese",
+        "multiple"
+      ]
+    },
+    "region": {
+      "type": "string",
+      "description": "Região geográfica"
+    },
+    "site": {
+      "type": "string",
+      "description": "Sítio arqueológico específico"
+    },
+    "support": {
+      "type": "string",
+      "description": "Suporte material",
+      "enum": ["rock_art", "ceramic", "textile", "wood", "bone", "other"]
+    },
+    "dating": {
+      "type": "object",
+      "description": "Datação",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": ["c14", "stratigraphy", "style", "estimated"]
+        },
+        "period": {
+          "type": "string"
+        },
+        "years_bp": {
+          "type": "integer",
+          "description": "Anos antes do presente"
+        },
+        "uncertainty": {
+          "type": "integer",
+          "description": "Margem de erro em anos"
+        }
+      }
+    },
+    "frequency": {
+      "type": "object",
+      "description": "Frequência de ocorrência",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "corpus_size": {
+          "type": "integer"
+        },
+        "relative_frequency": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "co_occurrence": {
+      "type": "array",
+      "description": "Motivos que aparecem junto",
+      "items": {
+        "type": "object",
+        "properties": {
+          "motif_id": {
+            "type": "string"
+          },
+          "frequency": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "function_hypothesis": {
+      "type": "object",
+      "description": "Hipótese de função simbólica",
+      "properties": {
+        "function": {
+          "type": "string",
+          "enum": [
+            "cycle",
+            "boundary",
+            "counting",
+            "marking",
+            "ritual",
+            "cosmological",
+            "identifier",
+            "decorative"
+          ]
+        },
+        "evidence_level": {
+          "type": "string",
+          "enum": ["A", "B", "C", "D"]
+        },
+        "rationale": {
+          "type": "string"
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "description": "Referências bibliográficas",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "page": {
+            "type": "string"
+          },
+          "figure": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "image": {
+      "type": "object",
+      "description": "Referência à imagem (sem copiar material protegido)",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string"
+        },
+        "copyright": {
+          "type": "string"
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

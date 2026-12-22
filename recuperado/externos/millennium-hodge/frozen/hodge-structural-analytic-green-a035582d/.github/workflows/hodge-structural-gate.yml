@@ -1,0 +1,40 @@
+name: Hodge Structural Gate
+
+on:
+  push:
+    branches: [atk-hodge-structural-core]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  structural-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bootstrap Lean and manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake update
+      - uses: leanprover/lean-action@v1
+      - name: Strict placeholder audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -nE '\b(sorry|admit|sorryAx|axiom)\b' HodgeStructuralCore.lean; then
+            echo "Forbidden placeholder/hypothesis token found"
+            exit 1
+          fi
+      - name: Build structural kernel
+        run: lake build HodgeStructural
+      - name: Endpoint firewall
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q 'HODGE_CONJECTURE=OPEN_MATH' HODGE_STRUCTURAL_CORE.md
+          grep -q 'CLAY_CLAIM=NOT_ISSUED' HODGE_STRUCTURAL_CORE.md
+          ! grep -nE 'forall .*E_A.*=0|forall .*E_T.*=0|forall .*D_H.*=0' HodgeStructuralCore.lean

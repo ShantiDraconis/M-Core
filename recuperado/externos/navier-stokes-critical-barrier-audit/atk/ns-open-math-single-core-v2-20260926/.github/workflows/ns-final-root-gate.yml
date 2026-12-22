@@ -1,0 +1,129 @@
+name: NS Final Root Gate
+
+on:
+  push:
+    branches:
+      - open-math/ns-final-empty
+    paths:
+      - 'open-math/navier-stokes/claim/**'
+      - 'open-math/navier-stokes/logic-refutation/EnergyCompressionBarrier.lean'
+      - 'open-math/navier-stokes/logic-refutation/FiberUnboundedFromScaling.lean'
+      - '.github/workflows/ns-final-root-gate.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ns-final-root-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  final-root-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Resolve dependencies
+        working-directory: formal/lean
+        run: lake update
+
+      - name: Compile claim chain
+        working-directory: formal/lean
+        run: |
+          set -euo pipefail
+          lake env lean ../../open-math/navier-stokes/claim/ActualNSToSubcriticalCouplingLane.lean 2>&1 | tee ns-subcritical.log
+          lake env lean ../../open-math/navier-stokes/claim/QuantumClosureClaim.lean 2>&1 | tee ns-quantum.log
+          lake env lean ../../open-math/navier-stokes/claim/FINAL_PROOF_CLAIM.lean 2>&1 | tee ns-final-proof.log
+          lake env lean ../../open-math/navier-stokes/claim/ProofLane.lean 2>&1 | tee ns-proof-lane.log
+          lake env lean ../../open-math/navier-stokes/claim/RefutationLane.lean 2>&1 | tee ns-refutation-lane.log
+          lake env lean ../../open-math/navier-stokes/claim/ScientificBoundary.lean 2>&1 | tee ns-scientific-boundary.log
+          lake env lean ../../open-math/navier-stokes/claim/ProofLaneClaimTest.lean 2>&1 | tee ns-proof-claim-test.log
+          lake env lean ../../open-math/navier-stokes/claim/RefutationLaneClaimTest.lean 2>&1 | tee ns-refutation-claim-test.log
+          lake env lean ../../open-math/navier-stokes/claim/NavierStokesClosedArchitecture.lean 2>&1 | tee ns-closed-architecture.log
+          lake build CriticalBarrier.OpenMath.NavierStokes.OpenMathCore 2>&1 | tee ns-openmath-core.log
+          lake env lean ../../open-math/navier-stokes/claim/G1ProducerFastPath.lean 2>&1 | tee ns-g1-fastpath.log
+          lake env lean ../../open-math/navier-stokes/claim/ProofProducer.lean 2>&1 | tee ns-proof-producer.log
+          lake env lean ../../open-math/navier-stokes/claim/RefutationProducer.lean 2>&1 | tee ns-refutation-producer.log
+          lake env lean ../../open-math/navier-stokes/claim/FinalRootAssembler.lean 2>&1 | tee ns-final-root-assembler.log
+          lake env lean ../../open-math/navier-stokes/claim/DualLaneTerminal.lean 2>&1 | tee ns-dual-lane-terminal.log
+          lake env lean ../../open-math/navier-stokes/logic-refutation/EnergyCompressionBarrier.lean 2>&1 | tee ns-energy-compression-barrier.log
+          lake env lean ../../open-math/navier-stokes/logic-refutation/FiberUnboundedFromScaling.lean 2>&1 | tee ns-fiber-scaling.log
+
+      - name: Proof escape scan
+        run: |
+          set -euo pipefail
+          files="open-math/navier-stokes/claim/ActualNSToSubcriticalCouplingLane.lean open-math/navier-stokes/claim/QuantumClosureClaim.lean open-math/navier-stokes/claim/FINAL_PROOF_CLAIM.lean open-math/navier-stokes/claim/ProofLane.lean open-math/navier-stokes/claim/RefutationLane.lean open-math/navier-stokes/claim/ScientificBoundary.lean open-math/navier-stokes/claim/ProofLaneClaimTest.lean open-math/navier-stokes/claim/RefutationLaneClaimTest.lean open-math/navier-stokes/claim/NavierStokesClosedArchitecture.lean open-math/navier-stokes/claim/G1ProducerFastPath.lean open-math/navier-stokes/claim/ProofProducer.lean open-math/navier-stokes/claim/RefutationProducer.lean open-math/navier-stokes/claim/FinalRootAssembler.lean open-math/navier-stokes/claim/DualLaneTerminal.lean open-math/navier-stokes/logic-refutation/EnergyCompressionBarrier.lean open-math/navier-stokes/logic-refutation/FiberUnboundedFromScaling.lean"
+          if grep -nE '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' $files; then exit 1; fi
+          if grep -nE '^[[:space:]]*(axiom|constant|constants)[[:space:]]' $files; then exit 1; fi
+
+      - name: Axiom footprint policy
+        working-directory: formal/lean
+        run: |
+          set -euo pipefail
+          if grep -F 'sorryAx' ns-subcritical.log ns-quantum.log ns-final-proof.log ns-proof-lane.log ns-refutation-lane.log ns-scientific-boundary.log ns-proof-claim-test.log ns-refutation-claim-test.log ns-closed-architecture.log ns-proof-producer.log ns-refutation-producer.log ns-final-root-assembler.log ns-dual-lane-terminal.log ns-energy-compression-barrier.log ns-fiber-scaling.log; then exit 1; fi
+          python - <<'PY'
+          from pathlib import Path
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in ["ns-subcritical.log","ns-quantum.log","ns-final-proof.log","ns-proof-lane.log","ns-refutation-lane.log","ns-scientific-boundary.log","ns-proof-claim-test.log","ns-refutation-claim-test.log","ns-closed-architecture.log","ns-openmath-core.log","ns-g1-fastpath.log","ns-proof-producer.log","ns-refutation-producer.log","ns-final-root-assembler.log","ns-dual-lane-terminal.log","ns-energy-compression-barrier.log","ns-fiber-scaling.log"]:
+              for line in Path(name).read_text().splitlines():
+                  marker = "depends on axioms: ["
+                  if marker in line:
+                      deps = line.split(marker,1)[1].rsplit("]",1)[0]
+                      got = {x.strip() for x in deps.split(",") if x.strip()}
+                      bad = got - allowed
+                      if bad:
+                          raise SystemExit(f"unexpected axioms in {name}: {sorted(bad)}")
+          print("AXIOM_POLICY=GREEN")
+          PY
+
+      - name: Scope lock
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=json.loads(Path("open-math/navier-stokes/claim/FINAL_ROOT.json").read_text())
+          final_fail=json.loads(Path("open-math/navier-stokes/claim/FINAL_FAIL.json").read_text())
+          cert=json.loads(Path("open-math/navier-stokes/claim/EXTERNAL_CERTIFICATE.json").read_text())
+          assert root["clay_problem_solved"] is False
+          assert final_fail["metadata_only_promotion_forbidden"] is True
+          assert final_fail["clay_problem_solved"] is False
+          assert cert["navier_stokes_global_regularity_proved"] is False
+          assert cert["clay_problem_solved"] is False
+          # Fail closed: until both scientific endpoint claims are resolved
+          # asymmetrically, metadata cannot manufacture FINAL_FAIL/FINAL_ROOT.
+          status=json.loads(Path("open-math/navier-stokes/claim/DUAL_LANE_STATUS.json").read_text())
+          endpoints=json.loads(Path("open-math/navier-stokes/claim/SCIENTIFIC_ENDPOINTS.json").read_text())
+          reuse=json.loads(Path("open-math/navier-stokes/claim/CERTIFIED_REUSE_LEDGER.json").read_text())
+          claims=status["claims"]
+          if not claims["proof_lane_habitability_proved"] and not claims["refutation_lane_exclusion_proved"]:
+              assert final_fail["state"] == "NOT_ISSUED"
+              assert final_fail["final_fail_sha"] is None
+              assert final_fail["asymmetric_terminal_ready"] is False
+              assert root["root"] is None
+              assert root["final_fail"] is None
+              assert status["final_root"]["root"] is None
+              assert status["final_root"]["final_fail"] is None
+          assert status["terminal_hardening"]["metadata_only_root_forbidden"] is True
+          assert endpoints["promotion"]["metadata_only_promotion_forbidden"] is True
+          assert reuse["policy"]["cross_scope_promotion_forbidden"] is True
+          assert reuse["proof_lane"]["exact_remaining_producer"]["state"] == "OPEN_MATH"
+          assert reuse["refutation_lane"]["exact_remaining_producer"]["state"] == "OPEN_MATH"
+          assert reuse["final_root"] is None
+          assert endpoints["clay_problem_solved"] is False
+          if not endpoints["proof_endpoint"]["proved"] and not endpoints["refutation_endpoint"]["proved"]:
+              assert endpoints["final_fail"] is None
+              assert endpoints["final_root"] is None
+          print("SCOPE_LOCK=GREEN")
+          PY
+
+      - name: READY_CONDITIONAL marker
+        run: |
+          echo "NS_FINAL_ROOT_GATE=GREEN"
+          echo "FINAL_ROOT_STATE=READY_CONDITIONAL"
+          echo "OPEN_MATH=ActualNS -> genuine G1Bridge / signed depletion"
