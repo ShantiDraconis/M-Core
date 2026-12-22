@@ -46,7 +46,35 @@ function teoremas(fonte) {
   return [...new Set(nomes)];
 }
 
+// Fecho de imports `ATK.*` de um fonte (só arquivos do próprio repositório).
+function fechoATK(fonte) {
+  const vistos = new Set(), pilha = [...fonte.matchAll(/^import\s+(ATK[\w.]*)/gm)].map(m => m[1]);
+  while (pilha.length) {
+    const m = pilha.pop();
+    if (vistos.has(m)) continue;
+    vistos.add(m);
+    try { for (const x of readFileSync(join(kernelDir, m.replace(/\./g, '/') + '.lean'), 'utf8').matchAll(/^import\s+(ATK[\w.]*)/gm)) pilha.push(x[1]); }
+    catch { /* módulo inexistente: o lean acusa */ }
+  }
+  return [...vistos];
+}
+
+// Um job que importa módulos do ATK precisa deles compilados (sem isso: "unknown module prefix 'ATK'").
+// Compila só o fecho, se for pequeno (MCORE_ATK_IMPORT_MAX módulos, padrão 12); com o Mathlib do cache.
+function prepararImportsATK(arquivo) {
+  if (process.env.MCORE_LEAN_CMD) return null;
+  const fonte = readFileSync(arquivo, 'utf8');
+  const diretos = [...fonte.matchAll(/^import\s+(ATK[\w.]*)/gm)].map(m => m[1]);
+  if (!diretos.length) return null;
+  const fecho = fechoATK(fonte), max = Number(process.env.MCORE_ATK_IMPORT_MAX || 12);
+  if (fecho.length > max) return `fecho ATK com ${fecho.length} módulos (> ${max}); compilar pela auditoria do kernel`;
+  const r = spawnSync('lake', ['build', ...diretos], {cwd: kernelDir, encoding: 'utf8', timeout: timeoutS * 1000, maxBuffer: 64 * 1024 * 1024});
+  return r.status === 0 ? null : `lake build ${diretos.join(' ')} falhou: ${((r.stdout || '') + (r.stderr || '')).split('\n').filter(l => /error/.test(l)).slice(0, 3).join(' | ')}`;
+}
+
 function compilar(arquivo) {
+  const falhaImports = prepararImportsATK(arquivo);
+  if (falhaImports) return {status: 1, sinal: null, erro: null, log: 'error: ' + falhaImports};
   const cmd = process.env.MCORE_LEAN_CMD;
   const [exe, ...args] = cmd ? [cmd, arquivo] : ['lake', 'env', 'lean', arquivo];
   const r = spawnSync(exe, args, {cwd: kernelDir, encoding: 'utf8', timeout: timeoutS * 1000, maxBuffer: 64 * 1024 * 1024});
@@ -68,7 +96,9 @@ function gravarCache() {
 let acertos = 0;
 function verificarComCache(job, fonte, dirLean) {
   const k = chave(fonte);
-  if (cache[k]) { acertos++; return {...cache[k], cache: true}; }
+  // Falha antiga por falta do ATK no caminho não é do fonte: verifica de novo (agora o fecho é compilado).
+  const velhaSemATK = cache[k] && cache[k].estado === 'KERNEL_FALHOU' && /unknown module prefix 'ATK'/.test(cache[k].motivo || '');
+  if (cache[k] && !velhaSemATK) { acertos++; return {...cache[k], cache: true}; }
   const r = verificar(job, fonte, dirLean);
   const deterministico = r.estado !== 'KERNEL_FALHOU' || !/sinal |ETIMEDOUT|spawnSync|exit null/.test(r.motivo || '');
   if (deterministico) {
