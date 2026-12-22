@@ -1,0 +1,7 @@
+FROM python:3.12-slim
+WORKDIR /src
+COPY universal/ /src/universal/
+COPY atk-kernel/lean-toolchain atk-kernel/lake-manifest.json /src/atk-kernel/
+COPY atk-kernel/scripts/neural_identity_runtime.py /src/atk-kernel/scripts/
+ENV PYTHONUNBUFFERED=1
+CMD ["python3", "atk-kernel/scripts/neural_identity_runtime.py"]
