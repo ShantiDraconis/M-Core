@@ -38,3 +38,8 @@ Correção ao pedido anterior: não faltam cinco enunciados. Cinco já são fié
 Hodge: (1) X(ℂ) com a topologia clássica a partir da imersão em ℙᴺ, e independência da imersão; (2) formas diferenciais e cohomologia de de Rham em variedades complexas, comparação com a singular; (3) tipo (p,q) e a classe de ciclo. Nenhum dos três existe na Mathlib 56a0058 (há homologia singular; não há de Rham nem analitificação).
 
 YM: o texto do Clay não define "corresponde a Yang–Mills clássico"; a forma fiel possível é fixar a correspondência por axiomas de Osterwalder–Schrader com o funcional de Yang–Mills como limite de escala. É decisão de enunciado, a ser congelada com hash quando escrita.
+
+## Elo Beal.1: caixas no kernel
+
+- `ATK/BealCaixasReflexao.lean`: verificador booleano `chk B` com prova de correção `chk_correto`; `caixa10 : bealCaixa 10` (bases e expoentes ≤ 10), axiomas padrão. Antes: `caixa4`.
+- Tentativas que falharam: `decide +kernel` direto sobre `caixaDec 8` estoura a memória do ambiente; por reflexão, `B = 14` também estoura. O elo continua PROOF_REQUIRED: caixas finitas não dão a lei uniforme.

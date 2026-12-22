@@ -13,6 +13,7 @@ import ATK.BSDLocalFactors
 import ATK.BSDLocalPowerSeries
 import ATK.BSDRankUnconditionalBridge
 import ATK.BSDUniversalCoefficientBound
+import ATK.BealCaixasReflexao
 import ATK.BealCrossSieve
 import ATK.CertificateCompatibility
 import ATK.CertificateIntegration
