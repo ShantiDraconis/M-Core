@@ -1,0 +1,98 @@
+{
+  "nodes": [
+    {
+      "id": "RH",
+      "target": "RiemannHypothesis",
+      "gap": "DN → 0; uniform logarithmic bound is sufficient",
+      "module": "ATK.QuantitativeClosure",
+      "state": "OPEN",
+      "terminal_certified": false
+    },
+    {
+      "id": "Beal",
+      "target": "ATK.Conditional.Beal.BealConjecture",
+      "gap": "primitive descent exclusion",
+      "module": "ATK.TerminalWitnesses",
+      "state": "OPEN",
+      "terminal_certified": false
+    },
+    {
+      "id": "NS",
+      "target": "ATK.ClosedMathReal.NSReal",
+      "gap": "global enstrophy bound",
+      "module": "ATK.NSCriterio",
+      "state": "OPEN",
+      "terminal_certified": false
+    },
+    {
+      "id": "PNP",
+      "target": "ATK.LigacaoPNP.PneNP",
+      "gap": "SAT not in P",
+      "module": "ATK.CookLevinNP",
+      "state": "OPEN",
+      "terminal_certified": false
+    },
+    {
+      "id": "BSD",
+      "target": "ATK.BSDRefinada.ClayBSDCompleto",
+      "gap": "rank and refined formula",
+      "module": "ATK.MordellWeilGeral",
+      "state": "OPEN",
+      "terminal_certified": false
+    },
+    {
+      "id": "Hodge",
+      "target": "ATK.Conditional.Hodge.HodgeConjecture H",
+      "gap": "cycle representation and model fidelity",
+      "module": "ATK.ClosedMathReal",
+      "state": "OPEN",
+      "terminal_certified": false
+    },
+    {
+      "id": "YM",
+      "target": "ATK.Conditional.YangMills.ClayYM Y",
+      "gap": "existence, mass gap and model fidelity",
+      "module": "ATK.ClosedMathReal",
+      "state": "OPEN",
+      "terminal_certified": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "ATK.QuantitativeClosure",
+      "to": "RH",
+      "kind": "support_not_proof"
+    },
+    {
+      "from": "ATK.TerminalWitnesses",
+      "to": "Beal",
+      "kind": "support_not_proof"
+    },
+    {
+      "from": "ATK.NSCriterio",
+      "to": "NS",
+      "kind": "support_not_proof"
+    },
+    {
+      "from": "ATK.CookLevinNP",
+      "to": "PNP",
+      "kind": "support_not_proof"
+    },
+    {
+      "from": "ATK.MordellWeilGeral",
+      "to": "BSD",
+      "kind": "support_not_proof"
+    },
+    {
+      "from": "ATK.ClosedMathReal",
+      "to": "Hodge",
+      "kind": "support_not_proof"
+    },
+    {
+      "from": "ATK.ClosedMathReal",
+      "to": "YM",
+      "kind": "support_not_proof"
+    }
+  ],
+  "transitive_audit": "PENDING"
+}
