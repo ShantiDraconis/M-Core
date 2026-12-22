@@ -5,9 +5,9 @@ import ATK.JanelasOrdemK
 /-!
 # Mapa de lacunas do FINAL_ROOT (22/12/2026): o lema de não-enfraquecimento e a descarga de RH.2
 
-Arquivo do mapa `papers/mapa-lacunas/MAPA_LACUNAS_FINAL_ROOT.md`. Não é importado por `ATK.lean` nem
-por `ATKExtra.lean`: entra no build só quando for compilado de propósito
-(`lake env lean ATK/MapaLacunas.lean`). Estado: KERNEL_PENDING até essa compilação.
+Arquivo do mapa `papers/mapa-lacunas/MAPA_LACUNAS_FINAL_ROOT.md`. Importado por `ATKExtra.lean`;
+compilado em 22/12/2026 (Lean 4.35.0): todos os teoremas nos 3 axiomas padrão (os dois lemas
+lógicos sem axioma nenhum). Estado: CLOSED_MATH.
 
 1. **Não existe elo estritamente mais fraco** (`sem_elo_estritamente_mais_fraco`): se o certificado
    `C` está provado e `C ∧ G → P`, então `G → P`; logo `G` nunca é estritamente mais fraco que `P`.

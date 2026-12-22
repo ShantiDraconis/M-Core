@@ -1,6 +1,6 @@
 # Mapa de lacunas do FINAL_ROOT — M-Core main
 
-main 2e074ea · 2026-12-22 · cópia do Claude Doc correspondente; o Lean do mapa está em atk-kernel/ATK/MapaLacunas.lean (KERNEL_PENDING).
+main 2e074ea · 2026-12-22 · cópia do Claude Doc correspondente; o Lean do mapa está em atk-kernel/ATK/MapaLacunas.lean (CLOSED_MATH, importado por ATKExtra).
 
 ## Resumo
 
@@ -10,8 +10,8 @@ O melhor elo possível é um resíduo equivalente ao problema, mas de domínio m
 
 - **Fechamento clássico:** `MCore.Terminal.FINAL_ROOT_CLASSICAL` (atk-kernel/ATK/TerminalObligationAudit.lean), alvo `FINAL_ROOT_SETE_OS C` com os sete enunciados de `ATK.EnunciadosOficiais` e YM na forma `ATK.YMOS.YM_OS`. Registro `obrigacoes`: seis PROOF\_REQUIRED (RH, PNP, NS, YM, BSD, Beal) e Hodge WITNESS\_REQUIRED. `nenhuma_fechada` e `seis_fieis` são teoremas. `final_root_sete_classico` mostra que o tipo é habitado classicamente por `if h : P then inl else inr`, logo o tipo sozinho não certifica nada: o que conta é um `w_i` construtivo explícito.
 - **Fechamento FDE:** `ATK.FDEClosure.CLOSED_FDE` sobre `ATK.Coexistence.FINAL_ROOT_MATH`. `closedFDE_RH_Beal : CLOSED_FDE specSeteParcial 2` existe (RH e Beal, valor (1,1) com não trivialidade da teoria terminal). `closed_fde_nao_decide` prova que CLOSED\_FDE vale para `False` e para `True`, logo não é CLOSED\_MATH e não move o clássico.
-- **Achado RH.2:** `ATK.ObligationChains.RH_Edrei` é exatamente o tipo de `ATK.XiCresc.tn_de_rh` (atk-kernel/ATK/XiCrescimento.lean:333, no build `ATK`). O registro ainda não foi corrigido: `elosAbertos`, `registro/CHAIN_GRAPH.json`, `registro/HIPOTESES_VARREDURA_20261222.json` e o texto de `w_RH` em `obrigacoes` ainda tratam RH.2 como aberto ou “precisa de gênero”.
-- **Kernel neste mapa:** a descarga de RH.2 e o lema de não enfraquecimento estão em atk-kernel/ATK/MapaLacunas.lean (PR no M-Core), ainda KERNEL\_PENDING: o ambiente desta tarefa não conseguiu baixar o toolchain Lean (proxy recusou), e nada foi rodado no Railway.
+- **Achado RH.2:** `ATK.ObligationChains.RH_Edrei` é exatamente o tipo de `ATK.XiCresc.tn_de_rh` (atk-kernel/ATK/XiCrescimento.lean:333, no build `ATK`). O registro foi corrigido no mesmo PR: `elosAbertos` (CLOSED_MATH), `registro/CHAIN_GRAPH.json`, `registro/HIPOTESES_VARREDURA_20261222.json` (classe a) e o texto de `w_RH` em `obrigacoes`.
+- **Kernel neste mapa:** a descarga de RH.2 e o lema de não enfraquecimento estão em atk-kernel/ATK/MapaLacunas.lean, importado por `ATKExtra.lean` e compilado em 22/12 (Lean 4.35.0): CLOSED_MATH, 3 axiomas padrão (os dois lemas lógicos sem axioma). Nada foi rodado no Railway.
 
 Estados usados: os do registro (`ATK.ConvergenceLedger.ObState`). PR #276 (auditoria de axiomas de 13 módulos, 204 teoremas) está aberto, não mesclado, e os 13 módulos dele são outros (BealCrossSieve, ConvergenceLedger, UnifiedObligations e afins), não os módulos de rota citados abaixo.
 
@@ -252,7 +252,7 @@ Condições estritamente mais fracas existem do lado da refutação: uma necess�
 
 ### RH.2 e o registro
 
-`ATK.ObligationChains.RH_Edrei := RiemannHypothesis → RH_TN`, com `RH_TN := (toep ATK.XiTP.aXi).IsTotallyNonneg`. `ATK.XiCresc.tn_de_rh : RiemannHypothesis → (toep aXi).IsTotallyNonneg` (XiCrescimento.lean:333, build `ATK`) tem exatamente esse tipo. O registro ainda não foi corrigido em quatro lugares:
+`ATK.ObligationChains.RH_Edrei := RiemannHypothesis → RH_TN`, com `RH_TN := (toep ATK.XiTP.aXi).IsTotallyNonneg`. `ATK.XiCresc.tn_de_rh : RiemannHypothesis → (toep aXi).IsTotallyNonneg` (XiCrescimento.lean:333, build `ATK`) tem exatamente esse tipo. O registro tratava RH.2 como aberto em quatro lugares, corrigidos no mesmo PR:
 
 - `ATK.ObligationChains.elosAbertos`: (“RH.2 RH\_Edrei”, “PROOF\_REQUIRED”).
 - `registro/CHAIN_GRAPH.json`: `RH_Edrei` em `abertos` e como elo aberto de `rh_iff_tn`, `nao_rh_de_menor`, `nao_rh_de_janela`, `dinf_iff_tn`.

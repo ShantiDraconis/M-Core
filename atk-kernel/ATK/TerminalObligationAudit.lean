@@ -70,7 +70,7 @@ open ATK.ConvergenceLedger.ObState in
 def obrigacoes : Fin 7 → ObrigacaoTerminal :=
   ![⟨"w_RH", PROOF_REQUIRED, true,
       ["prova de RiemannHypothesis ou zero fora da linha",
-       "RH.1 TN; RH.2 precisa de gênero (sem gênero refutado); RH.3 só ordem 3 refutado; RH.4 finito refutado"]⟩,
+       "RH.1 TN; RH.2 provado com gênero (XiCresc.tn_de_rh; sem gênero refutado); RH.3 só ordem 3 refutado; RH.4 finito refutado"]⟩,
     ⟨"w_PNP", PROOF_REQUIRED, true, ["separação classeP ≠ classeNP ou igualdade"]⟩,
     ⟨"w_NS", PROOF_REQUIRED, true,
       ["enunciado (A) do Clay; ¬(A) é (C); (B)/(D) periódicos fora deste alvo"]⟩,
