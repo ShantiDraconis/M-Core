@@ -28,3 +28,5 @@ import ATK.RHCaptureAlgebra
 import ATK.RHThresholdGain
 import ATK.MordellWeilGeral
 import ATK.NSCriterio
+
+import ATK.LogMajorantFinalProducer
