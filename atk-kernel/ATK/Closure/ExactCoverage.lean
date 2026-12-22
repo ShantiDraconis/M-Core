@@ -5,17 +5,15 @@ def residual {I : Type*} [Fintype I] (v : I → Bool) : ℕ :=
 
 theorem zero_iff {I : Type*} [Fintype I] (v : I → Bool) :
     residual v = 0 ↔ ∀ i, v i = true := by
-  classical
+  unfold residual
   constructor
   · intro h i
-    have hi : (if v i then 0 else 1 : ℕ) ≤ residual v := by
-      unfold residual
-      exact Finset.single_le_sum (f := fun j => if v j then 0 else 1) (fun j _ => Nat.zero_le _)
-        (Finset.mem_univ i)
-    rw [h] at hi
-    cases hv : v i <;> simp_all
+    have hi := (Finset.sum_eq_zero_iff.mp h) i (Finset.mem_univ i)
+    cases hv : v i
+    · simp [hv] at hi
+    · rfl
   · intro h
-    simp [residual, h]
+    simp [h]
 
 theorem sound_closure {I : Type*} [Fintype I] (v : I → Bool)
     (P : I → Prop) (sound : ∀ i, v i = true → P i)
