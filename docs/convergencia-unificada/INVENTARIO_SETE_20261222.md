@@ -85,3 +85,8 @@ YM: o texto do Clay não define "corresponde a Yang–Mills clássico"; a forma 
 ## Estado dos w_i (TerminalObligationAudit, 22/12)
 
 RH, PNP, NS, YM (forma OS), BSD, Beal: PROOF_REQUIRED com enunciado fiel. Hodge: WITNESS_REQUIRED (X(ℂ) construído; de Rham e classe de ciclo faltam). `nenhuma_fechada`, `seis_fieis`. FINAL_ROOT_CLASSICAL 0/7.
+
+## Hodge, objeto 1b: ℙᴺ(ℂ) como variedade complexa
+
+- `ATK/HodgeCartas.lean` (gate PASS): abertos afins `Uᵢ`, cartas `coord i` / `secao i` como `OpenPartialHomeomorph`, `ChartedSpace (Fin N → ℂ) (PN N)`, transições holomorfas (`contDiffOn_transicao`) e `isManifold_PN : IsManifold 𝓘(ℂ, ℂᴺ) ω (PN N)`.
+- Próximo: X(ℂ) como subvariedade complexa (precisa da lisura do esquema traduzida em posto do jacobiano dos geradores de I), depois formas diferenciais e de Rham sobre variedades (ausentes da Mathlib).

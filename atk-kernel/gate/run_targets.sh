@@ -311,7 +311,7 @@ for step in "${STEPS[@]}"; do
       check_pin "individual pin changed"
     done ;;
     unified) prepare
-      for f in ConvergenceLedger UnifiedObligations FinalCertificate Coexistence RHEnergyAlgebra ZeroDeviation ResidualModel ObligationChains JointFunctionals MissingParameters FDEClosure ResidualFrontier Experiments/CoexistenceKernel BealCaixasReflexao RHCD3Insuficiente YMOsterwalderSchrader HodgeAnalitico ElosFortalecidos JanelasOrdemK BealUniforme TerminalObligationAudit; do
+      for f in ConvergenceLedger UnifiedObligations FinalCertificate Coexistence RHEnergyAlgebra ZeroDeviation ResidualModel ObligationChains JointFunctionals MissingParameters FDEClosure ResidualFrontier Experiments/CoexistenceKernel BealCaixasReflexao RHCD3Insuficiente YMOsterwalderSchrader HodgeAnalitico HodgeCartas ElosFortalecidos JanelasOrdemK BealUniforme TerminalObligationAudit; do
         n="${f//\//_}"; m="${f//\//.}"
         echo "UNIFIED_START $f source=$SRC"
         lake build "ATK.$m" >"$OUT/$n.build" 2>&1 || { tail -60 "$OUT/$n.build"; fail "unified build failed: $f"; }
