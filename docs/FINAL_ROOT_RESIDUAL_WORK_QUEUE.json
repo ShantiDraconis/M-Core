@@ -1651,5 +1651,31 @@
       }
     },
     "policy": "No terminal proof or certification inferred from these identities; existing evidence and statuses preserved."
+  },
+  "compression_expansion_deduction_20261222": {
+    "status": "ANALYTIC_PROTOCOL_NOT_KERNEL_CHECKED",
+    "compression": "Preserve derivability of each original target; remove dependencies only with proof of redundancy. No claim of globally minimal or computable compression.",
+    "expansion": "Deductive closure under fixed sound rules; incremental proof enumeration and independent refutation; no guaranteed termination.",
+    "terminal_decision": {
+      "PROVED": "checked proof of original proposition",
+      "REFUTED": "checked proof of negation",
+      "OPEN": "neither checked witness available"
+    },
+    "shared_error": "Transfer certified bounds only through demonstrated equality or quantified inequalities; include additional numerical errors.",
+    "rh": {
+      "target": "D_N -> 0",
+      "sufficient": "limsup log(N)*W_N < infinity",
+      "not_equivalent_without_proof": "Convergence of fixed corrected Mobius approximant is sufficient, not established necessary.",
+      "rejected": "Polynomial decay of D_N incompatible with applicable Burnol lower bound; periodic variance o(N) false for corrected Mobius coefficients.",
+      "identities": [
+        "W_N=sum B_N(m)^2/(m(m+1))",
+        "B_N periodic with lcm(1,...,N)",
+        "Cov(g_a,g_b)=(gcd(a,b)^2-1)/(12ab)",
+        "D_infinity=norm(chi-P_V chi)^2",
+        "D_infinity=sup_{h in V_perp, norm(h)<=1}|inner(h,chi)|^2"
+      ],
+      "remaining": "Exclude h orthogonal to every generator but not to chi; or prove weighted energy convergence independently."
+    },
+    "validation": "No Lean build performed in this update. Preserve all prior terminal states. Prior numerical claims not independently reproduced."
   }
 }
