@@ -1,0 +1,154 @@
+{
+  "schema": "elyon.open-math.obligations.v2",
+  "obligations": [
+    {
+      "id": "OM-PNP-TVCON",
+      "source": "PNP",
+      "statement": "∀ payload : CNF, TotalVariableCoverageObligationNorm payload",
+      "path": "ShantiDraconis/Elyon-Public-Proof@d88ad767019a9e487833b0030ec67f5fc7b39b7d:lean/MCore/Real/TotalVariableCoverageObligationNorm.lean",
+      "patterns": [
+        "N"
+      ],
+      "quantifier": "unspecified",
+      "operator_class": "coverage",
+      "bound_class": "normalized_progress",
+      "invariant_class": "kernel_checked",
+      "state": "CLOSED_DIRECT_PRODUCER"
+    },
+    {
+      "id": "OM-PNP-G21",
+      "source": "ELYON_PNP",
+      "statement": "∀ candidate : PolyDTMCandidate, ∃ x : BitString, ¬ candidate.CorrectAt (SATBits circuitBitEncoding) x",
+      "path": "imports/pnp/c102d9d4/lean/MCore/Real/P02G21G22Attack.lean",
+      "patterns": [
+        "U",
+        "B"
+      ],
+      "quantifier": "forall_exists",
+      "operator_class": "counterexample_producer",
+      "bound_class": "polynomial_candidate",
+      "invariant_class": "same_fixed_sat_language",
+      "state": "OPEN_MATH"
+    },
+    {
+      "id": "OM-PNP-FINAL-ROOT",
+      "source": "PNP",
+      "statement": "FinalExternalCertificate -> FINAL_ROOT",
+      "path": "FinalProof/OpenMathScaffold.lean",
+      "patterns": [
+        "B"
+      ],
+      "quantifier": "unspecified",
+      "operator_class": "endpoint",
+      "bound_class": "none",
+      "invariant_class": "kernel_checked",
+      "state": "OPEN_MATH"
+    },
+    {
+      "id": "OM-RH-LIMIT-CLOSURE",
+      "source": "RH",
+      "statement": "zero information -> axiom-free classical zero-location endpoint",
+      "path": "FinalProof/FRONTIER_MAP.yaml",
+      "patterns": [
+        "B"
+      ],
+      "quantifier": "forall",
+      "operator_class": "endpoint",
+      "bound_class": "limit",
+      "invariant_class": "limit_interchange",
+      "state": "OPEN_MATH"
+    },
+    {
+      "id": "OM-NS-GLOBAL-CLOSURE",
+      "source": "NS",
+      "statement": "ActualNS -> signed depletion/G1 producer -> global regularity",
+      "path": "FinalProof/FRONTIER_MAP.yaml",
+      "patterns": [
+        "B",
+        "C",
+        "P"
+      ],
+      "quantifier": "forall",
+      "operator_class": "globalization_endpoint",
+      "bound_class": "critical_scale",
+      "invariant_class": "pde_geometry",
+      "state": "OPEN_MATH"
+    },
+    {
+      "id": "OM-HODGE-ALGEBRAICITY-SURJECTIVITY",
+      "source": "HODGE",
+      "statement": "Hodge class -> algebraic cycle / defect vanishing",
+      "path": "HODGE_STRUCTURAL_CORE.md",
+      "patterns": [
+        "R",
+        "B"
+      ],
+      "quantifier": "forall",
+      "operator_class": "realization_endpoint",
+      "bound_class": "none",
+      "invariant_class": "structural_quotient",
+      "state": "OPEN_MATH"
+    },
+    {
+      "id": "OM-YM-UNIFORM-CONTINUUM-GAP",
+      "source": "YM",
+      "statement": "fixed-cutoff control -> uniform continuum mass-gap endpoint",
+      "path": "AXM formal_source_index: YM_UNIFORMITY_FRONTIER",
+      "patterns": [
+        "N",
+        "C",
+        "B"
+      ],
+      "quantifier": "forall",
+      "operator_class": "uniformization_globalization_endpoint",
+      "bound_class": "uniform_regulator",
+      "invariant_class": "continuum_limit",
+      "state": "OPEN_MATH"
+    },
+    {
+      "id": "OM-BSD-NORMALIZATION-BRIDGE",
+      "source": "BSD",
+      "statement": "leading-term formal infrastructure -> BSD normalization bridge",
+      "path": "AXM formal_source_index: BSD_LEADING_TERM_FORMULA",
+      "patterns": [
+        "Z",
+        "B"
+      ],
+      "quantifier": "forall",
+      "operator_class": "normalization_endpoint",
+      "bound_class": "leading_term",
+      "invariant_class": "arithmetic",
+      "state": "OPEN_MATH"
+    },
+    {
+      "id": "OM-BEAL-TERMINAL-BRIDGE",
+      "source": "AXM",
+      "statement": "common-prime endpoint bridge",
+      "path": "AXM formal_source_index: BEAL_COMMON_PRIME_FRONTIER",
+      "patterns": [
+        "U",
+        "B"
+      ],
+      "quantifier": "forall",
+      "operator_class": "endpoint",
+      "bound_class": "discrete",
+      "invariant_class": "gcd_boundary",
+      "state": "OPEN_MATH"
+    },
+    {
+      "id": "OM-PNP-MATERIAL-ORIENTATION",
+      "source": "MCORE_PNP",
+      "statement": "construct MaterialOrientation P NP from either a PolySATCertificate+SATCompletenessTransfer or a LowerBoundWitness",
+      "path": "lean/MCore/BackwardAudit/MaterialOrientationKernel.lean",
+      "patterns": [
+        "B",
+        "F"
+      ],
+      "quantifier": "exists",
+      "operator_class": "material_orientation",
+      "bound_class": "polynomial_or_lower_bound",
+      "invariant_class": "constructive_no_LEM",
+      "state": "OPEN_MATH"
+    }
+  ]
+}

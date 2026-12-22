@@ -1,0 +1,79 @@
+# Registry of Millennium Problems
+# Each problem is characterized by its Hawking Functional structure
+
+problems:
+  - id: riemann
+    name: Riemann Hypothesis
+    status: open
+    year: 1859
+    domain: Number Theory
+    critical_limit: ε → 0
+    hawking_functional: H_RH(s, ε) = (ξ(s+ε) - ξ(s-ε)) / (2ε)
+    critical_point: ε = 0 at zeros of ξ
+    statement: All non-trivial zeros of ζ(s) lie on Re(s) = 1/2
+    hawking_reformulation: No essential singularities of ξ exist off the critical line
+    
+  - id: navier-stokes
+    name: Navier-Stokes Existence and Smoothness
+    status: open
+    year: 1822
+    domain: Fluid Dynamics / PDEs
+    critical_limit: t → T⁻ (blow-up time)
+    hawking_functional: H_NS(t) = sup_x ‖∇u(x,t)‖
+    critical_point: potential blow-up time T
+    statement: Smooth solutions exist globally for smooth initial data
+    hawking_reformulation: H_NS remains bounded for all time (no essential singularity)
+    
+  - id: p-vs-np
+    name: P versus NP
+    status: open
+    year: 1971
+    domain: Computational Complexity
+    critical_limit: n → ∞
+    hawking_functional: H_PNP(n) = log(T_NP(n) / T_P(n))
+    critical_point: n = ∞
+    statement: Can every problem verified in polynomial time also be solved in polynomial time?
+    hawking_reformulation: Complexity gap exhibits essential indeterminacy (relativization barrier)
+    
+  - id: bsd
+    name: Birch and Swinnerton-Dyer Conjecture
+    status: open
+    year: 1965
+    domain: Arithmetic Geometry
+    critical_limit: s → 1
+    hawking_functional: H_BSD(s) = L(E,s) / (s-1)^r
+    critical_point: s = 1
+    statement: Analytic rank equals algebraic rank, with specific leading coefficient
+    hawking_reformulation: The point s = 1 is a removable (not essential) singularity
+    
+  - id: hodge
+    name: Hodge Conjecture
+    status: open
+    year: 1950
+    domain: Algebraic Geometry
+    critical_limit: ε → 0
+    hawking_functional: H_Hodge(ε) = ‖Δ_ε ω‖
+    critical_point: ε = 0
+    statement: Every Hodge class is a rational combination of algebraic cycle classes
+    hawking_reformulation: No essential singularity in the analytic-algebraic correspondence
+    
+  - id: yang-mills
+    name: Yang-Mills Existence and Mass Gap
+    status: open
+    year: 1954
+    domain: Quantum Field Theory
+    critical_limit: λ → 0 (UV limit)
+    hawking_functional: H_YM(λ) = E_λ(A)
+    critical_point: λ = 0
+    statement: Quantum Yang-Mills exists and has a positive mass gap
+    hawking_reformulation: Spectral limit maintains positive gap (regular, not essential failure)
+    
+  - id: poincare
+    name: Poincaré Conjecture
+    status: solved
+    year: 1904
+    solver: Grigori Perelman
+    solved_year: 2003
+    domain: Topology
+    statement: Every simply connected, closed 3-manifold is homeomorphic to the 3-sphere
+    notes: Solved via Ricci flow with surgery; not part of active Hawking analysis

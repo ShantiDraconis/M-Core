@@ -1,0 +1,351 @@
+% ======================================================================
+%  INFRASTRUCTURE APPENDIX — REPOS + SPLIT + VERIFICATION CERTIFICATE
+%  Drop-in block for Overleaf (single-file insert)
+% ======================================================================
+
+\appendix
+\clearpage
+\section*{Appendix A — Repository Architecture, Book Split, and Proof Verification Certificate}
+\addcontentsline{toc}{section}{Appendix A — Repository Architecture, Book Split, and Proof Verification Certificate}
+
+\subsection*{A.0 Source Document Metadata (Context)}
+This appendix specifies the reproducibility and verification infrastructure for the monograph
+\emph{Equations of Major Unsolved Problems in Mathematics} (Faliari, Feb 4, 2026),
+covering the Millennium Prize Problems and other major open conjectures (e.g., RH, BSD, P vs NP,
+Navier--Stokes, Hodge, Yang--Mills, Collatz, Goldbach, abc, Beal, Continuum Hypothesis). % see PDF front matter.
+
+\subsection*{A.1 Where Each Topic Appears (TOC-based page anchors)}
+\textbf{Note:} These anchors follow the internal Table of Contents pagination of the PDF. The main body begins
+near the ``0.1 The Constant I = 0/0'' block and then problem chapters (RH, NS, YM, P vs NP, abc/Beal/Goldbach/Collatz/CH) appear from the early 30s onward.
+
+\begin{itemize}
+  \item \textbf{0.1 Constant $I=\frac{0}{0}$} \quad (starts near p. 32)
+  \item \textbf{0.2 Meta-mathematics and projections} \quad (near p. 32)
+  \item \textbf{Riemann Hypothesis and prime distribution} \quad (near p. 32)
+  \item \textbf{Navier--Stokes + Yang--Mills field structures} \quad (near p. 33)
+  \item \textbf{$\mathsf{P}$ vs $\mathsf{NP}$} \quad (near p. 33)
+  \item \textbf{abc/Beal/Goldbach additive collapses} \quad (near p. 33--36)
+  \item \textbf{Collatz dynamics} \quad (near p. 34--36)
+  \item \textbf{Continuum Hypothesis and cardinality of $I$} \quad (near p. 34--37)
+  \item \textbf{Notation and preliminaries} \quad (near p. 37)
+  \item \textbf{Problem-specific sections (formal statement / unresolved component / meta-resolution)} \quad (repeated blocks around p. 78--90+)
+\end{itemize}
+
+\subsection*{A.2 How Many Smaller Books (Recommended Split)}
+Recommended \textbf{9-book split} (one per problem family), plus an optional tenth ``Infrastructure'' booklet:
+
+\begin{enumerate}
+  \item \textbf{Book 0: Foundations of $I=\frac{0}{0}$} (definitions, axioms, meta-math, projection operators)
+  \item \textbf{Book 1: Riemann Hypothesis (RH)} (core function, derivative/integral constraints, zeros program)
+  \item \textbf{Book 2: Navier--Stokes} (PDE system, energy method, smoothness/blow-up)
+  \item \textbf{Book 3: Yang--Mills Mass Gap} (spectrum, $\Delta$, continuum argument)
+  \item \textbf{Book 4: $\mathsf{P}$ vs $\mathsf{NP}$} (search vs verify, collapse formalism)
+  \item \textbf{Book 5: abc Conjecture} (radical bounds, $\varepsilon$-families)
+  \item \textbf{Book 6: Beal Conjecture} (exponent constraints, gcd obstruction)
+  \item \textbf{Book 7: Goldbach + Additive Problems} (even decomposition, prime pairs)
+  \item \textbf{Book 8: Collatz Dynamics} (difference equation, orbit structure)
+  \item \textbf{Book 9: Continuum Hypothesis (CH)} (cardinal operators, independence framing)
+\end{enumerate}
+
+\subsection*{A.3 How Many Repositories (Recommended)}
+Recommended \textbf{5 repositories}, each with a single responsibility:
+
+\begin{enumerate}
+  \item \textbf{Repo 1 (Book Core):} manuscript + figures + references (LaTeX master)
+  \item \textbf{Repo 2 (Formal Proof):} Lean/Coq/Isabelle skeletons, theorem registry, proof DAG
+  \item \textbf{Repo 3 (Computational):} Python/Julia notebooks, numeric checks, data pipelines
+  \item \textbf{Repo 4 (Certificate Authority):} proof verification certificate generator + signing + hashes
+  \item \textbf{Repo 5 (Release + DOI):} release artifacts, Zenodo packaging, frozen PDFs, reproducibility bundle
+\end{enumerate}
+
+\subsection*{A.4 Repository Name for the Book (Repo 1)}
+\textbf{Canonical name:}
+\[
+\texttt{equations-major-unsolved-problems}
+\]
+Alternative (if you want explicit $I$ branding):
+\[
+\texttt{equations-unsolved-problems-I-framework}
+\]
+
+\subsection*{A.5 Repo 1 — Complete Topics/Subtopics Structure (Manuscript Core)}
+\textbf{Goal:} a clean, journal/monograph-grade LaTeX project with deterministic builds and figure reproducibility.
+
+\subsubsection*{A.5.1 Directory Tree (Repo 1)}
+\begin{verbatim}
+equations-major-unsolved-problems/
+  README.md
+  LICENSE
+  CITATION.cff
+  CHANGELOG.md
+  CODE_OF_CONDUCT.md
+  CONTRIBUTING.md
+
+  /paper/
+    main.tex
+    preamble.tex
+    metadata.tex
+    macros/
+      operators.tex
+      notation.tex
+      theoremstyles.tex
+    frontmatter/
+      title.tex
+      abstract.tex
+      toc.tex
+    chapters/
+      ch00_foundations_I/
+        ch00.tex
+        sec_axioms.tex
+        sec_meta_math.tex
+        sec_projections.tex
+      ch01_RH/
+        ch01.tex
+        sec_classical_formulation.tex
+        sec_I_resolution.tex
+        sec_derivative_equations.tex
+        sec_integral_equations.tex
+        sec_zero_finding_program.tex
+      ch02_NavierStokes/
+        ch02.tex
+        sec_pde_setup.tex
+        sec_energy_method.tex
+        sec_regularization.tex
+        sec_final_result.tex
+      ch03_YangMills/
+        ch03.tex
+        sec_spectrum.tex
+        sec_mass_gap_delta.tex
+        sec_continuum_limit.tex
+        sec_final_result.tex
+      ch04_PvsNP/
+        ch04.tex
+        sec_definitions.tex
+        sec_search_vs_verify.tex
+        sec_collapse_via_I.tex
+        sec_final_result.tex
+      ch05_abc/
+        ch05.tex
+        sec_statement.tex
+        sec_radical_bounds.tex
+        sec_I_unification.tex
+        sec_final_result.tex
+      ch06_Beal/
+        ch06.tex
+        sec_statement.tex
+        sec_gcd_obstruction.tex
+        sec_I_unification.tex
+        sec_final_result.tex
+      ch07_Goldbach/
+        ch07.tex
+        sec_statement.tex
+        sec_verified_ranges.tex
+        sec_I_unification.tex
+        sec_final_result.tex
+      ch08_Collatz/
+        ch08.tex
+        sec_definition.tex
+        sec_difference_equation.tex
+        sec_summation_integral.tex
+        sec_final_result.tex
+      ch09_CH/
+        ch09.tex
+        sec_classical_CH.tex
+        sec_cardinal_operators.tex
+        sec_independence_models.tex
+        sec_I_interpretation.tex
+      ch10_conclusion/
+        ch10.tex
+        sec_summary_table.tex
+        sec_outlook.tex
+
+    figures/
+      tikz/
+        fig_pipeline_overview.tex
+        fig_certificate_flow.tex
+        fig_repo_map.tex
+      generated/   % build outputs copied here by CI
+      assets/
+        logos/
+        diagrams/
+
+    tables/
+      table_known_unknown.tex
+      table_problem_map.tex
+
+    bibliography/
+      references.bib
+
+  /build/
+    Makefile
+    latexmkrc
+    scripts/
+      build_pdf.sh
+      clean.sh
+
+  /ci/
+    github/
+      workflows/
+        build-latex.yml
+        lint.yml
+
+  /appendices/
+    appendix_verification_certificate.tex
+    appendix_reproducibility.tex
+\end{verbatim}
+
+\subsection*{A.6 Proof Verification Certificate — Full File Tree (Certificate Generator Spec)}
+\textbf{Goal:} produce a deterministic \emph{Verification Certificate} bundling: version, commit,
+hashes of all proof artifacts, build logs, and optional signatures.
+
+\subsubsection*{A.6.1 Tree (Repo 4 — Certificate Authority)}
+\begin{verbatim}
+proof-verification-certificate/
+  README.md
+  LICENSE
+  SECURITY.md
+  VERSION
+  pyproject.toml
+  requirements.txt
+
+  /schema/
+    certificate.schema.json
+    artifact.schema.json
+    signature.schema.json
+
+  /cert/
+    CERTIFICATE_TEMPLATE.md
+    CERTIFICATE_TEMPLATE.tex
+    CERTIFICATE_TEMPLATE.json
+
+  /keys/             % optional, NEVER commit private keys
+    .gitignore
+    public_keys/
+      author_pubkey.pem
+      reviewer_pubkey.pem
+
+  /src/
+    certificate/
+      __init__.py
+      build_certificate.py
+      collect_artifacts.py
+      compute_hashes.py
+      sign_certificate.py
+      verify_certificate.py
+    utils/
+      io.py
+      canonical_json.py
+      time.py
+      gitmeta.py
+
+  /artifacts/
+    manifests/
+      artifacts.json
+      hashes.sha256
+      hashes.sha512
+    builds/
+      latex_build.log
+      lean_build.log
+      coq_build.log
+      isabelle_build.log
+    proofs/
+      RH/
+      NavierStokes/
+      YangMills/
+      PvsNP/
+      abc/
+      Beal/
+      Goldbach/
+      Collatz/
+      CH/
+
+  /tests/
+    test_schema_validation.py
+    test_hash_reproducibility.py
+    test_signature_roundtrip.py
+
+  /scripts/
+    gen_certificate.sh
+    verify_all.sh
+    export_release_bundle.sh
+
+  /docs/
+    certificate_spec.md
+    threat_model.md
+    reproducibility.md
+\end{verbatim}
+
+\subsection*{A.7 TikZ Diagrams (Repo + Certificate Flow)}
+\subsubsection*{A.7.1 Diagram 1 — Multi-Repo Architecture Map}
+\begin{center}
+\begin{tikzpicture}[node distance=12mm, every node/.style={align=center}]
+\node (r1) [draw, rounded corners, inner sep=6pt] {Repo 1\\Manuscript Core\\(LaTeX, figures)};
+\node (r2) [draw, rounded corners, inner sep=6pt, right=20mm of r1] {Repo 2\\Formal Proof\\(Lean/Coq/Isabelle)};
+\node (r3) [draw, rounded corners, inner sep=6pt, below=of r1] {Repo 3\\Computation\\(Python/Julia)};
+\node (r4) [draw, rounded corners, inner sep=6pt, right=20mm of r3] {Repo 4\\Certificate CA\\(hash+sign)};
+\node (r5) [draw, rounded corners, inner sep=6pt, below=of r3] {Repo 5\\Release+DOI\\(Zenodo bundle)};
+
+\draw[->] (r2) -- node[above] {proof artifacts} (r4);
+\draw[->] (r3) -- node[above] {data + logs} (r4);
+\draw[->] (r1) -- node[right] {PDF + figs} (r5);
+\draw[->] (r4) -- node[right] {certificate + manifests} (r5);
+\end{tikzpicture}
+\end{center}
+
+\subsubsection*{A.7.2 Diagram 2 — Certificate Build/Verify Pipeline}
+\begin{center}
+\begin{tikzpicture}[node distance=10mm, every node/.style={align=center}]
+\node (a) [draw, rounded corners, inner sep=6pt] {Inputs\\(proof files, logs, PDF)};
+\node (h) [draw, rounded corners, inner sep=6pt, below=of a] {Hashing\\(SHA-256/SHA-512)};
+\node (m) [draw, rounded corners, inner sep=6pt, below=of h] {Manifest\\artifacts.json};
+\node (s) [draw, rounded corners, inner sep=6pt, below=of m] {Signing (optional)\\public-key verifiable};
+\node (c) [draw, rounded corners, inner sep=6pt, below=of s] {Certificate\\CERTIFICATE.json + .md/.tex};
+\node (v) [draw, rounded corners, inner sep=6pt, right=25mm of m] {Verifier\\schema + hashes + signature};
+
+\draw[->] (a) -- (h);
+\draw[->] (h) -- (m);
+\draw[->] (m) -- (s);
+\draw[->] (s) -- (c);
+\draw[->] (m) -- (v);
+\draw[->] (s) -- (v);
+\draw[->] (c) -- (v);
+\end{tikzpicture}
+\end{center}
+
+\subsection*{A.8 Certificate Content (Minimal JSON Fields)}
+\textbf{CERTIFICATE.json} should minimally include:
+
+\begin{verbatim}
+{
+  "certificate_version": "1.0.0",
+  "project": "equations-major-unsolved-problems",
+  "git": {
+    "repo": "...",
+    "commit": "...",
+    "dirty": false
+  },
+  "artifacts": [
+    {"path":"paper/main.pdf","sha256":"...","type":"pdf"},
+    {"path":"artifacts/manifests/hashes.sha256","sha256":"...","type":"manifest"},
+    {"path":"artifacts/builds/lean_build.log","sha256":"...","type":"log"}
+  ],
+  "schema": "schema/certificate.schema.json",
+  "signature": {
+    "enabled": true,
+    "algorithm": "ed25519",
+    "public_key_id": "author_pubkey",
+    "signature_b64": "..."
+  },
+  "timestamp_utc": "2026-02-04T00:00:00Z"
+}
+\end{verbatim}
+
+\subsection*{A.9 Integration Point in the Main Book}
+Add this appendix file in your master \texttt{paper/main.tex} as:
+\begin{verbatim}
+\input{appendices/appendix_verification_certificate.tex}
+\end{verbatim}
+
+% ======================================================================
+% END OF APPENDIX A
+% ======================================================================

@@ -1,0 +1,542 @@
+# Papers Registry
+# ===============
+# Registry of all papers and documents produced in the universal system.
+# Tracks which mode (classical/symbolic) was used for each paper and
+# which repository served as reviewer.
+
+papers:
+  # Volume I - Fluid Gravity Hawking
+  - id: fgh-v1-main
+    title: "Fluid-Gravity-Hawking Chain: A Unified Framework"
+    mode_used: "classical"
+    source_repo: "universal"
+    reviewer_repo: "universal-00"
+    status: "in-progress"
+    path: "latex/volume-I-fluid-gravity-hawking/"
+    
+  # Volume II - Millennium Classical
+  - id: mpp-v2-classical
+    title: "Millennium Problems: Classical Approach"
+    mode_used: "classical"
+    source_repo: "universal"
+    reviewer_repo: "universal-00"
+    status: "in-progress"
+    path: "latex/volume-II-millennium-classical/"
+
+  # Volume III - Universal Variational Cathedral  
+  - id: uvc-v3-cathedral
+    title: "Universal Variational Cathedral"
+    mode_used: "classical"
+    source_repo: "universal"
+    reviewer_repo: "universal-00"
+    status: "in-progress"
+    path: "latex/volume-III-universal-variational-cathedral/"
+
+  # Clay Submissions (planned)
+  - id: clay-ns-submission
+    title: "Navier-Stokes Clay Submission"
+    mode_used: "classical"
+    source_repo: "universal"
+    reviewer_repo: "universal-00"
+    status: "planned"
+    path: "latex/clay-submissions/clay-navier-stokes.tex"
+
+  - id: clay-ym-submission
+    title: "Yang-Mills Mass Gap Clay Submission"
+    mode_used: "classical"
+    source_repo: "universal"
+    reviewer_repo: "universal-00"
+    status: "planned"
+    path: "latex/clay-submissions/clay-yang-mills.tex"
+
+  - id: clay-rh-submission
+    title: "Riemann Hypothesis Clay Submission"
+    mode_used: "classical"
+    source_repo: "universal"
+    reviewer_repo: "universal-00"
+    status: "planned"
+    path: "latex/clay-submissions/clay-riemann.tex"
+# ============================================================================
+# PAPERS REGISTRY
+# ============================================================================
+# Catalog of all papers, their dependencies, and publication status
+# Each paper is a snapshot of specific commits from specific repositories
+
+papers:
+  # ---------------------------------------------------------------------------
+  # CLAY PRIZE SUBMISSIONS
+  # ---------------------------------------------------------------------------
+  clay-navier-stokes:
+    title: "Existence and Smoothness of the Navier-Stokes Equations"
+    status: "in-progress"
+    type: "clay-submission"
+    problem: "navier-stokes"
+    target_journal: "Clay Mathematics Institute"
+    
+    branch: "paper-navier-stokes"
+    base_branch: "develop"
+    
+    latex_source: "latex/clay-submissions/clay-navier-stokes.tex"
+    
+    dependencies:
+      - repo: "universal"
+        branch: "classical"
+        paths:
+          - "lean4/Fluid/NavierStokes/"
+          - "coq/Fluid/NavierStokes.v"
+          - "docs/millennium/mpp-01-navier-stokes.md"
+      
+      - repo: "navier-stokes-framework"
+        branch: "classical"
+        paths:
+          - "proofs/"
+          - "theorems/"
+
+    frozen_commits: {}
+    # When frozen, this will contain:
+    # frozen_commits:
+    #   universal: "abc123def456"
+    #   navier-stokes-framework: "789xyz012345"
+
+    authors:
+      - name: "Author Name"
+        affiliation: "Institution"
+
+    submission_date: null
+    review_status: null
+
+  clay-yang-mills:
+    title: "Yang-Mills Existence and Mass Gap"
+    status: "in-progress"
+    type: "clay-submission"
+    problem: "yang-mills"
+    target_journal: "Clay Mathematics Institute"
+    
+    branch: "paper-yang-mills"
+    base_branch: "develop"
+    
+    latex_source: "latex/clay-submissions/clay-yang-mills.tex"
+    
+    dependencies:
+      - repo: "universal"
+        branch: "classical"
+        paths:
+          - "lean4/YangMills/"
+          - "coq/YangMills/"
+          - "docs/millennium/mpp-02-yang-mills-gap.md"
+      
+      - repo: "yang-mills-framework"
+        branch: "classical"
+        paths:
+          - "proofs/"
+          - "theorems/"
+
+    frozen_commits: {}
+    authors:
+      - name: "Author Name"
+        affiliation: "Institution"
+
+    submission_date: null
+    review_status: null
+
+  clay-riemann:
+    title: "The Riemann Hypothesis"
+    status: "in-progress"
+    type: "clay-submission"
+    problem: "riemann"
+    target_journal: "Clay Mathematics Institute"
+    
+    branch: "paper-riemann"
+    base_branch: "develop"
+    
+    latex_source: "latex/clay-submissions/clay-riemann.tex"
+    
+    dependencies:
+      - repo: "universal"
+        branch: "classical"
+        paths:
+          - "lean4/Zeta/"
+          - "coq/Zeta/"
+          - "docs/millennium/mpp-03-riemann-hypothesis.md"
+      
+      - repo: "riemann-hypothesis-framework"
+        branch: "classical"
+        paths:
+          - "proofs/"
+          - "theorems/"
+
+    frozen_commits: {}
+    authors:
+      - name: "Author Name"
+        affiliation: "Institution"
+
+    submission_date: null
+    review_status: null
+
+  clay-p-vs-np:
+    title: "P versus NP"
+    status: "in-progress"
+    type: "clay-submission"
+    problem: "p-vs-np"
+    target_journal: "Clay Mathematics Institute"
+    
+    branch: "paper-p-vs-np"
+    base_branch: "develop"
+    
+    latex_source: "latex/clay-submissions/clay-p-vs-np.tex"
+    
+    dependencies:
+      - repo: "universal"
+        branch: "classical"
+        paths:
+          - "lean4/Complexity/"
+          - "coq/Complexity/"
+          - "docs/millennium/mpp-04-p-vs-np.md"
+      
+      - repo: "p-vs-np-framework"
+        branch: "classical"
+        paths:
+          - "proofs/"
+          - "theorems/"
+
+    frozen_commits: {}
+    authors:
+      - name: "Author Name"
+        affiliation: "Institution"
+
+    submission_date: null
+    review_status: null
+
+  clay-hodge:
+    title: "The Hodge Conjecture"
+    status: "in-progress"
+    type: "clay-submission"
+    problem: "hodge"
+    target_journal: "Clay Mathematics Institute"
+    
+    branch: "paper-hodge"
+    base_branch: "develop"
+    
+    latex_source: "latex/clay-submissions/clay-hodge.tex"
+    
+    dependencies:
+      - repo: "universal"
+        branch: "classical"
+        paths:
+          - "lean4/Hodge/"
+          - "coq/Hodge/"
+          - "docs/millennium/mpp-05-hodge-conjecture.md"
+      
+      - repo: "hodge-conjecture-framework"
+        branch: "classical"
+        paths:
+          - "proofs/"
+          - "theorems/"
+
+    frozen_commits: {}
+    authors:
+      - name: "Author Name"
+        affiliation: "Institution"
+
+    submission_date: null
+    review_status: null
+
+  clay-bsd:
+    title: "The Birch and Swinnerton-Dyer Conjecture"
+    status: "in-progress"
+    type: "clay-submission"
+    problem: "bsd"
+    target_journal: "Clay Mathematics Institute"
+    
+    branch: "paper-bsd"
+    base_branch: "develop"
+    
+    latex_source: "latex/clay-submissions/clay-bsd.tex"
+    
+    dependencies:
+      - repo: "universal"
+        branch: "classical"
+        paths:
+          - "lean4/BSD/"
+          - "coq/BSD/"
+          - "docs/millennium/mpp-06-birch-swinnerton-dyer.md"
+      
+      - repo: "bsd-conjecture-framework"
+        branch: "classical"
+        paths:
+          - "proofs/"
+          - "theorems/"
+
+    frozen_commits: {}
+    authors:
+      - name: "Author Name"
+        affiliation: "Institution"
+
+    submission_date: null
+    review_status: null
+
+  # ---------------------------------------------------------------------------
+  # FRAMEWORK PAPERS
+  # ---------------------------------------------------------------------------
+  universal-variational-cathedral:
+    title: "Universal Variational Cathedral: A Unified Framework for Millennium Problems"
+    status: "in-progress"
+    type: "framework"
+    target_journal: "Annals of Mathematics"
+    
+    branch: "paper-universal-cathedral"
+    base_branch: "develop"
+    
+    latex_source: "latex/volume-III-universal-variational-cathedral/uvc-main.tex"
+    
+    dependencies:
+      - repo: "universal"
+        branch: "symbolic-I"
+        paths:
+          - "lean4/Unified/"
+          - "docs/millennium/mpp-07-universal-variational-view.md"
+
+    frozen_commits: {}
+    authors:
+      - name: "Author Name"
+        affiliation: "Institution"
+
+    submission_date: null
+    review_status: null
+
+  fluid-gravity-hawking-chain:
+    title: "The Fluid-Gravity-Hawking Chain"
+    status: "in-progress"
+    type: "framework"
+    target_journal: "Communications in Mathematical Physics"
+    
+    branch: "paper-fgh-chain"
+    base_branch: "develop"
+    
+    latex_source: "latex/volume-I-fluid-gravity-hawking/fgh-main.tex"
+    
+    dependencies:
+      - repo: "universal"
+        branch: "develop"
+        paths:
+          - "lean4/Fluid/"
+          - "lean4/Gravity/"
+          - "lean4/Horizon/"
+          - "docs/fluid-gravity-hawking/"
+
+    frozen_commits: {}
+    authors:
+      - name: "Author Name"
+        affiliation: "Institution"
+
+    submission_date: null
+    review_status: null
+
+# ============================================================================
+# PUBLICATION WORKFLOW
+# ============================================================================
+workflow:
+  stages:
+    - name: "draft"
+      description: "Initial writing, active development"
+    
+    - name: "in-progress"
+      description: "Main content complete, being refined"
+    
+    - name: "frozen"
+      description: "Commits frozen, ready for review"
+    
+    - name: "submitted"
+      description: "Submitted to journal/institution"
+    
+    - name: "under-review"
+      description: "Being reviewed"
+    
+    - name: "accepted"
+      description: "Accepted for publication"
+    
+    - name: "published"
+      description: "Published"
+
+  commands:
+    freeze: "scripts/freeze-commit.sh"
+    sync: "scripts/sync-paper.sh"
+    validate: "scripts/validate-structure.sh"
+# Papers Registry — Academic Papers and Submissions
+# Tracks all papers, their status, and associated formalizations
+
+papers:
+  # ============================================
+  # Clay Submissions (Planned)
+  # ============================================
+
+  - id: PAPER-RH-CLASSICAL-V1
+    title: "A Variational Approach to the Riemann Hypothesis"
+    problem: RH
+    mode: classical
+    status: planning
+    authors:
+      - "Universal Framework Team"
+    abstract: |
+      We present a variational formulation of the Riemann Hypothesis using 
+      energy functionals and spectral theory of the Riemann xi function.
+    repos:
+      - name: universal
+        branch: main
+        path: "latex/clay-submissions/clay-riemann.tex"
+    formal_paths:
+      - "lean4/Zeta/ZetaFunction.lean"
+      - "lean4/Zeta/XiFunction.lean"
+      - "lean4/Zeta/FunctionalEquation.lean"
+      - "lean4/Zeta/CriticalLineFormulation.lean"
+    results:
+      - RH-ZETA-DEF
+      - RH-XI-DEF
+      - RH-FUNCTIONAL-EQ
+      - RH-CRITICAL-LINE
+    target_venue: "Clay Mathematics Institute"
+    target_date: null
+    submitted_to: null
+    submitted_date: null
+
+  - id: PAPER-NS-CLASSICAL-V1
+    title: "Energy Methods for the Navier-Stokes Existence Problem"
+    problem: NS
+    mode: classical
+    status: planning
+    authors:
+      - "Universal Framework Team"
+    abstract: |
+      A systematic study of energy inequalities and regularity criteria
+      for three-dimensional incompressible Navier-Stokes equations.
+    repos:
+      - name: universal
+        branch: main
+        path: "latex/clay-submissions/clay-navier-stokes.tex"
+    formal_paths:
+      - "lean4/Fluid/NavierStokes/Setup.lean"
+      - "lean4/Fluid/NavierStokes/EnergyInequalities.lean"
+      - "lean4/Fluid/NavierStokes/LocalExistence.lean"
+    results:
+      - NS-SETUP
+      - NS-ENERGY-INEQ
+      - NS-LOCAL-EXIST
+    target_venue: "Clay Mathematics Institute"
+    target_date: null
+    submitted_to: null
+    submitted_date: null
+
+  - id: PAPER-YM-CLASSICAL-V1
+    title: "Spectral Analysis of Yang-Mills Theory"
+    problem: YM
+    mode: classical
+    status: planning
+    authors:
+      - "Universal Framework Team"
+    abstract: |
+      Formalization of Yang-Mills gauge theory with focus on the mass gap
+      problem using spectral methods.
+    repos:
+      - name: universal
+        branch: main
+        path: "latex/clay-submissions/clay-yang-mills.tex"
+    formal_paths:
+      - "lean4/YangMills/GaugeFields.lean"
+      - "lean4/YangMills/YMAction.lean"
+      - "lean4/YangMills/MassGapFormulation.lean"
+    results:
+      - YM-GAUGE-DEF
+      - YM-ACTION
+      - YM-MASS-GAP
+    target_venue: "Clay Mathematics Institute"
+    target_date: null
+
+  - id: PAPER-BSD-CLASSICAL-V1
+    title: "L-Functions and the BSD Conjecture"
+    problem: BSD
+    mode: classical
+    status: planning
+    authors:
+      - "Universal Framework Team"
+    abstract: |
+      Formal treatment of elliptic curves and their L-functions towards
+      the Birch and Swinnerton-Dyer conjecture.
+    repos:
+      - name: universal
+        branch: main
+        path: "latex/clay-submissions/clay-bsd.tex"
+    formal_paths:
+      - "lean4/BSD/EllipticCurves.lean"
+      - "lean4/BSD/LFunctionDefinition.lean"
+      - "lean4/BSD/BSDStatementFormal.lean"
+    results:
+      - BSD-EC-DEF
+      - BSD-LFUNC
+      - BSD-STATEMENT
+    target_venue: "Clay Mathematics Institute"
+    target_date: null
+
+  # ============================================
+  # arXiv Preprints (Planned)
+  # ============================================
+
+  - id: PAPER-UNIFIED-V1
+    title: "A Universal Variational Framework for Millennium Problems"
+    problem: UNIFIED
+    mode: classical
+    status: planning
+    authors:
+      - "Universal Framework Team"
+    abstract: |
+      We propose a unified variational framework that connects the Clay 
+      Millennium Prize Problems through a master action functional and 
+      universal spectral operator.
+    repos:
+      - name: universal
+        branch: main
+        path: "latex/main.tex"
+    formal_paths:
+      - "lean4/Unified/UniversalOperator.lean"
+      - "lean4/Unified/MasterAction.lean"
+      - "lean4/Unified/MillenniumLinks.lean"
+    target_venue: "arXiv:math-ph"
+    target_date: null
+
+  - id: PAPER-FLUID-GRAVITY-V1
+    title: "From Navier-Stokes to Einstein: A Fluid-Gravity Correspondence"
+    problem: GRAVITY
+    mode: classical
+    status: planning
+    authors:
+      - "Universal Framework Team"
+    abstract: |
+      Development of the fluid-gravity duality from Navier-Stokes equations
+      to Einstein field equations via the membrane paradigm.
+    repos:
+      - name: universal
+        branch: main
+        path: "latex/volume-I-fluid-gravity-hawking/fgh-main.tex"
+    target_venue: "arXiv:gr-qc"
+    target_date: null
+
+# ============================================
+# Status Legend
+# ============================================
+# - planning:    Initial planning and outline
+# - drafting:    Writing in progress
+# - internal:    Internal review
+# - ready:       Ready for submission
+# - submitted:   Submitted to venue
+# - revision:    Under revision after review
+# - accepted:    Accepted for publication
+# - published:   Published
+
+# ============================================
+# Paper Checklist Reference
+# ============================================
+# Before changing status to 'ready', verify:
+# - [ ] All listed formal_paths exist and compile
+# - [ ] All listed results are in registry/results.yml
+# - [ ] LaTeX compiles without errors
+# - [ ] docs/CHECKLIST-PAPER.md completed
+# - [ ] All cross-review agents have approved

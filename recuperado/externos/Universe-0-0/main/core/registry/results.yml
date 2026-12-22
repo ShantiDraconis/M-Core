@@ -1,0 +1,185 @@
+# Results Registry — Discoveries and Triggered Reviews
+#
+# This file tracks results/discoveries made in each Millennium Problem
+# and the cross-reviews they trigger in other problems.
+#
+# Workflow:
+# 1. A discovery is made in a problem (e.g., RH)
+# 2. It is registered here with status and tags
+# 3. The cross-review.yml determines which reviews are triggered
+# 4. Tasks are created for each affected problem
+#
+# Version: 1.0.0
+# Status: Active
+# Last Updated: 2025-11-26
+
+# ============================================================================
+# REGISTERED RESULTS
+# ============================================================================
+results:
+  # Example entry (template)
+  - id: RH-ENERGY-BALANCE-FUNC
+    problem: RH
+    title: "Energy Balance Functional for ξ(s)"
+    status: proposed  # proposed | under_review | proved | published
+    date_registered: 2025-11-26
+    description: |
+      Construction of an energy functional Φ_NS that formally
+      connects Navier-Stokes energy to the xi function ξ(s).
+    repos:
+      - name: millennium-riemann-I
+        branch: main
+        tag: rh-balance-v1
+    articles:
+      - millennium-riemann-I
+    symbolic_interpretation: |
+      The energy functional Φ_NS represents an I-projection
+      from fluid dynamics to spectral analysis.
+    tags:
+      - energy
+      - spectral
+      - NS-connection
+
+  - id: PVSNP-SBFE-COMPLEXITY
+    problem: PVSNP
+    title: "SBFE Complexity Classification"
+    status: proposed
+    date_registered: 2025-11-26
+    description: |
+      Classification of SBFE computation complexity
+      relative to standard complexity classes.
+    repos:
+      - name: millennium-p-vs-np-I
+        branch: main
+    articles:
+      - millennium-p-vs-np-I
+      - p-vs-np-symbolic-axioms
+    symbolic_interpretation: |
+      SBFE operations may define a new complexity class I-P
+      that sits between P and BQP.
+    tags:
+      - complexity
+      - SBFE
+      - classification
+
+  - id: NS-REGULARITY-I
+    problem: NS
+    title: "I-Regularity Criterion"
+    status: proposed
+    date_registered: 2025-11-26
+    description: |
+      A regularity criterion for Navier-Stokes based on
+      the I-constant framework and collapse operators.
+    repos:
+      - name: millennium-navier-stokes-I
+        branch: main
+    articles:
+      - millennium-navier-stokes-I
+    symbolic_interpretation: |
+      Solutions remain regular when Δ_I(u) stays in C_crit.
+      Blow-up corresponds to transition to C_coll.
+    tags:
+      - regularity
+      - collapse
+      - blow-up
+
+# ============================================================================
+# TRIGGERED REVIEWS
+# ============================================================================
+# When a result is registered, this section tracks which
+# cross-reviews are triggered and their status.
+
+reviews_triggered:
+  # Reviews triggered by RH-ENERGY-BALANCE-FUNC
+  - from_result: RH-ENERGY-BALANCE-FUNC
+    date_triggered: 2025-11-26
+    affects:
+      - problem: NS
+        action: "verify energy functional consistency with NS energy bounds"
+        status: pending  # pending | in_progress | completed | dismissed
+        assignee: null
+        notes: null
+        
+      - problem: BSD
+        action: "check if functional applies to L(E,s)"
+        status: pending
+        assignee: null
+        notes: null
+        
+      - problem: YM
+        action: "test spectral analogy with mass gap"
+        status: pending
+        assignee: null
+        notes: null
+
+  # Reviews triggered by PVSNP-SBFE-COMPLEXITY
+  - from_result: PVSNP-SBFE-COMPLEXITY
+    date_triggered: 2025-11-26
+    affects:
+      - problem: RH
+        action: "analyze complexity of zero-finding under SBFE"
+        status: pending
+        assignee: null
+        notes: null
+        
+      - problem: NS
+        action: "classify NS simulation complexity in I-P"
+        status: pending
+        assignee: null
+        notes: null
+
+  # Reviews triggered by NS-REGULARITY-I
+  - from_result: NS-REGULARITY-I
+    date_triggered: 2025-11-26
+    affects:
+      - problem: YM
+        action: "apply I-regularity to gauge field regularity"
+        status: pending
+        assignee: null
+        notes: null
+        
+      - problem: RH
+        action: "test spectral interpretation of I-regularity"
+        status: pending
+        assignee: null
+        notes: null
+
+# ============================================================================
+# REVIEW OUTCOMES
+# ============================================================================
+# Completed reviews and their findings.
+
+review_outcomes: []
+  # Example:
+  # - review_id: "RH-ENERGY-BALANCE-FUNC → NS"
+  #   date_completed: 2025-12-01
+  #   outcome: compatible  # compatible | incompatible | needs_revision | inconclusive
+  #   findings: |
+  #     The energy functional is consistent with NS energy bounds.
+  #     Additional constraint discovered...
+  #   new_results_generated:
+  #     - NS-ENERGY-CONSTRAINT-v1
+
+# ============================================================================
+# RESULT TEMPLATE
+# ============================================================================
+# Copy this template when adding new results:
+#
+# - id: {PROBLEM}-{SHORT_NAME}
+#   problem: {RH|BSD|PVSNP|NS|YM|HODGE}
+#   title: "{Human-readable title}"
+#   status: proposed
+#   date_registered: YYYY-MM-DD
+#   description: |
+#     {Multi-line description of the result}
+#   repos:
+#     - name: {repository-name}
+#       branch: {branch}
+#       tag: {optional-tag}
+#   articles:
+#     - {article-id}
+#   symbolic_interpretation: |
+#     {I-constant / SBFE interpretation}
+#   tags:
+#     - {tag1}
+#     - {tag2}

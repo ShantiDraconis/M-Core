@@ -1,0 +1,29 @@
+{
+  "schema": "research-os.freeze-certificate.v1",
+  "component": "Research OS subsystem",
+  "state": "FROZEN",
+  "scope": "src/research_os + canonical manifest + Research OS tests",
+  "source_branch": "atk/research-os-core-20261005",
+  "source_head": "ee219b756b46863e4f58cf91b8fe32c12fe42fb6",
+  "tree_sha": "bf8d5691e5deea8b91e896d38f8c104428213f7d",
+  "reproduction": {
+    "mode": "offline reconstruction from exact GitHub tree/source",
+    "compileall": "GREEN",
+    "unit_tests": {
+      "passed": 22,
+      "failed": 0
+    },
+    "actions_used": false
+  },
+  "invariants": {
+    "lanes": 8,
+    "global_open_math": 7,
+    "open_math_promoted": 0
+  },
+  "does_not_certify": [
+    "full MetaOS repository",
+    "any mathematical OPEN_MATH endpoint",
+    "external m-core repositories"
+  ],
+  "next_state": "CERTIFIED only after independent/repeated scoped reproduction and consumer validation."
+}

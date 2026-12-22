@@ -1,0 +1,386 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "version": "1.0.0",
+  "metadata": {
+    "description": "Internal catalog of all repositories in the Elyon/Millennium ecosystem",
+    "created": "2026-01-11",
+    "classification_system": "5-class functional hierarchy"
+  },
+  "repositories": [
+    {
+      "name": "Meta-mathematical-foundation-00",
+      "class": 1,
+      "class_name": "Fundacional",
+      "confidence_level": "A",
+      "primary_language": "TeX",
+      "description": "Base lógica, ontológica e simbólica",
+      "captures": {
+        "axioms": true,
+        "formal_definitions": true,
+        "operator_structures": true
+      },
+      "transforms_to": [
+        "axioms_registry.json",
+        "Elyon/Common/Assumptions.lean"
+      ],
+      "usage": "Base ontológica de tudo",
+      "enters_proof": true,
+      "dependencies": []
+    },
+    {
+      "name": "unified-classical-foundations",
+      "class": 1,
+      "class_name": "Fundacional",
+      "confidence_level": "A",
+      "primary_language": "Rocq/Coq",
+      "description": "Enunciados formais e estruturas algébricas clássicas",
+      "captures": {
+        "formal_statements": true,
+        "algebraic_structures": true,
+        "classical_proofs": true
+      },
+      "usage": "Auditoria cruzada (Lean ↔ Coq), validação de consistência clássica",
+      "enters_proof": true,
+      "dependencies": [],
+      "notes": "Nunca copiar código direto (licença + incompatibilidade)"
+    },
+    {
+      "name": "The-Algebra-of-Indeterminate-I",
+      "class": 1,
+      "class_name": "Fundacional",
+      "confidence_level": "A",
+      "primary_language": "Python",
+      "description": "Definição operacional do indeterminado I",
+      "captures": {
+        "i_definition": true,
+        "algebraic_rules": true,
+        "computational_invariants": true,
+        "tests": true
+      },
+      "transforms_to": [
+        "IFramework.lean"
+      ],
+      "usage": "Base do IFramework.lean, comparação símbolo ↔ formal",
+      "enters_proof": true,
+      "conditional": true,
+      "dependencies": []
+    },
+    {
+      "name": "universal",
+      "class": 1,
+      "class_name": "Fundacional",
+      "confidence_level": "A",
+      "description": "Lógica emergente e regras de inferência não clássicas",
+      "captures": {
+        "emergent_logic": true,
+        "inference_rules": true,
+        "collapse_models": true
+      },
+      "usage": "Camada semântica, extensão lógica controlada",
+      "enters_proof": false,
+      "notes": "Nunca entra como prova direta de Millennium",
+      "dependencies": []
+    },
+    {
+      "name": "universal-emergent-logic-",
+      "class": 1,
+      "class_name": "Fundacional",
+      "confidence_level": "A",
+      "description": "Lógica emergente estendida",
+      "captures": {
+        "emergent_logic": true,
+        "inference_rules": true,
+        "collapse_models": true
+      },
+      "usage": "Camada semântica, extensão lógica controlada",
+      "enters_proof": false,
+      "dependencies": []
+    },
+    {
+      "name": "Universe-0-0",
+      "class": 1,
+      "class_name": "Fundacional",
+      "confidence_level": "A",
+      "description": "Índice geral do ecossistema e metamodelo global",
+      "captures": {
+        "ecosystem_index": true,
+        "naming_conventions": true,
+        "global_metamodel": true
+      },
+      "usage": "Root registry, identidade do sistema",
+      "enters_proof": true,
+      "dependencies": []
+    },
+    {
+      "name": "millennium-riemann-classical",
+      "class": 2,
+      "class_name": "Millennium (clássico, sem I)",
+      "confidence_level": "A",
+      "description": "Formulação clássica da Hipótese de Riemann",
+      "captures": {
+        "formal_statement": true,
+        "zeta_definition": true,
+        "classical_lemmas": true,
+        "status": "não resolvido"
+      },
+      "transforms_to": [
+        "Riemann/Spec.lean"
+      ],
+      "usage": "Base de comparação obrigatória",
+      "enters_proof": true,
+      "dependencies": []
+    },
+    {
+      "name": "millennium-navier-stokes-classical",
+      "class": 2,
+      "class_name": "Millennium (clássico, sem I)",
+      "confidence_level": "A",
+      "description": "Formulação clássica de Navier-Stokes",
+      "captures": {
+        "pde_formulation": true,
+        "functional_spaces": true,
+        "energy_analysis": true,
+        "local_existence": true
+      },
+      "transforms_to": [
+        "NavierStokes/Spec.lean"
+      ],
+      "usage": "Prova de honestidade estrutural",
+      "enters_proof": true,
+      "dependencies": []
+    },
+    {
+      "name": "millennium-p-vs-np-classical",
+      "class": 2,
+      "class_name": "Millennium (clássico, sem I)",
+      "confidence_level": "A",
+      "description": "Formulação clássica de P vs NP",
+      "captures": {
+        "p_definition": true,
+        "np_definition": true,
+        "reductions": true,
+        "computational_model": true
+      },
+      "transforms_to": [
+        "PvsNP/Spec.lean"
+      ],
+      "usage": "Definições computacionais básicas",
+      "enters_proof": true,
+      "dependencies": []
+    },
+    {
+      "name": "lc-rh-coercivity",
+      "class": 2,
+      "class_name": "Millennium (clássico, sem I)",
+      "confidence_level": "A",
+      "description": "Técnica de coercividade para RH",
+      "captures": {
+        "coercivity_technique": true,
+        "functional_structure": true,
+        "required_hypotheses": true
+      },
+      "usage": "Lemmas auxiliares em RH, comparação com abordagem I",
+      "enters_proof": true,
+      "dependencies": [
+        "millennium-riemann-classical"
+      ]
+    },
+    {
+      "name": "millennium-hypothesi",
+      "class": 2,
+      "class_name": "Millennium (clássico, sem I)",
+      "confidence_level": "A",
+      "primary_language": "TypeScript",
+      "description": "Metamodelo de problemas do milênio",
+      "captures": {
+        "problem_metamodel": true,
+        "hypothesis_structure": true,
+        "status_enumeration": true,
+        "report_structure": true
+      },
+      "transforms_to": [
+        "ClayReport.lean"
+      ],
+      "usage": "Base para ClayReport.lean, normalização de status",
+      "enters_proof": false,
+      "dependencies": []
+    },
+    {
+      "name": "millennium-riemann-I",
+      "class": 3,
+      "class_name": "Millennium (com I / SBFE / colapso)",
+      "confidence_level": "A",
+      "description": "Solução da Hipótese de Riemann usando framework I",
+      "captures": {
+        "new_axioms": true,
+        "i_dependent_theorems": true,
+        "dependency_declarations": true
+      },
+      "transforms_to": [
+        "Riemann/IFramework.lean"
+      ],
+      "usage": "Solução condicional marcada explicitamente",
+      "enters_proof": true,
+      "conditional": true,
+      "explicitly_axiomatic": true,
+      "dependencies": [
+        "millennium-riemann-classical",
+        "The-Algebra-of-Indeterminate-I"
+      ]
+    },
+    {
+      "name": "millennium-navier-stokes-I",
+      "class": 3,
+      "class_name": "Millennium (com I / SBFE / colapso)",
+      "confidence_level": "A",
+      "description": "Solução de Navier-Stokes usando framework I e SBFE",
+      "captures": {
+        "sbfe_definition": true,
+        "energy_collapse": true,
+        "initial_conditions": true
+      },
+      "transforms_to": [
+        "NavierStokes/IFramework.lean"
+      ],
+      "usage": "Solução condicional via SBFE",
+      "enters_proof": true,
+      "conditional": true,
+      "explicitly_axiomatic": true,
+      "dependencies": [
+        "millennium-navier-stokes-classical",
+        "The-Algebra-of-Indeterminate-I"
+      ]
+    },
+    {
+      "name": "zero-engine-00",
+      "class": 4,
+      "class_name": "Motores e Implementações",
+      "confidence_level": "B",
+      "description": "Engine de simulação e computação",
+      "captures": {
+        "simulation_algorithms": true,
+        "parameters": true,
+        "numerical_results": true
+      },
+      "usage": "Evidência computacional",
+      "enters_proof": false,
+      "notes": "Nunca prova formal",
+      "dependencies": []
+    },
+    {
+      "name": "Millennium",
+      "class": 4,
+      "class_name": "Motores e Implementações",
+      "confidence_level": "B",
+      "primary_language": "Python",
+      "description": "Scripts de análise e experimentação",
+      "captures": {
+        "analysis_scripts": true,
+        "graph_generation": true,
+        "experiments": true
+      },
+      "usage": "Material suplementar referenciado",
+      "enters_proof": false,
+      "dependencies": []
+    },
+    {
+      "name": "universe-00-ci-templates",
+      "class": 4,
+      "class_name": "Motores e Implementações",
+      "confidence_level": "B",
+      "description": "Templates e pipelines de CI/CD",
+      "captures": {
+        "pipelines": true,
+        "integrity_rules": true,
+        "no_sorry_policy": true
+      },
+      "usage": "CI do Elyon/Millennium, enforcement automático",
+      "enters_proof": false,
+      "dependencies": []
+    },
+    {
+      "name": "harappan-00-universal",
+      "class": 5,
+      "class_name": "Projetos simbólico-aplicados",
+      "confidence_level": "C",
+      "description": "Derivações culturais e arquitetônicas",
+      "captures": {
+        "readme": true,
+        "conceptual_vision": true,
+        "doi": true
+      },
+      "usage": "Contexto cultural e simbólico",
+      "enters_proof": false,
+      "notes": "Nunca entra em prova matemática",
+      "dependencies": []
+    },
+    {
+      "name": "Universal-translation-0-0",
+      "class": 5,
+      "class_name": "Projetos simbólico-aplicados",
+      "confidence_level": "C",
+      "description": "Derivações linguísticas",
+      "captures": {
+        "readme": true,
+        "conceptual_vision": true,
+        "doi": true
+      },
+      "usage": "Contexto linguístico e simbólico",
+      "enters_proof": false,
+      "notes": "Nunca entra em prova matemática",
+      "dependencies": []
+    },
+    {
+      "name": "Lunar-Hive",
+      "class": 5,
+      "class_name": "Projetos simbólico-aplicados",
+      "confidence_level": "C",
+      "description": "Derivações simbólicas",
+      "captures": {
+        "readme": true,
+        "conceptual_vision": true,
+        "doi": true
+      },
+      "usage": "Contexto simbólico",
+      "enters_proof": false,
+      "notes": "Nunca entra em prova matemática",
+      "dependencies": []
+    },
+    {
+      "name": "olympic-symbolic-00",
+      "class": 5,
+      "class_name": "Projetos simbólico-aplicados",
+      "confidence_level": "C",
+      "description": "Derivações simbólicas olímpicas",
+      "captures": {
+        "readme": true,
+        "conceptual_vision": true,
+        "doi": true
+      },
+      "usage": "Contexto simbólico",
+      "enters_proof": false,
+      "notes": "Nunca entra em prova matemática",
+      "dependencies": []
+    }
+  ],
+  "summary": {
+    "total_repositories": 20,
+    "by_class": {
+      "1_fundacional": 6,
+      "2_millennium_classical": 5,
+      "3_millennium_with_i": 2,
+      "4_engines": 3,
+      "5_symbolic": 4
+    },
+    "by_confidence": {
+      "A": 13,
+      "B": 3,
+      "C": 4
+    },
+    "enters_proof": {
+      "direct": 11,
+      "conditional": 2,
+      "never": 7
+    }
+  }
+}

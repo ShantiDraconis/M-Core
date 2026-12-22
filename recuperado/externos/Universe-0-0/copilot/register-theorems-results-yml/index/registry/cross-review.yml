@@ -1,0 +1,526 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# Cross-Review Registry
+# ═══════════════════════════════════════════════════════════════════════════════
+#
+# Defines the cross-review relationships between agents and problems.
+# This ensures that results on one Millennium Problem are reviewed by experts
+# from related domains, catching errors and fostering cross-pollination.
+#
+# Schema:
+#   - problem: The primary problem being reviewed
+#   - primary_agent: Main guardian agent
+#   - cross_reviewers: List of additional reviewers
+#     - agent: Agent ID
+#     - reason: Mathematical justification for cross-review
+#     - expertise_required: Specific skills needed
+#     - review_focus: What aspects to examine
+#     - priority: 1 (required) | 2 (recommended) | 3 (optional)
+#   - review_protocol: How cross-review should proceed
+#   - mathematical_connections: Deep reasons for the relationships
+#
+# ═══════════════════════════════════════════════════════════════════════════════
+
+cross_reviews:
+  # ═══════════════════════════════════════════════════════════════════════════
+  # RIEMANN HYPOTHESIS (RH) CROSS-REVIEWS
+  # ═══════════════════════════════════════════════════════════════════════════
+  - problem: RH
+    primary_agent: agent-RH
+    
+    cross_reviewers:
+      - agent: agent-BSD
+        reason: "L-function connections"
+        expertise_required: "Hasse-Weil L-functions and modularity"
+        review_focus:
+          - "Consistency with BSD L-function methods"
+          - "Implications for elliptic curve rank"
+          - "Functional equation compatibility"
+        priority: 1
+        mathematical_connection: |
+          The Riemann zeta function is the prototype for all L-functions.
+          BSD concerns the L-function L(E,s) of elliptic curves, which
+          shares structural properties with ζ(s). GRH for L(E,s) implies
+          BSD-related bounds on rational points.
+      
+      - agent: agent-COMPLEXITY
+        reason: "Computational implications"
+        expertise_required: "Derandomization and primality testing"
+        review_focus:
+          - "Implications for randomized algorithms"
+          - "Prime distribution effects on complexity"
+          - "Potential barrier arguments"
+        priority: 2
+        mathematical_connection: |
+          GRH implies efficient deterministic primality testing and
+          near-optimal bounds for many number-theoretic algorithms.
+          Unconditional RH proof could revolutionize computational
+          number theory and derandomization.
+      
+      - agent: agent-ANALYTIC
+        reason: "Core analytical methods"
+        expertise_required: "Complex analysis and asymptotic methods"
+        review_focus:
+          - "Contour integration validity"
+          - "Growth estimates and error terms"
+          - "Uniform convergence arguments"
+        priority: 1
+        mathematical_connection: |
+          RH is fundamentally an analytic statement about zeros of
+          a meromorphic function. All approaches require sophisticated
+          complex analysis including asymptotic methods, saddle point
+          approximations, and explicit formula techniques.
+      
+      - agent: agent-SBFE
+        reason: "Symbolic framework validation"
+        expertise_required: "I-constant and collapse dynamics"
+        review_focus:
+          - "RH-Collapse axiom application"
+          - "Energy functional Φ(I,s) analysis"
+          - "Consistency with T₀/₀ framework"
+        priority: 1
+        mathematical_connection: |
+          In Universe-0-0, RH is approached via the collapse functional
+          Φ(I,s). The RH-Collapse axiom states that anomalous zeros
+          cause I → 1, providing a symbolic obstruction argument.
+      
+      - agent: agent-I-CONSTANT
+        reason: "I = 0/0 framework consistency"
+        expertise_required: "I-Ring theory and phase structure"
+        review_focus:
+          - "I-parameterized zeta function"
+          - "Phase transition at critical line"
+          - "Symbolic identity proofs"
+        priority: 1
+    
+    review_protocol:
+      sequence:
+        1: "agent-RH: Primary review for number-theoretic correctness"
+        2: "agent-ANALYTIC: Complex analysis verification"
+        3: "agent-BSD: L-function consistency check"
+        4: "agent-SBFE: Symbolic framework validation"
+        5: "agent-I-CONSTANT: Final I-constant consistency"
+      consensus: "All priority-1 reviewers must approve"
+      escalation: "Disagreements escalate to agent-SBFE"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # NAVIER-STOKES (NS) CROSS-REVIEWS
+  # ═══════════════════════════════════════════════════════════════════════════
+  - problem: NS
+    primary_agent: agent-NS
+    
+    cross_reviewers:
+      - agent: agent-YM
+        reason: "Field equation parallels"
+        expertise_required: "Non-linear field equations and blow-up"
+        review_focus:
+          - "Structural similarities with gauge fields"
+          - "Singularity formation mechanisms"
+          - "Energy concentration phenomena"
+        priority: 2
+        mathematical_connection: |
+          Both NS and YM are non-linear field equations where
+          regularity and blow-up are central issues. Yang-Mills
+          functional methods may inform NS energy estimates,
+          and confinement phenomena parallel turbulent cascades.
+      
+      - agent: agent-PHYSICS
+        reason: "Physical consistency"
+        expertise_required: "Conservation laws and dimensional analysis"
+        review_focus:
+          - "Energy and momentum conservation"
+          - "Physical realizability of solutions"
+          - "Scaling and self-similarity"
+        priority: 1
+        mathematical_connection: |
+          NS equations model incompressible viscous fluid flow.
+          Physical constraints (conservation laws, causality,
+          dimensional consistency) provide necessary conditions
+          that mathematical solutions must satisfy.
+      
+      - agent: agent-PDE
+        reason: "General PDE methodology"
+        expertise_required: "Existence theory and regularity"
+        review_focus:
+          - "Sobolev space arguments"
+          - "Energy estimates and Gronwall lemma"
+          - "Weak solution constructions"
+        priority: 1
+        mathematical_connection: |
+          NS is the paradigmatic nonlinear PDE. Its analysis requires
+          the full toolkit of modern PDE theory: Sobolev spaces,
+          interpolation inequalities, energy methods, and regularity
+          bootstrapping. Methods developed for NS inform all PDE theory.
+      
+      - agent: agent-SBFE
+        reason: "Symbolic framework validation"
+        expertise_required: "NS-Collapse dynamics"
+        review_focus:
+          - "NS-Collapse axiom application"
+          - "Phase transition at blow-up"
+          - "Regularization via I-constant"
+        priority: 1
+        mathematical_connection: |
+          In Universe-0-0, NS blow-up corresponds to I → 1 (collapse).
+          The SBFE framework provides an alternative regularization
+          scheme where smooth solutions maintain I in coherent phase.
+      
+      - agent: agent-I-CONSTANT
+        reason: "I = 0/0 framework consistency"
+        expertise_required: "Phase structure and collapse dynamics"
+        review_focus:
+          - "I-parameterized energy functional"
+          - "Collapse vs smooth dichotomy"
+          - "Geometric interpretation"
+        priority: 1
+    
+    review_protocol:
+      sequence:
+        1: "agent-NS: Primary PDE and fluid mechanics review"
+        2: "agent-PDE: General methodology verification"
+        3: "agent-PHYSICS: Physical consistency check"
+        4: "agent-SBFE: Symbolic framework validation"
+        5: "agent-I-CONSTANT: Final I-constant consistency"
+      consensus: "All priority-1 reviewers must approve"
+      escalation: "Disagreements escalate to agent-SBFE"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # BSD CONJECTURE CROSS-REVIEWS
+  # ═══════════════════════════════════════════════════════════════════════════
+  - problem: BSD
+    primary_agent: agent-BSD
+    
+    cross_reviewers:
+      - agent: agent-RH
+        reason: "L-function connections"
+        expertise_required: "Analytic L-function theory"
+        review_focus:
+          - "L-function analytic properties"
+          - "GRH implications for BSD bounds"
+          - "Special value formulas"
+        priority: 1
+        mathematical_connection: |
+          BSD concerns the L-function L(E,s) of elliptic curves.
+          Its properties mirror those of ζ(s), and GRH for L(E,s)
+          has direct implications for BSD. The conjectures share
+          the theme of relating analytic and algebraic quantities.
+      
+      - agent: agent-HODGE
+        reason: "Algebraic geometry overlap"
+        expertise_required: "Cycle classes and cohomology"
+        review_focus:
+          - "Algebraic cycles on modular varieties"
+          - "Cohomological interpretation of BSD"
+          - "Motivic considerations"
+        priority: 2
+        mathematical_connection: |
+          BSD has deep connections to algebraic cycles via Heegner
+          points and the Gross-Zagier formula. The arithmetic of
+          elliptic curves is intimately connected to the geometry
+          of modular curves, where Hodge-theoretic methods apply.
+      
+      - agent: agent-ALGEBRAIC
+        reason: "Core algebraic geometry"
+        expertise_required: "Scheme theory and arithmetic geometry"
+        review_focus:
+          - "Scheme-theoretic arguments"
+          - "Galois cohomology"
+          - "Selmer and Shafarevich-Tate groups"
+        priority: 1
+        mathematical_connection: |
+          BSD is a statement in arithmetic algebraic geometry.
+          Its formulation requires understanding elliptic curves
+          as schemes over ℚ, Galois representations, and
+          sophisticated cohomological machinery.
+      
+      - agent: agent-SBFE
+        reason: "Symbolic framework validation"
+        expertise_required: "Arithmetic collapse dynamics"
+        review_focus:
+          - "Symbolic L-function zeros"
+          - "Rank-collapse correspondence"
+          - "I-constant in arithmetic context"
+        priority: 1
+        mathematical_connection: |
+          In Universe-0-0, BSD is interpreted through symbolic
+          collapse dynamics where the I-constant governs the
+          relationship between algebraic rank and analytic order
+          of vanishing.
+      
+      - agent: agent-I-CONSTANT
+        reason: "I = 0/0 framework consistency"
+        expertise_required: "Arithmetic applications of I"
+        review_focus:
+          - "I-parameterized L-functions"
+          - "Symbolic rank formulas"
+          - "Collapse obstruction theory"
+        priority: 1
+    
+    review_protocol:
+      sequence:
+        1: "agent-BSD: Primary elliptic curve review"
+        2: "agent-ALGEBRAIC: Scheme-theoretic verification"
+        3: "agent-RH: L-function consistency check"
+        4: "agent-SBFE: Symbolic framework validation"
+        5: "agent-I-CONSTANT: Final I-constant consistency"
+      consensus: "All priority-1 reviewers must approve"
+      escalation: "Disagreements escalate to agent-SBFE"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # YANG-MILLS CROSS-REVIEWS
+  # ═══════════════════════════════════════════════════════════════════════════
+  - problem: YM
+    primary_agent: agent-YM
+    
+    cross_reviewers:
+      - agent: agent-HODGE
+        reason: "Topological aspects"
+        expertise_required: "Characteristic classes and gauge theory"
+        review_focus:
+          - "Chern-Weil theory"
+          - "Instanton moduli spaces"
+          - "Topological invariants"
+        priority: 1
+        mathematical_connection: |
+          Yang-Mills theory has deep topological content. Instantons
+          are topologically non-trivial gauge configurations, and
+          their moduli spaces have rich Hodge-theoretic structure.
+          Donaldson theory connects YM to 4-manifold topology.
+      
+      - agent: agent-NS
+        reason: "Field equation methods"
+        expertise_required: "Non-linear PDE and regularity"
+        review_focus:
+          - "Yang-Mills as elliptic system"
+          - "Regularity and singularity"
+          - "Energy concentration"
+        priority: 2
+        mathematical_connection: |
+          Yang-Mills equations are a non-linear elliptic system
+          analogous to the stationary NS equations. Both exhibit
+          energy concentration phenomena and potential singularity
+          formation. Methods transfer between the two settings.
+      
+      - agent: agent-TOPOLOGY
+        reason: "Topological invariants"
+        expertise_required: "Homotopy and bundle theory"
+        review_focus:
+          - "Gauge group topology"
+          - "Chern-Simons theory"
+          - "TQFT structures"
+        priority: 1
+        mathematical_connection: |
+          Gauge theory is fundamentally topological. The Yang-Mills
+          functional is defined on the space of connections, whose
+          topology encodes gauge equivalence classes. Instanton
+          counting provides topological invariants of 4-manifolds.
+      
+      - agent: agent-PHYSICS
+        reason: "QFT foundations"
+        expertise_required: "Wightman axioms and confinement"
+        review_focus:
+          - "Axiom satisfaction"
+          - "Spectral properties"
+          - "Confinement mechanism"
+        priority: 1
+        mathematical_connection: |
+          YM is the mathematical foundation of the Standard Model.
+          The mass gap problem concerns the physical prediction of
+          confinement. Wightman axioms encode causality and
+          unitarity required for physical consistency.
+      
+      - agent: agent-SBFE
+        reason: "Symbolic framework validation"
+        expertise_required: "Gauge collapse dynamics"
+        review_focus:
+          - "Mass gap as phase transition"
+          - "I-constant in gauge theory"
+          - "Confinement-deconfinement collapse"
+        priority: 1
+        mathematical_connection: |
+          In Universe-0-0, the mass gap emerges from I ≠ 1
+          (coherent phase). Confinement corresponds to a
+          collapsed state where quarks cannot be isolated.
+          SBFE provides a non-perturbative framework.
+      
+      - agent: agent-I-CONSTANT
+        reason: "I = 0/0 framework consistency"
+        expertise_required: "Geometric phase structure"
+        review_focus:
+          - "G1-G3 geometric axioms"
+          - "Metric degeneracy at collapse"
+          - "I-parameterized gauge fields"
+        priority: 1
+    
+    review_protocol:
+      sequence:
+        1: "agent-YM: Primary gauge theory review"
+        2: "agent-PHYSICS: Wightman axiom verification"
+        3: "agent-TOPOLOGY: Topological consistency check"
+        4: "agent-SBFE: Symbolic framework validation"
+        5: "agent-I-CONSTANT: Final I-constant consistency"
+      consensus: "All priority-1 reviewers must approve"
+      escalation: "Disagreements escalate to agent-SBFE"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # HODGE CONJECTURE CROSS-REVIEWS
+  # ═══════════════════════════════════════════════════════════════════════════
+  - problem: HODGE
+    primary_agent: agent-HODGE
+    
+    cross_reviewers:
+      - agent: agent-BSD
+        reason: "Algebraic geometry methods"
+        expertise_required: "Arithmetic algebraic geometry"
+        review_focus:
+          - "Algebraic cycles on abelian varieties"
+          - "Connections to motives"
+          - "Arithmetic Hodge theory"
+        priority: 1
+        mathematical_connection: |
+          Hodge conjecture for abelian varieties has arithmetic
+          implications via the Tate conjecture. BSD-related methods
+          (Heegner cycles, CM theory) inform Hodge theory.
+          Both concern algebraic cycles and cohomology.
+      
+      - agent: agent-YM
+        reason: "Gauge theory connections"
+        expertise_required: "Donaldson theory and instantons"
+        review_focus:
+          - "Donaldson invariants"
+          - "Instanton moduli Hodge theory"
+          - "Gauge-theoretic cycles"
+        priority: 2
+        mathematical_connection: |
+          Donaldson theory relates gauge theory to algebraic geometry
+          via moduli spaces of instantons. These moduli spaces have
+          natural Hodge structures, and their cycle classes are
+          related to Hodge conjecture questions.
+      
+      - agent: agent-TOPOLOGY
+        reason: "Cohomological methods"
+        expertise_required: "De Rham and singular cohomology"
+        review_focus:
+          - "Hodge decomposition"
+          - "Mixed Hodge structures"
+          - "Spectral sequences"
+        priority: 1
+        mathematical_connection: |
+          Hodge conjecture concerns the comparison between
+          topological (de Rham) and algebraic (cycle) cohomology.
+          The Hodge decomposition is topological in nature,
+          while algebraicity is geometric.
+      
+      - agent: agent-ALGEBRAIC
+        reason: "Core algebraic geometry"
+        expertise_required: "Schemes and cohomology"
+        review_focus:
+          - "Algebraic cycle theory"
+          - "Chow groups"
+          - "Intersection theory"
+        priority: 1
+        mathematical_connection: |
+          Hodge conjecture is a fundamental question about
+          algebraic varieties. Its formulation requires the
+          full machinery of modern algebraic geometry:
+          cycles, Chow groups, and cohomological methods.
+      
+      - agent: agent-SBFE
+        reason: "Symbolic framework validation"
+        expertise_required: "Cohomological collapse dynamics"
+        review_focus:
+          - "Symbolic Hodge decomposition"
+          - "I-constant in algebraic geometry"
+          - "Algebraicity via collapse"
+        priority: 1
+        mathematical_connection: |
+          In Universe-0-0, the Hodge conjecture is approached
+          through symbolic interpretation where algebraic cycles
+          correspond to collapsed (I = 1) states of the
+          cohomological structure.
+      
+      - agent: agent-I-CONSTANT
+        reason: "I = 0/0 framework consistency"
+        expertise_required: "Geometric I-structures"
+        review_focus:
+          - "I-parameterized cohomology"
+          - "Collapse and algebraicity"
+          - "Symbolic period computations"
+        priority: 1
+    
+    review_protocol:
+      sequence:
+        1: "agent-HODGE: Primary Hodge theory review"
+        2: "agent-ALGEBRAIC: Cycle-theoretic verification"
+        3: "agent-TOPOLOGY: Cohomological consistency check"
+        4: "agent-SBFE: Symbolic framework validation"
+        5: "agent-I-CONSTANT: Final I-constant consistency"
+      consensus: "All priority-1 reviewers must approve"
+      escalation: "Disagreements escalate to agent-SBFE"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # P VS NP CROSS-REVIEWS
+  # ═══════════════════════════════════════════════════════════════════════════
+  - problem: PvsNP
+    primary_agent: agent-COMPLEXITY
+    
+    cross_reviewers:
+      - agent: agent-RH
+        reason: "Number-theoretic connections"
+        expertise_required: "Derandomization and primality"
+        review_focus:
+          - "GRH implications for complexity"
+          - "Number-theoretic algorithms"
+          - "Algebraic complexity"
+        priority: 2
+        mathematical_connection: |
+          GRH implies efficient deterministic algorithms for
+          many number-theoretic problems (primality, discrete log).
+          Conversely, P = NP would trivialize much of computational
+          number theory. The problems share foundational aspects.
+      
+      - agent: agent-COMPUTATION
+        reason: "Algorithmic verification"
+        expertise_required: "Algorithm design and analysis"
+        review_focus:
+          - "Algorithm correctness"
+          - "Implementation feasibility"
+          - "Concrete complexity bounds"
+        priority: 1
+        mathematical_connection: |
+          P vs NP is fundamentally about the power of computation.
+          Any proof must grapple with precise algorithmic models
+          and their capabilities. Lower bound proofs require
+          understanding algorithmic barriers.
+      
+      - agent: agent-SBFE
+        reason: "Symbolic framework validation"
+        expertise_required: "Computational collapse dynamics"
+        review_focus:
+          - "Complexity as phase transition"
+          - "I-constant at P/NP boundary"
+          - "Symbolic barrier arguments"
+        priority: 1
+        mathematical_connection: |
+          In Universe-0-0, P vs NP is interpreted as a collapse
+          problem. P = NP would mean efficient computation of I
+          (no collapse barrier). P ≠ NP means computational
+          collapse at NP boundary.
+      
+      - agent: agent-I-CONSTANT
+        reason: "I = 0/0 framework consistency"
+        expertise_required: "Computational I-structures"
+        review_focus:
+          - "I-parameterized complexity"
+          - "Collapse barriers in computation"
+          - "Symbolic complexity theory"
+        priority: 1
+    
+    review_protocol:
+      sequence:
+        1: "agent-COMPLEXITY: Primary complexity theory review"
+        2: "agent-COMPUTATION: Algorithmic verification"
+        3: "agent-RH: Number-theoretic implications check"
+        4: "agent-SBFE: Symbolic framework validation"
+        5: "agent-I-CONSTANT: Final I-constant consistency"
+      consensus: "All priority-1 reviewers must approve"
+      escalation: "Disagreements escalate to agent-SBFE"

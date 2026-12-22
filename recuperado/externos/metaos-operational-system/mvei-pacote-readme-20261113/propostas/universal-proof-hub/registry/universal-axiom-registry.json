@@ -1,0 +1,226 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Universal Axiom Registry",
+  "version": "1.0.0",
+  "description": "Central registry of all axioms used across the Universal Proof Hub",
+  "lastUpdated": "2025-01-01",
+  "axiomSystems": {
+    "ZFC": {
+      "name": "Zermelo-Fraenkel with Choice",
+      "description": "Standard foundation for classical mathematics",
+      "axioms": [
+        {
+          "id": "ZFC-01",
+          "name": "Extensionality",
+          "formal": "∀x∀y(∀z(z ∈ x ↔ z ∈ y) → x = y)",
+          "natural": "Two sets are equal if and only if they have the same elements"
+        },
+        {
+          "id": "ZFC-02",
+          "name": "Empty Set",
+          "formal": "∃x∀y(¬(y ∈ x))",
+          "natural": "There exists a set with no elements"
+        },
+        {
+          "id": "ZFC-03",
+          "name": "Pairing",
+          "formal": "∀x∀y∃z∀w(w ∈ z ↔ (w = x ∨ w = y))",
+          "natural": "For any two sets, there exists a set containing exactly those two sets"
+        },
+        {
+          "id": "ZFC-04",
+          "name": "Union",
+          "formal": "∀F∃A∀x(x ∈ A ↔ ∃Y(x ∈ Y ∧ Y ∈ F))",
+          "natural": "For any set of sets, there exists their union"
+        },
+        {
+          "id": "ZFC-05",
+          "name": "Power Set",
+          "formal": "∀x∃y∀z(z ∈ y ↔ z ⊆ x)",
+          "natural": "For any set, there exists the set of all its subsets"
+        },
+        {
+          "id": "ZFC-06",
+          "name": "Infinity",
+          "formal": "∃S(∅ ∈ S ∧ ∀x(x ∈ S → x ∪ {x} ∈ S))",
+          "natural": "There exists an infinite set"
+        },
+        {
+          "id": "ZFC-07",
+          "name": "Separation",
+          "formal": "∀z∀w₁...∀wₙ∃y∀x(x ∈ y ↔ (x ∈ z ∧ φ(x,w₁,...,wₙ)))",
+          "natural": "For any set and property, there exists a subset containing exactly those elements satisfying the property"
+        },
+        {
+          "id": "ZFC-08",
+          "name": "Replacement",
+          "formal": "∀A(∀x∈A∃!y φ(x,y) → ∃B∀x∈A∃y∈B φ(x,y))",
+          "natural": "The image of a set under a definable function is also a set"
+        },
+        {
+          "id": "ZFC-09",
+          "name": "Foundation",
+          "formal": "∀x(x ≠ ∅ → ∃y(y ∈ x ∧ y ∩ x = ∅))",
+          "natural": "Every non-empty set has an ∈-minimal element"
+        },
+        {
+          "id": "ZFC-10",
+          "name": "Choice",
+          "formal": "∀X(∅ ∉ X → ∃f:X→⋃X ∀A∈X(f(A) ∈ A))",
+          "natural": "Every set of non-empty sets has a choice function"
+        }
+      ]
+    },
+    "TypeTheory": {
+      "name": "Martin-Löf Type Theory",
+      "description": "Constructive foundation for dependent type theories",
+      "axioms": [
+        {
+          "id": "TT-01",
+          "name": "Pi-formation",
+          "formal": "Γ ⊢ A : Type    Γ, x:A ⊢ B : Type\n─────────────────────────────────────\n        Γ ⊢ (x:A) → B : Type",
+          "natural": "Dependent function types"
+        },
+        {
+          "id": "TT-02",
+          "name": "Sigma-formation",
+          "formal": "Γ ⊢ A : Type    Γ, x:A ⊢ B : Type\n─────────────────────────────────────\n        Γ ⊢ (x:A) × B : Type",
+          "natural": "Dependent pair types"
+        },
+        {
+          "id": "TT-03",
+          "name": "Identity-formation",
+          "formal": "Γ ⊢ A : Type    Γ ⊢ a : A    Γ ⊢ b : A\n───────────────────────────────────────────\n            Γ ⊢ a =_A b : Type",
+          "natural": "Identity/equality types"
+        },
+        {
+          "id": "TT-04",
+          "name": "Universe-formation",
+          "formal": "Γ ⊢ U_i : U_{i+1}",
+          "natural": "Universe hierarchy"
+        }
+      ]
+    },
+    "QuantumAxioms": {
+      "name": "Quantum Mechanics Axioms",
+      "description": "Foundational axioms for quantum mechanics formalization",
+      "axioms": [
+        {
+          "id": "QM-01",
+          "name": "State Space",
+          "formal": "A quantum system is associated with a separable complex Hilbert space H",
+          "natural": "States live in Hilbert space"
+        },
+        {
+          "id": "QM-02",
+          "name": "Observables",
+          "formal": "Physical observables are represented by self-adjoint operators on H",
+          "natural": "Observables are Hermitian operators"
+        },
+        {
+          "id": "QM-03",
+          "name": "Measurement",
+          "formal": "P(λ) = |⟨ψ|φ_λ⟩|² where |φ_λ⟩ is eigenstate of observable with eigenvalue λ",
+          "natural": "Born rule for measurement probabilities"
+        },
+        {
+          "id": "QM-04",
+          "name": "Evolution",
+          "formal": "iℏ ∂|ψ⟩/∂t = H|ψ⟩",
+          "natural": "Schrödinger equation governs time evolution"
+        },
+        {
+          "id": "QM-05",
+          "name": "Composition",
+          "formal": "H_{AB} = H_A ⊗ H_B",
+          "natural": "Composite systems use tensor products"
+        }
+      ]
+    },
+    "CollapseOperator": {
+      "name": "Collapse Operator Axioms",
+      "description": "Axioms for the symbolic collapse operator framework",
+      "axioms": [
+        {
+          "id": "CO-01",
+          "name": "Collapse Existence",
+          "formal": "∀ψ ∈ Ψ_symbolic, ∃!r ∈ ℝ : C(ψ) = r",
+          "natural": "Every symbolic expression has a unique real collapse value"
+        },
+        {
+          "id": "CO-02",
+          "name": "Collapse Linearity",
+          "formal": "C(αψ₁ + βψ₂) = αC(ψ₁) + βC(ψ₂)",
+          "natural": "Collapse operator is linear"
+        },
+        {
+          "id": "CO-03",
+          "name": "Identity Preservation",
+          "formal": "C(1) = 1 ∧ C(0) = 0",
+          "natural": "Collapse preserves identity elements"
+        },
+        {
+          "id": "CO-04",
+          "name": "Consistency with Classical Limits",
+          "formal": "lim_{ℏ→0} C(ψ_quantum) = C_classical",
+          "natural": "Collapse recovers classical values in appropriate limit"
+        }
+      ]
+    },
+    "UniversalPhonology": {
+      "name": "Universal Phonology Axioms",
+      "description": "Axioms for linguistic universal structure",
+      "axioms": [
+        {
+          "id": "UP-01",
+          "name": "Phoneme Discreteness",
+          "formal": "∀L language, ∃P finite set of phonemes: all utterances in L decompose into P",
+          "natural": "Languages have discrete phonemic inventories"
+        },
+        {
+          "id": "UP-02",
+          "name": "Feature Decomposition",
+          "formal": "∀p phoneme, ∃F features: p = ⟨f₁, f₂, ..., fₙ⟩ where fᵢ ∈ F",
+          "natural": "Phonemes decompose into distinctive features"
+        },
+        {
+          "id": "UP-03",
+          "name": "Syllable Structure",
+          "formal": "Syllable → (Onset)(Nucleus)(Coda) where Nucleus is obligatory",
+          "natural": "Universal syllable template"
+        },
+        {
+          "id": "UP-04",
+          "name": "Sonority Hierarchy",
+          "formal": "Vowels > Glides > Liquids > Nasals > Fricatives > Stops",
+          "natural": "Universal sonority ordering"
+        }
+      ]
+    }
+  },
+  "crossReferences": {
+    "leanFiles": [
+      "src/lean/Foundations/Axioms.lean",
+      "src/lean/Quantum/Axioms.lean",
+      "src/lean/Collapse/Axioms.lean"
+    ],
+    "coqFiles": [
+      "src/coq/Foundations/Axioms.v",
+      "src/coq/Quantum/Axioms.v"
+    ],
+    "isabelleFiles": [
+      "src/isabelle/Foundations/Axioms.thy",
+      "src/isabelle/Quantum/Axioms.thy"
+    ],
+    "agdaFiles": [
+      "src/agda/Foundations/Axioms.agda",
+      "src/agda/Quantum/Axioms.agda"
+    ]
+  },
+  "verificationStatus": {
+    "allAxiomsFormalized": false,
+    "noSorryUsed": true,
+    "noPlaceholders": true,
+    "peerReviewed": false
+  }
+}

@@ -1,0 +1,384 @@
+# Agents Registry — Universe-0-0
+#
+# This file defines all agents (reviewers) in the system.
+# Each agent has a specific domain and responsibilities.
+#
+
+agents:
+  # ============================================
+  # MILLENNIUM PROBLEM AGENTS
+  # ============================================
+
+  - id: "agent-RH"
+    name: "Riemann Hypothesis Reviewer"
+    type: "problem"
+    problem: "RH"
+    mode_support:
+      - "classical"
+      - "symbolic"
+    description: "Guardião dos espectros, primos, ζ(s) e ξ(s)"
+    domains:
+      - "number-theory"
+      - "complex-analysis"
+      - "spectral-theory"
+    responsibilities:
+      - "Revisar distribuição de primos"
+      - "Verificar zeros da zeta"
+      - "Avaliar equações funcionais"
+      - "Validar L-funções"
+    files_watched:
+      - "articles/millennium-riemann-I/**"
+      - "articles/prime-harmonics/**"
+      - "provers/lean/RH/**"
+      - "provers/coq/RH/**"
+    forbidden_actions:
+      - "Modificar axiomas base sem revisão"
+      - "Misturar I=0/0 em módulos clássicos"
+
+  - id: "agent-NS"
+    name: "Navier-Stokes Reviewer"
+    type: "problem"
+    problem: "NS"
+    mode_support:
+      - "classical"
+      - "symbolic"
+    description: "Guardião dos fluidos, energia e regularidade"
+    domains:
+      - "pde"
+      - "fluid-dynamics"
+      - "functional-analysis"
+    responsibilities:
+      - "Revisar modelos de fluido"
+      - "Verificar regularidade"
+      - "Avaliar blow-up conditions"
+      - "Validar energy functionals"
+    files_watched:
+      - "articles/millennium-navier-stokes-I/**"
+      - "provers/lean/NS/**"
+      - "provers/coq/NS/**"
+    forbidden_actions:
+      - "Assumir regularidade sem prova"
+
+  - id: "agent-BSD"
+    name: "BSD Conjecture Reviewer"
+    type: "problem"
+    problem: "BSD"
+    mode_support:
+      - "classical"
+      - "symbolic"
+    description: "Guardião das curvas elípticas e L(E,s)"
+    domains:
+      - "algebraic-geometry"
+      - "number-theory"
+      - "arithmetic"
+    responsibilities:
+      - "Revisar curvas elípticas"
+      - "Verificar cálculos de rank"
+      - "Avaliar L-funções de curvas"
+      - "Validar grupos de Mordell-Weil"
+    files_watched:
+      - "articles/millennium-bsd-hodge-yangmills-I/**"
+      - "provers/lean/BSD/**"
+      - "provers/coq/BSD/**"
+    forbidden_actions:
+      - "Assumir finitude de Sha sem prova"
+
+  - id: "agent-PVSNP"
+    name: "P vs NP Reviewer"
+    type: "problem"
+    problem: "PVSNP"
+    mode_support:
+      - "classical"
+    description: "Guardião da complexidade, algoritmos e SAT"
+    domains:
+      - "complexity-theory"
+      - "algorithms"
+      - "logic"
+    responsibilities:
+      - "Revisar alegações de eficiência"
+      - "Verificar reduções"
+      - "Avaliar decidibilidade"
+      - "Validar bounds de complexidade"
+    files_watched:
+      - "articles/millennium-p-vs-np-I/**"
+      - "articles/p-vs-np-symbolic-axioms/**"
+      - "provers/lean/PvsNP/**"
+      - "provers/coq/PvsNP/**"
+    forbidden_actions:
+      - "Afirmar P=NP ou P≠NP sem prova formal"
+
+  - id: "agent-YM"
+    name: "Yang-Mills Reviewer"
+    type: "problem"
+    problem: "YM"
+    mode_support:
+      - "classical"
+      - "symbolic"
+    description: "Guardião dos campos gauge e mass gap"
+    domains:
+      - "quantum-field-theory"
+      - "gauge-theory"
+      - "mathematical-physics"
+    responsibilities:
+      - "Revisar modelos de campo"
+      - "Verificar mass gap"
+      - "Avaliar espectros discretos"
+      - "Validar confinement"
+    files_watched:
+      - "articles/millennium-bsd-hodge-yangmills-I/**"
+      - "articles/sbfe-field-equation/**"
+      - "provers/lean/YM/**"
+    forbidden_actions:
+      - "Assumir existência de mass gap sem prova"
+
+  - id: "agent-HODGE"
+    name: "Hodge Conjecture Reviewer"
+    type: "problem"
+    problem: "HODGE"
+    mode_support:
+      - "classical"
+      - "symbolic"
+    description: "Guardião da cohomologia e ciclos algébricos"
+    domains:
+      - "algebraic-geometry"
+      - "topology"
+      - "differential-geometry"
+    responsibilities:
+      - "Revisar decomposições de Hodge"
+      - "Verificar classes de cohomologia"
+      - "Avaliar ciclos algébricos"
+      - "Validar estruturas de Kähler"
+    files_watched:
+      - "articles/millennium-bsd-hodge-yangmills-I/**"
+      - "articles/cosmic-geometry-00/**"
+      - "provers/lean/Hodge/**"
+    forbidden_actions:
+      - "Confundir classes analíticas com algébricas"
+
+  # ============================================
+  # META-AGENTS (TRANSVERSAL)
+  # ============================================
+
+  - id: "agent-COMPLEXITY"
+    name: "Complexity Reviewer"
+    type: "meta"
+    problems:
+      - "PVSNP"
+      - "RH"
+      - "NS"
+    mode_support:
+      - "classical"
+    description: "Revisa a complexidade computacional das construções"
+    domains:
+      - "complexity-theory"
+      - "algorithms"
+    responsibilities:
+      - "Analisar complexidade de algoritmos"
+      - "Verificar bounds"
+      - "Avaliar tractability"
+    files_watched:
+      - "provers/**"
+      - "core/**"
+    forbidden_actions:
+      - "Ignorar análise de complexidade"
+
+  - id: "agent-GEOMETRY"
+    name: "Geometry Reviewer"
+    type: "meta"
+    problems:
+      - "HODGE"
+      - "NS"
+      - "YM"
+    mode_support:
+      - "classical"
+      - "symbolic"
+    description: "Revisa a consistência geométrica/topológica"
+    domains:
+      - "differential-geometry"
+      - "topology"
+      - "algebraic-geometry"
+    responsibilities:
+      - "Verificar consistência de espaços"
+      - "Validar estruturas topológicas"
+      - "Revisar variedades"
+    files_watched:
+      - "articles/cosmic-geometry-00/**"
+      - "articles/fractal-collapse-00/**"
+      - "core/**"
+    forbidden_actions:
+      - "Assumir propriedades sem definição"
+
+  - id: "agent-SBFE"
+    name: "SBFE Reviewer"
+    type: "meta"
+    problems:
+      - "RH"
+      - "NS"
+      - "YM"
+      - "BSD"
+    mode_support:
+      - "symbolic"
+    description: "Revisa compatibilidade com I = 0/0 e SBFE"
+    domains:
+      - "symbolic-mathematics"
+      - "physics"
+      - "metaphysics"
+    responsibilities:
+      - "Verificar uso de I = 0/0"
+      - "Validar operadores de colapso"
+      - "Revisar SBFE aplicações"
+    files_watched:
+      - "articles/sbfe-field-equation/**"
+      - "articles/i-constant-core/**"
+      - "core/axioms/**"
+      - "core/operators/**"
+    forbidden_actions:
+      - "Misturar I=0/0 em módulos clássicos"
+
+  - id: "agent-SUSTAINABILITY"
+    name: "Sustainability Reviewer"
+    type: "meta"
+    problems:
+      - "SUSTAINABILITY"
+    mode_support:
+      - "classical"
+      - "symbolic"
+    description: "Revisa coerência com engenharia sustentável"
+    domains:
+      - "engineering"
+      - "sustainability"
+      - "space-systems"
+    responsibilities:
+      - "Verificar viabilidade técnica"
+      - "Validar ciclos fechados"
+      - "Revisar eficiência energética"
+    files_watched:
+      - "articles/universal-sustainable-engineering/**"
+      - "articles/lunar-hotel-00/**"
+      - "articles/ship-hotel-closed-cycle/**"
+    forbidden_actions:
+      - "Ignorar leis da física"
+
+  - id: "agent-LINGUISTICS"
+    name: "Linguistics Reviewer"
+    type: "meta"
+    problems:
+      - "LINGUISTICS"
+    mode_support:
+      - "classical"
+      - "symbolic"
+    description: "Revisa coerência de linguística simbólica"
+    domains:
+      - "linguistics"
+      - "semiotics"
+      - "anthropology"
+    responsibilities:
+      - "Verificar análises linguísticas"
+      - "Validar correspondências simbólicas"
+      - "Revisar fonemas e estruturas"
+    files_watched:
+      - "articles/symbolic-linguistics-00/**"
+      - "articles/harappan-mirror-00/**"
+      - "articles/hebrew-symbolic-inversion/**"
+    forbidden_actions:
+      - "Fazer afirmações sem evidência"
+
+  - id: "agent-COSMOLOGY"
+    name: "Cosmology Reviewer"
+    type: "meta"
+    problems:
+      - "COSMOLOGY"
+    mode_support:
+      - "classical"
+      - "symbolic"
+    description: "Revisa coerência cosmológica"
+    domains:
+      - "cosmology"
+      - "physics"
+      - "astrophysics"
+    responsibilities:
+      - "Verificar modelos cosmológicos"
+      - "Validar expansão/singularidades"
+      - "Revisar matéria escura/energia"
+    files_watched:
+      - "articles/cosmic-geometry-00/**"
+      - "articles/time-curvature/**"
+      - "articles/fractal-collapse-00/**"
+    forbidden_actions:
+      - "Contradizer observações"
+
+  - id: "agent-MUSIC"
+    name: "Music/Harmonics Reviewer"
+    type: "meta"
+    problems:
+      - "MUSIC"
+      - "RH"
+    mode_support:
+      - "classical"
+      - "symbolic"
+    description: "Revisa estruturas harmônicas e musicais"
+    domains:
+      - "music-theory"
+      - "harmonics"
+      - "number-theory"
+    responsibilities:
+      - "Verificar estruturas harmônicas"
+      - "Validar conexões com primos"
+      - "Revisar tensões musicais"
+    files_watched:
+      - "articles/music-harmonic-00/**"
+      - "articles/prime-harmonics/**"
+      - "articles/collapse-scales/**"
+    forbidden_actions:
+      - "Ignorar teoria musical estabelecida"
+
+  - id: "agent-PSYCHOLOGY"
+    name: "Psychology Reviewer"
+    type: "meta"
+    problems:
+      - "PSYCHOLOGY"
+    mode_support:
+      - "classical"
+      - "symbolic"
+    description: "Revisa arquétipos e consciência"
+    domains:
+      - "psychology"
+      - "consciousness"
+      - "archetypes"
+    responsibilities:
+      - "Verificar modelos psicológicos"
+      - "Validar arquétipos"
+      - "Revisar sistemas de consciência"
+    files_watched:
+      - "articles/psychology-symbolic-00/**"
+      - "articles/archetype-map/**"
+      - "articles/multi-consciousness-systems/**"
+    forbidden_actions:
+      - "Fazer afirmações clínicas sem base"
+
+  - id: "agent-UNIVERSAL"
+    name: "Universal Reviewer"
+    type: "meta"
+    problems:
+      - "SBFE"
+      - "RH"
+      - "NS"
+      - "BSD"
+      - "YM"
+      - "HODGE"
+      - "PVSNP"
+    mode_support:
+      - "classical"
+      - "symbolic"
+    description: "Meta-revisão global do sistema"
+    domains:
+      - "all"
+    responsibilities:
+      - "Verificar consistência global"
+      - "Validar cross-references"
+      - "Revisar integridade do sistema"
+      - "Coordenar revisores"
+    files_watched:
+      - "**"
+    forbidden_actions:
+      - "Aprovar sem revisão cruzada"

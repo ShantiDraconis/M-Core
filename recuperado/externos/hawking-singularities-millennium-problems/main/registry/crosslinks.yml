@@ -1,0 +1,66 @@
+# Cross-links between problems, concepts, and analogies
+
+crosslinks:
+  # Analogies between problems and physics
+  analogies:
+    - from: riemann.zeros
+      to: physics.cosmic_censorship
+      description: "Zeros off critical line ≈ naked singularities"
+      
+    - from: navier-stokes.blowup
+      to: physics.gravitational_collapse
+      description: "Gradient blow-up ≈ spacetime singularity"
+      
+    - from: pvsnp.relativization
+      to: physics.event_horizon
+      description: "Proof barrier ≈ information horizon"
+      
+    - from: bsd.s_equals_1
+      to: physics.black_hole_entropy
+      description: "L-function behavior ≈ Bekenstein-Hawking"
+      
+    - from: yang-mills.mass_gap
+      to: physics.spectral_gap
+      description: "Mass gap ≈ discreteness of spectrum"
+
+  # Structural similarities between problems
+  structural:
+    - problems: [riemann, bsd]
+      shared: "Both involve L-function behavior at special points"
+      
+    - problems: [navier-stokes, yang-mills]
+      shared: "Both are PDE/physics problems with potential blow-up"
+      
+    - problems: [pvsnp, hodge]
+      shared: "Both have barriers that create essential indeterminacy"
+
+  # File cross-references
+  files:
+    - concept: "Essential limit failure"
+      locations:
+        - docs/hawking-singularity-definition.md
+        - axioms/essential-limit-singularity.tex
+        - lean/Hawking/LimitFailure.lean
+        - coq/Hawking/LimitFailure.v
+        
+    - concept: "Hawking Functional"
+      locations:
+        - docs/overview.md
+        - axioms/hawking-singularity-functional.tex
+        - lean/Hawking/UniversalFunctional.lean
+        - universal-functional/definition.md
+
+  # Theorem dependencies
+  dependencies:
+    universal_principle:
+      depends_on:
+        - essential_limit_failure
+        - hawking_functional
+        - dichotomy_property
+      implies:
+        - rh_hawking_equivalence
+        - ns_hawking_equivalence
+        - pnp_hawking_equivalence
+        - bsd_hawking_equivalence
+        - hodge_hawking_equivalence
+        - ym_hawking_equivalence

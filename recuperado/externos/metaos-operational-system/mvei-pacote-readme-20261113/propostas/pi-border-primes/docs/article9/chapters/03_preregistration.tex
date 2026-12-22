@@ -1,0 +1,49 @@
+% Chapter 3: Preregistration
+
+\section{Preregistered Hypotheses (Frozen Before Analysis)}
+\label{sec:preregistration}
+
+This section specifies all hypotheses in advance of Phase 2 data analysis. All transformations, parameters, significance levels, and analysis procedures are now locked.
+
+\subsection{Hypothesis H1: Digit Frequency Uniformity}
+
+\textbf{Null hypothesis:}
+\begin{equation}
+H_0^{(1)}: \text{Each digit } d \in \{0,1,\ldots,9\} \text{ appears with equal frequency } 0.1
+\end{equation}
+
+\textbf{Alternative:}
+\begin{equation}
+H_1^{(1)}: \text{At least one digit has frequency } \neq 0.1
+\end{equation}
+
+\textbf{Test statistic:}
+\begin{equation}
+\chi^2 = \sum_{d=0}^{9} \frac{(O_d - E_d)^2}{E_d}
+\end{equation}
+
+where $O_d$ = observed count of digit $d$, $E_d = N/10$ = expected count.
+
+\textbf{Distribution under $H_0$:} $\chi^2$ with 9 degrees of freedom.
+
+\textbf{Significance level:} $\alpha = 0.05$.
+
+\subsection{Hypothesis H2: Shannon Entropy}
+
+\textbf{Null hypothesis:}
+\begin{equation}
+H_0^{(2)}: S_{\mathrm{obs}} = \log_2(10) = 3.321928 \text{ nats/symbol}
+\end{equation}
+
+\textbf{Test:} Monte Carlo. Generate 10,000 IID uniform digit sequences, compute entropy for each, estimate empirical $p$-value.
+
+\subsection{Hypothesis H3: Autocorrelation}
+
+\textbf{Null hypothesis:}
+\begin{equation}
+H_0^{(3)}: \text{Lag-1 autocorrelation} = 0
+\end{equation}
+
+\textbf{Test:} Pearson correlation of $(X_1, \ldots, X_{n-1})$ vs. $(X_2, \ldots, X_n)$. Null approximated by normal distribution.
+
+\end{document}

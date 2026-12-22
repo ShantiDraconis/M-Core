@@ -1,0 +1,122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/ShantiDraconis/Genesis_Elyon/schemas/internal_catalog.json",
+  "title": "Internal Catalog Schema",
+  "description": "Schema for validating the Genesis Elyon internal catalog of repositories",
+  "type": "object",
+  "required": ["version", "metadata", "repositories", "summary"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["description", "created", "classification_system"],
+      "properties": {
+        "description": {"type": "string"},
+        "created": {"type": "string"},
+        "classification_system": {"type": "string"}
+      }
+    },
+    "repositories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "class", "class_name", "confidence_level", "description", "captures", "usage", "enters_proof", "dependencies"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "class": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "class_name": {
+            "type": "string",
+            "enum": [
+              "Fundacional",
+              "Millennium (clássico, sem I)",
+              "Millennium (com I / SBFE / colapso)",
+              "Motores e Implementações",
+              "Projetos simbólico-aplicados"
+            ]
+          },
+          "confidence_level": {
+            "type": "string",
+            "enum": ["A", "B", "C"]
+          },
+          "primary_language": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "captures": {
+            "type": "object",
+            "minProperties": 1
+          },
+          "transforms_to": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "usage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "enters_proof": {
+            "type": "boolean"
+          },
+          "conditional": {
+            "type": "boolean"
+          },
+          "explicitly_axiomatic": {
+            "type": "boolean"
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["total_repositories", "by_class", "by_confidence", "enters_proof"],
+      "properties": {
+        "total_repositories": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "by_class": {
+          "type": "object",
+          "required": [
+            "1_fundacional",
+            "2_millennium_classical",
+            "3_millennium_with_i",
+            "4_engines",
+            "5_symbolic"
+          ]
+        },
+        "by_confidence": {
+          "type": "object",
+          "required": ["A", "B", "C"]
+        },
+        "enters_proof": {
+          "type": "object",
+          "required": ["direct", "conditional", "never"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+# Assumptions Registry (Machine-Readable)
+
+assumptions:
+  foundational:
+    - id: ZFC
+      description: Zermelo-Fraenkel set theory with Axiom of Choice
+      status: standard
+      strength: set_theory
+      
+    - id: CLASSICAL_LOGIC
+      description: Classical (not constructive) logic
+      status: standard
+      strength: logic
+      
+  framework_axioms:
+    - id: HORIZON_PRIME_EXISTS
+      description: Existence of conceptual Horizon Prime Π
+      status: axiomatic
+      strength: framework_specific
+      depends_on: [ZFC, ULTRAFILTER]
+      
+    - id: TRANSFER_PRINCIPLE
+      description: Transfer of first-order properties via ultraproducts
+      status: derived
+      strength: model_theory
+      depends_on: [ZFC, LOS_THEOREM]
+      
+  open_conjectures:
+    - id: GOLDBACH
+      description: Every even n > 2 is sum of two primes
+      status: unproven
+      millennium: false
+      
+    - id: RIEMANN_HYPOTHESIS
+      description: All non-trivial zeros of ζ(s) have Re(s) = 1/2
+      status: unproven
+      millennium: true
+      
+    - id: P_NE_NP
+      description: P ≠ NP complexity classes
+      status: unproven
+      millennium: true
+      
+  computational:
+    - id: NUMERICAL_VERIFICATION
+      description: Computational results verified up to specified bounds
+      status: empirical
+      strength: heuristic
+      
+    - id: PSEUDORANDOM_PRIMES
+      description: Primes behave pseudorandomly in some contexts
+      status: heuristic
+      strength: heuristic

@@ -1,0 +1,147 @@
+# Universe-0-0 Module Registry
+#
+# This YAML file is the single source of truth for all registered modules in the ecosystem.
+# Scripts use this file to clone, update, and validate modules.
+#
+# SCHEMA:
+# -------
+# repos:                    # List of all registered repositories
+#   - id:                   # Unique identifier (kebab-case, alphanumeric)
+#     name:                 # Human-readable name
+#     type:                 # Type: scientific, engineering, documentation, tools
+#     area:                 # Domain area: mathematics, music-theory, psychology, engineering, culture, etc.
+#     path:                 # Relative path from modules/ (e.g., "music-harmonic-00")
+#     remote:               # Full git clone URL (HTTPS recommended for public access)
+#     status:               # Current status: planned, in-progress, stable, experimental, archived
+#     tags:                 # List of descriptive tags for categorization
+#     description:          # Optional: Brief description
+#     dependencies:         # Optional: List of module IDs this module depends on
+#
+# USAGE:
+# ------
+# - scripts/clone-all.sh uses this to clone repositories
+# - scripts/update-all.sh uses this to update repositories
+# - scripts/run-all-checks.sh uses this to find and test modules
+# - scripts/list-modules.py uses this to query and display modules
+#
+# GUIDELINES:
+# -----------
+# - Keep entries alphabetically sorted by ID
+# - Use HTTPS URLs for public repositories (SSH for private)
+# - Update status as modules progress
+# - Add meaningful tags for searchability
+# - Document dependencies explicitly
+
+repos:
+  # Mathematics & Symbolic Calculus
+  - id: mathematics-core
+    name: "Mathematics Core - Symbolic Calculus"
+    type: scientific
+    area: mathematics
+    path: "mathematics-core"
+    remote: "https://github.com/ShantiDraconis/mathematics-core"
+    status: planned
+    tags:
+      - mathematics
+      - symbolic-calculus
+      - 0/0
+      - imaginary-numbers
+      - SBFE
+      - millennium-problems
+    description: "Foundational mathematical work on division by zero, imaginary numbers, Set-Based Fractional Equations, and Millennium Problems"
+
+  # Music Theory
+  - id: music-harmonic-00
+    name: "Comprehensive Harmonic Music Theory"
+    type: scientific
+    area: music-theory
+    path: "music-harmonic-00"
+    remote: "https://github.com/ShantiDraconis/music-harmonic-00"
+    status: in-progress
+    tags:
+      - music-theory
+      - harmonic-analysis
+      - primes
+      - mathematics
+      - sound
+      - tensions
+      - scales
+    description: "Mathematical framework for music theory based on harmonic primes, tension systems, and collapse scales"
+    dependencies:
+      - mathematics-core
+
+  # Psychology
+  - id: psychology-symbolic-00
+    name: "Symbolic Psychology Framework"
+    type: scientific
+    area: psychology
+    path: "psychology-symbolic-00"
+    remote: "https://github.com/ShantiDraconis/psychology-symbolic-00"
+    status: in-progress
+    tags:
+      - psychology
+      - symbolic-systems
+      - archetypes
+      - jung
+      - analysis
+    description: "Symbolic psychology framework exploring archetypal patterns and symbolic interpretation"
+    dependencies:
+      - mathematics-core
+
+  # Engineering
+  - id: universal-sustainable-engineering
+    name: "Universal Sustainable Engineering"
+    type: engineering
+    area: sustainability
+    path: "universal-sustainable-engineering"
+    remote: "https://github.com/ShantiDraconis/universal-sustainable-engineering"
+    status: in-progress
+    tags:
+      - engineering
+      - sustainability
+      - lunar
+      - NASA
+      - circular-economy
+      - habitats
+      - ship-hotel-systems
+    description: "Sustainable engineering solutions for lunar habitats, circular economy systems, and integrated ship/hotel designs"
+
+  # Cultural & Linguistic Research
+  - id: cultural-symbolic-research
+    name: "Cross-Cultural Symbolic Research"
+    type: scientific
+    area: culture
+    path: "cultural-symbolic-research"
+    remote: "https://github.com/ShantiDraconis/cultural-symbolic-research"
+    status: planned
+    tags:
+      - culture
+      - linguistics
+      - symbolism
+      - cross-cultural
+      - universal-patterns
+    description: "Analysis of symbolic patterns across cultures, languages, and spiritual traditions"
+    dependencies:
+      - psychology-symbolic-00
+
+  # Visualization Tools (Example of a tools module)
+  # - id: visualization-tools
+  #   name: "Shared Visualization Tools"
+  #   type: tools
+  #   area: tools
+  #   path: "visualization-tools"
+  #   remote: "https://github.com/ShantiDraconis/visualization-tools"
+  #   status: planned
+  #   tags:
+  #     - tools
+  #     - visualization
+  #     - plotting
+  #     - graphics
+  #   description: "Shared visualization and plotting utilities used across multiple modules"
+
+# NOTES:
+# ------
+# - Commented entries are planned modules not yet created
+# - Uncomment when repositories are created
+# - Keep this file in sync with actual repository state
+# - Update docs/overview.md when adding new domains

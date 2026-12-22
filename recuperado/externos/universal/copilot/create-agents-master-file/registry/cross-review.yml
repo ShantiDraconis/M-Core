@@ -1,0 +1,223 @@
+# Cross-Review Registry — Who Reviews Whom and What Aspects
+# Defines the review relationships between problems and agents
+
+cross_review:
+  # ============================================
+  # Riemann Hypothesis (RH) Cross-Reviews
+  # ============================================
+  
+  - source: RH
+    reviewers:
+      - target: BSD
+        aspect: "L-functions"
+        reason: "L(E,s) connects elliptic curves to zeta-like functions"
+        bidirectional: true
+        
+      - target: YM
+        aspect: "spectral_theory"
+        reason: "Mass gap relates to spectral properties like zeta zeros"
+        bidirectional: true
+        
+      - target: PVSNP
+        aspect: "primality_complexity"
+        reason: "Computational aspects of prime distribution"
+        bidirectional: false
+        
+      - target: NS
+        aspect: "spectral_energy"
+        reason: "Energy spectrum analysis parallels"
+        bidirectional: true
+
+  # ============================================
+  # Navier-Stokes (NS) Cross-Reviews
+  # ============================================
+  
+  - source: NS
+    reviewers:
+      - target: YM
+        aspect: "energy_functional"
+        reason: "Energy bounds and blow-up analysis"
+        bidirectional: true
+        
+      - target: RH
+        aspect: "spectral_operators"
+        reason: "Stokes operator spectrum"
+        bidirectional: true
+        
+      - target: GRAVITY
+        aspect: "fluid_gravity_duality"
+        reason: "Membrane paradigm connections"
+        bidirectional: true
+
+  # ============================================
+  # Birch and Swinnerton-Dyer (BSD) Cross-Reviews
+  # ============================================
+  
+  - source: BSD
+    reviewers:
+      - target: RH
+        aspect: "L-functions"
+        reason: "Generalized Riemann Hypothesis for L(E,s)"
+        bidirectional: true
+        
+      - target: HODGE
+        aspect: "algebraic_cycles"
+        reason: "Cycles on elliptic curves and modular forms"
+        bidirectional: true
+
+  # ============================================
+  # P vs NP (PVSNP) Cross-Reviews
+  # ============================================
+  
+  - source: PVSNP
+    reviewers:
+      - target: RH
+        aspect: "primality_algorithms"
+        reason: "Complexity of primality testing"
+        bidirectional: false
+
+  # ============================================
+  # Yang-Mills (YM) Cross-Reviews
+  # ============================================
+  
+  - source: YM
+    reviewers:
+      - target: NS
+        aspect: "energy_methods"
+        reason: "Parallel energy functional techniques"
+        bidirectional: true
+        
+      - target: RH
+        aspect: "spectral_gap"
+        reason: "Mass gap vs. spectral properties"
+        bidirectional: true
+        
+      - target: HODGE
+        aspect: "chern_classes"
+        reason: "Topological invariants in gauge theory"
+        bidirectional: true
+
+  # ============================================
+  # Hodge Conjecture (HODGE) Cross-Reviews
+  # ============================================
+  
+  - source: HODGE
+    reviewers:
+      - target: BSD
+        aspect: "algebraic_geometry"
+        reason: "Modular forms and cycles"
+        bidirectional: true
+        
+      - target: YM
+        aspect: "topology"
+        reason: "Chern classes and characteristic classes"
+        bidirectional: true
+
+  # ============================================
+  # Symbolic Balance (SBFE) Cross-Reviews
+  # ============================================
+  
+  - source: SBFE
+    reviewers:
+      - target: RH
+        aspect: "symbolic_zeta"
+        reason: "I = 0/0 applied to zeta function"
+        bidirectional: false
+        
+      - target: NS
+        aspect: "symbolic_fluid"
+        reason: "Symbolic balance in fluid equations"
+        bidirectional: false
+        
+      - target: YM
+        aspect: "symbolic_gauge"
+        reason: "Symbolic collapse in gauge fields"
+        bidirectional: false
+        
+      - target: BSD
+        aspect: "symbolic_curves"
+        reason: "Symbolic interpretation of L-functions"
+        bidirectional: false
+
+  # ============================================
+  # Meta-Agent Cross-Reviews
+  # ============================================
+  
+  - source: agent-COMPLEXITY
+    reviewers:
+      - target: PVSNP
+        aspect: "all"
+        reason: "Primary complexity guardian"
+        
+      - target: RH
+        aspect: "computational"
+        reason: "Complexity of prime-related algorithms"
+
+  - source: agent-GEOMETRY
+    reviewers:
+      - target: HODGE
+        aspect: "all"
+        reason: "Geometric consistency"
+        
+      - target: YM
+        aspect: "bundles"
+        reason: "Gauge bundles and connections"
+        
+      - target: NS
+        aspect: "manifolds"
+        reason: "Domain geometry"
+
+  - source: agent-SPECTRAL
+    reviewers:
+      - target: RH
+        aspect: "all"
+        reason: "Spectral theory of zeta"
+        
+      - target: YM
+        aspect: "all"
+        reason: "Mass gap spectral analysis"
+        
+      - target: NS
+        aspect: "all"
+        reason: "Stokes operator spectrum"
+
+# ============================================
+# Review Priority Matrix
+# ============================================
+
+priority_matrix:
+  # When reviewing RH, prioritize these aspects
+  RH:
+    high: ["L-functions", "spectral_theory", "zeros"]
+    medium: ["primes", "functional_equation"]
+    low: ["numerical"]
+    
+  # When reviewing NS, prioritize these aspects
+  NS:
+    high: ["energy", "regularity", "blow-up"]
+    medium: ["weak_solutions", "existence"]
+    low: ["numerical_schemes"]
+    
+  # When reviewing BSD, prioritize these aspects
+  BSD:
+    high: ["rank", "L-function", "rational_points"]
+    medium: ["Mordell-Weil", "Selmer"]
+    low: ["computational"]
+    
+  # When reviewing PVSNP, prioritize these aspects
+  PVSNP:
+    high: ["lower_bounds", "separations", "barriers"]
+    medium: ["reductions", "SAT"]
+    low: ["heuristics"]
+    
+  # When reviewing YM, prioritize these aspects
+  YM:
+    high: ["mass_gap", "gauge_invariance", "energy_bounds"]
+    medium: ["spectrum", "instantons"]
+    low: ["lattice"]
+    
+  # When reviewing HODGE, prioritize these aspects
+  HODGE:
+    high: ["algebraic_cycles", "Hodge_classes", "decomposition"]
+    medium: ["Kähler", "cohomology"]
+    low: ["examples"]

@@ -1,0 +1,32 @@
+{
+  "schema": "navier-stokes.unconditional-material-certificate.v1",
+  "state": "OPEN_MATH_CORE",
+  "target": "ActualNS -> NSOpenMathCore -> unconditional theorem enablement",
+  "source_stack": [
+    "formal/G1/G1_DynamicCriticalGeometry.lean",
+    "formal/G1/WeightedLow.lean",
+    "formal/G1/AlignmentTransport.lean"
+  ],
+  "hard_obligations": [
+    "K1a: derive alpha_eps via commutators R1/R2",
+    "K1b: epsilon-uniform transport estimate for grad xi_eps",
+    "K1c: near/far Biot-Savart split with tightness",
+    "K1d-replacement: derive a positive gamma with 0 < gamma < 1 uniformly in epsilon; the old gamma_effective route is falsified",
+    "K1e: epsilon -> 0 limit preserving signed depletion",
+    "K1f: dimensional normalization of V_eff"
+  ],
+  "terminal_material_target": "CriticalBarrier.OpenMath.NavierStokes.NSOpenMathCore",
+  "terminal_theorem": "NSUnconditionalClaimCertificate.certificate_enables_final_theorem",
+  "promotion_condition": "all K1a-K1f discharged by kernel-checked proofs, then construct StrictSignedDepletionProducer from ActualNS",
+  "open_math_count": 1,
+  "final_proof": "EMPTY",
+  "final_root": "EMPTY",
+  "navier_stokes_global_regularity_proved": false,
+  "source_sha": "484802dc532f498c0f4c16dbd978ddfeb225a1b6",
+  "k1d_current_numeric_route": {
+    "state": "CLOSED_BY_FALSIFICATION",
+    "theorem": "G1WeightedLow.no_canonical_absorption_at_gamma_effective",
+    "reason": "gamma_effective = 1 - 36 = -35, contradicting the required 0 < gamma",
+    "replacement_required": "derive a different positive gamma with 0 < gamma < 1 uniformly in epsilon"
+  }
+}

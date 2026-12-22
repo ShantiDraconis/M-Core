@@ -1,0 +1,58 @@
+{
+  "schema": "ATK_GATE_LEDGER_V2",
+  "repo": "navier-stokes-critical-barrier-audit",
+  "queue": "NS",
+  "hard_composite_remaining": 2,
+  "hard_atomic_remaining": 2,
+  "current_gate": "N01",
+  "current_head": "b7caecc2db571679af4b6ee64829253dcd97cea2",
+  "canonical_hard_base": {
+    "state": "GREEN_FROZEN_REUSED",
+    "branch": "frozen/prefix-n01-uniformity-b7caecc2",
+    "sha": "b7caecc2db571679af4b6ee64829253dcd97cea2",
+    "certified_scope": "N01 uniformity prefix and quantifier obstruction"
+  },
+  "state_ci": "GREEN_PREFIX_REUSED",
+  "state_math": "OPEN_MATH",
+  "next": "construct ActualNSToSignedGainCore from genuine 3D Navier-Stokes dynamics; do not reopen nonnegativity bookkeeping or DynamicCriticalGeometry/FullChain",
+  "progress_metric": "FROZEN_HARD/TOTAL_HARD",
+  "tests_are_progress_metric": false,
+  "frozen_prefix_decrements_hard": false,
+  "direct_producer": {
+    "state": "GREEN_TYPED_OPEN_MATH",
+    "exactness": "SUFFICIENT_ROUTE_NOT_ENDPOINT_EQUIVALENCE",
+    "target": "ActualNSToSignedGainCore",
+    "target_signature": "(u : State) → ActualNS u → SignedGainCore ν (data u)",
+    "certificate_fields": [
+      "theta < 1",
+      "stretch(t) ≤ theta*nu*z(t) + C*y(t)^2"
+    ],
+    "constructed_downstream": [
+      "a(t) = C*y(t)",
+      "SignedGainCertificate -> FlexibleStretchingBound",
+      "energy-compatible lower-order budget from Leray energy",
+      "signedGain_implies_differential: y' + 2(1-theta)nu z <= 2 C y^2",
+      "signedGain_dissipation_margin_pos: 0 < 2(1-theta)nu for nu>0"
+    ],
+    "nontriviality_theorem": "signedGainCertificate_not_trivially_inhabited",
+    "invalidated_previous_interfaces": [
+      "DynamicCriticalGeometry",
+      "FullChain"
+    ],
+    "certified_run": 36344298570,
+    "certified_commit": "a4e947804c2d111fcd1665a04b1b1655d8eb25b7",
+    "inhabitant_state": "OPEN_MATH",
+    "downstream_certified_commit": "6e67a01173e2364c85bc341d95b229623272f7b0",
+    "downstream_certified_run": 36493553756,
+    "downstream_frozen_branch": "frozen/ns-signed-gain-differential-green-6e67a011",
+    "normalization": [
+      "theta' = max(theta,0)",
+      "C' = max(C,0)",
+      "for 0 ≤ nu, SignedGainCore ↔ SignedGainCertificate at Nonempty level"
+    ],
+    "core_certified_commit": "df808543535d34d4e8c46096b3455d76b0151fa2",
+    "core_certified_run": 36496747228,
+    "core_frozen_branch": "frozen/ns-signed-gain-core-green-df808543",
+    "core_certificate": "CERTIFICATES/NS_SIGNED_GAIN_CORE_GREEN_df808543.md"
+  }
+}

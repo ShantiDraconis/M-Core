@@ -1,0 +1,499 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# Millennium Problems Registry
+# ═══════════════════════════════════════════════════════════════════════════════
+# 
+# The official registry of the six Millennium Problems tracked in Universe-0-0.
+# Each problem is documented with its formal statement, key references,
+# mathematical connections, and symbolic framework approach.
+#
+# Schema:
+#   - id: Short identifier (RH, NS, BSD, YM, HODGE, PvsNP)
+#   - name: Full official name
+#   - category: Primary mathematical domain
+#   - status: open | partial-progress | resolved
+#   - prize: Clay Mathematics Institute prize amount
+#   - year_announced: Year the problem was announced
+#   - formal_statement: Precise mathematical formulation
+#   - description: Plain language description
+#   - key_objects: Primary mathematical objects involved
+#   - connections: Links to other Millennium Problems
+#   - guardian_agents: Primary agents responsible for review
+#   - axioms_required: Axioms from T₀/₀ framework needed
+#   - symbolic_approach: Universe-0-0 symbolic framework approach
+#   - key_references: Foundational papers and resources
+#
+# ═══════════════════════════════════════════════════════════════════════════════
+
+problems:
+  # ═══════════════════════════════════════════════════════════════════════════
+  # RIEMANN HYPOTHESIS
+  # ═══════════════════════════════════════════════════════════════════════════
+  - id: RH
+    name: "Riemann Hypothesis"
+    category: "Number Theory"
+    subcategories:
+      - "Analytic Number Theory"
+      - "Complex Analysis"
+      - "L-functions"
+    status: open
+    prize: "$1,000,000 USD"
+    year_announced: 2000
+    original_conjecture: 1859
+    
+    formal_statement: |
+      Let ζ(s) be the Riemann zeta function defined by:
+        ζ(s) = Σ_{n=1}^∞ 1/n^s  for Re(s) > 1
+      extended meromorphically to ℂ∖{1}.
+      
+      CONJECTURE: All non-trivial zeros of ζ(s) lie on the critical line Re(s) = 1/2.
+      
+      Equivalently: If ζ(s) = 0 and s ∈ ℂ∖{-2, -4, -6, ...}, then Re(s) = 1/2.
+    
+    description: "All non-trivial zeros of the Riemann zeta function have real part 1/2"
+    
+    key_objects:
+      - "Riemann zeta function ζ(s)"
+      - "Critical line Re(s) = 1/2"
+      - "Non-trivial zeros"
+      - "Prime counting function π(x)"
+      - "Von Mangoldt function Λ(n)"
+      - "Chebyshev functions ψ(x), θ(x)"
+    
+    connections:
+      BSD: "L-functions and analytic continuation"
+      PvsNP: "Derandomization of primality testing"
+      YM: "Zeta function regularization in QFT"
+    
+    guardian_agents:
+      - agent-RH
+      - agent-ANALYTIC
+    
+    cross_review_agents:
+      - agent-BSD
+      - agent-COMPLEXITY
+      - agent-SBFE
+    
+    axioms_required:
+      classical:
+        - "A0.1: Existence of ℝ"
+        - "A0.2: Existence of ℂ"
+        - "A0.3: Existence of ζ"
+      symbolic:
+        - "A1: Existence of I"
+        - "A5: Collapse Fixation Δ(I) = I"
+        - "RH-Collapse: Anomalous zero → I = 1"
+    
+    symbolic_approach: |
+      In Universe-0-0, the Riemann Hypothesis is approached via:
+      1. Energy functional Φ(I, s) on the extended complex plane ℂ_I
+      2. Critical points correspond to zeros of ζ
+      3. RH-Collapse axiom: anomalous zeros cause I → 1 (collapse)
+      4. If no collapse occurs (I ≠ 1), all zeros are on critical line
+    
+    key_references:
+      - author: "Riemann, B."
+        title: "Über die Anzahl der Primzahlen unter einer gegebenen Größe"
+        year: 1859
+      - author: "Titchmarsh, E.C."
+        title: "The Theory of the Riemann Zeta-function"
+        year: 1986
+      - author: "Montgomery, H.L."
+        title: "The pair correlation of zeros of the zeta function"
+        year: 1973
+      - author: "Connes, A."
+        title: "Trace formula in noncommutative geometry and the zeros of the Riemann zeta function"
+        year: 1999
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # NAVIER-STOKES EXISTENCE AND SMOOTHNESS
+  # ═══════════════════════════════════════════════════════════════════════════
+  - id: NS
+    name: "Navier-Stokes Existence and Smoothness"
+    category: "Partial Differential Equations"
+    subcategories:
+      - "Fluid Dynamics"
+      - "Mathematical Physics"
+      - "Functional Analysis"
+    status: open
+    prize: "$1,000,000 USD"
+    year_announced: 2000
+    original_equations: 1822
+    
+    formal_statement: |
+      The incompressible Navier-Stokes equations in ℝ³:
+        ∂u/∂t + (u·∇)u = -∇p + ν∆u + f
+        ∇·u = 0
+      
+      Given smooth, divergence-free initial data u₀(x) and force f(x,t),
+      prove one of the following:
+      
+      (A) EXISTENCE & SMOOTHNESS: Solutions exist globally in time and remain smooth.
+      
+      (B) BREAKDOWN: There exist smooth initial data for which solutions develop
+          singularities (blow-up) in finite time.
+    
+    description: "Existence and smoothness of solutions to the Navier-Stokes equations in three dimensions"
+    
+    key_objects:
+      - "Velocity field u(x,t)"
+      - "Pressure p(x,t)"
+      - "Viscosity coefficient ν"
+      - "Energy functional ||u||²_{L²}"
+      - "Enstrophy ||∇×u||²_{L²}"
+      - "Sobolev spaces H^s(ℝ³)"
+    
+    connections:
+      YM: "Field equations and gauge theory parallels"
+      RH: "Spectral methods in analysis"
+    
+    guardian_agents:
+      - agent-NS
+      - agent-PDE
+    
+    cross_review_agents:
+      - agent-YM
+      - agent-PHYSICS
+      - agent-SBFE
+    
+    axioms_required:
+      classical:
+        - "A0.1: Existence of ℝ"
+        - "A0.2: Existence of ℂ"
+        - "Standard PDE existence theory"
+      symbolic:
+        - "A1: Existence of I"
+        - "A6: Phase Structure I ∈ [0,1]"
+        - "NS-Collapse: Blow-up → I → 1"
+    
+    symbolic_approach: |
+      In Universe-0-0, Navier-Stokes is approached via:
+      1. I-parameterized energy functional Φ_NS(I, u; t)
+      2. Smooth solutions: I remains in coherent phase (I ≠ 1)
+      3. Blow-up: I collapses to 1, indicating singularity
+      4. SBFE framework provides regularization mechanism
+    
+    key_references:
+      - author: "Leray, J."
+        title: "Sur le mouvement d'un liquide visqueux emplissant l'espace"
+        year: 1934
+      - author: "Caffarelli, L., Kohn, R., Nirenberg, L."
+        title: "Partial regularity of suitable weak solutions"
+        year: 1982
+      - author: "Fefferman, C."
+        title: "Existence and Smoothness of the Navier-Stokes Equation"
+        year: 2000
+        note: "Clay Mathematics Institute Problem Statement"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # BIRCH AND SWINNERTON-DYER CONJECTURE
+  # ═══════════════════════════════════════════════════════════════════════════
+  - id: BSD
+    name: "Birch and Swinnerton-Dyer Conjecture"
+    category: "Algebraic Geometry"
+    subcategories:
+      - "Elliptic Curves"
+      - "L-functions"
+      - "Number Theory"
+    status: open
+    prize: "$1,000,000 USD"
+    year_announced: 2000
+    original_conjecture: 1965
+    
+    formal_statement: |
+      Let E be an elliptic curve over ℚ with L-function L(E, s).
+      Let r = rank(E(ℚ)) be the algebraic rank (number of independent points).
+      
+      CONJECTURE:
+      (1) ord_{s=1} L(E,s) = r  (analytic rank equals algebraic rank)
+      
+      (2) lim_{s→1} L(E,s)/(s-1)^r = (Ω_E · R_E · ∏_p c_p · |Ш(E)|) / |E(ℚ)_{tors}|²
+      
+      Where:
+      - Ω_E is the real period
+      - R_E is the regulator
+      - c_p are Tamagawa numbers
+      - Ш(E) is the Tate-Shafarevich group
+    
+    description: "Relationship between the rank of elliptic curves and the order of vanishing of L-functions"
+    
+    key_objects:
+      - "Elliptic curves E/ℚ"
+      - "L-function L(E, s)"
+      - "Mordell-Weil group E(ℚ)"
+      - "Tate-Shafarevich group Ш(E)"
+      - "Selmer groups"
+      - "Height pairing and regulator"
+    
+    connections:
+      RH: "L-functions and generalized Riemann Hypothesis"
+      HODGE: "Algebraic cycles and cohomology"
+    
+    guardian_agents:
+      - agent-BSD
+      - agent-ALGEBRAIC
+    
+    cross_review_agents:
+      - agent-RH
+      - agent-HODGE
+      - agent-SBFE
+    
+    axioms_required:
+      classical:
+        - "A0.1: Existence of ℝ"
+        - "A0.2: Existence of ℂ"
+        - "Mordell-Weil Theorem"
+      symbolic:
+        - "A1: Existence of I"
+        - "Elliptic curve collapse dynamics"
+    
+    symbolic_approach: |
+      In Universe-0-0, BSD is approached via:
+      1. Symbolic interpretation of L-function zeros
+      2. I-constant governs rank determination
+      3. Collapse dynamics link arithmetic and analytic properties
+      4. Tate-Shafarevich group as symbolic obstruction
+    
+    key_references:
+      - author: "Birch, B., Swinnerton-Dyer, P."
+        title: "Notes on elliptic curves"
+        year: 1965
+      - author: "Wiles, A."
+        title: "Modular elliptic curves and Fermat's Last Theorem"
+        year: 1995
+      - author: "Gross, B., Zagier, D."
+        title: "Heegner points and derivatives of L-series"
+        year: 1986
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # YANG-MILLS EXISTENCE AND MASS GAP
+  # ═══════════════════════════════════════════════════════════════════════════
+  - id: YM
+    name: "Yang-Mills Existence and Mass Gap"
+    category: "Quantum Field Theory"
+    subcategories:
+      - "Gauge Theory"
+      - "Mathematical Physics"
+      - "Functional Analysis"
+    status: open
+    prize: "$1,000,000 USD"
+    year_announced: 2000
+    original_theory: 1954
+    
+    formal_statement: |
+      PROBLEM: Prove that for any compact simple gauge group G,
+      a non-trivial quantum Yang-Mills theory exists on ℝ⁴ and has a mass gap Δ > 0.
+      
+      Specifically:
+      (1) EXISTENCE: Construct quantum Yang-Mills theory satisfying Wightman axioms
+          (or equivalent axiom system)
+      
+      (2) MASS GAP: The spectrum of the Hamiltonian H is bounded below by Δ > 0,
+          except for the vacuum state:
+          spec(H) ⊂ {0} ∪ [Δ, ∞) for some Δ > 0
+    
+    description: "Existence of quantum Yang-Mills theory with a mass gap for any compact simple gauge group"
+    
+    key_objects:
+      - "Yang-Mills action functional"
+      - "Gauge connection A_μ"
+      - "Field strength F_μν"
+      - "Gauge group G (e.g., SU(2), SU(3))"
+      - "Mass gap Δ"
+      - "Wightman axioms"
+    
+    connections:
+      NS: "Field equation methods and regularity"
+      HODGE: "Topological aspects and characteristic classes"
+    
+    guardian_agents:
+      - agent-YM
+      - agent-PHYSICS
+    
+    cross_review_agents:
+      - agent-HODGE
+      - agent-NS
+      - agent-SBFE
+    
+    axioms_required:
+      classical:
+        - "A0.1: Existence of ℝ"
+        - "Wightman axioms for QFT"
+        - "Gauge theory fundamentals"
+      symbolic:
+        - "A1: Existence of I"
+        - "G1: Metric Existence for I"
+        - "G2: Cone Correspondence"
+    
+    symbolic_approach: |
+      In Universe-0-0, Yang-Mills is approached via:
+      1. I-parameterized gauge field configurations
+      2. Mass gap emerges from I ≠ 1 coherent phase
+      3. SBFE provides non-perturbative framework
+      4. Collapse dynamics model confinement
+    
+    key_references:
+      - author: "Yang, C.N., Mills, R.L."
+        title: "Conservation of isotopic spin and isotopic gauge invariance"
+        year: 1954
+      - author: "Jaffe, A., Witten, E."
+        title: "Quantum Yang-Mills Theory"
+        year: 2000
+        note: "Clay Mathematics Institute Problem Statement"
+      - author: "Polyakov, A.M."
+        title: "Quark confinement and topology of gauge theories"
+        year: 1977
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # HODGE CONJECTURE
+  # ═══════════════════════════════════════════════════════════════════════════
+  - id: HODGE
+    name: "Hodge Conjecture"
+    category: "Algebraic Geometry"
+    subcategories:
+      - "Complex Geometry"
+      - "Algebraic Topology"
+      - "Cohomology Theory"
+    status: open
+    prize: "$1,000,000 USD"
+    year_announced: 2000
+    original_conjecture: 1950
+    
+    formal_statement: |
+      Let X be a projective algebraic variety over ℂ.
+      Let H^{p,p}(X) ∩ H^{2p}(X, ℚ) be the rational (p,p)-Hodge classes.
+      
+      CONJECTURE: Every Hodge class is a rational linear combination of classes
+      of algebraic cycles.
+      
+      Formally: H^{p,p}(X) ∩ H^{2p}(X, ℚ) = ⟨[Z] : Z is an algebraic cycle of codimension p⟩_ℚ
+    
+    description: "Every Hodge class on a non-singular projective algebraic variety is a rational combination of algebraic cycles"
+    
+    key_objects:
+      - "Projective varieties X/ℂ"
+      - "Hodge decomposition H^n(X,ℂ) = ⊕_{p+q=n} H^{p,q}(X)"
+      - "Hodge classes H^{p,p}(X) ∩ H^{2p}(X, ℚ)"
+      - "Algebraic cycles"
+      - "Chern classes"
+      - "Mixed Hodge structures"
+    
+    connections:
+      BSD: "Algebraic cycles and arithmetic"
+      YM: "Gauge theory and characteristic classes"
+    
+    guardian_agents:
+      - agent-HODGE
+      - agent-TOPOLOGY
+    
+    cross_review_agents:
+      - agent-BSD
+      - agent-YM
+      - agent-SBFE
+    
+    axioms_required:
+      classical:
+        - "A0.1: Existence of ℝ"
+        - "A0.2: Existence of ℂ"
+        - "Hodge theory foundations"
+      symbolic:
+        - "A1: Existence of I"
+        - "Cohomological collapse interpretation"
+    
+    symbolic_approach: |
+      In Universe-0-0, Hodge Conjecture is approached via:
+      1. Symbolic interpretation of Hodge decomposition
+      2. I-constant parameterizes algebraic/analytic boundary
+      3. Collapse dynamics connect cohomology to cycles
+      4. SBFE provides geometric framework
+    
+    key_references:
+      - author: "Hodge, W.V.D."
+        title: "The Theory and Applications of Harmonic Integrals"
+        year: 1941
+      - author: "Deligne, P."
+        title: "The Hodge Conjecture"
+        year: 2000
+        note: "Clay Mathematics Institute Problem Statement"
+      - author: "Voisin, C."
+        title: "Hodge Theory and Complex Algebraic Geometry"
+        year: 2002
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # P VERSUS NP
+  # ═══════════════════════════════════════════════════════════════════════════
+  - id: PvsNP
+    name: "P versus NP"
+    category: "Computational Complexity"
+    subcategories:
+      - "Complexity Theory"
+      - "Algorithm Design"
+      - "Mathematical Logic"
+    status: open
+    prize: "$1,000,000 USD"
+    year_announced: 2000
+    original_question: 1971
+    
+    formal_statement: |
+      DEFINITIONS:
+      - P: Class of decision problems solvable in polynomial time on deterministic TM
+      - NP: Class of decision problems verifiable in polynomial time
+      
+      QUESTION: Does P = NP?
+      
+      Equivalently: Is there a polynomial-time algorithm for SAT (Boolean satisfiability)?
+      
+      Strong form: Prove P ≠ NP by establishing superpolynomial lower bounds
+      for any NP-complete problem.
+    
+    description: "Whether every problem whose solution can be quickly verified can also be quickly solved"
+    
+    key_objects:
+      - "Complexity classes P, NP, co-NP"
+      - "NP-complete problems (SAT, 3-SAT)"
+      - "Polynomial-time reductions"
+      - "Turing machines"
+      - "Circuit complexity"
+      - "Proof complexity"
+    
+    connections:
+      RH: "Derandomization via GRH"
+      BSD: "Algorithmic number theory"
+    
+    guardian_agents:
+      - agent-COMPLEXITY
+      - agent-COMPUTATION
+    
+    cross_review_agents:
+      - agent-RH
+      - agent-COMPUTATION
+      - agent-SBFE
+    
+    axioms_required:
+      classical:
+        - "A0.1: Existence of ℝ"
+        - "Church-Turing thesis"
+        - "Axioms of computation"
+      symbolic:
+        - "A1: Existence of I"
+        - "Computational collapse interpretation"
+    
+    symbolic_approach: |
+      In Universe-0-0, P vs NP is approached via:
+      1. I-constant represents computational barrier
+      2. P = NP would mean I can be computed (no collapse)
+      3. P ≠ NP means computational collapse at NP boundary
+      4. Symbolic axioms constrain complexity barriers
+    
+    key_references:
+      - author: "Cook, S."
+        title: "The complexity of theorem-proving procedures"
+        year: 1971
+      - author: "Karp, R.M."
+        title: "Reducibility among combinatorial problems"
+        year: 1972
+      - author: "Arora, S., Barak, B."
+        title: "Computational Complexity: A Modern Approach"
+        year: 2009
+      - author: "Razborov, A., Rudich, S."
+        title: "Natural proofs"
+        year: 1997

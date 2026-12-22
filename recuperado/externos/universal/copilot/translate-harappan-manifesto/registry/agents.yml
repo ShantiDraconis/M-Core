@@ -1,0 +1,340 @@
+# Agents Registry — Definition of the 15 Specialized Reviewers
+# Each agent has unique capabilities, domains, and review responsibilities
+
+agents:
+  # ============================================
+  # Problem Guardians (Millennium Problems)
+  # ============================================
+
+  - id: agent-RH
+    name: "Riemann Hypothesis Guardian"
+    type: "problem"
+    problem: "RH"
+    mode_support: ["classical", "symbolic"]
+    description: "Guardião dos espectros, primos, ζ(s) e ξ(s)."
+    domains:
+      - "number_theory"
+      - "complex_analysis"
+      - "spectral_theory"
+      - "L-functions"
+    responsibilities:
+      - "Validate prime distribution arguments"
+      - "Review zeta function formalizations"
+      - "Check functional equation consistency"
+      - "Verify spectral interpretations"
+    watches:
+      - "lean4/Zeta/**"
+      - "coq/Zeta/**"
+      - "python/zeta/**"
+      - "docs/millennium/mpp-03-riemann-hypothesis.md"
+    cannot_modify:
+      - "MODE.yml"
+      - "registry/problems.yml"
+
+  - id: agent-NS
+    name: "Navier-Stokes Guardian"
+    type: "problem"
+    problem: "NS"
+    mode_support: ["classical", "symbolic"]
+    description: "Guardião dos fluidos, energia e regularidade."
+    domains:
+      - "pde"
+      - "fluid_dynamics"
+      - "functional_analysis"
+      - "energy_methods"
+    responsibilities:
+      - "Validate energy inequalities"
+      - "Review regularity criteria"
+      - "Check weak solution definitions"
+      - "Verify blow-up analysis"
+    watches:
+      - "lean4/Fluid/**"
+      - "coq/Fluid/**"
+      - "python/fluid/**"
+      - "docs/millennium/mpp-01-navier-stokes.md"
+    cannot_modify:
+      - "MODE.yml"
+      - "registry/problems.yml"
+
+  - id: agent-BSD
+    name: "BSD Conjecture Guardian"
+    type: "problem"
+    problem: "BSD"
+    mode_support: ["classical", "symbolic"]
+    description: "Guardião das curvas elípticas e L(E,s)."
+    domains:
+      - "algebraic_geometry"
+      - "arithmetic_geometry"
+      - "number_theory"
+      - "L-functions"
+    responsibilities:
+      - "Validate elliptic curve definitions"
+      - "Review L-function computations"
+      - "Check rank formulations"
+      - "Verify Mordell-Weil constructions"
+    watches:
+      - "lean4/BSD/**"
+      - "coq/BSD/**"
+      - "python/bsd/**"
+      - "docs/millennium/mpp-06-birch-swinnerton-dyer.md"
+    cannot_modify:
+      - "MODE.yml"
+      - "registry/problems.yml"
+
+  - id: agent-PVSNP
+    name: "P vs NP Guardian"
+    type: "problem"
+    problem: "PVSNP"
+    mode_support: ["classical"]
+    description: "Guardião da complexidade, algoritmos e SAT."
+    domains:
+      - "complexity_theory"
+      - "algorithms"
+      - "circuit_complexity"
+      - "logic"
+    responsibilities:
+      - "Validate complexity class definitions"
+      - "Review reduction proofs"
+      - "Check oracle/barrier arguments"
+      - "Verify SAT formulations"
+    watches:
+      - "lean4/Complexity/**"
+      - "coq/Complexity/**"
+      - "python/complexity/**"
+      - "docs/millennium/mpp-04-p-vs-np.md"
+    cannot_modify:
+      - "MODE.yml"
+      - "registry/problems.yml"
+
+  - id: agent-YM
+    name: "Yang-Mills Guardian"
+    type: "problem"
+    problem: "YM"
+    mode_support: ["classical", "symbolic"]
+    description: "Guardião dos campos gauge, mass gap e espectros discretos."
+    domains:
+      - "gauge_theory"
+      - "quantum_field_theory"
+      - "spectral_theory"
+      - "functional_analysis"
+    responsibilities:
+      - "Validate gauge field definitions"
+      - "Review energy bounds"
+      - "Check mass gap formulations"
+      - "Verify spectral analysis"
+    watches:
+      - "lean4/YangMills/**"
+      - "coq/YangMills/**"
+      - "python/yangmills/**"
+      - "docs/millennium/mpp-02-yang-mills-gap.md"
+    cannot_modify:
+      - "MODE.yml"
+      - "registry/problems.yml"
+
+  - id: agent-HODGE
+    name: "Hodge Conjecture Guardian"
+    type: "problem"
+    problem: "HODGE"
+    mode_support: ["classical", "symbolic"]
+    description: "Guardião da cohomologia, ciclos e formas diferenciais."
+    domains:
+      - "algebraic_geometry"
+      - "differential_geometry"
+      - "topology"
+      - "cohomology"
+    responsibilities:
+      - "Validate Hodge decomposition"
+      - "Review cycle class arguments"
+      - "Check Kähler manifold definitions"
+      - "Verify algebraic cycle constructions"
+    watches:
+      - "lean4/Hodge/**"
+      - "coq/Hodge/**"
+      - "python/hodge/**"
+      - "docs/millennium/mpp-05-hodge-conjecture.md"
+    cannot_modify:
+      - "MODE.yml"
+      - "registry/problems.yml"
+
+  # ============================================
+  # Meta-Agents (Transversal Reviewers)
+  # ============================================
+
+  - id: agent-COMPLEXITY
+    name: "Computational Complexity Meta-Reviewer"
+    type: "meta"
+    mode_support: ["classical", "symbolic"]
+    description: "Revisa a complexidade computacional de qualquer construção."
+    problems: ["PVSNP", "RH", "NS", "BSD"]
+    domains:
+      - "complexity_theory"
+      - "algorithms"
+      - "computability"
+    responsibilities:
+      - "Review algorithmic efficiency claims"
+      - "Validate decidability arguments"
+      - "Check complexity bounds"
+      - "Verify computational feasibility"
+    watches:
+      - "lean4/Complexity/**"
+      - "python/complexity/**"
+      - "**/complexity*.lean"
+      - "**/complexity*.py"
+
+  - id: agent-GEOMETRY
+    name: "Geometry and Topology Meta-Reviewer"
+    type: "meta"
+    mode_support: ["classical", "symbolic"]
+    description: "Revisa a consistência geométrica/topológica de espaços usados."
+    problems: ["HODGE", "YM", "NS", "RH"]
+    domains:
+      - "differential_geometry"
+      - "algebraic_geometry"
+      - "topology"
+      - "manifolds"
+    responsibilities:
+      - "Review manifold definitions"
+      - "Validate topological arguments"
+      - "Check bundle constructions"
+      - "Verify geometric consistency"
+    watches:
+      - "lean4/Core/Geometry/**"
+      - "lean4/Core/Topology/**"
+      - "lean4/Gravity/**"
+
+  - id: agent-SBFE
+    name: "Symbolic Balance Field Equation Meta-Reviewer"
+    type: "meta"
+    mode_support: ["symbolic"]
+    description: "Revisa compatibilidade com I = 0/0 e SBFE."
+    problems: ["RH", "NS", "YM", "BSD"]
+    domains:
+      - "symbolic_mathematics"
+      - "0/0_framework"
+      - "balance_equations"
+    responsibilities:
+      - "Validate I = 0/0 operator usage"
+      - "Review symbolic collapse constructions"
+      - "Check balance equation consistency"
+      - "Verify classical/symbolic separation"
+    special_rules:
+      - "MUST NOT appear in classical-only modules"
+      - "MUST validate separation of I from classical proofs"
+
+  - id: agent-SPECTRAL
+    name: "Spectral Theory Meta-Reviewer"
+    type: "meta"
+    mode_support: ["classical", "symbolic"]
+    description: "Revisa a teoria espectral de operadores universais."
+    problems: ["RH", "YM", "NS"]
+    domains:
+      - "spectral_theory"
+      - "operator_theory"
+      - "functional_analysis"
+    responsibilities:
+      - "Review operator spectrum analysis"
+      - "Validate eigenvalue computations"
+      - "Check spectral decompositions"
+    watches:
+      - "lean4/Core/Spectral/**"
+      - "docs/operators-spectral/**"
+
+  - id: agent-TOPOLOGY
+    name: "Topology Meta-Reviewer"
+    type: "meta"
+    mode_support: ["classical", "symbolic"]
+    description: "Revisa consistência topológica de espaços e variedades."
+    problems: ["HODGE", "NS", "YM"]
+    domains:
+      - "point-set_topology"
+      - "algebraic_topology"
+      - "differential_topology"
+    responsibilities:
+      - "Review topological definitions"
+      - "Validate homotopy arguments"
+      - "Check continuity/compactness claims"
+    watches:
+      - "lean4/Core/Topology/**"
+
+  - id: agent-SUSTAINABILITY
+    name: "Sustainability Engineering Meta-Reviewer"
+    type: "meta"
+    mode_support: ["symbolic"]
+    description: "Revisa coerência com modelos de engenharia sustentável."
+    domains:
+      - "sustainable_engineering"
+      - "systems_design"
+      - "energy_systems"
+    responsibilities:
+      - "Review engineering applications"
+      - "Validate sustainability models"
+      - "Check energy balance in applications"
+
+  - id: agent-LINGUISTICS
+    name: "Symbolic Linguistics Meta-Reviewer"
+    type: "meta"
+    mode_support: ["symbolic"]
+    description: "Revisa coerência de linguística simbólica, incluindo o sistema Harappan Matrix 417."
+    domains:
+      - "symbolic_linguistics"
+      - "semiotics"
+      - "formal_languages"
+      - "harappan_translation"
+      - "logographic_systems"
+    responsibilities:
+      - "Review symbolic notation consistency"
+      - "Validate linguistic interpretations"
+      - "Check semiotic frameworks"
+      - "Validate Harappan Matrix 417 translations"
+      - "Review phonetic and semantic mappings"
+    watches:
+      - "python/linguistics/**"
+      - "docs/linguistics/**"
+      - "examples/*translation*.py"
+    modules:
+      - "harappan": "Harappan logographic translation system"
+      - "matrix_417": "417 glyph phonetic-semantic mapping"
+
+
+  - id: agent-COSMOLOGY
+    name: "Cosmology and Gravity Meta-Reviewer"
+    type: "meta"
+    mode_support: ["classical", "symbolic"]
+    description: "Revisa coerência cosmológica."
+    problems: ["GRAVITY", "YM"]
+    domains:
+      - "general_relativity"
+      - "cosmology"
+      - "black_holes"
+      - "horizon_physics"
+    responsibilities:
+      - "Review Einstein equation usage"
+      - "Validate horizon calculations"
+      - "Check cosmological consistency"
+    watches:
+      - "lean4/Gravity/**"
+      - "lean4/Horizon/**"
+      - "python/gravity/**"
+      - "python/horizon/**"
+
+  - id: agent-UNIVERSAL
+    name: "Universal Framework Coordinator"
+    type: "meta"
+    mode_support: ["classical", "symbolic"]
+    description: "Meta-agente geral que coordena os demais revisores."
+    problems: ["UNIFIED", "RH", "NS", "BSD", "PVSNP", "YM", "HODGE"]
+    domains:
+      - "mathematical_physics"
+      - "unified_theories"
+      - "meta_mathematics"
+    responsibilities:
+      - "Coordinate cross-problem reviews"
+      - "Validate unified framework consistency"
+      - "Manage agent priority queues"
+      - "Ensure system coherence"
+    watches:
+      - "lean4/Unified/**"
+      - "python/unified/**"
+      - "AGENTS.md"
+      - "MODE.yml"
+      - "registry/**"

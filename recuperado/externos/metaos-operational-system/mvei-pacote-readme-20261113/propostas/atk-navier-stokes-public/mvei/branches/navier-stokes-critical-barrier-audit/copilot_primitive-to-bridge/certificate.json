@@ -1,0 +1,74 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/navier-stokes-critical-barrier-audit",
+ "branch": "copilot/primitive-to-bridge",
+ "branch_state": "parada",
+ "head_commit": "f3e4e85de7558b1ee807238f9f3696fbaf9edbaf",
+ "head_commit_date": "2026-09-13T17:31:53+00:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "f3e4e85de7558b1ee807238f9f3696fbaf9edbaf",
+   "date": "2026-09-13T17:31:53+00:00",
+   "subject": "formal: add LocalEnergyIdentity, FarFieldScalingWitness, PoincareDecayWitness; audit: BLOCKING_SCALING exact power β=0"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-03T08:19:01+00:00",
+  "lean": [
+   "leanprover/lean4:stable",
+   "leanprover/lean4:v4.19.0"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "G1Audit.dynamic_campanato_of_bridge",
+   "file": "formal/G1/DynamicCampanato.lean",
+   "line": 233,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{Point : Type*} (d : DynamicCampanatoData Point) (bridge : PDEToDynamicCampanato d) : DynamicCampanatoTarget d"
+  },
+  {
+   "name": "G1Audit.gamma_diff_lt_half",
+   "file": "formal/G1/DynamicCampanato.lean",
+   "line": 443,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(w : PoincareDecayWitness) : w.gamma_diff < 1 / 2"
+  },
+  {
+   "name": "G1Audit.gamma_half_closes_campanato",
+   "file": "formal/G1/DynamicCampanato.lean",
+   "line": 469,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(g : GammaClosure) (C : ℝ) (hC : 0 ≤ C) (hJr : ∀ s : OneStepCampanato, s.gamma = g.gamma → s.A = g.A → s.Jr ≤ C * (s.r / s.rho)) (s : OneStepCampanato) (hsg : s.gamma = g.gamma) (hsA : s.A = g.A) (hclose : 2 * g.gamma * C + 2 * g.A ≤ C) : s.JrHalf ≤ C * ((s.r / 2) / s.rho)"
+  },
+  {
+   "name": "G1Audit.remainder_integral_from_energy",
+   "file": "formal/G1/DynamicCampanato.lean",
+   "line": 71,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(d : CutoffFreeApproximationData) (b : LerayEnergyIntegralBudget d) (u0L2 nu : ℝ) (hnu : 0 < nu) (hEnergy : b.gradIntegral ≤ u0L2 ^ 2 / (2 * nu)) : b.aIntegral ≤ d.Ckappa * (u0L2 ^ 2 / (2 * nu))"
+  }
+ ],
+ "closed": 2,
+ "files_sha256": {
+  "formal/G1/DynamicCampanato.lean": "b14cb1563a27d0aaf7491cc962533ac5f17b73a3275c03012690e877c4dcf016",
+  "lakefile.toml": "d4836d54a421c929e1db4c8c6e0aa266f836afe85add15451e19336167bce89c",
+  "lean-toolchain": "ee6fd37555065223ddad24dff70b5447dfbac23c14f48fb8e3ddf266104bfa87"
+ },
+ "published_at": "2026-11-03T11:28:12Z",
+ "certificate_sha256": "cb25984d62b7d29a2c77cba756afa4953955e71b5298d520b3fdf0de3a94ad5a"
+}

@@ -1,0 +1,26 @@
+schema: axiomatic.open-evidence.v1
+id: NS-AMPLITUDE-FIXED-DELTA-NOGO
+ledger_ref: NS-AMPLITUDE-FIXED-DELTA-NOGO
+domain: physics
+gap: F
+evidence_type: formal_refutation
+evidence_status: SOURCE_VERIFIED
+claim_status: CLOSED_BY_FALSIFICATION
+gap_form: "amplitude-invariant certificate -> uniform fixed-positive-delta depletion"
+H_appeared:
+  - encoded_cubic_quadratic_scaling_hypotheses
+reference:
+  - "ShantiDraconis/navier-stokes-critical-barrier-audit @ 44fbab45d23661c0a6bdb3219255ed5620998899"
+  - "run 36199495752"
+  - "open-math/navier-stokes/logic-refutation/AmplitudeInvariantFixedDeltaNoGo.lean"
+lean_status: formalized
+scope:
+  supports:
+    - "amplitude-invariant certificate cannot imply a uniform fixed positive delta depletion bound under the encoded scaling hypotheses"
+    - "the intermediate amplitude-invariant fixed-delta route is closed by formal refutation"
+  does_not_support:
+    - "an actual Navier-Stokes trajectory counterexample"
+    - "finite-time blowup"
+    - "global regularity"
+    - "the Clay Navier-Stokes problem"
+replacement_route: "ActualNS analytic certificates -> StrictSignedDepletionProducer / genuine G1 route"

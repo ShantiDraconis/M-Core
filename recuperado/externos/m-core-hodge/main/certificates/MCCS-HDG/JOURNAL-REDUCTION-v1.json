@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "certificate_id": "MCCS-HDG-JOURNAL-REDUCTION-v1",
+  "repository": "ShantiDraconis/m-core-hodge",
+  "branch": "journal/hodge-certified-reduction-v1",
+  "classification": "FORMAL_REDUCTION_CERTIFICATE_NOT_HODGE_PROOF",
+  "claim": "Axiom-free formal reduction of the current Hodge endpoint to three explicit open geometric residues, with an independently audited 38970.a1/Kummer fixture.",
+  "HODGE_PROVED": false,
+  "may_export_proof": false,
+  "general_hodge_status": "OPEN_BRIDGE",
+  "certified_reductions": {
+    "K26": {
+      "statement": "At a supplied HodgeCertificationBoundary, GradedRationalHodgeConjecture is equivalent to ConcreteAlgebraicityPayload.",
+      "theorem": "MCore.k26_minimal_cut",
+      "source_commit": "8cc6a5f004457a47e11e981cbd1852c98f2bd5c0",
+      "source_blob": "389bd7fd5b5e20ef4132372b4847c318861c078a",
+      "status": "PROVED_REDUCTION"
+    },
+    "R1d": {
+      "statement": "Nonempty R1DescentPointContract is equivalent to existence of a pathwise Hodge point defined over Qbar for the exact input spread.",
+      "theorem": "MCore.BackwardAudit.r1d_contract_iff_target",
+      "source_head": "2c261d8ff9569073a651db3621cf989e2f6d5ebb",
+      "source_blob": "f8d6b5cf1168be651e4dce8bf3b7f1159c88feb4",
+      "ci_run": 35519948080,
+      "status": "PROVED_REDUCTION"
+    },
+    "R2": {
+      "statement": "Nonempty R2PointProductionContract is equivalent to concrete cycle-span algebraicity of the transported class in the selected Qbar Hodge fiber.",
+      "theorem": "MCore.BackwardAudit.r2_contract_iff_fiber_algebraicity",
+      "source_head": "dbea78e64e65215203be5b34357607fcc2f6deab",
+      "source_blob": "c7af490fa88838515612243bd4b97d6edea11f6b",
+      "ci_run": 35519288075,
+      "status": "PROVED_REDUCTION"
+    },
+    "R3": {
+      "statement": "A specialization operation plus cycle-class/cohomological-transport compatibility yields the exact R3 transport contract.",
+      "theorem": "MCore.BackwardAudit.r3_payload_closes_transport",
+      "source_head": "532d9ec8dbcd707bf4e3708cac7c88910126023f",
+      "source_blob": "92da114558c619be9ce8e784de88caf9bb55942f",
+      "ci_run": 35519137684,
+      "status": "PROVED_REDUCTION"
+    }
+  },
+  "open_mathematical_residues": {
+    "R1d": "For the exact input-dependent spread, prove existence of a pathwise Hodge point defined over Qbar.",
+    "R2": "At that selected Qbar Hodge fiber, prove the transported class lies in the rational finite span of algebraic cycle classes.",
+    "R3": "Construct geometrically valid specialization of cycle combinations and prove compatibility of cycle class with specialization/cohomological transport."
+  },
+  "auxiliary_fixture": {
+    "curve": "38970.a1",
+    "role": "AUDITED_EXAMPLE_NOT_GENERAL_HODGE_PROOF",
+    "source_head": "e1d5e6a4d7a75630a4c17a141d667c1961187e7e",
+    "source_blob": "b4aab1c8aeb1cec103ad801acba8a908955a8ee0",
+    "ci_run": 35518910480,
+    "certified": [
+      "regulator evidence is classified as Mordell-Weil evidence, not Hodge algebraicity",
+      "P1 x P2 is placed in codimension 2 / degree 4 rather than the H2 divisor slot",
+      "conditional Kummer Picard computation gives 19 from rho(E x E)=3 and the +16 formula"
+    ],
+    "not_certified": [
+      "general Hodge conjecture",
+      "an unconditional Lean proof of rho(E x E)=3",
+      "an unconditional Lean proof of the Kummer +16 Picard formula"
+    ]
+  },
+  "epistemic_firewall": {
+    "solution_claim_permitted": false,
+    "clay_prize_claim_permitted": false,
+    "journal_claim_permitted": "Formal reduction/audit result with three explicit open geometric residues.",
+    "downstream_may_consume_as_hodge_proof": false
+  }
+}

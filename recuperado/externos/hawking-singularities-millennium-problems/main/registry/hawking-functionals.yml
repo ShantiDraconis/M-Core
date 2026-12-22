@@ -1,0 +1,69 @@
+# Registry of Hawking Functionals
+# Detailed specifications for each problem's Hawking Functional
+
+hawking_functionals:
+  - id: H_RH
+    problem: riemann
+    domain: ℂ × ℝ⁺
+    codomain: ℂ
+    definition: |
+      H_RH(s, ε) = (ξ(s+ε) - ξ(s-ε)) / (2ε)
+    critical_limit: ε → 0
+    regular_behavior: Limit equals ξ'(s) for zeros on critical line
+    singular_behavior: Essential failure for hypothetical zeros off critical line
+    symmetry: H_RH(s, ε) = -H_RH(1-s, ε) (from functional equation)
+    
+  - id: H_NS
+    problem: navier-stokes
+    domain: "[0, T) for flow domain"
+    codomain: ℝ⁺ ∪ {∞}
+    definition: |
+      H_NS(t) = sup_{x ∈ ℝ³} ‖∇u(x,t)‖
+    critical_limit: t → T⁻
+    regular_behavior: Limit finite (global smooth solution)
+    singular_behavior: Diverges to ∞ (blow-up)
+    related_theorem: Beale-Kato-Majda criterion
+    
+  - id: H_PNP
+    problem: p-vs-np
+    domain: ℕ
+    codomain: ℝ
+    definition: |
+      H_PNP(n) = log(T_NP(n) / T_P(n))
+    critical_limit: n → ∞
+    regular_behavior: O(log n) growth (would mean P = NP)
+    singular_behavior: Ω(n) growth (would mean P ≠ NP)
+    barrier: Relativization creates essential indeterminacy
+    
+  - id: H_BSD
+    problem: bsd
+    domain: ℂ \ {1}
+    codomain: ℂ
+    definition: |
+      H_BSD(s) = L(E, s) / (s-1)^r
+    critical_limit: s → 1
+    regular_behavior: Finite non-zero limit = BSD constant
+    singular_behavior: 0 or ∞ (wrong rank)
+    constants_involved: regulator, Sha, Tamagawa numbers
+    
+  - id: H_Hodge
+    problem: hodge
+    domain: ℝ⁺
+    codomain: ℝ
+    definition: |
+      H_Hodge(ε) = ‖Δ_ε ω‖
+    critical_limit: ε → 0
+    regular_behavior: Limit exists (Hodge class is algebraic)
+    singular_behavior: Essential failure (non-algebraic Hodge class)
+    interpretation: Bridge between analytic and algebraic worlds
+    
+  - id: H_YM
+    problem: yang-mills
+    domain: ℝ⁺ (scale parameter)
+    codomain: ℝ
+    definition: |
+      H_YM(λ) = E_λ(A)
+    critical_limit: λ → 0
+    regular_behavior: Spectrum has gap Δ > 0
+    singular_behavior: Spectrum accumulates at 0
+    physics: Relates to confinement and asymptotic freedom

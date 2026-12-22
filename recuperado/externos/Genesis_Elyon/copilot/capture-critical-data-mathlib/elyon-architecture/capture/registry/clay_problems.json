@@ -1,0 +1,276 @@
+{
+  "$schema": "../schemas/clay.schema.json",
+  "version": "1.0.0",
+  "last_updated": "2026-01-11",
+  "source": {
+    "name": "Clay Mathematics Institute",
+    "url": "https://www.claymath.org/millennium-problems",
+    "trust_level": "B",
+    "capture_date": "2026-01-11"
+  },
+  "problems": [
+    {
+      "id": "riemann_hypothesis",
+      "name": "Riemann Hypothesis",
+      "official_url": "https://www.claymath.org/millennium-problems/riemann-hypothesis",
+      "prize_amount": 1000000,
+      "currency": "USD",
+      "statement": {
+        "informal": "The Riemann hypothesis asserts that all nontrivial zeros of the Riemann zeta function lie on the critical line Re(s) = 1/2.",
+        "formal_target": "Millennium/Riemann/Spec.lean",
+        "components": [
+          "Riemann zeta function ζ(s) defined for Re(s) > 1",
+          "Analytic continuation to entire complex plane except s = 1",
+          "Functional equation relating ζ(s) and ζ(1-s)",
+          "Zeros at negative even integers (trivial zeros)",
+          "All other (nontrivial) zeros lie on Re(s) = 1/2"
+        ]
+      },
+      "status": {
+        "solved": false,
+        "formalization_status": "partial",
+        "gaps": [
+          "Full analytic continuation not yet formalized in Lean",
+          "Functional equation partial",
+          "Critical line theorem not proven"
+        ]
+      },
+      "dependencies": {
+        "mathlib_modules": [
+          "Analysis.SpecialFunctions.Zeta",
+          "Analysis.Complex.Basic",
+          "Topology.Algebra.Infinite Sum"
+        ],
+        "external_formalizations": []
+      },
+      "acceptance_criteria": {
+        "description": "A proof must establish that all nontrivial zeros of the Riemann zeta function have real part equal to 1/2",
+        "formalization_requirement": true,
+        "peer_review_requirement": true,
+        "publication_requirement": true
+      }
+    },
+    {
+      "id": "p_vs_np",
+      "name": "P vs NP Problem",
+      "official_url": "https://www.claymath.org/millennium-problems/p-vs-np-problem",
+      "prize_amount": 1000000,
+      "currency": "USD",
+      "statement": {
+        "informal": "Is every problem whose solution can be quickly verified also quickly solvable? More formally, does P = NP?",
+        "formal_target": "Millennium/PvsNP/Spec.lean",
+        "components": [
+          "Definition of computational complexity classes P and NP",
+          "Definition of polynomial-time Turing machines",
+          "Definition of polynomial-time verifiers",
+          "Definition of polynomial-time reductions",
+          "Question: P = NP or P ≠ NP?"
+        ]
+      },
+      "status": {
+        "solved": false,
+        "formalization_status": "partial",
+        "gaps": [
+          "Full complexity theory infrastructure incomplete",
+          "Turing machine formalization partial",
+          "NP-completeness theory needs expansion"
+        ]
+      },
+      "dependencies": {
+        "mathlib_modules": [
+          "Computability.TuringMachine"
+        ],
+        "external_formalizations": [
+          "lean-complexity (if available)"
+        ]
+      },
+      "acceptance_criteria": {
+        "description": "A proof must either establish P = NP or P ≠ NP with rigorous definitions of both classes",
+        "formalization_requirement": true,
+        "peer_review_requirement": true,
+        "publication_requirement": true
+      }
+    },
+    {
+      "id": "navier_stokes",
+      "name": "Navier-Stokes Existence and Smoothness",
+      "official_url": "https://www.claymath.org/millennium-problems/navier-stokes-equation",
+      "prize_amount": 1000000,
+      "currency": "USD",
+      "statement": {
+        "informal": "Prove or provide a counterexample: In three space dimensions and time, given an initial velocity field, there exists a smooth and globally defined solution to the Navier-Stokes equations, or that smooth solutions can develop singularities in finite time.",
+        "formal_target": "Millennium/NavierStokes/Spec.lean",
+        "components": [
+          "Navier-Stokes equations in R³ × R",
+          "Initial conditions: smooth, divergence-free velocity field with finite kinetic energy",
+          "Question: Global smooth solution exists or singularity develops?"
+        ]
+      },
+      "status": {
+        "solved": false,
+        "formalization_status": "minimal",
+        "gaps": [
+          "PDE infrastructure very limited in Lean",
+          "Sobolev spaces need formalization",
+          "Energy methods need development",
+          "Essentially requires building PDE theory from scratch"
+        ]
+      },
+      "dependencies": {
+        "mathlib_modules": [
+          "Analysis.NormedSpace.Basic",
+          "Analysis.Calculus.Deriv",
+          "Topology.Instances.Real"
+        ],
+        "external_formalizations": []
+      },
+      "acceptance_criteria": {
+        "description": "Must establish either global existence and smoothness or construct a counterexample showing singularity formation",
+        "formalization_requirement": true,
+        "peer_review_requirement": true,
+        "publication_requirement": true
+      }
+    },
+    {
+      "id": "yang_mills",
+      "name": "Yang-Mills Existence and Mass Gap",
+      "official_url": "https://www.claymath.org/millennium-problems/yang-mills-and-mass-gap",
+      "prize_amount": 1000000,
+      "currency": "USD",
+      "statement": {
+        "informal": "Prove that for any compact simple gauge group G, a non-trivial quantum Yang-Mills theory exists on R⁴ and has a mass gap Δ > 0.",
+        "formal_target": "Millennium/YangMills/Spec.lean",
+        "components": [
+          "Yang-Mills gauge theory on R⁴",
+          "Quantum field theory framework",
+          "Mass gap: difference between vacuum and first excited state",
+          "Wightman axioms or equivalent formulation"
+        ]
+      },
+      "status": {
+        "solved": false,
+        "formalization_status": "none",
+        "gaps": [
+          "Quantum field theory not formalized in Lean",
+          "Gauge theory requires extensive infrastructure",
+          "Mathematical physics foundations needed",
+          "Long-term formalization project"
+        ]
+      },
+      "dependencies": {
+        "mathlib_modules": [],
+        "external_formalizations": []
+      },
+      "acceptance_criteria": {
+        "description": "Must establish quantum Yang-Mills theory exists and prove mass gap > 0",
+        "formalization_requirement": true,
+        "peer_review_requirement": true,
+        "publication_requirement": true
+      }
+    },
+    {
+      "id": "bsd_conjecture",
+      "name": "Birch and Swinnerton-Dyer Conjecture",
+      "official_url": "https://www.claymath.org/millennium-problems/birch-and-swinnerton-dyer-conjecture",
+      "prize_amount": 1000000,
+      "currency": "USD",
+      "statement": {
+        "informal": "The rank of the group of rational points on an elliptic curve equals the order of vanishing of the associated L-function at s = 1.",
+        "formal_target": "Millennium/BSD/Spec.lean",
+        "components": [
+          "Elliptic curve E over Q",
+          "L-function L(E, s)",
+          "Mordell-Weil group E(Q) and its rank",
+          "Order of vanishing of L(E, s) at s = 1",
+          "Equality: rank(E(Q)) = ord_{s=1}(L(E, s))"
+        ]
+      },
+      "status": {
+        "solved": false,
+        "formalization_status": "minimal",
+        "gaps": [
+          "Elliptic curve theory partial in mathlib",
+          "L-functions need formalization",
+          "Analytic number theory infrastructure needed"
+        ]
+      },
+      "dependencies": {
+        "mathlib_modules": [
+          "NumberTheory.EllipticCurve"
+        ],
+        "external_formalizations": []
+      },
+      "acceptance_criteria": {
+        "description": "Must prove the conjecture for all elliptic curves over Q",
+        "formalization_requirement": true,
+        "peer_review_requirement": true,
+        "publication_requirement": true
+      }
+    },
+    {
+      "id": "hodge_conjecture",
+      "name": "Hodge Conjecture",
+      "official_url": "https://www.claymath.org/millennium-problems/hodge-conjecture",
+      "prize_amount": 1000000,
+      "currency": "USD",
+      "statement": {
+        "informal": "On a projective nonsingular algebraic variety over C, any Hodge class is a rational linear combination of classes of algebraic cycles.",
+        "formal_target": "Millennium/Hodge/Spec.lean",
+        "components": [
+          "Projective nonsingular algebraic variety X over C",
+          "Hodge decomposition of cohomology",
+          "Hodge classes: classes in H^{2p}(X, Q) ∩ H^{p,p}(X)",
+          "Algebraic cycles and their cohomology classes",
+          "Claim: Every Hodge class is algebraic"
+        ]
+      },
+      "status": {
+        "solved": false,
+        "formalization_status": "none",
+        "gaps": [
+          "Algebraic geometry barely formalized in Lean",
+          "Hodge theory not formalized",
+          "Cohomology theory limited",
+          "Requires extensive algebraic geometry infrastructure"
+        ]
+      },
+      "dependencies": {
+        "mathlib_modules": [],
+        "external_formalizations": []
+      },
+      "acceptance_criteria": {
+        "description": "Must prove the conjecture for all projective nonsingular varieties over C",
+        "formalization_requirement": true,
+        "peer_review_requirement": true,
+        "publication_requirement": true
+      }
+    },
+    {
+      "id": "poincare_conjecture",
+      "name": "Poincaré Conjecture",
+      "official_url": "https://www.claymath.org/millennium-problems/poincare-conjecture",
+      "prize_amount": 1000000,
+      "currency": "USD",
+      "status": {
+        "solved": true,
+        "solver": "Grigori Perelman",
+        "solution_year": 2003,
+        "prize_status": "declined",
+        "formalization_status": "none",
+        "note": "Solved by Perelman using Ricci flow. Formalization extremely challenging due to geometric analysis complexity."
+      },
+      "statement": {
+        "informal": "Every simply connected, closed 3-manifold is homeomorphic to the 3-sphere.",
+        "formal_target": "Millennium/Poincare/Spec.lean (reference only)"
+      }
+    }
+  ],
+  "metadata": {
+    "total_problems": 7,
+    "solved": 1,
+    "unsolved": 6,
+    "formalized": 0,
+    "partially_formalized": 3,
+    "no_formalization": 3
+  }
+}

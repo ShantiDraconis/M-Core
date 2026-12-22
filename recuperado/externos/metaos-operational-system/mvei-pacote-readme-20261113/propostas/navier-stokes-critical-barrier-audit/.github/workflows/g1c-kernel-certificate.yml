@@ -1,0 +1,82 @@
+name: NS G1C kernel certificate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formal/millennium/lean/MillenniumAudit/G1Audit.lean'
+      - 'formal/millennium/lean/MillenniumAudit/G1C_AxiomAuditRun.lean'
+      - 'audit/multistate-proof-refutation-v1/classify_g1c_axioms.py'
+      - '.github/workflows/g1c-kernel-certificate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  g1c-kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Resolve dependencies
+        working-directory: formal/millennium/lean
+        run: lake update
+
+      - name: Compile G1C and capture axiom footprint
+        working-directory: formal/millennium/lean
+        run: |
+          set -euo pipefail
+          lake env lean MillenniumAudit/G1C_AxiomAuditRun.lean 2>&1 | tee G1C_AxiomAudit.generated.log
+          python ../../../audit/multistate-proof-refutation-v1/classify_g1c_axioms.py             G1C_AxiomAudit.generated.log             MillenniumAudit/G1Audit.lean             ../../../audit/multistate-proof-refutation-v1/G1C_FOOTPRINT.generated.json
+
+      - name: Enforce fail-closed G1C policy
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("audit/multistate-proof-refutation-v1/G1C_FOOTPRINT.generated.json")
+          d=json.loads(p.read_text())
+          assert d["status"]=="GREEN_GATE_ONLY", d
+          assert d["source_findings"]==[], d
+          assert not d["sorryAx_present"], d
+          for thm,row in d["theorems"].items():
+              assert row["unexpected"]==[], (thm,row)
+          print("G1C_KERNEL_GATE=GREEN")
+          PY
+
+      - name: Generate G1C certificate
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          base=Path("audit/multistate-proof-refutation-v1")
+          cert={
+            "schema":"ns.g1c.kernel.certificate.v1",
+            "repository":os.environ["GITHUB_REPOSITORY"],
+            "commit_sha":os.environ["GITHUB_SHA"],
+            "run_id":os.environ["GITHUB_RUN_ID"],
+            "workflow":os.environ["GITHUB_WORKFLOW"],
+            "g1c_kernel_gate":"GREEN",
+            "scientific_promotion":"NONE",
+            "terminal_open_math":"ActualNS_to_SignedGainCertificate",
+            "final_proof":False,
+            "final_root":None
+          }
+          (base/"G1C_CERTIFICATE.generated.json").write_text(json.dumps(cert,indent=2)+"\n")
+          PY
+
+      - name: Upload G1C certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: ns-g1c-kernel-certificate
+          path: |
+            formal/millennium/lean/G1C_AxiomAudit.generated.log
+            audit/multistate-proof-refutation-v1/G1C_FOOTPRINT.generated.json
+            audit/multistate-proof-refutation-v1/G1C_CERTIFICATE.generated.json
+          if-no-files-found: error

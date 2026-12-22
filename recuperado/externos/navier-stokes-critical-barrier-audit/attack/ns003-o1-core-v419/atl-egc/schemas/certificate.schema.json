@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ATL External Global Certificate",
+  "type": "object",
+  "required": [
+    "kind",
+    "problem",
+    "version",
+    "statementName",
+    "statementHash",
+    "axiomsUsed",
+    "policy",
+    "proofState",
+    "status",
+    "dependencies",
+    "barriers",
+    "computational",
+    "conditionalOn",
+    "provenance",
+    "firewall"
+  ],
+  "properties": {
+    "kind": {
+      "enum": [
+        "theorem",
+        "mined"
+      ]
+    },
+    "problem": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "statementName": {
+      "type": "string"
+    },
+    "statementHash": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "termHash": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "axiomsUsed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "policy": {
+      "enum": [
+        "constructive",
+        "classicalOk"
+      ]
+    },
+    "proofState": {
+      "enum": [
+        "skeleton",
+        "conditional",
+        "proved"
+      ]
+    },
+    "status": {
+      "enum": [
+        "proved",
+        "conditional",
+        "falsified",
+        "openMath",
+        "infraOnly"
+      ]
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "barriers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "computational": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "conditionalOn": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "provenance": {
+      "type": "string"
+    },
+    "firewall": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "passed",
+          "detail"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "detail": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    }
+  },
+  "additionalProperties": false
+}
