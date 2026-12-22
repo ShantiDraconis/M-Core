@@ -1,0 +1,164 @@
+{
+  "schema": "elyon.producer-targets.v1",
+  "targets": [
+    {
+      "id": "OM-PNP-TVCON",
+      "empty_type": "∀ payload : CNF, TotalVariableCoverageObligationNorm payload",
+      "minimal_inhabitant": "totalVariableCoverageObligationNorm : ∀ payload : CNF, TotalVariableCoverageObligationNorm payload",
+      "certified_inputs": [
+        "payload : CNF",
+        "MCore.Real.Claim7VariableCoverage coverageCore",
+        "normalized progress lemmas"
+      ],
+      "exact_producer": "MCore.Real.P02Lane4TotalVariableCoverageNorm.totalVariableCoverageObligationNorm",
+      "producer_type": "∀ payload : CNF, TotalVariableCoverageObligationNorm payload",
+      "state": "PRODUCER_GREEN",
+      "producer_commit": "d88ad767019a9e487833b0030ec67f5fc7b39b7d",
+      "producer_run": 36070282765,
+      "producer_path": "lean/MCore/Real/TotalVariableCoverageObligationNorm.lean"
+    },
+    {
+      "id": "OM-PNP-G21",
+      "empty_type": "G21Pointwise := ∀ candidate : PolyDTMCandidate, ∃ x : BitString, ¬ candidate.CorrectAt SATTarget x",
+      "minimal_inhabitant": "g21 : ∀ candidate : PolyDTMCandidate, ∃ x : BitString, ¬ candidate.CorrectAt SATTarget x",
+      "certified_inputs": [
+        "SATTarget := SATBits circuitBitEncoding",
+        "semanticDiagonalBits : PolyDTMCandidate -> BitString -> BitString",
+        "semanticDiagonalBits_valid",
+        "semanticDiagonalBits_length = 3",
+        "semanticDiagonalBits_flip",
+        "diagonal_witness_fails",
+        "failure_generator_iff_universal_failure",
+        "g21_pointwise_iff_p02_target"
+      ],
+      "exact_producer": "CONSTRUCT_GENUINE_DIAGONAL_FAMILY_OR_OTHER_LOWER_BOUND",
+      "producer_type": "F : ∀ M : PolyDTMCandidate, DiagonalCounterexampleWitness M",
+      "state": "CONSTRUCT_F",
+      "forbidden_shortcuts": [
+        "semantic fixed point assumption",
+        "literal fixed-point route (closed by falsification)",
+        "finite C12 evidence -> universal lower bound",
+        "CandidateCodingInterface without inhabitant",
+        "ApproximationBridge supplied as hypothesis"
+      ],
+      "exact_failed_line": "produce, for every M, canonical SAT bits whose SAT truth is opposite M's declared acceptance on those same bits; the certified two-constant semanticDiagonalBits route cannot universally self-close",
+      "prefix_certificate": {
+        "source_commit": "f29f5984a92d7681887801e50ec2b6143d9f7ee4",
+        "run_id": 35710913464,
+        "certificate_commit": "321a1ad6f0205eb2795939655ed802a9114de480",
+        "state": "GREEN_FROZEN_CERTIFIED_PREFIX"
+      },
+      "closed_routes": [
+        {
+          "route": "semanticDiagonalBits literal fixed point",
+          "state": "CLOSED_BY_FALSIFICATION",
+          "source_commit": "9d6dd9575a61782c70137abff348356f805bc654",
+          "theorem": "no_universal_literal_fixed_point",
+          "run_id": 35721311898,
+          "certificate_commit": "cb1e30ec759f6ccb6f9f813693164fb945a287cb"
+        }
+      ]
+    },
+    {
+      "id": "OM-PNP-FINAL-ROOT",
+      "empty_type": "FINAL_ROOT_STATEMENT",
+      "minimal_inhabitant": "final_root : FINAL_ROOT_STATEMENT",
+      "certified_inputs": [
+        "FinalExternalCertificate once inhabited"
+      ],
+      "exact_producer": "certificate_to_final_root",
+      "producer_type": "FinalExternalCertificate -> FINAL_ROOT_STATEMENT",
+      "state": "BLOCKED_BY_UPSTREAM_INHABITANT"
+    },
+    {
+      "id": "OM-RH-LIMIT-CLOSURE",
+      "empty_type": "VanishingUpperBound D rho",
+      "minimal_inhabitant": "h : VanishingUpperBound D rho for each concrete generator rho",
+      "certified_inputs": [
+        "DN nonnegativity",
+        "DNToZero_of_vanishingUpperBound",
+        "DNLimit_eq_zero_of_vanishingUpperBound",
+        "canonical hard base SHA 5c66f8dca03834f24a61a9b1219e7af9d4892dd6"
+      ],
+      "exact_producer": "Construct eps : Nat -> Real with 0 <= eps N, DN rho N <= eps N, and eps -> 0 from unconditional BCF/zero-residue control; package the four fields of VanishingUpperBound",
+      "producer_type": "ConcreteBCFZeroResidueControl D rho -> VanishingUpperBound D rho",
+      "state": "CONSTRUCT_F",
+      "producer_path": "ShantiDraconis/m-core-riemann@5c66f8dca03834f24a61a9b1219e7af9d4892dd6:lean/MCore/RH/NB/QuantitativeUpperBound.lean"
+    },
+    {
+      "id": "OM-NS-GLOBAL-CLOSURE",
+      "empty_type": "StrictSignedDepletionProducer / genuine G1 route",
+      "minimal_inhabitant": "producer deriving the required depletion estimate from ActualNS",
+      "certified_inputs": [
+        "NS formal frontier",
+        "fixed-delta no-go as negative evidence"
+      ],
+      "exact_producer": "CONSTRUCT_F",
+      "producer_type": "ActualNSCertifiedInputs -> StrictSignedDepletionProducer",
+      "state": "CONSTRUCT_F"
+    },
+    {
+      "id": "OM-HODGE-ALGEBRAICITY-SURJECTIVITY",
+      "empty_type": "H01MinimalForwardPayload G M X p α",
+      "minimal_inhabitant": "P : H01MinimalForwardPayload G M X p α for each smooth-projective rational Hodge class input",
+      "certified_inputs": [
+        "CycleSpanAdapter A",
+        "R1DescentPointContract interface",
+        "R2PointProductionContract interface",
+        "R3VariationalAlgebraicityPayload interface"
+      ],
+      "exact_producer": "For each hX,hα construct S : SpreadData, D : R1DescentPointContract S, r2 : R2PointProductionContract M S D, and r3 : R3VariationalAlgebraicityPayload M S; package as H01MinimalForwardPayload.run",
+      "producer_type": "(hX,hα) -> Σ S, Σ D, H01LocalForwardPayload M S D",
+      "state": "CONSTRUCT_F",
+      "producer_path": "ShantiDraconis/m-core-hodge@42eaf7d4d639871f82eceb121ee525a6c4f30d84:lean/MCore/BackwardAudit/H01MinimalForwardPayload.lean"
+    },
+    {
+      "id": "OM-YM-UNIFORM-CONTINUUM-GAP",
+      "empty_type": "uniform continuum mass-gap witness",
+      "minimal_inhabitant": "regulator-uniform gap witness surviving continuum limit",
+      "certified_inputs": [
+        "YM fixed-cutoff frontier",
+        "generic N/C/B closure interfaces"
+      ],
+      "exact_producer": "CONSTRUCT_F",
+      "producer_type": "CertifiedYMRegulatorData -> UniformContinuumGapWitness",
+      "state": "CONSTRUCT_F"
+    },
+    {
+      "id": "OM-BSD-NORMALIZATION-BRIDGE",
+      "empty_type": "BSD normalization bridge",
+      "minimal_inhabitant": "normalization witness connecting formal leading-term data to endpoint",
+      "certified_inputs": [
+        "BSD leading-term formal infrastructure"
+      ],
+      "exact_producer": "CONSTRUCT_F",
+      "producer_type": "CertifiedBSDLeadingTermData -> BSDNormalizationWitness",
+      "state": "CONSTRUCT_F"
+    },
+    {
+      "id": "OM-BEAL-TERMINAL-BRIDGE",
+      "empty_type": "common-prime terminal witness",
+      "minimal_inhabitant": "witness closing the common-prime endpoint",
+      "certified_inputs": [
+        "Beal GCD/discrete-boundary frontier"
+      ],
+      "exact_producer": "CONSTRUCT_F",
+      "producer_type": "CertifiedBealBoundaryData -> CommonPrimeEndpointWitness",
+      "state": "CONSTRUCT_F"
+    },
+    {
+      "id": "OM-PNP-MATERIAL-ORIENTATION",
+      "empty_type": "MaterialOrientation P NP",
+      "minimal_inhabitant": "MaterialOrientation.equality alg transfer OR MaterialOrientation.separation w",
+      "certified_inputs": [
+        "StartClosed P NP downstream closure theorem",
+        "PolySATCertificate / SATCompletenessTransfer interface",
+        "LowerBoundWitness interface"
+      ],
+      "exact_producer": "Either construct (alg : PolySATCertificate SATInstance SAT, transfer : SATCompletenessTransfer P NP SAT) and apply MaterialOrientation.equality, or construct (w : LowerBoundWitness P NP) and apply MaterialOrientation.separation",
+      "producer_type": "(Σ SATInstance SAT, PolySATCertificate SATInstance SAT × SATCompletenessTransfer P NP SAT) ⊕ LowerBoundWitness P NP -> MaterialOrientation P NP",
+      "state": "CONSTRUCT_F",
+      "producer_path": "ShantiDraconis/m-core-p-vs-np@969408f2d84121667319da04680893dd2978e9a6:lean/MCore/BackwardAudit/MaterialOrientationKernel.lean"
+    }
+  ]
+}
