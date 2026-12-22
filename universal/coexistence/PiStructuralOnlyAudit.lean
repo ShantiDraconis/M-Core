@@ -1,0 +1,9 @@
+import PiStructural
+#print axioms ShantiCoexistence.PiStructural.prefix_interval
+#print axioms ShantiCoexistence.PiStructural.residual_zero_iff
+#print axioms ShantiCoexistence.PiStructural.residual_difference
+#print axioms ShantiCoexistence.PiStructural.interval_composition
+#print axioms ShantiCoexistence.PiStructural.count_complement
+#print axioms ShantiCoexistence.PiStructural.count_append
+#print axioms ShantiCoexistence.PiStructural.balanced_pair
+#print axioms ShantiCoexistence.PiStructural.even_length_reconvergence

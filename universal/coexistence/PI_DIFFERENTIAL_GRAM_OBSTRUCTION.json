@@ -1,0 +1,90 @@
+{
+  "scope": "finite decimal recurrence matrices; mathematical proof in text, not Lean certified",
+  "source": {
+    "path": "universal/coexistence/PiDifferential.lean",
+    "blob": "7832fc5e01bcf33f6821d3b9d37cfaca00f59a14",
+    "commit": "202c266f7e6f3727dc3e59f5b24b05e8660c3901"
+  },
+  "historical_routes": [
+    "Audit/RH_INTERNAL_GRAM_BOUND.json",
+    "Audit/RH_SU219_COMPLETE_CHAIN.json"
+  ],
+  "results": [
+    {
+      "id": "DR06-07",
+      "statement": "For real D, G=D^T D is positive semidefinite and ker G=ker D.",
+      "proof": "v^T Gv=(Dv)^T(Dv)=sum_i (Dv)_i^2. Gv=0 implies each square is zero; Dv=0 implies Gv=0.",
+      "status": "TEXT_PROOF_KERNEL_PENDING"
+    },
+    {
+      "id": "DR14",
+      "statement": "Complementing all digits sends D to -D and preserves G.",
+      "proof": "(9-M_{i+1,j})-(9-M_{i,j})=-D_{ij}; products of two negated factors are unchanged.",
+      "status": "TEXT_PROOF_KERNEL_PENDING"
+    },
+    {
+      "id": "DR15",
+      "statement": "Appending a continuation row adds a positive semidefinite rank-at-most-one matrix to G.",
+      "proof": "New difference row d gives G_new=G_old+d^T d. The quadratic form increment is (dv)^2.",
+      "status": "TEXT_PROOF_KERNEL_PENDING"
+    },
+    {
+      "id": "DR11-UNIFORM-COUNTEREXAMPLE",
+      "statement": "No dimension-independent positive coercivity constant on the orthogonal complement of the kernel holds for all decimal recurrence matrices.",
+      "proof": "For m>=2 take M=I_m, a binary continuation matrix realizable after each occurrence of digit 9 in the concatenation 9 e_1 9 e_2 ... 9 e_m. D is path incidence with rows e_{i+1}-e_i. Its kernel is constant vectors. Set v_i=2i-(m-1), i=0,...,m-1, so sum v_i=0, ||Dv||²=4(m-1), ||v||²=m(m²-1)/3. Ratio=12/[m(m+1)] tends to zero. Thus any proposed uniform positive lower bound fails for some m. This does not refute coercivity for fixed dimension or any genuine terminal conjecture.",
+      "status": "TEXT_COUNTEREXAMPLE_KERNEL_PENDING"
+    }
+  ],
+  "execution": {
+    "engine": "Python exact integers and fractions, local execution",
+    "gram_quadratic_checks": 18225,
+    "complement_checks": 729,
+    "matrices": "all 3x2 matrices with entries 0,1,2; vectors in {-2,-1,0,1,2}²",
+    "rayleigh_samples": [
+      {
+        "m": 2,
+        "numerator": 12,
+        "denominator": 6
+      },
+      {
+        "m": 4,
+        "numerator": 12,
+        "denominator": 20
+      },
+      {
+        "m": 8,
+        "numerator": 12,
+        "denominator": 72
+      },
+      {
+        "m": 16,
+        "numerator": 12,
+        "denominator": 272
+      },
+      {
+        "m": 32,
+        "numerator": 12,
+        "denominator": 1056
+      },
+      {
+        "m": 64,
+        "numerator": 12,
+        "denominator": 4160
+      },
+      {
+        "m": 128,
+        "numerator": 12,
+        "denominator": 16512
+      }
+    ],
+    "result": "PASS",
+    "qualification": "finite checks support implementation, not substitutes for universal proofs"
+  },
+  "toolchain": {
+    "status": "RAILWAY_MINIMAL_GATE_PASS_REPORTED",
+    "local_lean": "NOT_FOUND",
+    "github_dns": "FAILED"
+  },
+  "terminal_discharged": 0,
+  "OPEN_MATH": true
+}
