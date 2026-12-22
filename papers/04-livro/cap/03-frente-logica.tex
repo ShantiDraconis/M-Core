@@ -1,0 +1,101 @@
+\chapter{Frente A: o ataque lógico}
+\label{cap:frente-logica}
+
+A frente lógica trata cada problema pela forma das implicações, não por cálculo ou estimativa
+numérica. Os instrumentos são quatro: equivalência entre enunciados, redução a elos menores,
+prova por contradição a partir de hipóteses já no kernel e transferência de um enunciado a outro.
+Este capítulo descreve os instrumentos e as garantias que o kernel dá; as Partes~II a VIII
+aplicam-nos problema a problema.
+
+\section{O grafo de declarações e a ausência de ciclos}
+
+Em Lean, uma declaração só pode usar declarações anteriores; o grafo de dependências é acíclico
+por construção. Isso permite a regra do titular de que partes de um problema podem fechar partes
+de outro: o kernel recusa qualquer uso circular, e a ordem de importação dos módulos é a
+ordenação topológica. O script \F{atk-kernel/scripts/ChainGraph.lean} extrai as cadeias de elos e
+grava \F{registro/CHAIN_GRAPH.json}; a lista de elos abertos lida por ele está em
+\D{ATK.ObligationChains.elosAbertos}.
+
+\section{Equivalência: mudar a forma sem mudar o problema}
+
+Uma equivalência $P\iff Q$ verificada no kernel não resolve $P$, mas troca o alvo por outro de
+forma possivelmente mais tratável. Exemplos centrais no repositório:
+\begin{itemize}
+\item $\RH\iff\inf_N D_N=0$ (\D{ATK.NecessidadeRH.rh_iff_iInf_DN}), interno, sem prova externa;
+\item $\RH\iff$ não há zero fora da linha (\D{ATK.ForaDaLinha.riemann_iff_vazio});
+\item Beal $\iff$ o residual de descida (\D{ATK.BealCompleto.beal_incondicional}), sem pontes;
+\item Beal $\iff\forall B$, a caixa $B$ está limpa (\D{ATK.UnifiedObligations.beal_iff_caixas});
+\item NS fiel $\iff$ enunciado (A) do Clay no modelo genuíno (\D{ATK.EnunciadosOficiais.ns_iff_clay}).
+\end{itemize}
+O ganho é medido pela forma lógica do novo alvo (Capítulo~\ref{cap:frente-independencia}): a
+forma ``todas as caixas finitas'' de Beal é $\Pi^0_1$ com matriz decidível caixa a caixa; a forma
+$\inf_N D_N=0$ de RH é uma afirmação sobre um limite real, que o kernel já sabe existir
+(\D{ATK.RiemannConcrete.DN_tendsto_iInf}).
+
+\section{Redução: o que falta, na forma mais fina}
+
+A redução escreve o problema como conjunção de elos, separando o que é teorema publicado ainda
+não formalizado (``ponte'') do que é matemática nova (``produtor''). Em
+\F{atk-kernel/ATK/FinalRoot.lean}:
+
+\begin{teorema}
+\leannames{\D{ATK.FinalRoot.raiz_de_produtores}}
+As pontes restantes (\D{ATK.FinalRoot.PontesRestantes}: Fermat--Wiles, Darmon--Merel,
+critério de Leray/Beale--Kato--Majda, Cook--Levin, casos de Lefschetz, Gross--Zagier--Kolyvagin,
+reconstrução de Osterwalder--Schrader) junto com os produtores
+(\D{ATK.FinalRoot.Produtores}) implicam os sete enunciados parametrizados.
+\end{teorema}
+
+\begin{teorema}[Sem atalho]
+\leannames{\D{ATK.FinalRoot.produtores_fieis_de_raiz}}
+A raiz implica os dois produtores fiéis (nenhum zero fora da linha; o residual final de Beal)
+\emph{sem nenhuma ponte}. Logo não existe caminho para a raiz que evite a parte aberta.
+\end{teorema}
+
+As pontes entram sempre como hipóteses explícitas, nunca como \texttt{axiom}. Isso mantém a
+auditoria de axiomas limpa e torna visível, no tipo de cada teorema, o que ele pressupõe.
+
+\section{Contradição e conflito}
+
+A prova por contradição a partir de hipóteses já no kernel é organizada pelo operador de conflito
+do Capítulo~\ref{cap:fde}: duas rotas, uma para $P$ e outra para $\neg P$, produzem o teorema
+$\neg(H_1\wedge H_2)$. Exemplo concreto, \D{ATK.Coexistence.O1_exclui_margem}: a cota uniforme
+$D_N\le K/\log(N+2)$ e uma margem $D_N\ge\varepsilon>0$ não valem juntas, porque a primeira
+implica RH e a segunda implica $\neg\RH$.
+
+O mesmo esquema dá as refutações condicionais: com a ponte RH.2 (Edrei), um menor negativo da
+matriz de Toeplitz dos coeficientes de $\Xi$ refuta RH (\D{ATK.ObligationChains.nao_rh_de_menor});
+qualquer um dos sete refutado torna incompatíveis as hipóteses do fechamento condicional
+(\D{ATK.EnunciadosOficiais.sete_refutado}).
+
+\section{Transferência}
+
+\D{ATK.Coexistence.Conflict.transfer} transporta um conflito por uma equivalência $P\iff Q$.
+Entre problemas, a transferência efetivamente usada no repositório é a de Beal a partir de
+Fermat: os casos $n=3$ e $n=4$ do último teorema de Fermat, provados na Mathlib, fecham Beal
+para todas as bases sempre que $3$ ou $4$ divide os três expoentes
+(\D{ATK.BealUniforme.beal_familia}). A transferência modelo-teórica (ultraprodutos,
+hiper-reais da Mathlib, princípio de transferência) está registrada como direção de trabalho da
+tarefa O1--O8 e ainda não tem módulo no ramo principal.
+
+\section{O que a lógica sozinha não faz: dependência do modelo}
+
+Um enunciado sobre um modelo paramétrico não diz nada sobre o objeto real enquanto o modelo não
+estiver ligado a ele. O kernel registra isso com teoremas, não com advertências:
+
+\begin{teorema}
+\leannames{\D{ATK.FinalRoot.ns_depende_do_modelo}, \D{ATK.FinalRoot.pnp_depende_do_modelo}}
+O enunciado paramétrico de Navier--Stokes é verdadeiro num modelo e falso noutro; o mesmo vale
+para $P\ne NP$ paramétrico.
+\end{teorema}
+
+Por isso o projeto substituiu os modelos paramétricos por enunciados fiéis
+(Tabela~\ref{tab:sete}): RH, P vs NP, NS, YM na forma OS, BSD e Beal estão escritos sobre os
+objetos genuínos da Mathlib ou de construções do próprio kernel.
+
+\section{A montagem final}
+
+Quando cada elo fechar, \D{ATK.ObligationChains.testemunhaFinalRoot} monta a testemunha clássica
+com lado literal \texttt{prova} nas sete linhas; o tipo já é verificado hoje. Do lado condicional,
+\D{ATK.EnunciadosOficiais.sete_condicional} dá os sete enunciados a partir das lacunas reais e das
+construções de Hodge. Nenhuma das duas montagens tem hoje todos os argumentos.

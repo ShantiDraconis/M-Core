@@ -1,0 +1,91 @@
+\chapter*{Prefácio: como ler este livro}
+\addcontentsline{toc}{chapter}{Prefácio: como ler este livro}
+
+Este livro reúne, num só texto, tudo o que o repositório M-Core contém sobre os sete problemas
+tratados no projeto: a hipótese de Riemann (RH), P versus NP, Navier--Stokes (NS), Yang--Mills
+(YM), Birch e Swinnerton-Dyer (BSD), a conjectura de Hodge e a conjectura de Beal. Para cada
+problema há uma parte; dentro de cada parte, um capítulo por frente de ataque. O livro não
+acrescenta afirmações ao repositório: ele organiza e explica as que já estão no código Lean, e
+marca como lacuna tudo o que falta.
+
+\section*{A regra que governa o texto}
+
+\statusbox{\textbf{Nenhuma afirmação de solução clássica sem certificado do kernel.} Um problema
+só é dado como resolvido quando existe, no ramo principal, um termo Lean de $P$ ou de $\neg P$ para
+o enunciado fiel $P$, aceito pelo kernel com os três axiomas padrão (\D{propext},
+\D{Classical.choice}, \D{Quot.sound}) e sem \D{sorryAx}. Na data deste rascunho isso não ocorre
+para nenhum dos sete: \D{MCore.Terminal.nenhuma_fechada} certifica que nenhuma obrigação terminal
+está em \st{CLOSED_MATH}, e o alvo clássico \D{MCore.Terminal.FINAL_ROOT_CLASSICAL} está em
+$0/7$.}
+
+O titular do projeto decidiu, em 22/12/2026, manter duas frentes em paralelo: a frente lógica,
+que procura um certificado clássico de cada $w_i$ por redução, contradição e transferência; e a
+frente da classe lógica e da independência, que estuda a forma lógica de cada enunciado e o que
+uma prova de independência exigiria. Este livro trata as duas, e mais duas frentes já existentes
+no repositório: a convergência (com a camada paraconsistente FDE) e as refutações de variantes.
+
+\section*{As quatro frentes}
+
+\begin{description}[leftmargin=1.2em]
+\item[Frente A, lógica.] Equivalências e reduções entre enunciados (cadeias de implicação no
+grafo de declarações, sem ciclo), prova por contradição a partir de hipóteses já no kernel,
+transferência de um enunciado a outro por equivalência. Capítulo~\ref{cap:frente-logica}.
+\item[Frente B, classe lógica e independência.] Onde cada enunciado se situa na hierarquia
+aritmética; o que a independência de um enunciado $\Pi^0_1$ implicaria (que ele é verdadeiro);
+o limite imposto pelo segundo teorema de incompletude. Capítulo~\ref{cap:frente-independencia}.
+\item[Frente C, convergência e FDE.] Convergência provada (\D{Filter.Tendsto} aceito pelo
+kernel), convergência observada (estado \st{CONVERGING}, que nunca fecha) e o fechamento na
+semântica de quatro valores (estado \st{CLOSED_FDE}). Capítulos~\ref{cap:fde}
+e~\ref{cap:convergencia}.
+\item[Frente D, refutações.] Variantes fortalecidas de elos abertos, refutadas no kernel; cada
+refutação diz que informação uma prova futura não pode dispensar.
+\end{description}
+
+\section*{Como cada afirmação é marcada}
+
+Cada declaração Lean citada aparece em fonte monoespaçada, com o nome completo, por exemplo
+\D{ATK.NecessidadeRH.rh_iff_iInf_DN}. O Apêndice~\ref{ap:declaracoes} é gerado
+automaticamente a partir do texto: para cada nome citado, o gerador localiza o arquivo e a
+linha no commit indicado na capa, e registra a saída de \texttt{\#print axioms} obtida num
+\texttt{lake build} local (Lean~4.35.0, Mathlib \texttt{56a0058}). O estado de cada declaração
+segue o vocabulário do projeto:
+
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Estado & Significado neste livro\\
+\midrule
+\st{VERIFIED} & teorema aceito pelo kernel no build local, axiomas $\subseteq$ os três padrão\\
+\st{REFUTED} & a negação de um enunciado foi provada no kernel\\
+\st{PROOF_REQUIRED} & enunciado fiel escrito; falta prova ou refutação\\
+\st{WITNESS_REQUIRED} & falta construir um objeto (construção, parâmetro, testemunha)\\
+\st{PARAMETER_UNRESOLVED} & o enunciado depende de um parâmetro ainda não fixado\\
+\st{VERIFICATION_REQUIRED} & existe no código, mas o build local não o confirmou\\
+\st{OPEN_MATH} & problema aberto na literatura, sem rota interna em curso\\
+\st{CONVERGING} & convergência observada numericamente; nunca fecha\\
+\st{CLOSED_FDE} & fechamento na camada de quatro valores; não decide o enunciado clássico\\
+\st{CLOSED_MATH} & certificado clássico do kernel; não ocorre neste livro\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Um teorema condicional (com hipóteses explícitas) pode estar em \st{VERIFIED}: o que o kernel
+aceita é a implicação, não as hipóteses. O texto sempre diz quais são as hipóteses.
+
+Resultados de lógica matemática que ainda não estão no kernel (por exemplo, o segundo teorema de
+incompletude) aparecem como \emph{Metateorema (fora do kernel)}, com a referência publicada e a
+obrigação de formalização correspondente. Eles orientam o trabalho; não fecham nada.
+
+\section*{Relação com os artigos I--III}
+
+Três artigos curtos, em inglês, já estão em \F{papers/pdf/}: \emph{FINAL\_ROOT} (9~pp.),
+\emph{Veritas} (9~pp.) e \emph{Critérios de RH} (5~pp.). Este livro não os repete: quando um
+assunto já está lá com mais detalhe (a prova dos dois sentidos do critério de
+Nyman--Beurling--Báez-Duarte, o reticulado de nove valores do Veritas), o texto resume e remete.
+
+\section*{O que este rascunho ainda não contém}
+
+O trabalho em curso na frente lógica e na frente de independência (a tarefa ``O1--O8 por
+convergência'') ainda não chegou ao ramo principal. Os capítulos correspondentes registram o que
+o kernel já tem e listam as obrigações exatas; serão atualizados quando os novos módulos forem
+mesclados.

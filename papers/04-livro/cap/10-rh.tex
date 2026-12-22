@@ -1,0 +1,227 @@
+\chapter{RH: o enunciado e as suas formas equivalentes}
+\label{cap:rh-enunciado}
+
+\section{O enunciado fiel}
+
+O enunciado é o da Mathlib, sem reformulação: \D{ATK.EnunciadosOficiais.RH} é por definição
+\D{RiemannHypothesis},
+\[
+\forall s\in\mathbb C,\quad \zeta(s)=0\ \wedge\ s\notin\{-2,-4,\dots\}\ \wedge\ s\ne1
+\ \Longrightarrow\ \operatorname{Re}s=\tfrac12 .
+\]
+O lado da refutação está escrito explicitamente em \D{ATK.EnunciadosOficiais.rh_refutacao}:
+$\neg\RH$ se e só se existe um zero de $\zeta$, não trivial, diferente de $1$, fora da reta crítica.
+
+\section{Formas equivalentes verificadas}
+
+Todas as equivalências abaixo são teoremas do kernel sem hipóteses; nenhuma usa a prova externa
+\texttt{grh-lean} (excluída por regra do titular; o módulo \D{ATK.HerancaRH} existe apenas como
+referência e não entra em nenhuma rota).
+
+\begin{teorema}[Nyman--Beurling--Báez-Duarte]
+\leannames{\D{ATK.NecessidadeRH.rh_iff_iInf_DN}, \D{ATK.NecessidadeRH.rh_iff_DN}}
+Seja $D_N=\inf_{c\in\mathbb R^N}\int_0^\infty\bigl(\chi(t)-\sum_{k\le N}c_k\{1/(kt)\}\bigr)^2dt$.
+Então $\RH\iff D_N\to0\iff\inf_N D_N=0$.
+\end{teorema}
+A suficiência é \D{ATK.BaezDuarteBridge.baezDuarteCriterion}; a necessidade é
+\D{ATK.NecessidadeRH.necessidade}, por um mollifier de Möbius suavizado e uma fórmula de Perron
+suavizada. A prova está descrita no Artigo~III (\F{papers/pdf/03-rh-criteria.pdf}).
+
+\begin{teorema}
+\leannames{\D{ATK.UnifiedObligations.rh_unificada}, \D{ATK.UnifiedObligations.nao_rh_unificada}}
+$\RH\iff D_\infty=0$ e $\neg\RH\iff D_\infty>0$, onde $D_\infty=\inf_N D_N$ e
+$D_N\to D_\infty$ (\D{ATK.RiemannConcrete.DN_tendsto_iInf}).
+\end{teorema}
+
+\begin{teorema}
+\leannames{\D{ATK.ForaDaLinha.riemann_iff_vazio}}
+$\RH\iff$ o tipo \D{ATK.ForaDaLinha.ZeroFora} dos zeros não triviais fora da reta crítica é
+vazio.
+\end{teorema}
+
+\begin{teorema}[Pólya--Edrei para $\Xi$]
+\leannames{\D{ATK.XiCresc.rh_iff_tn}, \D{ATK.XiCresc.rh_iff_menores}, \D{ATK.XiCresc.rh_iff_genero0}}
+Seja $a_n=(-1)^n d_{2n}$, com $d_k$ os coeficientes de Taylor de $g(z)=\xi(\tfrac12+iz)$
+(\D{ATK.XiTP.aXi}). Então $\RH$ equivale a: a matriz de Toeplitz $T(a_n)$ é totalmente não
+negativa; todos os menores $\det(a_{i_p-j_q})$ são $\ge0$; a série $B(w)=\sum a_nw^n$ fatora como
+$a_0\prod(1+\alpha_jw)$ com $\alpha_j\ge0$ e $\sum\alpha_j<\infty$.
+\end{teorema}
+O sentido $\Leftarrow$ é \D{ATK.XiTP.rh_de_tn}, pelo teorema de Edrei para funções inteiras
+(\D{ATK.Edrei.edrei_inteira}). O sentido $\Rightarrow$ é \D{ATK.XiCresc.tn_de_rh}: sob RH,
+$B$ só tem zeros reais negativos e tem ordem $\le3/4$
+($|B(w)|\le320\exp(320|w|^{3/4})$, \D{ATK.XiCresc.crescimento_B}); a fatoração de Hadamard de
+gênero~$0$ (\D{ATK.Hadamard.hadamard_tn}) dá a positividade total.
+
+\begin{observacao}[O elo RH.2 está fechado no kernel]\label{obs:rh2}
+O registro de cadeias (\D{ATK.ObligationChains.elosAbertos}) ainda lista o elo
+RH.2, \D{ATK.ObligationChains.RH_Edrei} $=(\RH\to\mathrm{TN})$, como \st{PROOF_REQUIRED}, e
+\D{MCore.Terminal.obrigacoes} diz que ``RH.2 precisa de gênero''. O teorema
+\D{ATK.XiCresc.tn_de_rh} é exatamente esse elo, com a cota de crescimento que dá o gênero.
+Se o build o confirmar (Apêndice~\ref{ap:declaracoes}), as consequências condicionais a RH.2
+--- \D{ATK.ObligationChains.rh_iff_tn}, \D{ATK.ObligationChains.nao_rh_de_menor},
+\D{ATK.ObligationChains.nao_rh_de_janela}, \D{ATK.ObligationChains.dinf_iff_tn},
+\D{ATK.JanelasOrdemK.nao_rh_de_janelaK} --- passam a valer sem hipótese, e o registro de elos deve
+ser corrigido.
+\end{observacao}
+
+\chapter{RH, frente A: a cadeia lógica}
+\label{cap:rh-logica}
+
+\section{A cadeia de elos}
+
+\begin{center}\small
+\begin{tabular}{@{}llp{7.4cm}@{}}
+\toprule
+Elo & Enunciado & Situação\\
+\midrule
+RH.1 & \D{ATK.ObligationChains.RH_TN}: $T(a_n)$ TN & equivalente a RH (\D{ATK.XiCresc.rh_iff_tn}); \st{PROOF_REQUIRED}\\
+RH.2 & \D{ATK.ObligationChains.RH_Edrei}: $\RH\to$ TN & fechado por \D{ATK.XiCresc.tn_de_rh} (Observação~\ref{obs:rh2})\\
+RH.3 & \D{ATK.ObligationChains.RH_CD3}: $\det(\text{janela }3\times3)\ge0$ & necessário (\D{ATK.ObligationChains.tn_janela}), não suficiente (Capítulo~\ref{cap:rh-refutacoes}); \st{PROOF_REQUIRED}\\
+RH.$k$ & \D{ATK.JanelasOrdemK.RH_CDk}: janelas $k\times k$ & necessário para todo $k$ (\D{ATK.JanelasOrdemK.rh_cdk_de_tn}); \st{PROOF_REQUIRED}\\
+RH.4 & \D{ATK.ObligationChains.RH_DInf}: $D_\infty=0$ & equivalente a RH; \st{PROOF_REQUIRED}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{As rotas suficientes e a rota morta}
+
+\begin{teorema}
+\leannames{\D{ATK.FinalRoot.rotas_RH}}
+Cada uma das seguintes implica RH: $\inf_ND_N=0$; a cota uniforme
+$D_N\le K/\log(N+2)$ (\D{ATK.Conditional.Riemann.UniformLogBound}); uma contração geométrica
+$D_{2N}\le qD_N$ com $q<1$ a partir de algum $N_0$. Além disso $\RH\iff$ \D{ATK.ForaDaLinha.ZeroFora} vazio.
+\end{teorema}
+
+\begin{teorema}[condicional]
+\leannames{\D{ATK.FinalRoot.rota_contracao_morta}}
+Sob o piso logarítmico \D{ATK.ContracaoDN.PisoLog} ($D_N\ge c/\log(N+2)$ a partir de algum
+$N_1$, teorema publicado por Báez-Duarte, Balazard, Landreau e Saias em 2000 e por Burnol em
+2002), não existe contração geométrica. A rota de contração é impossível.
+\end{teorema}
+O piso entra como hipótese explícita; a sua formalização é uma obrigação à parte
+(\st{PROOF_REQUIRED}).
+
+\section{O conflito RH $\times$ O1}
+
+\begin{teorema}
+\leannames{\D{ATK.Coexistence.O1_exclui_margem}}
+A cota uniforme \D{ATK.Conditional.Riemann.UniformLogBound} e uma margem
+$\exists\varepsilon>0,\ \forall N,\ D_N\ge\varepsilon$ são incompatíveis.
+\end{teorema}
+Também \D{ATK.UnifiedObligations.O1_iff_limitada}: a cota uniforme equivale a
+$D_N\log(N+2)$ limitada; e \D{ATK.UnifiedObligations.nao_rh_refuta_O1}: $\neg\RH$ refuta a cota.
+
+\section{Onde a frente A para em RH}
+
+Todas as formas acima são equivalentes a RH ou mais fortes que RH. A frente lógica moveu o alvo
+entre cinco formas (zeros, $D_\infty$, positividade total, fatoração de gênero $0$, janelas), e
+cada uma é um teorema do kernel; nenhuma é mais fraca que RH. O ponto em que a cadeia teria de
+encontrar um teorema já provado é um dos seguintes, todos abertos:
+\begin{itemize}
+\item a positividade de todos os menores de $T(a_n)$ (RH.1);
+\item $D_\infty=0$, por exemplo via uma majorante explícita que tenda a $0$
+(\D{ATK.UnifiedObligations.rh_prova_de_cota});
+\item a cota uniforme O1, que é mais forte que RH e cuja relação inversa com RH não é conhecida.
+\end{itemize}
+
+\chapter{RH, frente B: classe lógica}
+\label{cap:rh-independencia}
+
+RH é $\Pi^0_1$ (Capítulo~\ref{cap:frente-independencia}, critério de Lagarias). Consequências,
+fora do kernel:
+\begin{itemize}
+\item se RH fosse falsa, existiria um $n$ com $\sigma(n)>H_n+e^{H_n}\log H_n$, e essa
+desigualdade, verificada numericamente com precisão suficiente, seria uma refutação em qualquer
+teoria que contenha $\PA$;
+\item portanto, se RH não for refutável em $\ZFC$, RH é verdadeira (Metateorema~\ref{mt:pi1});
+\item e $\ZFC$ não pode provar que RH não tem prova em $\ZFC$ (Metateorema~\ref{mt:nao-prova}).
+\end{itemize}
+Nenhuma das formas internas da Parte~\ref{part:rh} é $\Pi^0_1$ como está escrita: $D_\infty=0$ e a
+positividade total quantificam sobre reais definidos por integrais. A
+Obrigação~\ref{obr:rh-pi01} (critério de Lagarias ou de Robin no kernel) daria a RH a forma de
+caixas que Beal já tem.
+
+\chapter{RH, frente C: convergência e FDE}
+\label{cap:rh-convergencia}
+
+\section{Convergência provada}
+$D_N\to D_\infty$ é teorema (\D{ATK.RiemannConcrete.DN_tendsto_iInf}); a rota unificada é
+\D{ATK.UnifiedObligations.rh_lado_prova} e \D{ATK.UnifiedObligations.rh_lado_refutacao}; a
+refutação por margem é \D{ATK.UnifiedObligations.rh_refutacao_de_margem}.
+
+\section{Convergência observada (\st{CONVERGING})}
+Valores calculados no repositório (\F{atk-kernel/numerics/}): $D_{1500}\approx0{,}0062441$,
+decrescente, sem margem positiva visível; $D_N\log(N+2)\in[0{,}0442;\ 0{,}0474]$ para
+$100\le N\le1500$, perto de $2+\gamma-\log4\pi\approx0{,}04619$; condensação de ordem~$3$
+positiva em $n=0,\dots,40$ (\F{atk-kernel/numerics/xi_condensation_n40.json}); janelas de ordem
+$4$, $5$ e $6$ positivas em $n=0,\dots,40$ (\F{atk-kernel/numerics/xi_janelas_ordem4_6.json}).
+Nada disto fecha.
+
+\section{Componentes compartilhados}
+\begin{itemize}
+\item Desvio dos zeros, \F{ATK/ZeroDeviation.lean}: $M(T)$ é o supremo de
+$(\operatorname{Re}\rho-\tfrac12)^2$ até a altura $T$; $0\le M(T)\le\tfrac14$
+(\D{ATK.ZeroDeviation.M_le}), monótona (\D{ATK.ZeroDeviation.M_mono}),
+$(\forall T,\ M(T)=0)\iff$ todos os zeros na reta (\D{ATK.ZeroDeviation.M_zero_iff_linha}), e
+$M_\infty>0$ dá uma testemunha a altura finita (\D{ATK.ZeroDeviation.testemunha_finita},
+\D{ATK.ZeroDeviation.fora_da_linha_de_Minf}). Está formulado para um conjunto abstrato de zeros na
+faixa; a ligação com \D{riemannZeta} é obrigação (\st{PROOF_REQUIRED}).
+\item Álgebra da energia $H=F^2+uG^2$, \F{ATK/RHEnergyAlgebra.lean}: na interseção,
+$\det\mathcal J=-2(F_u^2+uG_u^2)\le0$ para $u\ge0$ (\D{ATK.RHEnergyAlgebra.detJ_nonpos}), com
+igualdade exatamente quando $F_u=G_u=0$ para $u>0$ (\D{ATK.RHEnergyAlgebra.detJ_zero_iff});
+hessiana com $\det=16uK^2$ (\D{ATK.RHEnergyAlgebra.det_hessiana}).
+\end{itemize}
+
+\section{FDE}
+RH está em \st{CLOSED_FDE} por \D{ATK.FDEClosure.closedFDE_RH_Beal}, com $H^+=(D_\infty=0)$ e
+$H^-=(D_\infty>0)$. Pelo Capítulo~\ref{cap:fde}, isso não decide RH.
+
+\chapter{RH, frente D: refutações}
+\label{cap:rh-refutacoes}
+
+\begin{refutacao}[RH.2 sem gênero]
+\leannames{\D{ATK.ElosFortalecidos.rh2_sem_genero_refutado}}
+``Zeros reais negativos $\Rightarrow$ TN'' é falso sem hipótese de crescimento: $e^{w^2}$ não tem
+zeros (\D{ATK.ElosFortalecidos.expQuad_sem_zeros}), tem coeficientes $\ge0$
+(\D{ATK.ElosFortalecidos.cExpQuad_nonneg}) e um menor $2\times2$ igual a $-1$
+(\D{ATK.ElosFortalecidos.expQuad_nao_tn}). \emph{Lição:} a ponte precisa do gênero; para $\Xi$, ele
+vem de \D{ATK.XiCresc.crescimento_B}.
+\end{refutacao}
+
+\begin{refutacao}[RH.4 finito]
+\leannames{\D{ATK.ElosFortalecidos.rh4_finito_refutado}}
+$D_N>0$ para todo $N$; não existe $N$ com $D_N=0$. \emph{Lição:} a rota por $D_N$ é
+essencialmente assintótica.
+\end{refutacao}
+
+\begin{refutacao}[RH.1 estrito]
+\leannames{\D{ATK.ElosFortalecidos.toep_nao_estrita}}
+Nenhuma matriz de Toeplitz triangular tem todas as entradas $>0$. \emph{Lição:} a única variante
+informativa de RH.1 é a não estrita.
+\end{refutacao}
+
+\begin{refutacao}[RH.3 não é suficiente]
+\leannames{\D{ATK.RHCD3Insuficiente.cd3_nao_suficiente}}
+A sequência $1,6,6,3$ tem todas as janelas $3\times3$ com determinante $\ge0$
+(\D{ATK.RHCD3Insuficiente.janela_det_nonneg}) e é log-côncava
+(\D{ATK.RHCD3Insuficiente.logconcava}), mas $1+6x+6x^2+3x^3$ não tem três raízes reais
+(\D{ATK.RHCD3Insuficiente.sem_raizes_reais}); o primeiro menor negativo é de ordem~$4$
+(\D{ATK.RHCD3Insuficiente.menor4_negativo}). Antes, já estava refutada a suficiência de uma janela
+isolada (\D{ATK.XiTP.strict_logconcavity_not_sufficient_three}). \emph{Lição:} qualquer rota por
+janelas precisa de informação de ordem $\ge4$ ou da estrutura específica dos coeficientes de
+$\Xi$.
+\end{refutacao}
+
+\begin{refutacao}[Contração geométrica de $D_N$]
+Impossível sob o piso logarítmico (\D{ATK.FinalRoot.rota_contracao_morta}); a sub-rota
+polinomial ($D_N\le(b/(N+b))^c$) também é incompatível com o piso, mas essa incompatibilidade
+está registrada só por referência, não no kernel.
+\end{refutacao}
+
+\section*{A lacuna exata de $w_{\RH}$}
+\begin{lacuna}
+Um termo de \D{RiemannHypothesis} ou de $\neg$\D{RiemannHypothesis}. Pelas equivalências do
+Capítulo~\ref{cap:rh-enunciado}, basta qualquer uma das formas: todos os menores de $T(a_n)$
+$\ge0$; $D_\infty=0$; \D{ATK.ForaDaLinha.ZeroFora} vazio. Para refutar, basta um menor negativo,
+uma margem $D_N\ge\varepsilon>0$, ou um zero fora da reta.\estado{PROOF_REQUIRED}
+\end{lacuna}

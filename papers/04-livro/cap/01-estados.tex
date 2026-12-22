@@ -1,0 +1,147 @@
+\chapter{Estados, testemunhas e o alvo clássico}
+\label{cap:estados}
+
+Este capítulo fixa a linguagem do livro: os estados de uma obrigação, o que é uma testemunha
+terminal e por que um tipo como $P\vee\neg P$ não serve, sozinho, como certificado.
+
+\section{Os estados de uma obrigação}
+
+O tipo indutivo \D{ATK.ConvergenceLedger.ObState} tem dez construtores: os oito estados originais
+do projeto (\st{OPEN_MATH}, \st{PARAMETER_UNRESOLVED}, \st{WITNESS_REQUIRED},
+\st{PROOF_REQUIRED}, \st{VERIFICATION_REQUIRED}, \st{REFUTED}, \st{VERIFIED},
+\st{CLOSED_MATH}) e dois acrescentados em 21/12/2026, \st{CONVERGING} e \st{CLOSED_FDE}. Não há
+estado nulo: toda obrigação está em exatamente um deles.
+
+O estado não é uma etiqueta solta. A família \D{ATK.ConvergenceLedger.Evidence} diz o que cada
+estado carrega:
+\[
+\mathrm{Evidence}(P,s)=
+\begin{cases}
+P & s\in\{\text{\st{CLOSED_MATH}},\ \text{\st{VERIFIED}}\},\\
+\neg P & s=\text{\st{REFUTED}},\\
+\text{registro numérico} & s=\text{\st{CONVERGING}},\\
+\text{nada} & \text{nos demais casos.}
+\end{cases}
+\]
+Um registro \D{ATK.ConvergenceLedger.Ledger} é um par (estado, evidência do tipo certo). Daí
+saem dois fatos verificados pelo kernel:
+
+\begin{teorema}
+\leannames{\D{ATK.ConvergenceLedger.Ledger.sound}, \D{ATK.ConvergenceLedger.Ledger.refuted}}
+Se um registro de $P$ está em \st{CLOSED_MATH} ou \st{VERIFIED}, então $P$. Se está em
+\st{REFUTED}, então $\neg P$.
+\end{teorema}
+
+\begin{teorema}
+\leannames{\D{ATK.ConvergenceLedger.converging_never_closes}}
+Existe um registro de \texttt{False} no estado \st{CONVERGING}, e nenhum registro de
+\texttt{False} está em \st{CLOSED_MATH} ou \st{VERIFIED}. Logo convergência observada não implica
+fechamento.
+\end{teorema}
+
+A única saída de \st{CONVERGING} para \st{CLOSED_MATH} é
+\D{ATK.ConvergenceLedger.Ledger.promote}, que exige um termo de $P$; a única saída para
+\st{REFUTED} é \D{ATK.ConvergenceLedger.Ledger.refute}, que exige um termo de $\neg P$.
+
+\section{Lados e a lei de exclusividade}
+
+Um fechamento tem um lado, prova ou refutação (\D{ATK.ConvergenceLedger.Side}), e
+\D{ATK.ConvergenceLedger.Closed} diz o que cada lado fecha: $P$ ou $\neg P$.
+
+\begin{teorema}[Exclusividade]
+\leannames{\D{ATK.ConvergenceLedger.exclusividade}}
+No kernel clássico, os dois lados de uma mesma $P$ nunca fecham juntos: de $P$ e $\neg P$
+segue \texttt{False}.
+\end{teorema}
+
+\section{Por que $P\vee\neg P$ não é certificado}
+
+Em Lean com \D{Classical.choice}, o terceiro excluído é um teorema. Isso tem uma consequência
+direta para qualquer tentativa de ``fechar'' um problema com um tipo de soma:
+
+\begin{teorema}
+\leannames{\D{ATK.ConvergenceLedger.outcome_trivial_classically}}
+Para toda proposição $P$, o tipo \D{ATK.ClosureLinks.Outcome}~$P$ (prova ou refutação) é
+habitado.
+\end{teorema}
+
+\begin{teorema}
+\leannames{\D{ATK.ConvergenceLedger.classicalSide_closes}}
+Com o lado escolhido por \D{Classical.em} (\D{ATK.ConvergenceLedger.classicalSide}), toda
+proposição ``fecha'' do seu próprio lado.
+\end{teorema}
+
+\begin{teorema}
+\leannames{\D{MCore.Terminal.final_root_sete_classico}, \D{ATK.ConvergenceLedger.w7_trivial_classically}}
+O tipo $\prod_{i<7}(P_i\oplus\neg P_i)$ é habitado classicamente para quaisquer sete
+proposições, em particular para os sete enunciados fiéis.
+\end{teorema}
+
+A auditoria de axiomas não separa esse caso do legítimo, porque \D{Classical.choice} aparece em
+quase toda a Mathlib. Por isso o projeto exige que o lado de cada obrigação seja um
+\emph{literal} que o kernel reduz (por \texttt{rfl} ou \texttt{decide}), fixado na especificação
+antes da evidência. A estrutura \D{ATK.ConvergenceLedger.TerminalCertificate} registra o lado
+literal e o fechamento; \D{ATK.ConvergenceLedger.TerminalCertificate.toFinalRoot} a converte
+numa testemunha de \D{ATK.ConvergenceLedger.FINAL_ROOT}. Se o lado viesse de
+\D{Classical.em}, \D{ATK.ConvergenceLedger.classical_spec_trivial} mostra que
+\D{ATK.ConvergenceLedger.FINAL_ROOT} seria habitado para qualquer enunciado.
+
+\begin{teorema}
+\leannames{\D{ATK.ConvergenceLedger.final_root_nonempty_iff}}
+Para uma especificação $S$ com lados fixados, $\mathrm{FINAL\_ROOT}(S)$ é habitado se e só se
+cada obrigação $p$ tem o lado $S.\mathrm{side}(p)$ fechado.
+\end{teorema}
+
+\section{O alvo clássico sobre os sete enunciados fiéis}
+
+O arquivo \F{atk-kernel/ATK/TerminalObligationAudit.lean} fixa o alvo clássico:
+\[
+\mathrm{TerminalWitness}(P)=P\oplus\neg P,\qquad
+\mathrm{FINAL\_ROOT\_CLASSICAL}(P)=\prod_{i:\mathrm{Fin}\,7}\mathrm{TerminalWitness}(P_i)
+\]
+(\D{MCore.Terminal.TerminalWitness}, \D{MCore.Terminal.FINAL_ROOT_CLASSICAL}), instanciado nos
+sete enunciados por \D{MCore.Terminal.seteEnunciados} e, com Yang--Mills na forma de
+Osterwalder--Schrader (decisão do titular de 22/12/2026), por
+\D{MCore.Terminal.seteEnunciadosOS}. Pelo que se viu acima, o tipo em si é habitado
+classicamente; o que conta é um termo construído com lados literais, montado por
+\D{MCore.Terminal.assembleSete} a partir das sete testemunhas $w_i$.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lp{6.2cm}lp{3.6cm}@{}}
+\toprule
+$w_i$ & Enunciado no kernel & Estado & Fiel sem dados externos?\\
+\midrule
+$w_{\RH}$ & \D{ATK.EnunciadosOficiais.RH} $=$ \D{RiemannHypothesis} (Mathlib) & \st{PROOF_REQUIRED} & sim\\
+$w_{\mathrm{PNP}}$ & \D{ATK.EnunciadosOficiais.PNP} $=$ \D{ATK.LigacaoPNP.PneNP} & \st{PROOF_REQUIRED} & sim\\
+$w_{\mathrm{NS}}$ & \D{ATK.EnunciadosOficiais.NS} $=$ \D{ATK.ClosedMathReal.NSReal} & \st{PROOF_REQUIRED} & sim (enunciado (A))\\
+$w_{\mathrm{YM}}$ & \D{ATK.YMOS.YM_OS} & \st{PROOF_REQUIRED} & sim, na forma OS\\
+$w_{\mathrm{BSD}}$ & \D{ATK.EnunciadosOficiais.BSD} $=$ \D{ATK.BSDRefinada.ClayBSDCompleto} & \st{PROOF_REQUIRED} & sim\\
+$w_{\mathrm{Hodge}}$ & \D{ATK.EnunciadosOficiais.Hodge} (paramétrico em construções) & \st{WITNESS_REQUIRED} & não\\
+$w_{\mathrm{Beal}}$ & \D{ATK.EnunciadosOficiais.Beal} $=$ \D{ATK.Conditional.Beal.BealConjecture} & \st{PROOF_REQUIRED} & sim\\
+\bottomrule
+\end{tabular}
+\caption{As sete obrigações terminais, segundo \protect\D{MCore.Terminal.obrigacoes}.}
+\label{tab:sete}
+\end{table}
+
+\begin{teorema}
+\leannames{\D{MCore.Terminal.nenhuma_fechada}, \D{MCore.Terminal.seis_fieis}}
+Nenhuma das sete obrigações está em \st{CLOSED_MATH}. Seis dos sete enunciados são fiéis sem
+dados externos; Hodge depende das construções \D{ATK.HodgeOficial.ConstrucoesHodge}.
+\end{teorema}
+
+\section{O que uma solução clássica teria de entregar}
+
+Para o problema $i$, uma solução clássica é um termo
+$w_i:\mathrm{TerminalWitness}(P_i)$ cujo lado é um literal e cujo corpo é aceito pelo kernel com
+os três axiomas padrão. Para os dois casos paramétricos, antes do $w_i$ vem a construção:
+\begin{itemize}
+\item Hodge: \D{ATK.HodgeOficial.ConstrucoesHodge} genuínas (topologia clássica de $X(\mathbb C)$,
+cohomologia de de Rham, decomposição de Hodge, classe de ciclo); ver a
+Parte~\ref{part:hodge-ref}.
+\item Yang--Mills: a correspondência foi fixada por Osterwalder--Schrader em
+\D{ATK.YMOS.YM_OS}; falta a ponte OS $\to$ Wightman para o enunciado original; ver a
+Parte~\ref{part:ym-ref}.
+\end{itemize}
+Os capítulos seguintes descrevem como cada frente tenta produzir esses termos e onde cada uma
+para.

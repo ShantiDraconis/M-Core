@@ -1,0 +1,127 @@
+\chapter{Beal: o enunciado e as formas residuais}
+\label{cap:beal-enunciado}
+
+\section{O enunciado fiel}
+
+\D{ATK.Conditional.Beal.BealConjecture}: para todos $a,b,c,x,y,z\in\Nat$ com $a,b,c>0$ e
+$x,y,z>2$, se $a^x+b^y=c^z$ então existe um primo que divide $a$, $b$ e $c$. É o enunciado
+usual, sem reformulação.
+
+\section{Formas equivalentes verificadas}
+
+\begin{teorema}[sem pontes]
+\leannames{\D{ATK.BealCompleto.beal_incondicional}}
+Beal $\iff$ o residual de descida \D{ATK.BealFermatDescent.ExclusaoResidualDescida}: nenhuma
+solução com $a,b$ coprimos, fora das famílias em que $3$ ou $4$ divide o mdc dos expoentes e das
+famílias $(4,4,2)$, $(4,2,4)$, $(2,4,4)$.
+\end{teorema}
+A prova usa $\mathrm{FLT}(3)$ e $\mathrm{FLT}(4)$ da Mathlib, as identidades
+$x^4+y^4\ne z^2$, $x^4-y^4\ne z^2$ e a redução a soluções coprimas
+(\D{ATK.BealFermatDescent.beal_iff_residual_descida},
+\D{ATK.BealFermatDescent.descida_iff_pairwise}).
+
+\begin{teorema}[condicional]
+\leannames{\D{ATK.BealCompleto.beal_teorema_completo}}
+Sob as pontes B2 (Fermat--Wiles, \D{FermatLastTheorem}) e B8 (Darmon--Merel,
+\D{ATK.BealDarmonMerel.DarmonMerel}), Beal $\iff$ \D{ATK.BealCompleto.ExclusaoResidualFinal}.
+\end{teorema}
+
+\begin{teorema}[Sem atalho]
+\leannames{\D{ATK.BealCompleto.residual_de_beal}}
+Beal implica o residual final, sem pontes.
+\end{teorema}
+
+\begin{teorema}
+\leannames{\D{ATK.UnifiedObligations.beal_iff_caixas}}
+Beal $\iff\forall B$, \D{ATK.UnifiedObligations.bealCaixa}~$B$.
+\end{teorema}
+
+\section{Cobertura dos expoentes}
+
+Contagem registrada em \F{atk-kernel/ATK/BealCompleto.lean}, sobre os $7.762.392$ ternos de
+expoentes em $3..200$: cobertos incondicionalmente no kernel, $762.844$ ($9{,}83\%$); sob B2 e
+B8, $1.303.296$ ($16{,}79\%$); residual final aberto, $6.459.096$ ($83{,}21\%$). A contagem é um
+cálculo externo, não um teorema do kernel.
+
+\chapter{Beal, frente A: leis uniformes e transferência}
+\label{cap:beal-logica}
+
+\section{Transferência a partir de Fermat}
+
+\begin{teorema}
+\leannames{\D{ATK.BealUniforme.sem_solucao_de_flt}, \D{ATK.BealUniforme.beal_familia}}
+Se FLT vale para o expoente $n$ e $n$ divide $x$, $y$ e $z$, então $a^x+b^y=c^z$ não tem
+solução com $a,b,c>0$. Com \D{fermatLastTheoremThree} e \D{fermatLastTheoremFour} da Mathlib:
+Beal vale, para todas as bases, sempre que $3$ ou $4$ divide o mdc dos três expoentes.
+\end{teorema}
+
+É a única transferência entre problemas efetivamente usada no repositório: um caso de um teorema
+(FLT) fecha uma família infinita de casos de outro (Beal), sem ciclo no grafo.
+
+\section{Onde a frente A para}
+
+Faltam os ternos de expoentes cujo mdc não é múltiplo de $3$ nem de $4$, como $(3,3,4)$,
+$(3,4,5)$, $(5,5,5)$, onde Beal não se reduz a casos de FLT já formalizados. Mesmo com B2 e B8,
+falta o residual final, $83{,}21\%$ dos ternos na faixa contada. \estado{PROOF_REQUIRED}
+
+\chapter{Beal, frente B: a forma $\Pi^0_1$}
+\label{cap:beal-independencia}
+
+Beal é o único dos sete cuja forma $\Pi^0_1$ já está no kernel
+(\D{ATK.UnifiedObligations.rotaBeal}). Os ingredientes estão listados no
+Capítulo~\ref{cap:frente-independencia}: caixas antítonas, $\mathrm{Beal}\iff\forall B$ caixa
+$B$, verificador correto, caixa $10$ verificada, e a refutação por testemunha finita
+(\D{ATK.UnifiedObligations.O2_lado_refutacao}).
+
+Consequências, pelos metateoremas do Capítulo~\ref{cap:frente-independencia}:
+\begin{itemize}
+\item se Beal for falsa, existe uma caixa suja, e o kernel a verifica por computação: a
+refutação seria um termo de $\neg$\D{ATK.Conditional.Beal.BealConjecture} produzido por
+\texttt{decide};
+\item se Beal não for refutável em $\ZFC$ (ou na teoria de tipos do Lean), então Beal é verdadeira;
+\item ``Beal não tem solução clássica'' não é uma afirmação que a matemática clássica possa
+provar: provar que não há refutação já é provar Beal.
+\end{itemize}
+
+A forma $\Pi^0_1$ com matriz decidível está inteiramente no kernel
+(\D{ATK.LogicaClassica.beal_pi01}, Teorema~\ref{lac:beal-dec}), e um Beal falso dá uma caixa que
+\texttt{decide} rejeita (\D{ATK.LogicaClassica.beal_falso_certificado}).
+
+\chapter{Beal, frente C: caixas, indicador e FDE}
+\label{cap:beal-convergencia}
+
+\begin{itemize}
+\item Caixas no kernel: \D{ATK.ObligationChains.caixa4} (por \texttt{decide +kernel}) e
+\D{ATK.BealCaixasReflexao.caixa10} (por reflexão com o verificador booleano). Tentativas
+registradas: \texttt{decide} direto sobre a forma decidível estoura a memória já em $B=8$; por
+reflexão, $B=14$ estoura.
+\item Numericamente, sem contraexemplo na busca registrada até $60$ (registro em \F{docs/convergencia-unificada/CADEIAS_E_LACUNAS_MATHLIB.md}; \st{CONVERGING}).
+\item Convergência provada do indicador das caixas para $1$ ou $0$
+(\D{ATK.ConvergenceLedger.PiOneRoute.ind_tendsto}).
+\item \st{CLOSED_FDE} por \D{ATK.FDEClosure.closedFDE_RH_Beal}, com $H^+=\forall B$ caixa $B$ e
+$H^-=\exists B,\neg$caixa $B$; não decide Beal (Capítulo~\ref{cap:fde}).
+\end{itemize}
+
+\chapter{Beal, frente D: refutações}
+\label{cap:beal-refutacoes}
+
+\begin{refutacao}[Caixas finitas não dão a lei uniforme]
+Nenhuma quantidade finita de caixas verificadas implica Beal: o elo Beal.1
+(\D{ATK.ObligationChains.Beal_Caixas}) é a afirmação para \emph{todas} as caixas. As caixas são
+testemunhas parciais, não a lei. (Fato lógico, não uma refutação no kernel.)
+\end{refutacao}
+
+O residual final não é vazio: \D{ATK.BealCompleto.residual_final_exemplos} verifica que
+$(3,4,5)$, $(3,5,7)$ e $(5,7,3)$ estão nele e que $(3,3,3)$, $(4,4,6)$, $(4,6,4)$, $(4,4,3)$ e
+$(5,5,4)$ não estão. \D{ATK.BealFermatDescent.exemplos_descida} fecha Beal para os ternos
+$(4,6,4)$, $(8,10,4)$, $(6,4,4)$ e $(10,4,8)$, que nenhum caso anterior cobria
+(\D{ATK.BealFermatDescent.exemplos_descida_novos}). A hipótese do primo comum não pode ser
+retirada: $2^3+2^3=2^4$.
+
+\section*{A lacuna exata de $w_{\mathrm{Beal}}$}
+\begin{lacuna}
+Um termo de \D{ATK.Conditional.Beal.BealConjecture} ou da sua negação. Pelo lado positivo, basta
+\D{ATK.BealFermatDescent.ExclusaoResidualDescida} (sem pontes) ou, com B2 e B8,
+\D{ATK.BealCompleto.ExclusaoResidualFinal}; pelo lado negativo, uma única caixa suja, que o kernel
+verificaria por computação.\estado{PROOF_REQUIRED}
+\end{lacuna}

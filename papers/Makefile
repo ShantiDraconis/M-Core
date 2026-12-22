@@ -1,14 +1,21 @@
 # Build the three papers and copy the PDFs to pdf/.
 # Requires a TeX Live installation with latexmk (texlive-latex-extra, texlive-science).
-PAPERS = 01-final-root/final-root 02-veritas/veritas 03-rh-criteria/rh-criteria
+PAPERS = 01-final-root/final-root 02-veritas/veritas 03-rh-criteria/rh-criteria 04-livro/livro
 
 all: $(addsuffix .pdf,$(PAPERS))
 	mkdir -p pdf
 	cp 01-final-root/final-root.pdf pdf/01-final-root.pdf
 	cp 02-veritas/veritas.pdf pdf/02-veritas.pdf
 	cp 03-rh-criteria/rh-criteria.pdf pdf/03-rh-criteria.pdf
+	cp 04-livro/livro.pdf pdf/04-livro.pdf
 
 02-veritas/veritas.pdf: 02-veritas/and.tex 02-veritas/or.tex 02-veritas/cons.tex
+
+04-livro/livro.pdf: $(wildcard 04-livro/cap/*.tex) 04-livro/gerado/apendice-declaracoes.tex
+
+# Regenera o Apêndice A do livro (precisa do lake build dos módulos em 04-livro/gerado/modulos.txt).
+livro-axiomas:
+	cd 04-livro && python3 gerado/gen_decls.py scan && python3 gerado/gen_decls.py run && python3 gerado/gen_decls.py tex
 
 %.pdf: %.tex common/mcore-paper.sty common/refs.bib
 	cd $(dir $<) && latexmk -pdf -interaction=nonstopmode -halt-on-error $(notdir $<)
@@ -19,4 +26,4 @@ tables:
 clean:
 	for p in $(PAPERS); do (cd $$(dirname $$p) && latexmk -C); done
 
-.PHONY: all clean tables
+.PHONY: all clean tables livro-axiomas

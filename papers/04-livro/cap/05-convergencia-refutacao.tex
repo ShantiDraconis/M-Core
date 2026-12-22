@@ -1,0 +1,71 @@
+\chapter{Frentes C e D: convergência e refutação de variantes}
+\label{cap:convergencia}
+
+\section{Convergência provada e convergência observada}
+
+O titular decidiu, em 21/12/2026, que as obrigações seriam tratadas por convergência, sem exigir
+que a solução já tivesse sido formulada pela comunidade, e que valeriam as duas formas: a
+convergência provada no kernel, que pode fechar, e a observada, registrada no estado novo
+\st{CONVERGING}, que nunca fecha (\D{ATK.ConvergenceLedger.converging_never_closes}).
+
+A forma geral da rota provada é \D{ATK.ConvergenceLedger.UnifiedRoute}: uma sequência $a_n$, o
+limite $L$ provado no kernel, um ponto exato $t$ e as duas pontes. A obrigação fica reduzida a
+decidir o valor do limite:
+
+\begin{teorema}
+\leannames{\D{ATK.ConvergenceLedger.UnifiedRoute.iff_exact}, \D{ATK.ConvergenceLedger.UnifiedRoute.prova_of_squeeze}, \D{ATK.ConvergenceLedger.UnifiedRoute.refutacao_of_gap}}
+$P\iff L=t$. Uma majorante que tende a $t$ prova $P$; uma margem uniforme
+$a_n\ge t+\varepsilon$, com $\varepsilon>0$, refuta $P$.
+\end{teorema}
+
+A versão para enunciados $\Pi^0_1$ é \D{ATK.ConvergenceLedger.PiOneRoute}, com o indicador das
+caixas como sequência (Capítulo~\ref{cap:frente-independencia}).
+
+\begin{observacao}[O que a convergência provada não dá]
+Em ambas as rotas o kernel prova que o limite existe e qual é a relação entre o limite e o
+enunciado; o valor do limite é o problema. Para RH, decidir $D_\infty=\inf_N D_N$; para Beal,
+decidir o limite do indicador. A convergência numérica (por exemplo
+$D_{1500}\approx0{,}0062441$) informa a direção, mas fica em \st{CONVERGING}.
+\end{observacao}
+
+\section{O truncamento $X=P(X)+T(X)$}
+
+Material do titular de 22/12/2026, formalizado pela tarefa O1--O8 em
+\F{atk-kernel/ATK/TruncamentoCauda.lean} (PR \#264). Uma quantidade é decomposta em parte
+preservada e cauda, $X=P(X)+T(X)$ (\D{ATK.TruncamentoCauda.Decomposicao}).
+
+\begin{teorema}
+\leannames{\D{ATK.TruncamentoCauda.cauda_decide}, \D{ATK.TruncamentoCauda.projecao_nao_injetiva}}
+Num grupo aditivo linearmente ordenado, $P(A)=P(B)$ e $T(A)<T(B)$ implicam $A<B$; projeções
+iguais com caudas diferentes dão valores diferentes.
+\end{teorema}
+
+\begin{teorema}[Modelo hiper-real da Mathlib]
+\leannames{\D{ATK.TruncamentoCauda.tres_com_parte_padrao_um}, \D{ATK.TruncamentoCauda.stdPart_um_mais_eps}, \D{ATK.TruncamentoCauda.um_lt_um_mais_eps}}
+$1-\varepsilon<1<1+\varepsilon$ nos hiper-reais, e os três têm parte padrão $1$.
+\end{teorema}
+
+\begin{teorema}
+\leannames{\D{ATK.TruncamentoCauda.tendsto_um_mais_dez_pow}, \D{ATK.TruncamentoCauda.estrita_nao_passa_ao_limite}, \D{ATK.TruncamentoCauda.nat_sem_cauda}}
+Nos reais, $1+10^{-N}\to1$: a desigualdade estrita de cada estágio não passa ao limite. Em $\Nat$
+não há cauda.
+\end{teorema}
+
+Leitura: a camada mostra onde uma comparação feita depois de truncar pode esconder uma
+desigualdade estrita. Para RH, os hiper-reais só reescrevem limites e não decidem nada
+(\F{docs/convergencia-unificada/LOGICA_DOS_SETE.md}). A varredura do ATK atrás de pontos em que um
+\D{Filter.Tendsto} é usado onde seria preciso o sinal ou a taxa do erro ainda está em
+curso.\estado{PROOF_REQUIRED}
+
+\section{Refutação de variantes fortalecidas}
+
+Uma obrigação aberta $E$ costuma ter variantes mais fortes, mais simples de enunciar, que uma
+prova poderia tentar usar no lugar de $E$. Refutar uma variante no kernel é informação útil: ela
+diz qual hipótese a prova futura não pode dispensar. O repositório tem refutações deste tipo para
+RH (gênero na ponte de Edrei; finitude de $D_N$; suficiência da condensação de ordem~3), para NS
+(controle de dados grandes pelo modelo de comparação) e para Yang--Mills (a família nula satisfaz
+OS1--OS3 e a lacuna, mas é gaussiana). Cada uma aparece no capítulo de refutações da parte do
+seu problema, com o enunciado refutado e a lição.
+
+A regra do titular é registrar também as tentativas que falharam; elas estão reunidas no
+Apêndice~\ref{ap:falhas}.

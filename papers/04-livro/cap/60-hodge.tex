@@ -1,0 +1,104 @@
+\chapter{Hodge: o enunciado relativo às construções}
+\label{cap:hodge-enunciado}
+
+\section{O que é real e o que é dado}
+
+Em \F{atk-kernel/ATK/HodgeOficial.lean}, a conjectura (na forma de Deligne para o Clay) é escrita
+sobre objetos da Mathlib:
+\begin{itemize}
+\item \D{ATK.HodgeOficial.VariedadeProjetivaLisa}: um esquema liso de dimensão relativa $n$
+sobre $\operatorname{Spec}\mathbb C$ com uma imersão fechada em
+$\mathbb P^N_{\mathbb C}=\operatorname{Proj}\mathbb C[x_0,\dots,x_N]$
+(\D{ATK.HodgeOficial.espacoProjetivo});
+\item \D{ATK.HodgeOficial.CiclosCodim}: ciclos algébricos racionais da Mathlib suportados em
+codimensão $p$;
+\item $H^{2p}(T,\mathbb Q)=\operatorname{Hom}_{\mathbb Q}(H_{2p}(T;\mathbb Q),\mathbb Q)$ pela
+homologia singular da Mathlib.
+\end{itemize}
+O que falta na Mathlib entra como dado explícito, \D{ATK.HodgeOficial.ConstrucoesHodge}: a
+analitificação $X\mapsto X(\mathbb C)$, a decomposição de Hodge e a classe de ciclo. O enunciado é
+\D{ATK.HodgeOficial.HodgeOficial}~$C$: toda classe de Hodge racional em
+$H^{2p}(X(\mathbb C),\mathbb Q)$ é a classe de um ciclo algébrico racional de codimensão $p$;
+\D{ATK.HodgeOficial.hodgeOficial_iff_modelo} liga-o à interface do kernel.
+
+\section{Por que o enunciado depende das construções}
+
+\begin{teorema}
+\leannames{\D{ATK.HodgeOficial.hodge_cl_zero_iff}, \D{ATK.HodgeOficial.zero_coerente}}
+Com classe de ciclo nula, \D{ATK.HodgeOficial.HodgeOficial} vira ``toda classe de Hodge é zero''.
+A construção nula é coerente (aditiva, e $0$ é classe de Hodge), de modo que coerência não basta
+para fixar as construções.
+\end{teorema}
+
+\begin{teorema}
+\leannames{\D{ATK.HodgeOficial.hodge_iff_imagem}}
+Para construções coerentes (\D{ATK.HodgeOficial.Coerente}), a conjectura diz exatamente que as
+classes de Hodge são a imagem da classe de ciclo.
+\end{teorema}
+
+Por isso $w_{\mathrm{Hodge}}$ está em \st{WITNESS_REQUIRED}: antes de qualquer prova, é preciso
+construir $C$ genuinamente.
+
+\chapter{Hodge, frente A: construir as construções}
+\label{cap:hodge-logica}
+
+A frente lógica, para Hodge, é primeiro uma frente de construção. O estado em 22/12/2026:
+
+\begin{center}\small
+\begin{tabular}{@{}p{5.2cm}p{8.8cm}@{}}
+\toprule
+Objeto & Situação no kernel\\
+\midrule
+$\mathbb P^N(\mathbb C)$ com a topologia clássica & \D{ATK.HodgeAnalitico.PN}, quociente de $\mathbb C^{N+1}\setminus0$; compacto (\D{ATK.HodgeAnalitico.compactSpace_PN}); Hausdorff (\D{ATK.HodgeAnalitico.t2Space_PN})\\
+$X(\mathbb C)$ a partir do ideal & \D{ATK.HodgeAnalitico.Zeros}, fechado (\D{ATK.HodgeAnalitico.isClosed_zeros}); \D{ATK.HodgeAnalitico.XC} compacto (\D{ATK.HodgeAnalitico.compactSpace_XC})\\
+$\mathbb P^N(\mathbb C)$ como variedade complexa & cartas afins (\D{ATK.HodgeCartas.carta}), transições holomorfas (\D{ATK.HodgeCartas.contDiffOn_transicao}), \D{ATK.HodgeCartas.isManifold_PN}\\
+ponte esquema $\leftrightarrow$ ideal homogêneo & ausente (imersão fechada em $\operatorname{Proj}$ $\leftrightarrow$ ideal); \st{PROOF_REQUIRED}\\
+$X(\mathbb C)$ como subvariedade complexa & ausente: traduzir a lisura do esquema em posto do jacobiano dos geradores; \st{PROOF_REQUIRED}\\
+formas diferenciais e de Rham em variedades & ausentes da Mathlib; o trecho mais longo; \st{PROOF_REQUIRED}\\
+decomposição de Hodge, tipo $(p,q)$ & ausente; \st{PROOF_REQUIRED}\\
+classe de ciclo & ausente; \st{PROOF_REQUIRED}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Depois das construções vem o conteúdo aberto. A redução de
+\D{ATK.FinalRoot.raiz_de_produtores} usa a ponte B5 (casos conhecidos, Lefschetz $(1,1)$) e o
+produtor de codimensão intermediária.
+
+Material de outro repositório (\texttt{millennium-hodge-classical}, Lean~4.12) foi examinado e não
+é reaproveitável: os arquivos de de Rham e de comparação são marcadores com \texttt{sorry} e
+\texttt{axiom}.
+
+\chapter{Hodge, frente B: classe lógica}
+\label{cap:hodge-independencia}
+
+Sem as construções genuínas, o enunciado do kernel não é a conjectura, e não faz sentido
+classificá-lo. Para a conjectura em si, variedades projetivas lisas sobre $\mathbb C$ são dadas
+por coeficientes complexos (codificáveis por reais), e classes e ciclos têm descrições
+enumeráveis sobre esses coeficientes; a forma esperada é $\Pi^1_2$ ou menor
+(Tabela~\ref{tab:forma}). \estado{OPEN_MATH}
+
+\chapter{Hodge, frente C: convergência}
+\label{cap:hodge-convergencia}
+
+A obrigação O5 está em \st{PARAMETER_UNRESOLVED}: sem modelo canônico, nenhuma sequência interna
+é fiel.
+
+\chapter{Hodge, frente D: refutações}
+\label{cap:hodge-refutacoes}
+
+\begin{refutacao}[Construções degeneradas mudam o enunciado]
+\leannames{\D{ATK.HodgeOficial.hodge_cl_zero_iff}}
+Com classe de ciclo nula o enunciado passa a afirmar que toda classe de Hodge é zero. Com a
+cohomologia e a decomposição genuínas isso é falso (a classe de um hiperplano em
+$\mathbb P^N$ é uma classe de Hodge não nula), e em qualquer caso não diz nada sobre a conjectura. \emph{Lição:} um
+``fechamento'' de Hodge com construções escolhidas por conveniência não é a conjectura de Hodge.
+\end{refutacao}
+
+\section*{A lacuna exata de $w_{\mathrm{Hodge}}$}
+\begin{lacuna}
+Primeiro, construções \D{ATK.HodgeOficial.ConstrucoesHodge} genuínas (analitificação, de Rham,
+decomposição de Hodge, classe de ciclo), com a comparação com a cohomologia singular. Depois, um
+termo de \D{ATK.HodgeOficial.HodgeOficial} ou da sua negação para essas construções.
+\estado{WITNESS_REQUIRED}
+\end{lacuna}
