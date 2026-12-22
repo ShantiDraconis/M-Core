@@ -18,3 +18,13 @@ import ATK.RecoveredResidualAttack
 import ATK.RecoveredResidualFoundations
 import ATK.ResidualFrontier
 import ATK.ResidualFrontierRotas
+
+import ATK.FinalRoot
+import ATK.FinalRootSpec
+import ATK.ClosedMathReal
+import ATK.BaezDuarteBridge
+import ATK.ContracaoDN
+import ATK.RHCaptureAlgebra
+import ATK.RHThresholdGain
+import ATK.MordellWeilGeral
+import ATK.NSCriterio
