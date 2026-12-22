@@ -66,7 +66,8 @@ def pin(commit, p):
     t = subprocess.run(["git", "show", f"{commit}:./{p}"], capture_output=True, text=True).stdout
     if p == "lakefile.toml":
         t = "\n".join(l for l in t.splitlines() if l.strip() and not l.lstrip().startswith("#"))
-        t = re.sub(r'\[\[lean_lib\]\]\s*name\s*=\s*"ATK(Extra|Externo)"[^\[]*', "", t)
+        # raízes extras só com nome (ATKExtra, ATKExterno, ATKClosureAudit...) acrescentam alvos e não mudam opções
+        t = re.sub(r'\[\[lean_lib\]\]\s*name\s*=\s*"(?!ATK")[^"\n]+"\s*(?=\[\[|\Z)', "", t)
     return t.strip()
 
 
