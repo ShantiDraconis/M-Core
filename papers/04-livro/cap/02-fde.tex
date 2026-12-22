@@ -1,0 +1,128 @@
+\chapter[Prova e refutação num só objeto]{Prova e refutação num só objeto: FINAL\_ROOT\_MATH e CLOSED\_FDE}
+\label{cap:fde}
+
+O titular pediu, em 21/12/2026, que prova e refutação de cada obrigação vivessem numa mesma
+estrutura (``final root math = prova + refutação''), e depois retirou a regra de que o valor
+``ambos'' nunca fecharia. Este capítulo descreve o que foi formalizado e mostra, com teoremas do
+kernel, exatamente o que esse fechamento significa e o que ele não significa.
+
+\section{O operador de conflito}
+
+Um conflito sobre $P$ (\D{ATK.Coexistence.Conflict}) é um par de derivações
+$H_1\to P$ e $H_2\to\neg P$. Ele é um produtor de teoremas:
+
+\begin{teorema}
+\leannames{\D{ATK.Coexistence.Conflict.incompat}}
+Num conflito, $\neg(H_1\wedge H_2)$.
+\end{teorema}
+
+Por cima dele o kernel tem as leis de simetria (\D{ATK.Coexistence.Conflict.symm}),
+transferência por equivalência (\D{ATK.Coexistence.Conflict.transfer}), conjunção
+(\D{ATK.Coexistence.Conflict.and}), fortalecimento de hipóteses
+(\D{ATK.Coexistence.Conflict.strengthen}), redução com contexto comum
+(\D{ATK.Coexistence.reducao_residual}) e a versão parametrizada:
+
+\begin{teorema}
+\leannames{\D{ATK.Coexistence.regioes_disjuntas}, \D{ATK.Coexistence.fronteira_de_residuo_vazio}}
+Se $A(\theta)\to P(\theta)$ e $B(\theta)\to\neg P(\theta)$ para todo $\theta$, as regiões
+$\{A\}$ e $\{B\}$ são disjuntas. Se além disso o resíduo $\{\theta:\neg A(\theta)\wedge\neg
+B(\theta)\}$ é vazio, então $\{A\}$ é uma fronteira exata de $P$
+(\D{ATK.ConvergenceLedger.Frontier}): $P(\theta)\iff\theta\in\{A\}$.
+\end{teorema}
+
+O certificado final em formato de fronteira, escolhido pelo titular, é exatamente
+$\forall\theta,\ (\theta\in R\to P\theta)\wedge(\theta\notin R\to\neg P\theta)$; com pertinência
+decidível, \D{ATK.ConvergenceLedger.Frontier.side} dá um lado computável a cada $\theta$
+(\D{ATK.ConvergenceLedger.Frontier.side_closed}).
+
+\section{O objeto unificado $\mathcal T=(C,D^+,D^-,R)$}
+
+\D{ATK.Coexistence.UnifiedTheorem} tem um contexto comum com testemunha, um desenvolvimento
+positivo $C\wedge H^+\to P$, um negativo $C\wedge H^-\to\neg P$, e a relação de unidade, que
+exige o mesmo contexto nos dois. A especialização a uma proposição é \D{ATK.Coexistence.Unified}.
+
+\begin{teorema}[Coexistência fundamentada]
+\leannames{\D{ATK.Coexistence.UnifiedTheorem.residuo_incompativel}}
+Num objeto unificado, as hipóteses residuais são incompatíveis: $\neg(H^+\wedge H^-)$.
+\end{teorema}
+
+Para uma família $P:\iota\to\mathrm{Prop}$ com contexto e hipóteses residuais fixados numa
+especificação \D{ATK.Coexistence.MathSpec}, define-se
+\[
+\mathrm{FINAL\_ROOT\_MATH}(S)=\prod_i \mathrm{UnifiedFor}(S,i)
+\]
+(\D{ATK.Coexistence.FINAL_ROOT_MATH}). O teorema de coexistência é
+\D{ATK.Coexistence.final_root_math_residuos}: cada componente entrega $\neg(H^+_i\wedge H^-_i)$.
+
+\begin{observacao}[A especificação tem de fixar as hipóteses]
+Com hipóteses livres, \texttt{False} serve dos dois lados e todo $P$ tem objeto unificado
+(\D{ATK.Coexistence.math_vacuo_sem_especificacao}). Por isso $H^\pm_i$ ficam na especificação,
+antes da evidência.
+\end{observacao}
+
+\section{As duas instâncias concretas}
+
+\begin{description}[leftmargin=1em]
+\item[RH] (\D{ATK.Coexistence.unificadoRH}). Contexto comum: a convergência provada
+$D_N\to D_\infty=\inf_N D_N$. $H^+=(D_\infty=0)$, $H^-=(D_\infty>0)$. As derivações usam
+\D{ATK.UnifiedObligations.rh_unificada} e \D{ATK.UnifiedObligations.nao_rh_unificada}
+(Parte~\ref{part:rh}).
+\item[Beal] (\D{ATK.Coexistence.unificadoBeal}). Contexto comum: Beal $\iff$ toda caixa finita
+está limpa. $H^+=\forall B,\ \mathrm{caixa}(B)$, $H^-=\exists B,\ \neg\mathrm{caixa}(B)$
+(Parte~\ref{part:beal}).
+\end{description}
+As duas juntas formam \D{ATK.Coexistence.finalRootMathParcial}, testemunha de
+$\mathrm{FINAL\_ROOT\_MATH}$ para a especificação \D{ATK.Coexistence.specSeteParcial}. As outras
+cinco linhas ainda não têm desenvolvimentos contextuais no kernel.
+
+\section{A camada FDE e o estado CLOSED\_FDE}
+
+A semântica de Belnap--Dunn tem quatro valores $(t,f)\in\{0,1\}^2$
+(\D{ATK.ConvergenceLedger.V4}): $(0,0)$ indeterminado, $(1,0)$ prova, $(0,1)$ refutação,
+$(1,1)$ ambos. A consequência \D{ATK.ConvergenceLedger.Entails} preserva o valor designado
+$t=1$.
+
+\begin{teorema}[Não explosão]
+\leannames{\D{ATK.ConvergenceLedger.no_explosion}, \D{ATK.ConvergenceLedger.terminal_nontrivial}}
+$\{p,\neg p\}\not\models q$ em FDE. Mais geralmente, a teoria terminal formada pelos ramos
+certificados de $n$ obrigações, mesmo com os dois ramos de cada uma, não acarreta o átomo $n$.
+\end{teorema}
+
+\begin{definicao}
+\leannames{\D{ATK.FDEClosure.CLOSED_FDE}}
+$\mathrm{CLOSED\_FDE}(S,n)$ é uma testemunha de $\mathrm{FINAL\_ROOT\_MATH}(S)$ junto com a não
+trivialidade da teoria terminal FDE com os $n$ componentes em $(1,1)$.
+\end{definicao}
+
+\begin{teorema}[\st{CLOSED_FDE}]
+\leannames{\D{ATK.FDEClosure.closedFDE_RH_Beal}}
+Há um termo de $\mathrm{CLOSED\_FDE}(\mathtt{specSeteParcial},2)$: RH e Beal fecham na camada FDE.
+\end{teorema}
+
+\section{O que CLOSED\_FDE não é}
+
+Esta seção é a mais importante do capítulo para quem lê o estado do projeto.
+
+\begin{teorema}
+\leannames{\D{ATK.FDEClosure.closed_fde_nao_decide}}
+$\mathrm{CLOSED\_FDE}$ vale para a especificação de um componente com enunciado \texttt{False} e
+também para a de enunciado \texttt{True}. Em geral, \D{ATK.FDEClosure.closedFDE_qualquer} dá
+$\mathrm{CLOSED\_FDE}$ para qualquer $P$, com os ramos triviais $P\to P$ e $\neg P\to\neg P$.
+\end{teorema}
+
+Consequência: $\mathrm{CLOSED\_FDE}$ não decide o enunciado clássico e não é
+\st{CLOSED_MATH}. O seu conteúdo está nas hipóteses residuais fixadas pela especificação e no
+teorema $\neg(H^+\wedge H^-)$. Para RH, esse teorema diz que $D_\infty=0$ e $D_\infty>0$ não
+valem juntos; para Beal, que ``toda caixa limpa'' e ``alguma caixa suja'' não valem juntas. São
+afirmações verdadeiras e verificadas, mas não decidem RH nem Beal.
+
+A passagem para o clássico é \D{ATK.Coexistence.math_to_classical}: dada uma decisão com lado
+literal de qual resíduo vale ($H^+_i$ ou $H^-_i$), sai o fechamento de $P_i$. Decidir o resíduo é,
+em cada caso, o próprio problema: para RH, decidir $D_\infty$; para Beal, decidir todas as
+caixas. A correspondência geral $\mathrm{FINAL\_ROOT\_MATH}\leftrightarrow\mathrm{FINAL\_ROOT}$ é
+registrada como obrigação, não como teorema (\D{ATK.Coexistence.Correspondencia}).
+
+\statusbox{\textbf{Leitura precisa.} \st{CLOSED_FDE} para RH e Beal é um fato do kernel sobre
+uma semântica de quatro valores. Ele não altera $\mathrm{FINAL\_ROOT\_CLASSICAL}$, que continua
+$0/7$, e o kernel clássico não aceita $P_i$ e $\neg P_i$ juntos sem hipótese
+(\D{ATK.ConvergenceLedger.exclusividade}).}

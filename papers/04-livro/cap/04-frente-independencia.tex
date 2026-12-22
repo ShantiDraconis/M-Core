@@ -1,0 +1,190 @@
+\chapter{Frente B: classe lógica e independência}
+\label{cap:frente-independencia}
+
+O pedido do titular nesta frente foi atacar a lógica de todos os problemas e mostrar por que não
+haveria solução pela matemática clássica; em seguida, que a solução é clássica, e que as duas
+frentes continuam. Este capítulo dá a forma rigorosa dessa pergunta. A conclusão central é um
+resultado de lógica, não uma opinião: \emph{dentro da matemática clássica não se pode provar, de
+nenhum enunciado, que ele não tem solução clássica}, e para os enunciados $\Pi^0_1$ (RH e Beal)
+uma prova de que não há refutação clássica já seria uma prova de que eles são verdadeiros. A
+frente B, portanto, não fecha nenhum $w_i$ pelo lado negativo; ela delimita o que cada tipo de
+prova pode e não pode entregar.
+
+\section{A hierarquia aritmética}
+
+Uma fórmula da aritmética de primeira ordem é $\Sigma^0_0=\Pi^0_0$ quando todos os seus
+quantificadores são limitados ($\forall x<t$, $\exists x<t$); a verdade de uma tal fórmula é
+decidível. É $\Sigma^0_{n+1}$ se tem a forma $\exists x\,\psi$ com $\psi\in\Pi^0_n$, e
+$\Pi^0_{n+1}$ se tem a forma $\forall x\,\psi$ com $\psi\in\Sigma^0_n$ (blocos de quantificadores
+iguais contam como um). Assim:
+\begin{itemize}
+\item $\Pi^0_1$: ``para todo $n$, uma verificação finita dá certo''; a negação é a existência de
+um contraexemplo finito.
+\item $\Pi^0_2$: ``para todo $n$ existe $m$ com uma verificação finita''.
+\end{itemize}
+Acima da aritmética, a hierarquia analítica $\Sigma^1_n,\Pi^1_n$ conta quantificadores sobre
+números reais (ou subconjuntos de $\Nat$).
+
+\section{A forma lógica dos sete enunciados}
+\label{sec:forma-logica}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lp{3.1cm}p{8.6cm}@{}}
+\toprule
+Problema & Forma & Situação no kernel\\
+\midrule
+Beal & $\Pi^0_1$ & \D{ATK.LogicaClassica.beal_pi01}: Beal $\iff\forall B$, \texttt{caixaDec}~$B$, com matriz decidível; um Beal falso tem certificado finito (\D{ATK.LogicaClassica.beal_falso_certificado}).\\
+RH & $\Pi^0_1$ (Lagarias 2002; Davis--Matiyasevich--Robinson 1976) & \D{ATK.LogicaClassica.RH_Pi01} enunciado, não provado. As formas internas ($D_\infty=0$; não há zero fora da linha) quantificam sobre reais e complexos. Obrigação~\ref{obr:rh-pi01}.\\
+P vs NP & $P\ne NP$ é $\Pi^0_2$ & Não arithmetizado no kernel; \D{ATK.LigacaoPNP.classeP} é definido por máquinas \texttt{FinTM2} de tempo polinomial. Obrigação~\ref{obr:pnp-pi02}.\\
+BSD & aritmética (classe a fixar) & $E(\mathbb Q)$ e $L(E,s)$ são computáveis (com modularidade); a parte difícil é ``posto $\le r$''. Não classificado no kernel.\\
+NS (A) & forma esperada $\Pi^1_2$ & Quantifica sobre dados de Schwartz e soluções suaves (codificáveis por reais). Não classificado.\\
+YM (OS) & projetiva, nível baixo (a fixar) & Quantifica sobre grupos, medidas e funções de Schwinger. Não classificado.\\
+Hodge & forma esperada $\Pi^1_2$ ou menor & Paramétrico nas construções; sem enunciado fiel completo, sem classificação.\\
+\bottomrule
+\end{tabular}
+\caption{Forma lógica. Só a linha de Beal tem, hoje, um correlato direto no kernel; as demais
+classificações são exposição fora do kernel e ficam como obrigação de formalização.}
+\label{tab:forma}
+\end{table}
+
+\paragraph{Beal.} O enunciado \D{ATK.Conditional.Beal.BealConjecture} quantifica só sobre
+naturais, e o primo comum, se existe, divide $c$; logo a matriz é decidível e o enunciado é
+$\Pi^0_1$. No kernel:
+\begin{itemize}
+\item \D{ATK.UnifiedObligations.bealCaixa} $B$: nenhum contraexemplo com bases e expoentes $\le B$;
+\item \D{ATK.UnifiedObligations.bealCaixa_anti}: as caixas são antítonas em $B$;
+\item \D{ATK.UnifiedObligations.beal_iff_caixas}: Beal $\iff\forall B$, \texttt{bealCaixa} $B$;
+\item \D{ATK.ConvergenceLedger.PiOneRoute.ind_tendsto}: o indicador das caixas converge para $1$
+se Beal vale e para $0$ se não vale (convergência provada; o limite não é calculável sem resolver
+o problema);
+\item \D{ATK.BealCaixasReflexao.chk_correto}: um verificador booleano \D{ATK.BealCaixasReflexao.chk}
+correto; \D{ATK.BealCaixasReflexao.caixa10}: a caixa $10$ está limpa, verificada pelo kernel.
+\end{itemize}
+
+\begin{teorema}[Beal é $\Pi^0_1$ no kernel]\label{lac:beal-dec}
+\leannames{\D{ATK.LogicaClassica.caixaDec_iff}, \D{ATK.LogicaClassica.beal_pi01}}
+A caixa decidível \D{ATK.ObligationChains.caixaDec}~$B$ equivale a
+\D{ATK.UnifiedObligations.bealCaixa}~$B$; logo Beal $\iff\forall B,\ \mathtt{caixaDec}\ B$ com
+\texttt{caixaDec} decidível, isto é, \D{ATK.LogicaClassica.Pi01}~Beal.
+\end{teorema}
+
+O lema ``um $\Pi^0_1$ falso tem certificado finito'' está no kernel na forma
+\D{ATK.LogicaClassica.pi01_falso_certificado}: se $\varphi\iff\forall n,\ P\,n$ com $P$
+decidível e $\neg\varphi$, existe $n$ com \texttt{decide}$(P\,n)=\mathtt{false}$; e
+reciprocamente \D{ATK.LogicaClassica.certificado_refuta}. Os dois foram mesclados no ramo
+principal em 22/12/2026 (PR \#264), pela tarefa O1--O8.
+
+\paragraph{RH.} Lagarias (2002) provou que $\RH$ equivale a
+$\sigma(n)\le H_n+e^{H_n}\log H_n$ para todo $n\ge1$, onde $\sigma$ é a soma dos divisores e
+$H_n$ o $n$-ésimo número harmônico. A falha numa dada $n$ é uma desigualdade estrita entre
+números computáveis, logo semi-decidível; portanto $\neg\RH$ é $\Sigma^0_1$ e $\RH$ é $\Pi^0_1$.
+(A observação de que $\RH$ é $\Pi^0_1$ já está em Davis, Matiyasevich e Robinson, 1976.)
+
+\begin{obrigacao}\label{obr:rh-pi01}
+Provar \D{ATK.LogicaClassica.RH_Pi01}, isto é, uma forma $\Pi^0_1$ de RH (por exemplo o critério
+de Lagarias ou o de Robin) a partir de \D{RiemannHypothesis} da Mathlib, sem prova externa. Isto daria a RH uma
+\D{ATK.ConvergenceLedger.PiOneRoute} como a de Beal.\estado{PROOF_REQUIRED}
+\end{obrigacao}
+
+\paragraph{P vs NP.} Pelo teorema de Cook--Levin, $P\ne NP$ equivale a SAT $\notin P$, isto é:
+para toda máquina $M$ e todo $k$ existe uma entrada $x$ em que $M$, rodando
+$|x|^k+k$ passos, não dá a resposta correta de SAT. A matriz é decidível; a forma é $\forall\exists$,
+ou seja $\Pi^0_2$.
+
+\begin{obrigacao}\label{obr:pnp-pi02}
+Provar no kernel que \D{ATK.LigacaoPNP.PneNP} equivale a uma sentença $\Pi^0_2$ sobre códigos de
+máquinas \texttt{FinTM2}.\estado{PROOF_REQUIRED}
+\end{obrigacao}
+
+\paragraph{Os enunciados analíticos.} NS, YM e Hodge falam de funções reais, medidas e variedades
+complexas. Codificando esses objetos por números reais, os enunciados ficam na hierarquia
+analítica. Para NS (A), a forma é ``para todo dado (real) existe uma solução (real) com
+propriedades aritméticas nos códigos'', o que dá $\Pi^1_2$; a verificação dessa classificação,
+detalhe a detalhe, é trabalho por fazer, e por isso a Tabela~\ref{tab:forma} diz ``esperada''.
+
+\section{Metateoremas (fora do kernel)}
+
+Os resultados abaixo são teoremas publicados de lógica matemática. Não estão formalizados no
+M-Core e a Mathlib não tem o teorema de incompletude; ficam aqui como guia, com a obrigação de
+formalização ao fim da seção. $T$ denota uma teoria recursivamente axiomatizável que contém a
+aritmética de Peano $\PA$ (por exemplo $\ZFC$, ou a teoria de tipos do Lean, que interpreta $\PA$).
+
+\begin{metateorema}[$\Sigma^0_1$-completude formalizada]\label{mt:sigma1}
+Para toda sentença $\Sigma^0_1$ $\sigma$, $\PA\vdash\sigma\to\Prov_T(\ulcorner\sigma\urcorner)$.
+Em particular, toda sentença $\Sigma^0_1$ verdadeira é provável em $T$.
+\end{metateorema}
+
+\begin{metateorema}[Independência de um $\Pi^0_1$ implica verdade]\label{mt:pi1}
+Seja $\varphi$ uma sentença $\Pi^0_1$. Então
+$\PA\vdash\neg\Prov_T(\ulcorner\neg\varphi\urcorner)\to\varphi$. Logo: se $\varphi$ não é
+refutável em $T$, então $\varphi$ é verdadeira em $\Nat$; e qualquer prova de que $\varphi$ é
+independente de $T$ (ou só de que não é refutável em $T$) é, na mesma metateoria, uma prova de
+$\varphi$.
+\end{metateorema}
+\begin{proof}[Esboço]
+$\neg\varphi$ é $\Sigma^0_1$; aplique o Metateorema~\ref{mt:sigma1} a $\neg\varphi$ e tome a
+contrapositiva.
+\end{proof}
+
+\begin{metateorema}[Gödel, segundo teorema de incompletude]\label{mt:godel2}
+Se $T$ é consistente, $T\nvdash\Con(T)$.
+\end{metateorema}
+
+\begin{metateorema}[Nenhuma teoria prova que algo lhe é inalcançável]\label{mt:nao-prova}
+Se $T$ é consistente, então para nenhuma sentença $\psi$ vale
+$T\vdash\neg\Prov_T(\ulcorner\psi\urcorner)$.
+\end{metateorema}
+\begin{proof}[Esboço]
+$\PA\vdash\neg\Prov_T(\ulcorner\psi\urcorner)\to\Con(T)$, porque uma teoria inconsistente prova
+tudo. Se $T$ provasse $\neg\Prov_T(\ulcorner\psi\urcorner)$, provaria $\Con(T)$, contra o
+Metateorema~\ref{mt:godel2}.
+\end{proof}
+
+\section{O que estes metateoremas dizem sobre os sete problemas}
+
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Nenhum dos sete pode ser mostrado ``sem solução clássica'' dentro da matemática
+clássica.} Pelo Metateorema~\ref{mt:nao-prova}, $\ZFC$ não prova, de nenhum enunciado, que ele não
+tem prova em $\ZFC$. Mostrar que um problema não tem solução em $\ZFC$ exige trabalhar numa teoria
+mais forte, que prove pelo menos $\Con(\ZFC)$.
+\item \textbf{Para RH e Beal, ``sem refutação clássica'' significa ``verdadeiro''.} Pelo
+Metateorema~\ref{mt:pi1}, uma prova (em qualquer metateoria que contenha $\PA$) de que Beal não é
+refutável em $\ZFC$ é uma prova de Beal. O mesmo para RH, uma vez feita a
+Obrigação~\ref{obr:rh-pi01}. A frente B, se tivesse sucesso nestes dois casos, entregaria a
+solução positiva, não a ausência de solução. Isto é coerente com a decisão do titular de que a
+solução é clássica.
+\item \textbf{Para P vs NP, a independência não fixa o valor de verdade.} Uma sentença $\Pi^0_2$
+independente de uma teoria correta pode ser verdadeira ou falsa em $\Nat$; não há análogo do
+Metateorema~\ref{mt:pi1}. Há, por outro lado, teoremas que excluem famílias de técnicas
+(relativização, provas naturais, algebrização); ver a Parte~\ref{part:pnp}.
+\item \textbf{Para os enunciados analíticos, forcing não produz independência.} Pelo teorema de
+absoluteza de Shoenfield, sentenças $\Sigma^1_2$ e $\Pi^1_2$ têm o mesmo valor de verdade em $V$,
+em $L$ e em toda extensão genérica. Se a classificação esperada da Tabela~\ref{tab:forma} se
+confirmar, nenhum dos sete pode ser independente de $\ZFC$ ``ao modo da hipótese do contínuo''.
+Uma eventual independência teria de ser do tipo de Gödel, ligada à força de consistência.
+\end{enumerate}
+
+\statusbox{\textbf{Resultado da frente B, em uma linha.} A lógica não permite provar, em
+matemática clássica, que algum dos sete não tem solução clássica; para RH e Beal, provar que não
+existe refutação clássica seria resolver o problema pelo lado positivo. A frente B é, portanto,
+uma frente de delimitação: ela diz que tipo de certificado pode existir, e o certificado em si
+continua sendo um $w_i$ clássico da frente A.}
+
+\section{Obrigações de formalização desta frente}
+
+\begin{obrigacao}\label{obr:metateoria}
+Formalizar, dentro do M-Core e sem prova externa, uma aritmética de primeira ordem com um
+predicado de prova representável e os Metateoremas~\ref{mt:sigma1} e~\ref{mt:pi1} para essa
+aritmética. O segundo teorema de incompletude (Metateorema~\ref{mt:godel2}) pode ficar como
+hipótese explícita enquanto não for formalizado; nunca como \texttt{axiom}.\estado{PROOF_REQUIRED}
+\end{obrigacao}
+
+\begin{obrigacao}
+Classificar no kernel a forma lógica de BSD, NS, YM e Hodge, ao menos dando a forma projetiva
+de cada enunciado fiel e verificando que fica em $\Sigma^1_2\cup\Pi^1_2$.\estado{OPEN_MATH}
+\end{obrigacao}
+
+A tarefa O1--O8 tem esta frente no seu plano (complexidade de cada enunciado; o lema
+``$\varphi\in\Pi^0_1$ falso $\Rightarrow$ contraexemplo finito verificável''); o lema e a sua
+instância para Beal já estão no ramo principal (Teorema~\ref{lac:beal-dec}). O registro da
+tarefa está em \F{docs/convergencia-unificada/LOGICA_DOS_SETE.md}.

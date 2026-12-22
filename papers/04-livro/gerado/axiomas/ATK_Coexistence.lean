@@ -1,0 +1,24 @@
+import ATK.Coexistence
+#print axioms ATK.Coexistence.Conflict
+#print axioms ATK.Coexistence.Conflict.incompat
+#print axioms ATK.Coexistence.Conflict.symm
+#print axioms ATK.Coexistence.Conflict.transfer
+#print axioms ATK.Coexistence.Conflict.and
+#print axioms ATK.Coexistence.Conflict.strengthen
+#print axioms ATK.Coexistence.reducao_residual
+#print axioms ATK.Coexistence.regioes_disjuntas
+#print axioms ATK.Coexistence.fronteira_de_residuo_vazio
+#print axioms ATK.Coexistence.UnifiedTheorem
+#print axioms ATK.Coexistence.Unified
+#print axioms ATK.Coexistence.UnifiedTheorem.residuo_incompativel
+#print axioms ATK.Coexistence.MathSpec
+#print axioms ATK.Coexistence.FINAL_ROOT_MATH
+#print axioms ATK.Coexistence.final_root_math_residuos
+#print axioms ATK.Coexistence.math_vacuo_sem_especificacao
+#print axioms ATK.Coexistence.unificadoRH
+#print axioms ATK.Coexistence.unificadoBeal
+#print axioms ATK.Coexistence.finalRootMathParcial
+#print axioms ATK.Coexistence.specSeteParcial
+#print axioms ATK.Coexistence.math_to_classical
+#print axioms ATK.Coexistence.Correspondencia
+#print axioms ATK.Coexistence.O1_exclui_margem

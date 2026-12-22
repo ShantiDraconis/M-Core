@@ -1,0 +1,99 @@
+\chapter{Yang--Mills: a correspondência fixada por Osterwalder--Schrader}
+\label{cap:ym-enunciado}
+
+\section{O problema do enunciado}
+
+O texto oficial pede, para todo grupo de calibre compacto simples, uma teoria quântica de
+Yang--Mills em $\mathbb R^4$ com lacuna de massa $\Delta>0$, mas não define formalmente o que é
+``corresponder'' a Yang--Mills clássico. O kernel registra isso com dois teoremas sobre a forma
+de Wightman \D{ATK.YMOficial.YMClay}, que recebe a correspondência como parâmetro:
+
+\begin{teorema}
+\leannames{\D{ATK.YMOficial.clay_implica_nucleo}, \D{ATK.YMOficial.nucleo_sem_g}}
+Para qualquer interpretação de ``corresponde'', o enunciado implica o núcleo
+\D{ATK.YMOficial.YMNucleo} (uma teoria de Wightman não trivial com lacuna). Com a interpretação
+vazia, o enunciado \emph{é} o núcleo: o grupo de calibre deixa de entrar na teoria.
+\end{teorema}
+
+\section{O enunciado fiel na forma euclidiana}
+
+Por decisão do titular de 22/12/2026, a correspondência é fixada pela forma euclidiana em
+\F{atk-kernel/ATK/YMOsterwalderSchrader.lean}. \D{ATK.YMOS.YM_OS} afirma: para todo $N$, todo
+subgrupo $G\le U(N)$ fechado, conexo, não abeliano e sem subgrupo normal fechado conexo próprio
+não trivial (\D{ATK.YMOS.CompactoSimples}), e a medida de Haar de probabilidade em $G$, existe uma
+família de funções de Schwinger $W$ (\D{ATK.YMOS.Schwinger}; OS0 está no tipo) tal que
+\begin{enumerate}
+\item $W$ é limite contínuo da teoria de rede de Wilson com grupo $G$, para o observável
+invariante $O_x=\sum_{\mu<\nu}(1-\operatorname{Re}\operatorname{tr}U_{\mu\nu}(x)/N)$
+(\D{ATK.YMOS.LimiteContinuo});
+\item $W$ satisfaz OS1 (invariância euclidiana), OS2 (positividade por reflexão) e OS3 (simetria)
+(\D{ATK.YMOS.OS1}, \D{ATK.YMOS.OS2}, \D{ATK.YMOS.OS3});
+\item $W$ não é gaussiana: algum cumulante de ordem $\ge3$ não se anula
+(\D{ATK.YMOS.NaoGaussiana});
+\item $W$ tem lacuna euclidiana $\Delta>0$: decaimento exponencial das correlações truncadas sob
+translação no tempo (\D{ATK.YMOS.GapEuclidiano}).
+\end{enumerate}
+O enunciado está congelado com hash em \F{registro/ENUNCIADOS_CONGELADOS.json}. Pelo teorema de
+Cartan, um subgrupo fechado de $U(N)$ é um grupo de Lie, e para um grupo compacto conexo a
+condição acima equivale à simplicidade da álgebra de Lie; essa equivalência não está formalizada.
+
+\chapter{Yang--Mills, frente A: a ponte OS $\to$ Wightman}
+\label{cap:ym-logica}
+
+A cadeia é curta:
+\[
+\text{\D{ATK.YMOS.YM_OS}}\ \xrightarrow{\ \text{reconstrução OS}\ }\ \text{\D{ATK.YMOficial.YMNucleo}}
+\]
+O teorema de reconstrução de Osterwalder--Schrader e a passagem de $G$ à sua álgebra de Lie não
+estão no kernel; a ponte é registrada como obrigação, não assumida
+(\D{ATK.EnunciadosOficiais.ym_nucleo} vai na direção $\mathrm{YM}\Rightarrow$ núcleo).
+\estado{PROOF_REQUIRED}
+
+O conteúdo matemático aberto é a existência do limite contínuo não gaussiano com lacuna: um
+problema de construção (teoria construtiva de campos em dimensão~4), não de redução lógica.
+
+\chapter{Yang--Mills, frente B: classe lógica}
+\label{cap:ym-independencia}
+
+\D{ATK.YMOS.YM_OS} quantifica sobre $N$ (natural), subgrupos fechados de $U(N)$ e medidas, e
+afirma a existência de uma família de distribuições. Grupos compactos simples conexos
+formam, a menos de isomorfismo, uma lista enumerável (classificação de Cartan--Killing), e as funções de Schwinger
+de interesse são determinadas por valores em funções-teste de uma família enumerável; por isso a
+forma esperada é projetiva de nível baixo. A classificação exata não foi feita
+(Tabela~\ref{tab:forma}). \estado{OPEN_MATH}
+
+\chapter{Yang--Mills, frente C: convergência}
+\label{cap:ym-convergencia}
+
+A obrigação O8 está em \st{PARAMETER_UNRESOLVED} no registro de convergência: não há sequência
+interna fiel com \D{Filter.Tendsto}. Observe-se que a própria definição de
+\D{ATK.YMOS.LimiteContinuo} é uma convergência: as funções de correlação de rede
+\D{ATK.YMOS.schwingerRede} devem convergir para $W$ quando o espaçamento tende a zero e o volume a
+infinito. A frente C para YM é, portanto, provar essa convergência para alguma escolha de
+acoplamentos e renormalizações.
+
+\chapter{Yang--Mills, frente D: refutações}
+\label{cap:ym-refutacoes}
+
+\begin{refutacao}[A família nula]
+\leannames{\D{ATK.YMOS.nula_OS1}, \D{ATK.YMOS.nula_OS2}, \D{ATK.YMOS.nula_OS3}, \D{ATK.YMOS.nula_gap}, \D{ATK.YMOS.nula_gaussiana}}
+A família de Schwinger nula satisfaz OS1--OS3 e tem lacuna para todo $\Delta$, mas é gaussiana.
+\emph{Lição:} sem a condição de não gaussianidade o enunciado seria trivial; ela é essencial.
+\end{refutacao}
+
+\begin{refutacao}[A teoria trivial na forma de Wightman]
+\leannames{\D{ATK.YMOficial.trivial_gap}, \D{ATK.YMOficial.trivial_gaussiana}, \D{ATK.YMOficial.trivial_nao_e_nao_trivial}}
+A teoria trivial tem lacuna e é gaussiana, e não é ``não trivial''. Mesma lição na forma de
+Wightman.
+\end{refutacao}
+
+Sanidade da rede: na configuração $U\equiv1$ a densidade de ação é zero
+(\D{ATK.YMOS.densidade_um}).
+
+\section*{A lacuna exata de $w_{\mathrm{YM}}$}
+\begin{lacuna}
+Um termo de \D{ATK.YMOS.YM_OS} ou da sua negação; para o enunciado original, mais a ponte OS
+$\to$ Wightman. Pelo lado positivo, para cada $G$, o limite contínuo da rede de Wilson com OS1--OS3,
+não gaussiano e com lacuna; pelo lado negativo, um $G$ para o qual nenhum tal limite existe.
+\estado{PROOF_REQUIRED}
+\end{lacuna}

@@ -1,0 +1,43 @@
+\chapter{Reprodução}
+\label{ap:reproducao}
+
+\section{Ambiente}
+
+\begin{itemize}
+\item Repositório: \url{https://github.com/ShantiDraconis/M-Core}, commit da capa.
+\item Projeto Lean: \F{atk-kernel/}, \texttt{lean-toolchain} \texttt{leanprover/lean4:v4.35.0},
+Mathlib \texttt{56a005855ea17e0b0958f73ec801ae140b0a1679} (\F{atk-kernel/lakefile.toml}).
+\item A dependência \texttt{GRH} (\texttt{lsernau/grh-lean}) aparece no manifesto, mas nenhum
+módulo citado neste livro a importa.
+\end{itemize}
+
+\section{Comandos}
+
+\begin{verbatim}
+cd atk-kernel
+lake build <módulos listados em papers/04-livro/gerado/modulos.txt>
+lake env lean ../papers/04-livro/gerado/LivroAxiomas.lean \
+  > ../papers/04-livro/gerado/axiomas.log
+cd ../papers/04-livro
+python3 gerado/gen_decls.py      # gera o Apêndice A a partir do texto e do log
+latexmk -pdf livro.tex
+\end{verbatim}
+
+O arquivo \F{gerado/LivroAxiomas.lean} é produzido pelo gerador: ele importa os módulos de todas
+as declarações citadas e executa \texttt{\#print axioms} para cada uma. O gerador falha se uma
+declaração citada não existir no código-fonte.
+
+\section{Ressalvas}
+
+\begin{itemize}
+\item O build foi local (sem o cache oficial da Mathlib, bloqueado pela rede do ambiente); a
+Mathlib foi compilada da fonte na revisão fixada. Resultado em 22/12/2026:
+\texttt{lake build} dos módulos citados, \texttt{Build completed successfully (9243 jobs)}.
+\item Os workflows do GitHub Actions do repositório estão em \texttt{startup\_failure} desde
+25/11/2026; não houve reprodução independente em CI.
+\item O diretório \F{recuperado/externos/} (PR \#275) guarda certificados de repositórios de
+origem privada, com SHA e commit. Eles são registros dessas fontes; este livro não os cita como
+resultados do kernel e não os conferiu neste build.
+\item ``\st{VERIFIED}'' no Apêndice~\ref{ap:declaracoes} significa: aceito pelo kernel neste
+build, com axiomas contidos em \{\D{propext}, \D{Classical.choice}, \D{Quot.sound}\}.
+\end{itemize}

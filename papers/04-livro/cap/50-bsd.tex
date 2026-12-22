@@ -1,0 +1,94 @@
+\chapter{BSD: o enunciado sobre os objetos da Mathlib}
+\label{cap:bsd-enunciado}
+
+\section{A parte do posto}
+
+A Mathlib da revisão fixada tem a série $L$ de uma curva de Weierstrass sobre um corpo de números,
+com os fatores locais em todo primo, e o grupo dos pontos racionais. Com isso, em
+\F{atk-kernel/ATK/LigacaoBSD.lean}:
+\begin{itemize}
+\item \D{ATK.LigacaoBSD.Continuacao}~$E\,F$: $F$ é inteira e coincide com $L(E,s)$ em
+$\operatorname{Re}s>3/2$;
+\item \D{ATK.LigacaoBSD.postoMW}~$E$: o posto de Mordell--Weil de $E(\mathbb Q)$, em
+$\Nat\cup\{\infty\}$;
+\item \D{ATK.LigacaoBSD.ClayBSD}: para toda curva elíptica $E/\mathbb Q$ existe a continuação e
+a sua ordem em $s=1$ é o posto.
+\end{itemize}
+
+\begin{teorema}
+\leannames{\D{ATK.LigacaoBSD.continuacao_unica}, \D{ATK.LigacaoBSD.ordem_bem_definida}, \D{ATK.LigacaoBSD.zero_iff_posto_pos}}
+A continuação é única, a ordem em $s=1$ não depende da escolha, e (dado o enunciado) $L(E,1)=0$
+se e só se o posto é positivo.
+\end{teorema}
+
+\section{A fórmula refinada}
+
+\D{ATK.BSDRefinada.ClayBSDCompleto} acrescenta, para toda $E/\mathbb Q$, a fórmula refinada
+(período, regulador de Néron--Tate, grupo de Tate--Shafarevich $\mathrm{Sha}$, números de Tamagawa,
+torção). Componentes verificados: o produto de Tamagawa (\D{ATK.BSDRefinada.tamagawa_eq_prod}),
+o fator local em redução boa (\D{ATK.BSDRefinada.fatorTamagawa_of_good}) e a inclusão dos
+cobordos no grupo localmente trivial (\D{ATK.BSDRefinada.cobordo_localmenteTrivial}).
+
+\begin{teorema}[Fidelidade, condicional]
+\leannames{\D{ATK.BSDRefinada.bsdFull_iff}, \D{ATK.LigacaoBSD.posto_iff}}
+Sob modularidade (\D{ATK.LigacaoBSD.Modularidade}) e Mordell--Weil
+(\D{ATK.LigacaoBSD.MordellWeil}), teoremas publicados que ainda não estão na Mathlib e entram como
+hipóteses, o portão paramétrico \texttt{BSDFull} do modelo completo é exatamente o enunciado
+completo. A versão com Mordell--Weil fraco é \D{ATK.BSDRefinada.bsdFull_iff_fraco}.
+\end{teorema}
+
+\section{Um teste: $y^2=x^3-x$}
+
+Para a curva \D{ATK.L4Base.E32} ($y^2=x^3-x$, posto~0, torção de ordem~4, regulador~1),
+\D{ATK.BSDRefinada.formula_E32_iff} reduz a fórmula refinada a
+$L^{(r)}(E,1)/r!=\Omega\cdot\prod c_p\cdot\#\mathrm{Sha}/16$ com $\mathrm{Sha}$ finito, e
+\D{ATK.BSDRefinada.pontes_E32_iff} mostra que as instâncias de B6 e O6 juntas dizem exatamente que
+o posto analítico é~$0$. O cálculo do fator de Tamagawa em~2 está em
+\F{docs/BSD_E32_TAMAGAWA_AT_TWO.md}.
+
+\chapter{BSD, frente A: pontes e produtores}
+\label{cap:bsd-logica}
+
+Na redução de \D{ATK.FinalRoot.raiz_de_produtores}, BSD aparece com a ponte B6
+(Gross--Zagier--Kolyvagin: posto analítico $\le1\Rightarrow$ posto algébrico igual) e os
+produtores O6 (posto) e O7 (fórmula refinada). No modelo completo,
+\D{ATK.BSDRefinada.refinedOpen_iff}: O7 é literalmente a fórmula refinada para toda $E/\mathbb Q$.
+As hipóteses de modularidade e de Mordell--Weil são necessárias até para \emph{enunciar} a
+correspondência com o modelo paramétrico; sem elas, o enunciado fiel \D{ATK.LigacaoBSD.ClayBSD}
+inclui a existência da continuação como parte da afirmação.
+
+Onde a frente A para: a ponte B6 não está no kernel, e a parte aberta é o caso de posto analítico
+$\ge2$ (O6) e a fórmula refinada (O7). \estado{OPEN_MATH}
+
+\chapter{BSD, frente B: classe lógica}
+\label{cap:bsd-independencia}
+
+As curvas sobre $\mathbb Q$ formam um conjunto enumerável; com modularidade, $L(E,s)$ é
+computável, e ``a ordem em $s=1$ é $\ge r$'' é uma conjunção de igualdades entre números
+computáveis, logo $\Pi^0_1$, enquanto ``$\le r$'' é $\Sigma^0_1$. ``Posto $\ge r$'' é $\Sigma^0_1$
+(exibir $r$ pontos independentes, verificável pelo regulador). A parte difícil é ``posto $\le r$'',
+para a qual não se conhece algoritmo (ela se liga à finitude de $\mathrm{Sha}$). O enunciado é,
+portanto, aritmético, e a classificação exata está por fazer (Tabela~\ref{tab:forma}).
+Consequência: forcing não muda o seu valor de verdade. \estado{OPEN_MATH}
+
+\chapter{BSD, frente C: convergência}
+\label{cap:bsd-convergencia}
+
+As obrigações O6 e O7 não têm sequência interna fiel. A falta registrada é o lado analítico no
+modelo completo: \D{ATK.LigacaoBSD.Modularidade} dá a continuação; sem ela, a série $L$ só é
+conhecida em $\operatorname{Re}s>3/2$.
+
+\chapter{BSD, frente D: refutações}
+\label{cap:bsd-refutacoes}
+
+Não há refutação de variante fortalecida de BSD no ramo principal. O único teste com conteúdo
+é o da curva $y^2=x^3-x$ acima, que verifica que o enunciado refinado tem a forma certa numa
+curva concreta.
+
+\section*{A lacuna exata de $w_{\mathrm{BSD}}$}
+\begin{lacuna}
+Um termo de \D{ATK.BSDRefinada.ClayBSDCompleto} ou da sua negação. Pelo lado positivo, além da
+matemática aberta (posto analítico $\ge2$, fórmula refinada), a formalização de modularidade e de
+Mordell--Weil; pelo lado negativo, uma curva elíptica sobre $\mathbb Q$ em que a ordem em $s=1$
+difere do posto, ou em que a fórmula refinada falha.\estado{PROOF_REQUIRED}
+\end{lacuna}
