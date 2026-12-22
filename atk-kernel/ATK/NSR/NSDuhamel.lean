@@ -1,10 +1,11 @@
-import ATK.NSFracaFourier
+-- Linhagem NSR: versão de origin/atk/rh-rho-independent (consolidação #258), namespace renomeado para não colidir com o main.
+import ATK.NSR.NSFracaFourier
 
 /-!
 # ATK — Navier–Stokes: a fórmula de Duhamel para uma solução suave qualquer
 
 Camada 20 do ataque a B3 (unicidade fraca–forte, passo U-4). A formulação fraca no lado de Fourier
-(`ATK.NSFracaFourier.fraca_fourier`) só usa campos-teste fixos no tempo. Testando contra
+(`ATK.NSR.NSFracaFourier.fraca_fourier`) só usa campos-teste fixos no tempo. Testando contra
 `ψ_r = e^{−4π²ν‖ξ‖²(t−r)} G` (com `G` de suporte compacto) obtém-se a forma integrada da fórmula de
 Duhamel:
 
@@ -19,10 +20,10 @@ A prova não deriva nada no tempo: `H(r) = ∫ ⟪b(r), m_{ψ_r}⟫ + ∫₀ʳ �
 open MeasureTheory FourierTransform SchwartzMap Filter Set ComplexConjugate
 open scoped ContDiff InnerProductSpace Real
 
-namespace ATK.NSDuhamel
+namespace ATK.NSR.NSDuhamel
 
-open ATK.LigacaoNS ATK.NSFourierBase ATK.NSSuave ATK.NSFisico ATK.NSFraca ATK.NSCorte ATK.NSL2
-  ATK.NSDado ATK.NSPicard ATK.NSFracaFourier
+open ATK.LigacaoNS ATK.NSR.NSFourierBase ATK.NSR.NSSuave ATK.NSR.NSFisico ATK.NSR.NSFraca ATK.NSR.NSCorte ATK.NSR.NSL2
+  ATK.NSR.NSDado ATK.NSR.NSPicard ATK.NSR.NSFracaFourier
 
 /-! ### Funções com incremento quadrático são constantes -/
 
@@ -196,7 +197,7 @@ theorem Loc.norm_mt_le {R M : ℝ} {H : E3 → C3} (hH : Loc R M H) (hR : 0 ≤ 
   · have hc : chiB R ξ = 1 := by
       unfold chiB; rw [indicator_of_mem (by simpa using hξ)]; rfl
     rw [hc, mul_one]
-    refine (_root_.ATK.NSDuhamel.norm_mt_le H ξ).trans ?_
+    refine (_root_.ATK.NSR.NSDuhamel.norm_mt_le H ξ).trans ?_
     have hM : 0 ≤ M := (norm_nonneg _).trans (hH.bound ξ)
     have := mul_le_mul hξ (hH.bound ξ) (norm_nonneg _) hR
     nlinarith [Real.pi_pos]
@@ -900,53 +901,53 @@ theorem duhamel (h : SolucaoLocal ν u₀ T U P) (hν : 0 ≤ ν) (u₀S : Schwa
 
 end Main
 
-end ATK.NSDuhamel
+end ATK.NSR.NSDuhamel
 
-#print axioms ATK.NSDuhamel.const_of_sq
-#print axioms ATK.NSDuhamel.abs_exp_sub_exp_le
-#print axioms ATK.NSDuhamel.abs_exp_taylor_le
-#print axioms ATK.NSDuhamel.abs_coord_le
-#print axioms ATK.NSDuhamel.norm_cr_le
-#print axioms ATK.NSDuhamel.norm_mt_le
-#print axioms ATK.NSDuhamel.mt_smul
-#print axioms ATK.NSDuhamel.continuous_cr
-#print axioms ATK.NSDuhamel.continuous_mt
-#print axioms ATK.NSDuhamel.integrable_chiB
-#print axioms ATK.NSDuhamel.chiB_nonneg
-#print axioms ATK.NSDuhamel.chiB_sq
-#print axioms ATK.NSDuhamel.Loc.norm_mt_le
-#print axioms ATK.NSDuhamel.integral_chiB
-#print axioms ATK.NSDuhamel.integral_norm_sq_bF
-#print axioms ATK.NSDuhamel.memLp_bF
-#print axioms ATK.NSDuhamel.norm_NU_le
-#print axioms ATK.NSDuhamel.continuous_NU
-#print axioms ATK.NSDuhamel.integrable_Ap
-#print axioms ATK.NSDuhamel.norm_Ap_le
-#print axioms ATK.NSDuhamel.integrable_np
-#print axioms ATK.NSDuhamel.norm_np_le
-#print axioms ATK.NSDuhamel.contDiff_hk
-#print axioms ATK.NSDuhamel.contDiff_qf
-#print axioms ATK.NSDuhamel.norm_hk_le
-#print axioms ATK.NSDuhamel.norm_qf_le
-#print axioms ATK.NSDuhamel.heat_eq_exp
-#print axioms ATK.NSDuhamel.tst_apply
-#print axioms ATK.NSDuhamel.tst_sub
-#print axioms ATK.NSDuhamel.exists_R
-#print axioms ATK.NSDuhamel.exists_MG
-#print axioms ATK.NSDuhamel.loc_tst
-#print axioms ATK.NSDuhamel.contDiff_tst
-#print axioms ATK.NSDuhamel.hasCompactSupport_tst
-#print axioms ATK.NSDuhamel.tstS_apply
-#print axioms ATK.NSDuhamel.mtf_tst_qf
-#print axioms ATK.NSDuhamel.fw
-#print axioms ATK.NSDuhamel.intervalIntegrable_Ap
-#print axioms ATK.NSDuhamel.stronglyMeasurable_NUc
-#print axioms ATK.NSDuhamel.intervalIntegrable_np_fam
-#print axioms ATK.NSDuhamel.mtf_tst_lin
-#print axioms ATK.NSDuhamel.Ap_lin
-#print axioms ATK.NSDuhamel.np_lin
-#print axioms ATK.NSDuhamel.Ap_sub
-#print axioms ATK.NSDuhamel.np_sub
-#print axioms ATK.NSDuhamel.uIcc_sub
-#print axioms ATK.NSDuhamel.lip_Ap
-#print axioms ATK.NSDuhamel.duhamel
+#print axioms ATK.NSR.NSDuhamel.const_of_sq
+#print axioms ATK.NSR.NSDuhamel.abs_exp_sub_exp_le
+#print axioms ATK.NSR.NSDuhamel.abs_exp_taylor_le
+#print axioms ATK.NSR.NSDuhamel.abs_coord_le
+#print axioms ATK.NSR.NSDuhamel.norm_cr_le
+#print axioms ATK.NSR.NSDuhamel.norm_mt_le
+#print axioms ATK.NSR.NSDuhamel.mt_smul
+#print axioms ATK.NSR.NSDuhamel.continuous_cr
+#print axioms ATK.NSR.NSDuhamel.continuous_mt
+#print axioms ATK.NSR.NSDuhamel.integrable_chiB
+#print axioms ATK.NSR.NSDuhamel.chiB_nonneg
+#print axioms ATK.NSR.NSDuhamel.chiB_sq
+#print axioms ATK.NSR.NSDuhamel.Loc.norm_mt_le
+#print axioms ATK.NSR.NSDuhamel.integral_chiB
+#print axioms ATK.NSR.NSDuhamel.integral_norm_sq_bF
+#print axioms ATK.NSR.NSDuhamel.memLp_bF
+#print axioms ATK.NSR.NSDuhamel.norm_NU_le
+#print axioms ATK.NSR.NSDuhamel.continuous_NU
+#print axioms ATK.NSR.NSDuhamel.integrable_Ap
+#print axioms ATK.NSR.NSDuhamel.norm_Ap_le
+#print axioms ATK.NSR.NSDuhamel.integrable_np
+#print axioms ATK.NSR.NSDuhamel.norm_np_le
+#print axioms ATK.NSR.NSDuhamel.contDiff_hk
+#print axioms ATK.NSR.NSDuhamel.contDiff_qf
+#print axioms ATK.NSR.NSDuhamel.norm_hk_le
+#print axioms ATK.NSR.NSDuhamel.norm_qf_le
+#print axioms ATK.NSR.NSDuhamel.heat_eq_exp
+#print axioms ATK.NSR.NSDuhamel.tst_apply
+#print axioms ATK.NSR.NSDuhamel.tst_sub
+#print axioms ATK.NSR.NSDuhamel.exists_R
+#print axioms ATK.NSR.NSDuhamel.exists_MG
+#print axioms ATK.NSR.NSDuhamel.loc_tst
+#print axioms ATK.NSR.NSDuhamel.contDiff_tst
+#print axioms ATK.NSR.NSDuhamel.hasCompactSupport_tst
+#print axioms ATK.NSR.NSDuhamel.tstS_apply
+#print axioms ATK.NSR.NSDuhamel.mtf_tst_qf
+#print axioms ATK.NSR.NSDuhamel.fw
+#print axioms ATK.NSR.NSDuhamel.intervalIntegrable_Ap
+#print axioms ATK.NSR.NSDuhamel.stronglyMeasurable_NUc
+#print axioms ATK.NSR.NSDuhamel.intervalIntegrable_np_fam
+#print axioms ATK.NSR.NSDuhamel.mtf_tst_lin
+#print axioms ATK.NSR.NSDuhamel.Ap_lin
+#print axioms ATK.NSR.NSDuhamel.np_lin
+#print axioms ATK.NSR.NSDuhamel.Ap_sub
+#print axioms ATK.NSR.NSDuhamel.np_sub
+#print axioms ATK.NSR.NSDuhamel.uIcc_sub
+#print axioms ATK.NSR.NSDuhamel.lip_Ap
+#print axioms ATK.NSR.NSDuhamel.duhamel

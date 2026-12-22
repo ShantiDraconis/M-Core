@@ -1,17 +1,18 @@
-import ATK.NSUnicidade
+-- Linhagem NSR: versão de origin/atk/rh-rho-independent (consolidação #258), namespace renomeado para não colidir com o main.
+import ATK.NSR.NSUnicidade
 import ATK.AtaqueNS
 
 /-!
 # ATK — Navier–Stokes: a ponte B3 no modelo genuíno
 
-Camada 23 do ataque a B3. Os quatro enunciados da redução `ATK.NSClasse.b3_de_classeD` estão
-provados na classe de Fourier (`ATK.NSClasse.ClasseF`):
+Camada 23 do ataque a B3. Os quatro enunciados da redução `ATK.NSR.NSClasse.b3_de_classeD` estão
+provados na classe de Fourier (`ATK.NSR.NSClasse.ClasseF`):
 
-* existência local — `ATK.NSClasse.existenciaLocalF`;
-* unicidade fraca–forte — `ATK.NSUnicidade.unicidadeF` (passos U-1…U-8: forma fraca, forma fraca
+* existência local — `ATK.NSR.NSClasse.existenciaLocalF`;
+* unicidade fraca–forte — `ATK.NSR.NSUnicidade.unicidadeF` (passos U-1…U-8: forma fraca, forma fraca
   de Fourier, Duhamel, identificação, `N = N(bt, bt)`, estimativas trilineares, energia, Gronwall);
-* continuação — `ATK.NSContinuacao.continuacaoF`;
-* desigualdade de energia — `ATK.NSClasse.desigualdadeEnergiaF`.
+* continuação — `ATK.NSR.NSContinuacao.continuacaoF`;
+* desigualdade de energia — `ATK.NSR.NSClasse.desigualdadeEnergiaF`.
 
 Logo o critério de explosão da enstrofia (Leray 1934 + teoria local clássica) vale no modelo
 genuíno `ATK.LigacaoNS.modeloNS`, sem hipóteses: `b3_modeloNS`.
@@ -22,15 +23,15 @@ Consequência: no modelo genuíno, o enunciado (A) de Clay reduz-se exatamente �
 **CLOSED_MATH continua false.**
 -/
 
-namespace ATK.NSB3
+namespace ATK.NSR.NSB3
 
 open ATK.LigacaoNS
 
 /-- **A ponte B3 (critério de explosão da enstrofia) no modelo genuíno**, sem hipóteses. -/
 theorem b3_modeloNS : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion modeloNS :=
-  ATK.NSClasse.b3_de_classeD (fun d => ATK.NSClasse.ClasseF d.1)
-    (fun d => ATK.NSClasse.local_ClasseF d.1) ATK.NSClasse.existenciaLocalF
-    ATK.NSUnicidade.unicidadeF ATK.NSContinuacao.continuacaoF ATK.NSClasse.desigualdadeEnergiaF
+  ATK.NSR.NSClasse.b3_de_classeD (fun d => ATK.NSR.NSClasse.ClasseF d.1)
+    (fun d => ATK.NSR.NSClasse.local_ClasseF d.1) ATK.NSR.NSClasse.existenciaLocalF
+    ATK.NSR.NSUnicidade.unicidadeF ATK.NSR.NSContinuacao.continuacaoF ATK.NSR.NSClasse.desigualdadeEnergiaF
 
 /-- **Clay (A) no modelo genuíno a partir só de O3** (a cota a priori da enstrofia, aberta). -/
 theorem clay_ns_de_O3
@@ -52,9 +53,9 @@ theorem regularidade_de_cota
     ¬ ATK.AtaqueNS.Explosao :=
   ATK.AtaqueNS.regularidade_de_cota b3_modeloNS hA
 
-end ATK.NSB3
+end ATK.NSR.NSB3
 
-#print axioms ATK.NSB3.b3_modeloNS
-#print axioms ATK.NSB3.clay_ns_de_O3
-#print axioms ATK.NSB3.explosao_enstrofia
-#print axioms ATK.NSB3.regularidade_de_cota
+#print axioms ATK.NSR.NSB3.b3_modeloNS
+#print axioms ATK.NSR.NSB3.clay_ns_de_O3
+#print axioms ATK.NSR.NSB3.explosao_enstrofia
+#print axioms ATK.NSR.NSB3.regularidade_de_cota

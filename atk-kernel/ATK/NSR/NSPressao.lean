@@ -1,5 +1,6 @@
-import ATK.NSTempo
-import ATK.NSFisico
+-- Linhagem NSR: versão de origin/atk/rh-rho-independent (consolidação #258), namespace renomeado para não colidir com o main.
+import ATK.NSR.NSTempo
+import ATK.NSR.NSFisico
 
 /-!
 # ATK — Navier–Stokes: a pressão no lado de Fourier
@@ -21,9 +22,9 @@ transformada `p̂ = (i/2π) ⟪ξ, N⟫/‖ξ‖²` — limitada, embora descont
 open MeasureTheory Set Filter Topology Finset
 open scoped Real
 
-namespace ATK.NSPressao
+namespace ATK.NSR.NSPressao
 
-open ATK.LigacaoNS ATK.NSFourierBase ATK.NSPicard ATK.NSSuave ATK.NSTempo
+open ATK.LigacaoNS ATK.NSR.NSFourierBase ATK.NSR.NSPicard ATK.NSR.NSSuave ATK.NSR.NSTempo
 
 /-! ### Cotas com o fator `‖ξ‖` -/
 
@@ -270,19 +271,19 @@ theorem identidade_amp (ν : ℝ) (a : ℝ → E3 → C3) (t : ℝ) (ξ : E3) :
   push_cast
   module
 
-end ATK.NSPressao
+end ATK.NSR.NSPressao
 
-#print axioms ATK.NSPressao.norm_Nl_le_norm
-#print axioms ATK.NSPressao.nl_norm_bound
-#print axioms ATK.NSPressao.norm_Nk_le
-#print axioms ATK.NSPressao.Nk_integral
-#print axioms ATK.NSPressao.norm_e0
-#print axioms ATK.NSPressao.norm_qx_le
-#print axioms ATK.NSPressao.measurable_qx_div
-#print axioms ATK.NSPressao.qx_eq
-#print axioms ATK.NSPressao.qx_add
-#print axioms ATK.NSPressao.qx_integral
-#print axioms ATK.NSPressao.amp_pk
-#print axioms ATK.NSPressao.sum_cj_cj
-#print axioms ATK.NSPressao.sum_cj_cpx
-#print axioms ATK.NSPressao.identidade_amp
+#print axioms ATK.NSR.NSPressao.norm_Nl_le_norm
+#print axioms ATK.NSR.NSPressao.nl_norm_bound
+#print axioms ATK.NSR.NSPressao.norm_Nk_le
+#print axioms ATK.NSR.NSPressao.Nk_integral
+#print axioms ATK.NSR.NSPressao.norm_e0
+#print axioms ATK.NSR.NSPressao.norm_qx_le
+#print axioms ATK.NSR.NSPressao.measurable_qx_div
+#print axioms ATK.NSR.NSPressao.qx_eq
+#print axioms ATK.NSR.NSPressao.qx_add
+#print axioms ATK.NSR.NSPressao.qx_integral
+#print axioms ATK.NSR.NSPressao.amp_pk
+#print axioms ATK.NSR.NSPressao.sum_cj_cj
+#print axioms ATK.NSR.NSPressao.sum_cj_cpx
+#print axioms ATK.NSR.NSPressao.identidade_amp

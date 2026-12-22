@@ -1,5 +1,6 @@
-import ATK.NSFisico
-import ATK.NSMild
+-- Linhagem NSR: versão de origin/atk/rh-rho-independent (consolidação #258), namespace renomeado para não colidir com o main.
+import ATK.NSR.NSFisico
+import ATK.NSR.NSMild
 import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 import Mathlib.Analysis.Fourier.Inversion
 import Mathlib.Analysis.Fourier.FourierTransformDeriv
@@ -22,9 +23,9 @@ modelo genuíno `ATK.LigacaoNS.modeloNS`), a transformada `â₀ = 𝓕(u₀)` (
 open MeasureTheory Set Filter Topology ComplexConjugate FourierTransform
 open scoped Real
 
-namespace ATK.NSDado
+namespace ATK.NSR.NSDado
 
-open ATK.LigacaoNS ATK.NSFourierBase ATK.NSSuave ATK.NSSimetria ATK.NSFisico ATK.NSMild
+open ATK.LigacaoNS ATK.NSR.NSFourierBase ATK.NSR.NSSuave ATK.NSR.NSSimetria ATK.NSR.NSFisico ATK.NSR.NSMild
 
 /-- `cpx` como aplicação `ℝ`-linear contínua. -/
 noncomputable def cpxL : E3 →L[ℝ] C3 :=
@@ -158,14 +159,14 @@ theorem ahat_div (u₀ : SchwartzMap E3 E3) (hdiv : ∀ x, div u₀ x = 0) (ξ :
     exact h2 h
   · exact h
 
-end ATK.NSDado
+end ATK.NSR.NSDado
 
-#print axioms ATK.NSDado.cpxL_apply
-#print axioms ATK.NSDado.uc_apply
-#print axioms ATK.NSDado.ahat_eq
-#print axioms ATK.NSDado.ahat_cont
-#print axioms ATK.NSDado.ahat_bound
-#print axioms ATK.NSDado.ahat_dado
-#print axioms ATK.NSDado.Vf_ahat
-#print axioms ATK.NSDado.ahat_herm
-#print axioms ATK.NSDado.ahat_div
+#print axioms ATK.NSR.NSDado.cpxL_apply
+#print axioms ATK.NSR.NSDado.uc_apply
+#print axioms ATK.NSR.NSDado.ahat_eq
+#print axioms ATK.NSR.NSDado.ahat_cont
+#print axioms ATK.NSR.NSDado.ahat_bound
+#print axioms ATK.NSR.NSDado.ahat_dado
+#print axioms ATK.NSR.NSDado.Vf_ahat
+#print axioms ATK.NSR.NSDado.ahat_herm
+#print axioms ATK.NSR.NSDado.ahat_div

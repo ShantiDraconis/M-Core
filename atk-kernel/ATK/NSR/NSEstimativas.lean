@@ -1,4 +1,5 @@
-import ATK.NSEnergia
+-- Linhagem NSR: versão de origin/atk/rh-rho-independent (consolidação #258), namespace renomeado para não colidir com o main.
+import ATK.NSR.NSEnergia
 
 /-!
 # ATK — Estimativas elementares em `ℝ³` (para as estimativas de energia de ordem alta)
@@ -18,9 +19,9 @@ Camada 12 do ataque a B3 (ferramentas para a continuação):
 open MeasureTheory Set Filter Topology
 open scoped Real
 
-namespace ATK.NSEstimativas
+namespace ATK.NSR.NSEstimativas
 
-open ATK.LigacaoNS ATK.NSFourierBase ATK.NSSuave
+open ATK.LigacaoNS ATK.NSR.NSFourierBase ATK.NSR.NSSuave
 
 /-! ### Cauchy–Schwarz -/
 
@@ -355,22 +356,22 @@ theorem absorve {T Y Z K ε : ℝ} (n : ℕ) (hT : 0 ≤ T) (hY : 0 ≤ Y) (hZ :
   have : 0 ≤ ε * Y := by positivity
   linarith
 
-end ATK.NSEstimativas
+end ATK.NSR.NSEstimativas
 
-#print axioms ATK.NSEstimativas.cs_sq
-#print axioms ATK.NSEstimativas.Mansa.integrable
-#print axioms ATK.NSEstimativas.Mansa.le_const
-#print axioms ATK.NSEstimativas.Mansa.integrable_sq
-#print axioms ATK.NSEstimativas.Mansa.sqrt
-#print axioms ATK.NSEstimativas.tri_le
-#print axioms ATK.NSEstimativas.tri_leZ
-#print axioms ATK.NSEstimativas.one_add_norm_pos
-#print axioms ATK.NSEstimativas.rpow_mul_rpow
-#print axioms ATK.NSEstimativas.rpow_sq
-#print axioms ATK.NSEstimativas.rpow_natc
-#print axioms ATK.NSEstimativas.sq_mul_rpow_le
-#print axioms ATK.NSEstimativas.integrable_sq_mul_rpow
-#print axioms ATK.NSEstimativas.integrable_72
-#print axioms ATK.NSEstimativas.c72_nonneg
-#print axioms ATK.NSEstimativas.interp_L1
-#print axioms ATK.NSEstimativas.absorve
+#print axioms ATK.NSR.NSEstimativas.cs_sq
+#print axioms ATK.NSR.NSEstimativas.Mansa.integrable
+#print axioms ATK.NSR.NSEstimativas.Mansa.le_const
+#print axioms ATK.NSR.NSEstimativas.Mansa.integrable_sq
+#print axioms ATK.NSR.NSEstimativas.Mansa.sqrt
+#print axioms ATK.NSR.NSEstimativas.tri_le
+#print axioms ATK.NSR.NSEstimativas.tri_leZ
+#print axioms ATK.NSR.NSEstimativas.one_add_norm_pos
+#print axioms ATK.NSR.NSEstimativas.rpow_mul_rpow
+#print axioms ATK.NSR.NSEstimativas.rpow_sq
+#print axioms ATK.NSR.NSEstimativas.rpow_natc
+#print axioms ATK.NSR.NSEstimativas.sq_mul_rpow_le
+#print axioms ATK.NSR.NSEstimativas.integrable_sq_mul_rpow
+#print axioms ATK.NSR.NSEstimativas.integrable_72
+#print axioms ATK.NSR.NSEstimativas.c72_nonneg
+#print axioms ATK.NSR.NSEstimativas.interp_L1
+#print axioms ATK.NSR.NSEstimativas.absorve

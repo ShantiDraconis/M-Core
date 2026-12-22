@@ -1,7 +1,8 @@
+-- Linhagem NSR: versão de origin/atk/rh-rho-independent (consolidação #258), namespace renomeado para não colidir com o main.
 import ATK.NSReducao
-import ATK.NSPressao
-import ATK.NSDado
-import ATK.NSPlancherel
+import ATK.NSR.NSPressao
+import ATK.NSR.NSDado
+import ATK.NSR.NSPlancherel
 
 /-!
 # ATK — **Existência local** de soluções suaves de Navier–Stokes em `ℝ³` (Leray; Kato–Fujita)
@@ -13,12 +14,12 @@ Camada 9 do ataque a B3: o primeiro dos quatro enunciados clássicos de `ATK.NSR
 > `(u, p)` **suave** em `ℝ³ × [0, T)`, `T > 0`, de `∂ₜu + (u·∇)u = νΔu − ∇p`, `div u = 0`,
 > `u(·, 0) = u₀`, com energia `∫|u|²` e enstrofia `∫|∇u|²` finitas e limitadas em cada `[0, T']`.
 
-Construção: `â₀ = 𝓕u₀` (`ATK.NSDado`); a solução branda hermitiana `a(t, ξ)` (`ATK.NSMild`,
-`ATK.NSSimetria`); `u = Re ∫ e^{2πi⟪ξ,x⟫} a(t, ξ) dξ` e `p = Re ∫ e^{2πi⟪ξ,x⟫} p̂(t, ξ) dξ`, com
-`p̂ = (i/2π)⟪ξ, Nl(a, a)⟫/‖ξ‖²` (`ATK.NSPressao`). A suavidade vem de `ATK.NSSuave` +
-`ATK.NSTempo`; a equação, da identidade pontual em `ξ` (`identidade_amp`) e do teorema da
-convolução (`ATK.NSFisico.conv_Vf`); a energia e a enstrofia, de Plancherel
-(`ATK.NSPlancherel`).
+Construção: `â₀ = 𝓕u₀` (`ATK.NSR.NSDado`); a solução branda hermitiana `a(t, ξ)` (`ATK.NSR.NSMild`,
+`ATK.NSR.NSSimetria`); `u = Re ∫ e^{2πi⟪ξ,x⟫} a(t, ξ) dξ` e `p = Re ∫ e^{2πi⟪ξ,x⟫} p̂(t, ξ) dξ`, com
+`p̂ = (i/2π)⟪ξ, Nl(a, a)⟫/‖ξ‖²` (`ATK.NSR.NSPressao`). A suavidade vem de `ATK.NSR.NSSuave` +
+`ATK.NSR.NSTempo`; a equação, da identidade pontual em `ξ` (`identidade_amp`) e do teorema da
+convolução (`ATK.NSR.NSFisico.conv_Vf`); a energia e a enstrofia, de Plancherel
+(`ATK.NSR.NSPlancherel`).
 
 Isto **não** prova B3 nem regularidade global: faltam a unicidade fraca–forte, a continuação
 (critério de Leray) e a desigualdade de energia. **CLOSED_MATH continua false.**
@@ -27,10 +28,10 @@ Isto **não** prova B3 nem regularidade global: faltam a unicidade fraca–forte
 open MeasureTheory Set Filter Topology
 open scoped Real ContDiff
 
-namespace ATK.NSExistencia
+namespace ATK.NSR.NSExistencia
 
-open ATK.LigacaoNS ATK.NSFourierBase ATK.NSPicard ATK.NSSuave ATK.NSTempo ATK.NSSimetria
-  ATK.NSFisico ATK.NSPressao ATK.NSDado ATK.NSPlancherel
+open ATK.LigacaoNS ATK.NSR.NSFourierBase ATK.NSR.NSPicard ATK.NSR.NSSuave ATK.NSR.NSTempo ATK.NSR.NSSimetria
+  ATK.NSR.NSFisico ATK.NSR.NSPressao ATK.NSR.NSDado ATK.NSR.NSPlancherel
 
 /-! ### A parte real -/
 
@@ -430,36 +431,36 @@ theorem existenciaLocal : ATK.NSReducao.ExistenciaLocal := by
     · have : 0 ≤ A ^ 2 * I4 := by positivity
       linarith
 
-end ATK.NSExistencia
+end ATK.NSR.NSExistencia
 
-#print axioms ATK.NSExistencia.norm_re3_le
-#print axioms ATK.NSExistencia.re3_add
-#print axioms ATK.NSExistencia.re3_sub
-#print axioms ATK.NSExistencia.re3_real_smul
-#print axioms ATK.NSExistencia.re3_sum
-#print axioms ATK.NSExistencia.re3_smul_of_im
-#print axioms ATK.NSExistencia.re3_smul_cpx
-#print axioms ATK.NSExistencia.re3_ofReal_smul
-#print axioms ATK.NSExistencia.re0L_apply
-#print axioms ATK.NSExistencia.dX_clm
-#print axioms ATK.NSExistencia.Amp.differentiableAt_fatia
-#print axioms ATK.NSExistencia.Amp.dX_clm_V
-#print axioms ATK.NSExistencia.fatia_Uf
-#print axioms ATK.NSExistencia.fatia_Pf
-#print axioms ATK.NSExistencia.integrable_amp
-#print axioms ATK.NSExistencia.BoaW.integrable_ex
-#print axioms ATK.NSExistencia.identidade_V
-#print axioms ATK.NSExistencia.continuous_fatia_V
-#print axioms ATK.NSExistencia.norm_cj_smul_le
-#print axioms ATK.NSExistencia.integral_sq_le
-#print axioms ATK.NSExistencia.dX_Uf
-#print axioms ATK.NSExistencia.lap_Uf
-#print axioms ATK.NSExistencia.deriv_Uf
-#print axioms ATK.NSExistencia.grad_Pf
-#print axioms ATK.NSExistencia.real_V
-#print axioms ATK.NSExistencia.conv_Uf
-#print axioms ATK.NSExistencia.div_Uf
-#print axioms ATK.NSExistencia.NSEq_Uf
-#print axioms ATK.NSExistencia.energia_Uf
-#print axioms ATK.NSExistencia.enstrofia_Uf
-#print axioms ATK.NSExistencia.existenciaLocal
+#print axioms ATK.NSR.NSExistencia.norm_re3_le
+#print axioms ATK.NSR.NSExistencia.re3_add
+#print axioms ATK.NSR.NSExistencia.re3_sub
+#print axioms ATK.NSR.NSExistencia.re3_real_smul
+#print axioms ATK.NSR.NSExistencia.re3_sum
+#print axioms ATK.NSR.NSExistencia.re3_smul_of_im
+#print axioms ATK.NSR.NSExistencia.re3_smul_cpx
+#print axioms ATK.NSR.NSExistencia.re3_ofReal_smul
+#print axioms ATK.NSR.NSExistencia.re0L_apply
+#print axioms ATK.NSR.NSExistencia.dX_clm
+#print axioms ATK.NSR.NSExistencia.Amp.differentiableAt_fatia
+#print axioms ATK.NSR.NSExistencia.Amp.dX_clm_V
+#print axioms ATK.NSR.NSExistencia.fatia_Uf
+#print axioms ATK.NSR.NSExistencia.fatia_Pf
+#print axioms ATK.NSR.NSExistencia.integrable_amp
+#print axioms ATK.NSR.NSExistencia.BoaW.integrable_ex
+#print axioms ATK.NSR.NSExistencia.identidade_V
+#print axioms ATK.NSR.NSExistencia.continuous_fatia_V
+#print axioms ATK.NSR.NSExistencia.norm_cj_smul_le
+#print axioms ATK.NSR.NSExistencia.integral_sq_le
+#print axioms ATK.NSR.NSExistencia.dX_Uf
+#print axioms ATK.NSR.NSExistencia.lap_Uf
+#print axioms ATK.NSR.NSExistencia.deriv_Uf
+#print axioms ATK.NSR.NSExistencia.grad_Pf
+#print axioms ATK.NSR.NSExistencia.real_V
+#print axioms ATK.NSR.NSExistencia.conv_Uf
+#print axioms ATK.NSR.NSExistencia.div_Uf
+#print axioms ATK.NSR.NSExistencia.NSEq_Uf
+#print axioms ATK.NSR.NSExistencia.energia_Uf
+#print axioms ATK.NSR.NSExistencia.enstrofia_Uf
+#print axioms ATK.NSR.NSExistencia.existenciaLocal

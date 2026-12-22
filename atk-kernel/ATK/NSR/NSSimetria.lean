@@ -1,4 +1,5 @@
-import ATK.NSMild
+-- Linhagem NSR: versão de origin/atk/rh-rho-independent (consolidação #258), namespace renomeado para não colidir com o main.
+import ATK.NSR.NSMild
 
 /-!
 # ATK — Navier–Stokes: simetria hermitiana da solução branda
@@ -10,7 +11,7 @@ Camada 4b do ataque a B3. Um campo real tem transformada de Fourier **hermitiana
 * `Nl_herm`: o termo não linear preserva a simetria (mudança de variáveis `η ↦ −η`);
 * `lp_herm`: o projetor de Leray também (`P(−ξ) conj v = conj P(ξ) v`);
 * `it_herm`, `lim_herm`: as iteradas de Picard e o limite são hermitianos;
-* **`existe_branda_herm`**: a solução branda de `ATK.NSMild.existe_branda`, agora com a simetria
+* **`existe_branda_herm`**: a solução branda de `ATK.NSR.NSMild.existe_branda`, agora com a simetria
   (é o que torna real o campo de velocidades reconstruído).
 
 **CLOSED_MATH continua false.**
@@ -19,9 +20,9 @@ Camada 4b do ataque a B3. Um campo real tem transformada de Fourier **hermitiana
 open MeasureTheory Set Filter Topology ComplexConjugate
 open scoped Real
 
-namespace ATK.NSSimetria
+namespace ATK.NSR.NSSimetria
 
-open ATK.LigacaoNS ATK.NSFourierBase ATK.NSPicard ATK.NSMild
+open ATK.LigacaoNS ATK.NSR.NSFourierBase ATK.NSR.NSPicard ATK.NSR.NSMild
 
 /-! ### Conjugação em `ℂ³` -/
 
@@ -177,25 +178,25 @@ theorem existe_branda_herm {ν M : ℝ} (hν : 0 < ν) {a₀ : E3 → C3} (h₀ 
     have hw := inv_pos.mpr (w_pos m ξ)
     gcongr
 
-end ATK.NSSimetria
+end ATK.NSR.NSSimetria
 
-#print axioms ATK.NSSimetria.cj3_add
-#print axioms ATK.NSSimetria.cj3_sub
-#print axioms ATK.NSSimetria.cj3_neg
-#print axioms ATK.NSSimetria.cj3_zero
-#print axioms ATK.NSSimetria.cj3_smul
-#print axioms ATK.NSSimetria.cj3_real_smul
-#print axioms ATK.NSSimetria.norm_cj3
-#print axioms ATK.NSSimetria.integral_cj3
-#print axioms ATK.NSSimetria.intervalIntegral_cj3
-#print axioms ATK.NSSimetria.continuous_cj3
-#print axioms ATK.NSSimetria.cpx_neg
-#print axioms ATK.NSSimetria.inner_cpx_cj3
-#print axioms ATK.NSSimetria.lp_herm
-#print axioms ATK.NSSimetria.Nl_herm
-#print axioms ATK.NSSimetria.herm_heat_smul
-#print axioms ATK.NSSimetria.duhI_herm
-#print axioms ATK.NSSimetria.Phi_herm
-#print axioms ATK.NSSimetria.it_herm
-#print axioms ATK.NSSimetria.lim_herm
-#print axioms ATK.NSSimetria.existe_branda_herm
+#print axioms ATK.NSR.NSSimetria.cj3_add
+#print axioms ATK.NSR.NSSimetria.cj3_sub
+#print axioms ATK.NSR.NSSimetria.cj3_neg
+#print axioms ATK.NSR.NSSimetria.cj3_zero
+#print axioms ATK.NSR.NSSimetria.cj3_smul
+#print axioms ATK.NSR.NSSimetria.cj3_real_smul
+#print axioms ATK.NSR.NSSimetria.norm_cj3
+#print axioms ATK.NSR.NSSimetria.integral_cj3
+#print axioms ATK.NSR.NSSimetria.intervalIntegral_cj3
+#print axioms ATK.NSR.NSSimetria.continuous_cj3
+#print axioms ATK.NSR.NSSimetria.cpx_neg
+#print axioms ATK.NSR.NSSimetria.inner_cpx_cj3
+#print axioms ATK.NSR.NSSimetria.lp_herm
+#print axioms ATK.NSR.NSSimetria.Nl_herm
+#print axioms ATK.NSR.NSSimetria.herm_heat_smul
+#print axioms ATK.NSR.NSSimetria.duhI_herm
+#print axioms ATK.NSR.NSSimetria.Phi_herm
+#print axioms ATK.NSR.NSSimetria.it_herm
+#print axioms ATK.NSR.NSSimetria.lim_herm
+#print axioms ATK.NSR.NSSimetria.existe_branda_herm

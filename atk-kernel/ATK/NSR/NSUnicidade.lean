@@ -1,13 +1,14 @@
-import ATK.NSTrilinear
-import ATK.NSClasse
+-- Linhagem NSR: versão de origin/atk/rh-rho-independent (consolidação #258), namespace renomeado para não colidir com o main.
+import ATK.NSR.NSTrilinear
+import ATK.NSR.NSClasse
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 
 /-!
 # ATK — Navier–Stokes: unicidade fraca–forte
 
 Camada 22 do ataque a B3 (passos U-7, U-8). A solução `U₁` da classe de Fourier
-(`ATK.NSClasse.ClasseF`, amplitude `a` com todas as cotas `w_m⁻¹`) e uma solução suave qualquer
-`U₂` (amplitude `bt`, só `L²` com `‖ξ‖ bt ∈ L²`, `ATK.NSIdent`) resolvem a mesma equação branda
+(`ATK.NSR.NSClasse.ClasseF`, amplitude `a` com todas as cotas `w_m⁻¹`) e uma solução suave qualquer
+`U₂` (amplitude `bt`, só `L²` com `‖ξ‖ bt ∈ L²`, `ATK.NSR.NSIdent`) resolvem a mesma equação branda
 com o mesmo dado. Para `d = a − bt`:
 
 * identidade de energia pontual em `ξ` (`energia_edo`, sem derivar: funções lipschitzianas com
@@ -23,10 +24,10 @@ com o mesmo dado. Para `d = a − bt`:
 open MeasureTheory FourierTransform SchwartzMap Filter Set ComplexConjugate Topology
 open scoped ContDiff InnerProductSpace Real Nat
 
-namespace ATK.NSUnicidade
+namespace ATK.NSR.NSUnicidade
 
-open ATK.LigacaoNS ATK.NSFourierBase ATK.NSSuave ATK.NSFisico ATK.NSL2 ATK.NSDado ATK.NSPicard
-  ATK.NSFracaFourier ATK.NSDuhamel ATK.NSIdent
+open ATK.LigacaoNS ATK.NSR.NSFourierBase ATK.NSR.NSSuave ATK.NSR.NSFisico ATK.NSR.NSL2 ATK.NSR.NSDado ATK.NSR.NSPicard
+  ATK.NSR.NSFracaFourier ATK.NSR.NSDuhamel ATK.NSR.NSIdent
 
 /-! ### Gronwall na forma integral -/
 
@@ -256,7 +257,7 @@ theorem energia_edo {l t M : ℝ} {g : ℝ → C3} (hl : 0 ≤ l) (ht : 0 ≤ t)
 
 section Abstrata
 
-open ATK.NSTrilinear
+open ATK.NSR.NSTrilinear
 
 theorem integral_sq_le_nH1 {f : E3 → C3} (hf2 : MemLp f 2) (hH : H1 f) :
     ∫ ξ, ‖f ξ‖ ^ 2 ≤ nH1 f := by
@@ -268,23 +269,23 @@ theorem integral_sq_le_nH1 {f : E3 → C3} (hf2 : MemLp f 2) (hH : H1 f) :
 
 /-- O forçante da diferença na frequência `ξ`. -/
 noncomputable def gD (a G : ℝ → E3 → C3) (ξ : E3) (q : ℝ) : C3 :=
-  -ATK.NSFourierBase.lp ξ (Nl (a q) (a q) ξ - G q ξ)
+  -ATK.NSR.NSFourierBase.lp ξ (Nl (a q) (a q) ξ - G q ξ)
 
 /-- **Unicidade fraca–forte no lado de Fourier.** Uma amplitude `a` da classe de Fourier e uma
 amplitude `b` só em `H¹` (uniformemente em `[0, t]`), conjuntamente mensurável, hermitiana e de
 divergência nula, que resolvem a mesma equação branda com o mesmo dado, coincidem q.t.p. -/
 theorem unicidade_fourier {ν t : ℝ} {a b G : ℝ → E3 → C3} (hν : 0 ≤ ν) (ht : 0 ≤ t)
-    (ha : ATK.NSTempo.BoaW a) (hah : ∀ r, ATK.NSSimetria.Herm (a r)) (had : ∀ r ξ, ⟪cpx ξ, a r ξ⟫_ℂ = 0)
+    (ha : ATK.NSR.NSTempo.BoaW a) (hah : ∀ r, ATK.NSR.NSSimetria.Herm (a r)) (had : ∀ r ξ, ⟪cpx ξ, a r ξ⟫_ℂ = 0)
     (ham : ∀ r ∈ Icc 0 t, ∀ ξ,
       a r ξ = heat ν r ξ • a 0 ξ - ∫ q in (0 : ℝ)..r, duhI ν a a r q ξ)
     (hbm : StronglyMeasurable fun p : ℝ × E3 => b p.1 p.2)
-    (hbh : ∀ r ∈ Icc 0 t, ATK.NSSimetria.Herm (b r)) (hbd : ∀ r ∈ Icc 0 t, ∀ ξ, ⟪cpx ξ, b r ξ⟫_ℂ = 0)
+    (hbh : ∀ r ∈ Icc 0 t, ATK.NSR.NSSimetria.Herm (b r)) (hbd : ∀ r ∈ Icc 0 t, ∀ ξ, ⟪cpx ξ, b r ξ⟫_ℂ = 0)
     (hb2 : ∀ r ∈ Icc 0 t, MemLp (b r) 2) {Cb : ℝ}
     (hbH : ∀ r ∈ Icc 0 t, H1 (b r) ∧ nH1 (b r) ≤ Cb)
     (hGm : StronglyMeasurable fun p : ℝ × E3 => G p.1 p.2)
     (hG : ∀ r ∈ Icc 0 t, ∀ ξ, G r ξ = Nl (b r) (b r) ξ)
     (hbmild : ∀ r ∈ Icc 0 t, ∀ ξ, b r ξ = heat ν r ξ • a 0 ξ -
-      ∫ q in (0 : ℝ)..r, heat ν (r - q) ξ • ATK.NSFourierBase.lp ξ (G q ξ)) :
+      ∫ q in (0 : ℝ)..r, heat ν (r - q) ξ • ATK.NSR.NSFourierBase.lp ξ (G q ξ)) :
     ∀ r ∈ Icc 0 t, ∀ᵐ ξ, a r ξ = b r ξ := by
   -- constantes
   obtain ⟨A, hA0, hA⟩ := ha.bound 5
@@ -298,7 +299,7 @@ theorem unicidade_fourier {ν t : ℝ} {a b G : ℝ → E3 → C3} (hν : 0 ≤ 
   have hbm_r : ∀ r, Measurable (b r) := fun r =>
     Measurable.comp (g := fun p : ℝ × E3 => b p.1 p.2) (f := fun ξ : E3 => (r, ξ)) hbm.measurable
       (measurable_const.prodMk measurable_id)
-  have ha2 : ∀ r, MemLp (a r) 2 := fun r => ATK.NSPlancherel.memLp_two_of_bound
+  have ha2 : ∀ r, MemLp (a r) 2 := fun r => ATK.NSR.NSPlancherel.memLp_two_of_bound
     (ham_r r).aestronglyMeasurable (fun ζ => (hA r ζ).trans
       (mul_le_mul_of_nonneg_left (w_inv_anti (by norm_num) ζ) hA0))
   have haH : ∀ r, H1 (a r) ∧ nH1 (a r) ≤ Ca := fun r => H1_of_bound (ham_r r) (hA r)
@@ -310,7 +311,7 @@ theorem unicidade_fourier {ν t : ℝ} {a b G : ℝ → E3 → C3} (hν : 0 ≤ 
   have hNa : Continuous fun p : ℝ × E3 => Nl (a p.1) (a p.1) p.2 := continuous_Nl hA4 hA4
   have hgDm : Measurable fun p : ℝ × E3 => gD a G p.2 p.1 := by
     unfold gD
-    exact (ATK.NSIdent.measurable_lp.comp (measurable_snd.prodMk
+    exact (ATK.NSR.NSIdent.measurable_lp.comp (measurable_snd.prodMk
       (hNa.measurable.sub hGm.measurable))).neg
   have hgDb : ∀ q ∈ Icc 0 t, ∀ ξ, ‖gD a G ξ q‖ ≤ 2 * π * ‖ξ‖ * (Ca + Cb) := by
     intro q hq ξ
@@ -345,21 +346,21 @@ theorem unicidade_fourier {ν t : ℝ} {a b G : ℝ → E3 → C3} (hν : 0 ≤ 
           (f := fun q : ℝ => ((r, q), ξ)) (continuous_duhI hA4 hA4 ν) (by fun_prop)
       exact hc.intervalIntegrable _ _
     have i2 : IntervalIntegrable
-        (fun q => heat ν (r - q) ξ • ATK.NSFourierBase.lp ξ (G q ξ)) volume 0 r := by
+        (fun q => heat ν (r - q) ξ • ATK.NSR.NSFourierBase.lp ξ (G q ξ)) volume 0 r := by
       rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hr.1]
       have hGs : Measurable fun q => G q ξ :=
         Measurable.comp (g := fun p : ℝ × E3 => G p.1 p.2) (f := fun q : ℝ => (q, ξ))
           hGm.measurable (measurable_id.prodMk measurable_const)
-      have hm : Measurable fun q => heat ν (r - q) ξ • ATK.NSFourierBase.lp ξ (G q ξ) :=
+      have hm : Measurable fun q => heat ν (r - q) ξ • ATK.NSR.NSFourierBase.lp ξ (G q ξ) :=
         ((continuous_heat ν).measurable.comp ((measurable_const.sub measurable_id).prodMk
           (measurable_const (a := ξ)))).smul
-          (ATK.NSIdent.measurable_lp.comp ((measurable_const (a := ξ)).prodMk hGs))
+          (ATK.NSR.NSIdent.measurable_lp.comp ((measurable_const (a := ξ)).prodMk hGs))
       refine Measure.integrableOn_of_bounded (M := 2 * π * ‖ξ‖ * Cb) (by simp)
         hm.aestronglyMeasurable ?_
       refine (ae_restrict_iff' measurableSet_Ioc).mpr (Eventually.of_forall fun q hq => ?_)
       have hq' : q ∈ Icc 0 t := ⟨hq.1.le, hq.2.trans hr.2⟩
       rw [norm_smul, Real.norm_of_nonneg (heat_pos _ _ _).le]
-      calc heat ν (r - q) ξ * ‖ATK.NSFourierBase.lp ξ (G q ξ)‖ ≤ 1 * ‖G q ξ‖ :=
+      calc heat ν (r - q) ξ * ‖ATK.NSR.NSFourierBase.lp ξ (G q ξ)‖ ≤ 1 * ‖G q ξ‖ :=
             mul_le_mul (heat_le_one hν (by linarith [hq.2]) ξ) (norm_lp_le _ _) (norm_nonneg _)
               zero_le_one
         _ ≤ 2 * π * ‖ξ‖ * Cb := by
@@ -371,7 +372,7 @@ theorem unicidade_fourier {ν t : ℝ} {a b G : ℝ → E3 → C3} (hν : 0 ≤ 
     unfold fE
     refine intervalIntegral.integral_congr (fun q _ => ?_)
     simp only [duhI, gD]
-    rw [ATK.NSFourierBase.lp_sub, ← smul_sub, neg_sub]
+    rw [ATK.NSR.NSFourierBase.lp_sub, ← smul_sub, neg_sub]
     rfl
   -- o integrando de energia
   set ψ : E3 × ℝ → ℝ := fun p => 2 * (⟪a p.2 p.1 - b p.2 p.1, gD a G p.1 p.2⟫_ℂ).re with hψ
@@ -511,7 +512,7 @@ end Abstrata
 
 section Aplicacao
 
-open ATK.NSTrilinear
+open ATK.NSR.NSTrilinear
 
 variable {ν T : ℝ} {u₀ : E3 → E3} {U : E3 × ℝ → E3} {P : E3 × ℝ → ℝ}
 
@@ -531,7 +532,7 @@ theorem stronglyMeasurable_btc (h : SolucaoLocal ν u₀ T U P) (u₀S : Schwart
     (measurableSet_lt measurable_const measurable_snd).inter
       (measurableSet_le measurable_snd (hcc.measurable.comp (measurable_fst.comp measurable_fst)))
   set F : (ℝ × E3) × ℝ → C3 := fun q =>
-    heat ν (c q.1.1 - q.2) q.1.2 • ATK.NSFourierBase.lp q.1.2 (NU U (c q.2) q.1.2) with hF
+    heat ν (c q.1.1 - q.2) q.1.2 • ATK.NSR.NSFourierBase.lp q.1.2 (NU U (c q.2) q.1.2) with hF
   have hFm : Measurable F := by
     have h1 : Measurable fun q : (ℝ × E3) × ℝ => heat ν (c q.1.1 - q.2) q.1.2 :=
       (continuous_heat ν).measurable.comp
@@ -542,7 +543,7 @@ theorem stronglyMeasurable_btc (h : SolucaoLocal ν u₀ T U P) (u₀S : Schwart
         (f := fun q : (ℝ × E3) × ℝ => (q.2, q.1.2))
         (stronglyMeasurable_NUc h ht0 ht).measurable
         (measurable_snd.prodMk (measurable_snd.comp measurable_fst))
-    exact h1.smul (ATK.NSIdent.measurable_lp.comp ((measurable_snd.comp measurable_fst).prodMk h2))
+    exact h1.smul (ATK.NSR.NSIdent.measurable_lp.comp ((measurable_snd.comp measurable_fst).prodMk h2))
   have e : (fun p : ℝ × E3 => bt ν U u₀S (c p.1) p.2) =
       fun p => heat ν (c p.1) p.2 • ahat u₀S p.2 - ∫ s, S.indicator F (p, s) := by
     funext p
@@ -554,7 +555,7 @@ theorem stronglyMeasurable_btc (h : SolucaoLocal ν u₀ T U P) (u₀S : Schwart
       rw [indicator_of_mem hs]
       show _ = S.indicator F (p, s)
       rw [indicator_of_mem hS']
-      show _ = heat ν (c p.1 - s) p.2 • ATK.NSFourierBase.lp p.2 (NU U (c s) p.2)
+      show _ = heat ν (c p.1 - s) p.2 • ATK.NSR.NSFourierBase.lp p.2 (NU U (c s) p.2)
       rw [hcs s hs.1.le (hs.2.trans (hct _))]
     · have hS' : (p, s) ∉ S := hs
       rw [indicator_of_notMem hs]
@@ -592,30 +593,30 @@ end Aplicacao
 
 /-! ### Unicidade fraca–forte na classe de Fourier -/
 
-open ATK.NSTrilinear in
+open ATK.NSR.NSTrilinear in
 /-- **Unicidade fraca–forte**: uma solução da classe de Fourier coincide com qualquer solução
 suave do modelo genuíno, no intervalo comum. -/
-theorem unicidadeF : ATK.NSClasse.UnicidadeD fun d => ATK.NSClasse.ClasseF d.1 := by
+theorem unicidadeF : ATK.NSR.NSClasse.UnicidadeD fun d => ATK.NSR.NSClasse.ClasseF d.1 := by
   rintro ⟨ν, u₀⟩ ⟨hν, ⟨u₀S, hu₀S⟩, hdiv⟩ T₁ T₂ U₁ U₂ P₁ P₂ ⟨hsol₁, hR⟩ h₂ x t ht0 ht₁ ht₂
   simp only at hν hdiv hu₀S hsol₁ hR h₂ ⊢
   subst hu₀S
   obtain ⟨a, ha, hah, had, ham, hU⟩ := hR t ht0 ht₁
   have hu₀ : ∀ x, u₀S x = u₀S x := fun _ => rfl
-  have hdiv₀ : ∀ ξ, ⟪cpx ξ, ahat u₀S ξ⟫_ℂ = 0 := ATK.NSDado.ahat_div u₀S hdiv
+  have hdiv₀ : ∀ ξ, ⟪cpx ξ, ahat u₀S ξ⟫_ℂ = 0 := ATK.NSR.NSDado.ahat_div u₀S hdiv
   have htT : t ∈ Ico 0 T₂ := ⟨ht0, ht₂⟩
   -- `a(0) = â₀`
-  have hVf : ∀ y, ATK.NSSuave.Vf (a 0) y = ATK.NSSuave.Vf (ahat u₀S) y := by
+  have hVf : ∀ y, ATK.NSR.NSSuave.Vf (a 0) y = ATK.NSR.NSSuave.Vf (ahat u₀S) y := by
     intro y
-    have e1 : U₁ (y, 0) = re3 (ATK.NSSuave.Vf (a 0) y) := by
+    have e1 : U₁ (y, 0) = re3 (ATK.NSR.NSSuave.Vf (a 0) y) := by
       rw [hU y 0 le_rfl ht0]
-      simp [ATK.NSExistencia.Uf, ATK.NSSuave.V, ATK.NSTempo.ader_zero]
+      simp [ATK.NSR.NSExistencia.Uf, ATK.NSR.NSSuave.V, ATK.NSR.NSTempo.ader_zero]
     have e2 : U₁ (y, 0) = u₀S y := hsol₁.2.2.1 y
-    rw [ATK.NSDado.Vf_ahat, ← cpx_re3 (ATK.NSFisico.Vf_real (hah 0) y), ← e1, e2]
+    rw [ATK.NSR.NSDado.Vf_ahat, ← cpx_re3 (ATK.NSR.NSFisico.Vf_real (hah 0) y), ← e1, e2]
   obtain ⟨A4, hA40, hA4⟩ := ha.bound 4
-  obtain ⟨B4, -, hB4⟩ := ATK.NSDado.ahat_bound u₀S 4
+  obtain ⟨B4, -, hB4⟩ := ATK.NSR.NSDado.ahat_bound u₀S 4
   have hahat : Continuous (ahat u₀S) := continuous_fourier_L1 (uc u₀S).integrable
   have ha0 : a 0 = ahat u₀S :=
-    ATK.NSContinuacao.amp_inj (ha.cont_s 0) hahat (hA4 0) hB4 hVf
+    ATK.NSR.NSContinuacao.amp_inj (ha.cont_s 0) hahat (hA4 0) hB4 hVf
   -- a cota de energia e enstrofia da solução suave em `[0, t]`
   obtain ⟨C, hC⟩ := h₂.2.2.2.2.2 t ht₂
   set c : ℝ → ℝ := fun s => max 0 (min s t) with hc
@@ -644,7 +645,7 @@ theorem unicidadeF : ATK.NSClasse.UnicidadeD fun d => ATK.NSClasse.ClasseF d.1 :
     (G := fun r ξ => NU U₂ (c r) ξ) hν.le ht0 ha hah had ham
     (stronglyMeasurable_btc h₂ u₀S ht0 ht₂)
     (fun r hr => by
-      show ATK.NSSimetria.Herm (bt ν U₂ u₀S (c r))
+      show ATK.NSR.NSSimetria.Herm (bt ν U₂ u₀S (c r))
       rw [hcs r hr]; exact bt_herm u₀S r)
     (fun r hr ξ => by
       show ⟪cpx ξ, bt ν U₂ u₀S (c r) ξ⟫_ℂ = 0
@@ -658,12 +659,12 @@ theorem unicidadeF : ATK.NSClasse.UnicidadeD fun d => ATK.NSClasse.ClasseF d.1 :
       rw [hcs r hr]; exact NU_eq_Nl h₂ hν.le u₀S hu₀ hdiv₀ (hIco r hr) ξ)
     (fun r hr ξ => by
       show bt ν U₂ u₀S (c r) ξ = heat ν r ξ • a 0 ξ -
-        ∫ q in (0 : ℝ)..r, heat ν (r - q) ξ • ATK.NSFourierBase.lp ξ (NU U₂ (c q) ξ)
+        ∫ q in (0 : ℝ)..r, heat ν (r - q) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U₂ (c q) ξ)
       rw [hcs r hr, ha0, bt]
       congr 1
       refine intervalIntegral.integral_congr (fun q hq => ?_)
       rw [uIcc_of_le hr.1] at hq
-      show _ = heat ν (r - q) ξ • ATK.NSFourierBase.lp ξ (NU U₂ (c q) ξ)
+      show _ = heat ν (r - q) ξ • ATK.NSR.NSFourierBase.lp ξ (NU U₂ (c q) ξ)
       rw [hcs q ⟨hq.1, hq.2.trans hr.2⟩])
     t ⟨ht0, le_rfl⟩
   -- identificação no espaço físico
@@ -679,33 +680,33 @@ theorem unicidadeF : ATK.NSClasse.UnicidadeD fun d => ATK.NSClasse.ClasseF d.1 :
     exact h1.trans h2.symm
   obtain ⟨A5, -, hA5⟩ := ha.bound 4
   have ha1 : Integrable (a t) :=
-    ATK.NSPlancherel.integrable_of_bound (ha.cont_s t).aestronglyMeasurable (hA5 t)
+    ATK.NSR.NSPlancherel.integrable_of_bound (ha.cont_s t).aestronglyMeasurable (hA5 t)
   have ha2 : MemLp (a t) 2 :=
-    ATK.NSPlancherel.memLp_two_of_bound (ha.cont_s t).aestronglyMeasurable (hA5 t)
+    ATK.NSR.NSPlancherel.memLp_two_of_bound (ha.cont_s t).aestronglyMeasurable (hA5 t)
   have hL : ha2.toLp (a t) = 𝓕 (hu2.toLp _) := Lp.ext (ha2.coeFn_toLp.trans hat)
   have hinv : (𝓕⁻ (ha2.toLp (a t)) : Lp C3 2 (volume : Measure E3)) = hu2.toLp _ := by
     rw [hL]; exact FourierTransform.fourierInv_fourier_eq _
-  have e1 := ATK.NSPlancherel.fourierInv_toLp_ae_eq ha1 ha2
+  have e1 := ATK.NSR.NSPlancherel.fourierInv_toLp_ae_eq ha1 ha2
   rw [hinv] at e1
   have e2 : (fun y => cpx (U₂ (y, t))) =ᵐ[volume] 𝓕⁻ (a t) := hu2.coeFn_toLp.symm.trans e1
   have heq : (fun y => cpx (U₂ (y, t))) = 𝓕⁻ (a t) :=
     ((contDiff_cU h₂ htT).continuous.ae_eq_iff_eq volume
-      (ATK.NSPlancherel.continuous_fourierInv ha1)).mp e2
-  have eU1 : U₁ (x, t) = re3 (ATK.NSSuave.Vf (a t) x) := by
+      (ATK.NSR.NSPlancherel.continuous_fourierInv ha1)).mp e2
+  have eU1 : U₁ (x, t) = re3 (ATK.NSR.NSSuave.Vf (a t) x) := by
     rw [hU x t ht0 le_rfl]
-    simp [ATK.NSExistencia.Uf, ATK.NSSuave.V, ATK.NSTempo.ader_zero]
-  rw [eU1, ATK.NSPlancherel.Vf_eq_fourierInv, ← congrFun heq x, re3_cpx]
+    simp [ATK.NSR.NSExistencia.Uf, ATK.NSR.NSSuave.V, ATK.NSR.NSTempo.ader_zero]
+  rw [eU1, ATK.NSR.NSPlancherel.Vf_eq_fourierInv, ← congrFun heq x, re3_cpx]
 
-end ATK.NSUnicidade
+end ATK.NSR.NSUnicidade
 
-#print axioms ATK.NSUnicidade.gronwall_int
-#print axioms ATK.NSUnicidade.fE_eq
-#print axioms ATK.NSUnicidade.norm_sq_lip
-#print axioms ATK.NSUnicidade.re_inner_self_C3
-#print axioms ATK.NSUnicidade.hasDerivAt_norm_sq_C3
-#print axioms ATK.NSUnicidade.energia_edo
-#print axioms ATK.NSUnicidade.integral_sq_le_nH1
-#print axioms ATK.NSUnicidade.unicidade_fourier
-#print axioms ATK.NSUnicidade.stronglyMeasurable_btc
-#print axioms ATK.NSUnicidade.H1_of_enstrofia
-#print axioms ATK.NSUnicidade.unicidadeF
+#print axioms ATK.NSR.NSUnicidade.gronwall_int
+#print axioms ATK.NSR.NSUnicidade.fE_eq
+#print axioms ATK.NSR.NSUnicidade.norm_sq_lip
+#print axioms ATK.NSR.NSUnicidade.re_inner_self_C3
+#print axioms ATK.NSR.NSUnicidade.hasDerivAt_norm_sq_C3
+#print axioms ATK.NSR.NSUnicidade.energia_edo
+#print axioms ATK.NSR.NSUnicidade.integral_sq_le_nH1
+#print axioms ATK.NSR.NSUnicidade.unicidade_fourier
+#print axioms ATK.NSR.NSUnicidade.stronglyMeasurable_btc
+#print axioms ATK.NSR.NSUnicidade.H1_of_enstrofia
+#print axioms ATK.NSR.NSUnicidade.unicidadeF

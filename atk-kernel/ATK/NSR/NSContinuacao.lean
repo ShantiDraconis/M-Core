@@ -1,4 +1,5 @@
-import ATK.NSCotaUniforme
+-- Linhagem NSR: versão de origin/atk/rh-rho-independent (consolidação #258), namespace renomeado para não colidir com o main.
+import ATK.NSR.NSCotaUniforme
 
 /-!
 # ATK — Navier–Stokes: a continuação com enstrofia limitada (critério de Leray)
@@ -13,7 +14,7 @@ Ingredientes:
 * `enstrofia_eq`: `∫ |∇u|² = 4π² ∫ ‖ξ‖² ‖â‖²`;
 * `colagem_amp`: concatenação de duas soluções brandas (propriedade de semigrupo do calor);
 * `solucao_de_amp`: a solução física construída a partir de uma amplitude branda qualquer;
-* a cota uniforme `ATK.NSCotaUniforme` dá um tempo de reinício uniforme `T₀(ν, M₄)`.
+* a cota uniforme `ATK.NSR.NSCotaUniforme` dá um tempo de reinício uniforme `T₀(ν, M₄)`.
 
 **CLOSED_MATH continua false.**
 -/
@@ -21,12 +22,12 @@ Ingredientes:
 open MeasureTheory Set Filter Topology FourierTransform
 open scoped Real ContDiff
 
-namespace ATK.NSContinuacao
+namespace ATK.NSR.NSContinuacao
 
-open ATK.LigacaoNS ATK.NSReducao ATK.NSFourierBase ATK.NSPicard ATK.NSMild ATK.NSSuave
-  ATK.NSTempo ATK.NSSimetria ATK.NSFisico ATK.NSPressao ATK.NSDado ATK.NSPlancherel
-  ATK.NSExistencia ATK.NSEnergia ATK.NSClasse ATK.NSEstimativas ATK.NSAltaOrdem
-  ATK.NSCotaUniforme
+open ATK.LigacaoNS ATK.NSReducao ATK.NSR.NSFourierBase ATK.NSR.NSPicard ATK.NSR.NSMild ATK.NSR.NSSuave
+  ATK.NSR.NSTempo ATK.NSR.NSSimetria ATK.NSR.NSFisico ATK.NSR.NSPressao ATK.NSR.NSDado ATK.NSR.NSPlancherel
+  ATK.NSR.NSExistencia ATK.NSR.NSEnergia ATK.NSR.NSClasse ATK.NSR.NSEstimativas ATK.NSR.NSAltaOrdem
+  ATK.NSR.NSCotaUniforme
 
 /-! ### A solução branda com tempo explícito -/
 
@@ -418,23 +419,23 @@ theorem continuacaoF : ContinuacaoD fun d => ClasseF d.1 := by
   rw [hu] at hsolc
   exact ⟨t₀ + τ, hT₂, Uf ν (cola t₀ a b), Pf ν (cola t₀ a b), hsolc⟩
 
-end ATK.NSContinuacao
+end ATK.NSR.NSContinuacao
 
-#print axioms ATK.NSContinuacao.existe_branda_T
-#print axioms ATK.NSContinuacao.amp_inj
-#print axioms ATK.NSContinuacao.herm_cj_smul
-#print axioms ATK.NSContinuacao.norm_cj_smul_sq
-#print axioms ATK.NSContinuacao.enstrofia_eq
-#print axioms ATK.NSContinuacao.J1_le_of
-#print axioms ATK.NSContinuacao.heat_add
-#print axioms ATK.NSContinuacao.cola_le
-#print axioms ATK.NSContinuacao.cola_gt
-#print axioms ATK.NSContinuacao.cola_ge
-#print axioms ATK.NSContinuacao.BoaW.de_cola
-#print axioms ATK.NSContinuacao.cola_herm
-#print axioms ATK.NSContinuacao.cola_div
-#print axioms ATK.NSContinuacao.duhI_congr
-#print axioms ATK.NSContinuacao.continuous_duhI_s
-#print axioms ATK.NSContinuacao.cola_mild
-#print axioms ATK.NSContinuacao.solucao_de_amp
-#print axioms ATK.NSContinuacao.continuacaoF
+#print axioms ATK.NSR.NSContinuacao.existe_branda_T
+#print axioms ATK.NSR.NSContinuacao.amp_inj
+#print axioms ATK.NSR.NSContinuacao.herm_cj_smul
+#print axioms ATK.NSR.NSContinuacao.norm_cj_smul_sq
+#print axioms ATK.NSR.NSContinuacao.enstrofia_eq
+#print axioms ATK.NSR.NSContinuacao.J1_le_of
+#print axioms ATK.NSR.NSContinuacao.heat_add
+#print axioms ATK.NSR.NSContinuacao.cola_le
+#print axioms ATK.NSR.NSContinuacao.cola_gt
+#print axioms ATK.NSR.NSContinuacao.cola_ge
+#print axioms ATK.NSR.NSContinuacao.BoaW.de_cola
+#print axioms ATK.NSR.NSContinuacao.cola_herm
+#print axioms ATK.NSR.NSContinuacao.cola_div
+#print axioms ATK.NSR.NSContinuacao.duhI_congr
+#print axioms ATK.NSR.NSContinuacao.continuous_duhI_s
+#print axioms ATK.NSR.NSContinuacao.cola_mild
+#print axioms ATK.NSR.NSContinuacao.solucao_de_amp
+#print axioms ATK.NSR.NSContinuacao.continuacaoF

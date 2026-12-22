@@ -1,4 +1,5 @@
-import ATK.NSFourierBase
+-- Linhagem NSR: versão de origin/atk/rh-rho-independent (consolidação #258), namespace renomeado para não colidir com o main.
+import ATK.NSR.NSFourierBase
 import Mathlib.Analysis.Calculus.TangentCone.Real
 import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
@@ -27,9 +28,9 @@ Nada aqui é sobre Navier–Stokes; **CLOSED_MATH continua false.**
 open MeasureTheory Set Filter Topology Asymptotics
 open scoped Real ContDiff
 
-namespace ATK.NSSuave
+namespace ATK.NSR.NSSuave
 
-open ATK.LigacaoNS ATK.NSFourierBase
+open ATK.LigacaoNS ATK.NSR.NSFourierBase
 
 /-! ### O caráter `e^{2πi⟪ξ, x⟫}` -/
 
@@ -490,39 +491,39 @@ theorem Amp.contDiffOn_V_infty {T : ℝ} (hT : 0 < T) {b : ℕ → ℝ → E3 �
     ContDiffOn ℝ ∞ (V (b 0)) (univ ×ˢ Icc 0 T) :=
   contDiffOn_infty.mpr fun n => contDiffOn_V hT n b hb
 
-end ATK.NSSuave
+end ATK.NSR.NSSuave
 
-#print axioms ATK.NSSuave.norm_ex
-#print axioms ATK.NSSuave.continuous_ex
-#print axioms ATK.NSSuave.continuous_ex_right
-#print axioms ATK.NSSuave.ex_add
-#print axioms ATK.NSSuave.norm_exp_I_sub_one_le
-#print axioms ATK.NSSuave.norm_exp_I_sub_le
-#print axioms ATK.NSSuave.abs_inner_le
-#print axioms ATK.NSSuave.norm_ex_sub_one_le
-#print axioms ATK.NSSuave.norm_ex_sub_le
-#print axioms ATK.NSSuave.w_inv_anti
-#print axioms ATK.NSSuave.w_add
-#print axioms ATK.NSSuave.norm_le_w1
-#print axioms ATK.NSSuave.norm_sq_le_w2
-#print axioms ATK.NSSuave.Amp.shift
-#print axioms ATK.NSSuave.Amp.mulc
-#print axioms ATK.NSSuave.Amp.bound_le
-#print axioms ATK.NSSuave.Amp.intervalIntegrable
-#print axioms ATK.NSSuave.Amp.sub_eq
-#print axioms ATK.NSSuave.mem_Icc_of_uIoc
-#print axioms ATK.NSSuave.abs_sub_le_of_uIoc
-#print axioms ATK.NSSuave.Amp.norm_sub_le
-#print axioms ATK.NSSuave.Amp.norm_sub_sub_le
-#print axioms ATK.NSSuave.integrable_ex_smul
-#print axioms ATK.NSSuave.Amp.integrable
-#print axioms ATK.NSSuave.Amp.continuousOn_V
-#print axioms ATK.NSSuave.norm_cj_le
-#print axioms ATK.NSSuave.continuous_cj
-#print axioms ATK.NSSuave.Amp.mulcj
-#print axioms ATK.NSSuave.sum_cj_smul
-#print axioms ATK.NSSuave.Lmap_apply
-#print axioms ATK.NSSuave.Amp.hasFDerivWithinAt_V
-#print axioms ATK.NSSuave.uniqueDiffOn_faixa
-#print axioms ATK.NSSuave.contDiffOn_V
-#print axioms ATK.NSSuave.Amp.contDiffOn_V_infty
+#print axioms ATK.NSR.NSSuave.norm_ex
+#print axioms ATK.NSR.NSSuave.continuous_ex
+#print axioms ATK.NSR.NSSuave.continuous_ex_right
+#print axioms ATK.NSR.NSSuave.ex_add
+#print axioms ATK.NSR.NSSuave.norm_exp_I_sub_one_le
+#print axioms ATK.NSR.NSSuave.norm_exp_I_sub_le
+#print axioms ATK.NSR.NSSuave.abs_inner_le
+#print axioms ATK.NSR.NSSuave.norm_ex_sub_one_le
+#print axioms ATK.NSR.NSSuave.norm_ex_sub_le
+#print axioms ATK.NSR.NSSuave.w_inv_anti
+#print axioms ATK.NSR.NSSuave.w_add
+#print axioms ATK.NSR.NSSuave.norm_le_w1
+#print axioms ATK.NSR.NSSuave.norm_sq_le_w2
+#print axioms ATK.NSR.NSSuave.Amp.shift
+#print axioms ATK.NSR.NSSuave.Amp.mulc
+#print axioms ATK.NSR.NSSuave.Amp.bound_le
+#print axioms ATK.NSR.NSSuave.Amp.intervalIntegrable
+#print axioms ATK.NSR.NSSuave.Amp.sub_eq
+#print axioms ATK.NSR.NSSuave.mem_Icc_of_uIoc
+#print axioms ATK.NSR.NSSuave.abs_sub_le_of_uIoc
+#print axioms ATK.NSR.NSSuave.Amp.norm_sub_le
+#print axioms ATK.NSR.NSSuave.Amp.norm_sub_sub_le
+#print axioms ATK.NSR.NSSuave.integrable_ex_smul
+#print axioms ATK.NSR.NSSuave.Amp.integrable
+#print axioms ATK.NSR.NSSuave.Amp.continuousOn_V
+#print axioms ATK.NSR.NSSuave.norm_cj_le
+#print axioms ATK.NSR.NSSuave.continuous_cj
+#print axioms ATK.NSR.NSSuave.Amp.mulcj
+#print axioms ATK.NSR.NSSuave.sum_cj_smul
+#print axioms ATK.NSR.NSSuave.Lmap_apply
+#print axioms ATK.NSR.NSSuave.Amp.hasFDerivWithinAt_V
+#print axioms ATK.NSR.NSSuave.uniqueDiffOn_faixa
+#print axioms ATK.NSR.NSSuave.contDiffOn_V
+#print axioms ATK.NSR.NSSuave.Amp.contDiffOn_V_infty

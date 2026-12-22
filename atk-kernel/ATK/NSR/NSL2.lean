@@ -1,5 +1,6 @@
-import ATK.NSPlancherel
-import ATK.NSEstimativas
+-- Linhagem NSR: versão de origin/atk/rh-rho-independent (consolidação #258), namespace renomeado para não colidir com o main.
+import ATK.NSR.NSPlancherel
+import ATK.NSR.NSEstimativas
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.Analysis.Fourier.Convolution
 
@@ -24,9 +25,9 @@ qualquer com a solução da classe de Fourier é preciso ler, no lado de Fourier
 open MeasureTheory FourierTransform SchwartzMap Filter Set ComplexConjugate
 open scoped ContDiff InnerProductSpace Real Convolution
 
-namespace ATK.NSL2
+namespace ATK.NSR.NSL2
 
-open ATK.LigacaoNS ATK.NSFourierBase ATK.NSSuave ATK.NSPlancherel
+open ATK.LigacaoNS ATK.NSR.NSFourierBase ATK.NSR.NSSuave ATK.NSR.NSPlancherel
 
 /-! ### A transformada em `L²` -/
 
@@ -277,7 +278,7 @@ theorem integral_norm_mul_sub_le {F G : E3 → C3} (hF : MemLp F 2) (hG : MemLp 
     hG.aestronglyMeasurable.comp_measurePreserving (Measure.measurePreserving_sub_left volume ξ)
   have hG2 : Integrable fun η => ‖G (ξ - η)‖ ^ 2 :=
     (integrable_sq_norm_of_memLp hG).comp_sub_left ξ
-  have h := ATK.NSEstimativas.cs_sq (f := fun η => ‖F η‖) (g := fun η => ‖G (ξ - η)‖)
+  have h := ATK.NSR.NSEstimativas.cs_sq (f := fun η => ‖F η‖) (g := fun η => ‖G (ξ - η)‖)
     (fun _ => norm_nonneg _) (fun _ => norm_nonneg _) hF.aestronglyMeasurable.norm hGm.norm
     (integrable_sq_norm_of_memLp hF) hG2
   have e : ∫ η, ‖G (ξ - η)‖ ^ 2 = ∫ η, ‖G η‖ ^ 2 :=
@@ -290,7 +291,7 @@ theorem integral_norm_mul_sub_le {F G : E3 → C3} (hF : MemLp F 2) (hG : MemLp 
 
 theorem integral_norm_mul_le {F G : E3 → C3} (hF : MemLp F 2) (hG : MemLp G 2) :
     ∫ x, ‖F x‖ * ‖G x‖ ≤ √(∫ x, ‖F x‖ ^ 2) * √(∫ x, ‖G x‖ ^ 2) := by
-  have h := ATK.NSEstimativas.cs_sq (f := fun x => ‖F x‖) (g := fun x => ‖G x‖)
+  have h := ATK.NSR.NSEstimativas.cs_sq (f := fun x => ‖F x‖) (g := fun x => ‖G x‖)
     (fun _ => norm_nonneg _) (fun _ => norm_nonneg _) hF.aestronglyMeasurable.norm
     hG.aestronglyMeasurable.norm (integrable_sq_norm_of_memLp hF) (integrable_sq_norm_of_memLp hG)
   rw [← Real.sqrt_mul (integral_nonneg fun _ => sq_nonneg _)]
@@ -517,47 +518,47 @@ theorem conv_FL {F G : E3 → C3} (hF : MemLp F 2) (hG : MemLp G 2) (ξ : E3) :
 
 end Conv
 
-end ATK.NSL2
+end ATK.NSR.NSL2
 
-#print axioms ATK.NSL2.FL_eq
-#print axioms ATK.NSL2.memLp_FL
-#print axioms ATK.NSL2.locallyIntegrable_FL
-#print axioms ATK.NSL2.integral_norm_sq_FL
-#print axioms ATK.NSL2.integral_inner_FL
-#print axioms ATK.NSL2.inner_tk
-#print axioms ATK.NSL2.contDiff_tk
-#print axioms ATK.NSL2.hasCompactSupport_tk
-#print axioms ATK.NSL2.integrable_inner_of_hasCompactSupport
-#print axioms ATK.NSL2.ae_eq_of_integral_inner_eq
-#print axioms ATK.NSL2.innR_apply
-#print axioms ATK.NSL2.integral_inner_dX
-#print axioms ATK.NSL2.integrable_inner_of_memLp
-#print axioms ATK.NSL2.hasTemperateGrowth_coord
-#print axioms ATK.NSL2.mulCj_apply
-#print axioms ATK.NSL2.dX_fourierInv
-#print axioms ATK.NSL2.conj_cj
-#print axioms ATK.NSL2.locallyIntegrable_smul
-#print axioms ATK.NSL2.FL_dX
-#print axioms ATK.NSL2.conv_fourier_schwartz
-#print axioms ATK.NSL2.integrable_sq_norm_of_memLp
-#print axioms ATK.NSL2.integral_norm_mul_sub_le
-#print axioms ATK.NSL2.integral_norm_mul_le
-#print axioms ATK.NSL2.integrable_norm_mul_sub
-#print axioms ATK.NSL2.integrable_cvB
-#print axioms ATK.NSL2.integrable_prB
-#print axioms ATK.NSL2.sqrt_integral_norm_sq_Lp
-#print axioms ATK.NSL2.norm_cvB_le
-#print axioms ATK.NSL2.norm_prB_le
-#print axioms ATK.NSL2.integrable_prB_e
-#print axioms ATK.NSL2.cvB_congr
-#print axioms ATK.NSL2.prB_congr
-#print axioms ATK.NSL2.fourierL_sub
-#print axioms ATK.NSL2.coeFn_fourier_toLp
-#print axioms ATK.NSL2.cvL_base
-#print axioms ATK.NSL2.dist_cvL_left
-#print axioms ATK.NSL2.dist_cvL_right
-#print axioms ATK.NSL2.dist_prL_left
-#print axioms ATK.NSL2.dist_prL_right
-#print axioms ATK.NSL2.continuous_of_dist_le
-#print axioms ATK.NSL2.cvL_eq_prL
-#print axioms ATK.NSL2.conv_FL
+#print axioms ATK.NSR.NSL2.FL_eq
+#print axioms ATK.NSR.NSL2.memLp_FL
+#print axioms ATK.NSR.NSL2.locallyIntegrable_FL
+#print axioms ATK.NSR.NSL2.integral_norm_sq_FL
+#print axioms ATK.NSR.NSL2.integral_inner_FL
+#print axioms ATK.NSR.NSL2.inner_tk
+#print axioms ATK.NSR.NSL2.contDiff_tk
+#print axioms ATK.NSR.NSL2.hasCompactSupport_tk
+#print axioms ATK.NSR.NSL2.integrable_inner_of_hasCompactSupport
+#print axioms ATK.NSR.NSL2.ae_eq_of_integral_inner_eq
+#print axioms ATK.NSR.NSL2.innR_apply
+#print axioms ATK.NSR.NSL2.integral_inner_dX
+#print axioms ATK.NSR.NSL2.integrable_inner_of_memLp
+#print axioms ATK.NSR.NSL2.hasTemperateGrowth_coord
+#print axioms ATK.NSR.NSL2.mulCj_apply
+#print axioms ATK.NSR.NSL2.dX_fourierInv
+#print axioms ATK.NSR.NSL2.conj_cj
+#print axioms ATK.NSR.NSL2.locallyIntegrable_smul
+#print axioms ATK.NSR.NSL2.FL_dX
+#print axioms ATK.NSR.NSL2.conv_fourier_schwartz
+#print axioms ATK.NSR.NSL2.integrable_sq_norm_of_memLp
+#print axioms ATK.NSR.NSL2.integral_norm_mul_sub_le
+#print axioms ATK.NSR.NSL2.integral_norm_mul_le
+#print axioms ATK.NSR.NSL2.integrable_norm_mul_sub
+#print axioms ATK.NSR.NSL2.integrable_cvB
+#print axioms ATK.NSR.NSL2.integrable_prB
+#print axioms ATK.NSR.NSL2.sqrt_integral_norm_sq_Lp
+#print axioms ATK.NSR.NSL2.norm_cvB_le
+#print axioms ATK.NSR.NSL2.norm_prB_le
+#print axioms ATK.NSR.NSL2.integrable_prB_e
+#print axioms ATK.NSR.NSL2.cvB_congr
+#print axioms ATK.NSR.NSL2.prB_congr
+#print axioms ATK.NSR.NSL2.fourierL_sub
+#print axioms ATK.NSR.NSL2.coeFn_fourier_toLp
+#print axioms ATK.NSR.NSL2.cvL_base
+#print axioms ATK.NSR.NSL2.dist_cvL_left
+#print axioms ATK.NSR.NSL2.dist_cvL_right
+#print axioms ATK.NSR.NSL2.dist_prL_left
+#print axioms ATK.NSR.NSL2.dist_prL_right
+#print axioms ATK.NSR.NSL2.continuous_of_dist_le
+#print axioms ATK.NSR.NSL2.cvL_eq_prL
+#print axioms ATK.NSR.NSL2.conv_FL

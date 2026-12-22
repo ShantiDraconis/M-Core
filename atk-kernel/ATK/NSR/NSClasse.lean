@@ -1,4 +1,5 @@
-import ATK.NSEnergia
+-- Linhagem NSR: versão de origin/atk/rh-rho-independent (consolidação #258), namespace renomeado para não colidir com o main.
+import ATK.NSR.NSEnergia
 
 /-!
 # ATK — B3: a classe de Fourier e a desigualdade de energia
@@ -10,9 +11,9 @@ Camada 11 do ataque a B3.
 * `ClasseF ν`: em `[0, T']`, `U = Re V[â]` para uma amplitude `â` boa (contínua, decaimento
   rápido), hermitiana, de divergência nula, solução branda com viscosidade `ν`;
 * **`existenciaLocalF`**: existência local **na classe** (a solução construída em
-  `ATK.NSExistencia` está na classe);
+  `ATK.NSR.NSExistencia` está na classe);
 * **`desigualdadeEnergiaF`**: a desigualdade de energia `∫ |u(t)|² ≤ ∫ |u₀|²` **na classe**
-  (Plancherel + `ATK.NSEnergia.energia_decresce`).
+  (Plancherel + `ATK.NSR.NSEnergia.energia_decresce`).
 
 Restam, para fechar B3 via `b3_de_classeD`: a continuação na classe e a unicidade fraca–forte
 (classe contra qualquer solução suave). **CLOSED_MATH continua false.**
@@ -21,11 +22,11 @@ Restam, para fechar B3 via `b3_de_classeD`: a continuação na classe e a unicid
 open MeasureTheory Set Filter Topology ComplexConjugate
 open scoped Real ContDiff
 
-namespace ATK.NSClasse
+namespace ATK.NSR.NSClasse
 
-open ATK.LigacaoNS ATK.NSReducao ATK.NSFourierBase ATK.NSPicard ATK.NSMild ATK.NSSuave
-  ATK.NSTempo ATK.NSSimetria ATK.NSFisico ATK.NSPressao ATK.NSDado ATK.NSPlancherel
-  ATK.NSExistencia ATK.NSEnergia
+open ATK.LigacaoNS ATK.NSReducao ATK.NSR.NSFourierBase ATK.NSR.NSPicard ATK.NSR.NSMild ATK.NSR.NSSuave
+  ATK.NSR.NSTempo ATK.NSR.NSSimetria ATK.NSR.NSFisico ATK.NSR.NSPressao ATK.NSR.NSDado ATK.NSR.NSPlancherel
+  ATK.NSR.NSExistencia ATK.NSR.NSEnergia
 
 /-! ### A redução com classe dependente do dado -/
 
@@ -242,10 +243,10 @@ theorem desigualdadeEnergiaF : DesigualdadeEnergiaD fun d => ClasseF d.1 := by
     _ = ∫ x, ‖Vf (a 0) x‖ ^ 2 := hE0.symm
     _ = ∫ x, ‖u₀ x‖ ^ 2 := by simp_rw [eU0]
 
-end ATK.NSClasse
+end ATK.NSR.NSClasse
 
-#print axioms ATK.NSClasse.b3_de_classeD
-#print axioms ATK.NSClasse.local_ClasseF
-#print axioms ATK.NSClasse.existenciaLocalF
-#print axioms ATK.NSClasse.norm_re3_of_real
-#print axioms ATK.NSClasse.desigualdadeEnergiaF
+#print axioms ATK.NSR.NSClasse.b3_de_classeD
+#print axioms ATK.NSR.NSClasse.local_ClasseF
+#print axioms ATK.NSR.NSClasse.existenciaLocalF
+#print axioms ATK.NSR.NSClasse.norm_re3_of_real
+#print axioms ATK.NSR.NSClasse.desigualdadeEnergiaF
