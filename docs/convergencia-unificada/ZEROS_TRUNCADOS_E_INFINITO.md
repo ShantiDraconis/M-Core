@@ -56,3 +56,20 @@ estão perto de zeros de `ζ` migram para a linha; os outros saem pela borda `σ
 CONVERGING (observado), não fecha nada.
 
 FINAL_ROOT_CLASSICAL: 0/7.
+
+## L'Hôpital por ordens (`ATK.ZeroInfinito`, kernel)
+
+Cada quantidade guarda ordem `m ∈ ℤ` e coeficiente líder `u(z₀) ≠ 0`: `f = (z − z₀)^m · u` perto de `z₀`.
+
+* `rep_mul`: `ord(f·g) = ord f + ord g`; `rep_inv`: `ord(1/f) = −ord f` (zero ↔ infinito).
+* `lhopital_ordem`: ordem total `0` ⇒ `f·g → u(z₀)·v(z₀)`; `lhopital_ordem_pos`: ordem total `> 0` ⇒ `→ 0`;
+  `lhopital_quociente`: `0/0` ou `∞/∞` com ordens iguais ⇒ `f/g → u(z₀)/v(z₀)`.
+* `germe_zeta_um`: `ζ` em `1` tem ordem `−1` e coeficiente `1`; `zero_vezes_infinito_por_ordem`
+  recupera `(s−1)ζ(s) → 1` pela regra.
+* `ordem_zeta_finita`: em `ρ ≠ 1`, a ordem de `ζ` é finita (princípio da identidade).
+* `ordem_pos_de_zero`: num zero, ordem `≥ 1`. `residuo_log_deriv`: `(s − ρ)ζ'(s)/ζ(s) → ord_ρ ζ`.
+* `ordem_C`: no zero certificado de `P₅₀` (item C), `ord ζ = 0` e `T₅₀ = ζ`; ordem `1` do truncamento,
+  ordem `0` da função.
+
+Um zero fora da linha, nesta linguagem, é um ponto `ρ` com `Re ρ ≠ ½` e `ord_ρ ζ ≥ 1`
+(resíduo de `ζ'/ζ` positivo). Nenhum foi encontrado; estado OPEN_MATH para RH.
