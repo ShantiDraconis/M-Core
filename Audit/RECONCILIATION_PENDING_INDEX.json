@@ -1,0 +1,802 @@
+{
+  "schema_version": 1,
+  "scope": "Reconciliation of known inventories only; not exhaustive account discovery or proof certification",
+  "baseline_commit": "44494933f54b9458ef72f8037f763c91f73294ee",
+  "summary": {
+    "registered_paths": 134,
+    "missing_paths": 0,
+    "tracked_categories": 18,
+    "modules": 12,
+    "group_records": 53,
+    "external_ecosystems": 5
+  },
+  "categories": [
+    {
+      "id": "REC-001",
+      "category": "REPOSITORY_METADATA",
+      "expected": 263,
+      "located": 42,
+      "status": "PARTIAL",
+      "destination": "Audit/BRANCH_DELTA_INDEX.json",
+      "source": {
+        "path": "Audit/BRANCH_DELTA_INDEX.json",
+        "commit": "44494933f54b9458ef72f8037f763c91f73294ee",
+        "blob": "11b5dce39d80e421f381ee8b7189864f63eaa577"
+      },
+      "next": "Process pending_repositories only; preserve old heads."
+    },
+    {
+      "id": "REC-002",
+      "category": "NEW_BRANCH_SOURCES",
+      "expected": 23,
+      "located": 23,
+      "status": "BRANCH_REFERENCES_LINKED_SOURCE_DETAIL_PENDING",
+      "destination": "Audit/BRANCH_DELTA_INDEX.json",
+      "source": {
+        "path": "Audit/BRANCH_DELTA_INDEX.json",
+        "commit": "44494933f54b9458ef72f8037f763c91f73294ee",
+        "blob": "11b5dce39d80e421f381ee8b7189864f63eaa577"
+      },
+      "next": "Follow remaining relevant file/declaration pointers at pinned commits; do not repeat tip enumeration.",
+      "tip_metadata_reviewed": 23
+    },
+    {
+      "id": "REC-003",
+      "category": "ZERO_RELATIONS",
+      "expected": 98,
+      "located": 0,
+      "status": "TO_RECOVER",
+      "destination": "Audit/ZERO_RECONCILIATION.json",
+      "source": {
+        "path": "Audit/ZERO_RECONCILIATION.json",
+        "commit": "44494933f54b9458ef72f8037f763c91f73294ee",
+        "blob": "d4f194f6fff01ce002268e8bee573c120d34dbcd"
+      },
+      "next": "Recover exact historical relation IDs; do not infer from 79 nominal categories."
+    },
+    {
+      "id": "REC-004",
+      "category": "INDETERMINACY_RELATIONS",
+      "expected": 25,
+      "located": 0,
+      "status": "TO_RECOVER",
+      "destination": "Audit/INDETERMINACY_RECONCILIATION.json",
+      "source": {
+        "path": "Audit/INDETERMINACY_RECONCILIATION.json",
+        "commit": "44494933f54b9458ef72f8037f763c91f73294ee",
+        "blob": "968c20477e6800304832c19fda4a814707fd37f7"
+      },
+      "next": "Match historical 25 with original definitions."
+    },
+    {
+      "id": "REC-005",
+      "category": "PARAMETERS",
+      "expected": 100,
+      "located": 0,
+      "status": "TO_RECOVER",
+      "destination": "Audit/PARAMETER_RECONCILIATION.json",
+      "source": {
+        "path": "Audit/PARAMETER_RECONCILIATION.json",
+        "commit": "44494933f54b9458ef72f8037f763c91f73294ee",
+        "blob": "af2373f0dbeda5e6e8288171d8716da89acc1a1b"
+      },
+      "next": "Recover exact 100 parameter records."
+    },
+    {
+      "id": "REC-006",
+      "category": "TDER_operators",
+      "expected": 30,
+      "located": null,
+      "status": "HISTORICAL_TARGET_UNRECONCILED",
+      "destination": "Audit/EXACT_POINT_ATLAS.json",
+      "source": {
+        "path": "universal/UNIVERSAL_MASTER_INDEX.json",
+        "commit": "44494933f54b9458ef72f8037f763c91f73294ee",
+        "blob": "5447e807eb3c0421103426c3c8bf7b4c9f8cf515"
+      },
+      "next": "Find original catalog and link by identity; count not evidence of source recovery."
+    },
+    {
+      "id": "REC-007",
+      "category": "balanced_partitions",
+      "expected": 126,
+      "located": null,
+      "status": "HISTORICAL_TARGET_UNRECONCILED",
+      "destination": "Audit/EXACT_POINT_ATLAS.json",
+      "source": {
+        "path": "universal/UNIVERSAL_MASTER_INDEX.json",
+        "commit": "44494933f54b9458ef72f8037f763c91f73294ee",
+        "blob": "5447e807eb3c0421103426c3c8bf7b4c9f8cf515"
+      },
+      "next": "Find original catalog and link by identity; count not evidence of source recovery."
+    },
+    {
+      "id": "REC-008",
+      "category": "operator_partition_pairs",
+      "expected": 3780,
+      "located": null,
+      "status": "HISTORICAL_TARGET_UNRECONCILED",
+      "destination": "Audit/EXACT_POINT_ATLAS.json",
+      "source": {
+        "path": "universal/UNIVERSAL_MASTER_INDEX.json",
+        "commit": "44494933f54b9458ef72f8037f763c91f73294ee",
+        "blob": "5447e807eb3c0421103426c3c8bf7b4c9f8cf515"
+      },
+      "next": "Find original catalog and link by identity; count not evidence of source recovery."
+    },
+    {
+      "id": "REC-009",
+      "category": "ONTOLOGY",
+      "expected": 150,
+      "located": 150,
+      "status": "CONCEPTUAL_NOT_CERTIFIED",
+      "destination": "Audit/UNIVERSAL_ONTOLOGY.json",
+      "source": {
+        "path": "Audit/UNIVERSAL_ONTOLOGY.json",
+        "commit": "44494933f54b9458ef72f8037f763c91f73294ee",
+        "blob": "ed17126242d86f981939f861c5f6bee94074887b"
+      },
+      "next": "Reconcile authoritative historical universe IDs separately from conceptual proposals."
+    },
+    {
+      "id": "REC-010",
+      "category": "TRANSPORTS",
+      "expected": 545,
+      "located": 545,
+      "status": "SOURCE_CATALOG_RECOVERED_KERNEL_PENDING",
+      "destination": "Audit/TRANSPORT_RECONCILIATION.json",
+      "source": {
+        "path": "Audit/TRANSPORT_RECONCILIATION.json",
+        "commit": "44494933f54b9458ef72f8037f763c91f73294ee",
+        "blob": "c3ec4f79c060c9f89d6b17f1b804296d8c1a6316"
+      },
+      "next": "Elaborate exact declarations and audit dependencies; avoid copying sources."
+    },
+    {
+      "id": "REC-011",
+      "category": "LAW_DEDUP",
+      "expected": 101,
+      "located": 101,
+      "status": "SEMANTIC_DEDUP_PENDING",
+      "destination": "Audit/UNIVERSAL_LAW_ATLAS.json",
+      "source": {
+        "path": "Audit/UNIVERSAL_LAW_ATLAS.json",
+        "commit": "44494933f54b9458ef72f8037f763c91f73294ee",
+        "blob": "c7ff30bb7df8f5b0de558e64deb63f72d79b258f"
+      },
+      "next": "Preserve exact duplicate TR-LAW-12/13 and distinguish conditional equivalences."
+    },
+    {
+      "id": "REC-012",
+      "category": "LAW_SOURCE_DECLARATIONS",
+      "expected": 17,
+      "located": 17,
+      "status": "SOURCE_FILES_RECOVERED_UNDERLYING_DECLARATIONS_PENDING",
+      "destination": "Audit/UNIVERSAL_LAW_ATLAS.json",
+      "source": {
+        "path": "Audit/UNIVERSAL_LAW_ATLAS.json",
+        "commit": "44494933f54b9458ef72f8037f763c91f73294ee",
+        "blob": "c7ff30bb7df8f5b0de558e64deb63f72d79b258f"
+      },
+      "next": "Follow README declaration pointers; no duplicate source."
+    },
+    {
+      "id": "REC-013",
+      "category": "TERMINAL_OBLIGATIONS",
+      "expected": 14,
+      "located": 0,
+      "status": "OPEN_CERTIFICATION",
+      "destination": "FINAL_ROOT/OBL-*.json",
+      "source": {
+        "path": "Audit/TERMINAL_OBLIGATION_GATE.json",
+        "commit": "44494933f54b9458ef72f8037f763c91f73294ee",
+        "blob": "5898841eff20aa0fde65d11c80e4a264ccabcca4"
+      },
+      "next": "Prioritize RH fidelity, NS-B3, Mordell-Weil, BSD-O7; require independent evidence."
+    },
+    {
+      "id": "REC-014",
+      "category": "CONDITIONAL_ROUTES",
+      "expected": 19,
+      "located": 0,
+      "status": "SOURCE_COMMIT_RECOVERY_PENDING",
+      "destination": "FINAL_ROOT/COND-TERM-*.json",
+      "source": {
+        "path": "conditional/THEOREMS_2440.md",
+        "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+        "blob": "68855d335da5364dc4f1c943a2088a64784f53ae"
+      },
+      "next": "Resolve individual proof commits and shared typed premises."
+    },
+    {
+      "id": "REC-015",
+      "category": "PERMANENT_RECORD_PATHS",
+      "expected": 134,
+      "located": 134,
+      "status": "PATHS_RECONCILED",
+      "destination": "FINAL_ROOT/",
+      "source": {
+        "path": "FINAL_ROOT.json",
+        "commit": "44494933f54b9458ef72f8037f763c91f73294ee",
+        "blob": "aa0eddf5b149e87e16a37815a1f2fa749ac073cd"
+      },
+      "next": "Keep IDs and paths fixed; content audit separate."
+    },
+    {
+      "id": "REC-016",
+      "category": "CLOSURE_DIMENSIONS",
+      "expected": 7,
+      "located": 0,
+      "status": "NOT_VERIFIED",
+      "destination": "FINAL_ROOT.json",
+      "source": {
+        "path": "FINAL_ROOT.json",
+        "commit": "44494933f54b9458ef72f8037f763c91f73294ee",
+        "blob": "aa0eddf5b149e87e16a37815a1f2fa749ac073cd"
+      },
+      "next": "Require dimension-specific evidence."
+    },
+    {
+      "id": "REC-017",
+      "category": "HISTORICAL_CERTIFICATE_RECONCILIATION",
+      "expected": 110,
+      "located": null,
+      "status": "PARTIAL",
+      "destination": "docs/FINAL_ROOT_TERMINAL_CERTIFICATE_CROSSWALK.json",
+      "source": {
+        "path": "docs/FINAL_ROOT_RECOVERY_INDEX.json",
+        "commit": "44494933f54b9458ef72f8037f763c91f73294ee",
+        "blob": "0a655c0f64ad6048c166b66c028cc45b1d4a28f8"
+      },
+      "next": "Match exact statement/source/axioms; historical certificate is not terminal witness."
+    },
+    {
+      "id": "REC-018",
+      "category": "NOMINAL_CATALOGS",
+      "expected": 272,
+      "located": 272,
+      "status": "NOMINAL_RECOVERY_ONLY",
+      "destination": "Audit/EXACT_POINT_ATLAS.json",
+      "source": {
+        "path": "Audit/EXACT_POINT_ATLAS.json",
+        "commit": "44494933f54b9458ef72f8037f763c91f73294ee",
+        "blob": "9791d3615590039de9caff025ce932a629cf961e"
+      },
+      "next": "Preserve distinction from 98/25/100 historical families."
+    }
+  ],
+  "modules": [
+    {
+      "id": "MODULE-ExactTruncation",
+      "name": "ExactTruncation",
+      "path": "ExactTruncation.lean",
+      "source_commit": "1e3b81a2434f68b2f0db69b7a569374484bef42b",
+      "source_blob": null,
+      "status": "SOURCE_LOCATION_AND_INTEGRATION_REVIEW",
+      "kernel": "NOT_RUN",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "MODULE-NumericTransport",
+      "name": "NumericTransport",
+      "path": "NumericTransport.lean",
+      "source_commit": "82b53b1c89a037bc5964f59ee7312d1753fa955b",
+      "source_blob": null,
+      "status": "SOURCE_LOCATION_AND_INTEGRATION_REVIEW",
+      "kernel": "NOT_RUN",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "MODULE-ContextualEquality",
+      "name": "ContextualEquality",
+      "path": "ContextualEquality.lean",
+      "source_commit": "411905c4e3ca6441c14d4492894deec05190c6ee",
+      "source_blob": null,
+      "status": "SOURCE_LOCATION_AND_INTEGRATION_REVIEW",
+      "kernel": "NOT_RUN",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "MODULE-ExpandedEquality",
+      "name": "ExpandedEquality",
+      "path": "ExpandedEquality.lean",
+      "source_commit": "25078fb24cb35b8a86ae72ca407e9b2ad8c6d61d",
+      "source_blob": null,
+      "status": "SOURCE_LOCATION_AND_INTEGRATION_REVIEW",
+      "kernel": "NOT_RUN",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "MODULE-ExtendedLogic",
+      "name": "ExtendedLogic",
+      "path": "ExtendedLogic.lean",
+      "source_commit": "b732b43d24c7335a1d92a3a1b5973907d2707096",
+      "source_blob": null,
+      "status": "SOURCE_LOCATION_AND_INTEGRATION_REVIEW",
+      "kernel": "NOT_RUN",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "MODULE-LogicExpressions",
+      "name": "LogicExpressions",
+      "path": "LogicExpressions.lean",
+      "source_commit": "efe95ccd8eabd72046523d6a62b52d1c1b678948",
+      "source_blob": null,
+      "status": "SOURCE_LOCATION_AND_INTEGRATION_REVIEW",
+      "kernel": "NOT_RUN",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "MODULE-ShantiDraconis",
+      "name": "ShantiDraconis",
+      "path": "ShantiDraconis.lean",
+      "source_commit": null,
+      "source_blob": null,
+      "status": "SOURCE_LOCATION_AND_INTEGRATION_REVIEW",
+      "kernel": "NOT_RUN",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "MODULE-Rosetta",
+      "name": "Rosetta",
+      "path": "Rosetta.lean",
+      "source_commit": null,
+      "source_blob": null,
+      "status": "SOURCE_LOCATION_AND_INTEGRATION_REVIEW",
+      "kernel": "NOT_RUN",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "MODULE-RosettaTransport",
+      "name": "RosettaTransport",
+      "path": "RosettaTransport.lean",
+      "source_commit": null,
+      "source_blob": null,
+      "status": "SOURCE_LOCATION_AND_INTEGRATION_REVIEW",
+      "kernel": "NOT_RUN",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "MODULE-FinalClosure",
+      "name": "FinalClosure",
+      "path": "FinalClosure.lean",
+      "source_commit": null,
+      "source_blob": null,
+      "status": "SOURCE_LOCATION_AND_INTEGRATION_REVIEW",
+      "kernel": "NOT_RUN",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "MODULE-OrionUCIF",
+      "name": "OrionUCIF",
+      "path": "OrionUCIF.lean",
+      "source_commit": null,
+      "source_blob": "e84828043d73cd107f4fc54885f2731ef97f0bf1",
+      "status": "SOURCE_LOCATION_AND_INTEGRATION_REVIEW",
+      "kernel": "NOT_RUN",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "MODULE-RootVector",
+      "name": "RootVector",
+      "path": "RootVector.lean",
+      "source_commit": "57f0ff21780a5a08df5eb3896cd122d1296a9322",
+      "source_blob": null,
+      "status": "SOURCE_LOCATION_AND_INTEGRATION_REVIEW",
+      "kernel": "NOT_RUN",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    }
+  ],
+  "groups": [
+    {
+      "id": "GROUP-foundations-01",
+      "category": "foundations",
+      "name": "Horizon Prime",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-foundations-02",
+      "category": "foundations",
+      "name": "S5",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-foundations-03",
+      "category": "foundations",
+      "name": "ATK",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-foundations-04",
+      "category": "foundations",
+      "name": "M-Core",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-foundations-05",
+      "category": "foundations",
+      "name": "I-Constant",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-foundations-06",
+      "category": "foundations",
+      "name": "0/0",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-foundations-07",
+      "category": "foundations",
+      "name": "generalized zeros",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-foundations-08",
+      "category": "foundations",
+      "name": "generalized infinities",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-foundations-09",
+      "category": "foundations",
+      "name": "numeric classes",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-foundations-10",
+      "category": "foundations",
+      "name": "numeric sets",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-problems-01",
+      "category": "problems",
+      "name": "Riemann Hypothesis",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-problems-02",
+      "category": "problems",
+      "name": "P vs NP",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-problems-03",
+      "category": "problems",
+      "name": "Navier–Stokes",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-problems-04",
+      "category": "problems",
+      "name": "Yang–Mills mass gap",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-problems-05",
+      "category": "problems",
+      "name": "Hodge",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-problems-06",
+      "category": "problems",
+      "name": "Birch and Swinnerton-Dyer",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-problems-07",
+      "category": "problems",
+      "name": "Poincaré (historically solved)",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-problems-08",
+      "category": "problems",
+      "name": "Beal",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-logics-01",
+      "category": "logics",
+      "name": "classical",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-logics-02",
+      "category": "logics",
+      "name": "intuitionistic",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-logics-03",
+      "category": "logics",
+      "name": "trivalent",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-logics-04",
+      "category": "logics",
+      "name": "indeterminate point",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-logics-05",
+      "category": "logics",
+      "name": "modal",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-logics-06",
+      "category": "logics",
+      "name": "paraconsistent",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-logics-07",
+      "category": "logics",
+      "name": "multivalued",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-logics-08",
+      "category": "logics",
+      "name": "fuzzy",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-logics-09",
+      "category": "logics",
+      "name": "quantum",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-logics-10",
+      "category": "logics",
+      "name": "temporal",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-logics-11",
+      "category": "logics",
+      "name": "epistemic",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-logics-12",
+      "category": "logics",
+      "name": "dependent type theory",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-systems-01",
+      "category": "systems",
+      "name": "ShantiDraconis OS",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-systems-02",
+      "category": "systems",
+      "name": "UMMI",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-systems-03",
+      "category": "systems",
+      "name": "SQCI",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-systems-04",
+      "category": "systems",
+      "name": "SACC",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-systems-05",
+      "category": "systems",
+      "name": "all historical operating systems",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-systems-06",
+      "category": "systems",
+      "name": "PWA",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-systems-07",
+      "category": "systems",
+      "name": "Replit",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-systems-08",
+      "category": "systems",
+      "name": "Railway",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-systems-09",
+      "category": "systems",
+      "name": "Superpowers",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-artifacts-01",
+      "category": "artifacts",
+      "name": "all repositories",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-artifacts-02",
+      "category": "artifacts",
+      "name": "all branches",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-artifacts-03",
+      "category": "artifacts",
+      "name": "all commits reachable from discovered refs",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-artifacts-04",
+      "category": "artifacts",
+      "name": "all indices",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-artifacts-05",
+      "category": "artifacts",
+      "name": "all agents",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-artifacts-06",
+      "category": "artifacts",
+      "name": "all protocols",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-artifacts-07",
+      "category": "artifacts",
+      "name": "all proofs",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-artifacts-08",
+      "category": "artifacts",
+      "name": "all definitions",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-artifacts-09",
+      "category": "artifacts",
+      "name": "all operators",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-artifacts-10",
+      "category": "artifacts",
+      "name": "all transports",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-artifacts-11",
+      "category": "artifacts",
+      "name": "all certificates",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-artifacts-12",
+      "category": "artifacts",
+      "name": "all dependencies",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-artifacts-13",
+      "category": "artifacts",
+      "name": "all toolchains",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    },
+    {
+      "id": "GROUP-artifacts-14",
+      "category": "artifacts",
+      "name": "all applications",
+      "status": "UNVERIFIED_DISCOVERY_REQUIRED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json"
+    }
+  ],
+  "external_ecosystems": [
+    {
+      "id": "EXT-Elyon",
+      "name": "Elyon",
+      "status": "DEPENDENCY_PINNED_NOT_COMPILED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json",
+      "source": "ShantiDraconis/Elyon-Public-Proof"
+    },
+    {
+      "id": "EXT-GenesisElyon",
+      "name": "GenesisElyon",
+      "status": "README_RECOVERED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json",
+      "source": "ShantiDraconis/Genesis_Elyon"
+    },
+    {
+      "id": "EXT-Orion",
+      "name": "Orion",
+      "status": "LEAN_SOURCE_IMPORTED",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json",
+      "source": "ShantiDraconis/orion"
+    },
+    {
+      "id": "EXT-Harappan",
+      "name": "Harappan",
+      "status": "INDEX_LINKED_EXPLORATORY",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json",
+      "source": "ShantiDraconis/harappan-unified-audit-"
+    },
+    {
+      "id": "EXT-Pi314T",
+      "name": "Pi314T",
+      "status": "SOURCE_INTEGRATION_KERNEL_PENDING",
+      "destination": "universal/UNIVERSAL_MASTER_INDEX.json",
+      "source": "ShantiDraconis/pi-border-primes"
+    }
+  ],
+  "policy": "One canonical source per item; distinguish location, source recovery, semantic validation, integration and kernel proof; do not fabricate missing IDs or counts.",
+  "final_root_math": "NOT_VERIFIED"
+}

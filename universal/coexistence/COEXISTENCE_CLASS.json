@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "class": "COEXISTENCE",
+  "states": {
+    "T": [
+      1,
+      0
+    ],
+    "F": [
+      0,
+      1
+    ],
+    "C": [
+      1,
+      1
+    ]
+  },
+  "no_information": "outside domain; producer returns none",
+  "operators": {
+    "logical": [
+      "neg",
+      "conj",
+      "disj"
+    ],
+    "information": [
+      "merge"
+    ],
+    "producers": [
+      "produce"
+    ],
+    "carriers": [
+      "Carrier",
+      "liftBinary"
+    ],
+    "temporal": [
+      "observe",
+      "offset"
+    ],
+    "topology": [
+      "IsOpen"
+    ],
+    "geometry": [
+      "distance"
+    ]
+  },
+  "witnesses": [
+    "producer_roundtrip",
+    "support_injective",
+    "conj_assoc",
+    "disj_assoc",
+    "absorption",
+    "distribution",
+    "merge_conflict",
+    "merge_assoc",
+    "carrier_projection",
+    "carrier_coexistence",
+    "present_identity",
+    "coexistence_all_tenses",
+    "open_empty",
+    "open_univ",
+    "open_inter",
+    "open_union",
+    "distance_zero",
+    "distance_symm",
+    "distance_triangle",
+    "finite_internal_root"
+  ],
+  "source": {
+    "path": "universal/coexistence/Coexistence.lean",
+    "commit": "7b8276554668b4890a93b45b9dca54ebbe21b00a"
+  },
+  "lake": {
+    "directory": "universal/coexistence",
+    "target": "Coexistence",
+    "toolchain": "v4.19.0",
+    "status": "NOT_RUN"
+  },
+  "root": {
+    "name": "FINAL_ROOT_MATH_INTERNAL",
+    "scope": "finite coexistence core only",
+    "status": "PENDING_KERNEL",
+    "external_obligations_required": false,
+    "historical_root_unchanged": true
+  },
+  "frontiers": {
+    "RH": {
+      "state": "C",
+      "kind": "internal scenario assignment",
+      "classical_claim": "NOT_CERTIFIED"
+    },
+    "YM": {
+      "state": "C",
+      "kind": "internal scenario assignment",
+      "classical_claim": "NOT_CERTIFIED"
+    },
+    "NS": {
+      "state": "C",
+      "kind": "internal scenario assignment",
+      "classical_claim": "NOT_CERTIFIED"
+    },
+    "P_NP": {
+      "state": "C",
+      "kind": "internal scenario assignment",
+      "classical_claim": "NOT_CERTIFIED"
+    },
+    "HODGE": {
+      "state": "C",
+      "kind": "internal scenario assignment",
+      "classical_claim": "NOT_CERTIFIED"
+    },
+    "BSD": {
+      "state": "C",
+      "kind": "internal scenario assignment",
+      "classical_claim": "NOT_CERTIFIED"
+    },
+    "BEAL": {
+      "state": "C",
+      "kind": "internal scenario assignment",
+      "classical_claim": "NOT_CERTIFIED"
+    }
+  },
+  "limitations": [
+    "numeric carriers are generic tagged types; historical numeric structures not yet integrated",
+    "discrete topology and metric only",
+    "tense is adjacent integer time observation, not full temporal logic",
+    "finite_internal_root covers selected properties only"
+  ]
+}

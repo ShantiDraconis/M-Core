@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "canonical_root": "universal/UNIVERSAL_MASTER_INDEX.json",
+  "terminal_subset": "FINAL_ROOT.json",
+  "identity_rule": "ONE_OBJECT_ONE_CANONICAL_JSON",
+  "common_fields": [
+    "identidade",
+    "enunciado",
+    "premissas",
+    "conclusao",
+    "dependencias",
+    "fontes",
+    "certificacao",
+    "status"
+  ],
+  "terminal_required_fields": [
+    "enunciado_formal",
+    "assinatura_recuperada",
+    "testemunha_terminal",
+    "historico"
+  ],
+  "source_required_fields": [
+    "repo",
+    "branch",
+    "commit_sha",
+    "blob_sha",
+    "arquivo",
+    "linha"
+  ],
+  "forbidden": [
+    "proof_body_copy",
+    "self_hash",
+    "self_creation_commit",
+    "unverified_math_promotion"
+  ],
+  "deduplication": {
+    "same_id": "reuse",
+    "alias": "reuse",
+    "semantic_equivalence": "requires_proof_or_review",
+    "unknown": "REVIEW_PENDING"
+  },
+  "terminal_controls": [
+    "provenance_verified",
+    "signature_elaborated",
+    "inhabitant_found",
+    "semantic_fidelity_verified",
+    "premises_discharged",
+    "transitive_axioms_verified",
+    "circularity_excluded",
+    "dependency_closure_verified",
+    "reproducible_build_verified",
+    "certificate_verified"
+  ],
+  "closure_rule": "ALL_TERMINAL_CONTROLS_TRUE_AND_ALL_TARGETS_VERIFIED",
+  "document_indexes_are_not_canonical_objects": true,
+  "pointer_mode": {
+    "required": [
+      "id",
+      "repo",
+      "branch",
+      "commit",
+      "blob",
+      "arquivo",
+      "linha",
+      "trecho_exato"
+    ],
+    "unresolved": {
+      "resultado": "TO_RECOVER",
+      "required": [
+        "procurou_em"
+      ]
+    },
+    "exact_source": "git show <commit>:<path>",
+    "no_unverified_promotion": true,
+    "empty_values": "explicit unresolved evidence; preserve meaningful empty collections and typed booleans"
+  }
+}

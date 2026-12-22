@@ -1,0 +1,151 @@
+import PiDifferential
+import ComplementaryRoot
+import ConvergentRoot
+import UniversalSets
+import Coexistence
+import Interface_ExactTruncation
+import Interface_NumericTransport
+import Interface_ContextualEquality
+import Interface_ExpandedEquality
+import Interface_ExtendedLogic
+import Interface_LogicExpressions
+import Interface_Rosetta
+import Interface_RosettaTransport
+import Interface_FinalClosure
+import Interface_OrionUCIF
+import Interface_RootVector
+import Interface_ShantiDraconis
+#print axioms ShantiCoexistence.neg_involutive
+#print axioms ShantiCoexistence.coexistence_fixed
+#print axioms ShantiCoexistence.de_morgan
+#print axioms ShantiCoexistence.non_explosion_witness
+#print axioms ShantiCoexistence.all_frontiers_coexistent
+#print axioms ShantiCoexistence.frontier_negation_fixed
+#print axioms ShantiCoexistence.producer_roundtrip
+#print axioms ShantiCoexistence.support_injective
+#print axioms ShantiCoexistence.conj_assoc
+#print axioms ShantiCoexistence.disj_assoc
+#print axioms ShantiCoexistence.absorption
+#print axioms ShantiCoexistence.distribution
+#print axioms ShantiCoexistence.merge_conflict
+#print axioms ShantiCoexistence.merge_assoc
+#print axioms ShantiCoexistence.carrier_projection
+#print axioms ShantiCoexistence.carrier_coexistence
+#print axioms ShantiCoexistence.present_identity
+#print axioms ShantiCoexistence.coexistence_all_tenses
+#print axioms ShantiCoexistence.open_empty
+#print axioms ShantiCoexistence.open_univ
+#print axioms ShantiCoexistence.open_inter
+#print axioms ShantiCoexistence.open_union
+#print axioms ShantiCoexistence.distance_zero
+#print axioms ShantiCoexistence.distance_symm
+#print axioms ShantiCoexistence.distance_triangle
+#print axioms ShantiCoexistence.finite_internal_root
+#print axioms ShantiCoexistence.transport_state
+#print axioms ShantiCoexistence.transport_comp
+#print axioms ShantiCoexistence.merge_eq_t
+#print axioms ShantiCoexistence.nonseparable
+#print axioms ShantiCoexistence.internal_structural_witness
+#print axioms ShantiCoexistence.merge_comm
+#print axioms ShantiCoexistence.merge_idem
+#print axioms ShantiCoexistence.merge_absorbs_c
+#print axioms ShantiCoexistence.lift_associative
+#print axioms ShantiCoexistence.transport_binary
+#print axioms ShantiCoexistence.transport_injective
+#print axioms ShantiCoexistence.natural_add_associative
+#print axioms ShantiCoexistence.integer_add_associative
+#print axioms ShantiCoexistence.temporal_duality
+#print axioms ShantiCoexistence.always_constant_c
+#print axioms ShantiCoexistence.eventually_constant_c
+#print axioms ShantiCoexistence.until_immediate
+#print axioms ShantiCoexistence.since_immediate
+#print axioms ShantiCoexistence.InterfaceExactTruncation.reconstruction
+#print axioms ShantiCoexistence.InterfaceExactTruncation.canonical
+#print axioms ShantiCoexistence.InterfaceExactTruncation.encode_state
+#print axioms ShantiCoexistence.InterfaceExactTruncation.decode_state
+#print axioms ShantiCoexistence.InterfaceExactTruncation.recode_preserves_value
+#print axioms ShantiCoexistence.InterfaceExactTruncation.recode_state
+#print axioms ShantiCoexistence.InterfaceExactTruncation.add_preserves_value_and_state
+#print axioms ShantiCoexistence.InterfaceExactTruncation.add_conflict
+#print axioms ShantiCoexistence.InterfaceNumericTransport.value_preserved
+#print axioms ShantiCoexistence.InterfaceNumericTransport.state_preserved
+#print axioms ShantiCoexistence.InterfaceContextualEquality.context_preserved
+#print axioms ShantiCoexistence.InterfaceContextualEquality.arithmetic_distinct
+#print axioms ShantiCoexistence.InterfaceExpandedEquality.invert_twice
+#print axioms ShantiCoexistence.InterfaceExpandedEquality.state_preserved
+#print axioms ShantiCoexistence.InterfaceExtendedLogic.unknown_separate
+#print axioms ShantiCoexistence.InterfaceExtendedLogic.coexistence_exact
+#print axioms ShantiCoexistence.InterfaceExtendedLogic.indeterminate_not_c
+#print axioms ShantiCoexistence.InterfaceLogicExpressions.state_preserved
+#print axioms ShantiCoexistence.InterfaceLogicExpressions.undefined_preserved
+#print axioms ShantiCoexistence.InterfaceRosetta.identity_injective
+#print axioms ShantiCoexistence.InterfaceRosettaTransport.decoder_preserved
+#print axioms ShantiCoexistence.InterfaceFinalClosure.no_close_with_gap
+#print axioms ShantiCoexistence.InterfaceFinalClosure.close_complete
+#print axioms ShantiCoexistence.InterfaceOrionUCIF.projection
+#print axioms ShantiCoexistence.InterfaceOrionUCIF.pointwise_merge
+#print axioms ShantiCoexistence.InterfaceRootVector.global_unchanged
+#print axioms ShantiCoexistence.InterfaceRootVector.independent_preserved
+#print axioms ShantiCoexistence.InterfaceShantiDraconis.no_internal_gap
+#print axioms ShantiCoexistence.InterfaceShantiDraconis.eligible_complete
+
+#print axioms ShantiCoexistence.UniversalSets.retag_object
+#print axioms ShantiCoexistence.UniversalSets.retag_state
+#print axioms ShantiCoexistence.UniversalSets.partition
+#print axioms ShantiCoexistence.UniversalSets.partition_disjoint
+#print axioms ShantiCoexistence.UniversalSets.residual_empty_iff
+#print axioms ShantiCoexistence.UniversalSets.transport_membership
+#print axioms ShantiCoexistence.UniversalSets.transport_composition
+#print axioms ShantiCoexistence.UniversalSets.equivalence_membership
+#print axioms ShantiCoexistence.UniversalSets.difference_empty_iff
+#print axioms ShantiCoexistence.UniversalSets.beal_empty_iff
+
+#print axioms ShantiCoexistence.Convergent.join_assoc
+#print axioms ShantiCoexistence.Convergent.join_comm
+#print axioms ShantiCoexistence.Convergent.join_idem
+#print axioms ShantiCoexistence.Convergent.embed_merge
+#print axioms ShantiCoexistence.Convergent.unknown_distinct
+#print axioms ShantiCoexistence.Convergent.rank_monotone
+#print axioms ShantiCoexistence.Convergent.rank_bound
+#print axioms ShantiCoexistence.Convergent.same_rank_join
+#print axioms ShantiCoexistence.Convergent.accumulation_stabilizes
+#print axioms ShantiCoexistence.Convergent.limit_unique
+#print axioms ShantiCoexistence.Convergent.conflict_never_promoted
+#print axioms ShantiCoexistence.Convergent.unknown_never_promoted
+#print axioms ShantiCoexistence.Convergent.proven_gate
+#print axioms ShantiCoexistence.Convergent.refuted_gate
+#print axioms ShantiCoexistence.Convergent.witnesses_incompatible
+#print axioms ShantiCoexistence.Convergent.obstruction_duality
+#print axioms ShantiCoexistence.Convergent.join_eq_t
+#print axioms ShantiCoexistence.Convergent.joint_nonseparable
+#print axioms ShantiCoexistence.Convergent.convergent_internal_root
+
+#print axioms ShantiCoexistence.Complementary.complement_involution
+#print axioms ShantiCoexistence.Complementary.complement_union
+#print axioms ShantiCoexistence.Complementary.complement_intersection
+#print axioms ShantiCoexistence.Complementary.complement_liminf
+#print axioms ShantiCoexistence.Complementary.complement_limsup
+#print axioms ShantiCoexistence.Complementary.transport_complement
+#print axioms ShantiCoexistence.Complementary.triple_exact
+#print axioms ShantiCoexistence.Complementary.triple_complement
+#print axioms ShantiCoexistence.Complementary.universal_pullback
+#print axioms ShantiCoexistence.Complementary.universal_pushforward
+#print axioms ShantiCoexistence.Complementary.obstruction_pushforward
+#print axioms ShantiCoexistence.Complementary.obstruction_pullback
+#print axioms ShantiCoexistence.Complementary.coverage_necessary_example
+#print axioms ShantiCoexistence.Complementary.swap_involution
+#print axioms ShantiCoexistence.Complementary.swap_join
+#print axioms ShantiCoexistence.Complementary.swap_stabilizes
+#print axioms ShantiCoexistence.Complementary.complementary_joint_nonseparable
+#print axioms ShantiCoexistence.Complementary.complementary_root
+
+#print axioms ShantiCoexistence.PiDifferential.telescoping
+#print axioms ShantiCoexistence.PiDifferential.reconvergence
+#print axioms ShantiCoexistence.PiDifferential.row_reconvergence
+#print axioms ShantiCoexistence.PiDifferential.displacement_comp
+#print axioms ShantiCoexistence.PiDifferential.modular_reconvergence
+#print axioms ShantiCoexistence.PiDifferential.decimal_delta_bound
+#print axioms ShantiCoexistence.PiDifferential.complement_delta
+#print axioms ShantiCoexistence.PiDifferential.energy_monotone_step
+#print axioms ShantiCoexistence.PiDifferential.complement_energy
+#print axioms ShantiCoexistence.PiDifferential.return_nonzero_energy

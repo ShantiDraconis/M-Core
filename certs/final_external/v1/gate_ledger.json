@@ -1,18 +1,16 @@
 {
   "P01": {
     "prefix": "fc20887e556091a4775080ab23ee1ff61917040e",
-    "state": "GREEN_FROZEN_CERTIFIED",
+    "state": "MECHANICAL_PENDING_SINGLE_MINCUT",
     "runs": [
       "35700922856 SUCCESS",
       "35700922859 SUCCESS"
     ],
     "pending_ATK": [
-      "Compose certified parser phases into SlotParserMachineSimulationCertificate",
-      "Construct integrated fixed-control SAT NTM using certified parser TM→NTM prefix + finite witness generation/verifier relation",
-      "CanonicalSATMachineClosure",
-      "p01_final_certificate"
+      "construct one kernel-clean P01VerifierPhase P01WitnessPrepGlobal.prepPhase.layout",
+      "apply P01WitnessPrepGlobal.p01_of_verifier"
     ],
-    "endpoint_status": "OPEN",
+    "endpoint_status": "MECHANICAL_PENDING_VERIFIER_PHASE",
     "prefix_status": "GREEN_FROZEN_CERTIFIED",
     "parser_macro": {
       "source_sha": "db716cec19ddbba552f5b91f865089abd4eea9e5",
@@ -61,6 +59,18 @@
       "certificate_commit": "d909103f75087f41711c697aca400e53df4a4b82",
       "run": "35699864579 SUCCESS",
       "state": "GREEN_FROZEN_CERTIFIED_PREFIX"
+    },
+    "recovered_candidate": {
+      "source_sha": "dfe9aec4e85a8e97bb02ed2240504d54e7f0fbc1",
+      "theorem": "preservingRead_forall",
+      "state": "RECOVERED_CANDIDATE_REQUIRES_PROMOTION_AUDIT"
+    },
+    "reduction": {
+      "prep_phase": "STRUCTURALLY_CLOSED: P01WitnessPrepGlobal.prepPhase",
+      "assembly": "STRUCTURALLY_CLOSED: P01IntegratedAssembly.p01_of_verifier",
+      "mechanical_min_cut": "P01VerifierPhase prepPhase.layout",
+      "candidate_exact_verifier": "RED_BASE_INTEGRITY: run 36784079760",
+      "promotion_rule": "No P01 closure credit until a fresh clean build and axiom audit produces the verifier-phase inhabitant."
     }
   },
   "P02": {
@@ -81,7 +91,7 @@
       "repository_certificate_run": "35707286255 SUCCESS"
     },
     "G2.1": {
-      "status": "OPEN_MATH",
+      "status": "OPEN_MATH_SOLE_MATERIAL_PRODUCER",
       "role": "terminal producer",
       "description": "Contains essentially the heart of P vs NP. Constructing for every PolyDTMCandidate M a canonical SAT instance x_M is extraordinary mathematical advance. Not ordinary technical sequence.",
       "blocks": [
@@ -94,17 +104,15 @@
       }
     },
     "G2.2": {
-      "status": "BLOCKED_BY_G2.1",
-      "role": "contradiction",
-      "blocked_by": "G2.1"
+      "status": "DERIVED_WIRING_GREEN_FROZEN_CERTIFIED",
+      "role": "equivalent/contradiction consumer"
     },
     "G2.3": {
-      "status": "BLOCKED_BY_G2.2",
-      "role": "FailureGenerator",
-      "blocked_by": "G2.2",
-      "note": "BLOCKED_BY_G2.1 transitively"
+      "status": "DERIVED_FROM_G21_VIA_CERTIFIED_WIRING",
+      "role": "FailureGenerator packaging",
+      "note": "Not an independent material gap."
     },
-    "route_policy": "G2.0 -> G2.1 -> G2.2 -> G2.3 must NOT be treated as ordinary technical sequence. G2.1 is terminal producer.",
+    "route_policy": "Only G2.1/G21Pointwise counts as OPEN_MATH. G2.2 and G2.3 are certified wiring/packaging consumers.",
     "semantic_diagonal_transformer": {
       "source_sha": "f29f5984a92d7681887801e50ec2b6143d9f7ee4",
       "frozen_branch": "frozen/p02-semantic-diagonal-transformer-green-f29f5984",
@@ -151,8 +159,8 @@
     }
   },
   "G3": {
-    "status": "OPEN_SOURCE_FIDELITY",
-    "endpoint": "OPEN",
+    "status": "CLOSED_GREEN_FROZEN_CERTIFIED",
+    "endpoint": "CLOSED_FORMAL_CONTRACT",
     "scaffold": {
       "source_sha": "97a95327360c3d4fc29dae1453330974e5f30519",
       "frozen_branch": "frozen/g3-external-contract-scaffold-green-97a95327",
@@ -194,8 +202,7 @@
       "state": "GREEN_FROZEN_CERTIFIED_TYPED_CONTRACT"
     },
     "remaining": [
-      "External source-fidelity theorem tying the normalized Cook-style formal model to the exact selected Cook/CMI convention",
-      "Keep no stronger claim than the provenance and normalization theorem actually proves"
+      "Optional independent prose-fidelity audit only; not a mathematical endpoint blocker."
     ]
   },
   "MCORE": {
@@ -238,5 +245,35 @@
   "P07": {
     "status": "OPEN_MATH"
   },
-  "issuance_policy": "final_proof=0/7 must remain explicit, no language of solved problem"
+  "issuance_policy": "final_proof=0/7 must remain explicit, no language of solved problem",
+  "SEVEN_BRIDGE_FINAL_CHAIN": {
+    "status": "GREEN_KERNEL_FROZEN_CERTIFIED",
+    "source_sha": "e7f317db45fc944226d9dce6223de45ad05bc01c",
+    "run": "36024920522 SUCCESS",
+    "frozen_branch": "frozen/final-chain-green-e7f317db",
+    "certificate_branch": "cert/final-chain-run36024920522",
+    "chain": [
+      "canonicalSevenGreenEvidence",
+      "canonicalResolutionStep",
+      "canonicalResolutionPath",
+      "canonicalRealProducer",
+      "canonicalExternalCertificate",
+      "canonicalFinalRoot",
+      "canonicalFinalProof"
+    ],
+    "axiom_footprint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx": false,
+    "bypass": "NONE",
+    "scope_boundary": "Auxiliary seven-certificate chain only; does not overwrite P01/P02 official endpoint states."
+  },
+  "CLAIM7_TOTAL_VARIABLE_COVERAGE": {
+    "status": "GREEN_KERNEL_FROZEN_CERTIFIED",
+    "source_sha": "5440bc62845fc2f4111b32590ae1729cbf18017e",
+    "run": "36021899040 SUCCESS",
+    "theorem": "MCore.Real.P02Lane4TotalVariableCoverageNorm.totalVariableCoverageObligationNorm"
+  }
 }

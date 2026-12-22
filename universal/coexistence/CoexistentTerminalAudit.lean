@@ -1,0 +1,9 @@
+import CoexistentTerminal
+#print axioms ShantiCoexistence.Terminal.certify_coexistent
+#print axioms ShantiCoexistence.Terminal.coexistent_requires_support
+#print axioms ShantiCoexistence.Terminal.classical_boundary
+#print axioms ShantiCoexistence.Terminal.root_coexistent
+#print axioms ShantiCoexistence.Terminal.convergence_coexistent
+#print axioms ShantiCoexistence.Terminal.mass_normalized
+#print axioms ShantiCoexistence.Terminal.exact_coexistence_interval
+#print axioms ShantiCoexistence.Terminal.final_root_coexistent

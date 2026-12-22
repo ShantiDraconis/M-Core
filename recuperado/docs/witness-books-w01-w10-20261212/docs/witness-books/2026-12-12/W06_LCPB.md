@@ -1,0 +1,10 @@
+# W06_LCPB · BSD de posto baixo: alinhar a função L
+**Alvo.** A [ponte B6](https://github.com/ShantiDraconis/M-Core/blob/931db9589ed9acd5d392684bfd0fa616b16f3639/atk-kernel/ATK/Conditional/BSD.lean) exige igualdade dos postos para curvas de posto analítico no máximo um. Mordell–Weil foi verificado; não é a igualdade dos postos. O modelo deve usar a continuação da L genuína.
+
+**Estimativa verificável em texto, reutilizando os coeficientes.** Pela [cota de Dirichlet do projeto](https://github.com/ShantiDraconis/M-Core/blob/931db9589ed9acd5d392684bfd0fa616b16f3639/atk-kernel/ATK/BSDDirichletBound.lean), \(|a_n|\le n^2\), com \(a_1=1\). Em \(s=4\),
+\[
+|L(E,4)-1|\le\sum_{n\ge2}n^{-2}\le\tfrac14+\sum_{n\ge3}\frac1{n(n-1)}=\tfrac34.
+\]
+Logo \(|L(E,4)|\ge1/4\). Toda continuação inteira genuína coincide ali com a série de Dirichlet e não é identicamente nula. O teorema da identidade fornece ordem central finita; não dá a ordem em \(s=1\) nem a existência de continuação.
+
+**Próximo termo faltante.** Transportar e verificar os resultados de posto analítico \(0\) e \(1\) para as mesmas curvas, continuação e ordem do modelo. Não tomar como posto analítico o valor de preenchimento usado pelo código quando a continuação não existe.

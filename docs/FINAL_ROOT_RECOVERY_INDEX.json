@@ -1,4 +1,36 @@
 {
+  "bsd_o7_e32_frontier_20261212": {
+    "status": "CERTIFIED_REDUCTION_ONLY",
+    "source_commit": "d11a3f8873086ca97f170b5b3ddc52abc7665bdf",
+    "certificate": "certificates/bsd/E32_REFINED_FRONTIER_d11a3f8.json",
+    "proved": [
+      "globally_minimal_E32",
+      "E32_periodo_uses_minimal_model",
+      "refined_E32_exact_remaining",
+      "subsingleton_of_no_prime_torsion"
+    ],
+    "open_E32": [
+      "genuine continued L-function and its leading coefficient identity",
+      "finiteness of actual Sha"
+    ],
+    "universal_O7": "OPEN_MATH"
+  },
+  "bsd_e32_global_tamagawa_checkpoint": {
+    "status": "CERTIFIED_EXACT_GLOBAL_TAMAGAWA_E32",
+    "source_commit": "2c80adaec5b74ad50569623b08ba898d47b9d019",
+    "theorem": "ATK.BSDE32CompletionBridge.tamagawa_E32",
+    "value": 2,
+    "certificate": "certificates/bsd/E32_TAMAGAWA_GLOBAL_2c80ada.json",
+    "scope": "Single E32 curve. Sha finiteness and the leading coefficient identity are separate; O7 and mathematical FINAL_ROOT unchanged."
+  },
+  "bsd_e32_local_tamagawa_checkpoint": {
+    "status": "CERTIFIED_LOCAL_STANDARD_Q2",
+    "theorem": "ATK.BSDPointSmoothEquiv.tamagawaLocal_E32_Q2",
+    "value": 2,
+    "source_commit": "548d111",
+    "certificate": "certificates/bsd/E32_TAMAGAWA_LOCAL_Q2_548d111.json",
+    "remaining": "transport to the number-field completion used by fatorTamagawa; no effect on O7 or FINAL_ROOT"
+  },
   "repositories": 263,
   "repository_inventory": "FINAL_ROOT_ACCOUNT_EXTENDED_INVENTORY_20261211.json",
   "batches": [
@@ -2695,6 +2727,12 @@
     "certificate_path": "certificates/intersections/INTERSECTIONS_5e44522.json"
   },
   "consolidated_proof": {
+    "expanded_hypergraph_certificate_20261212": {
+      "status": "CERTIFIED_AT_BRANCH_REVISION",
+      "source_commit": "b9ef1dbf95100971022a9967bf127a4093f6a165",
+      "certificate": "certificates/intersections/EXPANDED_HYPERGRAPH_b9ef1db.json",
+      "scope": "Expanded network structure, seven integration modules, and sound conditional closure. No terminal obligation discharged."
+    },
     "path": "atk-kernel/ATK/ConsolidatedProof.lean",
     "source_commit": "803e9895c58c3c3e4e01e77011a21d47cecc3996",
     "status": "CONDITIONAL_PENDING_KERNEL",
@@ -3640,5 +3678,28 @@
         }
       }
     }
+  },
+  "hypergraph_finite_descent": {
+    "source_commit": "1a900c210ccd1f489330d2e017c16438ecae46cd",
+    "certificate": "certificates/intersections/HYPERGRAPH_DESCENT_1a900c2.json",
+    "scope": "Seven layers, condition for strict finite descent, counterexample to monotonicity alone. No terminal mathematical obligation certified.",
+    "candidate_regions": 127
+  },
+  "hypergraph_typed_bsd_example": {
+    "source_commit": "c76f9205bf0d6404e9e94bb99ada7a7538e2e023",
+    "certificate": "certificates/intersections/HYPERGRAPH_TYPED_c76f920.json",
+    "fixed": "ConsolidatedProof.combination_count is proved by cardinality, without enumerating all subsets",
+    "concrete_rule": "BSD O7 → modularity; no derivation from empty evidence",
+    "terminal_mathematical_promotion": false
+  },
+  "concrete_proof_graph": {
+    "source_commit": "af065ddd6d535642f8a3c594f539a97560d522b8",
+    "manifest": "docs/FINAL_ROOT_CONCRETE_PROOF_GRAPH.json",
+    "certificate": "certificates/intersections/CONCRETE_PROOF_GRAPH_af065dd.json",
+    "exact_nodes": 14,
+    "linked_seed_terms": 2,
+    "external_RH_reserved": true,
+    "open_required_inputs": 11,
+    "terminal_mathematical_promotion": false
   }
 }

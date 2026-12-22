@@ -1,0 +1,66 @@
+index,problem,parameter,source,status,value_or_equation,missing_condition,scope,value_class,numeric_universal_value_proven,source_file,cross_calculations
+0,RH,Gram2_det,prior_44,CALCULATED_TOY,3,,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+1,RH,Gram2_eigen_min,prior_44,CALCULATED_TOY,1,,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+2,RH,Gram2_eigen_max,prior_44,CALCULATED_TOY,3,,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+3,RH,Gram2_condition,prior_44,CALCULATED_TOY,3,,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+4,RH,DN2,prior_44,CALCULATED_TOY,5/6,,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,D2
+5,RH,DN3,prior_44,CALCULATED_TOY,7/12,,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+6,RH,DN_step,prior_44,CALCULATED_TOY,1/4,,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+7,RH,DN_ratio,prior_44,CALCULATED_TOY,7/10,,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+8,RH,DN_relative_reduction,prior_44,CALCULATED_TOY,3/10,,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+9,RH,K_star,prior_44,OPEN_MATH,"Max(0,sup_N DN(N)*log(N+2))",Prove finite supremum for concrete DN,terminal,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,K_star
+10,NS,Young_p,prior_44,CALCULATED_GENERAL,4/3,,auxiliary,ALGEBRAIC_OR_CONDITIONAL,NOT_APPLICABLE_GENERAL_IDENTITY,ATK_remaining/all_parameters.csv,
+11,NS,Young_q,prior_44,CALCULATED_GENERAL,4,,auxiliary,ALGEBRAIC_OR_CONDITIONAL,NOT_APPLICABLE_GENERAL_IDENTITY,ATK_remaining/all_parameters.csv,
+12,NS,Young_coefficient,prior_44,CALCULATED_GENERAL,27/32,,auxiliary,ALGEBRAIC_OR_CONDITIONAL,NOT_APPLICABLE_GENERAL_IDENTITY,ATK_remaining/all_parameters.csv,
+13,NS,NS_derivative_coefficient,prior_44,CALCULATED_GENERAL,27/16,,auxiliary,ALGEBRAIC_OR_CONDITIONAL,NOT_APPLICABLE_GENERAL_IDENTITY,ATK_remaining/all_parameters.csv,
+14,NS,toy_delta,prior_44,CALCULATED_TOY,5/12,,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,delta
+15,NS,delta,prior_44,ISOLATED_NOT_EVALUATED,-cB - cT + 1,Prove uniform admissible estimates,derived,ALGEBRAIC_OR_CONDITIONAL,NO,ATK_remaining/all_parameters.csv,delta
+16,NS,cB,prior_44,ISOLATED_NOT_EVALUATED,-cT - delta + 1,Prove uniform admissible estimates,derived,ALGEBRAIC_OR_CONDITIONAL,NO,ATK_remaining/all_parameters.csv,
+17,NS,cT,prior_44,ISOLATED_NOT_EVALUATED,-cB - delta + 1,Prove uniform admissible estimates,derived,ALGEBRAIC_OR_CONDITIONAL,NO,ATK_remaining/all_parameters.csv,
+18,NS,C_min,prior_44,ISOLATED_NOT_EVALUATED,sup_{y(s)>0} R(s)/y(s)^2,Prove uniform admissible estimates,derived,ALGEBRAIC_OR_CONDITIONAL,NO,ATK_remaining/all_parameters.csv,
+19,NS,cB_star,prior_44,OPEN_MATH,sup_{nu*z>0} B/(nu*z),Prove finite uniform bound; check zero denominators,terminal,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,cB_star
+20,NS,cT_star,prior_44,OPEN_MATH,sup_{nu*z>0} T/(nu*z),Prove cB_star+cT_star<1; check zero denominators,terminal,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,cT_star
+21,YM,correlator_derivative_0,prior_44,CALCULATED_TOY,3*exp(-2*t) + exp(-5*t),,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+22,YM,correlator_derivative_1,prior_44,CALCULATED_TOY,-6*exp(-2*t) - 5*exp(-5*t),,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+23,YM,correlator_derivative_2,prior_44,CALCULATED_TOY,(12 + 25*exp(-3*t))*exp(-2*t),,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+24,YM,correlator_derivative_3,prior_44,CALCULATED_TOY,-(24 + 125*exp(-3*t))*exp(-2*t),,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+25,YM,correlator_derivative_4,prior_44,CALCULATED_TOY,(48 + 625*exp(-3*t))*exp(-2*t),,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+26,YM,correlator_derivative_5,prior_44,CALCULATED_TOY,-(96 + 3125*exp(-3*t))*exp(-2*t),,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+27,YM,correlator_primitive_1,prior_44,CALCULATED_TOY,-3*exp(-2*t)/2 - exp(-5*t)/5,,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+28,YM,correlator_primitive_2,prior_44,CALCULATED_TOY,3*exp(-2*t)/4 + exp(-5*t)/25,,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+29,YM,correlator_primitive_3,prior_44,CALCULATED_TOY,-3*exp(-2*t)/8 - exp(-5*t)/125,,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+30,YM,correlator_primitive_4,prior_44,CALCULATED_TOY,3*exp(-2*t)/16 + exp(-5*t)/625,,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+31,YM,correlator_primitive_5,prior_44,CALCULATED_TOY,-3*exp(-2*t)/32 - exp(-5*t)/3125,,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+32,YM,spectral_gap_toy,prior_44,CALCULATED_TOY,2,,auxiliary,REFERENCE_MODEL,NO,ATK_remaining/all_parameters.csv,
+33,YM,physical_gap,prior_44,OPEN_MATH,inf(spectrum(H)\{0}),Construct physical H and prove strictly positive gap,terminal,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,physical_gap
+34,BSD,regulator_rank2,prior_44,ISOLATED_NOT_EVALUATED,h11*h22 - h12**2,Provide actual curve and heights,derived,ALGEBRAIC_OR_CONDITIONAL,NO,ATK_remaining/all_parameters.csv,
+35,BSD,h22,prior_44,ISOLATED_NOT_EVALUATED,(Reg + h12**2)/h11,h11 != 0 and actual heights,derived,ALGEBRAIC_OR_CONDITIONAL,NO,ATK_remaining/all_parameters.csv,h22
+36,BSD,rank_residual,prior_44,OPEN_MATH,required_proof,Concrete curve-independent proof,terminal,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,rank_residual
+37,BSD,torsion_positive,prior_44,OPEN_MATH,required_proof,Concrete curve-independent proof,terminal,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,torsion_positive
+38,BSD,quotient_identity,prior_44,OPEN_MATH,required_proof,Concrete curve-independent proof,terminal,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,quotient_identity
+39,Hodge,cycle_coefficients,prior_44,OPEN_MATH,solve(A*q=b),Show b lies in image of algebraic cycle map,terminal,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,cycle_coefficients
+40,Beal,gcd_exponents_upper,prior_44,CALCULATED_CONDITIONAL,2,Hypothetical solution; Fermat theorem,auxiliary,ALGEBRAIC_OR_CONDITIONAL,NO,ATK_remaining/all_parameters.csv,
+41,Beal,primitive_counterexample_exclusion,prior_44,OPEN_MATH,required_proof,Eliminate remaining primitive cases,terminal,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,primitive_counterexample_exclusion
+44,RH,DN_concrete,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,1-b_N^T G_N^{-1} b_N,Specify actual Gram family and prove invertibility,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,DN_concrete
+45,RH,Schur_increment,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,r_N^2/s_N,Identify actual new Gram vector and prove s_N>0,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,Schur_increment
+46,RH,Schur_completeness,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,sum_{N>=0} r_N^2/s_N = D_0,Prove no residual orthogonal component,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,Schur_completeness
+47,RH,uniform_log_rate,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,sup_N D_N log(N+2)<infinity,New uniform estimate for concrete family,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,uniform_log_rate
+48,NS,zero_denom_bulk,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,nu(s)*z(s)=0 => B(s)<=0,Verify degenerate states,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,zero_denom_bulk
+49,NS,zero_denom_tail,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,nu(s)*z(s)=0 => T(s)<=0,Verify degenerate states,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,zero_denom_tail
+50,NS,zero_y_remainder,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,y(s)=0 => R(s)<=0,Verify degenerate states,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,zero_y_remainder
+51,NS,bulk_tail_budget,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,"max(0,sup B/(nu*z))+max(0,sup T/(nu*z))<1",Find and prove uniform estimates,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,bulk_tail_budget
+52,NS,remainder_integral,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,int_0^T y(t)^2 dt,Bound without assuming global regularity,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,remainder_integral
+53,YM,toPhysical,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,Regulated -> Physical,Construct continuum reconstruction map,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,toPhysical
+54,YM,surjectivePhysical,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,"forall p, exists r, toPhysical(r)=p",Prove physical surjectivity,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,surjectivePhysical
+55,YM,continuumControl,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,uniform regulator-to-continuum control,Construct topology and prove estimates,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,continuumControl
+56,YM,spectralGap_proof,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,"exists Delta>0: spectrum(H) subset {0} union [Delta,infinity)",Construct H and prove bound,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,spectralGap_proof
+57,BSD,rankResidual_proof,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,RankResidual,Prove concrete rank residual,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,rankResidual_proof
+58,BSD,torsionPositive_proof,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,Torsion,Prove positive torsion factor for actual object,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,torsionPositive_proof
+59,BSD,quotientIdentity_proof,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,Quotient,Prove refined quotient equality,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,quotientIdentity_proof
+60,Hodge,realize,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,HodgeClass -> AlgebraicCycle,Construct map for concrete geometry,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,realize
+61,Hodge,algebraicity_proof,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,algebraicityLaw,Show realization hits target classes,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,algebraicity_proof
+62,Hodge,gluing_proof,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,gluingLaw,Prove compatibility of local realizations,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,gluing_proof
+63,Beal,measure,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,Counterexample -> Measure,Define well-founded concrete measure,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,measure
+64,Beal,transform,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,Counterexample -> Counterexample,Construct transformation on actual counterexamples,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,transform
+65,Beal,strictDecrease,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,"forall c, measure(transform c)<measure(c)",Prove strict decrease,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,strictDecrease
+66,Beal,primitivePreserved,concrete_closure_decomposition,REQUIRES_CONCRETE_PROOF,primitivePreserved,Prove counterexample property preserved,terminal_dependency,UNPROVEN_CONCRETE,NO,ATK_remaining/all_parameters.csv,primitivePreserved

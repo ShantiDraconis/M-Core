@@ -1,0 +1,11 @@
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates git zstd && rm -rf /var/lib/apt/lists/*
+RUN curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan.sh && sh /tmp/elan.sh -y --default-toolchain none
+ENV PATH="/root/.elan/bin:$PATH"
+WORKDIR /audit
+COPY lean-toolchain .
+COPY Coexistence.lean CoexistentTerminal.lean ContextualTerminal.lean CoexistentTerminalAudit.lean ContextualTerminalAudit.lean ./
+ENV LEAN_PATH="/audit"
+RUN lean --version && lean -o Coexistence.olean Coexistence.lean && lean -o CoexistentTerminal.olean CoexistentTerminal.lean && lean -o ContextualTerminal.olean ContextualTerminal.lean
+RUN lean CoexistentTerminalAudit.lean > /tmp/axioms.log && lean ContextualTerminalAudit.lean >> /tmp/axioms.log && cat /tmp/axioms.log && test "$(grep -cE 'does not depend on any axioms|depends on axioms:' /tmp/axioms.log)" -eq 14 && ! grep -F sorryAx /tmp/axioms.log && ! grep -E 'depends on axioms:' /tmp/axioms.log | sed -E 's/.*depends on axioms: //; s/propext|Classical.choice|Quot.sound//g; s/[][ ,]//g' | grep -q .
+CMD ["sh","-c","cat /tmp/axioms.log; echo COEXISTENT_TERMINAL_GATE_PASS"]

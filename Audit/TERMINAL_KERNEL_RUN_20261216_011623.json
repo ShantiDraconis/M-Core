@@ -1,0 +1,147 @@
+{
+  "target_sha": "66b48ef28362cf10519b378a7dacdd369170ac66",
+  "deployment_id": "9346bc03-df45-4d26-a9d0-98a7ca642fb7",
+  "project_id": "e9a289ad-c1a9-4078-8b01-18bff0eb96cc",
+  "service_id": "a9e684f5-88a7-42f5-9a9e-12ad08f295f6",
+  "run_id": "20261216T011623Z-1",
+  "toolchain": "Lean 4.35.0",
+  "scope": "Completed gate; certificate reconstructed from runtime log, not byte-identical original artifact; semantic fidelity still pending",
+  "selftest": {
+    "timestamp": "2026-12-16 01:17:56.887",
+    "message": "SELFTEST=PASS"
+  },
+  "bridge_build": {
+    "timestamp": "2026-12-16 01:32:34.336",
+    "message": "Build completed successfully (4202 jobs)."
+  },
+  "system_build": {
+    "timestamp": "2026-12-16 01:33:03.658",
+    "message": "Build completed successfully (3971 jobs)."
+  },
+  "system": {
+    "timestamp": "2026-12-16 01:33:12.564",
+    "message": "CERTIFIED ATK.FinalRootSystem.composition_sound  axioms=['Classical.choice', 'Quot.sound', 'propext']"
+  },
+  "bridges": [
+    {
+      "theorem": "ATK.NSCriterio.criterio",
+      "timestamp": "2026-12-16 01:32:47.899",
+      "message": "CERTIFIED ATK.NSCriterio.criterio  axioms=['Classical.choice', 'Quot.sound', 'propext']",
+      "assertion": {
+        "path": "atk-kernel/gate/BridgeTargets.lean",
+        "commit": "66b48ef28362cf10519b378a7dacdd369170ac66",
+        "blob": "12d421831cdd5b025d562c8887620eb83b66b74a",
+        "line": 16,
+        "exact": "example : ATK.Termos.NS.ponteB3 ATK.LigacaoNS.modeloNS := ATK.NSCriterio.criterio"
+      }
+    },
+    {
+      "theorem": "ATK.MordellWeilGeral.mordellWeil",
+      "timestamp": "2026-12-16 01:32:47.899",
+      "message": "CERTIFIED ATK.MordellWeilGeral.mordellWeil  axioms=['Classical.choice', 'Quot.sound', 'propext']",
+      "assertion": {
+        "path": "atk-kernel/gate/BridgeTargets.lean",
+        "commit": "66b48ef28362cf10519b378a7dacdd369170ac66",
+        "blob": "12d421831cdd5b025d562c8887620eb83b66b74a",
+        "line": 14,
+        "exact": "example : ATK.LigacaoBSD.MordellWeil := ATK.MordellWeilGeral.mordellWeil"
+      }
+    }
+  ],
+  "global_math": "NOT_VERIFIED",
+  "full_gate_exit": {
+    "timestamp": "2026-12-16 01:40:42.733",
+    "message": "}KERNEL_GATE_EXIT=0"
+  },
+  "artifact": {
+    "timestamp": "2026-12-16 01:40:42.729",
+    "message": "CERTIFICATE=/src/atk-kernel/gate/runs/20261216T011623Z-1/certificate.json",
+    "retrieval": "RAILWAY_LOG_TRANSCRIPTION",
+    "normalization": "Removed trailing comma before array close caused by missing/blank log row; original artifact bytes not independently retrieved",
+    "raw_log_text": "{\n \"schema\": \"atk-kernel.targeted-certificate.v1\",\n \"run_id\": \"20261216T011623Z-1\",\n \"source_commit\": \"66b48ef28362cf10519b378a7dacdd369170ac66\",\n \"target_sha\": \"66b48ef28362cf10519b378a7dacdd369170ac66\",\n \"sources_sha256\": \"09f81bd321238748a5a33491906528f4594a25c0e68d19ea65d342f5d377d0b7\",\n \"modes\": \"selftest,bridges,system,reducednine\",\n \"pin_sha256\": {\n  \"lakefile.toml\": \"c353042a943403e217b3b8ef935b38f6a95176c903f56eb3b23ac0bad14967af\",\n  \"lake-manifest.json\": \"e483ded8f615ab603fef064576301a4db0aeaec822e0bc7b55cf861cbb712bab\",\n  \"lean-toolchain\": \"ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c\"\n },\n \"toolchain\": \"Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)\",\n \"origin\": \"\",\n \"minimal\": {\n  \"passed\": false,\n  \"certified\": [],\n  \"type_assertions\": \"gate/MinimalTargets.lean\"\n },\n \"bridges\": {\n  \"passed\": true,\n  \"certified\": [\n   {\n    \"theorem\": \"ATK.MordellWeilGeral.mordellWeil\",\n    \"type_asserted\": \"ATK.LigacaoBSD.MordellWeil\",\n    \"origin\": \"ATK/MordellWeilGeral.lean (PROVA_PRÓPRIA)\",\n    \"axioms\": \"['Classical.choice', 'Quot.sound', 'propext']\"\n   },\n   {\n    \"theorem\": \"ATK.NSCriterio.criterio\",\n    \"type_asserted\": \"ATK.Termos.NS.ponteB3 ATK.LigacaoNS.modeloNS\",\n    \"origin\": \"ATK/NSCriterio.lean (PROVA_PRÓPRIA)\",\n    \"axioms\": \"['Classical.choice', 'Quot.sound', 'propext']\"\n   }\n  ],\n  \"type_assertions\": \"gate/BridgeTargets.lean\"\n },\n \"fidelity\": {\n  \"passed\": false,\n  \"certified\": [],\n  \"statements\": \"gate/FidelityTargets.lean\",\n  \"bundle\": null,\n  \"bundle_certified\": []\n },\n \"claybeal\": {\n  \"passed\": false,\n  \"certified\": [],\n  \"statements\": \"gate/ClayBealTargets.lean\"\n },\n \"candidates\": {\n  \"results\": [],\n  \"scope\": \"implication as stated; hypotheses not certified\"\n },\n \"logs\": [\n  \"audit_bridges.log\",\n  \"build_bridges.log\",\n  \"cache.log\",\n  \"check_bridges.log\",\n  \"gate.log\",\n  \"reducednine.log\",\n  \"selftest_sorry.log\",\n  \"selftest_sorry_check.log\",\n  \"selftest_typeerror.log\",\n\n ],\n \"reproduce\": \"TARGET_SHA=66b48ef28362cf10519b378a7dacdd369170ac66 GATE_MODE=selftest,bridges,system,reducednine bash atk-kernel/gate/run_targets.sh\",\n \"scope\": \"certifies the listed theorems at this commit and pin; an imported RH is not an independent proof of RH, Mordell-Weil does not close BSD, B3 does not close NS; promotes no other obligation\"\n}",
+    "parsed_fields": {
+      "schema": "atk-kernel.targeted-certificate.v1",
+      "run_id": "20261216T011623Z-1",
+      "source_commit": "66b48ef28362cf10519b378a7dacdd369170ac66",
+      "target_sha": "66b48ef28362cf10519b378a7dacdd369170ac66",
+      "sources_sha256": "09f81bd321238748a5a33491906528f4594a25c0e68d19ea65d342f5d377d0b7",
+      "modes": "selftest,bridges,system,reducednine",
+      "pin_sha256": {
+        "lakefile.toml": "c353042a943403e217b3b8ef935b38f6a95176c903f56eb3b23ac0bad14967af",
+        "lake-manifest.json": "e483ded8f615ab603fef064576301a4db0aeaec822e0bc7b55cf861cbb712bab",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      },
+      "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+      "origin": "",
+      "minimal": {
+        "passed": false,
+        "certified": [],
+        "type_assertions": "gate/MinimalTargets.lean"
+      },
+      "bridges": {
+        "passed": true,
+        "certified": [
+          {
+            "theorem": "ATK.MordellWeilGeral.mordellWeil",
+            "type_asserted": "ATK.LigacaoBSD.MordellWeil",
+            "origin": "ATK/MordellWeilGeral.lean (PROVA_PRÓPRIA)",
+            "axioms": "['Classical.choice', 'Quot.sound', 'propext']"
+          },
+          {
+            "theorem": "ATK.NSCriterio.criterio",
+            "type_asserted": "ATK.Termos.NS.ponteB3 ATK.LigacaoNS.modeloNS",
+            "origin": "ATK/NSCriterio.lean (PROVA_PRÓPRIA)",
+            "axioms": "['Classical.choice', 'Quot.sound', 'propext']"
+          }
+        ],
+        "type_assertions": "gate/BridgeTargets.lean"
+      },
+      "fidelity": {
+        "passed": false,
+        "certified": [],
+        "statements": "gate/FidelityTargets.lean",
+        "bundle": null,
+        "bundle_certified": []
+      },
+      "claybeal": {
+        "passed": false,
+        "certified": [],
+        "statements": "gate/ClayBealTargets.lean"
+      },
+      "candidates": {
+        "results": [],
+        "scope": "implication as stated; hypotheses not certified"
+      },
+      "logs": [
+        "audit_bridges.log",
+        "build_bridges.log",
+        "cache.log",
+        "check_bridges.log",
+        "gate.log",
+        "reducednine.log",
+        "selftest_sorry.log",
+        "selftest_sorry_check.log",
+        "selftest_typeerror.log"
+      ],
+      "reproduce": "TARGET_SHA=66b48ef28362cf10519b378a7dacdd369170ac66 GATE_MODE=selftest,bridges,system,reducednine bash atk-kernel/gate/run_targets.sh",
+      "scope": "certifies the listed theorems at this commit and pin; an imported RH is not an independent proof of RH, Mordell-Weil does not close BSD, B3 does not close NS; promotes no other obligation"
+    }
+  },
+  "reducednine": {
+    "build": {
+      "timestamp": "2026-12-16 01:39:08.055",
+      "message": "Build completed successfully (9152 jobs)."
+    },
+    "audit": {
+      "timestamp": "2026-12-16 01:40:41.149",
+      "message": "CERTIFIED ATK.FinalRootReducedNine.fecha  axioms=['Classical.choice', 'Quot.sound', 'propext']"
+    },
+    "source": {
+      "commit": "66b48ef28362cf10519b378a7dacdd369170ac66",
+      "blob": "24cc37e0c13f86f1eb8c3b92e528604a6a555b5d",
+      "path": "atk-kernel/ATK/FinalRootReducedNine.lean",
+      "exact": "import ATK.FinalRootClayBeal\nimport ATK.BSDRankUnconditionalBridge\n\nnamespace ATK.FinalRootReducedNine\ntheorem fecha {C : ATK.HodgeOficial.ConstrucoesHodge}\n    (rh : ATK.Termos.RH.produtor)\n    (o : ATK.FinalRootClayBeal.ObrigacoesNovas C)\n    (lefschetz : ATK.Termos.Hodge.ponteB5 (ATK.HodgeOficial.modelo C))\n    (gzk : ATK.Termos.BSD.ponteB6 ATK.BSDRefinada.modeloCompleto) :\n    ATK.FinalRootClayBeal.FINAL_ROOT_CLAY_BEAL C := by\n  have hRank := ATK.Conditional.BSD.bsd_rank_conditional gzk o.r05\n  exact ATK.FinalRootClayBeal.fecha rh o\n    ⟨lefschetz, gzk, ATK.BSDRankUnconditionalBridge.modularidade_of_rank hRank⟩\nend ATK.FinalRootReducedNine\n#print axioms ATK.FinalRootReducedNine.fecha\n"
+    },
+    "scope": "Conditional composition only"
+  }
+}

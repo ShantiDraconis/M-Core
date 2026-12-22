@@ -7,7 +7,7 @@
       "field": "rh",
       "type": "RH.produtor",
       "kind": "PRODUCER",
-      "status": "CERTIFIED_AT_CURRENT_PIN",
+      "status": "INTERNAL_PRODUCER_REQUIRED_EXTERNAL_EXCLUDED",
       "composition_reference": "ATK.Termos.RH.exato",
       "required_work": "independent exclusion of off-critical-line zeros",
       "verification": "Railway deployment fd533976 (atk-kernel-gate), M-Core 976198e, Lean v4.35.0, Mathlib 56a00585, GRH 72fead1 subDir grh; exact type asserted in gate/MinimalTargets.lean; axioms [propext, Classical.choice, Quot.sound]; imported proof, not an independent ATK proof",
@@ -31,6 +31,174 @@
           "run": "20261212T210033Z-1",
           "certificate": "docs/FINAL_ROOT_CERTIFICATES_RH_025.json"
         }
+      },
+      "internal_route": {
+        "status": "OPEN_MATH",
+        "external_certificate_eligible": false,
+        "target": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+        "scope": "Same concrete DN; no external RH proof; no rate required",
+        "reduction": {
+          "id": "RH_RELATIVE_CAPTURE_IFF",
+          "status": "PAPER_PROOF_NOT_KERNEL_CHECKED",
+          "hypotheses": [
+            "N0 >= 2",
+            "N_j=N0^(2^j)",
+            "D_N nonnegative and antitone",
+            "d_j=D_(N_j)>0 for all j (zero case separately closes by monotonicity)"
+          ],
+          "statement": "Tendsto D atTop (nhds 0) iff partial sums of a_j=(d_j-d_(j+1))/d_j tend to +infinity",
+          "proof": [
+            "0<=a_j<1 and d_(j+1)=d_j*(1-a_j).",
+            "Induction gives d_k=d_0*product_{j<k}(1-a_j).",
+            "1-x<=exp(-x) implies d_k<=d_0*exp(-sum_{j<k}a_j); divergence implies d_k->0, then monotonicity and cofinality imply D_N->0.",
+            "Conversely, if sum a_j is finite, eventually a_j<=1/2. Since -log(1-a_j)<=2*a_j, the log series is finite, including the finite initial segment, so the product tends to a positive limit, contradicting d_k->0.",
+            "If any d_j=0, all subsequent D_N vanish."
+          ]
+        },
+        "sources": [
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+            "blob": "52406318e62e41c534617ba7de314ccd49e003c1",
+            "path": "atk-kernel/ATK/RiemannConcrete.lean",
+            "declarations": [
+              "DN_antitone",
+              "DN_tendsto_iInf",
+              "O1_iff_iInf_zero",
+              "O1_iff_dissipacao"
+            ]
+          },
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "987a78dc18351717aa91d02250e510bdc3419d39",
+            "blob": "82005caa12342cf28de72c5d0977a1a91b1fa917",
+            "path": "atk-kernel/ATK/NecessidadeRH.lean",
+            "lines": [
+              395,
+              397
+            ],
+            "consumer": "ATK.NecessidadeRH.rh_iff_DN.mpr"
+          }
+        ],
+        "first_unproved_premise": "Prove divergence of concrete relative capture partial sums, or independently establish ThresholdGain. Finite zero alternative excluded by paper proof pending Lean.",
+        "kernel": "NOT_RUN",
+        "transitive_axioms": "NOT_AUDITED",
+        "terminal_discharged": false,
+        "additional_reductions": [
+          {
+            "id": "RH_RAW_RHO_INDEPENDENCE_AE",
+            "status": "PAPER_PROOF_NOT_KERNEL_CHECKED",
+            "statement": "For each N, the raw generators rho_k(t)=fract(1/(kt)), 1<=k<=N, are linearly independent in real L2((0,infty),dt).",
+            "proof": [
+              "The functions are square integrable by the bounds 0<=rho_k<=1 on (0,1] and rho_k<=1/t for t>1.",
+              "If a finite linear combination vanishes a.e., it vanishes identically on every open continuity interval, since a continuous function vanishing a.e. on an interval is zero there.",
+              "At t=1/m, m=1,...,N, the right limit minus left limit of rho_k is 1 if k divides m, and 0 otherwise. There are only finitely many discontinuities in a neighborhood of each such point, so both one-sided limits of the combination are zero.",
+              "Thus sum_{k|m,k<=N} c_k=0; induction on m gives c_m=0. Consequently the Gram matrix is positive definite."
+            ],
+            "sources": [
+              {
+                "repository": "ShantiDraconis/M-Core",
+                "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+                "path": "atk-kernel/ATK/RhoIndependente.lean",
+                "blob": "0ff8ddfc59bba552fa7ef9d4dcb36befb6adf37d",
+                "scope": "Related modified pointwise family only; not an L2 proof of the raw family"
+              },
+              {
+                "repository": "ShantiDraconis/M-Core",
+                "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+                "path": "atk-kernel/ATK/Conditional/Riemann.lean",
+                "blob": "e5ae173e2a05f98f27c2af69efb012cefb804ac0",
+                "lines": [
+                  33,
+                  43
+                ]
+              }
+            ]
+          },
+          {
+            "id": "RH_SCHUR_CAPTURE",
+            "status": "PAPER_PROOF_NOT_KERNEL_CHECKED",
+            "statement": "For 1<=N<M, partition the concrete Gram matrix into G_N,B,B^T,C and chi correlations into b_old,b_new. Then S=C-B^T G_N^{-1}B is positive definite, u=b_new-B^T G_N^{-1}b_old, and D_N-D_M=u^T S^{-1}u.",
+            "proof": [
+              "Minimize the quadratic 1-2b^Tc+c^TG_Mc over old coefficients with new coefficients y fixed. The minimizing old vector is G_N^{-1}(b_old-By).",
+              "Substitution yields D_N-2u^Ty+y^TSy. Positive definiteness of S follows by testing G_M on (-G_N^{-1}By,y) for y nonzero.",
+              "Minimize at y=S^{-1}u to obtain the identity.",
+              "The spectral inequality gives u^TS^{-1}u >= ||u||^2/lambda_max(S)."
+            ],
+            "open_premise": "For M=N_j^2 and N_j=N0^(2^j), establish ||u||^2 >= c D_(N_j) lambda_max(S)/(j+1) eventually for some c>0, or prove another sufficient accumulated capture bound.",
+            "kernel": "NOT_RUN",
+            "terminal_discharged": false
+          },
+          {
+            "id": "RH_FINITE_RESIDUAL_POSITIVE",
+            "status": "PAPER_PROOF_NOT_KERNEL_CHECKED",
+            "statement": "For every natural N, the concrete squared distance DN N is strictly positive.",
+            "proof": [
+              "For N=0, the squared norm of chi equals 1.",
+              "For N>=1, each rho_k is square integrable; the finite-dimensional span is closed in L2.",
+              "If DN N=0 then chi equals a finite linear combination of rho_k almost everywhere. On each open continuity interval equality holds pointwise by continuity and positive measure of open subintervals.",
+              "At t=1 the right-minus-left jump of chi is -1; only rho_1 jumps, by +1, so c_1=-1.",
+              "Choose prime p>N. At t=1/p chi has no jump, and among k<=N only k=1 divides p, so c_1=0, contradiction."
+            ],
+            "scope": "Excludes finite exact representation only, not positive asymptotic residual.",
+            "kernel": "NOT_RUN",
+            "terminal_discharged": false
+          }
+        ],
+        "audit_reference": {
+          "source_commit": "03af6064ac29351c968ca05b9374e9b383a2df1b",
+          "deployment_id": "31d35b2a-6ece-48d5-aa6f-881de4a96f2b",
+          "status": "AUXILIARY_7_CERTIFIED_TERMINAL_OPEN"
+        },
+        "asymptotic_module": {
+          "path": "atk-kernel/ATK/RHCaptureAsymptotic.lean",
+          "commit": "aa82c629e04b4e43b9df7333c32e49ecfecf413d",
+          "blob": "5d54f1749154ea426a8e410c200b58c64dfe6b6a",
+          "declarations": [
+            "tendsto_of_divergent_capture",
+            "concrete_relative_step"
+          ],
+          "kernel": "NOT_RUN",
+          "scope": "Conditional asymptotic implication and recurrence; no independent divergence proof"
+        }
+      },
+      "historical_external_status": "CERTIFIED_AT_CURRENT_PIN",
+      "exact_location": {
+        "root": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "lines": [
+            55,
+            55
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/ClosedMathReal.lean#L55-L55"
+        },
+        "term": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Termos.lean",
+          "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+          "lines": [
+            40,
+            40
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Termos.lean#L40-L40"
+        },
+        "definition_or_bridge": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/ForaDaLinha.lean",
+          "blob": "821f783ba5548ef8035c102ed0ff734fb4a78314",
+          "lines": [
+            37,
+            44
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/ForaDaLinha.lean#L37-L44",
+          "declaration": "IsEmpty ZeroFora"
+        },
+        "classification": "PROOF_REQUIRED"
       }
     },
     {
@@ -47,7 +215,44 @@
         "transitive axiom audit",
         "faithful canonical statement",
         "kernel build"
-      ]
+      ],
+      "exact_location": {
+        "root": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "lines": [
+            57,
+            57
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/ClosedMathReal.lean#L57-L57"
+        },
+        "term": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Termos.lean",
+          "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+          "lines": [
+            76,
+            76
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Termos.lean#L76-L76"
+        },
+        "definition_or_bridge": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/BealFermatDescent.lean",
+          "blob": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+          "lines": [
+            57,
+            61
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/BealFermatDescent.lean#L57-L61",
+          "declaration": "ExclusaoResidualDescida"
+        },
+        "classification": "PROOF_REQUIRED"
+      }
     },
     {
       "field": "nsB3",
@@ -76,6 +281,50 @@
         "hypotheses": "none",
         "category": "PROVA_PRÓPRIA",
         "scope": "bridge only; NS also needs nsO3"
+      },
+      "reproduction_20261216": {
+        "source_commit": "03af6064ac29351c968ca05b9374e9b383a2df1b",
+        "deployment_id": "31d35b2a-6ece-48d5-aa6f-881de4a96f2b",
+        "status": "CERTIFIED_AT_EXECUTION_SHA",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "exact_location": {
+        "root": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "lines": [
+            59,
+            59
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/ClosedMathReal.lean#L59-L59"
+        },
+        "term": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Termos.lean",
+          "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+          "lines": [
+            137,
+            137
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Termos.lean#L137-L137"
+        },
+        "definition_or_bridge": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/NSCriterio.lean",
+          "blob": "f33c167c6b2ae643a7c98a57d6dc65b70bdf2c30",
+          "lines": null,
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/NSCriterio.lean",
+          "declaration": "criterio"
+        },
+        "classification": "BRIDGE_REPRODUCED_ISOLATED"
       }
     },
     {
@@ -92,7 +341,357 @@
         "transitive axiom audit",
         "faithful canonical statement",
         "kernel build"
-      ]
+      ],
+      "lcdu_chain_20261216": {
+        "target": "ATK.Termos.NS.produtorO3 ATK.LigacaoNS.modeloNS",
+        "definition": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+          "path": "atk-kernel/ATK/GeneratingLaws/LCDU.lean",
+          "blob": "8d261761a9bc9cdd9b5eade770d6ff461853c2eb",
+          "declarations": [
+            "ATK.GeneratingLaws.LCDU"
+          ],
+          "scope": "Alias, not proof"
+        },
+        "steps": [
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+            "path": "atk-kernel/ATK/LigacaoNS.lean",
+            "blob": "55d2c45dc2556ac387a5f1d333e44f76f928ead7",
+            "declarations": [
+              "modeloNS",
+              "clayA_iff"
+            ],
+            "scope": "Faithful model"
+          },
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+            "path": "atk-kernel/ATK/NSEnergia.lean",
+            "blob": "d7c8de3e827f3d4096c6808be5955620efad9905",
+            "declarations": [
+              "Q",
+              "L1",
+              "integral_inner_Bq",
+              "termo_enstrofia_le"
+            ],
+            "scope": "Energy cancellation and Fourier estimate"
+          },
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+            "path": "atk-kernel/ATK/NSContinua.lean",
+            "blob": "bfd144b1752a7d5083795b4d68caff171934c4bf",
+            "declarations": [
+              "deriv_Q_eq",
+              "energia_decresce",
+              "enstrofia_deriv_le",
+              "enstrofia_deriv_abs",
+              "cota_continua"
+            ],
+            "scope": "Continuation requires enstrophy bound; not producer"
+          },
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+            "path": "atk-kernel/ATK/NSPequeno.lean",
+            "blob": "336b76e8f67b13be33847fdcb8be865285008c3f",
+            "declarations": [
+              "barreira_exponencial",
+              "enstrofia_limitada",
+              "enstrofia_estado_zero"
+            ],
+            "scope": "Scalar small-data theorem under explicit inequalities; not arbitrary data"
+          },
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+            "path": "docs/witness-books/2026-12-12/source/W02_FatorIntegrante.lean",
+            "blob": "cf6937fe84178dd6fda4a8db13d96150ddcf1ddc",
+            "declarations": [
+              "ShantiDraconis.W02.factor_bound",
+              "ShantiDraconis.W02.uniform_bound",
+              "ShantiDraconis.W02.of_enstrophy_balance"
+            ],
+            "scope": "Historically audited conditional integrating factor theorem",
+            "historical_log": {
+              "repository": "ShantiDraconis/M-Core",
+              "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+              "path": "docs/witness-books/2026-12-12/source/W02_FatorIntegrante.log",
+              "blob": "361a63530dd8ab71e1f5fb04e28dba1a7ebbedb1",
+              "declarations": [],
+              "scope": "Axiom report: propext, Classical.choice, Quot.sound"
+            },
+            "witness": "B=E(0)*exp(K)",
+            "premises": [
+              "balance inequality",
+              "A'=2s",
+              "A(0)=0",
+              "A(t)<=K"
+            ],
+            "reproduced_this_run": false
+          },
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+            "path": "docs/witness-books/2026-12-12/W02_LCDU.md",
+            "blob": "274db3d08c52f275778b77d0aa19d2647ff84be6",
+            "declarations": [],
+            "scope": "Physical strain bound and remaining control of its primitive"
+          },
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+            "path": "atk-kernel/ATK/NSCriterio.lean",
+            "blob": "f33c167c6b2ae643a7c98a57d6dc65b70bdf2c30",
+            "declarations": [
+              "ATK.NSCriterio.criterio"
+            ],
+            "scope": "B3 reproduced at isolated SHA 03af6064"
+          },
+          {
+            "repository": "ShantiDraconis/M-Core",
+            "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+            "path": "atk-kernel/ATK/Conditional/NavierStokes.lean",
+            "blob": "b00502f3d38d8c5f96893ac95500ea94588f8d61",
+            "declarations": [
+              "ns_conditional"
+            ],
+            "scope": "Composition consumes B3 and O3"
+          }
+        ],
+        "rejected_routes": [
+          {
+            "id": "G5",
+            "source": {
+              "repository": "ShantiDraconis/M-Core",
+              "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+              "path": "atk-kernel/ATK/Conditional/NavierStokes.lean",
+              "blob": "b00502f3d38d8c5f96893ac95500ea94588f8d61",
+              "declarations": [],
+              "scope": "Historical report of scaling refutation on fix/ns-scaling-false; branch not independently inspected this run"
+            }
+          },
+          {
+            "id": "scalar_energy_only",
+            "source": {
+              "repository": "ShantiDraconis/M-Core",
+              "commit": "d8e59bee3c422e92b34b25c42467f5958f48b2e2",
+              "path": "atk-kernel/ATK/Lemas/NS/CotaGrande.lean",
+              "blob": "63b7ee3ae2c633c690538432bd09b9a0a7f75ceb",
+              "declarations": [],
+              "scope": "Historical scalar obstruction"
+            },
+            "counterexample": "E(t)=(1-t)^(-1/2), E'=E^3/2, integral <=2; unbounded"
+          }
+        ],
+        "active_exact_work": "Prove uniform bound of positive strain primitive for arbitrary genuine unforced smooth solution, or independent O3 proof. Do not assume K; also bind physical enstrophy and scalar balance to concrete model.",
+        "terminal_discharged": false,
+        "cross_repository_signed_route": {
+          "sources": [
+            {
+              "repository": "ShantiDraconis/navier-stokes-critical-barrier-audit",
+              "commit": "3904224e49f7b2256d56ce19a5e11e7ddc93f524",
+              "path": "audit/65_exact_failure_and_minimal_closure_obligations.md",
+              "blob": "18cbe21a0831e9696866ee4792ca53c58c039f24",
+              "scope": "Refuted insufficient scalar/trace-free alignment/flux shortcuts and isolates G1-G4"
+            },
+            {
+              "repository": "ShantiDraconis/navier-stokes-critical-barrier-audit",
+              "commit": "3904224e49f7b2256d56ce19a5e11e7ddc93f524",
+              "path": "audit/69_critical_loop_signature_and_flexible_g1.md",
+              "blob": "9eb6f000a0f6dfbb8672fde9c2617da407b2c1d4",
+              "scope": "Flexible signed stretching, dissipation and temporal budget, conditional"
+            },
+            {
+              "repository": "ShantiDraconis/navier-stokes-critical-barrier-audit",
+              "commit": "3904224e49f7b2256d56ce19a5e11e7ddc93f524",
+              "path": "G1_KAdmissible_to_SignedDepletion.lean",
+              "blob": "6fea329bd0b1311dbdfe50d75ab6a764c893344f",
+              "scope": "G1bc_bulk_tail_to_signed_depletion, G2a_enstrophy_differential; explicit analytic certificate premises, not reproduced here"
+            }
+          ],
+          "exact_algebraic_construction": {
+            "theta": "1/2",
+            "coefficient": "a(t) = max(0,V(t)-nu*Z(t)/2)/Y(t) if Y(t)>0; 0 if Y(t)=0",
+            "proof": [
+              "For Y>0, Y*a=max(0,V-nu*Z/2)>=V-nu*Z/2.",
+              "For Y=0 in a smooth square-integrable vorticity slice, omega vanishes identically; hence Z=V=0.",
+              "For Y>0, any nonnegative b with V<=nu*Z/2+b*Y satisfies b>=a, by subtracting and dividing by positive Y.",
+              "Under the genuine spatial-temporal NS scaling u_lambda(x,t)=lambda*u(lambda*x,lambda^2*t), lambda>0, Y_lambda=lambda*Y, Z_lambda=lambda^3*Z, V_lambda=lambda^3*V, so a_lambda=lambda^2*a; its time integral is invariant after scaling the horizon."
+            ],
+            "scope": "Exact pointwise minimum coefficient for fixed theta, not a proof of time integrability or O3. Paper derivation; no kernel run."
+          },
+          "remaining": "Prove independent finite temporal budget of the signed coefficient for arbitrary admissible actual NS, or another independent O3 construction; do not assume regularity or treat the coefficient definition as its integrability proof.",
+          "terminal_discharged": false
+        },
+        "exact_dependency_graph": {
+          "nodes": [
+            {
+              "id": "NS-T3",
+              "source": "ThreeGateToG1Flex.lean",
+              "requires": [
+                "actual signed decomposition",
+                "low",
+                "cross",
+                "alignment",
+                "same PDE objects"
+              ],
+              "status": "PDE_PROOF_REQUIRED"
+            },
+            {
+              "id": "NS-T4",
+              "source": "T4ReducedBudget.lean",
+              "requires": [
+                "independent temporal budgets of same T3 coefficients",
+                "valid low elimination or low budget"
+              ],
+              "status": "PDE_PROOF_REQUIRED"
+            },
+            {
+              "id": "NS-W02",
+              "requires": [
+                "NS-T3",
+                "NS-T4",
+                "actual balance identity"
+              ],
+              "status": "CONDITIONAL_PROOF_REPRODUCED"
+            },
+            {
+              "id": "NS-O3",
+              "requires": [
+                "NS-W02",
+                "concrete model identification"
+              ],
+              "status": "NO_TERMINAL_INHABITANT"
+            },
+            {
+              "id": "NS-B3",
+              "status": "REPRODUCED_AT_33002a01"
+            },
+            {
+              "id": "NS-CLAY",
+              "requires": [
+                "NS-O3",
+                "NS-B3"
+              ],
+              "status": "CONDITIONAL_COMPOSITION_KERNEL_CERTIFIED"
+            },
+            {
+              "id": "NS-GLOBAL",
+              "requires": [
+                "NS-CLAY",
+                "clayA_iff"
+              ],
+              "status": "NO_TERMINAL_INHABITANT"
+            }
+          ],
+          "historical_refs": [
+            {
+              "repository": "ShantiDraconis/M-private",
+              "commit": "c1cf6b73e0787ec441befc3833d02879dcfe17b1",
+              "path": "MPrivate/NS/ThirdCoefficient/ThreeGatePDETargets.lean",
+              "blob": "95a951948cbfac81cf7485e19587f34555c93d66"
+            },
+            {
+              "repository": "ShantiDraconis/M-private",
+              "commit": "c1cf6b73e0787ec441befc3833d02879dcfe17b1",
+              "path": "MPrivate/NS/ThirdCoefficient/ThreeGateToG1Flex.lean",
+              "blob": "b1e312eeb4f687c8bb5146ddf4351a65a182a713"
+            },
+            {
+              "repository": "ShantiDraconis/M-private",
+              "commit": "c1cf6b73e0787ec441befc3833d02879dcfe17b1",
+              "path": "MPrivate/NS/ThirdCoefficient/T4ReducedBudget.lean",
+              "blob": "c7f1eaf3b57a5128627436cd32691946f61f8d69"
+            },
+            {
+              "repository": "ShantiDraconis/M-private",
+              "commit": "c1cf6b73e0787ec441befc3833d02879dcfe17b1",
+              "path": "MPrivate/NS/ThirdCoefficient/ActualCrossBudget.lean",
+              "blob": "243b96ea9ba695f8f764780f76f6ac6030226d53"
+            },
+            {
+              "repository": "ShantiDraconis/M-private",
+              "commit": "c1cf6b73e0787ec441befc3833d02879dcfe17b1",
+              "path": "MPrivate/NS/ThirdCoefficient/T1_T12_STATUS.md",
+              "blob": "3b8e90f17c974a193f88cbe9eeefe42ba6b4c77c"
+            }
+          ],
+          "new_files": [
+            {
+              "repository": "ShantiDraconis/M-Core",
+              "path": "atk-kernel/ATK/LCDU/Pointwise.lean",
+              "commit": "23746755674332a316be858d1dd2b4684c6c1235",
+              "blob": "c53e7855d2050efbf4434ce901c23f8b09087e04",
+              "kernel": "EXECUTED_SUCCESSFULLY_AT_33002a01"
+            },
+            {
+              "repository": "ShantiDraconis/M-Core",
+              "path": "atk-kernel/ATK/LCDU/Tests.lean",
+              "commit": "f91a65496e82f08880fdf3ff4102748d4d342022",
+              "blob": "f549318fc6368875e610a4c9c41cb542058bdf88",
+              "kernel": "EXECUTED_SUCCESSFULLY_AT_33002a01"
+            },
+            {
+              "repository": "ShantiDraconis/M-Core",
+              "path": "atk-kernel/gate/run_lcdu.sh",
+              "commit": "35d55519ee7b3aebd9ede5860d4bb46b0cdfe0af",
+              "blob": "cd672e475fc2eca9445458dcbe32b72bbeedf862",
+              "kernel": "EXECUTED_SUCCESSFULLY_AT_33002a01"
+            },
+            {
+              "repository": "ShantiDraconis/M-Core",
+              "path": "atk-kernel/ATK/LCDUTerminalComposition.lean",
+              "commit": "f7e58717fc0384c3c57299f06a5fa8e334959336",
+              "blob": "9491d0cc57f640b264305c8f775fabcd58944911",
+              "kernel": "EXECUTED_SUCCESSFULLY_AT_33002a01"
+            }
+          ],
+          "warning": "Minimal excess quotient is a pointwise diagnostic only, not a non-circular T4 budget. Historical T12 matrix notes previous empty builds; no certification inferred.",
+          "terminal_discharged": false
+        },
+        "execution_audit_ref": "exact_location_shared.audit"
+      },
+      "exact_location": {
+        "root": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "lines": [
+            61,
+            61
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/ClosedMathReal.lean#L61-L61"
+        },
+        "term": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Termos.lean",
+          "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+          "lines": [
+            140,
+            140
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Termos.lean#L140-L140"
+        },
+        "definition_or_bridge": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Conditional/NavierStokes.lean",
+          "blob": "b00502f3d38d8c5f96893ac95500ea94588f8d61",
+          "lines": [
+            51,
+            53
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Conditional/NavierStokes.lean#L51-L53",
+          "declaration": "EnstrophyAPrioriBound"
+        },
+        "classification": "PROOF_REQUIRED"
+      }
     },
     {
       "field": "pnp",
@@ -108,7 +707,44 @@
         "transitive axiom audit",
         "faithful canonical statement",
         "kernel build"
-      ]
+      ],
+      "exact_location": {
+        "root": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "lines": [
+            63,
+            63
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/ClosedMathReal.lean#L63-L63"
+        },
+        "term": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Termos.lean",
+          "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+          "lines": [
+            193,
+            193
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Termos.lean#L193-L193"
+        },
+        "definition_or_bridge": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Conditional/PvsNP.lean",
+          "blob": "23282eb24253d5e8ce70f41e814d03b3d57d4b77",
+          "lines": [
+            42,
+            43
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Conditional/PvsNP.lean#L42-L43",
+          "declaration": "SATNotInP"
+        },
+        "classification": "PROOF_REQUIRED"
+      }
     },
     {
       "field": "modularidade",
@@ -124,7 +760,34 @@
         "transitive axiom audit",
         "faithful canonical statement",
         "kernel build"
-      ]
+      ],
+      "exact_location": {
+        "root": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "lines": [
+            65,
+            65
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/ClosedMathReal.lean#L65-L65"
+        },
+        "term": null,
+        "definition_or_bridge": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/LigacaoBSD.lean",
+          "blob": "483dcaa51021440a2631c42bfe4065806bc8a99e",
+          "lines": [
+            85,
+            86
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/LigacaoBSD.lean#L85-L86",
+          "declaration": "Modularidade"
+        },
+        "classification": "PROOF_REQUIRED"
+      }
     },
     {
       "field": "mordellWeil",
@@ -154,6 +817,43 @@
           "run": "20261212T144931Z-1",
           "certificate": "docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json"
         }
+      },
+      "reproduction_20261216": {
+        "source_commit": "03af6064ac29351c968ca05b9374e9b383a2df1b",
+        "deployment_id": "31d35b2a-6ece-48d5-aa6f-881de4a96f2b",
+        "status": "CERTIFIED_AT_EXECUTION_SHA",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "exact_location": {
+        "root": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "lines": [
+            67,
+            67
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/ClosedMathReal.lean#L67-L67"
+        },
+        "term": null,
+        "definition_or_bridge": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/LigacaoBSD.lean",
+          "blob": "483dcaa51021440a2631c42bfe4065806bc8a99e",
+          "lines": [
+            89,
+            90
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/LigacaoBSD.lean#L89-L90",
+          "declaration": "MordellWeil"
+        },
+        "classification": "BRIDGE_REPRODUCED_ISOLATED"
       }
     },
     {
@@ -170,7 +870,44 @@
         "transitive axiom audit",
         "faithful canonical statement",
         "kernel build"
-      ]
+      ],
+      "exact_location": {
+        "root": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "lines": [
+            69,
+            69
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/ClosedMathReal.lean#L69-L69"
+        },
+        "term": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Termos.lean",
+          "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+          "lines": [
+            316,
+            316
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Termos.lean#L316-L316"
+        },
+        "definition_or_bridge": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Conditional/BSD.lean",
+          "blob": "16ef2aa8c7d6a807f9d710b63aecb1d82ee58d1c",
+          "lines": [
+            46,
+            47
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Conditional/BSD.lean#L46-L47",
+          "declaration": "GrossZagierKolyvagin"
+        },
+        "classification": "PROOF_REQUIRED"
+      }
     },
     {
       "field": "bsdO6",
@@ -186,7 +923,44 @@
         "transitive axiom audit",
         "faithful canonical statement",
         "kernel build"
-      ]
+      ],
+      "exact_location": {
+        "root": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "lines": [
+            71,
+            71
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/ClosedMathReal.lean#L71-L71"
+        },
+        "term": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Termos.lean",
+          "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+          "lines": [
+            319,
+            319
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Termos.lean#L319-L319"
+        },
+        "definition_or_bridge": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Conditional/BSD.lean",
+          "blob": "16ef2aa8c7d6a807f9d710b63aecb1d82ee58d1c",
+          "lines": [
+            50,
+            51
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Conditional/BSD.lean#L50-L51",
+          "declaration": "RankOpen"
+        },
+        "classification": "PROOF_REQUIRED"
+      }
     },
     {
       "field": "bsdO7",
@@ -202,7 +976,44 @@
         "transitive axiom audit",
         "faithful canonical statement",
         "kernel build"
-      ]
+      ],
+      "exact_location": {
+        "root": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "lines": [
+            73,
+            73
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/ClosedMathReal.lean#L73-L73"
+        },
+        "term": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Termos.lean",
+          "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+          "lines": [
+            322,
+            322
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Termos.lean#L322-L322"
+        },
+        "definition_or_bridge": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Conditional/BSD.lean",
+          "blob": "16ef2aa8c7d6a807f9d710b63aecb1d82ee58d1c",
+          "lines": [
+            54,
+            55
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Conditional/BSD.lean#L54-L55",
+          "declaration": "RefinedOpen"
+        },
+        "classification": "PROOF_REQUIRED"
+      }
     },
     {
       "field": "hodgeB5",
@@ -218,7 +1029,44 @@
         "transitive axiom audit",
         "faithful canonical statement",
         "kernel build"
-      ]
+      ],
+      "exact_location": {
+        "root": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "lines": [
+            75,
+            75
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/ClosedMathReal.lean#L75-L75"
+        },
+        "term": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Termos.lean",
+          "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+          "lines": [
+            265,
+            265
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Termos.lean#L265-L265"
+        },
+        "definition_or_bridge": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Conditional/Hodge.lean",
+          "blob": "f26c3869bf176a917901f6718a01cb6512016e25",
+          "lines": [
+            41,
+            43
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Conditional/Hodge.lean#L41-L43",
+          "declaration": "KnownCases"
+        },
+        "classification": "PROOF_REQUIRED"
+      }
     },
     {
       "field": "hodgeO5",
@@ -234,7 +1082,44 @@
         "transitive axiom audit",
         "faithful canonical statement",
         "kernel build"
-      ]
+      ],
+      "exact_location": {
+        "root": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "lines": [
+            76,
+            76
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/ClosedMathReal.lean#L76-L76"
+        },
+        "term": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Termos.lean",
+          "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+          "lines": [
+            268,
+            268
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Termos.lean#L268-L268"
+        },
+        "definition_or_bridge": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Conditional/Hodge.lean",
+          "blob": "f26c3869bf176a917901f6718a01cb6512016e25",
+          "lines": [
+            46,
+            48
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Conditional/Hodge.lean#L46-L48",
+          "declaration": "MiddleCodimension"
+        },
+        "classification": "PROOF_REQUIRED"
+      }
     },
     {
       "field": "ymB7",
@@ -250,7 +1135,44 @@
         "transitive axiom audit",
         "faithful canonical statement",
         "kernel build"
-      ]
+      ],
+      "exact_location": {
+        "root": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "lines": [
+            78,
+            78
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/ClosedMathReal.lean#L78-L78"
+        },
+        "term": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Termos.lean",
+          "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+          "lines": [
+            364,
+            364
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Termos.lean#L364-L364"
+        },
+        "definition_or_bridge": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Conditional/YangMills.lean",
+          "blob": "6382f995174e47099c67adcd182d91c37fdbe898",
+          "lines": [
+            47,
+            49
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Conditional/YangMills.lean#L47-L49",
+          "declaration": "OSReconstruction"
+        },
+        "classification": "PROOF_REQUIRED"
+      }
     },
     {
       "field": "ymO8",
@@ -266,16 +1188,58 @@
         "transitive axiom audit",
         "faithful canonical statement",
         "kernel build"
-      ]
+      ],
+      "exact_location": {
+        "root": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "lines": [
+            79,
+            79
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/ClosedMathReal.lean#L79-L79"
+        },
+        "term": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Termos.lean",
+          "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+          "lines": [
+            368,
+            368
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Termos.lean#L368-L368"
+        },
+        "definition_or_bridge": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Conditional/YangMills.lean",
+          "blob": "6382f995174e47099c67adcd182d91c37fdbe898",
+          "lines": [
+            52,
+            53
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Conditional/YangMills.lean#L52-L53",
+          "declaration": "ConstructiveYM4D"
+        },
+        "classification": "PROOF_REQUIRED"
+      }
     }
   ],
   "counts": {
     "total": 14,
     "producers": 8,
     "bridges": 6,
-    "closed": 3,
-    "certified_at_current_pin": 3,
-    "note": "closed counts CLOSED* and CERTIFIED*; certified_at_current_pin counts kernel certificates at 976198e"
+    "closed": 2,
+    "certified_at_current_pin": 2,
+    "note": "Two exact internal bridges reproduced at isolated SHA 03af6064; historical external RH excluded; no global witness. Not universal-branch certification.",
+    "historical_snapshot": {
+      "closed": 3,
+      "certified_at_current_pin": 3,
+      "note": "closed counts CLOSED* and CERTIFIED*; certified_at_current_pin counts kernel certificates at 976198e"
+    }
   },
   "certified_in_this_run": 0,
   "final_root_status": "NOT_VERIFIED",
@@ -381,6 +1345,137 @@
         ],
         "next_proof": "Construct the continuum 4D model satisfying OS axioms with exponential decay in the same physical sector."
       }
+    }
+  },
+  "internal_route_counts": {
+    "eligible_historical": 2,
+    "open": 12,
+    "new_certified": 0,
+    "external_rh_excluded": 1,
+    "reproduced_internal_bridges": 2,
+    "global_witnesses": 0
+  },
+  "internal_capture_audit_20261216": {
+    "source_commit": "03af6064ac29351c968ca05b9374e9b383a2df1b",
+    "deployment_id": "31d35b2a-6ece-48d5-aa6f-881de4a96f2b",
+    "runner": "atk-kernel/gate/run_internal_capture.sh",
+    "build_jobs": 4244,
+    "gate": "INTERNAL_CAPTURE_AUDIT_PASS",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "certified_auxiliary": [
+      "ATK.RHCaptureAlgebra.quadratic_capture",
+      "ATK.RHCaptureAlgebra.quadratic_capture_attained",
+      "ATK.RHCaptureAlgebra.relative_capture_step",
+      "ATK.RHCaptureAlgebra.finite_capture_bound",
+      "ATK.RHThresholdGain.gain_iff_zero",
+      "ATK.RHThresholdGain.rh_of_gain",
+      "ATK.RHThresholdGain.gain_iff_dissipation"
+    ],
+    "certified_bridges": [
+      "ATK.MordellWeilGeral.mordellWeil",
+      "ATK.NSCriterio.criterio"
+    ],
+    "scope": "Seven auxiliary theorems/conditional implications and two exact historical bridge types reproduced at isolated execution SHA. Not RH proof; raw L2 independence, full matrix Schur and arithmetic gain remain open for kernel or mathematical closure. No promotion of global witnesses."
+  },
+  "exact_location_shared": {
+    "composition": {
+      "repository": "ShantiDraconis/M-Core",
+      "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+      "path": "atk-kernel/ATK/ClosedMathReal.lean",
+      "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+      "lines": [
+        82,
+        92
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/ClosedMathReal.lean#L82-L92"
+    },
+    "dependency_edges": [
+      {
+        "from": "bsdO7",
+        "to": "modularidade",
+        "source": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/BSDContinuationBound.lean",
+          "blob": "e433f3f2b90a93d6e5d57f94ec19c14999ff2c05",
+          "lines": [
+            27,
+            33
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/BSDContinuationBound.lean#L27-L33"
+        },
+        "declaration": "modularidade_of_refined",
+        "status": "CONDITIONAL_SOURCE_NOT_REPRODUCED_THIS_ROUND"
+      }
+    ],
+    "fidelity": [
+      {
+        "id": "L3",
+        "source": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/HodgeOficial.lean",
+          "blob": "c0afa22caa390f04ae9730dbf61cf5ecd596e7c5",
+          "lines": [
+            88,
+            94
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/HodgeOficial.lean#L88-L94"
+        },
+        "status": "CONCRETE_CONSTRUCTION_AND_UNIVERSE_COMPATIBILITY_REQUIRED"
+      },
+      {
+        "id": "L5",
+        "source": {
+          "repository": "ShantiDraconis/M-Core",
+          "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+          "path": "atk-kernel/ATK/Termos.lean",
+          "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+          "lines": [
+            405,
+            406
+          ],
+          "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Termos.lean#L405-L406"
+        },
+        "status": "CONCRETE_QUANTUM_MODEL_REQUIRED"
+      }
+    ],
+    "audit": {
+      "source_commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+      "deployment": "ed4d22bc-70a9-4242-990b-3baa362e3dbe",
+      "runner": "atk-kernel/gate/run_lcdu.sh",
+      "completed_utc": "2026-12-16T15:24:24.622Z",
+      "build_jobs": 9111,
+      "tests": 4,
+      "gate_passes": 3,
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified": [
+        "ATK.LCDU.excess_nonneg",
+        "ATK.LCDU.excess_bound",
+        "ATK.LCDU.excess_minimal",
+        "ATK.LCDU.excess_bound_zero",
+        "ATK.LCDU.balance_absorption",
+        "ATK.LCDUTerminalComposition.b3",
+        "ATK.LCDUTerminalComposition.clay_of_lcdu",
+        "ATK.LCDUTerminalComposition.clay_official_of_lcdu",
+        "ATK.LCDUTerminalComposition.not_lcdu_of_not_clay",
+        "ShantiDraconis.W02.factor_bound",
+        "ShantiDraconis.W02.uniform_bound",
+        "ShantiDraconis.W02.of_enstrophy_balance"
+      ],
+      "markers": [
+        "LCDU_AUXILIARY_BUILD_PASS",
+        "LCDU_TERMINAL_NOT_ASSERTED"
+      ],
+      "scope": "Auxiliary and conditional composition only; universal temporal budget remains unproved."
     }
   }
 }

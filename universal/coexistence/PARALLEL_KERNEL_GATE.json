@@ -1,0 +1,53 @@
+{
+  "source_commit": "8a55d8666b18626fdb8509a490342734d3129e3d",
+  "previous_approved": {
+    "count": 120,
+    "commit": "daf2baf7995679316b2edde45c22e11290de8b43",
+    "deployment": "d6d54445-7962-4680-b0e2-64c038891799",
+    "status": "BUILD_GATE_PASS_REPORTED"
+  },
+  "parallel": [
+    {
+      "module": "PiStructural",
+      "count": 8,
+      "service": "e87b2f4b-a415-482b-92cc-941891015937",
+      "deployment": "99613519-3885-499f-961d-17be624d86b7",
+      "status": "FAILED",
+      "docker": "universal/coexistence/Dockerfile.PiStructural",
+      "failure_stage": "BUILD_IMAGE",
+      "diagnosis": "UNAVAILABLE"
+    },
+    {
+      "module": "PiDifferential",
+      "count": 10,
+      "service": "6896841c-a182-4b15-919c-88885d94d100",
+      "deployment": "edc24eaf-7eec-4e90-bbe5-db861da0f2a0",
+      "status": "FAILED",
+      "docker": "universal/coexistence/Dockerfile.PiDifferential",
+      "failure_stage": "BUILD_IMAGE",
+      "diagnosis": "UNAVAILABLE"
+    },
+    {
+      "module": "HistoricalMathlib",
+      "count": 13,
+      "service": "0a856d02-fbf4-40b7-8be1-4a4969d7bbe7",
+      "deployment": "d8a83222-6961-4155-95eb-4196561d8dae",
+      "status": "FAILED",
+      "docker": "universal/coexistence/Dockerfile.historical",
+      "failure_stage": "BUILD_IMAGE",
+      "diagnosis": "UNAVAILABLE"
+    }
+  ],
+  "policy": "Independent selected audit targets; no terminal promotion; counts are audit entries, not necessarily distinct new theorems across all historical scopes",
+  "limitations": [
+    "Historical dependency build still unverified",
+    "Raw per-theorem logs unavailable",
+    "Gram/Schur concrete specialization remains open",
+    "Existing services reused; no new services created"
+  ],
+  "OPEN_MATH": true,
+  "CLOSED_MATH": false,
+  "FINAL_ROOT_MATH": "NOT_VERIFIED",
+  "parallel_result": "0/3",
+  "historical_start_command_mismatch": "timeout 3600 bash /audit/run-exact-audit.sh; runtime mismatch, not established build failure cause"
+}

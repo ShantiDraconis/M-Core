@@ -1,0 +1,179 @@
+{
+  "schema": "mcore.final-external.math-boundary.v1",
+  "date": "2026-09-22",
+  "source_of_truth": "M-Core/MCCS_STATUS.json",
+  "source_of_truth_commit": "5510df7110faf602595550088e3a2f6989581d2c",
+  "p_vs_np": {
+    "repository": "ShantiDraconis/m-core-p-vs-np",
+    "P01": {
+      "state": "OPEN_IMPLEMENTATION",
+      "target": "SATInNPGap circuitBitEncoding",
+      "scaffold": {
+        "source_sha": "9d6dd9575a61782c70137abff348356f805bc654",
+        "frozen_branch": "frozen/p01-hard-scaffold-green-9d6dd957",
+        "certificate_branch": "cert/p01-hard-scaffold-9d6dd957-run35721236027",
+        "run": 35721236027,
+        "status": "GREEN_FROZEN_CERTIFIED_SCAFFOLD"
+      },
+      "exact_missing": "P01ConstructionGap / Nonempty P01MachineConstruction (binary-head/global-slotlog parser delta now certified; integrated fixed-control SAT NTM closure still missing)",
+      "endpoint_credit": 0,
+      "latest_certified_subgates": {
+        "integrated_parser_leaf_chain": {
+          "source_sha": "3690ab0593358d065930b36ec1e7a67852a88fa0",
+          "frozen_branch": "frozen/p01-integrated-parser-leaf-chain-green-3690ab05",
+          "certificate_branch": "cert/p01-integrated-parser-leaf-chain-3690ab05-run35722427864",
+          "run": 35722427864,
+          "status": "GREEN_FROZEN_CERTIFIED_SUBGATE"
+        },
+        "terminal_branches": {
+          "source_sha": "f9add60881d709ce8320cb54a4d52f26d829b8f5",
+          "frozen_branch": "frozen/p01-terminal-branches-green-f9add608",
+          "certificate_branch": "cert/p01-terminal-branches-f9add608-run35722846538",
+          "run": 35722846538,
+          "status": "GREEN_FROZEN_CERTIFIED"
+        },
+        "global_slotlog_spec": {
+          "source_sha": "614f88fe020fd05b9b251a6a2283301acf7ff733",
+          "frozen_branch": "frozen/p01-global-slotlog-spec-green-614f88fe",
+          "certificate_branch": "cert/p01-global-slotlog-spec-614f88fe-run35723570545",
+          "run": 35723570545,
+          "status": "GREEN_FROZEN_CERTIFIED_SUBGATE"
+        },
+        "binary_head": {
+          "source_sha": "9d987dc8161bfc7bcb371d4624532356fe32a89f",
+          "frozen_branch": "frozen/p01-binary-head-green-9d987dc8",
+          "certificate_branch": "cert/p01-binary-head-9d987dc8-run35729194014",
+          "run": 35729194014,
+          "certificate_run": 35729193992,
+          "certificate_tip": "730dfc9640aef4865f42ce1918b8c0bd4f03e323",
+          "status": "GREEN_FROZEN_CERTIFIED_SUBGATE"
+        }
+      }
+    },
+    "P02": {
+      "state": "OPEN_MATH",
+      "target": "Nonempty (FailureGenerator (SATBits circuitBitEncoding))",
+      "equivalent_to": "¬ InP (SATBits circuitBitEncoding)",
+      "g21_literal_fixed_point": {
+        "state": "CLOSED_BY_FALSIFICATION",
+        "source_sha": "17c04b62d03946aab4573894833f087ade25bc33",
+        "run": 35721158651,
+        "frozen_branch": "frozen/p02-g2-1-literal-fixed-point-falsified-17c04b62",
+        "certificate_branch": "cert/p02-g2-1-literal-fixed-point-falsified-17c04b62-run35721158651"
+      },
+      "countermodel": {
+        "source_sha": "9d6dd9575a61782c70137abff348356f805bc654",
+        "run": 35721311898,
+        "status": "GREEN_FROZEN_CERTIFIED_DISPROVE_ROUTE"
+      },
+      "g21_g22_equivalence": {
+        "source_sha": "3ec5e116dde0969e82272ed9ca37e6e92c36c5e1",
+        "theorem": "g21_iff_g22",
+        "status": "GREEN_VERIFIED_EQUIVALENCE"
+      },
+      "endpoint_credit": 0,
+      "g22_wiring": {
+        "source_sha": "38db71b416906e5b7138774842e91d3e367aad09",
+        "frozen_branch": "frozen/p02-g2-2-wiring-green-38db71b4",
+        "certificate_branch": "cert/p02-g2-2-wiring-38db71b4-run35722282451",
+        "run": 35722282451,
+        "status": "GREEN_FROZEN_CERTIFIED_WIRING",
+        "theorem": "g21_iff_g22",
+        "meaning": "G2.2 is a certified consequence/equivalent wiring of the exact G21Pointwise lower-bound producer and is not an independent mathematical producer."
+      },
+      "exact_missing": "G21Pointwise, equivalent to P02Target / Nonempty FailureGenerator(SATBits circuitBitEncoding) / SAT not in P"
+    },
+    "G3": {
+      "state": "CLOSED_GREEN_FROZEN_CERTIFIED",
+      "source_sha": "f2cafea7a74f3ef8ad4140943515622545c9f1d8",
+      "run": 35719428075,
+      "theorem": "MCore.Real.CookNormalizedG3Contract.cook_normalized_g3_contract_closed"
+    }
+  },
+  "final_external": {
+    "FinalExternalInputs": "REDUCED_TO_EXACTLY_TWO_MATHEMATICAL_PRODUCERS",
+    "FINAL_ROOT": null,
+    "FINAL_EXTERNAL_ISSUED": false,
+    "final_proof": "0/7",
+    "fail_closed": true,
+    "two_gap_pipeline": {
+      "integration": {
+        "source_sha": "c102d9d482d708a7a865803e94f294c6da82ed9a",
+        "frozen_branch": "frozen/final-external-integration-green-c102d9d4",
+        "certificate_branch": "cert/final-external-integration-c102d9d4-run35722252805",
+        "run": 35722252805,
+        "status": "GREEN_FROZEN_CERTIFIED_PIPELINE"
+      },
+      "reduction": {
+        "source_sha": "b406b806da58ebe6bc1f85863ee44054ad42edb2",
+        "frozen_branch": "frozen/final-external-two-gap-green-b406b806",
+        "certificate_branch": "cert/final-external-two-gap-b406b806-run35722743845",
+        "run": 35722743845,
+        "theorem": "MCore.Real.FinalExternalTwoGap.final_external_two_gap_closes",
+        "status": "GREEN_FROZEN_CERTIFIED_REDUCTION",
+        "exact_remaining": [
+          "P01ConstructionGap",
+          "G21Pointwise"
+        ]
+      }
+    },
+    "two_gap_attempt": {
+      "repository": "ShantiDraconis/m-core-p-vs-np",
+      "branch": "attack/final-external-two-gap-attempt-20260922",
+      "stable_base_sha": "614f88fe020fd05b9b251a6a2283301acf7ff733",
+      "attempt_head_sha": "098d29d69c6aa51daca85e8cfc68e4f6e6c310a5",
+      "workflow_run": 35726002619,
+      "workflow_status": "SUCCESS",
+      "build_state": "BUILD_GREEN_EXPLORATORY",
+      "open_sorry_count": 2,
+      "open_sorries": [
+        "P01MachineConstructionAttempt.myP01Construction",
+        "G21PointwiseAttempt.myFailureGenerator"
+      ],
+      "clean_conditional_logic_audit": "PASS_NO_SORRYAX",
+      "p01_result": "OPEN_IMPLEMENTATION",
+      "p02_result": "OPEN_MATH",
+      "FINAL_ROOT": null,
+      "FINAL_EXTERNAL_ISSUED": false,
+      "final_proof": "0/7",
+      "promotion_allowed": false,
+      "note": "Exploratory branch compiles with exactly two explicit open sorries. This is not a certificate and does not alter endpoint credit.",
+      "p01_recovered_delta": {
+        "global_slotlog_spec": "GREEN",
+        "binary_head_roundtrip": "GREEN",
+        "exhausted_and_or_branches": "GREEN",
+        "source_sha": "098d29d69c6aa51daca85e8cfc68e4f6e6c310a5",
+        "note": "Recovered and repaired existing P01 binary-head work without changing P01 endpoint credit."
+      },
+      "certificate_gate": {
+        "run": 35726002639,
+        "status": "FAIL_CLOSED_EXPECTED",
+        "reason": "Global certified-source hygiene rejects the two explicit exploratory sorries."
+      }
+    }
+  },
+  "open_gaps": [
+    "P01ConstructionGap",
+    "G21Pointwise"
+  ],
+  "instruction_to_system": {
+    "mode": "TWO_GAP_ATTEMPT_FAIL_CLOSED",
+    "rule": "Exploratory construction attempts are permitted only on the dedicated attack branch. Do not promote while either exact endpoint contains sorry or an endpoint-carrying axiom.",
+    "certified_source_rule": "Certified/frozen source remains no-sorry/no-admit/no-custom-axiom. Exploratory sorry-bearing files are non-certified and must stay outside frozen/certified promotion.",
+    "p01": "Attempt myP01Construction using already-certified parser/leaf/phase/slot-log components. Current result remains OPEN_IMPLEMENTATION.",
+    "g21": "Attempt myFailureGenerator for exact G21Pointwise only. Current result remains OPEN_MATH and is equivalent to canonical SAT not in P.",
+    "final_external": "Conditional integration compiles. Keep FINAL_ROOT null and FINAL_EXTERNAL_ISSUED false while either exact gap remains open.",
+    "scratch_policy": "Exactly two explicit sorries are currently isolated on the attack branch; no final certificate may cite them as proof."
+  },
+  "interface_status": {
+    "p01_file": "lean/MCore/Real/P01FinalCertificate.lean",
+    "p01_gap": "P01ConstructionGap",
+    "p01_state": "OPEN_IMPLEMENTATION",
+    "g21_file": "lean/MCore/Real/P02G21G22Attack.lean",
+    "g21_gap": "G21Pointwise",
+    "g21_state": "OPEN_MATH",
+    "final_external_file": "lean/MCore/Real/FinalExternalTwoGap.lean",
+    "final_external_state": "GREEN_FROZEN_CERTIFIED_REDUCTION",
+    "additional_math_producers_after_two_gaps": 0
+  }
+}

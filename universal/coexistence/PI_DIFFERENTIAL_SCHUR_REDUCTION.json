@@ -1,0 +1,40 @@
+{
+  "scope": "finite real differential matrices; exact algebraic text proofs, Lean pending",
+  "sources": [
+    "universal/coexistence/PI_DIFFERENTIAL_GRAM_OBSTRUCTION.json",
+    "Audit/RH_INTERNAL_GRAM_BOUND.json",
+    "Audit/RH_SU219_COMPLETE_CHAIN.json"
+  ],
+  "results": [
+    {
+      "id": "DR09-10",
+      "hypotheses": "D=[X Y], X full column rank, A=X^T X, B=X^T Y, C=Y^T Y",
+      "statement": "S=C-B^T A^-1 B=Y^T(I-P_X)Y; P_X=X A^-1 X^T",
+      "proof": "P_X symmetric and idempotent by X^T X=A; expand Y^T(I-P_X)Y. Hence S positive semidefinite; completing squares gives min_u ||Xu+Yv||²=v^T S v, attained at u=-A^-1 Bv."
+    },
+    {
+      "id": "DR11-CONDITIONAL",
+      "hypotheses": "A >= alpha I, S >= beta I, alpha,beta>0, ||A^-1 B||<=K",
+      "statement": "G >= min(alpha,beta)/(max(2,2K²+1)) I",
+      "proof": "Write z=u+A^-1 Bv. Then ||u||²+||v||² <=2||z||²+(2K²+1)||v||². Completed square bounds energy below by alpha||z||²+beta||v||². Uniform alpha,beta,K imply uniform coercivity, not guaranteed by decimal recurrence."
+    },
+    {
+      "id": "DR09-SINGULAR",
+      "hypotheses": "arbitrary X,Y, P_X orthogonal projection onto range X",
+      "statement": "min_u ||Xu+Yv||²=||(I-P_X)Yv||²",
+      "proof": "Orthogonal decomposition of Xu+Yv into Xu+P_XYv and (I-P_X)Yv; first summand can be zero since P_XYv lies in range X. No invertibility required; coefficient minimizer not necessarily unique."
+    }
+  ],
+  "tests": {
+    "engine": "Python fractions.Fraction",
+    "matrices": "all 3x2 matrices over {-1,0,1}, excluding zero first column",
+    "vectors": "u,v in {-2,-1,0,1,2}",
+    "exact_schur_identity_checks": 17550,
+    "rayleigh_formula_checks": 7,
+    "result": "PASS",
+    "scope": "finite implementation checks, not formal universal proof"
+  },
+  "status": "TEXT_PROOF_KERNEL_PENDING",
+  "terminal_discharged": 0,
+  "OPEN_MATH": true
+}

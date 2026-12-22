@@ -1,0 +1,63 @@
+version: '1.0'
+status: proposed
+default_transition: deny
+initial_state: UNEXPLORED
+states: [UNEXPLORED, ACTIVE, FORMALIZING, BUILD_FAILED, REPAIRING, CONTAMINATED, QUARANTINED, CONDITIONAL, BLOCKED, EXHAUSTED, INDEPENDENT, DISPROVED, IMPOSSIBLE_PROVEN, GREEN]
+commit_authority: A01
+required_commit_fields: [obligation_id, expected_revision, from, to, requester, policy_hash, evidence_refs, timestamp]
+transitions:
+  UNEXPLORED: {ACTIVE: route_assigned}
+  ACTIVE: {FORMALIZING: firewall_pass, CONDITIONAL: hypotheses_recorded, BLOCKED: obstruction_recorded, EXHAUSTED: exhaustion_attested}
+  FORMALIZING: {BUILD_FAILED: build_failure_recorded, REPAIRING: mathematical_gap_recorded, CONDITIONAL: hypotheses_recorded, BLOCKED: obstruction_recorded, GREEN: certified, DISPROVED: certified, IMPOSSIBLE_PROVEN: certified, INDEPENDENT: certified}
+  BUILD_FAILED: {REPAIRING: diagnosis_recorded, BLOCKED: obstruction_recorded}
+  REPAIRING: {FORMALIZING: firewall_pass, ACTIVE: new_route_assigned, BLOCKED: obstruction_recorded, EXHAUSTED: exhaustion_attested}
+  CONTAMINATED: {QUARANTINED: isolation_recorded}
+  QUARANTINED: {REPAIRING: remediation_authorized}
+  CONDITIONAL: {ACTIVE: hypothesis_discharge_plan, BLOCKED: obstruction_recorded}
+  BLOCKED: {ACTIVE: new_route_assigned, EXHAUSTED: exhaustion_attested}
+  EXHAUSTED: {ACTIVE: new_route_assigned}
+  GREEN: {}
+  DISPROVED: {}
+  IMPOSSIBLE_PROVEN: {}
+  INDEPENDENT: {}
+global_transitions:
+  - from: [UNEXPLORED, ACTIVE, FORMALIZING, BUILD_FAILED, REPAIRING, CONDITIONAL, BLOCKED, EXHAUSTED, GREEN, DISPROVED, IMPOSSIBLE_PROVEN, INDEPENDENT]
+    to: CONTAMINATED
+    guard: contamination_flag_recorded
+  - from: [GREEN, DISPROVED, IMPOSSIBLE_PROVEN, INDEPENDENT]
+    to: QUARANTINED
+    guard: certificate_invalidated
+explicitly_forbidden:
+  CONTAMINATED: [GREEN, DISPROVED, IMPOSSIBLE_PROVEN, INDEPENDENT, FORMALIZING]
+  QUARANTINED: [GREEN, DISPROVED, IMPOSSIBLE_PROVEN, INDEPENDENT]
+  CONDITIONAL: [GREEN, DISPROVED, IMPOSSIBLE_PROVEN, INDEPENDENT]
+  EXHAUSTED: [GREEN, DISPROVED, IMPOSSIBLE_PROVEN, INDEPENDENT]
+  BUILD_FAILED: [GREEN, DISPROVED, IMPOSSIBLE_PROVEN, INDEPENDENT]
+guards:
+  certified:
+    authorizer: A06
+    required_gates: [G01, G02, G03, G04, G05, G06, G07, G08, G09]
+    require_exact_outcome_claim: true
+    require_current_evidence: true
+    require_all_dependencies_valid: true
+  firewall_pass: {authorizer: A07, require_provenance_audit: A08}
+  exhaustion_attested: {authorizer: A12, implies_impossibility: false}
+  contamination_flag_recorded: {reporters: [A07, A08, A06], invalidate_dependents: true}
+  certificate_invalidated: {authorizer: A06, invalidate_dependents: true}
+  remediation_authorized: {authorizer: A07, require_provenance_audit: A08}
+  hypothesis_discharge_plan: {require_ledger_entry: true}
+  hypotheses_recorded: {require_ledger_entry: true}
+  route_assigned: {authorizer: FinalRoot}
+  new_route_assigned: {authorizer: FinalRoot}
+  diagnosis_recorded: {authorizer: A03}
+  build_failure_recorded: {require_build_log: true}
+  mathematical_gap_recorded: {require_ledger_entry: true}
+  obstruction_recorded: {require_ledger_entry: true}
+  isolation_recorded: {require_quarantine_evidence: true}
+recovery:
+  checkpoint_authority: A02
+  replay_authority: A01
+  require_revision_and_hash_validation: true
+  allow_direct_terminal_restore: false
+  on_conflict: reject_and_reconcile
+  on_missing_evidence: block_certification
