@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "scope": "two qubit quantum model",
+  "status": "LOCAL_BENCHMARK_PASS",
+  "physical_validation": "NOT_RUN",
+  "equivalence": "NOT_ESTABLISHED",
+  "bridge": {
+    "T": "only equal outcomes possible",
+    "F": "only unequal outcomes possible",
+    "C": "both outcome relations have positive probability",
+    "warning": "support abstraction not injective; C is not a quantum entanglement witness"
+  },
+  "tests": [
+    "Bell",
+    "product",
+    "classical counterexample",
+    "no signaling",
+    "local bound",
+    "coexistence not entanglement",
+    "noise threshold"
+  ],
+  "run": "python -m unittest -v test_quantum",
+  "references": [
+    "https://quantum.cloud.ibm.com/docs/en/tutorials/chsh-inequality"
+  ],
+  "external_math_obligations_required": false,
+  "execution": {
+    "date": "2026-12-16",
+    "tests": 7,
+    "passed": 7,
+    "failed": 0,
+    "numpy": "2.3.5",
+    "seconds": 0.018,
+    "source_blobs": {
+      "quantum_core.py": "38d5f925b668c0b7b8ec38fdf79efcbc23110543",
+      "test_quantum.py": "279f0891a1f71bee1914209f5bd8f037abd02c18"
+    },
+    "results": {
+      "bell": {
+        "negativity": 0.4999999999999999,
+        "chsh": 2.8284271247461894
+      },
+      "product": {
+        "negativity": 0,
+        "chsh": 1.414213562373095
+      },
+      "classical": {
+        "negativity": 0,
+        "chsh": 1.414213562373095
+      }
+    },
+    "ci": {
+      "run_id": 49842052694,
+      "conclusion": "startup_failure"
+    }
+  }
+}

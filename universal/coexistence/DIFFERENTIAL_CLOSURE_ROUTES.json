@@ -1,0 +1,85 @@
+{
+  "scope": "Independent 130-declaration candidate; failed prefix and historical Mathlib remain open",
+  "source": {
+    "path": "universal/coexistence/PiDifferential.lean",
+    "commit": "48c0e6fdafa8681b4e5f811503bf9040c194b204"
+  },
+  "audit": {
+    "path": "universal/coexistence/DifferentialAxiomAudit.lean",
+    "count": 130,
+    "previous_approved": 120
+  },
+  "routes": [
+    {
+      "id": "differential",
+      "status": "SOURCE_WRITTEN_KERNEL_PENDING"
+    },
+    {
+      "id": "pi_prefix",
+      "status": "BUILD_FAILED",
+      "deployment": "eaf95553-1b90-4907-b998-53d68e59db4e"
+    },
+    {
+      "id": "historical_mathlib",
+      "status": "BUILD_FAILED",
+      "deployment": "692ce98e-0b81-4503-93dd-872607cd1717"
+    },
+    {
+      "id": "gram_schur",
+      "status": "OPEN_TYPED_SPECIALIZATION",
+      "sources": [
+        "Audit/RH_INTERNAL_GRAM_BOUND.json",
+        "Audit/RH_SU219_COMPLETE_CHAIN.json",
+        "Audit/RH_INTERNAL_GAIN_ROUTE.json"
+      ]
+    },
+    {
+      "id": "historical_atlas",
+      "status": "OPEN_SEMANTIC_INTEGRATION"
+    },
+    {
+      "id": "concrete_bridges",
+      "status": "OPEN_TYPED_TRANSPORT"
+    },
+    {
+      "id": "raw_axiom_reports",
+      "status": "OPEN_AUDIT"
+    }
+  ],
+  "OPEN_MATH": true,
+  "CLOSED_MATH": false,
+  "FINAL_ROOT_MATH": "PENDING_VERIFICATION",
+  "external_obligations_required": 0,
+  "previous_failed_gate": {
+    "deployment": "68d6b8e3-a618-4564-b4a7-3433ed3f30e5",
+    "status": "FAILED",
+    "cause": "UNDETERMINED",
+    "static_configuration_issue": "bare module build targets replaced by default library build with PiStructural excluded only in image",
+    "fix_commit": "fbf79dc7a0536cc13dcc753c31047630d57923bd"
+  },
+  "local_preflight": {
+    "lean": "NOT_FOUND",
+    "lake": "NOT_FOUND",
+    "elan": "NOT_FOUND",
+    "github_dns": "FAILED"
+  },
+  "recovery_attempt": {
+    "previous_deployment": "feda2692-80c3-402a-a74f-6c4ab4d2c9a5",
+    "previous_status": "FAILED",
+    "cause": "UNDETERMINED_NO_LOGS",
+    "corrections": [
+      {
+        "module": "PiDifferential.lean",
+        "commit": "202c266f7e6f3727dc3e59f5b24b05e8660c3901"
+      },
+      {
+        "module": "PiStructural.lean",
+        "commit": "9c21c9037650a43ca8aa86ed0eb233b47170ace3"
+      }
+    ],
+    "audit_count": 138,
+    "gate": "Dockerfile",
+    "status": "SOURCE_CORRECTED_NOT_KERNEL_VERIFIED",
+    "local_preflight": "lean/lake/elan absent; curl github.com failed DNS"
+  }
+}

@@ -414,7 +414,16 @@
       "RootVector"
     ],
     "kernel": "NOT_RUN",
-    "scope": "current universal package"
+    "scope": "current universal package",
+    "exact_terminal_location_registry_ref": "exact_terminal_location_registry",
+    "lcdu_execution_reference": {
+      "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+      "deployment": "ed4d22bc-70a9-4242-990b-3baa362e3dbe",
+      "runner": "atk-kernel/gate/run_lcdu.sh",
+      "scope": "isolated auxiliary build, not universal terminal certification",
+      "status": "LCDU_AUXILIARY_BUILD_PASS",
+      "audit_ref": "exact_terminal_location_registry#exact_location_shared.audit"
+    }
   },
   "logic_extensions": {
     "truth": [
@@ -2405,8 +2414,6 @@
   },
   "final_root_math_gate": {
     "status": "NOT_VERIFIED",
-    "rh_recertified": 0,
-    "rh_required": 7,
     "terminal_witnesses_verified": 0,
     "terminal_witnesses_required": 7,
     "auxiliary_umrf_certificates": 24,
@@ -2441,23 +2448,17 @@
   },
   "terminal_obligation_gate": {
     "path": "Audit/TERMINAL_OBLIGATION_GATE.json",
-    "commit": "26a964c828eeb6191a4a6f6e7040ec7fae1b76f1",
-    "obligations": 14,
-    "controls_per_obligation": 10,
-    "controls_verified_this_round": 0,
+    "commit": "79f45319e6d47a10fb34c8cb46892c3490d6b2e2",
+    "active_historical_obligations": 0,
+    "terminal_targets": 7,
     "status": "REGISTERED_NOT_EXECUTED",
     "final_root_math": "NOT_VERIFIED",
     "executor": {
       "path": "Audit/terminal_gate.py",
-      "commit": "13f480582464e598d411947068c07fd8a50ddd95",
+      "commit": "a3ff727bac644c38688a7c9ab86e08a271fd4861",
       "scope": "STRUCTURAL_PREFLIGHT_ONLY",
       "execution": "NOT_EXECUTED",
       "open_exit_code": 2
-    },
-    "historical_reconciliation": {
-      "commit": "e342b0b5cea24a52c512b8520f9fadf947af1395",
-      "candidates": 3,
-      "terminal_verified": 0
     }
   },
   "rh_direct_producer_reconciliation": {
@@ -2580,15 +2581,15 @@
   },
   "final_root_closure_index": {
     "path": "FINAL_ROOT.json",
-    "commit": "RESOLVE_FROM_CURRENT_ATOMIC_COMMIT",
-    "blob": "2f97b7209ad7e687b76c49f2b2ec1a75a1abb55e",
+    "commit": "88eb13c216f40ceea8c681a47456c16f63882daf",
+    "blob": "1cb5b2b808cb353c1a7ad3e942eb34521a01a1b4",
     "scope": "PINNED_CLOSURE_SNAPSHOT_NOT_PROOF",
     "integration_complete": false,
     "final_root_math": "NOT_VERIFIED",
     "terminal_witnesses": "0/7",
-    "obligations": 14,
     "conditional_routes": 19,
-    "permanent_records": 134
+    "permanent_records": 134,
+    "active_historical_obligations": 0
   },
   "branch_inventory_delta": {
     "path": "Audit/BRANCH_DELTA_INDEX.json",
@@ -2976,26 +2977,478 @@
       {
         "id": "git_history",
         "path": "universal/UNIVERSAL_GIT_HISTORY_INDEX.json",
-        "commit": "3d40ac1f8daa244fd33843ec44837ec83e4f2af7",
-        "blob": "77f0ecb44962fed4c767e93f9cfc72fa848373dd",
+        "commit": "bba0c49cd8c2be14d36a832007d38a401cf84e1d",
+        "blob": "2a483a0948e0e4275b1a0b9ccb3fb2f310cfe5e3",
         "status": "PARTIAL"
       },
       {
         "id": "json_graph",
         "path": "universal/UNIVERSAL_JSON_GRAPH.json",
-        "commit": "22410632beecafb796b595c51a391a5d819c5c22",
-        "blob": "6614fc0d6af9b52d3e1db847d7e9d9b76ad8ea1e",
+        "commit": "665b9b0ffa03b788f1cba53b7eae84b0ff47572a",
+        "blob": "5f4a2189360ffb1019b8fe528e96211f61e038a0",
         "status": "PARTIAL"
       },
       {
         "id": "logical_demonstrations",
         "path": "Audit/UNIVERSAL_LOGICAL_DEMONSTRATIONS.json",
-        "commit": "4af3bd9bda0c48e712c0268fdd3b6f9d46fc9334",
-        "blob": "ced13c5aebe051efdad4ed31246a01435162beab",
+        "commit": "3deff197ad14c78d51eb85c459e6a33738ed3caf",
+        "blob": "051072bd0f18368d7723625acccf435a79f1cfe5",
         "status": "PARTIAL"
       }
     ],
     "policy": "Preserve original sources; incremental recovery; distinguish documentary edges from proven mathematical implications.",
+    "final_root_math": "NOT_VERIFIED",
+    "last_reconciliation": {
+      "source_revision": "03fecb09deaaf39cfd124ec9dee597d8907ff89f",
+      "changes": [
+        {
+          "path": "Audit/UNIVERSAL_LOGICAL_DEMONSTRATIONS.json",
+          "previous": {
+            "commit": "f3e6cb5ef1bb8ac63d5dc9bd42aee9428ecaa9c5",
+            "blob": "ece0f266e17b70d09d51751f0f3cbdef9af1372f"
+          },
+          "current": {
+            "commit": "03fecb09deaaf39cfd124ec9dee597d8907ff89f",
+            "blob": "0f25353cab6d598c9a2a6cbb3129c47b675374cb"
+          }
+        }
+      ],
+      "validation": "JSON_PARSE_AND_BLOB_IDENTITY_ONLY"
+    },
+    "history_expansion_20261216": {
+      "source_revision": "ede116269bc758123e6c8b1976bf49cddf9af338",
+      "changes": [
+        {
+          "id": "git_history",
+          "previous": {
+            "commit": "3d40ac1f8daa244fd33843ec44837ec83e4f2af7",
+            "blob": "77f0ecb44962fed4c767e93f9cfc72fa848373dd"
+          },
+          "current": {
+            "commit": "bba0c49cd8c2be14d36a832007d38a401cf84e1d",
+            "blob": "2a483a0948e0e4275b1a0b9ccb3fb2f310cfe5e3"
+          },
+          "coverage": {
+            "repositories_baseline": 263,
+            "branches_baseline": 4601,
+            "repositories_checked_historical": 42,
+            "repositories_pending_historical": 221,
+            "observed_heads_historical": 2817,
+            "new_branches_historical": 23,
+            "file_versions_read": 14,
+            "indexed_percentage": null
+          }
+        },
+        {
+          "id": "json_graph",
+          "previous": {
+            "commit": "22410632beecafb796b595c51a391a5d819c5c22",
+            "blob": "6614fc0d6af9b52d3e1db847d7e9d9b76ad8ea1e"
+          },
+          "current": {
+            "commit": "665b9b0ffa03b788f1cba53b7eae84b0ff47572a",
+            "blob": "5f4a2189360ffb1019b8fe528e96211f61e038a0"
+          },
+          "coverage": {
+            "source_read": 14,
+            "referenced": 1,
+            "total": null
+          }
+        }
+      ],
+      "validation": "JSON_PARSE_AND_BLOB_IDENTITY_ONLY",
+      "railway": {
+        "deployment": "ed4d22bc-70a9-4242-990b-3baa362e3dbe",
+        "status": "SUCCESS",
+        "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+        "individual_logs": "NOT_AVAILABLE"
+      },
+      "next": "Recover commit parents and trees; expand internal JSON pointers; no terminal promotion"
+    }
+  },
+  "logical_body_recovery_checkpoint": {
+    "commit": "f3e6cb5ef1bb8ac63d5dc9bd42aee9428ecaa9c5",
+    "path": "Audit/UNIVERSAL_LOGICAL_DEMONSTRATIONS.json",
+    "blob": "ece0f266e17b70d09d51751f0f3cbdef9af1372f",
+    "routes": [
+      "ROUTE-01",
+      "ROUTE-02"
+    ],
+    "recovered": 2,
+    "total": 19,
+    "findings": [
+      "Zero defect convergence implies finite-span approximation by orthogonal projection; genuine convergence remains open.",
+      "RH adapter is a projection of RH itself, not an independent witness."
+    ],
+    "kernel": "NOT_REEXECUTED",
     "final_root_math": "NOT_VERIFIED"
+  },
+  "rh_internal_relative_capture_20261216": {
+    "repository": "ShantiDraconis/M-Core",
+    "branch": "final-root-internal-capture-20261216",
+    "commit": "7977ab8c81280f93c91db1e599837089cbffb67a",
+    "blob": "4792c2a409039b924f81aaa1753bae8301187a73",
+    "path": "docs/FINAL_ROOT_RESIDUAL_WORK_QUEUE.json",
+    "record": "RH_RELATIVE_CAPTURE_IFF",
+    "status": "PAPER_PROOF_NOT_KERNEL_CHECKED",
+    "first_unproved_premise": "Concrete relative capture divergence or finite zero residual",
+    "terminal_discharged": false,
+    "external_rh_excluded": true,
+    "recovery_index": {
+      "commit": "0d07baf67f104362100ea0aee949a42b8f5232e2",
+      "blob": "791c362e7684bbaae172213213ec2443fc85a9f5",
+      "path": "docs/FINAL_ROOT_RECOVERY_INDEX.json"
+    },
+    "gate": {
+      "commit": "c4b7fa68f0af546549f3626c0eadf0c8b4a97839",
+      "blob": "c7b83fc5ef2447fbfde212335f1912bf340c26d2",
+      "path": "Audit/TERMINAL_OBLIGATION_GATE.json"
+    },
+    "historical_eligible": 2,
+    "internal_open": 12,
+    "new_certified": 0,
+    "final_root_math": "NOT_VERIFIED"
+  },
+  "rh_internal_schur_capture_20261216": {
+    "repository": "ShantiDraconis/M-Core",
+    "branch": "final-root-internal-capture-20261216",
+    "commit": "0d2e64035a2cee7791cc36e89bca1027aa0a4e5c",
+    "blob": "fde460d82981dc163b967b170d1cc6eb414bd0a7",
+    "path": "docs/FINAL_ROOT_RESIDUAL_WORK_QUEUE.json",
+    "records": [
+      "RH_RAW_RHO_INDEPENDENCE_AE",
+      "RH_SCHUR_CAPTURE"
+    ],
+    "status": "PAPER_PROOF_NOT_KERNEL_CHECKED",
+    "terminal_discharged": false,
+    "scope": "Source reference; no certification promotion"
+  },
+  "internal_capture_execution_audit_20261216": {
+    "deployment": "31d35b2a-6ece-48d5-aa6f-881de4a96f2b",
+    "execution_sha": "03af6064ac29351c968ca05b9374e9b383a2df1b",
+    "observed_at": "2026-12-16T13:01:34Z",
+    "completed_at": "2026-12-16T12:02:23.794Z",
+    "jobs": 4244,
+    "gates_passed": 3,
+    "marker": "INTERNAL_CAPTURE_AUDIT_PASS",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "declarations": [
+      "ATK.RHCaptureAlgebra.quadratic_capture",
+      "ATK.RHCaptureAlgebra.quadratic_capture_attained",
+      "ATK.RHCaptureAlgebra.relative_capture_step",
+      "ATK.RHCaptureAlgebra.finite_capture_bound",
+      "ATK.RHThresholdGain.gain_iff_zero",
+      "ATK.RHThresholdGain.rh_of_gain",
+      "ATK.RHThresholdGain.gain_iff_dissipation",
+      "ATK.MordellWeilGeral.mordellWeil",
+      "ATK.NSCriterio.criterio"
+    ],
+    "scope": "Historical execution audit only; no terminal producer promoted; current universal branch dependency identity not established.",
+    "railway_reported_branch": "main",
+    "requested_isolated_branch": "final-root-internal-capture-20261216",
+    "new_execution": false
+  },
+  "exact_terminal_location_registry": {
+    "repository": "ShantiDraconis/M-Core",
+    "branch": "final-root-internal-capture-20261216",
+    "commit": "e97378b91067494837fc2c03858910a4cfd07106",
+    "blob": "6144a77675b1fc7e00e8d268f60f87283aed9d06",
+    "path": "docs/FINAL_ROOT_RESIDUAL_WORK_QUEUE.json",
+    "selector": "records[].exact_location; exact_location_shared; records[field=nsO3].lcdu_chain_20261216",
+    "url": "https://github.com/ShantiDraconis/M-Core/blob/e97378b91067494837fc2c03858910a4cfd07106/docs/FINAL_ROOT_RESIDUAL_WORK_QUEUE.json",
+    "policy": "Reference only. LCDU auxiliary 12/12 certified; O3 remains open; two isolated bridge certificates, twelve open."
+  },
+  "development_policy": {
+    "version": 1,
+    "effective_date": "2026-12-16",
+    "mode": "INDEPENDENT",
+    "global_math_dependency": false,
+    "mathematical_obligations": {
+      "blocking_global": false,
+      "blocking_dependent_claims": true,
+      "preserve_history": true,
+      "research_continues": true
+    },
+    "development": {
+      "allow_independent_modules": true,
+      "allow_empirical_research": true,
+      "allow_partial_certification": true,
+      "require_local_validation": true
+    },
+    "integrity": {
+      "allow_false_certification": false,
+      "allow_unproven_claims_as_facts": false
+    },
+    "status_axes": [
+      "SYSTEM_OPERATIONAL",
+      "SOFTWARE_INTEGRITY",
+      "LAKE_BUILD",
+      "DATA_VALIDATION",
+      "RESEARCH_ACTIVE",
+      "FINAL_ROOT_MATH"
+    ],
+    "routing": {
+      "UMMI": "software tests",
+      "Harappan": "linguistic and archaeological evidence",
+      "Pi314T": "data integrity and statistical validation",
+      "EcleticS": "engineering validation",
+      "Atlas": "traceability",
+      "Lake": "kernel and axiom audit",
+      "FinalRoot": "unconditional mathematical proof"
+    },
+    "gate_rule": "Only block the affected module or claim when a verified dependency fails; never block unrelated work for an open mathematical obligation.",
+    "diagnostics": [
+      "BLOQUEADO_POR",
+      "MOTIVO",
+      "PROXIMO_PASSO",
+      "DONO",
+      "PRAZO"
+    ]
+  },
+  "coexistence_logic": {
+    "version": 1,
+    "name": "Trivalent Coexistence Logic",
+    "states": {
+      "T": [
+        1,
+        0
+      ],
+      "F": [
+        0,
+        1
+      ],
+      "C": [
+        1,
+        1
+      ]
+    },
+    "designated": [
+      "T",
+      "C"
+    ],
+    "epistemic_unknown_distinct": true,
+    "frontier_assignments": {
+      "Riemann": {
+        "internal_state": "C",
+        "assignment_kind": "stipulated_research_model",
+        "classical_truth": "NOT_CERTIFIED",
+        "blocking_internal_root": false
+      },
+      "Yang–Mills": {
+        "internal_state": "C",
+        "assignment_kind": "stipulated_research_model",
+        "classical_truth": "NOT_CERTIFIED",
+        "blocking_internal_root": false
+      },
+      "Navier–Stokes": {
+        "internal_state": "C",
+        "assignment_kind": "stipulated_research_model",
+        "classical_truth": "NOT_CERTIFIED",
+        "blocking_internal_root": false
+      },
+      "P vs NP": {
+        "internal_state": "C",
+        "assignment_kind": "stipulated_research_model",
+        "classical_truth": "NOT_CERTIFIED",
+        "blocking_internal_root": false
+      },
+      "Hodge": {
+        "internal_state": "C",
+        "assignment_kind": "stipulated_research_model",
+        "classical_truth": "NOT_CERTIFIED",
+        "blocking_internal_root": false
+      },
+      "BSD": {
+        "internal_state": "C",
+        "assignment_kind": "stipulated_research_model",
+        "classical_truth": "NOT_CERTIFIED",
+        "blocking_internal_root": false
+      },
+      "Beal": {
+        "internal_state": "C",
+        "assignment_kind": "stipulated_research_model",
+        "classical_truth": "NOT_CERTIFIED",
+        "blocking_internal_root": false
+      }
+    },
+    "source": {
+      "path": "universal/COEXISTENCE_LOGIC.lean",
+      "commit": "ad59d697222715d2d9bd1135627a19061c0eb5e9",
+      "kernel": "NOT_RUN"
+    },
+    "internal_root": {
+      "status": "PENDING_VERIFICATION",
+      "external_conjectures_required": false,
+      "requirements": [
+        "foundations",
+        "numeric_systems",
+        "logic",
+        "operators",
+        "transports",
+        "compatibility",
+        "kernel"
+      ],
+      "preserve_historical_final_root": true,
+      "finite_core": {
+        "theorem": "ShantiCoexistence.finite_internal_root",
+        "status": "PENDING_KERNEL",
+        "source": "coexistence/Coexistence.lean",
+        "external_obligations_required": false
+      },
+      "closure_registry": "coexistence/FINAL_ROOT_INTERNAL_CLOSURE.json",
+      "relational_witness": {
+        "theorem": "ShantiCoexistence.internal_structural_witness",
+        "commit": "291d69456bce919073be8ff079ad78e5aba1a37f",
+        "kernel": "NOT_RUN"
+      }
+    },
+    "class_registry": "coexistence/COEXISTENCE_CLASS.json",
+    "lake_package": "coexistence",
+    "quantum_bridge": {
+      "path": "coexistence/quantum/QUANTUM_BRIDGE.json",
+      "commit": "88c4b907b07b672789bb255131bfab9e5b0b32ed",
+      "workflow": ".github/workflows/coexistence-quantum.yml",
+      "status": "TEST_SOURCE_PUBLISHED_NOT_RUN",
+      "equivalence": "NOT_ESTABLISHED",
+      "physical_validation": "NOT_RUN",
+      "blocking_internal_root": false
+    },
+    "numeric_class_atlas": {
+      "path": "universal/coexistence/UNIVERSAL_NUMERIC_CLASS_ATLAS.json",
+      "commit": "9922d84c1453d4711a266cb87d0772eed0fc09d6",
+      "classes": 117,
+      "source_files": 14,
+      "status": "RECOVERED_AND_ROUTED_KERNEL_PENDING",
+      "required_internal_work": "Recover typed definitions and prove or classify algebraic, logical and transport laws; do not assert external conjectures",
+      "external_obligations_required": 0
+    },
+    "mathematical_set_atlas": {
+      "path": "universal/coexistence/UNIVERSAL_MATHEMATICAL_SET_ATLAS.json",
+      "commit": "c98353d6b915a8797c798ee099ade7c731dc2e99",
+      "domains": 7,
+      "domain_entries": 50,
+      "historical_classes": 117,
+      "formal_module": "universal/coexistence/UniversalSets.lean",
+      "audit_target": 83,
+      "status": "SOURCE_WRITTEN_KERNEL_PENDING"
+    },
+    "convergent_root": {
+      "path": "universal/coexistence/UNIVERSAL_CONVERGENT_STATE_ATLAS.json",
+      "commit": "c38d6aa5281c17ccbc11254598453d9c43f94cd6",
+      "module": "universal/coexistence/ConvergentRoot.lean",
+      "audit_target": 102,
+      "status": "SOURCE_WRITTEN_KERNEL_PENDING",
+      "build_evidence": {
+        "path": "universal/coexistence/FINAL_ROOT_102_V5_BUILD_EVIDENCE.json",
+        "commit": "fc8cea16c361e79f6134bab5ab182cdb5c3d8816",
+        "status": "BUILD_GATE_PASS_REPORTED"
+      }
+    },
+    "complementary_atlas": {
+      "path": "universal/coexistence/UNIVERSAL_COMPLEMENTARY_SET_ATLAS.json",
+      "commit": "0d3a9fe33f86b1022a60353fc1f029a184ba82a1",
+      "pairs": 28,
+      "triples": 56,
+      "historical_sources": 11,
+      "status": "HISTORICAL_ROUTES_RECONCILED_TERMINAL_PROOFS_PENDING",
+      "policy": "Reuse historical declarations by exact source pointers. Require typed maps, discharged premises and kernel replay; no terminal promotion from structural similarity."
+    },
+    "complementary_formal_layer": {
+      "path": "universal/coexistence/UNIVERSAL_COMPLEMENTARY_SET_ATLAS.json",
+      "commit": "de66117ab46eeab72511757a8136eb25be58d46c",
+      "formal_module": "universal/coexistence/ComplementaryRoot.lean",
+      "new_theorems": 18,
+      "audit_target": 120,
+      "status": "BUILD_GATE_PASS_REPORTED",
+      "build_evidence": {
+        "path": "universal/coexistence/FINAL_ROOT_120_V6_BUILD_EVIDENCE.json",
+        "commit": "8bbd697cbeae1c6bd3e33a72dede1ed04d193e89",
+        "source_commit": "daf2baf7995679316b2edde45c22e11290de8b43",
+        "deployment": "d6d54445-7962-4680-b0e2-64c038891799",
+        "status": "BUILD_GATE_PASS_REPORTED",
+        "theorems": 120,
+        "raw_log": "NOT_RETRIEVED",
+        "scope": "selected structural core only"
+      }
+    }
+  },
+  "pnp_conditional_recovery_20261216": {
+    "commit": "e63a1ee678dd20094221d92042231b4977ce7e1e",
+    "blob": "3179b7fcc0ef505c1b86a95a0c5294ba5c0ca4bc",
+    "path": "Audit/UNIVERSAL_LOGICAL_DEMONSTRATIONS.json",
+    "routes": [
+      "ROUTE-05",
+      "ROUTE-06",
+      "ROUTE-07"
+    ],
+    "status": "SOURCE_RECOVERED_NOT_KERNEL_REEXECUTED",
+    "open_core": "UniversalFailure for fixed SAT language; NP membership and external model fidelity also require evidence",
+    "coverage": 7,
+    "previous_reference": {
+      "id": "logical_demonstrations",
+      "path": "Audit/UNIVERSAL_LOGICAL_DEMONSTRATIONS.json",
+      "commit": "03fecb09deaaf39cfd124ec9dee597d8907ff89f",
+      "blob": "0f25353cab6d598c9a2a6cbb3129c47b675374cb",
+      "status": "PARTIAL"
+    }
+  },
+  "hodge_recovery_20261216": {
+    "commit": "3deff197ad14c78d51eb85c459e6a33738ed3caf",
+    "blob": "051072bd0f18368d7723625acccf435a79f1cfe5",
+    "path": "Audit/UNIVERSAL_LOGICAL_DEMONSTRATIONS.json",
+    "routes": [
+      "ROUTE-08",
+      "ROUTE-09",
+      "ROUTE-10",
+      "ROUTE-11",
+      "ROUTE-12"
+    ],
+    "coverage": 12,
+    "total": 19,
+    "open": [
+      "R1DescentPointContract",
+      "R2FiberAlgebraicityTarget",
+      "R3VariationalAlgebraicityPayload"
+    ],
+    "classification": "08/09 conditional; 10/11/12 assume target Hodge",
+    "kernel": "NOT_REEXECUTED",
+    "owner": "Lake Universal",
+    "next": "Recover Beal routes and audit Hodge imports",
+    "deadline": "next cycle"
+  },
+  "pi_structural_integration": {
+    "path": "universal/registry/PI_STRUCTURAL_ATLAS_INTEGRATION.json",
+    "commit": "decfaa3e44bf078ed645ca11ef1a6b296c21090b",
+    "status": "SOURCE_WRITTEN_KERNEL_PENDING",
+    "audit_target": 128,
+    "terminal_discharged": 0
+  },
+  "differential_closure": {
+    "path": "universal/coexistence/DIFFERENTIAL_CLOSURE_ROUTES.json",
+    "commit": "8e037dac8547e741d2ca7f44edda60c472879f92",
+    "audit_target": 130,
+    "status": "SOURCE_WRITTEN_KERNEL_PENDING"
+  },
+  "terminal_closure_policy": {
+    "source": "Audit/TERMINAL_OBLIGATION_GATE.json",
+    "policy_commit": "79f45319e6d47a10fb34c8cb46892c3490d6b2e2",
+    "active_historical_obligations": 0,
+    "historical_archive_count": 14,
+    "required_exact_terminal_witnesses": 7,
+    "verified_terminal_witnesses": 0,
+    "open_math_inventory_independent": true,
+    "status": "NOT_VERIFIED",
+    "scope": "Exact unconditional terminal proofs by any valid route; all actual premises of selected proof must be discharged."
+  },
+  "differential_recovery": {
+    "path": "universal/coexistence/DIFFERENTIAL_CLOSURE_ROUTES.json",
+    "commit": "95f3dc9840173f422a17ead62fb579175959f62e",
+    "audit_target": 138,
+    "status": "CORRECTED_SOURCE_KERNEL_PENDING",
+    "previous_approved": 120
   }
 }

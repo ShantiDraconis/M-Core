@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "scope": "12 modules listed in universal master index; not entire historical atlas",
+  "modules": [
+    {
+      "name": "ExactTruncation",
+      "path": "universal/ExactTruncation.lean",
+      "blob": "b2cd1c5ea0e3fd51f77960ea0d780ff2ad741a7d",
+      "carrier_or_interface": "Carrier ExactTruncation.Truncation",
+      "status": "INTERFACE_IMPLEMENTED_NOT_COMPILED",
+      "theorems": [
+        "ExactTruncation.reconstruction",
+        "ExactTruncation.bounded_remainder"
+      ],
+      "interface": {
+        "path": "universal/coexistence/Interface_ExactTruncation.lean",
+        "blob": "dd2cc673f616197bde086bbed2c4be0c4223978f",
+        "source_commit": "fcb4d5a80f86273bec88b133a2a4e4084dbec2ba",
+        "historical_copy": "universal/coexistence/ExactTruncation.lean",
+        "historical_copy_blob": "b2cd1c5ea0e3fd51f77960ea0d780ff2ad741a7d",
+        "copy_matches_original": true,
+        "theorems": [
+          "reconstruction",
+          "canonical",
+          "encode_state",
+          "decode_state",
+          "recode_preserves_value",
+          "recode_state",
+          "add_preserves_value_and_state",
+          "add_conflict"
+        ],
+        "non_guarantees": [
+          "canonical radix zero",
+          "arithmetic on fundamental points",
+          "external conjectures"
+        ],
+        "status": "PROOF_SOURCE_WRITTEN_KERNEL_PENDING"
+      }
+    },
+    {
+      "name": "NumericTransport",
+      "path": "universal/NumericTransport.lean",
+      "blob": "18697a73c4189577f38a3ed8ea77a99ce2e96dd2",
+      "carrier_or_interface": "lift recode preserving decoded value",
+      "status": "SOURCE_RECOVERED_INTERFACE_SPECIFIED_NOT_COMPILED",
+      "theorems": [
+        "NumericTransport.recode_preserves_value",
+        "NumericTransport.recode_canonical",
+        "NumericTransport.recode_composition"
+      ]
+    },
+    {
+      "name": "ContextualEquality",
+      "path": "universal/ContextualEquality.lean",
+      "blob": "035a453181e1c5f0176b231f607c0c612255b1d2",
+      "carrier_or_interface": "Carrier Nat; contextual quotient distinct from arithmetic equality",
+      "status": "SOURCE_RECOVERED_INTERFACE_SPECIFIED_NOT_COMPILED",
+      "theorems": [
+        "ContextualEquality.zero_one",
+        "ContextualEquality.two_three",
+        "ContextualEquality.three_four",
+        "ContextualEquality.three_five",
+        "ContextualEquality.successor_zero_one",
+        "ContextualEquality.successor_two_three",
+        "ContextualEquality.successor_three_four",
+        "ContextualEquality.contextual_trans",
+        "ContextualEquality.arithmetic_distinct",
+        "ContextualEquality.nextPrime_increasing"
+      ]
+    },
+    {
+      "name": "ExpandedEquality",
+      "path": "universal/ExpandedEquality.lean",
+      "blob": "a6723b55e745a691e137474f3068edc9125c5b75",
+      "carrier_or_interface": "Carrier ExpandedEquality.Endpoint",
+      "status": "SOURCE_RECOVERED_INTERFACE_SPECIFIED_NOT_COMPILED",
+      "theorems": [
+        "ExpandedEquality.minimal",
+        "ExpandedEquality.inversion_involutive",
+        "ExpandedEquality.zero_infinity_orbit",
+        "ExpandedEquality.endpoints_distinct"
+      ]
+    },
+    {
+      "name": "ExtendedLogic",
+      "path": "universal/ExtendedLogic.lean",
+      "blob": "2fc1633a1e8520dde811d7425468051e95d94280",
+      "carrier_or_interface": "Carrier ExtendedLogic.ExtensionPoint; K3 truth separate from LP evidence",
+      "status": "SOURCE_RECOVERED_INTERFACE_SPECIFIED_NOT_COMPILED",
+      "theorems": [
+        "ExtendedLogic.double_neg",
+        "ExtendedLogic.indeterminate_fixed",
+        "ExtendedLogic.de_morgan",
+        "ExtendedLogic.tolerance_monotone"
+      ]
+    },
+    {
+      "name": "LogicExpressions",
+      "path": "universal/LogicExpressions.lean",
+      "blob": "bd9d1f7f5c2553a24a8eb37cf7f65c164c5c631d",
+      "carrier_or_interface": "Carrier LogicExpressions.Expr; undefined evaluation remains none",
+      "status": "SOURCE_RECOVERED_INTERFACE_SPECIFIED_NOT_COMPILED",
+      "theorems": [
+        "LogicExpressions.negative_truth",
+        "LogicExpressions.power_preserved",
+        "LogicExpressions.ratio_preserved"
+      ]
+    },
+    {
+      "name": "ShantiDraconis",
+      "path": "universal/ShantiDraconis.lean",
+      "blob": "f528f7c45a4e3346d5325b30ab11651603142508",
+      "carrier_or_interface": "scoped internal eligibility, preserve historical gate",
+      "status": "SOURCE_RECOVERED_INTERFACE_SPECIFIED_NOT_COMPILED",
+      "theorems": [
+        "ShantiDraconis.noClosureWithObligations"
+      ]
+    },
+    {
+      "name": "Rosetta",
+      "path": "universal/Rosetta.lean",
+      "blob": "ebdd1b9e7003c7d99063fad46f1cce5edf591db1",
+      "carrier_or_interface": "Carrier Rosetta.Observation",
+      "status": "SOURCE_RECOVERED_INTERFACE_SPECIFIED_NOT_COMPILED",
+      "theorems": [
+        "Rosetta.identity_injective",
+        "Rosetta.numeral_equivalence"
+      ]
+    },
+    {
+      "name": "RosettaTransport",
+      "path": "universal/RosettaTransport.lean",
+      "blob": "f4e493d27cb1760eca0c38041db61ccf7d75b166",
+      "carrier_or_interface": "lift decoder-preserving maps",
+      "status": "SOURCE_RECOVERED_INTERFACE_SPECIFIED_NOT_COMPILED",
+      "theorems": [
+        "Rosetta.transport_comp",
+        "Rosetta.fundamental_distinct"
+      ]
+    },
+    {
+      "name": "FinalClosure",
+      "path": "universal/FinalClosure.lean",
+      "blob": "51c0da3b48b32ca9eedbd207b0e1c65ce6c05fe8",
+      "carrier_or_interface": "scoped evidence with internal obligations only",
+      "status": "SOURCE_RECOVERED_INTERFACE_SPECIFIED_NOT_COMPILED",
+      "theorems": [
+        "FinalClosure.no_root_with_obligations",
+        "FinalClosure.closure_exclusive",
+        "FinalClosure.root_requires_kernel"
+      ]
+    },
+    {
+      "name": "OrionUCIF",
+      "path": "universal/OrionUCIF.lean",
+      "blob": "e84828043d73cd107f4fc54885f2731ef97f0bf1",
+      "carrier_or_interface": "pointwise tagged matrix and projection",
+      "status": "SOURCE_RECOVERED_INTERFACE_SPECIFIED_NOT_COMPILED",
+      "theorems": [
+        "OrionUCIF.lemma1_well_defined",
+        "OrionUCIF.lemma3_idempotent",
+        "OrionUCIF.lemma4_fixed_point_compatibility",
+        "OrionUCIF.law1_projection_from_hypothesis",
+        "OrionUCIF.lemma_l1_identity_checker",
+        "OrionUCIF.law7_closure_from_detection",
+        "OrionUCIF.indirect_absorption_template"
+      ],
+      "isolated_revision": {
+        "path": "universal/coexistence/OrionUCIF.lean",
+        "original_blob": "e84828043d73cd107f4fc54885f2731ef97f0bf1",
+        "corrected_blob": "ebbde18f6466a127928a45b0b6fd7416f7696d08",
+        "commit": "5f64f256a85f6b2153165e3aeb34f90a52a7d3f5",
+        "reason": "Rename Pi identifier in isolated copy following Railway compiler location; kernel confirmation pending",
+        "status": "PENDING_KERNEL"
+      }
+    },
+    {
+      "name": "RootVector",
+      "path": "universal/RootVector.lean",
+      "blob": "8f3a9c9169cce218065fddcbcd34ec95e0753221",
+      "carrier_or_interface": "new scoped root, preserve historical global",
+      "status": "SOURCE_RECOVERED_INTERFACE_SPECIFIED_NOT_COMPILED",
+      "theorems": [
+        "RootVector.structural_independent",
+        "RootVector.global_requires_math",
+        "RootVector.architecture_without_math",
+        "RootVector.architecture_not_global"
+      ]
+    }
+  ],
+  "remaining": [
+    {
+      "id": "98 historical zeros",
+      "status": "RECOVERY_REQUIRED"
+    },
+    {
+      "id": "25 historical indeterminations",
+      "status": "RECOVERY_REQUIRED",
+      "rule": "classify each by actual semantics; do not silently equate unknown with C"
+    },
+    {
+      "id": "100 historical parameters",
+      "status": "RECOVERY_REQUIRED"
+    }
+  ],
+  "external_obligations_required": 0
+}
