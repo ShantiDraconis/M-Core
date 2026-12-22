@@ -1,0 +1,71 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/navier-stokes-critical-barrier-audit",
+ "branch": "atk/ns-weightedlow-constant-firewall-20261001",
+ "branch_state": "parada",
+ "head_commit": "e965195e2aa7b71d1adccde01394a690f27a5106",
+ "head_commit_date": "2026-10-01T18:17:57+02:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "e965195e2aa7b71d1adccde01394a690f27a5106",
+   "date": "2026-10-01T18:17:57+02:00",
+   "subject": "ns: refute inconsistent weighted-low absorption constants"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-10T04:38:10+00:00",
+  "lean": [
+   "leanprover/lean4:stable",
+   "leanprover/lean4:v4.19.0"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "G1WeightedLowConstantFirewall.current_constant_package_cannot_close_absorption",
+   "file": "audit/producer-first/WeightedLowConstantFirewall.lean",
+   "line": 24,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": ∀ γ : ℝ, 0 < γ → ¬ (γ ≤ gamma_effective)"
+  },
+  {
+   "name": "G1WeightedLowConstantFirewall.gamma_effective_eq_neg35",
+   "file": "audit/producer-first/WeightedLowConstantFirewall.lean",
+   "line": 9,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": gamma_effective = -35"
+  },
+  {
+   "name": "G1WeightedLowConstantFirewall.gamma_effective_not_positive",
+   "file": "audit/producer-first/WeightedLowConstantFirewall.lean",
+   "line": 13,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": ¬ (0 < gamma_effective)"
+  },
+  {
+   "name": "G1WeightedLowConstantFirewall.no_positive_gamma_below_gamma_effective",
+   "file": "audit/producer-first/WeightedLowConstantFirewall.lean",
+   "line": 18,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": ¬ ∃ γ : ℝ, 0 < γ ∧ γ ≤ gamma_effective"
+  }
+ ],
+ "closed": 4,
+ "files_sha256": {
+  "audit/producer-first/WeightedLowConstantFirewall.lean": "2c4a3ce0fa0cc0caf07aab3de5217c884b742dbaf7f4f8d14b393815770ca754",
+  "lake-manifest.json": "b1f17c18521fe007ffb4c23ac9067b2666878165e4d68143b2a3798b56950526",
+  "lakefile.toml": "d4836d54a421c929e1db4c8c6e0aa266f836afe85add15451e19336167bce89c",
+  "lean-toolchain": "ee6fd37555065223ddad24dff70b5447dfbac23c14f48fb8e3ddf266104bfa87"
+ },
+ "published_at": "2026-11-11T15:17:29Z",
+ "certificate_sha256": "a0a17bbe831a7596d5c6eb212105c988dee5ec8a6bb2b094e350144fd5e3269f"
+}
