@@ -316,3 +316,15 @@ Pelo lema `sem_elo_estritamente_mais_fraco`, nenhum elo único fica estritamente
 |---|---|---|---|
 | Triplos `BealFor x y z` | `beal_iff_forall_bealFor` | `d ∣ mdc(x,y,z)`, `d ∈ {3,4,5,7,11,13,17,19}` (`bealFor_mdc`) | fator ≥ 23: PROOF_REQUIRED; `mdc ≤ 2`: OPEN_MATH |
 | Caixas `bealCaixa B` | `beal_iff_caixas` | `B ≤ 10` (`caixa_ate_dez`) | `B` maior: VERIFICATION_REQUIRED (decidível) |
+
+**NS, P vs NP, YM, BSD, Hodge** (`atk-kernel/ATK/SubelosOutros.lean`): a decomposição é pelo objeto quantificado.
+
+| w_i | Equivalência | Subelo provado no kernel | Publicado (PROOF_REQUIRED) | Aberto |
+|---|---|---|---|---|
+| NS | `ns_iff`: ∀ ν, ∀ u₀, NSDado | `u₀ = 0` (`nsDado_zero`) | dado pequeno (Fujita–Kato), axissimétrico sem swirl | dado grande (O3) |
+| P vs NP | `pne_np_iff`: ∃ L ∈ NP, L ∉ P | — | Cook–Levin (fixa L₀ = SAT) | SAT ∉ P |
+| YM | `ym_iff`: ∀ N G, YMGrupo | — | — | todo grupo |
+| BSD | `bsd_iff`: ∀ E, BSDCurva | — | posto analítico ≤ 1 (GZK) | posto ≥ 2 |
+| Hodge | `hodge_iff`: ∀ V p, HodgeGrau | — | p = 1 (Lefschetz), p = dim − 1 | 2 ≤ p ≤ dim − 2 |
+
+P vs NP é existencial: um único candidato `L₀ ∈ NP \ P` basta, e a família em ∀ (tempo `n^k`) só aparece depois de fixar `L₀` NP-completo.
