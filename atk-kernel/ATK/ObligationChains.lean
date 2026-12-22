@@ -33,8 +33,9 @@ namespace ATK.ObligationChains
 dos coeficientes `aₙ` de `Ξ`. -/
 def RH_TN : Prop := (toep ATK.XiTP.aXi).IsTotallyNonneg
 
-/-- **Elo aberto RH.2 (ponte para o lado refutação, PROOF_REQUIRED)**: RH ⇒ TN. Precisa do
-teorema de Edrei para séries inteiras e da fatoração de Hadamard de `Ξ` (genus 0 em `w = −t²`). -/
+/-- **Elo RH.2 (ponte para o lado refutação)**: RH ⇒ TN. CLOSED_MATH: é o tipo de
+`ATK.XiCresc.tn_de_rh` (Hadamard de `Ξ` em gênero 0 em `w = −t²` + Edrei), descarregado em
+`ATK.MapaLacunas.rh_edrei`; os teoremas abaixo que o recebem como hipótese ficam incondicionais lá. -/
 def RH_Edrei : Prop := RiemannHypothesis → RH_TN
 
 /-- Kernel: TN ⇒ RH (`ATK.XiTP.rh_de_tn`). -/
@@ -168,7 +169,7 @@ theorem parcialCaixas : bealCaixa 4 := caixa4
 
 /-- Estado dos elos abertos (lista lida pelo script do grafo). -/
 def elosAbertos : List (String × String) :=
-  [("RH.1 RH_TN", "PROOF_REQUIRED"), ("RH.2 RH_Edrei", "PROOF_REQUIRED"),
+  [("RH.1 RH_TN", "PROOF_REQUIRED"), ("RH.2 RH_Edrei", "CLOSED_MATH"),
    ("RH.3 RH_CD3", "PROOF_REQUIRED"), ("RH.4 RH_DInf", "PROOF_REQUIRED"),
    ("Beal.1 Beal_Caixas", "PROOF_REQUIRED"), ("NS.1 NS_Desigualdade", "PROOF_REQUIRED"),
    ("NS.2 dados grandes (O3)", "OPEN_MATH"), ("PNP.1 SATNotInP modeloPNP SAT", "OPEN_MATH"),

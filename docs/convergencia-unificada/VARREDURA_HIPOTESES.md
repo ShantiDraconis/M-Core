@@ -50,7 +50,7 @@ As 35 de classe (c-ext) são teoremas da literatura (modularidade, Mordell–Wei
 | `ATK.Conditional.Riemann.UniformLogBound` | 12 | c-w | RH | equivalente ou mais forte que RH; aberto |
 | `ATK.Termos.RH.produtor` | 8 | c-w | RH | equivalente ou mais forte que RH; aberto |
 | `ATK.ObligationChains.RH_TN` | 6 | c-w | RH | equivalente ou mais forte que RH; aberto |
-| `ATK.ObligationChains.RH_Edrei` | 5 | c-w | RH | RH ⇒ TN (elo RH.2, Edrei/Aissen–Schoenberg–Whitney) |
+| `ATK.ObligationChains.RH_Edrei` | 5 | a | RH | descarregada: `ATK.MapaLacunas.rh_edrei` (= `XiCresc.tn_de_rh`) |
 | `ATK.Termos.Beal.produtor` | 4 | c-w | RH | equivalente ou mais forte que RH; aberto |
 | `ATK.Discovery.Produtores.ProdutorGanho` | 3 | c-w | RH | ganho D_n/(n+2) ≤ D_n − D_{n+1} do defeito do texto; aberto |
 | `ATK.ZeroClasses.PiLiRH.ThetaLog3` | 2 | c-w | RH | equivalente ou mais forte que RH; aberto |
