@@ -1,0 +1,19 @@
+schema: axiomatic.domain-checklist.v1
+domain: engineering
+target: local_controller_to_global_swarm_stability
+claim_status: RESEARCH_HYPOTHESIS
+gap: C
+secondary_gap: B
+witness: global_lyapunov_certificate
+needs_to_appear:
+  - id: H1_global_lyapunov_function
+    status: MISSING
+    measurement: "A positive-definite Lyapunov candidate on the declared swarm state space."
+  - id: H2_uniform_decay_or_dissipation
+    status: MISSING
+    measurement: "A uniform decrease or dissipation inequality on the declared operating domain."
+  - id: H3_model_coverage
+    status: MISSING
+    measurement: "Evidence that simulation or experiment covers the assumptions used by the certificate; repeated simulation alone is not a proof."
+closure_target: "H1 + H2 + verified model assumptions -> global stability theorem for that model."
+transfer_status: BLOCKED
