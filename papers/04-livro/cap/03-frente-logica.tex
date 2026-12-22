@@ -63,8 +63,9 @@ $\neg(H_1\wedge H_2)$. Exemplo concreto, \D{ATK.Coexistence.O1_exclui_margem}: a
 $D_N\le K/\log(N+2)$ e uma margem $D_N\ge\varepsilon>0$ não valem juntas, porque a primeira
 implica RH e a segunda implica $\neg\RH$.
 
-O mesmo esquema dá as refutações condicionais: com a ponte RH.2 (Edrei), um menor negativo da
-matriz de Toeplitz dos coeficientes de $\Xi$ refuta RH (\D{ATK.ObligationChains.nao_rh_de_menor});
+O mesmo esquema dá as refutações: um menor negativo da matriz de Toeplitz dos coeficientes de
+$\Xi$ refuta RH (\D{ATK.ObligationChains.nao_rh_de_menor}, condicional à ponte RH.2, que está
+fechada, donde \D{ATK.ObligationChains.nao_rh_de_menor_incond});
 qualquer um dos sete refutado torna incompatíveis as hipóteses do fechamento condicional
 (\D{ATK.EnunciadosOficiais.sete_refutado}).
 
@@ -105,9 +106,9 @@ projeto. Há $91$ proposições fechadas usadas como hipótese explícita de teo
 \toprule
 Classe & Quantas\\
 \midrule
-(a) provada no kernel & 1\\
+(a) provada no kernel & 2\\
 (b) refutada no kernel & 1\\
-(c) equivalente a um $w_i$ ou mais forte, aberta & 44\\
+(c) equivalente a um $w_i$ ou mais forte, aberta & 43\\
 (c) negação de um $w_i$ (hipótese de refutação) & 7\\
 (c) teorema publicado, ainda não formalizado & 35\\
 (c) certificado numérico externo & 3\\
@@ -115,9 +116,10 @@ Classe & Quantas\\
 \end{tabular}
 \end{center}
 
-As duas descarregadas são \D{ATK.VarreduraHipoteses.bd_descarregado} (o critério de
-Báez-Duarte, que já era teorema e era usado como hipótese por sete teoremas) e
-\D{ATK.VarreduraHipoteses.nao_logDerivPositivity} (uma hipótese falsa; ver a
+As três descarregadas são \D{ATK.VarreduraHipoteses.bd_descarregado} (o critério de
+Báez-Duarte, que já era teorema e era usado como hipótese por sete teoremas),
+\D{ATK.VarreduraHipoteses.nao_logDerivPositivity} (uma hipótese falsa) e
+\D{ATK.ObligationChains.rh_edrei} (o elo RH.2, que já era teorema; ver a
 Parte~\ref{part:rh}). As $35$ de classe ``teorema publicado'' (modularidade, Mordell--Weil,
 Darmon--Merel, Hadamard, Riemann--von Mangoldt, Hardy, existência local para NS e outras) são
 lacunas de formalização, não hipóteses abertas.
@@ -127,4 +129,8 @@ lacunas de formalização, não hipóteses abertas.
 Quando cada elo fechar, \D{ATK.ObligationChains.testemunhaFinalRoot} monta a testemunha clássica
 com lado literal \texttt{prova} nas sete linhas; o tipo já é verificado hoje. Do lado condicional,
 \D{ATK.EnunciadosOficiais.sete_condicional} dá os sete enunciados a partir das lacunas reais e das
-construções de Hodge. Nenhuma das duas montagens tem hoje todos os argumentos.
+construções de Hodge. Uma terceira interface, \D{ATK.TerminalWitnesses.Witnesses}, pede a
+negação de uma obstrução por problema; \D{ATK.TerminalWitnesses.assemble} e
+\D{ATK.TerminalWitnesses.terminal} dão \texttt{FINAL\_ROOT} a partir delas, sob as hipóteses
+explícitas \D{ATK.PonteNS.EnstrofiaGlobal} e \D{ATK.ResiduoYM.OSConverse}. São implicações: a
+obstrução entra como hipótese. Nenhuma das três montagens tem hoje todos os argumentos.

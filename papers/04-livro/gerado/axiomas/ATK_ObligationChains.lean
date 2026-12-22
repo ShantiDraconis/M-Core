@@ -1,12 +1,16 @@
 import ATK.ObligationChains
 #print axioms ATK.ObligationChains.elosAbertos
 #print axioms ATK.ObligationChains.nao_rh_de_menor
+#print axioms ATK.ObligationChains.nao_rh_de_menor_incond
+#print axioms ATK.ObligationChains.rh_edrei
 #print axioms ATK.ObligationChains.testemunhaFinalRoot
 #print axioms ATK.ObligationChains.caixaDec
 #print axioms ATK.ObligationChains.RH_Edrei
 #print axioms ATK.ObligationChains.rh_iff_tn
 #print axioms ATK.ObligationChains.nao_rh_de_janela
 #print axioms ATK.ObligationChains.dinf_iff_tn
+#print axioms ATK.ObligationChains.rh_iff_tn_incond
+#print axioms ATK.ObligationChains.nao_rh_de_janela_incond
 #print axioms ATK.ObligationChains.RH_TN
 #print axioms ATK.ObligationChains.RH_CD3
 #print axioms ATK.ObligationChains.tn_janela

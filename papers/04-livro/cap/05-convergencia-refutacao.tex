@@ -57,6 +57,26 @@ desigualdade estrita. Para RH, os hiper-reais só reescrevem limites e não deci
 \D{Filter.Tendsto} é usado onde seria preciso o sinal ou a taxa do erro ainda está em
 curso.\estado{PROOF_REQUIRED}
 
+\section{Lemas de perda, compressão e dualidade}
+
+Módulos curtos de análise real elementar, mesclados no ramo principal em 22/12/2026, que servem às
+rotas por convergência sem falar de nenhum problema em particular:
+\begin{itemize}
+\item perda logarítmica: $1-e/d\le\log(d/e)\le d/e-1$ e a soma telescópica
+$\sum_{n<N}\log(D_n/D_{n+1})=\log(D_0/D_N)$ (\D{ATK.LogarithmicLoss.lower},
+\D{ATK.LogarithmicLoss.upper}, \D{ATK.LogarithmicLoss.telescoping});
+\item perda discreta: $D_N=D_0\prod_{n<N}(1-\ell_n)$ (\D{ATK.DiscreteLoss.product_reconstruction});
+\item dissipação simétrica: $(d-e)/d\le2(d-e)/(d+e)\le(d-e)/e$ (\D{ATK.SymmetricDissipation.lower},
+\D{ATK.SymmetricDissipation.upper});
+\item compressão: contração geométrica $D_n\le q^nD_0$ e a obstrução por piso positivo
+(\D{ATK.CompressionFoundation.contraction}, \D{ATK.CompressionFoundation.obstruction});
+\item dualidade zero--infinito: $D_n\to0$ se e só se $1/D_n\to\infty$
+(\D{ATK.ZeroInfinityDuality.bilateral});
+\item aritmética: periodicidade de resíduos e pesos telescópicos
+(\D{ATK.ArithmeticClosure.residue_period}, \D{ATK.ArithmeticClosure.finite_weight}).
+\end{itemize}
+Estes lemas não mudam o estado de nenhum $w_i$.
+
 \section{Refutação de variantes fortalecidas}
 
 Uma obrigação aberta $E$ costuma ter variantes mais fortes, mais simples de enunciar, que uma

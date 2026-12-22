@@ -47,6 +47,11 @@ theorem nao_rh_de_janelaK (hE : ATK.ObligationChains.RH_Edrei) (k n : ℕ)
     (hneg : (janelaK k n).det < 0) : ¬ RiemannHypothesis :=
   fun hRH => absurd (tn_janelaK (hE hRH) k n) (not_le.mpr hneg)
 
+/-- Uma janela negativa de qualquer ordem refuta RH, sem hipótese (RH.2 fechado por
+`ATK.XiCresc.tn_de_rh`). -/
+theorem nao_rh_de_janelaK_incond (k n : ℕ) (hneg : (janelaK k n).det < 0) : ¬ RiemannHypothesis :=
+  nao_rh_de_janelaK ATK.ObligationChains.rh_edrei k n hneg
+
 /-- Elo aberto de ordem `k` (PROOF_REQUIRED). -/
 def RH_CDk (k : ℕ) : Prop := ∀ n, 0 ≤ (janelaK k n).det
 
@@ -57,4 +62,5 @@ end ATK.JanelasOrdemK
 #print axioms ATK.JanelasOrdemK.janelaK_eq_submatrix
 #print axioms ATK.JanelasOrdemK.tn_janelaK
 #print axioms ATK.JanelasOrdemK.nao_rh_de_janelaK
+#print axioms ATK.JanelasOrdemK.nao_rh_de_janelaK_incond
 #print axioms ATK.JanelasOrdemK.rh_cdk_de_tn

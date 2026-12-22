@@ -1,4 +1,5 @@
 import ATK.XiTP
+import ATK.XiCrescimento
 import ATK.FinalCertificate
 import ATK.Conditional.NavierStokes
 
@@ -43,6 +44,13 @@ theorem rh_de_tn : RH_TN → RiemannHypothesis := ATK.XiTP.rh_de_tn
 /-- Com a ponte RH.2, prova e refutação de RH ficam na mesma matriz: `RH ⟺ TN`. -/
 theorem rh_iff_tn (hE : RH_Edrei) : RiemannHypothesis ↔ RH_TN := ⟨hE, rh_de_tn⟩
 
+/-- **Elo RH.2 fechado** (22/12/2026): `RH → TN` é `ATK.XiCresc.tn_de_rh` (Hadamard de gênero 0
+com a cota de crescimento `|B(w)| ≤ 320·exp(320|w|^{3/4})`). -/
+theorem rh_edrei : RH_Edrei := ATK.XiCresc.tn_de_rh
+
+/-- `RH ⟺ TN` sem hipótese. -/
+theorem rh_iff_tn_incond : RiemannHypothesis ↔ RH_TN := rh_iff_tn rh_edrei
+
 /-- Lado refutação: com a ponte RH.2, um menor negativo refuta RH. -/
 theorem nao_rh_de_menor (hE : RH_Edrei) {r : ℕ} {I J : Fin r → ℕ} (hI : StrictMono I)
     (hJ : StrictMono J) (hneg : ((toep ATK.XiTP.aXi).submatrix I J).det < 0) :
@@ -85,6 +93,16 @@ def RH_CD3 : Prop := ∀ n, 0 ≤ (janela n).det
 theorem nao_rh_de_janela (hE : RH_Edrei) (n : ℕ) (h : (janela n).det < 0) : ¬ RiemannHypothesis := by
   rw [janela_eq_submatrix] at h
   exact nao_rh_de_menor hE (sm_rows n) sm_cols h
+
+/-- Um menor de Toeplitz negativo dos `aₙ` refuta RH, sem hipótese (RH.2 fechado). -/
+theorem nao_rh_de_menor_incond {r : ℕ} {I J : Fin r → ℕ} (hI : StrictMono I)
+    (hJ : StrictMono J) (hneg : ((toep ATK.XiTP.aXi).submatrix I J).det < 0) :
+    ¬ RiemannHypothesis :=
+  nao_rh_de_menor rh_edrei hI hJ hneg
+
+/-- Uma janela `3×3` negativa refuta RH, sem hipótese. -/
+theorem nao_rh_de_janela_incond (n : ℕ) (h : (janela n).det < 0) : ¬ RiemannHypothesis :=
+  nao_rh_de_janela rh_edrei n h
 
 /-! ## RH: rota de Báez-Duarte (já unificada) e conflito com O1 -/
 
@@ -168,7 +186,7 @@ theorem parcialCaixas : bealCaixa 4 := caixa4
 
 /-- Estado dos elos abertos (lista lida pelo script do grafo). -/
 def elosAbertos : List (String × String) :=
-  [("RH.1 RH_TN", "PROOF_REQUIRED"), ("RH.2 RH_Edrei", "PROOF_REQUIRED"),
+  [("RH.1 RH_TN", "PROOF_REQUIRED"), ("RH.2 RH_Edrei", "VERIFIED"),
    ("RH.3 RH_CD3", "PROOF_REQUIRED"), ("RH.4 RH_DInf", "PROOF_REQUIRED"),
    ("Beal.1 Beal_Caixas", "PROOF_REQUIRED"), ("NS.1 NS_Desigualdade", "PROOF_REQUIRED"),
    ("NS.2 dados grandes (O3)", "OPEN_MATH"), ("PNP.1 SATNotInP modeloPNP SAT", "OPEN_MATH"),
@@ -178,10 +196,14 @@ def elosAbertos : List (String × String) :=
 end ATK.ObligationChains
 
 #print axioms ATK.ObligationChains.rh_iff_tn
+#print axioms ATK.ObligationChains.rh_edrei
+#print axioms ATK.ObligationChains.rh_iff_tn_incond
 #print axioms ATK.ObligationChains.nao_rh_de_menor
 #print axioms ATK.ObligationChains.tn_janela
 #print axioms ATK.ObligationChains.tn_cd3
 #print axioms ATK.ObligationChains.nao_rh_de_janela
+#print axioms ATK.ObligationChains.nao_rh_de_menor_incond
+#print axioms ATK.ObligationChains.nao_rh_de_janela_incond
 #print axioms ATK.ObligationChains.dinf_iff_tn
 #print axioms ATK.ObligationChains.caixa4
 #print axioms ATK.ObligationChains.ns_dado_pequeno

@@ -53,15 +53,18 @@ $B$ só tem zeros reais negativos e tem ordem $\le3/4$
 gênero~$0$ (\D{ATK.Hadamard.hadamard_tn}) dá a positividade total.
 
 \begin{observacao}[O elo RH.2 está fechado no kernel]\label{obs:rh2}
-O registro de cadeias (\D{ATK.ObligationChains.elosAbertos}) ainda lista o elo
-RH.2, \D{ATK.ObligationChains.RH_Edrei} $=(\RH\to\mathrm{TN})$, como \st{PROOF_REQUIRED}, e
-\D{MCore.Terminal.obrigacoes} diz que ``RH.2 precisa de gênero''. O teorema
+O registro de cadeias listava o elo RH.2, \D{ATK.ObligationChains.RH_Edrei} $=(\RH\to\mathrm{TN})$,
+como \st{PROOF_REQUIRED}, e \D{MCore.Terminal.obrigacoes} dizia que ``RH.2 precisa de gênero''. O teorema
 \D{ATK.XiCresc.tn_de_rh} é exatamente esse elo, com a cota de crescimento que dá o gênero.
 O build local confirma o teorema com os três axiomas padrão (Apêndice~\ref{ap:declaracoes}).
 Logo as consequências condicionais a RH.2 --- \D{ATK.ObligationChains.rh_iff_tn},
 \D{ATK.ObligationChains.nao_rh_de_menor}, \D{ATK.ObligationChains.nao_rh_de_janela},
 \D{ATK.ObligationChains.dinf_iff_tn}, \D{ATK.JanelasOrdemK.nao_rh_de_janelaK} --- valem sem
-hipótese, aplicando-as a \D{ATK.XiCresc.tn_de_rh}, e o registro de elos deve ser corrigido.
+hipótese. O registro foi corrigido em 22/12/2026: \D{ATK.ObligationChains.rh_edrei} é o elo
+fechado, com \D{ATK.ObligationChains.rh_iff_tn_incond},
+\D{ATK.ObligationChains.nao_rh_de_menor_incond}, \D{ATK.ObligationChains.nao_rh_de_janela_incond}
+e \D{ATK.JanelasOrdemK.nao_rh_de_janelaK_incond}; \D{ATK.ObligationChains.elosAbertos} marca RH.2
+como \st{VERIFIED}, e \D{MCore.Terminal.obrigacoes} foi atualizado.
 \estado{VERIFIED}
 \end{observacao}
 
@@ -76,7 +79,7 @@ hipótese, aplicando-as a \D{ATK.XiCresc.tn_de_rh}, e o registro de elos deve se
 Elo & Enunciado & Situação\\
 \midrule
 RH.1 & \D{ATK.ObligationChains.RH_TN}: $T(a_n)$ TN & equivalente a RH (\D{ATK.XiCresc.rh_iff_tn}); \st{PROOF_REQUIRED}\\
-RH.2 & \D{ATK.ObligationChains.RH_Edrei}: $\RH\to$ TN & fechado por \D{ATK.XiCresc.tn_de_rh} (Observação~\ref{obs:rh2})\\
+RH.2 & \D{ATK.ObligationChains.RH_Edrei}: $\RH\to$ TN & fechado: \D{ATK.ObligationChains.rh_edrei} (Observação~\ref{obs:rh2})\\
 RH.3 & \D{ATK.ObligationChains.RH_CD3}: $\det(\text{janela }3\times3)\ge0$ & necessário (\D{ATK.ObligationChains.tn_janela}), não suficiente (Capítulo~\ref{cap:rh-refutacoes}); \st{PROOF_REQUIRED}\\
 RH.$k$ & \D{ATK.JanelasOrdemK.RH_CDk}: janelas $k\times k$ & necessário para todo $k$ (\D{ATK.JanelasOrdemK.rh_cdk_de_tn}); \st{PROOF_REQUIRED}\\
 RH.4 & \D{ATK.ObligationChains.RH_DInf}: $D_\infty=0$ & equivalente a RH; \st{PROOF_REQUIRED}\\
@@ -145,6 +148,57 @@ $(s-\rho)\zeta'(s)/\zeta(s)\to\operatorname{ord}_\rho\zeta$.
 \end{teorema}
 Nesta linguagem, um zero fora da linha é um ponto com $\operatorname{Re}\rho\ne\tfrac12$ e
 resíduo positivo de $\zeta'/\zeta$. Nenhum foi encontrado.
+
+\section{A seta $D_N\to0$: alvos de potência e o resíduo de Möbius}
+
+Os módulos \F{ATK/SetaDN.lean}, \F{ATK/ResiduoMoebius.lean} e \F{ATK/RotaNaoSuavizada.lean} (PRs
+\#272 e \#273) examinam que forma da convergência $D_N\to0$ pode ser o alvo. Nenhum passo usa RH
+ou consequência dela.
+
+\begin{teorema}[O alvo correto]
+\leannames{\D{ATK.SetaDN.rh_iff_energia_o}, \D{ATK.SetaDN.tendsto_zero_iff_soma_log}}
+$\RH$ se e só se existe $E$ com $D_N\le E_N/N$ e $E_N=o(N)$. Para $d>0$, $d_N\to0$ se e só se a
+soma dos ganhos logarítmicos $\sum-\log(d_{k+1}/d_k)$ diverge.
+\end{teorema}
+
+\begin{teorema}[Etapas aritméticas]
+\leannames{\D{ATK.SetaDN.moebius_floor}, \D{ATK.ResiduoMoebius.B_frac}, \D{ATK.ResiduoMoebius.B_nulo_abaixo}, \D{ATK.ResiduoMoebius.B_periodico_mmc}, \D{ATK.ResiduoMoebius.media_periodica}, \D{ATK.ResiduoMoebius.cauda_abel}, \D{ATK.ResiduoMoebius.peso_bloco}}
+$\sum_{k\le m}\mu(k)\lfloor m/k\rfloor=1$. O resíduo $B_N(m)$ do coeficiente $\mu$ truncado e
+corrigido em $N$ é nulo para $m<N$, tem forma fracionária, é periódico com período
+$\operatorname{mmc}(1,\dots,N)$ e média explícita; a cauda é controlada por soma de Abel e o peso
+$1/(m(m+1))$ fica entre limites explícitos em cada bloco diádico.
+\end{teorema}
+
+\begin{teorema}
+\leannames{\D{ATK.RotaNaoSuavizada.B_bloco}, \D{ATK.RotaNaoSuavizada.bloco_cota}, \D{ATK.RotaNaoSuavizada.mertens_bloco}}
+Em $N\le m<2N$, $B_N(m)=M(m)-C_N$, com $M$ a função de Mertens, e
+$\sum_{N\le m<2N}(M(m)-C_N)^2\le4N^2W_N$.
+\end{teorema}
+
+Fora do kernel (registrado em \F{docs/convergencia-unificada/ROTA_NAO_SUAVIZADA.md}): com esses
+coeficientes, $W_N\to0$ é refutado por um argumento analítico (transformada de Mellin de $M(x)$,
+$1/(s\zeta(s))$, e o primeiro zero simples na linha, item (B) acima); os valores certificados
+$W_N\in[0{,}032;\ 0{,}039]$ para $N=10,\dots,3000$ concordam. Com os coeficientes suavizados
+$\mu(k)(1-\ln k/\ln N)$, a distância certificada cai de $0{,}671$ ($N=10$) a $0{,}061$ ($N=3000$)
+e a $0{,}0469\pm0{,}0002$ ($N=10^4$); $\|r_N\|^2\ln N$ vai de $1{,}55$ a cerca de $0{,}43$, ainda
+decrescendo (\st{CONVERGING}). A constante prevista por Bettin--Conrey--Farmer para esta escolha
+(sob RH e uma conjectura sobre $\sum1/|\zeta'(\rho)|^2$) é $2+\gamma-\ln4\pi\approx0{,}046$; os
+valores observados estão acima dela.
+
+\begin{teorema}[Integral $\to$ série]
+\leannames{\D{ATK.ResiduoPontual.soma_cB_div}, \D{ATK.ResiduoPontual.residuo_maior_que_um}, \D{ATK.ResiduoPontual.residuo_no_intervalo}, \D{ATK.ResiduoPontual.integrableOn_r_sq}, \D{ATK.ResiduoPontual.residualSq_serie}, \D{ATK.ResiduoPontual.DN_le_serie}}
+Para os coeficientes $c_B$ do $\mu$ truncado e corrigido em $N$, o resíduo $r(t)$ é nulo para
+$t>1$, vale $B_N(m)$ em $(1/(m+1),1/m]$, e $r^2$ é integrável. Logo
+\[
+\|r\|^2=\sum_{m\ge1}B_N(m)^2\Bigl(\frac1m-\frac1{m+1}\Bigr)=W_N,
+\qquad D_N\le W_N .
+\]
+\end{teorema}
+
+Isso fecha a lacuna $\|R_N\|^2=W_N$ (\st{VERIFIED}, três axiomas padrão): o intervalo certificado de
+$W_N$ passa a ser cota superior certificada de $D_N$ para o resíduo corrigido. Para o resíduo
+suavizado a mesma redução ainda não está no kernel, e a identidade de Franel e a cota
+$V_N\ge3N/(2\pi^4)-O(\sqrt N)$ continuam fora dele.
 
 \section{Onde a frente A para em RH}
 
@@ -292,6 +346,14 @@ A hipótese \D{ATK.Conditional.RiemannLogDerivative.LogDerivPositivity}, usada p
 condicional para RH, é falsa: $\operatorname{Re}(\zeta'/\zeta)(2)=-\sum\Lambda(n)/n^2<0$. A rota é
 vácua. \emph{Lição:} uma hipótese que implica RH pode ser simplesmente falsa; a varredura do
 Capítulo~\ref{cap:frente-logica} serve para encontrar esses casos.
+\end{refutacao}
+
+\begin{refutacao}[Decaimento por potência]
+\leannames{\D{ATK.SetaDN.DecaiPotencia}, \D{ATK.SetaDN.potencia_implica_rh}, \D{ATK.SetaDN.potencia_refutada_fora}, \D{ATK.SetaDN.potencia_refutada_de_piso}, \D{ATK.SetaDN.energia_potencia_refutada}, \D{ATK.SetaDN.uniforme_refutada}}
+$D_N\le CN^{-\delta}$ implicaria RH; sob $\neg\RH$ é falso sem hipótese, e sob o piso logarítmico
+de Burnol (hipótese explícita \D{ATK.ContracaoDN.PisoLog}) é falso também sob RH, assim como a
+variante ``energia'' $E_N\le CN^\alpha$, $\alpha<1$, e a cota uniforme
+$|B_N(m)|\le CN^{1/2-\varepsilon}$. \emph{Lição:} o alvo é $E_N=o(N)$, não uma potência.
 \end{refutacao}
 
 \begin{refutacao}[Contração geométrica de $D_N$]
