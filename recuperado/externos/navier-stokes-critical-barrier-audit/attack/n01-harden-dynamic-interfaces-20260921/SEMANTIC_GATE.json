@@ -1,0 +1,32 @@
+{
+  "schema": "ATK_SEMANTIC_GATE_V1",
+  "date": "2026-09-21",
+  "gate": "N01",
+  "audited_head": "8771ec59a23950a0685d1d40e94caf8ca1a57123",
+  "kernel_gate": "INTERFACE_HARDENING_GREEN; N01_HARD_OPEN",
+  "semantic_status": "SPECIFICATION_REPAIRED; OPEN_MATH",
+  "promotion_allowed": false,
+  "promotion_scope": "N01_ONLY",
+  "endpoint": "3D incompressible Navier-Stokes global regularity",
+  "frozen_nonhard_artifacts": [
+    "frozen/n01-interface-hardening-green-8771ec59"
+  ],
+  "validation_runs": {
+    "hardened_geometry": 35586784437
+  },
+  "repaired_specification": [
+    "Non-unit xi_eps tangential projection replaced by the normalized orthogonal formula",
+    "Critical coherence constant is tied to an explicit 1/2-Hölder inequality",
+    "Coherence-to-kernel output constant is quantitatively controlled by the input coherence constant"
+  ],
+  "first_scientific_open_bridges": [
+    "Derive the corrected xi_eps evolution law from concrete ActualNS data",
+    "Prove a cutoff-free epsilon-uniform remainder estimate from admissible PDE bounds",
+    "Prove ActualNS -> quantitative hDynamic_eps",
+    "Close quantitative kernel estimate / weighted absorption with gamma < 1 uniformly in epsilon",
+    "Prove epsilon -> 0 passage to signed depletion and then the endpoint regularity criterion"
+  ],
+  "nontriviality": "GREEN_FOR_HARDENED_INTERFACE; PDE_WITNESS_ABSENT",
+  "semantic_equivalence": "Conditional composition is not a Navier-Stokes proof until every analytic bridge is concrete",
+  "freeze_rule": "No N01 HARD freeze while ActualNS->hDynamic_eps or any downstream analytic bridge remains an input field"
+}
