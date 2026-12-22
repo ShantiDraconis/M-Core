@@ -1,0 +1,40 @@
+# Inventário dos sete (22/12/2026)
+
+Ponto de partida: os enunciados que já existem no M-Core e as rotas abertas. Nada aqui fecha um `w_i`.
+Kernel: Lean 4.35.0, Mathlib 56a0058, lake build local. Hashes em `registro/ENUNCIADOS_CONGELADOS.json`.
+
+## Enunciados (reaproveitados, não recriados)
+
+| w_i | Enunciado no kernel | Fidelidade | Estado do w_i |
+| --- | --- | --- | --- |
+| w_RH | `EnunciadosOficiais.RH = RiemannHypothesis` (Mathlib) | fiel | PROOF_REQUIRED |
+| w_PNP | `LigacaoPNP.PneNP : classeP ≠ classeNP` (FinTM2, tempo polinomial) | fiel | PROOF_REQUIRED |
+| w_NS | `ClosedMathReal.NSReal` (dado de Schwartz, solução C^∞ global, energia limitada) | fiel a (A); ¬(A) é (C); (B)/(D) periódicos fora | PROOF_REQUIRED |
+| w_YM | `YMOficial.YMClay Corr` (Wightman, não trivial, gap Δ > 0) | paramétrico em `Correspondencia` | WITNESS_REQUIRED (correspondência) |
+| w_BSD | `BSDRefinada.ClayBSDCompleto` (L-série da Mathlib pelo modelo minimal, posto de Mordell–Weil) | fiel | PROOF_REQUIRED |
+| w_Hodge | `HodgeOficial.HodgeOficial C` (H^{2p} singular racional, ciclos da Mathlib) | paramétrico em `ConstrucoesHodge` | WITNESS_REQUIRED (construções) |
+| w_Beal | `Conditional.Beal.BealConjecture` | fiel | PROOF_REQUIRED |
+
+Correção ao pedido anterior: não faltam cinco enunciados. Cinco já são fiéis e estavam no repo. Faltam dois objetos: as construções de Hodge e a correspondência de YM.
+
+## Arquivo terminal (reaproveitado e estendido)
+
+`ATK/TerminalObligationAudit.lean` (do PR #250) agora tem `seteEnunciados`, `FINAL_ROOT_SETE`, `obrigacoes` (os sete w_i nomeados com estado), `nenhuma_fechada`, `cinco_fieis`, `final_root_sete_classico` (o tipo é habitado classicamente, logo o tipo sozinho não certifica nada) e `assembleSete`. Sem `sorry`, sem axioma novo.
+
+## Outros repositórios
+
+- `millennium-hodge-classical` (Lean 4.12): `DeRham.lean`, `Comparison.lean`, `KahlerManifoldsClassical.lean` são marcadores (`True`, estruturas vazias, `exteriorDerivative` constante), com `sorry`/`axiom` em 7 arquivos. Não reaproveitável; o `HodgeOficial` do M-Core é a base.
+- Levantamento colado (90 manifestos Lake): conferido contra `universal/GLOBAL_LAKE_MANIFEST_DISCOVERY.json` no #250. São 23 repositórios (não 24) e 90 caminhos distintos; o próprio arquivo diz "indexed search results, not exhaustive". Estado de cada entrada: BUILD_EVIDENCE_UNVERIFIED.
+
+## Correções feitas nesta rodada
+
+- `ComplementaryBounds.lean` (#250): `pow_eq_zero` não existe nesta Mathlib; trocado por `(pow_eq_zero_iff two_ne_zero).mp`.
+- `build_all_lean.sh` (#250): exclui os 3 módulos que importam grh-lean (regra: só referência).
+- Workflow `terminal-exhaustive-build.yml`: disco, cache com fallback, concorrência, sem `lake clean` por padrão. O Actions do repo está em `startup_failure` em todos os workflows desde 25/11.
+- SD001Geometry: correção já aberta no PR #253.
+
+## O que falta para Hodge e YM terem enunciado fiel
+
+Hodge: (1) X(ℂ) com a topologia clássica a partir da imersão em ℙᴺ, e independência da imersão; (2) formas diferenciais e cohomologia de de Rham em variedades complexas, comparação com a singular; (3) tipo (p,q) e a classe de ciclo. Nenhum dos três existe na Mathlib 56a0058 (há homologia singular; não há de Rham nem analitificação).
+
+YM: o texto do Clay não define "corresponde a Yang–Mills clássico"; a forma fiel possível é fixar a correspondência por axiomas de Osterwalder–Schrader com o funcional de Yang–Mills como limite de escala. É decisão de enunciado, a ser congelada com hash quando escrita.
