@@ -17,3 +17,15 @@ open ATK.EnunciadosOficiais
 #print ATK.HodgeOficial.ConstrucoesHodge
 #print ATK.EnunciadosOficiais.Beal
 #print ATK.Conditional.Beal.BealConjecture
+#print ATK.YMOS.YM_OS
+#print ATK.YMOS.LimiteContinuo
+#print ATK.YMOS.OS1
+#print ATK.YMOS.OS2
+#print ATK.YMOS.OS3
+#print ATK.YMOS.GapEuclidiano
+#print ATK.YMOS.NaoGaussiana
+#print ATK.YMOS.CompactoSimples
+#print ATK.YMOS.densidade
+#print ATK.YMOS.plaqueta
+#print ATK.YMOS.esperanca
+#print ATK.YMOS.schwingerRede

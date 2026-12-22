@@ -186,5 +186,6 @@ import ATK.Veritas
 import ATK.VeritasWheel
 import ATK.YMFidelidade
 import ATK.YMFidelidadeTestemunhas
+import ATK.YMOsterwalderSchrader
 import ATK.YMPhysicalScale
 import ATK.ZeroDeviation

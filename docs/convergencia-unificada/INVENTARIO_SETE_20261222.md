@@ -48,3 +48,11 @@ YM: o texto do Clay não define "corresponde a Yang–Mills clássico"; a forma 
 
 - `ATK/RHCD3Insuficiente.lean`: a sequência `1, 6, 6, 3` tem `cD₃ ≥ 0` em toda janela (mesmo formato de `ObligationChains.janela`) e é log-côncava, mas `1 + 6x + 6x² + 3x³` não tem três raízes reais (discriminante mônico `-17/3`). O primeiro menor de Toeplitz negativo é de ordem 4 (`-216`). Teorema `cd3_nao_suficiente`, gate PASS, axiomas padrão.
 - Leitura: `RH_CD3` é necessário para `RH_TN` e não fecha RH sozinho; qualquer rota por RH.3 precisa de informação de ordem ≥ 4 ou da estrutura específica dos coeficientes de Ξ. Já refutadas antes no repo: uma janela isolada (`XiTP.strict_logconcavity_not_sufficient_three`) e o modelo de comparação de NS (`NSExplosao.explosao_comparacao`).
+
+## YM: correspondência fixada por Osterwalder–Schrader (decisão do titular, 22/12/2026)
+
+- `ATK/YMOsterwalderSchrader.lean`: `YM_OS` = para todo grupo de calibre compacto simples `G ≤ U(N)` (fechado, conexo, não abeliano, sem normal fechado conexo próprio) e a Haar de probabilidade, existe `W` (funções de Schwinger, OS0 no tipo) que é limite contínuo da rede de Wilson com o observável `Oₓ = Σ_{μ<ν}(1 − Re tr U_{μν}/N)`, satisfaz OS1–OS3, é não gaussiana (cumulante de ordem ≥ 3 ≠ 0) e tem lacuna euclidiana `Δ > 0`.
+- Testes no kernel: a família nula satisfaz OS1–OS3 e a lacuna, mas é gaussiana (`nula_gaussiana`); `densidade_um`.
+- Congelado em `registro/ENUNCIADOS_CONGELADOS.json` (12 definições novas; as 17 anteriores com hash inalterado).
+- Ponte OS → Wightman (`YMNucleo`): teorema de reconstrução de Osterwalder–Schrader mais a passagem de `G` à álgebra de Lie; PROOF_REQUIRED, não assumida.
+- `TerminalObligationAudit`: `seteEnunciadosOS`, `FINAL_ROOT_SETE_OS`; w_YM passa a PROOF_REQUIRED com enunciado fiel (`seis_fieis`).

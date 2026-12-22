@@ -1,6 +1,7 @@
 import ATK.FinalRootClayBeal
 import ATK.ParameterCertificate
 import ATK.ConvergenceLedger
+import ATK.YMOsterwalderSchrader
 
 namespace MCore.Terminal
 def TerminalWitness (P : Prop) : Type := PSum P (¬ P)
@@ -39,6 +40,17 @@ abbrev FINAL_ROOT_SETE (C : ATK.HodgeOficial.ConstrucoesHodge)
     (Corr : ATK.EnunciadosOficiais.Correspondencia) : Type :=
   FINAL_ROOT_CLASSICAL (seteEnunciados C Corr)
 
+/-- Os sete enunciados com YM na forma de Osterwalder–Schrader (`ATK.YMOS.YM_OS`), decisão de
+enunciado do titular em 22/12/2026. -/
+def seteEnunciadosOS (C : ATK.HodgeOficial.ConstrucoesHodge) : Fin 7 → Prop :=
+  ![ATK.EnunciadosOficiais.RH, ATK.EnunciadosOficiais.PNP, ATK.EnunciadosOficiais.NS,
+    ATK.YMOS.YM_OS, ATK.EnunciadosOficiais.BSD,
+    ATK.EnunciadosOficiais.Hodge C, ATK.EnunciadosOficiais.Beal]
+
+/-- O alvo clássico com YM na forma OS. -/
+abbrev FINAL_ROOT_SETE_OS (C : ATK.HodgeOficial.ConstrucoesHodge) : Type :=
+  FINAL_ROOT_CLASSICAL (seteEnunciadosOS C)
+
 /-- Uma obrigação terminal: nome do `w_i`, estado, se o enunciado é fiel sem dados externos,
 e o que falta antes do `w_i`. -/
 structure ObrigacaoTerminal where
@@ -54,8 +66,9 @@ def obrigacoes : Fin 7 → ObrigacaoTerminal :=
     ⟨"w_PNP", PROOF_REQUIRED, true, ["separação classeP ≠ classeNP ou igualdade"]⟩,
     ⟨"w_NS", PROOF_REQUIRED, true,
       ["enunciado (A) do Clay; ¬(A) é (C); (B)/(D) periódicos fora deste alvo"]⟩,
-    ⟨"w_YM", WITNESS_REQUIRED, false,
-      ["Correspondencia genuína (QFT de Yang–Mills em ℝ⁴)", "existência e gap de massa"]⟩,
+    ⟨"w_YM", PROOF_REQUIRED, true,
+      ["YM_OS: limite contínuo de Wilson, OS0–OS3, não gaussiana, lacuna euclidiana Δ > 0",
+       "ponte OS → Wightman (YMNucleo) PROOF_REQUIRED"]⟩,
     ⟨"w_BSD", PROOF_REQUIRED, true, ["posto (Clay) e fórmula refinada"]⟩,
     ⟨"w_Hodge", WITNESS_REQUIRED, false,
       ["analitificação X(ℂ)", "decomposição de Hodge", "classe de ciclo"]⟩,
@@ -65,8 +78,9 @@ def obrigacoes : Fin 7 → ObrigacaoTerminal :=
 theorem nenhuma_fechada : ∀ i, (obrigacoes i).estado ≠ ATK.ConvergenceLedger.ObState.CLOSED_MATH := by
   decide
 
-/-- Exatamente cinco enunciados são fiéis sem dados externos (RH, PNP, NS, BSD, Beal). -/
-theorem cinco_fieis : (List.finRange 7).countP (fun i => (obrigacoes i).enunciadoFiel) = 5 := by
+/-- Seis enunciados são fiéis sem dados externos (RH, PNP, NS, YM na forma OS, BSD, Beal);
+Hodge ainda depende das construções. -/
+theorem seis_fieis : (List.finRange 7).countP (fun i => (obrigacoes i).enunciadoFiel) = 6 := by
   decide
 
 open Classical in
@@ -94,7 +108,7 @@ def assembleSete (C : ATK.HodgeOficial.ConstrucoesHodge)
 #print axioms assemble
 #print axioms assembleSete
 #print axioms nenhuma_fechada
-#print axioms cinco_fieis
+#print axioms seis_fieis
 #print axioms final_root_sete_classico
 #print axioms ATK.FinalRootClayBeal.fecha
 end MCore.Terminal
