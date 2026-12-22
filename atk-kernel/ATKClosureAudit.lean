@@ -30,3 +30,5 @@ import ATK.MordellWeilGeral
 import ATK.NSCriterio
 
 import ATK.LogMajorantFinalProducer
+
+import ATK.QuantitativeClosure
