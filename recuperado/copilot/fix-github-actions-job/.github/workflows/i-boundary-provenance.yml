@@ -1,0 +1,36 @@
+name: I Boundary Provenance
+
+on:
+  push:
+    branches: [formal/i-boundary-provenance]
+    paths:
+      - 'lean/MCore/IBoundaryProvenance.lean'
+      - 'lean/MCore/BSDLogicOpenMath.lean'
+      - '.github/workflows/i-boundary-provenance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865 # v1.6.1
+        with:
+          auto-config: true
+          build: false
+          test: false
+      - name: Reject proof escapes
+        run: |
+          set -euo pipefail
+          FILES='lean/MCore/IBoundaryProvenance.lean lean/MCore/BSDLogicOpenMath.lean'
+          if grep -nE '^[[:space:]]*(sorry|admit|axiom|axiomatization)([[:space:]]|$)' $FILES; then
+            exit 1
+          fi
+      - name: Kernel check
+        run: |
+          lake env lean lean/MCore/IBoundaryProvenance.lean
+          lake env lean lean/MCore/BSDLogicOpenMath.lean
