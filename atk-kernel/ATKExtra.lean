@@ -15,6 +15,7 @@ import ATK.BSDRankUnconditionalBridge
 import ATK.BSDUniversalCoefficientBound
 import ATK.BealCaixasReflexao
 import ATK.BealCrossSieve
+import ATK.BealUniforme
 import ATK.CertificateCompatibility
 import ATK.CertificateIntegration
 import ATK.CertifiedPromotion

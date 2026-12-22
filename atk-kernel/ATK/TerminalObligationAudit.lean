@@ -2,6 +2,12 @@ import ATK.FinalRootClayBeal
 import ATK.ParameterCertificate
 import ATK.ConvergenceLedger
 import ATK.YMOsterwalderSchrader
+import ATK.HodgeAnalitico
+import ATK.BealUniforme
+import ATK.BealCaixasReflexao
+import ATK.ElosFortalecidos
+import ATK.JanelasOrdemK
+import ATK.RHCD3Insuficiente
 
 namespace MCore.Terminal
 def TerminalWitness (P : Prop) : Type := PSum P (¬ P)
@@ -62,7 +68,9 @@ structure ObrigacaoTerminal where
 open ATK.ConvergenceLedger.ObState in
 /-- Registro das sete obrigações (inventário de 22/12/2026). -/
 def obrigacoes : Fin 7 → ObrigacaoTerminal :=
-  ![⟨"w_RH", PROOF_REQUIRED, true, ["prova de RiemannHypothesis ou zero fora da linha"]⟩,
+  ![⟨"w_RH", PROOF_REQUIRED, true,
+      ["prova de RiemannHypothesis ou zero fora da linha",
+       "RH.1 TN; RH.2 precisa de gênero (sem gênero refutado); RH.3 só ordem 3 refutado; RH.4 finito refutado"]⟩,
     ⟨"w_PNP", PROOF_REQUIRED, true, ["separação classeP ≠ classeNP ou igualdade"]⟩,
     ⟨"w_NS", PROOF_REQUIRED, true,
       ["enunciado (A) do Clay; ¬(A) é (C); (B)/(D) periódicos fora deste alvo"]⟩,
@@ -71,8 +79,11 @@ def obrigacoes : Fin 7 → ObrigacaoTerminal :=
        "ponte OS → Wightman (YMNucleo) PROOF_REQUIRED"]⟩,
     ⟨"w_BSD", PROOF_REQUIRED, true, ["posto (Clay) e fórmula refinada"]⟩,
     ⟨"w_Hodge", WITNESS_REQUIRED, false,
-      ["analitificação X(ℂ)", "decomposição de Hodge", "classe de ciclo"]⟩,
-    ⟨"w_Beal", PROOF_REQUIRED, true, ["lei uniforme sobre as caixas ou contraexemplo"]⟩]
+      ["X(ℂ) construído a partir do ideal (HodgeAnalitico); falta ponte esquema ↔ ideal",
+       "de Rham e decomposição de Hodge", "classe de ciclo"]⟩,
+    ⟨"w_Beal", PROOF_REQUIRED, true,
+      ["lei uniforme fechada para 3 ∣ mdc ou 4 ∣ mdc dos expoentes (BealUniforme)",
+       "caixa 10 no kernel; falta o resto dos expoentes ou contraexemplo"]⟩]
 
 /-- Nenhuma obrigação está fechada: nenhum estado é `CLOSED_MATH`. -/
 theorem nenhuma_fechada : ∀ i, (obrigacoes i).estado ≠ ATK.ConvergenceLedger.ObState.CLOSED_MATH := by

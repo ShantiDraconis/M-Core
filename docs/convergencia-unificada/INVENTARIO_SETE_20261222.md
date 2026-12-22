@@ -76,3 +76,12 @@ YM: o texto do Clay não define "corresponde a Yang–Mills clássico"; a forma 
 - `ATK/JanelasOrdemK.lean` (gate PASS): janelas `k×k` contíguas como menores de `toep aXi`; `tn_janelaK` (RH.1 ⇒ todas ≥ 0), `nao_rh_de_janelaK` (com RH.2, uma negativa refuta RH), elo `RH_CDk k`.
 - Observado (CONVERGING): `numerics/xi_janelas_ordem4_6.json`, janelas de ordem 4, 5 e 6 positivas em n = 0–40 (dps 80); 3000 menores gerais de ordem 4 (índices < 24) sem negativo.
 - Sem prova no kernel da positividade para todo n: exige cotas certificadas dos coeficientes de Ξ (integrais), não disponíveis.
+
+## Beal.1: lei uniforme parcial
+
+- `ATK/BealUniforme.lean` (gate PASS): para **todas as bases**, Beal vale (sem solução) quando `3` ou `4` divide os três expoentes (`beal_familia`), via `fermatLastTheoremThree` e `fermatLastTheoremFour` da Mathlib. Lema geral `sem_solucao_de_flt`.
+- Falta: ternos cujo mdc não é múltiplo de 3 nem de 4, como `(3,3,4)`, `(3,4,5)`, `(5,5,5)`. Elo continua PROOF_REQUIRED.
+
+## Estado dos w_i (TerminalObligationAudit, 22/12)
+
+RH, PNP, NS, YM (forma OS), BSD, Beal: PROOF_REQUIRED com enunciado fiel. Hodge: WITNESS_REQUIRED (X(ℂ) construído; de Rham e classe de ciclo faltam). `nenhuma_fechada`, `seis_fieis`. FINAL_ROOT_CLASSICAL 0/7.
