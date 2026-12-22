@@ -69,6 +69,7 @@ import ATK.GeneratingLaws.LRQ
 import ATK.GeneratingLaws.Operations
 import ATK.GeneratingLaws.Operators
 import ATK.GeneratingLaws.ResidualWitnesses
+import ATK.HodgeAnalitico
 import ATK.Integrated.Closure
 import ATK.Integrated.Connections
 import ATK.Integrated.Foundations

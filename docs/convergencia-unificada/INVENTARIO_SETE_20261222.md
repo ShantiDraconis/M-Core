@@ -56,3 +56,9 @@ YM: o texto do Clay não define "corresponde a Yang–Mills clássico"; a forma 
 - Congelado em `registro/ENUNCIADOS_CONGELADOS.json` (12 definições novas; as 17 anteriores com hash inalterado).
 - Ponte OS → Wightman (`YMNucleo`): teorema de reconstrução de Osterwalder–Schrader mais a passagem de `G` à álgebra de Lie; PROOF_REQUIRED, não assumida.
 - `TerminalObligationAudit`: `seteEnunciadosOS`, `FINAL_ROOT_SETE_OS`; w_YM passa a PROOF_REQUIRED com enunciado fiel (`seis_fieis`).
+
+## Hodge, objeto 1: X(ℂ) com a topologia clássica
+
+- `ATK/HodgeAnalitico.lean`: `PN N = ℙᴺ(ℂ)` com a topologia quociente de `ℂ^{N+1} ∖ 0`; `Zeros I` (zeros dos homogêneos de `I`, independentes do representante: `eval_smul_homog`, `mem_zeros_mk`); `XC I : TopCat`. Teoremas: `isClosed_zeros`, `compactSpace_PN`, `compactSpace_XC`. Gate PASS.
+- Falta neste objeto: Hausdorff de `ℙᴺ(ℂ)` (ação própria de `ℂˣ`) e a ponte com o esquema (imersão fechada em `Proj` ↔ ideal homogêneo), ausente da Mathlib.
+- Objetos 2 e 3 (de Rham em `X(ℂ)` com comparação com a singular; classe de ciclo) exigem estrutura de variedade complexa em `ℙᴺ(ℂ)` e formas diferenciais em variedades, também ausentes. Não iniciados nesta rodada.
