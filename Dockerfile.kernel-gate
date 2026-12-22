@@ -1,0 +1,12 @@
+# Kernel gate for the current atk-kernel pin (Lean v4.35.0, Mathlib 56a00585, GRH 72fead10).
+# Railway: point the service at this branch and set the Dockerfile path to Dockerfile.kernel-gate.
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates git build-essential python3 zstd \
+    && rm -rf /var/lib/apt/lists/*
+ENV ELAN_HOME=/opt/elan
+ENV PATH=/opt/elan/bin:$PATH
+RUN curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan.sh \
+    && sh /tmp/elan.sh -y --default-toolchain none
+WORKDIR /app
+COPY . .
+CMD ["sh", "atk-kernel/scripts/kernel_gate.sh"]
