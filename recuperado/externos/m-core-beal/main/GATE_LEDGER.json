@@ -1,0 +1,39 @@
+{
+  "schema": "ATK_GATE_LEDGER_V2",
+  "repo": "m-core-beal",
+  "queue": "BEAL",
+  "hard_composite_remaining": 2,
+  "hard_atomic_remaining": 2,
+  "current_gate": "B01",
+  "current_head": "51de3aa044ac45da1e15f26557446d6a60af6d96",
+  "canonical_hard_base": {
+    "state": "GREEN_FROZEN_REUSED",
+    "branch": "frozen/b01-conductor-level-interface-green-b6667e63",
+    "sha": "b6667e63a2c28c32cee0ab17714f9d772a0b4768",
+    "certified_scope": "conductor/level bookkeeping interface on top of the genuine multiplicative-reduction prefix"
+  },
+  "state_ci": "GREEN_PREFIX_REUSED",
+  "state_math": "OPEN_MATH",
+  "next": "construct GCDLowerBoundProducer directly: ∀ d : BealData, 1 < gcd(d.a, gcd(d.b,d.c)); do not reopen CommonPrime/CommonDivisor wrappers or conductor routes unless they prove this scalar target",
+  "progress_metric": "FROZEN_HARD/TOTAL_HARD",
+  "tests_are_progress_metric": false,
+  "frozen_prefix_decrements_hard": false,
+  "direct_producer": {
+    "state": "GREEN_FROZEN_TYPED_OPEN_MATH",
+    "branch": "frozen/gcd-lower-bound-producer-green-d6fe130c",
+    "sha": "d6fe130c44ef91e0f8ceb6b15a6548f186e381fd",
+    "theorem": "bealConjecture_iff_gcdLowerBoundProducer",
+    "target": "GCDLowerBoundProducer := ∀ d : BealData, 1 < Nat.gcd d.a (Nat.gcd d.b d.c)",
+    "equivalent_chain": [
+      "GCDLowerBoundProducer",
+      "CommonDivisorProducer",
+      "BealConjecture"
+    ],
+    "ci_runs": [
+      36493742792,
+      36493742928
+    ],
+    "ci_conclusion": "SUCCESS",
+    "inhabitant_state": "OPEN_MATH"
+  }
+}
