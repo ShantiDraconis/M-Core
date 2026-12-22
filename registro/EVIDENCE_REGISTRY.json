@@ -359,8 +359,139 @@
     50
    ],
    "id_original_no_pr": "E11"
+  },
+  {
+   "id": "E14",
+   "o_que": "pontes mordellWeil e nsB3 no pin atual",
+   "teoremas": {
+    "ATK.MordellWeilGeral.mordellWeil": "ATK.LigacaoBSD.MordellWeil",
+    "ATK.NSCriterio.criterio": "ATK.Termos.NS.ponteB3 ATK.LigacaoNS.modeloNS"
+   },
+   "commit": "976198e0b42d1e9ec7c6fb1fb364dc777adfdc53",
+   "implantacao": "184dfd06-fc23-43ab-b563-a34daf97b3d3",
+   "certificado": "docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json",
+   "verificacao": "KERNEL_GATE_EXIT=0; tipo exato afirmado em gate/BridgeTargets.lean; #print axioms por teorema",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "sources_sha256": "eecbdd8d6f8a88de713d3c393b0bbef28a1a2ab6e59c685635f1fddfba69cc52",
+   "pins": {
+    "lakefile.toml": "c353042a943403e217b3b8ef935b38f6a95176c903f56eb3b23ac0bad14967af",
+    "lake-manifest.json": "e483ded8f615ab603fef064576301a4db0aeaec822e0bc7b55cf861cbb712bab",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+   },
+   "reproduzir": "TARGET_SHA=976198e0b42d1e9ec7c6fb1fb364dc777adfdc53 GATE_MODE=selftest,bridges bash atk-kernel/gate/run_targets.sh",
+   "vale_para_main_2026-12-22": "sim: fecho de imports idêntico (12 e 20 módulos); lakefile.toml só ganhou [[lean_lib]] opcionais",
+   "estado": "VERIFIED",
+   "vetor": [
+    100,
+    0,
+    0,
+    0
+   ],
+   "origem": "sessão Claude: atk-kernel/gate/run_targets.sh no Railway (verificação reproduzível por SHA)"
+  },
+  {
+   "id": "E15",
+   "o_que": "RH importado, mordellWeil e nsB3 numa só execução",
+   "teoremas": {
+    "riemannHypothesis": "RiemannHypothesis",
+    "ATK.Terminal.RH.produtor_vazio": "ATK.Termos.RH.produtor",
+    "ATK.MordellWeilGeral.mordellWeil": "ATK.LigacaoBSD.MordellWeil",
+    "ATK.NSCriterio.criterio": "ATK.Termos.NS.ponteB3 ATK.LigacaoNS.modeloNS"
+   },
+   "commit": "976198e0b42d1e9ec7c6fb1fb364dc777adfdc53",
+   "implantacao": "fd533976-9eb3-48f0-83a3-76af4e5cfa49",
+   "certificado": "docs/FINAL_ROOT_CERTIFICATES_RH_025.json",
+   "verificacao": "KERNEL_GATE_EXIT=0 em 2026-12-13T06:18Z; 9.924 jobs (GRH Main, subDir grh); tipos exatos em gate/MinimalTargets.lean",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "sources_sha256": "eecbdd8d6f8a88de713d3c393b0bbef28a1a2ab6e59c685635f1fddfba69cc52",
+   "pins": {
+    "lakefile.toml": "c353042a943403e217b3b8ef935b38f6a95176c903f56eb3b23ac0bad14967af",
+    "lake-manifest.json": "e483ded8f615ab603fef064576301a4db0aeaec822e0bc7b55cf861cbb712bab",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+   },
+   "reproduzir": "TARGET_SHA=976198e0b42d1e9ec7c6fb1fb364dc777adfdc53 GATE_MODE=selftest,minimal bash atk-kernel/gate/run_targets.sh",
+   "externa": true,
+   "nota": "riemannHypothesis vem de lsernau/grh-lean@72fead1: pela DC-004 não fecha a linha RH (rh fica OPEN_MATH); registrado como referência",
+   "vale_para_main_2026-12-22": "parcial: MordellWeilGeral e NSCriterio sim; Terminal.RH não (6 módulos do fecho mudaram em 22/12)",
+   "estado": "VERIFIED",
+   "vetor": [
+    100,
+    0,
+    0,
+    0
+   ],
+   "origem": "sessão Claude: atk-kernel/gate/run_targets.sh no Railway (verificação reproduzível por SHA)"
+  },
+  {
+   "id": "E16",
+   "o_que": "critério de fidelidade de Yang–Mills FielL5 e feixe dos dez livros",
+   "teoremas": {
+    "ATK.YMFidelidade.nucleo_de_fiel": "FielL5 Y → OSReconstruction Y → ConstructiveYM4D Y → YMNucleo",
+    "ATK.YMFidelidade.fiel_vacuo_iff": "FielL5 modeloVacuo ↔ YMNucleo",
+    "ATK.YMFidelidade.livros_ym_no_vacuo": "LRQ modeloVacuo ∧ LELE modeloVacuo",
+    "ATK.YMFidelidade.nucleo_de_testemunhas": "TestemunhasFieis H Y → YMNucleo",
+    "ATK.YMFidelidade.raiz_de_testemunhas_fieis": "TestemunhasFieis H Y → RH.produtor → Raiz ∧ YMNucleo"
+   },
+   "commit": "927b1dbe07cbdea4b8a039f54899d1fedc120d36",
+   "implantacao": "6705ffd1-3527-4d71-b42c-73089f3f26ec",
+   "certificado": "docs/FINAL_ROOT_CERTIFICATES_FIDELITY_022.json",
+   "verificacao": "KERNEL_GATE_EXIT=0; 3.286 + 9.153 jobs",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "sources_sha256": "9f0c6a02e4ef6374bbcf1485aa4b468031f86a0602054508dc163fa225feb8a1",
+   "reproduzir": "TARGET_SHA=927b1dbe07cbdea4b8a039f54899d1fedc120d36 GATE_MODE=selftest,fidelity bash atk-kernel/gate/run_targets.sh",
+   "vale_para_main_2026-12-22": "YMFidelidade sim (importa só YMOficial e F1YM); feixe não (7 módulos do fecho mudaram)",
+   "estado": "VERIFIED",
+   "vetor": [
+    100,
+    0,
+    0,
+    0
+   ],
+   "natureza": "especificação, não obrigação",
+   "origem": "sessão Claude: atk-kernel/gate/run_targets.sh no Railway (verificação reproduzível por SHA)"
+  },
+  {
+   "id": "E17",
+   "o_que": "especificação FINAL_ROOT_CLAY_BEAL",
+   "teoremas": {
+    "ATK.FinalRootClayBeal.fecha": "RH.produtor → ObrigacoesNovas C → TeoremasConhecidos C → FINAL_ROOT_CLAY_BEAL C",
+    "ATK.FinalRootClayBeal.de_sete": "EnunciadosOficiais.Sete C Corr → FINAL_ROOT_CLAY_BEAL C"
+   },
+   "commit": "b2380dba8d875e4683b8c8ce141ce6ffdcdaa09a",
+   "implantacao": "fc10d97a-91d0-4793-be82-7c477080d629",
+   "certificado": "docs/FINAL_ROOT_CERTIFICATES_CLAY_BEAL_022.json",
+   "verificacao": "KERNEL_GATE_EXIT=0; 4.671 jobs; enunciado do alvo afirmado por Iff.rfl em gate/ClayBealTargets.lean",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "sources_sha256": "1b55504be1936503b2818b328f032114dd2e26f8fe294972999309e47b81c8f4",
+   "reproduzir": "TARGET_SHA=b2380dba8d875e4683b8c8ce141ce6ffdcdaa09a GATE_MODE=selftest,claybeal bash atk-kernel/gate/run_targets.sh",
+   "vale_para_main_2026-12-22": "não automaticamente: 7 módulos do fecho mudaram em 22/12",
+   "estado": "VERIFIED",
+   "vetor": [
+    100,
+    0,
+    0,
+    0
+   ],
+   "natureza": "especificação, não obrigação",
+   "origem": "sessão Claude: atk-kernel/gate/run_targets.sh no Railway (verificação reproduzível por SHA)"
   }
  ],
- "atualizado": "2026-12-21T20:40Z",
+ "atualizado": "2026-12-22T10:30Z",
  "regra": "só entra o que tem verificação reproduzível; consenso entre IAs não é evidência"
 }
