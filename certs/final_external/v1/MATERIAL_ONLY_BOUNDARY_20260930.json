@@ -1,0 +1,115 @@
+{
+  "schema": "mcore.material-only-boundary.v1",
+  "date": "2026-09-30",
+  "policy": "WIRING_IS_NOT_OPEN_MATH",
+  "source_branch": "atk/material-only-final-root-20260930",
+  "global": {
+    "material_open_count": 7,
+    "mechanical_open_count": 1,
+    "final_proof": "0/7",
+    "rule": "A lane receives FINAL_PROOF credit only when its material producer is genuinely inhabited and the existing downstream consumer is kernel checked. Mechanical assembly never increments OPEN_MATH."
+  },
+  "material_producers": {
+    "RIEMANN": {
+      "target": "FiniteSpanApproximatesChi concreteGeneratorFamily",
+      "equivalent": [
+        "DNLimit = 0",
+        "DNToZero"
+      ],
+      "state": "OPEN_MATH"
+    },
+    "BEAL": {
+      "target": "GCDLowerBoundProducer := ∀ d : BealData, 1 < Nat.gcd d.a (Nat.gcd d.b d.c)",
+      "state": "OPEN_MATH"
+    },
+    "P_VS_NP": {
+      "target": "G21Pointwise",
+      "equivalent": [
+        "P02Target",
+        "Nonempty (FailureGenerator (SATBits circuitBitEncoding))",
+        "SAT ∉ P"
+      ],
+      "state": "OPEN_MATH"
+    },
+    "NAVIER_STOKES": {
+      "target": "ActualNSToSignedGainCore from genuine flow-derived EnstrophyData",
+      "state": "OPEN_MATH"
+    },
+    "HODGE": {
+      "target": "genuine geometry binding + ConcreteAlgebraicityPayload",
+      "equivalent": [
+        "TrivialQbarR2Payload on intended nondegenerate geometry"
+      ],
+      "state": "OPEN_MATH"
+    },
+    "BSD": {
+      "target": "genuine EllipticCurveQ binding + universal rank equality + refined leading-coefficient identity",
+      "state": "OPEN_MATH"
+    },
+    "YANG_MILLS": {
+      "target": "genuine 4D physical-model binding + Nonempty (B60ConcretePhysicalAdapter C F D H G O)",
+      "state": "OPEN_MATH"
+    }
+  },
+  "p_vs_np_mechanical_closure": {
+    "class": "MECHANICAL_PENDING_NOT_OPEN_MATH",
+    "exact_min_cut": "P01VerifierPhase P01WitnessPrepGlobal.prepPhase.layout",
+    "structurally_closed": [
+      "P01WitnessPrepGlobal.prepPhase",
+      "P01IntegratedAssembly.p01_of_verifier: P01VerifierPhase prepPhase.layout -> P01ConstructionGap"
+    ],
+    "candidate_not_promoted": {
+      "branch": "atk/p01-raw-mincut-20260930",
+      "workflow_run": 36784079760,
+      "state": "RED_BASE_INTEGRITY",
+      "reason": [
+        "clean build missing CanonicalSATSlotParserSpec.lean required by P01RawSourceSplit",
+        "P01ExactBoundedCircuitProducer has unresolved helper identifiers/type/budget goals",
+        "input_exact_bounded_certificate footprint reported sorryAx"
+      ]
+    },
+    "remaining": [
+      "construct one kernel-clean P01VerifierPhase prepPhase.layout from a self-contained verifier source",
+      "then apply p01_of_verifier; no further integration/wiring theorem is required"
+    ],
+    "endpoint": "P01ConstructionGap",
+    "structural_mincut_certificate": {
+      "repository": "ShantiDraconis/m-core-p-vs-np",
+      "branch": "atk/p01-verifier-phase-mincut-clean-20260930",
+      "source_sha": "c51a35617f6b94ed42d626c50e68ab08e7f6c393",
+      "theorem": "MCore.Real.P01VerifierPhaseMinCutStructural.p01ConstructionGap_of_verifierPhase",
+      "run": 36785624773,
+      "state": "GREEN_KERNEL_AXIOM_AUDITED"
+    }
+  },
+  "p_vs_np_final_external": {
+    "material_blockers": [
+      "G21Pointwise"
+    ],
+    "mechanical_blockers": [
+      "P01VerifierPhase prepPhase.layout"
+    ],
+    "wiring_closed": [
+      "G2.2 wiring",
+      "G3 normalized external contract",
+      "FinalExternal integration",
+      "FinalExternalTwoGap reduction"
+    ],
+    "closure_chain": "kernel-clean P01VerifierPhase prepPhase.layout -> P01ConstructionGap; together with G21Pointwise -> existing FinalExternal consumer -> FINAL_ROOT_MATH",
+    "final_root_math": null,
+    "final_root": null,
+    "final_external_issued": false
+  },
+  "issuance": {
+    "after_math_and_mechanical": [
+      "kernel and axiom audit exact terminal proof",
+      "refresh provenance and SHA256SUMS",
+      "set human review authority/quorum/evidence policy",
+      "set production app/crypto/hardware release metadata",
+      "compute FINAL_ROOT",
+      "freeze final package",
+      "set FINAL_EXTERNAL_ISSUED=true"
+    ],
+    "rule": "FINAL_ROOT and FINAL_EXTERNAL_ISSUED remain null/false until both material and mechanical blockers plus release gates close."
+  }
+}
