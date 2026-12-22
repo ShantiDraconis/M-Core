@@ -139,6 +139,7 @@ import ATK.ProducerPropagation
 import ATK.ProofTermRegistry
 import ATK.R01TerminalAudit
 import ATK.RHCaptureAlgebra
+import ATK.RHCD3Insuficiente
 import ATK.RHEnergyAlgebra
 import ATK.RHExternalBridge
 import ATK.RHThresholdGain

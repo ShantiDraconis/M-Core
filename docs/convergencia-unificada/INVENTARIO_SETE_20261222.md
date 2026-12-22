@@ -43,3 +43,8 @@ YM: o texto do Clay não define "corresponde a Yang–Mills clássico"; a forma 
 
 - `ATK/BealCaixasReflexao.lean`: verificador booleano `chk B` com prova de correção `chk_correto`; `caixa10 : bealCaixa 10` (bases e expoentes ≤ 10), axiomas padrão. Antes: `caixa4`.
 - Tentativas que falharam: `decide +kernel` direto sobre `caixaDec 8` estoura a memória do ambiente; por reflexão, `B = 14` também estoura. O elo continua PROOF_REQUIRED: caixas finitas não dão a lei uniforme.
+
+## Elo RH.3: variante fortalecida refutada
+
+- `ATK/RHCD3Insuficiente.lean`: a sequência `1, 6, 6, 3` tem `cD₃ ≥ 0` em toda janela (mesmo formato de `ObligationChains.janela`) e é log-côncava, mas `1 + 6x + 6x² + 3x³` não tem três raízes reais (discriminante mônico `-17/3`). O primeiro menor de Toeplitz negativo é de ordem 4 (`-216`). Teorema `cd3_nao_suficiente`, gate PASS, axiomas padrão.
+- Leitura: `RH_CD3` é necessário para `RH_TN` e não fecha RH sozinho; qualquer rota por RH.3 precisa de informação de ordem ≥ 4 ou da estrutura específica dos coeficientes de Ξ. Já refutadas antes no repo: uma janela isolada (`XiTP.strict_logconcavity_not_sufficient_three`) e o modelo de comparação de NS (`NSExplosao.explosao_comparacao`).
