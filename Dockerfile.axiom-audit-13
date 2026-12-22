@@ -1,0 +1,10 @@
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends bash curl ca-certificates git zstd build-essential python3 && rm -rf /var/lib/apt/lists/*
+ENV ELAN_HOME=/opt/elan
+ENV PATH=/opt/elan/bin:$PATH
+WORKDIR /src
+COPY atk-kernel/lean-toolchain /tmp/kernel-toolchain
+RUN curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan.sh && sh /tmp/elan.sh -y --default-toolchain none && elan toolchain install "$(cat /tmp/kernel-toolchain)"
+COPY atk-kernel /src/atk-kernel
+WORKDIR /src/atk-kernel
+CMD ["bash", "/src/atk-kernel/axiom-audit-13.sh"]
