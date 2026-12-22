@@ -8,6 +8,9 @@ def stop(*args):
     STOP=True
 signal.signal(signal.SIGTERM,stop)
 signal.signal(signal.SIGINT,stop)
+class CycleTimeout(Exception): pass
+def timeout(*args): raise CycleTimeout("cycle deadline")
+signal.signal(signal.SIGALRM,timeout)
 def stopped():
     return STOP or os.getenv("STOP_AUTONOMY")=="1" or (state/"STOP_AUTONOMY").exists()
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -43,6 +46,7 @@ def cycle():
     if len(w["encoder"])!=8 or any(len(r)!=64 for r in w["encoder"]) or len(w["decoder"])!=64 or any(len(r)!=8 for r in w["decoder"]): raise ValueError("model shape")
     if not all(math.isfinite(x) for m in w.values() for r in m for x in r): raise ValueError("nonfinite weight")
     tool=sha((ROOT/"atk-kernel/lean-toolchain").read_bytes())
+    manifest=sha((ROOT/"atk-kernel/lake-manifest.json").read_bytes())
     changed=0
     for src in model["sources"]:
         if stopped(): break
@@ -50,19 +54,25 @@ def cycle():
         if p.parent!=U: raise ValueError("source outside allowlist")
         raw=p.read_bytes(); obj=json.loads(raw)
         if not isinstance(obj,dict): raise ValueError("invalid schema")
-        key=sha(json.dumps([1,src["path"],sha(raw),sha(modelraw),tool,sha(Path(__file__).read_bytes())],separators=(",",":")).encode())
-        if db.execute("SELECT 1 FROM snapshots WHERE key=?",(key,)).fetchone(): continue
+        key=sha(json.dumps([1,src["path"],sha(raw),sha(modelraw),tool,manifest,sha(Path(__file__).read_bytes())],separators=(",",":")).encode())
+        if db.execute("SELECT 1 FROM snapshots WHERE key=?",(key,)).fetchone():
+            emit("CACHE_HIT",key=key,source=src["path"]); continue
         rows=[]
         for k,v in obj.items():
             for i,r in enumerate(v if isinstance(v,list) else [v]):
+                if stopped(): return
                 z,e=project(feature(r),w); rows.append((key,k+"/"+str(i),json.dumps(z),e))
         err=sum(r[3] for r in rows)/max(1,len(rows))
-        metrics={"reconstruction_error":err,"records":len(rows),"drift":"NOT_MEASURED","formal_verdict":"NOT_EVALUATED","quarantine":err>model["loss_after"][1]}
+        prev=db.execute("SELECT key FROM snapshots WHERE source=? AND model_sha256=? ORDER BY rowid DESC LIMIT 1",(src["path"],sha(modelraw))).fetchone()
+        old={k:json.loads(z) for k,z in db.execute("SELECT record_id,latent FROM embeddings WHERE key=?",prev)} if prev else {}
+        distances=[sum((a-b)**2 for a,b in zip(json.loads(z),old[k])) for _,k,z,_ in rows if k in old]
+        drift=math.sqrt(sum(distances)/len(distances)) if distances else None
+        metrics={"manifest_sha256":manifest,"reconstruction_error":err,"records":len(rows),"drift":drift,"drift_matched_records":len(distances),"formal_verdict":"NOT_EVALUATED","quarantine":err>model["loss_after"][1]}
         with db:
             db.execute("INSERT INTO snapshots(key,source,input_sha256,model_sha256,schema_version,toolchain_hash,metrics) VALUES(?,?,?,?,?,?,?)",(key,src["path"],sha(raw),sha(modelraw),1,tool,json.dumps(metrics)))
             db.executemany("INSERT INTO embeddings VALUES(?,?,?,?)",rows)
         changed+=1
-        emit("INDEXED",source=src["path"],**metrics)
+        emit("INDEXED",source=src["path"],key=key,input_sha256=sha(raw),committed=True,**metrics)
     emit("DELTA",changed=changed)
 try:
     for _ in range(60):
@@ -70,10 +80,12 @@ try:
         try:
             signal.alarm(30)
             cycle()
+        except CycleTimeout as e:
+            emit("TIMEOUT",reason=str(e)); raise SystemExit(3)
         except (OSError,sqlite3.Error) as e:
-            emit("INFRA_FAULT",reason=str(e)); break
+            emit("INFRA_FAULT",reason=str(e)); raise SystemExit(2)
         except (ValueError,KeyError,TypeError) as e:
-            emit("QUARANTINE",reason=str(e)); break
+            emit("QUARANTINE",reason=str(e)); raise SystemExit(4)
         finally: signal.alarm(0)
         if os.getenv("RUN_ONCE")=="1": break
         for _ in range(60):
