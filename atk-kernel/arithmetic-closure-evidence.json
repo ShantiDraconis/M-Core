@@ -1,0 +1,88 @@
+{
+  "schema": "arithmetic-closure-v1",
+  "source_commit": "4ad4ba2989642a792cce682e5c27c82bc4c6c90c",
+  "integration_commit": "97a665b8dc219206e25e4d77820b74fb931dc267",
+  "runtime_commit": "9dfebd08ce36c9c174c705e803cfcf35518d3806",
+  "kernel": "PENDING",
+  "declarations": [
+    {
+      "name": "ATK.ArithmeticClosure.scale_comp",
+      "state": "SOURCE_PUBLISHED_KERNEL_PENDING"
+    },
+    {
+      "name": "ATK.ArithmeticClosure.residue_period",
+      "state": "SOURCE_PUBLISHED_KERNEL_PENDING"
+    },
+    {
+      "name": "ATK.ArithmeticClosure.tail_uniqueness",
+      "state": "SOURCE_PUBLISHED_KERNEL_PENDING"
+    },
+    {
+      "name": "ATK.ArithmeticClosure.finite_weight",
+      "state": "SOURCE_PUBLISHED_KERNEL_PENDING"
+    }
+  ],
+  "analytic_results": [
+    {
+      "name": "dilation",
+      "statement": "T_k f(n)=f(floor(n/k)), f(0)=0; ||T_k f||²=||f||²/k",
+      "proof": "Group indices kj through k(j+1)-1 and telescope weights.",
+      "state": "ANALYTIC_ONLY"
+    },
+    {
+      "name": "adjoint",
+      "statement": "T_k* h(j)=j(j+1) sum_{n=kj}^{k(j+1)-1} h(n)/(n(n+1))",
+      "proof": "Group terms in weighted inner product.",
+      "state": "ANALYTIC_ONLY"
+    },
+    {
+      "name": "regular_witness_exclusion",
+      "statement": "If all residue moments vanish and sum n log(n+1)|a_n| is finite, then a=0.",
+      "proof": "Dominated convergence gives first moment zero; floor moments vanish, then absolute Mobius inversion of tail sums using divisor summatory bound gives A_k=0 for k>=2; first moment or k=1 floor sum gives A_1=0 by the same inversion.",
+      "state": "ANALYTIC_ONLY"
+    },
+    {
+      "name": "gram",
+      "statement": "b_k=log k; E_N=1-b^T G^-1 b",
+      "proof": "Summation by parts and finite linear independence of residues k>=2.",
+      "state": "ANALYTIC_ONLY"
+    },
+    {
+      "name": "spectral_obstruction",
+      "statement": "If zeta(s)=0 and 1/2<Re(s)<1 then E_N >= (2 Re(s)-1)/|s|²",
+      "state": "ANALYTIC_ONLY"
+    }
+  ],
+  "terminal": [
+    {
+      "id": "F05",
+      "state": "OPEN"
+    },
+    {
+      "id": "F06",
+      "state": "OPEN"
+    },
+    {
+      "id": "F07",
+      "state": "OPEN"
+    },
+    {
+      "id": "F08",
+      "state": "OPEN"
+    },
+    {
+      "id": "F09",
+      "state": "OPEN"
+    },
+    {
+      "id": "F10",
+      "state": "OPEN"
+    }
+  ],
+  "deployment": {
+    "id": "901be59f-9f14-4239-ae25-f5d28804a1f5",
+    "restarted": false,
+    "new_source_not_in_current_deployment": true
+  },
+  "closed_math": false
+}
