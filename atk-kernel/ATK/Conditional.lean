@@ -35,5 +35,5 @@ Nenhum destes teoremas resolve um problema: `OPEN_MATH = true` nos sete.
 
 | Problema | Teorema | Fidelidade do enunciado |
 |---|---|---|
-| Riemann (derivada logarítmica) | `ATK.Conditional.RiemannLogDerivative.logDerivPositivity_implies_RH` | OFICIAL (`RiemannHypothesis` da Mathlib), via a hipótese aberta `LogDerivPositivity` (positividade de `Re(ζ'/ζ)` acima de `Re s = 1/2`); núcleo geral de análise complexa certificado: `neg_reLogDeriv_near_zero_of_order_lt_top` |
+| Riemann (derivada logarítmica) | `ATK.Conditional.RiemannLogDerivative.logDerivPositivity_implies_RH` | OFICIAL (`RiemannHypothesis` da Mathlib), via a hipótese `LogDerivPositivity`, REFUTADA (`ATK.VarreduraHipoteses.nao_logDerivPositivity`: `Re(ζ'/ζ)(2) < 0`), logo a rota é vácua; núcleo geral de análise complexa certificado: `neg_reLogDeriv_near_zero_of_order_lt_top` |
 -/

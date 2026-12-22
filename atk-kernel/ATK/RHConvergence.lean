@@ -1,3 +1,4 @@
+import ATK.BDDistSqPort
 import ATK.Riemann
 
 /-!
@@ -27,6 +28,10 @@ theorem bdDistSq_succ_le (n : ℕ) : bdDistSq (n + 1) ≤ bdDistSq n := by
   congr 1
   funext t
   simp [Fin.sum_univ_castSucc]
+
+/-- `D_N ≥ 0` (antes em `ATK.Riemann`, removido na consolidação #259). -/
+theorem bdDistSq_nonneg (N : ℕ) : 0 ≤ bdDistSq N :=
+  le_ciInf fun _ => integral_nonneg fun _ => sq_nonneg _
 
 theorem bdDistSq_antitone : Antitone bdDistSq :=
   antitone_nat_of_succ_le bdDistSq_succ_le

@@ -1,8 +1,3 @@
-/-
-  Raiz dos módulos ATK que nenhum alvo compilava (fora de ATK.lean e dos globs do workflow).
-  `lake build ATKExtra` compila todos; o build padrão (`ATK`) não muda.
-  Gerado por gate/gerar_extra.py: módulos não alcançados por ATK.lean, menos os que importam prova externa.
--/
 import ATK.ATKITeste
 import ATK.AdaptiveCore
 import ATK.AdaptiveRoutes
@@ -70,14 +65,8 @@ import ATK.ConflictResolution
 import ATK.ConsolidatedProof
 import ATK.ContracaoMultiescala
 import ATK.ConvergenceLedger
-import ATK.CookLevinFinal
 import ATK.CookLevinGen
-import ATK.CookLevinInicio
 import ATK.CookLevinJanela
-import ATK.CookLevinMolde
-import ATK.CookLevinPrograma
-import ATK.CookLevinRestricao
-import ATK.CookLevinVerificador
 import ATK.Correcao_20261012
 import ATK.CrossDomainCoercivity
 import ATK.CurvaCongruente
@@ -200,6 +189,7 @@ import ATK.Lemas.RH.Transferencia
 import ATK.LiTruncado
 import ATK.LiTruncadoPonte
 import ATK.LogicAudit
+import ATK.LogicaClassica
 import ATK.MCNFFalta
 import ATK.MCNFParameterRecovery
 import ATK.MathlibBridge.HodgeAffine
@@ -214,29 +204,36 @@ import ATK.MathlibBridge.HodgeSchemePrincipalOpen
 import ATK.MissingParameters
 import ATK.ModelFaithfulness
 import ATK.ModelFidelity
-import ATK.NSAltaOrdem
-import ATK.NSB3
 import ATK.NSBridge
-import ATK.NSClasse
-import ATK.NSContinuacao
 import ATK.NSControl
-import ATK.NSCorte
-import ATK.NSCotaUniforme
-import ATK.NSDado
-import ATK.NSDuhamel
 import ATK.NSEnergyBarrier
-import ATK.NSEstimativas
-import ATK.NSExistencia
-import ATK.NSFracaFourier
-import ATK.NSIdent
-import ATK.NSL2
 import ATK.NSLaminar
-import ATK.NSPressao
-import ATK.NSSimetria
-import ATK.NSSuave
-import ATK.NSTempo
-import ATK.NSTrilinear
-import ATK.NSUnicidade
+import ATK.NSR.NSAltaOrdem
+import ATK.NSR.NSB3
+import ATK.NSR.NSClasse
+import ATK.NSR.NSContinuacao
+import ATK.NSR.NSCorte
+import ATK.NSR.NSCotaUniforme
+import ATK.NSR.NSDado
+import ATK.NSR.NSDuhamel
+import ATK.NSR.NSEnergia
+import ATK.NSR.NSEstimativas
+import ATK.NSR.NSExistencia
+import ATK.NSR.NSFisico
+import ATK.NSR.NSFourierBase
+import ATK.NSR.NSFraca
+import ATK.NSR.NSFracaFourier
+import ATK.NSR.NSIdent
+import ATK.NSR.NSL2
+import ATK.NSR.NSMild
+import ATK.NSR.NSPicard
+import ATK.NSR.NSPlancherel
+import ATK.NSR.NSPressao
+import ATK.NSR.NSSimetria
+import ATK.NSR.NSSuave
+import ATK.NSR.NSTempo
+import ATK.NSR.NSTrilinear
+import ATK.NSR.NSUnicidade
 import ATK.NS_YM_Contraction
 import ATK.NormalizedWitness
 import ATK.O1Hypothetical
@@ -301,7 +298,6 @@ import ATK.ResiduosExatos
 import ATK.Rotas
 import ATK.RouteEmergence
 import ATK.SD001BSDResidualThreshold
-import ATK.SD001CompleteAudit
 import ATK.SD001DiscreteGap
 import ATK.SD001ExactParameters
 import ATK.SD001Geometry
@@ -339,6 +335,15 @@ import ATK.TerminalObligationAudit
 import ATK.Transition
 import ATK.TransitiveDependencyGraph
 import ATK.TransversalSaturation
+import ATK.TruncamentoCauda
+import ATK.CertificadosZeta
+import ATK.ZeroInfinito
+import ATK.VarreduraHipoteses
+import ATK.SetaDN
+import ATK.ResiduoMoebius
+import ATK.EsferaInversao
+import ATK.QuebraNaoRH
+import ATK.ZerosTruncados
 import ATK.UCTF
 import ATK.UCTFFinalRoot
 import ATK.UMRFBSDAttack
@@ -358,3 +363,8 @@ import ATK.YMOsterwalderSchrader
 import ATK.YMPhysicalScale
 import ATK.YMWilsonLoop
 import ATK.ZeroDeviation
+/-
+  Raiz dos módulos ATK que nenhum alvo compilava (fora de ATK.lean e dos globs do workflow).
+  `lake build ATKExtra` compila todos; o build padrão (`ATK`) não muda.
+  Gerado por gate/gerar_extra.py: módulos não alcançados por ATK.lean, menos os que importam prova externa.
+-/

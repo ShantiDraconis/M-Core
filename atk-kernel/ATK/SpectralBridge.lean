@@ -121,7 +121,7 @@ theorem no_polynomial_bridge
     só a declaração do tipo da obrigação, sem `sorry` e sem habitante. -/
 def HurwitzZetaBridge (a : ℝ) : Prop :=
   ∃ C : ℂ → ℂ, (∀ s, C s ≠ 0) ∧
-    ∀ s : ℂ, completedRiemannZeta s = C s * hurwitzZetaEven (a : UnitAddCircle) s
+    ∀ s : ℂ, completedRiemannZeta s = C s * HurwitzZeta.hurwitzZetaEven (a : UnitAddCircle) s
 
 /-- **Obrigação aberta — esquema abstrato tipo Davenport–Heilbronn.**
     Qualquer `F` que (i) satisfaça a MESMA forma de equação funcional que
@@ -213,7 +213,7 @@ theorem local_selfadjoint_real_eigenvalue
     `completedRiemannZeta` é exatamente o conteúdo em aberto do programa
     Hilbert–Pólya, não algo resolvido aqui. -/
 def BerryKeatingBridge : Prop :=
-  ∃ (α : Type) [NormedAddCommGroup α] [InnerProductSpace ℂ α] (T : UnboundedOp α),
+  ∃ (α : Type) (_ : NormedAddCommGroup α) (_ : InnerProductSpace ℂ α) (T : UnboundedOp α),
     LocalSelfAdjoint T ∧
       ∀ s : ℂ, (0 < s.re ∧ s.re < 1) →
         (completedRiemannZeta s = 0 ↔ (-Complex.I * (s - 1/2)) ∈ LocalSpectrum T)

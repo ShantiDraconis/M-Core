@@ -6,7 +6,7 @@ universe u v
 variable {ι : Type u} {κ : Type v}
 
 /-- A rational chart map on a common principal open, respecting target equations. -/
-def rationalMap {S : Set (MvPolynomial ι ℂ)} {T : Set (MvPolynomial κ ℂ)}
+noncomputable def rationalMap {S : Set (MvPolynomial ι ℂ)} {T : Set (MvPolynomial κ ℂ)}
     (f : κ → MvPolynomial ι ℂ) (g : MvPolynomial ι ℂ)
     (hf : ∀ x : ↥(principalOpen (S := S) g),
       (fun j => MvPolynomial.eval x.val.val (f j) /
