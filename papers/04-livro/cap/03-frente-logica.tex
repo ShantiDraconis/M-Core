@@ -52,6 +52,17 @@ A raiz implica os dois produtores fiéis (nenhum zero fora da linha; o residual 
 \emph{sem nenhuma ponte}. Logo não existe caminho para a raiz que evite a parte aberta.
 \end{teorema}
 
+\begin{teorema}[Não existe elo estritamente mais fraco]
+\leannames{\D{ATK.MapaLacunas.elo_implica}, \D{ATK.MapaLacunas.elo_residual_equivalente}, \D{ATK.MapaLacunas.sem_elo_estritamente_mais_fraco}}
+Se o certificado $C$ está provado e $C\wedge G\to P$, então $G\to P$: o elo $G$ nunca é
+estritamente mais fraco que $P$. Se além disso $P\to G$ (o elo é um resíduo de $P$), então
+$G\leftrightarrow P$.
+\end{teorema}
+
+Esse lema lógico (sem axioma nenhum) explica por que cada redução bem-sucedida termina num
+enunciado equivalente ao problema: toda a dificuldade fica no elo residual. O mapa completo
+está em \F{papers/mapa-lacunas/MAPA_LACUNAS_FINAL_ROOT.md}.
+
 As pontes entram sempre como hipóteses explícitas, nunca como \texttt{axiom}. Isso mantém a
 auditoria de axiomas limpa e torna visível, no tipo de cada teorema, o que ele pressupõe.
 
@@ -65,7 +76,7 @@ implica RH e a segunda implica $\neg\RH$.
 
 O mesmo esquema dá as refutações: um menor negativo da matriz de Toeplitz dos coeficientes de
 $\Xi$ refuta RH (\D{ATK.ObligationChains.nao_rh_de_menor}, condicional à ponte RH.2, que está
-fechada, donde \D{ATK.ObligationChains.nao_rh_de_menor_incond});
+fechada, donde \D{ATK.MapaLacunas.nao_rh_de_menor});
 qualquer um dos sete refutado torna incompatíveis as hipóteses do fechamento condicional
 (\D{ATK.EnunciadosOficiais.sete_refutado}).
 
@@ -119,7 +130,7 @@ Classe & Quantas\\
 As três descarregadas são \D{ATK.VarreduraHipoteses.bd_descarregado} (o critério de
 Báez-Duarte, que já era teorema e era usado como hipótese por sete teoremas),
 \D{ATK.VarreduraHipoteses.nao_logDerivPositivity} (uma hipótese falsa) e
-\D{ATK.ObligationChains.rh_edrei} (o elo RH.2, que já era teorema; ver a
+\D{ATK.MapaLacunas.rh_edrei} (o elo RH.2, que já era teorema; ver a
 Parte~\ref{part:rh}). As $35$ de classe ``teorema publicado'' (modularidade, Mordell--Weil,
 Darmon--Merel, Hadamard, Riemann--von Mangoldt, Hardy, existência local para NS e outras) são
 lacunas de formalização, não hipóteses abertas.

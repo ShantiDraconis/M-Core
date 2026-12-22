@@ -39,7 +39,7 @@ Beal não tem bloco no atlas (o atlas traz Poincaré, que não é w_i): w_Beal, 
 | faithful_bridge_status YM | PROOF_REQUIRED | w_YM usa YM_OS (fiel); falta OS → Wightman |
 | UNDETERMINED p, q, c, integral, x±, λ±, B, C, D, H, A, R | PARAMETER_UNRESOLVED | existência ou definição não estabelecida |
 | UNDETERMINED limit RH (positivo) | OPEN_MATH | é RH_DInf / O1m |
-| UNDETERMINED limit RH (negativo) | OPEN_MATH | `nao_rh_de_menor_incond`: um menor negativo já basta para ¬RH (RH_Edrei fechado) |
+| UNDETERMINED limit RH (negativo) | OPEN_MATH | `ATK.MapaLacunas.nao_rh_de_menor`: um menor negativo já basta para ¬RH (RH_Edrei fechado) |
 
 ## Nulos substituídos (35)
 

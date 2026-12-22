@@ -13,7 +13,7 @@ faltam) e as constantes `ATK.*` que o seu **valor** usa (os elos já aceitos). U
 open Lean Elab Command
 
 def abertos : List Name :=
-  [``ATK.ObligationChains.RH_TN, ``ATK.ObligationChains.RH_CD3,
+  [``ATK.ObligationChains.RH_TN, ``ATK.ObligationChains.RH_Edrei, ``ATK.ObligationChains.RH_CD3,
    ``ATK.ObligationChains.RH_DInf, ``ATK.ObligationChains.Beal_Caixas,
    ``ATK.ObligationChains.NS_Desigualdade]
 

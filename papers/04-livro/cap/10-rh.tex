@@ -60,11 +60,11 @@ O build local confirma o teorema com os três axiomas padrão (Apêndice~\ref{ap
 Logo as consequências condicionais a RH.2 --- \D{ATK.ObligationChains.rh_iff_tn},
 \D{ATK.ObligationChains.nao_rh_de_menor}, \D{ATK.ObligationChains.nao_rh_de_janela},
 \D{ATK.ObligationChains.dinf_iff_tn}, \D{ATK.JanelasOrdemK.nao_rh_de_janelaK} --- valem sem
-hipótese. O registro foi corrigido em 22/12/2026: \D{ATK.ObligationChains.rh_edrei} é o elo
-fechado, com \D{ATK.ObligationChains.rh_iff_tn_incond},
-\D{ATK.ObligationChains.nao_rh_de_menor_incond}, \D{ATK.ObligationChains.nao_rh_de_janela_incond}
-e \D{ATK.JanelasOrdemK.nao_rh_de_janelaK_incond}; \D{ATK.ObligationChains.elosAbertos} marca RH.2
-como \st{VERIFIED}, e \D{MCore.Terminal.obrigacoes} foi atualizado.
+hipótese. O registro foi corrigido em 22/12/2026 (PR \#278): \D{ATK.MapaLacunas.rh_edrei} é o elo
+fechado, com as versões incondicionais \D{ATK.MapaLacunas.rh_iff_tn},
+\D{ATK.MapaLacunas.nao_rh_de_menor}, \D{ATK.MapaLacunas.nao_rh_de_janela}
+e \D{ATK.MapaLacunas.nao_rh_de_janelaK}; \D{ATK.ObligationChains.elosAbertos} marca RH.2
+como \st{CLOSED_MATH}, o grafo de cadeias o retira dos elos abertos, e \D{MCore.Terminal.obrigacoes} foi atualizado.
 \estado{VERIFIED}
 \end{observacao}
 
@@ -79,7 +79,7 @@ como \st{VERIFIED}, e \D{MCore.Terminal.obrigacoes} foi atualizado.
 Elo & Enunciado & Situação\\
 \midrule
 RH.1 & \D{ATK.ObligationChains.RH_TN}: $T(a_n)$ TN & equivalente a RH (\D{ATK.XiCresc.rh_iff_tn}); \st{PROOF_REQUIRED}\\
-RH.2 & \D{ATK.ObligationChains.RH_Edrei}: $\RH\to$ TN & fechado: \D{ATK.ObligationChains.rh_edrei} (Observação~\ref{obs:rh2})\\
+RH.2 & \D{ATK.ObligationChains.RH_Edrei}: $\RH\to$ TN & fechado: \D{ATK.MapaLacunas.rh_edrei} (Observação~\ref{obs:rh2})\\
 RH.3 & \D{ATK.ObligationChains.RH_CD3}: $\det(\text{janela }3\times3)\ge0$ & necessário (\D{ATK.ObligationChains.tn_janela}), não suficiente (Capítulo~\ref{cap:rh-refutacoes}); \st{PROOF_REQUIRED}\\
 RH.$k$ & \D{ATK.JanelasOrdemK.RH_CDk}: janelas $k\times k$ & necessário para todo $k$ (\D{ATK.JanelasOrdemK.rh_cdk_de_tn}); \st{PROOF_REQUIRED}\\
 RH.4 & \D{ATK.ObligationChains.RH_DInf}: $D_\infty=0$ & equivalente a RH; \st{PROOF_REQUIRED}\\

@@ -10,7 +10,8 @@ Para cada elo aberto, a variante fortalecida concreta que se testou, e o resulta
 * **RH.2 sem gênero** (refutada aqui): "função inteira sem zeros fora da reta real, com
   coeficientes de Taylor `≥ 0`, tem sequência de coeficientes TN". Falsa: `e^{w²}` não tem zero
   nenhum, tem coeficientes `≥ 0` e o menor `2×2` das linhas `1,2` e colunas `0,1` vale `-1`. A ponte
-  RH.2 precisa da hipótese de gênero (Hadamard/Edrei), não só da localização dos zeros.
+  RH.2 precisa da hipótese de gênero (Hadamard/Edrei), não só da localização dos zeros; com ela
+  está provado (`ATK.XiCresc.tn_de_rh`, descarregado em `ATK.MapaLacunas.rh_edrei`).
 * **RH.4 finito** (refutada, a partir de `ATK.RelacionalDN.DN_pos`): "`D_N = 0` para algum `N`".
   Falsa incondicionalmente; RH.4 só pode valer no limite.
 * **NS.1 ⇒ dados grandes** (refutada antes, `ATK.NSExplosao.explosao_comparacao`): a desigualdade
