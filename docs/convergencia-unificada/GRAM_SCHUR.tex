@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{amsmath,amssymb}\usepackage[margin=2.5cm]{geometry}
+\title{Passo de Schur na dist\^ancia de B\'aez-Duarte}\author{M-Core / ATK}\date{23/12/2026}
+\begin{document}\maketitle
+\section*{Enunciados (kernel Lean, \texttt{ATK.GramSchur})}
+Seja $D_N=\inf_c\int_0^\infty(\chi-\sum_{k\le N}c_k\rho_k)^2$, $\rho_k(t)=\{1/(kt)\}$, com $D_N=1-b^{\top}G_N^{-1}b$
+(\texttt{ATK.GramBaezDuarte.DN\_eq\_gram}). Com $v$ a nova coluna de Gram, $a$ o novo termo diagonal e $\beta$ a nova entrada de $b$:
+\[ s_N=a-v^{\top}G_N^{-1}v>0,\qquad u_N=\beta-v^{\top}G_N^{-1}b,\qquad D_{N+1}=D_N-\frac{u_N^2}{s_N}. \]
+Telescopia: $D_N=D_1-\sum_{k=1}^{N-1}u_k^2/s_k$. Equival\^encia: $\mathrm{RH}\iff\sum_k u_k^2/s_k\to D_1$ (elo equivalente, n\~ao mais fraco).
+Perda relativa: $1-D_{N+1}/D_N=u_N^2/(s_ND_N)$. Minorante por blocos: se $D_{K(j+1)}\le(1-a_j)D_{K(j)}$ e $\sum a_j=\infty$, ent\~ao RH (elo suficiente).
+Conven\c{c}\~ao $L^2(0,\infty)$: $D_1=1-(1-\gamma)^2/(\log2\pi-\gamma)\approx0{,}858212$ (\texttt{ATK.GramExato.DN\_um}); o valor $0{,}3142575$ usa $L^2(0,1)$.
+\section*{Axiomas (\texttt{\#print axioms})}
+\begin{itemize}
+\item \texttt{ATK.GramSchur.schur\_quad}: axiomas
+\item \texttt{ATK.GramSchur.schur\_pos}: axiomas
+\item \texttt{ATK.GramSchur.sN\_pos}: axiomas
+\item \texttt{ATK.GramSchur.DN\_succ}: axiomas
+\item \texttt{ATK.GramSchur.DN\_telescopia}: axiomas
+\item \texttt{ATK.GramSchur.rh\_iff\_soma\_schur}: axiomas
+\item \texttt{ATK.GramSchur.perda\_relativa}: axiomas
+\item \texttt{ATK.GramSchur.rh\_de\_minorante\_blocos}: axiomas
+\end{itemize}
+\section*{Certificado num\'erico (Arb, 384 bits; VERIFICATION\_REQUIRED)}
+Gram pela f\'ormula de Vasyunin (conferida contra o kernel em $N\le2$ e contra quadratura direta); $b_k=(1-\gamma+\log k)/k$.
+\begin{center}\begin{tabular}{rl}$N$ & $D_N$ (raio $<10^{-100}$)\\\hline
+1 & 0.8582120514 \\
+2 & 0.2899645737 \\
+4 & 0.0651288687 \\
+8 & 0.0241614216 \\
+16 & 0.0178940235 \\
+32 & 0.0140519437 \\
+64 & 0.0113760403 \\
+\end{tabular}\end{center}
+$D_{64}\log 65\approx0.0475$, perto de $2+\gamma-\log4\pi\approx0{,}0462$ (Bettin--Conrey--Farmer; piso de Burnol).
+\begin{center}\begin{tabular}{rll}$N$ & $1-D_{2N}/D_N$ & $\log2/\log2N$\\\hline
+2 & 0.7754 & 0.5000 \\
+4 & 0.6290 & 0.3333 \\
+8 & 0.2594 & 0.2500 \\
+16 & 0.2147 & 0.2000 \\
+32 & 0.1904 & 0.1667 \\
+\end{tabular}\end{center}
+O minorante pontual $c/((n+2)\log(n+2))$ falha em $n$ isolados ($\alpha_{11}\approx6{,}8\cdot10^{-5}$); as perdas por bloco di\'adico ficam acima de $\log2/\log2N$ at\'e $N=32$, o que \'e compat\'ivel com o minorante por blocos, mas n\~ao o prova.
+\end{document}

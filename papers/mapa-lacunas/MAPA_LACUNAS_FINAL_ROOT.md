@@ -357,3 +357,18 @@ Nenhum teorema incondicional tem `Pᵢ` como conclusão, como esperado. As equiv
 As cotas de `ATK.ZetaRegiao` eram lineares em `|t|`, e por isso a largura provada decai como `|t|⁻⁵`. Com a cota logarítmica, falta a cota de Lipschitz em `σ` (fator `log² N`, mesma forma truncada) para refazer o argumento 3–4–1 e obter largura `c/log⁹(|t|+2)`. A largura `c/log(|t|+2)` de de la Vallée Poussin pede ainda `Re(ζ'/ζ)` com Hadamard ou o lema de Landau, que não estão no kernel.
 
 **Tentativa circular registrada (23/12).** L'Hôpital nas duas polaridades de `D·T = 1` (`D/(1/T)` e `T/(1/D)`, `T' = −D'T²`): como `1/T ≡ D`, a razão vale 1 em toda ordem e só devolve a identidade; o próprio texto pede uma segunda equação independente. O operador já está em `ATK.ZeroInfinito` (#268). A segunda equação independente disponível no kernel é a do lado de Báez-Duarte: `D_N = residualSq` mínimo (matriz de Gram), com `D_N ≤ W_N` (`ATK.ResiduoPontual`) e a rota suavizada `SuaveLog → RH` (`ATK.SubelosRH`).
+
+## Gram/Schur de Báez-Duarte e perda relativa (23/12)
+
+`atk-kernel/ATK/GramSchur.lean` (3 axiomas padrão; certificado em `registro/GRAM_SCHUR_20261223.json`, texto em `docs/convergencia-unificada/GRAM_SCHUR.tex`):
+
+* `schur_quad`, `schur_pos`: identidade de Schur para `yᵀM⁻¹y` e `s > 0` (álgebra linear geral).
+* `DN_succ`: `D_{N+1} = D_N − u_N²/s_N`, `s_N > 0`; `DN_telescopia`: `D_N = D_1 − Σ_{k<N} u_k²/s_k`.
+* `rh_iff_soma_schur`: `RH ⟺ Σ_k u_k²/s_k → D_1`. É elo **equivalente**, não mais fraco.
+* `perda_relativa`: `1 − D_{N+1}/D_N = u_N²/(s_N D_N)`; `rh_de_minorante_blocos`: minorante por blocos com soma divergente ⇒ RH (elo **suficiente**).
+
+Arb (384 bits, Gram de Vasyunin conferida contra o kernel e contra quadratura): `D_64 = 0,0113760403`, `D_64·ln 65 = 0,0475`, perto de `2 + γ − log 4π ≈ 0,0462`. O minorante pontual `c/((n+2)ln(n+2))` falha em `n` isolados; as perdas por bloco diádico ficam acima de `ln 2/ln 2N` até `N = 32`, compatível com a forma por blocos, sem provar.
+
+Convenção: no kernel `D_1 ≈ 0,858212` (`L²(0, ∞)`); `0,3142575` é a convenção `L²(0, 1)`.
+
+**Commit externo 4294e45** (relative-loss-chain.json): fora do main (diverge 11/5); o JSON é cópia dos 12 fontes em a571cb0 e os 12 blobs conferem; os nomes citados existem (`ClosureCalculus` no pacote `lean/`, os outros no build do atk-kernel); o produtor segue OPEN_MATH, como o próprio JSON diz.
