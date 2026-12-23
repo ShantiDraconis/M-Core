@@ -3,6 +3,17 @@
 set -eu
 cd "$(dirname "$0")/../.."
 export MCORE_STATE_DIR="${MCORE_STATE_DIR:-/data/agentes}"
+# Teto global de ciclos, persistente no volume: com MCORE_CICLO_FINAL=N, nenhuma execução começa depois do ciclo N
+# (diretor, censo e agentes ficam parados). O número do ciclo vem de $MCORE_STATE_DIR/runtime.json.
+case "${MCORE_CICLO_FINAL:-}" in ''|*[!0-9]*) ;; *)
+  if [ "$MCORE_CICLO_FINAL" -gt 0 ] && [ -f "$MCORE_STATE_DIR/runtime.json" ]; then
+    ciclo_atual="$(node -e 'try{const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(Math.floor(Number(r.cycle))||0)}catch{console.log(0)}' "$MCORE_STATE_DIR/runtime.json")"
+    if [ "$ciclo_atual" -ge "$MCORE_CICLO_FINAL" ]; then
+      echo "SHANTI_AGENTES_TETO {\"ciclo\":$ciclo_atual,\"final\":$MCORE_CICLO_FINAL}"
+      exit 0
+    fi
+  fi;;
+esac
 export MCORE_WORKER="${MCORE_WORKER:-$PWD/atk-kernel/mcnf/worker_ia.mjs}"
 export MCORE_VERIFY="${MCORE_VERIFY:-1}"
 if [ "$MCORE_VERIFY" = 1 ] && [ -z "${MCORE_LEAN_CMD:-}" ]; then
