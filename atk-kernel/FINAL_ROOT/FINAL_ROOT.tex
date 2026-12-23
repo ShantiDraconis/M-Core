@@ -309,7 +309,7 @@ Supor os campos \texttt{rh}, \texttt{beal} e \texttt{pnp} é exatamente supor RH
 \texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}vazio\_\allowbreak{}se\_\allowbreak{}refutado}: se \texttt{¬ Enunciados\allowbreak{}Reais}, então \texttt{Is\allowbreak{}Empty (Final\allowbreak{}Root\allowbreak{}Real H Y c f pr e)}. No kernel também: \texttt{ATK.\allowbreak{}Closed\allowbreak{}Math\allowbreak{}Real.\allowbreak{}sem\_\allowbreak{}lacunas\_\allowbreak{}se\_\allowbreak{}refutado}; \texttt{ATK.\allowbreak{}Final\allowbreak{}Root.\allowbreak{}ns\_\allowbreak{}depende\_\allowbreak{}do\_\allowbreak{}modelo} e \texttt{pnp\_\allowbreak{}depende\_\allowbreak{}do\_\allowbreak{}modelo} (os enunciados paramétricos são verdadeiros num modelo e falsos noutro); \texttt{ATK.\allowbreak{}Final\allowbreak{}Root.\allowbreak{}rota\_\allowbreak{}contracao\_\allowbreak{}morta} (o piso logarítmico exclui a rota de contração $D_{2N}\le q\,D_N$ para RH).
 
 \section{Fronteira de $D_N$ (campo \texttt{rh})}\label{sec:dn}
-Módulo \texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}Fronteira\allowbreak{}DN} (alvo \texttt{FINAL\_\allowbreak{}ROOT\_\allowbreak{}DN}, 211 módulos no fecho). O resíduo é o \lean{DN} do kernel, normalizado por \lean{ATK.GramExato}: $\|\chi\|^2=1$, $G_{11}=\int_0^\infty\{1/t\}^2dt=\log 2\pi-\gamma$, $D_1=1-(1-\gamma)^2/(\log 2\pi-\gamma)$. Nenhum resultado abaixo prova $D_N\to0$.
+Módulo \texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}Fronteira\allowbreak{}DN} (alvo \texttt{FINAL\_\allowbreak{}ROOT\_\allowbreak{}DN}, 212 módulos no fecho). O resíduo é o \lean{DN} do kernel, normalizado por \lean{ATK.GramExato}: $\|\chi\|^2=1$, $G_{11}=\int_0^\infty\{1/t\}^2dt=\log 2\pi-\gamma$, $D_1=1-(1-\gamma)^2/(\log 2\pi-\gamma)$. Nenhum resultado abaixo prova $D_N\to0$.
 
 \subsection*{Provas incondicionais e pontes (kernel)}
 {\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{3.6cm}>{\raggedright}p{3.8cm}>{\raggedright\arraybackslash}p{9.0cm}}
@@ -350,6 +350,10 @@ Módulo \texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}Fronteira\allowbreak{}DN} 
 \texttt{contracao\_\allowbreak{}impossivel\_\allowbreak{}incondicional} & \texttt{ATK.\allowbreak{}Zero\allowbreak{}Classes.\allowbreak{}BDSem\allowbreak{}Potencia.\allowbreak{}contracao\_\allowbreak{}impossivel\_\allowbreak{}incond} \href{https://github.com/ShantiDraconis/M-Core/blob/c8e5cc1ddc5d94fc86a87b99982a50393f768f33/atk-kernel/ATK/ZeroClasses/BDSemPotencia.lean\#L77}{BDSemPotencia.lean:77} & \texttt{theorem contracao\_\allowbreak{}impossivel\_\allowbreak{}incond : ¬ ∃ q : ℝ, 0 ≤ q ∧ q < 1 ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, DN (2 * N) ≤ q * DN N} \\
 \texttt{sem\_\allowbreak{}lei\_\allowbreak{}de\_\allowbreak{}potencia} & \texttt{ATK.\allowbreak{}Zero\allowbreak{}Classes.\allowbreak{}BDSem\allowbreak{}Potencia.\allowbreak{}DN\_\allowbreak{}sem\_\allowbreak{}potencia} \href{https://github.com/ShantiDraconis/M-Core/blob/c8e5cc1ddc5d94fc86a87b99982a50393f768f33/atk-kernel/ATK/ZeroClasses/BDSemPotencia.lean\#L61}{BDSemPotencia.lean:61} & \texttt{theorem DN\_\allowbreak{}sem\_\allowbreak{}potencia \{δ : ℝ\} (hδ : 0 < δ) : ¬ ∃ K : ℝ, ∀ N : ℕ, 1 ≤ N → DN N ≤ K * (N : ℝ) \textasciicircum{} (-δ)} \\
 \texttt{sem\_\allowbreak{}expansao\_\allowbreak{}em\_\allowbreak{}potencias} & \texttt{(novo)}  & \texttt{theorem sem\_\allowbreak{}expansao\_\allowbreak{}em\_\allowbreak{}potencias (C : ℝ) : ¬ ∀ N : ℕ, 1 ≤ N → ATK.\allowbreak{}Conditional.\allowbreak{}Riemann.\allowbreak{}DN N ≤ C / (N : ℝ)} \\
+\texttt{iteracao\_\allowbreak{}quadrado} & \texttt{ATK.\allowbreak{}Contracao\allowbreak{}Multiescala.\allowbreak{}iter\_\allowbreak{}quadrado} \href{https://github.com/ShantiDraconis/M-Core/blob/61381e0cc2bd6e98937149f9592f544f6a17bbde/atk-kernel/ATK/ContracaoMultiescala.lean\#L32}{ContracaoMultiescala.lean:32} & \texttt{theorem iter\_\allowbreak{}quadrado \{D : ℕ → ℝ\} \{q : ℝ\} \{N₀ : ℕ\} (hc : ∀ N ≥ N₀, D (N \textasciicircum{} 2) ≤ q * D N) (hq0 : 0 ≤ q) \{M : ℕ\} (h\allowbreak{}M : N₀ ≤ M) (k : ℕ) : D (M \textasciicircum{} (2 \textasciicircum{} k)) ≤ q \textasciicircum{} k * D M} \\
+\texttt{tende\_\allowbreak{}zero\_\allowbreak{}de\_\allowbreak{}quadrado} & \texttt{ATK.\allowbreak{}Contracao\allowbreak{}Multiescala.\allowbreak{}tendsto\_\allowbreak{}zero\_\allowbreak{}de\_\allowbreak{}quadrado} \href{https://github.com/ShantiDraconis/M-Core/blob/61381e0cc2bd6e98937149f9592f544f6a17bbde/atk-kernel/ATK/ContracaoMultiescala.lean\#L44}{ContracaoMultiescala.lean:44} & \texttt{theorem tendsto\_\allowbreak{}zero\_\allowbreak{}de\_\allowbreak{}quadrado \{D : ℕ → ℝ\} (h\allowbreak{}D : Antitone D) (h0 : ∀ n, 0 ≤ D n) \{q : ℝ\} (hq0 : 0 ≤ q) (hq1 : q < 1) \{N₀ : ℕ\} (hc : ∀ N ≥ N₀, D (N \textasciicircum{} 2) ≤ q * D N) : Tendsto D at\allowbreak{}Top (𝓝 0)} \\
+\texttt{rh\_\allowbreak{}de\_\allowbreak{}contracao\_\allowbreak{}quadrado} & \texttt{ATK.\allowbreak{}Contracao\allowbreak{}Multiescala.\allowbreak{}riemann\_\allowbreak{}de\_\allowbreak{}contracao\_\allowbreak{}quadrado} \href{https://github.com/ShantiDraconis/M-Core/blob/61381e0cc2bd6e98937149f9592f544f6a17bbde/atk-kernel/ATK/ContracaoMultiescala.lean\#L58}{ContracaoMultiescala.lean:58} & \texttt{theorem riemann\_\allowbreak{}de\_\allowbreak{}contracao\_\allowbreak{}quadrado \{q : ℝ\} (hq0 : 0 ≤ q) (hq1 : q < 1) \{N₀ : ℕ\} (hc : ∀ N ≥ N₀, DN (N \textasciicircum{} 2) ≤ q * DN N) : Riemann\allowbreak{}Hypothesis} \\
+\texttt{quadrado\_\allowbreak{}exige\_\allowbreak{}meio} & \texttt{ATK.\allowbreak{}Contracao\allowbreak{}Multiescala.\allowbreak{}quadrado\_\allowbreak{}exige\_\allowbreak{}meio} \href{https://github.com/ShantiDraconis/M-Core/blob/61381e0cc2bd6e98937149f9592f544f6a17bbde/atk-kernel/ATK/ContracaoMultiescala.lean\#L90}{ContracaoMultiescala.lean:90} & \texttt{theorem quadrado\_\allowbreak{}exige\_\allowbreak{}meio \{D : ℕ → ℝ\} \{c : ℝ\} (hc : 0 < c) \{N₁ : ℕ\} (hpiso : ∀ N ≥ N₁, c / Real.\allowbreak{}log ((N : ℝ) + 2) ≤ D N) \{q : ℝ\} (hq0 : 0 ≤ q) \{N₀ : ℕ\} (hcon : ∀ N ≥ N₀, D (N \textasciicircum{} 2) ≤ q * D N) : 1 / 2 ≤ q} \\
 \texttt{rh\_\allowbreak{}de\_\allowbreak{}inf\_\allowbreak{}zero} & \texttt{ATK.\allowbreak{}Baez\allowbreak{}Duarte\allowbreak{}Bridge.\allowbreak{}riemann\_\allowbreak{}of\_\allowbreak{}i\allowbreak{}Inf\_\allowbreak{}zero} \href{https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean\#L374}{BaezDuarteBridge.lean:374} & \texttt{theorem riemann\_\allowbreak{}of\_\allowbreak{}i\allowbreak{}Inf\_\allowbreak{}zero (h : ⨅ N, DN N = 0) : Riemann\allowbreak{}Hypothesis} \\
 \texttt{rh\_\allowbreak{}de\_\allowbreak{}cota\_\allowbreak{}log} & \texttt{ATK.\allowbreak{}Baez\allowbreak{}Duarte\allowbreak{}Bridge.\allowbreak{}riemann\_\allowbreak{}of\_\allowbreak{}uniform\allowbreak{}Log\allowbreak{}Bound} \href{https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean\#L384}{BaezDuarteBridge.lean:384} & \texttt{theorem riemann\_\allowbreak{}of\_\allowbreak{}uniform\allowbreak{}Log\allowbreak{}Bound (h : Uniform\allowbreak{}Log\allowbreak{}Bound) : Riemann\allowbreak{}Hypothesis} \\
 \texttt{rh\_\allowbreak{}de\_\allowbreak{}perda\_\allowbreak{}relativa\_\allowbreak{}ilimitada} & \texttt{ATK.\allowbreak{}Baez\allowbreak{}Duarte\allowbreak{}Bridge.\allowbreak{}riemann\_\allowbreak{}of\_\allowbreak{}unbounded\_\allowbreak{}relative\_\allowbreak{}loss} \href{https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean\#L389}{BaezDuarteBridge.lean:389} & \texttt{theorem riemann\_\allowbreak{}of\_\allowbreak{}unbounded\_\allowbreak{}relative\_\allowbreak{}loss (h : ∀ B : ℝ, ∃ N : ℕ, B < ∑ n ∈ Finset.\allowbreak{}range N, (1 - DN (n+1) / DN n)) : Riemann\allowbreak{}Hypothesis} \\
@@ -406,6 +410,17 @@ Gerados por atk-kernel/numerics/run\_dn.py (nb\_gram.residuals; Decimal, 45 díg
 
 Minorante harmônica por passo (1/(n+2) ≤ 1 − D\_\{n+1\}/D\_n para todo n (from\_minorant com a\_n = 1/(n+2))): vale em 35 de 1500 passos; primeira falha em n = 0. Minorante diádica: (k+2)β\_k entre 1.0289503 e 2.5160853 para k ≤ 9; compatível com β\_k ≥ c/(k+2), c≈1, nos dados finitos; com c = 1 equivale a D\_\{2\textasciicircum{}m\} ≤ D\_1/(m+1), a forma diádica da cota logarítmica O1 (aberta).
 
+\textbf{Escala do quadrado} (\texttt{ATK.\allowbreak{}Contracao\allowbreak{}Multiescala (riemann\_\allowbreak{}de\_\allowbreak{}contracao\_\allowbreak{}quadrado, quadrado\_\allowbreak{}exige\_\allowbreak{}meio)}): razão $D_{N^2}/D_N$ para $N = 2..38$ entre 0.22461 e 0.488543 (para N ≥ 10: 0.428606 a 0.488525). a janela aberta é 1/2 ≤ q < 1; com D\_N \textasciitilde{} C₀/ln N a razão tende a 1/2. Dados finitos não decidem (amostra\_finita\_nao\_decide).
+
+{\scriptsize\begin{longtable}{rll}
+\toprule $t$ & cadeia $N = t, t^2, t^4, \ldots$ & $\alpha_k = 1 - D_{N_{k+1}}/D_{N_k}$ \\ \midrule
+2 & 2, 4, 16, 256 & 0.77539, 0.725252, 0.539862 \\
+3 & 3, 9, 81 & 0.744079, 0.544096 \\
+5 & 5, 25, 625 & 0.570102, 0.546354 \\
+6 & 6, 36, 1296 & 0.634452, 0.516741 \\
+7 & 7, 49 & 0.511457 \\
+\bottomrule\end{longtable}}
+
 \subsection*{Teste das propostas: expansão em potências e sistema bilateral}
 Proposta: D(x) = c₀ + c₁/x + c₂/x² + … e o sistema lim[D(t²) − t²D'(t²)] = 0, lim[D(t⁻²) − t⁻²D'(t⁻²)] = 0.
 
@@ -430,6 +445,10 @@ Ajuste c₀ + c₁/N + c₂/N² em [200, 1500]: c₀ = 0.0055856369, c₁ = 1.05
 \item primeira equação: para extensão com x·D'(x) → 0 equivale a D → 0 (reescrita da obrigação aberta)
 \item segunda equação: D só existe para N ≥ 0 (D₀ = 1); qualquer extensão contínua em 0 dá limite D(0) = 1 ≠ 0, então ela é falsa
 \item t\textasciicircum{}\{−a\}·t\textasciicircum{}\{b\} = t\textasciicircum{}\{b−a\}, derivadas de t\textasciicircum{}\{±a\} e (1 − x d/dx)x\textasciicircum{}\{−j\} = (j+1)x\textasciicircum{}\{−j\}: corretas, elementares, sem efeito sobre D\_N
+\item d\textasciicircum{}k t\textasciicircum{}a / d\textasciicircum{}k t\textasciicircum{}b = a!(b−k)!/(b!(a−k)!) · t\textasciicircum{}\{a−b\}: correto; o expoente a − b é invariante; não toca D\_N
+\item R\_r(t) = D\_\{⌊t\textasciicircum{}r⌋\} → D\_∞ e 0 ≤ R\_8 ≤ R\_4 ≤ R\_2 ≤ R\_1 ≤ 1 (t ≥ 1): corretos; a soma telescópica entre escalas = D\_\{⌊t⌋\} − D\_∞ exige t > 1 (com t = 1 todos os termos são D\_1 e a soma é 0)
+\item ∑ α\_k = +∞ ⇒ D\_∞ = 0 é a captura divergente já no kernel; a forma uniforme D\_\{N²\} ≤ q·D\_N está em ATK.ContracaoMultiescala (q < 1 ⇒ RH; piso log ⇒ q ≥ 1/2) e continua aberta
+\item não há módulo ou arquivo ClosureCalculus no repositório M-Core (busca por nome e por texto)
 \end{itemize}
 
 \subsection*{Correções ao texto externo colado na conversa}
@@ -1044,6 +1063,7 @@ import ATK.LogarithmicLoss
 import ATK.RHThresholdGain
 import ATK.RHCaptureAsymptotic
 import ATK.ZeroClasses.BDSemPotencia
+import ATK.ContracaoMultiescala
 
 /-!
 # FINAL_ROOT — fronteira de `D_N` (campo `rh`): o que já está provado e o que falta
@@ -1065,6 +1085,7 @@ prova `D_N → 0`: essa é a obrigação aberta, equivalente a RH pela ponte de 
 | critério de ganho | `D → 0 ⟺ ganho uniforme`; cauda `∑ (D_{N+k} − D_{N+k+1}) = D_N − D_∞` | `ATK.GramExato` |
 | ganho por limiar | `ThresholdGain ⟺ D_N → 0`; `ThresholdGain ⇒ RH`; captura divergente ⇒ `d → 0` | `RHThresholdGain`, `RHCaptureAsymptotic` |
 | obstruções | contração geométrica impossível (também sem o piso citado); amostra finita não decide; `D_N` não é `O(N^{−δ})` | `ATK.ContracaoDN`, `ATK.ZeroClasses.BDSemPotencia` |
+| escala do quadrado | `D_{N²} ≤ q D_N` (`q < 1`) ⇒ `D_N → 0` ⇒ RH; com piso log, `q ≥ 1/2` | `ATK.ContracaoMultiescala` |
 | pontes para RH | `inf D = 0 ⇒ RH`; cota log uniforme ⇒ RH; perda relativa ilimitada ⇒ RH | `ATK.BaezDuarteBridge` |
 
 Compilação: `lake build FINAL_ROOT_DN` (alvo próprio). Sem `sorry`, `admit`, `axiom` nem
@@ -1165,6 +1186,16 @@ theorem sem_expansao_em_potencias (C : ℝ) :
   calc ATK.Conditional.Riemann.DN N ≤ C / (N : ℝ) := h N hN
     _ = C * (N : ℝ)⁻¹ := div_eq_mul_inv C (N : ℝ)
 
+/-! ## Escala do quadrado `N ↦ N²` (janela aberta `1/2 ≤ q < 1`) -/
+
+/-- `D_{N²} ≤ q D_N` para `N ≥ N₀` dá `D_{M^(2^k)} ≤ q^k D_M`. -/
+alias iteracao_quadrado := ATK.ContracaoMultiescala.iter_quadrado
+alias tende_zero_de_quadrado := ATK.ContracaoMultiescala.tendsto_zero_de_quadrado
+/-- `0 ≤ q < 1` e `D_{N²} ≤ q D_N` a partir de `N₀` ⇒ RH. -/
+alias rh_de_contracao_quadrado := ATK.ContracaoMultiescala.riemann_de_contracao_quadrado
+/-- Com um piso `D_N ≥ c/log(N+2)`, toda contração por quadrado tem `q ≥ 1/2`. -/
+alias quadrado_exige_meio := ATK.ContracaoMultiescala.quadrado_exige_meio
+
 /-! ## Pontes para RH (condicionais à obrigação aberta) -/
 
 alias rh_de_inf_zero := ATK.BaezDuarteBridge.riemann_of_iInf_zero
@@ -1195,6 +1226,8 @@ end FINAL_ROOT.FronteiraDN
 #print axioms FINAL_ROOT.FronteiraDN.amostra_finita_nao_decide
 #print axioms FINAL_ROOT.FronteiraDN.sem_lei_de_potencia
 #print axioms FINAL_ROOT.FronteiraDN.sem_expansao_em_potencias
+#print axioms FINAL_ROOT.FronteiraDN.rh_de_contracao_quadrado
+#print axioms FINAL_ROOT.FronteiraDN.quadrado_exige_meio
 #print axioms FINAL_ROOT.FronteiraDN.rh_de_inf_zero
 #print axioms FINAL_ROOT.FronteiraDN.rh_de_cota_log
 #print axioms FINAL_ROOT.FronteiraDN.rh_de_perda_relativa_ilimitada

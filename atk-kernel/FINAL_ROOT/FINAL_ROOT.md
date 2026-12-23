@@ -111,6 +111,10 @@ Módulo [`FronteiraDN.lean`](FronteiraDN.lean) (alvo `FINAL_ROOT_DN`). Normaliza
 | `contracao_impossivel_incondicional` | `ATK.ZeroClasses.BDSemPotencia.contracao_impossivel_incond` ([BDSemPotencia.lean:77](https://github.com/ShantiDraconis/M-Core/blob/c8e5cc1ddc5d94fc86a87b99982a50393f768f33/atk-kernel/ATK/ZeroClasses/BDSemPotencia.lean#L77)) | `theorem contracao_impossivel_incond : ¬ ∃ q : ℝ, 0 ≤ q ∧ q < 1 ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, DN (2 * N) ≤ q * DN N` |
 | `sem_lei_de_potencia` | `ATK.ZeroClasses.BDSemPotencia.DN_sem_potencia` ([BDSemPotencia.lean:61](https://github.com/ShantiDraconis/M-Core/blob/c8e5cc1ddc5d94fc86a87b99982a50393f768f33/atk-kernel/ATK/ZeroClasses/BDSemPotencia.lean#L61)) | `theorem DN_sem_potencia {δ : ℝ} (hδ : 0 < δ) : ¬ ∃ K : ℝ, ∀ N : ℕ, 1 ≤ N → DN N ≤ K * (N : ℝ) ^ (-δ)` |
 | `sem_expansao_em_potencias` | `(novo)` | `theorem sem_expansao_em_potencias (C : ℝ) : ¬ ∀ N : ℕ, 1 ≤ N → ATK.Conditional.Riemann.DN N ≤ C / (N : ℝ)` |
+| `iteracao_quadrado` | `ATK.ContracaoMultiescala.iter_quadrado` ([ContracaoMultiescala.lean:32](https://github.com/ShantiDraconis/M-Core/blob/61381e0cc2bd6e98937149f9592f544f6a17bbde/atk-kernel/ATK/ContracaoMultiescala.lean#L32)) | `theorem iter_quadrado {D : ℕ → ℝ} {q : ℝ} {N₀ : ℕ} (hc : ∀ N ≥ N₀, D (N ^ 2) ≤ q * D N) (hq0 : 0 ≤ q) {M : ℕ} (hM : N₀ ≤ M) (k : ℕ) : D (M ^ (2 ^ k)) ≤ q ^ k * D M` |
+| `tende_zero_de_quadrado` | `ATK.ContracaoMultiescala.tendsto_zero_de_quadrado` ([ContracaoMultiescala.lean:44](https://github.com/ShantiDraconis/M-Core/blob/61381e0cc2bd6e98937149f9592f544f6a17bbde/atk-kernel/ATK/ContracaoMultiescala.lean#L44)) | `theorem tendsto_zero_de_quadrado {D : ℕ → ℝ} (hD : Antitone D) (h0 : ∀ n, 0 ≤ D n) {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) {N₀ : ℕ} (hc : ∀ N ≥ N₀, D (N ^ 2) ≤ q * D N) : Tendsto D atTop (𝓝 0)` |
+| `rh_de_contracao_quadrado` | `ATK.ContracaoMultiescala.riemann_de_contracao_quadrado` ([ContracaoMultiescala.lean:58](https://github.com/ShantiDraconis/M-Core/blob/61381e0cc2bd6e98937149f9592f544f6a17bbde/atk-kernel/ATK/ContracaoMultiescala.lean#L58)) | `theorem riemann_de_contracao_quadrado {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) {N₀ : ℕ} (hc : ∀ N ≥ N₀, DN (N ^ 2) ≤ q * DN N) : RiemannHypothesis` |
+| `quadrado_exige_meio` | `ATK.ContracaoMultiescala.quadrado_exige_meio` ([ContracaoMultiescala.lean:90](https://github.com/ShantiDraconis/M-Core/blob/61381e0cc2bd6e98937149f9592f544f6a17bbde/atk-kernel/ATK/ContracaoMultiescala.lean#L90)) | `theorem quadrado_exige_meio {D : ℕ → ℝ} {c : ℝ} (hc : 0 < c) {N₁ : ℕ} (hpiso : ∀ N ≥ N₁, c / Real.log ((N : ℝ) + 2) ≤ D N) {q : ℝ} (hq0 : 0 ≤ q) {N₀ : ℕ} (hcon : ∀ N ≥ N₀, D (N ^ 2) ≤ q * D N) : 1 / 2 ≤ q` |
 | `rh_de_inf_zero` | `ATK.BaezDuarteBridge.riemann_of_iInf_zero` ([BaezDuarteBridge.lean:374](https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean#L374)) | `theorem riemann_of_iInf_zero (h : ⨅ N, DN N = 0) : RiemannHypothesis` |
 | `rh_de_cota_log` | `ATK.BaezDuarteBridge.riemann_of_uniformLogBound` ([BaezDuarteBridge.lean:384](https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean#L384)) | `theorem riemann_of_uniformLogBound (h : UniformLogBound) : RiemannHypothesis` |
 | `rh_de_perda_relativa_ilimitada` | `ATK.BaezDuarteBridge.riemann_of_unbounded_relative_loss` ([BaezDuarteBridge.lean:389](https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean#L389)) | `theorem riemann_of_unbounded_relative_loss (h : ∀ B : ℝ, ∃ N : ℕ, B < ∑ n ∈ Finset.range N, (1 - DN (n+1) / DN n)) : RiemannHypothesis` |
@@ -182,6 +186,22 @@ Proposta: D(x) = c₀ + c₁/x + c₂/x² + … e o sistema lim[D(t²) − t²D'
 - primeira equação: para extensão com x·D'(x) → 0 equivale a D → 0 (reescrita da obrigação aberta)
 - segunda equação: D só existe para N ≥ 0 (D₀ = 1); qualquer extensão contínua em 0 dá limite D(0) = 1 ≠ 0, então ela é falsa
 - t^{−a}·t^{b} = t^{b−a}, derivadas de t^{±a} e (1 − x d/dx)x^{−j} = (j+1)x^{−j}: corretas, elementares, sem efeito sobre D_N
+- d^k t^a / d^k t^b = a!(b−k)!/(b!(a−k)!) · t^{a−b}: correto; o expoente a − b é invariante; não toca D_N
+- R_r(t) = D_{⌊t^r⌋} → D_∞ e 0 ≤ R_8 ≤ R_4 ≤ R_2 ≤ R_1 ≤ 1 (t ≥ 1): corretos; a soma telescópica entre escalas = D_{⌊t⌋} − D_∞ exige t > 1 (com t = 1 todos os termos são D_1 e a soma é 0)
+- ∑ α_k = +∞ ⇒ D_∞ = 0 é a captura divergente já no kernel; a forma uniforme D_{N²} ≤ q·D_N está em ATK.ContracaoMultiescala (q < 1 ⇒ RH; piso log ⇒ q ≥ 1/2) e continua aberta
+- não há módulo ou arquivo ClosureCalculus no repositório M-Core (busca por nome e por texto)
+
+### Escala do quadrado (ATK.ContracaoMultiescala (riemann_de_contracao_quadrado, quadrado_exige_meio))
+
+D_{N²}/D_N para N = 2..38: entre 0.22461 e 0.488543 (N ≥ 10: 0.428606 a 0.488525). a janela aberta é 1/2 ≤ q < 1; com D_N ~ C₀/ln N a razão tende a 1/2. Dados finitos não decidem (amostra_finita_nao_decide).
+
+| t | N = t, t², t⁴, … | α_k |
+|---|---|---|
+| 2 | 2, 4, 16, 256 | 0.77539, 0.725252, 0.539862 |
+| 3 | 3, 9, 81 | 0.744079, 0.544096 |
+| 5 | 5, 25, 625 | 0.570102, 0.546354 |
+| 6 | 6, 36, 1296 | 0.634452, 0.516741 |
+| 7 | 7, 49 | 0.511457 |
 
 Correções ao texto externo:
 

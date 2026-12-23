@@ -8,6 +8,7 @@ import ATK.LogarithmicLoss
 import ATK.RHThresholdGain
 import ATK.RHCaptureAsymptotic
 import ATK.ZeroClasses.BDSemPotencia
+import ATK.ContracaoMultiescala
 
 /-!
 # FINAL_ROOT — fronteira de `D_N` (campo `rh`): o que já está provado e o que falta
@@ -29,6 +30,7 @@ prova `D_N → 0`: essa é a obrigação aberta, equivalente a RH pela ponte de 
 | critério de ganho | `D → 0 ⟺ ganho uniforme`; cauda `∑ (D_{N+k} − D_{N+k+1}) = D_N − D_∞` | `ATK.GramExato` |
 | ganho por limiar | `ThresholdGain ⟺ D_N → 0`; `ThresholdGain ⇒ RH`; captura divergente ⇒ `d → 0` | `RHThresholdGain`, `RHCaptureAsymptotic` |
 | obstruções | contração geométrica impossível (também sem o piso citado); amostra finita não decide; `D_N` não é `O(N^{−δ})` | `ATK.ContracaoDN`, `ATK.ZeroClasses.BDSemPotencia` |
+| escala do quadrado | `D_{N²} ≤ q D_N` (`q < 1`) ⇒ `D_N → 0` ⇒ RH; com piso log, `q ≥ 1/2` | `ATK.ContracaoMultiescala` |
 | pontes para RH | `inf D = 0 ⇒ RH`; cota log uniforme ⇒ RH; perda relativa ilimitada ⇒ RH | `ATK.BaezDuarteBridge` |
 
 Compilação: `lake build FINAL_ROOT_DN` (alvo próprio). Sem `sorry`, `admit`, `axiom` nem
@@ -129,6 +131,16 @@ theorem sem_expansao_em_potencias (C : ℝ) :
   calc ATK.Conditional.Riemann.DN N ≤ C / (N : ℝ) := h N hN
     _ = C * (N : ℝ)⁻¹ := div_eq_mul_inv C (N : ℝ)
 
+/-! ## Escala do quadrado `N ↦ N²` (janela aberta `1/2 ≤ q < 1`) -/
+
+/-- `D_{N²} ≤ q D_N` para `N ≥ N₀` dá `D_{M^(2^k)} ≤ q^k D_M`. -/
+alias iteracao_quadrado := ATK.ContracaoMultiescala.iter_quadrado
+alias tende_zero_de_quadrado := ATK.ContracaoMultiescala.tendsto_zero_de_quadrado
+/-- `0 ≤ q < 1` e `D_{N²} ≤ q D_N` a partir de `N₀` ⇒ RH. -/
+alias rh_de_contracao_quadrado := ATK.ContracaoMultiescala.riemann_de_contracao_quadrado
+/-- Com um piso `D_N ≥ c/log(N+2)`, toda contração por quadrado tem `q ≥ 1/2`. -/
+alias quadrado_exige_meio := ATK.ContracaoMultiescala.quadrado_exige_meio
+
 /-! ## Pontes para RH (condicionais à obrigação aberta) -/
 
 alias rh_de_inf_zero := ATK.BaezDuarteBridge.riemann_of_iInf_zero
@@ -159,6 +171,8 @@ end FINAL_ROOT.FronteiraDN
 #print axioms FINAL_ROOT.FronteiraDN.amostra_finita_nao_decide
 #print axioms FINAL_ROOT.FronteiraDN.sem_lei_de_potencia
 #print axioms FINAL_ROOT.FronteiraDN.sem_expansao_em_potencias
+#print axioms FINAL_ROOT.FronteiraDN.rh_de_contracao_quadrado
+#print axioms FINAL_ROOT.FronteiraDN.quadrado_exige_meio
 #print axioms FINAL_ROOT.FronteiraDN.rh_de_inf_zero
 #print axioms FINAL_ROOT.FronteiraDN.rh_de_cota_log
 #print axioms FINAL_ROOT.FronteiraDN.rh_de_perda_relativa_ilimitada

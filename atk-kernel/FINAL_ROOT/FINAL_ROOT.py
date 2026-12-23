@@ -716,7 +716,29 @@ def fronteira_dn(idx: dict) -> dict:
         "sistema_bilateral": ["primeira equação: para extensão com x·D'(x) → 0 equivale a D → 0 (reescrita da obrigação aberta)",
                               "segunda equação: D só existe para N ≥ 0 (D₀ = 1); qualquer extensão contínua em 0 dá limite D(0) = 1 ≠ 0, então ela é falsa"],
         "algebra_de_zeros_e_infinitos": "t^{−a}·t^{b} = t^{b−a}, derivadas de t^{±a} e (1 − x d/dx)x^{−j} = (j+1)x^{−j}: corretas, elementares, sem efeito sobre D_N",
+        "lhopital_de_potencias": "d^k t^a / d^k t^b = a!(b−k)!/(b!(a−k)!) · t^{a−b}: correto; o expoente a − b é invariante; não toca D_N",
+        "residuo_reindexado": "R_r(t) = D_{⌊t^r⌋} → D_∞ e 0 ≤ R_8 ≤ R_4 ≤ R_2 ≤ R_1 ≤ 1 (t ≥ 1): corretos; a soma telescópica entre escalas = D_{⌊t⌋} − D_∞ exige t > 1 (com t = 1 todos os termos são D_1 e a soma é 0)",
+        "rota_multiescala": "∑ α_k = +∞ ⇒ D_∞ = 0 é a captura divergente já no kernel; a forma uniforme D_{N²} ≤ q·D_N está em ATK.ContracaoMultiescala (q < 1 ⇒ RH; piso log ⇒ q ≥ 1/2) e continua aberta",
+        "closure_calculus": "não há módulo ou arquivo ClosureCalculus no repositório M-Core (busca por nome e por texto)",
     }
+    # escala do quadrado: D_{N²}/D_N nos dados e cadeias t, t², t⁴, …
+    quad = [(n, D[n * n] / D[n]) for n in range(2, int(mpmath.floor(mpmath.sqrt(nmax))) + 1)]
+    q10 = [r for n, r in quad if n >= 10]
+    cadeias = []
+    for t0 in (2, 3, 5, 6, 7):
+        ns = [t0]
+        while ns[-1] ** 2 <= nmax:
+            ns.append(ns[-1] ** 2)
+        cadeias.append({"t": t0, "N": ns, "D": [f(D[n], 10) for n in ns],
+                        "alpha": [f(1 - D[ns[i + 1]] / D[ns[i]], 6) for i in range(len(ns) - 1)]})
+    out["escala_quadrado"] = {
+        "kernel": "ATK.ContracaoMultiescala (riemann_de_contracao_quadrado, quadrado_exige_meio)",
+        "razao": "D_{N²}/D_N", "N_de": 2, "N_ate": quad[-1][0],
+        "minimo": f(min(r for _, r in quad), 6), "maximo": f(max(r for _, r in quad), 6),
+        "minimo_N_ge_10": f(min(q10), 6) if q10 else None, "maximo_N_ge_10": f(max(q10), 6) if q10 else None,
+        "amostra": [{"N": n, "N2": n * n, "razao": f(r, 6)} for n, r in quad if n in (2, 3, 5, 10, 15, 20, 25, 30, 35, quad[-1][0])],
+        "cadeias_t": cadeias,
+        "leitura": "a janela aberta é 1/2 ≤ q < 1; com D_N ~ C₀/ln N a razão tende a 1/2. Dados finitos não decidem (amostra_finita_nao_decide)."}
     out["correcoes_ao_texto_externo"] = [
         f"D₁ = 0,3142575… é a normalização em (0,1) (denominador log 2π − γ − 1); o D_N do kernel tem D₁ = {f(d1, 12)} (ATK.GramExato.DN_um), e o CSV concorda até {mpmath.nstr(abs(D[1] - d1), 2)}.",
         f"A tabela D₂ = 0,173…, D₆₄ = 0,0112… não veio de execução registrada (o próprio texto o admite); os valores do repositório são D₂ = {f(D[2], 12)}, D₆₄ = {f(D[64], 12)}.",
@@ -1539,6 +1561,14 @@ def tex_dn(M: dict) -> str:
         L += [r"\bottomrule\end{longtable}}", "",
               tx(f"Minorante harmônica por passo ({mh['hipotese']}): vale em {mh['vale_em']} de {mh['de']} passos; primeira falha em n = {mh['primeira_falha_n']}. "
                  f"Minorante diádica: (k+2)β_k entre {md['minimo']} e {md['maximo']} para k ≤ {md['k_ate']}; {md['leitura']}."), ""]
+    eq = dn.get("escala_quadrado")
+    if eq:
+        L += [r"\textbf{Escala do quadrado} (" + tt(eq["kernel"]) + r"): razão $D_{N^2}/D_N$ para $N = " + f"{eq['N_de']}..{eq['N_ate']}" + "$ entre " + tx(eq["minimo"]) + " e " + tx(eq["maximo"]) +
+              (" (para N ≥ 10: " + tx(eq["minimo_N_ge_10"]) + " a " + tx(eq["maximo_N_ge_10"]) + "). " if eq.get("minimo_N_ge_10") else ". ") + tx(eq["leitura"]), "",
+              r"{\scriptsize\begin{longtable}{rll}", r"\toprule $t$ & cadeia $N = t, t^2, t^4, \ldots$ & $\alpha_k = 1 - D_{N_{k+1}}/D_{N_k}$ \\ \midrule"]
+        for c in eq["cadeias_t"]:
+            L.append(f"{c['t']} & {tx(', '.join(map(str, c['N'])))} & {tx(', '.join(c['alpha']) or '—')} \\\\")
+        L += [r"\bottomrule\end{longtable}}", ""]
     tp = dn.get("teste_de_propostas_externas")
     if tp:
         L += [r"\subsection*{Teste das propostas: expansão em potências e sistema bilateral}",
@@ -1556,7 +1586,8 @@ def tex_dn(M: dict) -> str:
                  f"Extrapolação de [200, 800] para N = {nm['N_max']}: real {e['real']}, potências {e['potencias']}, log {e['log']}. "
                  + tp["leitura_numerica"]), "", r"\begin{itemize}\setlength{\itemsep}{1pt}"]
         L += [r"\item " + tx(x) for x in tp["sistema_bilateral"]]
-        L += [r"\item " + tx(tp["algebra_de_zeros_e_infinitos"]), r"\end{itemize}", ""]
+        L += [r"\item " + tx(tp[k]) for k in ("algebra_de_zeros_e_infinitos", "lhopital_de_potencias", "residuo_reindexado", "rota_multiescala", "closure_calculus")]
+        L += [r"\end{itemize}", ""]
     if dn.get("correcoes_ao_texto_externo"):
         L += [r"\subsection*{Correções ao texto externo colado na conversa}", r"\begin{itemize}\setlength{\itemsep}{1pt}"]
         L += [r"\item " + txb(x) for x in dn["correcoes_ao_texto_externo"]]
@@ -2067,7 +2098,14 @@ def gen_md(M: dict) -> str:
         a, b, e = tp["ajuste_potencias_200_a_Nmax"], tp["ajuste_log_200_a_Nmax"], tp["extrapolacao_de_200_800_para_Nmax"]
         L += ["", f"- Ajuste potências: c₀ = {a['c0']}, c₁ = {a['c1']}, c₂ = {a['c2']} (erro máx. {a['erro_max']}); ajuste log: a = {b['a']}, b = {b['b']} (erro máx. {b['erro_max']}).",
               f"- Extrapolação [200, 800] → N = {nm.get('N_max')}: real {e['real']}, potências {e['potencias']}, log {e['log']}. {tp['leitura_numerica']}"]
-        L += [f"- {x}" for x in tp["sistema_bilateral"]] + [f"- {tp['algebra_de_zeros_e_infinitos']}"]
+        L += [f"- {x}" for x in tp["sistema_bilateral"]] + [f"- {tp[k]}" for k in ("algebra_de_zeros_e_infinitos", "lhopital_de_potencias", "residuo_reindexado", "rota_multiescala", "closure_calculus")]
+    eq = dn.get("escala_quadrado")
+    if eq:
+        L += ["", f"### Escala do quadrado ({eq['kernel']})", "",
+              f"D_{{N²}}/D_N para N = {eq['N_de']}..{eq['N_ate']}: entre {eq['minimo']} e {eq['maximo']}" + (f" (N ≥ 10: {eq['minimo_N_ge_10']} a {eq['maximo_N_ge_10']})" if eq.get("minimo_N_ge_10") else "") + f". {eq['leitura']}", "",
+              "| t | N = t, t², t⁴, … | α_k |", "|---|---|---|"]
+        for c in eq["cadeias_t"]:
+            L.append(f"| {c['t']} | {', '.join(map(str, c['N']))} | {', '.join(c['alpha']) or '—'} |")
     if dn.get("correcoes_ao_texto_externo"):
         L += ["", "Correções ao texto externo:", ""] + [f"- {x}" for x in dn["correcoes_ao_texto_externo"]]
     L += ["", "## Divergências de parâmetro (correção exata proposta, não aplicada)", ""]
