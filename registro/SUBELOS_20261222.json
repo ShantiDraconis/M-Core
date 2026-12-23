@@ -110,9 +110,16 @@
      "nota": "11,43% dos triplos em 3..200"
     },
     {
-     "subelo": "mdc(x,y,z) com fator primo ≥ 23",
+     "subelo": "p ∣ mdc(x,y,z), p primo ímpar regular (inclui 23, 29, 31, 41, 43, 47, 53, 61, …)",
      "estado": "PROOF_REQUIRED",
-     "nota": "FLT(p) publicado (Wiles), não formalizado no kernel"
+     "teorema": "ATK.SubelosBeal.bealFor_mdc_regular (CLOSED_MATH condicional a IsRegularPrime p)",
+     "elo_exato": "IsRegularPrime p, isto é, p ∤ #ClassGroup(𝓞(ℚ(ζₚ))); h(ℚ(ζ₂₃)) = 3, h(ℚ(ζ₂₉)) = 8, h(ℚ(ζ₃₁)) = 9 (valores publicados)",
+     "tentativa": "23/12: o método de 11–19 (𝓞 principal por Minkowski + certificados) não serve para p ≥ 23, porque 𝓞(ℚ(ζ₂₃)) não é principal; falta calcular o grupo de classes no kernel ou formalizar o critério de Kummer (p ∤ numeradores de B₂, …, B_{p−3}), ausente da Mathlib e do flt-regular."
+    },
+    {
+     "subelo": "p ∣ mdc(x,y,z), p primo irregular (37, 59, 67, 101, …)",
+     "estado": "PROOF_REQUIRED",
+     "elo_exato": "FermatLastTheoremFor p (Wiles–Taylor, via modularidade); ATK.FermatRegular.flt_iff_irregulares"
     },
     {
      "subelo": "mdc(x,y,z) ≤ 2 (residual O2)",
