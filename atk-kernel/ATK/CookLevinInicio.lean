@@ -1,4 +1,4 @@
-import ATK.CookLevinTableau
+import ATK.CookLevinB4.Tableau
 
 /-!
 # ATK — Cook–Levin, marco CL3c: a linha inicial com certificado livre
@@ -18,7 +18,7 @@ São as hipóteses `hI1`/`hI2` de `tableau_correto`. **CLOSED_MATH continua fals
 
 namespace ATK.CookLevinInicio
 
-open Turing Function ATK.CookLevinTableau
+open Turing Function ATK.CookLevinB4.Tableau
 
 set_option linter.unusedSectionVars false
 

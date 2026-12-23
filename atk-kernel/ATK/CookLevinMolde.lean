@@ -1,11 +1,11 @@
 import ATK.CookLevinJanela
-import ATK.CookLevinReducao
+import ATK.CookLevinB4.Reducao
 import ATK.GeradorForm
 
 /-!
 # ATK — Cook–Levin, marco CL4b-4c: o molde da fórmula de Cook–Levin
 
-O tableau (`CookLevinTableau.formula`) escrito como molde `FT` (`ATK.Gerador`): laços sobre os
+O tableau (`CookLevinB4.Tableau.formula`) escrito como molde `FT` (`ATK.Gerador`): laços sobre os
 contadores `t` (instante), `j` (célula), `i` (bit / posição do certificado), com os limites `T+1`,
 `T`, `S`, `S − c` em contadores calculados antes. **`sem_formulaT`**: o molde gera exatamente a
 fórmula. **`fmOutV_cod3`**: a sua saída é `codCNF (mapF enc ·)`.
@@ -17,7 +17,7 @@ namespace ATK.CookLevinMolde
 
 set_option linter.unusedSectionVars false
 
-open Turing Function ATK.Gerador ATK.CookLevinTableau ATK.CookLevinReducao ATK.CookLevinJanela
+open Turing Function ATK.Gerador ATK.CookLevinB4.Tableau ATK.CookLevinB4.Reducao ATK.CookLevinJanela
 
 noncomputable section
 

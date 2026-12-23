@@ -19,8 +19,8 @@ namespace ATK.CookLevinFinal
 
 set_option linter.unusedSectionVars false
 
-open Turing Function ATK.Gerador ATK.CookLevinMolde ATK.CookLevinPrograma ATK.CookLevinTableau
-  ATK.CookLevinReducao ATK.CookLevinVerificador ATK.LigacaoPNP ATK.ModeloPNP Computability
+open Turing Function ATK.Gerador ATK.CookLevinMolde ATK.CookLevinPrograma ATK.CookLevinB4.Tableau
+  ATK.CookLevinB4.Reducao ATK.CookLevinVerificador ATK.LigacaoPNP ATK.ModeloPNP Computability
   ATK.CookLevinJanela
 open scoped Classical
 
