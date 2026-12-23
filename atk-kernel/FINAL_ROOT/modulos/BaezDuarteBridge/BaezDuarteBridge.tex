@@ -8,7 +8,7 @@
 \setlength{\emergencystretch}{4em}
 \fvset{breaklines,breakanywhere,fontsize=\small,frame=leftline}
 \title{ATK.BaezDuarteBridge}\author{Tiago Fagliari}
-\date{Pacote do FINAL\_ROOT --- fonte \texttt{atk-kernel/ATK/BaezDuarteBridge.lean} --- commit \texttt{61ebcaa0523d}}
+\date{Pacote do FINAL\_ROOT --- fonte \texttt{atk-kernel/ATK/BaezDuarteBridge.lean} --- commit \texttt{381e4f5a70e9}}
 \begin{document}\maketitle
 Estado do pacote: VERIFIED. \par
 Declarações: 25; com axioma fora de propext, Classical.choice e Quot.sound: 0.\par
@@ -26,7 +26,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BaezDuarteBridge.integral\_head\_le}
 \noindent theorem · prova · linha 189\\
-\textit{Em `(0,1]`: `∫ t\^{}\{σ−1\}|res| ≤ (λ‖res‖² + 1/(λ(2σ−1)))/2`.}\\
+{\small Em `(0,1]`: `∫ t\^{}\{σ−1\}|res| ≤ (λ‖res‖² + 1/(λ(2σ−1)))/2`.}\\
 \begin{Verbatim}
 ∀ {N : ℕ} (c : Fin N → ℝ) {σ : ℝ},
   1 / 2 < σ →
@@ -53,7 +53,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BaezDuarteBridge.mellin\_res}
 \noindent theorem · prova · linha 64\\
-\textit{**Passo 2**: se `ζ(s) = 0` com `0 < Re s < 1`, então `∫\_0\^{}∞ res(t) t\^{}\{s−1\} dt = 1/s`.}\\
+{\small **Passo 2**: se `ζ(s) = 0` com `0 < Re s < 1`, então `∫\_0\^{}∞ res(t) t\^{}\{s−1\} dt = 1/s`.}\\
 \begin{Verbatim}
 ∀ {N : ℕ} (c : Fin N → ℝ) {s : ℂ},
   0 < s.re →
@@ -65,7 +65,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BaezDuarteBridge.integral\_tail\_weighted}
 \noindent theorem · prova · linha 154\\
-\textit{`∫\_1\^{}∞ t\^{}\{σ−1\} |res| = |S|/(1−σ)` para `σ < 1`.}\\
+{\small `∫\_1\^{}∞ t\^{}\{σ−1\} |res| = |S|/(1−σ)` para `σ < 1`.}\\
 \begin{Verbatim}
 ∀ {N : ℕ} (c : Fin N → ℝ) {σ : ℝ},
   σ < 1 →
@@ -74,7 +74,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BaezDuarteBridge.tailS}
 \noindent def · construcao · linha 55\\
-\textit{A constante da cauda: `S = Σ\_k c\_k/(k+1)`.}\\
+{\small A constante da cauda: `S = Σ\_k c\_k/(k+1)`.}\\
 \begin{Verbatim}
 {N : ℕ} → (Fin N → ℝ) → ℝ :=
 fun {N} c => ∑ k, c k / (↑↑k + 1)
@@ -82,7 +82,7 @@ fun {N} c => ∑ k, c k / (↑↑k + 1)
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BaezDuarteBridge.riemann\_of\_unbounded\_relative\_loss}
 \noindent theorem · prova · linha 388\\
-\textit{Terminal RH reduction using the actual concrete residual sequence.}\\
+{\small Terminal RH reduction using the actual concrete residual sequence.}\\
 \begin{Verbatim}
 (∀ (B : ℝ), ∃ N, B < ∑ n ∈ Finset.range N, (1 - ATK.Conditional.Riemann.DN (n + 1) / ATK.Conditional.Riemann.DN n)) →
   RiemannHypothesis
@@ -96,7 +96,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BaezDuarteBridge.norm\_mellin\_le}
 \noindent theorem · prova · linha 102\\
-\textit{`‖∫\_0\^{}∞ f(t) t\^{}\{s−1\} dt‖ ≤ ∫\_0\^{}∞ t\^{}\{σ−1\} |f(t)| dt`.}\\
+{\small `‖∫\_0\^{}∞ f(t) t\^{}\{s−1\} dt‖ ≤ ∫\_0\^{}∞ t\^{}\{σ−1\} |f(t)| dt`.}\\
 \begin{Verbatim}
 ∀ (f : ℝ → ℝ) (s : ℂ), ‖mellin (fun t => ↑(f t)) s‖ ≤ ∫ (t : ℝ) in Set.Ioi 0, t ^ (s.re - 1) * |f t|
 \end{Verbatim}
@@ -115,7 +115,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BaezDuarteBridge.key\_ineq}
 \noindent theorem · prova · linha 227\\
-\textit{**Desigualdade-chave**: se `ζ(s) = 0`, `1/2 < σ < 1`, então para todo resíduo e todo `λ > 0`, `1/|s| ≤ (λ‖res‖² + 1/(λ(2σ−1)))/2 + √‖res‖²/(1−σ)`.}\\
+{\small **Desigualdade-chave**: se `ζ(s) = 0`, `1/2 < σ < 1`, então para todo resíduo e todo `λ > 0`, `1/|s| ≤ (λ‖res‖² + 1/(λ(2σ−1)))/2 + √‖res‖²/(1−σ)`.}\\
 \begin{Verbatim}
 ∀ {N : ℕ} (c : Fin N → ℝ) {s : ℂ},
   1 / 2 < s.re →
@@ -130,49 +130,49 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BaezDuarteBridge.integral\_tail\_sq}
 \noindent theorem · prova · linha 136\\
-\textit{`∫\_1\^{}∞ res² = S²`.}\\
+{\small `∫\_1\^{}∞ res² = S²`.}\\
 \begin{Verbatim}
 ∀ {N : ℕ} (c : Fin N → ℝ), ∫ (t : ℝ) in Set.Ioi 1, ATK.BaezDuarteBridge.res c t ^ 2 = ATK.BaezDuarteBridge.tailS c ^ 2
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BaezDuarteBridge.baezDuarteCriterion}
 \noindent theorem · prova · linha 369\\
-\textit{**A ponte B1, provada**: `D\_N → 0 ⇒ RH`. Isto é exatamente `BaezDuarteCriterion`.}\\
+{\small **A ponte B1, provada**: `D\_N → 0 ⇒ RH`. Isto é exatamente `BaezDuarteCriterion`.}\\
 \begin{Verbatim}
 ATK.Conditional.Riemann.BaezDuarteCriterion
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BaezDuarteBridge.riemann\_of\_uniformLogBound}
 \noindent theorem · prova · linha 383\\
-\textit{O condicional original, agora com **uma** hipótese só (a obrigação aberta O1).}\\
+{\small O condicional original, agora com **uma** hipótese só (a obrigação aberta O1).}\\
 \begin{Verbatim}
 ATK.Conditional.Riemann.UniformLogBound → RiemannHypothesis
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BaezDuarteBridge.riemannHypothesis\_of\_strip}
 \noindent theorem · prova · linha 305\\
-\textit{Se `ζ ≠ 0` em `1/2 < Re s < 1`, vale a Hipótese de Riemann (enunciado da Mathlib).}\\
+{\small Se `ζ ≠ 0` em `1/2 < Re s < 1`, vale a Hipótese de Riemann (enunciado da Mathlib).}\\
 \begin{Verbatim}
 (∀ (s : ℂ), 1 / 2 < s.re → s.re < 1 → riemannZeta s ≠ 0) → RiemannHypothesis
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BaezDuarteBridge.zeta\_ne\_zero\_strip}
 \noindent theorem · prova · linha 264\\
-\textit{**`D\_N → 0` ⇒ `ζ(s) ≠ 0` na faixa `1/2 < Re s < 1`.**}\\
+{\small **`D\_N → 0` ⇒ `ζ(s) ≠ 0` na faixa `1/2 < Re s < 1`.**}\\
 \begin{Verbatim}
 Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) → ∀ {s : ℂ}, 1 / 2 < s.re → s.re < 1 → riemannZeta s ≠ 0
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BaezDuarteBridge.riemann\_of\_iInf\_zero}
 \noindent theorem · prova · linha 373\\
-\textit{RH a partir de `inf\_N D\_N = 0` — **sem nenhuma ponte**.}\\
+{\small RH a partir de `inf\_N D\_N = 0` — **sem nenhuma ponte**.}\\
 \begin{Verbatim}
-⨅ N, ATK.Conditional.Riemann.DN N = 0 → RiemannHypothesis
+iInf  N, ATK.Conditional.Riemann.DN N = 0 → RiemannHypothesis
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BaezDuarteBridge.res}
 \noindent def · construcao · linha 51\\
-\textit{O resíduo real `χ − Σ\_k c\_k ρ\_\{k+1\}`.}\\
+{\small O resíduo real `χ − Σ\_k c\_k ρ\_\{k+1\}`.}\\
 \begin{Verbatim}
 {N : ℕ} → (Fin N → ℝ) → ℝ → ℝ :=
 fun {N} c t => ATK.Conditional.Riemann.chi t - ∑ k, c k * ATK.Conditional.Riemann.rho (↑k + 1) t
@@ -180,7 +180,7 @@ fun {N} c t => ATK.Conditional.Riemann.chi t - ∑ k, c k * ATK.Conditional.Riem
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BaezDuarteBridge.tailS\_sq\_le}
 \noindent theorem · prova · linha 148\\
-\textit{`S² ≤ ‖res‖²`.}\\
+{\small `S² ≤ ‖res‖²`.}\\
 \begin{Verbatim}
 ∀ {N : ℕ} (c : Fin N → ℝ), ATK.BaezDuarteBridge.tailS c ^ 2 ≤ ATK.Conditional.Riemann.residualSq N c
 \end{Verbatim}
@@ -200,7 +200,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BaezDuarteBridge.riemann\_of\_not\_finito}
 \noindent theorem · prova · linha 377\\
-\textit{RH a partir da exclusão do estado `finito` para `D\_N` — sem pontes.}\\
+{\small RH a partir da exclusão do estado `finito` para `D\_N` — sem pontes.}\\
 \begin{Verbatim}
 ¬ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.finito →
   RiemannHypothesis

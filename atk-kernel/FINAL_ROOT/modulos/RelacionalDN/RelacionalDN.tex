@@ -8,7 +8,7 @@
 \setlength{\emergencystretch}{4em}
 \fvset{breaklines,breakanywhere,fontsize=\small,frame=leftline}
 \title{ATK.RelacionalDN}\author{Tiago Fagliari}
-\date{Pacote do FINAL\_ROOT --- fonte \texttt{atk-kernel/ATK/RelacionalDN.lean} --- commit \texttt{61ebcaa0523d}}
+\date{Pacote do FINAL\_ROOT --- fonte \texttt{atk-kernel/ATK/RelacionalDN.lean} --- commit \texttt{381e4f5a70e9}}
 \begin{document}\maketitle
 Estado do pacote: VERIFIED. \par
 Declarações: 14; com axioma fora de propext, Classical.choice e Quot.sound: 0.\par
@@ -20,38 +20,38 @@ Filter.Tendsto ATK.RelacionalDN.etapa Filter.atTop (nhds ATK.RelacionalDN.limite
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.RelacionalDN.nb\_rho\_zero\_of\_dvd}
 \noindent theorem · prova · linha 43\\
-\textit{Se `m ∣ L`, então `ρ\^{}\{NB\}\_m ≡ 0` no degrau L.}\\
+{\small Se `m ∣ L`, então `ρ\^{}\{NB\}\_m ≡ 0` no degrau L.}\\
 \begin{Verbatim}
 ∀ {L m : ℕ}, 1 ≤ m → m ∣ L → 1 ≤ L → ∀ {t : ℝ}, t ∈ ATK.OmegaGramL2.step L → ATK.RhoIndependente.rho m t = 0
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.RelacionalDN.riemann\_so\_no\_limite}
 \noindent theorem · prova · linha 127\\
-\textit{**Riemann pela ATK-I**: toda etapa é falsa, e O1 é exatamente a verdade do limite.}\\
+{\small **Riemann pela ATK-I**: toda etapa é falsa, e O1 é exatamente a verdade do limite.}\\
 \begin{Verbatim}
 (∀ (N : ℕ), ¬ATK.RelacionalI.Verdadeira (ATK.RelacionalDN.etapa N)) ∧
   (Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) ↔
       ATK.RelacionalI.Verdadeira ATK.RelacionalDN.limite) ∧
-    (ATK.RelacionalI.Verdadeira ATK.RelacionalDN.limite ↔ ⨅ N, ATK.Conditional.Riemann.DN N = 0)
+    (ATK.RelacionalI.Verdadeira ATK.RelacionalDN.limite ↔ iInf  N, ATK.Conditional.Riemann.DN N = 0)
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.RelacionalDN.O1\_iff\_limite\_verdadeiro}
 \noindent theorem · prova · linha 120\\
-\textit{**O1 ⟺ a relação-limite `R(D\_∞, 0)` é verdadeira.**}\\
+{\small **O1 ⟺ a relação-limite `R(D\_∞, 0)` é verdadeira.**}\\
 \begin{Verbatim}
 Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) ↔ ATK.RelacionalI.Verdadeira ATK.RelacionalDN.limite
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.RelacionalDN.int\_floor\_of\_mem\_step}
 \noindent theorem · prova · linha 29\\
-\textit{No degrau `(1/(L+1), 1/L]`, `⌊1/t⌋ = L`.}\\
+{\small No degrau `(1/(L+1), 1/L]`, `⌊1/t⌋ = L`.}\\
 \begin{Verbatim}
 ∀ {L : ℕ}, 1 ≤ L → ∀ {t : ℝ}, t ∈ ATK.OmegaGramL2.step L → ⌊1 / t⌋ = ↑L
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.RelacionalDN.cota\_uniforme\_refuta\_O1}
 \noindent theorem · prova · linha 133\\
-\textit{Uma cota uniforme `D\_N ≥ c > 0` (não colapso uniforme) **refutaria** O1.}\\
+{\small Uma cota uniforme `D\_N ≥ c > 0` (não colapso uniforme) **refutaria** O1.}\\
 \begin{Verbatim}
 (∃ c > 0, ∀ (N : ℕ), c ≤ ATK.Conditional.Riemann.DN N) →
   ¬Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)
@@ -59,42 +59,42 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.RelacionalDN.DN\_pos}
 \noindent theorem · prova · linha 96\\
-\textit{**`D\_N > 0` para todo N** (incondicional).}\\
+{\small **`D\_N > 0` para todo N** (incondicional).}\\
 \begin{Verbatim}
 ∀ (N : ℕ), 0 < ATK.Conditional.Riemann.DN N
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.RelacionalDN.etapa\_falsa}
 \noindent theorem · prova · linha 114\\
-\textit{**Toda etapa finita é falsa.**}\\
+{\small **Toda etapa finita é falsa.**}\\
 \begin{Verbatim}
 ∀ (N : ℕ), ¬ATK.RelacionalI.Verdadeira (ATK.RelacionalDN.etapa N)
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.RelacionalDN.O1\_sem\_cota\_uniforme}
 \noindent theorem · prova · linha 140\\
-\textit{Reciprocamente: se O1 vale, nenhuma cota uniforme positiva existe.}\\
+{\small Reciprocamente: se O1 vale, nenhuma cota uniforme positiva existe.}\\
 \begin{Verbatim}
 Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) → ¬∃ c > 0, ∀ (N : ℕ), c ≤ ATK.Conditional.Riemann.DN N
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.RelacionalDN.limite}
 \noindent def · construcao · linha 106\\
-\textit{A relação-limite: `R(D\_∞, 0)`.}\\
+{\small A relação-limite: `R(D\_∞, 0)`.}\\
 \begin{Verbatim}
 ATK.RelacionalI.Relacao ℝ :=
-(⨅ N, ATK.Conditional.Riemann.DN N, 0)
+(iInf  N, ATK.Conditional.Riemann.DN N, 0)
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.RelacionalDN.limite\_verdadeiro\_iff}
 \noindent theorem · prova · linha 125\\
 \begin{Verbatim}
-ATK.RelacionalI.Verdadeira ATK.RelacionalDN.limite ↔ ⨅ N, ATK.Conditional.Riemann.DN N = 0
+ATK.RelacionalI.Verdadeira ATK.RelacionalDN.limite ↔ iInf  N, ATK.Conditional.Riemann.DN N = 0
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.RelacionalDN.etapa}
 \noindent def · construcao · linha 103\\
-\textit{A relação da etapa N: `R(D\_N, 0)`.}\\
+{\small A relação da etapa N: `R(D\_N, 0)`.}\\
 \begin{Verbatim}
 ℕ → ATK.RelacionalI.Relacao ℝ :=
 fun N => (ATK.Conditional.Riemann.DN N, 0)
@@ -108,7 +108,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.RelacionalDN.residualSq\_pos}
 \noindent theorem · prova · linha 51\\
-\textit{**O resíduo nunca se anula**: `‖χ − Σ c\_k ρ\_\{k+1\}‖² > 0` para todo N e todo c.}\\
+{\small **O resíduo nunca se anula**: `‖χ − Σ c\_k ρ\_\{k+1\}‖² > 0` para todo N e todo c.}\\
 \begin{Verbatim}
 ∀ (N : ℕ) (c : Fin N → ℝ), 0 < ATK.Conditional.Riemann.residualSq N c
 \end{Verbatim}

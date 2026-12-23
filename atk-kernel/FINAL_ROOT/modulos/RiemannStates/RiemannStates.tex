@@ -8,13 +8,13 @@
 \setlength{\emergencystretch}{4em}
 \fvset{breaklines,breakanywhere,fontsize=\small,frame=leftline}
 \title{ATK.RiemannStates}\author{Tiago Fagliari}
-\date{Pacote do FINAL\_ROOT --- fonte \texttt{atk-kernel/ATK/RiemannStates.lean} --- commit \texttt{61ebcaa0523d}}
+\date{Pacote do FINAL\_ROOT --- fonte \texttt{atk-kernel/ATK/RiemannStates.lean} --- commit \texttt{381e4f5a70e9}}
 \begin{document}\maketitle
 Estado do pacote: VERIFIED. \par
 Declarações: 9; com axioma fora de propext, Classical.choice e Quot.sound: 0.\par
 \subsection*{ATK.RiemannStates.limite\_DN\_em}
 \noindent theorem · prova · linha 69\\
-\textit{Refinamento quantitativo: o limite de `D\_N` existe e pertence a `[0, 1)`.}\\
+{\small Refinamento quantitativo: o limite de `D\_N` existe e pertence a `[0, 1)`.}\\
 \begin{Verbatim}
 ∃ L, 0 ≤ L ∧ L < 1 ∧ Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds L)
 \end{Verbatim}
@@ -23,12 +23,12 @@ axiomas: propext, Classical.choice, Quot.sound\par
 \noindent theorem · prova · linha 41\\
 \begin{Verbatim}
 ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.zero ↔
-  ⨅ N, ATK.Conditional.Riemann.DN N = 0
+  iInf  N, ATK.Conditional.Riemann.DN N = 0
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.RiemannStates.O1\_iff\_nao\_finito}
 \noindent theorem · prova · linha 73\\
-\textit{**O1 na linguagem dos 7 estados**: `D\_N → 0` ⟺ `D\_N` não está no estado `finito`.}\\
+{\small **O1 na linguagem dos 7 estados**: `D\_N → 0` ⟺ `D\_N` não está no estado `finito`.}\\
 \begin{Verbatim}
 Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) ↔
   ¬ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.finito
@@ -36,7 +36,7 @@ Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) ↔
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.RiemannStates.estado\_DN\_exclui}
 \noindent theorem · prova · linha 54\\
-\textit{Os estados `+∞`, `−∞`, `oscila` e `foraDominio` estão excluídos para `D\_N`.}\\
+{\small Os estados `+∞`, `−∞`, `oscila` e `foraDominio` estão excluídos para `D\_N`.}\\
 \begin{Verbatim}
 ¬ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.maisInf ∧
   ¬ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.menosInf ∧
@@ -47,7 +47,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.RiemannStates.estado\_DN\_dicotomia}
 \noindent theorem · prova · linha 30\\
-\textit{**Dicotomia**: `D\_N` está no estado `zero` ou no estado `finito`.}\\
+{\small **Dicotomia**: `D\_N` está no estado `zero` ou no estado `finito`.}\\
 \begin{Verbatim}
 ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.zero ∨
   ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.finito
@@ -57,19 +57,19 @@ axiomas: propext, Classical.choice, Quot.sound\par
 \noindent theorem · prova · linha 44\\
 \begin{Verbatim}
 ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.finito ↔
-  0 < ⨅ N, ATK.Conditional.Riemann.DN N
+  0 < iInf  N, ATK.Conditional.Riemann.DN N
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.RiemannStates.iInf\_DN\_lt\_one}
 \noindent theorem · prova · linha 26\\
-\textit{`D\_∞ = inf\_N D\_N ≤ D\_1 < 1`.}\\
+{\small `D\_∞ = inf\_N D\_N ≤ D\_1 < 1`.}\\
 \begin{Verbatim}
-⨅ N, ATK.Conditional.Riemann.DN N < 1
+iInf  N, ATK.Conditional.Riemann.DN N < 1
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.RiemannStates.riemann\_de\_nao\_finito}
 \noindent theorem · prova · linha 78\\
-\textit{Com a ponte de Báez-Duarte: excluir o estado `finito` para `D\_N` dá RH.}\\
+{\small Com a ponte de Báez-Duarte: excluir o estado `finito` para `D\_N` dá RH.}\\
 \begin{Verbatim}
 ATK.Conditional.Riemann.BaezDuarteCriterion →
   ¬ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.finito →
@@ -79,7 +79,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.RiemannStates.iInf\_DN\_nonneg}
 \noindent theorem · prova · linha 24\\
 \begin{Verbatim}
-0 ≤ ⨅ N, ATK.Conditional.Riemann.DN N
+0 ≤ iInf  N, ATK.Conditional.Riemann.DN N
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \end{document}

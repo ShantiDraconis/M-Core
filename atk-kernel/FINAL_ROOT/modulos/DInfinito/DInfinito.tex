@@ -8,23 +8,23 @@
 \setlength{\emergencystretch}{4em}
 \fvset{breaklines,breakanywhere,fontsize=\small,frame=leftline}
 \title{ATK.DInfinito}\author{Tiago Fagliari}
-\date{Pacote do FINAL\_ROOT --- fonte \texttt{atk-kernel/ATK/DInfinito.lean} --- commit \texttt{61ebcaa0523d}}
+\date{Pacote do FINAL\_ROOT --- fonte \texttt{atk-kernel/ATK/DInfinito.lean} --- commit \texttt{381e4f5a70e9}}
 \begin{document}\maketitle
 Estado do pacote: VERIFIED. \par
 Declarações: 9; com axioma fora de propext, Classical.choice e Quot.sound: 0.\par
 \subsection*{ATK.DInfinito.rh\_of\_dInf\_eq\_zero}
 \noindent theorem · prova · linha 49\\
-\textit{Contrapositiva: `D\_∞ = 0` não deixa zero fora da linha.}\\
+{\small Contrapositiva: `D\_∞ = 0` não deixa zero fora da linha.}\\
 \begin{Verbatim}
 ATK.DInfinito.dInf = 0 → RiemannHypothesis
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.DInfinito.dInf}
 \noindent def · construcao · linha 26\\
-\textit{`D\_∞ = inf\_N D\_N`.}\\
+{\small `D\_∞ = inf\_N D\_N`.}\\
 \begin{Verbatim}
 ℝ :=
-⨅ N, ATK.Conditional.Riemann.DN N
+iInf  N, ATK.Conditional.Riemann.DN N
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.DInfinito.tendsto\_dInf}
@@ -35,7 +35,7 @@ Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds ATK.DInfinito.dInf)
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.DInfinito.piso\_no\_limite}
 \noindent theorem · prova · linha 39\\
-\textit{**A condensação passa ao limite**: `m(ρ)² ≤ D\_∞`.}\\
+{\small **A condensação passa ao limite**: `m(ρ)² ≤ D\_∞`.}\\
 \begin{Verbatim}
 ∀ {ρ : ℂ}, riemannZeta ρ = 0 → 1 / 2 < ρ.re → ρ.re < 1 → ATK.ForaDaLinha.m ρ ^ 2 ≤ ATK.DInfinito.dInf
 \end{Verbatim}
@@ -48,7 +48,7 @@ Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) ↔ ATK.DInfinit
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.DInfinito.rh\_iff\_dInf\_eq\_zero}
 \noindent theorem · prova · linha 53\\
-\textit{**Com a necessidade como hipótese**: `RH ⟺ D\_∞ = 0`.}\\
+{\small **Com a necessidade como hipótese**: `RH ⟺ D\_∞ = 0`.}\\
 \begin{Verbatim}
 ATK.FechamentoO1.NecessidadeRH → (RiemannHypothesis ↔ ATK.DInfinito.dInf = 0)
 \end{Verbatim}
@@ -67,7 +67,7 @@ ATK.DInfinito.dInf ≤ 1
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.DInfinito.dInf\_pos\_of\_zeroFora}
 \noindent theorem · prova · linha 44\\
-\textit{**Um zero fora da linha força `D\_∞ > 0`.**}\\
+{\small **Um zero fora da linha força `D\_∞ > 0`.**}\\
 \begin{Verbatim}
 ∀ (ρ : ATK.ForaDaLinha.ZeroFora), 0 < ATK.DInfinito.dInf
 \end{Verbatim}
