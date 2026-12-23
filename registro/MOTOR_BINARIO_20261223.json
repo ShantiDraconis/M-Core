@@ -1,0 +1,648 @@
+{
+ "schema": "mcore.registro.v1/motor-binario",
+ "data": "2026-12-23",
+ "pergunta": "a 'matemática computacional binária' (operadores R, D, I, E, G, X, S sobre bits) gera mais candidatos aceitos pelo kernel do que a busca comum, nos bloqueios do FINAL_ROOT?",
+ "criterio_V": "kernel do Lean: elabora sem erro, #print axioms ⊆ {propext, Classical.choice, Quot.sound}, termo não usa o próprio alvo nem declaração de enunciado idêntico",
+ "ambiente": {
+  "lean": "leanprover/lean4:v4.34.1",
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612 (release atk-tooling-mathlib-d13f23b do M-Core)",
+  "pino_atual_atk_kernel": "lean 4.35.0 / mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "nota": "o cache da Mathlib do pino está bloqueado neste ambiente; usamos a Mathlib que o atk-kernel usou em out/2026. Qualquer aceito aqui fica VERIFICATION_REQUIRED até reconferir no pino.",
+  "modulos_atk_compilados": 178,
+  "modulos_atk_no_fecho": 202,
+  "modulos_que_caem_na_mathlib_d13f23b": "24 (cadeia FltRegular: HasUniqueDiv), entre eles ATK.SubelosBeal e ATK.IntegracaoFCBSD",
+  "gasto": "nenhum: só este ambiente; sem Railway, sem API"
+ },
+ "bloqueios": {
+  "total_no_registro": 760,
+  "restantes": 757,
+  "com_lacuna_demonstrativa": 67,
+  "sem_lacuna_demonstrativa": "690 (evidência desatualizada, workflows, módulos fora do build, PRs, 192 termos do atlas sem predicado no kernel): o motor não se aplica, não há o que 𝒱 julgar",
+  "testados": 53,
+  "testados_nota": "enunciados distintos que elaboram nesta Mathlib; cada um nos dois lados (prova de P e de ¬P)",
+  "fora": [
+   {
+    "id": "w_Beal.F1.2",
+    "tipo": "ELO_FINAL_ROOT_ABERTO",
+    "expr": "ATK.SubelosBeal.bealFor_mdc_regular",
+    "motivo": "enunciado não elabora na Mathlib d13f23b (módulo não compilou ou nome ausente)"
+   },
+   {
+    "id": "G.CLASSICO",
+    "tipo": "ELO_FINAL_ROOT_ABERTO",
+    "expr": "MCore.Terminal.FINAL_ROOT_SETE_OS",
+    "motivo": "agregado dos 7 wᵢ (lean/MCore, fora do atk-kernel); coberto pelos sete w_* individuais"
+   }
+  ]
+ },
+ "orcamento": {
+  "candidatos_por_braco_por_arquivo": 16,
+  "maxHeartbeats_por_candidato": 100000
+ },
+ "corpus": {
+  "modulos": 202,
+  "bytes": 4195312,
+  "bits": 33562496,
+  "sha256": "02cc0e0363b84a907c4ae3d84c82eee2f77a0a03196874b777b18eb7c49a2eae",
+  "nota": "fontes .lean do fecho de imports dos bloqueios matemáticos testados (202 módulos); o corpus de 17.104.656 bits citado na proposta não está registrado no repositório"
+ },
+ "corpus_17104656_bits": "não encontrado: nenhum arquivo, registro ou commit do M-Core tem esse número ou um arquivo de 2.138.082 bytes",
+ "dimensoes_em_bits": {
+  "binaria": {
+   "fracao_de_uns": 0.411689
+  },
+  "sequencial": {
+   "corridas": 16183109,
+   "corrida_media": 2.0739,
+   "corrida_max": 11
+  },
+  "espectral": {
+   "periodos_dominantes_em_bits_no_primeiro_Mbit": [
+    4.0,
+    2.667,
+    8.0,
+    2.0,
+    1048576.0
+   ],
+   "leitura": "período 8 = estrutura de byte do UTF-8; não é informação matemática"
+  },
+  "informacional": {
+   "razao_zlib": 0.2179
+  }
+ },
+ "teste_posicional": {
+  "bruto": {
+   "modo": "bruto",
+   "n_abertos": 47,
+   "n_provados": 4074,
+   "auc": {
+    "fracao_uns": 0.4545,
+    "entropia_bit": 0.4545,
+    "corrida_media": 0.2832,
+    "razao_zlib": 0.829,
+    "comprimento_bits": 0.2325
+   },
+   "vs_teoremas_mesmo_comprimento": {
+    "fracao_uns": 0.3613,
+    "entropia_bit": 0.3613,
+    "corrida_media": 0.355,
+    "razao_zlib": 0.6203,
+    "comprimento_bits": 0.4986
+   },
+   "vs_outras_defs_mesmo_comprimento": {
+    "fracao_uns": 0.5692,
+    "entropia_bit": 0.5692,
+    "corrida_media": 0.3252,
+    "razao_zlib": 0.6081,
+    "comprimento_bits": 0.4995
+   },
+   "n_outras_defs": 1018,
+   "leitura": "AUC perto de 0,5 nas estatísticas de bits (fora o comprimento) = um enunciado aberto não deixa marca própria no fluxo de bits; o que o separa é o significado, que só o kernel julga"
+  },
+  "sem_comentarios": {
+   "modo": "codigo",
+   "n_abertos": 47,
+   "n_provados": 4074,
+   "auc": {
+    "fracao_uns": 0.3522,
+    "entropia_bit": 0.3522,
+    "corrida_media": 0.3424,
+    "razao_zlib": 0.8395,
+    "comprimento_bits": 0.1765
+   },
+   "vs_teoremas_mesmo_comprimento": {
+    "fracao_uns": 0.2808,
+    "entropia_bit": 0.2808,
+    "corrida_media": 0.4276,
+    "razao_zlib": 0.5779,
+    "comprimento_bits": 0.4941
+   },
+   "vs_outras_defs_mesmo_comprimento": {
+    "fracao_uns": 0.5206,
+    "entropia_bit": 0.5206,
+    "corrida_media": 0.3954,
+    "razao_zlib": 0.5786,
+    "comprimento_bits": 0.4991
+   },
+   "n_outras_defs": 1018,
+   "leitura": "AUC perto de 0,5 nas estatísticas de bits (fora o comprimento) = um enunciado aberto não deixa marca própria no fluxo de bits; o que o separa é o significado, que só o kernel julga"
+  }
+ },
+ "resultado": {
+  "calibracao": {
+   "arquivos": 60,
+   "motor": {
+    "candidatos": 960,
+    "aceitos": 8,
+    "alvos_fechados": 2,
+    "vereditos": {
+     "rejeitado_elaboracao": 946,
+     "vazamento": 6,
+     "aceito": 8
+    }
+   },
+   "linha_de_base": {
+    "candidatos": 960,
+    "aceitos": 63,
+    "alvos_fechados": 16,
+    "vereditos": {
+     "vazamento": 101,
+     "rejeitado_elaboracao": 796,
+     "aceito": 63
+    }
+   },
+   "so_motor": 0,
+   "so_linha_de_base": 14,
+   "por_origem_do_teorema": {
+    "geradas_automaticamente": {
+     "teoremas": 19,
+     "motor": 2,
+     "linha_de_base": 16
+    },
+    "escritas_no_repo": {
+     "teoremas": 41,
+     "motor": 0,
+     "linha_de_base": 0
+    }
+   }
+  },
+  "alvo": {
+   "arquivos": 106,
+   "motor": {
+    "candidatos": 1696,
+    "aceitos": 3,
+    "alvos_fechados": 2,
+    "vereditos": {
+     "rejeitado_elaboracao": 1693,
+     "aceito": 3
+    }
+   },
+   "linha_de_base": {
+    "candidatos": 1696,
+    "aceitos": 4,
+    "alvos_fechados": 3,
+    "vereditos": {
+     "rejeitado_elaboracao": 1692,
+     "aceito": 4
+    }
+   },
+   "so_motor": 0,
+   "so_linha_de_base": 1
+  }
+ },
+ "aceitos_no_alvo": [
+  {
+   "arquivo": "alvo/B1/pos",
+   "bloqueio": "B1",
+   "lado": "prova",
+   "tatica": "by exact ATK.BaezDuarteBridge.baezDuarteCriterion",
+   "origem": "motor",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "arquivo": "alvo/B1/pos",
+   "bloqueio": "B1",
+   "lado": "prova",
+   "tatica": "by exact?",
+   "origem": "base",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "arquivo": "alvo/B1/pos",
+   "bloqueio": "B1",
+   "lado": "prova",
+   "tatica": "by intro h; exact?",
+   "origem": "base",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "arquivo": "alvo/B4/pos",
+   "bloqueio": "B4",
+   "lado": "prova",
+   "tatica": "by apply ATK.CookLevinNP.cookLevin",
+   "origem": "motor",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "arquivo": "alvo/B4/pos",
+   "bloqueio": "B4",
+   "lado": "prova",
+   "tatica": "by unfold ATK.Conditional.PvsNP.CookLevin at *; exact ATK.CookLevinNP.cookLevin",
+   "origem": "motor",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "arquivo": "alvo/B4/pos",
+   "bloqueio": "B4",
+   "lado": "prova",
+   "tatica": "by exact?",
+   "origem": "base",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "arquivo": "alvo/B9/pos",
+   "bloqueio": "B9",
+   "lado": "prova",
+   "tatica": "by exact?",
+   "origem": "base",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  }
+ ],
+ "leitura_dos_aceitos_no_alvo": {
+  "B1": "já provado no kernel por ATK.BaezDuarteBridge.baezDuarteCriterion (alvo ATK, auditoria_axiomas.tsv e EVIDENCE_REGISTRY); o bloqueio é de evidência/registro, não lacuna matemática; nada novo foi preenchido",
+  "B4": "já provado no kernel por ATK.CookLevinNP.cookLevin (alvo ATK, auditoria_axiomas.tsv e EVIDENCE_REGISTRY); o bloqueio é de evidência/registro, não lacuna matemática; nada novo foi preenchido",
+  "B9": "já provado no kernel por ATK.BLProva.bohrLandau (alvo ATK, auditoria_axiomas.tsv e EVIDENCE_REGISTRY); o bloqueio é de evidência/registro, não lacuna matemática; nada novo foi preenchido"
+ },
+ "lacunas_novas_preenchidas": 0,
+ "refutacoes_aceitas": 0,
+ "aceitos_na_calibracao": [
+  {
+   "teorema": "ATK.IndeterminacyStates.Comporta.eq_5",
+   "tatica": "by exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.IndeterminacyStates.Comporta.eq_5",
+   "tatica": "by tauto",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.IndeterminacyStates.Comporta.eq_5",
+   "tatica": "by intro h; exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ComposicaoTM2.pushes.eq_3",
+   "tatica": "by apply ATK.ComposicaoTM2.pushes.eq_2",
+   "origem": "motor"
+  },
+  {
+   "teorema": "ATK.ComposicaoTM2.pushes.eq_3",
+   "tatica": "by exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ComposicaoTM2.pushes.eq_3",
+   "tatica": "by aesop",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ComposicaoTM2.pushes.eq_3",
+   "tatica": "by tauto",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ComposicaoTM2.pushes.eq_3",
+   "tatica": "by intro h; exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.SATemNP.falha.eq_1",
+   "tatica": "by exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.SATemNP.falha.eq_1",
+   "tatica": "by aesop",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.SATemNP.falha.eq_1",
+   "tatica": "by rfl",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.SATemNP.falha.eq_1",
+   "tatica": "by trivial",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.SATemNP.falha.eq_1",
+   "tatica": "by tauto",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.SATemNP.falha.eq_1",
+   "tatica": "by constructor <;> simp",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.SATemNP.prog.eq_13",
+   "tatica": "by exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.SATemNP.prog.eq_13",
+   "tatica": "by aesop",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.SATemNP.prog.eq_13",
+   "tatica": "by tauto",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.SATemNP.prog.eq_13",
+   "tatica": "by intro h; exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.SATemNP.deBits.eq_def",
+   "tatica": "by aesop",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.CookLevinTableau.Tab.celulas.eq_1",
+   "tatica": "by exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.CookLevinTableau.Tab.celulas.eq_1",
+   "tatica": "by aesop",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.CookLevinTableau.Tab.celulas.eq_1",
+   "tatica": "by tauto",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.CookLevinTableau.Tab.celulas.eq_1",
+   "tatica": "by intro h; exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "fltIdeals.eq_1",
+   "tatica": "by aesop",
+   "origem": "base"
+  },
+  {
+   "teorema": "fltIdeals.eq_1",
+   "tatica": "by tauto",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ZeroClasses.Forcar.cEx.eq_1",
+   "tatica": "by exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ZeroClasses.Forcar.cEx.eq_1",
+   "tatica": "by aesop",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ZeroClasses.Forcar.cEx.eq_1",
+   "tatica": "by rfl",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ZeroClasses.Forcar.cEx.eq_1",
+   "tatica": "by trivial",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ZeroClasses.Forcar.cEx.eq_1",
+   "tatica": "by tauto",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ZeroClasses.Forcar.cEx.eq_1",
+   "tatica": "by constructor <;> simp",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.Indeterminacy.Quatro.mk.sizeOf_spec",
+   "tatica": "by decide",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.Indeterminacy.Quatro.mk.sizeOf_spec",
+   "tatica": "by trivial",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.Indeterminacy.Quatro.mk.sizeOf_spec",
+   "tatica": "by tauto",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.SATemNP.Lb.Ls.sizeOf_spec",
+   "tatica": "by exact ATK.ConvergenceLedger.ObState.VERIFIED_EXTERNAL.sizeOf_spec",
+   "origem": "motor"
+  },
+  {
+   "teorema": "ATK.SATemNP.Lb.Ls.sizeOf_spec",
+   "tatica": "by exact ATK.SATemNP.ML.l0.sizeOf_spec",
+   "origem": "motor"
+  },
+  {
+   "teorema": "ATK.SATemNP.Lb.Ls.sizeOf_spec",
+   "tatica": "by exact ATK.ConvergenceLedger.ObState.CONVERGING.sizeOf_spec",
+   "origem": "motor"
+  },
+  {
+   "teorema": "ATK.SATemNP.Lb.Ls.sizeOf_spec",
+   "tatica": "by first | exact ATK.SATemNP.Lb.R.sizeOf_spec | exact (ATK.SATemNP.Lb.R.sizeOf_spec _) | exact (ATK.SATemNP.Lb.R.sizeOf_spec _ _)",
+   "origem": "motor"
+  },
+  {
+   "teorema": "ATK.SATemNP.Lb.Ls.sizeOf_spec",
+   "tatica": "by apply ATK.SATemNP.Lb.R.sizeOf_spec",
+   "origem": "motor"
+  },
+  {
+   "teorema": "ATK.SATemNP.Lb.Ls.sizeOf_spec",
+   "tatica": "by apply ATK.SATemNP.Pk.w.sizeOf_spec",
+   "origem": "motor"
+  },
+  {
+   "teorema": "ATK.SATemNP.Lb.Ls.sizeOf_spec",
+   "tatica": "by apply ATK.IndeterminacyStates.Estado7.foraDominio.sizeOf_spec",
+   "origem": "motor"
+  },
+  {
+   "teorema": "ATK.SATemNP.Lb.Ls.sizeOf_spec",
+   "tatica": "by exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.SATemNP.Lb.Ls.sizeOf_spec",
+   "tatica": "by decide",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.SATemNP.Lb.Ls.sizeOf_spec",
+   "tatica": "by rfl",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.SATemNP.Lb.Ls.sizeOf_spec",
+   "tatica": "by trivial",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.SATemNP.Lb.Ls.sizeOf_spec",
+   "tatica": "by tauto",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.SATemNP.Lb.Ls.sizeOf_spec",
+   "tatica": "by constructor <;> simp",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ModeloPNP.pil.eq_1",
+   "tatica": "by exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ModeloPNP.pil.eq_1",
+   "tatica": "by aesop",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ModeloPNP.pil.eq_1",
+   "tatica": "by tauto",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ModeloPNP.pil.eq_1",
+   "tatica": "by intro h; exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ZeroCert.dl.eq_1",
+   "tatica": "by exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ZeroCert.dl.eq_1",
+   "tatica": "by rfl",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ZeroCert.dl.eq_1",
+   "tatica": "by trivial",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ZeroCert.dl.eq_1",
+   "tatica": "by tauto",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ZeroCert.dl.eq_1",
+   "tatica": "by constructor <;> simp",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ComposicaoTM2.progc.eq_4",
+   "tatica": "by exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ComposicaoTM2.progc.eq_4",
+   "tatica": "by aesop",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ComposicaoTM2.progc.eq_4",
+   "tatica": "by tauto",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ComposicaoTM2.progc.eq_4",
+   "tatica": "by intro h; exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.BSDInvariantes.emparelhamento.eq_1",
+   "tatica": "by exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.BSDInvariantes.emparelhamento.eq_1",
+   "tatica": "by aesop",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.BSDInvariantes.emparelhamento.eq_1",
+   "tatica": "by tauto",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.BSDInvariantes.emparelhamento.eq_1",
+   "tatica": "by intro h; exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ZeroClasses.OffLine.eq_1",
+   "tatica": "by exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ZeroClasses.OffLine.eq_1",
+   "tatica": "by aesop",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ZeroClasses.OffLine.eq_1",
+   "tatica": "by tauto",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.ZeroClasses.OffLine.eq_1",
+   "tatica": "by intro h; exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.Compilador.WF.eq_1",
+   "tatica": "by exact?",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.Compilador.WF.eq_1",
+   "tatica": "by tauto",
+   "origem": "base"
+  },
+  {
+   "teorema": "ATK.Compilador.WF.eq_1",
+   "tatica": "by intro h; exact?",
+   "origem": "base"
+  }
+ ],
+ "estado_da_frente": {
+  "estado": "REFUTED",
+  "escopo": "uso como gerador de candidatos de prova/refutação para os bloqueios do FINAL_ROOT",
+  "regra": "CONVERGING se o motor fecha mais alvos que a linha de base (ou empata no alvo e vence na calibração); REFUTED caso contrário"
+ }
+}
