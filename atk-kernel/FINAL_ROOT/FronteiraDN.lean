@@ -49,6 +49,8 @@ alias integral_fr_sq_0_inf := ATK.GramExato.integral_Ioi_zero_fr_sq
 alias log_dois_pi_menos_gamma_pos := ATK.GramExato.log_two_pi_sub_gamma_pos
 /-- `D₁ = 1 − (1 − γ)²/(log 2π − γ)`. -/
 alias D_um := ATK.GramExato.DN_um
+/-- `D₀ = 1` (`‖χ‖² = 1`). -/
+alias D_zero := ATK.RiemannFaithful.DN_zero_eq_one
 
 /-! ## Reciprocidade `D · T = 1` -/
 
@@ -91,6 +93,29 @@ alias captura_quadratica_atingida := ATK.RHCaptureAlgebra.quadratic_capture_atta
 alias captura_relativa_passo := ATK.RHCaptureAlgebra.relative_capture_step
 /-- `d_n ≤ d_0 · exp(−∑_{k<n} a_k)` quando `d_{n+1} = d_n (1 − a_n)`. -/
 alias captura_finita := ATK.RHCaptureAlgebra.finite_capture_bound
+
+/-- Exclusão de piso para o `D_N` concreto: `L ≤ D_n` para todo `n` dá
+`L · ∑_{n<N} (1 − D_{n+1}/D_n) ≤ D_0 − D_N`. -/
+alias exclusao_de_piso_DN := ATK.RiemannConcrete.DN_relative_loss_bound
+
+/-- **Exclusão de piso para qualquer sequência antítona com piso positivo**:
+`∑_{k<n} (1 − D_{k+1}/D_k) ≤ (D_0 − D_n)/L`. Uma perda relativa acumulada ilimitada exclui,
+portanto, todo piso positivo. -/
+theorem exclusao_de_piso (D : ℕ → ℝ) (L : ℝ) (hL : 0 < L) (hD : ∀ k, L ≤ D k)
+    (hmono : ∀ k, D (k + 1) ≤ D k) (n : ℕ) :
+    ∑ k ∈ Finset.range n, (1 - D (k + 1) / D k) ≤ (D 0 - D n) / L := by
+  have hterm : ∀ k, 1 - D (k + 1) / D k ≤ (D k - D (k + 1)) / L := by
+    intro k
+    have hDk : 0 < D k := lt_of_lt_of_le hL (hD k)
+    have h1 : 1 - D (k + 1) / D k = (D k - D (k + 1)) / D k := by
+      rw [sub_div, div_self (ne_of_gt hDk)]
+    rw [h1]
+    exact div_le_div_of_nonneg_left (sub_nonneg.mpr (hmono k)) hL (hD k)
+  calc ∑ k ∈ Finset.range n, (1 - D (k + 1) / D k)
+      ≤ ∑ k ∈ Finset.range n, (D k - D (k + 1)) / L :=
+        Finset.sum_le_sum fun k _ => hterm k
+    _ = (D 0 - D n) / L := by
+      rw [← Finset.sum_div, Finset.sum_range_sub' D n]
 
 /-! ## Critério de ganho e cauda -/
 
@@ -154,6 +179,9 @@ end FINAL_ROOT.FronteiraDN
 
 #print axioms FINAL_ROOT.FronteiraDN.incremento_inverso
 #print axioms FINAL_ROOT.FronteiraDN.telescopia_inversa
+#print axioms FINAL_ROOT.FronteiraDN.exclusao_de_piso
+#print axioms FINAL_ROOT.FronteiraDN.exclusao_de_piso_DN
+#print axioms FINAL_ROOT.FronteiraDN.D_zero
 #print axioms FINAL_ROOT.FronteiraDN.integral_fr_sq_0_1
 #print axioms FINAL_ROOT.FronteiraDN.integral_fr_sq_0_inf
 #print axioms FINAL_ROOT.FronteiraDN.D_um

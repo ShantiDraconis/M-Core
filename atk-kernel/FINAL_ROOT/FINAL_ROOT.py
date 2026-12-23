@@ -721,6 +721,30 @@ def fronteira_dn(idx: dict) -> dict:
         "rota_multiescala": "∑ α_k = +∞ ⇒ D_∞ = 0 é a captura divergente já no kernel; a forma uniforme D_{N²} ≤ q·D_N está em ATK.ContracaoMultiescala (q < 1 ⇒ RH; piso log ⇒ q ≥ 1/2) e continua aberta",
         "closure_calculus": "não há módulo ou arquivo ClosureCalculus no repositório M-Core (busca por nome e por texto)",
     }
+    # destinos dos dez limites lim D(x) = 0 com x nas formas 0/∞, ∞/0, …, extensão D(x) = D_{⌊x⌋}
+    D0, D1 = mpmath.mpf(1), d1
+    formas = [
+        ("0₁/∞₁", "t^(−2)", "0⁺", 0), ("∞₁/0₁", "t^2", "∞", None), ("∞₁/∞₂", "t^(−1)", "0⁺", 0),
+        ("0₁/0₂", "t", "∞", None), ("0₁·∞₁", "1 (exato)", "1", 1), ("∞₁^(0₁)", "t^(1/t)", "1⁺", 1),
+        ("0₁^(∞₁)", "t^(−t)", "0⁺", 0), ("√∞₁", "t^(1/2)", "∞", None), ("∞₁·∞₁", "t^2", "∞", None),
+        ("∞₁!", "Γ(t+1)", "∞", None), ("0₁^(0₁)", "t^(−1/t)", "1⁻", 0)]
+    destinos = []
+    for nome, expr, dest, idxv in formas:
+        if idxv is None:
+            val, estado = "D_∞ (desconhecido; 0 ≤ D_∞ ≤ D_" + str(nmax) + " = " + f(D[nmax], 12) + ")", "ABERTA: equivale a D_N → 0, logo a RH pela ponte"
+        elif idxv == 0:
+            val, estado = "D_0 = 1 (exato, ATK.RiemannFaithful.DN_zero_eq_one)", "FALSA: o limite é 1, não 0"
+        else:
+            val, estado = "D_1 = 1 − (1−γ)²/(log 2π − γ) = " + f(D1, 30) + " (exato, ATK.GramExato.DN_um)", "FALSA: o limite é D_1 ≠ 0"
+        destinos.append({"forma": nome, "x_em_t": expr, "destino_de_x": dest, "indice_limite": idxv if idxv is not None else "∞",
+                         "lim_D": val, "equacao_lim_D_igual_0": estado})
+    out["destinos_dos_limites"] = {
+        "extensao": "D(x) = D_{⌊x⌋} (a extensão em degraus da sequência antítona; não exige derivada)",
+        "parametrizacao": "0_a = t^(−a), ∞_a = t^a, t → +∞",
+        "tabela": destinos,
+        "generalizacao": "∞_a/∞_b = t^(a−b): a < b → 0⁺ (D_0 = 1); a = b → 1 (D_1); a > b → ∞ (D_∞)",
+        "derivada": "na extensão em degraus D'(x) = 0 fora dos inteiros: a derivada não carrega informação; ela está nos saltos D_N − D_{N+1} = u_N²/s_N. x' → 0 também não determina o destino (x = √t: x → ∞ e x' → 0).",
+        "conclusao": f"das {len(destinos)} formas, {sum(1 for x in destinos if x['indice_limite'] != '∞')} dão equações falsas (limite D_0 = 1 ou D_1 = 0,8582…) e {sum(1 for x in destinos if x['indice_limite'] == '∞')} levam ao destino ∞ e reproduzem a obrigação aberta D_∞ = 0; nenhuma substituição de zeros e infinitos determina D_∞."}
     # escala do quadrado: D_{N²}/D_N nos dados e cadeias t, t², t⁴, …
     quad = [(n, D[n * n] / D[n]) for n in range(2, int(mpmath.floor(mpmath.sqrt(nmax))) + 1)]
     q10 = [r for n, r in quad if n >= 10]
@@ -1561,6 +1585,15 @@ def tex_dn(M: dict) -> str:
         L += [r"\bottomrule\end{longtable}}", "",
               tx(f"Minorante harmônica por passo ({mh['hipotese']}): vale em {mh['vale_em']} de {mh['de']} passos; primeira falha em n = {mh['primeira_falha_n']}. "
                  f"Minorante diádica: (k+2)β_k entre {md['minimo']} e {md['maximo']} para k ≤ {md['k_ate']}; {md['leitura']}."), ""]
+    dl = dn.get("destinos_dos_limites")
+    if dl:
+        L += [r"\subsection*{Destinos dos limites com zeros e infinitos parametrizados}",
+              tx(f"Parametrização {dl['parametrizacao']}; extensão {dl['extensao']}."), "",
+              r"{\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{1.5cm}>{\raggedright}p{1.6cm}>{\raggedright}p{1.0cm}>{\raggedright}p{7.6cm}>{\raggedright\arraybackslash}p{4.4cm}}",
+              r"\toprule forma & $x(t)$ & destino & $\lim D(x)$ & equação $\lim D = 0$ \\ \midrule"]
+        for r in dl["tabela"]:
+            L.append(f"{tx(r['forma'])} & {tx(r['x_em_t'])} & {tx(r['destino_de_x'])} & {txb(r['lim_D'])} & {txb(r['equacao_lim_D_igual_0'])} \\\\")
+        L += [r"\bottomrule\end{longtable}}", tx(dl["generalizacao"] + ". " + dl["derivada"] + " " + dl["conclusao"]), ""]
     eq = dn.get("escala_quadrado")
     if eq:
         L += [r"\textbf{Escala do quadrado} (" + tt(eq["kernel"]) + r"): razão $D_{N^2}/D_N$ para $N = " + f"{eq['N_de']}..{eq['N_ate']}" + "$ entre " + tx(eq["minimo"]) + " e " + tx(eq["maximo"]) +
@@ -2099,6 +2132,14 @@ def gen_md(M: dict) -> str:
         L += ["", f"- Ajuste potências: c₀ = {a['c0']}, c₁ = {a['c1']}, c₂ = {a['c2']} (erro máx. {a['erro_max']}); ajuste log: a = {b['a']}, b = {b['b']} (erro máx. {b['erro_max']}).",
               f"- Extrapolação [200, 800] → N = {nm.get('N_max')}: real {e['real']}, potências {e['potencias']}, log {e['log']}. {tp['leitura_numerica']}"]
         L += [f"- {x}" for x in tp["sistema_bilateral"]] + [f"- {tp[k]}" for k in ("algebra_de_zeros_e_infinitos", "lhopital_de_potencias", "residuo_reindexado", "rota_multiescala", "closure_calculus")]
+    dl = dn.get("destinos_dos_limites")
+    if dl:
+        L += ["", "### Destinos dos limites com zeros e infinitos parametrizados", "",
+              f"Parametrização {dl['parametrizacao']}; extensão {dl['extensao']}.", "",
+              "| forma | x(t) | destino | lim D(x) | equação lim D = 0 |", "|---|---|---|---|---|"]
+        for r in dl["tabela"]:
+            L.append(f"| {r['forma']} | {r['x_em_t']} | {r['destino_de_x']} | {r['lim_D']} | {r['equacao_lim_D_igual_0']} |")
+        L += ["", f"- {dl['generalizacao']}", f"- {dl['derivada']}", f"- {dl['conclusao']}"]
     eq = dn.get("escala_quadrado")
     if eq:
         L += ["", f"### Escala do quadrado ({eq['kernel']})", "",

@@ -79,6 +79,7 @@ Módulo [`FronteiraDN.lean`](FronteiraDN.lean) (alvo `FINAL_ROOT_DN`). Normaliza
 | `integral_fr_sq_0_inf` | `ATK.GramExato.integral_Ioi_zero_fr_sq` ([GramExato.lean:194](https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L194)) | `theorem integral_Ioi_zero_fr_sq : ∫ t in Ioi (0 : ℝ), fr t ^ 2 = Real.log (2 * π) - eulerMascheroniConstant` |
 | `log_dois_pi_menos_gamma_pos` | `ATK.GramExato.log_two_pi_sub_gamma_pos` ([GramExato.lean:212](https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L212)) | `theorem log_two_pi_sub_gamma_pos : 0 < Real.log (2 * π) - eulerMascheroniConstant` |
 | `D_um` | `ATK.GramExato.DN_um` ([GramExato.lean:224](https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L224)) | `theorem DN_um : DN 1 = 1 - (1 - eulerMascheroniConstant) ^ 2 / (Real.log (2 * π) - eulerMascheroniConstant)` |
+| `D_zero` | `ATK.RiemannFaithful.DN_zero_eq_one` ([RiemannFaithful.lean:157](https://github.com/ShantiDraconis/M-Core/blob/4ecea240e3abe62d7f314a216a7bb9a78854a5bb/atk-kernel/ATK/RiemannFaithful.lean#L157)) | `theorem DN_zero_eq_one : DN 0 = 1` |
 | `limiar_reciproco` | `ATK.ZeroInfinityDuality.reciprocal_threshold` ([ZeroInfinityDuality.lean:5](https://github.com/ShantiDraconis/M-Core/blob/0877890f430729d41e841e63d42b4f37bc20905e/atk-kernel/ATK/ZeroInfinityDuality.lean#L5)) | `theorem reciprocal_threshold (d M : ℝ) (hd : 0 < d) (hM : 0 < M) : d < 1 / M ↔ M < 1 / d` |
 | `dualidade_zero_infinito` | `ATK.ZeroInfinityDuality.bilateral` ([ZeroInfinityDuality.lean:9](https://github.com/ShantiDraconis/M-Core/blob/0877890f430729d41e841e63d42b4f37bc20905e/atk-kernel/ATK/ZeroInfinityDuality.lean#L9)) | `theorem bilateral (D : ℕ → ℝ) (hD : ∀ n, 0 < D n) : (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, D n < ε) ↔ (∀ M : ℝ, 0 < M → ∃ N : ℕ, ∀ n ≥ N, M < 1 / D n)` |
 | `coexistencia` | `ATK.ZeroInfinityDuality.coexistence` ([ZeroInfinityDuality.lean:25](https://github.com/ShantiDraconis/M-Core/blob/0877890f430729d41e841e63d42b4f37bc20905e/atk-kernel/ATK/ZeroInfinityDuality.lean#L25)) | `theorem coexistence (x : ℝ) (hx : 0 ≤ x) : x / (1 + x) + 1 / (1 + x) = 1` |
@@ -96,6 +97,8 @@ Módulo [`FronteiraDN.lean`](FronteiraDN.lean) (alvo `FINAL_ROOT_DN`). Normaliza
 | `captura_quadratica_atingida` | `ATK.RHCaptureAlgebra.quadratic_capture_attained` ([RHCaptureAlgebra.lean:14](https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHCaptureAlgebra.lean#L14)) | `theorem quadratic_capture_attained (d b s : ℝ) (hs : 0 < s) : d - 2*b*(b/s) + s*(b/s)^2 = d - b^2/s` |
 | `captura_relativa_passo` | `ATK.RHCaptureAlgebra.relative_capture_step` ([RHCaptureAlgebra.lean:19](https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHCaptureAlgebra.lean#L19)) | `theorem relative_capture_step (d a : ℝ) (hd : 0 ≤ d) : d * (1-a) ≤ d * Real.exp (-a)` |
 | `captura_finita` | `ATK.RHCaptureAlgebra.finite_capture_bound` ([RHCaptureAlgebra.lean:26](https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHCaptureAlgebra.lean#L26)) | `theorem finite_capture_bound (d a : ℕ → ℝ) (hd : ∀ n, 0 ≤ d n) (hstep : ∀ n, d (n+1) = d n * (1-a n)) (n : ℕ) : d n ≤ d 0 * Real.exp (- ∑ k ∈ Finset.range n, a k)` |
+| `exclusao_de_piso_DN` | `ATK.RiemannConcrete.DN_relative_loss_bound` ([RiemannConcrete.lean:92](https://github.com/ShantiDraconis/M-Core/blob/ef2b1575824e0d3bead1178e5d066c1408286756/atk-kernel/ATK/RiemannConcrete.lean#L92)) | `theorem DN_relative_loss_bound (L : ℝ) (hL : 0 < L) (floor : ∀ n, L ≤ DN n) (N : ℕ) : L * (∑ n ∈ Finset.range N, (1 - DN (n+1) / DN n)) ≤ DN 0 - DN N` |
+| `exclusao_de_piso` | `(novo)` | `theorem exclusao_de_piso (D : ℕ → ℝ) (L : ℝ) (hL : 0 < L) (hD : ∀ k, L ≤ D k) (hmono : ∀ k, D (k + 1) ≤ D k) (n : ℕ) : ∑ k ∈ Finset.range n, (1 - D (k + 1) / D k) ≤ (D 0 - D n) / L` |
 | `cauda` | `ATK.GramExato.cauda` ([GramExato.lean:266](https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L266)) | `theorem cauda (N : ℕ) : HasSum (fun k => DN (N + k) - DN (N + k + 1)) (DN N - ATK.DInfinito.dInf)` |
 | `D_infinito_eq` | `ATK.GramExato.dInf_eq` ([GramExato.lean:281](https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L281)) | `theorem dInf_eq (N : ℕ) : ATK.DInfinito.dInf = DN N - ∑' k, (DN (N + k) - DN (N + k + 1))` |
 | `tende_zero_iff_ganho` | `ATK.GramExato.tende_zero_iff_ganho` ([GramExato.lean:286](https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L286)) | `theorem tende_zero_iff_ganho (D : ℕ → ℝ) (hD : Antitone D) (h0 : ∀ N, 0 ≤ D N) : Tendsto D atTop (𝓝 0) ↔ ∀ ε > 0, ∃ δ > 0, ∀ N, ε ≤ D N → ∃ M > N, D M ≤ D N - δ` |
@@ -190,6 +193,28 @@ Proposta: D(x) = c₀ + c₁/x + c₂/x² + … e o sistema lim[D(t²) − t²D'
 - R_r(t) = D_{⌊t^r⌋} → D_∞ e 0 ≤ R_8 ≤ R_4 ≤ R_2 ≤ R_1 ≤ 1 (t ≥ 1): corretos; a soma telescópica entre escalas = D_{⌊t⌋} − D_∞ exige t > 1 (com t = 1 todos os termos são D_1 e a soma é 0)
 - ∑ α_k = +∞ ⇒ D_∞ = 0 é a captura divergente já no kernel; a forma uniforme D_{N²} ≤ q·D_N está em ATK.ContracaoMultiescala (q < 1 ⇒ RH; piso log ⇒ q ≥ 1/2) e continua aberta
 - não há módulo ou arquivo ClosureCalculus no repositório M-Core (busca por nome e por texto)
+
+### Destinos dos limites com zeros e infinitos parametrizados
+
+Parametrização 0_a = t^(−a), ∞_a = t^a, t → +∞; extensão D(x) = D_{⌊x⌋} (a extensão em degraus da sequência antítona; não exige derivada).
+
+| forma | x(t) | destino | lim D(x) | equação lim D = 0 |
+|---|---|---|---|---|
+| 0₁/∞₁ | t^(−2) | 0⁺ | D_0 = 1 (exato, ATK.RiemannFaithful.DN_zero_eq_one) | FALSA: o limite é 1, não 0 |
+| ∞₁/0₁ | t^2 | ∞ | D_∞ (desconhecido; 0 ≤ D_∞ ≤ D_1500 = 0.0062441244854) | ABERTA: equivale a D_N → 0, logo a RH pela ponte |
+| ∞₁/∞₂ | t^(−1) | 0⁺ | D_0 = 1 (exato, ATK.RiemannFaithful.DN_zero_eq_one) | FALSA: o limite é 1, não 0 |
+| 0₁/0₂ | t | ∞ | D_∞ (desconhecido; 0 ≤ D_∞ ≤ D_1500 = 0.0062441244854) | ABERTA: equivale a D_N → 0, logo a RH pela ponte |
+| 0₁·∞₁ | 1 (exato) | 1 | D_1 = 1 − (1−γ)²/(log 2π − γ) = 0.858212051395510884669960242956 (exato, ATK.GramExato.DN_um) | FALSA: o limite é D_1 ≠ 0 |
+| ∞₁^(0₁) | t^(1/t) | 1⁺ | D_1 = 1 − (1−γ)²/(log 2π − γ) = 0.858212051395510884669960242956 (exato, ATK.GramExato.DN_um) | FALSA: o limite é D_1 ≠ 0 |
+| 0₁^(∞₁) | t^(−t) | 0⁺ | D_0 = 1 (exato, ATK.RiemannFaithful.DN_zero_eq_one) | FALSA: o limite é 1, não 0 |
+| √∞₁ | t^(1/2) | ∞ | D_∞ (desconhecido; 0 ≤ D_∞ ≤ D_1500 = 0.0062441244854) | ABERTA: equivale a D_N → 0, logo a RH pela ponte |
+| ∞₁·∞₁ | t^2 | ∞ | D_∞ (desconhecido; 0 ≤ D_∞ ≤ D_1500 = 0.0062441244854) | ABERTA: equivale a D_N → 0, logo a RH pela ponte |
+| ∞₁! | Γ(t+1) | ∞ | D_∞ (desconhecido; 0 ≤ D_∞ ≤ D_1500 = 0.0062441244854) | ABERTA: equivale a D_N → 0, logo a RH pela ponte |
+| 0₁^(0₁) | t^(−1/t) | 1⁻ | D_0 = 1 (exato, ATK.RiemannFaithful.DN_zero_eq_one) | FALSA: o limite é 1, não 0 |
+
+- ∞_a/∞_b = t^(a−b): a < b → 0⁺ (D_0 = 1); a = b → 1 (D_1); a > b → ∞ (D_∞)
+- na extensão em degraus D'(x) = 0 fora dos inteiros: a derivada não carrega informação; ela está nos saltos D_N − D_{N+1} = u_N²/s_N. x' → 0 também não determina o destino (x = √t: x → ∞ e x' → 0).
+- das 11 formas, 6 dão equações falsas (limite D_0 = 1 ou D_1 = 0,8582…) e 5 levam ao destino ∞ e reproduzem a obrigação aberta D_∞ = 0; nenhuma substituição de zeros e infinitos determina D_∞.
 
 ### Escala do quadrado (ATK.ContracaoMultiescala (riemann_de_contracao_quadrado, quadrado_exige_meio))
 
