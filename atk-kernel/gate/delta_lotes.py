@@ -28,6 +28,14 @@ LAKE = os.environ.get("GATE_LAKE", "lake")
 USD_MIN = float(os.environ.get("GATE_USD_MIN", "0.00926"))
 TETO_TOTAL = float(os.environ.get("GATE_USD_TOTAL", "2"))
 TETO_LOTE = float(os.environ.get("GATE_USD_LOTE", "0.40"))
+# Commits cujas entradas do registro valem para pular (prefixos, separados por vírgula). Vazio: qualquer commit.
+# Um módulo cujo fecho de imports mudou volta ao delta com o mesmo sha256 do arquivo; sem esta lista ele seria
+# pulado como JA_REGISTRADO sem ter sido compilado sobre o fecho novo.
+VALIDOS = [c.strip() for c in os.environ.get("GATE_REGISTRO_VALIDO", "").split(",") if c.strip()]
+
+
+def vale(r):
+    return not VALIDOS or any(str(r.get("commit_fonte", "")).startswith(c) for c in VALIDOS)
 INICIO = float(os.environ.get("GATE_INICIO", time.time()))  # início do serviço (prepare incluído)
 PADRAO = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -68,6 +76,19 @@ def rodar(cmd, log):
         return subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT).returncode
 
 
+def restantes(plano, lotes, k, m):
+    """Módulos ainda não executados nesta rodada, na ordem dos lotes, a partir de m no lote k."""
+    out, achou = [], False
+    for lote in plano["lotes"]:
+        if lote["lote"] not in lotes or lote["lote"] < k:
+            continue
+        for x in lote["modulos"]:
+            achou = achou or (lote["lote"] == k and x["modulo"] == m) or lote["lote"] > k
+            if achou:
+                out.append(x["modulo"])
+    return out
+
+
 def main():
     plano = json.load(open("gate/delta_lotes.json", encoding="utf-8"))
     reg_p = os.path.join("..", "registro", "KERNEL_DELTA.json")
@@ -78,7 +99,7 @@ def main():
     ruins, total = set(), 0
     arq = {x["modulo"]: x["arquivo"][len("atk-kernel/"):] for l in plano["lotes"] for x in l["modulos"]}
     for m, r in feito.items():  # falha já registrada para a mesma fonte bloqueia os dependentes, em qualquer lote
-        if r.get("estado") == "FALHOU" and m in arq and r.get("sha256") == sha(arq[m]):
+        if r.get("estado") == "FALHOU" and m in arq and r.get("sha256") == sha(arq[m]) and vale(r):
             ruins.add(m)
     lotes = escolhidos(os.environ.get("GATE_LOTES", ""), len(plano["lotes"]))
     for lote in plano["lotes"]:
@@ -92,14 +113,15 @@ def main():
             m, f = x["modulo"], x["arquivo"][len("atk-kernel/"):]
             base = {"lote": k, "modulo": m, "arquivo": x["arquivo"], "sha256": sha(f)}
             r0 = feito.get(m)
-            if r0 and r0.get("sha256") == base["sha256"] and r0.get("estado") in ("COMPILADO", "FALHOU"):
+            if r0 and r0.get("sha256") == base["sha256"] and r0.get("estado") in ("COMPILADO", "FALHOU") and vale(r0):
                 res[m] = r0["estado"]
                 if r0["estado"] != "COMPILADO":
                     ruins.add(m)
                 emitir("DELTA_RESULT", dict(base, estado="JA_REGISTRADO", anterior=r0["estado"]))
                 continue
             if custo() >= TETO_TOTAL:
-                emitir("DELTA_PARADO", {"motivo": "teto_total", "custo_estimado_usd": custo(), "lote": k, "proximo": m})
+                emitir("DELTA_PARADO", {"motivo": "teto_total", "custo_estimado_usd": custo(), "lote": k, "proximo": m,
+                                        "restantes": restantes(plano, lotes, k, m)})
                 return 2
             if parar_lote or custo(t0) >= TETO_LOTE:
                 parar_lote = True
@@ -113,7 +135,8 @@ def main():
                 emitir("DELTA_RESULT", dict(base, estado=res[m], dependencias_com_falha=bloq))
                 continue
             if subprocess.run(["sha256sum", "--quiet", "-c", "gate/PIN.sha256"]).returncode != 0:
-                emitir("DELTA_PARADO", {"motivo": "pin_mudou", "lote": k, "proximo": m})
+                emitir("DELTA_PARADO", {"motivo": "pin_mudou", "lote": k, "proximo": m,
+                                        "restantes": restantes(plano, lotes, k, m)})
                 return 3
             tag = m.replace(".", "_")
             t1 = time.time()

@@ -347,6 +347,8 @@ import ATK.MapaLacunas
 import ATK.SubelosRH
 import ATK.SubelosBeal
 import ATK.SubelosOutros
+import ATK.ZetaTruncada
+import ATK.GramSchur
 import ATK.EsferaInversao
 import ATK.QuebraNaoRH
 import ATK.ZerosTruncados

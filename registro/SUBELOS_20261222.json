@@ -33,7 +33,12 @@
     {
      "subelo": "f(t) = c/log(|t|+2) (de la Vallée Poussin)",
      "estado": "PROOF_REQUIRED",
-     "nota": "teorema publicado, não formalizado; é mais forte que largura_c"
+     "nota": "teorema publicado, não formalizado; é mais forte que largura_c",
+     "progresso": [
+      "23/12: ATK.ZetaTruncada.zeta_truncada (ζ(s) = Σ_{m≤N} m^{-s} + N^{1-s}/(s−1) − s∫_N^∞{u}u^{-s-1}, Re s > 0) e norm_zeta_log (‖ζ(σ+it)‖ ≤ e(6 + log N) para 1 ≤ |t| ≤ N, σ ≥ max(1/2, 1 − 1/log N)), CLOSED_MATH.",
+      "Próximo: cota de Lipschitz em σ com fator log² N (mesma forma truncada) e o argumento 3–4–1 de ATK.ZetaRegiao com essas cotas, que dá largura c/log⁹(|t|+2) (polilog, intermediária).",
+      "A largura c/log(|t|+2) de de la Vallée Poussin pede ainda Re(ζ'/ζ) com a fatoração de Hadamard ou o lema de Landau/Borel–Carathéodory, ausentes do kernel."
+     ]
     },
     {
      "subelo": "f ≡ constante δ > 0",
@@ -96,6 +101,59 @@
      "nota": "‖r_N‖²·ln N = 1,55 (N=10) → 0,43 (N=10⁴), ainda caindo; previsão BCF 0,0462 = piso de Burnol; não fecha"
     }
    ]
+  },
+  {
+   "familia": "Schur Σ u_k²/s_k (Gram de Báez-Duarte)",
+   "decomposicao": "ATK.GramSchur.rh_iff_soma_schur : RH ↔ Σ_k u_k²/s_k → D_1 (EQUIVALENTE, não mais fraco); DN_succ: D_{N+1} = D_N − u_N²/s_N, s_N > 0",
+   "subelos": [
+    {
+     "subelo": "passo exato, telescopia, perda relativa = u²/(s·D_N)",
+     "estado": "CLOSED_MATH",
+     "teorema": "ATK.GramSchur.DN_succ, DN_telescopia, perda_relativa"
+    },
+    {
+     "subelo": "D_N para N ≤ 64",
+     "estado": "VERIFICATION_REQUIRED",
+     "nota": "Arb 384 bits com Gram de Vasyunin (registro/GRAM_SCHUR_20261223.json); D_64·ln 65 = 0,0475 contra 0,0462 previsto"
+    }
+   ]
+  },
+  {
+   "familia": "Minorante de perda relativa por blocos",
+   "decomposicao": "suficiente: ATK.GramSchur.rh_de_minorante_blocos : D_{K(j+1)} ≤ (1 − a_j) D_{K j}, Σ a_j = ∞ ⇒ RH",
+   "subelos": [
+    {
+     "subelo": "pontual a_n = c/((n+2) ln(n+2))",
+     "estado": "REFUTED (numérico, n isolados)",
+     "nota": "α_11 ≈ 6,8·10⁻⁵, α_23 ≈ 2,5·10⁻⁵: a perda pontual cai abaixo de qualquer c/(n ln n) com c ≥ 0,003 nesses n; não decide a forma assintótica"
+    },
+    {
+     "subelo": "blocos diádicos a_j = c·ln 2/ln 2^{j+1}",
+     "estado": "CONVERGING",
+     "nota": "perdas por bloco 0,78; 0,63; 0,26; 0,21; 0,19 para N = 2…32, acima de ln2/ln2N; compatível com Burnol/BCF; não provado"
+    }
+   ]
+  },
+  {
+   "familia": "Ordem logarítmica discreta Λ_n",
+   "decomposicao": "ATK.GramSchur.rh_iff_log_diverge : RH ↔ Σ log(D_n/D_{n+1}) → ∞ (EQUIVALENTE)",
+   "subelos": [
+    {
+     "subelo": "telescopia logarítmica",
+     "estado": "CLOSED_MATH",
+     "teorema": "ATK.GramSchur.log_telescopia"
+    },
+    {
+     "subelo": "Λ_n ≥ λ > 0 (decaimento polinomial)",
+     "estado": "REFUTED (sob o piso de Burnol)",
+     "teorema": "ATK.SetaDN.potencia_refutada_de_piso"
+    },
+    {
+     "subelo": "representação de D_N por modelo finito (Laurent/log iterado) com erro de truncamento controlado",
+     "estado": "OPEN_MATH",
+     "origem": "commit externo 8616aa6 (só texto, fora do main)"
+    }
+   ]
   }
  ],
  "w_Beal": [
@@ -110,9 +168,16 @@
      "nota": "11,43% dos triplos em 3..200"
     },
     {
-     "subelo": "mdc(x,y,z) com fator primo ≥ 23",
+     "subelo": "p ∣ mdc(x,y,z), p primo ímpar regular (inclui 23, 29, 31, 41, 43, 47, 53, 61, …)",
      "estado": "PROOF_REQUIRED",
-     "nota": "FLT(p) publicado (Wiles), não formalizado no kernel"
+     "teorema": "ATK.SubelosBeal.bealFor_mdc_regular (CLOSED_MATH condicional a IsRegularPrime p)",
+     "elo_exato": "IsRegularPrime p, isto é, p ∤ #ClassGroup(𝓞(ℚ(ζₚ))); h(ℚ(ζ₂₃)) = 3, h(ℚ(ζ₂₉)) = 8, h(ℚ(ζ₃₁)) = 9 (valores publicados)",
+     "tentativa": "23/12: o método de 11–19 (𝓞 principal por Minkowski + certificados) não serve para p ≥ 23, porque 𝓞(ℚ(ζ₂₃)) não é principal; falta calcular o grupo de classes no kernel ou formalizar o critério de Kummer (p ∤ numeradores de B₂, …, B_{p−3}), ausente da Mathlib e do flt-regular."
+    },
+    {
+     "subelo": "p ∣ mdc(x,y,z), p primo irregular (37, 59, 67, 101, …)",
+     "estado": "PROOF_REQUIRED",
+     "elo_exato": "FermatLastTheoremFor p (Wiles–Taylor, via modularidade); ATK.FermatRegular.flt_iff_irregulares"
     },
     {
      "subelo": "mdc(x,y,z) ≤ 2 (residual O2)",

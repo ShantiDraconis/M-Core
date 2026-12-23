@@ -328,3 +328,60 @@ Pelo lema `sem_elo_estritamente_mais_fraco`, nenhum elo único fica estritamente
 | Hodge | `hodge_iff`: ∀ V p, HodgeGrau | — | p = 1 (Lefschetz), p = dim − 1 | 2 ≤ p ≤ dim − 2 |
 
 P vs NP é existencial: um único candidato `L₀ ∈ NP \ P` basta, e a família em ∀ (tempo `n^k`) só aparece depois de fixar `L₀` NP-completo.
+
+## Inventário dos elos (23/12) e FLT p ≥ 23
+
+`atk-kernel/scripts/ElosSweep.lean` percorre o ambiente compilado (`ATK` + `ATKExtra`) e classifica todo teorema cuja conclusão é `Pᵢ`, `¬Pᵢ` ou `G ↔ Pᵢ`, ou que tem `Pᵢ` como hipótese. Resultado em `registro/ELOS_INVENTARIO_20261223.json` (382 teoremas):
+
+| w_i | Equivalências incondicionais | Equivalências condicionais | Consequências de Pᵢ | Suficientes |
+|---|---|---|---|---|
+| RH | 118 (+13 com ¬RH) | 19 | 150 | 0 |
+| Beal | 23 (+1 com ¬Beal) | 6 | 5 | 0 |
+| BSD | 10 | 11 | 4 | 2 (condicionais) |
+| PNP | 5 | 2 | 0 | 0 |
+| Hodge | 3 | 2 | 0 | 0 |
+| NS | 2 | 0 | 0 | 0 |
+| YM | 2 | 0 | 4 | 0 |
+
+Nenhum teorema incondicional tem `Pᵢ` como conclusão, como esperado. As equivalências são as coordenadas candidatas; cada uma herda a dificuldade de `Pᵢ` (lema `sem_elo_estritamente_mais_fraco`).
+
+**FLT p ≥ 23 em Beal.** `ATK.SubelosBeal.bealFor_mdc_regular`: todo primo ímpar regular `p ∣ mdc(x,y,z)` dá `BealFor x y z`. O elo exato para `p = 23, 29, 31` é `IsRegularPrime p` (números de classes 3, 8, 9). O método usado para 11–19 (anel de inteiros principal, cota de Minkowski) não se aplica, porque `𝓞(ℚ(ζ₂₃))` não é principal; falta o cálculo do grupo de classes no kernel ou o critério de Kummer por números de Bernoulli. Para os irregulares (37, 59, 67, …) o elo é FLT(p) (Wiles).
+
+## De la Vallée Poussin: primeiro passo no kernel (23/12)
+
+`atk-kernel/ATK/ZetaTruncada.lean` (3 axiomas padrão):
+
+* `zeta_truncada`: para `Re s > 0`, `s ≠ 1`, `N ≥ 1`, `ζ(s) = Σ_{m≤N} m^{-s} + N^{1-s}/(s−1) − s∫_N^∞ {u} u^{-s-1} du` (somação de Abel bloco a bloco a partir de `ATK.ZetaStrip.H_eq_zeta`).
+* `norm_zeta_log`: para `N ≥ 2`, `1 ≤ |t| ≤ N`, `max(1/2, 1 − 1/log N) ≤ σ ≤ 2`, `‖ζ(σ+it)‖ ≤ e·(6 + log N)`.
+
+As cotas de `ATK.ZetaRegiao` eram lineares em `|t|`, e por isso a largura provada decai como `|t|⁻⁵`. Com a cota logarítmica, falta a cota de Lipschitz em `σ` (fator `log² N`, mesma forma truncada) para refazer o argumento 3–4–1 e obter largura `c/log⁹(|t|+2)`. A largura `c/log(|t|+2)` de de la Vallée Poussin pede ainda `Re(ζ'/ζ)` com Hadamard ou o lema de Landau, que não estão no kernel.
+
+**Tentativa circular registrada (23/12).** L'Hôpital nas duas polaridades de `D·T = 1` (`D/(1/T)` e `T/(1/D)`, `T' = −D'T²`): como `1/T ≡ D`, a razão vale 1 em toda ordem e só devolve a identidade; o próprio texto pede uma segunda equação independente. O operador já está em `ATK.ZeroInfinito` (#268). A segunda equação independente disponível no kernel é a do lado de Báez-Duarte: `D_N = residualSq` mínimo (matriz de Gram), com `D_N ≤ W_N` (`ATK.ResiduoPontual`) e a rota suavizada `SuaveLog → RH` (`ATK.SubelosRH`).
+
+## Gram/Schur de Báez-Duarte e perda relativa (23/12)
+
+`atk-kernel/ATK/GramSchur.lean` (3 axiomas padrão; certificado em `registro/GRAM_SCHUR_20261223.json`, texto em `docs/convergencia-unificada/GRAM_SCHUR.tex`):
+
+* `schur_quad`, `schur_pos`: identidade de Schur para `yᵀM⁻¹y` e `s > 0` (álgebra linear geral).
+* `DN_succ`: `D_{N+1} = D_N − u_N²/s_N`, `s_N > 0`; `DN_telescopia`: `D_N = D_1 − Σ_{k<N} u_k²/s_k`.
+* `rh_iff_soma_schur`: `RH ⟺ Σ_k u_k²/s_k → D_1`. É elo **equivalente**, não mais fraco.
+* `perda_relativa`: `1 − D_{N+1}/D_N = u_N²/(s_N D_N)`; `rh_de_minorante_blocos`: minorante por blocos com soma divergente ⇒ RH (elo **suficiente**).
+
+Arb (384 bits, Gram de Vasyunin conferida contra o kernel e contra quadratura): `D_64 = 0,0113760403`, `D_64·ln 65 = 0,0475`, perto de `2 + γ − log 4π ≈ 0,0462`. O minorante pontual `c/((n+2)ln(n+2))` falha em `n` isolados; as perdas por bloco diádico ficam acima de `ln 2/ln 2N` até `N = 32`, compatível com a forma por blocos, sem provar.
+
+Convenção: no kernel `D_1 ≈ 0,858212` (`L²(0, ∞)`); `0,3142575` é a convenção `L²(0, 1)`.
+
+**Commit externo 4294e45** (relative-loss-chain.json): fora do main (diverge 11/5); o JSON é cópia dos 12 fontes em a571cb0 e os 12 blobs conferem; os nomes citados existem (`ClosureCalculus` no pacote `lean/`, os outros no build do atk-kernel); o produtor segue OPEN_MATH, como o próprio JSON diz.
+
+## Ordem logarítmica (23/12, auditoria do commit externo 8616aa6)
+
+**Auditoria.** O commit `8616aa66de6394d3aa04ced066d43a06010ea61a` ("Formalize classical logarithmic order and iterated log criteria") não está no main (diverge 14 à frente, 7 atrás em 23/12 01:55). Contém um único arquivo, `atk-kernel/FINAL_ROOT/dependencies/classical-logarithmic-order.md` (1481 bytes, 7 linhas de texto), sem nenhum código Lean; o próprio arquivo diz "analytic proof, not kernel checked". O relatório colado descreve mais do que o arquivo contém: não há nele operador de extração de termo constante de polinômios de Laurent nem nomes de declarações a conferir.
+
+**Conteúdo e o que já está no kernel.** O texto define `Λ = −x D'/D` e o análogo discreto `Λ_n = log(D_n/D_{n+1})/log((n+1)/n)`, com a telescopia `log(D_1/D_N) = Σ Λ_n log((n+1)/n)`. No kernel (`ATK.GramSchur`, 3 axiomas padrão):
+
+* `log_telescopia`: `Σ_{n=1}^{N−1} log(D_n/D_{n+1}) = log(D_1/D_N)`;
+* `rh_iff_log_diverge`: `RH ⟺ Σ_n log(D_n/D_{n+1}) → ∞` (elo **equivalente**).
+
+O texto conclui que uma cota inferior positiva de `Λ_n` dá decaimento polinomial; esse ramo já está refutado no kernel sob o piso de Burnol (`ATK.SetaDN.potencia_refutada_de_piso`), e os D_N certificados (`registro/GRAM_SCHUR_20261223.json`) dão `Λ_n → 0` (ordem `1/log n`), o caso que o próprio texto chama de inconclusivo.
+
+**Elo que falta.** A extração de parâmetros vale para modelos finitos (potências de `x` e de logaritmos iterados, ou Laurent finito). `D_N` não é um modelo finito desses, e o próprio texto diz que não há hierarquia logarítmica finita universal. O elo novo é a representação fiel de `D_N` por um modelo finito com controle explícito do erro de truncamento; estado OPEN_MATH.
