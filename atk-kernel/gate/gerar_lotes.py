@@ -57,7 +57,7 @@ def profundidade(m, caminho=()):
     if m in caminho:
         raise SystemExit("ciclo de imports no delta: " + " -> ".join(caminho + (m,)))
     if m not in prof:
-        prof[m] = 1 + max((profundidade(x, caminho + (m,)) for x in imports(m) if x in D), default=-1)
+        prof[m] = 1 + max((profundidade(x, caminho + (m,)) for x in dep[m]), default=-1)  # fecho transitivo no delta, não só imports diretos
     return prof[m]
 
 

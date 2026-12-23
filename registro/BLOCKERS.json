@@ -32,9 +32,25 @@
    "efeito": "o ciclo contínuo do diretor não produz trabalho; repositórios privados fora da varredura",
    "quem_destrava": "dono da conta",
    "estado": "ABERTO"
+  },
+  {
+   "id": "BL-005",
+   "desde": "2026-12-22",
+   "o_que": "volume lean-persistent-cache (/data) do serviço mcore-lean-audit está só como alteração pendente no Railway desde 19:17 e nunca foi aplicado",
+   "efeito": "cada rodada do mcore-lean-audit recompila todo o ATK (LogarithmicLoss levou 8149 s); nada fica guardado entre rodadas",
+   "quem_destrava": "dono da conta: aplicar a alteração pendente dispara uma implantação paga",
+   "estado": "ABERTO"
+  },
+  {
+   "id": "BL-006",
+   "desde": "2026-12-23",
+   "o_que": "selo de fontes (atk-kernel/audits/provenance.json, commit_at_freeze e69ee84) anterior a mudanças no fecho de B1, B3, B4, L2 e B9",
+   "efeito": "o registro único gerado sobre o main de 23/12 mostra essas 5 obrigações como VERIFICATION_REQUIRED, não VERIFIED; os teoremas designados continuam com resultado OK no TSV, mas para fontes antigas",
+   "quem_destrava": "um novo selo pelo CI (check-run que recompila tudo e imprime sources_sha256); provenance e TSV não são editados à mão",
+   "estado": "ABERTO"
   }
  ],
- "atualizado": "2026-12-21",
+ "atualizado": "2026-12-23",
  "bloqueios": [
   {
    "id": "B1",
