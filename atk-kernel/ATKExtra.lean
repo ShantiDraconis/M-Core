@@ -89,6 +89,8 @@ import ATK.Discovery.RhoMeio
 import ATK.Discovery.Truncamento
 import ATK.DuasFaces
 import ATK.ElosFortalecidos
+import ATK.EnergiaFranel
+import ATK.EnergiaFranelPonte
 import ATK.Enstrophy
 import ATK.EvidenceCompression
 import ATK.EvidenciaCertificados
