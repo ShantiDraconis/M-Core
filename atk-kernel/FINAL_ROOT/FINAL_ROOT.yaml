@@ -1,0 +1,96 @@
+# FINAL_ROOT.yaml — gerado por FINAL_ROOT.py. Orquestração dos processos do pacote.
+# Estados: EXECUTADO (nesta geração), NAO_EXECUTADO (exige Lean), BLOQUEADO_* (falta matemática).
+pacote:
+  raiz: "FINAL_ROOT.FinalRootReal"
+  autoridade: "atk-kernel/FINAL_ROOT/FINAL_ROOT.lean"
+  indice: "atk-kernel/FINAL_ROOT/FINAL_ROOT.json"
+  principio: "Uma única matemática em vários formatos; nenhum formato auxiliar bloqueia uma prova válida nem substitui um habitante terminal."
+estado:
+  campos_com_termo_no_kernel: 2
+  campos_total: 14
+  residuo: ["rh", "beal", "nsO3", "pnp", "modularidade", "bsdB6", "bsdO6", "bsdO7", "hodgeB5", "hodgeO5", "ymB7", "ymO8"]
+  habitante_terminal: false
+  terminal_certified: false
+  registro_FINAL_ROOT_real: "1/14"
+pipeline:
+  - id: lake_build
+    descricao: "Compilar o alvo FINAL_ROOT no kernel Lean"
+    comando: "cd atk-kernel && lake exe cache get && lake build FINAL_ROOT 2>&1 | tee FINAL_ROOT/FINAL_ROOT.build.log"
+    entradas: ["atk-kernel/FINAL_ROOT/FINAL_ROOT.lean", "atk-kernel/lakefile.toml", "atk-kernel/lake-manifest.json", "atk-kernel/lean-toolchain"]
+    saidas: ["atk-kernel/.lake/build/lib/lean/FINAL_ROOT/FINAL_ROOT.olean", "atk-kernel/.lake/build/lib/lean/FINAL_ROOT/FINAL_ROOT.ilean", "atk-kernel/FINAL_ROOT/FINAL_ROOT.build.log"]
+    estado: NAO_EXECUTADO
+  - id: print_axioms
+    descricao: "Reverificar o arquivo e capturar #print axioms"
+    comando: "cd atk-kernel && lake env lean FINAL_ROOT/FINAL_ROOT.lean 2>&1 | tee -a FINAL_ROOT/FINAL_ROOT.build.log"
+    entradas: ["atk-kernel/FINAL_ROOT/FINAL_ROOT.lean"]
+    saidas: ["atk-kernel/FINAL_ROOT/FINAL_ROOT.build.log"]
+    estado: NAO_EXECUTADO
+  - id: preservar_artefatos
+    descricao: "Copiar .olean/.ilean e o log para o armazenamento de artefatos (não versionar binários)"
+    comando: "cp atk-kernel/.lake/build/lib/lean/FINAL_ROOT/FINAL_ROOT.{olean,ilean} <artefatos>/"
+    entradas: ["atk-kernel/.lake/build/lib/lean/FINAL_ROOT/"]
+    saidas: ["<artefatos>/FINAL_ROOT.olean", "<artefatos>/FINAL_ROOT.ilean"]
+    estado: NAO_EXECUTADO
+  - id: observar_axiomas
+    descricao: "Gravar a auditoria observada em FINAL_ROOT.axioms.json"
+    comando: "python3 atk-kernel/FINAL_ROOT/FINAL_ROOT.py observe atk-kernel/FINAL_ROOT/FINAL_ROOT.build.log"
+    entradas: ["atk-kernel/FINAL_ROOT/FINAL_ROOT.build.log"]
+    saidas: ["atk-kernel/FINAL_ROOT/FINAL_ROOT.axioms.json"]
+    estado: AGUARDA_LOG
+  - id: gerar
+    descricao: "Regenerar os formatos derivados a partir das fontes canônicas"
+    comando: "python3 atk-kernel/FINAL_ROOT/FINAL_ROOT.py generate"
+    entradas: ["atk-kernel/FINAL_ROOT/FINAL_ROOT.lean", "atk-kernel/ATK/FinalRootSpec.lean", "atk-kernel/ATK/ClosedMathReal.lean", "atk-kernel/ATK/ConcreteProofGraph.lean", "atk-kernel/ATK/FinalRoot.lean", "atk-kernel/ATK/Termos.lean", "atk-kernel/ATK/ConsolidatedProof.lean", "atk-kernel/ATK/NSCriterio.lean", "atk-kernel/ATK/MordellWeilGeral.lean", "atk-kernel/ATK/LigacaoBSD.lean", "atk-kernel/ATK/BSDContinuationBound.lean", "registro/GLOBAL_STATE.json", "FINAL_ROOT/"]
+    saidas: ["atk-kernel/FINAL_ROOT/FINAL_ROOT.json", "atk-kernel/FINAL_ROOT/FINAL_ROOT.dependencies.json", "atk-kernel/FINAL_ROOT/FINAL_ROOT.witnesses.json", "atk-kernel/FINAL_ROOT/FINAL_ROOT.axioms.json", "atk-kernel/FINAL_ROOT/FINAL_ROOT.certificate.json", "atk-kernel/FINAL_ROOT/FINAL_ROOT.provenance.json", "atk-kernel/FINAL_ROOT/FINAL_ROOT.dot", "atk-kernel/FINAL_ROOT/FINAL_ROOT.smt2", "atk-kernel/FINAL_ROOT/FINAL_ROOT.toml", "atk-kernel/FINAL_ROOT/FINAL_ROOT.yaml", "atk-kernel/FINAL_ROOT/FINAL_ROOT.tex", "atk-kernel/FINAL_ROOT/FINAL_ROOT.md"]
+    estado: EXECUTADO
+  - id: smt
+    descricao: "Avaliar o esqueleto proposicional (z3 opcional)"
+    comando: "python3 atk-kernel/FINAL_ROOT/FINAL_ROOT.py check  # ou: z3 atk-kernel/FINAL_ROOT/FINAL_ROOT.smt2"
+    entradas: ["atk-kernel/FINAL_ROOT/FINAL_ROOT.smt2"]
+    saidas: []
+    estado: EXECUTADO_POR_ENUMERACAO
+  - id: pdf
+    descricao: "Compilar o texto científico"
+    comando: "python3 atk-kernel/FINAL_ROOT/FINAL_ROOT.py pdf"
+    entradas: ["atk-kernel/FINAL_ROOT/FINAL_ROOT.tex", "atk-kernel/FINAL_ROOT/FINAL_ROOT.dot"]
+    saidas: ["atk-kernel/FINAL_ROOT/FINAL_ROOT.pdf"]
+    estado: EXECUTADO
+  - id: integridade
+    descricao: "Recalcular as somas SHA-256"
+    comando: "python3 atk-kernel/FINAL_ROOT/FINAL_ROOT.py sha256 && sha256sum -c atk-kernel/FINAL_ROOT/FINAL_ROOT.sha256"
+    entradas: ["atk-kernel/FINAL_ROOT/"]
+    saidas: ["atk-kernel/FINAL_ROOT/FINAL_ROOT.sha256"]
+    estado: EXECUTADO
+  - id: certificar
+    descricao: "Emitir certificado terminal: só com habitante de FINAL_ROOT.FinalRootReal, build e auditoria transitiva"
+    comando: "(manual; exige termo Lean do tipo terminal — hoje inexistente)"
+    entradas: []
+    saidas: ["atk-kernel/FINAL_ROOT/FINAL_ROOT.certificate.json"]
+    estado: BLOQUEADO_SEM_HABITANTE
+integracao:
+  railway: "leitura só (registro/GLOBAL_STATE.json via sincronização); este pacote não altera serviços nem dispara ciclos"
+  github_actions: "os workflows do repositório terminam em startup_failure desde 2026-11-25; nenhum build automático do alvo FINAL_ROOT"
+  registro: "atk-kernel/mcnf/convergencia.py calcula FINAL_ROOT_real k/14 a partir dos mesmos 14 campos"
+camadas:
+  - camada: "Fundamentos universais (leis, subleis, axiomas, classes numéricas)"
+    artefatos: ["FINAL_ROOT/LAW-*.json (101 registros, 18 famílias; estado CONCEPTUAL_NOT_KERNEL_VERIFIED)", "axiomas Lean permitidos: propext, Classical.choice, Quot.sound", "ℕ ℤ ℚ ℝ ℂ da Mathlib (lake-manifest.json)"]
+  - camada: "Núcleo semântico"
+    artefatos: ["ATK.ClosedMathReal.EnunciadosReais", "ATK.ClosedMathReal.ClosedMathRealAlvo", "ATK.ClosedMathReal.tres_lacunas_iff (RH, Beal, P vs NP: campo ⟺ enunciado real)"]
+  - camada: "Núcleo rígido"
+    artefatos: ["ATK.ConsolidatedProof.rigidCore", "ATK.ConcreteProofGraph.not_empty_at_initial", "resíduo atual: 12 campos"]
+  - camada: "Operadores e vetores"
+    artefatos: ["vetores V/F/C/N do registro (registro/GLOBAL_STATE.json)", "atk-kernel/mcnf/convergencia.py", "FINAL_ROOT.py (operadores de geração, verificação e enumeração)"]
+  - camada: "Parâmetros e invariantes"
+    artefatos: ["FINAL_ROOT.toml", "modelos H (Hodge) e Y (Yang–Mills)", "metadados c f pr e"]
+  - camada: "Prova e refutação"
+    artefatos: ["FINAL_ROOT.nonempty_iff_campos", "FINAL_ROOT.nonempty_iff_residuo", "FINAL_ROOT.alvo_de_residuo", "FINAL_ROOT.vazio_se_refutado", "ATK.FinalRoot.ns_depende_do_modelo", "ATK.FinalRoot.pnp_depende_do_modelo", "ATK.FinalRoot.rota_contracao_morta", "FINAL_ROOT.smt2"]
+  - camada: "Habitantes terminais"
+    artefatos: ["campos com termo: nsB3, mordellWeil", "FINAL_ROOT.FinalRootReal: nenhum habitante"]
+  - camada: "FINAL_ROOT.lean"
+    artefatos: ["atk-kernel/FINAL_ROOT/FINAL_ROOT.lean"]
+  - camada: "Lake build + kernel Lean"
+    artefatos: ["lake build FINAL_ROOT", "FINAL_ROOT.olean / .ilean / .build.log (após build)"]
+  - camada: "Certificação e auditoria transitiva"
+    artefatos: ["FINAL_ROOT.axioms.json", "FINAL_ROOT.certificate.json", "FINAL_ROOT.sha256", "FINAL_ROOT.provenance.json"]
+  - camada: "JSON · LaTeX · PDF"
+    artefatos: ["FINAL_ROOT.json", "FINAL_ROOT.tex", "FINAL_ROOT.pdf", "FINAL_ROOT.md", "FINAL_ROOT.dot"]

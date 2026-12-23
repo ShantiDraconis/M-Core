@@ -1,0 +1,1008 @@
+% FINAL_ROOT.tex — gerado por FINAL_ROOT.py a partir de FINAL_ROOT.lean, da cadeia ATK, do registro e dos registros FINAL_ROOT/.
+% Compilar: python3 FINAL_ROOT.py pdf   (xelatex; o grafo vem de FINAL_ROOT.dot)
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.86]
+% glifos ausentes na fonte monoespaçada (⟺, 𝓝): troca de fonte por classe de caractere
+\newfontfamily\fallbackfont{FreeSerif}
+\XeTeXinterchartokenstate=1
+\newXeTeXintercharclass\FBclass
+\XeTeXcharclass"27FA=\FBclass
+\XeTeXcharclass"1D4DD=\FBclass
+\XeTeXinterchartoks 0 \FBclass = {\begingroup\fallbackfont}
+\XeTeXinterchartoks 4095 \FBclass = {\begingroup\fallbackfont}
+\XeTeXinterchartoks \FBclass 0 = {\endgroup}
+\XeTeXinterchartoks \FBclass 4095 = {\endgroup}
+\XeTeXinterchartoks \FBclass 4096 = {\endgroup}
+\usepackage[english,portuguese]{babel}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{fvextra}
+\usepackage{longtable,booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!50!black,citecolor=black]{hyperref}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\sloppy
+\newcommand{\lean}[1]{\texttt{#1}}
+\title{FINAL\_ROOT no kernel Lean: definição terminal, redução exata a 14 campos, resultados incondicionais e resíduo aberto}
+\author{Ecossistema Shanti Draconis\\\small repositório \href{https://github.com/ShantiDraconis/M-Core}{ShantiDraconis/M-Core}, pacote \texttt{atk-kernel/FINAL\_ROOT}}
+\date{Registro sincronizado em 2026-12-22T07:56:00Z · base do inventário \href{https://github.com/ShantiDraconis/M-Core/commit/33c210bd10b77c699a873ed12af589e528050713}{33c210bd10}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Este relatório descreve, sem acrescentar matemática que o kernel não verificou, o objeto terminal \texttt{FINAL\_\allowbreak{}ROOT} do \texttt{atk-kernel} (Lean v4.35.0, Mathlib \texttt{56a005855e}). O tipo terminal é \texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}Final\allowbreak{}Root\allowbreak{}Real H Y c f pr e}: o \texttt{FINAL\_\allowbreak{}ROOT} da especificação fiel cuja única obrigação são as 14 lacunas reais \texttt{ATK.\allowbreak{}Closed\allowbreak{}Math\allowbreak{}Real.\allowbreak{}Lacunas H Y}. O kernel prova: (i) o tipo é habitado exatamente quando os quatro metadados e os 14 campos valem; (ii) dois campos têm termo incondicional no kernel (nsB3, mordellWeil), além de pontes e ligações verificadas (Báez-Duarte, Leray, Cook–Levin, Bohr–Landau, fidelidade NS e P vs NP); (iii) os 12 campos restantes bastam e são necessários; (iv) para RH, Beal e P vs NP, cada campo equivale ao enunciado real; (v) refutar os enunciados reais esvazia o tipo. Nenhum habitante do tipo terminal existe: os 12 campos restantes contêm problemas abertos. Este documento \textbf{não} afirma a solução de nenhum problema do milênio. Estado do registro: FINAL\_ROOT\_real 1/14, CLOSED\_MATH [0, 0, 0, 100], OPEN\_MATH [0, 0, 0, 100] (vetores V/F/C/N).
+\end{abstract}
+
+\begin{otherlanguage}{english}
+\begin{abstract}
+We document the terminal object \texttt{FINAL\_\allowbreak{}ROOT} of the \texttt{atk-kernel} Lean 4 development. The kernel proves that the faithful \texttt{FINAL\_\allowbreak{}ROOT} type is inhabited if and only if four metadata propositions and 14 explicit fields hold; two fields (the Navier–Stokes enstrophy blow-up criterion in the genuine model, and finite Mordell–Weil rank over ℚ) have unconditional kernel terms; the remaining 12 fields are both sufficient and necessary, and for the Riemann hypothesis, Beal's conjecture and $P\neq NP$ each field is provably equivalent to the official statement. No inhabitant of the terminal type exists. This is a formalization report, not a claimed solution of any open problem.
+\end{abstract}
+\end{otherlanguage}
+
+\tableofcontents
+
+\section{Contribuição e escopo}
+\begin{itemize}
+\item \textbf{Definição terminal fixa} (\texttt{ATK.\allowbreak{}Final\allowbreak{}Root\allowbreak{}Spec.\allowbreak{}SReal}), que impede o habitante trivial da especificação aberta (\texttt{statement := fun \_\allowbreak{} => True}).
+\item \textbf{Exatidão}: \texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}nonempty\_\allowbreak{}iff\_\allowbreak{}campos} e \texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}nonempty\_\allowbreak{}iff\_\allowbreak{}residuo}.
+\item \textbf{Resultados incondicionais} já no kernel e usados pela cadeia (seção~\ref{sec:incond}).
+\item \textbf{Resíduo explícito}: os 12 campos sem termo, com registro, premissas, fontes e commits (seção~\ref{sec:det}).
+\item \textbf{Divergências de parâmetro} entre as fontes do registro, com a correção exata proposta (seção~\ref{sec:div}).
+\end{itemize}
+O fonte formal é \texttt{atk-kernel/FINAL\_ROOT/FINAL\_ROOT.lean} (apêndice~\ref{app:lean}); todos os formatos do pacote são gerados por \texttt{FINAL\_ROOT.py}. O alvo \texttt{lake build FINAL\_\allowbreak{}ROOT} ainda não foi executado; os módulos importados foram compilados na auditoria local de 2026-12-22 (\texttt{registro/LOCAL\_KERNEL\_AUDIT\_20261222.txt}: ATK e ATKExtra, axiomas só \texttt{propext}, \texttt{Classical.\allowbreak{}choice}, \texttt{Quot.\allowbreak{}sound}, \texttt{sorry\allowbreak{}Ax} 0).
+
+\section{Definição terminal}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+/-- Espelho de `MCore.GlobalVerification.VerificationSpec` (sem `required`: aqui as obrigações
+são exatamente os pontos produtores). -/
+structure VerificationSpec where
+  Obligation : Type
+  statement : Obligation → Prop
+  complete : Prop
+  faithful : Prop
+  provenance : Prop
+  empiricalValidation : Prop
+
+/-- Espelho de `MCore.GlobalVerification.VERIFIED_INDEX`. -/
+abbrev VERIFIED_INDEX {S : VerificationSpec} (I : UniversalIndex S) : Prop :=
+  S.complete ∧ S.faithful ∧ S.provenance ∧ S.empiricalValidation ∧
+  (∀ p, I.covered p) ∧ WellFounded I.dependency ∧
+  (∀ p, S.statement p)
+
+/-- Espelho de `MCore.GlobalVerification.V2.FINAL_ROOT`. -/
+abbrev FINAL_ROOT (S : VerificationSpec) : Type :=
+  { I : UniversalIndex S // VERIFIED_INDEX I }
+\end{Verbatim}
+
+A especificação fiel tem uma obrigação, as lacunas reais:
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+/-- **Especificação real**: uma obrigação, `ATK.ClosedMathReal.Lacunas H Y` (oito produtores e seis
+pontes publicadas sobre os modelos genuínos de NS, P vs NP e BSD; Hodge e YM sobre `H`, `Y`). -/
+abbrev SReal (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0})
+    (complete faithful provenance empirical : Prop) : VerificationSpec where
+  Obligation := Unit
+  statement := fun _ => ATK.ClosedMathReal.Lacunas H Y
+  complete := complete
+  faithful := faithful
+  provenance := provenance
+  empiricalValidation := empirical
+\end{Verbatim}
+
+As 14 lacunas:
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+structure Lacunas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop where
+  /-- O1: não há zero não trivial de ζ fora da reta crítica. -/
+  rh : RH.produtor
+  /-- O2: exclusão do resíduo de descida de Beal. -/
+  beal : Beal.produtor
+  /-- B3: critério de explosão de Leray (publicado). -/
+  nsB3 : NS.ponteB3 ATK.LigacaoNS.modeloNS
+  /-- O3: cota a priori de enstrofia. -/
+  nsO3 : NS.produtorO3 ATK.LigacaoNS.modeloNS
+  /-- O4: SAT ∉ P sobre as máquinas da Mathlib. -/
+  pnp : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT
+  /-- Modularidade das curvas elípticas sobre ℚ (Wiles, Taylor–Wiles, BCDT; publicado). -/
+  modularidade : ATK.LigacaoBSD.Modularidade
+  /-- Teorema de Mordell–Weil (publicado). -/
+  mordellWeil : ATK.LigacaoBSD.MordellWeil
+  /-- B6: Gross–Zagier–Kolyvagin (publicado). -/
+  bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
+  /-- O6: BSD para posto ≥ 2. -/
+  bsdO6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto
+  /-- O7: fórmula refinada. -/
+  bsdO7 : BSD.produtorO7 ATK.BSDRefinada.modeloCompleto
+  /-- B5 e O5 de Hodge, sobre o modelo `H`. -/
+  hodgeB5 : Hodge.ponteB5 H
+  hodgeO5 : Hodge.produtorO5 H
+  /-- B7 e O8 de Yang–Mills, sobre o modelo `Y`. -/
+  ymB7 : YM.ponteB7 Y
+  ymO8 : YM.produtorO8 Y
+\end{Verbatim}
+
+O alvo real e os enunciados reais:
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+/-- Os enunciados reais exprimíveis hoje: RH, Beal, NS (A), P ≠ NP e BSD completo. -/
+def EnunciadosReais : Prop :=
+  RiemannHypothesis ∧ ATK.Conditional.Beal.BealConjecture ∧ NSReal ∧ ATK.LigacaoPNP.PneNP ∧
+    ATK.BSDRefinada.ClayBSDCompleto
+
+/-- O alvo completo: os cinco reais, mais Hodge e YM sobre modelos (ainda sem enunciado real). -/
+def ClosedMathRealAlvo (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop :=
+  EnunciadosReais ∧ ATK.Conditional.Hodge.HodgeConjecture H ∧ ATK.Conditional.YangMills.ClayYM Y
+\end{Verbatim}
+
+
+\section{Teorema de exatidão}
+\textbf{Teorema (\texttt{ATK.\allowbreak{}Final\allowbreak{}Root\allowbreak{}Spec.\allowbreak{}final\_\allowbreak{}root\_\allowbreak{}real\_\allowbreak{}nonempty\_\allowbreak{}iff}).}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+/-- **Exatidão, versão fiel**: o `FINAL_ROOT` real é habitado exatamente quando os metadados valem
+e as lacunas reais valem. -/
+theorem final_root_real_nonempty_iff (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) (c f pr e : Prop) :
+    Nonempty (FINAL_ROOT (SReal H Y c f pr e)) ↔
+      c ∧ f ∧ pr ∧ e ∧ ATK.ClosedMathReal.Lacunas H Y := by
+  constructor
+  · rintro ⟨r⟩
+    exact ⟨r.2.1, r.2.2.1, r.2.2.2.1, r.2.2.2.2.1, r.2.2.2.2.2.2.2 ()⟩
+  · rintro ⟨hc, hf, hpr, he, hL⟩
+    refine ⟨⟨⟨fun _ => True, fun _ _ => False⟩, hc, hf, hpr, he, fun _ => trivial, ?_,
+      fun _ => hL⟩⟩
+    exact WellFounded.intro fun a => Acc.intro a fun _ h => False.elim h
+\end{Verbatim}
+
+\textbf{Teorema (\texttt{ATK.\allowbreak{}Concrete\allowbreak{}Proof\allowbreak{}Graph.\allowbreak{}exact\_\allowbreak{}fields\_\allowbreak{}iff}).}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+theorem exact_fields_iff (H : HModel) (Y : YModel) :
+    (∀ i : Endpoint, statement H Y i) ↔ ATK.ClosedMathReal.Lacunas H Y := by
+  constructor
+  · intro h
+    exact ⟨h .rh, h .beal, h .nsB3, h .nsO3, h .pnp, h .modularidade, h .mordellWeil,
+      h .bsdB6, h .bsdO6, h .bsdO7, h .hodgeB5, h .hodgeO5, h .ymB7, h .ymO8⟩
+  · intro h i
+    cases i
+    · exact h.rh
+    · exact h.beal
+    · exact h.nsB3
+    · exact h.nsO3
+\end{Verbatim}
+
+\textbf{Teorema (\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}nonempty\_\allowbreak{}iff\_\allowbreak{}campos}).} Composição por \texttt{Iff.\allowbreak{}trans} e quatro \texttt{and\_\allowbreak{}congr Iff.\allowbreak{}rfl}:
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+/-- **Exatidão**: o `FINAL_ROOT` real é habitado exatamente quando os metadados valem e os 14
+campos valem. -/
+theorem nonempty_iff_campos (H : ATK.ConcreteProofGraph.HModel)
+    (Y : ATK.ConcreteProofGraph.YModel) (c f pr e : Prop) :
+    Nonempty (FinalRootReal H Y c f pr e) ↔
+      c ∧ f ∧ pr ∧ e ∧
+        ∀ i : ATK.ConcreteProofGraph.Endpoint, ATK.ConcreteProofGraph.statement H Y i :=
+  (ATK.FinalRootSpec.final_root_real_nonempty_iff H Y c f pr e).trans
+    (and_congr Iff.rfl (and_congr Iff.rfl (and_congr Iff.rfl (and_congr Iff.rfl
+      (ATK.ConcreteProofGraph.exact_fields_iff H Y).symm))))
+\end{Verbatim}
+
+
+\section{Os 14 campos}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright}p{1.9cm}>{\raggedright}p{4.4cm}>{\raggedright}p{1.6cm}>{\raggedright}p{1.1cm}>{\raggedright}p{2.4cm}>{\raggedright\arraybackslash}p{4.0cm}}
+\toprule
+campo & enunciado Lean & registro & OBL & estado no registro & termo no kernel \\
+\midrule
+\endhead
+\texttt{rh} & \texttt{RH.\allowbreak{}produtor} & \texttt{O1} & OBL-01 & \texttt{OPEN\_\allowbreak{}MATH} & aberto \\
+\texttt{beal} & \texttt{Beal.\allowbreak{}produtor} & \texttt{O2} & OBL-02 & \texttt{OPEN\_\allowbreak{}MATH} & aberto \\
+\texttt{ns\allowbreak{}B3} & \texttt{NS.\allowbreak{}ponte\allowbreak{}B3 ATK.\allowbreak{}Ligacao\allowbreak{}NS.\allowbreak{}modelo\allowbreak{}NS} & \texttt{B3} & OBL-03 & \texttt{VERIFIED} & \texttt{ATK.\allowbreak{}NSCriterio.\allowbreak{}criterio} \\
+\texttt{ns\allowbreak{}O3} & \texttt{NS.\allowbreak{}produtor\allowbreak{}O3 ATK.\allowbreak{}Ligacao\allowbreak{}NS.\allowbreak{}modelo\allowbreak{}NS} & \texttt{O3} & OBL-04 & \texttt{OPEN\_\allowbreak{}MATH} & aberto \\
+\texttt{pnp} & \texttt{PNP.\allowbreak{}produtor\allowbreak{}O4 ATK.\allowbreak{}Modelo\allowbreak{}PNP.\allowbreak{}modelo\allowbreak{}PNP ATK.\allowbreak{}Modelo\allowbreak{}PNP.\allowbreak{}SAT} & \texttt{O4} & OBL-05 & \texttt{OPEN\_\allowbreak{}MATH} & aberto \\
+\texttt{modularidade} & \texttt{ATK.\allowbreak{}Ligacao\allowbreak{}BSD.\allowbreak{}Modularidade} & \texttt{sem\_\allowbreak{}registro} & OBL-06 & \texttt{—} & aberto \\
+\texttt{mordell\allowbreak{}Weil} & \texttt{ATK.\allowbreak{}Ligacao\allowbreak{}BSD.\allowbreak{}Mordell\allowbreak{}Weil} & \texttt{sem\_\allowbreak{}registro} & OBL-07 & \texttt{—} & \texttt{ATK.\allowbreak{}Mordell\allowbreak{}Weil\allowbreak{}Geral.\allowbreak{}mordell\allowbreak{}Weil} \\
+\texttt{bsd\allowbreak{}B6} & \texttt{BSD.\allowbreak{}ponte\allowbreak{}B6 ATK.\allowbreak{}BSDRefinada.\allowbreak{}modelo\allowbreak{}Completo} & \texttt{B6} & OBL-08 & \texttt{PROOF\_\allowbreak{}REQUIRED} & aberto \\
+\texttt{bsd\allowbreak{}O6} & \texttt{BSD.\allowbreak{}produtor\allowbreak{}O6 ATK.\allowbreak{}BSDRefinada.\allowbreak{}modelo\allowbreak{}Completo} & \texttt{O6} & OBL-09 & \texttt{OPEN\_\allowbreak{}MATH} & aberto \\
+\texttt{bsd\allowbreak{}O7} & \texttt{BSD.\allowbreak{}produtor\allowbreak{}O7 ATK.\allowbreak{}BSDRefinada.\allowbreak{}modelo\allowbreak{}Completo} & \texttt{O7} & OBL-10 & \texttt{OPEN\_\allowbreak{}MATH} & aberto \\
+\texttt{hodge\allowbreak{}B5} & \texttt{Hodge.\allowbreak{}ponte\allowbreak{}B5 H} & \texttt{B5} & OBL-11 & \texttt{PROOF\_\allowbreak{}REQUIRED} & aberto \\
+\texttt{hodge\allowbreak{}O5} & \texttt{Hodge.\allowbreak{}produtor\allowbreak{}O5 H} & \texttt{O5} & OBL-12 & \texttt{OPEN\_\allowbreak{}MATH} & aberto \\
+\texttt{ym\allowbreak{}B7} & \texttt{YM.\allowbreak{}ponte\allowbreak{}B7 Y} & \texttt{B7} & OBL-13 & \texttt{PROOF\_\allowbreak{}REQUIRED} & aberto \\
+\texttt{ym\allowbreak{}O8} & \texttt{YM.\allowbreak{}produtor\allowbreak{}O8 Y} & \texttt{O8} & OBL-14 & \texttt{OPEN\_\allowbreak{}MATH} & aberto \\
+\bottomrule
+\end{longtable}}
+
+\section{Resultados incondicionais no kernel}\label{sec:incond}
+Cadeias que fecham sem hipótese (registro \texttt{VERIFIED} ou termo de campo), com a evidência do kernel e o \texttt{\textbackslash{}\#print axioms} registrado:
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright}p{1.3cm}>{\raggedright}p{0.9cm}>{\raggedright}p{3.6cm}>{\raggedright}p{3.4cm}>{\raggedright\arraybackslash}p{7.0cm}}
+\toprule
+id & linha & enunciado & referência & evidência no kernel \\
+\midrule
+\endhead
+\texttt{B1} & RH & \texttt{ATK.\allowbreak{}Conditional.\allowbreak{}Riemann.\allowbreak{}Baez\allowbreak{}Duarte\allowbreak{}Criterion} & Nyman 1950; Beurling 1955; Báez-Duarte 2003 & \texttt{ATK.\allowbreak{}Obligations\allowbreak{}Closed.\allowbreak{}B1} (\href{https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean\#L19}{atk-kernel/ATK/ObligationsClosed.lean:19}) — propext, Classical.choice, Quot.sound; \texttt{ATK.\allowbreak{}Baez\allowbreak{}Duarte\allowbreak{}Bridge.\allowbreak{}baez\allowbreak{}Duarte\allowbreak{}Criterion} (\href{https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean\#L370}{atk-kernel/ATK/BaezDuarteBridge.lean:370}) — propext, Classical.choice, Quot.sound \\
+\texttt{B3} & NS & \texttt{ATK.\allowbreak{}Conditional.\allowbreak{}Navier\allowbreak{}Stokes.\allowbreak{}Enstrophy\allowbreak{}Blowup\allowbreak{}Criterion ATK.\allowbreak{}Ligacao\allowbreak{}NS.\allowbreak{}modelo\allowbreak{}NS} & Leray 1934 + teoria local clássica & \texttt{ATK.\allowbreak{}Obligations\allowbreak{}Closed.\allowbreak{}B3} (\href{https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean\#L30}{atk-kernel/ATK/ObligationsClosed.lean:30}) — propext, Classical.choice, Quot.sound; \texttt{ATK.\allowbreak{}NSCriterio.\allowbreak{}criterio} (\href{https://github.com/ShantiDraconis/M-Core/blob/b4d87191ff2ee7f28fc76ae15a79faeced2ca7ec/atk-kernel/ATK/NSCriterio.lean\#L228}{atk-kernel/ATK/NSCriterio.lean:228}) — propext, Classical.choice, Quot.sound \\
+\texttt{B4} & PNP & \texttt{ATK.\allowbreak{}Conditional.\allowbreak{}Pvs\allowbreak{}NP.\allowbreak{}Cook\allowbreak{}Levin ATK.\allowbreak{}Modelo\allowbreak{}PNP.\allowbreak{}modelo\allowbreak{}PNP ATK.\allowbreak{}Modelo\allowbreak{}PNP.\allowbreak{}SAT} & Cook 1971; Levin 1973 — provada no kernel sobre o modelo genuíno da ligação L2 (ATK.\allowbreak{}ModeloPNP.\allowbreak{}modeloPNP): SAT ∈ NP (ATK.\allowbreak{}SATemNP.\allowbreak{}sat\_\allowbreak{}em\_\allowbreak{}NP) e toda L ∈ NP reduz a SAT por redução de Karp computada por uma FinTM2 em tempo polinomial (ATK.\allowbreak{}CookLevinNP.\allowbreak{}red\_\allowbreak{}SAT) & \texttt{ATK.\allowbreak{}Obligations\allowbreak{}Closed.\allowbreak{}B4} (\href{https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean\#L25}{atk-kernel/ATK/ObligationsClosed.lean:25}) — propext, Classical.choice, Quot.sound; \texttt{ATK.\allowbreak{}Cook\allowbreak{}Levin\allowbreak{}NP.\allowbreak{}cook\allowbreak{}Levin} (\href{https://github.com/ShantiDraconis/M-Core/blob/bbc073e4846fb3c5b868a89ed88203d573a3aaeb/atk-kernel/ATK/CookLevinNP.lean\#L701}{atk-kernel/ATK/CookLevinNP.lean:701}) — propext, Classical.choice, Quot.sound \\
+\texttt{L1} & NS & \texttt{ATK.\allowbreak{}Ligacao\allowbreak{}NS.\allowbreak{}modelo\allowbreak{}NS} & soluções suaves/\allowbreak{}fracas de NS em ℝ³ e enstrofia, a partir de objetos da Mathlib & \texttt{ATK.\allowbreak{}Ligacao\allowbreak{}NS.\allowbreak{}clay\allowbreak{}A\_\allowbreak{}iff} (\href{https://github.com/ShantiDraconis/M-Core/blob/3b33861d1b22547dc6ed67f03fed185f16fccbab/atk-kernel/ATK/LigacaoNS.lean\#L117}{atk-kernel/ATK/LigacaoNS.lean:117}) — propext, Classical.choice, Quot.sound \\
+\texttt{L2} & PNP & \texttt{ATK.\allowbreak{}Modelo\allowbreak{}PNP.\allowbreak{}modelo\allowbreak{}PNP} & classe NP, SAT e reduções de Karp sobre máquinas de Turing (a Mathlib tem TM2ComputableInPolyTime) & \texttt{ATK.\allowbreak{}Modelo\allowbreak{}PNP.\allowbreak{}fiel\allowbreak{}L2} (\href{https://github.com/ShantiDraconis/M-Core/blob/1d0ad9e8ff6c84b233c85d52f85e0e7a6a724062/atk-kernel/ATK/ModeloPNP.lean\#L319}{atk-kernel/ATK/ModeloPNP.lean:319}) — propext, Classical.choice, Quot.sound; \texttt{ATK.\allowbreak{}Modelo\allowbreak{}PNP.\allowbreak{}fiel} (\href{https://github.com/ShantiDraconis/M-Core/blob/1d0ad9e8ff6c84b233c85d52f85e0e7a6a724062/atk-kernel/ATK/ModeloPNP.lean\#L316}{atk-kernel/ATK/ModeloPNP.lean:316}) — propext, Classical.choice, Quot.sound \\
+\texttt{B9} & RH & \texttt{ATK.\allowbreak{}Bohr\allowbreak{}Landau.\allowbreak{}Teorema\allowbreak{}Bohr\allowbreak{}Landau} & Bohr–Landau 1914; Titchmarsh, The Theory of the Riemann Zeta-Function, §9.\allowbreak{}15 & \texttt{ATK.\allowbreak{}Obligations\allowbreak{}Closed.\allowbreak{}B9} (\href{https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean\#L41}{atk-kernel/ATK/ObligationsClosed.lean:41}) — propext, Classical.choice, Quot.sound; \texttt{ATK.\allowbreak{}BLProva.\allowbreak{}bohr\allowbreak{}Landau} (\href{https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/BLProva.lean\#L339}{atk-kernel/ATK/BLProva.lean:339}) — propext, Classical.choice, Quot.sound \\
+\texttt{mordell\allowbreak{}Weil} & BSD & \texttt{ATK.\allowbreak{}Ligacao\allowbreak{}BSD.\allowbreak{}Mordell\allowbreak{}Weil} & Mordell 1922; Weil 1929 & \texttt{ATK.\allowbreak{}Mordell\allowbreak{}Weil\allowbreak{}Geral.\allowbreak{}mordell\allowbreak{}Weil} (\href{https://github.com/ShantiDraconis/M-Core/blob/22f2eee9b83d4e074285b0410663ae5e444e05e5/atk-kernel/ATK/MordellWeilGeral.lean\#L277}{atk-kernel/ATK/MordellWeilGeral.lean:277}) \\
+\bottomrule
+\end{longtable}}
+
+\subsection*{Habitantes de campo}
+\textbf{\texttt{ns\allowbreak{}B3}} — \texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}campo\_\allowbreak{}ns\allowbreak{}B3} := \texttt{ATK.\allowbreak{}NSCriterio.\allowbreak{}criterio} (\href{https://github.com/ShantiDraconis/M-Core/blob/b4d87191ff2ee7f28fc76ae15a79faeced2ca7ec/atk-kernel/ATK/NSCriterio.lean\#L228}{atk-kernel/ATK/NSCriterio.lean:228}):
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+theorem criterio : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS
+\end{Verbatim}
+
+\textbf{\texttt{mordell\allowbreak{}Weil}} — \texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}campo\_\allowbreak{}mordell\allowbreak{}Weil} := \texttt{ATK.\allowbreak{}Mordell\allowbreak{}Weil\allowbreak{}Geral.\allowbreak{}mordell\allowbreak{}Weil} (\href{https://github.com/ShantiDraconis/M-Core/blob/22f2eee9b83d4e074285b0410663ae5e444e05e5/atk-kernel/ATK/MordellWeilGeral.lean\#L277}{atk-kernel/ATK/MordellWeilGeral.lean:277}):
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+theorem mordellWeil : ATK.LigacaoBSD.MordellWeil
+\end{Verbatim}
+
+\textbf{Transporte verificado.} \texttt{ATK.\allowbreak{}Concrete\allowbreak{}Proof\allowbreak{}Graph.\allowbreak{}modularity\_\allowbreak{}from\_\allowbreak{}o7}: \texttt{bsd\allowbreak{}O7} implica \texttt{modularidade} (termo \texttt{ATK.\allowbreak{}BSDContinuation\allowbreak{}Bound.\allowbreak{}modularidade\_\allowbreak{}of\_\allowbreak{}refined}). O fecho dedutivo do conjunto inicial não cresce (\texttt{closure\_\allowbreak{}of\_\allowbreak{}initial}) e o núcleo rígido não é vazio (\texttt{not\_\allowbreak{}empty\_\allowbreak{}at\_\allowbreak{}initial}).
+
+\section{Resíduo exato e fechamento condicional}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+/-- Os 12 campos fora de `ATK.ConcreteProofGraph.initial` bastam para os 14. -/
+theorem campos_de_residuo (H : ATK.ConcreteProofGraph.HModel)
+    (Y : ATK.ConcreteProofGraph.YModel)
+    (hres : ∀ i : ATK.ConcreteProofGraph.Endpoint, i ∉ ATK.ConcreteProofGraph.initial →
+      ATK.ConcreteProofGraph.statement H Y i) :
+    ∀ i : ATK.ConcreteProofGraph.Endpoint, ATK.ConcreteProofGraph.statement H Y i := by
+  intro i
+  rcases Classical.em (i ∈ ATK.ConcreteProofGraph.initial) with hi | hi
+  · exact ATK.ConcreteProofGraph.verified_initial H Y i hi
+  · exact hres i hi
+
+/-- **Resíduo exato**: o `FINAL_ROOT` real é habitado exatamente quando os metadados valem e os
+12 campos restantes valem. -/
+theorem nonempty_iff_residuo (H : ATK.ConcreteProofGraph.HModel)
+    (Y : ATK.ConcreteProofGraph.YModel) (c f pr e : Prop) :
+    Nonempty (FinalRootReal H Y c f pr e) ↔
+      c ∧ f ∧ pr ∧ e ∧
+        ∀ i : ATK.ConcreteProofGraph.Endpoint, i ∉ ATK.ConcreteProofGraph.initial →
+          ATK.ConcreteProofGraph.statement H Y i := by
+  refine (nonempty_iff_campos H Y c f pr e).trans ⟨?_, ?_⟩
+  · rintro ⟨hc, hf, hpr, he, h⟩
+    exact ⟨hc, hf, hpr, he, fun i _ => h i⟩
+  · rintro ⟨hc, hf, hpr, he, h⟩
+    exact ⟨hc, hf, hpr, he, campos_de_residuo H Y h⟩
+
+/-- **Fechamento condicional ao resíduo**: os 12 campos restantes dão o alvo real. -/
+theorem alvo_de_residuo (H : ATK.ConcreteProofGraph.HModel) (Y : ATK.ConcreteProofGraph.YModel)
+    (hres : ∀ i : ATK.ConcreteProofGraph.Endpoint, i ∉ ATK.ConcreteProofGraph.initial →
+      ATK.ConcreteProofGraph.statement H Y i) :
+    ATK.ClosedMathReal.ClosedMathRealAlvo H Y :=
+  ATK.ClosedMathReal.closedMath_real
+    ((ATK.ConcreteProofGraph.exact_fields_iff H Y).mp (campos_de_residuo H Y hres))
+
+/-- **Refutação**: se os cinco enunciados reais não valem, o `FINAL_ROOT` real é vazio. -/
+theorem vazio_se_refutado (H : ATK.ConcreteProofGraph.HModel)
+    (Y : ATK.ConcreteProofGraph.YModel) (c f pr e : Prop)
+    (h : ¬ ATK.ClosedMathReal.EnunciadosReais) :
+    IsEmpty (FinalRootReal H Y c f pr e) :=
+  ⟨fun r => h (ATK.ClosedMathReal.enunciadosReais_de_lacunas
+    (ATK.FinalRootSpec.lacunas_de_final_root_real (H := H) (Y := Y) (c := c) (f := f)
+      (pr := pr) (e := e) r))⟩
+\end{Verbatim}
+
+Campos do resíduo: rh, beal, nsO3, pnp, modularidade, bsdB6, bsdO6, bsdO7, hodgeB5, hodgeO5, ymB7, ymO8.
+
+\section{As lacunas são as conjecturas}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+/-- Para RH, Beal e P vs NP, supor as lacunas é exatamente supor os enunciados reais. -/
+theorem tres_lacunas_iff :
+    (RH.produtor ∧ Beal.produtor ∧ PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT) ↔
+      (RiemannHypothesis ∧ ATK.Conditional.Beal.BealConjecture ∧ ATK.LigacaoPNP.PneNP) :=
+  and_congr lacuna_rh_iff (and_congr lacuna_beal_iff lacuna_pnp_iff)
+\end{Verbatim}
+
+Supor os campos \texttt{rh}, \texttt{beal} e \texttt{pnp} é exatamente supor RH, Beal e $P\neq NP$ sobre os objetos da Mathlib. Por isso nenhum formato auxiliar, registro histórico ou rota condicional pode substituir um termo desses campos.
+
+\section{Refutação}
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}vazio\_\allowbreak{}se\_\allowbreak{}refutado}: se \texttt{¬ Enunciados\allowbreak{}Reais}, então \texttt{Is\allowbreak{}Empty (Final\allowbreak{}Root\allowbreak{}Real H Y c f pr e)}. No kernel também: \texttt{ATK.\allowbreak{}Closed\allowbreak{}Math\allowbreak{}Real.\allowbreak{}sem\_\allowbreak{}lacunas\_\allowbreak{}se\_\allowbreak{}refutado}; \texttt{ATK.\allowbreak{}Final\allowbreak{}Root.\allowbreak{}ns\_\allowbreak{}depende\_\allowbreak{}do\_\allowbreak{}modelo} e \texttt{pnp\_\allowbreak{}depende\_\allowbreak{}do\_\allowbreak{}modelo} (os enunciados paramétricos são verdadeiros num modelo e falsos noutro); \texttt{ATK.\allowbreak{}Final\allowbreak{}Root.\allowbreak{}rota\_\allowbreak{}contracao\_\allowbreak{}morta} (o piso logarítmico exclui a rota de contração $D_{2N}\le q\,D_N$ para RH).
+
+\section{Detalhe por campo: registros, premissas, fontes e commits}\label{sec:det}
+\subsection*{1. rh — \texttt{RH.\allowbreak{}produtor}}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Campo de \lean{Lacunas}: \texttt{RH.\allowbreak{}produtor} (\texttt{ClosedMathReal.lean}:55); doc: O1: não há zero não trivial de ζ fora da reta crítica..
+\item Registro do Railway: \texttt{O1}, estado \texttt{OPEN\_\allowbreak{}MATH}; referência: ∃K ∀N, D\_\allowbreak{}N ≤ K/\allowbreak{}log(N+2) — mais forte que RH.
+\item Dependências no registro: B1, O1m, B9, B10; parâmetros: Fronteira.\allowbreak{}RodgersTao, Fronteira.\allowbreak{}RH\_\allowbreak{}iff\_\allowbreak{}Lambda, Fronteira.\allowbreak{}deBruijnNewman = 0, PlattTrudgian2021, JanelaArb2026.
+\item Certificado exigido: teorema sem hipóteses `ATK.\allowbreak{}Conditional.\allowbreak{}Riemann.\allowbreak{}UniformLogBound` sobre o modelo genuíno, compilado pelo kernel (Lean v4.\allowbreak{}35.\allowbreak{}0, Mathlib 56a0058), axiomas ⊆ \{propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound\}, sem sorry, julgado por atk-kernel/\allowbreak{}scripts/\allowbreak{}universal\_\allowbreak{}green.\allowbreak{}py.
+\item Registro OBL-01 (RH, status \texttt{Aberta}); fonte original: \href{https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json}{M-Core@c29e19de5f:docs/\allowbreak{}FINAL\_\allowbreak{}ROOT\_\allowbreak{}EXACT\_\allowbreak{}FIELD\_\allowbreak{}LEDGER\_\allowbreak{}001.\allowbreak{}json}.
+\item Premissa OBL-01-P01: \texttt{EXCLUDED\_\allowbreak{}EXTERNAL\_\allowbreak{}PROOF\_\allowbreak{}BY\_\allowbreak{}USER\_\allowbreak{}POLICY} — \texttt{\_\allowbreak{}root\_\allowbreak{}.\allowbreak{}riemann\allowbreak{}Hypothesis}; fonte: —.
+\item Premissa OBL-01-P02: \texttt{OPEN\_\allowbreak{}CORE} — \texttt{∃ K : ℝ, ∀ N : ℕ, DN N ≤ K / Real.\allowbreak{}log ((N : ℝ) + 2)}; fonte: —.
+\item SIG-TERM-01: \texttt{rh : RH.\allowbreak{}produtor}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean\#L55}{M-Core@e9f6149c67:atk-kernel/\allowbreak{}ATK/\allowbreak{}ClosedMathReal.\allowbreak{}lean:55}.
+\item CERT-TERM-01: \texttt{REQUIRES\_\allowbreak{}INDEPENDENT\_\allowbreak{}EVIDENCE}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/0f3065c78fb9b152021618bdb78660363828c1c1/FINAL_ROOT/OBL-01.json\#L26}{M-Core@0f3065c78f:FINAL\_\allowbreak{}ROOT/\allowbreak{}OBL-01.\allowbreak{}json:26}.
+\item WIT-TERM-01 (histórico): \texttt{theorem produtor : Filter.\allowbreak{}Tendsto ATK.\allowbreak{}Conditional.\allowbreak{}Riemann.\allowbreak{}DN Filter.\allowbreak{}at\allowbreak{}Top (nhds 0) :=}; fidelidade \texttt{NOT\_\allowbreak{}VERIFIED}.
+\item \textbf{Termo no kernel}: nenhum. O campo é parte do resíduo.
+\item Leis ligadas: 73; rotas condicionais ligadas: COND-TERM-01, COND-TERM-02.
+\end{itemize}
+
+\subsection*{2. beal — \texttt{Beal.\allowbreak{}produtor}}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Campo de \lean{Lacunas}: \texttt{Beal.\allowbreak{}produtor} (\texttt{ClosedMathReal.lean}:57); doc: O2: exclusão do resíduo de descida de Beal..
+\item Registro do Railway: \texttt{O2}, estado \texttt{OPEN\_\allowbreak{}MATH}; referência: Exclusão residual (mdc(x,y,z) sem fator 3 nem 4), equivalente a Beal sem hipóteses: ATK.\allowbreak{}BealCompleto.\allowbreak{}beal\_\allowbreak{}incondicional.\allowbreak{} Mesmo produtor de terminal\_\allowbreak{}gates.\allowbreak{}json e de terminal-templates/\allowbreak{}Beal.\allowbreak{}lean.\allowbreak{}tpl.\allowbreak{}.
+\item Dependências no registro: B2, B8; parâmetros: BealConjecture, ExclusaoResidualDescida, FirstRealOpenMath, produtor, GCDLowerBoundSmallExponents.
+\item Certificado exigido: teorema sem hipóteses `ATK.\allowbreak{}BealFermatDescent.\allowbreak{}ExclusaoResidualDescida` sobre o modelo genuíno, compilado pelo kernel (Lean v4.\allowbreak{}35.\allowbreak{}0, Mathlib 56a0058), axiomas ⊆ \{propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound\}, sem sorry, julgado por atk-kernel/\allowbreak{}scripts/\allowbreak{}universal\_\allowbreak{}green.\allowbreak{}py.
+\item Registro OBL-02 (Beal, status \texttt{Aberta}); fonte original: \href{https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json}{M-Core@c29e19de5f:docs/\allowbreak{}FINAL\_\allowbreak{}ROOT\_\allowbreak{}EXACT\_\allowbreak{}FIELD\_\allowbreak{}LEDGER\_\allowbreak{}001.\allowbreak{}json}.
+\item Premissa OBL-02-P01: \texttt{OPEN\_\allowbreak{}CORE} — \texttt{Exclude all coprime solutions in the residual descent domain; partial Fermat/Darmon–Merel branches do not cover the full residual.\allowbreak{}}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/Termos.lean\#L76}{M-Core@b669daf786:atk-kernel/\allowbreak{}ATK/\allowbreak{}Termos.\allowbreak{}lean:76}.
+\item SIG-TERM-02: \texttt{beal : Beal.\allowbreak{}produtor}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean\#L57}{M-Core@e9f6149c67:atk-kernel/\allowbreak{}ATK/\allowbreak{}ClosedMathReal.\allowbreak{}lean:57}.
+\item CERT-TERM-02: \texttt{REQUIRES\_\allowbreak{}INDEPENDENT\_\allowbreak{}EVIDENCE}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/0f3065c78fb9b152021618bdb78660363828c1c1/FINAL_ROOT/OBL-02.json\#L26}{M-Core@0f3065c78f:FINAL\_\allowbreak{}ROOT/\allowbreak{}OBL-02.\allowbreak{}json:26}.
+\item \textbf{Termo no kernel}: nenhum. O campo é parte do resíduo.
+\item Leis ligadas: 1; rotas condicionais ligadas: COND-TERM-13, COND-TERM-14, COND-TERM-15, COND-TERM-16, COND-TERM-17, COND-TERM-18, COND-TERM-19.
+\end{itemize}
+
+\subsection*{3. nsB3 — \texttt{NS.\allowbreak{}ponte\allowbreak{}B3 ATK.\allowbreak{}Ligacao\allowbreak{}NS.\allowbreak{}modelo\allowbreak{}NS}}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Campo de \lean{Lacunas}: \texttt{NS.\allowbreak{}ponte\allowbreak{}B3 ATK.\allowbreak{}Ligacao\allowbreak{}NS.\allowbreak{}modelo\allowbreak{}NS} (\texttt{ClosedMathReal.lean}:59); doc: B3: critério de explosão de Leray (publicado)..
+\item Registro do Railway: \texttt{B3}, estado \texttt{VERIFIED}; referência: Leray 1934 + teoria local clássica.
+\item Dependências no registro: O3, L1; parâmetros: —.
+\item Certificado exigido: teorema sem hipóteses `ATK.\allowbreak{}Conditional.\allowbreak{}NavierStokes.\allowbreak{}EnstrophyBlowupCriterion ATK.\allowbreak{}LigacaoNS.\allowbreak{}modeloNS` sobre o modelo genuíno, compilado pelo kernel (Lean v4.\allowbreak{}35.\allowbreak{}0, Mathlib 56a0058), axiomas ⊆ \{propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound\}, sem sorry, julgado por atk-kernel/\allowbreak{}scripts/\allowbreak{}universal\_\allowbreak{}green.\allowbreak{}py.
+\item Registro OBL-03 (NS-B3, status \texttt{HISTORICAL\_\allowbreak{}CERTIFICATE\_\allowbreak{}RECOVERED}); fonte original: \href{https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json}{M-Core@c29e19de5f:docs/\allowbreak{}FINAL\_\allowbreak{}ROOT\_\allowbreak{}EXACT\_\allowbreak{}FIELD\_\allowbreak{}LEDGER\_\allowbreak{}001.\allowbreak{}json}.
+\item Premissa OBL-03-P01: \texttt{HISTORICAL\_\allowbreak{}TYPE\_\allowbreak{}AND\_\allowbreak{}AXIOM\_\allowbreak{}AUDIT\_\allowbreak{}PASS}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43/docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json}{M-Core@353b3fe2b5:docs/\allowbreak{}FINAL\_\allowbreak{}ROOT\_\allowbreak{}CERTIFICATES\_\allowbreak{}BRIDGES\_\allowbreak{}020.\allowbreak{}json}.
+\item Premissa OBL-03-P02: \texttt{CURRENT\_\allowbreak{}DEPENDENCY\_\allowbreak{}REUSE\_\allowbreak{}PENDING}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43/docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json}{M-Core@353b3fe2b5:docs/\allowbreak{}FINAL\_\allowbreak{}ROOT\_\allowbreak{}CERTIFICATES\_\allowbreak{}BRIDGES\_\allowbreak{}020.\allowbreak{}json}.
+\item Cadeia certificada (histórica): \texttt{ATK.\allowbreak{}NSCriterio.\allowbreak{}criterio} em \href{https://github.com/ShantiDraconis/M-Core/blob/976198e0b42d1e9ec7c6fb1fb364dc777adfdc53/atk-kernel/ATK/NSCriterio.lean\#L228}{atk-kernel/ATK/NSCriterio.lean:228 @ 976198e0b4}; \#print axioms: propext, Classical.choice, Quot.sound; status \texttt{CERTIFIED\_\allowbreak{}AT\_\allowbreak{}HISTORICAL\_\allowbreak{}PIN\_\allowbreak{}CURRENT\_\allowbreak{}REUSE\_\allowbreak{}PENDING}.
+\item SIG-TERM-03: \texttt{ns\allowbreak{}B3 : NS.\allowbreak{}ponte\allowbreak{}B3 ATK.\allowbreak{}Ligacao\allowbreak{}NS.\allowbreak{}modelo\allowbreak{}NS}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean\#L59}{M-Core@e9f6149c67:atk-kernel/\allowbreak{}ATK/\allowbreak{}ClosedMathReal.\allowbreak{}lean:59}.
+\item CERT-TERM-03: \texttt{HISTORICAL\_\allowbreak{}TYPE\_\allowbreak{}CHECK\_\allowbreak{}REPORTED}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/0f3065c78fb9b152021618bdb78660363828c1c1/FINAL_ROOT/OBL-03.json\#L26}{M-Core@0f3065c78f:FINAL\_\allowbreak{}ROOT/\allowbreak{}OBL-03.\allowbreak{}json:26}.
+\item WIT-TERM-03 (histórico): \texttt{theorem B3 : ATK.\allowbreak{}Conditional.\allowbreak{}Navier\allowbreak{}Stokes.\allowbreak{}Enstrophy\allowbreak{}Blowup\allowbreak{}Criterion ATK.\allowbreak{}Ligacao\allowbreak{}NS.\allowbreak{}modelo\allowbreak{}NS :=}; fidelidade \texttt{NOT\_\allowbreak{}VERIFIED}.
+\item \textbf{Termo no kernel}: \texttt{ATK.\allowbreak{}NSCriterio.\allowbreak{}criterio} (\href{https://github.com/ShantiDraconis/M-Core/blob/b4d87191ff2ee7f28fc76ae15a79faeced2ca7ec/atk-kernel/ATK/NSCriterio.lean\#L228}{atk-kernel/ATK/NSCriterio.lean:228}), reexportado como \texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}campo\_\allowbreak{}ns\allowbreak{}B3}.
+\end{itemize}
+
+\subsection*{4. nsO3 — \texttt{NS.\allowbreak{}produtor\allowbreak{}O3 ATK.\allowbreak{}Ligacao\allowbreak{}NS.\allowbreak{}modelo\allowbreak{}NS}}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Campo de \lean{Lacunas}: \texttt{NS.\allowbreak{}produtor\allowbreak{}O3 ATK.\allowbreak{}Ligacao\allowbreak{}NS.\allowbreak{}modelo\allowbreak{}NS} (\texttt{ClosedMathReal.lean}:61); doc: O3: cota a priori de enstrofia..
+\item Registro do Railway: \texttt{O3}, estado \texttt{OPEN\_\allowbreak{}MATH}; referência: cota a priori da enstrofia — a rota G5 do lane (S ≤ θνz + C·y²) foi refutada em 12/\allowbreak{}10 (M-Core fix/\allowbreak{}ns-scaling-false, ns\_\allowbreak{}19\_\allowbreak{}false).
+\item Dependências no registro: B3, L1; parâmetros: ∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap ATK.\allowbreak{}LigacaoNS.\allowbreak{}E3 ATK.\allowbreak{}LigacaoNS.\allowbreak{}E3, (∀ x, ATK.\allowbreak{}LigacaoNS.\allowbreak{}div u₀ x = 0) → ∃ U P, ATK.\allowbreak{}LigacaoNS.\allowbreak{}SolucaoGlobal ν u₀ U P, EnstrophyAPrioriBound modeloNS, EnstrofiaGlobal, ATK.\allowbreak{}Conditional.\allowbreak{}NavierStokes.\allowbreak{}ClayStatementA ATK.\allowbreak{}LigacaoNS.\allowbreak{}modeloNS, ATK.\allowbreak{}FC.\allowbreak{}NS.\allowbreak{}ExistenceAndSmoothnessR3.
+\item Certificado exigido: teorema sem hipóteses `ATK.\allowbreak{}Conditional.\allowbreak{}NavierStokes.\allowbreak{}EnstrophyAPrioriBound` sobre o modelo genuíno, compilado pelo kernel (Lean v4.\allowbreak{}35.\allowbreak{}0, Mathlib 56a0058), axiomas ⊆ \{propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound\}, sem sorry, julgado por atk-kernel/\allowbreak{}scripts/\allowbreak{}universal\_\allowbreak{}green.\allowbreak{}py.
+\item Registro OBL-04 (NS-O3, status \texttt{Aberta}); fonte original: \href{https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json}{M-Core@c29e19de5f:docs/\allowbreak{}FINAL\_\allowbreak{}ROOT\_\allowbreak{}EXACT\_\allowbreak{}FIELD\_\allowbreak{}LEDGER\_\allowbreak{}001.\allowbreak{}json}.
+\item Premissa OBL-04-P01: \texttt{OPEN\_\allowbreak{}CORE} — \texttt{Uniform a priori enstrophy bound on each finite admissible time interval in modelo\allowbreak{}NS; historical B3 is a blowup criterion, not this estimate.\allowbreak{}}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/Termos.lean\#L140}{M-Core@b669daf786:atk-kernel/\allowbreak{}ATK/\allowbreak{}Termos.\allowbreak{}lean:140}.
+\item SIG-TERM-04: \texttt{ns\allowbreak{}O3 : NS.\allowbreak{}produtor\allowbreak{}O3 ATK.\allowbreak{}Ligacao\allowbreak{}NS.\allowbreak{}modelo\allowbreak{}NS}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean\#L61}{M-Core@e9f6149c67:atk-kernel/\allowbreak{}ATK/\allowbreak{}ClosedMathReal.\allowbreak{}lean:61}.
+\item CERT-TERM-04: \texttt{REQUIRES\_\allowbreak{}INDEPENDENT\_\allowbreak{}EVIDENCE}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/9a608c676dfc5136191c7145977e92bac19d8f2f/FINAL_ROOT/OBL-04.json\#L26}{M-Core@9a608c676d:FINAL\_\allowbreak{}ROOT/\allowbreak{}OBL-04.\allowbreak{}json:26}.
+\item \textbf{Termo no kernel}: nenhum. O campo é parte do resíduo.
+\item Leis ligadas: 1; rotas condicionais ligadas: —.
+\end{itemize}
+
+\subsection*{5. pnp — \texttt{PNP.\allowbreak{}produtor\allowbreak{}O4 ATK.\allowbreak{}Modelo\allowbreak{}PNP.\allowbreak{}modelo\allowbreak{}PNP ATK.\allowbreak{}Modelo\allowbreak{}PNP.\allowbreak{}SAT}}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Campo de \lean{Lacunas}: \texttt{PNP.\allowbreak{}produtor\allowbreak{}O4 ATK.\allowbreak{}Modelo\allowbreak{}PNP.\allowbreak{}modelo\allowbreak{}PNP ATK.\allowbreak{}Modelo\allowbreak{}PNP.\allowbreak{}SAT} (\texttt{ClosedMathReal.lean}:63); doc: O4: SAT ∉ P sobre as máquinas da Mathlib..
+\item Registro do Railway: \texttt{O4}, estado \texttt{OPEN\_\allowbreak{}MATH}; referência: SAT ∉ P (equivalente a P ≠ NP dada B4) — no lane: G2.\allowbreak{}1 = UniversalFailure(SATBits), aberta.
+\item Dependências no registro: B4, L2; parâmetros: SATLowerBoundCertificate, UniversalSATFailure, ATK.\allowbreak{}LigacaoPNP.\allowbreak{}PneNP, ATK.\allowbreak{}Conditional.\allowbreak{}PvsNP.\allowbreak{}SATNotInP ATK.\allowbreak{}ModeloPNP.\allowbreak{}modeloPNP ATK.\allowbreak{}ModeloPNP.\allowbreak{}SAT, ATK.\allowbreak{}Conditional.\allowbreak{}PvsNP.\allowbreak{}PneNP ATK.\allowbreak{}ModeloPNP.\allowbreak{}modeloPNP.
+\item Certificado exigido: teorema sem hipóteses `ATK.\allowbreak{}Conditional.\allowbreak{}PvsNP.\allowbreak{}SATNotInP` sobre o modelo genuíno, compilado pelo kernel (Lean v4.\allowbreak{}35.\allowbreak{}0, Mathlib 56a0058), axiomas ⊆ \{propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound\}, sem sorry, julgado por atk-kernel/\allowbreak{}scripts/\allowbreak{}universal\_\allowbreak{}green.\allowbreak{}py.
+\item Registro OBL-05 (P vs NP, status \texttt{Aberta}); fonte original: \href{https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json}{M-Core@c29e19de5f:docs/\allowbreak{}FINAL\_\allowbreak{}ROOT\_\allowbreak{}EXACT\_\allowbreak{}FIELD\_\allowbreak{}LEDGER\_\allowbreak{}001.\allowbreak{}json}.
+\item Premissa OBL-05-P01: \texttt{OPEN\_\allowbreak{}CORE} — \texttt{Prove SAT outside P in fixed faithful Turing model; arbitrary encoding countermodel cannot be reused.\allowbreak{}}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/Termos.lean\#L193}{M-Core@b669daf786:atk-kernel/\allowbreak{}ATK/\allowbreak{}Termos.\allowbreak{}lean:193}.
+\item SIG-TERM-05: \texttt{pnp : PNP.\allowbreak{}produtor\allowbreak{}O4 ATK.\allowbreak{}Modelo\allowbreak{}PNP.\allowbreak{}modelo\allowbreak{}PNP ATK.\allowbreak{}Modelo\allowbreak{}PNP.\allowbreak{}SAT}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean\#L63}{M-Core@e9f6149c67:atk-kernel/\allowbreak{}ATK/\allowbreak{}ClosedMathReal.\allowbreak{}lean:63}.
+\item CERT-TERM-05: \texttt{REQUIRES\_\allowbreak{}INDEPENDENT\_\allowbreak{}EVIDENCE}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/9a608c676dfc5136191c7145977e92bac19d8f2f/FINAL_ROOT/OBL-05.json\#L26}{M-Core@9a608c676d:FINAL\_\allowbreak{}ROOT/\allowbreak{}OBL-05.\allowbreak{}json:26}.
+\item \textbf{Termo no kernel}: nenhum. O campo é parte do resíduo.
+\item Leis ligadas: 1; rotas condicionais ligadas: COND-TERM-03, COND-TERM-04, COND-TERM-05, COND-TERM-06, COND-TERM-07.
+\end{itemize}
+
+\subsection*{6. modularidade — \texttt{ATK.\allowbreak{}Ligacao\allowbreak{}BSD.\allowbreak{}Modularidade}}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Campo de \lean{Lacunas}: \texttt{ATK.\allowbreak{}Ligacao\allowbreak{}BSD.\allowbreak{}Modularidade} (\texttt{ClosedMathReal.lean}:65); doc: Modularidade das curvas elípticas sobre ℚ (Wiles, Taylor–Wiles, BCDT; publicado)..
+\item Registro do Railway: \texttt{sem\_\allowbreak{}registro}, estado \texttt{—}; referência: —.
+\item Registro OBL-06 (BSD-Modularidade, status \texttt{Aberta}); fonte original: \href{https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json}{M-Core@c29e19de5f:docs/\allowbreak{}FINAL\_\allowbreak{}ROOT\_\allowbreak{}EXACT\_\allowbreak{}FIELD\_\allowbreak{}LEDGER\_\allowbreak{}001.\allowbreak{}json}.
+\item Premissa OBL-06-P01: \texttt{OPEN\_\allowbreak{}CORE} — \texttt{Entire continuation and required finite analytic order for every genuine elliptic curve; conditional derivation via refined O7 remains available.\allowbreak{}}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/LigacaoBSD.lean\#L85}{M-Core@b669daf786:atk-kernel/\allowbreak{}ATK/\allowbreak{}LigacaoBSD.\allowbreak{}lean:85}.
+\item SIG-TERM-06: \texttt{modularidade : ATK.\allowbreak{}Ligacao\allowbreak{}BSD.\allowbreak{}Modularidade}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean\#L65}{M-Core@e9f6149c67:atk-kernel/\allowbreak{}ATK/\allowbreak{}ClosedMathReal.\allowbreak{}lean:65}.
+\item CERT-TERM-06: \texttt{REQUIRES\_\allowbreak{}INDEPENDENT\_\allowbreak{}EVIDENCE}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/9a608c676dfc5136191c7145977e92bac19d8f2f/FINAL_ROOT/OBL-06.json\#L26}{M-Core@9a608c676d:FINAL\_\allowbreak{}ROOT/\allowbreak{}OBL-06.\allowbreak{}json:26}.
+\item \textbf{Termo no kernel}: nenhum. O campo é parte do resíduo.
+\item Leis ligadas: 1; rotas condicionais ligadas: —.
+\end{itemize}
+
+\subsection*{7. mordellWeil — \texttt{ATK.\allowbreak{}Ligacao\allowbreak{}BSD.\allowbreak{}Mordell\allowbreak{}Weil}}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Campo de \lean{Lacunas}: \texttt{ATK.\allowbreak{}Ligacao\allowbreak{}BSD.\allowbreak{}Mordell\allowbreak{}Weil} (\texttt{ClosedMathReal.lean}:67); doc: Teorema de Mordell–Weil (publicado)..
+\item Registro do Railway: \texttt{sem\_\allowbreak{}registro}, estado \texttt{—}; referência: —.
+\item Registro OBL-07 (BSD-Mordell-Weil, status \texttt{HISTORICAL\_\allowbreak{}CERTIFICATE\_\allowbreak{}RECOVERED}); fonte original: \href{https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json}{M-Core@c29e19de5f:docs/\allowbreak{}FINAL\_\allowbreak{}ROOT\_\allowbreak{}EXACT\_\allowbreak{}FIELD\_\allowbreak{}LEDGER\_\allowbreak{}001.\allowbreak{}json}.
+\item Premissa OBL-07-P01: \texttt{HISTORICAL\_\allowbreak{}TYPE\_\allowbreak{}AND\_\allowbreak{}AXIOM\_\allowbreak{}AUDIT\_\allowbreak{}PASS}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43/docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json}{M-Core@353b3fe2b5:docs/\allowbreak{}FINAL\_\allowbreak{}ROOT\_\allowbreak{}CERTIFICATES\_\allowbreak{}BRIDGES\_\allowbreak{}020.\allowbreak{}json}.
+\item Premissa OBL-07-P02: \texttt{CURRENT\_\allowbreak{}DEPENDENCY\_\allowbreak{}REUSE\_\allowbreak{}PENDING}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43/docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json}{M-Core@353b3fe2b5:docs/\allowbreak{}FINAL\_\allowbreak{}ROOT\_\allowbreak{}CERTIFICATES\_\allowbreak{}BRIDGES\_\allowbreak{}020.\allowbreak{}json}.
+\item Cadeia certificada (histórica): \texttt{ATK.\allowbreak{}Mordell\allowbreak{}Weil\allowbreak{}Geral.\allowbreak{}mordell\allowbreak{}Weil} em \href{https://github.com/ShantiDraconis/M-Core/blob/976198e0b42d1e9ec7c6fb1fb364dc777adfdc53/atk-kernel/ATK/MordellWeilGeral.lean\#L277}{atk-kernel/ATK/MordellWeilGeral.lean:277 @ 976198e0b4}; \#print axioms: propext, Classical.choice, Quot.sound; status \texttt{CERTIFIED\_\allowbreak{}AT\_\allowbreak{}HISTORICAL\_\allowbreak{}PIN\_\allowbreak{}CURRENT\_\allowbreak{}REUSE\_\allowbreak{}PENDING}.
+\item SIG-TERM-07: \texttt{mordell\allowbreak{}Weil : ATK.\allowbreak{}Ligacao\allowbreak{}BSD.\allowbreak{}Mordell\allowbreak{}Weil}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean\#L67}{M-Core@e9f6149c67:atk-kernel/\allowbreak{}ATK/\allowbreak{}ClosedMathReal.\allowbreak{}lean:67}.
+\item CERT-TERM-07: \texttt{HISTORICAL\_\allowbreak{}TYPE\_\allowbreak{}CHECK\_\allowbreak{}REPORTED}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/e31af679cfd95c33ddcf8cb28a6363369c3d1a06/FINAL_ROOT/OBL-07.json\#L26}{M-Core@e31af679cf:FINAL\_\allowbreak{}ROOT/\allowbreak{}OBL-07.\allowbreak{}json:26}.
+\item WIT-TERM-07 (histórico): \texttt{theorem mordell\allowbreak{}Weil : ATK.\allowbreak{}Ligacao\allowbreak{}BSD.\allowbreak{}Mordell\allowbreak{}Weil :=}; fidelidade \texttt{NOT\_\allowbreak{}VERIFIED}.
+\item \textbf{Termo no kernel}: \texttt{ATK.\allowbreak{}Mordell\allowbreak{}Weil\allowbreak{}Geral.\allowbreak{}mordell\allowbreak{}Weil} (\href{https://github.com/ShantiDraconis/M-Core/blob/22f2eee9b83d4e074285b0410663ae5e444e05e5/atk-kernel/ATK/MordellWeilGeral.lean\#L277}{atk-kernel/ATK/MordellWeilGeral.lean:277}), reexportado como \texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}campo\_\allowbreak{}mordell\allowbreak{}Weil}.
+\end{itemize}
+
+\subsection*{8. bsdB6 — \texttt{BSD.\allowbreak{}ponte\allowbreak{}B6 ATK.\allowbreak{}BSDRefinada.\allowbreak{}modelo\allowbreak{}Completo}}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Campo de \lean{Lacunas}: \texttt{BSD.\allowbreak{}ponte\allowbreak{}B6 ATK.\allowbreak{}BSDRefinada.\allowbreak{}modelo\allowbreak{}Completo} (\texttt{ClosedMathReal.lean}:69); doc: B6: Gross–Zagier–Kolyvagin (publicado)..
+\item Registro do Railway: \texttt{B6}, estado \texttt{PROOF\_\allowbreak{}REQUIRED}; referência: Gross–Zagier 1986; Kolyvagin 1988–89; Breuil–Conrad–Diamond–Taylor 2001.
+\item Dependências no registro: O6, O7, L4, Mod, MW; parâmetros: ATK.\allowbreak{}LigacaoBSD.\allowbreak{}Modularidade, ATK.\allowbreak{}Conditional.\allowbreak{}BSD.\allowbreak{}BSDFull modeloCompleto, ClayBSDCompleto, Weak ℚ, HasseWeilQ.
+\item Certificado exigido: teorema sem hipóteses `ATK.\allowbreak{}Conditional.\allowbreak{}BSD.\allowbreak{}GrossZagierKolyvagin` sobre o modelo genuíno, compilado pelo kernel (Lean v4.\allowbreak{}35.\allowbreak{}0, Mathlib 56a0058), axiomas ⊆ \{propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound\}, sem sorry, julgado por atk-kernel/\allowbreak{}scripts/\allowbreak{}universal\_\allowbreak{}green.\allowbreak{}py.
+\item Registro OBL-08 (BSD-B6, status \texttt{Aberta}); fonte original: \href{https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json}{M-Core@c29e19de5f:docs/\allowbreak{}FINAL\_\allowbreak{}ROOT\_\allowbreak{}EXACT\_\allowbreak{}FIELD\_\allowbreak{}LEDGER\_\allowbreak{}001.\allowbreak{}json}.
+\item Premissa OBL-08-P01: \texttt{OPEN\_\allowbreak{}CORE} — \texttt{Transport Gross–Zagier and Kolyvagin to the same genuine curve model for analytic rank ≤1; identify both ranks.\allowbreak{}}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/Termos.lean\#L316}{M-Core@b669daf786:atk-kernel/\allowbreak{}ATK/\allowbreak{}Termos.\allowbreak{}lean:316}.
+\item SIG-TERM-08: \texttt{bsd\allowbreak{}B6 : BSD.\allowbreak{}ponte\allowbreak{}B6 ATK.\allowbreak{}BSDRefinada.\allowbreak{}modelo\allowbreak{}Completo}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean\#L69}{M-Core@e9f6149c67:atk-kernel/\allowbreak{}ATK/\allowbreak{}ClosedMathReal.\allowbreak{}lean:69}.
+\item CERT-TERM-08: \texttt{REQUIRES\_\allowbreak{}INDEPENDENT\_\allowbreak{}EVIDENCE}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/e31af679cfd95c33ddcf8cb28a6363369c3d1a06/FINAL_ROOT/OBL-08.json\#L36}{M-Core@e31af679cf:FINAL\_\allowbreak{}ROOT/\allowbreak{}OBL-08.\allowbreak{}json:36}.
+\item \textbf{Termo no kernel}: nenhum. O campo é parte do resíduo.
+\item Leis ligadas: 1; rotas condicionais ligadas: —.
+\end{itemize}
+
+\subsection*{9. bsdO6 — \texttt{BSD.\allowbreak{}produtor\allowbreak{}O6 ATK.\allowbreak{}BSDRefinada.\allowbreak{}modelo\allowbreak{}Completo}}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Campo de \lean{Lacunas}: \texttt{BSD.\allowbreak{}produtor\allowbreak{}O6 ATK.\allowbreak{}BSDRefinada.\allowbreak{}modelo\allowbreak{}Completo} (\texttt{ClosedMathReal.lean}:71); doc: O6: BSD para posto ≥ 2..
+\item Registro do Railway: \texttt{O6}, estado \texttt{OPEN\_\allowbreak{}MATH}; referência: posto analítico ≥ 2.
+\item Dependências no registro: B6, O7, L4, Mod, MW; parâmetros: ATK.\allowbreak{}LigacaoBSD.\allowbreak{}Modularidade, ATK.\allowbreak{}Conditional.\allowbreak{}BSD.\allowbreak{}BSDFull modeloCompleto, ClayBSDCompleto, Weak ℚ, HasseWeilQ.
+\item Certificado exigido: teorema sem hipóteses `ATK.\allowbreak{}Conditional.\allowbreak{}BSD.\allowbreak{}RankOpen` sobre o modelo genuíno, compilado pelo kernel (Lean v4.\allowbreak{}35.\allowbreak{}0, Mathlib 56a0058), axiomas ⊆ \{propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound\}, sem sorry, julgado por atk-kernel/\allowbreak{}scripts/\allowbreak{}universal\_\allowbreak{}green.\allowbreak{}py.
+\item Registro OBL-09 (BSD-O6, status \texttt{Aberta}); fonte original: \href{https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json}{M-Core@c29e19de5f:docs/\allowbreak{}FINAL\_\allowbreak{}ROOT\_\allowbreak{}EXACT\_\allowbreak{}FIELD\_\allowbreak{}LEDGER\_\allowbreak{}001.\allowbreak{}json}.
+\item Premissa OBL-09-P01: \texttt{OPEN\_\allowbreak{}CORE} — \texttt{Prove rank equality for every genuine curve with analytic rank ≥2; rank decomposition alone does not discharge either direction.\allowbreak{}}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/Termos.lean\#L319}{M-Core@b669daf786:atk-kernel/\allowbreak{}ATK/\allowbreak{}Termos.\allowbreak{}lean:319}.
+\item SIG-TERM-09: \texttt{bsd\allowbreak{}O6 : BSD.\allowbreak{}produtor\allowbreak{}O6 ATK.\allowbreak{}BSDRefinada.\allowbreak{}modelo\allowbreak{}Completo}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean\#L71}{M-Core@e9f6149c67:atk-kernel/\allowbreak{}ATK/\allowbreak{}ClosedMathReal.\allowbreak{}lean:71}.
+\item CERT-TERM-09: \texttt{REQUIRES\_\allowbreak{}INDEPENDENT\_\allowbreak{}EVIDENCE}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/e31af679cfd95c33ddcf8cb28a6363369c3d1a06/FINAL_ROOT/OBL-09.json\#L36}{M-Core@e31af679cf:FINAL\_\allowbreak{}ROOT/\allowbreak{}OBL-09.\allowbreak{}json:36}.
+\item \textbf{Termo no kernel}: nenhum. O campo é parte do resíduo.
+\item Leis ligadas: 1; rotas condicionais ligadas: —.
+\end{itemize}
+
+\subsection*{10. bsdO7 — \texttt{BSD.\allowbreak{}produtor\allowbreak{}O7 ATK.\allowbreak{}BSDRefinada.\allowbreak{}modelo\allowbreak{}Completo}}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Campo de \lean{Lacunas}: \texttt{BSD.\allowbreak{}produtor\allowbreak{}O7 ATK.\allowbreak{}BSDRefinada.\allowbreak{}modelo\allowbreak{}Completo} (\texttt{ClosedMathReal.lean}:73); doc: O7: fórmula refinada..
+\item Registro do Railway: \texttt{O7}, estado \texttt{OPEN\_\allowbreak{}MATH}; referência: Ш finito + fórmula do termo líder.
+\item Dependências no registro: B6, O6, L4, Mod, MW; parâmetros: ATK.\allowbreak{}LigacaoBSD.\allowbreak{}Modularidade, ATK.\allowbreak{}Conditional.\allowbreak{}BSD.\allowbreak{}BSDFull modeloCompleto, ClayBSDCompleto, Weak ℚ, HasseWeilQ.
+\item Certificado exigido: teorema sem hipóteses `ATK.\allowbreak{}Conditional.\allowbreak{}BSD.\allowbreak{}RefinedOpen` sobre o modelo genuíno, compilado pelo kernel (Lean v4.\allowbreak{}35.\allowbreak{}0, Mathlib 56a0058), axiomas ⊆ \{propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound\}, sem sorry, julgado por atk-kernel/\allowbreak{}scripts/\allowbreak{}universal\_\allowbreak{}green.\allowbreak{}py.
+\item Registro OBL-10 (BSD-O7, status \texttt{Aberta}); fonte original: \href{https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json}{M-Core@c29e19de5f:docs/\allowbreak{}FINAL\_\allowbreak{}ROOT\_\allowbreak{}EXACT\_\allowbreak{}FIELD\_\allowbreak{}LEDGER\_\allowbreak{}001.\allowbreak{}json}.
+\item Premissa OBL-10-P01: \texttt{OPEN\_\allowbreak{}CORE} — \texttt{Universal finiteness of Sha and exact leading coefficient identity}; fonte: —.
+\item Premissa OBL-10-P02: \texttt{PARTIAL\_\allowbreak{}LOCAL\_\allowbreak{}TO\_\allowbreak{}GLOBAL\_\allowbreak{}TRANSPORT}; fonte: —.
+\item SIG-TERM-10: \texttt{bsd\allowbreak{}O7 : BSD.\allowbreak{}produtor\allowbreak{}O7 ATK.\allowbreak{}BSDRefinada.\allowbreak{}modelo\allowbreak{}Completo}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean\#L73}{M-Core@e9f6149c67:atk-kernel/\allowbreak{}ATK/\allowbreak{}ClosedMathReal.\allowbreak{}lean:73}.
+\item CERT-TERM-10: \texttt{REQUIRES\_\allowbreak{}INDEPENDENT\_\allowbreak{}EVIDENCE}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/0e98b2ae974ac5224bb4ca9e12c55544e7d97787/FINAL_ROOT/OBL-10.json\#L26}{M-Core@0e98b2ae97:FINAL\_\allowbreak{}ROOT/\allowbreak{}OBL-10.\allowbreak{}json:26}.
+\item \textbf{Termo no kernel}: nenhum. O campo é parte do resíduo.
+\item Leis ligadas: 1; rotas condicionais ligadas: —.
+\end{itemize}
+
+\subsection*{11. hodgeB5 — \texttt{Hodge.\allowbreak{}ponte\allowbreak{}B5 H}}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Campo de \lean{Lacunas}: \texttt{Hodge.\allowbreak{}ponte\allowbreak{}B5 H} (\texttt{ClosedMathReal.lean}:75); doc: B5 e O5 de Hodge, sobre o modelo `H`..
+\item Registro do Railway: \texttt{B5}, estado \texttt{PROOF\_\allowbreak{}REQUIRED}; referência: Lefschetz (1,1) 1924; Lefschetz difícil.
+\item Dependências no registro: O5, L3; parâmetros: —.
+\item Certificado exigido: teorema sem hipóteses `ATK.\allowbreak{}Conditional.\allowbreak{}Hodge.\allowbreak{}KnownCases` sobre o modelo genuíno, compilado pelo kernel (Lean v4.\allowbreak{}35.\allowbreak{}0, Mathlib 56a0058), axiomas ⊆ \{propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound\}, sem sorry, julgado por atk-kernel/\allowbreak{}scripts/\allowbreak{}universal\_\allowbreak{}green.\allowbreak{}py.
+\item Registro OBL-11 (Hodge-B5, status \texttt{Aberta}); fonte original: \href{https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json}{M-Core@c29e19de5f:docs/\allowbreak{}FINAL\_\allowbreak{}ROOT\_\allowbreak{}EXACT\_\allowbreak{}FIELD\_\allowbreak{}LEDGER\_\allowbreak{}001.\allowbreak{}json}.
+\item Premissa OBL-11-P01: \texttt{OPEN\_\allowbreak{}CORE} — \texttt{Construct faithful Hodge model and cycle-class map; transport classical cases including Lefschetz (1,1) and high codimension.\allowbreak{}}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/Termos.lean\#L265}{M-Core@b669daf786:atk-kernel/\allowbreak{}ATK/\allowbreak{}Termos.\allowbreak{}lean:265}.
+\item SIG-TERM-11: \texttt{hodge\allowbreak{}B5 : Hodge.\allowbreak{}ponte\allowbreak{}B5 H}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean\#L75}{M-Core@e9f6149c67:atk-kernel/\allowbreak{}ATK/\allowbreak{}ClosedMathReal.\allowbreak{}lean:75}.
+\item CERT-TERM-11: \texttt{REQUIRES\_\allowbreak{}INDEPENDENT\_\allowbreak{}EVIDENCE}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/0e98b2ae974ac5224bb4ca9e12c55544e7d97787/FINAL_ROOT/OBL-11.json\#L36}{M-Core@0e98b2ae97:FINAL\_\allowbreak{}ROOT/\allowbreak{}OBL-11.\allowbreak{}json:36}.
+\item \textbf{Termo no kernel}: nenhum. O campo é parte do resíduo.
+\item Leis ligadas: 1; rotas condicionais ligadas: —.
+\end{itemize}
+
+\subsection*{12. hodgeO5 — \texttt{Hodge.\allowbreak{}produtor\allowbreak{}O5 H}}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Campo de \lean{Lacunas}: \texttt{Hodge.\allowbreak{}produtor\allowbreak{}O5 H} (\texttt{ClosedMathReal.lean}:76); doc: —.
+\item Registro do Railway: \texttt{O5}, estado \texttt{OPEN\_\allowbreak{}MATH}; referência: 2 ≤ p ≤ dim X − 2.
+\item Dependências no registro: B5, L3; parâmetros: —.
+\item Certificado exigido: teorema sem hipóteses `ATK.\allowbreak{}Conditional.\allowbreak{}Hodge.\allowbreak{}MiddleCodimension` sobre o modelo genuíno, compilado pelo kernel (Lean v4.\allowbreak{}35.\allowbreak{}0, Mathlib 56a0058), axiomas ⊆ \{propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound\}, sem sorry, julgado por atk-kernel/\allowbreak{}scripts/\allowbreak{}universal\_\allowbreak{}green.\allowbreak{}py.
+\item Registro OBL-12 (Hodge-O5, status \texttt{Aberta}); fonte original: \href{https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json}{M-Core@c29e19de5f:docs/\allowbreak{}FINAL\_\allowbreak{}ROOT\_\allowbreak{}EXACT\_\allowbreak{}FIELD\_\allowbreak{}LEDGER\_\allowbreak{}001.\allowbreak{}json}.
+\item Premissa OBL-12-P01: \texttt{OPEN\_\allowbreak{}CORE} — \texttt{Construct faithful Hodge model and prove rational Hodge classes algebraic in intermediate codimension; affine localization is auxiliary.\allowbreak{}}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/Termos.lean\#L268}{M-Core@b669daf786:atk-kernel/\allowbreak{}ATK/\allowbreak{}Termos.\allowbreak{}lean:268}.
+\item SIG-TERM-12: \texttt{hodge\allowbreak{}O5 : Hodge.\allowbreak{}produtor\allowbreak{}O5 H}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean\#L76}{M-Core@e9f6149c67:atk-kernel/\allowbreak{}ATK/\allowbreak{}ClosedMathReal.\allowbreak{}lean:76}.
+\item CERT-TERM-12: \texttt{REQUIRES\_\allowbreak{}INDEPENDENT\_\allowbreak{}EVIDENCE}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/0e98b2ae974ac5224bb4ca9e12c55544e7d97787/FINAL_ROOT/OBL-12.json\#L36}{M-Core@0e98b2ae97:FINAL\_\allowbreak{}ROOT/\allowbreak{}OBL-12.\allowbreak{}json:36}.
+\item \textbf{Termo no kernel}: nenhum. O campo é parte do resíduo.
+\item Leis ligadas: 1; rotas condicionais ligadas: COND-TERM-08, COND-TERM-09, COND-TERM-10, COND-TERM-11, COND-TERM-12.
+\end{itemize}
+
+\subsection*{13. ymB7 — \texttt{YM.\allowbreak{}ponte\allowbreak{}B7 Y}}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Campo de \lean{Lacunas}: \texttt{YM.\allowbreak{}ponte\allowbreak{}B7 Y} (\texttt{ClosedMathReal.lean}:78); doc: B7 e O8 de Yang–Mills, sobre o modelo `Y`..
+\item Registro do Railway: \texttt{B7}, estado \texttt{PROOF\_\allowbreak{}REQUIRED}; referência: Osterwalder–Schrader 1973/\allowbreak{}75.
+\item Dependências no registro: O8, L5; parâmetros: ATK.\allowbreak{}YMOficial.\allowbreak{}YMNucleo.
+\item Certificado exigido: teorema sem hipóteses `ATK.\allowbreak{}Conditional.\allowbreak{}YangMills.\allowbreak{}OSReconstruction` sobre o modelo genuíno, compilado pelo kernel (Lean v4.\allowbreak{}35.\allowbreak{}0, Mathlib 56a0058), axiomas ⊆ \{propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound\}, sem sorry, julgado por atk-kernel/\allowbreak{}scripts/\allowbreak{}universal\_\allowbreak{}green.\allowbreak{}py.
+\item Registro OBL-13 (Yang-Mills-B7, status \texttt{Aberta}); fonte original: \href{https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json}{M-Core@c29e19de5f:docs/\allowbreak{}FINAL\_\allowbreak{}ROOT\_\allowbreak{}EXACT\_\allowbreak{}FIELD\_\allowbreak{}LEDGER\_\allowbreak{}001.\allowbreak{}json}.
+\item Premissa OBL-13-P01: \texttt{OPEN\_\allowbreak{}CORE} — \texttt{Construct faithful L5 and relativistic OS reconstruction for actual quantum Yang–Mills; exclude vacuous model.\allowbreak{}}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/Termos.lean\#L364}{M-Core@b669daf786:atk-kernel/\allowbreak{}ATK/\allowbreak{}Termos.\allowbreak{}lean:364}.
+\item SIG-TERM-13: \texttt{ym\allowbreak{}B7 : YM.\allowbreak{}ponte\allowbreak{}B7 Y}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean\#L78}{M-Core@e9f6149c67:atk-kernel/\allowbreak{}ATK/\allowbreak{}ClosedMathReal.\allowbreak{}lean:78}.
+\item CERT-TERM-13: \texttt{REQUIRES\_\allowbreak{}INDEPENDENT\_\allowbreak{}EVIDENCE}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/6837436b4c334064a5d1cf681da24400d2209aae/FINAL_ROOT/OBL-13.json\#L36}{M-Core@6837436b4c:FINAL\_\allowbreak{}ROOT/\allowbreak{}OBL-13.\allowbreak{}json:36}.
+\item \textbf{Termo no kernel}: nenhum. O campo é parte do resíduo.
+\item Leis ligadas: 1; rotas condicionais ligadas: —.
+\end{itemize}
+
+\subsection*{14. ymO8 — \texttt{YM.\allowbreak{}produtor\allowbreak{}O8 Y}}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Campo de \lean{Lacunas}: \texttt{YM.\allowbreak{}produtor\allowbreak{}O8 Y} (\texttt{ClosedMathReal.lean}:79); doc: —.
+\item Registro do Railway: \texttt{O8}, estado \texttt{OPEN\_\allowbreak{}MATH}; referência: construção 4D com axiomas OS e clustering exponencial.
+\item Dependências no registro: B7, L5; parâmetros: ATK.\allowbreak{}YMOficial.\allowbreak{}YMNucleo.
+\item Certificado exigido: teorema sem hipóteses `ATK.\allowbreak{}Conditional.\allowbreak{}YangMills.\allowbreak{}ConstructiveYM4D` sobre o modelo genuíno, compilado pelo kernel (Lean v4.\allowbreak{}35.\allowbreak{}0, Mathlib 56a0058), axiomas ⊆ \{propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound\}, sem sorry, julgado por atk-kernel/\allowbreak{}scripts/\allowbreak{}universal\_\allowbreak{}green.\allowbreak{}py.
+\item Registro OBL-14 (Yang-Mills-O8, status \texttt{Aberta}); fonte original: \href{https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json}{M-Core@c29e19de5f:docs/\allowbreak{}FINAL\_\allowbreak{}ROOT\_\allowbreak{}EXACT\_\allowbreak{}FIELD\_\allowbreak{}LEDGER\_\allowbreak{}001.\allowbreak{}json}.
+\item Premissa OBL-14-P01: \texttt{OPEN\_\allowbreak{}CORE} — \texttt{Construct genuine continuum 4D Yang–Mills and prove positive mass gap in same sector for each compact simple group.\allowbreak{}}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/Termos.lean\#L368}{M-Core@b669daf786:atk-kernel/\allowbreak{}ATK/\allowbreak{}Termos.\allowbreak{}lean:368}.
+\item SIG-TERM-14: \texttt{ym\allowbreak{}O8 : YM.\allowbreak{}produtor\allowbreak{}O8 Y}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean\#L79}{M-Core@e9f6149c67:atk-kernel/\allowbreak{}ATK/\allowbreak{}ClosedMathReal.\allowbreak{}lean:79}.
+\item CERT-TERM-14: \texttt{REQUIRES\_\allowbreak{}INDEPENDENT\_\allowbreak{}EVIDENCE}; fonte: \href{https://github.com/ShantiDraconis/M-Core/blob/6837436b4c334064a5d1cf681da24400d2209aae/FINAL_ROOT/OBL-14.json\#L36}{M-Core@6837436b4c:FINAL\_\allowbreak{}ROOT/\allowbreak{}OBL-14.\allowbreak{}json:36}.
+\item \textbf{Termo no kernel}: nenhum. O campo é parte do resíduo.
+\item Leis ligadas: 1; rotas condicionais ligadas: —.
+\end{itemize}
+
+\section{Registro completo das obrigações (Railway)}
+Vetor = verdadeiro/falso/coexistente/nada.
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright}p{0.9cm}>{\raggedright}p{1.1cm}>{\raggedright}p{1.1cm}>{\raggedright}p{2.6cm}>{\raggedright}p{1.6cm}>{\raggedright}p{5.4cm}>{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+id & linha & papel & estado & vetor & enunciado Lean & dependências \\
+\midrule
+\endhead
+\texttt{B1} & RH & ponte & \texttt{VERIFIED} & 100/0/0/0 & \texttt{ATK.\allowbreak{}Conditional.\allowbreak{}Riemann.\allowbreak{}Baez\allowbreak{}Duarte\allowbreak{}Criterion} & O1m, O1, B9, B10 \\
+\texttt{B2} & Beal & ponte & \texttt{PROOF\_\allowbreak{}REQUIRED} & 50/0/0/50 & \texttt{Fermat\allowbreak{}Last\allowbreak{}Theorem} & O2, B8 \\
+\texttt{B3} & NS & ponte & \texttt{VERIFIED} & 100/0/0/0 & \texttt{ATK.\allowbreak{}Conditional.\allowbreak{}Navier\allowbreak{}Stokes.\allowbreak{}Enstrophy\allowbreak{}Blowup\allowbreak{}Criterion ATK.\allowbreak{}Ligacao\allowbreak{}NS.\allowbreak{}modelo\allowbreak{}NS} & O3, L1 \\
+\texttt{B4} & PNP & ponte & \texttt{VERIFIED} & 100/0/0/0 & \texttt{ATK.\allowbreak{}Conditional.\allowbreak{}Pvs\allowbreak{}NP.\allowbreak{}Cook\allowbreak{}Levin ATK.\allowbreak{}Modelo\allowbreak{}PNP.\allowbreak{}modelo\allowbreak{}PNP ATK.\allowbreak{}Modelo\allowbreak{}PNP.\allowbreak{}SAT} & O4, L2 \\
+\texttt{B5} & Hodge & ponte & \texttt{PROOF\_\allowbreak{}REQUIRED} & 50/0/0/50 & \texttt{ATK.\allowbreak{}Conditional.\allowbreak{}Hodge.\allowbreak{}Known\allowbreak{}Cases} & O5, L3 \\
+\texttt{B6} & BSD & ponte & \texttt{PROOF\_\allowbreak{}REQUIRED} & 50/0/0/50 & \texttt{ATK.\allowbreak{}Conditional.\allowbreak{}BSD.\allowbreak{}Gross\allowbreak{}Zagier\allowbreak{}Kolyvagin} & O6, O7, L4, Mod, MW \\
+\texttt{B7} & YM & ponte & \texttt{PROOF\_\allowbreak{}REQUIRED} & 50/0/0/50 & \texttt{ATK.\allowbreak{}Conditional.\allowbreak{}Yang\allowbreak{}Mills.\allowbreak{}OSReconstruction} & O8, L5 \\
+\texttt{B8} & Beal & ponte & \texttt{PROOF\_\allowbreak{}REQUIRED} & 50/0/0/50 & \texttt{ATK.\allowbreak{}Beal\allowbreak{}Darmon\allowbreak{}Merel.\allowbreak{}Darmon\allowbreak{}Merel} & O2, B2 \\
+\texttt{O1} & RH & aberta & \texttt{OPEN\_\allowbreak{}MATH} & 0/0/0/100 & \texttt{ATK.\allowbreak{}Conditional.\allowbreak{}Riemann.\allowbreak{}Uniform\allowbreak{}Log\allowbreak{}Bound} & B1, O1m, B9, B10 \\
+\texttt{O1m} & RH & produtor & \texttt{OPEN\_\allowbreak{}MATH} & 0/0/0/100 & \texttt{Filter.\allowbreak{}Tendsto ATK.\allowbreak{}Conditional.\allowbreak{}Riemann.\allowbreak{}DN Filter.\allowbreak{}at\allowbreak{}Top (nhds 0)} & B1, O1, B9, B10 \\
+\texttt{O2} & Beal & produtor & \texttt{OPEN\_\allowbreak{}MATH} & 0/0/0/100 & \texttt{ATK.\allowbreak{}Beal\allowbreak{}Fermat\allowbreak{}Descent.\allowbreak{}Exclusao\allowbreak{}Residual\allowbreak{}Descida} & B2, B8 \\
+\texttt{O3} & NS & produtor & \texttt{OPEN\_\allowbreak{}MATH} & 0/0/0/100 & \texttt{ATK.\allowbreak{}Conditional.\allowbreak{}Navier\allowbreak{}Stokes.\allowbreak{}Enstrophy\allowbreak{}APriori\allowbreak{}Bound} & B3, L1 \\
+\texttt{O4} & PNP & produtor & \texttt{OPEN\_\allowbreak{}MATH} & 0/0/0/100 & \texttt{ATK.\allowbreak{}Conditional.\allowbreak{}Pvs\allowbreak{}NP.\allowbreak{}SATNot\allowbreak{}In\allowbreak{}P} & B4, L2 \\
+\texttt{O5} & Hodge & produtor & \texttt{OPEN\_\allowbreak{}MATH} & 0/0/0/100 & \texttt{ATK.\allowbreak{}Conditional.\allowbreak{}Hodge.\allowbreak{}Middle\allowbreak{}Codimension} & B5, L3 \\
+\texttt{O6} & BSD & produtor & \texttt{OPEN\_\allowbreak{}MATH} & 0/0/0/100 & \texttt{ATK.\allowbreak{}Conditional.\allowbreak{}BSD.\allowbreak{}Rank\allowbreak{}Open} & B6, O7, L4, Mod, MW \\
+\texttt{O7} & BSD & produtor & \texttt{OPEN\_\allowbreak{}MATH} & 0/0/0/100 & \texttt{ATK.\allowbreak{}Conditional.\allowbreak{}BSD.\allowbreak{}Refined\allowbreak{}Open} & B6, O6, L4, Mod, MW \\
+\texttt{O8} & YM & produtor & \texttt{OPEN\_\allowbreak{}MATH} & 0/0/0/100 & \texttt{ATK.\allowbreak{}Conditional.\allowbreak{}Yang\allowbreak{}Mills.\allowbreak{}Constructive\allowbreak{}YM4D} & B7, L5 \\
+\texttt{L1} & NS & ligacao & \texttt{VERIFIED} & 100/0/0/0 & \texttt{ATK.\allowbreak{}Ligacao\allowbreak{}NS.\allowbreak{}modelo\allowbreak{}NS} & B3, O3 \\
+\texttt{L2} & PNP & ligacao & \texttt{VERIFIED} & 100/0/0/0 & \texttt{ATK.\allowbreak{}Modelo\allowbreak{}PNP.\allowbreak{}modelo\allowbreak{}PNP} & B4, O4 \\
+\texttt{L3} & Hodge & ligacao & \texttt{PARAMETER\_\allowbreak{}UNRESOLVED} & 0/0/0/100 & \texttt{ATK.\allowbreak{}Conditional.\allowbreak{}Hodge.\allowbreak{}Hodge\allowbreak{}Model} & B5, O5 \\
+\texttt{L4} & BSD & ligacao & \texttt{PROOF\_\allowbreak{}REQUIRED} & 50/0/0/50 & \texttt{ATK.\allowbreak{}Ligacao\allowbreak{}BSD.\allowbreak{}modelo\allowbreak{}Posto} & B6, O6, O7, Mod, MW \\
+\texttt{L5} & YM & ligacao & \texttt{PARAMETER\_\allowbreak{}UNRESOLVED} & 0/0/0/100 & \texttt{ATK.\allowbreak{}Conditional.\allowbreak{}Yang\allowbreak{}Mills.\allowbreak{}YMModel} & B7, O8 \\
+\texttt{B9} & RH & ponte & \texttt{VERIFIED} & 100/0/0/0 & \texttt{ATK.\allowbreak{}Bohr\allowbreak{}Landau.\allowbreak{}Teorema\allowbreak{}Bohr\allowbreak{}Landau} & B1, O1m, O1, B10 \\
+\texttt{B10} & RH & ponte & \texttt{PROOF\_\allowbreak{}REQUIRED} & 50/0/0/50 & \texttt{ATK.\allowbreak{}Bohr\allowbreak{}Landau.\allowbreak{}Crescimento\allowbreak{}N} & B1, O1m, O1, B9 \\
+\texttt{Mod} & BSD & ponte & \texttt{PROOF\_\allowbreak{}REQUIRED} & 50/0/0/50 & \texttt{ATK.\allowbreak{}Ligacao\allowbreak{}BSD.\allowbreak{}Modularidade} & B6, O6, O7, L4, MW \\
+\texttt{MW} & BSD & ponte & \texttt{PROOF\_\allowbreak{}REQUIRED} & 50/0/0/50 & \texttt{ATK.\allowbreak{}Ligacao\allowbreak{}BSD.\allowbreak{}Mordell\allowbreak{}Weil} & B6, O6, O7, L4, Mod \\
+\bottomrule
+\end{longtable}}
+
+\section{Divergências de parâmetro e correção exata}\label{sec:div}
+São falhas de parâmetro entre fontes, não de matemática:
+\begin{itemize}
+\item \texttt{rh}: \texttt{convergencia.py} usa \texttt{O1}, \texttt{registro\_unico.py} usa \texttt{O1m}.
+\item \texttt{ns\allowbreak{}B3}: OBL-03 ainda com status \texttt{HISTORICAL\_\allowbreak{}CERTIFICATE\_\allowbreak{}RECOVERED}; termo atual \texttt{ATK.\allowbreak{}NSCriterio.\allowbreak{}criterio}.
+\item \texttt{modularidade}: \texttt{convergencia.py} usa \texttt{sem\_\allowbreak{}registro}, \texttt{registro\_unico.py} usa \texttt{Mod}.
+\item \texttt{mordell\allowbreak{}Weil}: \texttt{convergencia.py} usa \texttt{sem\_\allowbreak{}registro}, \texttt{registro\_unico.py} usa \texttt{MW}.
+\item \texttt{mordell\allowbreak{}Weil}: termo \texttt{ATK.\allowbreak{}Mordell\allowbreak{}Weil\allowbreak{}Geral.\allowbreak{}mordell\allowbreak{}Weil} no kernel, mas a obrigação \texttt{MW} está \texttt{PROOF\_\allowbreak{}REQUIRED}. Correção exata proposta (não aplicada): atk-kernel/\allowbreak{}scripts/\allowbreak{}obligations.\allowbreak{}json: acrescentar \{"id": "MW", "status": "PROVADA\_\allowbreak{}NO\_\allowbreak{}KERNEL", "proof\_\allowbreak{}theorem": "ATK.\allowbreak{}MordellWeilGeral.\allowbreak{}mordellWeil"\}; atk-kernel/\allowbreak{}mcnf/\allowbreak{}convergencia.\allowbreak{}py lacunas14: (None, "mordellWeil") → ("MW", "mordellWeil"); atk-kernel/\allowbreak{}audits/\allowbreak{}auditoria\_\allowbreak{}axiomas.\allowbreak{}tsv: linha TEOREMA OK ATK.\allowbreak{}MordellWeilGeral.\allowbreak{}mordellWeil com o \#print axioms observado; efeito esperado: FINAL\_\allowbreak{}ROOT\_\allowbreak{}real passa de 1/\allowbreak{}14 a 2/\allowbreak{}14.
+\item \texttt{mordell\allowbreak{}Weil}: OBL-07 ainda com status \texttt{HISTORICAL\_\allowbreak{}CERTIFICATE\_\allowbreak{}RECOVERED}; termo atual \texttt{ATK.\allowbreak{}Mordell\allowbreak{}Weil\allowbreak{}Geral.\allowbreak{}mordell\allowbreak{}Weil}.
+\end{itemize}
+
+\section{Rotas condicionais históricas (COND-TERM)}
+Rotas registradas cuja conclusão depende de premissas ainda abertas; nenhuma é usada como habitante.
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright}p{1.3cm}>{\raggedright}p{3.8cm}>{\raggedright}p{2.9cm}>{\raggedright}p{1.0cm}>{\raggedright}p{4.8cm}>{\raggedright\arraybackslash}p{1.4cm}}
+\toprule
+id & teorema & conclusão & campo & fonte (repo@commit:arquivo:linha) & premissas \\
+\midrule
+\endhead
+COND-TERM-01 & \texttt{RH.\allowbreak{}NB.\allowbreak{}NBHilbert\allowbreak{}Data.\allowbreak{}finite\allowbreak{}Span\allowbreak{}Approximates\allowbreak{}Chi\_\allowbreak{}of\_\allowbreak{}DNTo\allowbreak{}Zero} & \texttt{D.\allowbreak{}Finite\allowbreak{}Span\allowbreak{}Approximates\allowbreak{}Chi rho} & rh & \href{https://github.com/ShantiDraconis/m-core-riemann/blob/f6d2ff21fc48a968c741a6de26de2ad6c1080c20/lean/MCore/RH/NB/ZeroLimitFrontier.lean\#L86}{m-core-riemann@f6d2ff21fc:lean/\allowbreak{}MCore/\allowbreak{}RH/\allowbreak{}NB/\allowbreak{}ZeroLimitFrontier.\allowbreak{}lean:86} & 2 (2 abertas) \\
+COND-TERM-02 & \texttt{rh\_\allowbreak{}endpoint\_\allowbreak{}of\_\allowbreak{}adapter} & \texttt{Riemann\allowbreak{}Hypothesis} & rh & \href{https://github.com/ShantiDraconis/m-core-riemann/blob/f6d2ff21fc48a968c741a6de26de2ad6c1080c20/lean/MCore/K8.lean\#L17}{m-core-riemann@f6d2ff21fc:lean/\allowbreak{}MCore/\allowbreak{}K8.\allowbreak{}lean:17} & 1 (1 abertas) \\
+COND-TERM-03 & \texttt{Real.\allowbreak{}Canonical\allowbreak{}Final\allowbreak{}Proof.\allowbreak{}separation\_\allowbreak{}certificate\_\allowbreak{}closes} & \texttt{Pneq\allowbreak{}NP} & pnp & \href{https://github.com/ShantiDraconis/m-core-p-vs-np/blob/9baa089b551d724d10874de66fcc3770067f208a/lean/MCore/Real/CanonicalFinalProof.lean\#L154}{m-core-p-vs-np@9baa089b55:lean/\allowbreak{}MCore/\allowbreak{}Real/\allowbreak{}CanonicalFinalProof.\allowbreak{}lean:154} & 1 (1 abertas) \\
+COND-TERM-04 & \texttt{Real.\allowbreak{}Canonical\allowbreak{}Final\allowbreak{}Proof.\allowbreak{}target\_\allowbreak{}failure\_\allowbreak{}implies\_\allowbreak{}p\_\allowbreak{}ne\_\allowbreak{}np} & \texttt{Pneq\allowbreak{}NP} & pnp & \href{https://github.com/ShantiDraconis/m-core-p-vs-np/blob/9baa089b551d724d10874de66fcc3770067f208a/lean/MCore/Real/CanonicalFinalProof.lean\#L137}{m-core-p-vs-np@9baa089b55:lean/\allowbreak{}MCore/\allowbreak{}Real/\allowbreak{}CanonicalFinalProof.\allowbreak{}lean:137} & 2 (2 abertas) \\
+COND-TERM-05 & \texttt{Real.\allowbreak{}Canonical\allowbreak{}SATBoundary.\allowbreak{}sat\_\allowbreak{}internal\_\allowbreak{}closure\_\allowbreak{}implies\_\allowbreak{}p\_\allowbreak{}ne\_\allowbreak{}np} & \texttt{Pneq\allowbreak{}NP} & pnp & \href{https://github.com/ShantiDraconis/m-core-p-vs-np/blob/9baa089b551d724d10874de66fcc3770067f208a/lean/MCore/Real/CanonicalSATBoundary.lean\#L58}{m-core-p-vs-np@9baa089b55:lean/\allowbreak{}MCore/\allowbreak{}Real/\allowbreak{}CanonicalSATBoundary.\allowbreak{}lean:58} & 1 (1 abertas) \\
+COND-TERM-06 & \texttt{Real.\allowbreak{}Fail\allowbreak{}Proof\allowbreak{}All\allowbreak{}Gaps.\allowbreak{}failure\_\allowbreak{}generator\_\allowbreak{}implies\_\allowbreak{}universal\_\allowbreak{}failure} & \texttt{Universal\allowbreak{}Failure language} & pnp & \href{https://github.com/ShantiDraconis/m-core-p-vs-np/blob/9baa089b551d724d10874de66fcc3770067f208a/lean/MCore/Real/FailProofAllGaps.lean\#L17}{m-core-p-vs-np@9baa089b55:lean/\allowbreak{}MCore/\allowbreak{}Real/\allowbreak{}FailProofAllGaps.\allowbreak{}lean:17} & 1 (1 abertas) \\
+COND-TERM-07 & \texttt{minimal\allowbreak{}Separation\allowbreak{}Inhabitant\_\allowbreak{}closes} & \texttt{Pneq\allowbreak{}NP} & pnp & \href{https://github.com/ShantiDraconis/m-core-p-vs-np/blob/9baa089b551d724d10874de66fcc3770067f208a/lean/MCore/MinimalInhabitant.lean\#L19}{m-core-p-vs-np@9baa089b55:lean/\allowbreak{}MCore/\allowbreak{}MinimalInhabitant.\allowbreak{}lean:19} & 1 (1 abertas) \\
+COND-TERM-08 & \texttt{Backward\allowbreak{}Audit.\allowbreak{}all\_\allowbreak{}exact\_\allowbreak{}three\_\allowbreak{}residues\_\allowbreak{}yield\_\allowbreak{}concrete\_\allowbreak{}payload} & \texttt{Concrete\allowbreak{}Algebraicity\allowbreak{}Payload M} & hodgeO5 & \href{https://github.com/ShantiDraconis/m-core-hodge/blob/dcf769ab738a60121fa39b02f7297887f4561ffa/lean/MCore/BackwardAudit/ThreeResidueFailProofExact.lean\#L59}{m-core-hodge@dcf769ab73:lean/\allowbreak{}MCore/\allowbreak{}BackwardAudit/\allowbreak{}ThreeResidueFailProofExact.\allowbreak{}lean:59} & 1 (1 abertas) \\
+COND-TERM-09 & \texttt{Backward\allowbreak{}Audit.\allowbreak{}all\_\allowbreak{}three\_\allowbreak{}residues\_\allowbreak{}yield\_\allowbreak{}concrete\_\allowbreak{}payload} & \texttt{Concrete\allowbreak{}Algebraicity\allowbreak{}Payload M} & hodgeO5 & \href{https://github.com/ShantiDraconis/m-core-hodge/blob/dcf769ab738a60121fa39b02f7297887f4561ffa/lean/MCore/BackwardAudit/ThreeResidueFailProof.lean\#L61}{m-core-hodge@dcf769ab73:lean/\allowbreak{}MCore/\allowbreak{}BackwardAudit/\allowbreak{}ThreeResidueFailProof.\allowbreak{}lean:61} & 1 (1 abertas) \\
+COND-TERM-10 & \texttt{fa\_\allowbreak{}hodge\_\allowbreak{}to\_\allowbreak{}algebraicity} & \texttt{Graded\allowbreak{}Rational\allowbreak{}Hodge\allowbreak{}Conjecture G → Concrete\allowbreak{}Algebraicity\allowbreak{}Payload M} & hodgeO5 & \href{https://github.com/ShantiDraconis/m-core-hodge/blob/dcf769ab738a60121fa39b02f7297887f4561ffa/lean/MCore/FinalAttack.lean\#L35}{m-core-hodge@dcf769ab73:lean/\allowbreak{}MCore/\allowbreak{}FinalAttack.\allowbreak{}lean:35} & 1 (1 abertas) \\
+COND-TERM-11 & \texttt{hodge\_\allowbreak{}implies\_\allowbreak{}payload\_\allowbreak{}at\_\allowbreak{}boundary} & \texttt{Concrete\allowbreak{}Algebraicity\allowbreak{}Payload M} & hodgeO5 & \href{https://github.com/ShantiDraconis/m-core-hodge/blob/dcf769ab738a60121fa39b02f7297887f4561ffa/lean/MCore/K20.lean\#L23}{m-core-hodge@dcf769ab73:lean/\allowbreak{}MCore/\allowbreak{}K20.\allowbreak{}lean:23} & 2 (2 abertas) \\
+COND-TERM-12 & \texttt{k22\_\allowbreak{}hodge\_\allowbreak{}recovers\_\allowbreak{}payload} & \texttt{Concrete\allowbreak{}Algebraicity\allowbreak{}Payload M} & hodgeO5 & \href{https://github.com/ShantiDraconis/m-core-hodge/blob/dcf769ab738a60121fa39b02f7297887f4561ffa/lean/MCore/K22.lean\#L42}{m-core-hodge@dcf769ab73:lean/\allowbreak{}MCore/\allowbreak{}K22.\allowbreak{}lean:42} & 3 (3 abertas) \\
+COND-TERM-13 & \texttt{Backward\allowbreak{}Audit.\allowbreak{}witness\_\allowbreak{}contract\_\allowbreak{}closes\_\allowbreak{}beal} & \texttt{Beal\allowbreak{}Conjecture} & beal & \href{https://github.com/ShantiDraconis/m-core-beal/blob/1094a79b89001da204ee323f37725fb84e37349d/lean/MCore/BackwardAudit/WithoutOracle.lean\#L8}{m-core-beal@1094a79b89:lean/\allowbreak{}MCore/\allowbreak{}BackwardAudit/\allowbreak{}WithoutOracle.\allowbreak{}lean:8} & 1 (1 abertas) \\
+COND-TERM-14 & \texttt{T1\_\allowbreak{}v0\_\allowbreak{}to\_\allowbreak{}beal} & \texttt{Beal\allowbreak{}Conjecture} & beal & \href{https://github.com/ShantiDraconis/m-core-beal/blob/1094a79b89001da204ee323f37725fb84e37349d/lean/MCore/V012.lean\#L19}{m-core-beal@1094a79b89:lean/\allowbreak{}MCore/\allowbreak{}V012.\allowbreak{}lean:19} & 1 (1 abertas) \\
+COND-TERM-15 & \texttt{T26\_\allowbreak{}missing\_\allowbreak{}bridge\_\allowbreak{}to\_\allowbreak{}beal} & \texttt{Beal\allowbreak{}Conjecture} & beal & \href{https://github.com/ShantiDraconis/m-core-beal/blob/1094a79b89001da204ee323f37725fb84e37349d/lean/MCore/T26.lean\#L72}{m-core-beal@1094a79b89:lean/\allowbreak{}MCore/\allowbreak{}T26.\allowbreak{}lean:72} & 1 (1 abertas) \\
+COND-TERM-16 & \texttt{T35\_\allowbreak{}all\_\allowbreak{}gaps\_\allowbreak{}to\_\allowbreak{}beal} & \texttt{Beal\allowbreak{}Conjecture} & beal & \href{https://github.com/ShantiDraconis/m-core-beal/blob/1094a79b89001da204ee323f37725fb84e37349d/lean/MCore/T35.lean\#L96}{m-core-beal@1094a79b89:lean/\allowbreak{}MCore/\allowbreak{}T35.\allowbreak{}lean:96} & 1 (1 abertas) \\
+COND-TERM-17 & \texttt{T3\_\allowbreak{}closes\_\allowbreak{}beal} & \texttt{Beal\allowbreak{}Conjecture} & beal & \href{https://github.com/ShantiDraconis/m-core-beal/blob/1094a79b89001da204ee323f37725fb84e37349d/lean/MCore/V012.lean\#L183}{m-core-beal@1094a79b89:lean/\allowbreak{}MCore/\allowbreak{}V012.\allowbreak{}lean:183} & 1 (1 abertas) \\
+COND-TERM-18 & \texttt{T42\_\allowbreak{}final\_\allowbreak{}bundle\_\allowbreak{}exports\_\allowbreak{}beal} & \texttt{Beal\allowbreak{}Conjecture} & beal & \href{https://github.com/ShantiDraconis/m-core-beal/blob/1094a79b89001da204ee323f37725fb84e37349d/lean/MCore/T42.lean\#L45}{m-core-beal@1094a79b89:lean/\allowbreak{}MCore/\allowbreak{}T42.\allowbreak{}lean:45} & 1 (1 abertas) \\
+COND-TERM-19 & \texttt{close\allowbreak{}Beal\_\allowbreak{}from\_\allowbreak{}common\allowbreak{}Prime\_\allowbreak{}witnesses} & \texttt{Beal\allowbreak{}Conjecture} & beal & \href{https://github.com/ShantiDraconis/m-core-beal/blob/1094a79b89001da204ee323f37725fb84e37349d/lean/MCore/K8.lean\#L27}{m-core-beal@1094a79b89:lean/\allowbreak{}MCore/\allowbreak{}K8.\allowbreak{}lean:27} & 1 (1 abertas) \\
+\bottomrule
+\end{longtable}}
+
+\section{Cadeia paramétrica}
+\texttt{ATK.\allowbreak{}Final\allowbreak{}Root.\allowbreak{}raiz\_\allowbreak{}de\_\allowbreak{}produtores}: \texttt{Pontes\allowbreak{}Restantes M} e \texttt{Produtores M} dão \texttt{Raiz M}; \texttt{produtores\_\allowbreak{}fieis\_\allowbreak{}de\_\allowbreak{}raiz}: \texttt{Raiz M} devolve os produtores de RH e Beal sem pontes; \texttt{verde\_\allowbreak{}fiel\_\allowbreak{}iff}: \texttt{RH ∧ Beal ⟺ Is\allowbreak{}Empty Zero\allowbreak{}Fora ∧ Exclusao\allowbreak{}Residual\allowbreak{}Descida}, sem hipótese.
+
+\section{Grafo de dependências}
+\IfFileExists{FINAL_ROOT.dot.pdf}{\begin{center}\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{FINAL_ROOT.dot.pdf}\end{center}}{O grafo está em \texttt{FINAL\_ROOT.dot} (renderizar com \texttt{dot -Tpdf}).}
+
+\section{Esqueleto proposicional (FINAL\_ROOT.smt2)}
+Cada átomo é uma proposição Lean e cada asserção cita o teorema que a justifica. Avaliação exaustiva (18 átomos livres, 61408 modelos da base):
+
+\begin{longtable}{lll}
+\toprule consulta & esperado & obtido \\ \midrule
+\texttt{nao\_\allowbreak{}derivavel} & sat & sat \\
+\texttt{consistente} & sat & sat \\
+\texttt{residuo\_\allowbreak{}suficiente} & unsat & unsat \\
+\texttt{refutacao\_\allowbreak{}esvazia} & unsat & unsat \\
+\texttt{rh\_\allowbreak{}necessario} & unsat & unsat \\
+\texttt{necessario\_\allowbreak{}rh} & unsat & unsat \\
+\texttt{necessario\_\allowbreak{}beal} & unsat & unsat \\
+\texttt{necessario\_\allowbreak{}ns\allowbreak{}O3} & unsat & unsat \\
+\texttt{necessario\_\allowbreak{}pnp} & unsat & unsat \\
+\texttt{necessario\_\allowbreak{}modularidade} & unsat & unsat \\
+\texttt{necessario\_\allowbreak{}bsd\allowbreak{}B6} & unsat & unsat \\
+\texttt{necessario\_\allowbreak{}bsd\allowbreak{}O6} & unsat & unsat \\
+\texttt{necessario\_\allowbreak{}bsd\allowbreak{}O7} & unsat & unsat \\
+\texttt{necessario\_\allowbreak{}hodge\allowbreak{}B5} & unsat & unsat \\
+\texttt{necessario\_\allowbreak{}hodge\allowbreak{}O5} & unsat & unsat \\
+\texttt{necessario\_\allowbreak{}ym\allowbreak{}B7} & unsat & unsat \\
+\texttt{necessario\_\allowbreak{}ym\allowbreak{}O8} & unsat & unsat \\
+\bottomrule
+\end{longtable}
+
+\section{Emaranhamento universal}
+\begin{itemize}
+\item \textbf{Fundamentos universais (leis, subleis, axiomas, classes numéricas)}: FINAL\_\allowbreak{}ROOT/\allowbreak{}LAW-*.\allowbreak{}json (101 registros, 18 famílias; estado CONCEPTUAL\_\allowbreak{}NOT\_\allowbreak{}KERNEL\_\allowbreak{}VERIFIED); axiomas Lean permitidos: propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound; ℕ ℤ ℚ ℝ ℂ da Mathlib (lake-manifest.\allowbreak{}json)
+\item \textbf{Núcleo semântico}: ATK.\allowbreak{}ClosedMathReal.\allowbreak{}EnunciadosReais; ATK.\allowbreak{}ClosedMathReal.\allowbreak{}ClosedMathRealAlvo; ATK.\allowbreak{}ClosedMathReal.\allowbreak{}tres\_\allowbreak{}lacunas\_\allowbreak{}iff (RH, Beal, P vs NP: campo ⟺ enunciado real)
+\item \textbf{Núcleo rígido}: ATK.\allowbreak{}ConsolidatedProof.\allowbreak{}rigidCore; ATK.\allowbreak{}ConcreteProofGraph.\allowbreak{}not\_\allowbreak{}empty\_\allowbreak{}at\_\allowbreak{}initial; resíduo atual: 12 campos
+\item \textbf{Operadores e vetores}: vetores V/\allowbreak{}F/\allowbreak{}C/\allowbreak{}N do registro (registro/\allowbreak{}GLOBAL\_\allowbreak{}STATE.\allowbreak{}json); atk-kernel/\allowbreak{}mcnf/\allowbreak{}convergencia.\allowbreak{}py; FINAL\_\allowbreak{}ROOT.\allowbreak{}py (operadores de geração, verificação e enumeração)
+\item \textbf{Parâmetros e invariantes}: FINAL\_\allowbreak{}ROOT.\allowbreak{}toml; modelos H (Hodge) e Y (Yang–Mills); metadados c f pr e
+\item \textbf{Prova e refutação}: FINAL\_\allowbreak{}ROOT.\allowbreak{}nonempty\_\allowbreak{}iff\_\allowbreak{}campos; FINAL\_\allowbreak{}ROOT.\allowbreak{}nonempty\_\allowbreak{}iff\_\allowbreak{}residuo; FINAL\_\allowbreak{}ROOT.\allowbreak{}alvo\_\allowbreak{}de\_\allowbreak{}residuo; FINAL\_\allowbreak{}ROOT.\allowbreak{}vazio\_\allowbreak{}se\_\allowbreak{}refutado; ATK.\allowbreak{}FinalRoot.\allowbreak{}ns\_\allowbreak{}depende\_\allowbreak{}do\_\allowbreak{}modelo; ATK.\allowbreak{}FinalRoot.\allowbreak{}pnp\_\allowbreak{}depende\_\allowbreak{}do\_\allowbreak{}modelo; ATK.\allowbreak{}FinalRoot.\allowbreak{}rota\_\allowbreak{}contracao\_\allowbreak{}morta; FINAL\_\allowbreak{}ROOT.\allowbreak{}smt2
+\item \textbf{Habitantes terminais}: campos com termo: nsB3, mordellWeil; FINAL\_\allowbreak{}ROOT.\allowbreak{}FinalRootReal: nenhum habitante
+\item \textbf{FINAL\_ROOT.lean}: atk-kernel/\allowbreak{}FINAL\_\allowbreak{}ROOT/\allowbreak{}FINAL\_\allowbreak{}ROOT.\allowbreak{}lean
+\item \textbf{Lake build + kernel Lean}: lake build FINAL\_\allowbreak{}ROOT; FINAL\_\allowbreak{}ROOT.\allowbreak{}olean /\allowbreak{} .\allowbreak{}ilean /\allowbreak{} .\allowbreak{}build.\allowbreak{}log (após build)
+\item \textbf{Certificação e auditoria transitiva}: FINAL\_\allowbreak{}ROOT.\allowbreak{}axioms.\allowbreak{}json; FINAL\_\allowbreak{}ROOT.\allowbreak{}certificate.\allowbreak{}json; FINAL\_\allowbreak{}ROOT.\allowbreak{}sha256; FINAL\_\allowbreak{}ROOT.\allowbreak{}provenance.\allowbreak{}json
+\item \textbf{JSON · LaTeX · PDF}: FINAL\_\allowbreak{}ROOT.\allowbreak{}json; FINAL\_\allowbreak{}ROOT.\allowbreak{}tex; FINAL\_\allowbreak{}ROOT.\allowbreak{}pdf; FINAL\_\allowbreak{}ROOT.\allowbreak{}md; FINAL\_\allowbreak{}ROOT.\allowbreak{}dot
+\end{itemize}
+
+\section{Formatos do pacote}
+{\footnotesize\begin{longtable}{>{\raggedright}p{3.6cm}>{\raggedright}p{7.0cm}>{\raggedright}p{3.6cm}>{\raggedright\arraybackslash}p{1.4cm}}
+\toprule arquivo & finalidade & papel & existia \\ \midrule
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}lean} & Definição terminal, habitantes de campo, cadeia e auditoria de axiomas & \texttt{FONTE\_\allowbreak{}CANONICA} & não \\
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}json} & Índice universal bidirecional & \texttt{ADENDO\_\allowbreak{}GERADO} & sim \\
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}tex} & Texto científico da cadeia demonstrativa & \texttt{GERADO} & não \\
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}pdf} & Publicação (compilada do .tex) & \texttt{COMPILADO\_\allowbreak{}DO\_\allowbreak{}TEX} & não \\
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}py} & Gerador, verificador e operadores de investigação & \texttt{FONTE\_\allowbreak{}FERRAMENTA} & não \\
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}smt2} & Esqueleto proposicional: satisfatibilidade e refutação & \texttt{GERADO} & não \\
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}toml} & Parâmetros e configuração de execução & \texttt{GERADO} & não \\
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}yaml} & Orquestração dos processos & \texttt{GERADO} & não \\
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}dot} & Grafo de dependências demonstrativas & \texttt{GERADO} & não \\
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}md} & Documentação matemática e operacional & \texttt{GERADO} & não \\
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}olean} & Artefato compilado pelo Lean & \texttt{REQUER\_\allowbreak{}LAKE\_\allowbreak{}BUILD} & não \\
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}ilean} & Informações de elaboração & \texttt{REQUER\_\allowbreak{}LAKE\_\allowbreak{}BUILD} & não \\
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}build.\allowbreak{}log} & Evidências de compilação & \texttt{REQUER\_\allowbreak{}LAKE\_\allowbreak{}BUILD} & não \\
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}axioms.\allowbreak{}json} & Auditoria transitiva de axiomas & \texttt{ADENDO\_\allowbreak{}GERADO} & sim \\
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}certificate.\allowbreak{}json} & Certificação fundamentada em evidências & \texttt{ADENDO\_\allowbreak{}GERADO} & sim \\
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}dependencies.\allowbreak{}json} & Dependências diretas e transitivas & \texttt{ADENDO\_\allowbreak{}GERADO} & sim \\
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}witnesses.\allowbreak{}json} & Registro dos habitantes & \texttt{ADENDO\_\allowbreak{}GERADO} & sim \\
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}sha256} & Integridade criptográfica & \texttt{GERADO} & não \\
+\texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}provenance.\allowbreak{}json} & Origem, autoria, commits e datas & \texttt{ADENDO\_\allowbreak{}GERADO} & sim \\
+\texttt{lakefile.\allowbreak{}toml} & Alvo de compilação (lean\_lib FINAL\_ROOT) & \texttt{ADENDO\_\allowbreak{}MANUAL} & sim \\
+\texttt{lake-manifest.\allowbreak{}json} & Dependências fixadas & \texttt{INALTERADO} & sim \\
+\texttt{lean-toolchain} & Versão exata do Lean & \texttt{INALTERADO} & sim \\
+\bottomrule
+\end{longtable}}
+A arquitetura proposta de 230 componentes não foi materializada em arquivos vazios: os equivalentes existentes foram reaproveitados (\texttt{FINAL\_ROOT/}, 170 registros; 99 módulos ATK no fecho de imports).
+
+\section{Proveniência e reprodução}
+{\footnotesize\begin{longtable}{>{\raggedright}p{7.2cm}>{\raggedright}p{2.2cm}>{\raggedright}p{2.4cm}>{\raggedright\arraybackslash}p{2.2cm}}
+\toprule arquivo & blob & último commit & data \\ \midrule
+atk-kernel/\allowbreak{}FINAL\_\allowbreak{}ROOT/\allowbreak{}FINAL\_\allowbreak{}ROOT.\allowbreak{}lean & 274269e09c & (neste PR) & — \\
+atk-kernel/\allowbreak{}ATK/\allowbreak{}FinalRootSpec.\allowbreak{}lean & 4d2c96ef39 & \href{https://github.com/ShantiDraconis/M-Core/commit/cc8bd5bf2e6c3345c95931f30684626616fd58fd}{cc8bd5bf2e} & 2026-12-12 \\
+atk-kernel/\allowbreak{}ATK/\allowbreak{}ClosedMathReal.\allowbreak{}lean & aff242a170 & \href{https://github.com/ShantiDraconis/M-Core/commit/e365686f06ac5fb4115b2714eae87f23379a4ec8}{e365686f06} & 2026-10-19 \\
+atk-kernel/\allowbreak{}ATK/\allowbreak{}ConcreteProofGraph.\allowbreak{}lean & d13624f35b & \href{https://github.com/ShantiDraconis/M-Core/commit/5840816b873b179c074c4f2578a4f00bcabca19b}{5840816b87} & 2026-12-21 \\
+atk-kernel/\allowbreak{}ATK/\allowbreak{}FinalRoot.\allowbreak{}lean & 6ad7cf1b42 & \href{https://github.com/ShantiDraconis/M-Core/commit/4eec320de7ade9d0f22241ce13b0eb9182ed4f1b}{4eec320de7} & 2026-12-22 \\
+atk-kernel/\allowbreak{}ATK/\allowbreak{}Termos.\allowbreak{}lean & 43dba4ff62 & \href{https://github.com/ShantiDraconis/M-Core/commit/e682982818b0f869e0133c5e0868ed0f9c4d9d1a}{e682982818} & 2026-10-15 \\
+atk-kernel/\allowbreak{}ATK/\allowbreak{}ConsolidatedProof.\allowbreak{}lean & 4ecfaa1230 & \href{https://github.com/ShantiDraconis/M-Core/commit/21653c8153e62ad1ba1098a148bf54d0232933f2}{21653c8153} & 2026-12-12 \\
+atk-kernel/\allowbreak{}ATK/\allowbreak{}NSCriterio.\allowbreak{}lean & f33c167c6b & \href{https://github.com/ShantiDraconis/M-Core/commit/b4d87191ff2ee7f28fc76ae15a79faeced2ca7ec}{b4d87191ff} & 2026-10-15 \\
+atk-kernel/\allowbreak{}ATK/\allowbreak{}MordellWeilGeral.\allowbreak{}lean & a2fa38c96d & \href{https://github.com/ShantiDraconis/M-Core/commit/22f2eee9b83d4e074285b0410663ae5e444e05e5}{22f2eee9b8} & 2026-10-15 \\
+atk-kernel/\allowbreak{}ATK/\allowbreak{}LigacaoBSD.\allowbreak{}lean & 483dcaa510 & \href{https://github.com/ShantiDraconis/M-Core/commit/b5db6e85e6008338b97de6615651e8653124b135}{b5db6e85e6} & 2026-10-14 \\
+atk-kernel/\allowbreak{}ATK/\allowbreak{}BSDContinuationBound.\allowbreak{}lean & e433f3f2b9 & \href{https://github.com/ShantiDraconis/M-Core/commit/038222c73369d4a0ad2958739d48a51f3f5fc95a}{038222c733} & 2026-12-12 \\
+atk-kernel/\allowbreak{}lakefile.\allowbreak{}toml & 8bc0586522 & (neste PR) & — \\
+atk-kernel/\allowbreak{}lake-manifest.\allowbreak{}json & e635445f5e & \href{https://github.com/ShantiDraconis/M-Core/commit/1277ceb2b78709b7889baf0e150861e44099cd23}{1277ceb2b7} & 2026-12-08 \\
+atk-kernel/\allowbreak{}lean-toolchain & a6aff065db & \href{https://github.com/ShantiDraconis/M-Core/commit/1277ceb2b78709b7889baf0e150861e44099cd23}{1277ceb2b7} & 2026-12-08 \\
+\bottomrule
+\end{longtable}}
+\begin{Verbatim}[fontsize=\footnotesize]
+cd atk-kernel && lake exe cache get && lake build FINAL_ROOT
+lake env lean FINAL_ROOT/FINAL_ROOT.lean > FINAL_ROOT/FINAL_ROOT.build.log
+python3 FINAL_ROOT/FINAL_ROOT.py observe FINAL_ROOT/FINAL_ROOT.build.log
+python3 FINAL_ROOT/FINAL_ROOT.py all && python3 FINAL_ROOT/FINAL_ROOT.py check
+sha256sum -c atk-kernel/FINAL_ROOT/FINAL_ROOT.sha256     # na raiz do repositório
+\end{Verbatim}
+
+\section{Certificação e limitações}
+Axiomas permitidos: \texttt{propext}, \texttt{Classical.\allowbreak{}choice}, \texttt{Quot.\allowbreak{}sound}. Tokens proibidos no fonte (\texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_\allowbreak{}decide}): 0 ocorrências em \texttt{FINAL\_ROOT.lean} e 0 nos 99 módulos locais do fecho (auditoria textual; não substitui \texttt{\textbackslash{}\#print axioms}). \texttt{.olean}, \texttt{.ilean} e \texttt{.build.log} só existem depois de \texttt{lake build FINAL\_\allowbreak{}ROOT}; os workflows do GitHub Actions do repositório terminam em \texttt{startup\_failure} desde 2026-11-25. Estado do certificado: \texttt{OPEN}, \texttt{terminal\_certified = false}. Hodge e Yang–Mills continuam indexados por modelos \texttt{H}, \texttt{Y} sem enunciado real na Mathlib (ligações L3 e L5 \texttt{PARAMETER\_UNRESOLVED}).
+
+\appendix
+\section{FINAL\_ROOT.lean (fonte integral)}\label{app:lean}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import ATK.FinalRootSpec
+import ATK.ConcreteProofGraph
+
+/-!
+# FINAL_ROOT — fonte formal única do pacote `atk-kernel/FINAL_ROOT/`
+
+Este módulo é a **autoridade demonstrativa** do pacote. Os outros formatos (`.json`, `.tex`, `.pdf`,
+`.py`, `.smt2`, `.toml`, `.yaml`, `.dot`, `.md`) são gerados a partir dele e dos módulos que ele
+importa, por `FINAL_ROOT.py`. Nenhum formato auxiliar substitui um termo deste arquivo.
+
+Ele não cria uma segunda matemática: reexporta, com nomes estáveis, a cadeia que já está no kernel
+e acrescenta só composições dessa cadeia.
+
+* **Definição terminal** — `FinalRootReal H Y c f pr e`: o tipo `ATK.FinalRootSpec.FINAL_ROOT`
+  sobre a especificação fiel `ATK.FinalRootSpec.SReal` (uma obrigação: as 14 lacunas reais
+  `ATK.ClosedMathReal.Lacunas H Y`; Hodge e Yang–Mills sobre os modelos `H`, `Y`).
+* **Exatidão** — `nonempty_iff_campos`: o tipo é habitado exatamente quando os quatro metadados
+  valem e os 14 campos de `ATK.ConcreteProofGraph.Endpoint` valem.
+* **Habitantes de campo** — `campo_nsB3`, `campo_mordellWeil`: os dois campos que já têm termo no
+  kernel (`ATK.NSCriterio.criterio`, `ATK.MordellWeilGeral.mordellWeil`).
+* **Resíduo exato** — `nonempty_iff_residuo`: com esses dois termos, o tipo é habitado exatamente
+  quando os metadados valem e os 12 campos restantes valem.
+* **Fechamento condicional** — `alvo_de_residuo`: os 12 campos restantes dão o alvo
+  `ATK.ClosedMathReal.ClosedMathRealAlvo H Y`.
+* **Refutação** — `vazio_se_refutado`: refutar um dos cinco enunciados reais esvazia o tipo.
+
+**Habitante terminal.** Não existe aqui, nem em nenhum módulo importado, um termo de
+`FinalRootReal H Y c f pr e`. Os 12 campos restantes incluem RH, Beal, P ≠ NP e o núcleo de NS,
+BSD, Hodge e YM; para RH, Beal e P vs NP o kernel já mostra que o campo é **equivalente** ao
+enunciado real (`ATK.ClosedMathReal.tres_lacunas_iff`). Este arquivo não usa `sorry`, `admit`,
+`axiom` nem `native_decide`.
+
+Compilação: `lake build FINAL_ROOT` (alvo próprio no `lakefile.toml`, fora do alvo padrão).
+-/
+
+namespace FINAL_ROOT
+
+/-! ## 1. Definição terminal -/
+
+/-- Especificação de verificação (espelho de `MCore.GlobalVerification.VerificationSpec`). -/
+abbrev Spec := ATK.FinalRootSpec.VerificationSpec
+
+/-- O `FINAL_ROOT` sobre uma especificação qualquer (espelho da V2). -/
+abbrev Root (S : ATK.FinalRootSpec.VerificationSpec) := ATK.FinalRootSpec.FINAL_ROOT S
+
+/-- A especificação fiel: uma obrigação, as 14 lacunas reais. -/
+abbrev SpecReal (H : ATK.ConcreteProofGraph.HModel) (Y : ATK.ConcreteProofGraph.YModel)
+    (c f pr e : Prop) := ATK.FinalRootSpec.SReal H Y c f pr e
+
+/-- **Definição terminal**: o tipo cujo habitante é o `FINAL_ROOT` real. -/
+abbrev FinalRootReal (H : ATK.ConcreteProofGraph.HModel) (Y : ATK.ConcreteProofGraph.YModel)
+    (c f pr e : Prop) := ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)
+
+/-- Os 14 campos (endpoints) das lacunas reais. -/
+abbrev Campo := ATK.ConcreteProofGraph.Endpoint
+
+/-- O enunciado exato de cada campo. -/
+abbrev enunciado := ATK.ConcreteProofGraph.statement
+
+/-! ## 2. Cadeia demonstrativa já certificada (reexportação) -/
+
+alias exato_real := ATK.FinalRootSpec.final_root_real_nonempty_iff
+alias lacunas_de_real := ATK.FinalRootSpec.lacunas_de_final_root_real
+alias alvo_de_real := ATK.FinalRootSpec.alvo_de_final_root_real
+alias exato_clay := ATK.FinalRootSpec.final_root_nonempty_iff
+alias produtores_de_clay := ATK.FinalRootSpec.produtores_de_final_root
+alias campos_iff_lacunas := ATK.ConcreteProofGraph.exact_fields_iff
+alias fechamento_condicional := ATK.ClosedMathReal.closedMath_real
+alias campos_iniciais := ATK.ConcreteProofGraph.verified_initial
+alias modularidade_de_O7 := ATK.ConcreteProofGraph.modularity_from_o7
+alias nucleo_rigido_nao_vazio := ATK.ConcreteProofGraph.not_empty_at_initial
+alias compor_de_cobertura := ATK.ConcreteProofGraph.compose_from_verified_coverage
+alias raiz_de_produtores := ATK.FinalRoot.raiz_de_produtores
+alias produtores_fieis_de_raiz := ATK.FinalRoot.produtores_fieis_de_raiz
+alias tres_lacunas_iff := ATK.ClosedMathReal.tres_lacunas_iff
+
+/-! ## 2b. Teoremas incondicionais do kernel que a cadeia usa (pontes e ligações verificadas)
+
+Todos estão no fecho de imports deste arquivo e no registro com estado `VERIFIED`
+(`registro/GLOBAL_STATE.json`, `obrigacoes`). São matemática publicada formalizada; nenhum deles
+é um dos 12 campos restantes. -/
+
+/-- B1 (Nyman 1950, Beurling 1955, Báez-Duarte 2003): critério de Báez-Duarte. -/
+alias ponte_B1 := ATK.BaezDuarteBridge.baezDuarteCriterion
+/-- B3 (Leray 1934): critério de explosão da enstrofia no modelo genuíno de NS. -/
+alias ponte_B3 := ATK.NSCriterio.criterio
+/-- B4 (Cook 1971, Levin 1973): Cook–Levin sobre `Turing.FinTM2` em tempo polinomial. -/
+alias ponte_B4 := ATK.CookLevinNP.cookLevin
+/-- L1: o enunciado Clay (A) de NS equivale ao paramétrico no modelo genuíno. -/
+alias ligacao_L1 := ATK.LigacaoNS.clayA_iff
+/-- L2: fidelidade do modelo de P vs NP. -/
+alias ligacao_L2 := ATK.ModeloPNP.fielL2
+/-- L2: `PneNP modeloPNP ↔ classeP ≠ classeNP`. -/
+alias ligacao_L2_fiel := ATK.ModeloPNP.fiel
+/-- Mordell–Weil: `E(ℚ)` é finitamente gerado para toda curva elíptica `E/ℚ`. -/
+alias mordellWeil_fg := ATK.MordellWeilGeral.mordellWeil_fg
+
+/-! ## 3. Exatidão sobre os 14 campos -/
+
+/-- **Exatidão**: o `FINAL_ROOT` real é habitado exatamente quando os metadados valem e os 14
+campos valem. -/
+theorem nonempty_iff_campos (H : ATK.ConcreteProofGraph.HModel)
+    (Y : ATK.ConcreteProofGraph.YModel) (c f pr e : Prop) :
+    Nonempty (FinalRootReal H Y c f pr e) ↔
+      c ∧ f ∧ pr ∧ e ∧
+        ∀ i : ATK.ConcreteProofGraph.Endpoint, ATK.ConcreteProofGraph.statement H Y i :=
+  (ATK.FinalRootSpec.final_root_real_nonempty_iff H Y c f pr e).trans
+    (and_congr Iff.rfl (and_congr Iff.rfl (and_congr Iff.rfl (and_congr Iff.rfl
+      (ATK.ConcreteProofGraph.exact_fields_iff H Y).symm))))
+
+/-! ## 4. Habitantes de campo (2 de 14) -/
+
+/-- Campo `nsB3` (ponte B3, critério de explosão da enstrofia no modelo genuíno). -/
+theorem campo_nsB3 (H : ATK.ConcreteProofGraph.HModel) (Y : ATK.ConcreteProofGraph.YModel) :
+    ATK.ConcreteProofGraph.statement H Y .nsB3 :=
+  ATK.NSCriterio.criterio
+
+/-- Campo `mordellWeil` (o posto de `E(ℚ)` é finito para toda curva elíptica sobre `ℚ`). -/
+theorem campo_mordellWeil (H : ATK.ConcreteProofGraph.HModel)
+    (Y : ATK.ConcreteProofGraph.YModel) :
+    ATK.ConcreteProofGraph.statement H Y .mordellWeil :=
+  ATK.MordellWeilGeral.mordellWeil
+
+/-! ## 5. Resíduo exato (12 de 14) -/
+
+/-- Os 12 campos fora de `ATK.ConcreteProofGraph.initial` bastam para os 14. -/
+theorem campos_de_residuo (H : ATK.ConcreteProofGraph.HModel)
+    (Y : ATK.ConcreteProofGraph.YModel)
+    (hres : ∀ i : ATK.ConcreteProofGraph.Endpoint, i ∉ ATK.ConcreteProofGraph.initial →
+      ATK.ConcreteProofGraph.statement H Y i) :
+    ∀ i : ATK.ConcreteProofGraph.Endpoint, ATK.ConcreteProofGraph.statement H Y i := by
+  intro i
+  rcases Classical.em (i ∈ ATK.ConcreteProofGraph.initial) with hi | hi
+  · exact ATK.ConcreteProofGraph.verified_initial H Y i hi
+  · exact hres i hi
+
+/-- **Resíduo exato**: o `FINAL_ROOT` real é habitado exatamente quando os metadados valem e os
+12 campos restantes valem. -/
+theorem nonempty_iff_residuo (H : ATK.ConcreteProofGraph.HModel)
+    (Y : ATK.ConcreteProofGraph.YModel) (c f pr e : Prop) :
+    Nonempty (FinalRootReal H Y c f pr e) ↔
+      c ∧ f ∧ pr ∧ e ∧
+        ∀ i : ATK.ConcreteProofGraph.Endpoint, i ∉ ATK.ConcreteProofGraph.initial →
+          ATK.ConcreteProofGraph.statement H Y i := by
+  refine (nonempty_iff_campos H Y c f pr e).trans ⟨?_, ?_⟩
+  · rintro ⟨hc, hf, hpr, he, h⟩
+    exact ⟨hc, hf, hpr, he, fun i _ => h i⟩
+  · rintro ⟨hc, hf, hpr, he, h⟩
+    exact ⟨hc, hf, hpr, he, campos_de_residuo H Y h⟩
+
+/-- **Fechamento condicional ao resíduo**: os 12 campos restantes dão o alvo real. -/
+theorem alvo_de_residuo (H : ATK.ConcreteProofGraph.HModel) (Y : ATK.ConcreteProofGraph.YModel)
+    (hres : ∀ i : ATK.ConcreteProofGraph.Endpoint, i ∉ ATK.ConcreteProofGraph.initial →
+      ATK.ConcreteProofGraph.statement H Y i) :
+    ATK.ClosedMathReal.ClosedMathRealAlvo H Y :=
+  ATK.ClosedMathReal.closedMath_real
+    ((ATK.ConcreteProofGraph.exact_fields_iff H Y).mp (campos_de_residuo H Y hres))
+
+/-! ## 6. Refutação -/
+
+/-- **Refutação**: se os cinco enunciados reais não valem, o `FINAL_ROOT` real é vazio. -/
+theorem vazio_se_refutado (H : ATK.ConcreteProofGraph.HModel)
+    (Y : ATK.ConcreteProofGraph.YModel) (c f pr e : Prop)
+    (h : ¬ ATK.ClosedMathReal.EnunciadosReais) :
+    IsEmpty (FinalRootReal H Y c f pr e) :=
+  ⟨fun r => h (ATK.ClosedMathReal.enunciadosReais_de_lacunas
+    (ATK.FinalRootSpec.lacunas_de_final_root_real (H := H) (Y := Y) (c := c) (f := f)
+      (pr := pr) (e := e) r))⟩
+
+end FINAL_ROOT
+
+/-! ## 7. Auditoria transitiva de axiomas (saída esperada: só `propext`, `Classical.choice`,
+`Quot.sound`) -/
+
+#print axioms FINAL_ROOT.nonempty_iff_campos
+#print axioms FINAL_ROOT.campo_nsB3
+#print axioms FINAL_ROOT.campo_mordellWeil
+#print axioms FINAL_ROOT.campos_de_residuo
+#print axioms FINAL_ROOT.nonempty_iff_residuo
+#print axioms FINAL_ROOT.alvo_de_residuo
+#print axioms FINAL_ROOT.vazio_se_refutado
+#print axioms FINAL_ROOT.exato_real
+#print axioms FINAL_ROOT.alvo_de_real
+#print axioms FINAL_ROOT.campos_iff_lacunas
+#print axioms FINAL_ROOT.fechamento_condicional
+#print axioms FINAL_ROOT.campos_iniciais
+#print axioms FINAL_ROOT.modularidade_de_O7
+#print axioms FINAL_ROOT.nucleo_rigido_nao_vazio
+#print axioms FINAL_ROOT.raiz_de_produtores
+#print axioms FINAL_ROOT.tres_lacunas_iff
+#print axioms FINAL_ROOT.ponte_B1
+#print axioms FINAL_ROOT.ponte_B3
+#print axioms FINAL_ROOT.ponte_B4
+#print axioms FINAL_ROOT.ligacao_L1
+#print axioms FINAL_ROOT.ligacao_L2
+#print axioms FINAL_ROOT.ligacao_L2_fiel
+#print axioms FINAL_ROOT.mordellWeil_fg
+\end{Verbatim}
+
+
+\section{Leis registradas}
+Registros \texttt{FINAL\_ROOT/LAW-*.json}; enunciado do atlas \texttt{Audit/UNIVERSAL\_LAW\_ATLAS.json}. Estado de todas: \texttt{CONCEPTUAL\_NOT\_KERNEL\_VERIFIED}.
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright}p{2.0cm}>{\raggedright}p{6.6cm}>{\raggedright}p{1.6cm}>{\raggedright}p{3.4cm}>{\raggedright\arraybackslash}p{3.0cm}}
+\toprule
+registro & enunciado & campo & escopo & fonte \\
+\midrule
+\endhead
+LAW-LC-01 & inf DN=0 & rh & \texttt{CLOSURE\_\allowbreak{}TARGET\_\allowbreak{}OR\_\allowbreak{}CRITERION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L932}{UNIVERSAL\_LAW\_ATLAS.json:932} \\
+LAW-LC-02 & DN→0 & rh & \texttt{CLOSURE\_\allowbreak{}TARGET\_\allowbreak{}OR\_\allowbreak{}CRITERION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L940}{UNIVERSAL\_LAW\_ATLAS.json:940} \\
+LAW-LC-03 & DN\_\allowbreak{}k→0 along unbounded indices & rh & \texttt{CLOSURE\_\allowbreak{}TARGET\_\allowbreak{}OR\_\allowbreak{}CRITERION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L948}{UNIVERSAL\_LAW\_ATLAS.json:948} \\
+LAW-LC-04 & sum(DN-DN+1)=D0 & rh & \texttt{CLOSURE\_\allowbreak{}TARGET\_\allowbreak{}OR\_\allowbreak{}CRITERION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L956}{UNIVERSAL\_LAW\_ATLAS.json:956} \\
+LAW-LC-05 & b\textasciicircum{}T G\textasciicircum{}+ b→1 & rh & \texttt{CLOSURE\_\allowbreak{}TARGET\_\allowbreak{}OR\_\allowbreak{}CRITERION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L964}{UNIVERSAL\_LAW\_ATLAS.json:964} \\
+LAW-LC-06 & chi in closed span & rh & \texttt{CLOSURE\_\allowbreak{}TARGET\_\allowbreak{}OR\_\allowbreak{}CRITERION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L972}{UNIVERSAL\_LAW\_ATLAS.json:972} \\
+LAW-LC-07 & all annihilators of generators annihilate chi & rh & \texttt{CLOSURE\_\allowbreak{}TARGET\_\allowbreak{}OR\_\allowbreak{}CRITERION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L980}{UNIVERSAL\_LAW\_ATLAS.json:980} \\
+LAW-LC-08 & DN\_\allowbreak{}k+1 ≤ q DN\_\allowbreak{}k with q<1 & rh & \texttt{CLOSURE\_\allowbreak{}TARGET\_\allowbreak{}OR\_\allowbreak{}CRITERION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L988}{UNIVERSAL\_LAW\_ATLAS.json:988} \\
+LAW-LC-09 & DN\_\allowbreak{}k+1 ≤ (1-a\_\allowbreak{}k) DN\_\allowbreak{}k, sum a\_\allowbreak{}k diverges & rh & \texttt{CLOSURE\_\allowbreak{}TARGET\_\allowbreak{}OR\_\allowbreak{}CRITERION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L996}{UNIVERSAL\_LAW\_ATLAS.json:996} \\
+LAW-LC-10 & forall eps>0 exists N,c residualSq N c<eps & rh & \texttt{CLOSURE\_\allowbreak{}TARGET\_\allowbreak{}OR\_\allowbreak{}CRITERION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1004}{UNIVERSAL\_LAW\_ATLAS.json:1004} \\
+LAW-LCA & — & modularidade & \texttt{PROPOSITION\_\allowbreak{}ALIAS} & \href{https://github.com/ShantiDraconis/M-Core/blob/2137cf4a9ce1fec92d81c49fd018e29a13afc0b8/atk-kernel/ATK/GeneratingLaws/LCA.lean\#L7}{LCA.lean:7} \\
+LAW-LCDU & — & nsO3 & \texttt{PROPOSITION\_\allowbreak{}ALIAS} & \href{https://github.com/ShantiDraconis/M-Core/blob/2137cf4a9ce1fec92d81c49fd018e29a13afc0b8/atk-kernel/ATK/GeneratingLaws/LCDU.lean\#L7}{LCDU.lean:7} \\
+LAW-LCPB & — & bsdB6 & \texttt{PROPOSITION\_\allowbreak{}ALIAS} & \href{https://github.com/ShantiDraconis/M-Core/blob/2137cf4a9ce1fec92d81c49fd018e29a13afc0b8/atk-kernel/ATK/GeneratingLaws/LCPB.lean\#L7}{LCPB.lean:7} \\
+LAW-LCPS & — & bsdO6 & \texttt{PROPOSITION\_\allowbreak{}ALIAS} & \href{https://github.com/ShantiDraconis/M-Core/blob/2137cf4a9ce1fec92d81c49fd018e29a13afc0b8/atk-kernel/ATK/GeneratingLaws/LCPS.lean\#L7}{LCPS.lean:7} \\
+LAW-LD-01 & C/\allowbreak{}log N & rh & \texttt{SUFFICIENT\_\allowbreak{}RATE\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L676}{UNIVERSAL\_LAW\_ATLAS.json:676} \\
+LAW-LD-02 & C/\allowbreak{}(log N)\textasciicircum{}alpha & rh & \texttt{SUFFICIENT\_\allowbreak{}RATE\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L684}{UNIVERSAL\_LAW\_ATLAS.json:684} \\
+LAW-LD-03 & C/\allowbreak{}loglog N & rh & \texttt{SUFFICIENT\_\allowbreak{}RATE\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L692}{UNIVERSAL\_LAW\_ATLAS.json:692} \\
+LAW-LD-04 & C/\allowbreak{}log\_\allowbreak{}iterated N & rh & \texttt{SUFFICIENT\_\allowbreak{}RATE\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L700}{UNIVERSAL\_LAW\_ATLAS.json:700} \\
+LAW-LD-05 & C/\allowbreak{}sqrt N & rh & \texttt{SUFFICIENT\_\allowbreak{}RATE\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L708}{UNIVERSAL\_LAW\_ATLAS.json:708} \\
+LAW-LD-06 & C/\allowbreak{}N & rh & \texttt{SUFFICIENT\_\allowbreak{}RATE\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L716}{UNIVERSAL\_LAW\_ATLAS.json:716} \\
+LAW-LD-07 & C/\allowbreak{}N\textasciicircum{}alpha & rh & \texttt{SUFFICIENT\_\allowbreak{}RATE\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L724}{UNIVERSAL\_LAW\_ATLAS.json:724} \\
+LAW-LD-08 & C*(log N)\textasciicircum{}beta/\allowbreak{}N\textasciicircum{}alpha & rh & \texttt{SUFFICIENT\_\allowbreak{}RATE\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L732}{UNIVERSAL\_LAW\_ATLAS.json:732} \\
+LAW-LD-09 & C*exp(-alpha*N) & rh & \texttt{SUFFICIENT\_\allowbreak{}RATE\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L740}{UNIVERSAL\_LAW\_ATLAS.json:740} \\
+LAW-LD-10 & C*exp(-N\textasciicircum{}alpha) & rh & \texttt{SUFFICIENT\_\allowbreak{}RATE\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L748}{UNIVERSAL\_LAW\_ATLAS.json:748} \\
+LAW-LD-11 & C*exp(-(log N)\textasciicircum{}alpha) & rh & \texttt{SUFFICIENT\_\allowbreak{}RATE\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L756}{UNIVERSAL\_LAW\_ATLAS.json:756} \\
+LAW-LD-12 & f(N)→0 & rh & \texttt{SUFFICIENT\_\allowbreak{}RATE\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L764}{UNIVERSAL\_LAW\_ATLAS.json:764} \\
+LAW-LDAR & — & hodgeO5 & \texttt{PROPOSITION\_\allowbreak{}ALIAS} & \href{https://github.com/ShantiDraconis/M-Core/blob/2137cf4a9ce1fec92d81c49fd018e29a13afc0b8/atk-kernel/ATK/GeneratingLaws/LDAR.lean\#L7}{LDAR.lean:7} \\
+LAW-LELE & — & ymO8 & \texttt{PROPOSITION\_\allowbreak{}ALIAS} & \href{https://github.com/ShantiDraconis/M-Core/blob/2137cf4a9ce1fec92d81c49fd018e29a13afc0b8/atk-kernel/ATK/GeneratingLaws/LELE.lean\#L7}{LELE.lean:7} \\
+LAW-LEP & — & beal & \texttt{PROPOSITION\_\allowbreak{}ALIAS} & \href{https://github.com/ShantiDraconis/M-Core/blob/2137cf4a9ce1fec92d81c49fd018e29a13afc0b8/atk-kernel/ATK/GeneratingLaws/LEP.lean\#L7}{LEP.lean:7} \\
+LAW-LEXP & — & pnp & \texttt{PROPOSITION\_\allowbreak{}ALIAS} & \href{https://github.com/ShantiDraconis/M-Core/blob/2137cf4a9ce1fec92d81c49fd018e29a13afc0b8/atk-kernel/ATK/GeneratingLaws/LEXP.lean\#L7}{LEXP.lean:7} \\
+LAW-LG-01 & Orthogonal projection & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L772}{UNIVERSAL\_LAW\_ATLAS.json:772} \\
+LAW-LG-02 & Gram inverse & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L780}{UNIVERSAL\_LAW\_ATLAS.json:780} \\
+LAW-LG-03 & Pseudoinverse & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L788}{UNIVERSAL\_LAW\_ATLAS.json:788} \\
+LAW-LG-04 & Gram-Schmidt & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L796}{UNIVERSAL\_LAW\_ATLAS.json:796} \\
+LAW-LG-05 & QR & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L804}{UNIVERSAL\_LAW\_ATLAS.json:804} \\
+LAW-LG-06 & Spectral decomposition & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L812}{UNIVERSAL\_LAW\_ATLAS.json:812} \\
+LAW-LG-07 & Mobius mollification & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L820}{UNIVERSAL\_LAW\_ATLAS.json:820} \\
+LAW-LG-08 & Partial summation & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L828}{UNIVERSAL\_LAW\_ATLAS.json:828} \\
+LAW-LG-09 & Regularization & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L836}{UNIVERSAL\_LAW\_ATLAS.json:836} \\
+LAW-LG-10 & Diagonal approximation & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L844}{UNIVERSAL\_LAW\_ATLAS.json:844} \\
+LAW-LG-11 & Nested subspaces & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L852}{UNIVERSAL\_LAW\_ATLAS.json:852} \\
+LAW-LG-12 & Mellin transport & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L860}{UNIVERSAL\_LAW\_ATLAS.json:860} \\
+LAW-LG-13 & Plancherel & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L868}{UNIVERSAL\_LAW\_ATLAS.json:868} \\
+LAW-LG-14 & Spectral truncation & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L876}{UNIVERSAL\_LAW\_ATLAS.json:876} \\
+LAW-LG-15 & Uniform integrability & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L884}{UNIVERSAL\_LAW\_ATLAS.json:884} \\
+LAW-LG-16 & Dominated convergence & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L892}{UNIVERSAL\_LAW\_ATLAS.json:892} \\
+LAW-LG-17 & Schur complement & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L900}{UNIVERSAL\_LAW\_ATLAS.json:900} \\
+LAW-LG-18 & Residual correction & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L908}{UNIVERSAL\_LAW\_ATLAS.json:908} \\
+LAW-LG-19 & Rational perturbation & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L916}{UNIVERSAL\_LAW\_ATLAS.json:916} \\
+LAW-LG-20 & Adaptive approximation & rh & \texttt{AUXILIARY\_\allowbreak{}MECHANISM} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L924}{UNIVERSAL\_LAW\_ATLAS.json:924} \\
+LAW-LIAA & — & bsdO7 & \texttt{PROPOSITION\_\allowbreak{}ALIAS} & \href{https://github.com/ShantiDraconis/M-Core/blob/2137cf4a9ce1fec92d81c49fd018e29a13afc0b8/atk-kernel/ATK/GeneratingLaws/LIAA.lean\#L7}{LIAA.lean:7} \\
+LAW-LP-01 & Burnol lower bound & rh & \texttt{PARTIAL\_\allowbreak{}OBSTRUCTION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1084}{UNIVERSAL\_LAW\_ATLAS.json:1084} \\
+LAW-LP-02 & Divergence of absolute majorant & rh & \texttt{PARTIAL\_\allowbreak{}OBSTRUCTION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1092}{UNIVERSAL\_LAW\_ATLAS.json:1092} \\
+LAW-LP-03 & Restricted coefficient family floor & rh & \texttt{PARTIAL\_\allowbreak{}OBSTRUCTION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1100}{UNIVERSAL\_LAW\_ATLAS.json:1100} \\
+LAW-LP-04 & Integrability failure & rh & \texttt{PARTIAL\_\allowbreak{}OBSTRUCTION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1108}{UNIVERSAL\_LAW\_ATLAS.json:1108} \\
+LAW-LP-05 & Sequence convergence failure & rh & \texttt{PARTIAL\_\allowbreak{}OBSTRUCTION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1116}{UNIVERSAL\_LAW\_ATLAS.json:1116} \\
+LAW-LP-06 & Type incompatibility & rh & \texttt{PARTIAL\_\allowbreak{}OBSTRUCTION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1124}{UNIVERSAL\_LAW\_ATLAS.json:1124} \\
+LAW-LP-07 & Gram singularity & rh & \texttt{PARTIAL\_\allowbreak{}OBSTRUCTION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1132}{UNIVERSAL\_LAW\_ATLAS.json:1132} \\
+LAW-LP-08 & Numerical instability & rh & \texttt{PARTIAL\_\allowbreak{}OBSTRUCTION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1140}{UNIVERSAL\_LAW\_ATLAS.json:1140} \\
+LAW-LP-09 & Circularity & rh & \texttt{PARTIAL\_\allowbreak{}OBSTRUCTION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1148}{UNIVERSAL\_LAW\_ATLAS.json:1148} \\
+LAW-LP-10 & Local counterexample & rh & \texttt{PARTIAL\_\allowbreak{}OBSTRUCTION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1156}{UNIVERSAL\_LAW\_ATLAS.json:1156} \\
+LAW-LP-11 & Unauthorized axiom & rh & \texttt{PARTIAL\_\allowbreak{}OBSTRUCTION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1164}{UNIVERSAL\_LAW\_ATLAS.json:1164} \\
+LAW-LP-12 & Semantic fidelity failure & rh & \texttt{PARTIAL\_\allowbreak{}OBSTRUCTION} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1172}{UNIVERSAL\_LAW\_ATLAS.json:1172} \\
+LAW-LR-01 & exists delta>0 forall N DN≥delta & rh & \texttt{TERMINAL\_\allowbreak{}REFUTATION\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1012}{UNIVERSAL\_LAW\_ATLAS.json:1012} \\
+LAW-LR-02 & inf DN>0 & rh & \texttt{TERMINAL\_\allowbreak{}REFUTATION\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1020}{UNIVERSAL\_LAW\_ATLAS.json:1020} \\
+LAW-LR-03 & exists g orthogonal to all generators but not chi & rh & \texttt{TERMINAL\_\allowbreak{}REFUTATION\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1028}{UNIVERSAL\_LAW\_ATLAS.json:1028} \\
+LAW-LR-04 & continuous linear functional separates chi from closed span & rh & \texttt{TERMINAL\_\allowbreak{}REFUTATION\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1036}{UNIVERSAL\_LAW\_ATLAS.json:1036} \\
+LAW-LR-05 & exists delta>0 forall N b\textasciicircum{}T G\textasciicircum{}+ b≤1-delta & rh & \texttt{TERMINAL\_\allowbreak{}REFUTATION\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1044}{UNIVERSAL\_LAW\_ATLAS.json:1044} \\
+LAW-LR-06 & dist(chi,closed span)>0 & rh & \texttt{TERMINAL\_\allowbreak{}REFUTATION\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1052}{UNIVERSAL\_LAW\_ATLAS.json:1052} \\
+LAW-LR-07 & exists zeta zero with 1/\allowbreak{}2<Re(z)<1 & rh & \texttt{TERMINAL\_\allowbreak{}REFUTATION\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1060}{UNIVERSAL\_LAW\_ATLAS.json:1060} \\
+LAW-LR-08 & sum(DN-DN+1)<D0 & rh & \texttt{TERMINAL\_\allowbreak{}REFUTATION\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1068}{UNIVERSAL\_LAW\_ATLAS.json:1068} \\
+LAW-LR-09 & exists eps>0 forall N,c residualSq N c≥eps & rh & \texttt{TERMINAL\_\allowbreak{}REFUTATION\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1076}{UNIVERSAL\_LAW\_ATLAS.json:1076} \\
+LAW-LRAC & — & hodgeB5 & \texttt{PROPOSITION\_\allowbreak{}ALIAS} & \href{https://github.com/ShantiDraconis/M-Core/blob/2137cf4a9ce1fec92d81c49fd018e29a13afc0b8/atk-kernel/ATK/GeneratingLaws/LRAC.lean\#L7}{LRAC.lean:7} \\
+LAW-LRQ & — & ymB7 & \texttt{PROPOSITION\_\allowbreak{}ALIAS} & \href{https://github.com/ShantiDraconis/M-Core/blob/2137cf4a9ce1fec92d81c49fd018e29a13afc0b8/atk-kernel/ATK/GeneratingLaws/LRQ.lean\#L7}{LRQ.lean:7} \\
+LAW-LS-01 & Delta\_\allowbreak{}N≥0 & rh & \texttt{CONDITIONAL\_\allowbreak{}INCREMENTAL\_\allowbreak{}IDENTITY\_\allowbreak{}OR\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1180}{UNIVERSAL\_LAW\_ATLAS.json:1180} \\
+LAW-LS-02 & DN+1+Delta\_\allowbreak{}N=DN & rh & \texttt{CONDITIONAL\_\allowbreak{}INCREMENTAL\_\allowbreak{}IDENTITY\_\allowbreak{}OR\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1188}{UNIVERSAL\_LAW\_ATLAS.json:1188} \\
+LAW-LS-03 & DN=D0-sum\_\allowbreak{}\{k<N\}Delta\_\allowbreak{}k & rh & \texttt{CONDITIONAL\_\allowbreak{}INCREMENTAL\_\allowbreak{}IDENTITY\_\allowbreak{}OR\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1196}{UNIVERSAL\_LAW\_ATLAS.json:1196} \\
+LAW-LS-04 & sum Delta\_\allowbreak{}k=D0 & rh & \texttt{CONDITIONAL\_\allowbreak{}INCREMENTAL\_\allowbreak{}IDENTITY\_\allowbreak{}OR\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1204}{UNIVERSAL\_LAW\_ATLAS.json:1204} \\
+LAW-LS-05 & sum Delta\_\allowbreak{}k<D0 & rh & \texttt{CONDITIONAL\_\allowbreak{}INCREMENTAL\_\allowbreak{}IDENTITY\_\allowbreak{}OR\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1212}{UNIVERSAL\_LAW\_ATLAS.json:1212} \\
+LAW-LS-06 & DN+1=(1-r\_\allowbreak{}N)DN & rh & \texttt{CONDITIONAL\_\allowbreak{}INCREMENTAL\_\allowbreak{}IDENTITY\_\allowbreak{}OR\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1220}{UNIVERSAL\_LAW\_ATLAS.json:1220} \\
+LAW-LS-07 & r\_\allowbreak{}N=Delta\_\allowbreak{}N/\allowbreak{}DN when DN>0 & rh & \texttt{CONDITIONAL\_\allowbreak{}INCREMENTAL\_\allowbreak{}IDENTITY\_\allowbreak{}OR\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1228}{UNIVERSAL\_LAW\_ATLAS.json:1228} \\
+LAW-LS-08 & DN=D0 product\_\allowbreak{}\{k<N\}(1-r\_\allowbreak{}k) & rh & \texttt{CONDITIONAL\_\allowbreak{}INCREMENTAL\_\allowbreak{}IDENTITY\_\allowbreak{}OR\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1236}{UNIVERSAL\_LAW\_ATLAS.json:1236} \\
+LAW-LS-09 & sum r\_\allowbreak{}k diverges implies DN→0 & rh & \texttt{CONDITIONAL\_\allowbreak{}INCREMENTAL\_\allowbreak{}IDENTITY\_\allowbreak{}OR\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1244}{UNIVERSAL\_LAW\_ATLAS.json:1244} \\
+LAW-LS-10 & sum r\_\allowbreak{}k finite and all r\_\allowbreak{}k<1 implies positive limit & rh & \texttt{CONDITIONAL\_\allowbreak{}INCREMENTAL\_\allowbreak{}IDENTITY\_\allowbreak{}OR\_\allowbreak{}TARGET} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L1252}{UNIVERSAL\_LAW\_ATLAS.json:1252} \\
+LAW-TR-LAW-1 & — & — & \texttt{TRANSPORT\_\allowbreak{}SOURCE\_\allowbreak{}RECORD} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L191}{UNIVERSAL\_LAW\_ATLAS.json:191} \\
+LAW-TR-LAW-10 & — & — & \texttt{TRANSPORT\_\allowbreak{}SOURCE\_\allowbreak{}RECORD} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L355}{UNIVERSAL\_LAW\_ATLAS.json:355} \\
+LAW-TR-LAW-11 & — & — & \texttt{TRANSPORT\_\allowbreak{}SOURCE\_\allowbreak{}RECORD} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L376}{UNIVERSAL\_LAW\_ATLAS.json:376} \\
+LAW-TR-LAW-12 & — & — & \texttt{TRANSPORT\_\allowbreak{}SOURCE\_\allowbreak{}RECORD} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L397}{UNIVERSAL\_LAW\_ATLAS.json:397} \\
+LAW-TR-LAW-13 & — & — & \texttt{TRANSPORT\_\allowbreak{}SOURCE\_\allowbreak{}RECORD} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L414}{UNIVERSAL\_LAW\_ATLAS.json:414} \\
+LAW-TR-LAW-14 & — & — & \texttt{TRANSPORT\_\allowbreak{}SOURCE\_\allowbreak{}RECORD} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L431}{UNIVERSAL\_LAW\_ATLAS.json:431} \\
+LAW-TR-LAW-15 & — & — & \texttt{TRANSPORT\_\allowbreak{}SOURCE\_\allowbreak{}RECORD} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L450}{UNIVERSAL\_LAW\_ATLAS.json:450} \\
+LAW-TR-LAW-16 & — & — & \texttt{TRANSPORT\_\allowbreak{}SOURCE\_\allowbreak{}RECORD} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L468}{UNIVERSAL\_LAW\_ATLAS.json:468} \\
+LAW-TR-LAW-17 & — & — & \texttt{TRANSPORT\_\allowbreak{}SOURCE\_\allowbreak{}RECORD} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L486}{UNIVERSAL\_LAW\_ATLAS.json:486} \\
+LAW-TR-LAW-2 & — & — & \texttt{TRANSPORT\_\allowbreak{}SOURCE\_\allowbreak{}RECORD} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L209}{UNIVERSAL\_LAW\_ATLAS.json:209} \\
+LAW-TR-LAW-3 & — & — & \texttt{TRANSPORT\_\allowbreak{}SOURCE\_\allowbreak{}RECORD} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L226}{UNIVERSAL\_LAW\_ATLAS.json:226} \\
+LAW-TR-LAW-4 & — & — & \texttt{TRANSPORT\_\allowbreak{}SOURCE\_\allowbreak{}RECORD} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L245}{UNIVERSAL\_LAW\_ATLAS.json:245} \\
+LAW-TR-LAW-5 & — & — & \texttt{TRANSPORT\_\allowbreak{}SOURCE\_\allowbreak{}RECORD} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L263}{UNIVERSAL\_LAW\_ATLAS.json:263} \\
+LAW-TR-LAW-6 & — & — & \texttt{TRANSPORT\_\allowbreak{}SOURCE\_\allowbreak{}RECORD} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L281}{UNIVERSAL\_LAW\_ATLAS.json:281} \\
+LAW-TR-LAW-7 & — & — & \texttt{TRANSPORT\_\allowbreak{}SOURCE\_\allowbreak{}RECORD} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L300}{UNIVERSAL\_LAW\_ATLAS.json:300} \\
+LAW-TR-LAW-8 & — & — & \texttt{TRANSPORT\_\allowbreak{}SOURCE\_\allowbreak{}RECORD} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L317}{UNIVERSAL\_LAW\_ATLAS.json:317} \\
+LAW-TR-LAW-9 & — & — & \texttt{TRANSPORT\_\allowbreak{}SOURCE\_\allowbreak{}RECORD} & \href{https://github.com/ShantiDraconis/M-Core/blob/8e17541fb6e09c639217c1dad005daa0c977be15/Audit/UNIVERSAL_LAW_ATLAS.json\#L335}{UNIVERSAL\_LAW\_ATLAS.json:335} \\
+\bottomrule
+\end{longtable}}
+\end{document}

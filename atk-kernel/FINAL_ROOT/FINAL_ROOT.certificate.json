@@ -8,5 +8,47 @@
     "semantic fidelity",
     "source commit",
     "proof term"
-  ]
+  ],
+  "requisitos_avaliados": [
+    {
+      "requisito": "exact theorem type",
+      "estado": "SATISFEITO",
+      "evidencia": "FINAL_ROOT.nonempty_iff_campos / ATK.FinalRootSpec.final_root_real_nonempty_iff"
+    },
+    {
+      "requisito": "kernel build",
+      "estado": "PENDENTE",
+      "evidencia": "lake build FINAL_ROOT não executado; módulos importados compilados na auditoria local de 2026-12-22 (registro/LOCAL_KERNEL_AUDIT_20261222.txt)"
+    },
+    {
+      "requisito": "transitive axiom audit",
+      "estado": "PENDENTE",
+      "evidencia": "FINAL_ROOT.axioms.json → observado"
+    },
+    {
+      "requisito": "semantic fidelity",
+      "estado": "PARCIAL",
+      "evidencia": "RH, Beal e P vs NP: campo ⟺ enunciado real (ATK.ClosedMathReal.tres_lacunas_iff); Hodge e YM só sobre os modelos H, Y"
+    },
+    {
+      "requisito": "source commit",
+      "estado": "SATISFEITO",
+      "evidencia": "FINAL_ROOT.provenance.json"
+    },
+    {
+      "requisito": "proof term",
+      "estado": "AUSENTE",
+      "evidencia": "nenhum termo de FINAL_ROOT.FinalRootReal; resíduo de 12 campos"
+    }
+  ],
+  "decisao": {
+    "state": "OPEN",
+    "terminal_certified": false,
+    "motivo": "sem habitante do tipo terminal; nenhum formato auxiliar emite certificado"
+  },
+  "gerado_por": {
+    "script": "atk-kernel/FINAL_ROOT/FINAL_ROOT.py",
+    "comando": "python3 atk-kernel/FINAL_ROOT/FINAL_ROOT.py generate",
+    "regra": "chaves anteriores preservadas; chaves deste gerador reescritas a cada geração"
+  }
 }
