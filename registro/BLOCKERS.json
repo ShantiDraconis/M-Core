@@ -93,8 +93,9 @@
    "o_que": "atk-kernel/gate/PIN.sha256 desatualizado: lakefile.toml ganhou [[lean_lib]] ATKExtra e ATKExterno",
    "efeito": "run_targets.sh falha fechado no main atual até atualizar o PIN (manifesto e toolchain iguais)",
    "quem_destrava": "atualizar o PIN com aprovação",
-   "estado": "ABERTO",
-   "id_na_branch": "BL-009"
+   "estado": "RESOLVIDO",
+   "id_na_branch": "BL-009",
+   "resolucao": "23/12/2026: PIN atualizado; diferença revista desde aa749099: só o alvo [[lean_lib]] FINAL_ROOT. Mathlib, GRH, manifesto e toolchain iguais"
   },
   {
    "id": "BL-012",
@@ -105,6 +106,15 @@
    "estado": "ABERTO",
    "registro": "docs/FINAL_ROOT_EXTERNAL_DEPENDENCIES_024.json",
    "id_na_branch": "BL-010"
+  },
+  {
+   "id": "BL-013",
+   "desde": "2026-12-23",
+   "o_que": "lean/MCore/FinalFail/RecoveredClosedFragments.lean e GlobalClosedScope.lean importam 6 módulos ausentes de lean/MCore: Real.P01ParserWitnessComposition, Real.P01VerifierComposition, Real.P02SemanticMismatchAlgebra, Real.P01FullVerifierPhysical, Real.P01IntegratedMachine, YangMills.A1.B60ConcretePhysicalAdapter",
+   "efeito": "os dois agregados e o workflow global-closed-scope.yml não compilam na main; nenhum alvo padrão os importa",
+   "origem_das_fontes": "m-core-p-vs-np@main (fecho de 77 módulos: 38 ausentes aqui, CNFStructure divergente; witness_guess_phase_polynomial só existe na versão imports/pnp/d0353f8a) e m-core-yang-mills@main (fecho de 40: 27 ausentes, 12 divergentes)",
+   "quem_destrava": "escolher uma versão única por módulo e compilar em Lean 4.19.0; juntar versões divergentes sem kernel não é seguro",
+   "estado": "ABERTO"
   }
  ],
  "atualizado": "2026-12-23",

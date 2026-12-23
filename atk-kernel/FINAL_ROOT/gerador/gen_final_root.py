@@ -799,7 +799,10 @@ def cmd_pdf():
 
 def cmd_sha():
     linhas = []
-    for p in sorted(PKG.rglob("*")):
+    # só arquivos versionados: .olean, __pycache__ e modulos-export não existem num clone limpo
+    versionados = subprocess.run(["git", "ls-files", "-z", "."], cwd=PKG, capture_output=True, text=True,
+                                 check=True).stdout.split("\0")
+    for p in sorted(PKG / f for f in versionados if f):
         if p.is_file() and p.name != "FINAL_ROOT.sha256":
             linhas.append(f"{sha256(p)}  {p.relative_to(PKG)}")
     for extra in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
