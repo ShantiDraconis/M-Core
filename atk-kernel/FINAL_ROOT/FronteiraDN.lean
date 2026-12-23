@@ -1,0 +1,145 @@
+import ATK.GramExato
+import ATK.ContracaoDN
+import ATK.ZeroInfinityDuality
+import ATK.SymmetricDissipation
+import ATK.RHCaptureAlgebra
+import ATK.DiscreteLoss
+import ATK.LogarithmicLoss
+import ATK.RHThresholdGain
+import ATK.RHCaptureAsymptotic
+
+/-!
+# FINAL_ROOT — fronteira de `D_N` (campo `rh`): o que já está provado e o que falta
+
+`D_N = DN N` é o resíduo de Nyman–Beurling/Báez-Duarte do `atk-kernel`
+(`ATK.Conditional.Riemann.DN`), na normalização de `ATK.GramExato`: `‖χ‖² = 1`,
+`G₁₁ = ∫_0^∞ {1/t}² dt = log(2π) − γ` e `D₁ = 1 − (1 − γ)²/(log 2π − γ) ≈ 0,858212`.
+
+Este módulo reexporta as **provas incondicionais** dessa fronteira, já no kernel, e acrescenta
+duas identidades de reciprocidade (`incremento_inverso`, `telescopia_inversa`). Nenhuma delas
+prova `D_N → 0`: essa é a obrigação aberta, equivalente a RH pela ponte de Báez-Duarte.
+
+| grupo | resultado | módulo |
+|---|---|---|
+| valores exatos | `∫_0^1 {1/x}² = log 2π − γ − 1`, `∫_0^∞ {1/t}² = log 2π − γ`, `D₁` | `ATK.GramExato` |
+| reciprocidade `D·T = 1` | limiar recíproco; `D → 0 ⟺ 1/D → ∞`; incremento e telescopia de `T` | `ZeroInfinityDuality`, aqui |
+| perdas | perda discreta, reconstrução multiplicativa, perda logarítmica e telescopia | `DiscreteLoss`, `LogarithmicLoss` |
+| captura quadrática | `d − b²/s` é o mínimo de `d − 2by + sy²` (passo de Schur) | `RHCaptureAlgebra` |
+| critério de ganho | `D → 0 ⟺ ganho uniforme`; cauda `∑ (D_{N+k} − D_{N+k+1}) = D_N − D_∞` | `ATK.GramExato` |
+| ganho por limiar | `ThresholdGain ⟺ D_N → 0`; `ThresholdGain ⇒ RH`; captura divergente ⇒ `d → 0` | `RHThresholdGain`, `RHCaptureAsymptotic` |
+| obstruções | contração geométrica impossível sob piso log; amostra finita não decide | `ATK.ContracaoDN` |
+| pontes para RH | `inf D = 0 ⇒ RH`; cota log uniforme ⇒ RH; perda relativa ilimitada ⇒ RH | `ATK.BaezDuarteBridge` |
+
+Compilação: `lake build FINAL_ROOT_DN` (alvo próprio). Sem `sorry`, `admit`, `axiom` nem
+`native_decide`.
+-/
+
+namespace FINAL_ROOT.FronteiraDN
+
+/-! ## Valores exatos (normalização do kernel) -/
+
+/-- `∫_0^1 {1/x}² dx = log(2π) − γ − 1`. -/
+alias integral_fr_sq_0_1 := ATK.GramExato.integral_Ioc_fr_sq
+/-- `∫_0^∞ {1/t}² dt = log(2π) − γ` (`G₁₁`). -/
+alias integral_fr_sq_0_inf := ATK.GramExato.integral_Ioi_zero_fr_sq
+/-- `0 < log(2π) − γ`. -/
+alias log_dois_pi_menos_gamma_pos := ATK.GramExato.log_two_pi_sub_gamma_pos
+/-- `D₁ = 1 − (1 − γ)²/(log 2π − γ)`. -/
+alias D_um := ATK.GramExato.DN_um
+
+/-! ## Reciprocidade `D · T = 1` -/
+
+alias limiar_reciproco := ATK.ZeroInfinityDuality.reciprocal_threshold
+/-- Para `D > 0`: `D → 0` ⟺ `1/D → ∞`. -/
+alias dualidade_zero_infinito := ATK.ZeroInfinityDuality.bilateral
+alias coexistencia := ATK.ZeroInfinityDuality.coexistence
+
+/-- **Incremento inverso**: `T_{n+1} − T_n = (D_n − D_{n+1}) / (D_n D_{n+1})`, com `T = 1/D`. -/
+theorem incremento_inverso (D : ℕ → ℝ) (n : ℕ) (h0 : D n ≠ 0) (h1 : D (n + 1) ≠ 0) :
+    1 / D (n + 1) - 1 / D n = (D n - D (n + 1)) / (D n * D (n + 1)) := by
+  rw [div_sub_div _ _ h1 h0]
+  ring
+
+/-- **Telescopia inversa**: `T_N = T_0 + ∑_{n<N} (D_n − D_{n+1}) / (D_n D_{n+1})`. -/
+theorem telescopia_inversa (D : ℕ → ℝ) (hD : ∀ n, D n ≠ 0) (N : ℕ) :
+    1 / D N = 1 / D 0 + ∑ n ∈ Finset.range N, (D n - D (n + 1)) / (D n * D (n + 1)) := by
+  induction N with
+  | zero => simp
+  | succ k ih =>
+    rw [Finset.sum_range_succ, ← add_assoc, ← ih,
+      ← incremento_inverso D k (hD k) (hD (k + 1))]
+    ring
+
+/-! ## Perdas e captura -/
+
+alias perda_passo := ATK.DiscreteLoss.step
+/-- `D_N = D_0 ∏_{n<N} (1 − perda_n)`. -/
+alias reconstrucao_multiplicativa := ATK.DiscreteLoss.product_reconstruction
+alias perda_log_inferior := ATK.LogarithmicLoss.lower
+alias perda_log_superior := ATK.LogarithmicLoss.upper
+/-- `∑_{n<N} log(D_n / D_{n+1}) = log(D_0 / D_N)`. -/
+alias telescopia_log := ATK.LogarithmicLoss.telescoping
+alias dissipacao_simetrica_inferior := ATK.SymmetricDissipation.lower
+alias dissipacao_simetrica_superior := ATK.SymmetricDissipation.upper
+alias dissipacao_simetrica_reconstrucao := ATK.SymmetricDissipation.reconstruction
+/-- Passo de Schur: `d − b²/s ≤ d − 2by + sy²`. -/
+alias captura_quadratica := ATK.RHCaptureAlgebra.quadratic_capture
+alias captura_quadratica_atingida := ATK.RHCaptureAlgebra.quadratic_capture_attained
+alias captura_relativa_passo := ATK.RHCaptureAlgebra.relative_capture_step
+/-- `d_n ≤ d_0 · exp(−∑_{k<n} a_k)` quando `d_{n+1} = d_n (1 − a_n)`. -/
+alias captura_finita := ATK.RHCaptureAlgebra.finite_capture_bound
+
+/-! ## Critério de ganho e cauda -/
+
+alias cauda := ATK.GramExato.cauda
+alias D_infinito_eq := ATK.GramExato.dInf_eq
+alias tende_zero_iff_ganho := ATK.GramExato.tende_zero_iff_ganho
+alias ganho_estrito_nao_basta := ATK.GramExato.ganho_estrito_nao_basta
+
+/-! ## Ganho por limiar (cadeia de captura de 2026-12-16) -/
+
+/-- `∀ ε > 0, ∃ δ > 0, ∀ N, ε ≤ D_N → ∃ M > N, D_M ≤ D_N − δ`. -/
+abbrev GanhoLimiar : Prop := ATK.RHThresholdGain.ThresholdGain
+alias ganho_iff_zero := ATK.RHThresholdGain.gain_iff_zero
+alias rh_de_ganho := ATK.RHThresholdGain.rh_of_gain
+alias ganho_iff_dissipacao := ATK.RHThresholdGain.gain_iff_dissipation
+/-- Captura relativa divergente leva o resíduo a zero. -/
+alias tende_zero_de_captura_divergente := ATK.RHCaptureAsymptotic.tendsto_of_divergent_capture
+alias passo_relativo_concreto := ATK.RHCaptureAsymptotic.concrete_relative_step
+
+/-! ## Obstruções (refutações de rotas) -/
+
+alias contracao_impossivel := ATK.ContracaoDN.contracao_impossivel
+alias amostra_finita_nao_decide := ATK.ContracaoDN.amostra_finita_nao_decide
+
+/-! ## Pontes para RH (condicionais à obrigação aberta) -/
+
+alias rh_de_inf_zero := ATK.BaezDuarteBridge.riemann_of_iInf_zero
+alias rh_de_cota_log := ATK.BaezDuarteBridge.riemann_of_uniformLogBound
+alias rh_de_perda_relativa_ilimitada := ATK.BaezDuarteBridge.riemann_of_unbounded_relative_loss
+alias rh_de_contracao := ATK.ContracaoDN.riemann_de_contracao
+alias tende_zero_iff_D_infinito := ATK.DInfinito.dInf_eq_zero_iff
+alias rh_de_D_infinito := ATK.DInfinito.rh_of_dInf_eq_zero
+
+end FINAL_ROOT.FronteiraDN
+
+#print axioms FINAL_ROOT.FronteiraDN.incremento_inverso
+#print axioms FINAL_ROOT.FronteiraDN.telescopia_inversa
+#print axioms FINAL_ROOT.FronteiraDN.integral_fr_sq_0_1
+#print axioms FINAL_ROOT.FronteiraDN.integral_fr_sq_0_inf
+#print axioms FINAL_ROOT.FronteiraDN.D_um
+#print axioms FINAL_ROOT.FronteiraDN.dualidade_zero_infinito
+#print axioms FINAL_ROOT.FronteiraDN.reconstrucao_multiplicativa
+#print axioms FINAL_ROOT.FronteiraDN.telescopia_log
+#print axioms FINAL_ROOT.FronteiraDN.captura_quadratica
+#print axioms FINAL_ROOT.FronteiraDN.captura_finita
+#print axioms FINAL_ROOT.FronteiraDN.cauda
+#print axioms FINAL_ROOT.FronteiraDN.tende_zero_iff_ganho
+#print axioms FINAL_ROOT.FronteiraDN.ganho_iff_zero
+#print axioms FINAL_ROOT.FronteiraDN.rh_de_ganho
+#print axioms FINAL_ROOT.FronteiraDN.tende_zero_de_captura_divergente
+#print axioms FINAL_ROOT.FronteiraDN.contracao_impossivel
+#print axioms FINAL_ROOT.FronteiraDN.amostra_finita_nao_decide
+#print axioms FINAL_ROOT.FronteiraDN.rh_de_inf_zero
+#print axioms FINAL_ROOT.FronteiraDN.rh_de_cota_log
+#print axioms FINAL_ROOT.FronteiraDN.rh_de_perda_relativa_ilimitada

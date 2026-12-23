@@ -69,6 +69,101 @@ Composições novas em `FINAL_ROOT.lean`:
 | `B9` | RH | `ATK.BohrLandau.TeoremaBohrLandau` | Bohr–Landau 1914; Titchmarsh, The Theory of the Riemann Zeta-Function, §9.15 | `ATK.ObligationsClosed.B9` ([atk-kernel/ATK/ObligationsClosed.lean:41](https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean#L41)) — propext, Classical.choice, Quot.sound; `ATK.BLProva.bohrLandau` ([atk-kernel/ATK/BLProva.lean:339](https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/BLProva.lean#L339)) — propext, Classical.choice, Quot.sound |
 | `mordellWeil` | BSD | `ATK.LigacaoBSD.MordellWeil` | Mordell 1922; Weil 1929 | `ATK.MordellWeilGeral.mordellWeil` ([atk-kernel/ATK/MordellWeilGeral.lean:277](https://github.com/ShantiDraconis/M-Core/blob/22f2eee9b83d4e074285b0410663ae5e444e05e5/atk-kernel/ATK/MordellWeilGeral.lean#L277)) |
 
+## Fronteira de D_N (campo rh)
+
+Módulo [`FronteiraDN.lean`](FronteiraDN.lean) (alvo `FINAL_ROOT_DN`). Normalização do kernel: D₁ = 1 − (1 − γ)²/(log 2π − γ). Nenhum resultado abaixo prova D_N → 0.
+
+| nome | alvo no kernel | enunciado |
+|---|---|---|
+| `integral_fr_sq_0_1` | `ATK.GramExato.integral_Ioc_fr_sq` ([GramExato.lean:151](https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L151)) | `theorem integral_Ioc_fr_sq : ∫ x in Ioc (0 : ℝ) 1, fr x ^ 2 = Real.log (2 * π) - eulerMascheroniConstant - 1` |
+| `integral_fr_sq_0_inf` | `ATK.GramExato.integral_Ioi_zero_fr_sq` ([GramExato.lean:194](https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L194)) | `theorem integral_Ioi_zero_fr_sq : ∫ t in Ioi (0 : ℝ), fr t ^ 2 = Real.log (2 * π) - eulerMascheroniConstant` |
+| `log_dois_pi_menos_gamma_pos` | `ATK.GramExato.log_two_pi_sub_gamma_pos` ([GramExato.lean:212](https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L212)) | `theorem log_two_pi_sub_gamma_pos : 0 < Real.log (2 * π) - eulerMascheroniConstant` |
+| `D_um` | `ATK.GramExato.DN_um` ([GramExato.lean:224](https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L224)) | `theorem DN_um : DN 1 = 1 - (1 - eulerMascheroniConstant) ^ 2 / (Real.log (2 * π) - eulerMascheroniConstant)` |
+| `limiar_reciproco` | `ATK.ZeroInfinityDuality.reciprocal_threshold` ([ZeroInfinityDuality.lean:5](https://github.com/ShantiDraconis/M-Core/blob/0877890f430729d41e841e63d42b4f37bc20905e/atk-kernel/ATK/ZeroInfinityDuality.lean#L5)) | `theorem reciprocal_threshold (d M : ℝ) (hd : 0 < d) (hM : 0 < M) : d < 1 / M ↔ M < 1 / d` |
+| `dualidade_zero_infinito` | `ATK.ZeroInfinityDuality.bilateral` ([ZeroInfinityDuality.lean:9](https://github.com/ShantiDraconis/M-Core/blob/0877890f430729d41e841e63d42b4f37bc20905e/atk-kernel/ATK/ZeroInfinityDuality.lean#L9)) | `theorem bilateral (D : ℕ → ℝ) (hD : ∀ n, 0 < D n) : (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, D n < ε) ↔ (∀ M : ℝ, 0 < M → ∃ N : ℕ, ∀ n ≥ N, M < 1 / D n)` |
+| `coexistencia` | `ATK.ZeroInfinityDuality.coexistence` ([ZeroInfinityDuality.lean:25](https://github.com/ShantiDraconis/M-Core/blob/0877890f430729d41e841e63d42b4f37bc20905e/atk-kernel/ATK/ZeroInfinityDuality.lean#L25)) | `theorem coexistence (x : ℝ) (hx : 0 ≤ x) : x / (1 + x) + 1 / (1 + x) = 1` |
+| `incremento_inverso` | `(novo)` | `theorem incremento_inverso (D : ℕ → ℝ) (n : ℕ) (h0 : D n ≠ 0) (h1 : D (n + 1) ≠ 0) : 1 / D (n + 1) - 1 / D n = (D n - D (n + 1)) / (D n * D (n + 1))` |
+| `telescopia_inversa` | `(novo)` | `theorem telescopia_inversa (D : ℕ → ℝ) (hD : ∀ n, D n ≠ 0) (N : ℕ) : 1 / D N = 1 / D 0 + ∑ n ∈ Finset.range N, (D n - D (n + 1)) / (D n * D (n + 1))` |
+| `perda_passo` | `ATK.DiscreteLoss.step` ([DiscreteLoss.lean:4](https://github.com/ShantiDraconis/M-Core/blob/2cc37ae8740190908b856bf4b032780e37f26422/atk-kernel/ATK/DiscreteLoss.lean#L4)) | `theorem step (d e : ℝ) (hd : d ≠ 0) : e = d*(1-loss d e)` |
+| `reconstrucao_multiplicativa` | `ATK.DiscreteLoss.product_reconstruction` ([DiscreteLoss.lean:7](https://github.com/ShantiDraconis/M-Core/blob/2cc37ae8740190908b856bf4b032780e37f26422/atk-kernel/ATK/DiscreteLoss.lean#L7)) | `theorem product_reconstruction (D : ℕ → ℝ) (hp : ∀ n, D n ≠ 0) (N : ℕ) : D N = D 0 * ∏ n ∈ Finset.range N, (1-loss (D n) (D (n+1)))` |
+| `perda_log_inferior` | `ATK.LogarithmicLoss.lower` ([LogarithmicLoss.lean:3](https://github.com/ShantiDraconis/M-Core/blob/44e2fe1b577cb02701b012ba2d766ead4ae8410d/atk-kernel/ATK/LogarithmicLoss.lean#L3)) | `theorem lower (d e : ℝ) (he : 0 < e) (hed : e ≤ d) : 1 - e/d ≤ Real.log (d/e)` |
+| `perda_log_superior` | `ATK.LogarithmicLoss.upper` ([LogarithmicLoss.lean:10](https://github.com/ShantiDraconis/M-Core/blob/44e2fe1b577cb02701b012ba2d766ead4ae8410d/atk-kernel/ATK/LogarithmicLoss.lean#L10)) | `theorem upper (d e : ℝ) (he : 0 < e) (hed : e ≤ d) : Real.log (d/e) ≤ d/e - 1` |
+| `telescopia_log` | `ATK.LogarithmicLoss.telescoping` ([LogarithmicLoss.lean:13](https://github.com/ShantiDraconis/M-Core/blob/44e2fe1b577cb02701b012ba2d766ead4ae8410d/atk-kernel/ATK/LogarithmicLoss.lean#L13)) | `theorem telescoping (D : ℕ → ℝ) (hp : ∀ n, 0 < D n) (N : ℕ) : (∑ n ∈ Finset.range N, Real.log (D n / D (n+1))) = Real.log (D 0 / D N)` |
+| `dissipacao_simetrica_inferior` | `ATK.SymmetricDissipation.lower` ([SymmetricDissipation.lean:3](https://github.com/ShantiDraconis/M-Core/blob/eabeb73690ca8e2ae5ec6c81dff48e3a5ac7022f/atk-kernel/ATK/SymmetricDissipation.lean#L3)) | `theorem lower (d e : ℝ) (he : 0 < e) (h : e ≤ d) : (d-e)/d ≤ 2*(d-e)/(d+e)` |
+| `dissipacao_simetrica_superior` | `ATK.SymmetricDissipation.upper` ([SymmetricDissipation.lean:8](https://github.com/ShantiDraconis/M-Core/blob/eabeb73690ca8e2ae5ec6c81dff48e3a5ac7022f/atk-kernel/ATK/SymmetricDissipation.lean#L8)) | `theorem upper (d e : ℝ) (he : 0 < e) (h : e ≤ d) : 2*(d-e)/(d+e) ≤ (d-e)/e` |
+| `dissipacao_simetrica_reconstrucao` | `ATK.SymmetricDissipation.reconstruction` ([SymmetricDissipation.lean:12](https://github.com/ShantiDraconis/M-Core/blob/eabeb73690ca8e2ae5ec6c81dff48e3a5ac7022f/atk-kernel/ATK/SymmetricDissipation.lean#L12)) | `theorem reconstruction (d e : ℝ) (he : 0 < e) (h : e ≤ d) : e * (2 + 2*(d-e)/(d+e)) = d * (2 - 2*(d-e)/(d+e))` |
+| `captura_quadratica` | `ATK.RHCaptureAlgebra.quadratic_capture` ([RHCaptureAlgebra.lean:6](https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHCaptureAlgebra.lean#L6)) | `theorem quadratic_capture (d b s y : ℝ) (hs : 0 < s) : d - b^2 / s ≤ d - 2*b*y + s*y^2` |
+| `captura_quadratica_atingida` | `ATK.RHCaptureAlgebra.quadratic_capture_attained` ([RHCaptureAlgebra.lean:14](https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHCaptureAlgebra.lean#L14)) | `theorem quadratic_capture_attained (d b s : ℝ) (hs : 0 < s) : d - 2*b*(b/s) + s*(b/s)^2 = d - b^2/s` |
+| `captura_relativa_passo` | `ATK.RHCaptureAlgebra.relative_capture_step` ([RHCaptureAlgebra.lean:19](https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHCaptureAlgebra.lean#L19)) | `theorem relative_capture_step (d a : ℝ) (hd : 0 ≤ d) : d * (1-a) ≤ d * Real.exp (-a)` |
+| `captura_finita` | `ATK.RHCaptureAlgebra.finite_capture_bound` ([RHCaptureAlgebra.lean:26](https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHCaptureAlgebra.lean#L26)) | `theorem finite_capture_bound (d a : ℕ → ℝ) (hd : ∀ n, 0 ≤ d n) (hstep : ∀ n, d (n+1) = d n * (1-a n)) (n : ℕ) : d n ≤ d 0 * Real.exp (- ∑ k ∈ Finset.range n, a k)` |
+| `cauda` | `ATK.GramExato.cauda` ([GramExato.lean:266](https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L266)) | `theorem cauda (N : ℕ) : HasSum (fun k => DN (N + k) - DN (N + k + 1)) (DN N - ATK.DInfinito.dInf)` |
+| `D_infinito_eq` | `ATK.GramExato.dInf_eq` ([GramExato.lean:281](https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L281)) | `theorem dInf_eq (N : ℕ) : ATK.DInfinito.dInf = DN N - ∑' k, (DN (N + k) - DN (N + k + 1))` |
+| `tende_zero_iff_ganho` | `ATK.GramExato.tende_zero_iff_ganho` ([GramExato.lean:286](https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L286)) | `theorem tende_zero_iff_ganho (D : ℕ → ℝ) (hD : Antitone D) (h0 : ∀ N, 0 ≤ D N) : Tendsto D atTop (𝓝 0) ↔ ∀ ε > 0, ∃ δ > 0, ∀ N, ε ≤ D N → ∃ M > N, D M ≤ D N - δ` |
+| `ganho_estrito_nao_basta` | `ATK.GramExato.ganho_estrito_nao_basta` ([GramExato.lean:322](https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L322)) | `theorem ganho_estrito_nao_basta : let D : ℕ → ℝ` |
+| `GanhoLimiar` | `ATK.RHThresholdGain.ThresholdGain` ([RHThresholdGain.lean:7](https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHThresholdGain.lean#L7)) | `def ThresholdGain : Prop` |
+| `ganho_iff_zero` | `ATK.RHThresholdGain.gain_iff_zero` ([RHThresholdGain.lean:10](https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHThresholdGain.lean#L10)) | `theorem gain_iff_zero : ThresholdGain ↔ Tendsto DN atTop (𝓝 0)` |
+| `rh_de_ganho` | `ATK.RHThresholdGain.rh_of_gain` ([RHThresholdGain.lean:13](https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHThresholdGain.lean#L13)) | `theorem rh_of_gain (h : ThresholdGain) : RiemannHypothesis` |
+| `ganho_iff_dissipacao` | `ATK.RHThresholdGain.gain_iff_dissipation` ([RHThresholdGain.lean:17](https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHThresholdGain.lean#L17)) | `theorem gain_iff_dissipation : ThresholdGain ↔ HasSum (fun n => DN n - DN (n+1)) (DN 0)` |
+| `tende_zero_de_captura_divergente` | `ATK.RHCaptureAsymptotic.tendsto_of_divergent_capture` ([RHCaptureAsymptotic.lean:9](https://github.com/ShantiDraconis/M-Core/blob/5840816b873b179c074c4f2578a4f00bcabca19b/atk-kernel/ATK/RHCaptureAsymptotic.lean#L9)) | `theorem tendsto_of_divergent_capture (d a : ℕ → ℝ) (hd : ∀ n, 0 ≤ d n) (hstep : ∀ n, d (n+1) = d n * (1-a n)) (hdiv : Tendsto (fun n : ℕ => ∑ k ∈ Finset.range n, a k) atTop atTop) : Tendsto d atTop (𝓝 0)` |
+| `passo_relativo_concreto` | `ATK.RHCaptureAsymptotic.concrete_relative_step` ([RHCaptureAsymptotic.lean:23](https://github.com/ShantiDraconis/M-Core/blob/5840816b873b179c074c4f2578a4f00bcabca19b/atk-kernel/ATK/RHCaptureAsymptotic.lean#L23)) | `theorem concrete_relative_step (N : ℕ → ℕ) (hpos : ∀ j, 0 < ATK.Conditional.Riemann.DN (N j)) (j : ℕ) : ATK.Conditional.Riemann.DN (N (j+1)) = ATK.Conditional.Riemann.DN (N j) * (1 - (ATK.Conditional.Riemann.DN (N j) - ATK.Conditional.Riemann.DN (N (j+1))) / A` |
+| `contracao_impossivel` | `ATK.ContracaoDN.contracao_impossivel` ([ContracaoDN.lean:118](https://github.com/ShantiDraconis/M-Core/blob/bbfd32b16d12d328c6ba6429cbca461f6a254756/atk-kernel/ATK/ContracaoDN.lean#L118)) | `theorem contracao_impossivel (h : PisoLog) : ¬ ∃ q : ℝ, 0 ≤ q ∧ q < 1 ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, DN (2 * N) ≤ q * DN N` |
+| `amostra_finita_nao_decide` | `ATK.ContracaoDN.amostra_finita_nao_decide` ([ContracaoDN.lean:126](https://github.com/ShantiDraconis/M-Core/blob/bbfd32b16d12d328c6ba6429cbca461f6a254756/atk-kernel/ATK/ContracaoDN.lean#L126)) | `theorem amostra_finita_nao_decide (d : ℕ → ℝ) (N : ℕ) (hd : ∀ m n, m ≤ n → n ≤ N → d n ≤ d m) (hpos : 0 < d N) : (∃ f : ℕ → ℝ, Antitone f ∧ (∀ n, 0 ≤ f n) ∧ (∀ n ≤ N, f n = d n) ∧ Tendsto f atTop (𝓝 0)) ∧ (∃ g : ℕ → ℝ, Antitone g ∧ (∀ n, 0 ≤ g n) ∧ (∀ n ≤ N, g` |
+| `rh_de_inf_zero` | `ATK.BaezDuarteBridge.riemann_of_iInf_zero` ([BaezDuarteBridge.lean:374](https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean#L374)) | `theorem riemann_of_iInf_zero (h : ⨅ N, DN N = 0) : RiemannHypothesis` |
+| `rh_de_cota_log` | `ATK.BaezDuarteBridge.riemann_of_uniformLogBound` ([BaezDuarteBridge.lean:384](https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean#L384)) | `theorem riemann_of_uniformLogBound (h : UniformLogBound) : RiemannHypothesis` |
+| `rh_de_perda_relativa_ilimitada` | `ATK.BaezDuarteBridge.riemann_of_unbounded_relative_loss` ([BaezDuarteBridge.lean:389](https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean#L389)) | `theorem riemann_of_unbounded_relative_loss (h : ∀ B : ℝ, ∃ N : ℕ, B < ∑ n ∈ Finset.range N, (1 - DN (n+1) / DN n)) : RiemannHypothesis` |
+| `rh_de_contracao` | `ATK.ContracaoDN.riemann_de_contracao` ([ContracaoDN.lean:56](https://github.com/ShantiDraconis/M-Core/blob/bbfd32b16d12d328c6ba6429cbca461f6a254756/atk-kernel/ATK/ContracaoDN.lean#L56)) | `theorem riemann_de_contracao {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) {N₀ : ℕ} (hc : ∀ N ≥ N₀, DN (2 * N) ≤ q * DN N) : RiemannHypothesis` |
+| `tende_zero_iff_D_infinito` | `ATK.DInfinito.dInf_eq_zero_iff` ([DInfinito.lean:36](https://github.com/ShantiDraconis/M-Core/blob/72892011d9881c508dc51fcfe9676c7bacdcc044/atk-kernel/ATK/DInfinito.lean#L36)) | `theorem dInf_eq_zero_iff : Tendsto DN atTop (𝓝 0) ↔ dInf = 0` |
+| `rh_de_D_infinito` | `ATK.DInfinito.rh_of_dInf_eq_zero` ([DInfinito.lean:50](https://github.com/ShantiDraconis/M-Core/blob/72892011d9881c508dc51fcfe9676c7bacdcc044/atk-kernel/ATK/DInfinito.lean#L50)) | `theorem rh_of_dInf_eq_zero (h : dInf = 0) : RiemannHypothesis` |
+
+Números de `atk-kernel/numerics/dn_N1500_prec45.csv` (atk-kernel/numerics/run_dn.py (nb_gram.residuals; Decimal, 45 dígitos)), recalculados com 50 dígitos; ponto flutuante de alta precisão; sem intervalo certificado; não decide o limite (ATK.ContracaoDN.amostra_finita_nao_decide).
+
+- D₁: forma fechada 0.858212051395510884669960242956 · CSV 0.858212051395510884669960242956 · diferença 2.24e-47
+- G₁₁ = s₁ = 1.260661401507812622954147 = log 2π − γ (diferença 1.13e-44); u₁² = 0.178746594004652953105352 = (1 − γ)²
+- Monotonia: 0 violações; pivôs de Schur positivos (mínimo 1.791584196e-6)
+- ∑_{N=2}^{1500} u_N²/s_N = 0.85196792691011545596; alvo (D_N → 0): D₁ = 0.85821205139551088467
+- D_1500·ln(N+2) = 0.04567297844; 2 + γ − ln 4π = 0.0461914179322421 (evidência, não prova)
+
+| N | D_N | T_N | Φ_N | 1 − D_N | D_N ln(N+2) |
+|---|---|---|---|---|---|
+| 1 | 0.85821205139551088467 | 1.16521318755 | 0.0 | 0.141787948604 | 0.9428423059 |
+| 2 | 0.28996457374220273181 | 3.44869715322 | 1.08509245909 | 0.710035426258 | 0.4019762535 |
+| 3 | 0.093837228496983291904 | 10.6567512278 | 2.21328954554 | 0.906162771503 | 0.1510251931 |
+| 4 | 0.065128868659900249571 | 15.354174279 | 2.57848331318 | 0.93487113134 | 0.1166952671 |
+| 8 | 0.024161421585896685023 | 41.38829317 | 3.57009400329 | 0.975838578414 | 0.05563372917 |
+| 16 | 0.017894023476969435099 | 55.8845807533 | 3.87038444197 | 0.982105976523 | 0.05172038009 |
+| 32 | 0.014051943699529859836 | 71.1645322087 | 4.11209048729 | 0.9859480563 | 0.04955221956 |
+| 64 | 0.011376040299673658147 | 87.9040486547 | 4.32334179953 | 0.9886239597 | 0.04766168119 |
+| 128 | 0.00965854927811190991 | 103.535217475 | 4.4870077564 | 0.990341450722 | 0.04701332135 |
+| 256 | 0.0082337162772610214416 | 121.451840982 | 4.64661374981 | 0.991766283723 | 0.04572149372 |
+| 512 | 0.0073865078303601267591 | 135.381972505 | 4.75519614523 | 0.99261349217 | 0.04610823103 |
+| 1024 | 0.0065287204961047881373 | 153.169369189 | 4.87864023342 | 0.993471279504 | 0.04526638102 |
+| 1500 | 0.0062441244853954287071 | 160.150554708 | 4.92321027584 | 0.993755875515 | 0.04567297844 |
+
+| k | 2^k | E_k | β_k | (k+2)β_k | ∑_{j<k} β_j |
+|---|---|---|---|---|---|
+| 0 | 1 | 0.85821205139551088467 | 0.662129454753 | 1.3242589 | 0.0 |
+| 1 | 2 | 0.28996457374220273181 | 0.77539025606 | 2.3261708 | 0.662129454753 |
+| 2 | 4 | 0.065128868659900249571 | 0.629021322141 | 2.5160853 | 1.43751971081 |
+| 3 | 8 | 0.024161421585896685023 | 0.259396910345 | 1.2969846 | 2.06654103295 |
+| 4 | 16 | 0.017894023476969435099 | 0.214713017583 | 1.2882781 | 2.3259379433 |
+| 5 | 32 | 0.014051943699529859836 | 0.190429413686 | 1.3330059 | 2.54065096088 |
+| 6 | 64 | 0.011376040299673658147 | 0.150974414323 | 1.2077953 | 2.73108037457 |
+| 7 | 128 | 0.00965854927811190991 | 0.147520394608 | 1.3276836 | 2.88205478889 |
+| 8 | 256 | 0.0082337162772610214416 | 0.102895025572 | 1.0289503 | 3.0295751835 |
+| 9 | 512 | 0.0073865078303601267591 | 0.116128941302 | 1.2774184 | 3.13247020907 |
+| 10 | 1024 | 0.0065287204961047881373 | — | — | 3.24859915037 |
+
+- Minorante harmônica por passo: vale em 35 de 1500 passos; primeira falha em n = 0.
+- Minorante diádica: (k+2)β_k ∈ [1.0289503, 2.5160853] para k ≤ 9; compatível com β_k ≥ c/(k+2), c≈1, nos dados finitos; com c = 1 equivale a D_{2^m} ≤ D_1/(m+1), a forma diádica da cota logarítmica O1 (aberta).
+
+Correções ao texto externo:
+
+- D₁ = 0,3142575… é a normalização em (0,1) (denominador log 2π − γ − 1); o D_N do kernel tem D₁ = 0.858212051396 (ATK.GramExato.DN_um), e o CSV concorda até 2.2e-47.
+- A tabela D₂ = 0,173…, D₆₄ = 0,0112… não veio de execução registrada (o próprio texto o admite); os valores do repositório são D₂ = 0.289964573742, D₆₄ = 0.0113760402997.
+- Na normalização do kernel, D_N → 0 ⟺ ∑_{N≥2} u_N²/s_N = D₁ = 0.858212051396 (equivalentemente ∑_{N≥1} = 1); até N = 1500 a soma vale 0.85196792691.
+- A hipótese de from_minorant com a_n = 1/(n+2) falha em n = 0 e só vale em 35 de 1500 passos: a minorante harmônica por passo não serve para o D_N concreto.
+- RH ⟺ ∑ β_k = +∞ (diádico) é correto, mas é reescrita da obrigação aberta: a forma por passo já está no kernel (ATK.BaezDuarteBridge.riemann_of_unbounded_relative_loss) e a recíproca exige NecessidadeRH.
+
 ## Divergências de parâmetro (correção exata proposta, não aplicada)
 
 - `rh`: `convergencia.py` usa `O1`, `registro_unico.py` usa `O1m`.
@@ -425,6 +520,7 @@ Composições novas em `FINAL_ROOT.lean`:
 | `lakefile.toml` | Alvo de compilação (lean_lib FINAL_ROOT) | ADENDO_MANUAL | sim |
 | `lake-manifest.json` | Dependências fixadas | INALTERADO | sim |
 | `lean-toolchain` | Versão exata do Lean | INALTERADO | sim |
+| `FronteiraDN.lean` | Fronteira de D_N (campo rh): provas incondicionais e reciprocidade | FONTE_CANONICA | não |
 
 ## Reprodução
 

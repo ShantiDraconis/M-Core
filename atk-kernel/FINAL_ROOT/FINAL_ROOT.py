@@ -76,6 +76,8 @@ LAKE = {
     "manifest": "atk-kernel/lake-manifest.json",
     "toolchain": "atk-kernel/lean-toolchain",
 }
+FRONTEIRA_DN = "atk-kernel/FINAL_ROOT/FronteiraDN.lean"
+DN_CSV = "atk-kernel/numerics/dn_N1500_prec45.csv"
 REGISTRO = "registro/GLOBAL_STATE.json"
 CONVERGENCIA = "atk-kernel/mcnf/convergencia.py"
 AXIOM_TSV = "atk-kernel/audits/auditoria_axiomas.tsv"
@@ -136,6 +138,8 @@ FORMATOS = [
      "atk-kernel/lake-manifest.json", True, "INALTERADO"),
     ("lean-toolchain", "validacao", "Versão exata do Lean",
      "atk-kernel/lean-toolchain", True, "INALTERADO"),
+    ("FronteiraDN.lean", "frente", "Fronteira de D_N (campo rh): provas incondicionais e reciprocidade",
+     FRONTEIRA_DN, False, "FONTE_CANONICA"),
 ]
 
 # ----------------------------------------------------------------------------------------------
@@ -583,7 +587,116 @@ def build_model() -> dict:
         "law_families": law_families,
         "conds": sorted(rid for rid in recs if rid.startswith("COND-")),
         "tsv": tsv,
+        "dn": fronteira_dn(idx),
     } | enrich(campos, recs, obr, idx, cited, closure)
+
+
+# ----------------------------------------------------------------------------------------------
+# fronteira de D_N (campo rh): declarações do kernel e números do repositório
+
+
+def fronteira_dn(idx: dict) -> dict:
+    """Lê FronteiraDN.lean e o CSV de D_N (numerics/run_dn.py, 45 dígitos) e calcula as grandezas
+    da fronteira recíproca. Cálculo de ponto flutuante de alta precisão, sem certificação intervalar."""
+    import csv
+    out = {"modulo": "FINAL_ROOT.FronteiraDN", "arquivo": FRONTEIRA_DN, "alvo_lake": "FINAL_ROOT_DN"}
+    decls = parse_lean(FRONTEIRA_DN) if rp(FRONTEIRA_DN).exists() else []
+    src = read(FRONTEIRA_DN) if rp(FRONTEIRA_DN).exists() else ""
+    alvos = dict(re.findall(r"^alias\s+(\S+)\s*:=\s*(\S+)", src, flags=re.M))
+    alvos.update(re.findall(r"^abbrev\s+(\S+)\s*:\s*Prop\s*:=\s*(\S+)", src, flags=re.M))
+    lista = []
+    for d in decls:
+        alvo = alvos.get(d["name"].split(".")[-1])
+        t = idx.get(alvo) if alvo else None
+        lista.append({"nome": d["name"], "tipo": d["kind"], "linha": d["line"], "doc": d["doc"],
+                      "alvo": alvo, "alvo_arquivo": t["file"] if t else None, "alvo_linha": t["line"] if t else None,
+                      "alvo_assinatura": t["signature"] if t else (d["signature"] if d["kind"] == "theorem" else None),
+                      "link": permalink(t["file"], t["line"]) if t else None,
+                      "novo": d["kind"] == "theorem"})
+    out["declaracoes"] = lista
+    code = strip_lean_comments(src)
+    cited = sorted(set(re.findall(r"\bATK(?:\.[A-Za-z_][\w']*)+", code)))
+    namespaces = {".".join(n.split(".")[:k]) for n in idx for k in range(1, len(n.split(".")))}
+    clo = import_closure("FINAL_ROOT.FronteiraDN") if src else {"local": {}}
+    files = set(clo["local"].values())
+    out["nomes_nao_encontrados"] = [c for c in cited if c not in idx and c not in namespaces]
+    out["nomes_fora_do_fecho"] = [c for c in cited if c in idx and idx[c]["file"] not in files]
+    out["fecho_modulos"] = len(clo["local"])
+    out["tokens_proibidos"] = forbidden_hits(FRONTEIRA_DN) if src else []
+    out["print_axioms"] = re.findall(r"^#print axioms (\S+)", src, flags=re.M)
+    if not rp(DN_CSV).exists():
+        return out
+    try:
+        import mpmath
+    except ImportError:
+        out["numerica"] = {"estado": "mpmath ausente"}
+        return out
+    mpmath.mp.dps = 50
+    rows = list(csv.DictReader(open(rp(DN_CSV), encoding="utf-8")))
+    D = {int(r["N"]): mpmath.mpf(r["D_N"]) for r in rows}
+    S = {int(r["N"]): mpmath.mpf(r["schur_s_N"]) for r in rows}
+    nmax = max(D)
+    D[0] = mpmath.mpf(1)
+    g, L = mpmath.euler, mpmath.log(2 * mpmath.pi)
+    f = lambda x, n=20: mpmath.nstr(x, n)
+    d1 = 1 - (1 - g) ** 2 / (L - g)
+    d1_01 = 1 - (1 - g) ** 2 / (L - g - 1)
+    c0 = 2 + g - mpmath.log(4 * mpmath.pi)
+    sel = [n for n in (1, 2, 3, 4, 8, 16, 32, 64, 128, 256, 512, 1024, nmax) if n in D]
+    tabela = [{"N": n, "D_N": f(D[n]), "T_N": f(1 / D[n], 12), "Phi_N": f(mpmath.log(D[1] / D[n]), 12),
+               "captura": f(1 - D[n], 12), "D_N_ln_N_mais_2": f(D[n] * mpmath.log(n + 2), 10)} for n in sel]
+    kmax = int(mpmath.floor(mpmath.log(nmax, 2)))
+    diad = []
+    soma_b = mpmath.mpf(0)
+    for k in range(kmax + 1):
+        E = D[2 ** k]
+        row = {"k": k, "N": 2 ** k, "E_k": f(E), "soma_beta_ate_k": f(soma_b, 12),
+               "ln_E0_sobre_Ek": f(mpmath.log(D[1] / E), 12)}
+        if 2 ** (k + 1) in D:
+            b = 1 - D[2 ** (k + 1)] / E
+            row.update({"beta_k": f(b, 12), "k_mais_2_vezes_beta": f((k + 2) * b, 8),
+                        "menos_ln_1_menos_beta": f(-mpmath.log(1 - b), 12)})
+            soma_b += b
+        diad.append(row)
+    rel = [1 - D[n + 1] / D[n] for n in range(0, nmax)]
+    harm_ok = [n for n in range(0, nmax) if rel[n] >= mpmath.mpf(1) / (n + 2)]
+    u2_1 = S[1] * (1 - D[1])
+    soma_u2s = sum((D[n - 1] - D[n]) for n in range(2, nmax + 1))
+    kb = [(r["k"], mpmath.mpf(r["k_mais_2_vezes_beta"])) for r in diad if "k_mais_2_vezes_beta" in r]
+    out["numerica"] = {
+        "fonte": DN_CSV, "gerador_original": "atk-kernel/numerics/run_dn.py (nb_gram.residuals; Decimal, 45 dígitos)",
+        "N_max": nmax, "precisao_de_trabalho_digitos": 50,
+        "certificacao": "ponto flutuante de alta precisão; sem intervalo certificado; não decide o limite (ATK.ContracaoDN.amostra_finita_nao_decide)",
+        "D1_forma_fechada": f(d1, 30), "D1_csv": f(D[1], 30), "D1_diferenca": mpmath.nstr(abs(D[1] - d1), 3),
+        "D1_normalizacao_0_1_nao_e_DN": f(d1_01, 20),
+        "G11_csv": f(S[1], 25), "G11_log2pi_menos_gamma": f(L - g, 25), "G11_diferenca": mpmath.nstr(abs(S[1] - (L - g)), 3),
+        "u1_quadrado": f(u2_1, 25), "um_menos_gamma_quadrado": f((1 - g) ** 2, 25), "u1_diferenca": mpmath.nstr(abs(u2_1 - (1 - g) ** 2), 3),
+        "violacoes_de_monotonia": sum(1 for n in range(1, nmax) if D[n + 1] > D[n]),
+        "pivo_schur_minimo": f(min(S.values()), 10), "pivos_positivos": all(x > 0 for x in S.values()),
+        "tabela": tabela, "diadica": diad,
+        "soma_u2_sobre_s_de_2_a_Nmax": f(soma_u2s, 20), "alvo_soma_infinita_D1": f(D[1], 20),
+        "falta_para_o_alvo_D_Nmax": f(D[nmax], 20),
+        "minorante_harmonica_por_passo": {"hipotese": "1/(n+2) ≤ 1 − D_{n+1}/D_n para todo n (from_minorant com a_n = 1/(n+2))",
+                                          "vale_em": len(harm_ok), "de": nmax, "primeira_falha_n": next((n for n in range(nmax) if n not in set(harm_ok)), None)},
+        "minorante_diadica": {"quantidade": "(k+2)·β_k", "minimo": f(min(v for _, v in kb), 8) if kb else None,
+                              "maximo": f(max(v for _, v in kb), 8) if kb else None, "k_ate": kb[-1][0] if kb else None,
+                              "leitura": "compatível com β_k ≥ c/(k+2), c≈1, nos dados finitos; com c = 1 equivale a D_{2^m} ≤ D_1/(m+1), a forma diádica da cota logarítmica O1 (aberta)"},
+        "constante_2_mais_gamma_menos_ln_4pi": f(c0, 15),
+        "D_Nmax_ln_Nmax_mais_2": f(D[nmax] * mpmath.log(nmax + 2), 10),
+    }
+    out["correcoes_ao_texto_externo"] = [
+        f"D₁ = 0,3142575… é a normalização em (0,1) (denominador log 2π − γ − 1); o D_N do kernel tem D₁ = {f(d1, 12)} (ATK.GramExato.DN_um), e o CSV concorda até {mpmath.nstr(abs(D[1] - d1), 2)}.",
+        f"A tabela D₂ = 0,173…, D₆₄ = 0,0112… não veio de execução registrada (o próprio texto o admite); os valores do repositório são D₂ = {f(D[2], 12)}, D₆₄ = {f(D[64], 12)}.",
+        f"Na normalização do kernel, D_N → 0 ⟺ ∑_{{N≥2}} u_N²/s_N = D₁ = {f(D[1], 12)} (equivalentemente ∑_{{N≥1}} = 1); até N = {nmax} a soma vale {f(soma_u2s, 12)}.",
+        f"A hipótese de from_minorant com a_n = 1/(n+2) falha em n = 0 e só vale em {len(harm_ok)} de {nmax} passos: a minorante harmônica por passo não serve para o D_N concreto.",
+        "RH ⟺ ∑ β_k = +∞ (diádico) é correto, mas é reescrita da obrigação aberta: a forma por passo já está no kernel (ATK.BaezDuarteBridge.riemann_of_unbounded_relative_loss) e a recíproca exige NecessidadeRH.",
+    ]
+    out["revisao_branch_research_delta_frontier"] = {
+        "branch": "research/delta-frontier-20261223", "commit": "65831277aa00ac8d0c1bc17b521666fa7a44e490",
+        "ReciprocalFrontier.lean": "4 declarações; aritmética correta; terminal_bridge = riemann_of_iInf_zero; não compilado",
+        "IndependentLossProducer.lean": "from_minorant: transferência condicional correta; model_increment: identidade do modelo 1/(n+1), não do D_N; a hipótese com a_n = 1/(n+2) é falsa para o D_N (n = 0)",
+        "relacao_com_este_pacote": "incremento_inverso e telescopia_inversa daqui cobrem reciprocal_increment em forma de sequência; as demais são reexportações já compiladas"}
+    return out
 
 
 # ----------------------------------------------------------------------------------------------
@@ -1001,6 +1114,9 @@ def gen_yaml(M: dict) -> str:
          ["atk-kernel/FINAL_ROOT/FINAL_ROOT.lean", "atk-kernel/lakefile.toml", "atk-kernel/lake-manifest.json", "atk-kernel/lean-toolchain"],
          ["atk-kernel/.lake/build/lib/lean/FINAL_ROOT/FINAL_ROOT.olean", "atk-kernel/.lake/build/lib/lean/FINAL_ROOT/FINAL_ROOT.ilean",
           "atk-kernel/FINAL_ROOT/FINAL_ROOT.build.log"], "NAO_EXECUTADO"),
+        ("lake_build_dn", "Compilar o alvo FINAL_ROOT_DN (fronteira de D_N)",
+         "cd atk-kernel && lake build FINAL_ROOT_DN 2>&1 | tee -a FINAL_ROOT/FINAL_ROOT.build.log",
+         [FRONTEIRA_DN], ["atk-kernel/.lake/build/lib/lean/FINAL_ROOT/FronteiraDN.olean"], "NAO_EXECUTADO"),
         ("print_axioms", "Reverificar o arquivo e capturar #print axioms",
          "cd atk-kernel && lake env lean FINAL_ROOT/FINAL_ROOT.lean 2>&1 | tee -a FINAL_ROOT/FINAL_ROOT.build.log",
          ["atk-kernel/FINAL_ROOT/FINAL_ROOT.lean"], ["atk-kernel/FINAL_ROOT/FINAL_ROOT.build.log"], "NAO_EXECUTADO"),
@@ -1148,6 +1264,7 @@ def gen_index_json(M: dict) -> dict:
         "registro_atualizado": M["registro"]["atualizado"],
     }
     d["cadeias_que_fecham"] = M["fecham"]
+    d["frente_DN"] = M["dn"]
     d["parametros_divergentes"] = M["divergencias"]
     d["detalhe_por_campo"] = M["detalhe"]
     d["registro_completo"] = M["registro_completo"]
@@ -1263,7 +1380,8 @@ def gen_provenance_json(M: dict) -> dict:
     d = load_existing("FINAL_ROOT.provenance.json")
     fontes = []
     for nome, path in list(CHAIN.items()) + list(LAKE.items()) + [("registro", REGISTRO), ("convergencia", CONVERGENCIA),
-                                                                  ("auditoria_axiomas", AXIOM_TSV)]:
+                                                                  ("auditoria_axiomas", AXIOM_TSV), ("fronteira_dn", FRONTEIRA_DN),
+                                                                  ("dn_csv", DN_CSV)]:
         if not rp(path).exists():
             continue
         c = last_commit(path)
@@ -1344,6 +1462,59 @@ def src_tex(ref: dict | None) -> str:
         return "—"
     txt = f"{ref['repo'].split('/')[-1]}@{short(ref.get('commit'))}:{ref['path']}" + (f":{ref['linha']}" if ref.get("linha") else "")
     return href(ref.get("link"), txt).replace(tx(txt), txb(txt)) if ref.get("link") else txb(txt)
+
+
+def tex_dn(M: dict) -> str:
+    dn = M["dn"]
+    nm = dn.get("numerica") or {}
+    L = [r"\section{Fronteira de $D_N$ (campo \texttt{rh})}\label{sec:dn}",
+         "Módulo " + tt(dn["modulo"]) + " (alvo " + tt(dn["alvo_lake"]) + f", {dn['fecho_modulos']} módulos no fecho). "
+         r"O resíduo é o \lean{DN} do kernel, normalizado por \lean{ATK.GramExato}: "
+         r"$\|\chi\|^2=1$, $G_{11}=\int_0^\infty\{1/t\}^2dt=\log 2\pi-\gamma$, "
+         r"$D_1=1-(1-\gamma)^2/(\log 2\pi-\gamma)$. Nenhum resultado abaixo prova $D_N\to0$.",
+         "", r"\subsection*{Provas incondicionais e pontes (kernel)}",
+         r"{\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{3.6cm}>{\raggedright}p{3.8cm}>{\raggedright\arraybackslash}p{9.0cm}}",
+         r"\toprule nome (FINAL\_ROOT.FronteiraDN) & alvo no kernel & enunciado \\ \midrule \endhead"]
+    for d in dn["declaracoes"]:
+        alvo = d["alvo"] or ("(novo)" if d["novo"] else "—")
+        loc = href(d["link"], f"{(d['alvo_arquivo'] or '').split('/')[-1]}:{d['alvo_linha']}") if d.get("alvo_arquivo") else ""
+        L.append(f"{tt(d['nome'].split('.')[-1])} & {tt(alvo)} {loc} & {tt((d['alvo_assinatura'] or '')[:330])} \\\\")
+    L += [r"\bottomrule\end{longtable}}", ""]
+    if nm and nm.get("tabela"):
+        L += [r"\subsection*{Números do repositório (\texttt{numerics/dn\_N1500\_prec45.csv})}",
+              tx(f"Gerados por {nm['gerador_original']}; recalculados aqui com {nm['precisao_de_trabalho_digitos']} dígitos. {nm['certificacao']}."),
+              "",
+              r"\begin{itemize}\setlength{\itemsep}{1pt}",
+              r"\item $D_1$: forma fechada " + tx(nm["D1_forma_fechada"]) + ", CSV " + tx(nm["D1_csv"]) + ", diferença " + tx(nm["D1_diferenca"]) + ".",
+              r"\item $G_{11}$ (pivô $s_1$): CSV " + tx(nm["G11_csv"]) + r" $=\log 2\pi-\gamma$ (diferença " + tx(nm["G11_diferenca"]) + ").",
+              r"\item $u_1^2=s_1(1-D_1)=$ " + tx(nm["u1_quadrado"]) + r" $=(1-\gamma)^2$ (diferença " + tx(nm["u1_diferenca"]) + ").",
+              r"\item Monotonia: " + str(nm["violacoes_de_monotonia"]) + f" violações em {nm['N_max']} passos; pivôs de Schur positivos: " + ("sim" if nm["pivos_positivos"] else "não") + " (mínimo " + tx(nm["pivo_schur_minimo"]) + ").",
+              r"\item $\sum_{N=2}^{" + str(nm["N_max"]) + r"} u_N^2/s_N = D_1-D_{" + str(nm["N_max"]) + "} =$ " + tx(nm["soma_u2_sobre_s_de_2_a_Nmax"]) + r"; alvo da soma infinita ($D_N\to0$): $D_1=$ " + tx(nm["alvo_soma_infinita_D1"]) + ".",
+              r"\item $D_{" + str(nm["N_max"]) + r"}\ln(N+2)=$ " + tx(nm["D_Nmax_ln_Nmax_mais_2"]) + r"; constante $2+\gamma-\ln 4\pi=$ " + tx(nm["constante_2_mais_gamma_menos_ln_4pi"]) + " (a prevista sob RH). Evidência, não prova.",
+              r"\end{itemize}", "",
+              r"{\scriptsize\begin{longtable}{rlllll}",
+              r"\toprule $N$ & $D_N$ & $T_N=1/D_N$ & $\Phi_N=\ln(D_1/D_N)$ & $1-D_N$ & $D_N\ln(N+2)$ \\ \midrule"]
+        for r in nm["tabela"]:
+            L.append(f"{r['N']} & {tx(r['D_N'])} & {tx(r['T_N'])} & {tx(r['Phi_N'])} & {tx(r['captura'])} & {tx(r['D_N_ln_N_mais_2'])} \\\\")
+        L += [r"\bottomrule\end{longtable}}", "",
+              r"\textbf{Escala diádica} $E_k=D_{2^k}$, $\beta_k=1-E_{k+1}/E_k$:", "",
+              r"{\scriptsize\begin{longtable}{rrllll}",
+              r"\toprule $k$ & $2^k$ & $E_k$ & $\beta_k$ & $(k+2)\beta_k$ & $\sum_{j<k}\beta_j$ \\ \midrule"]
+        for r in nm["diadica"]:
+            L.append(f"{r['k']} & {r['N']} & {tx(r['E_k'])} & {tx(r.get('beta_k', '—'))} & {tx(r.get('k_mais_2_vezes_beta', '—'))} & {tx(r['soma_beta_ate_k'])} \\\\")
+        mh, md = nm["minorante_harmonica_por_passo"], nm["minorante_diadica"]
+        L += [r"\bottomrule\end{longtable}}", "",
+              tx(f"Minorante harmônica por passo ({mh['hipotese']}): vale em {mh['vale_em']} de {mh['de']} passos; primeira falha em n = {mh['primeira_falha_n']}. "
+                 f"Minorante diádica: (k+2)β_k entre {md['minimo']} e {md['maximo']} para k ≤ {md['k_ate']}; {md['leitura']}."), ""]
+    if dn.get("correcoes_ao_texto_externo"):
+        L += [r"\subsection*{Correções ao texto externo colado na conversa}", r"\begin{itemize}\setlength{\itemsep}{1pt}"]
+        L += [r"\item " + txb(x) for x in dn["correcoes_ao_texto_externo"]]
+        L += [r"\end{itemize}"]
+    rb = dn.get("revisao_branch_research_delta_frontier")
+    if rb:
+        L += [r"\textbf{Revisão da branch} " + tt(rb["branch"]) + " (" + href(f"{GITHUB}/commit/{rb['commit']}", short(rb["commit"])) + "): " +
+              "ReciprocalFrontier.lean — " + tx(rb["ReciprocalFrontier.lean"]) + "; IndependentLossProducer.lean — " + tx(rb["IndependentLossProducer.lean"]) + ". " + tx(rb["relacao_com_este_pacote"]) + "."]
+    return "\n".join(L) + "\n"
 
 
 def gen_tex(M: dict) -> str:
@@ -1578,6 +1749,8 @@ Supor os campos \lean{rh}, \lean{beal} e \lean{pnp} é exatamente supor RH, Beal
 \section{Refutação}
 \lean{FINAL\_ROOT.vazio\_se\_refutado}: se \lean{¬ EnunciadosReais}, então \lean{IsEmpty (FinalRootReal H Y c f pr e)}. No kernel também: \lean{ATK.ClosedMathReal.sem\_lacunas\_se\_refutado}; \lean{ATK.FinalRoot.ns\_depende\_do\_modelo} e \lean{pnp\_depende\_do\_modelo} (os enunciados paramétricos são verdadeiros num modelo e falsos noutro); \lean{ATK.FinalRoot.rota\_contracao\_morta} (o piso logarítmico exclui a rota de contração $D_{2N}\le q\,D_N$ para RH).
 
+@@DN@@
+
 \section{Detalhe por campo: registros, premissas, fontes e commits}\label{sec:det}
 @@DETALHE@@
 
@@ -1662,6 +1835,9 @@ Axiomas permitidos: \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}. 
 \section{FINAL\_ROOT.lean (fonte integral)}\label{app:lean}
 @@PKGSRC@@
 
+\section{FronteiraDN.lean (fonte integral)}
+@@DNSRC@@
+
 \section{Leis registradas}
 Registros \texttt{FINAL\_ROOT/LAW-*.json}; enunciado do atlas \texttt{Audit/UNIVERSAL\_LAW\_ATLAS.json}. Estado de todas: \texttt{CONCEPTUAL\_NOT\_KERNEL\_VERIFIED}.
 
@@ -1733,6 +1909,8 @@ registro & enunciado & campo & escopo & fonte \\
         "@@NFORBC@@": str(len(M["forbidden_closure"])),
         "@@LEIS@@": "\n".join(leis_rows),
         "@@PKGSRC@@": lean_block(pkg_src),
+        "@@DN@@": tex_dn(M),
+        "@@DNSRC@@": lean_block(read(FRONTEIRA_DN)) if rp(FRONTEIRA_DN).exists() else "",
     }
     tex = lean_macros(tex)
     for k, v in rep.items():
@@ -1801,6 +1979,32 @@ def gen_md(M: dict) -> str:
         evs = "; ".join(f"`{e['teorema']}`" + (f" ([{e['arquivo']}:{e.get('linha') or ''}]({e['link']}))" if e.get("link") else "")
                         + (f" — {', '.join(e['axiomas'])}" if e.get("axiomas") else "") for e in f["evidencia_kernel"])
         L.append(f"| `{f['id']}` | {f.get('linha') or ''} | `{f['enunciado_lean']}` | {(f.get('referencia') or '—').replace('|', '/')[:160]} | {evs} |")
+    dn = M["dn"]
+    nm = dn.get("numerica") or {}
+    L += ["", "## Fronteira de D_N (campo rh)", "",
+          f"Módulo [`FronteiraDN.lean`](FronteiraDN.lean) (alvo `{dn['alvo_lake']}`). Normalização do kernel: D₁ = 1 − (1 − γ)²/(log 2π − γ). Nenhum resultado abaixo prova D_N → 0.", "",
+          "| nome | alvo no kernel | enunciado |", "|---|---|---|"]
+    for d in dn["declaracoes"]:
+        loc = f" ([{(d['alvo_arquivo'] or '').split('/')[-1]}:{d['alvo_linha']}]({d['link']}))" if d.get("link") else ""
+        L.append(f"| `{d['nome'].split('.')[-1]}` | `{d['alvo'] or ('(novo)' if d['novo'] else '—')}`{loc} | `{(d['alvo_assinatura'] or '').replace('|', '/')[:260]}` |")
+    if nm.get("tabela"):
+        L += ["", f"Números de `{nm['fonte']}` ({nm['gerador_original']}), recalculados com {nm['precisao_de_trabalho_digitos']} dígitos; {nm['certificacao']}.", "",
+              f"- D₁: forma fechada {nm['D1_forma_fechada']} · CSV {nm['D1_csv']} · diferença {nm['D1_diferenca']}",
+              f"- G₁₁ = s₁ = {nm['G11_csv']} = log 2π − γ (diferença {nm['G11_diferenca']}); u₁² = {nm['u1_quadrado']} = (1 − γ)²",
+              f"- Monotonia: {nm['violacoes_de_monotonia']} violações; pivôs de Schur positivos (mínimo {nm['pivo_schur_minimo']})",
+              f"- ∑_{{N=2}}^{{{nm['N_max']}}} u_N²/s_N = {nm['soma_u2_sobre_s_de_2_a_Nmax']}; alvo (D_N → 0): D₁ = {nm['alvo_soma_infinita_D1']}",
+              f"- D_{nm['N_max']}·ln(N+2) = {nm['D_Nmax_ln_Nmax_mais_2']}; 2 + γ − ln 4π = {nm['constante_2_mais_gamma_menos_ln_4pi']} (evidência, não prova)", "",
+              "| N | D_N | T_N | Φ_N | 1 − D_N | D_N ln(N+2) |", "|---|---|---|---|---|---|"]
+        for r in nm["tabela"]:
+            L.append(f"| {r['N']} | {r['D_N']} | {r['T_N']} | {r['Phi_N']} | {r['captura']} | {r['D_N_ln_N_mais_2']} |")
+        L += ["", "| k | 2^k | E_k | β_k | (k+2)β_k | ∑_{j<k} β_j |", "|---|---|---|---|---|---|"]
+        for r in nm["diadica"]:
+            L.append(f"| {r['k']} | {r['N']} | {r['E_k']} | {r.get('beta_k', '—')} | {r.get('k_mais_2_vezes_beta', '—')} | {r['soma_beta_ate_k']} |")
+        mh, md = nm["minorante_harmonica_por_passo"], nm["minorante_diadica"]
+        L += ["", f"- Minorante harmônica por passo: vale em {mh['vale_em']} de {mh['de']} passos; primeira falha em n = {mh['primeira_falha_n']}.",
+              f"- Minorante diádica: (k+2)β_k ∈ [{md['minimo']}, {md['maximo']}] para k ≤ {md['k_ate']}; {md['leitura']}."]
+    if dn.get("correcoes_ao_texto_externo"):
+        L += ["", "Correções ao texto externo:", ""] + [f"- {x}" for x in dn["correcoes_ao_texto_externo"]]
     L += ["", "## Divergências de parâmetro (correção exata proposta, não aplicada)", ""]
     for dv in M["divergencias"]:
         if dv["tipo"] == "MAPEAMENTO_CAMPO_OBRIGACAO":
@@ -1961,7 +2165,7 @@ def cmd_pdf() -> int:
 def sha256_targets() -> list[str]:
     pkg = sorted(str(p.relative_to(REPO)).replace(os.sep, "/") for p in PKG.iterdir()
                  if p.is_file() and p.name != "FINAL_ROOT.sha256" and not p.name.startswith("."))
-    srcs = [p for p in list(CHAIN.values()) + list(LAKE.values()) if p not in pkg]
+    srcs = [p for p in list(CHAIN.values()) + list(LAKE.values()) + [DN_CSV] if p not in pkg]
     return pkg + srcs
 
 
@@ -2014,6 +2218,12 @@ def cmd_check() -> int:
         print("FALHA   nomes citados fora do fecho de imports de FINAL_ROOT.lean:", ", ".join(M["fora_do_fecho"]))
     else:
         print("OK      todos os nomes citados estão no fecho de imports")
+    dn = M["dn"]
+    if dn.get("nomes_nao_encontrados") or dn.get("nomes_fora_do_fecho") or dn.get("tokens_proibidos"):
+        ok = False
+        print("FALHA   FronteiraDN.lean:", dn.get("nomes_nao_encontrados"), dn.get("nomes_fora_do_fecho"), dn.get("tokens_proibidos"))
+    else:
+        print("OK      FronteiraDN.lean: nomes existem, estão no fecho de imports, sem tokens proibidos")
     missing = [cd["nome"] for cd in M["chain_decls"] if not cd["encontrado"]]
     if missing:
         ok = False

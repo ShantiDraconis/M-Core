@@ -305,6 +305,112 @@ Supor os campos \texttt{rh}, \texttt{beal} e \texttt{pnp} é exatamente supor RH
 \section{Refutação}
 \texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}vazio\_\allowbreak{}se\_\allowbreak{}refutado}: se \texttt{¬ Enunciados\allowbreak{}Reais}, então \texttt{Is\allowbreak{}Empty (Final\allowbreak{}Root\allowbreak{}Real H Y c f pr e)}. No kernel também: \texttt{ATK.\allowbreak{}Closed\allowbreak{}Math\allowbreak{}Real.\allowbreak{}sem\_\allowbreak{}lacunas\_\allowbreak{}se\_\allowbreak{}refutado}; \texttt{ATK.\allowbreak{}Final\allowbreak{}Root.\allowbreak{}ns\_\allowbreak{}depende\_\allowbreak{}do\_\allowbreak{}modelo} e \texttt{pnp\_\allowbreak{}depende\_\allowbreak{}do\_\allowbreak{}modelo} (os enunciados paramétricos são verdadeiros num modelo e falsos noutro); \texttt{ATK.\allowbreak{}Final\allowbreak{}Root.\allowbreak{}rota\_\allowbreak{}contracao\_\allowbreak{}morta} (o piso logarítmico exclui a rota de contração $D_{2N}\le q\,D_N$ para RH).
 
+\section{Fronteira de $D_N$ (campo \texttt{rh})}\label{sec:dn}
+Módulo \texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}Fronteira\allowbreak{}DN} (alvo \texttt{FINAL\_\allowbreak{}ROOT\_\allowbreak{}DN}, 41 módulos no fecho). O resíduo é o \lean{DN} do kernel, normalizado por \lean{ATK.GramExato}: $\|\chi\|^2=1$, $G_{11}=\int_0^\infty\{1/t\}^2dt=\log 2\pi-\gamma$, $D_1=1-(1-\gamma)^2/(\log 2\pi-\gamma)$. Nenhum resultado abaixo prova $D_N\to0$.
+
+\subsection*{Provas incondicionais e pontes (kernel)}
+{\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{3.6cm}>{\raggedright}p{3.8cm}>{\raggedright\arraybackslash}p{9.0cm}}
+\toprule nome (FINAL\_ROOT.FronteiraDN) & alvo no kernel & enunciado \\ \midrule \endhead
+\texttt{integral\_\allowbreak{}fr\_\allowbreak{}sq\_\allowbreak{}0\_\allowbreak{}1} & \texttt{ATK.\allowbreak{}Gram\allowbreak{}Exato.\allowbreak{}integral\_\allowbreak{}Ioc\_\allowbreak{}fr\_\allowbreak{}sq} \href{https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean\#L151}{GramExato.lean:151} & \texttt{theorem integral\_\allowbreak{}Ioc\_\allowbreak{}fr\_\allowbreak{}sq : ∫ x in Ioc (0 : ℝ) 1, fr x \textasciicircum{} 2 = Real.\allowbreak{}log (2 * π) - euler\allowbreak{}Mascheroni\allowbreak{}Constant - 1} \\
+\texttt{integral\_\allowbreak{}fr\_\allowbreak{}sq\_\allowbreak{}0\_\allowbreak{}inf} & \texttt{ATK.\allowbreak{}Gram\allowbreak{}Exato.\allowbreak{}integral\_\allowbreak{}Ioi\_\allowbreak{}zero\_\allowbreak{}fr\_\allowbreak{}sq} \href{https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean\#L194}{GramExato.lean:194} & \texttt{theorem integral\_\allowbreak{}Ioi\_\allowbreak{}zero\_\allowbreak{}fr\_\allowbreak{}sq : ∫ t in Ioi (0 : ℝ), fr t \textasciicircum{} 2 = Real.\allowbreak{}log (2 * π) - euler\allowbreak{}Mascheroni\allowbreak{}Constant} \\
+\texttt{log\_\allowbreak{}dois\_\allowbreak{}pi\_\allowbreak{}menos\_\allowbreak{}gamma\_\allowbreak{}pos} & \texttt{ATK.\allowbreak{}Gram\allowbreak{}Exato.\allowbreak{}log\_\allowbreak{}two\_\allowbreak{}pi\_\allowbreak{}sub\_\allowbreak{}gamma\_\allowbreak{}pos} \href{https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean\#L212}{GramExato.lean:212} & \texttt{theorem log\_\allowbreak{}two\_\allowbreak{}pi\_\allowbreak{}sub\_\allowbreak{}gamma\_\allowbreak{}pos : 0 < Real.\allowbreak{}log (2 * π) - euler\allowbreak{}Mascheroni\allowbreak{}Constant} \\
+\texttt{D\_\allowbreak{}um} & \texttt{ATK.\allowbreak{}Gram\allowbreak{}Exato.\allowbreak{}DN\_\allowbreak{}um} \href{https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean\#L224}{GramExato.lean:224} & \texttt{theorem DN\_\allowbreak{}um : DN 1 = 1 - (1 - euler\allowbreak{}Mascheroni\allowbreak{}Constant) \textasciicircum{} 2 / (Real.\allowbreak{}log (2 * π) - euler\allowbreak{}Mascheroni\allowbreak{}Constant)} \\
+\texttt{limiar\_\allowbreak{}reciproco} & \texttt{ATK.\allowbreak{}Zero\allowbreak{}Infinity\allowbreak{}Duality.\allowbreak{}reciprocal\_\allowbreak{}threshold} \href{https://github.com/ShantiDraconis/M-Core/blob/0877890f430729d41e841e63d42b4f37bc20905e/atk-kernel/ATK/ZeroInfinityDuality.lean\#L5}{ZeroInfinityDuality.lean:5} & \texttt{theorem reciprocal\_\allowbreak{}threshold (d M : ℝ) (hd : 0 < d) (h\allowbreak{}M : 0 < M) : d < 1 / M ↔ M < 1 / d} \\
+\texttt{dualidade\_\allowbreak{}zero\_\allowbreak{}infinito} & \texttt{ATK.\allowbreak{}Zero\allowbreak{}Infinity\allowbreak{}Duality.\allowbreak{}bilateral} \href{https://github.com/ShantiDraconis/M-Core/blob/0877890f430729d41e841e63d42b4f37bc20905e/atk-kernel/ATK/ZeroInfinityDuality.lean\#L9}{ZeroInfinityDuality.lean:9} & \texttt{theorem bilateral (D : ℕ → ℝ) (h\allowbreak{}D : ∀ n, 0 < D n) : (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, D n < ε) ↔ (∀ M : ℝ, 0 < M → ∃ N : ℕ, ∀ n ≥ N, M < 1 / D n)} \\
+\texttt{coexistencia} & \texttt{ATK.\allowbreak{}Zero\allowbreak{}Infinity\allowbreak{}Duality.\allowbreak{}coexistence} \href{https://github.com/ShantiDraconis/M-Core/blob/0877890f430729d41e841e63d42b4f37bc20905e/atk-kernel/ATK/ZeroInfinityDuality.lean\#L25}{ZeroInfinityDuality.lean:25} & \texttt{theorem coexistence (x : ℝ) (hx : 0 ≤ x) : x / (1 + x) + 1 / (1 + x) = 1} \\
+\texttt{incremento\_\allowbreak{}inverso} & \texttt{(novo)}  & \texttt{theorem incremento\_\allowbreak{}inverso (D : ℕ → ℝ) (n : ℕ) (h0 : D n ≠ 0) (h1 : D (n + 1) ≠ 0) : 1 / D (n + 1) - 1 / D n = (D n - D (n + 1)) / (D n * D (n + 1))} \\
+\texttt{telescopia\_\allowbreak{}inversa} & \texttt{(novo)}  & \texttt{theorem telescopia\_\allowbreak{}inversa (D : ℕ → ℝ) (h\allowbreak{}D : ∀ n, D n ≠ 0) (N : ℕ) : 1 / D N = 1 / D 0 + ∑ n ∈ Finset.\allowbreak{}range N, (D n - D (n + 1)) / (D n * D (n + 1))} \\
+\texttt{perda\_\allowbreak{}passo} & \texttt{ATK.\allowbreak{}Discrete\allowbreak{}Loss.\allowbreak{}step} \href{https://github.com/ShantiDraconis/M-Core/blob/2cc37ae8740190908b856bf4b032780e37f26422/atk-kernel/ATK/DiscreteLoss.lean\#L4}{DiscreteLoss.lean:4} & \texttt{theorem step (d e : ℝ) (hd : d ≠ 0) : e = d*(1-loss d e)} \\
+\texttt{reconstrucao\_\allowbreak{}multiplicativa} & \texttt{ATK.\allowbreak{}Discrete\allowbreak{}Loss.\allowbreak{}product\_\allowbreak{}reconstruction} \href{https://github.com/ShantiDraconis/M-Core/blob/2cc37ae8740190908b856bf4b032780e37f26422/atk-kernel/ATK/DiscreteLoss.lean\#L7}{DiscreteLoss.lean:7} & \texttt{theorem product\_\allowbreak{}reconstruction (D : ℕ → ℝ) (hp : ∀ n, D n ≠ 0) (N : ℕ) : D N = D 0 * ∏ n ∈ Finset.\allowbreak{}range N, (1-loss (D n) (D (n+1)))} \\
+\texttt{perda\_\allowbreak{}log\_\allowbreak{}inferior} & \texttt{ATK.\allowbreak{}Logarithmic\allowbreak{}Loss.\allowbreak{}lower} \href{https://github.com/ShantiDraconis/M-Core/blob/44e2fe1b577cb02701b012ba2d766ead4ae8410d/atk-kernel/ATK/LogarithmicLoss.lean\#L3}{LogarithmicLoss.lean:3} & \texttt{theorem lower (d e : ℝ) (he : 0 < e) (hed : e ≤ d) : 1 - e/d ≤ Real.\allowbreak{}log (d/e)} \\
+\texttt{perda\_\allowbreak{}log\_\allowbreak{}superior} & \texttt{ATK.\allowbreak{}Logarithmic\allowbreak{}Loss.\allowbreak{}upper} \href{https://github.com/ShantiDraconis/M-Core/blob/44e2fe1b577cb02701b012ba2d766ead4ae8410d/atk-kernel/ATK/LogarithmicLoss.lean\#L10}{LogarithmicLoss.lean:10} & \texttt{theorem upper (d e : ℝ) (he : 0 < e) (hed : e ≤ d) : Real.\allowbreak{}log (d/e) ≤ d/e - 1} \\
+\texttt{telescopia\_\allowbreak{}log} & \texttt{ATK.\allowbreak{}Logarithmic\allowbreak{}Loss.\allowbreak{}telescoping} \href{https://github.com/ShantiDraconis/M-Core/blob/44e2fe1b577cb02701b012ba2d766ead4ae8410d/atk-kernel/ATK/LogarithmicLoss.lean\#L13}{LogarithmicLoss.lean:13} & \texttt{theorem telescoping (D : ℕ → ℝ) (hp : ∀ n, 0 < D n) (N : ℕ) : (∑ n ∈ Finset.\allowbreak{}range N, Real.\allowbreak{}log (D n / D (n+1))) = Real.\allowbreak{}log (D 0 / D N)} \\
+\texttt{dissipacao\_\allowbreak{}simetrica\_\allowbreak{}inferior} & \texttt{ATK.\allowbreak{}Symmetric\allowbreak{}Dissipation.\allowbreak{}lower} \href{https://github.com/ShantiDraconis/M-Core/blob/eabeb73690ca8e2ae5ec6c81dff48e3a5ac7022f/atk-kernel/ATK/SymmetricDissipation.lean\#L3}{SymmetricDissipation.lean:3} & \texttt{theorem lower (d e : ℝ) (he : 0 < e) (h : e ≤ d) : (d-e)/d ≤ 2*(d-e)/(d+e)} \\
+\texttt{dissipacao\_\allowbreak{}simetrica\_\allowbreak{}superior} & \texttt{ATK.\allowbreak{}Symmetric\allowbreak{}Dissipation.\allowbreak{}upper} \href{https://github.com/ShantiDraconis/M-Core/blob/eabeb73690ca8e2ae5ec6c81dff48e3a5ac7022f/atk-kernel/ATK/SymmetricDissipation.lean\#L8}{SymmetricDissipation.lean:8} & \texttt{theorem upper (d e : ℝ) (he : 0 < e) (h : e ≤ d) : 2*(d-e)/(d+e) ≤ (d-e)/e} \\
+\texttt{dissipacao\_\allowbreak{}simetrica\_\allowbreak{}reconstrucao} & \texttt{ATK.\allowbreak{}Symmetric\allowbreak{}Dissipation.\allowbreak{}reconstruction} \href{https://github.com/ShantiDraconis/M-Core/blob/eabeb73690ca8e2ae5ec6c81dff48e3a5ac7022f/atk-kernel/ATK/SymmetricDissipation.lean\#L12}{SymmetricDissipation.lean:12} & \texttt{theorem reconstruction (d e : ℝ) (he : 0 < e) (h : e ≤ d) : e * (2 + 2*(d-e)/(d+e)) = d * (2 - 2*(d-e)/(d+e))} \\
+\texttt{captura\_\allowbreak{}quadratica} & \texttt{ATK.\allowbreak{}RHCapture\allowbreak{}Algebra.\allowbreak{}quadratic\_\allowbreak{}capture} \href{https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHCaptureAlgebra.lean\#L6}{RHCaptureAlgebra.lean:6} & \texttt{theorem quadratic\_\allowbreak{}capture (d b s y : ℝ) (hs : 0 < s) : d - b\textasciicircum{}2 / s ≤ d - 2*b*y + s*y\textasciicircum{}2} \\
+\texttt{captura\_\allowbreak{}quadratica\_\allowbreak{}atingida} & \texttt{ATK.\allowbreak{}RHCapture\allowbreak{}Algebra.\allowbreak{}quadratic\_\allowbreak{}capture\_\allowbreak{}attained} \href{https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHCaptureAlgebra.lean\#L14}{RHCaptureAlgebra.lean:14} & \texttt{theorem quadratic\_\allowbreak{}capture\_\allowbreak{}attained (d b s : ℝ) (hs : 0 < s) : d - 2*b*(b/s) + s*(b/s)\textasciicircum{}2 = d - b\textasciicircum{}2/s} \\
+\texttt{captura\_\allowbreak{}relativa\_\allowbreak{}passo} & \texttt{ATK.\allowbreak{}RHCapture\allowbreak{}Algebra.\allowbreak{}relative\_\allowbreak{}capture\_\allowbreak{}step} \href{https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHCaptureAlgebra.lean\#L19}{RHCaptureAlgebra.lean:19} & \texttt{theorem relative\_\allowbreak{}capture\_\allowbreak{}step (d a : ℝ) (hd : 0 ≤ d) : d * (1-a) ≤ d * Real.\allowbreak{}exp (-a)} \\
+\texttt{captura\_\allowbreak{}finita} & \texttt{ATK.\allowbreak{}RHCapture\allowbreak{}Algebra.\allowbreak{}finite\_\allowbreak{}capture\_\allowbreak{}bound} \href{https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHCaptureAlgebra.lean\#L26}{RHCaptureAlgebra.lean:26} & \texttt{theorem finite\_\allowbreak{}capture\_\allowbreak{}bound (d a : ℕ → ℝ) (hd : ∀ n, 0 ≤ d n) (hstep : ∀ n, d (n+1) = d n * (1-a n)) (n : ℕ) : d n ≤ d 0 * Real.\allowbreak{}exp (- ∑ k ∈ Finset.\allowbreak{}range n, a k)} \\
+\texttt{cauda} & \texttt{ATK.\allowbreak{}Gram\allowbreak{}Exato.\allowbreak{}cauda} \href{https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean\#L266}{GramExato.lean:266} & \texttt{theorem cauda (N : ℕ) : Has\allowbreak{}Sum (fun k => DN (N + k) - DN (N + k + 1)) (DN N - ATK.\allowbreak{}DInfinito.\allowbreak{}d\allowbreak{}Inf)} \\
+\texttt{D\_\allowbreak{}infinito\_\allowbreak{}eq} & \texttt{ATK.\allowbreak{}Gram\allowbreak{}Exato.\allowbreak{}d\allowbreak{}Inf\_\allowbreak{}eq} \href{https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean\#L281}{GramExato.lean:281} & \texttt{theorem d\allowbreak{}Inf\_\allowbreak{}eq (N : ℕ) : ATK.\allowbreak{}DInfinito.\allowbreak{}d\allowbreak{}Inf = DN N - ∑' k, (DN (N + k) - DN (N + k + 1))} \\
+\texttt{tende\_\allowbreak{}zero\_\allowbreak{}iff\_\allowbreak{}ganho} & \texttt{ATK.\allowbreak{}Gram\allowbreak{}Exato.\allowbreak{}tende\_\allowbreak{}zero\_\allowbreak{}iff\_\allowbreak{}ganho} \href{https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean\#L286}{GramExato.lean:286} & \texttt{theorem tende\_\allowbreak{}zero\_\allowbreak{}iff\_\allowbreak{}ganho (D : ℕ → ℝ) (h\allowbreak{}D : Antitone D) (h0 : ∀ N, 0 ≤ D N) : Tendsto D at\allowbreak{}Top (𝓝 0) ↔ ∀ ε > 0, ∃ δ > 0, ∀ N, ε ≤ D N → ∃ M > N, D M ≤ D N - δ} \\
+\texttt{ganho\_\allowbreak{}estrito\_\allowbreak{}nao\_\allowbreak{}basta} & \texttt{ATK.\allowbreak{}Gram\allowbreak{}Exato.\allowbreak{}ganho\_\allowbreak{}estrito\_\allowbreak{}nao\_\allowbreak{}basta} \href{https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean\#L322}{GramExato.lean:322} & \texttt{theorem ganho\_\allowbreak{}estrito\_\allowbreak{}nao\_\allowbreak{}basta : let D : ℕ → ℝ} \\
+\texttt{Ganho\allowbreak{}Limiar} & \texttt{ATK.\allowbreak{}RHThreshold\allowbreak{}Gain.\allowbreak{}Threshold\allowbreak{}Gain} \href{https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHThresholdGain.lean\#L7}{RHThresholdGain.lean:7} & \texttt{def Threshold\allowbreak{}Gain : Prop} \\
+\texttt{ganho\_\allowbreak{}iff\_\allowbreak{}zero} & \texttt{ATK.\allowbreak{}RHThreshold\allowbreak{}Gain.\allowbreak{}gain\_\allowbreak{}iff\_\allowbreak{}zero} \href{https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHThresholdGain.lean\#L10}{RHThresholdGain.lean:10} & \texttt{theorem gain\_\allowbreak{}iff\_\allowbreak{}zero : Threshold\allowbreak{}Gain ↔ Tendsto DN at\allowbreak{}Top (𝓝 0)} \\
+\texttt{rh\_\allowbreak{}de\_\allowbreak{}ganho} & \texttt{ATK.\allowbreak{}RHThreshold\allowbreak{}Gain.\allowbreak{}rh\_\allowbreak{}of\_\allowbreak{}gain} \href{https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHThresholdGain.lean\#L13}{RHThresholdGain.lean:13} & \texttt{theorem rh\_\allowbreak{}of\_\allowbreak{}gain (h : Threshold\allowbreak{}Gain) : Riemann\allowbreak{}Hypothesis} \\
+\texttt{ganho\_\allowbreak{}iff\_\allowbreak{}dissipacao} & \texttt{ATK.\allowbreak{}RHThreshold\allowbreak{}Gain.\allowbreak{}gain\_\allowbreak{}iff\_\allowbreak{}dissipation} \href{https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHThresholdGain.lean\#L17}{RHThresholdGain.lean:17} & \texttt{theorem gain\_\allowbreak{}iff\_\allowbreak{}dissipation : Threshold\allowbreak{}Gain ↔ Has\allowbreak{}Sum (fun n => DN n - DN (n+1)) (DN 0)} \\
+\texttt{tende\_\allowbreak{}zero\_\allowbreak{}de\_\allowbreak{}captura\_\allowbreak{}divergente} & \texttt{ATK.\allowbreak{}RHCapture\allowbreak{}Asymptotic.\allowbreak{}tendsto\_\allowbreak{}of\_\allowbreak{}divergent\_\allowbreak{}capture} \href{https://github.com/ShantiDraconis/M-Core/blob/5840816b873b179c074c4f2578a4f00bcabca19b/atk-kernel/ATK/RHCaptureAsymptotic.lean\#L9}{RHCaptureAsymptotic.lean:9} & \texttt{theorem tendsto\_\allowbreak{}of\_\allowbreak{}divergent\_\allowbreak{}capture (d a : ℕ → ℝ) (hd : ∀ n, 0 ≤ d n) (hstep : ∀ n, d (n+1) = d n * (1-a n)) (hdiv : Tendsto (fun n : ℕ => ∑ k ∈ Finset.\allowbreak{}range n, a k) at\allowbreak{}Top at\allowbreak{}Top) : Tendsto d at\allowbreak{}Top (𝓝 0)} \\
+\texttt{passo\_\allowbreak{}relativo\_\allowbreak{}concreto} & \texttt{ATK.\allowbreak{}RHCapture\allowbreak{}Asymptotic.\allowbreak{}concrete\_\allowbreak{}relative\_\allowbreak{}step} \href{https://github.com/ShantiDraconis/M-Core/blob/5840816b873b179c074c4f2578a4f00bcabca19b/atk-kernel/ATK/RHCaptureAsymptotic.lean\#L23}{RHCaptureAsymptotic.lean:23} & \texttt{theorem concrete\_\allowbreak{}relative\_\allowbreak{}step (N : ℕ → ℕ) (hpos : ∀ j, 0 < ATK.\allowbreak{}Conditional.\allowbreak{}Riemann.\allowbreak{}DN (N j)) (j : ℕ) : ATK.\allowbreak{}Conditional.\allowbreak{}Riemann.\allowbreak{}DN (N (j+1)) = ATK.\allowbreak{}Conditional.\allowbreak{}Riemann.\allowbreak{}DN (N j) * (1 - (ATK.\allowbreak{}Conditional.\allowbreak{}Riemann.\allowbreak{}DN (N j) - ATK.\allowbreak{}Conditional.\allowbreak{}Riemann.\allowbreak{}DN (N (j+1))) / ATK.\allowbreak{}Conditional.\allowbreak{}Riemann.\allowbreak{}DN (N j))} \\
+\texttt{contracao\_\allowbreak{}impossivel} & \texttt{ATK.\allowbreak{}Contracao\allowbreak{}DN.\allowbreak{}contracao\_\allowbreak{}impossivel} \href{https://github.com/ShantiDraconis/M-Core/blob/bbfd32b16d12d328c6ba6429cbca461f6a254756/atk-kernel/ATK/ContracaoDN.lean\#L118}{ContracaoDN.lean:118} & \texttt{theorem contracao\_\allowbreak{}impossivel (h : Piso\allowbreak{}Log) : ¬ ∃ q : ℝ, 0 ≤ q ∧ q < 1 ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, DN (2 * N) ≤ q * DN N} \\
+\texttt{amostra\_\allowbreak{}finita\_\allowbreak{}nao\_\allowbreak{}decide} & \texttt{ATK.\allowbreak{}Contracao\allowbreak{}DN.\allowbreak{}amostra\_\allowbreak{}finita\_\allowbreak{}nao\_\allowbreak{}decide} \href{https://github.com/ShantiDraconis/M-Core/blob/bbfd32b16d12d328c6ba6429cbca461f6a254756/atk-kernel/ATK/ContracaoDN.lean\#L126}{ContracaoDN.lean:126} & \texttt{theorem amostra\_\allowbreak{}finita\_\allowbreak{}nao\_\allowbreak{}decide (d : ℕ → ℝ) (N : ℕ) (hd : ∀ m n, m ≤ n → n ≤ N → d n ≤ d m) (hpos : 0 < d N) : (∃ f : ℕ → ℝ, Antitone f ∧ (∀ n, 0 ≤ f n) ∧ (∀ n ≤ N, f n = d n) ∧ Tendsto f at\allowbreak{}Top (𝓝 0)) ∧ (∃ g : ℕ → ℝ, Antitone g ∧ (∀ n, 0 ≤ g n) ∧ (∀ n ≤ N, g n = d n) ∧ Tendsto g at\allowbreak{}Top (𝓝 (d N)))} \\
+\texttt{rh\_\allowbreak{}de\_\allowbreak{}inf\_\allowbreak{}zero} & \texttt{ATK.\allowbreak{}Baez\allowbreak{}Duarte\allowbreak{}Bridge.\allowbreak{}riemann\_\allowbreak{}of\_\allowbreak{}i\allowbreak{}Inf\_\allowbreak{}zero} \href{https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean\#L374}{BaezDuarteBridge.lean:374} & \texttt{theorem riemann\_\allowbreak{}of\_\allowbreak{}i\allowbreak{}Inf\_\allowbreak{}zero (h : ⨅ N, DN N = 0) : Riemann\allowbreak{}Hypothesis} \\
+\texttt{rh\_\allowbreak{}de\_\allowbreak{}cota\_\allowbreak{}log} & \texttt{ATK.\allowbreak{}Baez\allowbreak{}Duarte\allowbreak{}Bridge.\allowbreak{}riemann\_\allowbreak{}of\_\allowbreak{}uniform\allowbreak{}Log\allowbreak{}Bound} \href{https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean\#L384}{BaezDuarteBridge.lean:384} & \texttt{theorem riemann\_\allowbreak{}of\_\allowbreak{}uniform\allowbreak{}Log\allowbreak{}Bound (h : Uniform\allowbreak{}Log\allowbreak{}Bound) : Riemann\allowbreak{}Hypothesis} \\
+\texttt{rh\_\allowbreak{}de\_\allowbreak{}perda\_\allowbreak{}relativa\_\allowbreak{}ilimitada} & \texttt{ATK.\allowbreak{}Baez\allowbreak{}Duarte\allowbreak{}Bridge.\allowbreak{}riemann\_\allowbreak{}of\_\allowbreak{}unbounded\_\allowbreak{}relative\_\allowbreak{}loss} \href{https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean\#L389}{BaezDuarteBridge.lean:389} & \texttt{theorem riemann\_\allowbreak{}of\_\allowbreak{}unbounded\_\allowbreak{}relative\_\allowbreak{}loss (h : ∀ B : ℝ, ∃ N : ℕ, B < ∑ n ∈ Finset.\allowbreak{}range N, (1 - DN (n+1) / DN n)) : Riemann\allowbreak{}Hypothesis} \\
+\texttt{rh\_\allowbreak{}de\_\allowbreak{}contracao} & \texttt{ATK.\allowbreak{}Contracao\allowbreak{}DN.\allowbreak{}riemann\_\allowbreak{}de\_\allowbreak{}contracao} \href{https://github.com/ShantiDraconis/M-Core/blob/bbfd32b16d12d328c6ba6429cbca461f6a254756/atk-kernel/ATK/ContracaoDN.lean\#L56}{ContracaoDN.lean:56} & \texttt{theorem riemann\_\allowbreak{}de\_\allowbreak{}contracao \{q : ℝ\} (hq0 : 0 ≤ q) (hq1 : q < 1) \{N₀ : ℕ\} (hc : ∀ N ≥ N₀, DN (2 * N) ≤ q * DN N) : Riemann\allowbreak{}Hypothesis} \\
+\texttt{tende\_\allowbreak{}zero\_\allowbreak{}iff\_\allowbreak{}D\_\allowbreak{}infinito} & \texttt{ATK.\allowbreak{}DInfinito.\allowbreak{}d\allowbreak{}Inf\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}iff} \href{https://github.com/ShantiDraconis/M-Core/blob/72892011d9881c508dc51fcfe9676c7bacdcc044/atk-kernel/ATK/DInfinito.lean\#L36}{DInfinito.lean:36} & \texttt{theorem d\allowbreak{}Inf\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}iff : Tendsto DN at\allowbreak{}Top (𝓝 0) ↔ d\allowbreak{}Inf = 0} \\
+\texttt{rh\_\allowbreak{}de\_\allowbreak{}D\_\allowbreak{}infinito} & \texttt{ATK.\allowbreak{}DInfinito.\allowbreak{}rh\_\allowbreak{}of\_\allowbreak{}d\allowbreak{}Inf\_\allowbreak{}eq\_\allowbreak{}zero} \href{https://github.com/ShantiDraconis/M-Core/blob/72892011d9881c508dc51fcfe9676c7bacdcc044/atk-kernel/ATK/DInfinito.lean\#L50}{DInfinito.lean:50} & \texttt{theorem rh\_\allowbreak{}of\_\allowbreak{}d\allowbreak{}Inf\_\allowbreak{}eq\_\allowbreak{}zero (h : d\allowbreak{}Inf = 0) : Riemann\allowbreak{}Hypothesis} \\
+\bottomrule\end{longtable}}
+
+\subsection*{Números do repositório (\texttt{numerics/dn\_N1500\_prec45.csv})}
+Gerados por atk-kernel/numerics/run\_dn.py (nb\_gram.residuals; Decimal, 45 dígitos); recalculados aqui com 50 dígitos. ponto flutuante de alta precisão; sem intervalo certificado; não decide o limite (ATK.ContracaoDN.amostra\_finita\_nao\_decide).
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $D_1$: forma fechada 0.858212051395510884669960242956, CSV 0.858212051395510884669960242956, diferença 2.24e-47.
+\item $G_{11}$ (pivô $s_1$): CSV 1.260661401507812622954147 $=\log 2\pi-\gamma$ (diferença 1.13e-44).
+\item $u_1^2=s_1(1-D_1)=$ 0.178746594004652953105352 $=(1-\gamma)^2$ (diferença 1.64e-45).
+\item Monotonia: 0 violações em 1500 passos; pivôs de Schur positivos: sim (mínimo 1.791584196e-6).
+\item $\sum_{N=2}^{1500} u_N^2/s_N = D_1-D_{1500} =$ 0.85196792691011545596; alvo da soma infinita ($D_N\to0$): $D_1=$ 0.85821205139551088467.
+\item $D_{1500}\ln(N+2)=$ 0.04567297844; constante $2+\gamma-\ln 4\pi=$ 0.0461914179322421 (a prevista sob RH). Evidência, não prova.
+\end{itemize}
+
+{\scriptsize\begin{longtable}{rlllll}
+\toprule $N$ & $D_N$ & $T_N=1/D_N$ & $\Phi_N=\ln(D_1/D_N)$ & $1-D_N$ & $D_N\ln(N+2)$ \\ \midrule
+1 & 0.85821205139551088467 & 1.16521318755 & 0.0 & 0.141787948604 & 0.9428423059 \\
+2 & 0.28996457374220273181 & 3.44869715322 & 1.08509245909 & 0.710035426258 & 0.4019762535 \\
+3 & 0.093837228496983291904 & 10.6567512278 & 2.21328954554 & 0.906162771503 & 0.1510251931 \\
+4 & 0.065128868659900249571 & 15.354174279 & 2.57848331318 & 0.93487113134 & 0.1166952671 \\
+8 & 0.024161421585896685023 & 41.38829317 & 3.57009400329 & 0.975838578414 & 0.05563372917 \\
+16 & 0.017894023476969435099 & 55.8845807533 & 3.87038444197 & 0.982105976523 & 0.05172038009 \\
+32 & 0.014051943699529859836 & 71.1645322087 & 4.11209048729 & 0.9859480563 & 0.04955221956 \\
+64 & 0.011376040299673658147 & 87.9040486547 & 4.32334179953 & 0.9886239597 & 0.04766168119 \\
+128 & 0.00965854927811190991 & 103.535217475 & 4.4870077564 & 0.990341450722 & 0.04701332135 \\
+256 & 0.0082337162772610214416 & 121.451840982 & 4.64661374981 & 0.991766283723 & 0.04572149372 \\
+512 & 0.0073865078303601267591 & 135.381972505 & 4.75519614523 & 0.99261349217 & 0.04610823103 \\
+1024 & 0.0065287204961047881373 & 153.169369189 & 4.87864023342 & 0.993471279504 & 0.04526638102 \\
+1500 & 0.0062441244853954287071 & 160.150554708 & 4.92321027584 & 0.993755875515 & 0.04567297844 \\
+\bottomrule\end{longtable}}
+
+\textbf{Escala diádica} $E_k=D_{2^k}$, $\beta_k=1-E_{k+1}/E_k$:
+
+{\scriptsize\begin{longtable}{rrllll}
+\toprule $k$ & $2^k$ & $E_k$ & $\beta_k$ & $(k+2)\beta_k$ & $\sum_{j<k}\beta_j$ \\ \midrule
+0 & 1 & 0.85821205139551088467 & 0.662129454753 & 1.3242589 & 0.0 \\
+1 & 2 & 0.28996457374220273181 & 0.77539025606 & 2.3261708 & 0.662129454753 \\
+2 & 4 & 0.065128868659900249571 & 0.629021322141 & 2.5160853 & 1.43751971081 \\
+3 & 8 & 0.024161421585896685023 & 0.259396910345 & 1.2969846 & 2.06654103295 \\
+4 & 16 & 0.017894023476969435099 & 0.214713017583 & 1.2882781 & 2.3259379433 \\
+5 & 32 & 0.014051943699529859836 & 0.190429413686 & 1.3330059 & 2.54065096088 \\
+6 & 64 & 0.011376040299673658147 & 0.150974414323 & 1.2077953 & 2.73108037457 \\
+7 & 128 & 0.00965854927811190991 & 0.147520394608 & 1.3276836 & 2.88205478889 \\
+8 & 256 & 0.0082337162772610214416 & 0.102895025572 & 1.0289503 & 3.0295751835 \\
+9 & 512 & 0.0073865078303601267591 & 0.116128941302 & 1.2774184 & 3.13247020907 \\
+10 & 1024 & 0.0065287204961047881373 & — & — & 3.24859915037 \\
+\bottomrule\end{longtable}}
+
+Minorante harmônica por passo (1/(n+2) ≤ 1 − D\_\{n+1\}/D\_n para todo n (from\_minorant com a\_n = 1/(n+2))): vale em 35 de 1500 passos; primeira falha em n = 0. Minorante diádica: (k+2)β\_k entre 1.0289503 e 2.5160853 para k ≤ 9; compatível com β\_k ≥ c/(k+2), c≈1, nos dados finitos; com c = 1 equivale a D\_\{2\textasciicircum{}m\} ≤ D\_1/(m+1), a forma diádica da cota logarítmica O1 (aberta).
+
+\subsection*{Correções ao texto externo colado na conversa}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item D₁ = 0,3142575… é a normalização em (0,1) (denominador log 2π − γ − 1); o D\_\allowbreak{}N do kernel tem D₁ = 0.\allowbreak{}858212051396 (ATK.\allowbreak{}GramExato.\allowbreak{}DN\_\allowbreak{}um), e o CSV concorda até 2.\allowbreak{}2e-47.\allowbreak{}
+\item A tabela D₂ = 0,173…, D₆₄ = 0,0112… não veio de execução registrada (o próprio texto o admite); os valores do repositório são D₂ = 0.\allowbreak{}289964573742, D₆₄ = 0.\allowbreak{}0113760402997.\allowbreak{}
+\item Na normalização do kernel, D\_\allowbreak{}N → 0 ⟺ ∑\_\allowbreak{}\{N≥2\} u\_\allowbreak{}N²/\allowbreak{}s\_\allowbreak{}N = D₁ = 0.\allowbreak{}858212051396 (equivalentemente ∑\_\allowbreak{}\{N≥1\} = 1); até N = 1500 a soma vale 0.\allowbreak{}85196792691.\allowbreak{}
+\item A hipótese de from\_\allowbreak{}minorant com a\_\allowbreak{}n = 1/\allowbreak{}(n+2) falha em n = 0 e só vale em 35 de 1500 passos: a minorante harmônica por passo não serve para o D\_\allowbreak{}N concreto.\allowbreak{}
+\item RH ⟺ ∑ β\_\allowbreak{}k = +∞ (diádico) é correto, mas é reescrita da obrigação aberta: a forma por passo já está no kernel (ATK.\allowbreak{}BaezDuarteBridge.\allowbreak{}riemann\_\allowbreak{}of\_\allowbreak{}unbounded\_\allowbreak{}relative\_\allowbreak{}loss) e a recíproca exige NecessidadeRH.\allowbreak{}
+\end{itemize}
+\textbf{Revisão da branch} \texttt{research/delta-frontier-20261223} (\href{https://github.com/ShantiDraconis/M-Core/commit/65831277aa00ac8d0c1bc17b521666fa7a44e490}{65831277aa}): ReciprocalFrontier.lean — 4 declarações; aritmética correta; terminal\_bridge = riemann\_of\_iInf\_zero; não compilado; IndependentLossProducer.lean — from\_minorant: transferência condicional correta; model\_increment: identidade do modelo 1/(n+1), não do D\_N; a hipótese com a\_n = 1/(n+2) é falsa para o D\_N (n = 0). incremento\_inverso e telescopia\_inversa daqui cobrem reciprocal\_increment em forma de sequência; as demais são reexportações já compiladas.
+
+
 \section{Detalhe por campo: registros, premissas, fontes e commits}\label{sec:det}
 \subsection*{1. rh — \texttt{RH.\allowbreak{}produtor}}
 \begin{itemize}\setlength{\itemsep}{1pt}
@@ -656,6 +762,7 @@ Cada átomo é uma proposição Lean e cada asserção cita o teorema que a just
 \texttt{lakefile.\allowbreak{}toml} & Alvo de compilação (lean\_lib FINAL\_ROOT) & \texttt{ADENDO\_\allowbreak{}MANUAL} & sim \\
 \texttt{lake-manifest.\allowbreak{}json} & Dependências fixadas & \texttt{INALTERADO} & sim \\
 \texttt{lean-toolchain} & Versão exata do Lean & \texttt{INALTERADO} & sim \\
+\texttt{Fronteira\allowbreak{}DN.\allowbreak{}lean} & Fronteira de D\_N (campo rh): provas incondicionais e reciprocidade & \texttt{FONTE\_\allowbreak{}CANONICA} & não \\
 \bottomrule
 \end{longtable}}
 A arquitetura proposta de 230 componentes não foi materializada em arquivos vazios: os equivalentes existentes foram reaproveitados (\texttt{FINAL\_ROOT/}, 170 registros; 99 módulos ATK no fecho de imports).
@@ -674,7 +781,7 @@ atk-kernel/\allowbreak{}ATK/\allowbreak{}NSCriterio.\allowbreak{}lean & f33c167c
 atk-kernel/\allowbreak{}ATK/\allowbreak{}MordellWeilGeral.\allowbreak{}lean & a2fa38c96d & \href{https://github.com/ShantiDraconis/M-Core/commit/22f2eee9b83d4e074285b0410663ae5e444e05e5}{22f2eee9b8} & 2026-10-15 \\
 atk-kernel/\allowbreak{}ATK/\allowbreak{}LigacaoBSD.\allowbreak{}lean & 483dcaa510 & \href{https://github.com/ShantiDraconis/M-Core/commit/b5db6e85e6008338b97de6615651e8653124b135}{b5db6e85e6} & 2026-10-14 \\
 atk-kernel/\allowbreak{}ATK/\allowbreak{}BSDContinuationBound.\allowbreak{}lean & e433f3f2b9 & \href{https://github.com/ShantiDraconis/M-Core/commit/038222c73369d4a0ad2958739d48a51f3f5fc95a}{038222c733} & 2026-12-12 \\
-atk-kernel/\allowbreak{}lakefile.\allowbreak{}toml & 8bc0586522 & (neste PR) & — \\
+atk-kernel/\allowbreak{}lakefile.\allowbreak{}toml & a704d54a3f & (neste PR) & — \\
 atk-kernel/\allowbreak{}lake-manifest.\allowbreak{}json & e635445f5e & \href{https://github.com/ShantiDraconis/M-Core/commit/1277ceb2b78709b7889baf0e150861e44099cd23}{1277ceb2b7} & 2026-12-08 \\
 atk-kernel/\allowbreak{}lean-toolchain & a6aff065db & \href{https://github.com/ShantiDraconis/M-Core/commit/1277ceb2b78709b7889baf0e150861e44099cd23}{1277ceb2b7} & 2026-12-08 \\
 \bottomrule
@@ -890,6 +997,156 @@ end FINAL_ROOT
 #print axioms FINAL_ROOT.ligacao_L2
 #print axioms FINAL_ROOT.ligacao_L2_fiel
 #print axioms FINAL_ROOT.mordellWeil_fg
+\end{Verbatim}
+
+
+\section{FronteiraDN.lean (fonte integral)}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import ATK.GramExato
+import ATK.ContracaoDN
+import ATK.ZeroInfinityDuality
+import ATK.SymmetricDissipation
+import ATK.RHCaptureAlgebra
+import ATK.DiscreteLoss
+import ATK.LogarithmicLoss
+import ATK.RHThresholdGain
+import ATK.RHCaptureAsymptotic
+
+/-!
+# FINAL_ROOT — fronteira de `D_N` (campo `rh`): o que já está provado e o que falta
+
+`D_N = DN N` é o resíduo de Nyman–Beurling/Báez-Duarte do `atk-kernel`
+(`ATK.Conditional.Riemann.DN`), na normalização de `ATK.GramExato`: `‖χ‖² = 1`,
+`G₁₁ = ∫_0^∞ {1/t}² dt = log(2π) − γ` e `D₁ = 1 − (1 − γ)²/(log 2π − γ) ≈ 0,858212`.
+
+Este módulo reexporta as **provas incondicionais** dessa fronteira, já no kernel, e acrescenta
+duas identidades de reciprocidade (`incremento_inverso`, `telescopia_inversa`). Nenhuma delas
+prova `D_N → 0`: essa é a obrigação aberta, equivalente a RH pela ponte de Báez-Duarte.
+
+| grupo | resultado | módulo |
+|---|---|---|
+| valores exatos | `∫_0^1 {1/x}² = log 2π − γ − 1`, `∫_0^∞ {1/t}² = log 2π − γ`, `D₁` | `ATK.GramExato` |
+| reciprocidade `D·T = 1` | limiar recíproco; `D → 0 ⟺ 1/D → ∞`; incremento e telescopia de `T` | `ZeroInfinityDuality`, aqui |
+| perdas | perda discreta, reconstrução multiplicativa, perda logarítmica e telescopia | `DiscreteLoss`, `LogarithmicLoss` |
+| captura quadrática | `d − b²/s` é o mínimo de `d − 2by + sy²` (passo de Schur) | `RHCaptureAlgebra` |
+| critério de ganho | `D → 0 ⟺ ganho uniforme`; cauda `∑ (D_{N+k} − D_{N+k+1}) = D_N − D_∞` | `ATK.GramExato` |
+| ganho por limiar | `ThresholdGain ⟺ D_N → 0`; `ThresholdGain ⇒ RH`; captura divergente ⇒ `d → 0` | `RHThresholdGain`, `RHCaptureAsymptotic` |
+| obstruções | contração geométrica impossível sob piso log; amostra finita não decide | `ATK.ContracaoDN` |
+| pontes para RH | `inf D = 0 ⇒ RH`; cota log uniforme ⇒ RH; perda relativa ilimitada ⇒ RH | `ATK.BaezDuarteBridge` |
+
+Compilação: `lake build FINAL_ROOT_DN` (alvo próprio). Sem `sorry`, `admit`, `axiom` nem
+`native_decide`.
+-/
+
+namespace FINAL_ROOT.FronteiraDN
+
+/-! ## Valores exatos (normalização do kernel) -/
+
+/-- `∫_0^1 {1/x}² dx = log(2π) − γ − 1`. -/
+alias integral_fr_sq_0_1 := ATK.GramExato.integral_Ioc_fr_sq
+/-- `∫_0^∞ {1/t}² dt = log(2π) − γ` (`G₁₁`). -/
+alias integral_fr_sq_0_inf := ATK.GramExato.integral_Ioi_zero_fr_sq
+/-- `0 < log(2π) − γ`. -/
+alias log_dois_pi_menos_gamma_pos := ATK.GramExato.log_two_pi_sub_gamma_pos
+/-- `D₁ = 1 − (1 − γ)²/(log 2π − γ)`. -/
+alias D_um := ATK.GramExato.DN_um
+
+/-! ## Reciprocidade `D · T = 1` -/
+
+alias limiar_reciproco := ATK.ZeroInfinityDuality.reciprocal_threshold
+/-- Para `D > 0`: `D → 0` ⟺ `1/D → ∞`. -/
+alias dualidade_zero_infinito := ATK.ZeroInfinityDuality.bilateral
+alias coexistencia := ATK.ZeroInfinityDuality.coexistence
+
+/-- **Incremento inverso**: `T_{n+1} − T_n = (D_n − D_{n+1}) / (D_n D_{n+1})`, com `T = 1/D`. -/
+theorem incremento_inverso (D : ℕ → ℝ) (n : ℕ) (h0 : D n ≠ 0) (h1 : D (n + 1) ≠ 0) :
+    1 / D (n + 1) - 1 / D n = (D n - D (n + 1)) / (D n * D (n + 1)) := by
+  rw [div_sub_div _ _ h1 h0]
+  ring
+
+/-- **Telescopia inversa**: `T_N = T_0 + ∑_{n<N} (D_n − D_{n+1}) / (D_n D_{n+1})`. -/
+theorem telescopia_inversa (D : ℕ → ℝ) (hD : ∀ n, D n ≠ 0) (N : ℕ) :
+    1 / D N = 1 / D 0 + ∑ n ∈ Finset.range N, (D n - D (n + 1)) / (D n * D (n + 1)) := by
+  induction N with
+  | zero => simp
+  | succ k ih =>
+    rw [Finset.sum_range_succ, ← add_assoc, ← ih,
+      ← incremento_inverso D k (hD k) (hD (k + 1))]
+    ring
+
+/-! ## Perdas e captura -/
+
+alias perda_passo := ATK.DiscreteLoss.step
+/-- `D_N = D_0 ∏_{n<N} (1 − perda_n)`. -/
+alias reconstrucao_multiplicativa := ATK.DiscreteLoss.product_reconstruction
+alias perda_log_inferior := ATK.LogarithmicLoss.lower
+alias perda_log_superior := ATK.LogarithmicLoss.upper
+/-- `∑_{n<N} log(D_n / D_{n+1}) = log(D_0 / D_N)`. -/
+alias telescopia_log := ATK.LogarithmicLoss.telescoping
+alias dissipacao_simetrica_inferior := ATK.SymmetricDissipation.lower
+alias dissipacao_simetrica_superior := ATK.SymmetricDissipation.upper
+alias dissipacao_simetrica_reconstrucao := ATK.SymmetricDissipation.reconstruction
+/-- Passo de Schur: `d − b²/s ≤ d − 2by + sy²`. -/
+alias captura_quadratica := ATK.RHCaptureAlgebra.quadratic_capture
+alias captura_quadratica_atingida := ATK.RHCaptureAlgebra.quadratic_capture_attained
+alias captura_relativa_passo := ATK.RHCaptureAlgebra.relative_capture_step
+/-- `d_n ≤ d_0 · exp(−∑_{k<n} a_k)` quando `d_{n+1} = d_n (1 − a_n)`. -/
+alias captura_finita := ATK.RHCaptureAlgebra.finite_capture_bound
+
+/-! ## Critério de ganho e cauda -/
+
+alias cauda := ATK.GramExato.cauda
+alias D_infinito_eq := ATK.GramExato.dInf_eq
+alias tende_zero_iff_ganho := ATK.GramExato.tende_zero_iff_ganho
+alias ganho_estrito_nao_basta := ATK.GramExato.ganho_estrito_nao_basta
+
+/-! ## Ganho por limiar (cadeia de captura de 2026-12-16) -/
+
+/-- `∀ ε > 0, ∃ δ > 0, ∀ N, ε ≤ D_N → ∃ M > N, D_M ≤ D_N − δ`. -/
+abbrev GanhoLimiar : Prop := ATK.RHThresholdGain.ThresholdGain
+alias ganho_iff_zero := ATK.RHThresholdGain.gain_iff_zero
+alias rh_de_ganho := ATK.RHThresholdGain.rh_of_gain
+alias ganho_iff_dissipacao := ATK.RHThresholdGain.gain_iff_dissipation
+/-- Captura relativa divergente leva o resíduo a zero. -/
+alias tende_zero_de_captura_divergente := ATK.RHCaptureAsymptotic.tendsto_of_divergent_capture
+alias passo_relativo_concreto := ATK.RHCaptureAsymptotic.concrete_relative_step
+
+/-! ## Obstruções (refutações de rotas) -/
+
+alias contracao_impossivel := ATK.ContracaoDN.contracao_impossivel
+alias amostra_finita_nao_decide := ATK.ContracaoDN.amostra_finita_nao_decide
+
+/-! ## Pontes para RH (condicionais à obrigação aberta) -/
+
+alias rh_de_inf_zero := ATK.BaezDuarteBridge.riemann_of_iInf_zero
+alias rh_de_cota_log := ATK.BaezDuarteBridge.riemann_of_uniformLogBound
+alias rh_de_perda_relativa_ilimitada := ATK.BaezDuarteBridge.riemann_of_unbounded_relative_loss
+alias rh_de_contracao := ATK.ContracaoDN.riemann_de_contracao
+alias tende_zero_iff_D_infinito := ATK.DInfinito.dInf_eq_zero_iff
+alias rh_de_D_infinito := ATK.DInfinito.rh_of_dInf_eq_zero
+
+end FINAL_ROOT.FronteiraDN
+
+#print axioms FINAL_ROOT.FronteiraDN.incremento_inverso
+#print axioms FINAL_ROOT.FronteiraDN.telescopia_inversa
+#print axioms FINAL_ROOT.FronteiraDN.integral_fr_sq_0_1
+#print axioms FINAL_ROOT.FronteiraDN.integral_fr_sq_0_inf
+#print axioms FINAL_ROOT.FronteiraDN.D_um
+#print axioms FINAL_ROOT.FronteiraDN.dualidade_zero_infinito
+#print axioms FINAL_ROOT.FronteiraDN.reconstrucao_multiplicativa
+#print axioms FINAL_ROOT.FronteiraDN.telescopia_log
+#print axioms FINAL_ROOT.FronteiraDN.captura_quadratica
+#print axioms FINAL_ROOT.FronteiraDN.captura_finita
+#print axioms FINAL_ROOT.FronteiraDN.cauda
+#print axioms FINAL_ROOT.FronteiraDN.tende_zero_iff_ganho
+#print axioms FINAL_ROOT.FronteiraDN.ganho_iff_zero
+#print axioms FINAL_ROOT.FronteiraDN.rh_de_ganho
+#print axioms FINAL_ROOT.FronteiraDN.tende_zero_de_captura_divergente
+#print axioms FINAL_ROOT.FronteiraDN.contracao_impossivel
+#print axioms FINAL_ROOT.FronteiraDN.amostra_finita_nao_decide
+#print axioms FINAL_ROOT.FronteiraDN.rh_de_inf_zero
+#print axioms FINAL_ROOT.FronteiraDN.rh_de_cota_log
+#print axioms FINAL_ROOT.FronteiraDN.rh_de_perda_relativa_ilimitada
 \end{Verbatim}
 
 

@@ -19,6 +19,12 @@ pipeline:
     entradas: ["atk-kernel/FINAL_ROOT/FINAL_ROOT.lean", "atk-kernel/lakefile.toml", "atk-kernel/lake-manifest.json", "atk-kernel/lean-toolchain"]
     saidas: ["atk-kernel/.lake/build/lib/lean/FINAL_ROOT/FINAL_ROOT.olean", "atk-kernel/.lake/build/lib/lean/FINAL_ROOT/FINAL_ROOT.ilean", "atk-kernel/FINAL_ROOT/FINAL_ROOT.build.log"]
     estado: NAO_EXECUTADO
+  - id: lake_build_dn
+    descricao: "Compilar o alvo FINAL_ROOT_DN (fronteira de D_N)"
+    comando: "cd atk-kernel && lake build FINAL_ROOT_DN 2>&1 | tee -a FINAL_ROOT/FINAL_ROOT.build.log"
+    entradas: ["atk-kernel/FINAL_ROOT/FronteiraDN.lean"]
+    saidas: ["atk-kernel/.lake/build/lib/lean/FINAL_ROOT/FronteiraDN.olean"]
+    estado: NAO_EXECUTADO
   - id: print_axioms
     descricao: "Reverificar o arquivo e capturar #print axioms"
     comando: "cd atk-kernel && lake env lean FINAL_ROOT/FINAL_ROOT.lean 2>&1 | tee -a FINAL_ROOT/FINAL_ROOT.build.log"
