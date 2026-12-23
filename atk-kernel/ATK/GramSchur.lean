@@ -1,0 +1,249 @@
+import ATK.GramBaezDuarte
+import ATK.GramExato
+import ATK.RelacionalDN
+import ATK.BaezDuarteBridge
+
+/-!
+# Passo de Schur na distância de Báez-Duarte
+
+Com `D_N = 1 − bᵀ G_N⁻¹ b` (`ATK.GramBaezDuarte.DN_eq_gram`), acrescentar `ρ_{N+1}` muda `D` por
+
+`D_{N+1} − D_N = −u²/s`,  `s = a − vᵀG⁻¹v > 0`,  `u = β − vᵀG⁻¹b`,
+
+com `v`, `a`, `β` a nova coluna de Gram, o novo termo diagonal e a nova entrada de `b`
+(`DN_succ`). Daí a telescopia `D_N = D_1 − Σ_{k=1}^{N−1} u_k²/s_k` (`DN_telescopia`) e
+`RH ⟺ Σ_k u_k²/s_k = D_1` (`rh_iff_soma_schur`): elo **equivalente** a RH, não mais fraco.
+A parte de álgebra linear (`schur_quad`) vale para qualquer matriz simétrica invertível cujo bloco
+principal é invertível.
+
+Convenção: `D_N` é a distância em `L²(0, ∞)` do kernel, com `D_1 = 1 − (1−γ)²/(log 2π − γ)`
+≈ 0,858212 (`ATK.GramExato.DN_um`). O valor 0,3142575 corresponde a `L²(0, 1)`
+(`log 2π − γ − 1` no denominador), que não é a convenção do critério formalizado aqui.
+-/
+
+open Matrix Finset
+
+namespace ATK.GramSchur
+
+variable {N : ℕ}
+
+/-- Componentes de `M *ᵥ Fin.snoc c d`. -/
+theorem mulVec_snoc_castSucc (M : Matrix (Fin (N + 1)) (Fin (N + 1)) ℝ) (c : Fin N → ℝ) (d : ℝ)
+    (k : Fin N) :
+    (M *ᵥ Fin.snoc c d) k.castSucc =
+      (M.submatrix Fin.castSucc Fin.castSucc *ᵥ c) k + M k.castSucc (Fin.last N) * d := by
+  simp [mulVec, dotProduct, Fin.sum_univ_castSucc, Fin.snoc_castSucc, Fin.snoc_last]
+
+theorem mulVec_snoc_last (M : Matrix (Fin (N + 1)) (Fin (N + 1)) ℝ) (c : Fin N → ℝ) (d : ℝ) :
+    (M *ᵥ Fin.snoc c d) (Fin.last N) =
+      (fun j => M (Fin.last N) j.castSucc) ⬝ᵥ c + M (Fin.last N) (Fin.last N) * d := by
+  simp [mulVec, dotProduct, Fin.sum_univ_castSucc, Fin.snoc_castSucc, Fin.snoc_last]
+
+theorem dot_snoc (y : Fin (N + 1) → ℝ) (c : Fin N → ℝ) (d : ℝ) :
+    y ⬝ᵥ Fin.snoc c d = (fun j => y j.castSucc) ⬝ᵥ c + y (Fin.last N) * d := by
+  simp [dotProduct, Fin.sum_univ_castSucc, Fin.snoc_castSucc, Fin.snoc_last]
+
+/-- **Identidade de Schur** para `yᵀ M⁻¹ y`. -/
+theorem schur_quad (M : Matrix (Fin (N + 1)) (Fin (N + 1)) ℝ) (hsym : Mᵀ = M)
+    (hM : IsUnit M.det) (hA : IsUnit (M.submatrix Fin.castSucc Fin.castSucc).det)
+    (y : Fin (N + 1) → ℝ) :
+    let A := M.submatrix Fin.castSucc Fin.castSucc
+    let v : Fin N → ℝ := fun j => M j.castSucc (Fin.last N)
+    let b : Fin N → ℝ := fun j => y j.castSucc
+    let s := M (Fin.last N) (Fin.last N) - v ⬝ᵥ (A⁻¹ *ᵥ v)
+    let u := y (Fin.last N) - v ⬝ᵥ (A⁻¹ *ᵥ b)
+    s ≠ 0 ∧ y ⬝ᵥ (M⁻¹ *ᵥ y) = b ⬝ᵥ (A⁻¹ *ᵥ b) + u ^ 2 / s := by
+  intro A v b s u
+  have hrow : (fun j : Fin N => M (Fin.last N) j.castSucc) = v := by
+    funext j
+    have := congrFun (congrFun hsym (Fin.last N)) j.castSucc
+    simpa [transpose_apply] using this.symm
+  have hAsym : Aᵀ = A := by
+    ext i j
+    have := congrFun (congrFun hsym i.castSucc) j.castSucc
+    simpa [A, transpose_apply] using this
+  have hAA : ∀ c, A *ᵥ (A⁻¹ *ᵥ c) = c := fun c => by
+    rw [mulVec_mulVec, mul_nonsing_inv _ hA, one_mulVec]
+  have hAinvsym : (A⁻¹)ᵀ = A⁻¹ := by rw [transpose_nonsing_inv, hAsym]
+  have hswap : b ⬝ᵥ (A⁻¹ *ᵥ v) = v ⬝ᵥ (A⁻¹ *ᵥ b) := by
+    rw [dotProduct_mulVec, ← mulVec_transpose, hAinvsym, dotProduct_comm]
+  set w := A⁻¹ *ᵥ v
+  set z := A⁻¹ *ᵥ b
+  -- s ≠ 0
+  have hs : s ≠ 0 := by
+    intro hs0
+    have hx : M *ᵥ Fin.snoc (-w) 1 = 0 := by
+      funext i
+      refine Fin.lastCases ?_ (fun k => ?_) i
+      · rw [mulVec_snoc_last, hrow, Pi.zero_apply, dotProduct_neg]
+        have : M (Fin.last N) (Fin.last N) - v ⬝ᵥ w = 0 := hs0
+        linarith
+      · rw [mulVec_snoc_castSucc, mulVec_neg, hAA, Pi.zero_apply]
+        simp [v]
+    have hx0 : (Fin.snoc (-w) (1 : ℝ) : Fin (N + 1) → ℝ) = 0 := by
+      have := congrArg (fun x => M⁻¹ *ᵥ x) hx
+      simpa [mulVec_mulVec, nonsing_inv_mul _ hM] using this
+    have := congrFun hx0 (Fin.last N)
+    simp [Fin.snoc_last] at this
+  refine ⟨hs, ?_⟩
+  set d := u / s
+  have hsol : M *ᵥ Fin.snoc (z - d • w) d = y := by
+    funext i
+    refine Fin.lastCases ?_ (fun k => ?_) i
+    · rw [mulVec_snoc_last, hrow, dotProduct_sub, dotProduct_smul, smul_eq_mul]
+      have : d * s = u := div_mul_cancel₀ u hs
+      simp only [s, u] at this
+      linarith
+    · rw [mulVec_snoc_castSucc, mulVec_sub, mulVec_smul, hAA, hAA]
+      simp only [b, v, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+      ring
+  have hinv : M⁻¹ *ᵥ y = Fin.snoc (z - d • w) d := by
+    rw [← hsol, mulVec_mulVec, nonsing_inv_mul _ hM, one_mulVec]
+  rw [hinv, dot_snoc, dotProduct_sub, dotProduct_smul, smul_eq_mul]
+  change b ⬝ᵥ z - d * (b ⬝ᵥ w) + y (Fin.last N) * d = b ⬝ᵥ z + u ^ 2 / s
+  rw [hswap]
+  have hu : u = y (Fin.last N) - v ⬝ᵥ z := rfl
+  have hd : d = u / s := rfl
+  rw [hd]
+  field_simp
+  rw [hu]; ring
+
+/-- O complemento de Schur é positivo quando `M` é definida positiva. -/
+theorem schur_pos (M : Matrix (Fin (N + 1)) (Fin (N + 1)) ℝ) (hsym : Mᵀ = M)
+    (hpd : ATK.OmegaGramRho.PosDefQ M) (hA : IsUnit (M.submatrix Fin.castSucc Fin.castSucc).det) :
+    0 < M (Fin.last N) (Fin.last N) - (fun j => M j.castSucc (Fin.last N)) ⬝ᵥ
+      ((M.submatrix Fin.castSucc Fin.castSucc)⁻¹ *ᵥ fun j => M j.castSucc (Fin.last N)) := by
+  set A := M.submatrix Fin.castSucc Fin.castSucc
+  set v : Fin N → ℝ := fun j => M j.castSucc (Fin.last N)
+  have hrow : (fun j : Fin N => M (Fin.last N) j.castSucc) = v := by
+    funext j
+    have := congrFun (congrFun hsym (Fin.last N)) j.castSucc
+    simpa [transpose_apply] using this.symm
+  have hAA : A *ᵥ (A⁻¹ *ᵥ v) = v := by
+    rw [mulVec_mulVec, mul_nonsing_inv _ hA, one_mulVec]
+  set w := A⁻¹ *ᵥ v
+  set x : Fin (N + 1) → ℝ := Fin.snoc (-w) 1
+  have hx0 : x ≠ 0 := by
+    intro h; have := congrFun h (Fin.last N); simp [x, Fin.snoc_last] at this
+  have hq := ATK.OmegaGramRho.quad_pos_of_posDef hpd hx0
+  have hquad : ATK.OmegaGramRho.quad M x = x ⬝ᵥ (M *ᵥ x) := by
+    simp only [ATK.OmegaGramRho.quad, dotProduct, mulVec, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+  have hMx : M *ᵥ x = Fin.snoc (0 : Fin N → ℝ) (M (Fin.last N) (Fin.last N) - v ⬝ᵥ w) := by
+    funext i
+    refine Fin.lastCases ?_ (fun k => ?_) i
+    · rw [mulVec_snoc_last, hrow, Fin.snoc_last, dotProduct_neg]; ring
+    · rw [mulVec_snoc_castSucc, mulVec_neg, hAA, Fin.snoc_castSucc]
+      simp [v]
+  rw [hquad, hMx, dot_snoc] at hq
+  simpa [x, Fin.snoc_last] using hq
+
+/-! ## Aplicação à matriz de Gram de Báez-Duarte -/
+
+open ATK.GramBaezDuarte (G b G_symm gram_posDef DN_eq_gram)
+
+theorem G_sub (N : ℕ) : (G (N + 1)).submatrix Fin.castSucc Fin.castSucc = G N := rfl
+
+theorem b_sub (N : ℕ) : (fun j : Fin N => b (N + 1) j.castSucc) = b N := rfl
+
+theorem G_transpose (N : ℕ) : (G N)ᵀ = G N := by
+  ext i j; exact G_symm N j i
+
+theorem G_isUnit_det (N : ℕ) : IsUnit (G N).det :=
+  (isUnit_iff_isUnit_det _).mp (ATK.OmegaGramRho.isUnit_of_posDef (gram_posDef N))
+
+/-- Nova coluna de Gram. -/
+noncomputable def vcol (N : ℕ) : Fin N → ℝ := fun j => G (N + 1) j.castSucc (Fin.last N)
+
+/-- Complemento de Schur `s_N = a − vᵀ G_N⁻¹ v`. -/
+noncomputable def sN (N : ℕ) : ℝ := G (N + 1) (Fin.last N) (Fin.last N) - vcol N ⬝ᵥ ((G N)⁻¹ *ᵥ vcol N)
+
+/-- Inovação `u_N = β − vᵀ G_N⁻¹ b`. -/
+noncomputable def uN (N : ℕ) : ℝ := b (N + 1) (Fin.last N) - vcol N ⬝ᵥ ((G N)⁻¹ *ᵥ b N)
+
+theorem sN_pos (N : ℕ) : 0 < sN N := by
+  have := schur_pos (G (N + 1)) (G_transpose _) (gram_posDef _) (by rw [G_sub]; exact G_isUnit_det N)
+  rw [G_sub] at this
+  exact this
+
+/-- **Passo exato**: `D_{N+1} = D_N − u_N²/s_N`. -/
+theorem DN_succ (N : ℕ) : ATK.Conditional.Riemann.DN (N + 1) =
+    ATK.Conditional.Riemann.DN N - uN N ^ 2 / sN N := by
+  have h := (schur_quad (G (N + 1)) (G_transpose _) (G_isUnit_det _)
+    (by rw [G_sub]; exact G_isUnit_det N) (b (N + 1))).2
+  simp only [G_sub, b_sub] at h
+  rw [DN_eq_gram, DN_eq_gram, h]
+  unfold uN sN vcol
+  ring
+
+/-- **Telescopia**: `D_N = D_1 − Σ_{k=1}^{N−1} u_k²/s_k`. -/
+theorem DN_telescopia : ∀ N : ℕ, 1 ≤ N → ATK.Conditional.Riemann.DN N =
+    ATK.Conditional.Riemann.DN 1 - ∑ k ∈ Finset.Ico 1 N, uN k ^ 2 / sN k := by
+  intro N hN
+  induction N, hN using Nat.le_induction with
+  | base => simp
+  | succ N hN ih => rw [DN_succ, ih, Finset.sum_Ico_succ_top hN]; ring
+
+/-- **Elo equivalente**: `RH ⟺ Σ_k u_k²/s_k → D_1`. -/
+theorem rh_iff_soma_schur : RiemannHypothesis ↔
+    Filter.Tendsto (fun N => ∑ k ∈ Finset.Ico 1 N, uN k ^ 2 / sN k) Filter.atTop
+      (nhds (ATK.Conditional.Riemann.DN 1)) := by
+  rw [ATK.NecessidadeRH.rh_iff_DN]
+  have hev : (fun N => ∑ k ∈ Finset.Ico 1 N, uN k ^ 2 / sN k) =ᶠ[Filter.atTop]
+      fun N => ATK.Conditional.Riemann.DN 1 - ATK.Conditional.Riemann.DN N := by
+    filter_upwards [Filter.eventually_ge_atTop 1] with N hN
+    rw [DN_telescopia N hN]; ring
+  rw [Filter.tendsto_congr' hev]
+  constructor
+  · intro h; simpa using tendsto_const_nhds.sub h
+  · intro h
+    have := tendsto_const_nhds (x := ATK.Conditional.Riemann.DN 1) |>.sub h
+    simpa using this
+
+/-! ## Perda relativa -/
+
+open ATK.Conditional.Riemann (DN DN_nonneg)
+
+/-- **Perda relativa exata**: `1 − D_{N+1}/D_N = u_N²/(s_N D_N)`. -/
+theorem perda_relativa (N : ℕ) : 1 - DN (N + 1) / DN N = uN N ^ 2 / (sN N * DN N) := by
+  have hD := ATK.RelacionalDN.DN_pos N
+  have hs := sN_pos N
+  rw [DN_succ]; field_simp; ring
+
+/-- **Minorante por blocos ⇒ RH** (elo suficiente): se ao longo de índices `K j` vale
+`D_{K(j+1)} ≤ (1 − a_j) D_{K j}` e `Σ a_j = ∞`, então RH (nem `K → ∞` nem `a_j ≥ 0` são precisos). -/
+theorem rh_de_minorante_blocos (K : ℕ → ℕ)
+    (a : ℕ → ℝ) (hmin : ∀ j, DN (K (j + 1)) ≤ (1 - a j) * DN (K j))
+    (hdiv : Filter.Tendsto (fun J => ∑ j ∈ Finset.range J, a j) Filter.atTop Filter.atTop) :
+    RiemannHypothesis := by
+  have hprod : ∀ J, DN (K J) ≤ DN (K 0) * Real.exp (-∑ j ∈ Finset.range J, a j) := by
+    intro J
+    induction J with
+    | zero => simp
+    | succ J ih =>
+      rw [Finset.sum_range_succ, neg_add, Real.exp_add]
+      have h1 : 1 - a J ≤ Real.exp (-a J) := by linarith [Real.add_one_le_exp (-a J)]
+      calc DN (K (J + 1)) ≤ (1 - a J) * DN (K J) := hmin J
+        _ ≤ Real.exp (-a J) * DN (K J) := mul_le_mul_of_nonneg_right h1 (DN_nonneg _)
+        _ ≤ Real.exp (-a J) * (DN (K 0) * Real.exp (-∑ j ∈ Finset.range J, a j)) :=
+            mul_le_mul_of_nonneg_left ih (Real.exp_pos _).le
+        _ = _ := by ring
+  have hlim : Filter.Tendsto (fun J => DN (K 0) * Real.exp (-∑ j ∈ Finset.range J, a j))
+      Filter.atTop (nhds 0) := by
+    simpa using (Real.tendsto_exp_neg_atTop_nhds_zero.comp hdiv).const_mul (DN (K 0))
+  have hinf : ⨅ N, DN N = 0 := by
+    have hb : BddBelow (Set.range DN) := ⟨0, by rintro _ ⟨n, rfl⟩; exact DN_nonneg n⟩
+    refine le_antisymm (ge_of_tendsto hlim (Filter.Eventually.of_forall fun J =>
+      (ciInf_le hb (K J)).trans (hprod J))) (le_ciInf DN_nonneg)
+  exact ATK.BaezDuarteBridge.riemann_of_iInf_zero hinf
+
+end ATK.GramSchur
+
+#print axioms ATK.GramSchur.schur_quad
+#print axioms ATK.GramSchur.schur_pos
+#print axioms ATK.GramSchur.sN_pos
+#print axioms ATK.GramSchur.DN_succ
+#print axioms ATK.GramSchur.DN_telescopia
+#print axioms ATK.GramSchur.rh_iff_soma_schur
+#print axioms ATK.GramSchur.perda_relativa
+#print axioms ATK.GramSchur.rh_de_minorante_blocos
