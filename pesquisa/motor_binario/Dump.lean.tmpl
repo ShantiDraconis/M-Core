@@ -1,0 +1,27 @@
+import Lean
+__IMPORTS__
+open Lean Meta
+
+def mods : Array Name := #[__MODS__]
+
+run_meta do
+  let env ← getEnv
+  let modSet := mods
+  let mut out : Array String := #[]
+  for (n, ci) in env.constants.toList do
+    let some idx := env.getModuleIdxFor? n | continue
+    let mn := env.header.moduleNames[idx.toNat]!
+    unless modSet.contains mn do continue
+    if n.isInternal then continue
+    let kind := match ci with
+      | .thmInfo _ => "thm" | .defnInfo _ => "def" | .axiomInfo _ => "axiom"
+      | .inductInfo _ => "ind" | .ctorInfo _ => "ctor" | .recInfo _ => "rec" | _ => "other"
+    if kind == "rec" || kind == "ctor" then continue
+    let isPropDef ← (do if kind == "def" then return (← isProp ci.type) || (ci.type.isSort && ci.type == mkSort levelZero) else return false)
+    let tyFmt ← (try ppExpr ci.type catch _ => pure f!"?")
+    let ty := toString tyFmt
+    let ty := if ty.length > 4000 then (ty.take 4000) ++ "…" else ty
+    let j := Json.mkObj [("n", toJson n.toString), ("m", toJson mn.toString), ("k", toJson kind),
+      ("prop_def", toJson (kind == "def" && ci.type == mkSort levelZero)), ("t", toJson ty)]
+    out := out.push j.compress
+  IO.FS.writeFile "__OUT__" (String.intercalate "\n" out.toList)
