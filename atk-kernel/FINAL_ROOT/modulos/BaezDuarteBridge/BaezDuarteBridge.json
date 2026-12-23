@@ -1,0 +1,511 @@
+{
+  "schema": "mcore.final-root.modulo.v1",
+  "modulo": "ATK.BaezDuarteBridge",
+  "lean_version": "4.35.0",
+  "declaracoes": [
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.rho"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.rho_of_gt_one",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 114,
+      "enunciado": "∀ {k : ℕ}, 1 ≤ k → ∀ {t : ℝ}, 1 < t → ATK.Conditional.Riemann.rho k t = 1 / (↑k * t)",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L114"
+    },
+    {
+      "usa": [],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.integrableOn_rpow_Ioc",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 185,
+      "enunciado": "∀ {r : ℝ}, -1 < r → MeasureTheory.IntegrableOn (fun t => t ^ r) (Set.Ioc 0 1) MeasureTheory.volume",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L185"
+    },
+    {
+      "usa": [
+        "ATK.BaezDuarteBridge.res",
+        "ATK.Conditional.Riemann.residualSq"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.integral_head_le",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 189,
+      "enunciado": "∀ {N : ℕ} (c : Fin N → ℝ) {σ : ℝ},\n  1 / 2 < σ →\n    ∀ {l : ℝ},\n      0 < l →\n        MeasureTheory.IntegrableOn (fun t => t ^ (σ - 1) * |ATK.BaezDuarteBridge.res c t|) (Set.Ioc 0 1)\n            MeasureTheory.volume →\n          ∫ (t : ℝ) in Set.Ioc 0 1, t ^ (σ - 1) * |ATK.BaezDuarteBridge.res c t| ≤\n            (l * ATK.Conditional.Riemann.residualSq N c + 1 / (l * (2 * σ - 1))) / 2",
+      "doc": "Em `(0,1]`: `∫ t^{σ−1}|res| ≤ (λ‖res‖² + 1/(λ(2σ−1)))/2`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L189"
+    },
+    {
+      "usa": [
+        "ATK.BaezDuarteBridge.res"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.integrable_res_sq",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 61,
+      "enunciado": "∀ {N : ℕ} (c : Fin N → ℝ),\n  MeasureTheory.IntegrableOn (fun t => ATK.BaezDuarteBridge.res c t ^ 2) (Set.Ioi 0) MeasureTheory.volume",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L61"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.chi"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.chi_complex",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 37,
+      "enunciado": "∀ (t : ℝ), ↑(ATK.Conditional.Riemann.chi t) = (Set.Ioc 0 1).indicator (fun x => 1) t",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L37"
+    },
+    {
+      "usa": [
+        "ATK.BaezDuarteBridge.res"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.mellin_res",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 64,
+      "enunciado": "∀ {N : ℕ} (c : Fin N → ℝ) {s : ℂ},\n  0 < s.re →\n    s.re < 1 →\n      riemannZeta s = 0 →\n        MellinConvergent (fun t => ↑(ATK.BaezDuarteBridge.res c t)) s ∧\n          mellin (fun t => ↑(ATK.BaezDuarteBridge.res c t)) s = 1 / s",
+      "doc": "**Passo 2**: se `ζ(s) = 0` com `0 < Re s < 1`, então `∫_0^∞ res(t) t^{s−1} dt = 1/s`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L64"
+    },
+    {
+      "usa": [
+        "ATK.BaezDuarteBridge.res",
+        "ATK.BaezDuarteBridge.tailS"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.integral_tail_weighted",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 154,
+      "enunciado": "∀ {N : ℕ} (c : Fin N → ℝ) {σ : ℝ},\n  σ < 1 →\n    ∫ (t : ℝ) in Set.Ioi 1, t ^ (σ - 1) * |ATK.BaezDuarteBridge.res c t| = |ATK.BaezDuarteBridge.tailS c| / (1 - σ)",
+      "doc": "`∫_1^∞ t^{σ−1} |res| = |S|/(1−σ)` para `σ < 1`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L154"
+    },
+    {
+      "usa": [],
+      "tipo_declaracao": "def",
+      "nome": "ATK.BaezDuarteBridge.tailS",
+      "natureza": "construcao",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 55,
+      "enunciado": "{N : ℕ} → (Fin N → ℝ) → ℝ",
+      "doc": "A constante da cauda: `S = Σ_k c_k/(k+1)`. ",
+      "definicao": "fun {N} c => ∑ k, c k / (↑↑k + 1)",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L55"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.riemann_of_unbounded_relative_loss",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 388,
+      "enunciado": "(∀ (B : ℝ), ∃ N, B < ∑ n ∈ Finset.range N, (1 - ATK.Conditional.Riemann.DN (n + 1) / ATK.Conditional.Riemann.DN n)) →\n  RiemannHypothesis",
+      "doc": "Terminal RH reduction using the actual concrete residual sequence. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L388"
+    },
+    {
+      "usa": [
+        "ATK.BaezDuarteBridge.res",
+        "ATK.BaezDuarteBridge.tailS"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.res_of_gt_one",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 123,
+      "enunciado": "∀ {N : ℕ} (c : Fin N → ℝ) {t : ℝ}, 1 < t → ATK.BaezDuarteBridge.res c t = -ATK.BaezDuarteBridge.tailS c / t",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L123"
+    },
+    {
+      "usa": [],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.norm_mellin_le",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 102,
+      "enunciado": "∀ (f : ℝ → ℝ) (s : ℂ), ‖mellin (fun t => ↑(f t)) s‖ ≤ ∫ (t : ℝ) in Set.Ioi 0, t ^ (s.re - 1) * |f t|",
+      "doc": "`‖∫_0^∞ f(t) t^{s−1} dt‖ ≤ ∫_0^∞ t^{σ−1} |f(t)| dt`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L102"
+    },
+    {
+      "usa": [],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.amgm",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 174,
+      "enunciado": "∀ {a b l : ℝ}, 0 < l → b * a ≤ (l * a ^ 2 + b ^ 2 / l) / 2",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L174"
+    },
+    {
+      "usa": [],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.integral_rpow_Ioc",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 181,
+      "enunciado": "∀ {r : ℝ}, -1 < r → ∫ (t : ℝ) in Set.Ioc 0 1, t ^ r = 1 / (r + 1)",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L181"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.residualSq"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.key_ineq",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 227,
+      "enunciado": "∀ {N : ℕ} (c : Fin N → ℝ) {s : ℂ},\n  1 / 2 < s.re →\n    s.re < 1 →\n      riemannZeta s = 0 →\n        ∀ {l : ℝ},\n          0 < l →\n            1 / ‖s‖ ≤\n              (l * ATK.Conditional.Riemann.residualSq N c + 1 / (l * (2 * s.re - 1))) / 2 +\n                √(ATK.Conditional.Riemann.residualSq N c) / (1 - s.re)",
+      "doc": "**Desigualdade-chave**: se `ζ(s) = 0`, `1/2 < σ < 1`, então para todo resíduo e todo `λ > 0`,\n`1/|s| ≤ (λ‖res‖² + 1/(λ(2σ−1)))/2 + √‖res‖²/(1−σ)`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L227"
+    },
+    {
+      "usa": [
+        "ATK.BaezDuarteBridge.res",
+        "ATK.BaezDuarteBridge.tailS"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.integral_tail_sq",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 136,
+      "enunciado": "∀ {N : ℕ} (c : Fin N → ℝ), ∫ (t : ℝ) in Set.Ioi 1, ATK.BaezDuarteBridge.res c t ^ 2 = ATK.BaezDuarteBridge.tailS c ^ 2",
+      "doc": "`∫_1^∞ res² = S²`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L136"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.BaezDuarteCriterion"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.baezDuarteCriterion",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 369,
+      "enunciado": "ATK.Conditional.Riemann.BaezDuarteCriterion",
+      "doc": "**A ponte B1, provada**: `D_N → 0 ⇒ RH`. Isto é exatamente `BaezDuarteCriterion`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L369"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.UniformLogBound"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.riemann_of_uniformLogBound",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 383,
+      "enunciado": "ATK.Conditional.Riemann.UniformLogBound → RiemannHypothesis",
+      "doc": "O condicional original, agora com **uma** hipótese só (a obrigação aberta O1). ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L383"
+    },
+    {
+      "usa": [],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.riemannHypothesis_of_strip",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 305,
+      "enunciado": "(∀ (s : ℂ), 1 / 2 < s.re → s.re < 1 → riemannZeta s ≠ 0) → RiemannHypothesis",
+      "doc": "Se `ζ ≠ 0` em `1/2 < Re s < 1`, vale a Hipótese de Riemann (enunciado da Mathlib). ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L305"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.zeta_ne_zero_strip",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 264,
+      "enunciado": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) → ∀ {s : ℂ}, 1 / 2 < s.re → s.re < 1 → riemannZeta s ≠ 0",
+      "doc": "**`D_N → 0` ⇒ `ζ(s) ≠ 0` na faixa `1/2 < Re s < 1`.** ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L264"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.riemann_of_iInf_zero",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 373,
+      "enunciado": "⨅ N, ATK.Conditional.Riemann.DN N = 0 → RiemannHypothesis",
+      "doc": "RH a partir de `inf_N D_N = 0` — **sem nenhuma ponte**. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L373"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.chi",
+        "ATK.Conditional.Riemann.rho"
+      ],
+      "tipo_declaracao": "def",
+      "nome": "ATK.BaezDuarteBridge.res",
+      "natureza": "construcao",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 51,
+      "enunciado": "{N : ℕ} → (Fin N → ℝ) → ℝ → ℝ",
+      "doc": "O resíduo real `χ − Σ_k c_k ρ_{k+1}`. ",
+      "definicao": "fun {N} c t => ATK.Conditional.Riemann.chi t - ∑ k, c k * ATK.Conditional.Riemann.rho (↑k + 1) t",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L51"
+    },
+    {
+      "usa": [
+        "ATK.BaezDuarteBridge.tailS",
+        "ATK.Conditional.Riemann.residualSq"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.tailS_sq_le",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 148,
+      "enunciado": "∀ {N : ℕ} (c : Fin N → ℝ), ATK.BaezDuarteBridge.tailS c ^ 2 ≤ ATK.Conditional.Riemann.residualSq N c",
+      "doc": "`S² ≤ ‖res‖²`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L148"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.chi"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.hasMellin_chi",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 42,
+      "enunciado": "∀ {s : ℂ}, 0 < s.re → HasMellin (fun t => ↑(ATK.Conditional.Riemann.chi t)) s (1 / s)",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L42"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.residualSq",
+        "ATK.BaezDuarteBridge.res"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.residualSq_eq_res",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 58,
+      "enunciado": "∀ {N : ℕ} (c : Fin N → ℝ),\n  ATK.Conditional.Riemann.residualSq N c = ∫ (t : ℝ) in Set.Ioi 0, ATK.BaezDuarteBridge.res c t ^ 2",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L58"
+    },
+    {
+      "usa": [
+        "ATK.IndeterminacyStates.Comporta",
+        "ATK.Conditional.Riemann.DN",
+        "ATK.IndeterminacyStates.Estado7.finito"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BaezDuarteBridge.riemann_of_not_finito",
+      "natureza": "prova",
+      "modulo": "ATK.BaezDuarteBridge",
+      "linha": 377,
+      "enunciado": "¬ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.finito →\n  RiemannHypothesis",
+      "doc": "RH a partir da exclusão do estado `finito` para `D_N` — sem pontes. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L377"
+    }
+  ],
+  "com_axioma_fora_do_padrao": 0,
+  "arquivo": "atk-kernel/ATK/BaezDuarteBridge.lean",
+  "commit_fontes": "61ebcaa0523d2d958b71bdee7ad38c2acbf6da87",
+  "sha256_fonte": "2de4f78ef65bb71db3fa74b9258230fa690fd78e4a2b9211c98e4f52fc44c43e",
+  "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean",
+  "estado_pacote": "VERIFIED",
+  "copia": "BaezDuarteBridge.lean é cópia byte a byte da fonte (sha256 igual); a fonte compilada é o arquivo do atk-kernel"
+}

@@ -1,0 +1,35 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}\setsansfont{DejaVu Sans}\setmonofont[Scale=0.85]{DejaVu Sans Mono}
+\usepackage{polyglossia}\setdefaultlanguage{brazil}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{fvextra,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{4em}
+\fvset{breaklines,breakanywhere,fontsize=\small,frame=leftline}
+\title{ATK.DiscreteLoss}\author{Tiago Fagliari}
+\date{Pacote do FINAL\_ROOT --- fonte \texttt{atk-kernel/ATK/DiscreteLoss.lean} --- commit \texttt{61ebcaa0523d}}
+\begin{document}\maketitle
+Estado do pacote: VERIFIED. \par
+Declarações: 3; com axioma fora de propext, Classical.choice e Quot.sound: 0.\par
+\subsection*{ATK.DiscreteLoss.product\_reconstruction}
+\noindent theorem · prova · linha 7\\
+\begin{Verbatim}
+∀ (D : ℕ → ℝ),
+  (∀ (n : ℕ), D n ≠ 0) → ∀ (N : ℕ), D N = D 0 * ∏ n ∈ Finset.range N, (1 - ATK.DiscreteLoss.loss (D n) (D (n + 1)))
+\end{Verbatim}
+axiomas: propext, Classical.choice, Quot.sound\par
+\subsection*{ATK.DiscreteLoss.loss}
+\noindent def · construcao · linha 3\\
+\begin{Verbatim}
+ℝ → ℝ → ℝ :=
+fun d e => (d - e) / d
+\end{Verbatim}
+axiomas: propext, Classical.choice, Quot.sound\par
+\subsection*{ATK.DiscreteLoss.step}
+\noindent theorem · prova · linha 4\\
+\begin{Verbatim}
+∀ (d e : ℝ), d ≠ 0 → e = d * (1 - ATK.DiscreteLoss.loss d e)
+\end{Verbatim}
+axiomas: propext, Classical.choice, Quot.sound\par
+\end{document}

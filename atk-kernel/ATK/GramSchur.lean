@@ -237,6 +237,49 @@ theorem rh_de_minorante_blocos (K : ℕ → ℕ)
       (ciInf_le hb (K J)).trans (hprod J))) (le_ciInf DN_nonneg)
   exact ATK.BaezDuarteBridge.riemann_of_iInf_zero hinf
 
+/-! ## Ordem logarítmica discreta -/
+
+/-- Telescopia logarítmica: `Σ_{n=1}^{N−1} log(D_n/D_{n+1}) = log(D_1/D_N)`. -/
+theorem log_telescopia : ∀ N : ℕ, 1 ≤ N →
+    ∑ n ∈ Finset.Ico 1 N, Real.log (DN n / DN (n + 1)) = Real.log (DN 1 / DN N) := by
+  intro N hN
+  induction N, hN using Nat.le_induction with
+  | base => simp
+  | succ N hN ih =>
+    have h1 := ATK.RelacionalDN.DN_pos 1
+    have hN' := ATK.RelacionalDN.DN_pos N
+    have hN1 := ATK.RelacionalDN.DN_pos (N + 1)
+    rw [Finset.sum_Ico_succ_top hN, ih, ← Real.log_mul (by positivity) (by positivity)]
+    congr 1; field_simp
+
+/-- **RH ⟺ a soma das perdas logarítmicas diverge** (elo equivalente; a ordem discreta
+`Λ_n = log(D_n/D_{n+1})/log((n+1)/n)` é esta perda dividida por `log((n+1)/n)`). -/
+theorem rh_iff_log_diverge : RiemannHypothesis ↔ Filter.Tendsto
+    (fun N => ∑ n ∈ Finset.Ico 1 N, Real.log (DN n / DN (n + 1))) Filter.atTop Filter.atTop := by
+  rw [ATK.NecessidadeRH.rh_iff_DN]
+  have hev : (fun N => ∑ n ∈ Finset.Ico 1 N, Real.log (DN n / DN (n + 1))) =ᶠ[Filter.atTop]
+      fun N => Real.log (DN 1) - Real.log (DN N) := by
+    filter_upwards [Filter.eventually_ge_atTop 1] with N hN
+    rw [log_telescopia N hN, Real.log_div (ATK.RelacionalDN.DN_pos 1).ne'
+      (ATK.RelacionalDN.DN_pos N).ne']
+  rw [Filter.tendsto_congr' hev]
+  constructor
+  · intro h
+    have hl : Filter.Tendsto (fun N => Real.log (DN N)) Filter.atTop Filter.atBot :=
+      Real.tendsto_log_nhdsGT_zero.comp (tendsto_nhdsWithin_iff.mpr
+        ⟨h, Filter.Eventually.of_forall fun N => ATK.RelacionalDN.DN_pos N⟩)
+    have := (Filter.tendsto_neg_atBot_atTop.comp hl).atTop_add
+      (tendsto_const_nhds (x := Real.log (DN 1)))
+    exact this.congr fun N => by simp only [Function.comp]; ring
+  · intro h
+    have hl : Filter.Tendsto (fun N => Real.log (DN N)) Filter.atTop Filter.atBot := by
+      have := (Filter.tendsto_atTop_add_const_left _ (-Real.log (DN 1)) h)
+      refine Filter.tendsto_neg_atTop_atBot.comp this |>.congr fun N => ?_
+      simp
+    have he := Real.tendsto_exp_atBot.comp hl
+    refine he.congr fun N => ?_
+    simp [Function.comp, Real.exp_log (ATK.RelacionalDN.DN_pos N)]
+
 end ATK.GramSchur
 
 #print axioms ATK.GramSchur.schur_quad
@@ -247,3 +290,5 @@ end ATK.GramSchur
 #print axioms ATK.GramSchur.rh_iff_soma_schur
 #print axioms ATK.GramSchur.perda_relativa
 #print axioms ATK.GramSchur.rh_de_minorante_blocos
+#print axioms ATK.GramSchur.log_telescopia
+#print axioms ATK.GramSchur.rh_iff_log_diverge
