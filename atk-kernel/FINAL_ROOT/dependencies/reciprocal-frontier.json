@@ -1,0 +1,56 @@
+{
+  "sourceCommit": "893d045a6ec1c90497909ad9f8a9fcb892a19982",
+  "domains": [
+    "Nat",
+    "Real",
+    "positive Real subtype",
+    "extended nonnegative Real"
+  ],
+  "operators": [
+    "reciprocal",
+    "difference",
+    "logarithm",
+    "derivative",
+    "integral",
+    "Gram projection",
+    "Schur complement"
+  ],
+  "laws": [
+    {
+      "id": "R1",
+      "statement": "d*(1/d)=1",
+      "requires": "d!=0"
+    },
+    {
+      "id": "R2",
+      "statement": "1/b-1/a=(a-b)/(a*b)",
+      "requires": "a,b!=0"
+    },
+    {
+      "id": "R3",
+      "statement": "0< b<=a implies nonnegative reciprocal increment"
+    },
+    {
+      "id": "R4",
+      "statement": "sum reciprocal increments=1/D_N-1/D_1",
+      "proof": "finite telescoping"
+    },
+    {
+      "id": "R5",
+      "statement": "D_N positive and D_N->0 iff reciprocal tends to positive infinity",
+      "proof": "reciprocal limit theorem"
+    },
+    {
+      "id": "R6",
+      "statement": "LHopital applies only under its hypotheses to differentiable extensions, not directly to Nat sequences"
+    }
+  ],
+  "terminal": {
+    "statement": "(⨅ N, DN N)=0",
+    "bridge": "ATK.BaezDuarteBridge.riemann_of_iInf_zero",
+    "status": "OPEN_MATH",
+    "inhabitant": "not produced"
+  },
+  "kernel": "NOT_RUN",
+  "deploymentChanged": false
+}
