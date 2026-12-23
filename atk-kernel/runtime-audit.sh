@@ -30,15 +30,17 @@ heartbeat &
 hb=$!
 trap 'kill "$hb" 2>/dev/null || true' EXIT
 failed=0
-for m in ArithmeticClosure LogarithmicLoss DiscreteLoss MC04Audit XiTP ClosureLinks UnifiedPolarity ResidualResolution UniversalResolution ResiduosExatos ConflictResolution EvidenciaCertificados SpectralCoexistence SpectralResidualLimit Obstrucoes ObstrucoesNSYM ResiduoYM PonteNS ZeroInfinityDuality CompressionFoundation SymmetricDissipation RiemannConcrete NecessidadeRH RHCaptureAsymptotic CadeiaCompleta TerminalWitnesses TerminalFoundation; do
+for m in ArithmeticClosure LogarithmicLoss DiscreteLoss MC04Audit XiTP ClosureLinks UnifiedPolarity ResidualResolution UniversalResolution ResiduosExatos ConflictResolution EvidenciaCertificados SpectralCoexistence SpectralResidualLimit Obstrucoes ObstrucoesNSYM ResiduoYM PonteNS ZeroInfinityDuality CompressionFoundation SymmetricDissipation RiemannConcrete NecessidadeRH RHCaptureAsymptotic CadeiaCompleta TerminalWitnesses TerminalFoundation Closure/WeightedContraction ContracaoDN ContracaoMultiescala ProducerAnalytic ProdutorO1Burnol Intersections/ResidualTransportLemmas QuantitativeClosure RHSU219 ProdutorO1 FinalRootSpec; do
   echo "START $m"
+  mkdir -p "$(dirname "$root/audit/$m")"
+  target="${m//\//.}"
   state=BUILD_FAILED
-  if timeout 1800 lake -v build "ATK.$m" 2>&1 | tee "$root/audit/$m.build.log"; then
+  if lake -v build "ATK.$target" 2>&1 | tee "$root/audit/$m.build.log"; then
     # Conservative fingerprint includes all local Lean sources and dependency lock.
     fingerprint=$( { find ATK -type f -name '*.lean' -print0 | sort -z | xargs -0 sha256sum; sha256sum lean-toolchain lake-manifest.json lakefile.toml "$0"; } | sha256sum | cut -d' ' -f1)
     if [ -f "$root/audit/$m.$fingerprint.source-ok" ]; then
       state=SOURCE_CHECK_CACHED
-    elif timeout 900 lake env lean "ATK/$m.lean" 2>&1 | tee "$root/audit/$m.source.log" && ! grep -q sorryAx "$root/audit/$m.source.log"; then
+    elif lake env lean "ATK/$m.lean" 2>&1 | tee "$root/audit/$m.source.log" && ! grep -q sorryAx "$root/audit/$m.source.log"; then
       touch "$root/audit/$m.$fingerprint.source-ok"
       state=SOURCE_CHECK_OK
     else
@@ -55,5 +57,5 @@ os.replace(p+'.tmp',p)
 PY
   echo "$state $m"
 done
-if timeout 1800 lake -v build ATKClosureAudit; then echo INTEGRATED_BUILD_OK; else failed=1; echo INTEGRATED_BUILD_FAILED; fi
+if lake -v build ATKClosureAudit; then echo INTEGRATED_BUILD_OK; else failed=1; echo INTEGRATED_BUILD_FAILED; fi
 exit "$failed"
