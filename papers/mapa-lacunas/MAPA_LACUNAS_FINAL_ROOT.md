@@ -372,3 +372,16 @@ Arb (384 bits, Gram de Vasyunin conferida contra o kernel e contra quadratura): 
 Convenção: no kernel `D_1 ≈ 0,858212` (`L²(0, ∞)`); `0,3142575` é a convenção `L²(0, 1)`.
 
 **Commit externo 4294e45** (relative-loss-chain.json): fora do main (diverge 11/5); o JSON é cópia dos 12 fontes em a571cb0 e os 12 blobs conferem; os nomes citados existem (`ClosureCalculus` no pacote `lean/`, os outros no build do atk-kernel); o produtor segue OPEN_MATH, como o próprio JSON diz.
+
+## Ordem logarítmica (23/12, auditoria do commit externo 8616aa6)
+
+**Auditoria.** O commit `8616aa66de6394d3aa04ced066d43a06010ea61a` ("Formalize classical logarithmic order and iterated log criteria") não está no main (diverge 14 à frente, 7 atrás em 23/12 01:55). Contém um único arquivo, `atk-kernel/FINAL_ROOT/dependencies/classical-logarithmic-order.md` (1481 bytes, 7 linhas de texto), sem nenhum código Lean; o próprio arquivo diz "analytic proof, not kernel checked". O relatório colado descreve mais do que o arquivo contém: não há nele operador de extração de termo constante de polinômios de Laurent nem nomes de declarações a conferir.
+
+**Conteúdo e o que já está no kernel.** O texto define `Λ = −x D'/D` e o análogo discreto `Λ_n = log(D_n/D_{n+1})/log((n+1)/n)`, com a telescopia `log(D_1/D_N) = Σ Λ_n log((n+1)/n)`. No kernel (`ATK.GramSchur`, 3 axiomas padrão):
+
+* `log_telescopia`: `Σ_{n=1}^{N−1} log(D_n/D_{n+1}) = log(D_1/D_N)`;
+* `rh_iff_log_diverge`: `RH ⟺ Σ_n log(D_n/D_{n+1}) → ∞` (elo **equivalente**).
+
+O texto conclui que uma cota inferior positiva de `Λ_n` dá decaimento polinomial; esse ramo já está refutado no kernel sob o piso de Burnol (`ATK.SetaDN.potencia_refutada_de_piso`), e os D_N certificados (`registro/GRAM_SCHUR_20261223.json`) dão `Λ_n → 0` (ordem `1/log n`), o caso que o próprio texto chama de inconclusivo.
+
+**Elo que falta.** A extração de parâmetros vale para modelos finitos (potências de `x` e de logaritmos iterados, ou Laurent finito). `D_N` não é um modelo finito desses, e o próprio texto diz que não há hierarquia logarítmica finita universal. O elo novo é a representação fiel de `D_N` por um modelo finito com controle explícito do erro de truncamento; estado OPEN_MATH.
