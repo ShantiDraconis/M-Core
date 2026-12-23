@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}\setsansfont{DejaVu Sans}\setmonofont[Scale=0.85]{DejaVu Sans Mono}
+\usepackage{polyglossia}\setdefaultlanguage{brazil}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{fvextra,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{4em}
+\fvset{breaklines,breakanywhere,fontsize=\small,frame=leftline}
+\title{ATK.RiemannConcrete}\author{Tiago Fagliari}
+\date{Pacote do FINAL\_ROOT --- fonte \texttt{atk-kernel/ATK/RiemannConcrete.lean} --- commit \texttt{61ebcaa0523d}}
+\begin{document}\maketitle
+Estado do pacote: VERIFIED. \par
+Declarações: 13; com axioma fora de propext, Classical.choice e Quot.sound: 0.\par
+\subsection*{ATK.RiemannConcrete.DN\_le\_one}
+\noindent theorem · prova · linha 67\\
+\begin{Verbatim}
+∀ (N : ℕ), ATK.Conditional.Riemann.DN N ≤ 1
+\end{Verbatim}
+axiomas: propext, Classical.choice, Quot.sound\par
+\subsection*{ATK.RiemannConcrete.DN\_tendsto\_iInf}
+\noindent theorem · prova · linha 69\\
+\textit{**`D\_N` converge**, e o limite é `D\_∞ = inf\_N D\_N`.}\\
+\begin{Verbatim}
+Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds (⨅ N, ATK.Conditional.Riemann.DN N))
+\end{Verbatim}
+axiomas: propext, Classical.choice, Quot.sound\par
+\subsection*{ATK.RiemannConcrete.DN\_zero\_le\_one}
+\noindent theorem · prova · linha 48\\
+\textit{`D\_0 = ‖χ‖² ≤ 1`.}\\
+\begin{Verbatim}
+ATK.Conditional.Riemann.DN 0 ≤ 1
+\end{Verbatim}
+axiomas: propext, Classical.choice, Quot.sound\par
+\subsection*{ATK.RiemannConcrete.riemann\_de\_iInf\_zero}
+\noindent theorem · prova · linha 84\\
+\textit{RH pela ponte de Báez-Duarte a partir de `D\_∞ = 0`.}\\
+\begin{Verbatim}
+ATK.Conditional.Riemann.BaezDuarteCriterion → ⨅ N, ATK.Conditional.Riemann.DN N = 0 → RiemannHypothesis
+\end{Verbatim}
+axiomas: propext, Classical.choice, Quot.sound\par
+\subsection*{ATK.RiemannConcrete.DN\_le\_residualSq}
+\noindent theorem · prova · linha 29\\
+\begin{Verbatim}
+∀ (N : ℕ) (c : Fin N → ℝ), ATK.Conditional.Riemann.DN N ≤ ATK.Conditional.Riemann.residualSq N c
+\end{Verbatim}
+axiomas: propext, Classical.choice, Quot.sound\par
+\subsection*{ATK.RiemannConcrete.DN\_le\_DN\_zero}
+\noindent theorem · prova · linha 46\\
+\begin{Verbatim}
+∀ (N : ℕ), ATK.Conditional.Riemann.DN N ≤ ATK.Conditional.Riemann.DN 0
+\end{Verbatim}
+axiomas: propext, Classical.choice, Quot.sound\par
+\subsection*{ATK.RiemannConcrete.DN\_relative\_loss\_bound}
+\noindent theorem · prova · linha 90\\
+\textit{Any positive uniform floor bounds the total normalized loss. This uses the concrete DN, not an abstract surrogate.}\\
+\begin{Verbatim}
+∀ (L : ℝ),
+  0 < L →
+    (∀ (n : ℕ), L ≤ ATK.Conditional.Riemann.DN n) →
+      ∀ (N : ℕ),
+        L * ∑ n ∈ Finset.range N, (1 - ATK.Conditional.Riemann.DN (n + 1) / ATK.Conditional.Riemann.DN n) ≤
+          ATK.Conditional.Riemann.DN 0 - ATK.Conditional.Riemann.DN N
+\end{Verbatim}
+axiomas: propext, Classical.choice, Quot.sound\par
+\subsection*{ATK.RiemannConcrete.residualSq\_nonneg}
+\noindent theorem · prova · linha 26\\
+\begin{Verbatim}
+∀ (N : ℕ) (c : Fin N → ℝ), 0 ≤ ATK.Conditional.Riemann.residualSq N c
+\end{Verbatim}
+axiomas: propext, Classical.choice, Quot.sound\par
+\subsection*{ATK.RiemannConcrete.O1\_iff\_dissipacao}
+\noindent theorem · prova · linha 79\\
+\textit{**O1 ⟺ dissipação total** da sequência concreta.}\\
+\begin{Verbatim}
+HasSum (fun n => ATK.Conditional.Riemann.DN n - ATK.Conditional.Riemann.DN (n + 1)) (ATK.Conditional.Riemann.DN 0) ↔
+  Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)
+\end{Verbatim}
+axiomas: propext, Classical.choice, Quot.sound\par
+\subsection*{ATK.RiemannConcrete.residualSq\_extend}
+\noindent theorem · prova · linha 32\\
+\textit{Acrescentar o gerador `ρ\_\{N+1\}` com coeficiente 0 não muda o resíduo.}\\
+\begin{Verbatim}
+∀ (N : ℕ) (c : Fin N → ℝ),
+  ATK.Conditional.Riemann.residualSq (N + 1) (Fin.snoc c 0) = ATK.Conditional.Riemann.residualSq N c
+\end{Verbatim}
+axiomas: propext, Classical.choice, Quot.sound\par
+\subsection*{ATK.RiemannConcrete.O1\_iff\_iInf\_zero}
+\noindent theorem · prova · linha 73\\
+\textit{**O1 ⟺ `D\_∞ = 0`.**}\\
+\begin{Verbatim}
+Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) ↔ ⨅ N, ATK.Conditional.Riemann.DN N = 0
+\end{Verbatim}
+axiomas: propext, Classical.choice, Quot.sound\par
+\subsection*{ATK.RiemannConcrete.DN\_antitone}
+\noindent theorem · prova · linha 41\\
+\textit{**`D\_N` é decrescente.**}\\
+\begin{Verbatim}
+Antitone ATK.Conditional.Riemann.DN
+\end{Verbatim}
+axiomas: propext, Classical.choice, Quot.sound\par
+\subsection*{ATK.RiemannConcrete.DN\_iInf\_zero\_of\_unbounded\_relative\_loss}
+\noindent theorem · prova · linha 113\\
+\textit{Concrete terminal reduction: unbounded normalized dissipation excludes a positive infimum of the actual Baez-Duarte residual.}\\
+\begin{Verbatim}
+(∀ (B : ℝ), ∃ N, B < ∑ n ∈ Finset.range N, (1 - ATK.Conditional.Riemann.DN (n + 1) / ATK.Conditional.Riemann.DN n)) →
+  ⨅ n, ATK.Conditional.Riemann.DN n = 0
+\end{Verbatim}
+axiomas: propext, Classical.choice, Quot.sound\par
+\end{document}

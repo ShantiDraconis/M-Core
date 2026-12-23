@@ -1,0 +1,199 @@
+{
+  "schema": "mcore.final-root.modulo.v1",
+  "modulo": "ATK.DInfinito",
+  "lean_version": "4.35.0",
+  "declaracoes": [
+    {
+      "usa": [
+        "ATK.DInfinito.dInf"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.DInfinito.rh_of_dInf_eq_zero",
+      "natureza": "prova",
+      "modulo": "ATK.DInfinito",
+      "linha": 49,
+      "enunciado": "ATK.DInfinito.dInf = 0 → RiemannHypothesis",
+      "doc": "Contrapositiva: `D_∞ = 0` não deixa zero fora da linha. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/DInfinito.lean#L49"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN"
+      ],
+      "tipo_declaracao": "def",
+      "nome": "ATK.DInfinito.dInf",
+      "natureza": "construcao",
+      "modulo": "ATK.DInfinito",
+      "linha": 26,
+      "enunciado": "ℝ",
+      "doc": "`D_∞ = inf_N D_N`. ",
+      "definicao": "⨅ N, ATK.Conditional.Riemann.DN N",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/DInfinito.lean#L26"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN",
+        "ATK.DInfinito.dInf"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.DInfinito.tendsto_dInf",
+      "natureza": "prova",
+      "modulo": "ATK.DInfinito",
+      "linha": 34,
+      "enunciado": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds ATK.DInfinito.dInf)",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/DInfinito.lean#L34"
+    },
+    {
+      "usa": [
+        "ATK.ForaDaLinha.m",
+        "ATK.DInfinito.dInf"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.DInfinito.piso_no_limite",
+      "natureza": "prova",
+      "modulo": "ATK.DInfinito",
+      "linha": 39,
+      "enunciado": "∀ {ρ : ℂ}, riemannZeta ρ = 0 → 1 / 2 < ρ.re → ρ.re < 1 → ATK.ForaDaLinha.m ρ ^ 2 ≤ ATK.DInfinito.dInf",
+      "doc": "**A condensação passa ao limite**: `m(ρ)² ≤ D_∞`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/DInfinito.lean#L39"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN",
+        "ATK.DInfinito.dInf"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.DInfinito.dInf_eq_zero_iff",
+      "natureza": "prova",
+      "modulo": "ATK.DInfinito",
+      "linha": 36,
+      "enunciado": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) ↔ ATK.DInfinito.dInf = 0",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/DInfinito.lean#L36"
+    },
+    {
+      "usa": [
+        "ATK.FechamentoO1.NecessidadeRH",
+        "ATK.DInfinito.dInf"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.DInfinito.rh_iff_dInf_eq_zero",
+      "natureza": "prova",
+      "modulo": "ATK.DInfinito",
+      "linha": 53,
+      "enunciado": "ATK.FechamentoO1.NecessidadeRH → (RiemannHypothesis ↔ ATK.DInfinito.dInf = 0)",
+      "doc": "**Com a necessidade como hipótese**: `RH ⟺ D_∞ = 0`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/DInfinito.lean#L53"
+    },
+    {
+      "usa": [
+        "ATK.DInfinito.dInf"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.DInfinito.dInf_nonneg",
+      "natureza": "prova",
+      "modulo": "ATK.DInfinito",
+      "linha": 29,
+      "enunciado": "0 ≤ ATK.DInfinito.dInf",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/DInfinito.lean#L29"
+    },
+    {
+      "usa": [
+        "ATK.DInfinito.dInf"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.DInfinito.dInf_le_one",
+      "natureza": "prova",
+      "modulo": "ATK.DInfinito",
+      "linha": 31,
+      "enunciado": "ATK.DInfinito.dInf ≤ 1",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/DInfinito.lean#L31"
+    },
+    {
+      "usa": [
+        "ATK.ForaDaLinha.ZeroFora",
+        "ATK.DInfinito.dInf"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.DInfinito.dInf_pos_of_zeroFora",
+      "natureza": "prova",
+      "modulo": "ATK.DInfinito",
+      "linha": 44,
+      "enunciado": "∀ (ρ : ATK.ForaDaLinha.ZeroFora), 0 < ATK.DInfinito.dInf",
+      "doc": "**Um zero fora da linha força `D_∞ > 0`.** ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/DInfinito.lean#L44"
+    }
+  ],
+  "com_axioma_fora_do_padrao": 0,
+  "arquivo": "atk-kernel/ATK/DInfinito.lean",
+  "commit_fontes": "61ebcaa0523d2d958b71bdee7ad38c2acbf6da87",
+  "sha256_fonte": "896e72fcc4b8c4b8fcf0288235ce9991a2af26155973ab1725fd1e57be18625e",
+  "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/DInfinito.lean",
+  "estado_pacote": "VERIFIED",
+  "copia": "DInfinito.lean é cópia byte a byte da fonte (sha256 igual); a fonte compilada é o arquivo do atk-kernel"
+}

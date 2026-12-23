@@ -1,0 +1,72 @@
+{
+  "schema": "mcore.final-root.modulo.v1",
+  "modulo": "ATK.DiscreteLoss",
+  "lean_version": "4.35.0",
+  "declaracoes": [
+    {
+      "usa": [
+        "ATK.DiscreteLoss.loss"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.DiscreteLoss.product_reconstruction",
+      "natureza": "prova",
+      "modulo": "ATK.DiscreteLoss",
+      "linha": 7,
+      "enunciado": "∀ (D : ℕ → ℝ),\n  (∀ (n : ℕ), D n ≠ 0) → ∀ (N : ℕ), D N = D 0 * ∏ n ∈ Finset.range N, (1 - ATK.DiscreteLoss.loss (D n) (D (n + 1)))",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/DiscreteLoss.lean#L7"
+    },
+    {
+      "usa": [],
+      "tipo_declaracao": "def",
+      "nome": "ATK.DiscreteLoss.loss",
+      "natureza": "construcao",
+      "modulo": "ATK.DiscreteLoss",
+      "linha": 3,
+      "enunciado": "ℝ → ℝ → ℝ",
+      "doc": "",
+      "definicao": "fun d e => (d - e) / d",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/DiscreteLoss.lean#L3"
+    },
+    {
+      "usa": [
+        "ATK.DiscreteLoss.loss"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.DiscreteLoss.step",
+      "natureza": "prova",
+      "modulo": "ATK.DiscreteLoss",
+      "linha": 4,
+      "enunciado": "∀ (d e : ℝ), d ≠ 0 → e = d * (1 - ATK.DiscreteLoss.loss d e)",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/DiscreteLoss.lean#L4"
+    }
+  ],
+  "com_axioma_fora_do_padrao": 0,
+  "arquivo": "atk-kernel/ATK/DiscreteLoss.lean",
+  "commit_fontes": "61ebcaa0523d2d958b71bdee7ad38c2acbf6da87",
+  "sha256_fonte": "49c4a48ca5f3a9ac8e09d6f412c38f6dc6f9e17bda806175640c1fd600658194",
+  "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/DiscreteLoss.lean",
+  "estado_pacote": "VERIFIED",
+  "copia": "DiscreteLoss.lean é cópia byte a byte da fonte (sha256 igual); a fonte compilada é o arquivo do atk-kernel"
+}

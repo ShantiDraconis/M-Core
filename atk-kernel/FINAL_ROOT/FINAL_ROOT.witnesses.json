@@ -1,46 +1,355 @@
 {
-  "witnesses": [
+  "schema": "mcore.final-root.witnesses.v2",
+  "final_root_classical": "0/7",
+  "regra": "Só habitantes construídos no kernel; wᵢ ausentes aparecem com estado e elo faltante.",
+  "habitantes_construidos": [
     {
-      "id": "RH",
-      "type": "RiemannHypothesis",
-      "state": "OPEN",
-      "proof_status": "PROOF_REQUIRED"
+      "id": "G.FDE_RH_Beal",
+      "nome": "ATK.FDEClosure.closedFDE_RH_Beal",
+      "tipo": "ATK.FDEClosure.CLOSED_FDE ATK.Coexistence.specSeteParcial 2",
+      "estado": "CLOSED_FDE",
+      "certificado_no_kernel": true,
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/FDEClosure.lean#L40"
     },
     {
-      "id": "Beal",
-      "type": "ATK.Conditional.Beal.BealConjecture",
-      "state": "OPEN",
-      "proof_status": "PROOF_REQUIRED"
+      "id": "Beal.c.caixa4",
+      "nome": "ATK.ObligationChains.caixa4",
+      "tipo": "ATK.UnifiedObligations.bealCaixa 4",
+      "estado": "VERIFIED",
+      "certificado_no_kernel": true,
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ObligationChains.lean#L127"
     },
     {
-      "id": "NS",
-      "type": "ATK.ClosedMathReal.NSReal",
-      "state": "OPEN",
-      "proof_status": "PROOF_REQUIRED"
-    },
-    {
-      "id": "PNP",
-      "type": "ATK.LigacaoPNP.PneNP",
-      "state": "OPEN",
-      "proof_status": "PROOF_REQUIRED"
-    },
-    {
-      "id": "BSD",
-      "type": "ATK.BSDRefinada.ClayBSDCompleto",
-      "state": "OPEN",
-      "proof_status": "PROOF_REQUIRED"
-    },
-    {
-      "id": "Hodge",
-      "type": "ATK.Conditional.Hodge.HodgeConjecture H",
-      "state": "OPEN",
-      "proof_status": "PROOF_REQUIRED"
-    },
-    {
-      "id": "YM",
-      "type": "ATK.Conditional.YangMills.ClayYM Y",
-      "state": "OPEN",
-      "proof_status": "PROOF_REQUIRED"
+      "id": "Beal.c.caixa10",
+      "nome": "ATK.BealCaixasReflexao.caixa10",
+      "tipo": "ATK.UnifiedObligations.bealCaixa 10",
+      "estado": "VERIFIED",
+      "certificado_no_kernel": true,
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BealCaixasReflexao.lean#L32"
     }
-  ]
+  ],
+  "testemunhas_terminais": [
+    {
+      "id": "w_RH",
+      "construido": false,
+      "estado": "PROOF_REQUIRED",
+      "enunciado": "Prop",
+      "falta": [
+        "prova de RiemannHypothesis ou zero fora da linha",
+        "RH.1 TN; RH.2 provado com gênero (XiCresc.tn_de_rh; sem gênero refutado); RH.3 só ordem 3 refutado; RH.4 finito refutado"
+      ],
+      "elos_faltantes": [
+        "RH.1",
+        "RH.4",
+        "RH.ULB"
+      ],
+      "subelos_abertos_sem_nome": [
+        {
+          "subelo": "Z σ₀, 1/2 < σ₀ < 1",
+          "nota": "nenhum semiplano Re s ≥ σ₀ < 1 é conhecido livre de zeros; cada um é consequência de RH (Z_de_rh)",
+          "familia": "w_RH.F1",
+          "estado": "OPEN_MATH"
+        },
+        {
+          "subelo": "f(t) = c/log(|t|+2) (de la Vallée Poussin)",
+          "nota": "teorema publicado, não formalizado; é mais forte que largura_c",
+          "familia": "w_RH.F2",
+          "estado": "PROOF_REQUIRED"
+        },
+        {
+          "subelo": "f ≡ constante δ > 0",
+          "nota": "equivale a Z(1 − δ)",
+          "familia": "w_RH.F2",
+          "estado": "OPEN_MATH"
+        },
+        {
+          "subelo": "T < 14,13",
+          "nota": "primeiro zero certificado por Arb (registro/certificados_arb), sem certificado de kernel de ausência de zeros abaixo",
+          "familia": "w_RH.F3",
+          "estado": "VERIFICATION_REQUIRED"
+        },
+        {
+          "subelo": "T finito qualquer",
+          "nota": "verificação numérica publicada até 3·10¹², fora do kernel",
+          "familia": "w_RH.F3",
+          "estado": "VERIFICATION_REQUIRED"
+        },
+        {
+          "subelo": "ε > 0,0471",
+          "nota": "‖r_N‖² suavizado em N = 10⁴ certificado em [0,046662; 0,047092] (numerics/nyman_beurling_suave_cert.*), cota superior de D_N por DN_le_residualSq; certificado numérico, não de kernel",
+          "familia": "w_RH.F4",
+          "estado": "VERIFICATION_REQUIRED"
+        },
+        {
+          "subelo": "ε → 0",
+          "nota": "é RH",
+          "familia": "w_RH.F4",
+          "estado": "OPEN_MATH"
+        },
+        {
+          "subelo": "SuaveLog C",
+          "nota": "‖r_N‖²·ln N = 1,55 (N=10) → 0,43 (N=10⁴), ainda caindo; previsão BCF 0,0462 = piso de Burnol; não fecha",
+          "familia": "w_RH.F5",
+          "estado": "CONVERGING"
+        },
+        {
+          "subelo": "D_N para N ≤ 64",
+          "nota": "Arb 384 bits com Gram de Vasyunin (registro/GRAM_SCHUR_20261223.json); D_64·ln 65 = 0,0475 contra 0,0462 previsto",
+          "familia": "w_RH.F6",
+          "estado": "VERIFICATION_REQUIRED"
+        },
+        {
+          "subelo": "pontual a_n = c/((n+2) ln(n+2))",
+          "nota": "registrado como REFUTED em SUBELOS_20261222.json sem teorema do kernel; numérico, n isolados; α_11 ≈ 6,8·10⁻⁵, α_23 ≈ 2,5·10⁻⁵: a perda pontual cai abaixo de qualquer c/(n ln n) com c ≥ 0,003 nesses n; não decide a forma assintótica",
+          "familia": "w_RH.F7",
+          "estado": "VERIFICATION_REQUIRED"
+        },
+        {
+          "subelo": "blocos diádicos a_j = c·ln 2/ln 2^{j+1}",
+          "nota": "perdas por bloco 0,78; 0,63; 0,26; 0,21; 0,19 para N = 2…32, acima de ln2/ln2N; compatível com Burnol/BCF; não provado",
+          "familia": "w_RH.F7",
+          "estado": "CONVERGING"
+        },
+        {
+          "subelo": "representação de D_N por modelo finito (Laurent/log iterado) com erro de truncamento controlado",
+          "nota": "",
+          "familia": "w_RH.F8",
+          "estado": "OPEN_MATH"
+        }
+      ]
+    },
+    {
+      "id": "w_PNP",
+      "construido": false,
+      "estado": "PROOF_REQUIRED",
+      "enunciado": "Prop",
+      "falta": [
+        "separação classeP ≠ classeNP ou igualdade"
+      ],
+      "elos_faltantes": [
+        "PNP.1"
+      ],
+      "subelos_abertos_sem_nome": [
+        {
+          "subelo": "SAT ∉ P",
+          "nota": "equivalente a P ≠ NP com Cook–Levin, cuja linhagem está fora do ATKExtra",
+          "familia": "w_PNP.F1",
+          "estado": "OPEN_MATH"
+        },
+        {
+          "subelo": "SAT ∉ TIME(n^k), k fixo",
+          "nota": "família ∀ k após fixar SAT; nenhum k provado no modelo TM2 do kernel",
+          "familia": "w_PNP.F1",
+          "estado": "OPEN_MATH"
+        }
+      ]
+    },
+    {
+      "id": "w_NS",
+      "construido": false,
+      "estado": "PROOF_REQUIRED",
+      "enunciado": "Prop",
+      "falta": [
+        "enunciado (A) do Clay; ¬(A) é (C); (B)/(D) periódicos fora deste alvo"
+      ],
+      "elos_faltantes": [
+        "NS.1",
+        "NS.2"
+      ],
+      "subelos_abertos_sem_nome": [
+        {
+          "subelo": "u₀ pequeno em Ḣ^{1/2} (Fujita–Kato)",
+          "nota": "publicado, não formalizado",
+          "familia": "w_NS.F1",
+          "estado": "PROOF_REQUIRED"
+        },
+        {
+          "subelo": "u₀ axissimétrico sem swirl",
+          "nota": "publicado (Ukhovskii–Yudovich, Ladyzhenskaya)",
+          "familia": "w_NS.F1",
+          "estado": "PROOF_REQUIRED"
+        },
+        {
+          "subelo": "u₀ grande genérico",
+          "nota": "é O3",
+          "familia": "w_NS.F1",
+          "estado": "OPEN_MATH"
+        }
+      ]
+    },
+    {
+      "id": "w_YM",
+      "construido": false,
+      "estado": "PROOF_REQUIRED",
+      "enunciado": "Prop",
+      "falta": [
+        "YM_OS: limite contínuo de Wilson, OS0–OS3, não gaussiana, lacuna euclidiana Δ > 0",
+        "ponte OS → Wightman (YMNucleo) PROOF_REQUIRED"
+      ],
+      "elos_faltantes": [
+        "YM.NG",
+        "YM.OS0",
+        "YM.OS1",
+        "YM.OS2",
+        "YM.OS3",
+        "YM.gap",
+        "YM.ponte"
+      ],
+      "subelos_abertos_sem_nome": [
+        {
+          "subelo": "qualquer G compacto simples",
+          "nota": "nenhum grupo com limite contínuo OS0–OS3, não gaussiano e lacuna construído; em 2D (não é o enunciado) há construções publicadas",
+          "familia": "w_YM.F1",
+          "estado": "OPEN_MATH"
+        }
+      ]
+    },
+    {
+      "id": "w_BSD",
+      "construido": false,
+      "estado": "PROOF_REQUIRED",
+      "enunciado": "Prop",
+      "falta": [
+        "posto (Clay) e fórmula refinada"
+      ],
+      "elos_faltantes": [
+        "BSD.1"
+      ],
+      "subelos_abertos_sem_nome": [
+        {
+          "subelo": "posto analítico ≤ 1 (parte do posto)",
+          "nota": "Gross–Zagier–Kolyvagin + modularidade, publicados, não formalizados",
+          "familia": "w_BSD.F1",
+          "estado": "PROOF_REQUIRED"
+        },
+        {
+          "subelo": "fórmula refinada para curvas específicas",
+          "nota": "verificações publicadas para curvas de condutor pequeno; não no kernel",
+          "familia": "w_BSD.F1",
+          "estado": "PROOF_REQUIRED"
+        },
+        {
+          "subelo": "posto ≥ 2",
+          "nota": "",
+          "familia": "w_BSD.F1",
+          "estado": "OPEN_MATH"
+        }
+      ]
+    },
+    {
+      "id": "w_Hodge",
+      "construido": false,
+      "estado": "WITNESS_REQUIRED",
+      "enunciado": "ATK.HodgeOficial.ConstrucoesHodge → Prop",
+      "falta": [
+        "X(ℂ) a partir do ideal: compacto, Hausdorff (HodgeAnalitico); ℙᴺ(ℂ) variedade complexa (HodgeCartas)",
+        "falta ponte esquema ↔ ideal e X(ℂ) como subvariedade complexa",
+        "de Rham e decomposição de Hodge",
+        "classe de ciclo"
+      ],
+      "elos_faltantes": [
+        "Hodge.0",
+        "Hodge.C"
+      ],
+      "subelos_abertos_sem_nome": [
+        {
+          "subelo": "p = 1 (Lefschetz (1,1))",
+          "nota": "publicado; depende das construções C genuínas (WITNESS_REQUIRED)",
+          "familia": "w_Hodge.F1",
+          "estado": "PROOF_REQUIRED"
+        },
+        {
+          "subelo": "p = dim − 1 (via Lefschetz forte)",
+          "nota": "publicado",
+          "familia": "w_Hodge.F1",
+          "estado": "PROOF_REQUIRED"
+        },
+        {
+          "subelo": "2 ≤ p ≤ dim − 2",
+          "nota": "",
+          "familia": "w_Hodge.F1",
+          "estado": "OPEN_MATH"
+        }
+      ]
+    },
+    {
+      "id": "w_Beal",
+      "construido": false,
+      "estado": "PROOF_REQUIRED",
+      "enunciado": "Prop",
+      "falta": [
+        "lei uniforme fechada para 3 ∣ mdc ou 4 ∣ mdc dos expoentes (BealUniforme)",
+        "caixa 10 no kernel; falta o resto dos expoentes ou contraexemplo"
+      ],
+      "elos_faltantes": [
+        "Beal.1"
+      ],
+      "subelos_abertos_sem_nome": [
+        {
+          "subelo": "p ∣ mdc(x,y,z), p primo irregular (37, 59, 67, 101, …)",
+          "nota": "",
+          "familia": "w_Beal.F1",
+          "estado": "PROOF_REQUIRED"
+        },
+        {
+          "subelo": "mdc(x,y,z) ≤ 2 (residual O2)",
+          "nota": "ATK.BealFermatRegular.beal_iff_residual_regular",
+          "familia": "w_Beal.F1",
+          "estado": "OPEN_MATH"
+        },
+        {
+          "subelo": "B finito qualquer",
+          "nota": "decidível (ATK.LogicaClassica: Π⁰₁); custo de decide cresce como B⁶",
+          "familia": "w_Beal.F2",
+          "estado": "VERIFICATION_REQUIRED"
+        }
+      ]
+    }
+  ],
+  "pacote_23h31": {
+    "witnesses": [
+      {
+        "id": "RH",
+        "type": "RiemannHypothesis",
+        "state": "OPEN",
+        "proof_status": "PROOF_REQUIRED"
+      },
+      {
+        "id": "Beal",
+        "type": "ATK.Conditional.Beal.BealConjecture",
+        "state": "OPEN",
+        "proof_status": "PROOF_REQUIRED"
+      },
+      {
+        "id": "NS",
+        "type": "ATK.ClosedMathReal.NSReal",
+        "state": "OPEN",
+        "proof_status": "PROOF_REQUIRED"
+      },
+      {
+        "id": "PNP",
+        "type": "ATK.LigacaoPNP.PneNP",
+        "state": "OPEN",
+        "proof_status": "PROOF_REQUIRED"
+      },
+      {
+        "id": "BSD",
+        "type": "ATK.BSDRefinada.ClayBSDCompleto",
+        "state": "OPEN",
+        "proof_status": "PROOF_REQUIRED"
+      },
+      {
+        "id": "Hodge",
+        "type": "ATK.Conditional.Hodge.HodgeConjecture H",
+        "state": "OPEN",
+        "proof_status": "PROOF_REQUIRED"
+      },
+      {
+        "id": "YM",
+        "type": "ATK.Conditional.YangMills.ClayYM Y",
+        "state": "OPEN",
+        "proof_status": "PROOF_REQUIRED"
+      }
+    ]
+  }
 }

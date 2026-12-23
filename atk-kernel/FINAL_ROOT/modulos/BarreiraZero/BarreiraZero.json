@@ -1,0 +1,361 @@
+{
+  "schema": "mcore.final-root.modulo.v1",
+  "modulo": "ATK.BarreiraZero",
+  "lean_version": "4.35.0",
+  "declaracoes": [
+    {
+      "usa": [
+        "ATK.BaezDuarteBridge.res",
+        "ATK.BaezDuarteBridge.tailS"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BarreiraZero.mellin_cabeca",
+      "natureza": "prova",
+      "modulo": "ATK.BarreiraZero",
+      "linha": 61,
+      "enunciado": "∀ {N : ℕ} (c : Fin N → ℝ) {s : ℂ},\n  0 < s.re →\n    s.re < 1 →\n      riemannZeta s = 0 →\n        ∫ (t : ℝ) in Set.Ioc 0 1, ↑t ^ (s - 1) • ↑(ATK.BaezDuarteBridge.res c t) =\n          1 / s + ↑(ATK.BaezDuarteBridge.tailS c) / (1 - s)",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BarreiraZero.lean#L61"
+    },
+    {
+      "usa": [
+        "ATK.BarreiraZero.barreira"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BarreiraZero.algebra_barreira",
+      "natureza": "prova",
+      "modulo": "ATK.BarreiraZero",
+      "linha": 152,
+      "enunciado": "∀ {s : ℂ},\n  1 / 2 < s.re → s.re < 1 → ∀ (S : ℝ), ATK.BarreiraZero.barreira s ≤ S ^ 2 + (2 * s.re - 1) * ‖1 / s + ↑S / (1 - s)‖ ^ 2",
+      "doc": "`S² + t·|1/ρ + S/(1−ρ)|² ≥ B(ρ)` para todo `S` real (com `t = 2σ−1 > 0`). ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BarreiraZero.lean#L152"
+    },
+    {
+      "usa": [],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BarreiraZero.normSq_eq_add",
+      "natureza": "prova",
+      "modulo": "ATK.BarreiraZero",
+      "linha": 34,
+      "enunciado": "∀ (ρ : ℂ), Complex.normSq ρ = Complex.normSq (1 - ρ) + (2 * ρ.re - 1)",
+      "doc": "`|ρ|² = |1−ρ|² + (2σ−1)`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BarreiraZero.lean#L34"
+    },
+    {
+      "usa": [
+        "ATK.BaezDuarteBridge.res"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BarreiraZero.integral_head_le'",
+      "natureza": "prova",
+      "modulo": "ATK.BarreiraZero",
+      "linha": 76,
+      "enunciado": "∀ {N : ℕ} (c : Fin N → ℝ) {σ : ℝ},\n  1 / 2 < σ →\n    ∀ {l : ℝ},\n      0 < l →\n        MeasureTheory.IntegrableOn (fun t => t ^ (σ - 1) * |ATK.BaezDuarteBridge.res c t|) (Set.Ioc 0 1)\n            MeasureTheory.volume →\n          ∫ (t : ℝ) in Set.Ioc 0 1, t ^ (σ - 1) * |ATK.BaezDuarteBridge.res c t| ≤\n            ((l * ∫ (t : ℝ) in Set.Ioc 0 1, ATK.BaezDuarteBridge.res c t ^ 2) + 1 / (l * (2 * σ - 1))) / 2",
+      "doc": "Em `(0,1]`: `∫ t^{σ−1}|res| ≤ (λ·∫_0^1 res² + 1/(λ(2σ−1)))/2`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BarreiraZero.lean#L76"
+    },
+    {
+      "usa": [
+        "ATK.BarreiraZero.barreira",
+        "ATK.DInfinito.dInf"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BarreiraZero.barreira_le_dInf",
+      "natureza": "prova",
+      "modulo": "ATK.BarreiraZero",
+      "linha": 199,
+      "enunciado": "∀ {ρ : ℂ}, riemannZeta ρ = 0 → 1 / 2 < ρ.re → ρ.re < 1 → ATK.BarreiraZero.barreira ρ ≤ ATK.DInfinito.dInf",
+      "doc": "**`D_∞ ≥ B(ρ)`.** ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BarreiraZero.lean#L199"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN",
+        "ATK.BarreiraZero.barreira"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BarreiraZero.exclusao",
+      "natureza": "prova",
+      "modulo": "ATK.BarreiraZero",
+      "linha": 214,
+      "enunciado": "∀ {ρ : ℂ},\n  1 / 2 < ρ.re → ρ.re < 1 → ∀ {N : ℕ}, ATK.Conditional.Riemann.DN N < ATK.BarreiraZero.barreira ρ → riemannZeta ρ ≠ 0",
+      "doc": "**Região livre de zeros a partir de um valor de `D_N`**: se `D_N < B(ρ)`, então `ζ(ρ) ≠ 0`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BarreiraZero.lean#L214"
+    },
+    {
+      "usa": [
+        "ATK.BaezDuarteBridge.tailS",
+        "ATK.BaezDuarteBridge.res"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BarreiraZero.cabeca_cs",
+      "natureza": "prova",
+      "modulo": "ATK.BarreiraZero",
+      "linha": 121,
+      "enunciado": "∀ {N : ℕ} (c : Fin N → ℝ) {s : ℂ},\n  1 / 2 < s.re →\n    s.re < 1 →\n      riemannZeta s = 0 →\n        (2 * s.re - 1) * ‖1 / s + ↑(ATK.BaezDuarteBridge.tailS c) / (1 - s)‖ ^ 2 ≤\n          ∫ (t : ℝ) in Set.Ioc 0 1, ATK.BaezDuarteBridge.res c t ^ 2",
+      "doc": "**Cauchy–Schwarz na cabeça**: `(2σ−1)·|1/ρ + S/(1−ρ)|² ≤ ∫_0^1 res²`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BarreiraZero.lean#L121"
+    },
+    {
+      "usa": [
+        "ATK.ForaDaLinha.m",
+        "ATK.BarreiraZero.barreira"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BarreiraZero.m_sq_le_barreira",
+      "natureza": "prova",
+      "modulo": "ATK.BarreiraZero",
+      "linha": 226,
+      "enunciado": "∀ {ρ : ℂ}, 1 / 2 < ρ.re → ρ.re < 1 → ATK.ForaDaLinha.m ρ ^ 2 ≤ ATK.BarreiraZero.barreira ρ",
+      "doc": "**A barreira nova domina a do kernel**: `m(ρ)² ≤ B(ρ)`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BarreiraZero.lean#L226"
+    },
+    {
+      "usa": [
+        "ATK.BarreiraZero.barreira",
+        "ATK.Conditional.Riemann.residualSq"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BarreiraZero.barreira_le_residual",
+      "natureza": "prova",
+      "modulo": "ATK.BarreiraZero",
+      "linha": 186,
+      "enunciado": "∀ {ρ : ℂ},\n  riemannZeta ρ = 0 →\n    1 / 2 < ρ.re →\n      ρ.re < 1 → ∀ {N : ℕ} (c : Fin N → ℝ), ATK.BarreiraZero.barreira ρ ≤ ATK.Conditional.Riemann.residualSq N c",
+      "doc": "**Barreira**: um zero com `1/2 < Re ρ < 1` força `‖res‖² ≥ B(ρ)` para todo `N, c`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BarreiraZero.lean#L186"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN",
+        "ATK.BarreiraZero.barreira"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BarreiraZero.regiao_livre_D256",
+      "natureza": "prova",
+      "modulo": "ATK.BarreiraZero",
+      "linha": 219,
+      "enunciado": "ATK.Conditional.Riemann.DN 256 ≤ 823372 / 10 ^ 8 →\n  ∀ {ρ : ℂ}, 1 / 2 < ρ.re → ρ.re < 1 → 823372 / 10 ^ 8 < ATK.BarreiraZero.barreira ρ → riemannZeta ρ ≠ 0",
+      "doc": "**Região livre de zeros da cota numérica de `D_256`** (`ContracaoDN.cert_Dinf_numerico` usa a mesma\nhipótese; ela foi certificada fora do kernel por aritmética intervalar, `pesquisa/rodada3/certificado_D256`):\nnenhum zero com `1/2 < Re ρ < 1` e `B(ρ) > 0,00823372` — por exemplo `Re ρ = 7/8`, `|Im ρ| < 9,46`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BarreiraZero.lean#L219"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.residualSq",
+        "ATK.BaezDuarteBridge.res",
+        "ATK.BaezDuarteBridge.tailS"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BarreiraZero.residual_split",
+      "natureza": "prova",
+      "modulo": "ATK.BarreiraZero",
+      "linha": 141,
+      "enunciado": "∀ {N : ℕ} (c : Fin N → ℝ),\n  ATK.Conditional.Riemann.residualSq N c =\n    (∫ (t : ℝ) in Set.Ioc 0 1, ATK.BaezDuarteBridge.res c t ^ 2) + ATK.BaezDuarteBridge.tailS c ^ 2",
+      "doc": "`‖res‖² = ∫_0^1 res² + S²`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BarreiraZero.lean#L141"
+    },
+    {
+      "usa": [],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BarreiraZero.cs_de_amgm",
+      "natureza": "prova",
+      "modulo": "ATK.BarreiraZero",
+      "linha": 104,
+      "enunciado": "∀ {w J t : ℝ}, 0 < t → 0 ≤ w → 0 ≤ J → (∀ (l : ℝ), 0 < l → w ≤ (l * J + 1 / (l * t)) / 2) → t * w ^ 2 ≤ J",
+      "doc": "De `w ≤ (λJ + 1/(λt))/2` para todo `λ > 0` sai `t·w² ≤ J`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BarreiraZero.lean#L104"
+    },
+    {
+      "usa": [
+        "ATK.BarreiraZero.barreira",
+        "ATK.Conditional.Riemann.DN"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BarreiraZero.barreira_le_DN",
+      "natureza": "prova",
+      "modulo": "ATK.BarreiraZero",
+      "linha": 194,
+      "enunciado": "∀ {ρ : ℂ},\n  riemannZeta ρ = 0 → 1 / 2 < ρ.re → ρ.re < 1 → ∀ (N : ℕ), ATK.BarreiraZero.barreira ρ ≤ ATK.Conditional.Riemann.DN N",
+      "doc": "**`D_N ≥ (2σ−1)|1−ρ|²/|ρ|⁴`** para todo `N`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BarreiraZero.lean#L194"
+    },
+    {
+      "usa": [
+        "ATK.BarreiraZero.barreira"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BarreiraZero.barreira_pos",
+      "natureza": "prova",
+      "modulo": "ATK.BarreiraZero",
+      "linha": 204,
+      "enunciado": "∀ {ρ : ℂ}, 1 / 2 < ρ.re → ρ.re < 1 → 0 < ATK.BarreiraZero.barreira ρ",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BarreiraZero.lean#L204"
+    },
+    {
+      "usa": [
+        "ATK.BarreiraZero.barreira._proof_1"
+      ],
+      "tipo_declaracao": "def",
+      "nome": "ATK.BarreiraZero.barreira",
+      "natureza": "construcao",
+      "modulo": "ATK.BarreiraZero",
+      "linha": 31,
+      "enunciado": "ℂ → ℝ",
+      "doc": "A barreira `B(ρ) = (2σ−1)|1−ρ|²/|ρ|⁴`. ",
+      "definicao": "fun ρ => (2 * ρ.re - 1) * Complex.normSq (1 - ρ) / Complex.normSq ρ ^ 2",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BarreiraZero.lean#L31"
+    },
+    {
+      "usa": [
+        "ATK.BaezDuarteBridge.res",
+        "ATK.BaezDuarteBridge.tailS"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BarreiraZero.mellin_cauda",
+      "natureza": "prova",
+      "modulo": "ATK.BarreiraZero",
+      "linha": 40,
+      "enunciado": "∀ {N : ℕ} (c : Fin N → ℝ) {s : ℂ},\n  s.re < 1 →\n    ∫ (t : ℝ) in Set.Ioi 1, ↑t ^ (s - 1) • ↑(ATK.BaezDuarteBridge.res c t) = -↑(ATK.BaezDuarteBridge.tailS c) / (1 - s)",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BarreiraZero.lean#L40"
+    },
+    {
+      "usa": [
+        "ATK.BaezDuarteBridge.res"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.BarreiraZero.integral_head_nonneg",
+      "natureza": "prova",
+      "modulo": "ATK.BarreiraZero",
+      "linha": 118,
+      "enunciado": "∀ {N : ℕ} (c : Fin N → ℝ), 0 ≤ ∫ (t : ℝ) in Set.Ioc 0 1, ATK.BaezDuarteBridge.res c t ^ 2",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BarreiraZero.lean#L118"
+    }
+  ],
+  "com_axioma_fora_do_padrao": 0,
+  "arquivo": "atk-kernel/ATK/BarreiraZero.lean",
+  "commit_fontes": "61ebcaa0523d2d958b71bdee7ad38c2acbf6da87",
+  "sha256_fonte": "2874740beed96bebfd71ebd92ff3fc34f123fb68f2401bb5761819c44408ebf3",
+  "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BarreiraZero.lean",
+  "estado_pacote": "VERIFIED",
+  "copia": "BarreiraZero.lean é cópia byte a byte da fonte (sha256 igual); a fonte compilada é o arquivo do atk-kernel"
+}
