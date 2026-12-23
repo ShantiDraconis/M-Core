@@ -684,6 +684,39 @@ def fronteira_dn(idx: dict) -> dict:
         "constante_2_mais_gamma_menos_ln_4pi": f(c0, 15),
         "D_Nmax_ln_Nmax_mais_2": f(D[nmax] * mpmath.log(nmax + 2), 10),
     }
+    # teste das propostas "expansão em potências de 1/x" e "sistema bilateral" contra os dados
+    def lsq(Ns, basis):
+        A = mpmath.matrix([[b(n) for b in basis] for n in Ns])
+        y = mpmath.matrix([D[n] for n in Ns])
+        c = mpmath.lu_solve(A.T * A, A.T * y)
+        err = max(abs(D[n] - sum(c[i] * basis[i](n) for i in range(len(basis)))) for n in Ns)
+        return c, err
+    pot = [lambda n: mpmath.mpf(1), lambda n: 1 / mpmath.mpf(n), lambda n: 1 / mpmath.mpf(n) ** 2]
+    lg = [lambda n: 1 / mpmath.log(n), lambda n: 1 / mpmath.log(n) ** 2]
+    faixa = list(range(200, nmax + 1, 10))
+    cA, eA = lsq(faixa, pot)
+    cB, eB = lsq(faixa, lg)
+    cA2, _ = lsq(list(range(200, 801, 10)), pot)
+    cB2, _ = lsq(list(range(200, 801, 10)), lg)
+    predA = sum(cA2[i] * pot[i](nmax) for i in range(3))
+    predB = sum(cB2[i] * lg[i](nmax) for i in range(2))
+    amostras = [n for n in (10, 50, 100, 200, 500, 1000, nmax - 1) if n + 1 in D]
+    out["teste_de_propostas_externas"] = {
+        "ansatz": "D(x) = c₀ + c₁/x + c₂/x² + … e o sistema lim[D(t²) − t²D'(t²)] = 0, lim[D(t⁻²) − t⁻²D'(t⁻²)] = 0",
+        "kernel": ["ATK.ZeroClasses.BDSemPotencia.DN_sem_potencia: D_N não é O(N^{−δ}) para δ > 0 (sem hipótese)",
+                   "FINAL_ROOT.FronteiraDN.sem_expansao_em_potencias: não existe C com D_N ≤ C/N para todo N ≥ 1"],
+        "conclusao_formal": "com c₀ = 0 a expansão daria D_N = O(1/N), excluído pelo kernel; com c₀ > 0, D_N → c₀ > 0 e RH falharia pela ponte. A expansão em potências de 1/x não é compatível com D_N → 0.",
+        "amostras": [{"N": n, "D_N": f(D[n], 10), "N_vezes_D_N": f(n * D[n], 8), "D_N_ln_N": f(D[n] * mpmath.log(n), 8),
+                      "N_vezes_D_N_menos_D_N_mais_1": f(n * (D[n] - D[n + 1]), 8),
+                      "R_N_discreto": f(D[n] + n * (D[n] - D[n + 1]), 8)} for n in amostras],
+        "ajuste_potencias_200_a_Nmax": {"c0": f(cA[0], 8), "c1": f(cA[1], 8), "c2": f(cA[2], 8), "erro_max": mpmath.nstr(eA, 3)},
+        "ajuste_log_200_a_Nmax": {"a": f(cB[0], 8), "b": f(cB[1], 8), "erro_max": mpmath.nstr(eB, 3)},
+        "extrapolacao_de_200_800_para_Nmax": {"real": f(D[nmax], 10), "potencias": f(predA, 10), "log": f(predB, 10)},
+        "leitura_numerica": "os dois ajustes têm erro máximo da mesma ordem neste intervalo; os dados finitos não discriminam (amostra_finita_nao_decide). N·D_N cresce sem parar e D_N·ln N fica perto de 0,046; os incrementos N(D_N − D_{N+1}) oscilam, então a derivada de uma extensão diferenciável não é determinada pelos dados.",
+        "sistema_bilateral": ["primeira equação: para extensão com x·D'(x) → 0 equivale a D → 0 (reescrita da obrigação aberta)",
+                              "segunda equação: D só existe para N ≥ 0 (D₀ = 1); qualquer extensão contínua em 0 dá limite D(0) = 1 ≠ 0, então ela é falsa"],
+        "algebra_de_zeros_e_infinitos": "t^{−a}·t^{b} = t^{b−a}, derivadas de t^{±a} e (1 − x d/dx)x^{−j} = (j+1)x^{−j}: corretas, elementares, sem efeito sobre D_N",
+    }
     out["correcoes_ao_texto_externo"] = [
         f"D₁ = 0,3142575… é a normalização em (0,1) (denominador log 2π − γ − 1); o D_N do kernel tem D₁ = {f(d1, 12)} (ATK.GramExato.DN_um), e o CSV concorda até {mpmath.nstr(abs(D[1] - d1), 2)}.",
         f"A tabela D₂ = 0,173…, D₆₄ = 0,0112… não veio de execução registrada (o próprio texto o admite); os valores do repositório são D₂ = {f(D[2], 12)}, D₆₄ = {f(D[64], 12)}.",
@@ -1506,6 +1539,24 @@ def tex_dn(M: dict) -> str:
         L += [r"\bottomrule\end{longtable}}", "",
               tx(f"Minorante harmônica por passo ({mh['hipotese']}): vale em {mh['vale_em']} de {mh['de']} passos; primeira falha em n = {mh['primeira_falha_n']}. "
                  f"Minorante diádica: (k+2)β_k entre {md['minimo']} e {md['maximo']} para k ≤ {md['k_ate']}; {md['leitura']}."), ""]
+    tp = dn.get("teste_de_propostas_externas")
+    if tp:
+        L += [r"\subsection*{Teste das propostas: expansão em potências e sistema bilateral}",
+              tx("Proposta: " + tp["ansatz"] + "."), "", r"\begin{itemize}\setlength{\itemsep}{1pt}"]
+        L += [r"\item " + txb(x) for x in tp["kernel"]]
+        L += [r"\item \textbf{Conclusão formal}: " + tx(tp["conclusao_formal"]), r"\end{itemize}",
+              r"{\scriptsize\begin{longtable}{rlllll}",
+              r"\toprule $N$ & $D_N$ & $N D_N$ & $D_N\ln N$ & $N(D_N-D_{N+1})$ & $D_N+N(D_N-D_{N+1})$ \\ \midrule"]
+        for r in tp["amostras"]:
+            L.append(f"{r['N']} & {tx(r['D_N'])} & {tx(r['N_vezes_D_N'])} & {tx(r['D_N_ln_N'])} & {tx(r['N_vezes_D_N_menos_D_N_mais_1'])} & {tx(r['R_N_discreto'])} \\\\")
+        a, b, e = tp["ajuste_potencias_200_a_Nmax"], tp["ajuste_log_200_a_Nmax"], tp["extrapolacao_de_200_800_para_Nmax"]
+        L += [r"\bottomrule\end{longtable}}",
+              tx(f"Ajuste c₀ + c₁/N + c₂/N² em [200, {nm['N_max']}]: c₀ = {a['c0']}, c₁ = {a['c1']}, c₂ = {a['c2']}, erro máximo {a['erro_max']}. "
+                 f"Ajuste a/ln N + b/ln² N: a = {b['a']}, b = {b['b']}, erro máximo {b['erro_max']}. "
+                 f"Extrapolação de [200, 800] para N = {nm['N_max']}: real {e['real']}, potências {e['potencias']}, log {e['log']}. "
+                 + tp["leitura_numerica"]), "", r"\begin{itemize}\setlength{\itemsep}{1pt}"]
+        L += [r"\item " + tx(x) for x in tp["sistema_bilateral"]]
+        L += [r"\item " + tx(tp["algebra_de_zeros_e_infinitos"]), r"\end{itemize}", ""]
     if dn.get("correcoes_ao_texto_externo"):
         L += [r"\subsection*{Correções ao texto externo colado na conversa}", r"\begin{itemize}\setlength{\itemsep}{1pt}"]
         L += [r"\item " + txb(x) for x in dn["correcoes_ao_texto_externo"]]
@@ -1649,6 +1700,9 @@ def gen_tex(M: dict) -> str:
 \newXeTeXintercharclass\FBclass
 \XeTeXcharclass"27FA=\FBclass
 \XeTeXcharclass"1D4DD=\FBclass
+\XeTeXcharclass"2A05=\FBclass
+\XeTeXcharclass"2A06=\FBclass
+\XeTeXcharclass"22EF=\FBclass
 \XeTeXinterchartoks 0 \FBclass = {\begingroup\fallbackfont}
 \XeTeXinterchartoks 4095 \FBclass = {\begingroup\fallbackfont}
 \XeTeXinterchartoks \FBclass 0 = {\endgroup}
@@ -2003,6 +2057,17 @@ def gen_md(M: dict) -> str:
         mh, md = nm["minorante_harmonica_por_passo"], nm["minorante_diadica"]
         L += ["", f"- Minorante harmônica por passo: vale em {mh['vale_em']} de {mh['de']} passos; primeira falha em n = {mh['primeira_falha_n']}.",
               f"- Minorante diádica: (k+2)β_k ∈ [{md['minimo']}, {md['maximo']}] para k ≤ {md['k_ate']}; {md['leitura']}."]
+    tp = dn.get("teste_de_propostas_externas")
+    if tp:
+        L += ["", "### Teste das propostas: expansão em potências e sistema bilateral", "", f"Proposta: {tp['ansatz']}.", ""]
+        L += [f"- {x}" for x in tp["kernel"]] + [f"- **Conclusão formal**: {tp['conclusao_formal']}", "",
+              "| N | D_N | N·D_N | D_N·ln N | N(D_N − D_{N+1}) | D_N + N(D_N − D_{N+1}) |", "|---|---|---|---|---|---|"]
+        for r in tp["amostras"]:
+            L.append(f"| {r['N']} | {r['D_N']} | {r['N_vezes_D_N']} | {r['D_N_ln_N']} | {r['N_vezes_D_N_menos_D_N_mais_1']} | {r['R_N_discreto']} |")
+        a, b, e = tp["ajuste_potencias_200_a_Nmax"], tp["ajuste_log_200_a_Nmax"], tp["extrapolacao_de_200_800_para_Nmax"]
+        L += ["", f"- Ajuste potências: c₀ = {a['c0']}, c₁ = {a['c1']}, c₂ = {a['c2']} (erro máx. {a['erro_max']}); ajuste log: a = {b['a']}, b = {b['b']} (erro máx. {b['erro_max']}).",
+              f"- Extrapolação [200, 800] → N = {nm.get('N_max')}: real {e['real']}, potências {e['potencias']}, log {e['log']}. {tp['leitura_numerica']}"]
+        L += [f"- {x}" for x in tp["sistema_bilateral"]] + [f"- {tp['algebra_de_zeros_e_infinitos']}"]
     if dn.get("correcoes_ao_texto_externo"):
         L += ["", "Correções ao texto externo:", ""] + [f"- {x}" for x in dn["correcoes_ao_texto_externo"]]
     L += ["", "## Divergências de parâmetro (correção exata proposta, não aplicada)", ""]

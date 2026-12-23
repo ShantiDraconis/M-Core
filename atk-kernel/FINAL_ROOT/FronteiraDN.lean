@@ -7,6 +7,7 @@ import ATK.DiscreteLoss
 import ATK.LogarithmicLoss
 import ATK.RHThresholdGain
 import ATK.RHCaptureAsymptotic
+import ATK.ZeroClasses.BDSemPotencia
 
 /-!
 # FINAL_ROOT — fronteira de `D_N` (campo `rh`): o que já está provado e o que falta
@@ -27,7 +28,7 @@ prova `D_N → 0`: essa é a obrigação aberta, equivalente a RH pela ponte de 
 | captura quadrática | `d − b²/s` é o mínimo de `d − 2by + sy²` (passo de Schur) | `RHCaptureAlgebra` |
 | critério de ganho | `D → 0 ⟺ ganho uniforme`; cauda `∑ (D_{N+k} − D_{N+k+1}) = D_N − D_∞` | `ATK.GramExato` |
 | ganho por limiar | `ThresholdGain ⟺ D_N → 0`; `ThresholdGain ⇒ RH`; captura divergente ⇒ `d → 0` | `RHThresholdGain`, `RHCaptureAsymptotic` |
-| obstruções | contração geométrica impossível sob piso log; amostra finita não decide | `ATK.ContracaoDN` |
+| obstruções | contração geométrica impossível (também sem o piso citado); amostra finita não decide; `D_N` não é `O(N^{−δ})` | `ATK.ContracaoDN`, `ATK.ZeroClasses.BDSemPotencia` |
 | pontes para RH | `inf D = 0 ⇒ RH`; cota log uniforme ⇒ RH; perda relativa ilimitada ⇒ RH | `ATK.BaezDuarteBridge` |
 
 Compilação: `lake build FINAL_ROOT_DN` (alvo próprio). Sem `sorry`, `admit`, `axiom` nem
@@ -111,6 +112,22 @@ alias passo_relativo_concreto := ATK.RHCaptureAsymptotic.concrete_relative_step
 
 alias contracao_impossivel := ATK.ContracaoDN.contracao_impossivel
 alias amostra_finita_nao_decide := ATK.ContracaoDN.amostra_finita_nao_decide
+/-- Sem hipótese: não existe `q < 1` com `D_{2N} ≤ q D_N` a partir de algum `N₀`. -/
+alias contracao_impossivel_incondicional := ATK.ZeroClasses.BDSemPotencia.contracao_impossivel_incond
+/-- Sem hipótese: para nenhum `δ > 0` vale `D_N ≤ K N^{−δ}` para todo `N ≥ 1`. -/
+alias sem_lei_de_potencia := ATK.ZeroClasses.BDSemPotencia.DN_sem_potencia
+
+/-- **Nenhuma expansão `D(x) = c₁/x + c₂/x² + ⋯` (termo constante nulo) majora `D_N`**: não existe
+`C` com `D_N ≤ C/N` para todo `N ≥ 1`. Logo uma expansão em potências de `1/x` só é compatível
+com `D_N` se o termo constante for positivo, e então `D_N` não tende a zero. -/
+theorem sem_expansao_em_potencias (C : ℝ) :
+    ¬ ∀ N : ℕ, 1 ≤ N → ATK.Conditional.Riemann.DN N ≤ C / (N : ℝ) := by
+  intro h
+  apply ATK.ZeroClasses.BDSemPotencia.DN_sem_potencia (δ := 1) one_pos
+  refine ⟨C, fun N hN => ?_⟩
+  rw [Real.rpow_neg_one]
+  calc ATK.Conditional.Riemann.DN N ≤ C / (N : ℝ) := h N hN
+    _ = C * (N : ℝ)⁻¹ := div_eq_mul_inv C (N : ℝ)
 
 /-! ## Pontes para RH (condicionais à obrigação aberta) -/
 
@@ -140,6 +157,8 @@ end FINAL_ROOT.FronteiraDN
 #print axioms FINAL_ROOT.FronteiraDN.tende_zero_de_captura_divergente
 #print axioms FINAL_ROOT.FronteiraDN.contracao_impossivel
 #print axioms FINAL_ROOT.FronteiraDN.amostra_finita_nao_decide
+#print axioms FINAL_ROOT.FronteiraDN.sem_lei_de_potencia
+#print axioms FINAL_ROOT.FronteiraDN.sem_expansao_em_potencias
 #print axioms FINAL_ROOT.FronteiraDN.rh_de_inf_zero
 #print axioms FINAL_ROOT.FronteiraDN.rh_de_cota_log
 #print axioms FINAL_ROOT.FronteiraDN.rh_de_perda_relativa_ilimitada

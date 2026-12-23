@@ -108,6 +108,9 @@ Módulo [`FronteiraDN.lean`](FronteiraDN.lean) (alvo `FINAL_ROOT_DN`). Normaliza
 | `passo_relativo_concreto` | `ATK.RHCaptureAsymptotic.concrete_relative_step` ([RHCaptureAsymptotic.lean:23](https://github.com/ShantiDraconis/M-Core/blob/5840816b873b179c074c4f2578a4f00bcabca19b/atk-kernel/ATK/RHCaptureAsymptotic.lean#L23)) | `theorem concrete_relative_step (N : ℕ → ℕ) (hpos : ∀ j, 0 < ATK.Conditional.Riemann.DN (N j)) (j : ℕ) : ATK.Conditional.Riemann.DN (N (j+1)) = ATK.Conditional.Riemann.DN (N j) * (1 - (ATK.Conditional.Riemann.DN (N j) - ATK.Conditional.Riemann.DN (N (j+1))) / A` |
 | `contracao_impossivel` | `ATK.ContracaoDN.contracao_impossivel` ([ContracaoDN.lean:118](https://github.com/ShantiDraconis/M-Core/blob/bbfd32b16d12d328c6ba6429cbca461f6a254756/atk-kernel/ATK/ContracaoDN.lean#L118)) | `theorem contracao_impossivel (h : PisoLog) : ¬ ∃ q : ℝ, 0 ≤ q ∧ q < 1 ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, DN (2 * N) ≤ q * DN N` |
 | `amostra_finita_nao_decide` | `ATK.ContracaoDN.amostra_finita_nao_decide` ([ContracaoDN.lean:126](https://github.com/ShantiDraconis/M-Core/blob/bbfd32b16d12d328c6ba6429cbca461f6a254756/atk-kernel/ATK/ContracaoDN.lean#L126)) | `theorem amostra_finita_nao_decide (d : ℕ → ℝ) (N : ℕ) (hd : ∀ m n, m ≤ n → n ≤ N → d n ≤ d m) (hpos : 0 < d N) : (∃ f : ℕ → ℝ, Antitone f ∧ (∀ n, 0 ≤ f n) ∧ (∀ n ≤ N, f n = d n) ∧ Tendsto f atTop (𝓝 0)) ∧ (∃ g : ℕ → ℝ, Antitone g ∧ (∀ n, 0 ≤ g n) ∧ (∀ n ≤ N, g` |
+| `contracao_impossivel_incondicional` | `ATK.ZeroClasses.BDSemPotencia.contracao_impossivel_incond` ([BDSemPotencia.lean:77](https://github.com/ShantiDraconis/M-Core/blob/c8e5cc1ddc5d94fc86a87b99982a50393f768f33/atk-kernel/ATK/ZeroClasses/BDSemPotencia.lean#L77)) | `theorem contracao_impossivel_incond : ¬ ∃ q : ℝ, 0 ≤ q ∧ q < 1 ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, DN (2 * N) ≤ q * DN N` |
+| `sem_lei_de_potencia` | `ATK.ZeroClasses.BDSemPotencia.DN_sem_potencia` ([BDSemPotencia.lean:61](https://github.com/ShantiDraconis/M-Core/blob/c8e5cc1ddc5d94fc86a87b99982a50393f768f33/atk-kernel/ATK/ZeroClasses/BDSemPotencia.lean#L61)) | `theorem DN_sem_potencia {δ : ℝ} (hδ : 0 < δ) : ¬ ∃ K : ℝ, ∀ N : ℕ, 1 ≤ N → DN N ≤ K * (N : ℝ) ^ (-δ)` |
+| `sem_expansao_em_potencias` | `(novo)` | `theorem sem_expansao_em_potencias (C : ℝ) : ¬ ∀ N : ℕ, 1 ≤ N → ATK.Conditional.Riemann.DN N ≤ C / (N : ℝ)` |
 | `rh_de_inf_zero` | `ATK.BaezDuarteBridge.riemann_of_iInf_zero` ([BaezDuarteBridge.lean:374](https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean#L374)) | `theorem riemann_of_iInf_zero (h : ⨅ N, DN N = 0) : RiemannHypothesis` |
 | `rh_de_cota_log` | `ATK.BaezDuarteBridge.riemann_of_uniformLogBound` ([BaezDuarteBridge.lean:384](https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean#L384)) | `theorem riemann_of_uniformLogBound (h : UniformLogBound) : RiemannHypothesis` |
 | `rh_de_perda_relativa_ilimitada` | `ATK.BaezDuarteBridge.riemann_of_unbounded_relative_loss` ([BaezDuarteBridge.lean:389](https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean#L389)) | `theorem riemann_of_unbounded_relative_loss (h : ∀ B : ℝ, ∃ N : ℕ, B < ∑ n ∈ Finset.range N, (1 - DN (n+1) / DN n)) : RiemannHypothesis` |
@@ -155,6 +158,30 @@ Números de `atk-kernel/numerics/dn_N1500_prec45.csv` (atk-kernel/numerics/run_d
 
 - Minorante harmônica por passo: vale em 35 de 1500 passos; primeira falha em n = 0.
 - Minorante diádica: (k+2)β_k ∈ [1.0289503, 2.5160853] para k ≤ 9; compatível com β_k ≥ c/(k+2), c≈1, nos dados finitos; com c = 1 equivale a D_{2^m} ≤ D_1/(m+1), a forma diádica da cota logarítmica O1 (aberta).
+
+### Teste das propostas: expansão em potências e sistema bilateral
+
+Proposta: D(x) = c₀ + c₁/x + c₂/x² + … e o sistema lim[D(t²) − t²D'(t²)] = 0, lim[D(t⁻²) − t⁻²D'(t⁻²)] = 0.
+
+- ATK.ZeroClasses.BDSemPotencia.DN_sem_potencia: D_N não é O(N^{−δ}) para δ > 0 (sem hipótese)
+- FINAL_ROOT.FronteiraDN.sem_expansao_em_potencias: não existe C com D_N ≤ C/N para todo N ≥ 1
+- **Conclusão formal**: com c₀ = 0 a expansão daria D_N = O(1/N), excluído pelo kernel; com c₀ > 0, D_N → c₀ > 0 e RH falharia pela ponte. A expansão em potências de 1/x não é compatível com D_N → 0.
+
+| N | D_N | N·D_N | D_N·ln N | N(D_N − D_{N+1}) | D_N + N(D_N − D_{N+1}) |
+|---|---|---|---|---|---|
+| 10 | 0.02377186556 | 0.23771866 | 0.054736743 | 0.03327421 | 0.057046075 |
+| 50 | 0.01186904887 | 0.59345244 | 0.046431992 | 0.0018357937 | 0.013704843 |
+| 100 | 0.0101887625 | 1.0188763 | 0.046920985 | 0.0053140145 | 0.015502777 |
+| 200 | 0.008920725383 | 1.7841451 | 0.047264834 | 0.015529197 | 0.024449923 |
+| 500 | 0.007419858012 | 3.709929 | 0.04611151 | 0.001642629 | 0.009062487 |
+| 1000 | 0.00655596393 | 6.5559639 | 0.045286994 | 0.0031546917 | 0.0097106556 |
+| 1499 | 0.006244258426 | 9.3601434 | 0.045661474 | 0.00020077727 | 0.0064450357 |
+
+- Ajuste potências: c₀ = 0.0055856369, c₁ = 1.0532033, c₂ = -89.611238 (erro máx. 0.000309); ajuste log: a = 0.042930188, b = 0.016884298 (erro máx. 0.000217).
+- Extrapolação [200, 800] → N = 1500: real 0.006244124485, potências 0.006194044155, log 0.006119967907. os dois ajustes têm erro máximo da mesma ordem neste intervalo; os dados finitos não discriminam (amostra_finita_nao_decide). N·D_N cresce sem parar e D_N·ln N fica perto de 0,046; os incrementos N(D_N − D_{N+1}) oscilam, então a derivada de uma extensão diferenciável não é determinada pelos dados.
+- primeira equação: para extensão com x·D'(x) → 0 equivale a D → 0 (reescrita da obrigação aberta)
+- segunda equação: D só existe para N ≥ 0 (D₀ = 1); qualquer extensão contínua em 0 dá limite D(0) = 1 ≠ 0, então ela é falsa
+- t^{−a}·t^{b} = t^{b−a}, derivadas de t^{±a} e (1 − x d/dx)x^{−j} = (j+1)x^{−j}: corretas, elementares, sem efeito sobre D_N
 
 Correções ao texto externo:
 
