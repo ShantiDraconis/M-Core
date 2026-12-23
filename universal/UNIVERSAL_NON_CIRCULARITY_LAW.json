@@ -1,0 +1,108 @@
+{
+  "schema": "1.0",
+  "scope": "ALL_SHANTIDRACONIS_REPOSITORIES_CURRENT_AND_FUTURE",
+  "policy": "MANDATORY",
+  "kernel_status": "NOT_VERIFIED",
+  "lean_module": "ATK.UniversalNonCircularity",
+  "laws": [
+    {
+      "id": "NC01",
+      "name": "Independent justification",
+      "sublaws": [
+        "No self premise",
+        "No transitive self dependency",
+        "No unproved equivalent premise"
+      ]
+    },
+    {
+      "id": "NC02",
+      "name": "Semantic fidelity",
+      "sublaws": [
+        "Preserve original statement",
+        "Preserve valid equivalences",
+        "Require independent anchor"
+      ]
+    },
+    {
+      "id": "NC03",
+      "name": "Certification",
+      "sublaws": [
+        "Audit transitive axioms",
+        "Reject artificial witnesses",
+        "Require kernel evidence"
+      ]
+    },
+    {
+      "id": "NC04",
+      "name": "Operational integrity",
+      "sublaws": [
+        "Deduplicate attempts",
+        "Bound retries",
+        "Record evidence and blockers"
+      ]
+    }
+  ],
+  "operators": [
+    {
+      "name": "depends",
+      "suboperators": [
+        "edge",
+        "join"
+      ]
+    },
+    {
+      "name": "rank",
+      "suboperators": [
+        "decreases",
+        "chain_decreases",
+        "no_cycle"
+      ]
+    },
+    {
+      "name": "transfer",
+      "suboperators": [
+        "compose",
+        "anchor"
+      ]
+    },
+    {
+      "name": "restrict",
+      "suboperators": [
+        "pullback dependency",
+        "pullback rank"
+      ]
+    },
+    {
+      "name": "witness",
+      "suboperators": [
+        "positive",
+        "negative",
+        "incompatible"
+      ]
+    }
+  ],
+  "numeric_classes": [
+    {
+      "name": "rank",
+      "domain": "Nat"
+    },
+    {
+      "name": "NumericVector",
+      "domain": "Fin n → Real"
+    },
+    {
+      "name": "Nonnegative",
+      "predicate": "∀ i, 0 ≤ x i"
+    },
+    {
+      "name": "ZeroVector",
+      "predicate": "∀ i, x i = 0"
+    },
+    {
+      "name": "PositiveCoordinate",
+      "predicate": "∃ i, 0 < x i"
+    }
+  ],
+  "promotion": "BLOCK_UNTIL_KERNEL_AND_FIDELITY_AUDIT",
+  "global_rollout": "PENDING"
+}
