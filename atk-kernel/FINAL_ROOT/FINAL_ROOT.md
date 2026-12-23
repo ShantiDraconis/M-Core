@@ -2,7 +2,7 @@
 
 Pacote gerado de `FINAL_ROOT.lean` (fonte canônica) por `gerador/gen_final_root.py`. O Lean é a autoridade; `FINAL_ROOT.json` é o índice universal; os demais formatos derivam dele.
 
-- Commit das fontes: `61ebcaa0523d2d958b71bdee7ad38c2acbf6da87`
+- Commit das fontes: `381e4f5a70e9dbbe24a6d8399face77bf55d06c3`
 - Lean: 4.35.0 (leanprover/lean4:v4.35.0), Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`
 - **FINAL_ROOT_CLASSICAL: 0/7** (`MCore.Terminal.nenhuma_fechada`)
 - FINAL_ROOT_MATH: habitante `CLOSED_FDE` nas linhas RH e Beal (`ATK.FDEClosure.closedFDE_RH_Beal`), que não decide os enunciados (`ATK.FDEClosure.closed_fde_nao_decide`).
@@ -53,101 +53,101 @@ Uma proposta externa (por exemplo, colada de outro assistente) entra neste pacot
 
 ## Núcleo terminal
 
-| id | papel | declaração | estado | relação com Pᵢ | depende |
-|---|---|---|---|---|---|
-| G.V2 | definicao | [`ATK.FinalRootSpec.FINAL_ROOT`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/FinalRootSpec.lean#L60) | VERIFIED | NAO_APLICAVEL | — |
-| G.exato | equivalencia | [`ATK.FinalRootSpec.final_root_nonempty_iff`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/FinalRootSpec.lean#L121) | VERIFIED | NAO_APLICAVEL | G.V2 |
-| G.exato_real | equivalencia | [`ATK.FinalRootSpec.final_root_real_nonempty_iff`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/FinalRootSpec.lean#L159) | VERIFIED | NAO_APLICAVEL | G.V2 |
-| G.produtores | reducao | [`ATK.FinalRootSpec.produtores_de_final_root`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/FinalRootSpec.lean#L105) | VERIFIED | NAO_APLICAVEL | G.V2 |
-| G.raiz | reducao | [`ATK.FinalRoot.raiz_de_produtores`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/FinalRoot.lean#L81) | VERIFIED | NAO_APLICAVEL | G.produtores |
-| G.CLASSICO | terminal | [`MCore.Terminal.FINAL_ROOT_SETE_OS`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/TerminalObligationAudit.lean#L56) | PROOF_REQUIRED | NAO_APLICAVEL | w_RH, w_PNP, w_NS, w_YM, w_BSD, w_Hodge, w_Beal |
-| G.classico_trivial | prova | [`MCore.Terminal.final_root_sete_classico`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/TerminalObligationAudit.lean#L99) | VERIFIED | NAO_APLICAVEL | G.CLASSICO |
-| G.MATH | definicao | [`ATK.Coexistence.FINAL_ROOT_MATH`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/Coexistence.lean#L176) | VERIFIED | NAO_APLICAVEL | — |
-| G.math_para_classico | reducao | [`ATK.Coexistence.math_to_classical`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/Coexistence.lean#L187) | VERIFIED | NAO_APLICAVEL | G.MATH, G.CLASSICO |
-| G.math_residuos | prova | [`ATK.Coexistence.final_root_math_residuos`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/Coexistence.lean#L179) | VERIFIED | NAO_APLICAVEL | G.MATH |
-| G.FDE | definicao | [`ATK.FDEClosure.CLOSED_FDE`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/FDEClosure.lean#L34) | VERIFIED | NAO_APLICAVEL | G.MATH |
-| G.FDE_RH_Beal | habitante | [`ATK.FDEClosure.closedFDE_RH_Beal`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/FDEClosure.lean#L40) | CLOSED_FDE | NAO_APLICAVEL | G.FDE |
-| G.fde_nao_decide | prova | [`ATK.FDEClosure.closed_fde_nao_decide`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/FDEClosure.lean#L55) | VERIFIED | NAO_APLICAVEL | G.FDE |
-| G.convergente_nao_fecha | prova | [`ATK.ConvergenceLedger.converging_never_closes`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ConvergenceLedger.lean#L155) | VERIFIED | NAO_APLICAVEL | — |
-| G.sem_elo_mais_fraco | prova | [`ATK.MapaLacunas.sem_elo_estritamente_mais_fraco`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/MapaLacunas.lean#L33) | VERIFIED | NAO_APLICAVEL | — |
-| G.elo_residual | equivalencia | [`ATK.MapaLacunas.elo_residual_equivalente`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/MapaLacunas.lean#L29) | VERIFIED | NAO_APLICAVEL | — |
-| G.conflito | prova | [`ATK.ConflictResolution.conflict_theorem`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ConflictResolution.lean#L5) | VERIFIED | NAO_APLICAVEL | — |
-| G.contexto_residual | prova | [`ATK.ConflictResolution.shared_context_residual`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ConflictResolution.lean#L18) | VERIFIED | NAO_APLICAVEL | — |
-| G.cauda | prova | [`ATK.TruncamentoCauda.estrita_nao_passa_ao_limite`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/TruncamentoCauda.lean#L88) | VERIFIED | NAO_APLICAVEL | — |
-| G.testemunha_condicional | reducao | [`ATK.ObligationChains.testemunhaFinalRoot`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ObligationChains.lean#L150) | VERIFIED | NAO_APLICAVEL | RH.1, Beal.1 |
+| id | papel | declaração | estado | relação com Pᵢ | depende | origem |
+|---|---|---|---|---|---|---|
+| G.V2 | definicao | [`ATK.FinalRootSpec.FINAL_ROOT`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/FinalRootSpec.lean#L60) | VERIFIED | NAO_APLICAVEL | — | #208 `cc8bd5bf` |
+| G.exato | equivalencia | [`ATK.FinalRootSpec.final_root_nonempty_iff`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/FinalRootSpec.lean#L121) | VERIFIED | NAO_APLICAVEL | G.V2 | #208 `cc8bd5bf` |
+| G.exato_real | equivalencia | [`ATK.FinalRootSpec.final_root_real_nonempty_iff`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/FinalRootSpec.lean#L159) | VERIFIED | NAO_APLICAVEL | G.V2 | #208 `cc8bd5bf` |
+| G.produtores | reducao | [`ATK.FinalRootSpec.produtores_de_final_root`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/FinalRootSpec.lean#L105) | VERIFIED | NAO_APLICAVEL | G.V2 | #208 `cc8bd5bf` |
+| G.raiz | reducao | [`ATK.FinalRoot.raiz_de_produtores`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/FinalRoot.lean#L81) | VERIFIED | NAO_APLICAVEL | G.produtores | #258 `b06bcb23` |
+| G.CLASSICO | terminal | [`MCore.Terminal.FINAL_ROOT_SETE_OS`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/TerminalObligationAudit.lean#L56) | PROOF_REQUIRED | NAO_APLICAVEL | w_RH, w_PNP, w_NS, w_YM, w_BSD, w_Hodge, w_Beal | #252 `853e2eb3` |
+| G.classico_trivial | prova | [`MCore.Terminal.final_root_sete_classico`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/TerminalObligationAudit.lean#L99) | VERIFIED | NAO_APLICAVEL | G.CLASSICO | #252 `d02a44a3` |
+| G.MATH | definicao | [`ATK.Coexistence.FINAL_ROOT_MATH`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Coexistence.lean#L176) | VERIFIED | NAO_APLICAVEL | — | #246 `90e32109` |
+| G.math_para_classico | reducao | [`ATK.Coexistence.math_to_classical`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Coexistence.lean#L187) | VERIFIED | NAO_APLICAVEL | G.MATH, G.CLASSICO | #246 `90e32109` |
+| G.math_residuos | prova | [`ATK.Coexistence.final_root_math_residuos`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Coexistence.lean#L179) | VERIFIED | NAO_APLICAVEL | G.MATH | #246 `90e32109` |
+| G.FDE | definicao | [`ATK.FDEClosure.CLOSED_FDE`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/FDEClosure.lean#L34) | VERIFIED | NAO_APLICAVEL | G.MATH | #252 `790df19f` |
+| G.FDE_RH_Beal | habitante | [`ATK.FDEClosure.closedFDE_RH_Beal`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/FDEClosure.lean#L40) | CLOSED_FDE | NAO_APLICAVEL | G.FDE | #252 `790df19f` |
+| G.fde_nao_decide | prova | [`ATK.FDEClosure.closed_fde_nao_decide`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/FDEClosure.lean#L55) | VERIFIED | NAO_APLICAVEL | G.FDE | #252 `790df19f` |
+| G.convergente_nao_fecha | prova | [`ATK.ConvergenceLedger.converging_never_closes`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ConvergenceLedger.lean#L155) | VERIFIED | NAO_APLICAVEL | — | #246 `90e32109` |
+| G.sem_elo_mais_fraco | prova | [`ATK.MapaLacunas.sem_elo_estritamente_mais_fraco`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/MapaLacunas.lean#L33) | VERIFIED | NAO_APLICAVEL | — | #278 `9a27c1c1` |
+| G.elo_residual | equivalencia | [`ATK.MapaLacunas.elo_residual_equivalente`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/MapaLacunas.lean#L29) | VERIFIED | NAO_APLICAVEL | — | #278 `9a27c1c1` |
+| G.conflito | prova | [`ATK.ConflictResolution.conflict_theorem`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ConflictResolution.lean#L5) | VERIFIED | NAO_APLICAVEL | — | #240 `c5fa8cbe` |
+| G.contexto_residual | prova | [`ATK.ConflictResolution.shared_context_residual`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ConflictResolution.lean#L18) | VERIFIED | NAO_APLICAVEL | — | #240 `c5fa8cbe` |
+| G.cauda | prova | [`ATK.TruncamentoCauda.estrita_nao_passa_ao_limite`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/TruncamentoCauda.lean#L88) | VERIFIED | NAO_APLICAVEL | — | #264 `4954d561` |
+| G.testemunha_condicional | reducao | [`ATK.ObligationChains.testemunhaFinalRoot`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ObligationChains.lean#L150) | VERIFIED | NAO_APLICAVEL | RH.1, Beal.1 | #252 `790df19f` |
 
 ## Hipótese de Riemann
 
-| id | papel | declaração | estado | relação com Pᵢ | depende |
-|---|---|---|---|---|---|
-| w_RH | terminal | [`ATK.EnunciadosOficiais.RH`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/EnunciadosOficiais.lean#L26) | PROOF_REQUIRED | NAO_APLICAVEL | RH.1, RH.4, RH.ULB, w_RH.F1, w_RH.F2, w_RH.F3, w_RH.F4, w_RH.F5, w_RH.F6, w_RH.F7, w_RH.F8 |
-| RH.1 | elo_aberto | [`ATK.ObligationChains.RH_TN`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ObligationChains.lean#L32) | PROOF_REQUIRED | EQUIVALENTE | — |
-| RH.2 | descarga | [`ATK.ObligationChains.RH_Edrei`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ObligationChains.lean#L36) | CLOSED_MATH | NAO_APLICAVEL | — |
-| RH.3 | elo_aberto | [`ATK.ObligationChains.RH_CD3`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ObligationChains.lean#L81) | PROOF_REQUIRED | MAIS_FRACO_OU_IGUAL | RH.1 |
-| RH.3k | elo_aberto | [`ATK.JanelasOrdemK.RH_CDk`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/JanelasOrdemK.lean#L50) | PROOF_REQUIRED | MAIS_FRACO_OU_IGUAL | RH.1 |
-| RH.4 | elo_aberto | [`ATK.ObligationChains.RH_DInf`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ObligationChains.lean#L92) | PROOF_REQUIRED | EQUIVALENTE | — |
-| RH.ULB | elo_aberto | [`ATK.Conditional.Riemann.UniformLogBound`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/Conditional/Riemann.lean#L52) | PROOF_REQUIRED | MAIS_FORTE_OU_IGUAL | — |
-| RH.c.rh_iff_tn | equivalencia | [`ATK.MapaLacunas.rh_iff_tn`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/MapaLacunas.lean#L44) | VERIFIED | NAO_APLICAVEL | RH.1, RH.2 |
-| RH.c.rh_de_tn | reducao | [`ATK.ObligationChains.rh_de_tn`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ObligationChains.lean#L41) | VERIFIED | NAO_APLICAVEL | RH.1 |
-| RH.c.tn_janela | reducao | [`ATK.ObligationChains.tn_janela`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ObligationChains.lean#L70) | VERIFIED | NAO_APLICAVEL | RH.1 |
-| RH.c.tn_cd3 | reducao | [`ATK.ObligationChains.tn_cd3`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ObligationChains.lean#L74) | VERIFIED | NAO_APLICAVEL | RH.1, RH.3 |
-| RH.c.rh_de_dinf | reducao | [`ATK.ObligationChains.rh_de_dinf`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ObligationChains.lean#L95) | VERIFIED | NAO_APLICAVEL | RH.4 |
-| RH.c.dinf_iff_tn | equivalencia | [`ATK.MapaLacunas.dinf_iff_tn`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/MapaLacunas.lean#L72) | VERIFIED | NAO_APLICAVEL | RH.4, RH.1, RH.2 |
-| RH.c.nao_rh_de_menor | criterio_refutacao | [`ATK.MapaLacunas.nao_rh_de_menor`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/MapaLacunas.lean#L48) | VERIFIED | NAO_APLICAVEL | RH.2 |
-| RH.c.nao_rh_de_janela | criterio_refutacao | [`ATK.MapaLacunas.nao_rh_de_janela`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/MapaLacunas.lean#L54) | VERIFIED | NAO_APLICAVEL | RH.2 |
-| RH.c.nao_rh_de_janelaK | criterio_refutacao | [`ATK.MapaLacunas.nao_rh_de_janelaK`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/MapaLacunas.lean#L59) | VERIFIED | NAO_APLICAVEL | RH.2 |
-| RH.c.rh_iff_genero0 | equivalencia | [`ATK.XiCresc.rh_iff_genero0`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/XiCrescimento.lean#L349) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.rh_iff_menores | equivalencia | [`ATK.XiCresc.rh_iff_menores`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/XiCrescimento.lean#L340) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.hadamard_tn | prova | [`ATK.Hadamard.hadamard_tn`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/HadamardGenero0.lean#L927) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.edrei_inteira | prova | [`ATK.Edrei.edrei_inteira`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/EdreiInteira.lean#L545) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.vazio | equivalencia | [`ATK.ForaDaLinha.riemann_iff_vazio`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ForaDaLinha.lean#L36) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.circulo | equivalencia | [`ATK.EsferaInversao.rh_iff_circulo`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/EsferaInversao.lean#L122) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.disco | equivalencia | [`ATK.EsferaInversao.naoRH_iff_disco`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/EsferaInversao.lean#L136) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.truncados | equivalencia | [`ATK.ZerosTruncados.naoRH_iff`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ZerosTruncados.lean#L145) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.DN | equivalencia | [`ATK.NecessidadeRH.rh_iff_DN`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L395) | VERIFIED | NAO_APLICAVEL | RH.4 |
-| RH.c.iInf_DN | equivalencia | [`ATK.NecessidadeRH.rh_iff_iInf_DN`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L399) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.DN_tendsto | prova | [`ATK.RiemannConcrete.DN_tendsto_iInf`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RiemannConcrete.lean#L69) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.unificada | equivalencia | [`ATK.UnifiedObligations.rh_unificada`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/UnifiedObligations.lean#L51) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.O1_limitada | equivalencia | [`ATK.UnifiedObligations.O1_iff_limitada`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/UnifiedObligations.lean#L81) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.baez_duarte | equivalencia | [`ATK.BaezDuarteBridge.baezDuarteCriterion`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BaezDuarteBridge.lean#L369) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.bd_descarregado | descarga | [`ATK.VarreduraHipoteses.bd_descarregado`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/VarreduraHipoteses.lean#L25) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.energia_o | equivalencia | [`ATK.SetaDN.rh_iff_energia_o`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SetaDN.lean#L117) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.potencia_implica_rh | reducao | [`ATK.SetaDN.potencia_implica_rh`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SetaDN.lean#L52) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.soma_schur | equivalencia | [`ATK.GramSchur.rh_iff_soma_schur`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/GramSchur.lean#L187) | VERIFIED | NAO_APLICAVEL | RH.4 |
-| RH.c.log_diverge | equivalencia | [`ATK.GramSchur.rh_iff_log_diverge`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/GramSchur.lean#L255) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.DN_telescopia | prova | [`ATK.GramSchur.DN_telescopia`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/GramSchur.lean#L179) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.minorante_blocos | reducao | [`ATK.GramSchur.rh_de_minorante_blocos`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/GramSchur.lean#L213) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.residuo_serie | prova | [`ATK.ResiduoPontual.residualSq_serie`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ResiduoPontual.lean#L232) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.DN_le_serie | prova | [`ATK.ResiduoPontual.DN_le_serie`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ResiduoPontual.lean#L257) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.bloco_cota | prova | [`ATK.RotaNaoSuavizada.bloco_cota`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RotaNaoSuavizada.lean#L45) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.cauda_abel | prova | [`ATK.ResiduoMoebius.cauda_abel`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ResiduoMoebius.lean#L210) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.residuo_log_deriv | prova | [`ATK.ZeroInfinito.residuo_log_deriv`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ZeroInfinito.lean#L175) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.zero_vezes_infinito | prova | [`ATK.CertificadosZeta.zero_vezes_infinito`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/CertificadosZeta.lean#L60) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.quebra | prova | [`ATK.QuebraNaoRH.quebra`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/QuebraNaoRH.lean#L28) | VERIFIED | NAO_APLICAVEL | — |
-| RH.c.pi01 | elo_aberto | [`ATK.LogicaClassica.RH_Pi01`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/LogicaClassica.lean#L76) | PROOF_REQUIRED | NAO_APLICAVEL | — |
-| RH.r.rh2_sem_genero | refutacao | [`ATK.ElosFortalecidos.rh2_sem_genero_refutado`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ElosFortalecidos.lean#L62) | REFUTED | NAO_APLICAVEL | — |
-| RH.r.rh4_finito | refutacao | [`ATK.ElosFortalecidos.rh4_finito_refutado`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ElosFortalecidos.lean#L72) | REFUTED | NAO_APLICAVEL | — |
-| RH.r.cd3_insuficiente | refutacao | [`ATK.RHCD3Insuficiente.cd3_nao_suficiente`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RHCD3Insuficiente.lean#L65) | REFUTED | NAO_APLICAVEL | RH.3 |
-| RH.r.logconcavidade | refutacao | [`ATK.XiTP.strict_logconcavity_not_sufficient_three`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/XiTP.lean#L371) | REFUTED | NAO_APLICAVEL | — |
-| RH.r.logDerivPositivity | refutacao | [`ATK.Conditional.RiemannLogDerivative.LogDerivPositivity`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/Conditional/RiemannLogDerivative.lean#L149) | REFUTED | NAO_APLICAVEL | — |
-| RH.r.potencia | refutacao | [`ATK.SetaDN.DecaiPotencia`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SetaDN.lean#L40) | REFUTED | NAO_APLICAVEL | — |
-| RH.r.uniforme | refutacao | [`ATK.SetaDN.uniforme_refutada`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SetaDN.lean#L238) | REFUTED | NAO_APLICAVEL | — |
-| RH.r.contracao | refutacao | [`ATK.FinalRoot.rota_contracao_morta`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/FinalRoot.lean#L132) | REFUTED | NAO_APLICAVEL | — |
-| w_RH.F1 | equivalencia | [`ATK.SubelosRH.rh_iff_Z`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SubelosRH.lean#L62) | VERIFIED | EQUIVALENTE | — |
-| w_RH.F1.1 | prova | [`ATK.SubelosRH.Z_um`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SubelosRH.lean#L38) | CLOSED_MATH | NAO_APLICAVEL | w_RH.F1 |
-| w_RH.F2 | equivalencia | [`ATK.SubelosRH.rh_iff_largura`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SubelosRH.lean#L103) | VERIFIED | EQUIVALENTE | — |
-| w_RH.F2.1 | prova | [`ATK.SubelosRH.largura_c`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SubelosRH.lean#L96) | CLOSED_MATH | NAO_APLICAVEL | w_RH.F2 |
-| w_RH.F3 | equivalencia | [`ATK.SubelosRH.rh_iff_RHAte`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SubelosRH.lean#L80) | VERIFIED | EQUIVALENTE | — |
-| w_RH.F3.1 | prova | [`ATK.ZetaRetangulo.riemannAte_raiz`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ZetaRetangulo.lean#L179) | CLOSED_MATH | NAO_APLICAVEL | w_RH.F3 |
-| w_RH.F4 | equivalencia | [`ATK.SubelosRH.rh_iff_E`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SubelosRH.lean#L167) | VERIFIED | EQUIVALENTE | — |
-| w_RH.F4.1 | prova | [`ATK.SubelosRH.E_maior_que_um`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SubelosRH.lean#L147) | CLOSED_MATH | NAO_APLICAVEL | w_RH.F4 |
-| w_RH.F5 | reducao | [`ATK.SubelosRH.rh_de_suaveLog`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SubelosRH.lean#L132) | VERIFIED | MAIS_FORTE_OU_IGUAL | — |
-| w_RH.F6 | equivalencia | [`ATK.GramSchur.rh_iff_soma_schur`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/GramSchur.lean#L187) | VERIFIED | EQUIVALENTE | — |
-| w_RH.F6.1 | prova | [`ATK.GramSchur.DN_succ`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/GramSchur.lean#L169) | CLOSED_MATH | NAO_APLICAVEL | w_RH.F6 |
-| w_RH.F7 | reducao | [`ATK.GramSchur.rh_de_minorante_blocos`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/GramSchur.lean#L213) | VERIFIED | MAIS_FORTE_OU_IGUAL | — |
-| w_RH.F8 | equivalencia | [`ATK.GramSchur.rh_iff_log_diverge`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/GramSchur.lean#L255) | VERIFIED | EQUIVALENTE | — |
-| w_RH.F8.1 | prova | [`ATK.GramSchur.log_telescopia`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/GramSchur.lean#L242) | CLOSED_MATH | NAO_APLICAVEL | w_RH.F8 |
-| w_RH.F8.2 | prova | [`ATK.SetaDN.potencia_refutada_de_piso`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SetaDN.lean#L94) | REFUTED | NAO_APLICAVEL | w_RH.F8 |
+| id | papel | declaração | estado | relação com Pᵢ | depende | origem |
+|---|---|---|---|---|---|---|
+| w_RH | terminal | [`ATK.EnunciadosOficiais.RH`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EnunciadosOficiais.lean#L26) | PROOF_REQUIRED | NAO_APLICAVEL | RH.1, RH.4, RH.ULB, w_RH.F1, w_RH.F2, w_RH.F3, w_RH.F4, w_RH.F5, w_RH.F6, w_RH.F7, w_RH.F8 | #59 `c6e76ade` |
+| RH.1 | elo_aberto | [`ATK.ObligationChains.RH_TN`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ObligationChains.lean#L32) | PROOF_REQUIRED | EQUIVALENTE | — | #252 `790df19f` |
+| RH.2 | descarga | [`ATK.ObligationChains.RH_Edrei`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ObligationChains.lean#L36) | CLOSED_MATH | NAO_APLICAVEL | — | #278 `73ed0a37` |
+| RH.3 | elo_aberto | [`ATK.ObligationChains.RH_CD3`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ObligationChains.lean#L81) | PROOF_REQUIRED | MAIS_FRACO_OU_IGUAL | RH.1 | #252 `790df19f` |
+| RH.3k | elo_aberto | [`ATK.JanelasOrdemK.RH_CDk`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/JanelasOrdemK.lean#L50) | PROOF_REQUIRED | MAIS_FRACO_OU_IGUAL | RH.1 | #252 `5b2fd696` |
+| RH.4 | elo_aberto | [`ATK.ObligationChains.RH_DInf`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ObligationChains.lean#L92) | PROOF_REQUIRED | EQUIVALENTE | — | #252 `790df19f` |
+| RH.ULB | elo_aberto | [`ATK.Conditional.Riemann.UniformLogBound`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Conditional/Riemann.lean#L52) | PROOF_REQUIRED | MAIS_FORTE_OU_IGUAL | — | #24 `46edb0e4` |
+| RH.c.rh_iff_tn | equivalencia | [`ATK.MapaLacunas.rh_iff_tn`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/MapaLacunas.lean#L44) | VERIFIED | NAO_APLICAVEL | RH.1, RH.2 | #278 `9a27c1c1` |
+| RH.c.rh_de_tn | reducao | [`ATK.ObligationChains.rh_de_tn`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ObligationChains.lean#L41) | VERIFIED | NAO_APLICAVEL | RH.1 | #252 `790df19f` |
+| RH.c.tn_janela | reducao | [`ATK.ObligationChains.tn_janela`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ObligationChains.lean#L70) | VERIFIED | NAO_APLICAVEL | RH.1 | #252 `790df19f` |
+| RH.c.tn_cd3 | reducao | [`ATK.ObligationChains.tn_cd3`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ObligationChains.lean#L74) | VERIFIED | NAO_APLICAVEL | RH.1, RH.3 | #252 `790df19f` |
+| RH.c.rh_de_dinf | reducao | [`ATK.ObligationChains.rh_de_dinf`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ObligationChains.lean#L95) | VERIFIED | NAO_APLICAVEL | RH.4 | #252 `790df19f` |
+| RH.c.dinf_iff_tn | equivalencia | [`ATK.MapaLacunas.dinf_iff_tn`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/MapaLacunas.lean#L72) | VERIFIED | NAO_APLICAVEL | RH.4, RH.1, RH.2 | #278 `9a27c1c1` |
+| RH.c.nao_rh_de_menor | criterio_refutacao | [`ATK.MapaLacunas.nao_rh_de_menor`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/MapaLacunas.lean#L48) | VERIFIED | NAO_APLICAVEL | RH.2 | #278 `9a27c1c1` |
+| RH.c.nao_rh_de_janela | criterio_refutacao | [`ATK.MapaLacunas.nao_rh_de_janela`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/MapaLacunas.lean#L54) | VERIFIED | NAO_APLICAVEL | RH.2 | #278 `9a27c1c1` |
+| RH.c.nao_rh_de_janelaK | criterio_refutacao | [`ATK.MapaLacunas.nao_rh_de_janelaK`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/MapaLacunas.lean#L59) | VERIFIED | NAO_APLICAVEL | RH.2 | #278 `9a27c1c1` |
+| RH.c.rh_iff_genero0 | equivalencia | [`ATK.XiCresc.rh_iff_genero0`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/XiCrescimento.lean#L349) | VERIFIED | NAO_APLICAVEL | — | #83 `7d85bebd` |
+| RH.c.rh_iff_menores | equivalencia | [`ATK.XiCresc.rh_iff_menores`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/XiCrescimento.lean#L340) | VERIFIED | NAO_APLICAVEL | — | #83 `7d85bebd` |
+| RH.c.hadamard_tn | prova | [`ATK.Hadamard.hadamard_tn`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/HadamardGenero0.lean#L927) | VERIFIED | NAO_APLICAVEL | — | #83 `7d85bebd` |
+| RH.c.edrei_inteira | prova | [`ATK.Edrei.edrei_inteira`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EdreiInteira.lean#L545) | VERIFIED | NAO_APLICAVEL | — | #82 `1d25fb6b` |
+| RH.c.vazio | equivalencia | [`ATK.ForaDaLinha.riemann_iff_vazio`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ForaDaLinha.lean#L36) | VERIFIED | NAO_APLICAVEL | — | #26 `cca5d4b5` |
+| RH.c.circulo | equivalencia | [`ATK.EsferaInversao.rh_iff_circulo`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EsferaInversao.lean#L122) | VERIFIED | NAO_APLICAVEL | — | #267 `cdc3ac9e` |
+| RH.c.disco | equivalencia | [`ATK.EsferaInversao.naoRH_iff_disco`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EsferaInversao.lean#L136) | VERIFIED | NAO_APLICAVEL | — | #267 `cdc3ac9e` |
+| RH.c.truncados | equivalencia | [`ATK.ZerosTruncados.naoRH_iff`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZerosTruncados.lean#L145) | VERIFIED | NAO_APLICAVEL | — | #267 `cdc3ac9e` |
+| RH.c.DN | equivalencia | [`ATK.NecessidadeRH.rh_iff_DN`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/NecessidadeRH.lean#L395) | VERIFIED | NAO_APLICAVEL | RH.4 | #59 `f81c6efd` |
+| RH.c.iInf_DN | equivalencia | [`ATK.NecessidadeRH.rh_iff_iInf_DN`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/NecessidadeRH.lean#L399) | VERIFIED | NAO_APLICAVEL | — | #59 `f81c6efd` |
+| RH.c.DN_tendsto | prova | [`ATK.RiemannConcrete.DN_tendsto_iInf`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RiemannConcrete.lean#L69) | VERIFIED | NAO_APLICAVEL | — | #24 `4ecea240` |
+| RH.c.unificada | equivalencia | [`ATK.UnifiedObligations.rh_unificada`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/UnifiedObligations.lean#L51) | VERIFIED | NAO_APLICAVEL | — | #246 `90e32109` |
+| RH.c.O1_limitada | equivalencia | [`ATK.UnifiedObligations.O1_iff_limitada`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/UnifiedObligations.lean#L81) | VERIFIED | NAO_APLICAVEL | — | #246 `90e32109` |
+| RH.c.baez_duarte | equivalencia | [`ATK.BaezDuarteBridge.baezDuarteCriterion`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BaezDuarteBridge.lean#L369) | VERIFIED | NAO_APLICAVEL | — | #24 `9e27bb5f` |
+| RH.c.bd_descarregado | descarga | [`ATK.VarreduraHipoteses.bd_descarregado`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/VarreduraHipoteses.lean#L25) | VERIFIED | NAO_APLICAVEL | — | #270 `424ea823` |
+| RH.c.energia_o | equivalencia | [`ATK.SetaDN.rh_iff_energia_o`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SetaDN.lean#L117) | VERIFIED | NAO_APLICAVEL | — | #272 `70e2b54e` |
+| RH.c.potencia_implica_rh | reducao | [`ATK.SetaDN.potencia_implica_rh`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SetaDN.lean#L52) | VERIFIED | NAO_APLICAVEL | — | #272 `70e2b54e` |
+| RH.c.soma_schur | equivalencia | [`ATK.GramSchur.rh_iff_soma_schur`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/GramSchur.lean#L187) | VERIFIED | NAO_APLICAVEL | RH.4 | #286 `6429c676` |
+| RH.c.log_diverge | equivalencia | [`ATK.GramSchur.rh_iff_log_diverge`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/GramSchur.lean#L255) | VERIFIED | NAO_APLICAVEL | — | #289 `80aa2ff3` |
+| RH.c.DN_telescopia | prova | [`ATK.GramSchur.DN_telescopia`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/GramSchur.lean#L179) | VERIFIED | NAO_APLICAVEL | — | #286 `6429c676` |
+| RH.c.minorante_blocos | reducao | [`ATK.GramSchur.rh_de_minorante_blocos`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/GramSchur.lean#L213) | VERIFIED | NAO_APLICAVEL | — | #286 `6429c676` |
+| RH.c.residuo_serie | prova | [`ATK.ResiduoPontual.residualSq_serie`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ResiduoPontual.lean#L232) | VERIFIED | NAO_APLICAVEL | — | #277 `b57611cb` |
+| RH.c.DN_le_serie | prova | [`ATK.ResiduoPontual.DN_le_serie`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ResiduoPontual.lean#L257) | VERIFIED | NAO_APLICAVEL | — | #277 `b57611cb` |
+| RH.c.bloco_cota | prova | [`ATK.RotaNaoSuavizada.bloco_cota`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RotaNaoSuavizada.lean#L45) | VERIFIED | NAO_APLICAVEL | — | #273 `2cc37ae8` |
+| RH.c.cauda_abel | prova | [`ATK.ResiduoMoebius.cauda_abel`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ResiduoMoebius.lean#L210) | VERIFIED | NAO_APLICAVEL | — | #272 `70e2b54e` |
+| RH.c.residuo_log_deriv | prova | [`ATK.ZeroInfinito.residuo_log_deriv`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroInfinito.lean#L175) | VERIFIED | NAO_APLICAVEL | — | #268 `d3e38b6b` |
+| RH.c.zero_vezes_infinito | prova | [`ATK.CertificadosZeta.zero_vezes_infinito`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/CertificadosZeta.lean#L60) | VERIFIED | NAO_APLICAVEL | — | #267 `cdc3ac9e` |
+| RH.c.quebra | prova | [`ATK.QuebraNaoRH.quebra`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/QuebraNaoRH.lean#L28) | VERIFIED | NAO_APLICAVEL | — | #267 `cdc3ac9e` |
+| RH.c.pi01 | elo_aberto | [`ATK.LogicaClassica.RH_Pi01`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/LogicaClassica.lean#L76) | PROOF_REQUIRED | NAO_APLICAVEL | — | #264 `4954d561` |
+| RH.r.rh2_sem_genero | refutacao | [`ATK.ElosFortalecidos.rh2_sem_genero_refutado`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ElosFortalecidos.lean#L62) | REFUTED | NAO_APLICAVEL | — | #252 `5b2fd696` |
+| RH.r.rh4_finito | refutacao | [`ATK.ElosFortalecidos.rh4_finito_refutado`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ElosFortalecidos.lean#L72) | REFUTED | NAO_APLICAVEL | — | #252 `5b2fd696` |
+| RH.r.cd3_insuficiente | refutacao | [`ATK.RHCD3Insuficiente.cd3_nao_suficiente`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RHCD3Insuficiente.lean#L65) | REFUTED | NAO_APLICAVEL | RH.3 | #252 `0ccea6f8` |
+| RH.r.logconcavidade | refutacao | [`ATK.XiTP.strict_logconcavity_not_sufficient_three`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/XiTP.lean#L371) | REFUTED | NAO_APLICAVEL | — | #238 `a2b4a55b` |
+| RH.r.logDerivPositivity | refutacao | [`ATK.Conditional.RiemannLogDerivative.LogDerivPositivity`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Conditional/RiemannLogDerivative.lean#L149) | REFUTED | NAO_APLICAVEL | — | #249 `5840816b` |
+| RH.r.potencia | refutacao | [`ATK.SetaDN.DecaiPotencia`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SetaDN.lean#L40) | REFUTED | NAO_APLICAVEL | — | #272 `70e2b54e` |
+| RH.r.uniforme | refutacao | [`ATK.SetaDN.uniforme_refutada`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SetaDN.lean#L238) | REFUTED | NAO_APLICAVEL | — | #272 `70e2b54e` |
+| RH.r.contracao | refutacao | [`ATK.FinalRoot.rota_contracao_morta`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/FinalRoot.lean#L132) | REFUTED | NAO_APLICAVEL | — | #52 `7598700a` |
+| w_RH.F1 | equivalencia | [`ATK.SubelosRH.rh_iff_Z`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosRH.lean#L62) | VERIFIED | EQUIVALENTE | — | #280 `5eaa6ea9` |
+| w_RH.F1.1 | prova | [`ATK.SubelosRH.Z_um`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosRH.lean#L38) | CLOSED_MATH | NAO_APLICAVEL | w_RH.F1 | #280 `5eaa6ea9` |
+| w_RH.F2 | equivalencia | [`ATK.SubelosRH.rh_iff_largura`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosRH.lean#L103) | VERIFIED | EQUIVALENTE | — | #280 `5eaa6ea9` |
+| w_RH.F2.1 | prova | [`ATK.SubelosRH.largura_c`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosRH.lean#L96) | CLOSED_MATH | NAO_APLICAVEL | w_RH.F2 | #280 `5eaa6ea9` |
+| w_RH.F3 | equivalencia | [`ATK.SubelosRH.rh_iff_RHAte`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosRH.lean#L80) | VERIFIED | EQUIVALENTE | — | #280 `5eaa6ea9` |
+| w_RH.F3.1 | prova | [`ATK.ZetaRetangulo.riemannAte_raiz`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZetaRetangulo.lean#L179) | CLOSED_MATH | NAO_APLICAVEL | w_RH.F3 | #25 `694420b7` |
+| w_RH.F4 | equivalencia | [`ATK.SubelosRH.rh_iff_E`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosRH.lean#L167) | VERIFIED | EQUIVALENTE | — | #280 `5eaa6ea9` |
+| w_RH.F4.1 | prova | [`ATK.SubelosRH.E_maior_que_um`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosRH.lean#L147) | CLOSED_MATH | NAO_APLICAVEL | w_RH.F4 | #280 `5eaa6ea9` |
+| w_RH.F5 | reducao | [`ATK.SubelosRH.rh_de_suaveLog`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosRH.lean#L132) | VERIFIED | MAIS_FORTE_OU_IGUAL | — | #280 `5eaa6ea9` |
+| w_RH.F6 | equivalencia | [`ATK.GramSchur.rh_iff_soma_schur`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/GramSchur.lean#L187) | VERIFIED | EQUIVALENTE | — | #286 `6429c676` |
+| w_RH.F6.1 | prova | [`ATK.GramSchur.DN_succ`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/GramSchur.lean#L169) | CLOSED_MATH | NAO_APLICAVEL | w_RH.F6 | #286 `6429c676` |
+| w_RH.F7 | reducao | [`ATK.GramSchur.rh_de_minorante_blocos`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/GramSchur.lean#L213) | VERIFIED | MAIS_FORTE_OU_IGUAL | — | #286 `6429c676` |
+| w_RH.F8 | equivalencia | [`ATK.GramSchur.rh_iff_log_diverge`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/GramSchur.lean#L255) | VERIFIED | EQUIVALENTE | — | #289 `80aa2ff3` |
+| w_RH.F8.1 | prova | [`ATK.GramSchur.log_telescopia`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/GramSchur.lean#L242) | CLOSED_MATH | NAO_APLICAVEL | w_RH.F8 | #289 `80aa2ff3` |
+| w_RH.F8.2 | prova | [`ATK.SetaDN.potencia_refutada_de_piso`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SetaDN.lean#L94) | REFUTED | NAO_APLICAVEL | w_RH.F8 | #272 `70e2b54e` |
 
 Subelos sem declaração Lean própria:
 
@@ -168,19 +168,19 @@ Subelos sem declaração Lean própria:
 
 ## P vs NP
 
-| id | papel | declaração | estado | relação com Pᵢ | depende |
-|---|---|---|---|---|---|
-| w_PNP | terminal | [`ATK.EnunciadosOficiais.PNP`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/EnunciadosOficiais.lean#L35) | PROOF_REQUIRED | NAO_APLICAVEL | PNP.1, w_PNP.F1 |
-| PNP.1 | elo_aberto | [`ATK.Conditional.PvsNP.SATNotInP`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/Conditional/PvsNP.lean#L43) | OPEN_MATH | EQUIVALENTE | — |
-| PNP.c.sat_not_in_P | equivalencia | [`ATK.Conditional.PvsNP.pneNP_iff_sat_not_in_P`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/Conditional/PvsNP.lean#L61) | VERIFIED | NAO_APLICAVEL | PNP.1 |
-| PNP.c.modelo | equivalencia | [`ATK.EnunciadosOficiais.pnp_iff_modelo`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/EnunciadosOficiais.lean#L61) | VERIFIED | NAO_APLICAVEL | — |
-| PNP.c.cook_levin | prova | [`ATK.CookLevinNP.cookLevin`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/CookLevinNP.lean#L700) | VERIFIED | NAO_APLICAVEL | — |
-| PNP.c.sat_em_NP | prova | [`ATK.SATemNP.sat_em_NP_modelo`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SATemNP.lean#L1303) | VERIFIED | NAO_APLICAVEL | — |
-| PNP.c.P_sub_NP | prova | [`ATK.ModeloPNP.P_sub_NP`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ModeloPNP.lean#L234) | VERIFIED | NAO_APLICAVEL | — |
-| PNP.c.ppoly | reducao | [`ATK.PemPpoly.p_ne_np_de_naoPpoly`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/PemPpoly.lean#L770) | VERIFIED | NAO_APLICAVEL | — |
-| PNP.c.shannon | prova | [`ATK.Shannon.shannon`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/Shannon.lean#L113) | VERIFIED | NAO_APLICAVEL | — |
-| PNP.c.depende_modelo | prova | [`ATK.FinalRoot.pnp_depende_do_modelo`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/FinalRoot.lean#L150) | VERIFIED | NAO_APLICAVEL | — |
-| w_PNP.F1 | equivalencia | [`ATK.SubelosOutros.pne_np_iff`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SubelosOutros.lean#L60) | VERIFIED | EQUIVALENTE | — |
+| id | papel | declaração | estado | relação com Pᵢ | depende | origem |
+|---|---|---|---|---|---|---|
+| w_PNP | terminal | [`ATK.EnunciadosOficiais.PNP`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EnunciadosOficiais.lean#L35) | PROOF_REQUIRED | NAO_APLICAVEL | PNP.1, w_PNP.F1 | #59 `c6e76ade` |
+| PNP.1 | elo_aberto | [`ATK.Conditional.PvsNP.SATNotInP`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Conditional/PvsNP.lean#L43) | OPEN_MATH | EQUIVALENTE | — | #24 `46edb0e4` |
+| PNP.c.sat_not_in_P | equivalencia | [`ATK.Conditional.PvsNP.pneNP_iff_sat_not_in_P`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Conditional/PvsNP.lean#L61) | VERIFIED | NAO_APLICAVEL | PNP.1 | #24 `46edb0e4` |
+| PNP.c.modelo | equivalencia | [`ATK.EnunciadosOficiais.pnp_iff_modelo`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EnunciadosOficiais.lean#L61) | VERIFIED | NAO_APLICAVEL | — | #59 `c6e76ade` |
+| PNP.c.cook_levin | prova | [`ATK.CookLevinNP.cookLevin`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/CookLevinNP.lean#L700) | VERIFIED | NAO_APLICAVEL | — | #52 `e3f216c9` |
+| PNP.c.sat_em_NP | prova | [`ATK.SATemNP.sat_em_NP_modelo`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SATemNP.lean#L1303) | VERIFIED | NAO_APLICAVEL | — | #52 `f6740abb` |
+| PNP.c.P_sub_NP | prova | [`ATK.ModeloPNP.P_sub_NP`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ModeloPNP.lean#L234) | VERIFIED | NAO_APLICAVEL | — | #52 `783e2c18` |
+| PNP.c.ppoly | reducao | [`ATK.PemPpoly.p_ne_np_de_naoPpoly`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/PemPpoly.lean#L770) | VERIFIED | NAO_APLICAVEL | — | #59 `54384323` |
+| PNP.c.shannon | prova | [`ATK.Shannon.shannon`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Shannon.lean#L113) | VERIFIED | NAO_APLICAVEL | — | #25 `694420b7` |
+| PNP.c.depende_modelo | prova | [`ATK.FinalRoot.pnp_depende_do_modelo`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/FinalRoot.lean#L150) | VERIFIED | NAO_APLICAVEL | — | #52 `7598700a` |
+| w_PNP.F1 | equivalencia | [`ATK.SubelosOutros.pne_np_iff`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosOutros.lean#L60) | VERIFIED | EQUIVALENTE | — | #281 `9594e2ed` |
 
 Subelos sem declaração Lean própria:
 
@@ -191,22 +191,22 @@ Subelos sem declaração Lean própria:
 
 ## Navier–Stokes
 
-| id | papel | declaração | estado | relação com Pᵢ | depende |
-|---|---|---|---|---|---|
-| w_NS | terminal | [`ATK.EnunciadosOficiais.NS`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/EnunciadosOficiais.lean#L32) | PROOF_REQUIRED | NAO_APLICAVEL | NS.1, NS.2, w_NS.F1 |
-| NS.1 | elo_aberto | [`ATK.ObligationChains.NS_Desigualdade`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ObligationChains.lean#L132) | PROOF_REQUIRED | NAO_SUFICIENTE | — |
-| NS.2 | elo_aberto | [`ATK.Conditional.NavierStokes.EnstrophyAPrioriBound`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/Conditional/NavierStokes.lean#L50) | OPEN_MATH | NAO_AVALIADO | — |
-| NS.c.clay | equivalencia | [`ATK.EnunciadosOficiais.ns_iff_clay`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/EnunciadosOficiais.lean#L57) | VERIFIED | NAO_APLICAVEL | — |
-| NS.c.clayA | equivalencia | [`ATK.LigacaoNS.clayA_iff`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/LigacaoNS.lean#L116) | VERIFIED | NAO_APLICAVEL | — |
-| NS.c.criterio | prova | [`ATK.NSCriterio.criterio`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NSCriterio.lean#L227) | VERIFIED | NAO_APLICAVEL | — |
-| NS.c.dado_pequeno | prova | [`ATK.ObligationChains.ns_dado_pequeno`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ObligationChains.lean#L139) | VERIFIED | NAO_APLICAVEL | — |
-| NS.c.regime_abaixo | prova | [`ATK.UnifiedObligations.ns_regime_abaixo`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/UnifiedObligations.lean#L148) | VERIFIED | NAO_APLICAVEL | — |
-| NS.c.ponto_exato | prova | [`ATK.UnifiedObligations.ns_ponto_exato`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/UnifiedObligations.lean#L141) | VERIFIED | NAO_APLICAVEL | — |
-| NS.c.regime_acima | prova | [`ATK.UnifiedObligations.ns_regime_acima`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/UnifiedObligations.lean#L155) | VERIFIED | NAO_APLICAVEL | — |
-| NS.c.taxa_leray | prova | [`ATK.NSExplosao.taxa_leray`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NSExplosao.lean#L31) | VERIFIED | NAO_APLICAVEL | — |
-| NS.c.depende_modelo | prova | [`ATK.FinalRoot.ns_depende_do_modelo`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/FinalRoot.lean#L137) | VERIFIED | NAO_APLICAVEL | — |
-| w_NS.F1 | equivalencia | [`ATK.SubelosOutros.ns_iff`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SubelosOutros.lean#L33) | VERIFIED | EQUIVALENTE | — |
-| w_NS.F1.1 | prova | [`ATK.SubelosOutros.nsDado_zero`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SubelosOutros.lean#L45) | CLOSED_MATH | NAO_APLICAVEL | w_NS.F1 |
+| id | papel | declaração | estado | relação com Pᵢ | depende | origem |
+|---|---|---|---|---|---|---|
+| w_NS | terminal | [`ATK.EnunciadosOficiais.NS`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EnunciadosOficiais.lean#L32) | PROOF_REQUIRED | NAO_APLICAVEL | NS.1, NS.2, w_NS.F1 | #59 `c6e76ade` |
+| NS.1 | elo_aberto | [`ATK.ObligationChains.NS_Desigualdade`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ObligationChains.lean#L132) | PROOF_REQUIRED | NAO_SUFICIENTE | — | #252 `790df19f` |
+| NS.2 | elo_aberto | [`ATK.Conditional.NavierStokes.EnstrophyAPrioriBound`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Conditional/NavierStokes.lean#L50) | OPEN_MATH | NAO_AVALIADO | — | #24 `46edb0e4` |
+| NS.c.clay | equivalencia | [`ATK.EnunciadosOficiais.ns_iff_clay`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EnunciadosOficiais.lean#L57) | VERIFIED | NAO_APLICAVEL | — | #59 `c6e76ade` |
+| NS.c.clayA | equivalencia | [`ATK.LigacaoNS.clayA_iff`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/LigacaoNS.lean#L116) | VERIFIED | NAO_APLICAVEL | — | #52 `3b33861d` |
+| NS.c.criterio | prova | [`ATK.NSCriterio.criterio`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/NSCriterio.lean#L227) | VERIFIED | NAO_APLICAVEL | — | #59 `b4d87191` |
+| NS.c.dado_pequeno | prova | [`ATK.ObligationChains.ns_dado_pequeno`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ObligationChains.lean#L139) | VERIFIED | NAO_APLICAVEL | — | #252 `790df19f` |
+| NS.c.regime_abaixo | prova | [`ATK.UnifiedObligations.ns_regime_abaixo`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/UnifiedObligations.lean#L148) | VERIFIED | NAO_APLICAVEL | — | #246 `90e32109` |
+| NS.c.ponto_exato | prova | [`ATK.UnifiedObligations.ns_ponto_exato`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/UnifiedObligations.lean#L141) | VERIFIED | NAO_APLICAVEL | — | #246 `90e32109` |
+| NS.c.regime_acima | prova | [`ATK.UnifiedObligations.ns_regime_acima`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/UnifiedObligations.lean#L155) | VERIFIED | NAO_APLICAVEL | — | #246 `90e32109` |
+| NS.c.taxa_leray | prova | [`ATK.NSExplosao.taxa_leray`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/NSExplosao.lean#L31) | VERIFIED | NAO_APLICAVEL | — | #52 `413b9f83` |
+| NS.c.depende_modelo | prova | [`ATK.FinalRoot.ns_depende_do_modelo`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/FinalRoot.lean#L137) | VERIFIED | NAO_APLICAVEL | — | #52 `7598700a` |
+| w_NS.F1 | equivalencia | [`ATK.SubelosOutros.ns_iff`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosOutros.lean#L33) | VERIFIED | EQUIVALENTE | — | #281 `9594e2ed` |
+| w_NS.F1.1 | prova | [`ATK.SubelosOutros.nsDado_zero`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosOutros.lean#L45) | CLOSED_MATH | NAO_APLICAVEL | w_NS.F1 | #281 `9594e2ed` |
 
 Subelos sem declaração Lean própria:
 
@@ -218,20 +218,20 @@ Subelos sem declaração Lean própria:
 
 ## Yang–Mills
 
-| id | papel | declaração | estado | relação com Pᵢ | depende |
-|---|---|---|---|---|---|
-| w_YM | terminal | [`ATK.YMOS.YM_OS`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/YMOsterwalderSchrader.lean#L176) | PROOF_REQUIRED | NAO_APLICAVEL | YM.OS0, YM.OS1, YM.OS2, YM.OS3, YM.NG, YM.gap, YM.ponte, w_YM.F1 |
-| YM.0 | definicao | [`ATK.Conditional.YangMills.YMModel`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/Conditional/YangMills.lean#L25) | PARAMETER_UNRESOLVED | NAO_APLICAVEL | — |
-| YM.OS0 | elo_aberto | [`ATK.YMOS.LimiteContinuo`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/YMOsterwalderSchrader.lean#L165) | PROOF_REQUIRED | NAO_AVALIADO | — |
-| YM.OS1 | elo_aberto | [`ATK.YMOS.OS1`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/YMOsterwalderSchrader.lean#L56) | PROOF_REQUIRED | NAO_AVALIADO | — |
-| YM.OS2 | elo_aberto | [`ATK.YMOS.OS2`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/YMOsterwalderSchrader.lean#L68) | PROOF_REQUIRED | NAO_AVALIADO | — |
-| YM.OS3 | elo_aberto | [`ATK.YMOS.OS3`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/YMOsterwalderSchrader.lean#L61) | PROOF_REQUIRED | NAO_AVALIADO | — |
-| YM.NG | elo_aberto | [`ATK.YMOS.NaoGaussiana`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/YMOsterwalderSchrader.lean#L97) | PROOF_REQUIRED | NAO_AVALIADO | — |
-| YM.gap | elo_aberto | [`ATK.YMOS.GapEuclidiano`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/YMOsterwalderSchrader.lean#L77) | PROOF_REQUIRED | NAO_AVALIADO | — |
-| YM.ponte | elo_aberto | [`ATK.ResiduoYM.OSConverse`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ResiduoYM.lean#L28) | PROOF_REQUIRED | NAO_AVALIADO | — |
-| YM.c.clay_nucleo | reducao | [`ATK.YMOficial.clay_implica_nucleo`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/YMOficial.lean#L157) | VERIFIED | NAO_APLICAVEL | — |
-| YM.c.trivial | prova | [`ATK.YMOficial.trivial_nao_e_nao_trivial`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/YMOficial.lean#L203) | VERIFIED | NAO_APLICAVEL | — |
-| w_YM.F1 | equivalencia | [`ATK.SubelosOutros.ym_iff`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SubelosOutros.lean#L80) | VERIFIED | EQUIVALENTE | — |
+| id | papel | declaração | estado | relação com Pᵢ | depende | origem |
+|---|---|---|---|---|---|---|
+| w_YM | terminal | [`ATK.YMOS.YM_OS`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/YMOsterwalderSchrader.lean#L176) | PROOF_REQUIRED | NAO_APLICAVEL | YM.OS0, YM.OS1, YM.OS2, YM.OS3, YM.NG, YM.gap, YM.ponte, w_YM.F1 | #252 `853e2eb3` |
+| YM.0 | definicao | [`ATK.Conditional.YangMills.YMModel`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Conditional/YangMills.lean#L25) | PARAMETER_UNRESOLVED | NAO_APLICAVEL | — | #24 `46edb0e4` |
+| YM.OS0 | elo_aberto | [`ATK.YMOS.LimiteContinuo`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/YMOsterwalderSchrader.lean#L165) | PROOF_REQUIRED | NAO_AVALIADO | — | #252 `853e2eb3` |
+| YM.OS1 | elo_aberto | [`ATK.YMOS.OS1`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/YMOsterwalderSchrader.lean#L56) | PROOF_REQUIRED | NAO_AVALIADO | — | #252 `853e2eb3` |
+| YM.OS2 | elo_aberto | [`ATK.YMOS.OS2`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/YMOsterwalderSchrader.lean#L68) | PROOF_REQUIRED | NAO_AVALIADO | — | #252 `853e2eb3` |
+| YM.OS3 | elo_aberto | [`ATK.YMOS.OS3`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/YMOsterwalderSchrader.lean#L61) | PROOF_REQUIRED | NAO_AVALIADO | — | #252 `853e2eb3` |
+| YM.NG | elo_aberto | [`ATK.YMOS.NaoGaussiana`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/YMOsterwalderSchrader.lean#L97) | PROOF_REQUIRED | NAO_AVALIADO | — | #252 `853e2eb3` |
+| YM.gap | elo_aberto | [`ATK.YMOS.GapEuclidiano`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/YMOsterwalderSchrader.lean#L77) | PROOF_REQUIRED | NAO_AVALIADO | — | #252 `853e2eb3` |
+| YM.ponte | elo_aberto | [`ATK.ResiduoYM.OSConverse`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ResiduoYM.lean#L28) | PROOF_REQUIRED | NAO_AVALIADO | — | #260 `dc6f4b45` |
+| YM.c.clay_nucleo | reducao | [`ATK.YMOficial.clay_implica_nucleo`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/YMOficial.lean#L157) | VERIFIED | NAO_APLICAVEL | — | #59 `c6e76ade` |
+| YM.c.trivial | prova | [`ATK.YMOficial.trivial_nao_e_nao_trivial`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/YMOficial.lean#L203) | VERIFIED | NAO_APLICAVEL | — | #59 `c6e76ade` |
+| w_YM.F1 | equivalencia | [`ATK.SubelosOutros.ym_iff`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosOutros.lean#L80) | VERIFIED | EQUIVALENTE | — | #281 `9594e2ed` |
 
 Subelos sem declaração Lean própria:
 
@@ -241,16 +241,16 @@ Subelos sem declaração Lean própria:
 
 ## Birch–Swinnerton-Dyer
 
-| id | papel | declaração | estado | relação com Pᵢ | depende |
-|---|---|---|---|---|---|
-| w_BSD | terminal | [`ATK.EnunciadosOficiais.BSD`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/EnunciadosOficiais.lean#L38) | PROOF_REQUIRED | NAO_APLICAVEL | BSD.1, w_BSD.F1 |
-| BSD.1 | elo_aberto | [`ATK.Conditional.BSD.RankOpen`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/Conditional/BSD.lean#L49) | OPEN_MATH | NAO_AVALIADO | — |
-| BSD.c.posto | equivalencia | [`ATK.LigacaoBSD.posto_iff`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/LigacaoBSD.lean#L109) | VERIFIED | NAO_APLICAVEL | — |
-| BSD.c.zero_posto | equivalencia | [`ATK.LigacaoBSD.zero_iff_posto_pos`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/LigacaoBSD.lean#L69) | VERIFIED | NAO_APLICAVEL | — |
-| BSD.c.full | equivalencia | [`ATK.BSDRefinada.bsdFull_iff`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BSDRefinada.lean#L290) | VERIFIED | NAO_APLICAVEL | — |
-| BSD.c.E32 | equivalencia | [`ATK.BSDRefinada.formula_E32_iff`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BSDRefinada.lean#L315) | VERIFIED | NAO_APLICAVEL | — |
-| BSD.c.tamagawa | prova | [`ATK.BSDRefinada.tamagawa_eq_prod`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BSDRefinada.lean#L116) | VERIFIED | NAO_APLICAVEL | — |
-| w_BSD.F1 | equivalencia | [`ATK.SubelosOutros.bsd_iff`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SubelosOutros.lean#L89) | VERIFIED | EQUIVALENTE | — |
+| id | papel | declaração | estado | relação com Pᵢ | depende | origem |
+|---|---|---|---|---|---|---|
+| w_BSD | terminal | [`ATK.EnunciadosOficiais.BSD`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EnunciadosOficiais.lean#L38) | PROOF_REQUIRED | NAO_APLICAVEL | BSD.1, w_BSD.F1 | #59 `c6e76ade` |
+| BSD.1 | elo_aberto | [`ATK.Conditional.BSD.RankOpen`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Conditional/BSD.lean#L49) | OPEN_MATH | NAO_AVALIADO | — | #24 `46edb0e4` |
+| BSD.c.posto | equivalencia | [`ATK.LigacaoBSD.posto_iff`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/LigacaoBSD.lean#L109) | VERIFIED | NAO_APLICAVEL | — | #52 `b5db6e85` |
+| BSD.c.zero_posto | equivalencia | [`ATK.LigacaoBSD.zero_iff_posto_pos`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/LigacaoBSD.lean#L69) | VERIFIED | NAO_APLICAVEL | — | #52 `b5db6e85` |
+| BSD.c.full | equivalencia | [`ATK.BSDRefinada.bsdFull_iff`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BSDRefinada.lean#L290) | VERIFIED | NAO_APLICAVEL | — | #52 `413b9f83` |
+| BSD.c.E32 | equivalencia | [`ATK.BSDRefinada.formula_E32_iff`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BSDRefinada.lean#L315) | VERIFIED | NAO_APLICAVEL | — | #52 `413b9f83` |
+| BSD.c.tamagawa | prova | [`ATK.BSDRefinada.tamagawa_eq_prod`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BSDRefinada.lean#L116) | VERIFIED | NAO_APLICAVEL | — | #52 `413b9f83` |
+| w_BSD.F1 | equivalencia | [`ATK.SubelosOutros.bsd_iff`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosOutros.lean#L89) | VERIFIED | EQUIVALENTE | — | #281 `9594e2ed` |
 
 Subelos sem declaração Lean própria:
 
@@ -262,16 +262,16 @@ Subelos sem declaração Lean própria:
 
 ## Conjectura de Hodge
 
-| id | papel | declaração | estado | relação com Pᵢ | depende |
-|---|---|---|---|---|---|
-| w_Hodge | terminal | [`ATK.EnunciadosOficiais.Hodge`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/EnunciadosOficiais.lean#L41) | WITNESS_REQUIRED | NAO_APLICAVEL | Hodge.0, Hodge.C, w_Hodge.F1 |
-| Hodge.0 | definicao | [`ATK.Conditional.Hodge.HodgeModel`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/Conditional/Hodge.lean#L24) | PARAMETER_UNRESOLVED | NAO_APLICAVEL | — |
-| Hodge.C | definicao | [`ATK.HodgeOficial.ConstrucoesHodge`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/HodgeOficial.lean#L86) | WITNESS_REQUIRED | NAO_APLICAVEL | — |
-| Hodge.c.XC_compacto | prova | [`ATK.HodgeAnalitico.compactSpace_XC`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/HodgeAnalitico.lean#L199) | VERIFIED | NAO_APLICAVEL | — |
-| Hodge.c.PN_hausdorff | prova | [`ATK.HodgeAnalitico.t2Space_PN`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/HodgeAnalitico.lean#L190) | VERIFIED | NAO_APLICAVEL | — |
-| Hodge.c.PN_variedade | prova | [`ATK.HodgeCartas.isManifold_PN`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/HodgeCartas.lean#L175) | VERIFIED | NAO_APLICAVEL | — |
-| Hodge.c.cl_zero | equivalencia | [`ATK.HodgeOficial.hodge_cl_zero_iff`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/HodgeOficial.lean#L121) | VERIFIED | NAO_APLICAVEL | — |
-| w_Hodge.F1 | equivalencia | [`ATK.SubelosOutros.hodge_iff`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SubelosOutros.lean#L104) | VERIFIED | EQUIVALENTE | — |
+| id | papel | declaração | estado | relação com Pᵢ | depende | origem |
+|---|---|---|---|---|---|---|
+| w_Hodge | terminal | [`ATK.EnunciadosOficiais.Hodge`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EnunciadosOficiais.lean#L41) | WITNESS_REQUIRED | NAO_APLICAVEL | Hodge.0, Hodge.C, w_Hodge.F1 | #59 `c6e76ade` |
+| Hodge.0 | definicao | [`ATK.Conditional.Hodge.HodgeModel`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Conditional/Hodge.lean#L24) | PARAMETER_UNRESOLVED | NAO_APLICAVEL | — | #24 `46edb0e4` |
+| Hodge.C | definicao | [`ATK.HodgeOficial.ConstrucoesHodge`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/HodgeOficial.lean#L86) | WITNESS_REQUIRED | NAO_APLICAVEL | — | #59 `c6e76ade` |
+| Hodge.c.XC_compacto | prova | [`ATK.HodgeAnalitico.compactSpace_XC`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/HodgeAnalitico.lean#L199) | VERIFIED | NAO_APLICAVEL | — | #252 `97ae87db` |
+| Hodge.c.PN_hausdorff | prova | [`ATK.HodgeAnalitico.t2Space_PN`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/HodgeAnalitico.lean#L190) | VERIFIED | NAO_APLICAVEL | — | #252 `5e4cb92e` |
+| Hodge.c.PN_variedade | prova | [`ATK.HodgeCartas.isManifold_PN`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/HodgeCartas.lean#L175) | VERIFIED | NAO_APLICAVEL | — | #256 `0c677fa0` |
+| Hodge.c.cl_zero | equivalencia | [`ATK.HodgeOficial.hodge_cl_zero_iff`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/HodgeOficial.lean#L121) | VERIFIED | NAO_APLICAVEL | — | #59 `c6e76ade` |
+| w_Hodge.F1 | equivalencia | [`ATK.SubelosOutros.hodge_iff`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosOutros.lean#L104) | VERIFIED | EQUIVALENTE | — | #281 `9594e2ed` |
 
 Subelos sem declaração Lean própria:
 
@@ -283,25 +283,25 @@ Subelos sem declaração Lean própria:
 
 ## Conjectura de Beal
 
-| id | papel | declaração | estado | relação com Pᵢ | depende |
-|---|---|---|---|---|---|
-| w_Beal | terminal | [`ATK.EnunciadosOficiais.Beal`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/EnunciadosOficiais.lean#L29) | PROOF_REQUIRED | NAO_APLICAVEL | Beal.1, w_Beal.F1, w_Beal.F2 |
-| Beal.1 | elo_aberto | [`ATK.ObligationChains.Beal_Caixas`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ObligationChains.lean#L103) | PROOF_REQUIRED | EQUIVALENTE | — |
-| Beal.c.caixas | equivalencia | [`ATK.UnifiedObligations.beal_iff_caixas`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/UnifiedObligations.lean#L113) | VERIFIED | NAO_APLICAVEL | Beal.1 |
-| Beal.c.de_caixas | reducao | [`ATK.ObligationChains.beal_de_caixas`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ObligationChains.lean#L106) | VERIFIED | NAO_APLICAVEL | Beal.1 |
-| Beal.c.caixa4 | habitante | [`ATK.ObligationChains.caixa4`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/ObligationChains.lean#L127) | VERIFIED | NAO_APLICAVEL | — |
-| Beal.c.caixa10 | habitante | [`ATK.BealCaixasReflexao.caixa10`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BealCaixasReflexao.lean#L32) | VERIFIED | NAO_APLICAVEL | — |
-| Beal.c.familia | prova | [`ATK.BealUniforme.beal_familia`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BealUniforme.lean#L48) | VERIFIED | NAO_APLICAVEL | — |
-| Beal.c.flt | prova | [`ATK.BealUniforme.sem_solucao_de_flt`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BealUniforme.lean#L23) | VERIFIED | NAO_APLICAVEL | — |
-| Beal.c.descida | equivalencia | [`ATK.BealFermatDescent.beal_iff_residual_descida`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BealFermatDescent.lean#L74) | VERIFIED | NAO_APLICAVEL | — |
-| Beal.c.residual | reducao | [`ATK.BealCompleto.residual_de_beal`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BealCompleto.lean#L70) | VERIFIED | NAO_APLICAVEL | — |
-| Beal.c.pi01 | prova | [`ATK.LogicaClassica.beal_pi01`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/LogicaClassica.lean#L67) | VERIFIED | NAO_APLICAVEL | — |
-| Beal.c.falso_certificado | criterio_refutacao | [`ATK.LogicaClassica.beal_falso_certificado`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/LogicaClassica.lean#L71) | VERIFIED | NAO_APLICAVEL | — |
-| w_Beal.F1 | equivalencia | [`ATK.BealPartial.beal_iff_forall_bealFor`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/BealPartial.lean#L75) | VERIFIED | EQUIVALENTE | — |
-| w_Beal.F1.1 | prova | [`ATK.SubelosBeal.bealFor_mdc`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SubelosBeal.lean#L21) | CLOSED_MATH | NAO_APLICAVEL | w_Beal.F1 |
-| w_Beal.F1.2 | prova | [`ATK.SubelosBeal.bealFor_mdc_regular`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SubelosBeal.lean#L34) | PROOF_REQUIRED | NAO_APLICAVEL | w_Beal.F1 |
-| w_Beal.F2 | equivalencia | [`ATK.UnifiedObligations.beal_iff_caixas`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/UnifiedObligations.lean#L113) | VERIFIED | EQUIVALENTE | — |
-| w_Beal.F2.1 | prova | [`ATK.SubelosBeal.caixa_ate_dez`](https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/SubelosBeal.lean#L51) | CLOSED_MATH | NAO_APLICAVEL | w_Beal.F2 |
+| id | papel | declaração | estado | relação com Pᵢ | depende | origem |
+|---|---|---|---|---|---|---|
+| w_Beal | terminal | [`ATK.EnunciadosOficiais.Beal`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EnunciadosOficiais.lean#L29) | PROOF_REQUIRED | NAO_APLICAVEL | Beal.1, w_Beal.F1, w_Beal.F2 | #59 `c6e76ade` |
+| Beal.1 | elo_aberto | [`ATK.ObligationChains.Beal_Caixas`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ObligationChains.lean#L103) | PROOF_REQUIRED | EQUIVALENTE | — | #252 `790df19f` |
+| Beal.c.caixas | equivalencia | [`ATK.UnifiedObligations.beal_iff_caixas`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/UnifiedObligations.lean#L113) | VERIFIED | NAO_APLICAVEL | Beal.1 | #246 `90e32109` |
+| Beal.c.de_caixas | reducao | [`ATK.ObligationChains.beal_de_caixas`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ObligationChains.lean#L106) | VERIFIED | NAO_APLICAVEL | Beal.1 | #252 `790df19f` |
+| Beal.c.caixa4 | habitante | [`ATK.ObligationChains.caixa4`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ObligationChains.lean#L127) | VERIFIED | NAO_APLICAVEL | — | #252 `790df19f` |
+| Beal.c.caixa10 | habitante | [`ATK.BealCaixasReflexao.caixa10`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealCaixasReflexao.lean#L32) | VERIFIED | NAO_APLICAVEL | — | #252 `d47e2933` |
+| Beal.c.familia | prova | [`ATK.BealUniforme.beal_familia`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealUniforme.lean#L48) | VERIFIED | NAO_APLICAVEL | — | #252 `5cd18b5a` |
+| Beal.c.flt | prova | [`ATK.BealUniforme.sem_solucao_de_flt`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealUniforme.lean#L23) | VERIFIED | NAO_APLICAVEL | — | #252 `5cd18b5a` |
+| Beal.c.descida | equivalencia | [`ATK.BealFermatDescent.beal_iff_residual_descida`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealFermatDescent.lean#L74) | VERIFIED | NAO_APLICAVEL | — | #24 `c17a627d` |
+| Beal.c.residual | reducao | [`ATK.BealCompleto.residual_de_beal`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealCompleto.lean#L70) | VERIFIED | NAO_APLICAVEL | — | #28 `bd0e5614` |
+| Beal.c.pi01 | prova | [`ATK.LogicaClassica.beal_pi01`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/LogicaClassica.lean#L67) | VERIFIED | NAO_APLICAVEL | — | #264 `4954d561` |
+| Beal.c.falso_certificado | criterio_refutacao | [`ATK.LogicaClassica.beal_falso_certificado`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/LogicaClassica.lean#L71) | VERIFIED | NAO_APLICAVEL | — | #264 `4954d561` |
+| w_Beal.F1 | equivalencia | [`ATK.BealPartial.beal_iff_forall_bealFor`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealPartial.lean#L75) | VERIFIED | EQUIVALENTE | — | #24 `4ecea240` |
+| w_Beal.F1.1 | prova | [`ATK.SubelosBeal.bealFor_mdc`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosBeal.lean#L21) | CLOSED_MATH | NAO_APLICAVEL | w_Beal.F1 | #280 `5eaa6ea9` |
+| w_Beal.F1.2 | prova | [`ATK.SubelosBeal.bealFor_mdc_regular`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosBeal.lean#L34) | PROOF_REQUIRED | NAO_APLICAVEL | w_Beal.F1 | #284 `3c9d34e7` |
+| w_Beal.F2 | equivalencia | [`ATK.UnifiedObligations.beal_iff_caixas`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/UnifiedObligations.lean#L113) | VERIFIED | EQUIVALENTE | — | #246 `90e32109` |
+| w_Beal.F2.1 | prova | [`ATK.SubelosBeal.caixa_ate_dez`](https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosBeal.lean#L51) | CLOSED_MATH | NAO_APLICAVEL | w_Beal.F2 | #280 `5eaa6ea9` |
 
 Subelos sem declaração Lean própria:
 
@@ -310,6 +310,253 @@ Subelos sem declaração Lean própria:
 | w_Beal.F1 | p ∣ mdc(x,y,z), p primo irregular (37, 59, 67, 101, …) | PROOF_REQUIRED |  |
 | w_Beal.F1 | mdc(x,y,z) ≤ 2 (residual O2) | OPEN_MATH | ATK.BealFermatRegular.beal_iff_residual_regular |
 | w_Beal.F2 | B finito qualquer | VERIFICATION_REQUIRED | decidível (ATK.LogicaClassica: Π⁰₁); custo de decide cresce como B⁶ |
+
+## Habitantes construídos no kernel (115)
+
+- **G.exato** `ATK.FinalRootSpec.final_root_nonempty_iff` [VERIFIED] atk-kernel/ATK/FinalRootSpec.lean:121 · #208
+- **G.exato_real** `ATK.FinalRootSpec.final_root_real_nonempty_iff` [VERIFIED] atk-kernel/ATK/FinalRootSpec.lean:159 · #208
+- **G.produtores** `ATK.FinalRootSpec.produtores_de_final_root` [VERIFIED] atk-kernel/ATK/FinalRootSpec.lean:105 · #208
+- **G.raiz** `ATK.FinalRoot.raiz_de_produtores` [VERIFIED] atk-kernel/ATK/FinalRoot.lean:81 · #258
+- **G.classico_trivial** `MCore.Terminal.final_root_sete_classico` [VERIFIED] atk-kernel/ATK/TerminalObligationAudit.lean:99 · #252
+- **G.math_para_classico** `ATK.Coexistence.math_to_classical` [VERIFIED] atk-kernel/ATK/Coexistence.lean:187 · #246
+- **G.math_residuos** `ATK.Coexistence.final_root_math_residuos` [VERIFIED] atk-kernel/ATK/Coexistence.lean:179 · #246
+- **G.FDE_RH_Beal** `ATK.FDEClosure.closedFDE_RH_Beal` [CLOSED_FDE] atk-kernel/ATK/FDEClosure.lean:40 · #252
+- **G.fde_nao_decide** `ATK.FDEClosure.closed_fde_nao_decide` [VERIFIED] atk-kernel/ATK/FDEClosure.lean:55 · #252
+- **G.convergente_nao_fecha** `ATK.ConvergenceLedger.converging_never_closes` [VERIFIED] atk-kernel/ATK/ConvergenceLedger.lean:155 · #246
+- **G.sem_elo_mais_fraco** `ATK.MapaLacunas.sem_elo_estritamente_mais_fraco` [VERIFIED] atk-kernel/ATK/MapaLacunas.lean:33 · #278
+- **G.elo_residual** `ATK.MapaLacunas.elo_residual_equivalente` [VERIFIED] atk-kernel/ATK/MapaLacunas.lean:29 · #278
+- **G.conflito** `ATK.ConflictResolution.conflict_theorem` [VERIFIED] atk-kernel/ATK/ConflictResolution.lean:5 · #240
+- **G.contexto_residual** `ATK.ConflictResolution.shared_context_residual` [VERIFIED] atk-kernel/ATK/ConflictResolution.lean:18 · #240
+- **G.cauda** `ATK.TruncamentoCauda.estrita_nao_passa_ao_limite` [VERIFIED] atk-kernel/ATK/TruncamentoCauda.lean:88 · #264
+- **G.testemunha_condicional** `ATK.ObligationChains.testemunhaFinalRoot` [VERIFIED] atk-kernel/ATK/ObligationChains.lean:150 · #252
+- **RH.c.rh_iff_tn** `ATK.MapaLacunas.rh_iff_tn` [VERIFIED] atk-kernel/ATK/MapaLacunas.lean:44 · #278
+- **RH.c.rh_de_tn** `ATK.ObligationChains.rh_de_tn` [VERIFIED] atk-kernel/ATK/ObligationChains.lean:41 · #252
+- **RH.c.tn_janela** `ATK.ObligationChains.tn_janela` [VERIFIED] atk-kernel/ATK/ObligationChains.lean:70 · #252
+- **RH.c.tn_cd3** `ATK.ObligationChains.tn_cd3` [VERIFIED] atk-kernel/ATK/ObligationChains.lean:74 · #252
+- **RH.c.rh_de_dinf** `ATK.ObligationChains.rh_de_dinf` [VERIFIED] atk-kernel/ATK/ObligationChains.lean:95 · #252
+- **RH.c.dinf_iff_tn** `ATK.MapaLacunas.dinf_iff_tn` [VERIFIED] atk-kernel/ATK/MapaLacunas.lean:72 · #278
+- **RH.c.nao_rh_de_menor** `ATK.MapaLacunas.nao_rh_de_menor` [VERIFIED] atk-kernel/ATK/MapaLacunas.lean:48 · #278
+- **RH.c.nao_rh_de_janela** `ATK.MapaLacunas.nao_rh_de_janela` [VERIFIED] atk-kernel/ATK/MapaLacunas.lean:54 · #278
+- **RH.c.nao_rh_de_janelaK** `ATK.MapaLacunas.nao_rh_de_janelaK` [VERIFIED] atk-kernel/ATK/MapaLacunas.lean:59 · #278
+- **RH.c.rh_iff_genero0** `ATK.XiCresc.rh_iff_genero0` [VERIFIED] atk-kernel/ATK/XiCrescimento.lean:349 · #83
+- **RH.c.rh_iff_menores** `ATK.XiCresc.rh_iff_menores` [VERIFIED] atk-kernel/ATK/XiCrescimento.lean:340 · #83
+- **RH.c.hadamard_tn** `ATK.Hadamard.hadamard_tn` [VERIFIED] atk-kernel/ATK/HadamardGenero0.lean:927 · #83
+- **RH.c.edrei_inteira** `ATK.Edrei.edrei_inteira` [VERIFIED] atk-kernel/ATK/EdreiInteira.lean:545 · #82
+- **RH.c.vazio** `ATK.ForaDaLinha.riemann_iff_vazio` [VERIFIED] atk-kernel/ATK/ForaDaLinha.lean:36 · #26
+- **RH.c.circulo** `ATK.EsferaInversao.rh_iff_circulo` [VERIFIED] atk-kernel/ATK/EsferaInversao.lean:122 · #267
+- **RH.c.disco** `ATK.EsferaInversao.naoRH_iff_disco` [VERIFIED] atk-kernel/ATK/EsferaInversao.lean:136 · #267
+- **RH.c.truncados** `ATK.ZerosTruncados.naoRH_iff` [VERIFIED] atk-kernel/ATK/ZerosTruncados.lean:145 · #267
+- **RH.c.DN** `ATK.NecessidadeRH.rh_iff_DN` [VERIFIED] atk-kernel/ATK/NecessidadeRH.lean:395 · #59
+- **RH.c.iInf_DN** `ATK.NecessidadeRH.rh_iff_iInf_DN` [VERIFIED] atk-kernel/ATK/NecessidadeRH.lean:399 · #59
+- **RH.c.DN_tendsto** `ATK.RiemannConcrete.DN_tendsto_iInf` [VERIFIED] atk-kernel/ATK/RiemannConcrete.lean:69 · #24
+- **RH.c.unificada** `ATK.UnifiedObligations.rh_unificada` [VERIFIED] atk-kernel/ATK/UnifiedObligations.lean:51 · #246
+- **RH.c.O1_limitada** `ATK.UnifiedObligations.O1_iff_limitada` [VERIFIED] atk-kernel/ATK/UnifiedObligations.lean:81 · #246
+- **RH.c.baez_duarte** `ATK.BaezDuarteBridge.baezDuarteCriterion` [VERIFIED] atk-kernel/ATK/BaezDuarteBridge.lean:369 · #24
+- **RH.c.bd_descarregado** `ATK.VarreduraHipoteses.bd_descarregado` [VERIFIED] atk-kernel/ATK/VarreduraHipoteses.lean:25 · #270
+- **RH.c.energia_o** `ATK.SetaDN.rh_iff_energia_o` [VERIFIED] atk-kernel/ATK/SetaDN.lean:117 · #272
+- **RH.c.potencia_implica_rh** `ATK.SetaDN.potencia_implica_rh` [VERIFIED] atk-kernel/ATK/SetaDN.lean:52 · #272
+- **RH.c.soma_schur** `ATK.GramSchur.rh_iff_soma_schur` [VERIFIED] atk-kernel/ATK/GramSchur.lean:187 · #286
+- **RH.c.log_diverge** `ATK.GramSchur.rh_iff_log_diverge` [VERIFIED] atk-kernel/ATK/GramSchur.lean:255 · #289
+- **RH.c.DN_telescopia** `ATK.GramSchur.DN_telescopia` [VERIFIED] atk-kernel/ATK/GramSchur.lean:179 · #286
+- **RH.c.minorante_blocos** `ATK.GramSchur.rh_de_minorante_blocos` [VERIFIED] atk-kernel/ATK/GramSchur.lean:213 · #286
+- **RH.c.residuo_serie** `ATK.ResiduoPontual.residualSq_serie` [VERIFIED] atk-kernel/ATK/ResiduoPontual.lean:232 · #277
+- **RH.c.DN_le_serie** `ATK.ResiduoPontual.DN_le_serie` [VERIFIED] atk-kernel/ATK/ResiduoPontual.lean:257 · #277
+- **RH.c.bloco_cota** `ATK.RotaNaoSuavizada.bloco_cota` [VERIFIED] atk-kernel/ATK/RotaNaoSuavizada.lean:45 · #273
+- **RH.c.cauda_abel** `ATK.ResiduoMoebius.cauda_abel` [VERIFIED] atk-kernel/ATK/ResiduoMoebius.lean:210 · #272
+- **RH.c.residuo_log_deriv** `ATK.ZeroInfinito.residuo_log_deriv` [VERIFIED] atk-kernel/ATK/ZeroInfinito.lean:175 · #268
+- **RH.c.zero_vezes_infinito** `ATK.CertificadosZeta.zero_vezes_infinito` [VERIFIED] atk-kernel/ATK/CertificadosZeta.lean:60 · #267
+- **RH.c.quebra** `ATK.QuebraNaoRH.quebra` [VERIFIED] atk-kernel/ATK/QuebraNaoRH.lean:28 · #267
+- **PNP.c.sat_not_in_P** `ATK.Conditional.PvsNP.pneNP_iff_sat_not_in_P` [VERIFIED] atk-kernel/ATK/Conditional/PvsNP.lean:61 · #24
+- **PNP.c.modelo** `ATK.EnunciadosOficiais.pnp_iff_modelo` [VERIFIED] atk-kernel/ATK/EnunciadosOficiais.lean:61 · #59
+- **PNP.c.cook_levin** `ATK.CookLevinNP.cookLevin` [VERIFIED] atk-kernel/ATK/CookLevinNP.lean:700 · #52
+- **PNP.c.sat_em_NP** `ATK.SATemNP.sat_em_NP_modelo` [VERIFIED] atk-kernel/ATK/SATemNP.lean:1303 · #52
+- **PNP.c.P_sub_NP** `ATK.ModeloPNP.P_sub_NP` [VERIFIED] atk-kernel/ATK/ModeloPNP.lean:234 · #52
+- **PNP.c.ppoly** `ATK.PemPpoly.p_ne_np_de_naoPpoly` [VERIFIED] atk-kernel/ATK/PemPpoly.lean:770 · #59
+- **PNP.c.shannon** `ATK.Shannon.shannon` [VERIFIED] atk-kernel/ATK/Shannon.lean:113 · #25
+- **PNP.c.depende_modelo** `ATK.FinalRoot.pnp_depende_do_modelo` [VERIFIED] atk-kernel/ATK/FinalRoot.lean:150 · #52
+- **NS.c.clay** `ATK.EnunciadosOficiais.ns_iff_clay` [VERIFIED] atk-kernel/ATK/EnunciadosOficiais.lean:57 · #59
+- **NS.c.clayA** `ATK.LigacaoNS.clayA_iff` [VERIFIED] atk-kernel/ATK/LigacaoNS.lean:116 · #52
+- **NS.c.criterio** `ATK.NSCriterio.criterio` [VERIFIED] atk-kernel/ATK/NSCriterio.lean:227 · #59
+- **NS.c.dado_pequeno** `ATK.ObligationChains.ns_dado_pequeno` [VERIFIED] atk-kernel/ATK/ObligationChains.lean:139 · #252
+- **NS.c.regime_abaixo** `ATK.UnifiedObligations.ns_regime_abaixo` [VERIFIED] atk-kernel/ATK/UnifiedObligations.lean:148 · #246
+- **NS.c.ponto_exato** `ATK.UnifiedObligations.ns_ponto_exato` [VERIFIED] atk-kernel/ATK/UnifiedObligations.lean:141 · #246
+- **NS.c.regime_acima** `ATK.UnifiedObligations.ns_regime_acima` [VERIFIED] atk-kernel/ATK/UnifiedObligations.lean:155 · #246
+- **NS.c.taxa_leray** `ATK.NSExplosao.taxa_leray` [VERIFIED] atk-kernel/ATK/NSExplosao.lean:31 · #52
+- **NS.c.depende_modelo** `ATK.FinalRoot.ns_depende_do_modelo` [VERIFIED] atk-kernel/ATK/FinalRoot.lean:137 · #52
+- **YM.c.clay_nucleo** `ATK.YMOficial.clay_implica_nucleo` [VERIFIED] atk-kernel/ATK/YMOficial.lean:157 · #59
+- **YM.c.trivial** `ATK.YMOficial.trivial_nao_e_nao_trivial` [VERIFIED] atk-kernel/ATK/YMOficial.lean:203 · #59
+- **BSD.c.posto** `ATK.LigacaoBSD.posto_iff` [VERIFIED] atk-kernel/ATK/LigacaoBSD.lean:109 · #52
+- **BSD.c.zero_posto** `ATK.LigacaoBSD.zero_iff_posto_pos` [VERIFIED] atk-kernel/ATK/LigacaoBSD.lean:69 · #52
+- **BSD.c.full** `ATK.BSDRefinada.bsdFull_iff` [VERIFIED] atk-kernel/ATK/BSDRefinada.lean:290 · #52
+- **BSD.c.E32** `ATK.BSDRefinada.formula_E32_iff` [VERIFIED] atk-kernel/ATK/BSDRefinada.lean:315 · #52
+- **BSD.c.tamagawa** `ATK.BSDRefinada.tamagawa_eq_prod` [VERIFIED] atk-kernel/ATK/BSDRefinada.lean:116 · #52
+- **Hodge.c.XC_compacto** `ATK.HodgeAnalitico.compactSpace_XC` [VERIFIED] atk-kernel/ATK/HodgeAnalitico.lean:199 · #252
+- **Hodge.c.PN_hausdorff** `ATK.HodgeAnalitico.t2Space_PN` [VERIFIED] atk-kernel/ATK/HodgeAnalitico.lean:190 · #252
+- **Hodge.c.PN_variedade** `ATK.HodgeCartas.isManifold_PN` [VERIFIED] atk-kernel/ATK/HodgeCartas.lean:175 · #256
+- **Hodge.c.cl_zero** `ATK.HodgeOficial.hodge_cl_zero_iff` [VERIFIED] atk-kernel/ATK/HodgeOficial.lean:121 · #59
+- **Beal.c.caixas** `ATK.UnifiedObligations.beal_iff_caixas` [VERIFIED] atk-kernel/ATK/UnifiedObligations.lean:113 · #246
+- **Beal.c.de_caixas** `ATK.ObligationChains.beal_de_caixas` [VERIFIED] atk-kernel/ATK/ObligationChains.lean:106 · #252
+- **Beal.c.caixa4** `ATK.ObligationChains.caixa4` [VERIFIED] atk-kernel/ATK/ObligationChains.lean:127 · #252
+- **Beal.c.caixa10** `ATK.BealCaixasReflexao.caixa10` [VERIFIED] atk-kernel/ATK/BealCaixasReflexao.lean:32 · #252
+- **Beal.c.familia** `ATK.BealUniforme.beal_familia` [VERIFIED] atk-kernel/ATK/BealUniforme.lean:48 · #252
+- **Beal.c.flt** `ATK.BealUniforme.sem_solucao_de_flt` [VERIFIED] atk-kernel/ATK/BealUniforme.lean:23 · #252
+- **Beal.c.descida** `ATK.BealFermatDescent.beal_iff_residual_descida` [VERIFIED] atk-kernel/ATK/BealFermatDescent.lean:74 · #24
+- **Beal.c.residual** `ATK.BealCompleto.residual_de_beal` [VERIFIED] atk-kernel/ATK/BealCompleto.lean:70 · #28
+- **Beal.c.pi01** `ATK.LogicaClassica.beal_pi01` [VERIFIED] atk-kernel/ATK/LogicaClassica.lean:67 · #264
+- **Beal.c.falso_certificado** `ATK.LogicaClassica.beal_falso_certificado` [VERIFIED] atk-kernel/ATK/LogicaClassica.lean:71 · #264
+- **w_RH.F1** `ATK.SubelosRH.rh_iff_Z` [VERIFIED] atk-kernel/ATK/SubelosRH.lean:62 · #280
+- **w_RH.F1.1** `ATK.SubelosRH.Z_um` [CLOSED_MATH] atk-kernel/ATK/SubelosRH.lean:38 · #280
+- **w_RH.F2** `ATK.SubelosRH.rh_iff_largura` [VERIFIED] atk-kernel/ATK/SubelosRH.lean:103 · #280
+- **w_RH.F2.1** `ATK.SubelosRH.largura_c` [CLOSED_MATH] atk-kernel/ATK/SubelosRH.lean:96 · #280
+- **w_RH.F3** `ATK.SubelosRH.rh_iff_RHAte` [VERIFIED] atk-kernel/ATK/SubelosRH.lean:80 · #280
+- **w_RH.F3.1** `ATK.ZetaRetangulo.riemannAte_raiz` [CLOSED_MATH] atk-kernel/ATK/ZetaRetangulo.lean:179 · #25
+- **w_RH.F4** `ATK.SubelosRH.rh_iff_E` [VERIFIED] atk-kernel/ATK/SubelosRH.lean:167 · #280
+- **w_RH.F4.1** `ATK.SubelosRH.E_maior_que_um` [CLOSED_MATH] atk-kernel/ATK/SubelosRH.lean:147 · #280
+- **w_RH.F5** `ATK.SubelosRH.rh_de_suaveLog` [VERIFIED] atk-kernel/ATK/SubelosRH.lean:132 · #280
+- **w_RH.F6** `ATK.GramSchur.rh_iff_soma_schur` [VERIFIED] atk-kernel/ATK/GramSchur.lean:187 · #286
+- **w_RH.F6.1** `ATK.GramSchur.DN_succ` [CLOSED_MATH] atk-kernel/ATK/GramSchur.lean:169 · #286
+- **w_RH.F7** `ATK.GramSchur.rh_de_minorante_blocos` [VERIFIED] atk-kernel/ATK/GramSchur.lean:213 · #286
+- **w_RH.F8** `ATK.GramSchur.rh_iff_log_diverge` [VERIFIED] atk-kernel/ATK/GramSchur.lean:255 · #289
+- **w_RH.F8.1** `ATK.GramSchur.log_telescopia` [CLOSED_MATH] atk-kernel/ATK/GramSchur.lean:242 · #289
+- **w_Beal.F1** `ATK.BealPartial.beal_iff_forall_bealFor` [VERIFIED] atk-kernel/ATK/BealPartial.lean:75 · #24
+- **w_Beal.F1.1** `ATK.SubelosBeal.bealFor_mdc` [CLOSED_MATH] atk-kernel/ATK/SubelosBeal.lean:21 · #280
+- **w_Beal.F2** `ATK.UnifiedObligations.beal_iff_caixas` [VERIFIED] atk-kernel/ATK/UnifiedObligations.lean:113 · #246
+- **w_Beal.F2.1** `ATK.SubelosBeal.caixa_ate_dez` [CLOSED_MATH] atk-kernel/ATK/SubelosBeal.lean:51 · #280
+- **w_NS.F1** `ATK.SubelosOutros.ns_iff` [VERIFIED] atk-kernel/ATK/SubelosOutros.lean:33 · #281
+- **w_NS.F1.1** `ATK.SubelosOutros.nsDado_zero` [CLOSED_MATH] atk-kernel/ATK/SubelosOutros.lean:45 · #281
+- **w_PNP.F1** `ATK.SubelosOutros.pne_np_iff` [VERIFIED] atk-kernel/ATK/SubelosOutros.lean:60 · #281
+- **w_YM.F1** `ATK.SubelosOutros.ym_iff` [VERIFIED] atk-kernel/ATK/SubelosOutros.lean:80 · #281
+- **w_BSD.F1** `ATK.SubelosOutros.bsd_iff` [VERIFIED] atk-kernel/ATK/SubelosOutros.lean:89 · #281
+- **w_Hodge.F1** `ATK.SubelosOutros.hodge_iff` [VERIFIED] atk-kernel/ATK/SubelosOutros.lean:104 · #281
+
+## Não habitantes (refutações) (9)
+
+- **RH.r.rh2_sem_genero** `ATK.ElosFortalecidos.rh2_sem_genero_refutado` [REFUTED] atk-kernel/ATK/ElosFortalecidos.lean:62 · #252 — refutado por `ATK.ElosFortalecidos.rh2_sem_genero_refutado`
+- **RH.r.rh4_finito** `ATK.ElosFortalecidos.rh4_finito_refutado` [REFUTED] atk-kernel/ATK/ElosFortalecidos.lean:72 · #252 — refutado por `ATK.ElosFortalecidos.rh4_finito_refutado`
+- **RH.r.cd3_insuficiente** `ATK.RHCD3Insuficiente.cd3_nao_suficiente` [REFUTED] atk-kernel/ATK/RHCD3Insuficiente.lean:65 · #252 — refutado por `ATK.RHCD3Insuficiente.cd3_nao_suficiente`
+- **RH.r.logconcavidade** `ATK.XiTP.strict_logconcavity_not_sufficient_three` [REFUTED] atk-kernel/ATK/XiTP.lean:371 · #238 — refutado por `ATK.XiTP.strict_logconcavity_not_sufficient_three`
+- **RH.r.logDerivPositivity** `ATK.Conditional.RiemannLogDerivative.LogDerivPositivity` [REFUTED] atk-kernel/ATK/Conditional/RiemannLogDerivative.lean:149 · #249 — refutado por `ATK.VarreduraHipoteses.nao_logDerivPositivity`
+- **RH.r.potencia** `ATK.SetaDN.DecaiPotencia` [REFUTED] atk-kernel/ATK/SetaDN.lean:40 · #272 — refutado por `ATK.SetaDN.potencia_refutada_fora`, `ATK.SetaDN.potencia_refutada_de_piso`
+- **RH.r.uniforme** `ATK.SetaDN.uniforme_refutada` [REFUTED] atk-kernel/ATK/SetaDN.lean:238 · #272 — refutado por `ATK.SetaDN.uniforme_refutada`
+- **RH.r.contracao** `ATK.FinalRoot.rota_contracao_morta` [REFUTED] atk-kernel/ATK/FinalRoot.lean:132 · #52 — refutado por `ATK.FinalRoot.rota_contracao_morta`
+- **w_RH.F8.2** `ATK.SetaDN.potencia_refutada_de_piso` [REFUTED] atk-kernel/ATK/SetaDN.lean:94 · #272 — refutado por `ATK.SetaDN.potencia_refutada_de_piso`
+
+## Leis (equivalências certificadas) (43)
+
+- **G.exato** `ATK.FinalRootSpec.final_root_nonempty_iff` [VERIFIED] atk-kernel/ATK/FinalRootSpec.lean:121 · #208
+- **G.exato_real** `ATK.FinalRootSpec.final_root_real_nonempty_iff` [VERIFIED] atk-kernel/ATK/FinalRootSpec.lean:159 · #208
+- **G.elo_residual** `ATK.MapaLacunas.elo_residual_equivalente` [VERIFIED] atk-kernel/ATK/MapaLacunas.lean:29 · #278
+- **RH.c.rh_iff_tn** `ATK.MapaLacunas.rh_iff_tn` [VERIFIED] atk-kernel/ATK/MapaLacunas.lean:44 · #278
+- **RH.c.dinf_iff_tn** `ATK.MapaLacunas.dinf_iff_tn` [VERIFIED] atk-kernel/ATK/MapaLacunas.lean:72 · #278
+- **RH.c.rh_iff_genero0** `ATK.XiCresc.rh_iff_genero0` [VERIFIED] atk-kernel/ATK/XiCrescimento.lean:349 · #83
+- **RH.c.rh_iff_menores** `ATK.XiCresc.rh_iff_menores` [VERIFIED] atk-kernel/ATK/XiCrescimento.lean:340 · #83
+- **RH.c.vazio** `ATK.ForaDaLinha.riemann_iff_vazio` [VERIFIED] atk-kernel/ATK/ForaDaLinha.lean:36 · #26
+- **RH.c.circulo** `ATK.EsferaInversao.rh_iff_circulo` [VERIFIED] atk-kernel/ATK/EsferaInversao.lean:122 · #267
+- **RH.c.disco** `ATK.EsferaInversao.naoRH_iff_disco` [VERIFIED] atk-kernel/ATK/EsferaInversao.lean:136 · #267
+- **RH.c.truncados** `ATK.ZerosTruncados.naoRH_iff` [VERIFIED] atk-kernel/ATK/ZerosTruncados.lean:145 · #267
+- **RH.c.DN** `ATK.NecessidadeRH.rh_iff_DN` [VERIFIED] atk-kernel/ATK/NecessidadeRH.lean:395 · #59
+- **RH.c.iInf_DN** `ATK.NecessidadeRH.rh_iff_iInf_DN` [VERIFIED] atk-kernel/ATK/NecessidadeRH.lean:399 · #59
+- **RH.c.unificada** `ATK.UnifiedObligations.rh_unificada` [VERIFIED] atk-kernel/ATK/UnifiedObligations.lean:51 · #246
+- **RH.c.O1_limitada** `ATK.UnifiedObligations.O1_iff_limitada` [VERIFIED] atk-kernel/ATK/UnifiedObligations.lean:81 · #246
+- **RH.c.baez_duarte** `ATK.BaezDuarteBridge.baezDuarteCriterion` [VERIFIED] atk-kernel/ATK/BaezDuarteBridge.lean:369 · #24
+- **RH.c.energia_o** `ATK.SetaDN.rh_iff_energia_o` [VERIFIED] atk-kernel/ATK/SetaDN.lean:117 · #272
+- **RH.c.soma_schur** `ATK.GramSchur.rh_iff_soma_schur` [VERIFIED] atk-kernel/ATK/GramSchur.lean:187 · #286
+- **RH.c.log_diverge** `ATK.GramSchur.rh_iff_log_diverge` [VERIFIED] atk-kernel/ATK/GramSchur.lean:255 · #289
+- **PNP.c.sat_not_in_P** `ATK.Conditional.PvsNP.pneNP_iff_sat_not_in_P` [VERIFIED] atk-kernel/ATK/Conditional/PvsNP.lean:61 · #24
+- **PNP.c.modelo** `ATK.EnunciadosOficiais.pnp_iff_modelo` [VERIFIED] atk-kernel/ATK/EnunciadosOficiais.lean:61 · #59
+- **NS.c.clay** `ATK.EnunciadosOficiais.ns_iff_clay` [VERIFIED] atk-kernel/ATK/EnunciadosOficiais.lean:57 · #59
+- **NS.c.clayA** `ATK.LigacaoNS.clayA_iff` [VERIFIED] atk-kernel/ATK/LigacaoNS.lean:116 · #52
+- **BSD.c.posto** `ATK.LigacaoBSD.posto_iff` [VERIFIED] atk-kernel/ATK/LigacaoBSD.lean:109 · #52
+- **BSD.c.zero_posto** `ATK.LigacaoBSD.zero_iff_posto_pos` [VERIFIED] atk-kernel/ATK/LigacaoBSD.lean:69 · #52
+- **BSD.c.full** `ATK.BSDRefinada.bsdFull_iff` [VERIFIED] atk-kernel/ATK/BSDRefinada.lean:290 · #52
+- **BSD.c.E32** `ATK.BSDRefinada.formula_E32_iff` [VERIFIED] atk-kernel/ATK/BSDRefinada.lean:315 · #52
+- **Hodge.c.cl_zero** `ATK.HodgeOficial.hodge_cl_zero_iff` [VERIFIED] atk-kernel/ATK/HodgeOficial.lean:121 · #59
+- **Beal.c.caixas** `ATK.UnifiedObligations.beal_iff_caixas` [VERIFIED] atk-kernel/ATK/UnifiedObligations.lean:113 · #246
+- **Beal.c.descida** `ATK.BealFermatDescent.beal_iff_residual_descida` [VERIFIED] atk-kernel/ATK/BealFermatDescent.lean:74 · #24
+- **w_RH.F1** `ATK.SubelosRH.rh_iff_Z` [VERIFIED] atk-kernel/ATK/SubelosRH.lean:62 · #280
+- **w_RH.F2** `ATK.SubelosRH.rh_iff_largura` [VERIFIED] atk-kernel/ATK/SubelosRH.lean:103 · #280
+- **w_RH.F3** `ATK.SubelosRH.rh_iff_RHAte` [VERIFIED] atk-kernel/ATK/SubelosRH.lean:80 · #280
+- **w_RH.F4** `ATK.SubelosRH.rh_iff_E` [VERIFIED] atk-kernel/ATK/SubelosRH.lean:167 · #280
+- **w_RH.F6** `ATK.GramSchur.rh_iff_soma_schur` [VERIFIED] atk-kernel/ATK/GramSchur.lean:187 · #286
+- **w_RH.F8** `ATK.GramSchur.rh_iff_log_diverge` [VERIFIED] atk-kernel/ATK/GramSchur.lean:255 · #289
+- **w_Beal.F1** `ATK.BealPartial.beal_iff_forall_bealFor` [VERIFIED] atk-kernel/ATK/BealPartial.lean:75 · #24
+- **w_Beal.F2** `ATK.UnifiedObligations.beal_iff_caixas` [VERIFIED] atk-kernel/ATK/UnifiedObligations.lean:113 · #246
+- **w_NS.F1** `ATK.SubelosOutros.ns_iff` [VERIFIED] atk-kernel/ATK/SubelosOutros.lean:33 · #281
+- **w_PNP.F1** `ATK.SubelosOutros.pne_np_iff` [VERIFIED] atk-kernel/ATK/SubelosOutros.lean:60 · #281
+- **w_YM.F1** `ATK.SubelosOutros.ym_iff` [VERIFIED] atk-kernel/ATK/SubelosOutros.lean:80 · #281
+- **w_BSD.F1** `ATK.SubelosOutros.bsd_iff` [VERIFIED] atk-kernel/ATK/SubelosOutros.lean:89 · #281
+- **w_Hodge.F1** `ATK.SubelosOutros.hodge_iff` [VERIFIED] atk-kernel/ATK/SubelosOutros.lean:104 · #281
+
+## Teoremas conectivos (15)
+
+- **G.exato** `ATK.FinalRootSpec.final_root_nonempty_iff` [VERIFIED] atk-kernel/ATK/FinalRootSpec.lean:121 · #208
+- **G.exato_real** `ATK.FinalRootSpec.final_root_real_nonempty_iff` [VERIFIED] atk-kernel/ATK/FinalRootSpec.lean:159 · #208
+- **G.produtores** `ATK.FinalRootSpec.produtores_de_final_root` [VERIFIED] atk-kernel/ATK/FinalRootSpec.lean:105 · #208
+- **G.raiz** `ATK.FinalRoot.raiz_de_produtores` [VERIFIED] atk-kernel/ATK/FinalRoot.lean:81 · #258
+- **G.classico_trivial** `MCore.Terminal.final_root_sete_classico` [VERIFIED] atk-kernel/ATK/TerminalObligationAudit.lean:99 · #252
+- **G.math_para_classico** `ATK.Coexistence.math_to_classical` [VERIFIED] atk-kernel/ATK/Coexistence.lean:187 · #246
+- **G.math_residuos** `ATK.Coexistence.final_root_math_residuos` [VERIFIED] atk-kernel/ATK/Coexistence.lean:179 · #246
+- **G.fde_nao_decide** `ATK.FDEClosure.closed_fde_nao_decide` [VERIFIED] atk-kernel/ATK/FDEClosure.lean:55 · #252
+- **G.convergente_nao_fecha** `ATK.ConvergenceLedger.converging_never_closes` [VERIFIED] atk-kernel/ATK/ConvergenceLedger.lean:155 · #246
+- **G.sem_elo_mais_fraco** `ATK.MapaLacunas.sem_elo_estritamente_mais_fraco` [VERIFIED] atk-kernel/ATK/MapaLacunas.lean:33 · #278
+- **G.elo_residual** `ATK.MapaLacunas.elo_residual_equivalente` [VERIFIED] atk-kernel/ATK/MapaLacunas.lean:29 · #278
+- **G.conflito** `ATK.ConflictResolution.conflict_theorem` [VERIFIED] atk-kernel/ATK/ConflictResolution.lean:5 · #240
+- **G.contexto_residual** `ATK.ConflictResolution.shared_context_residual` [VERIFIED] atk-kernel/ATK/ConflictResolution.lean:18 · #240
+- **G.cauda** `ATK.TruncamentoCauda.estrita_nao_passa_ao_limite` [VERIFIED] atk-kernel/ATK/TruncamentoCauda.lean:88 · #264
+- **G.testemunha_condicional** `ATK.ObligationChains.testemunhaFinalRoot` [VERIFIED] atk-kernel/ATK/ObligationChains.lean:150 · #252
+
+## Auditoria passa/falha do inventário (registro/ELOS_INVENTARIO_20261223.json)
+
+| alvo | PASS incondicional | PASS condicional | FAIL |
+|---|---|---|---|
+| BSD | 10 | 17 | 0 |
+| Beal | 24 | 11 | 0 |
+| Hodge | 3 | 2 | 0 |
+| NS | 2 | 0 | 0 |
+| PNP | 5 | 2 | 0 |
+| RH | 178 | 122 | 0 |
+| YM | 2 | 4 | 0 |
+
+Hipóteses que faltam (parâmetro exato) e quantos teoremas dependem de cada uma:
+
+- `ATK.LigacaoBSD.Modularidade`: 8
+- `ATK.LigacaoBSD.MordellWeil`: 6
+- `FermatLastTheorem`: 5
+- `ATK.FechamentoO1.NecessidadeRH`: 5
+- `ATK.ObligationChains.RH_Edrei`: 4
+- `ATK.FC.HasseWeil.HasseWeilQ`: 2
+- `ATK.BealDarmonMerel.DarmonMerel`: 2
+- `ATK.Regimes.SuspeitaH1`: 2
+- `ATK.ZeroClasses.Zeta.NaoTrivial`: 2
+- `ATK.ClosedMathReal.Lacunas`: 2
+- `ATK.Termos.Hodge.ponteB5`: 2
+- `ATK.Termos.Hodge.produtorO5`: 2
+- `ATK.YMOficial.CompactaSimples`: 2
+- `ATK.BSDInvariantes.MordellWeilFraco`: 1
+- `ATK.FC.BSD.MordellWeilQ`: 1
+- `ATK.FC.HasseWeil.HasMeromorphicContinuation`: 1
+- `ATK.LigacaoBSD.Continuacao`: 1
+- `ATK.Conditional.BSD.GrossZagierKolyvagin`: 1
+- `ATK.Conditional.BSD.RankOpen`: 1
+- `ATK.Conditional.BSD.RefinedOpen`: 1
+- `ATK.ConcreteTerminalCertificate.ConcreteFive`: 1
+- `ATK.BealCompleto.ResidualFinal`: 1
+- `ATK.Obstrucoes.ObstrucaoBeal`: 1
+- `ATK.HodgeOficial.Coerente`: 1
+- `ATK.IntegracaoFCPNP.Transcodificadores`: 1
+- `ATK.Termos.PNP.FielL2`: 1
+- `ATK.QuasiRiemann.ZeroLivreAcima`: 1
+- `ATK.QuasiRiemann.QuasiRH`: 1
+- `ATK.ZeroClasses.BDTheta.PisoPonderado`: 1
+- `ATK.ZeroClasses.Lagarias.RecMonotonia`: 1
+- `ATK.ZeroClasses.Lagarias.RecLagarias`: 1
+- `ATK.ZeroClasses.PontesRH.PonteDeBruijnNewman`: 1
+- `ATK.ZeroClasses.PontesRH.PonteRodgersTao`: 1
+- `ATK.FechamentoO1.RiemannVonMangoldt`: 1
+- `ATK.FechamentoO1.HadamardXi`: 1
+- `ATK.FechamentoO1.LittlewoodSobRH`: 1
+- `ATK.ZeroClasses.Forcar.Hext`: 1
+- `ATK.ZeroClasses.IrrRe`: 1
 
 ## Instrumentos (não fecham nada)
 

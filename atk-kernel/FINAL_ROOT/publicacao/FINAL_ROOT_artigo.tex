@@ -1,0 +1,157 @@
+% Artigo de submissão do pacote FINAL_ROOT. Texto escrito à mão; tabelas, enunciados e números
+% vêm de arquivos gerados (estados.tex, obrigacoes.tex, resultados.tex, auditoria.tex,
+% reproducao.tex, apendice_elos.tex, numeros.tex) por gerador/gen_final_root.py artigo.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}\setsansfont{DejaVu Sans}\setmonofont[Scale=0.82]{DejaVu Sans Mono}
+\usepackage{polyglossia}\setdefaultlanguage{brazil}\setotherlanguage{english}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fvextra,longtable,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{4em}\sloppy
+\fvset{breaklines,breakanywhere,fontsize=\small,frame=leftline}
+\newtheorem{teorema}{Teorema}
+\newtheorem{definicao}{Definição}
+\newtheorem{lema}{Lema}
+\input{numeros}
+
+\title{FINAL\_ROOT: um registro verificado pelo kernel do Lean 4 das cadeias de redução de sete problemas em aberto}
+\author{Tiago Fagliari}
+\date{Fontes no commit \texttt{\FRcommitfontes}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Apresentamos \texttt{FINAL\_ROOT}, um objeto formal em Lean~4 e Mathlib que reúne, num único registro
+verificado pelo kernel, as cadeias de equivalência, redução e refutação construídas para a hipótese de
+Riemann, P vs NP, Navier--Stokes, Yang--Mills, Birch--Swinnerton-Dyer, a conjectura de Hodge e a
+conjectura de Beal. O registro tem \FRelos{} elos e \FRdeclaracoes{} declarações auditadas na
+elaboração; todas dependem apenas de \texttt{propext}, \texttt{Classical.choice} e \texttt{Quot.sound}.
+\textbf{Nenhum dos sete problemas é resolvido aqui}: o alvo clássico
+\texttt{FINAL\_ROOT\_CLASSICAL} está em \FRfinalrootclassical{}, isto é, nenhuma testemunha
+$w_i : P_i \oplus \neg P_i$ foi construída. O que o kernel certifica são equivalências exatas entre cada
+$P_i$ e enunciados intermediários, descargas de elos, resultados parciais e refutações de variantes;
+cálculos numéricos aparecem como instrumentos que não fecham nenhum elo.
+\end{abstract}
+
+\begin{english}
+\begin{abstract}
+We present \texttt{FINAL\_ROOT}, a Lean~4/Mathlib object collecting, in a single kernel-checked
+registry, the equivalence, reduction and refutation chains built for seven open problems. No problem
+is solved: the classical target is \FRfinalrootclassical{}. The kernel certifies exact equivalences,
+discharged links, partial results and refutations of variants; numerical computations are recorded as
+instruments that never close a link.
+\end{abstract}
+\end{english}
+
+\tableofcontents
+
+\section{Introdução}
+Programas de formalização de problemas em aberto costumam misturar três coisas diferentes: enunciados
+equivalentes ao problema, resultados parciais e evidência numérica. Este trabalho separa as três por
+construção. Cada afirmação do registro é um nome Lean cuja existência é verificada na elaboração do
+arquivo \texttt{FINAL\_ROOT.lean}; cada estado que fecha um elo exige uma prova aceita pelo kernel; e
+cada prova é auditada transitivamente quanto a axiomas. O registro é a fonte única: o índice JSON, os
+grafos, as restrições SMT-LIB e este texto são gerados a partir dele.
+
+Usamos Lean~4~\cite{lean4} e a Mathlib~\cite{mathlib}. Os enunciados seguem as descrições oficiais
+dos problemas do milênio~\cite{clay} e, para Beal, \cite{mauldin}; Yang--Mills é tomado na forma de
+Osterwalder--Schrader~\cite{os}. Na linha de Riemann, as cadeias passam pelo critério de
+Nyman--Beurling e Báez-Duarte~\cite{nyman,beurling,baez}, pela cota inferior de Burnol~\cite{burnol},
+pela matriz de Gram de Vasyunin~\cite{vasyunin} (usada só em cálculo numérico) e pela caracterização
+de Edrei das sequências totalmente positivas~\cite{edrei}. A camada paraconsistente usa a lógica de
+quatro valores de Belnap~\cite{belnap}.
+
+\section{Enquadramento formal}
+\begin{definicao}[Índice universal e raiz]
+Uma especificação $S$ fixa um tipo de obrigações, o enunciado de cada obrigação e quatro metadados
+(completude, fidelidade, proveniência, validação). Um índice $I$ cobre as obrigações com uma relação
+de dependência. $\mathrm{VERIFIED\_INDEX}(I)$ exige os metadados, a cobertura, a boa fundação da
+dependência e todos os enunciados. Define-se
+$\mathrm{FINAL\_ROOT}(S) := \{ I \mid \mathrm{VERIFIED\_INDEX}(I) \}$ e o fechamento é
+$\mathrm{Nonempty}(\mathrm{FINAL\_ROOT}(S))$.
+\end{definicao}
+
+\begin{teorema}[Exatidão; \texttt{ATK.FinalRootSpec.final\_root\_nonempty\_iff}]
+Para a especificação Clay $S_{\mathrm{Clay}}(M)$, $\mathrm{FINAL\_ROOT}(S_{\mathrm{Clay}}(M))$ é
+habitado se e somente se os quatro metadados valem e os oito produtores de $M$ valem. Na versão fiel
+(\texttt{final\_root\_real\_nonempty\_iff}), o tipo é habitado se e somente se os metadados e as
+lacunas reais valem.
+\end{teorema}
+Ou seja, escrever um habitante $\langle I, v\rangle$ é o mesmo que provar os produtores; o tipo não
+certifica nada por si. O mesmo vale para o alvo clássico: \texttt{MCore.Terminal.final\_root\_sete\_classico}
+mostra que $\prod_i (P_i \oplus \neg P_i)$ é habitado classicamente para quaisquer enunciados, e por
+isso só testemunhas $w_i$ explícitas contam.
+
+\paragraph{Estados.} Cada elo tem um estado: \texttt{OPEN\_MATH}, \texttt{PARAMETER\_UNRESOLVED},
+\texttt{WITNESS\_REQUIRED}, \texttt{PROOF\_REQUIRED}, \texttt{VERIFICATION\_REQUIRED}, \texttt{REFUTED},
+\texttt{VERIFIED}, \texttt{CLOSED\_MATH}, \texttt{CONVERGING} ou \texttt{CLOSED\_FDE}. Os quatro estados
+\texttt{VERIFIED}, \texttt{CLOSED\_MATH}, \texttt{REFUTED} e \texttt{CLOSED\_FDE} exigem uma prova do
+kernel; \texttt{CONVERGING} registra convergência observada e nunca fecha
+(\texttt{ATK.ConvergenceLedger.converging\_never\_closes}).
+
+\paragraph{Camada FDE.} $\mathrm{FINAL\_ROOT\_MATH}(S) := \prod_i (D^+_i \oplus D^-_i)$ registra, para
+cada problema, uma derivação positiva ou negativa a partir de hipóteses residuais explícitas. O estado
+\texttt{CLOSED\_FDE} tem habitante nas linhas RH e Beal (\texttt{ATK.FDEClosure.closedFDE\_RH\_Beal}),
+mas \texttt{ATK.FDEClosure.closed\_fde\_nao\_decide} prova que \texttt{CLOSED\_FDE} vale tanto para
+$\mathrm{False}$ quanto para $\mathrm{True}$: não decide nenhum enunciado e não é \texttt{CLOSED\_MATH}.
+
+\begin{lema}[Não há elo estritamente mais fraco; \texttt{ATK.MapaLacunas.sem\_elo\_estritamente\_mais\_fraco}]
+Se $C$ está provado e $C \wedge G \to P$, então $G \to P$; logo nenhum elo $G$ de um certificado
+provado é estritamente mais fraco que $P$. Se além disso $P \to G$, então $G \leftrightarrow P$.
+\end{lema}
+Por isso a decomposição em subelos usa famílias $(\forall j, G_j) \leftrightarrow P_i$, em que cada
+$G_j$ isolado é consequência de $P_i$ e alguns $G_j$ já estão provados.
+
+\section{Método de verificação}
+O arquivo \texttt{FINAL\_ROOT.lean} é compilado como biblioteca \texttt{FINAL\_ROOT} do projeto
+\texttt{atk-kernel}. O comando \texttt{\#final\_root\_audit}, executado na elaboração, percorre o
+registro e falha o build se: um nome não existir; um elo num estado que fecha não tiver prova do
+kernel; alguma declaração depender de axioma fora de \texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound} (verificado por \texttt{Lean.collectAxioms}, transitivamente); ou algum estado
+divergir dos registros do próprio kernel (\texttt{ObligationChains.elosAbertos} e
+\texttt{MCore.Terminal.obrigacoes}). A avaliação de cada elo frente a $P_i$
+(\texttt{EQUIVALENTE}, \texttt{MAIS\_FORTE\_OU\_IGUAL}, \texttt{MAIS\_FRACO\_OU\_IGUAL},
+\texttt{NAO\_SUFICIENTE}) também exige teorema.
+
+\input{estados}
+
+\section{Estado das sete obrigações terminais}
+\input{obrigacoes}
+
+\section{Resultados por problema}
+Para cada problema listamos, com o enunciado impresso pelo próprio Lean, o arquivo, a linha e o PR de
+origem: os elos abertos com o enunciado exato do que falta, as equivalências e reduções certificadas,
+os resultados parciais, as refutações e os critérios de refutação. Por falta de glifo na fonte
+monoespaçada, o ínfimo indexado (U+2A05) aparece como \texttt{iInf}, o g fraktur como \texttt{g} e o
+Q caligráfico como \texttt{Q}; o JSON guarda os enunciados originais.
+\input{resultados}
+
+\section{Auditoria do inventário automático}
+O inventário \texttt{registro/ELOS\_INVENTARIO} lista todo teorema do ATK cuja conclusão ou hipótese é
+um $P_i$. Cada um foi reverificado contra o build atual.
+\input{auditoria}
+
+\section{O que não é afirmado}
+\begin{itemize}
+\item Nenhum $P_i$ é provado nem refutado: \texttt{FINAL\_ROOT\_CLASSICAL} está em \FRfinalrootclassical.
+\item Equivalências como $\mathrm{RH} \leftrightarrow \mathrm{TN}$ deslocam o problema; não o resolvem.
+\item Valores numéricos (bolas Arb, cotas em $N$ finito) ficam em \texttt{VERIFICATION\_REQUIRED} ou
+\texttt{CONVERGING} e nunca fecham um elo.
+\item A prova externa de RH em \texttt{grh-lean} não entra em nenhuma cadeia; o módulo que a importa
+fica fora do pacote.
+\item Para Hodge, o enunciado depende de construções que a Mathlib ainda não tem
+(\texttt{WITNESS\_REQUIRED}).
+\end{itemize}
+
+\section{Reprodutibilidade}
+\input{reproducao}
+
+\appendix
+\section{Tabela completa dos elos}
+\input{apendice_elos}
+
+\input{referencias}
+\end{document}

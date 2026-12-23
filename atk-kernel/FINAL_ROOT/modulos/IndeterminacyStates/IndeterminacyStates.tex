@@ -8,13 +8,13 @@
 \setlength{\emergencystretch}{4em}
 \fvset{breaklines,breakanywhere,fontsize=\small,frame=leftline}
 \title{ATK.IndeterminacyStates}\author{Tiago Fagliari}
-\date{Pacote do FINAL\_ROOT --- fonte \texttt{atk-kernel/ATK/IndeterminacyStates.lean} --- commit \texttt{61ebcaa0523d}}
+\date{Pacote do FINAL\_ROOT --- fonte \texttt{atk-kernel/ATK/IndeterminacyStates.lean} --- commit \texttt{381e4f5a70e9}}
 \begin{document}\maketitle
 Estado do pacote: VERIFIED. \par
 Declarações: 60; com axioma fora de propext, Classical.choice e Quot.sound: 0.\par
 \subsection*{ATK.IndeterminacyStates.comporta\_congr}
 \noindent theorem · prova · linha 147\\
-\textit{Comportamento respeita igualdade eventual.}\\
+{\small Comportamento respeita igualdade eventual.}\\
 \begin{Verbatim}
 ∀ {α : Type u_1} {l : Filter α} {f g : α → ℝ},
   f =ᶠ[l] g →
@@ -24,7 +24,7 @@ Declarações: 60; com axioma fora de propext, Classical.choice e Quot.sound: 0.
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.IndeterminacyStates.mulTab\_mono}
 \noindent theorem · prova · linha 246\\
-\textit{**Monotonia**: mais informação na entrada nunca dá menos informação na saída.}\\
+{\small **Monotonia**: mais informação na entrada nunca dá menos informação na saída.}\\
 \begin{Verbatim}
 ∀ (s s' r r' : ATK.IndeterminacyStates.Estado7),
   ATK.IndeterminacyStates.refina s s' = true →
@@ -34,7 +34,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.IndeterminacyStates.comporta\_div\_germes}
 \noindent theorem · prova · linha 280\\
-\textit{Quociente de germes, como função.}\\
+{\small Quociente de germes, como função.}\\
 \begin{Verbatim}
 ∀ (p q : ATK.Indeterminacy.Ponto),
   ATK.IndeterminacyStates.Comporta (nhdsWithin 0 (Set.Ioi 0)) (fun t => p.germe t / q.germe t)
@@ -50,7 +50,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.IndeterminacyStates.divTab\_correta}
 \noindent theorem · prova · linha 230\\
-\textit{**Correção do quociente.**}\\
+{\small **Correção do quociente.**}\\
 \begin{Verbatim}
 ∀ {α : Type u_1} {l : Filter α} {f g : α → ℝ} {s r : ATK.IndeterminacyStates.Estado7},
   ATK.IndeterminacyStates.Comporta l f s →
@@ -79,7 +79,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.IndeterminacyStates.riemann\_de\_estado\_zero}
 \noindent theorem · prova · linha 373\\
-\textit{`D\_N` no estado `zero` + ponte de Báez-Duarte ⇒ RH. O antecedente é a obrigação O1.}\\
+{\small `D\_N` no estado `zero` + ponte de Báez-Duarte ⇒ RH. O antecedente é a obrigação O1.}\\
 \begin{Verbatim}
 ATK.Conditional.Riemann.BaezDuarteCriterion →
   ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.zero →
@@ -88,7 +88,7 @@ ATK.Conditional.Riemann.BaezDuarteCriterion →
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.IndeterminacyStates.comporta\_de\_refina}
 \noindent theorem · prova · linha 174\\
-\textit{Menos informação é consequência de mais.}\\
+{\small Menos informação é consequência de mais.}\\
 \begin{Verbatim}
 ∀ {α : Type u_1} {l : Filter α} {f : α → ℝ} {s r : ATK.IndeterminacyStates.Estado7},
   ATK.IndeterminacyStates.refina s r = true →
@@ -97,7 +97,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.IndeterminacyStates.mulTab}
 \noindent def · construcao · linha 181\\
-\textit{Tabela do produto.}\\
+{\small Tabela do produto.}\\
 \begin{Verbatim}
 ATK.IndeterminacyStates.Estado7 → ATK.IndeterminacyStates.Estado7 → ATK.IndeterminacyStates.Estado7 :=
 fun x x_1 =>
@@ -122,7 +122,7 @@ fun x x_1 =>
 axiomas: propext\par
 \subsection*{ATK.IndeterminacyStates.eComportamento}
 \noindent def · construcao · linha 77\\
-\textit{Os 5 estados de comportamento (os outros dois são estados de informação).}\\
+{\small Os 5 estados de comportamento (os outros dois são estados de informação).}\\
 \begin{Verbatim}
 ATK.IndeterminacyStates.Estado7 → Bool :=
 fun x =>
@@ -134,7 +134,7 @@ fun x =>
 axiomas: propext\par
 \subsection*{ATK.IndeterminacyStates.riemann\_de\_dissipacao}
 \noindent theorem · prova · linha 443\\
-\textit{Rota da dissipação até RH: ponte de Báez-Duarte + dissipação total de `D\_N` ⇒ RH.}\\
+{\small Rota da dissipação até RH: ponte de Báez-Duarte + dissipação total de `D\_N` ⇒ RH.}\\
 \begin{Verbatim}
 ATK.Conditional.Riemann.BaezDuarteCriterion →
   ∀ {δ : ℕ → ℝ},
@@ -201,7 +201,7 @@ fun x prec =>
 axiomas: nenhum\par
 \subsection*{ATK.IndeterminacyStates.sinalAlt\_oscila}
 \noindent theorem · prova · linha 310\\
-\textit{`sinalAlt` está no estado `oscila` quando `t → 0⁺`.}\\
+{\small `sinalAlt` está no estado `oscila` quando `t → 0⁺`.}\\
 \begin{Verbatim}
 ATK.IndeterminacyStates.Comporta (nhdsWithin 0 (Set.Ioi 0)) ATK.IndeterminacyStates.sinalAlt
   ATK.IndeterminacyStates.Estado7.oscila
@@ -229,7 +229,7 @@ ATK.IndeterminacyStates.Estado7
 axiomas: nenhum\par
 \subsection*{ATK.IndeterminacyStates.dissipacao\_total}
 \noindent theorem · prova · linha 413\\
-\textit{**Anulação por dissipação total**: `D\_\{n+1\} ≤ D\_n − δ\_n`, `D ≥ 0`, `Σ δ = D\_0` ⇒ `D\_n → 0`. (O sinal de `δ` nem é necessário.)}\\
+{\small **Anulação por dissipação total**: `D\_\{n+1\} ≤ D\_n − δ\_n`, `D ≥ 0`, `Σ δ = D\_0` ⇒ `D\_n → 0`. (O sinal de `δ` nem é necessário.)}\\
 \begin{Verbatim}
 ∀ {D δ : ℕ → ℝ},
   (∀ (n : ℕ), 0 ≤ D n) → (∀ (n : ℕ), D (n + 1) ≤ D n - δ n) → HasSum δ (D 0) → Filter.Tendsto D Filter.atTop (nhds 0)
@@ -264,7 +264,7 @@ ATK.IndeterminacyStates.Estado7
 axiomas: nenhum\par
 \subsection*{ATK.IndeterminacyStates.classificacao\_exclusiva}
 \noindent theorem · prova · linha 116\\
-\textit{**Exclusiva**: em filtro não trivial, uma função está em no máximo um comportamento.}\\
+{\small **Exclusiva**: em filtro não trivial, uma função está em no máximo um comportamento.}\\
 \begin{Verbatim}
 ∀ {α : Type u_1} {l : Filter α} [l.NeBot] {f : α → ℝ} {s r : ATK.IndeterminacyStates.Estado7},
   ATK.IndeterminacyStates.eComportamento s = true →
@@ -293,7 +293,7 @@ fun x y => if h : x.ctorIdx = y.ctorIdx then isTrue ⋯ else isFalse ⋯
 axiomas: nenhum\par
 \subsection*{ATK.IndeterminacyStates.derivPonto}
 \noindent def · construcao · linha 389\\
-\textit{Derivada de um ponto de ordem não nula: `(a·tᵐ)' = (a·m)·t\^{}(m−1)`.}\\
+{\small Derivada de um ponto de ordem não nula: `(a·tᵐ)' = (a·m)·t\^{}(m−1)`.}\\
 \begin{Verbatim}
 (p : ATK.Indeterminacy.Ponto) → p.m ≠ 0 → ATK.Indeterminacy.Ponto :=
 fun p hm => { a := p.a * ↑p.m, m := p.m - 1, a_ne := ⋯ }
@@ -301,7 +301,7 @@ fun p hm => { a := p.a * ↑p.m, m := p.m - 1, a_ne := ⋯ }
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.IndeterminacyStates.classificacao\_exaustiva}
 \noindent theorem · prova · linha 85\\
-\textit{**Exaustiva**: toda função está em algum dos 5 comportamentos.}\\
+{\small **Exaustiva**: toda função está em algum dos 5 comportamentos.}\\
 \begin{Verbatim}
 ∀ {α : Type u_1} (l : Filter α) (f : α → ℝ),
   ∃ s, ATK.IndeterminacyStates.eComportamento s = true ∧ ATK.IndeterminacyStates.Comporta l f s
@@ -309,7 +309,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.IndeterminacyStates.zero\_div\_zero\_cinco\_faces}
 \noindent theorem · prova · linha 326\\
-\textit{**As 5 faces de `0/0`**: para cada comportamento existe um par `f, g → 0` cujo quociente o realiza.}\\
+{\small **As 5 faces de `0/0`**: para cada comportamento existe um par `f, g → 0` cujo quociente o realiza.}\\
 \begin{Verbatim}
 ∀ (s : ATK.IndeterminacyStates.Estado7),
   ATK.IndeterminacyStates.eComportamento s = true →
@@ -321,14 +321,14 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.IndeterminacyStates.Estado7}
 \noindent inductive · construcao · linha 50\\
-\textit{Os 7 estados.}\\
+{\small Os 7 estados.}\\
 \begin{Verbatim}
 Type
 \end{Verbatim}
 axiomas: nenhum\par
 \subsection*{ATK.IndeterminacyStates.zero\_div\_zero\_sem\_estado\_correto}
 \noindent theorem · prova · linha 356\\
-\textit{**Otimalidade**: nenhum estado de comportamento é correto para todo `0/0`; `indeterminado` é forçado.}\\
+{\small **Otimalidade**: nenhum estado de comportamento é correto para todo `0/0`; `indeterminado` é forçado.}\\
 \begin{Verbatim}
 ¬∃ s,
     ATK.IndeterminacyStates.eComportamento s = true ∧
@@ -346,7 +346,7 @@ ATK.IndeterminacyStates.Estado7
 axiomas: nenhum\par
 \subsection*{ATK.IndeterminacyStates.ponto7}
 \noindent def · construcao · linha 255\\
-\textit{Estado de 7 de um ponto `a·tᵐ` (o sinal de `a` separa `+∞` de `−∞`).}\\
+{\small Estado de 7 de um ponto `a·tᵐ` (o sinal de `a` separa `+∞` de `−∞`).}\\
 \begin{Verbatim}
 ATK.Indeterminacy.Ponto → ATK.IndeterminacyStates.Estado7 :=
 fun p =>
@@ -358,7 +358,7 @@ fun p =>
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.IndeterminacyStates.sinalAlt}
 \noindent def · construcao · linha 289\\
-\textit{Sinal alternante `(-1)\^{}⌊1/t⌋`, que oscila quando `t → 0⁺`.}\\
+{\small Sinal alternante `(-1)\^{}⌊1/t⌋`, que oscila quando `t → 0⁺`.}\\
 \begin{Verbatim}
 ℝ → ℝ :=
 fun t => (-1) ^ ⌊t⁻¹⌋₊
@@ -381,7 +381,7 @@ axiomas: nenhum\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.IndeterminacyStates.divTab}
 \noindent def · construcao · linha 195\\
-\textit{Tabela do quociente.}\\
+{\small Tabela do quociente.}\\
 \begin{Verbatim}
 ATK.IndeterminacyStates.Estado7 → ATK.IndeterminacyStates.Estado7 → ATK.IndeterminacyStates.Estado7 :=
 fun x x_1 =>
@@ -404,7 +404,7 @@ fun x x_1 =>
 axiomas: propext\par
 \subsection*{ATK.IndeterminacyStates.formas\_indeterminadas}
 \noindent theorem · prova · linha 207\\
-\textit{`0·∞`, `0/0`, `∞/∞` são `indeterminado` na tabela.}\\
+{\small `0·∞`, `0/0`, `∞/∞` são `indeterminado` na tabela.}\\
 \begin{Verbatim}
 ATK.IndeterminacyStates.mulTab ATK.IndeterminacyStates.Estado7.zero ATK.IndeterminacyStates.Estado7.maisInf =
     ATK.IndeterminacyStates.Estado7.indeterminado ∧
@@ -416,14 +416,14 @@ ATK.IndeterminacyStates.mulTab ATK.IndeterminacyStates.Estado7.zero ATK.Indeterm
 axiomas: propext\par
 \subsection*{ATK.IndeterminacyStates.DN\_indeterminado}
 \noindent theorem · prova · linha 384\\
-\textit{Sem informação, a estrutura só garante `indeterminado` para `D\_N` (que vale para qualquer função).}\\
+{\small Sem informação, a estrutura só garante `indeterminado` para `D\_N` (que vale para qualquer função).}\\
 \begin{Verbatim}
 ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.indeterminado
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.IndeterminacyStates.mulTab\_correta}
 \noindent theorem · prova · linha 212\\
-\textit{**Correção do produto**: o estado da tabela vale para qualquer par de funções.}\\
+{\small **Correção do produto**: o estado da tabela vale para qualquer par de funções.}\\
 \begin{Verbatim}
 ∀ {α : Type u_1} {l : Filter α} {f g : α → ℝ} {s r : ATK.IndeterminacyStates.Estado7},
   ATK.IndeterminacyStates.Comporta l f s →
@@ -446,7 +446,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.IndeterminacyStates.Comporta}
 \noindent def · enunciado · linha 67\\
-\textit{Semântica: o que cada estado afirma sobre `f` ao longo do filtro `l`.}\\
+{\small Semântica: o que cada estado afirma sobre `f` ao longo do filtro `l`.}\\
 \begin{Verbatim}
 {α : Type u_1} → Filter α → (α → ℝ) → ATK.IndeterminacyStates.Estado7 → Prop :=
 fun {α} l f x =>
@@ -469,7 +469,7 @@ ATK.IndeterminacyStates.Estado7
 axiomas: nenhum\par
 \subsection*{ATK.IndeterminacyStates.germe\_hasDerivAt}
 \noindent theorem · prova · linha 393\\
-\textit{**Lei de derivação**: o germe é derivável fora de 0 e a derivada é o germe do ponto derivado.}\\
+{\small **Lei de derivação**: o germe é derivável fora de 0 e a derivada é o germe do ponto derivado.}\\
 \begin{Verbatim}
 ∀ (p : ATK.Indeterminacy.Ponto) (hm : p.m ≠ 0) {t : ℝ},
   t ≠ 0 → HasDerivAt p.germe ((ATK.IndeterminacyStates.derivPonto p hm).germe t) t
@@ -483,7 +483,7 @@ ATK.IndeterminacyStates.Estado7
 axiomas: nenhum\par
 \subsection*{ATK.IndeterminacyStates.lhopital\_preserva\_estado}
 \noindent theorem · prova · linha 403\\
-\textit{**L'Hôpital preserva o estado**: o quociente das derivadas tem a mesma ordem relativa.}\\
+{\small **L'Hôpital preserva o estado**: o quociente das derivadas tem a mesma ordem relativa.}\\
 \begin{Verbatim}
 ∀ (p q : ATK.Indeterminacy.Ponto) (hp : p.m ≠ 0) (hq : q.m ≠ 0),
   ((ATK.IndeterminacyStates.derivPonto p hp).div (ATK.IndeterminacyStates.derivPonto q hq)).m = (p.div q).m ∧
@@ -519,7 +519,7 @@ axiomas: nenhum\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.IndeterminacyStates.dissipacao\_iff\_limite\_zero}
 \noindent theorem · prova · linha 427\\
-\textit{**Dissipação total ⟺ limite zero** (para `D` decrescente, com `δ\_n = D\_n − D\_\{n+1\}`): a rota da dissipação é uma reformulação da obrigação `D\_n → 0`, não uma estimativa nova.}\\
+{\small **Dissipação total ⟺ limite zero** (para `D` decrescente, com `δ\_n = D\_n − D\_\{n+1\}`): a rota da dissipação é uma reformulação da obrigação `D\_n → 0`, não uma estimativa nova.}\\
 \begin{Verbatim}
 ∀ {D : ℕ → ℝ}, Antitone D → (HasSum (fun n => D n - D (n + 1)) (D 0) ↔ Filter.Tendsto D Filter.atTop (nhds 0))
 \end{Verbatim}
@@ -532,7 +532,7 @@ ATK.IndeterminacyStates.Estado7
 axiomas: nenhum\par
 \subsection*{ATK.IndeterminacyStates.refina}
 \noindent def · construcao · linha 163\\
-\textit{`refina s r`: `r` tem pelo menos a informação de `s`.}\\
+{\small `refina s r`: `r` tem pelo menos a informação de `s`.}\\
 \begin{Verbatim}
 ATK.IndeterminacyStates.Estado7 → ATK.IndeterminacyStates.Estado7 → Bool :=
 fun x x_1 =>
@@ -557,7 +557,7 @@ fun x => ATK.IndeterminacyStates.Estado7.casesOn x 0 1 2 3 4 5 6
 axiomas: nenhum\par
 \subsection*{ATK.IndeterminacyStates.estado\_zero\_de\_majorante}
 \noindent theorem · prova · linha 379\\
-\textit{O majorante logarítmico coloca `D\_N` no estado `zero`.}\\
+{\small O majorante logarítmico coloca `D\_N` no estado `zero`.}\\
 \begin{Verbatim}
 ATK.Conditional.Riemann.UniformLogBound →
   ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.zero

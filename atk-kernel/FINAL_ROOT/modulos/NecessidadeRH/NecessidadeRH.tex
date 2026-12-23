@@ -8,13 +8,13 @@
 \setlength{\emergencystretch}{4em}
 \fvset{breaklines,breakanywhere,fontsize=\small,frame=leftline}
 \title{ATK.NecessidadeRH}\author{Tiago Fagliari}
-\date{Pacote do FINAL\_ROOT --- fonte \texttt{atk-kernel/ATK/NecessidadeRH.lean} --- commit \texttt{61ebcaa0523d}}
+\date{Pacote do FINAL\_ROOT --- fonte \texttt{atk-kernel/ATK/NecessidadeRH.lean} --- commit \texttt{381e4f5a70e9}}
 \begin{document}\maketitle
 Estado do pacote: VERIFIED. \par
 Declarações: 21; com axioma fora de propext, Classical.choice e Quot.sound: 0.\par
 \subsection*{ATK.NecessidadeRH.erro\_le\_de}
 \noindent theorem · prova · linha 110\\
-\textit{Do erro pontual `|1 − ζ(s) m| ≤ K ρ\^{}(1/4)` à cota integrável `8K² ρ\^{}(−3/2)`.}\\
+{\small Do erro pontual `|1 − ζ(s) m| ≤ K ρ\^{}(1/4)` à cota integrável `8K² ρ\^{}(−3/2)`.}\\
 \begin{Verbatim}
 ∀ {m : ℂ} {τ K : ℝ},
   0 ≤ K →
@@ -30,22 +30,22 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.NecessidadeRH.iInf\_DN\_le\_J\_RH}
 \noindent theorem · prova · linha 197\\
-\textit{**Sob RH, para todo `ε ∈ (0, 1/4]`: `inf\_N D\_N ≤ (1/2π) J(ε)`** (mollificador suavizado).}\\
+{\small **Sob RH, para todo `ε ∈ (0, 1/4]`: `inf\_N D\_N ≤ (1/2π) J(ε)`** (mollificador suavizado).}\\
 \begin{Verbatim}
 RiemannHypothesis →
-  ∀ {ε : ℝ}, 0 < ε → ε ≤ 1 / 4 → ⨅ N, ATK.Conditional.Riemann.DN N ≤ (2 * Real.pi)⁻¹ * ATK.NecessidadeBD.J ε
+  ∀ {ε : ℝ}, 0 < ε → ε ≤ 1 / 4 → iInf  N, ATK.Conditional.Riemann.DN N ≤ (2 * Real.pi)⁻¹ * ATK.NecessidadeBD.J ε
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.NecessidadeRH.necessidade}
 \noindent theorem · prova · linha 384\\
-\textit{**A recíproca de Báez-Duarte**: RH ⇒ `D\_N → 0`.}\\
+{\small **A recíproca de Báez-Duarte**: RH ⇒ `D\_N → 0`.}\\
 \begin{Verbatim}
 RiemannHypothesis → Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.NecessidadeRH.norm\_razao\_rho}
 \noindent theorem · prova · linha 139\\
-\textit{`|ζ(s)/ζ(s+ε)| ≤ 28 C\_E ρ\^{}(1/8)` na reta crítica, uniformemente em `ε ∈ (0, 1/4]` (sob RH).}\\
+{\small `|ζ(s)/ζ(s+ε)| ≤ 28 C\_E ρ\^{}(1/8)` na reta crítica, uniformemente em `ε ∈ (0, 1/4]` (sob RH).}\\
 \begin{Verbatim}
 RiemannHypothesis →
   ∀ {ε : ℝ},
@@ -58,21 +58,21 @@ RiemannHypothesis →
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.NecessidadeRH.countable\_zeros\_lc}
 \noindent theorem · prova · linha 298\\
-\textit{Os zeros de `ζ` na reta crítica formam um conjunto enumerável.}\\
+{\small Os zeros de `ζ` na reta crítica formam um conjunto enumerável.}\\
 \begin{Verbatim}
 {τ | riemannZeta (ATK.NecessidadeBD.lc τ) = 0}.Countable
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.NecessidadeRH.bdDistSq\_iff\_rh}
 \noindent theorem · prova · linha 403\\
-\textit{**A forma `⟺` da linha `m-core-riemann`** (`ATK.RHConvergence.rh\_iff\_limit\_zero\_of\_criterion`), agora sem hipóteses: `bdDistSq → 0 ⟺ RH` (`bdDistSq = D\_N` por `rfl`).}\\
+{\small **A forma `⟺` da linha `m-core-riemann`** (`ATK.RHConvergence.rh\_iff\_limit\_zero\_of\_criterion`), agora sem hipóteses: `bdDistSq → 0 ⟺ RH` (`bdDistSq = D\_N` por `rfl`).}\\
 \begin{Verbatim}
 Filter.Tendsto ATK.Riemann.bdDistSq Filter.atTop (nhds 0) ↔ RiemannHypothesis
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.NecessidadeRH.rho\_pows}
 \noindent theorem · prova · linha 181\\
-\textit{Potências de `ρ = 1 + |τ|`.}\\
+{\small Potências de `ρ = 1 + |τ|`.}\\
 \begin{Verbatim}
 ∀ (τ : ℝ),
   1 ≤ (1 + |τ|) ^ (1 / 16) ∧
@@ -83,9 +83,9 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.NecessidadeRH.rh\_iff\_iInf\_DN}
 \noindent theorem · prova · linha 399\\
-\textit{Forma equivalente: `RH ⟺ inf\_N D\_N = 0`.}\\
+{\small Forma equivalente: `RH ⟺ inf\_N D\_N = 0`.}\\
 \begin{Verbatim}
-RiemannHypothesis ↔ ⨅ N, ATK.Conditional.Riemann.DN N = 0
+RiemannHypothesis ↔ iInf  N, ATK.Conditional.Riemann.DN N = 0
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.NecessidadeRH.norm\_lc\_sq}
@@ -96,14 +96,14 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.NecessidadeRH.iInf\_DN\_le\_of\_aprox\_var}
 \noindent theorem · prova · linha 46\\
-\textit{Variante de `iInf\_DN\_le\_of\_aprox` em que os coeficientes do `N`-ésimo polinômio dependem de `N`.}\\
+{\small Variante de `iInf\_DN\_le\_of\_aprox` em que os coeficientes do `N`-ésimo polinômio dependem de `N`.}\\
 \begin{Verbatim}
 ∀ (a : ℕ → ℕ → ℝ) (m : ℝ → ℂ) (B : ℝ → ℝ),
   MeasureTheory.Integrable B MeasureTheory.volume →
     (∀ (N : ℕ), ∀ᵐ (τ : ℝ), ATK.NecessidadeBD.erro (ATK.NecessidadeBD.polD (a N) N (ATK.NecessidadeBD.lc τ)) τ ≤ B τ) →
       (∀ᵐ (τ : ℝ),
           Filter.Tendsto (fun N => ATK.NecessidadeBD.polD (a N) N (ATK.NecessidadeBD.lc τ)) Filter.atTop (nhds (m τ))) →
-        ⨅ N, ATK.Conditional.Riemann.DN N ≤ (2 * Real.pi)⁻¹ * ∫ (τ : ℝ), ATK.NecessidadeBD.erro (m τ) τ
+        iInf  N, ATK.Conditional.Riemann.DN N ≤ (2 * Real.pi)⁻¹ * ∫ (τ : ℝ), ATK.NecessidadeBD.erro (m τ) τ
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.NecessidadeRH.ae\_zeta\_lc\_ne\_zero}
@@ -114,7 +114,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.NecessidadeRH.mollS}
 \noindent def · construcao · linha 77\\
-\textit{`a\_\{ε,N\}(n) = μ(n) (1 − n/N)₊ n\^{}(−ε)`.}\\
+{\small `a\_\{ε,N\}(n) = μ(n) (1 − n/N)₊ n\^{}(−ε)`.}\\
 \begin{Verbatim}
 ℝ → ℕ → ℕ → ℝ :=
 fun ε N n => ↑(ArithmeticFunction.moebius n) * ATK.PerronSuave.kk (↑n / ↑N) * ↑n ^ (-ε)
@@ -140,7 +140,7 @@ Function.Injective ATK.NecessidadeBD.lc
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.NecessidadeRH.rh\_iff\_DN}
 \noindent theorem · prova · linha 395\\
-\textit{**Critério de Nyman–Beurling–Báez-Duarte, sem pontes**: `RH ⟺ D\_N → 0`.}\\
+{\small **Critério de Nyman–Beurling–Báez-Duarte, sem pontes**: `RH ⟺ D\_N → 0`.}\\
 \begin{Verbatim}
 RiemannHypothesis ↔ Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)
 \end{Verbatim}
@@ -165,7 +165,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.NecessidadeRH.tendsto\_J\_RH}
 \noindent theorem · prova · linha 327\\
-\textit{**Sob RH, `J(ε) → 0` quando `ε → 0⁺`.**}\\
+{\small **Sob RH, `J(ε) → 0` quando `ε → 0⁺`.**}\\
 \begin{Verbatim}
 RiemannHypothesis → Filter.Tendsto ATK.NecessidadeBD.J (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
 \end{Verbatim}

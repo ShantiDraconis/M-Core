@@ -188,6 +188,11 @@ def carregar():
     for d in decls.values():
         d["arquivo"] = modulo_path(d["modulo"])
         d["url"] = link(d["modulo"], d["linha"], commit)
+        if d["modulo"] == "FINAL_ROOT":
+            d["commit_origem"], d["pr_origem"], d["data_origem"] = "pacote FINAL_ROOT", "#287 e seguintes", ""
+        else:
+            o = git_origem(d["arquivo"], d["linha"])
+            d["commit_origem"], d["pr_origem"], d["data_origem"] = o["commit"], o["pr"], o["data"]
     elos = ex["elos"]
     por_id = {e["id"]: e for e in elos}
     # famílias de subelos (ids w_X.Fk) entram no fecho de w_X (aresta derivada, marcada)
@@ -208,6 +213,7 @@ def carregar():
         e["dependentes"] = dependentes[e["id"]]
         d = decls[e["nome"]]
         e["arquivo"], e["linha"], e["url"], e["modulo"] = d["arquivo"], d["linha"], d["url"], d["modulo"]
+        e["commit_origem"], e["pr_origem"], e["data_origem"] = d["commit_origem"], d["pr_origem"], d["data_origem"]
         e["commit"] = "main" if d["modulo"] == "FINAL_ROOT" else commit
         if e["estado"] == "CLOSED_MATH" and not e["certificado_no_kernel"]:
             raise SystemExit(f"{e['id']}: CLOSED_MATH sem certificado do kernel")
@@ -227,6 +233,51 @@ def fecho(por_id, i, campo="depende"):
 def faltantes(por_id, i):
     """Elos abertos (não fechados) no fecho de dependência de i."""
     return [x for x in fecho(por_id, i) if por_id[x]["estado"] not in FECHA]
+
+
+def visoes(elos, decls):
+    """Classificação densa do registro: habitantes, não habitantes, leis, teoremas conectivos, elos abertos."""
+    def item(e):
+        d = decls[e["nome"]]
+        return {"id": e["id"], "nome": e["nome"], "estado": e["estado"], "enunciado": d["enunciado"],
+                "definicao": d.get("definicao", ""), "arquivo": d["arquivo"], "linha": d["linha"],
+                "commit_origem": d["commit_origem"], "pr_origem": d["pr_origem"], "axiomas": d["axiomas"]}
+    hab = [item(e) for e in elos if e["estado"] in ("VERIFIED", "CLOSED_MATH", "CLOSED_FDE")
+           and decls[e["nome"]]["natureza"] in ("prova", "construcao") and e["papel"] not in ("definicao",)]
+    inab = []
+    for e in elos:
+        if e["estado"] == "REFUTED":
+            refs = [x for x in [e["nome"]] + e["suporte"] if decls[x]["natureza"] == "prova"]
+            inab.append(dict(item(e), refutado_por=refs))
+    leis = [item(e) for e in elos if e["papel"] == "equivalencia" and e["estado"] in FECHA]
+    conect = [item(e) for e in elos if e["problema"] == "GLOBAL" and e["papel"] in ("equivalencia", "reducao", "prova")]
+    abertos = [dict(item(e), relacao=e["relacao"]) for e in elos if e["estado"] not in FECHA]
+    return {"habitantes": hab, "nao_habitantes": inab, "leis": leis, "teoremas_conectivos": conect,
+            "elos_abertos": abertos}
+
+
+CALCULOS = ["numerics/gram_schur_arb.json", "numerics/lambda_N_moebius_corrigido_cert.json",
+            "registro/certificados_arb/zeta_ABC_20261222.json", "atk-kernel/numerics/xi_janelas_ordem4_6.json",
+            "registro/GRAM_SCHUR_20261223.json"]
+
+
+def calculos():
+    out = []
+    for rel in CALCULOS:
+        p = REPO / rel
+        if not p.exists():
+            continue
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        txt = json.dumps(d, ensure_ascii=False)
+        resumo = d if len(txt) < 12000 else {k: v for k, v in d.items() if len(json.dumps(v, ensure_ascii=False)) < 3000}
+        o = git_origem(rel, 1)
+        out.append({"arquivo": rel, "sha256": sha256(p), "commit_origem": o["commit"], "pr_origem": o["pr"],
+                    "estado": "VERIFICATION_REQUIRED (cálculo fora do kernel)", "conteudo": resumo,
+                    "truncado": len(txt) >= 12000})
+    return out
 
 
 def gen_json(ex, decls, elos, por_id, commit):
@@ -250,6 +301,10 @@ def gen_json(ex, decls, elos, por_id, commit):
         "por_nome": {n: [e["id"] for e in elos if e["nome"] == n or n in e["suporte"]] for n in decls},
         "instrumentos": ex["instrumentos"],
         "subelos_sem_nome": ex["subelos_sem_nome"],
+        "visoes": visoes(elos, decls),
+        "calculos_explicitos": calculos(),
+        "auditoria_passa_falha": (json.loads((PKG / "FINAL_ROOT.auditoria.json").read_text(encoding="utf-8"))["contagem"]
+                                  if (PKG / "FINAL_ROOT.auditoria.json").exists() else {}),
         "inventario_elos_kernel": inventario_elos(decls),
         "pacotes_por_modulo": (json.loads((PKG / "modulos/INDICE.json").read_text(encoding="utf-8"))["modulos"]
                                if (PKG / "modulos/INDICE.json").exists() else []),
@@ -430,16 +485,35 @@ def gen_md(ex, decls, elos, por_id, commit):
     L += ["", "Uma proposta externa (por exemplo, colada de outro assistente) entra neste pacote só depois de "
           "compilada no kernel ou conferida contra o código, com a origem registrada em `FINAL_ROOT.provenance.json`.", ""]
     for p in PROBLEMAS:
-        L += [f"## {NOME_PROBLEMA[p]}", "", "| id | papel | declaração | estado | relação com Pᵢ | depende |",
-              "|---|---|---|---|---|---|"]
+        L += [f"## {NOME_PROBLEMA[p]}", "", "| id | papel | declaração | estado | relação com Pᵢ | depende | origem |",
+              "|---|---|---|---|---|---|---|"]
         for e in elos:
             if e["problema"] == p:
-                L.append(f"| {e['id']} | {e['papel']} | [`{e['nome']}`]({e['url']}) | {e['estado']} | {e['relacao']} | {', '.join(e['depende']) or '—'} |")
+                L.append(f"| {e['id']} | {e['papel']} | [`{e['nome']}`]({e['url']}) | {e['estado']} | {e['relacao']} | {', '.join(e['depende']) or '—'} | {e['pr_origem']} `{e['commit_origem'][:8]}` |")
         subs = [x for x in ex["subelos_sem_nome"] if x["familia"].startswith(f"w_{p}.")]
         if subs:
             L += ["", "Subelos sem declaração Lean própria:", "", "| família | subelo | estado | nota |", "|---|---|---|---|"]
             for x in subs:
                 L.append(f"| {x['familia']} | {x['subelo']} | {x['estado']} | {x['nota']} |")
+        L.append("")
+    vis = visoes(elos, decls)
+    for titulo, chave in [("Habitantes construídos no kernel", "habitantes"), ("Não habitantes (refutações)", "nao_habitantes"),
+                          ("Leis (equivalências certificadas)", "leis"), ("Teoremas conectivos", "teoremas_conectivos")]:
+        L += [f"## {titulo} ({len(vis[chave])})", ""]
+        for x in vis[chave]:
+            extra = (" — refutado por " + ", ".join(f"`{r}`" for r in x["refutado_por"])) if x.get("refutado_por") else ""
+            L.append(f"- **{x['id']}** `{x['nome']}` [{x['estado']}] {x['arquivo']}:{x['linha']} · {x['pr_origem']}{extra}")
+        L.append("")
+    aud = PKG / "FINAL_ROOT.auditoria.json"
+    if aud.exists():
+        a_ = json.loads(aud.read_text(encoding="utf-8"))
+        L += [f"## Auditoria passa/falha do inventário ({a_['fonte']})", "",
+              "| alvo | PASS incondicional | PASS condicional | FAIL |", "|---|---|---|---|"]
+        for alvo, c in sorted(a_["contagem"].items()):
+            L.append(f"| {alvo} | {c.get('PASS_INCONDICIONAL', 0)} | {c.get('PASS_CONDICIONAL', 0)} | {c.get('FAIL', 0)} |")
+        L += ["", "Hipóteses que faltam (parâmetro exato) e quantos teoremas dependem de cada uma:", ""]
+        for h, v in a_["hipoteses_que_faltam"].items():
+            L.append(f"- `{h}`: {v['quantidade']}")
         L.append("")
     L += ["## Instrumentos (não fecham nada)", "", "| id | caminho | estado | elo | nota |", "|---|---|---|---|---|"]
     for x in ex["instrumentos"]:
@@ -464,10 +538,17 @@ def gen_md(ex, decls, elos, por_id, commit):
     (PKG / "FINAL_ROOT.md").write_text("\n".join(L), encoding="utf-8")
 
 
+TIPO = {"⨅": "iInf ", "𝔤": "g", "𝒬": "Q"}  # glifos sem fonte disponível (DejaVu); nota no documento
+
+
+def tipo(s):
+    return "".join(TIPO.get(c, c) for c in s)
+
+
 def tex_esc(s):
     rep = {"\\": r"\textbackslash{}", "{": r"\{", "}": r"\}", "$": r"\$", "&": r"\&", "#": r"\#",
            "^": r"\^{}", "_": r"\_", "%": r"\%", "~": r"\~{}"}
-    return "".join(rep.get(c, c) for c in s)
+    return "".join(rep.get(c, c) for c in tipo(s))
 
 
 def gen_tex(ex, decls, elos, por_id, commit):
@@ -513,13 +594,14 @@ def gen_tex(ex, decls, elos, por_id, commit):
             if e["nota"]:
                 T.append(tex_esc(e["nota"]) + r"\\")
             if d["doc"]:
-                T.append(r"\textit{" + tex_esc(" ".join(d["doc"].split())) + r"}\\")
+                T.append(r"{\small " + tex_esc(" ".join(d["doc"].split())) + r"}\\")
             T.append(r"\begin{Verbatim}")
-            T.append((d["enunciado"] + ((" :=\n" + d["definicao"]) if d.get("definicao") else "")).replace(r"\end{Verbatim}", r"\end {Verbatim}"))
+            T.append(tipo(d["enunciado"] + ((" :=\n" + d["definicao"]) if d.get("definicao") else "")).replace(r"\end{Verbatim}", r"\end {Verbatim}"))
             T.append(r"\end{Verbatim}")
             info = [f"natureza: {d['natureza']}", f"axiomas: {', '.join(d['axiomas']) or 'nenhum'}",
                     (f"certificado no kernel: {'sim' if e['certificado_no_kernel'] else 'não'}" if e["estado"] in FECHA
                      else f"estado aberto; suporte provado no kernel: {'sim' if e['suporte_provado_no_kernel'] else 'não'}")]
+            info.append(f"origem: {d['pr_origem']} commit {d['commit_origem'][:12]} {d['data_origem']}")
             if e["relacao"] != "NAO_APLICAVEL":
                 info.append(f"relação com Pᵢ: {e['relacao']}" + (f" ({', '.join(e['relacao_certificado'])})" if e["relacao_certificado"] else ""))
             if e["depende"]:
@@ -850,10 +932,10 @@ def tex_modulo(short, dados, commit, nota=""):
         T.append(r"\subsection*{" + tex_esc(d["nome"]) + "}")
         T.append(r"\noindent " + tex_esc(f"{d.get('tipo_declaracao', '')} · {d.get('natureza', '')} · linha {d.get('linha', 0)}") + r"\\")
         if d.get("doc"):
-            T.append(r"\textit{" + tex_esc(" ".join(d["doc"].split())) + r"}\\")
+            T.append(r"{\small " + tex_esc(" ".join(d["doc"].split())) + r"}\\")
         if d.get("enunciado"):
             T.append(r"\begin{Verbatim}")
-            T.append((d["enunciado"] + ((" :=\n" + d["definicao"]) if d.get("definicao") else "")).replace(r"\end{Verbatim}", r"\end {Verbatim}"))
+            T.append(tipo(d["enunciado"] + ((" :=\n" + d["definicao"]) if d.get("definicao") else "")).replace(r"\end{Verbatim}", r"\end {Verbatim}"))
             T.append(r"\end{Verbatim}")
         if "axiomas" in d:
             T.append(tex_esc("axiomas: " + (", ".join(d["axiomas"]) or "nenhum")) + r"\par")
@@ -934,6 +1016,272 @@ def cmd_modulos():
     print("modulos ok:", len(resumo))
 
 
+# ---------------------------------------------------------------- auditoria passa/falha do inventário de elos
+
+AUDIT_LEAN = r"""
+open Lean Elab Command Meta
+
+def padraoAx : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+
+elab "#auditar_elos" : command => do
+  let some src := (← IO.getEnv "ELOS_IN") | throwError "falta ELOS_IN"
+  let some dst := (← IO.getEnv "ELOS_OUT") | throwError "falta ELOS_OUT"
+  let nomes := ((← IO.FS.readFile src).splitOn "\n").filter (· ≠ "")
+  let env ← getEnv
+  let mut out : Array Json := #[]
+  for s in nomes do
+    let n := s.toName
+    match env.find? n with
+    | none => out := out.push (Json.mkObj [("teorema", toJson s), ("existe", toJson false)])
+    | some ci =>
+      let axs ← liftCoreM (collectAxioms n)
+      let fora := axs.filter fun a => !(padraoAx.contains a)
+      let tipo ← liftTermElabM (do return toString (← ppExpr ci.type))
+      let hips ← liftTermElabM <| forallTelescopeReducing ci.type fun xs _ => do
+        let mut hs : Array String := #[]
+        for x in xs do
+          let t ← inferType x
+          if (← isProp t) then
+            unless (← x.fvarId!.getBinderInfo).isInstImplicit do
+              hs := hs.push (toString (← ppExpr t))
+        return hs
+      let linha : Nat := match (← findDeclarationRanges? n) with
+        | some r => r.range.pos.line
+        | none => 0
+      out := out.push (Json.mkObj [("teorema", toJson s), ("existe", toJson true),
+        ("enunciado", toJson tipo), ("axiomas", toJson (axs.map toString).toList),
+        ("axiomas_fora_do_padrao", toJson (fora.map toString).toList),
+        ("hipoteses_prop", toJson hips.toList), ("linha", toJson linha)])
+  IO.FS.writeFile dst ((Json.arr out).pretty ++ "\n")
+  logInfo m!"auditados {out.size}"
+
+#auditar_elos
+"""
+
+
+def git_origem(arquivo, linha, cache={}):
+    """Commit que escreveu a linha da declaração (git blame) e o PR em que entrou no main."""
+    chave = (arquivo, linha)
+    if chave in cache:
+        return cache[chave]
+    res = {"commit": "", "pr": "", "data": ""}
+    if linha:
+        b = sh(f"git blame -L {linha},{linha} --porcelain -- {arquivo}", cwd=REPO, check=False).stdout.splitlines()
+        if b:
+            c = b[0].split()[0]
+            res["commit"] = c
+            for l in b:
+                if l.startswith("committer-time "):
+                    res["data"] = datetime.datetime.fromtimestamp(int(l.split()[1]), datetime.timezone.utc).strftime("%Y-%m-%d")
+            m = sh(f"git log --merges --ancestry-path --format=%s {c}..HEAD", cwd=REPO, check=False).stdout.splitlines()
+            for subj in reversed(m):
+                mm = re.search(r"#(\d+)", subj)
+                if mm:
+                    res["pr"] = "#" + mm.group(1)
+                    break
+            if not res["pr"]:
+                mm = re.search(r"#(\d+)", git(f"log -1 --format=%s {c}"))
+                res["pr"] = ("#" + mm.group(1)) if mm else "commit direto no main"
+    cache[chave] = res
+    return res
+
+
+def estado_no_registro(nome):
+    """Se a hipótese é o nome de um elo do registro, devolve id e estado (ex.: RH_Edrei já CLOSED_MATH)."""
+    if EXPORT.exists():
+        for e in json.loads(EXPORT.read_text(encoding="utf-8"))["elos"]:
+            if e["nome"] == nome:
+                return {"elo_registro": e["id"], "estado_registro": e["estado"]}
+    return {"elo_registro": "fora do registro", "estado_registro": "OPEN_MATH (não classificada no registro)"}
+
+
+def cmd_auditoria():
+    fontes = sorted((REPO / "registro").glob("ELOS_INVENTARIO_*.json"))
+    inv = json.loads(fontes[-1].read_text(encoding="utf-8"))
+    mods = sorted({e["modulo"] for e in inv["elos"]})
+    nomes = sorted({e["teorema"] for e in inv["elos"]})
+    entrada, saida = GER / "auditoria_nomes.txt", GER / "auditoria_saida.json"
+    entrada.write_text("\n".join(nomes) + "\n", encoding="utf-8")
+    script = GER / "auditoria_elos.lean"
+    script.write_text("import Lean\n" + "".join(f"import {m}\n" for m in mods) + AUDIT_LEAN, encoding="utf-8")
+    env = dict(os.environ, ELOS_IN=str(entrada), ELOS_OUT=str(saida))
+    r = sh(f"lake env lean {script}", env=env, check=False)
+    if r.returncode != 0:
+        sys.stderr.write(r.stdout[-3000:] + r.stderr[-3000:])
+        raise SystemExit("auditoria falhou")
+    res = {x["teorema"]: x for x in json.loads(saida.read_text(encoding="utf-8"))}
+    commit = base_commit()
+    elos = []
+    for e in inv["elos"]:
+        a = res[e["teorema"]]
+        if not a["existe"]:
+            veredito, motivo = "FAIL", "declaração ausente no build atual"
+        elif a["axiomas_fora_do_padrao"]:
+            veredito, motivo = "FAIL", "axioma fora do padrão: " + ", ".join(a["axiomas_fora_do_padrao"])
+        elif e["incondicional"]:
+            veredito, motivo = "PASS_INCONDICIONAL", "kernel aceita sem hipótese aberta"
+        else:
+            veredito, motivo = "PASS_CONDICIONAL", "kernel aceita; fecha só com as hipóteses listadas"
+        arq = "atk-kernel/" + e["modulo"].replace(".", "/") + ".lean"
+        org = git_origem(arq, a.get("linha", 0)) if a["existe"] else {"commit": "", "pr": "", "data": ""}
+        elos.append(dict(e, veredito=veredito, motivo=motivo, enunciado=a.get("enunciado", ""),
+                         axiomas=a.get("axiomas", []), hipoteses_prop=a.get("hipoteses_prop", []),
+                         parametro_que_falta=e["hipoteses"], arquivo=arq, linha=a.get("linha", 0),
+                         url=f"{REPO_URL}/blob/{commit}/{arq}#L{a.get('linha', 0)}",
+                         commit_origem=org["commit"], pr_origem=org["pr"], data_origem=org["data"]))
+    cont = {}
+    for e in elos:
+        cont.setdefault(e["alvo"], {}).setdefault(e["veredito"], 0)
+        cont[e["alvo"]][e["veredito"]] += 1
+    REAIS = ("ATK.", "MCore.")
+    ABERTOS_MATHLIB = {"RiemannHypothesis", "FermatLastTheorem"}
+    hip, cond = {}, {}
+    for e in elos:
+        if e["veredito"] == "PASS_CONDICIONAL":
+            for h in e["hipoteses"]:
+                alvo_ = hip if (h.startswith(REAIS) or h in ABERTOS_MATHLIB) else cond
+                alvo_.setdefault(h, []).append(e["teorema"])
+    out = {"schema": "mcore.final-root.auditoria.v1", "fonte": f"registro/{fontes[-1].name}",
+           "sha256_fonte": sha256(fontes[-1]), "commit_fontes": commit, "lean": toolchain(), "mathlib": mathlib_rev(),
+           "metodo": "lake env lean sobre o build atual: existência, Lean.collectAxioms transitivo, hipóteses Prop do enunciado",
+           "criterio": {"PASS_INCONDICIONAL": "existe, só axiomas padrão, sem hipótese aberta (fecha o elo no kernel)",
+                        "PASS_CONDICIONAL": "existe, só axiomas padrão, depende das hipóteses listadas (parâmetro que falta)",
+                        "FAIL": "ausente no build ou com axioma fora do padrão"},
+           "contagem": cont,
+           "hipoteses_que_faltam": {h: dict({"usada_por": sorted(v), "quantidade": len(v)}, **estado_no_registro(h))
+                                    for h, v in sorted(hip.items(), key=lambda kv: -len(kv[1]))},
+           "condicoes_de_parametro": {h: len(v) for h, v in sorted(cond.items(), key=lambda kv: -len(kv[1]))},
+           "nota": "hipoteses_que_faltam: enunciados do ATK/MCore (ou RiemannHypothesis, FermatLastTheorem) que um elo condicional recebe como hipótese; condicoes_de_parametro: cabeças de hipóteses genéricas (desigualdades, igualdades, pertinência) que fazem parte do enunciado e não são lacunas",
+           "elos": elos}
+    assert_sem_null(out)
+    dump("FINAL_ROOT.auditoria.json", out)
+    for f in (entrada, saida, script):
+        f.unlink()
+    print("auditoria ok:", cont)
+
+
+# ---------------------------------------------------------------- artigo de submissão
+
+ART = PKG / "publicacao"
+
+BIB = r"""
+\begin{thebibliography}{99}
+\bibitem{lean4} L. de Moura, S. Ullrich. The Lean 4 theorem prover and programming language. \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer, 2021, 625--635.
+\bibitem{mathlib} The mathlib Community. The Lean mathematical library. \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 367--381.
+\bibitem{clay} J. Carlson, A. Jaffe, A. Wiles (eds.). \emph{The Millennium Prize Problems}. Clay Mathematics Institute / American Mathematical Society, 2006.
+\bibitem{nyman} B. Nyman. \emph{On some groups and semigroups of translations}. Tese, Uppsala, 1950.
+\bibitem{beurling} A. Beurling. A closure problem related to the Riemann zeta-function. \emph{Proc. Nat. Acad. Sci. USA} 41 (1955), 312--314.
+\bibitem{baez} L. Báez-Duarte. A strengthening of the Nyman--Beurling criterion for the Riemann hypothesis. \emph{Atti Accad. Naz. Lincei Cl. Sci. Fis. Mat. Natur. Rend. Lincei (9) Mat. Appl.} 14 (2003), 5--11.
+\bibitem{burnol} J.-F. Burnol. A lower bound in an approximation problem involving the zeros of the Riemann zeta function. \emph{Adv. Math.} 170 (2002), 56--70.
+\bibitem{vasyunin} V. I. Vasyunin. On a biorthogonal system associated with the Riemann hypothesis. \emph{Algebra i Analiz} 7 (1995), no. 3, 118--135; trad. \emph{St. Petersburg Math. J.} 7 (1996), 405--419.
+\bibitem{edrei} A. Edrei. On the generating functions of totally positive sequences. II. \emph{J. Analyse Math.} 2 (1952), 104--109.
+\bibitem{mauldin} R. D. Mauldin. A generalization of Fermat's last theorem: the Beal conjecture and prize problem. \emph{Notices Amer. Math. Soc.} 44 (1997), 1436--1437.
+\bibitem{os} K. Osterwalder, R. Schrader. Axioms for Euclidean Green's functions. \emph{Comm. Math. Phys.} 31 (1973), 83--112.
+\bibitem{belnap} N. D. Belnap. A useful four-valued logic. In J. M. Dunn, G. Epstein (eds.), \emph{Modern Uses of Multiple-Valued Logic}, Reidel, 1977, 5--37.
+\end{thebibliography}
+"""
+
+
+def verb(txt):
+    return "\\begin{Verbatim}\n" + tipo(txt).replace("\\end{Verbatim}", "\\end {Verbatim}") + "\n\\end{Verbatim}\n"
+
+
+def cmd_artigo():
+    ex, decls, elos, por_id, commit = carregar()
+    vis = visoes(elos, decls)
+    aud = json.loads((PKG / "FINAL_ROOT.auditoria.json").read_text(encoding="utf-8")) if (PKG / "FINAL_ROOT.auditoria.json").exists() else None
+    pax = print_axioms_saida()
+    ART.mkdir(exist_ok=True)
+    G = []
+    # 1. estados
+    cont = {s_: sum(1 for e in elos if e["estado"] == s_) for s_ in ESTADOS}
+    G.append(r"\begin{table}[h]\centering\begin{tabular}{lr}\toprule Estado & Elos \\ \midrule " +
+             " ".join(f"{tex_esc(k)} & {v} \\\\" for k, v in cont.items() if v) + r"\bottomrule\end{tabular}" +
+             r"\caption{Elos do registro por estado (exportação de \texttt{FINAL\_ROOT.lean}).}\end{table}")
+    (ART / "estados.tex").write_text("\n".join(G) + "\n", encoding="utf-8")
+    # 2. obrigações
+    T = [r"\begin{longtable}{p{1.6cm}p{4.3cm}p{8.7cm}}\toprule $w_i$ & estado & elos abertos no fecho; falta (registro do kernel) \\ \midrule"]
+    for o in ex["obrigacoes_terminais"]:
+        T.append(tex_esc(o["nome"]) + " & " + tex_esc(o["estado"]) + " & " +
+                 tex_esc(", ".join(faltantes(por_id, o["nome"])) + "; " + "; ".join(o["falta"])) + r" \\")
+    T.append(r"\bottomrule\end{longtable}")
+    (ART / "obrigacoes.tex").write_text("\n".join(T) + "\n", encoding="utf-8")
+    # 3. resultados por problema
+    R = []
+    for p_ in PROBLEMAS[1:]:
+        R.append(r"\subsection{" + tex_esc(NOME_PROBLEMA[p_]) + "}")
+        grupos = [("Enunciado terminal e elos abertos", lambda e: e["estado"] not in FECHA),
+                  ("Equivalências e reduções certificadas", lambda e: e["estado"] in ("VERIFIED", "CLOSED_MATH") and e["papel"] in ("equivalencia", "reducao", "descarga")),
+                  ("Resultados parciais e habitantes", lambda e: e["estado"] in ("VERIFIED", "CLOSED_MATH", "CLOSED_FDE") and e["papel"] in ("prova", "habitante")),
+                  ("Refutações (não habitantes)", lambda e: e["estado"] == "REFUTED"),
+                  ("Critérios de refutação", lambda e: e["papel"] == "criterio_refutacao")]
+        for titulo, f in grupos:
+            sel = [e for e in elos if e["problema"] == p_ and f(e)]
+            if not sel:
+                continue
+            R.append(r"\subsubsection*{" + tex_esc(titulo) + "}")
+            for e in sel:
+                d = decls[e["nome"]]
+                cab = f"{e['id']} [{e['estado']}] {e['nome']} — {d['arquivo']}:{d['linha']}"
+                if d.get("pr_origem"):
+                    cab += f" — {d['pr_origem']} ({d['commit_origem'][:8]})"
+                R.append(r"\noindent\textbf{" + tex_esc(e["id"]) + r"} \texttt{" + tex_esc(e["nome"]) + r"}\\ \small " +
+                         tex_esc(cab.split(" — ", 1)[1]) + r"\normalsize")
+                if e["nota"]:
+                    R.append(r"\\ " + tex_esc(e["nota"]))
+                if e["relacao"] not in ("NAO_APLICAVEL",):
+                    R.append(r"\\ " + tex_esc(f"Relação com P: {e['relacao']}" + (f" ({', '.join(e['relacao_certificado'])})" if e["relacao_certificado"] else "")))
+                R.append(verb(d["enunciado"] + ((" :=\n" + d["definicao"]) if d.get("definicao") else "")))
+        subs = [x for x in ex["subelos_sem_nome"] if x["familia"].startswith(f"w_{p_}.")]
+        if subs:
+            R.append(r"\paragraph{Subelos sem declaração no kernel}\begin{itemize}" + "".join(
+                r"\item " + tex_esc(f"{x['familia']}: {x['subelo']} [{x['estado']}] {x['nota']}") for x in subs) + r"\end{itemize}")
+    (ART / "resultados.tex").write_text("\n".join(R) + "\n", encoding="utf-8")
+    # 4. auditoria
+    A = []
+    if aud:
+        A.append(r"\begin{table}[h]\centering\begin{tabular}{lrrr}\toprule Problema & PASS incondicional & PASS condicional & FAIL \\ \midrule")
+        for alvo, c in sorted(aud["contagem"].items()):
+            A.append(f"{tex_esc(alvo)} & {c.get('PASS_INCONDICIONAL', 0)} & {c.get('PASS_CONDICIONAL', 0)} & {c.get('FAIL', 0)} \\\\")
+        A.append(r"\bottomrule\end{tabular}\caption{Auditoria do inventário automático de elos (" + tex_esc(aud["fonte"]) + r") contra o build atual.}\end{table}")
+        A.append(tex_esc("Hipóteses que faltam aos elos condicionais (enunciados do ATK ou abertos na Mathlib), com o número de teoremas do inventário que dependem de cada uma. Hipóteses genéricas de parâmetro (desigualdades, igualdades, pertinência) fazem parte dos enunciados e não são lacunas; aparecem só no JSON."))
+        A.append(tex_esc("Quando a hipótese é um elo do registro já fechado (por exemplo RH_Edrei, CLOSED_MATH), o teorema condicional é descarregado pela versão incondicional registrada."))
+        A.append(r"\begin{longtable}{p{11cm}r}\toprule hipótese & teoremas \\ \midrule" + "".join(
+            r"\texttt{\small " + tex_esc(h) + "}" + (tex_esc(f" ({v['elo_registro']}: {v['estado_registro']})") if v["elo_registro"] != "fora do registro" else "")
+            + " & " + str(v["quantidade"]) + r" \\" for h, v in aud["hipoteses_que_faltam"].items()) + r"\bottomrule\end{longtable}")
+        falhas = [e for e in aud["elos"] if e["veredito"] == "FAIL"]
+        if falhas:
+            A.append(r"\paragraph{Falhas}\begin{itemize}" + "".join(r"\item \texttt{" + tex_esc(e["teorema"]) + "}: " + tex_esc(e["motivo"]) for e in falhas) + r"\end{itemize}")
+    (ART / "auditoria.tex").write_text("\n".join(A) + "\n", encoding="utf-8")
+    # 5. reprodução
+    P = [r"\begin{itemize}",
+         r"\item " + tex_esc(f"Repositório: https://github.com/ShantiDraconis/M-Core, commit das fontes {commit}."),
+         r"\item " + tex_esc(f"Lean {ex['lean_version']} ({toolchain()}), Mathlib {mathlib_rev()[:16]} (revisão completa no FINAL_ROOT.toml)."),
+         r"\item " + tex_esc("Fonte canônica: atk-kernel/FINAL_ROOT/FINAL_ROOT.lean; gerador: atk-kernel/FINAL_ROOT/gerador/gen_final_root.py."),
+         r"\end{itemize}", verb("cd atk-kernel\nlake build FINAL_ROOT\npython3 FINAL_ROOT/gerador/gen_final_root.py all\npython3 FINAL_ROOT/FINAL_ROOT.py verificar\npython3 FINAL_ROOT/FINAL_ROOT.py smt"),
+         tex_esc("Saída de #print axioms dos teoremas terminais do pacote (build log):"),
+         verb("\n".join(f"{k}: [{', '.join(v)}]" for k, v in sorted(pax.items()) if k.startswith("FINAL_ROOT.")))]
+    (ART / "reproducao.tex").write_text("\n".join(P) + "\n", encoding="utf-8")
+    # 6. apêndice: tabela completa
+    Q = [r"\begin{longtable}{p{2.6cm}p{6.2cm}p{2.6cm}p{2.8cm}}\toprule id & declaração & estado & origem \\ \midrule\endhead"]
+    for e in elos:
+        d = decls[e["nome"]]
+        Q.append(tex_esc(e["id"]) + r" & \texttt{\small " + tex_esc(e["nome"]) + "} & " + tex_esc(e["estado"]) + " & " +
+                 tex_esc(f"{d['pr_origem']} {d['commit_origem'][:8]}") + r" \\")
+    Q.append(r"\bottomrule\end{longtable}")
+    (ART / "apendice_elos.tex").write_text("\n".join(Q) + "\n", encoding="utf-8")
+    (ART / "referencias.tex").write_text(BIB, encoding="utf-8")
+    meta = {"commit_fontes": commit, "elos": len(elos), "declaracoes": len(decls),
+            "final_root_classical": ex["final_root_classical"],
+            "habitantes": len(vis["habitantes"]), "nao_habitantes": len(vis["nao_habitantes"]), "leis": len(vis["leis"]),
+            "auditoria": aud["contagem"] if aud else {}}
+    (ART / "numeros.tex").write_text(
+        "".join(f"\\newcommand{{\\FR{k.replace('_', '')}}}{{{tex_esc(str(v))}}}\n" for k, v in meta.items() if not isinstance(v, dict)),
+        encoding="utf-8")
+    xelatex(ART, "FINAL_ROOT_artigo")
+    print("artigo ok")
+
+
 def main():
     c = sys.argv[1] if len(sys.argv) > 1 else "all"
     if c == "build":
@@ -942,6 +1290,10 @@ def main():
         cmd_export()
     elif c == "gen":
         cmd_gen()
+    elif c == "artigo":
+        cmd_artigo()
+    elif c == "auditoria":
+        cmd_auditoria()
     elif c == "modulos":
         cmd_modulos()
     elif c == "subelos":
@@ -957,6 +1309,7 @@ def main():
         cmd_modulos()
         cmd_gen()
         cmd_pdf()
+        cmd_artigo()
         cmd_sha()
     else:
         raise SystemExit(__doc__)

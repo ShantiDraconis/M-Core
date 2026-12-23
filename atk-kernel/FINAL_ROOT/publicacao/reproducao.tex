@@ -1,0 +1,31 @@
+\begin{itemize}
+\item Repositório: https://github.com/ShantiDraconis/M-Core, commit das fontes 381e4f5a70e9dbbe24a6d8399face77bf55d06c3.
+\item Lean 4.35.0 (leanprover/lean4:v4.35.0), Mathlib 56a005855ea17e0b (revisão completa no FINAL\_ROOT.toml).
+\item Fonte canônica: atk-kernel/FINAL\_ROOT/FINAL\_ROOT.lean; gerador: atk-kernel/FINAL\_ROOT/gerador/gen\_final\_root.py.
+\end{itemize}
+\begin{Verbatim}
+cd atk-kernel
+lake build FINAL_ROOT
+python3 FINAL_ROOT/gerador/gen_final_root.py all
+python3 FINAL_ROOT/FINAL_ROOT.py verificar
+python3 FINAL_ROOT/FINAL_ROOT.py smt
+\end{Verbatim}
+
+Saída de \#print axioms dos teoremas terminais do pacote (build log):
+\begin{Verbatim}
+FINAL_ROOT.alvo_real: [propext, Classical.choice, Quot.sound]
+FINAL_ROOT.classico_trivial: [propext, Classical.choice, Quot.sound]
+FINAL_ROOT.classico_zero: [propext]
+FINAL_ROOT.conflito: []
+FINAL_ROOT.convergente_nao_fecha: [propext, Quot.sound]
+FINAL_ROOT.elo_residual: []
+FINAL_ROOT.exato: [propext, Classical.choice, Quot.sound]
+FINAL_ROOT.exato_real: [propext, Classical.choice, Quot.sound]
+FINAL_ROOT.fde_nao_decide: [propext, Quot.sound]
+FINAL_ROOT.math_para_classico: []
+FINAL_ROOT.produtores: [propext, Classical.choice, Quot.sound]
+FINAL_ROOT.rh2: [propext, Classical.choice, Quot.sound]
+FINAL_ROOT.rh_iff_tn: [propext, Classical.choice, Quot.sound]
+FINAL_ROOT.sem_elo_mais_fraco: []
+\end{Verbatim}
+

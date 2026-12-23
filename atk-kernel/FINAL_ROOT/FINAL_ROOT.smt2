@@ -1,4 +1,4 @@
-; FINAL_ROOT.smt2 — gerado de FINAL_ROOT.lean (commit 61ebcaa0523d). INSTRUMENTO: não fecha nada.
+; FINAL_ROOT.smt2 — gerado de FINAL_ROOT.lean (commit 381e4f5a70e9). INSTRUMENTO: não fecha nada.
 ; Codifica os estados do registro e as regras do pacote; (check-sat) deve dar sat.
 ; O bloco final (push/pop) pede as sete wᵢ em CLOSED_MATH com os fatos do kernel: deve dar unsat.
 (set-logic ALL)

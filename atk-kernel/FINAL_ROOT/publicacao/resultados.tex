@@ -1,0 +1,1042 @@
+\subsection{Hipótese de Riemann}
+\subsubsection*{Enunciado terminal e elos abertos}
+\noindent\textbf{w\_RH} \texttt{ATK.EnunciadosOficiais.RH}\\ \small atk-kernel/ATK/EnunciadosOficiais.lean:26 — \#59 (c6e76ade)\normalsize
+\begin{Verbatim}
+Prop :=
+RiemannHypothesis
+\end{Verbatim}
+
+\noindent\textbf{RH.1} \texttt{ATK.ObligationChains.RH\_TN}\\ \small atk-kernel/ATK/ObligationChains.lean:32 — \#252 (790df19f)\normalsize
+\\ positividade total da Toeplitz dos aₙ de Ξ
+\\ Relação com P: EQUIVALENTE (ATK.MapaLacunas.rh\_iff\_tn)
+\begin{Verbatim}
+Prop :=
+(ATK.ToeplitzTN.toep ATK.XiTP.aXi).IsTotallyNonneg
+\end{Verbatim}
+
+\noindent\textbf{RH.3} \texttt{ATK.ObligationChains.RH\_CD3}\\ \small atk-kernel/ATK/ObligationChains.lean:81 — \#252 (790df19f)\normalsize
+\\ cD₃ ≥ 0 em toda janela; RH ⇒ RH.3
+\\ Relação com P: MAIS\_FRACO\_OU\_IGUAL (ATK.MapaLacunas.rh\_cd3\_de\_rh)
+\begin{Verbatim}
+Prop :=
+∀ (n : ℕ), 0 ≤ (ATK.ObligationChains.janela n).det
+\end{Verbatim}
+
+\noindent\textbf{RH.3k} \texttt{ATK.JanelasOrdemK.RH\_CDk}\\ \small atk-kernel/ATK/JanelasOrdemK.lean:50 — \#252 (5b2fd696)\normalsize
+\\ Relação com P: MAIS\_FRACO\_OU\_IGUAL (ATK.MapaLacunas.rh\_cdk\_de\_rh)
+\begin{Verbatim}
+ℕ → Prop :=
+fun k => ∀ (n : ℕ), 0 ≤ (ATK.JanelasOrdemK.janelaK k n).det
+\end{Verbatim}
+
+\noindent\textbf{RH.4} \texttt{ATK.ObligationChains.RH\_DInf}\\ \small atk-kernel/ATK/ObligationChains.lean:92 — \#252 (790df19f)\normalsize
+\\ D\_∞ = 0
+\\ Relação com P: EQUIVALENTE (ATK.MapaLacunas.dinf\_iff\_tn, ATK.MapaLacunas.rh\_iff\_tn)
+\begin{Verbatim}
+Prop :=
+iInf  N, ATK.Conditional.Riemann.DN N = 0
+\end{Verbatim}
+
+\noindent\textbf{RH.ULB} \texttt{ATK.Conditional.Riemann.UniformLogBound}\\ \small atk-kernel/ATK/Conditional/Riemann.lean:52 — \#24 (46edb0e4)\normalsize
+\\ cota logarítmica uniforme (alvo Λ\_N = ln N · W\_N limitado)
+\\ Relação com P: MAIS\_FORTE\_OU\_IGUAL (ATK.BDDistSqPort.rh\_of\_bd\_bound, ATK.BDDistSqPort.concreteBD\_iff\_uniformLogBound)
+\begin{Verbatim}
+Prop :=
+∃ K, ∀ (N : ℕ), ATK.Conditional.Riemann.DN N ≤ K / Real.log (↑N + 2)
+\end{Verbatim}
+
+\noindent\textbf{RH.c.pi01} \texttt{ATK.LogicaClassica.RH\_Pi01}\\ \small atk-kernel/ATK/LogicaClassica.lean:76 — \#264 (4954d561)\normalsize
+\\ frente B: RH é Π⁰₁ no kernel (Davis–Matiyasevich–Robinson na literatura)
+\begin{Verbatim}
+Prop :=
+ATK.LogicaClassica.Pi01 RiemannHypothesis
+\end{Verbatim}
+
+\subsubsection*{Equivalências e reduções certificadas}
+\noindent\textbf{RH.2} \texttt{ATK.ObligationChains.RH\_Edrei}\\ \small atk-kernel/ATK/ObligationChains.lean:36 — \#278 (73ed0a37)\normalsize
+\\ RH → TN; descarregado por XiCresc.tn\_de\_rh
+\begin{Verbatim}
+Prop :=
+RiemannHypothesis → ATK.ObligationChains.RH_TN
+\end{Verbatim}
+
+\noindent\textbf{RH.c.rh\_iff\_tn} \texttt{ATK.MapaLacunas.rh\_iff\_tn}\\ \small atk-kernel/ATK/MapaLacunas.lean:44 — \#278 (9a27c1c1)\normalsize
+\begin{Verbatim}
+RiemannHypothesis ↔ ATK.ObligationChains.RH_TN
+\end{Verbatim}
+
+\noindent\textbf{RH.c.rh\_de\_tn} \texttt{ATK.ObligationChains.rh\_de\_tn}\\ \small atk-kernel/ATK/ObligationChains.lean:41 — \#252 (790df19f)\normalsize
+\begin{Verbatim}
+ATK.ObligationChains.RH_TN → RiemannHypothesis
+\end{Verbatim}
+
+\noindent\textbf{RH.c.tn\_janela} \texttt{ATK.ObligationChains.tn\_janela}\\ \small atk-kernel/ATK/ObligationChains.lean:70 — \#252 (790df19f)\normalsize
+\begin{Verbatim}
+ATK.ObligationChains.RH_TN → ∀ (n : ℕ), 0 ≤ (ATK.ObligationChains.janela n).det
+\end{Verbatim}
+
+\noindent\textbf{RH.c.tn\_cd3} \texttt{ATK.ObligationChains.tn\_cd3}\\ \small atk-kernel/ATK/ObligationChains.lean:74 — \#252 (790df19f)\normalsize
+\begin{Verbatim}
+ATK.ObligationChains.RH_TN →
+  ∀ (n : ℕ),
+    0 < ATK.XiTP.aXi (n + 2) →
+      (ATK.XiTP.aXi (n + 1) ^ 2 - ATK.XiTP.aXi n * ATK.XiTP.aXi (n + 2)) *
+          (ATK.XiTP.aXi (n + 3) ^ 2 - ATK.XiTP.aXi (n + 2) * ATK.XiTP.aXi (n + 4)) ≤
+        (ATK.XiTP.aXi (n + 2) ^ 2 - ATK.XiTP.aXi (n + 1) * ATK.XiTP.aXi (n + 3)) ^ 2
+\end{Verbatim}
+
+\noindent\textbf{RH.c.rh\_de\_dinf} \texttt{ATK.ObligationChains.rh\_de\_dinf}\\ \small atk-kernel/ATK/ObligationChains.lean:95 — \#252 (790df19f)\normalsize
+\begin{Verbatim}
+ATK.ObligationChains.RH_DInf → RiemannHypothesis
+\end{Verbatim}
+
+\noindent\textbf{RH.c.dinf\_iff\_tn} \texttt{ATK.MapaLacunas.dinf\_iff\_tn}\\ \small atk-kernel/ATK/MapaLacunas.lean:72 — \#278 (9a27c1c1)\normalsize
+\begin{Verbatim}
+ATK.ObligationChains.RH_DInf ↔ ATK.ObligationChains.RH_TN
+\end{Verbatim}
+
+\noindent\textbf{RH.c.rh\_iff\_genero0} \texttt{ATK.XiCresc.rh\_iff\_genero0}\\ \small atk-kernel/ATK/XiCrescimento.lean:349 — \#83 (7d85bebd)\normalsize
+\begin{Verbatim}
+RiemannHypothesis ↔
+  ∃ α,
+    (∀ (j : ℕ), 0 ≤ α j) ∧
+      Summable α ∧
+        ∀ (n : ℕ),
+          Filter.Tendsto (fun N => ATK.Edrei.prodCoef (ATK.XiTP.aXi 0) α N n) Filter.atTop (nhds (ATK.XiTP.aXi n))
+\end{Verbatim}
+
+\noindent\textbf{RH.c.rh\_iff\_menores} \texttt{ATK.XiCresc.rh\_iff\_menores}\\ \small atk-kernel/ATK/XiCrescimento.lean:340 — \#83 (7d85bebd)\normalsize
+\begin{Verbatim}
+RiemannHypothesis ↔
+  ∀ (r : ℕ) (I J : Fin r → ℕ),
+    StrictMono I → StrictMono J → 0 ≤ (Matrix.of fun p q => if J q ≤ I p then ATK.XiTP.aXi (I p - J q) else 0).det
+\end{Verbatim}
+
+\noindent\textbf{RH.c.vazio} \texttt{ATK.ForaDaLinha.riemann\_iff\_vazio}\\ \small atk-kernel/ATK/ForaDaLinha.lean:36 — \#26 (cca5d4b5)\normalsize
+\begin{Verbatim}
+RiemannHypothesis ↔ IsEmpty ATK.ForaDaLinha.ZeroFora
+\end{Verbatim}
+
+\noindent\textbf{RH.c.circulo} \texttt{ATK.EsferaInversao.rh\_iff\_circulo}\\ \small atk-kernel/ATK/EsferaInversao.lean:122 — \#267 (cdc3ac9e)\normalsize
+\\ RH ↔ zeros no círculo de w = s/(1−s)
+\begin{Verbatim}
+RiemannHypothesis ↔ ∀ ρ ∈ ATK.ZetaSimetria.Z, ‖ATK.EsferaInversao.w ρ‖ = 1
+\end{Verbatim}
+
+\noindent\textbf{RH.c.disco} \texttt{ATK.EsferaInversao.naoRH\_iff\_disco}\\ \small atk-kernel/ATK/EsferaInversao.lean:136 — \#267 (cdc3ac9e)\normalsize
+\begin{Verbatim}
+¬RiemannHypothesis ↔ ∃ ρ ∈ ATK.ZetaSimetria.Z, ‖ATK.EsferaInversao.w ρ‖ < 1
+\end{Verbatim}
+
+\noindent\textbf{RH.c.truncados} \texttt{ATK.ZerosTruncados.naoRH\_iff}\\ \small atk-kernel/ATK/ZerosTruncados.lean:145 — \#267 (cdc3ac9e)\normalsize
+\begin{Verbatim}
+¬RiemannHypothesis ↔ ATK.ZerosTruncados.ZeroForaDaLinha
+\end{Verbatim}
+
+\noindent\textbf{RH.c.DN} \texttt{ATK.NecessidadeRH.rh\_iff\_DN}\\ \small atk-kernel/ATK/NecessidadeRH.lean:395 — \#59 (f81c6efd)\normalsize
+\begin{Verbatim}
+RiemannHypothesis ↔ Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)
+\end{Verbatim}
+
+\noindent\textbf{RH.c.iInf\_DN} \texttt{ATK.NecessidadeRH.rh\_iff\_iInf\_DN}\\ \small atk-kernel/ATK/NecessidadeRH.lean:399 — \#59 (f81c6efd)\normalsize
+\begin{Verbatim}
+RiemannHypothesis ↔ iInf  N, ATK.Conditional.Riemann.DN N = 0
+\end{Verbatim}
+
+\noindent\textbf{RH.c.unificada} \texttt{ATK.UnifiedObligations.rh\_unificada}\\ \small atk-kernel/ATK/UnifiedObligations.lean:51 — \#246 (90e32109)\normalsize
+\begin{Verbatim}
+RiemannHypothesis ↔ iInf  N, ATK.Conditional.Riemann.DN N = 0
+\end{Verbatim}
+
+\noindent\textbf{RH.c.O1\_limitada} \texttt{ATK.UnifiedObligations.O1\_iff\_limitada}\\ \small atk-kernel/ATK/UnifiedObligations.lean:81 — \#246 (90e32109)\normalsize
+\begin{Verbatim}
+ATK.Conditional.Riemann.UniformLogBound ↔ ∃ K, ∀ (N : ℕ), ATK.Conditional.Riemann.DN N * Real.log (↑N + 2) ≤ K
+\end{Verbatim}
+
+\noindent\textbf{RH.c.baez\_duarte} \texttt{ATK.BaezDuarteBridge.baezDuarteCriterion}\\ \small atk-kernel/ATK/BaezDuarteBridge.lean:369 — \#24 (9e27bb5f)\normalsize
+\begin{Verbatim}
+ATK.Conditional.Riemann.BaezDuarteCriterion
+\end{Verbatim}
+
+\noindent\textbf{RH.c.bd\_descarregado} \texttt{ATK.VarreduraHipoteses.bd\_descarregado}\\ \small atk-kernel/ATK/VarreduraHipoteses.lean:25 — \#270 (424ea823)\normalsize
+\begin{Verbatim}
+ATK.Conditional.Riemann.BaezDuarteCriterion
+\end{Verbatim}
+
+\noindent\textbf{RH.c.energia\_o} \texttt{ATK.SetaDN.rh\_iff\_energia\_o}\\ \small atk-kernel/ATK/SetaDN.lean:117 — \#272 (70e2b54e)\normalsize
+\\ RH ⟺ E\_N = o(N)
+\begin{Verbatim}
+RiemannHypothesis ↔
+  ∃ E,
+    (∀ (N : ℕ), 1 ≤ N → ATK.Conditional.Riemann.DN N ≤ E N / ↑N) ∧
+      Filter.Tendsto (fun N => E N / ↑N) Filter.atTop (nhds 0)
+\end{Verbatim}
+
+\noindent\textbf{RH.c.potencia\_implica\_rh} \texttt{ATK.SetaDN.potencia\_implica\_rh}\\ \small atk-kernel/ATK/SetaDN.lean:52 — \#272 (70e2b54e)\normalsize
+\begin{Verbatim}
+ATK.SetaDN.DecaiPotencia → RiemannHypothesis
+\end{Verbatim}
+
+\noindent\textbf{RH.c.soma\_schur} \texttt{ATK.GramSchur.rh\_iff\_soma\_schur}\\ \small atk-kernel/ATK/GramSchur.lean:187 — \#286 (6429c676)\normalsize
+\\ RH ⟺ Σ u\_k²/s\_k → D\_1 (complemento de Schur da Gram)
+\begin{Verbatim}
+RiemannHypothesis ↔
+  Filter.Tendsto (fun N => ∑ k ∈ Finset.Ico 1 N, ATK.GramSchur.uN k ^ 2 / ATK.GramSchur.sN k) Filter.atTop
+    (nhds (ATK.Conditional.Riemann.DN 1))
+\end{Verbatim}
+
+\noindent\textbf{RH.c.log\_diverge} \texttt{ATK.GramSchur.rh\_iff\_log\_diverge}\\ \small atk-kernel/ATK/GramSchur.lean:255 — \#289 (80aa2ff3)\normalsize
+\\ RH ⟺ Σ log(D\_n/D\_\{n+1\}) → ∞
+\begin{Verbatim}
+RiemannHypothesis ↔
+  Filter.Tendsto
+    (fun N => ∑ n ∈ Finset.Ico 1 N, Real.log (ATK.Conditional.Riemann.DN n / ATK.Conditional.Riemann.DN (n + 1)))
+    Filter.atTop Filter.atTop
+\end{Verbatim}
+
+\noindent\textbf{RH.c.minorante\_blocos} \texttt{ATK.GramSchur.rh\_de\_minorante\_blocos}\\ \small atk-kernel/ATK/GramSchur.lean:213 — \#286 (6429c676)\normalsize
+\\ perdas por bloco com Σ a\_j = ∞ ⇒ RH (elo suficiente)
+\begin{Verbatim}
+∀ (K : ℕ → ℕ) (a : ℕ → ℝ),
+  (∀ (j : ℕ), ATK.Conditional.Riemann.DN (K (j + 1)) ≤ (1 - a j) * ATK.Conditional.Riemann.DN (K j)) →
+    Filter.Tendsto (fun J => ∑ j ∈ Finset.range J, a j) Filter.atTop Filter.atTop → RiemannHypothesis
+\end{Verbatim}
+
+\noindent\textbf{w\_RH.F1} \texttt{ATK.SubelosRH.rh\_iff\_Z}\\ \small atk-kernel/ATK/SubelosRH.lean:62 — \#280 (5eaa6ea9)\normalsize
+\\ família Z σ₀ (semiplano Re s ≥ σ₀ sem zeros) de w\_RH (SUBELOS\_20261222.json)
+\\ Relação com P: EQUIVALENTE (ATK.SubelosRH.rh\_iff\_Z)
+\begin{Verbatim}
+RiemannHypothesis ↔ ∀ (σ₀ : ℝ), 1 / 2 < σ₀ → ATK.SubelosRH.Z σ₀
+\end{Verbatim}
+
+\noindent\textbf{w\_RH.F2} \texttt{ATK.SubelosRH.rh\_iff\_largura}\\ \small atk-kernel/ATK/SubelosRH.lean:103 — \#280 (5eaa6ea9)\normalsize
+\\ família Largura f (todo zero com Re s < 1 − f(Im s)) de w\_RH (SUBELOS\_20261222.json)
+\\ Relação com P: EQUIVALENTE (ATK.SubelosRH.rh\_iff\_largura)
+\begin{Verbatim}
+RiemannHypothesis ↔ ∀ (f : ℝ → ℝ), (∀ (t : ℝ), f t < 1 / 2) → ATK.SubelosRH.Largura f
+\end{Verbatim}
+
+\noindent\textbf{w\_RH.F3} \texttt{ATK.SubelosRH.rh\_iff\_RHAte}\\ \small atk-kernel/ATK/SubelosRH.lean:80 — \#280 (5eaa6ea9)\normalsize
+\\ família RHAte T (zeros com |Im s| ≤ T na linha) de w\_RH (SUBELOS\_20261222.json)
+\\ Relação com P: EQUIVALENTE (ATK.SubelosRH.rh\_iff\_RHAte)
+\begin{Verbatim}
+RiemannHypothesis ↔ ∀ (T : ℝ), ATK.SubelosRH.RHAte T
+\end{Verbatim}
+
+\noindent\textbf{w\_RH.F4} \texttt{ATK.SubelosRH.rh\_iff\_E}\\ \small atk-kernel/ATK/SubelosRH.lean:167 — \#280 (5eaa6ea9)\normalsize
+\\ família E ε (∃ N, D\_N < ε) de w\_RH (SUBELOS\_20261222.json)
+\\ Relação com P: EQUIVALENTE (ATK.SubelosRH.rh\_iff\_E)
+\begin{Verbatim}
+RiemannHypothesis ↔ ∀ (ε : ℝ), 0 < ε → ATK.SubelosRH.E ε
+\end{Verbatim}
+
+\noindent\textbf{w\_RH.F5} \texttt{ATK.SubelosRH.rh\_de\_suaveLog}\\ \small atk-kernel/ATK/SubelosRH.lean:132 — \#280 (5eaa6ea9)\normalsize
+\\ família SuaveLog C (‖r\_N‖² ≤ C/ln N, coeficientes μ(k)(1 − ln k/ln N)) de w\_RH (SUBELOS\_20261222.json)
+\\ Relação com P: MAIS\_FORTE\_OU\_IGUAL (ATK.SubelosRH.rh\_de\_suaveLog)
+\begin{Verbatim}
+∀ {C : ℝ}, ATK.SubelosRH.SuaveLog C → RiemannHypothesis
+\end{Verbatim}
+
+\noindent\textbf{w\_RH.F6} \texttt{ATK.GramSchur.rh\_iff\_soma\_schur}\\ \small atk-kernel/ATK/GramSchur.lean:187 — \#286 (6429c676)\normalsize
+\\ família Schur Σ u\_k²/s\_k (Gram de Báez-Duarte) de w\_RH (SUBELOS\_20261222.json)
+\\ Relação com P: EQUIVALENTE (ATK.GramSchur.rh\_iff\_soma\_schur)
+\begin{Verbatim}
+RiemannHypothesis ↔
+  Filter.Tendsto (fun N => ∑ k ∈ Finset.Ico 1 N, ATK.GramSchur.uN k ^ 2 / ATK.GramSchur.sN k) Filter.atTop
+    (nhds (ATK.Conditional.Riemann.DN 1))
+\end{Verbatim}
+
+\noindent\textbf{w\_RH.F7} \texttt{ATK.GramSchur.rh\_de\_minorante\_blocos}\\ \small atk-kernel/ATK/GramSchur.lean:213 — \#286 (6429c676)\normalsize
+\\ família Minorante de perda relativa por blocos de w\_RH (SUBELOS\_20261222.json)
+\\ Relação com P: MAIS\_FORTE\_OU\_IGUAL (ATK.GramSchur.rh\_de\_minorante\_blocos)
+\begin{Verbatim}
+∀ (K : ℕ → ℕ) (a : ℕ → ℝ),
+  (∀ (j : ℕ), ATK.Conditional.Riemann.DN (K (j + 1)) ≤ (1 - a j) * ATK.Conditional.Riemann.DN (K j)) →
+    Filter.Tendsto (fun J => ∑ j ∈ Finset.range J, a j) Filter.atTop Filter.atTop → RiemannHypothesis
+\end{Verbatim}
+
+\noindent\textbf{w\_RH.F8} \texttt{ATK.GramSchur.rh\_iff\_log\_diverge}\\ \small atk-kernel/ATK/GramSchur.lean:255 — \#289 (80aa2ff3)\normalsize
+\\ família Ordem logarítmica discreta Λ\_n de w\_RH (SUBELOS\_20261222.json)
+\\ Relação com P: EQUIVALENTE (ATK.GramSchur.rh\_iff\_log\_diverge)
+\begin{Verbatim}
+RiemannHypothesis ↔
+  Filter.Tendsto
+    (fun N => ∑ n ∈ Finset.Ico 1 N, Real.log (ATK.Conditional.Riemann.DN n / ATK.Conditional.Riemann.DN (n + 1)))
+    Filter.atTop Filter.atTop
+\end{Verbatim}
+
+\subsubsection*{Resultados parciais e habitantes}
+\noindent\textbf{RH.c.hadamard\_tn} \texttt{ATK.Hadamard.hadamard\_tn}\\ \small atk-kernel/ATK/HadamardGenero0.lean:927 — \#83 (7d85bebd)\normalsize
+\begin{Verbatim}
+∀ {c : ℕ → ℝ},
+  ATK.Edrei.Inteira c →
+    0 < c 0 →
+      ATK.Hadamard.ZerosNeg c →
+        ∀ {A σ : ℝ},
+          0 < A →
+            0 < σ →
+              σ < 1 →
+                (∀ (w : ℂ), ‖ATK.Edrei.ev c w‖ ≤ A * Real.exp (A * ‖w‖ ^ σ)) → (ATK.ToeplitzTN.toep c).IsTotallyNonneg
+\end{Verbatim}
+
+\noindent\textbf{RH.c.edrei\_inteira} \texttt{ATK.Edrei.edrei\_inteira}\\ \small atk-kernel/ATK/EdreiInteira.lean:545 — \#82 (1d25fb6b)\normalsize
+\begin{Verbatim}
+∀ {a : ℕ → ℝ},
+  ATK.Edrei.Inteira a →
+    0 < a 0 → (ATK.ToeplitzTN.toep a).IsTotallyNonneg → ∀ {w : ℂ}, ATK.Edrei.ev a w = 0 → w.im = 0 ∧ w.re < 0
+\end{Verbatim}
+
+\noindent\textbf{RH.c.DN\_tendsto} \texttt{ATK.RiemannConcrete.DN\_tendsto\_iInf}\\ \small atk-kernel/ATK/RiemannConcrete.lean:69 — \#24 (4ecea240)\normalsize
+\begin{Verbatim}
+Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds (iInf  N, ATK.Conditional.Riemann.DN N))
+\end{Verbatim}
+
+\noindent\textbf{RH.c.DN\_telescopia} \texttt{ATK.GramSchur.DN\_telescopia}\\ \small atk-kernel/ATK/GramSchur.lean:179 — \#286 (6429c676)\normalsize
+\\ D\_N = D\_1 − Σ u\_k²/s\_k
+\begin{Verbatim}
+∀ (N : ℕ),
+  1 ≤ N →
+    ATK.Conditional.Riemann.DN N =
+      ATK.Conditional.Riemann.DN 1 - ∑ k ∈ Finset.Ico 1 N, ATK.GramSchur.uN k ^ 2 / ATK.GramSchur.sN k
+\end{Verbatim}
+
+\noindent\textbf{RH.c.residuo\_serie} \texttt{ATK.ResiduoPontual.residualSq\_serie}\\ \small atk-kernel/ATK/ResiduoPontual.lean:232 — \#277 (b57611cb)\normalsize
+\\ integral → série no kernel
+\begin{Verbatim}
+∀ (N : ℕ),
+  1 ≤ N →
+    ATK.Conditional.Riemann.residualSq N (ATK.ResiduoPontual.cB N) =
+      ∑' (m : ℕ), ATK.ResiduoMoebius.B N (m + 1) ^ 2 * (1 / (↑m + 1) - 1 / (↑m + 2))
+\end{Verbatim}
+
+\noindent\textbf{RH.c.DN\_le\_serie} \texttt{ATK.ResiduoPontual.DN\_le\_serie}\\ \small atk-kernel/ATK/ResiduoPontual.lean:257 — \#277 (b57611cb)\normalsize
+\begin{Verbatim}
+∀ (N : ℕ),
+  1 ≤ N → ATK.Conditional.Riemann.DN N ≤ ∑' (m : ℕ), ATK.ResiduoMoebius.B N (m + 1) ^ 2 * (1 / (↑m + 1) - 1 / (↑m + 2))
+\end{Verbatim}
+
+\noindent\textbf{RH.c.bloco\_cota} \texttt{ATK.RotaNaoSuavizada.bloco\_cota}\\ \small atk-kernel/ATK/RotaNaoSuavizada.lean:45 — \#273 (2cc37ae8)\normalsize
+\begin{Verbatim}
+∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (b : ℕ → ℝ),
+      ∑ m ∈ Finset.Ico N (2 * N), b m ^ 2 ≤ 4 * ↑N ^ 2 * ∑ m ∈ Finset.Ico N (2 * N), b m ^ 2 / (↑m * (↑m + 1))
+\end{Verbatim}
+
+\noindent\textbf{RH.c.cauda\_abel} \texttt{ATK.ResiduoMoebius.cauda\_abel}\\ \small atk-kernel/ATK/ResiduoMoebius.lean:210 — \#272 (70e2b54e)\normalsize
+\begin{Verbatim}
+∀ (b : ℕ → ℝ) (X : ℕ),
+  1 ≤ X →
+    ∀ (C : ℝ),
+      (∀ (H : ℕ), |∑ i ∈ Finset.range H, b (X + i)| ≤ C) →
+        ∀ (H : ℕ), |∑ i ∈ Finset.range H, b (X + i) * ATK.ResiduoMoebius.peso X i| ≤ C / (↑X * (↑X + 1))
+\end{Verbatim}
+
+\noindent\textbf{RH.c.residuo\_log\_deriv} \texttt{ATK.ZeroInfinito.residuo\_log\_deriv}\\ \small atk-kernel/ATK/ZeroInfinito.lean:175 — \#268 (d3e38b6b)\normalsize
+\begin{Verbatim}
+∀ {ρ : ℂ},
+  ρ ≠ 1 →
+    Filter.Tendsto (fun s => (s - ρ) * deriv riemannZeta s / riemannZeta s) (nhdsWithin ρ {ρ}ᶜ)
+      (nhds ↑(analyticOrderNatAt riemannZeta ρ))
+\end{Verbatim}
+
+\noindent\textbf{RH.c.zero\_vezes\_infinito} \texttt{ATK.CertificadosZeta.zero\_vezes\_infinito}\\ \small atk-kernel/ATK/CertificadosZeta.lean:60 — \#267 (cdc3ac9e)\normalsize
+\\ (s−1)ζ(s) → 1
+\begin{Verbatim}
+Filter.Tendsto (fun s => s - 1) (nhdsWithin 1 {1}ᶜ) (nhds 0) ∧
+  Filter.Tendsto (fun s => ‖riemannZeta s‖) (nhdsWithin 1 {1}ᶜ) Filter.atTop ∧
+    Filter.Tendsto (fun s => (s - 1) * riemannZeta s) (nhdsWithin 1 {1}ᶜ) (nhds 1)
+\end{Verbatim}
+
+\noindent\textbf{RH.c.quebra} \texttt{ATK.QuebraNaoRH.quebra}\\ \small atk-kernel/ATK/QuebraNaoRH.lean:28 — \#267 (cdc3ac9e)\normalsize
+\begin{Verbatim}
+∀ {X : Prop}, (RiemannHypothesis ↔ X) → ATK.ZerosTruncados.ZeroForaDaLinha → ¬X
+\end{Verbatim}
+
+\noindent\textbf{w\_RH.F1.1} \texttt{ATK.SubelosRH.Z\_um}\\ \small atk-kernel/ATK/SubelosRH.lean:38 — \#280 (5eaa6ea9)\normalsize
+\\ Z 1
+\begin{Verbatim}
+ATK.SubelosRH.Z 1
+\end{Verbatim}
+
+\noindent\textbf{w\_RH.F2.1} \texttt{ATK.SubelosRH.largura\_c}\\ \small atk-kernel/ATK/SubelosRH.lean:96 — \#280 (5eaa6ea9)\normalsize
+\\ f(t) = 1/(256·(9+4|t|)⁴·(3+3|t|))
+\begin{Verbatim}
+ATK.SubelosRH.Largura fun t => 1 / (256 * ATK.ZetaRegiao.A t)
+\end{Verbatim}
+
+\noindent\textbf{w\_RH.F3.1} \texttt{ATK.ZetaRetangulo.riemannAte\_raiz}\\ \small atk-kernel/ATK/ZetaRetangulo.lean:179 — \#25 (694420b7)\normalsize
+\\ T < √3/2
+\begin{Verbatim}
+ATK.ZetaRetangulo.RiemannAte (√3 / 2)
+\end{Verbatim}
+
+\noindent\textbf{w\_RH.F4.1} \texttt{ATK.SubelosRH.E\_maior\_que\_um}\\ \small atk-kernel/ATK/SubelosRH.lean:147 — \#280 (5eaa6ea9)\normalsize
+\\ ε > 1
+\begin{Verbatim}
+∀ {ε : ℝ}, 1 < ε → ATK.SubelosRH.E ε
+\end{Verbatim}
+
+\noindent\textbf{w\_RH.F6.1} \texttt{ATK.GramSchur.DN\_succ}\\ \small atk-kernel/ATK/GramSchur.lean:169 — \#286 (6429c676)\normalsize
+\\ passo exato, telescopia, perda relativa = u²/(s·D\_N)
+\begin{Verbatim}
+∀ (N : ℕ),
+  ATK.Conditional.Riemann.DN (N + 1) = ATK.Conditional.Riemann.DN N - ATK.GramSchur.uN N ^ 2 / ATK.GramSchur.sN N
+\end{Verbatim}
+
+\noindent\textbf{w\_RH.F8.1} \texttt{ATK.GramSchur.log\_telescopia}\\ \small atk-kernel/ATK/GramSchur.lean:242 — \#289 (80aa2ff3)\normalsize
+\\ telescopia logarítmica
+\begin{Verbatim}
+∀ (N : ℕ),
+  1 ≤ N →
+    ∑ n ∈ Finset.Ico 1 N, Real.log (ATK.Conditional.Riemann.DN n / ATK.Conditional.Riemann.DN (n + 1)) =
+      Real.log (ATK.Conditional.Riemann.DN 1 / ATK.Conditional.Riemann.DN N)
+\end{Verbatim}
+
+\subsubsection*{Refutações (não habitantes)}
+\noindent\textbf{RH.r.rh2\_sem\_genero} \texttt{ATK.ElosFortalecidos.rh2\_sem\_genero\_refutado}\\ \small atk-kernel/ATK/ElosFortalecidos.lean:62 — \#252 (5b2fd696)\normalsize
+\begin{Verbatim}
+∃ c,
+  (∀ (n : ℕ), 0 ≤ c n) ∧
+    (∀ (w : ℂ), HasSum (fun n => ↑(c n) * w ^ n) (Complex.exp (w ^ 2))) ∧
+      (∀ (w : ℂ), Complex.exp (w ^ 2) ≠ 0) ∧ ¬(ATK.ToeplitzTN.toep c).IsTotallyNonneg
+\end{Verbatim}
+
+\noindent\textbf{RH.r.rh4\_finito} \texttt{ATK.ElosFortalecidos.rh4\_finito\_refutado}\\ \small atk-kernel/ATK/ElosFortalecidos.lean:72 — \#252 (5b2fd696)\normalsize
+\begin{Verbatim}
+¬∃ N, ATK.Conditional.Riemann.DN N = 0
+\end{Verbatim}
+
+\noindent\textbf{RH.r.cd3\_insuficiente} \texttt{ATK.RHCD3Insuficiente.cd3\_nao\_suficiente}\\ \small atk-kernel/ATK/RHCD3Insuficiente.lean:65 — \#252 (0ccea6f8)\normalsize
+\begin{Verbatim}
+∃ b,
+  (∀ (k : ℕ), 0 ≤ b k) ∧
+    (∀ (k : ℕ), b k * b (k + 2) ≤ b (k + 1) ^ 2) ∧
+      (∀ (n : ℕ),
+          0 ≤ !![b (n + 2), b (n + 1), b n; b (n + 3), b (n + 2), b (n + 1); b (n + 4), b (n + 3), b (n + 2)].det) ∧
+        ¬∃ r₁ r₂ r₃, ∀ (x : ℝ), b 0 + b 1 * x + b 2 * x ^ 2 + b 3 * x ^ 3 = b 3 * (x - r₁) * (x - r₂) * (x - r₃)
+\end{Verbatim}
+
+\noindent\textbf{RH.r.logconcavidade} \texttt{ATK.XiTP.strict\_logconcavity\_not\_sufficient\_three}\\ \small atk-kernel/ATK/XiTP.lean:371 — \#238 (a2b4a55b)\normalsize
+\begin{Verbatim}
+∃ a b c d e,
+  0 < a ∧
+    0 < b ∧
+      0 < c ∧ 0 < d ∧ 0 < e ∧ a * c < b ^ 2 ∧ b * d < c ^ 2 ∧ c * e < d ^ 2 ∧ !![c, b, a; d, c, b; e, d, c].det < 0
+\end{Verbatim}
+
+\noindent\textbf{RH.r.logDerivPositivity} \texttt{ATK.Conditional.RiemannLogDerivative.LogDerivPositivity}\\ \small atk-kernel/ATK/Conditional/RiemannLogDerivative.lean:149 — \#249 (5840816b)\normalsize
+\begin{Verbatim}
+Prop :=
+∀ (s : ℂ), 1 / 2 < s.re → riemannZeta s ≠ 0 → 0 < (deriv riemannZeta s / riemannZeta s).re
+\end{Verbatim}
+
+\noindent\textbf{RH.r.potencia} \texttt{ATK.SetaDN.DecaiPotencia}\\ \small atk-kernel/ATK/SetaDN.lean:40 — \#272 (70e2b54e)\normalsize
+\begin{Verbatim}
+Prop :=
+∃ C δ, 0 < δ ∧ ∀ (N : ℕ), 1 ≤ N → ATK.Conditional.Riemann.DN N ≤ C * ↑N ^ (-δ)
+\end{Verbatim}
+
+\noindent\textbf{RH.r.uniforme} \texttt{ATK.SetaDN.uniforme\_refutada}\\ \small atk-kernel/ATK/SetaDN.lean:238 — \#272 (70e2b54e)\normalsize
+\begin{Verbatim}
+ATK.ContracaoDN.PisoLog →
+  ∀ (B : ℕ → ℕ → ℝ),
+    (∀ (N : ℕ),
+        1 ≤ N →
+          (Summable fun j => B N (N + j) ^ 2 / (↑(N + j) * (↑(N + j) + 1))) ∧
+            ATK.Conditional.Riemann.DN N ≤ ∑' (j : ℕ), B N (N + j) ^ 2 / (↑(N + j) * (↑(N + j) + 1))) →
+      ¬∃ C ε, 0 < ε ∧ ∀ (N : ℕ), 1 ≤ N → ∀ (j : ℕ), |B N (N + j)| ≤ C * ↑N ^ (1 / 2 - ε)
+\end{Verbatim}
+
+\noindent\textbf{RH.r.contracao} \texttt{ATK.FinalRoot.rota\_contracao\_morta}\\ \small atk-kernel/ATK/FinalRoot.lean:132 — \#52 (7598700a)\normalsize
+\begin{Verbatim}
+ATK.ContracaoDN.PisoLog →
+  ¬∃ q, 0 ≤ q ∧ q < 1 ∧ ∃ N₀, ∀ N ≥ N₀, ATK.Conditional.Riemann.DN (2 * N) ≤ q * ATK.Conditional.Riemann.DN N
+\end{Verbatim}
+
+\noindent\textbf{w\_RH.F8.2} \texttt{ATK.SetaDN.potencia\_refutada\_de\_piso}\\ \small atk-kernel/ATK/SetaDN.lean:94 — \#272 (70e2b54e)\normalsize
+\\ Λ\_n ≥ λ > 0 (decaimento polinomial) — sob o piso de Burnol
+\begin{Verbatim}
+ATK.ContracaoDN.PisoLog → ¬ATK.SetaDN.DecaiPotencia
+\end{Verbatim}
+
+\subsubsection*{Critérios de refutação}
+\noindent\textbf{RH.c.nao\_rh\_de\_menor} \texttt{ATK.MapaLacunas.nao\_rh\_de\_menor}\\ \small atk-kernel/ATK/MapaLacunas.lean:48 — \#278 (9a27c1c1)\normalsize
+\begin{Verbatim}
+∀ {r : ℕ} {I J : Fin r → ℕ},
+  StrictMono I → StrictMono J → ((ATK.ToeplitzTN.toep ATK.XiTP.aXi).submatrix I J).det < 0 → ¬RiemannHypothesis
+\end{Verbatim}
+
+\noindent\textbf{RH.c.nao\_rh\_de\_janela} \texttt{ATK.MapaLacunas.nao\_rh\_de\_janela}\\ \small atk-kernel/ATK/MapaLacunas.lean:54 — \#278 (9a27c1c1)\normalsize
+\begin{Verbatim}
+∀ (n : ℕ), (ATK.ObligationChains.janela n).det < 0 → ¬RiemannHypothesis
+\end{Verbatim}
+
+\noindent\textbf{RH.c.nao\_rh\_de\_janelaK} \texttt{ATK.MapaLacunas.nao\_rh\_de\_janelaK}\\ \small atk-kernel/ATK/MapaLacunas.lean:59 — \#278 (9a27c1c1)\normalsize
+\begin{Verbatim}
+∀ (k n : ℕ), (ATK.JanelasOrdemK.janelaK k n).det < 0 → ¬RiemannHypothesis
+\end{Verbatim}
+
+\paragraph{Subelos sem declaração no kernel}\begin{itemize}\item w\_RH.F1: Z σ₀, 1/2 < σ₀ < 1 [OPEN\_MATH] nenhum semiplano Re s ≥ σ₀ < 1 é conhecido livre de zeros; cada um é consequência de RH (Z\_de\_rh)\item w\_RH.F2: f(t) = c/log(|t|+2) (de la Vallée Poussin) [PROOF\_REQUIRED] teorema publicado, não formalizado; é mais forte que largura\_c\item w\_RH.F2: f ≡ constante δ > 0 [OPEN\_MATH] equivale a Z(1 − δ)\item w\_RH.F3: T < 14,13 [VERIFICATION\_REQUIRED] primeiro zero certificado por Arb (registro/certificados\_arb), sem certificado de kernel de ausência de zeros abaixo\item w\_RH.F3: T finito qualquer [VERIFICATION\_REQUIRED] verificação numérica publicada até 3·10¹², fora do kernel\item w\_RH.F4: ε > 0,0471 [VERIFICATION\_REQUIRED] ‖r\_N‖² suavizado em N = 10⁴ certificado em [0,046662; 0,047092] (numerics/nyman\_beurling\_suave\_cert.*), cota superior de D\_N por DN\_le\_residualSq; certificado numérico, não de kernel\item w\_RH.F4: ε → 0 [OPEN\_MATH] é RH\item w\_RH.F5: SuaveLog C [CONVERGING] ‖r\_N‖²·ln N = 1,55 (N=10) → 0,43 (N=10⁴), ainda caindo; previsão BCF 0,0462 = piso de Burnol; não fecha\item w\_RH.F6: D\_N para N ≤ 64 [VERIFICATION\_REQUIRED] Arb 384 bits com Gram de Vasyunin (registro/GRAM\_SCHUR\_20261223.json); D\_64·ln 65 = 0,0475 contra 0,0462 previsto\item w\_RH.F7: pontual a\_n = c/((n+2) ln(n+2)) [VERIFICATION\_REQUIRED] registrado como REFUTED em SUBELOS\_20261222.json sem teorema do kernel; numérico, n isolados; α\_11 ≈ 6,8·10⁻⁵, α\_23 ≈ 2,5·10⁻⁵: a perda pontual cai abaixo de qualquer c/(n ln n) com c ≥ 0,003 nesses n; não decide a forma assintótica\item w\_RH.F7: blocos diádicos a\_j = c·ln 2/ln 2\^{}\{j+1\} [CONVERGING] perdas por bloco 0,78; 0,63; 0,26; 0,21; 0,19 para N = 2…32, acima de ln2/ln2N; compatível com Burnol/BCF; não provado\item w\_RH.F8: representação de D\_N por modelo finito (Laurent/log iterado) com erro de truncamento controlado [OPEN\_MATH] \end{itemize}
+\subsection{P vs NP}
+\subsubsection*{Enunciado terminal e elos abertos}
+\noindent\textbf{w\_PNP} \texttt{ATK.EnunciadosOficiais.PNP}\\ \small atk-kernel/ATK/EnunciadosOficiais.lean:35 — \#59 (c6e76ade)\normalsize
+\begin{Verbatim}
+Prop :=
+ATK.LigacaoPNP.PneNP
+\end{Verbatim}
+
+\noindent\textbf{PNP.1} \texttt{ATK.Conditional.PvsNP.SATNotInP}\\ \small atk-kernel/ATK/Conditional/PvsNP.lean:43 — \#24 (46edb0e4)\normalsize
+\\ SATNotInP modeloPNP SAT; equivalência com a ponte Cook–Levin do modelo
+\\ Relação com P: EQUIVALENTE (ATK.Conditional.PvsNP.pneNP\_iff\_sat\_not\_in\_P, ATK.CookLevinNP.cookLevin)
+\begin{Verbatim}
+(M : ATK.Conditional.PvsNP.ComplexityModel) → M.Lang → Prop :=
+fun M SAT => SAT ∉ M.P
+\end{Verbatim}
+
+\subsubsection*{Equivalências e reduções certificadas}
+\noindent\textbf{PNP.c.sat\_not\_in\_P} \texttt{ATK.Conditional.PvsNP.pneNP\_iff\_sat\_not\_in\_P}\\ \small atk-kernel/ATK/Conditional/PvsNP.lean:61 — \#24 (46edb0e4)\normalsize
+\begin{Verbatim}
+∀ {M : ATK.Conditional.PvsNP.ComplexityModel} {SAT : M.Lang},
+  ATK.Conditional.PvsNP.CookLevin M SAT → (ATK.Conditional.PvsNP.PneNP M ↔ ATK.Conditional.PvsNP.SATNotInP M SAT)
+\end{Verbatim}
+
+\noindent\textbf{PNP.c.modelo} \texttt{ATK.EnunciadosOficiais.pnp\_iff\_modelo}\\ \small atk-kernel/ATK/EnunciadosOficiais.lean:61 — \#59 (c6e76ade)\normalsize
+\begin{Verbatim}
+ATK.EnunciadosOficiais.PNP ↔ ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP
+\end{Verbatim}
+
+\noindent\textbf{PNP.c.ppoly} \texttt{ATK.PemPpoly.p\_ne\_np\_de\_naoPpoly}\\ \small atk-kernel/ATK/PemPpoly.lean:770 — \#59 (54384323)\normalsize
+\begin{Verbatim}
+ATK.AtaquePvsNP.NPnaoEmPpoly → ATK.LigacaoPNP.PneNP
+\end{Verbatim}
+
+\noindent\textbf{w\_PNP.F1} \texttt{ATK.SubelosOutros.pne\_np\_iff}\\ \small atk-kernel/ATK/SubelosOutros.lean:60 — \#281 (9594e2ed)\normalsize
+\\ família candidato L₀ ∈ NP de w\_PNP (SUBELOS\_20261222.json)
+\\ Relação com P: EQUIVALENTE (ATK.SubelosOutros.pne\_np\_iff)
+\begin{Verbatim}
+ATK.LigacaoPNP.PneNP ↔ ∃ L ∈ ATK.LigacaoPNP.classeNP, L ∉ ATK.LigacaoPNP.classeP
+\end{Verbatim}
+
+\subsubsection*{Resultados parciais e habitantes}
+\noindent\textbf{PNP.c.cook\_levin} \texttt{ATK.CookLevinNP.cookLevin}\\ \small atk-kernel/ATK/CookLevinNP.lean:700 — \#52 (e3f216c9)\normalsize
+\begin{Verbatim}
+ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT
+\end{Verbatim}
+
+\noindent\textbf{PNP.c.sat\_em\_NP} \texttt{ATK.SATemNP.sat\_em\_NP\_modelo}\\ \small atk-kernel/ATK/SATemNP.lean:1303 — \#52 (f6740abb)\normalsize
+\begin{Verbatim}
+ATK.ModeloPNP.SAT ∈ ATK.ModeloPNP.modeloPNP.NP
+\end{Verbatim}
+
+\noindent\textbf{PNP.c.P\_sub\_NP} \texttt{ATK.ModeloPNP.P\_sub\_NP}\\ \small atk-kernel/ATK/ModeloPNP.lean:234 — \#52 (783e2c18)\normalsize
+\begin{Verbatim}
+ATK.LigacaoPNP.classeP ⊆ ATK.LigacaoPNP.classeNP
+\end{Verbatim}
+
+\noindent\textbf{PNP.c.shannon} \texttt{ATK.Shannon.shannon}\\ \small atk-kernel/ATK/Shannon.lean:113 — \#25 (694420b7)\normalsize
+\begin{Verbatim}
+∀ (n : ℕ), 4 ≤ n → ∃ f, ¬ATK.Shannon.TemCircuito f (2 ^ n / (8 * n))
+\end{Verbatim}
+
+\noindent\textbf{PNP.c.depende\_modelo} \texttt{ATK.FinalRoot.pnp\_depende\_do\_modelo}\\ \small atk-kernel/ATK/FinalRoot.lean:150 — \#52 (7598700a)\normalsize
+\begin{Verbatim}
+(∃ M, ATK.Conditional.PvsNP.PneNP M) ∧ ∃ M, ¬ATK.Conditional.PvsNP.PneNP M
+\end{Verbatim}
+
+\paragraph{Subelos sem declaração no kernel}\begin{itemize}\item w\_PNP.F1: SAT ∉ P [OPEN\_MATH] equivalente a P ≠ NP com Cook–Levin, cuja linhagem está fora do ATKExtra\item w\_PNP.F1: SAT ∉ TIME(n\^{}k), k fixo [OPEN\_MATH] família ∀ k após fixar SAT; nenhum k provado no modelo TM2 do kernel\end{itemize}
+\subsection{Navier–Stokes}
+\subsubsection*{Enunciado terminal e elos abertos}
+\noindent\textbf{w\_NS} \texttt{ATK.EnunciadosOficiais.NS}\\ \small atk-kernel/ATK/EnunciadosOficiais.lean:32 — \#59 (c6e76ade)\normalsize
+\begin{Verbatim}
+Prop :=
+ATK.ClosedMathReal.NSReal
+\end{Verbatim}
+
+\noindent\textbf{NS.1} \texttt{ATK.ObligationChains.NS\_Desigualdade}\\ \small atk-kernel/ATK/ObligationChains.lean:132 — \#252 (790df19f)\normalsize
+\\ desigualdade diferencial da enstrofia; com dado pequeno fecha (ns\_dado\_pequeno), dados grandes explodem a comparação (ns\_regime\_acima)
+\\ Relação com P: NAO\_SUFICIENTE (ATK.ObligationChains.ns\_dado\_pequeno, ATK.UnifiedObligations.ns\_regime\_acima)
+\begin{Verbatim}
+ATK.Conditional.NavierStokes.NSModel → Prop :=
+fun M =>
+  ∃ a b,
+    0 < a ∧
+      0 < b ∧
+        ∀ (d : M.Data),
+          M.Admissible d →
+            ∃ y',
+              (∀ (t : ℝ), HasDerivAt (M.enstrophy d) (y' t) t) ∧
+                ∀ (t : ℝ), 0 ≤ t → y' t ≤ -a * M.enstrophy d t + b * M.enstrophy d t ^ 3
+\end{Verbatim}
+
+\noindent\textbf{NS.2} \texttt{ATK.Conditional.NavierStokes.EnstrophyAPrioriBound}\\ \small atk-kernel/ATK/Conditional/NavierStokes.lean:50 — \#24 (46edb0e4)\normalsize
+\\ dados grandes (O3): enunciado Lean mais próximo do rótulo NS.2 de elosAbertos
+\\ Relação com P: NAO\_AVALIADO
+\begin{Verbatim}
+ATK.Conditional.NavierStokes.NSModel → Prop :=
+fun M =>
+  ∀ (u₀ : M.Data), M.Admissible u₀ → ∀ (T : ℝ), 0 < T → M.SmoothOn u₀ T → ∃ B, ∀ t ∈ Set.Ico 0 T, M.enstrophy u₀ t ≤ B
+\end{Verbatim}
+
+\subsubsection*{Equivalências e reduções certificadas}
+\noindent\textbf{NS.c.clay} \texttt{ATK.EnunciadosOficiais.ns\_iff\_clay}\\ \small atk-kernel/ATK/EnunciadosOficiais.lean:57 — \#59 (c6e76ade)\normalsize
+\begin{Verbatim}
+ATK.EnunciadosOficiais.NS ↔ ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS
+\end{Verbatim}
+
+\noindent\textbf{NS.c.clayA} \texttt{ATK.LigacaoNS.clayA\_iff}\\ \small atk-kernel/ATK/LigacaoNS.lean:116 — \#52 (3b33861d)\normalsize
+\begin{Verbatim}
+ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS ↔
+  ∀ (ν : ℝ),
+    0 < ν →
+      ∀ (u₀ : SchwartzMap ATK.LigacaoNS.E3 ATK.LigacaoNS.E3),
+        (∀ (x : ATK.LigacaoNS.E3), ATK.LigacaoNS.div (⇑u₀) x = 0) → ∃ U P, ATK.LigacaoNS.SolucaoGlobal ν (⇑u₀) U P
+\end{Verbatim}
+
+\noindent\textbf{w\_NS.F1} \texttt{ATK.SubelosOutros.ns\_iff}\\ \small atk-kernel/ATK/SubelosOutros.lean:33 — \#281 (9594e2ed)\normalsize
+\\ família NSDado ν u₀ (dado inicial) de w\_NS (SUBELOS\_20261222.json)
+\\ Relação com P: EQUIVALENTE (ATK.SubelosOutros.ns\_iff)
+\begin{Verbatim}
+ATK.ClosedMathReal.NSReal ↔
+  ∀ (ν : ℝ), 0 < ν → ∀ (u₀ : SchwartzMap ATK.LigacaoNS.E3 ATK.LigacaoNS.E3), ATK.SubelosOutros.NSDado ν u₀
+\end{Verbatim}
+
+\subsubsection*{Resultados parciais e habitantes}
+\noindent\textbf{NS.c.criterio} \texttt{ATK.NSCriterio.criterio}\\ \small atk-kernel/ATK/NSCriterio.lean:227 — \#59 (b4d87191)\normalsize
+\begin{Verbatim}
+ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS
+\end{Verbatim}
+
+\noindent\textbf{NS.c.dado\_pequeno} \texttt{ATK.ObligationChains.ns\_dado\_pequeno}\\ \small atk-kernel/ATK/ObligationChains.lean:139 — \#252 (790df19f)\normalsize
+\begin{Verbatim}
+∀ {M : ATK.Conditional.NavierStokes.NSModel} {a b K : ℝ},
+  0 ≤ b →
+    0 < K →
+      b * K ^ 2 < a →
+        ∀ {d : M.Data} {y' : ℝ → ℝ},
+          (∀ (t : ℝ), HasDerivAt (M.enstrophy d) (y' t) t) →
+            (∀ (t : ℝ), 0 ≤ t → y' t ≤ -a * M.enstrophy d t + b * M.enstrophy d t ^ 3) →
+              M.enstrophy d 0 < K → ∀ (t : ℝ), 0 ≤ t → M.enstrophy d t ≤ K
+\end{Verbatim}
+
+\noindent\textbf{NS.c.regime\_abaixo} \texttt{ATK.UnifiedObligations.ns\_regime\_abaixo}\\ \small atk-kernel/ATK/UnifiedObligations.lean:148 — \#246 (90e32109)\normalsize
+\begin{Verbatim}
+∀ {y y' : ℝ → ℝ} {a b M : ℝ},
+  0 ≤ b →
+    0 < M →
+      y 0 < M →
+        b * M ^ 2 < a →
+          (∀ (t : ℝ), HasDerivAt y (y' t) t) →
+            (∀ (t : ℝ), 0 ≤ t → y' t ≤ -a * y t + b * y t ^ 3) → ∀ (t : ℝ), 0 ≤ t → y t ≤ M
+\end{Verbatim}
+
+\noindent\textbf{NS.c.ponto\_exato} \texttt{ATK.UnifiedObligations.ns\_ponto\_exato}\\ \small atk-kernel/ATK/UnifiedObligations.lean:141 — \#246 (90e32109)\normalsize
+\begin{Verbatim}
+∀ {a b y₀ : ℝ}, b * y₀ ^ 2 = a → ∀ (t : ℝ), HasDerivAt (fun x => y₀) (-a * y₀ + b * y₀ ^ 3) t
+\end{Verbatim}
+
+\noindent\textbf{NS.c.regime\_acima} \texttt{ATK.UnifiedObligations.ns\_regime\_acima}\\ \small atk-kernel/ATK/UnifiedObligations.lean:155 — \#246 (90e32109)\normalsize
+\begin{Verbatim}
+∀ {a b y₀ : ℝ},
+  0 < a →
+    0 < b →
+      0 < y₀ →
+        a < b * y₀ ^ 2 →
+          ∃ T,
+            0 < T ∧
+              ∃ y,
+                y 0 = y₀ ∧
+                  (∀ t < T, HasDerivAt y (-a * y t + b * y t ^ 3) t) ∧
+                    Filter.Tendsto y (nhdsWithin T (Set.Iio T)) Filter.atTop
+\end{Verbatim}
+
+\noindent\textbf{NS.c.taxa\_leray} \texttt{ATK.NSExplosao.taxa\_leray}\\ \small atk-kernel/ATK/NSExplosao.lean:31 — \#52 (413b9f83)\normalsize
+\begin{Verbatim}
+∀ {y y' : ℝ → ℝ} {b t₀ T : ℝ},
+  (∀ s ∈ Set.Ico t₀ T, HasDerivAt y (y' s) s) →
+    (∀ s ∈ Set.Ico t₀ T, 0 < y s) →
+      (∀ s ∈ Set.Ico t₀ T, y' s ≤ b * y s ^ 3) →
+        Filter.Tendsto y (nhdsWithin T (Set.Iio T)) Filter.atTop →
+          ∀ {t : ℝ}, t ∈ Set.Ico t₀ T → 1 ≤ 2 * b * (T - t) * y t ^ 2
+\end{Verbatim}
+
+\noindent\textbf{NS.c.depende\_modelo} \texttt{ATK.FinalRoot.ns\_depende\_do\_modelo}\\ \small atk-kernel/ATK/FinalRoot.lean:137 — \#52 (7598700a)\normalsize
+\begin{Verbatim}
+(∃ M, ATK.Conditional.NavierStokes.ClayStatementA M) ∧ ∃ M, ¬ATK.Conditional.NavierStokes.ClayStatementA M
+\end{Verbatim}
+
+\noindent\textbf{w\_NS.F1.1} \texttt{ATK.SubelosOutros.nsDado\_zero}\\ \small atk-kernel/ATK/SubelosOutros.lean:45 — \#281 (9594e2ed)\normalsize
+\\ u₀ = 0
+\begin{Verbatim}
+∀ (ν : ℝ), ATK.SubelosOutros.NSDado ν 0
+\end{Verbatim}
+
+\paragraph{Subelos sem declaração no kernel}\begin{itemize}\item w\_NS.F1: u₀ pequeno em Ḣ\^{}\{1/2\} (Fujita–Kato) [PROOF\_REQUIRED] publicado, não formalizado\item w\_NS.F1: u₀ axissimétrico sem swirl [PROOF\_REQUIRED] publicado (Ukhovskii–Yudovich, Ladyzhenskaya)\item w\_NS.F1: u₀ grande genérico [OPEN\_MATH] é O3\end{itemize}
+\subsection{Yang–Mills}
+\subsubsection*{Enunciado terminal e elos abertos}
+\noindent\textbf{w\_YM} \texttt{ATK.YMOS.YM\_OS}\\ \small atk-kernel/ATK/YMOsterwalderSchrader.lean:176 — \#252 (853e2eb3)\normalsize
+\\ YM na forma Osterwalder–Schrader (decisão do titular, 22/12/2026)
+\begin{Verbatim}
+Prop :=
+∀ (N : ℕ) (G : Subgroup ↥(ATK.YMOS.UN N)),
+  ATK.YMOS.CompactoSimples G →
+    ∀ (μ : MeasureTheory.Measure ↥G),
+      MeasureTheory.IsProbabilityMeasure μ →
+        μ.IsMulLeftInvariant →
+          ∃ W,
+            ATK.YMOS.LimiteContinuo μ W ∧
+              ATK.YMOS.OS1 W ∧
+                ATK.YMOS.OS2 W ∧ ATK.YMOS.OS3 W ∧ ATK.YMOS.NaoGaussiana W ∧ ∃ Δ, 0 < Δ ∧ ATK.YMOS.GapEuclidiano W Δ
+\end{Verbatim}
+
+\noindent\textbf{YM.0} \texttt{ATK.Conditional.YangMills.YMModel}\\ \small atk-kernel/ATK/Conditional/YangMills.lean:25 — \#24 (46edb0e4)\normalsize
+\\ modelo L5
+\begin{Verbatim}
+Type (max (max (u + 1) (v + 1)) (w + 1))
+\end{Verbatim}
+
+\noindent\textbf{YM.OS0} \texttt{ATK.YMOS.LimiteContinuo}\\ \small atk-kernel/ATK/YMOsterwalderSchrader.lean:165 — \#252 (853e2eb3)\normalsize
+\\ Relação com P: NAO\_AVALIADO
+\begin{Verbatim}
+{N : ℕ} → {G : Subgroup ↥(ATK.YMOS.UN N)} → MeasureTheory.Measure ↥G → ATK.YMOS.Schwinger → Prop :=
+fun {N} {G} μ W =>
+  ∃ a β Z L,
+    (∀ (j : ℕ), 0 < a j) ∧
+      Filter.Tendsto a Filter.atTop (nhds 0) ∧
+        Filter.Tendsto (fun j => a j * (↑(L j) + 1)) Filter.atTop Filter.atTop ∧
+          ∀ (n : ℕ) (f : ATK.YMOS.Teste n),
+            Filter.Tendsto (fun j => ATK.YMOS.schwingerRede μ (L j) (a j) (β j) (Z j) n f) Filter.atTop
+              (nhds ((W.S n) f))
+\end{Verbatim}
+
+\noindent\textbf{YM.OS1} \texttt{ATK.YMOS.OS1}\\ \small atk-kernel/ATK/YMOsterwalderSchrader.lean:56 — \#252 (853e2eb3)\normalsize
+\\ Relação com P: NAO\_AVALIADO
+\begin{Verbatim}
+ATK.YMOS.Schwinger → Prop :=
+fun W =>
+  ∀ (n : ℕ) (f g : ATK.YMOS.Teste n) (R : ATK.YMOS.EE ≃ₗᵢ[ℝ] ATK.YMOS.EE) (b : ATK.YMOS.EE),
+    (∀ (x : ATK.YMOS.Conf n), g x = f fun i => R (x i) + b) → (W.S n) g = (W.S n) f
+\end{Verbatim}
+
+\noindent\textbf{YM.OS2} \texttt{ATK.YMOS.OS2}\\ \small atk-kernel/ATK/YMOsterwalderSchrader.lean:68 — \#252 (853e2eb3)\normalsize
+\\ Relação com P: NAO\_AVALIADO
+\begin{Verbatim}
+ATK.YMOS.Schwinger → Prop :=
+fun W =>
+  ∀ (m : ℕ) (k : Fin m → ℕ) (f : (j : Fin m) → ATK.YMOS.Teste (k j)),
+    (∀ (j : Fin m), ATK.YMOS.TempoPositivo (f j)) →
+      ∀ (c : Fin m → ℝ) (h : (i j : Fin m) → ATK.YMOS.Teste (k i + k j)),
+        (∀ (i j : Fin m) (x : ATK.YMOS.Conf (k i + k j)),
+            (h i j) x =
+              ((f i) fun a => ATK.YMOS.theta (x (Fin.castAdd (k j) a))) * (f j) fun b => x (Fin.natAdd (k i) b)) →
+          0 ≤ ∑ i, ∑ j, c i * c j * (W.S (k i + k j)) (h i j)
+\end{Verbatim}
+
+\noindent\textbf{YM.OS3} \texttt{ATK.YMOS.OS3}\\ \small atk-kernel/ATK/YMOsterwalderSchrader.lean:61 — \#252 (853e2eb3)\normalsize
+\\ Relação com P: NAO\_AVALIADO
+\begin{Verbatim}
+ATK.YMOS.Schwinger → Prop :=
+fun W =>
+  ∀ (n : ℕ) (f g : ATK.YMOS.Teste n) (σ : Equiv.Perm (Fin n)),
+    (∀ (x : ATK.YMOS.Conf n), g x = f (x ∘ ⇑σ)) → (W.S n) g = (W.S n) f
+\end{Verbatim}
+
+\noindent\textbf{YM.NG} \texttt{ATK.YMOS.NaoGaussiana}\\ \small atk-kernel/ATK/YMOsterwalderSchrader.lean:97 — \#252 (853e2eb3)\normalsize
+\\ Relação com P: NAO\_AVALIADO
+\begin{Verbatim}
+ATK.YMOS.Schwinger → Prop :=
+fun W => ∃ f M, ATK.YMOS.Momentos W f M ∧ ∃ n, 3 ≤ n ∧ ATK.YMOS.cumulante M n ≠ 0
+\end{Verbatim}
+
+\noindent\textbf{YM.gap} \texttt{ATK.YMOS.GapEuclidiano}\\ \small atk-kernel/ATK/YMOsterwalderSchrader.lean:77 — \#252 (853e2eb3)\normalsize
+\\ Relação com P: NAO\_AVALIADO
+\begin{Verbatim}
+ATK.YMOS.Schwinger → ℝ → Prop :=
+fun W Δ =>
+  ∀ (k l : ℕ) (f : ATK.YMOS.Teste k) (g : ATK.YMOS.Teste l),
+    ∃ C,
+      ∀ (t : ℝ),
+        0 ≤ t →
+          ∀ (h : ATK.YMOS.Teste (k + l)),
+            (∀ (x : ATK.YMOS.Conf (k + l)),
+                h x = (f fun a => x (Fin.castAdd l a)) * g fun b => ATK.YMOS.tempo (-t) (x (Fin.natAdd k b))) →
+              |(W.S (k + l)) h - (W.S k) f * (W.S l) g| ≤ C * Real.exp (-Δ * t)
+\end{Verbatim}
+
+\noindent\textbf{YM.ponte} \texttt{ATK.ResiduoYM.OSConverse}\\ \small atk-kernel/ATK/ResiduoYM.lean:28 — \#260 (dc6f4b45)\normalsize
+\\ ponte OS → Wightman (YMNucleo)
+\\ Relação com P: NAO\_AVALIADO
+\begin{Verbatim}
+ATK.Conditional.YangMills.YMModel → Prop :=
+fun M =>
+  ∀ (G : M.Group) (T : M.Quantum),
+    M.IsQuantumYM G T → ∀ (Δ : ℝ), 0 < Δ → M.GapAtLeast T Δ → ∃ μ, M.OSAxioms G μ ∧ M.ClusterRate μ Δ
+\end{Verbatim}
+
+\subsubsection*{Equivalências e reduções certificadas}
+\noindent\textbf{YM.c.clay\_nucleo} \texttt{ATK.YMOficial.clay\_implica\_nucleo}\\ \small atk-kernel/ATK/YMOficial.lean:157 — \#59 (c6e76ade)\normalsize
+\begin{Verbatim}
+∀
+  {C :
+    (g : Type) →
+      [inst : LieRing g] →
+        [LieAlgebra ℝ g] →
+          (H : Type) →
+            [inst : NormedAddCommGroup H] →
+              [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → ATK.L5Base.Wightman H → Prop},
+  ATK.YMOficial.YMClay C → ATK.YMOficial.YMNucleo
+\end{Verbatim}
+
+\noindent\textbf{w\_YM.F1} \texttt{ATK.SubelosOutros.ym\_iff}\\ \small atk-kernel/ATK/SubelosOutros.lean:80 — \#281 (9594e2ed)\normalsize
+\\ família YMGrupo N G de w\_YM (SUBELOS\_20261222.json)
+\\ Relação com P: EQUIVALENTE (ATK.SubelosOutros.ym\_iff)
+\begin{Verbatim}
+ATK.YMOS.YM_OS ↔ ∀ (N : ℕ) (G : Subgroup ↥(ATK.YMOS.UN N)), ATK.SubelosOutros.YMGrupo N G
+\end{Verbatim}
+
+\subsubsection*{Resultados parciais e habitantes}
+\noindent\textbf{YM.c.trivial} \texttt{ATK.YMOficial.trivial\_nao\_e\_nao\_trivial}\\ \small atk-kernel/ATK/YMOficial.lean:203 — \#59 (c6e76ade)\normalsize
+\begin{Verbatim}
+¬ATK.YMOficial.NaoTrivial ATK.L5Base.trivial
+\end{Verbatim}
+
+\paragraph{Subelos sem declaração no kernel}\begin{itemize}\item w\_YM.F1: qualquer G compacto simples [OPEN\_MATH] nenhum grupo com limite contínuo OS0–OS3, não gaussiano e lacuna construído; em 2D (não é o enunciado) há construções publicadas\end{itemize}
+\subsection{Birch–Swinnerton-Dyer}
+\subsubsection*{Enunciado terminal e elos abertos}
+\noindent\textbf{w\_BSD} \texttt{ATK.EnunciadosOficiais.BSD}\\ \small atk-kernel/ATK/EnunciadosOficiais.lean:38 — \#59 (c6e76ade)\normalsize
+\begin{Verbatim}
+Prop :=
+ATK.BSDRefinada.ClayBSDCompleto
+\end{Verbatim}
+
+\noindent\textbf{BSD.1} \texttt{ATK.Conditional.BSD.RankOpen}\\ \small atk-kernel/ATK/Conditional/BSD.lean:49 — \#24 (46edb0e4)\normalsize
+\\ RankOpen / RefinedOpen
+\\ Relação com P: NAO\_AVALIADO
+\begin{Verbatim}
+ATK.Conditional.BSD.BSDModel → Prop :=
+fun M => ∀ (E : M.Curve), 2 ≤ M.analyticRank E → M.rank E = M.analyticRank E
+\end{Verbatim}
+
+\subsubsection*{Equivalências e reduções certificadas}
+\noindent\textbf{BSD.c.posto} \texttt{ATK.LigacaoBSD.posto\_iff}\\ \small atk-kernel/ATK/LigacaoBSD.lean:109 — \#52 (b5db6e85)\normalsize
+\begin{Verbatim}
+ATK.LigacaoBSD.Modularidade →
+  ATK.LigacaoBSD.MordellWeil →
+    ∀ (refinada : ATK.LigacaoBSD.CurvaQ → Prop),
+      ATK.Conditional.BSD.BSDRank (ATK.LigacaoBSD.modeloPosto refinada) ↔ ATK.LigacaoBSD.ClayBSD
+\end{Verbatim}
+
+\noindent\textbf{BSD.c.zero\_posto} \texttt{ATK.LigacaoBSD.zero\_iff\_posto\_pos}\\ \small atk-kernel/ATK/LigacaoBSD.lean:69 — \#52 (b5db6e85)\normalsize
+\begin{Verbatim}
+∀ {E : WeierstrassCurve ℚ} {F : ℂ → ℂ},
+  ATK.LigacaoBSD.Continuacao E F →
+    analyticOrderAt F 1 = ATK.LigacaoBSD.postoMW E → (F 1 = 0 ↔ 0 < ATK.LigacaoBSD.postoMW E)
+\end{Verbatim}
+
+\noindent\textbf{BSD.c.full} \texttt{ATK.BSDRefinada.bsdFull\_iff}\\ \small atk-kernel/ATK/BSDRefinada.lean:290 — \#52 (413b9f83)\normalsize
+\begin{Verbatim}
+ATK.LigacaoBSD.Modularidade →
+  ATK.LigacaoBSD.MordellWeil →
+    (ATK.Conditional.BSD.BSDFull ATK.BSDRefinada.modeloCompleto ↔ ATK.BSDRefinada.ClayBSDCompleto)
+\end{Verbatim}
+
+\noindent\textbf{BSD.c.E32} \texttt{ATK.BSDRefinada.formula\_E32\_iff}\\ \small atk-kernel/ATK/BSDRefinada.lean:315 — \#52 (413b9f83)\normalsize
+\begin{Verbatim}
+ATK.BSDRefinada.FormulaRefinada ATK.L4Base.E32 ↔
+  Finite ↥(ATK.BSDRefinada.sha ATK.L4Base.E32) ∧
+    ∃ Lc,
+      ATK.BSDInvariantes.coefLider Lc =
+        ↑(ATK.BSDInvariantes.periodo ATK.L4Base.E32 * ↑(ATK.BSDRefinada.tamagawa ATK.L4Base.E32) *
+              ↑(Nat.card ↥(ATK.BSDRefinada.sha ATK.L4Base.E32)) /
+            16)
+\end{Verbatim}
+
+\noindent\textbf{w\_BSD.F1} \texttt{ATK.SubelosOutros.bsd\_iff}\\ \small atk-kernel/ATK/SubelosOutros.lean:89 — \#281 (9594e2ed)\normalsize
+\\ família BSDCurva E de w\_BSD (SUBELOS\_20261222.json)
+\\ Relação com P: EQUIVALENTE (ATK.SubelosOutros.bsd\_iff)
+\begin{Verbatim}
+ATK.BSDRefinada.ClayBSDCompleto ↔ ∀ (E : WeierstrassCurve ℚ), ATK.SubelosOutros.BSDCurva E
+\end{Verbatim}
+
+\subsubsection*{Resultados parciais e habitantes}
+\noindent\textbf{BSD.c.tamagawa} \texttt{ATK.BSDRefinada.tamagawa\_eq\_prod}\\ \small atk-kernel/ATK/BSDRefinada.lean:116 — \#52 (413b9f83)\normalsize
+\begin{Verbatim}
+∀ (E : WeierstrassCurve ℚ) (S : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ))),
+  (∀ v ∉ S,
+      WeierstrassCurve.HasGoodReduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+        (WeierstrassCurve.minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)))) →
+    ATK.BSDRefinada.tamagawa E = ∏ v ∈ S, ATK.BSDRefinada.fatorTamagawa E v
+\end{Verbatim}
+
+\paragraph{Subelos sem declaração no kernel}\begin{itemize}\item w\_BSD.F1: posto analítico ≤ 1 (parte do posto) [PROOF\_REQUIRED] Gross–Zagier–Kolyvagin + modularidade, publicados, não formalizados\item w\_BSD.F1: fórmula refinada para curvas específicas [PROOF\_REQUIRED] verificações publicadas para curvas de condutor pequeno; não no kernel\item w\_BSD.F1: posto ≥ 2 [OPEN\_MATH] \end{itemize}
+\subsection{Conjectura de Hodge}
+\subsubsection*{Enunciado terminal e elos abertos}
+\noindent\textbf{w\_Hodge} \texttt{ATK.EnunciadosOficiais.Hodge}\\ \small atk-kernel/ATK/EnunciadosOficiais.lean:41 — \#59 (c6e76ade)\normalsize
+\\ depende de construções que a Mathlib não tem
+\begin{Verbatim}
+ATK.HodgeOficial.ConstrucoesHodge → Prop :=
+fun C => ATK.HodgeOficial.HodgeOficial C
+\end{Verbatim}
+
+\noindent\textbf{Hodge.0} \texttt{ATK.Conditional.Hodge.HodgeModel}\\ \small atk-kernel/ATK/Conditional/Hodge.lean:24 — \#24 (46edb0e4)\normalsize
+\\ modelo L3
+\begin{Verbatim}
+Type (max (u + 1) (v + 1))
+\end{Verbatim}
+
+\noindent\textbf{Hodge.C} \texttt{ATK.HodgeOficial.ConstrucoesHodge}\\ \small atk-kernel/ATK/HodgeOficial.lean:86 — \#59 (c6e76ade)\normalsize
+\\ ponte esquema ↔ ideal, X(ℂ) subvariedade, de Rham, classe de ciclo
+\begin{Verbatim}
+Type 1
+\end{Verbatim}
+
+\subsubsection*{Equivalências e reduções certificadas}
+\noindent\textbf{Hodge.c.cl\_zero} \texttt{ATK.HodgeOficial.hodge\_cl\_zero\_iff}\\ \small atk-kernel/ATK/HodgeOficial.lean:121 — \#59 (c6e76ade)\normalsize
+\\ construções degeneradas mudam o enunciado
+\begin{Verbatim}
+∀ (C : ATK.HodgeOficial.ConstrucoesHodge),
+  (∀ (V : ATK.HodgeOficial.VariedadeProjetivaLisa) (p : ℕ) (z : AlgebraicGeometry.AlgebraicCycle V.X ℚ),
+      C.cl V p z = 0) →
+    (ATK.HodgeOficial.HodgeOficial C ↔
+      ∀ (V : ATK.HodgeOficial.VariedadeProjetivaLisa) (p : ℕ) (α : ATK.HodgeOficial.H2p (C.an V) p),
+        ATK.L3Base.IsHodgeClass (C.hodge V p) α → α = 0)
+\end{Verbatim}
+
+\noindent\textbf{w\_Hodge.F1} \texttt{ATK.SubelosOutros.hodge\_iff}\\ \small atk-kernel/ATK/SubelosOutros.lean:104 — \#281 (9594e2ed)\normalsize
+\\ família HodgeGrau C V p de w\_Hodge (SUBELOS\_20261222.json)
+\\ Relação com P: EQUIVALENTE (ATK.SubelosOutros.hodge\_iff)
+\begin{Verbatim}
+∀ (C : ATK.HodgeOficial.ConstrucoesHodge),
+  ATK.HodgeOficial.HodgeOficial C ↔
+    ∀ (V : ATK.HodgeOficial.VariedadeProjetivaLisa) (p : ℕ), ATK.SubelosOutros.HodgeGrau C V p
+\end{Verbatim}
+
+\subsubsection*{Resultados parciais e habitantes}
+\noindent\textbf{Hodge.c.XC\_compacto} \texttt{ATK.HodgeAnalitico.compactSpace\_XC}\\ \small atk-kernel/ATK/HodgeAnalitico.lean:199 — \#252 (97ae87db)\normalsize
+\begin{Verbatim}
+∀ {N : ℕ} (I : Ideal (MvPolynomial (Fin (N + 1)) ℂ)), CompactSpace ↑(ATK.HodgeAnalitico.Zeros I)
+\end{Verbatim}
+
+\noindent\textbf{Hodge.c.PN\_hausdorff} \texttt{ATK.HodgeAnalitico.t2Space\_PN}\\ \small atk-kernel/ATK/HodgeAnalitico.lean:190 — \#252 (5e4cb92e)\normalsize
+\begin{Verbatim}
+∀ (N : ℕ), T2Space (ATK.HodgeAnalitico.PN N)
+\end{Verbatim}
+
+\noindent\textbf{Hodge.c.PN\_variedade} \texttt{ATK.HodgeCartas.isManifold\_PN}\\ \small atk-kernel/ATK/HodgeCartas.lean:175 — \#256 (0c677fa0)\normalsize
+\begin{Verbatim}
+∀ {N : ℕ} {ω : WithTop ℕ∞}, IsManifold (modelWithCornersSelf ℂ (Fin N → ℂ)) ω (ATK.HodgeAnalitico.PN N)
+\end{Verbatim}
+
+\paragraph{Subelos sem declaração no kernel}\begin{itemize}\item w\_Hodge.F1: p = 1 (Lefschetz (1,1)) [PROOF\_REQUIRED] publicado; depende das construções C genuínas (WITNESS\_REQUIRED)\item w\_Hodge.F1: p = dim − 1 (via Lefschetz forte) [PROOF\_REQUIRED] publicado\item w\_Hodge.F1: 2 ≤ p ≤ dim − 2 [OPEN\_MATH] \end{itemize}
+\subsection{Conjectura de Beal}
+\subsubsection*{Enunciado terminal e elos abertos}
+\noindent\textbf{w\_Beal} \texttt{ATK.EnunciadosOficiais.Beal}\\ \small atk-kernel/ATK/EnunciadosOficiais.lean:29 — \#59 (c6e76ade)\normalsize
+\begin{Verbatim}
+Prop :=
+ATK.Conditional.Beal.BealConjecture
+\end{Verbatim}
+
+\noindent\textbf{Beal.1} \texttt{ATK.ObligationChains.Beal\_Caixas}\\ \small atk-kernel/ATK/ObligationChains.lean:103 — \#252 (790df19f)\normalsize
+\\ todas as caixas
+\\ Relação com P: EQUIVALENTE (ATK.UnifiedObligations.beal\_iff\_caixas)
+\begin{Verbatim}
+Prop :=
+∀ (B : ℕ), ATK.UnifiedObligations.bealCaixa B
+\end{Verbatim}
+
+\noindent\textbf{w\_Beal.F1.2} \texttt{ATK.SubelosBeal.bealFor\_mdc\_regular}\\ \small atk-kernel/ATK/SubelosBeal.lean:34 — \#284 (3c9d34e7)\normalsize
+\\ p ∣ mdc(x,y,z), p primo ímpar regular (inclui 23, 29, 31, 41, 43, 47, 53, 61, …)
+\begin{Verbatim}
+∀ {p x y z : ℕ}, Nat.Prime p → p ≠ 2 → IsRegularPrime p → p ∣ x.gcd (y.gcd z) → ATK.BealPartial.BealFor x y z
+\end{Verbatim}
+
+\subsubsection*{Equivalências e reduções certificadas}
+\noindent\textbf{Beal.c.caixas} \texttt{ATK.UnifiedObligations.beal\_iff\_caixas}\\ \small atk-kernel/ATK/UnifiedObligations.lean:113 — \#246 (90e32109)\normalsize
+\begin{Verbatim}
+ATK.Conditional.Beal.BealConjecture ↔ ∀ (B : ℕ), ATK.UnifiedObligations.bealCaixa B
+\end{Verbatim}
+
+\noindent\textbf{Beal.c.de\_caixas} \texttt{ATK.ObligationChains.beal\_de\_caixas}\\ \small atk-kernel/ATK/ObligationChains.lean:106 — \#252 (790df19f)\normalsize
+\begin{Verbatim}
+ATK.ObligationChains.Beal_Caixas → ATK.Conditional.Beal.BealConjecture
+\end{Verbatim}
+
+\noindent\textbf{Beal.c.descida} \texttt{ATK.BealFermatDescent.beal\_iff\_residual\_descida}\\ \small atk-kernel/ATK/BealFermatDescent.lean:74 — \#24 (c17a627d)\normalsize
+\begin{Verbatim}
+ATK.Conditional.Beal.BealConjecture ↔ ATK.BealFermatDescent.ExclusaoResidualDescida
+\end{Verbatim}
+
+\noindent\textbf{Beal.c.residual} \texttt{ATK.BealCompleto.residual\_de\_beal}\\ \small atk-kernel/ATK/BealCompleto.lean:70 — \#28 (bd0e5614)\normalsize
+\begin{Verbatim}
+ATK.Conditional.Beal.BealConjecture → ATK.BealCompleto.ExclusaoResidualFinal
+\end{Verbatim}
+
+\noindent\textbf{w\_Beal.F1} \texttt{ATK.BealPartial.beal\_iff\_forall\_bealFor}\\ \small atk-kernel/ATK/BealPartial.lean:75 — \#24 (4ecea240)\normalsize
+\\ família BealFor x y z (triplo de expoentes) de w\_Beal (SUBELOS\_20261222.json)
+\\ Relação com P: EQUIVALENTE (ATK.BealPartial.beal\_iff\_forall\_bealFor)
+\begin{Verbatim}
+ATK.Conditional.Beal.BealConjecture ↔ ∀ (x y z : ℕ), 2 < x → 2 < y → 2 < z → ATK.BealPartial.BealFor x y z
+\end{Verbatim}
+
+\noindent\textbf{w\_Beal.F2} \texttt{ATK.UnifiedObligations.beal\_iff\_caixas}\\ \small atk-kernel/ATK/UnifiedObligations.lean:113 — \#246 (90e32109)\normalsize
+\\ família bealCaixa B (variáveis ≤ B) de w\_Beal (SUBELOS\_20261222.json)
+\\ Relação com P: EQUIVALENTE (ATK.UnifiedObligations.beal\_iff\_caixas)
+\begin{Verbatim}
+ATK.Conditional.Beal.BealConjecture ↔ ∀ (B : ℕ), ATK.UnifiedObligations.bealCaixa B
+\end{Verbatim}
+
+\subsubsection*{Resultados parciais e habitantes}
+\noindent\textbf{Beal.c.caixa4} \texttt{ATK.ObligationChains.caixa4}\\ \small atk-kernel/ATK/ObligationChains.lean:127 — \#252 (790df19f)\normalsize
+\begin{Verbatim}
+ATK.UnifiedObligations.bealCaixa 4
+\end{Verbatim}
+
+\noindent\textbf{Beal.c.caixa10} \texttt{ATK.BealCaixasReflexao.caixa10}\\ \small atk-kernel/ATK/BealCaixasReflexao.lean:32 — \#252 (d47e2933)\normalsize
+\begin{Verbatim}
+ATK.UnifiedObligations.bealCaixa 10
+\end{Verbatim}
+
+\noindent\textbf{Beal.c.familia} \texttt{ATK.BealUniforme.beal\_familia}\\ \small atk-kernel/ATK/BealUniforme.lean:48 — \#252 (5cd18b5a)\normalsize
+\\ lei uniforme: 3 ∣ mdc ou 4 ∣ mdc dos expoentes
+\begin{Verbatim}
+∀ {a b c x y z : ℕ},
+  0 < a →
+    0 < b →
+      0 < c →
+        3 ∣ (x.gcd y).gcd z ∨ 4 ∣ (x.gcd y).gcd z → a ^ x + b ^ y = c ^ z → ∃ p, Nat.Prime p ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c
+\end{Verbatim}
+
+\noindent\textbf{Beal.c.flt} \texttt{ATK.BealUniforme.sem\_solucao\_de\_flt}\\ \small atk-kernel/ATK/BealUniforme.lean:23 — \#252 (5cd18b5a)\normalsize
+\begin{Verbatim}
+∀ {n : ℕ},
+  FermatLastTheoremFor n → ∀ {a b c x y z : ℕ}, 0 < a → 0 < b → 0 < c → n ∣ x → n ∣ y → n ∣ z → a ^ x + b ^ y ≠ c ^ z
+\end{Verbatim}
+
+\noindent\textbf{Beal.c.pi01} \texttt{ATK.LogicaClassica.beal\_pi01}\\ \small atk-kernel/ATK/LogicaClassica.lean:67 — \#264 (4954d561)\normalsize
+\\ frente B: Beal é Π⁰₁
+\begin{Verbatim}
+ATK.LogicaClassica.Pi01 ATK.Conditional.Beal.BealConjecture
+\end{Verbatim}
+
+\noindent\textbf{w\_Beal.F1.1} \texttt{ATK.SubelosBeal.bealFor\_mdc}\\ \small atk-kernel/ATK/SubelosBeal.lean:21 — \#280 (5eaa6ea9)\normalsize
+\\ d ∣ mdc(x,y,z), d ∈ \{3,4,5,7,11,13,17,19\} — 11,43\% dos triplos em 3..200
+\begin{Verbatim}
+∀ {d x y z : ℕ},
+  d = 3 ∨ d = 4 ∨ d = 5 ∨ d = 7 ∨ d = 11 ∨ d = 13 ∨ d = 17 ∨ d = 19 →
+    d ∣ x.gcd (y.gcd z) → ATK.BealPartial.BealFor x y z
+\end{Verbatim}
+
+\noindent\textbf{w\_Beal.F2.1} \texttt{ATK.SubelosBeal.caixa\_ate\_dez}\\ \small atk-kernel/ATK/SubelosBeal.lean:51 — \#280 (5eaa6ea9)\normalsize
+\\ B ≤ 10
+\begin{Verbatim}
+∀ {B : ℕ}, B ≤ 10 → ATK.UnifiedObligations.bealCaixa B
+\end{Verbatim}
+
+\subsubsection*{Critérios de refutação}
+\noindent\textbf{Beal.c.falso\_certificado} \texttt{ATK.LogicaClassica.beal\_falso\_certificado}\\ \small atk-kernel/ATK/LogicaClassica.lean:71 — \#264 (4954d561)\normalsize
+\begin{Verbatim}
+¬ATK.Conditional.Beal.BealConjecture → ∃ B, decide (ATK.ObligationChains.caixaDec B) = false
+\end{Verbatim}
+
+\paragraph{Subelos sem declaração no kernel}\begin{itemize}\item w\_Beal.F1: p ∣ mdc(x,y,z), p primo irregular (37, 59, 67, 101, …) [PROOF\_REQUIRED] \item w\_Beal.F1: mdc(x,y,z) ≤ 2 (residual O2) [OPEN\_MATH] ATK.BealFermatRegular.beal\_iff\_residual\_regular\item w\_Beal.F2: B finito qualquer [VERIFICATION\_REQUIRED] decidível (ATK.LogicaClassica: Π⁰₁); custo de decide cresce como B⁶\end{itemize}

@@ -8,7 +8,7 @@
 \setlength{\emergencystretch}{4em}
 \fvset{breaklines,breakanywhere,fontsize=\small,frame=leftline}
 \title{ATK.BarreiraZero}\author{Tiago Fagliari}
-\date{Pacote do FINAL\_ROOT --- fonte \texttt{atk-kernel/ATK/BarreiraZero.lean} --- commit \texttt{61ebcaa0523d}}
+\date{Pacote do FINAL\_ROOT --- fonte \texttt{atk-kernel/ATK/BarreiraZero.lean} --- commit \texttt{381e4f5a70e9}}
 \begin{document}\maketitle
 Estado do pacote: VERIFIED. \par
 Declarações: 17; com axioma fora de propext, Classical.choice e Quot.sound: 0.\par
@@ -25,7 +25,7 @@ Declarações: 17; com axioma fora de propext, Classical.choice e Quot.sound: 0.
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BarreiraZero.algebra\_barreira}
 \noindent theorem · prova · linha 152\\
-\textit{`S² + t·|1/ρ + S/(1−ρ)|² ≥ B(ρ)` para todo `S` real (com `t = 2σ−1 > 0`).}\\
+{\small `S² + t·|1/ρ + S/(1−ρ)|² ≥ B(ρ)` para todo `S` real (com `t = 2σ−1 > 0`).}\\
 \begin{Verbatim}
 ∀ {s : ℂ},
   1 / 2 < s.re → s.re < 1 → ∀ (S : ℝ), ATK.BarreiraZero.barreira s ≤ S ^ 2 + (2 * s.re - 1) * ‖1 / s + ↑S / (1 - s)‖ ^ 2
@@ -33,14 +33,14 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BarreiraZero.normSq\_eq\_add}
 \noindent theorem · prova · linha 34\\
-\textit{`|ρ|² = |1−ρ|² + (2σ−1)`.}\\
+{\small `|ρ|² = |1−ρ|² + (2σ−1)`.}\\
 \begin{Verbatim}
 ∀ (ρ : ℂ), Complex.normSq ρ = Complex.normSq (1 - ρ) + (2 * ρ.re - 1)
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BarreiraZero.integral\_head\_le'}
 \noindent theorem · prova · linha 76\\
-\textit{Em `(0,1]`: `∫ t\^{}\{σ−1\}|res| ≤ (λ·∫\_0\^{}1 res² + 1/(λ(2σ−1)))/2`.}\\
+{\small Em `(0,1]`: `∫ t\^{}\{σ−1\}|res| ≤ (λ·∫\_0\^{}1 res² + 1/(λ(2σ−1)))/2`.}\\
 \begin{Verbatim}
 ∀ {N : ℕ} (c : Fin N → ℝ) {σ : ℝ},
   1 / 2 < σ →
@@ -54,14 +54,14 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BarreiraZero.barreira\_le\_dInf}
 \noindent theorem · prova · linha 199\\
-\textit{**`D\_∞ ≥ B(ρ)`.**}\\
+{\small **`D\_∞ ≥ B(ρ)`.**}\\
 \begin{Verbatim}
 ∀ {ρ : ℂ}, riemannZeta ρ = 0 → 1 / 2 < ρ.re → ρ.re < 1 → ATK.BarreiraZero.barreira ρ ≤ ATK.DInfinito.dInf
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BarreiraZero.exclusao}
 \noindent theorem · prova · linha 214\\
-\textit{**Região livre de zeros a partir de um valor de `D\_N`**: se `D\_N < B(ρ)`, então `ζ(ρ) ≠ 0`.}\\
+{\small **Região livre de zeros a partir de um valor de `D\_N`**: se `D\_N < B(ρ)`, então `ζ(ρ) ≠ 0`.}\\
 \begin{Verbatim}
 ∀ {ρ : ℂ},
   1 / 2 < ρ.re → ρ.re < 1 → ∀ {N : ℕ}, ATK.Conditional.Riemann.DN N < ATK.BarreiraZero.barreira ρ → riemannZeta ρ ≠ 0
@@ -69,7 +69,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BarreiraZero.cabeca\_cs}
 \noindent theorem · prova · linha 121\\
-\textit{**Cauchy–Schwarz na cabeça**: `(2σ−1)·|1/ρ + S/(1−ρ)|² ≤ ∫\_0\^{}1 res²`.}\\
+{\small **Cauchy–Schwarz na cabeça**: `(2σ−1)·|1/ρ + S/(1−ρ)|² ≤ ∫\_0\^{}1 res²`.}\\
 \begin{Verbatim}
 ∀ {N : ℕ} (c : Fin N → ℝ) {s : ℂ},
   1 / 2 < s.re →
@@ -81,14 +81,14 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BarreiraZero.m\_sq\_le\_barreira}
 \noindent theorem · prova · linha 226\\
-\textit{**A barreira nova domina a do kernel**: `m(ρ)² ≤ B(ρ)`.}\\
+{\small **A barreira nova domina a do kernel**: `m(ρ)² ≤ B(ρ)`.}\\
 \begin{Verbatim}
 ∀ {ρ : ℂ}, 1 / 2 < ρ.re → ρ.re < 1 → ATK.ForaDaLinha.m ρ ^ 2 ≤ ATK.BarreiraZero.barreira ρ
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BarreiraZero.barreira\_le\_residual}
 \noindent theorem · prova · linha 186\\
-\textit{**Barreira**: um zero com `1/2 < Re ρ < 1` força `‖res‖² ≥ B(ρ)` para todo `N, c`.}\\
+{\small **Barreira**: um zero com `1/2 < Re ρ < 1` força `‖res‖² ≥ B(ρ)` para todo `N, c`.}\\
 \begin{Verbatim}
 ∀ {ρ : ℂ},
   riemannZeta ρ = 0 →
@@ -98,7 +98,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BarreiraZero.regiao\_livre\_D256}
 \noindent theorem · prova · linha 219\\
-\textit{**Região livre de zeros da cota numérica de `D\_256`** (`ContracaoDN.cert\_Dinf\_numerico` usa a mesma hipótese; ela foi certificada fora do kernel por aritmética intervalar, `pesquisa/rodada3/certificado\_D256`): nenhum zero com `1/2 < Re ρ < 1` e `B(ρ) > 0,00823372` — por exemplo `Re ρ = 7/8`, `|Im ρ| < 9,46`.}\\
+{\small **Região livre de zeros da cota numérica de `D\_256`** (`ContracaoDN.cert\_Dinf\_numerico` usa a mesma hipótese; ela foi certificada fora do kernel por aritmética intervalar, `pesquisa/rodada3/certificado\_D256`): nenhum zero com `1/2 < Re ρ < 1` e `B(ρ) > 0,00823372` — por exemplo `Re ρ = 7/8`, `|Im ρ| < 9,46`.}\\
 \begin{Verbatim}
 ATK.Conditional.Riemann.DN 256 ≤ 823372 / 10 ^ 8 →
   ∀ {ρ : ℂ}, 1 / 2 < ρ.re → ρ.re < 1 → 823372 / 10 ^ 8 < ATK.BarreiraZero.barreira ρ → riemannZeta ρ ≠ 0
@@ -106,7 +106,7 @@ ATK.Conditional.Riemann.DN 256 ≤ 823372 / 10 ^ 8 →
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BarreiraZero.residual\_split}
 \noindent theorem · prova · linha 141\\
-\textit{`‖res‖² = ∫\_0\^{}1 res² + S²`.}\\
+{\small `‖res‖² = ∫\_0\^{}1 res² + S²`.}\\
 \begin{Verbatim}
 ∀ {N : ℕ} (c : Fin N → ℝ),
   ATK.Conditional.Riemann.residualSq N c =
@@ -115,14 +115,14 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BarreiraZero.cs\_de\_amgm}
 \noindent theorem · prova · linha 104\\
-\textit{De `w ≤ (λJ + 1/(λt))/2` para todo `λ > 0` sai `t·w² ≤ J`.}\\
+{\small De `w ≤ (λJ + 1/(λt))/2` para todo `λ > 0` sai `t·w² ≤ J`.}\\
 \begin{Verbatim}
 ∀ {w J t : ℝ}, 0 < t → 0 ≤ w → 0 ≤ J → (∀ (l : ℝ), 0 < l → w ≤ (l * J + 1 / (l * t)) / 2) → t * w ^ 2 ≤ J
 \end{Verbatim}
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BarreiraZero.barreira\_le\_DN}
 \noindent theorem · prova · linha 194\\
-\textit{**`D\_N ≥ (2σ−1)|1−ρ|²/|ρ|⁴`** para todo `N`.}\\
+{\small **`D\_N ≥ (2σ−1)|1−ρ|²/|ρ|⁴`** para todo `N`.}\\
 \begin{Verbatim}
 ∀ {ρ : ℂ},
   riemannZeta ρ = 0 → 1 / 2 < ρ.re → ρ.re < 1 → ∀ (N : ℕ), ATK.BarreiraZero.barreira ρ ≤ ATK.Conditional.Riemann.DN N
@@ -136,7 +136,7 @@ axiomas: propext, Classical.choice, Quot.sound\par
 axiomas: propext, Classical.choice, Quot.sound\par
 \subsection*{ATK.BarreiraZero.barreira}
 \noindent def · construcao · linha 31\\
-\textit{A barreira `B(ρ) = (2σ−1)|1−ρ|²/|ρ|⁴`.}\\
+{\small A barreira `B(ρ) = (2σ−1)|1−ρ|²/|ρ|⁴`.}\\
 \begin{Verbatim}
 ℂ → ℝ :=
 fun ρ => (2 * ρ.re - 1) * Complex.normSq (1 - ρ) / Complex.normSq ρ ^ 2
