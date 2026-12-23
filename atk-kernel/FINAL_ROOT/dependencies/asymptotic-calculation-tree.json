@@ -1,0 +1,345 @@
+{
+  "source_blob": "fd31004be0f97ffc30f2506c584f36844c11c46f",
+  "validation": "ANALYTIC_NOT_KERNEL_CHECKED",
+  "nodes": [
+    {
+      "id": "signed_order",
+      "formula": "O_p(t)=t^p; Z_a=O_-a; I_a=O_a"
+    },
+    {
+      "id": "operations",
+      "depends": [
+        "signed_order"
+      ],
+      "formula": "product O_(p+q); quotient O_(p-q); reciprocal O_-p; power O_(pr); Z_a/I_b=t^(-a-b); I_a/Z_b=t^(a+b); I_a/I_b=t^(a-b); Z_a/Z_b=Z_a I_b=t^(b-a)"
+    },
+    {
+      "id": "nonlinear",
+      "depends": [
+        "signed_order"
+      ],
+      "formula": "I_a^Z_b=exp(a log(t)/t^b); Z_a^I_b=exp(-a t^b log(t)); sqrt I_a=t^(a/2); factorial Gamma(t^a+1)"
+    },
+    {
+      "id": "log_order",
+      "depends": [
+        "operations",
+        "nonlinear"
+      ],
+      "formula": "Lambda=-t D'/D; log D(t)=log D(t0)-integral Lambda/u"
+    },
+    {
+      "id": "log_vector",
+      "depends": [
+        "log_order"
+      ],
+      "formula": "D=t^-p(log t)^-q(log log t)^-r; Lambda=p+q/log t+r/(log t log log t)"
+    },
+    {
+      "id": "discrete",
+      "depends": [
+        "log_order"
+      ],
+      "formula": "Lambda_n=log(D_n/D_(n+1))/log(1+1/n); log(D_1/D_M)=sum Lambda_n log(1+1/n)"
+    },
+    {
+      "id": "capture",
+      "depends": [
+        "discrete"
+      ],
+      "formula": "alpha=1-D_next/D; product reconstruction; positive floor L implies sum alpha<=D_0/L"
+    },
+    {
+      "id": "model_witnesses",
+      "depends": [
+        "capture"
+      ],
+      "formula": "D_n=1/(n+1): alpha_k=1/2 at n=2^k-1; D_n=(1+1/(n+1))/2: alpha_k=1/(2(2^k+1))"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "rh",
+      "type": "RH.produtor",
+      "status": "INTERNAL_PRODUCER_REQUIRED_EXTERNAL_EXCLUDED",
+      "work": "independent exclusion of off-critical-line zeros",
+      "source": {
+        "repository": "ShantiDraconis/M-Core",
+        "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+        "path": "atk-kernel/ATK/ForaDaLinha.lean",
+        "blob": "821f783ba5548ef8035c102ed0ff734fb4a78314",
+        "lines": [
+          37,
+          44
+        ],
+        "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/ForaDaLinha.lean#L37-L44",
+        "declaration": "IsEmpty ZeroFora"
+      },
+      "parameter": "sum Lambda_n log(1+1/n)",
+      "terminal_newly_certified": false
+    },
+    {
+      "id": "beal",
+      "type": "Beal.produtor",
+      "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+      "work": "exclude residual primitive solutions",
+      "source": {
+        "repository": "ShantiDraconis/M-Core",
+        "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+        "path": "atk-kernel/ATK/BealFermatDescent.lean",
+        "blob": "a2486cbcc0662f953873215f6baa85cc1a0a7f20",
+        "lines": [
+          57,
+          61
+        ],
+        "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/BealFermatDescent.lean#L57-L61",
+        "declaration": "ExclusaoResidualDescida"
+      },
+      "parameter": "min primitive solution height or empty set",
+      "terminal_newly_certified": false
+    },
+    {
+      "id": "nsB3",
+      "type": "NS.ponteB3 ATK.LigacaoNS.modeloNS",
+      "status": "CERTIFIED_AT_CURRENT_PIN",
+      "work": "prove enstrophy blowup criterion",
+      "source": {
+        "repository": "ShantiDraconis/M-Core",
+        "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+        "path": "atk-kernel/ATK/NSCriterio.lean",
+        "blob": "f33c167c6b2ae643a7c98a57d6dc65b70bdf2c30",
+        "lines": null,
+        "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/NSCriterio.lean",
+        "declaration": "criterio"
+      },
+      "parameter": "historical bridge",
+      "terminal_newly_certified": false
+    },
+    {
+      "id": "nsO3",
+      "type": "NS.produtorO3 ATK.LigacaoNS.modeloNS",
+      "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+      "work": "prove universal enstrophy bound",
+      "source": {
+        "repository": "ShantiDraconis/M-Core",
+        "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+        "path": "atk-kernel/ATK/Conditional/NavierStokes.lean",
+        "blob": "b00502f3d38d8c5f96893ac95500ea94588f8d61",
+        "lines": [
+          51,
+          53
+        ],
+        "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Conditional/NavierStokes.lean#L51-L53",
+        "declaration": "EnstrophyAPrioriBound"
+      },
+      "parameter": "sup finite-time strain integral",
+      "terminal_newly_certified": false
+    },
+    {
+      "id": "pnp",
+      "type": "PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+      "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+      "work": "prove SAT not in P in faithful model",
+      "source": {
+        "repository": "ShantiDraconis/M-Core",
+        "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+        "path": "atk-kernel/ATK/Conditional/PvsNP.lean",
+        "blob": "23282eb24253d5e8ce70f41e814d03b3d57d4b77",
+        "lines": [
+          42,
+          43
+        ],
+        "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Conditional/PvsNP.lean#L42-L43",
+        "declaration": "SATNotInP"
+      },
+      "parameter": "worst-case SAT complexity exponent",
+      "terminal_newly_certified": false
+    },
+    {
+      "id": "modularidade",
+      "type": "ATK.LigacaoBSD.Modularidade",
+      "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+      "work": "formalize modularity bridge",
+      "source": {
+        "repository": "ShantiDraconis/M-Core",
+        "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+        "path": "atk-kernel/ATK/LigacaoBSD.lean",
+        "blob": "483dcaa51021440a2631c42bfe4065806bc8a99e",
+        "lines": [
+          85,
+          86
+        ],
+        "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/LigacaoBSD.lean#L85-L86",
+        "declaration": "Modularidade"
+      },
+      "parameter": "faithful modularity map",
+      "terminal_newly_certified": false
+    },
+    {
+      "id": "mordellWeil",
+      "type": "ATK.LigacaoBSD.MordellWeil",
+      "status": "CERTIFIED_AT_CURRENT_PIN",
+      "work": "formalize Mordell-Weil bridge",
+      "source": {
+        "repository": "ShantiDraconis/M-Core",
+        "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+        "path": "atk-kernel/ATK/LigacaoBSD.lean",
+        "blob": "483dcaa51021440a2631c42bfe4065806bc8a99e",
+        "lines": [
+          89,
+          90
+        ],
+        "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/LigacaoBSD.lean#L89-L90",
+        "declaration": "MordellWeil"
+      },
+      "parameter": "historical bridge",
+      "terminal_newly_certified": false
+    },
+    {
+      "id": "bsdB6",
+      "type": "BSD.ponteB6 ATK.BSDRefinada.modeloCompleto",
+      "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+      "work": "formalize rank <= 1 bridge",
+      "source": {
+        "repository": "ShantiDraconis/M-Core",
+        "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+        "path": "atk-kernel/ATK/Conditional/BSD.lean",
+        "blob": "16ef2aa8c7d6a807f9d710b63aecb1d82ee58d1c",
+        "lines": [
+          46,
+          47
+        ],
+        "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Conditional/BSD.lean#L46-L47",
+        "declaration": "GrossZagierKolyvagin"
+      },
+      "parameter": "rank <=1 correspondence",
+      "terminal_newly_certified": false
+    },
+    {
+      "id": "bsdO6",
+      "type": "BSD.produtorO6 ATK.BSDRefinada.modeloCompleto",
+      "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+      "work": "prove higher rank equality",
+      "source": {
+        "repository": "ShantiDraconis/M-Core",
+        "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+        "path": "atk-kernel/ATK/Conditional/BSD.lean",
+        "blob": "16ef2aa8c7d6a807f9d710b63aecb1d82ee58d1c",
+        "lines": [
+          50,
+          51
+        ],
+        "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Conditional/BSD.lean#L50-L51",
+        "declaration": "RankOpen"
+      },
+      "parameter": "analytic rank minus algebraic rank",
+      "terminal_newly_certified": false
+    },
+    {
+      "id": "bsdO7",
+      "type": "BSD.produtorO7 ATK.BSDRefinada.modeloCompleto",
+      "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+      "work": "prove refined formula",
+      "source": {
+        "repository": "ShantiDraconis/M-Core",
+        "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+        "path": "atk-kernel/ATK/Conditional/BSD.lean",
+        "blob": "16ef2aa8c7d6a807f9d710b63aecb1d82ee58d1c",
+        "lines": [
+          54,
+          55
+        ],
+        "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Conditional/BSD.lean#L54-L55",
+        "declaration": "RefinedOpen"
+      },
+      "parameter": "leading coefficient minus arithmetic product",
+      "terminal_newly_certified": false
+    },
+    {
+      "id": "hodgeB5",
+      "type": "Hodge.ponteB5 H",
+      "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+      "work": "prove known cases in faithful model",
+      "source": {
+        "repository": "ShantiDraconis/M-Core",
+        "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+        "path": "atk-kernel/ATK/Conditional/Hodge.lean",
+        "blob": "f26c3869bf176a917901f6718a01cb6512016e25",
+        "lines": [
+          41,
+          43
+        ],
+        "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Conditional/Hodge.lean#L41-L43",
+        "declaration": "KnownCases"
+      },
+      "parameter": "known-case cycle map",
+      "terminal_newly_certified": false
+    },
+    {
+      "id": "hodgeO5",
+      "type": "Hodge.produtorO5 H",
+      "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+      "work": "prove middle codimension",
+      "source": {
+        "repository": "ShantiDraconis/M-Core",
+        "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+        "path": "atk-kernel/ATK/Conditional/Hodge.lean",
+        "blob": "f26c3869bf176a917901f6718a01cb6512016e25",
+        "lines": [
+          46,
+          48
+        ],
+        "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Conditional/Hodge.lean#L46-L48",
+        "declaration": "MiddleCodimension"
+      },
+      "parameter": "rational cycle quotient class",
+      "terminal_newly_certified": false
+    },
+    {
+      "id": "ymB7",
+      "type": "YM.ponteB7 Y",
+      "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+      "work": "formalize reconstruction",
+      "source": {
+        "repository": "ShantiDraconis/M-Core",
+        "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+        "path": "atk-kernel/ATK/Conditional/YangMills.lean",
+        "blob": "6382f995174e47099c67adcd182d91c37fdbe898",
+        "lines": [
+          47,
+          49
+        ],
+        "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Conditional/YangMills.lean#L47-L49",
+        "declaration": "OSReconstruction"
+      },
+      "parameter": "OS reconstruction map",
+      "terminal_newly_certified": false
+    },
+    {
+      "id": "ymO8",
+      "type": "YM.produtorO8 Y",
+      "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+      "work": "construct 4D theory with exponential clustering",
+      "source": {
+        "repository": "ShantiDraconis/M-Core",
+        "commit": "33002a01748e476b3db07869dbb1a2ec1825b077",
+        "path": "atk-kernel/ATK/Conditional/YangMills.lean",
+        "blob": "6382f995174e47099c67adcd182d91c37fdbe898",
+        "lines": [
+          52,
+          53
+        ],
+        "url": "https://github.com/ShantiDraconis/M-Core/blob/33002a01748e476b3db07869dbb1a2ec1825b077/atk-kernel/ATK/Conditional/YangMills.lean#L52-L53",
+        "declaration": "ConstructiveYM4D"
+      },
+      "parameter": "positive spectral gap",
+      "terminal_newly_certified": false
+    }
+  ],
+  "sources": [
+    "asymptotic-universal-closure.md",
+    "classical-logarithmic-order.md",
+    "../../ATK/ClassicalLogOrder.lean"
+  ],
+  "deployment_changed": false
+}
