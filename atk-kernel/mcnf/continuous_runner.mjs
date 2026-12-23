@@ -77,6 +77,10 @@ while(true){
  atualizarMemoria(output,verificacao,cycle);
  const status=verify?'WORKER_RESULTS_KERNEL_CHECKED':'WORKER_RESULTS_UNVERIFIED';
  save('runtime.json',{cycle,status,jobs:n,offset,queued:eligible.length,result,verificacao,certificate_issued:false});
+ // Motivo de cada worker_failed no log (sem segredos): fim do stderr do executor, com chaves mascaradas.
+ const mascara=t=>String(t||'').replace(/sk-ant-[A-Za-z0-9_-]+/g,'sk-ant-***').replace(/(x-api-key|authorization|bearer)\s*[:=]?\s*\S+/gi,'$1 ***');
+ for(const r of result.results.filter(r=>r.state==='worker_failed'))
+  console.log('SHANTI_AGENTES_FALHA '+JSON.stringify({cycle,job:r.id,exit:r.exit,signal:r.signal||null,error:r.error||null,stderr:mascara(r.stderr).trim().split('\n').slice(0,3).join(' | ').slice(0,600)}));
  console.log('SHANTI_AGENTES_CICLO '+JSON.stringify({cycle,status,jobs:n,offset,queued:eligible.length,
   estados:result.results.reduce((a,r)=>(a[r.state]=(a[r.state]||0)+1,a),{}),delta:result.delta,verificacao:verificacao&&(verificacao.resumo||verificacao)}));
  }catch(e){save('runtime.json',{cycle,status:'ERROR',error:String(e),certificate_issued:false});console.error(e);process.exit(1);}
