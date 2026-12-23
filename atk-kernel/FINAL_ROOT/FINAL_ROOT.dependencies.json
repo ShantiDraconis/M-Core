@@ -1,6 +1,6 @@
 {
   "schema": "mcore.final-root.dependencies.v2",
-  "commit_fontes": "381e4f5a70e9dbbe24a6d8399face77bf55d06c3",
+  "commit_fontes": "e0158e9426b8c4417a347e77833473fcfb96a380",
   "cadeia": [
     {
       "de": "G.exato",
@@ -368,6 +368,11 @@
       "tipo": "depende"
     },
     {
+      "de": "Beal.c.kummer",
+      "para": "Beal.c.kummer_lado",
+      "tipo": "depende"
+    },
+    {
       "de": "w_RH.F1.1",
       "para": "w_RH.F1",
       "tipo": "depende"
@@ -676,6 +681,9 @@
     "RH.c.zero_vezes_infinito": [],
     "RH.c.quebra": [],
     "RH.c.pi01": [],
+    "RH.c.dinf_incond": [],
+    "RH.c.entradas_incond": [],
+    "RH.c.bd_incond": [],
     "RH.r.rh2_sem_genero": [],
     "RH.r.rh4_finito": [],
     "RH.r.cd3_insuficiente": [
@@ -748,6 +756,9 @@
     "BSD.c.full": [],
     "BSD.c.E32": [],
     "BSD.c.tamagawa": [],
+    "BSD.c.mordell_weil": [],
+    "BSD.c.mordell_weil_q": [],
+    "BSD.c.hasse_weil_mod": [],
     "w_Hodge": [
       "Hodge.0",
       "Hodge.C",
@@ -779,6 +790,13 @@
     "Beal.c.residual": [],
     "Beal.c.pi01": [],
     "Beal.c.falso_certificado": [],
+    "Beal.ext.FLT": [],
+    "Beal.c.frey_mw": [],
+    "Beal.c.kummer_lado": [],
+    "Beal.c.irregular_37": [],
+    "Beal.c.kummer": [
+      "Beal.c.kummer_lado"
+    ],
     "w_RH.F1": [],
     "w_RH.F1.1": [
       "w_RH.F1"
@@ -1000,6 +1018,9 @@
     "RH.c.zero_vezes_infinito": [],
     "RH.c.quebra": [],
     "RH.c.pi01": [],
+    "RH.c.dinf_incond": [],
+    "RH.c.entradas_incond": [],
+    "RH.c.bd_incond": [],
     "RH.r.rh2_sem_genero": [],
     "RH.r.rh4_finito": [],
     "RH.r.cd3_insuficiente": [
@@ -1068,6 +1089,9 @@
     "BSD.c.full": [],
     "BSD.c.E32": [],
     "BSD.c.tamagawa": [],
+    "BSD.c.mordell_weil": [],
+    "BSD.c.mordell_weil_q": [],
+    "BSD.c.hasse_weil_mod": [],
     "w_Hodge": [
       "Hodge.0",
       "Hodge.C"
@@ -1096,6 +1120,11 @@
     "Beal.c.residual": [],
     "Beal.c.pi01": [],
     "Beal.c.falso_certificado": [],
+    "Beal.ext.FLT": [],
+    "Beal.c.frey_mw": [],
+    "Beal.c.kummer_lado": [],
+    "Beal.c.irregular_37": [],
+    "Beal.c.kummer": [],
     "w_RH.F1": [],
     "w_RH.F1.1": [],
     "w_RH.F2": [],
@@ -1703,6 +1732,21 @@
     "ATK.LogicaClassica.RH_Pi01": [
       "ATK.LogicaClassica.Pi01"
     ],
+    "ATK.Incondicionais.DInfinito.rh_iff_dInf_eq_zero": [
+      "ATK.DInfinito.dInf"
+    ],
+    "ATK.ZeroClasses.LittlewoodMu.necessidadeRH": [
+      "ATK.FechamentoO1.NecessidadeRH"
+    ],
+    "ATK.Incondicionais.FechamentoO1.entradas_iff_rh": [
+      "ATK.NecessidadeBD.EntradasNecessidade"
+    ],
+    "ATK.Incondicionais.RHConvergence.rh_iff_limit_zero_of_criterion": [
+      "ATK.Riemann.bdDistSq"
+    ],
+    "ATK.NecessidadeRH.bdDistSq_iff_rh": [
+      "ATK.Riemann.bdDistSq"
+    ],
     "ATK.ElosFortalecidos.rh2_sem_genero_refutado": [
       "ATK.ToeplitzTN.toep"
     ],
@@ -2001,6 +2045,20 @@
       "ATK.BSDRefinada.tamagawa",
       "ATK.BSDRefinada.fatorTamagawa"
     ],
+    "ATK.MordellWeilGeral.mordellWeil": [
+      "ATK.LigacaoBSD.MordellWeil"
+    ],
+    "ATK.MordellWeilGeral.mordellWeilFraco": [
+      "ATK.BSDInvariantes.MordellWeilFraco"
+    ],
+    "ATK.MordellWeilGeral.mordellWeil_fg": [],
+    "ATK.IntegracaoFCBSDMW.mordellWeilQ": [
+      "ATK.FC.BSD.MordellWeilQ"
+    ],
+    "ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade": [
+      "ATK.LigacaoBSD.Modularidade",
+      "ATK.FC.HasseWeil.HasseWeilQ"
+    ],
     "ATK.EnunciadosOficiais.Hodge": [
       "ATK.HodgeOficial.ConstrucoesHodge",
       "ATK.HodgeOficial.ConstrucoesHodge",
@@ -2072,6 +2130,30 @@
       "ATK.Conditional.Beal.BealConjecture",
       "ATK.ObligationChains.caixaDec",
       "ATK.ObligationChains.instDecidableCaixaDec"
+    ],
+    "FermatLastTheorem": [],
+    "ATK.PonteFreyMW.equacao_frey_mw": [
+      "ATK.FreyBeal.frey"
+    ],
+    "ATK.PonteFreyMW.equacao_frey_beal_mw": [
+      "ATK.FreyBeal.freyBeal"
+    ],
+    "ATK.FreyBeal.frey_Δ": [
+      "ATK.FreyBeal.frey"
+    ],
+    "ATK.KummerBernoulli.ladoBernoulli_31": [
+      "ATK.KummerBernoulli.LadoBernoulli"
+    ],
+    "ATK.KummerBernoulli.ladoBernoulli_23": [
+      "ATK.KummerBernoulli.LadoBernoulli"
+    ],
+    "ATK.KummerBernoulli.ladoBernoulli_29": [
+      "ATK.KummerBernoulli.LadoBernoulli"
+    ],
+    "ATK.KummerBernoulli.irregular_37": [],
+    "ATK.KummerBernoulli.bealFor_mdc_kummer": [
+      "ATK.KummerBernoulli.CriterioKummer",
+      "ATK.BealPartial.BealFor"
     ],
     "ATK.SubelosRH.rh_iff_Z": [
       "ATK.SubelosRH.Z"
@@ -2177,101 +2259,6 @@
   },
   "auditoria_transitiva": "feita na elaboração de FINAL_ROOT.lean (#final_root_audit)",
   "pacote_23h31": {
-    "nodes": [
-      {
-        "id": "RH",
-        "target": "RiemannHypothesis",
-        "gap": "DN → 0; uniform logarithmic bound is sufficient",
-        "module": "ATK.QuantitativeClosure",
-        "state": "OPEN",
-        "terminal_certified": false
-      },
-      {
-        "id": "Beal",
-        "target": "ATK.Conditional.Beal.BealConjecture",
-        "gap": "primitive descent exclusion",
-        "module": "ATK.TerminalWitnesses",
-        "state": "OPEN",
-        "terminal_certified": false
-      },
-      {
-        "id": "NS",
-        "target": "ATK.ClosedMathReal.NSReal",
-        "gap": "global enstrophy bound",
-        "module": "ATK.NSCriterio",
-        "state": "OPEN",
-        "terminal_certified": false
-      },
-      {
-        "id": "PNP",
-        "target": "ATK.LigacaoPNP.PneNP",
-        "gap": "SAT not in P",
-        "module": "ATK.CookLevinNP",
-        "state": "OPEN",
-        "terminal_certified": false
-      },
-      {
-        "id": "BSD",
-        "target": "ATK.BSDRefinada.ClayBSDCompleto",
-        "gap": "rank and refined formula",
-        "module": "ATK.MordellWeilGeral",
-        "state": "OPEN",
-        "terminal_certified": false
-      },
-      {
-        "id": "Hodge",
-        "target": "ATK.Conditional.Hodge.HodgeConjecture H",
-        "gap": "cycle representation and model fidelity",
-        "module": "ATK.ClosedMathReal",
-        "state": "OPEN",
-        "terminal_certified": false
-      },
-      {
-        "id": "YM",
-        "target": "ATK.Conditional.YangMills.ClayYM Y",
-        "gap": "existence, mass gap and model fidelity",
-        "module": "ATK.ClosedMathReal",
-        "state": "OPEN",
-        "terminal_certified": false
-      }
-    ],
-    "edges": [
-      {
-        "from": "ATK.QuantitativeClosure",
-        "to": "RH",
-        "kind": "support_not_proof"
-      },
-      {
-        "from": "ATK.TerminalWitnesses",
-        "to": "Beal",
-        "kind": "support_not_proof"
-      },
-      {
-        "from": "ATK.NSCriterio",
-        "to": "NS",
-        "kind": "support_not_proof"
-      },
-      {
-        "from": "ATK.CookLevinNP",
-        "to": "PNP",
-        "kind": "support_not_proof"
-      },
-      {
-        "from": "ATK.MordellWeilGeral",
-        "to": "BSD",
-        "kind": "support_not_proof"
-      },
-      {
-        "from": "ATK.ClosedMathReal",
-        "to": "Hodge",
-        "kind": "support_not_proof"
-      },
-      {
-        "from": "ATK.ClosedMathReal",
-        "to": "YM",
-        "kind": "support_not_proof"
-      }
-    ],
-    "transitive_audit": "PENDING"
+    "ausente_em": "2fc4bca5"
   }
 }

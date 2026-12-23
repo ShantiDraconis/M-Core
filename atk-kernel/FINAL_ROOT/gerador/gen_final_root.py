@@ -37,7 +37,8 @@ NOME_PROBLEMA = {"GLOBAL": "Núcleo terminal", "RH": "Hipótese de Riemann", "PN
                  "NS": "Navier–Stokes", "YM": "Yang–Mills", "BSD": "Birch–Swinnerton-Dyer",
                  "Hodge": "Conjectura de Hodge", "Beal": "Conjectura de Beal"}
 ESTADOS = ["OPEN_MATH", "PARAMETER_UNRESOLVED", "WITNESS_REQUIRED", "PROOF_REQUIRED",
-           "VERIFICATION_REQUIRED", "REFUTED", "VERIFIED", "CLOSED_MATH", "CONVERGING", "CLOSED_FDE"]
+           "VERIFICATION_REQUIRED", "REFUTED", "VERIFIED", "CLOSED_MATH", "CONVERGING", "CLOSED_FDE",
+           "VERIFIED_EXTERNAL"]
 FECHA = {"VERIFIED", "CLOSED_MATH", "REFUTED", "CLOSED_FDE"}
 PRE_EXISTENTES = ["FINAL_ROOT.json", "FINAL_ROOT.axioms.json", "FINAL_ROOT.certificate.json",
                   "FINAL_ROOT.dependencies.json", "FINAL_ROOT.witnesses.json", "FINAL_ROOT.provenance.json"]
@@ -430,7 +431,8 @@ def gen_certificate(ex, decls, elos, commit):
 
 COR = {"CLOSED_MATH": "palegreen", "VERIFIED": "lightblue", "REFUTED": "lightpink", "CLOSED_FDE": "khaki",
        "PROOF_REQUIRED": "orange", "OPEN_MATH": "tomato", "WITNESS_REQUIRED": "gold",
-       "PARAMETER_UNRESOLVED": "plum", "VERIFICATION_REQUIRED": "lightgray", "CONVERGING": "wheat"}
+       "PARAMETER_UNRESOLVED": "plum", "VERIFICATION_REQUIRED": "lightgray", "CONVERGING": "wheat",
+       "VERIFIED_EXTERNAL": "lightcyan"}
 
 
 def gen_dot(ex, decls, elos):
@@ -1095,6 +1097,48 @@ def estado_no_registro(nome):
     return {"elo_registro": "fora do registro", "estado_registro": "OPEN_MATH (não classificada no registro)"}
 
 
+def situacao_classes(teorema):
+    p = PKG / "FINAL_ROOT.classes.json"
+    if not p.exists():
+        return "não classificada"
+    for e in json.loads(p.read_text(encoding="utf-8"))["elos"]:
+        if e["teorema"] == teorema:
+            return e["situacao"]
+    return "não classificada"
+
+
+def classe_da_hipotese(h):
+    """Classe e estado vindos de FINAL_ROOT.classes.json (gerado pelo próprio Lean), se existir."""
+    p = PKG / "FINAL_ROOT.classes.json"
+    if not p.exists():
+        return {"classe": "não classificada", "estado_classe": "OPEN_MATH", "reducao": "—"}
+    cl = json.loads(p.read_text(encoding="utf-8"))
+    achados = [v for k, v in cl["hipoteses"].items() if v.get("cabeca") == h or k == h]
+    if not achados:
+        return {"classe": "PARAMETRO (premissa dependente de variável ligada)", "estado_classe": "NAO_APLICAVEL",
+                "reducao": "não é lacuna"}
+    v = achados[0]
+    return {"classe": str(v["classe"]), "estado_classe": v["estado"], "reducao": v["reducao"]}
+
+
+def cmd_auditoria_classes():
+    """Acrescenta à auditoria existente a classe de cada hipótese e a situação de cada elo condicional
+    (de FINAL_ROOT.classes.json), sem refazer a auditoria (preserva origem por git blame)."""
+    p = PKG / "FINAL_ROOT.auditoria.json"
+    aud = json.loads(p.read_text(encoding="utf-8"))
+    for h, v in aud["hipoteses_que_faltam"].items():
+        v.update(classe_da_hipotese(h))
+    for e in aud["elos"]:
+        e["situacao_classes"] = situacao_classes(e["teorema"]) if e["veredito"] == "PASS_CONDICIONAL" else "—"
+    cl = json.loads((PKG / "FINAL_ROOT.classes.json").read_text(encoding="utf-8"))
+    aud["classes"] = {"fonte": "FINAL_ROOT.classes.json", "contagem": cl["contagem"]}
+    if "classe e situação" not in aud["metodo"]:
+        aud["metodo"] += "; classe e situação de cada hipótese de FINAL_ROOT.classes.json (scripts/ClassesHipoteses.lean)"
+    assert_sem_null(aud)
+    dump("FINAL_ROOT.auditoria.json", aud)
+    print("auditoria-classes ok:", cl["contagem"])
+
+
 def cmd_auditoria():
     fontes = sorted((REPO / "registro").glob("ELOS_INVENTARIO_*.json"))
     inv = json.loads(fontes[-1].read_text(encoding="utf-8"))
@@ -1124,7 +1168,8 @@ def cmd_auditoria():
             veredito, motivo = "PASS_CONDICIONAL", "kernel aceita; fecha só com as hipóteses listadas"
         arq = "atk-kernel/" + e["modulo"].replace(".", "/") + ".lean"
         org = git_origem(arq, a.get("linha", 0)) if a["existe"] else {"commit": "", "pr": "", "data": ""}
-        elos.append(dict(e, veredito=veredito, motivo=motivo, enunciado=a.get("enunciado", ""),
+        situ = situacao_classes(e["teorema"]) if veredito == "PASS_CONDICIONAL" else "—"
+        elos.append(dict(e, veredito=veredito, motivo=motivo, situacao_classes=situ, enunciado=a.get("enunciado", ""),
                          axiomas=a.get("axiomas", []), hipoteses_prop=a.get("hipoteses_prop", []),
                          parametro_que_falta=e["hipoteses"], arquivo=arq, linha=a.get("linha", 0),
                          url=f"{REPO_URL}/blob/{commit}/{arq}#L{a.get('linha', 0)}",
@@ -1143,12 +1188,13 @@ def cmd_auditoria():
                 alvo_.setdefault(h, []).append(e["teorema"])
     out = {"schema": "mcore.final-root.auditoria.v1", "fonte": f"registro/{fontes[-1].name}",
            "sha256_fonte": sha256(fontes[-1]), "commit_fontes": commit, "lean": toolchain(), "mathlib": mathlib_rev(),
-           "metodo": "lake env lean sobre o build atual: existência, Lean.collectAxioms transitivo, hipóteses Prop do enunciado",
+           "metodo": "lake env lean sobre o build atual: existência, Lean.collectAxioms transitivo, hipóteses Prop do enunciado; classe e situação de cada hipótese de FINAL_ROOT.classes.json (scripts/ClassesHipoteses.lean)",
            "criterio": {"PASS_INCONDICIONAL": "existe, só axiomas padrão, sem hipótese aberta (fecha o elo no kernel)",
                         "PASS_CONDICIONAL": "existe, só axiomas padrão, depende das hipóteses listadas (parâmetro que falta)",
                         "FAIL": "ausente no build ou com axioma fora do padrão"},
            "contagem": cont,
-           "hipoteses_que_faltam": {h: dict({"usada_por": sorted(v), "quantidade": len(v)}, **estado_no_registro(h))
+           "hipoteses_que_faltam": {h: dict({"usada_por": sorted(v), "quantidade": len(v)}, **estado_no_registro(h),
+                                            **classe_da_hipotese(h))
                                     for h, v in sorted(hip.items(), key=lambda kv: -len(kv[1]))},
            "condicoes_de_parametro": {h: len(v) for h, v in sorted(cond.items(), key=lambda kv: -len(kv[1]))},
            "nota": "hipoteses_que_faltam: enunciados do ATK/MCore (ou RiemannHypothesis, FermatLastTheorem) que um elo condicional recebe como hipótese; condicoes_de_parametro: cabeças de hipóteses genéricas (desigualdades, igualdades, pertinência) que fazem parte do enunciado e não são lacunas",
@@ -1158,6 +1204,143 @@ def cmd_auditoria():
     for f in (entrada, saida, script):
         f.unlink()
     print("auditoria ok:", cont)
+
+
+
+# ---------------------------------------------------------------- classes das hipóteses dos elos condicionais
+
+# Premissa fechada que é o próprio enunciado de uma obrigação: o elo é a implicação a partir dela
+# (direção), não uma hipótese que falta.
+OBRIGACOES_DIRECAO = {"RiemannHypothesis", "Not", "ATK.Conditional.Beal.BealConjecture",
+                      "ATK.LigacaoBSD.ClayBSD", "ATK.LigacaoPNP.PneNP"}
+
+# Classe de cada hipótese fechada, pela constante de cabeça. Classe 1 é decidida pelo próprio Lean
+# (teorema com o mesmo enunciado e só axiomas padrão); esta tabela só cobre as classes 2 e 3.
+CLASSE_MANUAL = {
+    "ATK.LigacaoBSD.Modularidade": (2, "PROOF_REQUIRED", "Wiles; Taylor–Wiles; Breuil–Conrad–Diamond–Taylor (2001): modularidade dá a continuação inteira de L(E,s)", "raiz: implica ATK.FC.HasseWeil.HasseWeilQ (ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade)"),
+    "ATK.FC.HasseWeil.HasseWeilQ": (2, "PROOF_REQUIRED", "consequência da modularidade (BCDT 2001)", "reduzida a ATK.LigacaoBSD.Modularidade (ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade)"),
+    "ATK.FC.HasseWeil.HasMeromorphicContinuation": (2, "PROOF_REQUIRED", "consequência da modularidade (BCDT 2001)", "segue de HasseWeilQ (HasAnalyticContinuation.hasMeromorphicContinuation)"),
+    "ATK.LigacaoBSD.Continuacao": (2, "PROOF_REQUIRED", "consequência da modularidade (BCDT 2001)", "caso de uma curva de ATK.LigacaoBSD.Modularidade"),
+    "ATK.LigacaoBSD.MordellWeil": (2, "PROOF_REQUIRED", "Mordell (1922), Weil (1929)", "reduzida a MordellWeilFraco (ATK.BSDInvariantes.mordellWeil_of_fraco: descida + altura da Mathlib)"),
+    "ATK.FC.BSD.MordellWeilQ": (2, "PROOF_REQUIRED", "Mordell (1922), Weil (1929)", "reduzida a MordellWeilFraco (ATK.IntegracaoFCBSDMW.mordellWeilQ)"),
+    "ATK.BSDInvariantes.MordellWeilFraco": (2, "PROOF_REQUIRED", "Mordell–Weil fraco (Silverman, AEC VIII.1, X.1)", "provada no kernel: ATK.MordellWeilGeral.mordellWeilFraco (classe 1 quando o build a contém)"),
+    "ATK.Conditional.BSD.GrossZagierKolyvagin": (2, "PROOF_REQUIRED", "Gross–Zagier (1986), Kolyvagin (1990): posto analítico ≤ 1", "—"),
+    "FermatLastTheorem": (2, "VERIFIED_EXTERNAL", "Wiles (1995), Taylor–Wiles (1995); formalização completa da Anthropic (anthropics/fermats-last-theorem 6e837e7, Mathlib v4.33.0) ligada em atk-fermat, nunca compilada neste repositório (registro/EXECUCOES_EXTERNAS_20261223.json)", "provado no kernel para 3 ≤ n ≤ 22 e todo primo regular (ATK.FermatRegular); para 23, 29, 31 falta só o critério de Kummer (ATK.KummerBernoulli); 37 é irregular (irregular_37); ponte única com Mordell–Weil: curva de Frey (ATK.PonteFreyMW.equacao_frey_mw)"),
+    "ATK.BealDarmonMerel.DarmonMerel": (2, "PROOF_REQUIRED", "Darmon–Merel (1997), Poonen (1998)", "—"),
+    "ATK.FechamentoO1.RiemannVonMangoldt": (2, "PROOF_REQUIRED", "von Mangoldt (1905)", "—"),
+    "ATK.FechamentoO1.HadamardXi": (2, "PROOF_REQUIRED", "Hadamard (1893)", "—"),
+    "ATK.FechamentoO1.LittlewoodSobRH": (2, "PROOF_REQUIRED", "Littlewood (1912); Titchmarsh §14.2", "—"),
+    "ATK.FechamentoO1.NecessidadeRH": (2, "PROOF_REQUIRED", "Báez-Duarte (2003), Burnol (2002): RH ⇒ d_N → 0", "estrutura de quatro peças publicadas (rvm, hadamard, littlewood, dedução)"),
+    "ATK.ZeroClasses.PontesRH.PonteDeBruijnNewman": (2, "PROOF_REQUIRED", "de Bruijn (1950), Newman (1976)", "—"),
+    "ATK.ZeroClasses.PontesRH.PonteRodgersTao": (2, "PROOF_REQUIRED", "Rodgers–Tao (2020): Λ ≥ 0", "—"),
+    "ATK.ZeroClasses.Lagarias.RecLagarias": (2, "PROOF_REQUIRED", "Lagarias (2007), via o produto de Hadamard de ξ", "—"),
+    "ATK.ZeroClasses.Lagarias.RecMonotonia": (2, "PROOF_REQUIRED", "Sondow–Dumitrescu (2010)", "—"),
+    "ATK.DBN.S": (2, "PROOF_REQUIRED", "de Bruijn (1950), Newman (1976): o conjunto dos t com H_t de zeros reais é não vazio, limitado inferiormente, fechado e para cima", "—"),
+    "Iff": (2, "PROOF_REQUIRED", "critério publicado tomado como hipótese (ex.: Báez-Duarte 2003) ou equivalência testada", "ver enunciado"),
+    "ATK.QuasiRiemann.QuasiRH": (2, "PROOF_REQUIRED", "OpenAI (2026), openai/math 1581d4c: provada em Lean e certificada no CI do M-Core (atk-kernel/externo, execução 38735388197) na Mathlib d13f23b; prova externa, texto sem revisão por pares", "não importável no build do kernel (Mathlib 56a0058) sem porte; ver registro/EXECUCOES_EXTERNAS_20261223.json; versão interna incondicional: θ = 1 (ATK.QuasiRiemann.zeroLivre_um)"),
+    "ATK.QuasiRiemann.ZeroLivreAcima": (3, "OPEN_MATH", "região sem zeros Re s > θ: θ ≥ 7/8 pela prova externa da OpenAI; θ < 7/8 aberto", "versão interna incondicional: θ = 1 (ATK.QuasiRiemann.zeroLivre_um)"),
+    "ATK.ZeroClasses.BDTheta.PisoPonderado": (3, "OPEN_MATH", "questão aberta Q2(iii)", "—"),
+    "ATK.Conditional.BSD.RankOpen": (3, "OPEN_MATH", "BSD para posto analítico ≥ 2 (parte da obrigação O7)", "—"),
+    "ATK.Conditional.BSD.RefinedOpen": (3, "OPEN_MATH", "fórmula refinada de BSD (parte da obrigação O7)", "—"),
+    "ATK.ConcreteTerminalCertificate.ConcreteFive": (3, "OPEN_MATH", "conjunção de cinco obrigações", "—"),
+    "ATK.ZeroClasses.Forcar.Hext": (3, "OPEN_MATH", "testemunha de refutação (zeros fora da reta em alturas ilimitadas): implica ¬RH", "não removível por prova salvo se RH for falsa"),
+    "ATK.ErrosAnaliticos.Mplus": (3, "OPEN_MATH", "contrafactual: a premissa é uma equivalência candidata; o teorema mostra que ela implicaria ¬RH (critério de refutação da afirmação, não lacuna)", "—"),
+    "0 ≤ ATK.DBN.Lambda": (2, "PROOF_REQUIRED", "Rodgers–Tao (2020): Λ ≥ 0", "mesmo conteúdo de ATK.ZeroClasses.PontesRH.PonteRodgersTao"),
+    "ATK.ZeroClasses.Zeta.ForaCritico": (3, "OPEN_MATH", "testemunha de refutação (zero fora da reta crítica): implica ¬RH", "não removível por prova salvo se RH for falsa"),
+    "⨅ N, ATK.Conditional.Riemann.DN N ≠ 0": (3, "OPEN_MATH", "lado de refutação: ínfimo de D_N positivo equivale a ¬RH", "não removível por prova salvo se RH for falsa"),
+    "ATK.NecessidadeBD.EntradasNecessidade": (2, "PROOF_REQUIRED", "Báez-Duarte (2003): entradas da necessidade", "—"),
+}
+
+
+def classe_de(premissa, cab):
+    if cab in OBRIGACOES_DIRECAO:
+        return {"classe": "DIRECAO", "estado": "NAO_APLICAVEL",
+                "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+                "reducao": "—"}
+    genericas = {"Iff", "ATK.DBN.S"}
+    for rodada in (False, True):
+        for chave, (c, est, just, red) in CLASSE_MANUAL.items():
+            if (chave in genericas) != rodada:
+                continue
+            if cab == chave or chave in premissa:
+                return {"classe": c, "estado": est, "justificativa": just, "reducao": red}
+    return {"classe": 3, "estado": "OPEN_MATH", "justificativa": "hipótese do ATK sem prova no kernel e sem teorema publicado identificado", "reducao": "—"}
+
+
+def cmd_classes():
+    aud = json.loads((PKG / "FINAL_ROOT.auditoria.json").read_text(encoding="utf-8"))
+    cond = [e for e in aud["elos"] if e["veredito"] == "PASS_CONDICIONAL"]
+    # ambiente inteiro (ATK + ATKExtra): a prova de uma hipótese pode estar em qualquer módulo compilado
+    mods = ["ATK", "ATKExtra"]
+    entrada, saida = GER / "classes_nomes.txt", GER / "classes_saida.json"
+    entrada.write_text("\n".join(sorted({e["teorema"] for e in cond})) + "\n", encoding="utf-8")
+    script = GER / "classes_hipoteses.lean"
+    script.write_text("".join(f"import {m}\n" for m in mods) +
+                      (KERNEL / "scripts" / "ClassesHipoteses.lean").read_text(encoding="utf-8"), encoding="utf-8")
+    props = GER / "classes_props.txt"
+    abertos = []
+    if EXPORT.exists():
+        abertos = sorted({e["nome"] for e in json.loads(EXPORT.read_text(encoding="utf-8"))["elos"]
+                          if e["estado"] not in FECHA})
+    props.write_text("\n".join(abertos) + "\n", encoding="utf-8")
+    env = dict(os.environ, CLASSES_IN=str(entrada), CLASSES_OUT=str(saida), CLASSES_PROPS=str(props))
+    r = sh(f"lake env lean {script}", env=env, check=False)
+    if r.returncode != 0:
+        sys.stderr.write(r.stdout[-3000:] + r.stderr[-3000:])
+        raise SystemExit("classes falhou")
+    bruto = json.loads(saida.read_text(encoding="utf-8"))
+    res = {x["teorema"]: x for x in bruto["elos"]}
+    registro_provados = [x for x in bruto["registro"] if x["provas_no_kernel"]]
+    elos, hips = [], {}
+    for e in cond:
+        x = res[e["teorema"]]
+        prem = []
+        for p_ in x.get("premissas", []):
+            if p_["tipo"] == "parametro":
+                prem.append(dict(p_, classe="PARAMETRO"))
+                continue
+            if p_["provas_no_kernel"]:
+                info = {"classe": 1, "estado": "CLOSED_MATH", "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+                        "reducao": "composição: " + ", ".join(p_["provas_no_kernel"])}
+            else:
+                info = classe_de(p_["premissa"], p_["cabeca"])
+            prem.append(dict(p_, **info))
+            if info["classe"] != "DIRECAO":
+                h = hips.setdefault(p_["premissa"], dict(info, cabeca=p_["cabeca"], usada_por=[]))
+                h["usada_por"].append(e["teorema"])
+        reais = [p_ for p_ in prem if p_["classe"] not in ("PARAMETRO", "DIRECAO")]
+        if not reais:
+            situ = "INCONDICIONAL_NO_KERNEL"
+            motivo = "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)"
+        else:
+            pior = max(p_["classe"] for p_ in reais)
+            situ = {1: "CLASSE_1", 2: "CLASSE_2", 3: "CLASSE_3"}[pior]
+            motivo = "pior hipótese real: classe " + str(pior)
+            if pior == 2 and all(p_["classe"] == 1 or p_["estado"] == "VERIFIED_EXTERNAL" for p_ in reais):
+                situ = "FECHA_DADO_CERTIFICADO_EXTERNO"
+                motivo = "única hipótese real restante tem certificado externo (VERIFIED_EXTERNAL); não fecha no kernel"
+        comp = (x.get("composicao") or [{}])[0] if x.get("composicao") else {}
+        elos.append({"teorema": e["teorema"], "alvo": e["alvo"], "modulo": e["modulo"], "situacao": situ,
+                     "motivo": motivo, "premissas": prem, "composicao": comp})
+    cont = {}
+    for e in elos:
+        cont[e["situacao"]] = cont.get(e["situacao"], 0) + 1
+    out = {"schema": "mcore.final-root.classes.v1", "fonte": "FINAL_ROOT.auditoria.json",
+           "commit_fontes": base_commit(), "lean": toolchain(), "mathlib": mathlib_rev(),
+           "metodo": "scripts/ClassesHipoteses.lean: forallTelescopeReducing; premissa que menciona variável ligada antes dela = PARAMETRO; premissa fechada = hipótese real; classe 1 se o ambiente tem teorema com o mesmo enunciado (isDefEq redutível) e só axiomas padrão",
+           "classes": {"CLASSE_1": "hipótese já provada no kernel: o elo fica incondicional por composição",
+                       "CLASSE_2": "teorema publicado não formalizado: PROOF_REQUIRED",
+                       "CLASSE_3": "hipótese aberta ou equivalente a uma obrigação: OPEN_MATH (não removível sem resolver)",
+                       "INCONDICIONAL_NO_KERNEL": "nenhuma hipótese real: as premissas são condições de parâmetro do enunciado ou a obrigação (direção do elo)"},
+           "contagem": cont, "total": len(elos),
+           "hipoteses": {k: v for k, v in sorted(hips.items(), key=lambda kv: (str(kv[1]["classe"]), -len(kv[1]["usada_por"])))},
+           "registro_ja_provado": registro_provados,
+           "elos": elos}
+    assert_sem_null(out)
+    dump("FINAL_ROOT.classes.json", out)
+    for f in (entrada, saida, script, props):
+        f.unlink()
+    print("classes ok:", cont, "registro já provado:", len(registro_provados))
 
 
 # ---------------------------------------------------------------- artigo de submissão
@@ -1246,13 +1429,64 @@ def cmd_artigo():
         A.append(r"\bottomrule\end{tabular}\caption{Auditoria do inventário automático de elos (" + tex_esc(aud["fonte"]) + r") contra o build atual.}\end{table}")
         A.append(tex_esc("Hipóteses que faltam aos elos condicionais (enunciados do ATK ou abertos na Mathlib), com o número de teoremas do inventário que dependem de cada uma. Hipóteses genéricas de parâmetro (desigualdades, igualdades, pertinência) fazem parte dos enunciados e não são lacunas; aparecem só no JSON."))
         A.append(tex_esc("Quando a hipótese é um elo do registro já fechado (por exemplo RH_Edrei, CLOSED_MATH), o teorema condicional é descarregado pela versão incondicional registrada."))
-        A.append(r"\begin{longtable}{p{11cm}r}\toprule hipótese & teoremas \\ \midrule" + "".join(
+        A.append(r"\begin{longtable}{p{7.4cm}p{1.6cm}p{3.6cm}r}\toprule hipótese & classe & estado & teoremas \\ \midrule" + "".join(
             r"\texttt{\small " + tex_esc(h) + "}" + (tex_esc(f" ({v['elo_registro']}: {v['estado_registro']})") if v["elo_registro"] != "fora do registro" else "")
-            + " & " + str(v["quantidade"]) + r" \\" for h, v in aud["hipoteses_que_faltam"].items()) + r"\bottomrule\end{longtable}")
+            + " & " + tex_esc(str(v.get("classe", "—"))[:14]) + " & " + tex_esc(v.get("estado_classe", "—")) + " & " + str(v["quantidade"]) + r" \\"
+            for h, v in aud["hipoteses_que_faltam"].items()) + r"\bottomrule\end{longtable}")
         falhas = [e for e in aud["elos"] if e["veredito"] == "FAIL"]
         if falhas:
             A.append(r"\paragraph{Falhas}\begin{itemize}" + "".join(r"\item \texttt{" + tex_esc(e["teorema"]) + "}: " + tex_esc(e["motivo"]) for e in falhas) + r"\end{itemize}")
     (ART / "auditoria.tex").write_text("\n".join(A) + "\n", encoding="utf-8")
+    # 4b. classes das hipóteses dos elos condicionais
+    C = []
+    cls_p = PKG / "FINAL_ROOT.classes.json"
+    if cls_p.exists():
+        cl = json.loads(cls_p.read_text(encoding="utf-8"))
+        C.append(tex_esc("Cada premissa Prop de cada elo condicional foi separada no próprio Lean (scripts/ClassesHipoteses.lean): "
+                         "premissa que menciona variável ligada antes dela é condição de parâmetro do enunciado; premissa fechada "
+                         "é hipótese real. Classe 1: já provada no kernel (o elo fica incondicional por composição); classe 2: "
+                         "teorema publicado não formalizado (PROOF_REQUIRED) ou certificado externo (VERIFIED_EXTERNAL, só "
+                         "FermatLastTheorem); classe 3: aberta ou equivalente a uma obrigação."))
+        C.append(r"\begin{table}[h]\centering\begin{tabular}{lr}\toprule situação & elos \\ \midrule " +
+                 " ".join(f"{tex_esc(k)} & {v} \\\\" for k, v in sorted(cl["contagem"].items())) +
+                 r"\bottomrule\end{tabular}\caption{Os " + str(cl["total"]) + r" elos condicionais da auditoria, por pior hipótese real.}\end{table}")
+        C.append(r"\begin{longtable}{p{4.6cm}p{1.1cm}p{2.6cm}p{6.2cm}}\toprule hipótese & classe & estado & justificativa; redução \\ \midrule\endhead")
+        for h, v in cl["hipoteses"].items():
+            C.append(r"\texttt{\small " + tex_esc(h[:120]) + "} & " + tex_esc(str(v["classe"])) + " & " + tex_esc(v["estado"]) +
+                     " & " + tex_esc(v["justificativa"] + "; " + v["reducao"]) + f" ({len(v['usada_por'])})" + r" \\")
+        C.append(r"\bottomrule\end{longtable}")
+        comp = [e for e in cl["elos"] if e.get("composicao")]
+        if cl.get("registro_ja_provado"):
+            C.append(r"\paragraph{Elos do registro já provados no ambiente}\begin{itemize}" + "".join(
+                r"\item \texttt{\small " + tex_esc(x["enunciado"]) + "}: " + tex_esc(", ".join(x["provas_no_kernel"]))
+                for x in cl["registro_ja_provado"]) + r"\end{itemize}")
+        if comp:
+            C.append(r"\paragraph{Composições}\begin{itemize}" + "".join(
+                r"\item \texttt{\small " + tex_esc(e["teorema"]) + "}: " +
+                tex_esc(("já existe como " + ", ".join(e["composicao"]["ja_existe_como"])) if e["composicao"]["ja_existe_como"]
+                        else (e["composicao"]["gerado"] + (" (gerado, axiomas: " + ", ".join(e["composicao"]["axiomas_gerado"]) + ")"
+                                                         if e["composicao"]["gerado_no_build"] else " (não gerado)")))
+                for e in comp) + r"\end{itemize}")
+    ext_p = sorted((REPO / "registro").glob("EXECUCOES_EXTERNAS_*.json"))
+    if ext_p:
+        ex_ = json.loads(ext_p[-1].read_text(encoding="utf-8"))
+        C.append(r"\paragraph{Pacotes externos}" + tex_esc(ex_["regra"]) + r"\begin{itemize}" + "".join(
+            r"\item " + tex_esc(f"{x['pacote']}: {x['estado']}; Lean {x['lean_do_pacote']}, Mathlib {x['mathlib_do_pacote'][:12]}; "
+                                 f"{len(x['execucoes_com_sucesso'])} execução(ões) com sucesso no CI. {x['prova_de']}.")
+            for x in ex_["pacotes"]) + r"\end{itemize}")
+    rot_p = sorted((REPO / "registro").glob("ROTAS_PROPRIAS_*.json"))
+    if rot_p:
+        ro = json.loads(rot_p[-1].read_text(encoding="utf-8"))
+        C.append(r"\paragraph{Rotas próprias e onde param}\begin{itemize}" + "".join(
+            r"\item " + tex_esc(f"{x['frente']} [{x['estado']}]: {x['rota']}. Para em: {x['onde_para']}") for x in ro["rotas"])
+            + r"\end{itemize}")
+    cert_p = sorted((REPO / "registro").glob("CERTIFICADO_MATHLIB_*.json"))
+    if cert_p:
+        ce = json.loads(cert_p[-1].read_text(encoding="utf-8"))
+        C.append(r"\paragraph{Certificado contra a Mathlib fixada}" + tex_esc(
+            f"Lean {ce['lean']}, Mathlib {ce['mathlib_commit']}, sha256 do lake-manifest {ce['sha256_lake_manifest'][:16]}…: "
+            f"{len(ce['declaracoes'])} declarações conferidas, todas com só os axiomas padrão: {ce['todas_ok']}."))
+    (ART / "classes.tex").write_text("\n".join(C) + "\n", encoding="utf-8")
     # 5. reprodução
     P = [r"\begin{itemize}",
          r"\item " + tex_esc(f"Repositório: https://github.com/ShantiDraconis/M-Core, commit das fontes {commit}."),
@@ -1294,6 +1528,10 @@ def main():
         cmd_artigo()
     elif c == "auditoria":
         cmd_auditoria()
+    elif c == "classes":
+        cmd_classes()
+    elif c == "auditoria-classes":
+        cmd_auditoria_classes()
     elif c == "modulos":
         cmd_modulos()
     elif c == "subelos":

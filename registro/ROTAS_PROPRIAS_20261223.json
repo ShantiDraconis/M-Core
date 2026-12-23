@@ -1,0 +1,50 @@
+{
+  "schema": "mcore.rotas-proprias.v1",
+  "data": "2026-12-23",
+  "pedido": "testar uma rota própria (matemática nova, sem a dos autores) para cada frente e registrar em que passo ela para, sem atrasar a rota que fecha",
+  "rotas": [
+    {
+      "frente": "FLT e Beal pela equação única Frey–Mordell–Weil",
+      "rota": "juntar a curva de Frey de uma solução com Mordell–Weil (já no kernel) e com a torção 2 completa, buscando um invariante de E(ℚ) que proíba a curva",
+      "provado_no_kernel": [
+        "ATK.PonteFreyMW.equacao_frey_mw",
+        "ATK.PonteFreyMW.equacao_frey_beal_mw",
+        "ATK.PonteFreyMW.dois_torsao_completa"
+      ],
+      "onde_para": "E(ℚ) finitamente gerado e (ℤ/2)² ⊆ E(ℚ) valem para toda curva y² = x(x − A)(x + B) com A, B, A + B ≠ 0; nenhum invariante que só use E(ℚ) (posto, torção, descida) distingue as curvas de Frey, então a rota não produz contradição. O passo que falta usa a representação de Galois E[p] (descida de nível de Ribet) e a modularidade semiestável (Wiles–Taylor); nenhum dos dois está na Mathlib. No residual de Beal (mdc ≤ 2) nem a descida de nível se aplica.",
+      "estado": "PROOF_REQUIRED (FermatLastTheorem: VERIFIED_EXTERNAL, certificado da Anthropic)"
+    },
+    {
+      "frente": "regularidade de 23, 29, 31 (FLT p ∣ mdc em Beal)",
+      "rota": "trocar o número de classes de ℚ(ζₚ) (cota de Minkowski da ordem de 10⁷, inviável no kernel) pelo critério de Kummer com números de Bernoulli calculados no kernel",
+      "provado_no_kernel": [
+        "ATK.KummerBernoulli.ladoBernoulli_23",
+        "ATK.KummerBernoulli.ladoBernoulli_29",
+        "ATK.KummerBernoulli.ladoBernoulli_31",
+        "ATK.KummerBernoulli.irregular_37",
+        "ATK.KummerBernoulli.bealFor_mdc_kummer"
+      ],
+      "onde_para": "CriterioKummer p (lado Bernoulli ⇒ p ∤ h(ℚ(ζₚ))): exige a fórmula analítica do número de classes para h⁻ (ou Stickelberger/Herbrand), fora da Mathlib",
+      "estado": "PROOF_REQUIRED"
+    },
+    {
+      "frente": "Mordell–Weil",
+      "rota": "nenhuma rota nova necessária: Mordell–Weil para toda curva elíptica sobre ℚ já está no kernel (ATK.MordellWeilGeral, descida de Galois + 2-descida sobre o corpo de decomposição + alturas da Mathlib)",
+      "provado_no_kernel": [
+        "ATK.MordellWeilGeral.mordellWeil",
+        "ATK.MordellWeilGeral.mordellWeilFraco"
+      ],
+      "onde_para": "não para; a hipótese saiu dos elos por composição (ATK.Incondicionais)",
+      "estado": "CLOSED_MATH"
+    },
+    {
+      "frente": "Modularidade (8 elos de BSD)",
+      "rota": "reduzir as formas da hipótese a uma raiz: HasseWeilQ ⇐ Modularidade (ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade)",
+      "provado_no_kernel": [
+        "ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade"
+      ],
+      "onde_para": "a própria Modularidade (continuação inteira de L(E,s)): sem rota interna conhecida; é o teorema de Wiles–BCDT, não formalizado",
+      "estado": "PROOF_REQUIRED"
+    }
+  ]
+}
