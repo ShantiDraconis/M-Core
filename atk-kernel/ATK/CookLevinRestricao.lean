@@ -1,4 +1,4 @@
-import ATK.CookLevinTableau
+import ATK.CookLevinB4.Tableau
 import Mathlib.Data.Set.Finite.Range
 
 /-!
@@ -18,7 +18,7 @@ conjunto finito.
 
 namespace ATK.CookLevinRestricao
 
-open Turing Function ATK.CookLevinTableau
+open Turing Function ATK.CookLevinB4.Tableau
 
 variable {K : Type} [DecidableEq K] {Γ : K → Type} {Λ σ : Type}
 

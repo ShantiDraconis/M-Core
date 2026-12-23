@@ -25,7 +25,7 @@ precisam ser finitos, como numa `FinTM2`):
 
 namespace ATK.CookLevinVerificador
 
-open Turing Function ATK.CookLevinJanela ATK.CookLevinTableau ATK.CookLevinRestricao ATK.CookLevinInicio
+open Turing Function ATK.CookLevinJanela ATK.CookLevinB4.Tableau ATK.CookLevinRestricao ATK.CookLevinInicio
 open scoped Classical
 
 set_option linter.unusedSectionVars false
