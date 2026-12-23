@@ -158,7 +158,7 @@ theorem sem_expansao_em_potencias (C : ℝ) :
 
 /-- **Ordem de potência do `D_N` concreto é nula**: não existe `λ > 0` com
 `D_{2N} ≤ 2^{−λ} D_N` a partir de algum `N₀` (equivalente a `log(D_N/D_{2N})/log 2 ≥ λ`).
-O primeiro parâmetro `p` da hierarquia `D ≍ N^{−p} (log N)^{−q} ⋯` é zero no sentido do `liminf`;
+O primeiro parâmetro `p` da hierarquia `D ≈ N^{−p} (log N)^{−q} ⋯` é zero no sentido do `liminf`;
 sem hipótese, por `contracao_impossivel_incondicional`. -/
 theorem ordem_potencia_nula :
     ¬ ∃ lam : ℝ, 0 < lam ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀,

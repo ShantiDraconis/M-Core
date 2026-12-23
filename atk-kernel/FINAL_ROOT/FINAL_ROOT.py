@@ -745,13 +745,13 @@ def fronteira_dn(idx: dict) -> dict:
         "generalizacao": "∞_a/∞_b = t^(a−b): a < b → 0⁺ (D_0 = 1); a = b → 1 (D_1); a > b → ∞ (D_∞)",
         "derivada": "na extensão em degraus D'(x) = 0 fora dos inteiros: a derivada não carrega informação; ela está nos saltos D_N − D_{N+1} = u_N²/s_N. x' → 0 também não determina o destino (x = √t: x → ∞ e x' → 0).",
         "conclusao": f"das {len(destinos)} formas, {sum(1 for x in destinos if x['indice_limite'] != '∞')} dão equações falsas (limite D_0 = 1 ou D_1 = 0,8582…) e {sum(1 for x in destinos if x['indice_limite'] == '∞')} levam ao destino ∞ e reproduzem a obrigação aberta D_∞ = 0; nenhuma substituição de zeros e infinitos determina D_∞."}
-    # parâmetros de ordem da hierarquia D ≍ N^(−p) (log N)^(−q): p pela escala diádica, q pela do quadrado
+    # parâmetros de ordem da hierarquia D ≈ N^(−p) (log N)^(−q): p pela escala diádica, q pela do quadrado
     lam2 = [(n, mpmath.log(D[n] / D[2 * n]) / mpmath.log(2)) for n in (2, 5, 10, 25, 50, 100, 200, 375, nmax // 2) if 2 * n in D]
     qN = [(n, mpmath.log(D[n] / D[n * n]) / mpmath.log(2)) for n in range(5, int(mpmath.floor(mpmath.sqrt(nmax))) + 1)]
     lamn = [mpmath.log(D[n] / D[n + 1]) / mpmath.log(mpmath.mpf(n + 1) / n) for n in range(1, nmax)]
     meio = nmax // 2
     out["parametros_de_ordem"] = {
-        "modelo": "D ≍ N^(−p) (log N)^(−q); Λ_n = log(D_n/D_{n+1}) / log((n+1)/n); telescopia exata log(D_1/D_N) = ∑ Λ_n log((n+1)/n)",
+        "modelo": "D ≈ N^(−p) (log N)^(−q); Λ_n = log(D_n/D_{n+1}) / log((n+1)/n); telescopia exata log(D_1/D_N) = ∑ Λ_n log((n+1)/n)",
         "p": {"valor": "0 (liminf)", "kernel": "FINAL_ROOT.FronteiraDN.ordem_potencia_nula: não existe λ > 0 com D_{2N} ≤ 2^(−λ) D_N a partir de N₀ (sem hipótese)",
               "dados_ordem_diadica": [{"N": n, "log2_D_N_sobre_D_2N": f(v, 5)} for n, v in lam2],
               "media_Lambda_n": {"de": meio, "ate": nmax - 1, "valor": f(sum(lamn[meio - 1:]) / len(lamn[meio - 1:]), 5)}},
@@ -1603,10 +1603,10 @@ def tex_dn(M: dict) -> str:
     po = dn.get("parametros_de_ordem")
     if po:
         L += [r"\subsection*{Parâmetros de ordem do resíduo concreto}", tx(f"Modelo {po['modelo']}."), "", r"\begin{itemize}\setlength{\itemsep}{1pt}",
-              r"\item $p$ = " + tx(po["p"]["valor"]) + ": " + txb(po["p"]["kernel"]) + ". Dados: " +
+              r"\item $p$ = " + tx(po["p"]["valor"]) + ": " + txb(po["p"]["kernel"]) + tx(". Dados log₂(D_N/D_2N): ") +
               tx(", ".join(f"N={r['N']}: {r['log2_D_N_sobre_D_2N']}" for r in po["p"]["dados_ordem_diadica"])) +
               tx(f"; média de Λ_n em [{po['p']['media_Lambda_n']['de']}, {po['p']['media_Lambda_n']['ate']}] = {po['p']['media_Lambda_n']['valor']}."),
-              r"\item $q$: " + tx(po["q"]["valor"]) + ". Dados log₂(D_N/D_{N²}): " +
+              r"\item $q$: " + tx(po["q"]["valor"]) + tx(". Dados log₂(D_N/D_{N²}): ") +
               tx(", ".join(f"N={r['N']}: {r['log2_D_N_sobre_D_N2']}" for r in po["q"]["dados_ordem_quadrado"])) +
               tx(f" (faixa para N ≥ 10: {po['q']['faixa_N_ge_10'][0]} a {po['q']['faixa_N_ge_10'][1]})."),
               r"\item Fonte externa: " + tt(po["fonte_externa"]["arquivo"]) + " @ " + href(f"{GITHUB}/commit/{po['fonte_externa']['commit']}", short(po["fonte_externa"]["commit"])) + " — " + tx(po["fonte_externa"]["estado"]) + ".",

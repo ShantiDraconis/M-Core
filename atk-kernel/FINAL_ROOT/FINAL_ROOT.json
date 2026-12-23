@@ -417,7 +417,7 @@
       "nsB3": {
         "enunciado_lean": "NS.ponteB3 ATK.LigacaoNS.modeloNS",
         "obrigacao_registro": "B3",
-        "estado_registro": "VERIFIED",
+        "estado_registro": "VERIFICATION_REQUIRED",
         "estado": "TERMO_NO_KERNEL",
         "OBL": "OBL-03",
         "SIG": "SIG-TERM-03",
@@ -1747,170 +1747,6 @@
   },
   "cadeias_que_fecham": [
     {
-      "id": "B1",
-      "linha": "RH",
-      "papel": "ponte",
-      "estado": "VERIFIED",
-      "estado_declarado": "PROVADA_NO_KERNEL",
-      "verificado_pelo_kernel": true,
-      "vetor": {
-        "verdadeiro": 100,
-        "falso": 0,
-        "coexistente": 0,
-        "nada": 0
-      },
-      "enunciado_lean": "ATK.Conditional.Riemann.BaezDuarteCriterion",
-      "referencia": "Nyman 1950; Beurling 1955; Báez-Duarte 2003",
-      "dependencias": [
-        "O1m",
-        "O1",
-        "B9",
-        "B10"
-      ],
-      "evidencia_kernel": [
-        {
-          "teorema": "ATK.ObligationsClosed.B1",
-          "designado": true,
-          "resultado_kernel": "OK",
-          "axiomas": [
-            "propext",
-            "Classical.choice",
-            "Quot.sound"
-          ],
-          "arquivo": "atk-kernel/ATK/ObligationsClosed.lean",
-          "linha": 19,
-          "no_fecho_de_FINAL_ROOT": false,
-          "sha256_auditado": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
-          "fonte_inalterada": true,
-          "link": "https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean#L19"
-        },
-        {
-          "teorema": "ATK.BaezDuarteBridge.baezDuarteCriterion",
-          "designado": false,
-          "resultado_kernel": "OK",
-          "axiomas": [
-            "propext",
-            "Classical.choice",
-            "Quot.sound"
-          ],
-          "arquivo": "atk-kernel/ATK/BaezDuarteBridge.lean",
-          "linha": 370,
-          "no_fecho_de_FINAL_ROOT": true,
-          "sha256_auditado": "6cb5d5346a77a4bb236de5c8dd10bfa1753492dc43016a87424d69c148f355a7",
-          "fonte_inalterada": true,
-          "link": "https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean#L370"
-        }
-      ]
-    },
-    {
-      "id": "B3",
-      "linha": "NS",
-      "papel": "ponte",
-      "estado": "VERIFIED",
-      "estado_declarado": "PROVADA_NO_KERNEL",
-      "verificado_pelo_kernel": true,
-      "vetor": {
-        "verdadeiro": 100,
-        "falso": 0,
-        "coexistente": 0,
-        "nada": 0
-      },
-      "enunciado_lean": "ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS",
-      "referencia": "Leray 1934 + teoria local clássica",
-      "dependencias": [
-        "O3",
-        "L1"
-      ],
-      "evidencia_kernel": [
-        {
-          "teorema": "ATK.ObligationsClosed.B3",
-          "designado": true,
-          "resultado_kernel": "OK",
-          "axiomas": [
-            "propext",
-            "Classical.choice",
-            "Quot.sound"
-          ],
-          "arquivo": "atk-kernel/ATK/ObligationsClosed.lean",
-          "linha": 30,
-          "no_fecho_de_FINAL_ROOT": false,
-          "sha256_auditado": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
-          "fonte_inalterada": true,
-          "link": "https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean#L30"
-        },
-        {
-          "teorema": "ATK.NSCriterio.criterio",
-          "designado": false,
-          "resultado_kernel": "OK",
-          "axiomas": [
-            "propext",
-            "Classical.choice",
-            "Quot.sound"
-          ],
-          "arquivo": "atk-kernel/ATK/NSCriterio.lean",
-          "linha": 228,
-          "no_fecho_de_FINAL_ROOT": true,
-          "sha256_auditado": "4e1bf4a6f2ce4eb4e066af6db2fae750a244c9aca79febd44d02e19e87541cf4",
-          "fonte_inalterada": true,
-          "link": "https://github.com/ShantiDraconis/M-Core/blob/b4d87191ff2ee7f28fc76ae15a79faeced2ca7ec/atk-kernel/ATK/NSCriterio.lean#L228"
-        }
-      ]
-    },
-    {
-      "id": "B4",
-      "linha": "PNP",
-      "papel": "ponte",
-      "estado": "VERIFIED",
-      "estado_declarado": "PROVADA_NO_KERNEL",
-      "verificado_pelo_kernel": true,
-      "vetor": {
-        "verdadeiro": 100,
-        "falso": 0,
-        "coexistente": 0,
-        "nada": 0
-      },
-      "enunciado_lean": "ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
-      "referencia": "Cook 1971; Levin 1973 — provada no kernel sobre o modelo genuíno da ligação L2 (ATK.ModeloPNP.modeloPNP): SAT ∈ NP (ATK.SATemNP.sat_em_NP) e toda L ∈ NP reduz a SAT por redução de Karp computada por uma FinTM2 em tempo polinomial (ATK.CookLevinNP.red_SAT)",
-      "dependencias": [
-        "O4",
-        "L2"
-      ],
-      "evidencia_kernel": [
-        {
-          "teorema": "ATK.ObligationsClosed.B4",
-          "designado": true,
-          "resultado_kernel": "OK",
-          "axiomas": [
-            "propext",
-            "Classical.choice",
-            "Quot.sound"
-          ],
-          "arquivo": "atk-kernel/ATK/ObligationsClosed.lean",
-          "linha": 25,
-          "no_fecho_de_FINAL_ROOT": false,
-          "sha256_auditado": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
-          "fonte_inalterada": true,
-          "link": "https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean#L25"
-        },
-        {
-          "teorema": "ATK.CookLevinNP.cookLevin",
-          "designado": false,
-          "resultado_kernel": "OK",
-          "axiomas": [
-            "propext",
-            "Classical.choice",
-            "Quot.sound"
-          ],
-          "arquivo": "atk-kernel/ATK/CookLevinNP.lean",
-          "linha": 701,
-          "no_fecho_de_FINAL_ROOT": true,
-          "sha256_auditado": "a26cca2c6d2158b4cf2a2c9694e6c972544228582e990f0aef42bb6535e0b21b",
-          "fonte_inalterada": true,
-          "link": "https://github.com/ShantiDraconis/M-Core/blob/bbc073e4846fb3c5b868a89ed88203d573a3aaeb/atk-kernel/ATK/CookLevinNP.lean#L701"
-        }
-      ]
-    },
-    {
       "id": "L1",
       "linha": "NS",
       "papel": "ligacao",
@@ -1949,116 +1785,6 @@
       ]
     },
     {
-      "id": "L2",
-      "linha": "PNP",
-      "papel": "ligacao",
-      "estado": "VERIFIED",
-      "estado_declarado": "CLOSED",
-      "verificado_pelo_kernel": true,
-      "vetor": {
-        "verdadeiro": 100,
-        "falso": 0,
-        "coexistente": 0,
-        "nada": 0
-      },
-      "enunciado_lean": "ATK.ModeloPNP.modeloPNP",
-      "referencia": "classe NP, SAT e reduções de Karp sobre máquinas de Turing (a Mathlib tem TM2ComputableInPolyTime)",
-      "dependencias": [
-        "B4",
-        "O4"
-      ],
-      "evidencia_kernel": [
-        {
-          "teorema": "ATK.ModeloPNP.fielL2",
-          "designado": true,
-          "resultado_kernel": "OK",
-          "axiomas": [
-            "propext",
-            "Classical.choice",
-            "Quot.sound"
-          ],
-          "arquivo": "atk-kernel/ATK/ModeloPNP.lean",
-          "linha": 319,
-          "no_fecho_de_FINAL_ROOT": true,
-          "sha256_auditado": "878719f9129625068bba8b1e3b34e87bf30858207bec3c3595a8307e9cfbd524",
-          "fonte_inalterada": true,
-          "link": "https://github.com/ShantiDraconis/M-Core/blob/1d0ad9e8ff6c84b233c85d52f85e0e7a6a724062/atk-kernel/ATK/ModeloPNP.lean#L319"
-        },
-        {
-          "teorema": "ATK.ModeloPNP.fiel",
-          "designado": false,
-          "resultado_kernel": "OK",
-          "axiomas": [
-            "propext",
-            "Classical.choice",
-            "Quot.sound"
-          ],
-          "arquivo": "atk-kernel/ATK/ModeloPNP.lean",
-          "linha": 316,
-          "no_fecho_de_FINAL_ROOT": true,
-          "sha256_auditado": "878719f9129625068bba8b1e3b34e87bf30858207bec3c3595a8307e9cfbd524",
-          "fonte_inalterada": true,
-          "link": "https://github.com/ShantiDraconis/M-Core/blob/1d0ad9e8ff6c84b233c85d52f85e0e7a6a724062/atk-kernel/ATK/ModeloPNP.lean#L316"
-        }
-      ]
-    },
-    {
-      "id": "B9",
-      "linha": "RH",
-      "papel": "ponte",
-      "estado": "VERIFIED",
-      "estado_declarado": "PROVADA_NO_KERNEL",
-      "verificado_pelo_kernel": true,
-      "vetor": {
-        "verdadeiro": 100,
-        "falso": 0,
-        "coexistente": 0,
-        "nada": 0
-      },
-      "enunciado_lean": "ATK.BohrLandau.TeoremaBohrLandau",
-      "referencia": "Bohr–Landau 1914; Titchmarsh, The Theory of the Riemann Zeta-Function, §9.15",
-      "dependencias": [
-        "B1",
-        "O1m",
-        "O1",
-        "B10"
-      ],
-      "evidencia_kernel": [
-        {
-          "teorema": "ATK.ObligationsClosed.B9",
-          "designado": true,
-          "resultado_kernel": "OK",
-          "axiomas": [
-            "propext",
-            "Classical.choice",
-            "Quot.sound"
-          ],
-          "arquivo": "atk-kernel/ATK/ObligationsClosed.lean",
-          "linha": 41,
-          "no_fecho_de_FINAL_ROOT": false,
-          "sha256_auditado": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
-          "fonte_inalterada": true,
-          "link": "https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean#L41"
-        },
-        {
-          "teorema": "ATK.BLProva.bohrLandau",
-          "designado": false,
-          "resultado_kernel": "OK",
-          "axiomas": [
-            "propext",
-            "Classical.choice",
-            "Quot.sound"
-          ],
-          "arquivo": "atk-kernel/ATK/BLProva.lean",
-          "linha": 339,
-          "no_fecho_de_FINAL_ROOT": false,
-          "sha256_auditado": "21bd39d959bf64f0c282ac09569bd5cd32b3c289c48795d1b9f25904aaac7f77",
-          "fonte_inalterada": true,
-          "link": "https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/BLProva.lean#L339"
-        }
-      ]
-    },
-    {
       "id": "mordellWeil",
       "linha": "BSD",
       "papel": "campo",
@@ -2083,6 +1809,24 @@
       "convergencia_py": "O1",
       "registro_unico_py": "O1m",
       "efeito": "FINAL_ROOT_real (convergencia.py) e registro único contam o campo por obrigações diferentes"
+    },
+    {
+      "campo": "nsB3",
+      "tipo": "TERMO_NO_KERNEL_E_REGISTRO_NAO_VERIFICADO",
+      "obrigacao": "B3",
+      "estado_registro": "VERIFICATION_REQUIRED",
+      "estado_declarado": "PROVADA_NO_KERNEL",
+      "termo": "ATK.NSCriterio.criterio",
+      "arquivo": "atk-kernel/ATK/NSCriterio.lean",
+      "linha": 228,
+      "correcao_exata_proposta": [
+        "atk-kernel/scripts/obligations.json: acrescentar {\"id\": \"B3\", \"status\": \"PROVADA_NO_KERNEL\", \"proof_theorem\": \"ATK.NSCriterio.criterio\"}",
+        "atk-kernel/mcnf/convergencia.py lacunas14: (None, \"nsB3\") → (\"B3\", \"nsB3\")",
+        "atk-kernel/audits/auditoria_axiomas.tsv: linha TEOREMA OK ATK.NSCriterio.criterio com o #print axioms observado",
+        "efeito esperado: FINAL_ROOT_real passa de 1/14 a 2/14"
+      ],
+      "aplicada": false,
+      "motivo_nao_aplicada": "obligations.json, convergencia.py e a auditoria TSV alimentam o Railway; a mudança fica proposta para decisão humana"
     },
     {
       "campo": "nsB3",
@@ -2421,9 +2165,15 @@
       ],
       "registro": {
         "id": "B3",
-        "estado": "VERIFIED",
+        "estado": "VERIFICATION_REQUIRED",
         "referencia": "Leray 1934 + teoria local clássica",
-        "parametros": [],
+        "parametros": [
+          "∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap ATK.LigacaoNS.E3 ATK.LigacaoNS.E3, (∀ x, ATK.LigacaoNS.div u₀ x = 0) → ∃ U P, ATK.LigacaoNS.SolucaoGlobal ν u₀ U P",
+          "EnstrophyAPrioriBound modeloNS",
+          "EnstrofiaGlobal",
+          "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS",
+          "ATK.FC.NS.ExistenceAndSmoothnessR3"
+        ],
         "dependencias": [
           "O3",
           "L1"
@@ -3299,14 +3049,14 @@
       "id": "B1",
       "linha": "RH",
       "papel": "ponte",
-      "estado": "VERIFIED",
+      "estado": "VERIFICATION_REQUIRED",
       "estado_declarado": "PROVADA_NO_KERNEL",
-      "verificado_pelo_kernel": true,
+      "verificado_pelo_kernel": false,
       "vetor": {
-        "verdadeiro": 100,
+        "verdadeiro": 50,
         "falso": 0,
         "coexistente": 0,
-        "nada": 0
+        "nada": 50
       },
       "enunciado_lean": "ATK.Conditional.Riemann.BaezDuarteCriterion",
       "referencia": "Nyman 1950; Beurling 1955; Báez-Duarte 2003",
@@ -3330,7 +3080,7 @@
           "linha": 19,
           "no_fecho_de_FINAL_ROOT": false,
           "sha256_auditado": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
-          "fonte_inalterada": true,
+          "fonte_inalterada": false,
           "link": "https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean#L19"
         },
         {
@@ -3346,7 +3096,7 @@
           "linha": 370,
           "no_fecho_de_FINAL_ROOT": true,
           "sha256_auditado": "6cb5d5346a77a4bb236de5c8dd10bfa1753492dc43016a87424d69c148f355a7",
-          "fonte_inalterada": true,
+          "fonte_inalterada": false,
           "link": "https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean#L370"
         }
       ]
@@ -3376,14 +3126,14 @@
       "id": "B3",
       "linha": "NS",
       "papel": "ponte",
-      "estado": "VERIFIED",
+      "estado": "VERIFICATION_REQUIRED",
       "estado_declarado": "PROVADA_NO_KERNEL",
-      "verificado_pelo_kernel": true,
+      "verificado_pelo_kernel": false,
       "vetor": {
-        "verdadeiro": 100,
+        "verdadeiro": 50,
         "falso": 0,
         "coexistente": 0,
-        "nada": 0
+        "nada": 50
       },
       "enunciado_lean": "ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS",
       "referencia": "Leray 1934 + teoria local clássica",
@@ -3405,7 +3155,7 @@
           "linha": 30,
           "no_fecho_de_FINAL_ROOT": false,
           "sha256_auditado": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
-          "fonte_inalterada": true,
+          "fonte_inalterada": false,
           "link": "https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean#L30"
         },
         {
@@ -3430,14 +3180,14 @@
       "id": "B4",
       "linha": "PNP",
       "papel": "ponte",
-      "estado": "VERIFIED",
+      "estado": "VERIFICATION_REQUIRED",
       "estado_declarado": "PROVADA_NO_KERNEL",
-      "verificado_pelo_kernel": true,
+      "verificado_pelo_kernel": false,
       "vetor": {
-        "verdadeiro": 100,
+        "verdadeiro": 50,
         "falso": 0,
         "coexistente": 0,
-        "nada": 0
+        "nada": 50
       },
       "enunciado_lean": "ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
       "referencia": "Cook 1971; Levin 1973 — provada no kernel sobre o modelo genuíno da ligação L2 (ATK.ModeloPNP.modeloPNP): SAT ∈ NP (ATK.SATemNP.sat_em_NP) e toda L ∈ NP reduz a SAT por redução de Karp computada por uma FinTM2 em tempo polinomial (ATK.CookLevinNP.red_SAT)",
@@ -3459,7 +3209,7 @@
           "linha": 25,
           "no_fecho_de_FINAL_ROOT": false,
           "sha256_auditado": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
-          "fonte_inalterada": true,
+          "fonte_inalterada": false,
           "link": "https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean#L25"
         },
         {
@@ -3475,7 +3225,7 @@
           "linha": 701,
           "no_fecho_de_FINAL_ROOT": true,
           "sha256_auditado": "a26cca2c6d2158b4cf2a2c9694e6c972544228582e990f0aef42bb6535e0b21b",
-          "fonte_inalterada": true,
+          "fonte_inalterada": false,
           "link": "https://github.com/ShantiDraconis/M-Core/blob/bbc073e4846fb3c5b868a89ed88203d573a3aaeb/atk-kernel/ATK/CookLevinNP.lean#L701"
         }
       ]
@@ -3808,14 +3558,14 @@
       "id": "L2",
       "linha": "PNP",
       "papel": "ligacao",
-      "estado": "VERIFIED",
+      "estado": "VERIFICATION_REQUIRED",
       "estado_declarado": "CLOSED",
-      "verificado_pelo_kernel": true,
+      "verificado_pelo_kernel": false,
       "vetor": {
-        "verdadeiro": 100,
+        "verdadeiro": 50,
         "falso": 0,
         "coexistente": 0,
-        "nada": 0
+        "nada": 50
       },
       "enunciado_lean": "ATK.ModeloPNP.modeloPNP",
       "referencia": "classe NP, SAT e reduções de Karp sobre máquinas de Turing (a Mathlib tem TM2ComputableInPolyTime)",
@@ -3837,7 +3587,7 @@
           "linha": 319,
           "no_fecho_de_FINAL_ROOT": true,
           "sha256_auditado": "878719f9129625068bba8b1e3b34e87bf30858207bec3c3595a8307e9cfbd524",
-          "fonte_inalterada": true,
+          "fonte_inalterada": false,
           "link": "https://github.com/ShantiDraconis/M-Core/blob/1d0ad9e8ff6c84b233c85d52f85e0e7a6a724062/atk-kernel/ATK/ModeloPNP.lean#L319"
         },
         {
@@ -3853,7 +3603,7 @@
           "linha": 316,
           "no_fecho_de_FINAL_ROOT": true,
           "sha256_auditado": "878719f9129625068bba8b1e3b34e87bf30858207bec3c3595a8307e9cfbd524",
-          "fonte_inalterada": true,
+          "fonte_inalterada": false,
           "link": "https://github.com/ShantiDraconis/M-Core/blob/1d0ad9e8ff6c84b233c85d52f85e0e7a6a724062/atk-kernel/ATK/ModeloPNP.lean#L316"
         }
       ]
@@ -3928,14 +3678,14 @@
       "id": "B9",
       "linha": "RH",
       "papel": "ponte",
-      "estado": "VERIFIED",
+      "estado": "VERIFICATION_REQUIRED",
       "estado_declarado": "PROVADA_NO_KERNEL",
-      "verificado_pelo_kernel": true,
+      "verificado_pelo_kernel": false,
       "vetor": {
-        "verdadeiro": 100,
+        "verdadeiro": 50,
         "falso": 0,
         "coexistente": 0,
-        "nada": 0
+        "nada": 50
       },
       "enunciado_lean": "ATK.BohrLandau.TeoremaBohrLandau",
       "referencia": "Bohr–Landau 1914; Titchmarsh, The Theory of the Riemann Zeta-Function, §9.15",
@@ -3959,7 +3709,7 @@
           "linha": 41,
           "no_fecho_de_FINAL_ROOT": false,
           "sha256_auditado": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
-          "fonte_inalterada": true,
+          "fonte_inalterada": false,
           "link": "https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean#L41"
         },
         {
@@ -3975,7 +3725,7 @@
           "linha": 339,
           "no_fecho_de_FINAL_ROOT": false,
           "sha256_auditado": "21bd39d959bf64f0c282ac09569bd5cd32b3c289c48795d1b9f25904aaac7f77",
-          "fonte_inalterada": true,
+          "fonte_inalterada": false,
           "link": "https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/BLProva.lean#L339"
         }
       ]
@@ -4535,7 +4285,7 @@
         "nome": "FINAL_ROOT.FronteiraDN.ordem_potencia_nula",
         "tipo": "theorem",
         "linha": 163,
-        "doc": "**Ordem de potência do `D_N` concreto é nula**: não existe `λ > 0` com `D_{2N} ≤ 2^{−λ} D_N` a partir de algum `N₀` (equivalente a `log(D_N/D_{2N})/log 2 ≥ λ`). O primeiro parâmetro `p` da hierarquia `D ≍ N^{−p} (log N)^{−q} ⋯` é zero no sentido do `liminf`; sem hipótese, por `contracao_impossivel_incondicional`.",
+        "doc": "**Ordem de potência do `D_N` concreto é nula**: não existe `λ > 0` com `D_{2N} ≤ 2^{−λ} D_N` a partir de algum `N₀` (equivalente a `log(D_N/D_{2N})/log 2 ≥ λ`). O primeiro parâmetro `p` da hierarquia `D ≈ N^{−p} (log N)^{−q} ⋯` é zero no sentido do `liminf`; sem hipótese, por `contracao_impossivel_incondicional`.",
         "alvo": null,
         "alvo_arquivo": null,
         "alvo_linha": null,
@@ -5141,7 +4891,7 @@
       "conclusao": "das 11 formas, 6 dão equações falsas (limite D_0 = 1 ou D_1 = 0,8582…) e 5 levam ao destino ∞ e reproduzem a obrigação aberta D_∞ = 0; nenhuma substituição de zeros e infinitos determina D_∞."
     },
     "parametros_de_ordem": {
-      "modelo": "D ≍ N^(−p) (log N)^(−q); Λ_n = log(D_n/D_{n+1}) / log((n+1)/n); telescopia exata log(D_1/D_N) = ∑ Λ_n log((n+1)/n)",
+      "modelo": "D ≈ N^(−p) (log N)^(−q); Λ_n = log(D_n/D_{n+1}) / log((n+1)/n); telescopia exata log(D_1/D_N) = ∑ Λ_n log((n+1)/n)",
       "p": {
         "valor": "0 (liminf)",
         "kernel": "FINAL_ROOT.FronteiraDN.ordem_potencia_nula: não existe λ > 0 com D_{2N} ≤ 2^(−λ) D_N a partir de N₀ (sem hipótese)",

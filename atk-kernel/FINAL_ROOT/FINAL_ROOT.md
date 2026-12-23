@@ -44,7 +44,7 @@ Composições novas em `FINAL_ROOT.lean`:
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | `rh` | `RH.produtor` | O1 | OPEN_MATH | [OBL-01](../../FINAL_ROOT/OBL-01.json) | [SIG-TERM-01](../../FINAL_ROOT/SIG-TERM-01.json) | [CERT-TERM-01](../../FINAL_ROOT/CERT-TERM-01.json) | 73 | aberto |
 | 2 | `beal` | `Beal.produtor` | O2 | OPEN_MATH | [OBL-02](../../FINAL_ROOT/OBL-02.json) | [SIG-TERM-02](../../FINAL_ROOT/SIG-TERM-02.json) | [CERT-TERM-02](../../FINAL_ROOT/CERT-TERM-02.json) | 1 | aberto |
-| 3 | `nsB3` | `NS.ponteB3 ATK.LigacaoNS.modeloNS` | B3 | VERIFIED | [OBL-03](../../FINAL_ROOT/OBL-03.json) | [SIG-TERM-03](../../FINAL_ROOT/SIG-TERM-03.json) | [CERT-TERM-03](../../FINAL_ROOT/CERT-TERM-03.json) | 0 | `ATK.NSCriterio.criterio` ([atk-kernel/ATK/NSCriterio.lean:228](../ATK/NSCriterio.lean#L228)) |
+| 3 | `nsB3` | `NS.ponteB3 ATK.LigacaoNS.modeloNS` | B3 | VERIFICATION_REQUIRED | [OBL-03](../../FINAL_ROOT/OBL-03.json) | [SIG-TERM-03](../../FINAL_ROOT/SIG-TERM-03.json) | [CERT-TERM-03](../../FINAL_ROOT/CERT-TERM-03.json) | 0 | `ATK.NSCriterio.criterio` ([atk-kernel/ATK/NSCriterio.lean:228](../ATK/NSCriterio.lean#L228)) |
 | 4 | `nsO3` | `NS.produtorO3 ATK.LigacaoNS.modeloNS` | O3 | OPEN_MATH | [OBL-04](../../FINAL_ROOT/OBL-04.json) | [SIG-TERM-04](../../FINAL_ROOT/SIG-TERM-04.json) | [CERT-TERM-04](../../FINAL_ROOT/CERT-TERM-04.json) | 1 | aberto |
 | 5 | `pnp` | `PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT` | O4 | OPEN_MATH | [OBL-05](../../FINAL_ROOT/OBL-05.json) | [SIG-TERM-05](../../FINAL_ROOT/SIG-TERM-05.json) | [CERT-TERM-05](../../FINAL_ROOT/CERT-TERM-05.json) | 1 | aberto |
 | 6 | `modularidade` | `ATK.LigacaoBSD.Modularidade` | sem_registro | — | [OBL-06](../../FINAL_ROOT/OBL-06.json) | [SIG-TERM-06](../../FINAL_ROOT/SIG-TERM-06.json) | [CERT-TERM-06](../../FINAL_ROOT/CERT-TERM-06.json) | 1 | aberto |
@@ -61,12 +61,7 @@ Composições novas em `FINAL_ROOT.lean`:
 
 | id | linha | enunciado | referência | evidência no kernel |
 |---|---|---|---|---|
-| `B1` | RH | `ATK.Conditional.Riemann.BaezDuarteCriterion` | Nyman 1950; Beurling 1955; Báez-Duarte 2003 | `ATK.ObligationsClosed.B1` ([atk-kernel/ATK/ObligationsClosed.lean:19](https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean#L19)) — propext, Classical.choice, Quot.sound; `ATK.BaezDuarteBridge.baezDuarteCriterion` ([atk-kernel/ATK/BaezDuarteBridge.lean:370](https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean#L370)) — propext, Classical.choice, Quot.sound |
-| `B3` | NS | `ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS` | Leray 1934 + teoria local clássica | `ATK.ObligationsClosed.B3` ([atk-kernel/ATK/ObligationsClosed.lean:30](https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean#L30)) — propext, Classical.choice, Quot.sound; `ATK.NSCriterio.criterio` ([atk-kernel/ATK/NSCriterio.lean:228](https://github.com/ShantiDraconis/M-Core/blob/b4d87191ff2ee7f28fc76ae15a79faeced2ca7ec/atk-kernel/ATK/NSCriterio.lean#L228)) — propext, Classical.choice, Quot.sound |
-| `B4` | PNP | `ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT` | Cook 1971; Levin 1973 — provada no kernel sobre o modelo genuíno da ligação L2 (ATK.ModeloPNP.modeloPNP): SAT ∈ NP (ATK.SATemNP.sat_em_NP) e toda L ∈ NP reduz a | `ATK.ObligationsClosed.B4` ([atk-kernel/ATK/ObligationsClosed.lean:25](https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean#L25)) — propext, Classical.choice, Quot.sound; `ATK.CookLevinNP.cookLevin` ([atk-kernel/ATK/CookLevinNP.lean:701](https://github.com/ShantiDraconis/M-Core/blob/bbc073e4846fb3c5b868a89ed88203d573a3aaeb/atk-kernel/ATK/CookLevinNP.lean#L701)) — propext, Classical.choice, Quot.sound |
 | `L1` | NS | `ATK.LigacaoNS.modeloNS` | soluções suaves/fracas de NS em ℝ³ e enstrofia, a partir de objetos da Mathlib | `ATK.LigacaoNS.clayA_iff` ([atk-kernel/ATK/LigacaoNS.lean:117](https://github.com/ShantiDraconis/M-Core/blob/3b33861d1b22547dc6ed67f03fed185f16fccbab/atk-kernel/ATK/LigacaoNS.lean#L117)) — propext, Classical.choice, Quot.sound |
-| `L2` | PNP | `ATK.ModeloPNP.modeloPNP` | classe NP, SAT e reduções de Karp sobre máquinas de Turing (a Mathlib tem TM2ComputableInPolyTime) | `ATK.ModeloPNP.fielL2` ([atk-kernel/ATK/ModeloPNP.lean:319](https://github.com/ShantiDraconis/M-Core/blob/1d0ad9e8ff6c84b233c85d52f85e0e7a6a724062/atk-kernel/ATK/ModeloPNP.lean#L319)) — propext, Classical.choice, Quot.sound; `ATK.ModeloPNP.fiel` ([atk-kernel/ATK/ModeloPNP.lean:316](https://github.com/ShantiDraconis/M-Core/blob/1d0ad9e8ff6c84b233c85d52f85e0e7a6a724062/atk-kernel/ATK/ModeloPNP.lean#L316)) — propext, Classical.choice, Quot.sound |
-| `B9` | RH | `ATK.BohrLandau.TeoremaBohrLandau` | Bohr–Landau 1914; Titchmarsh, The Theory of the Riemann Zeta-Function, §9.15 | `ATK.ObligationsClosed.B9` ([atk-kernel/ATK/ObligationsClosed.lean:41](https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean#L41)) — propext, Classical.choice, Quot.sound; `ATK.BLProva.bohrLandau` ([atk-kernel/ATK/BLProva.lean:339](https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/BLProva.lean#L339)) — propext, Classical.choice, Quot.sound |
 | `mordellWeil` | BSD | `ATK.LigacaoBSD.MordellWeil` | Mordell 1922; Weil 1929 | `ATK.MordellWeilGeral.mordellWeil` ([atk-kernel/ATK/MordellWeilGeral.lean:277](https://github.com/ShantiDraconis/M-Core/blob/22f2eee9b83d4e074285b0410663ae5e444e05e5/atk-kernel/ATK/MordellWeilGeral.lean#L277)) |
 
 ## Fronteira de D_N (campo rh)
@@ -197,7 +192,7 @@ Proposta: D(x) = c₀ + c₁/x + c₂/x² + … e o sistema lim[D(t²) − t²D'
 
 ### Parâmetros de ordem do resíduo concreto
 
-Modelo D ≍ N^(−p) (log N)^(−q); Λ_n = log(D_n/D_{n+1}) / log((n+1)/n); telescopia exata log(D_1/D_N) = ∑ Λ_n log((n+1)/n).
+Modelo D ≈ N^(−p) (log N)^(−q); Λ_n = log(D_n/D_{n+1}) / log((n+1)/n); telescopia exata log(D_1/D_N) = ∑ Λ_n log((n+1)/n).
 
 - **p = 0 (liminf)**: FINAL_ROOT.FronteiraDN.ordem_potencia_nula: não existe λ > 0 com D_{2N} ≤ 2^(−λ) D_N a partir de N₀ (sem hipótese). Dados log₂(D_N/D_2N): N=2: 2.1545, N=5: 0.60281, N=10: 0.52648, N=25: 0.38693, N=50: 0.22023, N=100: 0.19175, N=200: 0.21085, N=375: 0.21341, N=750: 0.10732; média de Λ_n em [750, 1499] = 0.11079.
 - **q**: desconhecido: q > 0 eventual ⇒ D_N → 0 ⇒ RH (riemann_de_contracao_quadrado); q ≤ 1 sob o piso de Burnol (quadrado_exige_meio); sob RH, D_N ~ (2 + γ − ln 4π)/ln N dá q = 1. Dados log₂(D_N/D_N²): N=5: 1.2179, N=10: 1.2223, N=15: 1.1207, N=20: 1.0984, N=25: 1.1404, N=30: 1.1257, N=35: 1.0562, N=38: 1.0522 (faixa N ≥ 10: 1.0335 a 1.2223).
@@ -248,6 +243,7 @@ Correções ao texto externo:
 ## Divergências de parâmetro (correção exata proposta, não aplicada)
 
 - `rh`: `convergencia.py` usa `O1`, `registro_unico.py` usa `O1m`.
+- `nsB3`: termo `ATK.NSCriterio.criterio` no kernel ([atk-kernel/ATK/NSCriterio.lean:228](../ATK/NSCriterio.lean#L228)), obrigação `B3` em `VERIFICATION_REQUIRED`. Correção: atk-kernel/scripts/obligations.json: acrescentar {"id": "B3", "status": "PROVADA_NO_KERNEL", "proof_theorem": "ATK.NSCriterio.criterio"}; atk-kernel/mcnf/convergencia.py lacunas14: (None, "nsB3") → ("B3", "nsB3"); atk-kernel/audits/auditoria_axiomas.tsv: linha TEOREMA OK ATK.NSCriterio.criterio com o #print axioms observado; efeito esperado: FINAL_ROOT_real passa de 1/14 a 2/14.
 - `nsB3`: OBL-03 ainda `HISTORICAL_CERTIFICATE_RECOVERED`; termo atual `ATK.NSCriterio.criterio`.
 - `modularidade`: `convergencia.py` usa `sem_registro`, `registro_unico.py` usa `Mod`.
 - `mordellWeil`: `convergencia.py` usa `sem_registro`, `registro_unico.py` usa `MW`.
@@ -277,8 +273,8 @@ Correções ao texto externo:
 
 ### 3. `nsB3` — `NS.ponteB3 ATK.LigacaoNS.modeloNS`
 
-- Registro `B3` (VERIFIED): Leray 1934 + teoria local clássica
-- Dependências: O3, L1; parâmetros: —
+- Registro `B3` (VERIFICATION_REQUIRED): Leray 1934 + teoria local clássica
+- Dependências: O3, L1; parâmetros: ∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap ATK.LigacaoNS.E3 ATK.LigacaoNS.E3, (∀ x, ATK.LigacaoNS.div u₀ x = 0) → ∃ U P, ATK.LigacaoNS.SolucaoGlobal ν u₀ U P, EnstrophyAPrioriBound modeloNS, EnstrofiaGlobal, ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS, ATK.FC.NS.ExistenceAndSmoothnessR3
 - Certificado exigido: teorema sem hipóteses `ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py
 - OBL-03 (NS-B3, `HISTORICAL_CERTIFICATE_RECOVERED`): fonte original [docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json@c29e19de5f](https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json)
 - Premissa OBL-03-P01: `HISTORICAL_TYPE_AND_AXIOM_AUDIT_PASS`; fonte [M-Core@353b3fe2b5:docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json](https://github.com/ShantiDraconis/M-Core/blob/353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43/docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json)
