@@ -134,6 +134,9 @@ O inventário \texttt{registro/ELOS\_INVENTARIO} lista todo teorema do ATK cuja 
 um $P_i$. Cada um foi reverificado contra o build atual.
 \input{auditoria}
 
+\section{Classes das hipóteses dos elos condicionais}
+\input{classes}
+
 \section{O que não é afirmado}
 \begin{itemize}
 \item Nenhum $P_i$ é provado nem refutado: \texttt{FINAL\_ROOT\_CLASSICAL} está em \FRfinalrootclassical.
@@ -142,6 +145,10 @@ um $P_i$. Cada um foi reverificado contra o build atual.
 \texttt{CONVERGING} e nunca fecham um elo.
 \item A prova externa de RH em \texttt{grh-lean} não entra em nenhuma cadeia; o módulo que a importa
 fica fora do pacote.
+\item \texttt{FermatLastTheorem} aparece como \texttt{VERIFIED\_EXTERNAL}: certificado da Anthropic
+(\texttt{anthropics/fermats-last-theorem} 6e837e7, Mathlib v4.33.0, 04/09/2026), não compilado neste
+repositório nem importável na Mathlib do atk-kernel. Não é prova no kernel do ATK nem \texttt{CLOSED\_MATH};
+os elos que dependem dele são registrados como "fecham dado o certificado externo".
 \item Para Hodge, o enunciado depende de construções que a Mathlib ainda não tem
 (\texttt{WITNESS\_REQUIRED}).
 \end{itemize}

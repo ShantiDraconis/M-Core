@@ -70,6 +70,9 @@ digraph FINAL_ROOT {
     "RH.c.zero_vezes_infinito" [label="RH.c.zero_vezes_infinito\nATK.CertificadosZeta.zero_vezes_infinito\n[VERIFIED]", fillcolor=lightblue];
     "RH.c.quebra" [label="RH.c.quebra\nATK.QuebraNaoRH.quebra\n[VERIFIED]", fillcolor=lightblue];
     "RH.c.pi01" [label="RH.c.pi01\nATK.LogicaClassica.RH_Pi01\n[PROOF_REQUIRED]", fillcolor=orange];
+    "RH.c.dinf_incond" [label="RH.c.dinf_incond\nATK.Incondicionais.DInfinito.rh_iff_dInf_eq_zero\n[VERIFIED]", fillcolor=lightblue];
+    "RH.c.entradas_incond" [label="RH.c.entradas_incond\nATK.Incondicionais.FechamentoO1.entradas_iff_rh\n[VERIFIED]", fillcolor=lightblue];
+    "RH.c.bd_incond" [label="RH.c.bd_incond\nATK.Incondicionais.RHConvergence.rh_iff_limit_zero_of_criterion\n[VERIFIED]", fillcolor=lightblue];
     "RH.r.rh2_sem_genero" [label="RH.r.rh2_sem_genero\nATK.ElosFortalecidos.rh2_sem_genero_refutado\n[REFUTED]", fillcolor=lightpink];
     "RH.r.rh4_finito" [label="RH.r.rh4_finito\nATK.ElosFortalecidos.rh4_finito_refutado\n[REFUTED]", fillcolor=lightpink];
     "RH.r.cd3_insuficiente" [label="RH.r.cd3_insuficiente\nATK.RHCD3Insuficiente.cd3_nao_suficiente\n[REFUTED]", fillcolor=lightpink];
@@ -145,6 +148,9 @@ digraph FINAL_ROOT {
     "BSD.c.full" [label="BSD.c.full\nATK.BSDRefinada.bsdFull_iff\n[VERIFIED]", fillcolor=lightblue];
     "BSD.c.E32" [label="BSD.c.E32\nATK.BSDRefinada.formula_E32_iff\n[VERIFIED]", fillcolor=lightblue];
     "BSD.c.tamagawa" [label="BSD.c.tamagawa\nATK.BSDRefinada.tamagawa_eq_prod\n[VERIFIED]", fillcolor=lightblue];
+    "BSD.c.mordell_weil" [label="BSD.c.mordell_weil\nATK.MordellWeilGeral.mordellWeil\n[CLOSED_MATH]", fillcolor=palegreen];
+    "BSD.c.mordell_weil_q" [label="BSD.c.mordell_weil_q\nATK.IntegracaoFCBSDMW.mordellWeilQ\n[CLOSED_MATH]", fillcolor=palegreen];
+    "BSD.c.hasse_weil_mod" [label="BSD.c.hasse_weil_mod\nATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade\n[VERIFIED]", fillcolor=lightblue];
     "w_BSD.F1" [label="w_BSD.F1\nATK.SubelosOutros.bsd_iff\n[VERIFIED]", fillcolor=lightblue];
   }
   subgraph "cluster_Hodge" { label="Conjectura de Hodge";
@@ -170,6 +176,11 @@ digraph FINAL_ROOT {
     "Beal.c.residual" [label="Beal.c.residual\nATK.BealCompleto.residual_de_beal\n[VERIFIED]", fillcolor=lightblue];
     "Beal.c.pi01" [label="Beal.c.pi01\nATK.LogicaClassica.beal_pi01\n[VERIFIED]", fillcolor=lightblue];
     "Beal.c.falso_certificado" [label="Beal.c.falso_certificado\nATK.LogicaClassica.beal_falso_certificado\n[VERIFIED]", fillcolor=lightblue];
+    "Beal.ext.FLT" [label="Beal.ext.FLT\nFermatLastTheorem\n[VERIFIED_EXTERNAL]", fillcolor=lightcyan];
+    "Beal.c.frey_mw" [label="Beal.c.frey_mw\nATK.PonteFreyMW.equacao_frey_mw\n[VERIFIED]", fillcolor=lightblue];
+    "Beal.c.kummer_lado" [label="Beal.c.kummer_lado\nATK.KummerBernoulli.ladoBernoulli_31\n[VERIFIED]", fillcolor=lightblue];
+    "Beal.c.irregular_37" [label="Beal.c.irregular_37\nATK.KummerBernoulli.irregular_37\n[VERIFIED]", fillcolor=lightblue];
+    "Beal.c.kummer" [label="Beal.c.kummer\nATK.KummerBernoulli.bealFor_mdc_kummer\n[VERIFIED]", fillcolor=lightblue];
     "w_Beal.F1" [label="w_Beal.F1\nATK.BealPartial.beal_iff_forall_bealFor\n[VERIFIED]", fillcolor=lightblue];
     "w_Beal.F1.1" [label="w_Beal.F1.1\nATK.SubelosBeal.bealFor_mdc\n[CLOSED_MATH]", fillcolor=palegreen];
     "w_Beal.F1.2" [label="w_Beal.F1.2\nATK.SubelosBeal.bealFor_mdc_regular\n[PROOF_REQUIRED]", fillcolor=orange];
@@ -249,6 +260,7 @@ digraph FINAL_ROOT {
   "w_Beal" -> "w_Beal.F2";
   "Beal.c.caixas" -> "Beal.1";
   "Beal.c.de_caixas" -> "Beal.1";
+  "Beal.c.kummer" -> "Beal.c.kummer_lado";
   "w_RH.F1.1" -> "w_RH.F1";
   "w_RH.F2.1" -> "w_RH.F2";
   "w_RH.F3.1" -> "w_RH.F3";

@@ -1,0 +1,163 @@
+{
+  "schema": "mcore.execucoes-externas.v1",
+  "gerado_em": "2026-12-23T10:26Z",
+  "atk_kernel": {
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "onde_se_procurou": [
+    "GitHub Actions do M-Core: todas as execuções de cada workflow (gh api .../actions/workflows/<wf>/runs)",
+    "README de cada pacote (seção Resultado)",
+    "Railway, projeto Shanti Draconis - M-Core: nenhum serviço compila atk-fermat (lista de serviços em 23/12/2026)",
+    "docs/FINAL_ROOT_EXTERNAL_RESULTS_2026.json e docs/FINAL_ROOT_HISTORICAL_CERTIFICATE_RECONCILIATION_010.json"
+  ],
+  "regra": "provas externas são referência; não fecham elo do FINAL_ROOT dentro do atk-kernel. Um certificado de CI vale para a Mathlib do pacote; com Mathlib diferente da do atk-kernel o teorema não é importável no build do kernel sem porte.",
+  "pacotes": [
+    {
+      "pacote": "atk-kernel/externo",
+      "workflow": "atk-externo.yml",
+      "prova_de": "OpenAI, openai/math 1581d4c: ζ(s) ≠ 0 para Re s > 7/8 (quasi-RH)",
+      "teoremas": [
+        "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re",
+        "ATKExterno.quasiRH",
+        "ATKExterno.rh_iff_faixa",
+        "ATKExterno.rh_de_faixa"
+      ],
+      "descarrega_no_atk": "ATK.QuasiRiemann.QuasiRH (hipótese de rh_iff_faixa_sete_oitavos)",
+      "lean_do_pacote": "leanprover/lean4:v4.34.1",
+      "mathlib_do_pacote": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+      "mesma_mathlib_do_atk_kernel": false,
+      "execucoes_total": 4,
+      "execucoes_com_sucesso": [
+        {
+          "id": 38785052348,
+          "commit": "a711a03ac1fbe89d4d6ac35132c9a395554846fe",
+          "data": "2026-10-15T18:22:16Z",
+          "url": "https://github.com/ShantiDraconis/M-Core/actions/runs/38785052348"
+        },
+        {
+          "id": 38735388197,
+          "commit": "54cef29715f8682f405fd4ab432a1047754bb4f2",
+          "data": "2026-10-15T12:32:12Z",
+          "url": "https://github.com/ShantiDraconis/M-Core/actions/runs/38735388197"
+        },
+        {
+          "id": 38711103232,
+          "commit": "ed02eb2bb23460df3e381357b9704f7535fb08b8",
+          "data": "2026-10-15T09:11:25Z",
+          "url": "https://github.com/ShantiDraconis/M-Core/actions/runs/38711103232"
+        }
+      ],
+      "estado": "CERTIFICADO_NO_CI",
+      "resultado_registrado_no_readme": "Execução 38735388197 (commit `54cef29`, 15/10/2026): **ATK-EXTERNO CERTIFIED 4/4**. O `lake build` saiu com 0; 2 692 módulos da OpenAI foram compilados nessa execução, e o restante veio do cache da execução 38711103232, também compilado por este workflow. Os quatro teoremas de `ATKExterno/RiemannQuasi.lean` (`OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re`, `quasiRH`, `rh_iff_faixa`, `rh_de_faixa`) dependem só de `propext`, `Classical.choice` e `Quot.sound`, e a fonte não tem `sorry`, `admit` nem `axiom`. Isso confirma que o enunciado da OpenAI passa no kernel do Lean junto com o atk-kernel. Não substitui a revisão da prova: o texto de 199 páginas ainda não foi revisado por pares, e a configuração oficial da OpenAI não usa um segundo kernel. Nada aqui prova RH: o resíduo é a faixa `1/2 < Re s ≤ 7/8`."
+    },
+    {
+      "pacote": "atk-ns",
+      "workflow": "atk-ns.yml",
+      "prova_de": "OpenAI, openai/NavierStokesAndEuler 8937a8f: alternativas (C) e (D) do Clay",
+      "teoremas": [
+        "AtkNS.clayC",
+        "AtkNS.clayD",
+        "AtkNS.clayNS"
+      ],
+      "descarrega_no_atk": "nenhuma hipótese dos elos condicionais: a obrigação O3 do ATK é a alternativa (A)",
+      "lean_do_pacote": "leanprover/lean4:v4.34.0-rc2",
+      "mathlib_do_pacote": "v4.34.0-rc2",
+      "mesma_mathlib_do_atk_kernel": false,
+      "execucoes_total": 7,
+      "execucoes_com_sucesso": [
+        {
+          "id": 38684074444,
+          "commit": "41bdc1ae1199d2086b2a06113477e87e6cf02a81",
+          "data": "2026-10-15T04:56:03Z",
+          "url": "https://github.com/ShantiDraconis/M-Core/actions/runs/38684074444"
+        },
+        {
+          "id": 38676107421,
+          "commit": "e731249eb9af006160ec0ea9cbd4aa7bcb917f15",
+          "data": "2026-10-15T03:24:32Z",
+          "url": "https://github.com/ShantiDraconis/M-Core/actions/runs/38676107421"
+        }
+      ],
+      "estado": "CERTIFICADO_NO_CI",
+      "resultado_registrado_no_readme": "CI 38676107421 (commit `e731249`, 15/10/2026): **ATK-NS CERTIFIED 11/11**, com 580 módulos `NavierStokes` compilados do código-fonte na própria execução (nenhum artefato baixado) e só os três axiomas padrão. Nota: `FCDefinicoes.lean` difere de `NavierStokes/ComparatorDefinitions.lean` da OpenAI só pelo namespace. A comparação do enunciado (A) do ATK com o (A) do formal-conjectures está no atk-kernel (`ATK.IntegracaoFCNS.clayA_iff_fc`, PR #37): os dois são equivalentes, sem hipóteses."
+    },
+    {
+      "pacote": "auditorias/openai-ns",
+      "workflow": "auditoria-openai-ns.yml",
+      "prova_de": "OpenAI, openai/NavierStokesAndEuler f9e8bc5: auditoria independente de (C) e (D)",
+      "teoremas": [
+        "NavierStokes.Comparator.navier_stokes_breakdown_R3",
+        "NavierStokes.Comparator.navier_stokes_breakdown_periodic"
+      ],
+      "descarrega_no_atk": "nenhuma (mesmo motivo de atk-ns)",
+      "lean_do_pacote": "não fixado no pacote",
+      "mathlib_do_pacote": "não fixada no pacote",
+      "mesma_mathlib_do_atk_kernel": false,
+      "execucoes_total": 2,
+      "execucoes_com_sucesso": [
+        {
+          "id": 40137712151,
+          "commit": "88bd1d7da3926caa3ef1206c92b43ad4fddf13c3",
+          "data": "2026-10-24T22:14:43Z",
+          "url": "https://github.com/ShantiDraconis/M-Core/actions/runs/40137712151"
+        },
+        {
+          "id": 40131056493,
+          "commit": "ba0f1786dbd349fe534c8398021bca84ab8e0d4e",
+          "data": "2026-10-24T20:43:19Z",
+          "url": "https://github.com/ShantiDraconis/M-Core/actions/runs/40131056493"
+        }
+      ],
+      "estado": "CERTIFICADO_NO_CI",
+      "resultado_registrado_no_readme": "sem seção de resultado no README"
+    },
+    {
+      "pacote": "atk-flt",
+      "workflow": "atk-flt.yml",
+      "prova_de": "flt-regular (Brasca et al.): FLT para primos regulares; Beal com p | mdc",
+      "teoremas": [
+        "ver atk-flt/README.md"
+      ],
+      "descarrega_no_atk": "já incorporado no próprio atk-kernel (ATK/FltRegular, ATK.FermatRegular), compilado no build do kernel",
+      "lean_do_pacote": "leanprover/lean4:v4.35.0",
+      "mathlib_do_pacote": "089be84e24e41b7a26860084d1747195cf9299f3",
+      "mesma_mathlib_do_atk_kernel": false,
+      "execucoes_total": 2,
+      "execucoes_com_sucesso": [
+        {
+          "id": 38640182126,
+          "commit": "4d776d6ca1f9b3d29220b879169274e31dff1267",
+          "data": "2026-10-14T21:25:43Z",
+          "url": "https://github.com/ShantiDraconis/M-Core/actions/runs/38640182126"
+        },
+        {
+          "id": 38638091669,
+          "commit": "e6142b038ca9f6adfad875ad35528288707aafb7",
+          "data": "2026-10-14T21:09:56Z",
+          "url": "https://github.com/ShantiDraconis/M-Core/actions/runs/38638091669"
+        }
+      ],
+      "estado": "CERTIFICADO_NO_CI",
+      "resultado_registrado_no_readme": "sem seção de resultado no README"
+    },
+    {
+      "pacote": "atk-fermat",
+      "workflow": "atk-fermat.yml",
+      "prova_de": "Anthropic, anthropics/fermats-last-theorem 6e837e7: FermatLastTheorem completo",
+      "teoremas": [
+        "ATK.Fermat.fermat",
+        "ATK.Fermat.beal_de_mdc_ge_tres_incondicional",
+        "ATK.Fermat.beal_iff_residual_incondicional"
+      ],
+      "descarrega_no_atk": "FermatLastTheorem (5 elos de Beal) — só se compilado; outra Mathlib (v4.33.0), não importável no atk-kernel",
+      "lean_do_pacote": "leanprover/lean4:v4.33.1",
+      "mathlib_do_pacote": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "mesma_mathlib_do_atk_kernel": false,
+      "execucoes_total": 0,
+      "execucoes_com_sucesso": [],
+      "estado": "NUNCA_EXECUTADO",
+      "resultado_registrado_no_readme": "sem seção de resultado no README"
+    }
+  ]
+}

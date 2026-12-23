@@ -1,0 +1,5545 @@
+{
+  "schema": "mcore.final-root.classes.v1",
+  "fonte": "FINAL_ROOT.auditoria.json",
+  "commit_fontes": "e0158e9426b8c4417a347e77833473fcfb96a380",
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "metodo": "scripts/ClassesHipoteses.lean: forallTelescopeReducing; premissa que menciona variável ligada antes dela = PARAMETRO; premissa fechada = hipótese real; classe 1 se o ambiente tem teorema com o mesmo enunciado (isDefEq redutível) e só axiomas padrão",
+  "classes": {
+    "CLASSE_1": "hipótese já provada no kernel: o elo fica incondicional por composição",
+    "CLASSE_2": "teorema publicado não formalizado: PROOF_REQUIRED",
+    "CLASSE_3": "hipótese aberta ou equivalente a uma obrigação: OPEN_MATH (não removível sem resolver)",
+    "INCONDICIONAL_NO_KERNEL": "nenhuma hipótese real: as premissas são condições de parâmetro do enunciado ou a obrigação (direção do elo)"
+  },
+  "contagem": {
+    "CLASSE_2": 19,
+    "CLASSE_1": 18,
+    "INCONDICIONAL_NO_KERNEL": 110,
+    "CLASSE_3": 7,
+    "FECHA_DADO_CERTIFICADO_EXTERNO": 4
+  },
+  "total": 158,
+  "hipoteses": {
+    "ATK.LigacaoBSD.MordellWeil": {
+      "classe": 1,
+      "estado": "CLOSED_MATH",
+      "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+      "reducao": "composição: ATK.MordellWeilGeral.mordellWeil",
+      "cabeca": "ATK.LigacaoBSD.MordellWeil",
+      "usada_por": [
+        "ATK.BSDPortoes.clay_fiel",
+        "ATK.BSDRefinada.bsdFull_iff",
+        "ATK.LigacaoBSD.posto_iff",
+        "ATK.LigacaoBSDTestes.taylor_iff",
+        "ATK.LigacaoBSDTestes.taylor_of_clay",
+        "ATK.BSDContinuationBound.full_of_remaining"
+      ]
+    },
+    "ATK.FechamentoO1.NecessidadeRH": {
+      "classe": 1,
+      "estado": "CLOSED_MATH",
+      "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+      "reducao": "composição: ATK.ZeroClasses.LittlewoodMu.necessidadeRH",
+      "cabeca": "ATK.FechamentoO1.NecessidadeRH",
+      "usada_por": [
+        "ATK.DInfinito.rh_iff_dInf_eq_zero",
+        "ATK.FechamentoO1.entradas_iff_rh",
+        "ATK.FechamentoO1.rh_iff_DN",
+        "ATK.FechamentoO1.NecessidadeRH.deducao",
+        "ATK.FechamentoO1.NecessidadeRH.littlewood"
+      ]
+    },
+    "ATK.ObligationChains.RH_Edrei": {
+      "classe": 1,
+      "estado": "CLOSED_MATH",
+      "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+      "reducao": "composição: ATK.MapaLacunas.rh_edrei",
+      "cabeca": "ATK.ObligationChains.RH_Edrei",
+      "usada_por": [
+        "ATK.ObligationChains.rh_iff_tn",
+        "ATK.JanelasOrdemK.nao_rh_de_janelaK",
+        "ATK.ObligationChains.nao_rh_de_janela",
+        "ATK.ObligationChains.nao_rh_de_menor"
+      ]
+    },
+    "IsClosed ATK.DBN.S": {
+      "classe": 1,
+      "estado": "CLOSED_MATH",
+      "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+      "reducao": "composição: ATK.DBNF.isClosed_S",
+      "cabeca": "IsClosed",
+      "usada_por": [
+        "ATK.DBN.rh_iff_Lambda_eq_zero",
+        "ATK.DBN.rh_iff_Lambda_le_zero"
+      ]
+    },
+    "RiemannHypothesis → ATK.NecessidadeBD.EntradasNecessidade": {
+      "classe": 1,
+      "estado": "CLOSED_MATH",
+      "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+      "reducao": "composição: ATK.ZeroClasses.LittlewoodMu.entradas",
+      "cabeca": "[anonymous]",
+      "usada_por": [
+        "ATK.NecessidadeBD.rh_iff_DN_of_entradas",
+        "ATK.NecessidadeBD.necessidade_de_entradas"
+      ]
+    },
+    "ATK.BSDInvariantes.MordellWeilFraco": {
+      "classe": 1,
+      "estado": "CLOSED_MATH",
+      "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+      "reducao": "composição: ATK.MordellWeilGeral.mordellWeilFraco",
+      "cabeca": "ATK.BSDInvariantes.MordellWeilFraco",
+      "usada_por": [
+        "ATK.BSDRefinada.bsdFull_iff_fraco"
+      ]
+    },
+    "ATK.FC.BSD.MordellWeilQ": {
+      "classe": 1,
+      "estado": "CLOSED_MATH",
+      "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+      "reducao": "composição: ATK.IntegracaoFCBSDMW.mordellWeilQ",
+      "cabeca": "ATK.FC.BSD.MordellWeilQ",
+      "usada_por": [
+        "ATK.IntegracaoFCBSD.clayBSD_iff_weak"
+      ]
+    },
+    "ATK.IntegracaoFCPNP.Transcodificadores": {
+      "classe": 1,
+      "estado": "CLOSED_MATH",
+      "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+      "reducao": "composição: ATK.TranscodificadoresFC.transcodificadores",
+      "cabeca": "ATK.IntegracaoFCPNP.Transcodificadores",
+      "usada_por": [
+        "ATK.IntegracaoFCPNP.pneNP_iff_fc"
+      ]
+    },
+    "Filter.Tendsto ATK.Riemann.bdDistSq Filter.atTop (nhds 0) ↔ RiemannHypothesis": {
+      "classe": 1,
+      "estado": "CLOSED_MATH",
+      "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+      "reducao": "composição: ATK.NecessidadeRH.bdDistSq_iff_rh",
+      "cabeca": "Iff",
+      "usada_por": [
+        "ATK.RHConvergence.rh_iff_limit_zero_of_criterion"
+      ]
+    },
+    "ATK.ZeroClasses.BDTheta.PisoPonderado": {
+      "classe": 1,
+      "estado": "CLOSED_MATH",
+      "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+      "reducao": "composição: ATK.ZeroClasses.BDPisoExato.pisoPonderado",
+      "cabeca": "ATK.ZeroClasses.BDTheta.PisoPonderado",
+      "usada_por": [
+        "ATK.ZeroClasses.BDTheta.rh_iff_taxa_de_piso"
+      ]
+    },
+    "ATK.ZeroClasses.Lagarias.RecMonotonia": {
+      "classe": 1,
+      "estado": "CLOSED_MATH",
+      "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+      "reducao": "composição: ATK.ZeroClasses.LagariasHadamard.rec_monotonia",
+      "cabeca": "ATK.ZeroClasses.Lagarias.RecMonotonia",
+      "usada_por": [
+        "ATK.ZeroClasses.Lagarias.monotonia_iff_RH_de"
+      ]
+    },
+    "ATK.ZeroClasses.Lagarias.RecLagarias": {
+      "classe": 1,
+      "estado": "CLOSED_MATH",
+      "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+      "reducao": "composição: ATK.ZeroClasses.LagariasHadamard.rec_lagarias",
+      "cabeca": "ATK.ZeroClasses.Lagarias.RecLagarias",
+      "usada_por": [
+        "ATK.ZeroClasses.Lagarias.positividade_iff_RH_de"
+      ]
+    },
+    "ATK.FechamentoO1.RiemannVonMangoldt": {
+      "classe": 1,
+      "estado": "CLOSED_MATH",
+      "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+      "reducao": "composição: ATK.ZeroClasses.RvM.riemannVonMangoldt",
+      "cabeca": "ATK.FechamentoO1.RiemannVonMangoldt",
+      "usada_por": [
+        "ATK.FechamentoO1.NecessidadeRH.deducao"
+      ]
+    },
+    "ATK.FechamentoO1.HadamardXi": {
+      "classe": 1,
+      "estado": "CLOSED_MATH",
+      "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+      "reducao": "composição: ATK.ZeroClasses.Hadamard.hadamardXi",
+      "cabeca": "ATK.FechamentoO1.HadamardXi",
+      "usada_por": [
+        "ATK.FechamentoO1.NecessidadeRH.deducao"
+      ]
+    },
+    "ATK.FechamentoO1.LittlewoodSobRH": {
+      "classe": 1,
+      "estado": "CLOSED_MATH",
+      "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+      "reducao": "composição: ATK.ZeroClasses.LittlewoodRH.littlewoodSobRH",
+      "cabeca": "ATK.FechamentoO1.LittlewoodSobRH",
+      "usada_por": [
+        "ATK.FechamentoO1.NecessidadeRH.deducao"
+      ]
+    },
+    "ATK.LigacaoBSD.Modularidade": {
+      "classe": 2,
+      "estado": "PROOF_REQUIRED",
+      "justificativa": "Wiles; Taylor–Wiles; Breuil–Conrad–Diamond–Taylor (2001): modularidade dá a continuação inteira de L(E,s)",
+      "reducao": "raiz: implica ATK.FC.HasseWeil.HasseWeilQ (ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade)",
+      "cabeca": "ATK.LigacaoBSD.Modularidade",
+      "usada_por": [
+        "ATK.BSDPortoes.clay_fiel",
+        "ATK.BSDRefinada.bsdFull_iff",
+        "ATK.BSDRefinada.bsdFull_iff_fraco",
+        "ATK.IntegracaoFCBSDMW.clayBSD_iff_weak_mod",
+        "ATK.Intersections.BSDCertifiedEdges.rank_iff_with_continuation",
+        "ATK.LigacaoBSD.posto_iff",
+        "ATK.LigacaoBSDMW.bsdFull_iff_mod",
+        "ATK.LigacaoBSDMW.posto_iff_mod"
+      ]
+    },
+    "FermatLastTheorem": {
+      "classe": 2,
+      "estado": "VERIFIED_EXTERNAL",
+      "justificativa": "Wiles (1995), Taylor–Wiles (1995); formalização completa da Anthropic (anthropics/fermats-last-theorem 6e837e7, Mathlib v4.33.0) ligada em atk-fermat, nunca compilada neste repositório (registro/EXECUCOES_EXTERNAS_20261223.json)",
+      "reducao": "provado no kernel para 3 ≤ n ≤ 22 e todo primo regular (ATK.FermatRegular); para 23, 29, 31 falta só o critério de Kummer (ATK.KummerBernoulli); 37 é irregular (irregular_37); ponte única com Mordell–Weil: curva de Frey (ATK.PonteFreyMW.equacao_frey_mw)",
+      "cabeca": "FermatLastTheorem",
+      "usada_por": [
+        "ATK.BealCompleto.beal_teorema_completo",
+        "ATK.BealFLT.beal_iff_mdc_pequeno",
+        "ATK.BealFLT.beal_iff_mdc_pequeno_pairwise",
+        "ATK.BealFermat.beal_iff_residual",
+        "ATK.ResiduosExatos.beal_residuo"
+      ]
+    },
+    "BddBelow ATK.DBN.S": {
+      "classe": 2,
+      "estado": "PROOF_REQUIRED",
+      "justificativa": "de Bruijn (1950), Newman (1976): o conjunto dos t com H_t de zeros reais é não vazio, limitado inferiormente, fechado e para cima",
+      "reducao": "—",
+      "cabeca": "BddBelow",
+      "usada_por": [
+        "ATK.DBN.rh_iff_Lambda_eq_zero",
+        "ATK.DBN.rh_iff_Lambda_le_zero",
+        "ATK.DBNF.rh_iff_Lambda_le_zero'",
+        "ATK.DBN.Lambda_le_zero_of_rh"
+      ]
+    },
+    "∀ s ∈ ATK.DBN.S, ∀ (t : ℝ), s ≤ t → t ∈ ATK.DBN.S": {
+      "classe": 2,
+      "estado": "PROOF_REQUIRED",
+      "justificativa": "de Bruijn (1950), Newman (1976): o conjunto dos t com H_t de zeros reais é não vazio, limitado inferiormente, fechado e para cima",
+      "reducao": "—",
+      "cabeca": "[anonymous]",
+      "usada_por": [
+        "ATK.DBN.rh_iff_Lambda_eq_zero",
+        "ATK.DBN.rh_iff_Lambda_le_zero",
+        "ATK.DBNF.rh_iff_Lambda_le_zero'",
+        "ATK.DBN.rh_todo_t"
+      ]
+    },
+    "ATK.DBN.S.Nonempty": {
+      "classe": 2,
+      "estado": "PROOF_REQUIRED",
+      "justificativa": "de Bruijn (1950), Newman (1976): o conjunto dos t com H_t de zeros reais é não vazio, limitado inferiormente, fechado e para cima",
+      "reducao": "—",
+      "cabeca": "Set.Nonempty",
+      "usada_por": [
+        "ATK.DBN.rh_iff_Lambda_eq_zero",
+        "ATK.DBN.rh_iff_Lambda_le_zero",
+        "ATK.DBNF.rh_iff_Lambda_le_zero'"
+      ]
+    },
+    "ATK.FC.HasseWeil.HasseWeilQ": {
+      "classe": 2,
+      "estado": "PROOF_REQUIRED",
+      "justificativa": "consequência da modularidade (BCDT 2001)",
+      "reducao": "reduzida a ATK.LigacaoBSD.Modularidade (ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade)",
+      "cabeca": "ATK.FC.HasseWeil.HasseWeilQ",
+      "usada_por": [
+        "ATK.IntegracaoFCBSD.clayBSD_iff_weak",
+        "ATK.IntegracaoFCBSDMW.clayBSD_iff_weak"
+      ]
+    },
+    "ATK.BealDarmonMerel.DarmonMerel": {
+      "classe": 2,
+      "estado": "PROOF_REQUIRED",
+      "justificativa": "Darmon–Merel (1997), Poonen (1998)",
+      "reducao": "—",
+      "cabeca": "ATK.BealDarmonMerel.DarmonMerel",
+      "usada_por": [
+        "ATK.BealCompleto.beal_teorema_completo",
+        "ATK.BealDarmonMerel.beal_iff_residual_dm"
+      ]
+    },
+    "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto": {
+      "classe": 2,
+      "estado": "PROOF_REQUIRED",
+      "justificativa": "Gross–Zagier (1986), Kolyvagin (1990): posto analítico ≤ 1",
+      "reducao": "—",
+      "cabeca": "ATK.Conditional.BSD.GrossZagierKolyvagin",
+      "usada_por": [
+        "ATK.BSDContinuationBound.full_of_remaining"
+      ]
+    },
+    "0 ≤ ATK.DBN.Lambda": {
+      "classe": 2,
+      "estado": "PROOF_REQUIRED",
+      "justificativa": "Rodgers–Tao (2020): Λ ≥ 0",
+      "reducao": "mesmo conteúdo de ATK.ZeroClasses.PontesRH.PonteRodgersTao",
+      "cabeca": "LE.le",
+      "usada_por": [
+        "ATK.DBN.rh_iff_Lambda_eq_zero"
+      ]
+    },
+    "ATK.QuasiRiemann.QuasiRH": {
+      "classe": 2,
+      "estado": "PROOF_REQUIRED",
+      "justificativa": "OpenAI (2026), openai/math 1581d4c: provada em Lean e certificada no CI do M-Core (atk-kernel/externo, execução 38735388197) na Mathlib d13f23b; prova externa, texto sem revisão por pares",
+      "reducao": "não importável no build do kernel (Mathlib 56a0058) sem porte; ver registro/EXECUCOES_EXTERNAS_20261223.json; versão interna incondicional: θ = 1 (ATK.QuasiRiemann.zeroLivre_um)",
+      "cabeca": "ATK.QuasiRiemann.QuasiRH",
+      "usada_por": [
+        "ATK.QuasiRiemann.rh_iff_faixa_sete_oitavos"
+      ]
+    },
+    "ATK.ZeroClasses.PontesRH.PonteDeBruijnNewman": {
+      "classe": 2,
+      "estado": "PROOF_REQUIRED",
+      "justificativa": "de Bruijn (1950), Newman (1976)",
+      "reducao": "—",
+      "cabeca": "ATK.ZeroClasses.PontesRH.PonteDeBruijnNewman",
+      "usada_por": [
+        "ATK.ZeroClasses.PontesRH.rh_iff_lambda_zero"
+      ]
+    },
+    "ATK.ZeroClasses.PontesRH.PonteRodgersTao": {
+      "classe": 2,
+      "estado": "PROOF_REQUIRED",
+      "justificativa": "Rodgers–Tao (2020): Λ ≥ 0",
+      "reducao": "—",
+      "cabeca": "ATK.ZeroClasses.PontesRH.PonteRodgersTao",
+      "usada_por": [
+        "ATK.ZeroClasses.PontesRH.rh_iff_lambda_zero"
+      ]
+    },
+    "ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto": {
+      "classe": 3,
+      "estado": "OPEN_MATH",
+      "justificativa": "BSD para posto analítico ≥ 2 (parte da obrigação O7)",
+      "reducao": "—",
+      "cabeca": "ATK.Conditional.BSD.RankOpen",
+      "usada_por": [
+        "ATK.BSDContinuationBound.full_of_remaining"
+      ]
+    },
+    "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto": {
+      "classe": 3,
+      "estado": "OPEN_MATH",
+      "justificativa": "fórmula refinada de BSD (parte da obrigação O7)",
+      "reducao": "—",
+      "cabeca": "ATK.Conditional.BSD.RefinedOpen",
+      "usada_por": [
+        "ATK.BSDContinuationBound.full_of_remaining"
+      ]
+    },
+    "ATK.ConcreteTerminalCertificate.ConcreteFive": {
+      "classe": 3,
+      "estado": "OPEN_MATH",
+      "justificativa": "conjunção de cinco obrigações",
+      "reducao": "—",
+      "cabeca": "ATK.ConcreteTerminalCertificate.ConcreteFive",
+      "usada_por": [
+        "ATK.ConcreteTerminalCertificate.ConcreteFive.bsd"
+      ]
+    },
+    "RiemannHypothesis ↔ ∀ T > 2, 0 < ATK.ErrosAnaliticos.Mplus T": {
+      "classe": 3,
+      "estado": "OPEN_MATH",
+      "justificativa": "contrafactual: a premissa é uma equivalência candidata; o teorema mostra que ela implicaria ¬RH (critério de refutação da afirmação, não lacuna)",
+      "reducao": "—",
+      "cabeca": "Iff",
+      "usada_por": [
+        "ATK.ErrosAnaliticos.texto_equivalencia_daria_nao_rh"
+      ]
+    },
+    "⨅ N, ATK.Conditional.Riemann.DN N ≠ 0": {
+      "classe": 3,
+      "estado": "OPEN_MATH",
+      "justificativa": "lado de refutação: ínfimo de D_N positivo equivale a ¬RH",
+      "reducao": "não removível por prova salvo se RH for falsa",
+      "cabeca": "Ne",
+      "usada_por": [
+        "ATK.UnifiedObligations.rh_lado_refutacao"
+      ]
+    },
+    "ATK.ZeroClasses.Forcar.Hext": {
+      "classe": 3,
+      "estado": "OPEN_MATH",
+      "justificativa": "testemunha de refutação (zeros fora da reta em alturas ilimitadas): implica ¬RH",
+      "reducao": "não removível por prova salvo se RH for falsa",
+      "cabeca": "ATK.ZeroClasses.Forcar.Hext",
+      "usada_por": [
+        "ATK.ZeroClasses.Forcar.hext_refuta"
+      ]
+    },
+    "∃ ρ, ATK.ZeroClasses.Zeta.ForaCritico ρ ∧ ATK.ZeroClasses.IrrRe riemannZeta ρ": {
+      "classe": 3,
+      "estado": "OPEN_MATH",
+      "justificativa": "testemunha de refutação (zero fora da reta crítica): implica ¬RH",
+      "reducao": "não removível por prova salvo se RH for falsa",
+      "cabeca": "Exists",
+      "usada_por": [
+        "ATK.ZeroClasses.Hipotetico.ramo_irracional_refuta"
+      ]
+    },
+    "∃ ρ, ATK.ZeroClasses.Zeta.ForaCritico ρ ∧ ATK.ZeroClasses.RatRe riemannZeta ρ": {
+      "classe": 3,
+      "estado": "OPEN_MATH",
+      "justificativa": "testemunha de refutação (zero fora da reta crítica): implica ¬RH",
+      "reducao": "não removível por prova salvo se RH for falsa",
+      "cabeca": "Exists",
+      "usada_por": [
+        "ATK.ZeroClasses.Hipotetico.ramo_racional_refuta"
+      ]
+    }
+  },
+  "registro_ja_provado": [],
+  "elos": [
+    {
+      "teorema": "ATK.BSDPortoes.clay_fiel",
+      "alvo": "BSD",
+      "modulo": "ATK.BSDPortoes",
+      "situacao": "CLASSE_2",
+      "motivo": "pior hipótese real: classe 2",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.LigacaoBSD.Modularidade",
+          "cabeca": "ATK.LigacaoBSD.Modularidade",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "Wiles; Taylor–Wiles; Breuil–Conrad–Diamond–Taylor (2001): modularidade dá a continuação inteira de L(E,s)",
+          "reducao": "raiz: implica ATK.FC.HasseWeil.HasseWeilQ (ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade)"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.MordellWeilGeral.mordellWeil"
+          ],
+          "premissa": "ATK.LigacaoBSD.MordellWeil",
+          "cabeca": "ATK.LigacaoBSD.MordellWeil",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.MordellWeilGeral.mordellWeil"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [],
+        "gerado_no_build": true,
+        "gerado": "ATK.Incondicionais.BSDPortoes.clay_fiel",
+        "enunciado_composto": "ATK.LigacaoBSD.Modularidade →\n  ∀ (r : ATK.LigacaoBSD.CurvaQ → Prop), ATK.BSDPortoes.BSDClay (ATK.LigacaoBSD.modeloPosto r) ↔ ATK.LigacaoBSD.ClayBSD",
+        "axiomas_gerado": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "teorema": "ATK.BSDRefinada.bsdFull_iff",
+      "alvo": "BSD",
+      "modulo": "ATK.BSDRefinada",
+      "situacao": "CLASSE_2",
+      "motivo": "pior hipótese real: classe 2",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.LigacaoBSD.Modularidade",
+          "cabeca": "ATK.LigacaoBSD.Modularidade",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "Wiles; Taylor–Wiles; Breuil–Conrad–Diamond–Taylor (2001): modularidade dá a continuação inteira de L(E,s)",
+          "reducao": "raiz: implica ATK.FC.HasseWeil.HasseWeilQ (ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade)"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.MordellWeilGeral.mordellWeil"
+          ],
+          "premissa": "ATK.LigacaoBSD.MordellWeil",
+          "cabeca": "ATK.LigacaoBSD.MordellWeil",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.MordellWeilGeral.mordellWeil"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [
+          "ATK.LigacaoBSDMW.bsdFull_iff_mod",
+          "ATK.Incondicionais.BSDRefinada.bsdFull_iff_fraco"
+        ],
+        "gerado_no_build": false,
+        "gerado": "ATK.Incondicionais.BSDRefinada.bsdFull_iff",
+        "enunciado_composto": "ATK.LigacaoBSD.Modularidade →\n  (ATK.Conditional.BSD.BSDFull ATK.BSDRefinada.modeloCompleto ↔ ATK.BSDRefinada.ClayBSDCompleto)",
+        "axiomas_gerado": []
+      }
+    },
+    {
+      "teorema": "ATK.BSDRefinada.bsdFull_iff_fraco",
+      "alvo": "BSD",
+      "modulo": "ATK.BSDRefinada",
+      "situacao": "CLASSE_2",
+      "motivo": "pior hipótese real: classe 2",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.LigacaoBSD.Modularidade",
+          "cabeca": "ATK.LigacaoBSD.Modularidade",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "Wiles; Taylor–Wiles; Breuil–Conrad–Diamond–Taylor (2001): modularidade dá a continuação inteira de L(E,s)",
+          "reducao": "raiz: implica ATK.FC.HasseWeil.HasseWeilQ (ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade)"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.MordellWeilGeral.mordellWeilFraco"
+          ],
+          "premissa": "ATK.BSDInvariantes.MordellWeilFraco",
+          "cabeca": "ATK.BSDInvariantes.MordellWeilFraco",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.MordellWeilGeral.mordellWeilFraco"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [
+          "ATK.LigacaoBSDMW.bsdFull_iff_mod"
+        ],
+        "gerado_no_build": true,
+        "gerado": "ATK.Incondicionais.BSDRefinada.bsdFull_iff_fraco",
+        "enunciado_composto": "ATK.LigacaoBSD.Modularidade →\n  (ATK.Conditional.BSD.BSDFull ATK.BSDRefinada.modeloCompleto ↔ ATK.BSDRefinada.ClayBSDCompleto)",
+        "axiomas_gerado": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "teorema": "ATK.IntegracaoFCBSD.clayBSD_iff_weak",
+      "alvo": "BSD",
+      "modulo": "ATK.IntegracaoFCBSD",
+      "situacao": "CLASSE_2",
+      "motivo": "pior hipótese real: classe 2",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.FC.HasseWeil.HasseWeilQ",
+          "cabeca": "ATK.FC.HasseWeil.HasseWeilQ",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "consequência da modularidade (BCDT 2001)",
+          "reducao": "reduzida a ATK.LigacaoBSD.Modularidade (ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade)"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.IntegracaoFCBSDMW.mordellWeilQ"
+          ],
+          "premissa": "ATK.FC.BSD.MordellWeilQ",
+          "cabeca": "ATK.FC.BSD.MordellWeilQ",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.IntegracaoFCBSDMW.mordellWeilQ"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [
+          "ATK.IntegracaoFCBSDMW.clayBSD_iff_weak"
+        ],
+        "gerado_no_build": false,
+        "gerado": "ATK.Incondicionais.IntegracaoFCBSD.clayBSD_iff_weak",
+        "enunciado_composto": "ATK.FC.HasseWeil.HasseWeilQ → (ATK.LigacaoBSD.ClayBSD ↔ ATK.FC.BSD.Weak ℚ)",
+        "axiomas_gerado": []
+      }
+    },
+    {
+      "teorema": "ATK.IntegracaoFCBSDMW.clayBSD_iff_weak",
+      "alvo": "BSD",
+      "modulo": "ATK.IntegracaoFCBSDMW",
+      "situacao": "CLASSE_2",
+      "motivo": "pior hipótese real: classe 2",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.FC.HasseWeil.HasseWeilQ",
+          "cabeca": "ATK.FC.HasseWeil.HasseWeilQ",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "consequência da modularidade (BCDT 2001)",
+          "reducao": "reduzida a ATK.LigacaoBSD.Modularidade (ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade)"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.IntegracaoFCBSDMW.clayBSD_iff_weak_mod",
+      "alvo": "BSD",
+      "modulo": "ATK.IntegracaoFCBSDMW",
+      "situacao": "CLASSE_2",
+      "motivo": "pior hipótese real: classe 2",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.LigacaoBSD.Modularidade",
+          "cabeca": "ATK.LigacaoBSD.Modularidade",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "Wiles; Taylor–Wiles; Breuil–Conrad–Diamond–Taylor (2001): modularidade dá a continuação inteira de L(E,s)",
+          "reducao": "raiz: implica ATK.FC.HasseWeil.HasseWeilQ (ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade)"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.Intersections.BSDCertifiedEdges.rank_iff_with_continuation",
+      "alvo": "BSD",
+      "modulo": "ATK.Intersections.BSDCertifiedEdges",
+      "situacao": "CLASSE_2",
+      "motivo": "pior hipótese real: classe 2",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.LigacaoBSD.Modularidade",
+          "cabeca": "ATK.LigacaoBSD.Modularidade",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "Wiles; Taylor–Wiles; Breuil–Conrad–Diamond–Taylor (2001): modularidade dá a continuação inteira de L(E,s)",
+          "reducao": "raiz: implica ATK.FC.HasseWeil.HasseWeilQ (ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade)"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.LigacaoBSD.posto_iff",
+      "alvo": "BSD",
+      "modulo": "ATK.LigacaoBSD",
+      "situacao": "CLASSE_2",
+      "motivo": "pior hipótese real: classe 2",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.LigacaoBSD.Modularidade",
+          "cabeca": "ATK.LigacaoBSD.Modularidade",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "Wiles; Taylor–Wiles; Breuil–Conrad–Diamond–Taylor (2001): modularidade dá a continuação inteira de L(E,s)",
+          "reducao": "raiz: implica ATK.FC.HasseWeil.HasseWeilQ (ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade)"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.MordellWeilGeral.mordellWeil"
+          ],
+          "premissa": "ATK.LigacaoBSD.MordellWeil",
+          "cabeca": "ATK.LigacaoBSD.MordellWeil",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.MordellWeilGeral.mordellWeil"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [
+          "ATK.LigacaoBSDMW.posto_iff_mod"
+        ],
+        "gerado_no_build": false,
+        "gerado": "ATK.Incondicionais.LigacaoBSD.posto_iff",
+        "enunciado_composto": "ATK.LigacaoBSD.Modularidade →\n  ∀ (refinada : ATK.LigacaoBSD.CurvaQ → Prop),\n    ATK.Conditional.BSD.BSDRank (ATK.LigacaoBSD.modeloPosto refinada) ↔ ATK.LigacaoBSD.ClayBSD",
+        "axiomas_gerado": []
+      }
+    },
+    {
+      "teorema": "ATK.LigacaoBSDMW.bsdFull_iff_mod",
+      "alvo": "BSD",
+      "modulo": "ATK.LigacaoBSDMW",
+      "situacao": "CLASSE_2",
+      "motivo": "pior hipótese real: classe 2",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.LigacaoBSD.Modularidade",
+          "cabeca": "ATK.LigacaoBSD.Modularidade",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "Wiles; Taylor–Wiles; Breuil–Conrad–Diamond–Taylor (2001): modularidade dá a continuação inteira de L(E,s)",
+          "reducao": "raiz: implica ATK.FC.HasseWeil.HasseWeilQ (ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade)"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.LigacaoBSDMW.posto_iff_mod",
+      "alvo": "BSD",
+      "modulo": "ATK.LigacaoBSDMW",
+      "situacao": "CLASSE_2",
+      "motivo": "pior hipótese real: classe 2",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.LigacaoBSD.Modularidade",
+          "cabeca": "ATK.LigacaoBSD.Modularidade",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "Wiles; Taylor–Wiles; Breuil–Conrad–Diamond–Taylor (2001): modularidade dá a continuação inteira de L(E,s)",
+          "reducao": "raiz: implica ATK.FC.HasseWeil.HasseWeilQ (ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade)"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.LigacaoBSDTestes.taylor_iff",
+      "alvo": "BSD",
+      "modulo": "ATK.LigacaoBSDTestes",
+      "situacao": "CLASSE_1",
+      "motivo": "pior hipótese real: classe 1",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.MordellWeilGeral.mordellWeil"
+          ],
+          "premissa": "ATK.LigacaoBSD.MordellWeil",
+          "cabeca": "ATK.LigacaoBSD.MordellWeil",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.MordellWeilGeral.mordellWeil"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [
+          "ATK.LigacaoBSDMW.taylor_iff_incondicional"
+        ],
+        "gerado_no_build": false,
+        "gerado": "ATK.Incondicionais.LigacaoBSDTestes.taylor_iff",
+        "enunciado_composto": "ATK.LigacaoBSDTestes.ClayBSDTaylor ↔ ATK.LigacaoBSD.ClayBSD",
+        "axiomas_gerado": []
+      }
+    },
+    {
+      "teorema": "ATK.IntegracaoFCBSD.clayBSD_weak",
+      "alvo": "BSD",
+      "modulo": "ATK.IntegracaoFCBSD",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.LigacaoBSD.ClayBSD",
+          "cabeca": "ATK.LigacaoBSD.ClayBSD",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.FC.HasseWeil.HasMeromorphicContinuation E L",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.L4Base.clay_E32",
+      "alvo": "BSD",
+      "modulo": "ATK.L4Base",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.LigacaoBSD.ClayBSD",
+          "cabeca": "ATK.LigacaoBSD.ClayBSD",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "Lc.L 1 = 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.LigacaoBSDTestes.clay_curva32",
+      "alvo": "BSD",
+      "modulo": "ATK.LigacaoBSDTestes",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.LigacaoBSD.ClayBSD",
+          "cabeca": "ATK.LigacaoBSD.ClayBSD",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.LigacaoBSD.Continuacao ATK.CongruentCurve.E F",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "F 1 = 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.LigacaoBSDTestes.taylor_of_clay",
+      "alvo": "BSD",
+      "modulo": "ATK.LigacaoBSDTestes",
+      "situacao": "CLASSE_1",
+      "motivo": "pior hipótese real: classe 1",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.MordellWeilGeral.mordellWeil"
+          ],
+          "premissa": "ATK.LigacaoBSD.MordellWeil",
+          "cabeca": "ATK.LigacaoBSD.MordellWeil",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.MordellWeilGeral.mordellWeil"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.LigacaoBSD.ClayBSD",
+          "cabeca": "ATK.LigacaoBSD.ClayBSD",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "W.IsElliptic",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [],
+        "gerado_no_build": true,
+        "gerado": "ATK.Incondicionais.LigacaoBSDTestes.taylor_of_clay",
+        "enunciado_composto": "ATK.LigacaoBSD.ClayBSD → ATK.LigacaoBSDTestes.ClayBSDTaylor",
+        "axiomas_gerado": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "teorema": "ATK.BSDContinuationBound.full_of_remaining",
+      "alvo": "BSD",
+      "modulo": "ATK.BSDContinuationBound",
+      "situacao": "CLASSE_3",
+      "motivo": "pior hipótese real: classe 3",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.MordellWeilGeral.mordellWeil"
+          ],
+          "premissa": "ATK.LigacaoBSD.MordellWeil",
+          "cabeca": "ATK.LigacaoBSD.MordellWeil",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.MordellWeilGeral.mordellWeil"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto",
+          "cabeca": "ATK.Conditional.BSD.GrossZagierKolyvagin",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "Gross–Zagier (1986), Kolyvagin (1990): posto analítico ≤ 1",
+          "reducao": "—"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto",
+          "cabeca": "ATK.Conditional.BSD.RankOpen",
+          "classe": 3,
+          "estado": "OPEN_MATH",
+          "justificativa": "BSD para posto analítico ≥ 2 (parte da obrigação O7)",
+          "reducao": "—"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto",
+          "cabeca": "ATK.Conditional.BSD.RefinedOpen",
+          "classe": 3,
+          "estado": "OPEN_MATH",
+          "justificativa": "fórmula refinada de BSD (parte da obrigação O7)",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [],
+        "gerado_no_build": true,
+        "gerado": "ATK.Incondicionais.BSDContinuationBound.full_of_remaining",
+        "enunciado_composto": "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto →\n  ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto →\n    ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto → ATK.BSDRefinada.ClayBSDCompleto",
+        "axiomas_gerado": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "teorema": "ATK.ConcreteTerminalCertificate.ConcreteFive.bsd",
+      "alvo": "BSD",
+      "modulo": "ATK.ConcreteTerminalCertificate",
+      "situacao": "CLASSE_3",
+      "motivo": "pior hipótese real: classe 3",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.ConcreteTerminalCertificate.ConcreteFive",
+          "cabeca": "ATK.ConcreteTerminalCertificate.ConcreteFive",
+          "classe": 3,
+          "estado": "OPEN_MATH",
+          "justificativa": "conjunção de cinco obrigações",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.BealCompleto.beal_teorema_completo",
+      "alvo": "Beal",
+      "modulo": "ATK.BealCompleto",
+      "situacao": "CLASSE_2",
+      "motivo": "pior hipótese real: classe 2",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "FermatLastTheorem",
+          "cabeca": "FermatLastTheorem",
+          "classe": 2,
+          "estado": "VERIFIED_EXTERNAL",
+          "justificativa": "Wiles (1995), Taylor–Wiles (1995); formalização completa da Anthropic (anthropics/fermats-last-theorem 6e837e7, Mathlib v4.33.0) ligada em atk-fermat, nunca compilada neste repositório (registro/EXECUCOES_EXTERNAS_20261223.json)",
+          "reducao": "provado no kernel para 3 ≤ n ≤ 22 e todo primo regular (ATK.FermatRegular); para 23, 29, 31 falta só o critério de Kummer (ATK.KummerBernoulli); 37 é irregular (irregular_37); ponte única com Mordell–Weil: curva de Frey (ATK.PonteFreyMW.equacao_frey_mw)"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.BealDarmonMerel.DarmonMerel",
+          "cabeca": "ATK.BealDarmonMerel.DarmonMerel",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "Darmon–Merel (1997), Poonen (1998)",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.BealDarmonMerel.beal_iff_residual_dm",
+      "alvo": "Beal",
+      "modulo": "ATK.BealDarmonMerel",
+      "situacao": "CLASSE_2",
+      "motivo": "pior hipótese real: classe 2",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.BealDarmonMerel.DarmonMerel",
+          "cabeca": "ATK.BealDarmonMerel.DarmonMerel",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "Darmon–Merel (1997), Poonen (1998)",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.BealFLT.beal_iff_mdc_pequeno",
+      "alvo": "Beal",
+      "modulo": "ATK.BealFLT",
+      "situacao": "FECHA_DADO_CERTIFICADO_EXTERNO",
+      "motivo": "única hipótese real restante tem certificado externo (VERIFIED_EXTERNAL); não fecha no kernel",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "FermatLastTheorem",
+          "cabeca": "FermatLastTheorem",
+          "classe": 2,
+          "estado": "VERIFIED_EXTERNAL",
+          "justificativa": "Wiles (1995), Taylor–Wiles (1995); formalização completa da Anthropic (anthropics/fermats-last-theorem 6e837e7, Mathlib v4.33.0) ligada em atk-fermat, nunca compilada neste repositório (registro/EXECUCOES_EXTERNAS_20261223.json)",
+          "reducao": "provado no kernel para 3 ≤ n ≤ 22 e todo primo regular (ATK.FermatRegular); para 23, 29, 31 falta só o critério de Kummer (ATK.KummerBernoulli); 37 é irregular (irregular_37); ponte única com Mordell–Weil: curva de Frey (ATK.PonteFreyMW.equacao_frey_mw)"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.BealFLT.beal_iff_mdc_pequeno_pairwise",
+      "alvo": "Beal",
+      "modulo": "ATK.BealFLT",
+      "situacao": "FECHA_DADO_CERTIFICADO_EXTERNO",
+      "motivo": "única hipótese real restante tem certificado externo (VERIFIED_EXTERNAL); não fecha no kernel",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "FermatLastTheorem",
+          "cabeca": "FermatLastTheorem",
+          "classe": 2,
+          "estado": "VERIFIED_EXTERNAL",
+          "justificativa": "Wiles (1995), Taylor–Wiles (1995); formalização completa da Anthropic (anthropics/fermats-last-theorem 6e837e7, Mathlib v4.33.0) ligada em atk-fermat, nunca compilada neste repositório (registro/EXECUCOES_EXTERNAS_20261223.json)",
+          "reducao": "provado no kernel para 3 ≤ n ≤ 22 e todo primo regular (ATK.FermatRegular); para 23, 29, 31 falta só o critério de Kummer (ATK.KummerBernoulli); 37 é irregular (irregular_37); ponte única com Mordell–Weil: curva de Frey (ATK.PonteFreyMW.equacao_frey_mw)"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.BealFermat.beal_iff_residual",
+      "alvo": "Beal",
+      "modulo": "ATK.BealFermat",
+      "situacao": "FECHA_DADO_CERTIFICADO_EXTERNO",
+      "motivo": "única hipótese real restante tem certificado externo (VERIFIED_EXTERNAL); não fecha no kernel",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "FermatLastTheorem",
+          "cabeca": "FermatLastTheorem",
+          "classe": 2,
+          "estado": "VERIFIED_EXTERNAL",
+          "justificativa": "Wiles (1995), Taylor–Wiles (1995); formalização completa da Anthropic (anthropics/fermats-last-theorem 6e837e7, Mathlib v4.33.0) ligada em atk-fermat, nunca compilada neste repositório (registro/EXECUCOES_EXTERNAS_20261223.json)",
+          "reducao": "provado no kernel para 3 ≤ n ≤ 22 e todo primo regular (ATK.FermatRegular); para 23, 29, 31 falta só o critério de Kummer (ATK.KummerBernoulli); 37 é irregular (irregular_37); ponte única com Mordell–Weil: curva de Frey (ATK.PonteFreyMW.equacao_frey_mw)"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ResiduosExatos.beal_residuo",
+      "alvo": "Beal",
+      "modulo": "ATK.ResiduosExatos",
+      "situacao": "FECHA_DADO_CERTIFICADO_EXTERNO",
+      "motivo": "única hipótese real restante tem certificado externo (VERIFIED_EXTERNAL); não fecha no kernel",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "FermatLastTheorem",
+          "cabeca": "FermatLastTheorem",
+          "classe": 2,
+          "estado": "VERIFIED_EXTERNAL",
+          "justificativa": "Wiles (1995), Taylor–Wiles (1995); formalização completa da Anthropic (anthropics/fermats-last-theorem 6e837e7, Mathlib v4.33.0) ligada em atk-fermat, nunca compilada neste repositório (registro/EXECUCOES_EXTERNAS_20261223.json)",
+          "reducao": "provado no kernel para 3 ≤ n ≤ 22 e todo primo regular (ATK.FermatRegular); para 23, 29, 31 falta só o critério de Kummer (ATK.KummerBernoulli); 37 é irregular (irregular_37); ponte única com Mordell–Weil: curva de Frey (ATK.PonteFreyMW.equacao_frey_mw)"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.BealCompleto.residual_de_beal",
+      "alvo": "Beal",
+      "modulo": "ATK.BealCompleto",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.Conditional.Beal.BealConjecture",
+          "cabeca": "ATK.Conditional.Beal.BealConjecture",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < a",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < b",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < c",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.BealCompleto.ResidualFinal x y z",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "a.Coprime b",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "a ^ x + b ^ y = c ^ z",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.BealFermat.residual_de_beal",
+      "alvo": "Beal",
+      "modulo": "ATK.BealFermat",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.Conditional.Beal.BealConjecture",
+          "cabeca": "ATK.Conditional.Beal.BealConjecture",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "2 < x",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "2 < y",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "2 < z",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "x.gcd (y.gcd z) ≤ 2",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < a",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < b",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < c",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "a ^ x + b ^ y = c ^ z",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.BealPartial.bealIgual_de_beal",
+      "alvo": "Beal",
+      "modulo": "ATK.BealPartial",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.Conditional.Beal.BealConjecture",
+          "cabeca": "ATK.Conditional.Beal.BealConjecture",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < a",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < b",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < c",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "2 < n",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "a ^ n + b ^ n = c ^ n",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.MundoHipotetico.oraculo_beal",
+      "alvo": "Beal",
+      "modulo": "ATK.MundoHipotetico",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.Conditional.Beal.BealConjecture",
+          "cabeca": "ATK.Conditional.Beal.BealConjecture",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < a",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < b",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < c",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "2 < x",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "2 < y",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "2 < z",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "a ^ x + b ^ y = c ^ z",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.Obstrucoes.refuta_beal",
+      "alvo": "Beal",
+      "modulo": "ATK.Obstrucoes",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.Obstrucoes.ObstrucaoBeal a b c x y z",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.Conditional.Beal.BealConjecture",
+          "cabeca": "ATK.Conditional.Beal.BealConjecture",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.HodgeOficial.hodge_cl_zero_iff",
+      "alvo": "Hodge",
+      "modulo": "ATK.HodgeOficial",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "∀ (V : ATK.HodgeOficial.VariedadeProjetivaLisa) (p : ℕ) (z : AlgebraicGeometry.AlgebraicCycle V.X ℚ), C.cl V p z = 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.HodgeOficial.hodge_iff_imagem",
+      "alvo": "Hodge",
+      "modulo": "ATK.HodgeOficial",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.HodgeOficial.Coerente C",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.IntegracaoFCPNP.pneNP_iff_fc",
+      "alvo": "PNP",
+      "modulo": "ATK.IntegracaoFCPNP",
+      "situacao": "CLASSE_1",
+      "motivo": "pior hipótese real: classe 1",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.TranscodificadoresFC.transcodificadores"
+          ],
+          "premissa": "ATK.IntegracaoFCPNP.Transcodificadores",
+          "cabeca": "ATK.IntegracaoFCPNP.Transcodificadores",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.TranscodificadoresFC.transcodificadores"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [
+          "ATK.TranscodificadoresFC.pneNP_iff_fc_incondicional"
+        ],
+        "gerado_no_build": false,
+        "gerado": "ATK.Incondicionais.IntegracaoFCPNP.pneNP_iff_fc",
+        "enunciado_composto": "ATK.LigacaoPNP.PneNP ↔ ATK.FC.ComplexityTheory.P ≠ ATK.FC.ComplexityTheory.NP",
+        "axiomas_gerado": []
+      }
+    },
+    {
+      "teorema": "ATK.Termos.PNP.pneNP_de_fiel",
+      "alvo": "PNP",
+      "modulo": "ATK.Termos",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.Termos.PNP.FielL2 M",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ClosedMath.rh_iff_equador",
+      "alvo": "RH",
+      "modulo": "ATK.ClosedMathToro",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "r ≠ 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.DBN.rh_iff_Lambda_eq_zero",
+      "alvo": "RH",
+      "modulo": "ATK.DeBruijnNewman",
+      "situacao": "CLASSE_2",
+      "motivo": "pior hipótese real: classe 2",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.DBN.S.Nonempty",
+          "cabeca": "Set.Nonempty",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "de Bruijn (1950), Newman (1976): o conjunto dos t com H_t de zeros reais é não vazio, limitado inferiormente, fechado e para cima",
+          "reducao": "—"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "BddBelow ATK.DBN.S",
+          "cabeca": "BddBelow",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "de Bruijn (1950), Newman (1976): o conjunto dos t com H_t de zeros reais é não vazio, limitado inferiormente, fechado e para cima",
+          "reducao": "—"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.DBNF.isClosed_S"
+          ],
+          "premissa": "IsClosed ATK.DBN.S",
+          "cabeca": "IsClosed",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.DBNF.isClosed_S"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "∀ s ∈ ATK.DBN.S, ∀ (t : ℝ), s ≤ t → t ∈ ATK.DBN.S",
+          "cabeca": "[anonymous]",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "de Bruijn (1950), Newman (1976): o conjunto dos t com H_t de zeros reais é não vazio, limitado inferiormente, fechado e para cima",
+          "reducao": "—"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "0 ≤ ATK.DBN.Lambda",
+          "cabeca": "LE.le",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "Rodgers–Tao (2020): Λ ≥ 0",
+          "reducao": "mesmo conteúdo de ATK.ZeroClasses.PontesRH.PonteRodgersTao"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [],
+        "gerado_no_build": true,
+        "gerado": "ATK.Incondicionais.DBN.rh_iff_Lambda_eq_zero",
+        "enunciado_composto": "ATK.DBN.S.Nonempty →\n  BddBelow ATK.DBN.S →\n    (∀ s ∈ ATK.DBN.S, ∀ (t : ℝ), s ≤ t → t ∈ ATK.DBN.S) → 0 ≤ ATK.DBN.Lambda → (RiemannHypothesis ↔ ATK.DBN.Lambda = 0)",
+        "axiomas_gerado": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "teorema": "ATK.DBN.rh_iff_Lambda_le_zero",
+      "alvo": "RH",
+      "modulo": "ATK.DeBruijnNewman",
+      "situacao": "CLASSE_2",
+      "motivo": "pior hipótese real: classe 2",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.DBN.S.Nonempty",
+          "cabeca": "Set.Nonempty",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "de Bruijn (1950), Newman (1976): o conjunto dos t com H_t de zeros reais é não vazio, limitado inferiormente, fechado e para cima",
+          "reducao": "—"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "BddBelow ATK.DBN.S",
+          "cabeca": "BddBelow",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "de Bruijn (1950), Newman (1976): o conjunto dos t com H_t de zeros reais é não vazio, limitado inferiormente, fechado e para cima",
+          "reducao": "—"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.DBNF.isClosed_S"
+          ],
+          "premissa": "IsClosed ATK.DBN.S",
+          "cabeca": "IsClosed",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.DBNF.isClosed_S"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "∀ s ∈ ATK.DBN.S, ∀ (t : ℝ), s ≤ t → t ∈ ATK.DBN.S",
+          "cabeca": "[anonymous]",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "de Bruijn (1950), Newman (1976): o conjunto dos t com H_t de zeros reais é não vazio, limitado inferiormente, fechado e para cima",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [
+          "ATK.DBNF.rh_iff_Lambda_le_zero'"
+        ],
+        "gerado_no_build": false,
+        "gerado": "ATK.Incondicionais.DBN.rh_iff_Lambda_le_zero",
+        "enunciado_composto": "ATK.DBN.S.Nonempty →\n  BddBelow ATK.DBN.S → (∀ s ∈ ATK.DBN.S, ∀ (t : ℝ), s ≤ t → t ∈ ATK.DBN.S) → (RiemannHypothesis ↔ ATK.DBN.Lambda ≤ 0)",
+        "axiomas_gerado": []
+      }
+    },
+    {
+      "teorema": "ATK.DBNF.rh_iff_Lambda_le_zero'",
+      "alvo": "RH",
+      "modulo": "ATK.DBNFechado",
+      "situacao": "CLASSE_2",
+      "motivo": "pior hipótese real: classe 2",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.DBN.S.Nonempty",
+          "cabeca": "Set.Nonempty",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "de Bruijn (1950), Newman (1976): o conjunto dos t com H_t de zeros reais é não vazio, limitado inferiormente, fechado e para cima",
+          "reducao": "—"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "BddBelow ATK.DBN.S",
+          "cabeca": "BddBelow",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "de Bruijn (1950), Newman (1976): o conjunto dos t com H_t de zeros reais é não vazio, limitado inferiormente, fechado e para cima",
+          "reducao": "—"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "∀ s ∈ ATK.DBN.S, ∀ (t : ℝ), s ≤ t → t ∈ ATK.DBN.S",
+          "cabeca": "[anonymous]",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "de Bruijn (1950), Newman (1976): o conjunto dos t com H_t de zeros reais é não vazio, limitado inferiormente, fechado e para cima",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.DInfinito.rh_iff_dInf_eq_zero",
+      "alvo": "RH",
+      "modulo": "ATK.DInfinito",
+      "situacao": "CLASSE_1",
+      "motivo": "pior hipótese real: classe 1",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.ZeroClasses.LittlewoodMu.necessidadeRH"
+          ],
+          "premissa": "ATK.FechamentoO1.NecessidadeRH",
+          "cabeca": "ATK.FechamentoO1.NecessidadeRH",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.ZeroClasses.LittlewoodMu.necessidadeRH"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [],
+        "gerado_no_build": true,
+        "gerado": "ATK.Incondicionais.DInfinito.rh_iff_dInf_eq_zero",
+        "enunciado_composto": "RiemannHypothesis ↔ ATK.DInfinito.dInf = 0",
+        "axiomas_gerado": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "teorema": "ATK.FechamentoO1.entradas_iff_rh",
+      "alvo": "RH",
+      "modulo": "ATK.FechamentoO1",
+      "situacao": "CLASSE_1",
+      "motivo": "pior hipótese real: classe 1",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.ZeroClasses.LittlewoodMu.necessidadeRH"
+          ],
+          "premissa": "ATK.FechamentoO1.NecessidadeRH",
+          "cabeca": "ATK.FechamentoO1.NecessidadeRH",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.ZeroClasses.LittlewoodMu.necessidadeRH"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [],
+        "gerado_no_build": true,
+        "gerado": "ATK.Incondicionais.FechamentoO1.entradas_iff_rh",
+        "enunciado_composto": "ATK.NecessidadeBD.EntradasNecessidade ↔ RiemannHypothesis",
+        "axiomas_gerado": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "teorema": "ATK.FechamentoO1.rh_iff_DN",
+      "alvo": "RH",
+      "modulo": "ATK.FechamentoO1",
+      "situacao": "CLASSE_1",
+      "motivo": "pior hipótese real: classe 1",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.ZeroClasses.LittlewoodMu.necessidadeRH"
+          ],
+          "premissa": "ATK.FechamentoO1.NecessidadeRH",
+          "cabeca": "ATK.FechamentoO1.NecessidadeRH",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.ZeroClasses.LittlewoodMu.necessidadeRH"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [
+          "ATK.NecessidadeRH.rh_iff_DN",
+          "ATK.ZeroClasses.LittlewoodMu.rh_iff_DN_classico"
+        ],
+        "gerado_no_build": false,
+        "gerado": "ATK.Incondicionais.FechamentoO1.rh_iff_DN",
+        "enunciado_composto": "RiemannHypothesis ↔ Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+        "axiomas_gerado": []
+      }
+    },
+    {
+      "teorema": "ATK.NecessidadeBD.rh_iff_DN_of_entradas",
+      "alvo": "RH",
+      "modulo": "ATK.NecessidadeBD",
+      "situacao": "CLASSE_1",
+      "motivo": "pior hipótese real: classe 1",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.ZeroClasses.LittlewoodMu.entradas"
+          ],
+          "premissa": "RiemannHypothesis → ATK.NecessidadeBD.EntradasNecessidade",
+          "cabeca": "[anonymous]",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.ZeroClasses.LittlewoodMu.entradas"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [
+          "ATK.NecessidadeRH.rh_iff_DN",
+          "ATK.ZeroClasses.LittlewoodMu.rh_iff_DN_classico"
+        ],
+        "gerado_no_build": false,
+        "gerado": "ATK.Incondicionais.NecessidadeBD.rh_iff_DN_of_entradas",
+        "enunciado_composto": "RiemannHypothesis ↔ Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+        "axiomas_gerado": []
+      }
+    },
+    {
+      "teorema": "ATK.ObligationChains.rh_iff_tn",
+      "alvo": "RH",
+      "modulo": "ATK.ObligationChains",
+      "situacao": "CLASSE_1",
+      "motivo": "pior hipótese real: classe 1",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.MapaLacunas.rh_edrei"
+          ],
+          "premissa": "ATK.ObligationChains.RH_Edrei",
+          "cabeca": "ATK.ObligationChains.RH_Edrei",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.MapaLacunas.rh_edrei"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [
+          "ATK.MapaLacunas.rh_iff_tn"
+        ],
+        "gerado_no_build": false,
+        "gerado": "ATK.Incondicionais.ObligationChains.rh_iff_tn",
+        "enunciado_composto": "RiemannHypothesis ↔ ATK.ObligationChains.RH_TN",
+        "axiomas_gerado": []
+      }
+    },
+    {
+      "teorema": "ATK.QuasiRiemann.rh_iff_faixa",
+      "alvo": "RH",
+      "modulo": "ATK.QuasiRiemann",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.QuasiRiemann.ZeroLivreAcima θ",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.QuasiRiemann.rh_iff_faixa_sete_oitavos",
+      "alvo": "RH",
+      "modulo": "ATK.QuasiRiemann",
+      "situacao": "CLASSE_2",
+      "motivo": "pior hipótese real: classe 2",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.QuasiRiemann.QuasiRH",
+          "cabeca": "ATK.QuasiRiemann.QuasiRH",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "OpenAI (2026), openai/math 1581d4c: provada em Lean e certificada no CI do M-Core (atk-kernel/externo, execução 38735388197) na Mathlib d13f23b; prova externa, texto sem revisão por pares",
+          "reducao": "não importável no build do kernel (Mathlib 56a0058) sem porte; ver registro/EXECUCOES_EXTERNAS_20261223.json; versão interna incondicional: θ = 1 (ATK.QuasiRiemann.zeroLivre_um)"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.RHConvergence.rh_iff_limit_zero_of_criterion",
+      "alvo": "RH",
+      "modulo": "ATK.RHConvergence",
+      "situacao": "CLASSE_1",
+      "motivo": "pior hipótese real: classe 1",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.NecessidadeRH.bdDistSq_iff_rh"
+          ],
+          "premissa": "Filter.Tendsto ATK.Riemann.bdDistSq Filter.atTop (nhds 0) ↔ RiemannHypothesis",
+          "cabeca": "Iff",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.NecessidadeRH.bdDistSq_iff_rh"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [],
+        "gerado_no_build": true,
+        "gerado": "ATK.Incondicionais.RHConvergence.rh_iff_limit_zero_of_criterion",
+        "enunciado_composto": "RiemannHypothesis ↔ ⨅ N, ATK.Riemann.bdDistSq N = 0",
+        "axiomas_gerado": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "teorema": "ATK.ZeroClasses.BDPisoExato.rh_iff_taxa",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.BDPisoExato",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.ZeroClasses.BDTheta.Teta < σ",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "σ < 1",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.BDPisoExato.rh_iff_taxa_um",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.BDPisoExato",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < σ₀",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "σ₀ < 1",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.BDTheta.rh_iff_taxa_de_piso",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.BDTheta",
+      "situacao": "CLASSE_1",
+      "motivo": "pior hipótese real: classe 1",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.ZeroClasses.BDPisoExato.pisoPonderado"
+          ],
+          "premissa": "ATK.ZeroClasses.BDTheta.PisoPonderado",
+          "cabeca": "ATK.ZeroClasses.BDTheta.PisoPonderado",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.ZeroClasses.BDPisoExato.pisoPonderado"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < σ₀",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "σ₀ < 1",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [
+          "ATK.ZeroClasses.BDPisoExato.rh_iff_taxa_um"
+        ],
+        "gerado_no_build": false,
+        "gerado": "ATK.Incondicionais.ZeroClasses.BDTheta.rh_iff_taxa_de_piso",
+        "enunciado_composto": "∀ {σ₀ : ℝ}, 1 / 2 < σ₀ → σ₀ < 1 → (RiemannHypothesis ↔ ATK.ZeroClasses.BDTheta.TaxaDN σ₀ (2 * σ₀ - 1))",
+        "axiomas_gerado": []
+      }
+    },
+    {
+      "teorema": "ATK.ZeroClasses.Lagarias.monotonia_iff_RH_de",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.Lagarias",
+      "situacao": "CLASSE_1",
+      "motivo": "pior hipótese real: classe 1",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.ZeroClasses.LagariasHadamard.rec_monotonia"
+          ],
+          "premissa": "ATK.ZeroClasses.Lagarias.RecMonotonia",
+          "cabeca": "ATK.ZeroClasses.Lagarias.RecMonotonia",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.ZeroClasses.LagariasHadamard.rec_monotonia"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [
+          "ATK.ZeroClasses.LagariasHadamard.monotonia_iff_RH"
+        ],
+        "gerado_no_build": false,
+        "gerado": "ATK.Incondicionais.ZeroClasses.Lagarias.monotonia_iff_RH_de",
+        "enunciado_composto": "(∀ (t : ℝ), StrictMonoOn (fun σ => ‖ATK.BaseRiemannXi.riemannXi (↑σ + ↑t * Complex.I)‖) (Set.Ioi (1 / 2))) ↔\n  RiemannHypothesis",
+        "axiomas_gerado": []
+      }
+    },
+    {
+      "teorema": "ATK.ZeroClasses.Lagarias.positividade_iff_RH_de",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.Lagarias",
+      "situacao": "CLASSE_1",
+      "motivo": "pior hipótese real: classe 1",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.ZeroClasses.LagariasHadamard.rec_lagarias"
+          ],
+          "premissa": "ATK.ZeroClasses.Lagarias.RecLagarias",
+          "cabeca": "ATK.ZeroClasses.Lagarias.RecLagarias",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.ZeroClasses.LagariasHadamard.rec_lagarias"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [
+          "ATK.ZeroClasses.LagariasHadamard.positividade_iff_RH"
+        ],
+        "gerado_no_build": false,
+        "gerado": "ATK.Incondicionais.ZeroClasses.Lagarias.positividade_iff_RH_de",
+        "enunciado_composto": "(∀ (s : ℂ), 1 / 2 < s.re → ATK.BaseRiemannXi.riemannXi s ≠ 0 → 0 ≤ ATK.ZeroClasses.Lagarias.Lg s) ↔ RiemannHypothesis",
+        "axiomas_gerado": []
+      }
+    },
+    {
+      "teorema": "ATK.ZeroClasses.PontesRH.passo_iff_rh",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.PontesRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "0 < δ",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.PontesRH.rh_iff_lambda_zero",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.PontesRH",
+      "situacao": "CLASSE_2",
+      "motivo": "pior hipótese real: classe 2",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.ZeroClasses.PontesRH.PonteDeBruijnNewman",
+          "cabeca": "ATK.ZeroClasses.PontesRH.PonteDeBruijnNewman",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "de Bruijn (1950), Newman (1976)",
+          "reducao": "—"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.ZeroClasses.PontesRH.PonteRodgersTao",
+          "cabeca": "ATK.ZeroClasses.PontesRH.PonteRodgersTao",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "Rodgers–Tao (2020): Λ ≥ 0",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.BohrLandau.direita_vazia_de_rh",
+      "alvo": "RH",
+      "modulo": "ATK.BohrLandau",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < δ",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.BohrLandau.esquerda_vazia_de_rh",
+      "alvo": "RH",
+      "modulo": "ATK.BohrLandau",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < δ",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.BohrLandau.rh_bohrLandau",
+      "alvo": "RH",
+      "modulo": "ATK.BohrLandau",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < δ",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.BohrLandau.rh_densidade",
+      "alvo": "RH",
+      "modulo": "ATK.BohrLandau",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < δ",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "U ∈ nhds 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.CaudaMeio.cauda_refuta",
+      "alvo": "RH",
+      "modulo": "ATK.CaudaMeio",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "ρ ∈ ATK.ZetaSimetria.Z",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ρ.re = 1 / 2 + ε",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ε ≠ 0",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.DBN.Lambda_le_zero_of_rh",
+      "alvo": "RH",
+      "modulo": "ATK.DeBruijnNewman",
+      "situacao": "CLASSE_2",
+      "motivo": "pior hipótese real: classe 2",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "BddBelow ATK.DBN.S",
+          "cabeca": "BddBelow",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "de Bruijn (1950), Newman (1976): o conjunto dos t com H_t de zeros reais é não vazio, limitado inferiormente, fechado e para cima",
+          "reducao": "—"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.DBN.rh_todo_t",
+      "alvo": "RH",
+      "modulo": "ATK.DeBruijnNewman",
+      "situacao": "CLASSE_2",
+      "motivo": "pior hipótese real: classe 2",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "∀ s ∈ ATK.DBN.S, ∀ (t : ℝ), s ≤ t → t ∈ ATK.DBN.S",
+          "cabeca": "[anonymous]",
+          "classe": 2,
+          "estado": "PROOF_REQUIRED",
+          "justificativa": "de Bruijn (1950), Newman (1976): o conjunto dos t com H_t de zeros reais é não vazio, limitado inferiormente, fechado e para cima",
+          "reducao": "—"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 ≤ t",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.DBN.H t z = 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.EixoDeslocado.par_deslocado_refuta",
+      "alvo": "RH",
+      "modulo": "ATK.EixoDeslocado",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "ρ₁ ∈ ATK.ZetaSimetria.Z",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ρ₂ ∈ ATK.ZetaSimetria.Z",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.EixoDeslocado.eps ρ₁ ρ₂ ≠ 0",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.EixoDeslocado.re_de_rh",
+      "alvo": "RH",
+      "modulo": "ATK.EixoDeslocado",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ρ ∈ ATK.ZetaSimetria.Z",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.EixoDeslocado.rh_um_por_altura",
+      "alvo": "RH",
+      "modulo": "ATK.EixoDeslocado",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ρ₁ ∈ ATK.ZetaSimetria.Z",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ρ₂ ∈ ATK.ZetaSimetria.Z",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ρ₁.im = ρ₂.im",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ErrosAnaliticos.texto_equivalencia_daria_nao_rh",
+      "alvo": "RH",
+      "modulo": "ATK.ErrosAnaliticos",
+      "situacao": "CLASSE_3",
+      "motivo": "pior hipótese real: classe 3",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis ↔ ∀ T > 2, 0 < ATK.ErrosAnaliticos.Mplus T",
+          "cabeca": "Iff",
+          "classe": 3,
+          "estado": "OPEN_MATH",
+          "justificativa": "contrafactual: a premissa é uma equivalência candidata; o teorema mostra que ela implicaria ¬RH (critério de refutação da afirmação, não lacuna)",
+          "reducao": "—"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.FechamentoO1.NecessidadeRH.deducao",
+      "alvo": "RH",
+      "modulo": "ATK.FechamentoO1",
+      "situacao": "CLASSE_1",
+      "motivo": "pior hipótese real: classe 1",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.ZeroClasses.LittlewoodMu.necessidadeRH"
+          ],
+          "premissa": "ATK.FechamentoO1.NecessidadeRH",
+          "cabeca": "ATK.FechamentoO1.NecessidadeRH",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.ZeroClasses.LittlewoodMu.necessidadeRH"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.ZeroClasses.RvM.riemannVonMangoldt"
+          ],
+          "premissa": "ATK.FechamentoO1.RiemannVonMangoldt",
+          "cabeca": "ATK.FechamentoO1.RiemannVonMangoldt",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.ZeroClasses.RvM.riemannVonMangoldt"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.ZeroClasses.Hadamard.hadamardXi"
+          ],
+          "premissa": "ATK.FechamentoO1.HadamardXi",
+          "cabeca": "ATK.FechamentoO1.HadamardXi",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.ZeroClasses.Hadamard.hadamardXi"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.ZeroClasses.LittlewoodRH.littlewoodSobRH"
+          ],
+          "premissa": "ATK.FechamentoO1.LittlewoodSobRH",
+          "cabeca": "ATK.FechamentoO1.LittlewoodSobRH",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.ZeroClasses.LittlewoodRH.littlewoodSobRH"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [
+          "ATK.ZeroClasses.LittlewoodMu.entradas"
+        ],
+        "gerado_no_build": false,
+        "gerado": "ATK.Incondicionais.FechamentoO1.NecessidadeRH.deducao",
+        "enunciado_composto": "RiemannHypothesis → ATK.NecessidadeBD.EntradasNecessidade",
+        "axiomas_gerado": []
+      }
+    },
+    {
+      "teorema": "ATK.FechamentoO1.NecessidadeRH.littlewood",
+      "alvo": "RH",
+      "modulo": "ATK.FechamentoO1",
+      "situacao": "CLASSE_1",
+      "motivo": "pior hipótese real: classe 1",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.ZeroClasses.LittlewoodMu.necessidadeRH"
+          ],
+          "premissa": "ATK.FechamentoO1.NecessidadeRH",
+          "cabeca": "ATK.FechamentoO1.NecessidadeRH",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.ZeroClasses.LittlewoodMu.necessidadeRH"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < δ",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [
+          "ATK.ZeroClasses.LittlewoodRH.littlewoodSobRH"
+        ],
+        "gerado_no_build": false,
+        "gerado": "ATK.Incondicionais.FechamentoO1.NecessidadeRH.littlewood",
+        "enunciado_composto": "ATK.FechamentoO1.LittlewoodSobRH",
+        "axiomas_gerado": []
+      }
+    },
+    {
+      "teorema": "ATK.GramExato.refuta_rh",
+      "alvo": "RH",
+      "modulo": "ATK.GramExato",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "∀ (N : ℕ) (i : Fin N), ATK.GramBaezDuarte.ip.B (ATK.GramBaezDuarte.rhoL N i) h = 0",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ATK.GramBaezDuarte.ip.B h h",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.GramBaezDuarte.ip.B ATK.GramBaezDuarte.chiL h ≠ 0",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.JanelasOrdemK.nao_rh_de_janelaK",
+      "alvo": "RH",
+      "modulo": "ATK.JanelasOrdemK",
+      "situacao": "CLASSE_1",
+      "motivo": "pior hipótese real: classe 1",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.MapaLacunas.rh_edrei"
+          ],
+          "premissa": "ATK.ObligationChains.RH_Edrei",
+          "cabeca": "ATK.ObligationChains.RH_Edrei",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.MapaLacunas.rh_edrei"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "(ATK.JanelasOrdemK.janelaK k n).det < 0",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [
+          "ATK.MapaLacunas.nao_rh_de_janelaK"
+        ],
+        "gerado_no_build": false,
+        "gerado": "ATK.Incondicionais.JanelasOrdemK.nao_rh_de_janelaK",
+        "enunciado_composto": "∀ (k n : ℕ), (ATK.JanelasOrdemK.janelaK k n).det < 0 → ¬RiemannHypothesis",
+        "axiomas_gerado": []
+      }
+    },
+    {
+      "teorema": "ATK.Lemas.RH.cotaResidual_of_rh",
+      "alvo": "RH",
+      "modulo": "ATK.Lemas.RH.Reciproca",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.Li.rh_parcelas",
+      "alvo": "RH",
+      "modulo": "ATK.LiCriterio",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ρ ∈ ATK.ZetaSimetria.Z",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.LiTrunc.liT_mono",
+      "alvo": "RH",
+      "modulo": "ATK.LiTruncado",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "T ≤ T'",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.MapaLacunas.nao_rh_de_janela",
+      "alvo": "RH",
+      "modulo": "ATK.MapaLacunas",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "(ATK.ObligationChains.janela n).det < 0",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.MapaLacunas.nao_rh_de_janelaK",
+      "alvo": "RH",
+      "modulo": "ATK.MapaLacunas",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "(ATK.JanelasOrdemK.janelaK k n).det < 0",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.MapaLacunas.nao_rh_de_menor",
+      "alvo": "RH",
+      "modulo": "ATK.MapaLacunas",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "StrictMono I",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "StrictMono J",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "((ATK.ToeplitzTN.toep ATK.XiTP.aXi).submatrix I J).det < 0",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.MapaLacunas.rh_edrei",
+      "alvo": "RH",
+      "modulo": "ATK.MapaLacunas",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "StrictMono rows",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "StrictMono cols",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.MundoHipotetico.oraculo_rh",
+      "alvo": "RH",
+      "modulo": "ATK.MundoHipotetico",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "riemannZeta s = 0",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "¬∃ n, s = -2 * (↑n + 1)",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "s ≠ 1",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.NecessidadeBD.necessidade_de_entradas",
+      "alvo": "RH",
+      "modulo": "ATK.NecessidadeBD",
+      "situacao": "CLASSE_1",
+      "motivo": "pior hipótese real: classe 1",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.ZeroClasses.LittlewoodMu.entradas"
+          ],
+          "premissa": "RiemannHypothesis → ATK.NecessidadeBD.EntradasNecessidade",
+          "cabeca": "[anonymous]",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.ZeroClasses.LittlewoodMu.entradas"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "U ∈ nhds 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [
+          "ATK.RHExternalBridge.exact_limit",
+          "ATK.NecessidadeRH.necessidade"
+        ],
+        "gerado_no_build": false,
+        "gerado": "ATK.Incondicionais.NecessidadeBD.necessidade_de_entradas",
+        "enunciado_composto": "RiemannHypothesis → Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+        "axiomas_gerado": []
+      }
+    },
+    {
+      "teorema": "ATK.NecessidadeRH.iInf_DN_le_J_RH",
+      "alvo": "RH",
+      "modulo": "ATK.NecessidadeRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ε ≤ 1 / 4",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.NecessidadeRH.necessidade",
+      "alvo": "RH",
+      "modulo": "ATK.NecessidadeRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "U ∈ nhds 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.NecessidadeRH.norm_razao_rho",
+      "alvo": "RH",
+      "modulo": "ATK.NecessidadeRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ε ≤ 1 / 4",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.NecessidadeRH.tendsto_J_RH",
+      "alvo": "RH",
+      "modulo": "ATK.NecessidadeRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "U ∈ nhds 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ObligationChains.nao_rh_de_janela",
+      "alvo": "RH",
+      "modulo": "ATK.ObligationChains",
+      "situacao": "CLASSE_1",
+      "motivo": "pior hipótese real: classe 1",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.MapaLacunas.rh_edrei"
+          ],
+          "premissa": "ATK.ObligationChains.RH_Edrei",
+          "cabeca": "ATK.ObligationChains.RH_Edrei",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.MapaLacunas.rh_edrei"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "(ATK.ObligationChains.janela n).det < 0",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [
+          "ATK.MapaLacunas.nao_rh_de_janela"
+        ],
+        "gerado_no_build": false,
+        "gerado": "ATK.Incondicionais.ObligationChains.nao_rh_de_janela",
+        "enunciado_composto": "∀ (n : ℕ), (ATK.ObligationChains.janela n).det < 0 → ¬RiemannHypothesis",
+        "axiomas_gerado": []
+      }
+    },
+    {
+      "teorema": "ATK.ObligationChains.nao_rh_de_menor",
+      "alvo": "RH",
+      "modulo": "ATK.ObligationChains",
+      "situacao": "CLASSE_1",
+      "motivo": "pior hipótese real: classe 1",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [
+            "ATK.MapaLacunas.rh_edrei"
+          ],
+          "premissa": "ATK.ObligationChains.RH_Edrei",
+          "cabeca": "ATK.ObligationChains.RH_Edrei",
+          "classe": 1,
+          "estado": "CLOSED_MATH",
+          "justificativa": "teorema com o mesmo enunciado no kernel, só axiomas padrão",
+          "reducao": "composição: ATK.MapaLacunas.rh_edrei"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "StrictMono I",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "StrictMono J",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "((ATK.ToeplitzTN.toep ATK.XiTP.aXi).submatrix I J).det < 0",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {
+        "ja_existe_como": [
+          "ATK.MapaLacunas.nao_rh_de_menor"
+        ],
+        "gerado_no_build": false,
+        "gerado": "ATK.Incondicionais.ObligationChains.nao_rh_de_menor",
+        "enunciado_composto": "∀ {r : ℕ} {I J : Fin r → ℕ},\n  StrictMono I → StrictMono J → ((ATK.ToeplitzTN.toep ATK.XiTP.aXi).submatrix I J).det < 0 → ¬RiemannHypothesis",
+        "axiomas_gerado": []
+      }
+    },
+    {
+      "teorema": "ATK.PerronSuave.continuous_phi_linha",
+      "alvo": "RH",
+      "modulo": "ATK.PerronSuave",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < N",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < w.re + σ",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.PerronSuave.desloca_AN",
+      "alvo": "RH",
+      "modulo": "ATK.PerronSuave",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < N",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ε ≤ 1 / 4",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 ≤ η",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "η < 1",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 ≤ CF",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "∀ (s : ℂ), 1 / 2 + ε / 2 ≤ s.re → ‖ATK.RHLogZeta.F s‖ ≤ CF * (1 + |s.im|) ^ η",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "w.re = 1 / 2 + ε",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.PerronSuave.differentiableAt_H1",
+      "alvo": "RH",
+      "modulo": "ATK.PerronSuave",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < N",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < w.re",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < (w + z).re",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "z + 1 ≠ 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.PerronSuave.differentiableAt_phi",
+      "alvo": "RH",
+      "modulo": "ATK.PerronSuave",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < N",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < (w + z).re",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.PerronSuave.integrable_linha",
+      "alvo": "RH",
+      "modulo": "ATK.PerronSuave",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < N",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "∀ (s : ℂ), 1 / 2 + ε / 2 ≤ s.re → ‖ATK.RHLogZeta.F s‖ ≤ CF * (1 + |s.im|) ^ η",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 ≤ η",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "η < 1",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 ≤ CF",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < m",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "m ≤ 1",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "m ≤ |σ|",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 ≤ |σ + 1|",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 + ε / 2 ≤ w.re + σ",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.PerronSuave.norm_AN_sub_le",
+      "alvo": "RH",
+      "modulo": "ATK.PerronSuave",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ε ≤ 1 / 4",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < η",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "η < 1",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.QuasiRiemann.quasi_de_rh",
+      "alvo": "RH",
+      "modulo": "ATK.QuasiRiemann",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "7 / 8 < s.re",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "riemannZeta s = 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.QuebraNaoRH.indicio_vira_zero",
+      "alvo": "RH",
+      "modulo": "ATK.QuebraNaoRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "Filter.Tendsto ρN Filter.atTop (nhds ρ)",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "∀ᶠ (N : ℕ) in Filter.atTop, ATK.TruncamentoZero.zetaN N (ρN N) = 0",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ρ.re",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ρ.re < 1",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ρ.re ≠ 1 / 2",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.QuebraNaoRH.rh_limite_na_linha",
+      "alvo": "RH",
+      "modulo": "ATK.QuebraNaoRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "Filter.Tendsto ρN Filter.atTop (nhds ρ)",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "∀ᶠ (N : ℕ) in Filter.atTop, ATK.TruncamentoZero.zetaN N (ρN N) = 0",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ρ.re",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ρ.re < 1",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.RHExternalBridge.exact_limit",
+      "alvo": "RH",
+      "modulo": "ATK.RHExternalBridge",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "U ∈ nhds 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.RHLogZeta.L_eq_log",
+      "alvo": "RH",
+      "modulo": "ATK.RHLogZeta",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "4 ≤ |t|",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "L (ATK.RHLogZeta.c₀ t) = Complex.log (riemannZeta (ATK.RHLogZeta.c₀ t))",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "∀ z ∈ Metric.ball (ATK.RHLogZeta.c₀ t) (5 / 2), HasDerivAt L (deriv riemannZeta z / riemannZeta z) z",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "x ∈ Metric.ball (ATK.RHLogZeta.c₀ t) (1 / 2)",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.RHLogZeta.differentiableAt_F",
+      "alvo": "RH",
+      "modulo": "ATK.RHLogZeta",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < s.re",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.RHLogZeta.existe_log_zeta",
+      "alvo": "RH",
+      "modulo": "ATK.RHLogZeta",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "4 ≤ |t|",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.RHLogZeta.norm_F_le",
+      "alvo": "RH",
+      "modulo": "ATK.RHLogZeta",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < δ",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "δ ≤ 1",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < η",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.RHLogZeta.norm_L_le",
+      "alvo": "RH",
+      "modulo": "ATK.RHLogZeta",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "4 ≤ |t|",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < δ",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "δ ≤ 1",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "L (ATK.RHLogZeta.c₀ t) = Complex.log (riemannZeta (ATK.RHLogZeta.c₀ t))",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "∀ z ∈ Metric.ball (ATK.RHLogZeta.c₀ t) (5 / 2), Complex.exp (L z) = riemannZeta z",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "∀ z ∈ Metric.ball (ATK.RHLogZeta.c₀ t) (5 / 2), HasDerivAt L (deriv riemannZeta z / riemannZeta z) z",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "‖z - ATK.RHLogZeta.c₀ t‖ ≤ 5 / 2 - δ",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.RHLogZeta.norm_zeta_le_RH",
+      "alvo": "RH",
+      "modulo": "ATK.RHLogZeta",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < δ",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "δ ≤ 1",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < η",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.RHLogZeta.zeta_ne_zero_of_RH",
+      "alvo": "RH",
+      "modulo": "ATK.RHLogZeta",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < s.re",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "riemannZeta s = 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.RHLogZeta.zeta₁_ne_zero_of_RH",
+      "alvo": "RH",
+      "modulo": "ATK.RHLogZeta",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < s.re",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "riemannZeta₁ s = 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.RazaoZeta.differentiableAt_E",
+      "alvo": "RH",
+      "modulo": "ATK.RazaoZeta",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < (w + ↑ε).re",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < (w + 3).re",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "w + 2 ≠ 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.RazaoZeta.norm_E_esq",
+      "alvo": "RH",
+      "modulo": "ATK.RazaoZeta",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ε ≤ 1 / 4",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "w.re = 1 / 2 - ε / 2",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.RazaoZeta.norm_E_le",
+      "alvo": "RH",
+      "modulo": "ATK.RazaoZeta",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ε ≤ 1 / 4",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 - ε / 2 ≤ w.re",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "w.re ≤ 5 / 2",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.RazaoZeta.norm_razao_le",
+      "alvo": "RH",
+      "modulo": "ATK.RazaoZeta",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ε ≤ 1 / 4",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.Regimes.nao_RH_de_suspeita",
+      "alvo": "RH",
+      "modulo": "ATK.Regimes",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "0 ≤ tol",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "riemannZeta s = 0",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "¬∃ n, s = -2 * (↑n + 1)",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "s ≠ 1",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.Regimes.SuspeitaH1 tol s",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.Regimes.suspeitaH1_silenciosa",
+      "alvo": "RH",
+      "modulo": "ATK.Regimes",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 ≤ tol",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "riemannZeta s = 0",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "¬∃ n, s = -2 * (↑n + 1)",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "s ≠ 1",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.Regimes.SuspeitaH1 tol s",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.SubelosRH.Z_de_rh",
+      "alvo": "RH",
+      "modulo": "ATK.SubelosRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < σ₀",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "σ₀ ≤ s.re",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "riemannZeta s = 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.TruncamentoZero.aproximante_refuta",
+      "alvo": "RH",
+      "modulo": "ATK.TruncamentoZero",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "ρ ∈ ATK.ZetaSimetria.Z",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ρ.re ≠ 1 / 2",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.UnifiedObligations.rh_lado_refutacao",
+      "alvo": "RH",
+      "modulo": "ATK.UnifiedObligations",
+      "situacao": "CLASSE_3",
+      "motivo": "pior hipótese real: classe 3",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "⨅ N, ATK.Conditional.Riemann.DN N ≠ 0",
+          "cabeca": "Ne",
+          "classe": 3,
+          "estado": "OPEN_MATH",
+          "justificativa": "lado de refutação: ínfimo de D_N positivo equivale a ¬RH",
+          "reducao": "não removível por prova salvo se RH for falsa"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.UnifiedObligations.rh_refutacao_de_margem",
+      "alvo": "RH",
+      "modulo": "ATK.UnifiedObligations",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "∀ (N : ℕ), ε ≤ ATK.Conditional.Riemann.DN N",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.XiCresc.tn_de_rh",
+      "alvo": "RH",
+      "modulo": "ATK.XiCrescimento",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "StrictMono rows",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "StrictMono cols",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.XiCresc.zerosNeg_of_rh",
+      "alvo": "RH",
+      "modulo": "ATK.XiCrescimento",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.Edrei.ev ATK.XiTP.aXi w = 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.Abscissa.mu_tendsto_inv_zeta",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.Abscissa",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < s.re",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "s ≠ 1",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "U ∈ nhds (riemannZeta s)⁻¹",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.BDPisoL1.taxaL_RH",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.BDPisoL1",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < σ",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "σ < 1",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.BDTaxa.DNσ_taxa_RH",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.BDTaxa",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "σ < 1",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < δ",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 + δ < σ",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.BDTaxaPiso.taxaDN_RH",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.BDTaxaPiso",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < σ",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "σ < 1",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.Construcao.rh_nao_colar",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.Construcao",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < N",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "t 0 ≠ 0",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "z₀ ≠ 1",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.ZeroClasses.Construcao.ZATK N t =ᶠ[nhds z₀] riemannZeta",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.Finito.tol_refuta",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.Finito",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "s ∈ ATK.ZeroClasses.Finito.Tol ε",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "riemannZeta s = 0",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "s.re ≠ 1 / 2",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.Forcar.hext_refuta",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.Forcar",
+      "situacao": "CLASSE_3",
+      "motivo": "pior hipótese real: classe 3",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "ATK.ZeroClasses.Forcar.Hext",
+          "cabeca": "ATK.ZeroClasses.Forcar.Hext",
+          "classe": 3,
+          "estado": "OPEN_MATH",
+          "justificativa": "testemunha de refutação (zeros fora da reta em alturas ilimitadas): implica ¬RH",
+          "reducao": "não removível por prova salvo se RH for falsa"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.Hipotetico.ramo_irracional_refuta",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.Hipotetico",
+      "situacao": "CLASSE_3",
+      "motivo": "pior hipótese real: classe 3",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "∃ ρ, ATK.ZeroClasses.Zeta.ForaCritico ρ ∧ ATK.ZeroClasses.IrrRe riemannZeta ρ",
+          "cabeca": "Exists",
+          "classe": 3,
+          "estado": "OPEN_MATH",
+          "justificativa": "testemunha de refutação (zero fora da reta crítica): implica ¬RH",
+          "reducao": "não removível por prova salvo se RH for falsa"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.Hipotetico.ramo_racional_refuta",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.Hipotetico",
+      "situacao": "CLASSE_3",
+      "motivo": "pior hipótese real: classe 3",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "∃ ρ, ATK.ZeroClasses.Zeta.ForaCritico ρ ∧ ATK.ZeroClasses.RatRe riemannZeta ρ",
+          "cabeca": "Exists",
+          "classe": 3,
+          "estado": "OPEN_MATH",
+          "justificativa": "testemunha de refutação (zero fora da reta crítica): implica ¬RH",
+          "reducao": "não removível por prova salvo se RH for falsa"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.JRH.continuous_erro",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.JSobRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ε < 1 / 2",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.JRH.tendsto_J",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.JSobRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "U ∈ nhds 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.JRH.xi_meio_le",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.JSobRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LagariasHadamard.Lg_pos",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LagariasHadamard",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < s.re",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.BaseRiemannXi.riemannXi s ≠ 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LagariasHadamard.Lg_sob_RH",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LagariasHadamard",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.BaseRiemannXi.riemannXi s ≠ 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LagariasHadamard.re_de_RH",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LagariasHadamard",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ρ ∈ ATK.ZetaSimetria.Z",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LagariasHadamard.rec_lagarias",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LagariasHadamard",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < s.re",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.BaseRiemannXi.riemannXi s ≠ 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LagariasHadamard.rec_monotonia",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LagariasHadamard",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "a ∈ Set.Ioi (1 / 2)",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "b ∈ Set.Ioi (1 / 2)",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "a < b",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LindelofRH.lindelof_of_RH",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LindelofRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LindelofRH.lindelof_um",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LindelofRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ε ≤ 1",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LittlewoodMedia.integral_re_pw_le",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LittlewoodMedia",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ρ ∈ ATK.ZetaSimetria.Z",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 ≤ τ",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LittlewoodMedia.summable_gz",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LittlewoodMedia",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < τ",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LittlewoodMedia.tsum_gz",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LittlewoodMedia",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < τ",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LittlewoodMu.bordo_g",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LittlewoodMu",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < x",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < b",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < c",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < T",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < w.re - b",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LittlewoodMu.cota_PN",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LittlewoodMu",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ε ≤ 1",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LittlewoodMu.desloca_mu",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LittlewoodMu",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < x",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < b",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < c",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < T",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < w.re - b",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LittlewoodMu.entradaLittlewood",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LittlewoodMu",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ε ≤ 1 / 4",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LittlewoodMu.littlewood",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LittlewoodMu",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < w.re",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "w.re ≤ 3 / 2",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "U ∈ nhds (ATK.RHLogZeta.F w)",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LittlewoodRH.cota_compacta",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LittlewoodRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < δ",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LittlewoodRH.cota_grande",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LittlewoodRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < δ",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "δ ≤ 1 / 2",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LittlewoodRH.cota_sob_RH",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LittlewoodRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < δ",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LittlewoodRH.lindelof_fora_sob_RH",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LittlewoodRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < δ",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LittlewoodRH.littlewoodSobRH",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LittlewoodRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < δ",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LittlewoodRH.nucleo",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LittlewoodRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < δ",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "δ ≤ 1 / 2",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "∀ (s : ℂ), 5 / 4 ≤ s.re → ‖riemannZeta s‖ ≤ K₁",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 + δ ≤ σ",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "σ ≤ 2",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "3 ≤ |t|",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.LittlewoodRH.zeta_ne_zero_RH",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.LittlewoodRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < s.re",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "riemannZeta s = 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.Mertens.mertens_of_RH",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.MertensRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.PsiRH.zeta_ne_zero_RH",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.PsiRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < s.re",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "riemannZeta s = 0",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.VonKochRH.differentiableAt_Hf",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.VonKochRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "1 / 2 < s.re",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.VonKochRH.norm_H_le",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.VonKochRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < δ",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "δ ≤ 1",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < η",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.VonKochRH.psi_of_RH",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.VonKochRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.VonKochRH.somas_limitadas",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.VonKochRH",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < ε",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ε ≤ 1",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "0 < δ",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.Zeta.irr_refuta",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.Zeta",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.ZeroClasses.Zeta.NaoTrivial s",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.ZeroClasses.IrrRe riemannZeta s",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZeroClasses.Zeta.rh_ratRe",
+      "alvo": "RH",
+      "modulo": "ATK.ZeroClasses.Zeta",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.ZeroClasses.Zeta.NaoTrivial s",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.ZetaSimetria.riemann_imp_re",
+      "alvo": "RH",
+      "modulo": "ATK.ZetaSimetria",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "fechada",
+          "provas_no_kernel": [],
+          "premissa": "RiemannHypothesis",
+          "cabeca": "RiemannHypothesis",
+          "classe": "DIRECAO",
+          "estado": "NAO_APLICAVEL",
+          "justificativa": "premissa é o enunciado da obrigação (ou sua negação): o elo é a implicação a partir dela",
+          "reducao": "—"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "s ∈ ATK.ZetaSimetria.Z",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.EnunciadosOficiais.sete_condicional",
+      "alvo": "YM",
+      "modulo": "ATK.EnunciadosOficiais",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.ClosedMathReal.Lacunas Hm Ym",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.Termos.Hodge.ponteB5 (ATK.HodgeOficial.modelo C)",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.Termos.Hodge.produtorO5 (ATK.HodgeOficial.modelo C)",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.EnunciadosOficiais.YM Corr",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.EnunciadosOficiais.sete_refutado",
+      "alvo": "YM",
+      "modulo": "ATK.EnunciadosOficiais",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "¬ATK.EnunciadosOficiais.Sete C Corr",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.ClosedMathReal.Lacunas Hm Ym",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.Termos.Hodge.ponteB5 (ATK.HodgeOficial.modelo C)",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.Termos.Hodge.produtorO5 (ATK.HodgeOficial.modelo C)",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.EnunciadosOficiais.YM Corr",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.EnunciadosOficiais.ym_nucleo",
+      "alvo": "YM",
+      "modulo": "ATK.EnunciadosOficiais",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.EnunciadosOficiais.YM Corr",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.YMOficial.CompactaSimples 𝔤",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    },
+    {
+      "teorema": "ATK.YMOficial.clay_implica_nucleo",
+      "alvo": "YM",
+      "modulo": "ATK.YMOficial",
+      "situacao": "INCONDICIONAL_NO_KERNEL",
+      "motivo": "só condições de parâmetro do próprio enunciado ou a obrigação como premissa (direção do elo)",
+      "premissas": [
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.YMOficial.YMClay C",
+          "classe": "PARAMETRO"
+        },
+        {
+          "tipo": "parametro",
+          "premissa": "ATK.YMOficial.CompactaSimples 𝔤",
+          "classe": "PARAMETRO"
+        }
+      ],
+      "composicao": {}
+    }
+  ]
+}
