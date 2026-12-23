@@ -48,6 +48,12 @@ import ATK.LigacaoPNP
 import ATK.LogarithmicLoss
 import ATK.LogicaClassica
 import ATK.MapaLacunas
+import ATK.MordellWeilGeral
+import ATK.IntegracaoFCBSDMW
+import ATK.LigacaoBSDMW
+import ATK.PonteFreyMW
+import ATK.KummerBernoulli
+import ATK.Incondicionais
 import ATK.ModeloPNP
 import ATK.NSCriterio
 import ATK.NSExplosao
@@ -208,7 +214,7 @@ def Estado.str : Estado → String
   | WITNESS_REQUIRED => "WITNESS_REQUIRED" | PROOF_REQUIRED => "PROOF_REQUIRED"
   | VERIFICATION_REQUIRED => "VERIFICATION_REQUIRED" | REFUTED => "REFUTED"
   | VERIFIED => "VERIFIED" | CLOSED_MATH => "CLOSED_MATH" | CONVERGING => "CONVERGING"
-  | CLOSED_FDE => "CLOSED_FDE"
+  | CLOSED_FDE => "CLOSED_FDE" | VERIFIED_EXTERNAL => "VERIFIED_EXTERNAL"
 
 /-- Estados que exigem certificado do kernel. -/
 def Estado.exigeCertificado : Estado → Bool
@@ -437,6 +443,19 @@ def cadeiasBase : List Elo := [
   { id := "RH.c.pi01", problema := "RH", papel := .eloAberto, nome := ``ATK.LogicaClassica.RH_Pi01,
     estado := PROOF_REQUIRED, nota := "frente B: RH é Π⁰₁ no kernel (Davis–Matiyasevich–Robinson na literatura)",
     relacao := "NAO_APLICAVEL" },
+  { id := "RH.c.dinf_incond", problema := "RH", papel := .equivalencia,
+    nome := ``ATK.Incondicionais.DInfinito.rh_iff_dInf_eq_zero, estado := VERIFIED,
+    relacao := "EQUIVALENTE", relacaoCert := [``ATK.Incondicionais.DInfinito.rh_iff_dInf_eq_zero],
+    suporte := [``ATK.ZeroClasses.LittlewoodMu.necessidadeRH],
+    nota := "RH ↔ d_∞ = 0 sem hipótese: a necessidade de Báez-Duarte já estava provada no kernel (classe 1), composição de 23/12" },
+  { id := "RH.c.entradas_incond", problema := "RH", papel := .equivalencia,
+    nome := ``ATK.Incondicionais.FechamentoO1.entradas_iff_rh, estado := VERIFIED,
+    relacao := "EQUIVALENTE", relacaoCert := [``ATK.Incondicionais.FechamentoO1.entradas_iff_rh],
+    suporte := [``ATK.ZeroClasses.LittlewoodMu.necessidadeRH], nota := "entradas da necessidade ↔ RH, sem hipótese" },
+  { id := "RH.c.bd_incond", problema := "RH", papel := .equivalencia,
+    nome := ``ATK.Incondicionais.RHConvergence.rh_iff_limit_zero_of_criterion, estado := VERIFIED,
+    relacao := "EQUIVALENTE", relacaoCert := [``ATK.Incondicionais.RHConvergence.rh_iff_limit_zero_of_criterion],
+    suporte := [``ATK.NecessidadeRH.bdDistSq_iff_rh], nota := "RH ↔ ínfimo de d_N² = 0, sem hipótese (critério de Báez-Duarte no kernel)" },
   { id := "RH.r.rh2_sem_genero", problema := "RH", papel := .refutacao,
     nome := ``ATK.ElosFortalecidos.rh2_sem_genero_refutado, estado := REFUTED },
   { id := "RH.r.rh4_finito", problema := "RH", papel := .refutacao,
@@ -547,6 +566,14 @@ def cadeiasBase : List Elo := [
     estado := VERIFIED },
   { id := "BSD.c.tamagawa", problema := "BSD", papel := .prova, nome := ``ATK.BSDRefinada.tamagawa_eq_prod,
     estado := VERIFIED },
+  { id := "BSD.c.mordell_weil", problema := "BSD", papel := .descarga, nome := ``ATK.MordellWeilGeral.mordellWeil,
+    estado := CLOSED_MATH, suporte := [``ATK.MordellWeilGeral.mordellWeilFraco, ``ATK.MordellWeilGeral.mordellWeil_fg],
+    nota := "Mordell–Weil para toda curva elíptica sobre ℚ, no kernel: descarrega a hipótese MordellWeil (antes listada como faltante)" },
+  { id := "BSD.c.mordell_weil_q", problema := "BSD", papel := .descarga, nome := ``ATK.IntegracaoFCBSDMW.mordellWeilQ,
+    estado := CLOSED_MATH, nota := "MordellWeilQ (formal-conjectures) a partir de MordellWeilGeral.mordellWeilFraco" },
+  { id := "BSD.c.hasse_weil_mod", problema := "BSD", papel := .reducao,
+    nome := ``ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade, estado := VERIFIED,
+    nota := "HasseWeilQ reduzida à Modularidade (classe 2, PROOF_REQUIRED)" },
 
   -- Hodge
   { id := "w_Hodge", problema := "Hodge", papel := .terminal, nome := ``ATK.EnunciadosOficiais.Hodge,
@@ -592,7 +619,21 @@ def cadeiasBase : List Elo := [
   { id := "Beal.c.pi01", problema := "Beal", papel := .prova, nome := ``ATK.LogicaClassica.beal_pi01,
     estado := VERIFIED, nota := "frente B: Beal é Π⁰₁" },
   { id := "Beal.c.falso_certificado", problema := "Beal", papel := .criterioRefutacao,
-    nome := ``ATK.LogicaClassica.beal_falso_certificado, estado := VERIFIED }
+    nome := ``ATK.LogicaClassica.beal_falso_certificado, estado := VERIFIED },
+  { id := "Beal.ext.FLT", problema := "Beal", papel := .eloAberto, nome := ``FermatLastTheorem,
+    estado := VERIFIED_EXTERNAL,
+    nota := "certificado externo (decisão do titular, 23/12/2026): Anthropic, anthropics/fermats-last-theorem 6e837e7, Lean 4.33.1, Mathlib v4.33.0, verificação de 04/09/2026 com os três axiomas padrão; não compilado neste repositório (atk-fermat: 0 execuções; registro/EXECUCOES_EXTERNAS_20261223.json). Os elos condicionais a FermatLastTheorem fecham dado este certificado, não no kernel. No kernel: FLT(n) para 3 ≤ n ≤ 22 e todo primo regular (ATK.FermatRegular)" },
+  { id := "Beal.c.frey_mw", problema := "Beal", papel := .prova, nome := ``ATK.PonteFreyMW.equacao_frey_mw,
+    estado := VERIFIED, suporte := [``ATK.PonteFreyMW.equacao_frey_beal_mw, ``ATK.FreyBeal.frey_Δ, ``ATK.MordellWeilGeral.mordellWeil_fg],
+    nota := "equação única Frey–Mordell–Weil: solução de FLT(n) (ou de Beal) ⇒ E/ℚ elíptica, Δ explícito, E(ℚ) finitamente gerado, torção 2 completa" },
+  { id := "Beal.c.kummer_lado", problema := "Beal", papel := .prova, nome := ``ATK.KummerBernoulli.ladoBernoulli_31,
+    estado := VERIFIED, suporte := [``ATK.KummerBernoulli.ladoBernoulli_23, ``ATK.KummerBernoulli.ladoBernoulli_29],
+    nota := "p ∤ num(B_k), k par ≤ p − 3, para p = 23, 29, 31 (Bernoulli no kernel)" },
+  { id := "Beal.c.irregular_37", problema := "Beal", papel := .prova, nome := ``ATK.KummerBernoulli.irregular_37,
+    estado := VERIFIED, nota := "37 ∣ num(B₃₂): 37 irregular, rota regular não serve" },
+  { id := "Beal.c.kummer", problema := "Beal", papel := .reducao, nome := ``ATK.KummerBernoulli.bealFor_mdc_kummer,
+    estado := VERIFIED, depende := ["Beal.c.kummer_lado"],
+    nota := "BealFor com p ∣ mdc, p ∈ {23, 29, 31}, dado o critério de Kummer (CriterioKummer: classe 2, PROOF_REQUIRED)" }
 ]
 
 /-- Instrumentos fora do kernel (não fecham nada; estados `CONVERGING` / `VERIFICATION_REQUIRED`). -/

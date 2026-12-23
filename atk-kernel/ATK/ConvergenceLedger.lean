@@ -43,6 +43,10 @@ inductive ObState where
   /-- Fechamento na camada FDE (decisão do titular, 21/12/2026). Não é `CLOSED_MATH`:
   ver `ATK.FDEClosure.closed_fde_nao_decide`. -/
   | CLOSED_FDE
+  /-- Verificado **fora** do kernel do ATK por um certificado externo registrado (decisão do titular,
+  23/12/2026: só `FermatLastTheorem`, certificado da Anthropic de 04/09/2026, Mathlib v4.33.0).
+  Não é `CLOSED_MATH` nem `VERIFIED`: não carrega prova no kernel (`Evidence` = `PUnit`). -/
+  | VERIFIED_EXTERNAL
   deriving DecidableEq, Repr
 
 /-- Lado de um fechamento. -/

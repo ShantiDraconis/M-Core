@@ -5,7 +5,7 @@
   "commit_fontes": "381e4f5a70e9dbbe24a6d8399face77bf55d06c3",
   "lean": "leanprover/lean4:v4.35.0",
   "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-  "metodo": "lake env lean sobre o build atual: existência, Lean.collectAxioms transitivo, hipóteses Prop do enunciado",
+  "metodo": "lake env lean sobre o build atual: existência, Lean.collectAxioms transitivo, hipóteses Prop do enunciado; classe e situação de cada hipótese de FINAL_ROOT.classes.json (scripts/ClassesHipoteses.lean)",
   "criterio": {
     "PASS_INCONDICIONAL": "existe, só axiomas padrão, sem hipótese aberta (fecha o elo no kernel)",
     "PASS_CONDICIONAL": "existe, só axiomas padrão, depende das hipóteses listadas (parâmetro que falta)",
@@ -54,7 +54,10 @@
       ],
       "quantidade": 8,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "2",
+      "estado_classe": "PROOF_REQUIRED",
+      "reducao": "raiz: implica ATK.FC.HasseWeil.HasseWeilQ (ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade)"
     },
     "ATK.LigacaoBSD.MordellWeil": {
       "usada_por": [
@@ -67,7 +70,10 @@
       ],
       "quantidade": 6,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "1",
+      "estado_classe": "CLOSED_MATH",
+      "reducao": "composição: ATK.MordellWeilGeral.mordellWeil"
     },
     "FermatLastTheorem": {
       "usada_por": [
@@ -79,7 +85,10 @@
       ],
       "quantidade": 5,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "2",
+      "estado_classe": "VERIFIED_EXTERNAL",
+      "reducao": "provado no kernel para 3 ≤ n ≤ 22 e todo primo regular (ATK.FermatRegular); para 23, 29, 31 falta só o critério de Kummer (ATK.KummerBernoulli); 37 é irregular (irregular_37); ponte única com Mordell–Weil: curva de Frey (ATK.PonteFreyMW.equacao_frey_mw)"
     },
     "ATK.FechamentoO1.NecessidadeRH": {
       "usada_por": [
@@ -91,7 +100,10 @@
       ],
       "quantidade": 5,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "1",
+      "estado_classe": "CLOSED_MATH",
+      "reducao": "composição: ATK.ZeroClasses.LittlewoodMu.necessidadeRH"
     },
     "ATK.ObligationChains.RH_Edrei": {
       "usada_por": [
@@ -102,7 +114,10 @@
       ],
       "quantidade": 4,
       "elo_registro": "RH.2",
-      "estado_registro": "CLOSED_MATH"
+      "estado_registro": "CLOSED_MATH",
+      "classe": "1",
+      "estado_classe": "CLOSED_MATH",
+      "reducao": "composição: ATK.MapaLacunas.rh_edrei"
     },
     "ATK.FC.HasseWeil.HasseWeilQ": {
       "usada_por": [
@@ -111,7 +126,10 @@
       ],
       "quantidade": 2,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "2",
+      "estado_classe": "PROOF_REQUIRED",
+      "reducao": "reduzida a ATK.LigacaoBSD.Modularidade (ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade)"
     },
     "ATK.BealDarmonMerel.DarmonMerel": {
       "usada_por": [
@@ -120,7 +138,10 @@
       ],
       "quantidade": 2,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "2",
+      "estado_classe": "PROOF_REQUIRED",
+      "reducao": "—"
     },
     "ATK.Regimes.SuspeitaH1": {
       "usada_por": [
@@ -129,7 +150,10 @@
       ],
       "quantidade": 2,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "PARAMETRO (premissa dependente de variável ligada)",
+      "estado_classe": "NAO_APLICAVEL",
+      "reducao": "não é lacuna"
     },
     "ATK.ZeroClasses.Zeta.NaoTrivial": {
       "usada_por": [
@@ -138,7 +162,10 @@
       ],
       "quantidade": 2,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "PARAMETRO (premissa dependente de variável ligada)",
+      "estado_classe": "NAO_APLICAVEL",
+      "reducao": "não é lacuna"
     },
     "ATK.ClosedMathReal.Lacunas": {
       "usada_por": [
@@ -147,7 +174,10 @@
       ],
       "quantidade": 2,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "PARAMETRO (premissa dependente de variável ligada)",
+      "estado_classe": "NAO_APLICAVEL",
+      "reducao": "não é lacuna"
     },
     "ATK.Termos.Hodge.ponteB5": {
       "usada_por": [
@@ -156,7 +186,10 @@
       ],
       "quantidade": 2,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "PARAMETRO (premissa dependente de variável ligada)",
+      "estado_classe": "NAO_APLICAVEL",
+      "reducao": "não é lacuna"
     },
     "ATK.Termos.Hodge.produtorO5": {
       "usada_por": [
@@ -165,7 +198,10 @@
       ],
       "quantidade": 2,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "PARAMETRO (premissa dependente de variável ligada)",
+      "estado_classe": "NAO_APLICAVEL",
+      "reducao": "não é lacuna"
     },
     "ATK.YMOficial.CompactaSimples": {
       "usada_por": [
@@ -174,7 +210,10 @@
       ],
       "quantidade": 2,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "PARAMETRO (premissa dependente de variável ligada)",
+      "estado_classe": "NAO_APLICAVEL",
+      "reducao": "não é lacuna"
     },
     "ATK.BSDInvariantes.MordellWeilFraco": {
       "usada_por": [
@@ -182,7 +221,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "1",
+      "estado_classe": "CLOSED_MATH",
+      "reducao": "composição: ATK.MordellWeilGeral.mordellWeilFraco"
     },
     "ATK.FC.BSD.MordellWeilQ": {
       "usada_por": [
@@ -190,7 +232,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "1",
+      "estado_classe": "CLOSED_MATH",
+      "reducao": "composição: ATK.IntegracaoFCBSDMW.mordellWeilQ"
     },
     "ATK.FC.HasseWeil.HasMeromorphicContinuation": {
       "usada_por": [
@@ -198,7 +243,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "PARAMETRO (premissa dependente de variável ligada)",
+      "estado_classe": "NAO_APLICAVEL",
+      "reducao": "não é lacuna"
     },
     "ATK.LigacaoBSD.Continuacao": {
       "usada_por": [
@@ -206,7 +254,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "PARAMETRO (premissa dependente de variável ligada)",
+      "estado_classe": "NAO_APLICAVEL",
+      "reducao": "não é lacuna"
     },
     "ATK.Conditional.BSD.GrossZagierKolyvagin": {
       "usada_por": [
@@ -214,7 +265,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "2",
+      "estado_classe": "PROOF_REQUIRED",
+      "reducao": "—"
     },
     "ATK.Conditional.BSD.RankOpen": {
       "usada_por": [
@@ -222,7 +276,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "BSD.1",
-      "estado_registro": "OPEN_MATH"
+      "estado_registro": "OPEN_MATH",
+      "classe": "3",
+      "estado_classe": "OPEN_MATH",
+      "reducao": "—"
     },
     "ATK.Conditional.BSD.RefinedOpen": {
       "usada_por": [
@@ -230,7 +287,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "3",
+      "estado_classe": "OPEN_MATH",
+      "reducao": "—"
     },
     "ATK.ConcreteTerminalCertificate.ConcreteFive": {
       "usada_por": [
@@ -238,7 +298,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "3",
+      "estado_classe": "OPEN_MATH",
+      "reducao": "—"
     },
     "ATK.BealCompleto.ResidualFinal": {
       "usada_por": [
@@ -246,7 +309,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "PARAMETRO (premissa dependente de variável ligada)",
+      "estado_classe": "NAO_APLICAVEL",
+      "reducao": "não é lacuna"
     },
     "ATK.Obstrucoes.ObstrucaoBeal": {
       "usada_por": [
@@ -254,7 +320,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "PARAMETRO (premissa dependente de variável ligada)",
+      "estado_classe": "NAO_APLICAVEL",
+      "reducao": "não é lacuna"
     },
     "ATK.HodgeOficial.Coerente": {
       "usada_por": [
@@ -262,7 +331,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "PARAMETRO (premissa dependente de variável ligada)",
+      "estado_classe": "NAO_APLICAVEL",
+      "reducao": "não é lacuna"
     },
     "ATK.IntegracaoFCPNP.Transcodificadores": {
       "usada_por": [
@@ -270,7 +342,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "1",
+      "estado_classe": "CLOSED_MATH",
+      "reducao": "composição: ATK.TranscodificadoresFC.transcodificadores"
     },
     "ATK.Termos.PNP.FielL2": {
       "usada_por": [
@@ -278,7 +353,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "PARAMETRO (premissa dependente de variável ligada)",
+      "estado_classe": "NAO_APLICAVEL",
+      "reducao": "não é lacuna"
     },
     "ATK.QuasiRiemann.ZeroLivreAcima": {
       "usada_por": [
@@ -286,7 +364,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "PARAMETRO (premissa dependente de variável ligada)",
+      "estado_classe": "NAO_APLICAVEL",
+      "reducao": "não é lacuna"
     },
     "ATK.QuasiRiemann.QuasiRH": {
       "usada_por": [
@@ -294,7 +375,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "2",
+      "estado_classe": "PROOF_REQUIRED",
+      "reducao": "não importável no build do kernel (Mathlib 56a0058) sem porte; ver registro/EXECUCOES_EXTERNAS_20261223.json; versão interna incondicional: θ = 1 (ATK.QuasiRiemann.zeroLivre_um)"
     },
     "ATK.ZeroClasses.BDTheta.PisoPonderado": {
       "usada_por": [
@@ -302,7 +386,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "1",
+      "estado_classe": "CLOSED_MATH",
+      "reducao": "composição: ATK.ZeroClasses.BDPisoExato.pisoPonderado"
     },
     "ATK.ZeroClasses.Lagarias.RecMonotonia": {
       "usada_por": [
@@ -310,7 +397,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "1",
+      "estado_classe": "CLOSED_MATH",
+      "reducao": "composição: ATK.ZeroClasses.LagariasHadamard.rec_monotonia"
     },
     "ATK.ZeroClasses.Lagarias.RecLagarias": {
       "usada_por": [
@@ -318,7 +408,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "1",
+      "estado_classe": "CLOSED_MATH",
+      "reducao": "composição: ATK.ZeroClasses.LagariasHadamard.rec_lagarias"
     },
     "ATK.ZeroClasses.PontesRH.PonteDeBruijnNewman": {
       "usada_por": [
@@ -326,7 +419,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "2",
+      "estado_classe": "PROOF_REQUIRED",
+      "reducao": "—"
     },
     "ATK.ZeroClasses.PontesRH.PonteRodgersTao": {
       "usada_por": [
@@ -334,7 +430,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "2",
+      "estado_classe": "PROOF_REQUIRED",
+      "reducao": "—"
     },
     "ATK.FechamentoO1.RiemannVonMangoldt": {
       "usada_por": [
@@ -342,7 +441,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "1",
+      "estado_classe": "CLOSED_MATH",
+      "reducao": "composição: ATK.ZeroClasses.RvM.riemannVonMangoldt"
     },
     "ATK.FechamentoO1.HadamardXi": {
       "usada_por": [
@@ -350,7 +452,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "1",
+      "estado_classe": "CLOSED_MATH",
+      "reducao": "composição: ATK.ZeroClasses.Hadamard.hadamardXi"
     },
     "ATK.FechamentoO1.LittlewoodSobRH": {
       "usada_por": [
@@ -358,7 +463,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "1",
+      "estado_classe": "CLOSED_MATH",
+      "reducao": "composição: ATK.ZeroClasses.LittlewoodRH.littlewoodSobRH"
     },
     "ATK.ZeroClasses.Forcar.Hext": {
       "usada_por": [
@@ -366,7 +474,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "3",
+      "estado_classe": "OPEN_MATH",
+      "reducao": "não removível por prova salvo se RH for falsa"
     },
     "ATK.ZeroClasses.IrrRe": {
       "usada_por": [
@@ -374,7 +485,10 @@
       ],
       "quantidade": 1,
       "elo_registro": "fora do registro",
-      "estado_registro": "OPEN_MATH (não classificada no registro)"
+      "estado_registro": "OPEN_MATH (não classificada no registro)",
+      "classe": "PARAMETRO (premissa dependente de variável ligada)",
+      "estado_classe": "NAO_APLICAVEL",
+      "reducao": "não é lacuna"
     }
   },
   "condicoes_de_parametro": {
@@ -432,7 +546,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BSDPortoes.lean#L52",
       "commit_origem": "e682982818b0f869e0133c5e0868ed0f9c4d9d1a",
       "pr_origem": "#52",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "CLASSE_2"
     },
     {
       "tipo": "EQUIV",
@@ -457,7 +572,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BSDRankUnconditionalBridge.lean#L36",
       "commit_origem": "0052223dbb119b9d7fa9dd238a8911ff4937e417",
       "pr_origem": "#211",
-      "data_origem": "2026-12-14"
+      "data_origem": "2026-12-14",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -482,7 +598,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BSDRankUnconditionalBridge.lean#L43",
       "commit_origem": "0052223dbb119b9d7fa9dd238a8911ff4937e417",
       "pr_origem": "#211",
-      "data_origem": "2026-12-14"
+      "data_origem": "2026-12-14",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -507,7 +624,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BSDRankUnconditionalBridge.lean#L24",
       "commit_origem": "0052223dbb119b9d7fa9dd238a8911ff4937e417",
       "pr_origem": "#211",
-      "data_origem": "2026-12-14"
+      "data_origem": "2026-12-14",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -541,7 +659,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BSDRefinada.lean#L290",
       "commit_origem": "413b9f831e3819bed78b44d51fdcc72014157f0c",
       "pr_origem": "#52",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "CLASSE_2"
     },
     {
       "tipo": "EQUIV",
@@ -575,7 +694,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BSDRefinada.lean#L303",
       "commit_origem": "413b9f831e3819bed78b44d51fdcc72014157f0c",
       "pr_origem": "#52",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "CLASSE_2"
     },
     {
       "tipo": "EQUIV",
@@ -600,7 +720,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Closure/ResidualEquivalences.lean#L12",
       "commit_origem": "da765dec71475dadea56f536d1fd64e6866de443",
       "pr_origem": "#211",
-      "data_origem": "2026-12-14"
+      "data_origem": "2026-12-14",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -625,7 +746,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Closure/ResidualEquivalences.lean#L9",
       "commit_origem": "da765dec71475dadea56f536d1fd64e6866de443",
       "pr_origem": "#211",
-      "data_origem": "2026-12-14"
+      "data_origem": "2026-12-14",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -659,7 +781,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/IntegracaoFCBSD.lean#L74",
       "commit_origem": "3c33b07151139d0fb183f5d34fdc8d516082062e",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "CLASSE_2"
     },
     {
       "tipo": "EQUIV",
@@ -690,7 +813,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/IntegracaoFCBSDMW.lean#L46",
       "commit_origem": "3c33b07151139d0fb183f5d34fdc8d516082062e",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "CLASSE_2"
     },
     {
       "tipo": "EQUIV",
@@ -721,7 +845,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/IntegracaoFCBSDMW.lean#L50",
       "commit_origem": "3c33b07151139d0fb183f5d34fdc8d516082062e",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "CLASSE_2"
     },
     {
       "tipo": "EQUIV",
@@ -746,7 +871,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Intersections/BSDCertifiedEdges.lean#L23",
       "commit_origem": "5840816b873b179c074c4f2578a4f00bcabca19b",
       "pr_origem": "#249",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -777,7 +903,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Intersections/BSDCertifiedEdges.lean#L17",
       "commit_origem": "5840816b873b179c074c4f2578a4f00bcabca19b",
       "pr_origem": "#249",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "CLASSE_2"
     },
     {
       "tipo": "EQUIV",
@@ -802,7 +929,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/L4Base.lean#L77",
       "commit_origem": "76994486455c6808423e22a70a4482b48cae5839",
       "pr_origem": "#52",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -836,7 +964,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/LigacaoBSD.lean#L109",
       "commit_origem": "b5db6e85e6008338b97de6615651e8653124b135",
       "pr_origem": "#52",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "CLASSE_2"
     },
     {
       "tipo": "EQUIV",
@@ -867,7 +996,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/LigacaoBSDMW.lean#L31",
       "commit_origem": "22f2eee9b83d4e074285b0410663ae5e444e05e5",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "CLASSE_2"
     },
     {
       "tipo": "EQUIV",
@@ -898,7 +1028,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/LigacaoBSDMW.lean#L25",
       "commit_origem": "22f2eee9b83d4e074285b0410663ae5e444e05e5",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "CLASSE_2"
     },
     {
       "tipo": "EQUIV",
@@ -923,7 +1054,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/LigacaoBSDMW.lean#L37",
       "commit_origem": "22f2eee9b83d4e074285b0410663ae5e444e05e5",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -954,7 +1086,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/LigacaoBSDTestes.lean#L140",
       "commit_origem": "6d7810f06468dd99dfdfea46a0a54830f938c5b9",
       "pr_origem": "#52",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "CLASSE_1"
     },
     {
       "tipo": "EQUIV",
@@ -979,7 +1112,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosOutros.lean#L89",
       "commit_origem": "9594e2edf9a6f808157f06ba79848c04299d2387",
       "pr_origem": "#281",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1004,7 +1138,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/UMRFBSDAttack.lean#L7",
       "commit_origem": "5840816b873b179c074c4f2578a4f00bcabca19b",
       "pr_origem": "#249",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -1040,7 +1175,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/IntegracaoFCBSD.lean#L49",
       "commit_origem": "3c33b07151139d0fb183f5d34fdc8d516082062e",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -1072,7 +1208,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/L4Base.lean#L127",
       "commit_origem": "76994486455c6808423e22a70a4482b48cae5839",
       "pr_origem": "#52",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -1107,7 +1244,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/LigacaoBSDTestes.lean#L168",
       "commit_origem": "6d7810f06468dd99dfdfea46a0a54830f938c5b9",
       "pr_origem": "#52",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -1142,7 +1280,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/LigacaoBSDTestes.lean#L133",
       "commit_origem": "6d7810f06468dd99dfdfea46a0a54830f938c5b9",
       "pr_origem": "#52",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "CLASSE_1"
     },
     {
       "tipo": "SUFICIENTE",
@@ -1182,7 +1321,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BSDContinuationBound.lean#L35",
       "commit_origem": "038222c73369d4a0ad2958739d48a51f3f5fc95a",
       "pr_origem": "#208",
-      "data_origem": "2026-12-12"
+      "data_origem": "2026-12-12",
+      "situacao_classes": "CLASSE_3"
     },
     {
       "tipo": "SUFICIENTE",
@@ -1213,7 +1353,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ConcreteTerminalCertificate.lean#L10",
       "commit_origem": "5840816b873b179c074c4f2578a4f00bcabca19b",
       "pr_origem": "#249",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "CLASSE_3"
     },
     {
       "tipo": "EQUIV",
@@ -1238,7 +1379,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealCompleto.lean#L55",
       "commit_origem": "bd0e5614a9b1dc14ae788c0940ebfa10ccb87868",
       "pr_origem": "#28",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1272,7 +1414,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealCompleto.lean#L59",
       "commit_origem": "bd0e5614a9b1dc14ae788c0940ebfa10ccb87868",
       "pr_origem": "#28",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "CLASSE_2"
     },
     {
       "tipo": "EQUIV",
@@ -1303,7 +1446,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealDarmonMerel.lean#L98",
       "commit_origem": "518901a0ad07b2e1ad6c13e551376fc9bc3de765",
       "pr_origem": "#26",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "CLASSE_2"
     },
     {
       "tipo": "EQUIV",
@@ -1334,7 +1478,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealFLT.lean#L75",
       "commit_origem": "694420b7f8b34060428e4920c46ecf8a582d4e9b",
       "pr_origem": "#25",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "FECHA_DADO_CERTIFICADO_EXTERNO"
     },
     {
       "tipo": "EQUIV",
@@ -1365,7 +1510,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealFLT.lean#L100",
       "commit_origem": "694420b7f8b34060428e4920c46ecf8a582d4e9b",
       "pr_origem": "#25",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "FECHA_DADO_CERTIFICADO_EXTERNO"
     },
     {
       "tipo": "EQUIV",
@@ -1388,7 +1534,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealFermat.lean#L38",
       "commit_origem": "5840816b873b179c074c4f2578a4f00bcabca19b",
       "pr_origem": "#249",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1419,7 +1566,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealFermat.lean#L69",
       "commit_origem": "5840816b873b179c074c4f2578a4f00bcabca19b",
       "pr_origem": "#249",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "FECHA_DADO_CERTIFICADO_EXTERNO"
     },
     {
       "tipo": "EQUIV",
@@ -1444,7 +1592,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealFermatDescent.lean#L74",
       "commit_origem": "c17a627da982199e7a87aec26c8ad7e0c1e6aa1f",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1469,7 +1618,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealFermatDescent.lean#L94",
       "commit_origem": "c17a627da982199e7a87aec26c8ad7e0c1e6aa1f",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1494,7 +1644,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealFermatRegular.lean#L95",
       "commit_origem": "25659d8e6fa4b9f6d10304b978c62abaa21a0f6b",
       "pr_origem": "#52",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1519,7 +1670,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealFiltros.lean#L40",
       "commit_origem": "bbfd32b16d12d328c6ba6429cbca461f6a254756",
       "pr_origem": "#52",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1544,7 +1696,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealFourFourTwo.lean#L62",
       "commit_origem": "d4627fc11bf6110a37f0d2faa062f94086e7aa87",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1567,7 +1720,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealPartial.lean#L75",
       "commit_origem": "4ecea240e3abe62d7f314a216a7bb9a78854a5bb",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1592,7 +1746,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealReduction.lean#L109",
       "commit_origem": "4ecea240e3abe62d7f314a216a7bb9a78854a5bb",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1617,7 +1772,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealReduction.lean#L105",
       "commit_origem": "4ecea240e3abe62d7f314a216a7bb9a78854a5bb",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1642,7 +1798,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealReduction.lean#L83",
       "commit_origem": "4ecea240e3abe62d7f314a216a7bb9a78854a5bb",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1667,7 +1824,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealResidual.lean#L40",
       "commit_origem": "9e27bb5feef04d0f9a8609b548eca2134b415010",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1692,7 +1850,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealResidual.lean#L67",
       "commit_origem": "9e27bb5feef04d0f9a8609b548eca2134b415010",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1717,7 +1876,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealSeisSeisDois.lean#L69",
       "commit_origem": "3f192216836d909f7f90d17b087bcfc2d0694afa",
       "pr_origem": "#52",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1742,7 +1902,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ClosedMathReal.lean#L104",
       "commit_origem": "e365686f06ac5fb4115b2714eae87f23379a4ec8",
       "pr_origem": "#59",
-      "data_origem": "2026-10-19"
+      "data_origem": "2026-10-19",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1767,7 +1928,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/CoexistenciaPontes.lean#L95",
       "commit_origem": "569fe006080236d1e4a84cfbc394258defee13cc",
       "pr_origem": "#244",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1792,7 +1954,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Conditional/Beal.lean#L59",
       "commit_origem": "46edb0e4e7d872e73d524562bb1373784686f996",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1817,7 +1980,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/IntegracaoFCBeal.lean#L26",
       "commit_origem": "589fb1e8044aea16d92ab2b3736e949adb0dae8a",
       "pr_origem": "#59",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1842,7 +2006,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/JointFunctionals.lean#L144",
       "commit_origem": "790df19f2864958841f819f47f9b199fa881be34",
       "pr_origem": "#252",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1867,7 +2032,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ObrigacoesMinimas.lean#L90",
       "commit_origem": "bce9f716b285759634e17dd44a4eb893240be77f",
       "pr_origem": "#52",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1892,7 +2058,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Obstrucoes.lean#L29",
       "commit_origem": "04419f42c623c34983aae47cdd0687381d5477aa",
       "pr_origem": "#243",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1923,7 +2090,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ResiduosExatos.lean#L104",
       "commit_origem": "f1bc7868c4e80443a26981c3b8775aeeef6a6f49",
       "pr_origem": "#239",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "FECHA_DADO_CERTIFICADO_EXTERNO"
     },
     {
       "tipo": "EQUIV",
@@ -1948,7 +2116,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Termos.lean#L84",
       "commit_origem": "44e253d68b745fca31203d35480770b61236c443",
       "pr_origem": "#52",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -1972,7 +2141,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/UnifiedObligations.lean#L113",
       "commit_origem": "90e321092a32a7696453be7b402ee6cd384e37fc",
       "pr_origem": "#246",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV_NEG",
@@ -1997,7 +2167,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/JointFunctionals.lean#L148",
       "commit_origem": "790df19f2864958841f819f47f9b199fa881be34",
       "pr_origem": "#252",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -2043,7 +2214,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealCompleto.lean#L70",
       "commit_origem": "bd0e5614a9b1dc14ae788c0940ebfa10ccb87868",
       "pr_origem": "#28",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -2094,7 +2266,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealFermat.lean#L80",
       "commit_origem": "5840816b873b179c074c4f2578a4f00bcabca19b",
       "pr_origem": "#249",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -2136,7 +2309,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BealPartial.lean#L39",
       "commit_origem": "4ecea240e3abe62d7f314a216a7bb9a78854a5bb",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -2184,7 +2358,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/MundoHipotetico.lean#L264",
       "commit_origem": "0e831e0bed5d3631ef6bec4b4db9ab7da2d1022b",
       "pr_origem": "#59",
-      "data_origem": "2026-10-19"
+      "data_origem": "2026-10-19",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -2216,7 +2391,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Obstrucoes.lean#L40",
       "commit_origem": "04419f42c623c34983aae47cdd0687381d5477aa",
       "pr_origem": "#243",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "EQUIV",
@@ -2241,7 +2417,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EnunciadosOficiais.lean#L65",
       "commit_origem": "c6e76ade0ce8dbee0eaa3620f961f0951b7b8266",
       "pr_origem": "#59",
-      "data_origem": "2026-10-19"
+      "data_origem": "2026-10-19",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2266,7 +2443,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/HodgeOficial.lean#L114",
       "commit_origem": "c6e76ade0ce8dbee0eaa3620f961f0951b7b8266",
       "pr_origem": "#59",
-      "data_origem": "2026-10-19"
+      "data_origem": "2026-10-19",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2297,7 +2475,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/HodgeOficial.lean#L121",
       "commit_origem": "c6e76ade0ce8dbee0eaa3620f961f0951b7b8266",
       "pr_origem": "#59",
-      "data_origem": "2026-10-19"
+      "data_origem": "2026-10-19",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "EQUIV",
@@ -2328,7 +2507,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/HodgeOficial.lean#L141",
       "commit_origem": "9079d637e56a34b802770d73f82e3d319767c81e",
       "pr_origem": "#59",
-      "data_origem": "2026-10-19"
+      "data_origem": "2026-10-19",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "EQUIV",
@@ -2353,7 +2533,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosOutros.lean#L104",
       "commit_origem": "9594e2edf9a6f808157f06ba79848c04299d2387",
       "pr_origem": "#281",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2378,7 +2559,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EnunciadosOficiais.lean#L57",
       "commit_origem": "c6e76ade0ce8dbee0eaa3620f961f0951b7b8266",
       "pr_origem": "#59",
-      "data_origem": "2026-10-19"
+      "data_origem": "2026-10-19",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2403,7 +2585,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosOutros.lean#L33",
       "commit_origem": "9594e2edf9a6f808157f06ba79848c04299d2387",
       "pr_origem": "#281",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2428,7 +2611,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ClosedMathReal.lean#L107",
       "commit_origem": "e365686f06ac5fb4115b2714eae87f23379a4ec8",
       "pr_origem": "#59",
-      "data_origem": "2026-10-19"
+      "data_origem": "2026-10-19",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2453,7 +2637,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EnunciadosOficiais.lean#L61",
       "commit_origem": "c6e76ade0ce8dbee0eaa3620f961f0951b7b8266",
       "pr_origem": "#59",
-      "data_origem": "2026-10-19"
+      "data_origem": "2026-10-19",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2484,7 +2669,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/IntegracaoFCPNP.lean#L137",
       "commit_origem": "e705180c83e078b949b2e5a11952fda054593bf5",
       "pr_origem": "#59",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "CLASSE_1"
     },
     {
       "tipo": "EQUIV",
@@ -2509,7 +2695,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ModeloPNP.lean#L314",
       "commit_origem": "783e2c1855dd344d76eb4f48a56d19e57e302e8b",
       "pr_origem": "#52",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2534,7 +2721,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosOutros.lean#L60",
       "commit_origem": "9594e2edf9a6f808157f06ba79848c04299d2387",
       "pr_origem": "#281",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2565,7 +2753,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Termos.lean#L226",
       "commit_origem": "44e253d68b745fca31203d35480770b61236c443",
       "pr_origem": "#52",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "EQUIV",
@@ -2590,7 +2779,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/TranscodificadoresFC.lean#L636",
       "commit_origem": "49d21295249a723e420cc5464fbfac379075499a",
       "pr_origem": "#59",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2615,7 +2805,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ATKITeste.lean#L97",
       "commit_origem": "5840816b873b179c074c4f2578a4f00bcabca19b",
       "pr_origem": "#249",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2640,7 +2831,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BaseRiemannXi.lean#L267",
       "commit_origem": "147c1f3e53bb04de14d7ad8138f255c5b498975d",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2665,7 +2857,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BaseRiemannXi.lean#L249",
       "commit_origem": "147c1f3e53bb04de14d7ad8138f255c5b498975d",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2690,7 +2883,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ClosedMathCEZ.lean#L267",
       "commit_origem": "12e549aabe6ab7ee92b8c78b37a9933694f93a45",
       "pr_origem": "#73",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2715,7 +2909,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Hexagrama.lean#L116",
       "commit_origem": "f5f5589a071314d69598eb948504388ff6fe166c",
       "pr_origem": "#75",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2740,7 +2935,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/JensenTuran.lean#L149",
       "commit_origem": "3a825e1f976e46381be834203c035b0966fa1cbd",
       "pr_origem": "#76",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2765,7 +2961,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/JensenTuran.lean#L43",
       "commit_origem": "3a825e1f976e46381be834203c035b0966fa1cbd",
       "pr_origem": "#76",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2790,7 +2987,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RHTerminal.lean#L33",
       "commit_origem": "12e549aabe6ab7ee92b8c78b37a9933694f93a45",
       "pr_origem": "#73",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2815,7 +3013,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RHTerminal.lean#L50",
       "commit_origem": "12e549aabe6ab7ee92b8c78b37a9933694f93a45",
       "pr_origem": "#73",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2840,7 +3039,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RHTerminal.lean#L175",
       "commit_origem": "12e549aabe6ab7ee92b8c78b37a9933694f93a45",
       "pr_origem": "#73",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2865,7 +3065,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RHTerminal.lean#L269",
       "commit_origem": "12e549aabe6ab7ee92b8c78b37a9933694f93a45",
       "pr_origem": "#73",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2890,7 +3091,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RHTerminal.lean#L334",
       "commit_origem": "4133d6dcade1ed7e6610910ace66386d82812fb2",
       "pr_origem": "#73",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2915,7 +3117,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RHTerminal.lean#L130",
       "commit_origem": "12e549aabe6ab7ee92b8c78b37a9933694f93a45",
       "pr_origem": "#73",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2946,7 +3149,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ClosedMathToro.lean#L155",
       "commit_origem": "12e549aabe6ab7ee92b8c78b37a9933694f93a45",
       "pr_origem": "#73",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "EQUIV",
@@ -2971,7 +3175,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ClosedMathReal.lean#L101",
       "commit_origem": "e365686f06ac5fb4115b2714eae87f23379a4ec8",
       "pr_origem": "#59",
-      "data_origem": "2026-10-19"
+      "data_origem": "2026-10-19",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -2996,7 +3201,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/CoexistenciaPontes.lean#L30",
       "commit_origem": "569fe006080236d1e4a84cfbc394258defee13cc",
       "pr_origem": "#244",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3021,7 +3227,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/DeBruijnNewman.lean#L326",
       "commit_origem": "fb7c79601c97e4ba20af9a4ad5a06775e4b4f69a",
       "pr_origem": "#84",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3064,7 +3271,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/DeBruijnNewman.lean#L364",
       "commit_origem": "fb7c79601c97e4ba20af9a4ad5a06775e4b4f69a",
       "pr_origem": "#84",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "CLASSE_2"
     },
     {
       "tipo": "EQUIV",
@@ -3104,7 +3312,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/DeBruijnNewman.lean#L359",
       "commit_origem": "fb7c79601c97e4ba20af9a4ad5a06775e4b4f69a",
       "pr_origem": "#84",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "CLASSE_2"
     },
     {
       "tipo": "EQUIV",
@@ -3129,7 +3338,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/DeBruijnNewman.lean#L338",
       "commit_origem": "fb7c79601c97e4ba20af9a4ad5a06775e4b4f69a",
       "pr_origem": "#84",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3166,7 +3376,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/DBNFechado.lean#L179",
       "commit_origem": "024a32a0ca5e02e151eba6ecb6fe9c427fcaafb2",
       "pr_origem": "#86",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "CLASSE_2"
     },
     {
       "tipo": "EQUIV",
@@ -3197,7 +3408,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/DInfinito.lean#L53",
       "commit_origem": "72892011d9881c508dc51fcfe9676c7bacdcc044",
       "pr_origem": "#59",
-      "data_origem": "2026-10-20"
+      "data_origem": "2026-10-20",
+      "situacao_classes": "CLASSE_1"
     },
     {
       "tipo": "EQUIV",
@@ -3222,7 +3434,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ErrosAnaliticos.lean#L432",
       "commit_origem": "2e96aa2bc8d0b15aebb36011cff11abadb624e13",
       "pr_origem": "#79",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3247,7 +3460,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EsferaInversao.lean#L122",
       "commit_origem": "cdc3ac9ed48b52e1dcc9db72af837f95d205035d",
       "pr_origem": "#267",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3272,7 +3486,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EtaCriterio.lean#L136",
       "commit_origem": "5e4df70816ffa76d261d0b047ebf302319a07d29",
       "pr_origem": "#78",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3303,7 +3518,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/FechamentoO1.lean#L177",
       "commit_origem": "705ef792218419daf58f5f55cd3ac0f007fc3752",
       "pr_origem": "#59",
-      "data_origem": "2026-10-20"
+      "data_origem": "2026-10-20",
+      "situacao_classes": "CLASSE_1"
     },
     {
       "tipo": "EQUIV",
@@ -3334,7 +3550,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/FechamentoO1.lean#L172",
       "commit_origem": "705ef792218419daf58f5f55cd3ac0f007fc3752",
       "pr_origem": "#59",
-      "data_origem": "2026-10-20"
+      "data_origem": "2026-10-20",
+      "situacao_classes": "CLASSE_1"
     },
     {
       "tipo": "EQUIV",
@@ -3359,7 +3576,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/FechamentoO1.lean#L196",
       "commit_origem": "705ef792218419daf58f5f55cd3ac0f007fc3752",
       "pr_origem": "#59",
-      "data_origem": "2026-10-20"
+      "data_origem": "2026-10-20",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3384,7 +3602,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ForaDaLinha.lean#L36",
       "commit_origem": "cca5d4b59ee734c22f5a45c31664b57a7788fbc5",
       "pr_origem": "#26",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3409,7 +3628,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/FracoesFermionsRH.lean#L28",
       "commit_origem": "f51683c98a4a3c28a36d0a01574dfb568282d8a5",
       "pr_origem": "#184",
-      "data_origem": "2026-11-05"
+      "data_origem": "2026-11-05",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3434,7 +3654,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/FracoesFermionsRH.lean#L33",
       "commit_origem": "f51683c98a4a3c28a36d0a01574dfb568282d8a5",
       "pr_origem": "#184",
-      "data_origem": "2026-11-05"
+      "data_origem": "2026-11-05",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3459,7 +3680,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/HurwitzJensen.lean#L277",
       "commit_origem": "024a32a0ca5e02e151eba6ecb6fe9c427fcaafb2",
       "pr_origem": "#86",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3484,7 +3706,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/HurwitzJensen.lean#L281",
       "commit_origem": "024a32a0ca5e02e151eba6ecb6fe9c427fcaafb2",
       "pr_origem": "#86",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3509,7 +3732,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Indeterminacy.lean#L317",
       "commit_origem": "bb5e3ef04da55902f2d7c884e2418c67aeb85142",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3534,7 +3758,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/JointFunctionals.lean#L48",
       "commit_origem": "790df19f2864958841f819f47f9b199fa881be34",
       "pr_origem": "#252",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3559,7 +3784,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/JointFunctionals.lean#L239",
       "commit_origem": "790df19f2864958841f819f47f9b199fa881be34",
       "pr_origem": "#252",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3584,7 +3810,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Lemas/RH/Reciproca.lean#L33",
       "commit_origem": "3f7d77b482a6bfacdaaef766ade4ee980c741344",
       "pr_origem": "#204",
-      "data_origem": "2026-12-08"
+      "data_origem": "2026-12-08",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3609,7 +3836,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/LiCriterio.lean#L101",
       "commit_origem": "ea448c64d914a348bc40b3953c06acac2343564f",
       "pr_origem": "#77",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3634,7 +3862,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/LiTruncado.lean#L379",
       "commit_origem": "5840816b873b179c074c4f2578a4f00bcabca19b",
       "pr_origem": "#249",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3659,7 +3888,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/MapaLacunas.lean#L44",
       "commit_origem": "9a27c1c1afc22a8c13daecbde0cbd861f7573dfc",
       "pr_origem": "#278",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3690,7 +3920,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/NecessidadeBD.lean#L339",
       "commit_origem": "3cd0d4436ad1762d0e7a90c7edae1e90cc0efd78",
       "pr_origem": "#52",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "CLASSE_1"
     },
     {
       "tipo": "EQUIV",
@@ -3715,7 +3946,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/NecessidadeRH.lean#L403",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3740,7 +3972,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/NecessidadeRH.lean#L395",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3765,7 +3998,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/NecessidadeRH.lean#L399",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3796,7 +4030,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ObligationChains.lean#L44",
       "commit_origem": "790df19f2864958841f819f47f9b199fa881be34",
       "pr_origem": "#252",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "CLASSE_1"
     },
     {
       "tipo": "EQUIV",
@@ -3821,7 +4056,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ProdutoresTN.lean#L60",
       "commit_origem": "7c126378d6f61e373e8a0bcacb5bd89f16f1f2f6",
       "pr_origem": "#85",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3846,7 +4082,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ProdutoresTN.lean#L162",
       "commit_origem": "f888aeed838a9b2a3eca4b0173483741fb46d58b",
       "pr_origem": "#85",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3877,7 +4114,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/QuasiRiemann.lean#L65",
       "commit_origem": "5840816b873b179c074c4f2578a4f00bcabca19b",
       "pr_origem": "#249",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "EQUIV",
@@ -3908,7 +4146,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/QuasiRiemann.lean#L80",
       "commit_origem": "5840816b873b179c074c4f2578a4f00bcabca19b",
       "pr_origem": "#249",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "CLASSE_2"
     },
     {
       "tipo": "EQUIV",
@@ -3933,7 +4172,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/QuasiRiemann.lean#L76",
       "commit_origem": "5840816b873b179c074c4f2578a4f00bcabca19b",
       "pr_origem": "#249",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3958,7 +4198,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/QuasiRiemann.lean#L46",
       "commit_origem": "5840816b873b179c074c4f2578a4f00bcabca19b",
       "pr_origem": "#249",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -3989,7 +4230,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RHConvergence.lean#L45",
       "commit_origem": "5840816b873b179c074c4f2578a4f00bcabca19b",
       "pr_origem": "#249",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "CLASSE_1"
     },
     {
       "tipo": "EQUIV",
@@ -4014,7 +4256,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Reformulacoes.lean#L49",
       "commit_origem": "5e4df70816ffa76d261d0b047ebf302319a07d29",
       "pr_origem": "#78",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4039,7 +4282,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Reformulacoes.lean#L19",
       "commit_origem": "5e4df70816ffa76d261d0b047ebf302319a07d29",
       "pr_origem": "#78",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4064,7 +4308,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Reformulacoes.lean#L30",
       "commit_origem": "5e4df70816ffa76d261d0b047ebf302319a07d29",
       "pr_origem": "#78",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4089,7 +4334,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SetaDN.lean#L117",
       "commit_origem": "70e2b54e7020a9ea35dc290cb9393448ba680775",
       "pr_origem": "#272",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4114,7 +4360,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosRH.lean#L167",
       "commit_origem": "5eaa6ea97bcb4536166ec5bf1d1b9cf5b3877dce",
       "pr_origem": "#280",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4139,7 +4386,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosRH.lean#L80",
       "commit_origem": "5eaa6ea97bcb4536166ec5bf1d1b9cf5b3877dce",
       "pr_origem": "#280",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4164,7 +4412,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosRH.lean#L62",
       "commit_origem": "5eaa6ea97bcb4536166ec5bf1d1b9cf5b3877dce",
       "pr_origem": "#280",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4189,7 +4438,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosRH.lean#L103",
       "commit_origem": "5eaa6ea97bcb4536166ec5bf1d1b9cf5b3877dce",
       "pr_origem": "#280",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4214,7 +4464,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Termos.lean#L48",
       "commit_origem": "44e253d68b745fca31203d35480770b61236c443",
       "pr_origem": "#52",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4239,7 +4490,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/TruncamentoToeplitz.lean#L181",
       "commit_origem": "aa44fa0dfecbc1e070c9f8130a8be1567b9e16b2",
       "pr_origem": "#88",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4264,7 +4516,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/TruncamentoToeplitz.lean#L183",
       "commit_origem": "aa44fa0dfecbc1e070c9f8130a8be1567b9e16b2",
       "pr_origem": "#88",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4289,7 +4542,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/TruncamentoZero.lean#L187",
       "commit_origem": "dea501f53014ad89e7446ff0edaf9f00055e8b17",
       "pr_origem": "#69",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4314,7 +4568,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/UnifiedObligations.lean#L51",
       "commit_origem": "90e321092a32a7696453be7b402ee6cd384e37fc",
       "pr_origem": "#246",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4339,7 +4594,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/XiAnalitica.lean#L550",
       "commit_origem": "5e4df70816ffa76d261d0b047ebf302319a07d29",
       "pr_origem": "#78",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4364,7 +4620,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/XiAnalitica.lean#L68",
       "commit_origem": "5e4df70816ffa76d261d0b047ebf302319a07d29",
       "pr_origem": "#78",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4389,7 +4646,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/XiCrescimento.lean#L349",
       "commit_origem": "7d85bebdf7cbf4e00e1faa997bb1afa1fa41ce59",
       "pr_origem": "#83",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4414,7 +4672,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/XiCrescimento.lean#L340",
       "commit_origem": "7d85bebdf7cbf4e00e1faa997bb1afa1fa41ce59",
       "pr_origem": "#83",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4439,7 +4698,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/XiCrescimento.lean#L337",
       "commit_origem": "7d85bebdf7cbf4e00e1faa997bb1afa1fa41ce59",
       "pr_origem": "#83",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4464,7 +4724,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Abscissa.lean#L188",
       "commit_origem": "f56238608aa2b642a29523cd12be505edc689ffa",
       "pr_origem": "#135",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4489,7 +4750,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Abscissa.lean#L184",
       "commit_origem": "f56238608aa2b642a29523cd12be505edc689ffa",
       "pr_origem": "#135",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4523,7 +4785,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/BDPisoExato.lean#L1148",
       "commit_origem": "b6d3c2a1826ff234a41a7fa31dd522a0116485f1",
       "pr_origem": "#186",
-      "data_origem": "2026-11-05"
+      "data_origem": "2026-11-05",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "EQUIV",
@@ -4557,7 +4820,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/BDPisoExato.lean#L1187",
       "commit_origem": "b6d3c2a1826ff234a41a7fa31dd522a0116485f1",
       "pr_origem": "#186",
-      "data_origem": "2026-11-05"
+      "data_origem": "2026-11-05",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "EQUIV",
@@ -4582,7 +4846,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/BDTaxa.lean#L223",
       "commit_origem": "690a976a2d7bd15caf86ee2a6fe83dabb960e54d",
       "pr_origem": "#148",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4607,7 +4872,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/BDTaxaTeta.lean#L54",
       "commit_origem": "77305e707d73e1057a0891ed194009388a839f29",
       "pr_origem": "#158",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4632,7 +4898,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/BDTaxaTeta.lean#L71",
       "commit_origem": "77305e707d73e1057a0891ed194009388a839f29",
       "pr_origem": "#158",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4657,7 +4924,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/BDTheta.lean#L78",
       "commit_origem": "899b2b969e3f416572d0aa3e1b94b489055df570",
       "pr_origem": "#149",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4682,7 +4950,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/BDTheta.lean#L157",
       "commit_origem": "899b2b969e3f416572d0aa3e1b94b489055df570",
       "pr_origem": "#149",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4719,7 +4988,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/BDTheta.lean#L177",
       "commit_origem": "899b2b969e3f416572d0aa3e1b94b489055df570",
       "pr_origem": "#149",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "CLASSE_1"
     },
     {
       "tipo": "EQUIV",
@@ -4744,7 +5014,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Complementar.lean#L72",
       "commit_origem": "500146d1f698f73128d19f502173a773641dd89d",
       "pr_origem": "#90",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4769,7 +5040,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Finito.lean#L304",
       "commit_origem": "2e1a8301d8d44f264f8b698da498f98dc7885137",
       "pr_origem": "#98",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4794,7 +5066,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Fronteira.lean#L407",
       "commit_origem": "ddc878259f458a56bce7076ea5f74f3352925d1a",
       "pr_origem": "#99",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4819,7 +5092,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Hipotetico.lean#L51",
       "commit_origem": "aa44fa0dfecbc1e070c9f8130a8be1567b9e16b2",
       "pr_origem": "#88",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4844,7 +5118,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PsiLog2.lean#L594",
       "commit_origem": "0ea37dd2292d3c7d428679d3efd513f5763a2eed",
       "pr_origem": "#140",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4869,7 +5144,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PsiLog2.lean#L446",
       "commit_origem": "0ea37dd2292d3c7d428679d3efd513f5763a2eed",
       "pr_origem": "#140",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4900,7 +5176,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Lagarias.lean#L236",
       "commit_origem": "88b73dea6d807c3df55de70e006b92d68e57c7db",
       "pr_origem": "#100",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "CLASSE_1"
     },
     {
       "tipo": "EQUIV",
@@ -4931,7 +5208,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Lagarias.lean#L231",
       "commit_origem": "88b73dea6d807c3df55de70e006b92d68e57c7db",
       "pr_origem": "#100",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "CLASSE_1"
     },
     {
       "tipo": "EQUIV",
@@ -4956,7 +5234,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LagariasHadamard.lean#L240",
       "commit_origem": "fca18c81dd2f41ad75af2008e6e0f6108cf95522",
       "pr_origem": "#106",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -4981,7 +5260,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LagariasHadamard.lean#L235",
       "commit_origem": "fca18c81dd2f41ad75af2008e6e0f6108cf95522",
       "pr_origem": "#106",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5006,7 +5286,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LiCompleto.lean#L496",
       "commit_origem": "7191197ea606967c6ade00f5f0d202d2145e39a6",
       "pr_origem": "#141",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5031,7 +5312,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LiUm.lean#L228",
       "commit_origem": "10648ec3415b78e21bb3ea1195ea644188f2cfe8",
       "pr_origem": "#142",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5056,7 +5338,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LiouvilleRH.lean#L453",
       "commit_origem": "f98c01eb4fa6aff0c6bb2efdded49b8fee94bd13",
       "pr_origem": "#172",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5081,7 +5364,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LiouvilleRH.lean#L353",
       "commit_origem": "f98c01eb4fa6aff0c6bb2efdded49b8fee94bd13",
       "pr_origem": "#172",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5106,7 +5390,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LiouvilleRH.lean#L363",
       "commit_origem": "f98c01eb4fa6aff0c6bb2efdded49b8fee94bd13",
       "pr_origem": "#172",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5131,7 +5416,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LiouvilleRH.lean#L358",
       "commit_origem": "f98c01eb4fa6aff0c6bb2efdded49b8fee94bd13",
       "pr_origem": "#172",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5156,7 +5442,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMu.lean#L543",
       "commit_origem": "987a78dc18351717aa91d02250e510bdc3419d39",
       "pr_origem": "#119",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5181,7 +5468,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/MertensRH.lean#L360",
       "commit_origem": "a846c9889c1b336c07c7ee0ffc98f098a7e3c5ca",
       "pr_origem": "#124",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5206,7 +5494,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PiLi.lean#L455",
       "commit_origem": "95bef917c5b4680bacbc5c6b0d2c86c73b651e3a",
       "pr_origem": "#133",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5231,7 +5520,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PiLi.lean#L459",
       "commit_origem": "95bef917c5b4680bacbc5c6b0d2c86c73b651e3a",
       "pr_origem": "#133",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5256,7 +5546,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PiLiRH.lean#L291",
       "commit_origem": "5709ee6a71bef3a12a1374c162c66470f1f58daf",
       "pr_origem": "#138",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5281,7 +5572,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PiLiRH.lean#L148",
       "commit_origem": "5709ee6a71bef3a12a1374c162c66470f1f58daf",
       "pr_origem": "#138",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5306,7 +5598,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PiUnilateral.lean#L193",
       "commit_origem": "33278824f28f57c57e8e49ea1f068e87bc36366b",
       "pr_origem": "#170",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5331,7 +5624,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PiUnilateral.lean#L208",
       "commit_origem": "33278824f28f57c57e8e49ea1f068e87bc36366b",
       "pr_origem": "#170",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5356,7 +5650,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PiUnilateral.lean#L204",
       "commit_origem": "33278824f28f57c57e8e49ea1f068e87bc36366b",
       "pr_origem": "#170",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5381,7 +5676,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PiUnilateral.lean#L200",
       "commit_origem": "33278824f28f57c57e8e49ea1f068e87bc36366b",
       "pr_origem": "#170",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5406,7 +5702,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PiUnilateral.lean#L196",
       "commit_origem": "33278824f28f57c57e8e49ea1f068e87bc36366b",
       "pr_origem": "#170",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5437,7 +5734,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PontesRH.lean#L157",
       "commit_origem": "92e1a506b609ee9e76e72dce9e50675bf0a1c8da",
       "pr_origem": "#178",
-      "data_origem": "2026-11-04"
+      "data_origem": "2026-11-04",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "EQUIV",
@@ -5462,7 +5760,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PontesRH.lean#L48",
       "commit_origem": "92e1a506b609ee9e76e72dce9e50675bf0a1c8da",
       "pr_origem": "#178",
-      "data_origem": "2026-11-04"
+      "data_origem": "2026-11-04",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5487,7 +5786,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PontesRH.lean#L115",
       "commit_origem": "92e1a506b609ee9e76e72dce9e50675bf0a1c8da",
       "pr_origem": "#178",
-      "data_origem": "2026-11-04"
+      "data_origem": "2026-11-04",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5512,7 +5812,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PontesRH.lean#L120",
       "commit_origem": "92e1a506b609ee9e76e72dce9e50675bf0a1c8da",
       "pr_origem": "#178",
-      "data_origem": "2026-11-04"
+      "data_origem": "2026-11-04",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5537,7 +5838,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PontesRH.lean#L147",
       "commit_origem": "92e1a506b609ee9e76e72dce9e50675bf0a1c8da",
       "pr_origem": "#178",
-      "data_origem": "2026-11-04"
+      "data_origem": "2026-11-04",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5571,7 +5873,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PontesRH.lean#L290",
       "commit_origem": "92e1a506b609ee9e76e72dce9e50675bf0a1c8da",
       "pr_origem": "#178",
-      "data_origem": "2026-11-04"
+      "data_origem": "2026-11-04",
+      "situacao_classes": "CLASSE_2"
     },
     {
       "tipo": "EQUIV",
@@ -5596,7 +5899,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PontesRH.lean#L102",
       "commit_origem": "92e1a506b609ee9e76e72dce9e50675bf0a1c8da",
       "pr_origem": "#178",
-      "data_origem": "2026-11-04"
+      "data_origem": "2026-11-04",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5621,7 +5925,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PsiRH.lean#L769",
       "commit_origem": "a5f2989a01cb670038d7b820126a713f39c1655d",
       "pr_origem": "#137",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5646,7 +5951,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/QuasiRH.lean#L672",
       "commit_origem": "503d676899180d30d82a48bb2fb7cf05dd43c0fe",
       "pr_origem": "#130",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5671,7 +5977,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Regions.lean#L149",
       "commit_origem": "aa44fa0dfecbc1e070c9f8130a8be1567b9e16b2",
       "pr_origem": "#88",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5696,7 +6003,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Regions.lean#L131",
       "commit_origem": "aa44fa0dfecbc1e070c9f8130a8be1567b9e16b2",
       "pr_origem": "#88",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5721,7 +6029,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Regions.lean#L114",
       "commit_origem": "aa44fa0dfecbc1e070c9f8130a8be1567b9e16b2",
       "pr_origem": "#88",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5746,7 +6055,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Regions.lean#L392",
       "commit_origem": "aa44fa0dfecbc1e070c9f8130a8be1567b9e16b2",
       "pr_origem": "#88",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5771,7 +6081,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Regions.lean#L297",
       "commit_origem": "aa44fa0dfecbc1e070c9f8130a8be1567b9e16b2",
       "pr_origem": "#88",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5796,7 +6107,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/TetaExpoente.lean#L481",
       "commit_origem": "09af7aaa3d4868824f5c9f3dcfd4d73e38036b0e",
       "pr_origem": "#171",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5821,7 +6133,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/TetaExpoente.lean#L472",
       "commit_origem": "09af7aaa3d4868824f5c9f3dcfd4d73e38036b0e",
       "pr_origem": "#171",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5846,7 +6159,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/TetaExpoente.lean#L477",
       "commit_origem": "09af7aaa3d4868824f5c9f3dcfd4d73e38036b0e",
       "pr_origem": "#171",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5871,7 +6185,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Unilateral.lean#L964",
       "commit_origem": "b7f16721db6fdcfb09f7303ab1e1d81e3f110c44",
       "pr_origem": "#160",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5896,7 +6211,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Unilateral.lean#L954",
       "commit_origem": "b7f16721db6fdcfb09f7303ab1e1d81e3f110c44",
       "pr_origem": "#160",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5921,7 +6237,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/VonKochRH.lean#L720",
       "commit_origem": "7ccfb308bb31880be940eaf6502285d3e40ecf6a",
       "pr_origem": "#129",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5946,7 +6263,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Zeta.lean#L316",
       "commit_origem": "aa44fa0dfecbc1e070c9f8130a8be1567b9e16b2",
       "pr_origem": "#88",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5971,7 +6289,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Zeta.lean#L357",
       "commit_origem": "aa44fa0dfecbc1e070c9f8130a8be1567b9e16b2",
       "pr_origem": "#88",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -5996,7 +6315,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroIncognito.lean#L125",
       "commit_origem": "cd163019f0fb86b8f041606e6fbf736c8bd275d6",
       "pr_origem": "#68",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -6021,7 +6341,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZerosFora.lean#L150",
       "commit_origem": "88fff250899dbfbbf97aa804ef6c3baaf0700336",
       "pr_origem": "#59",
-      "data_origem": "2026-10-20"
+      "data_origem": "2026-10-20",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -6046,7 +6367,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZetaRetangulo.lean#L188",
       "commit_origem": "694420b7f8b34060428e4920c46ecf8a582d4e9b",
       "pr_origem": "#25",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -6071,7 +6393,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZetaSimetria.lean#L427",
       "commit_origem": "8a7b8608737152e315a09524889cc31d81ae2827",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -6096,7 +6419,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZetaSimetria.lean#L407",
       "commit_origem": "8a7b8608737152e315a09524889cc31d81ae2827",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -6121,7 +6445,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZetaSimetria.lean#L354",
       "commit_origem": "8a7b8608737152e315a09524889cc31d81ae2827",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -6146,7 +6471,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZetaSimetria.lean#L367",
       "commit_origem": "8a7b8608737152e315a09524889cc31d81ae2827",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -6171,7 +6497,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZetaSimetria.lean#L396",
       "commit_origem": "8a7b8608737152e315a09524889cc31d81ae2827",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV_NEG",
@@ -6196,7 +6523,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EnunciadosOficiais.lean#L76",
       "commit_origem": "c6e76ade0ce8dbee0eaa3620f961f0951b7b8266",
       "pr_origem": "#59",
-      "data_origem": "2026-10-19"
+      "data_origem": "2026-10-19",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV_NEG",
@@ -6221,7 +6549,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EsferaInversao.lean#L136",
       "commit_origem": "cdc3ac9ed48b52e1dcc9db72af837f95d205035d",
       "pr_origem": "#267",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV_NEG",
@@ -6246,7 +6575,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ForaDaLinha.lean#L46",
       "commit_origem": "cca5d4b59ee734c22f5a45c31664b57a7788fbc5",
       "pr_origem": "#26",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV_NEG",
@@ -6271,7 +6601,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/JointFunctionals.lean#L58",
       "commit_origem": "790df19f2864958841f819f47f9b199fa881be34",
       "pr_origem": "#252",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV_NEG",
@@ -6296,7 +6627,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/JointFunctionals.lean#L52",
       "commit_origem": "790df19f2864958841f819f47f9b199fa881be34",
       "pr_origem": "#252",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV_NEG",
@@ -6321,7 +6653,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/UnifiedObligations.lean#L54",
       "commit_origem": "90e321092a32a7696453be7b402ee6cd384e37fc",
       "pr_origem": "#246",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV_NEG",
@@ -6346,7 +6679,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Complementar.lean#L265",
       "commit_origem": "1ea9e5abae76001bcee55b1733f6615563310bbd",
       "pr_origem": "#90",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV_NEG",
@@ -6371,7 +6705,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Fronteira.lean#L427",
       "commit_origem": "ddc878259f458a56bce7076ea5f74f3352925d1a",
       "pr_origem": "#99",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV_NEG",
@@ -6396,7 +6731,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Hipotetico.lean#L41",
       "commit_origem": "aa44fa0dfecbc1e070c9f8130a8be1567b9e16b2",
       "pr_origem": "#88",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV_NEG",
@@ -6421,7 +6757,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Hipotetico.lean#L48",
       "commit_origem": "aa44fa0dfecbc1e070c9f8130a8be1567b9e16b2",
       "pr_origem": "#88",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV_NEG",
@@ -6446,7 +6783,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Zeta.lean#L342",
       "commit_origem": "aa44fa0dfecbc1e070c9f8130a8be1567b9e16b2",
       "pr_origem": "#88",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV_NEG",
@@ -6471,7 +6809,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Zeta.lean#L325",
       "commit_origem": "aa44fa0dfecbc1e070c9f8130a8be1567b9e16b2",
       "pr_origem": "#88",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV_NEG",
@@ -6496,7 +6835,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZerosTruncados.lean#L145",
       "commit_origem": "cdc3ac9ed48b52e1dcc9db72af837f95d205035d",
       "pr_origem": "#267",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -6528,7 +6868,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BohrLandau.lean#L106",
       "commit_origem": "0459eff59a3e8b9769d45c0de2c1bf4ffa807147",
       "pr_origem": "#66",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -6560,7 +6901,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BohrLandau.lean#L112",
       "commit_origem": "0459eff59a3e8b9769d45c0de2c1bf4ffa807147",
       "pr_origem": "#66",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -6592,7 +6934,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BohrLandau.lean#L118",
       "commit_origem": "0459eff59a3e8b9769d45c0de2c1bf4ffa807147",
       "pr_origem": "#66",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -6627,7 +6970,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/BohrLandau.lean#L122",
       "commit_origem": "0459eff59a3e8b9769d45c0de2c1bf4ffa807147",
       "pr_origem": "#66",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -6665,7 +7009,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/CaudaMeio.lean#L48",
       "commit_origem": "9f0f6ac7dc6240e84c9c3cc0c2fe886f7d5bdee7",
       "pr_origem": "#71",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -6697,7 +7042,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/DeBruijnNewman.lean#L349",
       "commit_origem": "fb7c79601c97e4ba20af9a4ad5a06775e4b4f69a",
       "pr_origem": "#84",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "CLASSE_2"
     },
     {
       "tipo": "NECESSARIO",
@@ -6735,7 +7081,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/DeBruijnNewman.lean#L374",
       "commit_origem": "fb7c79601c97e4ba20af9a4ad5a06775e4b4f69a",
       "pr_origem": "#84",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "CLASSE_2"
     },
     {
       "tipo": "NECESSARIO",
@@ -6773,7 +7120,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EixoDeslocado.lean#L54",
       "commit_origem": "0b5c65cbf68b7a3d09705eb29b6c8f40cd8d033b",
       "pr_origem": "#65",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -6805,7 +7153,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EixoDeslocado.lean#L28",
       "commit_origem": "0b5c65cbf68b7a3d09705eb29b6c8f40cd8d033b",
       "pr_origem": "#65",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -6843,7 +7192,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EixoDeslocado.lean#L34",
       "commit_origem": "0b5c65cbf68b7a3d09705eb29b6c8f40cd8d033b",
       "pr_origem": "#65",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -6875,7 +7225,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ErrosAnaliticos.lean#L416",
       "commit_origem": "2e96aa2bc8d0b15aebb36011cff11abadb624e13",
       "pr_origem": "#79",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "CLASSE_3"
     },
     {
       "tipo": "NECESSARIO",
@@ -6916,7 +7267,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/FechamentoO1.lean#L169",
       "commit_origem": "705ef792218419daf58f5f55cd3ac0f007fc3752",
       "pr_origem": "#59",
-      "data_origem": "2026-10-20"
+      "data_origem": "2026-10-20",
+      "situacao_classes": "CLASSE_1"
     },
     {
       "tipo": "NECESSARIO",
@@ -6954,7 +7306,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/FechamentoO1.lean#L168",
       "commit_origem": "705ef792218419daf58f5f55cd3ac0f007fc3752",
       "pr_origem": "#59",
-      "data_origem": "2026-10-20"
+      "data_origem": "2026-10-20",
+      "situacao_classes": "CLASSE_1"
     },
     {
       "tipo": "NECESSARIO",
@@ -6992,7 +7345,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/GramExato.lean#L389",
       "commit_origem": "5e4df70816ffa76d261d0b047ebf302319a07d29",
       "pr_origem": "#78",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -7027,7 +7381,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/JanelasOrdemK.lean#L45",
       "commit_origem": "5b2fd696d1d0fee78e16a92e695bb419ba63d297",
       "pr_origem": "#252",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "CLASSE_1"
     },
     {
       "tipo": "NECESSARIO",
@@ -7054,7 +7409,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/JensenPolya.lean#L270",
       "commit_origem": "7c126378d6f61e373e8a0bcacb5bd89f16f1f2f6",
       "pr_origem": "#85",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -7081,7 +7437,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/JensenPolya.lean#L275",
       "commit_origem": "7c126378d6f61e373e8a0bcacb5bd89f16f1f2f6",
       "pr_origem": "#85",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -7113,7 +7470,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Lemas/RH/Reciproca.lean#L24",
       "commit_origem": "3f7d77b482a6bfacdaaef766ade4ee980c741344",
       "pr_origem": "#204",
-      "data_origem": "2026-12-08"
+      "data_origem": "2026-12-08",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -7145,7 +7503,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/LiCriterio.lean#L125",
       "commit_origem": "ea448c64d914a348bc40b3953c06acac2343564f",
       "pr_origem": "#77",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -7172,7 +7531,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/LiTruncadoPonte.lean#L35",
       "commit_origem": "5840816b873b179c074c4f2578a4f00bcabca19b",
       "pr_origem": "#249",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -7204,7 +7564,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/LiTruncado.lean#L366",
       "commit_origem": "5840816b873b179c074c4f2578a4f00bcabca19b",
       "pr_origem": "#249",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -7231,7 +7592,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/LiTruncado.lean#L348",
       "commit_origem": "5840816b873b179c074c4f2578a4f00bcabca19b",
       "pr_origem": "#249",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -7263,7 +7625,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/MapaLacunas.lean#L54",
       "commit_origem": "9a27c1c1afc22a8c13daecbde0cbd861f7573dfc",
       "pr_origem": "#278",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -7295,7 +7658,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/MapaLacunas.lean#L59",
       "commit_origem": "9a27c1c1afc22a8c13daecbde0cbd861f7573dfc",
       "pr_origem": "#278",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -7333,7 +7697,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/MapaLacunas.lean#L48",
       "commit_origem": "9a27c1c1afc22a8c13daecbde0cbd861f7573dfc",
       "pr_origem": "#278",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -7360,7 +7725,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/MapaLacunas.lean#L64",
       "commit_origem": "9a27c1c1afc22a8c13daecbde0cbd861f7573dfc",
       "pr_origem": "#278",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -7387,7 +7753,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/MapaLacunas.lean#L68",
       "commit_origem": "9a27c1c1afc22a8c13daecbde0cbd861f7573dfc",
       "pr_origem": "#278",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -7422,7 +7789,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/MapaLacunas.lean#L40",
       "commit_origem": "9a27c1c1afc22a8c13daecbde0cbd861f7573dfc",
       "pr_origem": "#278",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -7460,7 +7828,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/MundoHipotetico.lean#L271",
       "commit_origem": "0e831e0bed5d3631ef6bec4b4db9ab7da2d1022b",
       "pr_origem": "#59",
-      "data_origem": "2026-10-19"
+      "data_origem": "2026-10-19",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -7495,7 +7864,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/NecessidadeBD.lean#L334",
       "commit_origem": "3cd0d4436ad1762d0e7a90c7edae1e90cc0efd78",
       "pr_origem": "#52",
-      "data_origem": "2026-10-14"
+      "data_origem": "2026-10-14",
+      "situacao_classes": "CLASSE_1"
     },
     {
       "tipo": "NECESSARIO",
@@ -7530,7 +7900,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/NecessidadeRH.lean#L197",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -7562,7 +7933,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/NecessidadeRH.lean#L384",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -7597,7 +7969,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/NecessidadeRH.lean#L139",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -7629,7 +8002,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/NecessidadeRH.lean#L327",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -7664,7 +8038,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ObligationChains.lean#L85",
       "commit_origem": "790df19f2864958841f819f47f9b199fa881be34",
       "pr_origem": "#252",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "CLASSE_1"
     },
     {
       "tipo": "NECESSARIO",
@@ -7705,7 +8080,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ObligationChains.lean#L47",
       "commit_origem": "790df19f2864958841f819f47f9b199fa881be34",
       "pr_origem": "#252",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "CLASSE_1"
     },
     {
       "tipo": "NECESSARIO",
@@ -7740,7 +8116,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/PerronSuave.lean#L643",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -7793,7 +8170,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/PerronSuave.lean#L710",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -7834,7 +8212,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/PerronSuave.lean#L570",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -7869,7 +8248,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/PerronSuave.lean#L563",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -7931,7 +8311,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/PerronSuave.lean#L650",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -7972,7 +8353,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/PerronSuave.lean#L815",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8007,7 +8389,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/QuasiRiemann.lean#L88",
       "commit_origem": "5840816b873b179c074c4f2578a4f00bcabca19b",
       "pr_origem": "#249",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8051,7 +8434,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/QuebraNaoRH.lean#L65",
       "commit_origem": "cdc3ac9ed48b52e1dcc9db72af837f95d205035d",
       "pr_origem": "#267",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8092,7 +8476,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/QuebraNaoRH.lean#L73",
       "commit_origem": "cdc3ac9ed48b52e1dcc9db72af837f95d205035d",
       "pr_origem": "#267",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8119,7 +8504,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RHExternalBridge.lean#L11",
       "commit_origem": "0327a00235dccd66766ad883a0f47c585e26a2d8",
       "pr_origem": "#204",
-      "data_origem": "2026-12-07"
+      "data_origem": "2026-12-07",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -8151,7 +8537,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RHExternalBridge.lean#L7",
       "commit_origem": "0327a00235dccd66766ad883a0f47c585e26a2d8",
       "pr_origem": "#204",
-      "data_origem": "2026-12-07"
+      "data_origem": "2026-12-07",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8178,7 +8565,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RHExternalBridge.lean#L15",
       "commit_origem": "0327a00235dccd66766ad883a0f47c585e26a2d8",
       "pr_origem": "#204",
-      "data_origem": "2026-12-07"
+      "data_origem": "2026-12-07",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -8219,7 +8607,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RHLogZeta.lean#L362",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8251,7 +8640,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RHLogZeta.lean#L71",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8283,7 +8673,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RHLogZeta.lean#L338",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8321,7 +8712,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RHLogZeta.lean#L478",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8371,7 +8763,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RHLogZeta.lean#L392",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8409,7 +8802,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RHLogZeta.lean#L562",
       "commit_origem": "db1d0c68b189fd8a5b4e4b578b933c96fbeabca3",
       "pr_origem": "#59",
-      "data_origem": "2026-10-16"
+      "data_origem": "2026-10-16",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8444,7 +8838,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RHLogZeta.lean#L36",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8479,7 +8874,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RHLogZeta.lean#L54",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8517,7 +8913,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RazaoZeta.lean#L59",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8555,7 +8952,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RazaoZeta.lean#L76",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8596,7 +8994,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RazaoZeta.lean#L164",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8631,7 +9030,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/RazaoZeta.lean#L227",
       "commit_origem": "f81c6efd072891b2a03179b9c6589e99cf3ddb55",
       "pr_origem": "#59",
-      "data_origem": "2026-10-15"
+      "data_origem": "2026-10-15",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8675,7 +9075,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Regimes.lean#L169",
       "commit_origem": "46edb0e4e7d872e73d524562bb1373784686f996",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8719,7 +9120,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/Regimes.lean#L161",
       "commit_origem": "46edb0e4e7d872e73d524562bb1373784686f996",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8746,7 +9148,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ResidualFrontierRH.lean#L51",
       "commit_origem": "7bf6802f556c72ba57bf8e49d9533d8e24773a2a",
       "pr_origem": "#252",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -8773,7 +9176,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ResidualFrontierRH.lean#L66",
       "commit_origem": "7bf6802f556c72ba57bf8e49d9533d8e24773a2a",
       "pr_origem": "#252",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -8800,7 +9204,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ResidualFrontierRHPoli.lean#L45",
       "commit_origem": "7bf6802f556c72ba57bf8e49d9533d8e24773a2a",
       "pr_origem": "#252",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -8827,7 +9232,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ResidualFrontierRH.lean#L73",
       "commit_origem": "7bf6802f556c72ba57bf8e49d9533d8e24773a2a",
       "pr_origem": "#252",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -8854,7 +9260,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ResidualFrontierRH.lean#L47",
       "commit_origem": "7bf6802f556c72ba57bf8e49d9533d8e24773a2a",
       "pr_origem": "#252",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -8892,7 +9299,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosRH.lean#L54",
       "commit_origem": "5eaa6ea97bcb4536166ec5bf1d1b9cf5b3877dce",
       "pr_origem": "#280",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8927,7 +9335,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/TruncamentoZero.lean#L97",
       "commit_origem": "dea501f53014ad89e7446ff0edaf9f00055e8b17",
       "pr_origem": "#69",
-      "data_origem": "2026-10-22"
+      "data_origem": "2026-10-22",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -8959,7 +9368,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/UnifiedObligations.lean#L48",
       "commit_origem": "90e321092a32a7696453be7b402ee6cd384e37fc",
       "pr_origem": "#246",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "CLASSE_3"
     },
     {
       "tipo": "NECESSARIO",
@@ -8994,7 +9404,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/UnifiedObligations.lean#L64",
       "commit_origem": "90e321092a32a7696453be7b402ee6cd384e37fc",
       "pr_origem": "#246",
-      "data_origem": "2026-12-21"
+      "data_origem": "2026-12-21",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -9029,7 +9440,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/XiCrescimento.lean#L332",
       "commit_origem": "7d85bebdf7cbf4e00e1faa997bb1afa1fa41ce59",
       "pr_origem": "#83",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -9061,7 +9473,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/XiCrescimento.lean#L312",
       "commit_origem": "7d85bebdf7cbf4e00e1faa997bb1afa1fa41ce59",
       "pr_origem": "#83",
-      "data_origem": "2026-10-23"
+      "data_origem": "2026-10-23",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -9099,7 +9512,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Abscissa.lean#L192",
       "commit_origem": "f56238608aa2b642a29523cd12be505edc689ffa",
       "pr_origem": "#135",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -9134,7 +9548,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/BDPisoL1.lean#L604",
       "commit_origem": "bfbdc9067d5ed2f5e460f26d144d155c35d420fa",
       "pr_origem": "#152",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -9172,7 +9587,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/BDTaxa.lean#L228",
       "commit_origem": "690a976a2d7bd15caf86ee2a6fe83dabb960e54d",
       "pr_origem": "#148",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -9207,7 +9623,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/BDTaxaPiso.lean#L299",
       "commit_origem": "2492045dd6781113a965eb1e58fbd61c610fd00a",
       "pr_origem": "#156",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -9248,7 +9665,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Construcao.lean#L291",
       "commit_origem": "114ac14b4ead2273cd7046ef456783eaa0683676",
       "pr_origem": "#91",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -9275,7 +9693,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/ExplicitaPecas.lean#L725",
       "commit_origem": "c015f2c48e1bea5e0936e146f8dec71132c97e6d",
       "pr_origem": "#139",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -9313,7 +9732,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Finito.lean#L299",
       "commit_origem": "2e1a8301d8d44f264f8b698da498f98dc7885137",
       "pr_origem": "#98",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -9345,7 +9765,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Forcar.lean#L284",
       "commit_origem": "e9bb8ca3d17e0934fd456b365379a6b948c55d11",
       "pr_origem": "#95",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "CLASSE_3"
     },
     {
       "tipo": "NECESSARIO",
@@ -9377,7 +9798,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Hipotetico.lean#L160",
       "commit_origem": "aa44fa0dfecbc1e070c9f8130a8be1567b9e16b2",
       "pr_origem": "#88",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "CLASSE_3"
     },
     {
       "tipo": "NECESSARIO",
@@ -9409,7 +9831,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Hipotetico.lean#L156",
       "commit_origem": "aa44fa0dfecbc1e070c9f8130a8be1567b9e16b2",
       "pr_origem": "#88",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "CLASSE_3"
     },
     {
       "tipo": "NECESSARIO",
@@ -9444,7 +9867,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/JSobRH.lean#L373",
       "commit_origem": "6219fde2a75f062875bbcfcf66b63845e0ef6bbb",
       "pr_origem": "#116",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -9471,7 +9895,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/JSobRH.lean#L313",
       "commit_origem": "6219fde2a75f062875bbcfcf66b63845e0ef6bbb",
       "pr_origem": "#116",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -9498,7 +9923,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/JSobRH.lean#L253",
       "commit_origem": "6219fde2a75f062875bbcfcf66b63845e0ef6bbb",
       "pr_origem": "#116",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -9530,7 +9956,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/JSobRH.lean#L418",
       "commit_origem": "6219fde2a75f062875bbcfcf66b63845e0ef6bbb",
       "pr_origem": "#116",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -9562,7 +9989,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/JSobRH.lean#L237",
       "commit_origem": "6219fde2a75f062875bbcfcf66b63845e0ef6bbb",
       "pr_origem": "#116",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -9589,7 +10017,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PsiLog2.lean#L512",
       "commit_origem": "0ea37dd2292d3c7d428679d3efd513f5763a2eed",
       "pr_origem": "#140",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -9616,7 +10045,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PsiLog2.lean#L366",
       "commit_origem": "0ea37dd2292d3c7d428679d3efd513f5763a2eed",
       "pr_origem": "#140",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -9643,7 +10073,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PsiLog2.lean#L42",
       "commit_origem": "0ea37dd2292d3c7d428679d3efd513f5763a2eed",
       "pr_origem": "#140",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -9670,7 +10101,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PsiLog2.lean#L457",
       "commit_origem": "0ea37dd2292d3c7d428679d3efd513f5763a2eed",
       "pr_origem": "#140",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -9705,7 +10137,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LagariasHadamard.lean#L179",
       "commit_origem": "fca18c81dd2f41ad75af2008e6e0f6108cf95522",
       "pr_origem": "#106",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -9737,7 +10170,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LagariasHadamard.lean#L158",
       "commit_origem": "fca18c81dd2f41ad75af2008e6e0f6108cf95522",
       "pr_origem": "#106",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -9769,7 +10203,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LagariasHadamard.lean#L133",
       "commit_origem": "fca18c81dd2f41ad75af2008e6e0f6108cf95522",
       "pr_origem": "#106",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -9804,7 +10239,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LagariasHadamard.lean#L173",
       "commit_origem": "fca18c81dd2f41ad75af2008e6e0f6108cf95522",
       "pr_origem": "#106",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -9842,7 +10278,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LagariasHadamard.lean#L207",
       "commit_origem": "fca18c81dd2f41ad75af2008e6e0f6108cf95522",
       "pr_origem": "#106",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -9869,7 +10306,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LagariasHadamard.lean#L144",
       "commit_origem": "fca18c81dd2f41ad75af2008e6e0f6108cf95522",
       "pr_origem": "#106",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -9896,7 +10334,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LiCompleto.lean#L184",
       "commit_origem": "7191197ea606967c6ade00f5f0d202d2145e39a6",
       "pr_origem": "#141",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -9928,7 +10367,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LindelofRH.lean#L230",
       "commit_origem": "fb24f7f00cbaee37d7a8704af29ba88701b34a25",
       "pr_origem": "#134",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -9963,7 +10403,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LindelofRH.lean#L106",
       "commit_origem": "fb24f7f00cbaee37d7a8704af29ba88701b34a25",
       "pr_origem": "#134",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -9990,7 +10431,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodBase.lean#L343",
       "commit_origem": "6ac71fd9cd610786f2355dd36648b177630317c5",
       "pr_origem": "#164",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -10017,7 +10459,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMedia.lean#L85",
       "commit_origem": "28b4619c86edd07c11ea2cc13a1da5c8a9bbe7cd",
       "pr_origem": "#167",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -10044,7 +10487,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMedia.lean#L517",
       "commit_origem": "28b4619c86edd07c11ea2cc13a1da5c8a9bbe7cd",
       "pr_origem": "#167",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -10071,7 +10515,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMedia.lean#L640",
       "commit_origem": "28b4619c86edd07c11ea2cc13a1da5c8a9bbe7cd",
       "pr_origem": "#167",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -10098,7 +10543,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMedia.lean#L611",
       "commit_origem": "28b4619c86edd07c11ea2cc13a1da5c8a9bbe7cd",
       "pr_origem": "#167",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -10125,7 +10571,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMedia.lean#L200",
       "commit_origem": "28b4619c86edd07c11ea2cc13a1da5c8a9bbe7cd",
       "pr_origem": "#167",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -10160,7 +10607,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMedia.lean#L136",
       "commit_origem": "28b4619c86edd07c11ea2cc13a1da5c8a9bbe7cd",
       "pr_origem": "#167",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -10187,7 +10635,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMedia.lean#L222",
       "commit_origem": "28b4619c86edd07c11ea2cc13a1da5c8a9bbe7cd",
       "pr_origem": "#167",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -10219,7 +10668,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMedia.lean#L94",
       "commit_origem": "28b4619c86edd07c11ea2cc13a1da5c8a9bbe7cd",
       "pr_origem": "#167",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -10251,7 +10701,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMedia.lean#L114",
       "commit_origem": "28b4619c86edd07c11ea2cc13a1da5c8a9bbe7cd",
       "pr_origem": "#167",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -10278,7 +10729,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMontagem.lean#L358",
       "commit_origem": "cc0d5f0d03ce88d81dd22d7603d0b35d86da3abc",
       "pr_origem": "#165",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -10305,7 +10757,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMontagem.lean#L497",
       "commit_origem": "cc0d5f0d03ce88d81dd22d7603d0b35d86da3abc",
       "pr_origem": "#165",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -10332,7 +10785,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMontagem.lean#L162",
       "commit_origem": "cc0d5f0d03ce88d81dd22d7603d0b35d86da3abc",
       "pr_origem": "#165",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -10359,7 +10813,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMontagem.lean#L522",
       "commit_origem": "cc0d5f0d03ce88d81dd22d7603d0b35d86da3abc",
       "pr_origem": "#165",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -10403,7 +10858,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMu.lean#L93",
       "commit_origem": "987a78dc18351717aa91d02250e510bdc3419d39",
       "pr_origem": "#119",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -10438,7 +10894,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMu.lean#L306",
       "commit_origem": "987a78dc18351717aa91d02250e510bdc3419d39",
       "pr_origem": "#119",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -10482,7 +10939,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMu.lean#L143",
       "commit_origem": "987a78dc18351717aa91d02250e510bdc3419d39",
       "pr_origem": "#119",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -10517,7 +10975,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMu.lean#L425",
       "commit_origem": "987a78dc18351717aa91d02250e510bdc3419d39",
       "pr_origem": "#119",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -10544,7 +11003,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMu.lean#L533",
       "commit_origem": "987a78dc18351717aa91d02250e510bdc3419d39",
       "pr_origem": "#119",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -10582,7 +11042,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodMu.lean#L399",
       "commit_origem": "987a78dc18351717aa91d02250e510bdc3419d39",
       "pr_origem": "#119",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -10609,7 +11070,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodPi.lean#L212",
       "commit_origem": "59bd0b40ce58a9e59fb0985db9b36c692331af43",
       "pr_origem": "#168",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -10636,7 +11098,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodPi.lean#L442",
       "commit_origem": "59bd0b40ce58a9e59fb0985db9b36c692331af43",
       "pr_origem": "#168",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -10663,7 +11126,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodPi.lean#L518",
       "commit_origem": "59bd0b40ce58a9e59fb0985db9b36c692331af43",
       "pr_origem": "#168",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -10690,7 +11154,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodPi.lean#L307",
       "commit_origem": "59bd0b40ce58a9e59fb0985db9b36c692331af43",
       "pr_origem": "#168",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -10722,7 +11187,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodRH.lean#L469",
       "commit_origem": "ead76701b7cf225921bbd68c6258b755a7a0ce55",
       "pr_origem": "#111",
-      "data_origem": "2026-10-25"
+      "data_origem": "2026-10-25",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -10760,7 +11226,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodRH.lean#L417",
       "commit_origem": "ead76701b7cf225921bbd68c6258b755a7a0ce55",
       "pr_origem": "#111",
-      "data_origem": "2026-10-25"
+      "data_origem": "2026-10-25",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -10795,7 +11262,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodRH.lean#L504",
       "commit_origem": "ead76701b7cf225921bbd68c6258b755a7a0ce55",
       "pr_origem": "#111",
-      "data_origem": "2026-10-25"
+      "data_origem": "2026-10-25",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -10830,7 +11298,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodRH.lean#L549",
       "commit_origem": "ead76701b7cf225921bbd68c6258b755a7a0ce55",
       "pr_origem": "#111",
-      "data_origem": "2026-10-25"
+      "data_origem": "2026-10-25",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -10865,7 +11334,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodRH.lean#L543",
       "commit_origem": "ead76701b7cf225921bbd68c6258b755a7a0ce55",
       "pr_origem": "#111",
-      "data_origem": "2026-10-25"
+      "data_origem": "2026-10-25",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -10912,7 +11382,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodRH.lean#L208",
       "commit_origem": "ead76701b7cf225921bbd68c6258b755a7a0ce55",
       "pr_origem": "#111",
-      "data_origem": "2026-10-25"
+      "data_origem": "2026-10-25",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -10947,7 +11418,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodRH.lean#L137",
       "commit_origem": "ead76701b7cf225921bbd68c6258b755a7a0ce55",
       "pr_origem": "#111",
-      "data_origem": "2026-10-25"
+      "data_origem": "2026-10-25",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -10974,7 +11446,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodSoma.lean#L489",
       "commit_origem": "6ac71fd9cd610786f2355dd36648b177630317c5",
       "pr_origem": "#164",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -11001,7 +11474,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/LittlewoodSoma.lean#L617",
       "commit_origem": "6ac71fd9cd610786f2355dd36648b177630317c5",
       "pr_origem": "#164",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -11033,7 +11507,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/MertensRH.lean#L69",
       "commit_origem": "a846c9889c1b336c07c7ee0ffc98f098a7e3c5ca",
       "pr_origem": "#124",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -11060,7 +11535,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PiLiRH.lean#L277",
       "commit_origem": "5709ee6a71bef3a12a1374c162c66470f1f58daf",
       "pr_origem": "#138",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -11087,7 +11563,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PiLiRH.lean#L75",
       "commit_origem": "5709ee6a71bef3a12a1374c162c66470f1f58daf",
       "pr_origem": "#138",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -11114,7 +11591,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PrimosCurtos.lean#L167",
       "commit_origem": "b7cd6764a2fb89e4395a0ea01466ac0bb99456c8",
       "pr_origem": "#174",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -11141,7 +11619,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PsiRH.lean#L308",
       "commit_origem": "a5f2989a01cb670038d7b820126a713f39c1655d",
       "pr_origem": "#137",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -11168,7 +11647,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PsiRH.lean#L627",
       "commit_origem": "a5f2989a01cb670038d7b820126a713f39c1655d",
       "pr_origem": "#137",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -11195,7 +11675,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PsiRH.lean#L364",
       "commit_origem": "a5f2989a01cb670038d7b820126a713f39c1655d",
       "pr_origem": "#137",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -11230,7 +11711,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/PsiRH.lean#L264",
       "commit_origem": "a5f2989a01cb670038d7b820126a713f39c1655d",
       "pr_origem": "#137",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -11257,7 +11739,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/SomaZeros.lean#L669",
       "commit_origem": "46430592da0916c38c835e15687055af668492f7",
       "pr_origem": "#136",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -11289,7 +11772,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/VonKochRH.lean#L350",
       "commit_origem": "7ccfb308bb31880be940eaf6502285d3e40ecf6a",
       "pr_origem": "#129",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -11327,7 +11811,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/VonKochRH.lean#L373",
       "commit_origem": "7ccfb308bb31880be940eaf6502285d3e40ecf6a",
       "pr_origem": "#129",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -11359,7 +11844,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/VonKochRH.lean#L686",
       "commit_origem": "7ccfb308bb31880be940eaf6502285d3e40ecf6a",
       "pr_origem": "#129",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -11397,7 +11883,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/VonKochRH.lean#L567",
       "commit_origem": "7ccfb308bb31880be940eaf6502285d3e40ecf6a",
       "pr_origem": "#129",
-      "data_origem": "2026-10-27"
+      "data_origem": "2026-10-27",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -11432,7 +11919,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Zeta.lean#L338",
       "commit_origem": "aa44fa0dfecbc1e070c9f8130a8be1567b9e16b2",
       "pr_origem": "#88",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -11464,7 +11952,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZeroClasses/Zeta.lean#L334",
       "commit_origem": "aa44fa0dfecbc1e070c9f8130a8be1567b9e16b2",
       "pr_origem": "#88",
-      "data_origem": "2026-10-24"
+      "data_origem": "2026-10-24",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -11496,7 +11985,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/ZetaSimetria.lean#L349",
       "commit_origem": "8a7b8608737152e315a09524889cc31d81ae2827",
       "pr_origem": "#24",
-      "data_origem": "2026-10-13"
+      "data_origem": "2026-10-13",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "EQUIV",
@@ -11521,7 +12011,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/SubelosOutros.lean#L80",
       "commit_origem": "9594e2edf9a6f808157f06ba79848c04299d2387",
       "pr_origem": "#281",
-      "data_origem": "2026-12-22"
+      "data_origem": "2026-12-22",
+      "situacao_classes": "—"
     },
     {
       "tipo": "EQUIV",
@@ -11546,7 +12037,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/YMOficial.lean#L165",
       "commit_origem": "c6e76ade0ce8dbee0eaa3620f961f0951b7b8266",
       "pr_origem": "#59",
-      "data_origem": "2026-10-19"
+      "data_origem": "2026-10-19",
+      "situacao_classes": "—"
     },
     {
       "tipo": "NECESSARIO",
@@ -11584,7 +12076,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EnunciadosOficiais.lean#L83",
       "commit_origem": "c6e76ade0ce8dbee0eaa3620f961f0951b7b8266",
       "pr_origem": "#59",
-      "data_origem": "2026-10-19"
+      "data_origem": "2026-10-19",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -11625,7 +12118,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EnunciadosOficiais.lean#L94",
       "commit_origem": "c6e76ade0ce8dbee0eaa3620f961f0951b7b8266",
       "pr_origem": "#59",
-      "data_origem": "2026-10-19"
+      "data_origem": "2026-10-19",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -11657,7 +12151,8 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/EnunciadosOficiais.lean#L70",
       "commit_origem": "c6e76ade0ce8dbee0eaa3620f961f0951b7b8266",
       "pr_origem": "#59",
-      "data_origem": "2026-10-19"
+      "data_origem": "2026-10-19",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     },
     {
       "tipo": "NECESSARIO",
@@ -11689,7 +12184,18 @@
       "url": "https://github.com/ShantiDraconis/M-Core/blob/381e4f5a70e9dbbe24a6d8399face77bf55d06c3/atk-kernel/ATK/YMOficial.lean#L157",
       "commit_origem": "c6e76ade0ce8dbee0eaa3620f961f0951b7b8266",
       "pr_origem": "#59",
-      "data_origem": "2026-10-19"
+      "data_origem": "2026-10-19",
+      "situacao_classes": "INCONDICIONAL_NO_KERNEL"
     }
-  ]
+  ],
+  "classes": {
+    "fonte": "FINAL_ROOT.classes.json",
+    "contagem": {
+      "CLASSE_2": 19,
+      "CLASSE_1": 18,
+      "INCONDICIONAL_NO_KERNEL": 110,
+      "CLASSE_3": 7,
+      "FECHA_DADO_CERTIFICADO_EXTERNO": 4
+    }
+  }
 }

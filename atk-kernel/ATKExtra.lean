@@ -376,3 +376,7 @@ import ATK.ZeroDeviation
   `lake build ATKExtra` compila todos; o build padrão (`ATK`) não muda.
   Gerado por gate/gerar_extra.py: módulos não alcançados por ATK.lean, menos os que importam prova externa.
 -/
+import ATK.ComporIncond
+import ATK.Incondicionais
+import ATK.PonteFreyMW
+import ATK.KummerBernoulli
