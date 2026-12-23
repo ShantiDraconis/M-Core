@@ -328,3 +328,32 @@ Pelo lema `sem_elo_estritamente_mais_fraco`, nenhum elo único fica estritamente
 | Hodge | `hodge_iff`: ∀ V p, HodgeGrau | — | p = 1 (Lefschetz), p = dim − 1 | 2 ≤ p ≤ dim − 2 |
 
 P vs NP é existencial: um único candidato `L₀ ∈ NP \ P` basta, e a família em ∀ (tempo `n^k`) só aparece depois de fixar `L₀` NP-completo.
+
+## Inventário dos elos (23/12) e FLT p ≥ 23
+
+`atk-kernel/scripts/ElosSweep.lean` percorre o ambiente compilado (`ATK` + `ATKExtra`) e classifica todo teorema cuja conclusão é `Pᵢ`, `¬Pᵢ` ou `G ↔ Pᵢ`, ou que tem `Pᵢ` como hipótese. Resultado em `registro/ELOS_INVENTARIO_20261223.json` (382 teoremas):
+
+| w_i | Equivalências incondicionais | Equivalências condicionais | Consequências de Pᵢ | Suficientes |
+|---|---|---|---|---|
+| RH | 118 (+13 com ¬RH) | 19 | 150 | 0 |
+| Beal | 23 (+1 com ¬Beal) | 6 | 5 | 0 |
+| BSD | 10 | 11 | 4 | 2 (condicionais) |
+| PNP | 5 | 2 | 0 | 0 |
+| Hodge | 3 | 2 | 0 | 0 |
+| NS | 2 | 0 | 0 | 0 |
+| YM | 2 | 0 | 4 | 0 |
+
+Nenhum teorema incondicional tem `Pᵢ` como conclusão, como esperado. As equivalências são as coordenadas candidatas; cada uma herda a dificuldade de `Pᵢ` (lema `sem_elo_estritamente_mais_fraco`).
+
+**FLT p ≥ 23 em Beal.** `ATK.SubelosBeal.bealFor_mdc_regular`: todo primo ímpar regular `p ∣ mdc(x,y,z)` dá `BealFor x y z`. O elo exato para `p = 23, 29, 31` é `IsRegularPrime p` (números de classes 3, 8, 9). O método usado para 11–19 (anel de inteiros principal, cota de Minkowski) não se aplica, porque `𝓞(ℚ(ζ₂₃))` não é principal; falta o cálculo do grupo de classes no kernel ou o critério de Kummer por números de Bernoulli. Para os irregulares (37, 59, 67, …) o elo é FLT(p) (Wiles).
+
+## De la Vallée Poussin: primeiro passo no kernel (23/12)
+
+`atk-kernel/ATK/ZetaTruncada.lean` (3 axiomas padrão):
+
+* `zeta_truncada`: para `Re s > 0`, `s ≠ 1`, `N ≥ 1`, `ζ(s) = Σ_{m≤N} m^{-s} + N^{1-s}/(s−1) − s∫_N^∞ {u} u^{-s-1} du` (somação de Abel bloco a bloco a partir de `ATK.ZetaStrip.H_eq_zeta`).
+* `norm_zeta_log`: para `N ≥ 2`, `1 ≤ |t| ≤ N`, `max(1/2, 1 − 1/log N) ≤ σ ≤ 2`, `‖ζ(σ+it)‖ ≤ e·(6 + log N)`.
+
+As cotas de `ATK.ZetaRegiao` eram lineares em `|t|`, e por isso a largura provada decai como `|t|⁻⁵`. Com a cota logarítmica, falta a cota de Lipschitz em `σ` (fator `log² N`, mesma forma truncada) para refazer o argumento 3–4–1 e obter largura `c/log⁹(|t|+2)`. A largura `c/log(|t|+2)` de de la Vallée Poussin pede ainda `Re(ζ'/ζ)` com Hadamard ou o lema de Landau, que não estão no kernel.
+
+**Tentativa circular registrada (23/12).** L'Hôpital nas duas polaridades de `D·T = 1` (`D/(1/T)` e `T/(1/D)`, `T' = −D'T²`): como `1/T ≡ D`, a razão vale 1 em toda ordem e só devolve a identidade; o próprio texto pede uma segunda equação independente. O operador já está em `ATK.ZeroInfinito` (#268). A segunda equação independente disponível no kernel é a do lado de Báez-Duarte: `D_N = residualSq` mínimo (matriz de Gram), com `D_N ≤ W_N` (`ATK.ResiduoPontual`) e a rota suavizada `SuaveLog → RH` (`ATK.SubelosRH`).
