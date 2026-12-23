@@ -250,6 +250,7 @@ def gen_json(ex, decls, elos, por_id, commit):
         "por_nome": {n: [e["id"] for e in elos if e["nome"] == n or n in e["suporte"]] for n in decls},
         "instrumentos": ex["instrumentos"],
         "subelos_sem_nome": ex["subelos_sem_nome"],
+        "inventario_elos_kernel": inventario_elos(decls),
         "pacotes_por_modulo": (json.loads((PKG / "modulos/INDICE.json").read_text(encoding="utf-8"))["modulos"]
                                if (PKG / "modulos/INDICE.json").exists() else []),
         "avaliacao_por_relacao": {r: [e["id"] for e in elos if e["relacao"] == r] for r in
@@ -278,6 +279,20 @@ def gen_json(ex, decls, elos, por_id, commit):
     assert_sem_null(idx)
     dump("FINAL_ROOT.json", idx)
     return idx
+
+
+def inventario_elos(decls):
+    """registro/ELOS_INVENTARIO_*.json (varredura do kernel por ElosSweep.lean): incluído como dado,
+    marcando quais teoremas também estão no registro de FINAL_ROOT.lean."""
+    fontes = sorted((REPO / "registro").glob("ELOS_INVENTARIO_*.json"))
+    if not fontes:
+        return {"fonte": "ausente", "elos": []}
+    d = json.loads(fontes[-1].read_text(encoding="utf-8"))
+    for e in d.get("elos", []):
+        e["no_registro_final_root"] = e.get("teorema", "") in decls
+    return {"fonte": f"registro/{fontes[-1].name}", "sha256": sha256(fontes[-1]),
+            "gerado_por": d.get("gerado_por", ""), "classes": d.get("classes", {}),
+            "contagem": d.get("contagem", {}), "elos": d.get("elos", [])}
 
 
 def gen_dependencies(ex, decls, elos, por_id, commit):
@@ -409,7 +424,9 @@ def gen_md(ex, decls, elos, por_id, commit):
     L += ["", "## O que falta (curto, para colar em outra ferramenta)", ""]
     for e in elos:
         if e["papel"] == "elo_aberto" or (e["papel"] == "terminal" and e["estado"] not in FECHA):
-            L.append(f"- **{e['id']}** `{e['nome']}` [{e['estado']}]: {decls[e['nome']]['enunciado'][:300]}")
+            dd = decls[e['nome']]
+            txt = dd['enunciado'] + ((" := " + dd['definicao']) if dd.get('definicao') else "")
+            L.append(f"- **{e['id']}** `{e['nome']}` [{e['estado']}]: `{' '.join(txt.split())[:400]}`")
     L += ["", "Uma proposta externa (por exemplo, colada de outro assistente) entra neste pacote só depois de "
           "compilada no kernel ou conferida contra o código, com a origem registrada em `FINAL_ROOT.provenance.json`.", ""]
     for p in PROBLEMAS:
@@ -427,6 +444,15 @@ def gen_md(ex, decls, elos, por_id, commit):
     L += ["## Instrumentos (não fecham nada)", "", "| id | caminho | estado | elo | nota |", "|---|---|---|---|---|"]
     for x in ex["instrumentos"]:
         L.append(f"| {x['id']} | `{x['caminho']}` | {x['estado']} | {x['elo']} | {x['nota']} |")
+    inv = inventario_elos(decls)
+    if inv["elos"]:
+        L += ["", f"## Inventário de elos do kernel ({inv['fonte']})", "",
+              f"Varredura automática ({inv['gerado_por']}): todo teorema do ATK cuja conclusão ou hipótese é um Pᵢ.", "",
+              "| alvo | classe | quantidade |", "|---|---|---|"]
+        for alvo, cs in sorted(inv["contagem"].items()):
+            for c, n in sorted(cs.items()):
+                L.append(f"| {alvo} | {c} | {n} |")
+        L += ["", "Classes: " + "; ".join(f"{k}: {v}" for k, v in inv["classes"].items()), ""]
     ind = PKG / "modulos/INDICE.json"
     if ind.exists():
         L += ["", "## Pacotes por módulo (modulos/)", "", "| módulo | pasta | estado | declarações |", "|---|---|---|---|"]
@@ -452,7 +478,7 @@ def gen_tex(ex, decls, elos, por_id, commit):
 \usepackage[a4paper,margin=2.2cm]{geometry}
 \usepackage{fvextra,longtable,booktabs,xcolor,graphicx}
 \usepackage[hidelinks]{hyperref}
-\setlength{\emergencystretch}{4em}
+\setlength{\emergencystretch}{4em}\sloppy
 \fvset{breaklines,breakanywhere,fontsize=\small,frame=leftline}
 \title{FINAL\_ROOT\\\large demonstração integral, cadeias e certificação}
 \author{Tiago Fagliari}""",
@@ -489,10 +515,11 @@ def gen_tex(ex, decls, elos, por_id, commit):
             if d["doc"]:
                 T.append(r"\textit{" + tex_esc(" ".join(d["doc"].split())) + r"}\\")
             T.append(r"\begin{Verbatim}")
-            T.append(d["enunciado"].replace(r"\end{Verbatim}", r"\end {Verbatim}"))
+            T.append((d["enunciado"] + ((" :=\n" + d["definicao"]) if d.get("definicao") else "")).replace(r"\end{Verbatim}", r"\end {Verbatim}"))
             T.append(r"\end{Verbatim}")
             info = [f"natureza: {d['natureza']}", f"axiomas: {', '.join(d['axiomas']) or 'nenhum'}",
-                    f"certificado no kernel: {'sim' if e['certificado_no_kernel'] else 'não'}"]
+                    (f"certificado no kernel: {'sim' if e['certificado_no_kernel'] else 'não'}" if e["estado"] in FECHA
+                     else f"estado aberto; suporte provado no kernel: {'sim' if e['suporte_provado_no_kernel'] else 'não'}")]
             if e["relacao"] != "NAO_APLICAVEL":
                 info.append(f"relação com Pᵢ: {e['relacao']}" + (f" ({', '.join(e['relacao_certificado'])})" if e["relacao_certificado"] else ""))
             if e["depende"]:
@@ -652,7 +679,8 @@ def gen_provenance(ex, commit):
                                "tratamento": "conteúdo preservado sob a chave pacote_23h31 em cada arquivo"},
            "livro": {"caminho": "papers/04-livro", "pdf": "papers/pdf/04-livro.pdf",
                      "relacao": "texto científico extenso; FINAL_ROOT.tex é o documento gerado do registro"},
-           "propostas_externas": [],
+           "propostas_externas": (json.loads((GER / "propostas_externas.json").read_text(encoding="utf-8"))
+                                  if (GER / "propostas_externas.json").exists() else []),
            "politica_propostas_externas": "proposta colada pelo titular (por exemplo, de outro assistente) entra só depois de compilada ou conferida contra o código; registrar aqui origem, data e commit de verificação",
            "pacote_23h31": anterior("FINAL_ROOT.provenance.json")}
     assert_sem_null(out)
@@ -754,7 +782,10 @@ def cmd_subelos():
             else:
                 sem.append("  ⟨%s, %s, OPEN_MATH, %s⟩" % (lean_str(fid), lean_str(f["familia"]), lean_str(dec)))
             for j, sub in enumerate(f.get("subelos", []), 1):
-                est = sub.get("estado", "OPEN_MATH")
+                est_raw = sub.get("estado", "OPEN_MATH")
+                est = next((x for x in ESTADOS if est_raw.startswith(x)), "OPEN_MATH")
+                if est_raw != est:
+                    sub = dict(sub, nota=(est_raw[len(est):].strip(" ()") + ("; " + sub["nota"] if sub.get("nota") else "")))
                 ts = [n for n in NOME_RE.findall(sub.get("teorema", "")) if nome_ok(n)]
                 nota = sub["subelo"] + ((" — " + sub["nota"]) if sub.get("nota") else "")
                 if ts:
@@ -765,8 +796,12 @@ def cmd_subelos():
                            ", ".join("``" + x for x in ts[1:]),
                            lean_str(fid) if nomes else "", lean_str(nota)))
                 else:
+                    nota_s = sub.get("nota", "")
+                    if est in ("VERIFIED", "CLOSED_MATH", "REFUTED", "CLOSED_FDE"):
+                        nota_s = f"registrado como {est} em {src.name} sem teorema do kernel; " + nota_s
+                        est = "VERIFICATION_REQUIRED"
                     sem.append("  ⟨%s, %s, %s, %s⟩" % (lean_str(fid), lean_str(sub["subelo"]), est,
-                                                       lean_str(sub.get("nota", ""))))
+                                                       lean_str(nota_s)))
     bloco = ("-- BEGIN SUBELOS (gerado de registro/SUBELOS_*.json por gerador/gen_final_root.py subelos)\n"
              f"-- fonte: registro/{src.name} (sha256 {sha256(src)})\n"
              "def cadeiasSubelos : List Elo := [\n" + ",\n".join(elos) + "\n]\n\n"
@@ -818,7 +853,7 @@ def tex_modulo(short, dados, commit, nota=""):
             T.append(r"\textit{" + tex_esc(" ".join(d["doc"].split())) + r"}\\")
         if d.get("enunciado"):
             T.append(r"\begin{Verbatim}")
-            T.append(d["enunciado"].replace(r"\end{Verbatim}", r"\end {Verbatim}"))
+            T.append((d["enunciado"] + ((" :=\n" + d["definicao"]) if d.get("definicao") else "")).replace(r"\end{Verbatim}", r"\end {Verbatim}"))
             T.append(r"\end{Verbatim}")
         if "axiomas" in d:
             T.append(tex_esc("axiomas: " + (", ".join(d["axiomas"]) or "nenhum")) + r"\par")
@@ -866,10 +901,10 @@ def cmd_modulos():
         log = [f"# {mod} — pacote FINAL_ROOT", f"# commit das fontes: {commit}", f"# fonte: {dados['arquivo']} sha256 {dados['sha256_fonte']}",
                f"# toolchain: {toolchain()} · mathlib {mathlib_rev()}", "", "## build (lake)"] + (build_lines(mod) or ["(módulo já compilado; reaproveitado do build anterior)"]) + \
               ["", f"## #print axioms (lake env lean {ax.relative_to(KERNEL)}; rc {r.returncode})", r.stdout.strip(), r.stderr.strip()]
-        (dst / f"{short}.log").write_text("\n".join(log) + "\n", encoding="utf-8")
         ax.unlink()
         (dst / f"{short}.tex").write_text(tex_modulo(short, dados, commit), encoding="utf-8")
-        xelatex(dst, short)
+        xelatex(dst, short)  # apaga o .log do LaTeX; o .log do pacote é escrito depois
+        (dst / f"{short}.log").write_text("\n".join(log) + "\n", encoding="utf-8")
         resumo.append({"modulo": mod, "pasta": f"modulos/{short}", "estado": dados["estado_pacote"],
                        "declaracoes": len(dados["declaracoes"]), "print_axioms_rc": r.returncode})
     for short, (rel, motivo) in NAO_COMPILADOS.items():
@@ -889,9 +924,9 @@ def cmd_modulos():
                  "metodo": "varredura do texto-fonte (sem kernel): nomes e linhas, sem enunciado elaborado nem axiomas",
                  "declaracoes": decls}
         (dst / f"{short}.json").write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        (dst / f"{short}.log").write_text(f"# {short} — não compilado neste pacote\n# motivo: {motivo}\n# fonte: {rel} sha256 {dados['sha256_fonte']}\n", encoding="utf-8")
         (dst / f"{short}.tex").write_text(tex_modulo(short, dados, commit, motivo), encoding="utf-8")
         xelatex(dst, short)
+        (dst / f"{short}.log").write_text(f"# {short} — não compilado neste pacote\n# motivo: {motivo}\n# fonte: {rel} sha256 {dados['sha256_fonte']}\n", encoding="utf-8")
         resumo.append({"modulo": short, "pasta": f"modulos/{short}", "estado": "VERIFICATION_REQUIRED",
                        "declaracoes": len(decls), "motivo": motivo})
     (MODDIR / "INDICE.json").write_text(json.dumps({"schema": "mcore.final-root.modulos.v1", "commit_fontes": commit,

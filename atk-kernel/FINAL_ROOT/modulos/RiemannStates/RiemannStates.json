@@ -1,0 +1,211 @@
+{
+  "schema": "mcore.final-root.modulo.v1",
+  "modulo": "ATK.RiemannStates",
+  "lean_version": "4.35.0",
+  "declaracoes": [
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RiemannStates.limite_DN_em",
+      "natureza": "prova",
+      "modulo": "ATK.RiemannStates",
+      "linha": 69,
+      "enunciado": "∃ L, 0 ≤ L ∧ L < 1 ∧ Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds L)",
+      "doc": "Refinamento quantitativo: o limite de `D_N` existe e pertence a `[0, 1)`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RiemannStates.lean#L69"
+    },
+    {
+      "usa": [
+        "ATK.IndeterminacyStates.Comporta",
+        "ATK.Conditional.Riemann.DN",
+        "ATK.IndeterminacyStates.Estado7.zero"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RiemannStates.estado_DN_zero_iff",
+      "natureza": "prova",
+      "modulo": "ATK.RiemannStates",
+      "linha": 41,
+      "enunciado": "ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.zero ↔\n  ⨅ N, ATK.Conditional.Riemann.DN N = 0",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RiemannStates.lean#L41"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN",
+        "ATK.IndeterminacyStates.Comporta",
+        "ATK.IndeterminacyStates.Estado7.finito"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RiemannStates.O1_iff_nao_finito",
+      "natureza": "prova",
+      "modulo": "ATK.RiemannStates",
+      "linha": 73,
+      "enunciado": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) ↔\n  ¬ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.finito",
+      "doc": "**O1 na linguagem dos 7 estados**: `D_N → 0` ⟺ `D_N` não está no estado `finito`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RiemannStates.lean#L73"
+    },
+    {
+      "usa": [
+        "ATK.IndeterminacyStates.Comporta",
+        "ATK.Conditional.Riemann.DN",
+        "ATK.IndeterminacyStates.Estado7.maisInf",
+        "ATK.IndeterminacyStates.Estado7.menosInf",
+        "ATK.IndeterminacyStates.Estado7.oscila",
+        "ATK.IndeterminacyStates.Estado7.foraDominio"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RiemannStates.estado_DN_exclui",
+      "natureza": "prova",
+      "modulo": "ATK.RiemannStates",
+      "linha": 54,
+      "enunciado": "¬ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.maisInf ∧\n  ¬ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.menosInf ∧\n    ¬ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.oscila ∧\n      ¬ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN\n          ATK.IndeterminacyStates.Estado7.foraDominio",
+      "doc": "Os estados `+∞`, `−∞`, `oscila` e `foraDominio` estão excluídos para `D_N`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RiemannStates.lean#L54"
+    },
+    {
+      "usa": [
+        "ATK.IndeterminacyStates.Comporta",
+        "ATK.Conditional.Riemann.DN",
+        "ATK.IndeterminacyStates.Estado7.zero",
+        "ATK.IndeterminacyStates.Estado7.finito"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RiemannStates.estado_DN_dicotomia",
+      "natureza": "prova",
+      "modulo": "ATK.RiemannStates",
+      "linha": 30,
+      "enunciado": "ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.zero ∨\n  ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.finito",
+      "doc": "**Dicotomia**: `D_N` está no estado `zero` ou no estado `finito`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RiemannStates.lean#L30"
+    },
+    {
+      "usa": [
+        "ATK.IndeterminacyStates.Comporta",
+        "ATK.Conditional.Riemann.DN",
+        "ATK.IndeterminacyStates.Estado7.finito"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RiemannStates.estado_DN_finito_iff",
+      "natureza": "prova",
+      "modulo": "ATK.RiemannStates",
+      "linha": 44,
+      "enunciado": "ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.finito ↔\n  0 < ⨅ N, ATK.Conditional.Riemann.DN N",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RiemannStates.lean#L44"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RiemannStates.iInf_DN_lt_one",
+      "natureza": "prova",
+      "modulo": "ATK.RiemannStates",
+      "linha": 26,
+      "enunciado": "⨅ N, ATK.Conditional.Riemann.DN N < 1",
+      "doc": "`D_∞ = inf_N D_N ≤ D_1 < 1`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RiemannStates.lean#L26"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.BaezDuarteCriterion",
+        "ATK.IndeterminacyStates.Comporta",
+        "ATK.Conditional.Riemann.DN",
+        "ATK.IndeterminacyStates.Estado7.finito"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RiemannStates.riemann_de_nao_finito",
+      "natureza": "prova",
+      "modulo": "ATK.RiemannStates",
+      "linha": 78,
+      "enunciado": "ATK.Conditional.Riemann.BaezDuarteCriterion →\n  ¬ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.finito →\n    RiemannHypothesis",
+      "doc": "Com a ponte de Báez-Duarte: excluir o estado `finito` para `D_N` dá RH. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RiemannStates.lean#L78"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RiemannStates.iInf_DN_nonneg",
+      "natureza": "prova",
+      "modulo": "ATK.RiemannStates",
+      "linha": 24,
+      "enunciado": "0 ≤ ⨅ N, ATK.Conditional.Riemann.DN N",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RiemannStates.lean#L24"
+    }
+  ],
+  "com_axioma_fora_do_padrao": 0,
+  "arquivo": "atk-kernel/ATK/RiemannStates.lean",
+  "commit_fontes": "61ebcaa0523d2d958b71bdee7ad38c2acbf6da87",
+  "sha256_fonte": "007cae414504383e41b72abe530d7794b8be7449c8762a2dedc399b9997cd77b",
+  "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RiemannStates.lean",
+  "estado_pacote": "VERIFIED",
+  "copia": "RiemannStates.lean é cópia byte a byte da fonte (sha256 igual); a fonte compilada é o arquivo do atk-kernel"
+}

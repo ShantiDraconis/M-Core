@@ -1,0 +1,68 @@
+{
+  "schema": "mcore.final-root.modulo.v1",
+  "modulo": "ATK.LogarithmicLoss",
+  "lean_version": "4.35.0",
+  "declaracoes": [
+    {
+      "usa": [],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.LogarithmicLoss.lower",
+      "natureza": "prova",
+      "modulo": "ATK.LogarithmicLoss",
+      "linha": 3,
+      "enunciado": "∀ (d e : ℝ), 0 < e → e ≤ d → 1 - e / d ≤ Real.log (d / e)",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/LogarithmicLoss.lean#L3"
+    },
+    {
+      "usa": [],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.LogarithmicLoss.upper",
+      "natureza": "prova",
+      "modulo": "ATK.LogarithmicLoss",
+      "linha": 10,
+      "enunciado": "∀ (d e : ℝ), 0 < e → e ≤ d → Real.log (d / e) ≤ d / e - 1",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/LogarithmicLoss.lean#L10"
+    },
+    {
+      "usa": [],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.LogarithmicLoss.telescoping",
+      "natureza": "prova",
+      "modulo": "ATK.LogarithmicLoss",
+      "linha": 13,
+      "enunciado": "∀ (D : ℕ → ℝ), (∀ (n : ℕ), 0 < D n) → ∀ (N : ℕ), ∑ n ∈ Finset.range N, Real.log (D n / D (n + 1)) = Real.log (D 0 / D N)",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/LogarithmicLoss.lean#L13"
+    }
+  ],
+  "com_axioma_fora_do_padrao": 0,
+  "arquivo": "atk-kernel/ATK/LogarithmicLoss.lean",
+  "commit_fontes": "61ebcaa0523d2d958b71bdee7ad38c2acbf6da87",
+  "sha256_fonte": "723b51b2dfb71bbd6dabae76a34205c19f908cea5dd5ed8ec5e7c3cfd1328f84",
+  "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/LogarithmicLoss.lean",
+  "estado_pacote": "VERIFIED",
+  "copia": "LogarithmicLoss.lean é cópia byte a byte da fonte (sha256 igual); a fonte compilada é o arquivo do atk-kernel"
+}

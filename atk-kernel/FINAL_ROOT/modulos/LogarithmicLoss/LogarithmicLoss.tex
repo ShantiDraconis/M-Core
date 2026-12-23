@@ -1,0 +1,33 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}\setsansfont{DejaVu Sans}\setmonofont[Scale=0.85]{DejaVu Sans Mono}
+\usepackage{polyglossia}\setdefaultlanguage{brazil}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{fvextra,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{4em}
+\fvset{breaklines,breakanywhere,fontsize=\small,frame=leftline}
+\title{ATK.LogarithmicLoss}\author{Tiago Fagliari}
+\date{Pacote do FINAL\_ROOT --- fonte \texttt{atk-kernel/ATK/LogarithmicLoss.lean} --- commit \texttt{61ebcaa0523d}}
+\begin{document}\maketitle
+Estado do pacote: VERIFIED. \par
+Declarações: 3; com axioma fora de propext, Classical.choice e Quot.sound: 0.\par
+\subsection*{ATK.LogarithmicLoss.lower}
+\noindent theorem · prova · linha 3\\
+\begin{Verbatim}
+∀ (d e : ℝ), 0 < e → e ≤ d → 1 - e / d ≤ Real.log (d / e)
+\end{Verbatim}
+axiomas: propext, Classical.choice, Quot.sound\par
+\subsection*{ATK.LogarithmicLoss.upper}
+\noindent theorem · prova · linha 10\\
+\begin{Verbatim}
+∀ (d e : ℝ), 0 < e → e ≤ d → Real.log (d / e) ≤ d / e - 1
+\end{Verbatim}
+axiomas: propext, Classical.choice, Quot.sound\par
+\subsection*{ATK.LogarithmicLoss.telescoping}
+\noindent theorem · prova · linha 13\\
+\begin{Verbatim}
+∀ (D : ℕ → ℝ), (∀ (n : ℕ), 0 < D n) → ∀ (N : ℕ), ∑ n ∈ Finset.range N, Real.log (D n / D (n + 1)) = Real.log (D 0 / D N)
+\end{Verbatim}
+axiomas: propext, Classical.choice, Quot.sound\par
+\end{document}

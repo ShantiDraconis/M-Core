@@ -1,0 +1,41 @@
+# FINAL_ROOT — orquestração (gerado). Ordem: build → export → gen → pdf → sha → verificar.
+# Nenhuma etapa dispara deploy; nada aqui publica fora do repositório.
+pipeline:
+  nome: final-root
+  diretorio: atk-kernel
+  etapas:
+    - id: build
+      comando: lake build FINAL_ROOT
+      produz: [FINAL_ROOT/FINAL_ROOT.olean, FINAL_ROOT/FINAL_ROOT.ilean, FINAL_ROOT/FINAL_ROOT.build.log]
+      observacao: não recompila se .lake/build já tem o .olean atual
+    - id: export
+      comando: python3 FINAL_ROOT/gerador/gen_final_root.py export
+      requer: [build]
+      produz: [FINAL_ROOT/gerador/lean-export.json]
+    - id: gen
+      comando: python3 FINAL_ROOT/gerador/gen_final_root.py gen
+      requer: [export]
+      produz: [FINAL_ROOT.json, FINAL_ROOT.dependencies.json, FINAL_ROOT.witnesses.json, FINAL_ROOT.axioms.json,
+               FINAL_ROOT.certificate.json, FINAL_ROOT.dot, FINAL_ROOT.md, FINAL_ROOT.tex, FINAL_ROOT.toml,
+               FINAL_ROOT.yaml, FINAL_ROOT.smt2, FINAL_ROOT.provenance.json]
+    - id: smt
+      comando: python3 FINAL_ROOT/FINAL_ROOT.py smt
+      requer: [gen]
+      observacao: instrumento (z3); não fecha nada
+    - id: pdf
+      comando: python3 FINAL_ROOT/gerador/gen_final_root.py pdf
+      requer: [gen]
+      produz: [FINAL_ROOT.pdf]
+    - id: sha
+      comando: python3 FINAL_ROOT/gerador/gen_final_root.py sha
+      requer: [pdf]
+      produz: [FINAL_ROOT.sha256]
+    - id: verificar
+      comando: python3 FINAL_ROOT/FINAL_ROOT.py verificar
+      requer: [sha]
+regras:
+  autoridade: FINAL_ROOT.lean
+  indice: FINAL_ROOT.json
+  null: proibido
+  closed_math: somente com certificado do kernel
+  auxiliares: não substituem habitantes nem bloqueiam provas

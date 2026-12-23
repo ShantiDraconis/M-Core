@@ -1,0 +1,309 @@
+{
+  "schema": "mcore.final-root.modulo.v1",
+  "modulo": "ATK.RelacionalDN",
+  "lean_version": "4.35.0",
+  "declaracoes": [
+    {
+      "usa": [
+        "ATK.RelacionalI.Relacao",
+        "ATK.RelacionalDN.etapa",
+        "ATK.RelacionalDN.limite"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RelacionalDN.etapa_tendsto",
+      "natureza": "prova",
+      "modulo": "ATK.RelacionalDN",
+      "linha": 117,
+      "enunciado": "Filter.Tendsto ATK.RelacionalDN.etapa Filter.atTop (nhds ATK.RelacionalDN.limite)",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RelacionalDN.lean#L117"
+    },
+    {
+      "usa": [
+        "ATK.OmegaGramL2.step",
+        "ATK.RhoIndependente.rho"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RelacionalDN.nb_rho_zero_of_dvd",
+      "natureza": "prova",
+      "modulo": "ATK.RelacionalDN",
+      "linha": 43,
+      "enunciado": "∀ {L m : ℕ}, 1 ≤ m → m ∣ L → 1 ≤ L → ∀ {t : ℝ}, t ∈ ATK.OmegaGramL2.step L → ATK.RhoIndependente.rho m t = 0",
+      "doc": "Se `m ∣ L`, então `ρ^{NB}_m ≡ 0` no degrau L. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RelacionalDN.lean#L43"
+    },
+    {
+      "usa": [
+        "ATK.RelacionalI.Verdadeira",
+        "ATK.RelacionalDN.etapa",
+        "ATK.Conditional.Riemann.DN",
+        "ATK.RelacionalDN.limite"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RelacionalDN.riemann_so_no_limite",
+      "natureza": "prova",
+      "modulo": "ATK.RelacionalDN",
+      "linha": 127,
+      "enunciado": "(∀ (N : ℕ), ¬ATK.RelacionalI.Verdadeira (ATK.RelacionalDN.etapa N)) ∧\n  (Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) ↔\n      ATK.RelacionalI.Verdadeira ATK.RelacionalDN.limite) ∧\n    (ATK.RelacionalI.Verdadeira ATK.RelacionalDN.limite ↔ ⨅ N, ATK.Conditional.Riemann.DN N = 0)",
+      "doc": "**Riemann pela ATK-I**: toda etapa é falsa, e O1 é exatamente a verdade do limite. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RelacionalDN.lean#L127"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN",
+        "ATK.RelacionalI.Verdadeira",
+        "ATK.RelacionalDN.limite"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RelacionalDN.O1_iff_limite_verdadeiro",
+      "natureza": "prova",
+      "modulo": "ATK.RelacionalDN",
+      "linha": 120,
+      "enunciado": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) ↔ ATK.RelacionalI.Verdadeira ATK.RelacionalDN.limite",
+      "doc": "**O1 ⟺ a relação-limite `R(D_∞, 0)` é verdadeira.** ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RelacionalDN.lean#L120"
+    },
+    {
+      "usa": [
+        "ATK.OmegaGramL2.step"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RelacionalDN.int_floor_of_mem_step",
+      "natureza": "prova",
+      "modulo": "ATK.RelacionalDN",
+      "linha": 29,
+      "enunciado": "∀ {L : ℕ}, 1 ≤ L → ∀ {t : ℝ}, t ∈ ATK.OmegaGramL2.step L → ⌊1 / t⌋ = ↑L",
+      "doc": "No degrau `(1/(L+1), 1/L]`, `⌊1/t⌋ = L`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RelacionalDN.lean#L29"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RelacionalDN.cota_uniforme_refuta_O1",
+      "natureza": "prova",
+      "modulo": "ATK.RelacionalDN",
+      "linha": 133,
+      "enunciado": "(∃ c > 0, ∀ (N : ℕ), c ≤ ATK.Conditional.Riemann.DN N) →\n  ¬Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+      "doc": "Uma cota uniforme `D_N ≥ c > 0` (não colapso uniforme) **refutaria** O1. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RelacionalDN.lean#L133"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RelacionalDN.DN_pos",
+      "natureza": "prova",
+      "modulo": "ATK.RelacionalDN",
+      "linha": 96,
+      "enunciado": "∀ (N : ℕ), 0 < ATK.Conditional.Riemann.DN N",
+      "doc": "**`D_N > 0` para todo N** (incondicional). ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RelacionalDN.lean#L96"
+    },
+    {
+      "usa": [
+        "ATK.RelacionalI.Verdadeira",
+        "ATK.RelacionalDN.etapa"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RelacionalDN.etapa_falsa",
+      "natureza": "prova",
+      "modulo": "ATK.RelacionalDN",
+      "linha": 114,
+      "enunciado": "∀ (N : ℕ), ¬ATK.RelacionalI.Verdadeira (ATK.RelacionalDN.etapa N)",
+      "doc": "**Toda etapa finita é falsa.** ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RelacionalDN.lean#L114"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RelacionalDN.O1_sem_cota_uniforme",
+      "natureza": "prova",
+      "modulo": "ATK.RelacionalDN",
+      "linha": 140,
+      "enunciado": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) → ¬∃ c > 0, ∀ (N : ℕ), c ≤ ATK.Conditional.Riemann.DN N",
+      "doc": "Reciprocamente: se O1 vale, nenhuma cota uniforme positiva existe. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RelacionalDN.lean#L140"
+    },
+    {
+      "usa": [
+        "ATK.RelacionalI.Relacao",
+        "ATK.Conditional.Riemann.DN"
+      ],
+      "tipo_declaracao": "def",
+      "nome": "ATK.RelacionalDN.limite",
+      "natureza": "construcao",
+      "modulo": "ATK.RelacionalDN",
+      "linha": 106,
+      "enunciado": "ATK.RelacionalI.Relacao ℝ",
+      "doc": "A relação-limite: `R(D_∞, 0)`. ",
+      "definicao": "(⨅ N, ATK.Conditional.Riemann.DN N, 0)",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RelacionalDN.lean#L106"
+    },
+    {
+      "usa": [
+        "ATK.RelacionalI.Verdadeira",
+        "ATK.RelacionalDN.limite",
+        "ATK.Conditional.Riemann.DN"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RelacionalDN.limite_verdadeiro_iff",
+      "natureza": "prova",
+      "modulo": "ATK.RelacionalDN",
+      "linha": 125,
+      "enunciado": "ATK.RelacionalI.Verdadeira ATK.RelacionalDN.limite ↔ ⨅ N, ATK.Conditional.Riemann.DN N = 0",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RelacionalDN.lean#L125"
+    },
+    {
+      "usa": [
+        "ATK.RelacionalI.Relacao",
+        "ATK.Conditional.Riemann.DN"
+      ],
+      "tipo_declaracao": "def",
+      "nome": "ATK.RelacionalDN.etapa",
+      "natureza": "construcao",
+      "modulo": "ATK.RelacionalDN",
+      "linha": 103,
+      "enunciado": "ℕ → ATK.RelacionalI.Relacao ℝ",
+      "doc": "A relação da etapa N: `R(D_N, 0)`. ",
+      "definicao": "fun N => (ATK.Conditional.Riemann.DN N, 0)",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RelacionalDN.lean#L103"
+    },
+    {
+      "usa": [
+        "ATK.RelacionalI.d",
+        "ATK.RelacionalDN.etapa",
+        "ATK.Conditional.Riemann.DN"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RelacionalDN.d_etapa",
+      "natureza": "prova",
+      "modulo": "ATK.RelacionalDN",
+      "linha": 109,
+      "enunciado": "∀ (N : ℕ), ATK.RelacionalI.d (ATK.RelacionalDN.etapa N) = ATK.Conditional.Riemann.DN N",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RelacionalDN.lean#L109"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.residualSq"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.RelacionalDN.residualSq_pos",
+      "natureza": "prova",
+      "modulo": "ATK.RelacionalDN",
+      "linha": 51,
+      "enunciado": "∀ (N : ℕ) (c : Fin N → ℝ), 0 < ATK.Conditional.Riemann.residualSq N c",
+      "doc": "**O resíduo nunca se anula**: `‖χ − Σ c_k ρ_{k+1}‖² > 0` para todo N e todo c. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RelacionalDN.lean#L51"
+    }
+  ],
+  "com_axioma_fora_do_padrao": 0,
+  "arquivo": "atk-kernel/ATK/RelacionalDN.lean",
+  "commit_fontes": "61ebcaa0523d2d958b71bdee7ad38c2acbf6da87",
+  "sha256_fonte": "8743906e59372ee61fbcd0de4dab682595ed7dcc11772b6fc554353378991768",
+  "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/RelacionalDN.lean",
+  "estado_pacote": "VERIFIED",
+  "copia": "RelacionalDN.lean é cópia byte a byte da fonte (sha256 igual); a fonte compilada é o arquivo do atk-kernel"
+}

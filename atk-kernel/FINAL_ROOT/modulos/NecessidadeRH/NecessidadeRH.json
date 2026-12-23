@@ -1,0 +1,438 @@
+{
+  "schema": "mcore.final-root.modulo.v1",
+  "modulo": "ATK.NecessidadeRH",
+  "lean_version": "4.35.0",
+  "declaracoes": [
+    {
+      "usa": [
+        "ATK.NecessidadeBD.lc",
+        "ATK.NecessidadeBD.erro"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.erro_le_de",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 110,
+      "enunciado": "∀ {m : ℂ} {τ K : ℝ},\n  0 ≤ K →\n    ‖1 - riemannZeta (ATK.NecessidadeBD.lc τ) * m‖ ≤ K * (1 + |τ|) ^ (1 / 4) →\n      ATK.NecessidadeBD.erro m τ ≤ 8 * K ^ 2 * (1 + |τ|) ^ (-(2 - 1 / 2))",
+      "doc": "Do erro pontual `|1 − ζ(s) m| ≤ K ρ^(1/4)` à cota integrável `8K² ρ^(−3/2)`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L110"
+    },
+    {
+      "usa": [
+        "ATK.NecessidadeBD.lc"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.continuous_zeta_lc_add",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 316,
+      "enunciado": "∀ {ε : ℝ}, ε ≤ 1 / 4 → Continuous fun τ => riemannZeta (ATK.NecessidadeBD.lc τ + ↑ε)",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L316"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN",
+        "ATK.NecessidadeBD.J"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.iInf_DN_le_J_RH",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 197,
+      "enunciado": "RiemannHypothesis →\n  ∀ {ε : ℝ}, 0 < ε → ε ≤ 1 / 4 → ⨅ N, ATK.Conditional.Riemann.DN N ≤ (2 * Real.pi)⁻¹ * ATK.NecessidadeBD.J ε",
+      "doc": "**Sob RH, para todo `ε ∈ (0, 1/4]`: `inf_N D_N ≤ (1/2π) J(ε)`** (mollificador suavizado). ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L197"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.necessidade",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 384,
+      "enunciado": "RiemannHypothesis → Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+      "doc": "**A recíproca de Báez-Duarte**: RH ⇒ `D_N → 0`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L384"
+    },
+    {
+      "usa": [
+        "ATK.NecessidadeBD.lc",
+        "ATK.RazaoZeta.CE"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.norm_razao_rho",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 139,
+      "enunciado": "RiemannHypothesis →\n  ∀ {ε : ℝ},\n    0 < ε →\n      ε ≤ 1 / 4 →\n        ∀ (τ : ℝ),\n          ‖riemannZeta (ATK.NecessidadeBD.lc τ) * (riemannZeta (ATK.NecessidadeBD.lc τ + ↑ε))⁻¹‖ ≤\n            28 * ATK.RazaoZeta.CE * (1 + |τ|) ^ (1 / 8)",
+      "doc": "`|ζ(s)/ζ(s+ε)| ≤ 28 C_E ρ^(1/8)` na reta crítica, uniformemente em `ε ∈ (0, 1/4]` (sob RH). ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L139"
+    },
+    {
+      "usa": [
+        "ATK.NecessidadeBD.lc"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.countable_zeros_lc",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 298,
+      "enunciado": "{τ | riemannZeta (ATK.NecessidadeBD.lc τ) = 0}.Countable",
+      "doc": "Os zeros de `ζ` na reta crítica formam um conjunto enumerável. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L298"
+    },
+    {
+      "usa": [
+        "ATK.Riemann.bdDistSq"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.bdDistSq_iff_rh",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 403,
+      "enunciado": "Filter.Tendsto ATK.Riemann.bdDistSq Filter.atTop (nhds 0) ↔ RiemannHypothesis",
+      "doc": "**A forma `⟺` da linha `m-core-riemann`** (`ATK.RHConvergence.rh_iff_limit_zero_of_criterion`),\nagora sem hipóteses: `bdDistSq → 0 ⟺ RH` (`bdDistSq = D_N` por `rfl`). ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L403"
+    },
+    {
+      "usa": [],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.rho_pows",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 181,
+      "enunciado": "∀ (τ : ℝ),\n  1 ≤ (1 + |τ|) ^ (1 / 16) ∧\n    (1 + |τ|) ^ (1 / 16) * (1 + |τ|) ^ (1 / 16) = (1 + |τ|) ^ (1 / 8) ∧\n      (1 + |τ|) ^ (1 / 8) * (1 + |τ|) ^ (1 / 8) = (1 + |τ|) ^ (1 / 4) ∧\n        1 ≤ (1 + |τ|) ^ (1 / 8) ∧ (1 + |τ|) ^ (1 / 8) ≤ (1 + |τ|) ^ (1 / 4) ∧ 1 ≤ (1 + |τ|) ^ (1 / 4)",
+      "doc": "Potências de `ρ = 1 + |τ|`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L181"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.rh_iff_iInf_DN",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 399,
+      "enunciado": "RiemannHypothesis ↔ ⨅ N, ATK.Conditional.Riemann.DN N = 0",
+      "doc": "Forma equivalente: `RH ⟺ inf_N D_N = 0`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L399"
+    },
+    {
+      "usa": [
+        "ATK.NecessidadeBD.lc"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.norm_lc_sq",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 101,
+      "enunciado": "∀ (τ : ℝ), ‖ATK.NecessidadeBD.lc τ‖ ^ 2 = 1 / 4 + τ ^ 2",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L101"
+    },
+    {
+      "usa": [
+        "ATK.NecessidadeBD.erro",
+        "ATK.NecessidadeBD.polD",
+        "ATK.NecessidadeBD.lc",
+        "ATK.Conditional.Riemann.DN"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.iInf_DN_le_of_aprox_var",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 46,
+      "enunciado": "∀ (a : ℕ → ℕ → ℝ) (m : ℝ → ℂ) (B : ℝ → ℝ),\n  MeasureTheory.Integrable B MeasureTheory.volume →\n    (∀ (N : ℕ), ∀ᵐ (τ : ℝ), ATK.NecessidadeBD.erro (ATK.NecessidadeBD.polD (a N) N (ATK.NecessidadeBD.lc τ)) τ ≤ B τ) →\n      (∀ᵐ (τ : ℝ),\n          Filter.Tendsto (fun N => ATK.NecessidadeBD.polD (a N) N (ATK.NecessidadeBD.lc τ)) Filter.atTop (nhds (m τ))) →\n        ⨅ N, ATK.Conditional.Riemann.DN N ≤ (2 * Real.pi)⁻¹ * ∫ (τ : ℝ), ATK.NecessidadeBD.erro (m τ) τ",
+      "doc": "Variante de `iInf_DN_le_of_aprox` em que os coeficientes do `N`-ésimo polinômio dependem de\n`N`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L46"
+    },
+    {
+      "usa": [
+        "ATK.NecessidadeBD.lc"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.ae_zeta_lc_ne_zero",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 311,
+      "enunciado": "∀ᵐ (τ : ℝ), riemannZeta (ATK.NecessidadeBD.lc τ) ≠ 0",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L311"
+    },
+    {
+      "usa": [
+        "ATK.PerronSuave.kk"
+      ],
+      "tipo_declaracao": "def",
+      "nome": "ATK.NecessidadeRH.mollS",
+      "natureza": "construcao",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 77,
+      "enunciado": "ℝ → ℕ → ℕ → ℝ",
+      "doc": "`a_{ε,N}(n) = μ(n) (1 − n/N)₊ n^(−ε)`. ",
+      "definicao": "fun ε N n => ↑(ArithmeticFunction.moebius n) * ATK.PerronSuave.kk (↑n / ↑N) * ↑n ^ (-ε)",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L77"
+    },
+    {
+      "usa": [
+        "ATK.NecessidadeBD.lc"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.lc_add_re",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 177,
+      "enunciado": "∀ (τ ε : ℝ), (ATK.NecessidadeBD.lc τ + ↑ε).re = 1 / 2 + ε",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L177"
+    },
+    {
+      "usa": [
+        "ATK.NecessidadeBD.lc"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.um_add_abs_sq_le",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 106,
+      "enunciado": "∀ (τ : ℝ), (1 + |τ|) ^ 2 ≤ 8 * ‖ATK.NecessidadeBD.lc τ‖ ^ 2",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L106"
+    },
+    {
+      "usa": [
+        "ATK.NecessidadeBD.lc"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.lc_injective",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 293,
+      "enunciado": "Function.Injective ATK.NecessidadeBD.lc",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L293"
+    },
+    {
+      "usa": [
+        "ATK.Conditional.Riemann.DN"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.rh_iff_DN",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 395,
+      "enunciado": "RiemannHypothesis ↔ Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+      "doc": "**Critério de Nyman–Beurling–Báez-Duarte, sem pontes**: `RH ⟺ D_N → 0`. ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L395"
+    },
+    {
+      "usa": [
+        "ATK.NecessidadeBD.lc"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.lc_add_im",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 179,
+      "enunciado": "∀ (τ ε : ℝ), (ATK.NecessidadeBD.lc τ + ↑ε).im = τ",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L179"
+    },
+    {
+      "usa": [
+        "ATK.NecessidadeBD.polD",
+        "ATK.NecessidadeRH.mollS",
+        "ATK.PerronSuave.AN"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.polD_mollS",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 81,
+      "enunciado": "∀ (ε : ℝ) (N : ℕ) (s : ℂ), ATK.NecessidadeBD.polD (ATK.NecessidadeRH.mollS ε N) N s = ATK.PerronSuave.AN N (s + ↑ε)",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L81"
+    },
+    {
+      "usa": [],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.integrable_cota",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 135,
+      "enunciado": "∀ (K : ℝ), MeasureTheory.Integrable (fun τ => 8 * K ^ 2 * (1 + |τ|) ^ (-(2 - 1 / 2))) MeasureTheory.volume",
+      "doc": "",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L135"
+    },
+    {
+      "usa": [
+        "ATK.NecessidadeBD.J"
+      ],
+      "tipo_declaracao": "theorem",
+      "nome": "ATK.NecessidadeRH.tendsto_J_RH",
+      "natureza": "prova",
+      "modulo": "ATK.NecessidadeRH",
+      "linha": 327,
+      "enunciado": "RiemannHypothesis → Filter.Tendsto ATK.NecessidadeBD.J (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+      "doc": "**Sob RH, `J(ε) → 0` quando `ε → 0⁺`.** ",
+      "definicao": "",
+      "axiomas_fora_do_padrao": [],
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean#L327"
+    }
+  ],
+  "com_axioma_fora_do_padrao": 0,
+  "arquivo": "atk-kernel/ATK/NecessidadeRH.lean",
+  "commit_fontes": "61ebcaa0523d2d958b71bdee7ad38c2acbf6da87",
+  "sha256_fonte": "1d6dbb3d928b918d0e185e3f95b0a9b2c2ba6ba279d9502b7df72438f90ed0e8",
+  "url": "https://github.com/ShantiDraconis/M-Core/blob/61ebcaa0523d2d958b71bdee7ad38c2acbf6da87/atk-kernel/ATK/NecessidadeRH.lean",
+  "estado_pacote": "VERIFIED",
+  "copia": "NecessidadeRH.lean é cópia byte a byte da fonte (sha256 igual); a fonte compilada é o arquivo do atk-kernel"
+}

@@ -3,6 +3,7 @@ import ATK.ArithmeticClosure
 import ATK.BSDRefinada
 import ATK.BaezDuarteBridge
 import ATK.BDDistSqPort
+import ATK.GramSchur
 import ATK.BealCaixasReflexao
 import ATK.BealCompleto
 import ATK.BealDarmonMerel
@@ -92,6 +93,8 @@ import ATK.LogarithmicLoss
 import ATK.DiscreteLoss
 -- BEGIN IMPORTS SUBELOS (gerado de registro/SUBELOS_*.json por gerador/gen_final_root.py subelos)
 import ATK.BealPartial
+import ATK.GramSchur
+import ATK.SetaDN
 import ATK.SubelosBeal
 import ATK.SubelosOutros
 import ATK.SubelosRH
@@ -410,6 +413,14 @@ def cadeiasBase : List Elo := [
     estado := VERIFIED, nota := "RH ⟺ E_N = o(N)" },
   { id := "RH.c.potencia_implica_rh", problema := "RH", papel := .reducao,
     nome := ``ATK.SetaDN.potencia_implica_rh, estado := VERIFIED },
+  { id := "RH.c.soma_schur", problema := "RH", papel := .equivalencia, nome := ``ATK.GramSchur.rh_iff_soma_schur,
+    estado := VERIFIED, depende := ["RH.4"], nota := "RH ⟺ Σ u_k²/s_k → D_1 (complemento de Schur da Gram)" },
+  { id := "RH.c.log_diverge", problema := "RH", papel := .equivalencia, nome := ``ATK.GramSchur.rh_iff_log_diverge,
+    estado := VERIFIED, nota := "RH ⟺ Σ log(D_n/D_{n+1}) → ∞" },
+  { id := "RH.c.DN_telescopia", problema := "RH", papel := .prova, nome := ``ATK.GramSchur.DN_telescopia,
+    estado := VERIFIED, nota := "D_N = D_1 − Σ u_k²/s_k" },
+  { id := "RH.c.minorante_blocos", problema := "RH", papel := .reducao, nome := ``ATK.GramSchur.rh_de_minorante_blocos,
+    estado := VERIFIED, nota := "perdas por bloco com Σ a_j = ∞ ⇒ RH (elo suficiente)" },
   { id := "RH.c.residuo_serie", problema := "RH", papel := .prova, nome := ``ATK.ResiduoPontual.residualSq_serie,
     estado := VERIFIED, nota := "integral → série no kernel" },
   { id := "RH.c.DN_le_serie", problema := "RH", papel := .prova, nome := ``ATK.ResiduoPontual.DN_le_serie,
@@ -423,8 +434,9 @@ def cadeiasBase : List Elo := [
   { id := "RH.c.zero_vezes_infinito", problema := "RH", papel := .prova,
     nome := ``ATK.CertificadosZeta.zero_vezes_infinito, estado := VERIFIED, nota := "(s−1)ζ(s) → 1" },
   { id := "RH.c.quebra", problema := "RH", papel := .prova, nome := ``ATK.QuebraNaoRH.quebra, estado := VERIFIED },
-  { id := "RH.c.pi01", problema := "RH", papel := .definicao, nome := ``ATK.LogicaClassica.RH_Pi01,
-    estado := VERIFIED, nota := "frente B: RH como Π⁰₁" },
+  { id := "RH.c.pi01", problema := "RH", papel := .eloAberto, nome := ``ATK.LogicaClassica.RH_Pi01,
+    estado := PROOF_REQUIRED, nota := "frente B: RH é Π⁰₁ no kernel (Davis–Matiyasevich–Robinson na literatura)",
+    relacao := "NAO_APLICAVEL" },
   { id := "RH.r.rh2_sem_genero", problema := "RH", papel := .refutacao,
     nome := ``ATK.ElosFortalecidos.rh2_sem_genero_refutado, estado := REFUTED },
   { id := "RH.r.rh4_finito", problema := "RH", papel := .refutacao,
@@ -593,12 +605,14 @@ def instrumentos : List Instrumento := [
     "primeiro zero e zero de P₅₀ por Arb; lacuna de kernel registrada"⟩,
   ⟨"I.xi_janelas", "RH", "atk-kernel/numerics/xi_janelas_ordem4_6.json", VERIFICATION_REQUIRED, "RH.3k",
     "janelas de ordem 4–6 dos aₙ de Ξ (numérico)"⟩,
+  ⟨"I.gram_schur", "RH", "numerics/gram_schur_arb.json", VERIFICATION_REQUIRED, "RH.c.minorante_blocos",
+    "D_N por Gram de Vasyunin em bolas Arb (384 bits) até N = 64; D_64·ln 65 ≈ 0,0475; fórmula de Vasyunin fora do kernel"⟩,
   ⟨"I.smtlib", "GLOBAL", "formatos/smtlib", VERIFICATION_REQUIRED, "RH.3",
     "39 restrições SMT-LIB (janelas finitas, contraexemplos); instrumento"⟩
 ]
 
 -- BEGIN SUBELOS (gerado de registro/SUBELOS_*.json por gerador/gen_final_root.py subelos)
--- fonte: registro/SUBELOS_20261222.json (sha256 68517888ad7b8b6f9e9c7ca56a7dd83cc6e7ce6879bb9b68dd853e6da1819cc2)
+-- fonte: registro/SUBELOS_20261222.json (sha256 ea0adfcf252f252ce21acfe7dae62b20a5746dad110bb6cd4b70993401de11db)
 def cadeiasSubelos : List Elo := [
   { id := "w_RH.F1", problema := "RH", papel := .equivalencia, nome := ``ATK.SubelosRH.rh_iff_Z, estado := VERIFIED,
     suporte := [``ATK.SubelosRH.Z_mono], relacao := "EQUIVALENTE", relacaoCert := [``ATK.SubelosRH.rh_iff_Z],
@@ -623,11 +637,28 @@ def cadeiasSubelos : List Elo := [
   { id := "w_RH.F5", problema := "RH", papel := .reducao, nome := ``ATK.SubelosRH.rh_de_suaveLog, estado := VERIFIED,
     suporte := [], relacao := "MAIS_FORTE_OU_IGUAL", relacaoCert := [``ATK.SubelosRH.rh_de_suaveLog],
     nota := "família SuaveLog C (‖r_N‖² ≤ C/ln N, coeficientes μ(k)(1 − ln k/ln N)) de w_RH (SUBELOS_20261222.json)" },
+  { id := "w_RH.F6", problema := "RH", papel := .equivalencia, nome := ``ATK.GramSchur.rh_iff_soma_schur, estado := VERIFIED,
+    suporte := [], relacao := "EQUIVALENTE", relacaoCert := [``ATK.GramSchur.rh_iff_soma_schur],
+    nota := "família Schur Σ u_k²/s_k (Gram de Báez-Duarte) de w_RH (SUBELOS_20261222.json)" },
+  { id := "w_RH.F6.1", problema := "RH", papel := .prova, nome := ``ATK.GramSchur.DN_succ, estado := CLOSED_MATH,
+    suporte := [], depende := ["w_RH.F6"], nota := "passo exato, telescopia, perda relativa = u²/(s·D_N)" },
+  { id := "w_RH.F7", problema := "RH", papel := .reducao, nome := ``ATK.GramSchur.rh_de_minorante_blocos, estado := VERIFIED,
+    suporte := [], relacao := "MAIS_FORTE_OU_IGUAL", relacaoCert := [``ATK.GramSchur.rh_de_minorante_blocos],
+    nota := "família Minorante de perda relativa por blocos de w_RH (SUBELOS_20261222.json)" },
+  { id := "w_RH.F8", problema := "RH", papel := .equivalencia, nome := ``ATK.GramSchur.rh_iff_log_diverge, estado := VERIFIED,
+    suporte := [], relacao := "EQUIVALENTE", relacaoCert := [``ATK.GramSchur.rh_iff_log_diverge],
+    nota := "família Ordem logarítmica discreta Λ_n de w_RH (SUBELOS_20261222.json)" },
+  { id := "w_RH.F8.1", problema := "RH", papel := .prova, nome := ``ATK.GramSchur.log_telescopia, estado := CLOSED_MATH,
+    suporte := [], depende := ["w_RH.F8"], nota := "telescopia logarítmica" },
+  { id := "w_RH.F8.2", problema := "RH", papel := .prova, nome := ``ATK.SetaDN.potencia_refutada_de_piso, estado := REFUTED,
+    suporte := [], depende := ["w_RH.F8"], nota := "Λ_n ≥ λ > 0 (decaimento polinomial) — sob o piso de Burnol" },
   { id := "w_Beal.F1", problema := "Beal", papel := .equivalencia, nome := ``ATK.BealPartial.beal_iff_forall_bealFor, estado := VERIFIED,
     suporte := [], relacao := "EQUIVALENTE", relacaoCert := [``ATK.BealPartial.beal_iff_forall_bealFor],
     nota := "família BealFor x y z (triplo de expoentes) de w_Beal (SUBELOS_20261222.json)" },
   { id := "w_Beal.F1.1", problema := "Beal", papel := .prova, nome := ``ATK.SubelosBeal.bealFor_mdc, estado := CLOSED_MATH,
     suporte := [], depende := ["w_Beal.F1"], nota := "d ∣ mdc(x,y,z), d ∈ {3,4,5,7,11,13,17,19} — 11,43% dos triplos em 3..200" },
+  { id := "w_Beal.F1.2", problema := "Beal", papel := .prova, nome := ``ATK.SubelosBeal.bealFor_mdc_regular, estado := PROOF_REQUIRED,
+    suporte := [], depende := ["w_Beal.F1"], nota := "p ∣ mdc(x,y,z), p primo ímpar regular (inclui 23, 29, 31, 41, 43, 47, 53, 61, …)" },
   { id := "w_Beal.F2", problema := "Beal", papel := .equivalencia, nome := ``ATK.UnifiedObligations.beal_iff_caixas, estado := VERIFIED,
     suporte := [``ATK.SubelosBeal.caixa_mono], relacao := "EQUIVALENTE", relacaoCert := [``ATK.UnifiedObligations.beal_iff_caixas],
     nota := "família bealCaixa B (variáveis ≤ B) de w_Beal (SUBELOS_20261222.json)" },
@@ -661,7 +692,11 @@ def subelosSemNome : List SubeloSemNome := [
   ⟨"w_RH.F4", "ε > 0,0471", VERIFICATION_REQUIRED, "‖r_N‖² suavizado em N = 10⁴ certificado em [0,046662; 0,047092] (numerics/nyman_beurling_suave_cert.*), cota superior de D_N por DN_le_residualSq; certificado numérico, não de kernel"⟩,
   ⟨"w_RH.F4", "ε → 0", OPEN_MATH, "é RH"⟩,
   ⟨"w_RH.F5", "SuaveLog C", CONVERGING, "‖r_N‖²·ln N = 1,55 (N=10) → 0,43 (N=10⁴), ainda caindo; previsão BCF 0,0462 = piso de Burnol; não fecha"⟩,
-  ⟨"w_Beal.F1", "mdc(x,y,z) com fator primo ≥ 23", PROOF_REQUIRED, "FLT(p) publicado (Wiles), não formalizado no kernel"⟩,
+  ⟨"w_RH.F6", "D_N para N ≤ 64", VERIFICATION_REQUIRED, "Arb 384 bits com Gram de Vasyunin (registro/GRAM_SCHUR_20261223.json); D_64·ln 65 = 0,0475 contra 0,0462 previsto"⟩,
+  ⟨"w_RH.F7", "pontual a_n = c/((n+2) ln(n+2))", VERIFICATION_REQUIRED, "registrado como REFUTED em SUBELOS_20261222.json sem teorema do kernel; numérico, n isolados; α_11 ≈ 6,8·10⁻⁵, α_23 ≈ 2,5·10⁻⁵: a perda pontual cai abaixo de qualquer c/(n ln n) com c ≥ 0,003 nesses n; não decide a forma assintótica"⟩,
+  ⟨"w_RH.F7", "blocos diádicos a_j = c·ln 2/ln 2^{j+1}", CONVERGING, "perdas por bloco 0,78; 0,63; 0,26; 0,21; 0,19 para N = 2…32, acima de ln2/ln2N; compatível com Burnol/BCF; não provado"⟩,
+  ⟨"w_RH.F8", "representação de D_N por modelo finito (Laurent/log iterado) com erro de truncamento controlado", OPEN_MATH, ""⟩,
+  ⟨"w_Beal.F1", "p ∣ mdc(x,y,z), p primo irregular (37, 59, 67, 101, …)", PROOF_REQUIRED, ""⟩,
   ⟨"w_Beal.F1", "mdc(x,y,z) ≤ 2 (residual O2)", OPEN_MATH, "ATK.BealFermatRegular.beal_iff_residual_regular"⟩,
   ⟨"w_Beal.F2", "B finito qualquer", VERIFICATION_REQUIRED, "decidível (ATK.LogicaClassica: Π⁰₁); custo de decide cresce como B⁶"⟩,
   ⟨"w_NS.F1", "u₀ pequeno em Ḣ^{1/2} (Fujita–Kato)", PROOF_REQUIRED, "publicado, não formalizado"⟩,
@@ -716,6 +751,11 @@ private def declJson (n : Name) (p : Papel) : CommandElabM (Json × Bool × Bool
   let k := kindOf ci
   let nat ← natureza ci
   let tipo ← liftTermElabM (do return toString (← Meta.ppExpr ci.type))
+  -- Para definições (enunciados e construções), o corpo é o enunciado exato.
+  let corpo ← match ci with
+    | .defnInfo d => if nat == "prova" then pure "" else
+        liftTermElabM (do return toString (← Meta.ppExpr d.value))
+    | _ => pure ""
   let modulo := match env.getModuleIdxFor? n with
     | some i => toString (env.header.moduleNames[i.toNat]!)
     | none => "FINAL_ROOT"
@@ -728,7 +768,7 @@ private def declJson (n : Name) (p : Papel) : CommandElabM (Json × Bool × Bool
   let j := Json.mkObj [
     ("nome", toJson n.toString), ("tipo_declaracao", toJson k), ("natureza", toJson nat),
     ("modulo", toJson modulo), ("linha", toJson linha), ("doc", toJson doc),
-    ("enunciado", toJson tipo),
+    ("enunciado", toJson tipo), ("definicao", toJson corpo),
     ("axiomas", toJson (axs.map toString).toList),
     ("axiomas_fora_do_padrao", toJson (fora.map toString).toList),
     ("usa", toJson ((usados ci).map toString).toList)]
@@ -771,7 +811,8 @@ elab "#final_root_audit" : command => do
     elos := elos.push <| Json.mkObj [
       ("id", toJson e.id), ("problema", toJson e.problema), ("papel", toJson e.papel.str),
       ("nome", toJson e.nome.toString), ("estado", toJson e.estado.str),
-      ("certificado_no_kernel", toJson certificado),
+      ("certificado_no_kernel", toJson (e.estado.exigeCertificado && certificado)),
+      ("suporte_provado_no_kernel", toJson certificado),
       ("suporte", toJson (e.suporte.map (·.toString))), ("depende", toJson e.depende),
       ("nota", toJson e.nota),
       ("relacao", toJson (if e.relacao == "NAO_AVALIADO" && !(e.papel == .eloAberto) then "NAO_APLICAVEL"
