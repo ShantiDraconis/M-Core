@@ -1,0 +1,61 @@
+name: certificate
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: G0 fail-closed source hygiene
+        run: |
+          set -euo pipefail
+          if grep -R -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          if grep -R -n -E '^[[:space:]]*(@\[[^]]*\][[:space:]]*)?(axiom|constant|constants)[[:space:]]' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+      - {name: Preserve K3, run: 'lake build MCore.K3 && lake build MCore.Frontier.K3Gaps && lake build MCore.AttackDAG.K3AlgebraAttacks'}
+      - {name: Preserve K4-K5, run: 'lake build MCore.K4 && lake build MCore.K5'}
+      - {name: Build K6 dependency kernel, run: 'lake build MCore.K6'}
+      - name: K6 semantic axiom closure
+        run: |
+          printf 'import MCore.K6\n#print axioms MCore.k6_source_open\n#print axioms MCore.k6_target_open\n#print axioms MCore.k6_target_not_certified\n' > K6AxiomAudit.lean
+          lake env lean K6AxiomAudit.lean 2>&1 | tee K6AxiomAudit.log
+          grep -F "'MCore.k6_source_open' does not depend on any axioms" K6AxiomAudit.log
+          grep -F "'MCore.k6_target_open' does not depend on any axioms" K6AxiomAudit.log
+          grep -F "'MCore.k6_target_not_certified' does not depend on any axioms" K6AxiomAudit.log
+      - name: Negative K6 firewall regression
+        run: |
+          printf 'import MCore.K6\nopen MCore\nexample : ¬ Nonempty (ProofCertificate k6_dependency.target) := k6_target_not_certified\n' > NegativeK6.lean
+          lake env lean NegativeK6.lean
+      - name: G8 predictor remains non-promoting
+        run: |
+          python m_core/algebra_audit.py --target MCore.K6 --output K6_predictor.json
+          grep -F '"automatic_promotion": false' K6_predictor.json
+          grep -F '"certNode_status": "openBridge"' K6_predictor.json
+      - name: K23 fail-closed frontier and axiom firewall
+        run: |
+          set -euo pipefail
+          cat > K23Audit.lean <<'EOF'
+          import MCore.K23
+          open MCore
+          #check ConcreteAlgebraicityPayload
+          example : k23_frontier.coefficientFaithfulness = .definitionInterface := rfl
+          example : k23_frontier.spanAdapter = .openBridge := k23_span_adapter_open
+          example : k23_frontier.geometry = .openBridge := k23_geometry_open
+          example : k23_frontier.algebraicity = .openBridge := k23_algebraicity_open
+          example : k23_frontier.hodge = .openBridge := k23_hodge_open
+          example : k23_coefficient_status = .definitionInterface := rfl
+          example : k23_reduction_status = .provedProperty := rfl
+          #print axioms MCore.k23_to_k21_spec
+          #print axioms MCore.k23_span_equivalence
+          #print axioms MCore.k23_boundary
+          #print axioms MCore.k23_closure_is_conditional
+          #print axioms MCore.k23_span_adapter_open
+          #print axioms MCore.k23_geometry_open
+          #print axioms MCore.k23_algebraicity_open
+          #print axioms MCore.k23_hodge_open
+          EOF
+          lake env lean K23Audit.lean 2>&1 | tee K23Audit.log
+          if grep -F 'sorryAx' K23Audit.log; then exit 1; fi
+          for d in k23_to_k21_spec k23_span_equivalence k23_boundary k23_closure_is_conditional k23_span_adapter_open k23_geometry_open k23_algebraicity_open k23_hodge_open; do
+            grep -F "'MCore.$d' does not depend on any axioms" K23Audit.log
+          done
+      - {name: Clean reproduction, run: 'lake clean && lake build MCore.K6 && lake build MCore && python m_core/algebra_audit.py --target MCore.K6'}

@@ -1,0 +1,183 @@
+# REGISTRY - Tags do Sistema
+# Tags para integração com S5-Core-Private
+
+version: "1.0"
+sistema: "oral-substrate-br"
+integracao: "S5-Core-Private/REGISTRY/tags.yml"
+
+# Categoria 1: Pragmática Oral
+pragmatica_oral:
+  - tag: "pragmatica_oral"
+    descricao: "Sistema pragmático da oralidade brasileira"
+    escopo: "corpus/frases-orais, corpus/variantes-regionais"
+    
+  - tag: "indeterminacao"
+    descricao: "Marcadores de indeterminação contextual"
+    exemplos: ["saporra", "trem", "negócio", "bagulho"]
+    funcao: "objeto_genérico_identificável_por_contexto"
+    
+  - tag: "validador"
+    descricao: "Marcadores de validação e atitude"
+    exemplos: ["cê é loco", "tá me tirando", "sério"]
+    funcao: "confirmar_surpresa_questionar_veracidade"
+    
+  - tag: "autoridade"
+    descricao: "Marcadores de autoridade ou título"
+    funcao: "indicar_posição_social_autoridade"
+    contexto: ["ceramica_marajoara_elite", "antropomorfo_central"]
+    
+  - tag: "contagem"
+    descricao: "Marcadores de quantidade e contagem"
+    exemplos: ["sulcos_paralelos", "cupules", "traços"]
+    funcao: "tally_marks_contagem"
+    
+  - tag: "terminalidade"
+    descricao: "Marcadores de fechamento ou conclusão"
+    exemplos: ["né", "aí"]
+    funcao: "fecho_confirmação_sequencial"
+
+# Categoria 2: Substrato Tupi
+substrato_tupi:
+  - tag: "tupi_pragmatico"
+    descricao: "Influência pragmática do substrato Tupi"
+    escopo: "analysis/tupi/"
+    
+  - tag: "tupi_morfologia"
+    descricao: "Morfologia verbal Tupi"
+    aspectos: ["aspecto_vs_tempo", "gerundio", "negacao_dupla"]
+    
+  - tag: "lingua_geral_paulista"
+    descricao: "Língua Geral Paulista (Tupinambá colonial)"
+    periodo: "1500-1850"
+    regiao: "São Paulo"
+
+# Categoria 3: Arqueologia Brasileira
+arqueologia_br:
+  - tag: "rock_art"
+    descricao: "Arte rupestre brasileira (pinturas e gravuras)"
+    tipos: ["pictograma", "petroglifo"]
+    tradicoes: ["nordeste", "agreste", "geometrica", "planalto", "amazonica", "meridional"]
+    
+  - tag: "petroglifo"
+    descricao: "Gravuras rupestres em pedra"
+    tecnicas: ["picoteamento", "percussao", "polimento"]
+    regioes_principais: ["amazonia", "rio_negro", "rondonia"]
+    
+  - tag: "ceramica_grafismo"
+    descricao: "Cerâmicas com sistemas decorativos"
+    tradicoes: ["marajoara", "santarem", "guarita", "konduri", "una", "tupiguarani"]
+    
+  - tag: "espiral"
+    descricao: "Motivo de espiral"
+    ocorrencia: "alta"
+    fontes: ["rock_art", "ceramica_marajoara", "petroglifo_amazonia"]
+    funcao_possivel: "cosmologico_ciclico"
+    
+  - tag: "geometrico"
+    descricao: "Motivos geométricos"
+    formas: ["circulo", "grade", "linha_paralela", "zigue_zague", "triangulo", "pontilhado"]
+    importancia: "alta_para_comparacao_funcional"
+
+# Categoria 4: Números Oficiais
+numeros_oficiais:
+  - tag: "sitios_arqueologicos_br"
+    quantidade: "26000+"
+    fonte: "IPHAN"
+    ano_referencia: "2020s"
+    
+  - tag: "pinturas_serra_capivara"
+    quantidade: "7000+"
+    local: "Serra da Capivara, Piauí"
+    fonte: "Fundação Museu do Homem Americano"
+    
+  - tag: "sinais_harappan"
+    quantidade: "417"
+    fonte: "Mahadevan"
+    tipo: "inventário_principal"
+
+# Categoria 5: Alinhamento Funcional Harappan
+harappan_functional_alignment:
+  - tag: "harappan_functional_alignment"
+    descricao: "Alinhamento funcional (não ancestral) com sistema Harappan"
+    metodologia: "equivalencia_operacional"
+    escopo: "bridges/harappan/"
+    
+  - tag: "function_map"
+    descricao: "Mapeamento de funções pragmáticas BR ↔ Harappan"
+    categorias: ["indeterminadores", "validadores", "autoridade", "contagem", "cosmologico", "organizacao", "terminais"]
+    arquivo: "bridges/harappan/function-map.yml"
+    
+  - tag: "motif_map"
+    descricao: "Mapeamento de motivos visuais BR ↔ Harappan"
+    tipos: ["espirais", "circulos", "linhas", "grades", "antropomorfos", "zoomorfos"]
+    arquivo: "bridges/harappan/motif-map.yml"
+    
+  - tag: "analise_fonetica"
+    descricao: "Análise fonética especulativa PB ↔ Harappan"
+    nivel_evidencia: "D (especulativo)"
+    arquivo: "bridges/harappan/analise-fonetica-harappan.md"
+    nota: "Harappan não decifrado; análise teórica apenas"
+
+# Categoria 6: Sociolinguística Geolocalizada
+sociolinguistica_geo:
+  - tag: "variantes_regionais"
+    descricao: "Variantes sociolinguísticas geolocalizadas"
+    regiao: "São Paulo"
+    formato: "expressao + bairro + contexto + geracao + intensidade"
+    arquivo: "corpus/variantes-regionais/sao-paulo.geo.yml"
+    
+  - tag: "hotspots"
+    descricao: "Regiões de alta intensidade de uso"
+    zonas: ["zona_leste", "zona_norte", "zona_sul", "abc_paulista", "comercio_transporte"]
+    intensidade_maxima: 3
+
+# Categoria 7: Funções Universais
+funcoes_universais:
+  - tag: "marcador_autoridade"
+    descricao: "Função: marca quem valida ou tem autoridade"
+    exemplos_br: ["urnas_elite", "antropomorfo_central"]
+    exemplos_harappan: ["selo_autoridade"]
+    
+  - tag: "marcador_contagem"
+    descricao: "Função: contagem ou quantidade"
+    exemplos_br: ["sulcos_paralelos", "cupules"]
+    exemplos_harappan: ["tally_marks"]
+    
+  - tag: "qualificador"
+    descricao: "Função: qualifica tipo ou estado"
+    exemplos_br: ["da_hora", "demais"]
+    
+  - tag: "terminator"
+    descricao: "Função: fecha sequência"
+    exemplos_br: ["né", "aí"]
+    
+  - tag: "motivo_cosmologico"
+    descricao: "Função: representa ciclos, cosmos, tempo"
+    motivos: ["espiral", "circulo_concentrico"]
+
+# Metadados de Integração
+integracao_s5:
+  sistema_origem: "oral-substrate-br"
+  sistema_destino: "S5-Core-Private"
+  caminho_tags: "REGISTRY/tags.yml"
+  formato: "YAML"
+  versao_tags: "1.0"
+  data_criacao: "2026-02-08"
+  
+# Instruções de Uso
+uso:
+  descricao: "Este arquivo define tags para integração com o ecossistema S5-Core-Private"
+  
+  importacao: |
+    Para importar estas tags no S5-Core-Private:
+    1. Copiar este arquivo para S5-Core-Private/REGISTRY/
+    2. Ou importar tags individuais em tags.yml existente
+    3. Referenciar tags com prefixo 'oral-substrate-br:'
+  
+  referencias: |
+    Exemplos de referência:
+    - oral-substrate-br:pragmatica_oral
+    - oral-substrate-br:indeterminacao
+    - oral-substrate-br:harappan_functional_alignment
+    - oral-substrate-br:rock_art
+    - oral-substrate-br:espiral

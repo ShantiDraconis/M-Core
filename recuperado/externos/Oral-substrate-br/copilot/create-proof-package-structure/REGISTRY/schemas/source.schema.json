@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ShantiDraconis/Oral-substrate-br/schemas/source.schema.json",
+  "title": "Source Schema",
+  "description": "Schema para fontes bibliográficas",
+  "type": "object",
+  "required": ["source_id", "type", "author", "title", "year"],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "Identificador único da fonte",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "type": {
+      "type": "string",
+      "description": "Tipo de fonte",
+      "enum": [
+        "primary",
+        "secondary",
+        "book",
+        "article",
+        "thesis",
+        "website",
+        "corpus",
+        "database"
+      ]
+    },
+    "author": {
+      "type": "string",
+      "description": "Autor(es) da fonte"
+    },
+    "title": {
+      "type": "string",
+      "description": "Título da fonte"
+    },
+    "year": {
+      "type": "integer",
+      "description": "Ano de publicação",
+      "minimum": 1800,
+      "maximum": 2100
+    },
+    "publisher": {
+      "type": "string",
+      "description": "Editora ou instituição"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL da fonte (quando disponível)"
+    },
+    "doi": {
+      "type": "string",
+      "description": "DOI (Digital Object Identifier)",
+      "pattern": "^10\\.\\d{4,}/.*$"
+    },
+    "isbn": {
+      "type": "string",
+      "description": "ISBN para livros"
+    },
+    "pages": {
+      "type": "string",
+      "description": "Páginas (ex: '120-135')"
+    },
+    "volume": {
+      "type": "string",
+      "description": "Volume (para periódicos)"
+    },
+    "issue": {
+      "type": "string",
+      "description": "Número (para periódicos)"
+    },
+    "access_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de acesso (para websites)"
+    },
+    "language": {
+      "type": "string",
+      "description": "Idioma da fonte"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Notas adicionais"
+    }
+  }
+}

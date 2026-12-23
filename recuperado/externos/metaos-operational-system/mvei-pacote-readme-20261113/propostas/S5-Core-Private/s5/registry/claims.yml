@@ -1,0 +1,90 @@
+# S5-Core-Private Claims Registry
+# This file tracks all mathematical claims, conjectures, and theorems in the system
+# Each claim has a unique ID and can be tracked across both Track A and Track B
+
+claims:
+  # Millennium Prize Problem: Riemann Hypothesis
+  - id: CLM-RH-0001
+    domain: millennium
+    target: riemann_hypothesis
+    kind: conjecture
+    statement: "All non-trivial zeros of the Riemann zeta function ζ(s) have real part equal to 1/2"
+    formal_statement: "∀ s : ℂ, ζ(s) = 0 ∧ s ∉ {-2, -4, -6, ...} → Re(s) = 1/2"
+    difficulty: millennium_prize
+    tracks: [A, B]
+    evidence: [SRC-RIEMANN-1859, SRC-EDWARDS-2001]
+    status: open
+    created: "2026-02-04"
+    last_updated: "2026-02-04"
+
+  # Millennium Prize Problem: Navier-Stokes
+  - id: CLM-NS-0001
+    domain: millennium
+    target: navier_stokes
+    kind: conjecture
+    statement: "Solutions to the 3D Navier-Stokes equations exist globally and are smooth for all time, given smooth initial conditions"
+    formal_statement: "∀ u₀ : ℝ³ → ℝ³, smooth(u₀) → ∃! u : ℝ³ × ℝ⁺ → ℝ³, solves_NS(u, u₀) ∧ smooth(u)"
+    difficulty: millennium_prize
+    tracks: [A, B]
+    evidence: [SRC-NAVIER-1822, SRC-STOKES-1845, SRC-FEFFERMAN-2000]
+    status: open
+    created: "2026-02-04"
+    last_updated: "2026-02-04"
+
+  # Millennium Prize Problem: P vs NP
+  - id: CLM-PNP-0001
+    domain: millennium
+    target: p_vs_np
+    kind: conjecture
+    statement: "P ≠ NP: The class of problems solvable in polynomial time is not equal to the class of problems verifiable in polynomial time"
+    formal_statement: "P ≠ NP"
+    difficulty: millennium_prize
+    tracks: [A, B]
+    evidence: [SRC-COOK-1971, SRC-KARP-1972, SRC-CLAYMATH-2000]
+    status: open
+    created: "2026-02-04"
+    last_updated: "2026-02-04"
+
+  # Harappan Cryptographic Challenge: M-002
+  - id: CLM-HAR-M002
+    domain: harappan
+    target: m002_frequency_analysis
+    kind: hypothesis
+    statement: "Harappan symbol M-002 exhibits non-random frequency distribution suggesting linguistic structure"
+    formal_statement: "χ²(M002_freq, uniform_dist) > threshold"
+    difficulty: research
+    tracks: [A, B]
+    evidence: [SRC-HARAPPA-CORPUS, SRC-PARPOLA-1994]
+    status: open
+    created: "2026-02-04"
+    last_updated: "2026-02-04"
+
+  # Harappan Cryptographic Challenge: M-003
+  - id: CLM-HAR-M003
+    domain: harappan
+    target: m003_structural_patterns
+    kind: hypothesis
+    statement: "Symbol M-003 appears in specific positional contexts suggesting grammatical role"
+    formal_statement: "∃ pattern : Context → Bool, high_confidence(pattern, M003_occurrences)"
+    difficulty: research
+    tracks: [A, B]
+    evidence: [SRC-HARAPPA-CORPUS, SRC-MAHADEVAN-1977]
+    status: open
+    created: "2026-02-04"
+    last_updated: "2026-02-04"
+
+  # Lemmas and supporting claims can be added incrementally
+  # Example supporting lemma for RH
+  - id: CLM-RH-L001
+    domain: millennium
+    target: riemann_hypothesis
+    kind: lemma
+    statement: "The Riemann zeta function has infinitely many non-trivial zeros"
+    formal_statement: "infinite {s : ℂ | ζ(s) = 0 ∧ 0 < Re(s) < 1}"
+    difficulty: established
+    tracks: [A, B]
+    evidence: [SRC-RIEMANN-1859]
+    deps: []
+    status: proven
+    created: "2026-02-04"
+    last_updated: "2026-02-04"

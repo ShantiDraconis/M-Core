@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/ShantiDraconis/oral-substrate-br/schemas/claims.schema.json",
+  "title": "Claims Schema",
+  "description": "Schema for analytical claims about linguistic substrates",
+  "type": "object",
+  "required": ["id", "claim_type", "statement", "evidence_level", "sources"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^claim\\.[a-z0-9_-]+$",
+      "description": "Unique identifier for this claim"
+    },
+    "claim_type": {
+      "type": "string",
+      "enum": [
+        "lexical_etymology",
+        "pragmatic_substrate",
+        "phonetic_shift",
+        "sociolinguistic",
+        "structural_pattern",
+        "transmission_mechanism"
+      ],
+      "description": "Type of linguistic claim"
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Clear statement of the claim"
+    },
+    "evidence_level": {
+      "type": "string",
+      "enum": ["A", "B", "C"],
+      "description": "Evidence level: A (primary source/direct observation), B (secondary source/comparative), C (hypothesis/theoretical)"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "description"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["corpus_oral", "entrevista", "literatura", "audio", "observacao", "teoria"]
+          },
+          "description": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string",
+            "description": "Path to source file if internal"
+          },
+          "reference": {
+            "type": "string",
+            "description": "External reference"
+          }
+        }
+      },
+      "minItems": 1,
+      "description": "Evidence sources supporting this claim"
+    },
+    "related_corpus": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Related corpus entry IDs"
+    },
+    "counterevidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Known counterevidence or limitations"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low"],
+      "description": "Confidence level in this claim"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags from REGISTRY/tags.yml"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "criado": {
+          "type": "string",
+          "format": "date"
+        },
+        "atualizado": {
+          "type": "string",
+          "format": "date"
+        },
+        "autor": {
+          "type": "string"
+        },
+        "revisado": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

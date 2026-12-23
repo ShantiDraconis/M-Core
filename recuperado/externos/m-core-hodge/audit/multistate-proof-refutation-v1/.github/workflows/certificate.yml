@@ -1,0 +1,149 @@
+name: certificate
+on: [push, pull_request]
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: NO-UMBRELLA / static fast-fail
+        run: python scripts/no_umbrella_ci.py
+
+      - name: G0 fail-closed source hygiene
+        run: |
+          set -euo pipefail
+          if grep -R -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          if grep -R -n -E '^[[:space:]]*(@\[[^]]*\][[:space:]]*)?(axiom|constant|constants)[[:space:]]' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+
+      - name: Restore targeted Lean build cache
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: lean-targeted-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}
+          restore-keys: |
+            lean-targeted-${{ runner.os }}-
+
+      - name: Verify dependency manifest
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          m = json.load(open("lake-manifest.json"))
+          assert m.get("packages") == [], m
+          print("PINNED_DEPENDENCIES=LOCAL_ONLY")
+          PY
+
+      - {name: Preserve K3, run: 'lake build MCore.K3 && lake build MCore.Frontier.K3Gaps && lake build MCore.AttackDAG.K3AlgebraAttacks'}
+      - {name: Preserve K4-K5, run: 'lake build MCore.K4 && lake build MCore.K5'}
+      - {name: Build K6 dependency kernel, run: 'lake build MCore.K6'}
+      - name: K6 semantic axiom closure
+        run: |
+          printf 'import MCore.K6\n#print axioms MCore.k6_source_open\n#print axioms MCore.k6_target_open\n#print axioms MCore.k6_target_not_certified\n' > K6AxiomAudit.lean
+          lake env lean K6AxiomAudit.lean 2>&1 | tee K6AxiomAudit.log
+          grep -F "'MCore.k6_source_open' does not depend on any axioms" K6AxiomAudit.log
+          grep -F "'MCore.k6_target_open' does not depend on any axioms" K6AxiomAudit.log
+          grep -F "'MCore.k6_target_not_certified' does not depend on any axioms" K6AxiomAudit.log
+      - name: Negative K6 firewall regression
+        run: |
+          printf 'import MCore.K6\nopen MCore\nexample : ¬ Nonempty (ProofCertificate k6_dependency.target) := k6_target_not_certified\n' > NegativeK6.lean
+          lake env lean NegativeK6.lean
+      - name: G8 predictor remains non-promoting
+        run: |
+          python m_core/algebra_audit.py --target MCore.K6 --output K6_predictor.json
+          grep -F '"automatic_promotion": false' K6_predictor.json
+          grep -F '"certNode_status": "openBridge"' K6_predictor.json
+      - name: Hodge R1d U-REF G0 eight-gate A-B
+        run: |
+          set -euo pipefail
+          FROZEN=7d85747accb38347c9ab095904c2ce351d446d9e
+          TEST=audit/hodge-r1d/R1dBasepointAttack.lean
+          UREF=audit/hodge-r1d/U_REF.json
+          TMP=/tmp/hodge-frozen-r1d
+          LOG=/tmp/HodgeR1dBasepointAttack.log
+
+          # G0.1 exact U-REF is fetchable.
+          git fetch origin "$FROZEN" --depth=1
+          test "$(git rev-parse "$FROZEN")" = "$FROZEN"
+
+          # G0.2 exact strategy-ours anchor: robust under shallow checkout.
+          ANCHOR=a027095b1ee6abfd899a4cc53c6140f14c29045c
+          FIRST=5572246e80552af5bdfeeb39681b2a977b227c9a
+          TREE=43ad8f4e669d35e2cdff6c272e5cc3b75116c295
+          git fetch origin "$ANCHOR" "$FIRST" --depth=1
+          test "$(git show -s --format=%T "$ANCHOR")" = "$TREE"
+          test "$(git show -s --format=%T "$FIRST")" = "$TREE"
+          git cat-file -p "$ANCHOR" | grep -F "parent $FIRST"
+          git cat-file -p "$ANCHOR" | grep -F "parent $FROZEN"
+
+          # G0.3 every pinned source blob matches the frozen commit exactly.
+          rm -rf "$TMP"
+          git worktree add --detach "$TMP" "$FROZEN"
+          python - "$UREF" "$TMP" <<'PY'
+          import json, pathlib, subprocess, sys
+          u = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          root = pathlib.Path(sys.argv[2])
+          assert u["frozen_ref"] == "7d85747accb38347c9ab095904c2ce351d446d9e"
+          for path, expected in u["blobs"].items():
+              got = subprocess.check_output(
+                  ["git", "-C", str(root), "hash-object", path], text=True
+              ).strip()
+              assert got == expected, (path, got, expected)
+          print("G0_BLOBS=PASS")
+          PY
+
+          # G0.4 source hygiene: no sorry/admit/axiom/constant declarations.
+          if grep -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' "$TEST"; then
+            exit 1
+          fi
+          if grep -n -E '^[[:space:]]*(@\\[[^]]*\\][[:space:]]*)?(axiom|constant|constants)[[:space:]]' "$TEST"; then
+            exit 1
+          fi
+
+          # G0.5 independent R1d attack may not mention the hypothetical Hodge oracle.
+          if grep -n -E 'HypotheticalClosure|HypotheticalClosureOracle' "$TEST"; then
+            exit 1
+          fi
+
+          # G0.6 frozen epistemic firewall remains intact.
+          test ! -e "$TMP/lean/MCore/K27.lean"
+          grep -R -F '"HODGE_PROVED": false' "$TMP/certificates/MCCS-HDG" >/dev/null
+
+          # Copy only the audit test into the read-only evidence worktree.
+          mkdir -p "$TMP/audit/hodge-r1d"
+          cp "$TEST" "$TMP/$TEST"
+
+          # G0.7 A/B compiles against the exact frozen source.
+          (
+            cd "$TMP"
+            lake build MCore.BackwardAudit.R1DescentBoundary
+            lake env lean "$TEST" 2>&1 | tee "$LOG"
+          )
+
+          # G0.8 every important theorem is axiom-free, including both A and B.
+          for d in             r1d_contract_iff_exact_residue             isTypePP_castCohomology             basepoint_is_hodge             basepoint_qbar_closes_r1d             trivial_spread_blocks_unconditional_r1d             basepoint_residue_suffices
+          do
+            grep -F "'HodgeR1dAudit.$d' does not depend on any axioms" "$LOG"
+          done
+          if grep -F 'sorryAx' "$LOG"; then
+            exit 1
+          fi
+
+          python - <<'PY'
+          import json
+          print("HODGE_R1D_G0=" + json.dumps({
+            "G0_1_U_REF": "PASS",
+            "G0_2_OURS_ANCESTRY": "PASS",
+            "G0_3_BLOBS": "PASS",
+            "G0_4_SOURCE_HYGIENE": "PASS",
+            "G0_5_NO_ORACLE": "PASS",
+            "G0_6_EPISTEMIC_FIREWALL": "PASS",
+            "G0_7_AB_COMPILE": "PASS",
+            "G0_8_AXIOM_AUDIT": "PASS"
+          }, sort_keys=True))
+          PY

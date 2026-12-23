@@ -1,0 +1,131 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/ShantiDraconis/Oral-substrate-br/schemas/corpus.schema.json",
+  "title": "Oral Corpus Entry Schema",
+  "description": "Schema for documenting oral expressions in Brazilian Portuguese",
+  "type": "object",
+  "required": ["id", "forma_oral", "funcao_pragmatica", "tags", "evidence_level"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^phrase\\.[a-z_]+$",
+      "description": "Unique identifier for the phrase (e.g., phrase.sa_porra)"
+    },
+    "forma_oral": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Oral form(s) of the expression"
+    },
+    "funcao_pragmatica": {
+      "type": "string",
+      "description": "Pragmatic function of the expression"
+    },
+    "uso_tipico": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Typical usage contexts"
+    },
+    "origem_estrutural": {
+      "type": "object",
+      "properties": {
+        "substrato_indigena": {
+          "type": "string",
+          "description": "Indigenous substrate influence"
+        },
+        "substrato_africano": {
+          "type": "string",
+          "description": "African substrate influence"
+        },
+        "outros": {
+          "type": "string",
+          "description": "Other influences"
+        }
+      }
+    },
+    "o_que_nao_e": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Common misconceptions to avoid"
+    },
+    "traducao_funcional": {
+      "type": "string",
+      "description": "Functional translation of pragmatic meaning"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Tags must be registered in REGISTRY/tags.yml"
+    },
+    "evidence_level": {
+      "type": "string",
+      "enum": ["A", "B", "C"],
+      "description": "A=primary sources, B=secondary sources, C=hypothetical"
+    },
+    "examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "context": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          }
+        },
+        "required": ["text"]
+      }
+    },
+    "regional_variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "string"
+          },
+          "form": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": ["region", "form"]
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["interview", "recording", "literature", "field_observation"]
+          },
+          "reference": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": ["type", "reference"]
+      }
+    }
+  }
+}

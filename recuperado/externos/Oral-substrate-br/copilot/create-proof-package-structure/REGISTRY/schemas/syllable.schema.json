@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ShantiDraconis/Oral-substrate-br/schemas/syllable.schema.json",
+  "title": "Syllable Schema",
+  "description": "Schema para regras e padrões silábicos",
+  "type": "object",
+  "required": ["language_id", "templates"],
+  "properties": {
+    "language_id": {
+      "type": "string",
+      "description": "ID da língua"
+    },
+    "templates": {
+      "type": "array",
+      "description": "Templates silábicos permitidos",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["pattern", "frequency"],
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "Padrão silábico (ex: CV, CVC)",
+            "enum": ["V", "CV", "CVC", "VC", "CCV", "CCVC", "VCC", "CVCC", "N", "syllabic_consonant"]
+          },
+          "frequency": {
+            "type": "number",
+            "description": "Frequência relativa (0-1)",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "constraints": {
+            "type": "array",
+            "description": "Restrições fonotáticas",
+            "items": {
+              "type": "string"
+            }
+          },
+          "examples": {
+            "type": "array",
+            "description": "Exemplos de sílabas",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "onset_clusters": {
+      "type": "array",
+      "description": "Grupos consonantais permitidos no onset",
+      "items": {
+        "type": "string"
+      }
+    },
+    "coda_clusters": {
+      "type": "array",
+      "description": "Grupos consonantais permitidos na coda",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tone_interaction": {
+      "type": "object",
+      "description": "Como tom interage com estrutura silábica",
+      "properties": {
+        "affects_structure": {
+          "type": "boolean"
+        },
+        "tone_bearing_unit": {
+          "type": "string",
+          "enum": ["mora", "syllable", "vowel"]
+        }
+      }
+    },
+    "stress_rules": {
+      "type": "object",
+      "description": "Regras de acento",
+      "properties": {
+        "has_stress": {
+          "type": "boolean"
+        },
+        "position": {
+          "type": "string",
+          "enum": ["initial", "penultimate", "final", "variable"]
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

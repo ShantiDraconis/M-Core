@@ -1,0 +1,45 @@
+# Registry of valid interfaces for oral-substrate-br
+# This file defines what this repository exports and imports
+
+version: 1.0.0
+
+# Interfaces exported by this repository
+exports:
+  - id: corpus.oral_pragmatics
+    version: 0.1.0
+    type: data_corpus
+    description: Corpus of oral pragmatic patterns in Brazilian Portuguese
+    schema: schemas/corpus.schema.json
+    path: corpus/
+    index: exports/corpus.index.yml
+    
+  - id: claims.oral_substrate
+    version: 0.1.0
+    type: analytical_claims
+    description: Claims about linguistic substrates with evidence levels
+    schema: schemas/claims.schema.json
+    path: analysis/
+    index: exports/claims.index.yml
+
+# Interfaces imported from other repositories
+imports:
+  - id: s5.core.registries
+    version: ">=1.0.0"
+    source: S5-Core-Private
+    type: governance
+    description: Core registry schemas and validation rules
+    required: true
+    
+  - id: s5.style.latex
+    version: ">=1.0.0"
+    source: S5-Core-Private
+    type: formatting
+    description: Documentation and formatting standards
+    required: true
+    
+  - id: harappan.symbolic_systems
+    version: ">=1.0.0"
+    source: harappan-00-universal
+    type: conceptual_mapping
+    description: Symbolic system mappings and comparisons
+    required: false

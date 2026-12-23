@@ -1,0 +1,156 @@
+# S5-Core-Private Mapping Registry
+# Maps claims to their formal artifacts across different proof systems and implementations
+
+mappings:
+  # Riemann Hypothesis artifacts
+  - claim_id: CLM-RH-0001
+    artifacts:
+      lean:
+        - path: "s5/formal/lean/S5/Core/Millennium/Riemann_hypothesis.lean"
+          theorem: "riemann_hypothesis"
+          track: A
+        - path: "s5/sandbox/alt_logic/millennium/riemann_hypothesis_classical.lean"
+          theorem: "riemann_hypothesis_classical"
+          track: B
+      coq:
+        - path: "s5/formal/coq/theories/Millennium/Riemann_hypothesis.v"
+          theorem: "riemann_hypothesis"
+          track: A
+        - path: "s5/sandbox/alt_logic/millennium/riemann_hypothesis_classical.v"
+          theorem: "riemann_hypothesis_classical"
+          track: B
+      isabelle:
+        - path: "s5/formal/isabelle/Millennium/Riemann_hypothesis.thy"
+          theorem: "riemann_hypothesis"
+          track: A
+      agda:
+        - path: "s5/formal/agda/Millennium/Riemann_hypothesis.agda"
+          theorem: "riemann_hypothesis"
+          track: A
+      python:
+        - path: "s5/impl/python/s5core/millennium/riemann_hypothesis.py"
+          function: "verify_riemann_hypothesis"
+      cpp:
+        - path: "s5/impl/cpp/include/millennium/riemann_hypothesis.h"
+          function: "verify_riemann_hypothesis"
+
+  # Navier-Stokes artifacts
+  - claim_id: CLM-NS-0001
+    artifacts:
+      lean:
+        - path: "s5/formal/lean/S5/Core/Millennium/Navier_stokes.lean"
+          theorem: "navier_stokes_existence_smoothness"
+          track: A
+        - path: "s5/sandbox/alt_logic/millennium/navier_stokes_classical.lean"
+          theorem: "navier_stokes_classical"
+          track: B
+      coq:
+        - path: "s5/formal/coq/theories/Millennium/Navier_stokes.v"
+          theorem: "navier_stokes_existence_smoothness"
+          track: A
+        - path: "s5/sandbox/alt_logic/millennium/navier_stokes_classical.v"
+          theorem: "navier_stokes_classical"
+          track: B
+      isabelle:
+        - path: "s5/formal/isabelle/Millennium/Navier_stokes.thy"
+          theorem: "navier_stokes_existence_smoothness"
+          track: A
+      agda:
+        - path: "s5/formal/agda/Millennium/Navier_stokes.agda"
+          theorem: "navier_stokes_existence_smoothness"
+          track: A
+      python:
+        - path: "s5/impl/python/s5core/millennium/navier_stokes.py"
+          function: "simulate_fluid_flow"
+      cpp:
+        - path: "s5/impl/cpp/include/millennium/navier_stokes.h"
+          function: "simulate_fluid_flow"
+
+  # P vs NP artifacts
+  - claim_id: CLM-PNP-0001
+    artifacts:
+      lean:
+        - path: "s5/formal/lean/S5/Core/Millennium/P_vs_np.lean"
+          theorem: "p_neq_np"
+          track: A
+        - path: "s5/sandbox/alt_logic/millennium/p_vs_np_classical.lean"
+          theorem: "p_neq_np_classical"
+          track: B
+      coq:
+        - path: "s5/formal/coq/theories/Millennium/P_vs_np.v"
+          theorem: "p_neq_np"
+          track: A
+        - path: "s5/sandbox/alt_logic/millennium/p_vs_np_classical.v"
+          theorem: "p_neq_np_classical"
+          track: B
+      isabelle:
+        - path: "s5/formal/isabelle/Millennium/P_vs_np.thy"
+          theorem: "p_neq_np"
+          track: A
+      agda:
+        - path: "s5/formal/agda/Millennium/P_vs_np.agda"
+          theorem: "P-neq-NP"
+          track: A
+      cpp:
+        - path: "s5/impl/cpp/include/millennium/p_vs_np.h"
+          function: "verify_p_vs_np"
+
+  # Harappan M-002 artifacts
+  - claim_id: CLM-HAR-M002
+    artifacts:
+      lean:
+        - path: "s5/formal/lean/S5/Core/Harappan/M002_frequency_analysis.lean"
+          theorem: "m002_non_uniform"
+          track: A
+        - path: "s5/sandbox/alt_logic/harappan/m002_frequency_analysis_classical.lean"
+          theorem: "m002_statistical_significance"
+          track: B
+      coq:
+        - path: "s5/formal/coq/theories/Harappan/M002_frequency_analysis.v"
+          theorem: "m002_non_uniform"
+          track: A
+        - path: "s5/sandbox/alt_logic/harappan/m002_frequency_analysis_classical.v"
+          theorem: "m002_statistical_significance"
+          track: B
+      python:
+        - path: "s5/impl/python/s5core/harappan/m002_frequency_analysis.py"
+          function: "analyze_frequency"
+      cpp:
+        - path: "s5/impl/cpp/include/harappan/m002_frequency_analysis.h"
+          function: "analyze_frequency"
+
+  # Harappan M-003 artifacts
+  - claim_id: CLM-HAR-M003
+    artifacts:
+      lean:
+        - path: "s5/formal/lean/S5/Core/Harappan/M003_structural_patterns.lean"
+          theorem: "m003_positional_pattern"
+          track: A
+        - path: "s5/sandbox/alt_logic/harappan/m003_structural_patterns_classical.lean"
+          theorem: "m003_context_dependent"
+          track: B
+      coq:
+        - path: "s5/formal/coq/theories/Harappan/M003_structural_patterns.v"
+          theorem: "m003_positional_pattern"
+          track: A
+        - path: "s5/sandbox/alt_logic/harappan/m003_structural_patterns_classical.v"
+          theorem: "m003_context_dependent"
+          track: B
+      python:
+        - path: "s5/impl/python/s5core/harappan/m003_structural_patterns.py"
+          function: "analyze_context_patterns"
+      cpp:
+        - path: "s5/impl/cpp/include/harappan/m003_structural_patterns.h"
+          function: "analyze_context_patterns"
+
+  # Supporting lemma for RH
+  - claim_id: CLM-RH-L001
+    artifacts:
+      lean:
+        - path: "s5/formal/lean/S5/Core/Millennium/Riemann_hypothesis.lean"
+          theorem: "infinitely_many_zeros"
+          track: B
+      coq:
+        - path: "s5/formal/coq/theories/Millennium/Riemann_hypothesis.v"
+          theorem: "infinitely_many_zeros"
+          track: B

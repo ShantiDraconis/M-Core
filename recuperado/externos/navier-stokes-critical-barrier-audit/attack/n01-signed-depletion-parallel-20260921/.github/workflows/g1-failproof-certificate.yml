@@ -1,0 +1,115 @@
+name: G1 fail-proof final certificate
+
+on:
+  pull_request:
+    paths:
+      - 'formal/G1/**'
+      - 'formal/millennium/lean/**'
+      - '.github/workflows/g1-failproof-certificate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  failproof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Resolve Lean dependencies
+        working-directory: formal/millennium/lean
+        run: lake update
+
+      - name: Kernel-check fail-proof dependency chain only
+        working-directory: formal/millennium/lean
+        run: |
+          export LEAN_PATH="../..:../../..:$LEAN_PATH"
+          lake build MillenniumAudit.Core
+          lake env lean -R ../../.. -o ../../lean/CriticalBarrier/G1G4ClosureBlueprint.olean ../../lean/CriticalBarrier/G1G4ClosureBlueprint.lean
+          lake env lean -R ../../.. -o ../../lean/CriticalBarrier/EndpointInterfaces.olean ../../lean/CriticalBarrier/EndpointInterfaces.lean
+          lake env lean -R ../../.. -o MillenniumAudit/CompleteNoSorry.olean MillenniumAudit/CompleteNoSorry.lean
+          lake env lean -R ../../.. -o MillenniumAudit/Millennium/NavierStokes.olean MillenniumAudit/Millennium/NavierStokes.lean
+          lake env lean -R ../../.. -o ../../G1/XiEpsPDE.olean ../../G1/XiEpsPDE.lean
+          lake env lean -R ../../.. -o ../../G1/WeightedLow.olean ../../G1/WeightedLow.lean
+          lake env lean -R ../../.. -o ../../G1/G1_DynamicCriticalGeometry.olean ../../G1/G1_DynamicCriticalGeometry.lean
+          lake env lean -R ../../.. -o ../../G1/AlignmentTransport.olean ../../G1/AlignmentTransport.lean
+          lake env lean -R ../../.. -o ../../G1/DynamicCampanato.olean ../../G1/DynamicCampanato.lean
+          lake env lean -R ../../.. -o ../../G1/FailProofFinal.olean ../../G1/FailProofFinal.lean
+          lake env lean -R ../../.. -o ../../G1/FailProofAllGaps.olean ../../G1/FailProofAllGaps.lean
+
+      - name: Reject executable Lean proof escapes
+        run: |
+          PAT='(:=[[:space:]]*sorry([^[:alnum:]_]|$)|by[[:space:]]+sorry([^[:alnum:]_]|$)|^[[:space:]]*sorry([^[:alnum:]_]|$)|^[[:space:]]*(private[[:space:]]+)?(axiom|constant)[[:space:]]+[[:alnum:]_.'\''-]+[[:space:]]*:)'
+          if grep -RInE "$PAT" \
+              formal/G1/XiEpsPDE.lean \
+              formal/G1/WeightedLow.lean \
+              formal/G1/G1_DynamicCriticalGeometry.lean \
+              formal/G1/AlignmentTransport.lean \
+              formal/G1/DynamicCampanato.lean \
+              formal/G1/FailProofFinal.lean \
+              formal/G1/FailProofAllGaps.lean; then
+            echo "proof escape found"
+            exit 1
+          fi
+
+      - name: Capture kernel axiom footprint
+        working-directory: formal/millennium/lean
+        run: |
+          export LEAN_PATH="../..:../../..:$LEAN_PATH"
+          cat > AxiomCheckFailProof.lean <<'EOF'
+          import formal.G1.FailProofAllGaps
+          #print axioms G1FailProofAllGaps.ALL_EXPOSED_GAPS_FAIL_PROOF
+          #check G1FailProofAllGaps.ALL_EXPOSED_GAPS_FAIL_PROOF
+          EOF
+          lake env lean AxiomCheckFailProof.lean | tee ../../../FAILPROOF_AXIOMS.txt
+          if grep -E 'sorryAx' ../../../FAILPROOF_AXIOMS.txt; then
+            echo "Lean sorryAx detected"
+            exit 1
+          fi
+          echo "Standard Lean/Mathlib axioms, if any, are recorded rather than misclassified as proof escapes."
+
+      - name: Generate fail-proof certificate manifest
+        run: |
+          SOURCE_SHA="${{ github.event.pull_request.head.sha }}"
+          if [ -z "$SOURCE_SHA" ]; then SOURCE_SHA="$GITHUB_SHA"; fi
+          {
+            echo "certificate=G1_FAIL_PROOF_FINAL"
+            echo "repository=$GITHUB_REPOSITORY"
+            echo "sha=$SOURCE_SHA"
+            echo "workflow_sha=$GITHUB_SHA"
+            echo "run_id=$GITHUB_RUN_ID"
+            echo "run_attempt=$GITHUB_RUN_ATTEMPT"
+            echo "theorem=G1FailProofAllGaps.ALL_EXPOSED_GAPS_FAIL_PROOF"
+            echo "lean_version=$(~/.elan/bin/lean --version | head -n1)"
+            echo "status=KERNEL_CERTIFIED_FAIL_PROOF"
+            echo "scope=CURRENT_FORMAL_ARCHITECTURE_ONLY"
+            echo "navier_stokes_global_regularity=NOT_CLAIMED"
+          } > FAILPROOF_CERTIFICATE.txt
+          sha256sum \
+            formal/G1/XiEpsPDE.lean \
+            formal/G1/WeightedLow.lean \
+            formal/G1/G1_DynamicCriticalGeometry.lean \
+            formal/G1/AlignmentTransport.lean \
+            formal/G1/DynamicCampanato.lean \
+            formal/G1/FailProofFinal.lean \
+            formal/G1/FailProofAllGaps.lean \
+            data/ns_failproof_certificate_ledger.csv \
+            FAILPROOF_AXIOMS.txt \
+            > FAILPROOF_SHA256SUMS.txt
+          cat FAILPROOF_CERTIFICATE.txt
+          cat FAILPROOF_SHA256SUMS.txt
+
+      - name: Upload fail-proof certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: g1-fail-proof-final-certificate
+          path: |
+            FAILPROOF_CERTIFICATE.txt
+            FAILPROOF_SHA256SUMS.txt
+            FAILPROOF_AXIOMS.txt

@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/ShantiDraconis/Oral-substrate-br/schemas/bridge.schema.json",
+  "title": "Cross-Repository Bridge Schema",
+  "description": "Schema for mapping concepts between repositories",
+  "type": "object",
+  "required": ["bridge_id", "source_repo", "target_repo", "mappings"],
+  "properties": {
+    "bridge_id": {
+      "type": "string",
+      "pattern": "^bridge\\.[a-z_]+$",
+      "description": "Unique bridge identifier"
+    },
+    "source_repo": {
+      "type": "string",
+      "description": "Source repository identifier"
+    },
+    "target_repo": {
+      "type": "string",
+      "description": "Target repository identifier"
+    },
+    "mapping_type": {
+      "type": "string",
+      "enum": ["functional", "structural", "conceptual", "symbolic"],
+      "description": "Type of mapping relationship"
+    },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "Source concept/item ID"
+          },
+          "to": {
+            "type": "string",
+            "description": "Target concept/item ID"
+          },
+          "relationship": {
+            "type": "string",
+            "enum": [
+              "functional_equivalent",
+              "structural_parallel",
+              "conceptual_overlap",
+              "analogous",
+              "converges_to"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "description": "Explanation of the mapping"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          }
+        },
+        "required": ["from", "to", "relationship", "note"]
+      },
+      "minItems": 1
+    },
+    "methodology": {
+      "type": "string",
+      "description": "How the mapping was established"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Known limitations of this bridge"
+    }
+  }
+}

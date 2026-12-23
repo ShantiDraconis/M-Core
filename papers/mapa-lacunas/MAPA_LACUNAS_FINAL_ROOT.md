@@ -295,3 +295,36 @@ Pelo lema acima, nenhum módulo, certificado ou não, pode conter um elo suficie
 ### Estado de kernel deste mapa
 
 atk-kernel/ATK/MapaLacunas.lean está num PR no M-Core e ainda não foi compilado: o ambiente desta tarefa não conseguiu baixar o toolchain Lean (o proxy recusou o download), e nada foi rodado no Railway. O arquivo não é importado por `ATK.lean` nem por `ATKExtra.lean`, então não afeta o build atual. Para verificar: `cd atk-kernel && lake env lean ATK/MapaLacunas.lean` sobre um build pronto.
+
+## Subelos (22/12, noite): decomposição em partes estritamente mais fracas
+
+Pelo lema `sem_elo_estritamente_mais_fraco`, nenhum elo único fica estritamente mais fraco que `Pᵢ`. O que dá para fazer é decompor `Pᵢ` numa família `(∀ j, Gⱼ) ↔ Pᵢ` em que cada `Gⱼ` é consequência de `Pᵢ` e alguns `Gⱼ` estão provados. Estados por subelo em `registro/SUBELOS_20261222.json`; teoremas em `atk-kernel/ATK/SubelosRH.lean`.
+
+**RH** (todas as equivalências no kernel, 3 axiomas padrão):
+
+| Família | Equivalência | Subelo provado | Fronteira |
+|---|---|---|---|
+| Semiplanos `Z σ₀` | `rh_iff_Z`: RH ↔ ∀ σ₀ > 1/2, Z σ₀ | `Z 1` | σ₀ < 1: OPEN_MATH |
+| Larguras `Largura f` | `rh_iff_largura`: RH ↔ ∀ f < 1/2 | `f = 1/(256·(9+4\|t\|)⁴·(3+3\|t\|))` | `c/log\|t\|`: PROOF_REQUIRED (publicado) |
+| Alturas `RHAte T` | `rh_iff_RHAte` | `T < √3/2` | `T < 14,13`: VERIFICATION_REQUIRED (Arb) |
+| Limiares `E ε` | `rh_iff_E`: RH ↔ ∀ ε > 0, ∃ N, D_N < ε | `ε > 1` | `ε > 0,0471`: VERIFICATION_REQUIRED (Arb, N = 10⁴) |
+| Rota suavizada `SuaveLog C` | suficiente: `rh_de_suaveLog` | — | CONVERGING (·ln N = 0,43 em N = 10⁴) |
+
+**Beal** (`atk-kernel/ATK/SubelosBeal.lean`):
+
+| Família | Equivalência | Subelo provado | Fronteira |
+|---|---|---|---|
+| Triplos `BealFor x y z` | `beal_iff_forall_bealFor` | `d ∣ mdc(x,y,z)`, `d ∈ {3,4,5,7,11,13,17,19}` (`bealFor_mdc`) | fator ≥ 23: PROOF_REQUIRED; `mdc ≤ 2`: OPEN_MATH |
+| Caixas `bealCaixa B` | `beal_iff_caixas` | `B ≤ 10` (`caixa_ate_dez`) | `B` maior: VERIFICATION_REQUIRED (decidível) |
+
+**NS, P vs NP, YM, BSD, Hodge** (`atk-kernel/ATK/SubelosOutros.lean`): a decomposição é pelo objeto quantificado.
+
+| w_i | Equivalência | Subelo provado no kernel | Publicado (PROOF_REQUIRED) | Aberto |
+|---|---|---|---|---|
+| NS | `ns_iff`: ∀ ν, ∀ u₀, NSDado | `u₀ = 0` (`nsDado_zero`) | dado pequeno (Fujita–Kato), axissimétrico sem swirl | dado grande (O3) |
+| P vs NP | `pne_np_iff`: ∃ L ∈ NP, L ∉ P | — | Cook–Levin (fixa L₀ = SAT) | SAT ∉ P |
+| YM | `ym_iff`: ∀ N G, YMGrupo | — | — | todo grupo |
+| BSD | `bsd_iff`: ∀ E, BSDCurva | — | posto analítico ≤ 1 (GZK) | posto ≥ 2 |
+| Hodge | `hodge_iff`: ∀ V p, HodgeGrau | — | p = 1 (Lefschetz), p = dim − 1 | 2 ≤ p ≤ dim − 2 |
+
+P vs NP é existencial: um único candidato `L₀ ∈ NP \ P` basta, e a família em ∀ (tempo `n^k`) só aparece depois de fixar `L₀` NP-completo.

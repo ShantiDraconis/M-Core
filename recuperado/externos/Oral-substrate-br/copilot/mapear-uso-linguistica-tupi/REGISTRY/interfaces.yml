@@ -1,0 +1,59 @@
+# Interface Definitions
+# Defines the data interfaces this repository provides and consumes
+
+version: "1.0.0"
+updated: "2026-02-08"
+
+exports:
+  corpus.oral_pragmatics:
+    version: "0.1.0"
+    description: "Corpus of Brazilian Portuguese oral expressions with pragmatic analysis"
+    format: "markdown + YAML frontmatter"
+    location: "corpus/"
+    schema: "schemas/corpus.schema.json"
+    index: "exports/corpus.index.yml"
+    
+  claims.oral_substrate:
+    version: "0.1.0"
+    description: "Evidence-based claims about linguistic substrates"
+    format: "markdown + YAML frontmatter"
+    location: "analysis/"
+    schema: "schemas/claims.schema.json"
+    index: "exports/claims.index.yml"
+    
+  analysis.tupi_african_pragmatics:
+    version: "0.1.0"
+    description: "Comparative analysis of Tupi and African pragmatic structures"
+    format: "markdown"
+    location: "analysis/"
+    schema: "schemas/analysis.schema.json"
+    
+  bridges.harappan_mapping:
+    version: "0.1.0"
+    description: "Functional mappings to Harappan symbolic systems"
+    format: "YAML"
+    location: "bridges/harappan/"
+    schema: "schemas/bridge.schema.json"
+
+imports:
+  s5.core.registries:
+    version: ">=1.0.0"
+    description: "Core schemas, tags, and validation rules"
+    required: true
+    
+  s5.style.documentation:
+    version: ">=1.0.0"
+    description: "Documentation and citation standards"
+    required: true
+    
+  harappan.symbolic_systems:
+    version: ">=0.1.0"
+    description: "Harappan symbolic function definitions"
+    required: false
+    used_for: "bridge_mappings"
+
+interface_contracts:
+  - All corpus entries must validate against corpus.schema.json
+  - All claims must include evidence_level
+  - All tags must be registered in REGISTRY/tags.yml
+  - All bridge mappings must reference valid source and target

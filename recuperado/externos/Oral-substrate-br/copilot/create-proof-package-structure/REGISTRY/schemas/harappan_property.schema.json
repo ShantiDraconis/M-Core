@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ShantiDraconis/Oral-substrate-br/schemas/harappan_property.schema.json",
+  "title": "Harappan System Property Schema",
+  "description": "Schema para propriedades do sistema de sinais Harappan",
+  "type": "object",
+  "required": ["property_type", "value"],
+  "properties": {
+    "property_type": {
+      "type": "string",
+      "description": "Tipo de propriedade do sistema",
+      "enum": [
+        "inventory_size",
+        "variant_count",
+        "mean_length",
+        "max_length",
+        "min_length",
+        "frequency_distribution",
+        "positional_bias",
+        "entropy",
+        "concentration",
+        "terminalidade",
+        "inicialidade",
+        "ngram_frequency"
+      ]
+    },
+    "value": {
+      "description": "Valor da propriedade (tipo varia conforme property_type)"
+    },
+    "unit": {
+      "type": "string",
+      "description": "Unidade de medida, se aplicável"
+    },
+    "corpus": {
+      "type": "string",
+      "description": "Corpus usado para calcular a propriedade"
+    },
+    "method": {
+      "type": "string",
+      "description": "Método de cálculo"
+    },
+    "confidence": {
+      "type": "number",
+      "description": "Nível de confiança (0-1)",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "property_type": {
+            "enum": ["inventory_size", "variant_count"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "property_type": {
+            "enum": ["mean_length", "entropy", "concentration", "terminalidade", "inicialidade"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "property_type": {
+            "const": "frequency_distribution"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "object",
+            "description": "Distribuição de frequências",
+            "additionalProperties": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
