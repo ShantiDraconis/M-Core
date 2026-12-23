@@ -1,0 +1,15 @@
+{
+  "validation": "EXECUTED_EXACT_RATIONAL_TESTS",
+  "checks": 11000,
+  "failures": 0,
+  "python": "from fractions import Fraction as F\nfrom math import prod\ncount=0\nfor b in range(2,12):\n for c in range(1,b):\n  d=F(1)\n  for n in range(100):\n   assert d==prod(F(b-j,n+b-j) for j in range(1,c+1)); count+=1\n   nxt=d*(1-F(c,n+b)); assert 1-nxt/d==F(c,n+b); count+=1\n   d=nxt\nprint('PASS',count)",
+  "stdout": "PASS 11000",
+  "analytic": {
+    "criterion": "For positive decreasing D, D_inf=0 iff sum alpha diverges",
+    "hierarchy": "alpha_n=c/[n log n ... log^(k-1)n (log^k n)^p] eventually: integral substitution y=log^k x gives integral c y^-p dy; divergence iff p<=1. At p=1, sum alpha=c log^(k+1)N+constant+o(1) by integral comparison for eventually decreasing summand; sum alpha^2 finite, hence D_N~C/(log^k N)^c with C>0.",
+    "status": "ANALYTIC_NOT_KERNEL_CHECKED"
+  },
+  "lean_available": false,
+  "lake_available": false,
+  "terminal_certified": false
+}
