@@ -4532,9 +4532,21 @@
         "novo": true
       },
       {
+        "nome": "FINAL_ROOT.FronteiraDN.ordem_potencia_nula",
+        "tipo": "theorem",
+        "linha": 163,
+        "doc": "**Ordem de potência do `D_N` concreto é nula**: não existe `λ > 0` com `D_{2N} ≤ 2^{−λ} D_N` a partir de algum `N₀` (equivalente a `log(D_N/D_{2N})/log 2 ≥ λ`). O primeiro parâmetro `p` da hierarquia `D ≍ N^{−p} (log N)^{−q} ⋯` é zero no sentido do `liminf`; sem hipótese, por `contracao_impossivel_incondicional`.",
+        "alvo": null,
+        "alvo_arquivo": null,
+        "alvo_linha": null,
+        "alvo_assinatura": "theorem ordem_potencia_nula : ¬ ∃ lam : ℝ, 0 < lam ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, ATK.Conditional.Riemann.DN (2 * N) ≤ (2 : ℝ) ^ (-lam) * ATK.Conditional.Riemann.DN N",
+        "link": null,
+        "novo": true
+      },
+      {
         "nome": "FINAL_ROOT.FronteiraDN.iteracao_quadrado",
         "tipo": "alias",
-        "linha": 162,
+        "linha": 174,
         "doc": "`D_{N²} ≤ q D_N` para `N ≥ N₀` dá `D_{M^(2^k)} ≤ q^k D_M`.",
         "alvo": "ATK.ContracaoMultiescala.iter_quadrado",
         "alvo_arquivo": "atk-kernel/ATK/ContracaoMultiescala.lean",
@@ -4546,7 +4558,7 @@
       {
         "nome": "FINAL_ROOT.FronteiraDN.tende_zero_de_quadrado",
         "tipo": "alias",
-        "linha": 163,
+        "linha": 175,
         "doc": null,
         "alvo": "ATK.ContracaoMultiescala.tendsto_zero_de_quadrado",
         "alvo_arquivo": "atk-kernel/ATK/ContracaoMultiescala.lean",
@@ -4558,7 +4570,7 @@
       {
         "nome": "FINAL_ROOT.FronteiraDN.rh_de_contracao_quadrado",
         "tipo": "alias",
-        "linha": 165,
+        "linha": 177,
         "doc": "`0 ≤ q < 1` e `D_{N²} ≤ q D_N` a partir de `N₀` ⇒ RH.",
         "alvo": "ATK.ContracaoMultiescala.riemann_de_contracao_quadrado",
         "alvo_arquivo": "atk-kernel/ATK/ContracaoMultiescala.lean",
@@ -4570,7 +4582,7 @@
       {
         "nome": "FINAL_ROOT.FronteiraDN.quadrado_exige_meio",
         "tipo": "alias",
-        "linha": 167,
+        "linha": 179,
         "doc": "Com um piso `D_N ≥ c/log(N+2)`, toda contração por quadrado tem `q ≥ 1/2`.",
         "alvo": "ATK.ContracaoMultiescala.quadrado_exige_meio",
         "alvo_arquivo": "atk-kernel/ATK/ContracaoMultiescala.lean",
@@ -4582,7 +4594,7 @@
       {
         "nome": "FINAL_ROOT.FronteiraDN.rh_de_inf_zero",
         "tipo": "alias",
-        "linha": 171,
+        "linha": 183,
         "doc": null,
         "alvo": "ATK.BaezDuarteBridge.riemann_of_iInf_zero",
         "alvo_arquivo": "atk-kernel/ATK/BaezDuarteBridge.lean",
@@ -4594,7 +4606,7 @@
       {
         "nome": "FINAL_ROOT.FronteiraDN.rh_de_cota_log",
         "tipo": "alias",
-        "linha": 172,
+        "linha": 184,
         "doc": null,
         "alvo": "ATK.BaezDuarteBridge.riemann_of_uniformLogBound",
         "alvo_arquivo": "atk-kernel/ATK/BaezDuarteBridge.lean",
@@ -4606,7 +4618,7 @@
       {
         "nome": "FINAL_ROOT.FronteiraDN.rh_de_perda_relativa_ilimitada",
         "tipo": "alias",
-        "linha": 173,
+        "linha": 185,
         "doc": null,
         "alvo": "ATK.BaezDuarteBridge.riemann_of_unbounded_relative_loss",
         "alvo_arquivo": "atk-kernel/ATK/BaezDuarteBridge.lean",
@@ -4618,7 +4630,7 @@
       {
         "nome": "FINAL_ROOT.FronteiraDN.rh_de_contracao",
         "tipo": "alias",
-        "linha": 174,
+        "linha": 186,
         "doc": null,
         "alvo": "ATK.ContracaoDN.riemann_de_contracao",
         "alvo_arquivo": "atk-kernel/ATK/ContracaoDN.lean",
@@ -4630,7 +4642,7 @@
       {
         "nome": "FINAL_ROOT.FronteiraDN.tende_zero_iff_D_infinito",
         "tipo": "alias",
-        "linha": 175,
+        "linha": 187,
         "doc": null,
         "alvo": "ATK.DInfinito.dInf_eq_zero_iff",
         "alvo_arquivo": "atk-kernel/ATK/DInfinito.lean",
@@ -4642,7 +4654,7 @@
       {
         "nome": "FINAL_ROOT.FronteiraDN.rh_de_D_infinito",
         "tipo": "alias",
-        "linha": 176,
+        "linha": 188,
         "doc": null,
         "alvo": "ATK.DInfinito.rh_of_dInf_eq_zero",
         "alvo_arquivo": "atk-kernel/ATK/DInfinito.lean",
@@ -4679,6 +4691,7 @@
       "FINAL_ROOT.FronteiraDN.amostra_finita_nao_decide",
       "FINAL_ROOT.FronteiraDN.sem_lei_de_potencia",
       "FINAL_ROOT.FronteiraDN.sem_expansao_em_potencias",
+      "FINAL_ROOT.FronteiraDN.ordem_potencia_nula",
       "FINAL_ROOT.FronteiraDN.rh_de_contracao_quadrado",
       "FINAL_ROOT.FronteiraDN.quadrado_exige_meio",
       "FINAL_ROOT.FronteiraDN.rh_de_inf_zero",
@@ -5126,6 +5139,102 @@
       "generalizacao": "∞_a/∞_b = t^(a−b): a < b → 0⁺ (D_0 = 1); a = b → 1 (D_1); a > b → ∞ (D_∞)",
       "derivada": "na extensão em degraus D'(x) = 0 fora dos inteiros: a derivada não carrega informação; ela está nos saltos D_N − D_{N+1} = u_N²/s_N. x' → 0 também não determina o destino (x = √t: x → ∞ e x' → 0).",
       "conclusao": "das 11 formas, 6 dão equações falsas (limite D_0 = 1 ou D_1 = 0,8582…) e 5 levam ao destino ∞ e reproduzem a obrigação aberta D_∞ = 0; nenhuma substituição de zeros e infinitos determina D_∞."
+    },
+    "parametros_de_ordem": {
+      "modelo": "D ≍ N^(−p) (log N)^(−q); Λ_n = log(D_n/D_{n+1}) / log((n+1)/n); telescopia exata log(D_1/D_N) = ∑ Λ_n log((n+1)/n)",
+      "p": {
+        "valor": "0 (liminf)",
+        "kernel": "FINAL_ROOT.FronteiraDN.ordem_potencia_nula: não existe λ > 0 com D_{2N} ≤ 2^(−λ) D_N a partir de N₀ (sem hipótese)",
+        "dados_ordem_diadica": [
+          {
+            "N": 2,
+            "log2_D_N_sobre_D_2N": "2.1545"
+          },
+          {
+            "N": 5,
+            "log2_D_N_sobre_D_2N": "0.60281"
+          },
+          {
+            "N": 10,
+            "log2_D_N_sobre_D_2N": "0.52648"
+          },
+          {
+            "N": 25,
+            "log2_D_N_sobre_D_2N": "0.38693"
+          },
+          {
+            "N": 50,
+            "log2_D_N_sobre_D_2N": "0.22023"
+          },
+          {
+            "N": 100,
+            "log2_D_N_sobre_D_2N": "0.19175"
+          },
+          {
+            "N": 200,
+            "log2_D_N_sobre_D_2N": "0.21085"
+          },
+          {
+            "N": 375,
+            "log2_D_N_sobre_D_2N": "0.21341"
+          },
+          {
+            "N": 750,
+            "log2_D_N_sobre_D_2N": "0.10732"
+          }
+        ],
+        "media_Lambda_n": {
+          "de": 750,
+          "ate": 1499,
+          "valor": "0.11079"
+        }
+      },
+      "q": {
+        "valor": "desconhecido: q > 0 eventual ⇒ D_N → 0 ⇒ RH (riemann_de_contracao_quadrado); q ≤ 1 sob o piso de Burnol (quadrado_exige_meio); sob RH, D_N ~ (2 + γ − ln 4π)/ln N dá q = 1",
+        "dados_ordem_quadrado": [
+          {
+            "N": 5,
+            "log2_D_N_sobre_D_N2": "1.2179"
+          },
+          {
+            "N": 10,
+            "log2_D_N_sobre_D_N2": "1.2223"
+          },
+          {
+            "N": 15,
+            "log2_D_N_sobre_D_N2": "1.1207"
+          },
+          {
+            "N": 20,
+            "log2_D_N_sobre_D_N2": "1.0984"
+          },
+          {
+            "N": 25,
+            "log2_D_N_sobre_D_N2": "1.1404"
+          },
+          {
+            "N": 30,
+            "log2_D_N_sobre_D_N2": "1.1257"
+          },
+          {
+            "N": 35,
+            "log2_D_N_sobre_D_N2": "1.0562"
+          },
+          {
+            "N": 38,
+            "log2_D_N_sobre_D_N2": "1.0522"
+          }
+        ],
+        "faixa_N_ge_10": [
+          "1.0335",
+          "1.2223"
+        ]
+      },
+      "fonte_externa": {
+        "commit": "8616aa66de6394d3aa04ced066d43a06010ea61a",
+        "arquivo": "atk-kernel/FINAL_ROOT/dependencies/classical-logarithmic-order.md",
+        "estado": "branch fora do main; 7 linhas de análise correta; aqui o parâmetro p do D_N concreto fica determinado pelo kernel"
+      }
     },
     "escala_quadrado": {
       "kernel": "ATK.ContracaoMultiescala (riemann_de_contracao_quadrado, quadrado_exige_meio)",

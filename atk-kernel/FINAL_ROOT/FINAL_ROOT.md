@@ -114,6 +114,7 @@ Módulo [`FronteiraDN.lean`](FronteiraDN.lean) (alvo `FINAL_ROOT_DN`). Normaliza
 | `contracao_impossivel_incondicional` | `ATK.ZeroClasses.BDSemPotencia.contracao_impossivel_incond` ([BDSemPotencia.lean:77](https://github.com/ShantiDraconis/M-Core/blob/c8e5cc1ddc5d94fc86a87b99982a50393f768f33/atk-kernel/ATK/ZeroClasses/BDSemPotencia.lean#L77)) | `theorem contracao_impossivel_incond : ¬ ∃ q : ℝ, 0 ≤ q ∧ q < 1 ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, DN (2 * N) ≤ q * DN N` |
 | `sem_lei_de_potencia` | `ATK.ZeroClasses.BDSemPotencia.DN_sem_potencia` ([BDSemPotencia.lean:61](https://github.com/ShantiDraconis/M-Core/blob/c8e5cc1ddc5d94fc86a87b99982a50393f768f33/atk-kernel/ATK/ZeroClasses/BDSemPotencia.lean#L61)) | `theorem DN_sem_potencia {δ : ℝ} (hδ : 0 < δ) : ¬ ∃ K : ℝ, ∀ N : ℕ, 1 ≤ N → DN N ≤ K * (N : ℝ) ^ (-δ)` |
 | `sem_expansao_em_potencias` | `(novo)` | `theorem sem_expansao_em_potencias (C : ℝ) : ¬ ∀ N : ℕ, 1 ≤ N → ATK.Conditional.Riemann.DN N ≤ C / (N : ℝ)` |
+| `ordem_potencia_nula` | `(novo)` | `theorem ordem_potencia_nula : ¬ ∃ lam : ℝ, 0 < lam ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, ATK.Conditional.Riemann.DN (2 * N) ≤ (2 : ℝ) ^ (-lam) * ATK.Conditional.Riemann.DN N` |
 | `iteracao_quadrado` | `ATK.ContracaoMultiescala.iter_quadrado` ([ContracaoMultiescala.lean:32](https://github.com/ShantiDraconis/M-Core/blob/61381e0cc2bd6e98937149f9592f544f6a17bbde/atk-kernel/ATK/ContracaoMultiescala.lean#L32)) | `theorem iter_quadrado {D : ℕ → ℝ} {q : ℝ} {N₀ : ℕ} (hc : ∀ N ≥ N₀, D (N ^ 2) ≤ q * D N) (hq0 : 0 ≤ q) {M : ℕ} (hM : N₀ ≤ M) (k : ℕ) : D (M ^ (2 ^ k)) ≤ q ^ k * D M` |
 | `tende_zero_de_quadrado` | `ATK.ContracaoMultiescala.tendsto_zero_de_quadrado` ([ContracaoMultiescala.lean:44](https://github.com/ShantiDraconis/M-Core/blob/61381e0cc2bd6e98937149f9592f544f6a17bbde/atk-kernel/ATK/ContracaoMultiescala.lean#L44)) | `theorem tendsto_zero_de_quadrado {D : ℕ → ℝ} (hD : Antitone D) (h0 : ∀ n, 0 ≤ D n) {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) {N₀ : ℕ} (hc : ∀ N ≥ N₀, D (N ^ 2) ≤ q * D N) : Tendsto D atTop (𝓝 0)` |
 | `rh_de_contracao_quadrado` | `ATK.ContracaoMultiescala.riemann_de_contracao_quadrado` ([ContracaoMultiescala.lean:58](https://github.com/ShantiDraconis/M-Core/blob/61381e0cc2bd6e98937149f9592f544f6a17bbde/atk-kernel/ATK/ContracaoMultiescala.lean#L58)) | `theorem riemann_de_contracao_quadrado {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) {N₀ : ℕ} (hc : ∀ N ≥ N₀, DN (N ^ 2) ≤ q * DN N) : RiemannHypothesis` |
@@ -193,6 +194,14 @@ Proposta: D(x) = c₀ + c₁/x + c₂/x² + … e o sistema lim[D(t²) − t²D'
 - R_r(t) = D_{⌊t^r⌋} → D_∞ e 0 ≤ R_8 ≤ R_4 ≤ R_2 ≤ R_1 ≤ 1 (t ≥ 1): corretos; a soma telescópica entre escalas = D_{⌊t⌋} − D_∞ exige t > 1 (com t = 1 todos os termos são D_1 e a soma é 0)
 - ∑ α_k = +∞ ⇒ D_∞ = 0 é a captura divergente já no kernel; a forma uniforme D_{N²} ≤ q·D_N está em ATK.ContracaoMultiescala (q < 1 ⇒ RH; piso log ⇒ q ≥ 1/2) e continua aberta
 - não há módulo ou arquivo ClosureCalculus no repositório M-Core (busca por nome e por texto)
+
+### Parâmetros de ordem do resíduo concreto
+
+Modelo D ≍ N^(−p) (log N)^(−q); Λ_n = log(D_n/D_{n+1}) / log((n+1)/n); telescopia exata log(D_1/D_N) = ∑ Λ_n log((n+1)/n).
+
+- **p = 0 (liminf)**: FINAL_ROOT.FronteiraDN.ordem_potencia_nula: não existe λ > 0 com D_{2N} ≤ 2^(−λ) D_N a partir de N₀ (sem hipótese). Dados log₂(D_N/D_2N): N=2: 2.1545, N=5: 0.60281, N=10: 0.52648, N=25: 0.38693, N=50: 0.22023, N=100: 0.19175, N=200: 0.21085, N=375: 0.21341, N=750: 0.10732; média de Λ_n em [750, 1499] = 0.11079.
+- **q**: desconhecido: q > 0 eventual ⇒ D_N → 0 ⇒ RH (riemann_de_contracao_quadrado); q ≤ 1 sob o piso de Burnol (quadrado_exige_meio); sob RH, D_N ~ (2 + γ − ln 4π)/ln N dá q = 1. Dados log₂(D_N/D_N²): N=5: 1.2179, N=10: 1.2223, N=15: 1.1207, N=20: 1.0984, N=25: 1.1404, N=30: 1.1257, N=35: 1.0562, N=38: 1.0522 (faixa N ≥ 10: 1.0335 a 1.2223).
+- Fonte externa: `atk-kernel/FINAL_ROOT/dependencies/classical-logarithmic-order.md` @ 8616aa66de — branch fora do main; 7 linhas de análise correta; aqui o parâmetro p do D_N concreto fica determinado pelo kernel.
 
 ### Destinos dos limites com zeros e infinitos parametrizados
 

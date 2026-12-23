@@ -745,6 +745,21 @@ def fronteira_dn(idx: dict) -> dict:
         "generalizacao": "∞_a/∞_b = t^(a−b): a < b → 0⁺ (D_0 = 1); a = b → 1 (D_1); a > b → ∞ (D_∞)",
         "derivada": "na extensão em degraus D'(x) = 0 fora dos inteiros: a derivada não carrega informação; ela está nos saltos D_N − D_{N+1} = u_N²/s_N. x' → 0 também não determina o destino (x = √t: x → ∞ e x' → 0).",
         "conclusao": f"das {len(destinos)} formas, {sum(1 for x in destinos if x['indice_limite'] != '∞')} dão equações falsas (limite D_0 = 1 ou D_1 = 0,8582…) e {sum(1 for x in destinos if x['indice_limite'] == '∞')} levam ao destino ∞ e reproduzem a obrigação aberta D_∞ = 0; nenhuma substituição de zeros e infinitos determina D_∞."}
+    # parâmetros de ordem da hierarquia D ≍ N^(−p) (log N)^(−q): p pela escala diádica, q pela do quadrado
+    lam2 = [(n, mpmath.log(D[n] / D[2 * n]) / mpmath.log(2)) for n in (2, 5, 10, 25, 50, 100, 200, 375, nmax // 2) if 2 * n in D]
+    qN = [(n, mpmath.log(D[n] / D[n * n]) / mpmath.log(2)) for n in range(5, int(mpmath.floor(mpmath.sqrt(nmax))) + 1)]
+    lamn = [mpmath.log(D[n] / D[n + 1]) / mpmath.log(mpmath.mpf(n + 1) / n) for n in range(1, nmax)]
+    meio = nmax // 2
+    out["parametros_de_ordem"] = {
+        "modelo": "D ≍ N^(−p) (log N)^(−q); Λ_n = log(D_n/D_{n+1}) / log((n+1)/n); telescopia exata log(D_1/D_N) = ∑ Λ_n log((n+1)/n)",
+        "p": {"valor": "0 (liminf)", "kernel": "FINAL_ROOT.FronteiraDN.ordem_potencia_nula: não existe λ > 0 com D_{2N} ≤ 2^(−λ) D_N a partir de N₀ (sem hipótese)",
+              "dados_ordem_diadica": [{"N": n, "log2_D_N_sobre_D_2N": f(v, 5)} for n, v in lam2],
+              "media_Lambda_n": {"de": meio, "ate": nmax - 1, "valor": f(sum(lamn[meio - 1:]) / len(lamn[meio - 1:]), 5)}},
+        "q": {"valor": "desconhecido: q > 0 eventual ⇒ D_N → 0 ⇒ RH (riemann_de_contracao_quadrado); q ≤ 1 sob o piso de Burnol (quadrado_exige_meio); sob RH, D_N ~ (2 + γ − ln 4π)/ln N dá q = 1",
+              "dados_ordem_quadrado": [{"N": n, "log2_D_N_sobre_D_N2": f(v, 5)} for n, v in qN if n in (5, 10, 15, 20, 25, 30, 35, qN[-1][0])],
+              "faixa_N_ge_10": [f(min(v for n, v in qN if n >= 10), 5), f(max(v for n, v in qN if n >= 10), 5)]},
+        "fonte_externa": {"commit": "8616aa66de6394d3aa04ced066d43a06010ea61a", "arquivo": "atk-kernel/FINAL_ROOT/dependencies/classical-logarithmic-order.md",
+                          "estado": "branch fora do main; 7 linhas de análise correta; aqui o parâmetro p do D_N concreto fica determinado pelo kernel"}}
     # escala do quadrado: D_{N²}/D_N nos dados e cadeias t, t², t⁴, …
     quad = [(n, D[n * n] / D[n]) for n in range(2, int(mpmath.floor(mpmath.sqrt(nmax))) + 1)]
     q10 = [r for n, r in quad if n >= 10]
@@ -1585,6 +1600,17 @@ def tex_dn(M: dict) -> str:
         L += [r"\bottomrule\end{longtable}}", "",
               tx(f"Minorante harmônica por passo ({mh['hipotese']}): vale em {mh['vale_em']} de {mh['de']} passos; primeira falha em n = {mh['primeira_falha_n']}. "
                  f"Minorante diádica: (k+2)β_k entre {md['minimo']} e {md['maximo']} para k ≤ {md['k_ate']}; {md['leitura']}."), ""]
+    po = dn.get("parametros_de_ordem")
+    if po:
+        L += [r"\subsection*{Parâmetros de ordem do resíduo concreto}", tx(f"Modelo {po['modelo']}."), "", r"\begin{itemize}\setlength{\itemsep}{1pt}",
+              r"\item $p$ = " + tx(po["p"]["valor"]) + ": " + txb(po["p"]["kernel"]) + ". Dados: " +
+              tx(", ".join(f"N={r['N']}: {r['log2_D_N_sobre_D_2N']}" for r in po["p"]["dados_ordem_diadica"])) +
+              tx(f"; média de Λ_n em [{po['p']['media_Lambda_n']['de']}, {po['p']['media_Lambda_n']['ate']}] = {po['p']['media_Lambda_n']['valor']}."),
+              r"\item $q$: " + tx(po["q"]["valor"]) + ". Dados log₂(D_N/D_{N²}): " +
+              tx(", ".join(f"N={r['N']}: {r['log2_D_N_sobre_D_N2']}" for r in po["q"]["dados_ordem_quadrado"])) +
+              tx(f" (faixa para N ≥ 10: {po['q']['faixa_N_ge_10'][0]} a {po['q']['faixa_N_ge_10'][1]})."),
+              r"\item Fonte externa: " + tt(po["fonte_externa"]["arquivo"]) + " @ " + href(f"{GITHUB}/commit/{po['fonte_externa']['commit']}", short(po["fonte_externa"]["commit"])) + " — " + tx(po["fonte_externa"]["estado"]) + ".",
+              r"\end{itemize}", ""]
     dl = dn.get("destinos_dos_limites")
     if dl:
         L += [r"\subsection*{Destinos dos limites com zeros e infinitos parametrizados}",
@@ -2132,6 +2158,14 @@ def gen_md(M: dict) -> str:
         L += ["", f"- Ajuste potências: c₀ = {a['c0']}, c₁ = {a['c1']}, c₂ = {a['c2']} (erro máx. {a['erro_max']}); ajuste log: a = {b['a']}, b = {b['b']} (erro máx. {b['erro_max']}).",
               f"- Extrapolação [200, 800] → N = {nm.get('N_max')}: real {e['real']}, potências {e['potencias']}, log {e['log']}. {tp['leitura_numerica']}"]
         L += [f"- {x}" for x in tp["sistema_bilateral"]] + [f"- {tp[k]}" for k in ("algebra_de_zeros_e_infinitos", "lhopital_de_potencias", "residuo_reindexado", "rota_multiescala", "closure_calculus")]
+    po = dn.get("parametros_de_ordem")
+    if po:
+        L += ["", "### Parâmetros de ordem do resíduo concreto", "", f"Modelo {po['modelo']}.", "",
+              f"- **p = {po['p']['valor']}**: {po['p']['kernel']}. Dados log₂(D_N/D_2N): " + ", ".join(f"N={r['N']}: {r['log2_D_N_sobre_D_2N']}" for r in po["p"]["dados_ordem_diadica"])
+              + f"; média de Λ_n em [{po['p']['media_Lambda_n']['de']}, {po['p']['media_Lambda_n']['ate']}] = {po['p']['media_Lambda_n']['valor']}.",
+              f"- **q**: {po['q']['valor']}. Dados log₂(D_N/D_N²): " + ", ".join(f"N={r['N']}: {r['log2_D_N_sobre_D_N2']}" for r in po["q"]["dados_ordem_quadrado"])
+              + f" (faixa N ≥ 10: {po['q']['faixa_N_ge_10'][0]} a {po['q']['faixa_N_ge_10'][1]}).",
+              f"- Fonte externa: `{po['fonte_externa']['arquivo']}` @ {po['fonte_externa']['commit'][:10]} — {po['fonte_externa']['estado']}."]
     dl = dn.get("destinos_dos_limites")
     if dl:
         L += ["", "### Destinos dos limites com zeros e infinitos parametrizados", "",

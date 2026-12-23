@@ -156,6 +156,18 @@ theorem sem_expansao_em_potencias (C : ℝ) :
   calc ATK.Conditional.Riemann.DN N ≤ C / (N : ℝ) := h N hN
     _ = C * (N : ℝ)⁻¹ := div_eq_mul_inv C (N : ℝ)
 
+/-- **Ordem de potência do `D_N` concreto é nula**: não existe `λ > 0` com
+`D_{2N} ≤ 2^{−λ} D_N` a partir de algum `N₀` (equivalente a `log(D_N/D_{2N})/log 2 ≥ λ`).
+O primeiro parâmetro `p` da hierarquia `D ≍ N^{−p} (log N)^{−q} ⋯` é zero no sentido do `liminf`;
+sem hipótese, por `contracao_impossivel_incondicional`. -/
+theorem ordem_potencia_nula :
+    ¬ ∃ lam : ℝ, 0 < lam ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀,
+      ATK.Conditional.Riemann.DN (2 * N) ≤ (2 : ℝ) ^ (-lam) * ATK.Conditional.Riemann.DN N := by
+  rintro ⟨lam, hlam, N₀, h⟩
+  exact ATK.ZeroClasses.BDSemPotencia.contracao_impossivel_incond
+    ⟨(2 : ℝ) ^ (-lam), Real.rpow_nonneg (by norm_num) _,
+      Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by linarith), N₀, h⟩
+
 /-! ## Escala do quadrado `N ↦ N²` (janela aberta `1/2 ≤ q < 1`) -/
 
 /-- `D_{N²} ≤ q D_N` para `N ≥ N₀` dá `D_{M^(2^k)} ≤ q^k D_M`. -/
@@ -199,6 +211,7 @@ end FINAL_ROOT.FronteiraDN
 #print axioms FINAL_ROOT.FronteiraDN.amostra_finita_nao_decide
 #print axioms FINAL_ROOT.FronteiraDN.sem_lei_de_potencia
 #print axioms FINAL_ROOT.FronteiraDN.sem_expansao_em_potencias
+#print axioms FINAL_ROOT.FronteiraDN.ordem_potencia_nula
 #print axioms FINAL_ROOT.FronteiraDN.rh_de_contracao_quadrado
 #print axioms FINAL_ROOT.FronteiraDN.quadrado_exige_meio
 #print axioms FINAL_ROOT.FronteiraDN.rh_de_inf_zero

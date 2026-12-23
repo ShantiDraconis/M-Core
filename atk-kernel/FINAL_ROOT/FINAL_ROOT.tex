@@ -353,6 +353,7 @@ Módulo \texttt{FINAL\_\allowbreak{}ROOT.\allowbreak{}Fronteira\allowbreak{}DN} 
 \texttt{contracao\_\allowbreak{}impossivel\_\allowbreak{}incondicional} & \texttt{ATK.\allowbreak{}Zero\allowbreak{}Classes.\allowbreak{}BDSem\allowbreak{}Potencia.\allowbreak{}contracao\_\allowbreak{}impossivel\_\allowbreak{}incond} \href{https://github.com/ShantiDraconis/M-Core/blob/c8e5cc1ddc5d94fc86a87b99982a50393f768f33/atk-kernel/ATK/ZeroClasses/BDSemPotencia.lean\#L77}{BDSemPotencia.lean:77} & \texttt{theorem contracao\_\allowbreak{}impossivel\_\allowbreak{}incond : ¬ ∃ q : ℝ, 0 ≤ q ∧ q < 1 ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, DN (2 * N) ≤ q * DN N} \\
 \texttt{sem\_\allowbreak{}lei\_\allowbreak{}de\_\allowbreak{}potencia} & \texttt{ATK.\allowbreak{}Zero\allowbreak{}Classes.\allowbreak{}BDSem\allowbreak{}Potencia.\allowbreak{}DN\_\allowbreak{}sem\_\allowbreak{}potencia} \href{https://github.com/ShantiDraconis/M-Core/blob/c8e5cc1ddc5d94fc86a87b99982a50393f768f33/atk-kernel/ATK/ZeroClasses/BDSemPotencia.lean\#L61}{BDSemPotencia.lean:61} & \texttt{theorem DN\_\allowbreak{}sem\_\allowbreak{}potencia \{δ : ℝ\} (hδ : 0 < δ) : ¬ ∃ K : ℝ, ∀ N : ℕ, 1 ≤ N → DN N ≤ K * (N : ℝ) \textasciicircum{} (-δ)} \\
 \texttt{sem\_\allowbreak{}expansao\_\allowbreak{}em\_\allowbreak{}potencias} & \texttt{(novo)}  & \texttt{theorem sem\_\allowbreak{}expansao\_\allowbreak{}em\_\allowbreak{}potencias (C : ℝ) : ¬ ∀ N : ℕ, 1 ≤ N → ATK.\allowbreak{}Conditional.\allowbreak{}Riemann.\allowbreak{}DN N ≤ C / (N : ℝ)} \\
+\texttt{ordem\_\allowbreak{}potencia\_\allowbreak{}nula} & \texttt{(novo)}  & \texttt{theorem ordem\_\allowbreak{}potencia\_\allowbreak{}nula : ¬ ∃ lam : ℝ, 0 < lam ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, ATK.\allowbreak{}Conditional.\allowbreak{}Riemann.\allowbreak{}DN (2 * N) ≤ (2 : ℝ) \textasciicircum{} (-lam) * ATK.\allowbreak{}Conditional.\allowbreak{}Riemann.\allowbreak{}DN N} \\
 \texttt{iteracao\_\allowbreak{}quadrado} & \texttt{ATK.\allowbreak{}Contracao\allowbreak{}Multiescala.\allowbreak{}iter\_\allowbreak{}quadrado} \href{https://github.com/ShantiDraconis/M-Core/blob/61381e0cc2bd6e98937149f9592f544f6a17bbde/atk-kernel/ATK/ContracaoMultiescala.lean\#L32}{ContracaoMultiescala.lean:32} & \texttt{theorem iter\_\allowbreak{}quadrado \{D : ℕ → ℝ\} \{q : ℝ\} \{N₀ : ℕ\} (hc : ∀ N ≥ N₀, D (N \textasciicircum{} 2) ≤ q * D N) (hq0 : 0 ≤ q) \{M : ℕ\} (h\allowbreak{}M : N₀ ≤ M) (k : ℕ) : D (M \textasciicircum{} (2 \textasciicircum{} k)) ≤ q \textasciicircum{} k * D M} \\
 \texttt{tende\_\allowbreak{}zero\_\allowbreak{}de\_\allowbreak{}quadrado} & \texttt{ATK.\allowbreak{}Contracao\allowbreak{}Multiescala.\allowbreak{}tendsto\_\allowbreak{}zero\_\allowbreak{}de\_\allowbreak{}quadrado} \href{https://github.com/ShantiDraconis/M-Core/blob/61381e0cc2bd6e98937149f9592f544f6a17bbde/atk-kernel/ATK/ContracaoMultiescala.lean\#L44}{ContracaoMultiescala.lean:44} & \texttt{theorem tendsto\_\allowbreak{}zero\_\allowbreak{}de\_\allowbreak{}quadrado \{D : ℕ → ℝ\} (h\allowbreak{}D : Antitone D) (h0 : ∀ n, 0 ≤ D n) \{q : ℝ\} (hq0 : 0 ≤ q) (hq1 : q < 1) \{N₀ : ℕ\} (hc : ∀ N ≥ N₀, D (N \textasciicircum{} 2) ≤ q * D N) : Tendsto D at\allowbreak{}Top (𝓝 0)} \\
 \texttt{rh\_\allowbreak{}de\_\allowbreak{}contracao\_\allowbreak{}quadrado} & \texttt{ATK.\allowbreak{}Contracao\allowbreak{}Multiescala.\allowbreak{}riemann\_\allowbreak{}de\_\allowbreak{}contracao\_\allowbreak{}quadrado} \href{https://github.com/ShantiDraconis/M-Core/blob/61381e0cc2bd6e98937149f9592f544f6a17bbde/atk-kernel/ATK/ContracaoMultiescala.lean\#L58}{ContracaoMultiescala.lean:58} & \texttt{theorem riemann\_\allowbreak{}de\_\allowbreak{}contracao\_\allowbreak{}quadrado \{q : ℝ\} (hq0 : 0 ≤ q) (hq1 : q < 1) \{N₀ : ℕ\} (hc : ∀ N ≥ N₀, DN (N \textasciicircum{} 2) ≤ q * DN N) : Riemann\allowbreak{}Hypothesis} \\
@@ -412,6 +413,15 @@ Gerados por atk-kernel/numerics/run\_dn.py (nb\_gram.residuals; Decimal, 45 díg
 \bottomrule\end{longtable}}
 
 Minorante harmônica por passo (1/(n+2) ≤ 1 − D\_\{n+1\}/D\_n para todo n (from\_minorant com a\_n = 1/(n+2))): vale em 35 de 1500 passos; primeira falha em n = 0. Minorante diádica: (k+2)β\_k entre 1.0289503 e 2.5160853 para k ≤ 9; compatível com β\_k ≥ c/(k+2), c≈1, nos dados finitos; com c = 1 equivale a D\_\{2\textasciicircum{}m\} ≤ D\_1/(m+1), a forma diádica da cota logarítmica O1 (aberta).
+
+\subsection*{Parâmetros de ordem do resíduo concreto}
+Modelo D ≍ N\textasciicircum{}(−p) (log N)\textasciicircum{}(−q); Λ\_n = log(D\_n/D\_\{n+1\}) / log((n+1)/n); telescopia exata log(D\_1/D\_N) = ∑ Λ\_n log((n+1)/n).
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $p$ = 0 (liminf): FINAL\_\allowbreak{}ROOT.\allowbreak{}FronteiraDN.\allowbreak{}ordem\_\allowbreak{}potencia\_\allowbreak{}nula: não existe λ > 0 com D\_\allowbreak{}\{2N\} ≤ 2\textasciicircum{}(−λ) D\_\allowbreak{}N a partir de N₀ (sem hipótese). Dados: N=2: 2.1545, N=5: 0.60281, N=10: 0.52648, N=25: 0.38693, N=50: 0.22023, N=100: 0.19175, N=200: 0.21085, N=375: 0.21341, N=750: 0.10732; média de Λ\_n em [750, 1499] = 0.11079.
+\item $q$: desconhecido: q > 0 eventual ⇒ D\_N → 0 ⇒ RH (riemann\_de\_contracao\_quadrado); q ≤ 1 sob o piso de Burnol (quadrado\_exige\_meio); sob RH, D\_N \textasciitilde{} (2 + γ − ln 4π)/ln N dá q = 1. Dados log₂(D_N/D_{N²}): N=5: 1.2179, N=10: 1.2223, N=15: 1.1207, N=20: 1.0984, N=25: 1.1404, N=30: 1.1257, N=35: 1.0562, N=38: 1.0522 (faixa para N ≥ 10: 1.0335 a 1.2223).
+\item Fonte externa: \texttt{atk-kernel/FINAL\_\allowbreak{}ROOT/dependencies/classical-logarithmic-order.\allowbreak{}md} @ \href{https://github.com/ShantiDraconis/M-Core/commit/8616aa66de6394d3aa04ced066d43a06010ea61a}{8616aa66de} — branch fora do main; 7 linhas de análise correta; aqui o parâmetro p do D\_N concreto fica determinado pelo kernel.
+\end{itemize}
 
 \subsection*{Destinos dos limites com zeros e infinitos parametrizados}
 Parametrização 0\_a = t\textasciicircum{}(−a), ∞\_a = t\textasciicircum{}a, t → +∞; extensão D(x) = D\_\{⌊x⌋\} (a extensão em degraus da sequência antítona; não exige derivada).
@@ -1233,6 +1243,18 @@ theorem sem_expansao_em_potencias (C : ℝ) :
   calc ATK.Conditional.Riemann.DN N ≤ C / (N : ℝ) := h N hN
     _ = C * (N : ℝ)⁻¹ := div_eq_mul_inv C (N : ℝ)
 
+/-- **Ordem de potência do `D_N` concreto é nula**: não existe `λ > 0` com
+`D_{2N} ≤ 2^{−λ} D_N` a partir de algum `N₀` (equivalente a `log(D_N/D_{2N})/log 2 ≥ λ`).
+O primeiro parâmetro `p` da hierarquia `D ≍ N^{−p} (log N)^{−q} ⋯` é zero no sentido do `liminf`;
+sem hipótese, por `contracao_impossivel_incondicional`. -/
+theorem ordem_potencia_nula :
+    ¬ ∃ lam : ℝ, 0 < lam ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀,
+      ATK.Conditional.Riemann.DN (2 * N) ≤ (2 : ℝ) ^ (-lam) * ATK.Conditional.Riemann.DN N := by
+  rintro ⟨lam, hlam, N₀, h⟩
+  exact ATK.ZeroClasses.BDSemPotencia.contracao_impossivel_incond
+    ⟨(2 : ℝ) ^ (-lam), Real.rpow_nonneg (by norm_num) _,
+      Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by linarith), N₀, h⟩
+
 /-! ## Escala do quadrado `N ↦ N²` (janela aberta `1/2 ≤ q < 1`) -/
 
 /-- `D_{N²} ≤ q D_N` para `N ≥ N₀` dá `D_{M^(2^k)} ≤ q^k D_M`. -/
@@ -1276,6 +1298,7 @@ end FINAL_ROOT.FronteiraDN
 #print axioms FINAL_ROOT.FronteiraDN.amostra_finita_nao_decide
 #print axioms FINAL_ROOT.FronteiraDN.sem_lei_de_potencia
 #print axioms FINAL_ROOT.FronteiraDN.sem_expansao_em_potencias
+#print axioms FINAL_ROOT.FronteiraDN.ordem_potencia_nula
 #print axioms FINAL_ROOT.FronteiraDN.rh_de_contracao_quadrado
 #print axioms FINAL_ROOT.FronteiraDN.quadrado_exige_meio
 #print axioms FINAL_ROOT.FronteiraDN.rh_de_inf_zero
