@@ -1,0 +1,128 @@
+{
+  "schema": "mcore.auditoria_axiomas.v1",
+  "regra": "Axiomas aceitos: propext, Classical.choice, Quot.sound. Linha AXIOMS por teorema (inclusive privados e equações geradas pelo compilador), impressa por collectAxioms sobre os .olean do build. COMPILADO + axiomas padrão não é VERIFIED de obrigação: só certifica que o módulo não depende de sorry nem de axioma próprio.",
+  "execucoes": [
+    {
+      "id": "axiom-audit-13",
+      "data": "2026-12-22",
+      "servico": "axiom-audit-13 (Railway, env research, isolado)",
+      "implantacao": "4028888d-3337-4c94-8c65-856ca903d029",
+      "commit": "261a3cd8a2c77288eaf6cdc541f67e826d98daff",
+      "base_main": "4f814323e419f1e868ec35665ff7552a6fb03b7b",
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "script": "atk-kernel/axiom-audit-13.sh + atk-kernel/AxiomAudit13.lean",
+      "inicio": "2026-12-22T21:06:36Z",
+      "fim": "2026-12-22T21:34:15Z",
+      "build": "BUILD_OK (9163 jobs; fecho de 117 módulos ATK; Mathlib do cache)",
+      "resultado": "AUDIT_OK",
+      "teoremas": 204,
+      "fora_do_padrao": 0,
+      "sorry_no_log": 0,
+      "custo_usd_lista": {
+        "cpu": 0.0841,
+        "memoria": 0.1285,
+        "egress": 0.0003,
+        "total": 0.2128,
+        "nota": "preço de lista antes de créditos; inclui a primeira tentativa de 20:30 a 21:06 com 8 GB, que ficou no teto de memória e foi reiniciada ao subir para 16 GB"
+      },
+      "modulos": [
+        {
+          "modulo": "ATK.BealCrossSieve",
+          "blob": "1e35c51873618976aaf20e6780bf651a9b55e213",
+          "teoremas": 13,
+          "fora_do_padrao": 0
+        },
+        {
+          "modulo": "ATK.CertificateCompatibility",
+          "blob": "41bc25a37884c1072324d50d63c3c58566d50b93",
+          "teoremas": 1,
+          "fora_do_padrao": 0
+        },
+        {
+          "modulo": "ATK.ConditionalClassification",
+          "blob": "0e33fe57973615d020ac6632aa454caa04e47c8f",
+          "teoremas": 1,
+          "fora_do_padrao": 0
+        },
+        {
+          "modulo": "ATK.ConvergenceLedger",
+          "blob": "e1ee3194ac64123c14c367b96bd2fd84ec50e565",
+          "teoremas": 96,
+          "fora_do_padrao": 0
+        },
+        {
+          "modulo": "ATK.CycleElimination",
+          "blob": "9d88db2f2dffb17878375aa4a1fbc25895a20866",
+          "teoremas": 1,
+          "fora_do_padrao": 0
+        },
+        {
+          "modulo": "ATK.DependencyClosure",
+          "blob": "bc460c61c3d054f4f952705256694e8997914aef",
+          "teoremas": 1,
+          "fora_do_padrao": 0
+        },
+        {
+          "modulo": "ATK.DependencyRanking",
+          "blob": "be575b3be79310f77ac9e06a2d4807b7b9f7b56c",
+          "teoremas": 1,
+          "fora_do_padrao": 0
+        },
+        {
+          "modulo": "ATK.FinalRootSystemTerminal",
+          "blob": "28c4ec7f59591eb47d03af6113df5a348f6e6c33",
+          "teoremas": 1,
+          "fora_do_padrao": 0
+        },
+        {
+          "modulo": "ATK.GeneratingLaws.Composition",
+          "blob": "de8c39cfdd288d6db4f626dcf4e629d2beab4c7e",
+          "teoremas": 1,
+          "fora_do_padrao": 0
+        },
+        {
+          "modulo": "ATK.ObstrucoesNSYM",
+          "blob": "42f8adc85b8a888190d6a6f730d90ff1d3a6c29d",
+          "teoremas": 2,
+          "fora_do_padrao": 0
+        },
+        {
+          "modulo": "ATK.UnifiedObligations",
+          "blob": "bcb2d5118d1cd43f84c4972d2a972f015413b79e",
+          "teoremas": 18,
+          "fora_do_padrao": 0
+        },
+        {
+          "modulo": "ATK.UniversalFormalism",
+          "blob": "611c29d5ff966260cad2f198ec2724bf2bc59d33",
+          "teoremas": 53,
+          "fora_do_padrao": 0
+        },
+        {
+          "modulo": "ATK.UniversalNumericTower",
+          "blob": "c5ff34e3af5c266302defdc7d7d885a6c9316e07",
+          "teoremas": 15,
+          "fora_do_padrao": 0
+        }
+      ],
+      "axiomas_por_teorema": "linhas AXIOMS nos logs do serviço (retenção de 30 dias); conjuntos encontrados: [], [propext], [Quot.sound], [propext, Quot.sound], [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "mcore-lean-audit-obstrucoes",
+      "data": "2026-12-22",
+      "servico": "mcore-lean-audit (Railway, env research)",
+      "implantacao": "d4af2617",
+      "commit": "be14fda7858ab0ab369aff958f9fb9b4e4abc770",
+      "modulos": [
+        {
+          "modulo": "ATK.Obstrucoes",
+          "blob": "2e30c70658ddf8a4010113b9cf6200daefe02c71",
+          "declaracoes": 10,
+          "fora_do_padrao": 0,
+          "nota": "pnp_iff_sem_obstrucao usa [propext, Quot.sound]; as demais os três padrão"
+        }
+      ]
+    }
+  ]
+}

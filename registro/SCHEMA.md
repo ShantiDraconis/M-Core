@@ -26,6 +26,7 @@ python3 -I atk-kernel/mcnf/registro_unico.py --composicao atk-kernel/mcnf/execuc
 | `ATRITO.json` | camada do atrito (eixo C, lote 003): tabelas dos operadores, leis, não trivialidade, atrito por obrigação e lemas candidatos | gerado por `atk-kernel/mcnf/atrito.py` |
 | `RAILWAY_BUILDS_BRUTOS.json` | linhas `Built ATK.X` dos logs do Railway (30 dias), por implantação, serviço e commit | lido dos logs, sem edição |
 | `RAILWAY_KERNEL_EVIDENCE.json` | por módulo: `COMPILADO_NO_KERNEL` quando o build vale para a fonte atual (pins, fonte e fecho de imports idênticos), e a lista do delta já compilada | gerado por `atk-kernel/mcnf/evidencia_railway.py` |
+| `AUDITORIA_AXIOMAS.json` | por execução de auditoria: módulos, blob da fonte, teoremas e quantos usam axioma fora de {propext, Classical.choice, Quot.sound}; custo da execução | lido dos logs do Railway, sem edição dos números |
 
 Ficam de fora deste repositório, por serem de outra natureza: orçamento, oportunidades comerciais e carreira.
 
