@@ -1,0 +1,43 @@
+name = "ATK"
+defaultTargets = ["ATK"]
+
+# Mesma Mathlib da prova externa de RH/GRH (lsernau/grh-lean, lean-toolchain v4.35.0).
+# Um build Lake aceita uma única Mathlib; por isso o atk-kernel segue a revisão do GRH.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+# Prova externa: `riemannHypothesis : RiemannHypothesis` (módulo `Main`, namespace raiz).
+# Só é compilada quando algum módulo a importa (ATK/Terminal/RH.lean, ATK/HerancaRH.lean).
+[[require]]
+name = "GRH"
+git = "https://github.com/lsernau/grh-lean"
+rev = "72fead102f663d5c7a407964a13dc0cf9d977207"
+subDir = "grh"
+
+[[lean_lib]]
+name = "ATK"
+
+# Módulos ATK que nenhum alvo compilava (ver ATKExtra.lean). Não é alvo padrão.
+[[lean_lib]]
+name = "ATKExtra"
+
+# Módulos que importam a prova externa de RH (grh-lean). Opcional, fora de rota de fechamento.
+[[lean_lib]]
+name = "ATKExterno"
+
+[[lean_lib]]
+name = "ATKClosureAudit"
+
+# Raiz terminal empacotada (atk-kernel/FINAL_ROOT/FINAL_ROOT.lean): reexporta a cadeia de
+# ATK.FinalRootSpec e ATK.ConcreteProofGraph. Não é alvo padrão: `lake build FINAL_ROOT`.
+[[lean_lib]]
+name = "FINAL_ROOT"
+roots = ["FINAL_ROOT.FINAL_ROOT"]
+
+# Fronteira de D_N do campo rh (atk-kernel/FINAL_ROOT/FronteiraDN.lean): provas incondicionais
+# reexportadas e identidades de reciprocidade. Não é alvo padrão: `lake build FINAL_ROOT_DN`.
+[[lean_lib]]
+name = "FINAL_ROOT_DN"
+roots = ["FINAL_ROOT.FronteiraDN"]

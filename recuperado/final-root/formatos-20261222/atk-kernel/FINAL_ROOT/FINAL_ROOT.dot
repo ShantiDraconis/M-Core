@@ -1,0 +1,57 @@
+// FINAL_ROOT.dot — gerado por FINAL_ROOT.py. Arestas = dependências demonstrativas no kernel.
+digraph FINAL_ROOT {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=10, newrank=true];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9, fillcolor="#ffffff"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#555555"];
+
+  FR [label="FINAL_ROOT.FinalRootReal H Y c f pr e\n(sem habitante terminal)", fillcolor="#fde2e2", penwidth=2];
+  META [label="metadados V2\ncomplete · faithful · provenance · empirical", fillcolor="#f3f3f3"];
+  LAC [label="ATK.ClosedMathReal.Lacunas H Y\n(14 campos)", fillcolor="#fff4d6"];
+  ALVO [label="ClosedMathRealAlvo H Y", fillcolor="#e3ecfb"];
+  REAIS [label="EnunciadosReais\nRH ∧ Beal ∧ NS(A) ∧ P≠NP ∧ BSD", fillcolor="#e3ecfb"];
+  FR -> META [label="final_root_real_nonempty_iff", dir=both];
+  FR -> LAC [label="final_root_real_nonempty_iff", dir=both];
+  LAC -> ALVO [label="closedMath_real"];
+  ALVO -> REAIS [label="definição"];
+  REAIS -> FR [label="vazio_se_refutado (¬REAIS ⇒ vazio)", style=dashed, color="#b00020", fontcolor="#b00020"];
+  subgraph cluster_campos {
+    label="14 campos (ATK.ConcreteProofGraph.Endpoint)"; style="rounded"; color="#bbbbbb";
+    "F_rh" [label="rh\nRH.produtor\nregistro O1 · OBL-01", fillcolor="#ffffff"];
+    "F_beal" [label="beal\nBeal.produtor\nregistro O2 · OBL-02", fillcolor="#ffffff"];
+    "F_nsB3" [label="nsB3\nNS.ponteB3 ATK.LigacaoNS.modeloNS\nregistro B3 · OBL-03", fillcolor="#d9f2d9"];
+    "F_nsO3" [label="nsO3\nNS.produtorO3 ATK.LigacaoNS.modeloNS\nregistro O3 · OBL-04", fillcolor="#ffffff"];
+    "F_pnp" [label="pnp\nPNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT\nregistro O4 · OBL-05", fillcolor="#ffffff"];
+    "F_modularidade" [label="modularidade\nATK.LigacaoBSD.Modularidade\nregistro sem_registro · OBL-06", fillcolor="#ffffff"];
+    "F_mordellWeil" [label="mordellWeil\nATK.LigacaoBSD.MordellWeil\nregistro sem_registro · OBL-07", fillcolor="#d9f2d9"];
+    "F_bsdB6" [label="bsdB6\nBSD.ponteB6 ATK.BSDRefinada.modeloCompleto\nregistro B6 · OBL-08", fillcolor="#ffffff"];
+    "F_bsdO6" [label="bsdO6\nBSD.produtorO6 ATK.BSDRefinada.modeloCompleto\nregistro O6 · OBL-09", fillcolor="#ffffff"];
+    "F_bsdO7" [label="bsdO7\nBSD.produtorO7 ATK.BSDRefinada.modeloCompleto\nregistro O7 · OBL-10", fillcolor="#ffffff"];
+    "F_hodgeB5" [label="hodgeB5\nHodge.ponteB5 H\nregistro B5 · OBL-11", fillcolor="#ffffff"];
+    "F_hodgeO5" [label="hodgeO5\nHodge.produtorO5 H\nregistro O5 · OBL-12", fillcolor="#ffffff"];
+    "F_ymB7" [label="ymB7\nYM.ponteB7 Y\nregistro B7 · OBL-13", fillcolor="#ffffff"];
+    "F_ymO8" [label="ymO8\nYM.produtorO8 Y\nregistro O8 · OBL-14", fillcolor="#ffffff"];
+  }
+  "F_rh" -> LAC [label="exact_fields_iff", arrowhead=onormal];
+  "F_beal" -> LAC [label="exact_fields_iff", arrowhead=onormal];
+  "F_nsB3" -> LAC [label="exact_fields_iff", arrowhead=onormal];
+  "F_nsO3" -> LAC [label="exact_fields_iff", arrowhead=onormal];
+  "F_pnp" -> LAC [label="exact_fields_iff", arrowhead=onormal];
+  "F_modularidade" -> LAC [label="exact_fields_iff", arrowhead=onormal];
+  "F_mordellWeil" -> LAC [label="exact_fields_iff", arrowhead=onormal];
+  "F_bsdB6" -> LAC [label="exact_fields_iff", arrowhead=onormal];
+  "F_bsdO6" -> LAC [label="exact_fields_iff", arrowhead=onormal];
+  "F_bsdO7" -> LAC [label="exact_fields_iff", arrowhead=onormal];
+  "F_hodgeB5" -> LAC [label="exact_fields_iff", arrowhead=onormal];
+  "F_hodgeO5" -> LAC [label="exact_fields_iff", arrowhead=onormal];
+  "F_ymB7" -> LAC [label="exact_fields_iff", arrowhead=onormal];
+  "F_ymO8" -> LAC [label="exact_fields_iff", arrowhead=onormal];
+  "T_nsB3" [label="ATK.NSCriterio.criterio\natk-kernel/ATK/NSCriterio.lean:228", shape=note, fillcolor="#d9f2d9"];
+  "T_nsB3" -> "F_nsB3" [label="FINAL_ROOT.campo_nsB3", color="#2e7d32"];
+  "T_mordellWeil" [label="ATK.MordellWeilGeral.mordellWeil\natk-kernel/ATK/MordellWeilGeral.lean:277", shape=note, fillcolor="#d9f2d9"];
+  "T_mordellWeil" -> "F_mordellWeil" [label="FINAL_ROOT.campo_mordellWeil", color="#2e7d32"];
+  "F_bsdO7" -> "F_modularidade" [label="modularityRule", style=dotted];
+  PROD [label="ATK.FinalRoot.Produtores M\n+ PontesRestantes M", fillcolor="#f3f3f3"];
+  RAIZ [label="ATK.FinalRoot.Raiz M\n(SevenStatements paramétrico)", fillcolor="#f3f3f3"];
+  PROD -> RAIZ [label="raiz_de_produtores"];
+  RAIZ -> PROD [label="produtores_fieis_de_raiz (RH, Beal)", style=dashed];
+}
