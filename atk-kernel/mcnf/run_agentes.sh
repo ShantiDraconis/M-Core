@@ -99,4 +99,9 @@ if [ "${MCORE_CENSO:-0}" = 1 ] && [ "$MCORE_VERIFY" = 1 ] && [ -f "$MCORE_STATE_
     || echo "SHANTI_CENSO_FALHOU"
 fi
 python3 atk-kernel/mcnf/registro.py "$MCORE_STATE_DIR" --historico --etapa=fim || echo "SHANTI_REGISTRO_FALHOU"
-exec node atk-kernel/mcnf/continuous_runner.mjs
+# Ciclo dos agentes; depois, relatório e arquivos do ciclo no GitHub (publicar_ciclo.mjs, segredos mascarados).
+set +e
+node atk-kernel/mcnf/continuous_runner.mjs
+rc=$?
+node atk-kernel/mcnf/publicar_ciclo.mjs "$MCORE_STATE_DIR" || echo "SHANTI_PUBLICACAO_FALHOU"
+exit $rc
