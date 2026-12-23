@@ -1,0 +1,149 @@
+{
+ "schema": 1,
+ "data": "2026-12-22",
+ "objeto": "W_N = sum_{m>=N} B_N(m)^2/(m(m+1)), Lambda_N = W_N ln N; B_N = ATK.ResiduoMoebius.B (c_k = mu(k) - N A_N 1_{k=N})",
+ "metodo": {
+  "P_N(X)": "soma exata em inteiros com arredondamento dirigido (ponto fixo 2^-80, numerics/lambda_N_exato/psum.c): S1=sum I^2/(m(m+1)), S2=sum I q/(m(m+1)), S3=sum q^2/(m(m+1)), B=I+alpha q, alpha=N A_N racional exato",
+  "Q_N": "Bbar^2 + V_N exatos em racionais (ATK.EnergiaFranel.energia_periodica + variancia_jordan); conferido contra enumeracao do periodo para N=2..11",
+  "cauda": "|T_N(X,H) - Q_N(1/X - 1/(X+H))| <= C_N/(X(X+1)) para todo H (ATK.EnergiaFranel.cauda_exata, kernel); passagem H -> infinito por monotonia (termos >= 0), unica etapa fora do kernel",
+  "C_N": "|Bbar| sum k|c_k| + (1/3) sum_{a,b} |c_a||c_b| mmc(a,b), exato (ATK.EnergiaFranel.Cdisc)",
+  "ln_N": "decimal com 60 digitos (arredondamento correto pela especificacao), margem 1e-50"
+ },
+ "classificacao": "certificado computacional reproduzivel (aritmetica exata); as formulas de Q_N e C_N e a cota de cauda sao teoremas do kernel; a soma finita P_N(X) e calculada fora do kernel",
+ "casos": [
+  {
+   "N": 10,
+   "X": 100000,
+   "mertens_M": -1,
+   "alpha_N_A_N": "19/21",
+   "Bbar": 0.047619047619047616,
+   "V": 0.25502645502645505,
+   "Q": 0.25729402872260015,
+   "C": 158.04383975812547,
+   "K": 7.095238095238095,
+   "tail_error_bound": 1.5804225933553213e-08,
+   "W_lo": 0.03603538823813282,
+   "W_hi": 0.03603541984658469,
+   "Lambda_lo": 0.0829745477773776,
+   "Lambda_hi": 0.08297462055852768,
+   "seconds": 0.01,
+   "intervalo_anterior_float": [
+    0.08297454777736778,
+    0.08297462055853755
+   ],
+   "estreitamento": 1.0
+  },
+  {
+   "N": 30,
+   "X": 1000000,
+   "mertens_M": -3,
+   "alpha_N_A_N": "-197164347/215656441",
+   "Bbar": -0.042873966375064125,
+   "V": 0.8162066041847243,
+   "Q": 0.8180447811774545,
+   "C": 16781.23161824854,
+   "K": 19.085747932750127,
+   "tail_error_bound": 1.6781214837033705e-08,
+   "W_lo": 0.03671230729258392,
+   "W_hi": 0.0367123408550136,
+   "Lambda_lo": 0.12486580343831288,
+   "Lambda_hi": 0.12486591759076082,
+   "seconds": 0.03,
+   "intervalo_anterior_float": [
+    0.12486580343829885,
+    0.12486591759077484
+   ],
+   "estreitamento": 1.0
+  },
+  {
+   "N": 100,
+   "X": 10000000,
+   "mertens_M": 1,
+   "alpha_N_A_N": 3.1131533529083137,
+   "Bbar": -0.05657667645415685,
+   "V": 3.591115808368355,
+   "Q": 3.594316728686954,
+   "C": 2936656.8418098725,
+   "K": 65.11315335290831,
+   "tail_error_bound": 2.9366565481442176e-08,
+   "W_lo": 0.0381470193341852,
+   "W_hi": 0.0381470780673163,
+   "Lambda_lo": 0.17567351612210097,
+   "Lambda_hi": 0.17567378659816524,
+   "seconds": 0.32,
+   "intervalo_anterior_float": [
+    0.17567214876699253,
+    0.17567515405593112
+   ],
+   "estreitamento": 11.1
+  },
+  {
+   "N": 300,
+   "X": 30000000,
+   "mertens_M": -5,
+   "alpha_N_A_N": -3.1530020357769692,
+   "Bbar": 0.07650101788848467,
+   "V": 9.083151964803443,
+   "Q": 9.089004370541417,
+   "C": 219347593.57316053,
+   "K": 187.15300203577698,
+   "tail_error_bound": 2.437195402906381e-07,
+   "W_lo": 0.03846037286925962,
+   "W_hi": 0.03846086030834064,
+   "Lambda_lo": 0.21936960074042589,
+   "Lambda_hi": 0.2193723809869136,
+   "seconds": 0.9,
+   "intervalo_anterior_float": [
+    0.21935847990981047,
+    0.2193835021265597
+   ],
+   "estreitamento": 9.0
+  },
+  {
+   "N": 1000,
+   "X": 200000000,
+   "mertens_M": 2,
+   "alpha_N_A_N": 4.411869771791743,
+   "Bbar": -0.20593488589587125,
+   "V": 29.098931472754145,
+   "Q": 29.14134064998309,
+   "C": 26682914799.256607,
+   "K": 613.4118697717918,
+   "tail_error_bound": 6.670728666460508e-07,
+   "W_lo": 0.032589719296422764,
+   "W_hi": 0.032590532075997505,
+   "Lambda_lo": 0.22512180551041036,
+   "Lambda_hi": 0.22512741999280844,
+   "seconds": 8.41,
+   "intervalo_anterior_float": [
+    0.22466201611694658,
+    0.22558361129873278
+   ],
+   "estreitamento": 164.1
+  },
+  {
+   "N": 3000,
+   "X": 2000000000,
+   "mertens_M": -6,
+   "alpha_N_A_N": -4.978964796037085,
+   "Bbar": 0.48948239801854254,
+   "V": 84.67313811306047,
+   "Q": 84.91273113103045,
+   "C": 2135507511349.5945,
+   "K": 1829.9789647960372,
+   "tail_error_bound": 5.338768775704602e-07,
+   "W_lo": 0.03608339461926494,
+   "W_hi": 0.03608397095256722,
+   "Lambda_lo": 0.28889692041040826,
+   "Lambda_hi": 0.28890153474666774,
+   "seconds": 68.45,
+   "intervalo_anterior_float": [
+    0.278211230273318,
+    0.29958330233825636
+   ],
+   "estreitamento": 4631.7
+  }
+ ],
+ "leitura": "W_N fica em [0,0325; 0,0385] de N=10 a N=3000 e Lambda_N cresce (0,083 -> 0,289), coerente com W_N nao tender a 0 para esta familia (rota nao suavizada, REFUTED analitico em docs/convergencia-unificada/ROTA_NAO_SUAVIZADA.md; Baez-Duarte provou a divergencia em L2 da serie de Mobius nao corrigida). limsup Lambda_N < infinito nao e alvo viavel para estes coeficientes.",
+ "reproduzir": "cd numerics/lambda_N_exato && gcc -O2 -o psum psum.c && python3 cert.py check && python3 cert.py 3000 2000000000"
+}

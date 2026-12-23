@@ -1,0 +1,30 @@
+name: Entanglement convergence
+on:
+  workflow_dispatch:
+  push:
+    branches: [mathlib-residual-frontier-20261221]
+    paths:
+      - '.github/workflows/entanglement-run.yml'
+      - 'atk-kernel/scripts/run_entanglement.sh'
+permissions:
+  contents: read
+jobs:
+  convergence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Cache
+        working-directory: atk-kernel
+        run: lake exe cache get
+      - name: Execute unified command
+        run: bash atk-kernel/scripts/run_entanglement.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: entanglement-evidence
+          path: atk-kernel/audit-build/

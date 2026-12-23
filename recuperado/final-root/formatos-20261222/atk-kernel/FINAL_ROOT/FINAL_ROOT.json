@@ -1,0 +1,5154 @@
+{
+  "schema_version": 1,
+  "source_snapshot": "6408f702bb7c0334ea212d226c37cec205dad963",
+  "root": "ATK.FinalRootSpec.FINAL_ROOT",
+  "state": "OPEN",
+  "lanes": [
+    {
+      "id": "RH",
+      "target": "RiemannHypothesis",
+      "gap": "DN → 0; uniform logarithmic bound is sufficient",
+      "module": "ATK.QuantitativeClosure",
+      "state": "OPEN",
+      "terminal_certified": false
+    },
+    {
+      "id": "Beal",
+      "target": "ATK.Conditional.Beal.BealConjecture",
+      "gap": "primitive descent exclusion",
+      "module": "ATK.TerminalWitnesses",
+      "state": "OPEN",
+      "terminal_certified": false
+    },
+    {
+      "id": "NS",
+      "target": "ATK.ClosedMathReal.NSReal",
+      "gap": "global enstrophy bound",
+      "module": "ATK.NSCriterio",
+      "state": "OPEN",
+      "terminal_certified": false
+    },
+    {
+      "id": "PNP",
+      "target": "ATK.LigacaoPNP.PneNP",
+      "gap": "SAT not in P",
+      "module": "ATK.CookLevinNP",
+      "state": "OPEN",
+      "terminal_certified": false
+    },
+    {
+      "id": "BSD",
+      "target": "ATK.BSDRefinada.ClayBSDCompleto",
+      "gap": "rank and refined formula",
+      "module": "ATK.MordellWeilGeral",
+      "state": "OPEN",
+      "terminal_certified": false
+    },
+    {
+      "id": "Hodge",
+      "target": "ATK.Conditional.Hodge.HodgeConjecture H",
+      "gap": "cycle representation and model fidelity",
+      "module": "ATK.ClosedMathReal",
+      "state": "OPEN",
+      "terminal_certified": false
+    },
+    {
+      "id": "YM",
+      "target": "ATK.Conditional.YangMills.ClayYM Y",
+      "gap": "existence, mass gap and model fidelity",
+      "module": "ATK.ClosedMathReal",
+      "state": "OPEN",
+      "terminal_certified": false
+    }
+  ],
+  "policy": {
+    "no_circularity": true,
+    "no_artificial_witness": true,
+    "kernel_evidence_required": true
+  },
+  "edges": [
+    {
+      "from": "ATK.QuantitativeClosure",
+      "to": "RH",
+      "kind": "conditional_support"
+    },
+    {
+      "from": "ATK.TerminalWitnesses",
+      "to": "Beal",
+      "kind": "conditional_support"
+    },
+    {
+      "from": "ATK.NSCriterio",
+      "to": "NS",
+      "kind": "conditional_support"
+    },
+    {
+      "from": "ATK.CookLevinNP",
+      "to": "PNP",
+      "kind": "conditional_support"
+    },
+    {
+      "from": "ATK.MordellWeilGeral",
+      "to": "BSD",
+      "kind": "conditional_support"
+    },
+    {
+      "from": "ATK.ClosedMathReal",
+      "to": "Hodge",
+      "kind": "conditional_support"
+    },
+    {
+      "from": "ATK.ClosedMathReal",
+      "to": "YM",
+      "kind": "conditional_support"
+    }
+  ],
+  "formatos": [
+    {
+      "arquivo": "FINAL_ROOT.lean",
+      "grupo": "fundamental",
+      "finalidade": "Definição terminal, habitantes de campo, cadeia e auditoria de axiomas",
+      "caminho": "atk-kernel/FINAL_ROOT/FINAL_ROOT.lean",
+      "existia_em_main": false,
+      "papel": "FONTE_CANONICA"
+    },
+    {
+      "arquivo": "FINAL_ROOT.json",
+      "grupo": "fundamental",
+      "finalidade": "Índice universal bidirecional",
+      "caminho": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
+      "existia_em_main": true,
+      "papel": "ADENDO_GERADO"
+    },
+    {
+      "arquivo": "FINAL_ROOT.tex",
+      "grupo": "fundamental",
+      "finalidade": "Texto científico da cadeia demonstrativa",
+      "caminho": "atk-kernel/FINAL_ROOT/FINAL_ROOT.tex",
+      "existia_em_main": false,
+      "papel": "GERADO"
+    },
+    {
+      "arquivo": "FINAL_ROOT.pdf",
+      "grupo": "fundamental",
+      "finalidade": "Publicação (compilada do .tex)",
+      "caminho": "atk-kernel/FINAL_ROOT/FINAL_ROOT.pdf",
+      "existia_em_main": false,
+      "papel": "COMPILADO_DO_TEX"
+    },
+    {
+      "arquivo": "FINAL_ROOT.py",
+      "grupo": "fundamental",
+      "finalidade": "Gerador, verificador e operadores de investigação",
+      "caminho": "atk-kernel/FINAL_ROOT/FINAL_ROOT.py",
+      "existia_em_main": false,
+      "papel": "FONTE_FERRAMENTA"
+    },
+    {
+      "arquivo": "FINAL_ROOT.smt2",
+      "grupo": "fundamental",
+      "finalidade": "Esqueleto proposicional: satisfatibilidade e refutação",
+      "caminho": "atk-kernel/FINAL_ROOT/FINAL_ROOT.smt2",
+      "existia_em_main": false,
+      "papel": "GERADO"
+    },
+    {
+      "arquivo": "FINAL_ROOT.toml",
+      "grupo": "fundamental",
+      "finalidade": "Parâmetros e configuração de execução",
+      "caminho": "atk-kernel/FINAL_ROOT/FINAL_ROOT.toml",
+      "existia_em_main": false,
+      "papel": "GERADO"
+    },
+    {
+      "arquivo": "FINAL_ROOT.yaml",
+      "grupo": "fundamental",
+      "finalidade": "Orquestração dos processos",
+      "caminho": "atk-kernel/FINAL_ROOT/FINAL_ROOT.yaml",
+      "existia_em_main": false,
+      "papel": "GERADO"
+    },
+    {
+      "arquivo": "FINAL_ROOT.dot",
+      "grupo": "fundamental",
+      "finalidade": "Grafo de dependências demonstrativas",
+      "caminho": "atk-kernel/FINAL_ROOT/FINAL_ROOT.dot",
+      "existia_em_main": false,
+      "papel": "GERADO"
+    },
+    {
+      "arquivo": "FINAL_ROOT.md",
+      "grupo": "fundamental",
+      "finalidade": "Documentação matemática e operacional",
+      "caminho": "atk-kernel/FINAL_ROOT/FINAL_ROOT.md",
+      "existia_em_main": false,
+      "papel": "GERADO"
+    },
+    {
+      "arquivo": "FINAL_ROOT.olean",
+      "grupo": "validacao",
+      "finalidade": "Artefato compilado pelo Lean",
+      "caminho": ".lake/build/lib/lean/FINAL_ROOT/FINAL_ROOT.olean",
+      "existia_em_main": false,
+      "papel": "REQUER_LAKE_BUILD",
+      "existe_agora": false,
+      "como_produzir": "cd atk-kernel && lake build FINAL_ROOT (ver FINAL_ROOT.yaml)"
+    },
+    {
+      "arquivo": "FINAL_ROOT.ilean",
+      "grupo": "validacao",
+      "finalidade": "Informações de elaboração",
+      "caminho": ".lake/build/lib/lean/FINAL_ROOT/FINAL_ROOT.ilean",
+      "existia_em_main": false,
+      "papel": "REQUER_LAKE_BUILD",
+      "existe_agora": false,
+      "como_produzir": "cd atk-kernel && lake build FINAL_ROOT (ver FINAL_ROOT.yaml)"
+    },
+    {
+      "arquivo": "FINAL_ROOT.build.log",
+      "grupo": "validacao",
+      "finalidade": "Evidências de compilação",
+      "caminho": "atk-kernel/FINAL_ROOT/FINAL_ROOT.build.log",
+      "existia_em_main": false,
+      "papel": "REQUER_LAKE_BUILD",
+      "existe_agora": false,
+      "como_produzir": "cd atk-kernel && lake build FINAL_ROOT (ver FINAL_ROOT.yaml)"
+    },
+    {
+      "arquivo": "FINAL_ROOT.axioms.json",
+      "grupo": "validacao",
+      "finalidade": "Auditoria transitiva de axiomas",
+      "caminho": "atk-kernel/FINAL_ROOT/FINAL_ROOT.axioms.json",
+      "existia_em_main": true,
+      "papel": "ADENDO_GERADO"
+    },
+    {
+      "arquivo": "FINAL_ROOT.certificate.json",
+      "grupo": "validacao",
+      "finalidade": "Certificação fundamentada em evidências",
+      "caminho": "atk-kernel/FINAL_ROOT/FINAL_ROOT.certificate.json",
+      "existia_em_main": true,
+      "papel": "ADENDO_GERADO"
+    },
+    {
+      "arquivo": "FINAL_ROOT.dependencies.json",
+      "grupo": "validacao",
+      "finalidade": "Dependências diretas e transitivas",
+      "caminho": "atk-kernel/FINAL_ROOT/FINAL_ROOT.dependencies.json",
+      "existia_em_main": true,
+      "papel": "ADENDO_GERADO"
+    },
+    {
+      "arquivo": "FINAL_ROOT.witnesses.json",
+      "grupo": "validacao",
+      "finalidade": "Registro dos habitantes",
+      "caminho": "atk-kernel/FINAL_ROOT/FINAL_ROOT.witnesses.json",
+      "existia_em_main": true,
+      "papel": "ADENDO_GERADO"
+    },
+    {
+      "arquivo": "FINAL_ROOT.sha256",
+      "grupo": "validacao",
+      "finalidade": "Integridade criptográfica",
+      "caminho": "atk-kernel/FINAL_ROOT/FINAL_ROOT.sha256",
+      "existia_em_main": false,
+      "papel": "GERADO"
+    },
+    {
+      "arquivo": "FINAL_ROOT.provenance.json",
+      "grupo": "validacao",
+      "finalidade": "Origem, autoria, commits e datas",
+      "caminho": "atk-kernel/FINAL_ROOT/FINAL_ROOT.provenance.json",
+      "existia_em_main": true,
+      "papel": "ADENDO_GERADO"
+    },
+    {
+      "arquivo": "lakefile.toml",
+      "grupo": "validacao",
+      "finalidade": "Alvo de compilação (lean_lib FINAL_ROOT)",
+      "caminho": "atk-kernel/lakefile.toml",
+      "existia_em_main": true,
+      "papel": "ADENDO_MANUAL"
+    },
+    {
+      "arquivo": "lake-manifest.json",
+      "grupo": "validacao",
+      "finalidade": "Dependências fixadas",
+      "caminho": "atk-kernel/lake-manifest.json",
+      "existia_em_main": true,
+      "papel": "INALTERADO"
+    },
+    {
+      "arquivo": "lean-toolchain",
+      "grupo": "validacao",
+      "finalidade": "Versão exata do Lean",
+      "caminho": "atk-kernel/lean-toolchain",
+      "existia_em_main": true,
+      "papel": "INALTERADO"
+    },
+    {
+      "arquivo": "FronteiraDN.lean",
+      "grupo": "frente",
+      "finalidade": "Fronteira de D_N (campo rh): provas incondicionais e reciprocidade",
+      "caminho": "atk-kernel/FINAL_ROOT/FronteiraDN.lean",
+      "existia_em_main": false,
+      "papel": "FONTE_CANONICA"
+    }
+  ],
+  "indice_bidirecional": {
+    "por_campo": {
+      "rh": {
+        "enunciado_lean": "RH.produtor",
+        "obrigacao_registro": "O1",
+        "estado_registro": "OPEN_MATH",
+        "estado": "ABERTO",
+        "OBL": "OBL-01",
+        "SIG": "SIG-TERM-01",
+        "CERT": "CERT-TERM-01",
+        "WIT": [
+          "WIT-TERM-01"
+        ],
+        "leis": [
+          "LAW-LC-01",
+          "LAW-LC-02",
+          "LAW-LC-03",
+          "LAW-LC-04",
+          "LAW-LC-05",
+          "LAW-LC-06",
+          "LAW-LC-07",
+          "LAW-LC-08",
+          "LAW-LC-09",
+          "LAW-LC-10",
+          "LAW-LD-01",
+          "LAW-LD-02",
+          "LAW-LD-03",
+          "LAW-LD-04",
+          "LAW-LD-05",
+          "LAW-LD-06",
+          "LAW-LD-07",
+          "LAW-LD-08",
+          "LAW-LD-09",
+          "LAW-LD-10",
+          "LAW-LD-11",
+          "LAW-LD-12",
+          "LAW-LG-01",
+          "LAW-LG-02",
+          "LAW-LG-03",
+          "LAW-LG-04",
+          "LAW-LG-05",
+          "LAW-LG-06",
+          "LAW-LG-07",
+          "LAW-LG-08",
+          "LAW-LG-09",
+          "LAW-LG-10",
+          "LAW-LG-11",
+          "LAW-LG-12",
+          "LAW-LG-13",
+          "LAW-LG-14",
+          "LAW-LG-15",
+          "LAW-LG-16",
+          "LAW-LG-17",
+          "LAW-LG-18",
+          "LAW-LG-19",
+          "LAW-LG-20",
+          "LAW-LP-01",
+          "LAW-LP-02",
+          "LAW-LP-03",
+          "LAW-LP-04",
+          "LAW-LP-05",
+          "LAW-LP-06",
+          "LAW-LP-07",
+          "LAW-LP-08",
+          "LAW-LP-09",
+          "LAW-LP-10",
+          "LAW-LP-11",
+          "LAW-LP-12",
+          "LAW-LR-01",
+          "LAW-LR-02",
+          "LAW-LR-03",
+          "LAW-LR-04",
+          "LAW-LR-05",
+          "LAW-LR-06",
+          "LAW-LR-07",
+          "LAW-LR-08",
+          "LAW-LR-09",
+          "LAW-LS-01",
+          "LAW-LS-02",
+          "LAW-LS-03",
+          "LAW-LS-04",
+          "LAW-LS-05",
+          "LAW-LS-06",
+          "LAW-LS-07",
+          "LAW-LS-08",
+          "LAW-LS-09",
+          "LAW-LS-10"
+        ],
+        "rotas_condicionais": [
+          "COND-TERM-01",
+          "COND-TERM-02"
+        ],
+        "termo_kernel": null,
+        "lacunas_linha": 55
+      },
+      "beal": {
+        "enunciado_lean": "Beal.produtor",
+        "obrigacao_registro": "O2",
+        "estado_registro": "OPEN_MATH",
+        "estado": "ABERTO",
+        "OBL": "OBL-02",
+        "SIG": "SIG-TERM-02",
+        "CERT": "CERT-TERM-02",
+        "WIT": [],
+        "leis": [
+          "LAW-LEP"
+        ],
+        "rotas_condicionais": [
+          "COND-TERM-13",
+          "COND-TERM-14",
+          "COND-TERM-15",
+          "COND-TERM-16",
+          "COND-TERM-17",
+          "COND-TERM-18",
+          "COND-TERM-19"
+        ],
+        "termo_kernel": null,
+        "lacunas_linha": 57
+      },
+      "nsB3": {
+        "enunciado_lean": "NS.ponteB3 ATK.LigacaoNS.modeloNS",
+        "obrigacao_registro": "B3",
+        "estado_registro": "VERIFICATION_REQUIRED",
+        "estado": "TERMO_NO_KERNEL",
+        "OBL": "OBL-03",
+        "SIG": "SIG-TERM-03",
+        "CERT": "CERT-TERM-03",
+        "WIT": [
+          "WIT-TERM-03"
+        ],
+        "leis": [],
+        "rotas_condicionais": [],
+        "termo_kernel": "ATK.NSCriterio.criterio",
+        "lacunas_linha": 59
+      },
+      "nsO3": {
+        "enunciado_lean": "NS.produtorO3 ATK.LigacaoNS.modeloNS",
+        "obrigacao_registro": "O3",
+        "estado_registro": "OPEN_MATH",
+        "estado": "ABERTO",
+        "OBL": "OBL-04",
+        "SIG": "SIG-TERM-04",
+        "CERT": "CERT-TERM-04",
+        "WIT": [],
+        "leis": [
+          "LAW-LCDU"
+        ],
+        "rotas_condicionais": [],
+        "termo_kernel": null,
+        "lacunas_linha": 61
+      },
+      "pnp": {
+        "enunciado_lean": "PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+        "obrigacao_registro": "O4",
+        "estado_registro": "OPEN_MATH",
+        "estado": "ABERTO",
+        "OBL": "OBL-05",
+        "SIG": "SIG-TERM-05",
+        "CERT": "CERT-TERM-05",
+        "WIT": [],
+        "leis": [
+          "LAW-LEXP"
+        ],
+        "rotas_condicionais": [
+          "COND-TERM-03",
+          "COND-TERM-04",
+          "COND-TERM-05",
+          "COND-TERM-06",
+          "COND-TERM-07"
+        ],
+        "termo_kernel": null,
+        "lacunas_linha": 63
+      },
+      "modularidade": {
+        "enunciado_lean": "ATK.LigacaoBSD.Modularidade",
+        "obrigacao_registro": "sem_registro",
+        "estado_registro": null,
+        "estado": "ABERTO",
+        "OBL": "OBL-06",
+        "SIG": "SIG-TERM-06",
+        "CERT": "CERT-TERM-06",
+        "WIT": [],
+        "leis": [
+          "LAW-LCA"
+        ],
+        "rotas_condicionais": [],
+        "termo_kernel": null,
+        "lacunas_linha": 65
+      },
+      "mordellWeil": {
+        "enunciado_lean": "ATK.LigacaoBSD.MordellWeil",
+        "obrigacao_registro": "sem_registro",
+        "estado_registro": null,
+        "estado": "TERMO_NO_KERNEL",
+        "OBL": "OBL-07",
+        "SIG": "SIG-TERM-07",
+        "CERT": "CERT-TERM-07",
+        "WIT": [
+          "WIT-TERM-07"
+        ],
+        "leis": [],
+        "rotas_condicionais": [],
+        "termo_kernel": "ATK.MordellWeilGeral.mordellWeil",
+        "lacunas_linha": 67
+      },
+      "bsdB6": {
+        "enunciado_lean": "BSD.ponteB6 ATK.BSDRefinada.modeloCompleto",
+        "obrigacao_registro": "B6",
+        "estado_registro": "PROOF_REQUIRED",
+        "estado": "ABERTO",
+        "OBL": "OBL-08",
+        "SIG": "SIG-TERM-08",
+        "CERT": "CERT-TERM-08",
+        "WIT": [],
+        "leis": [
+          "LAW-LCPB"
+        ],
+        "rotas_condicionais": [],
+        "termo_kernel": null,
+        "lacunas_linha": 69
+      },
+      "bsdO6": {
+        "enunciado_lean": "BSD.produtorO6 ATK.BSDRefinada.modeloCompleto",
+        "obrigacao_registro": "O6",
+        "estado_registro": "OPEN_MATH",
+        "estado": "ABERTO",
+        "OBL": "OBL-09",
+        "SIG": "SIG-TERM-09",
+        "CERT": "CERT-TERM-09",
+        "WIT": [],
+        "leis": [
+          "LAW-LCPS"
+        ],
+        "rotas_condicionais": [],
+        "termo_kernel": null,
+        "lacunas_linha": 71
+      },
+      "bsdO7": {
+        "enunciado_lean": "BSD.produtorO7 ATK.BSDRefinada.modeloCompleto",
+        "obrigacao_registro": "O7",
+        "estado_registro": "OPEN_MATH",
+        "estado": "ABERTO",
+        "OBL": "OBL-10",
+        "SIG": "SIG-TERM-10",
+        "CERT": "CERT-TERM-10",
+        "WIT": [],
+        "leis": [
+          "LAW-LIAA"
+        ],
+        "rotas_condicionais": [],
+        "termo_kernel": null,
+        "lacunas_linha": 73
+      },
+      "hodgeB5": {
+        "enunciado_lean": "Hodge.ponteB5 H",
+        "obrigacao_registro": "B5",
+        "estado_registro": "PROOF_REQUIRED",
+        "estado": "ABERTO",
+        "OBL": "OBL-11",
+        "SIG": "SIG-TERM-11",
+        "CERT": "CERT-TERM-11",
+        "WIT": [],
+        "leis": [
+          "LAW-LRAC"
+        ],
+        "rotas_condicionais": [],
+        "termo_kernel": null,
+        "lacunas_linha": 75
+      },
+      "hodgeO5": {
+        "enunciado_lean": "Hodge.produtorO5 H",
+        "obrigacao_registro": "O5",
+        "estado_registro": "OPEN_MATH",
+        "estado": "ABERTO",
+        "OBL": "OBL-12",
+        "SIG": "SIG-TERM-12",
+        "CERT": "CERT-TERM-12",
+        "WIT": [],
+        "leis": [
+          "LAW-LDAR"
+        ],
+        "rotas_condicionais": [
+          "COND-TERM-08",
+          "COND-TERM-09",
+          "COND-TERM-10",
+          "COND-TERM-11",
+          "COND-TERM-12"
+        ],
+        "termo_kernel": null,
+        "lacunas_linha": 76
+      },
+      "ymB7": {
+        "enunciado_lean": "YM.ponteB7 Y",
+        "obrigacao_registro": "B7",
+        "estado_registro": "PROOF_REQUIRED",
+        "estado": "ABERTO",
+        "OBL": "OBL-13",
+        "SIG": "SIG-TERM-13",
+        "CERT": "CERT-TERM-13",
+        "WIT": [],
+        "leis": [
+          "LAW-LRQ"
+        ],
+        "rotas_condicionais": [],
+        "termo_kernel": null,
+        "lacunas_linha": 78
+      },
+      "ymO8": {
+        "enunciado_lean": "YM.produtorO8 Y",
+        "obrigacao_registro": "O8",
+        "estado_registro": "OPEN_MATH",
+        "estado": "ABERTO",
+        "OBL": "OBL-14",
+        "SIG": "SIG-TERM-14",
+        "CERT": "CERT-TERM-14",
+        "WIT": [],
+        "leis": [
+          "LAW-LELE"
+        ],
+        "rotas_condicionais": [],
+        "termo_kernel": null,
+        "lacunas_linha": 79
+      }
+    },
+    "por_declaracao": {
+      "ATK.BSDContinuationBound.modularidade_of_refined": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/BSDContinuationBound.lean",
+          "linha": 27
+        }
+      ],
+      "ATK.ClosedMathReal.ClosedMathRealAlvo": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 47
+        }
+      ],
+      "ATK.ClosedMathReal.EnunciadosReais": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 42
+        }
+      ],
+      "ATK.ClosedMathReal.Lacunas": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 52
+        }
+      ],
+      "ATK.ClosedMathReal.NSReal": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 37
+        }
+      ],
+      "ATK.ClosedMathReal.closedMath_real": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 82
+        }
+      ],
+      "ATK.ClosedMathReal.enunciadosReais_de_lacunas": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 95
+        }
+      ],
+      "ATK.ClosedMathReal.lacuna_beal_iff": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 105
+        }
+      ],
+      "ATK.ClosedMathReal.lacuna_pnp_iff": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 108
+        }
+      ],
+      "ATK.ClosedMathReal.lacuna_rh_iff": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 102
+        }
+      ],
+      "ATK.ClosedMathReal.sem_lacunas_se_refutado": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 119
+        }
+      ],
+      "ATK.ClosedMathReal.tres_lacunas_iff": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 113
+        }
+      ],
+      "ATK.ConcreteProofGraph.Endpoint": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ConcreteProofGraph.lean",
+          "linha": 18
+        }
+      ],
+      "ATK.ConcreteProofGraph.closure_of_initial": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ConcreteProofGraph.lean",
+          "linha": 95
+        }
+      ],
+      "ATK.ConcreteProofGraph.compose_from_verified_coverage": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ConcreteProofGraph.lean",
+          "linha": 119
+        }
+      ],
+      "ATK.ConcreteProofGraph.exact_fields_iff": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ConcreteProofGraph.lean",
+          "linha": 42
+        }
+      ],
+      "ATK.ConcreteProofGraph.initial": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ConcreteProofGraph.lean",
+          "linha": 65
+        }
+      ],
+      "ATK.ConcreteProofGraph.modularityRule": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ConcreteProofGraph.lean",
+          "linha": 76
+        }
+      ],
+      "ATK.ConcreteProofGraph.modularity_from_o7": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ConcreteProofGraph.lean",
+          "linha": 85
+        }
+      ],
+      "ATK.ConcreteProofGraph.not_empty_at_initial": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ConcreteProofGraph.lean",
+          "linha": 108
+        }
+      ],
+      "ATK.ConcreteProofGraph.statement": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ConcreteProofGraph.lean",
+          "linha": 26
+        }
+      ],
+      "ATK.ConcreteProofGraph.verified_initial": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ConcreteProofGraph.lean",
+          "linha": 67
+        }
+      ],
+      "ATK.ConsolidatedProof.deductiveClosure": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ConsolidatedProof.lean",
+          "linha": 100
+        }
+      ],
+      "ATK.ConsolidatedProof.rigidCore": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/ConsolidatedProof.lean",
+          "linha": 48
+        }
+      ],
+      "ATK.FinalRoot.PontesRestantes": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRoot.lean",
+          "linha": 47
+        }
+      ],
+      "ATK.FinalRoot.Produtores": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRoot.lean",
+          "linha": 64
+        }
+      ],
+      "ATK.FinalRoot.ns_depende_do_modelo": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRoot.lean",
+          "linha": 139
+        }
+      ],
+      "ATK.FinalRoot.pnp_depende_do_modelo": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRoot.lean",
+          "linha": 151
+        }
+      ],
+      "ATK.FinalRoot.produtores_fieis_de_raiz": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRoot.lean",
+          "linha": 95
+        }
+      ],
+      "ATK.FinalRoot.raiz_de_produtores": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRoot.lean",
+          "linha": 82
+        }
+      ],
+      "ATK.FinalRoot.rota_contracao_morta": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRoot.lean",
+          "linha": 133
+        }
+      ],
+      "ATK.FinalRoot.rotas_RH": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRoot.lean",
+          "linha": 124
+        }
+      ],
+      "ATK.FinalRoot.verde_fiel_iff": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRoot.lean",
+          "linha": 101
+        }
+      ],
+      "ATK.FinalRootSpec.FINAL_ROOT": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRootSpec.lean",
+          "linha": 61
+        }
+      ],
+      "ATK.FinalRootSpec.SClay": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRootSpec.lean",
+          "linha": 81
+        }
+      ],
+      "ATK.FinalRootSpec.SReal": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRootSpec.lean",
+          "linha": 137
+        }
+      ],
+      "ATK.FinalRootSpec.UniversalIndex": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRootSpec.lean",
+          "linha": 50
+        }
+      ],
+      "ATK.FinalRootSpec.VERIFIED_INDEX": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRootSpec.lean",
+          "linha": 55
+        }
+      ],
+      "ATK.FinalRootSpec.VerificationSpec": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRootSpec.lean",
+          "linha": 41
+        }
+      ],
+      "ATK.FinalRootSpec.alvo_de_final_root_real": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRootSpec.lean",
+          "linha": 154
+        }
+      ],
+      "ATK.FinalRootSpec.final_root_nonempty_iff": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRootSpec.lean",
+          "linha": 123
+        }
+      ],
+      "ATK.FinalRootSpec.final_root_real_nonempty_iff": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRootSpec.lean",
+          "linha": 161
+        }
+      ],
+      "ATK.FinalRootSpec.lacunas_de_final_root_real": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRootSpec.lean",
+          "linha": 148
+        }
+      ],
+      "ATK.FinalRootSpec.produtores_de_final_root": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/FinalRootSpec.lean",
+          "linha": 106
+        }
+      ],
+      "ATK.LigacaoBSD.Modularidade": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/LigacaoBSD.lean",
+          "linha": 85
+        }
+      ],
+      "ATK.LigacaoBSD.MordellWeil": [
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/LigacaoBSD.lean",
+          "linha": 89
+        }
+      ],
+      "ATK.MordellWeilGeral.mordellWeil": [
+        {
+          "campo": "mordellWeil",
+          "papel": "termo_do_campo"
+        },
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/MordellWeilGeral.lean",
+          "linha": 277
+        }
+      ],
+      "ATK.NSCriterio.criterio": [
+        {
+          "campo": "nsB3",
+          "papel": "termo_do_campo"
+        },
+        {
+          "papel": "cadeia",
+          "arquivo": "atk-kernel/ATK/NSCriterio.lean",
+          "linha": 228
+        }
+      ],
+      "FINAL_ROOT.campo_mordellWeil": [
+        {
+          "campo": "mordellWeil",
+          "papel": "reexportacao"
+        }
+      ],
+      "FINAL_ROOT.campo_nsB3": [
+        {
+          "campo": "nsB3",
+          "papel": "reexportacao"
+        }
+      ]
+    },
+    "por_registro": {
+      "CERT-TERM-01": [
+        "rh"
+      ],
+      "CERT-TERM-02": [
+        "beal"
+      ],
+      "CERT-TERM-03": [
+        "nsB3"
+      ],
+      "CERT-TERM-04": [
+        "nsO3"
+      ],
+      "CERT-TERM-05": [
+        "pnp"
+      ],
+      "CERT-TERM-06": [
+        "modularidade"
+      ],
+      "CERT-TERM-07": [
+        "mordellWeil"
+      ],
+      "CERT-TERM-08": [
+        "bsdB6"
+      ],
+      "CERT-TERM-09": [
+        "bsdO6"
+      ],
+      "CERT-TERM-10": [
+        "bsdO7"
+      ],
+      "CERT-TERM-11": [
+        "hodgeB5"
+      ],
+      "CERT-TERM-12": [
+        "hodgeO5"
+      ],
+      "CERT-TERM-13": [
+        "ymB7"
+      ],
+      "CERT-TERM-14": [
+        "ymO8"
+      ],
+      "COND-TERM-01": [
+        "rh"
+      ],
+      "COND-TERM-02": [
+        "rh"
+      ],
+      "COND-TERM-03": [
+        "pnp"
+      ],
+      "COND-TERM-04": [
+        "pnp"
+      ],
+      "COND-TERM-05": [
+        "pnp"
+      ],
+      "COND-TERM-06": [
+        "pnp"
+      ],
+      "COND-TERM-07": [
+        "pnp"
+      ],
+      "COND-TERM-08": [
+        "hodgeO5"
+      ],
+      "COND-TERM-09": [
+        "hodgeO5"
+      ],
+      "COND-TERM-10": [
+        "hodgeO5"
+      ],
+      "COND-TERM-11": [
+        "hodgeO5"
+      ],
+      "COND-TERM-12": [
+        "hodgeO5"
+      ],
+      "COND-TERM-13": [
+        "beal"
+      ],
+      "COND-TERM-14": [
+        "beal"
+      ],
+      "COND-TERM-15": [
+        "beal"
+      ],
+      "COND-TERM-16": [
+        "beal"
+      ],
+      "COND-TERM-17": [
+        "beal"
+      ],
+      "COND-TERM-18": [
+        "beal"
+      ],
+      "COND-TERM-19": [
+        "beal"
+      ],
+      "LAW-LC-01": [
+        "rh"
+      ],
+      "LAW-LC-02": [
+        "rh"
+      ],
+      "LAW-LC-03": [
+        "rh"
+      ],
+      "LAW-LC-04": [
+        "rh"
+      ],
+      "LAW-LC-05": [
+        "rh"
+      ],
+      "LAW-LC-06": [
+        "rh"
+      ],
+      "LAW-LC-07": [
+        "rh"
+      ],
+      "LAW-LC-08": [
+        "rh"
+      ],
+      "LAW-LC-09": [
+        "rh"
+      ],
+      "LAW-LC-10": [
+        "rh"
+      ],
+      "LAW-LCA": [
+        "modularidade"
+      ],
+      "LAW-LCDU": [
+        "nsO3"
+      ],
+      "LAW-LCPB": [
+        "bsdB6"
+      ],
+      "LAW-LCPS": [
+        "bsdO6"
+      ],
+      "LAW-LD-01": [
+        "rh"
+      ],
+      "LAW-LD-02": [
+        "rh"
+      ],
+      "LAW-LD-03": [
+        "rh"
+      ],
+      "LAW-LD-04": [
+        "rh"
+      ],
+      "LAW-LD-05": [
+        "rh"
+      ],
+      "LAW-LD-06": [
+        "rh"
+      ],
+      "LAW-LD-07": [
+        "rh"
+      ],
+      "LAW-LD-08": [
+        "rh"
+      ],
+      "LAW-LD-09": [
+        "rh"
+      ],
+      "LAW-LD-10": [
+        "rh"
+      ],
+      "LAW-LD-11": [
+        "rh"
+      ],
+      "LAW-LD-12": [
+        "rh"
+      ],
+      "LAW-LDAR": [
+        "hodgeO5"
+      ],
+      "LAW-LELE": [
+        "ymO8"
+      ],
+      "LAW-LEP": [
+        "beal"
+      ],
+      "LAW-LEXP": [
+        "pnp"
+      ],
+      "LAW-LG-01": [
+        "rh"
+      ],
+      "LAW-LG-02": [
+        "rh"
+      ],
+      "LAW-LG-03": [
+        "rh"
+      ],
+      "LAW-LG-04": [
+        "rh"
+      ],
+      "LAW-LG-05": [
+        "rh"
+      ],
+      "LAW-LG-06": [
+        "rh"
+      ],
+      "LAW-LG-07": [
+        "rh"
+      ],
+      "LAW-LG-08": [
+        "rh"
+      ],
+      "LAW-LG-09": [
+        "rh"
+      ],
+      "LAW-LG-10": [
+        "rh"
+      ],
+      "LAW-LG-11": [
+        "rh"
+      ],
+      "LAW-LG-12": [
+        "rh"
+      ],
+      "LAW-LG-13": [
+        "rh"
+      ],
+      "LAW-LG-14": [
+        "rh"
+      ],
+      "LAW-LG-15": [
+        "rh"
+      ],
+      "LAW-LG-16": [
+        "rh"
+      ],
+      "LAW-LG-17": [
+        "rh"
+      ],
+      "LAW-LG-18": [
+        "rh"
+      ],
+      "LAW-LG-19": [
+        "rh"
+      ],
+      "LAW-LG-20": [
+        "rh"
+      ],
+      "LAW-LIAA": [
+        "bsdO7"
+      ],
+      "LAW-LP-01": [
+        "rh"
+      ],
+      "LAW-LP-02": [
+        "rh"
+      ],
+      "LAW-LP-03": [
+        "rh"
+      ],
+      "LAW-LP-04": [
+        "rh"
+      ],
+      "LAW-LP-05": [
+        "rh"
+      ],
+      "LAW-LP-06": [
+        "rh"
+      ],
+      "LAW-LP-07": [
+        "rh"
+      ],
+      "LAW-LP-08": [
+        "rh"
+      ],
+      "LAW-LP-09": [
+        "rh"
+      ],
+      "LAW-LP-10": [
+        "rh"
+      ],
+      "LAW-LP-11": [
+        "rh"
+      ],
+      "LAW-LP-12": [
+        "rh"
+      ],
+      "LAW-LR-01": [
+        "rh"
+      ],
+      "LAW-LR-02": [
+        "rh"
+      ],
+      "LAW-LR-03": [
+        "rh"
+      ],
+      "LAW-LR-04": [
+        "rh"
+      ],
+      "LAW-LR-05": [
+        "rh"
+      ],
+      "LAW-LR-06": [
+        "rh"
+      ],
+      "LAW-LR-07": [
+        "rh"
+      ],
+      "LAW-LR-08": [
+        "rh"
+      ],
+      "LAW-LR-09": [
+        "rh"
+      ],
+      "LAW-LRAC": [
+        "hodgeB5"
+      ],
+      "LAW-LRQ": [
+        "ymB7"
+      ],
+      "LAW-LS-01": [
+        "rh"
+      ],
+      "LAW-LS-02": [
+        "rh"
+      ],
+      "LAW-LS-03": [
+        "rh"
+      ],
+      "LAW-LS-04": [
+        "rh"
+      ],
+      "LAW-LS-05": [
+        "rh"
+      ],
+      "LAW-LS-06": [
+        "rh"
+      ],
+      "LAW-LS-07": [
+        "rh"
+      ],
+      "LAW-LS-08": [
+        "rh"
+      ],
+      "LAW-LS-09": [
+        "rh"
+      ],
+      "LAW-LS-10": [
+        "rh"
+      ],
+      "OBL-01": [
+        "rh"
+      ],
+      "OBL-02": [
+        "beal"
+      ],
+      "OBL-03": [
+        "nsB3"
+      ],
+      "OBL-04": [
+        "nsB3",
+        "nsO3"
+      ],
+      "OBL-05": [
+        "pnp"
+      ],
+      "OBL-06": [
+        "modularidade",
+        "bsdO7"
+      ],
+      "OBL-07": [
+        "mordellWeil"
+      ],
+      "OBL-08": [
+        "mordellWeil",
+        "bsdB6"
+      ],
+      "OBL-09": [
+        "bsdO6"
+      ],
+      "OBL-10": [
+        "modularidade",
+        "bsdO7"
+      ],
+      "OBL-11": [
+        "hodgeB5"
+      ],
+      "OBL-12": [
+        "hodgeO5"
+      ],
+      "OBL-13": [
+        "ymB7"
+      ],
+      "OBL-14": [
+        "ymO8"
+      ],
+      "SIG-TERM-01": [
+        "rh"
+      ],
+      "SIG-TERM-02": [
+        "beal"
+      ],
+      "SIG-TERM-03": [
+        "nsB3"
+      ],
+      "SIG-TERM-04": [
+        "nsO3"
+      ],
+      "SIG-TERM-05": [
+        "pnp"
+      ],
+      "SIG-TERM-06": [
+        "modularidade"
+      ],
+      "SIG-TERM-07": [
+        "mordellWeil"
+      ],
+      "SIG-TERM-08": [
+        "bsdB6"
+      ],
+      "SIG-TERM-09": [
+        "bsdO6"
+      ],
+      "SIG-TERM-10": [
+        "bsdO7"
+      ],
+      "SIG-TERM-11": [
+        "hodgeB5"
+      ],
+      "SIG-TERM-12": [
+        "hodgeO5"
+      ],
+      "SIG-TERM-13": [
+        "ymB7"
+      ],
+      "SIG-TERM-14": [
+        "ymO8"
+      ],
+      "WIT-TERM-01": [
+        "rh"
+      ],
+      "WIT-TERM-03": [
+        "nsB3"
+      ],
+      "WIT-TERM-07": [
+        "mordellWeil"
+      ]
+    },
+    "por_obrigacao_registro": {
+      "O1": "rh",
+      "O2": "beal",
+      "B3": "nsB3",
+      "O3": "nsO3",
+      "O4": "pnp",
+      "sem_registro": "mordellWeil",
+      "B6": "bsdB6",
+      "O6": "bsdO6",
+      "O7": "bsdO7",
+      "B5": "hodgeB5",
+      "O5": "hodgeO5",
+      "B7": "ymB7",
+      "O8": "ymO8"
+    },
+    "por_arquivo": {
+      "atk-kernel/ATK/BSDContinuationBound.lean": [
+        "ATK.BSDContinuationBound.modularidade_of_refined"
+      ],
+      "atk-kernel/ATK/ClosedMathReal.lean": [
+        "ATK.ClosedMathReal.Lacunas",
+        "ATK.ClosedMathReal.NSReal",
+        "ATK.ClosedMathReal.EnunciadosReais",
+        "ATK.ClosedMathReal.ClosedMathRealAlvo",
+        "ATK.ClosedMathReal.closedMath_real",
+        "ATK.ClosedMathReal.enunciadosReais_de_lacunas",
+        "ATK.ClosedMathReal.lacuna_rh_iff",
+        "ATK.ClosedMathReal.lacuna_beal_iff",
+        "ATK.ClosedMathReal.lacuna_pnp_iff",
+        "ATK.ClosedMathReal.tres_lacunas_iff",
+        "ATK.ClosedMathReal.sem_lacunas_se_refutado"
+      ],
+      "atk-kernel/ATK/ConcreteProofGraph.lean": [
+        "ATK.ConcreteProofGraph.Endpoint",
+        "ATK.ConcreteProofGraph.statement",
+        "ATK.ConcreteProofGraph.exact_fields_iff",
+        "ATK.ConcreteProofGraph.initial",
+        "ATK.ConcreteProofGraph.verified_initial",
+        "ATK.ConcreteProofGraph.modularityRule",
+        "ATK.ConcreteProofGraph.modularity_from_o7",
+        "ATK.ConcreteProofGraph.closure_of_initial",
+        "ATK.ConcreteProofGraph.not_empty_at_initial",
+        "ATK.ConcreteProofGraph.compose_from_verified_coverage"
+      ],
+      "atk-kernel/ATK/ConsolidatedProof.lean": [
+        "ATK.ConsolidatedProof.rigidCore",
+        "ATK.ConsolidatedProof.deductiveClosure"
+      ],
+      "atk-kernel/ATK/FinalRoot.lean": [
+        "ATK.FinalRoot.PontesRestantes",
+        "ATK.FinalRoot.Produtores",
+        "ATK.FinalRoot.raiz_de_produtores",
+        "ATK.FinalRoot.produtores_fieis_de_raiz",
+        "ATK.FinalRoot.verde_fiel_iff",
+        "ATK.FinalRoot.rotas_RH",
+        "ATK.FinalRoot.rota_contracao_morta",
+        "ATK.FinalRoot.ns_depende_do_modelo",
+        "ATK.FinalRoot.pnp_depende_do_modelo"
+      ],
+      "atk-kernel/ATK/FinalRootSpec.lean": [
+        "ATK.FinalRootSpec.VerificationSpec",
+        "ATK.FinalRootSpec.UniversalIndex",
+        "ATK.FinalRootSpec.VERIFIED_INDEX",
+        "ATK.FinalRootSpec.FINAL_ROOT",
+        "ATK.FinalRootSpec.SReal",
+        "ATK.FinalRootSpec.SClay",
+        "ATK.FinalRootSpec.final_root_real_nonempty_iff",
+        "ATK.FinalRootSpec.lacunas_de_final_root_real",
+        "ATK.FinalRootSpec.alvo_de_final_root_real",
+        "ATK.FinalRootSpec.final_root_nonempty_iff",
+        "ATK.FinalRootSpec.produtores_de_final_root"
+      ],
+      "atk-kernel/ATK/LigacaoBSD.lean": [
+        "ATK.LigacaoBSD.MordellWeil",
+        "ATK.LigacaoBSD.Modularidade"
+      ],
+      "atk-kernel/ATK/MordellWeilGeral.lean": [
+        "ATK.MordellWeilGeral.mordellWeil"
+      ],
+      "atk-kernel/ATK/NSCriterio.lean": [
+        "ATK.NSCriterio.criterio"
+      ],
+      "atk-kernel/FINAL_ROOT/FINAL_ROOT.lean": [
+        "FINAL_ROOT.Spec",
+        "FINAL_ROOT.Root",
+        "FINAL_ROOT.SpecReal",
+        "FINAL_ROOT.FinalRootReal",
+        "FINAL_ROOT.Campo",
+        "FINAL_ROOT.enunciado",
+        "FINAL_ROOT.exato_real",
+        "FINAL_ROOT.lacunas_de_real",
+        "FINAL_ROOT.alvo_de_real",
+        "FINAL_ROOT.exato_clay",
+        "FINAL_ROOT.produtores_de_clay",
+        "FINAL_ROOT.campos_iff_lacunas",
+        "FINAL_ROOT.fechamento_condicional",
+        "FINAL_ROOT.campos_iniciais",
+        "FINAL_ROOT.modularidade_de_O7",
+        "FINAL_ROOT.nucleo_rigido_nao_vazio",
+        "FINAL_ROOT.compor_de_cobertura",
+        "FINAL_ROOT.raiz_de_produtores",
+        "FINAL_ROOT.produtores_fieis_de_raiz",
+        "FINAL_ROOT.tres_lacunas_iff",
+        "FINAL_ROOT.ponte_B1",
+        "FINAL_ROOT.ponte_B3",
+        "FINAL_ROOT.ponte_B4",
+        "FINAL_ROOT.ligacao_L1",
+        "FINAL_ROOT.ligacao_L2",
+        "FINAL_ROOT.ligacao_L2_fiel",
+        "FINAL_ROOT.mordellWeil_fg",
+        "FINAL_ROOT.nonempty_iff_campos",
+        "FINAL_ROOT.campo_nsB3",
+        "FINAL_ROOT.campo_mordellWeil",
+        "FINAL_ROOT.campos_de_residuo",
+        "FINAL_ROOT.nonempty_iff_residuo",
+        "FINAL_ROOT.alvo_de_residuo",
+        "FINAL_ROOT.vazio_se_refutado"
+      ]
+    },
+    "leis_por_familia": {
+      "LAW-LC": [
+        "LAW-LC-01",
+        "LAW-LC-02",
+        "LAW-LC-03",
+        "LAW-LC-04",
+        "LAW-LC-05",
+        "LAW-LC-06",
+        "LAW-LC-07",
+        "LAW-LC-08",
+        "LAW-LC-09",
+        "LAW-LC-10"
+      ],
+      "LAW-LCA": [
+        "LAW-LCA"
+      ],
+      "LAW-LCDU": [
+        "LAW-LCDU"
+      ],
+      "LAW-LCPB": [
+        "LAW-LCPB"
+      ],
+      "LAW-LCPS": [
+        "LAW-LCPS"
+      ],
+      "LAW-LD": [
+        "LAW-LD-01",
+        "LAW-LD-02",
+        "LAW-LD-03",
+        "LAW-LD-04",
+        "LAW-LD-05",
+        "LAW-LD-06",
+        "LAW-LD-07",
+        "LAW-LD-08",
+        "LAW-LD-09",
+        "LAW-LD-10",
+        "LAW-LD-11",
+        "LAW-LD-12"
+      ],
+      "LAW-LDAR": [
+        "LAW-LDAR"
+      ],
+      "LAW-LELE": [
+        "LAW-LELE"
+      ],
+      "LAW-LEP": [
+        "LAW-LEP"
+      ],
+      "LAW-LEXP": [
+        "LAW-LEXP"
+      ],
+      "LAW-LG": [
+        "LAW-LG-01",
+        "LAW-LG-02",
+        "LAW-LG-03",
+        "LAW-LG-04",
+        "LAW-LG-05",
+        "LAW-LG-06",
+        "LAW-LG-07",
+        "LAW-LG-08",
+        "LAW-LG-09",
+        "LAW-LG-10",
+        "LAW-LG-11",
+        "LAW-LG-12",
+        "LAW-LG-13",
+        "LAW-LG-14",
+        "LAW-LG-15",
+        "LAW-LG-16",
+        "LAW-LG-17",
+        "LAW-LG-18",
+        "LAW-LG-19",
+        "LAW-LG-20"
+      ],
+      "LAW-LIAA": [
+        "LAW-LIAA"
+      ],
+      "LAW-LP": [
+        "LAW-LP-01",
+        "LAW-LP-02",
+        "LAW-LP-03",
+        "LAW-LP-04",
+        "LAW-LP-05",
+        "LAW-LP-06",
+        "LAW-LP-07",
+        "LAW-LP-08",
+        "LAW-LP-09",
+        "LAW-LP-10",
+        "LAW-LP-11",
+        "LAW-LP-12"
+      ],
+      "LAW-LR": [
+        "LAW-LR-01",
+        "LAW-LR-02",
+        "LAW-LR-03",
+        "LAW-LR-04",
+        "LAW-LR-05",
+        "LAW-LR-06",
+        "LAW-LR-07",
+        "LAW-LR-08",
+        "LAW-LR-09"
+      ],
+      "LAW-LRAC": [
+        "LAW-LRAC"
+      ],
+      "LAW-LRQ": [
+        "LAW-LRQ"
+      ],
+      "LAW-LS": [
+        "LAW-LS-01",
+        "LAW-LS-02",
+        "LAW-LS-03",
+        "LAW-LS-04",
+        "LAW-LS-05",
+        "LAW-LS-06",
+        "LAW-LS-07",
+        "LAW-LS-08",
+        "LAW-LS-09",
+        "LAW-LS-10"
+      ],
+      "LAW-TR-LAW": [
+        "LAW-TR-LAW-1",
+        "LAW-TR-LAW-10",
+        "LAW-TR-LAW-11",
+        "LAW-TR-LAW-12",
+        "LAW-TR-LAW-13",
+        "LAW-TR-LAW-14",
+        "LAW-TR-LAW-15",
+        "LAW-TR-LAW-16",
+        "LAW-TR-LAW-17",
+        "LAW-TR-LAW-2",
+        "LAW-TR-LAW-3",
+        "LAW-TR-LAW-4",
+        "LAW-TR-LAW-5",
+        "LAW-TR-LAW-6",
+        "LAW-TR-LAW-7",
+        "LAW-TR-LAW-8",
+        "LAW-TR-LAW-9"
+      ]
+    },
+    "rotas_condicionais": [
+      "COND-TERM-01",
+      "COND-TERM-02",
+      "COND-TERM-03",
+      "COND-TERM-04",
+      "COND-TERM-05",
+      "COND-TERM-06",
+      "COND-TERM-07",
+      "COND-TERM-08",
+      "COND-TERM-09",
+      "COND-TERM-10",
+      "COND-TERM-11",
+      "COND-TERM-12",
+      "COND-TERM-13",
+      "COND-TERM-14",
+      "COND-TERM-15",
+      "COND-TERM-16",
+      "COND-TERM-17",
+      "COND-TERM-18",
+      "COND-TERM-19"
+    ]
+  },
+  "estado_calculado": {
+    "raiz_lean": "FINAL_ROOT.FinalRootReal",
+    "criterio_exato": "FINAL_ROOT.nonempty_iff_campos",
+    "campos_com_termo_no_kernel": "2/14",
+    "com_termo": [
+      "nsB3",
+      "mordellWeil"
+    ],
+    "residuo": [
+      "rh",
+      "beal",
+      "nsO3",
+      "pnp",
+      "modularidade",
+      "bsdB6",
+      "bsdO6",
+      "bsdO7",
+      "hodgeB5",
+      "hodgeO5",
+      "ymB7",
+      "ymO8"
+    ],
+    "habitante_terminal": false,
+    "terminal_certified": false,
+    "registro_FINAL_ROOT_real": "1/14",
+    "divergencia_registro_kernel": {
+      "campos": [
+        "mordellWeil"
+      ],
+      "nota": "têm termo no kernel mas não têm obrigação própria no registro (convergencia.py os marca sem_registro), por isso o registro conta 1/14"
+    },
+    "registro_atualizado": "2026-12-22T07:56:00Z"
+  },
+  "gerado_por": {
+    "script": "atk-kernel/FINAL_ROOT/FINAL_ROOT.py",
+    "comando": "python3 atk-kernel/FINAL_ROOT/FINAL_ROOT.py generate",
+    "regra": "chaves anteriores preservadas; chaves deste gerador reescritas a cada geração"
+  },
+  "cadeias_que_fecham": [
+    {
+      "id": "L1",
+      "linha": "NS",
+      "papel": "ligacao",
+      "estado": "VERIFIED",
+      "estado_declarado": "CLOSED",
+      "verificado_pelo_kernel": true,
+      "vetor": {
+        "verdadeiro": 100,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 0
+      },
+      "enunciado_lean": "ATK.LigacaoNS.modeloNS",
+      "referencia": "soluções suaves/fracas de NS em ℝ³ e enstrofia, a partir de objetos da Mathlib",
+      "dependencias": [
+        "B3",
+        "O3"
+      ],
+      "evidencia_kernel": [
+        {
+          "teorema": "ATK.LigacaoNS.clayA_iff",
+          "designado": true,
+          "resultado_kernel": "OK",
+          "axiomas": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "arquivo": "atk-kernel/ATK/LigacaoNS.lean",
+          "linha": 117,
+          "no_fecho_de_FINAL_ROOT": true,
+          "sha256_auditado": "3f3783fc28394feb2d42b2bc6a0b8960ccf9b72217ed4e23560578be20bddf76",
+          "fonte_inalterada": true,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/3b33861d1b22547dc6ed67f03fed185f16fccbab/atk-kernel/ATK/LigacaoNS.lean#L117"
+        }
+      ]
+    },
+    {
+      "id": "mordellWeil",
+      "linha": "BSD",
+      "papel": "campo",
+      "estado": "TERMO_NO_KERNEL_SEM_REGISTRO_VERIFIED",
+      "enunciado_lean": "ATK.LigacaoBSD.MordellWeil",
+      "referencia": "Mordell 1922; Weil 1929",
+      "evidencia_kernel": [
+        {
+          "teorema": "ATK.MordellWeilGeral.mordellWeil",
+          "arquivo": "atk-kernel/ATK/MordellWeilGeral.lean",
+          "linha": 277,
+          "no_fecho_de_FINAL_ROOT": true,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/22f2eee9b83d4e074285b0410663ae5e444e05e5/atk-kernel/ATK/MordellWeilGeral.lean#L277"
+        }
+      ]
+    }
+  ],
+  "parametros_divergentes": [
+    {
+      "campo": "rh",
+      "tipo": "MAPEAMENTO_CAMPO_OBRIGACAO",
+      "convergencia_py": "O1",
+      "registro_unico_py": "O1m",
+      "efeito": "FINAL_ROOT_real (convergencia.py) e registro único contam o campo por obrigações diferentes"
+    },
+    {
+      "campo": "nsB3",
+      "tipo": "TERMO_NO_KERNEL_E_REGISTRO_NAO_VERIFICADO",
+      "obrigacao": "B3",
+      "estado_registro": "VERIFICATION_REQUIRED",
+      "estado_declarado": "PROVADA_NO_KERNEL",
+      "termo": "ATK.NSCriterio.criterio",
+      "arquivo": "atk-kernel/ATK/NSCriterio.lean",
+      "linha": 228,
+      "correcao_exata_proposta": [
+        "atk-kernel/scripts/obligations.json: acrescentar {\"id\": \"B3\", \"status\": \"PROVADA_NO_KERNEL\", \"proof_theorem\": \"ATK.NSCriterio.criterio\"}",
+        "atk-kernel/mcnf/convergencia.py lacunas14: (None, \"nsB3\") → (\"B3\", \"nsB3\")",
+        "atk-kernel/audits/auditoria_axiomas.tsv: linha TEOREMA OK ATK.NSCriterio.criterio com o #print axioms observado",
+        "efeito esperado: FINAL_ROOT_real passa de 1/14 a 2/14"
+      ],
+      "aplicada": false,
+      "motivo_nao_aplicada": "obligations.json, convergencia.py e a auditoria TSV alimentam o Railway; a mudança fica proposta para decisão humana"
+    },
+    {
+      "campo": "nsB3",
+      "tipo": "OBL_HISTORICO_COM_TERMO_ATUAL",
+      "OBL": "OBL-03",
+      "status_OBL": "HISTORICAL_CERTIFICATE_RECOVERED",
+      "termo_atual": "ATK.NSCriterio.criterio",
+      "efeito": "o registro OBL ainda descreve só um certificado histórico; o termo atual está no kernel"
+    },
+    {
+      "campo": "modularidade",
+      "tipo": "MAPEAMENTO_CAMPO_OBRIGACAO",
+      "convergencia_py": "sem_registro",
+      "registro_unico_py": "Mod",
+      "efeito": "FINAL_ROOT_real (convergencia.py) e registro único contam o campo por obrigações diferentes"
+    },
+    {
+      "campo": "mordellWeil",
+      "tipo": "MAPEAMENTO_CAMPO_OBRIGACAO",
+      "convergencia_py": "sem_registro",
+      "registro_unico_py": "MW",
+      "efeito": "FINAL_ROOT_real (convergencia.py) e registro único contam o campo por obrigações diferentes"
+    },
+    {
+      "campo": "mordellWeil",
+      "tipo": "TERMO_NO_KERNEL_E_REGISTRO_NAO_VERIFICADO",
+      "obrigacao": "MW",
+      "estado_registro": "PROOF_REQUIRED",
+      "estado_declarado": "PUBLICADA_NAO_FORMALIZADA",
+      "termo": "ATK.MordellWeilGeral.mordellWeil",
+      "arquivo": "atk-kernel/ATK/MordellWeilGeral.lean",
+      "linha": 277,
+      "correcao_exata_proposta": [
+        "atk-kernel/scripts/obligations.json: acrescentar {\"id\": \"MW\", \"status\": \"PROVADA_NO_KERNEL\", \"proof_theorem\": \"ATK.MordellWeilGeral.mordellWeil\"}",
+        "atk-kernel/mcnf/convergencia.py lacunas14: (None, \"mordellWeil\") → (\"MW\", \"mordellWeil\")",
+        "atk-kernel/audits/auditoria_axiomas.tsv: linha TEOREMA OK ATK.MordellWeilGeral.mordellWeil com o #print axioms observado",
+        "efeito esperado: FINAL_ROOT_real passa de 1/14 a 2/14"
+      ],
+      "aplicada": false,
+      "motivo_nao_aplicada": "obligations.json, convergencia.py e a auditoria TSV alimentam o Railway; a mudança fica proposta para decisão humana"
+    },
+    {
+      "campo": "mordellWeil",
+      "tipo": "OBL_HISTORICO_COM_TERMO_ATUAL",
+      "OBL": "OBL-07",
+      "status_OBL": "HISTORICAL_CERTIFICATE_RECOVERED",
+      "termo_atual": "ATK.MordellWeilGeral.mordellWeil",
+      "efeito": "o registro OBL ainda descreve só um certificado histórico; o termo atual está no kernel"
+    }
+  ],
+  "detalhe_por_campo": {
+    "rh": {
+      "OBL": "OBL-01",
+      "nome": "RH",
+      "enunciado_exato": "RH.produtor",
+      "fonte_original": {
+        "repo": "ShantiDraconis/M-Core",
+        "commit": "c29e19de5fed393d198c08771378de040d9bd86b",
+        "blob": "7742d094629eb748f0fe6d3938c65f879f207377",
+        "path": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+        "linha": null,
+        "declaracao": null,
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json"
+      },
+      "status_OBL": "Aberta",
+      "premissas": [
+        {
+          "id": "OBL-01-P01",
+          "status": "EXCLUDED_EXTERNAL_PROOF_BY_USER_POLICY",
+          "enunciado": "_root_.riemannHypothesis",
+          "fonte": {
+            "repo": "lsernau/grh-lean",
+            "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+            "blob": null,
+            "path": null,
+            "linha": null,
+            "declaracao": null,
+            "link": null
+          },
+          "escopo": "External proof requires faithful statement and dependency audit"
+        },
+        {
+          "id": "OBL-01-P02",
+          "status": "OPEN_CORE",
+          "enunciado": "∃ K : ℝ, ∀ N : ℕ, DN N ≤ K / Real.log ((N : ℝ) + 2)",
+          "fonte": null,
+          "escopo": null
+        }
+      ],
+      "cadeia_certificada": null,
+      "SIG": {
+        "id": "SIG-TERM-01",
+        "enunciado": "rh : RH.produtor",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 55,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean#L55"
+        }
+      },
+      "CERT": {
+        "id": "CERT-TERM-01",
+        "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "0f3065c78fb9b152021618bdb78660363828c1c1",
+          "blob": "249834508aa5303bcc4e7f7c865d75a353ff0865",
+          "path": "FINAL_ROOT/OBL-01.json",
+          "linha": 26,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/0f3065c78fb9b152021618bdb78660363828c1c1/FINAL_ROOT/OBL-01.json#L26"
+        }
+      },
+      "WIT": [
+        {
+          "id": "WIT-TERM-01",
+          "enunciado": "theorem produtor : Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) :=",
+          "conclusao": {
+            "alvo": "RH.produtor",
+            "fidelidade": "NOT_VERIFIED"
+          },
+          "fonte": {
+            "repo": "ShantiDraconis/M-Core",
+            "commit": "b669daf786a696bdc017c74639a42494a2fdc765",
+            "blob": "249834508aa5303bcc4e7f7c865d75a353ff0865",
+            "path": "FINAL_ROOT/OBL-01.json",
+            "linha": null,
+            "declaracao": null,
+            "link": "https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/FINAL_ROOT/OBL-01.json"
+          }
+        }
+      ],
+      "registro": {
+        "id": "O1",
+        "estado": "OPEN_MATH",
+        "referencia": "∃K ∀N, D_N ≤ K/log(N+2) — mais forte que RH",
+        "parametros": [
+          "Fronteira.RodgersTao",
+          "Fronteira.RH_iff_Lambda",
+          "Fronteira.deBruijnNewman = 0",
+          "PlattTrudgian2021",
+          "JanelaArb2026"
+        ],
+        "dependencias": [
+          "B1",
+          "O1m",
+          "B9",
+          "B10"
+        ],
+        "certificado_exigido": "teorema sem hipóteses `ATK.Conditional.Riemann.UniformLogBound` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py"
+      }
+    },
+    "beal": {
+      "OBL": "OBL-02",
+      "nome": "Beal",
+      "enunciado_exato": "Beal.produtor",
+      "fonte_original": {
+        "repo": "ShantiDraconis/M-Core",
+        "commit": "c29e19de5fed393d198c08771378de040d9bd86b",
+        "blob": "7742d094629eb748f0fe6d3938c65f879f207377",
+        "path": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+        "linha": null,
+        "declaracao": null,
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json"
+      },
+      "status_OBL": "Aberta",
+      "premissas": [
+        {
+          "id": "OBL-02-P01",
+          "status": "OPEN_CORE",
+          "enunciado": "Exclude all coprime solutions in the residual descent domain; partial Fermat/Darmon–Merel branches do not cover the full residual.",
+          "fonte": {
+            "repo": "ShantiDraconis/M-Core",
+            "commit": "b669daf786a696bdc017c74639a42494a2fdc765",
+            "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+            "path": "atk-kernel/ATK/Termos.lean",
+            "linha": 76,
+            "declaracao": null,
+            "link": "https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/Termos.lean#L76"
+          },
+          "escopo": null
+        }
+      ],
+      "cadeia_certificada": null,
+      "SIG": {
+        "id": "SIG-TERM-02",
+        "enunciado": "beal : Beal.produtor",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 57,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean#L57"
+        }
+      },
+      "CERT": {
+        "id": "CERT-TERM-02",
+        "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "0f3065c78fb9b152021618bdb78660363828c1c1",
+          "blob": "3153962fa37d4b158a796b1dccdf8e90c36e90a2",
+          "path": "FINAL_ROOT/OBL-02.json",
+          "linha": 26,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/0f3065c78fb9b152021618bdb78660363828c1c1/FINAL_ROOT/OBL-02.json#L26"
+        }
+      },
+      "WIT": [],
+      "registro": {
+        "id": "O2",
+        "estado": "OPEN_MATH",
+        "referencia": "Exclusão residual (mdc(x,y,z) sem fator 3 nem 4), equivalente a Beal sem hipóteses: ATK.BealCompleto.beal_incondicional. Mesmo produtor de terminal_gates.json e de terminal-templates/Beal.lean.tpl.",
+        "parametros": [
+          "BealConjecture",
+          "ExclusaoResidualDescida",
+          "FirstRealOpenMath",
+          "produtor",
+          "GCDLowerBoundSmallExponents"
+        ],
+        "dependencias": [
+          "B2",
+          "B8"
+        ],
+        "certificado_exigido": "teorema sem hipóteses `ATK.BealFermatDescent.ExclusaoResidualDescida` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py"
+      }
+    },
+    "nsB3": {
+      "OBL": "OBL-03",
+      "nome": "NS-B3",
+      "enunciado_exato": "NS.ponteB3 ATK.LigacaoNS.modeloNS",
+      "fonte_original": {
+        "repo": "ShantiDraconis/M-Core",
+        "commit": "c29e19de5fed393d198c08771378de040d9bd86b",
+        "blob": "7742d094629eb748f0fe6d3938c65f879f207377",
+        "path": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+        "linha": null,
+        "declaracao": null,
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json"
+      },
+      "status_OBL": "HISTORICAL_CERTIFICATE_RECOVERED",
+      "premissas": [
+        {
+          "id": "OBL-03-P01",
+          "status": "HISTORICAL_TYPE_AND_AXIOM_AUDIT_PASS",
+          "enunciado": null,
+          "fonte": {
+            "repo": "ShantiDraconis/M-Core",
+            "commit": "353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43",
+            "blob": "1e07e3abdd5ce3aa3462554f769c5747fe2caf56",
+            "path": "docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json",
+            "linha": null,
+            "declaracao": null,
+            "link": "https://github.com/ShantiDraconis/M-Core/blob/353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43/docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json"
+          },
+          "escopo": "Closed term at exact historical revision"
+        },
+        {
+          "id": "OBL-03-P02",
+          "status": "CURRENT_DEPENDENCY_REUSE_PENDING",
+          "enunciado": null,
+          "fonte": {
+            "repo": "ShantiDraconis/M-Core",
+            "commit": "353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43",
+            "blob": "1e07e3abdd5ce3aa3462554f769c5747fe2caf56",
+            "path": "docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json",
+            "linha": null,
+            "declaracao": null,
+            "link": "https://github.com/ShantiDraconis/M-Core/blob/353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43/docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json"
+          },
+          "escopo": "Compare complete dependency closure and toolchain before promotion"
+        }
+      ],
+      "cadeia_certificada": {
+        "declaracao": "ATK.NSCriterio.criterio",
+        "arquivo": "atk-kernel/ATK/NSCriterio.lean",
+        "linha": 228,
+        "commit": "976198e0b42d1e9ec7c6fb1fb364dc777adfdc53",
+        "print_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "status": "CERTIFIED_AT_HISTORICAL_PIN_CURRENT_REUSE_PENDING",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/976198e0b42d1e9ec7c6fb1fb364dc777adfdc53/atk-kernel/ATK/NSCriterio.lean#L228"
+      },
+      "SIG": {
+        "id": "SIG-TERM-03",
+        "enunciado": "nsB3 : NS.ponteB3 ATK.LigacaoNS.modeloNS",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 59,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean#L59"
+        }
+      },
+      "CERT": {
+        "id": "CERT-TERM-03",
+        "status": "HISTORICAL_TYPE_CHECK_REPORTED",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "0f3065c78fb9b152021618bdb78660363828c1c1",
+          "blob": "06c20abaec92f5bf1731dd67fc2ce02df44a6e94",
+          "path": "FINAL_ROOT/OBL-03.json",
+          "linha": 26,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/0f3065c78fb9b152021618bdb78660363828c1c1/FINAL_ROOT/OBL-03.json#L26"
+        }
+      },
+      "WIT": [
+        {
+          "id": "WIT-TERM-03",
+          "enunciado": "theorem B3 : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS :=",
+          "conclusao": {
+            "alvo": "NS.ponteB3 ATK.LigacaoNS.modeloNS",
+            "fidelidade": "NOT_VERIFIED"
+          },
+          "fonte": {
+            "repo": "ShantiDraconis/M-Core",
+            "commit": "b669daf786a696bdc017c74639a42494a2fdc765",
+            "blob": "11b9ad5402860e3c37051de5a92901c114b5f75e",
+            "path": "FINAL_ROOT/OBL-03.json",
+            "linha": null,
+            "declaracao": null,
+            "link": "https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/FINAL_ROOT/OBL-03.json"
+          }
+        }
+      ],
+      "registro": {
+        "id": "B3",
+        "estado": "VERIFICATION_REQUIRED",
+        "referencia": "Leray 1934 + teoria local clássica",
+        "parametros": [
+          "∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap ATK.LigacaoNS.E3 ATK.LigacaoNS.E3, (∀ x, ATK.LigacaoNS.div u₀ x = 0) → ∃ U P, ATK.LigacaoNS.SolucaoGlobal ν u₀ U P",
+          "EnstrophyAPrioriBound modeloNS",
+          "EnstrofiaGlobal",
+          "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS",
+          "ATK.FC.NS.ExistenceAndSmoothnessR3"
+        ],
+        "dependencias": [
+          "O3",
+          "L1"
+        ],
+        "certificado_exigido": "teorema sem hipóteses `ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py"
+      }
+    },
+    "nsO3": {
+      "OBL": "OBL-04",
+      "nome": "NS-O3",
+      "enunciado_exato": "NS.produtorO3 ATK.LigacaoNS.modeloNS",
+      "fonte_original": {
+        "repo": "ShantiDraconis/M-Core",
+        "commit": "c29e19de5fed393d198c08771378de040d9bd86b",
+        "blob": "7742d094629eb748f0fe6d3938c65f879f207377",
+        "path": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+        "linha": null,
+        "declaracao": null,
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json"
+      },
+      "status_OBL": "Aberta",
+      "premissas": [
+        {
+          "id": "OBL-04-P01",
+          "status": "OPEN_CORE",
+          "enunciado": "Uniform a priori enstrophy bound on each finite admissible time interval in modeloNS; historical B3 is a blowup criterion, not this estimate.",
+          "fonte": {
+            "repo": "ShantiDraconis/M-Core",
+            "commit": "b669daf786a696bdc017c74639a42494a2fdc765",
+            "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+            "path": "atk-kernel/ATK/Termos.lean",
+            "linha": 140,
+            "declaracao": null,
+            "link": "https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/Termos.lean#L140"
+          },
+          "escopo": null
+        }
+      ],
+      "cadeia_certificada": null,
+      "SIG": {
+        "id": "SIG-TERM-04",
+        "enunciado": "nsO3 : NS.produtorO3 ATK.LigacaoNS.modeloNS",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 61,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean#L61"
+        }
+      },
+      "CERT": {
+        "id": "CERT-TERM-04",
+        "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "9a608c676dfc5136191c7145977e92bac19d8f2f",
+          "blob": "6a134d3b644465ca0b20f3ca0ede69b5d15662d4",
+          "path": "FINAL_ROOT/OBL-04.json",
+          "linha": 26,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/9a608c676dfc5136191c7145977e92bac19d8f2f/FINAL_ROOT/OBL-04.json#L26"
+        }
+      },
+      "WIT": [],
+      "registro": {
+        "id": "O3",
+        "estado": "OPEN_MATH",
+        "referencia": "cota a priori da enstrofia — a rota G5 do lane (S ≤ θνz + C·y²) foi refutada em 12/10 (M-Core fix/ns-scaling-false, ns_19_false)",
+        "parametros": [
+          "∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap ATK.LigacaoNS.E3 ATK.LigacaoNS.E3, (∀ x, ATK.LigacaoNS.div u₀ x = 0) → ∃ U P, ATK.LigacaoNS.SolucaoGlobal ν u₀ U P",
+          "EnstrophyAPrioriBound modeloNS",
+          "EnstrofiaGlobal",
+          "ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS",
+          "ATK.FC.NS.ExistenceAndSmoothnessR3"
+        ],
+        "dependencias": [
+          "B3",
+          "L1"
+        ],
+        "certificado_exigido": "teorema sem hipóteses `ATK.Conditional.NavierStokes.EnstrophyAPrioriBound` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py"
+      }
+    },
+    "pnp": {
+      "OBL": "OBL-05",
+      "nome": "P vs NP",
+      "enunciado_exato": "PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+      "fonte_original": {
+        "repo": "ShantiDraconis/M-Core",
+        "commit": "c29e19de5fed393d198c08771378de040d9bd86b",
+        "blob": "7742d094629eb748f0fe6d3938c65f879f207377",
+        "path": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+        "linha": null,
+        "declaracao": null,
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json"
+      },
+      "status_OBL": "Aberta",
+      "premissas": [
+        {
+          "id": "OBL-05-P01",
+          "status": "OPEN_CORE",
+          "enunciado": "Prove SAT outside P in fixed faithful Turing model; arbitrary encoding countermodel cannot be reused.",
+          "fonte": {
+            "repo": "ShantiDraconis/M-Core",
+            "commit": "b669daf786a696bdc017c74639a42494a2fdc765",
+            "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+            "path": "atk-kernel/ATK/Termos.lean",
+            "linha": 193,
+            "declaracao": null,
+            "link": "https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/Termos.lean#L193"
+          },
+          "escopo": null
+        }
+      ],
+      "cadeia_certificada": null,
+      "SIG": {
+        "id": "SIG-TERM-05",
+        "enunciado": "pnp : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 63,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean#L63"
+        }
+      },
+      "CERT": {
+        "id": "CERT-TERM-05",
+        "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "9a608c676dfc5136191c7145977e92bac19d8f2f",
+          "blob": "03b364ae11968bd5d6ecc08ceea7d6b38143f6e1",
+          "path": "FINAL_ROOT/OBL-05.json",
+          "linha": 26,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/9a608c676dfc5136191c7145977e92bac19d8f2f/FINAL_ROOT/OBL-05.json#L26"
+        }
+      },
+      "WIT": [],
+      "registro": {
+        "id": "O4",
+        "estado": "OPEN_MATH",
+        "referencia": "SAT ∉ P (equivalente a P ≠ NP dada B4) — no lane: G2.1 = UniversalFailure(SATBits), aberta",
+        "parametros": [
+          "SATLowerBoundCertificate",
+          "UniversalSATFailure",
+          "ATK.LigacaoPNP.PneNP",
+          "ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+          "ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP"
+        ],
+        "dependencias": [
+          "B4",
+          "L2"
+        ],
+        "certificado_exigido": "teorema sem hipóteses `ATK.Conditional.PvsNP.SATNotInP` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py"
+      }
+    },
+    "modularidade": {
+      "OBL": "OBL-06",
+      "nome": "BSD-Modularidade",
+      "enunciado_exato": "ATK.LigacaoBSD.Modularidade",
+      "fonte_original": {
+        "repo": "ShantiDraconis/M-Core",
+        "commit": "c29e19de5fed393d198c08771378de040d9bd86b",
+        "blob": "7742d094629eb748f0fe6d3938c65f879f207377",
+        "path": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+        "linha": null,
+        "declaracao": null,
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json"
+      },
+      "status_OBL": "Aberta",
+      "premissas": [
+        {
+          "id": "OBL-06-P01",
+          "status": "OPEN_CORE",
+          "enunciado": "Entire continuation and required finite analytic order for every genuine elliptic curve; conditional derivation via refined O7 remains available.",
+          "fonte": {
+            "repo": "ShantiDraconis/M-Core",
+            "commit": "b669daf786a696bdc017c74639a42494a2fdc765",
+            "blob": "483dcaa51021440a2631c42bfe4065806bc8a99e",
+            "path": "atk-kernel/ATK/LigacaoBSD.lean",
+            "linha": 85,
+            "declaracao": null,
+            "link": "https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/LigacaoBSD.lean#L85"
+          },
+          "escopo": null
+        }
+      ],
+      "cadeia_certificada": null,
+      "SIG": {
+        "id": "SIG-TERM-06",
+        "enunciado": "modularidade : ATK.LigacaoBSD.Modularidade",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 65,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean#L65"
+        }
+      },
+      "CERT": {
+        "id": "CERT-TERM-06",
+        "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "9a608c676dfc5136191c7145977e92bac19d8f2f",
+          "blob": "1ded2d683d7bc1ceafb36eb121f1910c717a268b",
+          "path": "FINAL_ROOT/OBL-06.json",
+          "linha": 26,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/9a608c676dfc5136191c7145977e92bac19d8f2f/FINAL_ROOT/OBL-06.json#L26"
+        }
+      },
+      "WIT": [],
+      "registro": {
+        "id": "sem_registro",
+        "estado": null,
+        "referencia": null,
+        "parametros": null,
+        "dependencias": null,
+        "certificado_exigido": null
+      }
+    },
+    "mordellWeil": {
+      "OBL": "OBL-07",
+      "nome": "BSD-Mordell-Weil",
+      "enunciado_exato": "ATK.LigacaoBSD.MordellWeil",
+      "fonte_original": {
+        "repo": "ShantiDraconis/M-Core",
+        "commit": "c29e19de5fed393d198c08771378de040d9bd86b",
+        "blob": "7742d094629eb748f0fe6d3938c65f879f207377",
+        "path": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+        "linha": null,
+        "declaracao": null,
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json"
+      },
+      "status_OBL": "HISTORICAL_CERTIFICATE_RECOVERED",
+      "premissas": [
+        {
+          "id": "OBL-07-P01",
+          "status": "HISTORICAL_TYPE_AND_AXIOM_AUDIT_PASS",
+          "enunciado": null,
+          "fonte": {
+            "repo": "ShantiDraconis/M-Core",
+            "commit": "353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43",
+            "blob": "1e07e3abdd5ce3aa3462554f769c5747fe2caf56",
+            "path": "docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json",
+            "linha": null,
+            "declaracao": null,
+            "link": "https://github.com/ShantiDraconis/M-Core/blob/353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43/docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json"
+          },
+          "escopo": "Closed term at exact historical revision"
+        },
+        {
+          "id": "OBL-07-P02",
+          "status": "CURRENT_DEPENDENCY_REUSE_PENDING",
+          "enunciado": null,
+          "fonte": {
+            "repo": "ShantiDraconis/M-Core",
+            "commit": "353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43",
+            "blob": "1e07e3abdd5ce3aa3462554f769c5747fe2caf56",
+            "path": "docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json",
+            "linha": null,
+            "declaracao": null,
+            "link": "https://github.com/ShantiDraconis/M-Core/blob/353b3fe2b5fad2ad9bfe1c58b48991d3099b2d43/docs/FINAL_ROOT_CERTIFICATES_BRIDGES_020.json"
+          },
+          "escopo": "Compare complete dependency closure and toolchain before promotion"
+        }
+      ],
+      "cadeia_certificada": {
+        "declaracao": "ATK.MordellWeilGeral.mordellWeil",
+        "arquivo": "atk-kernel/ATK/MordellWeilGeral.lean",
+        "linha": 277,
+        "commit": "976198e0b42d1e9ec7c6fb1fb364dc777adfdc53",
+        "print_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "status": "CERTIFIED_AT_HISTORICAL_PIN_CURRENT_REUSE_PENDING",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/976198e0b42d1e9ec7c6fb1fb364dc777adfdc53/atk-kernel/ATK/MordellWeilGeral.lean#L277"
+      },
+      "SIG": {
+        "id": "SIG-TERM-07",
+        "enunciado": "mordellWeil : ATK.LigacaoBSD.MordellWeil",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 67,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean#L67"
+        }
+      },
+      "CERT": {
+        "id": "CERT-TERM-07",
+        "status": "HISTORICAL_TYPE_CHECK_REPORTED",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "e31af679cfd95c33ddcf8cb28a6363369c3d1a06",
+          "blob": "8d30c75c28d26ef1e8eccf8e1c38590fdaec96fa",
+          "path": "FINAL_ROOT/OBL-07.json",
+          "linha": 26,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/e31af679cfd95c33ddcf8cb28a6363369c3d1a06/FINAL_ROOT/OBL-07.json#L26"
+        }
+      },
+      "WIT": [
+        {
+          "id": "WIT-TERM-07",
+          "enunciado": "theorem mordellWeil : ATK.LigacaoBSD.MordellWeil :=",
+          "conclusao": {
+            "alvo": "ATK.LigacaoBSD.MordellWeil",
+            "fidelidade": "NOT_VERIFIED"
+          },
+          "fonte": {
+            "repo": "ShantiDraconis/M-Core",
+            "commit": "b669daf786a696bdc017c74639a42494a2fdc765",
+            "blob": "509b10c8750f89827d833ef75311edb88b69178a",
+            "path": "FINAL_ROOT/OBL-07.json",
+            "linha": null,
+            "declaracao": null,
+            "link": "https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/FINAL_ROOT/OBL-07.json"
+          }
+        }
+      ],
+      "registro": {
+        "id": "sem_registro",
+        "estado": null,
+        "referencia": null,
+        "parametros": null,
+        "dependencias": null,
+        "certificado_exigido": null
+      }
+    },
+    "bsdB6": {
+      "OBL": "OBL-08",
+      "nome": "BSD-B6",
+      "enunciado_exato": "BSD.ponteB6 ATK.BSDRefinada.modeloCompleto",
+      "fonte_original": {
+        "repo": "ShantiDraconis/M-Core",
+        "commit": "c29e19de5fed393d198c08771378de040d9bd86b",
+        "blob": "7742d094629eb748f0fe6d3938c65f879f207377",
+        "path": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+        "linha": null,
+        "declaracao": null,
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json"
+      },
+      "status_OBL": "Aberta",
+      "premissas": [
+        {
+          "id": "OBL-08-P01",
+          "status": "OPEN_CORE",
+          "enunciado": "Transport Gross–Zagier and Kolyvagin to the same genuine curve model for analytic rank ≤1; identify both ranks.",
+          "fonte": {
+            "repo": "ShantiDraconis/M-Core",
+            "commit": "b669daf786a696bdc017c74639a42494a2fdc765",
+            "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+            "path": "atk-kernel/ATK/Termos.lean",
+            "linha": 316,
+            "declaracao": null,
+            "link": "https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/Termos.lean#L316"
+          },
+          "escopo": null
+        }
+      ],
+      "cadeia_certificada": null,
+      "SIG": {
+        "id": "SIG-TERM-08",
+        "enunciado": "bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 69,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean#L69"
+        }
+      },
+      "CERT": {
+        "id": "CERT-TERM-08",
+        "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "e31af679cfd95c33ddcf8cb28a6363369c3d1a06",
+          "blob": "4013b2040f3606668a28e5d936e97ba58020f173",
+          "path": "FINAL_ROOT/OBL-08.json",
+          "linha": 36,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/e31af679cfd95c33ddcf8cb28a6363369c3d1a06/FINAL_ROOT/OBL-08.json#L36"
+        }
+      },
+      "WIT": [],
+      "registro": {
+        "id": "B6",
+        "estado": "PROOF_REQUIRED",
+        "referencia": "Gross–Zagier 1986; Kolyvagin 1988–89; Breuil–Conrad–Diamond–Taylor 2001",
+        "parametros": [
+          "ATK.LigacaoBSD.Modularidade",
+          "ATK.Conditional.BSD.BSDFull modeloCompleto",
+          "ClayBSDCompleto",
+          "Weak ℚ",
+          "HasseWeilQ"
+        ],
+        "dependencias": [
+          "O6",
+          "O7",
+          "L4",
+          "Mod",
+          "MW"
+        ],
+        "certificado_exigido": "teorema sem hipóteses `ATK.Conditional.BSD.GrossZagierKolyvagin` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py"
+      }
+    },
+    "bsdO6": {
+      "OBL": "OBL-09",
+      "nome": "BSD-O6",
+      "enunciado_exato": "BSD.produtorO6 ATK.BSDRefinada.modeloCompleto",
+      "fonte_original": {
+        "repo": "ShantiDraconis/M-Core",
+        "commit": "c29e19de5fed393d198c08771378de040d9bd86b",
+        "blob": "7742d094629eb748f0fe6d3938c65f879f207377",
+        "path": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+        "linha": null,
+        "declaracao": null,
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json"
+      },
+      "status_OBL": "Aberta",
+      "premissas": [
+        {
+          "id": "OBL-09-P01",
+          "status": "OPEN_CORE",
+          "enunciado": "Prove rank equality for every genuine curve with analytic rank ≥2; rank decomposition alone does not discharge either direction.",
+          "fonte": {
+            "repo": "ShantiDraconis/M-Core",
+            "commit": "b669daf786a696bdc017c74639a42494a2fdc765",
+            "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+            "path": "atk-kernel/ATK/Termos.lean",
+            "linha": 319,
+            "declaracao": null,
+            "link": "https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/Termos.lean#L319"
+          },
+          "escopo": null
+        }
+      ],
+      "cadeia_certificada": null,
+      "SIG": {
+        "id": "SIG-TERM-09",
+        "enunciado": "bsdO6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 71,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean#L71"
+        }
+      },
+      "CERT": {
+        "id": "CERT-TERM-09",
+        "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "e31af679cfd95c33ddcf8cb28a6363369c3d1a06",
+          "blob": "9c9e6ec9976e8ee850338557a4f8152ab76ac3eb",
+          "path": "FINAL_ROOT/OBL-09.json",
+          "linha": 36,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/e31af679cfd95c33ddcf8cb28a6363369c3d1a06/FINAL_ROOT/OBL-09.json#L36"
+        }
+      },
+      "WIT": [],
+      "registro": {
+        "id": "O6",
+        "estado": "OPEN_MATH",
+        "referencia": "posto analítico ≥ 2",
+        "parametros": [
+          "ATK.LigacaoBSD.Modularidade",
+          "ATK.Conditional.BSD.BSDFull modeloCompleto",
+          "ClayBSDCompleto",
+          "Weak ℚ",
+          "HasseWeilQ"
+        ],
+        "dependencias": [
+          "B6",
+          "O7",
+          "L4",
+          "Mod",
+          "MW"
+        ],
+        "certificado_exigido": "teorema sem hipóteses `ATK.Conditional.BSD.RankOpen` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py"
+      }
+    },
+    "bsdO7": {
+      "OBL": "OBL-10",
+      "nome": "BSD-O7",
+      "enunciado_exato": "BSD.produtorO7 ATK.BSDRefinada.modeloCompleto",
+      "fonte_original": {
+        "repo": "ShantiDraconis/M-Core",
+        "commit": "c29e19de5fed393d198c08771378de040d9bd86b",
+        "blob": "7742d094629eb748f0fe6d3938c65f879f207377",
+        "path": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+        "linha": null,
+        "declaracao": null,
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json"
+      },
+      "status_OBL": "Aberta",
+      "premissas": [
+        {
+          "id": "OBL-10-P01",
+          "status": "OPEN_CORE",
+          "enunciado": "Universal finiteness of Sha and exact leading coefficient identity",
+          "fonte": null,
+          "escopo": null
+        },
+        {
+          "id": "OBL-10-P02",
+          "status": "PARTIAL_LOCAL_TO_GLOBAL_TRANSPORT",
+          "enunciado": null,
+          "fonte": null,
+          "escopo": "Local coefficient bounds must be proved"
+        }
+      ],
+      "cadeia_certificada": null,
+      "SIG": {
+        "id": "SIG-TERM-10",
+        "enunciado": "bsdO7 : BSD.produtorO7 ATK.BSDRefinada.modeloCompleto",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 73,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean#L73"
+        }
+      },
+      "CERT": {
+        "id": "CERT-TERM-10",
+        "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "0e98b2ae974ac5224bb4ca9e12c55544e7d97787",
+          "blob": "3daf9e1afb1c36673091a6394cacfc76142634e6",
+          "path": "FINAL_ROOT/OBL-10.json",
+          "linha": 26,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/0e98b2ae974ac5224bb4ca9e12c55544e7d97787/FINAL_ROOT/OBL-10.json#L26"
+        }
+      },
+      "WIT": [],
+      "registro": {
+        "id": "O7",
+        "estado": "OPEN_MATH",
+        "referencia": "Ш finito + fórmula do termo líder",
+        "parametros": [
+          "ATK.LigacaoBSD.Modularidade",
+          "ATK.Conditional.BSD.BSDFull modeloCompleto",
+          "ClayBSDCompleto",
+          "Weak ℚ",
+          "HasseWeilQ"
+        ],
+        "dependencias": [
+          "B6",
+          "O6",
+          "L4",
+          "Mod",
+          "MW"
+        ],
+        "certificado_exigido": "teorema sem hipóteses `ATK.Conditional.BSD.RefinedOpen` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py"
+      }
+    },
+    "hodgeB5": {
+      "OBL": "OBL-11",
+      "nome": "Hodge-B5",
+      "enunciado_exato": "Hodge.ponteB5 H",
+      "fonte_original": {
+        "repo": "ShantiDraconis/M-Core",
+        "commit": "c29e19de5fed393d198c08771378de040d9bd86b",
+        "blob": "7742d094629eb748f0fe6d3938c65f879f207377",
+        "path": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+        "linha": null,
+        "declaracao": null,
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json"
+      },
+      "status_OBL": "Aberta",
+      "premissas": [
+        {
+          "id": "OBL-11-P01",
+          "status": "OPEN_CORE",
+          "enunciado": "Construct faithful Hodge model and cycle-class map; transport classical cases including Lefschetz (1,1) and high codimension.",
+          "fonte": {
+            "repo": "ShantiDraconis/M-Core",
+            "commit": "b669daf786a696bdc017c74639a42494a2fdc765",
+            "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+            "path": "atk-kernel/ATK/Termos.lean",
+            "linha": 265,
+            "declaracao": null,
+            "link": "https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/Termos.lean#L265"
+          },
+          "escopo": null
+        }
+      ],
+      "cadeia_certificada": null,
+      "SIG": {
+        "id": "SIG-TERM-11",
+        "enunciado": "hodgeB5 : Hodge.ponteB5 H",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 75,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean#L75"
+        }
+      },
+      "CERT": {
+        "id": "CERT-TERM-11",
+        "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "0e98b2ae974ac5224bb4ca9e12c55544e7d97787",
+          "blob": "c1be1796204686573a7f9bb50bc5338678bdf09b",
+          "path": "FINAL_ROOT/OBL-11.json",
+          "linha": 36,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/0e98b2ae974ac5224bb4ca9e12c55544e7d97787/FINAL_ROOT/OBL-11.json#L36"
+        }
+      },
+      "WIT": [],
+      "registro": {
+        "id": "B5",
+        "estado": "PROOF_REQUIRED",
+        "referencia": "Lefschetz (1,1) 1924; Lefschetz difícil",
+        "parametros": [],
+        "dependencias": [
+          "O5",
+          "L3"
+        ],
+        "certificado_exigido": "teorema sem hipóteses `ATK.Conditional.Hodge.KnownCases` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py"
+      }
+    },
+    "hodgeO5": {
+      "OBL": "OBL-12",
+      "nome": "Hodge-O5",
+      "enunciado_exato": "Hodge.produtorO5 H",
+      "fonte_original": {
+        "repo": "ShantiDraconis/M-Core",
+        "commit": "c29e19de5fed393d198c08771378de040d9bd86b",
+        "blob": "7742d094629eb748f0fe6d3938c65f879f207377",
+        "path": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+        "linha": null,
+        "declaracao": null,
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json"
+      },
+      "status_OBL": "Aberta",
+      "premissas": [
+        {
+          "id": "OBL-12-P01",
+          "status": "OPEN_CORE",
+          "enunciado": "Construct faithful Hodge model and prove rational Hodge classes algebraic in intermediate codimension; affine localization is auxiliary.",
+          "fonte": {
+            "repo": "ShantiDraconis/M-Core",
+            "commit": "b669daf786a696bdc017c74639a42494a2fdc765",
+            "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+            "path": "atk-kernel/ATK/Termos.lean",
+            "linha": 268,
+            "declaracao": null,
+            "link": "https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/Termos.lean#L268"
+          },
+          "escopo": null
+        }
+      ],
+      "cadeia_certificada": null,
+      "SIG": {
+        "id": "SIG-TERM-12",
+        "enunciado": "hodgeO5 : Hodge.produtorO5 H",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 76,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean#L76"
+        }
+      },
+      "CERT": {
+        "id": "CERT-TERM-12",
+        "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "0e98b2ae974ac5224bb4ca9e12c55544e7d97787",
+          "blob": "1b98eb0f710f68f9556ec08a35783d6fff2e9de6",
+          "path": "FINAL_ROOT/OBL-12.json",
+          "linha": 36,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/0e98b2ae974ac5224bb4ca9e12c55544e7d97787/FINAL_ROOT/OBL-12.json#L36"
+        }
+      },
+      "WIT": [],
+      "registro": {
+        "id": "O5",
+        "estado": "OPEN_MATH",
+        "referencia": "2 ≤ p ≤ dim X − 2",
+        "parametros": [],
+        "dependencias": [
+          "B5",
+          "L3"
+        ],
+        "certificado_exigido": "teorema sem hipóteses `ATK.Conditional.Hodge.MiddleCodimension` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py"
+      }
+    },
+    "ymB7": {
+      "OBL": "OBL-13",
+      "nome": "Yang-Mills-B7",
+      "enunciado_exato": "YM.ponteB7 Y",
+      "fonte_original": {
+        "repo": "ShantiDraconis/M-Core",
+        "commit": "c29e19de5fed393d198c08771378de040d9bd86b",
+        "blob": "7742d094629eb748f0fe6d3938c65f879f207377",
+        "path": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+        "linha": null,
+        "declaracao": null,
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json"
+      },
+      "status_OBL": "Aberta",
+      "premissas": [
+        {
+          "id": "OBL-13-P01",
+          "status": "OPEN_CORE",
+          "enunciado": "Construct faithful L5 and relativistic OS reconstruction for actual quantum Yang–Mills; exclude vacuous model.",
+          "fonte": {
+            "repo": "ShantiDraconis/M-Core",
+            "commit": "b669daf786a696bdc017c74639a42494a2fdc765",
+            "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+            "path": "atk-kernel/ATK/Termos.lean",
+            "linha": 364,
+            "declaracao": null,
+            "link": "https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/Termos.lean#L364"
+          },
+          "escopo": null
+        }
+      ],
+      "cadeia_certificada": null,
+      "SIG": {
+        "id": "SIG-TERM-13",
+        "enunciado": "ymB7 : YM.ponteB7 Y",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 78,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean#L78"
+        }
+      },
+      "CERT": {
+        "id": "CERT-TERM-13",
+        "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "6837436b4c334064a5d1cf681da24400d2209aae",
+          "blob": "ea213c55d6945c44e65cdd7da6e5f6fa2b88ca55",
+          "path": "FINAL_ROOT/OBL-13.json",
+          "linha": 36,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/6837436b4c334064a5d1cf681da24400d2209aae/FINAL_ROOT/OBL-13.json#L36"
+        }
+      },
+      "WIT": [],
+      "registro": {
+        "id": "B7",
+        "estado": "PROOF_REQUIRED",
+        "referencia": "Osterwalder–Schrader 1973/75",
+        "parametros": [
+          "ATK.YMOficial.YMNucleo"
+        ],
+        "dependencias": [
+          "O8",
+          "L5"
+        ],
+        "certificado_exigido": "teorema sem hipóteses `ATK.Conditional.YangMills.OSReconstruction` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py"
+      }
+    },
+    "ymO8": {
+      "OBL": "OBL-14",
+      "nome": "Yang-Mills-O8",
+      "enunciado_exato": "YM.produtorO8 Y",
+      "fonte_original": {
+        "repo": "ShantiDraconis/M-Core",
+        "commit": "c29e19de5fed393d198c08771378de040d9bd86b",
+        "blob": "7742d094629eb748f0fe6d3938c65f879f207377",
+        "path": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+        "linha": null,
+        "declaracao": null,
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/c29e19de5fed393d198c08771378de040d9bd86b/docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json"
+      },
+      "status_OBL": "Aberta",
+      "premissas": [
+        {
+          "id": "OBL-14-P01",
+          "status": "OPEN_CORE",
+          "enunciado": "Construct genuine continuum 4D Yang–Mills and prove positive mass gap in same sector for each compact simple group.",
+          "fonte": {
+            "repo": "ShantiDraconis/M-Core",
+            "commit": "b669daf786a696bdc017c74639a42494a2fdc765",
+            "blob": "43dba4ff6212f970baf8c632b2bc3844d11c6b44",
+            "path": "atk-kernel/ATK/Termos.lean",
+            "linha": 368,
+            "declaracao": null,
+            "link": "https://github.com/ShantiDraconis/M-Core/blob/b669daf786a696bdc017c74639a42494a2fdc765/atk-kernel/ATK/Termos.lean#L368"
+          },
+          "escopo": null
+        }
+      ],
+      "cadeia_certificada": null,
+      "SIG": {
+        "id": "SIG-TERM-14",
+        "enunciado": "ymO8 : YM.produtorO8 Y",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "e9f6149c67796940163bf21a9e4e1f7dde342ce6",
+          "blob": "aff242a17049e0eab5fb4e8b0001e78440512eb4",
+          "path": "atk-kernel/ATK/ClosedMathReal.lean",
+          "linha": 79,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/e9f6149c67796940163bf21a9e4e1f7dde342ce6/atk-kernel/ATK/ClosedMathReal.lean#L79"
+        }
+      },
+      "CERT": {
+        "id": "CERT-TERM-14",
+        "status": "REQUIRES_INDEPENDENT_EVIDENCE",
+        "fonte": {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "6837436b4c334064a5d1cf681da24400d2209aae",
+          "blob": "7feaeb3df4b61ad1c20c3c59a272067d345f7b3b",
+          "path": "FINAL_ROOT/OBL-14.json",
+          "linha": 36,
+          "declaracao": null,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/6837436b4c334064a5d1cf681da24400d2209aae/FINAL_ROOT/OBL-14.json#L36"
+        }
+      },
+      "WIT": [],
+      "registro": {
+        "id": "O8",
+        "estado": "OPEN_MATH",
+        "referencia": "construção 4D com axiomas OS e clustering exponencial",
+        "parametros": [
+          "ATK.YMOficial.YMNucleo"
+        ],
+        "dependencias": [
+          "B7",
+          "L5"
+        ],
+        "certificado_exigido": "teorema sem hipóteses `ATK.Conditional.YangMills.ConstructiveYM4D` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py"
+      }
+    }
+  },
+  "registro_completo": [
+    {
+      "id": "B1",
+      "linha": "RH",
+      "papel": "ponte",
+      "estado": "VERIFICATION_REQUIRED",
+      "estado_declarado": "PROVADA_NO_KERNEL",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 50,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 50
+      },
+      "enunciado_lean": "ATK.Conditional.Riemann.BaezDuarteCriterion",
+      "referencia": "Nyman 1950; Beurling 1955; Báez-Duarte 2003",
+      "dependencias": [
+        "O1m",
+        "O1",
+        "B9",
+        "B10"
+      ],
+      "evidencia_kernel": [
+        {
+          "teorema": "ATK.ObligationsClosed.B1",
+          "designado": true,
+          "resultado_kernel": "OK",
+          "axiomas": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "arquivo": "atk-kernel/ATK/ObligationsClosed.lean",
+          "linha": 19,
+          "no_fecho_de_FINAL_ROOT": false,
+          "sha256_auditado": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
+          "fonte_inalterada": false,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean#L19"
+        },
+        {
+          "teorema": "ATK.BaezDuarteBridge.baezDuarteCriterion",
+          "designado": false,
+          "resultado_kernel": "OK",
+          "axiomas": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "arquivo": "atk-kernel/ATK/BaezDuarteBridge.lean",
+          "linha": 370,
+          "no_fecho_de_FINAL_ROOT": true,
+          "sha256_auditado": "6cb5d5346a77a4bb236de5c8dd10bfa1753492dc43016a87424d69c148f355a7",
+          "fonte_inalterada": false,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean#L370"
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "linha": "Beal",
+      "papel": "ponte",
+      "estado": "PROOF_REQUIRED",
+      "estado_declarado": "PARCIAL_NO_MODELO_DO_LANE",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 50,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 50
+      },
+      "enunciado_lean": "FermatLastTheorem",
+      "referencia": "Wiles 1995; Taylor–Wiles 1995 (formalização em andamento: ImperialCollegeLondon/FLT) — FLT(3) e FLT(4) já estão na Mathlib; no lane Beal (m-core-beal atk/beal-parity-to-t59-partition-20261001, T59_beyondThree_and_residual_close_beal) a ponte necessária cai para FLT em primos > 3 — no kernel (ATK.BridgeReduction.flt_iff_primos_ge_cinco): FermatLastTheorem ⟺ FLT(p) para todo primo p ≥ 5; a ponte efetiva é só FLTPrimosGeCinco. Teorema-mestre reduzido: closedMath_of_restantes (6 pontes restantes + 8 obrigações); RH ∧ Beal sem pontes: closedMathFaithful_sem_pontes (O1 + ExclusaoResidualDescida).",
+      "dependencias": [
+        "O2",
+        "B8"
+      ],
+      "evidencia_kernel": []
+    },
+    {
+      "id": "B3",
+      "linha": "NS",
+      "papel": "ponte",
+      "estado": "VERIFICATION_REQUIRED",
+      "estado_declarado": "PROVADA_NO_KERNEL",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 50,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 50
+      },
+      "enunciado_lean": "ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS",
+      "referencia": "Leray 1934 + teoria local clássica",
+      "dependencias": [
+        "O3",
+        "L1"
+      ],
+      "evidencia_kernel": [
+        {
+          "teorema": "ATK.ObligationsClosed.B3",
+          "designado": true,
+          "resultado_kernel": "OK",
+          "axiomas": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "arquivo": "atk-kernel/ATK/ObligationsClosed.lean",
+          "linha": 30,
+          "no_fecho_de_FINAL_ROOT": false,
+          "sha256_auditado": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
+          "fonte_inalterada": false,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean#L30"
+        },
+        {
+          "teorema": "ATK.NSCriterio.criterio",
+          "designado": false,
+          "resultado_kernel": "OK",
+          "axiomas": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "arquivo": "atk-kernel/ATK/NSCriterio.lean",
+          "linha": 228,
+          "no_fecho_de_FINAL_ROOT": true,
+          "sha256_auditado": "4e1bf4a6f2ce4eb4e066af6db2fae750a244c9aca79febd44d02e19e87541cf4",
+          "fonte_inalterada": true,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/b4d87191ff2ee7f28fc76ae15a79faeced2ca7ec/atk-kernel/ATK/NSCriterio.lean#L228"
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "linha": "PNP",
+      "papel": "ponte",
+      "estado": "VERIFICATION_REQUIRED",
+      "estado_declarado": "PROVADA_NO_KERNEL",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 50,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 50
+      },
+      "enunciado_lean": "ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+      "referencia": "Cook 1971; Levin 1973 — provada no kernel sobre o modelo genuíno da ligação L2 (ATK.ModeloPNP.modeloPNP): SAT ∈ NP (ATK.SATemNP.sat_em_NP) e toda L ∈ NP reduz a SAT por redução de Karp computada por uma FinTM2 em tempo polinomial (ATK.CookLevinNP.red_SAT)",
+      "dependencias": [
+        "O4",
+        "L2"
+      ],
+      "evidencia_kernel": [
+        {
+          "teorema": "ATK.ObligationsClosed.B4",
+          "designado": true,
+          "resultado_kernel": "OK",
+          "axiomas": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "arquivo": "atk-kernel/ATK/ObligationsClosed.lean",
+          "linha": 25,
+          "no_fecho_de_FINAL_ROOT": false,
+          "sha256_auditado": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
+          "fonte_inalterada": false,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean#L25"
+        },
+        {
+          "teorema": "ATK.CookLevinNP.cookLevin",
+          "designado": false,
+          "resultado_kernel": "OK",
+          "axiomas": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "arquivo": "atk-kernel/ATK/CookLevinNP.lean",
+          "linha": 701,
+          "no_fecho_de_FINAL_ROOT": true,
+          "sha256_auditado": "a26cca2c6d2158b4cf2a2c9694e6c972544228582e990f0aef42bb6535e0b21b",
+          "fonte_inalterada": false,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/bbc073e4846fb3c5b868a89ed88203d573a3aaeb/atk-kernel/ATK/CookLevinNP.lean#L701"
+        }
+      ]
+    },
+    {
+      "id": "B5",
+      "linha": "Hodge",
+      "papel": "ponte",
+      "estado": "PROOF_REQUIRED",
+      "estado_declarado": "PUBLICADA_NAO_FORMALIZADA",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 50,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 50
+      },
+      "enunciado_lean": "ATK.Conditional.Hodge.KnownCases",
+      "referencia": "Lefschetz (1,1) 1924; Lefschetz difícil",
+      "dependencias": [
+        "O5",
+        "L3"
+      ],
+      "evidencia_kernel": []
+    },
+    {
+      "id": "B6",
+      "linha": "BSD",
+      "papel": "ponte",
+      "estado": "PROOF_REQUIRED",
+      "estado_declarado": "PUBLICADA_NAO_FORMALIZADA",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 50,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 50
+      },
+      "enunciado_lean": "ATK.Conditional.BSD.GrossZagierKolyvagin",
+      "referencia": "Gross–Zagier 1986; Kolyvagin 1988–89; Breuil–Conrad–Diamond–Taylor 2001",
+      "dependencias": [
+        "O6",
+        "O7",
+        "L4",
+        "Mod",
+        "MW"
+      ],
+      "evidencia_kernel": []
+    },
+    {
+      "id": "B7",
+      "linha": "YM",
+      "papel": "ponte",
+      "estado": "PROOF_REQUIRED",
+      "estado_declarado": "PUBLICADA_NAO_FORMALIZADA",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 50,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 50
+      },
+      "enunciado_lean": "ATK.Conditional.YangMills.OSReconstruction",
+      "referencia": "Osterwalder–Schrader 1973/75",
+      "dependencias": [
+        "O8",
+        "L5"
+      ],
+      "evidencia_kernel": []
+    },
+    {
+      "id": "B8",
+      "linha": "Beal",
+      "papel": "ponte",
+      "estado": "PROOF_REQUIRED",
+      "estado_declarado": "PUBLICADA_NAO_FORMALIZADA",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 50,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 50
+      },
+      "enunciado_lean": "ATK.BealDarmonMerel.DarmonMerel",
+      "referencia": "Darmon–Merel 1997 (Aⁿ+Bⁿ=C², n≥4; Aⁿ+Bⁿ=C³, n≥3, este com modularidade — BCDT 2001); Poonen 1998; Lucas; Euler. Forma fraca: A, B > 0 coprimos.",
+      "dependencias": [
+        "O2",
+        "B2"
+      ],
+      "evidencia_kernel": []
+    },
+    {
+      "id": "O1",
+      "linha": "RH",
+      "papel": "aberta",
+      "estado": "OPEN_MATH",
+      "estado_declarado": "OPEN_MATH",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 0,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 100
+      },
+      "enunciado_lean": "ATK.Conditional.Riemann.UniformLogBound",
+      "referencia": "∃K ∀N, D_N ≤ K/log(N+2) — mais forte que RH",
+      "dependencias": [
+        "B1",
+        "O1m",
+        "B9",
+        "B10"
+      ],
+      "evidencia_kernel": []
+    },
+    {
+      "id": "O1m",
+      "linha": "RH",
+      "papel": "produtor",
+      "estado": "OPEN_MATH",
+      "estado_declarado": "OPEN_MATH",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 0,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 100
+      },
+      "enunciado_lean": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+      "referencia": "Báez-Duarte 2003: RH ⟺ D_N → 0 (formalizado: ATK.NecessidadeRH.rh_iff_DN)",
+      "dependencias": [
+        "B1",
+        "O1",
+        "B9",
+        "B10"
+      ],
+      "evidencia_kernel": []
+    },
+    {
+      "id": "O2",
+      "linha": "Beal",
+      "papel": "produtor",
+      "estado": "OPEN_MATH",
+      "estado_declarado": "OPEN_MATH",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 0,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 100
+      },
+      "enunciado_lean": "ATK.BealFermatDescent.ExclusaoResidualDescida",
+      "referencia": "Exclusão residual (mdc(x,y,z) sem fator 3 nem 4), equivalente a Beal sem hipóteses: ATK.BealCompleto.beal_incondicional. Mesmo produtor de terminal_gates.json e de terminal-templates/Beal.lean.tpl.",
+      "dependencias": [
+        "B2",
+        "B8"
+      ],
+      "evidencia_kernel": []
+    },
+    {
+      "id": "O3",
+      "linha": "NS",
+      "papel": "produtor",
+      "estado": "OPEN_MATH",
+      "estado_declarado": "OPEN_MATH",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 0,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 100
+      },
+      "enunciado_lean": "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound",
+      "referencia": "cota a priori da enstrofia — a rota G5 do lane (S ≤ θνz + C·y²) foi refutada em 12/10 (M-Core fix/ns-scaling-false, ns_19_false)",
+      "dependencias": [
+        "B3",
+        "L1"
+      ],
+      "evidencia_kernel": []
+    },
+    {
+      "id": "O4",
+      "linha": "PNP",
+      "papel": "produtor",
+      "estado": "OPEN_MATH",
+      "estado_declarado": "OPEN_MATH",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 0,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 100
+      },
+      "enunciado_lean": "ATK.Conditional.PvsNP.SATNotInP",
+      "referencia": "SAT ∉ P (equivalente a P ≠ NP dada B4) — no lane: G2.1 = UniversalFailure(SATBits), aberta",
+      "dependencias": [
+        "B4",
+        "L2"
+      ],
+      "evidencia_kernel": []
+    },
+    {
+      "id": "O5",
+      "linha": "Hodge",
+      "papel": "produtor",
+      "estado": "OPEN_MATH",
+      "estado_declarado": "OPEN_MATH",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 0,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 100
+      },
+      "enunciado_lean": "ATK.Conditional.Hodge.MiddleCodimension",
+      "referencia": "2 ≤ p ≤ dim X − 2",
+      "dependencias": [
+        "B5",
+        "L3"
+      ],
+      "evidencia_kernel": []
+    },
+    {
+      "id": "O6",
+      "linha": "BSD",
+      "papel": "produtor",
+      "estado": "OPEN_MATH",
+      "estado_declarado": "OPEN_MATH",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 0,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 100
+      },
+      "enunciado_lean": "ATK.Conditional.BSD.RankOpen",
+      "referencia": "posto analítico ≥ 2",
+      "dependencias": [
+        "B6",
+        "O7",
+        "L4",
+        "Mod",
+        "MW"
+      ],
+      "evidencia_kernel": []
+    },
+    {
+      "id": "O7",
+      "linha": "BSD",
+      "papel": "produtor",
+      "estado": "OPEN_MATH",
+      "estado_declarado": "OPEN_MATH",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 0,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 100
+      },
+      "enunciado_lean": "ATK.Conditional.BSD.RefinedOpen",
+      "referencia": "Ш finito + fórmula do termo líder",
+      "dependencias": [
+        "B6",
+        "O6",
+        "L4",
+        "Mod",
+        "MW"
+      ],
+      "evidencia_kernel": []
+    },
+    {
+      "id": "O8",
+      "linha": "YM",
+      "papel": "produtor",
+      "estado": "OPEN_MATH",
+      "estado_declarado": "OPEN_MATH",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 0,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 100
+      },
+      "enunciado_lean": "ATK.Conditional.YangMills.ConstructiveYM4D",
+      "referencia": "construção 4D com axiomas OS e clustering exponencial",
+      "dependencias": [
+        "B7",
+        "L5"
+      ],
+      "evidencia_kernel": []
+    },
+    {
+      "id": "L1",
+      "linha": "NS",
+      "papel": "ligacao",
+      "estado": "VERIFIED",
+      "estado_declarado": "CLOSED",
+      "verificado_pelo_kernel": true,
+      "vetor": {
+        "verdadeiro": 100,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 0
+      },
+      "enunciado_lean": "ATK.LigacaoNS.modeloNS",
+      "referencia": "soluções suaves/fracas de NS em ℝ³ e enstrofia, a partir de objetos da Mathlib",
+      "dependencias": [
+        "B3",
+        "O3"
+      ],
+      "evidencia_kernel": [
+        {
+          "teorema": "ATK.LigacaoNS.clayA_iff",
+          "designado": true,
+          "resultado_kernel": "OK",
+          "axiomas": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "arquivo": "atk-kernel/ATK/LigacaoNS.lean",
+          "linha": 117,
+          "no_fecho_de_FINAL_ROOT": true,
+          "sha256_auditado": "3f3783fc28394feb2d42b2bc6a0b8960ccf9b72217ed4e23560578be20bddf76",
+          "fonte_inalterada": true,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/3b33861d1b22547dc6ed67f03fed185f16fccbab/atk-kernel/ATK/LigacaoNS.lean#L117"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "linha": "PNP",
+      "papel": "ligacao",
+      "estado": "VERIFICATION_REQUIRED",
+      "estado_declarado": "CLOSED",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 50,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 50
+      },
+      "enunciado_lean": "ATK.ModeloPNP.modeloPNP",
+      "referencia": "classe NP, SAT e reduções de Karp sobre máquinas de Turing (a Mathlib tem TM2ComputableInPolyTime)",
+      "dependencias": [
+        "B4",
+        "O4"
+      ],
+      "evidencia_kernel": [
+        {
+          "teorema": "ATK.ModeloPNP.fielL2",
+          "designado": true,
+          "resultado_kernel": "OK",
+          "axiomas": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "arquivo": "atk-kernel/ATK/ModeloPNP.lean",
+          "linha": 319,
+          "no_fecho_de_FINAL_ROOT": true,
+          "sha256_auditado": "878719f9129625068bba8b1e3b34e87bf30858207bec3c3595a8307e9cfbd524",
+          "fonte_inalterada": false,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/1d0ad9e8ff6c84b233c85d52f85e0e7a6a724062/atk-kernel/ATK/ModeloPNP.lean#L319"
+        },
+        {
+          "teorema": "ATK.ModeloPNP.fiel",
+          "designado": false,
+          "resultado_kernel": "OK",
+          "axiomas": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "arquivo": "atk-kernel/ATK/ModeloPNP.lean",
+          "linha": 316,
+          "no_fecho_de_FINAL_ROOT": true,
+          "sha256_auditado": "878719f9129625068bba8b1e3b34e87bf30858207bec3c3595a8307e9cfbd524",
+          "fonte_inalterada": false,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/1d0ad9e8ff6c84b233c85d52f85e0e7a6a724062/atk-kernel/ATK/ModeloPNP.lean#L316"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "linha": "Hodge",
+      "papel": "ligacao",
+      "estado": "PARAMETER_UNRESOLVED",
+      "estado_declarado": "NAO_EXISTE_NA_MATHLIB",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 0,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 100
+      },
+      "enunciado_lean": "ATK.Conditional.Hodge.HodgeModel",
+      "referencia": "cohomologia racional e decomposição de Hodge de variedades projetivas complexas",
+      "dependencias": [
+        "B5",
+        "O5"
+      ],
+      "evidencia_kernel": []
+    },
+    {
+      "id": "L4",
+      "linha": "BSD",
+      "papel": "ligacao",
+      "estado": "PROOF_REQUIRED",
+      "estado_declarado": "PARTE_DO_POSTO_NO_KERNEL",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 50,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 50
+      },
+      "enunciado_lean": "ATK.LigacaoBSD.modeloPosto",
+      "referencia": "função L de E/ℚ e posto de Mordell–Weil (a Mathlib tem curvas de Weierstrass)",
+      "dependencias": [
+        "B6",
+        "O6",
+        "O7",
+        "Mod",
+        "MW"
+      ],
+      "evidencia_kernel": []
+    },
+    {
+      "id": "L5",
+      "linha": "YM",
+      "papel": "ligacao",
+      "estado": "PARAMETER_UNRESOLVED",
+      "estado_declarado": "NAO_EXISTE_NA_MATHLIB",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 0,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 100
+      },
+      "enunciado_lean": "ATK.Conditional.YangMills.YMModel",
+      "referencia": "axiomas OS/Wightman e o espectro do Hamiltoniano",
+      "dependencias": [
+        "B7",
+        "O8"
+      ],
+      "evidencia_kernel": []
+    },
+    {
+      "id": "B9",
+      "linha": "RH",
+      "papel": "ponte",
+      "estado": "VERIFICATION_REQUIRED",
+      "estado_declarado": "PROVADA_NO_KERNEL",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 50,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 50
+      },
+      "enunciado_lean": "ATK.BohrLandau.TeoremaBohrLandau",
+      "referencia": "Bohr–Landau 1914; Titchmarsh, The Theory of the Riemann Zeta-Function, §9.15",
+      "dependencias": [
+        "B1",
+        "O1m",
+        "O1",
+        "B10"
+      ],
+      "evidencia_kernel": [
+        {
+          "teorema": "ATK.ObligationsClosed.B9",
+          "designado": true,
+          "resultado_kernel": "OK",
+          "axiomas": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "arquivo": "atk-kernel/ATK/ObligationsClosed.lean",
+          "linha": 41,
+          "no_fecho_de_FINAL_ROOT": false,
+          "sha256_auditado": "f00ef734669fb7a878f9ec77913dc0cdfde20cf578684bc41b8d61d68de73828",
+          "fonte_inalterada": false,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/ObligationsClosed.lean#L41"
+        },
+        {
+          "teorema": "ATK.BLProva.bohrLandau",
+          "designado": false,
+          "resultado_kernel": "OK",
+          "axiomas": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "arquivo": "atk-kernel/ATK/BLProva.lean",
+          "linha": 339,
+          "no_fecho_de_FINAL_ROOT": false,
+          "sha256_auditado": "21bd39d959bf64f0c282ac09569bd5cd32b3c289c48795d1b9f25904aaac7f77",
+          "fonte_inalterada": false,
+          "link": "https://github.com/ShantiDraconis/M-Core/blob/3a58352477c73e43f0f78b09a3bdc4693b699332/atk-kernel/ATK/BLProva.lean#L339"
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "linha": "RH",
+      "papel": "ponte",
+      "estado": "PROOF_REQUIRED",
+      "estado_declarado": "PUBLICADA_NAO_FORMALIZADA",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 50,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 50
+      },
+      "enunciado_lean": "ATK.BohrLandau.CrescimentoN",
+      "referencia": "Riemann–von Mangoldt: N(T) = (T/2π) log(T/2πe) + O(log T)",
+      "dependencias": [
+        "B1",
+        "O1m",
+        "O1",
+        "B9"
+      ],
+      "evidencia_kernel": []
+    },
+    {
+      "id": "Mod",
+      "linha": "BSD",
+      "papel": "ponte",
+      "estado": "PROOF_REQUIRED",
+      "estado_declarado": "PUBLICADA_NAO_FORMALIZADA",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 50,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 50
+      },
+      "enunciado_lean": "ATK.LigacaoBSD.Modularidade",
+      "referencia": "Wiles 1995; Taylor–Wiles 1995; Breuil–Conrad–Diamond–Taylor 2001 (publicado)",
+      "dependencias": [
+        "B6",
+        "O6",
+        "O7",
+        "L4",
+        "MW"
+      ],
+      "evidencia_kernel": []
+    },
+    {
+      "id": "MW",
+      "linha": "BSD",
+      "papel": "ponte",
+      "estado": "PROOF_REQUIRED",
+      "estado_declarado": "PUBLICADA_NAO_FORMALIZADA",
+      "verificado_pelo_kernel": false,
+      "vetor": {
+        "verdadeiro": 50,
+        "falso": 0,
+        "coexistente": 0,
+        "nada": 50
+      },
+      "enunciado_lean": "ATK.LigacaoBSD.MordellWeil",
+      "referencia": "Mordell 1922; Weil 1929 (publicado)",
+      "dependencias": [
+        "B6",
+        "O6",
+        "O7",
+        "L4",
+        "Mod"
+      ],
+      "evidencia_kernel": []
+    }
+  ],
+  "arquitetura_230": {
+    "nota": "a arquitetura proposta de 230 componentes (infraestrutura 22, publicação 12, arquitetura anterior 121, componentes adicionais 109) não é exigência matemática; nenhum arquivo vazio foi criado",
+    "infraestrutura_22": "ver 'formatos' (as 22 entradas mapeadas para arquivos reais ou para o build)",
+    "arquitetura_anterior": "reaproveitada: FINAL_ROOT/ (170 registros OBL/SIG/CERT/WIT/COND/LAW/DEF) e os módulos ATK do fecho (99)",
+    "pendente": "a lista nominal de 'publicação 12' e 'componentes adicionais 109' não está no repositório; mapear quando existir"
+  },
+  "frente_DN": {
+    "modulo": "FINAL_ROOT.FronteiraDN",
+    "arquivo": "atk-kernel/FINAL_ROOT/FronteiraDN.lean",
+    "alvo_lake": "FINAL_ROOT_DN",
+    "declaracoes": [
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.integral_fr_sq_0_1",
+        "tipo": "alias",
+        "linha": 45,
+        "doc": "`∫_0^1 {1/x}² dx = log(2π) − γ − 1`.",
+        "alvo": "ATK.GramExato.integral_Ioc_fr_sq",
+        "alvo_arquivo": "atk-kernel/ATK/GramExato.lean",
+        "alvo_linha": 151,
+        "alvo_assinatura": "theorem integral_Ioc_fr_sq : ∫ x in Ioc (0 : ℝ) 1, fr x ^ 2 = Real.log (2 * π) - eulerMascheroniConstant - 1",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L151",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.integral_fr_sq_0_inf",
+        "tipo": "alias",
+        "linha": 47,
+        "doc": "`∫_0^∞ {1/t}² dt = log(2π) − γ` (`G₁₁`).",
+        "alvo": "ATK.GramExato.integral_Ioi_zero_fr_sq",
+        "alvo_arquivo": "atk-kernel/ATK/GramExato.lean",
+        "alvo_linha": 194,
+        "alvo_assinatura": "theorem integral_Ioi_zero_fr_sq : ∫ t in Ioi (0 : ℝ), fr t ^ 2 = Real.log (2 * π) - eulerMascheroniConstant",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L194",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.log_dois_pi_menos_gamma_pos",
+        "tipo": "alias",
+        "linha": 49,
+        "doc": "`0 < log(2π) − γ`.",
+        "alvo": "ATK.GramExato.log_two_pi_sub_gamma_pos",
+        "alvo_arquivo": "atk-kernel/ATK/GramExato.lean",
+        "alvo_linha": 212,
+        "alvo_assinatura": "theorem log_two_pi_sub_gamma_pos : 0 < Real.log (2 * π) - eulerMascheroniConstant",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L212",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.D_um",
+        "tipo": "alias",
+        "linha": 51,
+        "doc": "`D₁ = 1 − (1 − γ)²/(log 2π − γ)`.",
+        "alvo": "ATK.GramExato.DN_um",
+        "alvo_arquivo": "atk-kernel/ATK/GramExato.lean",
+        "alvo_linha": 224,
+        "alvo_assinatura": "theorem DN_um : DN 1 = 1 - (1 - eulerMascheroniConstant) ^ 2 / (Real.log (2 * π) - eulerMascheroniConstant)",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L224",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.D_zero",
+        "tipo": "alias",
+        "linha": 53,
+        "doc": "`D₀ = 1` (`‖χ‖² = 1`).",
+        "alvo": "ATK.RiemannFaithful.DN_zero_eq_one",
+        "alvo_arquivo": "atk-kernel/ATK/RiemannFaithful.lean",
+        "alvo_linha": 157,
+        "alvo_assinatura": "theorem DN_zero_eq_one : DN 0 = 1",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/4ecea240e3abe62d7f314a216a7bb9a78854a5bb/atk-kernel/ATK/RiemannFaithful.lean#L157",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.limiar_reciproco",
+        "tipo": "alias",
+        "linha": 57,
+        "doc": null,
+        "alvo": "ATK.ZeroInfinityDuality.reciprocal_threshold",
+        "alvo_arquivo": "atk-kernel/ATK/ZeroInfinityDuality.lean",
+        "alvo_linha": 5,
+        "alvo_assinatura": "theorem reciprocal_threshold (d M : ℝ) (hd : 0 < d) (hM : 0 < M) : d < 1 / M ↔ M < 1 / d",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/0877890f430729d41e841e63d42b4f37bc20905e/atk-kernel/ATK/ZeroInfinityDuality.lean#L5",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.dualidade_zero_infinito",
+        "tipo": "alias",
+        "linha": 59,
+        "doc": "Para `D > 0`: `D → 0` ⟺ `1/D → ∞`.",
+        "alvo": "ATK.ZeroInfinityDuality.bilateral",
+        "alvo_arquivo": "atk-kernel/ATK/ZeroInfinityDuality.lean",
+        "alvo_linha": 9,
+        "alvo_assinatura": "theorem bilateral (D : ℕ → ℝ) (hD : ∀ n, 0 < D n) : (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, D n < ε) ↔ (∀ M : ℝ, 0 < M → ∃ N : ℕ, ∀ n ≥ N, M < 1 / D n)",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/0877890f430729d41e841e63d42b4f37bc20905e/atk-kernel/ATK/ZeroInfinityDuality.lean#L9",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.coexistencia",
+        "tipo": "alias",
+        "linha": 60,
+        "doc": null,
+        "alvo": "ATK.ZeroInfinityDuality.coexistence",
+        "alvo_arquivo": "atk-kernel/ATK/ZeroInfinityDuality.lean",
+        "alvo_linha": 25,
+        "alvo_assinatura": "theorem coexistence (x : ℝ) (hx : 0 ≤ x) : x / (1 + x) + 1 / (1 + x) = 1",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/0877890f430729d41e841e63d42b4f37bc20905e/atk-kernel/ATK/ZeroInfinityDuality.lean#L25",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.incremento_inverso",
+        "tipo": "theorem",
+        "linha": 63,
+        "doc": "**Incremento inverso**: `T_{n+1} − T_n = (D_n − D_{n+1}) / (D_n D_{n+1})`, com `T = 1/D`.",
+        "alvo": null,
+        "alvo_arquivo": null,
+        "alvo_linha": null,
+        "alvo_assinatura": "theorem incremento_inverso (D : ℕ → ℝ) (n : ℕ) (h0 : D n ≠ 0) (h1 : D (n + 1) ≠ 0) : 1 / D (n + 1) - 1 / D n = (D n - D (n + 1)) / (D n * D (n + 1))",
+        "link": null,
+        "novo": true
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.telescopia_inversa",
+        "tipo": "theorem",
+        "linha": 69,
+        "doc": "**Telescopia inversa**: `T_N = T_0 + ∑_{n<N} (D_n − D_{n+1}) / (D_n D_{n+1})`.",
+        "alvo": null,
+        "alvo_arquivo": null,
+        "alvo_linha": null,
+        "alvo_assinatura": "theorem telescopia_inversa (D : ℕ → ℝ) (hD : ∀ n, D n ≠ 0) (N : ℕ) : 1 / D N = 1 / D 0 + ∑ n ∈ Finset.range N, (D n - D (n + 1)) / (D n * D (n + 1))",
+        "link": null,
+        "novo": true
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.perda_passo",
+        "tipo": "alias",
+        "linha": 80,
+        "doc": null,
+        "alvo": "ATK.DiscreteLoss.step",
+        "alvo_arquivo": "atk-kernel/ATK/DiscreteLoss.lean",
+        "alvo_linha": 4,
+        "alvo_assinatura": "theorem step (d e : ℝ) (hd : d ≠ 0) : e = d*(1-loss d e)",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/2cc37ae8740190908b856bf4b032780e37f26422/atk-kernel/ATK/DiscreteLoss.lean#L4",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.reconstrucao_multiplicativa",
+        "tipo": "alias",
+        "linha": 82,
+        "doc": "`D_N = D_0 ∏_{n<N} (1 − perda_n)`.",
+        "alvo": "ATK.DiscreteLoss.product_reconstruction",
+        "alvo_arquivo": "atk-kernel/ATK/DiscreteLoss.lean",
+        "alvo_linha": 7,
+        "alvo_assinatura": "theorem product_reconstruction (D : ℕ → ℝ) (hp : ∀ n, D n ≠ 0) (N : ℕ) : D N = D 0 * ∏ n ∈ Finset.range N, (1-loss (D n) (D (n+1)))",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/2cc37ae8740190908b856bf4b032780e37f26422/atk-kernel/ATK/DiscreteLoss.lean#L7",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.perda_log_inferior",
+        "tipo": "alias",
+        "linha": 83,
+        "doc": null,
+        "alvo": "ATK.LogarithmicLoss.lower",
+        "alvo_arquivo": "atk-kernel/ATK/LogarithmicLoss.lean",
+        "alvo_linha": 3,
+        "alvo_assinatura": "theorem lower (d e : ℝ) (he : 0 < e) (hed : e ≤ d) : 1 - e/d ≤ Real.log (d/e)",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/44e2fe1b577cb02701b012ba2d766ead4ae8410d/atk-kernel/ATK/LogarithmicLoss.lean#L3",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.perda_log_superior",
+        "tipo": "alias",
+        "linha": 84,
+        "doc": null,
+        "alvo": "ATK.LogarithmicLoss.upper",
+        "alvo_arquivo": "atk-kernel/ATK/LogarithmicLoss.lean",
+        "alvo_linha": 10,
+        "alvo_assinatura": "theorem upper (d e : ℝ) (he : 0 < e) (hed : e ≤ d) : Real.log (d/e) ≤ d/e - 1",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/44e2fe1b577cb02701b012ba2d766ead4ae8410d/atk-kernel/ATK/LogarithmicLoss.lean#L10",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.telescopia_log",
+        "tipo": "alias",
+        "linha": 86,
+        "doc": "`∑_{n<N} log(D_n / D_{n+1}) = log(D_0 / D_N)`.",
+        "alvo": "ATK.LogarithmicLoss.telescoping",
+        "alvo_arquivo": "atk-kernel/ATK/LogarithmicLoss.lean",
+        "alvo_linha": 13,
+        "alvo_assinatura": "theorem telescoping (D : ℕ → ℝ) (hp : ∀ n, 0 < D n) (N : ℕ) : (∑ n ∈ Finset.range N, Real.log (D n / D (n+1))) = Real.log (D 0 / D N)",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/44e2fe1b577cb02701b012ba2d766ead4ae8410d/atk-kernel/ATK/LogarithmicLoss.lean#L13",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.dissipacao_simetrica_inferior",
+        "tipo": "alias",
+        "linha": 87,
+        "doc": null,
+        "alvo": "ATK.SymmetricDissipation.lower",
+        "alvo_arquivo": "atk-kernel/ATK/SymmetricDissipation.lean",
+        "alvo_linha": 3,
+        "alvo_assinatura": "theorem lower (d e : ℝ) (he : 0 < e) (h : e ≤ d) : (d-e)/d ≤ 2*(d-e)/(d+e)",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/eabeb73690ca8e2ae5ec6c81dff48e3a5ac7022f/atk-kernel/ATK/SymmetricDissipation.lean#L3",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.dissipacao_simetrica_superior",
+        "tipo": "alias",
+        "linha": 88,
+        "doc": null,
+        "alvo": "ATK.SymmetricDissipation.upper",
+        "alvo_arquivo": "atk-kernel/ATK/SymmetricDissipation.lean",
+        "alvo_linha": 8,
+        "alvo_assinatura": "theorem upper (d e : ℝ) (he : 0 < e) (h : e ≤ d) : 2*(d-e)/(d+e) ≤ (d-e)/e",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/eabeb73690ca8e2ae5ec6c81dff48e3a5ac7022f/atk-kernel/ATK/SymmetricDissipation.lean#L8",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.dissipacao_simetrica_reconstrucao",
+        "tipo": "alias",
+        "linha": 89,
+        "doc": null,
+        "alvo": "ATK.SymmetricDissipation.reconstruction",
+        "alvo_arquivo": "atk-kernel/ATK/SymmetricDissipation.lean",
+        "alvo_linha": 12,
+        "alvo_assinatura": "theorem reconstruction (d e : ℝ) (he : 0 < e) (h : e ≤ d) : e * (2 + 2*(d-e)/(d+e)) = d * (2 - 2*(d-e)/(d+e))",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/eabeb73690ca8e2ae5ec6c81dff48e3a5ac7022f/atk-kernel/ATK/SymmetricDissipation.lean#L12",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.captura_quadratica",
+        "tipo": "alias",
+        "linha": 91,
+        "doc": "Passo de Schur: `d − b²/s ≤ d − 2by + sy²`.",
+        "alvo": "ATK.RHCaptureAlgebra.quadratic_capture",
+        "alvo_arquivo": "atk-kernel/ATK/RHCaptureAlgebra.lean",
+        "alvo_linha": 6,
+        "alvo_assinatura": "theorem quadratic_capture (d b s y : ℝ) (hs : 0 < s) : d - b^2 / s ≤ d - 2*b*y + s*y^2",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHCaptureAlgebra.lean#L6",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.captura_quadratica_atingida",
+        "tipo": "alias",
+        "linha": 92,
+        "doc": null,
+        "alvo": "ATK.RHCaptureAlgebra.quadratic_capture_attained",
+        "alvo_arquivo": "atk-kernel/ATK/RHCaptureAlgebra.lean",
+        "alvo_linha": 14,
+        "alvo_assinatura": "theorem quadratic_capture_attained (d b s : ℝ) (hs : 0 < s) : d - 2*b*(b/s) + s*(b/s)^2 = d - b^2/s",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHCaptureAlgebra.lean#L14",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.captura_relativa_passo",
+        "tipo": "alias",
+        "linha": 93,
+        "doc": null,
+        "alvo": "ATK.RHCaptureAlgebra.relative_capture_step",
+        "alvo_arquivo": "atk-kernel/ATK/RHCaptureAlgebra.lean",
+        "alvo_linha": 19,
+        "alvo_assinatura": "theorem relative_capture_step (d a : ℝ) (hd : 0 ≤ d) : d * (1-a) ≤ d * Real.exp (-a)",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHCaptureAlgebra.lean#L19",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.captura_finita",
+        "tipo": "alias",
+        "linha": 95,
+        "doc": "`d_n ≤ d_0 · exp(−∑_{k<n} a_k)` quando `d_{n+1} = d_n (1 − a_n)`.",
+        "alvo": "ATK.RHCaptureAlgebra.finite_capture_bound",
+        "alvo_arquivo": "atk-kernel/ATK/RHCaptureAlgebra.lean",
+        "alvo_linha": 26,
+        "alvo_assinatura": "theorem finite_capture_bound (d a : ℕ → ℝ) (hd : ∀ n, 0 ≤ d n) (hstep : ∀ n, d (n+1) = d n * (1-a n)) (n : ℕ) : d n ≤ d 0 * Real.exp (- ∑ k ∈ Finset.range n, a k)",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHCaptureAlgebra.lean#L26",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.exclusao_de_piso_DN",
+        "tipo": "alias",
+        "linha": 99,
+        "doc": "Exclusão de piso para o `D_N` concreto: `L ≤ D_n` para todo `n` dá `L · ∑_{n<N} (1 − D_{n+1}/D_n) ≤ D_0 − D_N`.",
+        "alvo": "ATK.RiemannConcrete.DN_relative_loss_bound",
+        "alvo_arquivo": "atk-kernel/ATK/RiemannConcrete.lean",
+        "alvo_linha": 92,
+        "alvo_assinatura": "theorem DN_relative_loss_bound (L : ℝ) (hL : 0 < L) (floor : ∀ n, L ≤ DN n) (N : ℕ) : L * (∑ n ∈ Finset.range N, (1 - DN (n+1) / DN n)) ≤ DN 0 - DN N",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/ef2b1575824e0d3bead1178e5d066c1408286756/atk-kernel/ATK/RiemannConcrete.lean#L92",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.exclusao_de_piso",
+        "tipo": "theorem",
+        "linha": 104,
+        "doc": "**Exclusão de piso para qualquer sequência antítona com piso positivo**: `∑_{k<n} (1 − D_{k+1}/D_k) ≤ (D_0 − D_n)/L`. Uma perda relativa acumulada ilimitada exclui, portanto, todo piso positivo.",
+        "alvo": null,
+        "alvo_arquivo": null,
+        "alvo_linha": null,
+        "alvo_assinatura": "theorem exclusao_de_piso (D : ℕ → ℝ) (L : ℝ) (hL : 0 < L) (hD : ∀ k, L ≤ D k) (hmono : ∀ k, D (k + 1) ≤ D k) (n : ℕ) : ∑ k ∈ Finset.range n, (1 - D (k + 1) / D k) ≤ (D 0 - D n) / L",
+        "link": null,
+        "novo": true
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.cauda",
+        "tipo": "alias",
+        "linha": 122,
+        "doc": null,
+        "alvo": "ATK.GramExato.cauda",
+        "alvo_arquivo": "atk-kernel/ATK/GramExato.lean",
+        "alvo_linha": 266,
+        "alvo_assinatura": "theorem cauda (N : ℕ) : HasSum (fun k => DN (N + k) - DN (N + k + 1)) (DN N - ATK.DInfinito.dInf)",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L266",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.D_infinito_eq",
+        "tipo": "alias",
+        "linha": 123,
+        "doc": null,
+        "alvo": "ATK.GramExato.dInf_eq",
+        "alvo_arquivo": "atk-kernel/ATK/GramExato.lean",
+        "alvo_linha": 281,
+        "alvo_assinatura": "theorem dInf_eq (N : ℕ) : ATK.DInfinito.dInf = DN N - ∑' k, (DN (N + k) - DN (N + k + 1))",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L281",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.tende_zero_iff_ganho",
+        "tipo": "alias",
+        "linha": 124,
+        "doc": null,
+        "alvo": "ATK.GramExato.tende_zero_iff_ganho",
+        "alvo_arquivo": "atk-kernel/ATK/GramExato.lean",
+        "alvo_linha": 286,
+        "alvo_assinatura": "theorem tende_zero_iff_ganho (D : ℕ → ℝ) (hD : Antitone D) (h0 : ∀ N, 0 ≤ D N) : Tendsto D atTop (𝓝 0) ↔ ∀ ε > 0, ∃ δ > 0, ∀ N, ε ≤ D N → ∃ M > N, D M ≤ D N - δ",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L286",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.ganho_estrito_nao_basta",
+        "tipo": "alias",
+        "linha": 125,
+        "doc": null,
+        "alvo": "ATK.GramExato.ganho_estrito_nao_basta",
+        "alvo_arquivo": "atk-kernel/ATK/GramExato.lean",
+        "alvo_linha": 322,
+        "alvo_assinatura": "theorem ganho_estrito_nao_basta : let D : ℕ → ℝ",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/5e4df70816ffa76d261d0b047ebf302319a07d29/atk-kernel/ATK/GramExato.lean#L322",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.GanhoLimiar",
+        "tipo": "abbrev",
+        "linha": 130,
+        "doc": "`∀ ε > 0, ∃ δ > 0, ∀ N, ε ≤ D_N → ∃ M > N, D_M ≤ D_N − δ`.",
+        "alvo": "ATK.RHThresholdGain.ThresholdGain",
+        "alvo_arquivo": "atk-kernel/ATK/RHThresholdGain.lean",
+        "alvo_linha": 7,
+        "alvo_assinatura": "def ThresholdGain : Prop",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHThresholdGain.lean#L7",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.ganho_iff_zero",
+        "tipo": "alias",
+        "linha": 131,
+        "doc": null,
+        "alvo": "ATK.RHThresholdGain.gain_iff_zero",
+        "alvo_arquivo": "atk-kernel/ATK/RHThresholdGain.lean",
+        "alvo_linha": 10,
+        "alvo_assinatura": "theorem gain_iff_zero : ThresholdGain ↔ Tendsto DN atTop (𝓝 0)",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHThresholdGain.lean#L10",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.rh_de_ganho",
+        "tipo": "alias",
+        "linha": 132,
+        "doc": null,
+        "alvo": "ATK.RHThresholdGain.rh_of_gain",
+        "alvo_arquivo": "atk-kernel/ATK/RHThresholdGain.lean",
+        "alvo_linha": 13,
+        "alvo_assinatura": "theorem rh_of_gain (h : ThresholdGain) : RiemannHypothesis",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHThresholdGain.lean#L13",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.ganho_iff_dissipacao",
+        "tipo": "alias",
+        "linha": 133,
+        "doc": null,
+        "alvo": "ATK.RHThresholdGain.gain_iff_dissipation",
+        "alvo_arquivo": "atk-kernel/ATK/RHThresholdGain.lean",
+        "alvo_linha": 17,
+        "alvo_assinatura": "theorem gain_iff_dissipation : ThresholdGain ↔ HasSum (fun n => DN n - DN (n+1)) (DN 0)",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/cca7747a077993e8e60fa91916567b4fae57fd96/atk-kernel/ATK/RHThresholdGain.lean#L17",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.tende_zero_de_captura_divergente",
+        "tipo": "alias",
+        "linha": 135,
+        "doc": "Captura relativa divergente leva o resíduo a zero.",
+        "alvo": "ATK.RHCaptureAsymptotic.tendsto_of_divergent_capture",
+        "alvo_arquivo": "atk-kernel/ATK/RHCaptureAsymptotic.lean",
+        "alvo_linha": 9,
+        "alvo_assinatura": "theorem tendsto_of_divergent_capture (d a : ℕ → ℝ) (hd : ∀ n, 0 ≤ d n) (hstep : ∀ n, d (n+1) = d n * (1-a n)) (hdiv : Tendsto (fun n : ℕ => ∑ k ∈ Finset.range n, a k) atTop atTop) : Tendsto d atTop (𝓝 0)",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/5840816b873b179c074c4f2578a4f00bcabca19b/atk-kernel/ATK/RHCaptureAsymptotic.lean#L9",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.passo_relativo_concreto",
+        "tipo": "alias",
+        "linha": 136,
+        "doc": null,
+        "alvo": "ATK.RHCaptureAsymptotic.concrete_relative_step",
+        "alvo_arquivo": "atk-kernel/ATK/RHCaptureAsymptotic.lean",
+        "alvo_linha": 23,
+        "alvo_assinatura": "theorem concrete_relative_step (N : ℕ → ℕ) (hpos : ∀ j, 0 < ATK.Conditional.Riemann.DN (N j)) (j : ℕ) : ATK.Conditional.Riemann.DN (N (j+1)) = ATK.Conditional.Riemann.DN (N j) * (1 - (ATK.Conditional.Riemann.DN (N j) - ATK.Conditional.Riemann.DN (N (j+1))) / ATK.Conditional.Riemann.DN (N j))",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/5840816b873b179c074c4f2578a4f00bcabca19b/atk-kernel/ATK/RHCaptureAsymptotic.lean#L23",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.contracao_impossivel",
+        "tipo": "alias",
+        "linha": 140,
+        "doc": null,
+        "alvo": "ATK.ContracaoDN.contracao_impossivel",
+        "alvo_arquivo": "atk-kernel/ATK/ContracaoDN.lean",
+        "alvo_linha": 118,
+        "alvo_assinatura": "theorem contracao_impossivel (h : PisoLog) : ¬ ∃ q : ℝ, 0 ≤ q ∧ q < 1 ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, DN (2 * N) ≤ q * DN N",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/bbfd32b16d12d328c6ba6429cbca461f6a254756/atk-kernel/ATK/ContracaoDN.lean#L118",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.amostra_finita_nao_decide",
+        "tipo": "alias",
+        "linha": 141,
+        "doc": null,
+        "alvo": "ATK.ContracaoDN.amostra_finita_nao_decide",
+        "alvo_arquivo": "atk-kernel/ATK/ContracaoDN.lean",
+        "alvo_linha": 126,
+        "alvo_assinatura": "theorem amostra_finita_nao_decide (d : ℕ → ℝ) (N : ℕ) (hd : ∀ m n, m ≤ n → n ≤ N → d n ≤ d m) (hpos : 0 < d N) : (∃ f : ℕ → ℝ, Antitone f ∧ (∀ n, 0 ≤ f n) ∧ (∀ n ≤ N, f n = d n) ∧ Tendsto f atTop (𝓝 0)) ∧ (∃ g : ℕ → ℝ, Antitone g ∧ (∀ n, 0 ≤ g n) ∧ (∀ n ≤ N, g n = d n) ∧ Tendsto g atTop (𝓝 (d N)))",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/bbfd32b16d12d328c6ba6429cbca461f6a254756/atk-kernel/ATK/ContracaoDN.lean#L126",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.contracao_impossivel_incondicional",
+        "tipo": "alias",
+        "linha": 143,
+        "doc": "Sem hipótese: não existe `q < 1` com `D_{2N} ≤ q D_N` a partir de algum `N₀`.",
+        "alvo": "ATK.ZeroClasses.BDSemPotencia.contracao_impossivel_incond",
+        "alvo_arquivo": "atk-kernel/ATK/ZeroClasses/BDSemPotencia.lean",
+        "alvo_linha": 77,
+        "alvo_assinatura": "theorem contracao_impossivel_incond : ¬ ∃ q : ℝ, 0 ≤ q ∧ q < 1 ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, DN (2 * N) ≤ q * DN N",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/c8e5cc1ddc5d94fc86a87b99982a50393f768f33/atk-kernel/ATK/ZeroClasses/BDSemPotencia.lean#L77",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.sem_lei_de_potencia",
+        "tipo": "alias",
+        "linha": 145,
+        "doc": "Sem hipótese: para nenhum `δ > 0` vale `D_N ≤ K N^{−δ}` para todo `N ≥ 1`.",
+        "alvo": "ATK.ZeroClasses.BDSemPotencia.DN_sem_potencia",
+        "alvo_arquivo": "atk-kernel/ATK/ZeroClasses/BDSemPotencia.lean",
+        "alvo_linha": 61,
+        "alvo_assinatura": "theorem DN_sem_potencia {δ : ℝ} (hδ : 0 < δ) : ¬ ∃ K : ℝ, ∀ N : ℕ, 1 ≤ N → DN N ≤ K * (N : ℝ) ^ (-δ)",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/c8e5cc1ddc5d94fc86a87b99982a50393f768f33/atk-kernel/ATK/ZeroClasses/BDSemPotencia.lean#L61",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.sem_expansao_em_potencias",
+        "tipo": "theorem",
+        "linha": 150,
+        "doc": "**Nenhuma expansão `D(x) = c₁/x + c₂/x² + ⋯` (termo constante nulo) majora `D_N`**: não existe `C` com `D_N ≤ C/N` para todo `N ≥ 1`. Logo uma expansão em potências de `1/x` só é compatível com `D_N` se o termo constante for positivo, e então `D_N` não tende a zero.",
+        "alvo": null,
+        "alvo_arquivo": null,
+        "alvo_linha": null,
+        "alvo_assinatura": "theorem sem_expansao_em_potencias (C : ℝ) : ¬ ∀ N : ℕ, 1 ≤ N → ATK.Conditional.Riemann.DN N ≤ C / (N : ℝ)",
+        "link": null,
+        "novo": true
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.ordem_potencia_nula",
+        "tipo": "theorem",
+        "linha": 163,
+        "doc": "**Ordem de potência do `D_N` concreto é nula**: não existe `λ > 0` com `D_{2N} ≤ 2^{−λ} D_N` a partir de algum `N₀` (equivalente a `log(D_N/D_{2N})/log 2 ≥ λ`). O primeiro parâmetro `p` da hierarquia `D ≈ N^{−p} (log N)^{−q} ⋯` é zero no sentido do `liminf`; sem hipótese, por `contracao_impossivel_incondicional`.",
+        "alvo": null,
+        "alvo_arquivo": null,
+        "alvo_linha": null,
+        "alvo_assinatura": "theorem ordem_potencia_nula : ¬ ∃ lam : ℝ, 0 < lam ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, ATK.Conditional.Riemann.DN (2 * N) ≤ (2 : ℝ) ^ (-lam) * ATK.Conditional.Riemann.DN N",
+        "link": null,
+        "novo": true
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.iteracao_quadrado",
+        "tipo": "alias",
+        "linha": 174,
+        "doc": "`D_{N²} ≤ q D_N` para `N ≥ N₀` dá `D_{M^(2^k)} ≤ q^k D_M`.",
+        "alvo": "ATK.ContracaoMultiescala.iter_quadrado",
+        "alvo_arquivo": "atk-kernel/ATK/ContracaoMultiescala.lean",
+        "alvo_linha": 32,
+        "alvo_assinatura": "theorem iter_quadrado {D : ℕ → ℝ} {q : ℝ} {N₀ : ℕ} (hc : ∀ N ≥ N₀, D (N ^ 2) ≤ q * D N) (hq0 : 0 ≤ q) {M : ℕ} (hM : N₀ ≤ M) (k : ℕ) : D (M ^ (2 ^ k)) ≤ q ^ k * D M",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/61381e0cc2bd6e98937149f9592f544f6a17bbde/atk-kernel/ATK/ContracaoMultiescala.lean#L32",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.tende_zero_de_quadrado",
+        "tipo": "alias",
+        "linha": 175,
+        "doc": null,
+        "alvo": "ATK.ContracaoMultiescala.tendsto_zero_de_quadrado",
+        "alvo_arquivo": "atk-kernel/ATK/ContracaoMultiescala.lean",
+        "alvo_linha": 44,
+        "alvo_assinatura": "theorem tendsto_zero_de_quadrado {D : ℕ → ℝ} (hD : Antitone D) (h0 : ∀ n, 0 ≤ D n) {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) {N₀ : ℕ} (hc : ∀ N ≥ N₀, D (N ^ 2) ≤ q * D N) : Tendsto D atTop (𝓝 0)",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/61381e0cc2bd6e98937149f9592f544f6a17bbde/atk-kernel/ATK/ContracaoMultiescala.lean#L44",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.rh_de_contracao_quadrado",
+        "tipo": "alias",
+        "linha": 177,
+        "doc": "`0 ≤ q < 1` e `D_{N²} ≤ q D_N` a partir de `N₀` ⇒ RH.",
+        "alvo": "ATK.ContracaoMultiescala.riemann_de_contracao_quadrado",
+        "alvo_arquivo": "atk-kernel/ATK/ContracaoMultiescala.lean",
+        "alvo_linha": 58,
+        "alvo_assinatura": "theorem riemann_de_contracao_quadrado {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) {N₀ : ℕ} (hc : ∀ N ≥ N₀, DN (N ^ 2) ≤ q * DN N) : RiemannHypothesis",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/61381e0cc2bd6e98937149f9592f544f6a17bbde/atk-kernel/ATK/ContracaoMultiescala.lean#L58",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.quadrado_exige_meio",
+        "tipo": "alias",
+        "linha": 179,
+        "doc": "Com um piso `D_N ≥ c/log(N+2)`, toda contração por quadrado tem `q ≥ 1/2`.",
+        "alvo": "ATK.ContracaoMultiescala.quadrado_exige_meio",
+        "alvo_arquivo": "atk-kernel/ATK/ContracaoMultiescala.lean",
+        "alvo_linha": 90,
+        "alvo_assinatura": "theorem quadrado_exige_meio {D : ℕ → ℝ} {c : ℝ} (hc : 0 < c) {N₁ : ℕ} (hpiso : ∀ N ≥ N₁, c / Real.log ((N : ℝ) + 2) ≤ D N) {q : ℝ} (hq0 : 0 ≤ q) {N₀ : ℕ} (hcon : ∀ N ≥ N₀, D (N ^ 2) ≤ q * D N) : 1 / 2 ≤ q",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/61381e0cc2bd6e98937149f9592f544f6a17bbde/atk-kernel/ATK/ContracaoMultiescala.lean#L90",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.rh_de_inf_zero",
+        "tipo": "alias",
+        "linha": 183,
+        "doc": null,
+        "alvo": "ATK.BaezDuarteBridge.riemann_of_iInf_zero",
+        "alvo_arquivo": "atk-kernel/ATK/BaezDuarteBridge.lean",
+        "alvo_linha": 374,
+        "alvo_assinatura": "theorem riemann_of_iInf_zero (h : ⨅ N, DN N = 0) : RiemannHypothesis",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean#L374",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.rh_de_cota_log",
+        "tipo": "alias",
+        "linha": 184,
+        "doc": null,
+        "alvo": "ATK.BaezDuarteBridge.riemann_of_uniformLogBound",
+        "alvo_arquivo": "atk-kernel/ATK/BaezDuarteBridge.lean",
+        "alvo_linha": 384,
+        "alvo_assinatura": "theorem riemann_of_uniformLogBound (h : UniformLogBound) : RiemannHypothesis",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean#L384",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.rh_de_perda_relativa_ilimitada",
+        "tipo": "alias",
+        "linha": 185,
+        "doc": null,
+        "alvo": "ATK.BaezDuarteBridge.riemann_of_unbounded_relative_loss",
+        "alvo_arquivo": "atk-kernel/ATK/BaezDuarteBridge.lean",
+        "alvo_linha": 389,
+        "alvo_assinatura": "theorem riemann_of_unbounded_relative_loss (h : ∀ B : ℝ, ∃ N : ℕ, B < ∑ n ∈ Finset.range N, (1 - DN (n+1) / DN n)) : RiemannHypothesis",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/ee04df26de379208e99160bcc268477dbb3164b8/atk-kernel/ATK/BaezDuarteBridge.lean#L389",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.rh_de_contracao",
+        "tipo": "alias",
+        "linha": 186,
+        "doc": null,
+        "alvo": "ATK.ContracaoDN.riemann_de_contracao",
+        "alvo_arquivo": "atk-kernel/ATK/ContracaoDN.lean",
+        "alvo_linha": 56,
+        "alvo_assinatura": "theorem riemann_de_contracao {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) {N₀ : ℕ} (hc : ∀ N ≥ N₀, DN (2 * N) ≤ q * DN N) : RiemannHypothesis",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/bbfd32b16d12d328c6ba6429cbca461f6a254756/atk-kernel/ATK/ContracaoDN.lean#L56",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.tende_zero_iff_D_infinito",
+        "tipo": "alias",
+        "linha": 187,
+        "doc": null,
+        "alvo": "ATK.DInfinito.dInf_eq_zero_iff",
+        "alvo_arquivo": "atk-kernel/ATK/DInfinito.lean",
+        "alvo_linha": 36,
+        "alvo_assinatura": "theorem dInf_eq_zero_iff : Tendsto DN atTop (𝓝 0) ↔ dInf = 0",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/72892011d9881c508dc51fcfe9676c7bacdcc044/atk-kernel/ATK/DInfinito.lean#L36",
+        "novo": false
+      },
+      {
+        "nome": "FINAL_ROOT.FronteiraDN.rh_de_D_infinito",
+        "tipo": "alias",
+        "linha": 188,
+        "doc": null,
+        "alvo": "ATK.DInfinito.rh_of_dInf_eq_zero",
+        "alvo_arquivo": "atk-kernel/ATK/DInfinito.lean",
+        "alvo_linha": 50,
+        "alvo_assinatura": "theorem rh_of_dInf_eq_zero (h : dInf = 0) : RiemannHypothesis",
+        "link": "https://github.com/ShantiDraconis/M-Core/blob/72892011d9881c508dc51fcfe9676c7bacdcc044/atk-kernel/ATK/DInfinito.lean#L50",
+        "novo": false
+      }
+    ],
+    "nomes_nao_encontrados": [],
+    "nomes_fora_do_fecho": [],
+    "fecho_modulos": 212,
+    "tokens_proibidos": [],
+    "print_axioms": [
+      "FINAL_ROOT.FronteiraDN.incremento_inverso",
+      "FINAL_ROOT.FronteiraDN.telescopia_inversa",
+      "FINAL_ROOT.FronteiraDN.exclusao_de_piso",
+      "FINAL_ROOT.FronteiraDN.exclusao_de_piso_DN",
+      "FINAL_ROOT.FronteiraDN.D_zero",
+      "FINAL_ROOT.FronteiraDN.integral_fr_sq_0_1",
+      "FINAL_ROOT.FronteiraDN.integral_fr_sq_0_inf",
+      "FINAL_ROOT.FronteiraDN.D_um",
+      "FINAL_ROOT.FronteiraDN.dualidade_zero_infinito",
+      "FINAL_ROOT.FronteiraDN.reconstrucao_multiplicativa",
+      "FINAL_ROOT.FronteiraDN.telescopia_log",
+      "FINAL_ROOT.FronteiraDN.captura_quadratica",
+      "FINAL_ROOT.FronteiraDN.captura_finita",
+      "FINAL_ROOT.FronteiraDN.cauda",
+      "FINAL_ROOT.FronteiraDN.tende_zero_iff_ganho",
+      "FINAL_ROOT.FronteiraDN.ganho_iff_zero",
+      "FINAL_ROOT.FronteiraDN.rh_de_ganho",
+      "FINAL_ROOT.FronteiraDN.tende_zero_de_captura_divergente",
+      "FINAL_ROOT.FronteiraDN.contracao_impossivel",
+      "FINAL_ROOT.FronteiraDN.amostra_finita_nao_decide",
+      "FINAL_ROOT.FronteiraDN.sem_lei_de_potencia",
+      "FINAL_ROOT.FronteiraDN.sem_expansao_em_potencias",
+      "FINAL_ROOT.FronteiraDN.ordem_potencia_nula",
+      "FINAL_ROOT.FronteiraDN.rh_de_contracao_quadrado",
+      "FINAL_ROOT.FronteiraDN.quadrado_exige_meio",
+      "FINAL_ROOT.FronteiraDN.rh_de_inf_zero",
+      "FINAL_ROOT.FronteiraDN.rh_de_cota_log",
+      "FINAL_ROOT.FronteiraDN.rh_de_perda_relativa_ilimitada"
+    ],
+    "numerica": {
+      "fonte": "atk-kernel/numerics/dn_N1500_prec45.csv",
+      "gerador_original": "atk-kernel/numerics/run_dn.py (nb_gram.residuals; Decimal, 45 dígitos)",
+      "N_max": 1500,
+      "precisao_de_trabalho_digitos": 50,
+      "certificacao": "ponto flutuante de alta precisão; sem intervalo certificado; não decide o limite (ATK.ContracaoDN.amostra_finita_nao_decide)",
+      "D1_forma_fechada": "0.858212051395510884669960242956",
+      "D1_csv": "0.858212051395510884669960242956",
+      "D1_diferenca": "2.24e-47",
+      "D1_normalizacao_0_1_nao_e_DN": "0.314257527310596058",
+      "G11_csv": "1.260661401507812622954147",
+      "G11_log2pi_menos_gamma": "1.260661401507812622954147",
+      "G11_diferenca": "1.13e-44",
+      "u1_quadrado": "0.178746594004652953105352",
+      "um_menos_gamma_quadrado": "0.178746594004652953105352",
+      "u1_diferenca": "1.64e-45",
+      "violacoes_de_monotonia": 0,
+      "pivo_schur_minimo": "1.791584196e-6",
+      "pivos_positivos": true,
+      "tabela": [
+        {
+          "N": 1,
+          "D_N": "0.85821205139551088467",
+          "T_N": "1.16521318755",
+          "Phi_N": "0.0",
+          "captura": "0.141787948604",
+          "D_N_ln_N_mais_2": "0.9428423059"
+        },
+        {
+          "N": 2,
+          "D_N": "0.28996457374220273181",
+          "T_N": "3.44869715322",
+          "Phi_N": "1.08509245909",
+          "captura": "0.710035426258",
+          "D_N_ln_N_mais_2": "0.4019762535"
+        },
+        {
+          "N": 3,
+          "D_N": "0.093837228496983291904",
+          "T_N": "10.6567512278",
+          "Phi_N": "2.21328954554",
+          "captura": "0.906162771503",
+          "D_N_ln_N_mais_2": "0.1510251931"
+        },
+        {
+          "N": 4,
+          "D_N": "0.065128868659900249571",
+          "T_N": "15.354174279",
+          "Phi_N": "2.57848331318",
+          "captura": "0.93487113134",
+          "D_N_ln_N_mais_2": "0.1166952671"
+        },
+        {
+          "N": 8,
+          "D_N": "0.024161421585896685023",
+          "T_N": "41.38829317",
+          "Phi_N": "3.57009400329",
+          "captura": "0.975838578414",
+          "D_N_ln_N_mais_2": "0.05563372917"
+        },
+        {
+          "N": 16,
+          "D_N": "0.017894023476969435099",
+          "T_N": "55.8845807533",
+          "Phi_N": "3.87038444197",
+          "captura": "0.982105976523",
+          "D_N_ln_N_mais_2": "0.05172038009"
+        },
+        {
+          "N": 32,
+          "D_N": "0.014051943699529859836",
+          "T_N": "71.1645322087",
+          "Phi_N": "4.11209048729",
+          "captura": "0.9859480563",
+          "D_N_ln_N_mais_2": "0.04955221956"
+        },
+        {
+          "N": 64,
+          "D_N": "0.011376040299673658147",
+          "T_N": "87.9040486547",
+          "Phi_N": "4.32334179953",
+          "captura": "0.9886239597",
+          "D_N_ln_N_mais_2": "0.04766168119"
+        },
+        {
+          "N": 128,
+          "D_N": "0.00965854927811190991",
+          "T_N": "103.535217475",
+          "Phi_N": "4.4870077564",
+          "captura": "0.990341450722",
+          "D_N_ln_N_mais_2": "0.04701332135"
+        },
+        {
+          "N": 256,
+          "D_N": "0.0082337162772610214416",
+          "T_N": "121.451840982",
+          "Phi_N": "4.64661374981",
+          "captura": "0.991766283723",
+          "D_N_ln_N_mais_2": "0.04572149372"
+        },
+        {
+          "N": 512,
+          "D_N": "0.0073865078303601267591",
+          "T_N": "135.381972505",
+          "Phi_N": "4.75519614523",
+          "captura": "0.99261349217",
+          "D_N_ln_N_mais_2": "0.04610823103"
+        },
+        {
+          "N": 1024,
+          "D_N": "0.0065287204961047881373",
+          "T_N": "153.169369189",
+          "Phi_N": "4.87864023342",
+          "captura": "0.993471279504",
+          "D_N_ln_N_mais_2": "0.04526638102"
+        },
+        {
+          "N": 1500,
+          "D_N": "0.0062441244853954287071",
+          "T_N": "160.150554708",
+          "Phi_N": "4.92321027584",
+          "captura": "0.993755875515",
+          "D_N_ln_N_mais_2": "0.04567297844"
+        }
+      ],
+      "diadica": [
+        {
+          "k": 0,
+          "N": 1,
+          "E_k": "0.85821205139551088467",
+          "soma_beta_ate_k": "0.0",
+          "ln_E0_sobre_Ek": "0.0",
+          "beta_k": "0.662129454753",
+          "k_mais_2_vezes_beta": "1.3242589",
+          "menos_ln_1_menos_beta": "1.08509245909"
+        },
+        {
+          "k": 1,
+          "N": 2,
+          "E_k": "0.28996457374220273181",
+          "soma_beta_ate_k": "0.662129454753",
+          "ln_E0_sobre_Ek": "1.08509245909",
+          "beta_k": "0.77539025606",
+          "k_mais_2_vezes_beta": "2.3261708",
+          "menos_ln_1_menos_beta": "1.49339085409"
+        },
+        {
+          "k": 2,
+          "N": 4,
+          "E_k": "0.065128868659900249571",
+          "soma_beta_ate_k": "1.43751971081",
+          "ln_E0_sobre_Ek": "2.57848331318",
+          "beta_k": "0.629021322141",
+          "k_mais_2_vezes_beta": "2.5160853",
+          "menos_ln_1_menos_beta": "0.991610690105"
+        },
+        {
+          "k": 3,
+          "N": 8,
+          "E_k": "0.024161421585896685023",
+          "soma_beta_ate_k": "2.06654103295",
+          "ln_E0_sobre_Ek": "3.57009400329",
+          "beta_k": "0.259396910345",
+          "k_mais_2_vezes_beta": "1.2969846",
+          "menos_ln_1_menos_beta": "0.300290438685"
+        },
+        {
+          "k": 4,
+          "N": 16,
+          "E_k": "0.017894023476969435099",
+          "soma_beta_ate_k": "2.3259379433",
+          "ln_E0_sobre_Ek": "3.87038444197",
+          "beta_k": "0.214713017583",
+          "k_mais_2_vezes_beta": "1.2882781",
+          "menos_ln_1_menos_beta": "0.241706045312"
+        },
+        {
+          "k": 5,
+          "N": 32,
+          "E_k": "0.014051943699529859836",
+          "soma_beta_ate_k": "2.54065096088",
+          "ln_E0_sobre_Ek": "4.11209048729",
+          "beta_k": "0.190429413686",
+          "k_mais_2_vezes_beta": "1.3330059",
+          "menos_ln_1_menos_beta": "0.211251312243"
+        },
+        {
+          "k": 6,
+          "N": 64,
+          "E_k": "0.011376040299673658147",
+          "soma_beta_ate_k": "2.73108037457",
+          "ln_E0_sobre_Ek": "4.32334179953",
+          "beta_k": "0.150974414323",
+          "k_mais_2_vezes_beta": "1.2077953",
+          "menos_ln_1_menos_beta": "0.163665956874"
+        },
+        {
+          "k": 7,
+          "N": 128,
+          "E_k": "0.00965854927811190991",
+          "soma_beta_ate_k": "2.88205478889",
+          "ln_E0_sobre_Ek": "4.4870077564",
+          "beta_k": "0.147520394608",
+          "k_mais_2_vezes_beta": "1.3276836",
+          "menos_ln_1_menos_beta": "0.159605993405"
+        },
+        {
+          "k": 8,
+          "N": 256,
+          "E_k": "0.0082337162772610214416",
+          "soma_beta_ate_k": "3.0295751835",
+          "ln_E0_sobre_Ek": "4.64661374981",
+          "beta_k": "0.102895025572",
+          "k_mais_2_vezes_beta": "1.0289503",
+          "menos_ln_1_menos_beta": "0.108582395423"
+        },
+        {
+          "k": 9,
+          "N": 512,
+          "E_k": "0.0073865078303601267591",
+          "soma_beta_ate_k": "3.13247020907",
+          "ln_E0_sobre_Ek": "4.75519614523",
+          "beta_k": "0.116128941302",
+          "k_mais_2_vezes_beta": "1.2774184",
+          "menos_ln_1_menos_beta": "0.123444088184"
+        },
+        {
+          "k": 10,
+          "N": 1024,
+          "E_k": "0.0065287204961047881373",
+          "soma_beta_ate_k": "3.24859915037",
+          "ln_E0_sobre_Ek": "4.87864023342"
+        }
+      ],
+      "soma_u2_sobre_s_de_2_a_Nmax": "0.85196792691011545596",
+      "alvo_soma_infinita_D1": "0.85821205139551088467",
+      "falta_para_o_alvo_D_Nmax": "0.0062441244853954287071",
+      "minorante_harmonica_por_passo": {
+        "hipotese": "1/(n+2) ≤ 1 − D_{n+1}/D_n para todo n (from_minorant com a_n = 1/(n+2))",
+        "vale_em": 35,
+        "de": 1500,
+        "primeira_falha_n": 0
+      },
+      "minorante_diadica": {
+        "quantidade": "(k+2)·β_k",
+        "minimo": "1.0289503",
+        "maximo": "2.5160853",
+        "k_ate": 9,
+        "leitura": "compatível com β_k ≥ c/(k+2), c≈1, nos dados finitos; com c = 1 equivale a D_{2^m} ≤ D_1/(m+1), a forma diádica da cota logarítmica O1 (aberta)"
+      },
+      "constante_2_mais_gamma_menos_ln_4pi": "0.0461914179322421",
+      "D_Nmax_ln_Nmax_mais_2": "0.04567297844"
+    },
+    "teste_de_propostas_externas": {
+      "ansatz": "D(x) = c₀ + c₁/x + c₂/x² + … e o sistema lim[D(t²) − t²D'(t²)] = 0, lim[D(t⁻²) − t⁻²D'(t⁻²)] = 0",
+      "kernel": [
+        "ATK.ZeroClasses.BDSemPotencia.DN_sem_potencia: D_N não é O(N^{−δ}) para δ > 0 (sem hipótese)",
+        "FINAL_ROOT.FronteiraDN.sem_expansao_em_potencias: não existe C com D_N ≤ C/N para todo N ≥ 1"
+      ],
+      "conclusao_formal": "com c₀ = 0 a expansão daria D_N = O(1/N), excluído pelo kernel; com c₀ > 0, D_N → c₀ > 0 e RH falharia pela ponte. A expansão em potências de 1/x não é compatível com D_N → 0.",
+      "amostras": [
+        {
+          "N": 10,
+          "D_N": "0.02377186556",
+          "N_vezes_D_N": "0.23771866",
+          "D_N_ln_N": "0.054736743",
+          "N_vezes_D_N_menos_D_N_mais_1": "0.03327421",
+          "R_N_discreto": "0.057046075"
+        },
+        {
+          "N": 50,
+          "D_N": "0.01186904887",
+          "N_vezes_D_N": "0.59345244",
+          "D_N_ln_N": "0.046431992",
+          "N_vezes_D_N_menos_D_N_mais_1": "0.0018357937",
+          "R_N_discreto": "0.013704843"
+        },
+        {
+          "N": 100,
+          "D_N": "0.0101887625",
+          "N_vezes_D_N": "1.0188763",
+          "D_N_ln_N": "0.046920985",
+          "N_vezes_D_N_menos_D_N_mais_1": "0.0053140145",
+          "R_N_discreto": "0.015502777"
+        },
+        {
+          "N": 200,
+          "D_N": "0.008920725383",
+          "N_vezes_D_N": "1.7841451",
+          "D_N_ln_N": "0.047264834",
+          "N_vezes_D_N_menos_D_N_mais_1": "0.015529197",
+          "R_N_discreto": "0.024449923"
+        },
+        {
+          "N": 500,
+          "D_N": "0.007419858012",
+          "N_vezes_D_N": "3.709929",
+          "D_N_ln_N": "0.04611151",
+          "N_vezes_D_N_menos_D_N_mais_1": "0.001642629",
+          "R_N_discreto": "0.009062487"
+        },
+        {
+          "N": 1000,
+          "D_N": "0.00655596393",
+          "N_vezes_D_N": "6.5559639",
+          "D_N_ln_N": "0.045286994",
+          "N_vezes_D_N_menos_D_N_mais_1": "0.0031546917",
+          "R_N_discreto": "0.0097106556"
+        },
+        {
+          "N": 1499,
+          "D_N": "0.006244258426",
+          "N_vezes_D_N": "9.3601434",
+          "D_N_ln_N": "0.045661474",
+          "N_vezes_D_N_menos_D_N_mais_1": "0.00020077727",
+          "R_N_discreto": "0.0064450357"
+        }
+      ],
+      "ajuste_potencias_200_a_Nmax": {
+        "c0": "0.0055856369",
+        "c1": "1.0532033",
+        "c2": "-89.611238",
+        "erro_max": "0.000309"
+      },
+      "ajuste_log_200_a_Nmax": {
+        "a": "0.042930188",
+        "b": "0.016884298",
+        "erro_max": "0.000217"
+      },
+      "extrapolacao_de_200_800_para_Nmax": {
+        "real": "0.006244124485",
+        "potencias": "0.006194044155",
+        "log": "0.006119967907"
+      },
+      "leitura_numerica": "os dois ajustes têm erro máximo da mesma ordem neste intervalo; os dados finitos não discriminam (amostra_finita_nao_decide). N·D_N cresce sem parar e D_N·ln N fica perto de 0,046; os incrementos N(D_N − D_{N+1}) oscilam, então a derivada de uma extensão diferenciável não é determinada pelos dados.",
+      "sistema_bilateral": [
+        "primeira equação: para extensão com x·D'(x) → 0 equivale a D → 0 (reescrita da obrigação aberta)",
+        "segunda equação: D só existe para N ≥ 0 (D₀ = 1); qualquer extensão contínua em 0 dá limite D(0) = 1 ≠ 0, então ela é falsa"
+      ],
+      "algebra_de_zeros_e_infinitos": "t^{−a}·t^{b} = t^{b−a}, derivadas de t^{±a} e (1 − x d/dx)x^{−j} = (j+1)x^{−j}: corretas, elementares, sem efeito sobre D_N",
+      "lhopital_de_potencias": "d^k t^a / d^k t^b = a!(b−k)!/(b!(a−k)!) · t^{a−b}: correto; o expoente a − b é invariante; não toca D_N",
+      "residuo_reindexado": "R_r(t) = D_{⌊t^r⌋} → D_∞ e 0 ≤ R_8 ≤ R_4 ≤ R_2 ≤ R_1 ≤ 1 (t ≥ 1): corretos; a soma telescópica entre escalas = D_{⌊t⌋} − D_∞ exige t > 1 (com t = 1 todos os termos são D_1 e a soma é 0)",
+      "rota_multiescala": "∑ α_k = +∞ ⇒ D_∞ = 0 é a captura divergente já no kernel; a forma uniforme D_{N²} ≤ q·D_N está em ATK.ContracaoMultiescala (q < 1 ⇒ RH; piso log ⇒ q ≥ 1/2) e continua aberta",
+      "closure_calculus": "não há módulo ou arquivo ClosureCalculus no repositório M-Core (busca por nome e por texto)"
+    },
+    "destinos_dos_limites": {
+      "extensao": "D(x) = D_{⌊x⌋} (a extensão em degraus da sequência antítona; não exige derivada)",
+      "parametrizacao": "0_a = t^(−a), ∞_a = t^a, t → +∞",
+      "tabela": [
+        {
+          "forma": "0₁/∞₁",
+          "x_em_t": "t^(−2)",
+          "destino_de_x": "0⁺",
+          "indice_limite": 0,
+          "lim_D": "D_0 = 1 (exato, ATK.RiemannFaithful.DN_zero_eq_one)",
+          "equacao_lim_D_igual_0": "FALSA: o limite é 1, não 0"
+        },
+        {
+          "forma": "∞₁/0₁",
+          "x_em_t": "t^2",
+          "destino_de_x": "∞",
+          "indice_limite": "∞",
+          "lim_D": "D_∞ (desconhecido; 0 ≤ D_∞ ≤ D_1500 = 0.0062441244854)",
+          "equacao_lim_D_igual_0": "ABERTA: equivale a D_N → 0, logo a RH pela ponte"
+        },
+        {
+          "forma": "∞₁/∞₂",
+          "x_em_t": "t^(−1)",
+          "destino_de_x": "0⁺",
+          "indice_limite": 0,
+          "lim_D": "D_0 = 1 (exato, ATK.RiemannFaithful.DN_zero_eq_one)",
+          "equacao_lim_D_igual_0": "FALSA: o limite é 1, não 0"
+        },
+        {
+          "forma": "0₁/0₂",
+          "x_em_t": "t",
+          "destino_de_x": "∞",
+          "indice_limite": "∞",
+          "lim_D": "D_∞ (desconhecido; 0 ≤ D_∞ ≤ D_1500 = 0.0062441244854)",
+          "equacao_lim_D_igual_0": "ABERTA: equivale a D_N → 0, logo a RH pela ponte"
+        },
+        {
+          "forma": "0₁·∞₁",
+          "x_em_t": "1 (exato)",
+          "destino_de_x": "1",
+          "indice_limite": 1,
+          "lim_D": "D_1 = 1 − (1−γ)²/(log 2π − γ) = 0.858212051395510884669960242956 (exato, ATK.GramExato.DN_um)",
+          "equacao_lim_D_igual_0": "FALSA: o limite é D_1 ≠ 0"
+        },
+        {
+          "forma": "∞₁^(0₁)",
+          "x_em_t": "t^(1/t)",
+          "destino_de_x": "1⁺",
+          "indice_limite": 1,
+          "lim_D": "D_1 = 1 − (1−γ)²/(log 2π − γ) = 0.858212051395510884669960242956 (exato, ATK.GramExato.DN_um)",
+          "equacao_lim_D_igual_0": "FALSA: o limite é D_1 ≠ 0"
+        },
+        {
+          "forma": "0₁^(∞₁)",
+          "x_em_t": "t^(−t)",
+          "destino_de_x": "0⁺",
+          "indice_limite": 0,
+          "lim_D": "D_0 = 1 (exato, ATK.RiemannFaithful.DN_zero_eq_one)",
+          "equacao_lim_D_igual_0": "FALSA: o limite é 1, não 0"
+        },
+        {
+          "forma": "√∞₁",
+          "x_em_t": "t^(1/2)",
+          "destino_de_x": "∞",
+          "indice_limite": "∞",
+          "lim_D": "D_∞ (desconhecido; 0 ≤ D_∞ ≤ D_1500 = 0.0062441244854)",
+          "equacao_lim_D_igual_0": "ABERTA: equivale a D_N → 0, logo a RH pela ponte"
+        },
+        {
+          "forma": "∞₁·∞₁",
+          "x_em_t": "t^2",
+          "destino_de_x": "∞",
+          "indice_limite": "∞",
+          "lim_D": "D_∞ (desconhecido; 0 ≤ D_∞ ≤ D_1500 = 0.0062441244854)",
+          "equacao_lim_D_igual_0": "ABERTA: equivale a D_N → 0, logo a RH pela ponte"
+        },
+        {
+          "forma": "∞₁!",
+          "x_em_t": "Γ(t+1)",
+          "destino_de_x": "∞",
+          "indice_limite": "∞",
+          "lim_D": "D_∞ (desconhecido; 0 ≤ D_∞ ≤ D_1500 = 0.0062441244854)",
+          "equacao_lim_D_igual_0": "ABERTA: equivale a D_N → 0, logo a RH pela ponte"
+        },
+        {
+          "forma": "0₁^(0₁)",
+          "x_em_t": "t^(−1/t)",
+          "destino_de_x": "1⁻",
+          "indice_limite": 0,
+          "lim_D": "D_0 = 1 (exato, ATK.RiemannFaithful.DN_zero_eq_one)",
+          "equacao_lim_D_igual_0": "FALSA: o limite é 1, não 0"
+        }
+      ],
+      "generalizacao": "∞_a/∞_b = t^(a−b): a < b → 0⁺ (D_0 = 1); a = b → 1 (D_1); a > b → ∞ (D_∞)",
+      "derivada": "na extensão em degraus D'(x) = 0 fora dos inteiros: a derivada não carrega informação; ela está nos saltos D_N − D_{N+1} = u_N²/s_N. x' → 0 também não determina o destino (x = √t: x → ∞ e x' → 0).",
+      "conclusao": "das 11 formas, 6 dão equações falsas (limite D_0 = 1 ou D_1 = 0,8582…) e 5 levam ao destino ∞ e reproduzem a obrigação aberta D_∞ = 0; nenhuma substituição de zeros e infinitos determina D_∞."
+    },
+    "parametros_de_ordem": {
+      "modelo": "D ≈ N^(−p) (log N)^(−q); Λ_n = log(D_n/D_{n+1}) / log((n+1)/n); telescopia exata log(D_1/D_N) = ∑ Λ_n log((n+1)/n)",
+      "p": {
+        "valor": "0 (liminf)",
+        "kernel": "FINAL_ROOT.FronteiraDN.ordem_potencia_nula: não existe λ > 0 com D_{2N} ≤ 2^(−λ) D_N a partir de N₀ (sem hipótese)",
+        "dados_ordem_diadica": [
+          {
+            "N": 2,
+            "log2_D_N_sobre_D_2N": "2.1545"
+          },
+          {
+            "N": 5,
+            "log2_D_N_sobre_D_2N": "0.60281"
+          },
+          {
+            "N": 10,
+            "log2_D_N_sobre_D_2N": "0.52648"
+          },
+          {
+            "N": 25,
+            "log2_D_N_sobre_D_2N": "0.38693"
+          },
+          {
+            "N": 50,
+            "log2_D_N_sobre_D_2N": "0.22023"
+          },
+          {
+            "N": 100,
+            "log2_D_N_sobre_D_2N": "0.19175"
+          },
+          {
+            "N": 200,
+            "log2_D_N_sobre_D_2N": "0.21085"
+          },
+          {
+            "N": 375,
+            "log2_D_N_sobre_D_2N": "0.21341"
+          },
+          {
+            "N": 750,
+            "log2_D_N_sobre_D_2N": "0.10732"
+          }
+        ],
+        "media_Lambda_n": {
+          "de": 750,
+          "ate": 1499,
+          "valor": "0.11079"
+        }
+      },
+      "q": {
+        "valor": "desconhecido: q > 0 eventual ⇒ D_N → 0 ⇒ RH (riemann_de_contracao_quadrado); q ≤ 1 sob o piso de Burnol (quadrado_exige_meio); sob RH, D_N ~ (2 + γ − ln 4π)/ln N dá q = 1",
+        "dados_ordem_quadrado": [
+          {
+            "N": 5,
+            "log2_D_N_sobre_D_N2": "1.2179"
+          },
+          {
+            "N": 10,
+            "log2_D_N_sobre_D_N2": "1.2223"
+          },
+          {
+            "N": 15,
+            "log2_D_N_sobre_D_N2": "1.1207"
+          },
+          {
+            "N": 20,
+            "log2_D_N_sobre_D_N2": "1.0984"
+          },
+          {
+            "N": 25,
+            "log2_D_N_sobre_D_N2": "1.1404"
+          },
+          {
+            "N": 30,
+            "log2_D_N_sobre_D_N2": "1.1257"
+          },
+          {
+            "N": 35,
+            "log2_D_N_sobre_D_N2": "1.0562"
+          },
+          {
+            "N": 38,
+            "log2_D_N_sobre_D_N2": "1.0522"
+          }
+        ],
+        "faixa_N_ge_10": [
+          "1.0335",
+          "1.2223"
+        ]
+      },
+      "fonte_externa": {
+        "commit": "8616aa66de6394d3aa04ced066d43a06010ea61a",
+        "arquivo": "atk-kernel/FINAL_ROOT/dependencies/classical-logarithmic-order.md",
+        "estado": "branch fora do main; 7 linhas de análise correta; aqui o parâmetro p do D_N concreto fica determinado pelo kernel"
+      }
+    },
+    "escala_quadrado": {
+      "kernel": "ATK.ContracaoMultiescala (riemann_de_contracao_quadrado, quadrado_exige_meio)",
+      "razao": "D_{N²}/D_N",
+      "N_de": 2,
+      "N_ate": 38,
+      "minimo": "0.22461",
+      "maximo": "0.488543",
+      "minimo_N_ge_10": "0.428606",
+      "maximo_N_ge_10": "0.488525",
+      "amostra": [
+        {
+          "N": 2,
+          "N2": 4,
+          "razao": "0.22461"
+        },
+        {
+          "N": 3,
+          "N2": 9,
+          "razao": "0.255921"
+        },
+        {
+          "N": 5,
+          "N2": 25,
+          "razao": "0.429898"
+        },
+        {
+          "N": 10,
+          "N2": 100,
+          "razao": "0.428606"
+        },
+        {
+          "N": 15,
+          "N2": 225,
+          "razao": "0.459857"
+        },
+        {
+          "N": 20,
+          "N2": 400,
+          "razao": "0.467036"
+        },
+        {
+          "N": 25,
+          "N2": 625,
+          "razao": "0.453646"
+        },
+        {
+          "N": 30,
+          "N2": 900,
+          "razao": "0.458279"
+        },
+        {
+          "N": 35,
+          "N2": 1225,
+          "razao": "0.480886"
+        },
+        {
+          "N": 38,
+          "N2": 1444,
+          "razao": "0.482233"
+        }
+      ],
+      "cadeias_t": [
+        {
+          "t": 2,
+          "N": [
+            2,
+            4,
+            16,
+            256
+          ],
+          "D": [
+            "0.2899645737",
+            "0.06512886866",
+            "0.01789402348",
+            "0.008233716277"
+          ],
+          "alpha": [
+            "0.77539",
+            "0.725252",
+            "0.539862"
+          ]
+        },
+        {
+          "t": 3,
+          "N": [
+            3,
+            9,
+            81
+          ],
+          "D": [
+            "0.0938372285",
+            "0.02401495078",
+            "0.01094852264"
+          ],
+          "alpha": [
+            "0.744079",
+            "0.544096"
+          ]
+        },
+        {
+          "t": 5,
+          "N": [
+            5,
+            25,
+            625
+          ],
+          "D": [
+            "0.03610159982",
+            "0.0155200093",
+            "0.007040588455"
+          ],
+          "alpha": [
+            "0.570102",
+            "0.546354"
+          ]
+        },
+        {
+          "t": 6,
+          "N": [
+            6,
+            36,
+            1296
+          ],
+          "D": [
+            "0.03598631735",
+            "0.0131547409",
+            "0.00635715255"
+          ],
+          "alpha": [
+            "0.634452",
+            "0.516741"
+          ]
+        },
+        {
+          "t": 7,
+          "N": [
+            7,
+            49
+          ],
+          "D": [
+            "0.02430210054",
+            "0.01187261467"
+          ],
+          "alpha": [
+            "0.511457"
+          ]
+        }
+      ],
+      "leitura": "a janela aberta é 1/2 ≤ q < 1; com D_N ~ C₀/ln N a razão tende a 1/2. Dados finitos não decidem (amostra_finita_nao_decide)."
+    },
+    "correcoes_ao_texto_externo": [
+      "D₁ = 0,3142575… é a normalização em (0,1) (denominador log 2π − γ − 1); o D_N do kernel tem D₁ = 0.858212051396 (ATK.GramExato.DN_um), e o CSV concorda até 2.2e-47.",
+      "A tabela D₂ = 0,173…, D₆₄ = 0,0112… não veio de execução registrada (o próprio texto o admite); os valores do repositório são D₂ = 0.289964573742, D₆₄ = 0.0113760402997.",
+      "Na normalização do kernel, D_N → 0 ⟺ ∑_{N≥2} u_N²/s_N = D₁ = 0.858212051396 (equivalentemente ∑_{N≥1} = 1); até N = 1500 a soma vale 0.85196792691.",
+      "A hipótese de from_minorant com a_n = 1/(n+2) falha em n = 0 e só vale em 35 de 1500 passos: a minorante harmônica por passo não serve para o D_N concreto.",
+      "RH ⟺ ∑ β_k = +∞ (diádico) é correto, mas é reescrita da obrigação aberta: a forma por passo já está no kernel (ATK.BaezDuarteBridge.riemann_of_unbounded_relative_loss) e a recíproca exige NecessidadeRH."
+    ],
+    "revisao_branch_research_delta_frontier": {
+      "branch": "research/delta-frontier-20261223",
+      "commit": "65831277aa00ac8d0c1bc17b521666fa7a44e490",
+      "ReciprocalFrontier.lean": "4 declarações; aritmética correta; terminal_bridge = riemann_of_iInf_zero; não compilado",
+      "IndependentLossProducer.lean": "from_minorant: transferência condicional correta; model_increment: identidade do modelo 1/(n+1), não do D_N; a hipótese com a_n = 1/(n+2) é falsa para o D_N (n = 0)",
+      "relacao_com_este_pacote": "incremento_inverso e telescopia_inversa daqui cobrem reciprocal_increment em forma de sequência; as demais são reexportações já compiladas"
+    }
+  }
+}

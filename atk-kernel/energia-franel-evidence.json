@@ -1,0 +1,184 @@
+{
+ "schema": 1,
+ "data": "2026-12-22",
+ "modulos": [
+  "atk-kernel/ATK/EnergiaFranel/Franel.lean",
+  "atk-kernel/ATK/EnergiaFranel/Jordan.lean",
+  "atk-kernel/ATK/EnergiaFranel/Cauda.lean",
+  "atk-kernel/ATK/EnergiaFranel.lean",
+  "atk-kernel/ATK/EnergiaFranelPonte.lean"
+ ],
+ "alvo_lake": "ATKExtra (importa ATK.EnergiaFranel e ATK.EnergiaFranelPonte)",
+ "build": {
+  "lean": "4.35.0 (commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc)",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679 (a mesma de atk-kernel/lakefile.toml)",
+  "onde": "build local com lake, Mathlib compilada da fonte (1249 módulos do fecho de importação)",
+  "resultado": "lake build ATK.EnergiaFranel: Build completed successfully (1253 jobs)",
+  "ponte": "ATK.EnergiaFranelPonte compilado contra cópia literal das definições A, B, L de ATK.ResiduoMoebius (1258 jobs, sucesso); a compilação contra o módulo real fica para o próximo lake build ATKExtra",
+  "github_actions": "bloqueado (conta com problema de cobrança); Railway não usado para estes módulos"
+ },
+ "axiomas": "todas as declarações: [propext, Classical.choice, Quot.sound]; nenhum sorryAx, nenhum axioma de projeto",
+ "teoremas": [
+  {
+   "nome": "ATK.EnergiaFranel.franel",
+   "enunciado": "Σ_{r<ab} s_a(r) s_b(r) = ab(mdc(a,b)² − 1)/12  (s_k(r) = (r mod k) − (k−1)/2)",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "nome": "ATK.EnergiaFranel.soma_serra_quad",
+   "enunciado": "Σ_{r<k} s_k(r)² = k(k² − 1)/12",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "nome": "ATK.EnergiaFranel.soma_mod_progressao",
+   "enunciado": "Σ_{q<b} ((aq+s) mod b) = b(s mod d) + b(b−d)/2, d = mdc(a,b)",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "nome": "ATK.EnergiaFranel.soma_J2",
+   "enunciado": "Σ_{d∣n} J₂(d) = n²",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "nome": "ATK.EnergiaFranel.J2_ge",
+   "enunciado": "n² ≤ 4·J₂(n) para n ≥ 1",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "nome": "ATK.EnergiaFranel.mdc_sq_sub_one",
+   "enunciado": "mdc(a,b)² − 1 = Σ_{1<d≤N, d∣a, d∣b} J₂(d)",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "nome": "ATK.EnergiaFranel.soma_produto_multiplo",
+   "enunciado": "Σ_{r<L} s_a s_b = L(mdc(a,b)² − 1)/12 se mmc(a,b) ∣ L",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "nome": "ATK.EnergiaFranel.energia_periodica",
+   "enunciado": "Σ_{r<L} B(r)² = L·(B̄² + V) para todo múltiplo comum L de 1..N",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "nome": "ATK.EnergiaFranel.variancia_jordan",
+   "enunciado": "V = (1/12) Σ_{1<d≤N} J₂(d) (Σ_{k≤N, d∣k} c_k/k)²",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "nome": "ATK.EnergiaFranel.variancia_moebius_ge",
+   "enunciado": "V_N ≥ (1/48)·#{d : N/2 < d < N, d livre de quadrados}",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "nome": "ATK.EnergiaFranel.B_eq_Bf",
+   "enunciado": "B_N(m) = 1 + Σ_{k≤N} c_k {m/k} com c_k = μ(k) − N A_N 𝟙_{k=N}",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "nome": "ATK.EnergiaFranel.janela_periodica",
+   "enunciado": "f p-periódica, média zero, |f| ≤ M ⇒ |Σ_{i<H} f(X+i)| ≤ pM",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "nome": "ATK.EnergiaFranel.discrepancia",
+   "enunciado": "|Σ_{i<H} (B(X+i)² − (B̄² + V))| ≤ C_N, C_N = |B̄|Σ k|c_k| + (1/3)Σ_{a,b}|c_a||c_b| mmc(a,b)",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "nome": "ATK.EnergiaFranel.cauda_exata",
+   "enunciado": "|Σ_{i<H} B(X+i)²/((X+i)(X+i+1)) − 𝒬(1/X − 1/(X+H))| ≤ C_N/(X(X+1)), uniforme em H",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "nome": "ATK.EnergiaFranel.truncamento",
+   "enunciado": "Σ_{i<H} B(X+i)²/((X+i)(X+i+1)) ≤ K²/X, K = 1 + Σ|c_k|",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "nome": "ATK.EnergiaFranelPonte.energia_periodica_B",
+   "enunciado": "a energia periódica para ATK.ResiduoMoebius.B",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "nome": "ATK.EnergiaFranelPonte.cauda_exata_B",
+   "enunciado": "a cauda exata para ATK.ResiduoMoebius.B",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  }
+ ],
+ "classificacao": "CLOSED_MATH local (identidades e cotas exatas, incondicionais); não fecha obrigação terminal",
+ "o_que_nao_faz": [
+  "não prova W_N → 0 (falso numericamente para esta família)",
+  "não prova D_N → 0",
+  "não prova RH",
+  "FINAL_ROOT continua NOT_VERIFIED"
+ ],
+ "numerico": "numerics/lambda_N_moebius_corrigido_cert_exato.json"
+}

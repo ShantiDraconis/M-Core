@@ -49,7 +49,9 @@ LACUNAS = [("rh", "O1m"), ("beal", "O2"), ("nsB3", "B3"), ("nsO3", "O3"), ("pnp"
 EXTRAS = {"Mod": {"problem": "BSD", "kind": "PONTE", "lean": "ATK.LigacaoBSD.Modularidade",
                   "ref": "Wiles 1995; Taylor–Wiles 1995; Breuil–Conrad–Diamond–Taylor 2001 (publicado)"},
           "MW": {"problem": "BSD", "kind": "PONTE", "lean": "ATK.LigacaoBSD.MordellWeil",
-                 "ref": "Mordell 1922; Weil 1929 (publicado)"}}
+                 "ref": "Mordell 1922; Weil 1929 (publicado)",
+                 # prova interna: ATK/MordellWeilGeral.lean (TSV OK; Railway 184dfd06 e fd533976 em 976198e)
+                 "status": "PROVADA_NO_KERNEL", "proof_theorem": "ATK.MordellWeilGeral.mordellWeil"}}
 
 
 def ler(rel):
@@ -232,7 +234,7 @@ def main():
     tsv = kernel_tsv()
     comp = json.load(open(a.composicao, encoding="utf-8"))
     reg = {o["id"]: o for o in obls["obligations"]}
-    reg.update({k: dict(v, id=k, status="PUBLICADA_NAO_FORMALIZADA", fora_de_obligations_json=True)
+    reg.update({k: dict(v, id=k, status=v.get("status", "PUBLICADA_NAO_FORMALIZADA"), fora_de_obligations_json=True)
                 for k, v in EXTRAS.items()})
     linha_de, papel_de, gate_de = {}, {}, {}
     for g in gates["lines"]:

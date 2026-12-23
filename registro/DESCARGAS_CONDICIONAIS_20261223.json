@@ -1,0 +1,318 @@
+{
+  "schema": "mcore.registro.v1/descargas-condicionais",
+  "data": "2026-12-23",
+  "alvo": "os 158 elos PASS_CONDICIONAL de atk-kernel/FINAL_ROOT/FINAL_ROOT.auditoria.json",
+  "regra": "Uma hipótese só sai do lugar quando um teorema de enunciado idêntico existe no main e chega à auditoria com axiomas padrão (propext, Classical.choice, Quot.sound). Versão incondicional já compilada no main: COMPILADO_NO_MAIN. Versão nova em atk-kernel/ATK/DescargaCondicionais.lean: VERIFICATION_REQUIRED até o kernel compilar o módulo. COMPILADO não é VERIFIED; nenhum estado terminal muda aqui.",
+  "aplicado_por": "python3 FINAL_ROOT/gerador/gen_final_root.py descargas (a partir de atk-kernel/)",
+  "modulo_lean": {
+    "arquivo": "atk-kernel/ATK/DescargaCondicionais.lean",
+    "estado": "VERIFICATION_REQUIRED",
+    "importado_por_ATK_lean": false,
+    "nota": "escrito sem Lean neste ambiente; entra no ATK.lean só depois de compilar"
+  },
+  "provas_de_hipoteses": {
+    "ATK.LigacaoBSD.MordellWeil": {
+      "prova": "ATK.MordellWeilGeral.mordellWeil",
+      "arquivo": "atk-kernel/ATK/MordellWeilGeral.lean",
+      "evidencia": "ATK.LigacaoBSDMW.taylor_iff_incondicional (PASS_INCONDICIONAL, axiomas padrão) é taylor_iff aplicado a ela"
+    },
+    "ATK.BSDInvariantes.MordellWeilFraco": {
+      "prova": "ATK.MordellWeilGeral.mordellWeilFraco",
+      "arquivo": "atk-kernel/ATK/MordellWeilGeral.lean",
+      "evidencia": "mordellWeil := mordellWeil_of_fraco mordellWeilFraco; mesma evidência de MordellWeil"
+    },
+    "ATK.FC.BSD.MordellWeilQ": {
+      "prova": "ATK.IntegracaoFCBSDMW.mordellWeilQ",
+      "arquivo": "atk-kernel/ATK/IntegracaoFCBSDMW.lean",
+      "evidencia": "ATK.IntegracaoFCBSDMW.clayBSD_iff_weak (axiomas padrão) usa mordellWeilQ"
+    },
+    "ATK.FechamentoO1.NecessidadeRH": {
+      "prova": "ATK.ZeroClasses.LittlewoodMu.necessidadeRH",
+      "arquivo": "atk-kernel/ATK/ZeroClasses/LittlewoodMu.lean",
+      "evidencia": "ATK.ZeroClasses.LittlewoodMu.rh_iff_DN_classico (PASS_INCONDICIONAL) é rh_iff_DN aplicado a ela"
+    },
+    "ATK.ObligationChains.RH_Edrei": {
+      "prova": "ATK.MapaLacunas.rh_edrei",
+      "arquivo": "atk-kernel/ATK/MapaLacunas.lean",
+      "evidencia": "ATK.MapaLacunas.rh_iff_tn (PASS_INCONDICIONAL); KERNEL_DELTA: ATK.MapaLacunas COMPILADO, axiomas padrão"
+    },
+    "ATK.IntegracaoFCPNP.Transcodificadores": {
+      "prova": "ATK.TranscodificadoresFC.transcodificadores",
+      "arquivo": "atk-kernel/ATK/TranscodificadoresFC.lean",
+      "evidencia": "ATK.TranscodificadoresFC.pneNP_iff_fc_incondicional (PASS_INCONDICIONAL)"
+    },
+    "ATK.ZeroClasses.BDTheta.PisoPonderado": {
+      "prova": "ATK.ZeroClasses.BDPisoExato.pisoPonderado",
+      "arquivo": "atk-kernel/ATK/ZeroClasses/BDPisoExato.lean",
+      "evidencia": "ATK.ZeroClasses.BDPisoExato.rh_iff_taxa_um := rh_iff_taxa_de_piso pisoPonderado (axiomas padrão)"
+    },
+    "ATK.ZeroClasses.Lagarias.RecLagarias": {
+      "prova": "ATK.ZeroClasses.LagariasHadamard.rec_lagarias",
+      "arquivo": "atk-kernel/ATK/ZeroClasses/LagariasHadamard.lean",
+      "evidencia": "ATK.ZeroClasses.LagariasHadamard.positividade_iff_RH (PASS_INCONDICIONAL) := positividade_iff_RH_de rec_lagarias"
+    },
+    "ATK.ZeroClasses.Lagarias.RecMonotonia": {
+      "prova": "ATK.ZeroClasses.LagariasHadamard.rec_monotonia",
+      "arquivo": "atk-kernel/ATK/ZeroClasses/LagariasHadamard.lean",
+      "evidencia": "ATK.ZeroClasses.LagariasHadamard.monotonia_iff_RH (PASS_INCONDICIONAL)"
+    },
+    "ATK.FechamentoO1.RiemannVonMangoldt": {
+      "prova": "ATK.ZeroClasses.RvM.riemannVonMangoldt",
+      "arquivo": "atk-kernel/ATK/ZeroClasses/RiemannVonMangoldt.lean",
+      "evidencia": "usada em ATK.ZeroClasses.JRH.necessidade_iff_entrada, que dá necessidadeRH; rh_iff_DN_classico PASS_INCONDICIONAL"
+    },
+    "ATK.FechamentoO1.HadamardXi": {
+      "prova": "ATK.ZeroClasses.Hadamard.hadamardXi",
+      "arquivo": "atk-kernel/ATK/ZeroClasses/Hadamard.lean",
+      "evidencia": "usada em ATK.ZeroClasses.JRH.necessidade_iff_entrada; rh_iff_DN_classico PASS_INCONDICIONAL"
+    },
+    "ATK.FechamentoO1.LittlewoodSobRH": {
+      "prova": "ATK.ZeroClasses.LittlewoodRH.littlewoodSobRH",
+      "arquivo": "atk-kernel/ATK/ZeroClasses/LittlewoodRH.lean",
+      "evidencia": "na auditoria com axiomas padrão; usada em ATK.ZeroClasses.JRH.necessidade_iff_entrada"
+    }
+  },
+  "hipoteses_sem_nome": {
+    "RiemannHypothesis → ATK.NecessidadeBD.EntradasNecessidade": {
+      "nome": "ATK.ZeroClasses.LittlewoodMu.entradas",
+      "estado": "PROVADA",
+      "prova": "ATK.ZeroClasses.LittlewoodMu.entradas",
+      "evidencia": "PASS_INCONDICIONAL na auditoria"
+    },
+    "Filter.Tendsto ATK.Riemann.bdDistSq Filter.atTop (nhds 0) ↔ RiemannHypothesis": {
+      "nome": "ATK.NecessidadeRH.bdDistSq_iff_rh",
+      "estado": "PROVADA",
+      "prova": "ATK.NecessidadeRH.bdDistSq_iff_rh",
+      "evidencia": "pacote FINAL_ROOT/modulos/NecessidadeRH (print_axioms_rc 0)"
+    },
+    "IsClosed ATK.DBN.S": {
+      "nome": "ATK.DBNF.isClosed_S",
+      "estado": "PROVADA",
+      "prova": "ATK.DBNF.isClosed_S",
+      "evidencia": "ATK.DBNF.rh_iff_Lambda_le_zero' (axiomas padrão) a usa no lugar da hipótese"
+    },
+    "ATK.DBN.S.Nonempty": {
+      "nome": "ATK.DescargaCondicionais.DeBruijnNaoVazio",
+      "estado": "ABERTA_NO_KERNEL",
+      "fonte": "de Bruijn (1950): Λ ≤ 1/2"
+    },
+    "BddBelow ATK.DBN.S": {
+      "nome": "ATK.DescargaCondicionais.NewmanLimitado",
+      "estado": "ABERTA_NO_KERNEL",
+      "fonte": "Newman (1976): Λ > −∞"
+    },
+    "∀ s ∈ ATK.DBN.S, ∀ (t : ℝ), s ≤ t → t ∈ ATK.DBN.S": {
+      "nome": "ATK.DescargaCondicionais.DeBruijnMonotono",
+      "estado": "ABERTA_NO_KERNEL",
+      "fonte": "de Bruijn (1950)"
+    },
+    "0 ≤ ATK.DBN.Lambda": {
+      "nome": "ATK.DescargaCondicionais.RodgersTaoDBN",
+      "estado": "ABERTA_NO_KERNEL",
+      "fonte": "Rodgers–Tao (2020): Λ ≥ 0"
+    },
+    "∃ ρ, ATK.ZeroClasses.Zeta.ForaCritico ρ ∧ ATK.ZeroClasses.IrrRe riemannZeta ρ": {
+      "nome": "ATK.DescargaCondicionais.RamoIrracional",
+      "estado": "LADO_DE_REFUTACAO"
+    },
+    "∃ ρ, ATK.ZeroClasses.Zeta.ForaCritico ρ ∧ ATK.ZeroClasses.RatRe riemannZeta ρ": {
+      "nome": "ATK.DescargaCondicionais.RamoRacional",
+      "estado": "LADO_DE_REFUTACAO"
+    },
+    "⨅ N, ATK.Conditional.Riemann.DN N ≠ 0": {
+      "nome": "¬ATK.ObligationChains.RH_DInf",
+      "estado": "LADO_DE_REFUTACAO"
+    },
+    "∀ (N : ℕ), ε ≤ ATK.Conditional.Riemann.DN N": {
+      "nome": "ATK.DescargaCondicionais.MargemDN",
+      "estado": "LADO_DE_REFUTACAO"
+    },
+    "RiemannHypothesis ↔ ∀ T > 2, 0 < ATK.ErrosAnaliticos.Mplus T": {
+      "nome": "equivalência do texto (ATK.ErrosAnaliticos.texto_M_falso a refuta sob RH)",
+      "estado": "LADO_DE_REFUTACAO"
+    }
+  },
+  "hipoteses_nomeadas_abertas": {
+    "ATK.LigacaoBSD.Modularidade": "modularidade (Wiles; Breuil–Conrad–Diamond–Taylor), publicada, fora da Mathlib do atk-kernel",
+    "ATK.FC.HasseWeil.HasseWeilQ": "continuação de L(E,s) (segue da modularidade), publicada, fora da Mathlib",
+    "FermatLastTheorem": "provado em Lean fora do atk-kernel: atk-fermat/AtkFermat/Beal.lean (ATK.Fermat.fermat, anthropics/fermats-last-theorem 6e837e7, Mathlib v4.33.0); outra Mathlib, sem build registrado; Beal ⟺ resíduo incondicional lá é ATK.Fermat.beal_iff_residual_incondicional",
+    "ATK.BealDarmonMerel.DarmonMerel": "Darmon–Merel (1997), publicada, fora da Mathlib",
+    "ATK.QuasiRiemann.QuasiRH": "zero-free em Re s > 7/8: aberto",
+    "ATK.ZeroClasses.PontesRH.PonteDeBruijnNewman": "de Bruijn–Newman (RH ⟺ Λ ≤ 0), publicada, fora da Mathlib",
+    "ATK.ZeroClasses.PontesRH.PonteRodgersTao": "Rodgers–Tao (2020), publicada, fora da Mathlib",
+    "ATK.ConcreteTerminalCertificate.ConcreteFive": "pacote de cinco produtores terminais: aberto",
+    "ATK.ZeroClasses.Forcar.Hext": "hipótese de existência do lado de refutação",
+    "ATK.ClosedMathReal.Lacunas": "as lacunas reais (obrigações terminais): aberto",
+    "ATK.Termos.Hodge.ponteB5": "ponte B5 de Hodge: aberto",
+    "ATK.Termos.Hodge.produtorO5": "produtor O5 de Hodge: aberto",
+    "ATK.Conditional.BSD.GrossZagierKolyvagin": "Gross–Zagier–Kolyvagin no modelo (B6): publicado, fora da Mathlib",
+    "ATK.Conditional.BSD.RankOpen": "produtor O6 (posto analítico ≥ 2): aberto",
+    "ATK.Conditional.BSD.RefinedOpen": "produtor O7 (fórmula refinada): aberto"
+  },
+  "alvos": [
+    "RiemannHypothesis",
+    "ATK.Conditional.Beal.BealConjecture",
+    "ATK.LigacaoBSD.ClayBSD",
+    "ATK.LigacaoPNP.PneNP",
+    "ATK.BSDRefinada.ClayBSDCompleto"
+  ],
+  "classe_por_elo": {
+    "ATK.ZeroClasses.Forcar.hext_refuta": "CRITERIO_DE_REFUTACAO",
+    "ATK.Obstrucoes.refuta_beal": "CRITERIO_DE_REFUTACAO",
+    "ATK.Regimes.nao_RH_de_suspeita": "CRITERIO_DE_REFUTACAO",
+    "ATK.ZeroClasses.Zeta.irr_refuta": "CRITERIO_DE_REFUTACAO",
+    "ATK.EnunciadosOficiais.sete_refutado": "CRITERIO_DE_REFUTACAO",
+    "ATK.EnunciadosOficiais.ym_nucleo": "CONSEQUENCIA_DO_ALVO",
+    "ATK.YMOficial.clay_implica_nucleo": "CONSEQUENCIA_DO_ALVO",
+    "ATK.EnunciadosOficiais.sete_condicional": "HIPOTESE_ABERTA"
+  },
+  "versoes_incondicionais": {
+    "ATK.BSDPortoes.clay_fiel": {
+      "versao": "ATK.DescargaCondicionais.clay_fiel_mod",
+      "estado": "VERIFICATION_REQUIRED",
+      "equivalente_compilado": "ATK.LigacaoBSDMW.posto_iff_mod (BSDClay M := BSDRank M)"
+    },
+    "ATK.BSDRefinada.bsdFull_iff": {
+      "versao": "ATK.LigacaoBSDMW.bsdFull_iff_mod",
+      "estado": "COMPILADO_NO_MAIN"
+    },
+    "ATK.BSDRefinada.bsdFull_iff_fraco": {
+      "versao": "ATK.LigacaoBSDMW.bsdFull_iff_mod",
+      "estado": "COMPILADO_NO_MAIN"
+    },
+    "ATK.IntegracaoFCBSD.clayBSD_iff_weak": {
+      "versao": "ATK.IntegracaoFCBSDMW.clayBSD_iff_weak",
+      "estado": "COMPILADO_NO_MAIN"
+    },
+    "ATK.LigacaoBSD.posto_iff": {
+      "versao": "ATK.LigacaoBSDMW.posto_iff_mod",
+      "estado": "COMPILADO_NO_MAIN"
+    },
+    "ATK.LigacaoBSDTestes.taylor_iff": {
+      "versao": "ATK.LigacaoBSDMW.taylor_iff_incondicional",
+      "estado": "COMPILADO_NO_MAIN"
+    },
+    "ATK.LigacaoBSDTestes.taylor_of_clay": {
+      "versao": "ATK.DescargaCondicionais.taylor_of_clay",
+      "estado": "VERIFICATION_REQUIRED",
+      "equivalente_compilado": "ATK.LigacaoBSDMW.taylor_iff_incondicional.mpr"
+    },
+    "ATK.BSDContinuationBound.full_of_remaining": {
+      "versao": "ATK.Intersections.BSDCertifiedEdges.full_iff_branches",
+      "estado": "COMPILADO_NO_MAIN",
+      "nota": "a volta (.mpr) é full_of_remaining sem MordellWeil; versão nomeada: ATK.DescargaCondicionais.full_of_remaining"
+    },
+    "ATK.IntegracaoFCPNP.pneNP_iff_fc": {
+      "versao": "ATK.TranscodificadoresFC.pneNP_iff_fc_incondicional",
+      "estado": "COMPILADO_NO_MAIN"
+    },
+    "ATK.DInfinito.rh_iff_dInf_eq_zero": {
+      "versao": "ATK.DescargaCondicionais.rh_iff_dInf_eq_zero",
+      "estado": "VERIFICATION_REQUIRED",
+      "equivalente_compilado": "ATK.ZeroClasses.LittlewoodMu.rh_iff_DN_classico.trans ATK.DInfinito.dInf_eq_zero_iff"
+    },
+    "ATK.FechamentoO1.entradas_iff_rh": {
+      "versao": "ATK.DescargaCondicionais.entradas_iff_rh",
+      "estado": "VERIFICATION_REQUIRED",
+      "equivalente_compilado": "⟨ATK.NecessidadeBD.rh_of_entradas, ATK.ZeroClasses.LittlewoodMu.entradas⟩"
+    },
+    "ATK.FechamentoO1.rh_iff_DN": {
+      "versao": "ATK.ZeroClasses.LittlewoodMu.rh_iff_DN_classico",
+      "estado": "COMPILADO_NO_MAIN"
+    },
+    "ATK.ObligationChains.rh_iff_tn": {
+      "versao": "ATK.MapaLacunas.rh_iff_tn",
+      "estado": "COMPILADO_NO_MAIN"
+    },
+    "ATK.ZeroClasses.BDTheta.rh_iff_taxa_de_piso": {
+      "versao": "ATK.ZeroClasses.BDPisoExato.rh_iff_taxa_um",
+      "estado": "COMPILADO_NO_MAIN"
+    },
+    "ATK.ZeroClasses.Lagarias.monotonia_iff_RH_de": {
+      "versao": "ATK.ZeroClasses.LagariasHadamard.monotonia_iff_RH",
+      "estado": "COMPILADO_NO_MAIN"
+    },
+    "ATK.ZeroClasses.Lagarias.positividade_iff_RH_de": {
+      "versao": "ATK.ZeroClasses.LagariasHadamard.positividade_iff_RH",
+      "estado": "COMPILADO_NO_MAIN"
+    },
+    "ATK.FechamentoO1.NecessidadeRH.deducao": {
+      "versao": "ATK.ZeroClasses.LittlewoodMu.entradas",
+      "estado": "COMPILADO_NO_MAIN",
+      "nota": "com as quatro provas no lugar: ATK.DescargaCondicionais.deducao"
+    },
+    "ATK.FechamentoO1.NecessidadeRH.littlewood": {
+      "versao": "ATK.ZeroClasses.LittlewoodRH.littlewoodSobRH",
+      "estado": "COMPILADO_NO_MAIN"
+    },
+    "ATK.JanelasOrdemK.nao_rh_de_janelaK": {
+      "versao": "ATK.MapaLacunas.nao_rh_de_janelaK",
+      "estado": "COMPILADO_NO_MAIN"
+    },
+    "ATK.ObligationChains.nao_rh_de_janela": {
+      "versao": "ATK.MapaLacunas.nao_rh_de_janela",
+      "estado": "COMPILADO_NO_MAIN"
+    },
+    "ATK.ObligationChains.nao_rh_de_menor": {
+      "versao": "ATK.MapaLacunas.nao_rh_de_menor",
+      "estado": "COMPILADO_NO_MAIN"
+    },
+    "ATK.NecessidadeBD.rh_iff_DN_of_entradas": {
+      "versao": "ATK.ZeroClasses.LittlewoodMu.rh_iff_DN_classico",
+      "estado": "COMPILADO_NO_MAIN"
+    },
+    "ATK.NecessidadeBD.necessidade_de_entradas": {
+      "versao": "ATK.DescargaCondicionais.necessidade_de_entradas",
+      "estado": "VERIFICATION_REQUIRED",
+      "equivalente_compilado": "ATK.ZeroClasses.LittlewoodMu.rh_iff_DN_classico.mp"
+    },
+    "ATK.RHConvergence.rh_iff_limit_zero_of_criterion": {
+      "versao": "ATK.DescargaCondicionais.rh_iff_iInf_bdDistSq",
+      "estado": "VERIFICATION_REQUIRED"
+    },
+    "ATK.DBN.rh_iff_Lambda_le_zero": {
+      "versao": "ATK.DBNF.rh_iff_Lambda_le_zero'",
+      "estado": "COMPILADO_NO_MAIN",
+      "nota": "IsClosed descarregado; versão com as três hipóteses nomeadas: ATK.DescargaCondicionais.rh_iff_Lambda_le_zero"
+    },
+    "ATK.DBN.rh_iff_Lambda_eq_zero": {
+      "versao": "ATK.DescargaCondicionais.rh_iff_Lambda_eq_zero",
+      "estado": "VERIFICATION_REQUIRED"
+    },
+    "ATK.DBNF.rh_iff_Lambda_le_zero'": {
+      "versao": "ATK.DescargaCondicionais.rh_iff_Lambda_le_zero",
+      "estado": "VERIFICATION_REQUIRED",
+      "nota": "mesmas hipóteses, agora nomeadas"
+    },
+    "ATK.DBN.Lambda_le_zero_of_rh": {
+      "versao": "ATK.DescargaCondicionais.Lambda_le_zero_of_rh",
+      "estado": "VERIFICATION_REQUIRED",
+      "nota": "hipótese nomeada"
+    },
+    "ATK.DBN.rh_todo_t": {
+      "versao": "ATK.DescargaCondicionais.rh_todo_t",
+      "estado": "VERIFICATION_REQUIRED",
+      "nota": "hipótese nomeada"
+    },
+    "ATK.ZeroClasses.Hipotetico.ramo_irracional_refuta": {
+      "versao": "ATK.DescargaCondicionais.ramo_irracional_refuta",
+      "estado": "VERIFICATION_REQUIRED",
+      "nota": "hipótese nomeada"
+    },
+    "ATK.ZeroClasses.Hipotetico.ramo_racional_refuta": {
+      "versao": "ATK.DescargaCondicionais.ramo_racional_refuta",
+      "estado": "VERIFICATION_REQUIRED",
+      "nota": "hipótese nomeada"
+    },
+    "ATK.UnifiedObligations.rh_refutacao_de_margem": {
+      "versao": "ATK.DescargaCondicionais.margem_refuta",
+      "estado": "VERIFICATION_REQUIRED",
+      "nota": "hipótese nomeada"
+    },
+    "ATK.UnifiedObligations.rh_lado_refutacao": {
+      "versao": "ATK.DescargaCondicionais.dinf_refuta",
+      "estado": "VERIFICATION_REQUIRED",
+      "nota": "hipótese pelo nome do registro (¬RH.4)"
+    }
+  }
+}

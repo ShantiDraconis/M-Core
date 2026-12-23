@@ -1,0 +1,58 @@
+# FINAL_ROOT.toml — gerado por FINAL_ROOT.py. Parâmetros e configuração de execução.
+
+[pacote]
+raiz_lean = "FINAL_ROOT.FinalRootReal"
+modulo = "FINAL_ROOT.FINAL_ROOT"
+arquivo = "atk-kernel/FINAL_ROOT/FINAL_ROOT.lean"
+lean_lib = "FINAL_ROOT"
+comando_build = "lake build FINAL_ROOT"
+diretorio_lake = "atk-kernel"
+
+[toolchain]
+lean = "leanprover/lean4:v4.35.0"
+mathlib = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+grh = "72fead102f663d5c7a407964a13dc0cf9d977207"
+lakefile = "atk-kernel/lakefile.toml"
+manifest = "atk-kernel/lake-manifest.json"
+
+[especificacao]
+tipo = "ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)"
+criterio_exato = "ATK.FinalRootSpec.final_root_real_nonempty_iff"
+campos = ["rh", "beal", "nsB3", "nsO3", "pnp", "modularidade", "mordellWeil", "bsdB6", "bsdO6", "bsdO7", "hodgeB5", "hodgeO5", "ymB7", "ymO8"]
+parametros_modelo = ["H : ATK.Conditional.Hodge.HodgeModel.{0, 0}", "Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}"]
+metadados = ["complete", "faithful", "provenance", "empiricalValidation"]
+
+[politica]
+axiomas_permitidos = ["propext", "Classical.choice", "Quot.sound"]
+tokens_proibidos = ["sorry", "admit", "axiom", "native_decide"]
+sem_circularidade = true
+sem_testemunha_artificial = true
+evidencia_de_kernel_obrigatoria = true
+formato_auxiliar_bloqueia_prova = false
+formato_auxiliar_substitui_habitante = false
+
+[estado]
+campos_com_termo_no_kernel = 2
+campos_total = 14
+residuo = ["rh", "beal", "nsO3", "pnp", "modularidade", "bsdB6", "bsdO6", "bsdO7", "hodgeB5", "hodgeO5", "ymB7", "ymO8"]
+registro_FINAL_ROOT_real = "1/14"
+habitante_terminal = false
+terminal_certified = false
+registro_atualizado = "2026-12-22T07:56:00Z"
+
+[fontes]
+pacote = "atk-kernel/FINAL_ROOT/FINAL_ROOT.lean"
+spec = "atk-kernel/ATK/FinalRootSpec.lean"
+closed_math_real = "atk-kernel/ATK/ClosedMathReal.lean"
+proof_graph = "atk-kernel/ATK/ConcreteProofGraph.lean"
+final_root = "atk-kernel/ATK/FinalRoot.lean"
+termos = "atk-kernel/ATK/Termos.lean"
+consolidated = "atk-kernel/ATK/ConsolidatedProof.lean"
+ns_criterio = "atk-kernel/ATK/NSCriterio.lean"
+mordell_weil = "atk-kernel/ATK/MordellWeilGeral.lean"
+ligacao_bsd = "atk-kernel/ATK/LigacaoBSD.lean"
+bsd_continuation = "atk-kernel/ATK/BSDContinuationBound.lean"
+registro = "registro/GLOBAL_STATE.json"
+convergencia = "atk-kernel/mcnf/convergencia.py"
+auditoria_axiomas = "atk-kernel/audits/auditoria_axiomas.tsv"
+registros = "FINAL_ROOT/"
