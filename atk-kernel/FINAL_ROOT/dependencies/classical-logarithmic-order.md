@@ -1,0 +1,7 @@
+# Classical logarithmic order
+For positive C1 D on (1,infinity), Lambda=-x D'/D. Exact identity log D(x)=log D(x0)-integral Lambda(u)/u du. Hence D->0 iff integral->+infinity. If Lambda->lambda>0, eventually Lambda>=lambda/2, so D(x)<=D(X)(X/x)^(lambda/2). Negative limit implies divergence to infinity. Zero limit is inconclusive.
+L'Hopital, under its hypotheses, gives -log D/log x -> lambda when Lambda->lambda. More generally the same conclusion follows by integrating the derivative bound, including bounded log D.
+For D=x^-p (log x)^-q, Lambda=p+q/log x. Extract p=lim Lambda and q=lim log x (Lambda-p). Iterated logarithms: D=prod_{j=0}^m L_j^-p_j, L_0=x,L_(j+1)=log L_j. Lambda=sum p_j/prod_{i=1}^j L_i (empty product=1). First nonzero p_j determines zero (positive) or infinity (negative); all zero gives 1 for this exact model. No universal finite log hierarchy.
+For a,b>0: Z_a/I_b order a+b; I_a/Z_b -a-b; I_a/I_b b-a; Z_a/Z_b and Z_a I_b a-b; I_a^Z_b order a x^-b(b log x-1); Z_a^I_b order a x^b(1+b log x); sqrt I_a order -a/2; I_a I_b order -a-b; Gamma(x^a+1) order -a x^a psi(x^a+1).
+Discrete analogue: Lambda_n=log(D_n/D_(n+1))/log((n+1)/n), n>=1 positive D. Exact telescoping log(D_1/D_N)=sum Lambda_n log((n+1)/n). Divergence iff D_N->0. Positive eventual lower bound yields polynomial decay. Zero limit inconclusive: D_n=1/log(n+2) versus D_n=1+1/n.
+Status: analytic proof, not kernel checked; concrete terminal parameters not established. No deployment change.
