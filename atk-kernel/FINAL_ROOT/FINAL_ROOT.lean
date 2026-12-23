@@ -79,6 +79,17 @@ import ATK.ZeroDeviation
 import ATK.ZeroInfinito
 import ATK.ZeroInfinityDuality
 import ATK.ZerosTruncados
+-- Módulos recuperados com pacote próprio em FINAL_ROOT/modulos/ (HerancaRH fica fora: importa a prova externa grh-lean)
+import ATK.IndeterminacyStates
+import ATK.RiemannConcrete
+import ATK.BaezDuarteBridge
+import ATK.NecessidadeRH
+import ATK.DInfinito
+import ATK.RelacionalDN
+import ATK.BarreiraZero
+import ATK.RiemannStates
+import ATK.LogarithmicLoss
+import ATK.DiscreteLoss
 -- BEGIN IMPORTS SUBELOS (gerado de registro/SUBELOS_*.json por gerador/gen_final_root.py subelos)
 import ATK.BealPartial
 import ATK.SubelosBeal
@@ -803,6 +814,44 @@ elab "#final_root_audit" : command => do
   logInfo m!"FINAL_ROOT: {cadeias.length} elos, {decls.size} declarações auditadas, 0 axioma fora do padrão; clássico {fechadas}/7"
 
 #final_root_audit
+
+/-! ## 5. Pacotes por módulo (exportação de todas as declarações de cada módulo recuperado) -/
+
+/-- Módulos com pacote próprio em `FINAL_ROOT/modulos/`. `ATK.HerancaRH` não entra: importa a prova
+externa `grh-lean`, que não conta para fechamento. `MCore.ClosureCalculus` é do projeto raiz (Lean 4.19). -/
+def modulosExportados : List Name :=
+  [`ATK.IndeterminacyStates, `ATK.RiemannConcrete, `ATK.BaezDuarteBridge, `ATK.NecessidadeRH,
+   `ATK.DInfinito, `ATK.RelacionalDN, `ATK.BarreiraZero, `ATK.RiemannStates, `ATK.LogarithmicLoss,
+   `ATK.DiscreteLoss]
+
+private def auxiliar (env : Environment) (n : Name) : Bool :=
+  n.isInternalDetail || isAuxRecursor env n || isNoConfusion env n ||
+  (match n with
+   | .str _ s => ["injEq", "inj", "sizeOf_spec", "eq_def", "ext_iff"].contains s ||
+       (s.startsWith "eq_" && (s.drop 3).all Char.isDigit) || s.startsWith "match_" || s.startsWith "proof_"
+   | _ => false) ||
+  (match env.find? n with | some (.recInfo _) => true | _ => false)
+
+/-- Exporta cada módulo de `modulosExportados` para `$FINAL_ROOT_MODULOS_EXPORT/<módulo>.json`. -/
+elab "#final_root_modulos" : command => do
+  let some dir := (← IO.getEnv "FINAL_ROOT_MODULOS_EXPORT") | logInfo "FINAL_ROOT: pacotes por módulo não exportados (sem FINAL_ROOT_MODULOS_EXPORT)"
+  let env ← getEnv
+  for m in modulosExportados do
+    let some idx := env.getModuleIdx? m | throwError "FINAL_ROOT: módulo {m} não importado"
+    let nomes := (env.header.moduleData[idx.toNat]!).constNames.filter fun n => !auxiliar env n
+    let mut decls : Array Json := #[]
+    let mut fora : Nat := 0
+    for n in nomes do
+      let (j, _, limpo) ← declJson n .prova
+      unless limpo do fora := fora + 1
+      decls := decls.push j
+    let out := Json.mkObj [("schema", toJson "mcore.final-root.modulo.v1"), ("modulo", toJson m.toString),
+      ("lean_version", toJson Lean.versionString), ("declaracoes", toJson decls),
+      ("com_axioma_fora_do_padrao", toJson fora)]
+    IO.FS.writeFile s!"{dir}/{m}.json" (out.pretty ++ "\n")
+  logInfo m!"FINAL_ROOT: {modulosExportados.length} módulos exportados"
+
+#final_root_modulos
 
 end FINAL_ROOT
 

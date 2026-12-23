@@ -138,8 +138,21 @@ def cmd_build():
     print("build ok:", olean)
 
 
+MODEXP = GER / "modulos-export"
+MODDIR = PKG / "modulos"
+NAO_COMPILADOS = {
+    "HerancaRH": ("atk-kernel/ATK/HerancaRH.lean",
+                  "importa a prova externa grh-lean (módulo Main); pela regra do titular, prova externa só como "
+                  "referência e fora das cadeias de fechamento; não compilado neste pacote"),
+    "ClosureCalculus": ("lean/MCore/ClosureCalculus.lean",
+                        "projeto raiz (lean-toolchain v4.19.0, Mathlib v4.19.0, `import Mathlib` inteiro); "
+                        "não compilado neste ambiente (atk-kernel usa Lean 4.35.0)"),
+}
+
+
 def cmd_export():
-    env = dict(os.environ, FINAL_ROOT_EXPORT=str(EXPORT))
+    MODEXP.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ, FINAL_ROOT_EXPORT=str(EXPORT), FINAL_ROOT_MODULOS_EXPORT=str(MODEXP))
     r = sh("lake env lean FINAL_ROOT/FINAL_ROOT.lean", env=env, check=False)
     log = PKG / "FINAL_ROOT.build.log"
     with open(log, "a", encoding="utf-8") as f:
@@ -237,6 +250,8 @@ def gen_json(ex, decls, elos, por_id, commit):
         "por_nome": {n: [e["id"] for e in elos if e["nome"] == n or n in e["suporte"]] for n in decls},
         "instrumentos": ex["instrumentos"],
         "subelos_sem_nome": ex["subelos_sem_nome"],
+        "pacotes_por_modulo": (json.loads((PKG / "modulos/INDICE.json").read_text(encoding="utf-8"))["modulos"]
+                               if (PKG / "modulos/INDICE.json").exists() else []),
         "avaliacao_por_relacao": {r: [e["id"] for e in elos if e["relacao"] == r] for r in
                                   ["EQUIVALENTE", "MAIS_FORTE_OU_IGUAL", "MAIS_FRACO_OU_IGUAL", "NAO_SUFICIENTE",
                                    "NAO_AVALIADO"]},
@@ -412,6 +427,12 @@ def gen_md(ex, decls, elos, por_id, commit):
     L += ["## Instrumentos (não fecham nada)", "", "| id | caminho | estado | elo | nota |", "|---|---|---|---|---|"]
     for x in ex["instrumentos"]:
         L.append(f"| {x['id']} | `{x['caminho']}` | {x['estado']} | {x['elo']} | {x['nota']} |")
+    ind = PKG / "modulos/INDICE.json"
+    if ind.exists():
+        L += ["", "## Pacotes por módulo (modulos/)", "", "| módulo | pasta | estado | declarações |", "|---|---|---|---|"]
+        for m in json.loads(ind.read_text(encoding="utf-8"))["modulos"]:
+            L.append(f"| {m['modulo']} | `{m['pasta']}/` (.lean, .json, .log, .tex, .pdf) | {m['estado']} | {m['declaracoes']} |"
+                     + (f" {m['motivo']}" if m.get("motivo") else ""))
     L += ["", "## Reprodução", "", "```", "cd atk-kernel", "lake build FINAL_ROOT",
           "python3 FINAL_ROOT/gerador/gen_final_root.py all", "python3 FINAL_ROOT/FINAL_ROOT.py verificar", "```", ""]
     (PKG / "FINAL_ROOT.md").write_text("\n".join(L), encoding="utf-8")
@@ -759,6 +780,125 @@ def cmd_subelos():
     print(f"subelos: {len(elos)} elos com nome Lean, {len(sem)} sem nome; módulos {sorted(mods)}")
 
 
+# ---------------------------------------------------------------- pacotes por módulo
+
+def lean_ident(n):
+    return ".".join("«" + c + "»" for c in n.split("."))
+
+
+def build_lines(mod):
+    out = []
+    for lg in sorted(Path("/home/claude").glob("build*.log")) + [PKG / "FINAL_ROOT.build.log"]:
+        if lg.exists():
+            for l in lg.read_text(encoding="utf-8", errors="replace").splitlines():
+                if re.search(r"\b" + re.escape(mod) + r"\b", l) and ("Built" in l or "error" in l or "Replayed" in l):
+                    out.append(f"[{lg.name}] {l}")
+    return out
+
+
+def tex_modulo(short, dados, commit, nota=""):
+    T = [r"""\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}\setsansfont{DejaVu Sans}\setmonofont[Scale=0.85]{DejaVu Sans Mono}
+\usepackage{polyglossia}\setdefaultlanguage{brazil}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{fvextra,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{4em}
+\fvset{breaklines,breakanywhere,fontsize=\small,frame=leftline}""",
+         r"\title{" + tex_esc(dados["modulo"]) + r"}\author{Tiago Fagliari}",
+         r"\date{Pacote do FINAL\_ROOT --- fonte \texttt{" + tex_esc(dados["arquivo"]) + r"} --- commit \texttt{" + commit[:12] + "}}",
+         r"\begin{document}\maketitle"]
+    T.append(tex_esc(f"Estado do pacote: {dados['estado_pacote']}. {nota}") + r"\par")
+    T.append(tex_esc(f"Declarações: {len(dados['declaracoes'])}; com axioma fora de propext, Classical.choice e Quot.sound: {dados.get('com_axioma_fora_do_padrao', 0)}.") + r"\par")
+    for d in dados["declaracoes"]:
+        T.append(r"\subsection*{" + tex_esc(d["nome"]) + "}")
+        T.append(r"\noindent " + tex_esc(f"{d.get('tipo_declaracao', '')} · {d.get('natureza', '')} · linha {d.get('linha', 0)}") + r"\\")
+        if d.get("doc"):
+            T.append(r"\textit{" + tex_esc(" ".join(d["doc"].split())) + r"}\\")
+        if d.get("enunciado"):
+            T.append(r"\begin{Verbatim}")
+            T.append(d["enunciado"].replace(r"\end{Verbatim}", r"\end {Verbatim}"))
+            T.append(r"\end{Verbatim}")
+        if "axiomas" in d:
+            T.append(tex_esc("axiomas: " + (", ".join(d["axiomas"]) or "nenhum")) + r"\par")
+    T.append(r"\end{document}")
+    return "\n".join(T) + "\n"
+
+
+def xelatex(dirp, base):
+    for _ in range(2):
+        r = sh(f"xelatex -interaction=nonstopmode -halt-on-error {base}.tex", cwd=dirp, check=False)
+    for ext in ("aux", "log", "out", "toc"):
+        q = dirp / f"{base}.{ext}"
+        if q.exists():
+            q.unlink()
+    if r.returncode != 0:
+        raise SystemExit(f"xelatex falhou em {dirp}/{base}.tex")
+
+
+def cmd_modulos():
+    commit = base_commit()
+    MODDIR.mkdir(exist_ok=True)
+    resumo = []
+    for js in sorted(MODEXP.glob("*.json")):
+        dados = json.loads(js.read_text(encoding="utf-8"))
+        mod = dados["modulo"]
+        short = mod.split(".")[-1]
+        src = KERNEL / (mod.replace(".", "/") + ".lean")
+        dst = MODDIR / short
+        dst.mkdir(exist_ok=True)
+        shutil.copy2(src, dst / f"{short}.lean")
+        dados.update({"arquivo": f"atk-kernel/{mod.replace('.', '/')}.lean", "commit_fontes": commit,
+                      "sha256_fonte": sha256(src), "url": f"{REPO_URL}/blob/{commit}/atk-kernel/{mod.replace('.', '/')}.lean",
+                      "estado_pacote": "VERIFIED" if dados["com_axioma_fora_do_padrao"] == 0 else "VERIFICATION_REQUIRED",
+                      "copia": f"{short}.lean é cópia byte a byte da fonte (sha256 igual); a fonte compilada é o arquivo do atk-kernel"})
+        for d in dados["declaracoes"]:
+            d["url"] = f"{REPO_URL}/blob/{commit}/atk-kernel/{mod.replace('.', '/')}.lean#L{d['linha']}"
+        assert_sem_null(dados)
+        (dst / f"{short}.json").write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        # log: build + #print axioms literal
+        ax = GER / f"axiomas_{short}.lean"
+        ax.write_text(f"import {mod}\n" + "".join(f"#print axioms {lean_ident(d['nome'])}\n" for d in dados["declaracoes"]
+                                                  if d.get("natureza") != "construcao" or d.get("tipo_declaracao") in ("def", "theorem")),
+                      encoding="utf-8")
+        r = sh(f"lake env lean {ax}", check=False)
+        log = [f"# {mod} — pacote FINAL_ROOT", f"# commit das fontes: {commit}", f"# fonte: {dados['arquivo']} sha256 {dados['sha256_fonte']}",
+               f"# toolchain: {toolchain()} · mathlib {mathlib_rev()}", "", "## build (lake)"] + (build_lines(mod) or ["(módulo já compilado; reaproveitado do build anterior)"]) + \
+              ["", f"## #print axioms (lake env lean {ax.relative_to(KERNEL)}; rc {r.returncode})", r.stdout.strip(), r.stderr.strip()]
+        (dst / f"{short}.log").write_text("\n".join(log) + "\n", encoding="utf-8")
+        ax.unlink()
+        (dst / f"{short}.tex").write_text(tex_modulo(short, dados, commit), encoding="utf-8")
+        xelatex(dst, short)
+        resumo.append({"modulo": mod, "pasta": f"modulos/{short}", "estado": dados["estado_pacote"],
+                       "declaracoes": len(dados["declaracoes"]), "print_axioms_rc": r.returncode})
+    for short, (rel, motivo) in NAO_COMPILADOS.items():
+        src = REPO / rel
+        dst = MODDIR / short
+        dst.mkdir(exist_ok=True)
+        shutil.copy2(src, dst / f"{short}.lean")
+        txt = src.read_text(encoding="utf-8", errors="replace")
+        decls = []
+        for i, l in enumerate(txt.splitlines(), 1):
+            m = re.match(r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable)\s+)*(theorem|lemma|def|abbrev|structure|inductive)\s+([^\s:({\[]+)", l)
+            if m:
+                decls.append({"nome": m.group(2), "tipo_declaracao": m.group(1), "linha": i,
+                              "url": f"{REPO_URL}/blob/{commit}/{rel}#L{i}"})
+        dados = {"schema": "mcore.final-root.modulo.v1", "modulo": short, "arquivo": rel, "commit_fontes": commit,
+                 "sha256_fonte": sha256(src), "estado_pacote": "VERIFICATION_REQUIRED", "motivo": motivo,
+                 "metodo": "varredura do texto-fonte (sem kernel): nomes e linhas, sem enunciado elaborado nem axiomas",
+                 "declaracoes": decls}
+        (dst / f"{short}.json").write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (dst / f"{short}.log").write_text(f"# {short} — não compilado neste pacote\n# motivo: {motivo}\n# fonte: {rel} sha256 {dados['sha256_fonte']}\n", encoding="utf-8")
+        (dst / f"{short}.tex").write_text(tex_modulo(short, dados, commit, motivo), encoding="utf-8")
+        xelatex(dst, short)
+        resumo.append({"modulo": short, "pasta": f"modulos/{short}", "estado": "VERIFICATION_REQUIRED",
+                       "declaracoes": len(decls), "motivo": motivo})
+    (MODDIR / "INDICE.json").write_text(json.dumps({"schema": "mcore.final-root.modulos.v1", "commit_fontes": commit,
+                                                     "modulos": resumo}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("modulos ok:", len(resumo))
+
+
 def main():
     c = sys.argv[1] if len(sys.argv) > 1 else "all"
     if c == "build":
@@ -767,6 +907,8 @@ def main():
         cmd_export()
     elif c == "gen":
         cmd_gen()
+    elif c == "modulos":
+        cmd_modulos()
     elif c == "subelos":
         cmd_subelos()
     elif c == "pdf":
@@ -777,6 +919,7 @@ def main():
         if not (KERNEL / ".lake/build/lib/lean/FINAL_ROOT.olean").exists():
             cmd_build()
         cmd_export()
+        cmd_modulos()
         cmd_gen()
         cmd_pdf()
         cmd_sha()
