@@ -48,6 +48,63 @@
    "efeito": "o registro único gerado sobre o main de 23/12 mostra essas 5 obrigações como VERIFICATION_REQUIRED, não VERIFIED; os teoremas designados continuam com resultado OK no TSV, mas para fontes antigas",
    "quem_destrava": "um novo selo pelo CI (check-run que recompila tudo e imprime sources_sha256); provenance e TSV não são editados à mão",
    "estado": "ABERTO"
+  },
+  {
+   "id": "BL-007",
+   "desde": "2026-12-12",
+   "o_que": "modelo de Hodge L3 sem critério de fidelidade (ConstrucoesHodge ausentes da Mathlib)",
+   "efeito": "hodgeB5/hodgeO5 relativos a C; W04/W05 sem enunciado fixo",
+   "quem_destrava": "formalizar classe de ciclo, decomposição de Hodge e GAGA (FormalCommons/symplectic-geometry tem só o lado de Kähler)",
+   "estado": "ABERTO",
+   "id_na_branch": "BL-005"
+  },
+  {
+   "id": "BL-008",
+   "desde": "2026-12-12",
+   "o_que": "K01–K03 não formalizados em lugar nenhum: Lefschetz (1,1), Gross–Zagier–Kolyvagin, modularidade BCDT",
+   "efeito": "FINAL_ROOT_CLAY_BEAL depende deles além de R01–R06",
+   "quem_destrava": "porte do FLT (modularity_of_semistableModel, Lean v4.33.1) e projetos novos",
+   "estado": "ABERTO",
+   "registro": "docs/FINAL_ROOT_EXTERNAL_FORMALIZATIONS_023.json",
+   "id_na_branch": "BL-006"
+  },
+  {
+   "id": "BL-009",
+   "desde": "2026-12-14",
+   "o_que": "serviço Railway reservado (atk-kernel-fidelity) usado por outra sessão: 8 deploys, US$ 1,30",
+   "efeito": "risco de interromper execuções longas (ocorreu em FA-006)",
+   "quem_destrava": "um serviço por agente; ler reservas do registro antes de publicar",
+   "estado": "ABERTO",
+   "id_na_branch": "BL-007"
+  },
+  {
+   "id": "BL-010",
+   "desde": "2026-12-22",
+   "o_que": "GLOBAL_STATE.json desatualizado: pela regra do próprio gerador, B1, B3, B4, L2 e B9 cairiam de VERIFIED para VERIFICATION_REQUIRED no main de 22/12",
+   "efeito": "ATK/BaezDuarteBridge.lean, ClosedMath.lean e Conditional.lean mudaram depois da auditoria de audits/provenance.json (merge #201 e consolidação de 22/12); regenerar numa sessão sem os clones das 12 fontes não reproduz o arquivo atual",
+   "quem_destrava": "nova auditoria por teorema no main atual (TSV + provenance) ou designar provas de fecho inalterado (B3 por ATK.NSCriterio.criterio, E14)",
+   "estado": "ABERTO",
+   "id_na_branch": "BL-008",
+   "relacionado": "BL-006"
+  },
+  {
+   "id": "BL-011",
+   "desde": "2026-12-22",
+   "o_que": "atk-kernel/gate/PIN.sha256 desatualizado: lakefile.toml ganhou [[lean_lib]] ATKExtra e ATKExterno",
+   "efeito": "run_targets.sh falha fechado no main atual até atualizar o PIN (manifesto e toolchain iguais)",
+   "quem_destrava": "atualizar o PIN com aprovação",
+   "estado": "ABERTO",
+   "id_na_branch": "BL-009"
+  },
+  {
+   "id": "BL-012",
+   "desde": "2026-12-12",
+   "o_que": "reprodutibilidade de longo prazo: instalador elan em master, imagem base sem digest, sem espelho de grh-lean, M-private sem lake-manifest.json",
+   "efeito": "rebuild futuro pode divergir",
+   "quem_destrava": "dono da conta (decisão pendente)",
+   "estado": "ABERTO",
+   "registro": "docs/FINAL_ROOT_EXTERNAL_DEPENDENCIES_024.json",
+   "id_na_branch": "BL-010"
   }
  ],
  "atualizado": "2026-12-23",
