@@ -1,0 +1,4003 @@
+{
+ "schema": "mcore.elos-inventario.v1",
+ "data": "2026-12-23",
+ "gerado_por": "atk-kernel/scripts/ElosSweep.lean (lake env lean --run, sobre ATK + ATKExtra do main 6d0c705)",
+ "classes": {
+  "EQUIV": "teorema G ↔ Pᵢ (elo equivalente; não é mais fraco nem mais forte)",
+  "EQUIV_NEG": "G ↔ ¬Pᵢ",
+  "SUFICIENTE": "conclusão Pᵢ (as hipóteses formam um elo mais forte ou igual)",
+  "NECESSARIO": "Pᵢ é hipótese (a conclusão é consequência de Pᵢ: subelo mais fraco, ou elo condicional)",
+  "REFUTA": "conclusão ¬Pᵢ"
+ },
+ "contagem": {
+  "BSD": {
+   "EQUIV_condicional": 11,
+   "EQUIV": 10,
+   "NECESSARIO_condicional": 4,
+   "SUFICIENTE_condicional": 2
+  },
+  "Beal": {
+   "EQUIV": 23,
+   "EQUIV_condicional": 6,
+   "EQUIV_NEG": 1,
+   "NECESSARIO_condicional": 5
+  },
+  "Hodge": {
+   "EQUIV": 3,
+   "EQUIV_condicional": 2
+  },
+  "NS": {
+   "EQUIV": 2
+  },
+  "PNP": {
+   "EQUIV": 5,
+   "EQUIV_condicional": 2
+  },
+  "RH": {
+   "EQUIV": 118,
+   "EQUIV_condicional": 19,
+   "EQUIV_NEG": 13,
+   "NECESSARIO_condicional": 103,
+   "NECESSARIO": 47
+  },
+  "YM": {
+   "EQUIV": 2,
+   "NECESSARIO_condicional": 4
+  }
+ },
+ "elos": [
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.BSDPortoes.clay_fiel",
+   "modulo": "ATK.BSDPortoes",
+   "outro": "ATK.BSDPortoes.BSDClay",
+   "hipoteses": [
+    "ATK.LigacaoBSD.Modularidade",
+    "ATK.LigacaoBSD.MordellWeil"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.BSDRankUnconditionalBridge.clay_rank_iff_w06_w07",
+   "modulo": "ATK.BSDRankUnconditionalBridge",
+   "outro": "And",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.BSDRankUnconditionalBridge.full_iff_clay_full",
+   "modulo": "ATK.BSDRankUnconditionalBridge",
+   "outro": "ATK.Conditional.BSD.BSDFull",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.BSDRankUnconditionalBridge.rank_iff_clay",
+   "modulo": "ATK.BSDRankUnconditionalBridge",
+   "outro": "ATK.Conditional.BSD.BSDRank",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.BSDRefinada.bsdFull_iff",
+   "modulo": "ATK.BSDRefinada",
+   "outro": "ATK.Conditional.BSD.BSDFull",
+   "hipoteses": [
+    "ATK.LigacaoBSD.Modularidade",
+    "ATK.LigacaoBSD.MordellWeil"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.BSDRefinada.bsdFull_iff_fraco",
+   "modulo": "ATK.BSDRefinada",
+   "outro": "ATK.Conditional.BSD.BSDFull",
+   "hipoteses": [
+    "ATK.LigacaoBSD.Modularidade",
+    "ATK.BSDInvariantes.MordellWeilFraco"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.Closure.ResidualEquivalences.bsd_full_exact",
+   "modulo": "ATK.Closure.ResidualEquivalences",
+   "outro": "ATK.Conditional.BSD.BSDFull",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.Closure.ResidualEquivalences.bsd_rank_exact",
+   "modulo": "ATK.Closure.ResidualEquivalences",
+   "outro": "And",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.IntegracaoFCBSD.clayBSD_iff_weak",
+   "modulo": "ATK.IntegracaoFCBSD",
+   "outro": "ATK.FC.BSD.Weak",
+   "hipoteses": [
+    "ATK.FC.HasseWeil.HasseWeilQ",
+    "ATK.FC.BSD.MordellWeilQ"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.IntegracaoFCBSDMW.clayBSD_iff_weak",
+   "modulo": "ATK.IntegracaoFCBSDMW",
+   "outro": "ATK.FC.BSD.Weak",
+   "hipoteses": [
+    "ATK.FC.HasseWeil.HasseWeilQ"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.IntegracaoFCBSDMW.clayBSD_iff_weak_mod",
+   "modulo": "ATK.IntegracaoFCBSDMW",
+   "outro": "ATK.FC.BSD.Weak",
+   "hipoteses": [
+    "ATK.LigacaoBSD.Modularidade"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.Intersections.BSDCertifiedEdges.full_iff_branches",
+   "modulo": "ATK.Intersections.BSDCertifiedEdges",
+   "outro": "And",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.Intersections.BSDCertifiedEdges.rank_iff_with_continuation",
+   "modulo": "ATK.Intersections.BSDCertifiedEdges",
+   "outro": "And",
+   "hipoteses": [
+    "ATK.LigacaoBSD.Modularidade"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.L4Base.clayBSD_iff",
+   "modulo": "ATK.L4Base",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.LigacaoBSD.posto_iff",
+   "modulo": "ATK.LigacaoBSD",
+   "outro": "ATK.Conditional.BSD.BSDRank",
+   "hipoteses": [
+    "ATK.LigacaoBSD.Modularidade",
+    "ATK.LigacaoBSD.MordellWeil"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.LigacaoBSDMW.bsdFull_iff_mod",
+   "modulo": "ATK.LigacaoBSDMW",
+   "outro": "ATK.Conditional.BSD.BSDFull",
+   "hipoteses": [
+    "ATK.LigacaoBSD.Modularidade"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.LigacaoBSDMW.posto_iff_mod",
+   "modulo": "ATK.LigacaoBSDMW",
+   "outro": "ATK.Conditional.BSD.BSDRank",
+   "hipoteses": [
+    "ATK.LigacaoBSD.Modularidade"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.LigacaoBSDMW.taylor_iff_incondicional",
+   "modulo": "ATK.LigacaoBSDMW",
+   "outro": "ATK.LigacaoBSDTestes.ClayBSDTaylor",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.LigacaoBSDTestes.taylor_iff",
+   "modulo": "ATK.LigacaoBSDTestes",
+   "outro": "ATK.LigacaoBSDTestes.ClayBSDTaylor",
+   "hipoteses": [
+    "ATK.LigacaoBSD.MordellWeil"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.SubelosOutros.bsd_iff",
+   "modulo": "ATK.SubelosOutros",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "BSD",
+   "teorema": "ATK.UMRFBSDAttack.classical_rank_iff_directions",
+   "modulo": "ATK.UMRFBSDAttack",
+   "outro": "And",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "BSD",
+   "teorema": "ATK.IntegracaoFCBSD.clayBSD_weak",
+   "modulo": "ATK.IntegracaoFCBSD",
+   "outro": "Eq",
+   "hipoteses": [
+    "WeierstrassCurve.IsElliptic",
+    "AddGroup.FG",
+    "ATK.FC.HasseWeil.HasMeromorphicContinuation"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "BSD",
+   "teorema": "ATK.L4Base.clay_E32",
+   "modulo": "ATK.L4Base",
+   "outro": "False",
+   "hipoteses": [
+    "Eq"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "BSD",
+   "teorema": "ATK.LigacaoBSDTestes.clay_curva32",
+   "modulo": "ATK.LigacaoBSDTestes",
+   "outro": "False",
+   "hipoteses": [
+    "ATK.LigacaoBSD.Continuacao",
+    "Eq"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "BSD",
+   "teorema": "ATK.LigacaoBSDTestes.taylor_of_clay",
+   "modulo": "ATK.LigacaoBSDTestes",
+   "outro": "Exists",
+   "hipoteses": [
+    "ATK.LigacaoBSD.MordellWeil",
+    "WeierstrassCurve.IsElliptic"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "SUFICIENTE",
+   "alvo": "BSD",
+   "teorema": "ATK.BSDContinuationBound.full_of_remaining",
+   "modulo": "ATK.BSDContinuationBound",
+   "outro": "",
+   "hipoteses": [
+    "ATK.LigacaoBSD.MordellWeil",
+    "ATK.Conditional.BSD.GrossZagierKolyvagin",
+    "ATK.Conditional.BSD.RankOpen",
+    "ATK.Conditional.BSD.RefinedOpen"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "SUFICIENTE",
+   "alvo": "BSD",
+   "teorema": "ATK.ConcreteTerminalCertificate.ConcreteFive.bsd",
+   "modulo": "ATK.ConcreteTerminalCertificate",
+   "outro": "",
+   "hipoteses": [
+    "ATK.ConcreteTerminalCertificate.ConcreteFive"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.BealCompleto.beal_incondicional",
+   "modulo": "ATK.BealCompleto",
+   "outro": "ATK.BealFermatDescent.ExclusaoResidualDescida",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.BealCompleto.beal_teorema_completo",
+   "modulo": "ATK.BealCompleto",
+   "outro": "ATK.BealCompleto.ExclusaoResidualFinal",
+   "hipoteses": [
+    "FermatLastTheorem",
+    "ATK.BealDarmonMerel.DarmonMerel"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.BealDarmonMerel.beal_iff_residual_dm",
+   "modulo": "ATK.BealDarmonMerel",
+   "outro": "ATK.BealDarmonMerel.ExclusaoResidualDM",
+   "hipoteses": [
+    "ATK.BealDarmonMerel.DarmonMerel"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.BealFLT.beal_iff_mdc_pequeno",
+   "modulo": "ATK.BealFLT",
+   "outro": "ATK.BealFLT.ExclusaoMdcPequeno",
+   "hipoteses": [
+    "FermatLastTheorem"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.BealFLT.beal_iff_mdc_pequeno_pairwise",
+   "modulo": "ATK.BealFLT",
+   "outro": "ATK.BealFLT.ExclusaoMdcPequenoPairwise",
+   "hipoteses": [
+    "FermatLastTheorem"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.BealFermat.beal_iff_forall_bealFor",
+   "modulo": "ATK.BealFermat",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.BealFermat.beal_iff_residual",
+   "modulo": "ATK.BealFermat",
+   "outro": "ATK.BealFermat.ResidualMdcAteDois",
+   "hipoteses": [
+    "FermatLastTheorem"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.BealFermatDescent.beal_iff_residual_descida",
+   "modulo": "ATK.BealFermatDescent",
+   "outro": "ATK.BealFermatDescent.ExclusaoResidualDescida",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.BealFermatDescent.beal_iff_residual_descida_pairwise",
+   "modulo": "ATK.BealFermatDescent",
+   "outro": "ATK.BealFermatDescent.ExclusaoResidualDescidaPairwise",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.BealFermatRegular.beal_iff_residual_regular",
+   "modulo": "ATK.BealFermatRegular",
+   "outro": "ATK.BealFermatRegular.ExclusaoResidualRegular",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.BealFiltros.beal_iff_gEstrela",
+   "modulo": "ATK.BealFiltros",
+   "outro": "Eq",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.BealFourFourTwo.beal_iff_residual442",
+   "modulo": "ATK.BealFourFourTwo",
+   "outro": "ATK.BealFourFourTwo.ExclusaoResidual442",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.BealPartial.beal_iff_forall_bealFor",
+   "modulo": "ATK.BealPartial",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.BealReduction.beal_iff_gcdOne",
+   "modulo": "ATK.BealReduction",
+   "outro": "ATK.BealReduction.BealGcdOne",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.BealReduction.beal_iff_pairwise",
+   "modulo": "ATK.BealReduction",
+   "outro": "ATK.BealReduction.BealPairwise",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.BealReduction.beal_iff_primitive",
+   "modulo": "ATK.BealReduction",
+   "outro": "ATK.BealReduction.BealPrimitive",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.BealResidual.beal_iff_residual",
+   "modulo": "ATK.BealResidual",
+   "outro": "ATK.BealResidual.ExclusaoResidual",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.BealResidual.beal_iff_residual_pairwise",
+   "modulo": "ATK.BealResidual",
+   "outro": "ATK.BealResidual.ExclusaoResidualPairwise",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.BealSeisSeisDois.beal_iff_residual_seis",
+   "modulo": "ATK.BealSeisSeisDois",
+   "outro": "ATK.BealSeisSeisDois.ExclusaoResidualSeis",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.ClosedMathReal.lacuna_beal_iff",
+   "modulo": "ATK.ClosedMathReal",
+   "outro": "ATK.Termos.Beal.produtor",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.Coexistencia.Pontes.beal_prova_iff_oficial",
+   "modulo": "ATK.CoexistenciaPontes",
+   "outro": "ATK.Coexistencia.Prova",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.Conditional.Beal.beal_iff_gcdLowerBound",
+   "modulo": "ATK.Conditional.Beal",
+   "outro": "ATK.Conditional.Beal.GCDLowerBound",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.IntegracaoFCBeal.beal_iff_fc",
+   "modulo": "ATK.IntegracaoFCBeal",
+   "outro": "ATK.FC.bealConjecture",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.JointFunctionals.beal_iff_E",
+   "modulo": "ATK.JointFunctionals",
+   "outro": "Eq",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.ObrigacoesMinimas.beal_obrigacao_iff",
+   "modulo": "ATK.ObrigacoesMinimas",
+   "outro": "ATK.BealFermatDescent.ExclusaoResidualDescida",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.Obstrucoes.beal_iff_sem_obstrucao",
+   "modulo": "ATK.Obstrucoes",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.ResiduosExatos.beal_residuo",
+   "modulo": "ATK.ResiduosExatos",
+   "outro": "ATK.Conditional.Beal.GCDLowerBoundSmallExponents",
+   "hipoteses": [
+    "FermatLastTheorem"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.Termos.Beal.exato",
+   "modulo": "ATK.Termos",
+   "outro": "ATK.Termos.Beal.produtor",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Beal",
+   "teorema": "ATK.UnifiedObligations.beal_iff_caixas",
+   "modulo": "ATK.UnifiedObligations",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV_NEG",
+   "alvo": "Beal",
+   "teorema": "ATK.JointFunctionals.nao_beal_iff_E",
+   "modulo": "ATK.JointFunctionals",
+   "outro": "LT.lt",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "Beal",
+   "teorema": "ATK.BealCompleto.residual_de_beal",
+   "modulo": "ATK.BealCompleto",
+   "outro": "False",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt",
+    "LT.lt",
+    "ATK.BealCompleto.ResidualFinal",
+    "Nat.Coprime",
+    "Eq"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "Beal",
+   "teorema": "ATK.BealFermat.residual_de_beal",
+   "modulo": "ATK.BealFermat",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt",
+    "LT.lt",
+    "LE.le",
+    "LT.lt",
+    "LT.lt",
+    "LT.lt",
+    "Eq"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "Beal",
+   "teorema": "ATK.BealPartial.bealIgual_de_beal",
+   "modulo": "ATK.BealPartial",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt",
+    "LT.lt",
+    "LT.lt",
+    "Eq"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "Beal",
+   "teorema": "ATK.MundoHipotetico.oraculo_beal",
+   "modulo": "ATK.MundoHipotetico",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt",
+    "LT.lt",
+    "LT.lt",
+    "LT.lt",
+    "LT.lt",
+    "Eq"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "Beal",
+   "teorema": "ATK.Obstrucoes.refuta_beal",
+   "modulo": "ATK.Obstrucoes",
+   "outro": "False",
+   "hipoteses": [
+    "ATK.Obstrucoes.ObstrucaoBeal"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Hodge",
+   "teorema": "ATK.EnunciadosOficiais.hodge_iff_modelo",
+   "modulo": "ATK.EnunciadosOficiais",
+   "outro": "ATK.Conditional.Hodge.HodgeConjecture",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Hodge",
+   "teorema": "ATK.HodgeOficial.hodgeOficial_iff_modelo",
+   "modulo": "ATK.HodgeOficial",
+   "outro": "ATK.Conditional.Hodge.HodgeConjecture",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Hodge",
+   "teorema": "ATK.HodgeOficial.hodge_cl_zero_iff",
+   "modulo": "ATK.HodgeOficial",
+   "outro": "?",
+   "hipoteses": [
+    "?"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Hodge",
+   "teorema": "ATK.HodgeOficial.hodge_iff_imagem",
+   "modulo": "ATK.HodgeOficial",
+   "outro": "?",
+   "hipoteses": [
+    "ATK.HodgeOficial.Coerente"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "Hodge",
+   "teorema": "ATK.SubelosOutros.hodge_iff",
+   "modulo": "ATK.SubelosOutros",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "NS",
+   "teorema": "ATK.EnunciadosOficiais.ns_iff_clay",
+   "modulo": "ATK.EnunciadosOficiais",
+   "outro": "ATK.Conditional.NavierStokes.ClayStatementA",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "NS",
+   "teorema": "ATK.SubelosOutros.ns_iff",
+   "modulo": "ATK.SubelosOutros",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "PNP",
+   "teorema": "ATK.ClosedMathReal.lacuna_pnp_iff",
+   "modulo": "ATK.ClosedMathReal",
+   "outro": "ATK.Termos.PNP.produtorO4",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "PNP",
+   "teorema": "ATK.EnunciadosOficiais.pnp_iff_modelo",
+   "modulo": "ATK.EnunciadosOficiais",
+   "outro": "ATK.Conditional.PvsNP.PneNP",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "PNP",
+   "teorema": "ATK.IntegracaoFCPNP.pneNP_iff_fc",
+   "modulo": "ATK.IntegracaoFCPNP",
+   "outro": "Ne",
+   "hipoteses": [
+    "ATK.IntegracaoFCPNP.Transcodificadores"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "PNP",
+   "teorema": "ATK.ModeloPNP.fiel",
+   "modulo": "ATK.ModeloPNP",
+   "outro": "ATK.Conditional.PvsNP.PneNP",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "PNP",
+   "teorema": "ATK.SubelosOutros.pne_np_iff",
+   "modulo": "ATK.SubelosOutros",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "PNP",
+   "teorema": "ATK.Termos.PNP.pneNP_de_fiel",
+   "modulo": "ATK.Termos",
+   "outro": "ATK.Conditional.PvsNP.PneNP",
+   "hipoteses": [
+    "ATK.Termos.PNP.FielL2"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "PNP",
+   "teorema": "ATK.TranscodificadoresFC.pneNP_iff_fc_incondicional",
+   "modulo": "ATK.TranscodificadoresFC",
+   "outro": "Ne",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ATKITeste.ultimo_passo_RH",
+   "modulo": "ATK.ATKITeste",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.BaseRiemannXi.riemannHypothesis_iff_Xi",
+   "modulo": "ATK.BaseRiemannXi",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.BaseRiemannXi.riemannHypothesis_iff_xi",
+   "modulo": "ATK.BaseRiemannXi",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.CEZ.rh_iff_externa_vazia",
+   "modulo": "ATK.ClosedMathCEZ",
+   "outro": "Eq",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ClosedMath.Hexagrama.rh_iff_energia",
+   "modulo": "ATK.Hexagrama",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ClosedMath.Jensen.rh_iff_Theta",
+   "modulo": "ATK.JensenTuran",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ClosedMath.Jensen.rh_iff_quadrado",
+   "modulo": "ATK.JensenTuran",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ClosedMath.Terminal.T25",
+   "modulo": "ATK.RHTerminal",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ClosedMath.Terminal.T25_xi",
+   "modulo": "ATK.RHTerminal",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ClosedMath.Terminal.T31_iff",
+   "modulo": "ATK.RHTerminal",
+   "outro": "ATK.ClosedMath.Terminal.Criterio",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ClosedMath.Terminal.rh_iff_criterioEM",
+   "modulo": "ATK.RHTerminal",
+   "outro": "ATK.ClosedMath.Terminal.CriterioEM",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ClosedMath.Terminal.rh_iff_delta",
+   "modulo": "ATK.RHTerminal",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ClosedMath.Terminal.rh_iff_minimos",
+   "modulo": "ATK.RHTerminal",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ClosedMath.rh_iff_equador",
+   "modulo": "ATK.ClosedMathToro",
+   "outro": "?",
+   "hipoteses": [
+    "Ne"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ClosedMathReal.lacuna_rh_iff",
+   "modulo": "ATK.ClosedMathReal",
+   "outro": "ATK.Termos.RH.produtor",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.Coexistencia.Pontes.rh_prova_iff",
+   "modulo": "ATK.CoexistenciaPontes",
+   "outro": "ATK.Coexistencia.Prova",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.DBN.rh_iff_H0",
+   "modulo": "ATK.DeBruijnNewman",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.DBN.rh_iff_Lambda_eq_zero",
+   "modulo": "ATK.DeBruijnNewman",
+   "outro": "Eq",
+   "hipoteses": [
+    "Set.Nonempty",
+    "BddBelow",
+    "IsClosed",
+    "?",
+    "LE.le"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.DBN.rh_iff_Lambda_le_zero",
+   "modulo": "ATK.DeBruijnNewman",
+   "outro": "LE.le",
+   "hipoteses": [
+    "Set.Nonempty",
+    "BddBelow",
+    "IsClosed",
+    "?"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.DBN.rh_iff_zero_mem",
+   "modulo": "ATK.DeBruijnNewman",
+   "outro": "Membership.mem",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.DBNF.rh_iff_Lambda_le_zero'",
+   "modulo": "ATK.DBNFechado",
+   "outro": "LE.le",
+   "hipoteses": [
+    "Set.Nonempty",
+    "BddBelow",
+    "?"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.DInfinito.rh_iff_dInf_eq_zero",
+   "modulo": "ATK.DInfinito",
+   "outro": "Eq",
+   "hipoteses": [
+    "ATK.FechamentoO1.NecessidadeRH"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ErrosAnaliticos.rh_iff_Mplus",
+   "modulo": "ATK.ErrosAnaliticos",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.EsferaInversao.rh_iff_circulo",
+   "modulo": "ATK.EsferaInversao",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.EtaCriterio.rh_iff_criterioEta",
+   "modulo": "ATK.EtaCriterio",
+   "outro": "ATK.EtaCriterio.CriterioEta",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.FechamentoO1.entradas_iff_rh",
+   "modulo": "ATK.FechamentoO1",
+   "outro": "ATK.NecessidadeBD.EntradasNecessidade",
+   "hipoteses": [
+    "ATK.FechamentoO1.NecessidadeRH"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.FechamentoO1.rh_iff_DN",
+   "modulo": "ATK.FechamentoO1",
+   "outro": "Filter.Tendsto",
+   "hipoteses": [
+    "ATK.FechamentoO1.NecessidadeRH"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.FechamentoO1.rotaO1_iff_rh",
+   "modulo": "ATK.FechamentoO1",
+   "outro": "ATK.FechamentoO1.RotaO1",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ForaDaLinha.riemann_iff_vazio",
+   "modulo": "ATK.ForaDaLinha",
+   "outro": "IsEmpty",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.Fracoes.FermionsRH.rh_iff_continuaAte",
+   "modulo": "ATK.FracoesFermionsRH",
+   "outro": "ATK.Fracoes.Fermions.ContinuaAte",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.Fracoes.FermionsRH.rh_iff_traco",
+   "modulo": "ATK.FracoesFermionsRH",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.Hurwitz.rh_iff_jensen",
+   "modulo": "ATK.HurwitzJensen",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.Hurwitz.rh_iff_jensen0",
+   "modulo": "ATK.HurwitzJensen",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.Indeterminacy.RH_I_iff",
+   "modulo": "ATK.Indeterminacy",
+   "outro": "ATK.Indeterminacy.RiemannHypothesisI",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.JointFunctionals.rh_iff_eps",
+   "modulo": "ATK.JointFunctionals",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.JointFunctionals.rh_iff_esgota",
+   "modulo": "ATK.JointFunctionals",
+   "outro": "Eq",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.Lemas.RH.cotaResidual_iff_rh",
+   "modulo": "ATK.Lemas.RH.Reciproca",
+   "outro": "ATK.Lemas.RH.CotaResidual",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.Li.rh_iff_li_unitario",
+   "modulo": "ATK.LiCriterio",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.LiTrunc.rh_iff_liT",
+   "modulo": "ATK.LiTruncado",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.MapaLacunas.rh_iff_tn",
+   "modulo": "ATK.MapaLacunas",
+   "outro": "ATK.ObligationChains.RH_TN",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.NecessidadeBD.rh_iff_DN_of_entradas",
+   "modulo": "ATK.NecessidadeBD",
+   "outro": "Filter.Tendsto",
+   "hipoteses": [
+    "?"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.NecessidadeRH.bdDistSq_iff_rh",
+   "modulo": "ATK.NecessidadeRH",
+   "outro": "Filter.Tendsto",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.NecessidadeRH.rh_iff_DN",
+   "modulo": "ATK.NecessidadeRH",
+   "outro": "Filter.Tendsto",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.NecessidadeRH.rh_iff_iInf_DN",
+   "modulo": "ATK.NecessidadeRH",
+   "outro": "Eq",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ObligationChains.rh_iff_tn",
+   "modulo": "ATK.ObligationChains",
+   "outro": "ATK.ObligationChains.RH_TN",
+   "hipoteses": [
+    "ATK.ObligationChains.RH_Edrei"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ProdTN.nonempty_iff_rh",
+   "modulo": "ATK.ProdutoresTN",
+   "outro": "Nonempty",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ProdTN.rh_iff_fatores_positivos",
+   "modulo": "ATK.ProdutoresTN",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.QuasiRiemann.rh_iff_faixa",
+   "modulo": "ATK.QuasiRiemann",
+   "outro": "ATK.QuasiRiemann.FaixaLivre",
+   "hipoteses": [
+    "ATK.QuasiRiemann.ZeroLivreAcima"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.QuasiRiemann.rh_iff_faixa_sete_oitavos",
+   "modulo": "ATK.QuasiRiemann",
+   "outro": "ATK.QuasiRiemann.FaixaLivre",
+   "hipoteses": [
+    "ATK.QuasiRiemann.QuasiRH"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.QuasiRiemann.rh_iff_faixa_um",
+   "modulo": "ATK.QuasiRiemann",
+   "outro": "ATK.QuasiRiemann.FaixaLivre",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.QuasiRiemann.rh_iff_metade",
+   "modulo": "ATK.QuasiRiemann",
+   "outro": "ATK.QuasiRiemann.ZeroLivreAcima",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.RHConvergence.rh_iff_limit_zero_of_criterion",
+   "modulo": "ATK.RHConvergence",
+   "outro": "Eq",
+   "hipoteses": [
+    "Iff"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.Reformulacoes.rh_iff_certificados",
+   "modulo": "ATK.Reformulacoes",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.Reformulacoes.rh_iff_forma_quadratica",
+   "modulo": "ATK.Reformulacoes",
+   "outro": "Filter.Tendsto",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.Reformulacoes.rh_iff_residuo",
+   "modulo": "ATK.Reformulacoes",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.SetaDN.rh_iff_energia_o",
+   "modulo": "ATK.SetaDN",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.SubelosRH.rh_iff_E",
+   "modulo": "ATK.SubelosRH",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.SubelosRH.rh_iff_RHAte",
+   "modulo": "ATK.SubelosRH",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.SubelosRH.rh_iff_Z",
+   "modulo": "ATK.SubelosRH",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.SubelosRH.rh_iff_largura",
+   "modulo": "ATK.SubelosRH",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.Termos.RH.exato",
+   "modulo": "ATK.Termos",
+   "outro": "ATK.Termos.RH.produtor",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.TruncToep.rh_iff_P",
+   "modulo": "ATK.TruncamentoToeplitz",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.TruncToep.rh_iff_Q",
+   "modulo": "ATK.TruncamentoToeplitz",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.TruncamentoZero.rh_iff_sem_solucao",
+   "modulo": "ATK.TruncamentoZero",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.UnifiedObligations.rh_unificada",
+   "modulo": "ATK.UnifiedObligations",
+   "outro": "Eq",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.XiAnalitica.rh_iff_disco",
+   "modulo": "ATK.XiAnalitica",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.XiAnalitica.rh_iff_xiE_direita",
+   "modulo": "ATK.XiAnalitica",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.XiCresc.rh_iff_genero0",
+   "modulo": "ATK.XiCrescimento",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.XiCresc.rh_iff_menores",
+   "modulo": "ATK.XiCrescimento",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.XiCresc.rh_iff_tn",
+   "modulo": "ATK.XiCrescimento",
+   "outro": "Matrix.IsTotallyNonneg",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Abscissa.rh_iff_cL",
+   "modulo": "ATK.ZeroClasses.Abscissa",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Abscissa.rh_iff_mu",
+   "modulo": "ATK.ZeroClasses.Abscissa",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.BDPisoExato.rh_iff_taxa",
+   "modulo": "ATK.ZeroClasses.BDPisoExato",
+   "outro": "ATK.ZeroClasses.BDTheta.TaxaDN",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.BDPisoExato.rh_iff_taxa_um",
+   "modulo": "ATK.ZeroClasses.BDPisoExato",
+   "outro": "ATK.ZeroClasses.BDTheta.TaxaDN",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.BDTaxa.rh_iff_DNσ",
+   "modulo": "ATK.ZeroClasses.BDTaxa",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.BDTaxaTeta.rh_iff_comTaxa",
+   "modulo": "ATK.ZeroClasses.BDTaxaTeta",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.BDTaxaTeta.rh_iff_comTaxa_perto",
+   "modulo": "ATK.ZeroClasses.BDTaxaTeta",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.BDTheta.rh_iff_Teta",
+   "modulo": "ATK.ZeroClasses.BDTheta",
+   "outro": "Eq",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.BDTheta.rh_iff_taxa",
+   "modulo": "ATK.ZeroClasses.BDTheta",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.BDTheta.rh_iff_taxa_de_piso",
+   "modulo": "ATK.ZeroClasses.BDTheta",
+   "outro": "ATK.ZeroClasses.BDTheta.TaxaDN",
+   "hipoteses": [
+    "ATK.ZeroClasses.BDTheta.PisoPonderado",
+    "LT.lt",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Complementar.rh_iff_Theta",
+   "modulo": "ATK.ZeroClasses.Complementar",
+   "outro": "Eq",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Finito.rh_iff_tolerancias",
+   "modulo": "ATK.ZeroClasses.Finito",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Fronteira.ponte_iff_RH",
+   "modulo": "ATK.ZeroClasses.Fronteira",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Hipotetico.refutar_universo_iff",
+   "modulo": "ATK.ZeroClasses.Hipotetico",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Koch.rh_iff_piLog",
+   "modulo": "ATK.ZeroClasses.PsiLog2",
+   "outro": "ATK.ZeroClasses.Koch.PiLog",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Koch.rh_iff_psiLog2",
+   "modulo": "ATK.ZeroClasses.PsiLog2",
+   "outro": "ATK.ZeroClasses.Koch.PsiLog2",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Lagarias.monotonia_iff_RH_de",
+   "modulo": "ATK.ZeroClasses.Lagarias",
+   "outro": "?",
+   "hipoteses": [
+    "ATK.ZeroClasses.Lagarias.RecMonotonia"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Lagarias.positividade_iff_RH_de",
+   "modulo": "ATK.ZeroClasses.Lagarias",
+   "outro": "?",
+   "hipoteses": [
+    "ATK.ZeroClasses.Lagarias.RecLagarias"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LagariasHadamard.monotonia_iff_RH",
+   "modulo": "ATK.ZeroClasses.LagariasHadamard",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LagariasHadamard.positividade_iff_RH",
+   "modulo": "ATK.ZeroClasses.LagariasHadamard",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LiCompleto.rh_iff_li",
+   "modulo": "ATK.ZeroClasses.LiCompleto",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LiUm.rh_iff_soma_inv_quad",
+   "modulo": "ATK.ZeroClasses.LiUm",
+   "outro": "Eq",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LiouvilleRH.rh_iff_expoente_liouville",
+   "modulo": "ATK.ZeroClasses.LiouvilleRH",
+   "outro": "Eq",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LiouvilleRH.rh_iff_liouville",
+   "modulo": "ATK.ZeroClasses.LiouvilleRH",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LiouvilleRH.rh_iff_liouville_ge",
+   "modulo": "ATK.ZeroClasses.LiouvilleRH",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LiouvilleRH.rh_iff_liouville_le",
+   "modulo": "ATK.ZeroClasses.LiouvilleRH",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMu.rh_iff_DN_classico",
+   "modulo": "ATK.ZeroClasses.LittlewoodMu",
+   "outro": "Filter.Tendsto",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Mertens.rh_iff_mertens",
+   "modulo": "ATK.ZeroClasses.MertensRH",
+   "outro": "ATK.ZeroClasses.Mertens.MertensFraco",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PiLi.rh_iff_pi",
+   "modulo": "ATK.ZeroClasses.PiLi",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PiLi.rh_iff_theta",
+   "modulo": "ATK.ZeroClasses.PiLi",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PiLiRH.rh_iff_piLog2",
+   "modulo": "ATK.ZeroClasses.PiLiRH",
+   "outro": "ATK.ZeroClasses.PiLiRH.PiLog2",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PiLiRH.rh_iff_thetaLog3",
+   "modulo": "ATK.ZeroClasses.PiLiRH",
+   "outro": "ATK.ZeroClasses.PiLiRH.ThetaLog3",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PiUnilateral.rh_iff_Teta_le",
+   "modulo": "ATK.ZeroClasses.PiUnilateral",
+   "outro": "LE.le",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PiUnilateral.rh_iff_pi_ge",
+   "modulo": "ATK.ZeroClasses.PiUnilateral",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PiUnilateral.rh_iff_pi_le",
+   "modulo": "ATK.ZeroClasses.PiUnilateral",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PiUnilateral.rh_iff_theta_ge",
+   "modulo": "ATK.ZeroClasses.PiUnilateral",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PiUnilateral.rh_iff_theta_le",
+   "modulo": "ATK.ZeroClasses.PiUnilateral",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PontesRH.passo_iff_rh",
+   "modulo": "ATK.ZeroClasses.PontesRH",
+   "outro": "?",
+   "hipoteses": [
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PontesRH.rh_iff_Z",
+   "modulo": "ATK.ZeroClasses.PontesRH",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PontesRH.rh_iff_c",
+   "modulo": "ATK.ZeroClasses.PontesRH",
+   "outro": "Eq",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PontesRH.rh_iff_c_le",
+   "modulo": "ATK.ZeroClasses.PontesRH",
+   "outro": "LE.le",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PontesRH.rh_iff_forall",
+   "modulo": "ATK.ZeroClasses.PontesRH",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PontesRH.rh_iff_lambda_zero",
+   "modulo": "ATK.ZeroClasses.PontesRH",
+   "outro": "Eq",
+   "hipoteses": [
+    "ATK.ZeroClasses.PontesRH.PonteDeBruijnNewman",
+    "ATK.ZeroClasses.PontesRH.PonteRodgersTao"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PontesRH.semZeros_meio_iff_rh",
+   "modulo": "ATK.ZeroClasses.PontesRH",
+   "outro": "ATK.ZeroClasses.PontesRH.SemZeros",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PsiRH.rh_iff_psiLog3",
+   "modulo": "ATK.ZeroClasses.PsiRH",
+   "outro": "ATK.ZeroClasses.PsiRH.PsiLog3",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.QuasiRH.semZeros_meio_iff",
+   "modulo": "ATK.ZeroClasses.QuasiRH",
+   "outro": "ATK.ZeroClasses.QuasiRH.SemZeros",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Regions.obrigacao_exata",
+   "modulo": "ATK.ZeroClasses.Regions",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Regions.rh_iff_Omega",
+   "modulo": "ATK.ZeroClasses.Regions",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Regions.rh_iff_ZL",
+   "modulo": "ATK.ZeroClasses.Regions",
+   "outro": "Eq",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Regions.rh_iff_certificado",
+   "modulo": "ATK.ZeroClasses.Regions",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Regions.rh_iff_m_pos",
+   "modulo": "ATK.ZeroClasses.Regions",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.TetaExpoente.rh_iff_expoente_mertens",
+   "modulo": "ATK.ZeroClasses.TetaExpoente",
+   "outro": "Eq",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.TetaExpoente.rh_iff_expoente_pi_cima",
+   "modulo": "ATK.ZeroClasses.TetaExpoente",
+   "outro": "Eq",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.TetaExpoente.rh_iff_expoente_psi",
+   "modulo": "ATK.ZeroClasses.TetaExpoente",
+   "outro": "Eq",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Unilateral.rh_iff_psi_ge",
+   "modulo": "ATK.ZeroClasses.Unilateral",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Unilateral.rh_iff_psi_le",
+   "modulo": "ATK.ZeroClasses.Unilateral",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.VonKochRH.rh_iff_psi",
+   "modulo": "ATK.ZeroClasses.VonKochRH",
+   "outro": "ATK.ZeroClasses.VonKoch.VonKochFraco",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Zeta.rh_iff_classes",
+   "modulo": "ATK.ZeroClasses.Zeta",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Zeta.rh_iff_linhas_vazias",
+   "modulo": "ATK.ZeroClasses.Zeta",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroIncognito.rh_iff_dispersao",
+   "modulo": "ATK.ZeroIncognito",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZerosFora.rh_iff_fora_vazio",
+   "modulo": "ATK.ZerosFora",
+   "outro": "Eq",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZetaRetangulo.riemann_iff_ate",
+   "modulo": "ATK.ZetaRetangulo",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZetaSimetria.riemann_iff_colares",
+   "modulo": "ATK.ZetaSimetria",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZetaSimetria.riemann_iff_compressao",
+   "modulo": "ATK.ZetaSimetria",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZetaSimetria.riemann_iff_fim",
+   "modulo": "ATK.ZetaSimetria",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZetaSimetria.riemann_iff_inicio",
+   "modulo": "ATK.ZetaSimetria",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "RH",
+   "teorema": "ATK.ZetaSimetria.riemann_iff_torcao",
+   "modulo": "ATK.ZetaSimetria",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV_NEG",
+   "alvo": "RH",
+   "teorema": "ATK.EnunciadosOficiais.rh_refutacao",
+   "modulo": "ATK.EnunciadosOficiais",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV_NEG",
+   "alvo": "RH",
+   "teorema": "ATK.EsferaInversao.naoRH_iff_disco",
+   "modulo": "ATK.EsferaInversao",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV_NEG",
+   "alvo": "RH",
+   "teorema": "ATK.ForaDaLinha.nao_riemann_iff",
+   "modulo": "ATK.ForaDaLinha",
+   "outro": "Nonempty",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV_NEG",
+   "alvo": "RH",
+   "teorema": "ATK.JointFunctionals.nao_rh_iff_L_pos",
+   "modulo": "ATK.JointFunctionals",
+   "outro": "LT.lt",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV_NEG",
+   "alvo": "RH",
+   "teorema": "ATK.JointFunctionals.nao_rh_iff_eps",
+   "modulo": "ATK.JointFunctionals",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV_NEG",
+   "alvo": "RH",
+   "teorema": "ATK.UnifiedObligations.nao_rh_unificada",
+   "modulo": "ATK.UnifiedObligations",
+   "outro": "LT.lt",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV_NEG",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Complementar.necessidade_iff",
+   "modulo": "ATK.ZeroClasses.Complementar",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV_NEG",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Fronteira.nao_rh_iff_produtor",
+   "modulo": "ATK.ZeroClasses.Fronteira",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV_NEG",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Hipotetico.hFora_iff",
+   "modulo": "ATK.ZeroClasses.Hipotetico",
+   "outro": "ATK.ZeroClasses.Hipotetico.HFora",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV_NEG",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Hipotetico.universo_iff",
+   "modulo": "ATK.ZeroClasses.Hipotetico",
+   "outro": "ATK.ZeroClasses.Hipotetico.UniversoATK",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV_NEG",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Zeta.nao_rh_iff_aritm",
+   "modulo": "ATK.ZeroClasses.Zeta",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV_NEG",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Zeta.nao_rh_iff_fora",
+   "modulo": "ATK.ZeroClasses.Zeta",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV_NEG",
+   "alvo": "RH",
+   "teorema": "ATK.ZerosTruncados.naoRH_iff",
+   "modulo": "ATK.ZerosTruncados",
+   "outro": "ATK.ZerosTruncados.ZeroForaDaLinha",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.BohrLandau.direita_vazia_de_rh",
+   "modulo": "ATK.BohrLandau",
+   "outro": "Eq",
+   "hipoteses": [
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.BohrLandau.esquerda_vazia_de_rh",
+   "modulo": "ATK.BohrLandau",
+   "outro": "Eq",
+   "hipoteses": [
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.BohrLandau.rh_bohrLandau",
+   "modulo": "ATK.BohrLandau",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.BohrLandau.rh_densidade",
+   "modulo": "ATK.BohrLandau",
+   "outro": "Membership.mem",
+   "hipoteses": [
+    "LT.lt",
+    "Membership.mem"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.CaudaMeio.cauda_refuta",
+   "modulo": "ATK.CaudaMeio",
+   "outro": "False",
+   "hipoteses": [
+    "Membership.mem",
+    "Eq",
+    "Ne"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.DBN.Lambda_le_zero_of_rh",
+   "modulo": "ATK.DeBruijnNewman",
+   "outro": "LE.le",
+   "hipoteses": [
+    "BddBelow"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.DBN.rh_todo_t",
+   "modulo": "ATK.DeBruijnNewman",
+   "outro": "Eq",
+   "hipoteses": [
+    "?",
+    "LE.le",
+    "Eq"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.EixoDeslocado.par_deslocado_refuta",
+   "modulo": "ATK.EixoDeslocado",
+   "outro": "False",
+   "hipoteses": [
+    "Membership.mem",
+    "Membership.mem",
+    "Ne"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.EixoDeslocado.re_de_rh",
+   "modulo": "ATK.EixoDeslocado",
+   "outro": "Eq",
+   "hipoteses": [
+    "Membership.mem"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.EixoDeslocado.rh_um_por_altura",
+   "modulo": "ATK.EixoDeslocado",
+   "outro": "Eq",
+   "hipoteses": [
+    "Membership.mem",
+    "Membership.mem",
+    "Eq"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ErrosAnaliticos.texto_equivalencia_daria_nao_rh",
+   "modulo": "ATK.ErrosAnaliticos",
+   "outro": "False",
+   "hipoteses": [
+    "Iff"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.FechamentoO1.NecessidadeRH.deducao",
+   "modulo": "ATK.FechamentoO1",
+   "outro": "ATK.NecessidadeBD.EntradasNecessidade",
+   "hipoteses": [
+    "ATK.FechamentoO1.NecessidadeRH",
+    "ATK.FechamentoO1.RiemannVonMangoldt",
+    "ATK.FechamentoO1.HadamardXi",
+    "ATK.FechamentoO1.LittlewoodSobRH"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.FechamentoO1.NecessidadeRH.littlewood",
+   "modulo": "ATK.FechamentoO1",
+   "outro": "Exists",
+   "hipoteses": [
+    "ATK.FechamentoO1.NecessidadeRH",
+    "LT.lt",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.GramExato.refuta_rh",
+   "modulo": "ATK.GramExato",
+   "outro": "False",
+   "hipoteses": [
+    "?",
+    "LT.lt",
+    "Ne"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.JanelasOrdemK.nao_rh_de_janelaK",
+   "modulo": "ATK.JanelasOrdemK",
+   "outro": "False",
+   "hipoteses": [
+    "ATK.ObligationChains.RH_Edrei",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.JensenPolya.rh_jensen",
+   "modulo": "ATK.JensenPolya",
+   "outro": "ATK.Laguerre.RealRooted",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.JensenPolya.turan_de_rh",
+   "modulo": "ATK.JensenPolya",
+   "outro": "LE.le",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.Lemas.RH.cotaResidual_of_rh",
+   "modulo": "ATK.Lemas.RH.Reciproca",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.Li.rh_parcelas",
+   "modulo": "ATK.LiCriterio",
+   "outro": "LE.le",
+   "hipoteses": [
+    "Membership.mem"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.LiTrunc.Ponte.liT_le_lam",
+   "modulo": "ATK.LiTruncadoPonte",
+   "outro": "LE.le",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.LiTrunc.liT_mono",
+   "modulo": "ATK.LiTruncado",
+   "outro": "LE.le",
+   "hipoteses": [
+    "LE.le"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.LiTrunc.liT_nao_negativo",
+   "modulo": "ATK.LiTruncado",
+   "outro": "LE.le",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.MapaLacunas.nao_rh_de_janela",
+   "modulo": "ATK.MapaLacunas",
+   "outro": "False",
+   "hipoteses": [
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.MapaLacunas.nao_rh_de_janelaK",
+   "modulo": "ATK.MapaLacunas",
+   "outro": "False",
+   "hipoteses": [
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.MapaLacunas.nao_rh_de_menor",
+   "modulo": "ATK.MapaLacunas",
+   "outro": "False",
+   "hipoteses": [
+    "StrictMono",
+    "StrictMono",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.MapaLacunas.rh_cd3_de_rh",
+   "modulo": "ATK.MapaLacunas",
+   "outro": "LE.le",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.MapaLacunas.rh_cdk_de_rh",
+   "modulo": "ATK.MapaLacunas",
+   "outro": "LE.le",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.MapaLacunas.rh_edrei",
+   "modulo": "ATK.MapaLacunas",
+   "outro": "LE.le",
+   "hipoteses": [
+    "StrictMono",
+    "StrictMono"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.MundoHipotetico.oraculo_rh",
+   "modulo": "ATK.MundoHipotetico",
+   "outro": "Eq",
+   "hipoteses": [
+    "Eq",
+    "Not",
+    "Ne"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.NecessidadeBD.necessidade_de_entradas",
+   "modulo": "ATK.NecessidadeBD",
+   "outro": "Membership.mem",
+   "hipoteses": [
+    "?",
+    "Membership.mem"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.NecessidadeRH.iInf_DN_le_J_RH",
+   "modulo": "ATK.NecessidadeRH",
+   "outro": "LE.le",
+   "hipoteses": [
+    "LT.lt",
+    "LE.le"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.NecessidadeRH.necessidade",
+   "modulo": "ATK.NecessidadeRH",
+   "outro": "Membership.mem",
+   "hipoteses": [
+    "Membership.mem"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.NecessidadeRH.norm_razao_rho",
+   "modulo": "ATK.NecessidadeRH",
+   "outro": "LE.le",
+   "hipoteses": [
+    "LT.lt",
+    "LE.le"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.NecessidadeRH.tendsto_J_RH",
+   "modulo": "ATK.NecessidadeRH",
+   "outro": "Membership.mem",
+   "hipoteses": [
+    "Membership.mem"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ObligationChains.nao_rh_de_janela",
+   "modulo": "ATK.ObligationChains",
+   "outro": "False",
+   "hipoteses": [
+    "ATK.ObligationChains.RH_Edrei",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ObligationChains.nao_rh_de_menor",
+   "modulo": "ATK.ObligationChains",
+   "outro": "False",
+   "hipoteses": [
+    "ATK.ObligationChains.RH_Edrei",
+    "StrictMono",
+    "StrictMono",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.PerronSuave.continuous_phi_linha",
+   "modulo": "ATK.PerronSuave",
+   "outro": "Continuous",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.PerronSuave.desloca_AN",
+   "modulo": "ATK.PerronSuave",
+   "outro": "Eq",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt",
+    "LE.le",
+    "LE.le",
+    "LT.lt",
+    "LE.le",
+    "?",
+    "Eq"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.PerronSuave.differentiableAt_H1",
+   "modulo": "ATK.PerronSuave",
+   "outro": "DifferentiableAt",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt",
+    "LT.lt",
+    "Ne"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.PerronSuave.differentiableAt_phi",
+   "modulo": "ATK.PerronSuave",
+   "outro": "DifferentiableAt",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.PerronSuave.integrable_linha",
+   "modulo": "ATK.PerronSuave",
+   "outro": "MeasureTheory.Integrable",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt",
+    "?",
+    "LE.le",
+    "LT.lt",
+    "LE.le",
+    "LT.lt",
+    "LE.le",
+    "LE.le",
+    "LE.le",
+    "LE.le"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.PerronSuave.norm_AN_sub_le",
+   "modulo": "ATK.PerronSuave",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt",
+    "LE.le",
+    "LT.lt",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.QuasiRiemann.quasi_de_rh",
+   "modulo": "ATK.QuasiRiemann",
+   "outro": "False",
+   "hipoteses": [
+    "LT.lt",
+    "Eq"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.QuebraNaoRH.indicio_vira_zero",
+   "modulo": "ATK.QuebraNaoRH",
+   "outro": "False",
+   "hipoteses": [
+    "Filter.Tendsto",
+    "Filter.Eventually",
+    "LT.lt",
+    "LT.lt",
+    "Ne"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.QuebraNaoRH.rh_limite_na_linha",
+   "modulo": "ATK.QuebraNaoRH",
+   "outro": "Eq",
+   "hipoteses": [
+    "Filter.Tendsto",
+    "Filter.Eventually",
+    "LT.lt",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.RHExternalBridge.exact_infimum",
+   "modulo": "ATK.RHExternalBridge",
+   "outro": "Eq",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.RHExternalBridge.exact_limit",
+   "modulo": "ATK.RHExternalBridge",
+   "outro": "Membership.mem",
+   "hipoteses": [
+    "Membership.mem"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.RHExternalBridge.producer",
+   "modulo": "ATK.RHExternalBridge",
+   "outro": "IsEmpty",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.RHLogZeta.L_eq_log",
+   "modulo": "ATK.RHLogZeta",
+   "outro": "Eq",
+   "hipoteses": [
+    "LE.le",
+    "Eq",
+    "?",
+    "Membership.mem"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.RHLogZeta.differentiableAt_F",
+   "modulo": "ATK.RHLogZeta",
+   "outro": "DifferentiableAt",
+   "hipoteses": [
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.RHLogZeta.existe_log_zeta",
+   "modulo": "ATK.RHLogZeta",
+   "outro": "Exists",
+   "hipoteses": [
+    "LE.le"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.RHLogZeta.norm_F_le",
+   "modulo": "ATK.RHLogZeta",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt",
+    "LE.le",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.RHLogZeta.norm_L_le",
+   "modulo": "ATK.RHLogZeta",
+   "outro": "LE.le",
+   "hipoteses": [
+    "LE.le",
+    "LT.lt",
+    "LE.le",
+    "Eq",
+    "?",
+    "?",
+    "LE.le"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.RHLogZeta.norm_zeta_le_RH",
+   "modulo": "ATK.RHLogZeta",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt",
+    "LE.le",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.RHLogZeta.zeta_ne_zero_of_RH",
+   "modulo": "ATK.RHLogZeta",
+   "outro": "False",
+   "hipoteses": [
+    "LT.lt",
+    "Eq"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.RHLogZeta.zeta₁_ne_zero_of_RH",
+   "modulo": "ATK.RHLogZeta",
+   "outro": "False",
+   "hipoteses": [
+    "LT.lt",
+    "Eq"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.RazaoZeta.differentiableAt_E",
+   "modulo": "ATK.RazaoZeta",
+   "outro": "DifferentiableAt",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt",
+    "Ne"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.RazaoZeta.norm_E_esq",
+   "modulo": "ATK.RazaoZeta",
+   "outro": "LE.le",
+   "hipoteses": [
+    "LT.lt",
+    "LE.le",
+    "Eq"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.RazaoZeta.norm_E_le",
+   "modulo": "ATK.RazaoZeta",
+   "outro": "LE.le",
+   "hipoteses": [
+    "LT.lt",
+    "LE.le",
+    "LE.le",
+    "LE.le"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.RazaoZeta.norm_razao_le",
+   "modulo": "ATK.RazaoZeta",
+   "outro": "LE.le",
+   "hipoteses": [
+    "LT.lt",
+    "LE.le"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.Regimes.nao_RH_de_suspeita",
+   "modulo": "ATK.Regimes",
+   "outro": "False",
+   "hipoteses": [
+    "LE.le",
+    "Eq",
+    "Not",
+    "Ne",
+    "ATK.Regimes.SuspeitaH1"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.Regimes.suspeitaH1_silenciosa",
+   "modulo": "ATK.Regimes",
+   "outro": "False",
+   "hipoteses": [
+    "LE.le",
+    "Eq",
+    "Not",
+    "Ne",
+    "ATK.Regimes.SuspeitaH1"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ResidualFrontierRH.aXi_nonneg_de_rh",
+   "modulo": "ATK.ResidualFrontierRH",
+   "outro": "LE.le",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ResidualFrontierRH.cD3_de_rh",
+   "modulo": "ATK.ResidualFrontierRH",
+   "outro": "LE.le",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ResidualFrontierRH.cD3_poli_de_rh",
+   "modulo": "ATK.ResidualFrontierRHPoli",
+   "outro": "LE.le",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ResidualFrontierRH.contiguos3_de_rh",
+   "modulo": "ATK.ResidualFrontierRH",
+   "outro": "LE.le",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ResidualFrontierRH.menor3_de_rh",
+   "modulo": "ATK.ResidualFrontierRH",
+   "outro": "LE.le",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.SubelosRH.Z_de_rh",
+   "modulo": "ATK.SubelosRH",
+   "outro": "False",
+   "hipoteses": [
+    "LT.lt",
+    "LE.le",
+    "Eq"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.TruncamentoZero.aproximante_refuta",
+   "modulo": "ATK.TruncamentoZero",
+   "outro": "False",
+   "hipoteses": [
+    "Membership.mem",
+    "Ne"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.UnifiedObligations.rh_lado_refutacao",
+   "modulo": "ATK.UnifiedObligations",
+   "outro": "False",
+   "hipoteses": [
+    "Ne"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.UnifiedObligations.rh_refutacao_de_margem",
+   "modulo": "ATK.UnifiedObligations",
+   "outro": "False",
+   "hipoteses": [
+    "LT.lt",
+    "?"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.XiCresc.tn_de_rh",
+   "modulo": "ATK.XiCrescimento",
+   "outro": "LE.le",
+   "hipoteses": [
+    "StrictMono",
+    "StrictMono"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.XiCresc.zerosNeg_of_rh",
+   "modulo": "ATK.XiCrescimento",
+   "outro": "And",
+   "hipoteses": [
+    "Eq"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Abscissa.mu_tendsto_inv_zeta",
+   "modulo": "ATK.ZeroClasses.Abscissa",
+   "outro": "Membership.mem",
+   "hipoteses": [
+    "LT.lt",
+    "Ne",
+    "Membership.mem"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.BDPisoL1.taxaL_RH",
+   "modulo": "ATK.ZeroClasses.BDPisoL1",
+   "outro": "And",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.BDTaxa.DNσ_taxa_RH",
+   "modulo": "ATK.ZeroClasses.BDTaxa",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.BDTaxaPiso.taxaDN_RH",
+   "modulo": "ATK.ZeroClasses.BDTaxaPiso",
+   "outro": "And",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Construcao.rh_nao_colar",
+   "modulo": "ATK.ZeroClasses.Construcao",
+   "outro": "False",
+   "hipoteses": [
+    "LT.lt",
+    "Ne",
+    "Ne",
+    "Filter.EventuallyEq"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Explicita.logDeriv_quarto_RH",
+   "modulo": "ATK.ZeroClasses.ExplicitaPecas",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Finito.tol_refuta",
+   "modulo": "ATK.ZeroClasses.Finito",
+   "outro": "False",
+   "hipoteses": [
+    "Membership.mem",
+    "Eq",
+    "Ne"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Forcar.hext_refuta",
+   "modulo": "ATK.ZeroClasses.Forcar",
+   "outro": "False",
+   "hipoteses": [
+    "ATK.ZeroClasses.Forcar.Hext"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Hipotetico.ramo_irracional_refuta",
+   "modulo": "ATK.ZeroClasses.Hipotetico",
+   "outro": "False",
+   "hipoteses": [
+    "Exists"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Hipotetico.ramo_racional_refuta",
+   "modulo": "ATK.ZeroClasses.Hipotetico",
+   "outro": "False",
+   "hipoteses": [
+    "Exists"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.JRH.continuous_erro",
+   "modulo": "ATK.ZeroClasses.JSobRH",
+   "outro": "Continuous",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.JRH.cota_erro",
+   "modulo": "ATK.ZeroClasses.JSobRH",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.JRH.razao_zeta",
+   "modulo": "ATK.ZeroClasses.JSobRH",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.JRH.tendsto_J",
+   "modulo": "ATK.ZeroClasses.JSobRH",
+   "outro": "Membership.mem",
+   "hipoteses": [
+    "Membership.mem"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.JRH.xi_meio_le",
+   "modulo": "ATK.ZeroClasses.JSobRH",
+   "outro": "LE.le",
+   "hipoteses": [
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Koch.pi_RH_log",
+   "modulo": "ATK.ZeroClasses.PsiLog2",
+   "outro": "ATK.ZeroClasses.Koch.PiLog",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Koch.psi_RH_log2",
+   "modulo": "ATK.ZeroClasses.PsiLog2",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Koch.psi_RH_meio",
+   "modulo": "ATK.ZeroClasses.PsiLog2",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Koch.theta_RH_log2",
+   "modulo": "ATK.ZeroClasses.PsiLog2",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LagariasHadamard.Lg_pos",
+   "modulo": "ATK.ZeroClasses.LagariasHadamard",
+   "outro": "LT.lt",
+   "hipoteses": [
+    "LT.lt",
+    "Ne"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LagariasHadamard.Lg_sob_RH",
+   "modulo": "ATK.ZeroClasses.LagariasHadamard",
+   "outro": "Eq",
+   "hipoteses": [
+    "Ne"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LagariasHadamard.re_de_RH",
+   "modulo": "ATK.ZeroClasses.LagariasHadamard",
+   "outro": "Eq",
+   "hipoteses": [
+    "Membership.mem"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LagariasHadamard.rec_lagarias",
+   "modulo": "ATK.ZeroClasses.LagariasHadamard",
+   "outro": "LE.le",
+   "hipoteses": [
+    "LT.lt",
+    "Ne"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LagariasHadamard.rec_monotonia",
+   "modulo": "ATK.ZeroClasses.LagariasHadamard",
+   "outro": "LT.lt",
+   "hipoteses": [
+    "Membership.mem",
+    "Membership.mem",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LagariasHadamard.termo_sob_RH",
+   "modulo": "ATK.ZeroClasses.LagariasHadamard",
+   "outro": "Eq",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LiCompleto.lam_nonneg_of_RH",
+   "modulo": "ATK.ZeroClasses.LiCompleto",
+   "outro": "LE.le",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LindelofRH.lindelof_of_RH",
+   "modulo": "ATK.ZeroClasses.LindelofRH",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LindelofRH.lindelof_um",
+   "modulo": "ATK.ZeroClasses.LindelofRH",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt",
+    "LE.le"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodBase.Fpsi_le_RH",
+   "modulo": "ATK.ZeroClasses.LittlewoodBase",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMedia.abs_gz_le",
+   "modulo": "ATK.ZeroClasses.LittlewoodMedia",
+   "outro": "LE.le",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMedia.integral_F_diadico",
+   "modulo": "ATK.ZeroClasses.LittlewoodMedia",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMedia.integral_F_log",
+   "modulo": "ATK.ZeroClasses.LittlewoodMedia",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMedia.integral_F_pot",
+   "modulo": "ATK.ZeroClasses.LittlewoodMedia",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMedia.integral_Sn_le",
+   "modulo": "ATK.ZeroClasses.LittlewoodMedia",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMedia.integral_re_pw_le",
+   "modulo": "ATK.ZeroClasses.LittlewoodMedia",
+   "outro": "LE.le",
+   "hipoteses": [
+    "Membership.mem",
+    "LE.le"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMedia.integral_tsum_le",
+   "modulo": "ATK.ZeroClasses.LittlewoodMedia",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMedia.summable_gz",
+   "modulo": "ATK.ZeroClasses.LittlewoodMedia",
+   "outro": "Summable",
+   "hipoteses": [
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMedia.tsum_gz",
+   "modulo": "ATK.ZeroClasses.LittlewoodMedia",
+   "outro": "Eq",
+   "hipoteses": [
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMontagem.F_grande",
+   "modulo": "ATK.ZeroClasses.LittlewoodMontagem",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMontagem.F_omega_RH",
+   "modulo": "ATK.ZeroClasses.LittlewoodMontagem",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMontagem.integral_forcada",
+   "modulo": "ATK.ZeroClasses.LittlewoodMontagem",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMontagem.littlewood_RH",
+   "modulo": "ATK.ZeroClasses.LittlewoodMontagem",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMu.bordo_g",
+   "modulo": "ATK.ZeroClasses.LittlewoodMu",
+   "outro": "Eq",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt",
+    "LT.lt",
+    "LT.lt",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMu.cota_PN",
+   "modulo": "ATK.ZeroClasses.LittlewoodMu",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt",
+    "LE.le"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMu.desloca_mu",
+   "modulo": "ATK.ZeroClasses.LittlewoodMu",
+   "outro": "LE.le",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt",
+    "LT.lt",
+    "LT.lt",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMu.entradaLittlewood",
+   "modulo": "ATK.ZeroClasses.LittlewoodMu",
+   "outro": "ATK.NecessidadeBD.EntradaLittlewood",
+   "hipoteses": [
+    "LT.lt",
+    "LE.le"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMu.entradas",
+   "modulo": "ATK.ZeroClasses.LittlewoodMu",
+   "outro": "ATK.NecessidadeBD.EntradasNecessidade",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodMu.littlewood",
+   "modulo": "ATK.ZeroClasses.LittlewoodMu",
+   "outro": "Membership.mem",
+   "hipoteses": [
+    "LT.lt",
+    "LE.le",
+    "Membership.mem"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodPi.integral_Fg_le",
+   "modulo": "ATK.ZeroClasses.LittlewoodPi",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodPi.pi_littlewood_RH",
+   "modulo": "ATK.ZeroClasses.LittlewoodPi",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodPi.pi_troca_sinal_RH",
+   "modulo": "ATK.ZeroClasses.LittlewoodPi",
+   "outro": "And",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodPi.resto_pi_le",
+   "modulo": "ATK.ZeroClasses.LittlewoodPi",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodRH.cota_compacta",
+   "modulo": "ATK.ZeroClasses.LittlewoodRH",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodRH.cota_grande",
+   "modulo": "ATK.ZeroClasses.LittlewoodRH",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt",
+    "LE.le",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodRH.cota_sob_RH",
+   "modulo": "ATK.ZeroClasses.LittlewoodRH",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodRH.lindelof_fora_sob_RH",
+   "modulo": "ATK.ZeroClasses.LittlewoodRH",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodRH.littlewoodSobRH",
+   "modulo": "ATK.ZeroClasses.LittlewoodRH",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodRH.nucleo",
+   "modulo": "ATK.ZeroClasses.LittlewoodRH",
+   "outro": "And",
+   "hipoteses": [
+    "LT.lt",
+    "LE.le",
+    "?",
+    "LE.le",
+    "LE.le",
+    "LE.le"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodRH.zeta_ne_zero_RH",
+   "modulo": "ATK.ZeroClasses.LittlewoodRH",
+   "outro": "False",
+   "hipoteses": [
+    "LT.lt",
+    "Eq"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodSoma.decomp",
+   "modulo": "ATK.ZeroClasses.LittlewoodSoma",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.LittlewoodSoma.soma_forcada",
+   "modulo": "ATK.ZeroClasses.LittlewoodSoma",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Mertens.mertens_of_RH",
+   "modulo": "ATK.ZeroClasses.MertensRH",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PiLiRH.pi_RH",
+   "modulo": "ATK.ZeroClasses.PiLiRH",
+   "outro": "ATK.ZeroClasses.PiLiRH.PiLog2",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PiLiRH.theta_RH",
+   "modulo": "ATK.ZeroClasses.PiLiRH",
+   "outro": "ATK.ZeroClasses.PiLiRH.ThetaLog3",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PrimosCurtos.primo_curto_RH",
+   "modulo": "ATK.ZeroClasses.PrimosCurtos",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PsiRH.logDeriv_RH_unif",
+   "modulo": "ATK.ZeroClasses.PsiRH",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PsiRH.psi_RH",
+   "modulo": "ATK.ZeroClasses.PsiRH",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PsiRH.psi_RH_meio",
+   "modulo": "ATK.ZeroClasses.PsiRH",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.PsiRH.zeta_ne_zero_RH",
+   "modulo": "ATK.ZeroClasses.PsiRH",
+   "outro": "False",
+   "hipoteses": [
+    "LT.lt",
+    "Eq"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.SomaZeros.logDeriv_RH",
+   "modulo": "ATK.ZeroClasses.SomaZeros",
+   "outro": "Exists",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.VonKochRH.differentiableAt_Hf",
+   "modulo": "ATK.ZeroClasses.VonKochRH",
+   "outro": "DifferentiableAt",
+   "hipoteses": [
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.VonKochRH.norm_H_le",
+   "modulo": "ATK.ZeroClasses.VonKochRH",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt",
+    "LE.le",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.VonKochRH.psi_of_RH",
+   "modulo": "ATK.ZeroClasses.VonKochRH",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.VonKochRH.somas_limitadas",
+   "modulo": "ATK.ZeroClasses.VonKochRH",
+   "outro": "Exists",
+   "hipoteses": [
+    "LT.lt",
+    "LE.le",
+    "LT.lt"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Zeta.irr_refuta",
+   "modulo": "ATK.ZeroClasses.Zeta",
+   "outro": "False",
+   "hipoteses": [
+    "ATK.ZeroClasses.Zeta.NaoTrivial",
+    "ATK.ZeroClasses.IrrRe"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZeroClasses.Zeta.rh_ratRe",
+   "modulo": "ATK.ZeroClasses.Zeta",
+   "outro": "ATK.ZeroClasses.RatRe",
+   "hipoteses": [
+    "ATK.ZeroClasses.Zeta.NaoTrivial"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "RH",
+   "teorema": "ATK.ZetaSimetria.riemann_imp_re",
+   "modulo": "ATK.ZetaSimetria",
+   "outro": "Eq",
+   "hipoteses": [
+    "Membership.mem"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "YM",
+   "teorema": "ATK.SubelosOutros.ym_iff",
+   "modulo": "ATK.SubelosOutros",
+   "outro": "?",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "EQUIV",
+   "alvo": "YM",
+   "teorema": "ATK.YMOficial.nucleo_sem_g",
+   "modulo": "ATK.YMOficial",
+   "outro": "ATK.YMOficial.YMNucleo",
+   "hipoteses": [],
+   "incondicional": true
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "YM",
+   "teorema": "ATK.EnunciadosOficiais.sete_condicional",
+   "modulo": "ATK.EnunciadosOficiais",
+   "outro": "ATK.EnunciadosOficiais.Sete",
+   "hipoteses": [
+    "ATK.ClosedMathReal.Lacunas",
+    "ATK.Termos.Hodge.ponteB5",
+    "ATK.Termos.Hodge.produtorO5"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "YM",
+   "teorema": "ATK.EnunciadosOficiais.sete_refutado",
+   "modulo": "ATK.EnunciadosOficiais",
+   "outro": "False",
+   "hipoteses": [
+    "Not",
+    "ATK.ClosedMathReal.Lacunas",
+    "ATK.Termos.Hodge.ponteB5",
+    "ATK.Termos.Hodge.produtorO5"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "YM",
+   "teorema": "ATK.EnunciadosOficiais.ym_nucleo",
+   "modulo": "ATK.EnunciadosOficiais",
+   "outro": "Exists",
+   "hipoteses": [
+    "ATK.YMOficial.CompactaSimples"
+   ],
+   "incondicional": false
+  },
+  {
+   "tipo": "NECESSARIO",
+   "alvo": "YM",
+   "teorema": "ATK.YMOficial.clay_implica_nucleo",
+   "modulo": "ATK.YMOficial",
+   "outro": "Exists",
+   "hipoteses": [
+    "ATK.YMOficial.CompactaSimples"
+   ],
+   "incondicional": false
+  }
+ ]
+}

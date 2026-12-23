@@ -1,0 +1,233 @@
+# Problems Registry — Millennium Problems and Core Mathematical Domains
+# Each problem has a unique ID, guardians, and cross-review relationships
+
+problems:
+  # ============================================
+  # Millennium Prize Problems (7 official)
+  # ============================================
+  
+  - id: RH
+    name: "Riemann Hypothesis"
+    full_name: "The Riemann Hypothesis"
+    status: "open"
+    prize: "$1,000,000 USD"
+    organization: "Clay Mathematics Institute"
+    guardian: "agent-RH"
+    description: |
+      All non-trivial zeros of the Riemann zeta function ζ(s) 
+      have real part equal to 1/2.
+    domains:
+      - "number_theory"
+      - "complex_analysis"
+      - "spectral_theory"
+    key_objects:
+      - "ζ(s) — Riemann zeta function"
+      - "ξ(s) — Riemann xi function"
+      - "L-functions"
+      - "Prime distribution"
+    paths:
+      lean4: "lean4/Zeta/"
+      coq: "coq/Zeta/"
+      python: "python/zeta/"
+      latex: "latex/volume-II-millennium-classical/mpp-03-riemann-classical.tex"
+    cross_review:
+      - BSD   # L-functions connection
+      - YM    # Spectral analogy
+      - PVSNP # Complexity of primality
+
+  - id: NS
+    name: "Navier-Stokes"
+    full_name: "Navier-Stokes Existence and Smoothness"
+    status: "open"
+    prize: "$1,000,000 USD"
+    organization: "Clay Mathematics Institute"
+    guardian: "agent-NS"
+    description: |
+      Prove or disprove existence and smoothness of solutions to the 
+      3D Navier-Stokes equations for all time.
+    domains:
+      - "pde"
+      - "fluid_dynamics"
+      - "functional_analysis"
+    key_objects:
+      - "Navier-Stokes equations"
+      - "Energy inequalities"
+      - "Weak solutions"
+      - "Regularity criteria"
+    paths:
+      lean4: "lean4/Fluid/"
+      coq: "coq/Fluid/"
+      python: "python/fluid/"
+      latex: "latex/volume-II-millennium-classical/mpp-01-navier-stokes-classical.tex"
+    cross_review:
+      - YM    # Energy functional analogy
+      - RH    # Spectral theory connection
+
+  - id: BSD
+    name: "BSD Conjecture"
+    full_name: "Birch and Swinnerton-Dyer Conjecture"
+    status: "open"
+    prize: "$1,000,000 USD"
+    organization: "Clay Mathematics Institute"
+    guardian: "agent-BSD"
+    description: |
+      The rank of an elliptic curve E equals the order of vanishing 
+      of L(E,s) at s=1.
+    domains:
+      - "algebraic_geometry"
+      - "number_theory"
+      - "arithmetic_geometry"
+    key_objects:
+      - "Elliptic curves"
+      - "L(E,s) — L-function of elliptic curve"
+      - "Mordell-Weil group"
+      - "Selmer group"
+    paths:
+      lean4: "lean4/BSD/"
+      coq: "coq/BSD/"
+      python: "python/bsd/"
+      latex: "latex/volume-II-millennium-classical/mpp-06-bsd-classical.tex"
+    cross_review:
+      - RH    # L-functions
+      - HODGE # Algebraic cycles
+
+  - id: PVSNP
+    name: "P vs NP"
+    full_name: "P versus NP Problem"
+    status: "open"
+    prize: "$1,000,000 USD"
+    organization: "Clay Mathematics Institute"
+    guardian: "agent-PVSNP"
+    description: |
+      Determine whether every problem whose solution can be quickly 
+      verified can also be quickly solved.
+    domains:
+      - "complexity_theory"
+      - "algorithms"
+      - "logic"
+    key_objects:
+      - "Complexity classes P, NP"
+      - "SAT problem"
+      - "Polynomial reductions"
+      - "Circuit complexity"
+    paths:
+      lean4: "lean4/Complexity/"
+      coq: "coq/Complexity/"
+      python: "python/complexity/"
+      latex: "latex/volume-II-millennium-classical/mpp-04-p-vs-np-classical.tex"
+    cross_review:
+      - RH    # Primality testing
+
+  - id: YM
+    name: "Yang-Mills"
+    full_name: "Yang-Mills Existence and Mass Gap"
+    status: "open"
+    prize: "$1,000,000 USD"
+    organization: "Clay Mathematics Institute"
+    guardian: "agent-YM"
+    description: |
+      Prove that quantum Yang-Mills theory exists and has a mass gap 
+      (positive lower bound on the spectrum).
+    domains:
+      - "quantum_field_theory"
+      - "gauge_theory"
+      - "spectral_theory"
+    key_objects:
+      - "Gauge fields"
+      - "Yang-Mills action"
+      - "Mass gap"
+      - "Glueballs"
+    paths:
+      lean4: "lean4/YangMills/"
+      coq: "coq/YangMills/"
+      python: "python/yangmills/"
+      latex: "latex/volume-II-millennium-classical/mpp-02-yang-mills-gap.tex"
+    cross_review:
+      - NS    # Energy functional
+      - RH    # Spectral analysis
+
+  - id: HODGE
+    name: "Hodge Conjecture"
+    full_name: "The Hodge Conjecture"
+    status: "open"
+    prize: "$1,000,000 USD"
+    organization: "Clay Mathematics Institute"
+    guardian: "agent-HODGE"
+    description: |
+      Every Hodge class on a projective complex manifold is a 
+      rational linear combination of classes of algebraic cycles.
+    domains:
+      - "algebraic_geometry"
+      - "differential_geometry"
+      - "topology"
+    key_objects:
+      - "Hodge decomposition"
+      - "Algebraic cycles"
+      - "Kähler manifolds"
+      - "Cohomology"
+    paths:
+      lean4: "lean4/Hodge/"
+      coq: "coq/Hodge/"
+      python: "python/hodge/"
+      latex: "latex/volume-II-millennium-classical/mpp-05-hodge-classical.tex"
+    cross_review:
+      - BSD   # Algebraic cycles on curves
+      - YM    # Chern classes
+
+  - id: POINCARE
+    name: "Poincaré Conjecture"
+    full_name: "The Poincaré Conjecture"
+    status: "solved"
+    solver: "Grigori Perelman (2002-2003)"
+    prize: "$1,000,000 USD (declined)"
+    organization: "Clay Mathematics Institute"
+    description: |
+      Every simply connected, closed 3-manifold is homeomorphic 
+      to the 3-sphere.
+    domains:
+      - "topology"
+      - "differential_geometry"
+    reference: true  # Solved, used as reference
+
+  # ============================================
+  # Extended Domain Problems (transversal)
+  # ============================================
+
+  - id: GRAVITY
+    name: "Gravity and Horizons"
+    status: "research"
+    guardian: "agent-COSMOLOGY"
+    description: "Einstein equations, black holes, horizon physics"
+    domains:
+      - "general_relativity"
+      - "cosmology"
+    paths:
+      lean4: "lean4/Gravity/"
+      coq: "coq/Gravity/"
+      python: "python/gravity/"
+
+  - id: UNIFIED
+    name: "Universal Variational Framework"
+    status: "research"
+    guardian: "agent-UNIVERSAL"
+    description: "Master action, universal operator, spectral correspondence"
+    domains:
+      - "mathematical_physics"
+      - "spectral_theory"
+    paths:
+      lean4: "lean4/Unified/"
+      python: "python/unified/"
+
+  - id: SBFE
+    name: "Symbolic Balance Field Equation"
+    status: "research"
+    guardian: "agent-SBFE"
+    description: "I = 0/0 operators, symbolic collapse, balance equations"
+    domains:
+      - "symbolic_mathematics"
+      - "0/0_framework"
+    cross_review:
+      - RH
+      - NS
+      - YM
+      - BSD

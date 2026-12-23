@@ -1,0 +1,81 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/axiomatic-millenium",
+ "branch": "atk/universal-terminal-composition-20261001",
+ "branch_state": "parada",
+ "head_commit": "6af1d356e832d554ac258b3a16e60d5eaaf69fb9",
+ "head_commit_date": "2026-10-01T01:38:22+02:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "6af1d356e832d554ac258b3a16e60d5eaaf69fb9",
+   "date": "2026-10-01T01:38:22+02:00",
+   "subject": "wire universal terminal composition into root library"
+  },
+  {
+   "commit": "7592a7263b9e93c9da9db8f946fd59826587277d",
+   "date": "2026-10-01T01:38:11+02:00",
+   "subject": "formalize fail-closed universal seven-lane terminal composition"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-05T15:19:16+00:00",
+  "lean": [
+   "leanprover/lean4:v4.24.0"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "AxiomaticMillenium.TerminalLane.closes_of_inhabited",
+   "file": "AxiomaticMillenium/UniversalTerminalComposition.lean",
+   "line": 17,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ (L : AxiomaticMillenium.TerminalLane), Nonempty L.Producer → L.Target"
+  },
+  {
+   "name": "AxiomaticMillenium.external_certificate_requires_all",
+   "file": "AxiomaticMillenium/UniversalTerminalComposition.lean",
+   "line": 104,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ {S : AxiomaticMillenium.SevenTerminalSystem},   AxiomaticMillenium.ExternalCertificate S → AxiomaticMillenium.SevenTerminalInhabitants S"
+  },
+  {
+   "name": "AxiomaticMillenium.falsification_is_route_local",
+   "file": "AxiomaticMillenium/UniversalTerminalComposition.lean",
+   "line": 114,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ {S : Prop}, AxiomaticMillenium.FalsifiedFormulation S → ¬S"
+  },
+  {
+   "name": "AxiomaticMillenium.universal_terminal_composition",
+   "file": "AxiomaticMillenium/UniversalTerminalComposition.lean",
+   "line": 64,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "∀ (S : AxiomaticMillenium.SevenTerminalSystem), AxiomaticMillenium.SevenTerminalInhabitants S → S.FinalRoot"
+  }
+ ],
+ "closed": 4,
+ "files_sha256": {
+  "AxiomaticMillenium/Closure.lean": "5a8a68fe6ca1dbcabd2afa5178e48925cf014cb81b62d4c601688d2e4b3ce24b",
+  "AxiomaticMillenium/Identification.lean": "dbca976afa5214d230da737ee502925bbff93b82aeecd53c576c8afe79403350",
+  "AxiomaticMillenium/Pattern.lean": "6deb6c7da9709cbebfdff922e6555fb26dcab34da4b62c208d7ced32264c9b22",
+  "AxiomaticMillenium/PositiveClosureChain.lean": "7dbda7d0d0b88c0fdfb5983a9cf2cbded166990c9e69abd239c53b369b724e4f",
+  "AxiomaticMillenium/RNCBChain.lean": "8302b2f3a9b93eec7563958338a3ac6dc6e50f2b6a835c741e79bfbe24f06c5c",
+  "AxiomaticMillenium/TaxonomyBoundary.lean": "5235a94a21003f1c00c6d8eb8ced6bd4508bfbaf1486138016c9f79dc83d86b8",
+  "AxiomaticMillenium/UniversalTerminalComposition.lean": "7037afc930eeb88d20a14076a21aab9cf247ee5e57d04dcbbf20e80bf973f7c6",
+  "AxiomaticMillenium/ZPIChain.lean": "2d413f6d0ebd0e78450b312bc780a35d6c432842b3c05ee490cee6abfde3797a",
+  "lakefile.toml": "af890aeeed4cae565a20cdd6e213ac2a78315521ea4e1aa09e37074aad06baef",
+  "lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+ },
+ "published_at": "2026-11-05T17:42:59Z",
+ "certificate_sha256": "d0a9268ed5c0f02045f5c639b921f283db96bec462f57c9daaaf6484718dcfa6"
+}

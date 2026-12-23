@@ -1,0 +1,178 @@
+name: certificate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  final-core:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@50fcf42d2e460296f1a34b402e990d1b24f8b596
+        with:
+          build: false
+          test: false
+          lint: false
+      - name: G0 pinned manifest check
+        shell: bash
+        run: |
+          set -euo pipefail
+          set -x
+          ls -la
+          test -f lake-manifest.json || { echo "FAIL: lake-manifest.json missing"; ls -la .lake/ 2>&1 || true; exit 1; }
+          echo "== lake-manifest.json found =="
+          cat lake-manifest.json
+          echo "== pinned revs in manifest =="
+          grep -o '"rev": "[^"]*"' lake-manifest.json || true
+          echo "== declared mathlib pin in lakefile.toml =="
+          grep -A4 '^\[\[require\]\]' lakefile.toml
+          grep -q 'name = "mathlib"' lakefile.toml || { echo "FAIL: mathlib requirement missing"; exit 1; }
+          grep -q 'rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"' lakefile.toml || {
+            echo "FAIL: expected Mathlib input rev not declared"
+            exit 1
+          }
+          python3 -c 'import json; m=json.load(open("lake-manifest.json")); pkgs=m.get("packages", []); assert pkgs, "FAIL: committed lake-manifest.json is unresolved (packages is empty)"; mathlib=[p for p in pkgs if p.get("name")=="mathlib"]; assert mathlib, "FAIL: resolved manifest has no mathlib package entry"; rev=mathlib[0].get("rev"); expected="c44e0c8ee63ca166450922a373c7409c5d26b00b"; assert rev == expected, f"FAIL: resolved mathlib rev {rev!r} != {expected}"; print("PASS: manifest resolves mathlib at", rev)'
+          lake env lean --version
+      - name: G1 compile compatible spectral infrastructure
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat >/tmp/MathlibSpectralProbe.lean <<'EOF'
+          import Mathlib.Analysis.InnerProductSpace.Spectrum
+          import Mathlib.Analysis.CStarAlgebra.Spectrum
+          #check LinearMap.IsSymmetric.conj_eigenvalue_eq_self
+          #check LinearMap.IsSymmetric.orthogonalFamily_eigenspaces
+          EOF
+          lake env lean /tmp/MathlibSpectralProbe.lean
+      - name: G2 fail-closed hygiene
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -R -n -E '\b(sorry|admit)\b' lean MCore --include='*.lean'; then exit 1; fi
+          if grep -R -n -E '^[[:space:]]*(axiom|constant|constants)[[:space:]]' lean MCore --include='*.lean'; then exit 1; fi
+      - name: G3 preserve frozen K30 boundary
+        run: lake build MCore.K29 MCore.K30
+      - name: G4 compressed spectral core
+        run: lake build MCore.FinalCore MCore.SpectralCore
+      - name: G5 axiom closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat >/tmp/CoreAxioms.lean <<'EOF'
+          import MCore.SpectralCore
+          #print axioms MCore.final_frontier_blocks_close_k20
+          #print axioms MCore.final_spectral_realization_implies_mass_gap
+          #print axioms MCore.final_core_closes_conditional_chain
+          #print axioms MCore.final_core_target_still_open
+          #print axioms MCore.final_core_no_promotion
+          #print axioms MCore.decay_implies_exclusion
+          EOF
+          lake env lean /tmp/CoreAxioms.lean | tee /tmp/core-axioms.log
+          test "$(grep -c 'does not depend on any axioms' /tmp/core-axioms.log || true)" -eq 6
+      - name: G6 endpoint and analytic-frontier firewall
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat >/tmp/CoreChecks.lean <<'EOF'
+          import MCore.SpectralCore
+          open MCore
+          example : ¬ Nonempty (ProofCertificate k6_dependency.target) := final_core_no_promotion
+          example : k6_dependency.target.status = .openBridge := final_core_target_still_open
+          example {M : SpectralDecayModel}
+              (T : DecayToSpectralExclusion M)
+              (m : M.Rate) (psi : M.State)
+              (hm : M.positiveRate m)
+              (hp : M.physical psi)
+              (ho : M.orthogonalToVacuum psi)
+              (hd : M.matrixElementDecay m psi) :
+              M.excludesBelow m psi := decay_implies_exclusion T m psi hm hp ho hd
+          EOF
+          lake env lean /tmp/CoreChecks.lean
+          grep -q 'def SpectralAnalyticOpenBridge' lean/MCore/SpectralCore.lean
+          if grep -R -n -E 'def SpectralAnalyticOpenBridge.*:= *True' lean/MCore/SpectralCore.lean; then exit 1; fi
+      - name: G7 targeted reproducibility
+        shell: bash
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          # Do not run the umbrella target or lake clean in normal certification.
+          # Every scientific endpoint is compiled explicitly; Lake reuses the pinned cache.
+          lake build MCore.K29 MCore.K30 MCore.FinalCore MCore.SpectralCore MCore.PhysicalGapScaling
+          lake build MCore.YangMills.A1.RegulatedConstruction MCore.YangMills.A1.UniformityFirewalls MCore.YangMills.A1.Hardening MCore.YangMills.A1.PositiveControl MCore.YangMills.A1.FrontierDecomposition
+          echo "TARGETED_REPRODUCTION=PASS"
+
+      - name: G6b axiom-gate negative controls
+        shell: bash
+        env:
+          G6B_ALLOWED_AXIOMS: ''
+        run: |
+          set -euo pipefail
+          test_gate() {
+            local input="$1"
+            local expected="$2"
+            printf '%s\n' "$input" >/tmp/axiom-test.log
+            set +e
+            EXPECTED_THEOREM_COUNT=1 bash scripts/axiom-gate-G6b.sh /tmp/axiom-test.log /tmp/footprint.txt
+            local code=$?
+            set -e
+            if [ "$expected" = "RED" ] && [ "$code" -eq 0 ]; then
+              echo "NEGATIVE_CONTROL_FAIL expected RED: $input"
+              exit 1
+            fi
+            if [ "$expected" = "GREEN" ] && [ "$code" -ne 0 ]; then
+              echo "NEGATIVE_CONTROL_FAIL expected GREEN: $input"
+              exit 1
+            fi
+          }
+          test_gate "'foo' depends on axioms: [Classical.choice]" RED
+          test_gate "'foo' depends on axioms: [propext, Quot.sound]" RED
+          test_gate "'foo' depends on axioms: [propext, Classical.choice, Quot.sound]" RED
+          test_gate "'foo' does not depend on any axioms" GREEN
+          test_gate "'foo' depends on axioms: [sorryAx]" RED
+          echo "G6B_NEGATIVE_CONTROLS=PASS"
+
+      - name: G6b physical scaling adversarial audit
+        shell: bash
+        env:
+          G6B_ALLOWED_AXIOMS: 'propext,Classical.choice,Quot.sound'
+          EXPECTED_THEOREM_COUNT: '3'
+        run: |
+          set -euo pipefail
+          lake build MCore.PhysicalGapScaling
+          cat >/tmp/PhysicalGapChecks.lean <<'EOF'
+          import MCore.PhysicalGapScaling
+          #print axioms MCore.physical_mass_bound_iterates
+          #print axioms MCore.finite_volume_gap_not_uniform
+          #print axioms MCore.positive_cutoff_gap_not_physical_uniform
+          EOF
+          lake env lean /tmp/PhysicalGapChecks.lean 2>&1 | tee /tmp/physical-gap-axioms.log
+          bash scripts/axiom-gate-G6b.sh /tmp/physical-gap-axioms.log /tmp/g6b-footprint.txt
+
+      - name: G6b positive-control axiom audit
+        shell: bash
+        env:
+          G6B_ALLOWED_AXIOMS: 'propext,Classical.choice,Quot.sound'
+          EXPECTED_THEOREM_COUNT: '1'
+        run: |
+          set -euo pipefail
+          lake build MCore.YangMills.A1.PositiveControl
+          cat >/tmp/PositiveControlChecks.lean <<'EOF'
+          import MCore.YangMills.A1.PositiveControl
+          #print axioms MCore.YangMills.A1.toy_a1_scientific_witness
+          EOF
+          lake env lean /tmp/PositiveControlChecks.lean 2>&1 | tee /tmp/positive-control-axioms.log
+          bash scripts/axiom-gate-G6b.sh /tmp/positive-control-axioms.log /tmp/g6b-positive-control-footprint.txt
+
+      - name: Upload G6b axiom evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: g6b-axiom-evidence-${{ github.run_id }}
+          path: |
+            /tmp/physical-gap-axioms.log
+            /tmp/g6b-footprint.txt
+            /tmp/positive-control-axioms.log
+            /tmp/g6b-positive-control-footprint.txt
+          if-no-files-found: warn
+

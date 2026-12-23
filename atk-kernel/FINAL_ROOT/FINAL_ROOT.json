@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "source_snapshot": "6408f702bb7c0334ea212d226c37cec205dad963",
+  "root": "ATK.FinalRootSpec.FINAL_ROOT",
+  "state": "OPEN",
+  "lanes": [
+    {
+      "id": "RH",
+      "target": "RiemannHypothesis",
+      "gap": "DN → 0; uniform logarithmic bound is sufficient",
+      "module": "ATK.QuantitativeClosure",
+      "state": "OPEN",
+      "terminal_certified": false
+    },
+    {
+      "id": "Beal",
+      "target": "ATK.Conditional.Beal.BealConjecture",
+      "gap": "primitive descent exclusion",
+      "module": "ATK.TerminalWitnesses",
+      "state": "OPEN",
+      "terminal_certified": false
+    },
+    {
+      "id": "NS",
+      "target": "ATK.ClosedMathReal.NSReal",
+      "gap": "global enstrophy bound",
+      "module": "ATK.NSCriterio",
+      "state": "OPEN",
+      "terminal_certified": false
+    },
+    {
+      "id": "PNP",
+      "target": "ATK.LigacaoPNP.PneNP",
+      "gap": "SAT not in P",
+      "module": "ATK.CookLevinNP",
+      "state": "OPEN",
+      "terminal_certified": false
+    },
+    {
+      "id": "BSD",
+      "target": "ATK.BSDRefinada.ClayBSDCompleto",
+      "gap": "rank and refined formula",
+      "module": "ATK.MordellWeilGeral",
+      "state": "OPEN",
+      "terminal_certified": false
+    },
+    {
+      "id": "Hodge",
+      "target": "ATK.Conditional.Hodge.HodgeConjecture H",
+      "gap": "cycle representation and model fidelity",
+      "module": "ATK.ClosedMathReal",
+      "state": "OPEN",
+      "terminal_certified": false
+    },
+    {
+      "id": "YM",
+      "target": "ATK.Conditional.YangMills.ClayYM Y",
+      "gap": "existence, mass gap and model fidelity",
+      "module": "ATK.ClosedMathReal",
+      "state": "OPEN",
+      "terminal_certified": false
+    }
+  ],
+  "policy": {
+    "no_circularity": true,
+    "no_artificial_witness": true,
+    "kernel_evidence_required": true
+  },
+  "edges": [
+    {
+      "from": "ATK.QuantitativeClosure",
+      "to": "RH",
+      "kind": "conditional_support"
+    },
+    {
+      "from": "ATK.TerminalWitnesses",
+      "to": "Beal",
+      "kind": "conditional_support"
+    },
+    {
+      "from": "ATK.NSCriterio",
+      "to": "NS",
+      "kind": "conditional_support"
+    },
+    {
+      "from": "ATK.CookLevinNP",
+      "to": "PNP",
+      "kind": "conditional_support"
+    },
+    {
+      "from": "ATK.MordellWeilGeral",
+      "to": "BSD",
+      "kind": "conditional_support"
+    },
+    {
+      "from": "ATK.ClosedMathReal",
+      "to": "Hodge",
+      "kind": "conditional_support"
+    },
+    {
+      "from": "ATK.ClosedMathReal",
+      "to": "YM",
+      "kind": "conditional_support"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "atk.anti-circular-open-math.v1",
+  "status": "BUILD_PENDING",
+  "closure_policy": "FAIL_CLOSED",
+  "branch": "atk/anti-circular-open-math-cert",
+  "lean_commit": "0e99a8591f893720d7e1b11a077c3c648266756c",
+  "open_math_closes_only_if": [
+    "all 7 bridgeProof fields are inhabited by real proofs",
+    "aggregate is proved without Endpoint as an assumption",
+    "universalEndpointLaw is proved from Signature",
+    "dependency ledger has a WellFounded proof",
+    "kernel audit reports no sorryAx and no non-foundational axioms in the closure theorem"
+  ],
+  "bridges": [
+    "P_VS_NP",
+    "RIEMANN",
+    "YANG_MILLS",
+    "NAVIER_STOKES",
+    "BSD",
+    "HODGE",
+    "BEAL"
+  ],
+  "positive_chain": "7 bridge proofs -> Signature -> UniversalEndpointLaw -> Endpoint",
+  "forbidden_chain": "Endpoint -> any bridge -> ... -> Endpoint",
+  "claim_scope": "certificate architecture only until kernel-audited bridge inhabitants are supplied",
+  "final_root": null,
+  "final_proof": false
+}

@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ShantiDraconis/Oral-substrate-br/schemas/micro_unit.schema.json",
+  "title": "Micro-Unit Schema",
+  "description": "Schema para micro-unidades pragmáticas (IÔ, SH, KA, etc.)",
+  "type": "object",
+  "required": ["unit_id", "surface_forms", "function_hypotheses"],
+  "properties": {
+    "unit_id": {
+      "type": "string",
+      "description": "Identificador único da micro-unidade",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "description": "Nome da micro-unidade"
+    },
+    "surface_forms": {
+      "type": "array",
+      "description": "Formas de superfície (ortográficas)",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "phonetic_forms": {
+      "type": "array",
+      "description": "Formas fonéticas (IPA)",
+      "items": {
+        "type": "string"
+      }
+    },
+    "function_hypotheses": {
+      "type": "array",
+      "description": "Hipóteses de função pragmática",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["function", "evidence"],
+        "properties": {
+          "function": {
+            "type": "string",
+            "description": "Função pragmática hipotética",
+            "enum": [
+              "focus_marker",
+              "closure",
+              "validator",
+              "interrogative",
+              "negative",
+              "tally",
+              "emphasis",
+              "indeterminacy",
+              "confirmation",
+              "attention"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "description": "Evidência que sustenta a hipótese"
+          },
+          "evidence_level": {
+            "type": "string",
+            "enum": ["A", "B", "C", "D"]
+          },
+          "examples": {
+            "type": "array",
+            "description": "Exemplos de uso",
+            "items": {
+              "type": "object",
+              "properties": {
+                "language": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "gloss": {
+                  "type": "string"
+                },
+                "translation": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "occurrence_links": {
+      "type": "array",
+      "description": "Links para ocorrências nos corpora",
+      "items": {
+        "type": "object",
+        "properties": {
+          "corpus": {
+            "type": "string"
+          },
+          "frequency": {
+            "type": "number",
+            "minimum": 0
+          },
+          "contexts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "cross_linguistic": {
+      "type": "object",
+      "description": "Comparação inter-linguística",
+      "properties": {
+        "tupi": {
+          "type": "object",
+          "properties": {
+            "present": {
+              "type": "boolean"
+            },
+            "variants": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "yoruba": {
+          "type": "object",
+          "properties": {
+            "present": {
+              "type": "boolean"
+            },
+            "variants": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "north_america": {
+          "type": "object",
+          "properties": {
+            "families": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "family": {
+                    "type": "string"
+                  },
+                  "present": {
+                    "type": "boolean"
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

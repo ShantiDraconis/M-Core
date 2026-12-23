@@ -1,0 +1,131 @@
+# Registro de Participantes em Workshops
+
+# Sistema de gerenciamento de registros e participação em workshops
+
+registrations:
+  # Template para registro de participante
+  # - registration_id: REG-001
+  #   workshop_id: WS-001
+  #   participant:
+  #     name: "Nome do Participante"
+  #     email: "email@domain.com"
+  #     affiliation: "Instituição"
+  #     orcid: "XXXX-XXXX-XXXX-XXXX"  # Opcional
+  #     researcher_id: RES-XXX  # Se já no sistema
+  #   
+  #   registration_date: "2026-02-15"
+  #   status: registered|confirmed|attended|cancelled|no_show
+  #   
+  #   background:
+  #     experience_with_proof_assistants:
+  #       - Lean 4: beginner|intermediate|advanced|expert
+  #       - Coq: beginner|intermediate|advanced|expert
+  #     research_areas:
+  #       - "Área 1"
+  #       - "Área 2"
+  #     collaboration_interest: true|false
+  #     specific_interests:
+  #       - "Interesse específico 1"
+  #   
+  #   attendance:
+  #     joined: true|false
+  #     join_time: "2026-03-15T18:05:00Z"
+  #     leave_time: "2026-03-15T20:00:00Z"
+  #     duration_minutes: 115
+  #   
+  #   feedback:
+  #     rating: 5  # 1-5
+  #     would_recommend: true
+  #     most_liked: "Demonstração prática em Lean 4"
+  #     improvements: "Mais tempo para Q&A"
+  #     collaboration_followup: true
+  #     comments: "Workshop excelente, aprendi muito!"
+  #   
+  #   follow_up:
+  #     invited_to_project: false
+  #     joined_discord: false
+  #     became_collaborator: false
+  #     notes: ""
+
+# Estatísticas por Workshop
+workshop_stats:
+  WS-001:
+    total_registrations: 0
+    confirmed: 0
+    attended: 0
+    no_shows: 0
+    cancellations: 0
+    attendance_rate: 0.0
+    average_rating: 0.0
+    would_recommend_rate: 0.0
+    new_collaborators: 0
+
+# Listas de Espera
+waitlists:
+  # - workshop_id: WS-001
+  #   waitlist:
+  #     - name: "Nome"
+  #       email: "email@domain.com"
+  #       added_date: "2026-02-20"
+  #       position: 1
+  #       notified: false
+
+# Follow-up Automático
+followup_sequences:
+  post_registration:
+    - delay_days: 0
+      action: "send_confirmation_email"
+      template: "registration_confirmation"
+    
+    - delay_days: -2  # 2 dias antes do evento
+      action: "send_reminder_email"
+      template: "workshop_reminder"
+    
+    - delay_days: -1  # 1 dia antes
+      action: "send_pre_materials"
+      template: "pre_workshop_materials"
+  
+  post_workshop:
+    - delay_days: 0
+      action: "send_thank_you_email"
+      template: "thank_you_and_feedback"
+    
+    - delay_days: 1
+      action: "send_recording_and_resources"
+      template: "post_workshop_resources"
+    
+    - delay_days: 7
+      action: "collaboration_invitation"
+      template: "invitation_to_collaborate"
+      condition: "feedback.collaboration_followup == true"
+
+# Métricas Gerais
+global_statistics:
+  total_registrations_all_workshops: 0
+  total_attendees_all_workshops: 0
+  total_no_shows: 0
+  average_attendance_rate: 0.0
+  average_workshop_rating: 0.0
+  
+  conversion_to_collaborators: 0  # Número de participantes que se tornaram colaboradores
+  conversion_rate: 0.0
+  
+  by_affiliation_type:
+    university: 0
+    company: 0
+    independent: 0
+    student: 0
+    other: 0
+  
+  geographic_distribution: {}
+  
+  last_updated: "2026-02-05"
+
+# Certificados (Futuro)
+certificates:
+  enabled: false
+  template: "templates/certificate_template.pdf"
+  criteria:
+    attendance_required: true
+    minimum_attendance_percent: 80
+    feedback_required: false

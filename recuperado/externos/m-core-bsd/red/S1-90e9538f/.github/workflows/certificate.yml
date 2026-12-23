@@ -1,0 +1,48 @@
+name: certificate
+on: [push, pull_request]
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: G0 fail-closed source hygiene
+        run: |
+          set -euo pipefail
+          if grep -R -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          if grep -R -n -E '^[[:space:]]*(@\[[^]]*\][[:space:]]*)?(axiom|constant|constants)[[:space:]]' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+      - {name: Preserve K3, run: 'lake build MCore.K3 && lake build MCore.Frontier.K3Gaps && lake build MCore.AttackDAG.K3AlgebraAttacks'}
+      - {name: Preserve K4-K5, run: 'lake build MCore.K4 && lake build MCore.K5'}
+      - {name: Build K6 dependency kernel, run: 'lake build MCore.K6'}
+      - name: K6 semantic axiom closure
+        run: |
+          printf 'import MCore.K6\n#print axioms MCore.k6_source_open\n#print axioms MCore.k6_target_open\n#print axioms MCore.k6_target_not_certified\n' > K6AxiomAudit.lean
+          lake env lean K6AxiomAudit.lean 2>&1 | tee K6AxiomAudit.log
+          grep -F "'MCore.k6_source_open' does not depend on any axioms" K6AxiomAudit.log
+          grep -F "'MCore.k6_target_open' does not depend on any axioms" K6AxiomAudit.log
+          grep -F "'MCore.k6_target_not_certified' does not depend on any axioms" K6AxiomAudit.log
+      - name: Negative K6 firewall regression
+        run: |
+          printf 'import MCore.K6\nopen MCore\nexample : ¬ Nonempty (ProofCertificate k6_dependency.target) := k6_target_not_certified\n' > NegativeK6.lean
+          lake env lean NegativeK6.lean
+      - name: B6 S1 build and semantic closure
+        run: |
+          lake build MCore.B6.Decomposition MCore.B6.Normalization MCore.B6.Status
+          printf 'import MCore.B6.Status\n#print axioms MCore.B6.rankTwo_typed\n#print axioms MCore.B6.analyticLeading_def\n#print axioms MCore.B6.bridgeComposition_is_conditional\n#print axioms MCore.B6.b6_remains_open\n#print axioms MCore.B6.b63_remains_open_math\n#print axioms MCore.B6.b64_remains_open_math\n#print axioms MCore.B6.b65_is_only_conditional\n' > B6S1AxiomAudit.lean
+          lake env lean B6S1AxiomAudit.lean 2>&1 | tee B6S1AxiomAudit.log
+          for n in rankTwo_typed analyticLeading_def bridgeComposition_is_conditional b6_remains_open b63_remains_open_math b64_remains_open_math b65_is_only_conditional; do grep -F "'MCore.B6.$n' does not depend on any axioms" B6S1AxiomAudit.log; done
+      - name: Negative B6 non-promotion firewall
+        run: |
+          printf 'import MCore.B6.Status\nopen MCore.B6\nexample : s1Status.b6 = ScientificStatus.openBridge := b6_remains_open\nexample : s1Status.b63 = ScientificStatus.openMath := b63_remains_open_math\nexample : s1Status.b64 = ScientificStatus.openMath := b64_remains_open_math\nexample : s1Status.b65 = ScientificStatus.conditional := b65_is_only_conditional\n' > NegativeB6.lean
+          lake env lean NegativeB6.lean
+      - name: G8 predictor remains non-promoting
+        run: |
+          python3 m_core/algebra_audit.py --target MCore.K6 --output k6_g8.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('k6_g8.json'))
+          assert d['automatic_promotion'] is False
+          assert all(x['certNode_status']=='openBridge' for x in d['predicted_gaps'])
+          assert all(x['formal_proof'] is False for x in d['predicted_gaps'])
+          PY
+      - {name: Clean reproduction, run: 'lake clean && lake build MCore.K6 && lake build MCore.B6.Status && lake build MCore'}

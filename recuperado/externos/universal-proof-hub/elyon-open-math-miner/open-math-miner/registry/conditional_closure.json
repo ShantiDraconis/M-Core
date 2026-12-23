@@ -1,0 +1,27 @@
+{
+  "schema": "elyon.open-math.conditional-closure.v1",
+  "rule": "All branch mathematics may be CLOSED_CONDITIONAL when its branch laws are inhabited. No unconditional open-problem claim is promoted.",
+  "pnp": {
+    "equal_branch": {
+      "state": "CLOSED_CONDITIONAL",
+      "requires": [
+        "satSolverExists",
+        "satSolverSound",
+        "satSolverComplete",
+        "polynomialBound"
+      ]
+    },
+    "separate_branch": {
+      "state": "CLOSED_CONDITIONAL",
+      "requires": [
+        "universalObstructionExists",
+        "obstructionSound",
+        "polynomialFailure"
+      ]
+    },
+    "branch_exclusivity": "GREEN",
+    "branch_exhaustiveness": "GREEN",
+    "realized_state": "OPEN_MATH",
+    "final_root": "BLOCKED_BY_REALIZED_STATE"
+  }
+}

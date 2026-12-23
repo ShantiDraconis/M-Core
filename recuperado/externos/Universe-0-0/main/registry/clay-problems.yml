@@ -1,0 +1,485 @@
+# Clay Mathematics Institute Problems Registry
+# Structured data for Millennium Problems with Universe-00 framework
+#
+# Version: 1.0.0
+# Last Updated: 2025-12-18
+
+---
+millennium_problems:
+  # ============================================
+  # RIEMANN HYPOTHESIS
+  # ============================================
+  - id: RH
+    name: "Riemann Hypothesis"
+    category: "millennium"
+    status: "open"
+    priority: "high"
+    
+    clay:
+      official_statement: "Prove or disprove that all non-trivial zeros of the Riemann zeta function have real part equal to 1/2"
+      prize: "$1,000,000 USD"
+      url: "https://www.claymath.org/millennium-problems/riemann-hypothesis"
+    
+    quadruple:
+      C: "Analytic functions (ζ, ξ, L-functions)"
+      D: "Prime distribution (π(x), prime gaps)"
+      π: "Explicit formula connecting zeros to primes"
+      R: "Zeros off the critical line Re(s) = 1/2"
+    
+    residue:
+      definition: "R_RH = {s ∈ ℂ : ζ(s) = 0, 0 < Re(s) < 1, Re(s) ≠ 1/2}"
+      type: "spectral anomaly"
+      measure: "μ(R_RH) = |R_RH| (cardinality)"
+      range: "{0, 1, 2, ..., ℵ_0}"
+    
+    bridge_theorem:
+      statement: "RH true ⟺ R_RH = ∅"
+      status: "trivial (by definition)"
+      completeness: "partial"
+    
+    universe_00:
+      I_formulation: "I_RH(ρ) = |Re(ρ) - 1/2| / (1/2)"
+      classes:
+        C_crit: "Re(ρ) = 1/2 (on critical line)"
+        C_anom: "0 < |Re(ρ) - 1/2| < 1/2"
+        C_coll: "Re(ρ) = 0 or 1 (boundary)"
+      functional: "Φ_RH(ρ) = spectral energy"
+      conjecture: "Φ_RH minimized at Re(ρ) = 1/2"
+    
+    checklist:
+      item_1_residue: "complete"
+      item_2_measure: "complete"
+      item_3_bridge: "partial"
+      item_4_proof: "missing"
+      item_5_writing: "missing"
+      overall: "60%"
+    
+    next_steps:
+      - "Formalize Φ_RH functional rigorously"
+      - "Prove Φ_RH minimization property"
+      - "Complete Lean4 formalization"
+      - "Write technical paper"
+      - "Submit to number theory journal"
+    
+    files:
+      specification: "docs/clay/problems/RH-residue-specification.md"
+      article: "articles/millennium-riemann-I/"
+      lean: "provers/lean/millennium/Riemann/"
+      coq: "provers/coq/millennium/Riemann/"
+      application: "universe-00/applications/millennium/riemann/"
+    
+    agents:
+      primary: "agent-RH"
+      cross_reviewers:
+        - "agent-BSD"
+        - "agent-COMPLEXITY"
+        - "agent-YM"
+        - "agent-MUSIC"
+
+  # ============================================
+  # P VS NP
+  # ============================================
+  - id: PVSNP
+    name: "P versus NP"
+    category: "millennium"
+    status: "open"
+    priority: "low"
+    
+    clay:
+      official_statement: "Prove or disprove that P = NP"
+      prize: "$1,000,000 USD"
+      url: "https://www.claymath.org/millennium-problems/p-vs-np-problem"
+    
+    quadruple:
+      C: "Exponential search spaces"
+      D: "Polynomial-time certificates"
+      π: "Compression via certification"
+      R: "Hard instances of NP-complete problems"
+    
+    residue:
+      definition: "R_PNP = NP \\ P (if P ≠ NP) or ∅ (if P = NP)"
+      type: "computational gap"
+      measure: "μ(R_PNP) ∈ {0, 1} (existence)"
+      range: "{0, 1}"
+    
+    bridge_theorem:
+      statement: "P ≠ NP ⟺ R_PNP ≠ ∅"
+      status: "trivial (by definition)"
+      completeness: "partial"
+    
+    universe_00:
+      I_formulation: "I_PNP = computational indeterminacy"
+      classes:
+        C_crit: "P (polynomial time)"
+        C_anom: "Intermediate classes"
+        C_coll: "NP-complete (likely exponential)"
+      functional: "Δ_comp = computational distance"
+      conjecture: "Symbolic compression cannot be inverted"
+    
+    checklist:
+      item_1_residue: "complete"
+      item_2_measure: "complete"
+      item_3_bridge: "partial"
+      item_4_proof: "missing"
+      item_5_writing: "missing"
+      overall: "50%"
+    
+    recommendation: "DO NOT attempt to solve directly. Use as framework example only."
+    
+    next_steps:
+      - "Formalize I-framework for complexity"
+      - "Use as motivating example for residue theory"
+      - "Focus on other problems (RH, NS)"
+    
+    files:
+      specification: "docs/clay/problems/PVSNP-residue-specification.md"
+      article: "articles/millennium-p-vs-np-I/"
+      lean: "provers/lean/millennium/PvsNP/"
+      application: "universe-00/applications/millennium/p-vs-np/"
+    
+    agents:
+      primary: "agent-PVSNP"
+      cross_reviewers:
+        - "agent-COMPLEXITY"
+        - "agent-RH"
+
+  # ============================================
+  # NAVIER-STOKES
+  # ============================================
+  - id: NS
+    name: "Navier-Stokes Existence and Smoothness"
+    category: "millennium"
+    status: "open"
+    priority: "high"
+    
+    clay:
+      official_statement: "Prove global regularity or give counter-example for 3D Navier-Stokes equations"
+      prize: "$1,000,000 USD"
+      url: "https://www.claymath.org/millennium-problems/navier-stokes-equation"
+    
+    quadruple:
+      C: "Smooth velocity fields u ∈ C^∞"
+      D: "Energy at scales, discrete vortices"
+      π: "Energy cascade projection"
+      R: "Blow-up points (x₀, t₀)"
+    
+    residue:
+      definition: "R_NS = {(x,t) : lim |∇u(x,t)| = ∞}"
+      type: "geometric singularity"
+      measure: "μ(R_NS) ∈ {0, 1}, T_blow if exists"
+      range: "{0} or [T_blow, ∞)"
+    
+    bridge_theorem:
+      statement: "Global regularity ⟺ R_NS = ∅"
+      status: "standard, BKM criterion exists"
+      completeness: "moderate"
+    
+    universe_00:
+      I_formulation: "I_NS = local indeterminacy"
+      classes:
+        C_crit: "Smooth flow"
+        C_anom: "Near-singular behavior"
+        C_coll: "Singularity formed"
+      functional: "Φ_NS = ∫|∇u|² + λ|u·∇u|² dx dt"
+      conjecture: "Φ_NS bounded ⟹ global regularity"
+      sbfe_connection: "Field balance controls singularities"
+    
+    checklist:
+      item_1_residue: "complete"
+      item_2_measure: "complete"
+      item_3_bridge: "partial"
+      item_4_proof: "missing"
+      item_5_writing: "missing"
+      overall: "55%"
+    
+    advantages:
+      - "SBFE directly applicable (field equation)"
+      - "Φ_NS functional is novel"
+      - "Turbulent cascade = collapse process"
+      - "Physics connection is natural"
+    
+    next_steps:
+      - "Formalize Φ_NS functional"
+      - "Numerical experiments for blow-up search"
+      - "Connect to vortex stretching rigorously"
+      - "Write paper combining classical + symbolic"
+    
+    files:
+      specification: "docs/clay/problems/NS-residue-specification.md"
+      article: "articles/millennium-navier-stokes-I/"
+      lean: "provers/lean/millennium/NavierStokes/"
+      application: "universe-00/applications/millennium/navier-stokes/"
+    
+    agents:
+      primary: "agent-NS"
+      cross_reviewers:
+        - "agent-YM"
+        - "agent-GEOMETRY"
+        - "agent-SBFE"
+
+  # ============================================
+  # YANG-MILLS MASS GAP
+  # ============================================
+  - id: YM
+    name: "Yang-Mills Existence and Mass Gap"
+    category: "millennium"
+    status: "open"
+    priority: "medium"
+    
+    clay:
+      official_statement: "Prove existence of Yang-Mills theory and mass gap"
+      prize: "$1,000,000 USD"
+      url: "https://www.claymath.org/millennium-problems/yang-mills-and-mass-gap"
+    
+    quadruple:
+      C: "Continuous gauge fields"
+      D: "Discrete quantum spectrum"
+      π: "Quantization map"
+      R: "Modes violating mass gap"
+    
+    residue:
+      definition: "R_YM = {λ : λ in spectrum, λ < m₀}"
+      type: "spectral gap violation"
+      measure: "μ(R_YM) = measure of low-energy modes"
+      range: "[0, ∞)"
+    
+    bridge_theorem:
+      statement: "Mass gap exists ⟺ R_YM = ∅"
+      status: "needs formalization"
+      completeness: "low"
+    
+    universe_00:
+      I_formulation: "I_YM = gauge field indeterminacy"
+      functional: "Related to Φ_NS via field theory"
+      sbfe_connection: "Gauge balance → mass gap"
+    
+    checklist:
+      item_1_residue: "partial"
+      item_2_measure: "partial"
+      item_3_bridge: "missing"
+      item_4_proof: "missing"
+      item_5_writing: "missing"
+      overall: "30%"
+    
+    next_steps:
+      - "Define R_YM precisely using QFT formalism"
+      - "Study gauge theory in Universe-00 context"
+      - "Connect to NS (field analogies)"
+    
+    files:
+      specification: "docs/clay/problems/YM-residue-specification.md"
+      article: "articles/millennium-bsd-hodge-yangmills-I/"
+      lean: "provers/lean/millennium/YangMills/"
+      application: "universe-00/applications/millennium/yang-mills/"
+    
+    agents:
+      primary: "agent-YM"
+      cross_reviewers:
+        - "agent-NS"
+        - "agent-GEOMETRY"
+        - "agent-SBFE"
+
+  # ============================================
+  # BIRCH-SWINNERTON-DYER
+  # ============================================
+  - id: BSD
+    name: "Birch and Swinnerton-Dyer Conjecture"
+    category: "millennium"
+    status: "open"
+    priority: "medium"
+    
+    clay:
+      official_statement: "Relate algebraic and analytic rank of elliptic curves"
+      prize: "$1,000,000 USD"
+      url: "https://www.claymath.org/millennium-problems/birch-and-swinnerton-dyer-conjecture"
+    
+    quadruple:
+      C: "L-functions L(E,s)"
+      D: "Rational points on curves"
+      π: "Analytic → algebraic map"
+      R: "Discrepancy between ranks"
+    
+    residue:
+      definition: "R_BSD = difference between analytic and algebraic rank"
+      type: "arithmetic obstruction"
+      measure: "μ(R_BSD) = |rank_analytic - rank_algebraic|"
+      range: "ℤ_≥0"
+    
+    bridge_theorem:
+      statement: "BSD true ⟺ R_BSD = 0"
+      status: "needs formalization"
+      completeness: "low"
+    
+    universe_00:
+      I_formulation: "I_BSD = arithmetic indeterminacy"
+      connection_to_RH: "Both involve L-functions"
+    
+    checklist:
+      item_1_residue: "partial"
+      item_2_measure: "partial"
+      item_3_bridge: "missing"
+      item_4_proof: "missing"
+      item_5_writing: "missing"
+      overall: "25%"
+    
+    next_steps:
+      - "Study L-functions deeply"
+      - "Define R_BSD precisely"
+      - "Connect to elliptic curve theory"
+    
+    files:
+      specification: "docs/clay/problems/BSD-residue-specification.md"
+      article: "articles/millennium-bsd-hodge-yangmills-I/"
+      lean: "provers/lean/millennium/BSD/"
+      application: "universe-00/applications/millennium/bsd/"
+    
+    agents:
+      primary: "agent-BSD"
+      cross_reviewers:
+        - "agent-RH"
+        - "agent-HODGE"
+
+  # ============================================
+  # HODGE CONJECTURE
+  # ============================================
+  - id: HODGE
+    name: "Hodge Conjecture"
+    category: "millennium"
+    status: "open"
+    priority: "low"
+    
+    clay:
+      official_statement: "Prove certain cohomology classes are algebraic"
+      prize: "$1,000,000 USD"
+      url: "https://www.claymath.org/millennium-problems/hodge-conjecture"
+    
+    quadruple:
+      C: "De Rham cohomology"
+      D: "Algebraic cycles"
+      π: "Cohomology → cycles map"
+      R: "Non-algebraic Hodge classes"
+    
+    residue:
+      definition: "R_Hodge = {Hodge classes not in image of cycle map}"
+      type: "geometric obstruction"
+      measure: "μ(R_Hodge) = dimension or count"
+      range: "ℤ_≥0 or ∞"
+    
+    bridge_theorem:
+      statement: "Hodge true ⟺ R_Hodge = ∅"
+      status: "needs formalization"
+      completeness: "low"
+    
+    checklist:
+      item_1_residue: "partial"
+      item_2_measure: "missing"
+      item_3_bridge: "missing"
+      item_4_proof: "missing"
+      item_5_writing: "missing"
+      overall: "15%"
+    
+    next_steps:
+      - "Requires deep algebraic geometry expertise"
+      - "Long-term research target"
+      - "Lowest priority for now"
+    
+    files:
+      specification: "docs/clay/problems/Hodge-residue-specification.md"
+      article: "articles/millennium-bsd-hodge-yangmills-I/"
+      lean: "provers/lean/millennium/Hodge/"
+      application: "universe-00/applications/millennium/hodge/"
+    
+    agents:
+      primary: "agent-HODGE"
+      cross_reviewers:
+        - "agent-BSD"
+        - "agent-GEOMETRY"
+
+# ============================================
+# FRAMEWORK METADATA
+# ============================================
+framework:
+  version: "1.0.0"
+  name: "Universe-00 Residue Theory"
+  author: "Tiago Paschoalatto Fagliari (Shanti Draconis)"
+  
+  universal_law:
+    statement: "If π: C → D is non-injective, residues R exist structurally"
+    acceptance: "Mathematically standard (kernel theory, obstructions, etc.)"
+  
+  novel_contribution:
+    - "Unification: All problems share (C, D, π, R) structure"
+    - "I-framework: I = 0/0 as universal collapse constant"
+    - "Quantification: C_crit, C_anom, C_coll classes"
+    - "Operators: Δ-operator for residue measurement"
+    - "Functionals: Φ_P energy functionals per problem"
+    - "Implementation: Zero-OS computational framework"
+  
+  requirements_for_clay:
+    - "Not just framework (which Clay accepts)"
+    - "Specific instantiation for each problem"
+    - "Proof that R_P = ∅ or R_P ≠ ∅"
+    - "Technical writing in field dialect"
+    - "Peer review and scrutiny (2+ years)"
+
+  priority_tiers:
+    tier_1:
+      problems: ["RH", "NS"]
+      rationale: "Most complete, best Universe-00 fit"
+      action: "Focus research here"
+    tier_2:
+      problems: ["YM", "BSD"]
+      rationale: "Partial development, promising"
+      action: "Develop framework"
+    tier_3:
+      problems: ["PVSNP", "HODGE"]
+      rationale: "Too hard or requires different expertise"
+      action: "Background research only"
+
+# ============================================
+# VALIDATION CHECKLIST
+# ============================================
+checklist_items:
+  item_1:
+    name: "Explicit Residue Definition"
+    description: "R_P precisely defined mathematically"
+    required: "Rigorous definition, type, domain"
+  
+  item_2:
+    name: "Quantitative Measure"
+    description: "μ(R_P) or norm defined"
+    required: "Well-defined measure, range, interpretation"
+  
+  item_3:
+    name: "Bridge Theorem"
+    description: "Connection R_P ↔ problem statement"
+    required: "Formal theorem, proof, equivalence"
+  
+  item_4:
+    name: "Proof or Counterexample"
+    description: "Show R_P = ∅ or R_P ≠ ∅"
+    required: "Complete proof, peer-reviewed"
+  
+  item_5:
+    name: "Technical Writing"
+    description: "Journal-quality paper"
+    required: "Field dialect, references, publication"
+
+# ============================================
+# CROSS-REFERENCES
+# ============================================
+documentation:
+  main_framework: "docs/clay/clay-residue-framework.md"
+  checklist: "docs/clay/clay-submission-checklist.md"
+  readme: "docs/clay/README.md"
+  problem_specs: "docs/clay/problems/"
+  
+internal_links:
+  agents: "AGENTS.md"
+  problems: "registry/problems.yml"
+  formal_axioms: "docs/formal-axioms.md"
+  collapse_theory: "docs/universal-collapse-theory.md"
+
+external_links:
+  clay_official: "https://www.claymath.org/millennium-problems/"
+  clay_rules: "https://www.claymath.org/millennium-prize-problems-rules/"

@@ -1,0 +1,132 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/ShantiDraconis/oral-substrate-br/schemas/corpus.schema.json",
+  "title": "Corpus Entry Schema",
+  "description": "Schema for oral pragmatic corpus entries",
+  "type": "object",
+  "required": ["id", "forma_oral", "funcao_pragmatica", "uso_tipico", "tags"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Unique identifier for this corpus entry"
+    },
+    "forma_oral": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Oral forms of the expression (variants)"
+    },
+    "funcao_pragmatica": {
+      "type": "string",
+      "description": "Pragmatic function in discourse"
+    },
+    "uso_tipico": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Typical usage contexts"
+    },
+    "origem_estrutural": {
+      "type": "object",
+      "properties": {
+        "substrato_indigena": {
+          "type": "string",
+          "description": "Indigenous substrate contribution"
+        },
+        "substrato_africano": {
+          "type": "string",
+          "description": "African substrate contribution"
+        },
+        "evolucao_portuguesa": {
+          "type": "string",
+          "description": "Portuguese evolution aspects"
+        }
+      },
+      "description": "Structural origin analysis"
+    },
+    "o_que_nao_e": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What this expression is NOT (common misconceptions)"
+    },
+    "traducao_funcional": {
+      "type": "string",
+      "description": "Functional translation/equivalence"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Tags from REGISTRY/tags.yml"
+    },
+    "exemplos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["texto", "contexto"],
+        "properties": {
+          "texto": {
+            "type": "string",
+            "description": "Example text"
+          },
+          "contexto": {
+            "type": "string",
+            "description": "Usage context"
+          },
+          "regiao": {
+            "type": "string",
+            "description": "Regional variant"
+          }
+        }
+      },
+      "description": "Usage examples"
+    },
+    "evidencia": {
+      "type": "object",
+      "properties": {
+        "nivel": {
+          "type": "string",
+          "enum": ["A", "B", "C"],
+          "description": "Evidence level: A (primary source), B (secondary source), C (hypothesis)"
+        },
+        "fontes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Evidence sources"
+        }
+      },
+      "description": "Evidence information"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "criado": {
+          "type": "string",
+          "format": "date",
+          "description": "Creation date"
+        },
+        "atualizado": {
+          "type": "string",
+          "format": "date",
+          "description": "Last update date"
+        },
+        "autor": {
+          "type": "string",
+          "description": "Entry author"
+        }
+      },
+      "description": "Entry metadata"
+    }
+  }
+}

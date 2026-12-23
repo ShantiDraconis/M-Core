@@ -1,0 +1,82 @@
+name: NS Final Root Gate
+
+on:
+  push:
+    branches:
+      - open-math/ns-final-empty
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  final-root-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Resolve dependencies
+        working-directory: formal/lean
+        run: lake update
+
+      - name: Compile claim chain
+        working-directory: formal/lean
+        run: |
+          set -euo pipefail
+          lake env lean ../../open-math/navier-stokes/claim/ActualNSToSubcriticalCouplingLane.lean 2>&1 | tee ns-subcritical.log
+          lake env lean ../../open-math/navier-stokes/claim/QuantumClosureClaim.lean 2>&1 | tee ns-quantum.log
+          lake env lean ../../open-math/navier-stokes/claim/FINAL_PROOF_CLAIM.lean 2>&1 | tee ns-final-proof.log
+          lake env lean ../../open-math/navier-stokes/claim/ProofLane.lean 2>&1 | tee ns-proof-lane.log
+          lake env lean ../../open-math/navier-stokes/claim/RefutationLane.lean 2>&1 | tee ns-refutation-lane.log
+          lake env lean ../../open-math/navier-stokes/claim/ScientificBoundary.lean 2>&1 | tee ns-scientific-boundary.log
+
+      - name: Proof escape scan
+        run: |
+          set -euo pipefail
+          files="open-math/navier-stokes/claim/ActualNSToSubcriticalCouplingLane.lean open-math/navier-stokes/claim/QuantumClosureClaim.lean open-math/navier-stokes/claim/FINAL_PROOF_CLAIM.lean open-math/navier-stokes/claim/ProofLane.lean open-math/navier-stokes/claim/RefutationLane.lean open-math/navier-stokes/claim/ScientificBoundary.lean"
+          if grep -nE '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' $files; then exit 1; fi
+          if grep -nE '^[[:space:]]*(axiom|constant|constants)[[:space:]]' $files; then exit 1; fi
+
+      - name: Axiom footprint policy
+        working-directory: formal/lean
+        run: |
+          set -euo pipefail
+          if grep -F 'sorryAx' ns-subcritical.log ns-quantum.log ns-final-proof.log ns-proof-lane.log ns-refutation-lane.log ns-scientific-boundary.log; then exit 1; fi
+          python - <<'PY'
+          from pathlib import Path
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in ["ns-subcritical.log","ns-quantum.log","ns-final-proof.log","ns-proof-lane.log","ns-refutation-lane.log","ns-scientific-boundary.log"]:
+              for line in Path(name).read_text().splitlines():
+                  marker = "depends on axioms: ["
+                  if marker in line:
+                      deps = line.split(marker,1)[1].rsplit("]",1)[0]
+                      got = {x.strip() for x in deps.split(",") if x.strip()}
+                      bad = got - allowed
+                      if bad:
+                          raise SystemExit(f"unexpected axioms in {name}: {sorted(bad)}")
+          print("AXIOM_POLICY=GREEN")
+          PY
+
+      - name: Scope lock
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=json.loads(Path("open-math/navier-stokes/claim/FINAL_ROOT.json").read_text())
+          cert=json.loads(Path("open-math/navier-stokes/claim/EXTERNAL_CERTIFICATE.json").read_text())
+          assert root["clay_problem_solved"] is False
+          assert cert["navier_stokes_global_regularity_proved"] is False
+          assert cert["clay_problem_solved"] is False
+          print("SCOPE_LOCK=GREEN")
+          PY
+
+      - name: READY_CONDITIONAL marker
+        run: |
+          echo "NS_FINAL_ROOT_GATE=GREEN"
+          echo "FINAL_ROOT_STATE=READY_CONDITIONAL"
+          echo "OPEN_MATH=ActualNS -> QuantumClosurePackage"

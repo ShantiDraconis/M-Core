@@ -1,0 +1,126 @@
+{
+ "schema": "mcore.gram-schur.v1",
+ "data": "2026-12-23",
+ "convencao": "D_N = inf_c ∫_0^∞ (χ − Σ c_k ρ_k)², ρ_k(t) = {1/(kt)} (ATK.Conditional.Riemann). D_1 = 1 − (1−γ)²/(log 2π − γ) ≈ 0,858212 (ATK.GramExato.DN_um). O valor 0,3142575 usa L²(0,1) (log 2π − γ − 1), outra convenção.",
+ "teoremas_kernel": {
+  "ATK.GramSchur.schur_quad": {
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "ATK.GramSchur.schur_pos": {
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "ATK.GramSchur.sN_pos": {
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "ATK.GramSchur.DN_succ": {
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "ATK.GramSchur.DN_telescopia": {
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "ATK.GramSchur.rh_iff_soma_schur": {
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "ATK.GramSchur.perda_relativa": {
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "ATK.GramSchur.rh_de_minorante_blocos": {
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  }
+ },
+ "enunciados": {
+  "ATK.GramSchur.schur_quad": "M simétrica invertível, bloco principal A invertível: s ≠ 0 e yᵀM⁻¹y = bᵀA⁻¹b + u²/s",
+  "ATK.GramSchur.schur_pos": "M definida positiva ⇒ s > 0",
+  "ATK.GramSchur.DN_succ": "D_{N+1} = D_N − u_N²/s_N",
+  "ATK.GramSchur.sN_pos": "s_N > 0",
+  "ATK.GramSchur.DN_telescopia": "D_N = D_1 − Σ_{k=1}^{N−1} u_k²/s_k (N ≥ 1)",
+  "ATK.GramSchur.rh_iff_soma_schur": "RH ⟺ Σ_k u_k²/s_k → D_1 (elo EQUIVALENTE a RH)",
+  "ATK.GramSchur.perda_relativa": "1 − D_{N+1}/D_N = u_N²/(s_N·D_N)",
+  "ATK.GramSchur.rh_de_minorante_blocos": "D_{K(j+1)} ≤ (1 − a_j)·D_{K j} e Σ a_j = ∞ ⇒ RH (elo SUFICIENTE)"
+ },
+ "numerico": {
+  "arquivo": "numerics/gram_schur_arb.json",
+  "script": "numerics/gram_schur_arb.py",
+  "prec_bits": 384,
+  "metodo": "Gram pela fórmula de Vasyunin (publicada; conferida contra o kernel em N ≤ 2 e contra quadratura direta para (2,3),(3,5),(4,6),(5,7),(1,4) com erro < 10⁻⁹); b_k = (1 − γ + log k)/k; solução linear em bolas Arb",
+  "estado": "VERIFICATION_REQUIRED (a fórmula de Vasyunin não está no kernel)",
+  "D": {
+   "1": 0.8582120513955109,
+   "2": 0.28996457374220275,
+   "4": 0.06512886865990025,
+   "8": 0.024161421585896684,
+   "16": 0.017894023476969435,
+   "32": 0.01405194369952986,
+   "64": 0.011376040299673658
+  },
+  "D64_vezes_ln65": 0.047487997808777466,
+  "constante_BCF_Burnol": 0.04619141793070902,
+  "perdas_por_bloco_diadico": [
+   {
+    "N": 2,
+    "perda_bloco": 0.7753902560600247,
+    "ln2_sobre_ln2N": 0.5
+   },
+   {
+    "N": 4,
+    "perda_bloco": 0.6290213221410856,
+    "ln2_sobre_ln2N": 0.33333333333333337
+   },
+   {
+    "N": 8,
+    "perda_bloco": 0.25939691034511003,
+    "ln2_sobre_ln2N": 0.25
+   },
+   {
+    "N": 16,
+    "perda_bloco": 0.21471301758291184,
+    "ln2_sobre_ln2N": 0.19999999999999998
+   },
+   {
+    "N": 32,
+    "perda_bloco": 0.19042941368643052,
+    "ln2_sobre_ln2N": 0.16666666666666669
+   }
+  ],
+  "perda_pontual": "o candidato pontual a_n = c/((n+2) ln(n+2)) falha em n isolados: α_11 ≈ 6,8·10⁻⁵ (α·n ln n ≈ 0,002), α_23 ≈ 2,5·10⁻⁵"
+ },
+ "auditoria_4294e45": {
+  "no_main": false,
+  "comparacao": "diverged (11 à frente, 5 atrás do main em 23/12 01:15)",
+  "conteudo": "um arquivo, atk-kernel/FINAL_ROOT/dependencies/relative-loss-chain.json: cópia dos 12 fontes em a571cb0; os 12 blobs conferem",
+  "nomes": "rate_minorant_excludes_floor e block_minorant_excludes_floor existem em lean/MCore/ClosureCalculus.lean (pacote lean/, fora do atk-kernel); DN_iInf_zero_of_unbounded_relative_loss em ATK.RiemannConcrete e riemann_of_iInf_zero em ATK.BaezDuarteBridge, ambos no build",
+  "produtor": "OPEN_MATH, como o próprio JSON declara"
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/Meta-millenium-independence-00",
+ "branch": "copilot/add-transfinite-logical-states",
+ "branch_state": "parada",
+ "head_commit": "e017d080f2ce3b88f284b6cb3a38c63cbf84e5cf",
+ "head_commit_date": "2025-12-01T21:49:09+00:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "e017d080f2ce3b88f284b6cb3a38c63cbf84e5cf",
+   "date": "2025-12-01T21:49:09+00:00",
+   "subject": "Address code review: clarify meet duplication and ordinal representation"
+  },
+  {
+   "commit": "1d1b937b06e6e21dd2fca3534d332a929cc3b55d",
+   "date": "2025-12-01T21:47:51+00:00",
+   "subject": "Add LS6 formalization: 6 states, algebra, transitions, and Millennium Problems"
+  },
+  {
+   "commit": "192c1a97ea0c907d4524a3f177d74cb500d9d741",
+   "date": "2025-12-01T21:42:10+00:00",
+   "subject": "Initial plan"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-05T15:19:16+00:00",
+  "lean": [
+   "leanprover/lean4:v4.19.0"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "LS6State.collapse_classical_symmetric",
+   "file": "src/LS6/Algebra.lean",
+   "line": 155,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": collapse Truth Falsity = collapse Falsity Truth"
+  },
+  {
+   "name": "LS6State.deMorgan1",
+   "file": "src/LS6/Algebra.lean",
+   "line": 123,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(a b : LS6State) : neg (meet a b) = join (neg a) (neg b)"
+  },
+  {
+   "name": "LS6State.deMorgan2",
+   "file": "src/LS6/Algebra.lean",
+   "line": 133,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(a b : LS6State) : neg (join a b) = meet (neg a) (neg b)"
+  },
+  {
+   "name": "LS6State.join_comm",
+   "file": "src/LS6/Algebra.lean",
+   "line": 115,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(a b : LS6State) : join a b = join b a"
+  },
+  {
+   "name": "LS6State.join_idem",
+   "file": "src/LS6/Algebra.lean",
+   "line": 119,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(a : LS6State) : join a a = a"
+  },
+  {
+   "name": "LS6State.meet_comm",
+   "file": "src/LS6/Algebra.lean",
+   "line": 74,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(a b : LS6State) : meet a b = meet b a"
+  },
+  {
+   "name": "LS6State.meet_idem",
+   "file": "src/LS6/Algebra.lean",
+   "line": 78,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(a : LS6State) : meet a a = a"
+  },
+  {
+   "name": "LS6State.neg_involutive",
+   "file": "src/LS6/Algebra.lean",
+   "line": 33,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(s : LS6State) : neg (neg s) = s"
+  }
+ ],
+ "closed": 6,
+ "files_sha256": {
+  "src/LS6/Algebra.lean": "6a1985e7ea5709071aeb06dddcd31d604f399d48c208e02282a6db84bbbc72a9",
+  "src/LS6/States.lean": "ec144d67725dad0389ac229c161fac68c31819f8f9a89bbd544cc3f266ae1863"
+ },
+ "published_at": "2026-11-05T17:43:08Z",
+ "certificate_sha256": "ebeced7dcb4fb78a9d1dc3beedc82ac4c6460eac35a9588b213151de293e75f2"
+}

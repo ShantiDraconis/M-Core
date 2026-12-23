@@ -1,0 +1,160 @@
+# Repositories Registry — Ecosystem Repositories
+# Lists all repositories in the UNIVERSAL ecosystem
+
+repositories:
+  # ============================================
+  # Core Repositories
+  # ============================================
+  
+  - id: universal
+    name: "UNIVERSAL"
+    type: "core"
+    mode: "classical"
+    description: "Main repository for classical mathematics formalization"
+    url: "https://github.com/ShantiDraconis/universal"
+    languages:
+      - "Lean4"
+      - "Coq"
+      - "Isabelle"
+      - "Python"
+      - "LaTeX"
+    contains:
+      - "Millennium problem formalizations (classical)"
+      - "Fluid-gravity-Hawking framework"
+      - "Universal variational framework"
+      - "Registry and agent definitions"
+    agents:
+      - "agent-RH"
+      - "agent-NS"
+      - "agent-BSD"
+      - "agent-PVSNP"
+      - "agent-YM"
+      - "agent-HODGE"
+      - "agent-UNIVERSAL"
+
+  - id: universal-00
+    name: "UNIVERSAL-00"
+    type: "core"
+    mode: "symbolic"
+    description: "Symbolic 0/0 framework repository"
+    url: "https://github.com/ShantiDraconis/universal-00"
+    languages:
+      - "Lean4"
+      - "Python"
+      - "LaTeX"
+    contains:
+      - "I = 0/0 operators"
+      - "Symbolic balance field equations (SBFE)"
+      - "Collapse operators"
+      - "Symbolic millennium interpretations"
+    agents:
+      - "agent-SBFE"
+      - "agent-SUSTAINABILITY"
+      - "agent-LINGUISTICS"
+
+  # ============================================
+  # Domain-Specific Repositories (to be created)
+  # ============================================
+
+  - id: universal-math-core
+    name: "UNIVERSAL-MATH-CORE"
+    type: "library"
+    status: "planned"
+    description: "Shared mathematical definitions and structures"
+    languages:
+      - "Lean4"
+      - "Coq"
+    contains:
+      - "Base topology"
+      - "Base analysis"
+      - "Base geometry"
+      - "Common algebraic structures"
+
+  - id: universal-complexity-core
+    name: "UNIVERSAL-COMPLEXITY-CORE"
+    type: "library"
+    status: "planned"
+    description: "Complexity theory foundations"
+    languages:
+      - "Lean4"
+      - "Coq"
+    contains:
+      - "Turing machines"
+      - "Complexity classes"
+      - "Reductions"
+      - "Circuit models"
+
+  - id: universal-geometry-core
+    name: "UNIVERSAL-GEOMETRY-CORE"
+    type: "library"
+    status: "planned"
+    description: "Geometric and topological foundations"
+    languages:
+      - "Lean4"
+      - "Coq"
+    contains:
+      - "Manifolds"
+      - "Bundles"
+      - "Connections"
+      - "Curvature"
+
+  # ============================================
+  # Paper Repositories (to be created)
+  # ============================================
+
+  - id: millennium-riemann-classical
+    name: "Millennium Riemann Classical"
+    type: "paper"
+    status: "planned"
+    problem: "RH"
+    mode: "classical"
+    description: "Classical approach to Riemann Hypothesis"
+
+  - id: millennium-riemann-symbolic
+    name: "Millennium Riemann Symbolic"
+    type: "paper"
+    status: "planned"
+    problem: "RH"
+    mode: "symbolic"
+    description: "Symbolic 0/0 approach to Riemann Hypothesis"
+
+  - id: millennium-ns-classical
+    name: "Millennium Navier-Stokes Classical"
+    type: "paper"
+    status: "planned"
+    problem: "NS"
+    mode: "classical"
+    description: "Classical approach to Navier-Stokes"
+
+  - id: millennium-bsd-classical
+    name: "Millennium BSD Classical"
+    type: "paper"
+    status: "planned"
+    problem: "BSD"
+    mode: "classical"
+    description: "Classical approach to BSD Conjecture"
+
+# ============================================
+# Repository Dependencies
+# ============================================
+
+dependencies:
+  universal:
+    imports: []
+    
+  universal-00:
+    imports:
+      - universal  # Can reference classical definitions
+      
+  universal-math-core:
+    imports: []
+    
+  millennium-riemann-classical:
+    imports:
+      - universal
+      - universal-math-core
+      
+  millennium-riemann-symbolic:
+    imports:
+      - universal-00
+      - universal-math-core

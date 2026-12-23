@@ -1,0 +1,122 @@
+# Universe-00 Laws Registry
+#
+# This file tracks all fundamental laws of the Universe-00 system.
+# Every law has an explicit scope, justification, and status.
+
+version: "1.0.0"
+last_updated: "2025-12-31"
+
+laws:
+  - id: "law-0-conservativity"
+    name: "Conservativity"
+    category: "foundational"
+    statement: |
+      Nothing from classical mathematics is invalidated.
+      If a claim is valid in the classical regime, it remains valid.
+      The complement only governs what happens when classical cannot continue.
+    scope:
+      - "Universe-00 complete system"
+    status: "ASSUMED"
+    file: "Universe00/Laws/Conservativity.lean"
+    justification: |
+      Ensures Universe-00 is a conservative extension of mathematics,
+      not a replacement. Classical results remain valid.
+    dependencies: []
+    
+  - id: "law-1-preservation"
+    name: "Limit Preservation"
+    category: "foundational"
+    statement: |
+      When an extension would require arbitrary choice, loss of uniqueness,
+      contradiction, or impossible decision, the system returns a limit state
+      instead of inventing a value.
+    scope:
+      - "All regime-sensitive operations"
+    status: "ASSUMED"
+    file: "Universe00/Laws/Preservation.lean"
+    justification: |
+      Central law of Universe-00. Preserves boundaries instead of
+      hiding them with ad hoc choices or undefined behavior.
+    dependencies:
+      - "law-0-conservativity"
+      
+  - id: "law-2-non-explosion"
+    name: "Non-Explosion"
+    category: "foundational"
+    statement: |
+      From a limit state, we cannot derive arbitrary statements.
+      limit ≠ False (it's not a contradiction).
+      It is informative data about a boundary.
+    scope:
+      - "Logical reasoning with limits"
+    status: "ASSUMED"
+    file: "Universe00/Laws/NonExplosion.lean"
+    justification: |
+      Prevents trivializing the system. Limits are data, not contradictions.
+      Similar to paraconsistent logic but more structured.
+    dependencies:
+      - "law-1-preservation"
+      
+  - id: "law-3-explicit-regimes"
+    name: "Explicit Regimes"
+    category: "foundational"
+    statement: |
+      Every law, operation, and claim has an explicitly declared scope (regime).
+      No implicit "valid everywhere" assumptions.
+    scope:
+      - "All operations and claims"
+    status: "ASSUMED"
+    file: "Universe00/Laws/ExplicitRegimes.lean"
+    justification: |
+      Eliminates hidden assumptions. Every claim declares where it's valid:
+      Classical, Constructive, Meadow, Paraconsistent, Extreme, Regularized.
+    dependencies:
+      - "law-0-conservativity"
+      
+  - id: "law-4-anti-ad-hoc"
+    name: "Anti-Ad Hoc"
+    category: "foundational"
+    statement: |
+      If you resolve a limit by convention, that convention must be:
+      (1) a new explicit regime, OR
+      (2) an explicit ASSUMED axiom in registry.
+      Never hidden.
+    scope:
+      - "All regularizations and conventions"
+    status: "ASSUMED"
+    file: "Universe00/Laws/AntiAdHoc.lean"
+    justification: |
+      Prevents ad hoc choices from contaminating proofs.
+      Every convention is transparent and traceable.
+    dependencies:
+      - "law-1-preservation"
+      - "law-3-explicit-regimes"
+      
+  - id: "law-5-traceability"
+    name: "Traceability"
+    category: "foundational"
+    statement: |
+      Everything the system claims is labeled:
+      PROVED (Lean/Coq verified)
+      ASSUMED (explicit axiom)
+      CONJECTURAL (research program)
+    scope:
+      - "All claims and theorems"
+    status: "ASSUMED"
+    file: "Universe00/Laws/Traceability.lean"
+    justification: |
+      Foundation of "not becoming a cult". Every claim has transparent
+      epistemic status. No mystification.
+    dependencies: []
+
+metadata:
+  governance:
+    maintainer: "Universe-00 Kernel Team"
+    review_process: "All law changes require Guardian-Core approval"
+    ci_requirement: "Lean compilation must succeed"
+  
+  integration:
+    classical_math: "Via Law 0 (Conservativity)"
+    type_theory: "Via Constructive regime"
+    meadows: "Via Meadow regime with explicit conventions"
+    paraconsistent: "Via Law 2 (Non-Explosion) and Paraconsistent regime"

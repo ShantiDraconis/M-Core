@@ -341,6 +341,14 @@ import ATK.ZeroInfinito
 import ATK.VarreduraHipoteses
 import ATK.SetaDN
 import ATK.ResiduoMoebius
+import ATK.RotaNaoSuavizada
+import ATK.ResiduoPontual
+import ATK.MapaLacunas
+import ATK.SubelosRH
+import ATK.SubelosBeal
+import ATK.SubelosOutros
+import ATK.ZetaTruncada
+import ATK.GramSchur
 import ATK.EsferaInversao
 import ATK.QuebraNaoRH
 import ATK.ZerosTruncados

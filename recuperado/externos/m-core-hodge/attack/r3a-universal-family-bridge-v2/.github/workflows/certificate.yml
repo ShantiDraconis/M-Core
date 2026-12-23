@@ -1,0 +1,457 @@
+name: certificate
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: G0 fail-closed source hygiene
+        run: |
+          set -euo pipefail
+          if grep -R -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          if grep -R -n -E '^[[:space:]]*(@\[[^]]*\][[:space:]]*)?(axiom|constant|constants)[[:space:]]' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+      - {name: Preserve K3, run: 'lake build MCore.K3 && lake build MCore.Frontier.K3Gaps && lake build MCore.AttackDAG.K3AlgebraAttacks'}
+      - {name: Preserve K4-K5, run: 'lake build MCore.K4 && lake build MCore.K5'}
+      - {name: Build K6 dependency kernel, run: 'lake build MCore.K6'}
+      - name: K6 semantic axiom closure
+        run: |
+          printf 'import MCore.K6\n#print axioms MCore.k6_source_open\n#print axioms MCore.k6_target_open\n#print axioms MCore.k6_target_not_certified\n' > K6AxiomAudit.lean
+          lake env lean K6AxiomAudit.lean 2>&1 | tee K6AxiomAudit.log
+          grep -F "'MCore.k6_source_open' does not depend on any axioms" K6AxiomAudit.log
+          grep -F "'MCore.k6_target_open' does not depend on any axioms" K6AxiomAudit.log
+          grep -F "'MCore.k6_target_not_certified' does not depend on any axioms" K6AxiomAudit.log
+      - name: Negative K6 firewall regression
+        run: |
+          printf 'import MCore.K6\nopen MCore\nexample : ¬ Nonempty (ProofCertificate k6_dependency.target) := k6_target_not_certified\n' > NegativeK6.lean
+          lake env lean NegativeK6.lean
+      - name: G8 predictor remains non-promoting
+        run: |
+          python m_core/algebra_audit.py --target MCore.K6 --output K6_predictor.json
+          grep -F '"automatic_promotion": false' K6_predictor.json
+          grep -F '"certNode_status": "openBridge"' K6_predictor.json
+      - name: K25 fail-closed frontier and axiom firewall
+        run: |
+          set -euo pipefail
+          cat > K25Audit.lean <<'EOF'
+          import MCore.K25
+          open MCore
+          #check ConcreteCohomologyModel
+          #check ConcreteCohomologyModelEvidence
+          #check RealizedConcreteModelObligation
+          #check ConcreteAlgebraicityPayload
+          example : k25_frontier.concreteCohomologyModel = .openBridge := k25_concrete_model_open
+          example : k25_frontier.coefficientMechanics = .definitionInterface := rfl
+          example : k25_frontier.spanAdapter = .openBridge := k25_span_adapter_open
+          example : k25_frontier.geometry = .openBridge := k25_geometry_open
+          example : k25_frontier.algebraicity = .openBridge := k25_algebraicity_open
+          example : k25_frontier.hodge = .openBridge := k25_hodge_open
+          example : k25_model_interface_status = .openBridge := rfl
+          example : k25_reduction_status = .provedProperty := rfl
+          #print axioms MCore.k25_to_k24_model
+          #print axioms MCore.k25_span_equivalence
+          #print axioms MCore.k25_boundary
+          #print axioms MCore.k25_closure_is_conditional
+          #print axioms MCore.k25_concrete_model_open
+          #print axioms MCore.k25_span_adapter_open
+          #print axioms MCore.k25_geometry_open
+          #print axioms MCore.k25_algebraicity_open
+          #print axioms MCore.k25_hodge_open
+          EOF
+          lake env lean K25Audit.lean 2>&1 | tee K25Audit.log
+          if grep -F 'sorryAx' K25Audit.log; then exit 1; fi
+          for d in k25_to_k24_model k25_span_equivalence k25_boundary k25_closure_is_conditional k25_concrete_model_open k25_span_adapter_open k25_geometry_open k25_algebraicity_open k25_hodge_open; do grep -F "'MCore.$d' does not depend on any axioms" K25Audit.log; done
+      - name: K26 minimal-cut terminal-frontier firewall
+        run: |
+          set -euo pipefail
+          cat > K26Audit.lean <<'EOF'
+          import MCore.K26
+          open MCore
+          #check HodgeCertificationBoundary
+          #check ConcreteAlgebraicityPayload
+          #check k26_minimal_cut
+          #check k26_equivalent_reformulation_is_circular
+          example : k26_frontier.coefficientDescendants = .closedPath := k26_coefficients_pruned
+          example : k26_frontier.modelOnlyDescendants = .closedPath := k26_model_only_pruned
+          example : k26_frontier.equivalentPayloadReformulations = .refutedFormulation := k26_equivalent_payload_pruned
+          example : k26_frontier.algebraicityCut = .terminalOpenMathematics := k26_algebraicity_terminal
+          example : k26_frontier.hodge = .openBridge := k26_hodge_still_open
+          example : k26_reduction_status = .provedProperty := rfl
+          #print axioms MCore.k26_minimal_cut
+          #print axioms MCore.k26_equivalent_reformulation_is_circular
+          #print axioms MCore.k26_realization_does_not_remove_cut
+          #print axioms MCore.k26_coefficients_pruned
+          #print axioms MCore.k26_model_only_pruned
+          #print axioms MCore.k26_equivalent_payload_pruned
+          #print axioms MCore.k26_algebraicity_terminal
+          #print axioms MCore.k26_hodge_still_open
+          EOF
+          lake env lean K26Audit.lean 2>&1 | tee K26Audit.log
+          if grep -F 'sorryAx' K26Audit.log; then exit 1; fi
+          for d in k26_minimal_cut k26_equivalent_reformulation_is_circular k26_realization_does_not_remove_cut k26_coefficients_pruned k26_model_only_pruned k26_equivalent_payload_pruned k26_algebraicity_terminal k26_hodge_still_open; do grep -F "'MCore.$d' does not depend on any axioms" K26Audit.log; done
+      - name: TOTAL K21-K26 aggregate non-promotion firewall
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          p='certificates/MCCS-HDG/TOTAL-K21-K26.json'; d=json.load(open(p))
+          assert d['classification']=='AGGREGATE_CONSISTENCY_ONLY'
+          assert d['may_export_proof'] is False and d['HODGE_PROVED'] is False
+          assert d['chain_result']=='FORMAL_REDUCTION_CHAIN_CLOSED_AT_MINIMAL_CUT'
+          assert d['terminal_frontier']['general_algebraicity_payload']=='OPEN_MATHEMATICS'
+          assert d['terminal_frontier']['hodge']=='OPEN_MATHEMATICS'
+          assert d['epistemic_firewall']['aggregate_is_theorem'] is False
+          assert d['epistemic_firewall']['downstream_may_consume_as_hodge_proof'] is False
+          expected={'K21':'afd1bd1e9cab0632a8fa3610550e62b6eb9b4506','K22':'b874360859fc8fcfa8069171f31b83a658816968','K23':'423b7d601943b9e950ae1d73f63483115627f7c3','K24':'dcf1fab4e525fa471dba6ee5fb05c710f1437ddb','K25':'a81364820433025f81aa762492a6d9f091bbd148','K26':'8cc6a5f004457a47e11e981cbd1852c98f2bd5c0'}
+          assert {k:v['sha'] for k,v in d['pins'].items()}==expected
+          PY
+      - name: Final Attack dense fail-closed firewall
+        run: |
+          set -euo pipefail
+          lake build MCore.FinalAttack
+          cat > FinalAttackAudit.lean <<'EOF'
+          import MCore.FinalAttack
+          open MCore
+          #check FinalAttackCandidate
+          #check FinalAttackCounterexample
+          #check CrossRepoProvenance
+          #check fa_q_to_algebraicity_implies_q_to_hodge
+          #check fa_hodge_to_algebraicity
+          #check fa_equivalent_payload_is_circular
+          #check fa_hodge_to_q_and_q_to_payload_is_equivalent
+          #check fa_counterexample_refutes_q_to_algebraicity
+          example : finalAttackFrontier.exactAlgebraicityCut = .openMathematics := fa_algebraicity_open
+          example : finalAttackFrontier.equivalentReformulations = .circular := fa_equivalent_reformulations_circular
+          example : finalAttackFrontier.coefficientModelDescendants = .redundant := fa_coefficient_model_redundant
+          example : finalAttackFrontier.uncertifiedCrossRepoMaterial = .externalTheoremRequired := fa_uncertified_cross_repo_external
+          example : finalAttackFrontier.finalProof = .openBridge := fa_final_proof_open
+          #print axioms MCore.fa_q_to_algebraicity_implies_q_to_hodge
+          #print axioms MCore.fa_hodge_to_algebraicity
+          #print axioms MCore.fa_equivalent_payload_is_circular
+          #print axioms MCore.fa_hodge_to_q_and_q_to_payload_is_equivalent
+          #print axioms MCore.fa_counterexample_refutes_q_to_algebraicity
+          #print axioms MCore.fa_algebraicity_open
+          #print axioms MCore.fa_equivalent_reformulations_circular
+          #print axioms MCore.fa_coefficient_model_redundant
+          #print axioms MCore.fa_uncertified_cross_repo_external
+          #print axioms MCore.fa_final_proof_open
+          EOF
+          lake env lean FinalAttackAudit.lean 2>&1 | tee FinalAttackAudit.log
+          if grep -F 'sorryAx' FinalAttackAudit.log; then exit 1; fi
+          for d in fa_q_to_algebraicity_implies_q_to_hodge fa_hodge_to_algebraicity fa_equivalent_payload_is_circular fa_hodge_to_q_and_q_to_payload_is_equivalent fa_counterexample_refutes_q_to_algebraicity fa_algebraicity_open fa_equivalent_reformulations_circular fa_coefficient_model_redundant fa_uncertified_cross_repo_external fa_final_proof_open; do grep -F "'MCore.$d' does not depend on any axioms" FinalAttackAudit.log; done
+          if grep -n -E '^[[:space:]]*(axiom|constant|constants)[[:space:]]|(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' lean/MCore/FinalAttack.lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          ! grep -R -n -E 'HODGE_PROVED[[:space:]]*[:=][[:space:]]*true|"HODGE_PROVED"[[:space:]]*:[[:space:]]*true' certificates/MCCS-HDG
+      - name: Algebraicity candidate bridge dense firewall
+        run: |
+          set -euo pipefail
+          lake build MCore.Frontier.CandidateBridge
+          cat > CandidateBridgeAudit.lean <<'EOF'
+          import MCore.Frontier.CandidateBridge
+          open MCore
+          open MCore.Frontier
+          #check C_Lef_D
+          #check C_AbsHodge
+          #check C_Variational
+          #check C_Motivated
+          #check C_Spread
+          #check C_NormalFunction
+          #check CandidateEdges
+          #check CandidateMatrix
+          #check CandidateClosureEvidence
+          #check candidate_equivalent_of_both_directions
+          #check strict_nonequivalence_impossible_of_both_directions
+          #check variational_to_payload_given_specialization
+          #check spread_to_variational_given_point_theorem
+          #check spread_to_payload_given_geometric_inputs
+          #check candidate_equivalence_hits_final_attack_firewall
+          example : algebraicityCandidateFrontier.payload = .openBridge := candidate_frontier_payload_open
+          example : algebraicityCandidateFrontier.hodge = .openBridge := candidate_frontier_hodge_open
+          #print axioms MCore.Frontier.candidate_equivalent_of_both_directions
+          #print axioms MCore.Frontier.strict_nonequivalence_impossible_of_both_directions
+          #print axioms MCore.Frontier.candidate_closure_yields_algebraicity
+          #print axioms MCore.Frontier.candidate_closure_yields_hodge
+          #print axioms MCore.Frontier.variational_of_locus_and_algebraic_point
+          #print axioms MCore.Frontier.variational_to_payload_given_specialization
+          #print axioms MCore.Frontier.spread_to_variational_given_point_theorem
+          #print axioms MCore.Frontier.spread_to_payload_given_geometric_inputs
+          #print axioms MCore.Frontier.candidate_equivalence_hits_final_attack_firewall
+          #print axioms MCore.Frontier.candidate_frontier_payload_open
+          #print axioms MCore.Frontier.candidate_frontier_hodge_open
+          EOF
+          lake env lean CandidateBridgeAudit.lean 2>&1 | tee CandidateBridgeAudit.log
+          if grep -F 'sorryAx' CandidateBridgeAudit.log; then exit 1; fi
+          for d in candidate_equivalent_of_both_directions strict_nonequivalence_impossible_of_both_directions candidate_closure_yields_algebraicity candidate_closure_yields_hodge variational_of_locus_and_algebraic_point variational_to_payload_given_specialization spread_to_variational_given_point_theorem spread_to_payload_given_geometric_inputs candidate_equivalence_hits_final_attack_firewall candidate_frontier_payload_open candidate_frontier_hodge_open; do grep -F "'MCore.Frontier.$d' does not depend on any axioms" CandidateBridgeAudit.log; done
+          if grep -n -E '^[[:space:]]*(axiom|constant|constants)[[:space:]]|(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' lean/MCore/Frontier/CandidateBridge.lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          ! grep -R -n -E 'HODGE_PROVED[[:space:]]*[:=][[:space:]]*true|"HODGE_PROVED"[[:space:]]*:[[:space:]]*true' certificates/MCCS-HDG
+      - name: Backward endpoint dense reproduction
+        run: |
+          set -euo pipefail
+          lake build MCore
+          lake env lean audit/FinalEndpoint.lean 2>&1 | tee AuditFinalEndpoint.log
+          lake env lean audit/EndpointCompression.lean 2>&1 | tee AuditEndpointCompression.log
+          lake env lean audit/repro_ALGEBRAICITY_SURJECTIVITY.lean 2>&1 | tee AuditRepro.log
+          if grep -R -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' --include='*.lean' audit; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          if grep -R -n -E '^[[:space:]]*(axiom|constant|constants)[[:space:]]' --include='*.lean' audit; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          grep -F "'HodgeBackwardAudit.final_statement_is_existing_endpoint' does not depend on any axioms" AuditFinalEndpoint.log
+          grep -F "'HodgeBackwardAudit.endpoint_compression' does not depend on any axioms" AuditEndpointCompression.log
+          grep -F "'HodgeBackwardAudit.spread_variational_compression' does not depend on any axioms" AuditEndpointCompression.log
+          grep -F "'HodgeBackwardAuditRepro.literal_endpoint_matches_frozen_statement' does not depend on any axioms" AuditRepro.log
+          grep -F "'HodgeBackwardAuditRepro.repro_from_k26_payload' does not depend on any axioms" AuditRepro.log
+          grep -F "'HodgeBackwardAuditRepro.repro_variational_spread_given_residues' does not depend on any axioms" AuditRepro.log
+          python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path('audit/ALGEBRAICITY_VARIATIONAL_SPREAD_SEMANTIC_AUDIT.json')
+          d=json.loads(p.read_text())
+          assert d['status']=='SOURCE_CATALOG_ONLY'
+          assert d['mathematical_promotion'] is False
+          assert d['frontier_result']['general_algebraicity_payload']=='OPEN_BRIDGE'
+          assert d['frontier_result']['HODGE_PROVED'] is False
+          assert d['frontier_result']['may_export_proof'] is False
+          assert d['candidates']['C_Variational']['QUANTIFIER_MATCH']['status']=='FAIL'
+          assert d['candidates']['C_Spread']['QUANTIFIER_MATCH']['status']=='FAIL'
+          residue=pathlib.Path('audit/ALGEBRAICITY_SURJECTIVITY_RESIDUE.md').read_text()
+          assert 'TARGET_CERTIFICATE = NOT_EMITTED' in residue
+          assert 'HODGE_PROVED=false' in residue
+          manifest=pathlib.Path('audit/PUBLIC_AUDIT_MIGRATION_MANIFEST.md').read_text()
+          assert 'SOURCE_CATALOG_ONLY' in manifest
+          assert 'NO_MATHEMATICAL_PROMOTION' in manifest
+          PY
+      - name: R1 spread quantifier and monodromy repro
+        run: |
+          set -euo pipefail
+          lake env lean audit/repro_R1.lean 2>&1 | tee AuditR1.log
+          if grep -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' audit/repro_R1.lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          if grep -n -E '^[[:space:]]*(axiom|constant|constants)[[:space:]]' audit/repro_R1.lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          grep -F "'HodgeBackwardAuditR1.uniformFamily_implies_pointwiseV21' does not depend on any axioms" AuditR1.log
+          grep -F "'HodgeBackwardAuditR1.r1_feeds_candidate_given_adapter' does not depend on any axioms" AuditR1.log
+          grep -F "'HodgeBackwardAuditR1.r1_pointwise_not_promoted' does not depend on any axioms" AuditR1.log
+          grep -F "'HodgeBackwardAuditR1.r1_uniform_not_promoted' does not depend on any axioms" AuditR1.log
+          grep -F 'R1_MATHEMATICAL_CLOSURE        = false' audit/R1_SPREAD_RESIDUE.md
+          grep -F 'K27                            = NOT_CREATED' audit/R1_SPREAD_RESIDUE.md
+      - name: Backward oracle A-B frontier test
+        run: |
+          set -euo pipefail
+
+          # Positive control: final statement is allowed only as an explicit
+          # specification hypothesis in the dedicated oracle module.
+          lake build MCore.BackwardAudit.HypotheticalClosureOracle
+          lake build MCore.BackwardAudit.TypedVariationalGeometry
+          lake build MCore.BackwardAudit.R1DescentBoundary
+          lake build MCore.BackwardAudit.R1SemanticBoundary
+          lake build MCore.BackwardAudit.R3Contract
+          lake build MCore.BackwardAudit.R2AfterR3
+          lake env lean audit/HypotheticalClosureOracle.lean 2>&1 | tee AuditOracle.log
+          lake env lean audit/BackwardWitnessExtraction.lean 2>&1 | tee AuditWitness.log
+          lake env lean lean/MCore/BackwardAudit/R1DescentBoundary.lean 2>&1 | tee R1DescentBoundary.log
+          lake env lean lean/MCore/BackwardAudit/R1SemanticBoundary.lean 2>&1 | tee R1SemanticBoundary.log
+
+          # Negative controls: these files must compile without access to the oracle.
+          for f in audit/R1_without_oracle.lean audit/R2_without_oracle.lean audit/R3_without_oracle.lean; do
+            if grep -n -E 'HypotheticalClosure|BackwardAudit[.]HypotheticalClosureOracle' "$f"; then
+              echo "Forbidden oracle dependency in $f"
+              exit 1
+            fi
+            lake env lean "$f" 2>&1 | tee "$(basename "$f" .lean).log"
+          done
+
+          # Global fail-closed hygiene for every new Lean source in this experiment.
+          files=(
+            lean/MCore/BackwardAudit/HypotheticalClosureOracle.lean
+            lean/MCore/BackwardAudit/TypedVariationalGeometry.lean
+            lean/MCore/BackwardAudit/R1DescentBoundary.lean
+            lean/MCore/BackwardAudit/R1SemanticBoundary.lean
+            lean/MCore/BackwardAudit/R3Contract.lean
+            lean/MCore/BackwardAudit/R2AfterR3.lean
+            audit/HypotheticalClosureOracle.lean
+            audit/BackwardWitnessExtraction.lean
+            audit/R1_without_oracle.lean
+            audit/R2_without_oracle.lean
+            audit/R3_without_oracle.lean
+          )
+          for f in "${files[@]}"; do
+            if grep -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' "$f"; then
+              echo "Forbidden sorry/admit in $f"
+              exit 1
+            fi
+            if grep -n -E '^[[:space:]]*(@\\[[^]]*\\][[:space:]]*)?(axiom|constant|constants)[[:space:]]' "$f"; then
+              echo "Forbidden axiom/constant in $f"
+              exit 1
+            fi
+          done
+
+          # Explicit placeholder/dependency count.  Generated sorryAx is also fatal.
+          python - <<'PY'
+          import pathlib, re, json
+          files = [
+              pathlib.Path('lean/MCore/BackwardAudit/HypotheticalClosureOracle.lean'),
+              pathlib.Path('lean/MCore/BackwardAudit/TypedVariationalGeometry.lean'),
+              pathlib.Path('lean/MCore/BackwardAudit/R1DescentBoundary.lean'),
+              pathlib.Path('lean/MCore/BackwardAudit/R1SemanticBoundary.lean'),
+              pathlib.Path('lean/MCore/BackwardAudit/R3Contract.lean'),
+              pathlib.Path('lean/MCore/BackwardAudit/R2AfterR3.lean'),
+              pathlib.Path('audit/HypotheticalClosureOracle.lean'),
+              pathlib.Path('audit/BackwardWitnessExtraction.lean'),
+              pathlib.Path('audit/R1_without_oracle.lean'),
+              pathlib.Path('audit/R2_without_oracle.lean'),
+              pathlib.Path('audit/R3_without_oracle.lean'),
+          ]
+          text = '\n'.join(p.read_text() for p in files)
+          counts = {
+              'sorry': len(re.findall(r'(?<![A-Za-z0-9_])sorry(?![A-Za-z0-9_])', text)),
+              'admit': len(re.findall(r'(?<![A-Za-z0-9_])admit(?![A-Za-z0-9_])', text)),
+              'axiom_decl': len(re.findall(r'(?m)^\s*axiom\s+', text)),
+              'constant_decl': len(re.findall(r'(?m)^\s*constants?\s+', text)),
+          }
+          print('BACKWARD_ORACLE_PLACEHOLDER_COUNTS=' + json.dumps(counts, sort_keys=True))
+          assert counts == {'sorry': 0, 'admit': 0, 'axiom_decl': 0, 'constant_decl': 0}
+          PY
+          if grep -F 'sorryAx' AuditOracle.log AuditWitness.log R1DescentBoundary.log R1SemanticBoundary.log R1_without_oracle.log R2_without_oracle.log R3_without_oracle.log; then
+            echo "Generated sorryAx detected"
+            exit 1
+          fi
+
+          # Positive-control theorem closure.
+          grep -F "'MCore.BackwardAudit.hypothetical_pointwise' does not depend on any axioms" AuditOracle.log
+          grep -F "'MCore.BackwardAudit.hypothetical_concrete_witness' does not depend on any axioms" AuditOracle.log
+          grep -F "'MCore.BackwardAudit.targetWitness_unfold' does not depend on any axioms" AuditWitness.log
+          grep -F "'MCore.BackwardAudit.withOracle_extracts_targetWitness' does not depend on any axioms" AuditWitness.log
+
+          # R1 semantic-boundary closure.
+          grep -F "'MCore.BackwardAudit.spread_interface_inhabited' does not depend on any axioms" R1SemanticBoundary.log
+          grep -F "'MCore.BackwardAudit.r1a_typed_family_interface_closed' does not depend on any axioms" R1SemanticBoundary.log
+          grep -F "'MCore.BackwardAudit.r1_semantic_adapter_still_open' does not depend on any axioms" R1SemanticBoundary.log
+          grep -F "'MCore.BackwardAudit.r1b_gauss_manin_match_pending' does not depend on any axioms" R1SemanticBoundary.log
+          grep -F "'MCore.BackwardAudit.r1c_cdk_match_pending' does not depend on any axioms" R1SemanticBoundary.log
+
+          # R1d/R2 boundary theorem closure.
+          grep -F "'MCore.BackwardAudit.assembleAlgebraicPointData' does not depend on any axioms" R1DescentBoundary.log
+          grep -F "'MCore.BackwardAudit.trivial_spread_has_no_qbar_hodge_point' does not depend on any axioms" R1DescentBoundary.log
+          grep -F "'MCore.BackwardAudit.r1_descent_point_still_open' does not depend on any axioms" R1DescentBoundary.log
+          grep -F "'MCore.BackwardAudit.r2_fiber_cycle_still_open' does not depend on any axioms" R1DescentBoundary.log
+
+          # Negative-control theorem closure.
+          grep -F "'MCore.BackwardAuditR1.r1_interface_is_typed' does not depend on any axioms" R1_without_oracle.log
+          grep -F "'MCore.BackwardAuditR1.r1_quantifiers_are_typed' does not depend on any axioms" R1_without_oracle.log
+          grep -F "'MCore.BackwardAuditR1.r1_counts_are_explicit' does not depend on any axioms" R1_without_oracle.log
+          grep -F "'MCore.BackwardAudit.r1d_r2_r3_yields_concrete_witness' does not depend on any axioms" R2_without_oracle.log
+          grep -F "'MCore.BackwardAudit.typed_pipeline_closes_pointwise' does not depend on any axioms" R2_without_oracle.log
+          grep -F "'MCore.BackwardAudit.per_input_spread_suffices' does not depend on any axioms" R2_without_oracle.log
+          grep -F "'MCore.BackwardAudit.r2_quantifier_match' does not depend on any axioms" R2_without_oracle.log
+          grep -F "'MCore.BackwardAudit.r2_point_production_still_open' does not depend on any axioms" R2_without_oracle.log
+          grep -F "'MCore.BackwardAudit.r1_canonical_spread_not_required' does not depend on any axioms" R2_without_oracle.log
+          grep -F "'MCore.BackwardAudit.r3_contract_yields_concrete_span' does not depend on any axioms" R3_without_oracle.log
+          grep -F "'MCore.BackwardAudit.r3_contract_yields_span' does not depend on any axioms" R3_without_oracle.log
+          grep -F "'MCore.BackwardAudit.r3_quantifier_match' does not depend on any axioms" R3_without_oracle.log
+          grep -F "'MCore.BackwardAudit.r3_transport_still_open' does not depend on any axioms" R3_without_oracle.log
+
+          # The experiment must not manufacture K27.
+          test ! -e lean/MCore/K27.lean
+      - name: Three-residue fail-proof attack gate
+        run: |
+          set -euo pipefail
+          files=(
+            lean/MCore/BackwardAudit/R1dBasepointFastPath.lean
+            lean/MCore/BackwardAudit/R1dArithmeticIntersection.lean
+            lean/MCore/BackwardAudit/R2HardCore.lean
+            lean/MCore/BackwardAudit/R3AtomicSpecialization.lean
+            lean/MCore/BackwardAudit/R3BackTransport.lean
+            lean/MCore/BackwardAudit/R3StandardBackend.lean
+            lean/MCore/BackwardAudit/R3RelativeCycleCut.lean
+            lean/MCore/BackwardAudit/R3aHilbertProperness.lean
+            lean/MCore/BackwardAudit/R3aUniversalFamilyBridge.lean
+            lean/MCore/BackwardAudit/R3aPathMatchedBridge.lean
+            lean/MCore/BackwardAudit/ThreeResidueFailProof.lean
+          )
+          for f in "${files[@]}"; do
+            if grep -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' "$f"; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+            if grep -n -E '^[[:space:]]*(@\\[[^]]*\\][[:space:]]*)?(axiom|constant|constants)[[:space:]]' "$f"; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          done
+          lake env lean lean/MCore/BackwardAudit/R1dBasepointFastPath.lean 2>&1 | tee R1dBasepointFastPath.log
+          lake env lean lean/MCore/BackwardAudit/R1dArithmeticIntersection.lean 2>&1 | tee R1dArithmeticIntersection.log
+          lake env lean lean/MCore/BackwardAudit/R2HardCore.lean 2>&1 | tee R2HardCore.log
+          lake env lean lean/MCore/BackwardAudit/R3AtomicSpecialization.lean 2>&1 | tee R3AtomicSpecialization.log
+          lake env lean lean/MCore/BackwardAudit/R3BackTransport.lean 2>&1 | tee R3BackTransport.log
+          lake env lean lean/MCore/BackwardAudit/R3StandardBackend.lean 2>&1 | tee R3StandardBackend.log
+          lake env lean lean/MCore/BackwardAudit/R3RelativeCycleCut.lean 2>&1 | tee R3RelativeCycleCut.log
+          lake env lean lean/MCore/BackwardAudit/R3aHilbertProperness.lean 2>&1 | tee R3aHilbertProperness.log
+          lake env lean lean/MCore/BackwardAudit/R3aUniversalFamilyBridge.lean 2>&1 | tee R3aUniversalFamilyBridge.log
+          lake env lean lean/MCore/BackwardAudit/R3aPathMatchedBridge.lean 2>&1 | tee R3aPathMatchedBridge.log
+          lake env lean lean/MCore/BackwardAudit/ThreeResidueFailProof.lean 2>&1 | tee ThreeResidueFailProof.log
+          if grep -F 'sorryAx' R1dBasepointFastPath.log R1dArithmeticIntersection.log R2HardCore.log R3AtomicSpecialization.log R3BackTransport.log R3StandardBackend.log R3RelativeCycleCut.log R3aHilbertProperness.log R3aUniversalFamilyBridge.log R3aPathMatchedBridge.log ThreeResidueFailProof.log; then exit 1; fi
+          grep -F "'MCore.BackwardAudit.canonicalTypePPCastCompatibility' does not depend on any axioms" R1dBasepointFastPath.log
+          grep -F "'MCore.BackwardAudit.r1d_contract_of_qbar_basepoint' does not depend on any axioms" R1dBasepointFastPath.log
+          grep -F "'MCore.BackwardAudit.r1d_contract_iff_qbar_intersection' does not depend on any axioms" R1dArithmeticIntersection.log
+          grep -F "'MCore.BackwardAudit.hodgeLocus_nonempty' does not depend on any axioms" R1dArithmeticIntersection.log
+          grep -F "'MCore.BackwardAudit.trivialSpreadNoQbar_no_qbar_intersection' does not depend on any axioms" R1dArithmeticIntersection.log
+          grep -F "'MCore.BackwardAudit.trivial_qbar_r2_payload_iff_concrete_payload' does not depend on any axioms" R2HardCore.log
+          grep -F "'MCore.BackwardAudit.specializeCombination_eval' does not depend on any axioms" R3AtomicSpecialization.log
+          grep -F "'MCore.BackwardAudit.r3_transport_of_atomic_specialization' does not depend on any axioms" R3AtomicSpecialization.log
+          grep -F "'MCore.BackwardAudit.backTransport_transportedAlpha' does not depend on any axioms" R3BackTransport.log
+          grep -F "'MCore.BackwardAudit.r3_transport_of_backTransport_backend' does not depend on any axioms" R3BackTransport.log
+          grep -F "'MCore.BackwardAudit.reverseTransportOfPathGroupoid' does not depend on any axioms" R3StandardBackend.log
+          grep -F "'MCore.BackwardAudit.backTransportLinearOfParallel' does not depend on any axioms" R3StandardBackend.log
+          grep -F "'MCore.BackwardAudit.r3_transport_of_standard_backend' does not depend on any axioms" R3StandardBackend.log
+          grep -F "'MCore.BackwardAudit.r3_standard_internal_reductions_proved' does not depend on any axioms" R3StandardBackend.log
+          grep -F "'MCore.BackwardAudit.cycleSpecializationGeometryOfRelativeBackend' does not depend on any axioms" R3RelativeCycleCut.log
+          grep -F "'MCore.BackwardAudit.r3_transport_of_relative_cycle_backend' does not depend on any axioms" R3RelativeCycleCut.log
+          grep -F "'MCore.BackwardAudit.r3_relative_cut_reduction_proved' does not depend on any axioms" R3RelativeCycleCut.log
+          grep -F "'MCore.BackwardAudit.r3_relative_cycle_extension_open' does not depend on any axioms" R3RelativeCycleCut.log
+          grep -F "'MCore.BackwardAudit.r3_relative_cycle_class_compat_open' does not depend on any axioms" R3RelativeCycleCut.log
+          grep -F "'MCore.BackwardAudit.closed_dense_is_all' does not depend on any axioms" R3aHilbertProperness.log
+          grep -F "'MCore.BackwardAudit.closed_image_alone_not_surjective' does not depend on any axioms" R3aHilbertProperness.log
+          grep -F "'MCore.BackwardAudit.proper_dominant_component_reaches_basepoint' does not depend on any axioms" R3aHilbertProperness.log
+          grep -F "'MCore.BackwardAudit.hilbert_chow_endpoint_of_proper_dominant' does not depend on any axioms" R3aHilbertProperness.log
+          grep -F "'MCore.BackwardAudit.r3a_proper_dense_reachability_proved' does not depend on any axioms" R3aHilbertProperness.log
+          grep -F "'MCore.BackwardAudit.r3a_universal_family_adapter_open' does not depend on any axioms" R3aHilbertProperness.log
+          grep -F "'MCore.BackwardAudit.endpoint_points_do_not_imply_bridge' does not depend on any axioms" R3aUniversalFamilyBridge.log
+          grep -F "'MCore.BackwardAudit.hilbertUniversalFamilyAdapterOfBridge' does not depend on any axioms" R3aUniversalFamilyBridge.log
+          grep -F "'MCore.BackwardAudit.relativeCycleExtensionOfPerCycle' does not depend on any axioms" R3aUniversalFamilyBridge.log
+          grep -F "'MCore.BackwardAudit.relativeCycleExtensionOfHilbertAdapters' does not depend on any axioms" R3aUniversalFamilyBridge.log
+          grep -F "'MCore.BackwardAudit.r3a_per_cycle_aggregation_proved' does not depend on any axioms" R3aUniversalFamilyBridge.log
+          grep -F "'MCore.BackwardAudit.r3a_bridge_existence_open' does not depend on any axioms" R3aUniversalFamilyBridge.log
+          grep -F "'MCore.BackwardAudit.r3a_universal_family_pullback_open' does not depend on any axioms" R3aUniversalFamilyBridge.log
+          grep -F "'MCore.BackwardAudit.path_blind_bridge_does_not_certify_exact_projection' does not depend on any axioms" R3aPathMatchedBridge.log
+          grep -F "'MCore.BackwardAudit.hilbertUniversalFamilyAdapterOfMatchedBridge' does not depend on any axioms" R3aPathMatchedBridge.log
+          grep -F "'MCore.BackwardAudit.relativeCycleExtensionOfMatchedHilbertData' does not depend on any axioms" R3aPathMatchedBridge.log
+          grep -F "'MCore.BackwardAudit.r3a_path_blind_promotion_rejected' does not depend on any axioms" R3aPathMatchedBridge.log
+          grep -F "'MCore.BackwardAudit.r3a_matched_data_to_r3a_proved' does not depend on any axioms" R3aPathMatchedBridge.log
+          grep -F "'MCore.BackwardAudit.r3a_exact_path_bridge_open' does not depend on any axioms" R3aPathMatchedBridge.log
+          grep -F "'MCore.BackwardAudit.r3a_matched_universal_family_open' does not depend on any axioms" R3aPathMatchedBridge.log
+          grep -F "'MCore.BackwardAudit.all_three_residues_yield_concrete_payload' does not depend on any axioms" ThreeResidueFailProof.log
+          grep -F "'MCore.BackwardAudit.all_three_residues_yield_hodge' does not depend on any axioms" ThreeResidueFailProof.log
+          grep -F "'MCore.BackwardAudit.fail_proof_residues_open' does not depend on any axioms" ThreeResidueFailProof.log
+          ! grep -R -n -E 'HODGE_PROVED[[:space:]]*[:=][[:space:]]*true|"HODGE_PROVED"[[:space:]]*:[[:space:]]*true' certificates/MCCS-HDG
+      - name: Journal reduction certificate fail-closed gate
+        run: |
+          set -euo pipefail
+          lake env lean audit/JournalCertificate.lean 2>&1 | tee JournalCertificate.log
+          if grep -F 'sorryAx' JournalCertificate.log; then exit 1; fi
+          grep -F "'MCore.JournalAudit.certified_reduction_state' does not depend on any axioms" JournalCertificate.log
+          python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path('certificates/MCCS-HDG/JOURNAL-REDUCTION-v1.json')
+          d=json.loads(p.read_text())
+          assert d['classification']=='FORMAL_REDUCTION_CERTIFICATE_NOT_HODGE_PROOF'
+          assert d['HODGE_PROVED'] is False
+          assert d['may_export_proof'] is False
+          assert d['general_hodge_status']=='OPEN_BRIDGE'
+          assert d['epistemic_firewall']['solution_claim_permitted'] is False
+          assert d['epistemic_firewall']['clay_prize_claim_permitted'] is False
+          assert d['epistemic_firewall']['downstream_may_consume_as_hodge_proof'] is False
+          assert set(d['open_mathematical_residues'])=={'R1d','R2','R3'}
+          assert d['certified_reductions']['K26']['source_commit']=='8cc6a5f004457a47e11e981cbd1852c98f2bd5c0'
+          assert d['certified_reductions']['R3']['source_head']=='532d9ec8dbcd707bf4e3708cac7c88910126023f'
+          assert d['certified_reductions']['R3']['ci_run']==35519137684
+          assert d['certified_reductions']['R2']['source_head']=='dbea78e64e65215203be5b34357607fcc2f6deab'
+          assert d['certified_reductions']['R2']['ci_run']==35519288075
+          assert d['certified_reductions']['R1d']['source_head']=='2c261d8ff9569073a651db3621cf989e2f6d5ebb'
+          assert d['certified_reductions']['R1d']['ci_run']==35519948080
+          assert d['auxiliary_fixture']['source_head']=='e1d5e6a4d7a75630a4c17a141d667c1961187e7e'
+          assert d['auxiliary_fixture']['ci_run']==35518910480
+          md=pathlib.Path('certificates/MCCS-HDG/JOURNAL-REDUCTION-v1.md').read_text()
+          assert 'NOT A PROOF OF THE HODGE CONJECTURE' in md
+          assert 'HODGE_PROVED=false' in md
+          assert 'may_export_proof=false' in md
+          PY
+          if grep -R -n -E 'HODGE_PROVED[[:space:]]*[:=][[:space:]]*true|"HODGE_PROVED"[[:space:]]*:[[:space:]]*true' certificates/MCCS-HDG; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+      - {name: Clean reproduction, run: 'lake clean && lake build MCore.K6 && lake build MCore.K26 && lake build MCore.FinalAttack && lake build MCore && python m_core/algebra_audit.py --target MCore.K6'}

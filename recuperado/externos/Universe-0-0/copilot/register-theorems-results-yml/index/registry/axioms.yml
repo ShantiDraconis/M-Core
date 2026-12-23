@@ -1,0 +1,365 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# Axioms Registry
+# ═══════════════════════════════════════════════════════════════════════════════
+#
+# Complete registry of all axioms used in the Universe-0-0 mathematical system.
+# Organized by axiom category with formal statements, dependencies, and usage.
+#
+# This registry implements the T₀/₀ theory defined in docs/formal-axioms.md
+#
+# Schema:
+#   - id: Unique axiom identifier
+#   - name: Short name
+#   - category: foundation | i-constant | collapse | geometric
+#   - formal_statement: Mathematical formulation
+#   - plain_language: Non-technical description
+#   - dependencies: Other axioms required
+#   - used_by: Problems and agents that use this axiom
+#   - references: Source documents
+#
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# FOUNDATION AXIOMS
+# Classical mathematical foundations (ZFC + Analysis)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+foundation_axioms:
+  - id: A0.1
+    name: "Existence of ℝ"
+    category: foundation
+    formal_statement: "There exists a complete ordered field ℝ."
+    plain_language: "The real numbers exist with all standard properties."
+    dependencies: [ZFC]
+    used_by:
+      problems: [RH, NS, BSD, YM, HODGE, PvsNP]
+      agents: [agent-ANALYTIC, agent-PDE, agent-PHYSICS]
+    references:
+      - "Dedekind cuts construction"
+      - "Cauchy sequence completion"
+
+  - id: A0.2
+    name: "Existence of ℂ"
+    category: foundation
+    formal_statement: "ℂ = ℝ × ℝ with the standard complex structure: i² = -1."
+    plain_language: "The complex numbers exist as the algebraic closure of ℝ."
+    dependencies: [A0.1]
+    used_by:
+      problems: [RH, BSD, HODGE]
+      agents: [agent-RH, agent-BSD, agent-HODGE, agent-ANALYTIC]
+    references:
+      - "Standard complex analysis texts"
+
+  - id: A0.3
+    name: "Existence of ζ"
+    category: foundation
+    formal_statement: |
+      The Riemann zeta function ζ: ℂ∖{1} → ℂ exists and satisfies:
+      - ζ(s) = Σ_{n=1}^∞ 1/n^s for Re(s) > 1
+      - ζ extends meromorphically to ℂ with simple pole at s=1
+      - ζ satisfies the functional equation
+    plain_language: "The Riemann zeta function exists with its classical properties."
+    dependencies: [A0.1, A0.2]
+    used_by:
+      problems: [RH]
+      agents: [agent-RH, agent-ANALYTIC]
+    references:
+      - "Riemann 1859"
+      - "Titchmarsh 'Theory of the Riemann Zeta-function'"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# I-CONSTANT AXIOMS
+# Core axioms defining the I = 0/0 constant
+# ═══════════════════════════════════════════════════════════════════════════════
+
+i_constant_axioms:
+  - id: A1
+    name: "Existence of I"
+    category: i-constant
+    formal_statement: "∃I: I ∉ ℂ ∧ I ∈ ℂ_I"
+    plain_language: "The I-constant exists and is not a standard complex number."
+    dependencies: [A0.2]
+    used_by:
+      problems: [RH, NS, BSD, YM, HODGE, PvsNP]
+      agents: [agent-I-CONSTANT, agent-SBFE]
+    references:
+      - "docs/formal-axioms.md"
+      - "articles/i-constant-core"
+
+  - id: A2
+    name: "Externality"
+    category: i-constant
+    formal_statement: "∀z ∈ ℂ: I ≠ z"
+    plain_language: "I is distinct from all complex numbers."
+    dependencies: [A1, A0.2]
+    used_by:
+      problems: [RH, NS, BSD, YM, HODGE, PvsNP]
+      agents: [agent-I-CONSTANT]
+    references:
+      - "docs/formal-axioms.md"
+
+  - id: A3
+    name: "Commutativity"
+    category: i-constant
+    formal_statement: "∀z ∈ ℂ: I · z = z · I ∧ I + z = z + I"
+    plain_language: "I commutes with all complex numbers under addition and multiplication."
+    dependencies: [A1, A0.2]
+    used_by:
+      problems: [RH, NS, BSD, YM, HODGE, PvsNP]
+      agents: [agent-I-CONSTANT]
+    references:
+      - "docs/formal-axioms.md"
+
+  - id: A4
+    name: "Idempotence"
+    category: i-constant
+    formal_statement: "I² = I"
+    plain_language: "The I-constant is idempotent: squaring it gives itself."
+    dependencies: [A1]
+    alternative_axiom:
+      id: "A4'"
+      name: "I-Involution"
+      formal_statement: "I² = 1"
+      note: "Alternative formulation making I an involution"
+    used_by:
+      problems: [RH, NS, BSD, YM, HODGE, PvsNP]
+      agents: [agent-I-CONSTANT, agent-SBFE]
+    references:
+      - "docs/formal-axioms.md"
+    properties:
+      - "I is a projection-like element"
+      - "Powers: I^n = I for all n ≥ 1"
+
+  - id: A5
+    name: "Collapse Fixation"
+    category: i-constant
+    formal_statement: "Δ(I) = I"
+    plain_language: "The collapse operator Δ fixes I."
+    dependencies: [A1]
+    used_by:
+      problems: [RH, NS, BSD, YM, HODGE, PvsNP]
+      agents: [agent-I-CONSTANT, agent-SBFE]
+    references:
+      - "docs/formal-axioms.md"
+      - "articles/sbfe-field-equation"
+    interpretation: "I is a fixed point of the collapse dynamics"
+
+  - id: A6
+    name: "Phase Structure"
+    category: i-constant
+    formal_statement: "I ∈ [0, 1] in the phase interpretation"
+    plain_language: "I takes values in [0,1] where 0 is coherent and 1 is collapse."
+    dependencies: [A1]
+    used_by:
+      problems: [RH, NS, BSD, YM, HODGE, PvsNP]
+      agents: [agent-I-CONSTANT, agent-SBFE]
+    references:
+      - "docs/formal-axioms.md"
+    interpretation:
+      I_equals_0: "Fully coherent state, no collapse"
+      I_equals_1: "Fully collapsed state"
+      I_in_between: "Partial collapse / partial coherence"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# COLLAPSE AXIOMS
+# Problem-specific collapse conditions
+# ═══════════════════════════════════════════════════════════════════════════════
+
+collapse_axioms:
+  - id: RH-Collapse
+    name: "Riemann Hypothesis Collapse"
+    category: collapse
+    formal_statement: |
+      ∀s_a ∈ ℂ: [ζ(s_a) = 0 ∧ Re(s_a) ≠ 1/2 ∧ ∇Φ(I, s_a) = 0 ∧ Φ bounded] → I = 1
+    plain_language: |
+      If there exists a zero of ζ off the critical line, and if (I, s_a) is a
+      critical point of the collapse functional Φ with Φ bounded, then I must
+      equal 1 (full collapse).
+    dependencies: [A0.3, A1, A5, A6]
+    used_by:
+      problems: [RH]
+      agents: [agent-RH, agent-SBFE, agent-I-CONSTANT]
+    references:
+      - "docs/formal-axioms.md"
+      - "articles/millennium-riemann-I"
+    implications:
+      - "Anomalous zeros cause collapse"
+      - "If I ≠ 1 (coherent), then RH holds"
+      - "Provides obstruction argument for off-line zeros"
+
+  - id: NS-Collapse
+    name: "Navier-Stokes Collapse"
+    category: collapse
+    formal_statement: |
+      ∀u: [u solves NS on [0, T*) ∧ lim_{t→T*} ||∇u|| = ∞ ∧ sup_t Φ_NS < ∞] 
+        → lim_{t→T*} I = 1
+    plain_language: |
+      If a solution u to Navier-Stokes develops a blow-up at time T*, and if
+      the NS collapse functional remains bounded, then I approaches 1 (collapse).
+    dependencies: [A0.1, A1, A5, A6]
+    used_by:
+      problems: [NS]
+      agents: [agent-NS, agent-SBFE, agent-I-CONSTANT]
+    references:
+      - "docs/formal-axioms.md"
+      - "articles/millennium-navier-stokes-I"
+    implications:
+      - "Blow-up causes I → 1 collapse"
+      - "If I ≠ 1 (coherent), solutions remain smooth"
+      - "SBFE provides regularization mechanism"
+
+  - id: Coherence
+    name: "Coherence Axiom"
+    category: collapse
+    formal_statement: "I ≠ 1 in the coherent phase"
+    plain_language: "The system does not collapse under normal conditions."
+    dependencies: [A6]
+    used_by:
+      problems: [RH, NS, BSD, YM, HODGE, PvsNP]
+      agents: [agent-SBFE, agent-I-CONSTANT]
+    references:
+      - "docs/formal-axioms.md"
+    interpretation: "Physical/mathematical systems exist in coherent (I < 1) state"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# GEOMETRIC AXIOMS
+# Axioms relating I to geometric structure
+# ═══════════════════════════════════════════════════════════════════════════════
+
+geometric_axioms:
+  - id: G1
+    name: "Metric Existence"
+    category: geometric
+    formal_statement: "For each I ∈ [0, 1], there exists a metric g_I on the relevant space."
+    plain_language: "Each value of I defines a geometric metric."
+    dependencies: [A6]
+    used_by:
+      problems: [YM, HODGE]
+      agents: [agent-YM, agent-TOPOLOGY, agent-SBFE]
+    references:
+      - "docs/formal-axioms.md"
+      - "docs/geometry-formalization.md"
+
+  - id: G2
+    name: "Cone Correspondence"
+    category: geometric
+    formal_statement: "I = 1 if and only if the metric has a conical singularity."
+    plain_language: "Collapse (I = 1) corresponds to a metric singularity."
+    dependencies: [G1, A6]
+    used_by:
+      problems: [YM, NS]
+      agents: [agent-YM, agent-PHYSICS, agent-SBFE]
+    references:
+      - "docs/formal-axioms.md"
+    interpretation: "Collapse creates geometric singularities"
+
+  - id: G3
+    name: "Smooth Limit"
+    category: geometric
+    formal_statement: "As I → 0, the metric g_I → g_smooth (the standard smooth metric)."
+    plain_language: "Full coherence (I = 0) gives smooth geometry."
+    dependencies: [G1, A6]
+    used_by:
+      problems: [YM, NS, HODGE]
+      agents: [agent-YM, agent-HODGE, agent-SBFE]
+    references:
+      - "docs/formal-axioms.md"
+    interpretation: "Coherent phase has smooth, well-behaved geometry"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# CLASSICAL SUPPORTING AXIOMS
+# Standard mathematical axioms used as background
+# ═══════════════════════════════════════════════════════════════════════════════
+
+classical_axioms:
+  - id: ZFC
+    name: "Zermelo-Fraenkel with Choice"
+    category: foundation
+    description: "Standard set-theoretic foundation for mathematics"
+    components:
+      - "Extensionality"
+      - "Pairing"
+      - "Union"
+      - "Power Set"
+      - "Infinity"
+      - "Separation (Comprehension)"
+      - "Replacement"
+      - "Foundation (Regularity)"
+      - "Choice"
+    used_by:
+      problems: [RH, NS, BSD, YM, HODGE, PvsNP]
+    references:
+      - "Kunen 'Set Theory'"
+
+  - id: Wightman
+    name: "Wightman Axioms"
+    category: foundation
+    description: "Axiomatic framework for quantum field theory"
+    components:
+      - "Poincaré covariance"
+      - "Spectral condition (positive energy)"
+      - "Existence of vacuum"
+      - "Hermiticity"
+      - "Local commutativity (microcausality)"
+    used_by:
+      problems: [YM]
+      agents: [agent-YM, agent-PHYSICS]
+    references:
+      - "Streater-Wightman 'PCT, Spin and Statistics'"
+
+  - id: Church-Turing
+    name: "Church-Turing Thesis"
+    category: foundation
+    description: "Any effectively computable function is Turing computable"
+    used_by:
+      problems: [PvsNP]
+      agents: [agent-COMPLEXITY, agent-COMPUTATION]
+    references:
+      - "Church 1936"
+      - "Turing 1936"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# AXIOM DEPENDENCY GRAPH
+# ═══════════════════════════════════════════════════════════════════════════════
+
+dependency_structure:
+  levels:
+    level_0: ["ZFC", "Church-Turing", "Wightman"]
+    level_1: ["A0.1", "A0.2", "A0.3"]
+    level_2: ["A1", "A2", "A3"]
+    level_3: ["A4", "A5", "A6"]
+    level_4: ["G1", "G2", "G3"]
+    level_5: ["RH-Collapse", "NS-Collapse", "Coherence"]
+  
+  diagram: |
+    ZFC
+     ↓
+    A0.1 (ℝ) ← A0.2 (ℂ) ← A0.3 (ζ)
+     ↓
+    A1 (∃I) ← A2 (Externality) ← A3 (Commutativity)
+     ↓
+    A4 (I²=I) ← A5 (Δ(I)=I) ← A6 (Phase)
+     ↓
+    G1 (Metric) ← G2 (Cone) ← G3 (Smooth)
+     ↓
+    RH-Collapse / NS-Collapse / Coherence
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# CONSISTENCY
+# ═══════════════════════════════════════════════════════════════════════════════
+
+consistency:
+  theorem: "If ZFC is consistent, then T₀/₀ is consistent."
+  proof_strategy:
+    - "Construct model M of T₀/₀ within ZFC"
+    - "Interpret I as formal symbol with specified properties"
+    - "Verify all axioms hold in M"
+  construction:
+    - "ℂ_I = ℂ ∪ {*} where * = {ℂ}"
+    - "Interpret I as *"
+    - "Define operations extending ℂ operations"
+    - "Verify A1-A6 hold"
+  open_questions:
+    - "Is RH-Collapse independent of ZFC + A1-A6?"
+    - "Is NS-Collapse independent of ZFC + A1-A6?"
+  conjecture: "Collapse axioms are consistent with but not provable from ZFC + A1-A6"

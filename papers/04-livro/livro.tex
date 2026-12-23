@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[brazil]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\setlength{\emergencystretch}{4em}
+\tolerance=2000
+\hbadness=10000
+
+% Teoremas
+\newtheorem{teorema}{Teorema}[chapter]
+\newtheorem{proposicao}[teorema]{Proposição}
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{corolario}[teorema]{Corolário}
+\newtheorem{metateorema}[teorema]{Metateorema}
+\theoremstyle{definition}
+\newtheorem{definicao}[teorema]{Definição}
+\newtheorem{obrigacao}[teorema]{Obrigação}
+\newtheorem{observacao}[teorema]{Observação}
+\newtheorem{lacuna}[teorema]{Lacuna}
+\newtheorem{refutacao}[teorema]{Refutação}
+
+% Nomes de declarações Lean (quebram em . e _). Cada \D{...} é conferido pelo gerador
+% gerado/gen_decls.py contra o código-fonte e entra no Apêndice A com estado e axiomas.
+\DeclareUrlCommand\D{\urlstyle{tt}\def\UrlBreaks{\do\.\do\_}}
+\DeclareUrlCommand\F{\urlstyle{tt}\def\UrlBreaks{\do\/\do\.\do\_}}
+\DeclareRobustCommand{\st}[1]{\textsf{\small\detokenize{#1}}}
+\newcommand{\leannames}[1]{{\normalfont\small Lean: #1.}\par\noindent\ignorespaces}
+\newcommand{\estado}[1]{\hfill[\st{#1}]}
+\newcommand{\statusbox}[1]{%
+  \begin{center}\fbox{\parbox{0.94\linewidth}{\small #1}}\end{center}}
+\newcommand{\Nat}{\mathbb N}
+\newcommand{\RH}{\mathrm{RH}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\Con}{\mathrm{Con}}
+\newcommand{\Prov}{\mathrm{Prov}}
+
+\input{gerado/proveniencia.tex}
+
+\title{\textbf{M-Core}\\[0.6em]
+\Large Formalização dos sete problemas por todas as frentes\\[0.3em]
+\large lógica, classe lógica e independência, convergência e FDE, refutações}
+\author{Tiago Fagliari\\ \small ORCID \href{https://orcid.org/0009-0006-6874-3910}{0009-0006-6874-3910}}
+\date{Rascunho de \livrodata\\ \small Fonte: \url{https://github.com/ShantiDraconis/M-Core},
+  commit \texttt{\livrocommit}}
+
+\begin{document}
+\frontmatter
+\maketitle
+\tableofcontents
+\input{cap/00-prefacio}
+
+\mainmatter
+\part{Fundamentos}
+\input{cap/01-estados}
+\input{cap/02-fde}
+\input{cap/03-frente-logica}
+\input{cap/04-frente-independencia}
+\input{cap/05-convergencia-refutacao}
+
+\part{Hipótese de Riemann}\label{part:rh}
+\input{cap/10-rh}
+
+\part{P versus NP}\label{part:pnp}
+\input{cap/20-pnp}
+
+\part{Navier--Stokes}\label{part:ns}
+\input{cap/30-ns}
+
+\part{Yang--Mills}\label{part:ym-ref}
+\input{cap/40-ym}
+
+\part{Birch e Swinnerton-Dyer}\label{part:bsd}
+\input{cap/50-bsd}
+
+\part{Conjectura de Hodge}\label{part:hodge-ref}
+\input{cap/60-hodge}
+
+\part{Conjectura de Beal}\label{part:beal}
+\input{cap/70-beal}
+
+\part{Síntese}
+\input{cap/80-sintese}
+
+\appendix
+\input{gerado/apendice-declaracoes.tex}
+\input{cap/90-apendice-reproducao}
+\input{cap/92-falhas}
+
+\end{document}

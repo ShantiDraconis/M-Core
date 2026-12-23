@@ -1,0 +1,61 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/m-core-riemann",
+ "branch": "atk/rh-multistate-decay-hardening-20261001",
+ "branch_state": "parada",
+ "head_commit": "a1495a01440ff469c5c17e493f6cb409fd56bfa4",
+ "head_commit_date": "2026-10-01T16:49:44+02:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "a1495a01440ff469c5c17e493f6cb409fd56bfa4",
+   "date": "2026-10-01T16:49:44+02:00",
+   "subject": "build: include multistate decay firewall"
+  },
+  {
+   "commit": "0ab16337c2a0c312a28c81bdc4d66aa4014e13b6",
+   "date": "2026-10-01T16:49:25+02:00",
+   "subject": "audit: refute trivial multistate decay interface and add hardened real decay"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-10T04:38:10+00:00",
+  "lean": [
+   "leanprover/lean4:v4.19.0"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "MCore.RiemannMultistate.every_sequence_has_legacy_weighted_decay",
+   "file": "lean/MCore/Frontier/MultistateSNFirewall.lean",
+   "line": 17,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{Scalar : Type} (s : Nat → Scalar) : Nonempty (WeightedModularBilinearDecay Scalar)"
+  },
+  {
+   "name": "MCore.RiemannMultistate.legacy_decay_is_structurally_trivial",
+   "file": "lean/MCore/Frontier/MultistateSNFirewall.lean",
+   "line": 23,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{Scalar : Type} (s : Nat → Scalar) : ∃ d : WeightedModularBilinearDecay Scalar, d.sequence = s"
+  }
+ ],
+ "closed": 2,
+ "files_sha256": {
+  "lake-manifest.json": "b32a0f59f0ac9408fa55d483e9c6c32ca4a6acdc41282f361044f79f51e56dfc",
+  "lakefile.toml": "bab668b3643dcfe580a867f0d817f1b4c131f81ae4afb2eb65b5c197642637c0",
+  "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+  "lean/MCore/Frontier/MultistateSN.lean": "31526d095cd8a5088ac9344f80cb81b8140bdc97a28521b36b1cbe5715fd39e6",
+  "lean/MCore/Frontier/MultistateSNFirewall.lean": "2a91726d11fdb92d7b067a4abed579ce3207c8d16d2ee9f21f2cb2344fc616ed",
+  "lean/MCore/Signature.lean": "454a8e93beab7748d13594d52eaba9c5fba714c2fe85d1ea1f4fc1c3acdd63f2"
+ },
+ "published_at": "2026-11-11T15:17:28Z",
+ "certificate_sha256": "dece53f6919a77779f24bd6b102a8007467732c0900505c3687d727520764982"
+}

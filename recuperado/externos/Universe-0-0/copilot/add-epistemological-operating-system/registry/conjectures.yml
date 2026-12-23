@@ -1,0 +1,158 @@
+# Universe-00 Conjectures Registry
+#
+# Research programs and conjectural claims in Universe-00.
+# These are honest about their uncertain status.
+
+version: "1.0.0"
+last_updated: "2025-12-31"
+
+conjectures:
+  - id: "conjecture-rh-frontier"
+    name: "Riemann Hypothesis as Frontier"
+    category: "millennium-problems"
+    statement: |
+      The Riemann Hypothesis can be formulated as a statement about
+      regime boundaries: zeros of ζ(s) represent limit states where
+      classical analysis requires transition to I-framework.
+    status: "CONJECTURAL"
+    confidence: "high"
+    evidence:
+      - "Numerical verification of first 10^13 zeros"
+      - "I-framework provides natural interpretation"
+      - "Functional equation respects regime structure"
+    research_program: |
+      1. Formalize critical line as regime boundary
+      2. Show zeros as limit states in Classical regime
+      3. Prove zeros become values in I-extended regime
+      4. Demonstrate this proves RH
+    file: "Universe00/Examples/RH.lean"
+    dependencies:
+      - "Universe-00 kernel (I-constant)"
+      - "Law 1 (Limit Preservation)"
+      - "Law 3 (Explicit Regimes)"
+    open_questions:
+      - "Complete formal verification in Lean"
+      - "Bridge to classical RH statement"
+      - "Computational validation"
+    
+  - id: "conjecture-ns-blowup"
+    name: "Navier-Stokes Blow-up as Limit"
+    category: "millennium-problems"
+    statement: |
+      Navier-Stokes blow-up (if it occurs) is a limit state where
+      regularity is lost and the system requires regime transition.
+    status: "CONJECTURAL"
+    confidence: "medium"
+    evidence:
+      - "Numerical simulations show potential blow-up scenarios"
+      - "Energy functionals approach boundaries"
+      - "Regularity breaks in finite time for some PDEs"
+    research_program: |
+      1. Formalize NS regularity as regime property
+      2. Show blow-up as LimitState.RegimeBoundary
+      3. Characterize transition to regularized/weak solutions
+      4. Connect to global existence question
+    file: "Universe00/Examples/NavierStokes.lean"
+    dependencies:
+      - "Universe-00 kernel"
+      - "Law 1 (Limit Preservation)"
+      - "Functional analysis framework"
+      
+  - id: "conjecture-p-neq-np"
+    name: "P ≠ NP via Regime Separation"
+    category: "millennium-problems"
+    statement: |
+      P ≠ NP can be proven by showing that verification (P) and search (NP)
+      operate in fundamentally different regimes that cannot be unified
+      without losing structure.
+    status: "CONJECTURAL"
+    confidence: "low"
+    evidence:
+      - "Empirical hardness of NP-complete problems"
+      - "No polynomial-time algorithms found after 50+ years"
+      - "Complexity barriers suggest regime separation"
+    research_program: |
+      1. Formalize P and NP as different regimes
+      2. Show that P→NP transition loses essential structure
+      3. Prove structure loss contradicts polynomial-time reduction
+      4. Bridge to classical P vs NP statement
+    file: "Universe00/Examples/PvsNP.lean"
+    dependencies:
+      - "Universe-00 kernel"
+      - "Law 3 (Explicit Regimes)"
+      - "Complexity theory framework"
+    open_questions:
+      - "Formalize 'essential structure' precisely"
+      - "Complete impossibility proof"
+      - "Peer review by complexity theorists"
+
+  - id: "conjecture-regime-completeness"
+    name: "Regime System Completeness"
+    category: "meta-theory"
+    statement: |
+      The six regimes (Classical, Constructive, Meadow, Paraconsistent,
+      Extreme, Regularized) form a complete system for mathematical
+      boundary handling.
+    status: "CONJECTURAL"
+    confidence: "medium"
+    evidence:
+      - "Covers major mathematical frameworks"
+      - "Handles known boundary cases"
+      - "Extensible via Custom regime"
+    research_program: |
+      1. Survey all known mathematical frameworks
+      2. Show each maps to a Universe-00 regime
+      3. Prove no essential case is missing
+      4. Or extend regime system as needed
+    open_questions:
+      - "Are there fundamentally different boundary types?"
+      - "Can all mathematics be regime-categorized?"
+      
+  - id: "conjecture-falsifiability-protocol"
+    name: "Universe-00 Falsifiability Protocol"
+    category: "meta-theory"
+    statement: |
+      The Universe-00 system can be falsified by:
+      1. Finding internal inconsistency (laws contradict)
+      2. Reducing to existing framework (no new content)
+      3. Showing a better system exists (without limits)
+      4. Proving operational ineffectiveness
+    status: "CONJECTURAL"
+    confidence: "high"
+    justification: |
+      This is the honest statement of how to refute Universe-00.
+      A serious system must declare its falsification criteria.
+    research_program: |
+      1. Formalize each falsification route
+      2. Create test suites for each
+      3. Invite external validation/attack
+      4. Maintain transparent failure tracking
+
+metadata:
+  governance:
+    maintainer: "Universe-00 Research Team"
+    review_process: |
+      Conjectures must:
+      1. State claim clearly
+      2. Provide evidence/rationale
+      3. Declare confidence level
+      4. Define research program
+      5. List open questions
+      
+    status_updates: |
+      When a conjecture is:
+      - Proven → Move to theorems, update status to PROVED
+      - Refuted → Document refutation, archive
+      - Stagnant → Mark as inactive
+      
+  epistemology:
+    honesty: |
+      Conjectures are honest about uncertainty.
+      They don't pretend to be proven.
+      They provide clear research direction.
+      They invite falsification.
+    
+    anti_cult: |
+      This registry prevents Universe-00 from becoming a belief system.
+      Everything conjectural is labeled as such.
+      No claims are sacred or immune to refutation.

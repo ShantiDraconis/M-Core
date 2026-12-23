@@ -5,16 +5,17 @@ Nenhum `axiom` nos namespaces do projeto. 91 proposições fechadas aparecem com
 
 | Classe | Quantas |
 |---|---|
-| (a) provada no kernel | 1 |
+| (a) provada no kernel | 2 |
 | (b) refutada no kernel | 1 |
-| (c) equivalente ou mais forte que um w_i, aberta | 44 |
+| (c) equivalente ou mais forte que um w_i, aberta | 43 |
 | (c) negação de um w_i (hipótese de refutação) | 7 |
 | (c) teorema publicado, ainda não formalizado | 35 |
 | (c) certificado numérico externo | 3 |
 
-Descarregadas: 2 de 91 (`ATK.VarreduraHipoteses`).
+Descarregadas: 3 de 91 (`ATK.VarreduraHipoteses`, `ATK.MapaLacunas`).
 * `BaezDuarteCriterion` — (a): já é teorema (`baezDuarteCriterion`); 7 teoremas a usam.
 * `LogDerivPositivity` — (b): falsa, `Re(ζ′/ζ)(2) = −Σ Λ(n)/n² < 0`; a rota `logDerivPositivity_implies_RH` é vácua.
+* `RH_Edrei` (RH.2) — (a): já é teorema (`ATK.XiCresc.tn_de_rh`), descarregada em `ATK.MapaLacunas.rh_edrei`; 5 teoremas a usam.
 
 As 35 de classe (c-ext) são teoremas da literatura (modularidade, Mordell–Weil, Darmon–Merel, Hadamard, Riemann–von Mangoldt, Hardy, existência local de NS…): verdadeiras, mas a prova não está na Mathlib nem no ATK. Cada uma é uma lacuna de formalização, não uma hipótese aberta.
 
@@ -50,7 +51,7 @@ As 35 de classe (c-ext) são teoremas da literatura (modularidade, Mordell–Wei
 | `ATK.Conditional.Riemann.UniformLogBound` | 12 | c-w | RH | equivalente ou mais forte que RH; aberto |
 | `ATK.Termos.RH.produtor` | 8 | c-w | RH | equivalente ou mais forte que RH; aberto |
 | `ATK.ObligationChains.RH_TN` | 6 | c-w | RH | equivalente ou mais forte que RH; aberto |
-| `ATK.ObligationChains.RH_Edrei` | 5 | c-w | RH | RH ⇒ TN (elo RH.2, Edrei/Aissen–Schoenberg–Whitney) |
+| `ATK.ObligationChains.RH_Edrei` | 5 | a | RH | descarregada: `ATK.MapaLacunas.rh_edrei` (= `XiCresc.tn_de_rh`) |
 | `ATK.Termos.Beal.produtor` | 4 | c-w | RH | equivalente ou mais forte que RH; aberto |
 | `ATK.Discovery.Produtores.ProdutorGanho` | 3 | c-w | RH | ganho D_n/(n+2) ≤ D_n − D_{n+1} do defeito do texto; aberto |
 | `ATK.ZeroClasses.PiLiRH.ThetaLog3` | 2 | c-w | RH | equivalente ou mais forte que RH; aberto |

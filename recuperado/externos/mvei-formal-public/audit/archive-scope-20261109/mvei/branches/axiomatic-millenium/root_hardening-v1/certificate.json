@@ -1,0 +1,77 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/axiomatic-millenium",
+ "branch": "root/hardening-v1",
+ "branch_state": "parada",
+ "head_commit": "2fe5c125a538ef456e9b448d7eefff2c74b0eac2",
+ "head_commit_date": "2026-09-26T09:23:48+01:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "2fe5c125a538ef456e9b448d7eefff2c74b0eac2",
+   "date": "2026-09-26T09:23:48+01:00",
+   "subject": "root: include hardening contracts"
+  },
+  {
+   "commit": "99f593d4da2b69fbdd5b1d5b86b0b4075865b80f",
+   "date": "2026-09-26T09:23:45+01:00",
+   "subject": "root: add frozen hash minimality and audited EGC contracts"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-05T15:19:16+00:00",
+  "lean": [
+   "leanprover/lean4:v4.24.0"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "AxiomaticMillenium.audited_egc_proves_root",
+   "file": "AxiomaticMillenium/RootHardening.lean",
+   "line": 84,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "{C : RootContract} (e : AuditedEGC C) : C.root.statement"
+  },
+  {
+   "name": "AxiomaticMillenium.audited_egc_used_axioms_declared",
+   "file": "AxiomaticMillenium/RootHardening.lean",
+   "line": 90,
+   "state": "erro",
+   "axioms_beyond_standard": [],
+   "statement": "{C : RootContract} (e : AuditedEGC C) (n : Name) (hn : n ∈ e.axiomAudit.used) : n ∈ C.root.declaredBase"
+  },
+  {
+   "name": "AxiomaticMillenium.bounded_search_no_smaller",
+   "file": "AxiomaticMillenium/RootHardening.lean",
+   "line": 51,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "{C : RootContract} {target : Frontier} (S : BoundedMinimalitySearch C target) : ∀ s : List AtomKey, s.Nodup → s.length < target.atoms.length → s.length ≤ S.searchBound → ¬ ((∀ a, a ∈ s → C.atomSpace.term a) → C.root.statement)"
+  },
+  {
+   "name": "AxiomaticMillenium.canonical_reduced_frontier_nodup",
+   "file": "AxiomaticMillenium/RootHardening.lean",
+   "line": 19,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(f : CanonicalReducedFrontier) : f.frontier.atoms.Nodup"
+  }
+ ],
+ "closed": 2,
+ "files_sha256": {
+  "AxiomaticMillenium/RootContract.lean": "e696cdee10336124a038c75044329ba631fda503b423529433f41677d81b5bf7",
+  "AxiomaticMillenium/RootHardening.lean": "e03831ef7d68e7e2d4e3099df220264255a45f15fbc2d7c10d19979186f2ad8f",
+  "lakefile.toml": "af890aeeed4cae565a20cdd6e213ac2a78315521ea4e1aa09e37074aad06baef",
+  "lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+ },
+ "published_at": "2026-11-05T17:42:59Z",
+ "certificate_sha256": "2a92d7605fc63c7d416af021273563857ad054b5c04519adbdbdeaf8015dbada"
+}

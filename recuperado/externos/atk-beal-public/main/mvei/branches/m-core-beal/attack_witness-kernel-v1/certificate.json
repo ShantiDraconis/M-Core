@@ -1,0 +1,90 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/m-core-beal",
+ "branch": "attack/witness-kernel-v1",
+ "branch_state": "parada",
+ "head_commit": "a8da5b8c89d00c6b2369c867d748d0d3855dc509",
+ "head_commit_date": "2026-09-19T11:24:49+02:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "a8da5b8c89d00c6b2369c867d748d0d3855dc509",
+   "date": "2026-09-19T11:24:49+02:00",
+   "subject": "cert: record green frontier certificate 2026-09-19"
+  },
+  {
+   "commit": "ccf054d669b269b09f3b65f840ac2745daf4e821",
+   "date": "2026-09-19T10:46:32+02:00",
+   "subject": "ci: explicitly certify witness kernel"
+  },
+  {
+   "commit": "9db3b856cdc093a7200088117e8370e09d051655",
+   "date": "2026-09-19T10:43:04+02:00",
+   "subject": "attack: isolate Beal common-prime witness constructor kernel"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-10T04:38:10+00:00",
+  "lean": [
+   "leanprover/lean4:v4.19.0"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "MCore.BackwardAudit.beal_constructor_closes",
+   "file": "lean/MCore/BackwardAudit/WitnessKernel.lean",
+   "line": 24,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(W : BealWitnessConstructor) : MCore.BealConjecture"
+  },
+  {
+   "name": "MCore.BackwardAudit.beal_constructor_iff_contract",
+   "file": "lean/MCore/BackwardAudit/WitnessKernel.lean",
+   "line": 20,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": BealWitnessConstructor ↔ CommonPrimeWitnessContract"
+  },
+  {
+   "name": "MCore.BackwardAudit.beal_witness_constructor_still_open",
+   "file": "lean/MCore/BackwardAudit/WitnessKernel.lean",
+   "line": 31,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": bealWitnessConstructorBuilt = false"
+  },
+  {
+   "name": "MCore.BackwardAudit.common_prime_contract_to_constructor",
+   "file": "lean/MCore/BackwardAudit/WitnessKernel.lean",
+   "line": 15,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(W : CommonPrimeWitnessContract) : BealWitnessConstructor"
+  },
+  {
+   "name": "MCore.BackwardAudit.constructor_to_common_prime_contract",
+   "file": "lean/MCore/BackwardAudit/WitnessKernel.lean",
+   "line": 10,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(W : BealWitnessConstructor) : CommonPrimeWitnessContract"
+  }
+ ],
+ "closed": 5,
+ "files_sha256": {
+  "lake-manifest.json": "b32a0f59f0ac9408fa55d483e9c6c32ca4a6acdc41282f361044f79f51e56dfc",
+  "lakefile.toml": "ff71024013d8f21b4908035d9c3296be64c19b1a54ade041a62e9d7264a1a741",
+  "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+  "lean/MCore/BackwardAudit/WithoutOracle.lean": "4de44bfaf367d267ea20a4135736b41a6014fb5a2a62bfb23221d3b4f544b93d",
+  "lean/MCore/BackwardAudit/WitnessKernel.lean": "5ba1df2d3c10fa4880435cd1380d0a1aaf6b260eb3bf010ca9dafff410b686d8",
+  "lean/MCore/BealSpecification.lean": "6f880a8c71b13e46cfd2783a8d236ec03818ab7f379d0246dd2e5dfdfaf3a80a"
+ },
+ "published_at": "2026-11-11T15:17:17Z",
+ "certificate_sha256": "55d76326569762bc9ba0cc67a7be6c5718511688a2b71753c3fd38bc3e016aaa"
+}

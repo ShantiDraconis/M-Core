@@ -1,0 +1,289 @@
+{
+ "schema": "mcore.subelos.v1",
+ "data": "2026-12-22",
+ "regra": "ATK.MapaLacunas.sem_elo_estritamente_mais_fraco: nenhum elo único é estritamente mais fraco que Pᵢ dado o certificado; decompõe-se Pᵢ numa família (∀ j, Gⱼ) ↔ Pᵢ com RH → Gⱼ, e registra-se cada Gⱼ.",
+ "w_RH": [
+  {
+   "familia": "Z σ₀ (semiplano Re s ≥ σ₀ sem zeros)",
+   "decomposicao": "ATK.SubelosRH.rh_iff_Z : RH ↔ ∀ σ₀ > 1/2, Z σ₀",
+   "monotona": "ATK.SubelosRH.Z_mono",
+   "subelos": [
+    {
+     "subelo": "Z 1",
+     "estado": "CLOSED_MATH",
+     "teorema": "ATK.SubelosRH.Z_um"
+    },
+    {
+     "subelo": "Z σ₀, 1/2 < σ₀ < 1",
+     "estado": "OPEN_MATH",
+     "nota": "nenhum semiplano Re s ≥ σ₀ < 1 é conhecido livre de zeros; cada um é consequência de RH (Z_de_rh)"
+    }
+   ]
+  },
+  {
+   "familia": "Largura f (todo zero com Re s < 1 − f(Im s))",
+   "decomposicao": "ATK.SubelosRH.rh_iff_largura : RH ↔ ∀ f < 1/2, Largura f",
+   "monotona": "ATK.SubelosRH.largura_mono",
+   "subelos": [
+    {
+     "subelo": "f(t) = 1/(256·(9+4|t|)⁴·(3+3|t|))",
+     "estado": "CLOSED_MATH",
+     "teorema": "ATK.SubelosRH.largura_c (de ATK.ZetaRegiao.faixa_estreitada)"
+    },
+    {
+     "subelo": "f(t) = c/log(|t|+2) (de la Vallée Poussin)",
+     "estado": "PROOF_REQUIRED",
+     "nota": "teorema publicado, não formalizado; é mais forte que largura_c",
+     "progresso": [
+      "23/12: ATK.ZetaTruncada.zeta_truncada (ζ(s) = Σ_{m≤N} m^{-s} + N^{1-s}/(s−1) − s∫_N^∞{u}u^{-s-1}, Re s > 0) e norm_zeta_log (‖ζ(σ+it)‖ ≤ e(6 + log N) para 1 ≤ |t| ≤ N, σ ≥ max(1/2, 1 − 1/log N)), CLOSED_MATH.",
+      "Próximo: cota de Lipschitz em σ com fator log² N (mesma forma truncada) e o argumento 3–4–1 de ATK.ZetaRegiao com essas cotas, que dá largura c/log⁹(|t|+2) (polilog, intermediária).",
+      "A largura c/log(|t|+2) de de la Vallée Poussin pede ainda Re(ζ'/ζ) com a fatoração de Hadamard ou o lema de Landau/Borel–Carathéodory, ausentes do kernel."
+     ]
+    },
+    {
+     "subelo": "f ≡ constante δ > 0",
+     "estado": "OPEN_MATH",
+     "nota": "equivale a Z(1 − δ)"
+    }
+   ]
+  },
+  {
+   "familia": "RHAte T (zeros com |Im s| ≤ T na linha)",
+   "decomposicao": "ATK.SubelosRH.rh_iff_RHAte; ATK.ZetaRetangulo.riemann_iff_ate",
+   "monotona": "ATK.SubelosRH.RHAte_mono",
+   "subelos": [
+    {
+     "subelo": "T < √3/2",
+     "estado": "CLOSED_MATH",
+     "teorema": "ATK.ZetaRetangulo.riemannAte_raiz"
+    },
+    {
+     "subelo": "T < 14,13",
+     "estado": "VERIFICATION_REQUIRED",
+     "nota": "primeiro zero certificado por Arb (registro/certificados_arb), sem certificado de kernel de ausência de zeros abaixo"
+    },
+    {
+     "subelo": "T finito qualquer",
+     "estado": "VERIFICATION_REQUIRED",
+     "nota": "verificação numérica publicada até 3·10¹², fora do kernel"
+    }
+   ]
+  },
+  {
+   "familia": "E ε (∃ N, D_N < ε)",
+   "decomposicao": "ATK.SubelosRH.rh_iff_E : RH ↔ ∀ ε > 0, E ε (D_N decrescente e ≥ 0)",
+   "monotona": "ATK.SubelosRH.E_mono",
+   "subelos": [
+    {
+     "subelo": "ε > 1",
+     "estado": "CLOSED_MATH",
+     "teorema": "ATK.SubelosRH.E_maior_que_um"
+    },
+    {
+     "subelo": "ε > 0,0471",
+     "estado": "VERIFICATION_REQUIRED",
+     "nota": "‖r_N‖² suavizado em N = 10⁴ certificado em [0,046662; 0,047092] (numerics/nyman_beurling_suave_cert.*), cota superior de D_N por DN_le_residualSq; certificado numérico, não de kernel"
+    },
+    {
+     "subelo": "ε → 0",
+     "estado": "OPEN_MATH",
+     "nota": "é RH"
+    }
+   ]
+  },
+  {
+   "familia": "SuaveLog C (‖r_N‖² ≤ C/ln N, coeficientes μ(k)(1 − ln k/ln N))",
+   "decomposicao": "suficiente: ATK.SubelosRH.rh_de_suaveLog : SuaveLog C → RH",
+   "subelos": [
+    {
+     "subelo": "SuaveLog C",
+     "estado": "CONVERGING",
+     "nota": "‖r_N‖²·ln N = 1,55 (N=10) → 0,43 (N=10⁴), ainda caindo; previsão BCF 0,0462 = piso de Burnol; não fecha"
+    }
+   ]
+  },
+  {
+   "familia": "Schur Σ u_k²/s_k (Gram de Báez-Duarte)",
+   "decomposicao": "ATK.GramSchur.rh_iff_soma_schur : RH ↔ Σ_k u_k²/s_k → D_1 (EQUIVALENTE, não mais fraco); DN_succ: D_{N+1} = D_N − u_N²/s_N, s_N > 0",
+   "subelos": [
+    {
+     "subelo": "passo exato, telescopia, perda relativa = u²/(s·D_N)",
+     "estado": "CLOSED_MATH",
+     "teorema": "ATK.GramSchur.DN_succ, DN_telescopia, perda_relativa"
+    },
+    {
+     "subelo": "D_N para N ≤ 64",
+     "estado": "VERIFICATION_REQUIRED",
+     "nota": "Arb 384 bits com Gram de Vasyunin (registro/GRAM_SCHUR_20261223.json); D_64·ln 65 = 0,0475 contra 0,0462 previsto"
+    }
+   ]
+  },
+  {
+   "familia": "Minorante de perda relativa por blocos",
+   "decomposicao": "suficiente: ATK.GramSchur.rh_de_minorante_blocos : D_{K(j+1)} ≤ (1 − a_j) D_{K j}, Σ a_j = ∞ ⇒ RH",
+   "subelos": [
+    {
+     "subelo": "pontual a_n = c/((n+2) ln(n+2))",
+     "estado": "REFUTED (numérico, n isolados)",
+     "nota": "α_11 ≈ 6,8·10⁻⁵, α_23 ≈ 2,5·10⁻⁵: a perda pontual cai abaixo de qualquer c/(n ln n) com c ≥ 0,003 nesses n; não decide a forma assintótica"
+    },
+    {
+     "subelo": "blocos diádicos a_j = c·ln 2/ln 2^{j+1}",
+     "estado": "CONVERGING",
+     "nota": "perdas por bloco 0,78; 0,63; 0,26; 0,21; 0,19 para N = 2…32, acima de ln2/ln2N; compatível com Burnol/BCF; não provado"
+    }
+   ]
+  }
+ ],
+ "w_Beal": [
+  {
+   "familia": "BealFor x y z (triplo de expoentes)",
+   "decomposicao": "ATK.BealPartial.beal_iff_forall_bealFor : Beal ↔ ∀ x y z > 2, BealFor x y z",
+   "subelos": [
+    {
+     "subelo": "d ∣ mdc(x,y,z), d ∈ {3,4,5,7,11,13,17,19}",
+     "estado": "CLOSED_MATH",
+     "teorema": "ATK.SubelosBeal.bealFor_mdc (FLT para esses d)",
+     "nota": "11,43% dos triplos em 3..200"
+    },
+    {
+     "subelo": "p ∣ mdc(x,y,z), p primo ímpar regular (inclui 23, 29, 31, 41, 43, 47, 53, 61, …)",
+     "estado": "PROOF_REQUIRED",
+     "teorema": "ATK.SubelosBeal.bealFor_mdc_regular (CLOSED_MATH condicional a IsRegularPrime p)",
+     "elo_exato": "IsRegularPrime p, isto é, p ∤ #ClassGroup(𝓞(ℚ(ζₚ))); h(ℚ(ζ₂₃)) = 3, h(ℚ(ζ₂₉)) = 8, h(ℚ(ζ₃₁)) = 9 (valores publicados)",
+     "tentativa": "23/12: o método de 11–19 (𝓞 principal por Minkowski + certificados) não serve para p ≥ 23, porque 𝓞(ℚ(ζ₂₃)) não é principal; falta calcular o grupo de classes no kernel ou formalizar o critério de Kummer (p ∤ numeradores de B₂, …, B_{p−3}), ausente da Mathlib e do flt-regular."
+    },
+    {
+     "subelo": "p ∣ mdc(x,y,z), p primo irregular (37, 59, 67, 101, …)",
+     "estado": "PROOF_REQUIRED",
+     "elo_exato": "FermatLastTheoremFor p (Wiles–Taylor, via modularidade); ATK.FermatRegular.flt_iff_irregulares"
+    },
+    {
+     "subelo": "mdc(x,y,z) ≤ 2 (residual O2)",
+     "estado": "OPEN_MATH",
+     "nota": "ATK.BealFermatRegular.beal_iff_residual_regular"
+    }
+   ]
+  },
+  {
+   "familia": "bealCaixa B (variáveis ≤ B)",
+   "decomposicao": "ATK.UnifiedObligations.beal_iff_caixas : Beal ↔ ∀ B, bealCaixa B",
+   "monotona": "ATK.SubelosBeal.caixa_mono",
+   "subelos": [
+    {
+     "subelo": "B ≤ 10",
+     "estado": "CLOSED_MATH",
+     "teorema": "ATK.SubelosBeal.caixa_ate_dez (decide +kernel)"
+    },
+    {
+     "subelo": "B finito qualquer",
+     "estado": "VERIFICATION_REQUIRED",
+     "nota": "decidível (ATK.LogicaClassica: Π⁰₁); custo de decide cresce como B⁶"
+    }
+   ]
+  }
+ ],
+ "w_NS": [
+  {
+   "familia": "NSDado ν u₀ (dado inicial)",
+   "decomposicao": "ATK.SubelosOutros.ns_iff : NSReal ↔ ∀ ν > 0, ∀ u₀, NSDado ν u₀",
+   "subelos": [
+    {
+     "subelo": "u₀ = 0",
+     "estado": "CLOSED_MATH",
+     "teorema": "ATK.SubelosOutros.nsDado_zero (repouso)"
+    },
+    {
+     "subelo": "u₀ pequeno em Ḣ^{1/2} (Fujita–Kato)",
+     "estado": "PROOF_REQUIRED",
+     "nota": "publicado, não formalizado"
+    },
+    {
+     "subelo": "u₀ axissimétrico sem swirl",
+     "estado": "PROOF_REQUIRED",
+     "nota": "publicado (Ukhovskii–Yudovich, Ladyzhenskaya)"
+    },
+    {
+     "subelo": "u₀ grande genérico",
+     "estado": "OPEN_MATH",
+     "nota": "é O3"
+    }
+   ]
+  }
+ ],
+ "w_PNP": [
+  {
+   "familia": "candidato L₀ ∈ NP",
+   "decomposicao": "ATK.SubelosOutros.pne_np_iff : P ≠ NP ↔ ∃ L ∈ NP, L ∉ P (existencial: cada candidato basta; não há família ∀ antes de fixar L₀ NP-completo)",
+   "subelos": [
+    {
+     "subelo": "SAT ∉ P",
+     "estado": "OPEN_MATH",
+     "nota": "equivalente a P ≠ NP com Cook–Levin, cuja linhagem está fora do ATKExtra"
+    },
+    {
+     "subelo": "SAT ∉ TIME(n^k), k fixo",
+     "estado": "OPEN_MATH",
+     "nota": "família ∀ k após fixar SAT; nenhum k provado no modelo TM2 do kernel"
+    }
+   ]
+  }
+ ],
+ "w_YM": [
+  {
+   "familia": "YMGrupo N G",
+   "decomposicao": "ATK.SubelosOutros.ym_iff : YM_OS ↔ ∀ N G, YMGrupo N G",
+   "subelos": [
+    {
+     "subelo": "qualquer G compacto simples",
+     "estado": "OPEN_MATH",
+     "nota": "nenhum grupo com limite contínuo OS0–OS3, não gaussiano e lacuna construído; em 2D (não é o enunciado) há construções publicadas"
+    }
+   ]
+  }
+ ],
+ "w_BSD": [
+  {
+   "familia": "BSDCurva E",
+   "decomposicao": "ATK.SubelosOutros.bsd_iff : ClayBSDCompleto ↔ ∀ E, BSDCurva E",
+   "subelos": [
+    {
+     "subelo": "posto analítico ≤ 1 (parte do posto)",
+     "estado": "PROOF_REQUIRED",
+     "nota": "Gross–Zagier–Kolyvagin + modularidade, publicados, não formalizados"
+    },
+    {
+     "subelo": "fórmula refinada para curvas específicas",
+     "estado": "PROOF_REQUIRED",
+     "nota": "verificações publicadas para curvas de condutor pequeno; não no kernel"
+    },
+    {
+     "subelo": "posto ≥ 2",
+     "estado": "OPEN_MATH"
+    }
+   ]
+  }
+ ],
+ "w_Hodge": [
+  {
+   "familia": "HodgeGrau C V p",
+   "decomposicao": "ATK.SubelosOutros.hodge_iff : HodgeOficial C ↔ ∀ V p, HodgeGrau C V p",
+   "subelos": [
+    {
+     "subelo": "p = 1 (Lefschetz (1,1))",
+     "estado": "PROOF_REQUIRED",
+     "nota": "publicado; depende das construções C genuínas (WITNESS_REQUIRED)"
+    },
+    {
+     "subelo": "p = dim − 1 (via Lefschetz forte)",
+     "estado": "PROOF_REQUIRED",
+     "nota": "publicado"
+    },
+    {
+     "subelo": "2 ≤ p ≤ dim − 2",
+     "estado": "OPEN_MATH"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+name: certificate
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: G0 fail-closed source hygiene
+        run: |
+          set -euo pipefail
+          if grep -R -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          if grep -R -n -E '^[[:space:]]*(@\[[^]]*\][[:space:]]*)?(axiom|constant|constants)[[:space:]]' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+      - {name: Preserve K3, run: 'lake build MCore.K3 && lake build MCore.Frontier.K3Gaps && lake build MCore.AttackDAG.K3AlgebraAttacks'}
+      - {name: Preserve K4-K5, run: 'lake build MCore.K4 && lake build MCore.K5'}
+      - {name: Build K6 dependency kernel, run: 'lake build MCore.K6'}
+      - name: K6 semantic axiom closure
+        run: |
+          printf 'import MCore.K6\n#print axioms MCore.k6_source_open\n#print axioms MCore.k6_target_open\n#print axioms MCore.k6_target_not_certified\n' > K6AxiomAudit.lean
+          lake env lean K6AxiomAudit.lean 2>&1 | tee K6AxiomAudit.log
+          grep -F "'MCore.k6_source_open' does not depend on any axioms" K6AxiomAudit.log
+          grep -F "'MCore.k6_target_open' does not depend on any axioms" K6AxiomAudit.log
+          grep -F "'MCore.k6_target_not_certified' does not depend on any axioms" K6AxiomAudit.log
+      - name: Negative K6 firewall regression
+        run: |
+          printf 'import MCore.K6\nopen MCore\nexample : ¬ Nonempty (ProofCertificate k6_dependency.target) := k6_target_not_certified\n' > NegativeK6.lean
+          lake env lean NegativeK6.lean
+      - name: G8 predictor remains non-promoting
+        run: |
+          python m_core/algebra_audit.py --target MCore.K6 --output K6_predictor.json
+          grep -F '"automatic_promotion": false' K6_predictor.json
+          grep -F '"certNode_status": "openBridge"' K6_predictor.json
+      - name: K25 fail-closed frontier and axiom firewall
+        run: |
+          set -euo pipefail
+          cat > K25Audit.lean <<'EOF'
+          import MCore.K25
+          open MCore
+          #check ConcreteCohomologyModel
+          #check ConcreteCohomologyModelEvidence
+          #check RealizedConcreteModelObligation
+          #check ConcreteAlgebraicityPayload
+          example : k25_frontier.concreteCohomologyModel = .openBridge := k25_concrete_model_open
+          example : k25_frontier.coefficientMechanics = .definitionInterface := rfl
+          example : k25_frontier.spanAdapter = .openBridge := k25_span_adapter_open
+          example : k25_frontier.geometry = .openBridge := k25_geometry_open
+          example : k25_frontier.algebraicity = .openBridge := k25_algebraicity_open
+          example : k25_frontier.hodge = .openBridge := k25_hodge_open
+          example : k25_model_interface_status = .openBridge := rfl
+          example : k25_reduction_status = .provedProperty := rfl
+          #print axioms MCore.k25_to_k24_model
+          #print axioms MCore.k25_span_equivalence
+          #print axioms MCore.k25_boundary
+          #print axioms MCore.k25_closure_is_conditional
+          #print axioms MCore.k25_concrete_model_open
+          #print axioms MCore.k25_span_adapter_open
+          #print axioms MCore.k25_geometry_open
+          #print axioms MCore.k25_algebraicity_open
+          #print axioms MCore.k25_hodge_open
+          EOF
+          lake env lean K25Audit.lean 2>&1 | tee K25Audit.log
+          if grep -F 'sorryAx' K25Audit.log; then exit 1; fi
+          for d in k25_to_k24_model k25_span_equivalence k25_boundary k25_closure_is_conditional k25_concrete_model_open k25_span_adapter_open k25_geometry_open k25_algebraicity_open k25_hodge_open; do
+            grep -F "'MCore.$d' does not depend on any axioms" K25Audit.log
+          done
+      - name: K26 minimal-cut terminal-frontier firewall
+        run: |
+          set -euo pipefail
+          cat > K26Audit.lean <<'EOF'
+          import MCore.K26
+          open MCore
+          #check HodgeCertificationBoundary
+          #check ConcreteAlgebraicityPayload
+          #check k26_minimal_cut
+          #check k26_equivalent_reformulation_is_circular
+          example : k26_frontier.coefficientDescendants = .closedPath := k26_coefficients_pruned
+          example : k26_frontier.modelOnlyDescendants = .closedPath := k26_model_only_pruned
+          example : k26_frontier.equivalentPayloadReformulations = .refutedFormulation := k26_equivalent_payload_pruned
+          example : k26_frontier.algebraicityCut = .terminalOpenMathematics := k26_algebraicity_terminal
+          example : k26_frontier.hodge = .openBridge := k26_hodge_still_open
+          example : k26_reduction_status = .provedProperty := rfl
+          #print axioms MCore.k26_minimal_cut
+          #print axioms MCore.k26_equivalent_reformulation_is_circular
+          #print axioms MCore.k26_realization_does_not_remove_cut
+          #print axioms MCore.k26_coefficients_pruned
+          #print axioms MCore.k26_model_only_pruned
+          #print axioms MCore.k26_equivalent_payload_pruned
+          #print axioms MCore.k26_algebraicity_terminal
+          #print axioms MCore.k26_hodge_still_open
+          EOF
+          lake env lean K26Audit.lean 2>&1 | tee K26Audit.log
+          if grep -F 'sorryAx' K26Audit.log; then exit 1; fi
+          for d in k26_minimal_cut k26_equivalent_reformulation_is_circular k26_realization_does_not_remove_cut k26_coefficients_pruned k26_model_only_pruned k26_equivalent_payload_pruned k26_algebraicity_terminal k26_hodge_still_open; do
+            grep -F "'MCore.$d' does not depend on any axioms" K26Audit.log
+          done
+      - name: TOTAL K21-K26 aggregate non-promotion firewall
+        run: |
+          set -euo pipefail
+          F=certificates/MCCS-HDG/TOTAL-K21-K26.json
+          test -f "$F"
+          python - <<'PY'
+          import json
+          p='certificates/MCCS-HDG/TOTAL-K21-K26.json'
+          d=json.load(open(p))
+          assert d['classification']=='AGGREGATE_CONSISTENCY_ONLY'
+          assert d['may_export_proof'] is False
+          assert d['HODGE_PROVED'] is False
+          assert d['chain_result']=='FORMAL_REDUCTION_CHAIN_CLOSED_AT_MINIMAL_CUT'
+          assert d['terminal_frontier']['general_algebraicity_payload']=='OPEN_MATHEMATICS'
+          assert d['terminal_frontier']['hodge']=='OPEN_MATHEMATICS'
+          assert d['epistemic_firewall']['aggregate_is_theorem'] is False
+          assert d['epistemic_firewall']['downstream_may_consume_as_hodge_proof'] is False
+          expected={
+            'K21':'afd1bd1e9cab0632a8fa3610550e62b6eb9b4506',
+            'K22':'b874360859fc8fcfa8069171f31b83a658816968',
+            'K23':'423b7d601943b9e950ae1d73f63483115627f7c3',
+            'K24':'dcf1fab4e525fa471dba6ee5fb05c710f1437ddb',
+            'K25':'a81364820433025f81aa762492a6d9f091bbd148',
+            'K26':'8cc6a5f004457a47e11e981cbd1852c98f2bd5c0'}
+          assert {k:v['sha'] for k,v in d['pins'].items()}==expected
+          PY
+          ! grep -R -n -E 'HODGE_PROVED[[:space:]]*[:=][[:space:]]*true|"HODGE_PROVED"[[:space:]]*:[[:space:]]*true' certificates/MCCS-HDG --exclude='TOTAL-K21-K26.json'
+      - {name: Clean reproduction, run: 'lake clean && lake build MCore.K6 && lake build MCore.K26 && lake build MCore && python m_core/algebra_audit.py --target MCore.K6'}

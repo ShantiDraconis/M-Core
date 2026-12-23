@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/ShantiDraconis/Oral-substrate-br/schemas/claims.schema.json",
+  "title": "Linguistic Claim Schema",
+  "description": "Schema for evidence-based claims about linguistic substrates",
+  "type": "object",
+  "required": ["claim_id", "claim_type", "evidence_level", "statement", "sources"],
+  "properties": {
+    "claim_id": {
+      "type": "string",
+      "pattern": "^claim\\.[a-z_]+\\.[0-9]+$",
+      "description": "Unique identifier (e.g., claim.tupi_substrate.001)"
+    },
+    "claim_type": {
+      "type": "string",
+      "enum": [
+        "lexical_etymology",
+        "pragmatic_substrate",
+        "phonetic_shift",
+        "sociolinguistic",
+        "structural_convergence",
+        "functional_parallel"
+      ],
+      "description": "Type of linguistic claim"
+    },
+    "evidence_level": {
+      "type": "string",
+      "enum": ["A", "B", "C"],
+      "description": "A=primary sources/direct evidence, B=secondary sources, C=hypothetical/structural analysis"
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Clear statement of the claim"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "strength": {
+            "type": "string",
+            "enum": ["strong", "moderate", "weak", "suggestive"]
+          }
+        },
+        "required": ["type", "description", "strength"]
+      },
+      "minItems": 1
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["academic", "primary_text", "field_work", "interview", "corpus"]
+          },
+          "citation": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1500,
+            "maximum": 2100
+          },
+          "relevance": {
+            "type": "string"
+          }
+        },
+        "required": ["type", "citation"]
+      },
+      "minItems": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Known limitations or alternative explanations"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Must be registered tags"
+    },
+    "related_claims": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^claim\\.[a-z_]+\\.[0-9]+$"
+      }
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low", "speculative"],
+      "description": "Overall confidence in the claim"
+    }
+  }
+}

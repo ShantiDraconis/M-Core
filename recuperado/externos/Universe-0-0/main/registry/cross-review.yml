@@ -1,0 +1,260 @@
+# Cross-Review Matrix — Universe-0-0
+#
+# This file defines which agents review which problems and aspects.
+# It establishes the cross-review relationships between problems.
+#
+
+# Cross-review relationships
+# Format: reviewer -> list of {problem, aspects}
+cross_review:
+
+  # ============================================
+  # MILLENNIUM PROBLEM CROSS-REVIEWS
+  # ============================================
+
+  RH:
+    primary_reviewer: "agent-RH"
+    cross_reviewers:
+      - agent: "agent-BSD"
+        aspects:
+          - "L-function connections"
+          - "Arithmetic implications"
+        priority: "high"
+      - agent: "agent-COMPLEXITY"
+        aspects:
+          - "Computational complexity of zero verification"
+          - "Algorithm efficiency"
+        priority: "medium"
+      - agent: "agent-YM"
+        aspects:
+          - "Spectral analogies"
+          - "Energy-spectrum connections"
+        priority: "medium"
+      - agent: "agent-SBFE"
+        aspects:
+          - "Symbolic collapse interpretations"
+          - "I=0/0 connections"
+        priority: "low"
+        mode: "symbolic-only"
+      - agent: "agent-MUSIC"
+        aspects:
+          - "Prime harmonics"
+          - "Spectral music theory"
+        priority: "low"
+
+  NS:
+    primary_reviewer: "agent-NS"
+    cross_reviewers:
+      - agent: "agent-YM"
+        aspects:
+          - "Field theory analogies"
+          - "Energy cascade"
+        priority: "high"
+      - agent: "agent-GEOMETRY"
+        aspects:
+          - "Geometric structures"
+          - "Topological constraints"
+        priority: "high"
+      - agent: "agent-SBFE"
+        aspects:
+          - "Symbolic balance in fluids"
+          - "Collapse dynamics"
+        priority: "medium"
+        mode: "symbolic-only"
+      - agent: "agent-COMPLEXITY"
+        aspects:
+          - "Computational simulation bounds"
+        priority: "low"
+
+  BSD:
+    primary_reviewer: "agent-BSD"
+    cross_reviewers:
+      - agent: "agent-RH"
+        aspects:
+          - "L-function properties"
+          - "Zeta connections"
+        priority: "high"
+      - agent: "agent-HODGE"
+        aspects:
+          - "Algebraic geometry"
+          - "Cycle theory"
+        priority: "high"
+      - agent: "agent-COMPLEXITY"
+        aspects:
+          - "Rank computation complexity"
+        priority: "medium"
+      - agent: "agent-SBFE"
+        aspects:
+          - "Symbolic interpretation of rank"
+        priority: "low"
+        mode: "symbolic-only"
+
+  PVSNP:
+    primary_reviewer: "agent-PVSNP"
+    cross_reviewers:
+      - agent: "agent-COMPLEXITY"
+        aspects:
+          - "All complexity aspects"
+          - "Reduction proofs"
+        priority: "critical"
+      - agent: "agent-RH"
+        aspects:
+          - "Number-theoretic implications"
+        priority: "low"
+
+  YM:
+    primary_reviewer: "agent-YM"
+    cross_reviewers:
+      - agent: "agent-NS"
+        aspects:
+          - "Fluid analogies"
+          - "Field equations"
+        priority: "high"
+      - agent: "agent-GEOMETRY"
+        aspects:
+          - "Gauge geometry"
+          - "Bundle structures"
+        priority: "high"
+      - agent: "agent-SBFE"
+        aspects:
+          - "Symbolic field equations"
+          - "Mass gap via I=0/0"
+        priority: "medium"
+        mode: "symbolic-only"
+      - agent: "agent-HODGE"
+        aspects:
+          - "Topological aspects"
+        priority: "medium"
+
+  HODGE:
+    primary_reviewer: "agent-HODGE"
+    cross_reviewers:
+      - agent: "agent-BSD"
+        aspects:
+          - "Arithmetic connections"
+          - "Modular forms"
+        priority: "high"
+      - agent: "agent-GEOMETRY"
+        aspects:
+          - "Differential geometry"
+          - "Complex manifolds"
+        priority: "critical"
+      - agent: "agent-YM"
+        aspects:
+          - "Physical interpretations"
+        priority: "low"
+
+  # ============================================
+  # EXTENDED PROBLEM CROSS-REVIEWS
+  # ============================================
+
+  SBFE:
+    primary_reviewer: "agent-SBFE"
+    cross_reviewers:
+      - agent: "agent-RH"
+        aspects:
+          - "Zeta function applications"
+        priority: "high"
+      - agent: "agent-NS"
+        aspects:
+          - "Fluid dynamics applications"
+        priority: "high"
+      - agent: "agent-YM"
+        aspects:
+          - "Field theory applications"
+        priority: "high"
+      - agent: "agent-UNIVERSAL"
+        aspects:
+          - "Global consistency"
+        priority: "critical"
+
+  COSMOLOGY:
+    primary_reviewer: "agent-COSMOLOGY"
+    cross_reviewers:
+      - agent: "agent-GEOMETRY"
+        aspects:
+          - "Cosmic geometry"
+          - "Curvature"
+        priority: "critical"
+      - agent: "agent-SBFE"
+        aspects:
+          - "Symbolic cosmology"
+        priority: "high"
+
+  LINGUISTICS:
+    primary_reviewer: "agent-LINGUISTICS"
+    cross_reviewers:
+      - agent: "agent-PSYCHOLOGY"
+        aspects:
+          - "Psycholinguistic aspects"
+          - "Archetypal language"
+        priority: "high"
+      - agent: "agent-UNIVERSAL"
+        aspects:
+          - "Universal language theory"
+        priority: "medium"
+
+  PSYCHOLOGY:
+    primary_reviewer: "agent-PSYCHOLOGY"
+    cross_reviewers:
+      - agent: "agent-LINGUISTICS"
+        aspects:
+          - "Language and cognition"
+        priority: "high"
+      - agent: "agent-UNIVERSAL"
+        aspects:
+          - "Consciousness models"
+        priority: "medium"
+
+  SUSTAINABILITY:
+    primary_reviewer: "agent-SUSTAINABILITY"
+    cross_reviewers:
+      - agent: "agent-SBFE"
+        aspects:
+          - "Energy balance"
+          - "Closed systems"
+        priority: "high"
+      - agent: "agent-UNIVERSAL"
+        aspects:
+          - "Integration with theory"
+        priority: "low"
+
+  MUSIC:
+    primary_reviewer: "agent-MUSIC"
+    cross_reviewers:
+      - agent: "agent-RH"
+        aspects:
+          - "Prime number connections"
+          - "Spectral theory"
+        priority: "high"
+      - agent: "agent-PSYCHOLOGY"
+        aspects:
+          - "Psychoacoustics"
+          - "Emotional resonance"
+        priority: "medium"
+      - agent: "agent-UNIVERSAL"
+        aspects:
+          - "Harmonic universality"
+        priority: "low"
+
+# ============================================
+# REVIEW PRIORITY LEVELS
+# ============================================
+priority_definitions:
+  critical: "Must be reviewed before any merge"
+  high: "Should be reviewed in same PR cycle"
+  medium: "Can be reviewed in next cycle"
+  low: "Optional review, can skip if time-constrained"
+
+# ============================================
+# MODE RESTRICTIONS
+# ============================================
+mode_restrictions:
+  classical:
+    forbidden_reviewers:
+      - "agent-SBFE"  # Cannot review classical modules
+    description: "Pure classical mathematics - no I=0/0"
+  symbolic:
+    required_reviewers:
+      - "agent-SBFE"  # Must review symbolic modules
+    description: "Symbolic mathematics - requires SBFE review"

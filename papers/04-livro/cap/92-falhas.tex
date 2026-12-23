@@ -1,0 +1,28 @@
+\chapter{Tentativas que falharam}
+\label{ap:falhas}
+
+Por regra do titular, tentativas que falharam ficam registradas. Fontes:
+\F{docs/convergencia-unificada/CADEIAS_E_LACUNAS_MATHLIB.md} e
+\F{docs/convergencia-unificada/INVENTARIO_SETE_20261222.md}.
+
+\begin{itemize}
+\item \textbf{Contração geométrica de $D_N$}: incompatível com o piso $c/\log N$
+(\D{ATK.FinalRoot.rota_contracao_morta}).
+\item \textbf{Sub-rota polinomial} ($a_n\ge c/(n+b)$, $D_N\le(b/(N+b))^c$): incompatível com o piso
+publicado e com a observação $D_N\log(N+2)\approx0{,}045$ estável até $N=1500$; refutação só por
+referência, não interna.
+\item \textbf{Lema \texttt{minor\_three\_pos\_of\_gap} nos coeficientes de $\Xi$}: a hipótese
+$2ac\le b^2$ falha para $n\ge1$.
+\item \textbf{Valor de $Q_B((x-1)(x-3/4))$}: o valor correto é $0$, não $-3/512$; o polinômio viola
+só a forma A.
+\item \textbf{Caixas de Beal}: \texttt{decide +kernel} direto sobre a forma decidível estoura a
+memória em $B=8$; por reflexão, $B=14$ estoura. A caixa $10$ passou.
+\item \textbf{Certificação \texttt{unified} no Railway} (deploy \texttt{86f89d06}): substituída
+pelo deploy do merge \#223.
+\item \textbf{\texttt{millennium-hodge-classical}}: arquivos de de Rham e comparação são marcadores
+(\texttt{True}, estruturas vazias) com \texttt{sorry}/\texttt{axiom}; não reaproveitáveis.
+\item \textbf{Leitura ``$\RH\iff L=0$'' como elo condicional}: não é elo; já é interno
+(\D{ATK.NecessidadeRH.rh_iff_iInf_DN}).
+\item \textbf{Variante informativa de RH.1}: nenhuma encontrada além da estrita, que falha
+trivialmente (\D{ATK.ElosFortalecidos.toep_nao_estrita}).
+\end{itemize}

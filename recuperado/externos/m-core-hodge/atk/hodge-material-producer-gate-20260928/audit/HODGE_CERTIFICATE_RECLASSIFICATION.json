@@ -1,0 +1,24 @@
+{
+  "schema": "ATK_MATERIAL_RECLASSIFICATION_V1",
+  "problem": "HODGE",
+  "source_commit": "5cb30e4d2c44ae87f22043c6e577e1b2d5d8f19f",
+  "counteraudit": "audit/ATK_HODGE_SEMANTIC_INTERFACE_COUNTERAUDIT.lean",
+  "endpoint_packaging_found": {
+    "type": "MCore.HodgeBridge",
+    "field": "surjective_on_hodge_classes : RationalHodgeConjecture D",
+    "classification": "CONDITIONAL_WRAPPER"
+  },
+  "green_but_not_material": [
+    "bridge_implies_hodge",
+    "rationalHodge_iff_pointwise",
+    "pointwise_closes_hodge"
+  ],
+  "stable_hole": "construct a rational algebraic cycle realization for each given rational Hodge class in a concrete standard geometry layer",
+  "fences": [
+    "no HodgeBridge endpoint field counts as producer",
+    "no arbitrary HodgeSemanticData implementation counts as standard geometry",
+    "no definitional equivalence counts as realization",
+    "the produced cycle must realize the same input Hodge class"
+  ],
+  "material_status": "OPEN_MATH"
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "ATK_MATERIAL_RECLASSIFICATION_V1",
+  "problem": "BSD",
+  "mathlib_pin": "6e123c3c89b870c447231b33425c2d17d07cb374",
+  "lean_pin": "leanprover/lean4:v4.35.0-rc3",
+  "verified_run": 36468406915,
+  "verified_sha": "75c285a5277bdbc62911d8752be51a3a1cc7853e",
+  "standard_lane": {
+    "curve": "WeierstrassCurve ℚ",
+    "elliptic_condition": "W.IsElliptic",
+    "points": "W.toAffine.Point",
+    "group_instance": "WeierstrassCurve.Affine.Point.instAddCommGroup",
+    "z_module_instance": "AddCommGroup.toIntModule",
+    "raw_rank": "Module.rank ℤ W.toAffine.Point",
+    "raw_rank_codomain": "Cardinal"
+  },
+  "stable_hole_algebraic": "Module.Finite ℤ W.toAffine.Point",
+  "conditional_on": [
+    "an independent Mordell-Weil finite-generation theorem producing Module.Finite ℤ W.toAffine.Point"
+  ],
+  "fences": [
+    "no arbitrary mordellWeilRank : Curve -> Nat/Cardinal field counts as semantics",
+    "no Module.Finite instance introduced by axiom, wrapper field, or manual global instance",
+    "no Module.finrank may be counted as Mordell-Weil rank without Module.Finite in context",
+    "no theorem obtained only by projection of an endpoint field counts as a material producer"
+  ],
+  "certificates": {
+    "K8_GREEN": {
+      "old_label": "GREEN",
+      "new_label": "GREEN_INTERFACE",
+      "material_producer": false,
+      "reason": "certifies the abstract rank-bridge interface/firewall only"
+    },
+    "K12_GREEN": {
+      "old_label": "GREEN",
+      "new_label": "GREEN_INTERFACE",
+      "material_producer": false,
+      "reason": "typed arithmetic/analytic bookkeeping; ranks are abstract Nat fields"
+    },
+    "BSD_MANIFEST_GREEN_ebd88b2f": {
+      "old_label": "GREEN",
+      "new_label": "GREEN_AUDIT_TRANSPORT",
+      "material_producer": false,
+      "reason": "audits the internal stable-hole model and transport, not standard BSD semantics"
+    }
+  },
+  "material_status": "OPEN_MATH"
+}

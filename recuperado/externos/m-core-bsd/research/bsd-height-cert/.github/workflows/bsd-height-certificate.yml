@@ -1,0 +1,45 @@
+name: BSD Height Certificate
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/bsd-height-cert]
+    paths:
+      - "scripts/bsd_38970a1_height_certificate.py"
+      - "requirements-height.txt"
+      - ".github/workflows/bsd-height-certificate.yml"
+jobs:
+  height-certificate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PARI/GP
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pari-gp libpari-dev pari-doc build-essential
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-height.txt
+      - name: Environment
+        run: |
+          mkdir -p certificates/height/38970a1
+          { uname -a; python --version; gp --version; pip freeze; } | tee certificates/height/38970a1/environment.txt
+      - name: Run H1 certificate
+        run: |
+          cd certificates/height/38970a1
+          python ../../../scripts/bsd_38970a1_height_certificate.py 2>&1 | tee run.log
+      - name: Hash evidence
+        if: always()
+        run: |
+          cd certificates/height/38970a1
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BSD-38970a1-height-certificate
+          path: certificates/height/38970a1/

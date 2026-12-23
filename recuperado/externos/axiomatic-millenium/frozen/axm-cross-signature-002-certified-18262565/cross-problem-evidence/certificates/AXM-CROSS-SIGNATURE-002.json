@@ -1,0 +1,95 @@
+{
+  "schema": "axiomatic.cross-signature-certificate.v2-preparatory",
+  "certificate_id": "AXM-CROSS-SIGNATURE-002",
+  "state": "GREEN_FROZEN_CERTIFIED",
+  "parent_certificate": "AXM-CROSS-SIGNATURE-001",
+  "parent_status": "GREEN_FROZEN_CERTIFIED",
+  "scope": {
+    "producer_count": 8,
+    "verified_evidence_records": 11,
+    "verified_signature_edges": 21,
+    "common_core": [
+      "B"
+    ],
+    "f_split": {
+      "F_FORMULATION": {
+        "producer": "PNP_G21",
+        "count": 1,
+        "total": 8,
+        "pct": 12.5,
+        "status": "CLOSED_BY_FALSIFICATION"
+      },
+      "F_TRANSFER": {
+        "producer": "NS",
+        "count": 1,
+        "total": 8,
+        "pct": 12.5,
+        "status": "MATHEMATICALLY_IMPOSSIBLE_BRIDGE"
+      }
+    },
+    "z_singleton": {
+      "producer": "BSD",
+      "count": 1,
+      "total": 8,
+      "pct": 12.5
+    },
+    "frontier_model": "A -> T -> B with required obligation P",
+    "frozen_negative_map": true
+  },
+  "includes": [
+    "cross-problem-evidence/all_lemmas_theorems.json",
+    "cross-problem-evidence/ledger_frozen_reds.json",
+    "cross-problem-evidence/ledger_frontier_reds.json",
+    "cross-problem-evidence/ledger_scientific_reds.json",
+    "AxiomaticMillenium/FrontierRED.lean",
+    "AxiomaticMillenium/PublicationV2.lean"
+  ],
+  "excluded_until_certified": [
+    "complex D(p,q) publication metric",
+    "Riemann gamma_n provenance",
+    "unresolved Yang-Mills G6b short-SHA provenance",
+    "promotion of any OPEN_MATH problem to theorem solved"
+  ],
+  "issuance_rule": "Promote to GREEN_FROZEN_CERTIFIED only after the v2 Lean/core, ledgers, guards and certificate scope pass one GREEN CI at a single source SHA.",
+  "candidate_source_sha": "08a2894eba8c71779fb44a3583135038a64c96f5",
+  "certified_source_sha": "08a2894eba8c71779fb44a3583135038a64c96f5",
+  "green_run": 36206406118,
+  "certified_scope": {
+    "producer_count": 8,
+    "verified_evidence_records": 11,
+    "verified_signature_edges": 21,
+    "common_core": [
+      "B"
+    ],
+    "f_split": {
+      "F_FORMULATION": {
+        "producer": "PNP_G21",
+        "count": 1,
+        "total": 8,
+        "pct": 12.5,
+        "status": "CLOSED_BY_FALSIFICATION"
+      },
+      "F_TRANSFER": {
+        "producer": "NS",
+        "count": 1,
+        "total": 8,
+        "pct": 12.5,
+        "status": "MATHEMATICALLY_IMPOSSIBLE_BRIDGE"
+      }
+    },
+    "z_singleton": {
+      "producer": "BSD",
+      "count": 1,
+      "total": 8,
+      "pct": 12.5
+    },
+    "frozen_negative_map": true,
+    "frontier_model": "A -> T -> B with required obligation P"
+  },
+  "excluded_scope": [
+    "complex D(p,q) as publication-grade metric",
+    "Riemann gamma_n provenance not yet source-certified",
+    "Yang-Mills G6b 28f96be/07c93f7 provenance unresolved",
+    "resolution of any OPEN_MATH named problem"
+  ]
+}

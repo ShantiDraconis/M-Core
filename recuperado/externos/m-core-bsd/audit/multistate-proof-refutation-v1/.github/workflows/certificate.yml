@@ -1,0 +1,154 @@
+name: certificate
+on:
+  push:
+    branches:
+      - audit/multistate-proof-refutation-v1
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: G0 fail-closed source hygiene
+        run: |
+          set -euo pipefail
+          if grep -R -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          if grep -R -n -E '^[[:space:]]*(@\\[[^]]*\\][[:space:]]*)?(axiom|constant|constants)[[:space:]]' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+      - {name: Preserve K3, run: 'lake build MCore.K3 && lake build MCore.Frontier.K3Gaps && lake build MCore.AttackDAG.K3AlgebraAttacks'}
+      - {name: Preserve K4-K5, run: 'lake build MCore.K4 && lake build MCore.K5'}
+      - {name: Build K6 dependency kernel, run: 'lake build MCore.K6'}
+      - name: K6 semantic axiom closure
+        run: |
+          printf 'import MCore.K6\n#print axioms MCore.k6_source_open\n#print axioms MCore.k6_target_open\n#print axioms MCore.k6_target_not_certified\n' > K6AxiomAudit.lean
+          lake env lean K6AxiomAudit.lean 2>&1 | tee K6AxiomAudit.log
+          grep -F "'MCore.k6_source_open' does not depend on any axioms" K6AxiomAudit.log
+          grep -F "'MCore.k6_target_open' does not depend on any axioms" K6AxiomAudit.log
+          grep -F "'MCore.k6_target_not_certified' does not depend on any axioms" K6AxiomAudit.log
+      - name: Negative K6 firewall regression
+        run: |
+          printf 'import MCore.K6\nopen MCore\nexample : ¬ Nonempty (ProofCertificate k6_dependency.target) := k6_target_not_certified\n' > NegativeK6.lean
+          lake env lean NegativeK6.lean
+      - name: G8 predictor remains non-promoting
+        run: |
+          python3 m_core/algebra_audit.py --target MCore.K6 --output k6_g8.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('k6_g8.json'))
+          assert d['automatic_promotion'] is False
+          assert all(x['certNode_status']=='openBridge' for x in d['predicted_gaps'])
+          assert all(x['formal_proof'] is False for x in d['predicted_gaps'])
+          PY
+      - name: Dense G0-G3 TRUE-FALSE audit
+        run: |
+          set -euo pipefail
+          lake build
+          lake build MCore.BackwardAudit.HypotheticalClosureOracle
+          lake build MCore.BackwardAudit.NumberFieldComplexSecondDerivativeHeightOperator
+          lake build MCore.BackwardAudit.BSDBridgeLabCertificate
+          lake env lean lean/MCore/BackwardAudit/HypotheticalClosureOracle.lean 2>&1 | tee MultistateAudit.log
+          if grep -R -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' --include='*.lean' lean/MCore/BackwardAudit; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          if grep -R -n -E '^[[:space:]]*(axiom|constant|constants)[[:space:]]' --include='*.lean' lean/MCore/BackwardAudit; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          lake env lean lean/MCore/BackwardAudit/NumberFieldComplexSecondDerivativeHeightOperator.lean 2>&1 | tee OperatorAudit.log
+          lake env lean lean/MCore/BackwardAudit/BSDBridgeLabCertificate.lean 2>&1 | tee BridgeLab.log
+          if grep -F 'sorryAx' MultistateAudit.log OperatorAudit.log BridgeLab.log; then exit 1; fi
+          grep -F "'MCore.BackwardAudit.closedModel_ne_provedClosed' does not depend on any axioms" MultistateAudit.log
+          grep -F "'MCore.BackwardAudit.false_witness_refutes_rank_part' does not depend on any axioms" MultistateAudit.log
+          grep -F "'MCore.BackwardAudit.g3_true_first_recorded_collision_is_operator' does not depend on any axioms" MultistateAudit.log
+          grep -F "'MCore.BackwardAudit.g3_false_has_no_certified_independent_witness' does not depend on any axioms" MultistateAudit.log
+          grep -F "'MCore.BackwardAudit.gross_zagier_not_exact' does not depend on any axioms" OperatorAudit.log
+          grep -F "'MCore.BackwardAudit.yun_zhang_not_exact' does not depend on any axioms" OperatorAudit.log
+          grep -F "'MCore.BackwardAudit.banwait_not_exact' does not depend on any axioms" OperatorAudit.log
+          grep -F "'MCore.BackwardAudit.audited_set_leaves_operator_open' does not depend on any axioms" OperatorAudit.log
+          grep -F "'MCore.BackwardAudit.current_bridge_lab_fail_closed' does not depend on any axioms" BridgeLab.log
+          grep -F "'MCore.BackwardAudit.positive_true_control_promotes' does not depend on any axioms" BridgeLab.log
+          grep -F "'MCore.BackwardAudit.circular_control_rejected' does not depend on any axioms" BridgeLab.log
+          grep -F "'MCore.BackwardAudit.adapted_control_rejected' does not depend on any axioms" BridgeLab.log
+          python3 - <<'PY'
+          import json
+          p='audit/MULTISTATE_PROOF_REFUTATION_MANIFEST.json'
+          d=json.load(open(p))
+          assert d['CLOSED_MODEL != PROVED_CLOSED'] is True
+          assert len(d['G0']['controls']) == 8
+          assert d['G3_TRUE']['first_delta'] == 'DELTA_OPERATOR'
+          assert d['G3_FALSE']['first_delta'] == 'INDEPENDENT_FALSE_WITNESS_NOT_CERTIFIED'
+          assert d['bsd_proved'] is False and d['bsd_refuted'] is False
+          PY
+      - {name: Clean reproduction, run: 'lake clean && lake build MCore.K6 && lake build MCore'}
+
+# trigger: actions re-enabled; G0 AWAITING_PHYSICAL_RUN
+
+  r2_saturation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SageMath
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y sagemath
+      - name: R2 rigorous rank torsion saturation certificate
+        run: |
+          set -euo pipefail
+          sage scripts/bsd_1933a1_r2_certificate_producer.sage 2>&1 | tee BSD1933A1_R2_SAGE.log
+          grep -F "R2_CERTIFIED" BSD1933A1_R2_SAGE.log
+          grep -F "BASIS_INDEX" BSD1933A1_R2_SAGE.log
+          python3 scripts/validate_bsd_1933a1_r2_certificate.py BSD1933A1_R2_CERTIFICATE.json
+      - name: Package R2 evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bsd-1933a1-r2-sage-evidence
+          path: |
+            BSD1933A1_R2_SAGE.log
+            BSD1933A1_R2_CERTIFICATE.json
+          if-no-files-found: error
+
+  r1_local_heights:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: R1 exact preconditions and fail-closed local-height evidence
+        run: |
+          set -euo pipefail
+          python3 scripts/bsd_1933a1_r1_certificate_producer.py 2>&1 | tee BSD1933A1_R1.log
+      - name: Package R1 evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bsd-1933a1-r1-evidence
+          path: |
+            BSD1933A1_R1.log
+            BSD1933A1_R1_EVIDENCE.json
+          if-no-files-found: error
+
+  regulator_certificate:
+    runs-on: ubuntu-latest
+    needs: [r1_local_heights, r2_saturation]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SageMath
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y sagemath
+      - name: Produce rigorous R1
+        run: sage scripts/bsd_1933a1_r1_rigorous_height_certificate.sage 2>&1 | tee R1_RIGOROUS.log
+      - name: Reproduce rigorous R2
+        run: sage scripts/bsd_1933a1_r2_certificate_producer.sage 2>&1 | tee R2_RIGOROUS.log
+      - name: Reduce R1 plus R2 to R3
+        run: python3 scripts/bsd_1933a1_r3_regulator_certificate.py 2>&1 | tee R3.log
+      - name: Preserve regulator evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bsd-1933a1-regulator-certificate
+          path: |
+            R1_RIGOROUS.log
+            R2_RIGOROUS.log
+            R3.log
+            BSD1933A1_R1_CERTIFICATE.json
+            BSD1933A1_R2_CERTIFICATE.json
+            BSD1933A1_R3_CERTIFICATE.json
+          if-no-files-found: warn

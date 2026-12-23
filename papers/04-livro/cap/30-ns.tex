@@ -1,0 +1,133 @@
+\chapter{Navier--Stokes: o enunciado (A) do Clay}
+\label{cap:ns-enunciado}
+
+\section{O enunciado fiel}
+
+Em \F{atk-kernel/ATK/LigacaoNS.lean}, $E_3=\mathbb R^3$ euclidiano, e
+\D{ATK.LigacaoNS.SolucaoGlobal}~$\nu\,u_0\,U\,P$ diz que $(U,P)$ é uma solução clássica das
+equações de Navier--Stokes incompressíveis em $\mathbb R^3\times[0,\infty)$, suave, com dado
+inicial $u_0$ e energia limitada. O enunciado fiel é
+\[
+\text{\D{ATK.ClosedMathReal.NSReal}}:\quad
+\forall\nu>0,\ \forall u_0\in\mathcal S(\mathbb R^3,\mathbb R^3),\ \operatorname{div}u_0=0
+\ \Rightarrow\ \exists\,U,P,\ \mathrm{SolucaoGlobal}(\nu,u_0,U,P),
+\]
+que é o enunciado (A) da descrição oficial. A negação de (A) é o enunciado (C); os enunciados
+periódicos (B) e (D) ficam fora deste alvo.
+
+\begin{teorema}[Fidelidade]
+\leannames{\D{ATK.LigacaoNS.clayA_iff}, \D{ATK.EnunciadosOficiais.ns_iff_clay}}
+O enunciado paramétrico (A) sobre o modelo genuíno \D{ATK.LigacaoNS.modeloNS} é exatamente o
+enunciado acima.
+\end{teorema}
+
+Testes de fidelidade: o dado nulo é admissível e tem solução global
+(\D{ATK.LigacaoNS.zero_admissivel}, \D{ATK.LigacaoNS.zero_global}); $u_0(x)=x$ não é admissível
+(\D{ATK.LigacaoNS.id_nao_admissivel}); um dado constante não nulo não tem solução global de
+energia limitada (\D{ATK.LigacaoNS.global_nao_trivial}), em contraste com o modelo de brinquedo
+vazio.
+
+\section{A ponte B3 provada}
+
+\begin{teorema}[Critério de explosão da enstrofia]
+\leannames{\D{ATK.NSCriterio.criterio}}
+No modelo genuíno: se a solução não é global, a enstrofia $\int|\nabla u|^2$ não fica limitada
+no intervalo maximal. (Leray; Beale--Kato--Majda.)
+\end{teorema}
+A prova monta os marcos NS1--NS8: solução de Fourier local, colagem, unicidade
+(\D{ATK.NSCriterio.solucaoGlobal_compat}, \D{ATK.NSCriterio.solucaoLocal_compat}),
+identificação da enstrofia (\D{ATK.NSCriterio.enstrofia_eq_Q}) e maximalidade.
+
+\begin{teorema}
+\leannames{\D{ATK.LigacaoNS.clay_ns_condicional}}
+B3 e a cota a priori da enstrofia no modelo genuíno (obrigação O3,
+\D{ATK.Conditional.NavierStokes.EnstrophyAPrioriBound}) implicam o enunciado (A).
+\end{teorema}
+Como B3 está provado, \textbf{o que falta para NS é exatamente O3}.
+
+\chapter{Navier--Stokes, frente A: a cadeia}
+\label{cap:ns-logica}
+
+\begin{center}\small
+\begin{tabular}{@{}llp{7cm}@{}}
+\toprule
+Elo & Enunciado & Situação\\
+\midrule
+B3 & critério de explosão & provado (\D{ATK.NSCriterio.criterio})\\
+NS.1 & \D{ATK.ObligationChains.NS_Desigualdade} & $y'\le-ay+by^3$ para a enstrofia no modelo genuíno; \st{PROOF_REQUIRED}\\
+NS.2 & dados grandes (O3) & \st{OPEN_MATH}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{teorema}[condicional a NS.1]
+\leannames{\D{ATK.ObligationChains.ns_dado_pequeno}}
+Com NS.1, um dado com $bM^2<a$ e enstrofia inicial $<M$ tem enstrofia limitada por $M$ para
+todo $t\ge0$.
+\end{teorema}
+
+\begin{teorema}[Taxa de Leray]
+\leannames{\D{ATK.NSExplosao.taxa_leray}}
+Se $y>0$, $y'\le by^3$ em $[t_0,T)$ e $y\to+\infty$ em $T^-$, então $1\le2b(T-t)y(t)^2$.
+\end{teorema}
+
+A frente A reduz NS a uma desigualdade diferencial para a enstrofia; essa desigualdade, mesmo
+provada, só controla dados pequenos. O resto (dados grandes) é a parte aberta do problema.
+
+\chapter{Navier--Stokes, frente B: classe lógica}
+\label{cap:ns-independencia}
+
+O enunciado quantifica sobre dados de Schwartz e soluções suaves. Codificando funções suaves
+pelos seus valores em pontos racionais (e as derivadas por limites), (A) tem a forma esperada
+``para todo real existe um real com propriedade aritmética nos códigos'', isto é $\Pi^1_2$
+(Tabela~\ref{tab:forma}). Se a classificação se confirmar, o teorema de absoluteza de
+Shoenfield dá que o valor de verdade de (A) é o mesmo em todo modelo de forcing: NS não pode ser
+independente de $\ZFC$ por forcing.
+
+Na literatura, a barreira conhecida não é lógica mas estrutural: Tao (2016) construiu uma
+equação de Navier--Stokes ``média'', com a mesma identidade de energia, que explode em tempo
+finito. Qualquer prova de regularidade global tem de usar mais do que a lei de energia e a forma
+geral da não linearidade. Isto é coerente com a refutação do Capítulo~\ref{cap:ns-refutacoes}.
+
+\begin{obrigacao}
+Classificar (A) no kernel como $\Pi^1_2$, dando a codificação real das soluções.
+\estado{OPEN_MATH}
+\end{obrigacao}
+
+\chapter{Navier--Stokes, frente C: a fronteira do modelo de comparação}
+\label{cap:ns-convergencia}
+
+Para a equação de comparação $y'=-ay+by^3$, o kernel tem a fronteira completa
+(\F{atk-kernel/ATK/UnifiedObligations.lean}):
+\begin{itemize}
+\item abaixo ($bM^2<a$, $y(0)<M$): toda subsolução fica limitada por $M$
+(\D{ATK.UnifiedObligations.ns_regime_abaixo});
+\item no ponto exato $by_0^2=a$: a solução é constante (\D{ATK.UnifiedObligations.ns_ponto_exato});
+\item acima ($by_0^2>a$): a comparação explode em tempo finito
+(\D{ATK.UnifiedObligations.ns_regime_acima}).
+\end{itemize}
+É a fronteira do \emph{modelo de comparação}, não de NS. A camada FDE não tem desenvolvimento
+contextual de NS no kernel.
+
+\chapter{Navier--Stokes, frente D: refutações}
+\label{cap:ns-refutacoes}
+
+\begin{refutacao}[NS.1 não controla dados grandes]
+\leannames{\D{ATK.NSExplosao.explosao_comparacao}}
+Para $a,b,y_0>0$ com $a<by_0^2$ existe $T>0$ e uma solução de $y'=-ay+by^3$ com $y(0)=y_0$ e
+$y\to+\infty$ em $T^-$. \emph{Lição:} a desigualdade NS.1, sozinha, é compatível com explosão para
+dados grandes; uma prova de O3 precisa de informação que a comparação escalar não tem.
+\end{refutacao}
+
+\begin{refutacao}[O enunciado paramétrico não decide]
+\leannames{\D{ATK.FinalRoot.ns_depende_do_modelo}}
+O enunciado (A) paramétrico é verdadeiro num modelo e falso noutro.
+\end{refutacao}
+
+\section*{A lacuna exata de $w_{\mathrm{NS}}$}
+\begin{lacuna}
+Um termo de \D{ATK.ClosedMathReal.NSReal} ou da sua negação. Pelo lado positivo, com B3 já
+provado, basta \D{ATK.Conditional.NavierStokes.EnstrophyAPrioriBound} no modelo genuíno; pelo
+lado negativo, um dado de Schwartz de divergência nula sem solução global suave de energia
+limitada.\estado{PROOF_REQUIRED}
+\end{lacuna}

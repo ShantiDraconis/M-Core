@@ -1,0 +1,22 @@
+# REGISTRY/interfaces.yml
+# Interfaces de integração entre componentes do sistema
+
+version: "1.0.0"
+updated: "2026-02-08T01:32:00Z"
+
+# Interfaces para comunicação entre módulos
+interfaces:
+  language_to_analysis:
+    description: "Interface entre dados linguísticos e análise"
+    input: "language.yml + phonemes.ipa.csv"
+    output: "frequency tables, metrics"
+  
+  harappan_to_analysis:
+    description: "Interface entre Harappan e análise"
+    input: "signlist.yml + system_properties.yml"
+    output: "frequency tables, metrics"
+  
+  bridge_interface:
+    description: "Interface para mapeamentos funcionais"
+    input: "função universal"
+    output: "alinhamento entre sistemas"

@@ -1,0 +1,269 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/Riemann-unity-zero",
+ "branch": "copilot/anatomy-of-zetas-connection",
+ "branch_state": "parada",
+ "head_commit": "d4651e791c3c1fd1f4333fe73e23b76555bd90e5",
+ "head_commit_date": "2026-01-17T07:06:17+00:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "d4651e791c3c1fd1f4333fe73e23b76555bd90e5",
+   "date": "2026-01-17T07:06:17+00:00",
+   "subject": "Add advanced appendices: PDP decomposition, rigidity analysis, and Gamma domination theorem"
+  },
+  {
+   "commit": "1a722b24594f0209d5b477a0ceb10b75de125241",
+   "date": "2026-01-17T05:54:30+00:00",
+   "subject": "Add LaTeX paper structure with Appendix C: Conditional Equilibrium Theorem"
+  },
+  {
+   "commit": "51792f08b2f8064924af808704db3a152f37584a",
+   "date": "2026-01-17T05:06:47+00:00",
+   "subject": "Add project summary and verify all implementations working"
+  },
+  {
+   "commit": "2904a4ef5161ec97054b33e44e481a1d9e6c5335",
+   "date": "2026-01-17T05:04:59+00:00",
+   "subject": "Complete implementation of Riemann Zeta geometric analysis with formal verifications"
+  },
+  {
+   "commit": "40803ea70472e731d527930419a72fd84391850c",
+   "date": "2026-01-17T04:50:32+00:00",
+   "subject": "Initial plan"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-05T15:19:16+00:00",
+  "lean": [
+   "padrão do elan"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "RiemannGeometry.angle_approx",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 48,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": abs (hypotenuse_angle - 0.4636476090) < 0.0001"
+  },
+  {
+   "name": "RiemannGeometry.angle_is_acute",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 243,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": 0 < hypotenuse_angle ∧ hypotenuse_angle < Real.pi / 2"
+  },
+  {
+   "name": "RiemannGeometry.angle_value",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 45,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": hypotenuse_angle = Real.arctan (1/2)"
+  },
+  {
+   "name": "RiemannGeometry.critical_line_bisects_base",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 202,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": ∀ y : ℝ, let p_left"
+  },
+  {
+   "name": "RiemannGeometry.critical_value_is_midpoint",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 194,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": critical_value = (0 + 1) / 2"
+  },
+  {
+   "name": "RiemannGeometry.fundamental_vector_magnitude",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 189,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": distance vertex_origin fundamental_vector = hypotenuse_length"
+  },
+  {
+   "name": "RiemannGeometry.fundamental_vector_properties",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 184,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": fundamental_vector.1 = 1 ∧ fundamental_vector.2 = 1/2"
+  },
+  {
+   "name": "RiemannGeometry.hypotenuse_approx",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 39,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": abs (hypotenuse_length - 1.118033988) < 0.000001"
+  },
+  {
+   "name": "RiemannGeometry.hypotenuse_intersects_critical_line",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 92,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": ∃ p, p ∈ hypotenuse ∩ critical_line"
+  },
+  {
+   "name": "RiemannGeometry.hypotenuse_value",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 33,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": hypotenuse_length = Real.sqrt (5/4)"
+  },
+  {
+   "name": "RiemannGeometry.intersection_complex_value",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 168,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": intersection_complex = ⟨1/2, 1/4⟩"
+  },
+  {
+   "name": "RiemannGeometry.intersection_on_critical_line",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 88,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": intersection_point ∈ critical_line"
+  },
+  {
+   "name": "RiemannGeometry.intersection_on_hypotenuse",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 79,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": intersection_point ∈ hypotenuse"
+  },
+  {
+   "name": "RiemannGeometry.intersection_real_part",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 173,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": (intersection_complex).re = critical_value"
+  },
+  {
+   "name": "RiemannGeometry.mirror_involution",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 134,
+   "state": "erro",
+   "axioms_beyond_standard": [],
+   "statement": ": ∀ p : ℝ × ℝ, mirror_across_critical_line (mirror_across_critical_line p) = p"
+  },
+  {
+   "name": "RiemannGeometry.mirror_preserves_critical_line",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 125,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": ∀ p ∈ critical_line, mirror_across_critical_line p = p"
+  },
+  {
+   "name": "RiemannGeometry.origin_on_hypotenuse",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 60,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": vertex_origin ∈ hypotenuse"
+  },
+  {
+   "name": "RiemannGeometry.scale_invariance",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 212,
+   "state": "aberto-sorry",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(λ : ℝ) (hλ : λ > 0) : let scaled_upper"
+  },
+  {
+   "name": "RiemannGeometry.slope_equals_half",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 105,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": ∀ t₁ t₂ : ℝ, 0 < t₁ → t₁ < t₂ → t₂ ≤ 1 → let p₁"
+  },
+  {
+   "name": "RiemannGeometry.slope_is_tangent",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 115,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": Real.tan hypotenuse_angle = hypotenuse_slope"
+  },
+  {
+   "name": "RiemannGeometry.symmetric_distances",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 154,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": distance_to_critical_line vertex_origin = distance_to_critical_line vertex_unity"
+  },
+  {
+   "name": "RiemannGeometry.unique_intersection",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 222,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": ": ∃! p, p ∈ hypotenuse ∩ critical_line"
+  },
+  {
+   "name": "RiemannGeometry.unity_origin_mirror",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 141,
+   "state": "erro",
+   "axioms_beyond_standard": [],
+   "statement": ": mirror_across_critical_line vertex_unity = vertex_origin"
+  },
+  {
+   "name": "RiemannGeometry.upper_on_hypotenuse",
+   "file": "formal/lean/RiemannGeometry.lean",
+   "line": 65,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": vertex_upper ∈ hypotenuse"
+  }
+ ],
+ "closed": 11,
+ "files_sha256": {
+  "formal/lean/RiemannGeometry.lean": "8fa7c5069d0ffa2294234ae2d3f91b5e590d33b1236e46e91beb242f80f4366f"
+ },
+ "published_at": "2026-11-05T17:43:10Z",
+ "certificate_sha256": "35c753f49060fb85bacc79979921ce3450bcdf7289075724d906150f7c134669"
+}

@@ -1,0 +1,65 @@
+name: certificate
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: G0 fail-closed source hygiene
+        run: |
+          set -euo pipefail
+          if grep -R -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          if grep -R -n -E '^[[:space:]]*(@\[[^]]*\][[:space:]]*)?(axiom|constant|constants)[[:space:]]' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+      - {name: Preserve K3, run: 'lake build MCore.K3 && lake build MCore.Frontier.K3Gaps && lake build MCore.AttackDAG.K3AlgebraAttacks'}
+      - {name: Preserve K4-K5, run: 'lake build MCore.K4 && lake build MCore.K5'}
+      - {name: Build K6 dependency kernel, run: 'lake build MCore.K6'}
+      - name: K6 semantic axiom closure
+        run: |
+          printf 'import MCore.K6\n#print axioms MCore.k6_source_open\n#print axioms MCore.k6_target_open\n#print axioms MCore.k6_target_not_certified\n' > K6AxiomAudit.lean
+          lake env lean K6AxiomAudit.lean 2>&1 | tee K6AxiomAudit.log
+          grep -F "'MCore.k6_source_open' does not depend on any axioms" K6AxiomAudit.log
+          grep -F "'MCore.k6_target_open' does not depend on any axioms" K6AxiomAudit.log
+          grep -F "'MCore.k6_target_not_certified' does not depend on any axioms" K6AxiomAudit.log
+      - name: Negative K6 firewall regression
+        run: |
+          printf 'import MCore.K6\nopen MCore\nexample : ¬ Nonempty (ProofCertificate k6_dependency.target) := k6_target_not_certified\n' > NegativeK6.lean
+          lake env lean NegativeK6.lean
+      - name: G8 predictor remains non-promoting
+        run: |
+          python m_core/algebra_audit.py --target MCore.K6 --output K6_predictor.json
+          grep -F '"automatic_promotion": false' K6_predictor.json
+          grep -F '"certNode_status": "openBridge"' K6_predictor.json
+      - name: K24 fail-closed frontier and axiom firewall
+        run: |
+          set -euo pipefail
+          cat > K24Audit.lean <<'EOF'
+          import MCore.K24
+          open MCore
+          #check FaithfulRationalCoefficientInterface
+          #check RationalCoefficientOperationLaws
+          #check ConcreteAlgebraicityPayload
+          example : k24_frontier.coefficientRepresentation = .definitionInterface := rfl
+          example : k24_frontier.coefficientOperations = .definitionInterface := rfl
+          example : k24_frontier.spanAdapter = .openBridge := k24_span_adapter_open
+          example : k24_frontier.geometry = .openBridge := k24_geometry_open
+          example : k24_frontier.algebraicity = .openBridge := k24_algebraicity_open
+          example : k24_frontier.hodge = .openBridge := k24_hodge_open
+          example : k24_coefficient_representation_status = .definitionInterface := rfl
+          example : k24_coefficient_operations_status = .definitionInterface := rfl
+          example : k24_reduction_status = .provedProperty := rfl
+          #print axioms MCore.k24_to_k23_model
+          #print axioms MCore.k24_span_equivalence
+          #print axioms MCore.k24_boundary
+          #print axioms MCore.k24_closure_is_conditional
+          #print axioms MCore.k24_span_adapter_open
+          #print axioms MCore.k24_geometry_open
+          #print axioms MCore.k24_algebraicity_open
+          #print axioms MCore.k24_hodge_open
+          EOF
+          lake env lean K24Audit.lean 2>&1 | tee K24Audit.log
+          if grep -F 'sorryAx' K24Audit.log; then exit 1; fi
+          for d in k24_to_k23_model k24_span_equivalence k24_boundary k24_closure_is_conditional k24_span_adapter_open k24_geometry_open k24_algebraicity_open k24_hodge_open; do
+            grep -F "'MCore.$d' does not depend on any axioms" K24Audit.log
+          done
+      - {name: Clean reproduction, run: 'lake clean && lake build MCore.K6 && lake build MCore && python m_core/algebra_audit.py --target MCore.K6'}

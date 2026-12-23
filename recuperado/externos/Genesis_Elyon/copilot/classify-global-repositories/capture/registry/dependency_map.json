@@ -1,0 +1,420 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "version": "1.0.0",
+  "metadata": {
+    "description": "Dependency map linking Millennium problems to repositories and axioms",
+    "created": "2026-01-11",
+    "purpose": "Track which problems depend on which repositories and axioms"
+  },
+  "problems": [
+    {
+      "id": "riemann-hypothesis",
+      "name": "Riemann Hypothesis",
+      "status": "open",
+      "classical_formulation": {
+        "repository": "millennium-riemann-classical",
+        "confidence_level": "A",
+        "dependencies": {
+          "repositories": [
+            "Meta-mathematical-foundation-00",
+            "unified-classical-foundations",
+            "Universe-0-0"
+          ],
+          "axioms": [
+            "MMF-001",
+            "MMF-002",
+            "MMF-003",
+            "UCF-001",
+            "UCF-002",
+            "UCF-003",
+            "U00-003"
+          ]
+        },
+        "lean_module": "Riemann/Spec.lean"
+      },
+      "i_formulation": {
+        "repository": "millennium-riemann-I",
+        "confidence_level": "A",
+        "conditional": true,
+        "explicitly_axiomatic": true,
+        "dependencies": {
+          "repositories": [
+            "millennium-riemann-classical",
+            "The-Algebra-of-Indeterminate-I",
+            "Meta-mathematical-foundation-00",
+            "unified-classical-foundations"
+          ],
+          "axioms": [
+            "MMF-001",
+            "MMF-002",
+            "MMF-003",
+            "UCF-001",
+            "UCF-002",
+            "UCF-003",
+            "I-001",
+            "I-002",
+            "I-003"
+          ]
+        },
+        "lean_module": "Riemann/IFramework.lean",
+        "notes": "Solução condicional ao framework I"
+      },
+      "auxiliary_repositories": [
+        "lc-rh-coercivity"
+      ],
+      "computational_evidence": [
+        "zero-engine-00",
+        "Millennium"
+      ]
+    },
+    {
+      "id": "navier-stokes",
+      "name": "Navier-Stokes Existence and Smoothness",
+      "status": "open",
+      "classical_formulation": {
+        "repository": "millennium-navier-stokes-classical",
+        "confidence_level": "A",
+        "dependencies": {
+          "repositories": [
+            "Meta-mathematical-foundation-00",
+            "unified-classical-foundations",
+            "Universe-0-0"
+          ],
+          "axioms": [
+            "MMF-001",
+            "MMF-002",
+            "MMF-003",
+            "UCF-001",
+            "UCF-002",
+            "UCF-003",
+            "UCF-004",
+            "U00-003"
+          ]
+        },
+        "lean_module": "NavierStokes/Spec.lean"
+      },
+      "i_formulation": {
+        "repository": "millennium-navier-stokes-I",
+        "confidence_level": "A",
+        "conditional": true,
+        "explicitly_axiomatic": true,
+        "dependencies": {
+          "repositories": [
+            "millennium-navier-stokes-classical",
+            "The-Algebra-of-Indeterminate-I",
+            "Meta-mathematical-foundation-00",
+            "unified-classical-foundations"
+          ],
+          "axioms": [
+            "MMF-001",
+            "MMF-002",
+            "MMF-003",
+            "UCF-001",
+            "UCF-002",
+            "UCF-003",
+            "UCF-004",
+            "I-001",
+            "I-002",
+            "I-003"
+          ],
+          "new_concepts": [
+            "SBFE (Symmetric Bounded Finite Energy)",
+            "Energy Collapse"
+          ]
+        },
+        "lean_module": "NavierStokes/IFramework.lean",
+        "notes": "Solução via SBFE e colapso energético"
+      },
+      "computational_evidence": [
+        "zero-engine-00",
+        "Millennium"
+      ]
+    },
+    {
+      "id": "p-vs-np",
+      "name": "P vs NP",
+      "status": "open",
+      "classical_formulation": {
+        "repository": "millennium-p-vs-np-classical",
+        "confidence_level": "A",
+        "dependencies": {
+          "repositories": [
+            "Meta-mathematical-foundation-00",
+            "unified-classical-foundations",
+            "Universe-0-0"
+          ],
+          "axioms": [
+            "MMF-001",
+            "MMF-002",
+            "UCF-001",
+            "UCF-002",
+            "U00-003"
+          ]
+        },
+        "lean_module": "PvsNP/Spec.lean"
+      },
+      "computational_evidence": [
+        "Millennium"
+      ]
+    }
+  ],
+  "repository_usage_matrix": {
+    "Meta-mathematical-foundation-00": {
+      "used_by_problems": [
+        "riemann-hypothesis",
+        "navier-stokes",
+        "p-vs-np"
+      ],
+      "class": 1,
+      "critical": true
+    },
+    "unified-classical-foundations": {
+      "used_by_problems": [
+        "riemann-hypothesis",
+        "navier-stokes",
+        "p-vs-np"
+      ],
+      "class": 1,
+      "critical": true
+    },
+    "The-Algebra-of-Indeterminate-I": {
+      "used_by_problems": [
+        "riemann-hypothesis (conditional)",
+        "navier-stokes (conditional)"
+      ],
+      "class": 1,
+      "critical": false,
+      "conditional": true
+    },
+    "Universe-0-0": {
+      "used_by_problems": [
+        "all"
+      ],
+      "class": 1,
+      "critical": true,
+      "role": "metamodel"
+    },
+    "millennium-riemann-classical": {
+      "used_by_problems": [
+        "riemann-hypothesis"
+      ],
+      "class": 2,
+      "role": "specification"
+    },
+    "millennium-navier-stokes-classical": {
+      "used_by_problems": [
+        "navier-stokes"
+      ],
+      "class": 2,
+      "role": "specification"
+    },
+    "millennium-p-vs-np-classical": {
+      "used_by_problems": [
+        "p-vs-np"
+      ],
+      "class": 2,
+      "role": "specification"
+    },
+    "lc-rh-coercivity": {
+      "used_by_problems": [
+        "riemann-hypothesis"
+      ],
+      "class": 2,
+      "role": "auxiliary"
+    },
+    "millennium-hypothesi": {
+      "used_by_problems": [
+        "all"
+      ],
+      "class": 2,
+      "role": "metamodel"
+    },
+    "millennium-riemann-I": {
+      "used_by_problems": [
+        "riemann-hypothesis (conditional)"
+      ],
+      "class": 3,
+      "role": "conditional_solution"
+    },
+    "millennium-navier-stokes-I": {
+      "used_by_problems": [
+        "navier-stokes (conditional)"
+      ],
+      "class": 3,
+      "role": "conditional_solution"
+    },
+    "zero-engine-00": {
+      "used_by_problems": [
+        "riemann-hypothesis",
+        "navier-stokes"
+      ],
+      "class": 4,
+      "role": "computational_evidence",
+      "enters_proof": false
+    },
+    "Millennium": {
+      "used_by_problems": [
+        "riemann-hypothesis",
+        "navier-stokes",
+        "p-vs-np"
+      ],
+      "class": 4,
+      "role": "computational_evidence",
+      "enters_proof": false
+    },
+    "universe-00-ci-templates": {
+      "used_by_problems": [
+        "all"
+      ],
+      "class": 4,
+      "role": "infrastructure"
+    },
+    "harappan-00-universal": {
+      "used_by_problems": [],
+      "class": 5,
+      "role": "symbolic",
+      "enters_proof": false
+    },
+    "Universal-translation-0-0": {
+      "used_by_problems": [],
+      "class": 5,
+      "role": "symbolic",
+      "enters_proof": false
+    },
+    "Lunar-Hive": {
+      "used_by_problems": [],
+      "class": 5,
+      "role": "symbolic",
+      "enters_proof": false
+    },
+    "olympic-symbolic-00": {
+      "used_by_problems": [],
+      "class": 5,
+      "role": "symbolic",
+      "enters_proof": false
+    }
+  },
+  "axiom_usage_matrix": {
+    "MMF-001": {
+      "used_by_problems": [
+        "riemann-hypothesis",
+        "navier-stokes",
+        "p-vs-np"
+      ],
+      "category": "fundamental_operators",
+      "critical": true
+    },
+    "MMF-002": {
+      "used_by_problems": [
+        "riemann-hypothesis",
+        "navier-stokes",
+        "p-vs-np"
+      ],
+      "category": "fundamental_operators",
+      "critical": true
+    },
+    "MMF-003": {
+      "used_by_problems": [
+        "riemann-hypothesis",
+        "navier-stokes"
+      ],
+      "category": "fundamental_operators",
+      "critical": true
+    },
+    "UCF-001": {
+      "used_by_problems": [
+        "riemann-hypothesis",
+        "navier-stokes",
+        "p-vs-np"
+      ],
+      "category": "logic",
+      "critical": true
+    },
+    "UCF-002": {
+      "used_by_problems": [
+        "riemann-hypothesis",
+        "navier-stokes",
+        "p-vs-np"
+      ],
+      "category": "set_theory",
+      "critical": true
+    },
+    "UCF-003": {
+      "used_by_problems": [
+        "riemann-hypothesis",
+        "navier-stokes"
+      ],
+      "category": "analysis",
+      "critical": true
+    },
+    "UCF-004": {
+      "used_by_problems": [
+        "navier-stokes"
+      ],
+      "category": "algebra",
+      "critical": true
+    },
+    "I-001": {
+      "used_by_problems": [
+        "riemann-hypothesis (conditional)",
+        "navier-stokes (conditional)"
+      ],
+      "category": "i_framework",
+      "conditional": true
+    },
+    "I-002": {
+      "used_by_problems": [
+        "riemann-hypothesis (conditional)",
+        "navier-stokes (conditional)"
+      ],
+      "category": "i_framework",
+      "conditional": true
+    },
+    "I-003": {
+      "used_by_problems": [
+        "riemann-hypothesis (conditional)",
+        "navier-stokes (conditional)"
+      ],
+      "category": "i_framework",
+      "conditional": true
+    },
+    "U00-003": {
+      "used_by_problems": [
+        "all"
+      ],
+      "category": "metamodel",
+      "critical": true
+    }
+  },
+  "validation_rules": {
+    "class_constraints": {
+      "rule": "Repositories of class N can only depend on classes ≤ N",
+      "enforced_by": "CI pipeline",
+      "violations_are": "build failures"
+    },
+    "proof_entry_constraints": {
+      "rule": "Only repositories with enters_proof=true can be cited in formal proofs",
+      "class_c_prohibition": "Class 5 (symbolic) repositories NEVER enter formal proofs",
+      "enforced_by": "CI pipeline",
+      "violations_are": "build failures"
+    },
+    "conditional_marking": {
+      "rule": "All theorems depending on I-framework axioms must be marked as conditional",
+      "enforced_by": "CI pipeline",
+      "violations_are": "build failures"
+    },
+    "no_sorry_policy": {
+      "rule": "No 'sorry' statements allowed in committed proofs",
+      "enforced_by": "CI pipeline from universe-00-ci-templates",
+      "violations_are": "build failures"
+    }
+  },
+  "summary": {
+    "total_problems": 3,
+    "classical_formulations": 3,
+    "i_formulations": 2,
+    "total_repositories_mapped": 19,
+    "critical_repositories": 4,
+    "conditional_solutions": 2
+  }
+}

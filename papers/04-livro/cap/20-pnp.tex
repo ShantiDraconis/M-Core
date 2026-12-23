@@ -1,0 +1,142 @@
+\chapter{P vs NP: o enunciado sobre as máquinas da Mathlib}
+\label{cap:pnp-enunciado}
+
+\section{O enunciado fiel}
+
+As classes são definidas sobre o modelo de máquina da Mathlib, máquinas de Turing de pilhas
+\texttt{Turing.FinTM2} com tempo polinomial (\texttt{Turing.TM2ComputableInPolyTime}), na forma
+padrão (Arora--Barak, Def.~1.13 e 2.1), em \F{atk-kernel/ATK/LigacaoPNP.lean}:
+\begin{itemize}
+\item palavras binárias, linguagens $L\subseteq\{0,1\}^*$;
+\item $L\in P$ se a função característica de $L$ é computável por uma \texttt{FinTM2} em tempo
+$p(|w|)$ para algum polinômio $p$ (\D{ATK.LigacaoPNP.classeP});
+\item $L\in NP$ se existem $V\in P$ e um polinômio $q$ com
+$w\in L\iff\exists c,\ |c|\le q(|w|)\wedge\langle w,c\rangle\in V$
+(\D{ATK.LigacaoPNP.classeNP}), com uma codificação de pares injetiva
+(\D{ATK.LigacaoPNP.par_injective});
+\item $P\ne NP$ é \D{ATK.LigacaoPNP.PneNP}.
+\end{itemize}
+
+Testes de sanidade com máquinas construídas passo a passo: $\emptyset$ e
+$\{0,1\}^*$ estão em $P$ e em $NP$ (\D{ATK.LigacaoPNP.vazio_em_P}, \D{ATK.LigacaoPNP.univ_em_P},
+\D{ATK.LigacaoPNP.vazio_em_NP}, \D{ATK.LigacaoPNP.univ_em_NP}).
+
+\section{A estrutura verificada}
+
+\begin{teorema}
+\leannames{\D{ATK.ModeloPNP.P_sub_NP}, \D{ATK.ModeloPNP.P_fechada_red}, \D{ATK.ModeloPNP.red_trans}}
+$P\subseteq NP$; $P$ é fechada por reduções de Karp computadas por \texttt{FinTM2} em tempo
+polinomial; as reduções compõem.
+\end{teorema}
+
+\begin{teorema}[Cook--Levin no modelo genuíno]
+\leannames{\D{ATK.SATemNP.sat_em_NP_modelo}, \D{ATK.CookLevinNP.red_SAT}, \D{ATK.CookLevinNP.cookLevin}}
+SAT $\in NP$, e toda linguagem de $NP$ se reduz a SAT por uma redução de Karp computada por uma
+\texttt{FinTM2} em tempo polinomial. A ponte B4 está provada no kernel.
+\end{teorema}
+
+\begin{teorema}[Savage, $P\subseteq P/\mathrm{poly}$]
+\leannames{\D{ATK.PemPpoly.pemPpoly}}
+Toda linguagem de \D{ATK.LigacaoPNP.classeP} tem circuitos de tamanho polinomial, pelo tableau
+determinístico em camadas.
+\end{teorema}
+
+\begin{teorema}[Fidelidade]
+\leannames{\D{ATK.EnunciadosOficiais.pnp_iff_modelo}}
+O enunciado paramétrico $P\ne NP$ sobre a instância \D{ATK.ModeloPNP.modeloPNP} é o enunciado
+fiel. Com Cook--Levin, $P\ne NP\iff$ SAT $\notin P$
+(\D{ATK.Conditional.PvsNP.pneNP_iff_sat_not_in_P}).
+\end{teorema}
+
+\chapter{P vs NP, frente A: reduções}
+\label{cap:pnp-logica}
+
+A frente lógica reduziu P vs NP a uma cota inferior para uma única linguagem:
+\begin{itemize}
+\item $P\ne NP\iff$ SAT $\notin P$ (Cook--Levin, acima);
+\item $NP\not\subseteq P/\mathrm{poly}\Rightarrow P\ne NP$, sem pontes
+(\D{ATK.PemPpoly.p_ne_np_de_naoPpoly}); a forma com cotas,
+\D{ATK.PemPpoly.p_ne_np_de_cotas_sem_ponte}, pede que uma linguagem de $NP$ não tenha circuitos
+de tamanho $n^k+k$ para nenhum $k$;
+\item o lado oposto: $P=NP$ exigiria um algoritmo polinomial para SAT numa \texttt{FinTM2}.
+\end{itemize}
+
+\section{O que já está provado sobre cotas inferiores}
+
+\begin{teorema}[Shannon]
+\leannames{\D{ATK.Shannon.shannon}, \D{ATK.Shannon.familia_fora_de_Ppoly}}
+Para $n\ge4$ existe uma função de $n$ bits sem circuito com $\le2^n/(8n)$ portas; existe uma
+família fora de $P/\mathrm{poly}$.
+\end{teorema}
+
+\begin{teorema}[Cota linear explícita]
+\leannames{\D{ATK.CircuitoExplicito.cota_linear}, \D{ATK.CircuitoExplicito.ou_cota}}
+Se $f$ depende das $n$ entradas, todo circuito de $f$ com $s$ portas tem $n\le2s+1$; em
+particular para o ``ou'' de $n$ bits.
+\end{teorema}
+
+\section{Onde a frente A para}
+
+A prova de Shannon é por contagem: ela garante que quase todas as funções são difíceis, mas não
+exibe nenhuma em $NP$. A cota explícita é linear. Entre as duas está a lacuna inteira: uma
+linguagem de $NP$ com cota superpolinomial.
+
+\chapter{P vs NP, frente B: classe lógica e barreiras}
+\label{cap:pnp-independencia}
+
+\section{A forma $\Pi^0_2$}
+$P\ne NP$ é $\Pi^0_2$ (Capítulo~\ref{cap:frente-independencia}): para toda máquina e todo
+expoente existe uma entrada em que a máquina erra dentro do tempo. Pelo item (iii) da
+seção correspondente, a independência de uma sentença $\Pi^0_2$ não fixa o seu valor de verdade;
+não há, para P vs NP, o análogo de ``não refutável $\Rightarrow$ verdadeiro''. A forma $\Pi^0_2$
+ainda não está no kernel (Obrigação~\ref{obr:pnp-pi02}).
+
+\section{Barreiras: o que se sabe que certas técnicas não fazem}
+
+Três teoremas publicados excluem famílias inteiras de provas. São resultados de lógica e de
+complexidade, fora do kernel, e são o tipo de afirmação ``por que não'' que o titular pediu para
+esta frente; mas eles excluem métodos, não soluções.
+
+\begin{metateorema}[Baker--Gill--Solovay, 1975]
+Existem oráculos $A$ e $B$ com $P^A=NP^A$ e $P^B\ne NP^B$. Logo nenhuma prova que relativiza
+(que continue válida na presença de qualquer oráculo) decide P vs NP.
+\end{metateorema}
+
+\begin{metateorema}[Razborov--Rudich, 1997]
+Se existem funções pseudoaleatórias suficientemente fortes, nenhuma ``prova natural''
+(propriedade combinatória construtiva e ampla) dá cotas superpolinomiais de circuito para
+funções de $NP$.
+\end{metateorema}
+
+\begin{metateorema}[Aaronson--Wigderson, 2009]
+Técnicas que ``algebrizam'' (como as de aritmetização de IP $=$ PSPACE) também não decidem P vs NP.
+\end{metateorema}
+
+A prova de Shannon do Capítulo~\ref{cap:pnp-logica} é exatamente do tipo que as barreiras
+autorizam (contagem, não construtiva); a passagem a uma função explícita é o que elas tornam
+difícil. A formalização destes metateoremas no kernel não está planejada; ficam como guia.
+\estado{OPEN_MATH}
+
+\chapter{P vs NP, frente C: convergência}
+\label{cap:pnp-convergencia}
+
+Não há sequência interna com \D{Filter.Tendsto} ligada a P vs NP. O estado da obrigação O4 no
+registro de convergência é \st{OPEN_MATH}. A camada FDE não tem desenvolvimento contextual
+para P vs NP (não entra em \D{ATK.Coexistence.specSeteParcial}).
+
+\chapter{P vs NP, frente D: refutações e dependência do modelo}
+\label{cap:pnp-refutacoes}
+
+\begin{refutacao}[O enunciado paramétrico não decide]
+\leannames{\D{ATK.FinalRoot.pnp_depende_do_modelo}}
+$P\ne NP$ paramétrico é verdadeiro num modelo de complexidade e falso noutro. \emph{Lição:} só o
+enunciado sobre \texttt{FinTM2} tem conteúdo; foi por isso que o projeto escreveu
+\D{ATK.LigacaoPNP.PneNP}.
+\end{refutacao}
+
+\section*{A lacuna exata de $w_{\mathrm{PNP}}$}
+\begin{lacuna}
+Um termo de \D{ATK.LigacaoPNP.PneNP} ou da sua negação. Pelo lado positivo, basta
+SAT $\notin$ \D{ATK.LigacaoPNP.classeP}, ou uma linguagem de \D{ATK.LigacaoPNP.classeNP} fora de
+$P/\mathrm{poly}$; pelo lado negativo, uma \texttt{FinTM2} polinomial para SAT.\estado{PROOF_REQUIRED}
+\end{lacuna}

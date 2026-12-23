@@ -1,0 +1,67 @@
+{
+  "schema": "witness-closure-expansion-v1",
+  "space": {
+    "energy": "sum_{n>=1} n(n+1)|a_n|^2 < infinity",
+    "kernel": "forall k>=2, sum (n mod k)a_n=0"
+  },
+  "results": [
+    {
+      "id": "W01",
+      "statement": "a in K and sum n|a_n| finite implies a=0",
+      "proof": [
+        "Dominated convergence of residues gives sum n a_n=0.",
+        "All floor moments vanish, including k=1.",
+        "For x=floor(n/k), F_J=sum_{j<=J} mu(j)floor(x/j) eventually equals indicator(x>=1).",
+        "For J<x, |sum_{j<=J}mu(j)/j|<=1+1/J by divisor identity at J; hence |F_J|<=3x.",
+        "Dominated convergence gives every tail sum zero; consecutive differences give a=0."
+      ],
+      "state": "ANALYTIC_PROOF_KERNEL_PENDING"
+    },
+    {
+      "id": "W02",
+      "statement": "sqrt(m) A_m -> 0",
+      "proof": "Cauchy-Schwarz and telescoping sum_{n>=m}1/(n(n+1))=1/m; energy tail tends to zero.",
+      "state": "ANALYTIC_PROOF_KERNEL_PENDING"
+    },
+    {
+      "id": "W03",
+      "statement": "M_{k-1}/sqrt(k) -> 0",
+      "proof": "Residue orthogonality gives M_{k-1}=-sum_{n>=k}(n mod k)a_n; Cauchy-Schwarz bounds its absolute value by sqrt(k)*sqrt(energy tail).",
+      "state": "ANALYTIC_PROOF_KERNEL_PENDING"
+    }
+  ],
+  "semantic_core": {
+    "operators": [
+      "residue",
+      "finite Mobius inversion",
+      "tail",
+      "weighted energy",
+      "partial moment"
+    ],
+    "numeric_classes": [
+      "finite support",
+      "absolute first moment",
+      "weighted square summable"
+    ],
+    "bilateral": "Exclude regular witnesses; investigate remaining singular witnesses without assuming their existence."
+  },
+  "rigid_core": {
+    "reuse": [
+      "ATK.ArithmeticClosure",
+      "ATK.RHCaptureAsymptotic",
+      "ATK.LogarithmicLoss"
+    ],
+    "open": [
+      "universal witness exclusion",
+      "concrete divergence",
+      "RH",
+      "FINAL_ROOT"
+    ],
+    "noncircular": true
+  },
+  "historical_recovery": {
+    "ResidualAttack": "path on main returned 404; not verified",
+    "ResidualFoundations": "path on main returned 404; not verified"
+  },
+  "closed_math": false
+}

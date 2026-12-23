@@ -1,0 +1,124 @@
+{
+ "type": "MVEI kernel certificate for a branch",
+ "source_repository": "ShantiDraconis/federated-trivalent-manifold",
+ "branch": "copilot/local-rigidity-zero-iff",
+ "branch_state": "parada",
+ "head_commit": "0f27e97e526a7810c484f88e8e0051f723e1eefb",
+ "head_commit_date": "2026-07-24T14:28:42+00:00",
+ "history_not_on_default_branch": [
+  {
+   "commit": "0f27e97e526a7810c484f88e8e0051f723e1eefb",
+   "date": "2026-07-24T14:28:42+00:00",
+   "subject": "fix: address code review — axis labels, table precision, roadmap context"
+  },
+  {
+   "commit": "4cbcb363c961bed5ef979174ccc187adeba2b043",
+   "date": "2026-07-24T14:27:13+00:00",
+   "subject": "feat: add off-critical zeros research program artifacts"
+  }
+ ],
+ "verification": {
+  "generated_at": "2026-11-05T15:19:16+00:00",
+  "lean": [
+   "padrão do elan"
+  ],
+  "checker": "Lean 4 kernel; axioms read with Lean.collectAxioms (#print axioms)",
+  "standard_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "theorems_only_on_branches": [
+  {
+   "name": "OffCritical.V_Omega_can_be_negative",
+   "file": "lean/OffCriticalProgram.lean",
+   "line": 218,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": ": ∃ s : OmegaStats, (V_Omega s).re < 0"
+  },
+  {
+   "name": "OffCritical.V_Omega_single_fiber",
+   "file": "lean/OffCriticalProgram.lean",
+   "line": 209,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(δ₀ : ℝ) : (V_Omega ⟨δ₀ ^ 2, 0, 0⟩).re = δ₀ ^ 2 ∧ (V_Omega ⟨δ₀ ^ 2, 0, 0⟩).im = 0"
+  },
+  {
+   "name": "OffCritical.W4_asymptotic_sorry",
+   "file": "lean/OffCriticalProgram.lean",
+   "line": 122,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(β γ : ℝ) (hγ : 0 < γ) : W4 β γ = 8 * delta β ^ 2 / γ ^ 4 + (W4 β γ - 8 * delta β ^ 2 / γ ^ 4)"
+  },
+  {
+   "name": "OffCritical.denom_P_factored",
+   "file": "lean/OffCriticalProgram.lean",
+   "line": 84,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(β γ : ℝ) : denom_P β γ = R_plus_sq β γ * R_minus_sq β γ"
+  },
+  {
+   "name": "OffCritical.denom_P_nonneg",
+   "file": "lean/OffCriticalProgram.lean",
+   "line": 90,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(β γ : ℝ) : 0 ≤ denom_P β γ"
+  },
+  {
+   "name": "OffCritical.local_rigidity_zero_iff",
+   "file": "lean/OffCriticalProgram.lean",
+   "line": 46,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(β γ : ℝ) : Delta_par β = (R_plus_sq β γ + R_minus_sq β γ) / 2 - R_c_sq γ"
+  },
+  {
+   "name": "OffCritical.mean_spacing_pos",
+   "file": "lean/OffCriticalProgram.lean",
+   "line": 166,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(T : ℝ) (hT : 2 * π < T) : 0 < mean_zero_spacing T"
+  },
+  {
+   "name": "OffCritical.on_critical_line_iff",
+   "file": "lean/OffCriticalProgram.lean",
+   "line": 57,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(γ : ℝ) : Delta_par (1 / 2) = 0"
+  },
+  {
+   "name": "OffCritical.spectral_cost_power_law",
+   "file": "lean/OffCriticalProgram.lean",
+   "line": 149,
+   "state": "erro",
+   "axioms_beyond_standard": [
+    "sorryAx"
+   ],
+   "statement": "(c Δ T : ℝ) (hc : 0 < c) (hT : 2 * π < T) : spectral_cost (c * mean_zero_spacing T) Δ = (T / (2 * π)) ^ (Δ / c)"
+  },
+  {
+   "name": "OffCritical.weight_w_nonneg",
+   "file": "lean/OffCriticalProgram.lean",
+   "line": 103,
+   "state": "fechado",
+   "axioms_beyond_standard": [],
+   "statement": "(β γ : ℝ) (hP : 0 < denom_P β γ) : 0 ≤ weight_w β γ"
+  }
+ ],
+ "closed": 8,
+ "files_sha256": {
+  "lean/OffCriticalProgram.lean": "6f52d74a108e4528e18c161deee391f632c220565af91115f61d18779413f37c"
+ },
+ "published_at": "2026-11-05T17:42:59Z",
+ "certificate_sha256": "6a9ad77b318d3167c324a0d95d7a5d911af1181e15052814f0b0b8286cd7cac6"
+}

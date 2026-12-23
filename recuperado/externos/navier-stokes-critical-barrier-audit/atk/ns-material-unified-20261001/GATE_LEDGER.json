@@ -1,0 +1,119 @@
+{
+  "schema": "ATK_GATE_LEDGER_V2",
+  "repo": "navier-stokes-critical-barrier-audit",
+  "queue": "NS",
+  "hard_composite_remaining": 2,
+  "hard_atomic_remaining": 2,
+  "current_gate": "N01",
+  "current_head": "9644e3e8410a285aa895a388222990cf9db5cabd",
+  "canonical_hard_base": {
+    "state": "GREEN_FROZEN_REUSED",
+    "branch": "frozen/prefix-n01-uniformity-b7caecc2",
+    "sha": "b7caecc2db571679af4b6ee64829253dcd97cea2",
+    "certified_scope": "N01 uniformity prefix and quantifier obstruction"
+  },
+  "state_ci": "BUILD_PENDING_CANONICAL_PIPELINE",
+  "state_math": "OPEN_MATH",
+  "next": "prove M1 ActualNSToSignedGainCore from genuine 3D Navier-Stokes dynamics; use strict C=0 lane if available, otherwise quadratic witness lane plus kernelized variable-coefficient Gronwall",
+  "progress_metric": "FROZEN_HARD/TOTAL_HARD",
+  "tests_are_progress_metric": false,
+  "frozen_prefix_decrements_hard": false,
+  "direct_producer": {
+    "state": "GREEN_TYPED_OPEN_MATH",
+    "exactness": "SUFFICIENT_ROUTE_NOT_ENDPOINT_EQUIVALENCE",
+    "target": "ActualNSToSignedGainCore",
+    "target_signature": "(u : State) → ActualNS u → SignedGainCore ν (data u)",
+    "certificate_fields": [
+      "theta < 1",
+      "stretch(t) ≤ theta*nu*z(t) + C*y(t)^2"
+    ],
+    "constructed_downstream": [
+      "a(t) = C*y(t)",
+      "SignedGainCertificate -> FlexibleStretchingBound",
+      "energy-compatible lower-order budget from Leray energy",
+      "signedGain_implies_differential: y' + 2(1-theta)nu z <= 2 C y^2",
+      "signedGain_dissipation_margin_pos: 0 < 2(1-theta)nu for nu>0"
+    ],
+    "nontriviality_theorem": "signedGainCertificate_not_trivially_inhabited",
+    "invalidated_previous_interfaces": [
+      "DynamicCriticalGeometry",
+      "FullChain"
+    ],
+    "certified_run": 36344298570,
+    "certified_commit": "a4e947804c2d111fcd1665a04b1b1655d8eb25b7",
+    "inhabitant_state": "OPEN_MATH",
+    "downstream_certified_commit": "6e67a01173e2364c85bc341d95b229623272f7b0",
+    "downstream_certified_run": 36493553756,
+    "downstream_frozen_branch": "frozen/ns-signed-gain-differential-green-6e67a011",
+    "normalization": [
+      "theta' = max(theta,0)",
+      "C' = max(C,0)",
+      "for 0 ≤ nu, SignedGainCore ↔ SignedGainCertificate at Nonempty level"
+    ],
+    "core_certified_commit": "df808543535d34d4e8c46096b3455d76b0151fa2",
+    "core_certified_run": 36496747228,
+    "core_frozen_branch": "frozen/ns-signed-gain-core-green-df808543",
+    "core_certificate": "CERTIFICATES/NS_SIGNED_GAIN_CORE_GREEN_df808543.md"
+  },
+  "reuse_audit": {
+    "audited_on": "2026-10-03",
+    "status": "COMPLETE_CANONICALIZED",
+    "canonical_frontier": "ActualNSToSignedGainCore",
+    "fastest_material_route": "ActualNS -> QuadraticBulkTailRemainder -> signedGainCore_of_quadratic_bulk_tail -> SignedGainCore",
+    "material_frontier_remaining": 1,
+    "reusable_green": [
+      "CERTIFICATES/NS_PRODUCER_FIRST_GREEN.md",
+      "CERTIFICATES/NS_PRODUCER_FIRST_SIGNED_GAIN_GREEN_e2178889.md",
+      "CERTIFICATES/NS_SIGNED_GAIN_CORE_GREEN_df808543.md",
+      "audit/producer-first/SignedGainCore.lean",
+      "audit/producer-first/G1MaterialUnified.lean",
+      "audit/producer-first/FlexibleBulkTailMaterialOperator.lean",
+      "G1_KAdmissible_to_SignedDepletion.lean"
+    ],
+    "frozen_negative_results": [
+      "scalar residual/energy does not determine signed flux",
+      "old B2.8 scalar/strain route insufficient",
+      "L2 residual decay alone does not imply uniform critical L3",
+      "hDynamic/stretchFar circular route forbidden"
+    ],
+    "forbidden_terminal_sources": [
+      "B2_8_TARGET",
+      "B2_10_TARGET",
+      "DynamicCriticalGeometry",
+      "FullChain"
+    ],
+    "audit_note": "audit/NS_REUSE_ACCELERATION_20261003.md",
+    "closure_matrix": "audit/NS_TERMINAL_REUSE_AND_CLOSURE_20261003.md"
+  },
+  "material_pipeline": {
+    "state": "WRITTEN_BUILD_PENDING",
+    "file": "audit/producer-first/MaterialClosurePipeline.lean",
+    "introduced_commit": "5a7e12caf2665b66552c478e055cf929a0d1d6be",
+    "status_commit": "1312ffe418e6db5309ac3ff1dffee770316eaa10",
+    "protocol_commit": "02ff24f1cf66a769492133293cc019df0d83909c",
+    "workflow_commit": "589d0f3403e6c249e4ac57b5176432ac0fd662c1",
+    "canonical_projection": "QuadraticBulkTailWitness -> SignedGainCore -> SignedGainCertificate",
+    "strict_lane": "ActualNS -> strict bulk/tail -> C=0 core",
+    "quadratic_lane": "ActualNS -> QuadraticBulkTailWitness -> core",
+    "kernel_run": "PENDING"
+  },
+  "remaining_frontiers": {
+    "M1": {
+      "type": "OPEN_MATH",
+      "target": "ActualNSToSignedGainCore",
+      "exact_requirement": "derive theta<1 and stretch<=theta*nu*z+C*y^2 from genuine 3D NS dynamics"
+    },
+    "F1": {
+      "type": "FORMALIZATION_CONDITIONAL",
+      "applies_when": "quadratic lane with C != 0",
+      "target": "actual energy integral link + variable-coefficient Gronwall -> uniform enstrophy",
+      "note": "not needed in the same form for strict C=0 lane"
+    },
+    "E1": {
+      "type": "EXTERNAL_ENDPOINT_MAPPING",
+      "target": "uniform energy+enstrophy -> L3 -> ESS continuation",
+      "paper_status": "standard/external once exact hypotheses are verified",
+      "lean_status": "conditional interface exists; fully internal mapping not canonicalized"
+    }
+  }
+}

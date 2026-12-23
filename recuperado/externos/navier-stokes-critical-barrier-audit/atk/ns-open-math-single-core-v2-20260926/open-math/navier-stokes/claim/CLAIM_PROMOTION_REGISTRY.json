@@ -1,0 +1,164 @@
+{
+  "schema": "navier-stokes.claim-promotion-registry.v1",
+  "policy": {
+    "fail_closed": true,
+    "kernel_green_required_for_certification": true,
+    "metadata_only_promotion_forbidden": true,
+    "cross_scope_promotion_forbidden": true,
+    "clay_problem_solved": false,
+    "claim_level_exports_allowed": true,
+    "blocked_claims_export_as_fail_closed_status": true
+  },
+  "claims": [
+    {
+      "id": "NS-COND-CLOSURE",
+      "scope": "conditional closure architecture only",
+      "state": "GREEN_FROZEN_CERTIFIED",
+      "source": "open-math/navier-stokes/claim/NavierStokesClosedArchitecture.lean",
+      "source_sha": "ba79d39333be30605920fa8b2855f213b3f8d65d",
+      "run": 36108698239,
+      "external_eligible": true,
+      "clay_scope": false,
+      "depends_on": [],
+      "fail_closed_export": true,
+      "bundle_certificate": "CLAIM_CERTIFICATES/NS-COND-CLOSURE.json"
+    },
+    {
+      "id": "NS-SCALING-REDUCTION",
+      "scope": "ScalingWitness implies CriticalUnboundedOnFiber",
+      "state": "GREEN_FROZEN",
+      "source": "open-math/navier-stokes/logic-refutation/FiberUnboundedFromScaling.lean",
+      "source_sha": "af5550f748e8f96c91d17caee4abd30b0f73e9c9",
+      "run": 36172301036,
+      "external_eligible": true,
+      "clay_scope": false,
+      "depends_on": [],
+      "fail_closed_export": true,
+      "bundle_certificate": "CLAIM_CERTIFICATES/NS-SCALING-REDUCTION.json"
+    },
+    {
+      "id": "NS-AMPLITUDE-FIXED-DELTA-NO-GO",
+      "scope": "amplitude-invariant certificate cannot imply uniform fixed-delta depletion under cubic/quadratic scaling",
+      "state": "GREEN_FROZEN_CERTIFIED",
+      "source": "open-math/navier-stokes/logic-refutation/AmplitudeInvariantFixedDeltaNoGo.lean",
+      "source_sha": "44fbab45d23661c0a6bdb3219255ed5620998899",
+      "run": 36199495752,
+      "external_eligible": true,
+      "clay_scope": false,
+      "depends_on": [
+        "NS-SCALING-REDUCTION"
+      ],
+      "fail_closed_export": true,
+      "bundle_certificate": "CLAIM_CERTIFICATES/NS-AMPLITUDE-FIXED-DELTA-NO-GO.json",
+      "certificate": "open-math/navier-stokes/logic-refutation/AMPLITUDE_FIXED_DELTA_NO_GO_CERTIFICATE.json"
+    },
+    {
+      "id": "NS-PROOF-HABITABILITY",
+      "scope": "actual 3D incompressible NSE global regularity proof endpoint",
+      "state": "OPEN_MATH",
+      "source": "open-math/navier-stokes/actualns-g1/OpenMathCore.lean",
+      "source_sha": null,
+      "run": null,
+      "external_eligible": false,
+      "clay_scope": true,
+      "depends_on": [
+        "NS-COND-CLOSURE"
+      ],
+      "fail_closed_export": true,
+      "bundle_certificate": "CLAIM_CERTIFICATES/NS-PROOF-HABITABILITY.json",
+      "required_producer": "CriticalBarrier.OpenMath.NavierStokes.StrictSignedDepletionProducer",
+      "downstream_reuse": "NS-COND-CLOSURE",
+      "compatibility_adapter": "open-math/navier-stokes/claim/G1ProducerFastPath.lean",
+      "reduction_sha": "2357b8def609f8c0ff53ab2eeebc6fd000790a6a"
+    },
+    {
+      "id": "NS-REFUTATION-EXCLUSION",
+      "scope": "actual NSE irregular/breakdown state plus universal witness_break",
+      "state": "OPEN_MATH",
+      "source": "open-math/navier-stokes/claim/RefutationProducer.lean",
+      "source_sha": null,
+      "run": null,
+      "external_eligible": false,
+      "clay_scope": true,
+      "depends_on": [
+        "NS-SCALING-REDUCTION"
+      ],
+      "fail_closed_export": true,
+      "bundle_certificate": "CLAIM_CERTIFICATES/NS-REFUTATION-EXCLUSION.json",
+      "required_producer": "actual irregular NSE state + universal witness_break",
+      "optional_support": [
+        "NS-AMPLITUDE-FIXED-DELTA-NO-GO"
+      ]
+    },
+    {
+      "id": "NS-FINAL-FAIL",
+      "scope": "asymmetric scientific lane resolution certificate",
+      "state": "NOT_ISSUED",
+      "source": "open-math/navier-stokes/claim/FINAL_FAIL.json",
+      "source_sha": null,
+      "run": null,
+      "external_eligible": false,
+      "clay_scope": true,
+      "depends_on": [
+        "NS-PROOF-HABITABILITY",
+        "NS-REFUTATION-EXCLUSION"
+      ],
+      "fail_closed_export": true,
+      "bundle_certificate": "CLAIM_CERTIFICATES/NS-FINAL-FAIL.json",
+      "promotion_rule": "exactly one scientific endpoint closed and opposite lane proved failed"
+    },
+    {
+      "id": "NS-FINAL-ROOT",
+      "scope": "asymmetric scientific terminal root",
+      "state": "NOT_ISSUED",
+      "source": "open-math/navier-stokes/claim/FINAL_ROOT.json",
+      "source_sha": null,
+      "run": null,
+      "external_eligible": false,
+      "clay_scope": true,
+      "depends_on": [
+        "NS-FINAL-FAIL"
+      ],
+      "fail_closed_export": true,
+      "bundle_certificate": "CLAIM_CERTIFICATES/NS-FINAL-ROOT.json",
+      "promotion_rule": "requires issued FINAL_FAIL plus surviving lane SHA"
+    },
+    {
+      "id": "NS-EXTERNAL-CERTIFICATE",
+      "scope": "full Navier-Stokes external certificate",
+      "state": "NOT_ISSUED",
+      "source": "open-math/navier-stokes/claim/EXTERNAL_CERTIFICATE.json",
+      "source_sha": null,
+      "run": null,
+      "external_eligible": false,
+      "clay_scope": true,
+      "depends_on": [
+        "NS-FINAL-ROOT"
+      ],
+      "fail_closed_export": true,
+      "bundle_certificate": "CLAIM_CERTIFICATES/NS-EXTERNAL-CERTIFICATE.json",
+      "promotion_rule": "requires non-null certified FINAL_ROOT"
+    }
+  ],
+  "fastest_path": {
+    "proof": [
+      "NS-COND-CLOSURE",
+      "NS-PROOF-HABITABILITY",
+      "NS-FINAL-FAIL",
+      "NS-FINAL-ROOT",
+      "NS-EXTERNAL-CERTIFICATE"
+    ],
+    "refutation": [
+      "NS-SCALING-REDUCTION",
+      "NS-REFUTATION-EXCLUSION",
+      "NS-FINAL-FAIL",
+      "NS-FINAL-ROOT",
+      "NS-EXTERNAL-CERTIFICATE"
+    ],
+    "canonical_proof_producer": "CriticalBarrier.OpenMath.NavierStokes.StrictSignedDepletionProducer",
+    "optional_refutation_support": [
+      "NS-AMPLITUDE-FIXED-DELTA-NO-GO"
+    ],
+    "compatibility_adapter": "NSG1ProducerFastPath.G1Producer"
+  }
+}

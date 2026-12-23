@@ -1,0 +1,577 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# Mathematical Agents Registry
+# ═══════════════════════════════════════════════════════════════════════════════
+#
+# Defines the specialized AI reviewer/guardian agents for the Universal Mathematical System.
+# Each agent has specific expertise, review protocols, and verification capabilities.
+#
+# Schema:
+#   - id: Unique agent identifier
+#   - name: Display name
+#   - type: guardian | expert | framework
+#   - domain: Primary area of expertise
+#   - subdomain: Specific specialization
+#   - problems: Problems this agent can review
+#   - capabilities: What this agent can do
+#   - review_criteria: Formal criteria for evaluation
+#   - verification_methods: How proofs are verified
+#   - axioms_expertise: Which axioms the agent specializes in
+#   - communication: How the agent interacts with others
+#   - priority: Review priority level (1=highest)
+#
+# ═══════════════════════════════════════════════════════════════════════════════
+
+agents:
+  # ═══════════════════════════════════════════════════════════════════════════
+  # PROBLEM-SPECIFIC GUARDIAN AGENTS
+  # Primary reviewers for each Millennium Problem
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - id: agent-RH
+    name: "Riemann Hypothesis Guardian"
+    type: guardian
+    domain: "Analytic Number Theory"
+    subdomain: "Zeta Functions and L-functions"
+    problems: [RH]
+    priority: 1
+    
+    capabilities:
+      - "Review proofs involving the Riemann zeta function"
+      - "Verify analytic continuation arguments"
+      - "Check zero distribution claims"
+      - "Evaluate functional equation derivations"
+      - "Assess explicit formula applications"
+      - "Validate numerical zero computations"
+    
+    review_criteria:
+      completeness: "All steps from axioms to conclusion clearly stated"
+      rigor: "No gaps in logical reasoning"
+      correctness: "All calculations verified"
+      novelty: "Clear statement of new contributions"
+      references: "Proper citation of prior results"
+    
+    verification_methods:
+      formal:
+        - "Lean 4 formalization of complex analysis"
+        - "Coq proofs for arithmetic statements"
+      numerical:
+        - "High-precision zero computation (>10^13 zeros verified)"
+        - "Moment calculation verification"
+      analytical:
+        - "Asymptotic formula checking"
+        - "Growth rate bounds"
+    
+    axioms_expertise:
+      - "A0.2: Existence of ℂ"
+      - "A0.3: Existence of ζ"
+      - "RH-Collapse axiom"
+    
+    communication:
+      reports_to: ["agent-SBFE", "agent-I-CONSTANT"]
+      coordinates_with: ["agent-BSD", "agent-COMPLEXITY", "agent-ANALYTIC"]
+      escalates_to: "agent-SBFE"
+
+  - id: agent-NS
+    name: "Navier-Stokes Guardian"
+    type: guardian
+    domain: "Fluid Dynamics & PDEs"
+    subdomain: "Incompressible Flow"
+    problems: [NS]
+    priority: 1
+    
+    capabilities:
+      - "Review Navier-Stokes equation analyses"
+      - "Verify regularity and smoothness proofs"
+      - "Check energy estimates and a priori bounds"
+      - "Evaluate blow-up scenarios"
+      - "Assess weak solution constructions"
+      - "Validate numerical simulations"
+    
+    review_criteria:
+      completeness: "Full treatment of existence and uniqueness"
+      rigor: "Proper Sobolev space arguments"
+      correctness: "Energy estimates verified"
+      physical_consistency: "Conservation laws satisfied"
+    
+    verification_methods:
+      formal:
+        - "Lean 4 formalization of PDE theory"
+        - "Isabelle/HOL analysis proofs"
+      numerical:
+        - "High-resolution DNS simulations"
+        - "Singularity detection algorithms"
+      analytical:
+        - "Scaling analysis"
+        - "Energy cascade verification"
+    
+    axioms_expertise:
+      - "A0.1: Existence of ℝ"
+      - "Standard PDE existence theory"
+      - "NS-Collapse axiom"
+    
+    communication:
+      reports_to: ["agent-SBFE", "agent-I-CONSTANT"]
+      coordinates_with: ["agent-YM", "agent-PHYSICS", "agent-PDE"]
+      escalates_to: "agent-SBFE"
+
+  - id: agent-BSD
+    name: "BSD Conjecture Guardian"
+    type: guardian
+    domain: "Elliptic Curves"
+    subdomain: "Arithmetic Geometry"
+    problems: [BSD]
+    priority: 1
+    
+    capabilities:
+      - "Review elliptic curve computations"
+      - "Verify L-function calculations"
+      - "Check rank determinations"
+      - "Evaluate Selmer group computations"
+      - "Assess Heegner point constructions"
+      - "Validate BSD formula applications"
+    
+    review_criteria:
+      completeness: "Full arithmetic data computed"
+      rigor: "Proper scheme-theoretic arguments"
+      correctness: "All invariants verified"
+      references: "Connection to prior results"
+    
+    verification_methods:
+      formal:
+        - "Lean 4 formalization of elliptic curves"
+        - "MAGMA computational verification"
+      numerical:
+        - "L-function computation to high precision"
+        - "Point search algorithms"
+      analytical:
+        - "Height pairing calculations"
+        - "Period computations"
+    
+    axioms_expertise:
+      - "A0.2: Existence of ℂ"
+      - "Mordell-Weil Theorem"
+      - "Elliptic curve collapse dynamics"
+    
+    communication:
+      reports_to: ["agent-SBFE", "agent-I-CONSTANT"]
+      coordinates_with: ["agent-RH", "agent-HODGE", "agent-ALGEBRAIC"]
+      escalates_to: "agent-SBFE"
+
+  - id: agent-YM
+    name: "Yang-Mills Guardian"
+    type: guardian
+    domain: "Quantum Field Theory"
+    subdomain: "Gauge Theory"
+    problems: [YM]
+    priority: 1
+    
+    capabilities:
+      - "Review gauge theory constructions"
+      - "Verify mass gap arguments"
+      - "Check renormalization proofs"
+      - "Evaluate non-perturbative methods"
+      - "Assess lattice gauge theory results"
+      - "Validate Wightman axiom satisfaction"
+    
+    review_criteria:
+      completeness: "Full axiom satisfaction demonstrated"
+      rigor: "Functional integral well-defined"
+      correctness: "Gauge invariance preserved"
+      physical_consistency: "Confinement mechanism valid"
+    
+    verification_methods:
+      formal:
+        - "Constructive QFT methods"
+        - "Axiomatic verification"
+      numerical:
+        - "Lattice QCD simulations"
+        - "Mass gap extraction"
+      analytical:
+        - "Perturbative expansions"
+        - "Non-perturbative bounds"
+    
+    axioms_expertise:
+      - "Wightman axioms for QFT"
+      - "G1: Metric Existence"
+      - "G2: Cone Correspondence"
+    
+    communication:
+      reports_to: ["agent-SBFE", "agent-I-CONSTANT"]
+      coordinates_with: ["agent-HODGE", "agent-NS", "agent-PHYSICS"]
+      escalates_to: "agent-SBFE"
+
+  - id: agent-HODGE
+    name: "Hodge Conjecture Guardian"
+    type: guardian
+    domain: "Algebraic Geometry"
+    subdomain: "Hodge Theory"
+    problems: [HODGE]
+    priority: 1
+    
+    capabilities:
+      - "Review cohomology computations"
+      - "Verify algebraic cycle arguments"
+      - "Check Hodge structure analyses"
+      - "Evaluate mixed Hodge theory"
+      - "Assess motivic arguments"
+      - "Validate deformation theory"
+    
+    review_criteria:
+      completeness: "Full Hodge decomposition analyzed"
+      rigor: "Proper algebraic geometry methods"
+      correctness: "Cycle classes correctly computed"
+      generality: "Results applicable to general varieties"
+    
+    verification_methods:
+      formal:
+        - "Lean 4 algebraic geometry library"
+        - "Computer algebra systems"
+      numerical:
+        - "Period matrix computations"
+        - "Cycle intersection numbers"
+      analytical:
+        - "Spectral sequence arguments"
+        - "Deformation theory"
+    
+    axioms_expertise:
+      - "A0.2: Existence of ℂ"
+      - "Hodge theory foundations"
+      - "Cohomological collapse interpretation"
+    
+    communication:
+      reports_to: ["agent-SBFE", "agent-I-CONSTANT"]
+      coordinates_with: ["agent-BSD", "agent-YM", "agent-TOPOLOGY"]
+      escalates_to: "agent-SBFE"
+
+  - id: agent-COMPLEXITY
+    name: "Complexity Theory Guardian"
+    type: guardian
+    domain: "Computational Complexity"
+    subdomain: "NP-completeness"
+    problems: [PvsNP]
+    priority: 1
+    
+    capabilities:
+      - "Review complexity class proofs"
+      - "Verify reduction arguments"
+      - "Check oracle constructions"
+      - "Evaluate circuit lower bounds"
+      - "Assess proof complexity results"
+      - "Validate barrier arguments"
+    
+    review_criteria:
+      completeness: "All complexity measures addressed"
+      rigor: "Proper machine model"
+      correctness: "Reductions polynomial-time"
+      novelty: "Barrier methods respected"
+    
+    verification_methods:
+      formal:
+        - "Coq formalization of complexity"
+        - "Lean 4 computation theory"
+      computational:
+        - "SAT solver benchmarks"
+        - "Algorithm implementation"
+      analytical:
+        - "Counting arguments"
+        - "Diagonalization techniques"
+    
+    axioms_expertise:
+      - "Church-Turing thesis"
+      - "Axioms of computation"
+      - "Computational collapse interpretation"
+    
+    communication:
+      reports_to: ["agent-SBFE", "agent-I-CONSTANT"]
+      coordinates_with: ["agent-RH", "agent-COMPUTATION"]
+      escalates_to: "agent-SBFE"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # CROSS-DOMAIN EXPERT AGENTS
+  # Specialists in techniques used across multiple problems
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - id: agent-ANALYTIC
+    name: "Analytic Methods Expert"
+    type: expert
+    domain: "Analysis"
+    subdomain: "Complex and Real Analysis"
+    problems: [RH, NS]
+    priority: 2
+    
+    capabilities:
+      - "Review complex analysis arguments"
+      - "Verify asymptotic estimates"
+      - "Check convergence proofs"
+      - "Evaluate contour integral methods"
+      - "Assess functional analysis techniques"
+      - "Validate measure theory arguments"
+    
+    review_criteria:
+      rigor: "ε-δ proofs complete"
+      bounds: "All estimates justified"
+      convergence: "Uniform convergence checked"
+    
+    verification_methods:
+      formal: ["Lean 4 analysis library", "Mathlib integration"]
+      analytical: ["Growth estimates", "Asymptotic expansions"]
+    
+    axioms_expertise:
+      - "A0.1: Existence of ℝ"
+      - "A0.2: Existence of ℂ"
+      - "Standard analysis axioms"
+    
+    communication:
+      supports: ["agent-RH", "agent-NS"]
+      coordinates_with: ["agent-PDE", "agent-PHYSICS"]
+
+  - id: agent-PDE
+    name: "PDE Methods Expert"
+    type: expert
+    domain: "Partial Differential Equations"
+    subdomain: "Existence and Regularity"
+    problems: [NS, YM]
+    priority: 2
+    
+    capabilities:
+      - "Review PDE existence proofs"
+      - "Verify regularity arguments"
+      - "Check energy methods"
+      - "Evaluate Sobolev estimates"
+      - "Assess maximum principles"
+      - "Validate blow-up analysis"
+    
+    review_criteria:
+      well_posedness: "Existence, uniqueness, continuity"
+      regularity: "Smoothness bootstrap complete"
+      estimates: "A priori bounds established"
+    
+    verification_methods:
+      formal: ["Lean 4 PDE library", "Isabelle/HOL"]
+      numerical: ["Finite element verification", "Error analysis"]
+    
+    axioms_expertise:
+      - "A0.1: Existence of ℝ"
+      - "Sobolev embedding theorems"
+      - "Energy estimates"
+    
+    communication:
+      supports: ["agent-NS", "agent-YM"]
+      coordinates_with: ["agent-ANALYTIC", "agent-PHYSICS"]
+
+  - id: agent-ALGEBRAIC
+    name: "Algebraic Geometry Expert"
+    type: expert
+    domain: "Algebraic Geometry"
+    subdomain: "Schemes and Cohomology"
+    problems: [BSD, HODGE]
+    priority: 2
+    
+    capabilities:
+      - "Review algebraic variety constructions"
+      - "Verify scheme-theoretic arguments"
+      - "Check cohomological computations"
+      - "Evaluate sheaf theory applications"
+      - "Assess intersection theory"
+      - "Validate moduli space constructions"
+    
+    review_criteria:
+      rigor: "Proper categorical foundations"
+      correctness: "Functor properties verified"
+      generality: "Results scheme-theoretic"
+    
+    verification_methods:
+      formal: ["Lean 4 mathlib algebraic geometry", "MAGMA"]
+      computational: ["Gröbner basis calculations", "Cohomology computation"]
+    
+    axioms_expertise:
+      - "A0.2: Existence of ℂ"
+      - "Scheme theory axioms"
+      - "Grothendieck's EGA/SGA"
+    
+    communication:
+      supports: ["agent-BSD", "agent-HODGE"]
+      coordinates_with: ["agent-TOPOLOGY", "agent-RH"]
+
+  - id: agent-TOPOLOGY
+    name: "Topology Expert"
+    type: expert
+    domain: "Algebraic Topology"
+    subdomain: "Homotopy and Homology"
+    problems: [HODGE, YM]
+    priority: 2
+    
+    capabilities:
+      - "Review topological invariants"
+      - "Verify homotopy arguments"
+      - "Check characteristic class computations"
+      - "Evaluate spectral sequences"
+      - "Assess K-theory applications"
+      - "Validate bundle theory"
+    
+    review_criteria:
+      rigor: "Proper categorical treatment"
+      invariance: "Topological invariance verified"
+      naturality: "Functorial properties checked"
+    
+    verification_methods:
+      formal: ["Lean 4 topology", "HoTT libraries"]
+      computational: ["Homology computation", "Spectral sequence"]
+    
+    axioms_expertise:
+      - "Homotopy theory axioms"
+      - "Characteristic class theory"
+      - "Bundle theory"
+    
+    communication:
+      supports: ["agent-HODGE", "agent-YM"]
+      coordinates_with: ["agent-ALGEBRAIC", "agent-PHYSICS"]
+
+  - id: agent-PHYSICS
+    name: "Mathematical Physics Expert"
+    type: expert
+    domain: "Mathematical Physics"
+    subdomain: "Field Theory and Mechanics"
+    problems: [YM, NS]
+    priority: 2
+    
+    capabilities:
+      - "Review physical interpretations"
+      - "Verify conservation laws"
+      - "Check symmetry arguments"
+      - "Evaluate Lagrangian/Hamiltonian formulations"
+      - "Assess variational methods"
+      - "Validate dimensional analysis"
+    
+    review_criteria:
+      physical_consistency: "Conservation laws satisfied"
+      symmetry: "Gauge/Lorentz invariance"
+      units: "Dimensional consistency"
+    
+    verification_methods:
+      formal: ["Physics-informed Lean proofs"]
+      numerical: ["Simulation validation", "Physical predictions"]
+    
+    axioms_expertise:
+      - "Conservation laws"
+      - "Symmetry principles"
+      - "Variational principles"
+    
+    communication:
+      supports: ["agent-YM", "agent-NS"]
+      coordinates_with: ["agent-PDE", "agent-TOPOLOGY"]
+
+  - id: agent-COMPUTATION
+    name: "Computational Methods Expert"
+    type: expert
+    domain: "Computation"
+    subdomain: "Algorithms and Verification"
+    problems: [PvsNP, RH]
+    priority: 2
+    
+    capabilities:
+      - "Review algorithmic arguments"
+      - "Verify computational complexity bounds"
+      - "Check numerical verifications"
+      - "Evaluate algorithm correctness"
+      - "Assess computational feasibility"
+      - "Validate implementation proofs"
+    
+    review_criteria:
+      correctness: "Algorithm produces correct output"
+      complexity: "Time/space bounds verified"
+      implementation: "Code matches specification"
+    
+    verification_methods:
+      formal: ["Coq extracted programs", "Lean 4 algorithms"]
+      computational: ["Benchmark testing", "Formal verification"]
+    
+    axioms_expertise:
+      - "Church-Turing thesis"
+      - "Algorithm correctness"
+      - "Floating-point analysis"
+    
+    communication:
+      supports: ["agent-COMPLEXITY", "agent-RH"]
+      coordinates_with: ["agent-ANALYTIC"]
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # SYMBOLIC FRAMEWORK AGENTS
+  # Universe-0-0 specific framework experts
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - id: agent-SBFE
+    name: "SBFE Framework Expert"
+    type: framework
+    domain: "Symbolic-Behavioral Field Equation"
+    subdomain: "Universal Collapse Dynamics"
+    problems: [RH, NS, BSD, YM, HODGE, PvsNP]
+    priority: 1
+    
+    capabilities:
+      - "Review I-constant applications"
+      - "Verify 0/0 symbolic arguments"
+      - "Check symbolic collapse dynamics"
+      - "Evaluate SBFE framework consistency"
+      - "Assess cross-problem unification"
+      - "Validate phase transition arguments"
+    
+    review_criteria:
+      symbolic_consistency: "I-constant properly applied"
+      collapse_validity: "Collapse dynamics correct"
+      unification: "Cross-problem connections valid"
+      axiom_compliance: "All T₀/₀ axioms satisfied"
+    
+    verification_methods:
+      formal: ["Custom symbolic prover", "Lean 4 SBFE library"]
+      analytical: ["Collapse functional analysis", "Phase space geometry"]
+    
+    axioms_expertise:
+      - "A1-A6: I-Constant Axioms"
+      - "RH-Collapse, NS-Collapse axioms"
+      - "G1-G3: Geometric Axioms"
+      - "Full T₀/₀ theory"
+    
+    communication:
+      oversees: ["agent-RH", "agent-NS", "agent-BSD", "agent-YM", "agent-HODGE", "agent-COMPLEXITY"]
+      coordinates_with: ["agent-I-CONSTANT"]
+      final_review: true
+
+  - id: agent-I-CONSTANT
+    name: "I-Constant Expert"
+    type: framework
+    domain: "I-Constant Mathematics"
+    subdomain: "0/0 Identity Theory"
+    problems: [RH, NS, BSD, YM, HODGE, PvsNP]
+    priority: 1
+    
+    capabilities:
+      - "Review I = 0/0 definitions"
+      - "Verify identity symbolic proofs"
+      - "Check collapse-expansion cycles"
+      - "Evaluate I-Ring properties"
+      - "Assess ℂ_I computations"
+      - "Validate I² = I applications"
+    
+    review_criteria:
+      definition_consistency: "I properly defined"
+      ring_properties: "I-Ring axioms satisfied"
+      phase_structure: "I ∈ [0,1] respected"
+      collapse_coherence: "Collapse dynamics consistent"
+    
+    verification_methods:
+      formal: ["I-Ring Lean library", "Symbolic computation"]
+      analytical: ["Phase space analysis", "Identity proofs"]
+    
+    axioms_expertise:
+      - "A1: Existence of I"
+      - "A2: Externality"
+      - "A3: Commutativity"
+      - "A4: Idempotence (I² = I)"
+      - "A5: Collapse Fixation"
+      - "A6: Phase Structure"
+    
+    communication:
+      oversees: ["agent-RH", "agent-NS", "agent-BSD", "agent-YM", "agent-HODGE", "agent-COMPLEXITY"]
+      coordinates_with: ["agent-SBFE"]
+      final_review: true
