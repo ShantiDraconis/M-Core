@@ -10,6 +10,7 @@ Uso (a partir de atk-kernel/):
   python3 FINAL_ROOT/gerador/gen_final_root.py subelos  # registro/SUBELOS_*.json → bloco gerado em FINAL_ROOT.lean (nomes checados pelo Lean)
   python3 FINAL_ROOT/gerador/gen_final_root.py pdf      # xelatex FINAL_ROOT.tex → FINAL_ROOT.pdf
   python3 FINAL_ROOT/gerador/gen_final_root.py sha      # FINAL_ROOT.sha256
+  python3 FINAL_ROOT/gerador/gen_final_root.py descargas # registro/DESCARGAS_CONDICIONAIS_*.json → classe de cada PASS_CONDICIONAL na auditoria
   python3 FINAL_ROOT/gerador/gen_final_root.py all      # export, gen, pdf, sha (não recompila se o .olean existir)
 
 Regras: sem NULL (listas vazias e strings explícitas no lugar); CLOSED_MATH só com
@@ -305,6 +306,9 @@ def gen_json(ex, decls, elos, por_id, commit):
         "calculos_explicitos": calculos(),
         "auditoria_passa_falha": (json.loads((PKG / "FINAL_ROOT.auditoria.json").read_text(encoding="utf-8"))["contagem"]
                                   if (PKG / "FINAL_ROOT.auditoria.json").exists() else {}),
+        "descargas_condicionais": (json.loads((PKG / "FINAL_ROOT.auditoria.json").read_text(encoding="utf-8"))
+                                   .get("descargas", {}).get("contagem", {})
+                                   if (PKG / "FINAL_ROOT.auditoria.json").exists() else {}),
         "inventario_elos_kernel": inventario_elos(decls),
         "pacotes_por_modulo": (json.loads((PKG / "modulos/INDICE.json").read_text(encoding="utf-8"))["modulos"]
                                if (PKG / "modulos/INDICE.json").exists() else []),
@@ -506,15 +510,7 @@ def gen_md(ex, decls, elos, por_id, commit):
         L.append("")
     aud = PKG / "FINAL_ROOT.auditoria.json"
     if aud.exists():
-        a_ = json.loads(aud.read_text(encoding="utf-8"))
-        L += [f"## Auditoria passa/falha do inventário ({a_['fonte']})", "",
-              "| alvo | PASS incondicional | PASS condicional | FAIL |", "|---|---|---|---|"]
-        for alvo, c in sorted(a_["contagem"].items()):
-            L.append(f"| {alvo} | {c.get('PASS_INCONDICIONAL', 0)} | {c.get('PASS_CONDICIONAL', 0)} | {c.get('FAIL', 0)} |")
-        L += ["", "Hipóteses que faltam (parâmetro exato) e quantos teoremas dependem de cada uma:", ""]
-        for h, v in a_["hipoteses_que_faltam"].items():
-            L.append(f"- `{h}`: {v['quantidade']}")
-        L.append("")
+        L += md_auditoria(json.loads(aud.read_text(encoding="utf-8")))
     L += ["## Instrumentos (não fecham nada)", "", "| id | caminho | estado | elo | nota |", "|---|---|---|---|---|"]
     for x in ex["instrumentos"]:
         L.append(f"| {x['id']} | `{x['caminho']}` | {x['estado']} | {x['elo']} | {x['nota']} |")
@@ -1160,6 +1156,233 @@ def cmd_auditoria():
     print("auditoria ok:", cont)
 
 
+CLASSES_DESCARGA = {
+    "DESCARREGADO": "toda hipótese aberta do enunciado é teorema do kernel; a versão incondicional está nomeada",
+    "DESCARGA_PARCIAL": "parte das hipóteses é teorema do kernel; as restantes ficam listadas (abertas)",
+    "SO_DOMINIO": "só condições de domínio sobre as variáveis do próprio enunciado (ε > 0, s ∈ S…): incondicional no domínio",
+    "CONSEQUENCIA_DO_ALVO": "a hipótese é o próprio alvo Pᵢ (elo do tipo Pᵢ → X)",
+    "CRITERIO_DE_REFUTACAO": "a hipótese é do lado de refutação (X → ¬Pᵢ); fica nomeada, não se descarrega",
+    "HIPOTESE_ABERTA": "depende de hipótese nomeada ainda aberta no kernel",
+}
+ABERTAS_DESCARGA = {"ABERTA", "ABERTA_PARAMETRICA", "ABERTA_NO_KERNEL", "FECHADA_SEM_NOME"}
+
+
+def _topo(s, alvos):
+    """Posições de `alvos` fora de parênteses, colchetes, chaves e ⟨⟩."""
+    d, pos = 0, []
+    for i, ch in enumerate(s):
+        if ch in "([{⟨":
+            d += 1
+        elif ch in ")]}⟩":
+            d -= 1
+        elif d == 0 and ch in alvos:
+            pos.append(i)
+    return pos
+
+
+def _sem_parenteses(p):
+    p = p.strip()
+    while p.startswith("(") and p.endswith(")") and all(x >= 0 for x in _profundidades(p[1:-1])):
+        p = p[1:-1].strip()
+    return p
+
+
+def _profundidades(s):
+    d, out = 0, []
+    for ch in s:
+        if ch in "([{⟨":
+            d += 1
+        elif ch in ")]}⟩":
+            d -= 1
+        out.append(d)
+    return out
+
+
+IDENT = re.compile(r"(?<![\w.'₀-₉])([^\W\d][\w'₀-₉ᵢ]*)")
+
+
+def premissas_do_enunciado(enunciado):
+    """Premissas de topo de um enunciado elaborado (texto do ppExpr): `∀ binders,` e `A →`; um `↔` de topo
+    encerra (a seta liga mais forte que `↔`). Devolve (premissas, variáveis ligadas)."""
+    s = " ".join(enunciado.split())
+    ligadas, prem = set(), []
+    while True:
+        s = s.strip()
+        if s.startswith("∀"):
+            virg = _topo(s, ",")
+            if not virg:
+                break
+            b, s = s[1:virg[0]], s[virg[0] + 1:]
+            m = re.match(r"\s*([^\W\d][\w'₀-₉ᵢ]*)\s*(∈|>|<|≥|≤|≠)\s*(.+)$", b)
+            if m and not b.strip().startswith(("(", "{", "[")):
+                ligadas.add(m.group(1))
+                prem.append(f"{m.group(1)} {m.group(2)} {m.group(3).strip()}")
+                continue
+            for grupo in re.findall(r"[\(\{\[⦃]([^:]*?):", b) or [b]:
+                ligadas.update(IDENT.findall(grupo))
+            if not re.search(r"[\(\{\[⦃]", b):
+                ligadas.update(IDENT.findall(b))
+            continue
+        # um binder de topo (∀, ∃, fun) vai até o fim; um ↔ de topo antes dele é o conectivo principal
+        ligs = _topo(s, "∀∃λ") + \
+            [m.start() for m in re.finditer(r"\bfun\b", s) if _profundidades(s[:m.start() + 1])[-1] == 0]
+        corte = min(ligs) if ligs else len(s)
+        setas = [i for i in _topo(s, "→") if i < corte]
+        if any(i < corte for i in _topo(s, "↔")) or not setas:
+            break
+        prem.append(_sem_parenteses(s[:setas[0]]))
+        s = s[setas[0] + 1:]
+    return prem, ligadas
+
+
+def classe_premissa(p, ligadas, cur):
+    sem = cur["hipoteses_sem_nome"]
+    m = re.match(r"[¬(\s]*([^\s()]+)", p)
+    cabeca = m.group(1) if m else ""
+    if p in cur["provas_de_hipoteses"]:
+        x = cur["provas_de_hipoteses"][p]
+        return {"texto": p, "classe": "PROVADA", "nome": p, "prova": x["prova"], "evidencia": x["evidencia"]}
+    if p in sem:
+        x = sem[p]
+        d = {"texto": p, "classe": x["estado"], "nome": x["nome"]}
+        if x["estado"] == "PROVADA":
+            d.update(prova=x["prova"], evidencia=x["evidencia"])
+        if "fonte" in x:
+            d["fonte"] = x["fonte"]
+        return d
+    if p in cur["alvos"]:
+        return {"texto": p, "classe": "ALVO", "nome": p}
+    usa = set(IDENT.findall(p)) & ligadas
+    if cabeca in cur["hipoteses_nomeadas_abertas"]:
+        return {"texto": p, "classe": "ABERTA_PARAMETRICA" if usa else "ABERTA", "nome": cabeca,
+                "nota": cur["hipoteses_nomeadas_abertas"][cabeca]}
+    if usa:
+        return {"texto": p, "classe": "DOMINIO", "nome": "condição do enunciado", "cabeca": cabeca}
+    return {"texto": p, "classe": "FECHADA_SEM_NOME", "nome": ""}
+
+
+def classe_elo(ps, override):
+    if override:
+        return override
+    k = {x["classe"] for x in ps}
+    if k & ABERTAS_DESCARGA:
+        return "DESCARGA_PARCIAL" if "PROVADA" in k else "HIPOTESE_ABERTA"
+    if "LADO_DE_REFUTACAO" in k:
+        return "CRITERIO_DE_REFUTACAO"
+    if "PROVADA" in k:
+        return "DESCARREGADO"
+    if "ALVO" in k:
+        return "CONSEQUENCIA_DO_ALVO"
+    return "SO_DOMINIO"
+
+
+def cmd_descargas():
+    fontes = sorted((REPO / "registro").glob("DESCARGAS_CONDICIONAIS_*.json"))
+    if not fontes:
+        raise SystemExit("falta registro/DESCARGAS_CONDICIONAIS_*.json")
+    cur = json.loads(fontes[-1].read_text(encoding="utf-8"))
+    aud_p = PKG / "FINAL_ROOT.auditoria.json"
+    a = json.loads(aud_p.read_text(encoding="utf-8"))
+    cont, sem_nome = {}, []
+    for e in a["elos"]:
+        e.pop("descarga", None)
+        if e["veredito"] != "PASS_CONDICIONAL":
+            continue
+        ps_txt, lig = premissas_do_enunciado(e["enunciado"])
+        ps = [classe_premissa(p, lig, cur) for p in ps_txt]
+        c = classe_elo(ps, cur["classe_por_elo"].get(e["teorema"], ""))
+        d = {"classe": c, "premissas": ps,
+             "restantes": [x["nome"] or x["texto"] for x in ps if x["classe"] in ABERTAS_DESCARGA]}
+        v = cur["versoes_incondicionais"].get(e["teorema"])
+        if v:
+            d["versao"] = v["versao"]
+            d["estado_versao"] = v["estado"]
+            for k in ("equivalente_compilado", "nota"):
+                if k in v:
+                    d[k] = v[k]
+        elif c in ("DESCARREGADO", "DESCARGA_PARCIAL"):
+            raise SystemExit(f"{e['teorema']}: {c} sem versão nomeada em {fontes[-1].name}")
+        sem_nome += [(e["teorema"], x["texto"]) for x in ps if x["classe"] == "FECHADA_SEM_NOME"]
+        e["descarga"] = d
+        cont.setdefault(e["alvo"], {}).setdefault(c, 0)
+        cont[e["alvo"]][c] += 1
+    como_premissa = {}
+    for e in a["elos"]:
+        for x in e.get("descarga", {}).get("premissas", []):
+            como_premissa.setdefault(x.get("cabeca") or x["nome"], set()).add(x["classe"])
+    for h, v in a["hipoteses_que_faltam"].items():
+        x = cur["provas_de_hipoteses"].get(h)
+        if x:
+            v["estado_kernel"] = f"PROVADA: {x['prova']}"
+        elif h in cur["hipoteses_nomeadas_abertas"]:
+            v["estado_kernel"] = cur["hipoteses_nomeadas_abertas"][h]
+        elif como_premissa.get(h):
+            v["estado_kernel"] = "PARAMETRICA: predicado sobre variável do próprio enunciado (condição de domínio, não lacuna)"
+        else:
+            v["estado_kernel"] = "NAO_E_PREMISSA_DE_TOPO: só aparece ao desdobrar a definição do alvo ou da conclusão"
+    total = {}
+    for cs in cont.values():
+        for c, n in cs.items():
+            total[c] = total.get(c, 0) + n
+    a["descargas"] = {"fonte": f"registro/{fontes[-1].name}", "sha256_fonte": sha256(fontes[-1]),
+                      "modulo_lean": cur["modulo_lean"], "criterio": CLASSES_DESCARGA,
+                      "contagem": cont, "total": total,
+                      "versoes_pendentes": sorted({e["descarga"]["versao"] for e in a["elos"]
+                                                   if e.get("descarga", {}).get("estado_versao") == "VERIFICATION_REQUIRED"}),
+                      "fechadas_sem_nome": [f"{t}: {p}" for t, p in sem_nome]}
+    assert_sem_null(a)
+    dump("FINAL_ROOT.auditoria.json", a)
+    # derivados que dependem só da auditoria: o campo do índice e a seção do .md
+    ji = PKG / "FINAL_ROOT.json"
+    if ji.exists():
+        j = json.loads(ji.read_text(encoding="utf-8"))
+        novo = {}
+        for k, v in j.items():
+            if k == "descargas_condicionais":
+                continue
+            novo[k] = v
+            if k == "auditoria_passa_falha":
+                novo["descargas_condicionais"] = cont
+        dump("FINAL_ROOT.json", novo)
+    mi = PKG / "FINAL_ROOT.md"
+    if mi.exists():
+        txt = mi.read_text(encoding="utf-8")
+        ini = txt.find("## Auditoria passa/falha do inventário")
+        fim = txt.find("\n## ", ini + 1)
+        if ini >= 0 and fim > 0:
+            mi.write_text(txt[:ini] + "\n".join(md_auditoria(a)) + txt[fim:], encoding="utf-8")
+    print("descargas ok:", total, "| fechadas sem nome:", len(sem_nome))
+
+
+def md_auditoria(a_):
+    L = [f"## Auditoria passa/falha do inventário ({a_['fonte']})", "",
+         "| alvo | PASS incondicional | PASS condicional | FAIL |", "|---|---|---|---|"]
+    for alvo, c in sorted(a_["contagem"].items()):
+        L.append(f"| {alvo} | {c.get('PASS_INCONDICIONAL', 0)} | {c.get('PASS_CONDICIONAL', 0)} | {c.get('FAIL', 0)} |")
+    L += ["", "Hipóteses que faltam (parâmetro exato) e quantos teoremas dependem de cada uma:", ""]
+    for h, v in a_["hipoteses_que_faltam"].items():
+        est = f" — {v['estado_kernel']}" if v.get("estado_kernel") else ""
+        L.append(f"- `{h}`: {v['quantidade']}{est}")
+    L.append("")
+    d = a_.get("descargas")
+    if d:
+        cs = list(CLASSES_DESCARGA)
+        L += [f"### Descarga dos PASS condicionais ({d['fonte']})", "",
+              "| alvo | " + " | ".join(cs) + " |", "|---|" + "---|" * len(cs)]
+        for alvo, c in sorted(d["contagem"].items()):
+            L.append(f"| {alvo} | " + " | ".join(str(c.get(k, 0)) for k in cs) + " |")
+        L.append("| total | " + " | ".join(str(d["total"].get(k, 0)) for k in cs) + " |")
+        L += [""] + [f"- **{k}**: {v}" for k, v in CLASSES_DESCARGA.items()] + [""]
+        L += ["| elo condicional | classe | versão sem a hipótese | estado | hipóteses restantes |", "|---|---|---|---|---|"]
+        for e in a_["elos"]:
+            x = e.get("descarga")
+            if x and (x["classe"] in ("DESCARREGADO", "DESCARGA_PARCIAL") or x.get("versao")):
+                L.append(f"| `{e['teorema']}` | {x['classe']} | `{x.get('versao', '')}` | {x.get('estado_versao', '')} | "
+                         + (", ".join(f"`{r}`" for r in x["restantes"]) or "—") + " |")
+        L += ["", f"Módulo Lean: `{d['modulo_lean']['arquivo']}` ({d['modulo_lean']['estado']}).", ""]
+    return L
+
+
 # ---------------------------------------------------------------- artigo de submissão
 
 ART = PKG / "publicacao"
@@ -1302,6 +1525,8 @@ def main():
         cmd_pdf()
     elif c == "sha":
         cmd_sha()
+    elif c == "descargas":
+        cmd_descargas()
     elif c == "all":
         if not (KERNEL / ".lake/build/lib/lean/FINAL_ROOT.olean").exists():
             cmd_build()

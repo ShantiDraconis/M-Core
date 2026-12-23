@@ -519,44 +519,101 @@ Subelos sem declaração Lean própria:
 
 Hipóteses que faltam (parâmetro exato) e quantos teoremas dependem de cada uma:
 
-- `ATK.LigacaoBSD.Modularidade`: 8
-- `ATK.LigacaoBSD.MordellWeil`: 6
-- `FermatLastTheorem`: 5
-- `ATK.FechamentoO1.NecessidadeRH`: 5
-- `ATK.ObligationChains.RH_Edrei`: 4
-- `ATK.FC.HasseWeil.HasseWeilQ`: 2
-- `ATK.BealDarmonMerel.DarmonMerel`: 2
-- `ATK.Regimes.SuspeitaH1`: 2
-- `ATK.ZeroClasses.Zeta.NaoTrivial`: 2
-- `ATK.ClosedMathReal.Lacunas`: 2
-- `ATK.Termos.Hodge.ponteB5`: 2
-- `ATK.Termos.Hodge.produtorO5`: 2
-- `ATK.YMOficial.CompactaSimples`: 2
-- `ATK.BSDInvariantes.MordellWeilFraco`: 1
-- `ATK.FC.BSD.MordellWeilQ`: 1
-- `ATK.FC.HasseWeil.HasMeromorphicContinuation`: 1
-- `ATK.LigacaoBSD.Continuacao`: 1
-- `ATK.Conditional.BSD.GrossZagierKolyvagin`: 1
-- `ATK.Conditional.BSD.RankOpen`: 1
-- `ATK.Conditional.BSD.RefinedOpen`: 1
-- `ATK.ConcreteTerminalCertificate.ConcreteFive`: 1
-- `ATK.BealCompleto.ResidualFinal`: 1
-- `ATK.Obstrucoes.ObstrucaoBeal`: 1
-- `ATK.HodgeOficial.Coerente`: 1
-- `ATK.IntegracaoFCPNP.Transcodificadores`: 1
-- `ATK.Termos.PNP.FielL2`: 1
-- `ATK.QuasiRiemann.ZeroLivreAcima`: 1
-- `ATK.QuasiRiemann.QuasiRH`: 1
-- `ATK.ZeroClasses.BDTheta.PisoPonderado`: 1
-- `ATK.ZeroClasses.Lagarias.RecMonotonia`: 1
-- `ATK.ZeroClasses.Lagarias.RecLagarias`: 1
-- `ATK.ZeroClasses.PontesRH.PonteDeBruijnNewman`: 1
-- `ATK.ZeroClasses.PontesRH.PonteRodgersTao`: 1
-- `ATK.FechamentoO1.RiemannVonMangoldt`: 1
-- `ATK.FechamentoO1.HadamardXi`: 1
-- `ATK.FechamentoO1.LittlewoodSobRH`: 1
-- `ATK.ZeroClasses.Forcar.Hext`: 1
-- `ATK.ZeroClasses.IrrRe`: 1
+- `ATK.LigacaoBSD.Modularidade`: 8 — modularidade (Wiles; Breuil–Conrad–Diamond–Taylor), publicada, fora da Mathlib do atk-kernel
+- `ATK.LigacaoBSD.MordellWeil`: 6 — PROVADA: ATK.MordellWeilGeral.mordellWeil
+- `FermatLastTheorem`: 5 — provado em Lean fora do atk-kernel: atk-fermat/AtkFermat/Beal.lean (ATK.Fermat.fermat, anthropics/fermats-last-theorem 6e837e7, Mathlib v4.33.0); outra Mathlib, sem build registrado; Beal ⟺ resíduo incondicional lá é ATK.Fermat.beal_iff_residual_incondicional
+- `ATK.FechamentoO1.NecessidadeRH`: 5 — PROVADA: ATK.ZeroClasses.LittlewoodMu.necessidadeRH
+- `ATK.ObligationChains.RH_Edrei`: 4 — PROVADA: ATK.MapaLacunas.rh_edrei
+- `ATK.FC.HasseWeil.HasseWeilQ`: 2 — continuação de L(E,s) (segue da modularidade), publicada, fora da Mathlib
+- `ATK.BealDarmonMerel.DarmonMerel`: 2 — Darmon–Merel (1997), publicada, fora da Mathlib
+- `ATK.Regimes.SuspeitaH1`: 2 — PARAMETRICA: predicado sobre variável do próprio enunciado (condição de domínio, não lacuna)
+- `ATK.ZeroClasses.Zeta.NaoTrivial`: 2 — PARAMETRICA: predicado sobre variável do próprio enunciado (condição de domínio, não lacuna)
+- `ATK.ClosedMathReal.Lacunas`: 2 — as lacunas reais (obrigações terminais): aberto
+- `ATK.Termos.Hodge.ponteB5`: 2 — ponte B5 de Hodge: aberto
+- `ATK.Termos.Hodge.produtorO5`: 2 — produtor O5 de Hodge: aberto
+- `ATK.YMOficial.CompactaSimples`: 2 — NAO_E_PREMISSA_DE_TOPO: só aparece ao desdobrar a definição do alvo ou da conclusão
+- `ATK.BSDInvariantes.MordellWeilFraco`: 1 — PROVADA: ATK.MordellWeilGeral.mordellWeilFraco
+- `ATK.FC.BSD.MordellWeilQ`: 1 — PROVADA: ATK.IntegracaoFCBSDMW.mordellWeilQ
+- `ATK.FC.HasseWeil.HasMeromorphicContinuation`: 1 — NAO_E_PREMISSA_DE_TOPO: só aparece ao desdobrar a definição do alvo ou da conclusão
+- `ATK.LigacaoBSD.Continuacao`: 1 — PARAMETRICA: predicado sobre variável do próprio enunciado (condição de domínio, não lacuna)
+- `ATK.Conditional.BSD.GrossZagierKolyvagin`: 1 — Gross–Zagier–Kolyvagin no modelo (B6): publicado, fora da Mathlib
+- `ATK.Conditional.BSD.RankOpen`: 1 — produtor O6 (posto analítico ≥ 2): aberto
+- `ATK.Conditional.BSD.RefinedOpen`: 1 — produtor O7 (fórmula refinada): aberto
+- `ATK.ConcreteTerminalCertificate.ConcreteFive`: 1 — pacote de cinco produtores terminais: aberto
+- `ATK.BealCompleto.ResidualFinal`: 1 — NAO_E_PREMISSA_DE_TOPO: só aparece ao desdobrar a definição do alvo ou da conclusão
+- `ATK.Obstrucoes.ObstrucaoBeal`: 1 — PARAMETRICA: predicado sobre variável do próprio enunciado (condição de domínio, não lacuna)
+- `ATK.HodgeOficial.Coerente`: 1 — PARAMETRICA: predicado sobre variável do próprio enunciado (condição de domínio, não lacuna)
+- `ATK.IntegracaoFCPNP.Transcodificadores`: 1 — PROVADA: ATK.TranscodificadoresFC.transcodificadores
+- `ATK.Termos.PNP.FielL2`: 1 — PARAMETRICA: predicado sobre variável do próprio enunciado (condição de domínio, não lacuna)
+- `ATK.QuasiRiemann.ZeroLivreAcima`: 1 — PARAMETRICA: predicado sobre variável do próprio enunciado (condição de domínio, não lacuna)
+- `ATK.QuasiRiemann.QuasiRH`: 1 — zero-free em Re s > 7/8: aberto
+- `ATK.ZeroClasses.BDTheta.PisoPonderado`: 1 — PROVADA: ATK.ZeroClasses.BDPisoExato.pisoPonderado
+- `ATK.ZeroClasses.Lagarias.RecMonotonia`: 1 — PROVADA: ATK.ZeroClasses.LagariasHadamard.rec_monotonia
+- `ATK.ZeroClasses.Lagarias.RecLagarias`: 1 — PROVADA: ATK.ZeroClasses.LagariasHadamard.rec_lagarias
+- `ATK.ZeroClasses.PontesRH.PonteDeBruijnNewman`: 1 — de Bruijn–Newman (RH ⟺ Λ ≤ 0), publicada, fora da Mathlib
+- `ATK.ZeroClasses.PontesRH.PonteRodgersTao`: 1 — Rodgers–Tao (2020), publicada, fora da Mathlib
+- `ATK.FechamentoO1.RiemannVonMangoldt`: 1 — PROVADA: ATK.ZeroClasses.RvM.riemannVonMangoldt
+- `ATK.FechamentoO1.HadamardXi`: 1 — PROVADA: ATK.ZeroClasses.Hadamard.hadamardXi
+- `ATK.FechamentoO1.LittlewoodSobRH`: 1 — PROVADA: ATK.ZeroClasses.LittlewoodRH.littlewoodSobRH
+- `ATK.ZeroClasses.Forcar.Hext`: 1 — hipótese de existência do lado de refutação
+- `ATK.ZeroClasses.IrrRe`: 1 — PARAMETRICA: predicado sobre variável do próprio enunciado (condição de domínio, não lacuna)
+
+### Descarga dos PASS condicionais (registro/DESCARGAS_CONDICIONAIS_20261223.json)
+
+| alvo | DESCARREGADO | DESCARGA_PARCIAL | SO_DOMINIO | CONSEQUENCIA_DO_ALVO | CRITERIO_DE_REFUTACAO | HIPOTESE_ABERTA |
+|---|---|---|---|---|---|---|
+| BSD | 2 | 6 | 0 | 3 | 0 | 6 |
+| Beal | 0 | 0 | 0 | 4 | 1 | 6 |
+| Hodge | 0 | 0 | 2 | 0 | 0 | 0 |
+| PNP | 1 | 0 | 1 | 0 | 0 | 0 |
+| RH | 15 | 2 | 18 | 74 | 8 | 5 |
+| YM | 0 | 0 | 0 | 2 | 1 | 1 |
+| total | 18 | 8 | 21 | 83 | 10 | 18 |
+
+- **DESCARREGADO**: toda hipótese aberta do enunciado é teorema do kernel; a versão incondicional está nomeada
+- **DESCARGA_PARCIAL**: parte das hipóteses é teorema do kernel; as restantes ficam listadas (abertas)
+- **SO_DOMINIO**: só condições de domínio sobre as variáveis do próprio enunciado (ε > 0, s ∈ S…): incondicional no domínio
+- **CONSEQUENCIA_DO_ALVO**: a hipótese é o próprio alvo Pᵢ (elo do tipo Pᵢ → X)
+- **CRITERIO_DE_REFUTACAO**: a hipótese é do lado de refutação (X → ¬Pᵢ); fica nomeada, não se descarrega
+- **HIPOTESE_ABERTA**: depende de hipótese nomeada ainda aberta no kernel
+
+| elo condicional | classe | versão sem a hipótese | estado | hipóteses restantes |
+|---|---|---|---|---|
+| `ATK.BSDPortoes.clay_fiel` | DESCARGA_PARCIAL | `ATK.DescargaCondicionais.clay_fiel_mod` | VERIFICATION_REQUIRED | `ATK.LigacaoBSD.Modularidade` |
+| `ATK.BSDRefinada.bsdFull_iff` | DESCARGA_PARCIAL | `ATK.LigacaoBSDMW.bsdFull_iff_mod` | COMPILADO_NO_MAIN | `ATK.LigacaoBSD.Modularidade` |
+| `ATK.BSDRefinada.bsdFull_iff_fraco` | DESCARGA_PARCIAL | `ATK.LigacaoBSDMW.bsdFull_iff_mod` | COMPILADO_NO_MAIN | `ATK.LigacaoBSD.Modularidade` |
+| `ATK.IntegracaoFCBSD.clayBSD_iff_weak` | DESCARGA_PARCIAL | `ATK.IntegracaoFCBSDMW.clayBSD_iff_weak` | COMPILADO_NO_MAIN | `ATK.FC.HasseWeil.HasseWeilQ` |
+| `ATK.LigacaoBSD.posto_iff` | DESCARGA_PARCIAL | `ATK.LigacaoBSDMW.posto_iff_mod` | COMPILADO_NO_MAIN | `ATK.LigacaoBSD.Modularidade` |
+| `ATK.LigacaoBSDTestes.taylor_iff` | DESCARREGADO | `ATK.LigacaoBSDMW.taylor_iff_incondicional` | COMPILADO_NO_MAIN | — |
+| `ATK.LigacaoBSDTestes.taylor_of_clay` | DESCARREGADO | `ATK.DescargaCondicionais.taylor_of_clay` | VERIFICATION_REQUIRED | — |
+| `ATK.BSDContinuationBound.full_of_remaining` | DESCARGA_PARCIAL | `ATK.Intersections.BSDCertifiedEdges.full_iff_branches` | COMPILADO_NO_MAIN | `ATK.Conditional.BSD.GrossZagierKolyvagin`, `ATK.Conditional.BSD.RankOpen`, `ATK.Conditional.BSD.RefinedOpen` |
+| `ATK.IntegracaoFCPNP.pneNP_iff_fc` | DESCARREGADO | `ATK.TranscodificadoresFC.pneNP_iff_fc_incondicional` | COMPILADO_NO_MAIN | — |
+| `ATK.DBN.rh_iff_Lambda_eq_zero` | DESCARGA_PARCIAL | `ATK.DescargaCondicionais.rh_iff_Lambda_eq_zero` | VERIFICATION_REQUIRED | `ATK.DescargaCondicionais.DeBruijnNaoVazio`, `ATK.DescargaCondicionais.NewmanLimitado`, `ATK.DescargaCondicionais.DeBruijnMonotono`, `ATK.DescargaCondicionais.RodgersTaoDBN` |
+| `ATK.DBN.rh_iff_Lambda_le_zero` | DESCARGA_PARCIAL | `ATK.DBNF.rh_iff_Lambda_le_zero'` | COMPILADO_NO_MAIN | `ATK.DescargaCondicionais.DeBruijnNaoVazio`, `ATK.DescargaCondicionais.NewmanLimitado`, `ATK.DescargaCondicionais.DeBruijnMonotono` |
+| `ATK.DBNF.rh_iff_Lambda_le_zero'` | HIPOTESE_ABERTA | `ATK.DescargaCondicionais.rh_iff_Lambda_le_zero` | VERIFICATION_REQUIRED | `ATK.DescargaCondicionais.DeBruijnNaoVazio`, `ATK.DescargaCondicionais.NewmanLimitado`, `ATK.DescargaCondicionais.DeBruijnMonotono` |
+| `ATK.DInfinito.rh_iff_dInf_eq_zero` | DESCARREGADO | `ATK.DescargaCondicionais.rh_iff_dInf_eq_zero` | VERIFICATION_REQUIRED | — |
+| `ATK.FechamentoO1.entradas_iff_rh` | DESCARREGADO | `ATK.DescargaCondicionais.entradas_iff_rh` | VERIFICATION_REQUIRED | — |
+| `ATK.FechamentoO1.rh_iff_DN` | DESCARREGADO | `ATK.ZeroClasses.LittlewoodMu.rh_iff_DN_classico` | COMPILADO_NO_MAIN | — |
+| `ATK.NecessidadeBD.rh_iff_DN_of_entradas` | DESCARREGADO | `ATK.ZeroClasses.LittlewoodMu.rh_iff_DN_classico` | COMPILADO_NO_MAIN | — |
+| `ATK.ObligationChains.rh_iff_tn` | DESCARREGADO | `ATK.MapaLacunas.rh_iff_tn` | COMPILADO_NO_MAIN | — |
+| `ATK.RHConvergence.rh_iff_limit_zero_of_criterion` | DESCARREGADO | `ATK.DescargaCondicionais.rh_iff_iInf_bdDistSq` | VERIFICATION_REQUIRED | — |
+| `ATK.ZeroClasses.BDTheta.rh_iff_taxa_de_piso` | DESCARREGADO | `ATK.ZeroClasses.BDPisoExato.rh_iff_taxa_um` | COMPILADO_NO_MAIN | — |
+| `ATK.ZeroClasses.Lagarias.monotonia_iff_RH_de` | DESCARREGADO | `ATK.ZeroClasses.LagariasHadamard.monotonia_iff_RH` | COMPILADO_NO_MAIN | — |
+| `ATK.ZeroClasses.Lagarias.positividade_iff_RH_de` | DESCARREGADO | `ATK.ZeroClasses.LagariasHadamard.positividade_iff_RH` | COMPILADO_NO_MAIN | — |
+| `ATK.DBN.Lambda_le_zero_of_rh` | HIPOTESE_ABERTA | `ATK.DescargaCondicionais.Lambda_le_zero_of_rh` | VERIFICATION_REQUIRED | `ATK.DescargaCondicionais.NewmanLimitado` |
+| `ATK.DBN.rh_todo_t` | HIPOTESE_ABERTA | `ATK.DescargaCondicionais.rh_todo_t` | VERIFICATION_REQUIRED | `ATK.DescargaCondicionais.DeBruijnMonotono` |
+| `ATK.FechamentoO1.NecessidadeRH.deducao` | DESCARREGADO | `ATK.ZeroClasses.LittlewoodMu.entradas` | COMPILADO_NO_MAIN | — |
+| `ATK.FechamentoO1.NecessidadeRH.littlewood` | DESCARREGADO | `ATK.ZeroClasses.LittlewoodRH.littlewoodSobRH` | COMPILADO_NO_MAIN | — |
+| `ATK.JanelasOrdemK.nao_rh_de_janelaK` | DESCARREGADO | `ATK.MapaLacunas.nao_rh_de_janelaK` | COMPILADO_NO_MAIN | — |
+| `ATK.NecessidadeBD.necessidade_de_entradas` | DESCARREGADO | `ATK.DescargaCondicionais.necessidade_de_entradas` | VERIFICATION_REQUIRED | — |
+| `ATK.ObligationChains.nao_rh_de_janela` | DESCARREGADO | `ATK.MapaLacunas.nao_rh_de_janela` | COMPILADO_NO_MAIN | — |
+| `ATK.ObligationChains.nao_rh_de_menor` | DESCARREGADO | `ATK.MapaLacunas.nao_rh_de_menor` | COMPILADO_NO_MAIN | — |
+| `ATK.UnifiedObligations.rh_lado_refutacao` | CRITERIO_DE_REFUTACAO | `ATK.DescargaCondicionais.dinf_refuta` | VERIFICATION_REQUIRED | — |
+| `ATK.UnifiedObligations.rh_refutacao_de_margem` | CRITERIO_DE_REFUTACAO | `ATK.DescargaCondicionais.margem_refuta` | VERIFICATION_REQUIRED | — |
+| `ATK.ZeroClasses.Hipotetico.ramo_irracional_refuta` | CRITERIO_DE_REFUTACAO | `ATK.DescargaCondicionais.ramo_irracional_refuta` | VERIFICATION_REQUIRED | — |
+| `ATK.ZeroClasses.Hipotetico.ramo_racional_refuta` | CRITERIO_DE_REFUTACAO | `ATK.DescargaCondicionais.ramo_racional_refuta` | VERIFICATION_REQUIRED | — |
+
+Módulo Lean: `atk-kernel/ATK/DescargaCondicionais.lean` (VERIFICATION_REQUIRED).
 
 ## Instrumentos (não fecham nada)
 
