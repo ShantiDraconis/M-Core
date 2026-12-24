@@ -1,9 +1,13 @@
 #!/bin/bash
 # Compila no kernel (Lean do lean-toolchain da raiz, Mathlib do lakefile.lean) os alvos do projeto raiz pedidos em
 # MCORE_ALVOS e roda `lake env lean` nos arquivos de MCORE_ARQUIVOS (para os #print axioms). Cache no volume /data.
-# Uso no mcore-lean-audit: bash /src/scripts/audit-mcore-lean.sh
+# Uso no mcore-lean-audit: bash /src/atk-kernel/audit-mcore-raiz.sh
+# A imagem só traz atk-kernel/; a raiz (lakefile.lean, lean-toolchain, lean/) vem do mesmo commit, por git.
 set -uo pipefail
-cd /src
+SHA="${RAILWAY_GIT_COMMIT_SHA:?sem commit}"
+SRC="/data/lean-raiz/src"; mkdir -p "$SRC"; cd "$SRC"
+[ -d .git ] || git init -q
+git fetch -q --depth 1 https://github.com/ShantiDraconis/M-Core "$SHA" && git checkout -q -f FETCH_HEAD || { echo "FETCH_FALHOU $SHA"; exit 1; }
 ALVOS="${MCORE_ALVOS:-MCore.FinalFail.RecoveredClosedFragments MCore.FinalFail.GlobalClosedScope}"
 ARQS="${MCORE_ARQUIVOS:-lean/MCore/FinalFail/RecoveredClosedFragments.lean lean/MCore/FinalFail/GlobalClosedScope.lean}"
 key=$(cat lean-toolchain lakefile.lean | sha256sum | cut -d' ' -f1)
