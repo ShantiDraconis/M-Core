@@ -3,6 +3,14 @@
 set -eu
 cd "$(dirname "$0")/../.."
 export MCORE_STATE_DIR="${MCORE_STATE_DIR:-/data/agentes}"
+# Trava de custo (travas_custo.mjs): com TRAVA_AGENTES.json e sem MCORE_DESTRAVAR igual ao id, a execução para aqui.
+if [ -f "$MCORE_STATE_DIR/TRAVA_AGENTES.json" ]; then
+  trava_info="$(node -e 'try{const t=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log((t.id||"")+" "+JSON.stringify(t))}catch{console.log("? {}")}' "$MCORE_STATE_DIR/TRAVA_AGENTES.json")"
+  if [ "${MCORE_DESTRAVAR:-}" != "${trava_info%% *}" ]; then
+    echo "SHANTI_AGENTES_TRAVADO ${trava_info#* }"
+    exit 0
+  fi
+fi
 # Teto global de ciclos, persistente no volume: com MCORE_CICLO_FINAL=N, nenhuma execução começa depois do ciclo N
 # (diretor, censo e agentes ficam parados). O número do ciclo vem de $MCORE_STATE_DIR/runtime.json.
 case "${MCORE_CICLO_FINAL:-}" in ''|*[!0-9]*) ;; *)

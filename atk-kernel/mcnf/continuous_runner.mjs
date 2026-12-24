@@ -1,6 +1,7 @@
 import {mkdirSync,writeFileSync,renameSync,existsSync,readFileSync,readdirSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {join} from 'node:path';
+import {lerTrava, destravarSePedido, impressao, prevooOk, gastoTotal, orcamento} from './travas_custo.mjs';
 // Ciclo contínuo do diretor com executores de IA.
 // Cada ciclo: monta o plano, entrega os próximos MCORE_MAX_JOBS pacotes ao executor (MCORE_WORKER),
 // e, com MCORE_VERIFY=1, passa todo código Lean devolvido pelo kernel (verificar_lean.mjs).
@@ -68,9 +69,16 @@ while(true){
  const eligible=plan.jobs.filter(j=>j.state==='queued');
  if(!worker){save('runtime.json',{cycle,status:'BLOCKED_NO_MATHEMATICAL_WORKER',queued:eligible.length,certificate_issued:false});console.error('BLOCKED_NO_MATHEMATICAL_WORKER');process.exit(78);}
  if(!eligible.length){save('runtime.json',{cycle,status:'NO_QUEUED_JOBS',certificate_issued:false});console.log('NO_QUEUED_JOBS');process.exit(0);}
+ // Travas de custo: liberação manual explícita; com trava ativa, nenhum pacote sai.
+ const liberada=destravarSePedido();if(liberada)console.log('SHANTI_AGENTES_DESTRAVADO '+JSON.stringify({id:liberada.id,motivo:liberada.motivo}));
+ const trava=lerTrava();
+ if(trava){save('runtime.json',{cycle,status:'TRAVADO',trava,certificate_issued:false});console.log('SHANTI_AGENTES_TRAVADO '+JSON.stringify(trava));process.exit(0);}
  if(cicloFinal&&cycle>=cicloFinal){save('runtime.json',{cycle,status:'TETO_ATINGIDO',ciclo_final:cicloFinal,certificate_issued:false});console.log('SHANTI_AGENTES_TETO '+JSON.stringify({ciclo:cycle,final:cicloFinal}));process.exit(0);}
  cycle++;const output=join(dir,'cycle-'+cycle);mkdirSync(output,{recursive:true});
- const n=Math.min(maxJobs,eligible.length),offset=((cycle-1)*maxJobs)%eligible.length;
+ // Pré-voo: depois de trocar chave, modelo, provedores ou executor (ou de destravar), o ciclo leva só 1 pacote.
+ const prevoo=!!worker&&!prevooOk(impressao(worker));
+ const n=Math.min(prevoo?1:maxJobs,eligible.length),offset=((cycle-1)*maxJobs)%eligible.length;
+ if(prevoo)console.log('SHANTI_AGENTES_PREVOO '+JSON.stringify({cycle:cycle,pacotes:n,gasto_usd:+gastoTotal().toFixed(4),orcamento_usd:orcamento()}));
  save('runtime.json',{cycle,status:'IN_PROGRESS',jobs:n,offset,queued:eligible.length,certificate_issued:false});
  const result=run(['team','run',worker,output,String(n),String(offset)]);
  const verificacao=verificar(output);
