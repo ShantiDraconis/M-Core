@@ -102,6 +102,6 @@ Toda execução agendada termina com `saude.mjs`, que não chama nenhum modelo:
 - imprime `SHANTI_SAUDE {...}` no log e grava `$MCORE_STATE_DIR/SAUDE.json`;
 - com `MCORE_GITHUB_TOKEN_REGISTRO`, publica `registro/agentes/STATUS.json` na branch `railway/agentes-ciclos` (`[skip ci]`).
 
-Campos: `diretor`, `censo` (ok, falhou, desligado), `kernel` (pronto, indisponivel, desligado), `agentes` (executado, pausado, falhou), `pausa` (trava ou teto), `ciclo`, `teto`, `trava`, `gasto_acumulado_usd`, `orcamento_usd`, e a data do arquivo mais novo em `diretor/` e `censo/`. Se `gerado_em` tiver mais de 6 horas, a execução agendada não rodou.
+Campos: `diretor`, `censo` (ok, falhou, desligado), `kernel` (pronto, indisponivel, desligado), `rota_direta` (ok, falhou, sem_relatorio), `lotes` (lotes verificados nesta execução, KERNEL_OK sobre o total), `pos_processamento` (convergência, resolução, evidência FDE, registro), `agentes` (executado, pausado, falhou), `chamadas_api_nesta_execucao` (registros de gasto criados nesta execução; 0 quando pausado), `checkpoints` (runtime, convergência, catálogo do censo, evidências do diretor, resolução: data, se mudou nesta execução e se o JSON é válido), `pausa` (trava ou teto), `ciclo`, `teto`, `trava`, `gasto_acumulado_usd`, `orcamento_usd`, e a data do arquivo mais novo em `diretor/` e `censo/`. Se `gerado_em` tiver mais de 6 horas, a execução agendada não rodou.
 
 Trava e teto pausam só a fase paga: diretor inline, rota direta, lotes, convergência, registro e censo rodam em toda execução.

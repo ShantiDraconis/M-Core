@@ -24,7 +24,8 @@ case "${MCORE_CICLO_FINAL:-}" in ''|*[!0-9]*) ;; *)
     fi
   fi;;
 esac
-SAUDE_DIRETOR=desligado; SAUDE_CENSO=desligado; SAUDE_KERNEL=desligado
+SAUDE_DIRETOR=desligado; SAUDE_CENSO=desligado; SAUDE_KERNEL=desligado; SAUDE_DIRETA=ok; SAUDE_POS=ok
+SAUDE_INICIO="$(date +%s)"
 export MCORE_WORKER="${MCORE_WORKER:-$PWD/atk-kernel/mcnf/worker_ia.mjs}"
 export MCORE_VERIFY="${MCORE_VERIFY:-1}"
 if [ "$MCORE_VERIFY" = 1 ] && [ -z "${MCORE_LEAN_CMD:-}" ]; then
@@ -57,7 +58,7 @@ export MCORE_DIRECT_REPORT="$MCORE_STATE_DIR/registro/direct-terminal-$(date -u 
 direto_indisponivel=""
 [ "$MCORE_VERIFY" = 1 ] && [ -z "${MCORE_LEAN_CMD:-}" ] || direto_indisponivel="--kernel-unavailable"
 python3 atk-kernel/scripts/direct_terminal.py --root atk-kernel --output "$MCORE_DIRECT_REPORT" \
-  --timeout "${MCORE_DIRECT_TIMEOUT:-180}" $direto_indisponivel || echo "SHANTI_DIRECT_TERMINAL_FALHOU"
+  --timeout "${MCORE_DIRECT_TIMEOUT:-180}" $direto_indisponivel || { echo "SHANTI_DIRECT_TERMINAL_FALHOU"; SAUDE_DIRETA=falhou; }
 # Orquestrador único: o diretor roda aqui mesmo (todas as branches, histórico, evidências e extração do censo),
 # e as evidências por obrigação vão dentro de cada pacote dos agentes.
 if [ "${MCORE_DIRETOR_INLINE:-0}" = 1 ]; then
@@ -81,10 +82,10 @@ fi
 # OPEN_MATH e CLOSED_MATH como vetores que convergem (lógico, quantitativo, residual), com histórico por execução.
 python3 atk-kernel/mcnf/convergencia.py --obrigacoes atk-kernel/scripts/obligations.json --portoes atk-kernel/scripts/terminal_gates.json \
   --arquiteto "$(ls -1t "$MCORE_STATE_DIR"/diretor/arquiteto-*.json 2>/dev/null | head -1)" \
-  --censo "$MCORE_STATE_DIR/censo/catalogo.json" --historico "$MCORE_STATE_DIR/convergencia.json" || echo "SHANTI_CONVERGENCIA_FALHOU"
-python3 atk-kernel/mcnf/resolucao.py "$MCORE_STATE_DIR/registro/RESOLUCAO_100.json" || echo "SHANTI_RESOLUCAO_FALHOU"
-python3 atk-kernel/mcnf/evidencia_fde.py "$MCORE_STATE_DIR/registro/EVIDENCIA_FDE.json" || echo "SHANTI_EVIDENCIA_FDE_FALHOU"
-python3 atk-kernel/mcnf/registro.py "$MCORE_STATE_DIR" --historico --etapa=antes_do_censo || echo "SHANTI_REGISTRO_FALHOU"
+  --censo "$MCORE_STATE_DIR/censo/catalogo.json" --historico "$MCORE_STATE_DIR/convergencia.json" || { echo "SHANTI_CONVERGENCIA_FALHOU"; SAUDE_POS=falhou; }
+python3 atk-kernel/mcnf/resolucao.py "$MCORE_STATE_DIR/registro/RESOLUCAO_100.json" || { echo "SHANTI_RESOLUCAO_FALHOU"; SAUDE_POS=falhou; }
+python3 atk-kernel/mcnf/evidencia_fde.py "$MCORE_STATE_DIR/registro/EVIDENCIA_FDE.json" || { echo "SHANTI_EVIDENCIA_FDE_FALHOU"; SAUDE_POS=falhou; }
+python3 atk-kernel/mcnf/registro.py "$MCORE_STATE_DIR" --historico --etapa=antes_do_censo || { echo "SHANTI_REGISTRO_FALHOU"; SAUDE_POS=falhou; }
 # Censo por último (cauda longa): resultados dos lotes e da convergência já saíram e estão gravados.
 # Censo: compila no kernel os próximos MCORE_CENSO_POR_CICLO arquivos .lean e atualiza o catálogo V/F/C/N.
 if [ "${MCORE_CENSO:-0}" = 1 ] && [ "$MCORE_VERIFY" = 1 ] && [ -f "$MCORE_STATE_DIR/diretor/censo/indice.json" ]; then
@@ -121,6 +122,7 @@ else
   if [ "$rc" = 0 ]; then SAUDE_AGENTES=executado; else SAUDE_AGENTES=falhou; fi
 fi
 SAUDE_DIRETOR="$SAUDE_DIRETOR" SAUDE_CENSO="$SAUDE_CENSO" SAUDE_KERNEL="$SAUDE_KERNEL" SAUDE_AGENTES="$SAUDE_AGENTES" \
+  SAUDE_DIRETA="$SAUDE_DIRETA" SAUDE_POS="$SAUDE_POS" SAUDE_INICIO="$SAUDE_INICIO" SAUDE_RELATORIO_DIRETO="$MCORE_DIRECT_REPORT" \
   SAUDE_PAUSA="$AGENTES_PAUSADO" node atk-kernel/mcnf/saude.mjs "$MCORE_STATE_DIR" || echo "SHANTI_SAUDE_FALHOU"
 node atk-kernel/mcnf/publicar_ciclo.mjs "$MCORE_STATE_DIR" || echo "SHANTI_PUBLICACAO_FALHOU"
 exit $rc
