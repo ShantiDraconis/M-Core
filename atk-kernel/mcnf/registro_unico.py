@@ -296,6 +296,77 @@ def refutacoes(gate, dir_repos, lim=8):
                     "declaracao": alvo, "estado": "WITNESS_REQUIRED", "verificado_pelo_kernel": False}]
 
 
+FR_JSON = "FINAL_ROOT/FINAL_ROOT.json"
+
+
+def fechamentos_por_teorema(tsv, prov):
+    """CLOSED_MATH unificado pela identidade do teorema (não pela fusão das classificações): cada teorema que um índice do
+    FINAL_ROOT dá como CLOSED_MATH aparece uma vez, com todos os papéis que tem em cada índice (elo de FINAL_ROOT.json,
+    hipótese descarregada de FINAL_ROOT.auditoria.json) e o resultado do kernel (auditoria_axiomas.tsv)."""
+    itens = {}
+    if os.path.exists(os.path.join(RAIZ, FR_JSON)):
+        fr = ler(FR_JSON)
+        por_nome = {e["nome"]: e for e in fr.get("elos", [])}
+        for e in fr.get("elos", []):
+            if e.get("estado") != "CLOSED_MATH":
+                continue
+            # elo que nomeia uma hipótese (ex.: RH_Edrei) tem como teorema o primeiro suporte que o kernel aceitou
+            t = e["nome"] if e["nome"] in tsv else next((x for x in e.get("suporte", []) if x in tsv), e["nome"])
+            itens.setdefault(t, {"papeis": []})["papeis"].append(
+                {"indice": "atk-kernel/" + FR_JSON, "papel": "elo", "id": e["id"], "nome_do_elo": e["nome"],
+                 "problema": e.get("problema", "GLOBAL"), "funcao": e.get("papel", "sem_papel"), "estado": "CLOSED_MATH"})
+    if os.path.exists(os.path.join(RAIZ, AUDITORIA_FR)):
+        for h, d in ler(AUDITORIA_FR).get("hipoteses_que_faltam", {}).items():
+            ek = str(d.get("estado_kernel", ""))
+            if d.get("estado_classe") != "CLOSED_MATH" or not ek.startswith("PROVADA: "):
+                continue
+            t = ek.split("PROVADA: ")[1].split()[0]
+            itens.setdefault(t, {"papeis": []})["papeis"].append(
+                {"indice": "atk-kernel/" + AUDITORIA_FR, "papel": "hipotese_descarregada", "hipotese": h,
+                 "classe": d.get("classe", "sem_classe"), "usada_por": len(d.get("usada_por", [])), "estado": "CLOSED_MATH"})
+    out = []
+    for t, x in sorted(itens.items()):
+        ok, ax = tsv.get(t, ("AUSENTE_DO_TSV", []))
+        curto, ns = t.split(".")[-1], ".".join(t.split(".")[:-1])
+
+        def achar(a):
+            if a and os.path.exists(os.path.join(RAIZ, a)):
+                for i, l in enumerate(open(os.path.join(RAIZ, a), encoding="utf-8"), 1):
+                    if re.match(rf"\s*(theorem|lemma)\s+{re.escape(curto)}\b", l):
+                        return i
+            return 0
+        arq = modulo_de(t, prov)
+        linha = achar(arq)
+        if not linha:  # namespace sem arquivo homônimo (ex.: ATK.ZeroClasses.RvM em RiemannVonMangoldt.lean)
+            for a in sorted(prov):
+                if a.startswith("ATK/") and f"namespace {ns}" in open(os.path.join(RAIZ, a), encoding="utf-8").read():
+                    if achar(a):
+                        arq, linha = a, achar(a)
+                        break
+        commit = "sem_git"
+        try:
+            commit = subprocess.run(["git", "-C", REPO, "log", "-1", "--format=%h", "--", os.path.join("atk-kernel", arq)],
+                                    capture_output=True, text=True, timeout=20).stdout.strip() or "sem_git"
+        except (OSError, subprocess.SubprocessError):
+            pass
+        problemas = sorted({p.get("problema") for p in x["papeis"] if p.get("problema")} |
+                           {linha_de_hipotese(p["hipotese"]) for p in x["papeis"] if p["papel"] == "hipotese_descarregada"})
+        out.append({"teorema": t, "problemas": problemas, "papeis": x["papeis"],
+                    "nos_dois_indices": len({p["papel"] for p in x["papeis"]}) == 2,
+                    "kernel": ok, "axiomas": ax, "axiomas_padrao": set(ax) <= PADRAO,
+                    "arquivo": "atk-kernel/" + arq if arq else "nao_localizado_pelo_namespace", "linha": linha,
+                    "ultimo_commit_do_arquivo": commit})
+    return out
+
+
+def linha_de_hipotese(h):
+    for chave, prob in (("BSD", "BSD"), ("MordellWeil", "BSD"), ("PNP", "PNP"), ("Transcod", "PNP"), ("NS", "NS"),
+                        ("Beal", "Beal"), ("Hodge", "Hodge"), ("YM", "YM")):
+        if chave in h:
+            return prob
+    return "RH"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--composicao", required=True)
@@ -466,10 +537,12 @@ def main():
         ("obligations", "scripts/obligations.json"), ("terminal_gates", "scripts/terminal_gates.json"),
         ("registro_calculado", "mcnf/registro_calculado.json"), ("status_calculado", "audits/status_calculado.json"),
         ("auditoria_axiomas", "audits/auditoria_axiomas.tsv"), ("provenance", "audits/provenance.json"),
-        ("classificacao_FINAL_ROOT", AUDITORIA_FR), ("composicao", os.path.abspath(a.composicao)))}
+        ("classificacao_FINAL_ROOT", AUDITORIA_FR), ("elos_FINAL_ROOT", FR_JSON),
+        ("composicao", os.path.abspath(a.composicao)))}
     estado = {"schema": "mcore.registro.v1", "gerado_em": agora, "gerado_por": "atk-kernel/mcnf/registro_unico.py",
               "entradas": entradas, "estados_permitidos": ESTADOS, "FINAL_ROOT": final_root, "linhas": linhas,
               "lacunas_ClosedMathReal": lacunas, "obrigacoes": obrigacoes,
+              "CLOSED_MATH_por_teorema": fechamentos_por_teorema(tsv, prov),
               "resumo": {"linhas_fechadas_sem_prova_externa": sum(l["composicao"]["fecha_sem_prova_externa"] for l in linhas.values()),
                          "linhas": len(linhas), "obrigacoes": len(obrigacoes),
                          "por_estado": {e: sum(1 for o in obrigacoes.values() if o["estado"] == e) for e in ESTADOS},

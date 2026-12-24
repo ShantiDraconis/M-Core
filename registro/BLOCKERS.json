@@ -103,12 +103,13 @@
     {
       "id": "BL-012",
       "desde": "2026-12-12",
-      "o_que": "reprodutibilidade de longo prazo: instalador elan em master, imagem base sem digest, sem espelho de grh-lean, M-private sem lake-manifest.json",
+      "o_que": "reprodutibilidade de longo prazo: sem espelho de grh-lean; M-private sem lake-manifest.json",
       "efeito": "rebuild futuro pode divergir",
-      "quem_destrava": "dono da conta (decisão pendente)",
+      "quem_destrava": "dono da conta: o espelho exige criar um repositório novo; o manifesto do M-private exige resolver as dependências naquele repositório",
       "estado": "ABERTO",
       "registro": "docs/FINAL_ROOT_EXTERNAL_DEPENDENCIES_024.json",
-      "id_na_branch": "BL-010"
+      "id_na_branch": "BL-010",
+      "resolvido_em_parte": "24/12/2026: elan fixado no binário v4.5.0 por sha256 e debian:bookworm-slim no digest sha256:8fc23199a669… em 19 Dockerfiles ativos (recuperado/ não muda)"
     },
     {
       "id": "BL-013",
@@ -120,7 +121,7 @@
       "estado": "ABERTO"
     }
   ],
-  "atualizado": "2026-12-24T21:15Z",
+  "atualizado": "2026-12-24T21:40Z",
   "bloqueios": [
     {
       "id": "B1",
