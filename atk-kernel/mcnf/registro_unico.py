@@ -481,10 +481,53 @@ def main():
                      "de refutação (refutação); resultado só muda estado com aceitação do kernel",
             "filas_existentes": ["atk-kernel/mcnf/equipe/pesquisa_fila.json", "atk-kernel/mcnf/director_dispatch.json"],
             "tarefas": []}
+    # Divisão entre motores (DC-013): responsável, ramo, checkpoint, dependências e evidências por tarefa; motor fora de
+    # DISPONIVEL libera as tarefas independentes para o próximo da ordem de substituição e mantém o checkpoint.
+    handoff = json.load(open(os.path.join(SAIDA, "AGENT_HANDOFF.json"), encoding="utf-8")) \
+        if os.path.exists(os.path.join(SAIDA, "AGENT_HANDOFF.json")) else {}
+    motores = handoff.get("motores", {})
+    lista_m = motores.get("lista", {})
+    ordem = motores.get("ordem_substituicao", {"prova": ["ChatGPT", "Claude Duet"], "refutacao": ["Claude Duet", "ChatGPT"]})
+    pontos = {}
+    for e in handoff.get("entradas", []):
+        if str(e.get("tarefa", "")).startswith("T-"):
+            pontos[e["tarefa"]] = {"agente": e.get("agente", "sem_agente"), "parou_em": e.get("parou_em", "sem_data"),
+                                   "proximo_passo": e.get("proximo_passo", "sem_proximo_passo"),
+                                   "fonte": "registro/AGENT_HANDOFF.json#/entradas"}
+    por_enunciado = {o["enunciado_lean"]: i for i, o in obrigacoes.items()}
+
+    def atribuir(parte, independente):
+        cand = ordem.get(parte, [])
+        dono = cand[0] if cand else "livre"
+        disp = lista_m.get(dono, {}).get("disponibilidade", "NAO_CONFIRMADO")
+        if disp == "DISPONIVEL":
+            return {"responsavel": dono, "disponibilidade": disp,
+                    "ramo": lista_m.get(dono, {}).get("ramo_prefixo", "claude/")}
+        if not independente:
+            return {"responsavel": dono, "disponibilidade": disp, "ramo": lista_m.get(dono, {}).get("ramo_prefixo", "livre/"),
+                    "retida_por": "depende de obrigação aberta: espera o responsável ou a dependência"}
+        for alt in cand[1:]:
+            if lista_m.get(alt, {}).get("disponibilidade") == "DISPONIVEL":
+                return {"responsavel": alt, "disponibilidade": "DISPONIVEL", "liberada_de": dono,
+                        "motivo_liberacao": f"{dono} em {disp}", "ramo": lista_m.get(alt, {}).get("ramo_prefixo", "claude/")}
+        return {"responsavel": "livre", "disponibilidade": "nenhum_motor_disponivel", "liberada_de": dono, "ramo": "livre/"}
+
+    fila["regra_motores"] = ("DC-013: prova → ChatGPT, refutação → Claude Duet, verificação → Lean (Railway), coordenação → Dot; "
+                             "motor fora de DISPONIVEL em registro/AGENT_HANDOFF.json#/motores libera as tarefas independentes "
+                             "para o próximo da ordem de substituição; checkpoint preservado em AGENT_HANDOFF")
     for oid, o in sorted(obrigacoes.items(), key=lambda kv: (kv[1]["estado"] != "PROOF_REQUIRED", kv[0])):
         if o["estado"] in ("VERIFIED", "CLOSED_MATH"):
             continue
         melhor = o["tentativa_prova"][0] if o["tentativa_prova"] else {}
+        premissas = melhor.get("premissas_abertas", [o["enunciado_lean"]])
+        deps = sorted({por_enunciado[p] for p in premissas if p in por_enunciado and por_enunciado[p] != oid
+                       and obrigacoes[por_enunciado[p]]["estado"] not in ("VERIFIED", "CLOSED_MATH")})
+        independente = not deps
+        tid = f"T-{oid}"
+        prova_m, refut_m = atribuir("prova", independente), atribuir("refutacao", independente)
+        prova_m["ramo"] = prova_m["ramo"] + tid.lower()
+        refut_m["ramo"] = refut_m["ramo"] + tid.lower() + "-refutacao"
+        ev_ok = [e["teorema"] for e in o["evidencia_kernel"] if e.get("resultado_kernel") == "OK"]
         fila["tarefas"].append({
             "id": f"T-{oid}", "obrigacao": oid, "linha": o["linha"], "estado_da_obrigacao": o["estado"],
             "prova": {"alvo": melhor.get("alvo", o["enunciado_lean"]),
@@ -493,7 +536,12 @@ def main():
             "refutacao": {"alvo": linhas.get(o["linha"], {}).get("portao_refutacao", {}).get("enunciado", "¬ " + o["enunciado_lean"]),
                           "candidatas": len(o["tentativa_refutacao"])},
             "certificado_exigido": o["falta_parametrizada"]["V_certificado_exigido"],
-            "situacao": "PENDENTE", "responsavel": "livre"})
+            "situacao": "PENDENTE",
+            "responsavel": prova_m["responsavel"],
+            "motores": {"prova": prova_m, "refutacao": refut_m, "verificacao": {"responsavel": "Lean", "via": "Railway"}},
+            "dependencias": deps, "independente": independente,
+            "checkpoint": pontos.get(tid, {"estado": "sem_checkpoint", "onde_gravar": "registro/AGENT_HANDOFF.json#/entradas"}),
+            "evidencias": {"kernel_ok": len(ev_ok), "teoremas": ev_ok[:10], "registro": "registro/EVIDENCE_REGISTRY.json"}})
     os.makedirs(SAIDA, exist_ok=True)
     for nome, d in (("GLOBAL_STATE.json", estado), ("EVIDENCE_REGISTRY.json", evid), ("AGENT_TASK_QUEUE.json", fila)):
         caminho = os.path.join(SAIDA, nome)

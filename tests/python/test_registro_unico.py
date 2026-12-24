@@ -70,3 +70,19 @@ def test_unir_preserva_registro_do_ciclo_sem_nulos():
     assert u["lacunas"][0]["estado"] == "OPEN_MATH" and u["lacunas"][0]["V/F/C/N"] == [0, 0, 0, 100]
     assert {"x": 1} in u["itens"] and any(i.get("id") == "E1" for i in u["itens"])
     assert R.unir(novo, u) == u
+
+
+def test_fila_tem_motor_ramo_checkpoint_e_evidencia():
+    """DC-013: cada tarefa da fila diz quem faz, em que ramo, onde parou, do que depende e que evidência já existe."""
+    q = carregar("AGENT_TASK_QUEUE.json")
+    h = carregar("AGENT_HANDOFF.json")
+    lista = h["motores"]["lista"]
+    for t in q["tarefas"]:
+        for parte in ("prova", "refutacao"):
+            m = t["motores"][parte]
+            assert m["responsavel"] == "livre" or m["responsavel"] in lista
+            if m["responsavel"] != "livre" and "retida_por" not in m:
+                assert lista[m["responsavel"]]["disponibilidade"] == "DISPONIVEL"
+            assert m["ramo"].endswith(t["id"].lower()) or m["ramo"].endswith(t["id"].lower() + "-refutacao")
+        assert t["independente"] == (not t["dependencias"])
+        assert t["checkpoint"] and t["evidencias"]["registro"] == "registro/EVIDENCE_REGISTRY.json"

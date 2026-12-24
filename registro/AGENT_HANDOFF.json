@@ -1,76 +1,180 @@
 {
- "schema": "mcore.registro.v1/handoff",
- "regra": "ao parar, o agente grava onde parou; quem retoma lê isto, a fila e GLOBAL_STATE antes de agir",
- "formato": {
-  "tarefa": "id em AGENT_TASK_QUEUE.json",
-  "agente": "nome do agente",
-  "parou_em": "ISO 8601",
-  "feito": "o que mudou (arquivo, commit)",
-  "proximo_passo": "ação concreta",
-  "evidencias": "ids em EVIDENCE_REGISTRY.json",
-  "tentativas_descartadas": "ids em FAILED_ATTEMPTS.json"
- },
- "entradas": [
-  {
-   "tarefa": "T-O1m",
-   "agente": "Shanti Draconis (composição)",
-   "parou_em": "2026-12-21T03:20:00Z",
-   "feito": "composição corrigida (PR #218) e registro único gerado",
-   "proximo_passo": "grafo de declarações e rotas condicionais cruzadas; tabela de proveniência da rota de RH",
-   "evidencias": "EVIDENCE_REGISTRY.json",
-   "tentativas_descartadas": "FA-001..FA-005"
+  "schema": "mcore.registro.v1/handoff",
+  "regra": "ao parar, o agente grava onde parou; quem retoma lê isto, a fila e GLOBAL_STATE antes de agir",
+  "formato": {
+    "tarefa": "id em AGENT_TASK_QUEUE.json",
+    "agente": "nome do agente",
+    "parou_em": "ISO 8601",
+    "feito": "o que mudou (arquivo, commit)",
+    "proximo_passo": "ação concreta",
+    "evidencias": "ids em EVIDENCE_REGISTRY.json",
+    "tentativas_descartadas": "ids em FAILED_ATTEMPTS.json"
   },
-  {
-   "tarefa": "cadeia de certificados por SHA e alvos do fechamento",
-   "agente": "Claude (sessão de conversa)",
-   "parou_em": "2026-12-22T10:30Z",
-   "feito": "E14–E17 (kernel por SHA), FA-006–FA-012, BL-007–BL-012 (na branch: BL-005–BL-010), DC-010–DC-012; designação de MW no gerador; ChainGraph.lean expandido (FINAL_ROOT_CLAY_BEAL e fidelidade de YM)",
-   "proximo_passo": "regenerar CHAIN_GRAPH.json pelo kernel; refazer a auditoria por teorema no main atual (BL-010) e regenerar GLOBAL_STATE com os clones; atualizar gate/PIN.sha256 (BL-009)",
-   "evidencias": "EVIDENCE_REGISTRY.json E14–E17",
-   "tentativas_descartadas": "FA-006..FA-012"
-  }
- ],
- "atualizado": "2026-12-22T10:30Z",
- "protocolo": {
-  "campos": [
-   "de",
-   "para",
-   "tarefa",
-   "estado",
-   "arquivos",
-   "proximo_passo",
-   "verificacao_exigida"
+  "entradas": [
+    {
+      "tarefa": "T-O1m",
+      "agente": "Shanti Draconis (composição)",
+      "parou_em": "2026-12-21T03:20:00Z",
+      "feito": "composição corrigida (PR #218) e registro único gerado",
+      "proximo_passo": "grafo de declarações e rotas condicionais cruzadas; tabela de proveniência da rota de RH",
+      "evidencias": "EVIDENCE_REGISTRY.json",
+      "tentativas_descartadas": "FA-001..FA-005"
+    },
+    {
+      "tarefa": "cadeia de certificados por SHA e alvos do fechamento",
+      "agente": "Claude (sessão de conversa)",
+      "parou_em": "2026-12-22T10:30Z",
+      "feito": "E14–E17 (kernel por SHA), FA-006–FA-012, BL-007–BL-012 (na branch: BL-005–BL-010), DC-010–DC-012; designação de MW no gerador; ChainGraph.lean expandido (FINAL_ROOT_CLAY_BEAL e fidelidade de YM)",
+      "proximo_passo": "regenerar CHAIN_GRAPH.json pelo kernel; refazer a auditoria por teorema no main atual (BL-010) e regenerar GLOBAL_STATE com os clones; atualizar gate/PIN.sha256 (BL-009)",
+      "evidencias": "EVIDENCE_REGISTRY.json E14–E17",
+      "tentativas_descartadas": "FA-006..FA-012"
+    }
   ],
-  "regras": [
-   "quem recebe confere a verificação antes de continuar",
-   "handoff sem arquivo ou commit não vale",
-   "resultado de IA entra como candidato, nunca como fechamento"
-  ]
- },
- "transferencias": [
-  {
-   "de": "Claude (conversa)",
-   "para": "Railway shanti-agentes-ia",
-   "tarefa": "lotes 002–003",
-   "estado": "no main (613035d)",
-   "proximo_passo": "compilar MC04/MC06",
-   "verificacao_exigida": "KERNEL_OK"
+  "atualizado": "2026-12-24T21:10Z",
+  "protocolo": {
+    "campos": [
+      "de",
+      "para",
+      "tarefa",
+      "estado",
+      "arquivos",
+      "proximo_passo",
+      "verificacao_exigida"
+    ],
+    "regras": [
+      "quem recebe confere a verificação antes de continuar",
+      "handoff sem arquivo ou commit não vale",
+      "resultado de IA entra como candidato, nunca como fechamento"
+    ]
   },
-  {
-   "de": "ChatGPT (conversa do usuário)",
-   "para": "Claude",
-   "tarefa": "localizar a definição de FINAL_ROOT",
-   "estado": "confirmado: lean/MCore/GlobalVerification.lean e ATK/FinalRootSpec.lean",
-   "proximo_passo": "provar Lacunas H Y",
-   "verificacao_exigida": "kernel"
-  },
-  {
-   "de": "execução 'Delta' (commits como Draconis, 21/12 07:54–07:58)",
-   "para": "Claude (conversa)",
-   "tarefa": "checkpoints, recuperação de ciclos, ordem do censo, cache de evidências",
-   "estado": "no main; Claude construiu por cima sem conflito",
-   "proximo_passo": "antes de mexer em mcnf/*, buscar o main e anotar aqui quem edita o quê",
-   "verificacao_exigida": "teste com provedor mock"
+  "transferencias": [
+    {
+      "de": "Claude (conversa)",
+      "para": "Railway shanti-agentes-ia",
+      "tarefa": "lotes 002–003",
+      "estado": "no main (613035d)",
+      "proximo_passo": "compilar MC04/MC06",
+      "verificacao_exigida": "KERNEL_OK"
+    },
+    {
+      "de": "ChatGPT (conversa do usuário)",
+      "para": "Claude",
+      "tarefa": "localizar a definição de FINAL_ROOT",
+      "estado": "confirmado: lean/MCore/GlobalVerification.lean e ATK/FinalRootSpec.lean",
+      "proximo_passo": "provar Lacunas H Y",
+      "verificacao_exigida": "kernel"
+    },
+    {
+      "de": "execução 'Delta' (commits como Draconis, 21/12 07:54–07:58)",
+      "para": "Claude (conversa)",
+      "tarefa": "checkpoints, recuperação de ciclos, ordem do censo, cache de evidências",
+      "estado": "no main; Claude construiu por cima sem conflito",
+      "proximo_passo": "antes de mexer em mcnf/*, buscar o main e anotar aqui quem edita o quê",
+      "verificacao_exigida": "teste com provedor mock"
+    }
+  ],
+  "motores": {
+    "regra": "disponibilidade de cada motor, mantida à mão por quem observa a mudança (com data e fonte); registro_unico.py lê isto para atribuir responsável na fila. Estados: DISPONIVEL, LIMITE_ATINGIDO, PAUSADO, NAO_CONFIRMADO. Quem não está DISPONIVEL perde as obrigações independentes (vão para o próximo da ordem de substituição) e mantém o checkpoint.",
+    "ordem_substituicao": {
+      "prova": [
+        "ChatGPT",
+        "Claude Duet",
+        "Dot"
+      ],
+      "refutacao": [
+        "Claude Duet",
+        "ChatGPT",
+        "Dot"
+      ],
+      "verificacao": [
+        "Lean"
+      ],
+      "execucao": [
+        "Railway"
+      ]
+    },
+    "lista": {
+      "ChatGPT": {
+        "papel": [
+          "desenvolvimento matemático",
+          "criação de operadores",
+          "integração de resultados"
+        ],
+        "ramo_prefixo": "chatgpt/",
+        "disponibilidade": "NAO_CONFIRMADO",
+        "acesso_github": "não confirmado; resultados entram colados pelo titular e só depois de compilar no kernel, com origem em atk-kernel/audits/provenance.json",
+        "checkpoint": "sem_checkpoint_no_repositorio",
+        "fonte": "DC-013; regra de 22/12 (trabalho conjunto por colagem)",
+        "atualizado": "2026-12-24"
+      },
+      "Claude Duet": {
+        "papel": [
+          "investigação independente",
+          "refutação",
+          "revisão matemática",
+          "desenvolvimento de código"
+        ],
+        "ramo_prefixo": "claude/",
+        "disponibilidade": "DISPONIVEL",
+        "acesso_github": "confirmado: tarefas leem e escrevem no M-Core em ramos e PRs (#297 a #307)",
+        "checkpoint": "notas de trabalho por tarefa e memória do canal m-core; retoma após queda de sessão",
+        "limite": "consome o uso do plano Claude do titular (não a API paga); limite semanal registrado em 23/12 17:37 UTC, reinício 28/12 19:00 UTC",
+        "fonte": "DC-013; PRs #297–#307",
+        "atualizado": "2026-12-24"
+      },
+      "Dot": {
+        "papel": [
+          "coordenação",
+          "recuperação de checkpoints",
+          "distribuição de obrigações"
+        ],
+        "ramo_prefixo": "dot/",
+        "disponibilidade": "NAO_CONFIRMADO",
+        "acesso_github": "não confirmado",
+        "checkpoint": "sem_checkpoint_no_repositorio",
+        "fonte": "DC-013",
+        "atualizado": "2026-12-24"
+      },
+      "Railway": {
+        "papel": [
+          "execução computacional",
+          "testes",
+          "convergência",
+          "persistência"
+        ],
+        "ramo_prefixo": "shanti/",
+        "disponibilidade": "DISPONIVEL",
+        "servicos_sem_ia": [
+          "atk-kernel-gate",
+          "mcore-lean-audit",
+          "shanti-draconis-director",
+          "shanti-agentes-ia (diretor, censo, lotes e registro)"
+        ],
+        "fase_paga": "PAUSADO: shanti-agentes-ia com teto MCORE_CICLO_FINAL e trava de custo (PR #306); recusa da API nos ciclos 18–20 não é contornada",
+        "checkpoint": "/data dos serviços (cache da Mathlib, runtime.json, gasto/) e relatórios de ciclo publicados no GitHub",
+        "fonte": "DC-013; KERNEL_RAILWAY_20261224.json",
+        "atualizado": "2026-12-24"
+      },
+      "GitHub": {
+        "papel": [
+          "comunicação assíncrona",
+          "armazenamento",
+          "rastreabilidade"
+        ],
+        "disponibilidade": "DISPONIVEL",
+        "limite": "guarda estado e resultados, mas não acorda uma sessão de IA que atingiu o limite",
+        "fonte": "DC-013",
+        "atualizado": "2026-12-24"
+      },
+      "Lean": {
+        "papel": [
+          "verificação formal"
+        ],
+        "disponibilidade": "DISPONIVEL",
+        "regra": "só aceitação do kernel (Lean v4.35.0, Mathlib 56a0058, axiomas ⊆ {propext, Classical.choice, Quot.sound}) muda estado",
+        "fonte": "DC-013",
+        "atualizado": "2026-12-24"
+      }
+    }
   }
- ]
 }

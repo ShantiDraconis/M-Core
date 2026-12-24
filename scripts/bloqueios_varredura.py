@@ -118,6 +118,39 @@ def alvos(arqs):
             "SDPiEvidence": fecho(arqs, ["SDPiEvidence"], ["lean"])}
 
 
+# Classe operacional de cada bloqueio: quem destrava e de que natureza ele é (para os que não são matemática nem
+# destraváveis no repositório, a classe diz o porquê).
+CLASSES = {
+    "MATEMATICA_ABERTA_OU_EXTERNA": "exige matemática nova ou formalização que não está na Mathlib; vai ao motor de formalização",
+    "REPOSITORIO_SEM_MATEMATICA": "arquivos, registro ou build do próprio repositório; destravável sem matemática nova",
+    "CONTA_DO_TITULAR": "só o dono da conta destrava (GitHub Actions, credenciais, tokens)",
+    "CI_GITHUB_ACTIONS": "workflow do GitHub Actions; com BL-001 (startup_failure em todo workflow) nenhum job roda; a compilação "
+                         "e a auditoria seguem no Railway (atk-kernel-gate, mcore-lean-audit)",
+    "AMBIENTE_CONTORNADO": "limite do ambiente das sessões, contornado pelo Railway",
+    "COORDENACAO_ENTRE_SESSOES": "recurso compartilhado entre sessões; não trava o kernel",
+    "INTENCIONAL_NAO_MESCLAR": "o próprio item pede para não mesclar; não é bloqueio do fluxo",
+}
+INFRA_CLASSE = {"BL-001": "CONTA_DO_TITULAR", "BL-002": "AMBIENTE_CONTORNADO", "BL-003": "MATEMATICA_ABERTA_OU_EXTERNA",
+                "BL-004": "CONTA_DO_TITULAR", "BL-007": "MATEMATICA_ABERTA_OU_EXTERNA",
+                "BL-008": "MATEMATICA_ABERTA_OU_EXTERNA", "BL-009": "COORDENACAO_ENTRE_SESSOES",
+                "BL-011": "REPOSITORIO_SEM_MATEMATICA", "BL-012": "REPOSITORIO_SEM_MATEMATICA",
+                "BL-013": "REPOSITORIO_SEM_MATEMATICA"}
+MATEMATICA = ("ELO_FINAL_ROOT_ABERTO", "HIPOTESE_NOMEADA", "PARAMETRO_OU_TERMO", "OBRIGACAO_REGISTRO")
+
+
+def classe_operacional(x):
+    t = x["tipo"]
+    if t in MATEMATICA:
+        return "MATEMATICA_ABERTA_OU_EXTERNA"
+    if t.startswith("WORKFLOW_"):
+        return "CI_GITHUB_ACTIONS"
+    if t == "INFRA":
+        return INFRA_CLASSE.get(x["id"], "REPOSITORIO_SEM_MATEMATICA")
+    if t == "PR_ABERTO" and "DO NOT MERGE" in x["falta"].upper():
+        return "INTENCIONAL_NAO_MESCLAR"
+    return "REPOSITORIO_SEM_MATEMATICA" if x.get("destravavel_sem_matematica_nova") else "COORDENACAO_ENTRE_SESSOES"
+
+
 def item(tipo, id_, problema, estado, falta, fonte, destravavel=None, **extra):
     problema = NORMALIZA.get(problema, problema)
     d = {"tipo": tipo, "id": id_, "problema": problema, "estado": estado, "falta": falta, "fonte": fonte}
@@ -137,6 +170,9 @@ def escrever_md(o, caminho):
          f"matemática aberta ou externa: {o['matematica_aberta_ou_externa']})", "",
          "## Por tipo (restantes)", "", "| tipo | quantidade |", "|---|---|"]
     L += [f"| {k} | {v} |" for k, v in o["restantes_por_tipo"].items()]
+    if o.get("restantes_por_classe_operacional"):
+        L += ["", "## Por classe operacional (restantes)", "", "| classe | quantidade | o que é |", "|---|---|---|"]
+        L += [f"| {k} | {v} | {o['classes_operacionais'].get(k, '')} |" for k, v in o["restantes_por_classe_operacional"].items()]
     L += ["", "## Por problema (restantes)", "", "| problema | quantidade |", "|---|---|"]
     L += [f"| {k} | {v} |" for k, v in o["restantes_por_problema"].items()]
     L += ["", "## Destravados nesta rodada", ""]
@@ -298,23 +334,38 @@ def main():
         if w["ultima_conclusao"] in ("startup_failure", "failure", "cancelled", "NUNCA_RODOU") and w["estado"] == "active":
             itens.append(item("WORKFLOW_" + w["ultima_conclusao"].upper(), w["arquivo"], problema_de(w["arquivo"]),
                               "VERIFICATION_REQUIRED", f"{w['execucoes']} execuções; última {w['ultima_data']}",
-                              "registro/bloqueios/API_20261223.json", False))
+                              "registro/bloqueios/" + os.path.basename(a.api), False))
     for pr in api["prs_abertos"]:
         if pr.get("mesclado_nesta_rodada"):
             continue
         itens.append(item("PR_ABERTO", f"{pr['repo']}#{pr['numero']}", "GLOBAL", "VERIFICATION_REQUIRED",
-                          pr["titulo"], "registro/bloqueios/API_20261223.json", pr["repo"] == "M-Core"))
+                          pr["titulo"], "registro/bloqueios/" + os.path.basename(a.api), pr["repo"] == "M-Core"))
     ramos = [l.strip() for l in git("branch", "-r", "--format=%(refname:short)").splitlines()
              if l.strip().startswith("origin/") and l.strip() not in ("origin/main", "origin/HEAD", "origin")]
     a_frente = []
+    contidos_por_conteudo = []
     for r in ramos:
         n = git("rev-list", "--count", f"origin/main..{r}").strip()
         if n and n != "0":
+            # squash: commits fora do main, mas cada versão de arquivo da ponta do ramo já esteve no main (mesmo blob)
+            base = git("merge-base", "origin/main", r).strip()
+            mudados = [f for f in git("diff", "--name-only", f"{base}..{r}").splitlines() if f.strip()]
+            def no_historico(f):
+                blob = git("rev-parse", f"{r}:{f}").strip()
+                if not blob or blob.startswith(f"{r}:"):
+                    return True  # apagado no ramo
+                return any(git("rev-parse", f"{c}:{f}").strip() == blob
+                           for c in git("log", "--format=%H", "-n", "40", "origin/main", "--", f).split())
+            if base and mudados and all(no_historico(f) for f in mudados):
+                contidos_por_conteudo.append(r[7:])
+                continue
             a_frente.append((r[7:], int(n)))
     for r, n in a_frente:
         itens.append(item("RAMO_A_FRENTE_DO_MAIN", r, "GLOBAL", "VERIFICATION_REQUIRED", f"{n} commit(s) fora do main",
                           "git", True))
 
+    for x in itens:
+        x["classe_operacional"] = classe_operacional(x)
     # destravados nesta rodada: itens do main de partida (--antes) que não existem mais
     destravados = []
     if a.antes and os.path.exists(a.antes):
@@ -363,7 +414,8 @@ def main():
                                  "modulos_atk_no_build": len(atk_build), "sem_proveniencia": len(sem_prov),
                                  "fonte_mudou": len(mudou)},
             "ramos_m_core": {"total": len(ramos), "a_frente_do_main": len(a_frente),
-                             "contidos_no_main": len(ramos) - len(a_frente)},
+                             "contidos_no_main": len(ramos) - len(a_frente),
+                             "contidos_por_conteudo_squash": contidos_por_conteudo},
             "prs_fechados_sem_merge_m_core": {"total": len(api["prs_fechados_sem_merge_m_core"]),
                                               "head_no_historico_do_main": sum(1 for p in api["prs_fechados_sem_merge_m_core"]
                                                                                if p["head_no_historico_do_main"])},
@@ -376,6 +428,8 @@ def main():
         "destravados": destravados,
         "itens": itens,
     }
+    out["restantes_por_classe_operacional"] = dict(collections.Counter(x["classe_operacional"] for x in abertos).most_common())
+    out["classes_operacionais"] = CLASSES
     if kern:
         out["kernel_local"] = {k: v for k, v in kern.items() if k != "modulos"}
     json.dump(out, open(a.saida, "w"), ensure_ascii=False, indent=1)

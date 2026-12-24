@@ -1,5 +1,5 @@
 {
-  "gerado_em_utc": "2026-12-24T20:35:00Z",
+  "gerado_em_utc": "2026-12-24T21:20:00Z",
   "servico": "Railway / Shanti Draconis - M-Core / research / mcore-lean-audit",
   "rodadas": [
     {
@@ -22,37 +22,42 @@
       "janela_utc": "2026-12-24T20:18/20:26",
       "recursos": "4 vCPU, 16 GB",
       "resultado": "import conjunto de ATK, ATKExtra, ATKClosureAudit, FINAL_ROOT e 28 órfãos: JUNTOS_OK; ATK.SD001CompleteAudit retirado (environment already contains 'SD001PrecisionGate.Representation._sizeOf_1' from ATK.SD001PrecisionGate)"
+    },
+    {
+      "implantacao": "consolidação (commit 52c294a)",
+      "commit": "52c294a79a68bacd11c4b3bd48bbceec451859c1",
+      "janela_utc": "2026-12-24T21:03/21:07",
+      "recursos": "4 vCPU, 16 GB",
+      "resultado": "ramo consolidado (#305, #306, MW/B2, 4 módulos novos no ATKExtra): lake build dos 4 alvos rc=0 (253 s); #auditoria_atk teoremas=15967 ok=15967 proibidos=0 axiomas_atk=0; nenhum módulo de ATK/ fora dos alvos"
     }
   ],
-  "custo_usd_preco_de_lista": 0.22,
+  "custo_usd_preco_de_lista": 0.23,
   "auditoria_axiomas": {
     "arquivo": "atk-kernel/audits/auditoria_axiomas.tsv",
-    "sha256": "a9a7a8c96dda2a0e91263f860d6e27e5f410ea94137461085b02bfc1e305ce04",
-    "teoremas": 15583,
-    "ok": 15583,
+    "sha256": "244b3cb78e71641026a399959163fc6aa1ce8da33ba6e5d2b6c9f2808f286d3f",
+    "teoremas": 15967,
+    "ok": 15967,
     "proibidos": 0,
-    "axiomas_atk": 0
+    "axiomas_atk": 0,
+    "commit": "52c294a"
   },
   "proveniencia": {
     "arquivo": "atk-kernel/audits/provenance.json",
     "fontes": 906,
-    "fontes_divergentes_do_main_ba72f40": 0,
-    "commit_at_freeze": "2ea42e3d16b45078691eb43e43231d6d05a1fb4a"
+    "raizes_seladas": 3,
+    "commit_at_freeze": "52c294a79a68bacd11c4b3bd48bbceec451859c1"
   },
   "orfaos": {
     "total": 32,
     "compilaram": 29,
-    "no_ATKExtra": 28,
+    "no_ATKExtra": 32,
     "teoremas_auditados": 516,
     "proibidos": 0,
     "arquivo": "atk-kernel/audits/auditoria_orfaos_20261224.tsv",
-    "fora": {
-      "ATK.ClassicalLogOrder": "ATK/ClassicalLogOrder.lean:3:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'",
-      "ATK.ResidualCriticalOrder": "ATK/ResidualCriticalOrder.lean:27:56: error: No goals to be solved",
-      "ATK.UniversalIndeterminacy": "ATK/UniversalIndeterminacy.lean:88:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
-      "ATK.SD001CompleteAudit": "compila sozinho, mas repete declarações de ATK.SD001PrecisionGate (SD001PrecisionGate.Representation._sizeOf_1)"
-    }
+    "fora": {},
+    "nota": "24/12 21:07: os 32 estão nos alvos. ClassicalLogOrder, ResidualCriticalOrder e UniversalIndeterminacy corrigidos no PR #305 (COMPILADO no gate, fonte 4a39c58); SD001CompleteAudit importa os módulos SD001 de mesmo enunciado em vez de repetir as declarações"
   },
   "script": "atk-kernel/audit-full.sh e atk-kernel/audit-orfaos-juntos.sh no ramo bloqueios/auditoria-railway-20261224",
-  "estado_do_servico_apos": "comando de início vazio, 2 vCPU, 4 GB; fonte fixada em bloqueios/auditoria-railway-20261224 @10123aa (antes: main @b154b95)"
+  "estado_do_servico_apos": "comando de início vazio, 2 vCPU, 4 GB; fonte fixada em registro/consolidacao-20261224 @52c294a (antes: main @b154b95)",
+  "custo_nota": "mcore-lean-audit em 24/12 até 21:10 UTC, preço de lista; a rodada de 21:03 pode ainda não estar toda na medição"
 }
