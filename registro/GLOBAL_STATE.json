@@ -1,6 +1,6 @@
 {
  "schema": "mcore.registro.v1",
- "gerado_em": "2026-12-24T09:15:27+00:00",
+ "gerado_em": "2026-12-24T09:34:36+00:00",
  "gerado_por": "atk-kernel/mcnf/registro_unico.py",
  "entradas": {
   "obligations": {
@@ -125,7 +125,6 @@
    "B7",
    "B8",
    "B9",
-   "L2",
    "L3",
    "L4",
    "L5",
@@ -360,11 +359,10 @@
     "coexistente": 0,
     "nada": 100
    },
-   "quantitativo": 33,
+   "quantitativo": 50,
    "residual": [
     "B4",
-    "O4",
-    "L2"
+    "O4"
    ],
    "composicao": {
     "fecha_sem_prova_externa": false,
@@ -660,6 +658,25 @@
      ],
      "fonte_inalterada": false,
      "registro": "atk-kernel/audits/auditoria_axiomas.tsv"
+    },
+    {
+     "teorema": "ATK.BaezDuarteBridge.baezDuarteCriterion",
+     "designado": false,
+     "resultado_kernel": "OK",
+     "axiomas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axiomas_padrao": true,
+     "arquivo": "ATK/BaezDuarteBridge.lean",
+     "sha256_auditado": "2de4f78ef65bb71db3fa74b9258230fa690fd78e4a2b9211c98e4f52fc44c43e",
+     "sha256_atual": "2de4f78ef65bb71db3fa74b9258230fa690fd78e4a2b9211c98e4f52fc44c43e",
+     "fecho_imports": 9,
+     "fecho_alterado_ou_nao_auditado": [],
+     "fonte_inalterada": true,
+     "commit_compilado": "aa74909982e5d273e800b77254d035348ae3950e",
+     "registro": "registro/KERNEL_DELTA.json"
     }
    ],
    "CertValid": false,
@@ -688,7 +705,7 @@
     "V_certificado_exigido": "teorema sem hipóteses `ATK.Conditional.Riemann.BaezDuarteCriterion` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
     "O_objeto": "ATK.Conditional.Riemann.BaezDuarteCriterion",
     "E_evidencias": {
-     "kernel": 2,
+     "kernel": 3,
      "pecas_estabelecidas_por_composicao": 0,
      "pecas_externas": 0
     }
@@ -2444,15 +2461,15 @@
    "papel": "ligacao",
    "enunciado_lean": "ATK.ModeloPNP.modeloPNP",
    "referencia": "classe NP, SAT e reduções de Karp sobre máquinas de Turing (a Mathlib tem TM2ComputableInPolyTime)",
-   "estado": "VERIFICATION_REQUIRED",
+   "estado": "VERIFIED",
    "vetor": {
-    "verdadeiro": 50,
+    "verdadeiro": 100,
     "falso": 0,
     "coexistente": 0,
-    "nada": 50
+    "nada": 0
    },
    "estado_declarado_original": "CLOSED",
-   "verificado_pelo_kernel": false,
+   "verificado_pelo_kernel": true,
    "evidencia_kernel": [
     {
      "teorema": "ATK.ModeloPNP.fielL2",
@@ -2505,21 +2522,53 @@
      ],
      "fonte_inalterada": false,
      "registro": "atk-kernel/audits/auditoria_axiomas.tsv"
+    },
+    {
+     "teorema": "ATK.ModeloPNP.fielL2",
+     "designado": true,
+     "resultado_kernel": "OK",
+     "axiomas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axiomas_padrao": true,
+     "arquivo": "ATK/ModeloPNP.lean",
+     "sha256_auditado": "23c788d8e338474cb11ae139d1f76f627361bb7535c5e20f4a028130150f1cbb",
+     "sha256_atual": "23c788d8e338474cb11ae139d1f76f627361bb7535c5e20f4a028130150f1cbb",
+     "fecho_imports": 37,
+     "fecho_alterado_ou_nao_auditado": [],
+     "fonte_inalterada": true,
+     "commit_compilado": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
+     "registro": "registro/KERNEL_DELTA.json"
+    },
+    {
+     "teorema": "ATK.ModeloPNP.fiel",
+     "designado": false,
+     "resultado_kernel": "OK",
+     "axiomas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axiomas_padrao": true,
+     "arquivo": "ATK/ModeloPNP.lean",
+     "sha256_auditado": "23c788d8e338474cb11ae139d1f76f627361bb7535c5e20f4a028130150f1cbb",
+     "sha256_atual": "23c788d8e338474cb11ae139d1f76f627361bb7535c5e20f4a028130150f1cbb",
+     "fecho_imports": 37,
+     "fecho_alterado_ou_nao_auditado": [],
+     "fonte_inalterada": true,
+     "commit_compilado": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
+     "registro": "registro/KERNEL_DELTA.json"
     }
    ],
-   "CertValid": false,
+   "CertValid": true,
    "falta_parametrizada": {
     "C_contexto": {
      "linha": "PNP",
      "modelo": "ATK.ModeloPNP.modeloPNP"
     },
-    "P_parametros": [
-     "SATLowerBoundCertificate",
-     "UniversalSATFailure",
-     "ATK.LigacaoPNP.PneNP",
-     "ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
-     "ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP"
-    ],
+    "P_parametros": [],
     "D_dependencias": [
      "B4",
      "O4"
@@ -2531,7 +2580,7 @@
     "V_certificado_exigido": "teorema sem hipóteses `ATK.ModeloPNP.modeloPNP` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
     "O_objeto": "ATK.ModeloPNP.modeloPNP",
     "E_evidencias": {
-     "kernel": 2,
+     "kernel": 4,
      "pecas_estabelecidas_por_composicao": 0,
      "pecas_externas": 0
     }
@@ -2957,6 +3006,25 @@
      "fecho_alterado_ou_nao_auditado": [],
      "fonte_inalterada": true,
      "registro": "atk-kernel/audits/auditoria_axiomas.tsv"
+    },
+    {
+     "teorema": "ATK.MordellWeilGeral.mordellWeil",
+     "designado": true,
+     "resultado_kernel": "OK",
+     "axiomas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axiomas_padrao": true,
+     "arquivo": "ATK/RecoveredComposition.lean",
+     "sha256_auditado": "3b85a007b790f0b5f146e62254c0af2b7cb88eb675d9a551c30ca83e70e07010",
+     "sha256_atual": "3b85a007b790f0b5f146e62254c0af2b7cb88eb675d9a551c30ca83e70e07010",
+     "fecho_imports": 59,
+     "fecho_alterado_ou_nao_auditado": [],
+     "fonte_inalterada": true,
+     "commit_compilado": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
+     "registro": "registro/KERNEL_DELTA.json"
     }
    ],
    "CertValid": true,
@@ -2980,7 +3048,7 @@
     "V_certificado_exigido": "teorema sem hipóteses `ATK.LigacaoBSD.MordellWeil` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
     "O_objeto": "ATK.LigacaoBSD.MordellWeil",
     "E_evidencias": {
-     "kernel": 1,
+     "kernel": 2,
      "pecas_estabelecidas_por_composicao": 0,
      "pecas_externas": 0
     }
@@ -3005,9 +3073,9 @@
    "PARAMETER_UNRESOLVED": 2,
    "WITNESS_REQUIRED": 0,
    "PROOF_REQUIRED": 8,
-   "VERIFICATION_REQUIRED": 5,
+   "VERIFICATION_REQUIRED": 4,
    "REFUTED": 0,
-   "VERIFIED": 2,
+   "VERIFIED": 3,
    "CLOSED_MATH": 0
   },
   "False_estabelecido_pela_composicao": false

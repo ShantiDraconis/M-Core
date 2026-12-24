@@ -7,7 +7,10 @@ registro/KERNEL_DELTA.json, sem apagar nada que já esteja lá. Rodar após cada
 - COMPILADO = compilou e o kernel aceitou o arquivo; não é VERIFIED (isso exige a prova designada com axiomas
   padrão e o fecho de imports, como no registro único); BLOQUEADO e NAO_EXECUTADO não são falhas do módulo.
 
-uso (da raiz do repositório): python3 -I atk-kernel/gate/registrar_delta.py LOG [--commit SHA]
+- arquivo que não existe mais na árvore vira ARQUIVO_REMOVIDO (ultimo_resultado guarda o estado anterior;
+  substituido_por aponta o módulo de mesmo nome que o kernel aceitou, quando há um só).
+
+uso (da raiz do repositório): python3 -I atk-kernel/gate/registrar_delta.py [LOG] [--commit SHA]
 """
 import argparse
 import json
@@ -16,7 +19,7 @@ import time
 
 REAIS = ("COMPILADO", "FALHOU", "BLOQUEADO_POR_DEPENDENCIA", "NAO_EXECUTADO_TETO_LOTE")
 ap = argparse.ArgumentParser()
-ap.add_argument("log")
+ap.add_argument("log", nargs="?", default="", help="sem LOG: só reavalia o que já está gravado")
 ap.add_argument("--commit", default="desconhecido")
 ap.add_argument("--saida", default="registro/KERNEL_DELTA.json")
 a = ap.parse_args()
@@ -26,7 +29,7 @@ reg = json.load(open(a.saida, encoding="utf-8")) if os.path.exists(a.saida) else
     "regra": "COMPILADO não é VERIFIED; só o kernel move um estado; nenhuma linha é apagada",
     "modulos": {}, "lotes": [], "paradas": []}
 novos = 0
-for linha in open(a.log, encoding="utf-8", errors="replace"):
+for linha in (open(a.log, encoding="utf-8", errors="replace") if a.log else []):
     for tipo in ("DELTA_RESULT ", "DELTA_LOTE_RESULT ", "DELTA_PARADO "):
         k = linha.find(tipo)
         if k < 0:
@@ -50,6 +53,21 @@ for linha in open(a.log, encoding="utf-8", errors="replace"):
                 reg["lotes"].append(d)
         elif d not in reg["paradas"]:
             reg["paradas"].append(d)
+# arquivo que saiu da árvore: o resultado fica no histórico, mas não é mais algo a corrigir
+nomes_por_cauda = {}
+for n in reg["modulos"]:
+    nomes_por_cauda.setdefault(n.rsplit(".", 1)[-1], []).append(n)
+for n, m in reg["modulos"].items():
+    arq = m.get("arquivo", "")
+    if not arq or os.path.exists(arq):
+        continue
+    if m.get("estado") != "ARQUIVO_REMOVIDO":
+        m["ultimo_resultado"] = m.get("estado")
+        m["estado"] = "ARQUIVO_REMOVIDO"
+    subs = [x for x in nomes_por_cauda[n.rsplit(".", 1)[-1]] if x != n
+            and reg["modulos"][x].get("estado") == "COMPILADO" and os.path.exists(reg["modulos"][x].get("arquivo", ""))]
+    if len(subs) == 1:
+        m["substituido_por"] = subs[0]
 cont = {}
 for m in reg["modulos"].values():
     cont[m["estado"]] = cont.get(m["estado"], 0) + 1

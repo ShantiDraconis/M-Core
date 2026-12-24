@@ -26,6 +26,10 @@ import subprocess
 ap = argparse.ArgumentParser()
 ap.add_argument("--evidencia")
 ap.add_argument("--compilado-em", action="append", default=[], help="COMMIT=ModA,ModB (repetível)")
+ap.add_argument("--registro", help="../registro/KERNEL_DELTA.json: tira os COMPILADO cujo commit_fonte tem o mesmo "
+                "arquivo, fecho de imports e pins que a árvore atual (não recompila o que o kernel já aceitou)")
+ap.add_argument("--fecho", action="store_true", help="inclui módulos com fonte auditada cujo fecho de imports ATK "
+                "mudou desde o selo (o resultado antigo valia para dependências que já não existem)")
 args = ap.parse_args()
 prov = json.load(open("audits/provenance.json", encoding="utf-8"))["files"]
 externos = set(re.findall(r"^import\s+(\S+)", open("ATKExterno.lean", encoding="utf-8").read(), re.M))
@@ -57,6 +61,20 @@ def fecho_atk(m):
 
 
 atual = blobs("HEAD")
+por_fecho = []
+if args.fecho:
+    def _sha(a):
+        return hashlib.sha256(open(a, "rb").read()).hexdigest() if os.path.exists(a) else ""
+    for raiz, _, arqs in os.walk("ATK"):
+        for a in arqs:
+            f = os.path.join(raiz, a)
+            mod = f[:-5].replace("/", ".")
+            if not a.endswith(".lean") or mod in delta or mod in externos:
+                continue
+            fe = ["ATK/" + x[4:].replace(".", "/") + ".lean" for x in fecho_atk(mod)]
+            if any(prov.get(g) != _sha(g) for g in fe):
+                delta.append(mod)
+                por_fecho.append(mod)
 PINS = ("lean-toolchain", "lake-manifest.json", "lakefile.toml")
 compilados, origens = [], []
 
@@ -67,7 +85,9 @@ def pin(commit, p):
     if p == "lakefile.toml":
         t = "\n".join(l for l in t.splitlines() if l.strip() and not l.lstrip().startswith("#"))
         # raízes extras só com nome (ATKExtra, ATKExterno, ATKClosureAudit...) acrescentam alvos e não mudam opções
-        t = re.sub(r'\[\[lean_lib\]\]\s*name\s*=\s*"(?!ATK")[^"\n]+"\s*(?=\[\[|\Z)', "", t)
+        # e também as de outra biblioteca com srcDir/roots próprios (ex.: FINAL_ROOT): opções de um [[lean_lib]]
+        # valem só para ela, então não mudam como o ATK compila
+        t = re.sub(r'\[\[lean_lib\]\]\s*name\s*=\s*"(?!ATK")[^"\n]+"(?:\s*(?!\[\[)[^\n]*)*?\s*(?=\[\[|\Z)', "", t)
     return t.strip()
 
 
@@ -99,6 +119,17 @@ if args.evidencia:
 for item in args.compilado_em:
     commit, _, mods = item.partition("=")
     tirar(commit, mods.split(","), "build com sucesso no Railway")
+if args.registro:
+    grupos = {}
+    for m, r in json.load(open(args.registro, encoding="utf-8"))["modulos"].items():
+        c = r.get("commit_fonte", "")
+        if r.get("estado") == "COMPILADO" and re.fullmatch(r"[0-9a-f]{40}", c):
+            grupos.setdefault(c, []).append(m)
+    for c, mods in sorted(grupos.items()):
+        if subprocess.run(["git", "cat-file", "-e", c + "^{commit}"], capture_output=True).returncode:
+            print(f"{c[:12]}: commit ausente do clone; evidência ignorada")
+            continue
+        tirar(c, mods, "KERNEL_DELTA")
 origem = "; ".join(origens)
 cab = f"# {len(delta)} módulos sem auditoria gravada nem build válido no Railway" + (f"; evidência: {origem}" if origem else "")
 open("gate/delta_modules.txt", "w").write(cab + "\n" + "\n".join(sorted(delta)) + "\n")
@@ -106,4 +137,5 @@ if compilados:
     open("gate/delta_compilado_railway.txt", "w").write(
         f"# {len(compilados)} módulos já compilados no Railway com a fonte atual ({origem}); falta só o #print axioms\n"
         + "\n".join(sorted(compilados)) + "\n")
-print(f"{len(delta)} módulos a compilar; {len(compilados)} já compilados no Railway (fora do build)")
+print(f"{len(delta)} módulos a compilar ({len(set(por_fecho) & set(delta))} só por fecho de imports alterado); "
+      f"{len(compilados)} já compilados no Railway (fora do build)")

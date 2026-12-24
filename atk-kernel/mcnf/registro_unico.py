@@ -8,6 +8,8 @@ Junta, num só lugar e sem apagar a origem, os estados que hoje vivem em registr
   audits/status_calculado.json    leitura do auditor (22/10)
   audits/auditoria_axiomas.tsv    resultado de kernel JÁ EXISTENTE por teorema (não recompila)
   audits/provenance.json          sha256 de cada fonte auditada (o resultado só vale se a fonte não mudou)
+  ../registro/KERNEL_DELTA.json   resultado do gate por módulo, com #print axioms; vale se arquivo, fecho e pins
+                                  no commit compilado são idênticos aos de hoje
   execução da composição          rotas internas, premissas abertas e falsos fechamentos (composicao.py)
   índice público (opcional)       Obligations/certification/*.json de -m-core-mathematical-core
 
@@ -139,6 +141,73 @@ def evidencia_kernel(nomes, tsv, prov, designado=""):
     return ev
 
 
+_ARVORES = {}
+
+
+def _arvore(commit):
+    """blobs de atk-kernel/ em `commit` (caminho relativo a atk-kernel/ -> sha1 do blob)."""
+    if commit not in _ARVORES:
+        r = subprocess.run(["git", "-C", REPO, "ls-tree", "-r", commit, "--", "atk-kernel"],
+                           capture_output=True, text=True)
+        _ARVORES[commit] = {l.split("\t")[1][len("atk-kernel/"):]: l.split()[2]
+                            for l in r.stdout.splitlines()} if r.returncode == 0 else None
+    return _ARVORES[commit]
+
+
+def _pin_lakefile(texto):
+    t = "\n".join(l for l in texto.splitlines() if l.strip() and not l.lstrip().startswith("#"))
+    # bibliotecas que não são o ATK só acrescentam alvos (mesma regra de gate/gerar_delta.py)
+    return re.sub(r'\[\[lean_lib\]\]\s*name\s*=\s*"(?!ATK")[^"\n]+"(?:\s*(?!\[\[)[^\n]*)*?\s*(?=\[\[|\Z)', "",
+                  t).strip()
+
+
+def _pins_iguais(commit):
+    for p in ("lean-toolchain", "lake-manifest.json", "lakefile.toml"):
+        r = subprocess.run(["git", "-C", REPO, "show", f"{commit}:atk-kernel/{p}"], capture_output=True, text=True)
+        atual = open(os.path.join(RAIZ, p), encoding="utf-8").read()
+        if r.returncode or (_pin_lakefile(r.stdout) != _pin_lakefile(atual) if p == "lakefile.toml"
+                            else r.stdout != atual):
+            return False
+    return True
+
+
+def evidencia_delta(nomes, designado=""):
+    """Resultado do kernel gravado pelo gate (registro/KERNEL_DELTA.json, com #print axioms por declaração).
+    Vale só se, no commit em que o módulo compilou, o arquivo, todo o fecho de imports ATK e os pins são
+    idênticos aos de hoje: o kernel aceitou exatamente esta fonte com estas dependências."""
+    caminho = os.path.join(REPO, "registro", "KERNEL_DELTA.json")
+    if not os.path.exists(caminho):
+        return []
+    mods = json.load(open(caminho, encoding="utf-8"))["modulos"]
+    ev = []
+    for n in nomes:
+        for m, r in sorted(mods.items()):
+            if n not in r.get("axiomas", {}) or r.get("estado") != "COMPILADO":
+                continue
+            arq = m.replace(".", "/") + ".lean"
+            c = r.get("commit_fonte", "")
+            antes = _arvore(c) if re.fullmatch(r"[0-9a-f]{40}", c) else None
+            fecho = fecho_imports(arq)
+            if antes is None:
+                mudados = ["commit_fonte_ausente"]
+            else:
+                mudados = [f for f in fecho if not os.path.exists(os.path.join(RAIZ, f))
+                           or antes.get(f) != blob(os.path.join(RAIZ, f))]
+                if not _pins_iguais(c):
+                    mudados.append("pins")
+            ax = r["axiomas"][n]
+            ev.append({"teorema": n, "designado": n == designado,
+                       "resultado_kernel": "OK" if r.get("compilou") and r.get("auditoria_ok") else "FALHOU",
+                       "axiomas": ax, "axiomas_padrao": set(ax) <= PADRAO, "arquivo": arq,
+                       "sha256_auditado": r.get("sha256", "nao_registrado"),
+                       "sha256_atual": sha256(os.path.join(RAIZ, arq)) if os.path.exists(os.path.join(RAIZ, arq))
+                       else "nao_localizado",
+                       "fecho_imports": len(fecho), "fecho_alterado_ou_nao_auditado": mudados[:10],
+                       "fonte_inalterada": not mudados, "commit_compilado": c,
+                       "registro": "registro/KERNEL_DELTA.json"})
+    return ev
+
+
 def git(repo, *a):
     r = subprocess.run(["git", "-C", repo, *a], capture_output=True, text=True)
     return r.stdout.strip() if r.returncode == 0 else ""
@@ -265,7 +334,9 @@ def main():
         linha = linha_de.get(oid, o.get("problem", ""))
         nomes = [o[k] for k in ("proof_theorem", "fidelity_theorem") if o.get(k)]
         nomes += re.findall(r"\bATK(?:\.[\w']+)+", o.get("proof", ""))
-        ev = evidencia_kernel(list(dict.fromkeys(nomes)), tsv, prov, o.get("proof_theorem", o.get("fidelity_theorem", "")))
+        des = o.get("proof_theorem", o.get("fidelity_theorem", ""))
+        ev = evidencia_kernel(list(dict.fromkeys(nomes)), tsv, prov, des)
+        ev += evidencia_delta(list(dict.fromkeys(nomes)), des)
         decl = DECLARADO.get(o["status"], "VERIFICATION_REQUIRED")
         # só a prova designada (proof_theorem; nas ligações, fidelity_theorem se não houver) certifica;
         # os demais teoremas ficam como evidência auxiliar
