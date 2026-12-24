@@ -1,10 +1,10 @@
-# Bloqueios da pesquisa — quantitativo (2026-12-23)
+# Bloqueios da pesquisa — quantitativo (2026-12-24)
 
-Base: main `ba72f40eae`. Gerado por `scripts/bloqueios_varredura.py`; dados completos em `BLOQUEIOS_20261224.json`.
+Base: main `f193e22d96`. Gerado por `scripts/bloqueios_varredura.py`; dados completos em `BLOQUEIOS_20261224.json`.
 
 - **Total de bloqueios:** 757
-- **Destravados nesta rodada:** 415
-- **Restantes:** 343 (destraváveis sem matemática nova: 12; matemática aberta ou externa: 257)
+- **Destravados nesta rodada:** 434
+- **Restantes:** 324 (destraváveis sem matemática nova: 1; matemática aberta ou externa: 252)
 
 ## Por tipo (restantes)
 
@@ -14,37 +14,53 @@ Base: main `ba72f40eae`. Gerado por `scripts/bloqueios_varredura.py`; dados comp
 | ELO_FINAL_ROOT_ABERTO | 30 |
 | WORKFLOW_STARTUP_FAILURE | 27 |
 | WORKFLOW_FAILURE | 25 |
-| OBRIGACAO_REGISTRO | 23 |
+| OBRIGACAO_REGISTRO | 18 |
 | HIPOTESE_NOMEADA | 12 |
-| INFRA | 12 |
+| INFRA | 9 |
 | WORKFLOW_NUNCA_RODOU | 5 |
-| MODULO_FORA_DO_BUILD | 4 |
-| EVIDENCIA_KERNEL_DESATUALIZADA | 4 |
 | PR_ABERTO | 3 |
-| REGISTRO_DIVERGENTE | 2 |
 | WORKFLOW_CANCELLED | 2 |
-| NULO_EM_REGISTRO | 1 |
 | RAMO_A_FRENTE_DO_MAIN | 1 |
+
+## Por classe operacional (restantes)
+
+| classe | quantidade | o que é |
+|---|---|---|
+| MATEMATICA_ABERTA_OU_EXTERNA | 255 | exige matemática nova ou formalização que não está na Mathlib; vai ao motor de formalização |
+| CI_GITHUB_ACTIONS | 59 | workflow do GitHub Actions; com BL-001 (startup_failure em todo workflow) nenhum job roda; a compilação e a auditoria seguem no Railway (atk-kernel-gate, mcore-lean-audit) |
+| REPOSITORIO_SEM_MATEMATICA | 3 | arquivos, registro ou build do próprio repositório; destravável sem matemática nova |
+| INTENCIONAL_NAO_MESCLAR | 3 | o próprio item pede para não mesclar; não é bloqueio do fluxo |
+| CONTA_DO_TITULAR | 2 | só o dono da conta destrava (GitHub Actions, credenciais, tokens) |
+| AMBIENTE_CONTORNADO | 1 | limite do ambiente das sessões, contornado pelo Railway |
+| COORDENACAO_ENTRE_SESSOES | 1 | recurso compartilhado entre sessões; não trava o kernel |
 
 ## Por problema (restantes)
 
 | problema | quantidade |
 |---|---|
-| GLOBAL | 84 |
-| RH | 45 |
-| BSD | 41 |
+| GLOBAL | 74 |
+| RH | 41 |
 | YM | 40 |
+| BSD | 40 |
 | Hodge | 34 |
-| NS | 32 |
-| PNP | 31 |
+| NS | 31 |
+| PNP | 30 |
 | Poincare | 28 |
-| Beal | 8 |
+| Beal | 6 |
 
 ## Destravados nesta rodada
 
+- OBRIGACAO_REGISTRO: `B1`
+- OBRIGACAO_REGISTRO: `B2`
+- REGISTRO_DIVERGENTE: `GLOBAL_STATE/B2`
+- OBRIGACAO_REGISTRO: `B3`
+- OBRIGACAO_REGISTRO: `B4`
 - OBRIGACAO_REGISTRO: `L2`
+- OBRIGACAO_REGISTRO: `B9`
 - OBRIGACAO_REGISTRO: `MW`
+- REGISTRO_DIVERGENTE: `GLOBAL_STATE/MW`
 - MODULO_FORA_DO_BUILD: `atk-kernel/ATK/BealParityResidual.lean`
+- MODULO_FORA_DO_BUILD: `atk-kernel/ATK/ClassicalLogOrder.lean`
 - MODULO_FORA_DO_BUILD: `atk-kernel/ATK/CoexistenciaResidual.lean`
 - MODULO_FORA_DO_BUILD: `atk-kernel/ATK/ConcreteDissipationChain.lean`
 - MODULO_FORA_DO_BUILD: `atk-kernel/ATK/ConcreteSolutionEvidence.lean`
@@ -65,11 +81,14 @@ Base: main `ba72f40eae`. Gerado por `scripts/bloqueios_varredura.py`; dados comp
 - MODULO_FORA_DO_BUILD: `atk-kernel/ATK/IndependentLossProducer.lean`
 - MODULO_FORA_DO_BUILD: `atk-kernel/ATK/InhabitationFrontier.lean`
 - MODULO_FORA_DO_BUILD: `atk-kernel/ATK/ReciprocalFrontier.lean`
+- MODULO_FORA_DO_BUILD: `atk-kernel/ATK/ResidualCriticalOrder.lean`
 - MODULO_FORA_DO_BUILD: `atk-kernel/ATK/ResidualFiniteClosure.lean`
 - MODULO_FORA_DO_BUILD: `atk-kernel/ATK/ResidualIntervalClosure.lean`
 - MODULO_FORA_DO_BUILD: `atk-kernel/ATK/ResidualOperations.lean`
 - MODULO_FORA_DO_BUILD: `atk-kernel/ATK/RouteExclusion.lean`
+- MODULO_FORA_DO_BUILD: `atk-kernel/ATK/SD001CompleteAudit.lean`
 - MODULO_FORA_DO_BUILD: `atk-kernel/ATK/UnifiedResidualDynamics.lean`
+- MODULO_FORA_DO_BUILD: `atk-kernel/ATK/UniversalIndeterminacy.lean`
 - MODULO_FORA_DO_BUILD: `atk-kernel/ATK/UniversalNonCircularity.lean`
 - MODULO_FORA_DO_BUILD: `atk-kernel/ATK/UniversalResidualIdentity.lean`
 - EVIDENCIA_KERNEL_DESATUALIZADA: `atk-kernel/ATK/ATKITeste.lean`
@@ -442,6 +461,10 @@ Base: main `ba72f40eae`. Gerado por `scripts/bloqueios_varredura.py`; dados comp
 - EVIDENCIA_KERNEL_DESATUALIZADA: `atk-kernel/ATK/ZeroInfinityDuality.lean`
 - EVIDENCIA_KERNEL_DESATUALIZADA: `atk-kernel/ATK/ZerosTruncados.lean`
 - EVIDENCIA_KERNEL_DESATUALIZADA: `atk-kernel/ATK/ZetaTruncada.lean`
+- EVIDENCIA_KERNEL_DESATUALIZADA: `atk-kernel/ATKClosureAudit.lean`
+- EVIDENCIA_KERNEL_DESATUALIZADA: `atk-kernel/ATKExterno.lean`
+- EVIDENCIA_KERNEL_DESATUALIZADA: `atk-kernel/ATKExtra.lean`
+- EVIDENCIA_KERNEL_DESATUALIZADA: `atk-kernel/FINAL_ROOT/FINAL_ROOT.lean`
 - EVIDENCIA_KERNEL_DESATUALIZADA: `atk-kernel/ATK.lean`
 - EVIDENCIA_KERNEL_DESATUALIZADA: `atk-kernel/ATK/BSD.lean`
 - EVIDENCIA_KERNEL_DESATUALIZADA: `atk-kernel/ATK/BaezDuarteBridge.lean`
@@ -457,6 +480,10 @@ Base: main `ba72f40eae`. Gerado por `scripts/bloqueios_varredura.py`; dados comp
 - DELTA_KERNEL_PENDENTE: `ATK.CookLevinPrograma`
 - DELTA_KERNEL_PENDENTE: `ATK.CookLevinVerificador`
 - DELTA_KERNEL_PENDENTE: `ATK.CookLevinFinal`
+- INFRA: `BL-005`
+- INFRA: `BL-006`
+- INFRA: `BL-010`
+- RAMO_A_FRENTE_DO_MAIN: `shanti/hipoteses-classes-20261223`
 
 ## Matemática aberta (elos do FINAL_ROOT)
 
@@ -512,9 +539,9 @@ Base: main `ba72f40eae`. Gerado por `scripts/bloqueios_varredura.py`; dados comp
 
 ## Contexto
 
-- Lean: 3047 arquivos; no build 931; sorry/admit/axiom/native_decide no build: 0.
-- Evidência de kernel: TSV com 15583 teoremas, proveniência do commit `2ea42e3d16`; 4 módulos do build sem proveniência e 0 com fonte mudada.
-- Ramos do M-Core: 577 (576 contidos no main).
+- Lean: 3048 arquivos; no build 935; sorry/admit/axiom/native_decide no build: 0.
+- Evidência de kernel: TSV com 15967 teoremas, proveniência do commit `52c294a79a`; 0 módulos do build sem proveniência e 0 com fonte mudada.
+- Ramos do M-Core: 579 (578 contidos no main).
 - PRs fechados sem merge: 26, todos com head no histórico do main.
 - Workflows do M-Core: {'startup_failure': 27, 'success': 49, 'failure': 25, 'NUNCA_RODOU': 5, 'cancelled': 2}.
 - Lean legado fora do build (conteúdo distinto), por diretório: Contaminated/NotImported: {'sorry': 1, 'axiom': 4}; MCore/V22: {'native_decide': 13}; atk-kernel/gate: {'sorry': 1}; audit/testes_portao: {'axiom': 2, 'sorry': 1, 'native_decide': 1}; kernelaudit/outros: {'axiom': 169, 'sorry': 80, 'admit': 1}; lean/MCore: {'axiom': 8}; recuperado/externos: {'axiom': 15}.

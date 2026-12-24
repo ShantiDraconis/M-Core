@@ -1,12 +1,12 @@
 {
  "schema": "mcore.registro.v1/bloqueios-quantitativo",
- "data": "2026-12-23",
- "base_main": "ba72f40eae427fbfc15cdcd97ff94ba81e05fba4",
+ "data": "2026-12-24",
+ "base_main": "f193e22d969d06fd590e87c520832e871851fda5",
  "regra": "um bloqueio impede um estado de subir ou impede o kernel de julgar; repetidos contam uma vez pelo id canônico; nada é inventado",
  "total_bloqueios": 757,
  "total_bloqueios_nota": "contagem sobre o main de partida (--antes); restantes = após esta rodada",
- "destravados_nesta_rodada": 415,
- "restantes": 343,
+ "destravados_nesta_rodada": 434,
+ "restantes": 324,
  "por_tipo": {
   "EVIDENCIA_KERNEL_DESATUALIZADA": 386,
   "PARAMETRO_OU_TERMO": 192,
@@ -44,53 +44,52 @@
   "VERIFIED_EXTERNAL": 1
  },
  "destravados_por_tipo": {
-  "EVIDENCIA_KERNEL_DESATUALIZADA": 382,
-  "MODULO_FORA_DO_BUILD": 28,
+  "EVIDENCIA_KERNEL_DESATUALIZADA": 386,
+  "MODULO_FORA_DO_BUILD": 32,
+  "OBRIGACAO_REGISTRO": 7,
   "DELTA_KERNEL_PENDENTE": 3,
-  "OBRIGACAO_REGISTRO": 2
+  "INFRA": 3,
+  "REGISTRO_DIVERGENTE": 2,
+  "RAMO_A_FRENTE_DO_MAIN": 1
  },
  "restantes_por_tipo": {
   "PARAMETRO_OU_TERMO": 192,
   "ELO_FINAL_ROOT_ABERTO": 30,
   "WORKFLOW_STARTUP_FAILURE": 27,
   "WORKFLOW_FAILURE": 25,
-  "OBRIGACAO_REGISTRO": 23,
+  "OBRIGACAO_REGISTRO": 18,
   "HIPOTESE_NOMEADA": 12,
-  "INFRA": 12,
+  "INFRA": 9,
   "WORKFLOW_NUNCA_RODOU": 5,
-  "MODULO_FORA_DO_BUILD": 4,
-  "EVIDENCIA_KERNEL_DESATUALIZADA": 4,
   "PR_ABERTO": 3,
-  "REGISTRO_DIVERGENTE": 2,
   "WORKFLOW_CANCELLED": 2,
-  "NULO_EM_REGISTRO": 1,
   "RAMO_A_FRENTE_DO_MAIN": 1
  },
  "restantes_por_problema": {
-  "GLOBAL": 84,
-  "RH": 45,
-  "BSD": 41,
+  "GLOBAL": 74,
+  "RH": 41,
   "YM": 40,
+  "BSD": 40,
   "Hodge": 34,
-  "NS": 32,
-  "PNP": 31,
+  "NS": 31,
+  "PNP": 30,
   "Poincare": 28,
-  "Beal": 8
+  "Beal": 6
  },
- "destravavel_sem_matematica_nova": 12,
- "matematica_aberta_ou_externa": 257,
+ "destravavel_sem_matematica_nova": 1,
+ "matematica_aberta_ou_externa": 252,
  "contexto": {
-  "arquivos_lean": 3047,
+  "arquivos_lean": 3048,
   "no_build": {
    "ATK": 475,
-   "ATKExtra": 737,
+   "ATKExtra": 741,
    "FINAL_ROOT": 338,
    "ATKClosureAudit": 249,
    "ATKExterno": 262,
    "MCore": 24,
    "SDPiEvidence": 1
   },
-  "no_build_uniao": 931,
+  "no_build_uniao": 935,
   "no_build_sorry_admit_axiom_native_decide": 0,
   "hipoteses_de_secao_no_build": {
    "ocorrencias": 36,
@@ -125,16 +124,19 @@
    }
   },
   "evidencia_kernel": {
-   "auditoria_axiomas_tsv_teoremas": 15583,
-   "provenance_commit": "2ea42e3d16b45078691eb43e43231d6d05a1fb4a",
-   "modulos_atk_no_build": 906,
-   "sem_proveniencia": 4,
+   "auditoria_axiomas_tsv_teoremas": 15967,
+   "provenance_commit": "52c294a79a68bacd11c4b3bd48bbceec451859c1",
+   "modulos_atk_no_build": 909,
+   "sem_proveniencia": 0,
    "fonte_mudou": 0
   },
   "ramos_m_core": {
-   "total": 577,
+   "total": 579,
    "a_frente_do_main": 1,
-   "contidos_no_main": 576
+   "contidos_no_main": 578,
+   "contidos_por_conteudo_squash": [
+    "shanti/hipoteses-classes-20261223"
+   ]
   },
   "prs_fechados_sem_merge_m_core": {
    "total": 26,
@@ -361,10 +363,70 @@
  "destravados": [
   {
    "tipo": "OBRIGACAO_REGISTRO",
+   "id": "B1",
+   "problema": "RH",
+   "estado": "VERIFICATION_REQUIRED",
+   "falta": "ATK.Conditional.Riemann.BaezDuarteCriterion",
+   "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
+   "destravavel_sem_matematica_nova": false,
+   "destravado": true
+  },
+  {
+   "tipo": "OBRIGACAO_REGISTRO",
+   "id": "B2",
+   "problema": "Beal",
+   "estado": "PROOF_REQUIRED",
+   "falta": "FermatLastTheorem",
+   "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
+   "destravavel_sem_matematica_nova": false,
+   "destravado": true
+  },
+  {
+   "tipo": "REGISTRO_DIVERGENTE",
+   "id": "GLOBAL_STATE/B2",
+   "problema": "Beal",
+   "estado": "PROOF_REQUIRED",
+   "falta": "FINAL_ROOT.auditoria diz VERIFIED_EXTERNAL (provado em Lean fora do atk-kernel: atk-fermat/AtkFermat/Beal.lean (ATK.Fermat.fermat, anthropics/fermats-last-theorem 6e837e7, Mathlib v4.33.0); outra Mathlib, sem build registrado; Beal ⟺ resíduo incondicional lá é ATK.Fermat.beal_iff_residual_incondicional); GLOBAL_STATE ainda deriva da evidência de kernel antiga",
+   "fonte": "registro/GLOBAL_STATE.json",
+   "destravavel_sem_matematica_nova": true,
+   "destravado": true
+  },
+  {
+   "tipo": "OBRIGACAO_REGISTRO",
+   "id": "B3",
+   "problema": "NS",
+   "estado": "VERIFICATION_REQUIRED",
+   "falta": "ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS",
+   "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
+   "destravavel_sem_matematica_nova": false,
+   "destravado": true
+  },
+  {
+   "tipo": "OBRIGACAO_REGISTRO",
+   "id": "B4",
+   "problema": "PNP",
+   "estado": "VERIFICATION_REQUIRED",
+   "falta": "ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+   "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
+   "destravavel_sem_matematica_nova": false,
+   "destravado": true
+  },
+  {
+   "tipo": "OBRIGACAO_REGISTRO",
    "id": "L2",
    "problema": "PNP",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "ATK.ModeloPNP.modeloPNP",
+   "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
+   "destravavel_sem_matematica_nova": false,
+   "destravado": true
+  },
+  {
+   "tipo": "OBRIGACAO_REGISTRO",
+   "id": "B9",
+   "problema": "RH",
+   "estado": "VERIFICATION_REQUIRED",
+   "falta": "ATK.BohrLandau.TeoremaBohrLandau",
    "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
    "destravavel_sem_matematica_nova": false,
    "destravado": true
@@ -380,8 +442,28 @@
    "destravado": true
   },
   {
+   "tipo": "REGISTRO_DIVERGENTE",
+   "id": "GLOBAL_STATE/MW",
+   "problema": "BSD",
+   "estado": "PROOF_REQUIRED",
+   "falta": "FINAL_ROOT.auditoria diz CLOSED_MATH (PROVADA: ATK.MordellWeilGeral.mordellWeil); GLOBAL_STATE ainda deriva da evidência de kernel antiga",
+   "fonte": "registro/GLOBAL_STATE.json",
+   "destravavel_sem_matematica_nova": true,
+   "destravado": true
+  },
+  {
    "tipo": "MODULO_FORA_DO_BUILD",
    "id": "atk-kernel/ATK/BealParityResidual.lean",
+   "problema": "RH",
+   "estado": "VERIFICATION_REQUIRED",
+   "falta": "nenhum alvo do Lake (ATK, ATKExtra, FINAL_ROOT, ATKClosureAudit, ATKExterno) importa este módulo",
+   "fonte": "atk-kernel/lakefile.toml",
+   "destravavel_sem_matematica_nova": true,
+   "destravado": true
+  },
+  {
+   "tipo": "MODULO_FORA_DO_BUILD",
+   "id": "atk-kernel/ATK/ClassicalLogOrder.lean",
    "problema": "RH",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "nenhum alvo do Lake (ATK, ATKExtra, FINAL_ROOT, ATKClosureAudit, ATKExterno) importa este módulo",
@@ -591,6 +673,16 @@
   },
   {
    "tipo": "MODULO_FORA_DO_BUILD",
+   "id": "atk-kernel/ATK/ResidualCriticalOrder.lean",
+   "problema": "RH",
+   "estado": "VERIFICATION_REQUIRED",
+   "falta": "nenhum alvo do Lake (ATK, ATKExtra, FINAL_ROOT, ATKClosureAudit, ATKExterno) importa este módulo",
+   "fonte": "atk-kernel/lakefile.toml",
+   "destravavel_sem_matematica_nova": true,
+   "destravado": true
+  },
+  {
+   "tipo": "MODULO_FORA_DO_BUILD",
    "id": "atk-kernel/ATK/ResidualFiniteClosure.lean",
    "problema": "RH",
    "estado": "VERIFICATION_REQUIRED",
@@ -631,8 +723,28 @@
   },
   {
    "tipo": "MODULO_FORA_DO_BUILD",
+   "id": "atk-kernel/ATK/SD001CompleteAudit.lean",
+   "problema": "GLOBAL",
+   "estado": "VERIFICATION_REQUIRED",
+   "falta": "nenhum alvo do Lake (ATK, ATKExtra, FINAL_ROOT, ATKClosureAudit, ATKExterno) importa este módulo",
+   "fonte": "atk-kernel/lakefile.toml",
+   "destravavel_sem_matematica_nova": true,
+   "destravado": true
+  },
+  {
+   "tipo": "MODULO_FORA_DO_BUILD",
    "id": "atk-kernel/ATK/UnifiedResidualDynamics.lean",
    "problema": "RH",
+   "estado": "VERIFICATION_REQUIRED",
+   "falta": "nenhum alvo do Lake (ATK, ATKExtra, FINAL_ROOT, ATKClosureAudit, ATKExterno) importa este módulo",
+   "fonte": "atk-kernel/lakefile.toml",
+   "destravavel_sem_matematica_nova": true,
+   "destravado": true
+  },
+  {
+   "tipo": "MODULO_FORA_DO_BUILD",
+   "id": "atk-kernel/ATK/UniversalIndeterminacy.lean",
+   "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "nenhum alvo do Lake (ATK, ATKExtra, FINAL_ROOT, ATKClosureAudit, ATKExterno) importa este módulo",
    "fonte": "atk-kernel/lakefile.toml",
@@ -4361,6 +4473,46 @@
   },
   {
    "tipo": "EVIDENCIA_KERNEL_DESATUALIZADA",
+   "id": "atk-kernel/ATKClosureAudit.lean",
+   "problema": "GLOBAL",
+   "estado": "VERIFICATION_REQUIRED",
+   "falta": "sha256 atual ausente de atk-kernel/audits/provenance.json",
+   "fonte": "atk-kernel/audits/provenance.json",
+   "destravavel_sem_matematica_nova": true,
+   "destravado": true
+  },
+  {
+   "tipo": "EVIDENCIA_KERNEL_DESATUALIZADA",
+   "id": "atk-kernel/ATKExterno.lean",
+   "problema": "GLOBAL",
+   "estado": "VERIFICATION_REQUIRED",
+   "falta": "sha256 atual ausente de atk-kernel/audits/provenance.json",
+   "fonte": "atk-kernel/audits/provenance.json",
+   "destravavel_sem_matematica_nova": true,
+   "destravado": true
+  },
+  {
+   "tipo": "EVIDENCIA_KERNEL_DESATUALIZADA",
+   "id": "atk-kernel/ATKExtra.lean",
+   "problema": "GLOBAL",
+   "estado": "VERIFICATION_REQUIRED",
+   "falta": "sha256 atual ausente de atk-kernel/audits/provenance.json",
+   "fonte": "atk-kernel/audits/provenance.json",
+   "destravavel_sem_matematica_nova": true,
+   "destravado": true
+  },
+  {
+   "tipo": "EVIDENCIA_KERNEL_DESATUALIZADA",
+   "id": "atk-kernel/FINAL_ROOT/FINAL_ROOT.lean",
+   "problema": "GLOBAL",
+   "estado": "VERIFICATION_REQUIRED",
+   "falta": "sha256 atual ausente de atk-kernel/audits/provenance.json",
+   "fonte": "atk-kernel/audits/provenance.json",
+   "destravavel_sem_matematica_nova": true,
+   "destravado": true
+  },
+  {
+   "tipo": "EVIDENCIA_KERNEL_DESATUALIZADA",
    "id": "atk-kernel/ATK.lean",
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
@@ -4508,6 +4660,49 @@
    "fonte": "registro/KERNEL_DELTA.json",
    "destravavel_sem_matematica_nova": true,
    "destravado": true
+  },
+  {
+   "tipo": "INFRA",
+   "id": "BL-005",
+   "problema": "GLOBAL",
+   "estado": "PARAMETER_UNRESOLVED",
+   "falta": "volume lean-persistent-cache (/data) do serviço mcore-lean-audit está só como alteração pendente no Railway desde 19:17 e nunca foi aplicado",
+   "fonte": "registro/BLOCKERS.json",
+   "destravavel_sem_matematica_nova": false,
+   "quem_destrava": "dono da conta: aplicar a alteração pendente dispara uma implantação paga",
+   "destravado": true
+  },
+  {
+   "tipo": "INFRA",
+   "id": "BL-006",
+   "problema": "GLOBAL",
+   "estado": "PARAMETER_UNRESOLVED",
+   "falta": "selo de fontes (atk-kernel/audits/provenance.json, commit_at_freeze e69ee84) anterior a mudanças no fecho de B1, B3, B4, L2 e B9",
+   "fonte": "registro/BLOCKERS.json",
+   "destravavel_sem_matematica_nova": false,
+   "quem_destrava": "um novo selo pelo CI (check-run que recompila tudo e imprime sources_sha256); provenance e TSV não são editados à mão",
+   "destravado": true
+  },
+  {
+   "tipo": "INFRA",
+   "id": "BL-010",
+   "problema": "GLOBAL",
+   "estado": "PARAMETER_UNRESOLVED",
+   "falta": "GLOBAL_STATE.json desatualizado: pela regra do próprio gerador, B1, B3, B4, L2 e B9 cairiam de VERIFIED para VERIFICATION_REQUIRED no main de 22/12",
+   "fonte": "registro/BLOCKERS.json",
+   "destravavel_sem_matematica_nova": false,
+   "quem_destrava": "nova auditoria por teorema no main atual (TSV + provenance) ou designar provas de fecho inalterado (B3 por ATK.NSCriterio.criterio, E14)",
+   "destravado": true
+  },
+  {
+   "tipo": "RAMO_A_FRENTE_DO_MAIN",
+   "id": "shanti/hipoteses-classes-20261223",
+   "problema": "GLOBAL",
+   "estado": "VERIFICATION_REQUIRED",
+   "falta": "1 commit(s) fora do main",
+   "fonte": "git",
+   "destravavel_sem_matematica_nova": true,
+   "destravado": true
   }
  ],
  "itens": [
@@ -4519,7 +4714,8 @@
    "falta": "FINAL_ROOT_CLASSICAL: 0/7 wᵢ construídos",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "MCore.Terminal.FINAL_ROOT_SETE_OS"
+   "nome_lean": "MCore.Terminal.FINAL_ROOT_SETE_OS",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4529,7 +4725,8 @@
    "falta": "enunciado ATK.EnunciadosOficiais.RH",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.EnunciadosOficiais.RH"
+   "nome_lean": "ATK.EnunciadosOficiais.RH",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4539,7 +4736,8 @@
    "falta": "positividade total da Toeplitz dos aₙ de Ξ",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.ObligationChains.RH_TN"
+   "nome_lean": "ATK.ObligationChains.RH_TN",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4549,7 +4747,8 @@
    "falta": "cD₃ ≥ 0 em toda janela; RH ⇒ RH.3",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.ObligationChains.RH_CD3"
+   "nome_lean": "ATK.ObligationChains.RH_CD3",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4559,7 +4758,8 @@
    "falta": "enunciado ATK.JanelasOrdemK.RH_CDk",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.JanelasOrdemK.RH_CDk"
+   "nome_lean": "ATK.JanelasOrdemK.RH_CDk",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4569,7 +4769,8 @@
    "falta": "D_∞ = 0",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.ObligationChains.RH_DInf"
+   "nome_lean": "ATK.ObligationChains.RH_DInf",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4579,7 +4780,8 @@
    "falta": "cota logarítmica uniforme (alvo Λ_N = ln N · W_N limitado)",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.Conditional.Riemann.UniformLogBound"
+   "nome_lean": "ATK.Conditional.Riemann.UniformLogBound",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4589,7 +4791,8 @@
    "falta": "frente B: RH é Π⁰₁ no kernel (Davis–Matiyasevich–Robinson na literatura)",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.LogicaClassica.RH_Pi01"
+   "nome_lean": "ATK.LogicaClassica.RH_Pi01",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4599,7 +4802,8 @@
    "falta": "enunciado ATK.EnunciadosOficiais.PNP",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.EnunciadosOficiais.PNP"
+   "nome_lean": "ATK.EnunciadosOficiais.PNP",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4609,7 +4813,8 @@
    "falta": "SATNotInP modeloPNP SAT; equivalência com a ponte Cook–Levin do modelo",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.Conditional.PvsNP.SATNotInP"
+   "nome_lean": "ATK.Conditional.PvsNP.SATNotInP",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4619,7 +4824,8 @@
    "falta": "enunciado ATK.EnunciadosOficiais.NS",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.EnunciadosOficiais.NS"
+   "nome_lean": "ATK.EnunciadosOficiais.NS",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4629,7 +4835,8 @@
    "falta": "desigualdade diferencial da enstrofia; com dado pequeno fecha (ns_dado_pequeno), dados grandes explodem a comparação (ns_regime_acima)",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.ObligationChains.NS_Desigualdade"
+   "nome_lean": "ATK.ObligationChains.NS_Desigualdade",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4639,7 +4846,8 @@
    "falta": "dados grandes (O3): enunciado Lean mais próximo do rótulo NS.2 de elosAbertos",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound"
+   "nome_lean": "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4649,7 +4857,8 @@
    "falta": "YM na forma Osterwalder–Schrader (decisão do titular, 22/12/2026)",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.YMOS.YM_OS"
+   "nome_lean": "ATK.YMOS.YM_OS",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4659,7 +4868,8 @@
    "falta": "modelo L5",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.Conditional.YangMills.YMModel"
+   "nome_lean": "ATK.Conditional.YangMills.YMModel",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4669,7 +4879,8 @@
    "falta": "enunciado ATK.YMOS.LimiteContinuo",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.YMOS.LimiteContinuo"
+   "nome_lean": "ATK.YMOS.LimiteContinuo",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4679,7 +4890,8 @@
    "falta": "enunciado ATK.YMOS.OS1",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.YMOS.OS1"
+   "nome_lean": "ATK.YMOS.OS1",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4689,7 +4901,8 @@
    "falta": "enunciado ATK.YMOS.OS2",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.YMOS.OS2"
+   "nome_lean": "ATK.YMOS.OS2",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4699,7 +4912,8 @@
    "falta": "enunciado ATK.YMOS.OS3",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.YMOS.OS3"
+   "nome_lean": "ATK.YMOS.OS3",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4709,7 +4923,8 @@
    "falta": "enunciado ATK.YMOS.NaoGaussiana",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.YMOS.NaoGaussiana"
+   "nome_lean": "ATK.YMOS.NaoGaussiana",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4719,7 +4934,8 @@
    "falta": "enunciado ATK.YMOS.GapEuclidiano",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.YMOS.GapEuclidiano"
+   "nome_lean": "ATK.YMOS.GapEuclidiano",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4729,7 +4945,8 @@
    "falta": "ponte OS → Wightman (YMNucleo)",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.ResiduoYM.OSConverse"
+   "nome_lean": "ATK.ResiduoYM.OSConverse",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4739,7 +4956,8 @@
    "falta": "enunciado ATK.EnunciadosOficiais.BSD",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.EnunciadosOficiais.BSD"
+   "nome_lean": "ATK.EnunciadosOficiais.BSD",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4749,7 +4967,8 @@
    "falta": "RankOpen / RefinedOpen",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.Conditional.BSD.RankOpen"
+   "nome_lean": "ATK.Conditional.BSD.RankOpen",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4759,7 +4978,8 @@
    "falta": "depende de construções que a Mathlib não tem",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.EnunciadosOficiais.Hodge"
+   "nome_lean": "ATK.EnunciadosOficiais.Hodge",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4769,7 +4989,8 @@
    "falta": "modelo L3",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.Conditional.Hodge.HodgeModel"
+   "nome_lean": "ATK.Conditional.Hodge.HodgeModel",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4779,7 +5000,8 @@
    "falta": "ponte esquema ↔ ideal, X(ℂ) subvariedade, de Rham, classe de ciclo",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.HodgeOficial.ConstrucoesHodge"
+   "nome_lean": "ATK.HodgeOficial.ConstrucoesHodge",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4789,7 +5011,8 @@
    "falta": "enunciado ATK.EnunciadosOficiais.Beal",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.EnunciadosOficiais.Beal"
+   "nome_lean": "ATK.EnunciadosOficiais.Beal",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4799,7 +5022,8 @@
    "falta": "todas as caixas",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.ObligationChains.Beal_Caixas"
+   "nome_lean": "ATK.ObligationChains.Beal_Caixas",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "ELO_FINAL_ROOT_ABERTO",
@@ -4809,7 +5033,8 @@
    "falta": "p ∣ mdc(x,y,z), p primo ímpar regular (inclui 23, 29, 31, 41, 43, 47, 53, 61, …)",
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.json",
    "destravavel_sem_matematica_nova": false,
-   "nome_lean": "ATK.SubelosBeal.bealFor_mdc_regular"
+   "nome_lean": "ATK.SubelosBeal.bealFor_mdc_regular",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "HIPOTESE_NOMEADA",
@@ -4820,7 +5045,8 @@
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.auditoria.json",
    "destravavel_sem_matematica_nova": false,
    "classe": "2",
-   "usada_por": 8
+   "usada_por": 8,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "HIPOTESE_NOMEADA",
@@ -4831,7 +5057,8 @@
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.auditoria.json",
    "destravavel_sem_matematica_nova": false,
    "classe": "2",
-   "usada_por": 5
+   "usada_por": 5,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "HIPOTESE_NOMEADA",
@@ -4842,7 +5069,8 @@
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.auditoria.json",
    "destravavel_sem_matematica_nova": false,
    "classe": "2",
-   "usada_por": 2
+   "usada_por": 2,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "HIPOTESE_NOMEADA",
@@ -4853,7 +5081,8 @@
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.auditoria.json",
    "destravavel_sem_matematica_nova": false,
    "classe": "2",
-   "usada_por": 2
+   "usada_por": 2,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "HIPOTESE_NOMEADA",
@@ -4864,7 +5093,8 @@
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.auditoria.json",
    "destravavel_sem_matematica_nova": false,
    "classe": "2",
-   "usada_por": 1
+   "usada_por": 1,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "HIPOTESE_NOMEADA",
@@ -4875,7 +5105,8 @@
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.auditoria.json",
    "destravavel_sem_matematica_nova": false,
    "classe": "3",
-   "usada_por": 1
+   "usada_por": 1,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "HIPOTESE_NOMEADA",
@@ -4886,7 +5117,8 @@
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.auditoria.json",
    "destravavel_sem_matematica_nova": false,
    "classe": "3",
-   "usada_por": 1
+   "usada_por": 1,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "HIPOTESE_NOMEADA",
@@ -4897,7 +5129,8 @@
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.auditoria.json",
    "destravavel_sem_matematica_nova": false,
    "classe": "3",
-   "usada_por": 1
+   "usada_por": 1,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "HIPOTESE_NOMEADA",
@@ -4908,7 +5141,8 @@
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.auditoria.json",
    "destravavel_sem_matematica_nova": false,
    "classe": "2",
-   "usada_por": 1
+   "usada_por": 1,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "HIPOTESE_NOMEADA",
@@ -4919,7 +5153,8 @@
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.auditoria.json",
    "destravavel_sem_matematica_nova": false,
    "classe": "2",
-   "usada_por": 1
+   "usada_por": 1,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "HIPOTESE_NOMEADA",
@@ -4930,7 +5165,8 @@
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.auditoria.json",
    "destravavel_sem_matematica_nova": false,
    "classe": "2",
-   "usada_por": 1
+   "usada_por": 1,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "HIPOTESE_NOMEADA",
@@ -4941,7 +5177,8 @@
    "fonte": "atk-kernel/FINAL_ROOT/FINAL_ROOT.auditoria.json",
    "destravavel_sem_matematica_nova": false,
    "classe": "3",
-   "usada_por": 1
+   "usada_por": 1,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -4957,7 +5194,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -4973,7 +5211,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -4989,7 +5228,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5005,7 +5245,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5021,7 +5262,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5037,7 +5279,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5053,7 +5296,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5069,7 +5313,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5085,7 +5330,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5101,7 +5347,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5117,7 +5364,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5133,7 +5381,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5149,7 +5398,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5165,7 +5415,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5181,7 +5432,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5197,7 +5449,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5213,7 +5466,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5229,7 +5483,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5245,7 +5500,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5261,7 +5517,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5277,7 +5534,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5293,7 +5551,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5309,7 +5568,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5325,7 +5585,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5341,7 +5602,8 @@
     "B1",
     "B9",
     "B10"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5355,7 +5617,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5369,7 +5632,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5383,7 +5647,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5397,7 +5662,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5411,7 +5677,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5425,7 +5692,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5439,7 +5707,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5453,7 +5722,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5467,7 +5737,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5481,7 +5752,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5495,7 +5767,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5509,7 +5782,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5523,7 +5797,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5537,7 +5812,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5551,7 +5827,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5565,7 +5842,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5579,7 +5857,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5593,7 +5872,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5607,7 +5887,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5621,7 +5902,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5635,7 +5917,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5649,7 +5932,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5663,7 +5947,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5677,7 +5962,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5691,7 +5977,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5705,7 +5992,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5719,7 +6007,8 @@
     "O4",
     "B4",
     "L2"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5733,7 +6022,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5747,7 +6037,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5761,7 +6052,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5775,7 +6067,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5789,7 +6082,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5803,7 +6097,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5817,7 +6112,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5831,7 +6127,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5845,7 +6142,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5859,7 +6157,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5873,7 +6172,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5887,7 +6187,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5901,7 +6202,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5915,7 +6217,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5929,7 +6232,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5943,7 +6247,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5957,7 +6262,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5971,7 +6277,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5985,7 +6292,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -5999,7 +6307,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6013,7 +6322,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6027,7 +6337,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6041,7 +6352,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6055,7 +6367,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6069,7 +6382,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6083,7 +6397,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6097,7 +6412,8 @@
     "O3",
     "B3",
     "L1"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6111,7 +6427,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6125,7 +6442,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6139,7 +6457,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6153,7 +6472,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6167,7 +6487,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6181,7 +6502,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6195,7 +6517,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6209,7 +6532,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6223,7 +6547,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6237,7 +6562,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6251,7 +6577,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6265,7 +6592,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6279,7 +6607,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6293,7 +6622,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6307,7 +6637,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6321,7 +6652,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6335,7 +6667,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6349,7 +6682,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6363,7 +6697,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6377,7 +6712,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6391,7 +6727,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6405,7 +6742,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6419,7 +6757,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6433,7 +6772,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6447,7 +6787,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6461,7 +6802,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6475,7 +6817,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6489,7 +6832,8 @@
     "O5",
     "B5",
     "L3"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6506,7 +6850,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6523,7 +6868,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6540,7 +6886,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6557,7 +6904,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6574,7 +6922,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6591,7 +6940,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6608,7 +6958,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6625,7 +6976,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6642,7 +6994,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6659,7 +7012,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6676,7 +7030,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6693,7 +7048,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6710,7 +7066,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6727,7 +7084,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6744,7 +7102,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6761,7 +7120,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6778,7 +7138,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6795,7 +7156,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6812,7 +7174,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6829,7 +7192,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6846,7 +7210,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6863,7 +7228,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6880,7 +7246,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6897,7 +7264,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6914,7 +7282,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6931,7 +7300,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6948,7 +7318,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6965,7 +7336,8 @@
     "Mod",
     "MW",
     "L4"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6979,7 +7351,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -6993,7 +7366,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7007,7 +7381,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7021,7 +7396,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7035,7 +7411,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7049,7 +7426,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7063,7 +7441,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7077,7 +7456,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7091,7 +7471,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7105,7 +7486,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7119,7 +7501,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7133,7 +7516,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7147,7 +7531,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7161,7 +7546,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7175,7 +7561,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7189,7 +7576,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7203,7 +7591,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7217,7 +7606,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7231,7 +7621,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7245,7 +7636,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7259,7 +7651,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7273,7 +7666,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7287,7 +7681,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7301,7 +7696,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7315,7 +7711,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7329,7 +7726,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7343,7 +7741,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7357,7 +7756,8 @@
     "O8",
     "B7",
     "L5"
-   ]
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7367,7 +7767,8 @@
    "falta": "discrete_dissipation",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7377,7 +7778,8 @@
    "falta": "rate_formula",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7387,7 +7789,8 @@
    "falta": "positive.p",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7397,7 +7800,8 @@
    "falta": "positive.q",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7407,7 +7811,8 @@
    "falta": "positive.c",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7417,7 +7822,8 @@
    "falta": "positive.integral",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7427,7 +7833,8 @@
    "falta": "positive.limit",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7437,7 +7844,8 @@
    "falta": "negative.p",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7447,7 +7855,8 @@
    "falta": "negative.q",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7457,7 +7866,8 @@
    "falta": "negative.c",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7467,7 +7877,8 @@
    "falta": "negative.integral",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7477,7 +7888,8 @@
    "falta": "negative.limit",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7487,7 +7899,8 @@
    "falta": "bilateral.x_plus",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7497,7 +7910,8 @@
    "falta": "bilateral.x_minus",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7507,7 +7921,8 @@
    "falta": "bilateral.B",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7517,7 +7932,8 @@
    "falta": "bilateral.C",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7527,7 +7943,8 @@
    "falta": "bilateral.D",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7537,7 +7954,8 @@
    "falta": "bilateral.H",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7547,7 +7965,8 @@
    "falta": "bilateral.A",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7557,7 +7976,8 @@
    "falta": "bilateral.R",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7567,7 +7987,8 @@
    "falta": "bilateral.L_plus",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7577,7 +7998,8 @@
    "falta": "bilateral.L_minus",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7587,7 +8009,8 @@
    "falta": "bilateral.lambda_plus",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7597,7 +8020,8 @@
    "falta": "bilateral.lambda_minus",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7607,7 +8031,8 @@
    "falta": "mathematical_status",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7617,7 +8042,8 @@
    "falta": "kernel_status",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7627,7 +8053,8 @@
    "falta": "faithful_bridge_status",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7637,7 +8064,8 @@
    "falta": "bilateral.kernel_status",
    "fonte": "registro/PARAMETROS_TERMOS.json#/termos_atlas",
    "destravavel_sem_matematica_nova": false,
-   "obrigacoes": []
+   "obrigacoes": [],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "PARAMETRO_OU_TERMO",
@@ -7653,52 +8081,8 @@
     "B1",
     "B9",
     "B10"
-   ]
-  },
-  {
-   "tipo": "OBRIGACAO_REGISTRO",
-   "id": "B1",
-   "problema": "RH",
-   "estado": "VERIFICATION_REQUIRED",
-   "falta": "ATK.Conditional.Riemann.BaezDuarteCriterion",
-   "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
-  },
-  {
-   "tipo": "OBRIGACAO_REGISTRO",
-   "id": "B2",
-   "problema": "Beal",
-   "estado": "PROOF_REQUIRED",
-   "falta": "FermatLastTheorem",
-   "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
-  },
-  {
-   "tipo": "REGISTRO_DIVERGENTE",
-   "id": "GLOBAL_STATE/B2",
-   "problema": "Beal",
-   "estado": "PROOF_REQUIRED",
-   "falta": "FINAL_ROOT.auditoria diz VERIFIED_EXTERNAL (provado em Lean fora do atk-kernel: atk-fermat/AtkFermat/Beal.lean (ATK.Fermat.fermat, anthropics/fermats-last-theorem 6e837e7, Mathlib v4.33.0); outra Mathlib, sem build registrado; Beal ⟺ resíduo incondicional lá é ATK.Fermat.beal_iff_residual_incondicional); GLOBAL_STATE ainda deriva da evidência de kernel antiga",
-   "fonte": "registro/GLOBAL_STATE.json",
-   "destravavel_sem_matematica_nova": true
-  },
-  {
-   "tipo": "OBRIGACAO_REGISTRO",
-   "id": "B3",
-   "problema": "NS",
-   "estado": "VERIFICATION_REQUIRED",
-   "falta": "ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS",
-   "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
-  },
-  {
-   "tipo": "OBRIGACAO_REGISTRO",
-   "id": "B4",
-   "problema": "PNP",
-   "estado": "VERIFICATION_REQUIRED",
-   "falta": "ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
-   "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
+   ],
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "OBRIGACAO_REGISTRO",
@@ -7707,7 +8091,8 @@
    "estado": "PROOF_REQUIRED",
    "falta": "ATK.Conditional.Hodge.KnownCases",
    "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "OBRIGACAO_REGISTRO",
@@ -7716,7 +8101,8 @@
    "estado": "PROOF_REQUIRED",
    "falta": "ATK.Conditional.BSD.GrossZagierKolyvagin",
    "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "OBRIGACAO_REGISTRO",
@@ -7725,7 +8111,8 @@
    "estado": "PROOF_REQUIRED",
    "falta": "ATK.Conditional.YangMills.OSReconstruction",
    "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "OBRIGACAO_REGISTRO",
@@ -7734,7 +8121,8 @@
    "estado": "PROOF_REQUIRED",
    "falta": "ATK.BealDarmonMerel.DarmonMerel",
    "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "OBRIGACAO_REGISTRO",
@@ -7743,7 +8131,8 @@
    "estado": "OPEN_MATH",
    "falta": "ATK.Conditional.Riemann.UniformLogBound",
    "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "OBRIGACAO_REGISTRO",
@@ -7752,7 +8141,8 @@
    "estado": "OPEN_MATH",
    "falta": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
    "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "OBRIGACAO_REGISTRO",
@@ -7761,7 +8151,8 @@
    "estado": "OPEN_MATH",
    "falta": "ATK.BealFermatDescent.ExclusaoResidualDescida",
    "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "OBRIGACAO_REGISTRO",
@@ -7770,7 +8161,8 @@
    "estado": "OPEN_MATH",
    "falta": "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound",
    "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "OBRIGACAO_REGISTRO",
@@ -7779,7 +8171,8 @@
    "estado": "OPEN_MATH",
    "falta": "ATK.Conditional.PvsNP.SATNotInP",
    "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "OBRIGACAO_REGISTRO",
@@ -7788,7 +8181,8 @@
    "estado": "OPEN_MATH",
    "falta": "ATK.Conditional.Hodge.MiddleCodimension",
    "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "OBRIGACAO_REGISTRO",
@@ -7797,7 +8191,8 @@
    "estado": "OPEN_MATH",
    "falta": "ATK.Conditional.BSD.RankOpen",
    "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "OBRIGACAO_REGISTRO",
@@ -7806,7 +8201,8 @@
    "estado": "OPEN_MATH",
    "falta": "ATK.Conditional.BSD.RefinedOpen",
    "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "OBRIGACAO_REGISTRO",
@@ -7815,7 +8211,8 @@
    "estado": "OPEN_MATH",
    "falta": "ATK.Conditional.YangMills.ConstructiveYM4D",
    "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "OBRIGACAO_REGISTRO",
@@ -7824,7 +8221,8 @@
    "estado": "PARAMETER_UNRESOLVED",
    "falta": "ATK.Conditional.Hodge.HodgeModel",
    "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "OBRIGACAO_REGISTRO",
@@ -7833,7 +8231,8 @@
    "estado": "PROOF_REQUIRED",
    "falta": "ATK.LigacaoBSD.modeloPosto",
    "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "OBRIGACAO_REGISTRO",
@@ -7842,16 +8241,8 @@
    "estado": "PARAMETER_UNRESOLVED",
    "falta": "ATK.Conditional.YangMills.YMModel",
    "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
-  },
-  {
-   "tipo": "OBRIGACAO_REGISTRO",
-   "id": "B9",
-   "problema": "RH",
-   "estado": "VERIFICATION_REQUIRED",
-   "falta": "ATK.BohrLandau.TeoremaBohrLandau",
-   "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "OBRIGACAO_REGISTRO",
@@ -7860,7 +8251,8 @@
    "estado": "PROOF_REQUIRED",
    "falta": "ATK.BohrLandau.CrescimentoN",
    "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "OBRIGACAO_REGISTRO",
@@ -7869,98 +8261,8 @@
    "estado": "PROOF_REQUIRED",
    "falta": "ATK.LigacaoBSD.Modularidade",
    "fonte": "registro/GLOBAL_STATE.json#/obrigacoes",
-   "destravavel_sem_matematica_nova": false
-  },
-  {
-   "tipo": "REGISTRO_DIVERGENTE",
-   "id": "GLOBAL_STATE/MW",
-   "problema": "BSD",
-   "estado": "VERIFIED",
-   "falta": "FINAL_ROOT.auditoria diz CLOSED_MATH (PROVADA: ATK.MordellWeilGeral.mordellWeil); GLOBAL_STATE ainda deriva da evidência de kernel antiga",
-   "fonte": "registro/GLOBAL_STATE.json",
-   "destravavel_sem_matematica_nova": true
-  },
-  {
-   "tipo": "MODULO_FORA_DO_BUILD",
-   "id": "atk-kernel/ATK/ClassicalLogOrder.lean",
-   "problema": "RH",
-   "estado": "VERIFICATION_REQUIRED",
-   "falta": "nenhum alvo do Lake (ATK, ATKExtra, FINAL_ROOT, ATKClosureAudit, ATKExterno) importa este módulo",
-   "fonte": "atk-kernel/lakefile.toml",
-   "destravavel_sem_matematica_nova": true
-  },
-  {
-   "tipo": "MODULO_FORA_DO_BUILD",
-   "id": "atk-kernel/ATK/ResidualCriticalOrder.lean",
-   "problema": "RH",
-   "estado": "VERIFICATION_REQUIRED",
-   "falta": "nenhum alvo do Lake (ATK, ATKExtra, FINAL_ROOT, ATKClosureAudit, ATKExterno) importa este módulo",
-   "fonte": "atk-kernel/lakefile.toml",
-   "destravavel_sem_matematica_nova": true
-  },
-  {
-   "tipo": "MODULO_FORA_DO_BUILD",
-   "id": "atk-kernel/ATK/SD001CompleteAudit.lean",
-   "problema": "GLOBAL",
-   "estado": "VERIFICATION_REQUIRED",
-   "falta": "nenhum alvo do Lake (ATK, ATKExtra, FINAL_ROOT, ATKClosureAudit, ATKExterno) importa este módulo",
-   "fonte": "atk-kernel/lakefile.toml",
-   "destravavel_sem_matematica_nova": true
-  },
-  {
-   "tipo": "MODULO_FORA_DO_BUILD",
-   "id": "atk-kernel/ATK/UniversalIndeterminacy.lean",
-   "problema": "GLOBAL",
-   "estado": "VERIFICATION_REQUIRED",
-   "falta": "nenhum alvo do Lake (ATK, ATKExtra, FINAL_ROOT, ATKClosureAudit, ATKExterno) importa este módulo",
-   "fonte": "atk-kernel/lakefile.toml",
-   "destravavel_sem_matematica_nova": true
-  },
-  {
-   "tipo": "EVIDENCIA_KERNEL_DESATUALIZADA",
-   "id": "atk-kernel/ATKClosureAudit.lean",
-   "problema": "GLOBAL",
-   "estado": "VERIFICATION_REQUIRED",
-   "falta": "sha256 atual ausente de atk-kernel/audits/provenance.json",
-   "fonte": "atk-kernel/audits/provenance.json",
-   "destravavel_sem_matematica_nova": true
-  },
-  {
-   "tipo": "EVIDENCIA_KERNEL_DESATUALIZADA",
-   "id": "atk-kernel/ATKExterno.lean",
-   "problema": "GLOBAL",
-   "estado": "VERIFICATION_REQUIRED",
-   "falta": "sha256 atual ausente de atk-kernel/audits/provenance.json",
-   "fonte": "atk-kernel/audits/provenance.json",
-   "destravavel_sem_matematica_nova": true
-  },
-  {
-   "tipo": "EVIDENCIA_KERNEL_DESATUALIZADA",
-   "id": "atk-kernel/ATKExtra.lean",
-   "problema": "GLOBAL",
-   "estado": "VERIFICATION_REQUIRED",
-   "falta": "sha256 atual ausente de atk-kernel/audits/provenance.json",
-   "fonte": "atk-kernel/audits/provenance.json",
-   "destravavel_sem_matematica_nova": true
-  },
-  {
-   "tipo": "EVIDENCIA_KERNEL_DESATUALIZADA",
-   "id": "atk-kernel/FINAL_ROOT/FINAL_ROOT.lean",
-   "problema": "GLOBAL",
-   "estado": "VERIFICATION_REQUIRED",
-   "falta": "sha256 atual ausente de atk-kernel/audits/provenance.json",
-   "fonte": "atk-kernel/audits/provenance.json",
-   "destravavel_sem_matematica_nova": true
-  },
-  {
-   "tipo": "NULO_EM_REGISTRO",
-   "id": "registro/agentes/HISTORICO_RAILWAY_ATE_CICLO_14.json",
-   "problema": "GLOBAL",
-   "estado": "PARAMETER_UNRESOLVED",
-   "falta": "1 null",
-   "fonte": "registro/agentes/HISTORICO_RAILWAY_ATE_CICLO_14.json",
-   "destravavel_sem_matematica_nova": true,
-   "quantidade": 1
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "INFRA",
@@ -7970,7 +8272,8 @@
    "falta": "GitHub Actions do M-Core termina em startup_failure em todo workflow, sem criar job",
    "fonte": "registro/BLOCKERS.json",
    "destravavel_sem_matematica_nova": false,
-   "quem_destrava": "dono da conta: Settings > Billing e Settings > Actions"
+   "quem_destrava": "dono da conta: Settings > Billing e Settings > Actions",
+   "classe_operacional": "CONTA_DO_TITULAR"
   },
   {
    "tipo": "INFRA",
@@ -7980,7 +8283,8 @@
    "falta": "cache da Mathlib inacessível no ambiente das sessões de conversa",
    "fonte": "registro/BLOCKERS.json",
    "destravavel_sem_matematica_nova": false,
-   "quem_destrava": "ambiente com acesso ao cache ou build pago autorizado"
+   "quem_destrava": "ambiente com acesso ao cache ou build pago autorizado",
+   "classe_operacional": "AMBIENTE_CONTORNADO"
   },
   {
    "tipo": "INFRA",
@@ -7990,7 +8294,8 @@
    "falta": "portão ATK/ClosedMathGate.lean ausente",
    "fonte": "registro/BLOCKERS.json",
    "destravavel_sem_matematica_nova": false,
-   "quem_destrava": "as obrigações O1–O8 (matemática aberta)"
+   "quem_destrava": "as obrigações O1–O8 (matemática aberta)",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "INFRA",
@@ -8000,27 +8305,8 @@
    "falta": "executor de agentes sem credencial de IA nem token de leitura",
    "fonte": "registro/BLOCKERS.json",
    "destravavel_sem_matematica_nova": false,
-   "quem_destrava": "dono da conta"
-  },
-  {
-   "tipo": "INFRA",
-   "id": "BL-005",
-   "problema": "GLOBAL",
-   "estado": "PARAMETER_UNRESOLVED",
-   "falta": "volume lean-persistent-cache (/data) do serviço mcore-lean-audit está só como alteração pendente no Railway desde 19:17 e nunca foi aplicado",
-   "fonte": "registro/BLOCKERS.json",
-   "destravavel_sem_matematica_nova": false,
-   "quem_destrava": "dono da conta: aplicar a alteração pendente dispara uma implantação paga"
-  },
-  {
-   "tipo": "INFRA",
-   "id": "BL-006",
-   "problema": "GLOBAL",
-   "estado": "PARAMETER_UNRESOLVED",
-   "falta": "selo de fontes (atk-kernel/audits/provenance.json, commit_at_freeze e69ee84) anterior a mudanças no fecho de B1, B3, B4, L2 e B9",
-   "fonte": "registro/BLOCKERS.json",
-   "destravavel_sem_matematica_nova": false,
-   "quem_destrava": "um novo selo pelo CI (check-run que recompila tudo e imprime sources_sha256); provenance e TSV não são editados à mão"
+   "quem_destrava": "dono da conta",
+   "classe_operacional": "CONTA_DO_TITULAR"
   },
   {
    "tipo": "INFRA",
@@ -8030,7 +8316,8 @@
    "falta": "modelo de Hodge L3 sem critério de fidelidade (ConstrucoesHodge ausentes da Mathlib)",
    "fonte": "registro/BLOCKERS.json",
    "destravavel_sem_matematica_nova": false,
-   "quem_destrava": "formalizar classe de ciclo, decomposição de Hodge e GAGA (FormalCommons/symplectic-geometry tem só o lado de Kähler)"
+   "quem_destrava": "formalizar classe de ciclo, decomposição de Hodge e GAGA (FormalCommons/symplectic-geometry tem só o lado de Kähler)",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "INFRA",
@@ -8040,7 +8327,8 @@
    "falta": "K01–K03 não formalizados em lugar nenhum: Lefschetz (1,1), Gross–Zagier–Kolyvagin, modularidade BCDT",
    "fonte": "registro/BLOCKERS.json",
    "destravavel_sem_matematica_nova": false,
-   "quem_destrava": "porte do FLT (modularity_of_semistableModel, Lean v4.33.1) e projetos novos"
+   "quem_destrava": "porte do FLT (modularity_of_semistableModel, Lean v4.33.1) e projetos novos",
+   "classe_operacional": "MATEMATICA_ABERTA_OU_EXTERNA"
   },
   {
    "tipo": "INFRA",
@@ -8050,17 +8338,8 @@
    "falta": "serviço Railway reservado (atk-kernel-fidelity) usado por outra sessão: 8 deploys, US$ 1,30",
    "fonte": "registro/BLOCKERS.json",
    "destravavel_sem_matematica_nova": false,
-   "quem_destrava": "um serviço por agente; ler reservas do registro antes de publicar"
-  },
-  {
-   "tipo": "INFRA",
-   "id": "BL-010",
-   "problema": "GLOBAL",
-   "estado": "PARAMETER_UNRESOLVED",
-   "falta": "GLOBAL_STATE.json desatualizado: pela regra do próprio gerador, B1, B3, B4, L2 e B9 cairiam de VERIFIED para VERIFICATION_REQUIRED no main de 22/12",
-   "fonte": "registro/BLOCKERS.json",
-   "destravavel_sem_matematica_nova": false,
-   "quem_destrava": "nova auditoria por teorema no main atual (TSV + provenance) ou designar provas de fecho inalterado (B3 por ATK.NSCriterio.criterio, E14)"
+   "quem_destrava": "um serviço por agente; ler reservas do registro antes de publicar",
+   "classe_operacional": "COORDENACAO_ENTRE_SESSOES"
   },
   {
    "tipo": "INFRA",
@@ -8070,7 +8349,8 @@
    "falta": "reprodutibilidade de longo prazo: instalador elan em master, imagem base sem digest, sem espelho de grh-lean, M-private sem lake-manifest.json",
    "fonte": "registro/BLOCKERS.json",
    "destravavel_sem_matematica_nova": false,
-   "quem_destrava": "dono da conta (decisão pendente)"
+   "quem_destrava": "dono da conta (decisão pendente)",
+   "classe_operacional": "REPOSITORIO_SEM_MATEMATICA"
   },
   {
    "tipo": "INFRA",
@@ -8080,7 +8360,8 @@
    "falta": "lean/MCore/FinalFail/RecoveredClosedFragments.lean e GlobalClosedScope.lean importam 6 módulos ausentes de lean/MCore: Real.P01ParserWitnessComposition, Real.P01VerifierComposition, Real.P02SemanticMismatchAlgebra, Real.P01FullVerifierPhysical, Real.P01IntegratedMachine, YangMills.A1.B60ConcretePhysicalAdapter",
    "fonte": "registro/BLOCKERS.json",
    "destravavel_sem_matematica_nova": false,
-   "quem_destrava": "escolher uma versão única por módulo e compilar em Lean 4.19.0; juntar versões divergentes sem kernel não é seguro"
+   "quem_destrava": "escolher uma versão única por módulo e compilar em Lean 4.19.0; juntar versões divergentes sem kernel não é seguro",
+   "classe_operacional": "REPOSITORIO_SEM_MATEMATICA"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
@@ -8088,8 +8369,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "3 execuções; última 2026-11-25T13:58:47Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8097,8 +8379,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "4 execuções; última 2026-10-16T09:32:04Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_NUNCA_RODOU",
@@ -8106,35 +8389,39 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "0 execuções; última -",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
    "id": ".github/workflows/atk-full-lean-build.yml",
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
-   "falta": "75 execuções; última 2026-12-23T13:42:32Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "falta": "83 execuções; última 2026-12-24T21:04:34Z",
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
    "id": ".github/workflows/atk-kernel.yml",
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
-   "falta": "1190 execuções; última 2026-12-23T13:41:13Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "falta": "1211 execuções; última 2026-12-24T21:04:29Z",
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
    "id": ".github/workflows/atk-lean-kernel.yml",
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
-   "falta": "16 execuções; última 2026-12-23T13:42:38Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "falta": "24 execuções; última 2026-12-24T21:04:33Z",
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8142,8 +8429,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "7 execuções; última 2026-10-28T13:40:44Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
@@ -8151,17 +8439,19 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "1 execuções; última 2026-12-08T19:34:07Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
    "id": ".github/workflows/atk-recovered-proof-audit.yml",
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
-   "falta": "100 execuções; última 2026-12-23T13:42:33Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "falta": "108 execuções; última 2026-12-24T21:04:37Z",
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8169,8 +8459,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "24 execuções; última 2026-09-26T23:49:45Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8178,8 +8469,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "12 execuções; última 2026-09-30T23:45:36Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8187,26 +8479,29 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "4 execuções; última 2026-09-26T10:03:45Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
    "id": ".github/workflows/audit.yml",
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
-   "falta": "1476 execuções; última 2026-12-23T13:42:34Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "falta": "1484 execuções; última 2026-12-24T21:04:37Z",
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
    "id": ".github/workflows/ci.yml",
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
-   "falta": "1505 execuções; última 2026-12-23T13:42:31Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "falta": "1513 execuções; última 2026-12-24T21:04:32Z",
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8214,8 +8509,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "2 execuções; última 2026-10-07T19:20:44Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
@@ -8223,8 +8519,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "432 execuções; última 2026-12-07T20:59:52Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
@@ -8232,8 +8529,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "104 execuções; última 2026-12-17T13:54:58Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
@@ -8241,26 +8539,29 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "2 execuções; última 2026-12-16T16:14:20Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
    "id": ".github/workflows/commercial-release.yml",
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
-   "falta": "1656 execuções; última 2026-12-23T13:42:35Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "falta": "1664 execuções; última 2026-12-24T21:04:34Z",
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
    "id": ".github/workflows/elyon-v12-criticism-preparatory.yml",
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
-   "falta": "371 execuções; última 2026-12-23T13:42:37Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "falta": "379 execuções; última 2026-12-24T21:04:39Z",
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
@@ -8268,8 +8569,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "1 execuções; última 2026-12-22T11:07:01Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8277,8 +8579,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "11 execuções; última 2026-09-21T21:22:02Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8286,8 +8589,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "7 execuções; última 2026-10-07T15:24:57Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8295,8 +8599,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "5 execuções; última 2026-09-25T14:47:42Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8304,8 +8609,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "65 execuções; última 2026-11-25T13:35:39Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8313,8 +8619,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "1 execuções; última 2026-10-16T00:23:13Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8322,8 +8629,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "13 execuções; última 2026-10-05T14:03:31Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
@@ -8331,8 +8639,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "3 execuções; última 2026-12-08T15:01:12Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_NUNCA_RODOU",
@@ -8340,8 +8649,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "0 execuções; última -",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_CANCELLED",
@@ -8349,8 +8659,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "8 execuções; última 2026-09-30T23:46:59Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8358,8 +8669,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "16 execuções; última 2026-10-01T12:51:57Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8367,8 +8679,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "2 execuções; última 2026-10-01T13:56:58Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_NUNCA_RODOU",
@@ -8376,8 +8689,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "0 execuções; última -",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8385,8 +8699,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "9 execuções; última 2026-10-01T11:29:32Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
@@ -8394,8 +8709,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "1 execuções; última 2026-12-08T08:43:20Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
@@ -8403,8 +8719,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "123 execuções; última 2026-12-14T14:01:29Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
@@ -8412,8 +8729,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "82 execuções; última 2026-12-14T14:01:30Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8421,8 +8739,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "6 execuções; última 2026-09-26T23:14:49Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_NUNCA_RODOU",
@@ -8430,8 +8749,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "0 execuções; última -",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8439,8 +8759,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "29 execuções; última 2026-09-24T18:30:06Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8448,17 +8769,19 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "21 execuções; última 2026-09-26T08:29:59Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
    "id": ".github/workflows/proof-inventory.yml",
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
-   "falta": "1806 execuções; última 2026-12-23T13:42:36Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "falta": "1815 execuções; última 2026-12-24T21:04:38Z",
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
@@ -8466,8 +8789,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "1143 execuções; última 2026-12-23T02:00:14Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8475,17 +8799,19 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "8 execuções; última 2026-11-22T08:01:10Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
    "id": ".github/workflows/r01-terminal-kernel-audit.yml",
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
-   "falta": "146 execuções; última 2026-12-23T13:42:34Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "falta": "154 execuções; última 2026-12-24T21:04:36Z",
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8493,8 +8819,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "2 execuções; última 2026-09-24T07:39:29Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8502,8 +8829,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "138 execuções; última 2026-09-24T18:37:41Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
@@ -8511,8 +8839,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "3 execuções; última 2026-12-08T20:21:04Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8520,8 +8849,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "17 execuções; última 2026-09-24T22:44:08Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8529,17 +8859,19 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "10 execuções; última 2026-10-06T19:03:14Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
    "id": ".github/workflows/sync-certified-inventory.yml",
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
-   "falta": "99 execuções; última 2026-12-23T13:42:32Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "falta": "107 execuções; última 2026-12-24T21:04:35Z",
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
@@ -8547,8 +8879,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "1 execuções; última 2026-12-22T10:29:11Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
@@ -8556,8 +8889,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "26 execuções; última 2026-12-22T13:35:16Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
@@ -8565,8 +8899,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "7 execuções; última 2026-12-21T21:40:41Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8574,8 +8909,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "6 execuções; última 2026-10-01T17:52:10Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_NUNCA_RODOU",
@@ -8583,8 +8919,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "0 execuções; última -",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_FAILURE",
@@ -8592,8 +8929,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "5 execuções; última 2026-09-26T23:04:18Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_CANCELLED",
@@ -8601,17 +8939,19 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "23 execuções; última 2026-09-30T23:47:01Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "WORKFLOW_STARTUP_FAILURE",
    "id": ".github/workflows/v21-closed-chain.yml",
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
-   "falta": "121 execuções; última 2026-12-23T13:42:36Z",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "falta": "129 execuções; última 2026-12-24T21:04:36Z",
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "CI_GITHUB_ACTIONS"
   },
   {
    "tipo": "PR_ABERTO",
@@ -8619,8 +8959,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "AUDIT T0–G8 — Temple outer gates — DO NOT MERGE",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "INTENCIONAL_NAO_MESCLAR"
   },
   {
    "tipo": "PR_ABERTO",
@@ -8628,8 +8969,9 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "AUDIT C1–C5 — Temple inner chambers — DO NOT MERGE",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "INTENCIONAL_NAO_MESCLAR"
   },
   {
    "tipo": "PR_ABERTO",
@@ -8637,21 +8979,41 @@
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "AUDIT — Holy of Holies formal closure — DO NOT MERGE",
-   "fonte": "registro/bloqueios/API_20261223.json",
-   "destravavel_sem_matematica_nova": false
+   "fonte": "registro/bloqueios/API_20261224.json",
+   "destravavel_sem_matematica_nova": false,
+   "classe_operacional": "INTENCIONAL_NAO_MESCLAR"
   },
   {
    "tipo": "RAMO_A_FRENTE_DO_MAIN",
-   "id": "shanti/hipoteses-classes-20261223",
+   "id": "shanti/agentes-travas-custo",
    "problema": "GLOBAL",
    "estado": "VERIFICATION_REQUIRED",
    "falta": "1 commit(s) fora do main",
    "fonte": "git",
-   "destravavel_sem_matematica_nova": true
+   "destravavel_sem_matematica_nova": true,
+   "classe_operacional": "REPOSITORIO_SEM_MATEMATICA"
   }
  ],
+ "restantes_por_classe_operacional": {
+  "MATEMATICA_ABERTA_OU_EXTERNA": 255,
+  "CI_GITHUB_ACTIONS": 59,
+  "REPOSITORIO_SEM_MATEMATICA": 3,
+  "INTENCIONAL_NAO_MESCLAR": 3,
+  "CONTA_DO_TITULAR": 2,
+  "AMBIENTE_CONTORNADO": 1,
+  "COORDENACAO_ENTRE_SESSOES": 1
+ },
+ "classes_operacionais": {
+  "MATEMATICA_ABERTA_OU_EXTERNA": "exige matemática nova ou formalização que não está na Mathlib; vai ao motor de formalização",
+  "REPOSITORIO_SEM_MATEMATICA": "arquivos, registro ou build do próprio repositório; destravável sem matemática nova",
+  "CONTA_DO_TITULAR": "só o dono da conta destrava (GitHub Actions, credenciais, tokens)",
+  "CI_GITHUB_ACTIONS": "workflow do GitHub Actions; com BL-001 (startup_failure em todo workflow) nenhum job roda; a compilação e a auditoria seguem no Railway (atk-kernel-gate, mcore-lean-audit)",
+  "AMBIENTE_CONTORNADO": "limite do ambiente das sessões, contornado pelo Railway",
+  "COORDENACAO_ENTRE_SESSOES": "recurso compartilhado entre sessões; não trava o kernel",
+  "INTENCIONAL_NAO_MESCLAR": "o próprio item pede para não mesclar; não é bloqueio do fluxo"
+ },
  "kernel_local": {
-  "gerado_em_utc": "2026-12-24T20:35:00Z",
+  "gerado_em_utc": "2026-12-24T21:20:00Z",
   "servico": "Railway / Shanti Draconis - M-Core / research / mcore-lean-audit",
   "rodadas": [
    {
@@ -8674,38 +9036,43 @@
     "janela_utc": "2026-12-24T20:18/20:26",
     "recursos": "4 vCPU, 16 GB",
     "resultado": "import conjunto de ATK, ATKExtra, ATKClosureAudit, FINAL_ROOT e 28 órfãos: JUNTOS_OK; ATK.SD001CompleteAudit retirado (environment already contains 'SD001PrecisionGate.Representation._sizeOf_1' from ATK.SD001PrecisionGate)"
+   },
+   {
+    "implantacao": "consolidação (commit 52c294a)",
+    "commit": "52c294a79a68bacd11c4b3bd48bbceec451859c1",
+    "janela_utc": "2026-12-24T21:03/21:07",
+    "recursos": "4 vCPU, 16 GB",
+    "resultado": "ramo consolidado (#305, #306, MW/B2, 4 módulos novos no ATKExtra): lake build dos 4 alvos rc=0 (253 s); #auditoria_atk teoremas=15967 ok=15967 proibidos=0 axiomas_atk=0; nenhum módulo de ATK/ fora dos alvos"
    }
   ],
-  "custo_usd_preco_de_lista": 0.22,
+  "custo_usd_preco_de_lista": 0.23,
   "auditoria_axiomas": {
    "arquivo": "atk-kernel/audits/auditoria_axiomas.tsv",
-   "sha256": "a9a7a8c96dda2a0e91263f860d6e27e5f410ea94137461085b02bfc1e305ce04",
-   "teoremas": 15583,
-   "ok": 15583,
+   "sha256": "244b3cb78e71641026a399959163fc6aa1ce8da33ba6e5d2b6c9f2808f286d3f",
+   "teoremas": 15967,
+   "ok": 15967,
    "proibidos": 0,
-   "axiomas_atk": 0
+   "axiomas_atk": 0,
+   "commit": "52c294a"
   },
   "proveniencia": {
    "arquivo": "atk-kernel/audits/provenance.json",
    "fontes": 906,
-   "fontes_divergentes_do_main_ba72f40": 0,
-   "commit_at_freeze": "2ea42e3d16b45078691eb43e43231d6d05a1fb4a"
+   "raizes_seladas": 3,
+   "commit_at_freeze": "52c294a79a68bacd11c4b3bd48bbceec451859c1"
   },
   "orfaos": {
    "total": 32,
    "compilaram": 29,
-   "no_ATKExtra": 28,
+   "no_ATKExtra": 32,
    "teoremas_auditados": 516,
    "proibidos": 0,
    "arquivo": "atk-kernel/audits/auditoria_orfaos_20261224.tsv",
-   "fora": {
-    "ATK.ClassicalLogOrder": "ATK/ClassicalLogOrder.lean:3:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'",
-    "ATK.ResidualCriticalOrder": "ATK/ResidualCriticalOrder.lean:27:56: error: No goals to be solved",
-    "ATK.UniversalIndeterminacy": "ATK/UniversalIndeterminacy.lean:88:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
-    "ATK.SD001CompleteAudit": "compila sozinho, mas repete declarações de ATK.SD001PrecisionGate (SD001PrecisionGate.Representation._sizeOf_1)"
-   }
+   "fora": {},
+   "nota": "24/12 21:07: os 32 estão nos alvos. ClassicalLogOrder, ResidualCriticalOrder e UniversalIndeterminacy corrigidos no PR #305 (COMPILADO no gate, fonte 4a39c58); SD001CompleteAudit importa os módulos SD001 de mesmo enunciado em vez de repetir as declarações"
   },
   "script": "atk-kernel/audit-full.sh e atk-kernel/audit-orfaos-juntos.sh no ramo bloqueios/auditoria-railway-20261224",
-  "estado_do_servico_apos": "comando de início vazio, 2 vCPU, 4 GB; fonte fixada em bloqueios/auditoria-railway-20261224 @10123aa (antes: main @b154b95)"
+  "estado_do_servico_apos": "comando de início vazio, 2 vCPU, 4 GB; fonte fixada em registro/consolidacao-20261224 @52c294a (antes: main @b154b95)",
+  "custo_nota": "mcore-lean-audit em 24/12 até 21:10 UTC, preço de lista; a rodada de 21:03 pode ainda não estar toda na medição"
  }
 }

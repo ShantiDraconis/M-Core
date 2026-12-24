@@ -14,6 +14,7 @@ gravado em --api. Regra de contagem: um bloqueio é um item que impede um estado
 (VERIFIED/CLOSED_MATH) ou que impede o kernel de julgar algo. Itens repetidos em vários
 registros contam uma vez, pelo id canônico (elo do FINAL_ROOT, nome Lean, caminho).
 """
+import datetime
 import argparse, collections, hashlib, json, os, re, subprocess
 
 ABERTOS = ["OPEN_MATH", "PARAMETER_UNRESOLVED", "WITNESS_REQUIRED", "PROOF_REQUIRED",
@@ -288,6 +289,8 @@ def main():
     prov = json.load(open("atk-kernel/audits/provenance.json"))
     prov_files = prov["files"] if isinstance(prov["files"], dict) else {}
     atk_build = sorted(p for p in no_build if p.startswith("atk-kernel/"))
+    fora_por_desenho = set(prov.get("raizes_seladas", {}).get("fora", {}))  # ex.: ATKExterno.lean (provas externas)
+    atk_build = [p for p in atk_build if os.path.relpath(p, "atk-kernel") not in fora_por_desenho]
     sem_prov = [p for p in atk_build if os.path.relpath(p, "atk-kernel") not in prov_files]
     mudou = [p for p in atk_build if os.path.relpath(p, "atk-kernel") in prov_files
              and prov_files[os.path.relpath(p, "atk-kernel")] != arqs[p]["sha256"]]
@@ -385,7 +388,7 @@ def main():
     abertos = itens
     out = {
         "schema": "mcore.registro.v1/bloqueios-quantitativo",
-        "data": "2026-12-23",
+        "data": datetime.date.today().isoformat(),
         "base_main": git("rev-parse", "origin/main").strip(),
         "regra": "um bloqueio impede um estado de subir ou impede o kernel de julgar; repetidos contam uma vez pelo id canônico; nada é inventado",
         "total_bloqueios": len(itens_total),
