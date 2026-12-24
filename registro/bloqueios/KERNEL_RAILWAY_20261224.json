@@ -1,0 +1,58 @@
+{
+  "gerado_em_utc": "2026-12-24T20:35:00Z",
+  "servico": "Railway / Shanti Draconis - M-Core / research / mcore-lean-audit",
+  "rodadas": [
+    {
+      "implantacao": "c263e493",
+      "commit": "2ea42e3d16b45078691eb43e43231d6d05a1fb4a",
+      "janela_utc": "2026-12-24T09:36/10:45",
+      "recursos": "8 GB",
+      "resultado": "build parou em 9467/9588 com exit 137 (memória) em ATK.BealCaixasReflexao; auditoria não rodou"
+    },
+    {
+      "implantacao": "c0f129ab",
+      "commit": "2ea42e3d16b45078691eb43e43231d6d05a1fb4a",
+      "janela_utc": "2026-12-24T20:03/20:15",
+      "recursos": "4 vCPU, 16 GB",
+      "resultado": "lake build ATK ATKExtra FINAL_ROOT ATKClosureAudit rc=0 (311 s); #auditoria_atk teoremas=15583 ok=15583 proibidos=0 axiomas_atk=0"
+    },
+    {
+      "implantacao": "24dc27c0 e seguinte",
+      "commit": "10123aa5f0eef45974e62fb77bb4a6bea8bfb76b",
+      "janela_utc": "2026-12-24T20:18/20:26",
+      "recursos": "4 vCPU, 16 GB",
+      "resultado": "import conjunto de ATK, ATKExtra, ATKClosureAudit, FINAL_ROOT e 28 órfãos: JUNTOS_OK; ATK.SD001CompleteAudit retirado (environment already contains 'SD001PrecisionGate.Representation._sizeOf_1' from ATK.SD001PrecisionGate)"
+    }
+  ],
+  "custo_usd_preco_de_lista": 0.22,
+  "auditoria_axiomas": {
+    "arquivo": "atk-kernel/audits/auditoria_axiomas.tsv",
+    "sha256": "a9a7a8c96dda2a0e91263f860d6e27e5f410ea94137461085b02bfc1e305ce04",
+    "teoremas": 15583,
+    "ok": 15583,
+    "proibidos": 0,
+    "axiomas_atk": 0
+  },
+  "proveniencia": {
+    "arquivo": "atk-kernel/audits/provenance.json",
+    "fontes": 906,
+    "fontes_divergentes_do_main_ba72f40": 0,
+    "commit_at_freeze": "2ea42e3d16b45078691eb43e43231d6d05a1fb4a"
+  },
+  "orfaos": {
+    "total": 32,
+    "compilaram": 29,
+    "no_ATKExtra": 28,
+    "teoremas_auditados": 516,
+    "proibidos": 0,
+    "arquivo": "atk-kernel/audits/auditoria_orfaos_20261224.tsv",
+    "fora": {
+      "ATK.ClassicalLogOrder": "ATK/ClassicalLogOrder.lean:3:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'",
+      "ATK.ResidualCriticalOrder": "ATK/ResidualCriticalOrder.lean:27:56: error: No goals to be solved",
+      "ATK.UniversalIndeterminacy": "ATK/UniversalIndeterminacy.lean:88:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "ATK.SD001CompleteAudit": "compila sozinho, mas repete declarações de ATK.SD001PrecisionGate (SD001PrecisionGate.Representation._sizeOf_1)"
+    }
+  },
+  "script": "atk-kernel/audit-full.sh e atk-kernel/audit-orfaos-juntos.sh no ramo bloqueios/auditoria-railway-20261224",
+  "estado_do_servico_apos": "comando de início vazio, 2 vCPU, 4 GB; fonte fixada em bloqueios/auditoria-railway-20261224 @10123aa (antes: main @b154b95)"
+}
