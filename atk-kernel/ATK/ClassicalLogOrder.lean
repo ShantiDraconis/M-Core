@@ -1,6 +1,6 @@
 import Mathlib
 namespace ATK.ClassicalLogOrder
-def order (x d v : ℝ) : ℝ := -x * v / d
+noncomputable def order (x d v : ℝ) : ℝ := -x * v / d
 theorem order_power_model (x d p : ℝ) (hx : x ≠ 0) (hd : d ≠ 0) :
     order x d (-p * d / x) = p := by
   unfold order

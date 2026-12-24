@@ -24,7 +24,7 @@ theorem capture_bound (D : ℕ → ℝ) (L : ℝ) (hL : 0 < L)
   intro n hn
   have hp : 0 < D n := lt_of_lt_of_le hL (hf n)
   calc
-    1-D (n+1)/D n = (D n-D (n+1))/D n := by field_simp; ring
+    1-D (n+1)/D n = (D n-D (n+1))/D n := by field_simp
     _ ≤ (D n-D (n+1))/L := by
       apply div_le_div_of_nonneg_left (sub_nonneg.mpr (hm n)) hL (hf n)
 end ATK.ResidualCriticalOrder

@@ -85,7 +85,7 @@ theorem order_log (p t : ℝ) (ht : 0 < t) :
 
 theorem nested_power (p q t : ℝ) (ht : 0 < t) :
     O p t ^ O q t = Real.exp (O q t * (p * Real.log t)) := by
-  rw [power_log _ _ (Real.rpow_pos_of_pos ht p), order_log _ _ ht]
+  rw [power_log (O p t) (O q t) (Real.rpow_pos_of_pos ht p), order_log _ _ ht]
 
 theorem reciprocal_order (p t : ℝ) (ht : 0 < t) :
     O p t * O (-p) t = 1 := by
