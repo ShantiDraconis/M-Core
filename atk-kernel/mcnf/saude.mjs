@@ -23,6 +23,27 @@ function maisRecente(pasta) {
 }
 
 const runtime = lerJson(join(dir, 'runtime.json')) || {};
+const inicio = Number(process.env.SAUDE_INICIO) * 1000 || 0;
+const desde = p => { try { return statSync(p).mtimeMs >= inicio; } catch { return false; } };
+// Lotes verificados nesta execução (manual/<lote>/verificacao.json).
+function lotes() {
+  const base = join(dir, 'manual'); if (!existsSync(base)) return {lotes: 0, ok: 0, total: 0};
+  let n = 0, ok = 0, total = 0;
+  for (const l of readdirSync(base)) { const v = join(base, l, 'verificacao.json'); if (!desde(v)) continue;
+    n++; for (const r of lerJson(v)?.resultados || []) { total++; if (r.estado === 'KERNEL_OK') ok++; } }
+  return {lotes: n, ok, total};
+}
+// Chamadas pagas nesta execução: registros de gasto/ criados depois do início.
+function chamadasApi() {
+  const g = join(dir, 'gasto'); if (!existsSync(g)) return 0;
+  return readdirSync(g).filter(f => f.endsWith('.json') && desde(join(g, f))).length;
+}
+// Checkpoints que a próxima execução retoma (ficam no volume; um reinício parte deles).
+const CHECKPOINTS = ['runtime.json', 'convergencia.json', 'censo/catalogo.json', 'diretor/evidencias.json', 'registro/RESOLUCAO_100.json'];
+const checkpoints = Object.fromEntries(CHECKPOINTS.map(f => { const p = join(dir, f);
+  try { const st = statSync(p); return [f, {atualizado_em: new Date(st.mtimeMs).toISOString(), nesta_execucao: st.mtimeMs >= inicio, valido: !!lerJson(p)}]; }
+  catch { return [f, null]; } }));
+const relDireto = process.env.SAUDE_RELATORIO_DIRETO;
 const trava = lerTrava();
 const env = process.env;
 const saude = {
@@ -30,7 +51,11 @@ const saude = {
   diretor: env.SAUDE_DIRETOR || 'desconhecido',          // ok | falhou | desligado
   censo: env.SAUDE_CENSO || 'desconhecido',              // ok | falhou | desligado
   kernel: env.SAUDE_KERNEL || 'desconhecido',            // pronto | indisponivel
+  rota_direta: env.SAUDE_DIRETA ? (env.SAUDE_DIRETA === 'ok' && relDireto && !desde(relDireto) ? 'sem_relatorio' : env.SAUDE_DIRETA) : 'desconhecido',
+  lotes: lotes(),                                        // lotes verificados no kernel nesta execução
+  pos_processamento: env.SAUDE_POS || 'desconhecido',    // convergência, resolução, evidência FDE, registro
   agentes: env.SAUDE_AGENTES || 'desconhecido',          // executado | pausado | falhou
+  chamadas_api_nesta_execucao: chamadasApi(),
   pausa: env.SAUDE_PAUSA || null,                        // motivo da pausa dos agentes (trava ou teto)
   ciclo: Number.isInteger(runtime.cycle) ? runtime.cycle : null,
   status_ciclo: runtime.status || null,
@@ -40,6 +65,7 @@ const saude = {
   orcamento_usd: orcamento(),
   saida_diretor: maisRecente(join(dir, 'diretor')),
   saida_censo: maisRecente(join(dir, 'censo')),
+  checkpoints,
 };
 const linha = JSON.stringify(saude);
 if (/sk-ant-|ghp_|github_pat_/.test(linha)) { console.log('SHANTI_SAUDE_RETIDA'); process.exit(0); }
@@ -69,7 +95,7 @@ try {
   mkdirSync(join(w, 'registro/agentes'), {recursive: true});
   writeFileSync(join(w, 'registro/agentes/STATUS.json'), JSON.stringify(saude, null, 2) + '\n');
   git(['add', 'registro/agentes/STATUS.json'], w);
-  const msg = `Saúde: diretor ${saude.diretor}, censo ${saude.censo}, agentes ${saude.agentes}${saude.pausa ? ` (${saude.pausa})` : ''} [skip ci]`;
+  const msg = `Saúde: diretor ${saude.diretor}, censo ${saude.censo}, direta ${saude.rota_direta}, agentes ${saude.agentes}${saude.pausa ? ` (${saude.pausa})` : ''} [skip ci]`;
   r = git(['-c', 'user.name=shanti-agentes-ia', '-c', 'user.email=agentes@users.noreply.github.com', 'commit', '-q', '-m', msg], w);
   if (r.status !== 0) throw Error('commit falhou: ' + semSegredo(r.stderr || r.stdout));
   r = git(['push', '-q', 'origin', `HEAD:refs/heads/${branch}`], w);
