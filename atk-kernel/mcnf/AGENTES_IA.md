@@ -26,6 +26,8 @@ credencial está configurada; os demais da lista são pulados até a credencial 
 | `MCORE_MAX_JOBS` | 5 | pacotes por ciclo (teto de gasto) |
 | `MCORE_CYCLE_SECONDS` | 21600 | intervalo entre ciclos (6 h) |
 | `MCORE_MAX_CYCLES` | 0 | ciclos por deploy (0 = sem limite; 1 = ciclo de teste) |
+| `MCORE_GITHUB_TOKEN_REGISTRO` | — | token do GitHub com escrita só no M-Core (Contents: Read and write); cada ciclo publica relatório e arquivos em `registro/agentes/ciclo-NNN/` na branch `railway/agentes-ciclos` |
+| `MCORE_CICLO_FINAL` | 0 | teto global persistente: nenhuma execução passa do ciclo N do volume (0 = sem teto) |
 | `MCORE_MAX_TOKENS` | 6000 | tokens de saída por pacote |
 | `MCORE_VERIFY` | 1 | compila o código devolvido no kernel |
 

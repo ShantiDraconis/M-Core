@@ -14,6 +14,8 @@ const num=(v,d)=>{const n=Number(v);return Number.isFinite(n)?n:d;};
 const maxJobs=Math.max(1,Math.floor(num(process.env.MCORE_MAX_JOBS,5)));
 const cycleSeconds=Math.max(60,num(process.env.MCORE_CYCLE_SECONDS,21600));
 const maxCycles=Math.max(0,Math.floor(num(process.env.MCORE_MAX_CYCLES,0)));
+// Teto global (persistente): nenhum ciclo de número maior que MCORE_CICLO_FINAL começa (0 = sem teto).
+const cicloFinal=Math.max(0,Math.floor(num(process.env.MCORE_CICLO_FINAL,0)));
 const verify=process.env.MCORE_VERIFY==='1';
 // Memória do delta: por tarefa e por hash do pacote, quantas tentativas respondidas e o último estado no kernel.
 const memPath=join(dir,'agentes_memoria.json');process.env.MCORE_AGENTES_MEMORIA=memPath;
@@ -66,6 +68,7 @@ while(true){
  const eligible=plan.jobs.filter(j=>j.state==='queued');
  if(!worker){save('runtime.json',{cycle,status:'BLOCKED_NO_MATHEMATICAL_WORKER',queued:eligible.length,certificate_issued:false});console.error('BLOCKED_NO_MATHEMATICAL_WORKER');process.exit(78);}
  if(!eligible.length){save('runtime.json',{cycle,status:'NO_QUEUED_JOBS',certificate_issued:false});console.log('NO_QUEUED_JOBS');process.exit(0);}
+ if(cicloFinal&&cycle>=cicloFinal){save('runtime.json',{cycle,status:'TETO_ATINGIDO',ciclo_final:cicloFinal,certificate_issued:false});console.log('SHANTI_AGENTES_TETO '+JSON.stringify({ciclo:cycle,final:cicloFinal}));process.exit(0);}
  cycle++;const output=join(dir,'cycle-'+cycle);mkdirSync(output,{recursive:true});
  const n=Math.min(maxJobs,eligible.length),offset=((cycle-1)*maxJobs)%eligible.length;
  save('runtime.json',{cycle,status:'IN_PROGRESS',jobs:n,offset,queued:eligible.length,certificate_issued:false});
@@ -74,6 +77,10 @@ while(true){
  atualizarMemoria(output,verificacao,cycle);
  const status=verify?'WORKER_RESULTS_KERNEL_CHECKED':'WORKER_RESULTS_UNVERIFIED';
  save('runtime.json',{cycle,status,jobs:n,offset,queued:eligible.length,result,verificacao,certificate_issued:false});
+ // Motivo de cada worker_failed no log (sem segredos): fim do stderr do executor, com chaves mascaradas.
+ const mascara=t=>String(t||'').replace(/sk-ant-[A-Za-z0-9_-]+/g,'sk-ant-***').replace(/(x-api-key|authorization|bearer)\s*[:=]?\s*\S+/gi,'$1 ***');
+ for(const r of result.results.filter(r=>r.state==='worker_failed'))
+  console.log('SHANTI_AGENTES_FALHA '+JSON.stringify({cycle,job:r.id,exit:r.exit,signal:r.signal||null,error:r.error||null,stderr:mascara(r.stderr).trim().split('\n').slice(0,3).join(' | ').slice(0,600)}));
  console.log('SHANTI_AGENTES_CICLO '+JSON.stringify({cycle,status,jobs:n,offset,queued:eligible.length,
   estados:result.results.reduce((a,r)=>(a[r.state]=(a[r.state]||0)+1,a),{}),delta:result.delta,verificacao:verificacao&&(verificacao.resumo||verificacao)}));
  }catch(e){save('runtime.json',{cycle,status:'ERROR',error:String(e),certificate_issued:false});console.error(e);process.exit(1);}
