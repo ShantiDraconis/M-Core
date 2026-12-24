@@ -30,7 +30,7 @@ credencial está configurada; os demais da lista são pulados até a credencial 
 | `MCORE_ORCAMENTO_USD` | — (obrigatório com provedor pago) | teto do gasto acumulado em tokens; sem ele nenhuma chamada paga sai |
 | `MCORE_DESTRAVAR` | — | id da trava em `TRAVA_AGENTES.json`; libera os ciclos e força novo pré-voo |
 | `MCORE_PRECO_ENTRADA_USD_MTOK`, `MCORE_PRECO_SAIDA_USD_MTOK` | tabela (Opus 5.6: 4 e 20) | preço por milhão de tokens, para modelo fora da tabela |
-| `MCORE_CICLO_FINAL` | 0 | teto global persistente: nenhuma execução passa do ciclo N do volume (0 = sem teto) |
+| `MCORE_CICLO_FINAL` | 0 | teto global persistente: nenhum ciclo de agentes passa do ciclo N do volume (0 = sem teto); diretor, censo e lotes continuam rodando |
 | `MCORE_MAX_TOKENS` | 6000 | tokens de saída por pacote |
 | `MCORE_VERIFY` | 1 | compila o código devolvido no kernel |
 
@@ -91,7 +91,17 @@ MCORE_MAX_JOBS=3 MCORE_MAX_CYCLES=1 MCORE_VERIFY=1 MCORE_LEAN_CMD=lean node atk-
 ## Travas de custo
 
 `travas_custo.mjs`, usado pelo executor e pelo laço:
-- **Recusa ou saída vazia:** uma resposta com `stop_reason: "refusal"` ou 0 tokens de saída cria `TRAVA_AGENTES.json` (motivo, categoria, request id). Os pacotes seguintes não chamam o provedor, e as execuções agendadas param no início (`SHANTI_AGENTES_TRAVADO`) até `MCORE_DESTRAVAR` receber o id da trava. Nada aqui reescreve pacotes ou troca de modelo para passar por uma recusa.
+- **Recusa ou saída vazia:** uma resposta com `stop_reason: "refusal"` ou 0 tokens de saída cria `TRAVA_AGENTES.json` (motivo, categoria, request id). Os pacotes seguintes não chamam o provedor, e as execuções agendadas pulam só a fase dos agentes (`SHANTI_AGENTES_TRAVADO`, depois `SHANTI_AGENTES_PAUSADO`) até `MCORE_DESTRAVAR` receber o id da trava. Nada aqui reescreve pacotes ou troca de modelo para passar por uma recusa.
 - **Pré-voo:** depois de trocar chave, modelo, provedores ou executor, ou de destravar, o ciclo leva só 1 pacote (`SHANTI_AGENTES_PREVOO`). Os ciclos voltam a 5 pacotes só depois de uma resposta com saída.
 - **Orçamento:** cada chamada paga grava tokens e custo estimado em `gasto/`. Antes de cada chamada, gasto acumulado + estimativa conservadora (entrada pelo tamanho do pacote e saída no teto `MCORE_MAX_TOKENS`) tem de caber em `MCORE_ORCAMENTO_USD`; se não couber, trava com motivo `orcamento`.
 - **Relatório:** `RELATORIO.json` e `SHANTI_AGENTES_RELATORIO` trazem custo por pacote, custo do ciclo, gasto acumulado, orçamento, request id e a trava.
+
+## Saúde de cada execução
+
+Toda execução agendada termina com `saude.mjs`, que não chama nenhum modelo:
+- imprime `SHANTI_SAUDE {...}` no log e grava `$MCORE_STATE_DIR/SAUDE.json`;
+- com `MCORE_GITHUB_TOKEN_REGISTRO`, publica `registro/agentes/STATUS.json` na branch `railway/agentes-ciclos` (`[skip ci]`).
+
+Campos: `diretor`, `censo` (ok, falhou, desligado), `kernel` (pronto, indisponivel, desligado), `agentes` (executado, pausado, falhou), `pausa` (trava ou teto), `ciclo`, `teto`, `trava`, `gasto_acumulado_usd`, `orcamento_usd`, e a data do arquivo mais novo em `diretor/` e `censo/`. Se `gerado_em` tiver mais de 6 horas, a execução agendada não rodou.
+
+Trava e teto pausam só a fase paga: diretor inline, rota direta, lotes, convergência, registro e censo rodam em toda execução.
