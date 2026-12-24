@@ -3,7 +3,7 @@
 
 Para cada uma das 7 linhas de `scripts/terminal_gates.json`, a linha só é verde se:
   1. o arquivo do portão existe e compilou (`reports/file_status.txt` = OK);
-  2. a fonte declara literalmente `theorem <nome> : <enunciado> :=` (sem hipóteses);
+  2. a forma textual é diagnóstica; o tipo oficial sem hipóteses é verificado pelo Lean;
   3. `#print axioms <teorema>` ⊆ {propext, Classical.choice, Quot.sound};
   4. a fonte não tem sorry/admit/axiom fora de comentários;
   5. o TIPO elaborado do teorema é o enunciado oficial: `example : _root_.<enunciado> := <teorema>`
@@ -99,7 +99,8 @@ def _gate(root, axioms, fstatus, gate_file, gate_thm, statement, statement_root=
     ax = axioms.get(gate_thm)
     certified = ax is not None and set(ax) <= ALLOWED
     flags = _flags(path) if present else []
-    pre = present and compiled and literal and certified and not flags
+    # DC-014: literal is diagnostic; the elaborated official type is authoritative.
+    pre = present and compiled and certified and not flags
     typed, twhy = False, "não verificado"
     if pre:
         if statement_root:
@@ -111,8 +112,6 @@ def _gate(root, axioms, fstatus, gate_file, gate_thm, statement, statement_root=
         why = "portão ausente (nenhuma prova sem hipóteses foi fornecida)"
     elif not compiled:
         why = "não compilou"
-    elif not literal:
-        why = "a fonte não declara literalmente o enunciado sem hipóteses"
     elif not certified:
         why = "axiomas fora do padrão ou sem #print axioms"
     elif flags:
