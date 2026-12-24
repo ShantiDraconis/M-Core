@@ -12,6 +12,7 @@ import {readFileSync,writeFileSync,existsSync,readdirSync,mkdirSync,mkdtempSync,
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
+import {lerTrava, gastoTotal, orcamento} from './travas_custo.mjs';
 
 const dir = process.argv[2] || process.env.MCORE_STATE_DIR || '/data/agentes';
 const lerJson = p => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } };
@@ -59,7 +60,8 @@ for (const f of arquivosJob) {
   pacotes.push({job: r.id, estado_worker: r.state, exit: r.exit ?? null, sinal: r.signal || null, erro: r.error || null,
     stderr: r.state === 'worker_failed' ? mascarar(String(r.stderr || '').trim()).slice(0, 2000) : undefined,
     provedor: ret?.executor?.provider || null, modelo: ret?.executor?.model || null,
-    tokens: {entrada: e, saida: s}, custo_usd_informado: uso?.total_cost_usd ?? null,
+    tokens: {entrada: e, saida: s}, custo_usd_estimado: ret?.custo_usd ?? null, custo_usd_informado: uso?.total_cost_usd ?? null,
+    request_id: ret?.parada?.request_id || null,
     tipo_resposta: ret?.resposta?.tipo || null, parada: ret?.parada || null,
     inicio_resposta: ret?.resposta?.bruto != null ? mascarar(String(ret.resposta.bruto)).slice(0, 300) : null, kernel: v.estado || null, motivo_kernel: v.motivo ? mascarar(v.motivo).slice(0, 1000) : null,
     packet_hash: r.packet_hash || null});
@@ -72,9 +74,11 @@ const relatorio = {ciclo, status: runtime.status, gerado_em: new Date().toISOStr
   fila: runtime.queued ?? null,
   estados: pacotes.reduce((a, p) => (a[p.estado_worker] = (a[p.estado_worker] || 0) + 1, a), {}),
   kernel: pacotes.reduce((a, p) => (p.kernel && (a[p.kernel] = (a[p.kernel] || 0) + 1), a), {}),
-  tokens, verificacao_resumo: verificacao?.resumo || null, pacotes, certificate_issued: false};
-const resumoLog = {ciclo, estados: relatorio.estados, kernel: relatorio.kernel, tokens,
-  respostas: pacotes.filter(p => p.estado_worker !== 'worker_failed').map(p => ({job: p.job, tipo: p.tipo_resposta, parada: p.parada, saida: p.tokens.saida, inicio: (p.inicio_resposta || '').slice(0, 160)})),
+  tokens, custo_ciclo_usd: +pacotes.reduce((a, p) => a + (Number(p.custo_usd_estimado) || 0), 0).toFixed(4),
+  gasto_acumulado_usd: +gastoTotal().toFixed(4), orcamento_usd: orcamento(), trava: lerTrava(),
+  verificacao_resumo: verificacao?.resumo || null, pacotes, certificate_issued: false};
+const resumoLog = {ciclo, estados: relatorio.estados, kernel: relatorio.kernel, tokens, custo_ciclo_usd: relatorio.custo_ciclo_usd, gasto_acumulado_usd: relatorio.gasto_acumulado_usd, orcamento_usd: relatorio.orcamento_usd, trava: relatorio.trava ? {id: relatorio.trava.id, motivo: relatorio.trava.motivo, categoria: relatorio.trava.categoria ?? null} : null,
+  respostas: pacotes.filter(p => p.estado_worker !== 'worker_failed').map(p => ({job: p.job, tipo: p.tipo_resposta, parada: p.parada, saida: p.tokens.saida, custo_usd: p.custo_usd_estimado, inicio: (p.inicio_resposta || '').slice(0, 160)})),
   falhas: pacotes.filter(p => p.estado_worker === 'worker_failed').map(p => ({job: p.job, exit: p.exit, erro: p.erro, stderr: (p.stderr || '').split('\n').slice(0, 2).join(' | ').slice(0, 400)}))};
 const linhaLog = mascarar(JSON.stringify(resumoLog));
 console.log('SHANTI_AGENTES_RELATORIO ' + (limpo(linhaLog) ? linhaLog : JSON.stringify({ciclo, aviso: 'resumo retido pela varredura de segredos'})));

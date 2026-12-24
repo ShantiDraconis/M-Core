@@ -19,6 +19,8 @@
 //   MCORE_MOCK       só para testes: ok | ruim
 import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {lerTrava, travar, gastoTotal, registrarGasto, orcamento, precos, custo, impressao, marcarPrevoo} from './travas_custo.mjs';
 
 const providers = (process.env.MCORE_PROVIDERS || process.env.MCORE_PROVIDER || 'anthropic')
   .split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
@@ -101,7 +103,8 @@ async function anthropic(sistema, usuario) {
   if (!r.ok) throw Error(`anthropic HTTP ${r.status}: ${JSON.stringify(j).slice(0, 500)}`);
   const tipos = (j.content || []).map(c => c.type);
   return {texto: (j.content || []).filter(c => c.type === 'text').map(c => c.text).join(''), uso: j.usage || null, model,
-    parada: {stop_reason: j.stop_reason || null, categoria: j.stop_details?.category ?? null, blocos: tipos}};
+    parada: {stop_reason: j.stop_reason || null, categoria: j.stop_details?.category ?? null, blocos: tipos,
+      request_id: r.headers.get('request-id') || j.id || null}};
 }
 
 async function compativel(nome, key, base, model, sistema, usuario) {
@@ -165,6 +168,23 @@ async function main() {
   const provider = (outros.length ? outros : ativos)[ordem % (outros.length || ativos.length)];
   const independencia = pacote.papel === 'reconstrucao_independente' ? (outros.length ? 'outro_provedor' : 'mesmo_provedor') : undefined;
   const usuario = 'Pacote do diretor (JSON):\n' + JSON.stringify(pacote);
+  // Travas de custo (travas_custo.mjs): nenhuma chamada paga com trava ativa ou sem orçamento que caiba.
+  const pago = provider === 'anthropic' || provider === 'openai' || provider === 'compat';
+  const modeloCusto = provider === 'anthropic' ? (process.env.ANTHROPIC_MODEL || process.env.MCORE_MODEL || 'claude-sonnet-5-5')
+    : provider === 'openai' ? (process.env.OPENAI_MODEL || process.env.MCORE_MODEL) : process.env.COMPAT_MODEL;
+  if (pago) {
+    const t = lerTrava();
+    if (t) throw Error(`agentes travados (${t.motivo}, id ${t.id}): nenhuma chamada paga até liberar com MCORE_DESTRAVAR`);
+    const teto = orcamento();
+    if (teto === null) throw Error('MCORE_ORCAMENTO_USD não definido: sem teto de gasto, nenhuma chamada paga');
+    if (!precos(modeloCusto)) throw Error(`sem preço para o modelo ${modeloCusto}: defina MCORE_PRECO_ENTRADA_USD_MTOK e MCORE_PRECO_SAIDA_USD_MTOK`);
+    const estimado = custo(modeloCusto, Math.ceil((SISTEMA.length + usuario.length) / 3), maxTokens);
+    const gasto = gastoTotal();
+    if (gasto + estimado > teto) {
+      const tr = travar('orcamento', {gasto_usd: +gasto.toFixed(4), estimado_usd: +estimado.toFixed(4), teto_usd: teto, job: pacote.id || null});
+      throw Error(`orçamento: gasto ${gasto.toFixed(2)} + estimado ${estimado.toFixed(2)} passa do teto ${teto} USD (trava ${tr.id})`);
+    }
+  }
   let saida;
   if (provider === 'mock') saida = {...mock(pacote), model: 'mock'};
   else if (provider === 'claude-code') saida = claudeCode(SISTEMA, usuario);
@@ -174,8 +194,22 @@ async function main() {
   else if (provider === 'compat') saida = await compativel('compat', process.env.COMPAT_API_KEY,
     process.env.COMPAT_BASE_URL, process.env.COMPAT_MODEL, SISTEMA, usuario);
   else throw Error('provedor desconhecido em MCORE_PROVIDERS: ' + provider);
+  let custoUsd = null;
+  if (pago) {
+    const u = saida.uso || {};
+    const entrada = Number(u.input_tokens ?? u.prompt_tokens ?? 0) + Number(u.cache_creation_input_tokens ?? 0) + Number(u.cache_read_input_tokens ?? 0);
+    const saidaTok = Number(u.output_tokens ?? u.completion_tokens ?? 0);
+    custoUsd = custo(modeloCusto, entrada, saidaTok);
+    registrarGasto({job: pacote.id || null, provider, modelo: modeloCusto, entrada, saida: saidaTok, custo_usd: custoUsd,
+      stop_reason: saida.parada?.stop_reason || null, request_id: saida.parada?.request_id || null});
+    // Recusa ou saída vazia: trava tudo no primeiro pacote; os demais nem chamam o provedor.
+    if (saida.parada?.stop_reason === 'refusal' || saidaTok === 0)
+      travar(saida.parada?.stop_reason === 'refusal' ? 'recusa' : 'saida_vazia',
+        {categoria: saida.parada?.categoria ?? null, request_id: saida.parada?.request_id || null, job: pacote.id || null, modelo: modeloCusto});
+    else marcarPrevoo(impressao(fileURLToPath(import.meta.url)), {job: pacote.id || null});
+  }
   const resposta = extrairJson(saida.texto);
-  process.stdout.write(JSON.stringify({executor: {provider, model: saida.model, ...(independencia ? {independencia} : {})}, uso: saida.uso, parada: saida.parada || null, resposta,
+  process.stdout.write(JSON.stringify({executor: {provider, model: saida.model, ...(independencia ? {independencia} : {})}, uso: saida.uso, parada: saida.parada || null, custo_usd: custoUsd, resposta,
     estado: 'nao_verificado', certificate_issued: false}));
 }
 

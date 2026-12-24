@@ -12,6 +12,12 @@ o seu resumo. registrar_delta.py transforma essas linhas em registro/KERNEL_DELT
   US$ 10/mês por GB, em uso pleno, 30 dias). Antes de cada módulo: teto total GATE_USD_TOTAL (padrão 2) para tudo
   (DELTA_PARADO); teto por lote GATE_USD_LOTE (padrão 0,40) encerra o lote (NAO_EXECUTADO_TETO_LOTE) e passa ao seguinte;
 - GATE_LOTES escolhe os lotes ("3", "2-4", "1,5"); padrão: todos.
+- checkpoint: cada resultado leva fecho_sha256 (sha256 do arquivo de cada módulo do fecho de imports ATK e do
+  gate/PIN.sha256). Um resultado COMPILADO ou FALHOU com o mesmo sha256 e o mesmo fecho_sha256 vale para pular,
+  venha do registro ou de um checkpoint, seja qual for o commit: o kernel já julgou exatamente esta fonte com estas
+  dependências. GATE_CHECKPOINT_DIR (padrão /data/gate-checkpoints quando /data está montado) recebe cada linha no
+  momento em que é emitida (fsync) em <commit>.jsonl e é lido no início: uma rodada cortada por teto, queda ou
+  limite recomeça só do que falta. Sem volume, as mesmas linhas ficam no log do Railway; registrar_delta.py as grava.
 
 uso (de atk-kernel/, dentro de run_targets.sh): python3 -I gate/delta_lotes.py OUT
 """
@@ -38,6 +44,29 @@ def vale(r):
     return not VALIDOS or any(str(r.get("commit_fonte", "")).startswith(c) for c in VALIDOS)
 INICIO = float(os.environ.get("GATE_INICIO", time.time()))  # início do serviço (prepare incluído)
 PADRAO = {"propext", "Classical.choice", "Quot.sound"}
+IMPORT = re.compile(r"^import\s+(ATK(?:\.[\w']+)+)", re.M)
+_ckdir = os.environ.get("GATE_CHECKPOINT_DIR", "/data/gate-checkpoints" if os.path.ismount("/data") else "")
+CKDIR = _ckdir if _ckdir and os.access(os.path.dirname(_ckdir.rstrip("/")) or "/", os.W_OK) else ""
+COMMIT = os.environ.get("RAILWAY_GIT_COMMIT_SHA", "") or os.environ.get("TARGET_SHA", "") or "sem_commit"
+_fechos = {}
+
+
+def fecho_sha256(m):
+    """sha256 do fecho de imports ATK de m (arquivo de cada módulo alcançado, m incluído) e do PIN."""
+    if m not in _fechos:
+        vistos, pilha = set(), [m]
+        while pilha:
+            x = pilha.pop()
+            if x in vistos:
+                continue
+            vistos.add(x)
+            pilha += IMPORT.findall(ler("ATK/" + x[4:].replace(".", "/") + ".lean"))
+        h = hashlib.sha256()
+        for x in sorted(vistos):
+            h.update(f"{x} {sha('ATK/' + x[4:].replace('.', '/') + '.lean')}\n".encode())
+        h.update(("PIN " + sha("gate/PIN.sha256")).encode())
+        _fechos[m] = h.hexdigest()
+    return _fechos[m]
 
 
 def custo(desde=INICIO):
@@ -57,10 +86,37 @@ def escolhidos(spec, n):
 def emitir(tipo, d):
     linha = tipo + " " + json.dumps(d, ensure_ascii=False)
     print(linha, flush=True)
-    with open(os.path.join(OUT, "delta.jsonl"), "a", encoding="utf-8") as f:
-        f.write(linha + "\n")
-        f.flush()
-        os.fsync(f.fileno())
+    destinos = [os.path.join(OUT, "delta.jsonl")]
+    if CKDIR:
+        destinos.append(os.path.join(CKDIR, COMMIT + ".jsonl"))
+    for p in destinos:
+        try:
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "a", encoding="utf-8") as f:
+                f.write(linha + "\n")
+                f.flush()
+                os.fsync(f.fileno())
+        except OSError as e:  # o log continua sendo a cópia de segurança
+            print(f"CHECKPOINT_FALHOU {p}: {e}", flush=True)
+
+
+def checkpoints():
+    """Resultados julgados pelo kernel nos checkpoints persistentes: (modulo, sha256, fecho_sha256) -> resultado."""
+    out = {}
+    if not CKDIR or not os.path.isdir(CKDIR):
+        return out
+    for nome in sorted(os.listdir(CKDIR)):
+        if not nome.endswith(".jsonl"):
+            continue
+        for l in open(os.path.join(CKDIR, nome), encoding="utf-8", errors="replace"):
+            if l.startswith("DELTA_RESULT "):
+                try:
+                    r = json.loads(l[len("DELTA_RESULT "):])
+                except ValueError:
+                    continue
+                if r.get("estado") in ("COMPILADO", "FALHOU") and r.get("fecho_sha256"):
+                    out[(r["modulo"], r["sha256"], r["fecho_sha256"])] = dict(r, commit_fonte=nome[:-6])
+    return out
 
 
 def sha(p):
@@ -96,10 +152,14 @@ def main():
     if os.path.exists(reg_p):
         for m, r in json.load(open(reg_p, encoding="utf-8")).get("modulos", {}).items():
             feito[m] = r
+    ck = checkpoints()
+    if CKDIR:
+        print(f"CHECKPOINT_DIR {CKDIR}: {len(ck)} resultados lidos", flush=True)
     ruins, total = set(), 0
     arq = {x["modulo"]: x["arquivo"][len("atk-kernel/"):] for l in plano["lotes"] for x in l["modulos"]}
     for m, r in feito.items():  # falha já registrada para a mesma fonte bloqueia os dependentes, em qualquer lote
-        if r.get("estado") == "FALHOU" and m in arq and r.get("sha256") == sha(arq[m]) and vale(r):
+        if (r.get("estado") == "FALHOU" and m in arq and r.get("sha256") == sha(arq[m])
+                and (r.get("fecho_sha256") == fecho_sha256(m) or (not r.get("fecho_sha256") and vale(r)))):
             ruins.add(m)
     lotes = escolhidos(os.environ.get("GATE_LOTES", ""), len(plano["lotes"]))
     for lote in plano["lotes"]:
@@ -111,13 +171,21 @@ def main():
         parar_lote = False
         for x in lote["modulos"]:
             m, f = x["modulo"], x["arquivo"][len("atk-kernel/"):]
-            base = {"lote": k, "modulo": m, "arquivo": x["arquivo"], "sha256": sha(f)}
-            r0 = feito.get(m)
-            if r0 and r0.get("sha256") == base["sha256"] and r0.get("estado") in ("COMPILADO", "FALHOU") and vale(r0):
+            base = {"lote": k, "modulo": m, "arquivo": x["arquivo"], "sha256": sha(f), "fecho_sha256": fecho_sha256(m)}
+            r0 = ck.get((m, base["sha256"], base["fecho_sha256"]))
+            origem = "checkpoint" if r0 else "registro"
+            if not r0:
+                r0 = feito.get(m)
+                if r0 and not (r0.get("sha256") == base["sha256"] and r0.get("estado") in ("COMPILADO", "FALHOU")
+                               and (r0.get("fecho_sha256") == base["fecho_sha256"]
+                                    or (not r0.get("fecho_sha256") and vale(r0)))):
+                    r0 = None
+            if r0:
                 res[m] = r0["estado"]
                 if r0["estado"] != "COMPILADO":
                     ruins.add(m)
-                emitir("DELTA_RESULT", dict(base, estado="JA_REGISTRADO", anterior=r0["estado"]))
+                emitir("DELTA_RESULT", dict(base, estado="JA_REGISTRADO", anterior=r0["estado"], origem=origem,
+                                            commit_anterior=r0.get("commit_fonte", "")))
                 continue
             if custo() >= TETO_TOTAL:
                 emitir("DELTA_PARADO", {"motivo": "teto_total", "custo_estimado_usd": custo(), "lote": k, "proximo": m,

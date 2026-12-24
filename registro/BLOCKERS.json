@@ -1,161 +1,164 @@
 {
- "schema": "mcore.registro.v1/bloqueios",
- "itens": [
-  {
-   "id": "BL-001",
-   "desde": "2026-11-25",
-   "o_que": "GitHub Actions do M-Core termina em startup_failure em todo workflow, sem criar job",
-   "efeito": "nenhum resultado novo de kernel em CI",
-   "quem_destrava": "dono da conta: Settings > Billing e Settings > Actions",
-   "estado": "ABERTO"
-  },
-  {
-   "id": "BL-002",
-   "desde": "2026-12-21",
-   "o_que": "cache da Mathlib inacessível no ambiente das sessões de conversa",
-   "efeito": "compilação local inviável aqui; valem os resultados de kernel já gravados (audits/)",
-   "quem_destrava": "ambiente com acesso ao cache ou build pago autorizado",
-   "estado": "ABERTO"
-  },
-  {
-   "id": "BL-003",
-   "desde": "2026-10-13",
-   "o_que": "portão ATK/ClosedMathGate.lean ausente",
-   "efeito": "CLOSED_MATH não pode passar de OPEN_MATH",
-   "quem_destrava": "as obrigações O1–O8 (matemática aberta)",
-   "estado": "ABERTO"
-  },
-  {
-   "id": "BL-004",
-   "desde": "2026-12-21",
-   "o_que": "executor de agentes sem credencial de IA nem token de leitura",
-   "efeito": "o ciclo contínuo do diretor não produz trabalho; repositórios privados fora da varredura",
-   "quem_destrava": "dono da conta",
-   "estado": "ABERTO"
-  },
-  {
-   "id": "BL-005",
-   "desde": "2026-12-22",
-   "o_que": "volume lean-persistent-cache (/data) do serviço mcore-lean-audit está só como alteração pendente no Railway desde 19:17 e nunca foi aplicado",
-   "efeito": "cada rodada do mcore-lean-audit recompila todo o ATK (LogarithmicLoss levou 8149 s); nada fica guardado entre rodadas",
-   "quem_destrava": "dono da conta: aplicar a alteração pendente dispara uma implantação paga",
-   "estado": "ABERTO"
-  },
-  {
-   "id": "BL-006",
-   "desde": "2026-12-23",
-   "o_que": "selo de fontes (atk-kernel/audits/provenance.json, commit_at_freeze e69ee84) anterior a mudanças no fecho de B1, B3, B4, L2 e B9",
-   "efeito": "o registro único gerado sobre o main de 23/12 mostra essas 5 obrigações como VERIFICATION_REQUIRED, não VERIFIED; os teoremas designados continuam com resultado OK no TSV, mas para fontes antigas",
-   "quem_destrava": "um novo selo pelo CI (check-run que recompila tudo e imprime sources_sha256); provenance e TSV não são editados à mão",
-   "estado": "ABERTO"
-  },
-  {
-   "id": "BL-007",
-   "desde": "2026-12-12",
-   "o_que": "modelo de Hodge L3 sem critério de fidelidade (ConstrucoesHodge ausentes da Mathlib)",
-   "efeito": "hodgeB5/hodgeO5 relativos a C; W04/W05 sem enunciado fixo",
-   "quem_destrava": "formalizar classe de ciclo, decomposição de Hodge e GAGA (FormalCommons/symplectic-geometry tem só o lado de Kähler)",
-   "estado": "ABERTO",
-   "id_na_branch": "BL-005"
-  },
-  {
-   "id": "BL-008",
-   "desde": "2026-12-12",
-   "o_que": "K01–K03 não formalizados em lugar nenhum: Lefschetz (1,1), Gross–Zagier–Kolyvagin, modularidade BCDT",
-   "efeito": "FINAL_ROOT_CLAY_BEAL depende deles além de R01–R06",
-   "quem_destrava": "porte do FLT (modularity_of_semistableModel, Lean v4.33.1) e projetos novos",
-   "estado": "ABERTO",
-   "registro": "docs/FINAL_ROOT_EXTERNAL_FORMALIZATIONS_023.json",
-   "id_na_branch": "BL-006"
-  },
-  {
-   "id": "BL-009",
-   "desde": "2026-12-14",
-   "o_que": "serviço Railway reservado (atk-kernel-fidelity) usado por outra sessão: 8 deploys, US$ 1,30",
-   "efeito": "risco de interromper execuções longas (ocorreu em FA-006)",
-   "quem_destrava": "um serviço por agente; ler reservas do registro antes de publicar",
-   "estado": "ABERTO",
-   "id_na_branch": "BL-007"
-  },
-  {
-   "id": "BL-010",
-   "desde": "2026-12-22",
-   "o_que": "GLOBAL_STATE.json desatualizado: pela regra do próprio gerador, B1, B3, B4, L2 e B9 cairiam de VERIFIED para VERIFICATION_REQUIRED no main de 22/12",
-   "efeito": "ATK/BaezDuarteBridge.lean, ClosedMath.lean e Conditional.lean mudaram depois da auditoria de audits/provenance.json (merge #201 e consolidação de 22/12); regenerar numa sessão sem os clones das 12 fontes não reproduz o arquivo atual",
-   "quem_destrava": "nova auditoria por teorema no main atual (TSV + provenance) ou designar provas de fecho inalterado (B3 por ATK.NSCriterio.criterio, E14)",
-   "estado": "ABERTO",
-   "id_na_branch": "BL-008",
-   "relacionado": "BL-006"
-  },
-  {
-   "id": "BL-011",
-   "desde": "2026-12-22",
-   "o_que": "atk-kernel/gate/PIN.sha256 desatualizado: lakefile.toml ganhou [[lean_lib]] ATKExtra e ATKExterno",
-   "efeito": "run_targets.sh falha fechado no main atual até atualizar o PIN (manifesto e toolchain iguais)",
-   "quem_destrava": "atualizar o PIN com aprovação",
-   "estado": "RESOLVIDO",
-   "id_na_branch": "BL-009",
-   "resolucao": "23/12/2026: PIN atualizado; diferença revista desde aa749099: só o alvo [[lean_lib]] FINAL_ROOT. Mathlib, GRH, manifesto e toolchain iguais"
-  },
-  {
-   "id": "BL-012",
-   "desde": "2026-12-12",
-   "o_que": "reprodutibilidade de longo prazo: instalador elan em master, imagem base sem digest, sem espelho de grh-lean, M-private sem lake-manifest.json",
-   "efeito": "rebuild futuro pode divergir",
-   "quem_destrava": "dono da conta (decisão pendente)",
-   "estado": "ABERTO",
-   "registro": "docs/FINAL_ROOT_EXTERNAL_DEPENDENCIES_024.json",
-   "id_na_branch": "BL-010"
-  },
-  {
-   "id": "BL-013",
-   "desde": "2026-12-23",
-   "o_que": "lean/MCore/FinalFail/RecoveredClosedFragments.lean e GlobalClosedScope.lean importam 6 módulos ausentes de lean/MCore: Real.P01ParserWitnessComposition, Real.P01VerifierComposition, Real.P02SemanticMismatchAlgebra, Real.P01FullVerifierPhysical, Real.P01IntegratedMachine, YangMills.A1.B60ConcretePhysicalAdapter",
-   "efeito": "os dois agregados e o workflow global-closed-scope.yml não compilam na main; nenhum alvo padrão os importa",
-   "origem_das_fontes": "m-core-p-vs-np@main (fecho de 77 módulos: 38 ausentes aqui, CNFStructure divergente; witness_guess_phase_polynomial só existe na versão imports/pnp/d0353f8a) e m-core-yang-mills@main (fecho de 40: 27 ausentes, 12 divergentes)",
-   "quem_destrava": "escolher uma versão única por módulo e compilar em Lean 4.19.0; juntar versões divergentes sem kernel não é seguro",
-   "estado": "ABERTO"
-  }
- ],
- "atualizado": "2026-12-23",
- "bloqueios": [
-  {
-   "id": "B1",
-   "o_que": "CLAUDE_CODE_OAUTH_TOKEN ausente no serviço shanti-agentes-ia",
-   "efeito": "todo executor de IA termina em worker_failed",
-   "quem_resolve": "usuário",
-   "como": "npx @anthropic-ai/claude-code setup-token; colar em Railway Variables"
-  },
-  {
-   "id": "B2",
-   "o_que": "GITHUB_TOKEN ausente",
-   "efeito": "repositórios privados fora da varredura",
-   "quem_resolve": "usuário",
-   "como": "token fine-grained, Contents: Read-only, All repositories"
-  },
-  {
-   "id": "B3",
-   "o_que": "GitHub Actions travado por cobrança",
-   "efeito": "sem CI no GitHub; Railway faz a verificação",
-   "quem_resolve": "usuário"
-  },
-  {
-   "id": "B4",
-   "o_que": "ATK recompilado do zero a cada ciclo",
-   "efeito": "~25 min por ciclo antes do censo e dos lotes",
-   "quem_resolve": "Claude (Q3)"
-  },
-  {
-   "id": "B5",
-   "o_que": "L3, L5: teoria não existe na Mathlib",
-   "efeito": "pontes dependem de formalização grande",
-   "quem_resolve": "agentes, longo prazo"
-  },
-  {
-   "id": "B6",
-   "o_que": "14 lacunas matemáticas abertas (O1–O8 são problemas em aberto)",
-   "efeito": "FINAL_ROOT real vazio até prova ou refutação",
-   "quem_resolve": "matemática; nenhuma automação garante"
-  }
- ]
+  "schema": "mcore.registro.v1/bloqueios",
+  "itens": [
+    {
+      "id": "BL-001",
+      "desde": "2026-11-25",
+      "o_que": "GitHub Actions do M-Core termina em startup_failure em todo workflow, sem criar job",
+      "efeito": "nenhum resultado novo de kernel em CI",
+      "quem_destrava": "dono da conta: Settings > Billing e Settings > Actions",
+      "estado": "ABERTO"
+    },
+    {
+      "id": "BL-002",
+      "desde": "2026-12-21",
+      "o_que": "cache da Mathlib inacessível no ambiente das sessões de conversa",
+      "efeito": "compilação local inviável aqui; valem os resultados de kernel já gravados (audits/)",
+      "quem_destrava": "ambiente com acesso ao cache ou build pago autorizado",
+      "estado": "ABERTO"
+    },
+    {
+      "id": "BL-003",
+      "desde": "2026-10-13",
+      "o_que": "portão ATK/ClosedMathGate.lean ausente",
+      "efeito": "CLOSED_MATH não pode passar de OPEN_MATH",
+      "quem_destrava": "as obrigações O1–O8 (matemática aberta)",
+      "estado": "ABERTO"
+    },
+    {
+      "id": "BL-004",
+      "desde": "2026-12-21",
+      "o_que": "executor de agentes sem credencial de IA nem token de leitura",
+      "efeito": "o ciclo contínuo do diretor não produz trabalho; repositórios privados fora da varredura",
+      "quem_destrava": "dono da conta",
+      "estado": "ABERTO"
+    },
+    {
+      "id": "BL-005",
+      "desde": "2026-12-22",
+      "o_que": "volume lean-persistent-cache (/data) do serviço mcore-lean-audit está só como alteração pendente no Railway desde 19:17 e nunca foi aplicado",
+      "efeito": "cada rodada do mcore-lean-audit recompila todo o ATK (LogarithmicLoss levou 8149 s); nada fica guardado entre rodadas",
+      "quem_destrava": "dono da conta: aplicar a alteração pendente dispara uma implantação paga",
+      "estado": "RESOLVIDO",
+      "resolucao": "24/12/2026: o volume lean-persistent-cache está montado em /data no mcore-lean-audit; as rodadas c0f129ab, 24dc27c0 e 793d83e9 usaram o cache da Mathlib e os .olean guardados entre rodadas (build dos 4 alvos em 311 s)."
+    },
+    {
+      "id": "BL-006",
+      "desde": "2026-12-23",
+      "o_que": "selo de fontes (atk-kernel/audits/provenance.json, commit_at_freeze e69ee84) anterior a mudanças no fecho de B1, B3, B4, L2 e B9",
+      "efeito": "o registro único gerado sobre o main de 23/12 mostra essas 5 obrigações como VERIFICATION_REQUIRED, não VERIFIED; os teoremas designados continuam com resultado OK no TSV, mas para fontes antigas",
+      "quem_destrava": "um novo selo pelo CI (check-run que recompila tudo e imprime sources_sha256); provenance e TSV não são editados à mão",
+      "estado": "RESOLVIDO",
+      "resolucao": "24/12/2026: o gate compilou ATK.ObligationsClosed e os demais módulos com fecho alterado sobre o main f1f867a (implantação 6dd8eb78, 307 de 310 aceitos); o registro único aceita esse resultado do kernel e B1, B3, B4, B9 e L2 estão VERIFIED."
+    },
+    {
+      "id": "BL-007",
+      "desde": "2026-12-12",
+      "o_que": "modelo de Hodge L3 sem critério de fidelidade (ConstrucoesHodge ausentes da Mathlib)",
+      "efeito": "hodgeB5/hodgeO5 relativos a C; W04/W05 sem enunciado fixo",
+      "quem_destrava": "formalizar classe de ciclo, decomposição de Hodge e GAGA (FormalCommons/symplectic-geometry tem só o lado de Kähler)",
+      "estado": "ABERTO",
+      "id_na_branch": "BL-005"
+    },
+    {
+      "id": "BL-008",
+      "desde": "2026-12-12",
+      "o_que": "K01–K03 não formalizados em lugar nenhum: Lefschetz (1,1), Gross–Zagier–Kolyvagin, modularidade BCDT",
+      "efeito": "FINAL_ROOT_CLAY_BEAL depende deles além de R01–R06",
+      "quem_destrava": "porte do FLT (modularity_of_semistableModel, Lean v4.33.1) e projetos novos",
+      "estado": "ABERTO",
+      "registro": "docs/FINAL_ROOT_EXTERNAL_FORMALIZATIONS_023.json",
+      "id_na_branch": "BL-006"
+    },
+    {
+      "id": "BL-009",
+      "desde": "2026-12-14",
+      "o_que": "serviço Railway reservado (atk-kernel-fidelity) usado por outra sessão: 8 deploys, US$ 1,30",
+      "efeito": "risco de interromper execuções longas (ocorreu em FA-006)",
+      "quem_destrava": "um serviço por agente; ler reservas do registro antes de publicar",
+      "estado": "ABERTO",
+      "id_na_branch": "BL-007"
+    },
+    {
+      "id": "BL-010",
+      "desde": "2026-12-22",
+      "o_que": "GLOBAL_STATE.json desatualizado: pela regra do próprio gerador, B1, B3, B4, L2 e B9 cairiam de VERIFIED para VERIFICATION_REQUIRED no main de 22/12",
+      "efeito": "ATK/BaezDuarteBridge.lean, ClosedMath.lean e Conditional.lean mudaram depois da auditoria de audits/provenance.json (merge #201 e consolidação de 22/12); regenerar numa sessão sem os clones das 12 fontes não reproduz o arquivo atual",
+      "quem_destrava": "nova auditoria por teorema no main atual (TSV + provenance) ou designar provas de fecho inalterado (B3 por ATK.NSCriterio.criterio, E14)",
+      "estado": "RESOLVIDO",
+      "id_na_branch": "BL-008",
+      "relacionado": "BL-006",
+      "resolucao": "24/12/2026: o gate compilou ATK.ObligationsClosed e os demais módulos com fecho alterado sobre o main f1f867a (implantação 6dd8eb78, 307 de 310 aceitos); o registro único aceita esse resultado do kernel e B1, B3, B4, B9 e L2 estão VERIFIED."
+    },
+    {
+      "id": "BL-011",
+      "desde": "2026-12-22",
+      "o_que": "atk-kernel/gate/PIN.sha256 desatualizado: lakefile.toml ganhou [[lean_lib]] ATKExtra e ATKExterno",
+      "efeito": "run_targets.sh falha fechado no main atual até atualizar o PIN (manifesto e toolchain iguais)",
+      "quem_destrava": "atualizar o PIN com aprovação",
+      "estado": "RESOLVIDO",
+      "id_na_branch": "BL-009",
+      "resolucao": "23/12/2026: PIN atualizado; diferença revista desde aa749099: só o alvo [[lean_lib]] FINAL_ROOT. Mathlib, GRH, manifesto e toolchain iguais"
+    },
+    {
+      "id": "BL-012",
+      "desde": "2026-12-12",
+      "o_que": "reprodutibilidade de longo prazo: instalador elan em master, imagem base sem digest, sem espelho de grh-lean, M-private sem lake-manifest.json",
+      "efeito": "rebuild futuro pode divergir",
+      "quem_destrava": "dono da conta (decisão pendente)",
+      "estado": "ABERTO",
+      "registro": "docs/FINAL_ROOT_EXTERNAL_DEPENDENCIES_024.json",
+      "id_na_branch": "BL-010"
+    },
+    {
+      "id": "BL-013",
+      "desde": "2026-12-23",
+      "o_que": "lean/MCore/FinalFail/RecoveredClosedFragments.lean e GlobalClosedScope.lean importam 6 módulos ausentes de lean/MCore: Real.P01ParserWitnessComposition, Real.P01VerifierComposition, Real.P02SemanticMismatchAlgebra, Real.P01FullVerifierPhysical, Real.P01IntegratedMachine, YangMills.A1.B60ConcretePhysicalAdapter",
+      "efeito": "os dois agregados e o workflow global-closed-scope.yml não compilam na main; nenhum alvo padrão os importa",
+      "origem_das_fontes": "m-core-p-vs-np@main (fecho de 77 módulos: 38 ausentes aqui, CNFStructure divergente; witness_guess_phase_polynomial só existe na versão imports/pnp/d0353f8a) e m-core-yang-mills@main (fecho de 40: 27 ausentes, 12 divergentes)",
+      "quem_destrava": "escolher uma versão única por módulo e compilar em Lean 4.19.0; juntar versões divergentes sem kernel não é seguro",
+      "estado": "ABERTO"
+    }
+  ],
+  "atualizado": "2026-12-24T21:15Z",
+  "bloqueios": [
+    {
+      "id": "B1",
+      "o_que": "CLAUDE_CODE_OAUTH_TOKEN ausente no serviço shanti-agentes-ia",
+      "efeito": "todo executor de IA termina em worker_failed",
+      "quem_resolve": "usuário",
+      "como": "npx @anthropic-ai/claude-code setup-token; colar em Railway Variables"
+    },
+    {
+      "id": "B2",
+      "o_que": "GITHUB_TOKEN ausente",
+      "efeito": "repositórios privados fora da varredura",
+      "quem_resolve": "usuário",
+      "como": "token fine-grained, Contents: Read-only, All repositories"
+    },
+    {
+      "id": "B3",
+      "o_que": "GitHub Actions travado por cobrança",
+      "efeito": "sem CI no GitHub; Railway faz a verificação",
+      "quem_resolve": "usuário"
+    },
+    {
+      "id": "B4",
+      "o_que": "ATK recompilado do zero a cada ciclo",
+      "efeito": "~25 min por ciclo antes do censo e dos lotes",
+      "quem_resolve": "Claude (Q3)"
+    },
+    {
+      "id": "B5",
+      "o_que": "L3, L5: teoria não existe na Mathlib",
+      "efeito": "pontes dependem de formalização grande",
+      "quem_resolve": "agentes, longo prazo"
+    },
+    {
+      "id": "B6",
+      "o_que": "14 lacunas matemáticas abertas (O1–O8 são problemas em aberto)",
+      "efeito": "FINAL_ROOT real vazio até prova ou refutação",
+      "quem_resolve": "matemática; nenhuma automação garante"
+    }
+  ]
 }

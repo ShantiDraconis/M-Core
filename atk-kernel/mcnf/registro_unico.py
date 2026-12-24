@@ -36,11 +36,19 @@ REPO = os.path.dirname(RAIZ)
 SAIDA = os.path.join(REPO, "registro")
 PADRAO = {"propext", "Classical.choice", "Quot.sound"}
 ESTADOS = ["OPEN_MATH", "PARAMETER_UNRESOLVED", "WITNESS_REQUIRED", "PROOF_REQUIRED", "VERIFICATION_REQUIRED",
-           "REFUTED", "VERIFIED", "CLOSED_MATH"]
+           "REFUTED", "VERIFIED", "CLOSED_MATH", "VERIFIED_EXTERNAL"]
 # vetor V/F/C/N (verdadeiro, falso, coexistente, nada) de cada estado, nas regras do Veritas (convergencia.py):
 # só prova no kernel dá 100; parcial/publicado dá 50; aberto dá 0; refutado dá falso 100.
 VETOR = {"CLOSED_MATH": (100, 0), "VERIFIED": (100, 0), "VERIFICATION_REQUIRED": (50, 0), "PROOF_REQUIRED": (50, 0),
-         "WITNESS_REQUIRED": (0, 0), "PARAMETER_UNRESOLVED": (0, 0), "OPEN_MATH": (0, 0), "REFUTED": (0, 100)}
+         "WITNESS_REQUIRED": (0, 0), "PARAMETER_UNRESOLVED": (0, 0), "OPEN_MATH": (0, 0), "REFUTED": (0, 100),
+         # certificado Lean externo (outro kernel/Mathlib, decisão do titular de 23/12): não é prova neste kernel
+         "VERIFIED_EXTERNAL": (50, 0)}
+# Classificação do FINAL_ROOT (FINAL_ROOT.auditoria.json, hipoteses_que_faltam): o estado de uma obrigação cujo
+# enunciado Lean é uma hipótese classificada lá segue a classificação, com estas condições:
+#   CLOSED_MATH       só se estado_kernel = "PROVADA: X", X é a prova designada e a evidência de kernel de X está OK
+#                     com fonte e fecho inalterados (o mesmo teste de VERIFIED);
+#   VERIFIED_EXTERNAL só a partir de um estado aberto (nunca rebaixa VERIFIED/CLOSED_MATH) e com CertValid falso.
+AUDITORIA_FR = "FINAL_ROOT/FINAL_ROOT.auditoria.json"
 DECLARADO = {"PROVADA_NO_KERNEL": "VERIFIED", "CLOSED": "VERIFIED", "PARCIAL_NO_MODELO_DO_LANE": "PROOF_REQUIRED",
              "PARTE_DO_POSTO_NO_KERNEL": "PROOF_REQUIRED", "PUBLICADA_NAO_FORMALIZADA": "PROOF_REQUIRED",
              "OPEN_MATH": "OPEN_MATH", "OPEN_BRIDGE": "PROOF_REQUIRED", "NAO_EXISTE_NA_MATHLIB": "PARAMETER_UNRESOLVED"}
@@ -301,6 +309,7 @@ def main():
     sc = ler("audits/status_calculado.json")
     prov = ler("audits/provenance.json")["files"]
     tsv = kernel_tsv()
+    hip_fr = ler(AUDITORIA_FR).get("hipoteses_que_faltam", {}) if os.path.exists(os.path.join(RAIZ, AUDITORIA_FR)) else {}
     comp = json.load(open(a.composicao, encoding="utf-8"))
     reg = {o["id"]: o for o in obls["obligations"]}
     reg.update({k: dict(v, id=k, status=v.get("status", "PUBLICADA_NAO_FORMALIZADA"), fora_de_obligations_json=True)
@@ -344,6 +353,12 @@ def main():
                         and e["fonte_inalterada"] for e in ev)
         if decl == "VERIFIED" and not ok_kernel:
             decl = "VERIFICATION_REQUIRED"
+        hfr = hip_fr.get(o.get("lean", oid).split()[0], {})
+        classe_fr = hfr.get("estado_classe", "")
+        if classe_fr == "CLOSED_MATH" and ok_kernel and str(hfr.get("estado_kernel", "")) == f"PROVADA: {des}":
+            decl = "CLOSED_MATH"
+        elif classe_fr == "VERIFIED_EXTERNAL" and decl not in ("VERIFIED", "CLOSED_MATH"):
+            decl = "VERIFIED_EXTERNAL"
         ids_papel = [oid] + (["O1m"] if oid == "O1" else []) + (["enunciado"] if o.get("kind") == "ABERTA" else [])
         tp = rotas(comp, linha, ids_papel, a.repos) if o.get("kind") == "ABERTA" or decl != "VERIFIED" else []
         pecas = [p for p in comp["por_linha"].get(linha, {}).get("pecas_estabelecidas", []) if oid in p.get("papel", [])]
@@ -360,6 +375,10 @@ def main():
             "enunciado_lean": o.get("lean", oid), "referencia": o.get("ref", "sem_referencia"),
             "estado": decl, "vetor": vetor(decl), "estado_declarado_original": o["status"],
             "verificado_pelo_kernel": ok_kernel, "evidencia_kernel": ev,
+            "classificacao_FINAL_ROOT": ({"arquivo": "atk-kernel/" + AUDITORIA_FR, "estado_classe": classe_fr,
+                                          "estado_kernel": hfr.get("estado_kernel", "sem_estado_kernel")}
+                                         if classe_fr else {"arquivo": "atk-kernel/" + AUDITORIA_FR,
+                                                            "estado_classe": "nao_classificada"}),
             "CertValid": ok_kernel and decl in ("VERIFIED", "CLOSED_MATH"),
             "falta_parametrizada": {
                 "C_contexto": {"linha": linha, "modelo": o.get("lean", oid)},
@@ -447,7 +466,7 @@ def main():
         ("obligations", "scripts/obligations.json"), ("terminal_gates", "scripts/terminal_gates.json"),
         ("registro_calculado", "mcnf/registro_calculado.json"), ("status_calculado", "audits/status_calculado.json"),
         ("auditoria_axiomas", "audits/auditoria_axiomas.tsv"), ("provenance", "audits/provenance.json"),
-        ("composicao", os.path.abspath(a.composicao)))}
+        ("classificacao_FINAL_ROOT", AUDITORIA_FR), ("composicao", os.path.abspath(a.composicao)))}
     estado = {"schema": "mcore.registro.v1", "gerado_em": agora, "gerado_por": "atk-kernel/mcnf/registro_unico.py",
               "entradas": entradas, "estados_permitidos": ESTADOS, "FINAL_ROOT": final_root, "linhas": linhas,
               "lacunas_ClosedMathReal": lacunas, "obrigacoes": obrigacoes,
@@ -462,10 +481,53 @@ def main():
                      "de refutação (refutação); resultado só muda estado com aceitação do kernel",
             "filas_existentes": ["atk-kernel/mcnf/equipe/pesquisa_fila.json", "atk-kernel/mcnf/director_dispatch.json"],
             "tarefas": []}
+    # Divisão entre motores (DC-013): responsável, ramo, checkpoint, dependências e evidências por tarefa; motor fora de
+    # DISPONIVEL libera as tarefas independentes para o próximo da ordem de substituição e mantém o checkpoint.
+    handoff = json.load(open(os.path.join(SAIDA, "AGENT_HANDOFF.json"), encoding="utf-8")) \
+        if os.path.exists(os.path.join(SAIDA, "AGENT_HANDOFF.json")) else {}
+    motores = handoff.get("motores", {})
+    lista_m = motores.get("lista", {})
+    ordem = motores.get("ordem_substituicao", {"prova": ["ChatGPT", "Claude Duet"], "refutacao": ["Claude Duet", "ChatGPT"]})
+    pontos = {}
+    for e in handoff.get("entradas", []):
+        if str(e.get("tarefa", "")).startswith("T-"):
+            pontos[e["tarefa"]] = {"agente": e.get("agente", "sem_agente"), "parou_em": e.get("parou_em", "sem_data"),
+                                   "proximo_passo": e.get("proximo_passo", "sem_proximo_passo"),
+                                   "fonte": "registro/AGENT_HANDOFF.json#/entradas"}
+    por_enunciado = {o["enunciado_lean"]: i for i, o in obrigacoes.items()}
+
+    def atribuir(parte, independente):
+        cand = ordem.get(parte, [])
+        dono = cand[0] if cand else "livre"
+        disp = lista_m.get(dono, {}).get("disponibilidade", "NAO_CONFIRMADO")
+        if disp == "DISPONIVEL":
+            return {"responsavel": dono, "disponibilidade": disp,
+                    "ramo": lista_m.get(dono, {}).get("ramo_prefixo", "claude/")}
+        if not independente:
+            return {"responsavel": dono, "disponibilidade": disp, "ramo": lista_m.get(dono, {}).get("ramo_prefixo", "livre/"),
+                    "retida_por": "depende de obrigação aberta: espera o responsável ou a dependência"}
+        for alt in cand[1:]:
+            if lista_m.get(alt, {}).get("disponibilidade") == "DISPONIVEL":
+                return {"responsavel": alt, "disponibilidade": "DISPONIVEL", "liberada_de": dono,
+                        "motivo_liberacao": f"{dono} em {disp}", "ramo": lista_m.get(alt, {}).get("ramo_prefixo", "claude/")}
+        return {"responsavel": "livre", "disponibilidade": "nenhum_motor_disponivel", "liberada_de": dono, "ramo": "livre/"}
+
+    fila["regra_motores"] = ("DC-013: prova → ChatGPT, refutação → Claude Duet, verificação → Lean (Railway), coordenação → Dot; "
+                             "motor fora de DISPONIVEL em registro/AGENT_HANDOFF.json#/motores libera as tarefas independentes "
+                             "para o próximo da ordem de substituição; checkpoint preservado em AGENT_HANDOFF")
     for oid, o in sorted(obrigacoes.items(), key=lambda kv: (kv[1]["estado"] != "PROOF_REQUIRED", kv[0])):
         if o["estado"] in ("VERIFIED", "CLOSED_MATH"):
             continue
         melhor = o["tentativa_prova"][0] if o["tentativa_prova"] else {}
+        premissas = melhor.get("premissas_abertas", [o["enunciado_lean"]])
+        deps = sorted({por_enunciado[p] for p in premissas if p in por_enunciado and por_enunciado[p] != oid
+                       and obrigacoes[por_enunciado[p]]["estado"] not in ("VERIFIED", "CLOSED_MATH")})
+        independente = not deps
+        tid = f"T-{oid}"
+        prova_m, refut_m = atribuir("prova", independente), atribuir("refutacao", independente)
+        prova_m["ramo"] = prova_m["ramo"] + tid.lower()
+        refut_m["ramo"] = refut_m["ramo"] + tid.lower() + "-refutacao"
+        ev_ok = [e["teorema"] for e in o["evidencia_kernel"] if e.get("resultado_kernel") == "OK"]
         fila["tarefas"].append({
             "id": f"T-{oid}", "obrigacao": oid, "linha": o["linha"], "estado_da_obrigacao": o["estado"],
             "prova": {"alvo": melhor.get("alvo", o["enunciado_lean"]),
@@ -474,7 +536,12 @@ def main():
             "refutacao": {"alvo": linhas.get(o["linha"], {}).get("portao_refutacao", {}).get("enunciado", "¬ " + o["enunciado_lean"]),
                           "candidatas": len(o["tentativa_refutacao"])},
             "certificado_exigido": o["falta_parametrizada"]["V_certificado_exigido"],
-            "situacao": "PENDENTE", "responsavel": "livre"})
+            "situacao": "PENDENTE",
+            "responsavel": prova_m["responsavel"],
+            "motores": {"prova": prova_m, "refutacao": refut_m, "verificacao": {"responsavel": "Lean", "via": "Railway"}},
+            "dependencias": deps, "independente": independente,
+            "checkpoint": pontos.get(tid, {"estado": "sem_checkpoint", "onde_gravar": "registro/AGENT_HANDOFF.json#/entradas"}),
+            "evidencias": {"kernel_ok": len(ev_ok), "teoremas": ev_ok[:10], "registro": "registro/EVIDENCE_REGISTRY.json"}})
     os.makedirs(SAIDA, exist_ok=True)
     for nome, d in (("GLOBAL_STATE.json", estado), ("EVIDENCE_REGISTRY.json", evid), ("AGENT_TASK_QUEUE.json", fila)):
         caminho = os.path.join(SAIDA, nome)

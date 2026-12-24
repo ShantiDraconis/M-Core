@@ -16,7 +16,7 @@ python3 -I atk-kernel/mcnf/registro_unico.py --composicao atk-kernel/mcnf/execuc
 |---|---|---|
 | `GLOBAL_STATE.json` | FINAL_ROOT, 7 linhas, 14 lacunas de `ClosedMathReal`, 26 obrigações | gerado |
 | `EVIDENCE_REGISTRY.json` | resultado de kernel já gravado por teorema (arquivo, sha256 auditado × atual, axiomas) | gerado |
-| `AGENT_TASK_QUEUE.json` | uma tarefa por obrigação não verificada: premissa aberta da melhor rota e alvo de refutação | gerado |
+| `AGENT_TASK_QUEUE.json` | uma tarefa por obrigação não verificada: premissa aberta da melhor rota e alvo de refutação; responsável, ramo, checkpoint, dependências e evidências (DC-013) | gerado |
 | `FAILED_ATTEMPTS.json` | rotas descartadas (falsos fechamentos, prova externa), para não repetir | à mão |
 | `BLOCKERS.json` | impedimentos e quem destrava | à mão |
 | `DECISION_REGISTRY.json` | decisões de método do dono do projeto | à mão |
@@ -27,6 +27,24 @@ python3 -I atk-kernel/mcnf/registro_unico.py --composicao atk-kernel/mcnf/execuc
 | `RAILWAY_BUILDS_BRUTOS.json` | linhas `Built ATK.X` dos logs do Railway (30 dias), por implantação, serviço e commit | lido dos logs, sem edição |
 | `RAILWAY_KERNEL_EVIDENCE.json` | por módulo: `COMPILADO_NO_KERNEL` quando o build vale para a fonte atual (pins, fonte e fecho de imports idênticos), e a lista do delta já compilada | gerado por `atk-kernel/mcnf/evidencia_railway.py` |
 | `AUDITORIA_AXIOMAS.json` | por execução de auditoria: módulos, blob da fonte, teoremas e quantos usam axioma fora de {propext, Classical.choice, Quot.sound}; custo da execução | lido dos logs do Railway, sem edição dos números |
+
+## Divisão entre motores e continuidade (DC-013, 24/12/2026)
+
+Cada motor tem papel, prefixo de ramo e disponibilidade em `AGENT_HANDOFF.json#/motores` (mantido à mão, com data e
+fonte). `registro_unico.py` lê isso e grava em cada tarefa de `AGENT_TASK_QUEUE.json` o responsável pela prova e pela
+refutação, o ramo, o checkpoint (última entrada de `AGENT_HANDOFF.json#/entradas` com o id da tarefa), as dependências
+(premissas abertas que são outras obrigações) e as evidências de kernel já gravadas. Motor fora de `DISPONIVEL` perde as
+tarefas independentes para o próximo da ordem de substituição; as dependentes ficam retidas. Railway roda tudo o que
+não usa IA externa; GitHub guarda o estado, mas não acorda uma sessão de IA no limite; só o kernel do Lean muda estado.
+
+| Motor | Papel | Ramo | Situação registrada em 24/12 |
+|---|---|---|---|
+| ChatGPT | desenvolvimento matemático, operadores, integração | `chatgpt/` | não confirmado; entra colado pelo titular e só após compilar |
+| Claude Duet | investigação independente, refutação, revisão, código | `claude/` | confirmado: lê e escreve no GitHub (PRs #297–#307), checkpoint em notas |
+| Dot | coordenação, checkpoints, distribuição | `dot/` | não confirmado |
+| Railway | execução, testes, convergência, persistência | `shanti/` | serviços sem IA ativos; fase paga dos agentes pausada (teto e trava) |
+| GitHub | comunicação assíncrona, armazenamento, rastreabilidade | — | ativo |
+| Lean | verificação formal | — | ativo; único juiz de estado |
 
 Ficam de fora deste repositório, por serem de outra natureza: orçamento, oportunidades comerciais e carreira.
 

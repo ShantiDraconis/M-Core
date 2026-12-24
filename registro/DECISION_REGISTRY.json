@@ -1,117 +1,123 @@
 {
- "schema": "mcore.registro.v1/decisoes",
- "regra": "decisões de método do dono do projeto; mudam só por nova decisão dele",
- "itens": [
-  {
-   "id": "DC-001",
-   "data": "2026-12-12",
-   "decisao": "estados do fechamento são vetores (quantitativo, ordinal, residual); booleano só como consequência final"
-  },
-  {
-   "id": "DC-002",
-   "data": "2026-12-12",
-   "decisao": "FINAL_ROOT := { I : UniversalIndex S // VERIFIED_INDEX I } (lean/MCore/GlobalVerification.lean, V2); fechamento = Nonempty (FINAL_ROOT S)"
-  },
-  {
-   "id": "DC-003",
-   "data": "2026-12-17",
-   "decisao": "todo estado mostra % verdadeiro, % falso e % coexistente"
-  },
-  {
-   "id": "DC-004",
-   "data": "2026-12-21",
-   "decisao": "nada externo fecha obrigação: prova de fora do ShantiDraconis (ex. grh-lean) é só referência"
-  },
-  {
-   "id": "DC-005",
-   "data": "2026-12-21",
-   "decisao": "integrar a lógica das branches no núcleo; não apagar branches nem arquivar repositórios"
-  },
-  {
-   "id": "DC-006",
-   "data": "2026-12-21",
-   "decisao": "NULL proibido em obrigação: estados OPEN_MATH, PARAMETER_UNRESOLVED, WITNESS_REQUIRED, PROOF_REQUIRED, VERIFICATION_REQUIRED, REFUTED, VERIFIED, CLOSED_MATH, com Falta parametrizada"
-  },
-  {
-   "id": "DC-007",
-   "data": "2026-12-21",
-   "decisao": "não recompilar o que já foi compilado: usar os resultados de kernel gravados, por SHA"
-  },
-  {
-   "id": "DC-008",
-   "data": "2026-12-21",
-   "decisao": "um problema pode aparecer como hipótese na rota de outro; circularidade é proibida no grafo de declarações (nenhuma declaração depende de si mesma), não no de problemas"
-  },
-  {
-   "id": "DC-009",
-   "data": "2026-12-08",
-   "decisao": "universal_green.py é o único juiz de estado terminal"
-  },
-  {
-   "id": "DC-010",
-   "data": "2026-12-12",
-   "decisao": "alvos distintos: FINAL_ROOT (original, BSD refinada, preservado), FINAL_ROOT_CLAY_BEAL (seis do Clay ainda abertos + Beal, BSD só na parte do posto), FINAL_ROOT_SYSTEM (certificação operacional)",
-   "lean": "atk-kernel/ATK/FinalRootClayBeal.lean"
-  },
-  {
-   "id": "DC-011",
-   "data": "2026-12-12",
-   "decisao": "dependências: repositórios próprios em branches, sem fork; externas sem alteração com revisão fixada e espelho; fork só para código externo que o M-Core altere"
-  },
-  {
-   "id": "DC-012",
-   "data": "2026-12-12",
-   "decisao": "autorizado gasto no Railway para a execução de RH (atk-kernel-gate) e a checagem de fidelidade de Yang–Mills; gasto real US$ 4,57 nos dois serviços"
-  }
- ],
- "atualizado": "2026-12-22T10:30Z",
- "decisoes": [
-  {
-   "id": "D1",
-   "decisao": "prova externa não conta como fechamento",
-   "origem": "usuário: 'não quero nada externo'",
-   "efeito": "MCORE_SEM_PROVA_EXTERNA=1"
-  },
-  {
-   "id": "D2",
-   "decisao": "meta é organizar e fundamentar o núcleo; prêmios não importam",
-   "origem": "usuário"
-  },
-  {
-   "id": "D3",
-   "decisao": "física fica fora de OPEN_MATH/CLOSED_MATH",
-   "origem": "Claude, lote 003",
-   "efeito": "hipoteses_fisicas.json"
-  },
-  {
-   "id": "D4",
-   "decisao": "merge do #214 e execução do ciclo",
-   "origem": "usuário: 'compilar integrar rodar o agente' (02:33)"
-  },
-  {
-   "id": "D5",
-   "decisao": "merge do #216 depois do ciclo em curso e novo ciclo",
-   "origem": "usuário: 'avançar' (02:56)"
-  },
-  {
-   "id": "D6",
-   "decisao": "R111: forma 2 ou forma 3",
-   "origem": "pendente do usuário (#215)"
-  },
-  {
-   "id": "D7",
-   "decisao": "credenciais só o usuário cola no Railway; nunca no chat",
-   "origem": "regra de segurança"
-  },
-  {
-   "id": "D8",
-   "decisao": "melhorias 1–9 exceto 7 (sem mexer nos serviços do Railway)",
-   "origem": "usuário: '1 a 9 menos 7' (08:04)"
-  },
-  {
-   "id": "D9",
-   "decisao": "merge do #216 e dos 6 PRs Veritas; ciclo das 02:38 encerrado sem resultado",
-   "origem": "usuário: 'se não tiver nada pode parar e faz o merge de tudo' (07:38)"
-  }
- ]
+  "schema": "mcore.registro.v1/decisoes",
+  "regra": "decisões de método do dono do projeto; mudam só por nova decisão dele",
+  "itens": [
+    {
+      "id": "DC-001",
+      "data": "2026-12-12",
+      "decisao": "estados do fechamento são vetores (quantitativo, ordinal, residual); booleano só como consequência final"
+    },
+    {
+      "id": "DC-002",
+      "data": "2026-12-12",
+      "decisao": "FINAL_ROOT := { I : UniversalIndex S // VERIFIED_INDEX I } (lean/MCore/GlobalVerification.lean, V2); fechamento = Nonempty (FINAL_ROOT S)"
+    },
+    {
+      "id": "DC-003",
+      "data": "2026-12-17",
+      "decisao": "todo estado mostra % verdadeiro, % falso e % coexistente"
+    },
+    {
+      "id": "DC-004",
+      "data": "2026-12-21",
+      "decisao": "nada externo fecha obrigação: prova de fora do ShantiDraconis (ex. grh-lean) é só referência"
+    },
+    {
+      "id": "DC-005",
+      "data": "2026-12-21",
+      "decisao": "integrar a lógica das branches no núcleo; não apagar branches nem arquivar repositórios"
+    },
+    {
+      "id": "DC-006",
+      "data": "2026-12-21",
+      "decisao": "NULL proibido em obrigação: estados OPEN_MATH, PARAMETER_UNRESOLVED, WITNESS_REQUIRED, PROOF_REQUIRED, VERIFICATION_REQUIRED, REFUTED, VERIFIED, CLOSED_MATH, com Falta parametrizada"
+    },
+    {
+      "id": "DC-007",
+      "data": "2026-12-21",
+      "decisao": "não recompilar o que já foi compilado: usar os resultados de kernel gravados, por SHA"
+    },
+    {
+      "id": "DC-008",
+      "data": "2026-12-21",
+      "decisao": "um problema pode aparecer como hipótese na rota de outro; circularidade é proibida no grafo de declarações (nenhuma declaração depende de si mesma), não no de problemas"
+    },
+    {
+      "id": "DC-009",
+      "data": "2026-12-08",
+      "decisao": "universal_green.py é o único juiz de estado terminal"
+    },
+    {
+      "id": "DC-010",
+      "data": "2026-12-12",
+      "decisao": "alvos distintos: FINAL_ROOT (original, BSD refinada, preservado), FINAL_ROOT_CLAY_BEAL (seis do Clay ainda abertos + Beal, BSD só na parte do posto), FINAL_ROOT_SYSTEM (certificação operacional)",
+      "lean": "atk-kernel/ATK/FinalRootClayBeal.lean"
+    },
+    {
+      "id": "DC-011",
+      "data": "2026-12-12",
+      "decisao": "dependências: repositórios próprios em branches, sem fork; externas sem alteração com revisão fixada e espelho; fork só para código externo que o M-Core altere"
+    },
+    {
+      "id": "DC-012",
+      "data": "2026-12-12",
+      "decisao": "autorizado gasto no Railway para a execução de RH (atk-kernel-gate) e a checagem de fidelidade de Yang–Mills; gasto real US$ 4,57 nos dois serviços"
+    },
+    {
+      "id": "DC-013",
+      "data": "2026-12-24",
+      "decisao": "divisão operacional entre motores como mecanismo de continuidade: ChatGPT (desenvolvimento matemático, operadores, integração de resultados), Claude Duet (investigação independente, refutação, revisão matemática, código), Dot (coordenação, recuperação de checkpoints, distribuição de obrigações), Railway (execução computacional, testes, convergência, persistência; tudo o que não depende de IA externa segue rodando), GitHub (estado compartilhado, armazenamento, rastreabilidade), Lean (verificação formal; só o kernel muda estado). Fila única de obrigações com id, dependências, responsável, ramo, checkpoint e evidências (registro/AGENT_TASK_QUEUE.json); motor no limite preserva o checkpoint (registro/AGENT_HANDOFF.json#/motores) e as obrigações independentes dele ficam livres para os motores disponíveis. Sem aumento de orçamento, crédito novo ou ciclo pago sem autorização; 205 regras, não circularidade, caches, checkpoints e provas preservados",
+      "origem": "titular, 24/12/2026 20:56–21:02 (canal m-core): 'Registrar a divisão' e orientação de 8 itens"
+    }
+  ],
+  "atualizado": "2026-12-24T21:10Z",
+  "decisoes": [
+    {
+      "id": "D1",
+      "decisao": "prova externa não conta como fechamento",
+      "origem": "usuário: 'não quero nada externo'",
+      "efeito": "MCORE_SEM_PROVA_EXTERNA=1"
+    },
+    {
+      "id": "D2",
+      "decisao": "meta é organizar e fundamentar o núcleo; prêmios não importam",
+      "origem": "usuário"
+    },
+    {
+      "id": "D3",
+      "decisao": "física fica fora de OPEN_MATH/CLOSED_MATH",
+      "origem": "Claude, lote 003",
+      "efeito": "hipoteses_fisicas.json"
+    },
+    {
+      "id": "D4",
+      "decisao": "merge do #214 e execução do ciclo",
+      "origem": "usuário: 'compilar integrar rodar o agente' (02:33)"
+    },
+    {
+      "id": "D5",
+      "decisao": "merge do #216 depois do ciclo em curso e novo ciclo",
+      "origem": "usuário: 'avançar' (02:56)"
+    },
+    {
+      "id": "D6",
+      "decisao": "R111: forma 2 ou forma 3",
+      "origem": "pendente do usuário (#215)"
+    },
+    {
+      "id": "D7",
+      "decisao": "credenciais só o usuário cola no Railway; nunca no chat",
+      "origem": "regra de segurança"
+    },
+    {
+      "id": "D8",
+      "decisao": "melhorias 1–9 exceto 7 (sem mexer nos serviços do Railway)",
+      "origem": "usuário: '1 a 9 menos 7' (08:04)"
+    },
+    {
+      "id": "D9",
+      "decisao": "merge do #216 e dos 6 PRs Veritas; ciclo das 02:38 encerrado sem resultado",
+      "origem": "usuário: 'se não tiver nada pode parar e faz o merge de tudo' (07:38)"
+    }
+  ]
 }
