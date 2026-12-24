@@ -99,7 +99,9 @@ async function anthropic(sistema, usuario) {
   });
   const j = await r.json();
   if (!r.ok) throw Error(`anthropic HTTP ${r.status}: ${JSON.stringify(j).slice(0, 500)}`);
-  return {texto: (j.content || []).filter(c => c.type === 'text').map(c => c.text).join(''), uso: j.usage || null, model};
+  const tipos = (j.content || []).map(c => c.type);
+  return {texto: (j.content || []).filter(c => c.type === 'text').map(c => c.text).join(''), uso: j.usage || null, model,
+    parada: {stop_reason: j.stop_reason || null, categoria: j.stop_details?.category ?? null, blocos: tipos}};
 }
 
 async function compativel(nome, key, base, model, sistema, usuario) {
@@ -173,7 +175,7 @@ async function main() {
     process.env.COMPAT_BASE_URL, process.env.COMPAT_MODEL, SISTEMA, usuario);
   else throw Error('provedor desconhecido em MCORE_PROVIDERS: ' + provider);
   const resposta = extrairJson(saida.texto);
-  process.stdout.write(JSON.stringify({executor: {provider, model: saida.model, ...(independencia ? {independencia} : {})}, uso: saida.uso, resposta,
+  process.stdout.write(JSON.stringify({executor: {provider, model: saida.model, ...(independencia ? {independencia} : {})}, uso: saida.uso, parada: saida.parada || null, resposta,
     estado: 'nao_verificado', certificate_issued: false}));
 }
 
