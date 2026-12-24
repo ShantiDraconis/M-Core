@@ -36,11 +36,19 @@ REPO = os.path.dirname(RAIZ)
 SAIDA = os.path.join(REPO, "registro")
 PADRAO = {"propext", "Classical.choice", "Quot.sound"}
 ESTADOS = ["OPEN_MATH", "PARAMETER_UNRESOLVED", "WITNESS_REQUIRED", "PROOF_REQUIRED", "VERIFICATION_REQUIRED",
-           "REFUTED", "VERIFIED", "CLOSED_MATH"]
+           "REFUTED", "VERIFIED", "CLOSED_MATH", "VERIFIED_EXTERNAL"]
 # vetor V/F/C/N (verdadeiro, falso, coexistente, nada) de cada estado, nas regras do Veritas (convergencia.py):
 # só prova no kernel dá 100; parcial/publicado dá 50; aberto dá 0; refutado dá falso 100.
 VETOR = {"CLOSED_MATH": (100, 0), "VERIFIED": (100, 0), "VERIFICATION_REQUIRED": (50, 0), "PROOF_REQUIRED": (50, 0),
-         "WITNESS_REQUIRED": (0, 0), "PARAMETER_UNRESOLVED": (0, 0), "OPEN_MATH": (0, 0), "REFUTED": (0, 100)}
+         "WITNESS_REQUIRED": (0, 0), "PARAMETER_UNRESOLVED": (0, 0), "OPEN_MATH": (0, 0), "REFUTED": (0, 100),
+         # certificado Lean externo (outro kernel/Mathlib, decisão do titular de 23/12): não é prova neste kernel
+         "VERIFIED_EXTERNAL": (50, 0)}
+# Classificação do FINAL_ROOT (FINAL_ROOT.auditoria.json, hipoteses_que_faltam): o estado de uma obrigação cujo
+# enunciado Lean é uma hipótese classificada lá segue a classificação, com estas condições:
+#   CLOSED_MATH       só se estado_kernel = "PROVADA: X", X é a prova designada e a evidência de kernel de X está OK
+#                     com fonte e fecho inalterados (o mesmo teste de VERIFIED);
+#   VERIFIED_EXTERNAL só a partir de um estado aberto (nunca rebaixa VERIFIED/CLOSED_MATH) e com CertValid falso.
+AUDITORIA_FR = "FINAL_ROOT/FINAL_ROOT.auditoria.json"
 DECLARADO = {"PROVADA_NO_KERNEL": "VERIFIED", "CLOSED": "VERIFIED", "PARCIAL_NO_MODELO_DO_LANE": "PROOF_REQUIRED",
              "PARTE_DO_POSTO_NO_KERNEL": "PROOF_REQUIRED", "PUBLICADA_NAO_FORMALIZADA": "PROOF_REQUIRED",
              "OPEN_MATH": "OPEN_MATH", "OPEN_BRIDGE": "PROOF_REQUIRED", "NAO_EXISTE_NA_MATHLIB": "PARAMETER_UNRESOLVED"}
@@ -301,6 +309,7 @@ def main():
     sc = ler("audits/status_calculado.json")
     prov = ler("audits/provenance.json")["files"]
     tsv = kernel_tsv()
+    hip_fr = ler(AUDITORIA_FR).get("hipoteses_que_faltam", {}) if os.path.exists(os.path.join(RAIZ, AUDITORIA_FR)) else {}
     comp = json.load(open(a.composicao, encoding="utf-8"))
     reg = {o["id"]: o for o in obls["obligations"]}
     reg.update({k: dict(v, id=k, status=v.get("status", "PUBLICADA_NAO_FORMALIZADA"), fora_de_obligations_json=True)
@@ -344,6 +353,12 @@ def main():
                         and e["fonte_inalterada"] for e in ev)
         if decl == "VERIFIED" and not ok_kernel:
             decl = "VERIFICATION_REQUIRED"
+        hfr = hip_fr.get(o.get("lean", oid).split()[0], {})
+        classe_fr = hfr.get("estado_classe", "")
+        if classe_fr == "CLOSED_MATH" and ok_kernel and str(hfr.get("estado_kernel", "")) == f"PROVADA: {des}":
+            decl = "CLOSED_MATH"
+        elif classe_fr == "VERIFIED_EXTERNAL" and decl not in ("VERIFIED", "CLOSED_MATH"):
+            decl = "VERIFIED_EXTERNAL"
         ids_papel = [oid] + (["O1m"] if oid == "O1" else []) + (["enunciado"] if o.get("kind") == "ABERTA" else [])
         tp = rotas(comp, linha, ids_papel, a.repos) if o.get("kind") == "ABERTA" or decl != "VERIFIED" else []
         pecas = [p for p in comp["por_linha"].get(linha, {}).get("pecas_estabelecidas", []) if oid in p.get("papel", [])]
@@ -360,6 +375,10 @@ def main():
             "enunciado_lean": o.get("lean", oid), "referencia": o.get("ref", "sem_referencia"),
             "estado": decl, "vetor": vetor(decl), "estado_declarado_original": o["status"],
             "verificado_pelo_kernel": ok_kernel, "evidencia_kernel": ev,
+            "classificacao_FINAL_ROOT": ({"arquivo": "atk-kernel/" + AUDITORIA_FR, "estado_classe": classe_fr,
+                                          "estado_kernel": hfr.get("estado_kernel", "sem_estado_kernel")}
+                                         if classe_fr else {"arquivo": "atk-kernel/" + AUDITORIA_FR,
+                                                            "estado_classe": "nao_classificada"}),
             "CertValid": ok_kernel and decl in ("VERIFIED", "CLOSED_MATH"),
             "falta_parametrizada": {
                 "C_contexto": {"linha": linha, "modelo": o.get("lean", oid)},
@@ -447,7 +466,7 @@ def main():
         ("obligations", "scripts/obligations.json"), ("terminal_gates", "scripts/terminal_gates.json"),
         ("registro_calculado", "mcnf/registro_calculado.json"), ("status_calculado", "audits/status_calculado.json"),
         ("auditoria_axiomas", "audits/auditoria_axiomas.tsv"), ("provenance", "audits/provenance.json"),
-        ("composicao", os.path.abspath(a.composicao)))}
+        ("classificacao_FINAL_ROOT", AUDITORIA_FR), ("composicao", os.path.abspath(a.composicao)))}
     estado = {"schema": "mcore.registro.v1", "gerado_em": agora, "gerado_por": "atk-kernel/mcnf/registro_unico.py",
               "entradas": entradas, "estados_permitidos": ESTADOS, "FINAL_ROOT": final_root, "linhas": linhas,
               "lacunas_ClosedMathReal": lacunas, "obrigacoes": obrigacoes,
