@@ -60,7 +60,8 @@ for (const f of arquivosJob) {
     stderr: r.state === 'worker_failed' ? mascarar(String(r.stderr || '').trim()).slice(0, 2000) : undefined,
     provedor: ret?.executor?.provider || null, modelo: ret?.executor?.model || null,
     tokens: {entrada: e, saida: s}, custo_usd_informado: uso?.total_cost_usd ?? null,
-    tipo_resposta: ret?.resposta?.tipo || null, kernel: v.estado || null, motivo_kernel: v.motivo ? mascarar(v.motivo).slice(0, 1000) : null,
+    tipo_resposta: ret?.resposta?.tipo || null, parada: ret?.parada || null,
+    inicio_resposta: ret?.resposta?.bruto != null ? mascarar(String(ret.resposta.bruto)).slice(0, 300) : null, kernel: v.estado || null, motivo_kernel: v.motivo ? mascarar(v.motivo).slice(0, 1000) : null,
     packet_hash: r.packet_hash || null});
 }
 const relatorio = {ciclo, status: runtime.status, gerado_em: new Date().toISOString(),
@@ -73,6 +74,7 @@ const relatorio = {ciclo, status: runtime.status, gerado_em: new Date().toISOStr
   kernel: pacotes.reduce((a, p) => (p.kernel && (a[p.kernel] = (a[p.kernel] || 0) + 1), a), {}),
   tokens, verificacao_resumo: verificacao?.resumo || null, pacotes, certificate_issued: false};
 const resumoLog = {ciclo, estados: relatorio.estados, kernel: relatorio.kernel, tokens,
+  respostas: pacotes.filter(p => p.estado_worker !== 'worker_failed').map(p => ({job: p.job, tipo: p.tipo_resposta, parada: p.parada, saida: p.tokens.saida, inicio: (p.inicio_resposta || '').slice(0, 160)})),
   falhas: pacotes.filter(p => p.estado_worker === 'worker_failed').map(p => ({job: p.job, exit: p.exit, erro: p.erro, stderr: (p.stderr || '').split('\n').slice(0, 2).join(' | ').slice(0, 400)}))};
 const linhaLog = mascarar(JSON.stringify(resumoLog));
 console.log('SHANTI_AGENTES_RELATORIO ' + (limpo(linhaLog) ? linhaLog : JSON.stringify({ciclo, aviso: 'resumo retido pela varredura de segredos'})));

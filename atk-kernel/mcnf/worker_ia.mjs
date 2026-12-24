@@ -76,9 +76,20 @@ function mock(pacote) {
     lean, verificacao_feita: 'nenhuma (mock)'}), uso: {mock: true}};
 }
 
-async function anthropic(sistema, usuario) {
-  const key = process.env.ANTHROPIC_API_KEY;
+// A variável às vezes chega com mais do que a chave (por exemplo, o comando curl inteiro copiado do Console).
+// Usa só a chave sk-ant-…; se não houver uma chave limpa, falha sem nunca imprimir o valor.
+function chaveAnthropic() {
+  const bruto = String(process.env.ANTHROPIC_API_KEY || '');
+  const m = bruto.match(/sk-ant-[A-Za-z0-9_-]{20,}/);
+  const key = m ? m[0] : bruto.trim();
   if (!key) throw Error('ANTHROPIC_API_KEY ausente');
+  if (!m && /curl|\$\{?ANTHROPIC_API_KEY/.test(bruto)) throw Error('ANTHROPIC_API_KEY contém um comando curl sem chave sk-ant- (provavelmente o exemplo do Console com $ANTHROPIC_API_KEY): ponha na variável só a chave');
+  if (!/^[\x21-\x7e]+$/.test(key)) throw Error('ANTHROPIC_API_KEY com formato inválido: a variável deve conter só a chave, sem espaços, aspas ou comando');
+  return key;
+}
+
+async function anthropic(sistema, usuario) {
+  const key = chaveAnthropic();
   const model = process.env.ANTHROPIC_MODEL || process.env.MCORE_MODEL || 'claude-sonnet-5-5';
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
@@ -88,7 +99,9 @@ async function anthropic(sistema, usuario) {
   });
   const j = await r.json();
   if (!r.ok) throw Error(`anthropic HTTP ${r.status}: ${JSON.stringify(j).slice(0, 500)}`);
-  return {texto: (j.content || []).filter(c => c.type === 'text').map(c => c.text).join(''), uso: j.usage || null, model};
+  const tipos = (j.content || []).map(c => c.type);
+  return {texto: (j.content || []).filter(c => c.type === 'text').map(c => c.text).join(''), uso: j.usage || null, model,
+    parada: {stop_reason: j.stop_reason || null, categoria: j.stop_details?.category ?? null, blocos: tipos}};
 }
 
 async function compativel(nome, key, base, model, sistema, usuario) {
@@ -162,7 +175,7 @@ async function main() {
     process.env.COMPAT_BASE_URL, process.env.COMPAT_MODEL, SISTEMA, usuario);
   else throw Error('provedor desconhecido em MCORE_PROVIDERS: ' + provider);
   const resposta = extrairJson(saida.texto);
-  process.stdout.write(JSON.stringify({executor: {provider, model: saida.model, ...(independencia ? {independencia} : {})}, uso: saida.uso, resposta,
+  process.stdout.write(JSON.stringify({executor: {provider, model: saida.model, ...(independencia ? {independencia} : {})}, uso: saida.uso, parada: saida.parada || null, resposta,
     estado: 'nao_verificado', certificate_issued: false}));
 }
 
