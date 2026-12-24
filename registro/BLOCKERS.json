@@ -47,7 +47,8 @@
    "o_que": "selo de fontes (atk-kernel/audits/provenance.json, commit_at_freeze e69ee84) anterior a mudanças no fecho de B1, B3, B4, L2 e B9",
    "efeito": "o registro único gerado sobre o main de 23/12 mostra essas 5 obrigações como VERIFICATION_REQUIRED, não VERIFIED; os teoremas designados continuam com resultado OK no TSV, mas para fontes antigas",
    "quem_destrava": "um novo selo pelo CI (check-run que recompila tudo e imprime sources_sha256); provenance e TSV não são editados à mão",
-   "estado": "ABERTO"
+   "estado": "RESOLVIDO",
+   "resolucao": "24/12/2026: o gate compilou ATK.ObligationsClosed e os demais módulos com fecho alterado sobre o main f1f867a (implantação 6dd8eb78, 307 de 310 aceitos); o registro único aceita esse resultado do kernel e B1, B3, B4, B9 e L2 estão VERIFIED."
   },
   {
    "id": "BL-007",
@@ -83,9 +84,10 @@
    "o_que": "GLOBAL_STATE.json desatualizado: pela regra do próprio gerador, B1, B3, B4, L2 e B9 cairiam de VERIFIED para VERIFICATION_REQUIRED no main de 22/12",
    "efeito": "ATK/BaezDuarteBridge.lean, ClosedMath.lean e Conditional.lean mudaram depois da auditoria de audits/provenance.json (merge #201 e consolidação de 22/12); regenerar numa sessão sem os clones das 12 fontes não reproduz o arquivo atual",
    "quem_destrava": "nova auditoria por teorema no main atual (TSV + provenance) ou designar provas de fecho inalterado (B3 por ATK.NSCriterio.criterio, E14)",
-   "estado": "ABERTO",
+   "estado": "RESOLVIDO",
    "id_na_branch": "BL-008",
-   "relacionado": "BL-006"
+   "relacionado": "BL-006",
+   "resolucao": "24/12/2026: o gate compilou ATK.ObligationsClosed e os demais módulos com fecho alterado sobre o main f1f867a (implantação 6dd8eb78, 307 de 310 aceitos); o registro único aceita esse resultado do kernel e B1, B3, B4, B9 e L2 estão VERIFIED."
   },
   {
    "id": "BL-011",
