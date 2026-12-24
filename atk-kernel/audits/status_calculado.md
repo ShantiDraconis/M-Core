@@ -1,14 +1,14 @@
 # Status calculado do ATK
 
-Gerado por `scripts/status_calculado.py` em 2026-12-08T13:05:01+00:00. Nada aqui é digitado.
+Gerado por `scripts/status_calculado.py` em 2026-12-24T20:17:13+00:00. Nada aqui é digitado.
 
-* Teoremas `ATK.*` no ambiente: 7135; certificados (só axiomas padrão): 7135; proibidos: 0; axiomas declarados sob `ATK`: 0.
+* Teoremas `ATK.*` no ambiente: 15583; certificados (só axiomas padrão): 15583; proibidos: 0; axiomas declarados sob `ATK`: 0.
 * Produtores materiais (portão existe e certificado): 0 de 7.
 
 | Linha | Produtor | Equivalência certificada | Arquivo-portão existe | Produtor material |
 | --- | --- | --- | --- | --- |
-| RH | `Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)` | True | False | False |
-| Beal | `ATK.BealCompleto.ExclusaoResidualFinal` | True | False | False |
+| RH | `Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)` | True | True | False |
+| Beal | `ATK.BealFermatDescent.ExclusaoResidualDescida` | True | False | False |
 | NS | `ATK.Conditional.NavierStokes.EnstrophyAPrioriBound M.ns` | None | False | False |
 | PNP | `ATK.Conditional.PvsNP.SATNotInP M.cx M.sat` | None | False | False |
 | Hodge | `ATK.Conditional.Hodge.MiddleCodimension M.hodge` | None | False | False |
