@@ -382,3 +382,34 @@ import ATK.ComporIncond
 import ATK.Incondicionais
 import ATK.PonteFreyMW
 import ATK.KummerBernoulli
+-- Órfãos compilados e auditados no Railway em 24/12/2026 (implantações c0f129ab e 2ea42e3d): compilam sozinhos e
+-- importam juntos com ATK, ATKExtra, ATKClosureAudit e FINAL_ROOT. Fora: ATK.SD001CompleteAudit (repete declarações
+-- de ATK.SD001PrecisionGate), ATK.ClassicalLogOrder, ATK.ResidualCriticalOrder e ATK.UniversalIndeterminacy (não compilam).
+import ATK.BealParityResidual
+import ATK.CoexistenciaResidual
+import ATK.ConcreteDissipationChain
+import ATK.ConcreteSolutionEvidence
+import ATK.ConstructiveCoverage
+import ATK.CookLevinB4.Reducao
+import ATK.CookLevinB4.Tableau
+import ATK.CookLevinFinal
+import ATK.CookLevinInicio
+import ATK.CookLevinMolde
+import ATK.CookLevinPrograma
+import ATK.CookLevinRestricao
+import ATK.CookLevinVerificador
+import ATK.DescargaCondicionais
+import ATK.FinalRootResidualAssembly
+import ATK.FinalRootSolutionChain
+import ATK.FinalRootUnifiedEvidence
+import ATK.FronteiraDN
+import ATK.IndependentLossProducer
+import ATK.InhabitationFrontier
+import ATK.ReciprocalFrontier
+import ATK.ResidualFiniteClosure
+import ATK.ResidualIntervalClosure
+import ATK.ResidualOperations
+import ATK.RouteExclusion
+import ATK.UnifiedResidualDynamics
+import ATK.UniversalNonCircularity
+import ATK.UniversalResidualIdentity
