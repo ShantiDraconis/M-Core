@@ -19,6 +19,9 @@ echo "INICIO_RAIZ $(date -u +%FT%TZ) commit=${RAILWAY_GIT_COMMIT_SHA:-desconheci
 ( while sleep 120; do echo "HEARTBEAT $(date -u +%FT%TZ)"; done ) & hb=$!
 t0=$(date +%s)
 lake --version 2>&1 | head -2
+if grep -q '"packages":\s*\[\]' lake-manifest.json || [ ! -d .lake/packages/mathlib ]; then
+  echo "LAKE_UPDATE $(date -u +%FT%TZ)"; timeout 2400 lake update 2>&1 | tail -5
+fi
 [ -f "$root/lake/.cache_ok" ] || { timeout 1800 lake exe cache get 2>&1 | tail -3 && touch "$root/lake/.cache_ok"; }
 echo "MANIFESTO $(base64 -w0 lake-manifest.json)"
 lake build $ALVOS > "$root/build.log" 2>&1; rc=$?
