@@ -1,4 +1,8 @@
 import Mathlib
+import ATK.SD001PrecisionGate
+import ATK.SD001Geometry
+import ATK.SD001SphereTorus
+import ATK.SD001TransportClaims
 namespace SD001Zero
 
 theorem vector_sum : (1+1+0+1+2+2+0+0 : Nat) = 7 := by decide
@@ -62,41 +66,7 @@ end SD001Transport
 #print axioms SD001Transport.monotone_nonnegative
 #print axioms SD001Transport.discrete_threshold
 
-namespace SD001PrecisionGate
-structure Representation where
-  value : ℝ
-  form : String
-  tolerance : ℝ
-  error : ℝ
-  tolerance_nonneg : 0 ≤ tolerance
-  error_nonneg : 0 ≤ error
-
-theorem exact_half : (1 / 2 : ℝ) = 0.5 := by norm_num
-
-theorem safe_lower (x y e t : ℝ) (h : |x-y| ≤ e)
-    (ht : t < y-e) : t < x := by
-  have hh := (abs_le.mp h).1
-  linarith
-
-theorem safe_upper (x y e t : ℝ) (h : |x-y| ≤ e)
-    (ht : y+e < t) : x < t := by
-  have hh := (abs_le.mp h).2
-  linarith
-
-theorem exact_discrete (x y e d : ℝ) (h : |x-y| ≤ e)
-    (ht : |y|+e < d) (gap : x ≠ 0 → d ≤ |x|) : x = 0 := by
-  by_contra hn
-  have hh : |x| ≤ |x-y| + |y| := by
-    calc
-      |x| = |(x-y)+y| := by rw [sub_add_cancel]
-      _ ≤ |x-y| + |y| := abs_add_le _ _
-  linarith [gap hn]
-
-theorem gate_sound (P W : Prop) (bridge : W → P) (witness : W) : P :=
-  bridge witness
-
-theorem no_witness_from_identity (P : Prop) : (P ↔ P) := Iff.rfl
-end SD001PrecisionGate
+-- SD001PrecisionGate: declarações em ATK/SD001PrecisionGate.lean (mesmos enunciados), importado acima
 #print axioms SD001PrecisionGate.exact_half
 #print axioms SD001PrecisionGate.safe_lower
 #print axioms SD001PrecisionGate.safe_upper
@@ -104,33 +74,7 @@ end SD001PrecisionGate
 #print axioms SD001PrecisionGate.gate_sound
 #print axioms SD001PrecisionGate.no_witness_from_identity
 
-namespace SD001Geometry
-noncomputable def A (r : ℝ) := 1 / (1+r^2)
-noncomputable def B (r : ℝ) := r^2 / (1+r^2)
-noncomputable def D (r : ℝ) := r / (1+r^2)
-theorem partition (r : ℝ) : A r + B r = 1 := by
-  have h : 1+r^2 ≠ 0 := by positivity
-  unfold A B
-  field_simp
-theorem energy (r : ℝ) : D r ^ 2 = A r * B r := by
-  have h : 1+r^2 ≠ 0 := by positivity
-  unfold A B D
-  field_simp
-theorem circle (r : ℝ) : (A r-B r)^2+4*D r^2=1 := by
-  nlinarith [partition r, energy r, congrArg (fun x : ℝ => x^2) (partition r)]
-theorem positive_complement (r : ℝ) : 0 < A r := by
-  unfold A
-  positivity
-theorem inverse_energy (r : ℝ) : B r = r^2 * A r := by
-  unfold A B
-  rw [div_eq_mul_inv, div_eq_mul_inv]
-  ring
-theorem zero_detector (r : ℝ) : B r = 0 ↔ r = 0 := by
-  have h : 1+r^2 ≠ 0 := by positivity
-  simp [B, div_eq_zero_iff, h]
-theorem faithful_transport {P : Prop} (r : ℝ) (h : r = 0 → P) (hz : B r = 0) : P :=
-  h ((zero_detector r).mp hz)
-end SD001Geometry
+-- SD001Geometry: declarações em ATK/SD001Geometry.lean (mesmos enunciados), importado acima
 #print axioms SD001Geometry.partition
 #print axioms SD001Geometry.energy
 #print axioms SD001Geometry.circle
@@ -139,51 +83,12 @@ end SD001Geometry
 #print axioms SD001Geometry.zero_detector
 #print axioms SD001Geometry.faithful_transport
 
-namespace SD001SphereTorus
-def q (x y : ℝ) : ℝ := 1+x^2+y^2
-noncomputable def X (x y : ℝ) : ℝ := 2*x/q x y
-noncomputable def Y (x y : ℝ) : ℝ := 2*y/q x y
-noncomputable def Z (x y : ℝ) : ℝ := (1-x^2-y^2)/q x y
-theorem sphere (x y : ℝ) : X x y ^ 2 + Y x y ^ 2 + Z x y ^ 2 = 1 := by
-  have h : q x y ≠ 0 := by unfold q; positivity
-  unfold X Y Z
-  field_simp
-  <;> unfold q
-  <;> ring
-theorem north : X 0 0 = 0 ∧ Y 0 0 = 0 ∧ Z 0 0 = 1 := by norm_num [X,Y,Z,q]
-theorem torus (u v : ℝ) : (Real.cos u * Real.cos v)^2 + (Real.cos u * Real.sin v)^2 + (Real.sin u * Real.cos v)^2 + (Real.sin u * Real.sin v)^2 = 1 := by
-  calc
-    _ = (Real.sin u ^ 2 + Real.cos u ^ 2) * (Real.sin v ^ 2 + Real.cos v ^ 2) := by ring
-    _ = 1 := by rw [Real.sin_sq_add_cos_sq, Real.sin_sq_add_cos_sq]; norm_num
-end SD001SphereTorus
+-- SD001SphereTorus: declarações em ATK/SD001SphereTorus.lean (mesmos enunciados), importado acima
 #print axioms SD001SphereTorus.sphere
 #print axioms SD001SphereTorus.north
 #print axioms SD001SphereTorus.torus
 
-namespace SD001TransportClaims
-theorem compose_obstruction {A B C : Type*} (f : A → B) (g : B → C)
-    (P : A → Prop) (Q : B → Prop) (R : C → Prop)
-    (hf : ∀ a, P a ↔ Q (f a)) (hg : ∀ b, Q b ↔ R (g b)) :
-    ∀ a, P a ↔ R (g (f a)) := fun a => (hf a).trans (hg (f a))
-theorem exclusion {A B : Type*} (f : A → B) (P : A → Prop) (Q : B → Prop)
-    (h : ∀ a, P a → Q (f a)) (z : ∀ b, ¬ Q b) : ∀ a, ¬ P a :=
-  fun a ha => z (f a) (h a ha)
-theorem normalized_injective (r s : ℝ) (hr : 0 ≤ r) (hs : 0 ≤ s)
-    (h : r^2/(1+r^2) = s^2/(1+s^2)) : r = s := by
-  have h1 : 1+r^2 ≠ 0 := by positivity
-  have h2 : 1+s^2 ≠ 0 := by positivity
-  have hh := (div_eq_div_iff h1 h2).mp h
-  have he : r^2 = s^2 := by nlinarith
-  have hf : (r-s)*(r+s) = 0 := by nlinarith
-  rcases mul_eq_zero.mp hf with h | h <;> linarith
-theorem product_bound (a : ℝ) : a*(1-a) ≤ 1/4 := by
-  nlinarith [sq_nonneg (a-1/2)]
-theorem projection_counterexample : ∃ x : ℝ × ℝ, x ≠ 0 ∧ x.1 = 0 := by
-  refine ⟨(0,1), ?_, rfl⟩
-  intro h
-  have hh := congrArg Prod.snd h
-  norm_num at hh
-end SD001TransportClaims
+-- SD001TransportClaims: declarações em ATK/SD001TransportClaims.lean (mesmos enunciados), importado acima
 #print axioms SD001TransportClaims.compose_obstruction
 #print axioms SD001TransportClaims.exclusion
 #print axioms SD001TransportClaims.normalized_injective

@@ -383,8 +383,7 @@ import ATK.Incondicionais
 import ATK.PonteFreyMW
 import ATK.KummerBernoulli
 -- Órfãos compilados e auditados no Railway em 24/12/2026 (implantações c0f129ab e 2ea42e3d): compilam sozinhos e
--- importam juntos com ATK, ATKExtra, ATKClosureAudit e FINAL_ROOT. Fora: ATK.SD001CompleteAudit (repete declarações
--- de ATK.SD001PrecisionGate), ATK.ClassicalLogOrder, ATK.ResidualCriticalOrder e ATK.UniversalIndeterminacy (não compilam).
+-- importam juntos com ATK, ATKExtra, ATKClosureAudit e FINAL_ROOT.
 import ATK.BealParityResidual
 import ATK.CoexistenciaResidual
 import ATK.ConcreteDissipationChain
@@ -413,3 +412,9 @@ import ATK.RouteExclusion
 import ATK.UnifiedResidualDynamics
 import ATK.UniversalNonCircularity
 import ATK.UniversalResidualIdentity
+-- 24/12/2026: os 3 corrigidos no PR #305 (COMPILADO no gate, fonte 4a39c58) e SD001CompleteAudit sem as declarações
+-- repetidas (importa os módulos SD001 de mesmo enunciado).
+import ATK.ClassicalLogOrder
+import ATK.ResidualCriticalOrder
+import ATK.SD001CompleteAudit
+import ATK.UniversalIndeterminacy
