@@ -86,3 +86,14 @@ def test_fila_tem_motor_ramo_checkpoint_e_evidencia():
             assert m["ramo"].endswith(t["id"].lower()) or m["ramo"].endswith(t["id"].lower() + "-refutacao")
         assert t["independente"] == (not t["dependencias"])
         assert t["checkpoint"] and t["evidencias"]["registro"] == "registro/EVIDENCE_REGISTRY.json"
+
+
+def test_closed_math_por_teorema_so_com_kernel():
+    """Cada teorema que um índice do FINAL_ROOT dá como CLOSED_MATH aparece uma vez, com resultado OK do kernel."""
+    g = carregar("GLOBAL_STATE.json")
+    c = g["CLOSED_MATH_por_teorema"]
+    nomes = [x["teorema"] for x in c]
+    assert len(nomes) == len(set(nomes))
+    for x in c:
+        assert x["kernel"] == "OK" and x["axiomas_padrao"], x["teorema"]
+        assert x["papeis"] and x["linha"] > 0
