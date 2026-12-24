@@ -3,17 +3,28 @@
 set -eu
 cd "$(dirname "$0")/../.."
 export MCORE_STATE_DIR="${MCORE_STATE_DIR:-/data/agentes}"
-# Teto global de ciclos, persistente no volume: com MCORE_CICLO_FINAL=N, nenhuma execução começa depois do ciclo N
-# (diretor, censo e agentes ficam parados). O número do ciclo vem de $MCORE_STATE_DIR/runtime.json.
+# Pausa só da parte paga (agentes). Diretor, censo, lotes e registro rodam sempre (sem tokens), e cada execução
+# grava SAUDE.json e a linha SHANTI_SAUDE no log.
+AGENTES_PAUSADO=""
+# Trava de custo (travas_custo.mjs): com TRAVA_AGENTES.json e sem MCORE_DESTRAVAR igual ao id, os agentes não rodam.
+if [ -f "$MCORE_STATE_DIR/TRAVA_AGENTES.json" ]; then
+  trava_info="$(node -e 'try{const t=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log((t.id||"")+" "+JSON.stringify(t))}catch{console.log("? {}")}' "$MCORE_STATE_DIR/TRAVA_AGENTES.json")"
+  if [ "${MCORE_DESTRAVAR:-}" != "${trava_info%% *}" ]; then
+    echo "SHANTI_AGENTES_TRAVADO ${trava_info#* }"
+    AGENTES_PAUSADO="trava ${trava_info%% *}"
+  fi
+fi
+# Teto global de ciclos, persistente no volume: com MCORE_CICLO_FINAL=N, nenhum ciclo de agentes passa do ciclo N.
 case "${MCORE_CICLO_FINAL:-}" in ''|*[!0-9]*) ;; *)
-  if [ "$MCORE_CICLO_FINAL" -gt 0 ] && [ -f "$MCORE_STATE_DIR/runtime.json" ]; then
+  if [ -z "$AGENTES_PAUSADO" ] && [ "$MCORE_CICLO_FINAL" -gt 0 ] && [ -f "$MCORE_STATE_DIR/runtime.json" ]; then
     ciclo_atual="$(node -e 'try{const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(Math.floor(Number(r.cycle))||0)}catch{console.log(0)}' "$MCORE_STATE_DIR/runtime.json")"
     if [ "$ciclo_atual" -ge "$MCORE_CICLO_FINAL" ]; then
       echo "SHANTI_AGENTES_TETO {\"ciclo\":$ciclo_atual,\"final\":$MCORE_CICLO_FINAL}"
-      exit 0
+      AGENTES_PAUSADO="teto ciclo $ciclo_atual de $MCORE_CICLO_FINAL"
     fi
   fi;;
 esac
+SAUDE_DIRETOR=desligado; SAUDE_CENSO=desligado; SAUDE_KERNEL=desligado
 export MCORE_WORKER="${MCORE_WORKER:-$PWD/atk-kernel/mcnf/worker_ia.mjs}"
 export MCORE_VERIFY="${MCORE_VERIFY:-1}"
 if [ "$MCORE_VERIFY" = 1 ] && [ -z "${MCORE_LEAN_CMD:-}" ]; then
@@ -34,10 +45,10 @@ if [ "$MCORE_VERIFY" = 1 ] && [ -z "${MCORE_LEAN_CMD:-}" ]; then
     exit 1
   )
   if prepara_kernel; then
-    echo "SHANTI_AGENTES_KERNEL_PRONTO"
+    echo "SHANTI_AGENTES_KERNEL_PRONTO"; SAUDE_KERNEL=pronto
   else
     echo "SHANTI_AGENTES_KERNEL_INDISPONIVEL: respostas ficam sem verificação" >&2
-    export MCORE_VERIFY=0
+    export MCORE_VERIFY=0; SAUDE_KERNEL=indisponivel
   fi
 fi
 mkdir -p "$MCORE_STATE_DIR/registro"
@@ -50,8 +61,9 @@ python3 atk-kernel/scripts/direct_terminal.py --root atk-kernel --output "$MCORE
 # Orquestrador único: o diretor roda aqui mesmo (todas as branches, histórico, evidências e extração do censo),
 # e as evidências por obrigação vão dentro de cada pacote dos agentes.
 if [ "${MCORE_DIRETOR_INLINE:-0}" = 1 ]; then
+  SAUDE_DIRETOR=ok
   DIRECTOR_OUT="$MCORE_STATE_DIR/diretor" DIRECTOR_CENSO="${MCORE_CENSO:-0}" sh atk-kernel/mcnf/run_director.sh \
-    || echo "SHANTI_DIRETOR_FALHOU (seguindo com o que existir)"
+    || { echo "SHANTI_DIRETOR_FALHOU (seguindo com o que existir)"; SAUDE_DIRETOR=falhou; }
   [ -f "$MCORE_STATE_DIR/diretor/evidencias.json" ] && export MCORE_EVIDENCIAS="$MCORE_STATE_DIR/diretor/evidencias.json"
 fi
 # Lotes manuais (executor = Claude na conversa): atk-kernel/mcnf/trabalho/<lote>/<tarefa>.json, no mesmo formato
@@ -95,13 +107,20 @@ if [ "${MCORE_CENSO:-0}" = 1 ] && [ "$MCORE_VERIFY" = 1 ] && [ -f "$MCORE_STATE_
       fi
     fi
   fi
+  SAUDE_CENSO=ok
   MCORE_LEAN_TIMEOUT="${MCORE_CENSO_TIMEOUT:-300}" node atk-kernel/mcnf/censo.mjs "$MCORE_STATE_DIR/diretor/censo" "$MCORE_STATE_DIR/censo" \
-    || echo "SHANTI_CENSO_FALHOU"
+    || { echo "SHANTI_CENSO_FALHOU"; SAUDE_CENSO=falhou; }
 fi
 python3 atk-kernel/mcnf/registro.py "$MCORE_STATE_DIR" --historico --etapa=fim || echo "SHANTI_REGISTRO_FALHOU"
 # Ciclo dos agentes; depois, relatório e arquivos do ciclo no GitHub (publicar_ciclo.mjs, segredos mascarados).
 set +e
-node atk-kernel/mcnf/continuous_runner.mjs
-rc=$?
+if [ -n "$AGENTES_PAUSADO" ]; then
+  echo "SHANTI_AGENTES_PAUSADO {\"motivo\":\"$AGENTES_PAUSADO\"}"; rc=0; SAUDE_AGENTES=pausado
+else
+  node atk-kernel/mcnf/continuous_runner.mjs; rc=$?
+  if [ "$rc" = 0 ]; then SAUDE_AGENTES=executado; else SAUDE_AGENTES=falhou; fi
+fi
+SAUDE_DIRETOR="$SAUDE_DIRETOR" SAUDE_CENSO="$SAUDE_CENSO" SAUDE_KERNEL="$SAUDE_KERNEL" SAUDE_AGENTES="$SAUDE_AGENTES" \
+  SAUDE_PAUSA="$AGENTES_PAUSADO" node atk-kernel/mcnf/saude.mjs "$MCORE_STATE_DIR" || echo "SHANTI_SAUDE_FALHOU"
 node atk-kernel/mcnf/publicar_ciclo.mjs "$MCORE_STATE_DIR" || echo "SHANTI_PUBLICACAO_FALHOU"
 exit $rc
