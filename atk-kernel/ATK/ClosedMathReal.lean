@@ -121,6 +121,20 @@ theorem sem_lacunas_se_refutado {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     IsEmpty (Lacunas H Y) :=
   ⟨fun L => h (enunciadosReais_de_lacunas L)⟩
 
+/-- DC-014: composição direta, sem obrigatoriedade da estrutura Lacunas.
+    Cada argumento é uma prova do enunciado correspondente. -/
+theorem closedMath_direct {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
+    (rh : RiemannHypothesis)
+    (beal : ATK.Conditional.Beal.BealConjecture)
+    (ns : NSReal)
+    (pnp : ATK.LigacaoPNP.PneNP)
+    (bsd : ATK.BSDRefinada.ClayBSDCompleto)
+    (hodge : ATK.Conditional.Hodge.HodgeConjecture H)
+    (ym : ATK.Conditional.YangMills.ClayYM Y) :
+    ClosedMathRealAlvo H Y :=
+  ⟨⟨rh, beal, ns, pnp, bsd⟩, hodge, ym⟩
+
 end ATK.ClosedMathReal
 
 #print axioms ATK.ClosedMathReal.closedMath_real
@@ -130,3 +144,5 @@ end ATK.ClosedMathReal
 #print axioms ATK.ClosedMathReal.lacuna_pnp_iff
 #print axioms ATK.ClosedMathReal.tres_lacunas_iff
 #print axioms ATK.ClosedMathReal.sem_lacunas_se_refutado
+
+#print axioms ATK.ClosedMathReal.closedMath_direct
