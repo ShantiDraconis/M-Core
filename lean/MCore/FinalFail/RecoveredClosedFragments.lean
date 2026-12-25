@@ -1,4 +1,5 @@
 import MCore.Real.P01ParserWitnessComposition
+import MCore.Real.CanonicalSATWitnessGuessNTM
 import MCore.Real.P01VerifierComposition
 import MCore.Real.P02SemanticMismatchAlgebra
 import MCore.Real.P01FullVerifierPhysical
@@ -13,7 +14,7 @@ open MCore.Real.CanonicalSATWitness
 open MCore.Real.CanonicalSATVerifier
 
 abbrev witness_guess_phase_polynomial :=
-  MCore.Real.P01ParserWitnessComposition.witness_guess_phase_polynomial
+  @MCore.Real.CanonicalSATWitnessGuessNTM.witnessGuessTimeBound_poly
 
 theorem verifier_correct
     (phi : CircuitK1.Circuit)
@@ -30,19 +31,19 @@ theorem decode_verify_iff_satBits
   MCore.Real.P01VerifierComposition.decode_verify_iff_satBits x
 
 abbrev no_semanticMismatch_iff_match :=
-  MCore.Real.P02SemanticMismatchAlgebra.no_semanticMismatch_iff_match
+  @MCore.Real.P02SemanticMismatchAlgebra.no_semanticMismatch_iff_match
 
 abbrev declaredSATCorrect_iff_no_semanticMismatch :=
-  MCore.Real.P02SemanticMismatchAlgebra.declaredSATCorrect_iff_no_semanticMismatch
+  @MCore.Real.P02SemanticMismatchAlgebra.declaredSATCorrect_iff_no_semanticMismatch
 
 abbrev physical_read_witness_correct :=
-  MCore.Real.P01FullVerifierPhysical.readWitnessIndexed_correct
+  @MCore.Real.P01FullVerifierPhysical.readWitnessIndexed_correct
 
 abbrev physical_source_end_preserved :=
-  MCore.Real.P01FullVerifierPhysical.source_end_preserves_witness_and_source
+  @MCore.Real.P01FullVerifierPhysical.source_end_preserves_witness_and_source
 
 abbrev integrated_phase_bridge :=
-  MCore.Real.P01IntegratedMachine.integratedPhaseBridgeCertificate
+  @MCore.Real.P01IntegratedMachine.integratedPhaseBridgeCertificate
 
 #print axioms MCore.FinalFail.RecoveredClosedFragments.physical_read_witness_correct
 #print axioms MCore.FinalFail.RecoveredClosedFragments.physical_source_end_preserved
