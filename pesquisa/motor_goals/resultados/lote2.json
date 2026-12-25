@@ -1,0 +1,1162 @@
+[
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 46,
+    "reescrita": "ATK.NecessidadeRH.bdDistSq_iff_rh",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 46,
+    "reescrita": "ATK.NecessidadeRH.rh_iff_DN",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 80,
+    "reescrita": "ATK.DInfinito.dInf_eq_zero_iff",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 80,
+    "reescrita": "ATK.RiemannConcrete.O1_iff_iInf_zero",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 80,
+    "reescrita": "ATK.ObrigacoesMinimas.rh_obrigacao_iff_iInf",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 84,
+    "reescrita": "ATK.SubelosRH.tendsto_iff_E",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 86,
+    "reescrita": "ATK.RelacionalDN.O1_iff_limite_verdadeiro",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 92,
+    "reescrita": "identidade",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 95,
+    "reescrita": "ATK.GramExato.tende_zero_iff_ganho",
+    "folhas": 3,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 102,
+    "reescrita": "ATK.RiemannConcrete.O1_iff_dissipacao",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 102,
+    "reescrita": "ATK.IndeterminacyStates.dissipacao_iff_limite_zero",
+    "folhas": 2,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 316,
+    "reescrita": "ATK.RiemannStates.O1_iff_nao_finito",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 211,
+    "reescrita": "ATK.NecessidadeBD.rh_iff_DN_of_entradas",
+    "folhas": 3,
+    "abertas_triagem": 2
+   },
+   {
+    "tamanho_aberto": 261,
+    "reescrita": "ATK.FechamentoO1.rh_iff_DN",
+    "folhas": 2,
+    "abertas_triagem": 2
+   }
+  ],
+  "nome_lean": "ATK.MotorAlvos.O1m",
+  "ms": 49555,
+  "melhor_reescrita": "ATK.NecessidadeRH.rh_iff_DN",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 1,
+  "folhas": [
+   {
+    "texto_reelabora": true,
+    "tamanho": 46,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "PROOF_REQUIRED",
+    "enunciado_lean": "RiemannHypothesis"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_1",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 0,
+    "reescrita": "ATK.ObligationsClosed.B3",
+    "folhas": 0,
+    "abertas_triagem": 0
+   },
+   {
+    "tamanho_aberto": 0,
+    "reescrita": "ATK.NSCriterio.criterio",
+    "folhas": 0,
+    "abertas_triagem": 0
+   },
+   {
+    "tamanho_aberto": 470,
+    "reescrita": "identidade",
+    "folhas": 1,
+    "abertas_triagem": 1
+   }
+  ],
+  "nome_lean": "ATK.MotorAlvos.B3",
+  "ms": 16600,
+  "melhor_reescrita": "ATK.NSCriterio.criterio",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 0,
+  "folhas": [],
+  "classe_da_reducao": "suficiente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_2",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": {
+    "tatica": "exact?",
+    "lado": "prova",
+    "axiomas": [
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  },
+  "alvo_exato": "∀ (u₀ : ATK.LigacaoNS.modeloNS.Data),\n  ATK.LigacaoNS.modeloNS.Admissible u₀ →\n    ¬ATK.LigacaoNS.modeloNS.GlobalSmooth u₀ →\n      ∃ T,\n        0 < T ∧\n          ATK.LigacaoNS.modeloNS.SmoothOn u₀ T ∧ ∀ (B : ℝ), ∃ t ∈ Set.Ico 0 T, B < ATK.LigacaoNS.modeloNS.enstrophy u₀ t"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 0,
+    "reescrita": "ATK.CookLevinNP.cookLevin",
+    "folhas": 0,
+    "abertas_triagem": 0
+   },
+   {
+    "tamanho_aberto": 0,
+    "reescrita": "ATK.ObligationsClosed.B4",
+    "folhas": 0,
+    "abertas_triagem": 0
+   },
+   {
+    "tamanho_aberto": 70,
+    "reescrita": "ATK.SATemNP.cookLevin_iff",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 544,
+    "reescrita": "identidade",
+    "folhas": 2,
+    "abertas_triagem": 2
+   }
+  ],
+  "nome_lean": "ATK.MotorAlvos.B4",
+  "ms": 11029,
+  "melhor_reescrita": "ATK.SATemNP.cookLevin_iff",
+  "folhas_fechadas": 1,
+  "folhas_abertas": 0,
+  "folhas": [
+   {
+    "texto_reelabora": true,
+    "tamanho": 70,
+    "subdivisao": null,
+    "fechamento": {
+     "tatica": "intros; apply ATK.CookLevinNP.red_SAT <;> assumption",
+     "lado": "prova",
+     "axiomas": []
+    },
+    "estado_local": "CLOSED_MATH",
+    "enunciado_lean": "∀ L ∈ ATK.LigacaoPNP.classeNP,\n  ∃ f,\n    (∀ (w : ATK.LigacaoPNP.Palavra), w ∈ L ↔ f w ∈ ATK.ModeloPNP.SAT) ∧\n      Nonempty (Turing.TM2ComputableInPolyTime ATK.LigacaoPNP.cod ATK.LigacaoPNP.cod f)"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_3",
+   "axiomas": [],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "ATK.ModeloPNP.SAT ∈ ATK.ModeloPNP.modeloPNP.NP ∧\n  ∀ L ∈ ATK.ModeloPNP.modeloPNP.NP, ATK.ModeloPNP.modeloPNP.Red L ATK.ModeloPNP.SAT"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 59,
+    "reescrita": "identidade",
+    "folhas": 1,
+    "abertas_triagem": 1
+   }
+  ],
+  "nome_lean": "ATK.BohrLandau.CrescimentoN",
+  "ms": 16923,
+  "melhor_reescrita": "identidade",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 1,
+  "folhas": [
+   {
+    "texto_reelabora": false,
+    "tamanho": 59,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "PROOF_REQUIRED",
+    "enunciado_lean": "Filter.Tendsto (fun T => ↑(ATK.BohrLandau.todos T).ncard / T) Filter.atTop Filter.atTop"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_4",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "Filter.Tendsto (fun T => ↑(ATK.BohrLandau.todos T).ncard / T) Filter.atTop Filter.atTop"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 30,
+    "reescrita": "identidade",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 46,
+    "reescrita": "ATK.QuasiRiemann.quasi_de_rh",
+    "folhas": 1,
+    "abertas_triagem": 1
+   }
+  ],
+  "nome_lean": "ATK.QuasiRiemann.QuasiRH",
+  "ms": 18725,
+  "melhor_reescrita": "identidade",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 1,
+  "folhas": [
+   {
+    "texto_reelabora": true,
+    "tamanho": 30,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "PROOF_REQUIRED",
+    "enunciado_lean": "∀ (s : ℂ), 7 / 8 < s.re → riemannZeta s ≠ 0"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_5",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "∀ (s : ℂ), 7 / 8 < s.re → riemannZeta s ≠ 0"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 224,
+    "reescrita": "identidade",
+    "folhas": 2,
+    "abertas_triagem": 2
+   }
+  ],
+  "nome_lean": "ATK.ZeroClasses.PontesRH.PonteDeBruijnNewman",
+  "ms": 18492,
+  "melhor_reescrita": "identidade",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 2,
+  "folhas": [
+   {
+    "texto_reelabora": true,
+    "tamanho": 112,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "PROOF_REQUIRED",
+    "enunciado_lean": "RiemannHypothesis → ATK.ZeroClasses.PontesRH.ΛdBN ≤ 0"
+   },
+   {
+    "texto_reelabora": true,
+    "tamanho": 112,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "PROOF_REQUIRED",
+    "enunciado_lean": "ATK.ZeroClasses.PontesRH.ΛdBN ≤ 0 → RiemannHypothesis"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_6",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "RiemannHypothesis ↔ ATK.ZeroClasses.PontesRH.ΛdBN ≤ 0"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 97,
+    "reescrita": "identidade",
+    "folhas": 1,
+    "abertas_triagem": 1
+   }
+  ],
+  "nome_lean": "ATK.ZeroClasses.PontesRH.PonteRodgersTao",
+  "ms": 12757,
+  "melhor_reescrita": "identidade",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 1,
+  "folhas": [
+   {
+    "texto_reelabora": true,
+    "tamanho": 97,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "PROOF_REQUIRED",
+    "enunciado_lean": "0 ≤ ATK.ZeroClasses.PontesRH.ΛdBN"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_7",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "0 ≤ ATK.ZeroClasses.PontesRH.ΛdBN"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 46,
+    "reescrita": "ATK.ZeroClasses.Forcar.hext_iff",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 46,
+    "reescrita": "identidade",
+    "folhas": 1,
+    "abertas_triagem": 1
+   }
+  ],
+  "nome_lean": "ATK.ZeroClasses.Forcar.Hext",
+  "ms": 12761,
+  "melhor_reescrita": "identidade",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 1,
+  "folhas": [
+   {
+    "texto_reelabora": true,
+    "tamanho": 46,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "WITNESS_REQUIRED",
+    "enunciado_lean": "∀ (T : ℝ), ∃ ρ, ATK.ZeroClasses.Zeta.ForaCritico ρ ∧ T < ρ.im"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_8",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "∀ (T : ℝ), ∃ ρ, ATK.ZeroClasses.Zeta.ForaCritico ρ ∧ T < ρ.im"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 212,
+    "reescrita": "identidade",
+    "folhas": 1,
+    "abertas_triagem": 1
+   }
+  ],
+  "nome_lean": "ATK.Conditional.PvsNP.SATNotInP",
+  "ms": 7575,
+  "melhor_reescrita": "identidade",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 1,
+  "folhas": [
+   {
+    "texto_reelabora": false,
+    "tamanho": 212,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "PROOF_REQUIRED",
+    "enunciado_lean": "∀ (M : ATK.Conditional.PvsNP.ComplexityModel) (SAT : M.Lang), SAT ∉ M.P"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_9",
+   "axiomas": [],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "∀ (M : ATK.Conditional.PvsNP.ComplexityModel) (SAT : M.Lang), SAT ∉ M.P"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 231,
+    "reescrita": "identidade",
+    "folhas": 1,
+    "abertas_triagem": 1
+   }
+  ],
+  "nome_lean": "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound",
+  "ms": 13821,
+  "melhor_reescrita": "identidade",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 1,
+  "folhas": [
+   {
+    "texto_reelabora": false,
+    "tamanho": 231,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "WITNESS_REQUIRED",
+    "enunciado_lean": "∀ (M : ATK.Conditional.NavierStokes.NSModel) (u₀ : M.Data),\n  M.Admissible u₀ → ∀ (T : ℝ), 0 < T → M.SmoothOn u₀ T → ∃ B, ∀ t ∈ Set.Ico 0 T, M.enstrophy u₀ t ≤ B"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_10",
+   "axiomas": [],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "∀ (M : ATK.Conditional.NavierStokes.NSModel) (u₀ : M.Data),\n  M.Admissible u₀ → ∀ (T : ℝ), 0 < T → M.SmoothOn u₀ T → ∃ B, ∀ t ∈ Set.Ico 0 T, M.enstrophy u₀ t ≤ B"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 420,
+    "reescrita": "identidade",
+    "folhas": 2,
+    "abertas_triagem": 2
+   }
+  ],
+  "nome_lean": "ATK.Conditional.YangMills.OSReconstruction",
+  "ms": 34205,
+  "melhor_reescrita": "identidade",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 2,
+  "folhas": [
+   {
+    "texto_reelabora": false,
+    "tamanho": 208,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "PROOF_REQUIRED",
+    "enunciado_lean": "∀ (M : ATK.Conditional.YangMills.YMModel) (G : M.Group) (μ : M.Euclidean), M.OSAxioms G μ → M.8 G (M.reconstruct μ)"
+   },
+   {
+    "texto_reelabora": false,
+    "tamanho": 212,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "PROOF_REQUIRED",
+    "enunciado_lean": "∀ (M : ATK.Conditional.YangMills.YMModel) (G : M.Group) (μ : M.Euclidean),\n  M.OSAxioms G μ → ∀ (m : ℝ), M.ClusterRate μ m → M.9 (M.reconstruct μ) m"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_11",
+   "axiomas": [],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "∀ (M : ATK.Conditional.YangMills.YMModel) (G : M.Group) (μ : M.Euclidean),\n  M.OSAxioms G μ → M.IsQuantumYM G (M.reconstruct μ) ∧ ∀ (m : ℝ), M.ClusterRate μ m → M.GapAtLeast (M.reconstruct μ) m"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 224,
+    "reescrita": "identidade",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 447,
+    "reescrita": "ATK.ResiduoYM.O8_de_clay",
+    "folhas": 2,
+    "abertas_triagem": 2
+   }
+  ],
+  "nome_lean": "ATK.Conditional.YangMills.ConstructiveYM4D",
+  "ms": 32696,
+  "melhor_reescrita": "identidade",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 1,
+  "folhas": [
+   {
+    "texto_reelabora": false,
+    "tamanho": 224,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "WITNESS_REQUIRED",
+    "enunciado_lean": "∀ (M : ATK.Conditional.YangMills.YMModel) (G : M.Group),\n  M.CompactSimple G → ∃ μ, M.OSAxioms G μ ∧ ∃ m, 0 < m ∧ M.ClusterRate μ m"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_12",
+   "axiomas": [],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "∀ (M : ATK.Conditional.YangMills.YMModel) (G : M.Group),\n  M.CompactSimple G → ∃ μ, M.OSAxioms G μ ∧ ∃ m, 0 < m ∧ M.ClusterRate μ m"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 224,
+    "reescrita": "identidade",
+    "folhas": 1,
+    "abertas_triagem": 1
+   }
+  ],
+  "nome_lean": "ATK.Conditional.Hodge.KnownCases",
+  "ms": 22452,
+  "melhor_reescrita": "identidade",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 1,
+  "folhas": [
+   {
+    "texto_reelabora": false,
+    "tamanho": 224,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "PROOF_REQUIRED",
+    "enunciado_lean": "∀ (M : ATK.Conditional.Hodge.HodgeModel) (X : M.Variety),\n  M.SmoothProjective X → ∀ (p : ℕ) (α : M.Class X p), p ≤ 1 ∨ M.dim X ≤ p + 1 → M.IsHodge α → M.6 α"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_13",
+   "axiomas": [],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "∀ (M : ATK.Conditional.Hodge.HodgeModel) (X : M.Variety),\n  M.SmoothProjective X → ∀ (p : ℕ) (α : M.Class X p), p ≤ 1 ∨ M.dim X ≤ p + 1 → M.IsHodge α → M.IsAlgebraic α"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 224,
+    "reescrita": "identidade",
+    "folhas": 1,
+    "abertas_triagem": 1
+   }
+  ],
+  "nome_lean": "ATK.Conditional.Hodge.MiddleCodimension",
+  "ms": 28817,
+  "melhor_reescrita": "identidade",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 1,
+  "folhas": [
+   {
+    "texto_reelabora": false,
+    "tamanho": 224,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "PROOF_REQUIRED",
+    "enunciado_lean": "∀ (M : ATK.Conditional.Hodge.HodgeModel) (X : M.Variety),\n  M.SmoothProjective X → ∀ (p : ℕ) (α : M.Class X p), 2 ≤ p → p + 2 ≤ M.dim X → M.IsHodge α → M.6 α"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_1",
+   "axiomas": [],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "∀ (M : ATK.Conditional.Hodge.HodgeModel) (X : M.Variety),\n  M.SmoothProjective X → ∀ (p : ℕ) (α : M.Class X p), 2 ≤ p → p + 2 ≤ M.dim X → M.IsHodge α → M.IsAlgebraic α"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 79,
+    "reescrita": "ATK.BSDContinuationBound.modularidade_iff_continuation",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 93,
+    "reescrita": "identidade",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 776,
+    "reescrita": "ATK.Intersections.BSDCertifiedEdges.modularity_edge",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 776,
+    "reescrita": "ATK.BSDContinuationBound.modularidade_of_refined",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 778,
+    "reescrita": "ATK.BSDRankUnconditionalBridge.modularidade_of_rank",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 146,
+    "reescrita": "ATK.LigacaoBSDTestes.modularidade_de_continuacao",
+    "folhas": 2,
+    "abertas_triagem": 2
+   },
+   {
+    "tamanho_aberto": 481,
+    "reescrita": "ATK.FinalRootClayBeal.TeoremasConhecidos.modularidade",
+    "folhas": 2,
+    "abertas_triagem": 2
+   },
+   {
+    "tamanho_aberto": 647,
+    "reescrita": "ATK.CadeiaCompleta.Pontes.modularidade",
+    "folhas": 3,
+    "abertas_triagem": 3
+   },
+   {
+    "tamanho_aberto": 670,
+    "reescrita": "ATK.ClosedMathReal.Lacunas.modularidade",
+    "folhas": 3,
+    "abertas_triagem": 3
+   },
+   {
+    "tamanho_aberto": 2343,
+    "reescrita": "ATK.UMRFBSDAttack.modularity_from_directions",
+    "folhas": 3,
+    "abertas_triagem": 3
+   }
+  ],
+  "nome_lean": "ATK.LigacaoBSD.Modularidade",
+  "ms": 40221,
+  "melhor_reescrita": "ATK.BSDContinuationBound.modularidade_iff_continuation",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 1,
+  "folhas": [
+   {
+    "texto_reelabora": true,
+    "tamanho": 79,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "WITNESS_REQUIRED",
+    "enunciado_lean": "∀ (E : WeierstrassCurve ℚ), E.IsElliptic → ∃ F, ATK.LigacaoBSD.Continuacao E F"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_2",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "∀ (E : WeierstrassCurve ℚ), E.IsElliptic → ∃ F, ATK.LigacaoBSD.Continuacao E F ∧ analyticOrderAt F 1 ≠ ⊤"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 74,
+    "reescrita": "identidade",
+    "folhas": 1,
+    "abertas_triagem": 1
+   }
+  ],
+  "nome_lean": "ATK.FC.HasseWeil.HasseWeilQ",
+  "ms": 7331,
+  "melhor_reescrita": "identidade",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 1,
+  "folhas": [
+   {
+    "texto_reelabora": true,
+    "tamanho": 74,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "WITNESS_REQUIRED",
+    "enunciado_lean": "∀ (E : WeierstrassCurve ℚ) [E.IsElliptic], ∃ L, ATK.FC.HasseWeil.HasAnalyticContinuation E L"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_3",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "∀ (E : WeierstrassCurve ℚ) [E.IsElliptic], ∃ L, ATK.FC.HasseWeil.HasAnalyticContinuation E L"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 214,
+    "reescrita": "identidade",
+    "folhas": 1,
+    "abertas_triagem": 1
+   }
+  ],
+  "nome_lean": "ATK.Conditional.BSD.GrossZagierKolyvagin",
+  "ms": 7709,
+  "melhor_reescrita": "identidade",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 1,
+  "folhas": [
+   {
+    "texto_reelabora": false,
+    "tamanho": 214,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "PROOF_REQUIRED",
+    "enunciado_lean": "∀ (M : ATK.Conditional.BSD.BSDModel) (E : M.Curve), M.analyticRank E ≤ 1 → M.rank E = M.analyticRank E"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_4",
+   "axiomas": [],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "∀ (M : ATK.Conditional.BSD.BSDModel) (E : M.Curve), M.analyticRank E ≤ 1 → M.rank E = M.analyticRank E"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 205,
+    "reescrita": "identidade",
+    "folhas": 1,
+    "abertas_triagem": 1
+   }
+  ],
+  "nome_lean": "ATK.Conditional.BSD.RefinedOpen",
+  "ms": 12257,
+  "melhor_reescrita": "identidade",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 1,
+  "folhas": [
+   {
+    "texto_reelabora": false,
+    "tamanho": 205,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "PROOF_REQUIRED",
+    "enunciado_lean": "∀ (M : ATK.Conditional.BSD.BSDModel) (E : M.Curve), M.4 E"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_5",
+   "axiomas": [],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "∀ (M : ATK.Conditional.BSD.BSDModel) (E : M.Curve), M.RefinedFormula E"
+ },
+ {
+  "nome_lean": "ATK.LigacaoBSD.modeloPosto",
+  "ms": 1,
+  "erro": "Application type mismatch: The argument\n  ATK.LigacaoBSD.modeloPosto refinada\nhas type\n  ATK.Conditional.BSD.BSDModel\nbut is expected to have type\n  Type\nin the application\n  Nonempty (ATK.LigacaoBSD.modeloPosto refinada)"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 212,
+    "reescrita": "identidade",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 1213,
+    "reescrita": "ATK.ConcreteTerminalCertificate.five_exact",
+    "folhas": 7,
+    "abertas_triagem": 7
+   },
+   {
+    "tamanho_aberto": 644,
+    "reescrita": "ATK.ConcreteTerminalCertificate.ModelRelativeSeven.five",
+    "folhas": 3,
+    "abertas_triagem": 3
+   }
+  ],
+  "nome_lean": "ATK.ConcreteTerminalCertificate.ConcreteFive",
+  "ms": 66959,
+  "melhor_reescrita": "identidade",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 1,
+  "folhas": [
+   {
+    "texto_reelabora": true,
+    "tamanho": 212,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "PROOF_REQUIRED",
+    "enunciado_lean": "ATK.ConcreteTerminalCertificate.ConcreteFive"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_7",
+   "axiomas": [],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "ATK.ConcreteTerminalCertificate.ConcreteFive"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 76,
+    "reescrita": "identidade",
+    "folhas": 2,
+    "abertas_triagem": 2
+   },
+   {
+    "tamanho_aberto": 148,
+    "reescrita": "ATK.DarmonMerelSeis.darmonMerel_iff_reduzido",
+    "folhas": 4,
+    "abertas_triagem": 4
+   },
+   {
+    "tamanho_aberto": 182,
+    "reescrita": "ATK.DarmonMerelReducao.darmonMerel_iff",
+    "folhas": 5,
+    "abertas_triagem": 5
+   },
+   {
+    "tamanho_aberto": 441,
+    "reescrita": "ATK.FinalRoot.PontesRestantes.darmonMerel",
+    "folhas": 2,
+    "abertas_triagem": 2
+   }
+  ],
+  "nome_lean": "ATK.BealDarmonMerel.DarmonMerel",
+  "ms": 87593,
+  "melhor_reescrita": "identidade",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 2,
+  "folhas": [
+   {
+    "texto_reelabora": true,
+    "tamanho": 38,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "PROOF_REQUIRED",
+    "enunciado_lean": "∀ (n A B C : ℕ), 4 ≤ n → 0 < A → 0 < B → A.Coprime B → A ^ n + B ^ n ≠ C ^ 2"
+   },
+   {
+    "texto_reelabora": true,
+    "tamanho": 38,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "PROOF_REQUIRED",
+    "enunciado_lean": "∀ (n A B C : ℕ), 3 ≤ n → 0 < A → 0 < B → A.Coprime B → A ^ n + B ^ n ≠ C ^ 3"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_8",
+   "axiomas": [],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "ATK.BealDarmonMerel.DarmonMerelSq ∧ ATK.BealDarmonMerel.DarmonMerelCube"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 43,
+    "reescrita": "ATK.BealCompleto.beal_incondicional",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 43,
+    "reescrita": "ATK.BealFermatDescent.beal_iff_residual_descida",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 43,
+    "reescrita": "ATK.ObrigacoesMinimas.beal_obrigacao_iff",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 47,
+    "reescrita": "ATK.BealFermatDescent.residual442_iff_descida",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 49,
+    "reescrita": "identidade",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 50,
+    "reescrita": "ATK.BealSeisSeisDois.descida_iff_seis",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 51,
+    "reescrita": "ATK.BealFermatDescent.descida_iff_pairwise",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 52,
+    "reescrita": "ATK.UnifiedObligations.O2_iff_caixas",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 129,
+    "reescrita": "ATK.BealDarmonMerel.descida_iff_dm",
+    "folhas": 3,
+    "abertas_triagem": 3
+   },
+   {
+    "tamanho_aberto": 52,
+    "reescrita": "ATK.UnifiedObligations.O2_lado_prova",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 455,
+    "reescrita": "ATK.ObrigacoesMinimas.Obrigacoes.beal",
+    "folhas": 2,
+    "abertas_triagem": 2
+   }
+  ],
+  "nome_lean": "ATK.BealFermatDescent.ExclusaoResidualDescida",
+  "ms": 39564,
+  "melhor_reescrita": "ATK.ObrigacoesMinimas.beal_obrigacao_iff",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 1,
+  "folhas": [
+   {
+    "texto_reelabora": true,
+    "tamanho": 43,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "WITNESS_REQUIRED",
+    "enunciado_lean": "∀ (a b c x y z : ℕ),\n  0 < a → 0 < b → 0 < c → 2 < x → 2 < y → 2 < z → a ^ x + b ^ y = c ^ z → ∃ p, Nat.Prime p ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_9",
+   "axiomas": [],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "∀ (a b c x y z : ℕ),\n  0 < a →\n    0 < b →\n      0 < c →\n        2 < x →\n          2 < y →\n            2 < z →\n              ¬3 ∣ x.gcd (y.gcd z) →\n                ¬4 ∣ x.gcd (y.gcd z) →\n                  ¬(4 ∣ x ∧ 4 ∣ y ∧ 2 ∣ z) →\n                    ¬(4 ∣ x ∧ 2 ∣ y ∧ 4 ∣ z) → ¬(2 ∣ x ∧ 4 ∣ y ∧ 4 ∣ z) → a.Coprime b → a ^ x + b ^ y ≠ c ^ z"
+ },
+ {
+  "tipo_do_alvo": "Prop",
+  "reescritas_avaliadas": [
+   {
+    "tamanho_aberto": 41,
+    "reescrita": "identidade",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 44,
+    "reescrita": "ATK.BridgeReduction.flt_iff_primos_ge_cinco",
+    "folhas": 1,
+    "abertas_triagem": 1
+   },
+   {
+    "tamanho_aberto": 441,
+    "reescrita": "ATK.FinalRoot.PontesRestantes.fermat",
+    "folhas": 2,
+    "abertas_triagem": 2
+   },
+   {
+    "tamanho_aberto": 441,
+    "reescrita": "ATK.ClosedMath.Bridges.fermat",
+    "folhas": 2,
+    "abertas_triagem": 2
+   }
+  ],
+  "nome_lean": "FermatLastTheorem",
+  "ms": 9976,
+  "melhor_reescrita": "identidade",
+  "folhas_fechadas": 0,
+  "folhas_abertas": 1,
+  "folhas": [
+   {
+    "texto_reelabora": true,
+    "tamanho": 41,
+    "subdivisao": null,
+    "fechamento": null,
+    "estado_local": "PROOF_REQUIRED",
+    "enunciado_lean": "FermatLastTheorem"
+   }
+  ],
+  "classe_da_reducao": "equivalente",
+  "certificado_reducao": {
+   "teorema": "MotorGoals.reducao_10",
+   "axiomas": [],
+   "aceito": true
+  },
+  "base_alvo_inteiro": {
+   "refutacao": null,
+   "prova": null
+  },
+  "alvo_exato": "FermatLastTheorem"
+ }
+]
