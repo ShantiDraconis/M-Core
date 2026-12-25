@@ -398,5 +398,50 @@
   "resultados/lote1.json": "e3dfcf4420130345cc46d1b625e6fe2db943ba98261d23880ffde80fd3d5958d",
   "resultados/lote2.json": "ec94ca2959229f0d3eafc5ace600d766577966b1c889f2906f2096f3997ad994"
  },
- "detalhe_por_alvo": "pesquisa/motor_goals/resultados/final.json"
+ "detalhe_por_alvo": "pesquisa/motor_goals/resultados/final.json",
+ "lacunas_pedido_20261225": {
+  "pedido": "25/12 20:14: 'Arrumar todas essas lacunas' (texto colado com 1.528 entradas, 53,88% do inventário, T13–T21, T04/T10, T12)",
+  "conferencia_no_repo": {
+   "1528_entradas": "não aparece em nenhum registro do main 4dc70c75 (nem 2.836 como total); os inventários reais são 382 elos (ELOS_INVENTARIO), 158 condicionais, 757→324 bloqueios (255 matemáticos), 55 entradas no UNIVERSAL_FORMALISM_INDEX",
+   "T01_T30": "em registro/ORACULO_REVERSO.json T04 é 'Gerar enunciados', T10 'Descobrir resultado inédito', T12 'Fechar o FINAL_ROOT', T13–T21 vão de 'Criar operadores' a 'Criar fundamentos axiomáticos'; são instrumentos de avaliação sem dependência matemática, não etapas que produzem ou verificam provas; T12 continua OPEN_MATH (0/7)"
+  },
+  "o_que_a_rodada_no_pino_transformou": "13 dos 158 condicionais saem integralmente descarregados; todos os 13 já existem como teoremas incondicionais no main (DescargaCondicionais, MapaLacunas, LittlewoodMu, BDPisoExato, LagariasHadamard, TranscodificadoresFC, LigacaoBSDMW); a rodada os confirma no pino, não acrescenta teorema novo",
+  "o_que_sobra": {
+   "condicionado_ao_proprio_alvo": {
+    "n": 85,
+    "leitura": "a hipótese é o próprio problema ou equivalente a ele; pela Lei de Não Circularidade não descarrega; só fecha com prova (ou refutação) do enunciado"
+   },
+   "so_parametros": {
+    "n": 29,
+    "leitura": "hipóteses do tipo 0 < ε; já são enunciados incondicionais quantificados nos parâmetros, nada a descarregar"
+   },
+   "hipotese_aberta": {
+    "n": 31,
+    "hipoteses": {
+     "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto": 1,
+     "ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto": 1,
+     "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto": 1,
+     "ATK.LigacaoBSD.Modularidade": 8,
+     "FermatLastTheorem": 5,
+     "ATK.BealDarmonMerel.DarmonMerel": 2,
+     "ATK.ConcreteTerminalCertificate.ConcreteFive": 1,
+     "BddBelow ATK.DBN.S": 4,
+     "ATK.DBN.S.Nonempty": 3,
+     "∀ s ∈ ATK.DBN.S, ∀ (t : ℝ), s ≤ t → t ∈ ATK.DBN.S": 4,
+     "0 ≤ ATK.DBN.Lambda": 1,
+     "ATK.FC.HasseWeil.HasseWeilQ": 2,
+     "ATK.LigacaoBSD.ClayBSD": 4,
+     "ATK.QuasiRiemann.QuasiRH": 1,
+     "⨅ N, ATK.Conditional.Riemann.DN N ≠ 0": 1,
+     "ATK.ZeroClasses.Forcar.Hext": 1,
+     "∃ ρ, ATK.ZeroClasses.Zeta.ForaCritico ρ ∧ ATK.ZeroClasses.IrrRe riemannZeta ρ": 1,
+     "∃ ρ, ATK.ZeroClasses.Zeta.ForaCritico ρ ∧ ATK.ZeroClasses.RatRe riemannZeta ρ": 1,
+     "ATK.ZeroClasses.PontesRH.PonteDeBruijnNewman": 1,
+     "ATK.ZeroClasses.PontesRH.PonteRodgersTao": 1
+    },
+    "leitura": "todas são matemática publicada sem formalização no kernel (Modularidade/Wiles–BCDT, Hasse–Weil, Gross–Zagier–Kolyvagin, Darmon–Merel, de Bruijn não vazio e monotonia, Newman, Rodgers–Tao; FLT fica VERIFIED_EXTERNAL) ou o próprio enunciado clássico (ClayBSD, RankOpen, RefinedOpen, QuasiRH, ConcreteFive, ⨅ D_N ≠ 0 = ¬RH via Báez-Duarte)"
+   }
+  },
+  "estado": "nenhuma lacuna nova fechada; FINAL_ROOT_CLASSICAL 0/7; a próxima conversão real de hipótese em teorema é formalizar um dos resultados publicados acima (o de menor custo é Newman, BddBelow S), o que é trabalho de dias em Lean e não cabe numa rodada do motor"
+ }
 }
