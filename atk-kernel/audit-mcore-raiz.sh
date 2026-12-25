@@ -12,7 +12,7 @@ git -c http.version=HTTP/1.1 fetch -q --depth 1 https://github.com/ShantiDraconi
 git checkout -q --detach FETCH_HEAD
 ALVOS="${MCORE_ALVOS:-MCore.FinalFail.RecoveredClosedFragments}"
 ARQS="${MCORE_ARQUIVOS:-lean/MCore/FinalFail/RecoveredClosedFragments.lean}"
-key=$(sha256sum lean-toolchain lakefile.lean lake-manifest.json | sha256sum | cut -d' ' -f1)
+key=$(sha256sum lean-toolchain lakefile.lean | sha256sum | cut -d' ' -f1)
 root="/data/lean-raiz/$key"
 mkdir -p "$root/lake" "$root/cache"
 if [ -L .lake ]; then
@@ -24,7 +24,7 @@ else
 fi
 export XDG_CACHE_HOME="$root/cache"
 lake --version
-if [ ! -d .lake/packages/mathlib ]; then
+if [ ! -s lake-manifest.json ] || grep -Eq '"packages"[[:space:]]*:[[:space:]]*\[[[:space:]]*\]' lake-manifest.json || [ ! -d .lake/packages/mathlib ]; then
   timeout 2400 lake update > "$root/update.log" 2>&1 || { tail -50 "$root/update.log"; exit 1; }
 fi
 # Recheck cache rather than trusting an old marker.
