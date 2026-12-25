@@ -1,0 +1,10 @@
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends python3 git curl ca-certificates build-essential zstd && rm -rf /var/lib/apt/lists/*
+ENV ELAN_HOME=/opt/elan
+ENV PATH=/opt/elan/bin:$PATH
+RUN curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh && sh /tmp/elan-init.sh -y --default-toolchain none && rm /tmp/elan-init.sh
+WORKDIR /app
+COPY atk-kernel/ ./atk-kernel/
+WORKDIR /app/atk-kernel
+RUN elan toolchain install "$(cat lean-toolchain)" && lean --version && lake --version
+CMD ["sh","-c","python3 --version && lean --version && lake --version && df -h /data"]
