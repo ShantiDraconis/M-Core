@@ -600,6 +600,8 @@ def main():
         # DC-014: a rota existente conserva suas dependências; pesquisa direta é livre.
         prova_m, refut_m = atribuir("prova", independente), atribuir("refutacao", independente)
         direta_m = atribuir("prova", True)
+        refut_direta_m = atribuir("refutacao", True)
+        refut_direta_m["ramo"] += tid.lower() + "-refutacao-direta"
         direta_m["ramo"] = direta_m["ramo"] + tid.lower() + "-direta"
         prova_m["ramo"] = prova_m["ramo"] + tid.lower()
         refut_m["ramo"] = refut_m["ramo"] + tid.lower() + "-refutacao"
@@ -617,7 +619,7 @@ def main():
             "motores": {"prova": prova_m, "refutacao": refut_m, "verificacao": {"responsavel": "Lean", "via": "Railway"}},
             "dependencias": deps, "independente": independente,
             "pesquisa_alternativa": {"permitida": True, "alvo": o["enunciado_lean"],
-                                     "motor": direta_m, "dependencias_da_rota_existente": deps,
+                                     "motor": direta_m, "motor_refutacao": refut_direta_m, "dependencias_da_rota_existente": deps,
                                      "exige_prova_interna_kernel": True},
             "checkpoint": pontos.get(tid, {"estado": "sem_checkpoint", "onde_gravar": "registro/AGENT_HANDOFF.json#/entradas"}),
             "evidencias": {"kernel_ok": len(ev_ok), "teoremas": ev_ok[:10], "registro": "registro/EVIDENCE_REGISTRY.json"}})
