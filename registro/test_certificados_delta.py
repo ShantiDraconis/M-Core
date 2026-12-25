@@ -41,7 +41,7 @@ class EvidenceTests(unittest.TestCase):
         o=json.loads((BASE/'ORACULO_REVERSO.json').read_text())
         states={x['id']:x['estado'] for x in o['testes_T01_T30']}
         self.assertEqual(len(states),30)
-        self.assertEqual(sum(x=='VERIFIED' for x in states.values()),8)
+        self.assertEqual(sum(x=='VERIFIED' for x in states.values()),13)
         self.assertEqual(states['T11'],'OPEN_MATH');self.assertEqual(states['T12'],'OPEN_MATH')
         g=json.loads((BASE/'GLOBAL_STATE.json').read_text())
         self.assertTrue(g['obrigacoes']['MW']['CertValid'])

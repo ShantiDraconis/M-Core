@@ -6,7 +6,7 @@ import hashlib
 import json
 
 CERT = "registro/CERTIFICADOS_TESTES_DELTA_20261225.json"
-IDS = ("T01", "T03", "T05", "T07", "T16", "T17")
+IDS = ("T01", "T03", "T05", "T06", "T07", "T13", "T14", "T16", "T17", "T20", "T22")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 def sha256(data):
