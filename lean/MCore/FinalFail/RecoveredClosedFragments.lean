@@ -1,3 +1,4 @@
+import MCore.Real.P01ExactParameterDischarge
 import MCore.Real.P01ParserWitnessComposition
 import MCore.Real.P01VerifierComposition
 import MCore.Real.P02SemanticMismatchAlgebra
