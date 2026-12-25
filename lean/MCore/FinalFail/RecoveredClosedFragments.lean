@@ -12,7 +12,7 @@ open MCore.Real.CanonicalCircuitBits
 open MCore.Real.CanonicalSATWitness
 open MCore.Real.CanonicalSATVerifier
 
-theorem witness_guess_phase_polynomial :=
+abbrev witness_guess_phase_polynomial :=
   MCore.Real.P01ParserWitnessComposition.witness_guess_phase_polynomial
 
 theorem verifier_correct
@@ -29,19 +29,19 @@ theorem decode_verify_iff_satBits
       MCore.Real.CanonicalSATBoundary.SATBits circuitBitEncoding x :=
   MCore.Real.P01VerifierComposition.decode_verify_iff_satBits x
 
-theorem no_semanticMismatch_iff_match :=
+abbrev no_semanticMismatch_iff_match :=
   MCore.Real.P02SemanticMismatchAlgebra.no_semanticMismatch_iff_match
 
-theorem declaredSATCorrect_iff_no_semanticMismatch :=
+abbrev declaredSATCorrect_iff_no_semanticMismatch :=
   MCore.Real.P02SemanticMismatchAlgebra.declaredSATCorrect_iff_no_semanticMismatch
 
-theorem physical_read_witness_correct :=
+abbrev physical_read_witness_correct :=
   MCore.Real.P01FullVerifierPhysical.readWitnessIndexed_correct
 
-theorem physical_source_end_preserved :=
+abbrev physical_source_end_preserved :=
   MCore.Real.P01FullVerifierPhysical.source_end_preserves_witness_and_source
 
-theorem integrated_phase_bridge :=
+abbrev integrated_phase_bridge :=
   MCore.Real.P01IntegratedMachine.integratedPhaseBridgeCertificate
 
 #print axioms MCore.FinalFail.RecoveredClosedFragments.physical_read_witness_correct
