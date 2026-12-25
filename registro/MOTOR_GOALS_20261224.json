@@ -254,7 +254,72 @@
     1
    ]
   ],
-  "nota": "os 42 fora do ambiente dependem de ATK.ZeroClasses.Hadamard (Mathlib ausente na d13f23b); NecessidadeRH, RvM, HadamardXi e LittlewoodSobRH aparecem abertas aqui só porque suas provas estão nesses módulos; a contagem completa sai no lote 3 do Railway, no pino"
+  "nota": "os 42 fora do ambiente dependem de ATK.ZeroClasses.Hadamard (Mathlib ausente na d13f23b); NecessidadeRH, RvM, HadamardXi e LittlewoodSobRH aparecem abertas aqui só porque suas provas estão nesses módulos; a contagem completa sai no lote 3 do Railway, no pino",
+  "pino": {
+   "elaborados": 158,
+   "fora_do_ambiente": 0,
+   "classes": {
+    "hipotese_aberta": 31,
+    "condicionado_ao_proprio_alvo": 85,
+    "so_parametros": 29,
+    "integralmente_descarregado": 13
+   },
+   "integralmente_descarregados": [
+    "ATK.DInfinito.rh_iff_dInf_eq_zero",
+    "ATK.FechamentoO1.NecessidadeRH.littlewood",
+    "ATK.FechamentoO1.entradas_iff_rh",
+    "ATK.FechamentoO1.rh_iff_DN",
+    "ATK.IntegracaoFCPNP.pneNP_iff_fc",
+    "ATK.JanelasOrdemK.nao_rh_de_janelaK",
+    "ATK.LigacaoBSDTestes.taylor_iff",
+    "ATK.ObligationChains.nao_rh_de_janela",
+    "ATK.ObligationChains.nao_rh_de_menor",
+    "ATK.ObligationChains.rh_iff_tn",
+    "ATK.ZeroClasses.BDTheta.rh_iff_taxa_de_piso",
+    "ATK.ZeroClasses.Lagarias.monotonia_iff_RH_de",
+    "ATK.ZeroClasses.Lagarias.positividade_iff_RH_de"
+   ],
+   "novos_em_relacao_a_d13f23b": [
+    "ATK.DInfinito.rh_iff_dInf_eq_zero",
+    "ATK.FechamentoO1.NecessidadeRH.littlewood",
+    "ATK.FechamentoO1.entradas_iff_rh",
+    "ATK.FechamentoO1.rh_iff_DN",
+    "ATK.ZeroClasses.BDTheta.rh_iff_taxa_de_piso",
+    "ATK.ZeroClasses.Lagarias.monotonia_iff_RH_de",
+    "ATK.ZeroClasses.Lagarias.positividade_iff_RH_de"
+   ],
+   "provas_que_descarregaram": {
+    "ATK.MordellWeilGeral.mordellWeil": 6,
+    "ATK.MordellWeilGeral.mordellWeilFraco": 1,
+    "ATK.DBNF.isClosed_S": 2,
+    "ATK.ZeroClasses.LittlewoodMu.necessidadeRH": 5,
+    "ATK.ZeroClasses.RvM.riemannVonMangoldt": 1,
+    "ATK.ZeroClasses.Hadamard.hadamardXi": 1,
+    "ATK.ZeroClasses.LittlewoodRH.littlewoodSobRH": 1,
+    "ATK.IntegracaoFCBSDMW.mordellWeilQ": 1,
+    "ATK.TranscodificadoresFC.transcodificadores": 1,
+    "ATK.MapaLacunas.rh_edrei": 4,
+    "ATK.ZeroClasses.BDPisoExato.pisoPonderado": 1,
+    "ATK.ZeroClasses.LagariasHadamard.rec_monotonia": 1,
+    "ATK.ZeroClasses.LagariasHadamard.rec_lagarias": 1
+   },
+   "axiomas_das_provas": "todas só [propext, Classical.choice, Quot.sound] (registro/KERNEL_DELTA.json e CERTIFICADO_MATHLIB_20261223.json)",
+   "hipoteses_abertas_mais_frequentes": {
+    "ATK.LigacaoBSD.Modularidade": 8,
+    "FermatLastTheorem": 5,
+    "BddBelow ATK.DBN.S": 4,
+    "∀ s ∈ ATK.DBN.S, ∀ (t : ℝ), s ≤ t → t ∈ ATK.DBN.S": 4,
+    "ATK.LigacaoBSD.ClayBSD": 4,
+    "ATK.DBN.S.Nonempty": 3,
+    "ATK.BealDarmonMerel.DarmonMerel": 2,
+    "ATK.FC.HasseWeil.HasseWeilQ": 2,
+    "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto": 1,
+    "ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto": 1,
+    "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto": 1,
+    "ATK.ConcreteTerminalCertificate.ConcreteFive": 1
+   },
+   "leitura": "descarregado = o enunciado condicional vira incondicional; para os de RH isso dá equivalências ou refutações condicionais incondicionais (RH ⟺ X, ¬RH de janela), não RH"
+  }
  },
  "lacunas_de_formalizacao_conhecida": [
   "ATK.LigacaoBSD.Modularidade",
@@ -268,17 +333,57 @@
  ],
  "lacunas_de_formalizacao_conhecida_nota": "resultados publicados sem formalização no kernel: PROOF_REQUIRED, nunca tratados como provados",
  "railway": {
-  "estado": "NAO_EXECUTADO (aguarda o sim do titular)",
-  "script": "pesquisa/motor_goals/motor-goals.sh",
-  "servico": "Shanti Draconis - M-Core / research / mcore-lean-audit (mesmo cache /data da auditoria)",
-  "o_que_roda": "fecho de 446 módulos no pino (só delta sobre o cache), motor nos lotes 1 e 2 e descarga dos 158 (lote 3); sem IA externa e sem API",
-  "ganho": "resultados no pino 56a0058, com os 95 módulos que caem na d13f23b; o que o kernel aceitar lá pode subir de VERIFICATION_REQUIRED",
-  "tempo_estimado_min": 50,
-  "recursos": "4 vCPU, 16 GB",
-  "custo_estimado_usd": "0,30 a 0,40 a preço de lista (4 × US$ 0,000463 + 16 × US$ 0,000231 por minuto)",
-  "teto_proposto_usd": 0.5,
-  "reimplantacoes": 1,
-  "risco": "o motor foi escrito contra Lean 4.34.1; se a API mudou na 4.35.0, o passo MOTOR_BUILD falha em segundos e o custo fica no build do fecho"
+  "estado": "EXECUTADO",
+  "aprovacao": "sim do titular em 25/12 20:14 (uma reimplantação, teto US$ 0,50, sem API)",
+  "servico": "Shanti Draconis - M-Core / research / mcore-lean-audit",
+  "deploy": "82bddb7e",
+  "commit": "a4d6d12d",
+  "tentativas": [
+   {
+    "commit": "f73b238",
+    "falha": "ciclos de import no main (DInfinito↔LittlewoodMu, LigacaoBSDTestes↔MordellWeilGeral), corrigidos em #318 e #319"
+   },
+   {
+    "commit": "f03f1a7",
+    "falha": "lean 4.35 -o exige --root para arquivo fora de atk-kernel, corrigido em #321"
+   },
+   {
+    "commit": "a4d6d12",
+    "resultado": "ok"
+   }
+  ],
+  "ambiente": "Lean 4.35.0, Mathlib 56a0058 (pino), cache /data/lean/7e9482…",
+  "passos": {
+   "BUILD_FECHO": "rc=0, 39 s, 446 módulos (só delta sobre o cache)",
+   "MOTOR_BUILD": "rc=0",
+   "LOTE1": "30 alvos",
+   "LOTE2": "rc=0, 497 s, 23 alvos",
+   "LOTE3": "rc=0, 5 s, 158 elos"
+  },
+  "duracao_min": "≈ 23 (20:42 a 21:04:45)",
+  "custo_estimado_usd": "≈ 0,13 a preço de lista (4 vCPU + 16 GB por ≈ 23–25 min); fatura do Railway não conferida",
+  "resultados": {
+   "lote1": "pesquisa/motor_goals/resultados/pino_lote1.json",
+   "lote2": "pesquisa/motor_goals/resultados/pino_lote2.json",
+   "descarga": "pesquisa/motor_goals/resultados/pino_descarga_158.json",
+   "consolidado": "pesquisa/motor_goals/resultados/pino_final.json"
+  },
+  "sha256": {
+   "pino_lote1.json": "f992fd811a72a1b61ba630d212bbf7711c3e0f227eb5f344c9a265ff9d4606ae",
+   "pino_lote2.json": "3273c2b280ae7b973b7347493457f6970efc2a739eb18b7cd66407de8ff6421b",
+   "pino_descarga_158.json": "81fc12d6720495d20564afc89363ee76a37070606ac8e6fbd00b54c9c660f316",
+   "pino_final.json": "81e8063ddc6916103fb3179d6b37cad5b9d54828ec2ca49b05c1c612afddfd6f"
+  },
+  "comparacao_com_local": {
+   "motor": "igual à d13f23b: 50 alvos processados, 50 certificados de redução aceitos pelo kernel, motor fecha 5, busca comum fecha 3 (B1, B9, B3), só o motor fecha RH_Pi01 (vácuo de Pi01) e B4",
+   "mudancas": [
+    "RH.4 reduz a RiemannHypothesis por ATK.Incondicionais.DInfinito.rh_iff_dInf_eq_zero",
+    "O1m reduz a RiemannHypothesis por ATK.ZeroClasses.LittlewoodMu.rh_iff_DN_classico",
+    "B1 fecha por ATK.NecessidadeRH.rh_iff_DN"
+   ],
+   "nao_processado": "ATK.LigacaoBSD.modeloPosto (é um dado do tipo BSDModel, não uma proposição; fica PARAMETER_UNRESOLVED como na d13f23b)"
+  },
+  "estado_dos_fechamentos": "os 5 fechamentos e os 50 certificados de redução agora têm aceite do kernel no pino; RH_Pi01 fecha só porque a definição Pi01 é vácua (achado, não resultado sobre RH); nenhum dos sete clássicos fecha (FINAL_ROOT_CLASSICAL 0/7)"
  },
  "arquivos": {
   "MotorCore.lean": "8b0f908ab4ecaaf10f239fe8c033babeaf7f5762b6fbfd85d5da8bccbc37ba97",
