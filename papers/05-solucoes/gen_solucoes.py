@@ -255,6 +255,15 @@ def cp(e, lang):
     return s
 
 
+def stale(e):
+    """Obligation of the registry whose kernel evidence is this declaration and is now VERIFICATION_REQUIRED."""
+    for oid, o in GS['obrigacoes'].items():
+        for ev in o.get('evidencia_kernel', []):
+            if ev.get('teorema') == e['nome'] and o['estado'] == 'VERIFICATION_REQUIRED' and e['estado'] != 'VERIFICATION_REQUIRED':
+                return oid, ev.get('fecho_alterado_ou_nao_auditado', [])
+    return None
+
+
 def table(rows, lang, note=True):
     hdr = {'en': ['Link', 'Lean declaration', 'Role', 'State', 'Location (file:line @ commit)', 'Gate checkpoint'],
            'pt': ['Elo', 'Declaração Lean', 'Papel', 'Estado', 'Local (arquivo:linha @ commit)', 'Checkpoint do gate']}[lang]
@@ -274,6 +283,11 @@ def table(rows, lang, note=True):
         line = ' & '.join([D(e['id']), D(e['nome']), ROLE[lang].get(e['papel'], tex(e['papel'])),
                            stv, where(e, lang), r'{\scriptsize ' + cp(e, lang) + '}']) + r'\\'
         out.append(line)
+        st_ = stale(e)
+        if st_:
+            msg = {'en': 'registry at this commit: obligation %s is VERIFICATION_REQUIRED, the import closure changed after the seal (%s)',
+                   'pt': 'registro neste commit: a obrigação %s está em VERIFICATION_REQUIRED, o fecho de imports mudou depois do selo (%s)'}[lang]
+            n = '; '.join(x for x in [n, tex(msg % (st_[0], ', '.join(st_[1])))] if x)
         if n:
             out.append(r'\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{' + n + r'}}\\')
     out += [r'\bottomrule', r'\end{longtable}}']
@@ -356,7 +370,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     cnt = FR['contagem_por_estado']
     lac = GS['lacunas_ClosedMathReal']
-    lac_open = [x for x in lac if x['estado'] not in ('VERIFIED', 'CLOSED_MATH')]
+    lac_open = [x for x in lac if x['estado'] not in ('VERIFIED', 'CLOSED_MATH')]  # open or pending re-verification
     prov = {
         'pin': PINFULL, 'final_root_blob': FRBLOB, 'commit_fontes': FR['commit_fontes'],
         'final_root_classical': FR['final_root_classical'], 'contagem_por_estado': cnt,
@@ -375,6 +389,32 @@ def main():
         f.write('\\newcommand{\\solmvei}{' + (MVCOMMIT or '')[:7] + '}\n')
         for k, v in cnt.items():
             f.write('\\newcommand{\\solcnt' + re.sub(r'[^A-Za-z]', '', k.title()) + '}{' + str(v) + '}\n')
+    nm = {'nsB3': 'Leray criterion (B3)', 'mordellWeil': 'Mordell--Weil (MW)'}
+    nmpt = {'nsB3': 'critério de Leray (B3)', 'mordellWeil': 'Mordell--Weil (MW)'}
+    closed = [x for x in lac if x['estado'] in ('VERIFIED', 'CLOSED_MATH')]
+    pend = [x for x in lac if x['estado'] == 'VERIFICATION_REQUIRED']
+    def why(x):
+        o = GS['obrigacoes'].get(x['obrigacao'], {})
+        fs = sorted({f for ev in o.get('evidencia_kernel', []) for f in ev.get('fecho_alterado_ou_nao_auditado', [])})
+        return fs
+    en = ['At commit \\texttt{' + PINFULL[:7] + '} the joint classical closure of the seven targets is ' + FR['final_root_classical'] + '. ']
+    pt = ['No commit \\texttt{' + PINFULL[:7] + '} o fechamento clássico conjunto dos sete alvos é ' + FR['final_root_classical'] + '. ']
+    en.append('Of the %d fields of \\lean{ClosedMathReal.Lacunas}, %d %s closed in the registry: ' % (len(lac), len(closed), 'is' if len(closed) == 1 else 'are') +
+              ', '.join(nm.get(x['campo'], x['campo']) + ' (\\st{' + x['estado'] + '})' for x in closed) + '. ')
+    pt.append('Dos %d campos de \\D{ATK.ClosedMathReal.Lacunas}, %d %s no registro: ' % (len(lac), len(closed), 'está fechado' if len(closed) == 1 else 'estão fechados') +
+              ', '.join(nmpt.get(x['campo'], x['campo']) + ' (\\st{' + x['estado'] + '})' for x in closed) + '. ')
+    for x in pend:
+        fs = why(x)
+        en.append(nm.get(x['campo'], x['campo']) + ' has a proof accepted by the kernel on earlier sources (\\D{ATK.MordellWeilGeral.mordellWeil}); it is \\st{VERIFICATION_REQUIRED} at this commit because files of its import closure (' +
+                  ', '.join('\\file{' + f + '}' for f in fs) + ') changed after the seal, and it returns to the closed fields when the gate recompiles it. ')
+        pt.append(nmpt.get(x['campo'], x['campo']) + ' tem prova aceita pelo kernel sobre fontes anteriores (\\D{ATK.MordellWeilGeral.mordellWeil}); está em \\st{VERIFICATION_REQUIRED} neste commit porque arquivos do seu fecho de imports (' +
+                  ', '.join('\\F{' + f + '}' for f in fs) + ') mudaram depois do selo, e volta aos campos fechados quando o gate o recompilar. ')
+    en.append('The remaining %d fields are open. ' % (len(lac) - len(closed) - len(pend)))
+    pt.append('Os %d campos restantes estão abertos. ' % (len(lac) - len(closed) - len(pend)))
+    with open(os.path.join(OUT, 'estado-en.tex'), 'w') as f:
+        f.write(''.join(en) + '\n')
+    with open(os.path.join(OUT, 'estado-pt.tex'), 'w') as f:
+        f.write(''.join(pt) + '\n')
     for p in PROB:
         with open(os.path.join(OUT, SLUG[p] + '-en.tex'), 'w') as f:
             f.write('% generated by gen_solucoes.py from ' + PINFULL + ' -- do not edit\n' + section(p, 'en') + '\n')

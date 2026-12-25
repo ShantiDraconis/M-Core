@@ -11,10 +11,9 @@
 \maketitle
 
 \begin{abstract}
-\authortodo{an abstract of the proposed solution, in the author's words.}
-This article presents the author's proposed solution of the Hodge conjecture as it is organised in the
-M-Core development (Lean~4 and Mathlib). Section~\ref{sec:author} gives the argument in the
-author's words. Section~\ref{sec:route} lists, with file, line, commit and gate checkpoint, every
+This article presents the author's proposed approach to the Hodge conjecture as it is organised in the
+M-Core development (Lean~4 and Mathlib). Section~\ref{sec:author} describes the approach, with the exact Lean
+statement of each key lemma and of each open step. Section~\ref{sec:route} lists, with file, line, commit and gate checkpoint, every
 step of the route that the Lean kernel has accepted, and every step that it has not yet accepted.
 The problem is not claimed to be solved in the sense of a kernel-checked proof: at commit
 \solpin{} no target of the seven has a kernel-checked proof or refutation.
@@ -26,32 +25,14 @@ The problem is not claimed to be solved in the sense of a kernel-checked proof: 
 \st{CLOSED_MATH}, \solcntProofRequired{} \st{PROOF_REQUIRED}, \solcntOpenMath{} \st{OPEN_MATH},
 \solcntRefuted{} \st{REFUTED}, \solcntVerifiedExternal{} \st{VERIFIED_EXTERNAL}. Every statement of
 this article marked \st{VERIFIED} or \st{CLOSED_MATH} was accepted by the kernel with the standard
-axioms only; everything in Section~\ref{sec:author} that is not so marked is the author's argument,
-not yet certified.}
+axioms only; everything in Section~\ref{sec:author} that is not so marked is part of the proposed
+approach, not yet certified.}
 
 \section{The problem and its formal statement}
 Here the statement itself is not yet faithful. The target \D{ATK.EnunciadosOficiais.Hodge} depends on the Hodge model parameter (link L3) and on constructions that Mathlib does not have: the complex points $X(\mathbb C)$ of a projective variety as a complex submanifold, de Rham cohomology with its Hodge decomposition, and the cycle class map. The kernel has accepted the first analytic pieces (compactness of $X(\mathbb C)$, $\mathbb P^N(\mathbb C)$ Hausdorff and a complex manifold) and has shown that degenerate constructions change the statement.
 
-\section{The proposed solution}\label{sec:author}
-\authorbox{This section is the author's. It is intentionally left for the author to write: the
-idea of the solution, the key lemmas, the reading in the convergent and FDE layers, and how the
-open steps of Section~\ref{sec:route} are closed. Each claim here should point to a link of
-Section~\ref{sec:route} (accepted by the kernel) or be marked as not yet certified.}
-
-\subsection{Idea of the solution}
-\authortodo{the central idea and why it should work.}
-
-\subsection{Key lemmas}
-\authortodo{the lemmas the argument needs, each with its link identifier from
-Section~\ref{sec:route} and its state.}
-
-\subsection{Reading in the convergent and FDE layers}
-\authortodo{what the coexistence and FDE layers say about this problem. In the kernel these layers
-do not decide a classical statement (\lean{ATK.FDEClosure.closed\_fde\_nao\_decide},
-\lean{ATK.ConvergenceLedger.converging\_never\_closes}).}
-
-\subsection{How the open steps are closed}
-\authortodo{for each open step of Section~\ref{sec:route}, the argument that closes it.}
+\section{The proposed approach}\label{sec:author}
+\input{gerado/hodge-sec2-en}
 
 \section{The route as formalised}\label{sec:route}
 The tables are generated from the registry \file{atk-kernel/FINAL_ROOT/FINAL_ROOT.json} (blob
@@ -63,17 +44,17 @@ in the gate, and the state \st{VERIFIED} comes from the axiom audit of the regis
 \input{gerado/hodge-en}
 
 \section{Formal status}\label{sec:status}
-At commit \solpin{} the joint classical closure of the seven targets is \solclassico. The only
-fields of \lean{ClosedMathReal} that are closed are the Leray criterion (B3, \st{VERIFIED}) and
-the Mordell--Weil theorem (MW, \st{CLOSED_MATH}). Fermat's Last Theorem is used as an external
-certificate (\st{VERIFIED_EXTERNAL}); this series has not re-checked it. A refutation recorded
-above closes a candidate step, not the problem. The proposed solution of
-Section~\ref{sec:author} becomes a proof in the sense of this series when each open step of
-Section~\ref{sec:route} has a named declaration accepted by the kernel with the standard axioms.
+\input{gerado/estado-en}
+Fermat's Last Theorem is used as an external certificate (\st{VERIFIED_EXTERNAL}); this series has
+not re-checked it. A refutation recorded in Section~\ref{sec:route} closes a candidate step, not the
+problem. The approach of Section~\ref{sec:author} becomes a proof in the sense of this series when
+each open step of Section~\ref{sec:route} has a named declaration accepted by the kernel with the
+standard axioms.
 
 \section*{Reproducing the tables}
-\texttt{python3 gen\_solucoes.py \solpin{} <clone of mvei-formal-public>} in
-\file{papers/05-solucoes/} regenerates Section~\ref{sec:route} from the pinned files.
+\texttt{python3 gen\_solucoes.py \solpin{} <clone of mvei-formal-public>} and
+\texttt{python3 gen\_secao2.py \solpin} in \file{papers/05-solucoes/} regenerate
+Sections~\ref{sec:route} and~\ref{sec:author} (except the prose of Section~2.1) from the pinned files.
 
 \bibliographystyle{plain}
 \nocite{Lean4,Mathlib2020,ClayMillennium2006}

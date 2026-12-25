@@ -18,7 +18,7 @@ all: $(addsuffix .pdf,$(PAPERS))
 # Regenerates the route tables of the solution articles and of the book from pinned registry files:
 #   make solucoes-tabelas PIN=<commit> MVEI=<clone of ShantiDraconis/mvei-formal-public>
 solucoes-tabelas:
-	cd 05-solucoes && python3 gen_solucoes.py $(PIN) $(MVEI)
+	cd 05-solucoes && python3 gen_solucoes.py $(PIN) $(MVEI) && python3 gen_secao2.py $(PIN)
 
 # Regenera o Apêndice A do livro (precisa do lake build dos módulos em 04-livro/gerado/modulos.txt).
 livro-axiomas:
