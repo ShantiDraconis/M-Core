@@ -1,3 +1,4 @@
+import ATK.MordellWeilGeral
 import ATK.BSDInvariantes
 import Mathlib.FieldTheory.AbsoluteGaloisGroup
 import Mathlib.Topology.LocallyConstant.Basic
@@ -348,6 +349,14 @@ theorem pontes_E32_iff :
   rw [hr]
   omega
 
+theorem bsdFull_iff_proved (hMod : ATK.LigacaoBSD.Modularidade) :
+    ATK.Conditional.BSD.BSDFull modeloCompleto ↔ ClayBSDCompleto :=
+  bsdFull_iff hMod ATK.MordellWeilGeral.mordellWeil
+
+theorem bsdFull_iff_fraco_proved (hMod : ATK.LigacaoBSD.Modularidade) :
+    ATK.Conditional.BSD.BSDFull modeloCompleto ↔ ClayBSDCompleto :=
+  bsdFull_iff_fraco hMod ATK.MordellWeilGeral.mordellWeilFraco
+
 end Formula
 
 end ATK.BSDRefinada
@@ -368,3 +377,6 @@ end ATK.BSDRefinada
 #print axioms ATK.BSDRefinada.formula_E32_iff
 #print axioms ATK.BSDRefinada.formula_E32_iff_of_ne_zero
 #print axioms ATK.BSDRefinada.pontes_E32_iff
+
+#print axioms ATK.BSDRefinada.bsdFull_iff_proved
+#print axioms ATK.BSDRefinada.bsdFull_iff_fraco_proved
