@@ -171,6 +171,7 @@ theorem parser_initializes
     | cons b bs =>
         simp [TM.run, parserMachine, rewindConfig, TM.step,
           Tape.write, Tape.move, hrev]
+  simp only [List.append_nil]
   rw [MachineRunLemmas.run_add]
   rw [hThree]
   rw [MachineRunLemmas.run_add]
