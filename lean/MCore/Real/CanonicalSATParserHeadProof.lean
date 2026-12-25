@@ -13,6 +13,18 @@ open CanonicalSATParserInitProof
 open CanonicalSATSlotParserSpec
 open CanonicalSATSlotLog
 
+private theorem replicate_add_local {α : Type} (m n : Nat) (a : α) :
+    List.replicate (m + n) a = List.replicate m a ++ List.replicate n a := by
+  induction m with
+  | zero => simp
+  | succ m ih => simp [Nat.succ_add, List.replicate_succ, ih]
+
+private theorem encodeNat_length_local (i : Nat) :
+    (encodeNat i).length = i + 1 := by
+  induction i with
+  | zero => rfl
+  | succ i ih => simp [encodeNat, ih, Nat.add_assoc]
+
 def phaseConfig
     (q : Fin 25)
     (leftBlankCount : Nat)
@@ -57,7 +69,7 @@ theorem step_erase_right
       phaseConfig q' (pad + 1) rest log := by
   cases rest <;>
     simp [phaseConfig, parserMachine, TM.step, Tape.write, Tape.move,
-      htrans, List.replicate_add]
+      htrans, replicate_add_local]
 
 @[simp] theorem not_halted_4 :
     parserMachine.halting (4 : Fin 25) = false := by decide
@@ -81,7 +93,7 @@ theorem tag_input_run
         (false :: false :: false :: payload) log) =
       phaseConfig 10 (pad + 3) payload log := by
   simp [TM.run, parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
-    List.replicate_add, Nat.add_assoc]
+    replicate_add_local, Nat.add_assoc]
 
 theorem tag_const_false_run
     (pad : Nat) (tail : BitString) (log : SlotLog) :
@@ -90,7 +102,7 @@ theorem tag_const_false_run
         (false :: false :: true :: tail) log) =
       phaseConfig 11 (pad + 3) tail log := by
   simp [TM.run, parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
-    List.replicate_add, Nat.add_assoc]
+    replicate_add_local, Nat.add_assoc]
 
 theorem tag_const_true_run
     (pad : Nat) (tail : BitString) (log : SlotLog) :
@@ -99,7 +111,7 @@ theorem tag_const_true_run
         (false :: true :: false :: tail) log) =
       phaseConfig 11 (pad + 3) tail log := by
   simp [TM.run, parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
-    List.replicate_add, Nat.add_assoc]
+    replicate_add_local, Nat.add_assoc]
 
 theorem tag_not_run
     (pad : Nat) (tail : BitString) (log : SlotLog) :
@@ -108,7 +120,7 @@ theorem tag_not_run
         (false :: true :: true :: tail) log) =
       phaseConfig 4 (pad + 3) tail log := by
   simp [TM.run, parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
-    List.replicate_add, Nat.add_assoc]
+    replicate_add_local, Nat.add_assoc]
 
 theorem tag_and_run
     (pad : Nat) (tail : BitString) (log : SlotLog) :
@@ -117,7 +129,7 @@ theorem tag_and_run
         (true :: false :: false :: tail) log) =
       phaseConfig 18 (pad + 3) tail log := by
   simp [TM.run, parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
-    List.replicate_add, Nat.add_assoc]
+    replicate_add_local, Nat.add_assoc]
 
 theorem tag_or_run
     (pad : Nat) (tail : BitString) (log : SlotLog) :
@@ -126,7 +138,7 @@ theorem tag_or_run
         (true :: false :: true :: tail) log) =
       phaseConfig 18 (pad + 3) tail log := by
   simp [TM.run, parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
-    List.replicate_add, Nat.add_assoc]
+    replicate_add_local, Nat.add_assoc]
 
 theorem var_payload_run
     (pad i : Nat)
@@ -139,7 +151,7 @@ theorem var_payload_run
   | zero =>
       cases tail <;>
         simp [encodeNat, TM.run, parserMachine, phaseConfig, TM.step,
-          Tape.write, Tape.move, List.replicate_add, Nat.add_assoc]
+          Tape.write, Tape.move, replicate_add_local, Nat.add_assoc]
   | succ i ih =>
       rw [show Nat.succ i + 1 = (i + 1) + 1 by omega]
       simp only [encodeNat, List.cons_append]
@@ -151,7 +163,7 @@ theorem var_payload_run
           phaseConfig 10 (pad + 1) (encodeNat i ++ tail) log := by
         cases (encodeNat i ++ tail) <;>
           simp [parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
-            List.replicate_add, Nat.add_assoc]
+            replicate_add_local, Nat.add_assoc]
       rw [hstep]
       rw [ih (pad + 1)]
       congr 1
@@ -180,11 +192,11 @@ theorem consumeHead_run
           false :: false :: false :: encodeNat i by rfl]
       rw [show (false :: false :: false :: encodeNat i).length =
           3 + (i + 1) by
-            simp [encodeNat_length]]
+            simp [encodeNat_length_local]]
       rw [MachineRunLemmas.run_add]
       rw [tag_input_run]
       rw [var_payload_run]
-      simp [continuationState, Head.encode, encodeNat_length]
+      simp [continuationState, Head.encode, encodeNat_length_local]
       omega
   | const b =>
       cases b <;>
