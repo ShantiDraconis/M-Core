@@ -12,7 +12,7 @@ git -c http.version=HTTP/1.1 fetch -q --depth 1 https://github.com/ShantiDraconi
 git checkout -q --detach FETCH_HEAD
 ALVOS="${MCORE_ALVOS:-MCore.FinalFail.RecoveredClosedFragments}"
 ARQS="${MCORE_ARQUIVOS:-lean/MCore/FinalFail/RecoveredClosedFragments.lean}"
-key=$(sha256sum lean-toolchain lakefile.lean | sha256sum | cut -d' ' -f1)
+key=$(cat lean-toolchain lakefile.lean | sha256sum | cut -d' ' -f1)
 root="/data/lean-raiz/$key"
 mkdir -p "$root/lake" "$root/cache"
 if [ -L .lake ]; then
@@ -28,8 +28,11 @@ if [ ! -s lake-manifest.json ] || grep -Eq '"packages"[[:space:]]*:[[:space:]]*\
   timeout 2400 lake update > "$root/update.log" 2>&1 || { tail -50 "$root/update.log"; exit 1; }
 fi
 # Recheck cache rather than trusting an old marker.
-timeout 1800 lake exe cache get > "$root/cache.log" 2>&1 || { tail -50 "$root/cache.log"; exit 1; }
-touch "$root/lake/.cache_ok"
+manifest_key=$(sha256sum lake-manifest.json | cut -d' ' -f1)
+if [ ! -f "$root/lake/.cache_ok.$manifest_key" ]; then
+  timeout 1800 lake exe cache get > "$root/cache.log" 2>&1 || { tail -50 "$root/cache.log"; exit 1; }
+  touch "$root/lake/.cache_ok.$manifest_key"
+fi
 rc=0
 lake build $ALVOS > "$root/build.log" 2>&1 || rc=$?
 echo "BUILD_RAIZ rc=$rc"
