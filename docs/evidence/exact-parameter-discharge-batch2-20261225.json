@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "previous": "494aeb697425585a9e42333a17df974704bcae27",
+  "lean": "4.19.0 / 6caaee842e94",
+  "source_artifacts_verified": 192,
+  "rows": [
+    {
+      "hypothesis": "ParserClosureProof",
+      "classification": "concluded-only-dirty-or-conditional",
+      "uses": 1,
+      "consumer": "MCore.Real.CanonicalSATRecursiveParserMachine.closure_gives_operational_gap",
+      "source": {
+        "repo": "m-core-p-vs-np",
+        "path": "lean/MCore/Real/CanonicalSATRecursiveParserMachine.lean",
+        "commit": "7b015206f3",
+        "at_tip": false,
+        "versions": 1
+      },
+      "producer_candidates": 1,
+      "proof_term": null,
+      "validation": "UNVERIFIED"
+    },
+    {
+      "hypothesis": "EnstrophyBlowupCriterion modeloNS",
+      "classification": "obligation-line",
+      "uses": 2,
+      "consumer": "ATK.AtaqueNS.explosao_enstrofia",
+      "source": {
+        "repo": "atk-math-core-public",
+        "path": "imports/M-Core/atk-kernel/ATK/AtaqueNS.lean",
+        "commit": "48c72c4b0b",
+        "at_tip": true,
+        "versions": 3
+      },
+      "producer_candidates": 0,
+      "proof_term": null,
+      "validation": "UNVERIFIED"
+    },
+    {
+      "hypothesis": "CanonicalSATFrameAttack.FrameTapeOperationalGap",
+      "classification": "package",
+      "uses": 7,
+      "consumer": "MCore.Real.CanonicalSATFrameAttack.exact_frame_tape_implies_semantic",
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/atk-missing-material-types-20260930/lean/MCore/Real/CanonicalSATFrameAttack.lean",
+        "commit": "e33a886462",
+        "at_tip": true,
+        "versions": 58
+      },
+      "producer_candidates": 0,
+      "proof_term": null,
+      "validation": "UNVERIFIED"
+    },
+    {
+      "hypothesis": "CanonicalSATParserAttack.CanonicalRecursiveParserOperationalGap",
+      "classification": "package",
+      "uses": 2,
+      "consumer": "MCore.Real.CanonicalSATParserAttack.canonical_recursive_parser_closes_legacy_gap",
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/atk-missing-material-types-20260930/lean/MCore/Real/CanonicalSATParserAttack.lean",
+        "commit": "e33a886462",
+        "at_tip": true,
+        "versions": 58
+      },
+      "producer_candidates": 0,
+      "proof_term": null,
+      "validation": "UNVERIFIED"
+    }
+  ],
+  "source_blobs": {
+    "ParserClosureProof": "c6553cea99e0d8a579b67b0ab084888b4fc72f3e",
+    "CanonicalSATParserAttack.CanonicalRecursiveParserOperationalGap": "1b631109f1a2e5f217320fc38dd70cdce6f37c0a",
+    "EnstrophyBlowupCriterion modeloNS": "3ade6a40c29271194fb9216b8a2ce3fb38083b3a"
+  },
+  "kernel_logs": {
+    "legacy-restored": "'MCore.Real.CanonicalSATRecursiveParserMachine.parserMachine_blank_none' depends on axioms: [propext]\n'MCore.Real.CanonicalSATRecursiveParserMachine.parserTimeBound_poly' does not depend on any axioms\n'MCore.Real.CanonicalSATRecursiveParserMachine.closure_gives_operational_gap' depends on axioms: [propext]\n",
+    "legacy-equality-first_attempt_failed": "lean/MCore/Real/P01LegacyParameterDischarge.lean:12:2: error: tactic 'rfl' failed, the left-hand side\n  CanonicalSATRecursiveParserMachine.parserMachine\nis not definitionally equal to the right-hand side\n  CanonicalSATParserMachine.parserMachine\n⊢ CanonicalSATRecursiveParserMachine.parserMachine = CanonicalSATParserMachine.parserMachine\n'MCore.Real.P01LegacyParameterDischarge.machines_eq' depends on axioms: [propext, sorryAx]\n'MCore.Real.P01LegacyParameterDischarge.originalClosureProof' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P01LegacyParameterDischarge.originalClosure_proved' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P01LegacyParameterDischarge.legacyOperationalGap_proved' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "legacy-final": "'MCore.Real.P01LegacyParameterDischarge.machines_eq' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01LegacyParameterDischarge.originalClosureProof' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P01LegacyParameterDischarge.originalClosure_proved' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P01LegacyParameterDischarge.legacyOperationalGap_proved' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "frame-refutation": "'MCore.Real.P01ExactFrameObstruction.move_extent' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01ExactFrameObstruction.step_extent' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01ExactFrameObstruction.run_extent' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01ExactFrameObstruction.exact_frame_tape_impossible' depends on axioms: [propext, Quot.sound]\n",
+    "integration": "'MCore.FinalFail.RecoveredClosedFragments.physical_read_witness_correct' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.physical_source_end_preserved' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.integrated_phase_bridge' depends on axioms: [propext, Quot.sound]\n'MCore.FinalFail.RecoveredClosedFragments.witness_guess_phase_polynomial' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.verifier_correct' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.decode_verify_iff_satBits' depends on axioms: [propext, Quot.sound]\n'MCore.FinalFail.RecoveredClosedFragments.no_semanticMismatch_iff_match' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.FinalFail.RecoveredClosedFragments.declaredSATCorrect_iff_no_semanticMismatch' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+  },
+  "status": {
+    "legacy": "KERNEL_OK",
+    "frame": "REFUTED_EXACT_ORIGINAL",
+    "ns": "SOURCE_APPLIED_AWAITING_KERNEL; independent B3 already certified; not NS regularity proof"
+  },
+  "notes": [
+    "Only correction to recovered historical parser syntax: le_rfl replaced with Nat.le_refl; machine equality proved by cases on Option Bool. No statement altered.",
+    "Exact historical raw-list frame obligation contradicted by nondecreasing allocated tape extent, single frame input 3 <= 0. Blank modulo model separate, not original witness."
+  ]
+}

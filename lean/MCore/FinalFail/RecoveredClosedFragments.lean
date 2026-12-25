@@ -1,3 +1,5 @@
+import MCore.Real.P01LegacyParameterDischarge
+import MCore.Real.P01ExactFrameObstruction
 import MCore.Real.P01ExactParameterDischarge
 import MCore.Real.P01ParserWitnessComposition
 import MCore.Real.P01VerifierComposition
