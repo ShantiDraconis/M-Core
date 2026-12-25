@@ -92,4 +92,4 @@ Só as lacunas e onde cada uma aparece. Nenhum código, lema ou prova externa en
 - **Registros anteriores ligados:** atk-riemann-public d581d16 e c9eeb65 (21/11/2026); atk-riemann-public 2026-11-22-priority-evidence-comparison; M-Core 3500c69f docs/FINAL_ROOT_PROVENANCE_025.md (15/12/2026).
 
 
-Datas do M-Core são as do commit que criou o arquivo, ancestral do main. A data de push no GitHub não foi conferida.
+Datas do M-Core são as do commit que criou o arquivo, ancestral do main. O horário de cada PR vem da API do GitHub; commits sem PR ficam só com a data do commit.

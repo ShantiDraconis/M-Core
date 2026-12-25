@@ -188,6 +188,6 @@ for x in L:
         md.append(f"- **{c['nivel']}:** {c['repo']} `{c['arquivo']}`, `{c['teorema']}`: {c['formula']}. Commit {c['commit']} ({c['data_commit']}); {gp}.")
     md += [f"- **Falta para a identidade:** {x['falta_para_identidade']}", ""]
 md += ["## Onde procurei", "", "- " + BUSCA["varredura_historico"] + ".", "- **Repositórios:** " + ", ".join(BUSCA["repositorios"]) + ".", "- **LX-GRH-05 a 10:** " + BUSCA["resultado_lx05_a_10"] + ".", "- **Não lidos:** " + "; ".join(BUSCA["nao_lidos"]) + ".", "- **Registros anteriores ligados:** " + "; ".join(BUSCA["registros_anteriores"]) + ".", ""]
-md += ["", "Datas do M-Core são as do commit que criou o arquivo, ancestral do main. A data de push no GitHub não foi conferida.", ""]
+md += ["", "Datas do M-Core são as do commit que criou o arquivo, ancestral do main. O horário de cada PR vem da API do GitHub; commits sem PR ficam só com a data do commit.", ""]
 open(f"{R}/registro/LACUNAS_GRH_LEAN.md","w").write("\n".join(md))
 print(json.dumps(out["resumo"], ensure_ascii=False))
