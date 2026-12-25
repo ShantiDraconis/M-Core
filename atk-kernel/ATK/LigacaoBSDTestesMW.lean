@@ -12,12 +12,12 @@ Separado de `ATK.LigacaoBSDTestes` para não criar ciclo de imports: `ATK.Mordel
 namespace ATK.LigacaoBSDTestes
 
 /-- Taylor form with the proved Mordell–Weil parameter supplied directly. -/
-theorem taylor_of_clay_proved : ClayBSD → ClayBSDTaylor :=
-  taylor_of_clay ATK.MordellWeilGeral.mordellWeil
+theorem taylor_of_clay_proved : ATK.LigacaoBSD.ClayBSD → ATK.LigacaoBSDTestes.ClayBSDTaylor :=
+  ATK.LigacaoBSDTestes.taylor_of_clay ATK.MordellWeilGeral.mordellWeil
 
 /-- Exact equivalence without a Mordell–Weil hypothesis. -/
-theorem taylor_iff_proved : ClayBSDTaylor ↔ ClayBSD :=
-  ⟨clay_of_taylor, taylor_of_clay_proved⟩
+theorem taylor_iff_proved : ATK.LigacaoBSDTestes.ClayBSDTaylor ↔ ATK.LigacaoBSD.ClayBSD :=
+  ⟨ATK.LigacaoBSDTestes.clay_of_taylor, taylor_of_clay_proved⟩
 
 end ATK.LigacaoBSDTestes
 
