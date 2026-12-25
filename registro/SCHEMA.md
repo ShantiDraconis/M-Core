@@ -16,7 +16,7 @@ python3 -I atk-kernel/mcnf/registro_unico.py --composicao atk-kernel/mcnf/execuc
 |---|---|---|
 | `GLOBAL_STATE.json` | FINAL_ROOT, 7 linhas, 14 lacunas de `ClosedMathReal`, 26 obrigações | gerado |
 | `EVIDENCE_REGISTRY.json` | resultado de kernel já gravado por teorema (arquivo, sha256 auditado × atual, axiomas) | gerado |
-| `AGENT_TASK_QUEUE.json` | uma tarefa por obrigação não verificada: premissa aberta da melhor rota e alvo de refutação; responsável, ramo, checkpoint, dependências e evidências (DC-013) | gerado |
+| `AGENT_TASK_QUEUE.json` | uma tarefa por obrigação não verificada: premissa aberta da melhor rota e alvo de refutação; responsável, ramo, checkpoint, dependências e evidências (DC-013); DC-014: `pesquisa_alternativa` contém alvo direto, motor independente e dependências da rota existente, sem alterar o estado matemático | gerado |
 | `FAILED_ATTEMPTS.json` | rotas descartadas (falsos fechamentos, prova externa), para não repetir | à mão |
 | `BLOCKERS.json` | impedimentos e quem destrava | à mão |
 | `DECISION_REGISTRY.json` | decisões de método do dono do projeto | à mão |

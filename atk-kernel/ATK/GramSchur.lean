@@ -280,6 +280,34 @@ theorem rh_iff_log_diverge : RiemannHypothesis ↔ Filter.Tendsto
     refine he.congr fun N => ?_
     simp [Function.comp, Real.exp_log (ATK.RelacionalDN.DN_pos N)]
 
+/-- Cota inferior de energia normalizada implica contração de um bloco,
+    sem divisão pela distância residual. -/
+theorem block_contraction_of_energy (m n : ℕ) (a : ℝ)
+    (hm : 1 ≤ m) (hn : 1 ≤ n)
+    (h : a * DN m ≤
+      (∑ k ∈ Finset.Ico 1 n, uN k ^ 2 / sN k) -
+      (∑ k ∈ Finset.Ico 1 m, uN k ^ 2 / sN k)) :
+    DN n ≤ (1 - a) * DN m := by
+  have h₁ := DN_telescopia m hm
+  have h₂ := DN_telescopia n hn
+  change DN m = DN 1 - _ at h₁
+  change DN n = DN 1 - _ at h₂
+  nlinarith only [h, h₁, h₂]
+
+/-- Composição da energia acumulada com o critério de contração por blocos. -/
+theorem rh_of_block_energy (K : ℕ → ℕ) (a : ℕ → ℝ)
+    (hK : ∀ j, 1 ≤ K j)
+    (henergy : ∀ j, a j * DN (K j) ≤
+      (∑ k ∈ Finset.Ico 1 (K (j + 1)), uN k ^ 2 / sN k) -
+      (∑ k ∈ Finset.Ico 1 (K j), uN k ^ 2 / sN k))
+    (hdiv : Filter.Tendsto (fun J => ∑ j ∈ Finset.range J, a j)
+      Filter.atTop Filter.atTop) : RiemannHypothesis := by
+  have hmin : ∀ j, DN (K (j + 1)) ≤ (1 - a j) * DN (K j) := by
+    intro j
+    exact block_contraction_of_energy (K j) (K (j + 1)) (a j)
+      (hK j) (hK (j + 1)) (henergy j)
+  exact rh_de_minorante_blocos K a hmin hdiv
+
 end ATK.GramSchur
 
 #print axioms ATK.GramSchur.schur_quad

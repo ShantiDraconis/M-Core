@@ -1,18 +1,18 @@
 import ATK.ClosedMathReal
 import ATK.MordellWeilGeral
+import ATK.NSCriterio
 
 namespace ATK.RecoveredComposition
 
 open ATK.Termos ATK.ClosedMathReal
 
-/-- Remaining inputs after reuse of the existing Mordell-Weil theorem.
+/-- Remaining inputs after reuse of Mordell-Weil and the B3 criterion.
     RH remains explicit until the external proof is integrated. -/
 theorem closedMath_recovered
     {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
     (rh : RH.produtor)
     (beal : Beal.produtor)
-    (nsB3 : NS.ponteB3 ATK.LigacaoNS.modeloNS)
     (nsO3 : NS.produtorO3 ATK.LigacaoNS.modeloNS)
     (pnp : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT)
     (modularidade : ATK.LigacaoBSD.Modularidade)
@@ -27,7 +27,7 @@ theorem closedMath_recovered
   closedMath_real {
     rh := rh
     beal := beal
-    nsB3 := nsB3
+    nsB3 := ATK.NSCriterio.criterio
     nsO3 := nsO3
     pnp := pnp
     modularidade := modularidade
