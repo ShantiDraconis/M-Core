@@ -25,8 +25,12 @@ def test_oraculo():
         assert c["estado"] in ESTADOS
         if c["estado"] == "VERIFIED":
             assert c["saida"]["descarregado_por"] != "nenhum_arquivo_aceito" or c["entrada"]["obrigacao"] in ("B3",)
-    assert [t["id"] for t in d["testes_T11_T30"]] == [f"T{i}" for i in range(11, 31)]
-    assert all(t["portao_sequencial"] is False and t["estado"] == "WITNESS_REQUIRED" for t in d["testes_T11_T30"])
+    ts = d["testes_T01_T30"]
+    assert [t["id"] for t in ts] == [f"T{i:02d}" for i in range(1, 31)]
+    for t in ts:
+        assert t["portao_sequencial"] is False and t["estado"] in ESTADOS
+        if t["estado"] == "VERIFIED":
+            assert t["criterio_reproduzivel"] and t["evidencia"]
 
 
 def test_certificado_por_problema():

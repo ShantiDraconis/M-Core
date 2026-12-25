@@ -33,6 +33,13 @@ EQUIVALENTE = {"rh": "ATK.ClosedMathReal.lacuna_rh_iff", "beal": "ATK.ClosedMath
 DESCARREGADO = {"mordellWeil": "ATK.MordellWeilGeral.mordellWeil"}
 
 TESTES = [
+    ("T01", "Recuperar e revalidar um resultado (Mordell–Weil)", "nenhuma"),
+    ("T02", "Rejeitar o que não vale", "nenhuma"),
+    ("T03", "Auditar o núcleo no kernel", "nenhuma"),
+    ("T04", "Gerar enunciados", "nenhuma"), ("T05", "Produzir lemas", "nenhuma"),
+    ("T06", "Criar definições", "nenhuma"), ("T07", "Transportar resultados", "correspondência demonstrada"),
+    ("T08", "Evoluir de forma autônoma", "nenhuma"), ("T09", "Evoluir de forma autônoma com checkpoint", "nenhuma"),
+    ("T10", "Descobrir resultado inédito", "nenhuma"),
     ("T11", "Demonstrar uma conjectura original", "prova completa da conjectura (um certificado Cert* de ATK.ClosedMathRotas)"),
     ("T12", "Fechar o FINAL_ROOT", "os sete certificados (ATK.ClosedMathRotas.alvo_de_certificados)"),
     ("T13", "Criar operadores", "nenhuma"), ("T14", "Descobrir invariantes", "nenhuma"),
@@ -48,6 +55,52 @@ TESTES = [
     ("T29", "Resolver problemas inéditos", "nenhuma"),
     ("T30", "Demonstrar evolução cumulativa", "histórico verificável de evolução"),
 ]
+
+
+def _json(rel):
+    p = os.path.join(RAIZ, rel)
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+
+
+def criterios(gs, kd, saidas):
+    """Critério reproduzível de cada teste que já tem um: (estado, evidência, falta). Lido só do repositório."""
+    obr, linhas, mods = gs["obrigacoes"], gs["linhas"], kd.get("modulos", {})
+    cont = {}
+    for m in mods.values():
+        cont[m.get("estado", "sem_estado")] = cont.get(m.get("estado", "sem_estado"), 0) + 1
+    certificadas = sorted(l for l, x in linhas.items() if x.get("certificacao_individual", {}).get("certificada"))
+    mw = obr.get("MW", {})
+    ex = kd.get("fontes", {}).get("execucoes", [])
+    com_fecho = sum(1 for m in mods.values() if m.get("fecho_sha256"))
+    equiv = [c["entrada"]["obrigacao"] for c in saidas if c["saida"]["equivalente_ao_enunciado"] != "nao_mostrado"]
+    refutadas = sorted(i for i, o in obr.items() if o.get("estado") == "REFUTED")
+    desatualizadas = sorted(i for i, o in obr.items() if o.get("estado") == "VERIFICATION_REQUIRED")
+    rec = [h for m in mods.values() for h in m.get("historico", []) if h.get("estado") == "FALHOU"]
+    return {
+        "T01": ("VERIFIED" if mw.get("estado") in ("VERIFIED", "CLOSED_MATH") else "VERIFICATION_REQUIRED",
+                [f"obrigação MW: {mw.get('estado', 'sem_estado')}", "ATK.MordellWeilGeral.mordellWeil"],
+                "recompilar ATK.MordellWeilGeral sobre o fecho atual (BSDRefinada e LigacaoBSDTestes mudaram)"
+                if mw.get("estado") not in ("VERIFIED", "CLOSED_MATH") else "nada"),
+        "T02": ("VERIFIED" if rec else "WITNESS_REQUIRED",
+                [f"{len(rec)} recusas do kernel gravadas com erro exato em registro/KERNEL_DELTA.json"],
+                "nada" if rec else "uma recusa gravada"),
+        "T03": ("VERIFIED" if cont.get("FALHOU", 0) == 0 and cont.get("COMPILADO", 0) and not desatualizadas
+                else "VERIFICATION_REQUIRED",
+                [f"KERNEL_DELTA: {cont}", f"obrigações com evidência desatualizada: {desatualizadas or 'nenhuma'}"],
+                "rodar no gate o delta atual (gate/gerar_delta.py --fecho --registro) para cobrir o que mudou depois"),
+        "T11": ("VERIFIED" if certificadas else "OPEN_MATH", [f"linhas certificadas: {certificadas or 'nenhuma'}"],
+                "um certificado Cert* aceito pelo kernel" if not certificadas else "nada"),
+        "T12": ("VERIFIED" if len(certificadas) == 7 else "OPEN_MATH", [f"{len(certificadas)}/7 linhas certificadas"],
+                "os sete certificados"),
+        "T17": ("VERIFIED" if refutadas else "WITNESS_REQUIRED", [f"obrigações REFUTED: {refutadas or 'nenhuma'}"],
+                "uma refutação aceita pelo kernel ligada a uma obrigação do registro" if not refutadas else "nada"),
+        "T19": ("WITNESS_REQUIRED", [f"obstruções exatas: lacuna equivalente ao enunciado em {equiv}"],
+                "superar a obstrução exige provar o próprio enunciado"),
+        "T30": ("VERIFIED" if ex and com_fecho else "WITNESS_REQUIRED",
+                [f"{len(ex)} execuções do gate com commit e custo em KERNEL_DELTA.fontes.execucoes",
+                 f"{com_fecho} resultados com fecho_sha256 (checkpoint reproduzível)"],
+                "o critério cobre o histórico verificável; autonomia integral não é medida aqui"),
+    }
 
 
 def campos_lacunas():
@@ -74,10 +127,14 @@ def main():
                       "descarregado_por": DESCARREGADO.get(campo, "nenhum_arquivo_aceito")},
             "estado": "VERIFIED" if campo in DESCARREGADO else estado,
             "natureza": "candidato: só vira VERIFIED/REFUTED com arquivo aceito pelo kernel"})
-    testes = [{"id": t, "objetivo": o, "dependencia_matematica": d, "portao_sequencial": False,
-               "estado": "WITNESS_REQUIRED", "evidencia": [],
-               "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"}
-              for t, o, d in TESTES]
+    crit = criterios(gs, _json("registro/KERNEL_DELTA.json"), saidas)
+    testes = []
+    for t, o, d in TESTES:
+        est, ev, falta = crit.get(t, ("WITNESS_REQUIRED", [], "definir critério reproduzível e evidência própria"))
+        testes.append({"id": t, "objetivo": o, "dependencia_matematica": d, "portao_sequencial": False,
+                       "estado": est, "evidencia": ev, "falta": falta,
+                       "criterio_reproduzivel": t in crit,
+                       "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"})
     out = {"schema": "mcore.registro.v1/oraculo-reverso", "gerado_por": "atk-kernel/mcnf/oraculo_reverso.py",
            "protocolo": "BACKWARD_ORACLE_PROTOCOL.md",
            "regra": "entrada = bloqueio; saída = tipo exato e rota; saída é candidato, nunca prova",
@@ -86,7 +143,7 @@ def main():
            "campos": saidas,
            "resumo": {"campos": len(saidas), "descarregados": sum(1 for x in saidas if x["estado"] == "VERIFIED"),
                       "seguem_como_hipotese": sum(1 for x in saidas if x["estado"] != "VERIFIED")},
-           "testes_T11_T30": testes}
+           "testes_T01_T30": testes}
     with open(os.path.join(RAIZ, "registro/ORACULO_REVERSO.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
         f.write("\n")

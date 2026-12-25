@@ -226,14 +226,136 @@
   "descarregados": 2,
   "seguem_como_hipotese": 12
  },
- "testes_T11_T30": [
+ "testes_T01_T30": [
+  {
+   "id": "T01",
+   "objetivo": "Recuperar e revalidar um resultado (Mordell–Weil)",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "VERIFICATION_REQUIRED",
+   "evidencia": [
+    "obrigação MW: VERIFICATION_REQUIRED",
+    "ATK.MordellWeilGeral.mordellWeil"
+   ],
+   "falta": "recompilar ATK.MordellWeilGeral sobre o fecho atual (BSDRefinada e LigacaoBSDTestes mudaram)",
+   "criterio_reproduzivel": true,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T02",
+   "objetivo": "Rejeitar o que não vale",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "VERIFIED",
+   "evidencia": [
+    "22 recusas do kernel gravadas com erro exato em registro/KERNEL_DELTA.json"
+   ],
+   "falta": "nada",
+   "criterio_reproduzivel": true,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T03",
+   "objetivo": "Auditar o núcleo no kernel",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "VERIFICATION_REQUIRED",
+   "evidencia": [
+    "KERNEL_DELTA: {'COMPILADO': 639, 'ARQUIVO_REMOVIDO': 6}",
+    "obrigações com evidência desatualizada: ['MW']"
+   ],
+   "falta": "rodar no gate o delta atual (gate/gerar_delta.py --fecho --registro) para cobrir o que mudou depois",
+   "criterio_reproduzivel": true,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T04",
+   "objetivo": "Gerar enunciados",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T05",
+   "objetivo": "Produzir lemas",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T06",
+   "objetivo": "Criar definições",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T07",
+   "objetivo": "Transportar resultados",
+   "dependencia_matematica": "correspondência demonstrada",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T08",
+   "objetivo": "Evoluir de forma autônoma",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T09",
+   "objetivo": "Evoluir de forma autônoma com checkpoint",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T10",
+   "objetivo": "Descobrir resultado inédito",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
   {
    "id": "T11",
    "objetivo": "Demonstrar uma conjectura original",
    "dependencia_matematica": "prova completa da conjectura (um certificado Cert* de ATK.ClosedMathRotas)",
    "portao_sequencial": false,
-   "estado": "WITNESS_REQUIRED",
-   "evidencia": [],
+   "estado": "OPEN_MATH",
+   "evidencia": [
+    "linhas certificadas: nenhuma"
+   ],
+   "falta": "um certificado Cert* aceito pelo kernel",
+   "criterio_reproduzivel": true,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
   {
@@ -241,8 +363,12 @@
    "objetivo": "Fechar o FINAL_ROOT",
    "dependencia_matematica": "os sete certificados (ATK.ClosedMathRotas.alvo_de_certificados)",
    "portao_sequencial": false,
-   "estado": "WITNESS_REQUIRED",
-   "evidencia": [],
+   "estado": "OPEN_MATH",
+   "evidencia": [
+    "0/7 linhas certificadas"
+   ],
+   "falta": "os sete certificados",
+   "criterio_reproduzivel": true,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
   {
@@ -252,6 +378,8 @@
    "portao_sequencial": false,
    "estado": "WITNESS_REQUIRED",
    "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
   {
@@ -261,6 +389,8 @@
    "portao_sequencial": false,
    "estado": "WITNESS_REQUIRED",
    "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
   {
@@ -270,6 +400,8 @@
    "portao_sequencial": false,
    "estado": "WITNESS_REQUIRED",
    "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
   {
@@ -279,6 +411,8 @@
    "portao_sequencial": false,
    "estado": "WITNESS_REQUIRED",
    "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
   {
@@ -287,7 +421,11 @@
    "dependencia_matematica": "nenhuma",
    "portao_sequencial": false,
    "estado": "WITNESS_REQUIRED",
-   "evidencia": [],
+   "evidencia": [
+    "obrigações REFUTED: nenhuma"
+   ],
+   "falta": "uma refutação aceita pelo kernel ligada a uma obrigação do registro",
+   "criterio_reproduzivel": true,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
   {
@@ -297,6 +435,8 @@
    "portao_sequencial": false,
    "estado": "WITNESS_REQUIRED",
    "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
   {
@@ -305,7 +445,11 @@
    "dependencia_matematica": "nenhuma",
    "portao_sequencial": false,
    "estado": "WITNESS_REQUIRED",
-   "evidencia": [],
+   "evidencia": [
+    "obstruções exatas: lacuna equivalente ao enunciado em ['O1', 'O2', 'O4']"
+   ],
+   "falta": "superar a obstrução exige provar o próprio enunciado",
+   "criterio_reproduzivel": true,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
   {
@@ -315,6 +459,8 @@
    "portao_sequencial": false,
    "estado": "WITNESS_REQUIRED",
    "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
   {
@@ -324,6 +470,8 @@
    "portao_sequencial": false,
    "estado": "WITNESS_REQUIRED",
    "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
   {
@@ -333,6 +481,8 @@
    "portao_sequencial": false,
    "estado": "WITNESS_REQUIRED",
    "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
   {
@@ -342,6 +492,8 @@
    "portao_sequencial": false,
    "estado": "WITNESS_REQUIRED",
    "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
   {
@@ -351,6 +503,8 @@
    "portao_sequencial": false,
    "estado": "WITNESS_REQUIRED",
    "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
   {
@@ -360,6 +514,8 @@
    "portao_sequencial": false,
    "estado": "WITNESS_REQUIRED",
    "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
   {
@@ -369,6 +525,8 @@
    "portao_sequencial": false,
    "estado": "WITNESS_REQUIRED",
    "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
   {
@@ -378,6 +536,8 @@
    "portao_sequencial": false,
    "estado": "WITNESS_REQUIRED",
    "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
   {
@@ -387,6 +547,8 @@
    "portao_sequencial": false,
    "estado": "WITNESS_REQUIRED",
    "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
   {
@@ -396,6 +558,8 @@
    "portao_sequencial": false,
    "estado": "WITNESS_REQUIRED",
    "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
   {
@@ -403,8 +567,13 @@
    "objetivo": "Demonstrar evolução cumulativa",
    "dependencia_matematica": "histórico verificável de evolução",
    "portao_sequencial": false,
-   "estado": "WITNESS_REQUIRED",
-   "evidencia": [],
+   "estado": "VERIFIED",
+   "evidencia": [
+    "10 execuções do gate com commit e custo em KERNEL_DELTA.fontes.execucoes",
+    "3 resultados com fecho_sha256 (checkpoint reproduzível)"
+   ],
+   "falta": "o critério cobre o histórico verificável; autonomia integral não é medida aqui",
+   "criterio_reproduzivel": true,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   }
  ]
