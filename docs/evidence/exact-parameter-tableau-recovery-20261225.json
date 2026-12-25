@@ -1,0 +1,195 @@
+{
+  "scope": "Four exact fields filled in base consumers. Historical bounded deterministic computation tableau correctness recovered. This does not prove polynomial lower bound or P≠NP.",
+  "historical_modules": [
+    {
+      "module": "MCore.Real.P02TableauCompletenessClose",
+      "path": "branches/m-core-p-vs-np/atk_g21-final-integration-clean-20260930/lean/MCore/Real/P02TableauCompletenessClose.lean",
+      "blob": "a8367f6760bc55a18d125568198c1b000aae6c17"
+    },
+    {
+      "module": "MCore.Real.P02TableauCompletenessActive",
+      "path": "branches/m-core-p-vs-np/atk_g21-final-integration-clean-20260930/lean/MCore/Real/P02TableauCompletenessActive.lean",
+      "blob": "4ba312237b1a3b81c2e296cb1d61a42e31c1e5cb"
+    },
+    {
+      "module": "MCore.Real.P02BoundedComputationClose",
+      "path": "branches/m-core-p-vs-np/atk_g21-final-integration-clean-20260930/lean/MCore/Real/P02BoundedComputationClose.lean",
+      "blob": "0d4d134ba3cada066410711390752afe7892e6af"
+    },
+    {
+      "module": "MCore.Real.P02BoundedComputationSoundness",
+      "path": "branches/m-core-p-vs-np/atk_g21-final-integration-clean-20260930/lean/MCore/Real/P02BoundedComputationSoundness.lean",
+      "blob": "d44eb28ca0839662ab884e54f9c3d92857ad7849"
+    },
+    {
+      "module": "MCore.Real.P02BoundedComputationLogic",
+      "path": "branches/m-core-p-vs-np/atk_g21-final-integration-clean-20260930/lean/MCore/Real/P02BoundedComputationLogic.lean",
+      "blob": "7be9b013f48482e3aa61dcc645285f8ee3400986"
+    },
+    {
+      "module": "MCore.Real.P02BoundedComputationTape",
+      "path": "branches/m-core-p-vs-np/atk_g21-final-integration-clean-20260930/lean/MCore/Real/P02BoundedComputationTape.lean",
+      "blob": "c963b3b444a73edc296e2ab8d800e26a2f843b78"
+    },
+    {
+      "module": "MCore.Real.P02BoundedComputationEncoding",
+      "path": "branches/m-core-p-vs-np/atk_g21-final-integration-clean-20260930/lean/MCore/Real/P02BoundedComputationEncoding.lean",
+      "blob": "f2acd3d4a036312886311d1547ad08639a9e07a7"
+    }
+  ],
+  "source_repairs": [
+    {
+      "file": "P02RecoveredTableauKernel.lean",
+      "reason": "Replace unrelated Mathlib Kleene import with definitional expansions of SATTarget and DeclaredAccept; gap and consumer unchanged.",
+      "kleene_blob": "37dde8cbd6ae702c44418ba586a535c55225d853"
+    },
+    {
+      "file": "P02TableauCompletenessFrontier.lean",
+      "reason": "Declare classical assignment certificate noncomputable; no mathematical statement changed."
+    }
+  ],
+  "rows": [
+    {
+      "index": 1431,
+      "hypothesis": "P02BoundedComputationEncoding.BoundedExecCorrectness",
+      "consumer": "MCore.Real.P02BoundedComputationEncoding.boundedExecCorrectness_to_bits",
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/atk_p02-bounded-constructive-fix-20260923/lean/MCore/Real/P02BoundedComputationEncoding.lean",
+        "commit": "e33a886462",
+        "at_tip": true,
+        "versions": 15
+      },
+      "source_blob": "f2acd3d4a036312886311d1547ad08639a9e07a7",
+      "base_file": "lean/MCore/Real/P02TableauCompletenessClose.lean",
+      "base_blob": "626324904a5bf6a26a46f77b9365ab0b79ab7e93",
+      "proof_term": "MCore.Real.P02TableauCompletenessClose.boundedExecCorrectness_closed",
+      "verified_consumer": "MCore.Real.P02TableauCompletenessClose.boundedExecBits_correct_proved"
+    },
+    {
+      "index": 2653,
+      "hypothesis": "P01RecursiveFiniteControlFrontier.P01OperationalFrontier",
+      "consumer": "MCore.Real.P01RecursiveFiniteControlFrontier.p01_frontier_implies_target",
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/atk_meta-formalizer-v1/lean/MCore/Real/P01RecursiveFiniteControlFrontier.lean",
+        "commit": "e33a886462",
+        "at_tip": true,
+        "versions": 14
+      },
+      "source_blob": "ad9d9180f2590652e9441d7850dc84534b312df5",
+      "base_file": "lean/MCore/Real/P01RecursiveFiniteControlFrontier.lean",
+      "base_blob": "c902cff971fc7670272f0a2b21e9ecf8b2f5ab0a",
+      "proof_term": "MCore.Real.P01RecursiveFiniteControlFrontier.p01_operational_frontier_closed",
+      "verified_consumer": "MCore.Real.P01RecursiveFiniteControlFrontier.p01_frontier_consumer_closed"
+    },
+    {
+      "index": 2721,
+      "hypothesis": "P02RecoveredTableauKernel.TableauCompletenessOnlyGap",
+      "consumer": "MCore.Real.P02RecoveredTableauKernel.tableauCompletenessOnly_closes_boundedExec",
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/atk_p02-only-20261001/lean/MCore/Real/P02RecoveredTableauKernel.lean",
+        "commit": "3b2edfd74d",
+        "at_tip": true,
+        "versions": 2
+      },
+      "source_blob": "e90eb5fcefce1e86f43b5e6a510c22b4acf46d45",
+      "base_file": "lean/MCore/Real/P02RecoveredTableauKernel.lean",
+      "base_blob": "a2263349c912d07d7649be6b0d73cf657ab89166",
+      "proof_term": "MCore.Real.P02RecoveredTableauKernel.tableauCompletenessOnlyGap_closed",
+      "verified_consumer": "MCore.Real.P02RecoveredTableauKernel.tableauCompleteness_consumer_closed"
+    },
+    {
+      "index": 2774,
+      "hypothesis": "P02TableauCompletenessFrontier.ExecutionTransitionsComplete",
+      "consumer": "MCore.Real.P02TableauCompletenessFrontier.transitionsComplete_closes_boundedExec",
+      "source": {
+        "repo": "m-core-p-vs-np",
+        "path": "lean/MCore/Real/P02TableauCompletenessFrontier.lean",
+        "commit": "db3cdbc9df",
+        "at_tip": true,
+        "versions": 1
+      },
+      "source_blob": "d21ae1c8e7fac17a8aea0799531620ac8607253c",
+      "base_file": "lean/MCore/Real/P02TableauCompletenessFrontier.lean",
+      "base_blob": "066b0391c76003efed4bf11ff46ed5e40cd64cd3",
+      "proof_term": "MCore.Real.P02TableauCompletenessFrontier.executionTransitionsComplete_closed",
+      "verified_consumer": "MCore.Real.P02TableauCompletenessFrontier.transitions_consumer_closed"
+    }
+  ],
+  "files": [
+    {
+      "path": "lean/MCore/Real/P02TableauCompletenessClose.lean",
+      "sha": "626324904a5bf6a26a46f77b9365ab0b79ab7e93",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/P02TableauCompletenessActive.lean",
+      "sha": "4ba312237b1a3b81c2e296cb1d61a42e31c1e5cb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/P02BoundedComputationClose.lean",
+      "sha": "0d4d134ba3cada066410711390752afe7892e6af",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/P02BoundedComputationSoundness.lean",
+      "sha": "d44eb28ca0839662ab884e54f9c3d92857ad7849",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/P02BoundedComputationLogic.lean",
+      "sha": "7be9b013f48482e3aa61dcc645285f8ee3400986",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/P02BoundedComputationTape.lean",
+      "sha": "c963b3b444a73edc296e2ab8d800e26a2f843b78",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/P02BoundedComputationEncoding.lean",
+      "sha": "f2acd3d4a036312886311d1547ad08639a9e07a7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/P02RecoveredTableauKernel.lean",
+      "sha": "a2263349c912d07d7649be6b0d73cf657ab89166",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/P02TableauCompletenessFrontier.lean",
+      "sha": "066b0391c76003efed4bf11ff46ed5e40cd64cd3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/P01RecursiveFiniteControlFrontier.lean",
+      "sha": "c902cff971fc7670272f0a2b21e9ecf8b2f5ab0a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/FinalFail/RecoveredClosedFragments.lean",
+      "sha": "c608978496fe3a63eaff1a7a3f82374d96435772",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "validation": {
+    "lean": "4.19.0",
+    "chain_compiled": 7,
+    "root": "exit0",
+    "logs": "lean/MCore/Real/P02BoundedComputationClose.lean:47:4: warning: try 'simp' instead of 'simpa'\nnote: this linter can be disabled with `set_option linter.unnecessarySimpa false`\nlean/MCore/Real/P02BoundedComputationClose.lean:129:5: warning: unused variable `hr`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nlean/MCore/Real/P02BoundedComputationClose.lean:166:30: warning: try 'simp' instead of 'simpa'\nnote: this linter can be disabled with `set_option linter.unnecessarySimpa false`\nlean/MCore/Real/P02BoundedComputationClose.lean:167:30: warning: try 'simp' instead of 'simpa'\nnote: this linter can be disabled with `set_option linter.unnecessarySimpa false`\nlean/MCore/Real/P02BoundedComputationClose.lean:161:5: warning: unused variable `hs₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nlean/MCore/Real/P02BoundedComputationClose.lean:201:5: warning: unused variable `hs₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nlean/MCore/Real/P02BoundedComputationClose.lean:219:5: warning: unused variable `hs₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nlean/MCore/Real/P02BoundedComputationClose.lean:257:5: warning: unused variable `hs₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nlean/MCore/Real/P02BoundedComputationClose.lean:1328:8: warning: try 'simp' instead of 'simpa'\nnote: this linter can be disabled with `set_option linter.unnecessarySimpa false`\nlean/MCore/Real/P02BoundedComputationClose.lean:1379:8: warning: try 'simp' instead of 'simpa'\nnote: this linter can be disabled with `set_option linter.unnecessarySimpa false`\nlean/MCore/Real/P02BoundedComputationClose.lean:1224:5: warning: unused variable `hs`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nlean/MCore/Real/P02BoundedComputationClose.lean:1501:8: warning: try 'simp' instead of 'simpa'\nnote: this linter can be disabled with `set_option linter.unnecessarySimpa false`\nlean/MCore/Real/P02BoundedComputationClose.lean:1564:8: warning: try 'simp' instead of 'simpa'\nnote: this linter can be disabled with `set_option linter.unnecessarySimpa false`\nlean/MCore/Real/P02BoundedComputationClose.lean:1407:5: warning: unused variable `hs`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nlean/MCore/Real/P02BoundedComputationClose.lean:1602:8: warning: try 'simp' instead of 'simpa'\nnote: this linter can be disabled with `set_option linter.unnecessarySimpa false`\n'MCore.Real.P02BoundedComputationClose.executionAssignment_stateVar' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P02BoundedComputationClose.executionAssignment_snapshot_matches' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P02BoundedComputationClose.executionAssignment_initialCNF' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P02BoundedComputationClose.executionAssignment_finalAcceptanceCNF' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P02BoundedComputationClose.executionAssignment_headVar' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P02BoundedComputationClose.executionAssignment_leftVar' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P02BoundedComputationClose.executionAssignment_rightVar' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P02BoundedComputationClose.stateVar_ne_headVar_valid' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.stateVar_ne_leftVar_valid' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.stateVar_ne_rightVar_valid' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.headVar_ne_leftVar_valid' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.headVar_ne_rightVar_valid' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.leftVar_ne_rightVar_valid' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.tableauSlot_injective_valid' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.stateVar_injective_valid' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.headVar_injective_valid' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.leftVar_injective_valid' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.rightVar_injective_valid' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.stateVar_lt_headBase_valid' depends on axioms: [propext]\n'MCore.Real.P02BoundedComputationClose.headVar_lt_leftBase_valid' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.leftVar_lt_rightBase_valid' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.transitionCaseCNF_mem_transitionsCNF' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.active_transition_case_true' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.stay_case_preserves_snapshot' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.halting_case_preserves_snapshot' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.left_case_preserves_snapshot' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.right_case_preserves_snapshot' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.transitionSoundnessCertificate' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.snapshots_all' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.tableau_sound' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationClose.tableau_complete' depends on axioms: [propext]\n'MCore.Real.P02BoundedComputationClose.certificates_close_boundedExecCorrectness' depends on axioms: [propext,\n Quot.sound]\nlean/MCore/Real/P02BoundedComputationEncoding.lean:169:37: warning: unused variable `x`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nlean/MCore/Real/P02BoundedComputationEncoding.lean:176:28: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nlean/MCore/Real/P02BoundedComputationEncoding.lean:362:5: warning: unused variable `hhalt`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'MCore.Real.P02BoundedComputationEncoding.literalCircuit_isClause' depends on axioms: [propext]\n'MCore.Real.P02BoundedComputationEncoding.clauseCircuit_isClause' depends on axioms: [propext]\n'MCore.Real.P02BoundedComputationEncoding.cnfCircuit_isCNF' depends on axioms: [propext]\n'MCore.Real.P02BoundedComputationEncoding.satLanguage_cnfCircuit_iff' depends on axioms: [propext]\n'MCore.Real.P02BoundedComputationEncoding.boundedExecCircuit_isCNF' depends on axioms: [propext]\n'MCore.Real.P02BoundedComputationEncoding.boundedExecBits_valid' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationEncoding.boundedExecBits_sat_iff_circuit_sat' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationEncoding.boundedExecCorrectness_to_bits' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationLogic.evalCNF_member_true' does not depend on any axioms\n'MCore.Real.P02BoundedComputationLogic.evalClause_append' depends on axioms: [propext]\n'MCore.Real.P02BoundedComputationLogic.eval_litFor_true_iff' depends on axioms: [propext]\n'MCore.Real.P02BoundedComputationLogic.setStateClauses_forces' depends on axioms: [propext]\n'MCore.Real.P02BoundedComputationLogic.setSymbolClauses_forces' depends on axioms: [propext]\n'MCore.Real.P02BoundedComputationLogic.copySymbolClauses_forces' depends on axioms: [propext]\n'MCore.Real.P02BoundedComputationSoundness.snapshot_transition_guard_false' depends on axioms: [propext]\n'MCore.Real.P02BoundedComputationSoundness.acceptingStateList_false_of_nonaccepting_snapshot' depends on axioms: [propext,\n Quot.sound]\n'MCore.Real.P02BoundedComputationSoundness.acceptingStateLits_false_of_nonaccepting_snapshot' depends on axioms: [propext,\n Quot.sound]\n'MCore.Real.P02BoundedComputationSoundness.finalAcceptanceCNF_sound_of_snapshot' depends on axioms: [propext,\n Quot.sound]\n'MCore.Real.P02BoundedComputationSoundness.boundedExecTableau_final_acceptance_sound' depends on axioms: [propext,\n Quot.sound]\n'MCore.Real.P02BoundedComputationSoundness.snapshot_state_true' depends on axioms: [propext]\n'MCore.Real.P02BoundedComputationSoundness.snapshot_head_true' depends on axioms: [propext]\n'MCore.Real.P02BoundedComputationSoundness.boundedExecTableau_initial_sound' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationSoundness.initialCNF_sound' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationTape.move_left_left_getD' depends on axioms: [propext]\n'MCore.Real.P02BoundedComputationTape.move_right_right_getD' depends on axioms: [propext]\n'MCore.Real.P02BoundedComputationTape.run_tape_length_le' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationTape.canonical_run_left_radius_blank' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02BoundedComputationTape.canonical_run_right_radius_blank' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02TableauCompletenessActive.inactive_guard_true' depends on axioms: [propext]\n'MCore.Real.P02TableauCompletenessActive.inactive_transitionCase_true' depends on axioms: [propext, Quot.sound]\nlean/MCore/Real/P02TableauCompletenessClose.lean:237:5: warning: unused variable `hslt`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nlean/MCore/Real/P02TableauCompletenessClose.lean:382:5: warning: unused variable `hslt`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nlean/MCore/Real/P02TableauCompletenessClose.lean:543:6: warning: try 'simp' instead of 'simpa'\nnote: this linter can be disabled with `set_option linter.unnecessarySimpa false`\n'MCore.Real.P02TableauCompletenessClose.copySymbolClauses_satisfied_of_assignment_eq' depends on axioms: [propext,\n Quot.sound]\n'MCore.Real.P02TableauCompletenessClose.active_halting_case_true' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02TableauCompletenessClose.active_stay_case_true' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02TableauCompletenessClose.active_left_case_true' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02TableauCompletenessClose.active_right_case_true' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02TableauCompletenessClose.executionAssignment_transitionsCNF' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P02TableauCompletenessClose.tableauCompletenessCertificate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P02TableauCompletenessClose.boundedExecCorrectness_closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P02RecoveredTableauKernel.tableauCompletenessOnlyGap_closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P02RecoveredTableauKernel.tableauCompleteness_consumer_closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nlean/MCore/Real/P02TableauCompletenessClose.lean:237:5: warning: unused variable `hslt`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nlean/MCore/Real/P02TableauCompletenessClose.lean:382:5: warning: unused variable `hslt`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nlean/MCore/Real/P02TableauCompletenessClose.lean:543:6: warning: try 'simp' instead of 'simpa'\nnote: this linter can be disabled with `set_option linter.unnecessarySimpa false`\n'MCore.Real.P02TableauCompletenessClose.copySymbolClauses_satisfied_of_assignment_eq' depends on axioms: [propext,\n Quot.sound]\n'MCore.Real.P02TableauCompletenessClose.active_halting_case_true' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02TableauCompletenessClose.active_stay_case_true' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02TableauCompletenessClose.active_left_case_true' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02TableauCompletenessClose.active_right_case_true' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P02TableauCompletenessClose.executionAssignment_transitionsCNF' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P02TableauCompletenessClose.tableauCompletenessCertificate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P02TableauCompletenessClose.boundedExecCorrectness_closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P02TableauCompletenessClose.boundedExecBits_correct_proved' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P02TableauCompletenessFrontier.executionTransitionsComplete_closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P02TableauCompletenessFrontier.transitions_consumer_closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P01RecursiveFiniteControlFrontier.frame_machine_has_canonical_machine_type' depends on axioms: [propext]\n'MCore.Real.P01RecursiveFiniteControlFrontier.frame_protocol_source_closed' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01RecursiveFiniteControlFrontier.recursive_parser_implies_legacy_parser' does not depend on any axioms\n'MCore.Real.P01RecursiveFiniteControlFrontier.p01_promotion_requires_canonical_closure' depends on axioms: [propext,\n Quot.sound]\n'MCore.Real.P01RecursiveFiniteControlFrontier.p01_frontier_implies_target' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01RecursiveFiniteControlFrontier.exact_parser_closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P01RecursiveFiniteControlFrontier.legacy_parser_closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P01RecursiveFiniteControlFrontier.p01_target_closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P01RecursiveFiniteControlFrontier.p01_consumer_closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P01RecursiveFiniteControlFrontier.p01_operational_frontier_closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P01RecursiveFiniteControlFrontier.p01_frontier_consumer_closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.FinalFail.RecoveredClosedFragments.physical_read_witness_correct' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.physical_source_end_preserved' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.integrated_phase_bridge' depends on axioms: [propext, Quot.sound]\n'MCore.FinalFail.RecoveredClosedFragments.witness_guess_phase_polynomial' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.verifier_correct' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.decode_verify_iff_satBits' depends on axioms: [propext, Quot.sound]\n'MCore.FinalFail.RecoveredClosedFragments.no_semanticMismatch_iff_match' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.FinalFail.RecoveredClosedFragments.declaredSATCorrect_iff_no_semanticMismatch' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+  }
+}

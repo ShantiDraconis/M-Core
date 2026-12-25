@@ -1,3 +1,4 @@
+import MCore.Real.P02TableauCompletenessFrontier
 import MCore.Real.P01ReusedWitnessParameters
 import MCore.Real.P01RecoveredTerminalParameters
 import MCore.Real.P01LegacyParameterDischarge

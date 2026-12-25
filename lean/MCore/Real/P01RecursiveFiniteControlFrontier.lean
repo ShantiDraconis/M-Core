@@ -116,3 +116,12 @@ theorem p01_consumer_closed : CanonicalSATNTMAttack.CanonicalSATMachineClosure :
 #print axioms p01_consumer_closed
 
 end MCore.Real.P01RecursiveFiniteControlFrontier
+
+namespace MCore.Real.P01RecursiveFiniteControlFrontier
+theorem p01_operational_frontier_closed : P01OperationalFrontier :=
+  ⟨exact_parser_closed, p01_target_closed⟩
+theorem p01_frontier_consumer_closed : CanonicalSATNTMAttack.CanonicalSATMachineClosure :=
+  p01_frontier_implies_target p01_operational_frontier_closed
+#print axioms p01_operational_frontier_closed
+#print axioms p01_frontier_consumer_closed
+end MCore.Real.P01RecursiveFiniteControlFrontier
