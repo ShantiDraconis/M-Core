@@ -24,12 +24,15 @@ Só as lacunas e onde cada uma aparece. Nenhum código, lema ou prova externa en
 - **Rota externa:** `grh/src/Lib/Analytic/Landau.lean`, `IsPolar.landau` (72fead1, 2026-11-25).
 - **Nível:** coincidência de método. **Obrigação própria:** PROOF_REQUIRED.
 - **coincidência de método:** ShantiDraconis/M-Core `atk-kernel/ATK/ZeroClasses/Unilateral.lean`, `landau`: f ≥ 0 em (1, ∞) e ∫ x^(−s−1) f(x) dx = Φ(s) holomorfa em |s − c| < r ⇒ a integral converge em (c − r, c] e vale Φ(σ). Commit b7f16721 (2026-10-27T11:47:02Z); PR #160 criado 2026-10-27T11:47:06Z.
+- **só de nome:** ShantiDraconis/M-Core `atk-kernel/ATK/ZeroClasses/Landau.lean`, `lema de Landau local (rodada 36)`: ‖f′/f(z₀) − Σ_{ρ∈S} m_ρ/(z₀ − ρ)‖ ≤ 16(log M + 1)/R para f analítica no disco. Commit 6eb752bd (2026-10-25T01:10:36Z); PR #109 criado 2026-10-25T01:10:49Z.
 - **Falta para a identidade:** versão com continuação meromorfa e polos simples de resíduo ≥ 0; teorema Lean que mostre que a sua é caso particular
 
 ### LX-GRH-03: Critério unilateral: uma cota de um lado só para uma soma de primos com pesos exclui zeros à direita do expoente
 
 - **Rota externa:** `grh/src/New/Reduction/Zeros/Criterion.lean`, `New.LFunction_ne_zero_of_primeRemainder_le` (72fead1, 2026-11-25).
 - **Nível:** resultado parcial. **Obrigação própria:** PROOF_REQUIRED.
+- **coincidência de método:** ShantiDraconis/millennium-riemann-classical `(commit d3dc123, documentação)`, `—`: peso Λ(n)/n para amostrar funções na escala logarítmica. Commit d3dc1234 (2025-12-12T22:26:55Z); commit registrado como copilot-swe-agent[bot].
+- **coincidência de método:** ShantiDraconis/M-Core `atk-kernel/ATK/ZeroClasses/ExplicitaLimite.lean`, `formula_explicita`: Σ_{|γ| ≤ T_k} m_ρ x^ρ/ρ → x − ψ(N) − log 2π − ½ log(1 − x^(−2)), sem hipóteses. Commit e46f9417 (2026-10-27T12:00:42Z); PR #144 criado 2026-10-27T08:00:31Z.
 - **coincidência de método:** ShantiDraconis/M-Core `atk-kernel/ATK/ZeroClasses/ChebyshevSuave.lean`, `Ssm, Ssm_eq_integral`: S(x) = Σ_{n ≤ x} Λ(n)(1 − n/x), com inversão de Mellin. Commit c8f12c7 (2026-10-27T03:31:04Z); PR #126 criado 2026-10-27T03:31:07Z.
 - **resultado parcial:** ShantiDraconis/M-Core `atk-kernel/ATK/ZeroClasses/VonKoch.lean`, `RH_of_psi`: |ψ(N) − N| ≪ N^θ ⇒ ζ ≠ 0 em Re s > θ. Commit f1d516f7 (2026-10-27T03:56:12Z); PR #128 criado 2026-10-27T03:56:29Z.
 - **resultado parcial:** ShantiDraconis/M-Core `atk-kernel/ATK/ZeroClasses/Unilateral.lean`, `semZeros_of_psi_le, rh_iff_psi_le`: ψ(N) − N ≤ A(N + 1)^θ + K ⇒ ζ(s) ≠ 0 em Re s > θ; RH ↔ ∀ ε > 0, ψ(N) − N ≤ A(N + 1)^(1/2 + ε) + K. Commit b7f16721 (2026-10-27T11:47:02Z); PR #160 criado 2026-10-27T11:47:06Z.
@@ -79,6 +82,14 @@ Só as lacunas e onde cada uma aparece. Nenhum código, lema ou prova externa en
 - **Rota externa:** `grh/src/New/Determinant/Twist/LongForms.lean`, `New.Data.integral_forms_long` (72fead1, 2026-11-25).
 - **Nível:** sem peça. **Obrigação própria:** PARAMETER_UNRESOLVED.
 - **Falta para a identidade:** não há peça sua; precisa de enunciado e prova do zero
+
+## Onde procurei
+
+- git log --all -G em 24 repositórios clonados com todos os refs (12 públicos e 12 privados ligados a RH) e nos 614 branches do M-Core, em *.lean, *.md, *.tex, *.py, inclusive arquivos apagados.
+- **Repositórios:** M-Core (614 branches), m-core-riemann, clay-riemann-proof, clay-riemann-statement, atk-riemann-public, atk-math-core-public, -m-core-mathematical-core, mvei-formal-public, lean-uniform-bounds, lean-refinement-bridge, atk-certified-priority-record, Elyon-Public-Proof, millennium-attack, M-private, Riemann-energy-proofline, millennium-riemann-I, millennium-riemann-classical, emergent-identity-rh, Riemann-multistate-program, Riemann-unity-zero, riemann-indeterminacy, zeta-i-formal.lean, lc-rh-coercivity, open-math-scoped-final, critical-bridge-formalization-private.
+- **LX-GRH-05 a 10:** só de nome: as ocorrências mais antigas são citações (Bombieri 2000, Bombieri–Lagarias, 'símbolos de Landau', 'segundo momento' de ζ, 'Bost' só em notas de comparação). Nenhum determinante, levantamento theta, série de Poincaré, dado admissível ou desigualdade de tamanho contra divisibilidade.
+- **Não lidos:** Figshare 10.6084/m9.figshare.33990856 (o acesso a api.figshare.com está bloqueado nesta sessão); os demais ~180 repositórios ShantiDraconis sem RH no nome (cobertos só pela busca de código no branch padrão).
+- **Registros anteriores ligados:** atk-riemann-public d581d16 e c9eeb65 (21/11/2026); atk-riemann-public 2026-11-22-priority-evidence-comparison; M-Core 3500c69f docs/FINAL_ROOT_PROVENANCE_025.md (15/12/2026).
 
 
 Datas do M-Core são as do commit que criou o arquivo, ancestral do main. A data de push no GitHub não foi conferida.

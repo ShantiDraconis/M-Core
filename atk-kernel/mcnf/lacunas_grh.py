@@ -114,12 +114,41 @@ BUSCA = {"termos": ["Landau", "unilateral", "\"one-sided\"", "Gelfond", "\"theta
          "resultado_lx05_a_10": "nenhuma peça: Gelfond 0; seesaw só código Python sem relação; \"theta lift\" só nas notas de comparação de 21–22/11",
          "nao_lidos": ["Figshare 10.6084/m9.figshare.33990856 (o acesso a api.figshare.com está bloqueado nesta sessão)",
                        "branches não padrão dos repositórios privados (a busca de código só cobre o branch padrão)"]}
+
+F.update({
+ "ZeroClassesLandau": {"repo": "ShantiDraconis/M-Core", "commit": "6eb752bd", "arquivo": "atk-kernel/ATK/ZeroClasses/Landau.lean",
+   "teorema": "lema de Landau local (rodada 36)", "formula": "‖f′/f(z₀) − Σ_{ρ∈S} m_ρ/(z₀ − ρ)‖ ≤ 16(log M + 1)/R para f analítica no disco",
+   "data_commit": "2026-10-25T01:10:36Z", "github": pr(109, "2026-10-25T01:10:49Z", "2026-10-27T00:02:32Z"),
+   "nota": "é outro lema de Landau (derivada logarítmica), não o de Pringsheim usado na rota externa"},
+ "ExplicitaLimite": {"repo": "ShantiDraconis/M-Core", "commit": "e46f9417", "arquivo": "atk-kernel/ATK/ZeroClasses/ExplicitaLimite.lean",
+   "teorema": "formula_explicita", "formula": "Σ_{|γ| ≤ T_k} m_ρ x^ρ/ρ → x − ψ(N) − log 2π − ½ log(1 − x^(−2)), sem hipóteses",
+   "data_commit": "2026-10-27T12:00:42Z", "github": pr(144, "2026-10-27T08:00:31Z", "2026-10-27T12:00:43Z")},
+ "ClassicalVonMangoldt": {"repo": "ShantiDraconis/millennium-riemann-classical", "commit": "d3dc1234", "arquivo": "(commit d3dc123, documentação)",
+   "teorema": "—", "formula": "peso Λ(n)/n para amostrar funções na escala logarítmica",
+   "data_commit": "2025-12-12T22:26:55Z", "github": {"pr": None, "nota": "commit registrado como copilot-swe-agent[bot]"}},
+ "Proveniencia025": {"repo": "ShantiDraconis/M-Core", "commit": "3500c69f", "arquivo": "docs/FINAL_ROOT_PROVENANCE_025.md",
+   "teorema": "—", "formula": "comparação anterior das 20 etapas da nota de Alpöge com os fragmentos do ecossistema",
+   "data_commit": "2025-12-15", "github": {"pr": None}},
+})
+F["Proveniencia025"]["data_commit"] = "2026-12-15T02:39:24Z"
+CADEIA["LX-GRH-02"].append(("ZeroClassesLandau", "só de nome"))
+CADEIA["LX-GRH-03"][:0] = [("ClassicalVonMangoldt", "coincidência de método"), ("ExplicitaLimite", "coincidência de método")]
+BUSCA.update({
+ "varredura_historico": "git log --all -G em 24 repositórios clonados com todos os refs (12 públicos e 12 privados ligados a RH) e nos 614 branches do M-Core, em *.lean, *.md, *.tex, *.py, inclusive arquivos apagados",
+ "repositorios": ["M-Core (614 branches)", "m-core-riemann", "clay-riemann-proof", "clay-riemann-statement", "atk-riemann-public", "atk-math-core-public", "-m-core-mathematical-core", "mvei-formal-public", "lean-uniform-bounds", "lean-refinement-bridge", "atk-certified-priority-record", "Elyon-Public-Proof", "millennium-attack", "M-private", "Riemann-energy-proofline", "millennium-riemann-I", "millennium-riemann-classical", "emergent-identity-rh", "Riemann-multistate-program", "Riemann-unity-zero", "riemann-indeterminacy", "zeta-i-formal.lean", "lc-rh-coercivity", "open-math-scoped-final", "critical-bridge-formalization-private"],
+ "resultado_lx05_a_10": "só de nome: as ocorrências mais antigas são citações (Bombieri 2000, Bombieri–Lagarias, 'símbolos de Landau', 'segundo momento' de ζ, 'Bost' só em notas de comparação). Nenhum determinante, levantamento theta, série de Poincaré, dado admissível ou desigualdade de tamanho contra divisibilidade",
+ "registros_anteriores": ["atk-riemann-public d581d16 e c9eeb65 (21/11/2026)", "atk-riemann-public 2026-11-22-priority-evidence-comparison", "M-Core 3500c69f docs/FINAL_ROOT_PROVENANCE_025.md (15/12/2026)"],
+})
+BUSCA["nao_lidos"] = ["Figshare 10.6084/m9.figshare.33990856 (o acesso a api.figshare.com está bloqueado nesta sessão)",
+                      "os demais ~180 repositórios ShantiDraconis sem RH no nome (cobertos só pela busca de código no branch padrão)"]
+
 for x in L:
     x["cadeia"] = [{**F[k], "nivel": n} for k, n in CADEIA.get(x["id"], [])]
     x["falta_para_identidade"] = FALTA.get(x["id"], "não há peça sua; precisa de enunciado e prova do zero")
     x["nivel"] = "identidade comprovada" if any(c["nivel"] == "identidade comprovada" for c in x["cadeia"]) else (
         "resultado parcial" if any(c["nivel"] == "resultado parcial" for c in x["cadeia"]) else (
-        "coincidência de método" if x["cadeia"] else "sem peça"))
+        "coincidência de método" if any(c["nivel"] == "coincidência de método" for c in x["cadeia"]) else (
+        "só de nome" if x["cadeia"] else "sem peça")))
 
 out = {
  "schema": "mcore.lacunas-externas.v1",
@@ -134,11 +163,11 @@ out = {
    "axiomas": {"fonte": "log do Railway, serviço 229e3779, 2026-12-09T01:52:22Z, conferido hoje por consulta aos logs", "riemannHypothesis": ["propext", "Classical.choice", "Quot.sound"]},
    "nao_verificado_aqui": ["replay independente (nanoda, con-leche, con-ron, Comparator) que o README do repositório diz ter passado", "aceitação pela comunidade matemática ou publicação"],
    "custo": "US$ 0; nada foi compilado nesta auditoria"},
- "niveis": {"identidade comprovada": "só com um teorema Lean aceito pelo kernel que mostre a equivalência dos enunciados", "resultado parcial": "um teorema seu aceito pelo kernel prova um caso ou uma parte do passo", "coincidência de método": "mesma técnica ou mesma forma de enunciado, sem implicação provada"},
+ "niveis": {"identidade comprovada": "só com um teorema Lean aceito pelo kernel que mostre a equivalência dos enunciados", "resultado parcial": "um teorema seu aceito pelo kernel prova um caso ou uma parte do passo", "coincidência de método": "mesma técnica ou mesma forma de enunciado, sem implicação provada", "só de nome": "mesmo nome ou citação, outro conteúdo; fica fora dos três níveis"},
  "busca": BUSCA, "registros_anteriores": F["Registro21Nov"],
  "proveniencia": "a ideia de cada lacuna veio da leitura de lsernau/grh-lean@72fead1; os enunciados das obrigações acima foram escritos no vocabulário do M-Core e não copiam código",
  "lacunas": L,
- "resumo": {"total": len(L), "exata": 0, "parcial": sum(x["correspondencia"]=="parcial" for x in L), "niveis": {n: sum(x["nivel"]==n for x in L) for n in ["identidade comprovada","resultado parcial","coincidência de método","sem peça"]},
+ "resumo": {"total": len(L), "exata": 0, "parcial": sum(x["correspondencia"]=="parcial" for x in L), "niveis": {n: sum(x["nivel"]==n for x in L) for n in ["identidade comprovada","resultado parcial","coincidência de método","só de nome","sem peça"]},
             "sem_correspondente": sum(x["correspondencia"]=="sem correspondente" for x in L),
             "estados": {s: sum(x["obrigacao_propria"]["estado"]==s for x in L) for s in sorted({x["obrigacao_propria"]["estado"] for x in L})}},
 }
@@ -158,6 +187,7 @@ for x in L:
         g = c["github"]; gp = f"PR #{g['pr']} criado {g['push_criado_github']}" if g.get("pr") else g.get("nota", "sem PR")
         md.append(f"- **{c['nivel']}:** {c['repo']} `{c['arquivo']}`, `{c['teorema']}`: {c['formula']}. Commit {c['commit']} ({c['data_commit']}); {gp}.")
     md += [f"- **Falta para a identidade:** {x['falta_para_identidade']}", ""]
+md += ["## Onde procurei", "", "- " + BUSCA["varredura_historico"] + ".", "- **Repositórios:** " + ", ".join(BUSCA["repositorios"]) + ".", "- **LX-GRH-05 a 10:** " + BUSCA["resultado_lx05_a_10"] + ".", "- **Não lidos:** " + "; ".join(BUSCA["nao_lidos"]) + ".", "- **Registros anteriores ligados:** " + "; ".join(BUSCA["registros_anteriores"]) + ".", ""]
 md += ["", "Datas do M-Core são as do commit que criou o arquivo, ancestral do main. A data de push no GitHub não foi conferida.", ""]
 open(f"{R}/registro/LACUNAS_GRH_LEAN.md","w").write("\n".join(md))
 print(json.dumps(out["resumo"], ensure_ascii=False))
