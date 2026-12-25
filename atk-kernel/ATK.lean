@@ -435,3 +435,4 @@ import ATK.ZeroClasses.BDPisoExato
 import ATK.ZeroClasses.BDMonoide
 import ATK.AdaptiveCore
 import ATK.AdaptiveRoutes
+import ATK.DescargaCondicionais
