@@ -1,3 +1,4 @@
+import ATK.MordellWeilGeral
 import ATK.LigacaoBSD
 
 /-!
@@ -70,6 +71,12 @@ theorem clay_nao_implica_full : BSDClay modeloSoPosto ∧ ¬ BSDFull modeloSoPos
 theorem refinada_nao_implica_clay : BSDRefinada modeloSoRefinada ∧ ¬ BSDClay modeloSoRefinada :=
   ⟨fun _ => trivial, fun h => Nat.one_ne_zero (h ())⟩
 
+/-- Rank gate with the exact Mordell–Weil proof supplied. -/
+theorem clay_fiel_proved (hMod : ATK.LigacaoBSD.Modularidade)
+    (r : ATK.LigacaoBSD.CurvaQ → Prop) :
+    BSDClay (ATK.LigacaoBSD.modeloPosto r) ↔ ATK.LigacaoBSD.ClayBSD :=
+  clay_fiel hMod ATK.MordellWeilGeral.mordellWeil r
+
 end ATK.BSDPortoes
 
 #print axioms ATK.BSDPortoes.full_iff
@@ -81,3 +88,5 @@ end ATK.BSDPortoes
 #print axioms ATK.BSDPortoes.clay_fiel
 #print axioms ATK.BSDPortoes.clay_nao_implica_full
 #print axioms ATK.BSDPortoes.refinada_nao_implica_clay
+
+#print axioms ATK.BSDPortoes.clay_fiel_proved
