@@ -133,7 +133,6 @@
    "L3",
    "L4",
    "L5",
-   "MW",
    "Mod",
    "O1",
    "O1m",
@@ -166,7 +165,6 @@
    "L3",
    "L4",
    "L5",
-   "MW",
    "Mod",
    "O1",
    "O1m",
@@ -595,8 +593,7 @@
     "O6",
     "O7",
     "L4",
-    "Mod",
-    "MW"
+    "Mod"
    ],
    "composicao": {
     "fecha_sem_prova_externa": false,
@@ -750,7 +747,7 @@
   {
    "campo": "mordellWeil",
    "obrigacao": "MW",
-   "estado": "VERIFICATION_REQUIRED"
+   "estado": "VERIFIED"
   },
   {
    "campo": "bsdB6",
@@ -3325,15 +3322,15 @@
    "papel": "ponte",
    "enunciado_lean": "ATK.LigacaoBSD.MordellWeil",
    "referencia": "Mordell 1922; Weil 1929 (publicado)",
-   "estado": "VERIFICATION_REQUIRED",
+   "estado": "VERIFIED",
    "vetor": {
-    "verdadeiro": 50,
+    "verdadeiro": 100,
     "falso": 0,
     "coexistente": 0,
-    "nada": 50
+    "nada": 0
    },
    "estado_declarado_original": "PROVADA_NO_KERNEL",
-   "verificado_pelo_kernel": false,
+   "verificado_pelo_kernel": true,
    "evidencia_kernel": [
     {
      "teorema": "ATK.MordellWeilGeral.mordellWeil",
@@ -3376,6 +3373,27 @@
      "fonte_inalterada": false,
      "commit_compilado": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
      "registro": "registro/KERNEL_DELTA.json"
+    },
+    {
+     "teorema": "ATK.MordellWeilGeral.mordellWeil",
+     "tipo": "ATK.LigacaoBSD.MordellWeil",
+     "designado": true,
+     "resultado_kernel": "OK",
+     "axiomas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axiomas_padrao": true,
+     "arquivo": "ATK/MordellWeilGeral.lean",
+     "sha256_auditado": "17245475eb7d8b8e577b8509915a23d74027ac9c7aeaed4cfe6297a903d7c2b9",
+     "sha256_atual": "17245475eb7d8b8e577b8509915a23d74027ac9c7aeaed4cfe6297a903d7c2b9",
+     "fecho_alterado_ou_nao_auditado": [],
+     "fonte_inalterada": true,
+     "commit_compilado": "3abd26bc1bfc4af77fd9657f033ddaab71c3dad9",
+     "commit_reconciliado": "df2898bb3596f266a4c1cdb147a4ac5775991e2f",
+     "registro": "registro/CERTIFICADOS_TESTES_DELTA_20261225.json",
+     "escopo": "núcleo ATK congelado conferido por identidade de árvore Git; sem nova compilação"
     }
    ],
    "classificacao_FINAL_ROOT": {
@@ -3383,7 +3401,7 @@
     "estado_classe": "CLOSED_MATH",
     "estado_kernel": "PROVADA: ATK.MordellWeilGeral.mordellWeil"
    },
-   "CertValid": false,
+   "CertValid": true,
    "falta_parametrizada": {
     "C_contexto": {
      "linha": "BSD",
@@ -3410,7 +3428,7 @@
     "V_certificado_exigido": "teorema sem hipóteses `ATK.LigacaoBSD.MordellWeil` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
     "O_objeto": "ATK.LigacaoBSD.MordellWeil",
     "E_evidencias": {
-     "kernel": 2,
+     "kernel": 3,
      "pecas_estabelecidas_por_composicao": 0,
      "pecas_externas": 0
     }
@@ -3422,6 +3440,13 @@
      "fonte": "atk-kernel/scripts/obligations.json",
      "estado_declarado": "PROVADA_NO_KERNEL",
      "data_snapshot": "2026-10-13"
+    },
+    {
+     "fonte": "registro/CERTIFICADOS_TESTES_DELTA_20261225.json",
+     "estado_anterior": "VERIFICATION_REQUIRED",
+     "estado_novo": "VERIFIED",
+     "data_snapshot": "2026-12-25",
+     "commit_compilado": "3abd26bc1bfc4af77fd9657f033ddaab71c3dad9"
     }
    ]
   }
@@ -4036,15 +4061,15 @@
   "linhas": 7,
   "obrigacoes": 26,
   "por_estado": {
-   "OPEN_MATH": 9,
+   "VERIFIED_EXTERNAL": 1,
+   "VERIFICATION_REQUIRED": 0,
+   "REFUTED": 0,
+   "CLOSED_MATH": 0,
+   "PROOF_REQUIRED": 7,
    "PARAMETER_UNRESOLVED": 2,
    "WITNESS_REQUIRED": 0,
-   "PROOF_REQUIRED": 7,
-   "VERIFICATION_REQUIRED": 1,
-   "REFUTED": 0,
-   "VERIFIED": 6,
-   "CLOSED_MATH": 0,
-   "VERIFIED_EXTERNAL": 1
+   "VERIFIED": 7,
+   "OPEN_MATH": 9
   },
   "False_estabelecido_pela_composicao": false
  },
@@ -8168,5 +8193,11 @@
   "livre_mb": 668,
   "total_mb": 946,
   "uso_pct": 29
+ },
+ "reconciliacao_kernel_20261225": {
+  "registro": "registro/CERTIFICADOS_TESTES_DELTA_20261225.json",
+  "audited_sha": "3abd26bc1bfc4af77fd9657f033ddaab71c3dad9",
+  "restored_sha": "df2898bb3596f266a4c1cdb147a4ac5775991e2f",
+  "scope": "MW validado; 0/7 terminais; índices históricos _ciclo preservados."
  }
 }

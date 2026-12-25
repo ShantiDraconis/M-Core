@@ -232,14 +232,19 @@
    "objetivo": "Recuperar e revalidar um resultado (Mordell–Weil)",
    "dependencia_matematica": "nenhuma",
    "portao_sequencial": false,
-   "estado": "VERIFICATION_REQUIRED",
+   "estado": "VERIFIED",
    "evidencia": [
-    "obrigação MW: VERIFICATION_REQUIRED",
-    "ATK.MordellWeilGeral.mordellWeil"
+    "ATK.MordellWeilGeral.mordellWeil : ATK.LigacaoBSD.MordellWeil",
+    "certificado registro/CERTIFICADOS_TESTES_DELTA_20261225.json",
+    "SHA auditado 3abd26bc1bfc4af77fd9657f033ddaab71c3dad9",
+    "Published Mordell–Weil theorem recovered; not BSD rank equality."
    ],
-   "falta": "recompilar ATK.MordellWeilGeral sobre o fecho atual (BSDRefinada e LigacaoBSDTestes mudaram)",
+   "falta": "nada no escopo deste testemunho; FINAL_ROOT não promovido",
    "criterio_reproduzivel": true,
-   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)",
+   "criterio_certificado": "Recover a previously proved mathematical result and revalidate its exact type on the audited revision.",
+   "escopo_certificado": "Published Mordell–Weil theorem recovered; not BSD rank equality.",
+   "certificado_reutilizado": "registro/CERTIFICADOS_TESTES_DELTA_20261225.json"
   },
   {
    "id": "T02",
@@ -259,14 +264,19 @@
    "objetivo": "Auditar o núcleo no kernel",
    "dependencia_matematica": "nenhuma",
    "portao_sequencial": false,
-   "estado": "VERIFICATION_REQUIRED",
+   "estado": "VERIFIED",
    "evidencia": [
-    "KERNEL_DELTA: {'COMPILADO': 639, 'ARQUIVO_REMOVIDO': 6}",
-    "obrigações com evidência desatualizada: ['MW']"
+    "909 arquivos congelados; 16.007 declarações OK; zero axiomas proibidos; build_rc=0",
+    "certificado registro/CERTIFICADOS_TESTES_DELTA_20261225.json",
+    "SHA auditado 3abd26bc1bfc4af77fd9657f033ddaab71c3dad9",
+    "909 files: all 908 ATK/*.lean recursively and ATK.lean. No claim of full repository-wide certification; one orphan noted by runner, zero orphan theorems audited."
    ],
-   "falta": "rodar no gate o delta atual (gate/gerar_delta.py --fecho --registro) para cobrir o que mudou depois",
+   "falta": "nada no escopo deste testemunho; FINAL_ROOT não promovido",
    "criterio_reproduzivel": true,
-   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)",
+   "criterio_certificado": "All frozen core sources match the audited manifest; parsed kernel audit contains 16007 OK declarations, zero prohibited axioms, build exit 0.",
+   "escopo_certificado": "909 files: all 908 ATK/*.lean recursively and ATK.lean. No claim of full repository-wide certification; one orphan noted by runner, zero orphan theorems audited.",
+   "certificado_reutilizado": "registro/CERTIFICADOS_TESTES_DELTA_20261225.json"
   },
   {
    "id": "T04",
@@ -284,11 +294,19 @@
    "objetivo": "Produzir lemas",
    "dependencia_matematica": "nenhuma",
    "portao_sequencial": false,
-   "estado": "WITNESS_REQUIRED",
-   "evidencia": [],
-   "falta": "definir critério reproduzível e evidência própria",
-   "criterio_reproduzivel": false,
-   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+   "estado": "VERIFIED",
+   "evidencia": [
+    "ATK.DInfinito.rh_iff_dInf_eq_zero_proved : RiemannHypothesis ↔ dInf = 0",
+    "certificado registro/CERTIFICADOS_TESTES_DELTA_20261225.json",
+    "SHA auditado 3abd26bc1bfc4af77fd9657f033ddaab71c3dad9",
+    "Exact specialization discharges NecessidadeRH; not RH proof or novelty assertion."
+   ],
+   "falta": "nada no escopo deste testemunho; FINAL_ROOT não promovido",
+   "criterio_reproduzivel": true,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)",
+   "criterio_certificado": "A concrete auxiliary lemma/specialization produced in the project is accepted by the kernel.",
+   "escopo_certificado": "Exact specialization discharges NecessidadeRH; not RH proof or novelty assertion.",
+   "certificado_reutilizado": "registro/CERTIFICADOS_TESTES_DELTA_20261225.json"
   },
   {
    "id": "T06",
@@ -306,11 +324,20 @@
    "objetivo": "Transportar resultados",
    "dependencia_matematica": "correspondência demonstrada",
    "portao_sequencial": false,
-   "estado": "WITNESS_REQUIRED",
-   "evidencia": [],
-   "falta": "definir critério reproduzível e evidência própria",
-   "criterio_reproduzivel": false,
-   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+   "estado": "VERIFIED",
+   "evidencia": [
+    "ATK.LigacaoBSDTestes.taylor_of_clay_proved : ClayBSD → ClayBSDTaylor",
+    "ATK.LigacaoBSDTestes.taylor_iff_proved : ClayBSDTaylor ↔ ClayBSD",
+    "certificado registro/CERTIFICADOS_TESTES_DELTA_20261225.json",
+    "SHA auditado 3abd26bc1bfc4af77fd9657f033ddaab71c3dad9",
+    "Exact transport, not proof of either BSD formulation."
+   ],
+   "falta": "nada no escopo deste testemunho; FINAL_ROOT não promovido",
+   "criterio_reproduzivel": true,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)",
+   "criterio_certificado": "A theorem transports a result by a verified equivalence in the intended model with the exact Mordell–Weil premise discharged.",
+   "escopo_certificado": "Exact transport, not proof of either BSD formulation.",
+   "certificado_reutilizado": "registro/CERTIFICADOS_TESTES_DELTA_20261225.json"
   },
   {
    "id": "T08",
@@ -409,24 +436,39 @@
    "objetivo": "Determinar parâmetros",
    "dependencia_matematica": "nenhuma",
    "portao_sequencial": false,
-   "estado": "WITNESS_REQUIRED",
-   "evidencia": [],
-   "falta": "definir critério reproduzível e evidência própria",
-   "criterio_reproduzivel": false,
-   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+   "estado": "VERIFIED",
+   "evidencia": [
+    "ATK.BSDE32CompletionBridge.tamagawa_E32 : ATK.BSDRefinada.tamagawa ATK.L4Base.E32 = 2",
+    "certificado registro/CERTIFICADOS_TESTES_DELTA_20261225.json",
+    "SHA auditado 3abd26bc1bfc4af77fd9657f033ddaab71c3dad9",
+    "Exact parameter for E32 only; not a count of all parameters or generalized BSD."
+   ],
+   "falta": "nada no escopo deste testemunho; FINAL_ROOT não promovido",
+   "criterio_reproduzivel": true,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)",
+   "criterio_certificado": "Determine an exact mathematical parameter and certify its equality, not a heuristic decimal.",
+   "escopo_certificado": "Exact parameter for E32 only; not a count of all parameters or generalized BSD.",
+   "certificado_reutilizado": "registro/CERTIFICADOS_TESTES_DELTA_20261225.json"
   },
   {
    "id": "T17",
    "objetivo": "Produzir contraexemplos",
    "dependencia_matematica": "nenhuma",
    "portao_sequencial": false,
-   "estado": "WITNESS_REQUIRED",
+   "estado": "VERIFIED",
    "evidencia": [
-    "obrigações REFUTED: nenhuma"
+    "ATK.ElosFortalecidos.rh2_sem_genero_refutado : ∃ c : ℕ → ℝ, (∀ n, 0 ≤ c n) ∧ (∀ w : ℂ, HasSum (fun n => (c n : ℂ) * w ^ n) (Complex.exp (w ^ 2))) ∧ (∀ w : ℂ, Complex.exp (w ^ 2) ≠ 0) ∧ ¬ (toep c).IsTotallyNonneg",
+    "refutação auxiliar registrada: RH.r.rh2_sem_genero",
+    "certificado registro/CERTIFICADOS_TESTES_DELTA_20261225.json",
+    "SHA auditado 3abd26bc1bfc4af77fd9657f033ddaab71c3dad9",
+    "Refutes an auxiliary unrestricted implication, not RH."
    ],
-   "falta": "uma refutação aceita pelo kernel ligada a uma obrigação do registro",
+   "falta": "nada no escopo deste testemunho; FINAL_ROOT não promovido",
    "criterio_reproduzivel": true,
-   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)",
+   "criterio_certificado": "Construct a counterexample certified in the kernel and connected to an explicitly refuted auxiliary claim in the existing FINAL_ROOT registry.",
+   "escopo_certificado": "Refutes an auxiliary unrestricted implication, not RH.",
+   "certificado_reutilizado": "registro/CERTIFICADOS_TESTES_DELTA_20261225.json"
   },
   {
    "id": "T18",
@@ -576,5 +618,6 @@
    "criterio_reproduzivel": true,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   }
- ]
+ ],
+ "certificados_reutilizados": "registro/CERTIFICADOS_TESTES_DELTA_20261225.json"
 }

@@ -128,6 +128,11 @@ def main():
             "estado": "VERIFIED" if campo in DESCARREGADO else estado,
             "natureza": "candidato: só vira VERIFIED/REFUTED com arquivo aceito pelo kernel"})
     crit = criterios(gs, _json("registro/KERNEL_DELTA.json"), saidas)
+    # Reuse the remote proof audit only while all frozen sources and dependency pins match.
+    from runpy import run_path
+    cert_validator = os.path.join(RAIZ, "registro/validar_certificados_delta.py")
+    if os.path.isfile(cert_validator):
+        crit.update(run_path(cert_validator)["criteria_for_repo"](RAIZ))
     testes = []
     for t, o, d in TESTES:
         est, ev, falta = crit.get(t, ("WITNESS_REQUIRED", [], "definir critério reproduzível e evidência própria"))
