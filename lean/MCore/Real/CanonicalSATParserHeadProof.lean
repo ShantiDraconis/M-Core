@@ -17,7 +17,9 @@ private theorem replicate_add_local {α : Type} (m n : Nat) (a : α) :
     List.replicate (m + n) a = List.replicate m a ++ List.replicate n a := by
   induction m with
   | zero => simp
-  | succ m ih => simp [Nat.succ_add, List.replicate_succ, ih]
+  | succ m ih =>
+      rw [Nat.succ_add, List.replicate_succ, List.replicate_succ, ih]
+      rfl
 
 private theorem encodeNat_length_local (i : Nat) :
     (encodeNat i).length = i + 1 := by
@@ -68,8 +70,7 @@ theorem step_erase_right
     parserMachine.step (phaseConfig q pad (b :: rest) log) =
       phaseConfig q' (pad + 1) rest log := by
   cases rest <;>
-    simp [phaseConfig, parserMachine, TM.step, Tape.write, Tape.move,
-      htrans, replicate_add_local]
+    simp only [phaseConfig, TM.step, htrans, Tape.write, Tape.move, List.map_nil, List.map_cons, List.nil_append, List.cons_append, List.replicate_succ]
 
 @[simp] theorem not_halted_4 :
     parserMachine.halting (4 : Fin 25) = false := by decide
@@ -92,8 +93,9 @@ theorem tag_input_run
       (phaseConfig 4 pad
         (false :: false :: false :: payload) log) =
       phaseConfig 10 (pad + 3) payload log := by
-  simp [TM.run, parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
-    replicate_add_local, Nat.add_assoc]
+  cases payload <;>
+    simp [TM.run, parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
+      List.replicate_succ, Nat.add_assoc]
 
 theorem tag_const_false_run
     (pad : Nat) (tail : BitString) (log : SlotLog) :
@@ -101,8 +103,9 @@ theorem tag_const_false_run
       (phaseConfig 4 pad
         (false :: false :: true :: tail) log) =
       phaseConfig 11 (pad + 3) tail log := by
-  simp [TM.run, parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
-    replicate_add_local, Nat.add_assoc]
+  cases tail <;>
+    simp [TM.run, parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
+      List.replicate_succ, Nat.add_assoc]
 
 theorem tag_const_true_run
     (pad : Nat) (tail : BitString) (log : SlotLog) :
@@ -110,8 +113,9 @@ theorem tag_const_true_run
       (phaseConfig 4 pad
         (false :: true :: false :: tail) log) =
       phaseConfig 11 (pad + 3) tail log := by
-  simp [TM.run, parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
-    replicate_add_local, Nat.add_assoc]
+  cases tail <;>
+    simp [TM.run, parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
+      List.replicate_succ, Nat.add_assoc]
 
 theorem tag_not_run
     (pad : Nat) (tail : BitString) (log : SlotLog) :
@@ -119,8 +123,9 @@ theorem tag_not_run
       (phaseConfig 4 pad
         (false :: true :: true :: tail) log) =
       phaseConfig 4 (pad + 3) tail log := by
-  simp [TM.run, parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
-    replicate_add_local, Nat.add_assoc]
+  cases tail <;>
+    simp [TM.run, parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
+      List.replicate_succ, Nat.add_assoc]
 
 theorem tag_and_run
     (pad : Nat) (tail : BitString) (log : SlotLog) :
@@ -128,8 +133,9 @@ theorem tag_and_run
       (phaseConfig 4 pad
         (true :: false :: false :: tail) log) =
       phaseConfig 18 (pad + 3) tail log := by
-  simp [TM.run, parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
-    replicate_add_local, Nat.add_assoc]
+  cases tail <;>
+    simp [TM.run, parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
+      List.replicate_succ, Nat.add_assoc]
 
 theorem tag_or_run
     (pad : Nat) (tail : BitString) (log : SlotLog) :
@@ -137,8 +143,9 @@ theorem tag_or_run
       (phaseConfig 4 pad
         (true :: false :: true :: tail) log) =
       phaseConfig 18 (pad + 3) tail log := by
-  simp [TM.run, parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
-    replicate_add_local, Nat.add_assoc]
+  cases tail <;>
+    simp [TM.run, parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
+      List.replicate_succ, Nat.add_assoc]
 
 theorem var_payload_run
     (pad i : Nat)
@@ -151,7 +158,7 @@ theorem var_payload_run
   | zero =>
       cases tail <;>
         simp [encodeNat, TM.run, parserMachine, phaseConfig, TM.step,
-          Tape.write, Tape.move, replicate_add_local, Nat.add_assoc]
+          Tape.write, Tape.move, List.replicate_succ, Nat.add_assoc]
   | succ i ih =>
       rw [show Nat.succ i + 1 = (i + 1) + 1 by omega]
       simp only [encodeNat, List.cons_append]
@@ -163,11 +170,11 @@ theorem var_payload_run
           phaseConfig 10 (pad + 1) (encodeNat i ++ tail) log := by
         cases (encodeNat i ++ tail) <;>
           simp [parserMachine, phaseConfig, TM.step, Tape.write, Tape.move,
-            replicate_add_local, Nat.add_assoc]
+            List.replicate_succ, Nat.add_assoc]
       rw [hstep]
       rw [ih (pad + 1)]
-      congr 1
-      omega
+      simp only [Bool.false_eq_true, ↓reduceIte]
+      rw [show pad + 1 + (i + 1) = pad + (i + 1 + 1) by omega]
 
 def continuationState : Head → Fin 25
   | .input _ => 11
@@ -192,22 +199,22 @@ theorem consumeHead_run
           false :: false :: false :: encodeNat i by rfl]
       rw [show (false :: false :: false :: encodeNat i).length =
           3 + (i + 1) by
-            simp [encodeNat_length_local]]
+            simp [encodeNat_length_local] <;> omega]
       rw [MachineRunLemmas.run_add]
+      simp only [List.cons_append]
       rw [tag_input_run]
       rw [var_payload_run]
-      simp [continuationState, Head.encode, encodeNat_length_local]
-      omega
+      simp only [continuationState]
+      rw [show pad + 3 + (i + 1) = pad + (3 + (i + 1)) by omega]
   | const b =>
       cases b <;>
-        simp [Head.encode, continuationState, tag_const_false_run,
-          tag_const_true_run]
+        first | exact tag_const_false_run pad tail log | exact tag_const_true_run pad tail log
   | not =>
-      simp [Head.encode, continuationState, tag_not_run]
+      exact tag_not_run pad tail log
   | and =>
-      simp [Head.encode, continuationState, tag_and_run]
+      exact tag_and_run pad tail log
   | or =>
-      simp [Head.encode, continuationState, tag_or_run]
+      exact tag_or_run pad tail log
 
 #print axioms MCore.Real.CanonicalSATParserHeadProof.tag_input_run
 #print axioms MCore.Real.CanonicalSATParserHeadProof.var_payload_run

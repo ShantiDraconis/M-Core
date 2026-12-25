@@ -792,7 +792,7 @@ theorem phase_correct_at_budget
           (phaseConfig 4 pad bits log)).state = true ↔
       CanonicalSATParserGlobalSpec.logParseCore
         (bits.length + 1) log bits = true := by
-  rcases phaseSemantics_global pad log bits hpad hactive with
+  rcases phaseSemantics_active bits log pad hactive hpad with
     ⟨steps, hhaltSem, hcorrectSem⟩
   have hhaltBudget :=
     phase_halts_budget_global pad log bits hpad hactive
