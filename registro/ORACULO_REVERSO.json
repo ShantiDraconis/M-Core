@@ -1,0 +1,580 @@
+{
+ "schema": "mcore.registro.v1/oraculo-reverso",
+ "gerado_por": "atk-kernel/mcnf/oraculo_reverso.py",
+ "protocolo": "BACKWARD_ORACLE_PROTOCOL.md",
+ "regra": "entrada = bloqueio; saída = tipo exato e rota; saída é candidato, nunca prova",
+ "fontes": [
+  "atk-kernel/ATK/ClosedMathReal.lean",
+  "atk-kernel/ATK/Termos.lean",
+  "atk-kernel/ATK/ClosedMathRotas.lean",
+  "registro/GLOBAL_STATE.json"
+ ],
+ "campos": [
+  {
+   "entrada": {
+    "bloqueio": "ATK.ClosedMathReal.Lacunas.rh",
+    "obrigacao": "O1",
+    "linha": "RH"
+   },
+   "saida": {
+    "tipo_exato": "RH.produtor",
+    "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_rh",
+    "equivalente_ao_enunciado": "ATK.ClosedMathReal.lacuna_rh_iff",
+    "descarregado_por": "nenhum_arquivo_aceito"
+   },
+   "estado": "OPEN_MATH",
+   "natureza": "candidato: só vira VERIFIED/REFUTED com arquivo aceito pelo kernel"
+  },
+  {
+   "entrada": {
+    "bloqueio": "ATK.ClosedMathReal.Lacunas.beal",
+    "obrigacao": "O2",
+    "linha": "Beal"
+   },
+   "saida": {
+    "tipo_exato": "Beal.produtor",
+    "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_beal",
+    "equivalente_ao_enunciado": "ATK.ClosedMathReal.lacuna_beal_iff",
+    "descarregado_por": "nenhum_arquivo_aceito"
+   },
+   "estado": "OPEN_MATH",
+   "natureza": "candidato: só vira VERIFIED/REFUTED com arquivo aceito pelo kernel"
+  },
+  {
+   "entrada": {
+    "bloqueio": "ATK.ClosedMathReal.Lacunas.nsB3",
+    "obrigacao": "B3",
+    "linha": "NS"
+   },
+   "saida": {
+    "tipo_exato": "NS.ponteB3 ATK.LigacaoNS.modeloNS",
+    "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_ns",
+    "equivalente_ao_enunciado": "nao_mostrado",
+    "descarregado_por": "nenhum_arquivo_aceito"
+   },
+   "estado": "VERIFIED",
+   "natureza": "candidato: só vira VERIFIED/REFUTED com arquivo aceito pelo kernel"
+  },
+  {
+   "entrada": {
+    "bloqueio": "ATK.ClosedMathReal.Lacunas.nsO3",
+    "obrigacao": "O3",
+    "linha": "NS"
+   },
+   "saida": {
+    "tipo_exato": "NS.produtorO3 ATK.LigacaoNS.modeloNS",
+    "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_ns",
+    "equivalente_ao_enunciado": "nao_mostrado",
+    "descarregado_por": "nenhum_arquivo_aceito"
+   },
+   "estado": "OPEN_MATH",
+   "natureza": "candidato: só vira VERIFIED/REFUTED com arquivo aceito pelo kernel"
+  },
+  {
+   "entrada": {
+    "bloqueio": "ATK.ClosedMathReal.Lacunas.pnp",
+    "obrigacao": "O4",
+    "linha": "PNP"
+   },
+   "saida": {
+    "tipo_exato": "PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+    "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_pnp",
+    "equivalente_ao_enunciado": "ATK.ClosedMathReal.lacuna_pnp_iff",
+    "descarregado_por": "nenhum_arquivo_aceito"
+   },
+   "estado": "OPEN_MATH",
+   "natureza": "candidato: só vira VERIFIED/REFUTED com arquivo aceito pelo kernel"
+  },
+  {
+   "entrada": {
+    "bloqueio": "ATK.ClosedMathReal.Lacunas.modularidade",
+    "obrigacao": "Mod",
+    "linha": "BSD"
+   },
+   "saida": {
+    "tipo_exato": "ATK.LigacaoBSD.Modularidade",
+    "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_bsd_sem_mw",
+    "equivalente_ao_enunciado": "nao_mostrado",
+    "descarregado_por": "nenhum_arquivo_aceito"
+   },
+   "estado": "PROOF_REQUIRED",
+   "natureza": "candidato: só vira VERIFIED/REFUTED com arquivo aceito pelo kernel"
+  },
+  {
+   "entrada": {
+    "bloqueio": "ATK.ClosedMathReal.Lacunas.mordellWeil",
+    "obrigacao": "MW",
+    "linha": "BSD"
+   },
+   "saida": {
+    "tipo_exato": "ATK.LigacaoBSD.MordellWeil",
+    "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_bsd_sem_mw",
+    "equivalente_ao_enunciado": "nao_mostrado",
+    "descarregado_por": "ATK.MordellWeilGeral.mordellWeil"
+   },
+   "estado": "VERIFIED",
+   "natureza": "candidato: só vira VERIFIED/REFUTED com arquivo aceito pelo kernel"
+  },
+  {
+   "entrada": {
+    "bloqueio": "ATK.ClosedMathReal.Lacunas.bsdB6",
+    "obrigacao": "B6",
+    "linha": "BSD"
+   },
+   "saida": {
+    "tipo_exato": "BSD.ponteB6 ATK.BSDRefinada.modeloCompleto",
+    "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_bsd_sem_mw",
+    "equivalente_ao_enunciado": "nao_mostrado",
+    "descarregado_por": "nenhum_arquivo_aceito"
+   },
+   "estado": "PROOF_REQUIRED",
+   "natureza": "candidato: só vira VERIFIED/REFUTED com arquivo aceito pelo kernel"
+  },
+  {
+   "entrada": {
+    "bloqueio": "ATK.ClosedMathReal.Lacunas.bsdO6",
+    "obrigacao": "O6",
+    "linha": "BSD"
+   },
+   "saida": {
+    "tipo_exato": "BSD.produtorO6 ATK.BSDRefinada.modeloCompleto",
+    "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_bsd_sem_mw",
+    "equivalente_ao_enunciado": "nao_mostrado",
+    "descarregado_por": "nenhum_arquivo_aceito"
+   },
+   "estado": "OPEN_MATH",
+   "natureza": "candidato: só vira VERIFIED/REFUTED com arquivo aceito pelo kernel"
+  },
+  {
+   "entrada": {
+    "bloqueio": "ATK.ClosedMathReal.Lacunas.bsdO7",
+    "obrigacao": "O7",
+    "linha": "BSD"
+   },
+   "saida": {
+    "tipo_exato": "BSD.produtorO7 ATK.BSDRefinada.modeloCompleto",
+    "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_bsd_sem_mw",
+    "equivalente_ao_enunciado": "nao_mostrado",
+    "descarregado_por": "nenhum_arquivo_aceito"
+   },
+   "estado": "OPEN_MATH",
+   "natureza": "candidato: só vira VERIFIED/REFUTED com arquivo aceito pelo kernel"
+  },
+  {
+   "entrada": {
+    "bloqueio": "ATK.ClosedMathReal.Lacunas.hodgeB5",
+    "obrigacao": "B5",
+    "linha": "Hodge"
+   },
+   "saida": {
+    "tipo_exato": "Hodge.ponteB5 H",
+    "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_hodge",
+    "equivalente_ao_enunciado": "nao_mostrado",
+    "descarregado_por": "nenhum_arquivo_aceito"
+   },
+   "estado": "PROOF_REQUIRED",
+   "natureza": "candidato: só vira VERIFIED/REFUTED com arquivo aceito pelo kernel"
+  },
+  {
+   "entrada": {
+    "bloqueio": "ATK.ClosedMathReal.Lacunas.hodgeO5",
+    "obrigacao": "O5",
+    "linha": "Hodge"
+   },
+   "saida": {
+    "tipo_exato": "Hodge.produtorO5 H",
+    "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_hodge",
+    "equivalente_ao_enunciado": "nao_mostrado",
+    "descarregado_por": "nenhum_arquivo_aceito"
+   },
+   "estado": "OPEN_MATH",
+   "natureza": "candidato: só vira VERIFIED/REFUTED com arquivo aceito pelo kernel"
+  },
+  {
+   "entrada": {
+    "bloqueio": "ATK.ClosedMathReal.Lacunas.ymB7",
+    "obrigacao": "B7",
+    "linha": "YM"
+   },
+   "saida": {
+    "tipo_exato": "YM.ponteB7 Y",
+    "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_ym",
+    "equivalente_ao_enunciado": "nao_mostrado",
+    "descarregado_por": "nenhum_arquivo_aceito"
+   },
+   "estado": "PROOF_REQUIRED",
+   "natureza": "candidato: só vira VERIFIED/REFUTED com arquivo aceito pelo kernel"
+  },
+  {
+   "entrada": {
+    "bloqueio": "ATK.ClosedMathReal.Lacunas.ymO8",
+    "obrigacao": "O8",
+    "linha": "YM"
+   },
+   "saida": {
+    "tipo_exato": "YM.produtorO8 Y",
+    "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_ym",
+    "equivalente_ao_enunciado": "nao_mostrado",
+    "descarregado_por": "nenhum_arquivo_aceito"
+   },
+   "estado": "OPEN_MATH",
+   "natureza": "candidato: só vira VERIFIED/REFUTED com arquivo aceito pelo kernel"
+  }
+ ],
+ "resumo": {
+  "campos": 14,
+  "descarregados": 2,
+  "seguem_como_hipotese": 12
+ },
+ "testes_T01_T30": [
+  {
+   "id": "T01",
+   "objetivo": "Recuperar e revalidar um resultado (Mordell–Weil)",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "VERIFICATION_REQUIRED",
+   "evidencia": [
+    "obrigação MW: VERIFICATION_REQUIRED",
+    "ATK.MordellWeilGeral.mordellWeil"
+   ],
+   "falta": "recompilar ATK.MordellWeilGeral sobre o fecho atual (BSDRefinada e LigacaoBSDTestes mudaram)",
+   "criterio_reproduzivel": true,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T02",
+   "objetivo": "Rejeitar o que não vale",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "VERIFIED",
+   "evidencia": [
+    "22 recusas do kernel gravadas com erro exato em registro/KERNEL_DELTA.json"
+   ],
+   "falta": "nada",
+   "criterio_reproduzivel": true,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T03",
+   "objetivo": "Auditar o núcleo no kernel",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "VERIFICATION_REQUIRED",
+   "evidencia": [
+    "KERNEL_DELTA: {'COMPILADO': 639, 'ARQUIVO_REMOVIDO': 6}",
+    "obrigações com evidência desatualizada: ['MW']"
+   ],
+   "falta": "rodar no gate o delta atual (gate/gerar_delta.py --fecho --registro) para cobrir o que mudou depois",
+   "criterio_reproduzivel": true,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T04",
+   "objetivo": "Gerar enunciados",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T05",
+   "objetivo": "Produzir lemas",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T06",
+   "objetivo": "Criar definições",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T07",
+   "objetivo": "Transportar resultados",
+   "dependencia_matematica": "correspondência demonstrada",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T08",
+   "objetivo": "Evoluir de forma autônoma",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T09",
+   "objetivo": "Evoluir de forma autônoma com checkpoint",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T10",
+   "objetivo": "Descobrir resultado inédito",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T11",
+   "objetivo": "Demonstrar uma conjectura original",
+   "dependencia_matematica": "prova completa da conjectura (um certificado Cert* de ATK.ClosedMathRotas)",
+   "portao_sequencial": false,
+   "estado": "OPEN_MATH",
+   "evidencia": [
+    "linhas certificadas: nenhuma"
+   ],
+   "falta": "um certificado Cert* aceito pelo kernel",
+   "criterio_reproduzivel": true,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T12",
+   "objetivo": "Fechar o FINAL_ROOT",
+   "dependencia_matematica": "os sete certificados (ATK.ClosedMathRotas.alvo_de_certificados)",
+   "portao_sequencial": false,
+   "estado": "OPEN_MATH",
+   "evidencia": [
+    "0/7 linhas certificadas"
+   ],
+   "falta": "os sete certificados",
+   "criterio_reproduzivel": true,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T13",
+   "objetivo": "Criar operadores",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T14",
+   "objetivo": "Descobrir invariantes",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T15",
+   "objetivo": "Criar classes numéricas",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T16",
+   "objetivo": "Determinar parâmetros",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T17",
+   "objetivo": "Produzir contraexemplos",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [
+    "obrigações REFUTED: nenhuma"
+   ],
+   "falta": "uma refutação aceita pelo kernel ligada a uma obrigação do registro",
+   "criterio_reproduzivel": true,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T18",
+   "objetivo": "Integrar prova e refutação",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T19",
+   "objetivo": "Superar obstruções matemáticas",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [
+    "obstruções exatas: lacuna equivalente ao enunciado em ['O1', 'O2', 'O4']"
+   ],
+   "falta": "superar a obstrução exige provar o próprio enunciado",
+   "criterio_reproduzivel": true,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T20",
+   "objetivo": "Transferir resultados entre domínios",
+   "dependencia_matematica": "correspondência demonstrada",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T21",
+   "objetivo": "Criar fundamentos axiomáticos",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T22",
+   "objetivo": "Demonstrar correspondências entre sistemas",
+   "dependencia_matematica": "sistemas definidos",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T23",
+   "objetivo": "Criar novas lógicas",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T24",
+   "objetivo": "Criar algoritmos",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T25",
+   "objetivo": "Otimizar complexidade",
+   "dependencia_matematica": "referência comparativa",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T26",
+   "objetivo": "Evoluir a arquitetura",
+   "dependencia_matematica": "arquitetura de referência",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T27",
+   "objetivo": "Generalizar resultados",
+   "dependencia_matematica": "resultado de origem",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T28",
+   "objetivo": "Descobrir novas conjecturas",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T29",
+   "objetivo": "Resolver problemas inéditos",
+   "dependencia_matematica": "nenhuma",
+   "portao_sequencial": false,
+   "estado": "WITNESS_REQUIRED",
+   "evidencia": [],
+   "falta": "definir critério reproduzível e evidência própria",
+   "criterio_reproduzivel": false,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  },
+  {
+   "id": "T30",
+   "objetivo": "Demonstrar evolução cumulativa",
+   "dependencia_matematica": "histórico verificável de evolução",
+   "portao_sequencial": false,
+   "estado": "VERIFIED",
+   "evidencia": [
+    "10 execuções do gate com commit e custo em KERNEL_DELTA.fontes.execucoes",
+    "3 resultados com fecho_sha256 (checkpoint reproduzível)"
+   ],
+   "falta": "o critério cobre o histórico verificável; autonomia integral não é medida aqui",
+   "criterio_reproduzivel": true,
+   "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
+  }
+ ]
+}

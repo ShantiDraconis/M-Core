@@ -64,6 +64,19 @@ EXTRAS = {"Mod": {"problem": "BSD", "kind": "PONTE", "lean": "ATK.LigacaoBSD.Mod
                  "status": "PROVADA_NO_KERNEL", "proof_theorem": "ATK.MordellWeilGeral.mordellWeil"}}
 
 
+IMPORT_QUALQUER = re.compile(r"^import\s+(\S+)", re.M)
+# linha -> (certificado de ATK/ClosedMathRotas.lean, rota por lacunas, obrigações dos campos dessa rota)
+ROTAS_POR_LINHA = {
+    "RH": ("ATK.ClosedMathRotas.CertRH", "ATK.ClosedMathRotas.rota_lacuna_rh", ["O1"]),
+    "Beal": ("ATK.ClosedMathRotas.CertBeal", "ATK.ClosedMathRotas.rota_lacuna_beal", ["O2"]),
+    "NS": ("ATK.ClosedMathRotas.CertNS", "ATK.ClosedMathRotas.rota_lacuna_ns", ["B3", "O3"]),
+    "PNP": ("ATK.ClosedMathRotas.CertPNP", "ATK.ClosedMathRotas.rota_lacuna_pnp", ["O4"]),
+    "BSD": ("ATK.ClosedMathRotas.CertBSD", "ATK.ClosedMathRotas.rota_lacuna_bsd_sem_mw", ["Mod", "B6", "O6", "O7"]),
+    "Hodge": ("ATK.ClosedMathRotas.CertHodge", "ATK.ClosedMathRotas.rota_lacuna_hodge", ["B5", "O5"]),
+    "YM": ("ATK.ClosedMathRotas.CertYM", "ATK.ClosedMathRotas.rota_lacuna_ym", ["B7", "O8"]),
+}
+
+
 def ler(rel):
     return json.load(open(os.path.join(RAIZ, rel), encoding="utf-8"))
 
@@ -498,6 +511,31 @@ def main():
             "auditor_22_10": {k: v for k, v in sc_linhas.get(lid, {}).items() if v is not None},
             "distancia_proved": rc_linhas.get(lid, {}).get("distancia_proved", -1),
         }
+
+    # Certificado por problema (ATK/ClosedMathRotas.lean): cada linha se certifica sozinha, por qualquer rota interna
+    # aceita pelo kernel; os campos de Lacunas são uma rota suficiente entre outras, não exigência universal.
+    externos = set(IMPORT_QUALQUER.findall(open(os.path.join(RAIZ, "ATKExterno.lean"), encoding="utf-8").read())) \
+        if os.path.exists(os.path.join(RAIZ, "ATKExterno.lean")) else set()
+    for lid, l in linhas.items():
+        cert, rota_lac, campos = ROTAS_POR_LINHA.get(lid, ("", "", []))
+        gt, garq = l["portao"]["teorema"], l["portao"]["arquivo"][len("atk-kernel/"):]
+        ev = [e for e in evidencia_kernel([gt], tsv, prov, gt) + evidencia_delta([gt], gt) if e["designado"]] if gt else []
+        texto = open(os.path.join(RAIZ, garq), encoding="utf-8").read() if garq and os.path.exists(os.path.join(RAIZ, garq)) else ""
+        imps = IMPORT_QUALQUER.findall(texto)
+        fora = sorted(i for i in imps if i in externos or not (i.startswith("ATK") or i.startswith("Mathlib")))
+        ok_direta = any(e["resultado_kernel"] == "OK" and e["axiomas_padrao"] and e["fonte_inalterada"] for e in ev)
+        estados_campos = {c: obrigacoes[c]["estado"] if c in obrigacoes else "OPEN_MATH" for c in campos}
+        ok_lac = bool(campos) and all(v in ("VERIFIED", "CLOSED_MATH") for v in estados_campos.values())
+        rotas_l = [{"tipo": "direta", "teorema": gt or "sem_portao", "arquivo_existe": bool(texto),
+                  "imports_fora_do_nucleo": fora, "evidencia_kernel_ok": ok_direta,
+                  "certifica": ok_direta and not fora},
+                 {"tipo": "lacunas", "teorema": rota_lac or "sem_rota", "campos": estados_campos, "certifica": ok_lac}]
+        quem = [r["tipo"] for r in rotas_l if r["certifica"]]
+        l["certificacao_individual"] = {
+            "certificado": cert or "sem_certificado", "rotas": rotas_l, "certificado_por": quem or ["nenhuma"],
+            "certificada": bool(quem),
+            "regra": "qualquer rota interna com evidência do kernel (axiomas padrão, fonte e fecho inalterados) certifica a "
+                     "linha sozinha; prova externa não certifica"}
 
     residual = sorted({i for l in linhas.values() for i in l["residual"]})
     abertas_math = sorted(i for i in residual if obrigacoes[i]["estado"] == "OPEN_MATH")
