@@ -42,7 +42,7 @@ echo "BUILD_FECHO rc=$rc segundos=$(( $(date +%s) - t0 ))"
 grep -E "^(error|✖)" "$OUT/build.log" | head -20
 mkdir -p "$OUT/olean"
 LP=$(lake env printenv LEAN_PATH)
-LEAN_PATH="$LP" lean -o "$OUT/olean/MotorCore.olean" "$M/MotorCore.lean" > "$OUT/motor_build.log" 2>&1
+LEAN_PATH="$LP" lean --root="$M" -o "$OUT/olean/MotorCore.olean" "$M/MotorCore.lean" > "$OUT/motor_build.log" 2>&1
 echo "MOTOR_BUILD rc=$?"; head -20 "$OUT/motor_build.log"
 for lote in 1 2 3; do
   sfx=""; [ $lote = 2 ] && sfx=2; [ $lote = 3 ] && sfx=3
