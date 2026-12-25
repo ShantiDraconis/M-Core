@@ -1,6 +1,10 @@
 #!/bin/bash
 # Motor de formalização sobre os goals do Lean, no pino do atk-kernel (Railway mcore-lean-audit).
 # Mesmo cache da Mathlib do volume /data que audit-full.sh. Sem IA externa, sem API.
+# A imagem (Dockerfile.direct-audit) só copia atk-kernel/: rodar pelo comando de início
+#   bash -c 'S=/data/motor-src; mkdir -p $S; cd $S; [ -d .git ] || git init -q;
+#            git -c http.version=HTTP/1.1 fetch -q --depth 1 https://github.com/ShantiDraconis/M-Core $RAILWAY_GIT_COMMIT_SHA;
+#            git checkout -q --detach FETCH_HEAD; M=$S/pesquisa/motor_goals bash $S/pesquisa/motor_goals/motor-goals.sh'
 # Compila o fecho dos alvos, o motor (pesquisa/motor_goals/MotorCore.lean), roda os lotes e imprime
 # os JSON de resultado (gzip+base64 em blocos) no log. Os módulos que importam a prova externa (GRH)
 # ficam fora do fecho, e o motor recusa qualquer prova que dependa de módulo fora de Lean/Mathlib/ATK.
@@ -22,7 +26,7 @@ lean --version; lake --version
 if [ ! -f "$root/cache-ready" ]; then lake exe cache get && touch "$root/cache-ready"; fi
 ( while sleep 120; do echo "HEARTBEAT $(date -u +%FT%TZ)"; done ) & hb=$!
 trap 'kill $hb 2>/dev/null || true' EXIT
-M=/src/pesquisa/motor_goals; OUT="$root/motor"
+M=${M:-/src/pesquisa/motor_goals}; OUT="$root/motor"
 emit() {
   local tag=$1 f=$2
   echo "===${tag}_SHA256 $(sha256sum "$f" | cut -d' ' -f1) bytes=$(wc -c < "$f")"
