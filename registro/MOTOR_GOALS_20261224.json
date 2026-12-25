@@ -1,0 +1,297 @@
+{
+ "schema": "mcore.registro.v1/motor-goals",
+ "data": "2026-12-24",
+ "base_main": "8afa2610 (início); dados de bloqueios de ade9d4a4 (#307)",
+ "pedido": "Como pode transformar esse motor em um motor para formalizar exatamente a parte que resolveria os problemas (24/12 08:41); \"Criar a tarefa\" (09:31); item 8 de 24/12 20:59 (bloqueios matemáticos, prova e refutação juntas); 24/12 21:25–21:31 (descargas e composição)",
+ "criterio_V": "kernel do Lean (addDecl); aceito só com axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry e sem dependência de módulo fora de Lean/Mathlib/ATK (a prova externa GRH é recusada)",
+ "ambiente": {
+  "lean": "4.34.1",
+  "mathlib": "d13f23b (release atk-tooling-mathlib-d13f23b)",
+  "pino": "Lean 4.35.0 / Mathlib 56a0058 (cache inacessível neste ambiente)",
+  "modulos_ATK_compilados": "351 de 446 do fecho; fora: ATK.PostoLivre e FltRegular.Hilbert92 (API da Mathlib) e ATK.ZeroClasses.Hadamard (módulo Mathlib ausente na d13f23b), com 92 dependentes",
+  "consequencia": "tudo o que o kernel aceitou aqui fica VERIFICATION_REQUIRED até reconferir no pino; nada vira CLOSED_MATH por este registro",
+  "gasto": "nenhum (sem Railway, sem API)"
+ },
+ "desenho": {
+  "1_alvo_exato": "nome Lean de cada bloqueio; cabeça ATK/MCore desdobrada até a primeira definição externa",
+  "2_reescritas": "até 40 teoremas do grafo ATK/MCore cuja conclusão (ou um lado de ↔) é o alvo, orientados para \"… → alvo\"; hipóteses que mencionam o alvo são recusadas (não circularidade)",
+  "3_decomposicao": "∧ e ↔ viram dois goals; ∀ e → viram intro; cada goal restante é uma folha; certificado \"folhas → alvo\" aceito pelo kernel para cada redução escolhida",
+  "4_subdivisao": "folha ∀xs, Q: cada teorema do grafo que prova Q sob uma condição C sobre as variáveis da folha corta o caso C; resíduo ∀xs, ¬C₁ → … → ¬Cₘ → Q com certificado \"resíduo → folha\"",
+  "5_candidatos": "triagem (trivial, rfl, assumption, decide, simp, norm_num, exact?) em toda folha; nas 3 melhores reduções: táticas comuns + 6 premissas do grafo por Jaccard de constantes (exact/apply/simp [p]) + exact?; refutação: ¬folha com decide, norm_num, simp, push_neg; aesop, tauto",
+  "6_escolha_da_folha_minima": "reduções com 0 folhas abertas primeiro; depois equivalentes (identidade ou ↔) antes de suficientes (→); depois menos folhas; depois tamanho da folha com as definições de Prop desdobradas, +200 por estrutura ATK opaca restante",
+  "7_linha_de_base": "busca comum: o mesmo repertório de táticas aplicado ao alvo inteiro, sem decomposição nem grafo"
+ },
+ "alvos": {
+  "bloqueios_matematicos_no_main": 257,
+  "com_enunciado_Lean": 65,
+  "processados": 50,
+  "distintos": 51,
+  "sem_enunciado_Lean": {
+   "quantidade": 192,
+   "tipo": "PARAMETRO_OU_TERMO (termos do atlas, registro/PARAMETROS_TERMOS.json)",
+   "motivo": "não há predicado no kernel; o motor não tem o que validar"
+  },
+  "fora": {
+   "G.CLASSICO": "produto dos sete wᵢ (lean/MCore); fica fechado quando os sete fecharem",
+   "w_Beal.F1.2": "ATK.SubelosBeal não compila na d13f23b (HasUniqueDiv)",
+   "L4 ATK.LigacaoBSD.modeloPosto": "é uma definição de modelo (dado), não uma proposição"
+  }
+ },
+ "medida": {
+  "alvos_distintos": 51,
+  "processados": 50,
+  "fechados_motor": 5,
+  "fechados_busca_comum": 3,
+  "folhas_total": 53,
+  "folhas_fechadas_motor": 4,
+  "so_motor": [
+   "ATK.LogicaClassica.RH_Pi01",
+   "ATK.MotorAlvos.B4"
+  ],
+  "so_busca_comum": [],
+  "ambos": [
+   "ATK.Conditional.Riemann.BaezDuarteCriterion",
+   "ATK.BohrLandau.TeoremaBohrLandau",
+   "ATK.MotorAlvos.B3"
+  ],
+  "certificados_de_reducao_aceitos": 50
+ },
+ "leitura_da_medida": "motor 5 alvos fechados, busca comum 3; os 3 da busca comum também saem no motor. Só o motor: RH.c.pi01 (aesop; ver achado) e B4 (redução por ATK.SATemNP.cookLevin_iff e fechamento da folha por ATK.CookLevinNP.red_SAT). Nenhuma das folhas mínimas dos sete foi fechada.",
+ "achados": [
+  {
+   "id": "RH.c.pi01 vácuo",
+   "enunciado": "ATK.LogicaClassica.Pi01 φ := ∃ P, DecidablePred P ∧ (φ ↔ ∀ n, P n) é verdadeiro para toda φ (P := fun _ => φ, decidibilidade clássica)",
+   "prova": "MotorGoals.Vacuidade.pi01_vacuo e rh_pi01_vacuo em pesquisa/motor_goals/Vacuidade.lean, axiomas padrão",
+   "consequencia": "RH_Pi01 e beal_pi01, como definidos, não certificam a forma aritmética Π⁰₁; o argumento \"independente ⇒ verdadeiro\" da frente B precisa da forma com predicado computável",
+   "folha_corrigida": "MotorGoals.Vacuidade.RH_Pi01c := ∃ P, ComputablePred P ∧ (RiemannHypothesis ↔ ∀ n, P n): PROOF_REQUIRED",
+   "estado_de_RH.c.pi01": "o elo, como escrito, fecha no kernel (VERIFICATION_REQUIRED no pino), mas sem conteúdo; a obrigação real é RH_Pi01c"
+  },
+  {
+   "id": "elos que são o próprio RH",
+   "enunciado": "RH.1 (via ObligationChains.rh_iff_tn, com a ponte RH ⇒ TN fechada por exact?), RH.4 (via UnifiedObligations.rh_unificada) e O1m (via NecessidadeRH.rh_iff_DN) reduzem, com certificado do kernel, à folha RiemannHypothesis",
+   "consequencia": "não são elos mais fracos; contam como RH, sem trabalho próprio"
+  },
+  {
+   "id": "folha mínima de w_RH",
+   "enunciado": "∀ T s, ζ s = 0 → 0 < Re s → Re s < 1 → |Im s| ≤ T → Re s = 1/2 (via SubelosRH.rh_iff_RHAte)"
+  },
+  {
+   "id": "w_Beal",
+   "enunciado": "∀ a b c x y z, 0<a,b,c → 2<x,y,z → aˣ + bʸ = cᶻ → 1 < mdc(a, mdc(b, c)) (via Conditional.Beal.beal_iff_gcdLowerBound)"
+  },
+  {
+   "id": "w_BSD",
+   "enunciado": "duas folhas pela via CadeiaCompleta.bsd_iff_sem_obstrucao: continuação com ordem finita em 1 para toda curva elíptica sobre ℚ, e ¬ObstrucaoBSD modeloCompleto"
+  }
+ ],
+ "folha_minima_dos_sete": {
+  "RH": {
+   "nome_lean": "ATK.EnunciadosOficiais.RH",
+   "reducao": "ATK.SubelosRH.rh_iff_RHAte",
+   "classe": "equivalente",
+   "certificado": "MotorGoals.reducao_1",
+   "folha_minima_lean": [
+    "∀ (T : ℝ) (s : ℂ), riemannZeta s = 0 → 0 < s.re → s.re < 1 → |s.im| ≤ T → s.re = 1 / 2"
+   ],
+   "estado": [
+    "PROOF_REQUIRED"
+   ]
+  },
+  "PNP": {
+   "nome_lean": "ATK.EnunciadosOficiais.PNP",
+   "reducao": "identidade",
+   "classe": "equivalente",
+   "certificado": "MotorGoals.reducao_8",
+   "folha_minima_lean": [
+    "ATK.LigacaoPNP.classeP ≠ ATK.LigacaoPNP.classeNP"
+   ],
+   "estado": [
+    "PROOF_REQUIRED"
+   ]
+  },
+  "NS": {
+   "nome_lean": "ATK.EnunciadosOficiais.NS",
+   "reducao": "identidade",
+   "classe": "equivalente",
+   "certificado": "MotorGoals.reducao_10",
+   "folha_minima_lean": [
+    "∀ (ν : ℝ),\n  0 < ν →\n    ∀ (u₀ : SchwartzMap ATK.LigacaoNS.E3 ATK.LigacaoNS.E3),\n      (∀ (x : ATK.LigacaoNS.E3), ATK.LigacaoNS.div (⇑u₀) x = 0) → ∃ U P, ATK.LigacaoNS.SolucaoGlobal ν (⇑u₀) U P"
+   ],
+   "estado": [
+    "PROOF_REQUIRED"
+   ]
+  },
+  "YM": {
+   "nome_lean": "ATK.YMOS.YM_OS",
+   "reducao": "identidade",
+   "classe": "equivalente",
+   "certificado": "MotorGoals.reducao_13",
+   "folha_minima_lean": [
+    "∀ (N : ℕ) (G : Subgroup ↥(ATK.YMOS.UN N)),\n  ATK.YMOS.CompactoSimples G →\n    ∀ (μ : MeasureTheory.Measure ↥G),\n      MeasureTheory.IsProbabilityMeasure μ →\n        μ.IsMulLeftInvariant →\n          ∃ W,\n            ATK.YMOS.LimiteContinuo μ W ∧\n              ATK.YMOS.OS1 W ∧\n                ATK.YMOS.OS2 W ∧ ATK.YMOS.OS3 W ∧ ATK.YMOS.NaoGaussiana W ∧ ∃ Δ, 0 < Δ ∧ ATK.YMOS.GapEuclidiano W Δ"
+   ],
+   "estado": [
+    "PROOF_REQUIRED"
+   ]
+  },
+  "BSD": {
+   "nome_lean": "ATK.EnunciadosOficiais.BSD",
+   "reducao": "ATK.CadeiaCompleta.bsd_iff_sem_obstrucao",
+   "classe": "equivalente",
+   "certificado": "MotorGoals.reducao_22",
+   "folha_minima_lean": [
+    "∀ (E : WeierstrassCurve ℚ), E.IsElliptic → ∃ F, ATK.LigacaoBSD.Continuacao E F ∧ analyticOrderAt F 1 ≠ ⊤",
+    "¬ATK.Obstrucoes.ObstrucaoBSD ATK.BSDRefinada.modeloCompleto"
+   ],
+   "estado": [
+    "WITNESS_REQUIRED",
+    "PROOF_REQUIRED"
+   ]
+  },
+  "Hodge": {
+   "nome_lean": "ATK.EnunciadosOficiais.Hodge",
+   "reducao": "identidade",
+   "classe": "equivalente",
+   "certificado": "MotorGoals.reducao_24",
+   "folha_minima_lean": [
+    "∀ (C : ATK.HodgeOficial.ConstrucoesHodge) (V : ATK.HodgeOficial.VariedadeProjetivaLisa) (p : ℕ)\n  (α : ATK.HodgeOficial.H2p (C.an V) p),\n  ATK.L3Base.IsHodgeClass (C.hodge V p) α → ∃ z ∈ ATK.HodgeOficial.CiclosCodim V.X p, C.cl V p z = α"
+   ],
+   "estado": [
+    "WITNESS_REQUIRED"
+   ]
+  },
+  "Beal": {
+   "nome_lean": "ATK.EnunciadosOficiais.Beal",
+   "reducao": "ATK.Conditional.Beal.beal_iff_gcdLowerBound",
+   "classe": "equivalente",
+   "certificado": "MotorGoals.reducao_27",
+   "folha_minima_lean": [
+    "∀ (a b c x y z : ℕ), 0 < a → 0 < b → 0 < c → 2 < x → 2 < y → 2 < z → a ^ x + b ^ y = c ^ z → 1 < a.gcd (b.gcd c)"
+   ],
+   "estado": [
+    "PROOF_REQUIRED"
+   ]
+  }
+ },
+ "evidencia_B1_B4_B9": {
+  "arquivo": "pesquisa/motor_goals/Evid.lean",
+  "log": "pesquisa/motor_goals/resultados/evid_B1_B4_B9.log",
+  "teoremas": {
+   "B1": "evid_B1 : ATK.Conditional.Riemann.BaezDuarteCriterion := ATK.BaezDuarteBridge.baezDuarteCriterion",
+   "B4": "evid_B4 : ATK.Conditional.PvsNP.CookLevin modeloPNP SAT := ATK.CookLevinNP.cookLevin",
+   "B9": "evid_B9 : ATK.BohrLandau.TeoremaBohrLandau := ATK.BLProva.bohrLandau"
+  },
+  "axiomas": "[propext, Classical.choice, Quot.sound] nos três",
+  "motor": "B1, B4 e B9 também fecham pelo motor (B4 só pelo motor); B3 fecha pelo motor e pela busca comum (ATK.NSCriterio.criterio)",
+  "nota": "o registro desses estados no GLOBAL_STATE já foi feito pelo #305/#308 (B1, B3, B4, B9 VERIFIED); aqui fica só a reconferência independente"
+ },
+ "descarga_dos_158_condicionais": {
+  "provas_usadas": 15,
+  "lista": "pesquisa/motor_goals/provas_descarga.txt",
+  "metodo": "para cada teorema condicional, cada hipótese fechada (que não depende de variáveis do enunciado) é casada por tipo (isDefEq) com uma das 15 provas; hipótese que menciona o próprio alvo não é descarregada (não circularidade); hipóteses sobre parâmetros (0 < ε etc.) não são obrigações",
+  "elaborados_na_d13f23b": 116,
+  "fora_do_ambiente_local": 42,
+  "classes": {
+   "hipotese_aberta": 33,
+   "condicionado_ao_proprio_alvo": 53,
+   "so_parametros": 24,
+   "integralmente_descarregado": 6
+  },
+  "integralmente_descarregados": [
+   "ATK.IntegracaoFCPNP.pneNP_iff_fc",
+   "ATK.JanelasOrdemK.nao_rh_de_janelaK",
+   "ATK.LigacaoBSDTestes.taylor_iff",
+   "ATK.ObligationChains.nao_rh_de_janela",
+   "ATK.ObligationChains.nao_rh_de_menor",
+   "ATK.ObligationChains.rh_iff_tn"
+  ],
+  "hipoteses_abertas_mais_frequentes": [
+   [
+    "ATK.LigacaoBSD.Modularidade",
+    7
+   ],
+   [
+    "FermatLastTheorem",
+    5
+   ],
+   [
+    "ATK.FechamentoO1.NecessidadeRH",
+    5
+   ],
+   [
+    "BddBelow ATK.DBN.S",
+    4
+   ],
+   [
+    "∀ s ∈ ATK.DBN.S, ∀ (t : ℝ), s ≤ t → t ∈ ATK.DBN.S",
+    4
+   ],
+   [
+    "ATK.DBN.S.Nonempty",
+    3
+   ],
+   [
+    "ATK.LigacaoBSD.ClayBSD",
+    3
+   ],
+   [
+    "ATK.BealDarmonMerel.DarmonMerel",
+    2
+   ],
+   [
+    "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto",
+    1
+   ],
+   [
+    "ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto",
+    1
+   ],
+   [
+    "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto",
+    1
+   ],
+   [
+    "ATK.ConcreteTerminalCertificate.ConcreteFive",
+    1
+   ]
+  ],
+  "nota": "os 42 fora do ambiente dependem de ATK.ZeroClasses.Hadamard (Mathlib ausente na d13f23b); NecessidadeRH, RvM, HadamardXi e LittlewoodSobRH aparecem abertas aqui só porque suas provas estão nesses módulos; a contagem completa sai no lote 3 do Railway, no pino"
+ },
+ "lacunas_de_formalizacao_conhecida": [
+  "ATK.LigacaoBSD.Modularidade",
+  "ATK.FC.HasseWeil.HasseWeilQ",
+  "ATK.BealDarmonMerel.DarmonMerel",
+  "ATK.Conditional.BSD.GrossZagierKolyvagin",
+  "de Bruijn: ATK.DBN.S.Nonempty, BddBelow ATK.DBN.S, monotonia de S",
+  "Newman: 0 ≤ ATK.DBN.Lambda",
+  "ATK.ZeroClasses.PontesRH.PonteRodgersTao",
+  "ATK.ZeroClasses.PontesRH.PonteDeBruijnNewman"
+ ],
+ "lacunas_de_formalizacao_conhecida_nota": "resultados publicados sem formalização no kernel: PROOF_REQUIRED, nunca tratados como provados",
+ "railway": {
+  "estado": "NAO_EXECUTADO (aguarda o sim do titular)",
+  "script": "pesquisa/motor_goals/motor-goals.sh",
+  "servico": "Shanti Draconis - M-Core / research / mcore-lean-audit (mesmo cache /data da auditoria)",
+  "o_que_roda": "fecho de 446 módulos no pino (só delta sobre o cache), motor nos lotes 1 e 2 e descarga dos 158 (lote 3); sem IA externa e sem API",
+  "ganho": "resultados no pino 56a0058, com os 95 módulos que caem na d13f23b; o que o kernel aceitar lá pode subir de VERIFICATION_REQUIRED",
+  "tempo_estimado_min": 50,
+  "recursos": "4 vCPU, 16 GB",
+  "custo_estimado_usd": "0,30 a 0,40 a preço de lista (4 × US$ 0,000463 + 16 × US$ 0,000231 por minuto)",
+  "teto_proposto_usd": 0.5,
+  "reimplantacoes": 1,
+  "risco": "o motor foi escrito contra Lean 4.34.1; se a API mudou na 4.35.0, o passo MOTOR_BUILD falha em segundos e o custo fica no build do fecho"
+ },
+ "arquivos": {
+  "MotorCore.lean": "8b0f908ab4ecaaf10f239fe8c033babeaf7f5762b6fbfd85d5da8bccbc37ba97",
+  "Vacuidade.lean": "8c2847e0612967f03184a262b2f2c4f9a682314303a1d8b3d548c50afc33bb20",
+  "Evid.lean": "4b5b0001da2e19adb8c5809b8597e326c82dff2fd81524547bb01b86f6b0aa56",
+  "Descarga.lean.tail": "cd214601196f15663116c34a82e118dfc11413e3981d749eeba0b3aa3dd53163",
+  "motor-goals.sh": "ba4e3516c72464b2b547c627dc681f47d935399d05096a040437f95656b4c3c0",
+  "fecho_pino.py": "b5afdcd6cd514a2eeab7156bb6f580d0f117a418543534acabfdd929e8a63015",
+  "gerar_run.py": "63fd52e4c0ab7a35fd443d80fe85eed2564fb92f73faeacdd7cbea688730c94e",
+  "resultados/final.json": "f5df35307b8e62030beffc2ea43039b9073bc6a8836233a6afa9870b98c19f47",
+  "resultados/descarga_158.json": "ea78075e882d02536c88b201dd844d5c1dca66d8a05a28bf7a11e787abb958e9",
+  "resultados/lote1.json": "e3dfcf4420130345cc46d1b625e6fe2db943ba98261d23880ffde80fd3d5958d",
+  "resultados/lote2.json": "ec94ca2959229f0d3eafc5ace600d766577966b1c889f2906f2096f3997ad994"
+ },
+ "detalhe_por_alvo": "pesquisa/motor_goals/resultados/final.json"
+}
