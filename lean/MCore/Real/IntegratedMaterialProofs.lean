@@ -1,3 +1,4 @@
+import MCore.Real.P01RawTotalizationProducer
 import MCore.K10
 import MCore.Real.P01FinalCertificate
 import MCore.Real.FinalProofAttack
@@ -40,3 +41,15 @@ theorem arbitrary_encoder_sat_lower_bound_impossible :
 end IntegratedMaterialProofs
 end Real
 end MCore
+
+namespace MCore.Real.IntegratedMaterialProofs
+
+/-! Exact parameter applications in the original consumer module. -/
+def material_machine_closed : P01FinalCertificate.P01MachineConstruction :=
+  P01RawTotalizationProducer.exactConstruction
+theorem material_consumer_closed : CanonicalSATNTMAttack.CanonicalSATMachineClosure :=
+  p01_of_material_machine material_machine_closed
+#print axioms material_machine_closed
+#print axioms material_consumer_closed
+
+end MCore.Real.IntegratedMaterialProofs

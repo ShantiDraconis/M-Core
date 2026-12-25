@@ -1,3 +1,4 @@
+import MCore.Real.P01RawTotalizationProducer
 import MCore.Real.P01WitnessPrepGlobal
 
 namespace MCore
@@ -31,3 +32,15 @@ theorem p01ConstructionGap_of_verifierPhase
 end P01VerifierPhaseMinCutStructural
 end Real
 end MCore
+
+namespace MCore.Real.P01VerifierPhaseMinCutStructural
+
+/-! Exact parameter applications in the original consumer module. -/
+theorem mechanical_min_cut_closed : P01MechanicalMinCut :=
+  ⟨P01RawTotalizationProducer.exactPhase⟩
+theorem mechanical_consumer_closed : P01FinalCertificate.P01ConstructionGap :=
+  p01ConstructionGap_of_verifierPhase mechanical_min_cut_closed
+#print axioms mechanical_min_cut_closed
+#print axioms mechanical_consumer_closed
+
+end MCore.Real.P01VerifierPhaseMinCutStructural

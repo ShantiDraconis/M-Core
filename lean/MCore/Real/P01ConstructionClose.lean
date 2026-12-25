@@ -1,3 +1,4 @@
+import MCore.Real.P01RawTotalizationProducer
 import MCore.Real.P01VerifierComposition
 import MCore.Real.P01FinalCertificate
 
@@ -57,3 +58,21 @@ theorem t1d_promotes (h : T1DTarget) :
 end P01ConstructionClose
 end Real
 end MCore
+
+namespace MCore.Real.P01ConstructionClose
+
+/-! Exact parameter applications in the original consumer module. -/
+def integrated_construction_closed : IntegratedSATNTMConstruction :=
+  P01RawTotalizationProducer.exactConstruction
+theorem integrated_consumer_closed : CanonicalSATNTMAttack.CanonicalSATMachineClosure :=
+  integrated_construction_closes_T1 integrated_construction_closed
+theorem t1d_target_closed : T1DTarget :=
+  ⟨integrated_construction_closed⟩
+theorem t1d_consumer_closed : CanonicalSATNTMAttack.CanonicalSATMachineClosure :=
+  t1d_promotes t1d_target_closed
+#print axioms integrated_construction_closed
+#print axioms integrated_consumer_closed
+#print axioms t1d_target_closed
+#print axioms t1d_consumer_closed
+
+end MCore.Real.P01ConstructionClose

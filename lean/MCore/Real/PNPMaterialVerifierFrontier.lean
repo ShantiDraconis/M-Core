@@ -1,3 +1,4 @@
+import MCore.Real.P01RawTotalizationProducer
 import MCore.Real.P01VerifierPhaseMinCutStructural
 import MCore.Real.PNPMaterialNPFrontier
 
@@ -54,3 +55,15 @@ theorem verifier_plus_lower_bound_builds_material
 end PNPMaterialVerifierFrontier
 end Real
 end MCore
+
+namespace MCore.Real.PNPMaterialVerifierFrontier
+
+/-! Exact parameter applications in the original consumer module. -/
+theorem canonical_verifier_min_cut_closed : CanonicalVerifierMinCut :=
+  ⟨P01RawTotalizationProducer.exactPhase⟩
+theorem canonical_verifier_consumer_closed : P01FinalCertificate.P01ConstructionGap :=
+  verifier_min_cut_closes_p01 canonical_verifier_min_cut_closed
+#print axioms canonical_verifier_min_cut_closed
+#print axioms canonical_verifier_consumer_closed
+
+end MCore.Real.PNPMaterialVerifierFrontier

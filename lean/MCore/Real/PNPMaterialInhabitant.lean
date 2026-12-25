@@ -1,3 +1,4 @@
+import MCore.Real.P01PostMinCutClosure
 import MCore.Real.CanonicalCircuitBits
 import MCore.Real.CanonicalFinalProof
 
@@ -108,3 +109,16 @@ theorem material_apriori_bound_PNP :
 end PNPMaterialInhabitant
 end Real
 end MCore
+
+namespace MCore.Real.PNPMaterialInhabitant
+
+/-! Exact parameter applications in the original consumer module. -/
+theorem sat_in_np_closed : CanonicalFinalProof.InNP CanonicalSATBits :=
+  P01PostMinCutClosure.canonical_sat_in_np_closed
+theorem material_with_np (h : ¬ CanonicalFinalProof.InP CanonicalSATBits) :
+    MaterialAprioriBoundPNP :=
+  material_apriori_bound_PNP_of sat_in_np_closed h
+#print axioms sat_in_np_closed
+#print axioms material_with_np
+
+end MCore.Real.PNPMaterialInhabitant

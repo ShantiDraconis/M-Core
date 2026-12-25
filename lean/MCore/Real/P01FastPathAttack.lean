@@ -1,3 +1,4 @@
+import MCore.Real.P01RawTotalizationProducer
 import MCore.Real.P01ConstructionClose
 import MCore.Real.P01IntegratedMachine
 import MCore.Real.P01FullVerifierPhysical
@@ -61,3 +62,16 @@ No endpoint proposition is assumed here.
 end P01FastPathAttack
 end Real
 end MCore
+
+namespace MCore.Real.P01FastPathAttack
+
+/-! Exact parameter applications in the original consumer module. -/
+theorem integrated_target_closed : P01IntegratedConstructionTarget :=
+  ⟨P01RawTotalizationProducer.exactConstruction⟩
+theorem integrated_target_consumer_closed :
+    CanonicalSATBoundary.SATInNPGap CanonicalCircuitBits.circuitBitEncoding :=
+  integrated_target_closes_P01 integrated_target_closed
+#print axioms integrated_target_closed
+#print axioms integrated_target_consumer_closed
+
+end MCore.Real.P01FastPathAttack

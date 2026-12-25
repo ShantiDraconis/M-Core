@@ -1,3 +1,4 @@
+import MCore.Real.P01RawTotalizationProducer
 import MCore.Real.P01FinalCertificate
 
 namespace MCore
@@ -182,3 +183,16 @@ theorem audited_material_closure
 end PNPDiscovery
 end Real
 end MCore
+
+namespace MCore.Real.PNPDiscovery
+
+/-! Exact parameter applications in the original consumer module. -/
+theorem physical_gap_closed : SATInNPPhysicalGap :=
+  ⟨P01RawTotalizationProducer.exactConstruction⟩
+theorem physical_gap_consumer_closed :
+    CanonicalFinalProof.InNP (CanonicalSATBoundary.SATBits CanonicalCircuitBits.circuitBitEncoding) :=
+  physical_gap_to_sat_in_np physical_gap_closed
+#print axioms physical_gap_closed
+#print axioms physical_gap_consumer_closed
+
+end MCore.Real.PNPDiscovery

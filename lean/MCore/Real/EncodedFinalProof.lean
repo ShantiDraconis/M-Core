@@ -1,3 +1,4 @@
+import MCore.Real.P01RawTotalizationProducer
 import MCore.Real.P01FinalCertificate
 import MCore.Real.CanonicalCircuitBits
 
@@ -141,3 +142,16 @@ theorem rigorousFinalExternal_to_ROOT
 
 end EncodedFinalProof
 end MCore.Real
+
+namespace MCore.Real.EncodedFinalProof
+
+/-! Exact parameter applications in the original consumer module. -/
+theorem encoded_sat_in_np_closed : EncodedSATInNP :=
+  encodedSATInNP_of_P01 P01RawTotalizationProducer.exactConstruction
+theorem encoded_separation_with_np (h : EncodedSATLowerBoundCertificate) :
+    EncodedMachinePneqNP :=
+  encoded_sat_boundary_implies_separation encoded_sat_in_np_closed h
+#print axioms encoded_sat_in_np_closed
+#print axioms encoded_separation_with_np
+
+end MCore.Real.EncodedFinalProof

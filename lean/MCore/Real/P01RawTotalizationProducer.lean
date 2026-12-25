@@ -398,3 +398,34 @@ theorem p01ConstructionGap_closed :
 end P01RawTotalizationProducer
 end Real
 end MCore
+
+namespace MCore.Real.P01RawTotalizationProducer
+
+/-! Exact parameter applications in the original consumer module. -/
+def exactCore : P01CheckedVerifierGlobalCoreV2.CheckedVerifierGlobalCore :=
+  rawDecodeNoneFailClosedProducer.toGlobalCore
+def exactPhase : P01IntegratedAssembly.P01VerifierPhase P01WitnessPrepGlobal.prepPhase.layout :=
+  exactCore.toVerifierPhase
+def exactConstruction : P01FinalCertificate.P01MachineConstruction :=
+  P01IntegratedAssembly.construction P01WitnessPrepGlobal.prepPhase exactPhase
+theorem raw_totalization_gap_closed : P01RawTotalizationMinCut.P01RawTotalizationGap :=
+  ⟨rawDecodeNoneFailClosedProducer⟩
+theorem raw_consumer_closed : P01FinalCertificate.P01ConstructionGap :=
+  P01RawTotalizationMinCut.raw_totalization_gap_closes_p01 raw_totalization_gap_closed
+theorem global_execution_gap_closed : P01CheckedVerifierGlobalCoreV2.P01MechanicalGlobalExecutionGap :=
+  ⟨exactCore⟩
+theorem global_consumer_closed : P01FinalCertificate.P01ConstructionGap :=
+  P01CheckedVerifierGlobalCoreV2.mechanical_gap_closes_p01 global_execution_gap_closed
+def exactOperationalBridge : CanonicalSATVerifier.VerifierToCanonicalNTMBridge :=
+  ⟨P01FinalCertificate.construction_closes_p01 ⟨exactConstruction⟩⟩
+theorem operationalBridge_closed :
+    CanonicalSATBoundary.SATInNPGap CanonicalCircuitBits.circuitBitEncoding :=
+  CanonicalSATVerifier.operational_bridge_closes_sat_in_np exactOperationalBridge
+#print axioms exactCore
+#print axioms exactPhase
+#print axioms exactConstruction
+#print axioms raw_consumer_closed
+#print axioms global_consumer_closed
+#print axioms operationalBridge_closed
+
+end MCore.Real.P01RawTotalizationProducer

@@ -1,3 +1,5 @@
+import MCore.Real.P01LegacyParameterDischarge
+import MCore.Real.P01RawTotalizationProducer
 import MCore.Real.CanonicalSATFrameMachineV2
 import MCore.Real.P01VerifiedRelation
 import MCore.Real.P01ComponentFailProof
@@ -97,3 +99,20 @@ end P01RecursiveFiniteControlFrontier
 end Real
 end MCore
 
+namespace MCore.Real.P01RecursiveFiniteControlFrontier
+
+/-! Exact parameter applications in the original consumer module. -/
+theorem exact_parser_closed : RecursiveFiniteControlParserClosed :=
+  P01LegacyParameterDischarge.originalClosure_proved
+theorem legacy_parser_closed : CanonicalSATParserAttack.RecursiveParserOperationalGap :=
+  recursive_parser_implies_legacy_parser exact_parser_closed
+theorem p01_target_closed : P01Target :=
+  P01RawTotalizationProducer.operationalBridge_closed
+theorem p01_consumer_closed : CanonicalSATNTMAttack.CanonicalSATMachineClosure :=
+  p01_promotion_requires_canonical_closure p01_target_closed
+#print axioms exact_parser_closed
+#print axioms legacy_parser_closed
+#print axioms p01_target_closed
+#print axioms p01_consumer_closed
+
+end MCore.Real.P01RecursiveFiniteControlFrontier

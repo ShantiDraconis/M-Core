@@ -1,3 +1,4 @@
+import MCore.Real.P01RawTotalizationProducer
 import MCore.Real.CanonicalFinalExternal
 import MCore.Real.P01WitnessPrepGlobal
 import MCore.Real.P02G21G22Attack
@@ -48,3 +49,15 @@ theorem minimalFinalExternal_to_OFFICIAL_ROOT
 
 end CanonicalFinalExternal
 end MCore.Real
+
+namespace MCore.Real.CanonicalFinalExternal
+
+/-! Exact parameter applications in the original consumer module. -/
+def remaining_verifier_closed : P01RemainingVerifier :=
+  P01RawTotalizationProducer.exactPhase
+theorem remaining_verifier_consumer_closed : P01FinalCertificate.P01ConstructionGap :=
+  p01Construction_of_verifier remaining_verifier_closed
+#print axioms remaining_verifier_closed
+#print axioms remaining_verifier_consumer_closed
+
+end MCore.Real.CanonicalFinalExternal

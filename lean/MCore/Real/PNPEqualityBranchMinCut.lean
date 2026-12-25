@@ -1,3 +1,4 @@
+import MCore.Real.CanonicalPSubsetNP
 
 import MCore.Real.P02TwoSidedOrientation
 import MCore.BackwardAudit.ClosedDiscriminant
@@ -78,3 +79,17 @@ def PNP_EQUALITY_BRANCH_OPEN_MATH : Prop :=
 end PNPEqualityBranchMinCut
 end Real
 end MCore
+
+namespace MCore.Real.PNPEqualityBranchMinCut
+
+/-! Exact parameter applications in the original consumer module. -/
+theorem p_subset_np_closed : ∀ L : CanonicalFinalProof.BitLanguage,
+    CanonicalFinalProof.InP L → CanonicalFinalProof.InNP L :=
+  CanonicalPSubsetNP.inP_subset_inNP
+theorem orientation_with_subset (T : CanonicalSATCompletenessTransfer) :
+    Nonempty (PNPFinalOrientation T p_subset_np_closed) :=
+  orient_from_canonicalSAT T p_subset_np_closed
+#print axioms p_subset_np_closed
+#print axioms orientation_with_subset
+
+end MCore.Real.PNPEqualityBranchMinCut

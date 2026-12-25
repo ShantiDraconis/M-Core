@@ -1,3 +1,4 @@
+import MCore.Real.CanonicalPSubsetNP
 
 import MCore.Real.PNPEqualityBranchMinCut
 
@@ -124,3 +125,18 @@ def PNP_COOK_LEVIN_OPEN_MATH : Prop :=
 end PNPCookLevinMaterialMinCut
 end Real
 end MCore
+
+namespace MCore.Real.PNPCookLevinMaterialMinCut
+
+/-! Exact parameter applications in the original consumer module. -/
+theorem p_subset_np_closed : ∀ L : CanonicalFinalProof.BitLanguage,
+    CanonicalFinalProof.InP L → CanonicalFinalProof.InNP L :=
+  CanonicalPSubsetNP.inP_subset_inNP
+theorem equality_with_subset (M : CanonicalSATCompletenessMaterializer)
+    (hSAT : CanonicalFinalProof.InP CanonicalSAT) :
+    ∀ L : CanonicalFinalProof.BitLanguage, CanonicalFinalProof.InP L ↔ CanonicalFinalProof.InNP L :=
+  materializer_closes_equality_branch M hSAT p_subset_np_closed
+#print axioms p_subset_np_closed
+#print axioms equality_with_subset
+
+end MCore.Real.PNPCookLevinMaterialMinCut

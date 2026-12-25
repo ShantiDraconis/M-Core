@@ -1,3 +1,4 @@
+import MCore.Real.P01RawTotalizationProducer
 import MCore.Real.P01WitnessPreservingPrep
 import MCore.Real.P01VerifierGateMachine
 import MCore.Real.P01FinalCertificate
@@ -56,3 +57,16 @@ theorem construction_only_closes
 end P01IntegratedNTMFrontier
 end Real
 end MCore
+
+namespace MCore.Real.P01IntegratedNTMFrontier
+
+/-! Exact parameter applications in the original consumer module. -/
+def integrated_construction_closed : IntegratedP01Construction :=
+  P01RawTotalizationProducer.exactConstruction
+theorem integrated_consumer_closed :
+    CanonicalSATBoundary.SATInNPGap CanonicalCircuitBits.circuitBitEncoding :=
+  construction_only_closes integrated_construction_closed
+#print axioms integrated_construction_closed
+#print axioms integrated_consumer_closed
+
+end MCore.Real.P01IntegratedNTMFrontier

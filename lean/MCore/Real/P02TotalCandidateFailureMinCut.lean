@@ -1,3 +1,4 @@
+import MCore.Real.P01PostMinCutClosure
 import MCore.Real.CanonicalCircuitBits
 import MCore.Real.CanonicalSATBoundary
 import MCore.Real.FailProofAllGaps
@@ -150,3 +151,15 @@ def TOTAL_SEMANTIC_FAILURE_OPEN_MATH : Prop :=
 end P02TotalCandidateFailureMinCut
 end Real
 end MCore
+
+namespace MCore.Real.P02TotalCandidateFailureMinCut
+
+/-! Exact parameter applications in the original consumer module. -/
+theorem sat_in_np_closed : CanonicalFinalProof.InNP CanonicalSAT :=
+  P01PostMinCutClosure.canonical_sat_in_np_closed
+theorem separation_with_np (P : TotalSemanticFailureProducer) : CanonicalFinalProof.PneqNP :=
+  totalSemanticFailureProducer_closes_internal_endpoint sat_in_np_closed P
+#print axioms sat_in_np_closed
+#print axioms separation_with_np
+
+end MCore.Real.P02TotalCandidateFailureMinCut

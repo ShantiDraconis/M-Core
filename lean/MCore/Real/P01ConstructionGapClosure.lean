@@ -1,3 +1,4 @@
+import MCore.Real.P01RawTotalizationProducer
 import MCore.Real.P01ConstructionClose
 import MCore.Real.P01WitnessIndexedReadProof
 import MCore.Real.P01FullVerifierPhysical
@@ -41,3 +42,15 @@ P01WitnessIndexedRead*. They do not themselves inhabit the terminal construction
 end P01ConstructionGapClosure
 end Real
 end MCore
+
+namespace MCore.Real.P01ConstructionGapClosure
+
+/-! Exact parameter applications in the original consumer module. -/
+def closure_data_closed : P01ClosureData :=
+  ⟨P01RawTotalizationProducer.exactConstruction⟩
+theorem closure_data_consumer_closed : CanonicalSATNTMAttack.CanonicalSATMachineClosure :=
+  closure_data_closed.closes
+#print axioms closure_data_closed
+#print axioms closure_data_consumer_closed
+
+end MCore.Real.P01ConstructionGapClosure
