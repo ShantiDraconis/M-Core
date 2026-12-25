@@ -1,0 +1,49 @@
+% gerado por papers/05-solucoes/gen_solucoes.py a partir de 44be1b5016f00ea2438d26ffbdff9e921413d0ab -- não editar
+\subsection*{Alvo e portões}
+O alvo é \D{ATK.YMOS.YM_OS} (\F{ATK/YMOsterwalderSchrader.lean}:180 @\,\texttt{44be1b5}), estado no registro \st{PROOF_REQUIRED}. 
+Portão de prova: \F{atk-kernel/ATK/Terminal/YM.lean} (ainda não existe no main). 
+Portão de refutação: \F{atk-kernel/ATK/Terminal/YMRefutacao.lean}, enunciado \texttt{$\neg$ (ClayYM modeloGenuino)}.
+
+\subsection*{O que o kernel já aceitou nesta rota}
+Equivalências, reduções, provas e descargas no registro com estado \st{VERIFIED} ou \st{CLOSED_MATH} (3).
+{\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+\textbf{Elo} & \textbf{Declaração Lean} & \textbf{Papel} & \textbf{Estado} & \textbf{Local (arquivo:linha @ commit)} & \textbf{Checkpoint do gate}\\\midrule\endhead
+\D{YM.c.clay_nucleo} & \D{ATK.YMOficial.clay_implica_nucleo} & redução & \textsf{\scriptsize VERIFIED} & \F{ATK/YMOficial.lean}:158 @\,\texttt{44be1b5} & {\scriptsize ---}\\
+\D{YM.c.trivial} & \D{ATK.YMOficial.trivial_nao_e_nao_trivial} & prova & \textsf{\scriptsize VERIFIED} & \F{ATK/YMOficial.lean}:203 @\,\texttt{44be1b5} & {\scriptsize ---}\\
+\D{w_YM.F1} & \D{ATK.SubelosOutros.ym_iff} & equivalência & \textsf{\scriptsize VERIFIED} & \F{ATK/SubelosOutros.lean}:80 @\,\texttt{44be1b5} & {\scriptsize COMPILADO \texttt{f1f867a}}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{família YMGrupo N G de w\_YM (SUBELOS\_20261222.json); equivalente ao alvo}}\\
+\bottomrule
+\end{longtable}}
+\subsection*{Passos da rota ainda sem certificado}
+O que o registro dá como faltando para o alvo: YM\_OS: limite contínuo de Wilson, OS0--OS3, não gaussiana, lacuna euclidiana $\Delta$ > 0; ponte OS $\to$ Wightman (YMNucleo) PROOF\_REQUIRED
+{\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+\textbf{Elo} & \textbf{Declaração Lean} & \textbf{Papel} & \textbf{Estado} & \textbf{Local (arquivo:linha @ commit)} & \textbf{Checkpoint do gate}\\\midrule\endhead
+\D{YM.0} & \D{ATK.Conditional.YangMills.YMModel} & definição & \textsf{\scriptsize PARAMETER\_\allowbreak{}UNRESOLVED} & \F{ATK/Conditional/YangMills.lean}:26 @\,\texttt{44be1b5} & {\scriptsize ---}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{modelo L5}}\\
+\D{YM.OS0} & \D{ATK.YMOS.LimiteContinuo} & passo aberto & \textsf{\scriptsize PROOF\_\allowbreak{}REQUIRED} & \F{ATK/YMOsterwalderSchrader.lean}:168 @\,\texttt{44be1b5} & {\scriptsize COMPILADO \texttt{818ee71}}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{não avaliado}}\\
+\D{YM.OS1} & \D{ATK.YMOS.OS1} & passo aberto & \textsf{\scriptsize PROOF\_\allowbreak{}REQUIRED} & \F{ATK/YMOsterwalderSchrader.lean}:57 @\,\texttt{44be1b5} & {\scriptsize COMPILADO \texttt{818ee71}}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{não avaliado}}\\
+\D{YM.OS2} & \D{ATK.YMOS.OS2} & passo aberto & \textsf{\scriptsize PROOF\_\allowbreak{}REQUIRED} & \F{ATK/YMOsterwalderSchrader.lean}:70 @\,\texttt{44be1b5} & {\scriptsize COMPILADO \texttt{818ee71}}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{não avaliado}}\\
+\D{YM.OS3} & \D{ATK.YMOS.OS3} & passo aberto & \textsf{\scriptsize PROOF\_\allowbreak{}REQUIRED} & \F{ATK/YMOsterwalderSchrader.lean}:62 @\,\texttt{44be1b5} & {\scriptsize COMPILADO \texttt{818ee71}}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{não avaliado}}\\
+\D{YM.NG} & \D{ATK.YMOS.NaoGaussiana} & passo aberto & \textsf{\scriptsize PROOF\_\allowbreak{}REQUIRED} & \F{ATK/YMOsterwalderSchrader.lean}:98 @\,\texttt{44be1b5} & {\scriptsize COMPILADO \texttt{818ee71}}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{não avaliado}}\\
+\D{YM.gap} & \D{ATK.YMOS.GapEuclidiano} & passo aberto & \textsf{\scriptsize PROOF\_\allowbreak{}REQUIRED} & \F{ATK/YMOsterwalderSchrader.lean}:79 @\,\texttt{44be1b5} & {\scriptsize COMPILADO \texttt{818ee71}}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{não avaliado}}\\
+\D{YM.ponte} & \D{ATK.ResiduoYM.OSConverse} & passo aberto & \textsf{\scriptsize PROOF\_\allowbreak{}REQUIRED} & \F{ATK/ResiduoYM.lean}:31 @\,\texttt{44be1b5} & {\scriptsize COMPILADO \texttt{aa74909}}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{ponte OS $\to$ Wightman (YMNucleo); não avaliado}}\\
+\bottomrule
+\end{longtable}}
+\subsection*{Repositórios relacionados}
+Resultados de kernel por repositório, de \texttt{ShantiDraconis/mvei-formal-public} @\,\texttt{d6308a4}. ``Fechado'' quer dizer que o kernel aceitou o enunciado como escrito naquele arquivo, com os axiomas padrão; não é afirmação sobre o problema aberto.
+\begin{center}\small\begin{tabular}{@{}llrrr@{}}\toprule
+Repositório & Commit de origem & Fechados & Condicionais & Abertos\\\midrule
+\texttt{millennium-yang-mills} & \texttt{0ab4288} (2026-10-08) & 17 & 0 & 1\\
+\texttt{-millennium-bsd-hodge-yangmills-I} & \texttt{1659b5e} (2026-09-27) & 17 & 0 & 0\\
+\bottomrule\end{tabular}\end{center}
