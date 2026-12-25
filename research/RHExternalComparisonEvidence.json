@@ -31,10 +31,36 @@
       "gainLowerBound"
     ],
     "exact_upper": 5,
-    "internal_correspondence": "PENDING",
+    "internal_correspondence": "EXISTING_RH_EQUIVALENCE_CHAIN_RECOVERED; DIRECT_OPENAI_GAIN_MAPPING_PENDING",
     "kernel": "NOT_RUN",
     "terminal_certified": false
   },
   "preserve_existing_routes": true,
-  "scope": "RH only; no evidence for promotion of other conjectures"
+  "scope": "RH only; no evidence for promotion of other conjectures",
+  "existing_internal_chain": {
+    "status": "SOURCE_VERIFIED_PROOF_TERMS_PRESENT",
+    "kernel_revalidation": "PENDING",
+    "files": [
+      "atk-kernel/ATK/HerancaRH.lean",
+      "atk-kernel/ATK/RHExternalBridge.lean",
+      "atk-kernel/ATK/Reformulacoes.lean",
+      "atk-kernel/ATK/Terminal/RH.lean"
+    ],
+    "theorems": [
+      "ATK.NecessidadeRH.rh_iff_DN",
+      "ATK.RHExternalBridge.exact_limit",
+      "ATK.RHExternalBridge.exact_infimum",
+      "ATK.RHExternalBridge.producer",
+      "ATK.Reformulacoes.rh_iff_forma_quadratica",
+      "ATK.Reformulacoes.rh_iff_residuo",
+      "ATK.Reformulacoes.rh_iff_certificados",
+      "ATK.HerancaRH.herdado_DN",
+      "ATK.Terminal.RH.produtor",
+      "ATK.Terminal.RH.terminal"
+    ],
+    "external_dependency": "lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207",
+    "classification": "external inheritance; not independent M-Core proof",
+    "shared_landau_node": "ATK.ZeroClasses.Unilateral.landau",
+    "equivalences_documented": 98
+  }
 }
