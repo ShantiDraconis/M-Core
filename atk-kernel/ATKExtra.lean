@@ -416,6 +416,8 @@ import ATK.UniversalResidualIdentity
 -- repetidas (importa os módulos SD001 de mesmo enunciado).
 import ATK.ClassicalLogOrder
 import ATK.ClosedMathRotas
+import ATK.DInfinitoProvado
+import ATK.LigacaoBSDTestesProvado
 import ATK.ResidualCriticalOrder
 import ATK.SD001CompleteAudit
 import ATK.UniversalIndeterminacy
