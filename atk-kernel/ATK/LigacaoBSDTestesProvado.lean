@@ -6,6 +6,8 @@ Separado de `ATK.LigacaoBSDTestes` (commit 73e5b4a9) para desfazer o ciclo de im
 LigacaoBSDTestes → MordellWeilGeral → BSDInvariantes → L4Base → LigacaoBSDTestes; os nomes não mudam.
 -/
 
+open Filter Topology ATK.LigacaoBSD
+
 namespace ATK.LigacaoBSDTestes
 
 /-- Taylor form with the proved Mordell–Weil parameter supplied directly. -/
