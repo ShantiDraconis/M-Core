@@ -1,3 +1,4 @@
+import MCore.Real.P01GlobalParserBound
 import MCore.Real.CanonicalSATSlotLogMachine
 import MCore.Real.CanonicalSATSlotParserSpec
 
@@ -223,3 +224,30 @@ end CanonicalSATRecursiveParserMachine
 end Real
 end MCore
 
+namespace MCore.Real.CanonicalSATRecursiveParserMachine
+
+open CanonicalFinalProof CanonicalSATParserAttack
+theorem exact_machine_identification :
+    parserMachine = CanonicalSATParserMachine.parserMachine := by
+  unfold parserMachine CanonicalSATParserMachine.parserMachine
+  congr 1
+  funext q symbol
+  cases symbol with
+  | none => rfl
+  | some b => cases b <;> rfl
+def exactClosureProof : ParserClosureProof :=
+  { halts := by
+      unfold ParserHalts
+      rw [exact_machine_identification]
+      exact P01GlobalParserBound.exact_parser_witness.halts
+    correct := by
+      unfold ParserCorrect
+      rw [exact_machine_identification]
+      exact P01GlobalParserBound.exact_simulation_correct }
+theorem exactClosure_proved : CanonicalRecursiveParserOperationalGap :=
+  closure_gives_operational_gap exactClosureProof
+#print axioms exact_machine_identification
+#print axioms exactClosureProof
+#print axioms exactClosure_proved
+
+end MCore.Real.CanonicalSATRecursiveParserMachine

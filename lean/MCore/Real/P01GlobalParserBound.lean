@@ -1,3 +1,4 @@
+import MCore.Real.CanonicalSATParserNTM
 import MCore.Real.P01GlobalParserRuntime
 
 namespace MCore
@@ -980,3 +981,33 @@ theorem slot_parser_machine_simulation_certificate :
 end P01GlobalParserBound
 end Real
 end MCore
+
+namespace MCore.Real.P01GlobalParserBound
+
+open CanonicalFinalProof CanonicalSATParserMachine CanonicalSATParserAttack
+open CanonicalSATRecursiveParserSimulation CanonicalSATParserNTM
+
+def exact_parser_witness : SlotParserMachineSimulationCertificate :=
+  slot_parser_machine_simulation_certificate
+theorem exact_parser_gap : ParserSimulationGap := ⟨exact_parser_witness⟩
+theorem exact_simulation_correct :
+    ∀ bits : BitString,
+      parserAccepting
+        (parserMachine.run (parserTimeBound bits.length)
+          (initialTMConfig parserMachine bits)).state = true
+      ↔ ∃ c : CircuitK1.Circuit, CanonicalCircuitBits.decodeCircuit bits = some c :=
+  simulation_correct exact_parser_witness
+theorem exact_parser_operational_gap : CanonicalRecursiveParserOperationalGap :=
+  parserSimulationGap_closes exact_parser_gap
+theorem exact_parser_ntm_phase : Nonempty ParserNTMPhaseCertificate :=
+  parserSimulationGap_to_ntm_phase exact_parser_gap
+theorem exact_legacy_parser_gap : RecursiveParserOperationalGap :=
+  canonical_recursive_parser_closes_legacy_gap exact_parser_operational_gap
+#print axioms exact_parser_witness
+#print axioms exact_parser_gap
+#print axioms exact_simulation_correct
+#print axioms exact_parser_operational_gap
+#print axioms exact_parser_ntm_phase
+#print axioms exact_legacy_parser_gap
+
+end MCore.Real.P01GlobalParserBound
