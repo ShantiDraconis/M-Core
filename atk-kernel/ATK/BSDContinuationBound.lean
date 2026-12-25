@@ -1,3 +1,4 @@
+import ATK.MordellWeilGeral
 import ATK.BSDDirichletBound
 import ATK.LigacaoBSDTestes
 import ATK.BSDRefinada
@@ -41,9 +42,19 @@ theorem full_of_remaining (hMW : MordellWeil)
   (ATK.BSDRefinada.bsdFull_iff (modularidade_of_refined hO7) hMW).mp
     (ATK.Conditional.BSD.bsd_conditional hB6 hO6 hO7)
 
+/-- Composition with the exact Mordell–Weil producer supplied. -/
+theorem full_of_remaining_proved
+    (hB6 : ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto)
+    (hO6 : ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto)
+    (hO7 : ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto) :
+    ATK.BSDRefinada.ClayBSDCompleto :=
+  full_of_remaining ATK.MordellWeilGeral.mordellWeil hB6 hO6 hO7
+
 end ATK.BSDContinuationBound
 
 #print axioms ATK.BSDContinuationBound.finite_order_of_continuation
 #print axioms ATK.BSDContinuationBound.modularidade_iff_continuation
 #print axioms ATK.BSDContinuationBound.modularidade_of_refined
 #print axioms ATK.BSDContinuationBound.full_of_remaining
+
+#print axioms ATK.BSDContinuationBound.full_of_remaining_proved
