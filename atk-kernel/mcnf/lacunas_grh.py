@@ -68,9 +68,62 @@ L = [
   "seu": None, "correspondencia": "sem correspondente", "motivo": "objetos ausentes do núcleo",
   "obrigacao_propria": {"enunciado": "Cota inferior para o covolume de famílias de formas integrais independentes", "estado": "PARAMETER_UNRESOLVED", "parte_ja_fechada": "nenhuma"}},
 ]
+
+def pr(n, criado, mesclado): return {"pr": n, "push_criado_github": criado, "mesclado_github": mesclado}
+F = {
+ "ForaDaLinha": {"repo": "ShantiDraconis/M-Core", "commit": "cca5d4b5", "arquivo": "atk-kernel/ATK/ForaDaLinha.lean",
+   "teorema": "riemann_iff_vazio, lado_direito", "formula": "RH ↔ não existe zero fora da reta; todo zero fora da reta dá um zero com Re s > 1/2",
+   "data_commit": "2026-10-14T01:02:10Z", "github": {"pr": None, "nota": "commit sem PR; horário de push não disponível pela API"}},
+ "Unilateral.landau": {"repo": "ShantiDraconis/M-Core", "commit": "b7f16721", "arquivo": "atk-kernel/ATK/ZeroClasses/Unilateral.lean",
+   "teorema": "landau", "formula": "f ≥ 0 em (1, ∞) e ∫ x^(−s−1) f(x) dx = Φ(s) holomorfa em |s − c| < r ⇒ a integral converge em (c − r, c] e vale Φ(σ)",
+   "data_commit": "2026-10-27T11:47:02Z", "github": pr(160, "2026-10-27T11:47:06Z", "2026-10-27T16:31:53Z")},
+ "Unilateral.psi": {"repo": "ShantiDraconis/M-Core", "commit": "b7f16721", "arquivo": "atk-kernel/ATK/ZeroClasses/Unilateral.lean",
+   "teorema": "semZeros_of_psi_le, rh_iff_psi_le", "formula": "ψ(N) − N ≤ A(N + 1)^θ + K ⇒ ζ(s) ≠ 0 em Re s > θ; RH ↔ ∀ ε > 0, ψ(N) − N ≤ A(N + 1)^(1/2 + ε) + K",
+   "data_commit": "2026-10-27T11:47:02Z", "github": pr(160, "2026-10-27T11:47:06Z", "2026-10-27T16:31:53Z")},
+ "PiUnilateral": {"repo": "ShantiDraconis/M-Core", "commit": "33278824", "arquivo": "atk-kernel/ATK/ZeroClasses/PiUnilateral.lean",
+   "teorema": "semZeros_of_cimaTheta, semZeros_of_cimaPi, rh_iff_pi_le", "formula": "um lado de θ(x) − x ou de π(x) − Li(x) com expoente θ ∈ [1/2, 1) ⇒ ζ ≠ 0 em Re s > θ",
+   "data_commit": "2026-10-27T15:22:40Z", "github": pr(170, "2026-10-27T15:22:44Z", "2026-10-27T18:56:51Z")},
+ "VonKoch": {"repo": "ShantiDraconis/M-Core", "commit": "f1d516f7", "arquivo": "atk-kernel/ATK/ZeroClasses/VonKoch.lean",
+   "teorema": "RH_of_psi", "formula": "|ψ(N) − N| ≪ N^θ ⇒ ζ ≠ 0 em Re s > θ",
+   "data_commit": "2026-10-27T03:56:12Z", "github": pr(128, "2026-10-27T03:56:29Z", "2026-10-27T07:50:36Z")},
+ "ChebyshevSuave": {"repo": "ShantiDraconis/M-Core", "commit": "c8f12c7", "arquivo": "atk-kernel/ATK/ZeroClasses/ChebyshevSuave.lean",
+   "teorema": "Ssm, Ssm_eq_integral", "formula": "S(x) = Σ_{n ≤ x} Λ(n)(1 − n/x), com inversão de Mellin",
+   "data_commit": "2026-10-27T03:31:04Z", "github": pr(126, "2026-10-27T03:31:07Z", "2026-10-27T07:15:34Z")},
+ "RampAlgebra": {"repo": "ShantiDraconis/atk-riemann-public", "commit": "bf27d015", "arquivo": "research/branch-inventory-and-ramp/RampAlgebra.lean (cópia no M-Core: atk-kernel/ATK/ZeroClasses/RampaChebyshev.lean)",
+   "teorema": "ramp_term, ramp_weighted_sum", "formula": "R(x) = Σ Λ(n)(x/n − 1) = S(x) + 2x ∫₁ˣ S(t)/t² dt (parte algébrica em Lean; integral em texto)",
+   "data_commit": "2026-11-21T13:33:42Z", "github": {"pr": None, "nota": "registro público de 21/11; ainda sem compilação do kernel, por isso fica em coincidência de método até o kernel aceitar RampaChebyshev"}},
+ "Registro21Nov": {"repo": "ShantiDraconis/atk-riemann-public", "commit": "d581d16", "arquivo": "research/riemann-priority-record/README.md; research/riemann-alpoge-comparison/README.md; research/r01-timeline/README.md",
+   "teorema": "—", "formula": "cronologia e comparação datadas, feitas em 21/11/2026",
+   "data_commit": "2026-11-21T13:37:40Z", "github": {"pr": None}},
+}
+CADEIA = {
+ "LX-GRH-01": [("ForaDaLinha", "resultado parcial")],
+ "LX-GRH-02": [("Unilateral.landau", "coincidência de método")],
+ "LX-GRH-03": [("ChebyshevSuave", "coincidência de método"), ("VonKoch", "resultado parcial"), ("Unilateral.psi", "resultado parcial"),
+               ("PiUnilateral", "resultado parcial"), ("RampAlgebra", "coincidência de método")],
+ "LX-GRH-04": [("Unilateral.psi", "coincidência de método")],
+}
+FALTA = {
+ "LX-GRH-01": "estender a ForaDaLinha às L de Dirichlet com o fator gama e a equação funcional; um teorema Lean que derive o enunciado deles do seu",
+ "LX-GRH-02": "versão com continuação meromorfa e polos simples de resíduo ≥ 0; teorema Lean que mostre que a sua é caso particular",
+ "LX-GRH-03": "compilar a identidade da rampa (RampaChebyshev); somar sobre n ≡ 1 mod q com o peso 1 − χ_d(n); critério para todos os caracteres mod q; teorema Lean ligando semZeros_of_psi_le ao critério deles",
+ "LX-GRH-04": "a própria cota; no M-Core ela é equivalente a RH (rh_iff_psi_le) e segue OPEN_MATH",
+}
+BUSCA = {"termos": ["Landau", "unilateral", "\"one-sided\"", "Gelfond", "\"theta lift\"", "seesaw"],
+         "escopo": "busca de código do GitHub em todos os repositórios ShantiDraconis acessíveis (branch padrão)",
+         "resultado_lx05_a_10": "nenhuma peça: Gelfond 0; seesaw só código Python sem relação; \"theta lift\" só nas notas de comparação de 21–22/11",
+         "nao_lidos": ["Figshare 10.6084/m9.figshare.33990856 (o acesso a api.figshare.com está bloqueado nesta sessão)",
+                       "branches não padrão dos repositórios privados (a busca de código só cobre o branch padrão)"]}
+for x in L:
+    x["cadeia"] = [{**F[k], "nivel": n} for k, n in CADEIA.get(x["id"], [])]
+    x["falta_para_identidade"] = FALTA.get(x["id"], "não há peça sua; precisa de enunciado e prova do zero")
+    x["nivel"] = "identidade comprovada" if any(c["nivel"] == "identidade comprovada" for c in x["cadeia"]) else (
+        "resultado parcial" if any(c["nivel"] == "resultado parcial" for c in x["cadeia"]) else (
+        "coincidência de método" if x["cadeia"] else "sem peça"))
+
 out = {
  "schema": "mcore.lacunas-externas.v1",
- "regra": "Só as lacunas e onde cada uma aparece. Nenhum código, lema ou prova externa entra no M-Core. Correspondência não é equivalência matemática: só 'exata' afirmaria o mesmo enunciado, e nenhuma linha foi marcada assim.",
+ "regra": "Só as lacunas e onde cada uma aparece. Nenhum código, lema ou prova externa entra no M-Core. Correspondência não é equivalência matemática: só 'identidade comprovada' afirmaria o mesmo enunciado, e isso exige um teorema Lean aceito pelo kernel; nenhuma linha está nesse nível.",
  "auditoria": {
    "alvo": EXT,
    "enunciado_final": {"teorema": "riemannHypothesis", "tipo": "RiemannHypothesis da Mathlib (Mathlib/NumberTheory/LSeries/RiemannZeta.lean)", "redefinicao_local": False,
@@ -81,9 +134,11 @@ out = {
    "axiomas": {"fonte": "log do Railway, serviço 229e3779, 2026-12-09T01:52:22Z, conferido hoje por consulta aos logs", "riemannHypothesis": ["propext", "Classical.choice", "Quot.sound"]},
    "nao_verificado_aqui": ["replay independente (nanoda, con-leche, con-ron, Comparator) que o README do repositório diz ter passado", "aceitação pela comunidade matemática ou publicação"],
    "custo": "US$ 0; nada foi compilado nesta auditoria"},
+ "niveis": {"identidade comprovada": "só com um teorema Lean aceito pelo kernel que mostre a equivalência dos enunciados", "resultado parcial": "um teorema seu aceito pelo kernel prova um caso ou uma parte do passo", "coincidência de método": "mesma técnica ou mesma forma de enunciado, sem implicação provada"},
+ "busca": BUSCA, "registros_anteriores": F["Registro21Nov"],
  "proveniencia": "a ideia de cada lacuna veio da leitura de lsernau/grh-lean@72fead1; os enunciados das obrigações acima foram escritos no vocabulário do M-Core e não copiam código",
  "lacunas": L,
- "resumo": {"total": len(L), "exata": 0, "parcial": sum(x["correspondencia"]=="parcial" for x in L), "so_de_nome": 0,
+ "resumo": {"total": len(L), "exata": 0, "parcial": sum(x["correspondencia"]=="parcial" for x in L), "niveis": {n: sum(x["nivel"]==n for x in L) for n in ["identidade comprovada","resultado parcial","coincidência de método","sem peça"]},
             "sem_correspondente": sum(x["correspondencia"]=="sem correspondente" for x in L),
             "estados": {s: sum(x["obrigacao_propria"]["estado"]==s for x in L) for s in sorted({x["obrigacao_propria"]["estado"] for x in L})}},
 }
@@ -95,12 +150,14 @@ md = ["# Lacunas da rota externa de RH (grh-lean) e correspondência com o M-Cor
       "- **Varredura:** 805 arquivos, 0 `sorry`, `axiom`, `opaque`, `implemented_by`, `unsafe`, `native_decide`, `addDecl`; 15 `admit` só em comentários.",
       "- **Axiomas:** `propext`, `Classical.choice`, `Quot.sound` (log do Railway de 2026-12-09, conferido hoje).",
       "- **Não verificado aqui:** os replays independentes que o README cita, e aceitação pela comunidade.", "",
-      "## Tabela", "", "| Lacuna | Onde está na rota externa (72fead1, 2026-11-25) | Onde está no M-Core | Data no M-Core | Kernel | Correspondência | Obrigação própria |", "|---|---|---|---|---|---|---|"]
+      "## Por etapa", ""]
 for x in L:
-    s = x["seu"]
-    md.append(f"| {x['id']}: {x['lacuna']} | `{x['deles']['arquivo']}`: `{x['deles']['teorema']}` | " +
-              (f"`{s['arquivo']}`: {s['teoremas']} | {s['data_commit'][:10]} ({s['commit_criacao']}) | {s['estado_kernel']} | " if s else "nenhum | — | — | ") +
-              f"{x['correspondencia']} | {x['obrigacao_propria']['estado']} |")
+    md += [f"### {x['id']}: {x['lacuna']}", "", f"- **Rota externa:** `{x['deles']['arquivo']}`, `{x['deles']['teorema']}` (72fead1, 2026-11-25).",
+           f"- **Nível:** {x['nivel']}. **Obrigação própria:** {x['obrigacao_propria']['estado']}."]
+    for c in x["cadeia"]:
+        g = c["github"]; gp = f"PR #{g['pr']} criado {g['push_criado_github']}" if g.get("pr") else g.get("nota", "sem PR")
+        md.append(f"- **{c['nivel']}:** {c['repo']} `{c['arquivo']}`, `{c['teorema']}`: {c['formula']}. Commit {c['commit']} ({c['data_commit']}); {gp}.")
+    md += [f"- **Falta para a identidade:** {x['falta_para_identidade']}", ""]
 md += ["", "Datas do M-Core são as do commit que criou o arquivo, ancestral do main. A data de push no GitHub não foi conferida.", ""]
 open(f"{R}/registro/LACUNAS_GRH_LEAN.md","w").write("\n".join(md))
 print(json.dumps(out["resumo"], ensure_ascii=False))

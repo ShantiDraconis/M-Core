@@ -1,6 +1,6 @@
 {
   "schema": "mcore.lacunas-externas.v1",
-  "regra": "Só as lacunas e onde cada uma aparece. Nenhum código, lema ou prova externa entra no M-Core. Correspondência não é equivalência matemática: só 'exata' afirmaria o mesmo enunciado, e nenhuma linha foi marcada assim.",
+  "regra": "Só as lacunas e onde cada uma aparece. Nenhum código, lema ou prova externa entra no M-Core. Correspondência não é equivalência matemática: só 'identidade comprovada' afirmaria o mesmo enunciado, e isso exige um teorema Lean aceito pelo kernel; nenhuma linha está nesse nível.",
   "auditoria": {
     "alvo": {
       "repo": "lsernau/grh-lean",
@@ -48,6 +48,38 @@
     ],
     "custo": "US$ 0; nada foi compilado nesta auditoria"
   },
+  "niveis": {
+    "identidade comprovada": "só com um teorema Lean aceito pelo kernel que mostre a equivalência dos enunciados",
+    "resultado parcial": "um teorema seu aceito pelo kernel prova um caso ou uma parte do passo",
+    "coincidência de método": "mesma técnica ou mesma forma de enunciado, sem implicação provada"
+  },
+  "busca": {
+    "termos": [
+      "Landau",
+      "unilateral",
+      "\"one-sided\"",
+      "Gelfond",
+      "\"theta lift\"",
+      "seesaw"
+    ],
+    "escopo": "busca de código do GitHub em todos os repositórios ShantiDraconis acessíveis (branch padrão)",
+    "resultado_lx05_a_10": "nenhuma peça: Gelfond 0; seesaw só código Python sem relação; \"theta lift\" só nas notas de comparação de 21–22/11",
+    "nao_lidos": [
+      "Figshare 10.6084/m9.figshare.33990856 (o acesso a api.figshare.com está bloqueado nesta sessão)",
+      "branches não padrão dos repositórios privados (a busca de código só cobre o branch padrão)"
+    ]
+  },
+  "registros_anteriores": {
+    "repo": "ShantiDraconis/atk-riemann-public",
+    "commit": "d581d16",
+    "arquivo": "research/riemann-priority-record/README.md; research/riemann-alpoge-comparison/README.md; research/r01-timeline/README.md",
+    "teorema": "—",
+    "formula": "cronologia e comparação datadas, feitas em 21/11/2026",
+    "data_commit": "2026-11-21T13:37:40Z",
+    "github": {
+      "pr": null
+    }
+  },
   "proveniencia": "a ideia de cada lacuna veio da leitura de lsernau/grh-lean@72fead1; os enunciados das obrigações acima foram escritos no vocabulário do M-Core e não copiam código",
   "lacunas": [
     {
@@ -77,7 +109,24 @@
         "enunciado": "Para todo caráter de Dirichlet χ: se L(s, χ) não se anula em Re s > 1/2 (fora do polo), todo zero com 0 < Re s < 1 tem Re s = 1/2",
         "estado": "PROOF_REQUIRED",
         "parte_ja_fechada": "caso ζ: VERIFIED (ForaDaLinha no kernel)"
-      }
+      },
+      "cadeia": [
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "cca5d4b5",
+          "arquivo": "atk-kernel/ATK/ForaDaLinha.lean",
+          "teorema": "riemann_iff_vazio, lado_direito",
+          "formula": "RH ↔ não existe zero fora da reta; todo zero fora da reta dá um zero com Re s > 1/2",
+          "data_commit": "2026-10-14T01:02:10Z",
+          "github": {
+            "pr": null,
+            "nota": "commit sem PR; horário de push não disponível pela API"
+          },
+          "nivel": "resultado parcial"
+        }
+      ],
+      "falta_para_identidade": "estender a ForaDaLinha às L de Dirichlet com o fator gama e a equação funcional; um teorema Lean que derive o enunciado deles do seu",
+      "nivel": "resultado parcial"
     },
     {
       "id": "LX-GRH-02",
@@ -106,7 +155,25 @@
         "enunciado": "Landau para transformadas de f ≥ 0 com continuação meromorfa de polos simples em Re s > 0 e resíduos ≥ 0 no eixo real",
         "estado": "PROOF_REQUIRED",
         "parte_ja_fechada": "versão holomorfa no disco: VERIFIED (Unilateral.landau)"
-      }
+      },
+      "cadeia": [
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "b7f16721",
+          "arquivo": "atk-kernel/ATK/ZeroClasses/Unilateral.lean",
+          "teorema": "landau",
+          "formula": "f ≥ 0 em (1, ∞) e ∫ x^(−s−1) f(x) dx = Φ(s) holomorfa em |s − c| < r ⇒ a integral converge em (c − r, c] e vale Φ(σ)",
+          "data_commit": "2026-10-27T11:47:02Z",
+          "github": {
+            "pr": 160,
+            "push_criado_github": "2026-10-27T11:47:06Z",
+            "mesclado_github": "2026-10-27T16:31:53Z"
+          },
+          "nivel": "coincidência de método"
+        }
+      ],
+      "falta_para_identidade": "versão com continuação meromorfa e polos simples de resíduo ≥ 0; teorema Lean que mostre que a sua é caso particular",
+      "nivel": "coincidência de método"
     },
     {
       "id": "LX-GRH-03",
@@ -135,7 +202,80 @@
         "enunciado": "Cota de um lado para a soma de Λ(n)(1 − χ_d(n))(1/n − 1/x) em n ≡ 1 mod q, menos log x/φ(q) e a constante, com expoente β − 1, para todo primo d de uma classe ⇒ L(ρ, ψ) ≠ 0 em Re ρ > β para todo ψ mod q",
         "estado": "PROOF_REQUIRED",
         "parte_ja_fechada": "caso ζ com ψ, θ, π − Li e M: VERIFIED (Unilateral, PiUnilateral)"
-      }
+      },
+      "cadeia": [
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "c8f12c7",
+          "arquivo": "atk-kernel/ATK/ZeroClasses/ChebyshevSuave.lean",
+          "teorema": "Ssm, Ssm_eq_integral",
+          "formula": "S(x) = Σ_{n ≤ x} Λ(n)(1 − n/x), com inversão de Mellin",
+          "data_commit": "2026-10-27T03:31:04Z",
+          "github": {
+            "pr": 126,
+            "push_criado_github": "2026-10-27T03:31:07Z",
+            "mesclado_github": "2026-10-27T07:15:34Z"
+          },
+          "nivel": "coincidência de método"
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "f1d516f7",
+          "arquivo": "atk-kernel/ATK/ZeroClasses/VonKoch.lean",
+          "teorema": "RH_of_psi",
+          "formula": "|ψ(N) − N| ≪ N^θ ⇒ ζ ≠ 0 em Re s > θ",
+          "data_commit": "2026-10-27T03:56:12Z",
+          "github": {
+            "pr": 128,
+            "push_criado_github": "2026-10-27T03:56:29Z",
+            "mesclado_github": "2026-10-27T07:50:36Z"
+          },
+          "nivel": "resultado parcial"
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "b7f16721",
+          "arquivo": "atk-kernel/ATK/ZeroClasses/Unilateral.lean",
+          "teorema": "semZeros_of_psi_le, rh_iff_psi_le",
+          "formula": "ψ(N) − N ≤ A(N + 1)^θ + K ⇒ ζ(s) ≠ 0 em Re s > θ; RH ↔ ∀ ε > 0, ψ(N) − N ≤ A(N + 1)^(1/2 + ε) + K",
+          "data_commit": "2026-10-27T11:47:02Z",
+          "github": {
+            "pr": 160,
+            "push_criado_github": "2026-10-27T11:47:06Z",
+            "mesclado_github": "2026-10-27T16:31:53Z"
+          },
+          "nivel": "resultado parcial"
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "33278824",
+          "arquivo": "atk-kernel/ATK/ZeroClasses/PiUnilateral.lean",
+          "teorema": "semZeros_of_cimaTheta, semZeros_of_cimaPi, rh_iff_pi_le",
+          "formula": "um lado de θ(x) − x ou de π(x) − Li(x) com expoente θ ∈ [1/2, 1) ⇒ ζ ≠ 0 em Re s > θ",
+          "data_commit": "2026-10-27T15:22:40Z",
+          "github": {
+            "pr": 170,
+            "push_criado_github": "2026-10-27T15:22:44Z",
+            "mesclado_github": "2026-10-27T18:56:51Z"
+          },
+          "nivel": "resultado parcial"
+        },
+        {
+          "repo": "ShantiDraconis/atk-riemann-public",
+          "commit": "bf27d015",
+          "arquivo": "research/branch-inventory-and-ramp/RampAlgebra.lean (cópia no M-Core: atk-kernel/ATK/ZeroClasses/RampaChebyshev.lean)",
+          "teorema": "ramp_term, ramp_weighted_sum",
+          "formula": "R(x) = Σ Λ(n)(x/n − 1) = S(x) + 2x ∫₁ˣ S(t)/t² dt (parte algébrica em Lean; integral em texto)",
+          "data_commit": "2026-11-21T13:33:42Z",
+          "github": {
+            "pr": null,
+            "nota": "registro público de 21/11; ainda sem compilação do kernel, por isso fica em coincidência de método até o kernel aceitar RampaChebyshev"
+          },
+          "nivel": "coincidência de método"
+        }
+      ],
+      "falta_para_identidade": "compilar a identidade da rampa (RampaChebyshev); somar sobre n ≡ 1 mod q com o peso 1 − χ_d(n); critério para todos os caracteres mod q; teorema Lean ligando semZeros_of_psi_le ao critério deles",
+      "nivel": "resultado parcial"
     },
     {
       "id": "LX-GRH-04",
@@ -164,7 +304,25 @@
         "enunciado": "Para todo ε > 0 existem A, K com ψ(N) − N ≤ A(N + 1)^(1/2 + ε) + K para todo N (e a versão com pesos em progressão de LX-GRH-03)",
         "estado": "OPEN_MATH",
         "parte_ja_fechada": "nenhuma; é equivalente a RH no kernel (rh_iff_psi_le)"
-      }
+      },
+      "cadeia": [
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "commit": "b7f16721",
+          "arquivo": "atk-kernel/ATK/ZeroClasses/Unilateral.lean",
+          "teorema": "semZeros_of_psi_le, rh_iff_psi_le",
+          "formula": "ψ(N) − N ≤ A(N + 1)^θ + K ⇒ ζ(s) ≠ 0 em Re s > θ; RH ↔ ∀ ε > 0, ψ(N) − N ≤ A(N + 1)^(1/2 + ε) + K",
+          "data_commit": "2026-10-27T11:47:02Z",
+          "github": {
+            "pr": 160,
+            "push_criado_github": "2026-10-27T11:47:06Z",
+            "mesclado_github": "2026-10-27T16:31:53Z"
+          },
+          "nivel": "coincidência de método"
+        }
+      ],
+      "falta_para_identidade": "a própria cota; no M-Core ela é equivalente a RH (rh_iff_psi_le) e segue OPEN_MATH",
+      "nivel": "coincidência de método"
     },
     {
       "id": "LX-GRH-05",
@@ -184,7 +342,10 @@
         "enunciado": "Cota do resto em x por um termo principal dividido pelo número de levantamentos, mais os restos no ponto x₁ dados pelo teorema dos números primos em progressão",
         "estado": "PARAMETER_UNRESOLVED",
         "parte_ja_fechada": "nenhuma"
-      }
+      },
+      "cadeia": [],
+      "falta_para_identidade": "não há peça sua; precisa de enunciado e prova do zero",
+      "nivel": "sem peça"
     },
     {
       "id": "LX-GRH-06",
@@ -204,7 +365,10 @@
         "enunciado": "Testemunha: para cada x grande, um dado com corpo CM, lugares, níveis e escalas que cumprem as cinco desigualdades de escala",
         "estado": "WITNESS_REQUIRED",
         "parte_ja_fechada": "nenhuma"
-      }
+      },
+      "cadeia": [],
+      "falta_para_identidade": "não há peça sua; precisa de enunciado e prova do zero",
+      "nivel": "sem peça"
     },
     {
       "id": "LX-GRH-07",
@@ -224,7 +388,10 @@
         "enunciado": "m · resto total ≤ f · a · (log b)^5 para os dados",
         "estado": "PARAMETER_UNRESOLVED",
         "parte_ja_fechada": "nenhuma"
-      }
+      },
+      "cadeia": [],
+      "falta_para_identidade": "não há peça sua; precisa de enunciado e prova do zero",
+      "nivel": "sem peça"
     },
     {
       "id": "LX-GRH-08",
@@ -244,7 +411,10 @@
         "enunciado": "As formas integrais curtas geram o espaço de formas-fonte, com índice limitado",
         "estado": "PARAMETER_UNRESOLVED",
         "parte_ja_fechada": "nenhuma"
-      }
+      },
+      "cadeia": [],
+      "falta_para_identidade": "não há peça sua; precisa de enunciado e prova do zero",
+      "nivel": "sem peça"
     },
     {
       "id": "LX-GRH-09",
@@ -264,7 +434,10 @@
         "enunciado": "Poucas translações das séries de Poincaré normalizadas cobrem quase toda a dimensão das formas-alvo",
         "estado": "PARAMETER_UNRESOLVED",
         "parte_ja_fechada": "nenhuma"
-      }
+      },
+      "cadeia": [],
+      "falta_para_identidade": "não há peça sua; precisa de enunciado e prova do zero",
+      "nivel": "sem peça"
     },
     {
       "id": "LX-GRH-10",
@@ -284,14 +457,22 @@
         "enunciado": "Cota inferior para o covolume de famílias de formas integrais independentes",
         "estado": "PARAMETER_UNRESOLVED",
         "parte_ja_fechada": "nenhuma"
-      }
+      },
+      "cadeia": [],
+      "falta_para_identidade": "não há peça sua; precisa de enunciado e prova do zero",
+      "nivel": "sem peça"
     }
   ],
   "resumo": {
     "total": 10,
     "exata": 0,
     "parcial": 4,
-    "so_de_nome": 0,
+    "niveis": {
+      "identidade comprovada": 0,
+      "resultado parcial": 2,
+      "coincidência de método": 2,
+      "sem peça": 6
+    },
     "sem_correspondente": 6,
     "estados": {
       "OPEN_MATH": 1,
