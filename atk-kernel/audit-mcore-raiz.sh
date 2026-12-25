@@ -33,12 +33,27 @@ if [ ! -f "$root/lake/.cache_ok.$manifest_key" ]; then
   timeout 1800 lake exe cache get > "$root/cache.log" 2>&1 || { tail -50 "$root/cache.log"; exit 1; }
   touch "$root/lake/.cache_ok.$manifest_key"
 fi
+run_dir=$(mktemp -d "$root/run.XXXXXXXX")
+git rev-parse HEAD > "$run_dir/commit.txt"
+cp lean-toolchain lake-manifest.json "$run_dir/"
+printf '%s\n' "$ALVOS" > "$run_dir/targets.txt"
 rc=0
-lake build $ALVOS > "$root/build.log" 2>&1 || rc=$?
-echo "BUILD_RAIZ rc=$rc"
-grep -E '^(error|✖)|: error' "$root/build.log" || true
+lake build $ALVOS > "$run_dir/build.log" 2>&1 || rc=$?
+printf '%s\n' "$rc" > "$run_dir/build.exit"
+echo "EVIDENCE_DIR=$run_dir"
+grep -E '^(error|✖)|: error' "$run_dir/build.log" || true
+audit_rc=0
+if [ "$rc" -eq 0 ]; then
+  for f in $ARQS; do
+    lake env lean "$f" >> "$run_dir/kernel.log" 2>&1 || audit_rc=$?
+  done
+fi
+printf '%s\n' "$audit_rc" > "$run_dir/kernel.exit"
+flock -u 9
+inventory_rc=0
+MCORE_REPO_DIR="$SRC" MCORE_BASELINE_LOG="$run_dir/build.log" python3 "$SRC/scripts/job0.py" || inventory_rc=$?
+echo "INVENTORY_EXIT=$inventory_rc"
+[ "$inventory_rc" -eq 0 ] || exit "$inventory_rc"
 [ "$rc" -eq 0 ] || exit "$rc"
-for f in $ARQS; do
-  lake env lean "$f" || exit 1
-done
+[ "$audit_rc" -eq 0 ] || exit "$audit_rc"
 echo FIM_RAIZ
