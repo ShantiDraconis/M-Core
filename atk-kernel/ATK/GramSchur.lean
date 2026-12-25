@@ -280,6 +280,20 @@ theorem rh_iff_log_diverge : RiemannHypothesis ↔ Filter.Tendsto
     refine he.congr fun N => ?_
     simp [Function.comp, Real.exp_log (ATK.RelacionalDN.DN_pos N)]
 
+/-- Cota inferior de energia normalizada implica contração de um bloco,
+    sem divisão pela distância residual. -/
+theorem block_contraction_of_energy (m n : ℕ) (a : ℝ)
+    (hm : 1 ≤ m) (hn : 1 ≤ n)
+    (h : a * DN m ≤
+      (∑ k ∈ Finset.Ico 1 n, uN k ^ 2 / sN k) -
+      (∑ k ∈ Finset.Ico 1 m, uN k ^ 2 / sN k)) :
+    DN n ≤ (1 - a) * DN m := by
+  have h₁ := DN_telescopia m hm
+  have h₂ := DN_telescopia n hn
+  change DN m = DN 1 - _ at h₁
+  change DN n = DN 1 - _ at h₂
+  nlinarith only [h, h₁, h₂]
+
 end ATK.GramSchur
 
 #print axioms ATK.GramSchur.schur_quad
