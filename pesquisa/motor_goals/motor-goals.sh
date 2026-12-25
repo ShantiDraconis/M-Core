@@ -41,13 +41,14 @@ lake build $(tr '\n' ' ' < "$OUT/fecho.txt") > "$OUT/build.log" 2>&1; rc=$?
 echo "BUILD_FECHO rc=$rc segundos=$(( $(date +%s) - t0 ))"
 grep -E "^(error|✖)" "$OUT/build.log" | head -20
 mkdir -p "$OUT/olean"
-lake env lean -o "$OUT/olean/MotorCore.olean" "$M/MotorCore.lean" > "$OUT/motor_build.log" 2>&1
+LP=$(lake env printenv LEAN_PATH)
+LEAN_PATH="$LP" lean -o "$OUT/olean/MotorCore.olean" "$M/MotorCore.lean" > "$OUT/motor_build.log" 2>&1
 echo "MOTOR_BUILD rc=$?"; head -20 "$OUT/motor_build.log"
 for lote in 1 2 3; do
   sfx=""; [ $lote = 2 ] && sfx=2; [ $lote = 3 ] && sfx=3
   python3 -I "$M/gerar_run.py" "$OUT/fecho.txt" "$M/alvos$sfx.txt" "$OUT/resultado$sfx.json" $lote > "$OUT/Run$lote.lean"
   t1=$(date +%s)
-  lake env bash -c "LEAN_PATH=\$LEAN_PATH:$OUT/olean lean $OUT/Run$lote.lean" > "$OUT/run$lote.log" 2>&1
+  LEAN_PATH="$LP:$OUT/olean" lean "$OUT/Run$lote.lean" > "$OUT/run$lote.log" 2>&1
   echo "LOTE$lote rc=$? segundos=$(( $(date +%s) - t1 ))"; tail -40 "$OUT/run$lote.log"
   [ -f "$OUT/resultado$sfx.json" ] && emit "RESULTADO$lote" "$OUT/resultado$sfx.json"
 done
