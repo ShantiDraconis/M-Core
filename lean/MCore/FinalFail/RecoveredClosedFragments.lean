@@ -1,3 +1,5 @@
+import MCore.Real.PNPDiscovery.RecoveredFiniteDescriptionCodec
+import MCore.Real.RecoveredBinaryExactCore
 import MCore.Real.P02TableauCompletenessFrontier
 import MCore.Real.P01ReusedWitnessParameters
 import MCore.Real.P01RecoveredTerminalParameters
