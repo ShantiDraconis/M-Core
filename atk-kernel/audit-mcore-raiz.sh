@@ -47,11 +47,16 @@ if [ "$rc" -eq 0 ]; then
   for f in $ARQS; do
     lake env lean "$f" >> "$run_dir/kernel.log" 2>&1 || audit_rc=$?
   done
+  printf '%s\n' "$audit_rc" > "$run_dir/kernel.exit"
+  echo "KERNEL_EXIT=$audit_rc"
+else
+  printf '%s\n' SKIPPED > "$run_dir/kernel.exit"
+  echo KERNEL_SKIPPED_BUILD_FAILED
 fi
-printf '%s\n' "$audit_rc" > "$run_dir/kernel.exit"
 flock -u 9
 inventory_rc=0
 MCORE_REPO_DIR="$SRC" MCORE_BASELINE_LOG="$run_dir/build.log" python3 "$SRC/scripts/job0.py" || inventory_rc=$?
+echo "BUILD_EXIT=$rc"
 echo "INVENTORY_EXIT=$inventory_rc"
 [ "$inventory_rc" -eq 0 ] || exit "$inventory_rc"
 [ "$rc" -eq 0 ] || exit "$rc"
