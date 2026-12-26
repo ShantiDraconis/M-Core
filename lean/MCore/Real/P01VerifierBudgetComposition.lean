@@ -13,9 +13,10 @@ theorem cubic_budget (n k c overhead work : Nat)
   calc
     overhead + work ≤ c * (n + 1)^2 + (2 * n) * (c * (n + 1)^2) :=
       Nat.add_le_add ho (hw.trans hm)
-    _ ≤ 3 * c * (n + 1)^3 := by
-      nlinarith [Nat.zero_le (c * (n + 1)^2),
-        Nat.zero_le (n * (c * (n + 1)^2))]
+    _ = (2 * n + 1) * (c * (n + 1)^2) := by ring
+    _ ≤ (3 * (n + 1)) * (c * (n + 1)^2) :=
+      Nat.mul_le_mul_right _ (by omega)
+    _ = 3 * c * (n + 1)^3 := by ring
 
 theorem propagate {P C : Prop} (e : C ↔ P) (h : P) : C :=
   e.mpr h
