@@ -443,5 +443,86 @@
    }
   },
   "estado": "nenhuma lacuna nova fechada; FINAL_ROOT_CLASSICAL 0/7; a próxima conversão real de hipótese em teorema é formalizar um dos resultados publicados acima (o de menor custo é Newman, BddBelow S), o que é trabalho de dias em Lean e não cabe numa rodada do motor"
+ },
+ "rodada_20261226": {
+  "pedido": "26/12 19:51 'Avançar', 'Diminuir essas dependências', 'Arrumar todas essas lacunas'; 19:56 'Faz oque e necessário'; 20:14 'quais outros arquivos podem ser usados para preencher as hipóteses'",
+  "conferencia_checkpoints": {
+   "registro_mestre": "M-private universe/out/exact_parameter_worklist_20261225.json no commit b10f412 (ramo repair/exact-parameter-ledger-20261225): 2.836 linhas; pendentes 1.519 (UNVERIFIED 1.518 + EXACT_CANDIDATE_AWAITING_KERNEL 1); provas 750 (soma dos KERNEL_OK_*); refutações 76; correções 491; batem com o checkpoint colado. São rótulos do registro; os certificados por trás não foram recompilados aqui, salvo os abaixo",
+   "no_main_do_M_private": "o main (eed15ff) tem as 2.836 linhas todas UNVERIFIED; o checkpoint vive só no ramo",
+   "final_root_imports": "FINAL_ROOT.lean do main importa 106 módulos ATK; os 106 estavam no fecho de 446 módulos que compilou com rc=0 no pino 56a0058 (Railway 82bddb7e, a4d6d12, 25/12). O '74/98' é do replay do ambiente da outra frente (docs/ROOT_ROUND12_REPLAY_CERTIFICATE_20261226.json, primeira falha ATK.EdreiInteira), não do pino",
+   "ciclo": "o main 324b2b34 tinha um ciclo de imports de 71 módulos (DInfinito → LittlewoodMu → … → DInfinito, reintroduzido em ce461ffa); o merge do ramo repair/consolidated-delta-20261226-1805 (PR #330, 77680ae) o remove: 0 ciclos no grafo de imports do resultado"
+  },
+  "recompilado_aqui": {
+   "ambiente": "Lean 4.34.1, Mathlib d13f23b (local); VERIFICATION_REQUIRED até o pino",
+   "aceitos": [
+    "ATK.BealCaixasReflexao.caixa10 (versão fatiada por (a,b), 3 min)",
+    "ATK.BealCaixa14.caixa14 (225 reduções, 8,5 min)",
+    "ATK.D3Exact.* (7 módulos)",
+    "ATK.GramSchurScalarDelta",
+    "ATK.RHIndependentReduction",
+    "ATK.RHBilateral",
+    "ATK.ResidualVarianceDelta (corrigido)",
+    "ATK.WeightedVarianceHistorical (corrigido)",
+    "ATK.CompressionAudit",
+    "ATK.CompressionWitness"
+   ],
+   "axiomas": "todos só [propext, Classical.choice, Quot.sound]",
+   "nao_compilado": "ATK.ConcreteSchurGain (depende de ATK.GramDois, sem olean local)"
+  },
+  "prs": {
+   "330": "delta consolidado de 26/12 no main (sem ciclo)",
+   "331": "6 módulos de RH de 26/12 no ATKExtra; 2 correções: comentário aninhado em WeightedVarianceHistorical ('/-m-core' dentro de /- -/) e ordem das metas do apply em ResidualVarianceDelta (block_mean_obstruction saía com sorryAx)"
+  },
+  "K0_K10_GlobalClosedScope": {
+   "situacao": "lean/MCore/FinalFail/GlobalClosedScope.lean importa MCore.YangMills.A1.B60ConcretePhysicalAdapter, ausente em lean/; as duas cópias do repositório (imports/final-proof/YANG_MILLS/645b2999 e kernelaudit/outros/yang-mills) dependem de K0–K10, Boundary e Signature numa versão que difere da de lean/MCore (K7–K10 divergem; K11–K30 e A1/* ausentes em lean/)",
+   "escolha": "manter a versão atual de K0–K10 em lean/MCore: 95 dos 338 módulos de lean/MCore (a cadeia de P vs NP, inclusive RecoveredClosedFragments) dependem dela; trocar pela de YM quebraria essa cadeia. A carga de YM do GlobalClosedScope é um enunciado condicional (B60 → gap) e não descarrega hipótese; se for necessária, entra sob outro prefixo de módulo, sem tocar K0–K10",
+   "nao_feito": "compilar lean/MCore exige Lean 4.19.0 + Mathlib v4.19.0, que não estão neste ambiente"
+  },
+  "mapa_hipotese_arquivo": {
+   "metodo": "índice de 34.401 declarações (M-Core main com recuperado/, kernelaudit/, imports/; M-private main; M-Navier-Stokes main; 5 ramos de PRs abertos); candidato = teorema sem argumentos e sem sorry cujo tipo casa com a hipótese (identificadores comparados pelo sufixo); depois fecho de imports: recusado se o fecho tem axioma, sorry, módulo externo (Main = grh-lean, OAI.*) ou fica fora das raízes Lean; por fim checagem do nome resolvido no Lean",
+   "scripts": [
+    "pesquisa/motor_goals/indice.py",
+    "pesquisa/motor_goals/casar.py",
+    "pesquisa/motor_goals/fecho.py"
+   ],
+   "registro_mestre_1519": {
+    "com_candidato_textual": 22,
+    "descarregam_de_fato": [
+     {
+      "linha": 1092,
+      "hipotese": "AtaquePvsNP.PemPpoly",
+      "consumidor": "ATK.AtaquePvsNP.p_ne_np_de_ppoly",
+      "produtor": "ATK.PemPpoly.pemPpoly",
+      "conferido": "example : ATK.AtaquePvsNP.PemPpoly := ATK.PemPpoly.pemPpoly elaborado aqui; axiomas padrão; sobra NPnaoEmPpoly"
+     },
+     {
+      "linha": 804,
+      "hipotese": "AtaqueRH.TrocasInfinitas",
+      "consumidor": "ATK.AtaqueRH.hardy_of_trocas",
+      "produtor": "ATK.ZeroClasses.Hardy.trocasInfinitas",
+      "conferido": "HardyTeorema abre ATK.AtaqueRH (TrocasInfinitas) e já prova hardy := hardy_of_trocas trocasInfinitas; módulo no build (ATK.lean); não recompilado aqui (dependências sem olean local)"
+     }
+    ],
+    "recusados": {
+     "Main (grh-lean, regra: só referência)": "14 linhas de RiemannHypothesis/ZeroFora/Toeplitz/Li via ATK.HerancaRH, ATK.Terminal.RH, ATK.Cert.RecoveredRootFields",
+     "axiomas": "3 linhas via lean/MCore/FinalFail/FakeInhabitantHarness (7 axiomas)",
+     "externo OAI": "QuasiRH via atk-kernel/externo",
+     "fora das raízes": "RH_by_I_collapse, RH_final (kernelaudit/outros: outro RiemannHypothesis)",
+     "nome diferente": "linha 3 ('0 < c': outra constante c) e linhas 2028/2113 (phi de MordellWeilCorpo/Field sobre corpo geral, não o phi de MordellWeilDois/Numero sobre ℚ)"
+    }
+   },
+   "motor_31": {
+    "hipoteses": 20,
+    "descarregam": 0,
+    "nota": "nenhum teorema interno sem axioma tem o tipo de Modularidade, Hasse–Weil, GZK, Darmon–Merel, de Bruijn (não vazio, monotonia), Newman, Rodgers–Tao, ClayBSD, RankOpen, RefinedOpen, ConcreteFive, Hext, ⨅ D_N ≠ 0; QuasiRH só via OAI externo; FermatLastTheorem só em atk-fermat (fora das raízes, não usado)"
+   },
+   "mathlib": "na d13f23b não há modularidade, cota de Hasse, de Bruijn–Newman nem FLT completo (só n = 4 e a redução a primos ímpares); no pino 56a0058 não conferido"
+  },
+  "efeito_nas_pendencias": "1.519 → 1.517 se a outra frente registrar as linhas 804 e 1092 (não editei o registro mestre, que ela está mudando agora)",
+  "sha256": {
+   "mapa_mprivate": "64d0d1f8fcc4379e839554b678f935f424f71f1be469a0f9c732e9d3c75fd0c1",
+   "mapa_motor31": "1d5f567d1ff348b562ef075f5d4df9ae03859c6815270fe53f9ebdc3e9e02148"
+  },
+  "classico": "FINAL_ROOT_CLASSICAL 0/7"
  }
 }
