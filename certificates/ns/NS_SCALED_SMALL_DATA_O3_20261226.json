@@ -1,0 +1,37 @@
+{
+  "schema": "mcore.ns-o3-scale-free.v1",
+  "date": "2026-12-26",
+  "status": "KERNEL_OK_PARTIAL_SUBDOMAIN",
+  "base": "066ec9460b06d0c250af6d5245bf579653e9e805",
+  "source": {
+    "path": "atk-kernel/ATK/NSScaledSmallDataO3.lean",
+    "commit": "1b89bc0b51a328605bc0fb0f398f810dd480c9cd",
+    "blob": "b883c129c2e4674a91c042d9631a986bddf20274",
+    "sha256": "623bdd5b126098de6733fbd2335d19c6a7331dfd46251102d678a9e6a090d1c1",
+    "olean_sha256": "03953420881947728e0cecb5840fec9809d39dde9f0cb09b8f6796141077b57f"
+  },
+  "import": {
+    "module": "ATK.NSEnstrThreshold",
+    "blob": "14698fa5b914a76f01ed679a76049794817203c4",
+    "lean_sha256": "fbf16328905d4c987dce082430044dbe30c8b2fa7e5de4a4d607eb5f5c56cf68",
+    "olean_sha256": "89121b72f7bf2201b9e7e58f8052a795bcff1486a49afb38c2fbc40953956338"
+  },
+  "lean": "4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "audit": {
+    "exit": 0,
+    "log_sha256": "cc39b13b3a68898c6f630e747a57aa2656d365acaa2c60d15239d29ae3883d68",
+    "log": "ns_scaled24/ATK/NSScaledSmallDataO3.lean:58:25: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nns_scaled24/ATK/NSScaledSmallDataO3.lean:58:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n'ATK.NSScaledSmallDataO3.fourier_barrier_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSScaledSmallDataO3.smallData_implies_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSScaledSmallDataO3.scaled_iff_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSScaledSmallDataO3.scaled_iff_initial_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSScaledSmallDataO3.O3_scaled_small' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSScaledSmallDataO3.global_scaled_small' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSScaledSmallDataO3.O3_iff_beyond_scaled_small_picard' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSScaledSmallDataO3.clayA_of_beyond_scaled_small_picard' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "result": "ScaledSmallData ν S ↔ 32π²(I₁+1)·sqrt(Q0(v0S S)*Q1(v0S S)) < (4π²ν)^2. Original smallness condition implies this expanded one.",
+  "proof_chain": [
+    "A≤r²E and Q₁=E with Q₀≤A imply A≤r⁴Q₂ (integral Cauchy–Schwarz).",
+    "L₁²≤2(I₁+1)rQ₂ hence negative enstrophy derivative at boundary under 32π²(I₁+1)rE<c².",
+    "Global Fourier barrier, exact transport into physical supremum, and B3 yield O3 and global smooth on this data class.",
+    "Eliminate r via r=√(AE)/E, then A and E via continuity and strictness at initial nonnegative moments."
+  ],
+  "consumer": "ATK.NSScaledSmallDataO3.O3_iff_beyond_scaled_small_picard",
+  "remaining": "O3BeyondScaledSmallPicard: nonzero Schwartz data with product threshold not satisfied, and horizon beyond explicit Picard interval. General O3 remains open.",
+  "ledger_full_discharge": 0,
+  "terminal_witnesses_added": 0
+}
