@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.LHopital
 import ATK.ClosedMathCEZ
 import ATK.Cert.Intervalo
 

@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 import ATK.ResidualFrontier
 
 namespace ATK.ComplementaryDynamics

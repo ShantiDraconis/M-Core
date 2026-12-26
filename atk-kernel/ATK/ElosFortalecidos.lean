@@ -1,4 +1,4 @@
-import ATK.ObligationChains
+import ATK.ToeplitzTN
 import ATK.RelacionalDN
 import ATK.NSExplosao
 
