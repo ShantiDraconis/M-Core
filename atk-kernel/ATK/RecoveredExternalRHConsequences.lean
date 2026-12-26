@@ -2,6 +2,7 @@ import ATK.Reformulacoes
 import ATK.ProducerAnalytic
 import ATK.ZeroClasses.LagariasHadamard
 import ATK.ZeroClasses.LiCompleto
+import ATK.ZeroClasses.LiouvilleRH
 import Main
 
 /-!
@@ -42,5 +43,48 @@ theorem residual_consumer : RiemannHypothesis :=
 #print axioms lagarias_consumer
 #print axioms li_consumer
 #print axioms residual_consumer
+
+/-! Four additional exact consumer premises. External inheritance only. -/
+open Set Complex
+
+theorem monotonia_input :
+    ∀ t : ℝ, StrictMonoOn (fun σ : ℝ => ‖riemannXi (σ + t * I)‖) (Ioi (1 / 2)) :=
+  ATK.ZeroClasses.LagariasHadamard.monotonia_iff_RH.mpr _root_.riemannHypothesis
+
+theorem zr_empty_input : ∀ s ∈ ATK.ZeroClasses.Regions.ZR, False :=
+  Set.eq_empty_iff_forall_notMem.mp
+    (ATK.ZeroClasses.Regions.ZL_vazio_iff_ZR.mp
+      (ATK.ZeroClasses.Regions.rh_iff_ZL.mp _root_.riemannHypothesis))
+
+theorem liouville_le_input :
+    ∀ ε : ℝ, 0 < ε → ∃ A K : ℝ, ∀ N : ℕ,
+      ATK.ZeroClasses.LiouvilleRH.Lv N ≤ A * ((N : ℝ) + 1) ^ (1 / 2 + ε) + K :=
+  ATK.ZeroClasses.LiouvilleRH.rh_iff_liouville_le.mp _root_.riemannHypothesis
+
+theorem liouville_ge_input :
+    ∀ ε : ℝ, 0 < ε → ∃ A K : ℝ, ∀ N : ℕ,
+      -(A * ((N : ℝ) + 1) ^ (1 / 2 + ε)) - K ≤ ATK.ZeroClasses.LiouvilleRH.Lv N :=
+  ATK.ZeroClasses.LiouvilleRH.rh_iff_liouville_ge.mp _root_.riemannHypothesis
+
+theorem monotonia_consumer : RiemannHypothesis :=
+  ATK.ZeroClasses.Lagarias.monotonia_implica_RH monotonia_input
+
+theorem zr_empty_consumer : RiemannHypothesis :=
+  ATK.ZeroClasses.Lagarias.rh_de_ZR_vazio zr_empty_input
+
+theorem liouville_le_consumer : RiemannHypothesis :=
+  ATK.ZeroClasses.LiouvilleRH.rh_of_liouville_le liouville_le_input
+
+theorem liouville_ge_consumer : RiemannHypothesis :=
+  ATK.ZeroClasses.LiouvilleRH.rh_of_liouville_ge liouville_ge_input
+
+#print axioms monotonia_input
+#print axioms zr_empty_input
+#print axioms liouville_le_input
+#print axioms liouville_ge_input
+#print axioms monotonia_consumer
+#print axioms zr_empty_consumer
+#print axioms liouville_le_consumer
+#print axioms liouville_ge_consumer
 
 end ATK.RecoveredExternalRHConsequences
