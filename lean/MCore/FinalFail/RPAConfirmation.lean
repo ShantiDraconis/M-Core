@@ -162,3 +162,42 @@ theorem frame_plus_open_and_closed_closes
 #print axioms MCore.FinalFail.RPA.frame_plus_open_and_closed_closes
 
 end MCore.FinalFail.RPA
+
+namespace MCore.FinalFail.RPA
+theorem confirmation_iff_both (A B : Prop) :
+    RPAConfirmation A B ↔ A ∧ B :=
+  ⟨fun h => ⟨h.openWitness,h.closedWitness⟩,
+   fun h => ⟨endpoint_roles_distinct,h.1,h.2,⟨⟨fun _ => h.2,fun _ => h.1⟩⟩⟩⟩
+
+theorem open_requires_closed_no_frame {A B : Prop} (hA : A) :
+    RPAConfirmation A B ↔ B :=
+  ⟨fun h => h.closedWitness, fun hB => (confirmation_iff_both A B).mpr ⟨hA,hB⟩⟩
+
+theorem closed_requires_open_no_frame {A B : Prop} (hB : B) :
+    RPAConfirmation A B ↔ A :=
+  ⟨fun h => h.openWitness, fun hA => (confirmation_iff_both A B).mpr ⟨hA,hB⟩⟩
+
+theorem frame_needs_only_open {A B : Prop} (f : RPAFrame A B) :
+    RPAConfirmation A B ↔ A :=
+  ⟨fun h => h.openWitness,fun h => ⟨endpoint_roles_distinct,h,f.identityPreserved.mp h,f⟩⟩
+
+theorem frame_needs_only_closed {A B : Prop} (f : RPAFrame A B) :
+    RPAConfirmation A B ↔ B :=
+  ⟨fun h => h.closedWitness,fun h => ⟨endpoint_roles_distinct,f.identityPreserved.mpr h,h,f⟩⟩
+
+theorem frame_alone_insufficient :
+    ∃ A B : Prop, RPAFrame A B ∧ ¬ RPAConfirmation A B :=
+  ⟨False,False,⟨Iff.rfl⟩,fun h => h.openWitness⟩
+
+theorem one_witness_without_frame_insufficient :
+    ∃ A B : Prop, A ∧ ¬ RPAConfirmation A B :=
+  ⟨True,False,True.intro,fun h => h.closedWitness⟩
+
+#print axioms confirmation_iff_both
+#print axioms open_requires_closed_no_frame
+#print axioms closed_requires_open_no_frame
+#print axioms frame_needs_only_open
+#print axioms frame_needs_only_closed
+#print axioms frame_alone_insufficient
+#print axioms one_witness_without_frame_insufficient
+end MCore.FinalFail.RPA
