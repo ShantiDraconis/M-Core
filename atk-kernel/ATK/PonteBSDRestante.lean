@@ -62,6 +62,28 @@ theorem modularidade_e_hasse_dao_reconstrucao
   have hε : ε ≠ 0 := by rcases hεpm with h | h <;> simp [h]
   exact ⟨c, ε, hc, hε, hM, differentiable_Lc hc (hCH W) hε hM⟩
 
+/-! The historical ModularidadeGeral includes singular Weierstrass curves.
+Its literal domain is preserved for provenance; the corrected modularity
+statement is restricted to elliptic curves, and remains an open obligation.
+The separate coefficient bound is independently proved below. -/
+
+def ModularidadeEliptica : Prop :=
+  ∀ W : WeierstrassCurve ℚ, W.IsElliptic →
+    ∃ (c : ℝ) (ε : ℂ), 0 < c ∧ (ε = 1 ∨ ε = -1) ∧ PonteModular W c ε
+
+theorem cotaHasseGeral : CotaHasseGeral := cotaCoef_all
+
+theorem modularidade_eliptica_dao_reconstrucao
+    (hMG : ModularidadeEliptica) (W : WeierstrassCurve ℚ) (hW : W.IsElliptic) :
+    ∃ (c : ℝ) (ε : ℂ) (hc : 0 < c) (hε : ε ≠ 0) (hM : PonteModular W c ε),
+      Differentiable ℂ (Lc hc (cotaCoef_all W) hε hM) := by
+  obtain ⟨c, ε, hc, hεpm, hM⟩ := hMG W hW
+  have hε : ε ≠ 0 := by rcases hεpm with h | h <;> simp [h]
+  exact ⟨c, ε, hc, hε, hM, differentiable_Lc hc (cotaCoef_all W) hε hM⟩
+
 end ATK.PonteBSDRestante
 
 #print axioms ATK.PonteBSDRestante.modularidade_e_hasse_dao_reconstrucao
+
+#print axioms ATK.PonteBSDRestante.cotaHasseGeral
+#print axioms ATK.PonteBSDRestante.modularidade_eliptica_dao_reconstrucao
