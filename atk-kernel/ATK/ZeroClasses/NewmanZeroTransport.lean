@@ -1,8 +1,8 @@
 import Mathlib
 namespace ATK.ZeroClasses.NewmanZeroTransport
 
-def transport (z : ℂ) : ℂ := 1/2 + Complex.I*z/2
-def inverseTransport (s : ℂ) : ℂ := -2*Complex.I*(s-1/2)
+noncomputable def transport (z : ℂ) : ℂ := 1/2 + Complex.I*z/2
+noncomputable def inverseTransport (s : ℂ) : ℂ := -2*Complex.I*(s-1/2)
 
 theorem transport_re (z : ℂ) :
     (transport z).re = 1/2 - z.im/2 := by
