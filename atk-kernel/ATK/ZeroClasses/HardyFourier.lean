@@ -1,7 +1,7 @@
 import ATK.ZeroClasses.HardyCuspide
 import ATK.BaseRiemannTeta
 import ATK.GammaVertical
-import ATK.ZeroClasses.VariacaoArg
+import ATK.ZeroClasses.VariacaoArgCotas
 
 /-!
 # ATK — Hardy (parte 2): a representação de Fourier de `Ξ` e o decaimento exponencial
