@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage{../common/mcore-paper}
+\input{preamble}
+\input{gerado/proveniencia}
+
+\title{The Beal conjecture:\\ the proposed solution in M-Core and its formal status}
+\author{\mcoreauthor\\ \small\mcoreorcid}
+\date{Draft of 25 December 2026\\ \small Source: \repo{} at commit \solpin}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This article presents the author's proposed approach to the Beal conjecture as it is organised in the
+M-Core development (Lean~4 and Mathlib). Section~\ref{sec:author} describes the approach, with the exact Lean
+statement of each key lemma and of each open step. Section~\ref{sec:route} lists, with file, line, commit and gate checkpoint, every
+step of the route that the Lean kernel has accepted, and every step that it has not yet accepted.
+The problem is not claimed to be solved in the sense of a kernel-checked proof: at commit
+\solpin{} no target of the seven has a kernel-checked proof or refutation.
+\end{abstract}
+
+\statusbox{\textbf{Formal status at commit \solpin.} Classical closure of the seven targets:
+\solclassico. Of the \sollacunastotal{} fields of the joint closure \lean{ClosedMathReal},
+\sollacunas{} are open. Links in the registry: \solcntVerified{} \st{VERIFIED}, \solcntClosedMath{}
+\st{CLOSED_MATH}, \solcntProofRequired{} \st{PROOF_REQUIRED}, \solcntOpenMath{} \st{OPEN_MATH},
+\solcntRefuted{} \st{REFUTED}, \solcntVerifiedExternal{} \st{VERIFIED_EXTERNAL}. Every statement of
+this article marked \st{VERIFIED} or \st{CLOSED_MATH} was accepted by the kernel with the standard
+axioms only; everything in Section~\ref{sec:author} that is not so marked is part of the proposed
+approach, not yet certified.}
+
+\section{The problem and its formal statement}
+The target \D{ATK.EnunciadosOficiais.Beal} is a $\Pi^0_1$ statement about $A^x+B^y=C^z$ with $x,y,z\ge3$. The kernel has accepted that it is equivalent to the conjunction of all bounded boxes, that the boxes of size 4 and 10 are inhabited, a uniform law for exponents with $3\mid\gcd$ or $4\mid\gcd$ derived from Fermat's Last Theorem, the equivalence with the residual of the descent, a certificate format for a counterexample, and a Kummer-type reduction for $p\in\{23,29,31\}$ given Kummer's criterion. Fermat's Last Theorem enters as an external certificate.
+
+\section{The proposed approach}\label{sec:author}
+\input{gerado/beal-sec2-en}
+
+\section{The route as formalised}\label{sec:route}
+The tables are generated from the registry \file{atk-kernel/FINAL_ROOT/FINAL_ROOT.json} (blob
+\sha{\solfrblob}) at commit \solpin; each location was looked up in the Lean source at that commit.
+``Gate checkpoint'' is the last result of the kernel gate for the module that contains the
+declaration (\file{registro/KERNEL_DELTA.json}); paths are relative to \file{atk-kernel/} unless stated. \st{COMPILADO} there means the module compiled
+in the gate, and the state \st{VERIFIED} comes from the axiom audit of the registry.
+
+\input{gerado/beal-en}
+
+\section{Formal status}\label{sec:status}
+\input{gerado/estado-en}
+Fermat's Last Theorem is used as an external certificate (\st{VERIFIED_EXTERNAL}); this series has
+not re-checked it. A refutation recorded in Section~\ref{sec:route} closes a candidate step, not the
+problem. The approach of Section~\ref{sec:author} becomes a proof in the sense of this series when
+each open step of Section~\ref{sec:route} has a named declaration accepted by the kernel with the
+standard axioms.
+
+\section*{Reproducing the tables}
+\texttt{python3 gen\_solucoes.py \solpin{} <clone of mvei-formal-public>} and
+\texttt{python3 gen\_secao2.py \solpin} in \file{papers/05-solucoes/} regenerate
+Sections~\ref{sec:route} and~\ref{sec:author} (except the prose of Section~2.1) from the pinned files.
+
+\bibliographystyle{plain}
+\nocite{Lean4,Mathlib2020,ClayMillennium2006}
+\bibliography{../common/refs}
+\end{document}

@@ -1,0 +1,41 @@
+% gerado por papers/05-solucoes/gen_solucoes.py a partir de 8a92fc108b4ce5997a636ce69cdba34671cf9247 -- não editar
+\subsection*{Alvo e portões}
+O alvo é \D{ATK.EnunciadosOficiais.Hodge} (\F{ATK/EnunciadosOficiais.lean}:42 @\,\texttt{8a92fc1}), estado no registro \st{WITNESS_REQUIRED}. 
+Portão de prova: \F{atk-kernel/ATK/Terminal/Hodge.lean} (ainda não existe no main). 
+Portão de refutação: \F{atk-kernel/ATK/Terminal/HodgeRefutacao.lean}, enunciado \texttt{$\neg$ (HodgeConjecture modeloGenuino)}.
+
+\subsection*{O que o kernel já aceitou nesta rota}
+Equivalências, reduções, provas e descargas no registro com estado \st{VERIFIED} ou \st{CLOSED_MATH} (5).
+{\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+\textbf{Elo} & \textbf{Declaração Lean} & \textbf{Papel} & \textbf{Estado} & \textbf{Local (arquivo:linha @ commit)} & \textbf{Checkpoint do gate}\\\midrule\endhead
+\D{Hodge.c.XC_compacto} & \D{ATK.HodgeAnalitico.compactSpace_XC} & prova & \textsf{\scriptsize VERIFIED} & \F{ATK/HodgeAnalitico.lean}:200 @\,\texttt{8a92fc1} & {\scriptsize COMPILADO \texttt{818ee71}}\\
+\D{Hodge.c.PN_hausdorff} & \D{ATK.HodgeAnalitico.t2Space_PN} & prova & \textsf{\scriptsize VERIFIED} & \F{ATK/HodgeAnalitico.lean}:191 @\,\texttt{8a92fc1} & {\scriptsize COMPILADO \texttt{818ee71}}\\
+\D{Hodge.c.PN_variedade} & \D{ATK.HodgeCartas.isManifold_PN} & prova & \textsf{\scriptsize VERIFIED} & \F{ATK/HodgeCartas.lean}:177 @\,\texttt{8a92fc1} & {\scriptsize COMPILADO \texttt{aa74909}}\\
+\D{Hodge.c.cl_zero} & \D{ATK.HodgeOficial.hodge_cl_zero_iff} & equivalência & \textsf{\scriptsize VERIFIED} & \F{ATK/HodgeOficial.lean}:123 @\,\texttt{8a92fc1} & {\scriptsize ---}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{construções degeneradas mudam o enunciado}}\\
+\D{w_Hodge.F1} & \D{ATK.SubelosOutros.hodge_iff} & equivalência & \textsf{\scriptsize VERIFIED} & \F{ATK/SubelosOutros.lean}:104 @\,\texttt{8a92fc1} & {\scriptsize COMPILADO \texttt{f1f867a}}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{família HodgeGrau C V p de w\_Hodge (SUBELOS\_20261222.json); equivalente ao alvo}}\\
+\bottomrule
+\end{longtable}}
+\subsection*{Passos da rota ainda sem certificado}
+O que o registro dá como faltando para o alvo: X($\mathbb{C}$) a partir do ideal: compacto, Hausdorff (HodgeAnalitico); $\mathbb{P}$$^N$($\mathbb{C}$) variedade complexa (HodgeCartas); falta ponte esquema $\leftrightarrow$ ideal e X($\mathbb{C}$) como subvariedade complexa; de Rham e decomposição de Hodge; classe de ciclo
+{\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+\textbf{Elo} & \textbf{Declaração Lean} & \textbf{Papel} & \textbf{Estado} & \textbf{Local (arquivo:linha @ commit)} & \textbf{Checkpoint do gate}\\\midrule\endhead
+\D{Hodge.0} & \D{ATK.Conditional.Hodge.HodgeModel} & definição & \textsf{\scriptsize PARAMETER\_\allowbreak{}UNRESOLVED} & \F{ATK/Conditional/Hodge.lean}:25 @\,\texttt{8a92fc1} & {\scriptsize ---}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{modelo L3}}\\
+\D{Hodge.C} & \D{ATK.HodgeOficial.ConstrucoesHodge} & definição & \textsf{\scriptsize WITNESS\_\allowbreak{}REQUIRED} & \F{ATK/HodgeOficial.lean}:88 @\,\texttt{8a92fc1} & {\scriptsize ---}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{ponte esquema $\leftrightarrow$ ideal, X($\mathbb{C}$) subvariedade, de Rham, classe de ciclo}}\\
+\bottomrule
+\end{longtable}}
+\subsection*{Repositórios relacionados}
+Resultados de kernel por repositório, de \texttt{ShantiDraconis/mvei-formal-public} @\,\texttt{d6308a4}. ``Fechado'' quer dizer que o kernel aceitou o enunciado como escrito naquele arquivo, com os axiomas padrão; não é afirmação sobre o problema aberto.
+\begin{center}\small\begin{tabular}{@{}llrrr@{}}\toprule
+Repositório & Commit de origem & Fechados & Condicionais & Abertos\\\midrule
+\texttt{millennium-hodge-classical} & \texttt{63d59b2} (2026-09-18) & 131 & 0 & 14\\
+\texttt{millennium-hodge} & \texttt{3110624} (2026-10-08) & 40 & 0 & 2\\
+\texttt{-millennium-bsd-hodge-yangmills-I} & \texttt{1659b5e} (2026-09-27) & 17 & 0 & 0\\
+\bottomrule\end{tabular}\end{center}

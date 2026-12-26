@@ -19,6 +19,27 @@ Beal & residual de descida sem pontes; $3\mid$ ou $4\mid$ mdc fechado & $\Pi^0_1
 \st{WITNESS_REQUIRED}; $\mathrm{FINAL\_ROOT\_CLASSICAL}=0/7$.}
 \end{table}
 
+
+\section{Estado formal no commit \solpin}
+\label{sec:estado-formal}
+Este é o estado que vale para os capítulos ``A solução proposta e a rota formalizada'', gerado a
+partir dos registros fixados no commit \texttt{\solpin} (o Apêndice~A continua no commit
+\texttt{\livrocommit}).
+\begin{itemize}
+\item Fechamento clássico dos sete alvos: \solclassico. Nenhum alvo tem prova ou refutação aceita
+pelo kernel.
+\item \input{../05-solucoes/gerado/estado-pt}
+\item O último teorema de Fermat entra como certificado externo (\st{VERIFIED_EXTERNAL}), por
+decisão do titular de 23/12/2026; este livro não o reconferiu.
+\item Elos no índice: \solcntVerified{} \st{VERIFIED}, \solcntClosedMath{} \st{CLOSED_MATH},
+\solcntClosedFde{} \st{CLOSED_FDE}, \solcntProofRequired{} \st{PROOF_REQUIRED},
+\solcntOpenMath{} \st{OPEN_MATH}, \solcntParameterUnresolved{} \st{PARAMETER_UNRESOLVED},
+\solcntWitnessRequired{} \st{WITNESS_REQUIRED}, \solcntRefuted{} \st{REFUTED},
+\solcntVerifiedExternal{} \st{VERIFIED_EXTERNAL}.
+\end{itemize}
+Com isso, a linha BSD da tabela acima deve ser lida com Mordell--Weil provado no kernel, à espera de
+nova compilação no gate.
+
 \section{Transferências entre problemas}
 
 O grafo de declarações permite que resultados de um problema fechem partes de outro, sem ciclo.

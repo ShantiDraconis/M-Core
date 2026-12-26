@@ -1,0 +1,54 @@
+open Lean Meta Elab Command MotorGoals in
+elab "#descarregar " c:str p:str sai:str : command => do
+  let linhas := (← IO.FS.readFile c.getString).splitOn "\n" |>.filter (· ≠ "")
+  let provas := (← IO.FS.readFile p.getString).splitOn "\n" |>.filter (· ≠ "") |>.map String.toName
+  -- constante principal de cada alvo (para a não circularidade)
+  let alvoConst : String → List Name := fun a => match a with
+    | "RH" => [`RiemannHypothesis, `ATK.EnunciadosOficiais.RH]
+    | "Beal" => [`ATK.Conditional.Beal.BealConjecture, `ATK.EnunciadosOficiais.Beal]
+    | "BSD" => [`ATK.BSDRefinada.ClayBSDCompleto, `ATK.EnunciadosOficiais.BSD, `ATK.BSDPortoes.BSDClay]
+    | "PNP" => [`ATK.LigacaoPNP.PneNP, `ATK.EnunciadosOficiais.PNP]
+    | "NS" => [`ATK.ClosedMathReal.NSReal, `ATK.EnunciadosOficiais.NS]
+    | "YM" => [`ATK.EnunciadosOficiais.YM]
+    | "Hodge" => [`ATK.HodgeOficial.HodgeOficial, `ATK.EnunciadosOficiais.Hodge]
+    | _ => []
+  let mut out := #[]
+  for l in linhas do
+    let parts := l.splitOn "\t"
+    let n := parts[0]!.toName; let a := parts[1]!
+    let j ← liftTermElabM do
+      let some ci := (← getEnv).find? n | return Json.mkObj [("teorema", toJson l), ("erro", toJson "não está no ambiente")]
+      let proibidos := alvoConst a
+      -- hipóteses fechadas (não dependem de binders anteriores): obrigações
+      let hs ← forallTelescope ci.type fun xs _ => do
+        let mut acc := #[]
+        for x in xs do
+          let t ← inferType x
+          if (← isProp t) && !(xs.any fun y => t.containsFVar y.fvarId!) then
+            acc := acc.push t
+        return acc
+      let mut res := #[]
+      let mut todas := true
+      let mut circ := false
+      for t in hs do
+        let s ← pp t
+        if proibidos.any (t.getUsedConstants.contains ·) then
+          circ := true; todas := false
+          res := res.push (Json.mkObj [("hipotese", toJson s), ("estado", toJson "CONDICIONADA_AO_PROPRIO_ALVO")])
+          continue
+        let mut achou : Option Name := none
+        for p in provas do
+          if achou.isNone then
+            if let some pc := (← getEnv).find? p then
+              if ← withNewMCtxDepth (isDefEq pc.type t) then achou := some p
+        match achou with
+        | some p => res := res.push (Json.mkObj [("hipotese", toJson s), ("prova", toJson (toString p))])
+        | none =>
+          todas := false
+          res := res.push (Json.mkObj [("hipotese", toJson s), ("estado", toJson "ABERTA")])
+      return Json.mkObj [("teorema", toJson (toString n)), ("alvo", toJson a), ("obrigacoes", toJson hs.size),
+        ("hipoteses", Json.arr res), ("integralmente_descarregado", toJson (todas && !circ)),
+        ("condicionado_ao_alvo", toJson circ), ("so_parametros", toJson (hs.size == 0))]
+    out := out.push j
+  IO.FS.writeFile sai.getString (Json.arr out).pretty
+  IO.println s!"{out.size} elos"

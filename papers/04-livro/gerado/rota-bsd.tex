@@ -1,0 +1,45 @@
+% gerado por papers/05-solucoes/gen_solucoes.py a partir de 8a92fc108b4ce5997a636ce69cdba34671cf9247 -- não editar
+\subsection*{Alvo e portões}
+O alvo é \D{ATK.EnunciadosOficiais.BSD} (\F{ATK/EnunciadosOficiais.lean}:39 @\,\texttt{8a92fc1}), estado no registro \st{PROOF_REQUIRED}. 
+Portão de prova: \F{atk-kernel/ATK/Terminal/BSD.lean} (ainda não existe no main). 
+Portão de refutação: \F{atk-kernel/ATK/Terminal/BSDRefutacao.lean}, enunciado \texttt{$\neg$ (BSDFull modeloGenuino)}.
+
+\subsection*{O que o kernel já aceitou nesta rota}
+Equivalências, reduções, provas e descargas no registro com estado \st{VERIFIED} ou \st{CLOSED_MATH} (9).
+{\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+\textbf{Elo} & \textbf{Declaração Lean} & \textbf{Papel} & \textbf{Estado} & \textbf{Local (arquivo:linha @ commit)} & \textbf{Checkpoint do gate}\\\midrule\endhead
+\D{BSD.c.posto} & \D{ATK.LigacaoBSD.posto_iff} & equivalência & \textsf{\scriptsize VERIFIED} & \F{ATK/LigacaoBSD.lean}:111 @\,\texttt{8a92fc1} & {\scriptsize ---}\\
+\D{BSD.c.zero_posto} & \D{ATK.LigacaoBSD.zero_iff_posto_pos} & equivalência & \textsf{\scriptsize VERIFIED} & \F{ATK/LigacaoBSD.lean}:71 @\,\texttt{8a92fc1} & {\scriptsize ---}\\
+\D{BSD.c.full} & \D{ATK.BSDRefinada.bsdFull_iff} & equivalência & \textsf{\scriptsize VERIFIED} & \F{ATK/BSDRefinada.lean}:293 @\,\texttt{8a92fc1} & {\scriptsize ---}\\
+\D{BSD.c.E32} & \D{ATK.BSDRefinada.formula_E32_iff} & equivalência & \textsf{\scriptsize VERIFIED} & \F{ATK/BSDRefinada.lean}:318 @\,\texttt{8a92fc1} & {\scriptsize ---}\\
+\D{BSD.c.tamagawa} & \D{ATK.BSDRefinada.tamagawa_eq_prod} & prova & \textsf{\scriptsize VERIFIED} & \F{ATK/BSDRefinada.lean}:118 @\,\texttt{8a92fc1} & {\scriptsize ---}\\
+\D{BSD.c.mordell_weil} & \D{ATK.MordellWeilGeral.mordellWeil} & descarga & \textsf{\scriptsize CLOSED\_\allowbreak{}MATH} & \F{ATK/MordellWeilGeral.lean}:277 @\,\texttt{8a92fc1} & {\scriptsize ---}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{Mordell--Weil para toda curva elíptica sobre $\mathbb{Q}$, no kernel: descarrega a hipótese MordellWeil (antes listada como faltante); registro neste commit: a obrigação MW está em VERIFICATION\_REQUIRED, o fecho de imports mudou depois do selo (ATK/LigacaoBSDTestes.lean)}}\\
+\D{BSD.c.mordell_weil_q} & \D{ATK.IntegracaoFCBSDMW.mordellWeilQ} & descarga & \textsf{\scriptsize CLOSED\_\allowbreak{}MATH} & \F{ATK/IntegracaoFCBSDMW.lean}:33 @\,\texttt{8a92fc1} & {\scriptsize ---}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{MordellWeilQ (formal-conjectures) a partir de MordellWeilGeral.mordellWeilFraco}}\\
+\D{BSD.c.hasse_weil_mod} & \D{ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade} & redução & \textsf{\scriptsize VERIFIED} & \F{ATK/IntegracaoFCBSDMW.lean}:37 @\,\texttt{8a92fc1} & {\scriptsize ---}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{HasseWeilQ reduzida à Modularidade (classe 2, PROOF\_REQUIRED)}}\\
+\D{w_BSD.F1} & \D{ATK.SubelosOutros.bsd_iff} & equivalência & \textsf{\scriptsize VERIFIED} & \F{ATK/SubelosOutros.lean}:89 @\,\texttt{8a92fc1} & {\scriptsize COMPILADO \texttt{f1f867a}}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{família BSDCurva E de w\_BSD (SUBELOS\_20261222.json); equivalente ao alvo}}\\
+\bottomrule
+\end{longtable}}
+\subsection*{Passos da rota ainda sem certificado}
+O que o registro dá como faltando para o alvo: posto (Clay) e fórmula refinada
+{\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+\textbf{Elo} & \textbf{Declaração Lean} & \textbf{Papel} & \textbf{Estado} & \textbf{Local (arquivo:linha @ commit)} & \textbf{Checkpoint do gate}\\\midrule\endhead
+\D{BSD.1} & \D{ATK.Conditional.BSD.RankOpen} & passo aberto & \textsf{\scriptsize OPEN\_\allowbreak{}MATH} & \F{ATK/Conditional/BSD.lean}:50 @\,\texttt{8a92fc1} & {\scriptsize ---}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{RankOpen / RefinedOpen; não avaliado}}\\
+\bottomrule
+\end{longtable}}
+\subsection*{Repositórios relacionados}
+Resultados de kernel por repositório, de \texttt{ShantiDraconis/mvei-formal-public} @\,\texttt{d6308a4}. ``Fechado'' quer dizer que o kernel aceitou o enunciado como escrito naquele arquivo, com os axiomas padrão; não é afirmação sobre o problema aberto.
+\begin{center}\small\begin{tabular}{@{}llrrr@{}}\toprule
+Repositório & Commit de origem & Fechados & Condicionais & Abertos\\\midrule
+\texttt{millennium-birch-swinnerton-dyer-classical} & \texttt{44edb40} (2026-09-18) & 386 & 25 & 62\\
+\texttt{millennium-bsd} & \texttt{9b4e692} (2026-10-08) & 17 & 0 & 1\\
+\texttt{-millennium-bsd-hodge-yangmills-I} & \texttt{1659b5e} (2026-09-27) & 17 & 0 & 0\\
+\bottomrule\end{tabular}\end{center}

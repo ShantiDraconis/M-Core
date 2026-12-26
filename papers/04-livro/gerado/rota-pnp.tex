@@ -1,0 +1,41 @@
+% gerado por papers/05-solucoes/gen_solucoes.py a partir de 8a92fc108b4ce5997a636ce69cdba34671cf9247 -- não editar
+\subsection*{Alvo e portões}
+O alvo é \D{ATK.EnunciadosOficiais.PNP} (\F{ATK/EnunciadosOficiais.lean}:36 @\,\texttt{8a92fc1}), estado no registro \st{PROOF_REQUIRED}. 
+Portão de prova: \F{atk-kernel/ATK/Terminal/PNP.lean} (ainda não existe no main). 
+Portão de refutação: \F{atk-kernel/ATK/Terminal/PNPRefutacao.lean}, enunciado \texttt{$\neg$ (PneNP modeloGenuino)}.
+
+\subsection*{O que o kernel já aceitou nesta rota}
+Equivalências, reduções, provas e descargas no registro com estado \st{VERIFIED} ou \st{CLOSED_MATH} (9).
+{\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+\textbf{Elo} & \textbf{Declaração Lean} & \textbf{Papel} & \textbf{Estado} & \textbf{Local (arquivo:linha @ commit)} & \textbf{Checkpoint do gate}\\\midrule\endhead
+\D{PNP.c.sat_not_in_P} & \D{ATK.Conditional.PvsNP.pneNP_iff_sat_not_in_P} & equivalência & \textsf{\scriptsize VERIFIED} & \F{ATK/Conditional/PvsNP.lean}:62 @\,\texttt{8a92fc1} & {\scriptsize COMPILADO \texttt{818ee71}}\\
+\D{PNP.c.modelo} & \D{ATK.EnunciadosOficiais.pnp_iff_modelo} & equivalência & \textsf{\scriptsize VERIFIED} & \F{ATK/EnunciadosOficiais.lean}:62 @\,\texttt{8a92fc1} & {\scriptsize COMPILADO \texttt{f1f867a}}\\
+\D{PNP.c.cook_levin} & \D{ATK.CookLevinNP.cookLevin} & prova & \textsf{\scriptsize VERIFIED} & \F{ATK/CookLevinNP.lean}:701 @\,\texttt{8a92fc1} & {\scriptsize COMPILADO \texttt{f1f867a}}\\
+\D{PNP.c.sat_em_NP} & \D{ATK.SATemNP.sat_em_NP_modelo} & prova & \textsf{\scriptsize VERIFIED} & \F{ATK/SATemNP.lean}:1304 @\,\texttt{8a92fc1} & {\scriptsize COMPILADO \texttt{f1f867a}}\\
+\D{PNP.c.P_sub_NP} & \D{ATK.ModeloPNP.P_sub_NP} & prova & \textsf{\scriptsize VERIFIED} & \F{ATK/ModeloPNP.lean}:236 @\,\texttt{8a92fc1} & {\scriptsize COMPILADO \texttt{a94e6e1}}\\
+\D{PNP.c.ppoly} & \D{ATK.PemPpoly.p_ne_np_de_naoPpoly} & redução & \textsf{\scriptsize VERIFIED} & \F{ATK/PemPpoly.lean}:771 @\,\texttt{8a92fc1} & {\scriptsize COMPILADO \texttt{f1f867a}}\\
+\D{PNP.c.shannon} & \D{ATK.Shannon.shannon} & prova & \textsf{\scriptsize VERIFIED} & \F{ATK/Shannon.lean}:114 @\,\texttt{8a92fc1} & {\scriptsize ---}\\
+\D{PNP.c.depende_modelo} & \D{ATK.FinalRoot.pnp_depende_do_modelo} & prova & \textsf{\scriptsize VERIFIED} & \F{ATK/FinalRoot.lean}:151 @\,\texttt{8a92fc1} & {\scriptsize COMPILADO \texttt{a94e6e1}}\\
+\D{w_PNP.F1} & \D{ATK.SubelosOutros.pne_np_iff} & equivalência & \textsf{\scriptsize VERIFIED} & \F{ATK/SubelosOutros.lean}:61 @\,\texttt{8a92fc1} & {\scriptsize COMPILADO \texttt{f1f867a}}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{família candidato L$_0$ $\in$ NP de w\_PNP (SUBELOS\_20261222.json); equivalente ao alvo}}\\
+\bottomrule
+\end{longtable}}
+\subsection*{Passos da rota ainda sem certificado}
+O que o registro dá como faltando para o alvo: separação classeP $\neq$ classeNP ou igualdade
+{\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+\textbf{Elo} & \textbf{Declaração Lean} & \textbf{Papel} & \textbf{Estado} & \textbf{Local (arquivo:linha @ commit)} & \textbf{Checkpoint do gate}\\\midrule\endhead
+\D{PNP.1} & \D{ATK.Conditional.PvsNP.SATNotInP} & passo aberto & \textsf{\scriptsize OPEN\_\allowbreak{}MATH} & \F{ATK/Conditional/PvsNP.lean}:44 @\,\texttt{8a92fc1} & {\scriptsize COMPILADO \texttt{818ee71}}\\
+\multicolumn{6}{@{}p{0.98\linewidth}@{}}{\quad\textit{SATNotInP modeloPNP SAT; equivalência com a ponte Cook--Levin do modelo; equivalente ao alvo}}\\
+\bottomrule
+\end{longtable}}
+\subsection*{Repositórios relacionados}
+Resultados de kernel por repositório, de \texttt{ShantiDraconis/mvei-formal-public} @\,\texttt{d6308a4}. ``Fechado'' quer dizer que o kernel aceitou o enunciado como escrito naquele arquivo, com os axiomas padrão; não é afirmação sobre o problema aberto.
+\begin{center}\small\begin{tabular}{@{}llrrr@{}}\toprule
+Repositório & Commit de origem & Fechados & Condicionais & Abertos\\\midrule
+\texttt{millennium-p-vs-np-classical} & \texttt{1990622} (2026-09-18) & 240 & 2 & 81\\
+\texttt{millennium-p-vs-np-I} & \texttt{870ab93} (2026-10-08) & 5 & 0 & 1\\
+\bottomrule\end{tabular}\end{center}
