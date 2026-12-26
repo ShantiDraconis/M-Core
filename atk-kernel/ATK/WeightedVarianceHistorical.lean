@@ -1,9 +1,9 @@
 import ATK.ResidualVarianceDelta
 
-/- Historical source: MC-RH-024, 2026-12-09,
-ShantiDraconis/-m-core-mathematical-core commit
-0926feecbbd55ac8a8cd0ff5f6c38e109ae8319a.
-Elementary identities only; asymptotic producer remains open. -/
+-- Historical source: MC-RH-024, 2026-12-09,
+-- ShantiDraconis/-m-core-mathematical-core commit
+-- 0926feecbbd55ac8a8cd0ff5f6c38e109ae8319a.
+-- Elementary identities only; asymptotic producer remains open.
 
 open Finset
 namespace ATK.WeightedVarianceHistorical
