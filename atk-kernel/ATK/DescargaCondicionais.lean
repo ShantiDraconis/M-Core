@@ -138,7 +138,7 @@ já é teorema, a prova entra no lugar dela. -/
 (`ATK.ZeroClasses.LittlewoodMu.entradas`): **RH ⇒ `D_N → 0`**, sem hipótese. -/
 theorem necessidade_de_entradas :
     RiemannHypothesis → Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) :=
-  ATK.NecessidadeBD.necessidade_de_entradas ATK.ZeroClasses.LittlewoodMu.entradas
+  ATK.NecessidadeBD.necessidade_de_entradas
 
 /-- `ATK.RHConvergence.rh_iff_limit_zero_of_criterion` com o critério provado
 (`ATK.NecessidadeRH.bdDistSq_iff_rh`): **RH ⟺ `⨅ N, bdDistSq N = 0`**, sem hipótese. -/

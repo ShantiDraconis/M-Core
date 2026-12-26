@@ -1,4 +1,4 @@
-import ATK.NecessidadeBD
+import ATK.NecessidadeBDBase
 import ATK.PerronSuave
 import ATK.RazaoZeta
 import Mathlib.NumberTheory.LSeries.ZetaZeros

@@ -1,5 +1,5 @@
 import ATK.MordellWeilNumero
-import ATK.MudancaVariaveis
+import ATK.MudancaVariaveisBase
 import ATK.BSDInvariantes
 import Mathlib.FieldTheory.Galois.Basic
 
@@ -269,7 +269,7 @@ end Fraco
 /-- **Teorema de Mordell–Weil fraco**: para toda curva elíptica `E/ℚ`, `E(ℚ)/2E(ℚ)` é finito. -/
 theorem mordellWeilFraco : ATK.BSDInvariantes.MordellWeilFraco := by
   intro E hE
-  exact ATK.MudancaVariaveis.fraco_de_normal E
+  exact ATK.MudancaVariaveis.fraco_de_normal_of E
     (fraco_a1a3 (ATK.MudancaVariaveis.normal E) rfl rfl)
 
 /-- **Teorema de Mordell–Weil** (a hipótese `MordellWeil` da ligação L4, agora provada): para toda

@@ -1,4 +1,4 @@
-import ATK.NecessidadeBD
+import ATK.NecessidadeBDBase
 import ATK.ForaDaLinha
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Analytic.Order
