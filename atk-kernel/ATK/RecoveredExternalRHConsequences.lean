@@ -3,6 +3,8 @@ import ATK.ProducerAnalytic
 import ATK.ZeroClasses.LagariasHadamard
 import ATK.ZeroClasses.LiCompleto
 import ATK.ZeroClasses.LiouvilleRH
+import ATK.DescargaCondicionais
+import ATK.HurwitzJensen
 import Main
 
 /-!
@@ -86,5 +88,42 @@ theorem liouville_ge_consumer : RiemannHypothesis :=
 #print axioms zr_empty_consumer
 #print axioms liouville_le_consumer
 #print axioms liouville_ge_consumer
+
+/-! Four more historical producer-to-consumer links. These inherit RH from
+    the attributed external theorem; they are not independent RH proofs. -/
+theorem entradas_input : ATK.NecessidadeBD.EntradasNecessidade :=
+  ATK.ZeroClasses.LittlewoodMu.entradas _root_.riemannHypothesis
+
+theorem dinf_input : ATK.DInfinito.dInf = 0 :=
+  ATK.DescargaCondicionais.rh_iff_dInf_eq_zero.mp _root_.riemannHypothesis
+
+theorem rota_input : ATK.FechamentoO1.RotaO1 :=
+  ATK.FechamentoO1.rotaO1_iff_rh.mpr _root_.riemannHypothesis
+
+theorem jensen0_input :
+    ∀ d, ATK.Laguerre.RealRooted
+      (ATK.JensenPolya.jensen ATK.JensenPolya.γXi d 0) :=
+  ATK.Hurwitz.rh_iff_jensen0.mp _root_.riemannHypothesis
+
+theorem entradas_consumer : Tendsto DN atTop (𝓝 0) :=
+  ATK.NecessidadeBD.DN_tendsto_zero_of_entradas entradas_input
+
+theorem dinf_consumer : RiemannHypothesis :=
+  ATK.DInfinito.rh_of_dInf_eq_zero dinf_input
+
+theorem rota_consumer : RiemannHypothesis :=
+  ATK.FechamentoO1.fecha_O1 rota_input
+
+theorem jensen0_consumer : RiemannHypothesis :=
+  ATK.Hurwitz.rh_de_jensen jensen0_input
+
+#print axioms entradas_input
+#print axioms dinf_input
+#print axioms rota_input
+#print axioms jensen0_input
+#print axioms entradas_consumer
+#print axioms dinf_consumer
+#print axioms rota_consumer
+#print axioms jensen0_consumer
 
 end ATK.RecoveredExternalRHConsequences
