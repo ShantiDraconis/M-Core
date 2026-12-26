@@ -432,3 +432,5 @@ import ATK.FaixaDeBruijn
 import ATK.CalorFaixaEscalar
 import ATK.CalorFaixaOp
 import ATK.CalorFaixa
+import ATK.CalorCosh
+import ATK.N6Montagem
