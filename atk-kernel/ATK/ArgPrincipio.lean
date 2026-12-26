@@ -1,4 +1,12 @@
-import Mathlib
+import Mathlib.Analysis.Meromorphic.FactorizedRational
+import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.Analysis.Complex.JensenFormula
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.NormNum
 
 /-!
 # ATK — o princípio do argumento em círculos (o que falta na Mathlib)
