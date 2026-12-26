@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "modes": [
+    "RECOVER",
+    "COMPOSE",
+    "FORMALIZE_PUBLISHED",
+    "DISCOVER_NEW",
+    "REFUTE"
+  ],
+  "required": [
+    "recover_checkpoint",
+    "elaborate_exact_goal",
+    "audit_transitive_dependencies",
+    "run_proof_and_refutation",
+    "compile_delta_pinned",
+    "audit_axioms",
+    "publish_evidence",
+    "reconcile_registry"
+  ],
+  "formalize_published": [
+    "retrieve_source_and_exact_statement",
+    "verify_statement_fidelity",
+    "decompose_proof",
+    "implement_lemmas",
+    "compile_incrementally",
+    "integrate_consumer"
+  ],
+  "discover_new": [
+    "derive_independent_lemmas",
+    "test_counterexamples",
+    "create_operators_invariants_bounds",
+    "attempt_proof_and_refutation",
+    "switch_strategy_after_two_failed_attempts"
+  ],
+  "acceptance": {
+    "proof": "kernel accepted exact term with all required premises discharged independently",
+    "refutation": "kernel accepted negation of exact hypothesis; exclude only dependent route",
+    "terminal": "faithful original statement with no unresolved premises",
+    "forbidden": [
+      "sorryAx",
+      "circular_dependencies",
+      "administrative_certificates_as_proofs",
+      "unverified_count_reduction"
+    ]
+  },
+  "execution": {
+    "reuse_cache": true,
+    "full_rebuild": false,
+    "paid_budget": "existing authorized limit only"
+  },
+  "status": "POLICY_ONLY_NOT_EXECUTED"
+}
