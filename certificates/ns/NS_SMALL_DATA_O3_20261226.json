@@ -1,0 +1,46 @@
+{
+  "schema": "mcore.ns-o3-subdomain.v1",
+  "date": "2026-12-26",
+  "status": "KERNEL_OK_PARTIAL_SUBDOMAIN",
+  "base": "cad80a963135bff2687969f09951d57025f48b52",
+  "source": {
+    "path": "atk-kernel/ATK/NSSmallDataO3.lean",
+    "commit": "96a71de06e1486763229e1f103dd0e8583e665fc",
+    "blob": "85c62c720874a895bd6be64d1cec412eb799e096",
+    "sha256": "ca49c715accca18e418caa4820219d01d3668a01a4de4b486e042be74fac3930",
+    "olean_sha256": "cd16f869a727a0bba19295ec384cf61e3b425dd78b6dd6b34dc89a02fd60f97a"
+  },
+  "imports": [
+    {
+      "module": "ATK.NSClassicalConsumers",
+      "blob": "81b6a1d102abdc97cda2f3488847b823c47584e5",
+      "olean_sha256": "c0591b16a9a980fc9d77c8636986e2f09e7c1430dde150c953e1c0d420a5ee5f"
+    },
+    {
+      "module": "ATK.NSTerminalLocalDischarge",
+      "blob": "cc6ec9400b12c8f4b409d6d42fd4c71ee4f7857c",
+      "olean_sha256": "86c8382cb447a4623d695102cc181f1fbe57f7666d59c0ab75a41749babb4708"
+    }
+  ],
+  "lean": "4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "audit": {
+    "exit": 0,
+    "log_sha256": "d1085ed13d7cd1c7824c8307d54d06ce588dc56e07a2a11b660f53104df6bd90",
+    "log": "ns_small23/ATK/NSSmallDataO3.lean:80:4: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nns_small23/ATK/NSSmallDataO3.lean:80:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nns_small23/ATK/NSSmallDataO3.lean:132:23: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nns_small23/ATK/NSSmallDataO3.lean:132:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n'ATK.NSSmallDataO3.q1_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSSmallDataO3.derivative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSSmallDataO3.derivative_negative_at_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSSmallDataO3.fourier_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSSmallDataO3.O3_small' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSSmallDataO3.small_large_viscosity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSSmallDataO3.global_small' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSSmallDataO3.O3_iff_beyond_small_picard' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSSmallDataO3.clayA_of_beyond_small_picard' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "proof_chain": [
+    "Q1²≤Q0 Q2 by Fourier integral Cauchy–Schwarz",
+    "Q1'≤-c Q2+16π² L1² Q1/c",
+    "At Q1=M and Q0≤M, Q2≥M, L1²≤2(I₁+1)Q2, with 32π²(I₁+1)M<c² gives negative derivative",
+    "Fourier barrier Q1≤M on [0,T]",
+    "Use real physical solution Fourier ext and model_enstrophy_eq to bound all model sup values by 4π²M",
+    "B3 contradiction yields actual global smooth for this class"
+  ],
+  "sufficient": "SmallData ν S := ∃ M>0, Q 0 (v0S S)≤M ∧ Q 1 (v0S S)≤M ∧ 32π²(I₁+1)M < (4π²ν)²",
+  "scope": "Every divergence-free Schwartz datum, for ν>0 satisfying explicit smallness condition; in particular sufficiently large viscosity for each fixed datum.",
+  "consumer": "ATK.NSSmallDataO3.O3_iff_beyond_small_picard",
+  "remaining": "O3BeyondSmallPicard: nonzero Schwartz data not satisfying SmallData, time horizon beyond the explicit Picard interval. General global uniform estimate unproved.",
+  "terminal_witnesses_added": 0,
+  "ledger_full_discharge": 0
+}
