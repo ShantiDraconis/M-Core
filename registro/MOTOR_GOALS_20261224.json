@@ -634,5 +634,52 @@
   },
   "regra_de_parada": "dois ciclos seguidos sem baixa nova nas formas 1 e 2 (cruzamento por tipo e repetição com equivalências); o único resultado novo no kernel é o transporte ATK.TransporteDBN",
   "arestas": "registro/GRAFO_ARESTAS_DBN_20261226.json"
+ },
+ "rodada_20261226_d": {
+  "pedido": "26/12 21:39 formalizar N6 e N7; 21:41 mudar de estratégia, normalização do TransporteDBN, separar publicado de conjectura",
+  "separacao": {
+   "publicado_nao_formalizado": [
+    "de Bruijn 1950: faixa encolhe sob o calor, S ≠ ∅ (N6) e monotonia (N5)",
+    "Newman 1976: Λ > −∞ (N7)",
+    "Rodgers–Tao 2020: Λ ≥ 0",
+    "Platt–Trudgian 2021: Λ ≤ 0,2 (padrão)"
+   ],
+   "conjectura_aberta": [
+    "Λ ≤ 0 (equivale a RH)"
+   ]
+  },
+  "parametros_conferidos": {
+   "padrao_PontesRH": {
+    "semilargura_inicial": 1,
+    "limite_de_Bruijn": "1/2",
+    "Platt_Trudgian": "1/5"
+   },
+   "ATK_DBN": {
+    "semilargura_inicial": "1/2 (H_0 = gXi/2, zeros em |Im z| < 1/2)",
+    "limite_de_Bruijn": "1/8",
+    "Platt_Trudgian": "1/20"
+   },
+   "motivo": "H_t(z) = H^DBN_{t/4}(z/2)/4 (ATK.TransporteDBN.H_escala); a taxa Δ² − 2t é a mesma nas duas escalas",
+   "tabela_de_e02d676": "invertida: atribui 1, 2 e 1/5 ao ATK"
+  },
+  "novo_no_kernel": {
+   "ATK.FaixaDeBruijn.faixa_media": "P real com raízes em (Im)² ≤ Δ² ⇒ zeros de P(z+ia)+P(z−ia) reais ou com (Im)² + a² ≤ Δ²",
+   "ATK.CalorFaixa.tendsto_iter_op": "cos(√(2λ/n)·D)^n p → e^{−λD²}p coeficiente a coeficiente",
+   "ATK.CalorFaixa.faixa_de_tendsto": "Hurwitz para polinômios com faixa",
+   "ATK.CalorFaixa.faixa_calorExato": "p real, raízes com (Im)² ≤ B, λ ≥ 0 ⇒ raízes de e^{−λD²}p com (Im)² ≤ máx(B − 2λ, 0) (de Bruijn, caso polinomial; B = 0 é Pólya)",
+   "axiomas": "propext, Classical.choice, Quot.sound (local, Lean 4.34.1 + Mathlib d13f23b); lemas da Mathlib conferidos no pino 56a0058, build no pino não rodado"
+  },
+  "produtores_da_outra_frente_compilados": {
+   "146b5d0 NewmanLowerBoundProducer": "4 teoremas, axiomas padrão; commit fora de qualquer ramo",
+   "e02d676 NewmanStripEndpoint": "2 teoremas, axiomas padrão; reduz N6 à contração de faixa para H_t"
+  },
+  "falta_para_N5_N6": [
+   "passar do polinômio a H_t: aproximar H_0 por polinômios reais com zeros em |Im| < 1/2 (Hadamard de ξ existe em ATK.ZeroClasses.Hadamard)",
+   "representar H_t = e^{−tD²}H_0 como média gaussiana e passar ao limite com cota de crescimento uniforme",
+   "Hurwitz para funções inteiras",
+   "para N5 em t₀ qualquer: Hadamard para H_{t₀} (generalizar a prova de ATK.ZeroClasses.Hadamard a funções inteiras de ordem < 2)"
+  ],
+  "falta_para_N7": "testemunha H_{t₀}(z₀) = 0 com Im z₀ ≠ 0 para t₀ muito negativo (argumento de Newman); com N5, 146b5d0 dá BddBelow",
+  "baixas_no_registro": 0
  }
 }
