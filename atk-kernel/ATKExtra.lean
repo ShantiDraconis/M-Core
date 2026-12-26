@@ -415,6 +415,9 @@ import ATK.UniversalResidualIdentity
 -- 24/12/2026: os 3 corrigidos no PR #305 (COMPILADO no gate, fonte 4a39c58) e SD001CompleteAudit sem as declarações
 -- repetidas (importa os módulos SD001 de mesmo enunciado).
 import ATK.ClassicalLogOrder
+import ATK.ClosedMathRotas
+import ATK.DInfinitoProvado
+import ATK.LigacaoBSDTestesProvado
 import ATK.ResidualCriticalOrder
 import ATK.SD001CompleteAudit
 import ATK.UniversalIndeterminacy
