@@ -1,0 +1,234 @@
+-- importar MotorCore e os módulos ATK do ambiente (ver pesquisa/motor_goals/Casar.lean.tail)
+
+open Lean Meta Elab Term Command MotorGoals
+
+namespace Casar
+
+def generico : List Name := [``Eq, ``Iff, ``LE.le, ``LT.lt, ``Ne, ``Not, ``And, ``Or, ``Exists, ``True,
+  ``False, ``GE.ge, ``GT.gt, ``HasSubset.Subset, ``Membership.mem, ``Dvd.dvd]
+
+def cabeca (e : Expr) : Name := match e.getAppFn with
+  | .const n _ => n | .forallE .. => `pi | _ => `outro
+
+/-- Duas cabeças: à vista (whnfR) e com as definições desdobradas (whnfD). -/
+def cabecasDe (c : Expr) : MetaM (Name × Name) := do
+  let r ← whnfR c
+  let d ← tryCatchRuntimeEx (withCurrHeartbeats <| withTheReader Core.Context (fun x => { x with maxHeartbeats := 50000000 }) (whnfD c)) (fun _ => pure r)
+  return (cabeca r, cabeca d)
+
+structure Ent where
+  nome : Name
+  h1 : Name
+  h2 : Name
+  cs : NameSet
+
+def indice : MetaM (Array Ent) := do
+  let mut acc := #[]
+  for (n, ci) in (← getEnv).constants.toList do
+    if !ehLocal n || n.isInternal then continue
+    let .thmInfo t := ci | continue
+    let r ← tryCatchRuntimeEx (withCurrHeartbeats <| withTheReader Core.Context (fun x => { x with maxHeartbeats := 100000000 }) (some <$> forallTelescope t.type fun _ c => do
+        let (a, b) ← cabecasDe c; return (a, b, consts c))) (fun _ => pure none)
+    if let some (a, b, cs) := r then acc := acc.push { nome := n, h1 := a, h2 := b, cs := cs }
+  return acc
+
+mutual
+/-- `T` tem prova pelo teorema `cand`, direto (iguais), com premissas fechadas (complementares, prof 1)
+ou por equivalência certificada (`A ↔ T` com prova de `A`)? Devolve o termo. -/
+partial def tentarCand (T : Expr) (cand : Name) (idx : Array Ent) (prof : Nat) (excl : Name) : MetaM (Option Expr) := do
+  let c ← mkConstWithFreshMVarLevels cand
+  let ty ← inferType c
+  let r ← tryCatchRuntimeEx (withCurrHeartbeats <| withTheReader Core.Context (fun x => { x with maxHeartbeats := 20000000 }) <| withNewMCtxDepth (allowLevelAssignments := true) do
+      let (ms, bis, concl) ← forallMetaTelescope ty
+      let concl ← whnfR concl
+      let mut viaIff : Option (Bool × Expr) := none
+      if !(← isDefEq concl T) then
+        match concl.iff? with
+        | some (a, b) =>
+          if prof > 0 && (← isDefEq b T) then viaIff := some (true, a)
+          else if prof > 0 && (← isDefEq a T) then viaIff := some (false, b)
+          else return none
+        | none => return none
+      for m in ms, bi in bis do
+        let m' ← instantiateMVars m
+        if m'.isMVar then
+          let mty ← instantiateMVars (← inferType m')
+          if bi.isInstImplicit then
+            let some v ← synthInstance? mty | return none
+            m'.mvarId!.assign v
+          else if prof > 0 && (← isProp mty) && !mty.hasExprMVar then
+            match ← fecharFechado mty idx (prof - 1) excl with
+            | some v => m'.mvarId!.assign v
+            | none => return none
+          else return none
+      let mut v ← instantiateMVars (mkAppN c ms)
+      if let some (dir, outro) := viaIff then
+        let outro ← instantiateMVars outro
+        if outro.hasExprMVar then return none
+        match ← fecharFechado outro idx (prof - 1) excl with
+        | some pa => v ← (if dir then mkAppM ``Iff.mpr #[v, pa] else mkAppM ``Iff.mp #[v, pa])
+        | none => return none
+      v ← instantiateMVars v
+      if v.hasExprMVar || v.hasLevelMVar then return none
+      return some v) (fun _ => return none)
+  return r
+
+/-- Procura no índice uma prova fechada de `T` (cabeças compatíveis, até 200 candidatos). -/
+partial def fecharFechado (T : Expr) (idx : Array Ent) (prof : Nat) (excl : Name) : MetaM (Option Expr) := do
+  let (a, b) ← cabecasDe T
+  let cT := consts T
+  let cand := idx.filter fun e => e.nome != excl &&
+    ((a != `outro && (e.h1 == a || e.h2 == a)) || (b != `outro && (e.h1 == b || e.h2 == b)) || e.h1 == ``Iff) &&
+    (!(generico.contains a && generico.contains b) || (cT.toList.all fun c => e.cs.contains c))
+  let pri := cand.filter (fun e => a != `outro && e.h1 == a)
+  let seg := cand.filter (fun e => !(a != `outro && e.h1 == a) && a != `outro && e.h2 == a)
+  let resto := cand.filter (fun e => !(a != `outro && (e.h1 == a || e.h2 == a)))
+  for e in (pri ++ seg ++ resto).extract 0 200 do
+    if let some v ← tentarCand T e.nome idx prof excl then return some v
+  return none
+end
+
+end Casar
+
+
+namespace Extrair
+open Casar
+
+structure Cfg where
+  idx : Array Ent
+  prodMax : Nat := 6
+  nos : IO.Ref (Array (Nat × String × Expr))
+  campo : Nat := 0
+
+partial def no (cfg : Cfg) (T : Expr) (prof : Nat) (vis : List String) : MetaM Json := do
+  let Tpp := toString (← ppExpr T)
+  if !T.hasFVar && !T.hasMVar then cfg.nos.modify (·.push (cfg.campo, Tpp, T))
+  let mut campos : Array (String × Json) := #[("tipo", toJson Tpp)]
+  if vis.contains Tpp then return Json.mkObj (campos.push ("estado", "CICLO")).toList
+  let prova ← fecharFechado T cfg.idx 1 `nenhum
+  if let some v := prova then
+    return Json.mkObj (campos ++ #[("estado", toJson "PROVADA"), ("termo", toJson ((toString (← ppExpr v)).take 300).toString)]).toList
+  let refut ← fecharFechado (mkNot T) cfg.idx 1 `nenhum
+  if let some v := refut then
+    return Json.mkObj (campos ++ #[("estado", toJson "REFUTADA"), ("termo", toJson ((toString (← ppExpr v)).take 300).toString)]).toList
+  if prof == 0 then return Json.mkObj (campos.push ("estado", "ABERTA_LIMITE")).toList
+  -- desdobrar a cabeça
+  let mut filhos : Array Json := #[]
+  if let some T' ← (try unfoldDefinition? T catch _ => pure none) then
+    filhos := filhos.push (Json.mkObj [("aresta", "definicao"), ("no", ← no cfg T' (prof - 1) (Tpp :: vis))])
+  -- produtores
+  let (a, b) ← cabecasDe T
+  let cand := cfg.idx.filter fun e => (a != `outro && (e.h1 == a || e.h2 == a)) || (b != `outro && (e.h1 == b || e.h2 == b)) || e.h1 == ``Iff
+  let mut nprod := 0
+  for e in cand do
+    if nprod ≥ cfg.prodMax then break
+    let r ← tryCatchRuntimeEx (withCurrHeartbeats <| withTheReader Core.Context (fun x => { x with maxHeartbeats := 20000000 }) <| withNewMCtxDepth (allowLevelAssignments := true) do
+      let c ← mkConstWithFreshMVarLevels e.nome
+      let (ms, bis, concl) ← forallMetaTelescopeReducing (← inferType c)
+      let concl ← whnfR concl
+      -- conclusões genéricas (cabeça metavariável) não contam
+      if (← instantiateMVars concl).getAppFn.isMVar then return none
+      if let some (x0, y0) := concl.iff? then
+        if (← instantiateMVars y0).getAppFn.isMVar then return none
+        if (← instantiateMVars x0).getAppFn.isMVar then return none
+      let mut tipoAresta := "produtor"
+      let mut extra : Option Expr := none
+      if !(← isDefEq concl T) then
+        match concl.iff? with
+        | some (x, y) =>
+          if ← isDefEq y T then tipoAresta := "equivalente"; extra := some x
+          else return none
+        | none => return none
+      let mut prem : Array String := #[]
+      let mut premE : Array Expr := #[]
+      for m in ms, bi in bis do
+        let m' ← instantiateMVars m
+        if m'.isMVar then
+          let mty ← instantiateMVars (← inferType m')
+          if bi.isInstImplicit then
+            match ← synthInstance? mty with
+            | some v => m'.mvarId!.assign v
+            | none => return none
+          else if ← isProp mty then
+            if mty.hasExprMVar then return none
+            premE := premE.push mty
+          else if ← isProp mty <&&> pure true then return none
+      if let some x := extra then
+        let x ← instantiateMVars x
+        if x.hasExprMVar then return none
+        premE := premE.push x
+      for p in premE do
+        let pp := toString (← ppExpr p)
+        -- invólucros (premissa que contém o próprio alvo) não contam
+        if pp == Tpp || (p.find? (fun s => s == T)).isSome then return none
+      return some (tipoAresta, premE)) (fun _ => pure none)
+    if let some (ta, premE) := r then
+      nprod := nprod + 1
+      let mut subs : Array Json := #[]
+      for p in premE do
+        subs := subs.push (← no cfg p (prof - 1) (Tpp :: vis))
+      let ar := if ta == "equivalente" then "equivalente" else if premE.size ≥ 2 then "complementar" else if premE.size == 1 then "igual_ou_forte" else "direto"
+      filhos := filhos.push (Json.mkObj [("aresta", toJson ar), ("produtor", toJson (toString e.nome)), ("premissas", Json.arr subs)])
+  return Json.mkObj (campos ++ #[("estado", toJson "ABERTA"), ("filhos", Json.arr filhos)]).toList
+
+end Extrair
+
+set_option maxHeartbeats 0
+open Casar Extrair in
+elab "#extrair " sai:str ent:str " [" ts:term,* "]" : command => liftTermElabM do
+  let idx ← indice
+  IO.eprintln s!"índice: {idx.size}"
+  let nos ← IO.mkRef (#[] : Array (Nat × String × Expr))
+  let mut out : Array Json := #[]
+  let mut k := 0
+  for t in ts.getElems do
+    let e ← Term.elabTerm t none
+    Term.synthesizeSyntheticMVarsNoPostponing
+    let e ← instantiateMVars e
+    let j ← lambdaTelescope e fun xs body => do
+      let ctx ← xs.mapM fun x => do return toString (← ppExpr (← inferType x))
+      let n ← no { idx := idx, nos := nos, campo := k } body 3 []
+      return Json.mkObj [("contexto", toJson ctx), ("arvore", n)]
+    out := out.push j
+    k := k + 1
+    IO.eprintln s!"campo {out.size} feito"
+  -- cruzamento por defeq com as pendências
+  let lista ← nos.get
+  IO.eprintln s!"nós fechados: {lista.size}"
+  let linhas := (← IO.FS.lines ent.getString).toList.filter (· ≠ "")
+  let mut casos : Array Json := #[]
+  let mut noAmb := 0
+  for l in linhas do
+    let parts := l.splitOn "\t"
+    let row := parts[0]!; let cons := parts[1]!.toName
+    let some ci := (← getEnv).find? cons | continue
+    noAmb := noAmb + 1
+    let r ← forallTelescope ci.type fun xs _ => do
+      let mut acc : Array Json := #[]
+      for i in [0:xs.size] do
+        let T ← inferType xs[i]!
+        if !(← isProp T) then continue
+        if T.hasFVar then continue
+        for (c, npp, N) in lista do
+          let ok ← tryCatchRuntimeEx (withCurrHeartbeats <| withTheReader Core.Context (fun x => { x with maxHeartbeats := 5000000 }) (withNewMCtxDepth (isDefEq T N))) (fun _ => pure false)
+          if ok then
+            acc := acc.push (Json.mkObj [("binder", toJson i), ("hipotese", toJson (toString (← ppExpr T))), ("campo", toJson c), ("no", toJson npp)])
+      return acc
+    if r.size > 0 then casos := casos.push (Json.mkObj [("linha", toJson row), ("consumidor", toJson (toString cons)), ("casamentos", Json.arr r)])
+  IO.FS.writeFile sai.getString (Json.mkObj [("campos", Json.arr out), ("consumidores_no_ambiente", toJson noAmb), ("cruzamento", Json.arr casos)]).pretty
+
+#extrair "/home/claude/extrair/saida2.json" "/home/claude/extrair/entrada.tsv" [
+  ATK.Termos.RH.produtor,
+  ATK.Termos.Beal.produtor,
+  ATK.Termos.NS.produtorO3 ATK.LigacaoNS.modeloNS,
+  ATK.Termos.PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT,
+  ATK.LigacaoBSD.Modularidade,
+  ATK.Termos.BSD.ponteB6 ATK.BSDRefinada.modeloCompleto,
+  ATK.Termos.BSD.produtorO6 ATK.BSDRefinada.modeloCompleto,
+  ATK.Termos.BSD.produtorO7 ATK.BSDRefinada.modeloCompleto,
+  fun (C : ATK.HodgeOficial.ConstrucoesHodge) => ATK.Termos.Hodge.ponteB5 (ATK.HodgeOficial.modelo C),
+  fun (C : ATK.HodgeOficial.ConstrucoesHodge) => ATK.Termos.Hodge.produtorO5 (ATK.HodgeOficial.modelo C),
+  fun (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) => ATK.Termos.YM.ponteB7 Y,
+  ATK.YMOficial.YMNucleo,
+  ATK.Termos.NS.ponteB3 ATK.LigacaoNS.modeloNS,
+  ATK.LigacaoBSD.MordellWeil]
