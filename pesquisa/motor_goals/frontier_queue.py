@@ -17,7 +17,7 @@ EXPECTED={
   "hodgeMiddle": "ATK.Termos.Hodge.produtorO5 (ATK.HodgeOficial.modelo C)",
   "ymOS": "ATK.YMOS.YM_OS"
 }
-MODULE='ATK.ExactGlobalFrontierOS'
+MODULE='ATK.ExactGlobalFrontierOSReducedYM'
 
 def plan(spec,pin,include_open=False):
     fields=spec.get('fields',[])
@@ -35,12 +35,20 @@ def plan(spec,pin,include_open=False):
         node('Known_B4','ATK.Termos.PNP.ponteB4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT','ATK.ObligationsClosed.B4'),
         node('Known_MW','ATK.LigacaoBSD.MordellWeil','ATK.MordellWeilGeral.mordellWeil'),
         node('Transport_Modularity','ATK.Termos.BSD.produtorO7 ATK.BSDRefinada.modeloCompleto → ATK.LigacaoBSD.Modularidade','ATK.BSDContinuationBound.modularidade_of_refined'),
+        node('Transport_OS3','ATK.YMOS.YM_OS_SemOS3 → ATK.YMOS.YM_OS','ATK.YMOS.ym_os_iff_semOS3.mpr'),
         node('Conditional_Global','∀ (C : ATK.HodgeOficial.ConstrucoesHodge), ATK.ExactGlobalFrontierOS.Frontier C → ∀ i, MCore.Terminal.seteEnunciadosOS C i','fun C w => ATK.ExactGlobalFrontierOS.closedMathOS w')]
     queue=[]
     for f in fields:
         ctx=f['id'].startswith('hodge')
         queue.append({'id':f['id'],'target':f['target'],'status':'BLOCKED_FAITHFUL_HODGE_CONTEXT' if ctx else 'OPEN_PROOF_REQUIRED','research_state':f['research_state']})
-        if include_open and not ctx:nodes.append(node('Goal_'+f['id'],f['target']))
+        if f['id']=='ymOS':
+            queue[-1]['research_target']='ATK.YMOS.YM_OS_SemOS3'
+            queue[-1]['transport']='ATK.YMOS.ym_os_iff_semOS3.mpr'
+            if include_open:
+                nodes.append(node('Goal_ymOSReduced','ATK.YMOS.YM_OS_SemOS3'))
+                original=node('Goal_ymOS',f['target'],'ATK.YMOS.ym_os_iff_semOS3.mpr {{Goal_ymOSReduced}}')
+                original['dependencies']=['Goal_ymOSReduced'];nodes.append(original)
+        elif include_open and not ctx:nodes.append(node('Goal_'+f['id'],f['target']))
     return {'schema':'terminal-frontier-plan-v1','queue':queue,'graph':{'pin':pin,'nodes':nodes},'terminal_witnesses':0,'ledger_auto_update':False}
 
 def main():
