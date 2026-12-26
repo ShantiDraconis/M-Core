@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.NumberTheory.LSeries.Nonvanishing
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 
 /-!
 # Zeros de truncações de ζ e a cauda
