@@ -232,12 +232,12 @@
    "objetivo": "Recuperar e revalidar um resultado (Mordell–Weil)",
    "dependencia_matematica": "nenhuma",
    "portao_sequencial": false,
-   "estado": "VERIFICATION_REQUIRED",
+   "estado": "VERIFIED",
    "evidencia": [
-    "obrigação MW: VERIFICATION_REQUIRED",
+    "obrigação MW: CLOSED_MATH",
     "ATK.MordellWeilGeral.mordellWeil"
    ],
-   "falta": "recompilar ATK.MordellWeilGeral sobre o fecho atual (BSDRefinada e LigacaoBSDTestes mudaram)",
+   "falta": "nada",
    "criterio_reproduzivel": true,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
@@ -248,7 +248,7 @@
    "portao_sequencial": false,
    "estado": "VERIFIED",
    "evidencia": [
-    "22 recusas do kernel gravadas com erro exato em registro/KERNEL_DELTA.json"
+    "23 recusas do kernel gravadas com erro exato em registro/KERNEL_DELTA.json"
    ],
    "falta": "nada",
    "criterio_reproduzivel": true,
@@ -261,8 +261,8 @@
    "portao_sequencial": false,
    "estado": "VERIFICATION_REQUIRED",
    "evidencia": [
-    "KERNEL_DELTA: {'COMPILADO': 639, 'ARQUIVO_REMOVIDO': 6}",
-    "obrigações com evidência desatualizada: ['MW']"
+    "KERNEL_DELTA: {'COMPILADO': 660, 'ARQUIVO_REMOVIDO': 6, 'FALHOU': 1}",
+    "obrigações com evidência desatualizada: nenhuma"
    ],
    "falta": "rodar no gate o delta atual (gate/gerar_delta.py --fecho --registro) para cobrir o que mudou depois",
    "criterio_reproduzivel": true,
@@ -569,8 +569,8 @@
    "portao_sequencial": false,
    "estado": "VERIFIED",
    "evidencia": [
-    "10 execuções do gate com commit e custo em KERNEL_DELTA.fontes.execucoes",
-    "3 resultados com fecho_sha256 (checkpoint reproduzível)"
+    "11 execuções do gate com commit e custo em KERNEL_DELTA.fontes.execucoes",
+    "185 resultados com fecho_sha256 (checkpoint reproduzível)"
    ],
    "falta": "o critério cobre o histórico verificável; autonomia integral não é medida aqui",
    "criterio_reproduzivel": true,

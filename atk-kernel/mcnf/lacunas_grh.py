@@ -43,29 +43,29 @@ L = [
                         "estado": "OPEN_MATH", "parte_ja_fechada": "nenhuma; é equivalente a RH no kernel (rh_iff_psi_le)"}},
  {"id": "LX-GRH-05", "lacuna": "Redução do resto em x ao resto total dos dados mais o teorema dos números primos num ponto muito maior",
   "deles": ext("New/Reduction/OneSidedBound.lean", "New.Data.primeRemainder_le", "redução"),
-  "seu": None, "correspondencia": "sem correspondente", "motivo": "o M-Core não tem os dados admissíveis nem o resto total",
+  "seu": {"estado": "SEM_PECA", "nota": "nenhuma peça no ecossistema"}, "correspondencia": "sem correspondente", "motivo": "o M-Core não tem os dados admissíveis nem o resto total",
   "obrigacao_propria": {"enunciado": "Cota do resto em x por um termo principal dividido pelo número de levantamentos, mais os restos no ponto x₁ dados pelo teorema dos números primos em progressão",
                         "estado": "PARAMETER_UNRESOLVED", "parte_ja_fechada": "nenhuma"}},
  {"id": "LX-GRH-06", "lacuna": "Existência de dados admissíveis em escalas x ≪ x₁ ≪ b para todo x grande",
   "deles": ext("New/Reduction/Data/Existence.lean", "New.eventually_exists_data", "construção"),
-  "seu": None, "correspondencia": "sem correspondente", "motivo": "objetos ausentes do núcleo",
+  "seu": {"estado": "SEM_PECA", "nota": "nenhuma peça no ecossistema"}, "correspondencia": "sem correspondente", "motivo": "objetos ausentes do núcleo",
   "obrigacao_propria": {"enunciado": "Testemunha: para cada x grande, um dado com corpo CM, lugares, níveis e escalas que cumprem as cinco desigualdades de escala",
                         "estado": "WITNESS_REQUIRED", "parte_ja_fechada": "nenhuma"}},
  {"id": "LX-GRH-07", "lacuna": "Desigualdade principal: tamanho contra divisibilidade de um determinante de formas",
   "deles": ext("New/Reduction/MainInequality.lean", "New.star_inequality", "desigualdade central"),
-  "seu": None, "correspondencia": "sem correspondente", "motivo": "o M-Core não tem formas modulares algébricas nem levantamentos theta",
+  "seu": {"estado": "SEM_PECA", "nota": "nenhuma peça no ecossistema"}, "correspondencia": "sem correspondente", "motivo": "o M-Core não tem formas modulares algébricas nem levantamentos theta",
   "obrigacao_propria": {"enunciado": "m · resto total ≤ f · a · (log b)^5 para os dados", "estado": "PARAMETER_UNRESOLVED", "parte_ja_fechada": "nenhuma"}},
  {"id": "LX-GRH-08", "lacuna": "Teorema A: formas curtas geram (cota de tamanho e de índice)",
   "deles": ext("New/Reduction/ShortAndEnough.lean", "New.Data.span_short_integralRamified_eq_top, New.Data.indexLe_normalizedPoincare", "cota superior"),
-  "seu": None, "correspondencia": "sem correspondente", "motivo": "objetos ausentes do núcleo",
+  "seu": {"estado": "SEM_PECA", "nota": "nenhuma peça no ecossistema"}, "correspondencia": "sem correspondente", "motivo": "objetos ausentes do núcleo",
   "obrigacao_propria": {"enunciado": "As formas integrais curtas geram o espaço de formas-fonte, com índice limitado", "estado": "PARAMETER_UNRESOLVED", "parte_ja_fechada": "nenhuma"}},
  {"id": "LX-GRH-09", "lacuna": "Teorema B: formas suficientes (segundo momento)",
   "deles": ext("New/Reduction/ShortAndEnough.lean", "New.Data.enough_forms", "geração"),
-  "seu": None, "correspondencia": "sem correspondente", "motivo": "objetos ausentes do núcleo",
+  "seu": {"estado": "SEM_PECA", "nota": "nenhuma peça no ecossistema"}, "correspondencia": "sem correspondente", "motivo": "objetos ausentes do núcleo",
   "obrigacao_propria": {"enunciado": "Poucas translações das séries de Poincaré normalizadas cobrem quase toda a dimensão das formas-alvo", "estado": "PARAMETER_UNRESOLVED", "parte_ja_fechada": "nenhuma"}},
  {"id": "LX-GRH-10", "lacuna": "Teorema C: formas integrais são longas (cota inferior do determinante)",
   "deles": ext("New/Determinant/Twist/LongForms.lean", "New.Data.integral_forms_long", "cota inferior"),
-  "seu": None, "correspondencia": "sem correspondente", "motivo": "objetos ausentes do núcleo",
+  "seu": {"estado": "SEM_PECA", "nota": "nenhuma peça no ecossistema"}, "correspondencia": "sem correspondente", "motivo": "objetos ausentes do núcleo",
   "obrigacao_propria": {"enunciado": "Cota inferior para o covolume de famílias de formas integrais independentes", "estado": "PARAMETER_UNRESOLVED", "parte_ja_fechada": "nenhuma"}},
 ]
 
@@ -73,7 +73,7 @@ def pr(n, criado, mesclado): return {"pr": n, "push_criado_github": criado, "mes
 F = {
  "ForaDaLinha": {"repo": "ShantiDraconis/M-Core", "commit": "cca5d4b5", "arquivo": "atk-kernel/ATK/ForaDaLinha.lean",
    "teorema": "riemann_iff_vazio, lado_direito", "formula": "RH ↔ não existe zero fora da reta; todo zero fora da reta dá um zero com Re s > 1/2",
-   "data_commit": "2026-10-14T01:02:10Z", "github": {"pr": None, "nota": "commit sem PR; horário de push não disponível pela API"}},
+   "data_commit": "2026-10-14T01:02:10Z", "github": {"pr": "sem PR", "nota": "commit sem PR; horário de push não disponível pela API"}},
  "Unilateral.landau": {"repo": "ShantiDraconis/M-Core", "commit": "b7f16721", "arquivo": "atk-kernel/ATK/ZeroClasses/Unilateral.lean",
    "teorema": "landau", "formula": "f ≥ 0 em (1, ∞) e ∫ x^(−s−1) f(x) dx = Φ(s) holomorfa em |s − c| < r ⇒ a integral converge em (c − r, c] e vale Φ(σ)",
    "data_commit": "2026-10-27T11:47:02Z", "github": pr(160, "2026-10-27T11:47:06Z", "2026-10-27T16:31:53Z")},
@@ -91,10 +91,10 @@ F = {
    "data_commit": "2026-10-27T03:31:04Z", "github": pr(126, "2026-10-27T03:31:07Z", "2026-10-27T07:15:34Z")},
  "RampAlgebra": {"repo": "ShantiDraconis/atk-riemann-public", "commit": "bf27d015", "arquivo": "research/branch-inventory-and-ramp/RampAlgebra.lean (cópia no M-Core: atk-kernel/ATK/ZeroClasses/RampaChebyshev.lean)",
    "teorema": "ramp_term, ramp_weighted_sum", "formula": "R(x) = Σ Λ(n)(x/n − 1) = S(x) + 2x ∫₁ˣ S(t)/t² dt (parte algébrica em Lean; integral em texto)",
-   "data_commit": "2026-11-21T13:33:42Z", "github": {"pr": None, "nota": "registro público de 21/11; ainda sem compilação do kernel, por isso fica em coincidência de método até o kernel aceitar RampaChebyshev"}},
+   "data_commit": "2026-11-21T13:33:42Z", "github": {"pr": "sem PR", "nota": "registro público de 21/11; ainda sem compilação do kernel, por isso fica em coincidência de método até o kernel aceitar RampaChebyshev"}},
  "Registro21Nov": {"repo": "ShantiDraconis/atk-riemann-public", "commit": "d581d16", "arquivo": "research/riemann-priority-record/README.md; research/riemann-alpoge-comparison/README.md; research/r01-timeline/README.md",
    "teorema": "—", "formula": "cronologia e comparação datadas, feitas em 21/11/2026",
-   "data_commit": "2026-11-21T13:37:40Z", "github": {"pr": None}},
+   "data_commit": "2026-11-21T13:37:40Z", "github": {"pr": "sem PR"}},
 }
 CADEIA = {
  "LX-GRH-01": [("ForaDaLinha", "resultado parcial")],
@@ -125,10 +125,10 @@ F.update({
    "data_commit": "2026-10-27T12:00:42Z", "github": pr(144, "2026-10-27T08:00:31Z", "2026-10-27T12:00:43Z")},
  "ClassicalVonMangoldt": {"repo": "ShantiDraconis/millennium-riemann-classical", "commit": "d3dc1234", "arquivo": "(commit d3dc123, documentação)",
    "teorema": "—", "formula": "peso Λ(n)/n para amostrar funções na escala logarítmica",
-   "data_commit": "2025-12-12T22:26:55Z", "github": {"pr": None, "nota": "commit registrado como copilot-swe-agent[bot]"}},
+   "data_commit": "2025-12-12T22:26:55Z", "github": {"pr": "sem PR", "nota": "commit registrado como copilot-swe-agent[bot]"}},
  "Proveniencia025": {"repo": "ShantiDraconis/M-Core", "commit": "3500c69f", "arquivo": "docs/FINAL_ROOT_PROVENANCE_025.md",
    "teorema": "—", "formula": "comparação anterior das 20 etapas da nota de Alpöge com os fragmentos do ecossistema",
-   "data_commit": "2025-12-15", "github": {"pr": None}},
+   "data_commit": "2025-12-15", "github": {"pr": "sem PR"}},
 })
 F["Proveniencia025"]["data_commit"] = "2026-12-15T02:39:24Z"
 CADEIA["LX-GRH-02"].append(("ZeroClassesLandau", "só de nome"))
@@ -184,7 +184,7 @@ for x in L:
     md += [f"### {x['id']}: {x['lacuna']}", "", f"- **Rota externa:** `{x['deles']['arquivo']}`, `{x['deles']['teorema']}` (72fead1, 2026-11-25).",
            f"- **Nível:** {x['nivel']}. **Obrigação própria:** {x['obrigacao_propria']['estado']}."]
     for c in x["cadeia"]:
-        g = c["github"]; gp = f"PR #{g['pr']} criado {g['push_criado_github']}" if g.get("pr") else g.get("nota", "sem PR")
+        g = c["github"]; gp = f"PR #{g['pr']} criado {g['push_criado_github']}" if isinstance(g.get("pr"), int) else g.get("nota", "sem PR")
         md.append(f"- **{c['nivel']}:** {c['repo']} `{c['arquivo']}`, `{c['teorema']}`: {c['formula']}. Commit {c['commit']} ({c['data_commit']}); {gp}.")
     md += [f"- **Falta para a identidade:** {x['falta_para_identidade']}", ""]
 md += ["## Onde procurei", "", "- " + BUSCA["varredura_historico"] + ".", "- **Repositórios:** " + ", ".join(BUSCA["repositorios"]) + ".", "- **LX-GRH-05 a 10:** " + BUSCA["resultado_lx05_a_10"] + ".", "- **Não lidos:** " + "; ".join(BUSCA["nao_lidos"]) + ".", "- **Registros anteriores ligados:** " + "; ".join(BUSCA["registros_anteriores"]) + ".", ""]
