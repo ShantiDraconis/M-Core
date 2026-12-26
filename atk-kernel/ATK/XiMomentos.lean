@@ -1,4 +1,5 @@
 import ATK.XiCrescimento
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 
 /-!
 # ATK — Momentos de `Φ` e os coeficientes de `Ξ` (camadas M1–M2 dos "produtores")
