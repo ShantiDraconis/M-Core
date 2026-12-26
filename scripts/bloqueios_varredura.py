@@ -152,6 +152,39 @@ def classe_operacional(x):
     return "REPOSITORIO_SEM_MATEMATICA" if x.get("destravavel_sem_matematica_nova") else "COORDENACAO_ENTRE_SESSOES"
 
 
+
+def ciclos_de_import(raiz):
+    """Ciclos no grafo de imports dos .lean sob `raiz` (um representante por ciclo encontrado na DFS)."""
+    import sys
+    sys.setrecursionlimit(max(sys.getrecursionlimit(), 100000))
+    grafo = {}
+    for dp, _, fs in os.walk(raiz):
+        if ".lake" in dp:
+            continue
+        for f in fs:
+            if f.endswith(".lean"):
+                caminho = os.path.join(dp, f)
+                mod = os.path.relpath(caminho, raiz)[:-5].replace(os.sep, ".")
+                grafo[mod] = re.findall(r"^import\s+(\S+)", open(caminho, encoding="utf-8").read(), re.M)
+    cor, pilha, achados, vistos = {}, [], [], set()
+    def dfs(u):
+        cor[u] = 1; pilha.append(u)
+        for v in grafo.get(u, []):
+            if v not in grafo:
+                continue
+            if cor.get(v) == 1:
+                c = pilha[pilha.index(v):]
+                if frozenset(c) not in vistos:
+                    vistos.add(frozenset(c))
+                    achados.append(c + [v])
+            elif not cor.get(v):
+                dfs(v)
+        pilha.pop(); cor[u] = 2
+    for u in sorted(grafo):
+        if not cor.get(u):
+            dfs(u)
+    return achados
+
 def item(tipo, id_, problema, estado, falta, fonte, destravavel=None, **extra):
     problema = NORMALIZA.get(problema, problema)
     d = {"tipo": tipo, "id": id_, "problema": problema, "estado": estado, "falta": falta, "fonte": fonte}
@@ -266,6 +299,11 @@ def main():
         itens.append(item("MODULO_FORA_DO_BUILD", p, problema_de(p), "VERIFICATION_REQUIRED",
                           "nenhum alvo do Lake (ATK, ATKExtra, FINAL_ROOT, ATKClosureAudit, ATKExterno) importa este módulo",
                           "atk-kernel/lakefile.toml", True))
+    # ciclos de imports no atk-kernel: um ciclo derruba o build de tudo o que está nele e acima dele
+    for ciclo in ciclos_de_import("atk-kernel"):
+        itens.append(item("IMPORT_CICLO", " -> ".join(ciclo[:3]) + f" (… {len(ciclo)} módulos)", "GLOBAL",
+                          "VERIFICATION_REQUIRED", "ciclo de imports: " + " -> ".join(ciclo),
+                          "atk-kernel/ATK", True))
     # Lean legado (fora de todo build) com lacuna, por conteúdo distinto
     legado = collections.defaultdict(lambda: collections.Counter())
     vistos = set()
