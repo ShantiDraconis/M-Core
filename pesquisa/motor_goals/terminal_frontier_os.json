@@ -90,7 +90,7 @@
     }
   ],
   "supplied": [
-    "ATK.NSCriterio.criterio",
+    "ATK.NSClassicalConsumers.b3_exact_four_producers",
     "ATK.ObligationsClosed.B4",
     "ATK.MordellWeilGeral.mordellWeil"
   ],
@@ -111,12 +111,12 @@
       "source_commit": "2b49f021c218d4ca3eabdec535395f03948e580e"
     },
     "beal": {
-      "from": "ATK.BealEvenFLTResidual.ExclusaoResidualEvenKnown",
-      "proof": "fun h => ATK.Termos.Beal.exato.mpr (ATK.BealEvenFLTResidual.beal_iff_residual_even_known.mpr h)",
-      "source_commit": "c945a9cf40ce182816c7687168e05ac1e78aca43"
+      "from": "ATK.BealPowerTwoResidual.ExclusaoResidualPowerTwo",
+      "proof": "fun h => ATK.Termos.Beal.exato.mpr (ATK.BealPowerTwoResidual.beal_iff_residual_power_two.mpr h)",
+      "source_commit": "cf7874ce006d5063053cd02a326479749abfa144"
     },
     "hodge": {
-      "from": "ATK.ExactGlobalFrontierOS.HodgeRemaining C",
+      "from": "ATK.ExactGlobalFrontierOS.HodgeRemainingAfterPoint C",
       "requires": [
         "faithful C : ATK.HodgeOficial.ConstrucoesHodge",
         "ATK.HodgeOficial.Coerente C"
@@ -125,8 +125,14 @@
         "hodgeKnown",
         "hodgeMiddle"
       ],
-      "proof": "ATK.HodgeOfficialResidual.hodgeOficial_iff_nonzero_remaining",
-      "source_commit": "224297ac7ab8b7d6404dbcf3ed8a358b17067c75"
+      "proof": "ATK.ExactGlobalFrontierOS.hodgeRemainingAfterPoint_iff; ATK.HodgeOfficialResidual.hodgeOficial_iff_nonzero_remaining",
+      "source_commit": "46e2208183bdf5e97e26d4a014e9c0a92434c09a"
+    },
+    "rh_rational": {
+      "from": "ATK.RHRationalTerminalBridge.q_converges_iff_RH",
+      "proof": "ATK.RHRationalTerminalBridge.bridge",
+      "source_commit": "51ec4e2b58c37b79230ba5ecd5bcb9e60db4571e",
+      "scope": "Historical rational consumer specialization only; its O(1/n) majorant is not required on the primary RH route and remains open."
     }
   },
   "global": {
@@ -145,8 +151,8 @@
     ],
     "requires_faithful_hodge_C": true,
     "terminal_witnesses": 0,
-    "reduced_compositor": "ATK.ExactGlobalFrontierOS.finalRootReducedFour",
-    "reduced_compositor_commit": "298322e77ac57d6db3b267419c75fd9c5fb443bb",
+    "reduced_compositor": "ATK.ExactGlobalFrontierOS.finalRootReducedSix",
+    "reduced_compositor_commit": "cad80a963135bff2687969f09951d57025f48b52",
     "residual_field_count": 9,
     "explicit_coherence_required": true
   },
@@ -155,5 +161,25 @@
     "refutation_of_auxiliary_route_is_not_terminal_refutation": true,
     "replay_each_original_consumer": true,
     "no_ledger_auto_update": true
-  }
+  },
+  "historical_consumer_fills": [
+    {
+      "row": 1966,
+      "term": "ATK.NSClassicalConsumers.unicidade",
+      "commit": "7a64dfa63d7becbece31bfc902fa3718029ff76c",
+      "state": "KERNEL_OK_LOCAL_CONSUMER_EXACT"
+    },
+    {
+      "row": 1967,
+      "term": "ATK.NSClassicalConsumers.continuacao",
+      "commit": "7a64dfa63d7becbece31bfc902fa3718029ff76c",
+      "state": "KERNEL_OK_LOCAL_CONSUMER_EXACT"
+    },
+    {
+      "row": 1968,
+      "term": "ATK.NSClassicalConsumers.desigualdadeEnergia",
+      "commit": "7a64dfa63d7becbece31bfc902fa3718029ff76c",
+      "state": "KERNEL_OK_LOCAL_CONSUMER_EXACT"
+    }
+  ]
 }

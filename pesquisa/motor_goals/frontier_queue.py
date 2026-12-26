@@ -17,7 +17,7 @@ EXPECTED={
   "hodgeMiddle": "ATK.Termos.Hodge.produtorO5 (ATK.HodgeOficial.modelo C)",
   "ymOS": "ATK.YMOS.YM_OS"
 }
-MODULE='ATK.ExactGlobalFrontierReducedFour'
+MODULE='ATK.ExactGlobalFrontierReducedSix'
 
 def plan(spec,pin,include_open=False):
     fields=spec.get('fields',[])
@@ -27,20 +27,24 @@ def plan(spec,pin,include_open=False):
         if x['target']!=EXPECTED[x['id']] or x.get('certified_candidate') is not None or x.get('dependencies')!=[]:
             raise ValueError('untrusted target/candidate/dependency change')
     def node(id,target,proof=None):
-        d={'id':id,'target':target,'imports':[MODULE],'dependencies':[],'pin':pin['fingerprint']}
+        d={'id':id,'target':target,'imports':[MODULE,'ATK.NSClassicalConsumers','ATK.RHRationalTerminalBridge'],'dependencies':[],'pin':pin['fingerprint']}
         if proof is not None:d['attempts']=[{'polarity':'prove','proof':proof}]
         return d
     nodes=[
-        node('Known_B3','ATK.Termos.NS.ponteB3 ATK.LigacaoNS.modeloNS','ATK.NSCriterio.criterio'),
+        node('Known_B3','ATK.Termos.NS.ponteB3 ATK.LigacaoNS.modeloNS','ATK.NSClassicalConsumers.b3_exact_four_producers'),
+        node('Known_NSUnicidade','ATK.NSReducao.Unicidade','ATK.NSClassicalConsumers.unicidade'),
+        node('Known_NSContinuacao','ATK.NSReducao.Continuacao','ATK.NSClassicalConsumers.continuacao'),
+        node('Known_NSEnergia','ATK.NSReducao.DesigualdadeEnergia','ATK.NSClassicalConsumers.desigualdadeEnergia'),
+        node('Transport_RHRational','ATK.Universal.RH.SemanticBridge ATK.RHRationalTerminalBridge.q ATK.RHRationalTerminalBridge.Converges RiemannHypothesis','ATK.RHRationalTerminalBridge.bridge'),
         node('Known_B4','ATK.Termos.PNP.ponteB4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT','ATK.ObligationsClosed.B4'),
         node('Known_MW','ATK.LigacaoBSD.MordellWeil','ATK.MordellWeilGeral.mordellWeil'),
         node('Transport_Modularity','ATK.Termos.BSD.produtorO7 ATK.BSDRefinada.modeloCompleto → ATK.LigacaoBSD.Modularidade','ATK.BSDContinuationBound.modularidade_of_refined'),
         node('Transport_OS3','ATK.YMOS.YM_OS_SemOS3 → ATK.YMOS.YM_OS','ATK.YMOS.ym_os_iff_semOS3.mpr'),
         node('Transport_Haar','ATK.YMOS.YM_OS_OneHaar → ATK.YMOS.YM_OS','ATK.YMOS.ym_os_iff_oneHaar.mpr'),
         node('Transport_NS','ATK.NSTerminalLocalDischarge.O3BeyondPicard → ATK.Termos.NS.produtorO3 ATK.LigacaoNS.modeloNS','ATK.NSTerminalLocalDischarge.O3_iff_beyond_picard.mpr'),
-        node('Transport_Beal','ATK.BealEvenFLTResidual.ExclusaoResidualEvenKnown → ATK.Termos.Beal.produtor','fun h => ATK.Termos.Beal.exato.mpr (ATK.BealEvenFLTResidual.beal_iff_residual_even_known.mpr h)'),
-        node('Transport_Hodge','∀ (C : ATK.HodgeOficial.ConstrucoesHodge), ATK.HodgeOficial.Coerente C → ATK.ExactGlobalFrontierOS.HodgeRemaining C → ATK.HodgeOficial.HodgeOficial C','fun C hC h => (ATK.HodgeOfficialResidual.hodgeOficial_iff_nonzero_remaining hC).mpr h'),
-        node('Conditional_Global','∀ (C : ATK.HodgeOficial.ConstrucoesHodge), ATK.HodgeOficial.Coerente C → ATK.ExactGlobalFrontierOS.ReducedFour C → ∀ i, MCore.Terminal.seteEnunciadosOS C i','fun C hC w => ATK.ExactGlobalFrontierOS.closedMathOS ((ATK.ExactGlobalFrontierOS.reducedFour_iff hC).mp w)')]
+        node('Transport_Beal','ATK.BealPowerTwoResidual.ExclusaoResidualPowerTwo → ATK.Termos.Beal.produtor','fun h => ATK.Termos.Beal.exato.mpr (ATK.BealPowerTwoResidual.beal_iff_residual_power_two.mpr h)'),
+        node('Transport_Hodge','∀ (C : ATK.HodgeOficial.ConstrucoesHodge), ATK.HodgeOficial.Coerente C → ATK.ExactGlobalFrontierOS.HodgeRemainingAfterPoint C → ATK.HodgeOficial.HodgeOficial C','fun C hC h => (ATK.HodgeOfficialResidual.hodgeOficial_iff_nonzero_remaining hC).mpr ((ATK.ExactGlobalFrontierOS.hodgeRemainingAfterPoint_iff hC).mp h)'),
+        node('Conditional_Global','∀ (C : ATK.HodgeOficial.ConstrucoesHodge), ATK.HodgeOficial.Coerente C → ATK.ExactGlobalFrontierOS.ReducedSix C → ∀ i, MCore.Terminal.seteEnunciadosOS C i','fun C hC w => ATK.ExactGlobalFrontierOS.closedMathOS ((ATK.ExactGlobalFrontierOS.reducedFour_iff hC).mp ((ATK.ExactGlobalFrontierOS.reducedSix_iff hC).mp w))')]
     queue=[]
     for f in fields:
         ctx=f['id'].startswith('hodge')
@@ -48,7 +52,7 @@ def plan(spec,pin,include_open=False):
         reductions={
           'ymOS':('ATK.YMOS.YM_OS_OneHaar','ATK.YMOS.ym_os_iff_oneHaar.mpr {{Goal_ymOSReduced}}'),
           'ns':('ATK.NSTerminalLocalDischarge.O3BeyondPicard','ATK.NSTerminalLocalDischarge.O3_iff_beyond_picard.mpr {{Goal_nsReduced}}'),
-          'beal':('ATK.BealEvenFLTResidual.ExclusaoResidualEvenKnown','ATK.Termos.Beal.exato.mpr (ATK.BealEvenFLTResidual.beal_iff_residual_even_known.mpr {{Goal_bealReduced}})')}
+          'beal':('ATK.BealPowerTwoResidual.ExclusaoResidualPowerTwo','ATK.Termos.Beal.exato.mpr (ATK.BealPowerTwoResidual.beal_iff_residual_power_two.mpr {{Goal_bealReduced}})')}
         if f['id'] in reductions:
             goal,term=reductions[f['id']]
             queue[-1]['research_target']=goal
@@ -59,7 +63,7 @@ def plan(spec,pin,include_open=False):
                 original=node('Goal_'+f['id'],f['target'],term)
                 original['dependencies']=[reduced_id];nodes.append(original)
         elif include_open and not ctx:nodes.append(node('Goal_'+f['id'],f['target']))
-    return {'schema':'terminal-frontier-plan-v1','queue':queue,'contextual_queue':[{'id':'Hodge_joint_residual','target':'ATK.ExactGlobalFrontierOS.HodgeRemaining C','requires':['faithful C : ATK.HodgeOficial.ConstrucoesHodge','ATK.HodgeOficial.Coerente C'],'consumers':['hodgeKnown','hodgeMiddle'],'status':'BLOCKED_FAITHFUL_HODGE_CONTEXT'}],'graph':{'pin':pin,'nodes':nodes},'terminal_witnesses':0,'ledger_auto_update':False}
+    return {'schema':'terminal-frontier-plan-v1','queue':queue,'contextual_queue':[{'id':'Hodge_joint_residual','target':'ATK.ExactGlobalFrontierOS.HodgeRemainingAfterPoint C','requires':['faithful C : ATK.HodgeOficial.ConstrucoesHodge','ATK.HodgeOficial.Coerente C'],'consumers':['hodgeKnown','hodgeMiddle'],'status':'BLOCKED_FAITHFUL_HODGE_CONTEXT'}],'graph':{'pin':pin,'nodes':nodes},'terminal_witnesses':0,'ledger_auto_update':False}
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--manifest',type=pathlib.Path,default=pathlib.Path(__file__).with_name('terminal_frontier_os.json'));p.add_argument('--lean',required=True,type=pathlib.Path);p.add_argument('--search-path',action='append',required=True);p.add_argument('--store',required=True,type=pathlib.Path);p.add_argument('--include-open',action='store_true');p.add_argument('--timeout',type=int,default=45);a=p.parse_args()
