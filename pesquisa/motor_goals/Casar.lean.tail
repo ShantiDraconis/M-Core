@@ -1,0 +1,103 @@
+
+open Lean Meta Elab Term Command MotorGoals
+
+namespace Casar
+
+def generico : List Name := [``Eq, ``Iff, ``LE.le, ``LT.lt, ``Ne, ``Not, ``And, ``Or, ``Exists, ``True,
+  ``False, ``GE.ge, ``GT.gt, ``HasSubset.Subset, ``Membership.mem, ``Dvd.dvd]
+
+def cabeca (e : Expr) : Name := match e.getAppFn with
+  | .const n _ => n | .forallE .. => `pi | _ => `outro
+
+/-- Duas cabeças: à vista (whnfR) e com as definições desdobradas (whnfD). -/
+def cabecasDe (c : Expr) : MetaM (Name × Name) := do
+  let r ← whnfR c
+  let d ← tryCatchRuntimeEx (withCurrHeartbeats <| withTheReader Core.Context (fun x => { x with maxHeartbeats := 50000000 }) (whnfD c)) (fun _ => pure r)
+  return (cabeca r, cabeca d)
+
+structure Ent where
+  nome : Name
+  h1 : Name
+  h2 : Name
+  cs : NameSet
+
+def indice : MetaM (Array Ent) := do
+  let mut acc := #[]
+  for (n, ci) in (← getEnv).constants.toList do
+    if !ehLocal n || n.isInternal then continue
+    let .thmInfo t := ci | continue
+    let r ← tryCatchRuntimeEx (withCurrHeartbeats <| withTheReader Core.Context (fun x => { x with maxHeartbeats := 100000000 }) (some <$> forallTelescopeReducing t.type fun _ c => do
+        let (a, b) ← cabecasDe c; return (a, b, consts c))) (fun _ => pure none)
+    if let some (a, b, cs) := r then acc := acc.push { nome := n, h1 := a, h2 := b, cs := cs }
+  return acc
+
+/-- `T` tem prova fechada pelo teorema `cand`? Devolve o termo. -/
+def tentarCand (T : Expr) (cand : Name) : MetaM (Option Expr) := do
+  let c ← mkConstWithFreshMVarLevels cand
+  let ty ← inferType c
+  let r ← tryCatchRuntimeEx (withCurrHeartbeats <| withTheReader Core.Context (fun x => { x with maxHeartbeats := 20000000 }) do
+      let (ms, bis, concl) ← forallMetaTelescopeReducing ty
+      if !(← isDefEq concl T) then return none
+      for m in ms, bi in bis do
+        let m' ← instantiateMVars m
+        if m'.isMVar then
+          let mty ← inferType m'
+          if bi.isInstImplicit then
+            let some v ← synthInstance? mty | return none
+            m'.mvarId!.assign v
+          else return none
+      let v ← instantiateMVars (mkAppN c ms)
+      if v.hasExprMVar then return none
+      if v.hasLevelMVar then return none
+      return some v) (fun _ => return none)
+  return r
+
+end Casar
+
+set_option maxHeartbeats 0
+open Casar in
+elab "#casar_tipos " ent:str sai:str : command => liftTermElabM do
+  let linhas := (← IO.FS.lines ent.getString).toList.filter (· ≠ "")
+  let idx ← indice
+  IO.eprintln s!"índice: {idx.size} teoremas ATK/MCore"
+  let mut out : Array Json := #[]
+  let mut k := 0
+  for l in linhas do
+    let parts := l.splitOn "\t"
+    let row := parts[0]!; let cons := parts[1]!.toName
+    k := k + 1
+    let some ci := (← getEnv).find? cons
+      | out := out.push (Json.mkObj [("linha", row), ("consumidor", toString cons), ("estado", "CONSUMIDOR_FORA_DO_AMBIENTE")]); continue
+    let res ← forallTelescope ci.type fun xs _ => do
+      let mut bs : Array Json := #[]
+      for i in [0:xs.size] do
+        let x := xs[i]!
+        let T ← inferType x
+        if !(← isProp T) then continue
+        let Tpp ← ppCurto T
+        let (a, b) ← cabecasDe T
+        let cT := consts T
+        let cand := idx.filter fun e => e.nome != cons &&
+          ((a != `outro && (e.h1 == a || e.h2 == a)) || (b != `outro && (e.h1 == b || e.h2 == b))) &&
+          (!(generico.contains a && generico.contains b) || (cT.toList.all fun c => e.cs.contains c))
+        let cand := cand.extract 0 300
+        let mut achados : Array Json := #[]
+        for e in cand do
+          if let some v ← tentarCand T e.nome then
+            let ctx := xs.extract 0 i
+            let tipo ← mkForallFVars ctx T
+            let valor ← mkLambdaFVars ctx v
+            let nm := Name.mkStr (Name.mkStr `Ponte s!"r{row}") s!"h{i}_{achados.size}"
+            match ← kernelAceita nm tipo valor with
+            | .ok ax =>
+              achados := achados.push (Json.mkObj [("prova", toString e.nome), ("ponte", toString nm),
+                ("axiomas", toJson (ax.map toString)), ("padrao", toJson (padrao ax)),
+                ("tipo_ponte", ← ppCurto tipo)])
+            | .error er => achados := achados.push (Json.mkObj [("prova", toString e.nome), ("recusado", toJson (er.take 200).toString)])
+            if achados.size ≥ 3 then break
+        bs := bs.push (Json.mkObj [("binder", toJson i), ("hipotese", Tpp), ("cabecas", toJson [toString a, toString b]),
+          ("candidatos_testados", toJson cand.size), ("achados", Json.arr achados)])
+      return bs
+    out := out.push (Json.mkObj [("linha", row), ("consumidor", toString cons), ("estado", "NO_AMBIENTE"), ("hipoteses", Json.arr res)])
+    if k % 25 == 0 then IO.eprintln s!"{k}/{linhas.length}"; IO.FS.writeFile sai.getString (Json.arr out).pretty
+  IO.FS.writeFile sai.getString (Json.arr out).pretty
