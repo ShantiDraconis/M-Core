@@ -1,0 +1,126 @@
+{
+  "schema": "terminal-frontier-os-motor-v1",
+  "source": {
+    "commit": "b40cdea8ac7bfff242a8d783ee6bfab7b70e3c08",
+    "module": "ATK.ExactGlobalFrontierOS",
+    "certificate": "registro/CERT_EXACT_GLOBAL_FRONTIER_OS_20261226.json",
+    "compositor": "ATK.ExactGlobalFrontierOS.finalRootOS"
+  },
+  "status": "CONDITIONAL_COMPOSITOR_KERNEL_OK",
+  "fields": [
+    {
+      "id": "rh",
+      "target": "ATK.Termos.RH.produtor",
+      "context": "closed",
+      "research_state": "OPEN_MATH",
+      "dependencies": [],
+      "certified_candidate": null
+    },
+    {
+      "id": "beal",
+      "target": "ATK.Termos.Beal.produtor",
+      "context": "closed",
+      "research_state": "OPEN_MATH",
+      "dependencies": [],
+      "certified_candidate": null
+    },
+    {
+      "id": "ns",
+      "target": "ATK.Termos.NS.produtorO3 ATK.LigacaoNS.modeloNS",
+      "context": "closed",
+      "research_state": "OPEN_MATH",
+      "dependencies": [],
+      "certified_candidate": null
+    },
+    {
+      "id": "pnp",
+      "target": "ATK.Termos.PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+      "context": "closed",
+      "research_state": "OPEN_MATH",
+      "dependencies": [],
+      "certified_candidate": null
+    },
+    {
+      "id": "bsdLow",
+      "target": "ATK.Termos.BSD.ponteB6 ATK.BSDRefinada.modeloCompleto",
+      "context": "closed",
+      "research_state": "PUBLISHED_PROOF_FORMALIZATION_REQUIRED",
+      "dependencies": [],
+      "certified_candidate": null
+    },
+    {
+      "id": "bsdHigh",
+      "target": "ATK.Termos.BSD.produtorO6 ATK.BSDRefinada.modeloCompleto",
+      "context": "closed",
+      "research_state": "OPEN_MATH",
+      "dependencies": [],
+      "certified_candidate": null
+    },
+    {
+      "id": "bsdRefined",
+      "target": "ATK.Termos.BSD.produtorO7 ATK.BSDRefinada.modeloCompleto",
+      "context": "closed",
+      "research_state": "OPEN_MATH",
+      "dependencies": [],
+      "certified_candidate": null
+    },
+    {
+      "id": "hodgeKnown",
+      "target": "ATK.Termos.Hodge.ponteB5 (ATK.HodgeOficial.modelo C)",
+      "context": "C : ATK.HodgeOficial.ConstrucoesHodge (genuine geometry; no arbitrary choice)",
+      "research_state": "PUBLISHED_PROOF_AND_FIDELITY_REQUIRED",
+      "dependencies": [],
+      "certified_candidate": null
+    },
+    {
+      "id": "hodgeMiddle",
+      "target": "ATK.Termos.Hodge.produtorO5 (ATK.HodgeOficial.modelo C)",
+      "context": "C : ATK.HodgeOficial.ConstrucoesHodge (genuine geometry; no arbitrary choice)",
+      "research_state": "OPEN_MATH_AND_FIDELITY_REQUIRED",
+      "dependencies": [],
+      "certified_candidate": null
+    },
+    {
+      "id": "ymOS",
+      "target": "ATK.YMOS.YM_OS",
+      "context": "closed",
+      "research_state": "OPEN_MATH_AND_FIDELITY_REQUIRED",
+      "dependencies": [],
+      "certified_candidate": null
+    }
+  ],
+  "supplied": [
+    "ATK.NSCriterio.criterio",
+    "ATK.ObligationsClosed.B4",
+    "ATK.MordellWeilGeral.mordellWeil"
+  ],
+  "derived": {
+    "modularidade": {
+      "from": "bsdRefined",
+      "proof": "ATK.BSDContinuationBound.modularidade_of_refined"
+    }
+  },
+  "global": {
+    "target": "MCore.Terminal.FINAL_ROOT_SETE_OS C",
+    "dependencies": [
+      "rh",
+      "beal",
+      "ns",
+      "pnp",
+      "bsdLow",
+      "bsdHigh",
+      "bsdRefined",
+      "hodgeKnown",
+      "hodgeMiddle",
+      "ymOS"
+    ],
+    "requires_faithful_hodge_C": true,
+    "terminal_witnesses": 0
+  },
+  "rules": {
+    "candidate_is_not_proof": true,
+    "refutation_of_auxiliary_route_is_not_terminal_refutation": true,
+    "replay_each_original_consumer": true,
+    "no_ledger_auto_update": true
+  }
+}
