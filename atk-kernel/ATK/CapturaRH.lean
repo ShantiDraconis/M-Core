@@ -1,4 +1,5 @@
 import ATK.ContracaoDN
+import ATK.FiniteFloor
 
 /-!
 # Captura relativa acumulada na família genuína de Báez-Duarte
@@ -176,6 +177,17 @@ theorem captura_teto (hP : PisoLog) : ∃ C : ℝ, ∃ N₁ : ℕ, ∀ N ≥ N�
     exact Real.log_le_log (div_pos hc hl) h1
   linarith
 
+/-- Finite residuals are strictly positive by the constructive factorial-period bound,
+without Burnol or RH. The term eliminates only the positivity parameter. -/
+theorem soma_log_incondicional (N : ℕ) :
+    ∑ j ∈ range N, -Real.log (1 - η j) = Real.log (DN 0 / DN N) :=
+  soma_log ATK.FiniteFloor.DN_pos_unconditional N
+
+theorem captura_log_iff_incondicional :
+    UniformLogBound ↔ ∃ C : ℝ, ∀ N : ℕ,
+      Real.log (Real.log ((N : ℝ) + 2)) - C ≤ ∑ j ∈ range N, -Real.log (1 - η j) :=
+  captura_log_iff ATK.FiniteFloor.DN_pos_unconditional
+
 end ATK.CapturaRH
 
 #print axioms ATK.CapturaRH.q_nonneg
@@ -193,3 +205,6 @@ end ATK.CapturaRH
 #print axioms ATK.CapturaRH.riemann_de_captura
 #print axioms ATK.CapturaRH.positiva_de_piso
 #print axioms ATK.CapturaRH.captura_teto
+
+#print axioms ATK.CapturaRH.soma_log_incondicional
+#print axioms ATK.CapturaRH.captura_log_iff_incondicional
