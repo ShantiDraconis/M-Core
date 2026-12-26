@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.NumberTheory.FLT.Three
+import Mathlib.NumberTheory.FLT.Four
 import ATK.Conditional.Beal
 
 /-!
@@ -62,3 +63,4 @@ end ATK.BealUniforme
 #print axioms ATK.BealUniforme.beal_mult3
 #print axioms ATK.BealUniforme.beal_mult4
 #print axioms ATK.BealUniforme.beal_familia
+

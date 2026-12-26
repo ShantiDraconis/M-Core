@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.Real.Hyperreal
+import Mathlib.Analysis.SpecificLimits.Normed
 
 /-!
 # Truncamento e cauda: `X = P(X) + T(X)`

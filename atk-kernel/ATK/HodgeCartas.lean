@@ -1,3 +1,5 @@
+import Mathlib.Geometry.Manifold.IsManifold.Basic
+import Mathlib.Analysis.Calculus.ContDiff.Operations
 import ATK.HodgeAnalitico
 
 /-!
