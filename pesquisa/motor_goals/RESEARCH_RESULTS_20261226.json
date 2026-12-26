@@ -1,0 +1,503 @@
+{
+  "status": "EXECUTED_REAL_KERNEL",
+  "count": 9,
+  "verified_replay": 3,
+  "existing_published_theorem": 1,
+  "open": 5,
+  "new_ledger_credits": 0,
+  "records": [
+    {
+      "id": "row804_replay",
+      "route": "published",
+      "target": "ATK.AtaqueRH.TrocasInfinitas",
+      "status": "KERNEL_OK_CONSUMER_EXACT",
+      "polarity": "prove",
+      "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+      "dependency_fingerprint": "mathlib56a005855ea17e0b0958f73ec801ae140b0a1679;root6aee868c117c1ab410e963905160b567b9d3a984;4720ltar",
+      "attempts": [
+        {
+          "label": "auto_prove_compose",
+          "polarity": "prove",
+          "proof_input": "by solve_by_elim (maxDepth := 8) only [ATK.ZeroClasses.Hardy.trocasInfinitas]",
+          "status": "KERNEL_OK_TARGET",
+          "exact_target": "ATK.AtaqueRH.TrocasInfinitas",
+          "kernel_rc": 0,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "proof": {
+        "declaration": "ResearchCandidate.witness",
+        "sha256": "7ec7115394c3569403c9b54601cc476ba2c5049fd7ac2667512bd75e7b382d27",
+        "type": "ATK.AtaqueRH.TrocasInfinitas"
+      },
+      "consumer": {
+        "name": "ATK.AtaqueRH.hardy_of_trocas",
+        "application": "ATK.AtaqueRH.hardy_of_trocas ResearchCandidate.witness",
+        "type": "ATK.AtaqueRH.Hardy",
+        "artifact_sha256": "db7e6b47761faec55194da61dc21c417bace8634dc0dd5b3a42b3e0e15e9f74b"
+      }
+    },
+    {
+      "id": "row805_replay",
+      "route": "published",
+      "target": "ATK.AtaqueRH.SinalNegativo",
+      "status": "KERNEL_OK_CONSUMER_EXACT",
+      "polarity": "prove",
+      "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+      "dependency_fingerprint": "mathlib56a005855ea17e0b0958f73ec801ae140b0a1679;root6aee868c117c1ab410e963905160b567b9d3a984;4720ltar",
+      "attempts": [
+        {
+          "label": "auto_prove_compose",
+          "polarity": "prove",
+          "proof_input": "by solve_by_elim (maxDepth := 8) only [ATK.Round15.row805_exact]",
+          "status": "KERNEL_OK_TARGET",
+          "exact_target": "ATK.AtaqueRH.SinalNegativo",
+          "kernel_rc": 0,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "proof": {
+        "declaration": "ResearchCandidate.witness",
+        "sha256": "9f4fa1ec15d1c1171a9f039c447ae9bd8f9dab0ccdeea80d1180a61818c73910",
+        "type": "ATK.AtaqueRH.SinalNegativo"
+      },
+      "consumer": {
+        "name": "ATK.AtaqueRH.zero_de_sinalNegativo",
+        "application": "ATK.AtaqueRH.zero_de_sinalNegativo ResearchCandidate.witness",
+        "type": "ATK.AtaqueRH.zerosReta.Nonempty",
+        "artifact_sha256": "c6755c9fdc8fbcf3cfd2a9d6a9bd591903ab9fa596d22d2de7506072ecc8f73e"
+      }
+    },
+    {
+      "id": "row1092_replay",
+      "route": "published",
+      "target": "ATK.AtaquePvsNP.PemPpoly",
+      "status": "KERNEL_OK_CONSUMER_EXACT",
+      "polarity": "prove",
+      "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+      "dependency_fingerprint": "mathlib56a005855ea17e0b0958f73ec801ae140b0a1679;root6aee868c117c1ab410e963905160b567b9d3a984;4720ltar",
+      "attempts": [
+        {
+          "label": "auto_prove_compose",
+          "polarity": "prove",
+          "proof_input": "by solve_by_elim (maxDepth := 8) only [ATK.PemPpoly.pemPpoly]",
+          "status": "KERNEL_OK_TARGET",
+          "exact_target": "ATK.AtaquePvsNP.PemPpoly",
+          "kernel_rc": 0,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "proof": {
+        "declaration": "ResearchCandidate.witness",
+        "sha256": "579d91425f943ed0ef293bbb8d23bc458e3ada4f4222b00a96dd93d2f8a7decf",
+        "type": "ATK.AtaquePvsNP.PemPpoly"
+      },
+      "consumer": {
+        "name": "ATK.AtaquePvsNP.p_ne_np_de_ppoly",
+        "application": "fun h => ATK.AtaquePvsNP.p_ne_np_de_ppoly ResearchCandidate.witness h",
+        "type": "ATK.AtaquePvsNP.NPnaoEmPpoly → ATK.LigacaoPNP.PneNP",
+        "artifact_sha256": "d35a68d20bd8b8c1cee7665b8a55c7656b5218cd610cd1b6466dcb9df63ccdf4"
+      }
+    },
+    {
+      "id": "published_fermat19",
+      "route": "published",
+      "target": "FermatLastTheoremFor 19",
+      "status": "KERNEL_PROOF_ONLY",
+      "polarity": "prove",
+      "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+      "dependency_fingerprint": "mathlib56a005855ea17e0b0958f73ec801ae140b0a1679;root6aee868c117c1ab410e963905160b567b9d3a984;4720ltar",
+      "attempts": [
+        {
+          "label": "auto_prove_compose",
+          "polarity": "prove",
+          "proof_input": "by solve_by_elim (maxDepth := 8) only [ATK.FermatRegular.flt_dezenove]",
+          "status": "KERNEL_OK_TARGET",
+          "exact_target": "FermatLastTheoremFor 19",
+          "kernel_rc": 0,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "proof": {
+        "declaration": "ResearchCandidate.witness",
+        "sha256": "bdcc144d967ba9c7b8a9304ee2eca8b45515467d0a779bcea47c08b055cda61f",
+        "type": "FermatLastTheoremFor 19"
+      }
+    },
+    {
+      "id": "published_newman_lower_bound",
+      "route": "published",
+      "target": "BddBelow ATK.DBN.S",
+      "status": "OPEN",
+      "polarity": null,
+      "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+      "dependency_fingerprint": "mathlib56a005855ea17e0b0958f73ec801ae140b0a1679;root6aee868c117c1ab410e963905160b567b9d3a984;4720ltar",
+      "attempts": [
+        {
+          "label": "auto_prove_rfl",
+          "polarity": "prove",
+          "proof_input": "by rfl",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "BddBelow ATK.DBN.S",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "3d79058c23a458fbfe51905f712eca250eb76eea7f6546797956da8bd58a469a"
+        },
+        {
+          "label": "auto_prove_omega",
+          "polarity": "prove",
+          "proof_input": "by omega",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "BddBelow ATK.DBN.S",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "9e419e5f1a3ccdf15e5627c8b9a9cda8c9f44f3c16dba817e052c51119087b6d"
+        },
+        {
+          "label": "auto_prove_decide",
+          "polarity": "prove",
+          "proof_input": "by decide",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "BddBelow ATK.DBN.S",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "68b770bd78f5536ed5863558c70d6ffdfb9b200635d98cbe4aada20e80a1f956"
+        },
+        {
+          "label": "auto_refute_rfl",
+          "polarity": "refute",
+          "proof_input": "by rfl",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "¬ (BddBelow ATK.DBN.S)",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "d600db97d9c2dca6a9b9caaaab89670818f2b9902c6b33753b60003631f05922"
+        },
+        {
+          "label": "auto_refute_omega",
+          "polarity": "refute",
+          "proof_input": "by omega",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "¬ (BddBelow ATK.DBN.S)",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "21919edb0c39c6ba3ea04a02182fdcaa2faa112334926c6589ed2e1e93072680"
+        },
+        {
+          "label": "auto_refute_decide",
+          "polarity": "refute",
+          "proof_input": "by decide",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "¬ (BddBelow ATK.DBN.S)",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "820ce8fda90fc963e72fcb864124e4fd8b4daf479d0b0b1b2af0fdae03d699f4"
+        }
+      ]
+    },
+    {
+      "id": "published_debruijn_nonempty",
+      "route": "published",
+      "target": "ATK.DBN.S.Nonempty",
+      "status": "OPEN",
+      "polarity": null,
+      "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+      "dependency_fingerprint": "mathlib56a005855ea17e0b0958f73ec801ae140b0a1679;root6aee868c117c1ab410e963905160b567b9d3a984;4720ltar",
+      "attempts": [
+        {
+          "label": "auto_prove_rfl",
+          "polarity": "prove",
+          "proof_input": "by rfl",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "ATK.DBN.S.Nonempty",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "1cf480563e251366f65add491e8a6c9e4d2e84c8f9cdfcf564862be9c7681192"
+        },
+        {
+          "label": "auto_prove_omega",
+          "polarity": "prove",
+          "proof_input": "by omega",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "ATK.DBN.S.Nonempty",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "4d85b80cbedd4137077a5935f213d5fc4f7dd4c1e70ae0f1d6bb3fc736c528ec"
+        },
+        {
+          "label": "auto_prove_decide",
+          "polarity": "prove",
+          "proof_input": "by decide",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "ATK.DBN.S.Nonempty",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "44cfb874aa63996801ba3e8c9a8aed8340e8e361acf90800a9858915a60ea928"
+        },
+        {
+          "label": "auto_refute_rfl",
+          "polarity": "refute",
+          "proof_input": "by rfl",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "¬ (ATK.DBN.S.Nonempty)",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "a7ec726a819540def0ee2f56a0d79cc835b6f133eb171d77ac1a69371c0c0a60"
+        },
+        {
+          "label": "auto_refute_omega",
+          "polarity": "refute",
+          "proof_input": "by omega",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "¬ (ATK.DBN.S.Nonempty)",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "265595a24c14e879dffe2fc0f6240de38ddc836acf7523caa5cd71841ca962c1"
+        },
+        {
+          "label": "auto_refute_decide",
+          "polarity": "refute",
+          "proof_input": "by decide",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "¬ (ATK.DBN.S.Nonempty)",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "577a3dd2622bfd9e1247422a5d9d0a8f70b174dfd707dde5de4dc2d4bbc31397"
+        }
+      ]
+    },
+    {
+      "id": "published_rodgers_tao",
+      "route": "published",
+      "target": "0 ≤ ATK.DBN.Lambda",
+      "status": "OPEN",
+      "polarity": null,
+      "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+      "dependency_fingerprint": "mathlib56a005855ea17e0b0958f73ec801ae140b0a1679;root6aee868c117c1ab410e963905160b567b9d3a984;4720ltar",
+      "attempts": [
+        {
+          "label": "auto_prove_rfl",
+          "polarity": "prove",
+          "proof_input": "by rfl",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "0 ≤ ATK.DBN.Lambda",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "2cea4fc8a7c51ab99374577386be2e8048e488f06cabc703d5b642fa3928bce9"
+        },
+        {
+          "label": "auto_prove_omega",
+          "polarity": "prove",
+          "proof_input": "by omega",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "0 ≤ ATK.DBN.Lambda",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "273883a14360c9a5e13cf363f26ee0db16b3f494f93249fcaa7a58f2f9c0c851"
+        },
+        {
+          "label": "auto_prove_decide",
+          "polarity": "prove",
+          "proof_input": "by decide",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "0 ≤ ATK.DBN.Lambda",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "9bc9b506ac9f1001df27b1e0c3f9bce70bb57bdcc7b4b936142d1601101858ec"
+        },
+        {
+          "label": "auto_refute_rfl",
+          "polarity": "refute",
+          "proof_input": "by rfl",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "¬ (0 ≤ ATK.DBN.Lambda)",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "a2d20ea872c1d9dbbb2765c8a78707061f0bb1b2813ae1e34e41e10ea122a5ba"
+        },
+        {
+          "label": "auto_refute_omega",
+          "polarity": "refute",
+          "proof_input": "by omega",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "¬ (0 ≤ ATK.DBN.Lambda)",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "954b28922d677a9aa7d138501764b7742911647451f4d96be6a4ef74867e038f"
+        },
+        {
+          "label": "auto_refute_decide",
+          "polarity": "refute",
+          "proof_input": "by decide",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "¬ (0 ≤ ATK.DBN.Lambda)",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "2be666ee4711783d8f045134e55c53ca348eab070e316e911588fe5d39a0b20b"
+        }
+      ]
+    },
+    {
+      "id": "new_pnp_lower_bound",
+      "route": "new",
+      "target": "ATK.AtaquePvsNP.NPnaoEmPpoly",
+      "status": "OPEN",
+      "polarity": null,
+      "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+      "dependency_fingerprint": "mathlib56a005855ea17e0b0958f73ec801ae140b0a1679;root6aee868c117c1ab410e963905160b567b9d3a984;4720ltar",
+      "attempts": [
+        {
+          "label": "auto_prove_rfl",
+          "polarity": "prove",
+          "proof_input": "by rfl",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "ATK.AtaquePvsNP.NPnaoEmPpoly",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "6462c0883a8032adb8d6eca3f1e9cda97e0414e0352718a07368b325de9b7a8a"
+        },
+        {
+          "label": "auto_prove_omega",
+          "polarity": "prove",
+          "proof_input": "by omega",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "ATK.AtaquePvsNP.NPnaoEmPpoly",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "ffa550ea85cde5b71f55ec9471baf0051a88c7479c3babc08f2b16e42c55f2b3"
+        },
+        {
+          "label": "auto_prove_decide",
+          "polarity": "prove",
+          "proof_input": "by decide",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "ATK.AtaquePvsNP.NPnaoEmPpoly",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "566f3e010761f5e5f1d74546885578fd01c537c286b75829d9911fb617e9e70c"
+        },
+        {
+          "label": "auto_refute_rfl",
+          "polarity": "refute",
+          "proof_input": "by rfl",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "¬ (ATK.AtaquePvsNP.NPnaoEmPpoly)",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "6340b3b1d3c64e00274b943343251b57fa626203947ed18190b4d9b2b5fedfde"
+        },
+        {
+          "label": "auto_refute_omega",
+          "polarity": "refute",
+          "proof_input": "by omega",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "¬ (ATK.AtaquePvsNP.NPnaoEmPpoly)",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "a4119478fb103cefd39fac61048961710e62107b81a3917f69fb3d93bb28ef75"
+        },
+        {
+          "label": "auto_refute_decide",
+          "polarity": "refute",
+          "proof_input": "by decide",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "¬ (ATK.AtaquePvsNP.NPnaoEmPpoly)",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "2c5fa49d2caf5b129230835d737a5fa94776a3fb72b18884cd360ab8b91eb406"
+        }
+      ]
+    },
+    {
+      "id": "new_rh",
+      "route": "new",
+      "target": "RiemannHypothesis",
+      "status": "OPEN",
+      "polarity": null,
+      "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+      "dependency_fingerprint": "mathlib56a005855ea17e0b0958f73ec801ae140b0a1679;root6aee868c117c1ab410e963905160b567b9d3a984;4720ltar",
+      "attempts": [
+        {
+          "label": "auto_prove_rfl",
+          "polarity": "prove",
+          "proof_input": "by rfl",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "RiemannHypothesis",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "0efc813c045920803b625aa736640b4fb8b30fe91ccbfe8b400dee659239e242"
+        },
+        {
+          "label": "auto_prove_omega",
+          "polarity": "prove",
+          "proof_input": "by omega",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "RiemannHypothesis",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "3196fe09300af74a3a909e685d68b9e78140ed190a7f49ba51cff1e47584b822"
+        },
+        {
+          "label": "auto_prove_decide",
+          "polarity": "prove",
+          "proof_input": "by decide",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "RiemannHypothesis",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "da22bb357d7ca0e655bb7af68439922c65a7ae39af34d6a462b021b3425db96b"
+        },
+        {
+          "label": "auto_refute_rfl",
+          "polarity": "refute",
+          "proof_input": "by rfl",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "¬ (RiemannHypothesis)",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "9acf822c4d72c7dcef2afd86ed37109dfaf0420e4678fc34a6f086a39cc93a35"
+        },
+        {
+          "label": "auto_refute_omega",
+          "polarity": "refute",
+          "proof_input": "by omega",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "¬ (RiemannHypothesis)",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "ec79633bde5a2003176a2b4967b207288370a64237c689782ac27e215a4ee01b"
+        },
+        {
+          "label": "auto_refute_decide",
+          "polarity": "refute",
+          "proof_input": "by decide",
+          "status": "FAILED_OR_TIMEOUT",
+          "exact_target": "¬ (RiemannHypothesis)",
+          "kernel_rc": 1,
+          "axioms": null,
+          "log_sha256": "d7bcda7597ec998dd64e25903a16600abaa2a4b992aff3fb1920d23330f7644f"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+[
+  {
+    "id": "row804_replay",
+    "route": "published",
+    "imports": [
+      "ATK.Round15.HardyDischarge"
+    ],
+    "target": "ATK.AtaqueRH.TrocasInfinitas",
+    "producers": {
+      "prove": [
+        "ATK.ZeroClasses.Hardy.trocasInfinitas"
+      ]
+    },
+    "source": {
+      "path": "atk-kernel/ATK/AtaqueRH.lean",
+      "git_blob": "eeae0b1744d0a12f023b74b2a96ae9b79ebd50e3",
+      "reference": "Hardy 1914; exact historical source 48c72c4"
+    },
+    "consumer": {
+      "name": "ATK.AtaqueRH.hardy_of_trocas",
+      "target": "ATK.AtaqueRH.Hardy",
+      "application": "ATK.AtaqueRH.hardy_of_trocas {proof}"
+    },
+    "attempts": [],
+    "note": "Previously verified, replay only"
+  },
+  {
+    "id": "row805_replay",
+    "route": "published",
+    "imports": [
+      "ATK.Round15.HardySignNegative"
+    ],
+    "target": "ATK.AtaqueRH.SinalNegativo",
+    "producers": {
+      "prove": [
+        "ATK.Round15.row805_exact"
+      ]
+    },
+    "source": {
+      "path": "atk-kernel/ATK/AtaqueRH.lean",
+      "git_blob": "eeae0b1744d0a12f023b74b2a96ae9b79ebd50e3",
+      "reference": "Hardy 1914; exact historical source 48c72c4"
+    },
+    "consumer": {
+      "name": "ATK.AtaqueRH.zero_de_sinalNegativo",
+      "target": "ATK.AtaqueRH.zerosReta.Nonempty",
+      "application": "ATK.AtaqueRH.zero_de_sinalNegativo {proof}"
+    },
+    "attempts": [],
+    "note": "Previously verified, replay only"
+  },
+  {
+    "id": "row1092_replay",
+    "route": "published",
+    "imports": [
+      "ATK.Round15.PemPpolyDischarge"
+    ],
+    "target": "ATK.AtaquePvsNP.PemPpoly",
+    "producers": {
+      "prove": [
+        "ATK.PemPpoly.pemPpoly"
+      ]
+    },
+    "source": {
+      "path": "atk-kernel/ATK/AtaquePvsNP.lean",
+      "git_blob": "18fb6d133367c0a1bf4d377fb1231beb28d5102e",
+      "reference": "Pippenger–Fischer 1979; original source 48c72c4"
+    },
+    "consumer": {
+      "name": "ATK.AtaquePvsNP.p_ne_np_de_ppoly",
+      "target": "ATK.AtaquePvsNP.NPnaoEmPpoly → ATK.LigacaoPNP.PneNP",
+      "application": "fun h => ATK.AtaquePvsNP.p_ne_np_de_ppoly {proof} h"
+    },
+    "attempts": [],
+    "note": "Previously verified, replay only"
+  },
+  {
+    "id": "published_fermat19",
+    "route": "published",
+    "imports": [
+      "ATK.FermatRegular"
+    ],
+    "target": "FermatLastTheoremFor 19",
+    "producers": {
+      "prove": [
+        "ATK.FermatRegular.flt_dezenove"
+      ]
+    },
+    "source": {
+      "path": "atk-kernel/ATK/FermatRegular.lean",
+      "git_blob": "95e21c7edfd0e8e6a4f61b6a13c0dfa702188d15",
+      "reference": "classical regular prime 19, already compiled historical module"
+    },
+    "consumer": null,
+    "attempts": [],
+    "note": "Existing formal proof; no new ledger row"
+  },
+  {
+    "id": "published_newman_lower_bound",
+    "route": "published",
+    "imports": [
+      "ATK.DeBruijnNewman",
+      "ATK.DBNFechado"
+    ],
+    "target": "BddBelow ATK.DBN.S",
+    "producers": {},
+    "source": {
+      "path": "atk-kernel/ATK/DeBruijnNewman.lean",
+      "git_blob": "438baa7024d499a184604858d51a2aecb9260491",
+      "reference": "Newman 1976"
+    },
+    "consumer": null,
+    "attempts": [],
+    "note": "Exact known theorem not yet formalized in this module"
+  },
+  {
+    "id": "published_debruijn_nonempty",
+    "route": "published",
+    "imports": [
+      "ATK.DeBruijnNewman",
+      "ATK.DBNFechado"
+    ],
+    "target": "ATK.DBN.S.Nonempty",
+    "producers": {},
+    "source": {
+      "path": "atk-kernel/ATK/DeBruijnNewman.lean",
+      "git_blob": "438baa7024d499a184604858d51a2aecb9260491",
+      "reference": "de Bruijn 1950"
+    },
+    "consumer": null,
+    "attempts": [],
+    "note": "Exact known theorem not yet formalized in this module"
+  },
+  {
+    "id": "published_rodgers_tao",
+    "route": "published",
+    "imports": [
+      "ATK.DeBruijnNewman",
+      "ATK.DBNFechado"
+    ],
+    "target": "0 ≤ ATK.DBN.Lambda",
+    "producers": {},
+    "source": {
+      "path": "atk-kernel/ATK/DeBruijnNewman.lean",
+      "git_blob": "438baa7024d499a184604858d51a2aecb9260491",
+      "reference": "Rodgers–Tao 2020"
+    },
+    "consumer": null,
+    "attempts": [],
+    "note": "Exact known theorem, row 1828 candidate"
+  },
+  {
+    "id": "new_pnp_lower_bound",
+    "route": "new",
+    "imports": [
+      "ATK.AtaquePvsNP",
+      "ATK.Round15.PemPpolyDischarge"
+    ],
+    "target": "ATK.AtaquePvsNP.NPnaoEmPpoly",
+    "producers": {},
+    "source": {
+      "path": "atk-kernel/ATK/AtaquePvsNP.lean",
+      "git_blob": "18fb6d133367c0a1bf4d377fb1231beb28d5102e",
+      "reference": "Exact consumer p_ne_np_de_ppoly, row 1093"
+    },
+    "consumer": null,
+    "attempts": [],
+    "note": "Open mathematical target; no assumption of outcome"
+  },
+  {
+    "id": "new_rh",
+    "route": "new",
+    "imports": [
+      "ATK.NecessidadeRH",
+      "ATK.ZeroClasses.LittlewoodMu"
+    ],
+    "target": "RiemannHypothesis",
+    "producers": {},
+    "source": {
+      "path": "atk-kernel/ATK/NecessidadeRH.lean",
+      "git_blob": "82005caa12342cf28de72c5d0977a1a91b1fa917",
+      "reference": "Classical RH target"
+    },
+    "consumer": null,
+    "attempts": [],
+    "note": "Open mathematical target; no assumption of outcome"
+  }
+]
