@@ -100,11 +100,33 @@
       "proof": "ATK.BSDContinuationBound.modularidade_of_refined"
     },
     "ymOS": {
-      "from": "ATK.YMOS.YM_OS_SemOS3",
-      "proof": "ATK.YMOS.ym_os_iff_semOS3.mpr",
-      "source_commit": "6fbcf26d2ed125c30ddd5416d07879b1d90a618b",
-      "source_blob": "28f29cf8f0b7ebae2d8f0576c1cf6992194e4191",
-      "scope": "OS3 follows from LimiteContinuo for the same W; no terminal claim"
+      "from": "ATK.YMOS.YM_OS_OneHaar",
+      "proof": "ATK.YMOS.ym_os_iff_oneHaar.mpr",
+      "source_commit": "298322e77ac57d6db3b267419c75fd9c5fb443bb",
+      "scope": "OS3 from Wilson limit; unique probability Haar, no theory constructed"
+    },
+    "ns": {
+      "from": "ATK.NSTerminalLocalDischarge.O3BeyondPicard",
+      "proof": "ATK.NSTerminalLocalDischarge.O3_iff_beyond_picard.mpr",
+      "source_commit": "2b49f021c218d4ca3eabdec535395f03948e580e"
+    },
+    "beal": {
+      "from": "ATK.BealEvenFLTResidual.ExclusaoResidualEvenKnown",
+      "proof": "fun h => ATK.Termos.Beal.exato.mpr (ATK.BealEvenFLTResidual.beal_iff_residual_even_known.mpr h)",
+      "source_commit": "c945a9cf40ce182816c7687168e05ac1e78aca43"
+    },
+    "hodge": {
+      "from": "ATK.ExactGlobalFrontierOS.HodgeRemaining C",
+      "requires": [
+        "faithful C : ATK.HodgeOficial.ConstrucoesHodge",
+        "ATK.HodgeOficial.Coerente C"
+      ],
+      "consumers": [
+        "hodgeKnown",
+        "hodgeMiddle"
+      ],
+      "proof": "ATK.HodgeOfficialResidual.hodgeOficial_iff_nonzero_remaining",
+      "source_commit": "224297ac7ab8b7d6404dbcf3ed8a358b17067c75"
     }
   },
   "global": {
@@ -123,7 +145,10 @@
     ],
     "requires_faithful_hodge_C": true,
     "terminal_witnesses": 0,
-    "reduced_compositor": "ATK.ExactGlobalFrontierOS.finalRootOSWithoutOS3"
+    "reduced_compositor": "ATK.ExactGlobalFrontierOS.finalRootReducedFour",
+    "reduced_compositor_commit": "298322e77ac57d6db3b267419c75fd9c5fb443bb",
+    "residual_field_count": 9,
+    "explicit_coherence_required": true
   },
   "rules": {
     "candidate_is_not_proof": true,
