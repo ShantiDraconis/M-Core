@@ -429,3 +429,6 @@ import ATK.CompressionAudit
 import ATK.CompressionWitness
 import ATK.TransporteDBN
 import ATK.FaixaDeBruijn
+import ATK.CalorFaixaEscalar
+import ATK.CalorFaixaOp
+import ATK.CalorFaixa
