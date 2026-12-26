@@ -1,0 +1,3 @@
+import Dag_hardy804_9936e671f8da7a5a1d9cabeb_0
+example : (ATK.AtaqueRH.TrocasInfinitas) := Dag_hardy804_9936e671f8da7a5a1d9cabeb_0.witness
+#print axioms Dag_hardy804_9936e671f8da7a5a1d9cabeb_0.witness

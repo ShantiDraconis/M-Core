@@ -1,0 +1,4 @@
+import Dag_hardy804_9936e671f8da7a5a1d9cabeb_0
+namespace Dag_hardy804_9936e671f8da7a5a1d9cabeb_0_Consumer
+theorem discharged : (ATK.AtaqueRH.Hardy) := ATK.AtaqueRH.hardy_of_trocas Dag_hardy804_9936e671f8da7a5a1d9cabeb_0.witness
+end Dag_hardy804_9936e671f8da7a5a1d9cabeb_0_Consumer
