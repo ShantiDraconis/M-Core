@@ -524,5 +524,66 @@
    "mapa_motor31": "1d5f567d1ff348b562ef075f5d4df9ae03859c6815270fe53f9ebdc3e9e02148"
   },
   "classico": "FINAL_ROOT_CLASSICAL 0/7"
+ },
+ "rodada_20261226_b": {
+  "pedido": "26/12 20:24 'Formalizae oque for preciso'; 20:25 cruzamento por tipo matemático, não por nome; 20:31 'Aprimore rode avance diminua as dependencias' e arquitetura prova/refutação/composição",
+  "indicadores_antes": {
+   "hipoteses_pendentes": 1512,
+   "consumidores_pendentes": 1312,
+   "circulares": 85,
+   "publicados_sem_formalizacao": 31,
+   "final_root": "0/7",
+   "fonte": "registro mestre M-private (ramo repair/exact-parameter-ledger-20261225) e MOTOR_GOALS"
+  },
+  "baixas_conferidas": {
+   "1092": "ATK.Round15.row1092_exact, certificado docs/PNP_PEMPOLY_EXACT_ROW1092_20261226.json no M-Core 12114bd (Lean 4.35, axiomas padrão); não contada de novo",
+   "804": "marcada pela outra frente (M-Core 848b33e); não contada de novo"
+  },
+  "mathlib_pino_56a0058": "conferida a árvore do commit: FLT só n = 3 e 4 (NumberTheory/FLT), curvas elípticas com LFunction e Reduction só como definições; nada de modularidade, cota de Hasse–Weil, Gross–Zagier–Kolyvagin, Darmon–Merel ou de Bruijn–Newman",
+  "cruzamento_por_tipo": {
+   "metodo": "comando Lean #casar_tipos (pesquisa/motor_goals/Casar.lean.tail, sobre o MotorCore): para cada consumidor presente no ambiente, abre o tipo com forallTelescope; para cada hipótese Prop (com as variáveis anteriores no contexto) busca nos teoremas ATK/MCore por cabeça à vista (whnfR) e desdobrada (whnfD), testa isDefEq em transparência padrão com especialização dos parâmetros por metavariáveis e instâncias sintetizadas, e só aceita se o lema-ponte (∀ contexto, H := prova especializada) passa no kernel (addDecl) com axiomas padrão e sem módulo externo",
+   "ambiente": "Lean 4.34.1, Mathlib d13f23b, 351 módulos ATK compilados aqui (7.127 teoremas ATK/MCore)",
+   "entrada": {
+    "linhas_pendentes": 1513,
+    "consumidores_do_motor": 33
+   },
+   "resultado": {
+    "consumidores_fora_do_ambiente": 1396,
+    "consumidores_no_ambiente": 150,
+    "hipoteses_Prop_testadas": 262,
+    "pontes_aceitas_pelo_kernel": 6,
+    "descargas_novas": 0,
+    "leitura": "as 6 pontes são IsClosed ATK.DBN.S := ATK.DBNF.isClosed_S em quatro consumidores de de Bruijn–Newman; essa hipótese já está baixada no registro (linha 1522). As 1.396 linhas restantes nomeiam consumidores de outros repositórios (mvei-formal-public, atk-p-vs-np-public, atk-beal-public, clay-riemann-proof…) que não estão no M-Core"
+   },
+   "grupos_por_forma": {
+    "formas_distintas": 1390,
+    "formas_repetidas": 85,
+    "linhas_nas_formas_repetidas": 208,
+    "maiores": "RiemannHypothesis (7), InP CanonicalSAT (6), endpoints de BealQ10 (5–6), P = NP (3): cada grupo grande é o próprio problema ou equivalente, então não há produtor que descarregue muitos consumidores de uma vez"
+   }
+  },
+  "newman": {
+   "alvo": "BddBelow ATK.DBN.S (Newman 1976)",
+   "decomposicao": [
+    "N1 coeficientes: B_t(−z²) = H_t(z) com a_n(t) = ∫₀^∞ e^{tu²}Φ(u)u^{2n}du/(2n)! (generaliza ATK.XiMomentos.aXi_eq_mom)",
+    "N2 ordem < 1 de B_t em w (generaliza ATK.XiCrescimento)",
+    "N3 t ∈ S ⇒ zeros de B_t reais negativos (generaliza rh_iff_Theta)",
+    "N4 hadamard_tn e JensenPolya ⇒ desigualdades de Turán/Jensen para γ_k(t)",
+    "N5 contradição assintótica quando t → −∞"
+   ],
+   "achado_refutacao_da_rota": "a rota por desigualdades de Turán não fecha Newman: pela identidade de dispersão de ATK.TuranDispersao, com K_t(u) = e^{tu²}Φ(u) tem-se ψ_t(u) = −K_t′/(uK_t) = ψ_Φ(u) − 2t, e a diferença ψ_t(t₁) − ψ_t(t₂) não depende de t; logo (2m+3)γ_{m+1}² − (2m+1)γ_mγ_{m+2} tem o mesmo sinal para todo t e, se ψ_Φ é crescente (lema de Csordas), as desigualdades de Turán valem para todo t. A contradição N5 precisa de condições de Jensen de grau maior ou de outro argumento (o de Newman usa a estrutura de Laguerre–Pólya ao longo de todo o fluxo do calor)",
+   "estado": "OPEN_MATH; nenhum lema novo aceito pelo kernel nesta rodada"
+  },
+  "regra_de_parada": "dois ciclos seguidos (cruzamento por tipo e Newman) sem resultado novo no kernel: parei, como pedido",
+  "indicadores_depois": {
+   "hipoteses_pendentes": 1512,
+   "consumidores_pendentes": 1312,
+   "circulares": 85,
+   "publicados_sem_formalizacao": 31,
+   "final_root": "0/7"
+  },
+  "sha256": {
+   "cruzamento": "b11804de1d83a17c4607ccae1f969889614539bf043bc456ffe49ca1cdbf3284"
+  }
  }
 }
