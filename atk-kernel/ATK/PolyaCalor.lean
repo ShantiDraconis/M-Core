@@ -1,4 +1,5 @@
 import ATK.LaguerrePolya
+import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-!
 # ATK — Pólya–de Bruijn para polinômios: `e^{−λD²}` preserva raízes reais (`λ ≥ 0`)
