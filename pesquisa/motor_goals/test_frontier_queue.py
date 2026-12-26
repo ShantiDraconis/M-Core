@@ -20,7 +20,7 @@ class Tests(unittest.TestCase):
   self.assertEqual(nodes['Goal_ymOSReduced']['target'],'ATK.YMOS.YM_OS_OneHaar')
   self.assertEqual(nodes['Goal_ymOS']['dependencies'],['Goal_ymOSReduced'])
   self.assertEqual(nodes['Goal_ymOS']['attempts'][0]['proof'],'ATK.YMOS.ym_os_iff_oneHaar.mpr {{Goal_ymOSReduced}}')
-  self.assertEqual(nodes['Goal_nsReduced']['target'],'ATK.NSTerminalLocalDischarge.O3BeyondPicard')
+  self.assertEqual(nodes['Goal_nsReduced']['target'],'ATK.NSEnergySafeEntry.HighDataReach')
   self.assertEqual(nodes['Goal_ns']['dependencies'],['Goal_nsReduced'])
   self.assertEqual(nodes['Goal_bealReduced']['target'],'ATK.BealPowerTwoResidual.ExclusaoResidualPowerTwo')
   self.assertEqual(nodes['Goal_beal']['dependencies'],['Goal_bealReduced'])

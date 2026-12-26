@@ -17,7 +17,7 @@ EXPECTED={
   "hodgeMiddle": "ATK.Termos.Hodge.produtorO5 (ATK.HodgeOficial.modelo C)",
   "ymOS": "ATK.YMOS.YM_OS"
 }
-MODULE='ATK.ExactGlobalFrontierReducedSix'
+MODULE='ATK.ExactGlobalFrontierReducedEight'
 
 def plan(spec,pin,include_open=False):
     fields=spec.get('fields',[])
@@ -41,17 +41,17 @@ def plan(spec,pin,include_open=False):
         node('Transport_Modularity','ATK.Termos.BSD.produtorO7 ATK.BSDRefinada.modeloCompleto → ATK.LigacaoBSD.Modularidade','ATK.BSDContinuationBound.modularidade_of_refined'),
         node('Transport_OS3','ATK.YMOS.YM_OS_SemOS3 → ATK.YMOS.YM_OS','ATK.YMOS.ym_os_iff_semOS3.mpr'),
         node('Transport_Haar','ATK.YMOS.YM_OS_OneHaar → ATK.YMOS.YM_OS','ATK.YMOS.ym_os_iff_oneHaar.mpr'),
-        node('Transport_NS','ATK.NSTerminalLocalDischarge.O3BeyondPicard → ATK.Termos.NS.produtorO3 ATK.LigacaoNS.modeloNS','ATK.NSTerminalLocalDischarge.O3_iff_beyond_picard.mpr'),
+        node('Transport_NS','ATK.NSEnergySafeEntry.HighDataReach → ATK.Termos.NS.produtorO3 ATK.LigacaoNS.modeloNS','ATK.NSEnergySafeEntry.O3_iff_high_data_reach.mpr'),
         node('Transport_Beal','ATK.BealPowerTwoResidual.ExclusaoResidualPowerTwo → ATK.Termos.Beal.produtor','fun h => ATK.Termos.Beal.exato.mpr (ATK.BealPowerTwoResidual.beal_iff_residual_power_two.mpr h)'),
         node('Transport_Hodge','∀ (C : ATK.HodgeOficial.ConstrucoesHodge), ATK.HodgeOficial.Coerente C → ATK.ExactGlobalFrontierOS.HodgeRemainingAfterPoint C → ATK.HodgeOficial.HodgeOficial C','fun C hC h => (ATK.HodgeOfficialResidual.hodgeOficial_iff_nonzero_remaining hC).mpr ((ATK.ExactGlobalFrontierOS.hodgeRemainingAfterPoint_iff hC).mp h)'),
-        node('Conditional_Global','∀ (C : ATK.HodgeOficial.ConstrucoesHodge), ATK.HodgeOficial.Coerente C → ATK.ExactGlobalFrontierOS.ReducedSix C → ∀ i, MCore.Terminal.seteEnunciadosOS C i','fun C hC w => ATK.ExactGlobalFrontierOS.closedMathOS ((ATK.ExactGlobalFrontierOS.reducedFour_iff hC).mp ((ATK.ExactGlobalFrontierOS.reducedSix_iff hC).mp w))')]
+        node('Conditional_Global','∀ (C : ATK.HodgeOficial.ConstrucoesHodge), ATK.HodgeOficial.Coerente C → ATK.ExactGlobalFrontierOS.ReducedEight C → ∀ i, MCore.Terminal.seteEnunciadosOS C i','fun C hC w => ATK.ExactGlobalFrontierOS.closedMathOS ((ATK.ExactGlobalFrontierOS.reducedFour_iff hC).mp ((ATK.ExactGlobalFrontierOS.reducedSix_iff hC).mp (ATK.ExactGlobalFrontierOS.reducedSeven_iff.mp (ATK.ExactGlobalFrontierOS.reducedEight_iff.mp w))))')]
     queue=[]
     for f in fields:
         ctx=f['id'].startswith('hodge')
         queue.append({'id':f['id'],'target':f['target'],'status':'BLOCKED_FAITHFUL_HODGE_CONTEXT' if ctx else 'OPEN_PROOF_REQUIRED','research_state':f['research_state']})
         reductions={
           'ymOS':('ATK.YMOS.YM_OS_OneHaar','ATK.YMOS.ym_os_iff_oneHaar.mpr {{Goal_ymOSReduced}}'),
-          'ns':('ATK.NSTerminalLocalDischarge.O3BeyondPicard','ATK.NSTerminalLocalDischarge.O3_iff_beyond_picard.mpr {{Goal_nsReduced}}'),
+          'ns':('ATK.NSEnergySafeEntry.HighDataReach','ATK.NSEnergySafeEntry.O3_iff_high_data_reach.mpr {{Goal_nsReduced}}'),
           'beal':('ATK.BealPowerTwoResidual.ExclusaoResidualPowerTwo','ATK.Termos.Beal.exato.mpr (ATK.BealPowerTwoResidual.beal_iff_residual_power_two.mpr {{Goal_bealReduced}})')}
         if f['id'] in reductions:
             goal,term=reductions[f['id']]
