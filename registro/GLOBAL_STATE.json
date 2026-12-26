@@ -1,6 +1,6 @@
 {
  "schema": "mcore.registro.v1",
- "gerado_em": "2026-12-25T19:57:21+00:00",
+ "gerado_em": "2026-12-26T19:57:49+00:00",
  "gerado_por": "atk-kernel/mcnf/registro_unico.py",
  "entradas": {
   "obligations": {
@@ -133,7 +133,6 @@
    "L3",
    "L4",
    "L5",
-   "MW",
    "Mod",
    "O1",
    "O1m",
@@ -589,14 +588,13 @@
     "coexistente": 0,
     "nada": 100
    },
-   "quantitativo": 33,
+   "quantitativo": 42,
    "residual": [
     "B6",
     "O6",
     "O7",
     "L4",
-    "Mod",
-    "MW"
+    "Mod"
    ],
    "composicao": {
     "fecha_sem_prova_externa": false,
@@ -750,7 +748,7 @@
   {
    "campo": "mordellWeil",
    "obrigacao": "MW",
-   "estado": "VERIFICATION_REQUIRED"
+   "estado": "CLOSED_MATH"
   },
   {
    "campo": "bsdB6",
@@ -3325,15 +3323,15 @@
    "papel": "ponte",
    "enunciado_lean": "ATK.LigacaoBSD.MordellWeil",
    "referencia": "Mordell 1922; Weil 1929 (publicado)",
-   "estado": "VERIFICATION_REQUIRED",
+   "estado": "CLOSED_MATH",
    "vetor": {
-    "verdadeiro": 50,
+    "verdadeiro": 100,
     "falso": 0,
     "coexistente": 0,
-    "nada": 50
+    "nada": 0
    },
    "estado_declarado_original": "PROVADA_NO_KERNEL",
-   "verificado_pelo_kernel": false,
+   "verificado_pelo_kernel": true,
    "evidencia_kernel": [
     {
      "teorema": "ATK.MordellWeilGeral.mordellWeil",
@@ -3365,16 +3363,32 @@
       "Quot.sound"
      ],
      "axiomas_padrao": true,
+     "arquivo": "ATK/MordellWeilGeral.lean",
+     "sha256_auditado": "17245475eb7d8b8e577b8509915a23d74027ac9c7aeaed4cfe6297a903d7c2b9",
+     "sha256_atual": "17245475eb7d8b8e577b8509915a23d74027ac9c7aeaed4cfe6297a903d7c2b9",
+     "fecho_imports": 12,
+     "fecho_alterado_ou_nao_auditado": [],
+     "fonte_inalterada": true,
+     "commit_compilado": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+     "registro": "registro/KERNEL_DELTA.json"
+    },
+    {
+     "teorema": "ATK.MordellWeilGeral.mordellWeil",
+     "designado": true,
+     "resultado_kernel": "OK",
+     "axiomas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axiomas_padrao": true,
      "arquivo": "ATK/RecoveredComposition.lean",
      "sha256_auditado": "3b85a007b790f0b5f146e62254c0af2b7cb88eb675d9a551c30ca83e70e07010",
      "sha256_atual": "3b85a007b790f0b5f146e62254c0af2b7cb88eb675d9a551c30ca83e70e07010",
      "fecho_imports": 59,
-     "fecho_alterado_ou_nao_auditado": [
-      "ATK/BSDRefinada.lean",
-      "ATK/LigacaoBSDTestes.lean"
-     ],
-     "fonte_inalterada": false,
-     "commit_compilado": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
+     "fecho_alterado_ou_nao_auditado": [],
+     "fonte_inalterada": true,
+     "commit_compilado": "2d056284351814e2c2fab5de2c95c646c0af0b72",
      "registro": "registro/KERNEL_DELTA.json"
     }
    ],
@@ -3383,7 +3397,7 @@
     "estado_classe": "CLOSED_MATH",
     "estado_kernel": "PROVADA: ATK.MordellWeilGeral.mordellWeil"
    },
-   "CertValid": false,
+   "CertValid": true,
    "falta_parametrizada": {
     "C_contexto": {
      "linha": "BSD",
@@ -3410,7 +3424,7 @@
     "V_certificado_exigido": "teorema sem hipóteses `ATK.LigacaoBSD.MordellWeil` sobre o modelo genuíno, compilado pelo kernel (Lean v4.35.0, Mathlib 56a0058), axiomas ⊆ {propext, Classical.choice, Quot.sound}, sem sorry, julgado por atk-kernel/scripts/universal_green.py",
     "O_objeto": "ATK.LigacaoBSD.MordellWeil",
     "E_evidencias": {
-     "kernel": 2,
+     "kernel": 3,
      "pecas_estabelecidas_por_composicao": 0,
      "pecas_externas": 0
     }
@@ -4040,10 +4054,10 @@
    "PARAMETER_UNRESOLVED": 2,
    "WITNESS_REQUIRED": 0,
    "PROOF_REQUIRED": 7,
-   "VERIFICATION_REQUIRED": 1,
+   "VERIFICATION_REQUIRED": 0,
    "REFUTED": 0,
    "VERIFIED": 6,
-   "CLOSED_MATH": 0,
+   "CLOSED_MATH": 1,
    "VERIFIED_EXTERNAL": 1
   },
   "False_estabelecido_pela_composicao": false
@@ -7896,7 +7910,7 @@
    "tipo": "ponte publicada",
    "descricao": "Mordell–Weil",
    "V/F/C/N": "sem evidência consolidada",
-   "estado": "VERIFICATION_REQUIRED",
+   "estado": "CLOSED_MATH",
    "obrigacao_registro": "MW"
   },
   {

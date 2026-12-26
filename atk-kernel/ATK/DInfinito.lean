@@ -1,5 +1,4 @@
 import ATK.FechamentoO1
-import ATK.ZeroClasses.LittlewoodMu
 
 /-!
 # `D_∞ = inf_N D_N`: o limite de Báez-Duarte como número
@@ -55,10 +54,6 @@ theorem rh_of_dInf_eq_zero (h : dInf = 0) : RiemannHypothesis :=
 theorem rh_iff_dInf_eq_zero (h : NecessidadeRH) : RiemannHypothesis ↔ dInf = 0 :=
   (rh_iff_DN h).trans dInf_eq_zero_iff
 
-/-- Equivalência com a necessidade descarregada pelo produtor existente. -/
-theorem rh_iff_dInf_eq_zero_proved : RiemannHypothesis ↔ dInf = 0 :=
-  rh_iff_dInf_eq_zero ATK.ZeroClasses.LittlewoodMu.necessidadeRH
-
 end ATK.DInfinito
 
 #print axioms ATK.DInfinito.dInf_nonneg
@@ -69,3 +64,4 @@ end ATK.DInfinito
 #print axioms ATK.DInfinito.dInf_pos_of_zeroFora
 #print axioms ATK.DInfinito.rh_of_dInf_eq_zero
 #print axioms ATK.DInfinito.rh_iff_dInf_eq_zero
+
