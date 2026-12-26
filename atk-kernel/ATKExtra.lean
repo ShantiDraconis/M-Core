@@ -421,3 +421,9 @@ import ATK.LigacaoBSDTestesProvado
 import ATK.ResidualCriticalOrder
 import ATK.SD001CompleteAudit
 import ATK.UniversalIndeterminacy
+import ATK.RHIndependentReduction
+import ATK.RHBilateral
+import ATK.ResidualVarianceDelta
+import ATK.WeightedVarianceHistorical
+import ATK.CompressionAudit
+import ATK.CompressionWitness
