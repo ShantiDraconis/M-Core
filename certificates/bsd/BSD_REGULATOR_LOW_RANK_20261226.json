@@ -1,0 +1,32 @@
+{
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "ledger_blob": "0abbf8c267a5348253b3b2b48b2328e067f2e112",
+  "module": "ATK.BSDRegulatorLowRank",
+  "blob": "0b5aa369dac09231de9ba88b982fcab0edc5174b",
+  "source_sha256": "59ad732fdb070c8b56b42eb85724b18f98e0fee6e8be4b1cec2f0dca72daae05",
+  "olean_sha256": "c659969b6acda4773d7e825a18405923c26d6a74aaeac591b8cb9c76250db4fc",
+  "log_sha256": "d1fe908e91e9ac32f89bed1439a0569bffc7626986f725e2191f4146c0cdd3c7",
+  "exit": 0,
+  "audited_theorems": 7,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "row1917": {
+    "original_source_blob": "90d9db86aca18e349fe4f4102cc00da1adec815f",
+    "original_source": "https://github.com/ShantiDraconis/atk-math-core-public/blob/2223c9b9db3a2b2c28333573c21f522829198d0c/branches/M-Core/atk_fracoes-caudas-20261104/atk-kernel/ATK/BSDInvariantes.lean",
+    "original_type": "{E : WeierstrassCurve ℚ} (h0 : (postoMW E).toNat = 0) (ht : ∀ P : E.toAffine.Point, P ∈ AddCommGroup.torsion E.toAffine.Point) : regulador E = 1",
+    "new_consumer": "ATK.BSDRegulatorLowRank.regulador_of_rank_zero {E : WeierstrassCurve ℚ} [E.IsElliptic] (h0 : (postoMW E).toNat = 0) : regulador E = 1",
+    "producer": "ATK.BSDRegulatorLowRank.rank_zero_torsion",
+    "scope": "For actual elliptic curves: torsion premise supplied by Mordell-Weil. Original generic Weierstrass version is not closed; ENat.toNat top = 0, so exact finite rank guard is essential. No ledger decrement proposed for the original generic premise. A second new universal consumer regulador_of_exact_rank_zero accepts postoMW E = 0, the nontruncated condition."
+  },
+  "new_material": [
+    "baseLivre_exists: actual integral basis of Mordell-Weil quotient for every elliptic curve over Q",
+    "regulador_of_exact_rank_zero: Reg=1 for true rank zero without ellipticity hypothesis",
+    "regulador_pos_of_rank_one: positive Reg for actual elliptic rank 1",
+    "regulador_pos_of_rank_le_one: positive Reg for actual elliptic rank 0/1"
+  ],
+  "scope": "Proven genuine Mordell-Weil regulator facts; no claim of general BSD or full-rank regulator positivity."
+}
