@@ -1,0 +1,148 @@
+{
+ "data": "2026-12-26",
+ "escopo": "arestas do DAG de provas com o tipo de ligação e o lema que a justifica (pedido de 26/12 21:17)",
+ "tipos": {
+  "igual": "p : H preenche todos os consumidores de H",
+  "equivalente": "A ↔ H certificado, usa .mp/.mpr",
+  "complementar": "f : A → B → H com p : A, q : B",
+  "transporte": "liga representações diferentes só com teorema provado",
+  "refutacao_de_rota": "r : ¬H elimina a rota que exige H, sem tocar no problema original"
+ },
+ "achado_de_escala": "ATK.DBN.Lambda é a constante de de Bruijn–Newman dividida por 4 (Lambda_escala). A normalização padrão (Rodgers–Tao, Platt–Trudgian) é a de PontesRH. Λ ≥ 0 e Λ ≤ 0 não mudam; Λ ≤ 0,2 vira ATK.DBN.Lambda ≤ 0,05.",
+ "arestas": [
+  {
+   "tipo": "transporte",
+   "de": "ATK.ZeroClasses.PontesRH.Φ u",
+   "para": "ATK.XiPhi.Phi (2u) / 2",
+   "lema": "ATK.TransporteDBN.Phi_escala",
+   "status": "KERNEL_OK_LOCAL"
+  },
+  {
+   "tipo": "transporte",
+   "de": "PontesRH.H t z",
+   "para": "ATK.DBN.H (t/4) (z/2) / 4",
+   "lema": "ATK.TransporteDBN.H_escala",
+   "status": "KERNEL_OK_LOCAL"
+  },
+  {
+   "tipo": "transporte",
+   "de": "PontesRH.ZerosReais t",
+   "para": "t/4 ∈ ATK.DBN.S",
+   "lema": "ATK.TransporteDBN.zerosReais_iff",
+   "status": "KERNEL_OK_LOCAL"
+  },
+  {
+   "tipo": "transporte",
+   "de": "PontesRH.ΛdBN",
+   "para": "4 · ATK.DBN.Lambda",
+   "lema": "ATK.TransporteDBN.Lambda_escala",
+   "status": "KERNEL_OK_LOCAL"
+  },
+  {
+   "tipo": "equivalente",
+   "linha": 1860,
+   "hipotese": "PontesRH.PonteDeBruijnNewman",
+   "equivalente_a": "RiemannHypothesis ↔ ATK.DBN.Lambda ≤ 0 (conclusão de ATK.DBN.rh_iff_Lambda_le_zero)",
+   "lema": "ATK.TransporteDBN.ponteDBN_iff",
+   "status": "KERNEL_OK_LOCAL",
+   "efeito": "a linha 1860 deixa de ser folha própria"
+  },
+  {
+   "tipo": "complementar",
+   "linha": 1860,
+   "produtor": "ATK.TransporteDBN.ponteDBN_de_folhas",
+   "premissas_abertas": [
+    "ATK.DBN.S.Nonempty (linha 1458)",
+    "BddBelow ATK.DBN.S (linha 1457, Newman)",
+    "∀ s ∈ S, ∀ t, s ≤ t → t ∈ S (linha 1523)"
+   ],
+   "premissa_fechada": "IsClosed ATK.DBN.S por ATK.DBNF.isClosed_S (linha 1522)",
+   "status": "KERNEL_OK_LOCAL_CONDICIONAL"
+  },
+  {
+   "tipo": "equivalente",
+   "linha": 1603,
+   "hipotese": "PontesRH.PonteRodgersTao",
+   "equivalente_a": "0 ≤ ATK.DBN.Lambda (hipótese da linha 1828)",
+   "lema": "ATK.TransporteDBN.rodgersTao_iff",
+   "status": "KERNEL_OK_LOCAL",
+   "efeito": "1603 e 1828 passam a ser a mesma folha"
+  },
+  {
+   "tipo": "equivalente",
+   "linha": 1861,
+   "hipotese": "PontesRH.PontePlattTrudgianLambda (Λ ≤ 1/5)",
+   "equivalente_a": "ATK.DBN.Lambda ≤ 1/20",
+   "lema": "ATK.TransporteDBN.plattTrudgian_iff",
+   "status": "KERNEL_OK_LOCAL"
+  },
+  {
+   "tipo": "igual",
+   "no": "N3 (PontesRH)",
+   "hipotese": "Differentiable ℂ (PontesRH.H t)",
+   "lema": "ATK.TransporteDBN.H_differentiable",
+   "status": "KERNEL_OK_LOCAL"
+  },
+  {
+   "tipo": "igual",
+   "no": "N4 (PontesRH)",
+   "hipotese": "ZerosReais 0 ↔ RiemannHypothesis",
+   "lema": "ATK.TransporteDBN.zerosReais_zero_iff",
+   "status": "KERNEL_OK_LOCAL"
+  },
+  {
+   "tipo": "igual",
+   "no": "N8 (PontesRH)",
+   "hipotese": "IsClosed {t | ZerosReais t}",
+   "lema": "ATK.TransporteDBN.isClosed_zerosReais",
+   "status": "KERNEL_OK_LOCAL"
+  },
+  {
+   "tipo": "equivalente",
+   "no": "N5/N6/N7 (PontesRH)",
+   "hipotese": "monotonia, existência, BddBelow em PontesRH",
+   "equivalente_a": "as mesmas para ATK.DBN.S",
+   "lemas": [
+    "ATK.TransporteDBN.mono_iff",
+    "ATK.TransporteDBN.nonempty_iff",
+    "ATK.TransporteDBN.bddBelow_iff"
+   ],
+   "status": "KERNEL_OK_LOCAL"
+  },
+  {
+   "tipo": "igual",
+   "linha": 1522,
+   "hipotese": "IsClosed DBN.S",
+   "lema": "ATK.DBNF.isClosed_S",
+   "status": "já baixada antes (KERNEL_OK_REMOTE_CONSUMER_EXACT)"
+  },
+  {
+   "tipo": "igual",
+   "linha": 1488,
+   "hipotese": "P02FinalCompression.P01Side",
+   "lema": "MCore.Real.P01FinalCertificate.construction_closes_p01",
+   "status": "já baixada; reencontrada no Lean 4.19 como binder dos consumidores das linhas 700 e 2555, que pedem outra hipótese"
+  },
+  {
+   "tipo": "igual",
+   "linha": 2725,
+   "hipotese": "InNP CanonicalSATBits",
+   "lema": "MCore.Real.PNPMaterialNPClosed.canonical_sat_in_np_material",
+   "status": "já baixada; reencontrada como binder do consumidor da linha 2726 (¬ InP), que segue aberta"
+  },
+  {
+   "tipo": "refutacao_de_rota",
+   "rota": "Newman pelas desigualdades de Turán",
+   "motivo": "identidade de dispersão ψ_t = ψ_Φ − 2t: o sinal de Turán não depende de t",
+   "status": "ARGUMENTO, não kernel",
+   "problema_original_intacto": true
+  },
+  {
+   "tipo": "refutacao_de_rota",
+   "rota": "Newman por polinômios de Jensen de grau fixo",
+   "motivo": "para t → −∞ eles ficam hiperbólicos (termo dominante (1+X/4s)^d)",
+   "status": "ARGUMENTO, não kernel",
+   "problema_original_intacto": true
+  }
+ ]
+}

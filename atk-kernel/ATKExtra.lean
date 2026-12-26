@@ -427,3 +427,4 @@ import ATK.ResidualVarianceDelta
 import ATK.WeightedVarianceHistorical
 import ATK.CompressionAudit
 import ATK.CompressionWitness
+import ATK.TransporteDBN
