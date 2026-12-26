@@ -44,7 +44,11 @@ theorem preserve_real_zeros_of_log_sign (F G : ℂ → ℂ) (a : ℝ)
   · subst a
     simp at hz
     exact hf hz
-  · exact no_nonreal_cancellation a z.im W ha hy hW (by nlinarith [hi])
+  · exact no_nonreal_cancellation a z.im W ha hy hW (by
+      calc
+        a * (-z.im * W) = (1 + (a : ℂ) * (G z / F z)).im := by
+          simp [Complex.add_im, Complex.mul_im, hw]
+        _ = 0 := by rw [hq]; rfl)
 
 end ATK.ZeroClasses.NewmanLogDerivativeWitness
 #print axioms ATK.ZeroClasses.NewmanLogDerivativeWitness.preserve_real_zeros_of_log_sign
