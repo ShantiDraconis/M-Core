@@ -1,3 +1,6 @@
+import Mathlib.Topology.Compactification.OnePoint.Basic
+import Mathlib.Analysis.Complex.Norm
+import Mathlib.Analysis.Normed.Field.Lemmas
 import ATK.ZerosTruncados
 import ATK.ZetaSimetria
 

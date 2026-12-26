@@ -1,5 +1,5 @@
 import ATK.UnifiedPolarity
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 namespace ATK.ClosureLinks
 

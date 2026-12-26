@@ -1,4 +1,10 @@
-import Mathlib
+import Mathlib.Topology.Algebra.MvPolynomial
+import Mathlib.LinearAlgebra.Projectivization.Basic
+import Mathlib.RingTheory.MvPolynomial.Homogeneous
+import Mathlib.Topology.Algebra.Polynomial
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Topology.Category.TopCat.Basic
+import Mathlib.Analysis.Complex.Basic
 
 /-!
 # Hodge, objeto 1: `X(ℂ)` com a topologia clássica via `ℙᴺ(ℂ)`
