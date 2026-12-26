@@ -1,0 +1,64 @@
+{
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "ledger_blob": "5463afc5a01f478388a807143405ed0f022a5c70",
+  "module": "ATK.BSDRankFidelityUnconditional",
+  "blob": "ce037b1d491293672e4dc473ce94ea96877bbc1a",
+  "source_sha256": "c7c1969b4422db62dc83b95f03526c7427474e5a349c689588bc9136d617afc7",
+  "olean_sha256": "0316126258a9a404eee390f6c60b331c8ce722f21a66b423c8ffe2b4a724d37b",
+  "log_sha256": "06de531dc500ebab76d73218982dab02a1cc92a6a3e1aeea4a23a714393eb303",
+  "exit": 0,
+  "audited_theorems": 11,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "original_consumers": [
+    {
+      "i": 651,
+      "source": {
+        "repo": "atk-math-core-public",
+        "path": "imports/M-Core/atk-kernel/ATK/IntegracaoFCBSD.lean",
+        "commit": "48c72c4b0b",
+        "at_tip": true,
+        "versions": 2,
+        "commit_sha": "48c72c4b0b99216f0844e90d0f4a650dd9bbb5f9"
+      },
+      "sha": "67c619a42288b3822b1070daafd3ede4f64fde7f",
+      "display_url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/48c72c4b0b99216f0844e90d0f4a650dd9bbb5f9/imports/M-Core/atk-kernel/ATK/IntegracaoFCBSD.lean",
+      "display_title": "IntegracaoFCBSD.lean"
+    },
+    {
+      "i": 939,
+      "source": {
+        "repo": "atk-math-core-public",
+        "path": "imports/M-Core/atk-kernel/ATK/BSDRefinada.lean",
+        "commit": "48c72c4b0b",
+        "at_tip": true,
+        "versions": 2,
+        "commit_sha": "48c72c4b0b99216f0844e90d0f4a650dd9bbb5f9"
+      },
+      "sha": "2162ee0113c3771057fe70bd78248afd496ed3b3",
+      "display_url": "https://github.com/ShantiDraconis/atk-math-core-public/blob/48c72c4b0b99216f0844e90d0f4a650dd9bbb5f9/imports/M-Core/atk-kernel/ATK/BSDRefinada.lean",
+      "display_title": "BSDRefinada.lean"
+    }
+  ],
+  "row_deltas": [
+    {
+      "row": 939,
+      "classification": "CONSUMER_PREMISE_ELIMINATED",
+      "original": "(hMod : ATK.LigacaoBSD.Modularidade) (hMW : ATK.LigacaoBSD.MordellWeil) : ATK.Conditional.BSD.BSDFull modeloCompleto ↔ ClayBSDCompleto",
+      "new": "ATK.BSDRankFidelityUnconditional.bsdFull_iff_unconditional : ATK.Conditional.BSD.BSDFull modeloCompleto ↔ ClayBSDCompleto",
+      "explanation": "The original fallback rank+1 excludes absence of continuation under rank agreement. The independent Dirichlet convergence proof gives finite order; existing Mordell-Weil producer supplies finite rank. Modularity is not globally inhabited."
+    },
+    {
+      "row": 651,
+      "classification": "CONSUMER_PREMISE_ELIMINATED",
+      "original": "(hMod : Modularidade) (hHW : HasseWeilQ) (hMW : MordellWeilQ) (refinada : CurvaQ → Prop) : ATK.Conditional.BSD.BSDRank (modeloPosto refinada) ↔ Weak ℚ",
+      "new": "ATK.BSDRankFidelityUnconditional.bsdRank_iff_weak_of_hasseWeilQ (hHW : HasseWeilQ) (refinada : CurvaQ → Prop) : ATK.Conditional.BSD.BSDRank (modeloPosto refinada) ↔ Weak ℚ",
+      "explanation": "Eliminates explicit hMod and hMW in the original exact consumer; HasseWeilQ remains an actual premise and is not proved generically."
+    }
+  ],
+  "additional_scope": "Pointwise Hasse-Weil and FC weak BSD proved for exact E32. Universal full gate equivalence with FC Weak and the actual refined formula, not inhabitance. No BSD terminal claim."
+}
