@@ -1,0 +1,305 @@
+{
+  "date": "2026-12-27",
+  "lean": "4.35.0",
+  "mathlib": "56a0058",
+  "base": "46033a6f18b5084e909e10319fb49857eba4f02a",
+  "status": "KERNEL_OK_LOCAL_EXACT_SOURCE_SLICES",
+  "new_audited_declarations": 58,
+  "claims": [
+    "Exact original ordered Wilson action decomposition into time steps on ZMod L × spatial lattice, including temporal diagonal constants and doubled mixed plaquettes; original Boltzmann weight factorizes exactly.",
+    "Actual normalized independent Haar coordinate reindex, exact temporal and spatial link projections.",
+    "Nonnegative one-step quadratic form at β≥0 for genuine SU(N) spatial link tests invariant under all actual gauge transformations, after integration of temporal Haar. Kbar symmetric, measurable, bounded; real L¹ extension by clipping/dominated convergence.",
+    "Tlinear is a continuous real L² operator for actual product Haar; norm bound exp(|β|*stepBound), exact bilinear form, symmetric on real L² and positive for pointwise gauge-invariant representatives."
+  ],
+  "limitations": "Finite lattice only, pointwise invariant representatives; no claim of positivity on arbitrary L², invariant subspace projection, normalized physical contraction, complex L² operator, continuum OS, uniform bounds, or quantum mass gap. Original B4 requires remaining fidelity/normalization audit; no terminal closure or ledger proof debit.",
+  "modules": {
+    "WilsonTransferSlice": {
+      "source_sha256": "0b003c6d3aaa0e18ec094c441ea6a03abb241466da9f4ae81c6d7dc335178e5c",
+      "olean_sha256": "ae33a86fa82e23bf25161261c214ae98c738eedacfee808e5ae81bd7a9053f19",
+      "log_sha256": "09378b23792e97c7b1cf638311441522c7a8e126bc2723c551b45ad6cf330264",
+      "audits": [
+        [
+          "ATK.WilsonTransferSlice.site_shift_time",
+          "depends on axioms: [propext, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferSlice.site_shift_space",
+          "depends on axioms: [propext, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferSlice.spatial_plaquette_exact",
+          "depends on axioms: [propext, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferSlice.temporal_plaquette_exact",
+          "depends on axioms: [propext, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferSlice.mixed_action_one",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferSlice.local_action",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferSlice.wilson_time_slices",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferSlice.wilson_exact_step_sum",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferSlice.step_gauge_reduce",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      ]
+    },
+    "WilsonTransferPositive": {
+      "source_sha256": "454bcb30a23bd26fac807749cdb184995e5e1895ec497fb4d33c05a194078a97",
+      "olean_sha256": "1b71a0faf78bcb98a7b27dcdbe828a201cbbcc29151017e539b4f77d0eb9bf8a",
+      "log_sha256": "76eb4e1547af971ae027bad8347a91c19812d5849ca4b3e3d86bbb9c61ad87a2",
+      "audits": [
+        [
+          "ATK.WilsonTransferPositive.step_identity",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.K_gauge",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.spatialAction_measurable",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.spatialAction_bound",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.identity_form_nonneg",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.gauge_preserves",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.gauge_form_eq",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.gauge_form_nonneg",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.temporal_averaged_form_nonneg",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      ]
+    },
+    "WilsonTransferKernel": {
+      "source_sha256": "1823310ae71f70521011b724bedca32e89780632d44b088e684e9001c750d2ba",
+      "olean_sha256": "977667a852ac87b6a7f7ddd07fbc06c209a603fbbc74e490b0cb8f1c0690580c",
+      "log_sha256": "bb84d385fc593e90246ce7272a457ee73227a69fcbba0d249ceed074e42f4d07",
+      "audits": [
+        [
+          "ATK.WilsonTransferPositive.K_one_symmetric",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.K_reverse",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.eta_inv_preserves",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.Kbar_symmetric",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.Kbar_nonneg",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.K_joint_measurable",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.abs_mixedAction",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.step_bound",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.K_bound",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      ]
+    },
+    "WilsonTransferAveraged": {
+      "source_sha256": "ad369b570509acff7b90c908069b3a70680413006d84cdf63024e397ead4aa20",
+      "olean_sha256": "73375ecf520aaa196d43c5a8ff50b8838220a17354cc128a9239116f1cf93696",
+      "log_sha256": "b93c364c19a3b1991b5d8b7488ae83f7dd64fedff780db92cb7158473cafb9c5",
+      "audits": [
+        [
+          "ATK.WilsonTransferPositive.Kbar_measurable",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.Kbar_bound",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.Kbar_form_nonneg",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.transfer_measurable",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.transfer_bound",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.bounded_transfer_quadratic_nonneg",
+          "depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        ]
+      ]
+    },
+    "WilsonTransferProduct": {
+      "source_sha256": "5efaa1b256782c05f77bc6a783180cc54c4c5bad868f8ceeadd8d662185826a6",
+      "olean_sha256": "7392d70ea4b25df61232a3519131f79df69773ebe6a3621b7a9d2bb1a4f32a5a",
+      "log_sha256": "14cf099c18fb4568f783dd604bb2c3ba6cfe45e6a25b4e1d1fd59f8efd1c152f",
+      "audits": [
+        [
+          "ATK.WilsonTransferProduct.edge",
+          "depends on axioms: [propext, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferProduct.reindex_preserves",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferProduct.reindex_temporal",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferProduct.reindex_spatial",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferProduct.actual_Haar_reindex",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferProduct.actual_Boltzmann_step_product",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      ]
+    },
+    "WilsonTransferL1": {
+      "source_sha256": "f6e55f06e89297cce9dc4cf04e9b8db94bbfb17f90517ddefaed48e2ab86491c",
+      "olean_sha256": "54f46450e7aad8ef6187fefbd948c5619f2030101c71ac668816e67245e467eb",
+      "log_sha256": "212ddabc9f3847f74343576cd0a76510462d4fc1b89fb2ffddf049a20426d994",
+      "audits": [
+        [
+          "ATK.WilsonTransferPositive.clip_bound",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.clip_abs",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.clip_eventually",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.L1_form_nonneg",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      ]
+    },
+    "WilsonTransferHilbert": {
+      "source_sha256": "3d387cc3354c769387ecf4815b00c285e387e41360bb440863da871d04fcbe92",
+      "olean_sha256": "4b29f128b8967ba0365b25a2d4545678343d9d48cd248a7d00fe1754dfc2266f",
+      "log_sha256": "c7b86a6007db0d49368403c2ab358c68f2b397b098ab5d10c2c6f9d7653c8434",
+      "audits": [
+        [
+          "ATK.WilsonTransferPositive.L2_integrable",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.L2_L1_bound",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.Tmem",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.Tlp_ae",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.Tlp_bound",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.generic_slice_integrable",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.kernel_times_integrable",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.transfer_congr",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.Tlp_add",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.Tlp_smul",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.Tlinear",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      ]
+    },
+    "WilsonTransferHilbertForm": {
+      "source_sha256": "9857046b98f14e483e3f85eef00682d08c9a69575a786f386317fe9cc6fb7ae0",
+      "olean_sha256": "2aa62dadb58832109601086fe78cc29e94962de0c310b170b7ad65e97bd026b3",
+      "log_sha256": "a7fd8c2f598ce4fab2c1bd337f73806b597ebc0ae32b61bbf2c2d50765e66de6",
+      "audits": [
+        [
+          "ATK.WilsonTransferPositive.bilinear_integrable",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.Tlinear_form",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.Tlinear_symmetric",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        [
+          "ATK.WilsonTransferPositive.Tlinear_physical_nonneg",
+          "depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      ]
+    }
+  }
+}
