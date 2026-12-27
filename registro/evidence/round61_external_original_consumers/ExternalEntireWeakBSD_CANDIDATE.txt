@@ -1,0 +1,23 @@
+Candidate append-only theorem to replay IN the original openai/math
+lean/OAI/NumberTheory/BSD/WeakBSD.lean at 25d68c071b48.
+Original file blob b721dd449544af9721b6bc31a0a862203723887d.
+Not compiled in the external environment; do not import as a witness.
+The original weakBSD proof uses precisely hL.1, ha and hr below,
+before weakening the entire continuation to meromorphic.
+
+namespace WeierstrassCurve.Affine.Rat
+
+variable (E : Affine ℚ) [E.IsElliptic]
+
+theorem weakBSD_entire_candidate :
+    ∃ L : ℂ → ℂ, Differentiable ℂ L ∧
+      (∀ s : ℂ, 3 / 2 < s.re → L s = E.LSeries s) ∧
+      ∃ a : ℕ, analyticOrderAt L 1 = (a : ℕ∞) ∧
+        Module.rank ℤ E.Point = (a : Cardinal) := by
+  obtain ⟨hex, hrank⟩ := OAI.NumberTheory.BSD.RADCOM.main E inferInstance
+  obtain ⟨L, hL, _⟩ := hex
+  obtain ⟨a, ha, hr⟩ := hrank L hL
+  change Module.rank ℤ E.Point = (a : Cardinal) at hr
+  exact ⟨L, hL.1, OAI.NumberTheory.BSD.lSeries_eq E hL, a, ha, hr⟩
+
+end WeierstrassCurve.Affine.Rat
