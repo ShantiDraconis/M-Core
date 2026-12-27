@@ -434,3 +434,4 @@ import ATK.CalorFaixaOp
 import ATK.CalorFaixa
 import ATK.CalorCosh
 import ATK.N6Montagem
+import ATK.Compressao8D
