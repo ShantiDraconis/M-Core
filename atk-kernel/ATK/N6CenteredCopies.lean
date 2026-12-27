@@ -19,8 +19,11 @@ theorem liftCopies_mem {α : Type*} (m : α → ℕ) (e : α ≃ α)
     (hT : ∀ x, x ∈ T ↔ e x ∈ T) (q : Σ x, Fin (m x)) :
     q ∈ T.sigma (fun x => Finset.univ : (x : α) → Finset (Fin (m x))) ↔
     liftCopies m e hm q ∈ T.sigma (fun x => Finset.univ : (x : α) → Finset (Fin (m x))) := by
-  simp only [Finset.mem_sigma, Finset.mem_univ, and_true, liftCopies_fst]
-  exact hT q.1
+  constructor
+  · intro h
+    exact Finset.mem_sigma.mpr ⟨(hT q.1).mp (Finset.mem_sigma.mp h).1, Finset.mem_univ _⟩
+  · intro h
+    exact Finset.mem_sigma.mpr ⟨(hT q.1).mpr (Finset.mem_sigma.mp h).1, Finset.mem_univ _⟩
 
 /-- Faithful rotation of the open zeta strip to the closed root constraint
 used by N6Montagem. It makes no use of RH. -/
