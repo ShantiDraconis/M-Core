@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-27",
+  "lean": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_pin": "56a0058",
+  "status": "KERNEL_OK_LOCAL",
+  "parent": "9f89a16c7220fd592b11218c4491fd5069d8f48e",
+  "scope": "Repair of refuted T43 common residual-prime route and bare-zeta log derivative. Explicit candidate-level envelope and table for exact structural B01 only, not physical/arithmetic Frey conductor or Beal proof. Historical T7/T11/T45 arithmetic antecedents retained. Completed xi finite logarithmic derivative lower-bound criterion is sufficient for RH, not a proof of the bound.",
+  "historical_sources": {
+    "BealSpecification": "1bd06babd269e9ccfa88c5eefbc0041bbfc88673",
+    "T43": "9537608df04a9903ee6ba62aedb160f303af7344",
+    "T7": "20d0d1fd08118ecfa8daa28268a717ba3fdf73eb",
+    "T11": "425bab540f45c3255690f279353fbd59deeb4695",
+    "T12": "343ef70d8d6ceb2c92ab30819437f7a2bd292b00",
+    "T45": "777ce76b053bd69881e8e1f88c97c1eaa8321ecb",
+    "T49": "1f3839eb2ca529041f09b4a6019c3c3772dfcb24",
+    "T59": "25f5cc9b38295d559aea9d3841386a80a00bb632",
+    "B01": "ae6e532be33f686c30e9fc926931446ed4ea96cb",
+    "RiemannLogDerivative": "088e74a1d7edb6623e98f24a9d63d9fefcf89f62"
+  },
+  "claims": {
+    "T43": "single odd residual prime iff divides gcd; absence iff gcd a power of two for positive exponents; doubled-exponent equivalence",
+    "T59": "mixed reduced signature outside all-four/equal prime has gcd ≤ 2",
+    "B01": "structural N iff N divides radical(abc); exact computable finite list and table proof; no actual Frey level-lowering",
+    "RH": "arbitrary negative threshold at finite-order analytic zero approached from left; genuine entire xi, lower bounded log derivative on right half-plane implies RH"
+  },
+  "modules": {
+    "BealResidualPrimeRepair": {
+      "audits": 7,
+      "theorems": [
+        "ATK.BealResidualPrimeRepair.compatible_iff_gcd",
+        "ATK.BealResidualPrimeRepair.compatible_iff_doubled",
+        "ATK.BealResidualPrimeRepair.allowed_gt_two",
+        "ATK.BealResidualPrimeRepair.exists_allowed_dvd",
+        "ATK.BealResidualPrimeRepair.compress_power",
+        "ATK.BealResidualPrimeRepair.compress_solution",
+        "ATK.BealResidualPrimeRepair.noCoprimeSolutions_iff_reduced"
+      ],
+      "source_sha256": "aec6748e2ae47ec8557931f2ae3d4eb843c041e6708e672988ec9f0d962e7213",
+      "olean_sha256": "661368189194fce2e97207242627f5325dfc3058192c9159bf1e27c3fc0715fd",
+      "published_log_sha256": "0d96d5a0aac1aa1ae1ff433690503e745876c116050b6a4e34eecdd77961c54e",
+      "raw_log_sha256": "8df754496dd70f53818bf5d10a3d766aabd29655617b42c537ba41a1ee9c2bc2"
+    },
+    "BealSpecificationRepair": {
+      "audits": 8,
+      "theorems": [
+        "ATK.BealSpecificationRepair.isPrime_iff_natPrime",
+        "ATK.BealSpecificationRepair.exact_T43_compatibility",
+        "ATK.BealSpecificationRepair.commonPrime_from_ab",
+        "ATK.BealSpecificationRepair.commonPrime_from_ac",
+        "ATK.BealSpecificationRepair.commonPrime_from_bc",
+        "ATK.BealSpecificationRepair.no_commonPrime_iff_pairwise",
+        "ATK.BealSpecificationRepair.exact_Beal_iff_noCoprimeSolutions",
+        "ATK.BealSpecificationRepair.exact_Beal_iff_reduced"
+      ],
+      "source_sha256": "36a4b9c5806cab791ba0d90969d97926cff584ff7e118037cb5b7739e4815a93",
+      "olean_sha256": "87e6fdb5753bcaf29280b3a394166e2a7a6e3de0d09ed62e97f5b9de28d5003b",
+      "published_log_sha256": "17e3ba2de38871e14a5231e8ad85dee7b4f2da75885761f1545e03f6abab0a7f",
+      "raw_log_sha256": "17e3ba2de38871e14a5231e8ad85dee7b4f2da75885761f1545e03f6abab0a7f"
+    },
+    "BealCommonPrimeBoundary": {
+      "audits": 5,
+      "theorems": [
+        "ATK.BealCommonPrimeBoundary.no_odd_prime_dvd_two_pow",
+        "ATK.BealCommonPrimeBoundary.pow_two_of_no_odd_prime",
+        "ATK.BealCommonPrimeBoundary.common_prime_absent_iff_pow_two",
+        "ATK.BealCommonPrimeBoundary.common_reduced_exponent_iff",
+        "ATK.BealCommonPrimeBoundary.common_reduced_solution"
+      ],
+      "source_sha256": "8afa7a9a8bb47757b92a0025e9b7b08af95fc64b38d5cc3949b67fa323c3c7f7",
+      "olean_sha256": "3f79031b75c7974ec9a96a84091720ba3dd709420e1a6c056ba17a8ea49e34d0",
+      "published_log_sha256": "0c618afeb2862f4b6cf0764d2538c17bc35f4e24492cd2a555b38b377744d907",
+      "raw_log_sha256": "db750a3e4ecc38bb0a74732b9db108e521f6a270bf4ff635fae43583ca9f6cdb"
+    },
+    "BealT59ConductorRepair": {
+      "audits": 11,
+      "theorems": [
+        "ATK.BealT59ConductorRepair.reduced_iff_allowed",
+        "ATK.BealT59ConductorRepair.allowed_dvd_allowed_eq",
+        "ATK.BealT59ConductorRepair.T59_exponent_gcd_le_two",
+        "ATK.BealT59ConductorRepair.squarefree_iff",
+        "ATK.BealT59ConductorRepair.envelope_pos",
+        "ATK.BealT59ConductorRepair.envelope_squarefree",
+        "ATK.BealT59ConductorRepair.envelope_dvd_abc",
+        "ATK.BealT59ConductorRepair.envelope_level",
+        "ATK.BealT59ConductorRepair.B01ConductorLevel_prime_support",
+        "ATK.BealT59ConductorRepair.B01ConductorLevel_of_dvd",
+        "ATK.BealT59ConductorRepair.B01ConductorLevel_iff_dvd_envelope"
+      ],
+      "source_sha256": "c78b2b7306a7fa60c0e53a08392eedb56e243e9ce0097bd0fb5a24164d3e2fac",
+      "olean_sha256": "484a148fcf2f779e75991c35656a4c45d61be276074b67d2ee4740954888e69e",
+      "published_log_sha256": "fdf8296d97de88592c9daeba0f3e679d0ad60114cb4abf2aea0c90b4c44e87d0",
+      "raw_log_sha256": "5cb3ce478dc74239e3caad343a43e1047ba2657405e258f442e72850683698e0"
+    },
+    "BealConductorTableRepair": {
+      "audits": 2,
+      "theorems": [
+        "ATK.BealConductorTableRepair.candidateLevels_exact",
+        "ATK.BealConductorTableRepair.structuralLevelTable"
+      ],
+      "source_sha256": "9aff14e5ca6716f8e2ee1cb412d12d7a21faf0d818405b0e4fc6636da5f68f24",
+      "olean_sha256": "aeed21e53b558951a4e2ec3e8546d3d95e5e480bfd51369af6d7af61e1968336",
+      "published_log_sha256": "11bdce7638d45162bb94e3686b165c6a1348dc5a87dbfbf0a43b2320506d4386",
+      "raw_log_sha256": "11bdce7638d45162bb94e3686b165c6a1348dc5a87dbfbf0a43b2320506d4386"
+    },
+    "RiemannLogDerivativeRepair": {
+      "audits": 3,
+      "theorems": [
+        "ATK.RiemannLogDerivativeRepair.logDerivative_near_zero_below",
+        "ATK.RiemannLogDerivativeRepair.xi_analyticOrder_ne_top",
+        "ATK.RiemannLogDerivativeRepair.completed_lower_bound_implies_RH"
+      ],
+      "source_sha256": "f1e01d464fdf8da9b2a423370f9ad423315910f2ded9a08c99519d98661f4ad9",
+      "olean_sha256": "2aa70c6bd1b8e081abeb8e489c650d9c7db783845487d9ab8be8218f20887b02",
+      "published_log_sha256": "053799b94779119efc14fe632a0a5c46af79d624d64356b8502ad18d3fa3e740",
+      "raw_log_sha256": "053799b94779119efc14fe632a0a5c46af79d624d64356b8502ad18d3fa3e740"
+    }
+  },
+  "audit_count": 36
+}
