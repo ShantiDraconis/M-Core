@@ -201,6 +201,26 @@ theorem eigenratio_pair_contraction (β l u λ r : ℝ) {φ ψ : XX → ℝ}
   rw [hEq V, hEq W, ← mul_sub, abs_mul, abs_div, abs_of_pos hλ] at h
   exact h
 
+/-- Attained nonconstant eigenfunction-ratio extrema imply an explicit
+finite spectral ratio bound. Extrema and eigenfunction existence remain
+separate obligations for the original Wilson operator. -/
+theorem eigenratio_gap_attained (β l u λ r : ℝ) {φ ψ : XX → ℝ}
+    (hφ : Integrable φ μ) (hψ : Integrable ψ μ)
+    (hpos : ∀ W, 0 < φ W) (hI : 0 < ∫ W, φ W ∂μ)
+    (hl : ∀ W, l*φ W ≤ ψ W) (hu : ∀ W, ψ W ≤ u*φ W)
+    (hλ : 0 < λ)
+    (hTφ : ∀ W, transfer β φ W = λ * φ W)
+    (hTψ : ∀ W, transfer β ψ W = r * ψ W)
+    (hlu : l < u) (V W : XX)
+    (huatt : ψ V = u * φ V) (hlatt : ψ W = l * φ W) :
+    |r| / λ ≤ 1 - mβ β / Mβ β := by
+  have h := eigenratio_pair_contraction β l u λ r hφ hψ hpos hI
+    hl hu hλ hTφ hTψ V W
+  have hv : ψ V / φ V = u := (div_eq_iff (ne_of_gt (hpos V))).mpr huatt
+  have hw : ψ W / φ W = l := (div_eq_iff (ne_of_gt (hpos W))).mpr hlatt
+  rw [hv, hw, abs_of_pos (sub_pos.mpr hlu)] at h
+  exact (mul_le_mul_right₀ (sub_pos.mpr hlu)).mp h
+
 /-- Positive symmetric two-state Markov operator. Same elementary arithmetic
 as the genuine transfer's conditional spectral contraction, but only a
 counterexample to uniformity from positivity/symmetry alone. -/
@@ -236,6 +256,7 @@ theorem arbitrarily_small_twoState_gap (δ : ℝ) (hδ : 0 < δ) :
 #print axioms normalized_transfer_interval
 #print axioms normalized_transfer_pair_contraction
 #print axioms eigenratio_pair_contraction
+#print axioms eigenratio_gap_attained
 #print axioms twoState_constant
 #print axioms twoState_odd
 #print axioms arbitrarily_small_twoState_gap
