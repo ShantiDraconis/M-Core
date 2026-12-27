@@ -1,4 +1,5 @@
 import ATK.N6CenteredProduct
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 open Polynomial Complex Filter Topology
 open scoped BigOperators
@@ -64,7 +65,7 @@ theorem reflected_reciprocal_summable (ρ : ι → ℂ) (e : ι ≃ ι)
     (h : Summable (fun i => ‖ρ i‖⁻¹ ^ 2)) :
     Summable (fun i => (ρ i * ρ (e i))⁻¹) := by
   have he : Summable (fun i => ‖ρ (e i)‖⁻¹ ^ 2) := h.comp_injective e.injective
-  apply Summable.of_norm_bounded _ ((h.add he).div_const 2)
+  apply Summable.of_norm_bounded ((h.add he).div_const 2)
   intro i
   rw [norm_inv, norm_mul, mul_inv_rev]
   nlinarith [sq_nonneg (‖ρ i‖⁻¹ - ‖ρ (e i)‖⁻¹)]
@@ -104,9 +105,11 @@ theorem even_exponential_coefficient_zero (F Q : ℂ → ℂ) (b : ℂ)
     have he := mul_left_cancel₀ hq h.symm
     simpa only [mul_neg, neg_mul] using he
   have hp : HasDerivAt (fun z : ℂ => cexp (b*z)) b 0 := by
-    convert (Complex.hasDerivAt_exp (b*0)).comp 0 ((hasDerivAt_id (0 : ℂ)).const_mul b) using 1 <;> simp
+    have := ((hasDerivAt_id (0 : ℂ)).const_mul b).cexp
+    simpa using this
   have hn : HasDerivAt (fun z : ℂ => cexp ((-b)*z)) (-b) 0 := by
-    convert (Complex.hasDerivAt_exp ((-b)*0)).comp 0 ((hasDerivAt_id (0 : ℂ)).const_mul (-b)) using 1 <;> simp
+    have := ((hasDerivAt_id (0 : ℂ)).const_mul (-b)).cexp
+    simpa using this
   have hb : b = -b := (hp.congr_of_eventuallyEq heq.symm).unique hn
   linear_combination hb / 2
 
