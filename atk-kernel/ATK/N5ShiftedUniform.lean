@@ -13,7 +13,7 @@ theorem transform_integrable {w : ℝ → ℝ} (hw : ContinuousOn w (Ici 0))
     (z : ℂ) (hz : ‖z‖ ≤ R) :
     Integrable (fun u : ℝ => (w u:ℂ)*Complex.cos (z*(u:ℂ))) (volume.restrict (Ioi 0)) := by
   have hK : IntegrableOn (fun u : ℝ => K*Real.exp (-u)) (Ioi 0) := by
-    simpa only [neg_mul, one_mul] using (exp_neg_integrableOn_Ioi 0 one_pos).const_mul K
+    simpa only [IntegrableOn, neg_mul, one_mul] using (exp_neg_integrableOn_Ioi 0 one_pos).const_mul K
   refine Integrable.mono' hK ?_ ?_
   · apply ContinuousOn.aestronglyMeasurable _ measurableSet_Ioi
     exact (Complex.continuous_ofReal.comp_continuousOn (hw.mono Ioi_subset_Ici_self)).mul
@@ -50,7 +50,7 @@ theorem shifted_uniform (Phi : ℝ → ℝ) (hcont : ContinuousOn Phi (Ici 0))
   have hD (n : ℕ) : IntegrableOn
       (fun u : ℝ => |V Phi s d n u-W Phi (s+d) u| * Real.exp (R*u)) (Ioi 0) := by
     have hK : IntegrableOn (fun u : ℝ => 2*K*Real.exp (-u)) (Ioi 0) := by
-      simpa only [neg_mul, one_mul] using (exp_neg_integrableOn_Ioi 0 one_pos).const_mul (2*K)
+      simpa only [IntegrableOn, neg_mul, one_mul] using (exp_neg_integrableOn_Ioi 0 one_pos).const_mul (2*K)
     refine Integrable.mono' hK ?_ ?_
     · apply ContinuousOn.aestronglyMeasurable _ measurableSet_Ioi
       exact ((((hCV n).sub (hCW (s+d))).abs).mono Ioi_subset_Ici_self).mul

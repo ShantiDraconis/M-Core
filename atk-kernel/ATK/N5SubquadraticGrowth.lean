@@ -1,4 +1,6 @@
-import Mathlib
+import ATK.CalorCosh
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 open Real Complex MeasureTheory Set Filter Topology
 namespace ATK.N5SubquadraticGrowth

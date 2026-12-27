@@ -29,7 +29,7 @@ theorem cosh_pow_le {d : ℝ} (hd : 0 ≤ d) (n : ℕ) (u : ℝ) :
 
 theorem tendsto_cosh_pow {d : ℝ} (hd : 0 ≤ d) (u : ℝ) :
     Tendsto (fun n : ℕ => Real.cosh (Real.sqrt (2*d/n)*u)^n) atTop (𝓝 (Real.exp (d*u^2))) := by
-  have hlow := tendsto_one_plus_div_pow_exp (d*u^2)
+  have hlow := Real.tendsto_one_add_div_pow_exp (d*u^2)
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlow tendsto_const_nhds ?_ ?_
   · filter_upwards [eventually_gt_atTop 0] with n hn
     have hn' : (0:ℝ) < n := by exact_mod_cast hn
@@ -74,7 +74,7 @@ theorem weighted_L1_limit (Phi : ℝ → ℝ) (hcont : ContinuousOn Phi (Ici 0))
       |V Phi s d n u-W Phi (s+d) u| * Real.exp (R*u)) atTop (𝓝 0) := by
   let K := 160 * Real.exp ((s+d)^2+2/3*R*Real.sqrt R)
   have hK : IntegrableOn (fun u : ℝ => (2*K)*Real.exp (-u)) (Ioi 0) := by
-    simpa only [neg_mul, one_mul] using (exp_neg_integrableOn_Ioi 0 one_pos).const_mul (2*K)
+    simpa only [IntegrableOn, neg_mul, one_mul] using (exp_neg_integrableOn_Ioi 0 one_pos).const_mul (2*K)
   have hCW (t : ℝ) : ContinuousOn (W Phi t) (Ici 0) :=
     (by fun_prop : Continuous fun u : ℝ => Real.exp (t*u^2)).continuousOn.mul hcont
   have hCV (n : ℕ) : ContinuousOn (V Phi s d n) (Ici 0) :=

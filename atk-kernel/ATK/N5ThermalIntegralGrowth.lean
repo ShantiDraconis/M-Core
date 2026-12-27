@@ -29,7 +29,7 @@ theorem integral_growth (Phi : ℝ → ℝ)
       160 * Real.exp (t^2+2/3*‖z‖*Real.sqrt ‖z‖) := by
   let K : ℝ := 160 * Real.exp (t^2+2/3*‖z‖*Real.sqrt ‖z‖)
   have hi : IntegrableOn (fun u : ℝ => K * Real.exp (-u)) (Ioi 0) := by
-    simpa only [neg_mul, one_mul] using (exp_neg_integrableOn_Ioi 0 one_pos).const_mul K
+    simpa only [IntegrableOn, neg_mul, one_mul] using (exp_neg_integrableOn_Ioi 0 one_pos).const_mul K
   have hbound : ∀ᵐ u ∂volume.restrict (Ioi (0 : ℝ)),
       ‖((Real.exp (t*u^2)*Phi u : ℝ) : ℂ)*Complex.cos (z*(u:ℂ))‖ ≤
         K * Real.exp (-u) := by
