@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-27",
+  "previous": "96dfb1c40ffa2f979b2c1524da53c5ab561dc91b",
+  "lean": "4.35.0",
+  "mathlib": "56a0058",
+  "status": "KERNEL_OK_CONDITIONAL_DOWNSTREAM_REPAIRED_CONSUMER",
+  "module": "ATK.PerelmanNSWeightedGain",
+  "source_sha256": "767ca7f724f42cc40cc4393c0a9b5d107ca68063b8fea8fddfd8c6d909c77e71",
+  "olean_sha256": "69d50c5319c9088b608ce030e54337c46b992fcdc2b918797c2085c0df661299",
+  "local_log_sha256": "f3d474c04c7b975adef8c95d6ca47c1f77c7fd178acdf95cc9426fa540daf287",
+  "audit": [
+    "'ATK.PerelmanNSWeightedGain.no_scale_invariant_energy_gain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ATK.PerelmanNSWeightedGain.beta_required' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ATK.PerelmanNSWeightedGain.weighted_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ATK.PerelmanNSWeightedGain.lossConstant_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ATK.PerelmanNSWeightedGain.classical_weight_squared' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ATK.PerelmanNSWeightedGain.depletion_of_weighted_gain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ATK.PerelmanNSWeightedGain.differential_of_weighted_gain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ATK.PerelmanNSWeightedGain.integrable_a_of_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ATK.PerelmanNSWeightedGain.integral_a_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ATK.PerelmanNSWeightedGain.gronwall_of_signed_depletion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ATK.PerelmanNSWeightedGain.uniform_bound_of_weighted_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ATK.PerelmanNSWeightedGain.minimalGain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ATK.PerelmanNSWeightedGain.minimalGain_weight_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ATK.PerelmanNSWeightedGain.gain_zero_branch' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "result": {
+    "scale_obstruction": "α+3β=3 and α+2β≤2 imply β≥1, cannot use Young with β<1; scalar homogeneity only, not refutation of NS",
+    "weighted_gain": "|S|≤G y^(1/2) z^(3/4); a=27/(32ν³) G⁴ y; at ν=1/100 K=843750",
+    "invariant": "λ=q⁴, G→qG, y→q⁴y, dt→q^(-8)dt",
+    "minimal_gain": "positive y,z: Gmin=|S|/(y^(1/2) z^(3/4)); Gmin⁴ y=S⁴/(y z³); zero denominator requires zero stretching",
+    "gronwall": "on smooth interval with continuous a and actual derivative, ∫₀ᵀ G⁴y≤M gives y(t)≤y(0) exp(2 K M)",
+    "classical_only": "G proportional to y^(1/4) gives y² weighted integrand, basic energy insufficient"
+  },
+  "open": [
+    "Prove uniform weighted integral budget from actual Navier–Stokes before potential singularity; no general proof asserted.",
+    "PDE fidelity and original full historical consumer replay unresolved. Repaired slice from previous PR commit only."
+  ],
+  "ledger_delta": 0,
+  "main_merge": false
+}
