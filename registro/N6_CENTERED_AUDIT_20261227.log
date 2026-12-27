@@ -1,0 +1,73 @@
+'ATK.N6CenteredProduct.genusOne_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.centered_assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.liftCopies' depends on axioms: [propext, Quot.sound]
+'ATK.N6CenteredProduct.liftCopies_fst' depends on axioms: [propext, Quot.sound]
+'ATK.N6CenteredProduct.liftCopies_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.critical_strip_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.centered_torcao' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.multiplier_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.compact_even_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.cprod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.cprod_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.cprod_eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.cprod_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.cprod_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.cprod_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.realPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.coeff_realPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.realPolynomial_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.approximant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.approximant_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.approximant_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.cprod_eval_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.approximant_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.genusOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.normalized_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.normalized_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.reflected_reciprocal_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.reflected_reciprocal_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.reflected_reciprocal_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.even_exponential_coefficient_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.N6CenteredProduct.transport_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ATK.N6CenteredProduct.centered_assembly : ∀ {ι : Type u_1} (ρ : ι → ℂ) (c d A B : ℂ),
+  d ≠ 0 →
+    ∀ (S : ℕ → Finset ι),
+      Filter.Tendsto S Filter.atTop Filter.atTop →
+        ∀ (e f : ι ≃ ι),
+          (∀ (n : ℕ) (i : ι), i ∈ S n ↔ e i ∈ S n) →
+            (∀ (n : ℕ) (i : ι), i ∈ S n ↔ f i ∈ S n) →
+              (∀ (i : ι), ρ (e i) = 2 * c - ρ i) →
+                (∀ (i : ι), (ρ (f i) - c) / d = (starRingEnd ℂ) ((ρ i - c) / d)) →
+                  (∀ (i : ι), ρ i ≠ 0) →
+                    (∀ (i : ι), ρ i ≠ c) →
+                      (Summable fun i => ‖ρ i‖⁻¹ ^ 2) →
+                        ∀ (P : ℕ → C(ℂ, ℂ)) (F : C(ℂ, ℂ)),
+                          Filter.Tendsto P Filter.atTop (nhds F) →
+                            (∀ (n : ℕ) (z : ℂ),
+                                (P n) z =
+                                  Complex.exp (A + B * (c + d * z)) *
+                                    ∏ i ∈ S n, ATK.N6CenteredProduct.genusOne ((c + d * z) / ρ i)) →
+                              F 0 ≠ 0 →
+                                (∀ (z : ℂ), F (-z) = F z) →
+                                  ∀ (R : ℝ),
+                                    (∀ (i : ι), ((ρ i - c) / d).im ^ 2 ≤ R) →
+                                      ∃ p,
+                                        (∀ (n : ℕ), p n ≠ 0) ∧
+                                          (∀ (n : ℕ),
+                                              ∀ z ∈ (Polynomial.map (algebraMap ℝ ℂ) (p n)).roots, z.im ^ 2 ≤ R) ∧
+                                            ∀ (K : Set ℂ),
+                                              IsCompact K →
+                                                TendstoUniformlyOn
+                                                  (fun n z => Polynomial.eval z (Polynomial.map (algebraMap ℝ ℂ) (p n)))
+                                                  (fun z => (F 0)⁻¹ * F z) Filter.atTop K
+@ATK.N6CenteredProduct.transport_canonical : ∀ {ι : Type u_1} (P : ι → C(ℂ, ℂ)) (F : C(ℂ, ℂ)) (l : Filter ι),
+  (∀ (R : ℝ), 0 < R → TendstoUniformlyOn (fun n z => (P n) z) (⇑F) l (Metric.closedBall 0 R)) →
+    ∀ (S : ℕ → ι),
+      Filter.Tendsto S Filter.atTop l →
+        ∀ (c d A B : ℂ),
+          Filter.Tendsto
+            (fun n =>
+              { toFun := fun z => Complex.exp (A + B * (c + d * z)) * (P (S n)) (c + d * z), continuous_toFun := ⋯ })
+            Filter.atTop
+            (nhds { toFun := fun z => Complex.exp (A + B * (c + d * z)) * F (c + d * z), continuous_toFun := ⋯ })
