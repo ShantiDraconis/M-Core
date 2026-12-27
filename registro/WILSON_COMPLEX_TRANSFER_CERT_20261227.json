@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-27",
+  "lean": "4.35.0",
+  "mathlib": "56a0058",
+  "base_commit": "30b6b4355e5d751d91cb54402c1d520c1cbb58f9",
+  "scope": "Genuine finite Wilson transfer kernel on complex L² of spatial SU(n) product Haar; bi-gauge invariance, positivity for all L², symmetry and positive-scalar contraction; historical typed B4 replay for every positive spatial period and nonnegative β. B1/B2/B3/B4 combined at even finite fibers. No continuum, uniform regulator control, physical ground-state eigenvalue normalization, or mass gap proved.",
+  "original_source": {
+    "repo": "ShantiDraconis/m-core-yang-mills",
+    "commit": "2f315c1494cbe59af6335701e75747d11981a486",
+    "blob": "351b52e6ab09ed0e2e387c4903ae8788ce2d0371",
+    "adaptation": "PositiveTransferData exact fields; explicit scalar argument inner ℂ in Lean 4.35. RegulatedConstruction source slice from prior PR; genuine actual lattice family."
+  },
+  "audit_count": 50,
+  "modules": [
+    {
+      "name": "WilsonTransferGauge",
+      "source": "atk-kernel/ATK/WilsonTransferGauge.lean",
+      "log": "registro/evidence/wilson_complex_20261227/WilsonTransferGauge.log",
+      "source_sha256": "a1404fea425829b8a0358e4570d6b3009233e0c4643d05a51fdf1aa31f0a11a6",
+      "olean_sha256": "e7933cb0d331f4b78cdfbfa219d3ad380b676e3d16c7aa62211c36b0817bf3c8",
+      "original_log_sha256": "2078ea4838b3d61b2dab55be96414f0036a9b6d450508d6fc4cf181ab80d83cb",
+      "audit_count": 6,
+      "audits": [
+        "'ATK.WilsonTransferPositive.acaoP_comp' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.eta_right_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.K_right_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.Kbar_right_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.Kbar_left_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.transfer_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "WilsonGaugeMean",
+      "source": "atk-kernel/ATK/WilsonGaugeMean.lean",
+      "log": "registro/evidence/wilson_complex_20261227/WilsonGaugeMean.log",
+      "source_sha256": "64e822d57242a5839a28cd414882e029a21fbd8a1f6fc2b77dc4d251bb92a8a7",
+      "olean_sha256": "31e3bb7d9fe32cbfcaf1cdbfb84768790eacd2c525b773f402fc9cfe2ab4fc35",
+      "original_log_sha256": "3c28785d54a0994c2b70657a67c3c926f9e1e4f70f4818677017a6c98bcd988e",
+      "audit_count": 9,
+      "audits": [
+        "'ATK.WilsonTransferPositive.action_pull_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.action_mean_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.action_mean_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.action_joint_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.gaugeMean_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.gaugeMean_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.gaugeMean_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.transfer_mean_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.transfer_quadratic_mean_eq' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "WilsonTransferAllPositive",
+      "source": "atk-kernel/ATK/WilsonTransferAllPositive.lean",
+      "log": "registro/evidence/wilson_complex_20261227/WilsonTransferAllPositive.log",
+      "source_sha256": "1c1d2f18ee1e382c0441b0fa15ea48d0386438876a36257151ceb3219170e9eb",
+      "olean_sha256": "dc50386cba5f5861e9e31df8ffcb05fda9c4d9f443de041b81f5ec4e59211bf7",
+      "original_log_sha256": "e37c9894dad97d6021e0551ed10f528b01b65aead0db4b53e06e975db91736e7",
+      "audit_count": 6,
+      "audits": [
+        "'ATK.WilsonTransferPositive.L1_form_eq_iterated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.L1_form_nonneg_all' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.Tlinear_nonneg_all' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.Tcontract_positive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.Tcontract_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.Tcontract_contractive' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "WilsonTransferComplex",
+      "source": "atk-kernel/ATK/WilsonTransferComplex.lean",
+      "log": "registro/evidence/wilson_complex_20261227/WilsonTransferComplex.log",
+      "source_sha256": "0bd417c26f77a64dec79559211e06c1ffd76554543122ce01093d8d8f4c975a8",
+      "olean_sha256": "9621f5ae1bad070bbf360eb1cd24176907098e6da92db08bc0c7cacbd439b329",
+      "original_log_sha256": "40342e9f41e40cbb63e0389e3bb1c88f5f63d18cf3217923af9b8a2a157bb12f",
+      "audit_count": 13,
+      "audits": [
+        "'ATK.WilsonTransferPositive.C2_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.C2_L1_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.Ctransfer_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.Ctransfer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.CTmem' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.CTlp_ae' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.CTlp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.generic_slice_Cintegrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.Ckernel_times_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.Ctransfer_congr' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.CTlp_add' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.CTlp_smul' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.CTlinear' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "WilsonTransferComplexForm",
+      "source": "atk-kernel/ATK/WilsonTransferComplexForm.lean",
+      "log": "registro/evidence/wilson_complex_20261227/WilsonTransferComplexForm.log",
+      "source_sha256": "5c12abc0934d4ea063dff1887df9791b528aabf86229d0d234baf125bfeb2dc5",
+      "olean_sha256": "3937754d6476eb15c4da591bc1c07d6cd2d1cf5b2f7123cc6e7d74452085b578",
+      "original_log_sha256": "d74000308dcc66a2a86170764a12d883f89224be3f9ad75fa1fcd832eadf27b8",
+      "audit_count": 7,
+      "audits": [
+        "'ATK.WilsonTransferPositive.Cbilinear_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.CTlinear_form' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.CTlinear_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.CTlinear_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.CTcontract_positive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.CTcontract_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.CTcontract_contractive' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "A1WilsonTransferReplay",
+      "source": "atk-kernel/ATK/A1WilsonTransferReplay.lean",
+      "log": "registro/evidence/wilson_complex_20261227/A1WilsonTransferReplay.log",
+      "source_sha256": "9bd144cd7b96d68b2c35f2b7955e34928d1fbb1f4db02a52003de7eeab1960a9",
+      "olean_sha256": "4e5f300b1cc43c06abff105d2bc514b787f5c373158034d4cbaae8a5dbf3f315",
+      "original_log_sha256": "7055cc40fea609fa7a7a1a3737cebb55fddde9ab138ee69cc7b008369a229935",
+      "audit_count": 5,
+      "audits": [
+        "'ATK.A1WilsonTransferReplay.finiteTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.A1WilsonTransferReplay.transfer_field' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.A1WilsonTransferReplay.B4_data' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.A1WilsonTransferReplay.B4_original_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.A1WilsonTransferReplay.B1_B2_B3_B4_even_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "WilsonTransferStrictPositive",
+      "source": "atk-kernel/ATK/WilsonTransferStrictPositive.lean",
+      "log": "registro/evidence/wilson_complex_20261227/WilsonTransferStrictPositive.log",
+      "source_sha256": "d351b9660eb34bdcc25013f0f4b897b6e7e36f9e5395b7730603c933779c406d",
+      "olean_sha256": "78a5c26e7981e49f96fc644518dab02b8f117815b2ba35f9379b304f7f8fd914",
+      "original_log_sha256": "ab977af93eeade11e31dd1da7513d4c8264563b86d8bc17a9c06b13161f43af4",
+      "audit_count": 4,
+      "audits": [
+        "'ATK.WilsonTransferPositive.K_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.Kbar_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.Kbar_strictly_positive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.transfer_one_lower' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  ],
+  "forbidden_axioms": [],
+  "exit_code": 0
+}
