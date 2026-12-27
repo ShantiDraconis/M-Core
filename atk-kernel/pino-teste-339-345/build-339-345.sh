@@ -12,7 +12,7 @@ test -f "$root/cache-ready" && test -d "$root/lake" || { echo CACHE_AUSENTE; exi
 exec 9>"$root/lock"
 flock -n 9 || { echo LOCK_OCUPADO; exit 33; }
 if test -L .lake; then :; elif test -e .lake; then mv .lake ".lake.image.$$"; ln -s "$root/lake" .lake; else ln -s "$root/lake" .lake; fi
-out="$root/teste-339-345"
+out="$root/teste-339-345-r2"
 mkdir -p "$out"
 lean --version
 mods=$(sed 's/\r//' /src/atk-kernel/pino-teste-339-345/novos_339_345.txt | tr '\n' ' ')
@@ -20,8 +20,9 @@ echo BUILD_INICIO $(date -u +%FT%TZ)
 timeout 2700 lake build ATKExtra $mods > "$out/build.log" 2>&1
 rc=$?
 echo BUILD_RC $rc $(date -u +%FT%TZ)
-grep -E "^error|error:" "$out/build.log" | head -40
-tail -3 "$out/build.log"
+grep -E "error:" "$out/build.log" | head -80
+grep -E "^- ATK" "$out/build.log" | head -60
+tail -2 "$out/build.log"
 if grep -qE "declaration uses .sorry." "$out/build.log"; then echo SORRY_ENCONTRADO; grep -E "declaration uses .sorry." "$out/build.log" | head -20; fi
 lake env lean /src/atk-kernel/pino-teste-339-345/Axiomas339_345.lean 2>&1 | tee "$out/axiomas.log"
 echo AXIOMAS_FORA_DO_PADRAO $(grep "depends on axioms" "$out/axiomas.log" | grep -cvE "\[propext, Classical.choice, Quot.sound\]|\[propext, Quot.sound\]|\[propext\]|\[Classical.choice, Quot.sound\]|\[propext, Classical.choice\]")
