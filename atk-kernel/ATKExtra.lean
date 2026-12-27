@@ -111,6 +111,7 @@ import ATK.FinalRootSystemTerminal
 import ATK.FinalRootSystemWitness
 import ATK.FltRegular.NumberTheory.CyclotomicRing
 import ATK.FltRegular.NumberTheory.SystemOfUnits
+import ATK.FechamentoDual
 import ATK.FrontierComposition
 import ATK.GeneratingLaws.Audit
 import ATK.GeneratingLaws.Composition
