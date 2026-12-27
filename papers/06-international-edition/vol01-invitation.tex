@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage{edition}
+\setvolume{01}{Institutional invitation}
+\begin{document}
+\maketitle
+\statusstatement
+
+\section{Purpose of the dossier}
+This dossier invites mathematicians, formal-verification researchers, research institutes and
+AI research teams to examine, reproduce and challenge the M-Core programme. M-Core is a Lean~4
+and Mathlib development, maintained in the public repository \texttt{ShantiDraconis/M-Core},
+that organises work on seven open problems --- the Riemann hypothesis, P versus NP,
+Navier--Stokes regularity, Yang--Mills existence and mass gap, the Birch and Swinnerton-Dyer
+conjecture, the Hodge conjecture and the Beal conjecture --- as a finite, explicit list of proof
+obligations whose state is decided only by the Lean kernel.
+
+The invitation is to \emph{verification and collaboration}, not to endorsement. Every
+quantitative statement below can be checked against a named file at commit \texttt{\pin}.
+
+\section{What exists today}
+\begin{kernelbox}
+\begin{itemize}[leftmargin=1.2em]
+\item \nleanfiles{} Lean files in the repository, of which \nkernelfiles{} in the main kernel
+  library \F{atk-kernel/ATK}; Lean~\leanver{} with Mathlib pinned at \texttt{\mathlibrev}.
+\item A whole-library axiom audit (\F{atk-kernel/audits/auditoria_axiomas.tsv}, audited commit
+  \texttt{\auditcommit}): \auditthms{} theorems, every one with only the standard axioms
+  \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}; \auditfiles{} source files sealed by
+  SHA-256 in \F{atk-kernel/audits/provenance.json}.
+\item The closure criterion \lean{FINAL\_ROOT}, the obligation registry and the route registry
+  of \frlinks{} links (\F{atk-kernel/FINAL_ROOT/FINAL_ROOT.json}), with \frVerified{} links
+  \st{VERIFIED}, \frClosedMath{} \sx{CLOSED_MATH}, \frRefuted{} \st{REFUTED} and the rest open.
+\item Eleven expository PDFs (three papers, a book and seven solution articles, \npages{} pages).
+  Volume~06 maps their \nunits{} statements and citations to \ndecls{} Lean declarations: today
+  \uVerified{} units are \st{VERIFIED} and \uClosedMath{} are \sx{CLOSED_MATH}.
+\end{itemize}
+\end{kernelbox}
+
+\begin{kernelbox}[: what is \emph{not} established]
+\begin{itemize}[leftmargin=1.2em]
+\item The classical closure of the seven targets is \classical. No open problem is proved or refuted.
+\item Of the \nobl{} registered obligations, \obOpenMath{} are \sx{OPEN_MATH}, \obProofRequired{}
+  \sx{PROOF_REQUIRED} and \obParameterUnresolved{} \sx{PARAMETER_UNRESOLVED} (Volume~05).
+\item The cross-problem coupling layer contains \ncrossroutes{} formalised conditional routes between different problems.
+\end{itemize}
+\end{kernelbox}
+
+\section{The ten volumes}
+\begin{center}\small
+\begin{tabular}{@{}rlp{0.58\linewidth}@{}}\toprule
+Vol. & Title & Content \\\midrule
+01 & Institutional invitation & this text \\
+02 & Mathematical foundations & \lean{FINAL\_ROOT}, the eight states, transfer of proofs and refutations \\
+03 & Operators and number classes & evidence vectors, wheels and $0/0$, exact points, friction \\
+04 & Multidimensional geometry & the eight-axis product state, closure and compression operators \\
+05 & Seven mathematical problems & per-problem target, accepted links, open steps and refutations \\
+06 & Evidence and reproducibility & audit records, statement map, divergences, rebuild instructions \\
+07 & Human--AI collaboration & agents, kernel as the only judge, registries of decisions and failures \\
+08 & International research school & proposed curriculum and format \\
+09 & Earth--Ocean--Moon & engineering research programme (plan) \\
+10 & Funding and development & staged budget logic and observed compute costs \\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{What we ask of readers}
+\begin{applicationbox}
+\begin{enumerate}[leftmargin=1.4em]
+\item \textbf{Independent rebuild.} Rebuild the kernel library at the pinned toolchain and compare
+  \lean{\#print axioms} with the published audit (Volume~06, Section~3).
+\item \textbf{Review of fidelity.} Check that each Lean target states the official problem
+  (Volume~05 lists the target declaration of each problem).
+\item \textbf{Counterexamples and corrections.} Report any declaration whose state in this dossier
+  is wrong, citing commit and declaration, through the repository's issue tracker.
+\item \textbf{Collaboration.} Joint work on the open steps listed in Volume~05, on the research
+  proposals of Volumes~03--04, and on the plans of Volumes~08--10.
+\end{enumerate}
+No partnership, affiliation or endorsement is implied by this invitation or by any name cited
+in it. A first contact should start from the executive presentation; this dossier is the
+material for scientific examination.
+\end{applicationbox}
+
+\section{Author}
+\editionauthor{} directs the Shanti Draconis research programme and maintains the M-Core
+repository. The formal developments are written with the help of AI systems under the rule
+described in Volume~07: a model's output counts only after the Lean kernel accepts it.
+\end{document}

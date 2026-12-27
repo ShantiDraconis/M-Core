@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage{edition}
+\setvolume{10}{Funding and development}
+\begin{document}
+\maketitle
+\statusstatement
+
+\begin{applicationbox}[: status of this volume]
+A development plan. No funding has been granted or promised, no partner has committed, and the
+only monetary figures given are costs already observed and recorded in the repository or prices
+already written in its release documents.
+\end{applicationbox}
+
+\section{Principle: pay for verification, release by gates}
+Funding is requested for work whose result can be checked mechanically. Each stage ends at a
+gate that an outside reviewer can run without trusting the author.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.05\linewidth}p{0.3\linewidth}p{0.3\linewidth}p{0.27\linewidth}@{}}\toprule
+Stage & Work & Deliverable & Gate\\\midrule
+1 & Close the verification gap of this dossier & axiom prints for the \uVerificationRequired{} \sx{VERIFICATION_REQUIRED} units & audit file with standard axioms and matching hashes\\
+2 & Fidelity review of the seven targets & written review per target by a specialist & review committed; targets unchanged or corrected by PR\\
+3 & Open links of Volume~05 & kernel terms or refutations & route registry moves only on audit\\
+4 & Research proposals of Volumes~03--04 & definitions and theorems in Lean & standard-axiom audit\\
+5 & Research school (Volume~08) & cohorts and capstone PRs & audited capstones\\
+6 & Earth--Ocean--Moon (Volume~09) & requirements, baselines, subsystem tests & independent engineering review\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Observed costs}
+\begin{kernelbox}[: figures recorded in the repository]
+\begin{itemize}[leftmargin=1.2em]
+\item The isolated axiom audit \texttt{\auditcostrun} (22 December 2026; 204 theorems over a
+  closure of 117 modules, Lean~\leanver, Mathlib from cache) cost US\$\auditcost{} at list
+  price, including a first attempt restarted after a memory limit
+  (\F{registro/AUDITORIA_AXIOMAS.json}).
+\item Audits and gate builds run on rented cloud machines; a rebuild of only the changed
+  modules is the norm, so the marginal cost of keeping the registry current is small compared
+  with human review time.
+\end{itemize}
+\end{kernelbox}
+The dominant costs of the programme are therefore people --- specialist reviewers, Lean
+engineers, supervisors --- and, for Volume~09, engineering demonstrators. Amounts for those
+lines would be set with each partner and are not estimated here.
+
+\section{Own revenue}
+\begin{applicationbox}
+\F{PRODUCT_RELEASE.md} describes \emph{M-Core Research OS} as a proof-engineering product, with
+target prices of US\$99 (personal/research) and US\$199 (commercial), released only when its
+twelve gates are met, including a claim audit and an explicit disclosure of every open
+frontier (\F{docs/COMMERCIAL_CLAIM_POLICY.md}). No release has been made under those gates at
+the snapshot of this dossier.
+\end{applicationbox}
+
+\section{Governance}
+\begin{applicationbox}
+\begin{itemize}[leftmargin=1.2em]
+\item Mathematical states change only by kernel audit; no funder, partner or author can buy
+  or grant a state.
+\item The registries of decisions, failures and hand-offs (Volume~07) are public with the code.
+\item Personal data, credentials and identity signatures stay out of public material.
+\item Publication of any result goes through a reproducible package with a manifest of hashes
+  (Volume~06).
+\end{itemize}
+\end{applicationbox}
+\end{document}

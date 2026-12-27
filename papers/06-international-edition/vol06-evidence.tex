@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage{edition}
+\setvolume{06}{Evidence and reproducibility}
+\begin{document}
+\maketitle
+\statusstatement
+
+\section{Where the evidence lives}
+\begin{kernelbox}
+\begin{itemize}[leftmargin=1.2em]
+\item \F{atk-kernel/audits/auditoria_axiomas.tsv}: one line per theorem with the axioms printed
+  by the kernel over the build of the whole library (audited commit \texttt{\auditcommit},
+  Lean~\leanver, Mathlib \texttt{\mathlibrev}): \auditthms{} theorems, 0 outside the standard set,
+  0 declared axioms under \lean{ATK}.
+\item \F{atk-kernel/audits/provenance.json}: SHA-256 of each of the \auditfiles{} sealed source files.
+\item \F{registro/KERNEL_DELTA.json}: the gate's batches, module by module, with per-theorem axioms
+  where printed. Its rule: \textsf{COMPILADO} is not \sx{VERIFIED}; only the kernel moves a state.
+\item \F{docs/ROOT_ROUND12_REPLAY_CERTIFICATE_20261226.json} and \F{docs/ROOT_ROUND13_REPLAY_CERTIFICATE_20261226.json}:
+  replays of 26~December 2026 with \textsf{KERNEL\_OK} per module and the SHA-256 of each source.
+\item \F{atk-kernel/FINAL_ROOT/FINAL_ROOT.json}: the route registry, with the state of every link.
+\end{itemize}
+\end{kernelbox}
+The library pins its dependencies in \F{atk-kernel/lakefile.toml} and \F{atk-kernel/lake-manifest.json}.
+One optional library, \lean{ATKExterno}, imports an external proof of RH (\texttt{lsernau/grh-lean});
+by the owner's rule it is outside every closure route and no state in this dossier depends on it.
+
+\section{From PDFs to the kernel: the statement map}
+The script \F{papers/mapa-enunciados/gen_mapa.py} reads the \LaTeX{} sources of the eleven PDFs,
+extracts every numbered statement (and checks its printed number against the PDF text), every
+row of the generated route tables and every cited declaration; it locates each declaration in
+the Lean sources at \texttt{\pin} (file and line) and computes its state from the records above.
+Nothing is compiled. Statements without a Lean declaration receive the exact Lean type a
+kernel-accepted term would need (\F{papers/mapa-enunciados/alvos_manuais.json}).
+
+\begin{kernelbox}[: rule of the map]
+\begin{itemize}[leftmargin=1.2em]\small
+\item \sx{VERIFIED}: listed in an audit record with only the standard axioms, and the file has
+  today the same SHA-256 as in the record (definitions: module compiled with that SHA-256).
+\item \sx{VERIFICATION_REQUIRED}: present at \texttt{\pin}, but the file changed after the
+  audit, or only a compilation without axiom print exists, or there is no record.
+\item \sx{PROOF_REQUIRED}: \lean{sorry}/\lean{admit} in the body, declared as \lean{axiom}, or no
+  declaration exists (the target type is recorded).
+\item \sx{CLOSED_MATH}, \sx{REFUTED}, \sx{OPEN_MATH}, \sx{PARAMETER_UNRESOLVED},
+  \sx{WITNESS_REQUIRED}: taken from the route registry; a \sx{CLOSED_MATH} whose file changed
+  falls to \sx{VERIFICATION_REQUIRED}.
+\item A statement that cites only the definition of its own target (a \lean{def \dots : Prop}) is
+  not verified by that citation: the type exists, a term is missing.
+\end{itemize}
+\end{kernelbox}
+
+\subsection*{Result at \texttt{\pin}}
+\begin{center}\input{generated/table-docs.tex}\end{center}
+{\footnotesize\input{generated/table-legend.tex}}
+
+\medskip
+Distinct Lean declarations cited: \ndecls{} (\dVerified{} \sx{VERIFIED}, \dClosedMath{}
+\sx{CLOSED_MATH}, \dRefuted{} \sx{REFUTED}, \dVerificationRequired{} \sx{VERIFICATION_REQUIRED},
+\dProofRequired{} \sx{PROOF_REQUIRED}, \dWitnessRequired{} \sx{WITNESS_REQUIRED},
+\dParameterUnresolved{} \sx{PARAMETER_UNRESOLVED}, \dOpenMath{} \sx{OPEN_MATH}).
+
+\subsection*{What separates the \sx{VERIFICATION_REQUIRED} units from \sx{VERIFIED}}
+\begin{center}\input{generated/table-vr.tex}\end{center}
+The two lines about sources compiled in their current form need no new mathematics and no
+recompilation: an axiom print over the existing build would decide them. The line about files
+changed after the audit needs one incremental rebuild of those modules.
+
+\section{Divergences between the PDFs and today}
+\ndiv{} units print a state that differs from today's; \ndivvr{} of them were \sx{VERIFIED}
+when the PDF was generated and are \sx{VERIFICATION_REQUIRED} now because their file changed
+afterwards. The list is the work queue for the next audit.
+\input{generated/table-divergences.tex}
+
+\section{Rebuilding}
+\begin{applicationbox}[: for an independent reader]
+\small
+\begin{verbatim}
+git clone https://github.com/ShantiDraconis/M-Core && cd M-Core
+git checkout <commit>                         # e.g. the snapshot of this dossier
+cd atk-kernel && lake exe cache get && lake build ATK ATKExtra
+bash audit-full.sh     # the full audit used for auditoria_axiomas.tsv: builds the
+                       # targets, runs #auditoria_atk (audits/AuditoriaAxiomas.lean)
+                       # and prints one TEOREMA line per theorem (needs a /data volume)
+cd ../papers/mapa-enunciados && python3 gen_mapa.py
+cd ../06-international-edition && make        # this dossier and its manifest
+\end{verbatim}
+A successful editorial build is not a proof certificate; only the kernel's axiom print is.
+\end{applicationbox}
+
+\section{Integrity of this edition}
+Every PDF of the edition is listed with its page count and SHA-256 in \F{pdf/MANIFEST.json}
+and \F{pdf/SHA256SUMS} beside it, generated by \F{manifest.py} together with the commit of the sources.
+\end{document}

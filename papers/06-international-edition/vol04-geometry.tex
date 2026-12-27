@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage{edition}
+\setvolume{04}{Multidimensional geometry}
+\begin{document}
+\maketitle
+\statusstatement
+
+\section{The eight-axis state space}
+Each problem has its own axis, and all axes coexist. The project's global state is the product
+of eight copies of the evidence bilattice of Volume~03, one per axis: the seven problem lines
+(RH, Beal, Navier--Stokes, P vs NP, Hodge, BSD, Yang--Mills) and Poincar\'e, used as a control
+axis because its proof is published and accepted but not formalised. Negation, meet and join
+act componentwise, so the state space has $9^8$ points and its corners form $\textsf{FOUR}^8$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,every node/.style={font=\small\sffamily}]
+\foreach \name [count=\i] in {RH,Beal,NS,PNP,Hodge,BSD,YM,Poincar\'e} {
+  \node[draw,circle,minimum size=11mm,fill=black!4] (a\i) at ({90-45*(\i-1)}:2.6) {\name};
+}
+\foreach \i in {1,...,8} { \foreach \j in {1,...,8} { \ifnum\i<\j \draw[black!18,dashed] (a\i) -- (a\j); \fi } }
+\node[draw,rounded corners,fill=white,align=center] at (0,0) {\lean{FINAL\_ROOT}\\[-1pt]{\footnotesize 0/7 classical}};
+\end{tikzpicture}\\[2pt]
+{\footnotesize Dashed: possible cross-problem routes. Formalised today: \ncrossroutes{} (\F{registro/EIXOS.json}, field \lean{acoplamento}).}
+\end{center}
+
+\section{State of each axis}
+\begin{kernelbox}[: registry snapshot in \texttt{registro/EIXOS.json}]
+\input{generated/table-axes.tex}
+
+\smallskip\footnotesize The classical layer is the obligation state; the vector gives the
+percentages true / false / coexistent / none of the coexistence layer; ``refut.\ cand./acc.''
+counts internal refutation candidates and how many the kernel accepted. Every exact point
+that would join two axes is \sx{PARAMETER_UNRESOLVED}. The file is a snapshot: the residual of
+BSD still lists \lean{MW}, which the registry now records as \sx{CLOSED_MATH}.
+\end{kernelbox}
+
+\section{Closure and compression operators}
+Let $E=\{O_1,\dots,O_8\}$ be the eight producer obligations (one per axis), $H$ a set of
+kernel-proved implications between them, and $C_H(S)$ the positive closure of $S\subseteq E$
+under $H$. The author proposed, on 27 December 2026, a compression theory for $C_H$:
+\[
+\mu(H)=\min_{S\subseteq E}\{\,|S| : C_H(S)=E\,\},\qquad
+B_H=\{\,i\in E: i\notin C_H(E\setminus\{i\})\,\},\qquad |B_H|\le\mu(H)\le 8,
+\]
+and a group of $k$ mutually reachable obligations needs a single witness, a reduction of
+$\Delta=k-1$.
+
+\begin{proposalbox}[: formalised in open PR \#375, not yet in main]
+The generic version in $n$ axes, with instances in $8$, is in \F{atk-kernel/ATK/FechamentoDual.lean}
+on the branch of PR~\#375: validity, consistency, convergence ($N+\#\Gamma_0\le 2n$), non-circularity,
+least fixed point, the axis closure condition and the compression section (\lean{C\_mono},
+\lean{C\_idem}, \lean{mu\_le\_n}, \lean{essenciais\_sub}, \lean{card\_essenciais\_le\_mu},
+\lean{compressao}). The PR reports 65 theorems with the standard axioms from a local
+\lean{lake build} of that module only. Until it is merged and audited on main, its state for
+this edition is \sx{VERIFICATION_REQUIRED}.
+\end{proposalbox}
+
+\begin{kernelbox}[: what the operators say today]
+With no kernel-proved implication between the eight producers, $H=\varnothing$, so
+$C_H(S)=S$, $B_H=E$ and $\mu(H)=8$: every producer is essential. The operators organise the
+search for new links; they do not reduce the number of open producers until such links are
+proved. The producers are
+O1 exclusion of zeros off the critical line, O2 residual Beal exclusion, O3 global enstrophy
+bound, O4 SAT outside P, O5 algebraicity of the intermediate classes, O6 equality of the
+residual ranks, O7 the refined BSD formula, O8 the quantum Yang--Mills construction in four
+dimensions.
+\end{kernelbox}
+
+\section{Geometry of the evidence layer}
+In each axis the friction field of Volume~03 is a linear flow towards the coexistence
+diagonal. The product therefore carries a flow on $[0,1]^{16}$ whose fixed set is the product
+of the eight diagonals. A statement of the form ``all eight axes meet the diagonal at the same
+exact point'' is the geometric reading of the author's thesis that \sx{OPEN_MATH} and
+\sx{CLOSED_MATH} are convergent states.
+\begin{proposalbox}
+That thesis is a research programme. It needs (i) a definition of the exact point shared by
+two axes, (ii) a kernel-proved cross-problem implication, and (iii) a proof that no result in
+the chain cites itself. Item (iii) is already checked mechanically for every route by the
+dependency audit (Volume~06); items (i) and (ii) are open.
+\end{proposalbox}
+\end{document}

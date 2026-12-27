@@ -17,20 +17,20 @@ Auditoria de referência: `atk-kernel/audits/auditoria_axiomas.tsv` (commit audi
 
 | Documento | Páginas | Unidades | OPEN_MATH | PARAMETER_UNRESOLVED | WITNESS_REQUIRED | PROOF_REQUIRED | VERIFICATION_REQUIRED | REFUTED | VERIFIED | CLOSED_MATH |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 01-final-root | 9 | 43 | 0 | 0 | 0 | 1 | 11 | 0 | 31 | 0 |
-| 02-veritas | 9 | 43 | 0 | 0 | 0 | 1 | 34 | 0 | 8 | 0 |
+| 01-final-root | 9 | 43 | 0 | 0 | 0 | 1 | 10 | 0 | 32 | 0 |
+| 02-veritas | 9 | 43 | 0 | 0 | 0 | 1 | 33 | 0 | 9 | 0 |
 | 03-rh-criteria | 5 | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 |
 | 04-livro | 112 | 276 | 3 | 0 | 2 | 33 | 50 | 5 | 182 | 1 |
-| 05-solucao-1-rh | 11 | 83 | 0 | 0 | 0 | 7 | 21 | 9 | 40 | 6 |
-| 05-solucao-2-pnp | 5 | 20 | 1 | 0 | 0 | 1 | 1 | 0 | 16 | 1 |
-| 05-solucao-3-ns | 6 | 22 | 1 | 0 | 0 | 2 | 1 | 0 | 16 | 2 |
-| 05-solucao-4-ym | 6 | 19 | 0 | 1 | 0 | 8 | 1 | 0 | 8 | 1 |
-| 05-solucao-5-bsd | 5 | 17 | 1 | 0 | 0 | 1 | 1 | 0 | 12 | 2 |
-| 05-solucao-6-hodge | 5 | 15 | 0 | 1 | 2 | 0 | 4 | 0 | 7 | 1 |
-| 05-solucao-7-beal | 7 | 32 | 0 | 0 | 0 | 3 | 4 | 0 | 22 | 3 |
-| **Total** | | **593** | **6** | **2** | **4** | **57** | **128** | **14** | **365** | **17** |
+| 05-solucao-1-rh | 11 | 83 | 0 | 0 | 0 | 7 | 20 | 9 | 41 | 6 |
+| 05-solucao-2-pnp | 5 | 20 | 1 | 0 | 0 | 1 | 0 | 0 | 17 | 1 |
+| 05-solucao-3-ns | 6 | 22 | 1 | 0 | 0 | 2 | 0 | 0 | 17 | 2 |
+| 05-solucao-4-ym | 6 | 19 | 0 | 1 | 0 | 8 | 0 | 0 | 9 | 1 |
+| 05-solucao-5-bsd | 5 | 17 | 1 | 0 | 0 | 1 | 0 | 0 | 13 | 2 |
+| 05-solucao-6-hodge | 5 | 15 | 0 | 1 | 2 | 0 | 3 | 0 | 8 | 1 |
+| 05-solucao-7-beal | 7 | 32 | 0 | 0 | 0 | 3 | 3 | 0 | 23 | 3 |
+| **Total** | | **593** | **6** | **2** | **4** | **57** | **119** | **14** | **374** | **17** |
 
-Declarações Lean distintas citadas: 611 (OPEN_MATH 3, PARAMETER_UNRESOLVED 2, WITNESS_REQUIRED 2, PROOF_REQUIRED 22, VERIFICATION_REQUIRED 177, REFUTED 9, VERIFIED 386, CLOSED_MATH 10).
+Declarações Lean distintas citadas: 611 (OPEN_MATH 3, PARAMETER_UNRESOLVED 2, WITNESS_REQUIRED 2, PROOF_REQUIRED 22, VERIFICATION_REQUIRED 174, REFUTED 9, VERIFIED 389, CLOSED_MATH 10).
 
 Unidades: *enunciado* = ambiente numerado do PDF (teorema, proposição, lema, definição, obrigação, lacuna, refutação), com o número impresso conferido no PDF; *passo_da_rota* = linha das tabelas de rota geradas do FINAL_ROOT; *citacao_no_texto* = declaração citada fora desses dois.
 
@@ -38,9 +38,9 @@ Unidades: *enunciado* = ambiente numerado do PDF (teorema, proposição, lema, d
 
 | Situação | Unidades |
 |---|---|
-| sem registro de build para o conteúdo atual | 38 |
 | compilado no conteúdo atual (replay de 26/12), falta só `#print axioms` | 38 |
 | auditado antes; o arquivo mudou depois | 36 |
+| sem registro de build para o conteúdo atual | 29 |
 | compilado no gate com o sha256 atual, sem `#print axioms` | 16 |
 
 ## Divergências entre o estado impresso no PDF e o estado de hoje
@@ -91,7 +91,7 @@ Unidades: *enunciado* = ambiente numerado do PDF (teorema, proposição, lema, d
 | 8.1 | definition | \lean{ATK.ClosureLinks.Outcome}: For a proposition $P$, the type $\mathrm{Outcome}(P)$ has two constructors, $\mathsf{proved}: P\to\mathrm{Outcome}(P)$ and $\mathsf{refuted}: \neg P\to\mathrm{Outcome}(P)$. For a family $ | `ATK.ClosureLinks.Outcome`<br>`TerminalWitness` | `atk-kernel/ATK/ClosureLinks.lean:2` @`d04a9d7`<br>`papers/01-final-root/OutcomeClassical.lean:12` @`d04a9d7` | **VERIFICATION_REQUIRED** |  |
 | 8.2 | proposition | \st{VERIFIED}: \begin{enumerate}[label=(\alph*)] \item If $P\,k\to P\,(k+1)$ for all $k<n$ and $P\,0$, then $P\,n$ (\lean{chain\_transfer}). \item If $P\to Q$ and $\neg Q$, then $\neg P$ (\lean{refutation\_backwards}). \ | `ATK.ClosureLinks.chain_transfer`<br>`ATK.ClosureLinks.refutation_backwards`<br>`ATK.ClosureLinks.transferOutcome`<br>`ATK.ClosureLinks.transferTerminal`<br>`ATK.ClosureLinks.exclusive`<br>`ATK.AdaptiveCore.compose` | `atk-kernel/ATK/ClosureLinks.lean:9` @`d04a9d7`<br>`atk-kernel/ATK/ClosureLinks.lean:19` @`d04a9d7`<br>`atk-kernel/ATK/UnifiedPolarity.lean:5` @`d04a9d7`<br>`atk-kernel/ATK/UnifiedPolarity.lean:13` @`d04a9d7`<br>`atk-kernel/ATK/UnifiedPolarity.lean:10` @`d04a9d7`<br>`atk-kernel/ATK/AdaptiveCore.lean:36` @`d04a9d7` | **VERIFIED** |  |
 | 8.3 | proposition | residual resolution; \st{VERIFIED}: If $P\leftrightarrow C\wedge R$ and $C$ holds, then $P\leftrightarrow R$ (\lean{residual\_equiv}); hence every $\mathrm{Outcome}(R)$ yields an $\mathrm{Outcome}(P)$ (\lean{residualReso | `ATK.ClosureLinks.residual_equiv`<br>`ATK.ClosureLinks.residualResolution`<br>`ATK.ClosureLinks.conjunctionResolution` | `atk-kernel/ATK/ResidualResolution.lean:6` @`d04a9d7`<br>`atk-kernel/ATK/ResidualResolution.lean:11` @`d04a9d7`<br>`atk-kernel/ATK/ResidualResolution.lean:16` @`d04a9d7` | **VERIFICATION_REQUIRED** |  |
-| 8.5 | proposition | \st{VERIFIED} at \sha{ed181b4}: For Hodge and Yang--Mills models $H$, $Y$ and metadata propositions $c,f,pr,e$: \begin{enumerate}[label=(\alph*)] \item $\mathrm{Nonempty}(\lean{FINAL\_ROOT}\,(\lean{SDirect}\,H\,Y\,c\,f\, | `FINAL_ROOT`<br>`ATK.FinalRootDirect.SDirect`<br>`ATK.ClosedMathReal.ClosedMathRealAlvo`<br>`ATK.FinalRootDirect.direct_nonempty_iff`<br>`ATK.FinalRootDirect.legacy_implies_direct`<br>`ATK.FinalRootDirectV2.Closed`<br>`ATK.FinalRootDirectV2.closed_iff`<br>`ATK.FinalRootDirectV2.refutation_blocks_closure` | `atk-kernel/ATK/FronteiraDN.lean:1` @`d04a9d7`<br>`atk-kernel/ATK/FinalRootDirect.lean:19` @`d04a9d7`<br>`atk-kernel/ATK/ClosedMathReal.lean:47` @`d04a9d7`<br>`atk-kernel/ATK/FinalRootDirect.lean:35` @`d04a9d7`<br>`atk-kernel/ATK/FinalRootDirect.lean:47` @`d04a9d7`<br>`atk-kernel/ATK/FinalRootDirectV2.lean:20` @`d04a9d7`<br>`atk-kernel/ATK/FinalRootDirectV2.lean:24` @`d04a9d7`<br>`atk-kernel/ATK/FinalRootDirectV2.lean:50` @`d04a9d7` | **VERIFIED** |  |
+| 8.5 | proposition | \st{VERIFIED} at \sha{ed181b4}: For Hodge and Yang--Mills models $H$, $Y$ and metadata propositions $c,f,pr,e$: \begin{enumerate}[label=(\alph*)] \item $\mathrm{Nonempty}(\lean{FINAL\_ROOT}\,(\lean{SDirect}\,H\,Y\,c\,f\, | `ATK.FinalRootSpec.FINAL_ROOT`<br>`ATK.FinalRootDirect.SDirect`<br>`ATK.ClosedMathReal.ClosedMathRealAlvo`<br>`ATK.FinalRootDirect.direct_nonempty_iff`<br>`ATK.FinalRootDirect.legacy_implies_direct`<br>`ATK.FinalRootDirectV2.Closed`<br>`ATK.FinalRootDirectV2.closed_iff`<br>`ATK.FinalRootDirectV2.refutation_blocks_closure` | `atk-kernel/ATK/FinalRootSpec.lean:61` @`d04a9d7`<br>`atk-kernel/ATK/FinalRootDirect.lean:19` @`d04a9d7`<br>`atk-kernel/ATK/ClosedMathReal.lean:47` @`d04a9d7`<br>`atk-kernel/ATK/FinalRootDirect.lean:35` @`d04a9d7`<br>`atk-kernel/ATK/FinalRootDirect.lean:47` @`d04a9d7`<br>`atk-kernel/ATK/FinalRootDirectV2.lean:20` @`d04a9d7`<br>`atk-kernel/ATK/FinalRootDirectV2.lean:24` @`d04a9d7`<br>`atk-kernel/ATK/FinalRootDirectV2.lean:50` @`d04a9d7` | **VERIFIED** |  |
 
 ### Outras declarações citadas no texto
 
@@ -120,8 +120,8 @@ Unidades: *enunciado* = ambiente numerado do PDF (teorema, proposição, lema, d
 | `ATK.BohrLandau.TeoremaBohrLandau` | `atk-kernel/ATK/BohrLandau.lean:94` @`d04a9d7` | VERIFIED |
 | `ATK.ObligationsClosed.B9` | `atk-kernel/ATK/ObligationsClosed.lean:41` @`d04a9d7` | VERIFIED |
 | `ATK.Conditional.Riemann.UniformLogBound` | `atk-kernel/ATK/Conditional/Riemann.lean:53` @`d04a9d7` | VERIFIED |
-| `GlobalVerification` | — | VERIFICATION_REQUIRED |
-| `FinalRootSpec` | — | VERIFICATION_REQUIRED |
+| `MCore.GlobalVerification` | `lean/MCore/GlobalVerification.lean:1` @`d04a9d7` | VERIFICATION_REQUIRED |
+| `ATK.FinalRootSpec` | `atk-kernel/ATK/FinalRootSpec.lean:1` @`d04a9d7` | VERIFIED |
 | `ATK.ProofFrontier.split` | `atk-kernel/ATK/ProofFrontier.lean:17` @`d04a9d7` | VERIFIED |
 | `ATK.Conditional.Hodge.HodgeConjecture` | `atk-kernel/ATK/Conditional/Hodge.lean:37` @`d04a9d7` | VERIFIED |
 | `ATK.Conditional.YangMills.ClayYM` | `atk-kernel/ATK/Conditional/YangMills.lean:43` @`d04a9d7` | VERIFIED |
@@ -184,7 +184,7 @@ Unidades: *enunciado* = ambiente numerado do PDF (teorema, proposição, lema, d
 | `ShantiDraconis.Veritas.Wheel.inf` | `atk-kernel/ATK/VeritasWheel.lean:76` @`d04a9d7` | VERIFIED |
 | `ShantiDraconis.Veritas.R111_nada_e_tudo_em_I` | `papers/02-veritas/Veritas_lote003.lean:374` @`d04a9d7` | VERIFICATION_REQUIRED |
 | `ShantiDraconis.Veritas.R111_forma1_refutada` | `papers/02-veritas/Veritas_lote003.lean:379` @`d04a9d7` | VERIFICATION_REQUIRED |
-| `FINAL_ROOT` | `atk-kernel/ATK/FronteiraDN.lean:1` @`d04a9d7` | VERIFICATION_REQUIRED |
+| `ATK.FinalRootSpec.FINAL_ROOT` | `atk-kernel/ATK/FinalRootSpec.lean:61` @`d04a9d7` | VERIFIED |
 | `ShantiDraconis.Veritas.qubit_V_F_I` | `papers/02-veritas/Veritas_lote003.lean:447` @`d04a9d7` | VERIFICATION_REQUIRED |
 
 ## 03-rh-criteria (5 páginas)
@@ -579,7 +579,7 @@ Unidades: *enunciado* = ambiente numerado do PDF (teorema, proposição, lema, d
 
 | Lean | Local | Estado |
 |---|---|---|
-| `ClosedMathReal` | — | VERIFICATION_REQUIRED |
+| `ATK.ClosedMathReal` | `atk-kernel/ATK/ClosedMathReal.lean:1` @`d04a9d7` | VERIFIED |
 | `RiemannHypothesis` | Mathlib/Lean core | VERIFIED |
 | `ATK.EnunciadosOficiais.RH` | `atk-kernel/ATK/EnunciadosOficiais.lean:27` @`d04a9d7` | PROOF_REQUIRED |
 | `ATK.EnunciadosOficiais.rh_refutacao` | `atk-kernel/ATK/EnunciadosOficiais.lean:77` @`d04a9d7` | VERIFIED |
@@ -627,7 +627,7 @@ Unidades: *enunciado* = ambiente numerado do PDF (teorema, proposição, lema, d
 
 | Lean | Local | Estado |
 |---|---|---|
-| `ClosedMathReal` | — | VERIFICATION_REQUIRED |
+| `ATK.ClosedMathReal` | `atk-kernel/ATK/ClosedMathReal.lean:1` @`d04a9d7` | VERIFIED |
 | `ATK.EnunciadosOficiais.PNP` | `atk-kernel/ATK/EnunciadosOficiais.lean:36` @`d04a9d7` | PROOF_REQUIRED |
 | `ATK.ModeloPNP.modeloPNP` | `atk-kernel/ATK/ModeloPNP.lean:306` @`d04a9d7` | VERIFIED |
 | `ATK.Conditional.PvsNP.SATNotInP` | `atk-kernel/ATK/Conditional/PvsNP.lean:44` @`d04a9d7` | OPEN_MATH |
@@ -661,7 +661,7 @@ Unidades: *enunciado* = ambiente numerado do PDF (teorema, proposição, lema, d
 
 | Lean | Local | Estado |
 |---|---|---|
-| `ClosedMathReal` | — | VERIFICATION_REQUIRED |
+| `ATK.ClosedMathReal` | `atk-kernel/ATK/ClosedMathReal.lean:1` @`d04a9d7` | VERIFIED |
 | `ATK.EnunciadosOficiais.NS` | `atk-kernel/ATK/EnunciadosOficiais.lean:33` @`d04a9d7` | PROOF_REQUIRED |
 | `ATK.Conditional.NavierStokes.EnstrophyAPrioriBound` | `atk-kernel/ATK/Conditional/NavierStokes.lean:51` @`d04a9d7` | OPEN_MATH |
 | `ATK.Conditional.NavierStokes.ns_conditional` | `atk-kernel/ATK/Conditional/NavierStokes.lean:56` @`d04a9d7` | VERIFIED |
@@ -689,7 +689,7 @@ Unidades: *enunciado* = ambiente numerado do PDF (teorema, proposição, lema, d
 
 | Lean | Local | Estado |
 |---|---|---|
-| `ClosedMathReal` | — | VERIFICATION_REQUIRED |
+| `ATK.ClosedMathReal` | `atk-kernel/ATK/ClosedMathReal.lean:1` @`d04a9d7` | VERIFIED |
 | `ATK.YMOS.YM_OS` | `atk-kernel/ATK/YMOsterwalderSchrader.lean:184` @`d04a9d7` | PROOF_REQUIRED |
 | `ATK.YMOS.LimiteContinuo` | `atk-kernel/ATK/YMOsterwalderSchrader.lean:172` @`d04a9d7` | PROOF_REQUIRED |
 | `ATK.YMOS.NaoGaussiana` | `atk-kernel/ATK/YMOsterwalderSchrader.lean:102` @`d04a9d7` | PROOF_REQUIRED |
@@ -725,7 +725,7 @@ Unidades: *enunciado* = ambiente numerado do PDF (teorema, proposição, lema, d
 
 | Lean | Local | Estado |
 |---|---|---|
-| `ClosedMathReal` | — | VERIFICATION_REQUIRED |
+| `ATK.ClosedMathReal` | `atk-kernel/ATK/ClosedMathReal.lean:1` @`d04a9d7` | VERIFIED |
 | `ATK.EnunciadosOficiais.BSD` | `atk-kernel/ATK/EnunciadosOficiais.lean:39` @`d04a9d7` | PROOF_REQUIRED |
 | `ATK.MordellWeilGeral.mordellWeil` | `atk-kernel/ATK/MordellWeilGeral.lean:277` @`d04a9d7` | CLOSED_MATH |
 | `ATK.ClosedMathRotas.rota_lacuna_bsd_sem_mw` | `atk-kernel/ATK/ClosedMathRotas.lean:97` @`d04a9d7` | VERIFIED |
@@ -753,7 +753,7 @@ Unidades: *enunciado* = ambiente numerado do PDF (teorema, proposição, lema, d
 
 | Lean | Local | Estado |
 |---|---|---|
-| `ClosedMathReal` | — | VERIFICATION_REQUIRED |
+| `ATK.ClosedMathReal` | `atk-kernel/ATK/ClosedMathReal.lean:1` @`d04a9d7` | VERIFIED |
 | `ATK.EnunciadosOficiais.Hodge` | `atk-kernel/ATK/EnunciadosOficiais.lean:42` @`d04a9d7` | WITNESS_REQUIRED |
 | `ATK.Conditional.Hodge.HodgeModel` | `atk-kernel/ATK/Conditional/Hodge.lean:25` @`d04a9d7` | PARAMETER_UNRESOLVED |
 | `ATK.HodgeOficial.ConstrucoesHodge` | `atk-kernel/ATK/HodgeOficial.lean:88` @`d04a9d7` | WITNESS_REQUIRED |
@@ -792,7 +792,7 @@ Unidades: *enunciado* = ambiente numerado do PDF (teorema, proposição, lema, d
 
 | Lean | Local | Estado |
 |---|---|---|
-| `ClosedMathReal` | — | VERIFICATION_REQUIRED |
+| `ATK.ClosedMathReal` | `atk-kernel/ATK/ClosedMathReal.lean:1` @`d04a9d7` | VERIFIED |
 | `ATK.EnunciadosOficiais.Beal` | `atk-kernel/ATK/EnunciadosOficiais.lean:30` @`d04a9d7` | PROOF_REQUIRED |
 | `ATK.SubelosBeal.caixa_ate_dez` | `atk-kernel/ATK/SubelosBeal.lean:52` @`d04a9d7` | CLOSED_MATH |
 | `ATK.SubelosBeal.bealFor_mdc_regular` | `atk-kernel/ATK/SubelosBeal.lean:38` @`d04a9d7` | PROOF_REQUIRED |

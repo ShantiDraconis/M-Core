@@ -234,7 +234,9 @@ MATHLIB = {'RiemannHypothesis': 'Mathlib: NumberTheory/LSeries/RiemannZeta (def)
            'fermatLastTheoremThree': 'Mathlib: NumberTheory/FLT/Three (theorem)',
            'fermatLastTheoremFour': 'Mathlib: NumberTheory/FLT/Four (theorem)',
            'Classical.em': 'Lean core (theorem)', 'Iff.rfl': 'Lean core (theorem)'}
-NSMOD = {'FinalRootSpec', 'GlobalVerification', 'ClosedMathReal', 'MCore.GlobalVerification.V2', 'ATK.HerancaRH'}
+NSMOD = {'ATK.FinalRootSpec', 'MCore.GlobalVerification', 'ATK.ClosedMathReal', 'MCore.GlobalVerification.V2', 'ATK.HerancaRH'}
+ALIAS = {'FINAL_ROOT': 'ATK.FinalRootSpec.FINAL_ROOT', 'FinalRootSpec': 'ATK.FinalRootSpec',
+         'GlobalVerification': 'MCore.GlobalVerification', 'ClosedMathReal': 'ATK.ClosedMathReal'}
 
 
 def cites(txt):
@@ -500,6 +502,10 @@ def main():
         return 'VERIFICATION_REQUIRED', '; '.join(ev) or 'existe no main sem registro de build/auditoria para o conteúdo atual'
 
     def full_state(name, hint_files, elo_id=None):
+        if name in ALIAS:
+            r = full_state(ALIAS[name], hint_files, elo_id)
+            r['nome_citado'] = name
+            return r
         if elo_id is None and name in fr_by_id and name not in idx:
             r = full_state(fr_by_id[name]['nome'], hint_files, elo_id=name)
             r['nome_citado'] = name

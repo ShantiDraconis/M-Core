@@ -74,3 +74,23 @@ It currently uses the name and ORCID already listed in `CITATION.cff`.
 
 Nothing has been submitted or published (no Zenodo, arXiv or journal). That step waits for the
 author's decision.
+
+## Statement map (27/12/2026)
+
+[`mapa-enunciados/MAPA_ENUNCIADOS.md`](mapa-enunciados/MAPA_ENUNCIADOS.md) (and `.json`) maps every
+numbered statement, every route-table row and every cited declaration of the eleven PDFs above to
+its Lean declaration (file:line at the pinned main commit) and to its kernel state, computed from
+the committed audit records (`atk-kernel/audits/auditoria_axiomas.tsv` + `provenance.json`,
+`registro/KERNEL_DELTA.json`, the replay certificates of 26/12, the book's axiom prints and
+`FINAL_ROOT.json`). Statements with no Lean declaration carry the exact target type
+(`mapa-enunciados/alvos_manuais.json`). Nothing is compiled; nothing is moved to `CLOSED_MATH`.
+Regenerate with `python3 mapa-enunciados/gen_mapa.py`.
+
+## International edition in English (27/12/2026)
+
+[`06-international-edition/`](06-international-edition/): ten volumes (invitation, foundations,
+operators and number classes, multidimensional geometry, the seven problems, evidence and
+reproducibility, human–AI collaboration, research school, Earth–Ocean–Moon, funding) and a
+10-slide executive presentation, generated from the repository and the statement map, with a
+SHA-256 manifest. Each volume separates kernel-checked mathematics, research proposals and
+applications or plans. Author: Tiago Fagliari.
