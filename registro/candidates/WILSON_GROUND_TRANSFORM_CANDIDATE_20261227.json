@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-27",
+  "status": "CANDIDATE_SOURCE_ONLY_NO_KERNEL_REPLAY",
+  "branch": "research/wilson-ground-transform-20261227",
+  "origin": {
+    "repository": "ShantiDraconis/M-Core",
+    "pr": 351,
+    "commit": "30b6b4355e5d751d91cb54402c1d520c1cbb58f9",
+    "certificate_blob": "57134b7f69a6185944f2a3ad6206f590ebfec49b",
+    "previous_certified_declarations": 58,
+    "source_blobs": [
+      {
+        "path": "atk-kernel/ATK/WilsonTransferKernel.lean",
+        "blob": "fc97b09e22b93ffa912e74163cf2604522797d12",
+        "commit": "30b6b4355e5d751d91cb54402c1d520c1cbb58f9"
+      },
+      {
+        "path": "atk-kernel/ATK/WilsonTransferAveraged.lean",
+        "blob": "9a3fe836c257a615f492443be059df0957a88b86",
+        "commit": "30b6b4355e5d751d91cb54402c1d520c1cbb58f9"
+      },
+      {
+        "path": "atk-kernel/ATK/WilsonTransferHilbert.lean",
+        "blob": "659f4c5f6ca6b08311439d9d0c4db10893578137",
+        "commit": "30b6b4355e5d751d91cb54402c1d520c1cbb58f9"
+      },
+      {
+        "path": "atk-kernel/ATK/WilsonTransferHilbertForm.lean",
+        "blob": "433eb263458abffa4c3d127e7c81fef896cf07a8",
+        "commit": "30b6b4355e5d751d91cb54402c1d520c1cbb58f9"
+      },
+      {
+        "path": "lean-toolchain",
+        "blob": "7aca1d8a939cc24c413eddd793671cdce7070b74",
+        "commit": "30b6b4355e5d751d91cb54402c1d520c1cbb58f9"
+      },
+      {
+        "path": "atk-kernel/lean-toolchain",
+        "blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "commit": "30b6b4355e5d751d91cb54402c1d520c1cbb58f9"
+      },
+      {
+        "path": "atk-kernel/lake-manifest.json",
+        "blob": "e635445f5e02dbb82dc172b9a72017e16bb95f53",
+        "commit": "30b6b4355e5d751d91cb54402c1d520c1cbb58f9"
+      }
+    ]
+  },
+  "new_source": {
+    "path": "atk-kernel/ATK/WilsonGroundTransformCandidate.lean",
+    "commit": "1aa408f9f1b282897d3ac2e6434d055ed7eb4161",
+    "git_blob_sha1": "f75a9967038330f70afb0bd1537b944887737fcd",
+    "readback_exact": true,
+    "declarations": [
+      "K_strict_lower",
+      "Kbar_strict_lower",
+      "finite_kernel_minorization_coeff",
+      "nonnegative_transfer_two_sided",
+      "transfer_sub_scaled",
+      "lower_normalized_interval",
+      "normalized_transfer_interval",
+      "normalized_transfer_pair_contraction",
+      "eigenratio_pair_contraction",
+      "twoState_constant",
+      "twoState_odd",
+      "arbitrarily_small_twoState_gap"
+    ],
+    "new_definition": "twoState"
+  },
+  "target_pin": {
+    "working_directory": "atk-kernel",
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "exact_consumers": [
+    "ATK.WilsonTransferPositive.transfer",
+    "ATK.WilsonTransferPositive.Kbar",
+    "ATK.WilsonTransferPositive.Tlinear_form",
+    "ATK.WilsonTransferPositive.Tlinear_physical_nonneg"
+  ],
+  "terminal_relation": "Intermediate finite transfer bound for YM.gap, no direct discharge of GapEuclidiano or OSReconstruction",
+  "proof_outline": [
+    "K_strict_lower follows from original step_bound and monotonicity of exp; integrate over actual normalized temporal Haar to get m<=Kbar<=M.",
+    "For φ nonnegative integrable with I=∫φ>0, A=Tφ(V) lies in [m I,M I]. For ψ integrable with lφ<=ψ<=uφ, J=∫ψ, B=Tψ(V), lower transfer bounds on ψ-lφ and uφ-ψ give B-lA>=m(J-lI) and uA-B>=m(uI-J). Since J/I in [l,u] and A<=M I, divide by A: l+(m/M)(J/I-l)<=B/A<=u-(m/M)(u-J/I).",
+    "Interval has length (1-m/M)(u-l), common to every V. If φ,ψ are pointwise eigenfunctions of the same operator with λ>0, φ>0, then B/A=(r/λ)(ψ/φ). The explicit factor m/M=exp(-2|β| stepBound) is finite, generally volume/coupling dependent; no uniform mass gap follows.",
+    "Two-state matrix [[1-a,a],[a,1-a]], 0<a<1/2, symmetric positive entry, eigenvalues 1 and 1-2a positive. a=min(δ/4,1/4) yields strictly positive eigenvalue gap 2a<δ for every δ>0. This refutes only a generic uniform bound from qualitative positivity/symmetry, not Wilson YM."
+  ],
+  "scope": {
+    "conditional": "Eigenfunction existence, positive ground state and uniform scale/continuum transfer are not asserted.",
+    "inconditional_if_replayed": [
+      "kernel pointwise lower bound",
+      "integrated lower bound",
+      "elementary two-state nonuniformity witness"
+    ],
+    "contextual": "integrability and pointwise order given in exact theorem statements",
+    "ledger_debits": 0,
+    "terminal_certifications": 0,
+    "final_root_independent": 0
+  },
+  "validation": {
+    "source_readback": true,
+    "lean_executed": false,
+    "print_axioms_in_source": true,
+    "print_axioms_result": null,
+    "artifact_sha256": null,
+    "logs": null,
+    "reason": "No attached computer or connector for executing commands on the existing Railway cache; service and cache verified read-only. No new spend or deployment.",
+    "replay": "Use preserved 4.35 cache and imports from PR351; run only lake env lean ATK/WilsonGroundTransformCandidate.lean; audit all #print axioms, exact consumers, preserve .olean and log hashes. If errors, fix delta only, no ledger debit before independent original replay."
+  },
+  "next": "Produce physical gauge-invariant positive ground eigenfunction of Tlinear; establish bounded ratios for eigenfunctions (or equivalent a.e. transport), compare to true vacuum and derive spectral ratio using sup/inf, then establish uniform continuum scale and OS transport; do not infer YM from finite positivity."
+}
