@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage{edition}
+\setvolume{05}{Seven mathematical problems}
+\begin{document}
+\maketitle
+\statusstatement
+
+\section{Overview}
+Each problem is fixed by a Lean target, stated from Mathlib wherever Mathlib has the objects,
+and by a route of links (equivalences, reductions, proofs, discharges, open steps and refuted
+variants) registered in \F{atk-kernel/FINAL_ROOT/FINAL_ROOT.json} (\frlinks{} links). The
+classical closure of the seven targets is \classical.
+\begin{center}\input{generated/table-problems.tex}\end{center}
+``Accepted'' counts links with registry state \sx{VERIFIED}, \sx{CLOSED_MATH} or \sx{CLOSED_FDE};
+``open'' counts links not yet certified. The column ``state today'' in the tables below
+applies the rule of Volume~06 to the current source of each declaration, so a link accepted
+in the registry appears as \sx{VERIFICATION_REQUIRED} when its file changed after the audit.
+
+\begin{kernelbox}[: registered obligations]
+\input{generated/table-obligations.tex}
+
+\smallskip\footnotesize O = producer (the open core of a problem), B = bridge, L = model
+parameter, Mod/MW = BSD components. \sx{VERIFIED_EXTERNAL} (B2) is a certificate from outside
+the kernel (Fermat's Last Theorem), used by the Beal route and not re-checked here.
+\end{kernelbox}
+
+\begin{kernelbox}[: the fourteen fields of \texttt{ClosedMathReal.Lacunas}]
+\begin{center}\input{generated/table-lacunas.tex}\end{center}
+\footnotesize \lean{ATK.ClosedMathReal.closedMath\_real} shows that a term of every field
+gives the joint target; the fields are the exact list of what is missing on that route.
+\end{kernelbox}
+
+\section{The Riemann hypothesis}\input{generated/problem-rh.tex}
+\section{P versus NP}\input{generated/problem-pnp.tex}
+\section{Navier--Stokes regularity}\input{generated/problem-ns.tex}
+\section{Yang--Mills existence and mass gap}\input{generated/problem-ym.tex}
+\section{The Birch and Swinnerton-Dyer conjecture}\input{generated/problem-bsd.tex}
+\section{The Hodge conjecture}\input{generated/problem-hodge.tex}
+\section{The Beal conjecture}\input{generated/problem-beal.tex}
+
+\section{Solution proposals of the author}
+\begin{proposalbox}
+The seven solution articles (PDFs \texttt{05-solucao-1} to \texttt{05-solucao-7}) present, in their
+Section~2, the author's proposed approach to each problem, with the exact Lean type that each
+open step must have. Those approaches are research proposals: wherever a step has no
+kernel-accepted term, it is listed above as open, and no article claims a kernel-checked proof
+of a target.
+\end{proposalbox}
+\end{document}

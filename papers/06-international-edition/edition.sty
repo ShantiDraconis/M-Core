@@ -1,0 +1,51 @@
+% Shared preamble of the English international edition (ten volumes).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{edition}[2026/12/27 M-Core international edition]
+\RequirePackage{../common/mcore-paper}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{fancyhdr}
+\RequirePackage{titling}
+\input{generated/data.tex}
+\input{generated/data2.tex}
+\newcommand{\editionauthor}{Tiago Fagliari}
+\newcommand{\editiondate}{27 December 2026}
+\newcommand{\F}[1]{\file{#1}}
+\renewcommand{\st}[1]{\textsf{\small #1}\allowbreak}
+\newcommand{\sx}[1]{\textsf{\small\detokenize{#1}}}
+\definecolor{kgreen}{RGB}{30,110,60}
+\definecolor{pblue}{RGB}{35,75,150}
+\definecolor{aorange}{RGB}{170,90,20}
+\newtcolorbox{kernelbox}[1][]{colback=kgreen!4,colframe=kgreen,boxrule=0.5pt,arc=1pt,left=4pt,right=4pt,top=3pt,bottom=3pt,
+  title={\small\sffamily Kernel-checked mathematics#1},fonttitle=\bfseries,coltitle=white}
+\newtcolorbox{proposalbox}[1][]{colback=pblue!4,colframe=pblue,boxrule=0.5pt,arc=1pt,left=4pt,right=4pt,top=3pt,bottom=3pt,
+  title={\small\sffamily Research proposal (not kernel-checked)#1},fonttitle=\bfseries,coltitle=white}
+\newtcolorbox{applicationbox}[1][]{colback=aorange!5,colframe=aorange,boxrule=0.5pt,arc=1pt,left=4pt,right=4pt,top=3pt,bottom=3pt,
+  title={\small\sffamily Application or plan (not validated)#1},fonttitle=\bfseries,coltitle=white}
+\newcommand{\volnumber}{}
+\newcommand{\voltitle}{}
+\newcommand{\setvolume}[2]{\renewcommand{\volnumber}{#1}\renewcommand{\voltitle}{#2}%
+  \title{\vspace{-1.5em}{\normalsize\sffamily Shanti Draconis --- International Research Dossier\\Volume #1 of 10}\\[0.6em]#2}%
+  \author{\editionauthor}\date{\editiondate\quad$\cdot$\quad repository snapshot \texttt{\pin} (\pindate)}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\sffamily Vol.~\volnumber\ $\cdot$ \voltitle}
+\fancyfoot[R]{\footnotesize\sffamily\thepage}
+\fancyfoot[C]{\footnotesize\sffamily M-Core @ \texttt{\pin}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\sffamily M-Core @ \texttt{\pin}}\fancyfoot[R]{\footnotesize\sffamily\thepage}}
+% status statement printed in every volume
+\newcommand{\statusstatement}{%
+\begin{tcolorbox}[colback=black!3,colframe=black!60,boxrule=0.4pt,arc=1pt,left=4pt,right=4pt]
+\small\textbf{Status of this edition.} This volume is written from the M-Core repository at commit \texttt{\pin}.
+It separates three kinds of material, each in its own box: \textcolor{kgreen}{\textbf{kernel-checked mathematics}}
+(a Lean~\leanver{} declaration accepted with the standard axioms on its current source),
+\textcolor{pblue}{\textbf{research proposals}} (definitions, conjectures and programmes not yet checked by the kernel),
+and \textcolor{aorange}{\textbf{applications and plans}} (engineering, education and funding, not validated).
+None of the seven open problems is solved: the classical closure \lean{FINAL\_ROOT} is \textbf{\classical}.
+No institution named or alluded to has agreed to take part.
+\end{tcolorbox}}
+\newcommand{\statelegend}{The eight states are \st{OPEN\_MATH}, \st{PARAMETER\_UNRESOLVED}, \st{WITNESS\_REQUIRED},
+\st{PROOF\_REQUIRED}, \st{VERIFICATION\_REQUIRED}, \st{REFUTED}, \st{VERIFIED} and \st{CLOSED\_MATH}; no obligation is ever left null.}
+\def\UrlBreaks{\do\.\do\_\do\/\do\-\do\:}
+\endinput

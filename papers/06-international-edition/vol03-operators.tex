@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage{edition}
+\setvolume{03}{Operators and number classes}
+\begin{document}
+\maketitle
+\statusstatement
+
+\section{Evidence vectors}
+A truth value in the project's status layer is a pair $(\mu,\lambda)$ of graded evidence for
+and against a claim, with grades in $\{0,\tfrac12,1\}$. The nine values form the product
+bilattice of the three-element chain; its four corners
+$V=(1,0)$, $F=(0,1)$, $C=(1,1)$ (``both'') and $N=(0,0)$ (``none'') are Belnap's \textsf{FOUR}.
+Negation swaps the coordinates, $\neg(\mu,\lambda)=(\lambda,\mu)$; meet and join act
+coordinatewise in the truth order, consensus and accumulation in the knowledge order.
+
+\begin{kernelbox}
+Declared in \F{atk-kernel/ATK/Veritas.lean} (namespace \lean{ShantiDraconis.Veritas}, Lean core
+only): the type \lean{Ev} and its corners \lean{Ambos}, \lean{Nada} are \sx{VERIFIED}
+(definitions type-checked by the gate on the current source). The laws --- double negation
+\lean{neg\_neg}, De Morgan \lean{deMorgan\_e}/\lean{deMorgan\_ou}, commutativity, associativity,
+absorption, monotonicity, failure of explosion \lean{nao\_explode} and of excluded middle
+\lean{sem\_terceiro\_excluido}, the lossless percentage decomposition \lean{Ev100.soma\_100},
+\lean{Ev100.reconstroi} --- compile on the current source, but no axiom print is recorded for
+them: \sx{VERIFICATION_REQUIRED}. They use no Mathlib and are decidable by enumeration, so a
+single audited build would move them to \sx{VERIFIED}.
+\end{kernelbox}
+
+\section{The coexistence axis and the friction field}
+Negation is a reflection; its fixed points are exactly the diagonal $\mu=\lambda$, called the
+\emph{coexistence axis}. The friction field is the linear map
+\[
+F(\mu,\lambda)=\neg(\mu,\lambda)-(\mu,\lambda)=(\lambda-\mu,\ \mu-\lambda),
+\]
+which conserves $\mu+\lambda$, contracts $\mu-\lambda$ at rate~$2$ and vanishes exactly on the axis.
+\begin{kernelbox}
+Over $\mathbb Z^2$: \lean{atrito}, \lean{atrito\_conserva\_soma}, \lean{atrito\_tensao},
+\lean{atrito\_parado\_iff}, \lean{meio\_passo\_no\_eixo} in \F{papers/02-veritas/Veritas_lote003.lean};
+the axis lemmas \lean{eixo\_fechado\_neg}, \lean{eixo\_fechado\_conhecimento}. Only a local
+compilation is recorded for this file: \sx{VERIFICATION_REQUIRED}. The real-valued version
+is not formalised. The axis characterisation over points, \lean{ATK.PontoExato.eixo\_iff}, is
+\sx{VERIFIED}.
+\end{kernelbox}
+The axis carries no Boolean verdict (\lean{bool\_nao\_basta}): the coexistence layer cannot by
+itself certify a closure. This separation is what keeps the status layer from contaminating
+the closure criterion of Volume~02.
+
+\section{Total division and the indeterminate $0/0$}
+The project uses a total division in which $0/0$ and $0\cdot\infty$ are a designated
+indeterminate value $I$ rather than $0$ (as in Lean's convention $x/0=0$), and $a/0$ for
+$a\neq0$ is a pole $\infty$.
+\begin{kernelbox}
+\lean{NumI.zero\_div\_zero}, \lean{NumI.div\_zero\_polo}, \lean{NumI.nao\_trunca} (in
+\F{atk-kernel/ATK/Veritas.lean}); the map onto Carlstr\"om's wheel of fractions
+\lean{phi\_mul}, \lean{phi\_zero\_div\_zero}, \lean{phi\_zero\_vezes\_infinito},
+\lean{phi\_div\_zero}, \lean{phi\_div\_exata}, and the ``nothing is forgotten'' theorems
+\lean{nada\_esquecido}, \lean{nada\_esquecido\_polo}, \lean{nada\_esquecido\_indet} (in
+\F{atk-kernel/ATK/VeritasWheel.lean}): compiled, \sx{VERIFICATION_REQUIRED}. The homomorphism
+forgets exactly the provenance of degenerate quotients, which the image together with the
+recorded provenance recovers. \lean{Wheel.zero} is \sx{VERIFIED}.
+\end{kernelbox}
+
+\section{Exact points}
+An \emph{exact point} $P(a,b)$ records a formal equation ``$a=b$'' as a constant of its own,
+while $0\neq1$ remains a theorem. A \emph{law} resolves some points to values; with no law
+nothing is resolved.
+\begin{kernelbox}
+All in \F{atk-kernel/ATK/PontoExato.lean}, \sx{VERIFIED}: the core is intact
+(\lean{nucleo\_intacto}: $P(0,1)$ exists and $0\neq1$); points are injective (\lean{P\_inj},
+\lean{zeroUm\_ne\_doisUm}, \lean{zeroUm\_ne\_infZero}); no law resolves nothing
+(\lean{sem\_leis\_nao\_resolve}); the diagonal law resolves exactly the diagonal
+(\lean{diagonal\_resolve\_eixo}) and leaves $P(0,1)$, $P(\infty,0)$ unresolved
+(\lean{zeroUm\_nao\_resolvido}, \lean{infZero\_nao\_resolvido}); appending a law never
+unresolves a point (\lean{resolve\_monotono}).
+\end{kernelbox}
+
+\section{Number classes proposed by the author}
+\begin{proposalbox}
+The author proposes to extend the layer above into a theory of number classes. These are
+research proposals; none is a kernel theorem yet, and each needs a definition and laws before
+it can be tested:
+\begin{itemize}[leftmargin=1.2em]
+\item every kind of zero and every kind of indeterminate is an exact constant with its own
+  characteristics, not a single value $0$ or a single $I$;
+\item truth values as classes with sign or behaviour ($\mathrm{true}^{+}$, $\mathrm{true}^{-}$,
+  $\mathrm{true}^{\circ}$, $\mathrm{true}^{\pi}$) and powers between them
+  ($\mathrm{true}^{\mathrm{false}}$, $\mathrm{false}^{\mathrm{true}}$);
+\item what is ``missing'' in a proof as an exact number class of the missing behaviour, with
+  percentages true / false / coexistent attached to every state;
+\item an ``RH axis'' built from the indeterminate with an idempotent $e^2=e$, on which a zero
+  off the critical line would carry a quartet operator and bridges to other zeros;
+\item the registry already reserves, for each problem, a slot for the exact type of the object
+  that would refute it, as a number class with its own laws (\F{registro/EIXOS.json},
+  \sx{PARAMETER_UNRESOLVED}).
+\end{itemize}
+The test for each proposal is the same as for any mathematics in M-Core: a definition in Lean,
+a statement, and a kernel-accepted proof or refutation with the standard axioms.
+\end{proposalbox}
+
+\section{Declarations of this volume}
+Every declaration cited by paper~02 (\nveritasdecls{} in total, first 60 shown), with location and today's state.
+\input{generated/table-veritas.tex}
+\end{document}
