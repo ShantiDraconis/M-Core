@@ -15,7 +15,7 @@ if test -L .lake; then :; elif test -e .lake; then mv .lake ".lake.image.$$"; ln
 out="$root/teste-339-345"
 mkdir -p "$out"
 lean --version
-mods=$(sed 's/\r//' /src/pesquisa/motor_goals/pino/novos_339_345.txt | tr '\n' ' ')
+mods=$(sed 's/\r//' /src/atk-kernel/pino-teste-339-345/novos_339_345.txt | tr '\n' ' ')
 echo BUILD_INICIO $(date -u +%FT%TZ)
 timeout 2700 lake build ATKExtra $mods > "$out/build.log" 2>&1
 rc=$?
@@ -23,7 +23,7 @@ echo BUILD_RC $rc $(date -u +%FT%TZ)
 grep -E "^error|error:" "$out/build.log" | head -40
 tail -3 "$out/build.log"
 if grep -qE "declaration uses .sorry." "$out/build.log"; then echo SORRY_ENCONTRADO; grep -E "declaration uses .sorry." "$out/build.log" | head -20; fi
-lake env lean /src/pesquisa/motor_goals/pino/Axiomas339_345.lean 2>&1 | tee "$out/axiomas.log"
+lake env lean /src/atk-kernel/pino-teste-339-345/Axiomas339_345.lean 2>&1 | tee "$out/axiomas.log"
 echo AXIOMAS_FORA_DO_PADRAO $(grep "depends on axioms" "$out/axiomas.log" | grep -cvE "\[propext, Classical.choice, Quot.sound\]|\[propext, Quot.sound\]|\[propext\]|\[Classical.choice, Quot.sound\]|\[propext, Classical.choice\]")
 sha256sum "$out/build.log" "$out/axiomas.log"
 echo TESTE_339_345_FIM rc=$rc
