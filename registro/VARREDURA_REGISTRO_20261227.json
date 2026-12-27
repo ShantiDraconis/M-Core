@@ -1,0 +1,211 @@
+{
+ "data": "2026-12-27",
+ "pedido": "Diminua. Ao maximo as pendencias (27/12 20:02)",
+ "registro_mestre": {
+  "repo": "ShantiDraconis/M-private",
+  "branch": "repair/exact-parameter-ledger-20261225",
+  "commit": "fd744e4b",
+  "linhas": 2836,
+  "contagem": {
+   "UNVERIFIED": 1361,
+   "SOURCE_CLASSIFICATION_CORRECTED_NOT_DISCHARGED": 607,
+   "KERNEL_OK_LOCAL_REPAIRED_EXACT_SLICE": 28,
+   "KERNEL_REFUTED_EXACT_SOURCE_REPLAY": 53,
+   "KERNEL_OK_LOCAL_CONSUMER_EXACT": 680,
+   "KERNEL_REFUTED_EXACT_ORIGINAL": 28,
+   "KERNEL_OK_LOCAL_EXACT_SLICE": 31,
+   "KERNEL_OK_LOCAL_EXACT_PARAMETER": 20,
+   "KERNEL_REFUTED_EXACT_CONSUMER_ROUTE": 10,
+   "KERNEL_OK_REMOTE_CONSUMER_EXACT": 9,
+   "KERNEL_OK_HISTORICAL_CONSUMER_EXACT": 9
+  }
+ },
+ "ambiente": "Lean 4.34.1 + Mathlib d13f23b local, com os módulos novos de #339–#345, HGTeorema e Compressao8D",
+ "consumidores_UNVERIFIED": 1361,
+ "no_ambiente_ATK": 82,
+ "fora_do_ambiente": 1279,
+ "baixas_diretas": 0,
+ "premissas_laterais_fechadas": [
+  {
+   "linha": 800,
+   "hipotese_registrada": "DBN.Lambda ≤ 0",
+   "consumidor": "ATK.DBN.rh_of_Lambda_le_zero",
+   "premissa_lateral": "ATK.DBN.S.Nonempty",
+   "lado": "prova",
+   "termo": "ATK.N6TerminalReplay.S_nonempty",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "baixa": false,
+   "motivo": "premissa lateral do consumidor; a hipótese registrada continua aberta"
+  },
+  {
+   "linha": 800,
+   "hipotese_registrada": "DBN.Lambda ≤ 0",
+   "consumidor": "ATK.DBN.rh_of_Lambda_le_zero",
+   "premissa_lateral": "BddBelow ATK.DBN.S",
+   "lado": "prova",
+   "termo": "⋯",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "baixa": false,
+   "motivo": "premissa lateral do consumidor; a hipótese registrada continua aberta"
+  },
+  {
+   "linha": 800,
+   "hipotese_registrada": "DBN.Lambda ≤ 0",
+   "consumidor": "ATK.DBN.rh_of_Lambda_le_zero",
+   "premissa_lateral": "IsClosed ATK.DBN.S",
+   "lado": "prova",
+   "termo": "⋯",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "baixa": false,
+   "motivo": "premissa lateral do consumidor; a hipótese registrada continua aberta"
+  },
+  {
+   "linha": 936,
+   "hipotese_registrada": "Beal.GCDLowerBoundSmallExponents",
+   "consumidor": "ATK.ClosedMath.closedMathFaithful_of_obligations",
+   "premissa_lateral": "ATK.Conditional.Riemann.BaezDuarteCriterion",
+   "lado": "prova",
+   "termo": "ATK.VarreduraHipoteses.bd_descarregado",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "baixa": false,
+   "motivo": "premissa lateral do consumidor; a hipótese registrada continua aberta"
+  },
+  {
+   "linha": 1050,
+   "hipotese_registrada": "Riemann.GapCertificate",
+   "consumidor": "ATK.Conditional.Riemann.weak_endpoint",
+   "premissa_lateral": "ATK.Conditional.Riemann.BaezDuarteCriterion",
+   "lado": "prova",
+   "termo": "ATK.VarreduraHipoteses.bd_descarregado",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "baixa": false,
+   "motivo": "premissa lateral do consumidor; a hipótese registrada continua aberta"
+  },
+  {
+   "linha": 1074,
+   "hipotese_registrada": "¬ Comporta atTop DN Estado7.finito",
+   "consumidor": "ATK.RiemannStates.riemann_de_nao_finito",
+   "premissa_lateral": "ATK.Conditional.Riemann.BaezDuarteCriterion",
+   "lado": "prova",
+   "termo": "ATK.VarreduraHipoteses.bd_descarregado",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "baixa": false,
+   "motivo": "premissa lateral do consumidor; a hipótese registrada continua aberta"
+  },
+  {
+   "linha": 1094,
+   "hipotese_registrada": "AtaquePvsNP.NPnaoEmPpoly",
+   "consumidor": "ATK.AtaquePvsNP.p_ne_np_de_ppoly",
+   "premissa_lateral": "ATK.AtaquePvsNP.PemPpoly",
+   "lado": "prova",
+   "termo": "ATK.PemPpoly.pemPpoly",
+   "axiomas": [
+    "Classical.choice"
+   ],
+   "baixa": false,
+   "motivo": "premissa lateral do consumidor; a hipótese registrada continua aberta"
+  },
+  {
+   "linha": 1111,
+   "hipotese_registrada": "IndeterminacyStates.Comporta atTop DN zero",
+   "consumidor": "ATK.IndeterminacyStates.riemann_de_estado_zero",
+   "premissa_lateral": "ATK.Conditional.Riemann.BaezDuarteCriterion",
+   "lado": "prova",
+   "termo": "ATK.VarreduraHipoteses.bd_descarregado",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "baixa": false,
+   "motivo": "premissa lateral do consumidor; a hipótese registrada continua aberta"
+  },
+  {
+   "linha": 1520,
+   "hipotese_registrada": "BohrLandau.CrescimentoN",
+   "consumidor": "ATK.BohrLandau.densidade_de_bohrLandau",
+   "premissa_lateral": "ATK.BohrLandau.TeoremaBohrLandau",
+   "lado": "prova",
+   "termo": "ATK.BLProva.bohrLandau",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "baixa": false,
+   "motivo": "premissa lateral do consumidor; a hipótese registrada continua aberta"
+  },
+  {
+   "linha": 1604,
+   "hipotese_registrada": "PontesRH.PonteRodgersTao",
+   "consumidor": "ATK.ZeroClasses.PontesRH.rh_iff_lambda_zero",
+   "premissa_lateral": "ATK.ZeroClasses.PontesRH.PonteDeBruijnNewman",
+   "lado": "prova",
+   "termo": "ATK.N7TerminalReplay.standard_bridge",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "baixa": false,
+   "motivo": "premissa lateral do consumidor; a hipótese registrada continua aberta"
+  },
+  {
+   "linha": 1829,
+   "hipotese_registrada": "0 ≤ DBN.Lambda",
+   "consumidor": "ATK.DBN.rh_iff_Lambda_eq_zero",
+   "premissa_lateral": "ATK.DBN.S.Nonempty",
+   "lado": "prova",
+   "termo": "ATK.N6TerminalReplay.S_nonempty",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "baixa": false,
+   "motivo": "premissa lateral do consumidor; a hipótese registrada continua aberta"
+  },
+  {
+   "linha": 1829,
+   "hipotese_registrada": "0 ≤ DBN.Lambda",
+   "consumidor": "ATK.DBN.rh_iff_Lambda_eq_zero",
+   "premissa_lateral": "BddBelow ATK.DBN.S",
+   "lado": "prova",
+   "termo": "⋯",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "baixa": false,
+   "motivo": "premissa lateral do consumidor; a hipótese registrada continua aberta"
+  },
+  {
+   "linha": 1829,
+   "hipotese_registrada": "0 ≤ DBN.Lambda",
+   "consumidor": "ATK.DBN.rh_iff_Lambda_eq_zero",
+   "premissa_lateral": "IsClosed ATK.DBN.S",
+   "lado": "prova",
+   "termo": "⋯",
+   "axiomas": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "baixa": false,
+   "motivo": "premissa lateral do consumidor; a hipótese registrada continua aberta"
+  }
+ ]
+}
