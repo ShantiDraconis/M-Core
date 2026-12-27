@@ -5,7 +5,7 @@ import ATK.OSBoundaryForms
 namespace ATK.WilsonBoundaryAdapter
 open ATK.WilsonSiteComplex ATK.WilsonSitePositivity ATK.WilsonSiteReflection
 open ATK.WilsonSiteProduct ATK.WilsonSiteMeasure ATK.WilsonSiteCut
-open ATK.BaseRedeCalibre ATK.BaseWilsonMedida ATK.SpecialUnitaryWilsonProducer
+open ATK.BaseRedeCalibre ATK.BaseWilsonMedida ATK.SpecialUnitaryWilsonProducer ATK.BoundedWilsonLaw
 open MeasureTheory
 open scoped ComplexConjugate
 variable {d m : ℕ} [NeZero (2*m)] {N : Type*} [Fintype N] [DecidableEq N]
@@ -70,6 +70,13 @@ theorem unnormalized_mixed (τ : Fin d) (β : ℝ)
       ∫ b, conj (OSBoundaryForms.amplitude (halfMeasure suHaar τ) (weighted τ β f) b) *
         OSBoundaryForms.amplitude (halfMeasure suHaar τ) (weighted τ β g) b
         ∂(boundaryMeasure suHaar τ) := by
+  letI := suHaar_probability (N := N)
+  letI : IsProbabilityMeasure (boundaryMeasure (m := m) (suHaar (N := N)) τ) := by
+    unfold boundaryMeasure
+    infer_instance
+  letI : IsProbabilityMeasure (halfMeasure (m := m) (suHaar (N := N)) τ) := by
+    unfold halfMeasure
+    infer_instance
   rw [← (actual_su_assemble_preserves (m := m) (N := N) τ).integral_comp']
   have he : (fun z => integrand τ β f g (assembleEquiv τ z)) =
     fun z => conj (weighted τ β f (z.1,z.2.2)) * weighted τ β g (z.1,z.2.1) := by
@@ -82,6 +89,34 @@ theorem unnormalized_mixed (τ : Fin d) (β : ℝ)
     (weighted_measurable τ β hg) (by positivity) (by positivity)
     (weighted_bound τ β hC hb) (weighted_bound τ β hD hd)
 
+/-- The normalizing partition multiplier is retained explicitly. -/
+theorem normalized_mixed (τ : Fin d) (β : ℝ)
+    (f g : HalfConfig (m := m) τ N → ℂ)
+    (hf : Measurable f) (hg : Measurable g)
+    {C D : ℝ} (hC : 0 ≤ C) (hD : 0 ≤ D)
+    (hb : ∀ bx, ‖f bx‖ ≤ C) (hd : ∀ bx, ‖g bx‖ ≤ D) :
+    (∫ V, conj (f (halfCoordinates τ (reflectP τ V))) * g (halfCoordinates τ V)
+        ∂(suWilson (N := N) d (2*m) β)) =
+      ((partition (suTrace (N := N)) suHaar d (2*m) β)⁻¹).toReal •
+        (∫ b, conj (OSBoundaryForms.amplitude (halfMeasure suHaar τ) (weighted τ β f) b) *
+        OSBoundaryForms.amplitude (halfMeasure suHaar τ) (weighted τ β g) b
+        ∂(boundaryMeasure suHaar τ)) := by
+  unfold suWilson normalizedWilson
+  rw [integral_smul_measure, integral_withDensity_eq_integral_toReal_smul
+    (measurable_pesoWilson suTrace_measurable β) (ae_of_all _ (fun _ => ENNReal.ofReal_lt_top))]
+  have he : (fun V : ElosP d (2*m) (SU N) =>
+      (pesoWilson suTrace β V).toReal •
+        (conj (f (halfCoordinates τ (reflectP τ V))) * g (halfCoordinates τ V))) =
+      integrand τ β f g := by
+    funext V
+    unfold pesoWilson integrand
+    rw [ENNReal.toReal_ofReal (Real.exp_nonneg _)]
+    push_cast
+    simp only [Complex.real_smul]
+    ring
+  rw [he,unnormalized_mixed τ β f g hf hg hC hD hb hd]
+
+#print axioms normalized_mixed
 #print axioms weighted_measurable
 #print axioms weighted_bound
 #print axioms integrand_factor
