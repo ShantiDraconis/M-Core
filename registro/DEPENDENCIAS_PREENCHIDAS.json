@@ -1,0 +1,966 @@
+{
+ "schema": "dependencias_preenchidas/v1",
+ "gerado_em": "2026-12-28",
+ "regra": "estado copiado do registro; produtor descarrega só sem hipóteses, sobre o modelo designado, com módulo aceito pelo kernel",
+ "fontes": [
+  "registro/GLOBAL_STATE.json",
+  "registro/KERNEL_DELTA.json",
+  "atk-kernel/ATK (HEAD)",
+  "pesquisa/motor_goals/resultados/final.json",
+  "git log -S (histórico do M-Core)"
+ ],
+ "obrigacoes": [
+  {
+   "id": "B2",
+   "estado": "VERIFIED_EXTERNAL",
+   "tipo_lean": "FermatLastTheorem",
+   "produtores": [
+    {
+     "modulo": "ATK.Exact",
+     "arquivo": "atk-kernel/ATK/Exact.lean",
+     "teorema": "flt_of_beal",
+     "linha": 230,
+     "hipoteses": "(h : Beal)",
+     "conclusao": "FermatLastTheorem",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "f7271512 2026-10-12",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    }
+   ],
+   "preenchimento": "PRODUTORES_CONDICIONAIS",
+   "motor_goals": {
+    "folha_minima_lean": [
+     "FermatLastTheorem"
+    ],
+    "classe_da_reducao": "equivalente",
+    "certificado": "MotorGoals.reducao_10",
+    "fonte": "pesquisa/motor_goals/resultados/final.json"
+   },
+   "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel"
+  },
+  {
+   "id": "B5",
+   "estado": "PROOF_REQUIRED",
+   "tipo_lean": "ATK.Conditional.Hodge.KnownCases",
+   "produtores": [],
+   "preenchimento": "SEM_PECA",
+   "motor_goals": {
+    "folha_minima_lean": [
+     "∀ (M : ATK.Conditional.Hodge.HodgeModel) (X : M.Variety),\n  M.SmoothProjective X → ∀ (p : ℕ) (α : M.Class X p), p ≤ 1 ∨ M.dim X ≤ p + 1 → M.IsHodge α → M.6 α"
+    ],
+    "classe_da_reducao": "equivalente",
+    "certificado": "MotorGoals.reducao_13",
+    "fonte": "pesquisa/motor_goals/resultados/final.json"
+   },
+   "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel"
+  },
+  {
+   "id": "B6",
+   "estado": "PROOF_REQUIRED",
+   "tipo_lean": "ATK.Conditional.BSD.GrossZagierKolyvagin",
+   "produtores": [
+    {
+     "modulo": "ATK.Intersections.BSDCertifiedEdges",
+     "arquivo": "atk-kernel/ATK/Intersections/BSDCertifiedEdges.lean",
+     "teorema": "low_not_high",
+     "linha": 56,
+     "hipoteses": "",
+     "conclusao": "∃ M : BSDModel.{0}, GrossZagierKolyvagin M ∧ ¬ RankOpen M",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "a6261cb8 2026-12-12",
+     "classe": "TESTEMUNHA_DE_MODELO",
+     "leitura": "existe um modelo onde vale; não é o modelo designado",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.Intersections.BSDCertifiedEdges",
+     "arquivo": "atk-kernel/ATK/Intersections/BSDCertifiedEdges.lean",
+     "teorema": "high_not_low",
+     "linha": 64,
+     "hipoteses": "",
+     "conclusao": "∃ M : BSDModel.{0}, RankOpen M ∧ ¬ GrossZagierKolyvagin M",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "a6261cb8 2026-12-12",
+     "classe": "TESTEMUNHA_DE_MODELO",
+     "leitura": "existe um modelo onde vale; não é o modelo designado",
+     "descarrega": false
+    }
+   ],
+   "preenchimento": "SO_TESTEMUNHA_OU_VACUO",
+   "motor_goals": {
+    "folha_minima_lean": [
+     "∀ (M : ATK.Conditional.BSD.BSDModel) (E : M.Curve), M.analyticRank E ≤ 1 → M.rank E = M.analyticRank E"
+    ],
+    "classe_da_reducao": "equivalente",
+    "certificado": "MotorGoals.reducao_4",
+    "fonte": "pesquisa/motor_goals/resultados/final.json"
+   },
+   "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel"
+  },
+  {
+   "id": "B7",
+   "estado": "PROOF_REQUIRED",
+   "tipo_lean": "ATK.Conditional.YangMills.OSReconstruction",
+   "produtores": [
+    {
+     "modulo": "ATK.F1YM",
+     "arquivo": "atk-kernel/ATK/F1YM.lean",
+     "teorema": "vale_no_vacuo",
+     "linha": 40,
+     "hipoteses": "",
+     "conclusao": "ConstructiveYM4D modeloVacuo ∧ OSReconstruction modeloVacuo ∧ ClayYM modeloVacuo",
+     "kernel": "ACEITO_NO_FECHO_AUDITADO",
+     "primeiro_commit": "13ba6088 2026-10-20",
+     "classe": "MODELO_VACUO",
+     "leitura": "modelo vácuo ou trivial: não descarrega a obrigação sobre o modelo designado",
+     "descarrega": false
+    }
+   ],
+   "preenchimento": "SO_TESTEMUNHA_OU_VACUO",
+   "motor_goals": {
+    "folha_minima_lean": [
+     "∀ (M : ATK.Conditional.YangMills.YMModel) (G : M.Group) (μ : M.Euclidean), M.OSAxioms G μ → M.8 G (M.reconstruct μ)",
+     "∀ (M : ATK.Conditional.YangMills.YMModel) (G : M.Group) (μ : M.Euclidean),\n  M.OSAxioms G μ → ∀ (m : ℝ), M.ClusterRate μ m → M.9 (M.reconstruct μ) m"
+    ],
+    "classe_da_reducao": "equivalente",
+    "certificado": "MotorGoals.reducao_11",
+    "fonte": "pesquisa/motor_goals/resultados/final.json"
+   },
+   "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel"
+  },
+  {
+   "id": "B8",
+   "estado": "PROOF_REQUIRED",
+   "tipo_lean": "ATK.BealDarmonMerel.DarmonMerel",
+   "produtores": [],
+   "preenchimento": "SEM_PECA",
+   "motor_goals": {
+    "folha_minima_lean": [
+     "∀ (n A B C : ℕ), 4 ≤ n → 0 < A → 0 < B → A.Coprime B → A ^ n + B ^ n ≠ C ^ 2",
+     "∀ (n A B C : ℕ), 3 ≤ n → 0 < A → 0 < B → A.Coprime B → A ^ n + B ^ n ≠ C ^ 3"
+    ],
+    "classe_da_reducao": "equivalente",
+    "certificado": "MotorGoals.reducao_8",
+    "fonte": "pesquisa/motor_goals/resultados/final.json"
+   },
+   "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel"
+  },
+  {
+   "id": "O1",
+   "estado": "OPEN_MATH",
+   "tipo_lean": "ATK.Conditional.Riemann.UniformLogBound",
+   "produtores": [
+    {
+     "modulo": "ATK.CapturaRH",
+     "arquivo": "atk-kernel/ATK/CapturaRH.lean",
+     "teorema": "captura_suficiente",
+     "linha": 82,
+     "hipoteses": "{C : ℝ} (h : ∀ N : ℕ, Real.log (Real.log ((N : ℝ) + 2)) - C ≤ ∑ j ∈ range N, η j)",
+     "conclusao": "UniformLogBound",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "f1f8df8b 2026-10-14",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.LogMajorantFinalProducer",
+     "arquivo": "atk-kernel/ATK/LogMajorantFinalProducer.lean",
+     "teorema": "uniformBound",
+     "linha": 18,
+     "hipoteses": "(h : Certificate)",
+     "conclusao": "UniformLogBound",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "69341078 2026-12-22",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.ObrigacoesMinimas",
+     "arquivo": "atk-kernel/ATK/ObrigacoesMinimas.lean",
+     "teorema": "O1_implica_minima",
+     "linha": 79,
+     "hipoteses": "",
+     "conclusao": "UniformLogBound → Tendsto DN atTop (𝓝 0)",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "bce9f716 2026-10-14",
+     "classe": "IMPLICACAO",
+     "leitura": "a conclusão é uma implicação; o antecedente é o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.RHSU219",
+     "arquivo": "atk-kernel/ATK/RHSU219.lean",
+     "teorema": "interpolate",
+     "linha": 15,
+     "hipoteses": "(n : ℕ → ℕ) (B r : ℝ) (hB : 0 ≤ B) (hcover : ∀ N : ℕ, ∃ k : ℕ, n k ≤ N ∧ N ≤ n (k+1)) (hr : ∀ k : ℕ, Real.log ((n (k+1) : ℝ) + 2) ≤ r * Real.log ((n k : ℝ) + 2)) (hblock : ∀ k : ℕ, Real.log ((n k : ℝ) + 2) * DN (n k) ≤ B) (hr0 : 0 ≤ r)",
+     "conclusao": "UniformLogBound",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "e8950acd 2026-12-16",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    }
+   ],
+   "preenchimento": "PRODUTORES_CONDICIONAIS",
+   "motor_goals": {
+    "folha_minima_lean": [
+     "∃ K, ∀ (N : ℕ), ATK.Conditional.Riemann.DN N ≤ K / Real.log (↑N + 2)"
+    ],
+    "classe_da_reducao": "equivalente",
+    "certificado": "MotorGoals.reducao_6",
+    "fonte": "pesquisa/motor_goals/resultados/final.json"
+   },
+   "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel"
+  },
+  {
+   "id": "O1m",
+   "estado": "OPEN_MATH",
+   "tipo_lean": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+   "produtores": [
+    {
+     "modulo": "ATK.Conditional.Riemann",
+     "arquivo": "atk-kernel/ATK/Conditional/Riemann.lean",
+     "teorema": "DN_tendsto_zero",
+     "linha": 57,
+     "hipoteses": "(h : UniformLogBound)",
+     "conclusao": "Tendsto DN atTop (𝓝 0)",
+     "kernel": "ACEITO_NO_FECHO_AUDITADO",
+     "primeiro_commit": "46edb0e4 2026-10-13",
+     "classe": "CONDICIONAL_EM_OBRIGACAO",
+     "leitura": "depende das obrigações O1",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.ATKIBagchi",
+     "arquivo": "atk-kernel/ATK/ATKIBagchi.lean",
+     "teorema": "tendsto_DN_of_texto",
+     "linha": 239,
+     "hipoteses": "(h : Tendsto (Defeito wTexto gTexto) atTop (𝓝 0))",
+     "conclusao": "Tendsto DN atTop (𝓝 0)",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "aa0bc8d2 2026-10-15",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.DescargaCondicionais",
+     "arquivo": "atk-kernel/ATK/DescargaCondicionais.lean",
+     "teorema": "necessidade_de_entradas",
+     "linha": 139,
+     "hipoteses": "",
+     "conclusao": "RiemannHypothesis → Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "b29fe5f7 2026-12-23",
+     "classe": "IMPLICACAO",
+     "leitura": "a conclusão é uma implicação; o antecedente é o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.LeisDeGanho",
+     "arquivo": "atk-kernel/ATK/LeisDeGanho.lean",
+     "teorema": "lei_log_suficiente",
+     "linha": 149,
+     "hipoteses": "{c : ℝ} (hc : 0 < c) (hL : LeiLog c)",
+     "conclusao": "Tendsto DN atTop (𝓝 0)",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "a91190f3 2026-10-22",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.LogMajorantFinalProducer",
+     "arquivo": "atk-kernel/ATK/LogMajorantFinalProducer.lean",
+     "teorema": "convergence",
+     "linha": 21,
+     "hipoteses": "(h : Certificate)",
+     "conclusao": "Tendsto DN atTop (𝓝 0)",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "69341078 2026-12-22",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.NecessidadeBD",
+     "arquivo": "atk-kernel/ATK/NecessidadeBD.lean",
+     "teorema": "DN_tendsto_zero_of_aprox",
+     "linha": 181,
+     "hipoteses": "{ι : Type*} {l : Filter ι} [l.NeBot] (a : ι → ℕ → ℝ) (m : ι → ℝ → ℂ) (B : ι → ℝ → ℝ) (hap : ∀ᶠ j in l, Integrable (B j) ∧ (∀ N, ∀ᵐ τ, erro (polD (a j) N (lc τ)) τ ≤ B j τ) ∧ ∀ᵐ τ, Tendsto (fun N => polD (a j) N (lc τ)) atTop (𝓝 (m j τ))) (hlim : Tendsto (fun j => ∫ τ, erro (m j τ) τ) l (𝓝 0))",
+     "conclusao": "Tendsto DN atTop (𝓝 0)",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "3cd0d443 2026-10-14",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.NecessidadeBD",
+     "arquivo": "atk-kernel/ATK/NecessidadeBD.lean",
+     "teorema": "DN_tendsto_zero_of_entradas",
+     "linha": 325,
+     "hipoteses": "(h : EntradasNecessidade)",
+     "conclusao": "Tendsto DN atTop (𝓝 0)",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "3cd0d443 2026-10-14",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.NecessidadeBD",
+     "arquivo": "atk-kernel/ATK/NecessidadeBD.lean",
+     "teorema": "necessidade_de_entradas",
+     "linha": 335,
+     "hipoteses": "(h : RiemannHypothesis → EntradasNecessidade)",
+     "conclusao": "RiemannHypothesis → Tendsto DN atTop (𝓝 0)",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "3cd0d443 2026-10-14",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.NecessidadeRH",
+     "arquivo": "atk-kernel/ATK/NecessidadeRH.lean",
+     "teorema": "necessidade",
+     "linha": 385,
+     "hipoteses": "(hRH : RiemannHypothesis)",
+     "conclusao": "Tendsto DN atTop (𝓝 0)",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "f81c6efd 2026-10-15",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.O1Hypothetical",
+     "arquivo": "atk-kernel/ATK/O1Hypothetical.lean",
+     "teorema": "closure_contract",
+     "linha": 36,
+     "hipoteses": "",
+     "conclusao": "TerminalLimit → (Tendsto DN atTop (𝓝 0) ∧ RiemannHypothesis)",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "852450c8 2026-10-19",
+     "classe": "IMPLICACAO",
+     "leitura": "a conclusão é uma implicação; o antecedente é o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.ObrigacoesMinimas",
+     "arquivo": "atk-kernel/ATK/ObrigacoesMinimas.lean",
+     "teorema": "O1_implica_minima",
+     "linha": 79,
+     "hipoteses": "",
+     "conclusao": "UniformLogBound → Tendsto DN atTop (𝓝 0)",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "bce9f716 2026-10-14",
+     "classe": "IMPLICACAO",
+     "leitura": "a conclusão é uma implicação; o antecedente é o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.ObrigacoesMinimas",
+     "arquivo": "atk-kernel/ATK/ObrigacoesMinimas.lean",
+     "teorema": "rh_obrigacao_suficiente",
+     "linha": 83,
+     "hipoteses": "",
+     "conclusao": "Tendsto DN atTop (𝓝 0) → RiemannHypothesis",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "bce9f716 2026-10-14",
+     "classe": "IMPLICACAO",
+     "leitura": "a conclusão é uma implicação; o antecedente é o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.QuantitativeClosure",
+     "arquivo": "atk-kernel/ATK/QuantitativeClosure.lean",
+     "teorema": "convergence",
+     "linha": 45,
+     "hipoteses": "(p : Parameter)",
+     "conclusao": "Tendsto DN atTop (𝓝 0)",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "538c3f33 2026-12-22",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.QuebraNaoRH",
+     "arquivo": "atk-kernel/ATK/QuebraNaoRH.lean",
+     "teorema": "quebra_DN",
+     "linha": 32,
+     "hipoteses": "",
+     "conclusao": "ZeroForaDaLinha → ¬ Tendsto DN atTop (𝓝 0)",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "cdc3ac9e 2026-12-22",
+     "classe": "IMPLICACAO",
+     "leitura": "a conclusão é uma implicação; o antecedente é o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.RHExternalBridge",
+     "arquivo": "atk-kernel/ATK/RHExternalBridge.lean",
+     "teorema": "exact_limit",
+     "linha": 7,
+     "hipoteses": "(h : _root_.RiemannHypothesis)",
+     "conclusao": "Tendsto DN atTop (𝓝 0)",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "0327a002 2026-12-07",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.SetaDN",
+     "arquivo": "atk-kernel/ATK/SetaDN.lean",
+     "teorema": "tendsto_de_potencia",
+     "linha": 44,
+     "hipoteses": "(h : DecaiPotencia)",
+     "conclusao": "Tendsto DN atTop (𝓝 0)",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "70e2b54e 2026-12-22",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.HerancaRH",
+     "arquivo": "atk-kernel/ATK/HerancaRH.lean",
+     "teorema": "herdado_DN",
+     "linha": 96,
+     "hipoteses": "",
+     "conclusao": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+     "kernel": "SEM_REGISTRO_KERNEL",
+     "primeiro_commit": "c06781f2 2026-12-08",
+     "classe": "IMPLICACAO",
+     "leitura": "a conclusão é uma implicação; o antecedente é o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.RHBilateral",
+     "arquivo": "atk-kernel/ATK/RHBilateral.lean",
+     "teorema": "positive_branch",
+     "linha": 8,
+     "hipoteses": "(h : RiemannHypothesis)",
+     "conclusao": "Tendsto DN atTop (𝓝 0)",
+     "kernel": "SEM_REGISTRO_KERNEL",
+     "primeiro_commit": "a8c04a24 2026-12-26",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.RHBilateral",
+     "arquivo": "atk-kernel/ATK/RHBilateral.lean",
+     "teorema": "exact_dichotomy",
+     "linha": 17,
+     "hipoteses": "",
+     "conclusao": "(RiemannHypothesis ∧ Tendsto DN atTop (𝓝 0)) ∨ (¬ RiemannHypothesis ∧ ∃ μ : ℝ, 0 < μ ∧ ∀ N : ℕ, μ ≤ DN N)",
+     "kernel": "SEM_REGISTRO_KERNEL",
+     "primeiro_commit": "a8c04a24 2026-12-26",
+     "classe": "IMPLICACAO",
+     "leitura": "a conclusão é uma implicação; o antecedente é o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.Terminal.RH",
+     "arquivo": "atk-kernel/ATK/Terminal/RH.lean",
+     "teorema": "produtor",
+     "linha": 28,
+     "hipoteses": "",
+     "conclusao": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+     "kernel": "ACEITO_NO_FECHO_AUDITADO",
+     "primeiro_commit": "d9b83549 2026-12-08",
+     "classe": "IMPLICACAO",
+     "leitura": "a conclusão é uma implicação; o antecedente é o parâmetro que falta",
+     "descarrega": false
+    }
+   ],
+   "preenchimento": "PRODUTORES_CONDICIONAIS",
+   "motor_goals": {
+    "folha_minima_lean": [
+     "RiemannHypothesis"
+    ],
+    "classe_da_reducao": "equivalente",
+    "certificado": "MotorGoals.reducao_1",
+    "fonte": "pesquisa/motor_goals/resultados/final.json"
+   },
+   "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel"
+  },
+  {
+   "id": "O2",
+   "estado": "OPEN_MATH",
+   "tipo_lean": "ATK.BealFermatDescent.ExclusaoResidualDescida",
+   "produtores": [
+    {
+     "modulo": "ATK.UnifiedObligations",
+     "arquivo": "atk-kernel/ATK/UnifiedObligations.lean",
+     "teorema": "O2_lado_prova",
+     "linha": 136,
+     "hipoteses": "(h : ∀ B, bealCaixa B)",
+     "conclusao": "ATK.BealFermatDescent.ExclusaoResidualDescida",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "90e32109 2026-12-21",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    }
+   ],
+   "preenchimento": "PRODUTORES_CONDICIONAIS",
+   "motor_goals": {
+    "folha_minima_lean": [
+     "∀ (a b c x y z : ℕ),\n  0 < a → 0 < b → 0 < c → 2 < x → 2 < y → 2 < z → a ^ x + b ^ y = c ^ z → ∃ p, Nat.Prime p ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c"
+    ],
+    "classe_da_reducao": "equivalente",
+    "certificado": "MotorGoals.reducao_9",
+    "fonte": "pesquisa/motor_goals/resultados/final.json"
+   },
+   "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel"
+  },
+  {
+   "id": "O3",
+   "estado": "OPEN_MATH",
+   "tipo_lean": "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound",
+   "produtores": [
+    {
+     "modulo": "ATK.AdaptiveRoutes",
+     "arquivo": "atk-kernel/ATK/AdaptiveRoutes.lean",
+     "teorema": "ns_split_bound",
+     "linha": 55,
+     "hipoteses": "(M : NSModel) (h : ∀ u, M.Admissible u → ∀ T : ℝ, 0 < T → M.SmoothOn u T → ∃ B C : ℝ, (∀ t ∈ Set.Ico 0 T, t ≤ T/2 → M.enstrophy u t ≤ B) ∧ (∀ t ∈ Set.Ico 0 T, T/2 ≤ t → M.enstrophy u t ≤ C))",
+     "conclusao": "EnstrophyAPrioriBound M",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "e276eb42 2026-12-08",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.Conditional.NavierStokesResearchProgram",
+     "arquivo": "atk-kernel/ATK/Conditional/NavierStokesResearchProgram.lean",
+     "teorema": "enstrophyAPrioriBound_of_researchPrograms",
+     "linha": 58,
+     "hipoteses": "{M : NSModel.{u}} (P : ∀ u₀, M.Admissible u₀ → ∀ T : ℝ, 0 < T → M.SmoothOn u₀ T → EnstrophyControlProgram M u₀ T)",
+     "conclusao": "EnstrophyAPrioriBound M",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "b59e29f6 2026-10-19",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.NS_YM_Contraction",
+     "arquivo": "atk-kernel/ATK/NS_YM_Contraction.lean",
+     "teorema": "nsO3_of_dyadic_hypotheses",
+     "linha": 65,
+     "hipoteses": "(h : ∀ u : ATK.LigacaoNS.modeloNS.Data, ATK.LigacaoNS.modeloNS.Admissible u → ∀ T : ℝ, 0 < T → ATK.LigacaoNS.modeloNS.SmoothOn u T → ∃ c K : ℝ, ∃ d : ℕ, 0 ≤ c ∧ (∀ t ∈ Set.Ico 0 T, ∀ n : ℕ, (ATK.LigacaoNS.modeloNS.enstrophy u (grid T t n)) ^ 2 ≤ c * ATK.LigacaoNS.modeloNS.enstrophy u (grid T t (n + 1))) ∧ (∀ s ∈ Set.Ico 0 T, (ATK.LigacaoNS.modeloNS.enstrophy u s) ^ 2 ≤ K / (T - s) ^ d))",
+     "conclusao": "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound ATK.LigacaoNS.modeloNS",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "d7d45fa4 2026-12-12",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.PonteNS",
+     "arquivo": "atk-kernel/ATK/PonteNS.lean",
+     "teorema": "cota_de_clayA",
+     "linha": 125,
+     "hipoteses": "(hE : EnstrofiaGlobal) (h : ClayStatementA modeloNS)",
+     "conclusao": "EnstrophyAPrioriBound modeloNS",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "5ad32218 2026-12-08",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    }
+   ],
+   "preenchimento": "PRODUTORES_CONDICIONAIS",
+   "motor_goals": {
+    "folha_minima_lean": [
+     "∀ (M : ATK.Conditional.NavierStokes.NSModel) (u₀ : M.Data),\n  M.Admissible u₀ → ∀ (T : ℝ), 0 < T → M.SmoothOn u₀ T → ∃ B, ∀ t ∈ Set.Ico 0 T, M.enstrophy u₀ t ≤ B"
+    ],
+    "classe_da_reducao": "equivalente",
+    "certificado": "MotorGoals.reducao_12",
+    "fonte": "pesquisa/motor_goals/resultados/final.json"
+   },
+   "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel"
+  },
+  {
+   "id": "O4",
+   "estado": "OPEN_MATH",
+   "tipo_lean": "ATK.Conditional.PvsNP.SATNotInP",
+   "produtores": [],
+   "preenchimento": "SEM_PECA",
+   "motor_goals": {
+    "folha_minima_lean": [
+     "∀ (M : ATK.Conditional.PvsNP.ComplexityModel) (SAT : M.Lang), SAT ∉ M.P"
+    ],
+    "classe_da_reducao": "equivalente",
+    "certificado": "MotorGoals.reducao_9",
+    "fonte": "pesquisa/motor_goals/resultados/final.json"
+   },
+   "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel"
+  },
+  {
+   "id": "O5",
+   "estado": "OPEN_MATH",
+   "tipo_lean": "ATK.Conditional.Hodge.MiddleCodimension",
+   "produtores": [],
+   "preenchimento": "SEM_PECA",
+   "motor_goals": {
+    "folha_minima_lean": [
+     "∀ (M : ATK.Conditional.Hodge.HodgeModel) (X : M.Variety),\n  M.SmoothProjective X → ∀ (p : ℕ) (α : M.Class X p), 2 ≤ p → p + 2 ≤ M.dim X → M.IsHodge α → M.6 α"
+    ],
+    "classe_da_reducao": "equivalente",
+    "certificado": "MotorGoals.reducao_1",
+    "fonte": "pesquisa/motor_goals/resultados/final.json"
+   },
+   "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel"
+  },
+  {
+   "id": "O6",
+   "estado": "OPEN_MATH",
+   "tipo_lean": "ATK.Conditional.BSD.RankOpen",
+   "produtores": [
+    {
+     "modulo": "ATK.Conditional.BSDResearchProgram",
+     "arquivo": "atk-kernel/ATK/Conditional/BSDResearchProgram.lean",
+     "teorema": "rankOpen_of_researchPrograms",
+     "linha": 40,
+     "hipoteses": "{M : BSDModel.{u}} (P : ∀ E, 2 ≤ M.analyticRank E → BSDHigherRankProgram M E)",
+     "conclusao": "RankOpen M",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "b59e29f6 2026-10-19",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.Intersections.BSDCertifiedEdges",
+     "arquivo": "atk-kernel/ATK/Intersections/BSDCertifiedEdges.lean",
+     "teorema": "low_not_high",
+     "linha": 56,
+     "hipoteses": "",
+     "conclusao": "∃ M : BSDModel.{0}, GrossZagierKolyvagin M ∧ ¬ RankOpen M",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "a6261cb8 2026-12-12",
+     "classe": "TESTEMUNHA_DE_MODELO",
+     "leitura": "existe um modelo onde vale; não é o modelo designado",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.Intersections.BSDCertifiedEdges",
+     "arquivo": "atk-kernel/ATK/Intersections/BSDCertifiedEdges.lean",
+     "teorema": "high_not_low",
+     "linha": 64,
+     "hipoteses": "",
+     "conclusao": "∃ M : BSDModel.{0}, RankOpen M ∧ ¬ GrossZagierKolyvagin M",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "a6261cb8 2026-12-12",
+     "classe": "TESTEMUNHA_DE_MODELO",
+     "leitura": "existe um modelo onde vale; não é o modelo designado",
+     "descarrega": false
+    }
+   ],
+   "preenchimento": "PRODUTORES_CONDICIONAIS",
+   "motor_goals": {
+    "folha_minima_lean": [
+     "∀ (M : ATK.Conditional.BSD.BSDModel) (E : M.Curve), 2 ≤ M.analyticRank E → M.rank E = M.analyticRank E"
+    ],
+    "classe_da_reducao": "equivalente",
+    "certificado": "MotorGoals.reducao_23",
+    "fonte": "pesquisa/motor_goals/resultados/final.json"
+   },
+   "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel"
+  },
+  {
+   "id": "O7",
+   "estado": "OPEN_MATH",
+   "tipo_lean": "ATK.Conditional.BSD.RefinedOpen",
+   "produtores": [],
+   "preenchimento": "SEM_PECA",
+   "motor_goals": {
+    "folha_minima_lean": [
+     "∀ (M : ATK.Conditional.BSD.BSDModel) (E : M.Curve), M.4 E"
+    ],
+    "classe_da_reducao": "equivalente",
+    "certificado": "MotorGoals.reducao_5",
+    "fonte": "pesquisa/motor_goals/resultados/final.json"
+   },
+   "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel"
+  },
+  {
+   "id": "O8",
+   "estado": "OPEN_MATH",
+   "tipo_lean": "ATK.Conditional.YangMills.ConstructiveYM4D",
+   "produtores": [
+    {
+     "modulo": "ATK.Conditional.YangMillsResearchProgram",
+     "arquivo": "atk-kernel/ATK/Conditional/YangMillsResearchProgram.lean",
+     "teorema": "constructiveYM4D_of_researchPrograms",
+     "linha": 55,
+     "hipoteses": "{M : YMModel.{u, v, w}} (P : ∀ G, M.CompactSimple G → YM4DResearchProgram M G)",
+     "conclusao": "ConstructiveYM4D M",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "b59e29f6 2026-10-19",
+     "classe": "CONDICIONAL_EM_OBRIGACAO",
+     "leitura": "depende das obrigações L5",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.ResiduoYM",
+     "arquivo": "atk-kernel/ATK/ResiduoYM.lean",
+     "teorema": "O8_de_clay",
+     "linha": 36,
+     "hipoteses": "{M : YMModel.{u, v, w}} (hC : OSConverse M) (h : ClayYM M)",
+     "conclusao": "ConstructiveYM4D M",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "dc6f4b45 2026-12-22",
+     "classe": "CONDICIONAL_EM_OBRIGACAO",
+     "leitura": "depende das obrigações L5",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.F1YM",
+     "arquivo": "atk-kernel/ATK/F1YM.lean",
+     "teorema": "vale_no_vacuo",
+     "linha": 40,
+     "hipoteses": "",
+     "conclusao": "ConstructiveYM4D modeloVacuo ∧ OSReconstruction modeloVacuo ∧ ClayYM modeloVacuo",
+     "kernel": "ACEITO_NO_FECHO_AUDITADO",
+     "primeiro_commit": "13ba6088 2026-10-20",
+     "classe": "MODELO_VACUO",
+     "leitura": "modelo vácuo ou trivial: não descarrega a obrigação sobre o modelo designado",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.F1YM",
+     "arquivo": "atk-kernel/ATK/F1YM.lean",
+     "teorema": "parametrica",
+     "linha": 53,
+     "hipoteses": "",
+     "conclusao": "(∃ M : YMModel.{0, 0, 0}, ConstructiveYM4D M) ∧ (∃ M : YMModel.{0, 0, 0}, ¬ ConstructiveYM4D M)",
+     "kernel": "ACEITO_NO_FECHO_AUDITADO",
+     "primeiro_commit": "13ba6088 2026-10-20",
+     "classe": "TESTEMUNHA_DE_MODELO",
+     "leitura": "existe um modelo onde vale; não é o modelo designado",
+     "descarrega": false
+    }
+   ],
+   "preenchimento": "PRODUTORES_CONDICIONAIS",
+   "motor_goals": {
+    "folha_minima_lean": [
+     "∀ (M : ATK.Conditional.YangMills.YMModel) (G : M.Group),\n  M.CompactSimple G → ∃ μ, M.OSAxioms G μ ∧ ∃ m, 0 < m ∧ M.ClusterRate μ m"
+    ],
+    "classe_da_reducao": "equivalente",
+    "certificado": "MotorGoals.reducao_12",
+    "fonte": "pesquisa/motor_goals/resultados/final.json"
+   },
+   "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel"
+  },
+  {
+   "id": "L3",
+   "estado": "PARAMETER_UNRESOLVED",
+   "tipo_lean": "ATK.Conditional.Hodge.HodgeModel",
+   "produtores": [],
+   "preenchimento": "SEM_PECA",
+   "motor_goals": {
+    "folha_minima_lean": [
+     "Nonempty ATK.Conditional.Hodge.HodgeModel"
+    ],
+    "classe_da_reducao": "equivalente",
+    "certificado": "MotorGoals.reducao_25",
+    "fonte": "pesquisa/motor_goals/resultados/final.json"
+   },
+   "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel"
+  },
+  {
+   "id": "L4",
+   "estado": "PROOF_REQUIRED",
+   "tipo_lean": "ATK.LigacaoBSD.modeloPosto",
+   "produtores": [],
+   "preenchimento": "SEM_PECA",
+   "motor_goals": {
+    "folha_minima_lean": [
+     "sem folha registrada"
+    ],
+    "classe_da_reducao": "NAO_PROCESSADO",
+    "certificado": "sem certificado",
+    "fonte": "pesquisa/motor_goals/resultados/final.json"
+   },
+   "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel"
+  },
+  {
+   "id": "L5",
+   "estado": "PARAMETER_UNRESOLVED",
+   "tipo_lean": "ATK.Conditional.YangMills.YMModel",
+   "produtores": [],
+   "preenchimento": "SEM_PECA",
+   "motor_goals": {
+    "folha_minima_lean": [
+     "Nonempty ATK.Conditional.YangMills.YMModel"
+    ],
+    "classe_da_reducao": "equivalente",
+    "certificado": "MotorGoals.reducao_14",
+    "fonte": "pesquisa/motor_goals/resultados/final.json"
+   },
+   "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel"
+  },
+  {
+   "id": "B10",
+   "estado": "PROOF_REQUIRED",
+   "tipo_lean": "ATK.BohrLandau.CrescimentoN",
+   "produtores": [],
+   "preenchimento": "SEM_PECA",
+   "motor_goals": {
+    "folha_minima_lean": [
+     "Filter.Tendsto (fun T => ↑(ATK.BohrLandau.todos T).ncard / T) Filter.atTop Filter.atTop"
+    ],
+    "classe_da_reducao": "equivalente",
+    "certificado": "MotorGoals.reducao_4",
+    "fonte": "pesquisa/motor_goals/resultados/final.json"
+   },
+   "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel"
+  },
+  {
+   "id": "Mod",
+   "estado": "PROOF_REQUIRED",
+   "tipo_lean": "ATK.LigacaoBSD.Modularidade",
+   "produtores": [
+    {
+     "modulo": "ATK.BSDContinuationBound",
+     "arquivo": "atk-kernel/ATK/BSDContinuationBound.lean",
+     "teorema": "modularidade_of_refined",
+     "linha": 28,
+     "hipoteses": "(hO7 : ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto)",
+     "conclusao": "Modularidade",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "038222c7 2026-12-12",
+     "classe": "CONDICIONAL_EM_OBRIGACAO",
+     "leitura": "depende das obrigações O7",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.Intersections.BSDCertifiedEdges",
+     "arquivo": "atk-kernel/ATK/Intersections/BSDCertifiedEdges.lean",
+     "teorema": "modularity_edge",
+     "linha": 13,
+     "hipoteses": "(h7 : RefinedOpen actual)",
+     "conclusao": "ATK.LigacaoBSD.Modularidade",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "a6261cb8 2026-12-12",
+     "classe": "CONDICIONAL_EM_OBRIGACAO",
+     "leitura": "depende das obrigações O7",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.UMRFBSDAttack",
+     "arquivo": "atk-kernel/ATK/UMRFBSDAttack.lean",
+     "teorema": "modularity_from_directions",
+     "linha": 14,
+     "hipoteses": "(hG : GrossZagierKolyvagin modeloCompleto) (hu : UpperRank modeloCompleto) (hl : LowerRank modeloCompleto)",
+     "conclusao": "ATK.LigacaoBSD.Modularidade",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "a4b8d5d1 2026-12-15",
+     "classe": "CONDICIONAL_EM_OBRIGACAO",
+     "leitura": "depende das obrigações B6",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.BSDRankUnconditionalBridge",
+     "arquivo": "atk-kernel/ATK/BSDRankUnconditionalBridge.lean",
+     "teorema": "modularidade_of_rank",
+     "linha": 21,
+     "hipoteses": "(hRank : BSDRank modeloCompleto)",
+     "conclusao": "Modularidade",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "0052223d 2026-12-14",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.LigacaoBSDTestes",
+     "arquivo": "atk-kernel/ATK/LigacaoBSDTestes.lean",
+     "teorema": "modularidade_de_continuacao",
+     "linha": 98,
+     "hipoteses": "(hCont : ∀ W : WeierstrassCurve ℚ, W.IsElliptic → ∃ F, Continuacao W F) (hConv : ∀ W : WeierstrassCurve ℚ, W.IsElliptic → ∃ s₀, LSeriesSummable (coef W) s₀)",
+     "conclusao": "Modularidade",
+     "kernel": "COMPILADO",
+     "primeiro_commit": "6d7810f0 2026-10-14",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    }
+   ],
+   "preenchimento": "PRODUTORES_CONDICIONAIS",
+   "motor_goals": {
+    "folha_minima_lean": [
+     "∀ (E : WeierstrassCurve ℚ), E.IsElliptic → ∃ F, ATK.LigacaoBSD.Continuacao E F"
+    ],
+    "classe_da_reducao": "equivalente",
+    "certificado": "MotorGoals.reducao_2",
+    "fonte": "pesquisa/motor_goals/resultados/final.json"
+   },
+   "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel"
+  }
+ ],
+ "condicoes_indice": [
+  {
+   "condicao": "complete",
+   "estado": "WITNESS_REQUIRED",
+   "motivo_registro": "enumeração do snapshot cobre 12 repositórios públicos; privados e demais não lidos",
+   "peca": "SEM_PECA no núcleo"
+  },
+  {
+   "condicao": "faithful",
+   "estado": "PARAMETER_UNRESOLVED",
+   "motivo_registro": "L3 (Hodge) e L5 (Yang–Mills) sem modelo genuíno na Mathlib",
+   "peca": "L3 e L5: só existem modelos vácuos ou triviais (ATK/ModelFidelity.lean, ATK/F1YM.lean); não servem como modelo genuíno."
+  },
+  {
+   "condicao": "provenance",
+   "estado": "VERIFICATION_REQUIRED",
+   "motivo_registro": "este registro dá arquivo, commit e blob por evidência; falta testemunha Lean",
+   "peca": "SEM_PECA no núcleo"
+  },
+  {
+   "condicao": "empiricalValidation",
+   "estado": "WITNESS_REQUIRED",
+   "motivo_registro": "via Harappan (RequiredLane.harappan): obrigação empírica separada",
+   "peca": "SEM_PECA no núcleo"
+  },
+  {
+   "condicao": "covered",
+   "estado": "WITNESS_REQUIRED",
+   "motivo_registro": "∀ p, I.covered p: falta o índice concreto I",
+   "peca": "ATK/FinalRootSpec.lean, final_root_real_nonempty_iff: o índice ⟨fun _ => True, fun _ _ => False⟩ cobre a única obrigação de SReal (Obligation := Unit); módulo COMPILADO. Para o índice de 26 nós do registro não há peça."
+  },
+  {
+   "condicao": "wellFounded_dependency",
+   "estado": "VERIFICATION_REQUIRED",
+   "motivo_registro": "a composição não encontrou ciclo, mas a boa fundação não está provada em Lean",
+   "peca": "ATK/FinalRootSpec.lean, final_root_real_nonempty_iff: WellFounded.intro para a relação vazia de SReal; módulo COMPILADO. A boa fundação do grafo de 26 nós do registro não está em Lean."
+  },
+  {
+   "condicao": "statement",
+   "estado": "OPEN_MATH",
+   "motivo_registro": "∀ p, S.statement p inclui RiemannHypothesis, Beal, NS, P≠NP, Hodge, BSD, YM",
+   "peca": "SEM_PECA no núcleo"
+  }
+ ],
+ "resumo": {
+  "pendentes": 19,
+  "com_produtor_condicional": 8,
+  "so_testemunha_ou_vacuo": 2,
+  "sem_peca": 9,
+  "descarregadas": 0
+ }
+}
