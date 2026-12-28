@@ -436,3 +436,8 @@ import ATK.ZeroClasses.BDMonoide
 import ATK.AdaptiveCore
 import ATK.AdaptiveRoutes
 import ATK.DescargaCondicionais
+
+import ATK.GramSchur
+import ATK.GramSchurScalarDelta
+
+import ATK.ProdutorO1

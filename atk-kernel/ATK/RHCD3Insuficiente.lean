@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Basic.Real.Basic
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Elo RH.3: a condensação `cD₃ ≥ 0` em toda janela não basta

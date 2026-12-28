@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 namespace ATK.ArithmeticClosure
 
 def residue (k n : ℕ) : ℕ := n % k

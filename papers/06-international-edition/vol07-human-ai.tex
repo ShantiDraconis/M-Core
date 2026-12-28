@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage{edition}
+\setvolume{07}{Collaboration between humans and AI}
+\begin{document}
+\maketitle
+\statusstatement
+
+\section{The rule}
+M-Core is developed by one human author working with several AI systems. The collaboration
+is organised around a single rule: \emph{an AI result enters as a candidate, never as a
+closure}. A statement changes state only when the Lean kernel accepts a term with the
+standard axioms, recorded in a committed audit (Volume~06). Agreement between models is not
+validation; neither is a successful editorial build, a numerical experiment or a human
+reading.
+
+\begin{kernelbox}[: how the rule is enforced]
+\begin{itemize}[leftmargin=1.2em]
+\item The axiom audit rejects any theorem that depends on \lean{sorryAx}, \lean{Lean.ofReduceBool}
+  or a declared \lean{axiom} under \lean{ATK}; at audited commit \texttt{\auditcommit} there are 0
+  such theorems among \auditthms.
+\item Every state in the registries is computed from audit files, not typed by hand; the
+  statement map of this dossier recomputes \nunits{} units from the same files.
+\item The route registry records refuted variants (\frRefuted{} links \sx{REFUTED}) instead of
+  deleting them, so a discarded route cannot be presented again as new.
+\end{itemize}
+\end{kernelbox}
+
+\section{Roles}
+The registry \F{registro/AGENT_TASK_QUEUE.json} assigns work by kind, with a substitution order
+kept in \F{registro/AGENT_HANDOFF.json} (decision DC-013 of the author):
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Kind of work & first engine & substitutes\\\midrule
+proof attempts & ChatGPT & Claude, Dot\\
+refutation attempts & Claude (Claude Duet) & ChatGPT, Dot\\
+verification & Lean kernel (builds on Railway) & ---\\
+coordination & Dot & ---\\
+direction, decisions, mathematical proposals & the author & ---\\\bottomrule
+\end{tabular}
+\end{center}
+An engine that reaches a usage limit hands its independent obligations to the next in the
+order and keeps its checkpoint. A hand-off without a file or a commit does not count, and the
+receiver re-checks the verification before continuing.
+
+\section{Memory of the programme}
+\begin{center}\input{generated/table-registries.tex}\end{center}
+The git history of the main branch has \ncommits{} commits, of which \nclaudecommits{} carry a
+\texttt{Co-authored-by: Claude} line; others record work by other assistants. Authorship of the
+mathematics and of every decision of method remains with the author.
+
+\section{What AI did and did not do here}
+\begin{kernelbox}[: examples from the record]
+\begin{itemize}[leftmargin=1.2em]
+\item Formalisations of classical results that the routes need, accepted by the kernel: for
+  instance both directions of the Nyman--Beurling--B\'aez-Duarte criterion
+  (\lean{ATK.NecessidadeRH.rh\_iff\_DN}) and the Bohr--Landau theorem (paper~03).
+\item Kernel refutations of candidate steps proposed during the work, kept in the registry
+  (Volume~05, ``refuted variants'').
+\item Corrections of the record when a model's earlier claim was wrong, with the correction
+  committed rather than the claim deleted.
+\end{itemize}
+\end{kernelbox}
+\begin{proposalbox}
+No AI system has produced a kernel-accepted proof or refutation of any of the seven targets.
+The author's thesis that new mathematics arises from the ``friction'' between proof and
+refutation attempts (Volume~03, Volume~04) is a research programme; the collaboration
+described here is the instrument used to test it.
+\end{proposalbox}
+
+\section{Lessons offered to other teams}
+\begin{applicationbox}
+\begin{enumerate}[leftmargin=1.4em]
+\item Fix the target statement before collecting evidence, and pin it by commit.
+\item Give every obligation an explicit state; forbid ``null''.
+\item Let only the kernel move a state, and record the axiom print with the source hash.
+\item Keep failed attempts and refutations as first-class records.
+\item Separate the status layer (many-valued) from the closure criterion (classical).
+\end{enumerate}
+\end{applicationbox}
+\end{document}

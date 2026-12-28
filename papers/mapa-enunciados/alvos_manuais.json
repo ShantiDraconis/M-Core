@@ -1,0 +1,122 @@
+{
+ "01-final-root:3.1": {
+  "estado": "VERIFIED",
+  "lean": [
+   "MCore.GlobalVerification.ProofIndex",
+   "MCore.GlobalVerification.VERIFIED",
+   "MCore.GlobalVerification.OPEN"
+  ],
+  "tipo_alvo": "structure ProofIndex where Obligation : Type; Valid : Obligation → Prop; def VERIFIED (I) := ∀ p, I.Valid p; def OPEN (I) := ∃ p, ¬ I.Valid p (já declarados em lean/MCore/GlobalVerification.lean)",
+  "nota": "definição sem rótulo Lean no PDF; ligada às declarações do arquivo que o próprio enunciado cita"
+ },
+ "01-final-root:4.3": {
+  "estado": "PROOF_REQUIRED",
+  "lean": [
+   "ATK.FinalRootSpec.final_root_nonempty_iff",
+   "ATK.FinalRootSpec.final_root_real_nonempty_iff"
+  ],
+  "tipo_alvo": "theorem final_root_nonempty_iff_spec (S : MCore.GlobalVerification.VerificationSpec) : Nonempty (MCore.GlobalVerification.V2.FINAL_ROOT S) ↔ S.complete ∧ S.faithful ∧ S.provenance ∧ S.empiricalValidation ∧ ∀ p, S.statement p",
+  "nota": "o PDF prova a forma geral no papel; o kernel tem só as duas instâncias fixadas (SClay, SReal). Testemunha da direção ←: covered := fun _ => True, dependency := fun _ _ => False (bem fundada)"
+ },
+ "02-veritas:4.2": {
+  "estado": "PROOF_REQUIRED",
+  "lean": [],
+  "tipo_alvo": "theorem cantos_fechados : let C := [V, F, Ambos, Nada]; (∀ x ∈ C, neg x ∈ C) ∧ (∀ x ∈ C, ∀ y ∈ C, e x y ∈ C ∧ ou x y ∈ C ∧ consenso x y ∈ C ∧ acumulo x y ∈ C) ∧ (C.filter (designado ·)) = [V, Ambos]  -- em ShantiDraconis.Veritas (papers/02-veritas/Veritas_lote003.lean), decidível por `decide`",
+  "nota": "a identificação com FDE de Belnap–Dunn é literatura (Belnap 1977, Dunn 1976), não enunciado de kernel"
+ },
+ "02-veritas:8.1": {
+  "estado": "VERIFICATION_REQUIRED",
+  "lean": [
+   "ShantiDraconis.Veritas.atrito"
+  ],
+  "tipo_alvo": "def atrito (p c : Int) : Int × Int := (c - p, p - c) (já declarada; falta registro de build do arquivo papers/02-veritas/Veritas_lote003.lean)",
+  "nota": "a versão sobre ℝ² não está formalizada; só ℤ²"
+ },
+ "02-veritas:10.1": {
+  "estado": "VERIFIED",
+  "lean": [
+   "ATK.PontoExato.nucleo_intacto",
+   "ATK.PontoExato.P_inj",
+   "ATK.PontoExato.zeroUm_ne_doisUm",
+   "ATK.PontoExato.zeroUm_ne_infZero",
+   "ATK.PontoExato.sem_leis_nao_resolve",
+   "ATK.PontoExato.diagonal_resolve_eixo",
+   "ATK.PontoExato.zeroUm_nao_resolvido",
+   "ATK.PontoExato.infZero_nao_resolvido",
+   "ATK.PontoExato.resolve_monotono"
+  ],
+  "tipo_alvo": "itens (a)–(e) já declarados em atk-kernel/ATK/PontoExato.lean",
+  "nota": "o título do enunciado não traz \\lean{}; ligado pelas declarações do arquivo citado na seção"
+ },
+ "04-livro:4.4": {
+  "estado": "PROOF_REQUIRED",
+  "lean": [],
+  "tipo_alvo": "theorem sigma1_completude (T : ArithTheory) [T.ExtendsPA] [T.Representable] : ∀ σ : Sentence ℒₒᵣ, σ.IsSigma1 → PA ⊢ (σ ⟹ Prov T ⌜σ⌝)  -- faltam na Mathlib @56a0058 e no M-Core: ArithTheory, a hierarquia aritmética de sentenças, numeração de Gödel e o predicado Prov representável",
+  "nota": "resultado clássico da literatura (Hilbert–Bernays); a Obrigação 4.8 do próprio livro pede esta formalização"
+ },
+ "04-livro:4.5": {
+  "estado": "PROOF_REQUIRED",
+  "lean": [],
+  "tipo_alvo": "theorem pi1_independente_verdadeiro (T : ArithTheory) [T.ExtendsPA] (φ : Sentence ℒₒᵣ) (hφ : φ.IsPi1) : PA ⊢ (∼ Prov T ⌜∼φ⌝ ⟹ φ)  -- mesmos objetos ausentes de 4.4; segue de 4.4 aplicado a ∼φ",
+  "nota": "corolário de 4.4"
+ },
+ "04-livro:4.6": {
+  "estado": "PROOF_REQUIRED",
+  "lean": [],
+  "tipo_alvo": "theorem goedel2 (T : ArithTheory) [T.ExtendsPA] [T.Representable] : T.Consistent → ¬ (T ⊢ Con T)  -- objetos ausentes como em 4.4; pode ficar como hipótese explícita (Obrigação 4.8), nunca como axiom",
+  "nota": "resultado clássico (Gödel 1931); não formalizado no M-Core"
+ },
+ "04-livro:4.7": {
+  "estado": "PROOF_REQUIRED",
+  "lean": [],
+  "tipo_alvo": "theorem nenhuma_teoria_prova_inalcancavel (T : ArithTheory) [T.ExtendsPA] [T.Representable] : T.Consistent → ∀ ψ, ¬ (T ⊢ ∼ Prov T ⌜ψ⌝)  -- consequência de 4.6 (ψ := ⊥ dá Con T)",
+  "nota": "consequência de 4.6"
+ },
+ "04-livro:4.8": {
+  "estado": "PROOF_REQUIRED",
+  "lean": [],
+  "tipo_alvo": "termos de sigma1_completude e pi1_independente_verdadeiro (4.4, 4.5) para uma aritmética de primeira ordem definida dentro do M-Core, sem prova externa; goedel2 como hipótese explícita",
+  "nota": "obrigação declarada PROOF_REQUIRED no próprio PDF"
+ },
+ "04-livro:4.9": {
+  "estado": "OPEN_MATH",
+  "lean": [],
+  "tipo_alvo": "para cada P ∈ {BSD, NS (A), YM, Hodge} fiel: ∃ φ : ProjectiveFormula, φ ∈ Σ¹₂ ∪ Π¹₂ ∧ (P ↔ ⟦φ⟧)  -- falta uma codificação da hierarquia projetiva no M-Core/Mathlib e, para YM e Hodge, enunciados fiéis (L5, L3)",
+  "nota": "obrigação declarada OPEN_MATH no próprio PDF"
+ },
+ "04-livro:14.1": {
+  "estado": "PROOF_REQUIRED",
+  "lean": [],
+  "tipo_alvo": "theorem baker_gill_solovay : ∃ A B : Oracle, P^A = NP^A ∧ P^B ≠ NP^B  -- falta na Mathlib e no M-Core o modelo de máquina com oráculo (Turing.FinTM2 não tem oráculo) e as classes relativizadas",
+  "nota": "resultado publicado (SIAM J. Comput. 1975), citado como barreira; não formalizado"
+ },
+ "04-livro:14.2": {
+  "estado": "PROOF_REQUIRED",
+  "lean": [],
+  "tipo_alvo": "theorem razborov_rudich (hPRF : ExistsStrongPRF) : ¬ ∃ Φ : NaturalProperty, Φ.Useful SuperPolyCircuits NP  -- faltam circuitos booleanos com tamanho, funções pseudoaleatórias e a noção de prova natural",
+  "nota": "resultado publicado (JCSS 1997), condicional à existência de PRF; não formalizado"
+ },
+ "04-livro:14.3": {
+  "estado": "PROOF_REQUIRED",
+  "lean": [],
+  "tipo_alvo": "theorem aaronson_wigderson : ∃ A Ã, AlgExtension A Ã ∧ NP^A ⊆ P^Ã ∧ ∃ B B̃, AlgExtension B B̃ ∧ ¬ NP^B ⊆ P^B̃  -- faltam oráculos, extensões algébricas e classes relativizadas",
+  "nota": "resultado publicado (ACM TOCT 2009); não formalizado"
+ },
+ "04-livro:20.1": {
+  "estado": "OPEN_MATH",
+  "lean": [
+   "ATK.LigacaoNS.clayA_iff"
+  ],
+  "tipo_alvo": "∃ φ : Formula₂ (second-order arithmetic), φ.IsPi12 ∧ (ClayNS.A ↔ ⟦φ⟧)  -- falta a codificação real das soluções de Navier–Stokes em aritmética de segunda ordem",
+  "nota": "obrigação declarada OPEN_MATH no próprio PDF; a ligação do enunciado (A) ao alvo fiel está no kernel"
+ },
+ "04-livro:46.1": {
+  "estado": "PROOF_REQUIRED",
+  "forcar": true,
+  "lean": [
+   "ATK.ObligationChains.Beal_Caixas"
+  ],
+  "tipo_alvo": "metaenunciado sobre provabilidade: ∀ n, ¬ (T ⊢ (∀ caixa ≤ n, sem contraexemplo de Beal) ⟹ BealConjecture) para uma teoria T consistente que não decide Beal; exige o predicado de prova de 4.4 (ausente). Em Lean puro a implicação não é refutável sem decidir Beal",
+  "nota": "o PDF diz: fato lógico, não uma refutação no kernel"
+ }
+}

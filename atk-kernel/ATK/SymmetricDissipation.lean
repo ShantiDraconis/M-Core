@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
 namespace ATK.SymmetricDissipation
 theorem lower (d e : ℝ) (he : 0 < e) (h : e ≤ d) :
     (d-e)/d ≤ 2*(d-e)/(d+e) := by

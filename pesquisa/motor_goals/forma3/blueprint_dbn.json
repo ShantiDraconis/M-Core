@@ -1,0 +1,23 @@
+{
+ "schema": "mcore.blueprint.v1",
+ "alvo": "de Bruijn–Newman: RH ⟺ Λ ≤ 0 incondicional (e Λ = 0 com Rodgers–Tao)",
+ "fonte_do_grafo": "grafo N1–N10 colado pelo titular em 26/12 20:47, casado com o ATK do main",
+ "nos": [
+  {"id":"N1","obrigacao":"convergência da série Φ","lean":"ATK.XiPhi.Phi := ∑' n, phiT (cN n) u; ATK.XiMomentos.summable_phiT; ATK.XiCrescimento.Phi_cota","estado":"CLOSED_MATH (no build)","depende":[]},
+  {"id":"N2","obrigacao":"integrabilidade de H_t","lean":"ATK.DBN.peso_cota (|e^{tu²}Φ(u)|e^{yu} ≤ 160·e^{K}·e^{−u})","estado":"CLOSED_MATH (no build)","depende":["N1"]},
+  {"id":"N3","obrigacao":"H_t inteira","lean":"ATK.DBN.H_differentiable","estado":"CLOSED_MATH (no build)","depende":["N2"]},
+  {"id":"N4","obrigacao":"H₀ ↔ ζ","lean":"ATK.DBN.H_zero (H₀(z) = ξ(1/2+iz)/2), ATK.DBN.rh_iff_H0, rh_iff_zero_mem","estado":"CLOSED_MATH (no build)","depende":["N2"]},
+  {"id":"N5","obrigacao":"preservação dos zeros reais para t crescente (de Bruijn 1950)","lean":"∀ s ∈ ATK.DBN.S, ∀ t, s ≤ t → t ∈ ATK.DBN.S  (= ATK.DescargaCondicionais.DeBruijnMonotono)","estado":"OPEN_MATH (publicado, não formalizado)","depende":["N3","calor"]},
+  {"id":"N6","obrigacao":"zeros reais para t = 1/2 (de Bruijn 1950)","lean":"(1/2 : ℝ) ∈ ATK.DBN.S; o ATK usa a forma fraca S.Nonempty (= DeBruijnNaoVazio), que basta para N9","estado":"OPEN_MATH (publicado, não formalizado)","conferencia_do_enunciado":"correto: de Bruijn prova que H_t só tem zeros reais para t ≥ 1/2; com N5 basta 1/2 ∈ S","depende":["N3"]},
+  {"id":"N7","obrigacao":"S limitado inferiormente (Newman 1976)","lean":"BddBelow ATK.DBN.S  (= NewmanLimitado)","estado":"OPEN_MATH (publicado, não formalizado)","conferencia_do_enunciado":"correto: Newman prova Λ > −∞; com o sInf da Mathlib isso é BddBelow S (com S ≠ ∅)","depende":["N3"]},
+  {"id":"N8","obrigacao":"S fechado (Hurwitz)","lean":"ATK.DBNF.isClosed_S","estado":"CLOSED_MATH (no build)","depende":["N3"]},
+  {"id":"N9","obrigacao":"RH ⟺ Λ ≤ 0","lean":"ATK.DBN.rh_iff_Lambda_le_zero (hne hb hcl hup); ATK.DescargaCondicionais.rh_iff_Lambda_le_zero já com N8 provado","estado":"CONDICIONAL a N5, N6, N7","depende":["N4","N5","N6","N7","N8"]},
+  {"id":"N10","obrigacao":"ponte de Bruijn–Newman: RH ⟺ Λ = 0","lean":"ATK.DBN.rh_iff_Lambda_eq_zero (… hRT : 0 ≤ Λ)","estado":"CONDICIONAL a N9 e a Rodgers–Tao (0 ≤ Λ, publicado 2020, não formalizado)","depende":["N9","RT"]}
+ ],
+ "folhas_abertas":["N5","N6","N7","RT"],
+ "driver_nas_folhas":{"taticas":["trivial","rfl","decide","assumption","simp","norm_num","omega","positivity","linarith","tauto","simp_all","aesop","nlinarith","constructor","exact?"],"lados":["prova","refutação"],"resultado":"nenhuma folha fecha nem é refutada pelas táticas automáticas (arquivo folhas_dbn.json); cada uma exige a prova do artigo"},
+ "rotas_testadas_para_N7":[
+  {"rota":"desigualdades de Turán para γ_k(t)","resultado":"não fecha: ψ_t = ψ_Φ − 2t e a identidade de dispersão (ATK.TuranDispersao) tem o mesmo sinal para todo t"},
+  {"rota":"polinômios de Jensen de grau fixo d","resultado":"não fecha: quando t → −∞, γ_k(t) ≈ C·(4s)^{−k}(1 + O(k/s)), s = −t; em primeira ordem J^{d,0} = C(1 + X/4s)^d (raiz múltipla) e a correção de segunda ordem tem o sinal da log-concavidade de γ_k, que vale por Turán; então J^{d,0} fica hiperbólico para t muito negativo em cada grau fixo. A contradição só pode vir com grau crescendo com |t| ou de outro argumento (o de Newman usa a estrutura de Laguerre–Pólya ao longo de todo o fluxo do calor). Análise feita no papel, não formalizada"}
+ ]
+}

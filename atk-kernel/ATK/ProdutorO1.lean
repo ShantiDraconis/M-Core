@@ -1,6 +1,7 @@
 import ATK.GramDois
 import ATK.GamaCotas
 import ATK.RiemannConcrete
+import ATK.D3Exact.FinalCertificate
 
 /-!
 # Produtor O1 (`UniformLogBound`): a constante mínima e o máximo de `Q_N = D_N log(N + 2)`
@@ -200,6 +201,27 @@ theorem isGreatest_cert (h3 : CertD3) (h256 : CertD256) :
   rintro _ ⟨N, hN, rfl⟩
   exact Q_le_Q_um_cert h3 h256 hN
 
+
+/-- Certificado de D₃ agora produzido no kernel a partir do resíduo concreto, sem hipótese externa. -/
+theorem certD3_proved : CertD3 := by
+  unfold CertD3
+  convert ExactD3.D3_actual_bound using 1 <;> norm_num
+
+/-- O limite na janela inicial não requer mais o parâmetro h3. -/
+theorem Q_le_de_tres_proved {N : ℕ} (hN3 : 3 ≤ N) (hN : (N : ℝ) + 2 ≤ 2 ^ 14) :
+    Q N ≤ 9428 / 10 ^ 4 :=
+  Q_le_de_tres certD3_proved hN3 hN
+
+/-- Só D₂₅₆ fica como hipótese externa na janela até 2^165. -/
+theorem Q_le_Q_um_certD256 (h256 : CertD256) {N : ℕ} (hN : (N : ℝ) + 2 ≤ 2 ^ 165) :
+    Q N ≤ Q 1 :=
+  Q_le_Q_um_cert certD3_proved h256 hN
+
+/-- A existência do máximo de Q na janela finita usa apenas o certificado D₂₅₆. -/
+theorem isGreatest_certD256 (h256 : CertD256) :
+    IsGreatest (Q '' {N : ℕ | (N : ℝ) + 2 ≤ 2 ^ 165}) (Q 1) :=
+  isGreatest_cert certD3_proved h256
+
 end ATK.ProdutorO1
 
 #print axioms ATK.ProdutorO1.uniformLogBound_iff
@@ -210,3 +232,8 @@ end ATK.ProdutorO1
 #print axioms ATK.ProdutorO1.isGreatest_ate_23
 #print axioms ATK.ProdutorO1.Q_le_Q_um_cert
 #print axioms ATK.ProdutorO1.isGreatest_cert
+
+#print axioms ATK.ProdutorO1.certD3_proved
+#print axioms ATK.ProdutorO1.Q_le_de_tres_proved
+#print axioms ATK.ProdutorO1.Q_le_Q_um_certD256
+#print axioms ATK.ProdutorO1.isGreatest_certD256

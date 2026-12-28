@@ -1,6 +1,7 @@
 import ATK.ZeroClasses.PerronDirichlet
 import ATK.ZeroClasses.JSobRH
 import ATK.RHLogZeta
+import ATK.DInfinito
 
 /-!
 # O teorema de Littlewood para `Σ μ(n) n^{−s}` sob RH (rodada 46)
@@ -568,3 +569,14 @@ end ATK.ZeroClasses.LittlewoodMu
 #print axioms ATK.ZeroClasses.LittlewoodMu.entradas
 #print axioms ATK.ZeroClasses.LittlewoodMu.necessidadeRH
 #print axioms ATK.ZeroClasses.LittlewoodMu.rh_iff_DN_classico
+
+/-! Downstream proof, kept under the original name to avoid circular imports. -/
+namespace ATK.DInfinito
+
+/-- Equivalência com a necessidade descarregada pelo produtor existente. -/
+theorem rh_iff_dInf_eq_zero_proved : RiemannHypothesis ↔ dInf = 0 :=
+  rh_iff_dInf_eq_zero ATK.ZeroClasses.LittlewoodMu.necessidadeRH
+
+end ATK.DInfinito
+
+#print axioms ATK.DInfinito.rh_iff_dInf_eq_zero_proved

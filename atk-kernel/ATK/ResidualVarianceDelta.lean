@@ -48,9 +48,8 @@ theorem block_mean_obstruction (N : ℕ) (hN : 1 ≤ N)
     (∑ m ∈ Ico N (2*N), (f m - mean (Ico N (2*N)) f)^2) ≤
       4 * (N : ℝ)^2 *
         ∑ m ∈ Ico N (2*N), (f m - c)^2 / ((m : ℝ)*(m+1)) := by
-  apply block_obstruction
-  apply mean_centered
-  exact ⟨N, Finset.mem_Ico.mpr ⟨le_rfl, by omega⟩⟩
+  exact block_obstruction N hN f _ c
+    (mean_centered _ f ⟨N, Finset.mem_Ico.mpr ⟨le_rfl, by omega⟩⟩)
 
 end ATK.ResidualVarianceDelta
 #print axioms ATK.ResidualVarianceDelta.mean_centered

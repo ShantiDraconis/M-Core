@@ -118,10 +118,12 @@
       "efeito": "os dois agregados e o workflow global-closed-scope.yml não compilam na main; nenhum alvo padrão os importa",
       "origem_das_fontes": "m-core-p-vs-np@main (fecho de 77 módulos: 38 ausentes aqui, CNFStructure divergente; witness_guess_phase_polynomial só existe na versão imports/pnp/d0353f8a) e m-core-yang-mills@main (fecho de 40: 27 ausentes, 12 divergentes)",
       "quem_destrava": "escolher uma versão única por módulo e compilar em Lean 4.19.0; juntar versões divergentes sem kernel não é seguro",
-      "estado": "ABERTO"
+      "estado": "ABERTO",
+      "resolvido_em_parte": "25/12/2026: lean/MCore/FinalFail/RecoveredClosedFragments.lean compila no Lean 4.19.0 (PR #315, main 8c7bde3): CanonicalSATParserHeadProof refeito por run_erase_succ e P01GlobalParserBound com phaseSemantics_active no lugar de phaseSemantics_global, que não existe nem em m-core-p-vs-np; 8 teoremas, só propext, Classical.choice e Quot.sound",
+      "falta": "GlobalClosedScope.lean: B60ConcretePhysicalAdapter traz de m-core-yang-mills o fecho K11–K30 e YangMills/A1 (26 módulos, Mathlib em RegulatedConstruction) sobre K0–K10 próprios, que divergem dos K0–K10 do main (versões de m-core-p-vs-np); exige escolher uma versão de K0–K10 que compile os dois fechos. O teorema do agregado é condicional (não há habitante de B60). Os 26 módulos de m-core-yang-mills estão no ramo registro/bl013-20261224 (73c4853), que não vai ao main enquanto K0–K10 divergirem"
     }
   ],
-  "atualizado": "2026-12-24T21:40Z",
+  "atualizado": "2026-12-26T20:00Z",
   "bloqueios": [
     {
       "id": "B1",

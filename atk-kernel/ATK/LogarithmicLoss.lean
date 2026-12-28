@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
 namespace ATK.LogarithmicLoss
 theorem lower (d e : ℝ) (he : 0 < e) (hed : e ≤ d) :
     1 - e/d ≤ Real.log (d/e) := by

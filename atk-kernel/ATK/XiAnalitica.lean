@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
 import ATK.JensenTuran
 import ATK.RHTerminal
 import ATK.BaseRiemannXi

@@ -111,6 +111,7 @@ import ATK.FinalRootSystemTerminal
 import ATK.FinalRootSystemWitness
 import ATK.FltRegular.NumberTheory.CyclotomicRing
 import ATK.FltRegular.NumberTheory.SystemOfUnits
+import ATK.FechamentoDual
 import ATK.FrontierComposition
 import ATK.GeneratingLaws.Audit
 import ATK.GeneratingLaws.Composition
@@ -415,6 +416,32 @@ import ATK.UniversalResidualIdentity
 -- 24/12/2026: os 3 corrigidos no PR #305 (COMPILADO no gate, fonte 4a39c58) e SD001CompleteAudit sem as declarações
 -- repetidas (importa os módulos SD001 de mesmo enunciado).
 import ATK.ClassicalLogOrder
+import ATK.ClosedMathRotas
+import ATK.DInfinitoProvado
+import ATK.LigacaoBSDTestesProvado
 import ATK.ResidualCriticalOrder
 import ATK.SD001CompleteAudit
 import ATK.UniversalIndeterminacy
+import ATK.RHIndependentReduction
+import ATK.RHBilateral
+import ATK.ResidualVarianceDelta
+import ATK.WeightedVarianceHistorical
+import ATK.CompressionAudit
+import ATK.CompressionWitness
+import ATK.TransporteDBN
+import ATK.FaixaDeBruijn
+import ATK.CalorFaixaEscalar
+import ATK.CalorFaixaOp
+import ATK.CalorFaixa
+import ATK.CalorCosh
+import ATK.N6Montagem
+import ATK.Compressao8D
+import ATK.EnergiaNegativa
+import ATK.FltRegular.SmallNumbers.Seven.Hipoteses
+import ATK.RaizesReplay20261228
+import ATK.CovarianciaPeriodica
+import ATK.VarianciaPeriodica
+import ATK.LeisDependencia
+import ATK.JanelaPeriodica
+import ATK.DuaisRaizes
+import ATK.VonKoch.CotaImplicaRH

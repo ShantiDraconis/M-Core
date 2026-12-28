@@ -443,5 +443,243 @@
    }
   },
   "estado": "nenhuma lacuna nova fechada; FINAL_ROOT_CLASSICAL 0/7; a próxima conversão real de hipótese em teorema é formalizar um dos resultados publicados acima (o de menor custo é Newman, BddBelow S), o que é trabalho de dias em Lean e não cabe numa rodada do motor"
+ },
+ "rodada_20261226": {
+  "pedido": "26/12 19:51 'Avançar', 'Diminuir essas dependências', 'Arrumar todas essas lacunas'; 19:56 'Faz oque e necessário'; 20:14 'quais outros arquivos podem ser usados para preencher as hipóteses'",
+  "conferencia_checkpoints": {
+   "registro_mestre": "M-private universe/out/exact_parameter_worklist_20261225.json no commit b10f412 (ramo repair/exact-parameter-ledger-20261225): 2.836 linhas; pendentes 1.519 (UNVERIFIED 1.518 + EXACT_CANDIDATE_AWAITING_KERNEL 1); provas 750 (soma dos KERNEL_OK_*); refutações 76; correções 491; batem com o checkpoint colado. São rótulos do registro; os certificados por trás não foram recompilados aqui, salvo os abaixo",
+   "no_main_do_M_private": "o main (eed15ff) tem as 2.836 linhas todas UNVERIFIED; o checkpoint vive só no ramo",
+   "final_root_imports": "FINAL_ROOT.lean do main importa 106 módulos ATK; os 106 estavam no fecho de 446 módulos que compilou com rc=0 no pino 56a0058 (Railway 82bddb7e, a4d6d12, 25/12). O '74/98' é do replay do ambiente da outra frente (docs/ROOT_ROUND12_REPLAY_CERTIFICATE_20261226.json, primeira falha ATK.EdreiInteira), não do pino",
+   "ciclo": "o main 324b2b34 tinha um ciclo de imports de 71 módulos (DInfinito → LittlewoodMu → … → DInfinito, reintroduzido em ce461ffa); o merge do ramo repair/consolidated-delta-20261226-1805 (PR #330, 77680ae) o remove: 0 ciclos no grafo de imports do resultado"
+  },
+  "recompilado_aqui": {
+   "ambiente": "Lean 4.34.1, Mathlib d13f23b (local); VERIFICATION_REQUIRED até o pino",
+   "aceitos": [
+    "ATK.BealCaixasReflexao.caixa10 (versão fatiada por (a,b), 3 min)",
+    "ATK.BealCaixa14.caixa14 (225 reduções, 8,5 min)",
+    "ATK.D3Exact.* (7 módulos)",
+    "ATK.GramSchurScalarDelta",
+    "ATK.RHIndependentReduction",
+    "ATK.RHBilateral",
+    "ATK.ResidualVarianceDelta (corrigido)",
+    "ATK.WeightedVarianceHistorical (corrigido)",
+    "ATK.CompressionAudit",
+    "ATK.CompressionWitness"
+   ],
+   "axiomas": "todos só [propext, Classical.choice, Quot.sound]",
+   "nao_compilado": "ATK.ConcreteSchurGain (depende de ATK.GramDois, sem olean local)"
+  },
+  "prs": {
+   "330": "delta consolidado de 26/12 no main (sem ciclo)",
+   "331": "6 módulos de RH de 26/12 no ATKExtra; 2 correções: comentário aninhado em WeightedVarianceHistorical ('/-m-core' dentro de /- -/) e ordem das metas do apply em ResidualVarianceDelta (block_mean_obstruction saía com sorryAx)"
+  },
+  "K0_K10_GlobalClosedScope": {
+   "situacao": "lean/MCore/FinalFail/GlobalClosedScope.lean importa MCore.YangMills.A1.B60ConcretePhysicalAdapter, ausente em lean/; as duas cópias do repositório (imports/final-proof/YANG_MILLS/645b2999 e kernelaudit/outros/yang-mills) dependem de K0–K10, Boundary e Signature numa versão que difere da de lean/MCore (K7–K10 divergem; K11–K30 e A1/* ausentes em lean/)",
+   "escolha": "manter a versão atual de K0–K10 em lean/MCore: 95 dos 338 módulos de lean/MCore (a cadeia de P vs NP, inclusive RecoveredClosedFragments) dependem dela; trocar pela de YM quebraria essa cadeia. A carga de YM do GlobalClosedScope é um enunciado condicional (B60 → gap) e não descarrega hipótese; se for necessária, entra sob outro prefixo de módulo, sem tocar K0–K10",
+   "nao_feito": "compilar lean/MCore exige Lean 4.19.0 + Mathlib v4.19.0, que não estão neste ambiente"
+  },
+  "mapa_hipotese_arquivo": {
+   "metodo": "índice de 34.484 declarações (M-Core main com recuperado/, kernelaudit/, imports/; M-private main; M-Navier-Stokes main; 5 ramos de PRs abertos); candidato = teorema sem argumentos e sem sorry cujo tipo casa com a hipótese (identificadores comparados pelo sufixo); depois fecho de imports: recusado se o fecho tem axioma, sorry, módulo externo (Main = grh-lean, OAI.*) ou fica fora das raízes Lean; por fim checagem do nome resolvido no Lean",
+   "scripts": [
+    "pesquisa/motor_goals/indice.py",
+    "pesquisa/motor_goals/casar.py",
+    "pesquisa/motor_goals/fecho.py"
+   ],
+   "registro_mestre_1519": {
+    "com_candidato_textual": 22,
+    "descarregam_de_fato": [
+     {
+      "linha": 1092,
+      "hipotese": "AtaquePvsNP.PemPpoly",
+      "consumidor": "ATK.AtaquePvsNP.p_ne_np_de_ppoly",
+      "produtor": "ATK.PemPpoly.pemPpoly",
+      "conferido": "example : ATK.AtaquePvsNP.PemPpoly := ATK.PemPpoly.pemPpoly elaborado aqui; axiomas padrão; sobra NPnaoEmPpoly"
+     },
+     {
+      "linha": 804,
+      "hipotese": "AtaqueRH.TrocasInfinitas",
+      "consumidor": "ATK.AtaqueRH.hardy_of_trocas",
+      "produtor": "ATK.ZeroClasses.Hardy.trocasInfinitas",
+      "conferido": "HardyTeorema abre ATK.AtaqueRH (TrocasInfinitas) e já prova hardy := hardy_of_trocas trocasInfinitas; módulo no build (ATK.lean); não recompilado aqui (dependências sem olean local)"
+     }
+    ],
+    "recusados": {
+     "Main (grh-lean, regra: só referência)": "14 linhas de RiemannHypothesis/ZeroFora/Toeplitz/Li via ATK.HerancaRH, ATK.Terminal.RH, ATK.Cert.RecoveredRootFields",
+     "axiomas": "3 linhas via lean/MCore/FinalFail/FakeInhabitantHarness (7 axiomas)",
+     "externo OAI": "QuasiRH via atk-kernel/externo",
+     "fora das raízes": "RH_by_I_collapse, RH_final (kernelaudit/outros: outro RiemannHypothesis)",
+     "nome diferente": "linha 3 ('0 < c': outra constante c) e linhas 2028/2113 (phi de MordellWeilCorpo/Field sobre corpo geral, não o phi de MordellWeilDois/Numero sobre ℚ)"
+    }
+   },
+   "motor_31": {
+    "hipoteses": 20,
+    "descarregam": 0,
+    "nota": "nenhum teorema interno sem axioma tem o tipo de Modularidade, Hasse–Weil, GZK, Darmon–Merel, de Bruijn (não vazio, monotonia), Newman, Rodgers–Tao, ClayBSD, RankOpen, RefinedOpen, ConcreteFive, Hext, ⨅ D_N ≠ 0; QuasiRH só via OAI externo; FermatLastTheorem só em atk-fermat (fora das raízes, não usado)"
+   },
+   "mathlib": "na d13f23b não há modularidade, cota de Hasse, de Bruijn–Newman nem FLT completo (só n = 4 e a redução a primos ímpares); no pino 56a0058 não conferido"
+  },
+  "efeito_nas_pendencias": "1.519 → 1.517 se a outra frente registrar as linhas 804 e 1092 (não editei o registro mestre, que ela está mudando agora)",
+  "sha256": {
+   "mapa_mprivate": "64d0d1f8fcc4379e839554b678f935f424f71f1be469a0f9c732e9d3c75fd0c1",
+   "mapa_motor31": "1d5f567d1ff348b562ef075f5d4df9ae03859c6815270fe53f9ebdc3e9e02148"
+  },
+  "classico": "FINAL_ROOT_CLASSICAL 0/7"
+ },
+ "rodada_20261226_b": {
+  "pedido": "26/12 20:24 'Formalizae oque for preciso'; 20:25 cruzamento por tipo matemático, não por nome; 20:31 'Aprimore rode avance diminua as dependencias' e arquitetura prova/refutação/composição",
+  "indicadores_antes": {
+   "hipoteses_pendentes": 1512,
+   "consumidores_pendentes": 1312,
+   "circulares": 85,
+   "publicados_sem_formalizacao": 31,
+   "final_root": "0/7",
+   "fonte": "registro mestre M-private (ramo repair/exact-parameter-ledger-20261225) e MOTOR_GOALS"
+  },
+  "baixas_conferidas": {
+   "1092": "ATK.Round15.row1092_exact, certificado docs/PNP_PEMPOLY_EXACT_ROW1092_20261226.json no M-Core 12114bd (Lean 4.35, axiomas padrão); não contada de novo",
+   "804": "marcada pela outra frente (M-Core 848b33e); não contada de novo"
+  },
+  "mathlib_pino_56a0058": "conferida a árvore do commit: FLT só n = 3 e 4 (NumberTheory/FLT), curvas elípticas com LFunction e Reduction só como definições; nada de modularidade, cota de Hasse–Weil, Gross–Zagier–Kolyvagin, Darmon–Merel ou de Bruijn–Newman",
+  "cruzamento_por_tipo": {
+   "metodo": "comando Lean #casar_tipos (pesquisa/motor_goals/Casar.lean.tail, sobre o MotorCore): para cada consumidor presente no ambiente, abre o tipo com forallTelescope; para cada hipótese Prop (com as variáveis anteriores no contexto) busca nos teoremas ATK/MCore por cabeça à vista (whnfR) e desdobrada (whnfD), testa isDefEq em transparência padrão com especialização dos parâmetros por metavariáveis e instâncias sintetizadas, e só aceita se o lema-ponte (∀ contexto, H := prova especializada) passa no kernel (addDecl) com axiomas padrão e sem módulo externo",
+   "ambiente": "Lean 4.34.1, Mathlib d13f23b, 351 módulos ATK compilados aqui (7.127 teoremas ATK/MCore)",
+   "entrada": {
+    "linhas_pendentes": 1513,
+    "consumidores_do_motor": 33
+   },
+   "resultado": {
+    "consumidores_fora_do_ambiente": 1396,
+    "consumidores_no_ambiente": 150,
+    "hipoteses_Prop_testadas": 262,
+    "pontes_aceitas_pelo_kernel": 6,
+    "descargas_novas": 0,
+    "leitura": "as 6 pontes são IsClosed ATK.DBN.S := ATK.DBNF.isClosed_S em quatro consumidores de de Bruijn–Newman; essa hipótese já está baixada no registro (linha 1522). As 1.396 linhas restantes nomeiam consumidores de outros repositórios (mvei-formal-public, atk-p-vs-np-public, atk-beal-public, clay-riemann-proof…) que não estão no M-Core"
+   },
+   "grupos_por_forma": {
+    "formas_distintas": 1390,
+    "formas_repetidas": 85,
+    "linhas_nas_formas_repetidas": 208,
+    "maiores": "RiemannHypothesis (7), InP CanonicalSAT (6), endpoints de BealQ10 (5–6), P = NP (3): cada grupo grande é o próprio problema ou equivalente, então não há produtor que descarregue muitos consumidores de uma vez"
+   }
+  },
+  "newman": {
+   "alvo": "BddBelow ATK.DBN.S (Newman 1976)",
+   "decomposicao": [
+    "N1 coeficientes: B_t(−z²) = H_t(z) com a_n(t) = ∫₀^∞ e^{tu²}Φ(u)u^{2n}du/(2n)! (generaliza ATK.XiMomentos.aXi_eq_mom)",
+    "N2 ordem < 1 de B_t em w (generaliza ATK.XiCrescimento)",
+    "N3 t ∈ S ⇒ zeros de B_t reais negativos (generaliza rh_iff_Theta)",
+    "N4 hadamard_tn e JensenPolya ⇒ desigualdades de Turán/Jensen para γ_k(t)",
+    "N5 contradição assintótica quando t → −∞"
+   ],
+   "achado_refutacao_da_rota": "a rota por desigualdades de Turán não fecha Newman: pela identidade de dispersão de ATK.TuranDispersao, com K_t(u) = e^{tu²}Φ(u) tem-se ψ_t(u) = −K_t′/(uK_t) = ψ_Φ(u) − 2t, e a diferença ψ_t(t₁) − ψ_t(t₂) não depende de t; logo (2m+3)γ_{m+1}² − (2m+1)γ_mγ_{m+2} tem o mesmo sinal para todo t e, se ψ_Φ é crescente (lema de Csordas), as desigualdades de Turán valem para todo t. A contradição N5 precisa de condições de Jensen de grau maior ou de outro argumento (o de Newman usa a estrutura de Laguerre–Pólya ao longo de todo o fluxo do calor)",
+   "estado": "OPEN_MATH; nenhum lema novo aceito pelo kernel nesta rodada"
+  },
+  "regra_de_parada": "dois ciclos seguidos (cruzamento por tipo e Newman) sem resultado novo no kernel: parei, como pedido",
+  "indicadores_depois": {
+   "hipoteses_pendentes": 1512,
+   "consumidores_pendentes": 1312,
+   "circulares": 85,
+   "publicados_sem_formalizacao": 31,
+   "final_root": "0/7"
+  },
+  "sha256": {
+   "cruzamento": "b11804de1d83a17c4607ccae1f969889614539bf043bc456ffe49ca1cdbf3284"
+  }
+ },
+ "rodada_20261226_c": {
+  "pedidos": [
+   "26/12 20:40 trazer os repositórios",
+   "20:42 aplicar as formas 1 2 3 4",
+   "20:45 construir as duas (blueprint e suporte à forma 4)",
+   "21:17 DAG com ligações demonstradas",
+   "21:20 síntese de produtores"
+  ],
+  "indicadores_antes": {
+   "pendencias_informadas": 1475,
+   "fonte": "checkpoint ed81811 do M-private (Round 16)",
+   "final_root_classical": "0/7"
+  },
+  "indicadores_depois": {
+   "unverified_no_registro": 1468,
+   "fonte": "M-private repair/exact-parameter-ledger-20261225 em b48cba3 (21:25), baixas da outra frente",
+   "baixas_deste_motor": 0,
+   "folhas_fundidas_por_transporte": 2,
+   "final_root_classical": "0/7"
+  },
+  "forma_1_produtor_existente": {
+   "lean_4_19": "60 subprojetos de mvei-formal-public, atk-p-vs-np-public, atk-math-core-public, atk-beal-public; 4.536 módulos compilados aqui sem Mathlib; 193 consumidores no ambiente, 187 hipóteses Prop; 3 pontes aceitas pelo kernel, todas de hipóteses já baixadas (1488, 2725)",
+   "lean_4_34_m_core": "1.546 entradas, 150 consumidores no ambiente; 6 pontes, todas IsClosed DBN.S (já baixada)",
+   "resultado": "nenhuma baixa nova",
+   "resumo": "pesquisa/motor_goals/busca_lean419/resumo.json, achados.json"
+  },
+  "forma_2_composicao": {
+   "busca": "premissas fechadas por um nível e ligação por equivalência (A ↔ H com prova de A) acrescentadas ao #casar_tipos e ao #busca",
+   "resultado": "nenhuma baixa nova nos dois ambientes",
+   "novo_no_kernel": "ATK.TransporteDBN.ponteDBN_de_folhas: a ponte padrão de de Bruijn–Newman (linha 1860) composta das três folhas de ATK.DBN, com IsClosed provado"
+  },
+  "forma_3_matematica_publicada": {
+   "blueprint": "pesquisa/motor_goals/forma3/blueprint_dbn.json (N1–N10)",
+   "fechados": "N1, N2, N3, N4, N8 em ATK.DBN; N3, N4, N8 de PontesRH por transporte",
+   "abertos": "N5 (monotonia, de Bruijn), N6 (S não vazio), N7 (S limitado inferiormente, Newman), Rodgers–Tao",
+   "outra_frente_df13bff": "7 módulos Newman* são andaime e equivalências com BddBelow como hipótese (threshold_exact, newman_of_closed_upper_set); N7 segue aberto; ledger_reductions 0 no próprio certificado",
+   "driver_de_folhas": "pesquisa/motor_goals/forma3/folhas_dbn.json: aesop, nlinarith, positivity, norm_num, omega, exact? não fecham nem refutam N5, N6, N7"
+  },
+  "forma_4_matematica_nova": {
+   "beal_caixa_16": "pesquisa/motor_goals/forma4/BealCaixa16.lean: 289 células por decide +kernel, aceito no kernel local (d13f23b), axiomas padrão, 19 min; fora do build; VERIFICATION_REQUIRED até rodar no pino; nenhuma linha do registro consome caixa ≤ 16",
+   "variantes_com_ponto_de_quebra": [
+    "Turán vale para todo t: não separa t < Λ",
+    "Jensen de grau fixo vale para t → −∞: não separa",
+    "Beal sem contraexemplo até 16 (caixa), sem passagem ao universal"
+   ]
+  },
+  "regra_de_parada": "dois ciclos seguidos sem baixa nova nas formas 1 e 2 (cruzamento por tipo e repetição com equivalências); o único resultado novo no kernel é o transporte ATK.TransporteDBN",
+  "arestas": "registro/GRAFO_ARESTAS_DBN_20261226.json"
+ },
+ "rodada_20261226_d": {
+  "pedido": "26/12 21:39 formalizar N6 e N7; 21:41 mudar de estratégia, normalização do TransporteDBN, separar publicado de conjectura",
+  "separacao": {
+   "publicado_nao_formalizado": [
+    "de Bruijn 1950: faixa encolhe sob o calor, S ≠ ∅ (N6) e monotonia (N5)",
+    "Newman 1976: Λ > −∞ (N7)",
+    "Rodgers–Tao 2020: Λ ≥ 0",
+    "Platt–Trudgian 2021: Λ ≤ 0,2 (padrão)"
+   ],
+   "conjectura_aberta": [
+    "Λ ≤ 0 (equivale a RH)"
+   ]
+  },
+  "parametros_conferidos": {
+   "padrao_PontesRH": {
+    "semilargura_inicial": 1,
+    "limite_de_Bruijn": "1/2",
+    "Platt_Trudgian": "1/5"
+   },
+   "ATK_DBN": {
+    "semilargura_inicial": "1/2 (H_0 = gXi/2, zeros em |Im z| < 1/2)",
+    "limite_de_Bruijn": "1/8",
+    "Platt_Trudgian": "1/20"
+   },
+   "motivo": "H_t(z) = H^DBN_{t/4}(z/2)/4 (ATK.TransporteDBN.H_escala); a taxa Δ² − 2t é a mesma nas duas escalas",
+   "tabela_de_e02d676": "invertida: atribui 1, 2 e 1/5 ao ATK"
+  },
+  "novo_no_kernel": {
+   "ATK.FaixaDeBruijn.faixa_media": "P real com raízes em (Im)² ≤ Δ² ⇒ zeros de P(z+ia)+P(z−ia) reais ou com (Im)² + a² ≤ Δ²",
+   "ATK.CalorFaixa.tendsto_iter_op": "cos(√(2λ/n)·D)^n p → e^{−λD²}p coeficiente a coeficiente",
+   "ATK.CalorFaixa.faixa_de_tendsto": "Hurwitz para polinômios com faixa",
+   "ATK.CalorFaixa.faixa_calorExato": "p real, raízes com (Im)² ≤ B, λ ≥ 0 ⇒ raízes de e^{−λD²}p com (Im)² ≤ máx(B − 2λ, 0) (de Bruijn, caso polinomial; B = 0 é Pólya)",
+   "axiomas": "propext, Classical.choice, Quot.sound (local, Lean 4.34.1 + Mathlib d13f23b); lemas da Mathlib conferidos no pino 56a0058, build no pino não rodado"
+  },
+  "produtores_da_outra_frente_compilados": {
+   "146b5d0 NewmanLowerBoundProducer": "4 teoremas, axiomas padrão; commit fora de qualquer ramo",
+   "e02d676 NewmanStripEndpoint": "2 teoremas, axiomas padrão; reduz N6 à contração de faixa para H_t"
+  },
+  "falta_para_N5_N6": [
+   "passar do polinômio a H_t: aproximar H_0 por polinômios reais com zeros em |Im| < 1/2 (Hadamard de ξ existe em ATK.ZeroClasses.Hadamard)",
+   "representar H_t = e^{−tD²}H_0 como média gaussiana e passar ao limite com cota de crescimento uniforme",
+   "Hurwitz para funções inteiras",
+   "para N5 em t₀ qualquer: Hadamard para H_{t₀} (generalizar a prova de ATK.ZeroClasses.Hadamard a funções inteiras de ordem < 2)"
+  ],
+  "falta_para_N7": "testemunha H_{t₀}(z₀) = 0 com Im z₀ ≠ 0 para t₀ muito negativo (argumento de Newman); com N5, 146b5d0 dá BddBelow",
+  "baixas_no_registro": 0
  }
 }

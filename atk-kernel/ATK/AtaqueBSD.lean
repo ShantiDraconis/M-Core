@@ -34,6 +34,7 @@ O resultado é clássico (Coates–Wiles, 1977); o que é novo aqui é a reduç�
 publicadas e a uma estimativa elementar certificada. Nada aqui prova BSD em geral.
 -/
 import ATK.LigacaoBSDTestes
+import ATK.BSDSharpBound
 import ATK.BaseRiemannTeta
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
@@ -70,6 +71,13 @@ def PonteModular (ε : ℂ) : Prop :=
 /-- **Ponte P2** (cota dos coeficientes): `|aₙ| ≤ n`. -/
 def CotaCoef : Prop := ∀ n : ℕ, ‖coef W n‖ ≤ n
 
+/-- Universal actual coefficient bound, via the global Euler product. -/
+theorem cotaCoef_all (W : WeierstrassCurve ℚ) : CotaCoef W := by
+  intro n
+  unfold coef
+  rw [Complex.norm_intCast, ← Int.cast_abs]
+  exact_mod_cast ATK.BSDGlobalEuler.lFunction_abs_bound_sharp W n
+
 variable {W c}
 
 theorem coef_zero : coef W 0 = 0 := by simp [coef]
@@ -82,6 +90,11 @@ theorem norm_termo_le (hK : CotaCoef W) (n : ℕ) (x : ℝ) :
     ‖coef W n * (Real.exp (-(c * n * x)) : ℂ)‖ ≤ n * Real.exp (-(c * x)) ^ n := by
   rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), exp_nat]
   exact mul_le_mul_of_nonneg_right (hK n) (by positivity)
+
+/-- Original norm bound with its coefficient premise discharged. -/
+theorem norm_termo_le_all (n : ℕ) (x : ℝ) :
+    ‖coef W n * (Real.exp (-(c * n * x)) : ℂ)‖ ≤ n * Real.exp (-(c * x)) ^ n :=
+  norm_termo_le (cotaCoef_all W) n x
 
 theorem summable_maj {r : ℝ} (hr0 : 0 ≤ r) (hr : r < 1) :
     Summable fun n : ℕ => (n : ℝ) * r ^ n := by
@@ -608,3 +621,6 @@ end ATK.AtaqueBSD
 #print axioms ATK.AtaqueBSD.exp_neg_c32
 #print axioms ATK.AtaqueBSD.bsd_posto_curva32
 #print axioms ATK.AtaqueBSD.clay_curva32_de_pontes
+
+#print axioms ATK.AtaqueBSD.cotaCoef_all
+#print axioms ATK.AtaqueBSD.norm_termo_le_all

@@ -1,0 +1,26 @@
+{
+  "gerado_em": "2026-12-28",
+  "pino": {"lean": "4.35.0", "mathlib": "56a0058"},
+  "build": {
+    "servico": "Railway mcore-lean-audit",
+    "deploy": "b6d89750",
+    "commit_testado": "c91f1e44d027825b8b64cf135ab2e4f1fca1c532",
+    "escopo": "main + PRs #339-#345 + reparo (DInfinitoProvado, N7TerminalReplay, N6CenteredShift) + Compressao8D",
+    "resultado": "todos os modulos compilam exceto ATK.N6CenteredCopies (#342) e seus dependentes (#342/#343)",
+    "sha256_build_log_prefixo": "b859f422",
+    "sha256_axiomas_log_prefixo": "2ba17116",
+    "axiomas_fora_do_padrao": 0
+  },
+  "mesclado_neste_pr": ["#339", "#340", "#341", "#344", "#345", "reparo DInfinitoProvado", "reparo N7TerminalReplay", "Compressao8D", "VARREDURA_REGISTRO_20261227"],
+  "fica_aberto": ["#342", "#343", "correcao de N6CenteredCopies.liftCopies_mem na branch reparo/pino-339-345 (compila no 4.34, nao testada no 4.35)"],
+  "consumidores_com_print_axioms": {
+    "ATK.Row1103ExactReplay": ["replay", "row1103_refuted"],
+    "ATK.N5TerminalReplay": ["N5"],
+    "ATK.N6TerminalReplay": ["N6", "S_nonempty", "Lambda_le_one_eighth"],
+    "ATK.N7TerminalReplay": ["N7", "Lambda_between", "RH_iff_Lambda", "standard_bridge", "original_standard_consumer"],
+    "ATK.Compressao8D": ["card_essenciais_le_mu", "mu_le_oito", "reducao", "essenciais_hoje", "mu_hoje"],
+    "axiomas": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "varredura_ciclos": {"modulos": 1028, "imports_faltando": 0, "ciclos": 0},
+  "observacao": "RH_iff_Lambda e uma equivalencia (RH <-> Lambda <= 0); RH segue aberta. FINAL_ROOT_CLASSICAL 0/7."
+}
