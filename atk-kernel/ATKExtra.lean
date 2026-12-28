@@ -436,3 +436,5 @@ import ATK.CalorCosh
 import ATK.N6Montagem
 import ATK.Compressao8D
 import ATK.EnergiaNegativa
+import ATK.FltRegular.SmallNumbers.Seven.Hipoteses
+import ATK.RaizesReplay20261228
