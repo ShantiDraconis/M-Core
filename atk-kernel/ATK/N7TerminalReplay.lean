@@ -40,7 +40,7 @@ theorem not_all_negative : ∃ n : ℕ, (-(n:ℝ)^2) ∉ S := by
     filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
     have hh := sample_four n hn (h n) 100 100 (by norm_num) (by norm_num)
     norm_num at hh ⊢
-    rw [show Real.sqrt (100:ℝ)=10 by rw [show (100:ℝ)=(10:ℝ)^2 by norm_num,Real.sqrt_sq (by norm_num)],show Real.sqrt (400:ℝ)=20 by rw [show (400:ℝ)=(20:ℝ)^2 by norm_num,Real.sqrt_sq (by norm_num)]] at hh
+    try rw [show Real.sqrt (100:ℝ)=10 by rw [show (100:ℝ)=(10:ℝ)^2 by norm_num,Real.sqrt_sq (by norm_num)],show Real.sqrt (400:ℝ)=20 by rw [show (400:ℝ)=(20:ℝ)^2 by norm_num,Real.sqrt_sq (by norm_num)]] at hh
     exact hh
   have hl := (sample_limit 10).mul ((sample_limit (Real.sqrt 300)).pow 3)
   have hr := (sample_limit 20).mul ((sample_limit (Real.sqrt 200)).pow 3)
