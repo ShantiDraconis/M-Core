@@ -384,14 +384,17 @@ aceito pelo kernel, ou ser marcada como ainda sem certificado.}
 repositório para a revisão do autor, está na Seção~2 do artigo correspondente
 (\F{papers/pdf/05-solucao-*.pdf}).
 
-\section{Rota formalizada e estado no commit \solpin}
+\section{Rota formalizada e estado no commit \solestadopin}
 \label{sec:rota-rh}
 As tabelas abaixo são geradas por \F{papers/05-solucoes/gen_solucoes.py} a partir de
 \F{atk-kernel/FINAL_ROOT/FINAL_ROOT.json} (blob \texttt{\solfrblob}) no commit \texttt{\solpin}.
 Cada local foi conferido no código Lean desse commit; os caminhos são relativos a
 \F{atk-kernel/}. ``Checkpoint do gate'' é o último resultado do gate de kernel para o módulo da
 declaração (\F{registro/KERNEL_DELTA.json}): \st{COMPILADO} quer dizer que o módulo compilou no
-gate, e o estado \st{VERIFIED} vem da auditoria de axiomas do registro.
+gate, e o estado \st{VERIFIED} vem da auditoria de axiomas do registro. Os estados são os do commit
+\texttt{\solestadopin}, pelo mapa de enunciados \F{papers/mapa-enunciados}: um elo que o registro dá
+como \st{VERIFIED} ou \st{CLOSED_MATH}, mas cuja fonte mudou depois da auditoria de axiomas, aparece
+como \st{VERIFICATION_REQUIRED}, com o motivo sob a linha.
 
 \input{gerado/rota-rh}
 

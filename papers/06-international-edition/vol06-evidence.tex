@@ -65,10 +65,14 @@ recompilation: an axiom print over the existing build would decide them. The lin
 changed after the audit needs one incremental rebuild of those modules.
 
 \section{Divergences between the PDFs and today}
-\ndiv{} units print a state that differs from today's; \ndivvr{} of them were \sx{VERIFIED}
-when the PDF was generated and are \sx{VERIFICATION_REQUIRED} now because their file changed
-afterwards. The list is the work queue for the next audit.
-\input{generated/table-divergences.tex}
+The map compares the state printed in each PDF with the state computed today. Before the
+correction of 27~December 2026, 51 units differed: 48 rows of the route tables of the solution
+articles and of the book, and three numbered statements, almost all printed as \sx{VERIFIED} while
+their source had changed after the audit. The route tables are now regenerated with today's states
+(\F{papers/05-solucoes/estado_hoje.py} weakens a registry \sx{VERIFIED} or \sx{CLOSED_MATH} whose
+source changed, and never promotes), and the three statements were corrected by hand. At
+\texttt{\pin}, \ndiv{} units differ.
+\ifnum\ndiv>0 \input{generated/table-divergences.tex}\fi
 
 \section{Rebuilding}
 \begin{applicationbox}[: for an independent reader]

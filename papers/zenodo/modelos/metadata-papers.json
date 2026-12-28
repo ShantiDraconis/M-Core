@@ -1,0 +1,38 @@
+{
+  "01-final-root": {
+    "title": "FINAL_ROOT: a kernel-checked closure criterion and a no-null status discipline for proof obligations in a multi-repository Lean 4 development",
+    "description": "<p>We describe the verification layer of M-Core, a Lean 4/Mathlib development that organises work on several open problems as a finite list of proof obligations. The first part is a small piece of formal mathematics: an obligation index, a closure predicate, and a dependent type FINAL_ROOT whose inhabitants are exactly the certified closures. We prove that closure is equivalent to the absence of an open obligation, that every inhabitant of FINAL_ROOT yields every terminal statement it covers, and that FINAL_ROOT S is inhabited if and only if the specification S is satisfied, so all mathematical content sits in the choice of S. The second part is a bookkeeping discipline: every obligation carries one of eight explicit states (no null), a parametrised description of what is missing, and an evidence record (file, declaration, content hash, build record, axiom list). We report the state of the 24 registered obligations. Nothing in this paper proves or claims any open conjecture: FINAL_ROOT is not inhabited for the pinned specification, and the nine producer obligations remain open problems. An addendum describes the proof/refutation transfer calculus and a candidate direct route, with the kernel state of each declaration, and shows why the mere existence of a proof-or-refutation term is not evidence.</p>",
+    "keywords": [
+      "Lean 4",
+      "Mathlib",
+      "formal verification",
+      "proof obligations",
+      "proof assistants",
+      "kernel checking"
+    ]
+  },
+  "02-veritas": {
+    "title": "Evidence vectors with a friction field: a kernel-checked nine-valued bilattice extending Belnap–Dunn",
+    "description": "<p>We present a small many-valued semantics used in the M-Core project to annotate the status of mathematical claims. A truth value is a pair (μ, λ) of graded evidence for and against a claim, with grades in {0, ½, 1}; the nine values form the product bilattice of the three-element chain, and its four corners are Belnap's FOUR, on which the logic coincides with first-degree entailment. We record, with machine-checked proofs in Lean 4 using only the core library, the De Morgan and interlacing laws, failure of explosion and of excluded middle, the coexistence axis μ = λ as the fixed points of negation, a lossless percentage decomposition, and the friction field F(x) = ¬x − x. We describe a total division in which 0/0 and 0·∞ are a designated indeterminate value, and prove in Lean that it maps onto Carlström's wheel of fractions by a multiplicative homomorphism that forgets exactly the provenance of degenerate quotients; a calculus of exact points; and the eight-axis product state with separate classical and coexistence layers. The axis carries no Boolean verdict, so this layer cannot by itself certify any closure.</p>",
+    "keywords": [
+      "bilattice",
+      "Belnap–Dunn",
+      "first-degree entailment",
+      "paraconsistent logic",
+      "wheel theory",
+      "Lean 4"
+    ]
+  },
+  "03-rh-criteria": {
+    "title": "The Nyman–Beurling–Báez-Duarte criterion in both directions, Bohr–Landau, and the status of the conditional routes: a Lean 4/Mathlib formalisation report",
+    "description": "<p>We report kernel-checked formalisations, in Lean 4 with Mathlib, of classical results around the Riemann hypothesis (RH) and of three bridge theorems used in the M-Core project. For the Báez-Duarte distance D_N we formalise both directions of the criterion RH ⟺ D_N → 0, with RH taken verbatim from Mathlib; sufficiency follows the Mellin-transform argument of Nyman and Beurling, and necessity uses a smoothed Möbius mollifier and a smoothed Perron formula. We also formalise the Bohr–Landau theorem unconditionally, the enstrophy blow-up criterion and the Cook–Levin theorem over faithful models, and two fidelity theorems linking those models to the official problem statements. Every result cited is unconditional or an equivalence; none of them proves RH or any other open problem, and we list the conditional routes present in the repository together with their premises, all of which are RH itself, an equivalent of it, or a statement stronger than it.</p>",
+    "keywords": [
+      "Riemann hypothesis",
+      "Nyman–Beurling criterion",
+      "Báez-Duarte",
+      "Bohr–Landau",
+      "Lean 4",
+      "Mathlib"
+    ]
+  }
+}

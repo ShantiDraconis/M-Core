@@ -144,7 +144,8 @@ w('table-vr.tex', r'\begin{tabular}{@{}lr@{}}\toprule Situation of the \st{VERIF
   '\n'.join('%s & %d\\\\' % (k, v) for k, v in vr.most_common()) + r'\bottomrule\end{tabular}')
 
 # divergences printed vs today
-div = [u for u in MAP['unidades'] if u.get('estado_impresso_no_pdf') and u['estado_impresso_no_pdf'] != u['estado']]
+div = [u for u in MAP['unidades'] if u.get('estado_impresso_no_pdf') and u['estado_impresso_no_pdf'] != u['estado']
+       and not (u['estado_impresso_no_pdf'] == 'CLOSED_FDE' and u['estado'] == 'VERIFIED')]
 lines = []
 for u in div:
     l = u['lean'][0] if u['lean'] else {}
