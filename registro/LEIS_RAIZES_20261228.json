@@ -151,5 +151,101 @@
   "falta": "cauda diádica no modelo contínuo; constante 5/12; janela H_N < k < K_N"
  },
  "compilacao": "pino local Lean 4.35.0 / Mathlib 56a00585 e 4.34.1; axiomas padrão (dual sem axiomas); registro/evidence/LeisJanela_pin435_20261228.log",
- "estado": "RH aberta; FINAL_ROOT_CLASSICAL 0/7"
+ "estado": "RH aberta; FINAL_ROOT_CLASSICAL 0/7",
+ "duais_20261228_2152": {
+  "pedido": "Aplicar os duais (28/12 21:52) e auditar a 1032 (21:54)",
+  "registro_base": "M-private ledger blob 4b1407a8 (PR #176): 625 UNVERIFIED, 56 raízes abertas",
+  "aplicados": [
+   {
+    "par": [
+     930,
+     740
+    ],
+    "lei": "equivalencia/dual",
+    "termo": "MCore.T6_beal_iff_frontier : BealConjecture ↔ ¬ Nonempty T6PrimitiveSolution",
+    "fonte": "atk-beal-public d8be6fb777, branches/m-core-beal/attack_post-t36e-conductor-level-20260920/lean/MCore/V012.lean (BealSpecification idêntica à da raiz 930, sha256 6f880a8c…)",
+    "verificacao": "pino local Lean 4.35.0, axiomas propext e Quot.sound; registro/evidence/DualBeal_pin435_20261228.log"
+   },
+   {
+    "par": [
+     972,
+     988
+    ],
+    "lei": "dual literal",
+    "termo": "ATK.DuaisRaizes.rh_refutacao_iff : RH.refutacao ↔ ¬ RiemannHypothesis := Iff.rfl; rh_bifurcacao; rh_exclusao",
+    "fonte": "atk-math-core-public ffc111a3ad e M-Core ATK/Termos.lean (mesma definição)",
+    "verificacao": "Lean 4.34.1 local (a cadeia de ATK.Termos não está construída no pino local); registro/evidence/DuaisRH_434_20261228.log"
+   }
+  ],
+  "nao_aplicados": [
+   {
+    "par": [
+     705,
+     2085
+    ],
+    "motivo": "modelos diferentes: 705 é InP (SATBits circuitBitEncoding) sobre BitLanguage (CanonicalFinalProof, tempo em x.length, todas as cadeias de bits); 2085 é EncodedUniversalSATFailure sobre Circuit → Prop (EncodedFinalProof, tempo em EncodedCircuitSize). 2085 ↔ ¬EncodedInP SATLanguage é dual dentro do modelo codificado, mas não há no repositório ponte InP (SATBits circuitBitEncoding) ↔ EncodedInP SATLanguage",
+    "o_que_falta": "provar essa ponte de modelos (fidelidade da codificação)"
+   },
+   {
+    "par": [
+     972,
+     2137
+    ],
+    "motivo": "2137 (∀C ∃x≥2, C√x log²x < |ψ(x)−x|) não é ¬RH por definição: 2137 ⇒ ¬RH precisa de von Koch (RH ⇒ |ψ(x)−x| ≤ c√x log²x) e ¬RH ⇒ 2137 precisa do teorema de oscilação de Landau; nenhum dos dois está no kernel",
+    "o_que_falta": "formalizar von Koch; aí 2137 fica dominada pela 988 sem dupla contagem"
+   }
+  ],
+  "collatz": {
+   "linhas_UNVERIFIED": [
+    1032,
+    1165,
+    1167,
+    1168,
+    2142,
+    2146,
+    2147,
+    2148
+   ],
+   "repo": "collatz_reverse-tree",
+   "dependentes_fora_do_repo": 0,
+   "lean_no_M-Core_que_cita_Collatz": 0,
+   "proposta": "transferir as 8 linhas para um registro de problemas independentes; não marcar como provadas nem refutadas",
+   "outros_fora_dos_sete_para_auditar": {
+    "millennium-poincare-symbolic": [
+     1185,
+     1186,
+     2540
+    ],
+    "pi-border-primes": [
+     1366,
+     1402
+    ],
+    "The-Algebra-of-Ideterminate-I": [
+     828,
+     1688,
+     2033,
+     2034,
+     2036,
+     2044
+    ]
+   }
+  },
+  "contagem": {
+   "perguntas_antes": 54,
+   "duais_aplicados": 2,
+   "perguntas_depois": 52,
+   "apos_transferir_collatz": 51,
+   "nota": "54 = 56 do registro menos 2274 e 2300 (dominadas pela 2630); 705/2085 e 972/2137 ficam separados"
+  },
+  "delta": {
+   "demonstracao": 0,
+   "consolidacao": [
+    "740 alias dual de 930",
+    "988 alias dual de 972"
+   ],
+   "transferencia": "8 linhas Collatz (proposta)",
+   "baixas": 0
+  },
+  "estado": "RH aberta; FINAL_ROOT_CLASSICAL 0/7"
+ }
 }
