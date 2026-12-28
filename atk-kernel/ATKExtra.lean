@@ -443,3 +443,4 @@ import ATK.CovarianciaPeriodica
 import ATK.VarianciaPeriodica
 import ATK.LeisDependencia
 import ATK.JanelaPeriodica
+import ATK.DuaisRaizes
