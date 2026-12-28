@@ -1,0 +1,155 @@
+{
+ "data": "2026-12-28",
+ "fonte_registro": "M-private repair/exact-parameter-ledger-20261225, ledger 2627cba (634 UNVERIFIED), grafo shared_producer_batches_20261228 (64 raízes abertas)",
+ "modulo_leis": "atk-kernel/ATK/LeisDependencia.lean",
+ "delta_registro": 0,
+ "perguntas_distintas": {
+  "raizes_abertas": 64,
+  "depois_das_leis": 57,
+  "motivo": "5 pares duais viram 5 perguntas; 2 raízes dominadas"
+ },
+ "leis": {
+  "dual": {
+   "teorema": "ATK.LeisDependencia.dual: Eliminador P ↔ ¬ Anti P; inconsistente",
+   "fonte": "atk-beal-public 35796030ee open_math/Beal_BilateralMinCut.lean e Beal_ATK_ForcedQuestions.lean (Anti_X := ∃ r, X r; ATK_Q_X := ∀ r, X r → False)",
+   "pares": [
+    [
+     1479,
+     1704,
+     "TwoFourPrime"
+    ],
+    [
+     1480,
+     1706,
+     "OneFourEqualPrimes"
+    ],
+    [
+     1481,
+     1708,
+     "OneFourDistinctPrimes"
+    ],
+    [
+     1482,
+     1710,
+     "TwoEqualOddPrimes"
+    ],
+    [
+     1483,
+     1712,
+     "ThreeDistinctOddPrimes"
+    ]
+   ],
+   "efeito": "cada par é uma bifurcação (bifurcacao): provar um lado refuta o outro; 10 raízes, 5 perguntas"
+  },
+  "particao": {
+   "teorema": "ATK.LeisDependencia.particao, particao_residuo",
+   "consumidor": "MCore.BealEffective.OpenMath.ATK_all_seven_eliminate_reduced",
+   "raizes": [
+    1479,
+    1480,
+    1481,
+    1482,
+    1483
+   ],
+   "efeito": "forma geral do consumidor; resíduo são as famílias Q3–Q7"
+  },
+  "dominacao": {
+   "teorema": "ATK.LeisDependencia.dominacao",
+   "fonte": "mvei-formal-public 47b641da57/0134d4e0f6 Riemann/full/MinimalUnconditionalRHCertificate.lean, claims/Claim5_RiemannHabitant.lean, full/FinalProof.lean",
+   "dominadas": [
+    [
+     2274,
+     "MINIMAL_UNCONDITIONAL_RH_READY contém endpoint : EndpointBridge (produtor)"
+    ],
+    [
+     2300,
+     "RIEMANN_UNCONDITIONAL_CLAIM_READY contém endpoint : EndpointBridge (produtor)"
+    ]
+   ],
+   "dominante": 2630,
+   "efeito": "os consumidores de 2274 e 2300 concluem RH, que também sai de FINAL_PROOF P B; basta a raiz 2630 (com seu produtor)"
+  },
+  "equivalencia": {
+   "teorema": "ATK.LeisDependencia.equivalencia",
+   "casos": [
+    [
+     972,
+     "RiemannHypothesis ↔ Tendsto DN atTop (𝓝 0) por ATK.NecessidadeRH.rh_iff_DN; é a classe RH, equivalente ao problema"
+    ]
+   ]
+  },
+  "compressao": {
+   "teorema": "ATK.LeisDependencia.compressao",
+   "grupos_mesmo_consumidor": [
+    [
+     1277,
+     1278
+    ],
+    [
+     1133,
+     2053
+    ],
+    [
+     1142,
+     2057
+    ],
+    [
+     1023,
+     1136
+    ]
+   ],
+   "efeito": "provar um membro reduz o consumidor ao resto; nenhum provado ainda"
+  },
+  "instancia": {
+   "teorema": "ATK.LeisDependencia.instancia",
+   "casos": [
+    1884,
+    1887,
+    2028
+   ],
+   "onde": "PR #396 (n = 7; corpo de números)"
+  },
+  "redundante": {
+   "teorema": "ATK.LeisDependencia.redundante",
+   "casos": [
+    1097
+   ],
+   "onde": "PR #396 (contracao_impossivel_incond)"
+  }
+ },
+ "candidatas_para_a_outra_frente": {
+  "alias_dual": [
+   [
+    1704,
+    1479
+   ],
+   [
+    1706,
+    1480
+   ],
+   [
+    1708,
+    1481
+   ],
+   [
+    1710,
+    1482
+   ],
+   [
+    1712,
+    1483
+   ]
+  ],
+  "dominadas_por_2630": [
+   2274,
+   2300
+  ],
+  "nota": "marcar como alias/dominada, não como baixa: nenhuma hipótese aberta foi provada"
+ },
+ "cauda_984": {
+  "novo": "ATK.JanelaPeriodica.janela_le: Σ_{j<H} G(A+j)² ≤ H·V_N + L·N²/4; janela_le_linear: ≤ (2/3)HN + L N²/4",
+  "falta": "cauda diádica no modelo contínuo; constante 5/12; janela H_N < k < K_N"
+ },
+ "compilacao": "pino local Lean 4.35.0 / Mathlib 56a00585 e 4.34.1; axiomas padrão (dual sem axiomas); registro/evidence/LeisJanela_pin435_20261228.log",
+ "estado": "RH aberta; FINAL_ROOT_CLASSICAL 0/7"
+}

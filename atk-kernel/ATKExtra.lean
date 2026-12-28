@@ -441,3 +441,5 @@ import ATK.FltRegular.SmallNumbers.Seven.Hipoteses
 import ATK.RaizesReplay20261228
 import ATK.CovarianciaPeriodica
 import ATK.VarianciaPeriodica
+import ATK.LeisDependencia
+import ATK.JanelaPeriodica
