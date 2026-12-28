@@ -438,3 +438,4 @@ import ATK.Compressao8D
 import ATK.EnergiaNegativa
 import ATK.FltRegular.SmallNumbers.Seven.Hipoteses
 import ATK.RaizesReplay20261228
+import ATK.CovarianciaPeriodica
