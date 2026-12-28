@@ -444,3 +444,4 @@ import ATK.VarianciaPeriodica
 import ATK.LeisDependencia
 import ATK.JanelaPeriodica
 import ATK.DuaisRaizes
+import ATK.VonKoch.CotaImplicaRH
