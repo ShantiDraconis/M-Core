@@ -28,7 +28,8 @@ Teoremas (nomes no namespace `ATK.FechamentoDual`):
 5. menor ponto fixo: `pontoFixo_minimo`, `pontoFixo_isLeast`;
 6. fechamento dos eixos: `fechamento_eixos`, `fechamento_eixos_oito`;
 7. compressão: fecho positivo `C`, `mu` (μ(H)), `essenciais` (B_H), `essenciais_sub`,
-   `card_essenciais_le_mu`, `compressao`, `gera_de_representantes`, `mu_vazio`.
+   `card_essenciais_le_mu`, `compressao`, `gera_de_representantes`, `mu_vazio`;
+   completude positiva de Horn: `C_completo`, `C_modelo`, `contramodelo`.
 
 Escopo: este módulo é infraestrutura do compositor. Ele só diz que um literal é *alcançável*
 a partir de `Γ₀` e `H`; não produz nenhuma testemunha nem nenhuma regra de nenhum problema.
@@ -578,6 +579,27 @@ theorem C_valido {H : Set (Regra n)} {S : Finset (Fin n)} {v : Fin n → Prop}
     obtain ⟨j, hj, rfl⟩ := mem_image.1 hl
     exact (verd_pos v j).2 (hS j hj), hH⟩
   exact (verd_pos v i).1 (iter_valido hv _ _ (mem_C.1 hi))
+
+/-- O próprio fecho é modelo: a valoração `v j := j ∈ C_H(S)` torna `S` e `H` verdadeiros. -/
+theorem C_modelo (H : Set (Regra n)) (S : Finset (Fin n)) :
+    (∀ h ∈ H, h.Valida (fun j => j ∈ C H S)) ∧ ∀ i ∈ S, i ∈ C H S := by
+  refine ⟨fun h hh hyp => ?_, fun i hi => sub_C H S hi⟩
+  apply mem_C.2
+  rw [← pontoFixo_estavel]
+  exact mem_passo.2 (Or.inr (Or.inl (mem_F.2 ⟨h, hh, rfl, fun j hj => mem_C.1 (hyp j hj)⟩)))
+
+/-- Completude positiva de Horn: `i ∈ C_H(S)` se e só se `Pᵢ` vale em toda valoração em que
+`H` e `S` valem (`H ∪ S ⊨ Pᵢ`). -/
+theorem C_completo (H : Set (Regra n)) (S : Finset (Fin n)) (i : Fin n) :
+    i ∈ C H S ↔ ∀ v : Fin n → Prop, (∀ h ∈ H, h.Valida v) → (∀ j ∈ S, v j) → v i :=
+  ⟨fun hi _ hH hS => C_valido hH hS i hi,
+   fun h => h (fun j => j ∈ C H S) (C_modelo H S).1 (C_modelo H S).2⟩
+
+/-- Se `i ∉ C_H(S)`, a valoração do fecho é um contramodelo de `H ∪ S ⊨ Pᵢ`. Isso só diz que
+as regras de `H` não bastam; não é refutação do enunciado `Pᵢ`. -/
+theorem contramodelo (H : Set (Regra n)) (S : Finset (Fin n)) {i : Fin n} (hi : i ∉ C H S) :
+    ∃ v : Fin n → Prop, (∀ h ∈ H, h.Valida v) ∧ (∀ j ∈ S, v j) ∧ ¬ v i :=
+  ⟨fun j => j ∈ C H S, (C_modelo H S).1, (C_modelo H S).2, hi⟩
 
 theorem iter_vazio (Γ₀ : Finset (Lit n)) : ∀ m, iter (∅ : Set (Regra n)) Γ₀ m = Γ₀
   | 0 => rfl

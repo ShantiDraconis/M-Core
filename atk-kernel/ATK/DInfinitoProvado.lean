@@ -11,9 +11,9 @@ open ATK.Conditional.Riemann ATK.ForaDaLinha ATK.FechamentoO1 ATK.BaezDuarteBrid
 
 namespace ATK.DInfinito
 
-/-- Exact infimum equivalence using the existing necessity producer. -/
-theorem rh_iff_dInf_eq_zero_proved : RiemannHypothesis ↔ dInf = 0 :=
-  rh_iff_dInf_eq_zero ATK.ZeroClasses.LittlewoodMu.necessidadeRH
+-- `rh_iff_dInf_eq_zero_proved` (mesmo enunciado, mesma prova) já é declarado em
+-- `ATK.ZeroClasses.LittlewoodMu`; redeclará-lo aqui quebrava o build de `ATKExtra`.
+example : RiemannHypothesis ↔ dInf = 0 := rh_iff_dInf_eq_zero_proved
 
 end ATK.DInfinito
 
