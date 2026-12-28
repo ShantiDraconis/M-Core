@@ -36,21 +36,42 @@
     "Prova Pontes.rh"
    ],
    "sub_hipoteses_provadas": [],
-   "frente_formal": "N5/N6/N7 de de Bruijn–Newman (publicado; não fecha RH)"
+   "frente_formal": "N5/N6/N7 de de Bruijn–Newman (publicado; não fecha RH)",
+   "estado": "OPEN_MATH",
+   "motivo_estado": "equivalente (no kernel) ao enunciado aberto; só fecha resolvendo o problema ou a parte correspondente"
   },
   {
    "campo": "beal",
    "tipo": "ExclusaoResidualDescida",
    "classe": "EQUIVALENTE_AO_PROBLEMA",
    "certificado": "beal_iff_residual_descida, residual442_iff_descida",
-   "sub_hipoteses_provadas": []
+   "sub_hipoteses_provadas": [],
+   "estado": "OPEN_MATH",
+   "motivo_estado": "equivalente (no kernel) ao enunciado aberto; só fecha resolvendo o problema ou a parte correspondente"
+  },
+  {
+   "campo": "nsB3",
+   "tipo": "EnstrophyBlowupCriterion modeloNS",
+   "classe": "PROVADO_NO_KERNEL",
+   "estado": "VERIFIED",
+   "certificado": "ATK.NSCriterio.criterio; também ATK.NSR.NSB3.b3_modeloNS",
+   "motivo_estado": "provado sem hipóteses e usado em CadeiaCompleta.lean",
+   "sub_hipoteses_provadas": [
+    "existenciaLocalF",
+    "unicidadeF",
+    "continuacaoF",
+    "desigualdadeEnergiaF"
+   ],
+   "evidencia_kernel": "EVIDENCE_REGISTRY.json (ATK.NSCriterio.criterio: OK, axiomas padrão); KERNEL_DELTA.json (ATK.NSR.NSB3)"
   },
   {
    "campo": "nsO3",
    "tipo": "EnstrophyAPrioriBound modeloNS",
    "classe": "EQUIVALENTE_AO_PROBLEMA_DADO_B3",
    "certificado": "Termos.NS.fecha com B3 = NSCriterio.criterio; refutacao_nega_produtor",
-   "sub_hipoteses_provadas": []
+   "sub_hipoteses_provadas": [],
+   "estado": "OPEN_MATH",
+   "motivo_estado": "equivalente (no kernel) ao enunciado aberto; só fecha resolvendo o problema ou a parte correspondente"
   },
   {
    "campo": "pnp",
@@ -60,14 +81,30 @@
    "sub_hipoteses_provadas": [
     "CookLevin (ObligationsClosed.B4), já usada"
    ],
-   "nota": "a outra frente relata erros preexistentes em CNFStructure no ramo atual; B4 compila no ambiente local deste motor"
+   "nota": "a outra frente relata erros preexistentes em CNFStructure no ramo atual; B4 compila no ambiente local deste motor",
+   "estado": "OPEN_MATH",
+   "motivo_estado": "equivalente (no kernel) ao enunciado aberto; só fecha resolvendo o problema ou a parte correspondente"
   },
   {
    "campo": "modularidade",
    "tipo": "∀ E/ℚ elíptica, ∃ F continuação de L(E,s) com ordem finita em 1",
    "classe": "PUBLICADA_NAO_FORMALIZADA",
    "referencia": "Wiles, Taylor–Wiles, Breuil–Conrad–Diamond–Taylor",
-   "sub_hipoteses_provadas": []
+   "sub_hipoteses_provadas": [],
+   "estado": "PROOF_REQUIRED",
+   "motivo_estado": "teorema publicado sem formalização no kernel"
+  },
+  {
+   "campo": "mordellWeil",
+   "tipo": "ATK.LigacaoBSD.MordellWeil",
+   "classe": "PROVADO_NO_KERNEL",
+   "estado": "VERIFIED",
+   "certificado": "ATK.MordellWeilGeral.mordellWeil (via mordellWeilFraco)",
+   "motivo_estado": "provado e usado em CadeiaCompleta.lean; a hipótese de imagem finita (raiz 2028) sai de MordellWeilNumero.finito_phi",
+   "sub_hipoteses_provadas": [
+    "mordellWeilFraco"
+   ],
+   "evidencia_kernel": "KERNEL_DELTA.json (ATK.MordellWeilGeral)"
   },
   {
    "campo": "bsdB6",
@@ -75,20 +112,26 @@
    "classe": "PUBLICADA_NAO_FORMALIZADA",
    "referencia": "Gross–Zagier, Kolyvagin",
    "sub_hipoteses_provadas": [],
-   "nota": "conferir a fidelidade de BSDRefinada.modeloCompleto"
+   "nota": "conferir a fidelidade de BSDRefinada.modeloCompleto",
+   "estado": "PROOF_REQUIRED",
+   "motivo_estado": "teorema publicado sem formalização no kernel"
   },
   {
    "campo": "bsdO6",
    "tipo": "RankOpen modeloCompleto (posto ≥ 2)",
    "classe": "EQUIVALENTE_A_PARTE_DO_PROBLEMA",
-   "sub_hipoteses_provadas": []
+   "sub_hipoteses_provadas": [],
+   "estado": "OPEN_MATH",
+   "motivo_estado": "equivalente (no kernel) ao enunciado aberto; só fecha resolvendo o problema ou a parte correspondente"
   },
   {
    "campo": "bsdO7",
    "tipo": "RefinedOpen ↔ BSDRefinada",
    "classe": "EQUIVALENTE_A_PARTE_DO_PROBLEMA",
    "sub_hipoteses_provadas": [],
-   "nota": "FinalRootClayBeal não usa O7"
+   "nota": "FinalRootClayBeal não usa O7",
+   "estado": "OPEN_MATH",
+   "motivo_estado": "equivalente (no kernel) ao enunciado aberto; só fecha resolvendo o problema ou a parte correspondente"
   },
   {
    "campo": "hodgeB5",
@@ -96,14 +139,19 @@
    "classe": "PUBLICADA_DEPENDE_DA_FIDELIDADE_DE_C",
    "referencia": "Lefschetz (1,1) e dualidade de Lefschetz forte",
    "nota": "C (cohomologia, estrutura de Hodge, classe de ciclo) é parâmetro; para C arbitrário o enunciado não vale; precisa das construções genuínas, ausentes da Mathlib",
-   "sub_hipoteses_provadas": []
+   "sub_hipoteses_provadas": [],
+   "estado": "VERIFICATION_REQUIRED",
+   "estado_seguinte": "PROOF_REQUIRED",
+   "motivo_estado": "verificar a fidelidade do modelo ao enunciado clássico; depois formalizar o teorema publicado"
   },
   {
    "campo": "hodgeO5",
    "tipo": "MiddleCodimension (HodgeOficial.modelo C)",
    "classe": "EQUIVALENTE_AO_PROBLEMA_DADO_B5",
    "certificado": "hodge_residuo / Hodge.decomposicao",
-   "sub_hipoteses_provadas": []
+   "sub_hipoteses_provadas": [],
+   "estado": "OPEN_MATH",
+   "motivo_estado": "equivalente (no kernel) ao enunciado aberto; só fecha resolvendo o problema ou a parte correspondente"
   },
   {
    "campo": "ymB7",
@@ -111,14 +159,22 @@
    "classe": "PUBLICADA_DEPENDE_DA_FIDELIDADE_DE_Y",
    "referencia": "Osterwalder–Schrader",
    "nota": "Y é parâmetro; FinalRootClayBeal usa só YMNucleo",
-   "sub_hipoteses_provadas": []
+   "sub_hipoteses_provadas": [],
+   "estado": "VERIFICATION_REQUIRED",
+   "estado_seguinte": "PROOF_REQUIRED",
+   "motivo_estado": "verificar a fidelidade do modelo ao enunciado clássico; depois formalizar o teorema publicado"
   },
   {
-   "campo": "ymO8 / YMNucleo",
+   "campo": "ymO8",
    "tipo": "ConstructiveYM4D Y / YMOficial.YMNucleo",
    "classe": "EQUIVALENTE_AO_PROBLEMA",
    "certificado": "ym_iff_O8",
-   "sub_hipoteses_provadas": []
+   "sub_hipoteses_provadas": [],
+   "aliases": [
+    "YMOficial.YMNucleo"
+   ],
+   "estado": "OPEN_MATH",
+   "motivo_estado": "equivalente (no kernel) ao enunciado aberto; só fecha resolvendo o problema ou a parte correspondente"
   }
  ],
  "cruzamento_com_pendencias": {
@@ -147,5 +203,15 @@
   "axiomas": "padrão",
   "efeito": "a rota que exige LogDerivPositivity fica eliminada; RH não é afetada"
  },
- "conclusao": "Nenhuma prova registrada preenche um dos 12 campos; os nós provados nas árvores são só B3, Cook–Levin e Mordell–Weil, já usados. Oito campos são equivalentes ao próprio problema; quatro são matemática publicada, dois deles (Lefschetz, OS) dependentes da fidelidade do modelo."
+ "conclusao": "Nenhuma prova registrada preenche um dos 12 campos; os nós provados nas árvores são só B3, Cook–Levin e Mordell–Weil, já usados. Oito campos são equivalentes ao próprio problema; quatro são matemática publicada, dois deles (Lefschetz, OS) dependentes da fidelidade do modelo.",
+ "estados_dos_14_campos": {
+  "data": "2026-12-28",
+  "contagem": {
+   "OPEN_MATH": 8,
+   "VERIFIED": 2,
+   "PROOF_REQUIRED": 2,
+   "VERIFICATION_REQUIRED": 2
+  },
+  "regra": "nenhum campo sem estado; o estado é o valor exato que o kernel sustenta hoje, não um valor matemático inventado"
+ }
 }
