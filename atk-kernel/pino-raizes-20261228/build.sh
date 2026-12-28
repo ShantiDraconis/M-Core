@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pino 4.35: Hipoteses (pid2/pid5 em n = 7), RaizesReplay20261228 e, sem custo extra, o reparo do #342.
+# Pino 4.35: Hipoteses (pid2/pid5 em n = 7) e RaizesReplay20261228, com o ATKExtra inteiro.
 # NAO executar sem autorizacao do titular (rodada paga no Railway).
 set -uo pipefail
 cd /src/atk-kernel
