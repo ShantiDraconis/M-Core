@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-27T01:12:00Z",
+  "pr": 340,
+  "lean": "4.35.0",
+  "mathlib": "56a0058",
+  "scope": "18 exact original Hasse theorems (historical replay, not new), four new arithmetic consumers and isolated declaration slices; no general Hasse or BSD claim. Four local premise role corrections only.",
+  "rows": [
+    {
+      "index": 728,
+      "source": {
+        "repo": "atk-math-core-public",
+        "path": "imports/M-Core/atk-kernel/ATK/BaseHasseCurva32.lean",
+        "commit": "48c72c4b0b",
+        "at_tip": true,
+        "versions": 2,
+        "commit_sha": "48c72c4b0b99216f0844e90d0f4a650dd9bbb5f9"
+      },
+      "source_blob": "beea353f2cdeea9448507a86d56fa99efa0ad06d",
+      "hypothesis": "quadraticChar F (-1) = -1",
+      "consumer": "ATK.BaseHasseCurva32.traco_zero",
+      "producer": "ATK.BaseHasseCurva32.traco_zero_of_card_mod_four",
+      "classification": "local-case-guard",
+      "scope": "Contextual premise retained, not universally discharged. Original proof replayed; Hasse existing theorem handles both character cases; prime implies nonzero."
+    },
+    {
+      "index": 1470,
+      "source": {
+        "repo": "atk-math-core-public",
+        "path": "imports/M-Core/atk-kernel/ATK/BaseHasseCurva32.lean",
+        "commit": "48c72c4b0b",
+        "at_tip": true,
+        "versions": 2,
+        "commit_sha": "48c72c4b0b99216f0844e90d0f4a650dd9bbb5f9"
+      },
+      "source_blob": "beea353f2cdeea9448507a86d56fa99efa0ad06d",
+      "hypothesis": "quadraticChar F (-1) = 1",
+      "consumer": "ATK.BaseHasseCurva32.soma_diagonal",
+      "producer": "ATK.BaseHasseCurva32.soma_diagonal_of_card_not_three",
+      "classification": "local-case-guard",
+      "scope": "Contextual premise retained, not universally discharged. Original proof replayed; Hasse existing theorem handles both character cases; prime implies nonzero."
+    },
+    {
+      "index": 731,
+      "source": {
+        "repo": "atk-math-core-public",
+        "path": "imports/M-Core/atk-kernel/ATK/MundoHipotetico.lean",
+        "commit": "48c72c4b0b",
+        "at_tip": true,
+        "versions": 2,
+        "commit_sha": "48c72c4b0b99216f0844e90d0f4a650dd9bbb5f9"
+      },
+      "source_blob": "d4b410cfb778afbb783e698591c0abccae03a079",
+      "hypothesis": "(Formula.bin .implica φ ψ).avaliar v",
+      "consumer": "ATK.MundoHipotetico.modus_ponens",
+      "producer": "ATK.MundoHipotetico.row731_consumer_replay",
+      "classification": "local-logical-premise",
+      "scope": "Contextual premise retained, not universally discharged. Original proof replayed; Hasse existing theorem handles both character cases; prime implies nonzero."
+    },
+    {
+      "index": 1600,
+      "source": {
+        "repo": "atk-math-core-public",
+        "path": "imports/M-Core/atk-kernel/ATK/FltRegular/NumberTheory/CyclotomicRing.lean",
+        "commit": "48c72c4b0b",
+        "at_tip": true,
+        "versions": 2,
+        "commit_sha": "48c72c4b0b99216f0844e90d0f4a650dd9bbb5f9"
+      },
+      "source_blob": "c611019ea1f2bc01d763b4a9da068abe120c253a",
+      "hypothesis": "p ≠ 0",
+      "consumer": "CyclotomicIntegers.nontrivial",
+      "producer": "CyclotomicIntegers.nontrivial_of_prime",
+      "classification": "local-domain-guard",
+      "scope": "Contextual premise retained, not universally discharged. Original proof replayed; Hasse existing theorem handles both character cases; prime implies nonzero."
+    }
+  ],
+  "modules": [
+    {
+      "module": "BaseHasseCurva32",
+      "sha_source": "90903e85ad7af7aed1d31d7d0d1b2164cf13e1bf9aeaaa0b32b655f0280e57fa",
+      "sha_olean": "9b82b9e7ae29798a5074fc05b8089d9229a941a9115d6dac46c0fa41f2be2ccd",
+      "sha_log": "b62754bb7340ded384b1c04cbbe0ab9cbcdcd2090f2ddbd8f8b96ddf5d3bd0f9",
+      "audits": 18,
+      "sorry": false
+    },
+    {
+      "module": "BaseHasseCurva32Producer",
+      "sha_source": "1c094ac1fd01c1247419dd06fa3050cffe600a69d4dcad4d31d7997fdf611fe8",
+      "sha_olean": "d4dbacb285364878bdf22180a546504e4345d5772316a28066620a21a8bd31d8",
+      "sha_log": "58bb8d7c356e876625b1b4592c8f5ec2bc78abd3bff118a88ac0108c15d2cbe2",
+      "audits": 5,
+      "sorry": false
+    },
+    {
+      "module": "MundoHipoteticoExactReplay",
+      "sha_source": "1da06f758c3ce53ba2a07a7f401ee7878a8944221735556effedd99c2efe9c4c",
+      "sha_olean": "08a08c5b9317641d20ff5a7cdbfd541a47dcdb8405820f3fdd291babfe63f624",
+      "sha_log": "8f1f673cf5264fc056e25e41d65174c27db34c6ecb7e31abddfffe847223216e",
+      "audits": 3,
+      "sorry": false
+    },
+    {
+      "module": "CyclotomicNontrivialExactReplay",
+      "sha_source": "a2f5f8f0a8afde10d58ac8803e98c9174230242772a6940a49632eabcde72309",
+      "sha_olean": "47334afe365d1cd29bee48a20ed956f02aae194a8190562b33395ed9a5456cfa",
+      "sha_log": "00a8cd59a3d960595b618e7afcb66169133a2c274df3b4ba5b1653f482735638",
+      "audits": 2,
+      "sorry": false
+    }
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "full_build": false
+}
