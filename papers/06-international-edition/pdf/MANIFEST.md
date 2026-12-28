@@ -1,17 +1,17 @@
 # Manifest — English international edition
 
-Sources: commit `f0ce7e4`. 11 PDFs, 43 pages.
+Sources: commit `282228a`. 11 PDFs, 43 pages.
 
 | File | Title | Pages | SHA-256 |
 |---|---|---|---|
-| `vol01-invitation.pdf` | Institutional invitation | 2 | `c89982b1c2813cd450e58a0b60403ccb2b6f6db52865402be775b89cc71aca4a` |
-| `vol02-foundations.pdf` | Mathematical foundations | 4 | `a2060964017bce0268965c5a3cffd8ca5b9365096b5512b1fc72ed3e402594ee` |
-| `vol03-operators.pdf` | Operators and number classes | 5 | `2b0d1864fdc8a41e40d17e35b6e034562168658fcabd60ca80d97f006889f4d6` |
-| `vol04-geometry.pdf` | Multidimensional geometry | 3 | `7ec23f636559ce59988ca8dc18a0ba6c604057b3b140200eb539bb25f87a1745` |
-| `vol05-seven-problems.pdf` | Seven mathematical problems | 8 | `3870ac9518508c54023e8ea644d7879a0611b5608ca3b9496352a70895e5be16` |
-| `vol06-evidence.pdf` | Evidence and reproducibility | 3 | `1871f91d30823488bf53cc561b3fd46b0a36df08bd5c71bf638ceb9cb9e087a8` |
-| `vol07-human-ai.pdf` | Collaboration between humans and AI | 2 | `e8df52eb0e409a2d6bd469cecf46de055bfa276b214db397936b144d903bff66` |
-| `vol08-school.pdf` | International research school | 2 | `26ae047796f29e99169e3c355273d50c272b36818d50885e125d2c6345d62256` |
-| `vol09-earth-ocean-moon.pdf` | Earth–Ocean–Moon | 2 | `b6508a52a0356b9322e0ec9898e45a691a9a29a055863e2b2d0d254f2c5e302a` |
-| `vol10-funding.pdf` | Funding and development | 2 | `70f61e952fde061b2a21fe577f2d861e6a2f85e06bae69f17d3f62be2c66c7eb` |
-| `presentation.pdf` | Executive presentation | 10 | `089c48eb84d6212e725700a278a7836f4cfae6fd397cbc1bc75ddcca84916339` |
+| `vol01-invitation.pdf` | Institutional invitation | 2 | `aa6a3bc9cac229d15fd816378b853cbfc71784eb9948af25f59308f1fb909aa5` |
+| `vol02-foundations.pdf` | Mathematical foundations | 4 | `94ef3888a0ef72e128afa4b942e44c46980a68677546161b369b214ecc5d365e` |
+| `vol03-operators.pdf` | Operators and number classes | 5 | `b3f97f34942e93cd9ca684971247996b17521647b1c55b729ce9856ca3933bb1` |
+| `vol04-geometry.pdf` | Multidimensional geometry | 3 | `edd4674d3154af3bbc87560bc8bfdae5e6638d9ef7f5d0bb8da349c02fb3f2fd` |
+| `vol05-seven-problems.pdf` | Seven mathematical problems | 8 | `dddd9c4596011b7606f1e0284803f488b3fa91d7711b9b3c260d18d7be75d1b3` |
+| `vol06-evidence.pdf` | Evidence and reproducibility | 3 | `769ed30379007376106c6893212204989670b3da8c1a1298b3ac68b02e9ad861` |
+| `vol07-human-ai.pdf` | Collaboration between humans and AI | 2 | `9821d44edbc0f1f67bd7b9dd91ca4c371e8a3d99c85b0c75b462bb753f94539b` |
+| `vol08-school.pdf` | International research school | 2 | `345cbaa66123739cb868964943e7dca850eaa9efa5858b334a2122d20b2f5943` |
+| `vol09-earth-ocean-moon.pdf` | Earth–Ocean–Moon | 2 | `60c09f3dc5306ad622c9f143c328dbe4401f6a4dd9fac882dc66e75abc079a8e` |
+| `vol10-funding.pdf` | Funding and development | 2 | `33f093c0fce6b89265aea49e0a80689a8cbd3256f2904d39306b266aefbd6be9` |
+| `presentation.pdf` | Executive presentation | 10 | `5d9f9e768843875cdb93fc5a9a737818ad23092c5761fb351fe917f697eccc2e` |
