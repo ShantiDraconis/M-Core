@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage{edition}
+\setvolume{02}{Mathematical foundations}
+\begin{document}
+\maketitle
+\statusstatement
+
+\section{Obligations and the closure criterion}
+M-Core treats each open problem as a \emph{proof obligation}: a Lean proposition fixed in
+advance, independently of any candidate evidence. A \emph{specification} $S$ collects a type
+$\mathrm{Ob}_S$ of obligations, a map from a fixed finite set of lanes into $\mathrm{Ob}_S$, a
+statement $\mathrm{stmt}_S:\mathrm{Ob}_S\to\mathrm{Prop}$, and four side conditions
+(completeness of the list, faithfulness to the official statements, provenance, empirical
+validation where it applies). A universal index $I$ adds a coverage predicate and a dependency
+relation, and
+\[
+\begin{aligned}
+\mathrm{VERIFIED\_INDEX}(I)\;:\Longleftrightarrow\;&
+\mathrm{complete}_S\wedge\mathrm{faithful}_S\wedge\mathrm{prov}_S\wedge\mathrm{emp}_S\\
+&\wedge\forall p.\,\mathrm{cov}(p)\wedge\mathrm{WellFounded}(\mathrm{dep})\wedge\forall p.\,\mathrm{stmt}_S(p),
+\end{aligned}
+\]
+\[
+\mathrm{FINAL\_ROOT}(S) := \Sigma\, I:\mathrm{UniversalIndex}(S),\ \mathrm{VERIFIED\_INDEX}(I),
+\qquad \text{closure} := \mathrm{Nonempty}(\mathrm{FINAL\_ROOT}(S)).
+\]
+
+\begin{kernelbox}
+The structures \lean{VerificationSpec}, \lean{UniversalIndex}, \lean{VERIFIED\_INDEX} and
+\lean{FINAL\_ROOT} are declared in \F{atk-kernel/ATK/FinalRootSpec.lean} and
+\F{atk-kernel/ATK/ConvergenceLedger.lean} and are \sx{VERIFIED} at \texttt{\pin}. For the two
+pinned specifications the kernel proves that inhabitation is \emph{exactly} the specification:
+\lean{ATK.FinalRootSpec.final\_root\_nonempty\_iff} and
+\lean{ATK.FinalRootSpec.final\_root\_real\_nonempty\_iff} (both \sx{VERIFIED}). Consequently the
+indexing conditions add nothing: all mathematical content sits in the choice of $S$.
+\end{kernelbox}
+
+\begin{proposalbox}
+The same statement for an arbitrary specification,
+\[
+\forall S,\quad \mathrm{Nonempty}(\mathrm{FINAL\_ROOT}\,S)\iff \mathrm{complete}_S\wedge\mathrm{faithful}_S\wedge\mathrm{prov}_S\wedge\mathrm{emp}_S\wedge\forall p,\ \mathrm{stmt}_S\,p,
+\]
+is proved on paper (paper~01, Theorem~4.3) but not yet in the kernel: \sx{PROOF_REQUIRED}, with
+the exact target type recorded in \F{papers/mapa-enunciados/alvos_manuais.json}. The witness of
+the backward direction is \lean{covered := fun \_ => True}, \lean{dependency := fun \_ \_ => False}.
+\end{proposalbox}
+
+\section{Eight states, never null}
+\statelegend{} A state is attached to every obligation, together with a parametrised
+description of what is missing and an evidence record (file, declaration, content hash,
+build record, axiom list). The states are ordered by strength, and a composite statement
+takes the weakest state of its parts. Two rules are enforced throughout:
+\begin{itemize}[leftmargin=1.2em]
+\item only the kernel moves a state: a compiled module without an axiom print is not
+  \sx{VERIFIED}, and a model's output is never evidence (Volume~07);
+\item \sx{CLOSED_MATH} is reserved for obligations certified by the kernel; in this edition it
+  is never assigned by hand.
+\end{itemize}
+
+\section{Proofs and refutations as one calculus}
+\begin{kernelbox}
+For a proposition $P$ the type $\mathrm{Outcome}(P)$ has the constructors
+$\mathsf{proved}:P\to\mathrm{Outcome}(P)$ and $\mathsf{refuted}:\neg P\to\mathrm{Outcome}(P)$
+(\lean{ATK.ClosureLinks.Outcome}, \sx{VERIFIED}). The transfer laws are kernel theorems:
+chains $P\,k\to P\,(k{+}1)$ transfer proofs (\lean{chain\_transfer}); implications transfer
+refutations backwards (\lean{refutation\_backwards}); equivalences transfer outcomes with the
+same constructor (\lean{transferOutcome}, \lean{transferTerminal}); and $P\wedge\neg P$ gives
+$\bot$ (\lean{exclusive}). All five are \sx{VERIFIED}. The residual laws
+(\lean{residual\_equiv}, \lean{residualResolution}, \lean{conjunctionResolution}) were accepted
+earlier, but their file changed after the last audit and they are \sx{VERIFICATION_REQUIRED}
+today.
+\end{kernelbox}
+Classically every $\mathrm{Outcome}(P)$ is inhabited (excluded middle), so the
+\emph{existence} of an outcome term is not evidence. What counts is a \emph{constructed} term
+whose axioms are the standard ones. This is why the project registers, for each obligation,
+both a proof gate and a refutation gate (Volume~05).
+
+\section{The paraconsistent layer is kept apart}
+\begin{kernelbox}
+The project also records evidence in a four-valued layer (Belnap--Dunn \textsf{FOUR}, extended
+to nine values in Volume~03). A separate target \lean{CLOSED\_FDE} exists and the kernel has a
+term of $\mathrm{CLOSED\_FDE}(\texttt{specSeteParcial},2)$ for RH and Beal
+(\lean{ATK.FDEClosure.closedFDE\_RH\_Beal}, \sx{VERIFIED}). This is a statement about the
+evidence layer, not a resolution of either classical statement.
+\end{kernelbox}
+The kernel of Lean is classical: for a closed statement such as RH it cannot certify both $P$
+and $\neg P$ without making the axioms inconsistent, which is exactly what the auditor blocks.
+In the project, the value ``both'' therefore appears only for parametric statements (true in
+one model and false in another, both kernel-proved), for evidence of different strength, or
+for different formulations of the same problem.
+
+\section{Declarations of this volume}
+The table lists every Lean declaration cited by paper~01 (\nfounddecls{} in total, first 60
+shown), with its location at \texttt{\pin} and today's state, computed by
+\F{papers/mapa-enunciados/gen_mapa.py}.
+\input{generated/table-foundations.tex}
+\end{document}

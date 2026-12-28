@@ -1,0 +1,137 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\usetheme{default}\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\footnotesize\sffamily M-Core @ \texttt{\pin}\quad\insertframenumber/10\hspace{1em}\vspace{0.6em}}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{booktabs,array,url}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning}
+\input{generated/data.tex}\input{generated/data2.tex}
+\newcommand{\st}[1]{\textsf{\scriptsize #1}}
+\newcommand{\sx}[1]{\textsf{\scriptsize\detokenize{#1}}}
+\definecolor{kgreen}{RGB}{30,110,60}\definecolor{pblue}{RGB}{35,75,150}\definecolor{aorange}{RGB}{170,90,20}
+\setbeamercolor{structure}{fg=black!80}
+\title{Shanti Draconis --- International Research Dossier}
+\subtitle{Executive presentation of the M-Core programme}
+\author{Tiago Fagliari}\date{27 December 2026 \quad$\cdot$\quad repository snapshot \texttt{\pin}}
+\begin{document}
+\begin{frame}\titlepage
+\centering\small None of the seven open problems is solved (classical closure \textbf{\classical}).\\
+No institution has agreed to take part.
+\end{frame}
+
+\begin{frame}{What M-Core is}
+\begin{itemize}
+\item A Lean~4 / Mathlib development that turns seven open problems into a finite list of
+  \textbf{proof obligations} fixed in advance: RH, P vs NP, Navier--Stokes, Yang--Mills, BSD,
+  Hodge, Beal.
+\item Every obligation carries one of \textbf{eight explicit states}; ``null'' is forbidden.
+\item \textbf{Only the Lean kernel moves a state.} Model output, numerics and human reading are candidates.
+\item Public repository \texttt{ShantiDraconis/M-Core}; every figure in this presentation is
+  computed from files at commit \texttt{\pin}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The rule, as a pipeline}
+\centering
+\begin{tikzpicture}[node distance=4mm,every node/.style={draw,rounded corners,align=center,font=\footnotesize\sffamily,minimum height=11mm,text width=20mm}]
+\node[fill=black!5] (a) {fixed statement\\(Lean target)};
+\node[fill=pblue!10,right=of a] (b) {candidate\\(author or AI)};
+\node[fill=kgreen!12,right=of b] (c) {Lean kernel\\standard axioms};
+\node[fill=kgreen!12,right=of c] (d) {audit record\\+ SHA-256};
+\node[fill=black!5,right=of d] (e) {state in the\\registry};
+\draw[-{Stealth}] (a)--(b); \draw[-{Stealth}] (b)--(c); \draw[-{Stealth}] (c)--(d); \draw[-{Stealth}] (d)--(e);
+\node[draw=none,below=6mm of c,text width=80mm,font=\footnotesize] {rejected candidates and refutations are kept (\frRefuted{} refuted variants in the route registry)};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{What exists today}
+\begin{columns}[T]
+\column{0.5\textwidth}\small
+\begin{itemize}
+\item \nleanfiles{} Lean files; \nkernelfiles{} in the kernel library
+\item Lean~\leanver, Mathlib \texttt{\mathlibrev}
+\item Whole-library axiom audit: \textbf{\auditthms} theorems, all with standard axioms only
+\item \auditfiles{} source files sealed by SHA-256
+\end{itemize}
+\column{0.5\textwidth}\small
+\begin{itemize}
+\item Route registry: \frlinks{} links --- \frVerified{} \sx{VERIFIED}, \frClosedMath{} \sx{CLOSED_MATH}, \frRefuted{} \sx{REFUTED}
+\item \nobl{} obligations: \obVerified{} \sx{VERIFIED}, \obClosedMath{} \sx{CLOSED_MATH}, \obOpenMath{} \sx{OPEN_MATH}
+\item 11 expository PDFs, \npages{} pages, mapped statement by statement to Lean
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The seven problems}
+\centering\small\renewcommand{\arraystretch}{1.1}
+\input{generated/table-problems-short.tex}\\[4pt]
+\footnotesize Accepted = registry \sx{VERIFIED}/\sx{CLOSED_MATH}; open = not yet certified. Classical closure: \textbf{\classical}.
+\end{frame}
+
+\begin{frame}{The eleven PDFs, checked against the kernel}
+\centering\small \nunits{} statements, route steps and citations; \ndecls{} Lean declarations\\[6pt]
+\begin{tikzpicture}[x=0.024cm,y=0.55cm,font=\scriptsize\sffamily]
+\foreach \v/\n/\c [count=\i] in {\uVerified/VERIFIED/kgreen,\uClosedMath/CLOSED\_MATH/kgreen!60!black,\uRefuted/REFUTED/black!50,\uVerificationRequired/VERIFICATION\_REQUIRED/pblue,\uProofRequired/PROOF\_REQUIRED/aorange,\uWitnessRequired/WITNESS\_REQUIRED/aorange!70,\uParameterUnresolved/PARAMETER\_UNRESOLVED/aorange!50,\uOpenMath/OPEN\_MATH/red!60!black} {
+  \fill[\c] (0,-\i) rectangle (\v,-\i+0.7);
+  \node[anchor=east] at (-4,-\i+0.35) {\n};
+  \node[anchor=west] at (\v+4,-\i+0.35) {\v};
+}
+\end{tikzpicture}\\[2pt]
+\footnotesize Most \sx{VERIFICATION_REQUIRED} units are compiled on the current source and lack only an axiom print.
+\end{frame}
+
+\begin{frame}{Three kinds of material, kept apart}
+\begin{columns}[T]
+\column{0.32\textwidth}\small\textcolor{kgreen}{\textbf{Kernel-checked}}\\[2pt]
+closure criterion \texttt{FINAL\_ROOT}; transfer of proofs and refutations; exact points;
+B\'aez-Duarte in both directions; Bohr--Landau; Cook--Levin; refutations of candidate steps.
+\column{0.32\textwidth}\small\textcolor{pblue}{\textbf{Research proposals}}\\[2pt]
+nine-valued evidence layer laws (compiled, axiom print pending); number classes and the
+indeterminate $0/0$; compression operators (open PR); convergence of open and closed states.
+\column{0.32\textwidth}\small\textcolor{aorange}{\textbf{Applications and plans}}\\[2pt]
+international research school; Earth--Ocean--Moon engineering programme; staged funding;
+research software product. None exists or is validated yet.
+\end{columns}
+\end{frame}
+
+\begin{frame}{The ten volumes}
+\small
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{enumerate}
+\item Institutional invitation
+\item Mathematical foundations
+\item Operators and number classes
+\item Multidimensional geometry
+\item Seven mathematical problems
+\end{enumerate}
+\column{0.5\textwidth}
+\begin{enumerate}\setcounter{enumi}{5}
+\item Evidence and reproducibility
+\item Collaboration between humans and AI
+\item International research school
+\item Earth--Ocean--Moon
+\item Funding and development
+\end{enumerate}
+\end{columns}
+\end{frame}
+
+\begin{frame}{What we ask}
+\begin{enumerate}
+\item \textbf{Rebuild} the kernel library at the pinned toolchain and compare the axiom print.
+\item \textbf{Review} the fidelity of each of the seven Lean targets.
+\item \textbf{Challenge} any state in the dossier: cite the commit and the declaration.
+\item \textbf{Collaborate} on an open link, a proposal, the school or the engineering programme.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Integrity and contact}
+\begin{itemize}
+\item Sources: \texttt{github.com/ShantiDraconis/M-Core}, commit \texttt{\pin} (\pindate).
+\item Statement map: \texttt{papers/mapa-enunciados/} (JSON and Markdown, regenerable).
+\item This edition: \texttt{papers/06-international-edition/}, with \texttt{MANIFEST.json} and
+  \texttt{SHA256SUMS} of every PDF.
+\item Contact through the repository's issue tracker.
+\end{itemize}
+\vfill\centering\small Classical closure \classical. No partnership, affiliation or endorsement is implied.
+\end{frame}
+\end{document}

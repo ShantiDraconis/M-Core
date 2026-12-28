@@ -435,3 +435,8 @@ import ATK.CalorFaixaOp
 import ATK.CalorFaixa
 import ATK.CalorCosh
 import ATK.N6Montagem
+import ATK.Compressao8D
+import ATK.EnergiaNegativa
+import ATK.FltRegular.SmallNumbers.Seven.Hipoteses
+import ATK.RaizesReplay20261228
+import ATK.CovarianciaPeriodica

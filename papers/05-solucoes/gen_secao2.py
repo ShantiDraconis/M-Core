@@ -12,6 +12,8 @@ declarations by name; everything else is generated at the pinned commit:
 Usage: python3 gen_secao2.py PIN
 """
 import json, re, subprocess, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import estado_hoje
 
 PIN = sys.argv[1]
 ROOT = subprocess.run(['git', 'rev-parse', '--show-toplevel'], capture_output=True, text=True).stdout.strip()
@@ -28,6 +30,9 @@ FR = json.loads(show('atk-kernel/FINAL_ROOT/FINAL_ROOT.json'))
 GS = json.loads(show('registro/GLOBAL_STATE.json'))
 OR = json.loads(show('registro/ORACULO_REVERSO.json'))
 BY = {e['id']: e for e in FR['elos']}
+H = estado_hoje.load(ROOT)
+GS_STATE = H['gs'] if H else GS
+SPIN = (H['commit'] if H else PINFULL)[:7]
 
 DECL = r'^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*(theorem|lemma|def|abbrev|structure|inductive|class|axiom|instance|opaque)\s+'
 
@@ -83,9 +88,11 @@ def D(name):
 
 def registry_state(e):
     """State of the link in the index, with the registry's view where it disagrees."""
-    st = e['estado']
+    st, why, _ = estado_hoje.link_state(H, e)
     extra = ''
-    for oid, o in GS['obrigacoes'].items():
+    if why:
+        extra = '; registry ' + e['estado'] + '; at commit ' + SPIN + ' ' + why
+    for oid, o in GS_STATE['obrigacoes'].items():
         for ev in o.get('evidencia_kernel', []):
             if ev.get('teorema') == e['nome'] and o['estado'] != st and o['estado'] == 'VERIFICATION_REQUIRED':
                 extra = (r'; in \file{registro/GLOBAL_STATE.json} at this commit the obligation ' + oid +
@@ -171,8 +178,7 @@ the Wightman pictures. The model parameter (L5) is unresolved.""",
 'BSD': r"""The approach takes the rank statement and the refined formula through equivalences proved in
 the kernel under two hypotheses, modularity and Mordell--Weil: \D{ATK.LigacaoBSD.posto_iff} for the
 rank part and \D{ATK.BSDRefinada.bsdFull_iff} for the full statement. The Mordell--Weil hypothesis has
-a proof accepted by the kernel, \D{ATK.MordellWeilGeral.mordellWeil} (at this commit the registry
-asks for a new compilation, because files of its import closure changed after the seal), so the
+a proof accepted by the kernel, \D{ATK.MordellWeilGeral.mordellWeil} (MWSTATE), so the
 route reduces to
 \D{ATK.ClosedMathRotas.rota_lacuna_bsd_sem_mw}, with thirteen fields instead of fourteen. Modularity
 is a published theorem (Wiles, Taylor--Wiles, Breuil--Conrad--Diamond--Taylor) not yet formalised;
@@ -222,12 +228,12 @@ def section2(p):
              r' repository at commit \texttt{' + PINFULL[:7] + r'}: the route of the index \file{atk-kernel/FINAL_ROOT/FINAL_ROOT.json},'
              r' the Lean statements at that commit, the registry \file{registro/GLOBAL_STATE.json} and the reverse oracle'
              r' \file{registro/ORACULO_REVERSO.json} (protocol \file{BACKWARD_ORACLE_PROTOCOL.md}). Every Lean statement'
-             r' below is copied from the source; every state is the registry\textquotesingle s. It describes the proposed'
+             r' below is copied from the source; every state is the registry\textquotesingle s' + (r', updated to commit \texttt{' + SPIN + r'} by the statement map \file{papers/mapa-enunciados}' if H else '') + r'. It describes the proposed'
              r' approach; it does not claim that the open steps are proved.}')
     o.append(r'\subsection{Idea of the approach}')
     o.append(IDEA[p])
     o.append(r'\subsection{Key lemmas}')
-    o.append(r'Each statement is copied from the Lean source at commit \texttt{' + PINFULL[:7] + r'}; the state in brackets is the registry\textquotesingle s.')
+    o.append(r'Each statement is copied from the Lean source at commit \texttt{' + PINFULL[:7] + r'}; the state in brackets is the registry\textquotesingle s' + (r' as of commit \texttt{' + SPIN + '}' if H else '') + '.')
     for i in KEY[p]:
         o.append(lemma(BY[i]))
     o.append(r'\subsection{Reading in the convergent and FDE layers}')
@@ -257,7 +263,7 @@ def section2(p):
         o.append(lemma(e))
         cons = [c for c in FR['elos'] if e['id'] in c.get('depende', []) and c['estado'] in ('VERIFIED', 'CLOSED_MATH')]
         if cons:
-            o.append(r'Consumed by: ' + ', '.join(D(c['nome']) + r' (\st{' + c['estado'] + '})' for c in cons) + '.')
+            o.append(r'Consumed by: ' + ', '.join(D(c['nome']) + r' (\st{' + estado_hoje.link_state(H, c)[0] + '})' for c in cons) + '.')
             for c in cons:
                 o.append(lemma(c))
         else:
@@ -269,18 +275,28 @@ def section2(p):
         for c in fields:
             s = c['saida']
             obl = c['entrada']['obrigacao']
-            st = GS['obrigacoes'].get(obl if obl != 'O1' else 'O1m', {}).get('estado', c['estado'])
+            st = GS_STATE['obrigacoes'].get(obl if obl != 'O1' else 'O1m', {}).get('estado', c['estado'])
             eq = s['equivalente_ao_enunciado']
             o.append(r'\item ' + obl + r': exact type \texttt{' + tex(s['tipo_exato']) + r'}; consumed by ' + D(s['consumido_por']) +
                      '; ' + ('equivalent to the official statement by ' + D(eq) if eq.startswith('ATK.') else 'equivalence with the official statement not shown') +
                      '; ' + ('discharged by ' + D(s['descarregado_por']) if s['descarregado_por'].startswith('ATK.') else 'no accepted file discharges it') +
                      r'; registry state \st{' + st + '}.')
         o.append(r'\end{itemize}')
-        o.append(r'The route for this line in \file{atk-kernel/ATK/ClosedMathRotas.lean} (last change \texttt{' + ROTAS_LOG +
-                 r'}; recorded in the registry as not yet compiled, so its state is \st{VERIFICATION_REQUIRED}):')
-        o.append(lemma_by_name(ROTAS, 'ATK.ClosedMathRotas.' + ROTA_NAME[p], r'\st{VERIFICATION_REQUIRED}'))
+        rst = estado_hoje.decl_state(H, 'ATK.ClosedMathRotas.' + ROTA_NAME[p], 'VERIFICATION_REQUIRED')
+        if rst == 'VERIFIED':
+            o.append(r'The route for this line in \file{atk-kernel/ATK/ClosedMathRotas.lean} (last change \texttt{' + ROTAS_LOG +
+                     r'}; at commit \texttt{' + SPIN + r'} it is in the whole-library axiom audit with the standard axioms, so its state is \st{VERIFIED}):')
+        else:
+            o.append(r'The route for this line in \file{atk-kernel/ATK/ClosedMathRotas.lean} (last change \texttt{' + ROTAS_LOG +
+                     r'}; recorded in the registry as not yet compiled, so its state is \st{VERIFICATION_REQUIRED}):')
+        o.append(lemma_by_name(ROTAS, 'ATK.ClosedMathRotas.' + ROTA_NAME[p], r'\st{' + rst + '}'))
     return '\n\n'.join(o)
 
+
+MW_NOTE = (r'registry state \st{CLOSED_MATH} at commit \texttt{' + SPIN + r'}, after the audit of its import closure'
+           if GS_STATE['obrigacoes'].get('MW', {}).get('estado') == 'CLOSED_MATH' else
+           'at this commit the registry asks for a new compilation, because files of its import closure changed after the seal')
+IDEA['BSD'] = IDEA['BSD'].replace('MWSTATE', MW_NOTE)
 
 for p in SLUG:
     with open(os.path.join(OUT, SLUG[p] + '-sec2-en.tex'), 'w') as f:
