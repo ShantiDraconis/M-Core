@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-27T01:06:00Z",
+  "lean": "4.35.0",
+  "mathlib": "56a0058",
+  "pr": 340,
+  "scope": "Local kernel replay; no NS PDE counterexample; scalar constraints insufficient with unit-constant monomial bound; other exact historical guard replays not discharged",
+  "modules": [
+    {
+      "module": "NSSpectralResidual",
+      "sha_source": "cc52d6969943f664872e4faeb45fdffbbda0e00db942c54ddb5293047fce8769",
+      "sha_olean": "7d9fee2b19c3ef12fd5563967c622de377aa5e345b431e43132cd5cc72943a4a",
+      "sha_log": "f866b3cdfdc16ff6d111a143a28c28e45ee0e0dee2925c1e80c9aaf770c4c49e",
+      "audits": 10,
+      "sorry": false
+    },
+    {
+      "module": "NSScalarEnergyCounterexample",
+      "sha_source": "b1ffcfb71180b21ba3da1490f4169db8e761ae073f61d18bccdfa95b5a99bcdb",
+      "sha_olean": "bdae893686c7a9ebd724e24b7368fdecb69eafe782d9a1498312400770d01f08",
+      "sha_log": "0c621739d861b16104a943ee5e72899cd6d8a24069cbeda4d249e1aa795fdb0f",
+      "audits": 12,
+      "sorry": false
+    },
+    {
+      "module": "ExactLocalGuardsRound20261227",
+      "sha_source": "15c22976bcf3da88d52b12a9d0a98f01b5290e4bcd4dc08753398dcb34bc5b77",
+      "sha_olean": "06d7aad11858eab7f80e5a4a33c383bdf1f3086014d8270419450655b8e4473d",
+      "sha_log": "22c8e7ad259c7bea1f32ffaa6e5e710c32128806a336abb419c5bb55118bccd9",
+      "audits": 9,
+      "sorry": false
+    }
+  ],
+  "rows": [
+    {
+      "line": 2060,
+      "source": "imports/atk-certified-priority-record/snapshots/navier-stokes-critical-barrier-audit/formal/lean/CriticalBarrier/NumericClassAudit.lean",
+      "repo": "mvei-formal-public",
+      "ref": "ff238f5acfdb7fb6a0467aa73025b7805a9f39fa",
+      "blob": "c1463ea718ea60df2648a83f7b8c83a70a37f90f",
+      "consumer": "CriticalBarrier.ParameterGap.zero_sensitivity_zero_weight",
+      "replay": "CriticalBarrier.row2060_consumer",
+      "counterexample": "CriticalBarrier.sensitivity_not_global",
+      "scope": "local-case-guard"
+    },
+    {
+      "line": 2061,
+      "source": "imports/atk-certified-priority-record/snapshots/navier-stokes-critical-barrier-audit/formal/lean/CriticalBarrier/NumericClassAudit.lean",
+      "repo": "mvei-formal-public",
+      "ref": "ff238f5acfdb7fb6a0467aa73025b7805a9f39fa",
+      "blob": "c1463ea718ea60df2648a83f7b8c83a70a37f90f",
+      "consumer": "CriticalBarrier.ParameterGap.zero_distance_zero_weight",
+      "replay": "CriticalBarrier.row2061_consumer",
+      "counterexample": "CriticalBarrier.distance_not_global",
+      "scope": "local-case-guard"
+    },
+    {
+      "line": 1625,
+      "source": "branches/M-Core/atk-kernel-check/atk-legacy/src/VerifiedAuxiliary.lean",
+      "repo": "atk-math-core-public",
+      "ref": "ffc111a3ad6a5e4ac0a3e4a752bbf4fb7afa8f1e",
+      "blob": "49b831b86ec9bc83b7239e556595d846873b6596",
+      "consumer": "ATK.VerifiedAuxiliary.bsd_recover_h22",
+      "replay": "ATK.VerifiedAuxiliary.row1625_consumer",
+      "counterexample": "ATK.VerifiedAuxiliary.row1625_guard_required",
+      "scope": "local-domain-guard"
+    }
+  ],
+  "audit_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "full_build": false,
+  "ledger_debit": "three classification corrections only after PR ledger update; no new terminal witness"
+}

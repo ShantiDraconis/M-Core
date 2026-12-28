@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-27T01:29:00Z",
+  "lean": "4.35.0",
+  "mathlib": "56a0058",
+  "pr": 340,
+  "scope": "Actual Mathlib affine elliptic point count Hasse for curve coefficients (0,0,0,-1,0), odd characteristic. Replayed finite field section historical (Nat.card_option renamed Finite.card_option only); finite spectral direct sum full formula, logical transitivity exact replay. Three contextual guard corrections, no general Hasse or BSD or Yang-Mills claim.",
+  "rows": [
+    {
+      "index": 1361,
+      "source": {
+        "repo": "M-Core",
+        "path": "probe/BSDEulerE32.lean",
+        "commit": "8612d37754",
+        "at_tip": false,
+        "versions": 1,
+        "commit_sha": "8612d3775432403401f784030cc004cd2146ebe0"
+      },
+      "source_blob": "a705f275cb6a8037b4a15d83885bc75263bf6c83",
+      "hypothesis": "Fintype.card F % 4 = 3",
+      "consumer": "ATK.BSDEulerE32.car_ne_dois",
+      "producer": "ATK.BSDEulerE32.card_pontos",
+      "scope": "cardinality congruence is a local arithmetic domain; not universally true"
+    },
+    {
+      "index": 1637,
+      "source": {
+        "repo": "atk-math-core-public",
+        "path": "imports/M-Core/atk-kernel/ATK/OmegaClasses.lean",
+        "commit": "48c72c4b0b",
+        "at_tip": true,
+        "versions": 2,
+        "commit_sha": "48c72c4b0b99216f0844e90d0f4a650dd9bbb5f9"
+      },
+      "source_blob": "2f4c983ea1317c7be51421532b4992c60a4e5644",
+      "hypothesis": "(S.filter (fun x => 0 < x)).Nonempty",
+      "consumer": "ATK.OmegaClasses.EspectroFinito.gap_somaDireta",
+      "producer": "ATK.OmegaClasses.EspectroFinito.gap_somaDireta_full",
+      "scope": "original conditional min law retained; unrestricted piecewise formula proved, empty positive spectrum yields zero by definition"
+    },
+    {
+      "index": 1977,
+      "source": {
+        "repo": "atk-math-core-public",
+        "path": "imports/M-Core/atk-kernel/ATK/MundoHipotetico.lean",
+        "commit": "48c72c4b0b",
+        "at_tip": true,
+        "versions": 2,
+        "commit_sha": "48c72c4b0b99216f0844e90d0f4a650dd9bbb5f9"
+      },
+      "source_blob": "d4b410cfb778afbb783e698591c0abccae03a079",
+      "hypothesis": "(Formula.bin .implica ψ χ).avaliar v",
+      "consumer": "ATK.MundoHipotetico.implica_transitiva",
+      "producer": "ATK.MundoHipotetico.row1977_consumer_replay",
+      "scope": "local logical antecedent retained"
+    }
+  ],
+  "modules": [
+    {
+      "module": "BSDEulerE32FiniteReplay",
+      "sha_source": "4f39841a38b6a5cfacb8aca0e6310e3a42246a8b693ce3b444a5bbae3ebafebf",
+      "sha_olean": "14e86a48e8437b3b40f4cba6bc6f633047017b1c8e1fb907134453bddacabb51",
+      "sha_log": "7a359f06a182f4f0fa7855ea95e3810691bad34153c4e23d999e36810050a93d",
+      "audits": 7,
+      "sorry": false
+    },
+    {
+      "module": "BSDEulerE32HasseProducer",
+      "sha_source": "33edbbcaa1f8924e0459b69d688011b172563ce5b8c3f427df137dbe8cdbfb21",
+      "sha_olean": "1b3ae8d301d7a3ec04de505ff6a6af77068bc65a86faea6bfb812e6ff1cde506",
+      "sha_log": "7257d6ed6d196ea52180bf067b8437faaf14d6aec271cba991feede7ca8b4e10",
+      "audits": 1,
+      "sorry": false
+    },
+    {
+      "module": "FiniteSpectralFullReplay",
+      "sha_source": "22196a18c8c3389d36bfee5b1423b35b5351e8f146ee67d326a149a2068bf93a",
+      "sha_olean": "077d124bb153a9b0ed98d55ff33a148ac876a4b5132790180d6fc717457e4183",
+      "sha_log": "4ca183845f4f3c29aed7be5e71e98ec96dfeef6d6f7d343a4405edf915f0ca73",
+      "audits": 3,
+      "sorry": false
+    },
+    {
+      "module": "MundoHipoteticoTransitivityReplay",
+      "sha_source": "9afb8b01bdac7dbab6e03150bb1ff9f8d35e2fea3768894f436e2fc97f917be7",
+      "sha_olean": "503bb3b92d7828f8770776dc24b2bf87dbbdcdc9fc2c36a4f7a5ebb921b13e4d",
+      "sha_log": "5cc3d04d9ef46d4c9474aa860488b674cbd31c7b179de30ae7015248dca85337",
+      "audits": 2,
+      "sorry": false
+    }
+  ],
+  "audit_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "full_build": false
+}
