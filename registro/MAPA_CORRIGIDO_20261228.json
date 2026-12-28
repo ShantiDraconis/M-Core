@@ -1,0 +1,89 @@
+{
+ "gerado_em": "2026-12-28",
+ "origem": "correcao do mapa colado da outra frente (ChatGPT) em 28/12, conferido contra o main do M-Core (cd65bab e seguintes)",
+ "consumidor_final": {
+  "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+  "estrutura": "Lacunas H Y (14 campos)",
+  "teorema": "closedMath_real",
+  "compressao_no_kernel": {
+   "teorema": "ATK.ClosedMathReal.closedMath_real_of_11",
+   "arquivo": "atk-kernel/ATK/TerminalReductionDelta.lean",
+   "origem": "PR #341, no main pelo #392, compilado no pino 4.35 (deploy b6d89750)",
+   "campos_preenchidos": {
+    "nsB3": "ATK.ObligationsClosed.B3 (tambem ATK.NSCriterio.criterio em CadeiaCompleta; ATK.NSR.NSB3.b3_modeloNS)",
+    "mordellWeil": "ATK.MordellWeilGeral.mordellWeil",
+    "modularidade": "derivada de bsdO7 por ATK.BSDContinuationBound.modularidade_of_refined"
+   },
+   "hipoteses_restantes": 11
+  },
+  "outra_forma": "ATK.CadeiaCompleta.lacunas_iff: Lacunas <-> Pontes (modularidade, bsdB6, hodgeB5, ymB7) e os sete enunciados, dadas EnstrofiaGlobal e OSConverse"
+ },
+ "classificacao_dos_14_campos": {
+  "preenchidos_no_kernel": [
+   "nsB3",
+   "mordellWeil",
+   "modularidade (via bsdO7, so dentro de closedMath_real_of_11)"
+  ],
+  "publicado_nao_formalizado": [
+   "bsdB6 = GrossZagierKolyvagin (Termos.lean, ponteB6)"
+  ],
+  "publicado_depende_de_fidelidade_do_modelo": [
+   "hodgeB5 = KnownCases sobre H",
+   "ymB7 = OSReconstruction sobre Y"
+  ],
+  "equivalentes_ao_problema_abertos_regra_4": [
+   "rh",
+   "beal",
+   "nsO3",
+   "pnp",
+   "bsdO6",
+   "bsdO7",
+   "hodgeO5",
+   "ymO8"
+  ],
+  "observacao": "Os 8 produtores centrais sao os proprios problemas (#338); Lacunas H Y nao tem habitante sem eles. Contar B_BSD6 e Gross-Zagier-Kolyvagin separados duplica o mesmo campo; B_NS3 nao e produtor aberto (nsO3 e)."
+ },
+ "correcoes": {
+  "NSB3": {
+   "referencia_quebrada": "atk-kernel/ATK/NSB3.lean (404 em cd65bab)",
+   "caminho_atual": "atk-kernel/ATK/NSR/NSB3.lean",
+   "namespace_atual": "ATK.NSR.NSB3",
+   "historia": "o arquivo original existia em 6e40d28460 (fonte da linha 1061 do registro) e saiu do main no PR #314 (8a92fc108), com a linhagem NSR renomeada para nao colidir",
+   "consumidor": "ATK.NSB3.regularidade_de_cota -> ATK.NSR.NSB3.regularidade_de_cota, mesma hipotese EnstrophyAPrioriBound modeloNS (linha 1061, aberta: e o campo nsO3)"
+  },
+  "BSD_descida": {
+   "cadeia": "MordellWeilCorpo.phi; nucleo_le (ker phi contido em 2E(F)); fraco_de_finito (Im phi finita => E(F)/2E(F) finito, F qualquer)",
+   "hipotese_da_linha_2028": "(Set.range (MordellWeilCorpo.phi R)).Finite, para F qualquer; nao vale em geral",
+   "produtor_no_kernel": "MordellWeilNumero.finito_phi (corpo de numeros, 2-torcao completa) -> fraco_numero",
+   "uso": "MordellWeilGeral.mordellWeilFraco aplica fraco_numero no corpo de decomposicao da cubica e desce por Galois: E(Q)/2E(Q) finito para toda E/Q; com alturas, MordellWeilGeral.mordellWeil = campo mordellWeil de Lacunas",
+   "escopo": "Mordell-Weil nao e BSD; bsdB6, bsdO6 e bsdO7 seguem como estao",
+   "linha_1859": "MordellWeilFraco esta KERNEL_OK_REMOTE no registro; o termo local e ATK.MordellWeilGeral.mordellWeilFraco no main (decisao de status e da outra frente)"
+  },
+  "PNP_cook_levin": {
+   "consumidor": "MCore.Real.P02EqualityCompositionUnified.unified_satInP_implies_p_eq_np (linha 702, atk-p-vs-np-public)",
+   "direcao": "SAT em P => P = NP (lado da igualdade), nao a separacao",
+   "hipoteses_que_faltam": [
+    "UniversalCookLevinMaterializer: para toda PolyNTMRealization L, reducao semantica a SATBits circuitBitEncoding, tamanho polinomial e DTM fisica de tempo polinomial que a calcula (ReductionComputationCertificate)",
+    "DeterministicReductionComposition: InP CanonicalSAT -> InP L dada a reducao"
+   ],
+   "ponte_existente": "ATK.CookLevinFinal.cookLevin / ATK.CookLevinNP.cookLevin : CookLevin modeloPNP SAT, no modelo ATK.ModeloPNP (maquinas da Mathlib)",
+   "veredito": "nao satisfaz por tipo: modelos diferentes e nenhum transporte ATK.ModeloPNP <-> MCore.Real no kernel. Para Lacunas, o campo pnp e produtorO4 (SAT fora de P em modeloPNP) e closedMath_real ja usa ATK.CookLevinNP.cookLevin; o materializador so e exigido pelo consumidor da linha 702"
+  },
+  "RH_984": {
+   "consumidor": "RH.DNLimit_eq_zero_of_dampedMobius316 (-m-core-mathematical-core, Formalization/Riemann/Recovered/DampedMobius316Pressure.lean)",
+   "reducao_atual": "R101 (M-private PR #171): Tendsto dampedMobius316Error -> 0 <-> windowDefect N (H N+1) (J N) -> 0",
+   "formalizado_aqui": "ATK.CovarianciaPeriodica.cov_discreta: soma_{k<lcm(d,e)} F_d(k) F_e(k) = lcm(d,e)(gcd(d,e)^2-1)/(12de), compilado no pino 4.35 local e no 4.34, axiomas padrao",
+   "nao_formalizado": [
+    "V_N <= 5N/12 (precisa H_m <= 1 + log m e a soma (1+log(N/g))^2 <= 5N)",
+    "resto de periodo L/2 e a cauda diadica"
+   ],
+   "ja_no_M_private": "TaperTail101 (massa da taper <= N/(log N)^(3/16)), CenteredDC101, CutoffScale101, ActualShortened101 (R101, compilados pela outra frente)",
+   "janela": "H_N < k < K_N segue aberta"
+  }
+ },
+ "delta_do_registro": {
+  "baixas": 0,
+  "observacao": "so correcoes de referencia e uma identidade finita nova; nenhuma hipotese registrada fecha"
+ },
+ "FINAL_ROOT_CLASSICAL": "0/7"
+}
