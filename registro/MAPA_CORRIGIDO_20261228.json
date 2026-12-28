@@ -72,13 +72,19 @@
   "RH_984": {
    "consumidor": "RH.DNLimit_eq_zero_of_dampedMobius316 (-m-core-mathematical-core, Formalization/Riemann/Recovered/DampedMobius316Pressure.lean)",
    "reducao_atual": "R101 (M-private PR #171): Tendsto dampedMobius316Error -> 0 <-> windowDefect N (H N+1) (J N) -> 0",
-   "formalizado_aqui": "ATK.CovarianciaPeriodica.cov_discreta: soma_{k<lcm(d,e)} F_d(k) F_e(k) = lcm(d,e)(gcd(d,e)^2-1)/(12de), compilado no pino 4.35 local e no 4.34, axiomas padrao",
+   "formalizado_aqui": [
+    "ATK.CovarianciaPeriodica.cov_discreta: soma_{k<lcm(d,e)} F_d(k) F_e(k) = lcm(d,e)(gcd(d,e)^2-1)/(12de)",
+    "ATK.VarianciaPeriodica.V_eq: V_N = soma_{d,e<=N} c_d c_e (gcd^2-1)/(12de) sobre qualquer periodo comum L",
+    "ATK.VarianciaPeriodica.S_le: S_N <= soma_{g<=N} (H_{N/g})^2",
+    "ATK.VarianciaPeriodica.S_le_oito e V_le_linear: com |c_d| <= 1, V_N <= (2/3) N (o texto do R101 da 5/12 por comparacao com integral; aqui a prova e so elementar)"
+   ],
    "nao_formalizado": [
-    "V_N <= 5N/12 (precisa H_m <= 1 + log m e a soma (1+log(N/g))^2 <= 5N)",
-    "resto de periodo L/2 e a cauda diadica"
+    "constante 5/12 (exige a integral N int_0^1 (1-log x)^2 = 5N)",
+    "resto de periodo L/2 e cauda diadica (modelo continuo, integrais em u)"
    ],
    "ja_no_M_private": "TaperTail101 (massa da taper <= N/(log N)^(3/16)), CenteredDC101, CutoffScale101, ActualShortened101 (R101, compilados pela outra frente)",
-   "janela": "H_N < k < K_N segue aberta"
+   "janela": "H_N < k < K_N segue aberta",
+   "compilacao": "pino 4.35 local (Lean 4.35.0 / Mathlib 56a00585) e 4.34.1; axiomas padrao; log registro/evidence/VarianciaPeriodica_pin435_20261228.log"
   }
  },
  "delta_do_registro": {
