@@ -94,3 +94,16 @@ reproducibility, human–AI collaboration, research school, Earth–Ocean–Moon
 10-slide executive presentation, generated from the repository and the statement map, with a
 SHA-256 manifest. Each volume separates kernel-checked mathematics, research proposals and
 applications or plans. Author: Tiago Fagliari.
+
+## Correção dos estados e pacotes do Zenodo (27–28/12/2026)
+
+As tabelas de rota dos sete artigos e do livro e a seção 2 dos artigos imprimem agora os estados de
+hoje, tirados do mapa de enunciados (`05-solucoes/estado_hoje.py`, ativado com
+`make solucoes-tabelas PIN=8a92fc1 MVEI=<clone> STATE_PIN=<commit>`): um elo que o registro dá como
+`VERIFIED` ou `CLOSED_MATH`, mas cuja fonte mudou depois da auditoria de axiomas, aparece como
+`VERIFICATION_REQUIRED`, com o motivo sob a linha; nada é promovido. O artigo 01 (Proposição 8.3 e
+adendo) e a lacuna de NS do livro foram corrigidos à mão. Divergências entre o PDF e o mapa: 0.
+
+`zenodo/montar_pacotes.py COMMIT SAIDA` monta os dois pacotes de depósito (artigos 01–03; sete
+artigos e livro) a partir de um commit: PDFs, zip das fontes, metadados, LEIA-ME e SHA256SUMS. Não
+envia nada.

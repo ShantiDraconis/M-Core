@@ -196,8 +196,9 @@ def git_blob_sha256(rev, path):
 
 
 # ------------------------------------------------------------------ LaTeX
-def expand(path, seen=None):
+def expand(path, seen=None, main_dir=None):
     seen = seen or set()
+    main_dir = main_dir or os.path.dirname(path)
     if path in seen or not os.path.exists(path):
         return ''
     seen.add(path)
@@ -209,8 +210,11 @@ def expand(path, seen=None):
         f = m.group(1)
         if not f.endswith('.tex'):
             f += '.tex'
-        return '\n%%BEGIN_INPUT ' + os.path.relpath(os.path.join(base, f), ROOT) + '\n' + \
-            expand(os.path.normpath(os.path.join(base, f)), seen) + '\n%%END_INPUT\n'
+        # LaTeX resolves \\input relative to the main file's directory; fall back to the including file's
+        cand = os.path.normpath(os.path.join(main_dir, f))
+        if not os.path.exists(cand):
+            cand = os.path.normpath(os.path.join(base, f))
+        return '\n%%BEGIN_INPUT ' + os.path.relpath(cand, ROOT) + '\n' + expand(cand, seen, main_dir) + '\n%%END_INPUT\n'
     return re.sub(r'\\(?:input|include)\{([^}]+)\}', rep, txt)
 
 
@@ -375,9 +379,10 @@ def write_md(out):
                'auditado antes; o arquivo mudou depois' if 'mudou' in ev else 'sem registro de build para o conteúdo atual'] += 1
     L += ['### O que falta nas unidades `VERIFICATION_REQUIRED`', '', '| Situação | Unidades |', '|---|---|'] + \
          ['| %s | %d |' % (k, v) for k, v in vr.most_common()] + ['']
-    div = [u for u in U if u.get('estado_impresso_no_pdf') and u['estado_impresso_no_pdf'] != u['estado']]
+    div = [u for u in U if u.get('estado_impresso_no_pdf') and u['estado_impresso_no_pdf'] != u['estado']
+           and not (u['estado_impresso_no_pdf'] == 'CLOSED_FDE' and u['estado'] == 'VERIFIED')]
     L += ['## Divergências entre o estado impresso no PDF e o estado de hoje', '',
-          '%d unidades. Na maioria, o arquivo Lean mudou depois da auditoria e o estado volta a `VERIFICATION_REQUIRED` até o gate recompilar.' % len(div), '',
+          '%d unidades (`CLOSED_FDE` impresso conta como igual a `VERIFIED` com registro `CLOSED_FDE`).' % len(div), '',
           '| Unidade | Impresso | Hoje | Declaração | Motivo |', '|---|---|---|---|---|']
     for u in div:
         l = u['lean'][0] if u['lean'] else {}
@@ -529,8 +534,18 @@ def main():
         d, alt = resolve(name, hint_files)
         rec = {'nome_citado': name}
         if d is None and reg and reg.get('arquivo'):
-            d = {'nome': reg['nome'], 'arquivo': reg['arquivo'], 'linha': reg.get('linha'), 'tipo': '?', 'sorry': False}
-            dstate, dev = 'VERIFICATION_REQUIRED', 'declaração do registro FINAL_ROOT não localizada pelo índice no main'
+            # declarations produced by a command (e.g. compor_incond) are not seen by the line index: use the
+            # registry's file and the audit record of the full name
+            ln = reg.get('linha')
+            if not ln:
+                try:
+                    tail = reg['nome'].split('.')[-1]
+                    ln = next(i + 1 for i, l in enumerate(open(P(reg['arquivo']), encoding='utf-8')) if tail in l)
+                except (OSError, StopIteration):
+                    ln = None
+            d = {'nome': reg['nome'], 'arquivo': reg['arquivo'], 'linha': ln, 'tipo': 'theorem', 'sorry': False}
+            dstate, dev = decl_state(d)
+            dev = 'declaração gerada por comando (arquivo do registro FINAL_ROOT); ' + dev
         elif d is None:
             ext = name in book and set(book[name]) <= STD
             rec.update({'declaracao': None, 'arquivo': None, 'linha': None, 'commit': HEAD[:7]})

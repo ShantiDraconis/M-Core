@@ -12,6 +12,8 @@ and, optionally, the README of a local clone of ShantiDraconis/mvei-formal-publi
 Usage: python3 gen_solucoes.py PIN [MVEI_DIR]
 """
 import json, re, subprocess, sys, hashlib, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import estado_hoje
 
 PIN = sys.argv[1]
 MVEI = sys.argv[2] if len(sys.argv) > 2 else None
@@ -32,6 +34,8 @@ PINFULL = subprocess.run(['git', '-C', ROOT, 'rev-parse', PIN], capture_output=T
 FR = json.loads(show('atk-kernel/FINAL_ROOT/FINAL_ROOT.json'))
 GS = json.loads(show('registro/GLOBAL_STATE.json'))
 KD = json.loads(show('registro/KERNEL_DELTA.json'))
+H = estado_hoje.load(ROOT)
+GS_STATE = H['gs'] if H else GS  # obligation and Lacunas states (today's when the overlay is on)
 FRBLOB = subprocess.run(['git', '-C', ROOT, 'rev-parse', f'{PIN}:atk-kernel/FINAL_ROOT/FINAL_ROOT.json'],
                         capture_output=True, text=True).stdout.strip()
 
@@ -257,7 +261,7 @@ def cp(e, lang):
 
 def stale(e):
     """Obligation of the registry whose kernel evidence is this declaration and is now VERIFICATION_REQUIRED."""
-    for oid, o in GS['obrigacoes'].items():
+    for oid, o in GS_STATE['obrigacoes'].items():
         for ev in o.get('evidencia_kernel', []):
             if ev.get('teorema') == e['nome'] and o['estado'] == 'VERIFICATION_REQUIRED' and e['estado'] != 'VERIFICATION_REQUIRED':
                 return oid, ev.get('fecho_alterado_ou_nao_auditado', [])
@@ -279,7 +283,12 @@ def table(rows, lang, note=True):
             else:
                 rel = REL['pt'].get(e.get('relacao'), '')
                 n = '; '.join(x for x in [tex(e.get('nota') or ''), rel] if x)
-        stv = r'\textsf{\scriptsize ' + e['estado'].replace('_', r'\_\allowbreak{}') + '}'
+        est, why_en, why_pt = estado_hoje.link_state(H, e)
+        stv = r'\textsf{\scriptsize ' + est.replace('_', r'\_\allowbreak{}') + '}'
+        if why_en:
+            msg = {'en': 'registry: ' + e['estado'] + '; at commit ' + H['commit'][:7] + ' ' + why_en,
+                   'pt': 'registro: ' + e['estado'] + '; no commit ' + H['commit'][:7] + ', ' + why_pt}[lang]
+            n = '; '.join(x for x in [n, tex(msg)] if x)
         line = ' & '.join([D(e['id']), D(e['nome']), ROLE[lang].get(e['papel'], tex(e['papel'])),
                            stv, where(e, lang), r'{\scriptsize ' + cp(e, lang) + '}']) + r'\\'
         out.append(line)
@@ -368,13 +377,19 @@ def status_counts():
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    cnt = FR['contagem_por_estado']
-    lac = GS['lacunas_ClosedMathReal']
+    cnt = dict(FR['contagem_por_estado'])
+    if H:
+        cnt = {k: 0 for k in cnt}
+        for e in ELOS:
+            st_ = estado_hoje.link_state(H, e)[0]
+            cnt[st_] = cnt.get(st_, 0) + 1
+    lac = GS_STATE['lacunas_ClosedMathReal']
     lac_open = [x for x in lac if x['estado'] not in ('VERIFIED', 'CLOSED_MATH')]  # open or pending re-verification
     prov = {
         'pin': PINFULL, 'final_root_blob': FRBLOB, 'commit_fontes': FR['commit_fontes'],
         'final_root_classical': FR['final_root_classical'], 'contagem_por_estado': cnt,
         'lacunas_total': len(lac), 'lacunas_abertas': len(lac_open), 'mvei_commit': MVCOMMIT,
+        'estados_de': H['commit'] if H else PINFULL, 'mapa_de_estados': 'papers/mapa-enunciados/MAPA_ENUNCIADOS.json' if H else None,
     }
     with open(os.path.join(OUT, 'proveniencia.json'), 'w') as f:
         json.dump(prov, f, indent=1, ensure_ascii=False)
@@ -387,6 +402,7 @@ def main():
         f.write('\\newcommand{\\sollacunas}{' + str(len(lac_open)) + '}\n')
         f.write('\\newcommand{\\sollacunastotal}{' + str(len(lac)) + '}\n')
         f.write('\\newcommand{\\solmvei}{' + (MVCOMMIT or '')[:7] + '}\n')
+        f.write('\\newcommand{\\solestadopin}{' + (H['commit'] if H else PINFULL)[:7] + '}\n')
         for k, v in cnt.items():
             f.write('\\newcommand{\\solcnt' + re.sub(r'[^A-Za-z]', '', k.title()) + '}{' + str(v) + '}\n')
     nm = {'nsB3': 'Leray criterion (B3)', 'mordellWeil': 'Mordell--Weil (MW)'}
@@ -394,11 +410,12 @@ def main():
     closed = [x for x in lac if x['estado'] in ('VERIFIED', 'CLOSED_MATH')]
     pend = [x for x in lac if x['estado'] == 'VERIFICATION_REQUIRED']
     def why(x):
-        o = GS['obrigacoes'].get(x['obrigacao'], {})
+        o = GS_STATE['obrigacoes'].get(x['obrigacao'], {})
         fs = sorted({f for ev in o.get('evidencia_kernel', []) for f in ev.get('fecho_alterado_ou_nao_auditado', [])})
         return fs
-    en = ['At commit \\texttt{' + PINFULL[:7] + '} the joint classical closure of the seven targets is ' + FR['final_root_classical'] + '. ']
-    pt = ['No commit \\texttt{' + PINFULL[:7] + '} o fechamento clássico conjunto dos sete alvos é ' + FR['final_root_classical'] + '. ']
+    SP = (H['commit'] if H else PINFULL)[:7]
+    en = ['At commit \\texttt{' + SP + '} the joint classical closure of the seven targets is ' + FR['final_root_classical'] + '. ']
+    pt = ['No commit \\texttt{' + SP + '} o fechamento clássico conjunto dos sete alvos é ' + FR['final_root_classical'] + '. ']
     en.append('Of the %d fields of \\lean{ClosedMathReal.Lacunas}, %d %s closed in the registry: ' % (len(lac), len(closed), 'is' if len(closed) == 1 else 'are') +
               ', '.join(nm.get(x['campo'], x['campo']) + ' (\\st{' + x['estado'] + '})' for x in closed) + '. ')
     pt.append('Dos %d campos de \\D{ATK.ClosedMathReal.Lacunas}, %d %s no registro: ' % (len(lac), len(closed), 'está fechado' if len(closed) == 1 else 'estão fechados') +
