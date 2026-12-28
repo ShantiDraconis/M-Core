@@ -1,0 +1,23 @@
+{
+ "schema": "mcore.rota-produtor.v1",
+ "data": "2026-12-28",
+ "linha_do_ledger": 1097,
+ "alvo": "ATK.ContracaoDN.PisoLog : ∃ c > 0, ∃ N₁ : ℕ, ∀ N ≥ N₁, c / Real.log ((N : ℝ) + 2) ≤ DN N",
+ "por_que_esta_rota": "A baixa da linha 1097 exige a prova exata da hipótese no contexto original (LEDGER_PROTOCOL_20261226). Redundância para o consumidor (#396) não é baixa. PisoLog é teorema publicado: Báez-Duarte, Balazard, Landreau, Saias (2000); forma precisa em Burnol, Adv. Math. 170 (2002) 56–70: liminf d_N² log N ≥ Σ_{Re ρ = 1/2} m_ρ²/|ρ|².",
+ "consumidores_destravados": ["ATK.ContracaoDN.contracao_impossivel", "ATK.CapturaRH.positiva_de_piso", "ATK.CapturaRH.captura_teto", "ATK.ContracaoMultiescala.contracao_quadrado_DN", "ATK.FinalRoot.rota_contracao_morta", "ATK.LeisDeGanho.sem_lei_polinomial"],
+ "componentes": [
+  {"id": "P1", "enunciado": "∫_0^∞ ρ_k(t) t^{s−1} dt = −k^{−s} ζ(s)/s, 0 < Re s < 1, k ≥ 1", "termo": "ATK.MellinRho.mellin_rho", "estado": "VERIFIED", "evidencia": "KERNEL_DELTA (ATK.MellinRho)"},
+  {"id": "P2", "enunciado": "ζ(s) = 0 na faixa ⇒ Mellin de todo ρ_k se anula em s", "termo": "ATK.MellinRho.mellin_rho_eq_zero", "estado": "VERIFIED", "evidencia": "KERNEL_DELTA (ATK.MellinRho)"},
+  {"id": "P3", "enunciado": "Mellin do resíduo χ − Σ c_k ρ_{k+1} num zero da faixa vale 1/s", "termo": "ATK.BaezDuarteBridge (passos 1–2 da docstring)", "estado": "VERIFIED", "evidencia": "KERNEL_DELTA (ATK.BaezDuarteBridge)"},
+  {"id": "P4", "enunciado": "∃ ρ zero não trivial com Re ρ = 1/2 e 14 < Im ρ < 15", "termo": "ATK.ZeroCertAplicado.existe_zero_altura", "estado": "VERIFIED", "evidencia": "KERNEL_DELTA (ATK.ZeroCertificadoAplicado)"},
+  {"id": "P5", "enunciado": "Plancherel de Mellin na reta Re s = σ", "termo": "ATK.ZeroClasses.BDEspectral.plancherel_σ", "estado": "VERIFIED", "evidencia": "KERNEL_DELTA (ATK.ZeroClasses.BDEspectral)"},
+  {"id": "L1", "enunciado": "DN N = (2π)⁻¹ · inf_c ∫_ℝ |(1 + ζ(½+iτ)·Σ_k c_k (k+1)^{−(½+iτ)}) / (½+iτ)|² dτ", "termo": "a criar: DN_plancherel", "estado": "PROOF_REQUIRED", "depende_de": ["P1", "P5"], "obrigacoes_internas": ["MellinConvergent do resíduo em σ = 1/2", "integrabilidade de |f|² em (0,∞) (já observada na docstring de Conditional.Riemann)"], "observacao": "montagem das peças existentes; sem matemática nova"},
+  {"id": "L2", "enunciado": "Para um zero ρ₀ com Re ρ₀ = 1/2: ∃ c > 0, ∃ N₁, ∀ N ≥ N₁, ∀ c_k, c / log(N+2) ≤ (2π)⁻¹ ∫ |(1 + ζ·A_N)/s|² na reta crítica", "termo": "a criar: piso_num_zero", "estado": "PROOF_REQUIRED", "depende_de": ["L1", "P2", "P3"], "fonte": "Burnol 2002, §2–3; BBLS 2000", "observacao": "núcleo do produtor; a decomposição em lemas exige a leitura da fonte antes do molde Lean"},
+  {"id": "L3", "enunciado": "PisoLog", "termo": "a criar: pisoLog_proved", "estado": "PROOF_REQUIRED", "depende_de": ["L1", "L2", "P4"], "observacao": "L2 aplicado ao zero de P4"}
+ ],
+ "tentativas_falhas": [
+  {"data": "2026-12-28", "rota": "Cauchy–Schwarz direto do emparelhamento ⟨f, t^{ρ−1}⟩ = 1/ρ, cortando (0,1] em (0,1/N] ∪ (1/N,1]", "onde_para": "em (1/N,1] a norma de t^{ρ−1} dá exatamente log N, mas em (0,1/N] a contribuição de Σ c_k ρ_k só é controlada por Σ |c_k| k, que não é limitado para os coeficientes quase ótimos", "conclusao": "o argumento precisa do controle do lado de Mellin (L1 + estrutura do polinômio de Dirichlet), não de cotas nos coeficientes"}
+ ],
+ "estado_da_linha": "UNVERIFIED até L3 compilar no pino 4.35 / Mathlib 56a0058 com replay de contracao_impossivel",
+ "nao_compilado": "este arquivo só registra a rota; nenhum termo novo foi escrito"
+}
