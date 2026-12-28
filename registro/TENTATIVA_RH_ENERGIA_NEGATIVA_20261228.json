@@ -1,0 +1,35 @@
+{
+  "gerado_em": "2026-12-28",
+  "campo": "rh",
+  "regra": "4 (campo equivalente ao problema: so registrar tentativa, sem baixa)",
+  "origem": "material colado da outra frente (ChatGPT), M-private bc9ab55 universe/evidence/round86; conferido e compilado aqui",
+  "enunciado_tentado": "RH <-> exists R > 0, liminf_N E_N(m,R) = 0",
+  "estado": "VERIFICATION_REQUIRED",
+  "provado_no_kernel": {
+    "modulo": "atk-kernel/ATK/EnergiaNegativa.lean",
+    "teoremas": {
+      "ATK.HausdorffVariation.local_contraction": "|p a + q b| <= p|a| + q|b| (p, q >= 0)",
+      "ATK.HausdorffVariation.negative_persists": "a + b < 0 -> a < 0 or b < 0",
+      "ATK.EnergiaNegativa.B_eq_sum": "B a n k = sum_i (-1)^i C(k,i) a(n+i)",
+      "ATK.EnergiaNegativa.sum_W": "sum_j W a N j = a 0",
+      "ATK.EnergiaNegativa.W_rec": "W N j = ((N+1-j)/(N+1)) W (N+1) j + ((j+1)/(N+1)) W (N+1) (j+1)",
+      "ATK.EnergiaNegativa.two_E": "2 E_N = sum_j |W N j| - a 0",
+      "ATK.EnergiaNegativa.E_monotone": "E_N <= E_{N+1}",
+      "ATK.EnergiaNegativa.E_zero_of_frequently": "(forall eps > 0, frequently E_N < eps) -> forall N, E_N = 0",
+      "ATK.EnergiaNegativa.W_nonneg_of_E_zero": "E_N = 0 para todo N -> W N j >= 0",
+      "ATK.EnergiaNegativa.Wm_eq / sum_Wm / two_Em / Em_mono / Em_zero_of_frequently": "mesmas afirmacoes com a n = m n / R^n"
+    },
+    "axiomas": ["propext", "Classical.choice", "Quot.sound"],
+    "compilado": {
+      "pino_local": "Lean 4.35.0 / Mathlib 56a00585, log registro/evidence/EnergiaNegativa_pin435_20261228.log (sha256 291444db...)",
+      "local_4_34": "Lean 4.34.1 / Mathlib d13f23b"
+    }
+  },
+  "nao_provado": [
+    "a sequencia m ligada a zeta (qual m_n entra) nao esta definida no kernel",
+    "Hausdorff: E_N = 0 para todo N <-> m_n / R^n sao momentos de uma medida positiva em [0,1] (nao esta no Mathlib nem no kernel)",
+    "a parte espectral: medida positiva <-> RH"
+  ],
+  "observacao_liminf": "Filter.liminf em R vale 0 por convencao para sequencias nao limitadas; por isso a hipotese foi enunciada como 'para todo eps > 0, frequentemente E_N < eps'. Com E_N monotona, isso equivale a E_N = 0 para todo N.",
+  "conclusao": "Pelos lemas acima, a tentativa e equivalente a: exists R > 0 tal que todos os W_{N,j} >= 0. Isso nao fecha RH; RH segue aberta e FINAL_ROOT_CLASSICAL segue 0/7."
+}
