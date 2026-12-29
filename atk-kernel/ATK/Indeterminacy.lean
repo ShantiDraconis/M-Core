@@ -492,3 +492,37 @@ end ATK.Indeterminacy
 #print axioms ATK.Indeterminacy.um_gerador_otimo
 #print axioms ATK.Indeterminacy.log_majorante_tendsto
 #print axioms ATK.Indeterminacy.monotona_nao_basta
+
+
+namespace ATK.Indeterminacy
+section OrderedExtension
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- Positive infinitesimal relative to the embedded natural numbers. -/
+def PositiveInfinitesimal (e : K) : Prop :=
+  0 < e ∧ ∀ n : ℕ, (n : K) * e < 1
+
+/-- Positive unlimited element. -/
+def PositiveUnlimited (h : K) : Prop :=
+  0 < h ∧ ∀ n : ℕ, (n : K) < h
+
+theorem infinitesimal_inverse_iff (e : K) (he : 0 < e) :
+    PositiveInfinitesimal e ↔ PositiveUnlimited e⁻¹ := by
+  constructor
+  · intro h
+    refine ⟨inv_pos.mpr he, fun n => ?_⟩
+    rw [← one_div]
+    exact (lt_div_iff₀ he).2 (h.2 n)
+  · intro h
+    refine ⟨he, fun n => ?_⟩
+    have hn := h.2 n
+    rw [← one_div] at hn
+    exact (lt_div_iff₀ he).1 hn
+
+theorem infinitesimal_inverse_product (e : K) (he : PositiveInfinitesimal e) :
+    e * e⁻¹ = 1 := mul_inv_cancel₀ (ne_of_gt he.1)
+
+end OrderedExtension
+end ATK.Indeterminacy
+#print axioms ATK.Indeterminacy.infinitesimal_inverse_iff
+#print axioms ATK.Indeterminacy.infinitesimal_inverse_product
