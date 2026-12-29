@@ -275,3 +275,36 @@ end ATK.RiemannConcrete
 #print axioms ATK.RiemannConcrete.O1_iff_iInf_zero
 #print axioms ATK.RiemannConcrete.O1_iff_dissipacao
 #print axioms ATK.RiemannConcrete.riemann_de_iInf_zero
+
+
+namespace ATK.RiemannConcrete
+open ATK.Conditional.Riemann
+
+noncomputable def exactCompression (n : ℕ) : ℝ :=
+  if DN n = 0 then 1 else 1 - DN (n+1) / DN n
+
+theorem exactCompression_bounds (n : ℕ) :
+    0 ≤ exactCompression n ∧ exactCompression n ≤ 1 := by
+  unfold exactCompression
+  split
+  · norm_num
+  · rename_i hn
+    have hp : 0 < DN n := lt_of_le_of_ne (DN_nonneg n) (Ne.symm hn)
+    have hq : DN (n+1) / DN n ≤ 1 :=
+      (div_le_iff₀ hp).2 (by simpa using DN_antitone (Nat.le_succ n))
+    have hq0 := div_nonneg (DN_nonneg (n+1)) (DN_nonneg n)
+    constructor <;> linarith
+
+theorem exactCompression_error_zero (n : ℕ) :
+    DN_exactError exactCompression n = 0 := by
+  unfold DN_exactError exactCompression
+  split
+  · rename_i hn
+    rw [DN_exact_zero_persists hn (Nat.le_succ n), hn]
+    ring
+  · rename_i hn
+    field_simp [hn] <;> ring
+
+end ATK.RiemannConcrete
+#print axioms ATK.RiemannConcrete.exactCompression_bounds
+#print axioms ATK.RiemannConcrete.exactCompression_error_zero
