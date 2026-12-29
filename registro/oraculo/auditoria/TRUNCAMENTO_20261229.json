@@ -1,0 +1,278 @@
+{
+ "schema": "mcore.registro.v1/auditoria-truncamento",
+ "data": "2026-12-29",
+ "pedido": "16:02 e 16:23: reestruturar as dependências que ainda usam representações truncadas, sem limitar aos arquivos terminais",
+ "os_11_arquivos": "as 11 folhas do FINAL_ROOT real (ATK.Oraculo.FolhasAbertas); os textos de 16:02/16:23 não dizem quais são, então usei estas",
+ "metodo": {
+  "enunciados": "atk-kernel/mcnf/AuditoriaTruncamento.lean, no pino 4.35: fecho de constantes de cada folha seguindo tipos e valores de definições (não provas); procura Float, decimais (OfScientific), Finset.range/List.range, Finset.Icc/Ico",
+  "modulos": "fecho de imports dos 16 módulos que definem as folhas: 48 módulos, 11.407 linhas; procura Float, decimais, native_decide, range com limite fixo, somas até N fixo, 'truncad', DN com N fixo",
+  "numericos": "JSON em registro/, Python/mjs em scripts e mcnf, LaTeX fora de recuperado/, que citam os problemas e têm valores decimais"
+ },
+ "folhas": {
+  "rh": {
+   "constantes_no_fecho": 5008,
+   "constantes_ATK": 4,
+   "modulos_ATK": []
+  },
+  "beal": {
+   "constantes_no_fecho": 302,
+   "constantes_ATK": 2,
+   "modulos_ATK": []
+  },
+  "nsO3": {
+   "constantes_no_fecho": 5097,
+   "constantes_ATK": 25,
+   "modulos_ATK": []
+  },
+  "pnp": {
+   "constantes_no_fecho": 779,
+   "constantes_ATK": 28,
+   "modulos_ATK": []
+  },
+  "bsdB6": {
+   "constantes_no_fecho": 8927,
+   "constantes_ATK": 73,
+   "modulos_ATK": []
+  },
+  "bsdO6": {
+   "constantes_no_fecho": 8927,
+   "constantes_ATK": 73,
+   "modulos_ATK": []
+  },
+  "bsdO7": {
+   "constantes_no_fecho": 8926,
+   "constantes_ATK": 72,
+   "modulos_ATK": []
+  },
+  "hodgeB5": {
+   "constantes_no_fecho": 48,
+   "constantes_ATK": 10,
+   "modulos_ATK": []
+  },
+  "hodgeO5": {
+   "constantes_no_fecho": 45,
+   "constantes_ATK": 10,
+   "modulos_ATK": []
+  },
+  "ymB7": {
+   "constantes_no_fecho": 884,
+   "constantes_ATK": 12,
+   "modulos_ATK": []
+  },
+  "ymO8": {
+   "constantes_no_fecho": 915,
+   "constantes_ATK": 9,
+   "modulos_ATK": []
+  }
+ },
+ "resultado_lean": {
+  "enunciados": {
+   "constantes_no_fecho_total": 9426,
+   "truncamentos": 0,
+   "nota": "as 4 marcas achadas são da Mathlib e não são truncamento: Complex.exp como limite de somas parciais (n variável), Multiset.range e Nat.divisorsAntidiagonal com limite variável"
+  },
+  "modulos": {
+   "modulos": 48,
+   "linhas": 11407,
+   "Float": 0,
+   "native_decide": 0,
+   "decimais_em_codigo": 0,
+   "decimais_em_comentario": 4,
+   "DN_com_N_fixo": [
+    {
+     "modulo": "ATK.ContracaoDN",
+     "declaracao": "cert_Dinf_numerico",
+     "classe": "c",
+     "motivo": "D_256 ≤ 0,00823372 entra só como hipótese explícita (cálculo externo de precisão 45); não alimenta fechamento"
+    }
+   ]
+  }
+ },
+ "contagem_por_categoria": {
+  "a_truncamento_com_cota_provada": 0,
+  "b_truncamento_sem_cota": 0,
+  "c_so_numerico": {
+   "lean_hipotese_explicita": 1,
+   "json": 29,
+   "python_mjs": 10,
+   "latex": 9
+  }
+ },
+ "c_arquivos": {
+  "json": [
+   [
+    "registro/BLOQUEIOS_20261226.json",
+    1
+   ],
+   [
+    "registro/PISOLOG_ROTA_20261228.json",
+    1
+   ],
+   [
+    "registro/AUDITORIA_AXIOMAS.json",
+    4
+   ],
+   [
+    "registro/KERNEL_DELTA.json",
+    136
+   ],
+   [
+    "registro/EVIDENCIA_FDE.json",
+    1
+   ],
+   [
+    "registro/GLOBAL_STATE.json",
+    2
+   ],
+   [
+    "registro/UNIVERSAL_FORMALISM_INDEX.json",
+    1
+   ],
+   [
+    "registro/MOTOR_BINARIO_20261223.json",
+    34
+   ],
+   [
+    "registro/MAPA_CORRIGIDO_20261228.json",
+    2
+   ],
+   [
+    "registro/GRAFO_ARESTAS_DBN_20261226.json",
+    1
+   ],
+   [
+    "registro/FAILED_ATTEMPTS.json",
+    1
+   ],
+   [
+    "registro/ELOS_TERMINAIS_20261226.json",
+    1
+   ],
+   [
+    "registro/N5_SHIFTED_GROWTH_20261227.json",
+    2
+   ],
+   [
+    "registro/RESOLUCAO_100.json",
+    1
+   ],
+   [
+    "registro/CONVERGENCE_STATES_20261221.json",
+    3
+   ],
+   [
+    "registro/CERT_PINO_339_345_SUBCONJUNTO_20261228.json",
+    2
+   ],
+   [
+    "registro/BLOQUEIOS_20261224.json",
+    1
+   ],
+   [
+    "registro/RAIZES_64_20261228.json",
+    1
+   ],
+   [
+    "registro/GRAM_SCHUR_20261223.json",
+    18
+   ],
+   [
+    "registro/MOTOR_GOALS_20261224.json",
+    15
+   ],
+   [
+    "registro/EVIDENCE_REGISTRY.json",
+    3
+   ],
+   [
+    "registro/bloqueios/KERNEL_RAILWAY_20261224.json",
+    1
+   ],
+   [
+    "registro/certificados_arb/zeta_ABC_20261222.json",
+    15
+   ],
+   [
+    "registro/oraculo/FOLHAS_ARQUIVOS_20261229.json",
+    3
+   ],
+   [
+    "registro/oraculo/COEXISTENCIA.json",
+    1
+   ],
+   [
+    "registro/oraculo/PARAMETROS_EXATOS_20261229.json",
+    6
+   ],
+   [
+    "atk-kernel/mcnf/equipe42/resultado.json",
+    5
+   ],
+   [
+    "atk-kernel/scripts/obligations.json",
+    5
+   ],
+   [
+    "scripts/espelho/ci_espelho.json",
+    2
+   ]
+  ],
+  "python": [
+   [
+    "registro/certificados_arb/zeta_ABC_20261222.py",
+    7
+   ],
+   [
+    "atk-kernel/mcnf/frontier_exact.py",
+    0
+   ],
+   [
+    "atk-kernel/mcnf/director_mission_cycle.mjs",
+    0
+   ],
+   [
+    "atk-kernel/mcnf/verifica_a42.py",
+    1
+   ],
+   [
+    "atk-kernel/mcnf/evidencias.py",
+    0
+   ],
+   [
+    "atk-kernel/mcnf/director_full_executor.mjs",
+    0
+   ],
+   [
+    "atk-kernel/mcnf/conexoes.py",
+    0
+   ],
+   [
+    "atk-kernel/scripts/lemas.py",
+    0
+   ],
+   [
+    "atk-kernel/scripts/direct_terminal.py",
+    0
+   ],
+   [
+    "scripts/inventory_from_log.py",
+    2
+   ]
+  ],
+  "latex": [
+   "atk-kernel/FINAL_ROOT/FINAL_ROOT.tex",
+   "atk-kernel/FINAL_ROOT/publicacao/resultados.tex",
+   "papers/04-livro/gerado/rota-rh.tex",
+   "papers/06-international-edition/presentation.tex",
+   "papers/02-veritas/veritas.tex",
+   "atk-kernel/FINAL_ROOT/modulos/BarreiraZero/BarreiraZero.tex",
+   "papers/03-rh-criteria/rh-criteria.tex",
+   "papers/05-solucoes/gerado/rh-sec2-en.tex",
+   "(mais 1)"
+  ],
+  "estado": "VERIFICATION_REQUIRED; nenhum desses valores alimenta fechamento; estados do registro não foram mudados",
+  "nota": "parte dos decimais em JSON é custo em US$ (KERNEL_DELTA), não matemática"
+ },
+ "reestruturado": "nada: não há caso (b) no fecho das folhas",
+ "delta_registro": 0
+}
