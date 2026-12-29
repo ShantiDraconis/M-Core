@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Real.Hyperreal
 import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic
@@ -107,3 +108,70 @@ end ATK.OrientedZero
 #print axioms ATK.OrientedZero.negative_inverse
 #print axioms ATK.OrientedZero.positive_scalar_limit
 #print axioms ATK.OrientedZero.negative_scalar_limit
+
+open Filter Topology
+namespace ATK.OrientedZero
+
+/-- The actual positive trace induces an infinitesimal hyperreal,
+    carrying the original orientation rather than a scalar substitute. -/
+theorem positive_hyperreal_infinitesimal (a : PositiveApproach) :
+    (Hyperreal.ofSeq a.trace).Tendsto (𝓝 (0:ℝ)) :=
+  Hyperreal.tendsto_ofSeq.mpr ((positive_scalar_limit a).mono_left Nat.hyperfilter_le_atTop)
+
+theorem negative_hyperreal_infinitesimal (a : NegativeApproach) :
+    (Hyperreal.ofSeq a.trace).Tendsto (𝓝 (0:ℝ)) :=
+  Hyperreal.tendsto_ofSeq.mpr ((negative_scalar_limit a).mono_left Nat.hyperfilter_le_atTop)
+
+/-- The reciprocal trajectory of a positive infinitesimal diverges to +∞. -/
+theorem positive_hyperreal_inverse_atTop (a : PositiveApproach) :
+    (Hyperreal.ofSeq (fun n => (a.trace n)⁻¹)).Tendsto (atTop : Filter ℝ) :=
+  Hyperreal.tendsto_ofSeq.mpr ((positive_inverse a).mono_left Nat.hyperfilter_le_atTop)
+
+/-- The reciprocal of a negative infinitesimal diverges to −∞. -/
+theorem negative_hyperreal_inverse_atBot (a : NegativeApproach) :
+    (Hyperreal.ofSeq (fun n => (a.trace n)⁻¹)).Tendsto (atBot : Filter ℝ) :=
+  Hyperreal.tendsto_ofSeq.mpr ((negative_inverse a).mono_left Nat.hyperfilter_le_atTop)
+
+#print axioms positive_hyperreal_infinitesimal
+#print axioms negative_hyperreal_infinitesimal
+#print axioms positive_hyperreal_inverse_atTop
+#print axioms negative_hyperreal_inverse_atBot
+end ATK.OrientedZero
+namespace ATK.OrientedZero
+
+theorem hyperreal_inverse_trace (x : ℕ → ℝ) :
+    Hyperreal.ofSeq (fun n => (x n)⁻¹) = (Hyperreal.ofSeq x)⁻¹ := rfl
+
+theorem positive_hyperreal_inverse_actual_atTop (a : PositiveApproach) :
+    ((Hyperreal.ofSeq a.trace)⁻¹).Tendsto (atTop : Filter ℝ) := by
+  rw [←hyperreal_inverse_trace]
+  exact positive_hyperreal_inverse_atTop a
+
+theorem negative_hyperreal_inverse_actual_atBot (a : NegativeApproach) :
+    ((Hyperreal.ofSeq a.trace)⁻¹).Tendsto (atBot : Filter ℝ) := by
+  rw [←hyperreal_inverse_trace]
+  exact negative_hyperreal_inverse_atBot a
+
+#print axioms hyperreal_inverse_trace
+#print axioms positive_hyperreal_inverse_actual_atTop
+#print axioms negative_hyperreal_inverse_actual_atBot
+end ATK.OrientedZero
+open Filter Topology
+namespace ATK.OrientedZero
+theorem positive_hyperreal_strict (a : PositiveApproach) : (0 : ℝ*) < Hyperreal.ofSeq a.trace := by
+  change Hyperreal.ofSeq (fun _ : ℕ => (0:ℝ)) < Hyperreal.ofSeq a.trace
+  exact Filter.Germ.coe_lt.mpr ((positive_approach_nonzero_eventually a).filter_mono Nat.hyperfilter_le_atTop)
+
+theorem negative_hyperreal_strict (a : NegativeApproach) : Hyperreal.ofSeq a.trace < (0 : ℝ*) := by
+  change Hyperreal.ofSeq a.trace < Hyperreal.ofSeq (fun _ : ℕ => (0:ℝ))
+  exact Filter.Germ.coe_lt.mpr ((negative_approach_nonzero_eventually a).filter_mono Nat.hyperfilter_le_atTop)
+
+theorem positive_hyperreal_inverse_strict (a : PositiveApproach) : (0 : ℝ*) < (Hyperreal.ofSeq a.trace)⁻¹ :=
+  inv_pos.mpr (positive_hyperreal_strict a)
+theorem negative_hyperreal_inverse_strict (a : NegativeApproach) : (Hyperreal.ofSeq a.trace)⁻¹ < (0 : ℝ*) :=
+  inv_lt_zero.mpr (negative_hyperreal_strict a)
+#print axioms positive_hyperreal_strict
+#print axioms negative_hyperreal_strict
+#print axioms positive_hyperreal_inverse_strict
+#print axioms negative_hyperreal_inverse_strict
+end ATK.OrientedZero

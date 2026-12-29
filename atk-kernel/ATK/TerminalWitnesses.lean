@@ -165,3 +165,41 @@ end ATK.TerminalWitnesses
 #print axioms ATK.TerminalWitnesses.exactResidual_dual
 #print axioms ATK.TerminalWitnesses.witnesses_iff_exactBounds
 #print axioms ATK.TerminalWitnesses.terminalExact
+open Filter Topology
+namespace ATK.TerminalWitnesses
+
+/-- Preserve the actual trajectory when passing a structured zero to the
+    hyperreal domain. An exact tag becomes its constant value. -/
+noncomputable def StructuredZero.traceHyperreal : StructuredZero → ℝ*
+  | .exact z => Hyperreal.ofSeq (fun _ => z.value)
+  | .fromPositive p => Hyperreal.ofSeq p.trace
+  | .fromNegative n => Hyperreal.ofSeq n.trace
+
+theorem StructuredZero.traceHyperreal_infinitesimal (z : StructuredZero) :
+    z.traceHyperreal.Tendsto (𝓝 (0:ℝ)) := by
+  cases z with
+  | exact a =>
+    change (Hyperreal.ofSeq fun _ => a.value).Tendsto (𝓝 (0:ℝ))
+    rw [a.vanishes]
+    exact Hyperreal.tendsto_ofSeq.mpr tendsto_const_nhds
+  | fromPositive p =>
+    exact ATK.OrientedZero.positive_hyperreal_infinitesimal p
+  | fromNegative n =>
+    exact ATK.OrientedZero.negative_hyperreal_infinitesimal n
+
+theorem structured_positive_hyperreal (p : ATK.OrientedZero.PositiveApproach) :
+    (0:ℝ*) < (StructuredZero.traceHyperreal (.fromPositive p)) ∧
+    ((StructuredZero.traceHyperreal (.fromPositive p))⁻¹).Tendsto (atTop : Filter ℝ) :=
+  ⟨ATK.OrientedZero.positive_hyperreal_strict p,
+    ATK.OrientedZero.positive_hyperreal_inverse_actual_atTop p⟩
+
+theorem structured_negative_hyperreal (n : ATK.OrientedZero.NegativeApproach) :
+    StructuredZero.traceHyperreal (.fromNegative n) < (0:ℝ*) ∧
+    ((StructuredZero.traceHyperreal (.fromNegative n))⁻¹).Tendsto (atBot : Filter ℝ) :=
+  ⟨ATK.OrientedZero.negative_hyperreal_strict n,
+    ATK.OrientedZero.negative_hyperreal_inverse_actual_atBot n⟩
+
+#print axioms StructuredZero.traceHyperreal_infinitesimal
+#print axioms structured_positive_hyperreal
+#print axioms structured_negative_hyperreal
+end ATK.TerminalWitnesses
