@@ -1,3 +1,4 @@
+import Mathlib.Data.ENNReal.Basic
 import ATK.Conditional.NavierStokes
 import ATK.Conditional.YangMills
 
@@ -48,3 +49,29 @@ theorem ym_iff_sem_obstrucao (M : YMModel.{u, v, w}) : ClayYM M ↔ ¬ Obstrucao
 end YM
 
 end ATK.Obstrucoes
+
+namespace ATK.Obstrucoes
+universe u
+open ATK.Conditional.NavierStokes
+
+noncomputable def enstrophyEnvelope (M : NSModel.{u}) (d : M.Data) (T : ℝ) : ℝ≥0∞ :=
+  ⨆ t : Set.Ico (0 : ℝ) T, ENNReal.ofReal (M.enstrophy d t)
+
+theorem envelope_bounds (M : NSModel.{u}) (d : M.Data) (T : ℝ) :
+    0 ≤ enstrophyEnvelope M d T ∧ enstrophyEnvelope M d T ≤ ⊤ :=
+  ⟨zero_le _, le_top⟩
+
+theorem envelope_finite_of_bound (M : NSModel.{u}) (d : M.Data) (T C : ℝ)
+    (h : ∀ t ∈ Set.Ico (0 : ℝ) T, M.enstrophy d t ≤ C) :
+    enstrophyEnvelope M d T < ⊤ := by
+  apply lt_of_le_of_lt _ ENNReal.ofReal_lt_top
+  exact iSup_le fun t => ENNReal.ofReal_le_ofReal (h t.val t.property)
+
+theorem exact_gap_margin (delta : ℝ) (h : 0 < delta) :
+    0 < ENNReal.ofReal delta ∧ ENNReal.ofReal delta < ⊤ :=
+  ⟨ENNReal.ofReal_pos.mpr h, ENNReal.ofReal_lt_top⟩
+
+end ATK.Obstrucoes
+
+#print axioms ATK.Obstrucoes.envelope_finite_of_bound
+#print axioms ATK.Obstrucoes.exact_gap_margin
