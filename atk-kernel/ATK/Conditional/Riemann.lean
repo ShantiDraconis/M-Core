@@ -1,3 +1,4 @@
+import ATK.OrientedZero
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -101,7 +102,7 @@ theorem riemann_conditional (hBridge : BaezDuarteCriterion) (hOpen : UniformLogB
   hBridge (DN_tendsto_zero hOpen)
 
 /-- Minimal convergence target; no prescribed rate. -/
-def WeakBound : Prop := (⨅ N, DN N) ≤ 0
+def WeakBound : Prop := ATK.OrientedZero.QualifiedZero .variational (⨅ N, DN N)
 
 /-- Explicit material gap for the weak route. -/
 def GapCertificate : Prop := WeakBound
@@ -109,8 +110,7 @@ def GapCertificate : Prop := WeakBound
 /-- Exact equivalence for the unchanged concrete residual infimum. -/
 theorem weak_iff_tendsto : WeakBound ↔ Tendsto DN atTop (𝓝 0) := by
   rw [concrete_O1_iff_iInf_zero]
-  have hn : 0 ≤ ⨅ n, DN n := le_ciInf DN_nonneg
-  exact ⟨fun h => le_antisymm h hn, fun h => le_of_eq h⟩
+  exact ATK.OrientedZero.qualified_iff .variational _
 
 theorem gap_iff_tendsto : GapCertificate ↔ Tendsto DN atTop (𝓝 0) :=
   weak_iff_tendsto

@@ -8,11 +8,11 @@ namespace ATK.Obstrucoes
 open ATK.ClosedMathReal ATK.Termos
 
 theorem beal_cardinality_exact :
-    bealResidual ≤ 0 ↔ ∀ a b c x y z, ¬ ObstrucaoBeal a b c x y z :=
+    ATK.OrientedZero.QualifiedZero .diofantine bealResidual ↔ ∀ a b c x y z, ¬ ObstrucaoBeal a b c x y z :=
   bealResidual_iff.trans (Beal.exato.trans beal_iff_sem_obstrucao)
 
 theorem hodge_middle_cardinality_exact (H : ATK.Conditional.Hodge.HodgeModel.{0,0}) :
-    hodgeResidual H ≤ 0 ↔ ¬ ObstrucaoHodgeMeio H := by
+    ATK.OrientedZero.QualifiedZero .algebraicCycle (hodgeResidual H) ↔ ¬ ObstrucaoHodgeMeio H := by
   rw [hodgeResidual_iff]
   change ATK.Conditional.Hodge.MiddleCodimension H ↔ ¬ ObstrucaoHodgeMeio H
   rw [ATK.Conditional.Hodge.middleClassical_iff H]
@@ -25,13 +25,13 @@ theorem hodge_middle_cardinality_exact (H : ATK.Conditional.Hodge.HodgeModel.{0,
 
 theorem bsd_residual_bounds_exact :
     ((∀ E, 2≤ATK.BSDRefinada.modeloCompleto.analyticRank E →
-      rankResidual ATK.BSDRefinada.modeloCompleto E < 1) ∧
+      ATK.OrientedZero.QualifiedZero .arithmeticRank (rankResidual ATK.BSDRefinada.modeloCompleto E)) ∧
       BSD.produtorO7 ATK.BSDRefinada.modeloCompleto) ↔
       ¬ ObstrucaoBSDResiduo ATK.BSDRefinada.modeloCompleto := by
   rw [obstrucaoBSDResiduo_iff_classical]
   constructor
   · rintro ⟨h,hF⟩ ⟨E,⟨h2,hne⟩|hf⟩
-    · exact hne ((ATK.Conditional.BSD.absRankGap_lt_one_iff _ _).mp (bsd_rank_from_inclusive h E h2))
+    · exact hne ((rankResidual_qualified_iff _ E).mp (h E h2))
     · exact hf (hF E)
   · intro h
     refine ⟨?_,?_⟩
@@ -39,7 +39,7 @@ theorem bsd_residual_bounds_exact :
       have heq : ATK.BSDRefinada.modeloCompleto.rank E = ATK.BSDRefinada.modeloCompleto.analyticRank E := by
         by_contra hn
         exact h ⟨E,Or.inl ⟨h2,hn⟩⟩
-      simp [rankResidual,heq]
+      exact (rankResidual_qualified_iff _ E).mpr heq
     · intro E
       by_contra hn
       exact h ⟨E,Or.inr hn⟩

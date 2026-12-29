@@ -43,18 +43,20 @@ end ATK.TerminalWitnesses
 namespace ATK.TerminalWitnesses
 open ATK.CadeiaCompleta
 
-inductive ZeroOrientation where
-  | neutral | positiveApproach | negativeApproach
 
-inductive ZeroOrigin where
-  | exact | radical | radicalProduct | limit | residual | spectral | dimension | dual
+/-- The original terminal zero now requires actual signed-limit or exact-zero
+    evidence. No bare pair of tags can manufacture a zero value. -/
+abbrev StructuredZero := ATK.OrientedZero.OrientedRealZero
 
-structure StructuredZero where
-  orientation : ZeroOrientation
-  origin : ZeroOrigin
+noncomputable def StructuredZero.value (z : StructuredZero) : ℝ := z.scalar
 
-def StructuredZero.value (_ : StructuredZero) : ℝ≥0∞ := 0
+theorem StructuredZero.value_zero (z : StructuredZero) : z.value = 0 :=
+  ATK.OrientedZero.OrientedRealZero.scalar_vanishes z
 
+#print axioms StructuredZero.value_zero
+
+/-- Legacy logical projection solely for compatibility; it is not used by
+    ExactTerminalBounds and does not represent an unknown numeric residual. -/
 noncomputable def exactResidual (P : Prop) : ℝ≥0∞ := by
   classical
   exact if P then 0 else ⊤
@@ -76,16 +78,36 @@ theorem exactResidual_dual (P : Prop) :
   classical
   by_cases h : P <;> simp [exactResidual, h]
 
+
+/-- Genuine Navier–Stokes failure data on the original classical model. -/
+structure NSFailure where
+  ν : ℝ
+  viscosity : 0 < ν
+  u₀ : SchwartzMap ATK.LigacaoNS.E3 ATK.LigacaoNS.E3
+  divergenceFree : ∀ x, ATK.LigacaoNS.div u₀ x = 0
+  failure : ¬ ∃ U P, ATK.LigacaoNS.SolucaoGlobal ν u₀ U P
+
+theorem nsFailure_empty_iff : IsEmpty NSFailure ↔ ¬ ObstrucaoNS := by
+  constructor
+  · rintro h ⟨ν,hν,u,hdiv,hfail⟩
+    exact h.false ⟨ν,hν,u,hdiv,hfail⟩
+  · intro h
+    exact ⟨fun w => h ⟨w.ν,w.viscosity,w.u₀,w.divergenceFree,w.failure⟩⟩
+
+/-- Direct witnesses for the actual seven domains: the five zero
+    residuals carry their own origin and equality, P≠NP and Yang–Mills
+    require their own positive margins, not an arbitrary proof indicator. -/
 def ExactTerminalBounds
     (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop :=
-  exactResidual (IsEmpty ATK.ForaDaLinha.ZeroFora) ≤ 0 ∧
-  exactResidual (∀ a b c x y z, ¬ ATK.Obstrucoes.ObstrucaoBeal a b c x y z) ≤ 0 ∧
-  exactResidual (¬ ObstrucaoNS) ≤ 0 ∧
-  exactResidual (¬ ObstrucaoPNP) ≤ 0 ∧
-  exactResidual (¬ ATK.Obstrucoes.ObstrucaoBSD ATK.BSDRefinada.modeloCompleto) ≤ 0 ∧
-  exactResidual (¬ ATK.Obstrucoes.ObstrucaoHodge H) ≤ 0 ∧
-  exactResidual (¬ ATK.Obstrucoes.ObstrucaoYM Y) ≤ 0
+  ATK.OrientedZero.QualifiedZero .cardinal (ENat.card ATK.ForaDaLinha.ZeroFora) ∧
+  ATK.OrientedZero.QualifiedZero .diofantine (ATK.Obstrucoes.witnessCount ATK.Obstrucoes.BealWitness) ∧
+  ATK.OrientedZero.QualifiedZero .energetic (ENat.card NSFailure) ∧
+  0 < ATK.Obstrucoes.pnpResidualCard ATK.ModeloPNP.modeloPNP ∧
+  ATK.OrientedZero.QualifiedZero .arithmeticRank
+    (ATK.Obstrucoes.witnessCount (ATK.Obstrucoes.BSDWitness ATK.BSDRefinada.modeloCompleto)) ∧
+  ATK.OrientedZero.QualifiedZero .algebraicCycle (ATK.Conditional.Hodge.hodgeDefect H) ∧
+  ATK.Conditional.YangMills.ClayYM Y
 
 theorem exactResidual_le_zero (P : Prop) : exactResidual P ≤ 0 ↔ P := by
   constructor
@@ -98,13 +120,37 @@ theorem witnesses_iff_exactBounds
     (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) :
     Witnesses H Y ↔ ExactTerminalBounds H Y := by
+
   unfold ExactTerminalBounds
-  simp only [exactResidual_le_zero]
+  have hRH : ATK.OrientedZero.QualifiedZero .cardinal (ENat.card ATK.ForaDaLinha.ZeroFora) ↔
+      IsEmpty ATK.ForaDaLinha.ZeroFora := by
+    rw [ATK.OrientedZero.qualified_iff,ENat.card_eq_zero_iff_empty]
+  have hBeal : ATK.OrientedZero.QualifiedZero .diofantine
+      (ATK.Obstrucoes.witnessCount ATK.Obstrucoes.BealWitness) ↔
+      ∀ a b c x y z, ¬ ATK.Obstrucoes.ObstrucaoBeal a b c x y z :=
+    (ATK.OrientedZero.qualified_iff _ _).trans
+      (ATK.Obstrucoes.beal_count_zero.symm.trans ATK.Obstrucoes.beal_iff_sem_obstrucao)
+  have hNS : ATK.OrientedZero.QualifiedZero .energetic (ENat.card NSFailure) ↔ ¬ ObstrucaoNS := by
+    rw [ATK.OrientedZero.qualified_iff,ENat.card_eq_zero_iff_empty,nsFailure_empty_iff]
+  have hPNP : 0 < ATK.Obstrucoes.pnpResidualCard ATK.ModeloPNP.modeloPNP ↔ ¬ ObstrucaoPNP :=
+    (ATK.Obstrucoes.pnpResidualCard_positive_iff _).trans
+      ((ATK.Termos.PNP.exato ATK.CookLevinNP.cookLevin).symm)
+  have hBSD : ATK.OrientedZero.QualifiedZero .arithmeticRank
+      (ATK.Obstrucoes.witnessCount (ATK.Obstrucoes.BSDWitness ATK.BSDRefinada.modeloCompleto)) ↔
+      ¬ ATK.Obstrucoes.ObstrucaoBSD ATK.BSDRefinada.modeloCompleto :=
+    (ATK.OrientedZero.qualified_iff _ _).trans
+      ((ATK.Obstrucoes.bsd_count_zero _).symm.trans (ATK.Obstrucoes.bsd_iff_sem_obstrucao _))
+  have hHodge : ATK.OrientedZero.QualifiedZero .algebraicCycle
+      (ATK.Conditional.Hodge.hodgeDefect H) ↔ ¬ ATK.Obstrucoes.ObstrucaoHodge H :=
+    ATK.Obstrucoes.hodge_iff_sem_obstrucao H
+  have hYM : ATK.Conditional.YangMills.ClayYM Y ↔ ¬ ATK.Obstrucoes.ObstrucaoYM Y :=
+    ATK.Obstrucoes.ym_iff_sem_obstrucao Y
+  rw [hRH,hBeal,hNS,hPNP,hBSD,hHodge,hYM]
   constructor
   · intro w
-    exact ⟨w.rh, w.beal, w.ns, w.pnp, w.bsd, w.hodge, w.ym⟩
-  · rintro ⟨rh, beal, ns, pnp, bsd, hodge, ym⟩
-    exact ⟨rh, beal, ns, pnp, bsd, hodge, ym⟩
+    exact ⟨w.rh,w.beal,w.ns,w.pnp,w.bsd,w.hodge,w.ym⟩
+  · rintro ⟨rh,beal,ns,pnp,bsd,hodge,ym⟩
+    exact ⟨rh,beal,ns,pnp,bsd,hodge,ym⟩
 
 theorem terminalExact {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}

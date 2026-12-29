@@ -43,11 +43,11 @@ namespace RH
 /-- **T01** · `RH.lean.tpl : PROVA_DO_PRODUTOR` · obrigação O1: não há zero não trivial de ζ
 fora da reta crítica. -/
 noncomputable def offLineDefect : ENat := ENat.card ATK.ForaDaLinha.ZeroFora
-def produtor : Prop := offLineDefect ≤ 0
+def produtor : Prop := ATK.OrientedZero.QualifiedZero .cardinal offLineDefect
 
 theorem produtor_iff_empty : produtor ↔ IsEmpty ATK.ForaDaLinha.ZeroFora := by
   unfold produtor offLineDefect
-  rw [le_zero_iff, ENat.card_eq_zero_iff_empty]
+  rw [ATK.OrientedZero.qualified_iff, ENat.card_eq_zero_iff_empty]
 
 /-- **T14** · `RHRefutacao.lean.tpl : PROVA_DA_REFUTACAO`. -/
 def refutacao : Prop := ¬ RiemannHypothesis

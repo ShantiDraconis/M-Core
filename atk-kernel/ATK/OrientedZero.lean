@@ -40,6 +40,65 @@ theorem positive_scalar_limit (a : PositiveApproach) :
 theorem negative_scalar_limit (a : NegativeApproach) :
     Tendsto a.trace atTop (𝓝 0) := a.tends.mono_right inf_le_left
 
+
+/-- Distinct mathematical origins, indexed by the actual quantity.
+    These are not distinct real scalars. -/
+inductive ZeroQuality
+  | cardinal | diofantine | arithmeticRank | algebraicCycle
+  | computational | variational | spectral | energetic | residual | kernel
+  deriving DecidableEq, Repr
+
+/-- A qualified exact zero is a proposition with a proof about the
+    actual value, not a replacement literal and not a guessed tag. -/
+structure QualifiedZero {α : Type*} [Zero α] (quality : ZeroQuality) (value : α) : Prop where
+  vanishes : value = 0
+
+theorem qualified_iff {α : Type*} [Zero α] (q : ZeroQuality) (v : α) :
+    QualifiedZero q v ↔ v = 0 := ⟨fun h => h.vanishes, fun h => ⟨h⟩⟩
+
+theorem qualified_change_of_representation {α : Type*} [Zero α] {q : ZeroQuality}
+    {v w : α} (h : v = w) : QualifiedZero q v ↔ QualifiedZero q w := by
+  rw [h]
+
+/-- Zero signs are represented by evidence of orientation. Neither
+    of these constructors claims that a finite trace value is zero. -/
+inductive OrientedRealZero where
+  | exact : TaggedZero → OrientedRealZero
+  | fromPositive : PositiveApproach → OrientedRealZero
+  | fromNegative : NegativeApproach → OrientedRealZero
+
+noncomputable def OrientedRealZero.scalar : OrientedRealZero → ℝ
+  | .exact z => z.value
+  | .fromPositive _ => 0
+  | .fromNegative _ => 0
+
+theorem OrientedRealZero.scalar_vanishes (z : OrientedRealZero) :
+    z.scalar = 0 := by
+  cases z with
+  | exact z => exact z.vanishes
+  | fromPositive _ => rfl
+  | fromNegative _ => rfl
+
+theorem oriented_sides_distinct (p : PositiveApproach) (n : NegativeApproach) :
+    OrientedRealZero.fromPositive p ≠ OrientedRealZero.fromNegative n := by
+  intro h
+  cases h
+
+theorem positive_approach_nonzero_eventually (p : PositiveApproach) :
+    ∀ᶠ n in atTop, 0 < p.trace n := by
+  exact p.tends.eventually self_mem_nhdsWithin
+
+theorem negative_approach_nonzero_eventually (p : NegativeApproach) :
+    ∀ᶠ n in atTop, p.trace n < 0 := by
+  exact p.tends.eventually self_mem_nhdsWithin
+
+#print axioms qualified_iff
+#print axioms qualified_change_of_representation
+#print axioms OrientedRealZero.scalar_vanishes
+#print axioms oriented_sides_distinct
+#print axioms positive_approach_nonzero_eventually
+#print axioms negative_approach_nonzero_eventually
+
 end ATK.OrientedZero
 #print axioms ATK.OrientedZero.scalar_agreement
 #print axioms ATK.OrientedZero.sqrt_zero_exact

@@ -1,3 +1,4 @@
+import ATK.OrientedZero
 import Mathlib.NumberTheory.FLT.Basic
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.SetTheory.Cardinal.Finite
@@ -49,7 +50,7 @@ structure PrimitiveSextuple where
 
 /-- A formulação cardinal usa o conjunto real de testemunhas, não um
 contador de metadados nem um zero presumido. -/
-def BealConjecture : Prop := ENat.card PrimitiveSextuple ≤ 0
+def BealConjecture : Prop := ATK.OrientedZero.QualifiedZero .diofantine (ENat.card PrimitiveSextuple)
 
 /-- Forma gcd (terminal `GCDLowerBoundProducer` do registro). -/
 def GCDLowerBound : Prop :=
@@ -89,11 +90,7 @@ theorem classical_iff_gcdLowerBound : BealConjectureClassical ↔ GCDLowerBound 
 /-- A cardinalidade zero equivale à inexistência de testemunha primitiva. -/
 theorem beal_iff_empty : BealConjecture ↔ IsEmpty PrimitiveSextuple := by
   unfold BealConjecture
-  constructor
-  · intro h
-    exact (ENat.card_eq_zero_iff_empty _).mp (le_antisymm h zero_le)
-  · intro h
-    exact le_of_eq ((ENat.card_eq_zero_iff_empty _).mpr h)
+  rw [ATK.OrientedZero.qualified_iff, ENat.card_eq_zero_iff_empty]
 
 theorem beal_iff_gcdLowerBound : BealConjecture ↔ GCDLowerBound := by
   rw [beal_iff_empty]

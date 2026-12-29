@@ -163,10 +163,24 @@ noncomputable def pnpResidualCard (M : ComplexityModel.{u}) : ENat := (PNPResidu
 theorem pnpResidual_empty_iff (M : ComplexityModel.{u}) :
     PNPResidual M = ∅ ↔ M.NP ⊆ M.P := Set.diff_eq_empty
 
+
+/-- Exact computational zero: the actual NP\P residual is empty, not an
+    unresolved algorithm search. -/
+def pnpQualifiedEquality (M : ComplexityModel.{u}) : Prop :=
+  ATK.OrientedZero.QualifiedZero .computational (pnpResidualCard M)
+
+theorem pnpQualifiedEquality_iff (M : ComplexityModel.{u}) :
+    pnpQualifiedEquality M ↔ M.P = M.NP := by
+  unfold pnpQualifiedEquality pnpResidualCard
+  rw [ATK.OrientedZero.qualified_iff,Set.encard_eq_zero,pnpResidual_empty_iff]
+  exact ⟨fun h => Set.Subset.antisymm M.P_subset_NP h,fun h => h.symm.subset⟩
+
+#print axioms pnpQualifiedEquality_iff
+
 theorem pnpResidualCard_zero_iff (M : ComplexityModel.{u}) :
     pnpResidualCard M ≤ 0 ↔ M.P = M.NP := by
-  rw [pnpResidualCard,le_zero_iff,Set.encard_eq_zero,pnpResidual_empty_iff]
-  exact ⟨fun h => Set.Subset.antisymm M.P_subset_NP h,fun h => h.symm.subset⟩
+  rw [le_zero_iff,← ATK.OrientedZero.qualified_iff .computational]
+  exact pnpQualifiedEquality_iff M
 
 theorem pnpResidualCard_positive_iff (M : ComplexityModel.{u}) :
     0 < pnpResidualCard M ↔ PneNP M := by

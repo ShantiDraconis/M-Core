@@ -8,7 +8,7 @@ open ATK.Termos Filter Topology
 theorem final_root_real_from_inclusive_reduced
     {H : ATK.Conditional.Hodge.HodgeModel.{0,0}} {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
     {c f pr e : Prop} (hc : c) (hf : f) (hp : pr) (he : e)
-    (rh : rhResidual ≤ 0) (beal : bealResidual ≤ 0)
+    (rh : ATK.OrientedZero.QualifiedZero .variational rhResidual) (beal : ATK.OrientedZero.QualifiedZero .diofantine bealResidual)
     (ns : ∀ u, ATK.LigacaoNS.modeloNS.Admissible u → ∀ T : ℝ, 0<T →
       ATK.LigacaoNS.modeloNS.SmoothOn u T → nsResidual ATK.LigacaoNS.modeloNS u T < ⊤)
     (pnp : ∀ χ : ATK.LigacaoPNP.Palavra → Bool,
@@ -18,9 +18,9 @@ theorem final_root_real_from_inclusive_reduced
     (modularidade : ATK.LigacaoBSD.Modularidade)
     (bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto)
     (bsd : ∀ E, 2≤ATK.BSDRefinada.modeloCompleto.analyticRank E →
-      rankResidual ATK.BSDRefinada.modeloCompleto E < 1)
+      ATK.OrientedZero.QualifiedZero .arithmeticRank (rankResidual ATK.BSDRefinada.modeloCompleto E))
     (bsdO7 : BSD.produtorO7 ATK.BSDRefinada.modeloCompleto)
-    (hodgeB5 : Hodge.ponteB5 H) (hodge : hodgeResidual H ≤ 0)
+    (hodgeB5 : Hodge.ponteB5 H) (hodge : ATK.OrientedZero.QualifiedZero .algebraicCycle (hodgeResidual H))
     (ymB7 : YM.ponteB7 Y) (ym : ∀ G, Y.CompactSimple G → 0<ymMargin Y G) :
     Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
   final_root_real_from_inclusive hc hf hp he rh beal ns pnp
