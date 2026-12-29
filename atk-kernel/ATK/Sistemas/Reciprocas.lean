@@ -175,12 +175,13 @@ theorem loglog_passo {n : ℕ} (hn : 2 ≤ n) :
     rw [← Real.log_div hx.ne' hy.ne']
     exact Real.log_le_sub_one_of_pos (div_pos hx hy)
   have h2 : Real.log ((n : ℝ) + 1) - Real.log n ≤ 1 / n := by
-    rw [← Real.log_div (by linarith) hn0.ne']
+    rw [← Real.log_div (x := (n : ℝ) + 1) (y := (n : ℝ)) (by positivity) hn0.ne']
     have := Real.log_le_sub_one_of_pos (show 0 < ((n : ℝ) + 1) / n by positivity)
-    have he : ((n : ℝ) + 1) / n - 1 = 1 / n := by field_simp
+    have he : ((n : ℝ) + 1) / n - 1 = 1 / n := by
+      rw [add_div, div_self hn0.ne']; ring
     linarith
   have h3 : Real.log ((n : ℝ) + 1) / Real.log n - 1 = (Real.log ((n : ℝ) + 1) - Real.log n) / Real.log n := by
-    field_simp
+    rw [sub_div, div_self hy.ne']
   rw [h3] at h1
   calc _ ≤ (Real.log ((n : ℝ) + 1) - Real.log n) / Real.log n := h1
     _ ≤ (1 / n) / Real.log n := div_le_div_of_nonneg_right h2 hy.le
@@ -208,11 +209,11 @@ theorem soma_NlogN_diverge {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) {c : ℝ} (
         calc _ ≤ c * (1 / (((N₀ + m : ℕ) : ℝ) * Real.log ((N₀ + m : ℕ) : ℝ))) :=
               mul_le_mul_of_nonneg_left hp hc.le
           _ = _ := by rw [mul_one_div]
+      simp only [mul_sub] at ih hmul ⊢
       linarith
   have hll : Tendsto (fun m : ℕ => Real.log (Real.log ((N₀ + m : ℕ) : ℝ))) atTop atTop := by
     have h1 : Tendsto (fun m : ℕ => ((N₀ + m : ℕ) : ℝ)) atTop atTop :=
-      tendsto_natCast_atTop_atTop.comp (tendsto_atTop_atTop_of_monotone
-        (fun x y hxy => by omega) (fun b => ⟨b, by omega⟩))
+      tendsto_natCast_atTop_atTop.comp (tendsto_atTop_atTop.mpr fun b => ⟨b, fun x hx => le_add_left hx⟩)
     exact Real.tendsto_log_atTop.comp (Real.tendsto_log_atTop.comp h1)
   have hlin : Tendsto (fun m : ℕ => c * (Real.log (Real.log ((N₀ + m : ℕ) : ℝ)) - Real.log (Real.log (N₀ : ℝ))))
       atTop atTop :=
@@ -221,7 +222,7 @@ theorem soma_NlogN_diverge {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) {c : ℝ} (
   have hS : Tendsto (fun m : ℕ => ∑ n ∈ range (N₀ + m), a n) atTop atTop :=
     tendsto_atTop_mono hcota hlin
   have hmono : Monotone (fun N => ∑ n ∈ range N, a n) := monotone_nat_of_le_succ fun n => by
-    rw [sum_range_succ]; linarith [ha n]
+    simp only [sum_range_succ]; linarith [ha n]
   refine tendsto_atTop_atTop.mpr fun b => ?_
   obtain ⟨m, hm⟩ := tendsto_atTop_atTop.mp hS b
   exact ⟨N₀ + m, fun N hN => (hm m le_rfl).trans (hmono hN)⟩
