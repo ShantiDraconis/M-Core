@@ -1,3 +1,4 @@
+import Mathlib.Data.EReal.Basic
 import ATK.IndeterminacyStates
 import ATK.OrientedZero
 
@@ -275,3 +276,247 @@ end ATK.RiemannConcrete
 #print axioms ATK.RiemannConcrete.O1_iff_iInf_zero
 #print axioms ATK.RiemannConcrete.O1_iff_dissipacao
 #print axioms ATK.RiemannConcrete.riemann_de_iInf_zero
+
+
+namespace ATK.RiemannConcrete
+open ATK.Conditional.Riemann
+
+noncomputable def exactCompression (n : ℕ) : ℝ :=
+  if DN n = 0 then 1 else 1 - DN (n+1) / DN n
+
+theorem exactCompression_bounds (n : ℕ) :
+    0 ≤ exactCompression n ∧ exactCompression n ≤ 1 := by
+  unfold exactCompression
+  split
+  · norm_num
+  · rename_i hn
+    have hp : 0 < DN n := lt_of_le_of_ne (DN_nonneg n) (Ne.symm hn)
+    have hq : DN (n+1) / DN n ≤ 1 :=
+      (div_le_iff₀ hp).2 (by simpa using DN_antitone (Nat.le_succ n))
+    have hq0 := div_nonneg (DN_nonneg (n+1)) (DN_nonneg n)
+    constructor <;> linarith
+
+theorem exactCompression_error_zero (n : ℕ) :
+    DN_exactError exactCompression n = 0 := by
+  unfold DN_exactError exactCompression
+  split
+  · rename_i hn
+    rw [DN_exact_zero_persists hn (Nat.le_succ n), hn]
+    ring
+  · rename_i hn
+    field_simp [hn] <;> ring
+
+end ATK.RiemannConcrete
+#print axioms ATK.RiemannConcrete.exactCompression_bounds
+#print axioms ATK.RiemannConcrete.exactCompression_error_zero
+
+
+namespace ATK.RiemannConcrete
+open ATK.Conditional.Riemann
+
+theorem exactCompression_step (n : ℕ) :
+    DN (n+1) = (1-exactCompression n)*DN n :=
+  (DN_exactError_zero_iff _ _).mp (exactCompression_error_zero n)
+
+theorem exactCompression_product (N : ℕ) :
+    DN N = DN 0 * ∏ n ∈ Finset.range N, (1-exactCompression n) := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    rw [exactCompression_step N, ih, Finset.prod_range_succ]
+    ring
+
+theorem exactCompression_budget (N : ℕ) :
+    DN N ≤ DN 0 / (1 + ∑ n ∈ Finset.range N, exactCompression n) := by
+  have h := DN_le_weighted_error_ratio exactCompression (DN_exactError exactCompression)
+    (fun n => (exactCompression_bounds n).1)
+    (DN_exactError_recurrence exactCompression) N
+  simpa only [exactCompression_error_zero, Finset.sum_const_zero, add_zero] using h
+
+end ATK.RiemannConcrete
+#print axioms ATK.RiemannConcrete.exactCompression_product
+#print axioms ATK.RiemannConcrete.exactCompression_budget
+
+namespace ATK.RiemannConcrete
+open ATK.Conditional.Riemann
+
+/-- Single remaining compression producer; all error parameters are absorbed. -/
+def CompressionUnbounded : Prop :=
+  ∀ B : ℝ, ∃ N : ℕ, B < ∑ n ∈ Finset.range N, exactCompression n
+
+theorem compression_to_terminal_residual (h : CompressionUnbounded) :
+    (⨅ n, DN n) = 0 := by
+  apply DN_iInf_zero_of_exact_error_budget exactCompression
+    (fun n => (exactCompression_bounds n).1)
+  intro ε hε
+  obtain ⟨N, hN⟩ := h (DN 0 / ε)
+  refine ⟨N, ?_⟩
+  simp only [exactCompression_error_zero, Finset.sum_const_zero, add_zero]
+  have hm := (div_lt_iff₀ hε).mp hN
+  rw [mul_add, mul_one, mul_comm ε (∑ n ∈ Finset.range N, exactCompression n)]
+  linarith
+
+theorem compression_to_O1 (h : CompressionUnbounded) :
+    Tendsto DN atTop (𝓝 0) :=
+  O1_iff_iInf_zero.mpr (compression_to_terminal_residual h)
+
+theorem compression_to_RH (hB : BaezDuarteCriterion)
+    (h : CompressionUnbounded) : RiemannHypothesis :=
+  riemann_de_iInf_zero hB (compression_to_terminal_residual h)
+
+#print axioms compression_to_terminal_residual
+#print axioms compression_to_O1
+#print axioms compression_to_RH
+end ATK.RiemannConcrete
+
+namespace ATK.RiemannConcrete
+open ATK.Conditional.Riemann
+
+/-- Finite natural index, real partial sum, and unbounded real direction
+    are separate objects. No infinite index is used as a real number. -/
+noncomputable def compressionPartialSum (N : ℕ) : ℝ :=
+  ∑ n ∈ Finset.range N, exactCompression n
+
+theorem compressionPartialSum_step (N : ℕ) :
+    compressionPartialSum (N+1) =
+      compressionPartialSum N + exactCompression N := by
+  exact Finset.sum_range_succ _ _
+
+theorem compressionPartialSum_monotone : Monotone compressionPartialSum := by
+  apply monotone_nat_of_le_succ
+  intro n
+  rw [compressionPartialSum_step]
+  linarith [(exactCompression_bounds n).1]
+
+theorem compression_unbounded_iff_no_real_ceiling :
+    CompressionUnbounded ↔ ¬ ∃ B : ℝ, ∀ N, compressionPartialSum N ≤ B := by
+  classical
+  constructor
+  · rintro h ⟨B, hB⟩
+    obtain ⟨N, hN⟩ := h B
+    exact (not_lt_of_ge (hB N)) hN
+  · intro h B
+    by_contra hn
+    apply h
+    exact ⟨B, fun N => le_of_not_gt (fun ht => hn ⟨N, ht⟩)⟩
+
+#print axioms compressionPartialSum_step
+#print axioms compressionPartialSum_monotone
+#print axioms compression_unbounded_iff_no_real_ceiling
+end ATK.RiemannConcrete
+
+
+open Filter Topology
+namespace ATK.RiemannConcrete
+
+/-- The actual finite compression sums diverge precisely when their
+    real-valued directed limit is atTop. -/
+theorem compression_unbounded_iff_tendsto_atTop :
+    CompressionUnbounded ↔ Tendsto compressionPartialSum atTop atTop := by
+  constructor
+  · intro h
+    refine tendsto_atTop.2 fun B => ?_
+    obtain ⟨N,hN⟩ := h B
+    exact eventually_atTop.2 ⟨N,fun n hn =>
+      hN.le.trans (compressionPartialSum_monotone hn)⟩
+  · intro h B
+    obtain ⟨N,hN⟩ := eventually_atTop.1 (tendsto_atTop.1 h (B+1))
+    refine ⟨N,?_⟩
+    change B < compressionPartialSum N
+    linarith [hN N le_rfl]
+
+/-- Infinite positive hyperreal values are not scalar ∞: the actual
+    hyperreal of the sum trajectory has atTop as its standard filter. -/
+theorem compression_unbounded_iff_hyperreal_atTop :
+    CompressionUnbounded ↔
+      (Hyperreal.ofSeq compressionPartialSum).Tendsto (atTop : Filter ℝ) := by
+  constructor
+  · intro h
+    exact Hyperreal.tendsto_ofSeq.mpr
+      ((compression_unbounded_iff_tendsto_atTop.mp h).mono_left Nat.hyperfilter_le_atTop)
+  · intro h B
+    have h' := Hyperreal.tendsto_ofSeq.mp h
+    obtain ⟨N,hN⟩ := (tendsto_atTop.1 h' (B+1)).exists
+    refine ⟨N,?_⟩
+    change B < compressionPartialSum N
+    linarith
+
+/-- Every hyperinteger represented by a sequence infinite on the
+    hyperfilter has an unbounded positive compression sum iff the
+    original finite sums do. No identification of ordinals or reals. -/
+theorem compression_unbounded_iff_all_infinite_index_traces :
+    CompressionUnbounded ↔ ∀ u : ℕ → ℕ,
+      Tendsto u (↑(hyperfilter ℕ) : Filter ℕ) atTop →
+      (Hyperreal.ofSeq (compressionPartialSum ∘ u)).Tendsto (atTop : Filter ℝ) := by
+  constructor
+  · intro h u hu
+    exact Hyperreal.tendsto_ofSeq.mpr
+      ((compression_unbounded_iff_tendsto_atTop.mp h).comp hu)
+  · intro h
+    apply compression_unbounded_iff_hyperreal_atTop.mpr
+    simpa only [Function.comp_id] using
+      h id (tendsto_id.mono_left Nat.hyperfilter_le_atTop)
+
+#print axioms compression_unbounded_iff_tendsto_atTop
+#print axioms compression_unbounded_iff_hyperreal_atTop
+#print axioms compression_unbounded_iff_all_infinite_index_traces
+end ATK.RiemannConcrete
+
+namespace ATK.RiemannConcrete
+open Filter Topology
+
+/-- The extended-real boundary is exactly top; it is not the value of an
+    individual real or hyperreal term. -/
+theorem compression_unbounded_iff_extended_sup :
+    CompressionUnbounded ↔
+      (⨆ N : ℕ, (compressionPartialSum N : EReal)) = ⊤ := by
+  constructor
+  · intro h
+    by_contra hn
+    let S : EReal := ⨆ N : ℕ, (compressionPartialSum N : EReal)
+    have htop : S ≠ ⊤ := hn
+    have hbot : S ≠ ⊥ := ne_of_gt ((EReal.bot_lt_coe _).trans_le
+      (le_iSup (fun N : ℕ => (compressionPartialSum N : EReal)) 0))
+    obtain ⟨N,hN⟩ := h S.toReal
+    have hb : (compressionPartialSum N : EReal) ≤ S := le_iSup (fun n : ℕ => (compressionPartialSum n : EReal)) N
+    rw [← EReal.coe_toReal htop hbot] at hb
+    apply (not_lt_of_ge (EReal.coe_le_coe_iff.mp hb)) 
+    exact hN
+  · intro h B
+    by_contra hn
+    have hb : (⨆ N : ℕ, (compressionPartialSum N : EReal)) ≤ (B : EReal) := by
+      apply iSup_le
+      intro N
+      exact EReal.coe_le_coe_iff.mpr (le_of_not_gt (fun ht => hn ⟨N,ht⟩))
+    rw [h] at hb
+    exact (not_le_of_gt (EReal.coe_lt_top B)) hb
+
+#print axioms compression_unbounded_iff_extended_sup
+end ATK.RiemannConcrete
+
+namespace ATK.RiemannConcrete
+open Filter Topology
+
+/-- A hyperinteger is the germ of a natural-valued sequence over the same
+    hyperfilter used by Mathlib hyperreals. Quantification is now over the
+    quotient itself, not over a chosen representative. -/
+theorem compression_unbounded_iff_hyperinteger_atTop :
+    CompressionUnbounded ↔
+      ∀ H : (↑(hyperfilter ℕ) : Filter ℕ).Germ ℕ,
+        H.Tendsto atTop →
+        (H.map compressionPartialSum).Tendsto (atTop : Filter ℝ) := by
+  constructor
+  · intro h H
+    induction H using Filter.Germ.inductionOn with
+    | h u =>
+      intro hu
+      change Tendsto u (↑(hyperfilter ℕ) : Filter ℕ) atTop at hu
+      change (Hyperreal.ofSeq (compressionPartialSum ∘ u)).Tendsto (atTop : Filter ℝ)
+      exact compression_unbounded_iff_all_infinite_index_traces.mp h u hu
+  · intro h
+    apply compression_unbounded_iff_all_infinite_index_traces.mpr
+    intro u hu
+    exact h (u : (↑(hyperfilter ℕ) : Filter ℕ).Germ ℕ) hu
+
+#print axioms compression_unbounded_iff_hyperinteger_atTop
+end ATK.RiemannConcrete

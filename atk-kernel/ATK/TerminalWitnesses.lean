@@ -1,3 +1,5 @@
+import ATK.AccumulatedTolerance
+import ATK.RiemannConcrete
 import ATK.NecessidadeRH
 import Mathlib.Basic.ENNReal.Basic
 import Mathlib.SetTheory.Cardinal.Finite
@@ -394,4 +396,171 @@ theorem monotone_cardinal_trace_tendsto_iff_all_exact (r : ℕ → ENat) (hr : M
     exact tendsto_const_nhds
 
 #print axioms monotone_cardinal_trace_tendsto_iff_all_exact
+end ATK.TerminalWitnesses
+
+
+namespace ATK.TerminalWitnesses
+open ATK.CadeiaCompleta
+
+/-- Replace the RH residual input with its concrete compression producer.
+    The remaining six inputs retain their original domain semantics. -/
+def IntegratedProducerBounds
+    (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop :=
+  ATK.RiemannConcrete.CompressionUnbounded ∧
+  ATK.OrientedZero.QualifiedZero .diofantine (ATK.Obstrucoes.witnessCount ATK.Obstrucoes.BealWitness) ∧
+  ATK.OrientedZero.QualifiedZero .energetic (ENat.card NSFailure) ∧
+  0 < ATK.Obstrucoes.pnpResidualCard ATK.ModeloPNP.modeloPNP ∧
+  ATK.OrientedZero.QualifiedZero .arithmeticRank
+    (ATK.Obstrucoes.witnessCount (ATK.Obstrucoes.BSDWitness ATK.BSDRefinada.modeloCompleto)) ∧
+  ATK.OrientedZero.QualifiedZero .algebraicCycle (ATK.Conditional.Hodge.hodgeDefect H) ∧
+  ATK.Conditional.YangMills.ClayYM Y
+
+/-- Direct global consumer with an explicit independently supplied RH transport.
+    The transport is not asserted by this interface. -/
+theorem terminalIntegrated
+    {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
+    (hE : ATK.PonteNS.EnstrofiaGlobal) (hC : ATK.ResiduoYM.OSConverse Y)
+    {c f pr e : Prop} (hc : c) (hf : f) (hp : pr) (he : e)
+    (p : Pontes H Y)
+    (transport : ATK.RiemannConcrete.CompressionUnbounded →
+      ATK.OrientedZero.QualifiedZero .cardinal (ENat.card ATK.ForaDaLinha.ZeroFora))
+    (w : IntegratedProducerBounds H Y) :
+    Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
+  terminalExact hE hC hc hf hp he p ⟨transport w.1, w.2⟩
+
+#print axioms terminalIntegrated
+end ATK.TerminalWitnesses
+
+namespace ATK.TerminalWitnesses
+open ATK.CadeiaCompleta
+
+/-- The transport required by the integrated consumer is already
+    supplied by the actual variational-cardinal bridge. -/
+theorem compression_qualified_cardinal
+    (h : ATK.RiemannConcrete.CompressionUnbounded) :
+    ATK.OrientedZero.QualifiedZero .cardinal (ENat.card ATK.ForaDaLinha.ZeroFora) :=
+  (qualified_cardinal_threshold .cardinal _).mpr
+    (rh_cardinal_iff_variational_boundary.mpr
+      (ATK.RiemannConcrete.compression_to_terminal_residual h).le)
+
+/-- The original global target now needs no independently supplied RH
+    transport argument. The genuine compression producer remains open. -/
+theorem terminalIntegrated_proved_transport
+    {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
+    (hE : ATK.PonteNS.EnstrofiaGlobal) (hC : ATK.ResiduoYM.OSConverse Y)
+    {c f pr e : Prop} (hc : c) (hf : f) (hp : pr) (he : e)
+    (p : Pontes H Y) (w : IntegratedProducerBounds H Y) :
+    Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
+  terminalIntegrated hE hC hc hf hp he p compression_qualified_cardinal w
+
+#print axioms compression_qualified_cardinal
+#print axioms terminalIntegrated_proved_transport
+end ATK.TerminalWitnesses
+
+namespace ATK.TerminalWitnesses
+open Filter Topology
+open ATK.RiemannConcrete
+
+/-- Positive unlimited hyperreal class, not an equality with an ordinal,
+    an extended-real endpoint, or a numerical truncation. -/
+theorem compression_unbounded_iff_positive_unlimited_class :
+    CompressionUnbounded ↔
+      ∀ H : (↑(hyperfilter ℕ) : Filter ℕ).Germ ℕ,
+        H.Tendsto atTop →
+        0 < (H.map compressionPartialSum : ℝ*) ∧
+          ArchimedeanClass.mk (H.map compressionPartialSum : ℝ*) < 0 := by
+  rw [compression_unbounded_iff_hyperinteger_atTop]
+  constructor
+  · intro h H hH
+    exact Hyperreal.tendsto_atTop_iff.mp (h H hH)
+  · intro h H hH
+    exact Hyperreal.tendsto_atTop_iff.mpr (h H hH)
+
+/-- Existing actual RH cardinal transport instantiated by the proved
+    correspondence to the extended-real supremum. The supremum value
+    itself remains the independent arithmetic obligation. -/
+theorem compression_extended_sup_to_qualified_cardinal
+    (h : (⨆ N : ℕ, (compressionPartialSum N : EReal)) = ⊤) :
+    ATK.OrientedZero.QualifiedZero .cardinal (ENat.card ATK.ForaDaLinha.ZeroFora) :=
+  compression_qualified_cardinal (compression_unbounded_iff_extended_sup.mpr h)
+
+#print axioms compression_unbounded_iff_positive_unlimited_class
+#print axioms compression_extended_sup_to_qualified_cardinal
+end ATK.TerminalWitnesses
+
+namespace ATK.TerminalWitnesses
+open Filter Topology
+open ATK.Conditional.Riemann ATK.RiemannConcrete
+open scoped BigOperators
+
+/-- Recover the already certified accumulated-budget law for the actual
+    sequence of variational defects. The exact zero branch is treated
+    separately and never divided by zero. -/
+theorem compression_unbounded_iff_exact_residual :
+    CompressionUnbounded ↔ (⨅ n, DN n) = 0 := by
+  refine ⟨compression_to_terminal_residual,?_⟩
+  intro hzero
+  by_cases hp : ∀ n, 0 < DN n
+  · have heq : ∀ n, exactCompression n = MCore.Accumulated.drop DN n := by
+      intro n
+      unfold exactCompression MCore.Accumulated.drop
+      rw [if_neg (hp n).ne']
+      field_simp [(hp n).ne'] <;> ring
+    have heqb : ∀ N, compressionPartialSum N = MCore.Accumulated.budget DN N := by
+      intro N
+      unfold compressionPartialSum MCore.Accumulated.budget
+      exact Finset.sum_congr rfl (fun n _ => heq n)
+    intro B
+    by_contra hb
+    have hbound : BddAbove (Set.range (MCore.Accumulated.budget DN)) := by
+      refine ⟨B,?_⟩
+      rintro _ ⟨N,rfl⟩
+      rw [← heqb]
+      exact le_of_not_gt (fun ht => hb ⟨N,ht⟩)
+    obtain ⟨e,he,hef⟩ :=
+      (MCore.Accumulated.bounded_budget_iff hp DN_antitone).mp hbound
+    have hh : e ≤ ⨅ n, DN n := le_ciInf hef
+    linarith
+  · push_neg at hp
+    obtain ⟨m,hm⟩ := hp
+    have hz : DN m = 0 := le_antisymm hm (DN_nonneg m)
+    have htail : ∀ k, compressionPartialSum (m+k) =
+        compressionPartialSum m + (k:ℝ) := by
+      intro k
+      induction k with
+      | zero => simp
+      | succ k ih =>
+        rw [show m+(k+1)=m+k+1 by omega, compressionPartialSum_step, ih]
+        have hz' := DN_exact_zero_persists hz (Nat.le_add_right m k)
+        unfold exactCompression
+        rw [if_pos hz']
+        push_cast
+        ring
+    intro B
+    obtain ⟨k,hk⟩ := exists_nat_gt (B-compressionPartialSum m)
+    refine ⟨m+k,?_⟩
+    change B < compressionPartialSum (m+k)
+    rw [htail]
+    linarith
+
+#print axioms compression_unbounded_iff_exact_residual
+end ATK.TerminalWitnesses
+
+namespace ATK.TerminalWitnesses
+open ATK.RiemannConcrete
+open Filter Topology
+
+/-- Fidelity in both directions to the classical Riemann endpoint. No
+    assertion of the value of the unbounded supremum is made here. -/
+theorem rh_iff_compression_extended_sup :
+    RiemannHypothesis ↔
+      (⨆ N : ℕ, (compressionPartialSum N : EReal)) = ⊤ :=
+  ATK.NecessidadeRH.rh_iff_iInf_DN.trans
+    (compression_unbounded_iff_exact_residual.symm.trans
+      compression_unbounded_iff_extended_sup)
+
+#print axioms rh_iff_compression_extended_sup
 end ATK.TerminalWitnesses
