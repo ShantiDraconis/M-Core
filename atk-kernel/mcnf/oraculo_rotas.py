@@ -11,7 +11,7 @@ que termina num ELO: o único enunciado que falta. A classe do elo diz o que ele
   PARAMETRO                → falta escolher/construir um objeto (modelo genuíno, constante K);
   ABERTO                   → enunciado aberto que não é o problema inteiro.
 A composição de cada rota está em atk-kernel/ATK/RotasOraculo.lean (rota_X : elo → obrigação), sem sorry e
-sem axioma; enquanto o gate não a compilar, o estado é AGUARDA_KERNEL. Nenhum estado do registro muda aqui.
+sem axioma; enquanto o gate não a compilar, o estado é AGUARDA_KERNEL; com o módulo COMPILADO em KERNEL_DELTA, ACEITA_PELO_KERNEL (a composição, não a obrigação). Nenhum estado do registro muda aqui.
 Saídas: registro/ROTAS_ORACULO.json e .md, sem nulos.
 """
 import importlib.util
@@ -103,10 +103,13 @@ def main():
                     "kernel": dp.kernel(d["modulo"]) if d else "SEM_REGISTRO_KERNEL",
                 })
             tem_lean = f"theorem rota_{oid}" in src_rotas or f"theorem rota_{oid} " in src_rotas
+            k_rotas = dp.kernel("ATK.RotasOraculo") if tem_lean else "SEM_REGISTRO_KERNEL"
             linha.update({
                 "passos": passos, "elo_que_falta": elo, "classe_do_elo": classe, "nota": nota,
                 "composicao_lean": (f"{LEAN}: ATK.RotasOraculo.rota_{oid}" if tem_lean else "só no registro (elo externo ao núcleo)"),
-                "estado_composicao": "AGUARDA_KERNEL" if tem_lean else "SEM_COMPOSICAO",
+                "estado_composicao": ("ACEITA_PELO_KERNEL" if tem_lean and k_rotas == "COMPILADO"
+                                      else "AGUARDA_KERNEL" if tem_lean else "SEM_COMPOSICAO"),
+                "kernel_composicao": k_rotas,
             })
         else:
             classe, nota = SEM_REDUCAO.get(oid, ("ABERTO", "sem redução no núcleo"))
@@ -125,12 +128,14 @@ def main():
     doc = {"schema": "mcore.registro.v1/rotas-oraculo",
            "regra": "rota = passos aceitos pelo kernel + um elo que falta; a obrigação só muda de estado quando o elo tiver prova interna aceita pelo kernel",
            "lean": LEAN, "resumo": {"dependencias": len(out), "por_classe_do_elo": resumo,
-                                     "com_composicao_lean": sum(l["estado_composicao"] == "AGUARDA_KERNEL" for l in out)},
+                                     "com_composicao_lean": sum(l["estado_composicao"] in ("AGUARDA_KERNEL", "ACEITA_PELO_KERNEL") for l in out),
+                                     "composicao_aceita_pelo_kernel": sum(l["estado_composicao"] == "ACEITA_PELO_KERNEL" for l in out)},
            "rotas": out}
     json.dump(doc, open(os.path.join(RAIZ, "registro/ROTAS_ORACULO.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     md = ["# Rotas do oráculo até o kernel", "",
           "Gerado por `atk-kernel/mcnf/oraculo_rotas.py`. Cada rota compõe peças já aceitas pelo kernel e termina no único elo que falta. "
-          f"A composição está em `{LEAN}` (`rota_X : elo → obrigação`, sem sorry nem axioma), aguardando o gate. Nenhum estado mudou.", "",
+          f"A composição está em `{LEAN}` (`rota_X : elo → obrigação`, sem sorry nem axioma); kernel: "
+          f"{dp.kernel('ATK.RotasOraculo')}. Composição aceita não fecha a obrigação: o elo continua aberto. Nenhum estado mudou.", "",
           "| Id | Estado | Sequência (teoremas do núcleo) | Elo que falta | Classe do elo |", "|---|---|---|---|---|"]
     for l in out:
         seq = " → ".join(f"`{p['teorema'].split('.')[-1]}` ({p['kernel']})" for p in l["passos"]) or "—"

@@ -8,15 +8,15 @@ Gerado por `atk-kernel/mcnf/dependencias_preenchidas.py` em 2026-12-29. Nenhum e
 | B5 | PROOF_REQUIRED | SEM_PECA | sem produtor no núcleo | `∀ (M : ATK.Conditional.Hodge.HodgeModel) (X : M.Variety), M.SmoothProjective X → ∀ (p : ℕ) (α : M.Class X p), p ≤ 1 ∨ M.` | sem módulo |
 | B6 | PROOF_REQUIRED | PRODUTORES_CONDICIONAIS (3) | `atk-kernel/ATK/Intersections/BSDCertifiedEdges.lean:56` `low_not_high` | `antecedente da implicação` | COMPILADO |
 | B7 | PROOF_REQUIRED | SO_TESTEMUNHA_OU_VACUO (1) | `atk-kernel/ATK/F1YM.lean:40` `vale_no_vacuo` | `antecedente da implicação` | ACEITO_NO_FECHO_AUDITADO |
-| B8 | PROOF_REQUIRED | PRODUTORES_CONDICIONAIS (1) | `atk-kernel/ATK/RotasOraculo.lean:69` `rota_B8` | `(h : (ATK.DarmonMerelReducao.DMSq 9 ∧ ∀ p : ℕ, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMSq p) ∧ (ATK.DarmonMerelReduca` | SEM_REGISTRO_KERNEL |
+| B8 | PROOF_REQUIRED | PRODUTORES_CONDICIONAIS (1) | `atk-kernel/ATK/RotasOraculo.lean:69` `rota_B8` | `(h : (ATK.DarmonMerelReducao.DMSq 9 ∧ ∀ p : ℕ, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMSq p) ∧ (ATK.DarmonMerelReduca` | COMPILADO |
 | O1 | OPEN_MATH | PRODUTORES_CONDICIONAIS (4) | `atk-kernel/ATK/CapturaRH.lean:82` `captura_suficiente` | `{C : ℝ} (h : ∀ N : ℕ, Real.log (Real.log ((N : ℝ) + 2)) - C ≤ ∑ j ∈ range N, η j)` | COMPILADO |
 | O1m | OPEN_MATH | PRODUTORES_CONDICIONAIS (17) | `atk-kernel/ATK/Conditional/Riemann.lean:57` `DN_tendsto_zero` | `(h : UniformLogBound)` | ACEITO_NO_FECHO_AUDITADO |
-| O2 | OPEN_MATH | PRODUTORES_CONDICIONAIS (2) | `atk-kernel/ATK/UnifiedObligations.lean:136` `O2_lado_prova` | `(h : ∀ B, bealCaixa B)` | COMPILADO |
+| O2 | OPEN_MATH | PRODUTORES_CONDICIONAIS (2) | `atk-kernel/ATK/RotasOraculo.lean:36` `rota_O2` | `(h : ∀ B, ATK.UnifiedObligations.bealCaixa B)` | COMPILADO |
 | O3 | OPEN_MATH | PRODUTORES_CONDICIONAIS (4) | `atk-kernel/ATK/AdaptiveRoutes.lean:55` `ns_split_bound` | `(M : NSModel) (h : ∀ u, M.Admissible u → ∀ T : ℝ, 0 < T → M.SmoothOn u T → ∃ B C : ℝ, (∀ t ∈ Set.Ico 0 T, t ≤ T/2 → M.en` | COMPILADO |
-| O4 | OPEN_MATH | PRODUTORES_CONDICIONAIS (1) | `atk-kernel/ATK/RotasOraculo.lean:41` `rota_O4` | `(h : ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP)` | SEM_REGISTRO_KERNEL |
+| O4 | OPEN_MATH | PRODUTORES_CONDICIONAIS (1) | `atk-kernel/ATK/RotasOraculo.lean:41` `rota_O4` | `(h : ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP)` | COMPILADO |
 | O5 | OPEN_MATH | SEM_PECA | sem produtor no núcleo | `∀ (M : ATK.Conditional.Hodge.HodgeModel) (X : M.Variety), M.SmoothProjective X → ∀ (p : ℕ) (α : M.Class X p), 2 ≤ p → p ` | sem módulo |
 | O6 | OPEN_MATH | PRODUTORES_CONDICIONAIS (4) | `atk-kernel/ATK/Conditional/BSDResearchProgram.lean:40` `rankOpen_of_researchPrograms` | `{M : BSDModel.{u}} (P : ∀ E, 2 ≤ M.analyticRank E → BSDHigherRankProgram M E)` | COMPILADO |
-| O7 | OPEN_MATH | PRODUTORES_CONDICIONAIS (1) | `atk-kernel/ATK/RotasOraculo.lean:52` `rota_O7` | `(h : ∀ E : WeierstrassCurve ℚ, E.IsElliptic → ATK.BSDRefinada.FormulaRefinada E)` | SEM_REGISTRO_KERNEL |
+| O7 | OPEN_MATH | PRODUTORES_CONDICIONAIS (1) | `atk-kernel/ATK/RotasOraculo.lean:52` `rota_O7` | `(h : ∀ E : WeierstrassCurve ℚ, E.IsElliptic → ATK.BSDRefinada.FormulaRefinada E)` | COMPILADO |
 | O8 | OPEN_MATH | PRODUTORES_CONDICIONAIS (4) | `atk-kernel/ATK/Conditional/YangMillsResearchProgram.lean:55` `constructiveYM4D_of_researchPrograms` | `{M : YMModel.{u, v, w}} (P : ∀ G, M.CompactSimple G → YM4DResearchProgram M G)` | COMPILADO |
 | L3 | PARAMETER_UNRESOLVED | SEM_PECA | sem produtor no núcleo | `Nonempty ATK.Conditional.Hodge.HodgeModel` | sem módulo |
 | L4 | PROOF_REQUIRED | SEM_PECA | sem produtor no núcleo | `sem folha registrada` | sem módulo |

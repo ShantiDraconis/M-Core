@@ -2,11 +2,11 @@
  "schema": "mcore.registro.v1/fechamento-equivalencia",
  "regra": "fecha só a classe que tem membro provado sem hipótese por termo aceito pelo kernel; equivalência entre nós abertos não fecha (não circularidade); nenhuma ligação do compositor",
  "grafo": {
-  "regras": 1341,
-  "nos": 1131,
+  "regras": 1350,
+  "nos": 1133,
   "provados_sem_hipotese": 2837,
   "fecho_positivo": 2846,
-  "classes": 863,
+  "classes": 865,
   "classes_com_mais_de_um_no": 67,
   "teoremas_parametricos_fora": 8513
  },
@@ -14,7 +14,6 @@
   "B10",
   "B2/FLT",
   "B5",
-  "B6",
   "B7",
   "B8",
   "BSD",
@@ -30,7 +29,7 @@
   "O7",
   "O8"
  ],
- "mu": 18,
+ "mu": 17,
  "familias": [
   {
    "id": "B1",
@@ -105,14 +104,16 @@
    "id": "B6",
    "tipo": "obrigação",
    "estado_registro": "PROOF_REQUIRED",
-   "situacao": "RESIDUAL_ISOLADO",
+   "situacao": "RESIDUAL",
    "no": "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto",
    "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
    "classe": [
     "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto"
    ],
    "tamanho_classe": 1,
-   "deriva_de": []
+   "deriva_de": [
+    "ATK.Conditional.BSD.BSDRank ATK.BSDRefinada.modeloCompleto"
+   ]
   },
   {
    "id": "B7",
@@ -140,7 +141,9 @@
     "ATK.BealDarmonMerel.DarmonMerel"
    ],
    "tamanho_classe": 3,
-   "deriva_de": []
+   "deriva_de": [
+    "(ATK.DarmonMerelReducao.DMSq 9 ∧ ∀ p : ℕ, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMSq p) ∧ (ATK.DarmonMerelReducao.DMCube 4 ∧ ∀ p : ℕ, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMCube p)"
+   ]
   },
   {
    "id": "O1",

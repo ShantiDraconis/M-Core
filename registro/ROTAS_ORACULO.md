@@ -1,6 +1,6 @@
 # Rotas do oráculo até o kernel
 
-Gerado por `atk-kernel/mcnf/oraculo_rotas.py`. Cada rota compõe peças já aceitas pelo kernel e termina no único elo que falta. A composição está em `atk-kernel/ATK/RotasOraculo.lean` (`rota_X : elo → obrigação`, sem sorry nem axioma), aguardando o gate. Nenhum estado mudou.
+Gerado por `atk-kernel/mcnf/oraculo_rotas.py`. Cada rota compõe peças já aceitas pelo kernel e termina no único elo que falta. A composição está em `atk-kernel/ATK/RotasOraculo.lean` (`rota_X : elo → obrigação`, sem sorry nem axioma); kernel: COMPILADO. Composição aceita não fecha a obrigação: o elo continua aberto. Nenhum estado mudou.
 
 | Id | Estado | Sequência (teoremas do núcleo) | Elo que falta | Classe do elo |
 |---|---|---|---|---|
