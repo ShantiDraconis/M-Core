@@ -1,0 +1,347 @@
+{
+ "schema": "mcore.registro.v1/rotas-oraculo",
+ "regra": "rota = passos aceitos pelo kernel + um elo que falta; a obrigação só muda de estado quando o elo tiver prova interna aceita pelo kernel",
+ "lean": "atk-kernel/ATK/RotasOraculo.lean",
+ "resumo": {
+  "dependencias": 19,
+  "por_classe_do_elo": {
+   "RESULTADO_PUBLICADO": 5,
+   "EQUIVALENTE_AO_PROBLEMA": 6,
+   "PARAMETRO": 4,
+   "ABERTO": 4
+  },
+  "com_composicao_lean": 9
+ },
+ "rotas": [
+  {
+   "id": "B2",
+   "estado_registro": "VERIFIED_EXTERNAL",
+   "alvo_lean": "FermatLastTheorem",
+   "passos": [
+    {
+     "teorema": "ATK.FermatRegular.flt_iff_irregulares",
+     "papel": "equivalência",
+     "arquivo": "atk-kernel/ATK/FermatRegular.lean:114",
+     "enunciado": ": FermatLastTheorem ↔ ∀ p : ℕ, p.Prime → 23 ≤ p → ¬ IsRegularPrime p → FermatLastTheoremFor p",
+     "kernel": "ACEITO_NO_FECHO_AUDITADO"
+    }
+   ],
+   "elo_que_falta": "∀ p primo ≥ 23 irregular, FermatLastTheoremFor p",
+   "classe_do_elo": "RESULTADO_PUBLICADO",
+   "nota": "Wiles; no registro é VERIFIED_EXTERNAL e fica fora da prova interna",
+   "composicao_lean": "só no registro (elo externo ao núcleo)",
+   "estado_composicao": "SEM_COMPOSICAO",
+   "muda_estado": false
+  },
+  {
+   "id": "B5",
+   "estado_registro": "PROOF_REQUIRED",
+   "alvo_lean": "ATK.Conditional.Hodge.KnownCases",
+   "passos": [],
+   "elo_que_falta": "∀ (M : ATK.Conditional.Hodge.HodgeModel) (X : M.Variety), M.SmoothProjective X → ∀ (p : ℕ) (α : M.Class X p), p ≤ 1 ∨ M.dim X ≤ p + 1 → M.IsHodge α → M.6 α",
+   "classe_do_elo": "RESULTADO_PUBLICADO",
+   "nota": "casos conhecidos de Hodge (Lefschetz (1,1) e dimensão complementar) a formalizar",
+   "composicao_lean": "nenhuma: o elo é o próprio enunciado mínimo (pesquisa/motor_goals/resultados/final.json)",
+   "estado_composicao": "SEM_COMPOSICAO",
+   "muda_estado": false
+  },
+  {
+   "id": "B6",
+   "estado_registro": "PROOF_REQUIRED",
+   "alvo_lean": "ATK.Conditional.BSD.GrossZagierKolyvagin",
+   "passos": [
+    {
+     "teorema": "ATK.UMRFBSDAttack.classical_rank_iff_directions",
+     "papel": "equivalência",
+     "arquivo": "atk-kernel/ATK/UMRFBSDAttack.lean:7",
+     "enunciado": ": ATK.LigacaoBSD.ClayBSD ↔ GrossZagierKolyvagin modeloCompleto ∧ (UpperRank modeloCompleto ∧ LowerRank modeloCompleto)",
+     "kernel": "COMPILADO"
+    }
+   ],
+   "elo_que_falta": "ATK.LigacaoBSD.ClayBSD",
+   "classe_do_elo": "EQUIVALENTE_AO_PROBLEMA",
+   "nota": "por esta rota o elo é o enunciado de posto de Clay; por outra, o teorema publicado de Gross–Zagier–Kolyvagin a formalizar",
+   "composicao_lean": "atk-kernel/ATK/RotasOraculo.lean: ATK.RotasOraculo.rota_B6",
+   "estado_composicao": "AGUARDA_KERNEL",
+   "muda_estado": false
+  },
+  {
+   "id": "B7",
+   "estado_registro": "PROOF_REQUIRED",
+   "alvo_lean": "ATK.Conditional.YangMills.OSReconstruction",
+   "passos": [],
+   "elo_que_falta": "∀ (M : ATK.Conditional.YangMills.YMModel) (G : M.Group) (μ : M.Euclidean), M.OSAxioms G μ → M.8 G (M.reconstruct μ) ; ∀ (M : ATK.Conditional.YangMills.YMModel) (G : M.Group) (μ : M.Euclidean), M.OSAxioms G μ → ∀ (m : ℝ), M.ClusterRate μ m → M.9 (M.reconstruct μ) m",
+   "classe_do_elo": "RESULTADO_PUBLICADO",
+   "nota": "reconstrução de Osterwalder–Schrader a formalizar, sobre o modelo de L5",
+   "composicao_lean": "nenhuma: o elo é o próprio enunciado mínimo (pesquisa/motor_goals/resultados/final.json)",
+   "estado_composicao": "SEM_COMPOSICAO",
+   "muda_estado": false
+  },
+  {
+   "id": "B8",
+   "estado_registro": "PROOF_REQUIRED",
+   "alvo_lean": "ATK.BealDarmonMerel.DarmonMerel",
+   "passos": [
+    {
+     "teorema": "ATK.DarmonMerelSeis.darmonMerel_iff_reduzido",
+     "papel": "equivalência",
+     "arquivo": "atk-kernel/ATK/DarmonMerelSeis.lean:194",
+     "enunciado": ": DarmonMerel ↔ (DMSq 9 ∧ ∀ p, p.Prime → 5 ≤ p → DMSq p) ∧ (DMCube 4 ∧ ∀ p, p.Prime → 5 ≤ p → DMCube p)",
+     "kernel": "ACEITO_NO_FECHO_AUDITADO"
+    }
+   ],
+   "elo_que_falta": "(DMSq 9 ∧ ∀ p primo ≥ 5, DMSq p) ∧ (DMCube 4 ∧ ∀ p primo ≥ 5, DMCube p)",
+   "classe_do_elo": "RESULTADO_PUBLICADO",
+   "nota": "as famílias de Darmon–Merel (resultado publicado) a formalizar",
+   "composicao_lean": "atk-kernel/ATK/RotasOraculo.lean: ATK.RotasOraculo.rota_B8",
+   "estado_composicao": "AGUARDA_KERNEL",
+   "muda_estado": false
+  },
+  {
+   "id": "O1",
+   "estado_registro": "OPEN_MATH",
+   "alvo_lean": "ATK.Conditional.Riemann.UniformLogBound",
+   "passos": [
+    {
+     "teorema": "ATK.QuantitativeClosure.inhabited_iff",
+     "papel": "equivalência",
+     "arquivo": "atk-kernel/ATK/QuantitativeClosure.lean:38",
+     "enunciado": ": Nonempty Parameter ↔ UniformLogBound",
+     "kernel": "COMPILADO"
+    }
+   ],
+   "elo_que_falta": "Nonempty ATK.QuantitativeClosure.Parameter",
+   "classe_do_elo": "PARAMETRO",
+   "nota": "achar K com energy N ≤ K para todo N; equivale a O1",
+   "composicao_lean": "atk-kernel/ATK/RotasOraculo.lean: ATK.RotasOraculo.rota_O1",
+   "estado_composicao": "AGUARDA_KERNEL",
+   "muda_estado": false
+  },
+  {
+   "id": "O1m",
+   "estado_registro": "OPEN_MATH",
+   "alvo_lean": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+   "passos": [
+    {
+     "teorema": "ATK.QuantitativeClosure.inhabited_iff",
+     "papel": "equivalência",
+     "arquivo": "atk-kernel/ATK/QuantitativeClosure.lean:38",
+     "enunciado": ": Nonempty Parameter ↔ UniformLogBound",
+     "kernel": "COMPILADO"
+    },
+    {
+     "teorema": "ATK.Conditional.Riemann.DN_tendsto_zero",
+     "papel": "produtor",
+     "arquivo": "atk-kernel/ATK/Conditional/Riemann.lean:57",
+     "enunciado": "(h : UniformLogBound) : Tendsto DN atTop (𝓝 0)",
+     "kernel": "ACEITO_NO_FECHO_AUDITADO"
+    }
+   ],
+   "elo_que_falta": "Nonempty ATK.QuantitativeClosure.Parameter",
+   "classe_do_elo": "PARAMETRO",
+   "nota": "o mesmo K de O1 (O1 implica O1m; O1m sozinho equivale a RH por rh_iff_DN)",
+   "composicao_lean": "atk-kernel/ATK/RotasOraculo.lean: ATK.RotasOraculo.rota_O1m",
+   "estado_composicao": "AGUARDA_KERNEL",
+   "muda_estado": false
+  },
+  {
+   "id": "O2",
+   "estado_registro": "OPEN_MATH",
+   "alvo_lean": "ATK.BealFermatDescent.ExclusaoResidualDescida",
+   "passos": [
+    {
+     "teorema": "ATK.UnifiedObligations.O2_lado_prova",
+     "papel": "produtor",
+     "arquivo": "atk-kernel/ATK/UnifiedObligations.lean:136",
+     "enunciado": "(h : ∀ B, bealCaixa B) : ATK.BealFermatDescent.ExclusaoResidualDescida",
+     "kernel": "COMPILADO"
+    }
+   ],
+   "elo_que_falta": "∀ B, ATK.UnifiedObligations.bealCaixa B",
+   "classe_do_elo": "EQUIVALENTE_AO_PROBLEMA",
+   "nota": "cada caixa B é decidível no kernel (LogicaClassica.caixaDec_iff); todas juntas são a conjectura de Beal",
+   "composicao_lean": "atk-kernel/ATK/RotasOraculo.lean: ATK.RotasOraculo.rota_O2",
+   "estado_composicao": "AGUARDA_KERNEL",
+   "muda_estado": false
+  },
+  {
+   "id": "O3",
+   "estado_registro": "OPEN_MATH",
+   "alvo_lean": "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound",
+   "passos": [
+    {
+     "teorema": "ATK.PonteNS.cota_de_clayA",
+     "papel": "produtor",
+     "arquivo": "atk-kernel/ATK/PonteNS.lean:125",
+     "enunciado": "(hE : EnstrofiaGlobal) (h : ClayStatementA modeloNS) : EnstrophyAPrioriBound modeloNS",
+     "kernel": "COMPILADO"
+    }
+   ],
+   "elo_que_falta": "ATK.PonteNS.EnstrofiaGlobal ∧ ClayStatementA modeloNS",
+   "classe_do_elo": "EQUIVALENTE_AO_PROBLEMA",
+   "nota": "a cota a priori sai do enunciado A de Clay para NS",
+   "composicao_lean": "só no registro (elo externo ao núcleo)",
+   "estado_composicao": "SEM_COMPOSICAO",
+   "muda_estado": false
+  },
+  {
+   "id": "O4",
+   "estado_registro": "OPEN_MATH",
+   "alvo_lean": "ATK.Conditional.PvsNP.SATNotInP",
+   "passos": [
+    {
+     "teorema": "ATK.ProducerExactness.pnp_separate_exact",
+     "papel": "equivalência",
+     "arquivo": "atk-kernel/ATK/ProducerExactness.lean:38",
+     "enunciado": ": PneNP ATK.ModeloPNP.modeloPNP ↔ SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+     "kernel": "COMPILADO"
+    }
+   ],
+   "elo_que_falta": "ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP",
+   "classe_do_elo": "EQUIVALENTE_AO_PROBLEMA",
+   "nota": "PneNP do modelo genuíno é P ≠ NP",
+   "composicao_lean": "atk-kernel/ATK/RotasOraculo.lean: ATK.RotasOraculo.rota_O4",
+   "estado_composicao": "AGUARDA_KERNEL",
+   "muda_estado": false
+  },
+  {
+   "id": "O5",
+   "estado_registro": "OPEN_MATH",
+   "alvo_lean": "ATK.Conditional.Hodge.MiddleCodimension",
+   "passos": [],
+   "elo_que_falta": "∀ (M : ATK.Conditional.Hodge.HodgeModel) (X : M.Variety), M.SmoothProjective X → ∀ (p : ℕ) (α : M.Class X p), 2 ≤ p → p + 2 ≤ M.dim X → M.IsHodge α → M.6 α",
+   "classe_do_elo": "EQUIVALENTE_AO_PROBLEMA",
+   "nota": "codimensão do meio de Hodge: é o núcleo aberto da conjectura",
+   "composicao_lean": "nenhuma: o elo é o próprio enunciado mínimo (pesquisa/motor_goals/resultados/final.json)",
+   "estado_composicao": "SEM_COMPOSICAO",
+   "muda_estado": false
+  },
+  {
+   "id": "O6",
+   "estado_registro": "OPEN_MATH",
+   "alvo_lean": "ATK.Conditional.BSD.RankOpen",
+   "passos": [
+    {
+     "teorema": "ATK.SD001BSDResidualThreshold.genuine_R05_directions",
+     "papel": "equivalência",
+     "arquivo": "atk-kernel/ATK/SD001BSDResidualThreshold.lean:52",
+     "enunciado": ": RankOpen ATK.BSDRefinada.modeloCompleto ↔ UpperRank ATK.BSDRefinada.modeloCompleto ∧ LowerRank ATK.BSDRefinada.modeloCompleto",
+     "kernel": "COMPILADO"
+    }
+   ],
+   "elo_que_falta": "UpperRank modeloCompleto ∧ LowerRank modeloCompleto",
+   "classe_do_elo": "ABERTO",
+   "nota": "as duas desigualdades de posto para posto analítico ≥ 2",
+   "composicao_lean": "atk-kernel/ATK/RotasOraculo.lean: ATK.RotasOraculo.rota_O6",
+   "estado_composicao": "AGUARDA_KERNEL",
+   "muda_estado": false
+  },
+  {
+   "id": "O7",
+   "estado_registro": "OPEN_MATH",
+   "alvo_lean": "ATK.Conditional.BSD.RefinedOpen",
+   "passos": [
+    {
+     "teorema": "ATK.BSDRefinada.refinedOpen_iff",
+     "papel": "equivalência",
+     "arquivo": "atk-kernel/ATK/BSDRefinada.lean:311",
+     "enunciado": ": ATK.Conditional.BSD.RefinedOpen modeloCompleto ↔ ∀ E : WeierstrassCurve ℚ, E.IsElliptic → FormulaRefinada E",
+     "kernel": "COMPILADO"
+    }
+   ],
+   "elo_que_falta": "∀ E : WeierstrassCurve ℚ, E.IsElliptic → ATK.BSDRefinada.FormulaRefinada E",
+   "classe_do_elo": "ABERTO",
+   "nota": "a fórmula refinada de BSD para toda curva elíptica sobre ℚ",
+   "composicao_lean": "atk-kernel/ATK/RotasOraculo.lean: ATK.RotasOraculo.rota_O7",
+   "estado_composicao": "AGUARDA_KERNEL",
+   "muda_estado": false
+  },
+  {
+   "id": "O8",
+   "estado_registro": "OPEN_MATH",
+   "alvo_lean": "ATK.Conditional.YangMills.ConstructiveYM4D",
+   "passos": [],
+   "elo_que_falta": "∀ (M : ATK.Conditional.YangMills.YMModel) (G : M.Group), M.CompactSimple G → ∃ μ, M.OSAxioms G μ ∧ ∃ m, 0 < m ∧ M.ClusterRate μ m",
+   "classe_do_elo": "EQUIVALENTE_AO_PROBLEMA",
+   "nota": "Yang–Mills 4D construtivo; depende antes do modelo genuíno de L5",
+   "composicao_lean": "nenhuma: o elo é o próprio enunciado mínimo (pesquisa/motor_goals/resultados/final.json)",
+   "estado_composicao": "SEM_COMPOSICAO",
+   "muda_estado": false
+  },
+  {
+   "id": "L3",
+   "estado_registro": "PARAMETER_UNRESOLVED",
+   "alvo_lean": "ATK.Conditional.Hodge.HodgeModel",
+   "passos": [],
+   "elo_que_falta": "Nonempty ATK.Conditional.Hodge.HodgeModel",
+   "classe_do_elo": "PARAMETRO",
+   "nota": "um HodgeModel genuíno (só há modelos vácuos em ModelFidelity)",
+   "composicao_lean": "nenhuma: o elo é o próprio enunciado mínimo (pesquisa/motor_goals/resultados/final.json)",
+   "estado_composicao": "SEM_COMPOSICAO",
+   "muda_estado": false
+  },
+  {
+   "id": "L4",
+   "estado_registro": "PROOF_REQUIRED",
+   "alvo_lean": "ATK.LigacaoBSD.modeloPosto",
+   "passos": [],
+   "elo_que_falta": "sem folha registrada",
+   "classe_do_elo": "ABERTO",
+   "nota": "fidelidade da parte do posto de modeloPosto; o motor não processou (tipo da obrigação não casa)",
+   "composicao_lean": "nenhuma: o elo é o próprio enunciado mínimo (pesquisa/motor_goals/resultados/final.json)",
+   "estado_composicao": "SEM_COMPOSICAO",
+   "muda_estado": false
+  },
+  {
+   "id": "L5",
+   "estado_registro": "PARAMETER_UNRESOLVED",
+   "alvo_lean": "ATK.Conditional.YangMills.YMModel",
+   "passos": [],
+   "elo_que_falta": "Nonempty ATK.Conditional.YangMills.YMModel",
+   "classe_do_elo": "PARAMETRO",
+   "nota": "um YMModel genuíno (só há modelos vácuos em ModelFidelity e F1YM)",
+   "composicao_lean": "nenhuma: o elo é o próprio enunciado mínimo (pesquisa/motor_goals/resultados/final.json)",
+   "estado_composicao": "SEM_COMPOSICAO",
+   "muda_estado": false
+  },
+  {
+   "id": "B10",
+   "estado_registro": "PROOF_REQUIRED",
+   "alvo_lean": "ATK.BohrLandau.CrescimentoN",
+   "passos": [],
+   "elo_que_falta": "Filter.Tendsto (fun T => ↑(ATK.BohrLandau.todos T).ncard / T) Filter.atTop Filter.atTop",
+   "classe_do_elo": "RESULTADO_PUBLICADO",
+   "nota": "N(T)/T → ∞ (Riemann–von Mangoldt) a formalizar",
+   "composicao_lean": "nenhuma: o elo é o próprio enunciado mínimo (pesquisa/motor_goals/resultados/final.json)",
+   "estado_composicao": "SEM_COMPOSICAO",
+   "muda_estado": false
+  },
+  {
+   "id": "Mod",
+   "estado_registro": "PROOF_REQUIRED",
+   "alvo_lean": "ATK.LigacaoBSD.Modularidade",
+   "passos": [
+    {
+     "teorema": "ATK.BSDRefinada.refinedOpen_iff",
+     "papel": "equivalência",
+     "arquivo": "atk-kernel/ATK/BSDRefinada.lean:311",
+     "enunciado": ": ATK.Conditional.BSD.RefinedOpen modeloCompleto ↔ ∀ E : WeierstrassCurve ℚ, E.IsElliptic → FormulaRefinada E",
+     "kernel": "COMPILADO"
+    },
+    {
+     "teorema": "ATK.BSDContinuationBound.modularidade_of_refined",
+     "papel": "produtor",
+     "arquivo": "atk-kernel/ATK/BSDContinuationBound.lean:28",
+     "enunciado": "(hO7 : ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto) : Modularidade",
+     "kernel": "COMPILADO"
+    }
+   ],
+   "elo_que_falta": "∀ E : WeierstrassCurve ℚ, E.IsElliptic → ATK.BSDRefinada.FormulaRefinada E",
+   "classe_do_elo": "ABERTO",
+   "nota": "o elo de O7; por outro caminho, o teorema de modularidade publicado (modularidade_iff_continuation)",
+   "composicao_lean": "atk-kernel/ATK/RotasOraculo.lean: ATK.RotasOraculo.rota_Mod",
+   "estado_composicao": "AGUARDA_KERNEL",
+   "muda_estado": false
+  }
+ ]
+}
