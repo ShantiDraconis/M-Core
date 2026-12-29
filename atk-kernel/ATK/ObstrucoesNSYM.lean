@@ -61,11 +61,22 @@ theorem envelope_bounds (M : NSModel.{u}) (d : M.Data) (T : ℝ) :
     0 ≤ enstrophyEnvelope M d T ∧ enstrophyEnvelope M d T ≤ ⊤ :=
   ⟨zero_le _, le_top⟩
 
+/-- Preserve the actual quantitative upper bound, not only finiteness. -/
+theorem envelope_exact_upper (M : NSModel.{u}) (d : M.Data) (T C : ℝ)
+    (h : ∀ t ∈ Set.Ico (0 : ℝ) T, M.enstrophy d t ≤ C) :
+    enstrophyEnvelope M d T ≤ ENNReal.ofReal C :=
+  iSup_le fun t => ENNReal.ofReal_le_ofReal (h t.val t.property)
+
+theorem envelope_exact_lower (M : NSModel.{u}) (d : M.Data) (T t : ℝ)
+    (ht : t ∈ Set.Ico (0 : ℝ) T) :
+    ENNReal.ofReal (M.enstrophy d t) ≤ enstrophyEnvelope M d T := by
+  unfold enstrophyEnvelope
+  exact le_iSup (fun s : Set.Ico (0 : ℝ) T => ENNReal.ofReal (M.enstrophy d s)) ⟨t, ht⟩
+
 theorem envelope_finite_of_bound (M : NSModel.{u}) (d : M.Data) (T C : ℝ)
     (h : ∀ t ∈ Set.Ico (0 : ℝ) T, M.enstrophy d t ≤ C) :
-    enstrophyEnvelope M d T < ⊤ := by
-  apply lt_of_le_of_lt _ ENNReal.ofReal_lt_top
-  exact iSup_le fun t => ENNReal.ofReal_le_ofReal (h t.val t.property)
+    enstrophyEnvelope M d T < ⊤ :=
+  lt_of_le_of_lt (envelope_exact_upper M d T C h) ENNReal.ofReal_lt_top
 
 theorem exact_gap_margin (delta : ℝ) (h : 0 < delta) :
     0 < ENNReal.ofReal delta ∧ ENNReal.ofReal delta < ⊤ :=
@@ -75,3 +86,6 @@ end ATK.Obstrucoes
 
 #print axioms ATK.Obstrucoes.envelope_finite_of_bound
 #print axioms ATK.Obstrucoes.exact_gap_margin
+
+#print axioms ATK.Obstrucoes.envelope_exact_upper
+#print axioms ATK.Obstrucoes.envelope_exact_lower
