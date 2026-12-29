@@ -308,3 +308,30 @@ theorem exactCompression_error_zero (n : ℕ) :
 end ATK.RiemannConcrete
 #print axioms ATK.RiemannConcrete.exactCompression_bounds
 #print axioms ATK.RiemannConcrete.exactCompression_error_zero
+
+
+namespace ATK.RiemannConcrete
+open ATK.Conditional.Riemann
+
+theorem exactCompression_step (n : ℕ) :
+    DN (n+1) = (1-exactCompression n)*DN n :=
+  (DN_exactError_zero_iff _ _).mp (exactCompression_error_zero n)
+
+theorem exactCompression_product (N : ℕ) :
+    DN N = DN 0 * ∏ n ∈ Finset.range N, (1-exactCompression n) := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    rw [exactCompression_step N, ih, Finset.prod_range_succ]
+    ring
+
+theorem exactCompression_budget (N : ℕ) :
+    DN N ≤ DN 0 / (1 + ∑ n ∈ Finset.range N, exactCompression n) := by
+  have h := DN_le_weighted_error_ratio exactCompression (DN_exactError exactCompression)
+    (fun n => (exactCompression_bounds n).1)
+    (DN_exactError_recurrence exactCompression) N
+  simpa only [exactCompression_error_zero, Finset.sum_const_zero, add_zero] using h
+
+end ATK.RiemannConcrete
+#print axioms ATK.RiemannConcrete.exactCompression_product
+#print axioms ATK.RiemannConcrete.exactCompression_budget
