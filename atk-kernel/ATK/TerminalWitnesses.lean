@@ -1,6 +1,7 @@
 import Mathlib.Basic.ENNReal.Basic
 import Mathlib.SetTheory.Cardinal.Finite
 import ATK.CadeiaCompleta
+import ATK.RiemannConcrete
 
 /-! Terminal witness interface. No existence claim is made. -/
 open scoped ENNReal
@@ -202,4 +203,38 @@ theorem structured_negative_hyperreal (n : ATK.OrientedZero.NegativeApproach) :
 #print axioms StructuredZero.traceHyperreal_infinitesimal
 #print axioms structured_positive_hyperreal
 #print axioms structured_negative_hyperreal
+end ATK.TerminalWitnesses
+
+namespace ATK.TerminalWitnesses
+open ATK.CadeiaCompleta
+
+/-- Replace the RH residual input with its concrete compression producer.
+    The remaining six inputs retain their original domain semantics. -/
+def IntegratedProducerBounds
+    (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop :=
+  ATK.RiemannConcrete.CompressionUnbounded ∧
+  ATK.OrientedZero.QualifiedZero .diofantine (ATK.Obstrucoes.witnessCount ATK.Obstrucoes.BealWitness) ∧
+  ATK.OrientedZero.QualifiedZero .energetic (ENat.card NSFailure) ∧
+  0 < ATK.Obstrucoes.pnpResidualCard ATK.ModeloPNP.modeloPNP ∧
+  ATK.OrientedZero.QualifiedZero .arithmeticRank
+    (ATK.Obstrucoes.witnessCount (ATK.Obstrucoes.BSDWitness ATK.BSDRefinada.modeloCompleto)) ∧
+  ATK.OrientedZero.QualifiedZero .algebraicCycle (ATK.Conditional.Hodge.hodgeDefect H) ∧
+  ATK.Conditional.YangMills.ClayYM Y
+
+/-- Direct global consumer with an explicit independently supplied RH transport.
+    The transport is not asserted by this interface. -/
+theorem terminalIntegrated
+    {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
+    (hE : ATK.PonteNS.EnstrofiaGlobal) (hC : ATK.ResiduoYM.OSConverse Y)
+    {c f pr e : Prop} (hc : c) (hf : f) (hp : pr) (he : e)
+    (p : Pontes H Y)
+    (transport : ATK.RiemannConcrete.CompressionUnbounded →
+      ATK.OrientedZero.QualifiedZero .cardinal (ENat.card ATK.ForaDaLinha.ZeroFora))
+    (w : IntegratedProducerBounds H Y) :
+    Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
+  terminalExact hE hC hc hf hp he p ⟨transport w.1, w.2⟩
+
+#print axioms terminalIntegrated
 end ATK.TerminalWitnesses
