@@ -1,6 +1,7 @@
 import Mathlib
 
 namespace ATK.LURNI
+open Filter Topology
 
 structure ExactTail where
   principal : ℝ
@@ -80,5 +81,33 @@ theorem exactNull_iff_compensation {I X : Type*} [AddGroup X]
     rw [h i, add_neg_cancel]
 
 #print axioms exactNull_iff_compensation
+
+/-- A nonzero normalized limit forces both original operands to be
+eventually nonzero. This uses the topology and totalized real division,
+not a replacement of any structured zero by a small scalar. -/
+theorem normalized_eventually_nonzero {A : Type*} {F : Filter A}
+    (r s : A → ℝ) (v c : ℝ) (hc : c ≠ 0)
+    (h : Filter.Tendsto (fun x => (r x - v) / s x) F (nhds c)) :
+    (∀ᶠ x in F, s x ≠ 0) ∧ (∀ᶠ x in F, r x - v ≠ 0) := by
+  have hn : ∀ᶠ x in F, (r x - v) / s x ≠ 0 := h.eventually_ne hc
+  constructor
+  · filter_upwards [hn] with x hx
+    intro hs
+    exact hx (by simp [hs])
+  · filter_upwards [hn] with x hx
+    intro hr
+    exact hx (by simp [hr])
+
+/-- Apply the same deduction to the original indexed integral state.
+Components, tails, orientations, scales and history stay in the state. -/
+theorem integral_normalized_eventually_nonzero {A I : Type*} {F : Filter A}
+    (r : A → IntegralState I ℝ) (i : I) (v c : ℝ) (hc : c ≠ 0)
+    (h : Filter.Tendsto (fun x => ((r x).projection i - v) / (r x).scales i) F (nhds c)) :
+    (∀ᶠ x in F, (r x).scales i ≠ 0) ∧ (∀ᶠ x in F, (r x).projection i - v ≠ 0) :=
+  normalized_eventually_nonzero (fun x => (r x).projection i)
+    (fun x => (r x).scales i) v c hc h
+
+#print axioms normalized_eventually_nonzero
+#print axioms integral_normalized_eventually_nonzero
 
 end ATK.LURNI
