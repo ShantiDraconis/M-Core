@@ -130,3 +130,110 @@ end ATK.ClosedMathReal
 #print axioms ATK.ClosedMathReal.lacuna_pnp_iff
 #print axioms ATK.ClosedMathReal.tres_lacunas_iff
 #print axioms ATK.ClosedMathReal.sem_lacunas_se_refutado
+
+namespace ATK.ClosedMathReal
+open ATK.Termos
+
+inductive ExactObligation where
+  | rh
+  | beal
+  | nsB3
+  | nsO3
+  | pnp
+  | modularidade
+  | mordellWeil
+  | bsdB6
+  | bsdO6
+  | bsdO7
+  | hodgeB5
+  | hodgeO5
+  | ymB7
+  | ymO8
+
+def exactStatement (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : ExactObligation → Prop
+  | .rh => RH.produtor
+  | .beal => Beal.produtor
+  | .nsB3 => NS.ponteB3 ATK.LigacaoNS.modeloNS
+  | .nsO3 => NS.produtorO3 ATK.LigacaoNS.modeloNS
+  | .pnp => PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT
+  | .modularidade => ATK.LigacaoBSD.Modularidade
+  | .mordellWeil => ATK.LigacaoBSD.MordellWeil
+  | .bsdB6 => BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
+  | .bsdO6 => BSD.produtorO6 ATK.BSDRefinada.modeloCompleto
+  | .bsdO7 => BSD.produtorO7 ATK.BSDRefinada.modeloCompleto
+  | .hodgeB5 => Hodge.ponteB5 H
+  | .hodgeO5 => Hodge.produtorO5 H
+  | .ymB7 => YM.ponteB7 Y
+  | .ymO8 => YM.produtorO8 Y
+
+noncomputable def exactGap (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) (i : ExactObligation) : ℝ≥0∞ := by
+  classical
+  exact if exactStatement H Y i then 0 else ⊤
+
+theorem exactGap_bounds (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) (i : ExactObligation) :
+    0 ≤ exactGap H Y i ∧ exactGap H Y i ≤ ⊤ :=
+  ⟨zero_le _, le_top⟩
+
+theorem exactGap_zero (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) (i : ExactObligation) :
+    exactGap H Y i = 0 ↔ exactStatement H Y i := by
+  classical
+  by_cases h : exactStatement H Y i <;> simp [exactGap, h]
+
+theorem exactGap_top (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) (i : ExactObligation) :
+    exactGap H Y i = ⊤ ↔ ¬ exactStatement H Y i := by
+  classical
+  by_cases h : exactStatement H Y i <;> simp [exactGap, h]
+
+theorem lacunas_iff_exact_zero (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) :
+    Lacunas H Y ↔ ∀ i, exactGap H Y i = 0 := by
+  constructor
+  · intro L i
+    apply (exactGap_zero H Y i).mpr
+    cases i
+    · exact L.rh
+    · exact L.beal
+    · exact L.nsB3
+    · exact L.nsO3
+    · exact L.pnp
+    · exact L.modularidade
+    · exact L.mordellWeil
+    · exact L.bsdB6
+    · exact L.bsdO6
+    · exact L.bsdO7
+    · exact L.hodgeB5
+    · exact L.hodgeO5
+    · exact L.ymB7
+    · exact L.ymO8
+  · intro h
+    exact {
+      rh := (exactGap_zero H Y .rh).mp (h .rh)
+      beal := (exactGap_zero H Y .beal).mp (h .beal)
+      nsB3 := (exactGap_zero H Y .nsB3).mp (h .nsB3)
+      nsO3 := (exactGap_zero H Y .nsO3).mp (h .nsO3)
+      pnp := (exactGap_zero H Y .pnp).mp (h .pnp)
+      modularidade := (exactGap_zero H Y .modularidade).mp (h .modularidade)
+      mordellWeil := (exactGap_zero H Y .mordellWeil).mp (h .mordellWeil)
+      bsdB6 := (exactGap_zero H Y .bsdB6).mp (h .bsdB6)
+      bsdO6 := (exactGap_zero H Y .bsdO6).mp (h .bsdO6)
+      bsdO7 := (exactGap_zero H Y .bsdO7).mp (h .bsdO7)
+      hodgeB5 := (exactGap_zero H Y .hodgeB5).mp (h .hodgeB5)
+      hodgeO5 := (exactGap_zero H Y .hodgeO5).mp (h .hodgeO5)
+      ymB7 := (exactGap_zero H Y .ymB7).mp (h .ymB7)
+      ymO8 := (exactGap_zero H Y .ymO8).mp (h .ymO8)
+    }
+
+theorem closedMath_exact (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0})
+    (h : ∀ i, exactGap H Y i = 0) : ClosedMathRealAlvo H Y :=
+  closedMath_real ((lacunas_iff_exact_zero H Y).mpr h)
+
+end ATK.ClosedMathReal
+
+#print axioms ATK.ClosedMathReal.lacunas_iff_exact_zero
+#print axioms ATK.ClosedMathReal.closedMath_exact
