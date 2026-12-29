@@ -273,7 +273,6 @@ theorem DN_exact_budget_identity (a : ℕ → ℝ) (N : ℕ) :
   | succ N ih =>
     rw [Finset.sum_range_succ, Finset.sum_range_succ]
     have h := DN_exactError_identity a N
-    push_cast at *
     linarith only [ih, h]
 
 theorem DN_exact_budget_upper (a : ℕ → ℝ) (ha : ∀ n, 0 ≤ a n) (N : ℕ) :
@@ -301,6 +300,34 @@ theorem DN_exact_budget_floor (a : ℕ → ℝ) (ha : ∀ n, 0 ≤ a n)
 #print axioms DN_exact_budget_identity
 #print axioms DN_exact_budget_upper
 #print axioms DN_exact_budget_floor
+
+
+/-- Normalized exact budget, defined even when DN reaches an exact zero. -/
+noncomputable def DN_normalizedBudget (a : ℕ → ℝ) (N : ℕ) : ℝ :=
+  (DN 0 + ∑ n ∈ Finset.range N, DN_exactError a n) /
+    (1 + ∑ n ∈ Finset.range N, a n)
+
+theorem DN_normalizedBudget_bounds (a : ℕ → ℝ)
+    (ha : ∀ n, 0 ≤ a n) (N : ℕ) :
+    DN N ≤ DN_normalizedBudget a N ∧ DN_normalizedBudget a N ≤ DN 0 := by
+  have hp : 0 < 1 + ∑ n ∈ Finset.range N, a n := by
+    have h := Finset.sum_nonneg (s := Finset.range N) (fun n _ => ha n)
+    linarith
+  unfold DN_normalizedBudget
+  constructor
+  · exact (le_div_iff₀ hp).2
+      (DN_weighted_error_budget a (DN_exactError a) ha
+        (DN_exactError_recurrence a) N)
+  · exact (div_le_iff₀ hp).2 (DN_exact_budget_upper a ha N)
+
+theorem DN_zero_weights_exact (N : ℕ) :
+    DN_normalizedBudget (fun _ => 0) N = DN N := by
+  unfold DN_normalizedBudget
+  rw [DN_exact_budget_identity]
+  simp
+
+#print axioms DN_normalizedBudget_bounds
+#print axioms DN_zero_weights_exact
 
 end ATK.RiemannConcrete
 
