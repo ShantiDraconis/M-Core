@@ -1,4 +1,5 @@
 import ATK.IndeterminacyStates
+import ATK.OrientedZero
 
 /-!
 # ATK — Propriedades provadas da família concreta de Báez-Duarte (rumo à obrigação O1)
@@ -120,6 +121,146 @@ theorem DN_iInf_zero_of_unbounded_relative_loss
   linarith [DN_nonneg N]
 
 #print axioms DN_iInf_zero_of_unbounded_relative_loss
+
+
+/-- Finite error-budget bound for the actual antitone Baez-Duarte defect.
+    No division by DN, no positivity assumption on DN, and no summability
+    assumption on e. The denominator one plus cumulative compression
+    remains strictly positive even at an exact zero of the defect. -/
+theorem DN_weighted_error_budget (a e : ℕ → ℝ)
+    (ha : ∀ n, 0 ≤ a n)
+    (hr : ∀ n, DN (n+1) ≤ (1-a n) * DN n + e n)
+    (N : ℕ) :
+    DN N * (1 + ∑ n ∈ Finset.range N, a n) ≤
+      DN 0 + ∑ n ∈ Finset.range N, e n := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    have hm : DN (N+1) ≤ DN N := DN_antitone (Nat.le_succ N)
+    have hA : 0 ≤ ∑ n ∈ Finset.range N, a n :=
+      Finset.sum_nonneg fun n _ => ha n
+    have hmul := mul_le_mul_of_nonneg_right hm (show 0 ≤ ∑ n ∈ Finset.range N, a n from hA)
+    have hstep := hr N
+    have hnew := mul_le_mul_of_nonneg_right hm (ha N)
+    rw [Finset.sum_range_succ, Finset.sum_range_succ]
+    nlinarith only [ih, hmul, hstep, hnew]
+
+/-- An exact rational/real upper bound, including a finite exact-zero case. -/
+theorem DN_le_weighted_error_ratio (a e : ℕ → ℝ)
+    (ha : ∀ n, 0 ≤ a n)
+    (hr : ∀ n, DN (n+1) ≤ (1-a n) * DN n + e n)
+    (N : ℕ) :
+    DN N ≤ (DN 0 + ∑ n ∈ Finset.range N, e n) /
+      (1 + ∑ n ∈ Finset.range N, a n) := by
+  have hA : 0 ≤ ∑ n ∈ Finset.range N, a n :=
+    Finset.sum_nonneg fun n _ => ha n
+  exact (le_div_iff₀ (by linarith : 0 < 1 + ∑ n ∈ Finset.range N, a n)).2
+    (DN_weighted_error_budget a e ha hr N)
+
+/-- The error need not be summable: a sequence of certified finite
+    budgets arbitrarily small relative to cumulative compression suffices. -/
+theorem DN_iInf_zero_of_weighted_error_budget (a e : ℕ → ℝ)
+    (ha : ∀ n, 0 ≤ a n)
+    (hr : ∀ n, DN (n+1) ≤ (1-a n) * DN n + e n)
+    (hbudget : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ,
+      DN 0 + ∑ n ∈ Finset.range N, e n <
+        ε * (1 + ∑ n ∈ Finset.range N, a n)) :
+    (⨅ N, DN N) = 0 := by
+  have hb : BddBelow (Set.range DN) := ⟨0, by
+    rintro _ ⟨n, rfl⟩
+    exact DN_nonneg n⟩
+  have hnon : 0 ≤ ⨅ N, DN N := le_ciInf DN_nonneg
+  by_contra hn
+  have hp : 0 < ⨅ N, DN N := lt_of_le_of_ne hnon (Ne.symm hn)
+  obtain ⟨N,hN⟩ := hbudget _ hp
+  have hA : 0 ≤ ∑ n ∈ Finset.range N, a n :=
+    Finset.sum_nonneg fun n _ => ha n
+  have hl : (⨅ N, DN N) ≤ DN N := ciInf_le hb N
+  have hm := mul_le_mul_of_nonneg_right hl
+    (show 0 ≤ 1 + ∑ n ∈ Finset.range N, a n by linarith)
+  have hu := DN_weighted_error_budget a e ha hr N
+  exact (not_lt_of_ge (hm.trans hu)) hN
+
+#print axioms DN_weighted_error_budget
+#print axioms DN_le_weighted_error_ratio
+#print axioms DN_iInf_zero_of_weighted_error_budget
+
+
+
+/-- Exact signed discrepancy: no truncation, absolute value or artificial zero.
+    Negative values mean excess compression, positive values a deficit. -/
+noncomputable def DN_exactError (a : ℕ → ℝ) (n : ℕ) : ℝ :=
+    DN (n+1) - (1-a n) * DN n
+
+theorem DN_exactError_identity (a : ℕ → ℝ) (n : ℕ) :
+    DN (n+1) = (1-a n)*DN n + DN_exactError a n := by
+  unfold DN_exactError
+  ring
+
+theorem DN_exactError_recurrence (a : ℕ → ℝ) (n : ℕ) :
+    DN (n+1) ≤ (1-a n)*DN n + DN_exactError a n :=
+  le_of_eq (DN_exactError_identity a n)
+
+theorem DN_exactError_minimal (a : ℕ → ℝ) (n : ℕ) (e : ℝ)
+    (hr : DN (n+1) ≤ (1-a n)*DN n + e) :
+    DN_exactError a n ≤ e := by
+  unfold DN_exactError
+  linarith
+
+theorem DN_exactError_le (a : ℕ → ℝ) (n : ℕ) :
+    DN_exactError a n ≤ a n * DN n := by
+  unfold DN_exactError
+  have hm : DN (n+1) ≤ DN n := DN_antitone (Nat.le_succ n)
+  linarith
+
+theorem DN_exactError_zero_iff (a : ℕ → ℝ) (n : ℕ) :
+    DN_exactError a n = 0 ↔ DN (n+1) = (1-a n)*DN n :=
+  sub_eq_zero
+
+/-- The three signed outcomes preserve the actual value. The middle case
+    carries the residual-origin exact zero and its equality proof. -/
+inductive DNErrorClass (a : ℕ → ℝ) (n : ℕ) where
+  | surplus : DN_exactError a n < 0 → DNErrorClass a n
+  | balanced : (z : ATK.OrientedZero.TaggedZero) →
+      z.value = DN_exactError a n → DNErrorClass a n
+  | deficit : 0 < DN_exactError a n → DNErrorClass a n
+
+noncomputable def DN_errorClass (a : ℕ → ℝ) (n : ℕ) : DNErrorClass a n := by
+  classical
+  exact if hp : 0 < DN_exactError a n then .deficit hp
+    else if hn : DN_exactError a n < 0 then .surplus hn
+    else .balanced ⟨.residual, DN_exactError a n,
+      le_antisymm (le_of_not_gt hp) (le_of_not_gt hn)⟩ rfl
+
+/-- A real zero of DN itself persists, not merely a classified rate error. -/
+theorem DN_exact_zero_persists {m n : ℕ}
+    (hm : DN m = 0) (hmn : m ≤ n) : DN n = 0 := by
+  apply le_antisymm _ (DN_nonneg n)
+  rw [← hm]
+  exact DN_antitone hmn
+
+noncomputable def DN_tagged_residual_zero (n : ℕ) (h : DN n = 0) :
+    ATK.OrientedZero.TaggedZero :=
+  ⟨.residual, DN n, h⟩
+
+theorem DN_iInf_zero_of_exact_error_budget (a : ℕ → ℝ)
+    (ha : ∀ n, 0 ≤ a n)
+    (hbudget : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ,
+      DN 0 + ∑ n ∈ Finset.range N, DN_exactError a n <
+        ε * (1 + ∑ n ∈ Finset.range N, a n)) :
+    (⨅ N, DN N) = 0 :=
+  DN_iInf_zero_of_weighted_error_budget a (DN_exactError a) ha
+    (DN_exactError_recurrence a) hbudget
+
+#print axioms DN_exactError_identity
+#print axioms DN_exactError_recurrence
+#print axioms DN_exactError_minimal
+#print axioms DN_exactError_le
+#print axioms DN_exactError_zero_iff
+#print axioms DN_errorClass
+#print axioms DN_exact_zero_persists
+#print axioms DN_tagged_residual_zero
+#print axioms DN_iInf_zero_of_exact_error_budget
 
 end ATK.RiemannConcrete
 
