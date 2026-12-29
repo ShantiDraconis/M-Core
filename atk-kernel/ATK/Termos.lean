@@ -523,3 +523,42 @@ theorem raiz_de_termos_exact (M : ATK.ClosedMath.Models)
 end ATK.Termos
 
 #print axioms ATK.Termos.raiz_de_termos_exact
+
+namespace ATK.Termos
+
+def exactRefutationStatement (M : ATK.ClosedMath.Models) (i : Fin 7) : Prop :=
+  match i.val with
+  | 0 => RH.refutacao
+  | 1 => Beal.refutacao
+  | 2 => NS.refutacao M.ns
+  | 3 => PNP.refutacao M.cx
+  | 4 => Hodge.refutacao M.hodge
+  | 5 => BSD.refutacao M.bsd
+  | _ => YM.refutacao M.ym
+
+noncomputable def exactRefutationResidual (M : ATK.ClosedMath.Models) (i : Fin 7) : ℝ≥0∞ := by
+  classical
+  exact if exactRefutationStatement M i then 0 else ⊤
+
+theorem exactRefutationResidual_zero (M : ATK.ClosedMath.Models) (i : Fin 7) :
+    exactRefutationResidual M i = 0 ↔ exactRefutationStatement M i := by
+  classical
+  by_cases h : exactRefutationStatement M i <;> simp [exactRefutationResidual, h]
+
+theorem exactRefutationResidual_top (M : ATK.ClosedMath.Models) (i : Fin 7) :
+    exactRefutationResidual M i = ⊤ ↔ ¬ exactRefutationStatement M i := by
+  classical
+  by_cases h : exactRefutationStatement M i <;> simp [exactRefutationResidual, h]
+
+/-- Domain inhabitants remain actual typed objects, not scalar substitutes. -/
+structure ExactDomains where
+  cx : Ligacoes.L2
+  sat : Ligacoes.L2SAT cx
+  hodge : Ligacoes.L3
+  bsd : Ligacoes.L4
+  ym : Ligacoes.L5
+
+end ATK.Termos
+
+#print axioms ATK.Termos.exactRefutationResidual_zero
+#print axioms ATK.Termos.exactRefutationResidual_top
