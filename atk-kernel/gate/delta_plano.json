@@ -1,0 +1,5171 @@
+{
+ "schema": "mcore.gate.v1/plano",
+ "pin": "173721de6684db52d803940acadac67a277e5d7afad862e1e05565187a6658bd",
+ "regra": "um módulo só é recompilado se o par (sha256, fecho_sha256) nunca foi julgado pelo kernel",
+ "fontes": [
+  "gate/delta_modules.txt",
+  "gate/delta_fora_desta_rodada.txt",
+  "gate/delta_lotes.json",
+  "registro/KERNEL_DELTA.json",
+  "atk-kernel/audits/provenance.json"
+ ],
+ "resumo": {
+  "total": 343,
+  "por_estado": {
+   "PENDENTE": 154,
+   "FORA_DA_RODADA": 189
+  },
+  "por_motivo": {
+   "FECHO_MUDOU": 179,
+   "FONTE_MUDOU": 34,
+   "NUNCA_COMPILADO": 130
+  }
+ },
+ "modulos": [
+  {
+   "modulo": "ATK.ASWReciproca",
+   "arquivo": "atk-kernel/ATK/ASWReciproca.lean",
+   "sha256": "587b2b9e262aa330a60b8dee12bf77acdd75abaedb99acade9916d92779e6709",
+   "fecho_sha256": "34769a4bc5dcb6f551aeb09fae813b2095216028ce11888ad97c29d91ec875f3",
+   "motivo": "FECHO_MUDOU",
+   "lote": 3,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ClosedMathCompleto",
+   "arquivo": "atk-kernel/ATK/ClosedMathCompleto.lean",
+   "sha256": "d64bc49aeac957c733cd117d51bcfbfaa088ebf0330638627526bdae3d59597f",
+   "fecho_sha256": "8a292b612541443b8750ec18313503c7bdc3b631021fb04eb14c8e055ab6f474",
+   "motivo": "FONTE_MUDOU",
+   "lote": 1,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ClosedMathGeometrias",
+   "arquivo": "atk-kernel/ATK/ClosedMathGeometrias.lean",
+   "sha256": "2a6894a1f7401183db62142a56362f4aa16e63fa8061fd924892f5c1a6c4b78a",
+   "fecho_sha256": "5548b444804c330c599f0db43da3f3ebb6c1d01c3279a516b3d33f96f67e9493",
+   "motivo": "FONTE_MUDOU",
+   "lote": 2,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ClosedMathToro",
+   "arquivo": "atk-kernel/ATK/ClosedMathToro.lean",
+   "sha256": "73228b4ea9d3c5c075478ec14307968a0cf7c55ef59d7aff3eb833dc1a4e0c20",
+   "fecho_sha256": "b1b26bd229d73972fcfa22e1be81eb00231664c1fbaea565293f7ff449901687",
+   "motivo": "FECHO_MUDOU",
+   "lote": 1,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D3Exact.ChordAnalytic",
+   "arquivo": "atk-kernel/ATK/D3Exact/ChordAnalytic.lean",
+   "sha256": "fed30e09c1524d1f4249007c022df9123ac2220fa994b5292a9133083e4fc95d",
+   "fecho_sha256": "9f3fe77fea31ec48bf5649ab9dfc416058c29552875089250bd697b6f594bbe7",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 1,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D3Exact.ConcreteCells",
+   "arquivo": "atk-kernel/ATK/D3Exact/ConcreteCells.lean",
+   "sha256": "2e49be37c36be89c7599f04604ddc779e6ab732f189e82cc442d50b400c55a34",
+   "fecho_sha256": "57bcec9367e27cf4c947a4158466daf17a68bb45fe4ba50611af1462b84721c4",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 2,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D3Exact.DirectArithmetic",
+   "arquivo": "atk-kernel/ATK/D3Exact/DirectArithmetic.lean",
+   "sha256": "3b7c9644d21acddc065d05792a2e3226a9757a1ac87626ce9498e261e2a7c83c",
+   "fecho_sha256": "5861d62d96f0e14c60f1110455535c850c1c7d25d47f5dff70faccd9087ddf63",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 1,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D3Exact.FinalCertificate",
+   "arquivo": "atk-kernel/ATK/D3Exact/FinalCertificate.lean",
+   "sha256": "86d935471e17feb63464699d76f1f7ee1746092129cbeaf8582426a8f214788b",
+   "fecho_sha256": "94a2e5ceb5d87745a521c90d6c53d2ac410bd9750f9387ef615b59671391ffd8",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 2,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D3Exact.FullBound",
+   "arquivo": "atk-kernel/ATK/D3Exact/FullBound.lean",
+   "sha256": "1785908ad5351efc80f2467a48879e8ff7fc238b5e05909d953674dc0e065627",
+   "fecho_sha256": "a917938afb30ad83c243a8b33163bdc17082c3388d88473a9760a17b77ff0e4e",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 2,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D3Exact.Periodic",
+   "arquivo": "atk-kernel/ATK/D3Exact/Periodic.lean",
+   "sha256": "9d47fdcd307c253172b584d88dddfe98d5124c6784fc88da4eaa9dde131743da",
+   "fecho_sha256": "f0e9cb7184aac08495488823051a6a9ff151011d5a92689361b106d70798d826",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 2,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D3Exact.TailBound",
+   "arquivo": "atk-kernel/ATK/D3Exact/TailBound.lean",
+   "sha256": "606d88606bd377e63f9cf2b0f2380e0b8f5718ded14a564f88d3182b8de78cce",
+   "fecho_sha256": "5670a8dde62b927d9948a552b129c074d6c58b4c0b05f073ae881aad1f3d74b9",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 2,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.DBNFechado",
+   "arquivo": "atk-kernel/ATK/DBNFechado.lean",
+   "sha256": "874c008f6e535724a0432419717524333d3fed2ad2a6630ae8e01be444060855",
+   "fecho_sha256": "2fa27b55a80909574bfe626cd7a856c71a6e71ddffbca30965f1bfe6ad86d913",
+   "motivo": "FECHO_MUDOU",
+   "lote": 5,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.DInfinitoNecessidade",
+   "arquivo": "atk-kernel/ATK/DInfinitoNecessidade.lean",
+   "sha256": "62cdae5b786335427c5b0f0ca53e88641c6cd47a099248288e4c89e3fec7f598",
+   "fecho_sha256": "3dc60557f6dc39506c017a8e2063f73626cad9cf46433be08e3f50df546a4838",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 9,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.DeBruijnNewman",
+   "arquivo": "atk-kernel/ATK/DeBruijnNewman.lean",
+   "sha256": "6f28887fad9247adff8471771712e5b8fe0520bbe008df2bfc1dbd0e2eea7c28",
+   "fecho_sha256": "69af662070537d7923dcccf2f5217d434ea05b06d38b825a619307c278958e2d",
+   "motivo": "FECHO_MUDOU",
+   "lote": 4,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.DeltaCertificado",
+   "arquivo": "atk-kernel/ATK/DeltaCertificado.lean",
+   "sha256": "5002dda862e7aa6cd83646d90f612f0adc56b02105a396ae9cd527c979a31233",
+   "fecho_sha256": "0b9bbe94574d134874768eb1e893efa8679925517fb45b2136ab29f839a490ba",
+   "motivo": "FECHO_MUDOU",
+   "lote": 2,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.DescargaCondicionais",
+   "arquivo": "atk-kernel/ATK/DescargaCondicionais.lean",
+   "sha256": "791c3d6ad202f9c3f6ebdc67297f0217ecb51d78e5690aae4d34ba07eda94804",
+   "fecho_sha256": "4e9a2df71fb2e28c2f3fd77fbf820f32f8e4806eca7cba854b5c282271156c03",
+   "motivo": "FECHO_MUDOU",
+   "lote": 13,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.DiscreteLoss",
+   "arquivo": "atk-kernel/ATK/DiscreteLoss.lean",
+   "sha256": "3dbf17f526c6eebfc1582d9df5ab3efbc06b3a8867453f4567d118e15d03cf92",
+   "fecho_sha256": "2ec7ea9a7cab9dbbd008823a1ee7dce6d11b0f3d54cc33979c6835104b138dbb",
+   "motivo": "FONTE_MUDOU",
+   "lote": 1,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.EdreiInteira",
+   "arquivo": "atk-kernel/ATK/EdreiInteira.lean",
+   "sha256": "63a8e48dc6100259480deeaf7c7976db0857cfe540d4a153565a0d0f22f0e47f",
+   "fecho_sha256": "7c70d1fbfe9d394f449c92b2151f4f8fb2279500a3c31210292607727d36655b",
+   "motivo": "FONTE_MUDOU",
+   "lote": 3,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ErrosAnaliticos",
+   "arquivo": "atk-kernel/ATK/ErrosAnaliticos.lean",
+   "sha256": "f2f0a9dff77749402a921b76e9cbc75297ed35225ffa542eb869870e909818a4",
+   "fecho_sha256": "5055ba758716523fa00750f9e0ffb6dea85190618919186551fc1908917f5e34",
+   "motivo": "FECHO_MUDOU",
+   "lote": 3,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.EspectroToro",
+   "arquivo": "atk-kernel/ATK/EspectroToro.lean",
+   "sha256": "f97fa731a73d1def4da4d6aac690c727c7298d687b64d516636cf0d9d2f8335b",
+   "fecho_sha256": "1df3852f110d2c13aecae46821c5a8796098840603d55c62d5550a1590e05cab",
+   "motivo": "FECHO_MUDOU",
+   "lote": 2,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.FronteiraDN",
+   "arquivo": "atk-kernel/ATK/FronteiraDN.lean",
+   "sha256": "1cecd129c0d3cd73732b27f31238dd1d5f0f637e7cb745710cd1ca110e6c304b",
+   "fecho_sha256": "0ccd42d66f025d4bdd9a7c6153e0afe32472b136822725c5cd7b7494d139cf79",
+   "motivo": "FECHO_MUDOU",
+   "lote": 13,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.GeometriaExtra",
+   "arquivo": "atk-kernel/ATK/GeometriaExtra.lean",
+   "sha256": "394a479a03442ef93f2dd4a7123428bc57817c41498931041deaeed1a6da1c9b",
+   "fecho_sha256": "e74758b28a6e59139690a84672f8bb050c86a4d580c1ae856acb05ce8c70fc96",
+   "motivo": "FECHO_MUDOU",
+   "lote": 3,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.HadamardGenero0",
+   "arquivo": "atk-kernel/ATK/HadamardGenero0.lean",
+   "sha256": "cd601c474e01c6593656dff1feb171f6f80e5eb0628c8a7520d9dc259de95604",
+   "fecho_sha256": "8ba52e9595bcd8a11730ad9de8035cda2d0837f24db65bcf89447c37ba63e23c",
+   "motivo": "FONTE_MUDOU",
+   "lote": 4,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.Hexagrama",
+   "arquivo": "atk-kernel/ATK/Hexagrama.lean",
+   "sha256": "d8bcbdae13aaffe64fc491d8992b4a08a62f75bb437646c879296d4863099248",
+   "fecho_sha256": "6a4a1f67273dd28bcb27ec45007c6e56d1a62b8d9dc0abc05249d3d18a002f26",
+   "motivo": "FECHO_MUDOU",
+   "lote": 2,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.HurwitzJensen",
+   "arquivo": "atk-kernel/ATK/HurwitzJensen.lean",
+   "sha256": "f7eaa6124546ad0b306d8a7779bab1a195c86aee3f2418e113378614818a67bd",
+   "fecho_sha256": "ab52338256407f00e3d4187d119b9e6d6de8de492d4a998a4f6bfcbac011a5e5",
+   "motivo": "FECHO_MUDOU",
+   "lote": 4,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.Incondicionais",
+   "arquivo": "atk-kernel/ATK/Incondicionais.lean",
+   "sha256": "2ec83cc891fa3aaf5602cbedee9f07d7cec6bccd2d40d04fc154561fe76fd57a",
+   "fecho_sha256": "247e43b9f08ec21e339bb899db3f826525528d024c8ba20a3ed617665693150e",
+   "motivo": "FECHO_MUDOU",
+   "lote": 9,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.InteiraAnalitica",
+   "arquivo": "atk-kernel/ATK/InteiraAnalitica.lean",
+   "sha256": "8c1b859377dfabb22e8256289ff4d8951b92e73c805d044300989aea0911f941",
+   "fecho_sha256": "a68ef0c7425074bdc86c011052332608255d72319187fb08e406fcf9e3ce8ac5",
+   "motivo": "FECHO_MUDOU",
+   "lote": 3,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.JanelasOrdemK",
+   "arquivo": "atk-kernel/ATK/JanelasOrdemK.lean",
+   "sha256": "a8be99a1c4f31c0364b4eb7a8631f58da50c9bdfe940da2829e8920673843c3b",
+   "fecho_sha256": "563eb0d691ff9cb2c9a5cd3a3845bac8e05a4b456e44c014f7c2e793df43901f",
+   "motivo": "FECHO_MUDOU",
+   "lote": 4,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.JensenPolya",
+   "arquivo": "atk-kernel/ATK/JensenPolya.lean",
+   "sha256": "2d48692f7f2e556e69519a3a2a35ac6a2c682a62aa7d95ae8566b93347f854fb",
+   "fecho_sha256": "c3b6226a452287b6e8a4ca2a3038e27a80b2f560b492b9d62751f630613d456f",
+   "motivo": "FECHO_MUDOU",
+   "lote": 4,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.JensenTuran",
+   "arquivo": "atk-kernel/ATK/JensenTuran.lean",
+   "sha256": "54143c1c06ee5b25b8a78df19b33d267162a1706aec1f610fa632520c0d5ec7c",
+   "fecho_sha256": "716802e30c081151e005ea3b7dbd926b4ead3408836eda901f0ec9a79c201072",
+   "motivo": "FECHO_MUDOU",
+   "lote": 3,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.LiCriterio",
+   "arquivo": "atk-kernel/ATK/LiCriterio.lean",
+   "sha256": "069ca0b73aeccf78bce298b3cb6d72cdaa497001198ae967eb40edf45b6ac719",
+   "fecho_sha256": "1206fbe9c964c3728d86cb40de1c70dd77f4fed2bb0fd1eccb2b6aa5927e6073",
+   "motivo": "FECHO_MUDOU",
+   "lote": 3,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.LiTruncadoPonte",
+   "arquivo": "atk-kernel/ATK/LiTruncadoPonte.lean",
+   "sha256": "0925fb8038dbfc2726f1e17914c4e992be4b568737cdc627581c634fa02d331d",
+   "fecho_sha256": "aacfbda58264c1a4f7281a6c0ca76a7b6d4d0bfe276c1f1bb8bdce20e4838857",
+   "motivo": "FECHO_MUDOU",
+   "lote": 10,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.LigacaoBSDTestesMW",
+   "arquivo": "atk-kernel/ATK/LigacaoBSDTestesMW.lean",
+   "sha256": "96ab1e00ef527bd23a78747edbd08a9458f483d78f2b8d45293b7afc82cd4eca",
+   "fecho_sha256": "caf3f95c203e746aa28f61c41d818faf2bc2fa2d801be57cf27d7fc4c9a9f418",
+   "motivo": "FONTE_MUDOU",
+   "lote": 1,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "FALHOU",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.LogarithmicLoss",
+   "arquivo": "atk-kernel/ATK/LogarithmicLoss.lean",
+   "sha256": "4dabb2fa5de772cc438b31ffafd52a180472b2517a7fc44f7a968771e032dd90",
+   "fecho_sha256": "f4730cf9511807569ca654f5ef45bc471143cd7c8e763c4680d34bf142934bb2",
+   "motivo": "FONTE_MUDOU",
+   "lote": 1,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "aa74909982e5d273e800b77254d035348ae3950e",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.MapaLacunas",
+   "arquivo": "atk-kernel/ATK/MapaLacunas.lean",
+   "sha256": "61e38bd3f31fa46e76073401fb403aaeec1de410ff223f4c0783b52461f9f90b",
+   "fecho_sha256": "f2024cfab1f9a652232aa5985a808fc0f476f842b6ae31285ff16edf12af7e58",
+   "motivo": "FECHO_MUDOU",
+   "lote": 4,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ObligationChains",
+   "arquivo": "atk-kernel/ATK/ObligationChains.lean",
+   "sha256": "7bbe8a8a47488b98fa320a17567d1aa7edeab12ba7107d688c888236e9a052d9",
+   "fecho_sha256": "e99867612552a47283b599bdd233918d63bacbe34f2a6c2cb87e006e697e3dff",
+   "motivo": "FECHO_MUDOU",
+   "lote": 4,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ProdutorO1",
+   "arquivo": "atk-kernel/ATK/ProdutorO1.lean",
+   "sha256": "6aea99ef8d12bee23e8cc38880622563e5c829f81d18d51db45951ff12f0d720",
+   "fecho_sha256": "37f540c1ffc83dffcebd9917a38809f462de794ce253b14ec6cafdcb7176ec79",
+   "motivo": "FONTE_MUDOU",
+   "lote": 3,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ProdutorO1Burnol",
+   "arquivo": "atk-kernel/ATK/ProdutorO1Burnol.lean",
+   "sha256": "65eedab7ef99924f043462f84121571a1859fbb3750e4a55d3eaf0578c4530e3",
+   "fecho_sha256": "e6456397203364ab5ea4f505a82fd4a8ac04ff4e162d4159bd5458beada1ce69",
+   "motivo": "FECHO_MUDOU",
+   "lote": 10,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ProdutoresTN",
+   "arquivo": "atk-kernel/ATK/ProdutoresTN.lean",
+   "sha256": "aa74496e93fb1c52b2e03b81f7c6b7e21577bc5863910e89c05201a53e5235b4",
+   "fecho_sha256": "6fa3c219bd152dd2c7ee4591bc6a630e8e0dd65eb52a9105a0d1cffb40ebda86",
+   "motivo": "FECHO_MUDOU",
+   "lote": 4,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.RHTerminal",
+   "arquivo": "atk-kernel/ATK/RHTerminal.lean",
+   "sha256": "8e9f09191bd05526f4ff056f13e6f77046c8067a7fe74a5c94b925c134fbb3be",
+   "fecho_sha256": "99d528fa6d5b788738529b1cf53c3f7d93723fde088b3fde77d78289aa1edcbb",
+   "motivo": "FECHO_MUDOU",
+   "lote": 2,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.SymmetricDissipation",
+   "arquivo": "atk-kernel/ATK/SymmetricDissipation.lean",
+   "sha256": "326a2e29805966c67c76f09d40f21586b303654d8436af26b65f314d207bc417",
+   "fecho_sha256": "0dd520db8e348a56c8f300dfd4f74a2f6594112c485df61a16a6551bd006573c",
+   "motivo": "FONTE_MUDOU",
+   "lote": 1,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ToeplitzTN",
+   "arquivo": "atk-kernel/ATK/ToeplitzTN.lean",
+   "sha256": "79b6dcee7e836193e0e4f1b7b51461252bf6b5060a79f8cc34adaa1bdeb71c3a",
+   "fecho_sha256": "6e9caf11ef30d6472a83eed3e675326c791f0e0a9273a5f0d994a91fd9dc8110",
+   "motivo": "FONTE_MUDOU",
+   "lote": 3,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.TruncamentoToeplitz",
+   "arquivo": "atk-kernel/ATK/TruncamentoToeplitz.lean",
+   "sha256": "1b58c10eddda378d505d8da67519e15cf82359ca84168c456301bbc70d2a8c74",
+   "fecho_sha256": "6719b743bd6775a7c0865314fe4e455b9f805937e6749714de27f5c1b974c183",
+   "motivo": "FECHO_MUDOU",
+   "lote": 5,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.TuranDispersao",
+   "arquivo": "atk-kernel/ATK/TuranDispersao.lean",
+   "sha256": "5713429e226440cca32e16760de509fb853ef48c5cd4a4de73d34c160c1a4156",
+   "fecho_sha256": "40d46ff7dafdfd07350bdc23800ea36b3f6f09ed56a4aa1a3aa31524809683e6",
+   "motivo": "FECHO_MUDOU",
+   "lote": 5,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.XiAnalitica",
+   "arquivo": "atk-kernel/ATK/XiAnalitica.lean",
+   "sha256": "1719dfea1f2f66c77167bf0f6f2ef9b4906275908143d87abb44d93e296c8c26",
+   "fecho_sha256": "14e4a0338dfd4eec579362dec2c901db490ffc49655370c03dd273246657067a",
+   "motivo": "FONTE_MUDOU",
+   "lote": 3,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.XiCrescimento",
+   "arquivo": "atk-kernel/ATK/XiCrescimento.lean",
+   "sha256": "528e5be8cfd385a9a575c1f6739899bc99a609abce8002a6dc8c1aa37e53dce4",
+   "fecho_sha256": "2ab9c114f5677d0865f0fa4e1bd97373ab557f5f70a309af67ae57a915975b31",
+   "motivo": "FECHO_MUDOU",
+   "lote": 4,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.XiMomentos",
+   "arquivo": "atk-kernel/ATK/XiMomentos.lean",
+   "sha256": "e4c25e4f280e004184ca873a69cbb7cead2799bdc48d7ae0b73aa0354c8cbd55",
+   "fecho_sha256": "6d460ee23a7309caed893d0543e70fd2cc5ef3ff25b6656af51f093630b0c069",
+   "motivo": "FECHO_MUDOU",
+   "lote": 4,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.XiPhi",
+   "arquivo": "atk-kernel/ATK/XiPhi.lean",
+   "sha256": "1cdb05b7409967976e556616851590d312fccf4d5df6871849fef438e59048f2",
+   "fecho_sha256": "0ee9fbf4f6854f62259d9ef97c9f2aacfb98a8bdfb48a4585073ac8b7add1601",
+   "motivo": "FECHO_MUDOU",
+   "lote": 3,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.XiTP",
+   "arquivo": "atk-kernel/ATK/XiTP.lean",
+   "sha256": "34d39cda85a10257bcb98385e193aa4dd774ec2f594f9f629bacb8db5fbf7b1c",
+   "fecho_sha256": "98ed67d0ea3874f465a23416dde20d8b5b0f021f7d6a080c967dd8fb7d2d8df6",
+   "motivo": "FECHO_MUDOU",
+   "lote": 3,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroCertificadoAplicado",
+   "arquivo": "atk-kernel/ATK/ZeroCertificadoAplicado.lean",
+   "sha256": "e7575e3e4222e42d2b86e2ea7ca677d47961be0c857df2b24f5ebadfd61fa57e",
+   "fecho_sha256": "098e28025845a13f4d718c77d1532248de3753036ce1c5d514e04a2f1996e336",
+   "motivo": "FECHO_MUDOU",
+   "lote": 1,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Abscissa",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Abscissa.lean",
+   "sha256": "40332a7c7e57b4789e317ab62ec2458574a4526c7a01ccd8f8adab8d2d0e0098",
+   "fecho_sha256": "37831813e634ffb8e4aa9ce035a0a039e9726ecd7805edea84863c8a1cee69a5",
+   "motivo": "FECHO_MUDOU",
+   "lote": 9,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.ArgRetangulo",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/ArgRetangulo.lean",
+   "sha256": "3173c852da818183d88cdd5723ce039d58653967b85bf2eea753793377a7ff3d",
+   "fecho_sha256": "41ac778392b1e0ddd5319c962706f46b48abf0ff283fdd039fa6bb604e02fbe3",
+   "motivo": "FECHO_MUDOU",
+   "lote": 8,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.BDBurnolL1",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/BDBurnolL1.lean",
+   "sha256": "8a78741e1f5fdf1af2a95b349a62c134b91332274a1a365692f2a9c0b22ee6e0",
+   "fecho_sha256": "0e4d74bf8a9ade0f85556397720e69a0c2f2bc75e14a27519ab848b7cd4112dd",
+   "motivo": "FECHO_MUDOU",
+   "lote": 12,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.BDDesloc",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/BDDesloc.lean",
+   "sha256": "0c7a35697532b157427a961622e1d34a13af6ec95951a4efb659886ca4d2ee91",
+   "fecho_sha256": "86d4bac54b900e7aa2e2459e7466dcc69f3c1c2c99c5166d1f32d5552edf4e40",
+   "motivo": "FECHO_MUDOU",
+   "lote": 11,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.BDEspectral",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/BDEspectral.lean",
+   "sha256": "8a6a1696a9384ee160c6828306d2ecf9b30c5d710172842ecdb39c9ba6549e97",
+   "fecho_sha256": "1e9012ed6018bd4cca1c55a6643f37c4d069f9bb2e04b6c4ff385118bf90f782",
+   "motivo": "FECHO_MUDOU",
+   "lote": 10,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.BDMonoide",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/BDMonoide.lean",
+   "sha256": "acd48dbf075cf5b0f124513f0db85b069c8a5cf23634b675ea358244de7f7e3b",
+   "fecho_sha256": "6b8e7a85b38b38ca4d71a2cc066678f7a470026bbceb1381eb735555b3aed624",
+   "motivo": "FECHO_MUDOU",
+   "lote": 13,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.BDNormaL1",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/BDNormaL1.lean",
+   "sha256": "04ae625825147fe9b3403ef0315ae447975b8bd5a9c66b99498eca049f00cbbd",
+   "fecho_sha256": "2a1f8e1ac6274177956ffc88962b76d38a1edc23b6cd1b3ce0d90ae7c227e37c",
+   "motivo": "FECHO_MUDOU",
+   "lote": 12,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.BDPisoExato",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/BDPisoExato.lean",
+   "sha256": "0163efe652506c1469c441ac318be3ac233d52778b771f96b49a9aeb1ec2d65b",
+   "fecho_sha256": "ded6c127fd0f6a706014429a3e0b1e25dc3c07f281867c2ed2ba7cb5e5ce07b3",
+   "motivo": "FECHO_MUDOU",
+   "lote": 12,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.BDPisoL1",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/BDPisoL1.lean",
+   "sha256": "fd1209111836047f7351b1f68b144113088a592335486830f69c5e3efce31e06",
+   "fecho_sha256": "4dfc85cff0d3ec2f66bb83153046c7808f4ef830dd318ecb4010b868581c4766",
+   "motivo": "FECHO_MUDOU",
+   "lote": 11,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.BDPonderado",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/BDPonderado.lean",
+   "sha256": "9cb0eb38d3bff805d497dcea1545792067a3bc6a0fa3327a10ca56f00dbc6a67",
+   "fecho_sha256": "9309567ba8102b299ef78f5500e0a4f6f94f53108d8bd3296f9630cf11b081e0",
+   "motivo": "FECHO_MUDOU",
+   "lote": 10,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.BDSemPotencia",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/BDSemPotencia.lean",
+   "sha256": "d2680550f5347d9b59a9a0ca1579c255137f8bfceda87887813784f8866152f5",
+   "fecho_sha256": "296be0929aac578506dffd61a254f7cf7080eb6deea9ef8888beb50c95a8e78c",
+   "motivo": "FECHO_MUDOU",
+   "lote": 13,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.BDTaxa",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/BDTaxa.lean",
+   "sha256": "a64e8c201425933e488da3ab7cee441d95fdf1793f56ca2d32660bc6ef776c6b",
+   "fecho_sha256": "5706186feeca08faa5d4bb558632a4f4c2b04a8f4b10ae353e3d31395bbb26f9",
+   "motivo": "FECHO_MUDOU",
+   "lote": 11,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.BDTaxaPiso",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/BDTaxaPiso.lean",
+   "sha256": "381d29447cb33b38c26f10498a3927b9a8f27360b2c2720a265603232aa24e74",
+   "fecho_sha256": "c52a72dfb0f388094993d2654f94107a771bd8cf39f0df37914c8e798b5f27c6",
+   "motivo": "FECHO_MUDOU",
+   "lote": 12,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.BDTaxaTeta",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/BDTaxaTeta.lean",
+   "sha256": "23c7966e1e6139d68b2ce724ffc896cc0ee728d2d4eadd35508609350ed4ddf1",
+   "fecho_sha256": "3d38c859e0b693fae192923d5f9fb7cfc12f0b18747790d53e217ae61f6db2a9",
+   "motivo": "FECHO_MUDOU",
+   "lote": 13,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.BDTheta",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/BDTheta.lean",
+   "sha256": "d663b37ee942925ea9d4e5dad49cf4d4b514bf57f2ccf07025cc8a121d74e554",
+   "fecho_sha256": "b015ef4ef65e334af44d1923cebf2778fce1878652af6a7395795f6b83227a45",
+   "motivo": "FECHO_MUDOU",
+   "lote": 11,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Canonico",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Canonico.lean",
+   "sha256": "4202058a5ef1e436308bd6ab1460be0f44e5f37b16a6bdaa4a7c5394f636369d",
+   "fecho_sha256": "40d8f66d09fa7c2a51a00c5461d366b967aaff57cc4d651b99361e8c4dfed419",
+   "motivo": "FECHO_MUDOU",
+   "lote": 7,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.CanonicoInteira",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/CanonicoInteira.lean",
+   "sha256": "ca4457df201567a7964d516ef3271b4ecc949923ecf443454c634fdf70eccaac",
+   "fecho_sha256": "92e9e0d4b7aee67e1a050451bcebcf626515940cfa16eae379caf2acb6970777",
+   "motivo": "FECHO_MUDOU",
+   "lote": 7,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.ChebyshevSuave",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/ChebyshevSuave.lean",
+   "sha256": "1a25343c3da022781d3c4244f824d6b2d9eb788d25ec9b91ea88deaa5e04982a",
+   "fecho_sha256": "4403247ebfcaafc0eb87a99e1015c05411031f98b1748b5337749e2bfd046588",
+   "motivo": "FECHO_MUDOU",
+   "lote": 9,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Complementar",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Complementar.lean",
+   "sha256": "c6238f365b52884ff4793203cd5f6943002076740c0f72377da439c69825cd87",
+   "fecho_sha256": "247c73d3322f9db2707c895776b56d851bc5c7e29e7637ac6d1e040a0d43ae58",
+   "motivo": "FECHO_MUDOU",
+   "lote": 5,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Componentes",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Componentes.lean",
+   "sha256": "8066114e5816dbc3f1ff285282eb5e0204f2e181c6fafcced72bbfc3435f7262",
+   "fecho_sha256": "ed46ddf9c309a0449148f27bb15623eef04a332845a1b2a207311610bd313462",
+   "motivo": "FECHO_MUDOU",
+   "lote": 6,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Construcao",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Construcao.lean",
+   "sha256": "3cc2615b42f96967bf676395170fb86ff13becdcd40bcc6078b9ed54d71b6201",
+   "fecho_sha256": "bd8bb362dccde55f83ae78a5261d5305f18dec5be109e4ccef173ccb98c061b2",
+   "motivo": "FECHO_MUDOU",
+   "lote": 5,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Convexidade",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Convexidade.lean",
+   "sha256": "21dbe90626c4876973fd11cd43b1d3fcd982e51ff0dabc0368f24c33ef8ca6ac",
+   "fecho_sha256": "131b8bafd3bfd08713fd24bacd9ee071829f18f7be26e6a514be2a3bf4dcd866",
+   "motivo": "FECHO_MUDOU",
+   "lote": 13,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Encontro",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Encontro.lean",
+   "sha256": "8ed2a765187d68addf64dac935db08b3a79d46edf39b2e48483e4902b1f882c7",
+   "fecho_sha256": "75f20fa0b8c32ccd3020774a58a311931b42ee28291f04ba55b60881a2a93ee7",
+   "motivo": "FECHO_MUDOU",
+   "lote": 6,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Escalas",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Escalas.lean",
+   "sha256": "a4c298f7e444769951650e50ab733bffc2f013d8c757657cd54916d5164d2702",
+   "fecho_sha256": "d79734a4d48baa267ee96425271877bf9686a5fe14dafa088e71e457c658a7cc",
+   "motivo": "FECHO_MUDOU",
+   "lote": 5,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.ExplicitaGauss",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/ExplicitaGauss.lean",
+   "sha256": "47b1906652b295c8c75d43827cb5200d4cdebb6dc1717428b51f0d54275fad3d",
+   "fecho_sha256": "a0e99881e9331bf657dfb710b9c2ad9a1138b10700d3766c7cd41ccc31d76869",
+   "motivo": "FECHO_MUDOU",
+   "lote": 11,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.ExplicitaInteira",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/ExplicitaInteira.lean",
+   "sha256": "e4499718a7f076712b98c8f077594ac5e9e3da7d4098f1bdf4ddb757fdbc083e",
+   "fecho_sha256": "e71f55515004e0eb96f6b1752210a29e54f41c8f17e021ba590957cbffc66a06",
+   "motivo": "FECHO_MUDOU",
+   "lote": 11,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.ExplicitaLimite",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/ExplicitaLimite.lean",
+   "sha256": "231464a6bb4d6ace41cde269827f778dd11872c324fb5b6f2c017358c365d2f6",
+   "fecho_sha256": "932a98265c2edbd397fe8dfae551ec93de2ccae4db1529616e3a8bb6fca0a763",
+   "motivo": "FECHO_MUDOU",
+   "lote": 10,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.ExplicitaPecas",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/ExplicitaPecas.lean",
+   "sha256": "6024ed12168f37ddf5f890409792ace6d25f0065f7d404f643ba981e7d6446b6",
+   "fecho_sha256": "aced271d1fc898b7ee22f74af06ec50c9a23c5a4802a15b30d54202f3b9576aa",
+   "motivo": "FECHO_MUDOU",
+   "lote": 9,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.ExplicitaReal",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/ExplicitaReal.lean",
+   "sha256": "ce181716fc622917452aa9ef2248a424b25fba868d8199960e343a97255695be",
+   "fecho_sha256": "70bac029adb5f77045f1b5e57a9e5b48ae337c1292a29fb9b6442746abad4bf8",
+   "motivo": "FECHO_MUDOU",
+   "lote": 11,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.ExplicitaResiduos",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/ExplicitaResiduos.lean",
+   "sha256": "caec595021028728ee4ed8d205147f2c6282183b5741dccf466f6950bf3cb17e",
+   "fecho_sha256": "8db23cb7e615c4189237f723a391447355ffcb6bbf46e578c890b46e41657139",
+   "motivo": "FECHO_MUDOU",
+   "lote": 10,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.ExplicitaT",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/ExplicitaT.lean",
+   "sha256": "cc954708fc4b52aba76d81bcf8d7e34b9ef3e9cd74c2980684d9229b0a2ef812",
+   "fecho_sha256": "981c5503b1b92d98b8868ee93290385b6f5c70a1240183068c262f232ca762db",
+   "motivo": "FECHO_MUDOU",
+   "lote": 11,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Expoente",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Expoente.lean",
+   "sha256": "8ff41c66a43af39f6ea87a5b2699ad36c88f37b884547b2b4110e057a5a523e7",
+   "fecho_sha256": "307f7b3faf942ac3595b39cff4ec9ede5f1884322bfc07bc45a547e2f8534801",
+   "motivo": "FECHO_MUDOU",
+   "lote": 7,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Faixa",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Faixa.lean",
+   "sha256": "9a8fa6519c7e9116d908eb1ef3cdfa443bad8c1fe25f8a479148b906a01a3162",
+   "fecho_sha256": "aa7b3721a39c29df92ce3575b55acbba5c19daa6e3b995fff9f05c1b2955dace",
+   "motivo": "FECHO_MUDOU",
+   "lote": 6,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.FaixaAval",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/FaixaAval.lean",
+   "sha256": "bd79e5296a98985fb7e1e1894e8591e2271ae96d28e8ec247d94a4030b7949bd",
+   "fecho_sha256": "0882a2cc7b87cb16435a08ca0af3bcbc4b0ba872bd70c150ed187579679984cd",
+   "motivo": "FECHO_MUDOU",
+   "lote": 5,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.FaixaGeral",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/FaixaGeral.lean",
+   "sha256": "a4facefdc678bb2a432d50f5517d949cb45e17ef6addcb3dd430f2a1b1c54372",
+   "fecho_sha256": "f1bbecad079cb6c9d76038e65c37b9fb99820bbc192d08b9518205f925a335d5",
+   "motivo": "FECHO_MUDOU",
+   "lote": 6,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.FaixaPecas1",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/FaixaPecas1.lean",
+   "sha256": "c394cbde7d522e666f69d6be930dd358be5698ade7acdcd1bf4a86d01864a123",
+   "fecho_sha256": "29a68a057a1027d425d5f2f4b71bd895ac38889928d890b5ffa571e947ee77bf",
+   "motivo": "FECHO_MUDOU",
+   "lote": 6,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.FaixaPecas2",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/FaixaPecas2.lean",
+   "sha256": "d8151af99a63ab9556cd453558bb74db350dfb2b39f49390f36c7b87f52af2a8",
+   "fecho_sha256": "c57c429642f5a4299321a997ff54375c3394813c32743b60d8f528c1d37bfb91",
+   "motivo": "FECHO_MUDOU",
+   "lote": 6,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.FaixaPecas3",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/FaixaPecas3.lean",
+   "sha256": "861e7ccf5041f20d7d71495b4ab06b0c6f27ebefe6b807c53c4eaf057605b81d",
+   "fecho_sha256": "7a935e09a7ef9bddccb14edefb903809fc01fe10636989cee99fe4220f7bdca3",
+   "motivo": "FECHO_MUDOU",
+   "lote": 6,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.FinalAudit",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/FinalAudit.lean",
+   "sha256": "6dcf43bbc8478d1cf78d7f1e7a5dd356c1e4da1189383000c7bbd83ccc5d6798",
+   "fecho_sha256": "977a545d77014812932056ed53aec6e47f90a1df041e07c18f78a4c576076fff",
+   "motivo": "FECHO_MUDOU",
+   "lote": 5,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Finito",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Finito.lean",
+   "sha256": "5cbfd6dcd0c6f03ae01d59bd7f122d574a4f2033c8802b9da0a07568a07f1538",
+   "fecho_sha256": "de326da0793b4f6830b33fac615b7d2252d223747932464529dc949b461fd1c2",
+   "motivo": "FECHO_MUDOU",
+   "lote": 6,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Forcar",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Forcar.lean",
+   "sha256": "97563a71d9e33e7a2f0b5903a26d6f320f8d39cee24fc3bb4188658393f69d25",
+   "fecho_sha256": "b8720eeb3a11fcef7e7ce4a2009b56c881df0e90f59b0225d8274f8e27be77e4",
+   "motivo": "FECHO_MUDOU",
+   "lote": 6,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Fronteira",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Fronteira.lean",
+   "sha256": "7ed6cd975f33b70180e36dc7851c64594ddbec8e15375c4287d6ef85c800ae88",
+   "fecho_sha256": "621ed14ed2729c1a17293c039f05b58d079f8fb3ee17ee4216fe488786ca1741",
+   "motivo": "FECHO_MUDOU",
+   "lote": 6,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Hadamard",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Hadamard.lean",
+   "sha256": "63b4e5713da43fada61be8f22e54d28b39164df5f5b7b16174b4752b0cf3da6e",
+   "fecho_sha256": "9b354185689a99d08dd22896b30fb605ef4354d16ca1df0d377f3cfef515781e",
+   "motivo": "FECHO_MUDOU",
+   "lote": 7,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.HardyFourier",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/HardyFourier.lean",
+   "sha256": "56a4c0f4891f029c52022fab603fde015f6c3087f61067eb68d9d1c041110ecc",
+   "fecho_sha256": "b3c76744a48ddb7f9c363b9052e44720bfaa866342ed91846e51773cb51ebc56",
+   "motivo": "FECHO_MUDOU",
+   "lote": 8,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.HardyMomentos",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/HardyMomentos.lean",
+   "sha256": "1d732c5438314880a16eb5cac19bc272d3952c7e5085b4f07b1ad55add4e4fdf",
+   "fecho_sha256": "df04f24e5ee8a6bab785a7f6e382503bd66234b7e1c0509941eec589a82bb7ba",
+   "motivo": "FECHO_MUDOU",
+   "lote": 8,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.HardyTeorema",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/HardyTeorema.lean",
+   "sha256": "d35f0d1e8847047fe1b150ab5d9c7f9b38f3b65666d50dd5a3014ed27592d794",
+   "fecho_sha256": "1940d21eba1842a3f63332f321bb67a50c7a2062587937d56fda9b3a727da080",
+   "motivo": "FECHO_MUDOU",
+   "lote": 8,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Hipotetico",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Hipotetico.lean",
+   "sha256": "41c689384ab203561911b1047075d5fd4edb09b2d288eb304134bed45559e9a8",
+   "fecho_sha256": "7573e91ef68d87a6e3bbdcf5c8706a2a67ba86bd1b703e6409b257e5fc6a715c",
+   "motivo": "FECHO_MUDOU",
+   "lote": 5,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.JSobRH",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/JSobRH.lean",
+   "sha256": "f62f3fe28d38c71f3dbd539f3ec26eab2d16d4c124337f0356f82703dbc24e8b",
+   "fecho_sha256": "86aa66d0f366ec4329ec6df5f4c5521e047451a821719baef65c20d01c3c4d1b",
+   "motivo": "FECHO_MUDOU",
+   "lote": 8,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Jensen",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Jensen.lean",
+   "sha256": "09eb1b38e79eecc829dd7fcf268687f231acbdeef53453a229977119916dea5d",
+   "fecho_sha256": "594dcc416cadb91d92e224cb33a826fce5fa4747e32b611beafe36811d8b8140",
+   "motivo": "FECHO_MUDOU",
+   "lote": 7,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.JensenLocal",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/JensenLocal.lean",
+   "sha256": "d7daa48cf53fc3cb0e9fbbbccaaebb0d4c006e4e2a9c813d80ebf70b815c8b65",
+   "fecho_sha256": "1cb8e80c9e4508f827e779f3e698c19b1448550a8d40aa0c1fa7a895b00af1fc",
+   "motivo": "FECHO_MUDOU",
+   "lote": 7,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Lagarias",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Lagarias.lean",
+   "sha256": "b7b4fe0c1a0e6be0e128f82d4044dfe04b992752d83e9b6aa61e0bf30c3ac37a",
+   "fecho_sha256": "3e083e679011631b1e95fc80bd42d257aaa0fb5f2e90d86c6d7d1a1a9bcbd051",
+   "motivo": "FECHO_MUDOU",
+   "lote": 7,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.LagariasHadamard",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/LagariasHadamard.lean",
+   "sha256": "038162b63eea0b07fcd87bd2fb32b115bce81100b8d312600304f7b9d1edafbe",
+   "fecho_sha256": "851bba9d97438b124decacb04da6d6df5fc69a652a2379516be4b39715eeca82",
+   "motivo": "FECHO_MUDOU",
+   "lote": 7,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Landau",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Landau.lean",
+   "sha256": "716d2fa6b6363a8ff9b520742e1cea94246106e27d69ab939443aac015cdbb85",
+   "fecho_sha256": "eb4f4c0e4eda1411e6b650abbc5e14d60e2d5d4e03c79422aa18deb94d753e89",
+   "motivo": "FECHO_MUDOU",
+   "lote": 7,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.LiCompleto",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/LiCompleto.lean",
+   "sha256": "62787ed588fbfbce394fbcb961e7e6f3744581f9f55b24499cbf97217ea14555",
+   "fecho_sha256": "dca2f05885d2f8f6ed07ba418d821e1eb565a7d426a3e3a42eb7eb0c38d83c33",
+   "motivo": "FECHO_MUDOU",
+   "lote": 10,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.LiUm",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/LiUm.lean",
+   "sha256": "bcb8c43b89142e78293b445b76dbf2ea37ffd9275ae9bba87c8e226fade9d3de",
+   "fecho_sha256": "1ca9058807987e61ba348a40e9cddd337c87f22a316bb8f2a73e2077b2674523",
+   "motivo": "FECHO_MUDOU",
+   "lote": 10,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.LindelofRH",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/LindelofRH.lean",
+   "sha256": "d98fb0030338879cba50a502aadf602d50d68867fb09422f0f95ea7e5142bd1f",
+   "fecho_sha256": "e247e50091effcdb7773f228a5ebe3a74168821d51b9efb4f02c72a1125d2241",
+   "motivo": "FECHO_MUDOU",
+   "lote": 8,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.LiouvilleRH",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/LiouvilleRH.lean",
+   "sha256": "e8b4db02b65116bf9b8a0960722d3b06a3eb54b7f9c27dc65c6e3a4b919be482",
+   "fecho_sha256": "533cb84197377e243e7d1e62d23c8778f7d4ad4bb149bd641a9e5923a1e6d0fa",
+   "motivo": "FECHO_MUDOU",
+   "lote": 13,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.LittlewoodBase",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/LittlewoodBase.lean",
+   "sha256": "13d1445a7f46dc5d5651664b62b6221a49f12be4189a00edfea30d684ef93c4a",
+   "fecho_sha256": "8868fa5400027cd0d0148c218824e391b52c218ffeadba9829a5a0eeff8e0e32",
+   "motivo": "FECHO_MUDOU",
+   "lote": 11,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.LittlewoodMedia",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/LittlewoodMedia.lean",
+   "sha256": "e0223ed4cf1132e0d2ce22390a0acc69b9c9c45968ea2d43297f556e16f0fc9a",
+   "fecho_sha256": "e7c894cb0c4119355ff31c01d4a2e0762ebf22537870f9328c825f74cd08270f",
+   "motivo": "FECHO_MUDOU",
+   "lote": 12,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.LittlewoodMontagem",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/LittlewoodMontagem.lean",
+   "sha256": "50525b3d999b3fc5ead9098de27c1aa494a98fab5e0263a868f9258f3dd9b9c8",
+   "fecho_sha256": "70d7bfe4113b94f164be37c560a58109280e499377124913cbadacd2fbea1880",
+   "motivo": "FECHO_MUDOU",
+   "lote": 12,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.LittlewoodMu",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/LittlewoodMu.lean",
+   "sha256": "4aae7ee170e5f9f4eba5608308c244c50eda5170d4d37e7f47229d2ca5e5b718",
+   "fecho_sha256": "9f6c3bf522088002f58d2594b9bcdc7c94a3dd62b7c8f0cf246eca32d6513c58",
+   "motivo": "FONTE_MUDOU",
+   "lote": 9,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.LittlewoodPi",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/LittlewoodPi.lean",
+   "sha256": "1f6e78a1cd217554a9c22e0f96201b3a6b04537242b1bde0596b2adc04c88d26",
+   "fecho_sha256": "b5e1975044255d180efad59d152007650d34f9688d256af3f59bc52102553c2f",
+   "motivo": "FECHO_MUDOU",
+   "lote": 12,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.LittlewoodPiIncond",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/LittlewoodPiIncond.lean",
+   "sha256": "883318ec1811133666a78bafb90d711c2d72616a8a365e3f3f7adc60da7d8896",
+   "fecho_sha256": "a3a7341588e179adff1b7e3600a733b743ea40673050c27537134eb4b7498111",
+   "motivo": "FECHO_MUDOU",
+   "lote": 12,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.LittlewoodRH",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/LittlewoodRH.lean",
+   "sha256": "0c870ff669eecc1064a2f2c2968ef8c9c98a2e6fb28edf52793f04dfa04b79bf",
+   "fecho_sha256": "2b4173a5ba24decfc34ca0af21dae54111779a9c4ced3f6b02adf8c2987d9cb2",
+   "motivo": "FECHO_MUDOU",
+   "lote": 7,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.LittlewoodSoma",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/LittlewoodSoma.lean",
+   "sha256": "e617d6b1ac41a8b3cdf4711b4146a8f9608d4570bf166383ab5a3f5524da64c9",
+   "fecho_sha256": "d94387cec1683e1ce69f78834796fc5f932888bd5350fac7829c0d2e19d33667",
+   "motivo": "FECHO_MUDOU",
+   "lote": 11,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.LittlewoodTeta",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/LittlewoodTeta.lean",
+   "sha256": "41919ddbbca0dc971b4a75383cd89c6c0f6e03bb887dcb46fc6c79272c19468b",
+   "fecho_sha256": "705bae3c1a904f76b31f0d773d7a2f2fec001b4326da830dd6a13a38b26a7ec3",
+   "motivo": "FECHO_MUDOU",
+   "lote": 12,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.LogDerivZeta",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/LogDerivZeta.lean",
+   "sha256": "20de0f03ee7a25b9f3631009be45493c9b4a07eba5fb4600b98105b1b125cda4",
+   "fecho_sha256": "52e9309d34d1700052932744a7d35ea4cd24774dac862219576e227e621900c1",
+   "motivo": "FECHO_MUDOU",
+   "lote": 7,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.MertensRH",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/MertensRH.lean",
+   "sha256": "4aa27606b5078ed816002ba07cf84e447fb6ce2c4bc1c508f3ce3a503b0093d4",
+   "fecho_sha256": "e4ed611f46019df50e7844c066cda0bd71b634742099d17ecadd6f83762d111e",
+   "motivo": "FECHO_MUDOU",
+   "lote": 9,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.MundoFora",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/MundoFora.lean",
+   "sha256": "925019b18ec913e493350b122ee8d664b4881e6a0ce7ed82dfd1a6920185b330",
+   "fecho_sha256": "00c18bda0abc0cf3a7ee217ec9a3747b1ca6649af907011aa748c76572e594fc",
+   "motivo": "FECHO_MUDOU",
+   "lote": 5,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.OmegaPsi",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/OmegaPsi.lean",
+   "sha256": "7ee8cef7f963eed1a9145f7e3bde69c96677f63342107a0c0d6dd16460f9a9dc",
+   "fecho_sha256": "aff8a998ecc0d79b5fb18d42d0268e4ebc261ae7879da3b8848d7c0d9093ae8f",
+   "motivo": "FECHO_MUDOU",
+   "lote": 10,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.OmegaRaiz",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/OmegaRaiz.lean",
+   "sha256": "99df1b1903ec6062729ed327eec25130152b02d9c04871b92be31b098eba32b7",
+   "fecho_sha256": "f40b31414c521db0e27577a4ba675ec02fc97f5e7b5eb908f1794a46bccd1b9d",
+   "motivo": "FECHO_MUDOU",
+   "lote": 12,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Perron",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Perron.lean",
+   "sha256": "9ed97265340e164ac10249fd405b5750386ce3dd531adbac6cfaa89dc6e6b226",
+   "fecho_sha256": "1c6c1994331625856b19aa21d0122773d5bc75c22c07aa2296207cfd67791d2c",
+   "motivo": "FECHO_MUDOU",
+   "lote": 8,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.PerronDirichlet",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/PerronDirichlet.lean",
+   "sha256": "f77784d336111c329e7645d1750bf49357df4391a0b9473c9a80641999ae131d",
+   "fecho_sha256": "e9b5f83a0e228fb04c6aa71e248a4cf92c2ad892a16556b16eebd537ae64741f",
+   "motivo": "FECHO_MUDOU",
+   "lote": 8,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.PiLi",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/PiLi.lean",
+   "sha256": "cf608b99aea838b9e2e8c6b4fc08df60169781ec2999ffbd631bb08033c33fce",
+   "fecho_sha256": "ee1d5591b0768a4a2a5da1e1c6724a4c82fe52d83a5aa26d6e7e74aa8ddf3d6f",
+   "motivo": "FECHO_MUDOU",
+   "lote": 10,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.PiLiRH",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/PiLiRH.lean",
+   "sha256": "16c151e2d68311677da6f8a7a6cb115b2b2f1e03b1278ef3becd33420a752cd9",
+   "fecho_sha256": "5101f9254423e80e9452639dbd08e25a16b02ab3d972c27c01335162b67ba6bc",
+   "motivo": "FECHO_MUDOU",
+   "lote": 10,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.PiUnilateral",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/PiUnilateral.lean",
+   "sha256": "4dbc1c6c4d85f97c3e3ea9cdc75adc8371a3a7a40ccd75de3bb3e81c1217090b",
+   "fecho_sha256": "27057e3e066503804905f6ffa6173b78f6065b86187785022f6a76158245434e",
+   "motivo": "FECHO_MUDOU",
+   "lote": 13,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Pontes",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Pontes.lean",
+   "sha256": "bb1049c311fe09b866dea145e01fd0a79ab91a18e900be6076ddfd01c4323fcc",
+   "fecho_sha256": "8c109ca9a79341237b42ee2401aae34d590dc6d34a2826befdbc5ec24653f571",
+   "motivo": "FECHO_MUDOU",
+   "lote": 6,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.PontesRH",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/PontesRH.lean",
+   "sha256": "c84b78f4d992a5250306942b57c152028db1eac6b1bffe8a1d61d2ae780d953d",
+   "fecho_sha256": "dca24132815c018e5fbc7483c5f693fd90457d4070cd4580232125590555b8b2",
+   "motivo": "FECHO_MUDOU",
+   "lote": 2,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.PontesRHAbscissa",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/PontesRHAbscissa.lean",
+   "sha256": "3f5c7484dc10c46b3d2cdae59a41ddfb72c95c33487a5f382694b8c69f473c85",
+   "fecho_sha256": "8f91dddb3dada22559759eb89572c07945e1010c44d8240a33df27ab3ff9df1d",
+   "motivo": "FECHO_MUDOU",
+   "lote": 10,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.PrimosCurtos",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/PrimosCurtos.lean",
+   "sha256": "81ca6d6f563758c8c413bb0dc149b43c3d44aff221790f93edc755b941336d74",
+   "fecho_sha256": "24bf0fb91ffef9758a148d77b4e33cbbc6e2ef7c70dd9e8d6e5befb5dc894f49",
+   "motivo": "FECHO_MUDOU",
+   "lote": 13,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.PsiLog2",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/PsiLog2.lean",
+   "sha256": "1143ecaa52938b1afbd396f59adab62da7ead4f688c46d06e09201fb5ead88f9",
+   "fecho_sha256": "1b1ac5f7efdb75f8a8ff22e11bf57a95244d123b105778e95dbe05632e285c6e",
+   "motivo": "FECHO_MUDOU",
+   "lote": 11,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.PsiRH",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/PsiRH.lean",
+   "sha256": "d5039556a2c0b063f8e44f10bd6549e0b794f7aa46450063573865390fc31e43",
+   "fecho_sha256": "96fe22a15bf24bd08495da053473751a6820561e8fb13e69c47ec2d628e4a26e",
+   "motivo": "FECHO_MUDOU",
+   "lote": 9,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Quarto",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Quarto.lean",
+   "sha256": "283ec0e4aee7fd93492305293b43efbb0e7bc07817904cd88dafff4a94c9f22f",
+   "fecho_sha256": "56aad2506e688dabe666d4b74c702c3cf4f7041731460e4f4159583dad334976",
+   "motivo": "FECHO_MUDOU",
+   "lote": 5,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.QuartoAval",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/QuartoAval.lean",
+   "sha256": "75b419d7c8b5a7b79693a4a4ad7e8bc1087e38140bbc262cc3f56491eb066df2",
+   "fecho_sha256": "f1e918b7aa313a324e06329c8e669d85447d0b4fead0ee9d5303f10cfdbef3e0",
+   "motivo": "FECHO_MUDOU",
+   "lote": 2,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.QuartoGeral",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/QuartoGeral.lean",
+   "sha256": "3e26ee018dfc12fbcfd9bd77badbf116b04999bbf123307f51911ba55fde0d8d",
+   "fecho_sha256": "f7de52a0ff2534d99e38d7937213c8b160ee6ffe73a15bb6d3cfcd5f472e1179",
+   "motivo": "FECHO_MUDOU",
+   "lote": 5,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.QuasiRH",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/QuasiRH.lean",
+   "sha256": "fa266fd2755f4331d0f9d374dc7b2ec11857890097ab6244504b8880008ad5ec",
+   "fecho_sha256": "be2b5a2836a34b491626664a464f5ef67a00d5bd390bbf8f9addc63d4396624a",
+   "motivo": "FECHO_MUDOU",
+   "lote": 9,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.RampaChebyshev",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/RampaChebyshev.lean",
+   "sha256": "8d5933dfca72405bb86cb113d235b6b7a21f9b21cc03382b0b9805a69d084a5c",
+   "fecho_sha256": "32570d23dd7f8277e44028edec47ec5e3d85071efa70e1abcc95c8a51765b5c0",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 1,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.RegiaoLivre",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/RegiaoLivre.lean",
+   "sha256": "476e1a6fb7ed5f2596ca5ff32c1ae016352e3bda6f4ff30b07262292980d5568",
+   "fecho_sha256": "dd05a84e059110afe32fdd8e8a9149d2afdc8effd32ac5ef1c4566542d87fb8b",
+   "motivo": "FECHO_MUDOU",
+   "lote": 7,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Regions",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Regions.lean",
+   "sha256": "b5bf7b171d8af608951c1532c816007e91d749b86f5f451b1ee75d7e344c76e2",
+   "fecho_sha256": "0f904e6159e56de0c6f094528eef5ebd7dbc407273cc3e5e3d77b0ffd4b84fd9",
+   "motivo": "FECHO_MUDOU",
+   "lote": 4,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.RiemannVonMangoldt",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/RiemannVonMangoldt.lean",
+   "sha256": "22cc56914079ac0a5b91175eee4c1656564555fcc1cf547a7bb2d93dfaf8d885",
+   "fecho_sha256": "84af343969023bce764a6a243a11e67a4023c91fdee4824302394d5a61c029f1",
+   "motivo": "FECHO_MUDOU",
+   "lote": 8,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Rouche",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Rouche.lean",
+   "sha256": "254b953095934cc14728e36174e73631c1fad72f6b2132c126a46567baaee3d9",
+   "fecho_sha256": "e7553c82d47b3d0ef86b96b699f6d3234f9f470aa347b6e94291f65cf4b1e79a",
+   "motivo": "FECHO_MUDOU",
+   "lote": 6,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.SomaZeros",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/SomaZeros.lean",
+   "sha256": "dd5f9d49a167adc528dcdc1b3ee0e9c88c0b98fcac1ec77597ae9f644b805bd2",
+   "fecho_sha256": "6dd6b015075fa77482284de467ad3cee5cd333f81ac00a0cd0fc3b82ec631929",
+   "motivo": "FECHO_MUDOU",
+   "lote": 8,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.StirlingComplexo",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/StirlingComplexo.lean",
+   "sha256": "352321cf77d59b1d43f11a5c036c71ab2f6de2e32a25e9f4101f1b1aa6fe8aac",
+   "fecho_sha256": "5ff4e25da071c3c3ec9968b5f72744242be84a52f6aa9b95efd9dafb463dc6f3",
+   "motivo": "FECHO_MUDOU",
+   "lote": 8,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.TNP",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/TNP.lean",
+   "sha256": "c47c14773307b7556b06fd5d0406b2060e6fc9f72d08fb3dc8d38e0bcace6971",
+   "fecho_sha256": "abfd0d0002c8855c7eb6cdcc4a346ed3f74a88f6d193fdb51e383bbd35037e9e",
+   "motivo": "FECHO_MUDOU",
+   "lote": 9,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.TNPPi",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/TNPPi.lean",
+   "sha256": "ed3fa828833e030d3977eb0886e0f43bbb670a73b18f6279b6de9afb3df9e468",
+   "fecho_sha256": "2e89b30394168bbc7b1f4cd18597a59c972afaab906c81ee9cd80ad3e00f6429",
+   "motivo": "FECHO_MUDOU",
+   "lote": 12,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.TetaExpoente",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/TetaExpoente.lean",
+   "sha256": "5cdfe083bbccd351012575fee39551b1fa0e244dcab5048d835e11c5d1325548",
+   "fecho_sha256": "5949d142395b6e15463988056552eaf368054b8a8114e055a280ad5ae15b1ddd",
+   "motivo": "FECHO_MUDOU",
+   "lote": 13,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.TuranLiouville",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/TuranLiouville.lean",
+   "sha256": "63b3c2dc4ce3c9f0f1a3c1efd0a6017c909847bfb1e0f42fb603d120dbbf39f1",
+   "fecho_sha256": "3fd02944f065fcf07d96331ed02ea6b6cec67d86efa9f3e1771087285a868d6e",
+   "motivo": "FECHO_MUDOU",
+   "lote": 13,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Unilateral",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Unilateral.lean",
+   "sha256": "c948ec999ab4463945dbc72762d320509af474e78132ea1b568084c4b68bb2e9",
+   "fecho_sha256": "b0bd90e54512700be165556a8d286cd5172f686cf4ac73c4701cbe2872162694",
+   "motivo": "FECHO_MUDOU",
+   "lote": 11,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.VariacaoArg",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/VariacaoArg.lean",
+   "sha256": "54298410885f3c3a7d8f3464942a94921bb7e0feab9957e4654ee304318b4ec4",
+   "fecho_sha256": "f1eafaf7838ac78bd3ae146f9cff3f253db5c84d37ea9876c8dde24300960c3d",
+   "motivo": "FECHO_MUDOU",
+   "lote": 8,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.VonKoch",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/VonKoch.lean",
+   "sha256": "b19eb52bc788a10ff00fbb8a58bfb009abf747cef008edce043fd3123fd014ed",
+   "fecho_sha256": "7df91b793930d05bb53ba2790ab092b47a66bf2517726a4c80c33ce315c6f463",
+   "motivo": "FECHO_MUDOU",
+   "lote": 9,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.VonKochRH",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/VonKochRH.lean",
+   "sha256": "5400f2da74b94e12d2877a19cae2564f015b63f28256a1bbae2b382b811301d0",
+   "fecho_sha256": "b027c4df36544307d9eb4c24987a62b3a2eb0a410e810a0215e7aae828078f47",
+   "motivo": "FECHO_MUDOU",
+   "lote": 9,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroClasses.Zeta",
+   "arquivo": "atk-kernel/ATK/ZeroClasses/Zeta.lean",
+   "sha256": "a5699b66b00dba9f55c593bb2a43eef25b9daa6d62e3f2fefc1550c8377c2609",
+   "fecho_sha256": "24413cfe31e7d74d77ad3ab65bd46da5f4a0ad33215b06579cc25248b9ddded9",
+   "motivo": "FECHO_MUDOU",
+   "lote": 4,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroCritico",
+   "arquivo": "atk-kernel/ATK/ZeroCritico.lean",
+   "sha256": "d522b418a2ba805c4a56eed3e2525267b81e7e395bf6b371711c228d57f55e11",
+   "fecho_sha256": "520d0843c0d46e178efccb950ba182ac1cf0fc81f02a4efe5d12fc5c0a7f6a2d",
+   "motivo": "FONTE_MUDOU",
+   "lote": 1,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroInfinityDuality",
+   "arquivo": "atk-kernel/ATK/ZeroInfinityDuality.lean",
+   "sha256": "1a4177503d5cd9cf6b11205837e65894148622675aa049f2daef678da5bfe312",
+   "fecho_sha256": "08e04876c949142351bf19a121d2822249f2fce0620d40dc4e9a145fb764e3ea",
+   "motivo": "FONTE_MUDOU",
+   "lote": 1,
+   "estado_plano": "PENDENTE",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ArithmeticClosure",
+   "arquivo": "atk-kernel/ATK/ArithmeticClosure.lean",
+   "sha256": "9db8c22f72745e77be62c286aeeed571f35c5a378b7d609aa61f97ded2dc65b6",
+   "fecho_sha256": "9c1fa7ead49c6baf5ff3bbc0421943999f8aa6a42176b957f3c3e259443ba01a",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "aa74909982e5d273e800b77254d035348ae3950e",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.AtaqueBSD",
+   "arquivo": "atk-kernel/ATK/AtaqueBSD.lean",
+   "sha256": "6e1c9b609569b2511af0ab0d3bba402bd28979d393a723790c6754857c847e57",
+   "fecho_sha256": "f9caf0a1da3a0c284fbf136b2de21663e8106469472edd6175af8d8b880917e3",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BSDCentralReality",
+   "arquivo": "atk-kernel/ATK/BSDCentralReality.lean",
+   "sha256": "c7daed7b699fc52315d31b8c58106cfb3e77d0e5578cee12a4e5fb98b42c3d0e",
+   "fecho_sha256": "9d030d3589cb3198b914c0c64a6062422591a3319eb7caaeed8f4fa41cae44f5",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BSDCentralValueTail",
+   "arquivo": "atk-kernel/ATK/BSDCentralValueTail.lean",
+   "sha256": "f82be6bc5b214922ea59d0e063952aea4204ab58a5608365e0be0d676aafac6a",
+   "fecho_sha256": "abaae1306f54b8cdfe9e2b2eb1c3d71c6850c457d5b2cb6d1fbc5b99b1f95584",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BSDE32CentralGaussPrefix",
+   "arquivo": "atk-kernel/ATK/BSDE32CentralGaussPrefix.lean",
+   "sha256": "c0bca281086cb0744f507ea71b0f5a7df59e875187a238d4f283dfd1ef9ad7df",
+   "fecho_sha256": "282b96fdd9c4828d50cabcec2d1726c5e172bf1362a5c7d1699051d5cd2529fa",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BSDE32CentralPrefix",
+   "arquivo": "atk-kernel/ATK/BSDE32CentralPrefix.lean",
+   "sha256": "0222ff5f88c0f22edd41e8a27d5d473fe9b4a4cd2b98901b3302e7538c0353c7",
+   "fecho_sha256": "0fc0f717a08841cb390f4e44fdefe2b45d5b2f659f250d6e99a982020ccd3528",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BSDE32ExactConsumers",
+   "arquivo": "atk-kernel/ATK/BSDE32ExactConsumers.lean",
+   "sha256": "b04010b01bc29273abd2198db8525e3cf9b3d399b96731b9000b8568b132be81",
+   "fecho_sha256": "2abea6b86762e59097a1406fd24694598f770afa00a6715e2314a863fdeb3b21",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BSDE32RationalInterval",
+   "arquivo": "atk-kernel/ATK/BSDE32RationalInterval.lean",
+   "sha256": "df96595495a541d9bf6b35c4ce3fd8a35f8fbb1c8f3e2422f687ec17c895ab89",
+   "fecho_sha256": "b52b1bf520dd853ae4c9e72967898eba6e01897d951c58bfd670c51e21b37947",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BSDEulerAbsoluteProduct",
+   "arquivo": "atk-kernel/ATK/BSDEulerAbsoluteProduct.lean",
+   "sha256": "76aca00e8a97989de13ab3c7a3be4c37b72f408849ac4e47c65e578766b657c6",
+   "fecho_sha256": "a3cefd330f9bc608f56dc46fdecc8415e1eefad209be1bf672c47df195d372b0",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BSDEulerE32HasseProducer",
+   "arquivo": "atk-kernel/ATK/BSDEulerE32HasseProducer.lean",
+   "sha256": "33edbbcaa1f8924e0459b69d688011b172563ce5b8c3f427df137dbe8cdbfb21",
+   "fecho_sha256": "1fc95164180078580add3508460c1a09411fe8bfe78a6a6c9766696f0fa6e220",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BSDEulerE32LocalHasse",
+   "arquivo": "atk-kernel/ATK/BSDEulerE32LocalHasse.lean",
+   "sha256": "926a7ca85fcb7e694846a0a99d531bccd0254070e4ea4a77d7ee2b92b7970932",
+   "fecho_sha256": "cfd47e1c7fc613f7e6c3651abbefae22370206f4179677fc0b6e591f02ea0d9c",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BSDEulerE32MinimalHasse",
+   "arquivo": "atk-kernel/ATK/BSDEulerE32MinimalHasse.lean",
+   "sha256": "97953c6c8bb16c4b18dc8bf01cad22dab3b3110bb4add6434dff02423c9edeaf",
+   "fecho_sha256": "dcd3a7cd8e4cc324678160f5a36fea97b4e4b528be265cb13bb6bf928e3c679f",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BSDEulerReciprocalRoots",
+   "arquivo": "atk-kernel/ATK/BSDEulerReciprocalRoots.lean",
+   "sha256": "65304cd42ad83bfd9d99288f2408d95bbf7cf70888dc78570344cb821dd5e675",
+   "fecho_sha256": "e99fcabb7983988475c3931379413ad9dcb91414d8c77a66776ac8a162c7183f",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BSDEulerSpectralEquivalence",
+   "arquivo": "atk-kernel/ATK/BSDEulerSpectralEquivalence.lean",
+   "sha256": "70f5637a7cd4d672783f287fdeb38d0c59241862bd4e239f68e7c22c60530324",
+   "fecho_sha256": "277244249a9d517c5ba030e4a98111ac248cc3dc436cd6fcebc2908cfb5a1a2c",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BSDSharpBound",
+   "arquivo": "atk-kernel/ATK/BSDSharpBound.lean",
+   "sha256": "d4ec124189cebbb4e660133f6fb7d5847cafb0a94c0f4147c0ddc9d142744fda",
+   "fecho_sha256": "985b19f64f1f553d3ad37d7ea47b82586f8b50b5b2103f59bfb123b966252be9",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BSDSharpConvergence",
+   "arquivo": "atk-kernel/ATK/BSDSharpConvergence.lean",
+   "sha256": "5b156f6c961a28e8de4709f3ed1538336a1c49ec240bf15717e8d6274767a334",
+   "fecho_sha256": "8c1752ce41dc29b0139676b249f4da4d4b81991b6105dbac9e1cc972771ba40e",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BSDSharpRecurrence",
+   "arquivo": "atk-kernel/ATK/BSDSharpRecurrence.lean",
+   "sha256": "47d6f2b8190855e099b889350cdf5e4a99be1f9b9b34c77978967a02c71c0905",
+   "fecho_sha256": "a0d9f7be1f6bcc23a64bd64c9df02156c7809279e26fadf2c000aab9fa359393",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BaseGaussCurva32",
+   "arquivo": "atk-kernel/ATK/BaseGaussCurva32.lean",
+   "sha256": "19a97234e1743dd611a368e05df9d3f0d73563e35261616ecccd50e5793784c5",
+   "fecho_sha256": "1ce5235341dc0175dbd4006baccd08a468758613152382f3c5acb7787279e60d",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BaseGaussPrimario",
+   "arquivo": "atk-kernel/ATK/BaseGaussPrimario.lean",
+   "sha256": "298b7ecb5e37bfb1dd9f1a96fa5cac1f786cf53a6dc91db56d251d7227a3e0d9",
+   "fecho_sha256": "65f6c27cbd2d4c57ecfbc5e689fa73297167157b8955a67bd4314e1afe536a57",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BaseHasseCurva32Producer",
+   "arquivo": "atk-kernel/ATK/BaseHasseCurva32Producer.lean",
+   "sha256": "1c094ac1fd01c1247419dd06fa3050cffe600a69d4dcad4d31d7997fdf611fe8",
+   "fecho_sha256": "fd15ba1a52d09a7dc2a7248869ade3123ed64f81dd2a486cb16e8537771d78c9",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BealCaixa14",
+   "arquivo": "atk-kernel/ATK/BealCaixa14.lean",
+   "sha256": "fb161f0ead98a857657d52273d0d91626cd71e9f60a3cee3d9b0eaf496ab1acf",
+   "fecho_sha256": "094b81a739dba4b3bf15efadb8f8cceb675392d3b608ef522b31e50708b8c64c",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BealCaixa14Consumers",
+   "arquivo": "atk-kernel/ATK/BealCaixa14Consumers.lean",
+   "sha256": "51397549bd3f2d113b0e40dea242971748ee4ed9fba2ba6aeb480f1aea544630",
+   "fecho_sha256": "17ff15532c33d77527a126d62df0f2a5723e814f59f1c1deef2179a383426224",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BealCaixasReflexao",
+   "arquivo": "atk-kernel/ATK/BealCaixasReflexao.lean",
+   "sha256": "e741ace55d09ade2e7fc2033b9a46df7990ac5066b7ba28874f4b63d2aeda0a0",
+   "fecho_sha256": "8c3f9f2717fc66251d19296295a2638d73abf976eb68569bb741c7c96c9ae63c",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BealUniforme",
+   "arquivo": "atk-kernel/ATK/BealUniforme.lean",
+   "sha256": "3cadc48437eacf2b1b79d612dc51439a49fc8e980031718b6f3be5646dc0fafe",
+   "fecho_sha256": "fc75f5b0857a944833b0b4680fb51dce162f5c49eecbad7c6c65e509e77821ab",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "818ee7128d3e4c4ce8c403d0832c8de633a1f54e",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.BilateralConvergence",
+   "arquivo": "atk-kernel/ATK/BilateralConvergence.lean",
+   "sha256": "58eb05cc99e62b0cf095f5f1d846ecdfaf87a17b47d221173e12ff6fc0b64626",
+   "fecho_sha256": "48f9ad7b2d7b2fc8a15c3242c9541afa881b67b3f7b648a24ed3553bfd5b3186",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.CadeiaCompleta",
+   "arquivo": "atk-kernel/ATK/CadeiaCompleta.lean",
+   "sha256": "4211edd7fa7e771f6fad4e580b4944ac82d43864e73f5621ca6f106f3df19553",
+   "fecho_sha256": "a8fd613f1e78bd1569582ce9cc7827497d5f82bb8cb56c4e1104c999c79a2541",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.CalorCosh",
+   "arquivo": "atk-kernel/ATK/CalorCosh.lean",
+   "sha256": "efcb95a1d598ac92931a812c32027ec70eb20ec1e37dccbd5a84493d03adb015",
+   "fecho_sha256": "ab7921712bceeab6d2732ac64926eeb0c534f2b07a994f28d69c2837e421189d",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.CalorFaixa",
+   "arquivo": "atk-kernel/ATK/CalorFaixa.lean",
+   "sha256": "087813d5ef9d86cd9506391138e8bc73958007aaf12ad34fe176352d2532b957",
+   "fecho_sha256": "ed9a567d4c49fc9172c6ef08a73b5b2057a1938d50a035a4b0a78509c7110e4c",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.CalorFaixaEscalar",
+   "arquivo": "atk-kernel/ATK/CalorFaixaEscalar.lean",
+   "sha256": "58e4055cc53b9100172cd5bb9ca32e48968e4549ff5d1814cd53ae504dd16490",
+   "fecho_sha256": "373027d2c09bea29ceaec9aa87a8a618e56f89b1cf0ea3a8dee6e961c64b9692",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.CalorFaixaOp",
+   "arquivo": "atk-kernel/ATK/CalorFaixaOp.lean",
+   "sha256": "1cc3edc087b2dfa0c612b3ef16d97a1c05802186429972d36f1495295787e4a2",
+   "fecho_sha256": "5aa8e7da8eb7c51b3200a29be3a3befe6585a65dd28066c3d88cd8af75194f41",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.CertificadosZeta",
+   "arquivo": "atk-kernel/ATK/CertificadosZeta.lean",
+   "sha256": "7087ed7226a256ab2ae1ffced0deed4a8db162ba32b66765347fecc0efec1267",
+   "fecho_sha256": "84b1a75c97a5b06450b2aad1f6203429778939bd1fbf881752c11a80f64db059",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "aa74909982e5d273e800b77254d035348ae3950e",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.Coexistence",
+   "arquivo": "atk-kernel/ATK/Coexistence.lean",
+   "sha256": "87e15f06c350e1f0019136a8fe192e6a4afded03e13fa184e4ac33eeb177d697",
+   "fecho_sha256": "38e519d7de384f5894032d5427dcdaddf6dbaa644c21919b3619be41597a40b9",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ComplementaryBounds",
+   "arquivo": "atk-kernel/ATK/ComplementaryBounds.lean",
+   "sha256": "66dfe8435acc0ca6ad6f455ca12d7525b4860c0c4f3503142338a8d4cded0fc0",
+   "fecho_sha256": "d9ec1e4a278647fdcf1dbf9e4021a215de4e16560459a18d537d9fae17ed5594",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "aa74909982e5d273e800b77254d035348ae3950e",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ComplementaryDynamics",
+   "arquivo": "atk-kernel/ATK/ComplementaryDynamics.lean",
+   "sha256": "4bd959ec7fb87eda94e31efe743abcbe59a1b15073e5170f376b162f2e61d52e",
+   "fecho_sha256": "865ab621f80cdc7b9df23a288796a9e17f1638067e22444159e61b22da38dd2e",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "aa74909982e5d273e800b77254d035348ae3950e",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ComplementaryRoot",
+   "arquivo": "atk-kernel/ATK/ComplementaryRoot.lean",
+   "sha256": "95024d01fe3cefe36a51d623c73a28a710a732260a44f722c120e9bae378b463",
+   "fecho_sha256": "ade4499d7e69aca89296b09289533e44b1031157e7a7bb1b2a61179d0876ced4",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.Compressao8D",
+   "arquivo": "atk-kernel/ATK/Compressao8D.lean",
+   "sha256": "12ba104f46b09da46b0ad9768f9133edefbe54d82da5614b2a87f294f3e6edbc",
+   "fecho_sha256": "afbd4fc860f2d740965130f2f7ba48f2108671854c5f14dce8f5f3fc42e235b1",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.CompressionAudit",
+   "arquivo": "atk-kernel/ATK/CompressionAudit.lean",
+   "sha256": "1f7604bddbd05a4d5385e2c0476653d13650fc6ccdcff744c7dfc3732e83b9e0",
+   "fecho_sha256": "5a6ed0be9ea658207472a66e25ac0847ded1a5aa35e12581ffe94989b83ee1ad",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.CompressionFoundation",
+   "arquivo": "atk-kernel/ATK/CompressionFoundation.lean",
+   "sha256": "528ec5f0484a83b75486c1f05389dbe5f106538fc3fdeb7eb6e97daa6cbba6df",
+   "fecho_sha256": "e9402b8b71bb5d2d6996c2219cb8e65ee86768f98760a06ae2cee87db15d328f",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "aa74909982e5d273e800b77254d035348ae3950e",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.CompressionWitness",
+   "arquivo": "atk-kernel/ATK/CompressionWitness.lean",
+   "sha256": "5d6aec61fe0508539d95d6aef69f241386030b4d558d4730acb7b791680942c2",
+   "fecho_sha256": "9bba39635ca0521d87f7b54cccf50a9a557c6f087d4de8222ae9fb52c9ba1f1b",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ConcreteDissipationChain",
+   "arquivo": "atk-kernel/ATK/ConcreteDissipationChain.lean",
+   "sha256": "8c4b52cc7354ef80f72a939ff89882100b08a8ea815ea8e26a54f788735e9e65",
+   "fecho_sha256": "be7b6dde577eee3f88f30148490010a99a68e713c2215a87101e523b4b5f5f19",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ConcreteSchurGain",
+   "arquivo": "atk-kernel/ATK/ConcreteSchurGain.lean",
+   "sha256": "85ca17083a06fdaf2f1e2f2e7123c7120b0b34a6bf3c5d9b8981aee55cce6595",
+   "fecho_sha256": "f4d5fe1acc0fb27351eb94dc02127487fa3b293477fd1980a2d6c379d3af3bf4",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ConcreteSolutionEvidence",
+   "arquivo": "atk-kernel/ATK/ConcreteSolutionEvidence.lean",
+   "sha256": "661a807cd39da67f82612dc7ba6018ff08880e3ace9c75c5804f0d64cd8ea270",
+   "fecho_sha256": "cf00a157b033618b608f45cf7233e136a678822ce5f8212dac0d10bc673a35bc",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ConflictResolution",
+   "arquivo": "atk-kernel/ATK/ConflictResolution.lean",
+   "sha256": "2069fce7c3a45f2167cf61917292576a4e7ef20a0586d08585301c8c02ac9c21",
+   "fecho_sha256": "892d3555c5328e4ca1b26831647eb379bbc49681e46261a0242783d6f356ec9a",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.CookLevinHistoricalConsumer",
+   "arquivo": "atk-kernel/ATK/CookLevinHistoricalConsumer.lean",
+   "sha256": "ee833aa0195d17b5e1da7b6b6fd944d728024cf72c99b3cd65cd61dc7a37ab3d",
+   "fecho_sha256": "fd59294dd8521bcebf9ffa2286ff9ec0ea12915f94353c07557bc3359703afc8",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.CovarianciaPeriodica",
+   "arquivo": "atk-kernel/ATK/CovarianciaPeriodica.lean",
+   "sha256": "fba4298dacbc70e386a381fe8cd307ca0913d7b755d710ae3ebf26f510727609",
+   "fecho_sha256": "71d78fde7173d1bad06a7d9d60fc635934d714a3c5653e3cc0796fd9638b9b4d",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.BVectorBoundary",
+   "arquivo": "atk-kernel/ATK/D256Tail/BVectorBoundary.lean",
+   "sha256": "e393ae1fbd83f05c772338eb419bcb9a3c5687879a1f65620bbbee74da6b4a6f",
+   "fecho_sha256": "2cc283c7fa966f052b8b5549025a1c99dc63e07b960592c324ee2dd3b665840c",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.BreakpointMoments",
+   "arquivo": "atk-kernel/ATK/D256Tail/BreakpointMoments.lean",
+   "sha256": "3f580da63279342e73cd7bd6c4b43d0fa5e81324c984bc865a35fe5d75e8842d",
+   "fecho_sha256": "04e547a4c91dcbd4cc77d98d1345d3d70b3b991c0efb4f3d17a7b14ee4227f35",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.BreakpointPartition",
+   "arquivo": "atk-kernel/ATK/D256Tail/BreakpointPartition.lean",
+   "sha256": "da588aab06bae8177674522847caae47d3f341775b7f93edfc626987100d296b",
+   "fecho_sha256": "c96adc0324ba67e12dadbfc687a9cc1d307842558a2b8862492bf1a5e16a2578",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.BreakpointTelescoped",
+   "arquivo": "atk-kernel/ATK/D256Tail/BreakpointTelescoped.lean",
+   "sha256": "90a76efe7f5d45fd77b88afb9a1e2ce5a286b4222c081ae73e15f426a16c47a5",
+   "fecho_sha256": "a47cbf184d1321f03e300dbd386caef9ac42de9d8f1a6e19966be8de6316e848",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.CachedPairReplay",
+   "arquivo": "atk-kernel/ATK/D256Tail/CachedPairReplay.lean",
+   "sha256": "69abb6b1f938ef22f448cbf56d0619638ebb3aabda36f70898bcbac1fa577d69",
+   "fecho_sha256": "4c6c8f5cb6fab0bd330d31dee2d1ef05ff942782374205128e1aa8964f710d44",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.CertD256Boundary",
+   "arquivo": "atk-kernel/ATK/D256Tail/CertD256Boundary.lean",
+   "sha256": "5285b1844debe413f5ffd916da6abd089252a235e3e09eb015973ab22a3e560b",
+   "fecho_sha256": "869c07b619068f0ab2ad1af8f8ae36ab5282146fe1caf8a9edea801b53b993fa",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.GramApproximation",
+   "arquivo": "atk-kernel/ATK/D256Tail/GramApproximation.lean",
+   "sha256": "e22e86572d35602ec3b97ad33f20bd51c51726319cd6e11286613dc655a9877d",
+   "fecho_sha256": "b4fc52c548c4d0bc3e6a64b15822dc558d1ea2b9ff835b8109706cb6fe414fd4",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.GramQuadraticEnvelope",
+   "arquivo": "atk-kernel/ATK/D256Tail/GramQuadraticEnvelope.lean",
+   "sha256": "0c2d8b23d2f3b70c282824bd497b82045ea00dd0f7d4a25de4951a5d17e0f186",
+   "fecho_sha256": "7e52d3b638842aa21e3fac12bdd7021b731ebe25481ffab1936c65ec0c1f856e",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.GramTailCertificate",
+   "arquivo": "atk-kernel/ATK/D256Tail/GramTailCertificate.lean",
+   "sha256": "e0ee1a6caad2291d95c1d835f8cbe1b3f5c1610eab364d6861a7ddeabe7ab1a4",
+   "fecho_sha256": "3a89476e13f20331fee5f5df4cf1809937b0a5109bc57b19285bd9941d4b524c",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.HistoricalVector",
+   "arquivo": "atk-kernel/ATK/D256Tail/HistoricalVector.lean",
+   "sha256": "075ae2ed8393523b858cefc695b76370fd9526239e6900b87e92086b1053fae2",
+   "fecho_sha256": "560055cbaa6b0fbb299b8cb7a08652b8923a724c3691ee84096a08b17fffce7e",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.IntegerInterval",
+   "arquivo": "atk-kernel/ATK/D256Tail/IntegerInterval.lean",
+   "sha256": "4657bf9ad5e6f818b2db86283cf327add36340538bbfadc4af16fa3a870f4c6c",
+   "fecho_sha256": "41fee4eecde7fe3d970e803b45d4f9a61eef050378abdc315805308f3ab51f6f",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.InverseSquareTail",
+   "arquivo": "atk-kernel/ATK/D256Tail/InverseSquareTail.lean",
+   "sha256": "5dfb721524240578e4771750b892baec6f27d8328d7e743e795894992fd1c968",
+   "fecho_sha256": "7ec4b554c93260080f440da53eebe524b189d44a5a24560fecb5cdc093d8e91b",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.LogInterval",
+   "arquivo": "atk-kernel/ATK/D256Tail/LogInterval.lean",
+   "sha256": "7618010d81f99e0495ff27ca6ad29d1e626a188296ef71583474c7bc86aa6d58",
+   "fecho_sha256": "cfc6e60b8b7510a5a85e9cb47d9d7ed40d86736434555482cdd5a29dbe31c223",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.PairReplay",
+   "arquivo": "atk-kernel/ATK/D256Tail/PairReplay.lean",
+   "sha256": "b47993391692d08bef135b5328584bc13b0c2e9882046d08a26a85cabeb67a1b",
+   "fecho_sha256": "17ec1e41e96b4b1c15c95b34029a078329755b08edbaaf0a02e8a99104812fd9",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.PairSamples",
+   "arquivo": "atk-kernel/ATK/D256Tail/PairSamples.lean",
+   "sha256": "afd84b4766b3cc81a0e5ac600501b94bed29e3ea0b30d22238a8ec4cf9b3a5bc",
+   "fecho_sha256": "aff63584d979df1b7ede790bc90c7a5b0b6a5c02a2e60f041ee9db815e8eae6d",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.PeriodicGramTail",
+   "arquivo": "atk-kernel/ATK/D256Tail/PeriodicGramTail.lean",
+   "sha256": "ec370e688fdf99325f91be23d2f84c63f956bddf4cbbbc0bc34b19bdf7571844",
+   "fecho_sha256": "b59399d03c37790bb278b0607a83fbf2fb8c3a44b8e3a511b5f211e7675b0211",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.PrimitiveReplay",
+   "arquivo": "atk-kernel/ATK/D256Tail/PrimitiveReplay.lean",
+   "sha256": "d87f2e064a9284ee8ed75ea061bc3cba8c964fc004e5be23447345ed02b95e9e",
+   "fecho_sha256": "d837c8dfba93bf855099e474563bbb6f0d379625eff1d70cb9493178c0367247",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.QuadReplay",
+   "arquivo": "atk-kernel/ATK/D256Tail/QuadReplay.lean",
+   "sha256": "5436eb28442f96bdfb3be597e8202480dd94d92944e5629690461f7dcf149ead",
+   "fecho_sha256": "b2eb01d0e02bd7986b1259801db4ddc8673c5d5744019413c3d22054b5286f84",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.SeparatedGramTail",
+   "arquivo": "atk-kernel/ATK/D256Tail/SeparatedGramTail.lean",
+   "sha256": "c9916af94b115eb07958877ab27a6e2b90d45cdc8c8a87e3467ace4649684da4",
+   "fecho_sha256": "ff0aaab78def52afbbab70df6fc4ec7fa6c7161849d0f40a4d3dbd4afa5b6ca0",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.SparseBreakpoints",
+   "arquivo": "atk-kernel/ATK/D256Tail/SparseBreakpoints.lean",
+   "sha256": "6101ffc24b2543ea8442e4097e04bba8f08791088029dc4ad31fe1cdbf3c6d1f",
+   "fecho_sha256": "f94c08fdaf5bd910a2e6a40b4ad26a9f00083c7537f6e47fac6dd4fb7dbdc73f",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.TableConcrete",
+   "arquivo": "atk-kernel/ATK/D256Tail/TableConcrete.lean",
+   "sha256": "b2ca1090fd05b15e471d37913b797e4e51e73e2c52e722b85a07ae251275b124",
+   "fecho_sha256": "17d581bcce9677d73e297477e2b357ddafcc0ea48195346a75458db975369392",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.TableReplay",
+   "arquivo": "atk-kernel/ATK/D256Tail/TableReplay.lean",
+   "sha256": "9b318e107460855a57465bee83cee2ebfe4d36302d73f2eb3ea9808e78d7c8e8",
+   "fecho_sha256": "f1e267421f82aaba20f45ccaa24266c65cca79971ce52a77c765d1a9214604f4",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.WeightedBVector",
+   "arquivo": "atk-kernel/ATK/D256Tail/WeightedBVector.lean",
+   "sha256": "4a495d2dc4b0393c54dda9b66183af6175d68a6d1a108a28a6756af7986577b9",
+   "fecho_sha256": "1b0bd96fc470e4d89aff4ced093738758994a87d128420c2a78f9781d9ec6458",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.ZetaReplay",
+   "arquivo": "atk-kernel/ATK/D256Tail/ZetaReplay.lean",
+   "sha256": "9431a9af56f952e1df1500455cfc030c1f8dbfa8e73a011b2d8c404237896a3c",
+   "fecho_sha256": "51fdfc4fd6a6bd0339deb4cd42a53b1e0420210f91d8447522d74803fa9a2d7f",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.D256Tail.ZetaTable",
+   "arquivo": "atk-kernel/ATK/D256Tail/ZetaTable.lean",
+   "sha256": "0a0c0b5b05cdfacc89ea8dcd1b94dbaa4378e1025d0eff76e8dad8d9254cddfd",
+   "fecho_sha256": "614f130ca7667714a11439d14f42bbd1238395eb5df9a78c80a70ba835a36554",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.DInfinitoProvado",
+   "arquivo": "atk-kernel/ATK/DInfinitoProvado.lean",
+   "sha256": "3a87f552a096c5ba0e853a9645059b8f72bb88d515afc3bb40ae6e277342afdd",
+   "fecho_sha256": "3e2ffde7fd50db58e590ac885cb02f60d3b696fc85f120ce03803fed7ca5f660",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.DuaisRaizes",
+   "arquivo": "atk-kernel/ATK/DuaisRaizes.lean",
+   "sha256": "04fd46942023ee911a623eb1c5610f068e256fd108d034b449d596ed03a84fe3",
+   "fecho_sha256": "8db6c5e4ab064bfc2313cced3e846263891263ab8604992513b348971d838931",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ElosFortalecidos",
+   "arquivo": "atk-kernel/ATK/ElosFortalecidos.lean",
+   "sha256": "3ff099aaab4d121ae0367d14e8a403afab96a9dae02ff140265c6b4f64d92dbf",
+   "fecho_sha256": "843c170a94f32a96911a3845c7afb11c9e64bb7bccc9f4b0ebebe6ea2453a6c8",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.EnergiaFranelPonte",
+   "arquivo": "atk-kernel/ATK/EnergiaFranelPonte.lean",
+   "sha256": "2d2e0b686316f65d3363da903fe3d2ee7fd07f931d904535007d3a768d89c360",
+   "fecho_sha256": "d3e31b20abc4902cf375a14a150b396d0d80d8e110d155dd83eb4937d0d93c3e",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.EnergiaNegativa",
+   "arquivo": "atk-kernel/ATK/EnergiaNegativa.lean",
+   "sha256": "532e32ad0ceb9c5b21b07504bdfb1aaff4db33a56c0b17cb485dae5ebf3b6d1f",
+   "fecho_sha256": "d6e1d2407a02eb7ae5719a8364c25878f5026594d6229a290a5a28a3cae6b706",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.EsferaInversao",
+   "arquivo": "atk-kernel/ATK/EsferaInversao.lean",
+   "sha256": "91194792bba1546e6719eb2f8b5c9912a86794668ebe822190390e8c6e14cdd0",
+   "fecho_sha256": "7b189065d9ccbea32dea3bc0ba6b1b3f6c141c272e72c5a607d5969e171fc7e0",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "aa74909982e5d273e800b77254d035348ae3950e",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.EtaCriterio",
+   "arquivo": "atk-kernel/ATK/EtaCriterio.lean",
+   "sha256": "cd6381f7d76218f6eeaaa51950efe6174b831dcda0278da8f201996b236061a3",
+   "fecho_sha256": "802f0bdc9ab67829590f3dcc8f0b95ae1f1bbd42c6210c0a5c991ef9b47bf71a",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ExactLocalGuardsRound20261227",
+   "arquivo": "atk-kernel/ATK/ExactLocalGuardsRound20261227.lean",
+   "sha256": "15c22976bcf3da88d52b12a9d0a98f01b5290e4bcd4dc08753398dcb34bc5b77",
+   "fecho_sha256": "114262376dd08a5d3dcf77190bace05aa871f17dadd8b38befb61a36d591143a",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.Experiments.CoexistenceKernel",
+   "arquivo": "atk-kernel/ATK/Experiments/CoexistenceKernel.lean",
+   "sha256": "c2d75050b5cf69d9eee1d2068283991bb65473fee9e7bb11c725102a1bd5b404",
+   "fecho_sha256": "dfa737d301847cf7c4f1c110dfd0c5772da151a22d76ddc6aa183d4723d0be71",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.FDEClosure",
+   "arquivo": "atk-kernel/ATK/FDEClosure.lean",
+   "sha256": "7d293efd6d56084410a9a9f7be6d6ce1a0c6ca591bc9644bee697a23873af712",
+   "fecho_sha256": "95a1614adf976e0e02a5bf9d7d6438c6dfb1d61bfb1a6685e598f6f2884692cf",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.FaixaDeBruijn",
+   "arquivo": "atk-kernel/ATK/FaixaDeBruijn.lean",
+   "sha256": "7e704622615cfa4679cc974315c73dd0104d8d5729fdde7233097c45bfd7d392",
+   "fecho_sha256": "0d68e909753142cd3ec18aa2c0c1a016a2231044412b4a60918975d2fc49248a",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.FechamentoDual",
+   "arquivo": "atk-kernel/ATK/FechamentoDual.lean",
+   "sha256": "09ca5fff4d97018290ef7446e6aa755ca2cf02d1a35ce36ac7868e543ad6b298",
+   "fecho_sha256": "a1e00b057f854fafb165244c64fa53faa1c08b957c750195556a59437b14629a",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.FiberAggregationDelta",
+   "arquivo": "atk-kernel/ATK/FiberAggregationDelta.lean",
+   "sha256": "1e48865aab62d2a411e036dde5d3a89a4513a45a5d8d88a4921d80b2cc8de33f",
+   "fecho_sha256": "a5c1a4dc561193823c02efb5d9a1654c9822c4700237853b3b79e74846245349",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.FinalRootSolutionChain",
+   "arquivo": "atk-kernel/ATK/FinalRootSolutionChain.lean",
+   "sha256": "50340c84179d9503d861ae5b4d314243954791fe9d7f7b230457bdb43e3353a3",
+   "fecho_sha256": "190898ab092961473d09194f9caeee97c5a2500771effa3c5c7299fb656e9c0d",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.FinalRootUnifiedEvidence",
+   "arquivo": "atk-kernel/ATK/FinalRootUnifiedEvidence.lean",
+   "sha256": "6891410f98f9d1245d9f1f89ee21aa60192347110adf2ca432ebb9d72cb56f50",
+   "fecho_sha256": "27df7b595a395d746367e5de1745ae08c438dd3f39d82db6927f5fd498da7595",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.FltRegular.SmallNumbers.Seven.Hipoteses",
+   "arquivo": "atk-kernel/ATK/FltRegular/SmallNumbers/Seven/Hipoteses.lean",
+   "sha256": "1bb972ba868885ca39fd28620ebb85e115aff4109406d5f6392a777539ac687d",
+   "fecho_sha256": "5c8670b1acb6f0b853af8edcc93577e975136298320dc78172255f3e72f3299a",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.FracoesFermionsRH",
+   "arquivo": "atk-kernel/ATK/FracoesFermionsRH.lean",
+   "sha256": "76417572f4ba205aaf5ed80d5b47684709615a3e23525a099d47fa1388ecba6e",
+   "fecho_sha256": "7807aeee8b40daeba1c531604866ac81cf4a14cef04795e5d035937a8b6665c2",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.FracoesGamaZeros",
+   "arquivo": "atk-kernel/ATK/FracoesGamaZeros.lean",
+   "sha256": "3f5fb5bdfe6eb59b5b6e92ed23959183e1f5add2a24baf0c03805e3af89492ce",
+   "fecho_sha256": "f326c226d0347d039bd2f0431b15115421f3b4b141702db3390c52db8997ab78",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.FracoesMalhaZeros",
+   "arquivo": "atk-kernel/ATK/FracoesMalhaZeros.lean",
+   "sha256": "a7e61e2e4c53dae7d21c68eb9b6c0b13130824bd4202c579bd7deb48885f83c1",
+   "fecho_sha256": "e02c59b3accf7eb0247103748a1d278beea17a23d6428b19c23b74fbb871d4d4",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.G1KAdmissibleK0bExactReplay",
+   "arquivo": "atk-kernel/ATK/G1KAdmissibleK0bExactReplay.lean",
+   "sha256": "fc65cb33a08a1ac4610c8aa159abe889b10f2ba5dab2978f96a51d4f5292e1d0",
+   "fecho_sha256": "eb699f98cddcf04bca0da312bfe5cc6240d4eec107cb093c61626efcdbc123ad",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.GramSchur",
+   "arquivo": "atk-kernel/ATK/GramSchur.lean",
+   "sha256": "8aecb91de5c3529b01986fe915e898ab8e9ad109d49567a7ba6063b1edb4303e",
+   "fecho_sha256": "f60fac95a30fd35ff3992b11df9addea05e16765089fcc2f4532a670594bc90a",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.GramSchurScalarDelta",
+   "arquivo": "atk-kernel/ATK/GramSchurScalarDelta.lean",
+   "sha256": "52eecd945910d60e40f46e4df1db666dee5ca4a820c87231170517cebd328529",
+   "fecho_sha256": "690d5bf5857ce136968a0606e031d4eec328f4de92270fcaff4b5c9ed96d6a45",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.HodgeAnalitico",
+   "arquivo": "atk-kernel/ATK/HodgeAnalitico.lean",
+   "sha256": "352e054a7eb3c41bcd785d9028ea8eab46a861936ba0be6c9610d60c1f54e073",
+   "fecho_sha256": "572180f89d77bb7ffa21294473ae9929907c1da4923b0d334173285bddf2f680",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "818ee7128d3e4c4ce8c403d0832c8de633a1f54e",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.HodgeCartas",
+   "arquivo": "atk-kernel/ATK/HodgeCartas.lean",
+   "sha256": "3cb33ff56ef8c2f1ee81b2b17233e97e054efe3641975bf60a4ef374801ca379",
+   "fecho_sha256": "ba1301779f4396445d4e8c7a935ede517238162b2fc10317341fd54f1429fd9a",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "aa74909982e5d273e800b77254d035348ae3950e",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.JanelaPeriodica",
+   "arquivo": "atk-kernel/ATK/JanelaPeriodica.lean",
+   "sha256": "2f5c6e4328b11cbb727512253fa3586bdbbe9c322456d6da3f57b2060231d03c",
+   "fecho_sha256": "2ce358c9b906013044a9fa1891f032e59f7a98367de0af849d463b02581f2186",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.KummerBernoulli",
+   "arquivo": "atk-kernel/ATK/KummerBernoulli.lean",
+   "sha256": "b4389c7ed844c397bf221dd774e1fe51f9e4fff97761dcb8b9d3862e8f24ec89",
+   "fecho_sha256": "21ac8bdb0a3296d8021740eac3f561aa393ca6d3495ad68f41d0f92f4e9c4fe6",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.LUPRAPressure",
+   "arquivo": "atk-kernel/ATK/LUPRAPressure.lean",
+   "sha256": "f3e4a60d8a04ad48da4669cd7e387f1e92479ce06c0a55451ca4cbe61f0c26c9",
+   "fecho_sha256": "6a20d78ccfb38004df59530ee51e4e8504c208c00cc2ff6d9c58dcf98ec4b977",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.LeisDependencia",
+   "arquivo": "atk-kernel/ATK/LeisDependencia.lean",
+   "sha256": "c291197f71fe1b881e201e858b82b236019c8aa3fef8857b9b3eee29b35cad1f",
+   "fecho_sha256": "3f1ff7066b83a2d41e22c6cf8498042ddfb1100c3d696239dd89e56d7989b366",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.LigacaoBSDTestesProvado",
+   "arquivo": "atk-kernel/ATK/LigacaoBSDTestesProvado.lean",
+   "sha256": "65c48c1a59e38177085b685597e989917333618a97037816cbbd9327c68b5a85",
+   "fecho_sha256": "03fb3053151952dce4992d924868776ef4f302020a4d1892368313c9e4df91ab",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.LogicaClassica",
+   "arquivo": "atk-kernel/ATK/LogicaClassica.lean",
+   "sha256": "89f62febf8077376cd74cc7b14ccf842c7848c9ca88e72ba5b27853dff2655e7",
+   "fecho_sha256": "0bb12acf059ffd45c07d701264c91235fef70b50b562f3dc09f30746a6ca2e7d",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N5ExactThermalAdapter",
+   "arquivo": "atk-kernel/ATK/N5ExactThermalAdapter.lean",
+   "sha256": "32f9e76292c6b9d1817088efd3a6f457bdffc490a85e5a348b952b73f35249a4",
+   "fecho_sha256": "834f3f0b74f0206b58e818011389187df2a8d276413a3789df7bb8e44a898056",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N5HadamardData",
+   "arquivo": "atk-kernel/ATK/N5HadamardData.lean",
+   "sha256": "2d144eaac31655de22360692c6313baec100e5c87300c9d34836a7f08937ae88",
+   "fecho_sha256": "376ecb7928d0f62b3705a92fca3b62981668167cb80f7b1eddcd16bbedc69e44",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N5Moments",
+   "arquivo": "atk-kernel/ATK/N5Moments.lean",
+   "sha256": "2177c9276c21d19ad8e22e52bd111844497063e5e1d469e9f048cfd459b663be",
+   "fecho_sha256": "45fc9b2a6c4fa5fc0f4f5e37ee4b039152c99868416992e1af31c0d00aa59d98",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N5RealApproximants",
+   "arquivo": "atk-kernel/ATK/N5RealApproximants.lean",
+   "sha256": "15adacaceb53298b2d31fab8b0e330ab6b355bde4668db94c5ae7ebb9d6d0f12",
+   "fecho_sha256": "d37f856086d146bdfc7d27fcaa3e039839e142927a6c1f7f2b53f82fa72719bb",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N5ShiftedIteration",
+   "arquivo": "atk-kernel/ATK/N5ShiftedIteration.lean",
+   "sha256": "e0e4a5a23a4a5a637dbfd98336c317a97ff9e3c897aaf12f621e52c9a4c2d8bb",
+   "fecho_sha256": "f7b3c0da38bd95ef81241a09b7c1f499aea6d9d562eeacf0a7eb698af4e31d0e",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N5ShiftedUniform",
+   "arquivo": "atk-kernel/ATK/N5ShiftedUniform.lean",
+   "sha256": "43fdcd0a37761e7316d881c33500966c3a1c3bbe05266db48be6fb2c7eafd8db",
+   "fecho_sha256": "e0df50356649879d360c1c269f71b04c87ef01270f051f319e882fbf02076fa5",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N5ShiftedWeights",
+   "arquivo": "atk-kernel/ATK/N5ShiftedWeights.lean",
+   "sha256": "0bc64bba5ff18dd3cf23f53e687efe047bac9618744a6b906306177df460d723",
+   "fecho_sha256": "46b1b353de2a99379fe9c6df945a8a3374de66246e5afa063663b53080ea396f",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N5SubquadraticGrowth",
+   "arquivo": "atk-kernel/ATK/N5SubquadraticGrowth.lean",
+   "sha256": "f8c7d425d2ac7e56e156dd870176ae3af16bc30f76b0ba92de791bb36dc113ea",
+   "fecho_sha256": "d2e7c1ae9b305e1de517348fc30f82d118bab4f62cf30900f91fd56a3ea3e62c",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N5TerminalReplay",
+   "arquivo": "atk-kernel/ATK/N5TerminalReplay.lean",
+   "sha256": "d7cf574d1e4de6fee4b627344c0ed1a3f0abb2028a7820c4ed276be8c49da486",
+   "fecho_sha256": "3ecd14794166503d830f5df9ad76d7923e38841b5b5e7d9b70310b1730875d93",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N5ThermalIntegralGrowth",
+   "arquivo": "atk-kernel/ATK/N5ThermalIntegralGrowth.lean",
+   "sha256": "45b742b16a40d673f364d9af8e8e1287e1724c2fbc35d6ca32a944bbb8d6f742",
+   "fecho_sha256": "524e4e2abb51bc958c08e73cc1aa67250eae5334d622a39f1bdb5b80a7d0949b",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N6CenteredSummability",
+   "arquivo": "atk-kernel/ATK/N6CenteredSummability.lean",
+   "sha256": "ad14e86559152ddfd7d3e757db0ac79caa65900f5103581e70fe4e89a0ba350b",
+   "fecho_sha256": "c324b921cbf8580680c1dcbf508964a09238712eaa759731781ff304c2dde7f6",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N6ConjugateOrder",
+   "arquivo": "atk-kernel/ATK/N6ConjugateOrder.lean",
+   "sha256": "0660757dc6ef7ec906b57fa2d83dc837dffe4ad034f97c3642a0a40682e3a584",
+   "fecho_sha256": "bd5ddc93986f6c2007da3a0d1ce6ecf79ff489243ba93a3e73caa2d2a8acc36d",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N6FiniteFactors",
+   "arquivo": "atk-kernel/ATK/N6FiniteFactors.lean",
+   "sha256": "302540f696d5c57227a2a7e2ff8f13cd739ccb5f6415f6ead5cd2fc74212150b",
+   "fecho_sha256": "6c122a175a4020d0592eee9d9ebda1df7adffc14411b95db3b515ab630214ad1",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N6HadamardPairTransport",
+   "arquivo": "atk-kernel/ATK/N6HadamardPairTransport.lean",
+   "sha256": "f42f9b73509e658a96ea3fab6b0eafb1f73d4c20aaddb9fe38d4f67896cc949c",
+   "fecho_sha256": "5653cd72b31f4a9a1a402b8f513c1f15664698b6b7453c5b89e4827949b6e7a3",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N6HistoricalCentered",
+   "arquivo": "atk-kernel/ATK/N6HistoricalCentered.lean",
+   "sha256": "a035c6cc7dfd2c7e8ea1c0fd6cc13c6c0f22056a7f923d694a3e78b6d36d33bc",
+   "fecho_sha256": "bc5f969d47078b483748b5d0388c527d32584c27d9f0e8b0b971433c62a995f3",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N6Montagem",
+   "arquivo": "atk-kernel/ATK/N6Montagem.lean",
+   "sha256": "0c0f5e4d14bbeaaea7aa9a692bec394d798d0fca1f162193a429f9e9098d0c20",
+   "fecho_sha256": "fc99fd2d21028f52d59170163e3e9d674e9da0dae7b8ce9a4952690854ab255e",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N6PairIndex",
+   "arquivo": "atk-kernel/ATK/N6PairIndex.lean",
+   "sha256": "c27c6ec60fd286d7012439a5ed5912a22574f9db3324f163413abac5bbb072c4",
+   "fecho_sha256": "c9fa417811903139e2db5517861b828b083766435fecad64e4eee0d2be5440dc",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N6QuartetUniformConvergence",
+   "arquivo": "atk-kernel/ATK/N6QuartetUniformConvergence.lean",
+   "sha256": "0f4bad5f948939d8289632abda77c033d55882de941080e32a0c3898f20792d8",
+   "fecho_sha256": "f3b206b7682c77b75bec440fe20ee16a842474927a7266d444f892408757bb71",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N6RealApproximants",
+   "arquivo": "atk-kernel/ATK/N6RealApproximants.lean",
+   "sha256": "c93e02a963b82c1a0607526e1e3d2a81ebfad969cfc5ff20d916c3bb78efb3da",
+   "fecho_sha256": "c870e14525df0875a7adf43817f106602ea8b74293e03a741b2d94484696dfc8",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N6TerminalReplay",
+   "arquivo": "atk-kernel/ATK/N6TerminalReplay.lean",
+   "sha256": "edf464928fef9bd983330d2bcecdd23b6ea8a84783904483940f25725a3f41a0",
+   "fecho_sha256": "5e1b7b8b48753a83dbf418bd099ec37badb3b273c543094c720568b1e5c5bac3",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N6XiConjugate",
+   "arquivo": "atk-kernel/ATK/N6XiConjugate.lean",
+   "sha256": "99c1d8117c9123516b63e72870358a50b5738c1665f286ea80990ccb71115307",
+   "fecho_sha256": "b174f1d5f585600dcb13a244eabb325e5fbbdf6c5283d89b5f136b9957c6a4dd",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N6ZetaConjugate",
+   "arquivo": "atk-kernel/ATK/N6ZetaConjugate.lean",
+   "sha256": "51f9076417feb47ccc7b8419f950ad589e01dd20f113eab8d59e013bdccaf18b",
+   "fecho_sha256": "8570ab060813cc0fca57d304df8c1e09994b159fb4e3b3843de0776b67534568",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N7FourPoint",
+   "arquivo": "atk-kernel/ATK/N7FourPoint.lean",
+   "sha256": "5c81ee2fc7589a26a5030116fc014a2d09d5fc11b227c36c71084c3705832272",
+   "fecho_sha256": "69be5fa6471d88743119b0939f35116ab3699ddcb561f5765f8841cd9fb88b09",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N7GaussianLocalization",
+   "arquivo": "atk-kernel/ATK/N7GaussianLocalization.lean",
+   "sha256": "373dbba04657279301b50280b516138f817f186eed11951faed2af689beb67e4",
+   "fecho_sha256": "6eea8067aa9189fbb4d0daaa07b1934ae1c3ac9752fed1c235c1e275cd4ad93a",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N7KernelObstruction",
+   "arquivo": "atk-kernel/ATK/N7KernelObstruction.lean",
+   "sha256": "9acad558f42a563f39a2728341e379f683a128d5d772918705e437df572c9795",
+   "fecho_sha256": "c2b4f9bdf670e180da5be18afecee553a4db8afe567dc65085007c8ba5f5b90a",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.N7TerminalReplay",
+   "arquivo": "atk-kernel/ATK/N7TerminalReplay.lean",
+   "sha256": "6c5b2a0c0fa90b49c3679bff20afbe801b3509ebec250312b881a2996b11a315",
+   "fecho_sha256": "34c8515e9ce918a4a2ed5b0cc4f79349007cfa3508ea1136791b74bd65d2e409",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.NPCompleteScopeAudit",
+   "arquivo": "atk-kernel/ATK/NPCompleteScopeAudit.lean",
+   "sha256": "9a37787050604d00fa5bbfd04fa77c11650c752f1d25ba824b41de5c44641cbd",
+   "fecho_sha256": "8bfa46eed4c6767b8309aafb6f91189985a09ef43572a6a353ef9a81460d601b",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.NSMinimalProducer",
+   "arquivo": "atk-kernel/ATK/NSMinimalProducer.lean",
+   "sha256": "19aaceb6cc48684041f86d6ee2f92676c5e5a3281da463292f64dd7f2197ffc2",
+   "fecho_sha256": "12c7c2584293325163346fefc97d3351064969c8758e46670984f11dad4ee55a",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.NSScalarBarrier",
+   "arquivo": "atk-kernel/ATK/NSScalarBarrier.lean",
+   "sha256": "20610e1d449a08e595ec1af31cf8a96da70af118a4428408a516db45f301c1e2",
+   "fecho_sha256": "077fa7040005ae8e9f04d95a24553b25436bcdb814e8e28fc924fa81f7749b63",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.NSScalarEnergyCounterexample",
+   "arquivo": "atk-kernel/ATK/NSScalarEnergyCounterexample.lean",
+   "sha256": "b1ffcfb71180b21ba3da1490f4169db8e761ae073f61d18bccdfa95b5a99bcdb",
+   "fecho_sha256": "d75e2094e005dd59ed16353219ecf5ac3efffa93723a1bed08da3e4cb02696c7",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.NSScalarGeneral",
+   "arquivo": "atk-kernel/ATK/NSScalarGeneral.lean",
+   "sha256": "79f4ff1aaa5d7691abaa8fec2fd4facd861c67a66a62c40ef9c8078c6547d67e",
+   "fecho_sha256": "91c635a8d3579f955a527f6210dc23ba1104044abd84f820d2443473742c274a",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.NSSpectralResidual",
+   "arquivo": "atk-kernel/ATK/NSSpectralResidual.lean",
+   "sha256": "cc52d6969943f664872e4faeb45fdffbbda0e00db942c54ddb5293047fce8769",
+   "fecho_sha256": "26a287d6c2e8d51fa2c89908d4a191358b79c9cba3f2dbbf6ca58596745df330",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.Obstrucoes",
+   "arquivo": "atk-kernel/ATK/Obstrucoes.lean",
+   "sha256": "e67312c2e72a2b90e58abf4c016b29bba041825b98d49cb12313b1016603b1fa",
+   "fecho_sha256": "bc854d0d16c47e9372f67a92bbf42c33c44d7e0941fcbb3cfda18a88e1f44826",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "aa74909982e5d273e800b77254d035348ae3950e",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.OrdemCoordenadas",
+   "arquivo": "atk-kernel/ATK/OrdemCoordenadas.lean",
+   "sha256": "9a345f66ff8890108c61ad3dec668a0044e9605e20a0a2daa4176eec1d1c18a5",
+   "fecho_sha256": "c97708ec54b39b105c219aeac8b5c6acfc052c477721b2b9a5909e03b1252ab2",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.PUCAPilotScalarReplay",
+   "arquivo": "atk-kernel/ATK/PUCAPilotScalarReplay.lean",
+   "sha256": "5f9b27e6fd0e5a3d0360709d11bbb6f7112b818cedb71ea27e5feeec9e2b093b",
+   "fecho_sha256": "ffd3026139a2560fe759fc12e12ea5a25341afef43bc186e5625a51dccac9e3a",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.PUCAStateSoundness",
+   "arquivo": "atk-kernel/ATK/PUCAStateSoundness.lean",
+   "sha256": "4fdb8370f8f7a9dc3aa27f6cfca766472956d1f573d2efd69c94896cf2722a49",
+   "fecho_sha256": "84a81a5a720aa51a9d1ded485e33e57956e816da421b170107c643b7f8646745",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ParameterCertificate",
+   "arquivo": "atk-kernel/ATK/ParameterCertificate.lean",
+   "sha256": "ad95e95a0eebf4e78e07851ca0202a50815990df130d4b3ffe44ffc02311e3ba",
+   "fecho_sha256": "070018790088303fea664cddf0cb850258770598b4e0407e919d9f8f78638b39",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.PerelmanNSAxialGain",
+   "arquivo": "atk-kernel/ATK/PerelmanNSAxialGain.lean",
+   "sha256": "3448ef13a72872c3f9aea1ff44621414f1ca52d21285f01aa00deacc74588f0b",
+   "fecho_sha256": "ac285ac9db9075d89ef228f5db2381efbec4da7d78bf2e94464874ecc2c8fb70",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.PerelmanNSAxialPhysical",
+   "arquivo": "atk-kernel/ATK/PerelmanNSAxialPhysical.lean",
+   "sha256": "8ea09cdb91cde87f15d2adbf7ff3606f89558c8e83100c69264d2a6aeeec3e86",
+   "fecho_sha256": "f8feee87cca9466ecf79f11faf64acf162c99e33dee9dc0ab2975cbebb33489e",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.PerelmanNSDivCurlLocal",
+   "arquivo": "atk-kernel/ATK/PerelmanNSDivCurlLocal.lean",
+   "sha256": "5b0eb15721a2354ee4027170ac269c711827ed8b25ea36794dc4bb285971e5db",
+   "fecho_sha256": "8042590939ca8b0510640bffb59066b2e16d5a1c03887fb987870969d4018be6",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.PerelmanNSFieldReplay",
+   "arquivo": "atk-kernel/ATK/PerelmanNSFieldReplay.lean",
+   "sha256": "e924fd9e3181d033ae71b27d65795eea30f49c6fbb1853590765947d30e13c3c",
+   "fecho_sha256": "db7322775ab1fdd3742ae26f3fb84104b8fa7c08c50b033375494170b4f9d60d",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.PerelmanNSScalarYoung",
+   "arquivo": "atk-kernel/ATK/PerelmanNSScalarYoung.lean",
+   "sha256": "1414b3265b64b324195dfed66e6bddae9a48a004e08ff42ba11b308f89578f7f",
+   "fecho_sha256": "7f90c7586540607955c1fe81fb57bb643f7b1cfc8304c8e6fff6838ada9e9bd6",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.PerelmanNSTemporalResidual",
+   "arquivo": "atk-kernel/ATK/PerelmanNSTemporalResidual.lean",
+   "sha256": "aac9aeee3ec3e4652b5b40db3bfb5cdff12da4f3ab14be55da9817b7c74bd21d",
+   "fecho_sha256": "fd5996396765bfec7cb7567ef92f4b952540a2d7f3c1591bd1f4cfbca8062b89",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.PerelmanNSWeightedGain",
+   "arquivo": "atk-kernel/ATK/PerelmanNSWeightedGain.lean",
+   "sha256": "767ca7f724f42cc40cc4393c0a9b5d107ca68063b8fea8fddfd8c6d909c77e71",
+   "fecho_sha256": "c86bf1f1ff99de60e3e08dfa31a0ba28814ed5463e2a34f5ddf5efb7694ff6f3",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.PonteBSDRestante",
+   "arquivo": "atk-kernel/ATK/PonteBSDRestante.lean",
+   "sha256": "3e234c43169d174328dcc197fa53233f6f332b844f565a20fe57cac1fc27e082",
+   "fecho_sha256": "13f3f22f35e9f18c6bb28b77624a0abfffe0fa89af5abd50bea37e36a37ff1a6",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.PonteBSDRestanteRefutation",
+   "arquivo": "atk-kernel/ATK/PonteBSDRestanteRefutation.lean",
+   "sha256": "53eab20b75732b3dbb201ab40a0c0c85f4cbf9ba28faf6c7dbbce1ca53f1486f",
+   "fecho_sha256": "7153c34d655801b9e03d8fff85d3d28a62bd255d23919d98eaa1c857d416be59",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.PonteCoefCurva32",
+   "arquivo": "atk-kernel/ATK/PonteCoefCurva32.lean",
+   "sha256": "e9f392a132ca0543ce52e6038f67f3eea5cb3d33593de26b79ca074715ed1ee4",
+   "fecho_sha256": "20219565516666061f9f0a7ce1934cdcaf7db84d6314213e16461b779e090150",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.PonteFatoresCurva32",
+   "arquivo": "atk-kernel/ATK/PonteFatoresCurva32.lean",
+   "sha256": "ca9b1696833ac3d4d136280b9f8e85fd294faf191ab353309fa1002d2a1fb53d",
+   "fecho_sha256": "457d08b9e31bd99b598fa6a4dab194a614030a55c6b76331ef9dceb5ed10ca42",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.PonteModularCurva32",
+   "arquivo": "atk-kernel/ATK/PonteModularCurva32.lean",
+   "sha256": "3048480397e968bf58e97b4871c7b21c57c37046d9f4f4f9e98bf51e27c6d064",
+   "fecho_sha256": "278b3635300805f78fc0452eecba872c0d85be49831888f80a43a306b8df3778",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.PrimeCellFloor.Arithmetic",
+   "arquivo": "atk-kernel/ATK/PrimeCellFloor/Arithmetic.lean",
+   "sha256": "0e790976a640d5d2eda21efd39f0cf0ecd45a7e0bcc346a2776ad4ced9a1d67d",
+   "fecho_sha256": "41880f971d8d1793567e5ad61edc2cdd20288a67e6cce0ebd36ba61d357c8d12",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.PrimeCellFloor.CellBounds",
+   "arquivo": "atk-kernel/ATK/PrimeCellFloor/CellBounds.lean",
+   "sha256": "7066c6f548d3e4f1b558b4539d0eeaa7acbb59a49f9fbb171c5cb363ada76b85",
+   "fecho_sha256": "90d56db3979dc79ea4e8a18b606232d8cdc28f082a7585304bfe6804f0d06888",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.PrimeCellFloor.GainObstruction",
+   "arquivo": "atk-kernel/ATK/PrimeCellFloor/GainObstruction.lean",
+   "sha256": "797492d46b716c3dafb32cc924300ed2b2924541978e6bb5c39476ed0da0e0db",
+   "fecho_sha256": "15c7ae929802ea307e3ab6a16ec9c80088dc932fcd939fcf05f130e76a20ebf9",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.QuebraNaoRH",
+   "arquivo": "atk-kernel/ATK/QuebraNaoRH.lean",
+   "sha256": "dbaacfe53d808f7ac9ae63fba71700940d364d48ddc6d0e3ae59783294217d95",
+   "fecho_sha256": "1494354bb614032741eb7ceeda71da5b0a5494f68e07bd00eec77ff283b3392b",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.R01TerminalAudit",
+   "arquivo": "atk-kernel/ATK/R01TerminalAudit.lean",
+   "sha256": "0a9155b6ac152ebec8b045bcbf5ff0074af2a302a608410ba7d8fbc8abc43bbf",
+   "fecho_sha256": "181c0d2c48d3ecfcb145920d9fc52ab8c63f36d341aa179177a45d8a1e1aba8a",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.RHBilateral",
+   "arquivo": "atk-kernel/ATK/RHBilateral.lean",
+   "sha256": "b7711a1f91fde72b0c4617a201232635a8d930523443275a47d6437ba41ec544",
+   "fecho_sha256": "434e0c3f75150169718a9e7be6ed14b78e8282a902b2f828f944eea351ba9f94",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.RHCD3Insuficiente",
+   "arquivo": "atk-kernel/ATK/RHCD3Insuficiente.lean",
+   "sha256": "25e1e0402340daf27bda0363fbfe3783ba1c5447aa2fd8dd2bcc7c57acf048b2",
+   "fecho_sha256": "ce961247574bfddfdf22f1e4d1d559ed632edb7987eb27a920d712ba8d6c8e84",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "818ee7128d3e4c4ce8c403d0832c8de633a1f54e",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.RHIndependentReduction",
+   "arquivo": "atk-kernel/ATK/RHIndependentReduction.lean",
+   "sha256": "61978132d47e20d888058480b1dad617cff87b218d931d6a9cf5d9bec9e8f23a",
+   "fecho_sha256": "74ff030c82a5fe7c0a6ae1d48deabf181ac97c0570526e0511c2cdb75cacdc31",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.RaizesReplay20261228",
+   "arquivo": "atk-kernel/ATK/RaizesReplay20261228.lean",
+   "sha256": "fa8bfc868e6ce597dcb0f5001556e48d5daf318d390baf0c0fc27bc799bf63d2",
+   "fecho_sha256": "e8b6bffbfff7d2403586a472f4aec8c5745c617fd6a30e078b04c1130c674304",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ResidualFrontier",
+   "arquivo": "atk-kernel/ATK/ResidualFrontier.lean",
+   "sha256": "7cb035b0259e771219bd984c41caf6d4e9fbcc3bc1b86022d379d4036f34bda8",
+   "fecho_sha256": "f8714026383a74272a4cca6f9a400e6e9b678207948f8f2abb4845709629b13f",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "818ee7128d3e4c4ce8c403d0832c8de633a1f54e",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ResidualFrontierRH",
+   "arquivo": "atk-kernel/ATK/ResidualFrontierRH.lean",
+   "sha256": "de41478f6c7b6b1cf5c1968e8fdef0b86de944b286508a80911e250768b951c1",
+   "fecho_sha256": "bc4fa9e51e30607728b78653b8de0397ff83029bcf56647674e5073f235600ee",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ResidualFrontierRHPoli",
+   "arquivo": "atk-kernel/ATK/ResidualFrontierRHPoli.lean",
+   "sha256": "9a54b31df80348dd037a54b071aa125d7b67778e067a5ae2563df59cf3d5796a",
+   "fecho_sha256": "df6e917c590e677bbfeb1def8a35dd56cafecb1ffa5e426f568377d341a1e746",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ResidualFrontierRotas",
+   "arquivo": "atk-kernel/ATK/ResidualFrontierRotas.lean",
+   "sha256": "8673032016c601abf3020251520026edfaaeb2372acf83ba4c2282072c7e5a3d",
+   "fecho_sha256": "e74ee11d9593e1d7c1a1fad203a557a29d90fc84b8ff30bd12cb4d335ed58516",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "aa74909982e5d273e800b77254d035348ae3950e",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ResidualResolution",
+   "arquivo": "atk-kernel/ATK/ResidualResolution.lean",
+   "sha256": "65116631ed7269bdf7a30b9e1a015606fc3e8f1c6c1b473e8fd3eb3aa5acdc52",
+   "fecho_sha256": "dc51a6f0ae4b4f2e28fe896e0e763a96572e05cecb44e3b9177b42a275750da2",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ResidualVarianceDelta",
+   "arquivo": "atk-kernel/ATK/ResidualVarianceDelta.lean",
+   "sha256": "d2957d0e6c6d01b2a97a6d88adcd6176c5a133acf1eb5855b1c8c7ab6ba50a18",
+   "fecho_sha256": "f3c01f2adb4f11d6365e4ca1ba59bb51fd2f15ab39c9c757917e5bf969b2a762",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ResiduoMoebius",
+   "arquivo": "atk-kernel/ATK/ResiduoMoebius.lean",
+   "sha256": "88898cebef977febc5a09018ee2c8a6fc81ee7cf5c7408e8e2985a3e446717b9",
+   "fecho_sha256": "e497d72fd591b198d74148d2da78a5dfc316f5a5be725f8cf4fe9d83296bdf36",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ResiduoPontual",
+   "arquivo": "atk-kernel/ATK/ResiduoPontual.lean",
+   "sha256": "ef2b94c7c6dfe04b2b4894fc9c4f2e80d0de0c11d774f3bacd1a7be31a2a71e6",
+   "fecho_sha256": "4dac6a095c2fed4b87e6e97f1e74cff1ffdb39bf249d0a6258834e716816eff9",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ResiduosExatos",
+   "arquivo": "atk-kernel/ATK/ResiduosExatos.lean",
+   "sha256": "a51121ce74c8893f7895c49358348e151947a6c687618363aeb8eb8daa21865c",
+   "fecho_sha256": "2492f777ed04e3449c2d33634797b8ecc88138999f999452334db773bcf1dfe8",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "aa74909982e5d273e800b77254d035348ae3950e",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.RotaNaoSuavizada",
+   "arquivo": "atk-kernel/ATK/RotaNaoSuavizada.lean",
+   "sha256": "080270ba03686b91ccc8aeb0ffb9f61bdd1938b736c9627f1c3e8061e7aee363",
+   "fecho_sha256": "d46938844d14414f8eefdec6f2c6339060d608cf9e43b0731f4f89bb226fa066",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.Round11Audit",
+   "arquivo": "atk-kernel/ATK/Round11Audit.lean",
+   "sha256": "ab0b795549de01cae53f7e3ce12ec8fa7fbf62ffd4b542d9f5c1c7e749ced686",
+   "fecho_sha256": "107b2cad60e4c0e44d07efed6d6c598483e280684a71f37d27d0a205aaa13f08",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.Row1103ExactReplay",
+   "arquivo": "atk-kernel/ATK/Row1103ExactReplay.lean",
+   "sha256": "0dff4cb5e663caf317126598ccf5052dda91b24b9e4158bbca2d6ec45c9a29b5",
+   "fecho_sha256": "b381a4ddc3ee63635e3b2ea50c3735b20b24bc56523faefcd76ddfb676abfbea",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ScaffoldHeegner",
+   "arquivo": "atk-kernel/ATK/ScaffoldHeegner.lean",
+   "sha256": "3c3730a4fa2502b9abda2cdeab8fe1d45c59ee0fdff74293c02dfc78fd5410ef",
+   "fecho_sha256": "3f4eb90f9afec472daedcd700bf95ffc70782eca15b3ecb0bc535a86ee424d5a",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.SetaDN",
+   "arquivo": "atk-kernel/ATK/SetaDN.lean",
+   "sha256": "0aa6071ceaff994a86fb0c25c01acd83604555b94f6fe6734c2114a6a599002a",
+   "fecho_sha256": "02bef6e38a6dfd4440b5e6ded36d6dec132c792fbf75c4f57175af7156f293e9",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.SubelosBeal",
+   "arquivo": "atk-kernel/ATK/SubelosBeal.lean",
+   "sha256": "3050ba83075374c8a8d422e73bbc2de68b6c43e0030715fc5023038c6fe0a34b",
+   "fecho_sha256": "48e5a97109d9342aac32b4eb7aaa9eb448ba48436e7cc4321fe582df5c611dea",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.SubelosOutros",
+   "arquivo": "atk-kernel/ATK/SubelosOutros.lean",
+   "sha256": "57f9114765bc0ea174afda34e4b4a0a72011df7924799dc82ec1b6b78ffd7af4",
+   "fecho_sha256": "ddab2dc80f2529ad98dcb3fc293d04a68cd02f4287bad5a3b8848661363a128e",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.SubelosRH",
+   "arquivo": "atk-kernel/ATK/SubelosRH.lean",
+   "sha256": "5b96ea9173ae0e43890f8425c17d609e5dec04f5ace757d88480e588e02696e2",
+   "fecho_sha256": "8755c50f40e39f606d7b7c859e44716b0f33be5669be1629797c2f677c3f5c7a",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.TerminalFoundation",
+   "arquivo": "atk-kernel/ATK/TerminalFoundation.lean",
+   "sha256": "beeb7c1522546c166f7ece20a210fb2dacc3a7d0d733d9e49dc4631247a29e3b",
+   "fecho_sha256": "8fd345ab78d7d3a89206e9b82c0ededbc9d1bd3b9330ea59776e5ded6e083981",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.TerminalObligationAudit",
+   "arquivo": "atk-kernel/ATK/TerminalObligationAudit.lean",
+   "sha256": "2c34d70835c0bb04727e112fa04198b6a83db792b9c92e22dcb5bc60ca7bc9d4",
+   "fecho_sha256": "49823fcb198e3cf4e47656b6fd974662c2ad6cdc2021f412e8e5334db07a7525",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.TerminalReductionDelta",
+   "arquivo": "atk-kernel/ATK/TerminalReductionDelta.lean",
+   "sha256": "4019be177c6cd14e51f53b826ad9c9e6fbef5ec52c736ac60cced64831372157",
+   "fecho_sha256": "f02d2fdf6c67d186c0ae1c9773c367547a9645188b3a46f2e007120bffbb9b56",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.TerminalWitnesses",
+   "arquivo": "atk-kernel/ATK/TerminalWitnesses.lean",
+   "sha256": "11013c1324263e910f4aa0ef825a6dc6fc23e35e11d1ab11973a709d5f34d92e",
+   "fecho_sha256": "f94e476251b897753e34d4a55a345e72eaa0293c4b9fa6a0ac214af20fbad64e",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "2d056284351814e2c2fab5de2c95c646c0af0b72",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.TransporteDBN",
+   "arquivo": "atk-kernel/ATK/TransporteDBN.lean",
+   "sha256": "432e469ed25c3bb345057e68599bebd359a42c64620979116dac93b75269e642",
+   "fecho_sha256": "472bd66c605ed4a6e43a36d0f8f089acbbd1e94bd3dac67ec96fd420caec70a5",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.TresZeros",
+   "arquivo": "atk-kernel/ATK/TresZeros.lean",
+   "sha256": "c6cddb1be91f0021d64876514d970c31b7a798df43a791db941c562982850c16",
+   "fecho_sha256": "6623f8a3dc67212d95e9ff14a1b28041e84ddd74262844c272f5cf80bd69cb6a",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.TruncamentoCauda",
+   "arquivo": "atk-kernel/ATK/TruncamentoCauda.lean",
+   "sha256": "020684451cda5e4c50f2424acb3e5847446e986b9a2eac5d3158fe050d799408",
+   "fecho_sha256": "d147a93f789ce1d77828a32434f0d29d72f433fae78534fb32243e41636f88e3",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "aa74909982e5d273e800b77254d035348ae3950e",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.UniversalResolution",
+   "arquivo": "atk-kernel/ATK/UniversalResolution.lean",
+   "sha256": "b538c319095564f1fbf1576b9fb055ad4d09e40ab758ac191175ba0e3c80261a",
+   "fecho_sha256": "ecb095d7dd56f086e2f96a61d4c1ecd972fb8f55f452e89ae467a25cedac4da0",
+   "motivo": "FECHO_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729",
+    "mesmo_sha256": true,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.VarianciaPeriodica",
+   "arquivo": "atk-kernel/ATK/VarianciaPeriodica.lean",
+   "sha256": "87ae893888c25b0308557151ddfdb7d7948c6e3541b1666017c8b5d29733124c",
+   "fecho_sha256": "3a0c18bcbf81e612ef90799756fa4d5f3b8fccc4eccee365ad17283733f01c30",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.VonKoch.CotaImplicaRH",
+   "arquivo": "atk-kernel/ATK/VonKoch/CotaImplicaRH.lean",
+   "sha256": "935f2c38216da4f02a939fadf980751760edfabfc310bce1d3d045d4e7c9617b",
+   "fecho_sha256": "180f8a274f7b62afd59eeafa7440125dfafb468734a12fb532a7e1c82e43388f",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.WeightedVarianceHistorical",
+   "arquivo": "atk-kernel/ATK/WeightedVarianceHistorical.lean",
+   "sha256": "a8a1a0b4bd8a1cd88b85f434e284ca8c42ce3a46116d7ddd5b9b7823ee893368",
+   "fecho_sha256": "c2e9471ee48ddfd2b0f23aa262f09b6a8a3ee95c667cee2a00a961b1cf692cab",
+   "motivo": "NUNCA_COMPILADO",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "SEM_RESULTADO",
+    "commit_fonte": "sem commit",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.YMOsterwalderSchrader",
+   "arquivo": "atk-kernel/ATK/YMOsterwalderSchrader.lean",
+   "sha256": "e1ef42e9674b77c0396251679faff087e7867f937629493ea60227796a4335ac",
+   "fecho_sha256": "ec9ebb81c233af15f160a6b4a89a07e51c746d1276abc5b3c9e0cac96cfe2fda",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "818ee7128d3e4c4ce8c403d0832c8de633a1f54e",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZeroInfinito",
+   "arquivo": "atk-kernel/ATK/ZeroInfinito.lean",
+   "sha256": "5317cdd11ff660e509ad67f9fa86b1fd7f2442b00cfb17934edb89fe4da8d95c",
+   "fecho_sha256": "7db3e590122c968faa2ed4608cb5e3dd4f39c12e16e691f7fb9534307c5f1108",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  },
+  {
+   "modulo": "ATK.ZerosTruncados",
+   "arquivo": "atk-kernel/ATK/ZerosTruncados.lean",
+   "sha256": "33b623346de990a06d39ed61245d5a199f49bdd47567081153d476ecd88b9daa",
+   "fecho_sha256": "c2bd68e7dbbb32dbe05acd0daa83ac9283f6e9b7b9f0351ee047cd0944ec5d5b",
+   "motivo": "FONTE_MUDOU",
+   "lote": 0,
+   "estado_plano": "FORA_DA_RODADA",
+   "ultimo_resultado_kernel": {
+    "estado": "COMPILADO",
+    "commit_fonte": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d",
+    "mesmo_sha256": false,
+    "mesmo_fecho": false
+   }
+  }
+ ]
+}

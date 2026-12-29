@@ -1,6 +1,6 @@
 # Dependências preenchidas do FINAL_ROOT
 
-Gerado por `atk-kernel/mcnf/dependencias_preenchidas.py` em 2026-12-28. Nenhum estado mudou: nenhum produtor está sem hipóteses sobre o modelo designado.
+Gerado por `atk-kernel/mcnf/dependencias_preenchidas.py` em 2026-12-29. Nenhum estado mudou: nenhum produtor está sem hipóteses sobre o modelo designado.
 
 | Id | Estado | Preenchimento | Produtor principal (arquivo, teorema) | Parâmetro que falta | Kernel |
 |---|---|---|---|---|---|
@@ -9,8 +9,8 @@ Gerado por `atk-kernel/mcnf/dependencias_preenchidas.py` em 2026-12-28. Nenhum e
 | B6 | PROOF_REQUIRED | SO_TESTEMUNHA_OU_VACUO (2) | `atk-kernel/ATK/Intersections/BSDCertifiedEdges.lean:56` `low_not_high` | `antecedente da implicação` | COMPILADO |
 | B7 | PROOF_REQUIRED | SO_TESTEMUNHA_OU_VACUO (1) | `atk-kernel/ATK/F1YM.lean:40` `vale_no_vacuo` | `antecedente da implicação` | ACEITO_NO_FECHO_AUDITADO |
 | B8 | PROOF_REQUIRED | SEM_PECA | sem produtor no núcleo | `∀ (n A B C : ℕ), 4 ≤ n → 0 < A → 0 < B → A.Coprime B → A ^ n + B ^ n ≠ C ^ 2; ∀ (n A B C : ℕ), 3 ≤ n → 0 < A → 0 < B → A` | sem módulo |
-| O1 | OPEN_MATH | PRODUTORES_CONDICIONAIS (4) | `atk-kernel/ATK/CapturaRH.lean:82` `captura_suficiente` | `{C : ℝ} (h : ∀ N : ℕ, Real.log (Real.log ((N : ℝ) + 2)) - C ≤ ∑ j ∈ range N, η j)` | COMPILADO |
-| O1m | OPEN_MATH | PRODUTORES_CONDICIONAIS (20) | `atk-kernel/ATK/Conditional/Riemann.lean:57` `DN_tendsto_zero` | `(h : UniformLogBound)` | ACEITO_NO_FECHO_AUDITADO |
+| O1 | OPEN_MATH | PRODUTORES_CONDICIONAIS (3) | `atk-kernel/ATK/CapturaRH.lean:82` `captura_suficiente` | `{C : ℝ} (h : ∀ N : ℕ, Real.log (Real.log ((N : ℝ) + 2)) - C ≤ ∑ j ∈ range N, η j)` | COMPILADO |
+| O1m | OPEN_MATH | PRODUTORES_CONDICIONAIS (16) | `atk-kernel/ATK/Conditional/Riemann.lean:57` `DN_tendsto_zero` | `(h : UniformLogBound)` | ACEITO_NO_FECHO_AUDITADO |
 | O2 | OPEN_MATH | PRODUTORES_CONDICIONAIS (1) | `atk-kernel/ATK/UnifiedObligations.lean:136` `O2_lado_prova` | `(h : ∀ B, bealCaixa B)` | COMPILADO |
 | O3 | OPEN_MATH | PRODUTORES_CONDICIONAIS (4) | `atk-kernel/ATK/AdaptiveRoutes.lean:55` `ns_split_bound` | `(M : NSModel) (h : ∀ u, M.Admissible u → ∀ T : ℝ, 0 < T → M.SmoothOn u T → ∃ B C : ℝ, (∀ t ∈ Set.Ico 0 T, t ≤ T/2 → M.en` | COMPILADO |
 | O4 | OPEN_MATH | SEM_PECA | sem produtor no núcleo | `∀ (M : ATK.Conditional.PvsNP.ComplexityModel) (SAT : M.Lang), SAT ∉ M.P` | sem módulo |
@@ -23,6 +23,30 @@ Gerado por `atk-kernel/mcnf/dependencias_preenchidas.py` em 2026-12-28. Nenhum e
 | L5 | PARAMETER_UNRESOLVED | SEM_PECA | sem produtor no núcleo | `Nonempty ATK.Conditional.YangMills.YMModel` | sem módulo |
 | B10 | PROOF_REQUIRED | SEM_PECA | sem produtor no núcleo | `Filter.Tendsto (fun T => ↑(ATK.BohrLandau.todos T).ncard / T) Filter.atTop Filter.atTop` | sem módulo |
 | Mod | PROOF_REQUIRED | PRODUTORES_CONDICIONAIS (5) | `atk-kernel/ATK/BSDContinuationBound.lean:28` `modularidade_of_refined` | `(hO7 : ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto)` | COMPILADO |
+
+## O que falta para cada uma virar prova incondicional
+
+| Id | Situação | Melhor produtor | Hipótese a descarregar | Falta |
+|---|---|---|---|---|
+| B2 | HIPOTESE_ABERTA | `atk-kernel/ATK/Exact.lean:230 flt_of_beal` | `Beal` | provar a hipótese do produtor (ou refutá-la) com prova interna aceita pelo kernel |
+| B5 | SEM_ROTA | `nenhum` | `o próprio enunciado` | não existe no núcleo teorema que conclua o tipo; falta o próprio enunciado mínimo como prova |
+| B6 | SEM_ROTA | `nenhum` | `o próprio enunciado` | não existe no núcleo teorema que conclua o tipo; falta o próprio enunciado mínimo como prova |
+| B7 | SEM_ROTA | `nenhum` | `o próprio enunciado` | não existe no núcleo teorema que conclua o tipo; falta o próprio enunciado mínimo como prova |
+| B8 | SEM_ROTA | `nenhum` | `o próprio enunciado` | não existe no núcleo teorema que conclua o tipo; falta o próprio enunciado mínimo como prova |
+| O1 | HIPOTESE_ABERTA | `atk-kernel/ATK/LogMajorantFinalProducer.lean:18 uniformBound` | `Certificate` | provar a hipótese do produtor (ou refutá-la) com prova interna aceita pelo kernel |
+| O1m | HIPOTESE_EQUIVALENTE_AO_PROBLEMA | `atk-kernel/ATK/DescargaCondicionais.lean:139 necessidade_de_entradas` | `RiemannHypothesis` | a hipótese é equivalente à própria obrigação no núcleo: descarregá-la é provar o problema |
+| O2 | HIPOTESE_ABERTA | `atk-kernel/ATK/UnifiedObligations.lean:136 O2_lado_prova` | `∀ B, bealCaixa B` | provar a hipótese do produtor (ou refutá-la) com prova interna aceita pelo kernel |
+| O3 | HIPOTESE_ABERTA | `atk-kernel/ATK/Conditional/NavierStokesResearchProgram.lean:58 enstrophyAPrioriBound_of_researchPrograms` | `∀ u₀, M.Admissible u₀ → ∀ T : ℝ, 0 < T → M.SmoothOn u₀ T → EnstrophyControlProgram M u₀ T` | provar a hipótese do produtor (ou refutá-la) com prova interna aceita pelo kernel |
+| O4 | SEM_ROTA | `nenhum` | `o próprio enunciado` | não existe no núcleo teorema que conclua o tipo; falta o próprio enunciado mínimo como prova |
+| O5 | SEM_ROTA | `nenhum` | `o próprio enunciado` | não existe no núcleo teorema que conclua o tipo; falta o próprio enunciado mínimo como prova |
+| O6 | HIPOTESE_ABERTA | `atk-kernel/ATK/Conditional/BSDResearchProgram.lean:40 rankOpen_of_researchPrograms` | `∀ E, 2 ≤ M.analyticRank E → BSDHigherRankProgram M E` | provar a hipótese do produtor (ou refutá-la) com prova interna aceita pelo kernel |
+| O7 | SEM_ROTA | `nenhum` | `o próprio enunciado` | não existe no núcleo teorema que conclua o tipo; falta o próprio enunciado mínimo como prova |
+| O8 | HIPOTESE_ABERTA | `atk-kernel/ATK/Conditional/YangMillsResearchProgram.lean:55 constructiveYM4D_of_researchPrograms` | `∀ G, M.CompactSimple G → YM4DResearchProgram M G` | provar a hipótese do produtor (ou refutá-la) com prova interna aceita pelo kernel |
+| L3 | SEM_ROTA | `nenhum` | `o próprio enunciado` | não existe no núcleo teorema que conclua o tipo; falta o próprio enunciado mínimo como prova |
+| L4 | SEM_ROTA | `nenhum` | `o próprio enunciado` | não existe no núcleo teorema que conclua o tipo; falta o próprio enunciado mínimo como prova |
+| L5 | SEM_ROTA | `nenhum` | `o próprio enunciado` | não existe no núcleo teorema que conclua o tipo; falta o próprio enunciado mínimo como prova |
+| B10 | SEM_ROTA | `nenhum` | `o próprio enunciado` | não existe no núcleo teorema que conclua o tipo; falta o próprio enunciado mínimo como prova |
+| Mod | DEPENDE_DE_OUTRA_OBRIGACAO | `atk-kernel/ATK/Intersections/BSDCertifiedEdges.lean:13 modularity_edge` | `RefinedOpen actual` | descarregar antes O7 |
 
 ## Condições do índice
 
