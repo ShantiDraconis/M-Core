@@ -262,6 +262,46 @@ theorem DN_iInf_zero_of_exact_error_budget (a : ℕ → ℝ)
 #print axioms DN_tagged_residual_zero
 #print axioms DN_iInf_zero_of_exact_error_budget
 
+
+/-- Exact telescoping identity: the budget is a weighted mean, not an
+    independent source of decay. -/
+theorem DN_exact_budget_identity (a : ℕ → ℝ) (N : ℕ) :
+    DN 0 + ∑ n ∈ Finset.range N, DN_exactError a n =
+      DN N + ∑ n ∈ Finset.range N, a n * DN n := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    rw [Finset.sum_range_succ, Finset.sum_range_succ]
+    have h := DN_exactError_identity a N
+    push_cast at *
+    linarith only [ih, h]
+
+theorem DN_exact_budget_upper (a : ℕ → ℝ) (ha : ∀ n, 0 ≤ a n) (N : ℕ) :
+    DN 0 + ∑ n ∈ Finset.range N, DN_exactError a n ≤
+      DN 0 * (1 + ∑ n ∈ Finset.range N, a n) := by
+  rw [DN_exact_budget_identity, mul_add, mul_one, Finset.mul_sum]
+  apply add_le_add (DN_le_DN_zero N)
+  apply Finset.sum_le_sum
+  intro n hn
+  rw [mul_comm (DN 0) (a n)]
+  exact mul_le_mul_of_nonneg_left (DN_le_DN_zero n) (ha n)
+
+/-- A positive uniform floor survives every nonnegative weighting. -/
+theorem DN_exact_budget_floor (a : ℕ → ℝ) (ha : ∀ n, 0 ≤ a n)
+    (L : ℝ) (hL : ∀ n, L ≤ DN n) (N : ℕ) :
+    L * (1 + ∑ n ∈ Finset.range N, a n) ≤
+      DN 0 + ∑ n ∈ Finset.range N, DN_exactError a n := by
+  rw [DN_exact_budget_identity, mul_add, mul_one, Finset.mul_sum]
+  apply add_le_add (hL N)
+  apply Finset.sum_le_sum
+  intro n hn
+  rw [mul_comm L (a n)]
+  exact mul_le_mul_of_nonneg_left (hL n) (ha n)
+
+#print axioms DN_exact_budget_identity
+#print axioms DN_exact_budget_upper
+#print axioms DN_exact_budget_floor
+
 end ATK.RiemannConcrete
 
 #print axioms ATK.RiemannConcrete.residualSq_nonneg
