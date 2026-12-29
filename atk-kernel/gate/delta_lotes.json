@@ -1,134 +1,145 @@
 {
  "schema": "mcore.gate.v1/lotes",
  "fonte": "gate/delta_modules.txt",
- "total": 10,
+ "total": 14,
  "regra": "ordem topológica; dependências do delta sempre antes; falha de dependência bloqueia só os dependentes",
- "dependencias_ATK_fora_do_delta": 58,
+ "dependencias_ATK_fora_do_delta": 108,
  "lotes": [
   {
    "lote": 1,
-   "n_modulos": 10,
+   "n_modulos": 7,
    "profundidades": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7
+    0
    ],
    "modulos": [
     {
-     "modulo": "ATK.D256Tail.PrimitiveReplay",
-     "arquivo": "atk-kernel/ATK/D256Tail/PrimitiveReplay.lean",
+     "modulo": "ATK.BSDRankUnconditionalBridge",
+     "arquivo": "atk-kernel/ATK/BSDRankUnconditionalBridge.lean",
      "profundidade": 0,
      "depende_no_delta": []
     },
     {
-     "modulo": "ATK.D256Tail.ZetaReplay",
-     "arquivo": "atk-kernel/ATK/D256Tail/ZetaReplay.lean",
+     "modulo": "ATK.BealFermatDescent",
+     "arquivo": "atk-kernel/ATK/BealFermatDescent.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.HodgeLefschetzTransport",
+     "arquivo": "atk-kernel/ATK/HodgeLefschetzTransport.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.NSClassicalConsumers",
+     "arquivo": "atk-kernel/ATK/NSClassicalConsumers.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.NSTerminalLocalDischarge",
+     "arquivo": "atk-kernel/ATK/NSTerminalLocalDischarge.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.RiemannConcrete",
+     "arquivo": "atk-kernel/ATK/RiemannConcrete.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.Intersections.BSDCertifiedEdges",
+     "arquivo": "atk-kernel/ATK/Intersections/BSDCertifiedEdges.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    }
+   ]
+  },
+  {
+   "lote": 2,
+   "n_modulos": 7,
+   "profundidades": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "modulos": [
+    {
+     "modulo": "ATK.HodgeB5TransportAdapter",
+     "arquivo": "atk-kernel/ATK/HodgeB5TransportAdapter.lean",
      "profundidade": 1,
      "depende_no_delta": [
-      "ATK.D256Tail.PrimitiveReplay"
+      "ATK.HodgeLefschetzTransport"
      ]
     },
     {
-     "modulo": "ATK.D256Tail.TableReplay",
-     "arquivo": "atk-kernel/ATK/D256Tail/TableReplay.lean",
+     "modulo": "ATK.NSSmallDataO3",
+     "arquivo": "atk-kernel/ATK/NSSmallDataO3.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.NSClassicalConsumers",
+      "ATK.NSTerminalLocalDischarge"
+     ]
+    },
+    {
+     "modulo": "ATK.TerminalWitnesses",
+     "arquivo": "atk-kernel/ATK/TerminalWitnesses.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.BealFermatDescent",
+      "ATK.RiemannConcrete"
+     ]
+    },
+    {
+     "modulo": "ATK.NSEnstrThreshold",
+     "arquivo": "atk-kernel/ATK/NSEnstrThreshold.lean",
      "profundidade": 2,
      "depende_no_delta": [
-      "ATK.D256Tail.PrimitiveReplay",
-      "ATK.D256Tail.ZetaReplay"
+      "ATK.NSClassicalConsumers",
+      "ATK.NSSmallDataO3",
+      "ATK.NSTerminalLocalDischarge"
      ]
     },
     {
-     "modulo": "ATK.D256Tail.TableConcrete",
-     "arquivo": "atk-kernel/ATK/D256Tail/TableConcrete.lean",
+     "modulo": "ATK.NSScaledSmallDataO3",
+     "arquivo": "atk-kernel/ATK/NSScaledSmallDataO3.lean",
      "profundidade": 3,
      "depende_no_delta": [
-      "ATK.D256Tail.PrimitiveReplay",
-      "ATK.D256Tail.TableReplay",
-      "ATK.D256Tail.ZetaReplay"
+      "ATK.NSClassicalConsumers",
+      "ATK.NSEnstrThreshold",
+      "ATK.NSSmallDataO3",
+      "ATK.NSTerminalLocalDischarge"
      ]
     },
     {
-     "modulo": "ATK.D256Tail.SparseBreakpoints",
-     "arquivo": "atk-kernel/ATK/D256Tail/SparseBreakpoints.lean",
+     "modulo": "ATK.NSEnergySafeEntry",
+     "arquivo": "atk-kernel/ATK/NSEnergySafeEntry.lean",
      "profundidade": 4,
      "depende_no_delta": [
-      "ATK.D256Tail.PrimitiveReplay",
-      "ATK.D256Tail.TableConcrete",
-      "ATK.D256Tail.TableReplay",
-      "ATK.D256Tail.ZetaReplay"
+      "ATK.NSClassicalConsumers",
+      "ATK.NSEnstrThreshold",
+      "ATK.NSScaledSmallDataO3",
+      "ATK.NSSmallDataO3",
+      "ATK.NSTerminalLocalDischarge"
      ]
     },
     {
-     "modulo": "ATK.D256Tail.ZetaTable",
-     "arquivo": "atk-kernel/ATK/D256Tail/ZetaTable.lean",
-     "profundidade": 4,
-     "depende_no_delta": [
-      "ATK.D256Tail.PrimitiveReplay",
-      "ATK.D256Tail.TableConcrete",
-      "ATK.D256Tail.TableReplay",
-      "ATK.D256Tail.ZetaReplay"
-     ]
-    },
-    {
-     "modulo": "ATK.D256Tail.PairReplay",
-     "arquivo": "atk-kernel/ATK/D256Tail/PairReplay.lean",
+     "modulo": "ATK.Oraculo.Folhas20261229",
+     "arquivo": "atk-kernel/ATK/Oraculo/Folhas20261229.lean",
      "profundidade": 5,
      "depende_no_delta": [
-      "ATK.D256Tail.PrimitiveReplay",
-      "ATK.D256Tail.SparseBreakpoints",
-      "ATK.D256Tail.TableConcrete",
-      "ATK.D256Tail.TableReplay",
-      "ATK.D256Tail.ZetaReplay",
-      "ATK.D256Tail.ZetaTable"
-     ]
-    },
-    {
-     "modulo": "ATK.D256Tail.QuadReplay",
-     "arquivo": "atk-kernel/ATK/D256Tail/QuadReplay.lean",
-     "profundidade": 6,
-     "depende_no_delta": [
-      "ATK.D256Tail.PairReplay",
-      "ATK.D256Tail.PrimitiveReplay",
-      "ATK.D256Tail.SparseBreakpoints",
-      "ATK.D256Tail.TableConcrete",
-      "ATK.D256Tail.TableReplay",
-      "ATK.D256Tail.ZetaReplay",
-      "ATK.D256Tail.ZetaTable"
-     ]
-    },
-    {
-     "modulo": "ATK.D256Tail.CachedPairReplay",
-     "arquivo": "atk-kernel/ATK/D256Tail/CachedPairReplay.lean",
-     "profundidade": 7,
-     "depende_no_delta": [
-      "ATK.D256Tail.PairReplay",
-      "ATK.D256Tail.PrimitiveReplay",
-      "ATK.D256Tail.QuadReplay",
-      "ATK.D256Tail.SparseBreakpoints",
-      "ATK.D256Tail.TableConcrete",
-      "ATK.D256Tail.TableReplay",
-      "ATK.D256Tail.ZetaReplay",
-      "ATK.D256Tail.ZetaTable"
-     ]
-    },
-    {
-     "modulo": "ATK.D256Tail.PairSamples",
-     "arquivo": "atk-kernel/ATK/D256Tail/PairSamples.lean",
-     "profundidade": 7,
-     "depende_no_delta": [
-      "ATK.D256Tail.PairReplay",
-      "ATK.D256Tail.PrimitiveReplay",
-      "ATK.D256Tail.QuadReplay",
-      "ATK.D256Tail.SparseBreakpoints",
-      "ATK.D256Tail.TableConcrete",
-      "ATK.D256Tail.TableReplay",
-      "ATK.D256Tail.ZetaReplay",
-      "ATK.D256Tail.ZetaTable"
+      "ATK.BealFermatDescent",
+      "ATK.NSClassicalConsumers",
+      "ATK.NSEnergySafeEntry",
+      "ATK.NSEnstrThreshold",
+      "ATK.NSScaledSmallDataO3",
+      "ATK.NSSmallDataO3",
+      "ATK.NSTerminalLocalDischarge",
+      "ATK.RiemannConcrete",
+      "ATK.TerminalWitnesses"
      ]
     }
    ]
