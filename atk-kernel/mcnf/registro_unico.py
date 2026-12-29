@@ -52,10 +52,31 @@ AUDITORIA_FR = "FINAL_ROOT/FINAL_ROOT.auditoria.json"
 DECLARADO = {"PROVADA_NO_KERNEL": "VERIFIED", "CLOSED": "VERIFIED", "PARCIAL_NO_MODELO_DO_LANE": "PROOF_REQUIRED",
              "PARTE_DO_POSTO_NO_KERNEL": "PROOF_REQUIRED", "PUBLICADA_NAO_FORMALIZADA": "PROOF_REQUIRED",
              "OPEN_MATH": "OPEN_MATH", "OPEN_BRIDGE": "PROOF_REQUIRED", "NAO_EXISTE_NA_MATHLIB": "PARAMETER_UNRESOLVED"}
-# As 14 lacunas de ATK.ClosedMathReal.Lacunas -> id do registro (Mod e MW não estão em obligations.json)
-LACUNAS = [("rh", "O1m"), ("beal", "O2"), ("nsB3", "B3"), ("nsO3", "O3"), ("pnp", "O4"), ("modularidade", "Mod"),
-           ("mordellWeil", "MW"), ("bsdB6", "B6"), ("bsdO6", "O6"), ("bsdO7", "O7"), ("hodgeB5", "B5"),
+# Original Lean constructor now takes 12 inputs. B3 and MW still have
+# historically tracked obligations, but are supplied by theorem terms.
+LACUNAS = [("rh", "O1m"), ("beal", "O2"), ("nsO3", "O3"), ("pnp", "O4"), ("modularidade", "Mod"),
+           ("bsdB6", "B6"), ("bsdO6", "O6"), ("bsdO7", "O7"), ("hodgeB5", "B5"),
            ("hodgeO5", "O5"), ("ymB7", "B7"), ("ymO8", "O8")]
+PROVAS_INTERNAS_LACUNAS = {
+    "nsB3": ("B3", "ATK.NSCriterio.criterio"),
+    "mordellWeil": ("MW", "ATK.MordellWeilGeral.mordellWeil"),
+}
+# Expected proof type, never an assigned residual value.
+FRONTEIRAS_LACUNAS = {
+    "rh": ("zero_qualificado", "cardinal", "ATK.Termos.RH.offLineDefect"),
+    "beal": ("zero_qualificado", "diofantine", "ATK.Conditional.Beal.BealConjecture"),
+    "nsO3": ("finito_uniforme", "energetic", "ATK.Conditional.NavierStokes.enstrophySup"),
+    "pnp": ("exclusao_universal", "computational", "ATK.Termos.PNP.produtorO4"),
+    "bsdO6": ("zero_qualificado", "arithmeticRank", "ATK.Conditional.BSD.RankOpen"),
+    "hodgeO5": ("zero_qualificado", "algebraicCycle", "ATK.Conditional.Hodge.middleDefect"),
+    "ymO8": ("margem_positiva", "spectral", "ATK.Conditional.YangMills.clusterRateMargin"),
+}
+
+def fronteira_lacuna(campo):
+    tipo, classe, expressao = FRONTEIRAS_LACUNAS.get(campo, ("termo_de_prova", "proposicional", campo))
+    return {"tipo_exigido": tipo, "classe": classe, "expressao": expressao,
+            "natureza": "especificacao_do_tipo_nao_prova"}
+
 EXTRAS = {"Mod": {"problem": "BSD", "kind": "PONTE", "lean": "ATK.LigacaoBSD.Modularidade",
                   "ref": "Wiles 1995; Taylor–Wiles 1995; Breuil–Conrad–Diamond–Taylor 2001 (publicado)"},
           "MW": {"problem": "BSD", "kind": "PONTE", "lean": "ATK.LigacaoBSD.MordellWeil",
@@ -568,8 +589,12 @@ def main():
                         "portao_existe": os.path.exists(os.path.join(RAIZ, "ATK/ClosedMathGate.lean"))},
         "residual_R_n": residual, "obrigacoes_que_sao_os_problemas_abertos": abertas_math,
     }
-    lacunas = [{"campo": c, "obrigacao": i, "estado": obrigacoes[i]["estado"] if i in obrigacoes else "OPEN_MATH"}
+    lacunas = [{"campo": c, "obrigacao": i, "estado": obrigacoes[i]["estado"] if i in obrigacoes else "OPEN_MATH",
+                "fronteira_exigida": fronteira_lacuna(c)}
                for c, i in LACUNAS]
+    provas_internas = [{"campo_suprido": c, "obrigacao": i, "termo_lean": t,
+                        "estado": obrigacoes.get(i, {}).get("estado", "VERIFICATION_REQUIRED")}
+                       for c, (i, t) in PROVAS_INTERNAS_LACUNAS.items()]
     agora = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
     entradas = {k: fonte(v) for k, v in (
         ("obligations", "scripts/obligations.json"), ("terminal_gates", "scripts/terminal_gates.json"),
@@ -579,7 +604,7 @@ def main():
         ("composicao", os.path.abspath(a.composicao)))}
     estado = {"schema": "mcore.registro.v1", "gerado_em": agora, "gerado_por": "atk-kernel/mcnf/registro_unico.py",
               "entradas": entradas, "estados_permitidos": ESTADOS, "FINAL_ROOT": final_root, "linhas": linhas,
-              "lacunas_ClosedMathReal": lacunas, "obrigacoes": obrigacoes,
+              "lacunas_ClosedMathReal": lacunas, "provas_internas_ClosedMathReal": provas_internas, "obrigacoes": obrigacoes,
               "CLOSED_MATH_por_teorema": fechamentos_por_teorema(tsv, prov),
               "resumo": {"linhas_fechadas_sem_prova_externa": sum(l["composicao"]["fecha_sem_prova_externa"] for l in linhas.values()),
                          "linhas": len(linhas), "obrigacoes": len(obrigacoes),
@@ -730,3 +755,4 @@ def sem_nulos(x, onde):
 
 if __name__ == "__main__":
     main()
+

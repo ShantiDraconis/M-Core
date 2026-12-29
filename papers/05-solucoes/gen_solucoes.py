@@ -420,6 +420,12 @@ def main():
               ', '.join(nm.get(x['campo'], x['campo']) + ' (\\st{' + x['estado'] + '})' for x in closed) + '. ')
     pt.append('Dos %d campos de \\D{ATK.ClosedMathReal.Lacunas}, %d %s no registro: ' % (len(lac), len(closed), 'está fechado' if len(closed) == 1 else 'estão fechados') +
               ', '.join(nmpt.get(x['campo'], x['campo']) + ' (\\st{' + x['estado'] + '})' for x in closed) + '. ')
+    supplied_terms = GS_STATE.get('provas_internas_ClosedMathReal', [])
+    if supplied_terms:
+        en.append('The constructor supplies the following proof terms internally, separately from its remaining fields: ' +
+                  ', '.join(nm.get(x['campo_suprido'], x['campo_suprido']) + ' (' + x['estado'] + ')' for x in supplied_terms) + '. ')
+        pt.append('O construtor utiliza internamente os seguintes termos de prova, separados dos campos restantes: ' +
+                  ', '.join(nmpt.get(x['campo_suprido'], x['campo_suprido']) + ' (' + x['estado'] + ')' for x in supplied_terms) + '. ')
     for x in pend:
         fs = why(x)
         en.append(nm.get(x['campo'], x['campo']) + ' has a proof accepted by the kernel on earlier sources (\\D{ATK.MordellWeilGeral.mordellWeil}); it is \\st{VERIFICATION_REQUIRED} at this commit because files of its import closure (' +
@@ -443,3 +449,4 @@ def main():
 
 
 main()
+

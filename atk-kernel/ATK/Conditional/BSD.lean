@@ -1,3 +1,4 @@
+import ATK.OrientedZero
 import Mathlib.Order.Basic
 import Mathlib.Algebra.Order.Ring.Int
 
@@ -37,7 +38,7 @@ structure BSDModel where
 
 /-- Parte de posto do enunciado. -/
 def BSDRank (M : BSDModel.{u}) : Prop :=
-  ∀ E, |(M.analyticRank E : ℤ) - (M.rank E : ℤ)| < 1
+  ∀ E, ATK.OrientedZero.QualifiedZero .arithmeticRank ((M.analyticRank E : ℤ) - (M.rank E : ℤ))
 
 /-- Enunciado-alvo completo (posto + fórmula refinada). -/
 def BSDFull (M : BSDModel.{u}) : Prop :=
@@ -49,7 +50,7 @@ def GrossZagierKolyvagin (M : BSDModel.{u}) : Prop :=
 
 /-- HIPÓTESE ABERTA: posto analítico ≥ 2. -/
 def RankOpen (M : BSDModel.{u}) : Prop :=
-  ∀ E, 2 ≤ M.analyticRank E → |(M.rank E : ℤ) - (M.analyticRank E : ℤ)| < 1
+  ∀ E, 2 ≤ M.analyticRank E → ATK.OrientedZero.QualifiedZero .arithmeticRank ((M.rank E : ℤ) - (M.analyticRank E : ℤ))
 
 /-- Integer lattice rigidity: the strict unit absolute-gap criterion is exactly equality. -/
 theorem absRankGap_lt_one_iff (a b : ℕ) :
@@ -61,13 +62,13 @@ theorem absRankGap_lt_one_iff (a b : ℕ) :
 theorem bsdRank_iff_eq (M : BSDModel.{u}) :
     BSDRank M ↔ ∀ E, M.analyticRank E = M.rank E := by
   unfold BSDRank
-  simp only [absRankGap_lt_one_iff]
+  simp only [ATK.OrientedZero.qualified_iff, sub_eq_zero, Int.ofNat_inj]
 
 /-- Fidelity to the original residual rank equation. -/
 theorem rankOpen_iff_eq (M : BSDModel.{u}) :
     RankOpen M ↔ ∀ E, 2 ≤ M.analyticRank E → M.rank E = M.analyticRank E := by
   unfold RankOpen
-  simp only [absRankGap_lt_one_iff]
+  simp only [ATK.OrientedZero.qualified_iff, sub_eq_zero, Int.ofNat_inj]
 
 /-- HIPÓTESE ABERTA: fórmula refinada. -/
 def RefinedOpen (M : BSDModel.{u}) : Prop :=

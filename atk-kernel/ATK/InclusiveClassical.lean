@@ -19,12 +19,12 @@ theorem enat_card_le_zero_iff (X : Type*) :
 
 noncomputable def rhResidual : ℝ := ⨅ n, DN n
 theorem rhResidual_nonneg : 0 ≤ rhResidual := le_ciInf DN_nonneg
-theorem rh_from_inclusive (h : rhResidual ≤ 0) : RH.produtor :=
-  RH.exato.mpr (ATK.BaezDuarteBridge.riemann_of_iInf_zero (le_antisymm h rhResidual_nonneg))
+theorem rh_from_inclusive (h : ATK.OrientedZero.QualifiedZero .variational rhResidual) : RH.produtor :=
+  RH.exato.mpr (ATK.BaezDuarteBridge.riemann_of_iInf_zero h.vanishes)
 
 /-- Reuse the canonical original primitive witness; no parallel cardinal. -/
 noncomputable abbrev bealResidual : ENat := ENat.card ATK.Conditional.Beal.PrimitiveSextuple
-theorem bealResidual_iff : bealResidual ≤ 0 ↔ Beal.produtor := Beal.exato.symm
+theorem bealResidual_iff : ATK.OrientedZero.QualifiedZero .diofantine bealResidual ↔ Beal.produtor := Beal.exato.symm
 
 /-- Reuse the migrated canonical NS supremum, not an auxiliary copy. -/
 noncomputable abbrev nsResidual (M : ATK.Conditional.NavierStokes.NSModel.{0})
@@ -59,15 +59,17 @@ theorem pnp_from_inclusive
 noncomputable abbrev hodgeResidual (H : ATK.Conditional.Hodge.HodgeModel.{0,0}) : ENat :=
   ATK.Conditional.Hodge.middleDefect H
 theorem hodgeResidual_iff (H : ATK.Conditional.Hodge.HodgeModel.{0,0}) :
-    hodgeResidual H ≤ 0 ↔ Hodge.produtorO5 H := Iff.rfl
+    ATK.OrientedZero.QualifiedZero .algebraicCycle (hodgeResidual H) ↔ Hodge.produtorO5 H := Iff.rfl
 
 noncomputable def rankResidual (M : ATK.Conditional.BSD.BSDModel.{0}) (E : M.Curve) : ℤ :=
-  |(M.rank E : ℤ)-(M.analyticRank E : ℤ)|
-theorem rankResidual_nonneg (M : ATK.Conditional.BSD.BSDModel.{0}) (E : M.Curve) :
-    0 ≤ rankResidual M E := abs_nonneg _
+  (M.rank E : ℤ)-(M.analyticRank E : ℤ)
+theorem rankResidual_qualified_iff (M : ATK.Conditional.BSD.BSDModel.{0}) (E : M.Curve) :
+    ATK.OrientedZero.QualifiedZero .arithmeticRank (rankResidual M E) ↔
+      M.rank E = M.analyticRank E := by
+  simp [ATK.OrientedZero.qualified_iff,rankResidual,sub_eq_zero]
 theorem bsd_rank_from_inclusive
     (h : ∀ E, 2≤ATK.BSDRefinada.modeloCompleto.analyticRank E →
-       rankResidual ATK.BSDRefinada.modeloCompleto E < 1) :
+       ATK.OrientedZero.QualifiedZero .arithmeticRank (rankResidual ATK.BSDRefinada.modeloCompleto E)) :
     BSD.produtorO6 ATK.BSDRefinada.modeloCompleto := by
   intro E hE
   exact h E hE
@@ -85,7 +87,7 @@ theorem ymMargin_pos_iff (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) (G : Y.
     not a separate FINAL_ROOT. All complementary bounds are explicit. -/
 theorem lacunas_from_inclusive
     {H : ATK.Conditional.Hodge.HodgeModel.{0,0}} {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
-    (rh : rhResidual ≤ 0) (beal : bealResidual ≤ 0)
+    (rh : ATK.OrientedZero.QualifiedZero .variational rhResidual) (beal : ATK.OrientedZero.QualifiedZero .diofantine bealResidual)
     (ns : ∀ u, ATK.LigacaoNS.modeloNS.Admissible u → ∀ T : ℝ, 0<T →
       ATK.LigacaoNS.modeloNS.SmoothOn u T → nsResidual ATK.LigacaoNS.modeloNS u T < ⊤)
     (pnp : ∀ χ : ATK.LigacaoPNP.Palavra → Bool,
@@ -95,9 +97,9 @@ theorem lacunas_from_inclusive
     (modularidade : ATK.LigacaoBSD.Modularidade)
     (bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto)
     (bsd : ∀ E, 2≤ATK.BSDRefinada.modeloCompleto.analyticRank E →
-      rankResidual ATK.BSDRefinada.modeloCompleto E < 1)
+      ATK.OrientedZero.QualifiedZero .arithmeticRank (rankResidual ATK.BSDRefinada.modeloCompleto E))
     (bsdO7 : BSD.produtorO7 ATK.BSDRefinada.modeloCompleto)
-    (hodgeB5 : Hodge.ponteB5 H) (hodge : hodgeResidual H ≤ 0)
+    (hodgeB5 : Hodge.ponteB5 H) (hodge : ATK.OrientedZero.QualifiedZero .algebraicCycle (hodgeResidual H))
     (ymB7 : YM.ponteB7 Y) (ym : ∀ G, Y.CompactSimple G → 0<ymMargin Y G) :
     Lacunas H Y :=
   ⟨rh_from_inclusive rh,(bealResidual_iff).mp beal,ns_from_inclusive ns,
@@ -106,7 +108,7 @@ theorem lacunas_from_inclusive
 
 theorem closedMath_real_inclusive
     {H : ATK.Conditional.Hodge.HodgeModel.{0,0}} {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
-    (rh : rhResidual ≤ 0) (beal : bealResidual ≤ 0)
+    (rh : ATK.OrientedZero.QualifiedZero .variational rhResidual) (beal : ATK.OrientedZero.QualifiedZero .diofantine bealResidual)
     (ns : ∀ u, ATK.LigacaoNS.modeloNS.Admissible u → ∀ T : ℝ, 0<T →
       ATK.LigacaoNS.modeloNS.SmoothOn u T → nsResidual ATK.LigacaoNS.modeloNS u T < ⊤)
     (pnp : ∀ χ : ATK.LigacaoPNP.Palavra → Bool,
@@ -116,9 +118,9 @@ theorem closedMath_real_inclusive
     (modularidade : ATK.LigacaoBSD.Modularidade)
     (bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto)
     (bsd : ∀ E, 2≤ATK.BSDRefinada.modeloCompleto.analyticRank E →
-      rankResidual ATK.BSDRefinada.modeloCompleto E < 1)
+      ATK.OrientedZero.QualifiedZero .arithmeticRank (rankResidual ATK.BSDRefinada.modeloCompleto E))
     (bsdO7 : BSD.produtorO7 ATK.BSDRefinada.modeloCompleto)
-    (hodgeB5 : Hodge.ponteB5 H) (hodge : hodgeResidual H ≤ 0)
+    (hodgeB5 : Hodge.ponteB5 H) (hodge : ATK.OrientedZero.QualifiedZero .algebraicCycle (hodgeResidual H))
     (ymB7 : YM.ponteB7 Y) (ym : ∀ G, Y.CompactSimple G → 0<ymMargin Y G) :
     ClosedMathRealAlvo H Y :=
   closedMath_real (lacunas_from_inclusive (H := H) (Y := Y) rh beal ns pnp modularidade bsdB6 bsd bsdO7 hodgeB5 hodge ymB7 ym)
@@ -126,7 +128,7 @@ theorem closedMath_real_inclusive
 theorem final_root_real_from_inclusive
     {H : ATK.Conditional.Hodge.HodgeModel.{0,0}} {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
     {c f pr e : Prop} (hc : c) (hf : f) (hp : pr) (he : e)
-    (rh : rhResidual ≤ 0) (beal : bealResidual ≤ 0)
+    (rh : ATK.OrientedZero.QualifiedZero .variational rhResidual) (beal : ATK.OrientedZero.QualifiedZero .diofantine bealResidual)
     (ns : ∀ u, ATK.LigacaoNS.modeloNS.Admissible u → ∀ T : ℝ, 0<T →
       ATK.LigacaoNS.modeloNS.SmoothOn u T → nsResidual ATK.LigacaoNS.modeloNS u T < ⊤)
     (pnp : ∀ χ : ATK.LigacaoPNP.Palavra → Bool,
@@ -136,9 +138,9 @@ theorem final_root_real_from_inclusive
     (modularidade : ATK.LigacaoBSD.Modularidade)
     (bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto)
     (bsd : ∀ E, 2≤ATK.BSDRefinada.modeloCompleto.analyticRank E →
-      rankResidual ATK.BSDRefinada.modeloCompleto E < 1)
+      ATK.OrientedZero.QualifiedZero .arithmeticRank (rankResidual ATK.BSDRefinada.modeloCompleto E))
     (bsdO7 : BSD.produtorO7 ATK.BSDRefinada.modeloCompleto)
-    (hodgeB5 : Hodge.ponteB5 H) (hodge : hodgeResidual H ≤ 0)
+    (hodgeB5 : Hodge.ponteB5 H) (hodge : ATK.OrientedZero.QualifiedZero .algebraicCycle (hodgeResidual H))
     (ymB7 : YM.ponteB7 Y) (ym : ∀ G, Y.CompactSimple G → 0<ymMargin Y G) :
     Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
   (ATK.FinalRootSpec.final_root_real_nonempty_iff H Y c f pr e).mpr
@@ -154,7 +156,7 @@ end ATK.ClosedMathReal
 #print axioms ATK.ClosedMathReal.ns_from_inclusive
 #print axioms ATK.ClosedMathReal.pnp_from_inclusive
 #print axioms ATK.ClosedMathReal.hodgeResidual_iff
-#print axioms ATK.ClosedMathReal.rankResidual_nonneg
+#print axioms ATK.ClosedMathReal.rankResidual_qualified_iff
 #print axioms ATK.ClosedMathReal.bsd_rank_from_inclusive
 #print axioms ATK.ClosedMathReal.ymMargin_nonneg
 #print axioms ATK.ClosedMathReal.ymMargin_pos_iff

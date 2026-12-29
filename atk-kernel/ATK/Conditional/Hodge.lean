@@ -1,3 +1,4 @@
+import ATK.OrientedZero
 import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Order.Basic
 
@@ -51,12 +52,12 @@ noncomputable def hodgeDefect (M : HodgeModel.{u,v}) : ENat :=
   ENat.card (HodgeObstruction M)
 
 /-- Actual original target redefined as a bound on the extended cardinal. -/
-def HodgeConjecture (M : HodgeModel.{u,v}) : Prop := hodgeDefect M ≤ 0
+def HodgeConjecture (M : HodgeModel.{u,v}) : Prop := ATK.OrientedZero.QualifiedZero .algebraicCycle (hodgeDefect M)
 
 theorem hodgeClassical_iff (M : HodgeModel.{u,v}) :
     HodgeConjecture M ↔ HodgeConjectureClassical M := by
   unfold HodgeConjecture hodgeDefect
-  rw [le_zero_iff,ENat.card_eq_zero_iff_empty]
+  rw [ATK.OrientedZero.qualified_iff,ENat.card_eq_zero_iff_empty]
   constructor
   · intro h X hs p a ha
     by_contra hn
@@ -81,12 +82,12 @@ def MiddleObstruction (M : HodgeModel.{u,v}) :=
 noncomputable def middleDefect (M : HodgeModel.{u,v}) : ENat :=
   ENat.card (MiddleObstruction M)
 
-def MiddleCodimension (M : HodgeModel.{u,v}) : Prop := middleDefect M ≤ 0
+def MiddleCodimension (M : HodgeModel.{u,v}) : Prop := ATK.OrientedZero.QualifiedZero .algebraicCycle (middleDefect M)
 
 theorem middleClassical_iff (M : HodgeModel.{u,v}) :
     MiddleCodimension M ↔ MiddleCodimensionClassical M := by
   unfold MiddleCodimension middleDefect
-  rw [le_zero_iff,ENat.card_eq_zero_iff_empty]
+  rw [ATK.OrientedZero.qualified_iff,ENat.card_eq_zero_iff_empty]
   constructor
   · intro h X hs p a hl hh ha
     by_contra hn
