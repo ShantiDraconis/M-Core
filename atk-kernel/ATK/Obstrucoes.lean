@@ -177,6 +177,19 @@ theorem pnp_iff_sem_obstrucao {M : ComplexityModel.{u}} {SAT : M.Lang} (hB4 : Co
     PneNP M ↔ ¬ (SAT ∈ M.P) :=
   pneNP_iff_sat_not_in_P hB4
 
+/-- The actual languages in NP excluded from P. -/
+def PNPResidual (M : ComplexityModel.{u}) :=
+  { L : M.Lang // L ∈ M.NP ∧ L ∉ M.P }
+
+theorem pnpResidual_empty_iff (M : ComplexityModel.{u}) :
+    IsEmpty (PNPResidual M) ↔ (∀ L, L ∈ M.NP → L ∈ M.P) := by
+  constructor
+  · intro h L hn
+    by_contra hp
+    exact h.false ⟨L,hn,hp⟩
+  · intro h
+    exact ⟨fun L => L.property.2 (h L.val L.property.1)⟩
+
 end PvsNP
 
 section Riemann
