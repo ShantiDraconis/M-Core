@@ -335,3 +335,35 @@ theorem exactCompression_budget (N : ℕ) :
 end ATK.RiemannConcrete
 #print axioms ATK.RiemannConcrete.exactCompression_product
 #print axioms ATK.RiemannConcrete.exactCompression_budget
+
+namespace ATK.RiemannConcrete
+open ATK.Conditional.Riemann
+
+/-- Single remaining compression producer; all error parameters are absorbed. -/
+def CompressionUnbounded : Prop :=
+  ∀ B : ℝ, ∃ N : ℕ, B < ∑ n ∈ Finset.range N, exactCompression n
+
+theorem compression_to_terminal_residual (h : CompressionUnbounded) :
+    (⨅ n, DN n) = 0 := by
+  apply DN_iInf_zero_of_exact_error_budget exactCompression
+    (fun n => (exactCompression_bounds n).1)
+  intro ε hε
+  obtain ⟨N, hN⟩ := h (DN 0 / ε)
+  refine ⟨N, ?_⟩
+  simp only [exactCompression_error_zero, Finset.sum_const_zero, add_zero]
+  have hm := (div_lt_iff₀ hε).mp hN
+  rw [mul_add, mul_one, mul_comm ε (∑ n ∈ Finset.range N, exactCompression n)]
+  linarith
+
+theorem compression_to_O1 (h : CompressionUnbounded) :
+    Tendsto DN atTop (𝓝 0) :=
+  O1_iff_iInf_zero.mpr (compression_to_terminal_residual h)
+
+theorem compression_to_RH (hB : BaezDuarteCriterion)
+    (h : CompressionUnbounded) : RiemannHypothesis :=
+  riemann_de_iInf_zero hB (compression_to_terminal_residual h)
+
+#print axioms compression_to_terminal_residual
+#print axioms compression_to_O1
+#print axioms compression_to_RH
+end ATK.RiemannConcrete
