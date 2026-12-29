@@ -1,3 +1,4 @@
+import ATK.AccumulatedTolerance
 import ATK.RiemannConcrete
 import ATK.NecessidadeRH
 import Mathlib.Basic.ENNReal.Basic
@@ -457,4 +458,109 @@ theorem terminalIntegrated_proved_transport
 
 #print axioms compression_qualified_cardinal
 #print axioms terminalIntegrated_proved_transport
+end ATK.TerminalWitnesses
+
+namespace ATK.TerminalWitnesses
+open Filter Topology
+open ATK.RiemannConcrete
+
+/-- Positive unlimited hyperreal class, not an equality with an ordinal,
+    an extended-real endpoint, or a numerical truncation. -/
+theorem compression_unbounded_iff_positive_unlimited_class :
+    CompressionUnbounded ↔
+      ∀ H : (↑(hyperfilter ℕ) : Filter ℕ).Germ ℕ,
+        H.Tendsto atTop →
+        0 < (H.map compressionPartialSum : ℝ*) ∧
+          ArchimedeanClass.mk (H.map compressionPartialSum : ℝ*) < 0 := by
+  rw [compression_unbounded_iff_hyperinteger_atTop]
+  constructor
+  · intro h H hH
+    exact Hyperreal.tendsto_atTop_iff.mp (h H hH)
+  · intro h H hH
+    exact Hyperreal.tendsto_atTop_iff.mpr (h H hH)
+
+/-- Existing actual RH cardinal transport instantiated by the proved
+    correspondence to the extended-real supremum. The supremum value
+    itself remains the independent arithmetic obligation. -/
+theorem compression_extended_sup_to_qualified_cardinal
+    (h : (⨆ N : ℕ, (compressionPartialSum N : EReal)) = ⊤) :
+    ATK.OrientedZero.QualifiedZero .cardinal (ENat.card ATK.ForaDaLinha.ZeroFora) :=
+  compression_qualified_cardinal (compression_unbounded_iff_extended_sup.mpr h)
+
+#print axioms compression_unbounded_iff_positive_unlimited_class
+#print axioms compression_extended_sup_to_qualified_cardinal
+end ATK.TerminalWitnesses
+
+namespace ATK.TerminalWitnesses
+open Filter Topology
+open ATK.Conditional.Riemann ATK.RiemannConcrete
+open scoped BigOperators
+
+/-- Recover the already certified accumulated-budget law for the actual
+    sequence of variational defects. The exact zero branch is treated
+    separately and never divided by zero. -/
+theorem compression_unbounded_iff_exact_residual :
+    CompressionUnbounded ↔ (⨅ n, DN n) = 0 := by
+  refine ⟨compression_to_terminal_residual,?_⟩
+  intro hzero
+  by_cases hp : ∀ n, 0 < DN n
+  · have heq : ∀ n, exactCompression n = MCore.Accumulated.drop DN n := by
+      intro n
+      unfold exactCompression MCore.Accumulated.drop
+      rw [if_neg (hp n).ne']
+      field_simp [(hp n).ne'] <;> ring
+    have heqb : ∀ N, compressionPartialSum N = MCore.Accumulated.budget DN N := by
+      intro N
+      unfold compressionPartialSum MCore.Accumulated.budget
+      exact Finset.sum_congr rfl (fun n _ => heq n)
+    intro B
+    by_contra hb
+    have hbound : BddAbove (Set.range (MCore.Accumulated.budget DN)) := by
+      refine ⟨B,?_⟩
+      rintro _ ⟨N,rfl⟩
+      rw [← heqb]
+      exact le_of_not_gt (fun ht => hb ⟨N,ht⟩)
+    obtain ⟨e,he,hef⟩ :=
+      (MCore.Accumulated.bounded_budget_iff hp DN_antitone).mp hbound
+    have hh : e ≤ ⨅ n, DN n := le_ciInf hef
+    linarith
+  · push_neg at hp
+    obtain ⟨m,hm⟩ := hp
+    have hz : DN m = 0 := le_antisymm hm (DN_nonneg m)
+    have htail : ∀ k, compressionPartialSum (m+k) =
+        compressionPartialSum m + (k:ℝ) := by
+      intro k
+      induction k with
+      | zero => simp
+      | succ k ih =>
+        rw [show m+(k+1)=m+k+1 by omega, compressionPartialSum_step, ih]
+        have hz' := DN_exact_zero_persists hz (Nat.le_add_right m k)
+        unfold exactCompression
+        rw [if_pos hz']
+        push_cast
+        ring
+    intro B
+    obtain ⟨k,hk⟩ := exists_nat_gt (B-compressionPartialSum m)
+    refine ⟨m+k,?_⟩
+    change B < compressionPartialSum (m+k)
+    rw [htail]
+    linarith
+
+#print axioms compression_unbounded_iff_exact_residual
+end ATK.TerminalWitnesses
+
+namespace ATK.TerminalWitnesses
+open ATK.RiemannConcrete
+open Filter Topology
+
+/-- Fidelity in both directions to the classical Riemann endpoint. No
+    assertion of the value of the unbounded supremum is made here. -/
+theorem rh_iff_compression_extended_sup :
+    RiemannHypothesis ↔
+      (⨆ N : ℕ, (compressionPartialSum N : EReal)) = ⊤ :=
+  ATK.NecessidadeRH.rh_iff_iInf_DN.trans
+    (compression_unbounded_iff_exact_residual.symm.trans
+      compression_unbounded_iff_extended_sup)
+
+#print axioms rh_iff_compression_extended_sup
 end ATK.TerminalWitnesses
