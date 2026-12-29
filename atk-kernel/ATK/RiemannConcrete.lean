@@ -329,6 +329,29 @@ theorem DN_zero_weights_exact (N : ℕ) :
 #print axioms DN_normalizedBudget_bounds
 #print axioms DN_zero_weights_exact
 
+
+/-- Eliminate the auxiliary weight search without changing the exact target. -/
+theorem DN_budget_search_iff (ε : ℝ) :
+    (∃ (N : ℕ) (a : ℕ → ℝ), (∀ n, 0 ≤ a n) ∧
+      DN_normalizedBudget a N < ε) ↔ ∃ N : ℕ, DN N < ε := by
+  constructor
+  · rintro ⟨N, a, ha, h⟩
+    exact ⟨N, lt_of_le_of_lt (DN_normalizedBudget_bounds a ha N).1 h⟩
+  · rintro ⟨N, h⟩
+    refine ⟨N, fun _ => 0, fun _ => le_rfl, ?_⟩
+    rwa [DN_zero_weights_exact]
+
+/-- Every positive uniform floor obstructs every weighted search. -/
+theorem DN_budget_search_excluded (L : ℝ) (hL : ∀ n, L ≤ DN n) :
+    ¬ ∃ (N : ℕ) (a : ℕ → ℝ), (∀ n, 0 ≤ a n) ∧
+      DN_normalizedBudget a N < L := by
+  rw [DN_budget_search_iff]
+  rintro ⟨N, h⟩
+  exact (not_lt_of_ge (hL N)) h
+
+#print axioms DN_budget_search_iff
+#print axioms DN_budget_search_excluded
+
 end ATK.RiemannConcrete
 
 #print axioms ATK.RiemannConcrete.residualSq_nonneg
