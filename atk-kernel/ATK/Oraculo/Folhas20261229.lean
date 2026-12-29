@@ -4,6 +4,7 @@ import ATK.TerminalWitnesses
 import ATK.NSEnergySafeEntry
 import ATK.AccumulatedTolerance
 import ATK.BealQ4QuarticSupport
+import ATK.BSDRefinedFiniteForced
 
 /-!
 # Folhas abertas do FINAL_ROOT real, segundo o oráculo (29/12/2026)
@@ -65,6 +66,14 @@ theorem pnp_iff_native_budget :
   MCore.Accumulated.native_not_EmP_iff_divergent_compression ATK.ModeloPNP.SAT
 
 
+/-- Sha finiteness is not another independent producer of the refined
+identity: the actual leading coefficient is nonzero and Nat.card of an
+infinite Sha would vanish. -/
+theorem bsd_refined_iff_exact_coefficient :
+    BSD.produtorO7 ATK.BSDRefinada.modeloCompleto ↔
+      ATK.BSDRefinedFiniteForced.ExactLeadingCoefficientGlobal :=
+  ATK.BSDRefinedFiniteForced.refinedOpen_iff_exact_global
+
 /-- As 11 folhas abertas, na ordem dos campos de `Lacunas`. -/
 structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop where
@@ -74,7 +83,7 @@ structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
   pnp : SATBudgetDivergence
   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
   bsdO6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto
-  bsdO7 : BSD.produtorO7 ATK.BSDRefinada.modeloCompleto
+  bsdO7 : ATK.BSDRefinedFiniteForced.ExactLeadingCoefficientGlobal
   hodgeB5 : Hodge.ponteB5 H
   hodgeO5 : Hodge.produtorO5 H
   ymB7 : YM.ponteB7 Y
@@ -88,10 +97,10 @@ theorem lacunas_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
   beal := beal_iff_exact_fourth_nonresidue.mpr f.beal
   nsO3 := ns_iff_high_data_reach.mpr f.nsO3
   pnp := pnp_iff_native_budget.mpr f.pnp
-  modularidade := ATK.BSDContinuationBound.modularidade_of_refined f.bsdO7
+  modularidade := ATK.BSDContinuationBound.modularidade_of_refined (bsd_refined_iff_exact_coefficient.mpr f.bsdO7)
   bsdB6 := f.bsdB6
   bsdO6 := f.bsdO6
-  bsdO7 := f.bsdO7
+  bsdO7 := bsd_refined_iff_exact_coefficient.mpr f.bsdO7
   hodgeB5 := f.hodgeB5
   hodgeO5 := f.hodgeO5
   ymB7 := f.ymB7
@@ -109,7 +118,7 @@ theorem folhas_de_lacunas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     FolhasAbertas H Y :=
   ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_fourth_nonresidue.mp l.beal,
     ns_iff_high_data_reach.mp l.nsO3, pnp_iff_native_budget.mp l.pnp,
-    l.bsdB6, l.bsdO6, l.bsdO7, l.hodgeB5, l.hodgeO5, l.ymB7, l.ymO8⟩
+    l.bsdB6, l.bsdO6, bsd_refined_iff_exact_coefficient.mp l.bsdO7, l.hodgeB5, l.hodgeO5, l.ymB7, l.ymO8⟩
 
 /-- **Testemunha final**: o `FINAL_ROOT` real é habitado exatamente quando os quatro metadados e as
 11 folhas valem. -/
@@ -134,3 +143,5 @@ end ATK.Oraculo
 #print axioms ATK.Oraculo.pnp_iff_native_budget
 
 #print axioms ATK.Oraculo.beal_iff_exact_fourth_nonresidue
+
+#print axioms ATK.Oraculo.bsd_refined_iff_exact_coefficient
