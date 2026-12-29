@@ -1,4 +1,6 @@
-import Mathlib.Data.ENNReal.Basic
+import Mathlib.Basic.ENNReal.Basic
+import Mathlib.SetTheory.Cardinal.Finite
+import Mathlib.Basic.ENNReal.Real
 import ATK.Conditional.NavierStokes
 import ATK.Conditional.YangMills
 
@@ -8,6 +10,8 @@ import ATK.Conditional.YangMills
 Mesmo padrão de `ATK.Obstrucoes`: enunciado ⟺ obstrução vazia; um habitante da obstrução é uma refutação.
 Separado porque estes dois condicionais importam `Mathlib.Basic.Real.Basic`, ainda não compilado pela auditoria direta.
 -/
+
+open scoped ENNReal
 
 namespace ATK.Obstrucoes
 
@@ -59,13 +63,14 @@ noncomputable def enstrophyEnvelope (M : NSModel.{u}) (d : M.Data) (T : ℝ) : �
 
 theorem envelope_bounds (M : NSModel.{u}) (d : M.Data) (T : ℝ) :
     0 ≤ enstrophyEnvelope M d T ∧ enstrophyEnvelope M d T ≤ ⊤ :=
-  ⟨zero_le _, le_top⟩
+  ⟨bot_le, le_top⟩
 
 theorem envelope_finite_of_bound (M : NSModel.{u}) (d : M.Data) (T C : ℝ)
     (h : ∀ t ∈ Set.Ico (0 : ℝ) T, M.enstrophy d t ≤ C) :
     enstrophyEnvelope M d T < ⊤ := by
-  apply lt_of_le_of_lt _ ENNReal.ofReal_lt_top
-  exact iSup_le fun t => ENNReal.ofReal_le_ofReal (h t.val t.property)
+  unfold enstrophyEnvelope
+  apply lt_of_le_of_lt _ (ENNReal.ofReal_lt_top (r := C))
+  exact iSup_le fun (t : Set.Ico (0 : ℝ) T) => ENNReal.ofReal_le_ofReal (h t.val t.property)
 
 theorem exact_gap_margin (delta : ℝ) (h : 0 < delta) :
     0 < ENNReal.ofReal delta ∧ ENNReal.ofReal delta < ⊤ :=

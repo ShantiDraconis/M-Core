@@ -1,3 +1,5 @@
+import Mathlib.Basic.ENNReal.Basic
+import Mathlib.SetTheory.Cardinal.Finite
 import ATK.Termos
 import ATK.CookLevinNP
 import ATK.BSDRefinada
@@ -28,6 +30,8 @@ O que o kernel mostra a seguir (`lacunas_*_iff`): para RH, Beal e P vs NP a lacu
 Não existe teorema `closed_math_real : EnunciadosReais` sem hipóteses. O portão
 `ATK/ClosedMathGate.lean` continua ausente e **CLOSED_MATH continua false**.
 -/
+
+open scoped ENNReal
 
 namespace ATK.ClosedMathReal
 
@@ -175,7 +179,7 @@ noncomputable def exactGap (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
 theorem exactGap_bounds (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) (i : ExactObligation) :
     0 ≤ exactGap H Y i ∧ exactGap H Y i ≤ ⊤ :=
-  ⟨zero_le _, le_top⟩
+  ⟨bot_le, le_top⟩
 
 theorem exactGap_zero (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) (i : ExactObligation) :

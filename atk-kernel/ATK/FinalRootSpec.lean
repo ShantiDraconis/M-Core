@@ -1,3 +1,5 @@
+import Mathlib.Basic.ENNReal.Basic
+import Mathlib.SetTheory.Cardinal.Finite
 import ATK.FinalRoot
 import ATK.ClosedMathReal
 
@@ -31,6 +33,8 @@ de brinquedo os enunciados paramétricos de NS e P vs NP ficam triviais (`ns_dep
 porque o `atk-kernel` não importa `lean/MCore`. Nada aqui prova um produtor: o arquivo diz que
 escrever `FINAL_ROOT = some ⟨I, v⟩` é o mesmo que provar os produtores.
 -/
+
+open scoped ENNReal
 
 namespace ATK.FinalRootSpec
 
@@ -200,7 +204,7 @@ theorem obligationResidual_top (S : VerificationSpec) (p : S.Obligation) :
 
 theorem obligationResidual_bounds (S : VerificationSpec) (p : S.Obligation) :
     0 ≤ obligationResidual S p ∧ obligationResidual S p ≤ ⊤ :=
-  ⟨zero_le _, le_top⟩
+  ⟨bot_le, le_top⟩
 
 theorem verified_index_exact_iff {S : VerificationSpec} (I : UniversalIndex S) :
     VERIFIED_INDEX I ↔

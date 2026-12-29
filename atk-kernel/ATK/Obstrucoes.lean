@@ -1,3 +1,5 @@
+import Mathlib.Basic.ENNReal.Basic
+import Mathlib.SetTheory.Cardinal.Finite
 import ATK.ResiduosExatos
 
 /-!
@@ -14,6 +16,8 @@ enunciados por `transferTerminal` com as equivalências abaixo.
 Riemann: `inf_zero_iff_sem_obstrucao` é o lema geral; com `ATK.NecessidadeRH.rh_iff_iInf_DN` e `DN_nonneg` dá
 `RH ↔ ¬ ∃ ε > 0, ∀ N, ε ≤ D_N` (uma linha; fica fora deste arquivo para não puxar a cadeia pesada para a auditoria).
 -/
+
+open scoped ENNReal
 
 namespace ATK.Obstrucoes
 
@@ -159,11 +163,11 @@ noncomputable def witnessCount (A : Type u) : ℕ∞ := ENat.card A
 theorem witnessCount_zero (A : Type u) :
     witnessCount A = 0 ↔ IsEmpty A := by
   unfold witnessCount
-  exact ENat.card_eq_zero_iff
+  exact ENat.card_eq_zero_iff_empty A
 
 theorem witnessCount_bounds (A : Type u) :
     0 ≤ witnessCount A ∧ witnessCount A ≤ ⊤ :=
-  ⟨zero_le _, le_top⟩
+  ⟨bot_le, le_top⟩
 
 def BealWitness := { t : ℕ × ℕ × ℕ × ℕ × ℕ × ℕ //
   ObstrucaoBeal t.1 t.2.1 t.2.2.1 t.2.2.2.1 t.2.2.2.2.1 t.2.2.2.2.2 }
