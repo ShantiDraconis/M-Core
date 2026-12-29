@@ -123,6 +123,7 @@ theorem ClusterWitness.bounds {M : YMModel.{u,v,w}} {G : M.Group}
 
 theorem O8_iff_clusterWitness (M : YMModel.{u,v,w}) :
     ConstructiveYM4D M ↔ ∀ G, M.CompactSimple G → Nonempty (ClusterWitness M G) := by
+  rw [constructiveYM4D_iff_classical M]
   constructor
   · intro h G hG
     obtain ⟨μ,hOS,m,hm,hc⟩ := h G hG
