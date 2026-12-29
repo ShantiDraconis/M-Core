@@ -1,0 +1,336 @@
+{
+  "base": "778ac248c1f7932391adc71be2b15f78f851355b",
+  "lean": "4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "claims": {
+    "NS": "For actual Fourier solution of admissible datum: A(s)^2<A(t)^2+4*c*kappa(c)^2*(t-s), any attained window 0<=s<=t<T, implies O3 bound and global smoothness. Conversely failure forces opposite nonstrict bound in every attained window. Exact residual replacing HighDataReach, not its proof.",
+    "scalar_obstruction": "z=sqrt(1-t)>0, A=4z, E=1/z, P=1/(4z^3), Lsq=(I1+1)/(2z^2). Energy exact, interpolation exact, all r>0 scale inequalities, enstrophy derivative within original scalar inequality for c=1. A,E positive, A->0+, E->+infinity. A*E=4, no window. Not a solution of PDE.",
+    "beal_reference": {
+      "certified_commit": "778ac248c1f7932391adc71be2b15f78f851355b",
+      "signature": "a^4+b^3=c^3; a,b>0; a even; gcd(a,b)=1",
+      "force": "41 divides a; a>=1458*41^9=477322860346395138",
+      "allocations": [
+        "972,1",
+        "243,4"
+      ],
+      "first_alloc": "5 divides r in first case, 41 divides r in both",
+      "external_classical_result": "Bruin, On powers as sums of two cubes, ANTS IV (2000), DOI 10.1007/10722028_9: primitive signed x^3+y^3=z^4 only trivial. Transform (x,y,z)=(c,-b,a); this cited theorem is not formalized or assumed by the Lean backend. Prioritize obtaining formal term rather than redoing the classical case.",
+      "primary_author_url": "https://www.cecm.sfu.ca/~nbruin/publications.html",
+      "external_bridge": "beal_iff_fc is only statement equivalence; current blobs matched and cached leanchecker exit0, no new terminal result."
+    }
+  },
+  "source_blobs": {
+    "atk-kernel/ATK/NSEnergySafeEntry.lean": "5022ee524fc59410f738a05d49b7ce065a3930e5",
+    "atk-kernel/ATK/NSEnergyScalarObstruction.lean": "c3ad89a6c6fe935a0f83d6279bd1a4d77b933ce5",
+    "atk-kernel/ATK/Oraculo/Folhas20261229.lean": "4eaf638b79bb52adcfdfb7845102f7b1583d1648"
+  },
+  "source_sha256": {
+    "atk-kernel/ATK/NSEnergySafeEntry.lean": "f03fd0b72ce74381238f6fab9634088a47513be825a851fccf5cf90744395e8b",
+    "atk-kernel/ATK/NSEnergyScalarObstruction.lean": "5c7081e89b69b065e1bf2036d0c72f27ed83a041fff2a82566929e1fbf048042",
+    "atk-kernel/ATK/Oraculo/Folhas20261229.lean": "c283def7515d1a025a805b6ca415c64b14fe9b234f3a1dd09f5abd10b94028be"
+  },
+  "compile_exit": {
+    "ATK.NSEnergySafeEntry": 0,
+    "ATK.NSEnergyScalarObstruction": 0,
+    "ATK.Oraculo.Folhas20261229": 0
+  },
+  "leanchecker_exit": {
+    "ATK.NSEnergySafeEntry": 0,
+    "ATK.NSEnergyScalarObstruction": 0,
+    "ATK.Oraculo.Folhas20261229": 0,
+    "ATK.IntegracaoFCBeal": 0
+  },
+  "FCBeal_source_blobs": {
+    "ATK.IntegracaoFCBeal": "e41282e446aff39867304db4fe9a6a58e56b681c",
+    "ATK.Externo.FCBeal": "c53e8b6f80f3b78630d32f6da154d965698c2cfe"
+  },
+  "axioms": {
+    "ATK.NSEnergySafeEntry": {
+      "ATK.NSEnergySafeEntry.energy_derivative_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.κ_pos": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.safeTime_nonneg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.entry_before_safeTime": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.barrier_after": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.entry_parameters": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.O3_of_reaching": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.global_of_reaching": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.global_of_all_reach": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.O3_iff_all_reach_safe": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.failure_cannot_reach": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.reach_of_picard": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.global_of_safeTime_le_picard": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.reach_of_local_bounds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.O3_iff_high_data_reach": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.clayA_of_high_data_reach": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.κ_sharp_ratio": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.safeTime_sharp_ratio": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.O3_of_slice": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.entry_of_energy_window": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.global_of_energy_window": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.failure_energy_window_budget": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.O3_of_energy_window": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.high_data_reach_iff_energy_window": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergySafeEntry.O3_iff_high_data_energy_window": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "ATK.NSEnergyScalarObstruction": {
+      "ATK.NSEnergyScalarObstruction.exact_energy": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergyScalarObstruction.exact_enstrophy_deriv": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergyScalarObstruction.exact_interpolation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergyScalarObstruction.all_scales": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergyScalarObstruction.inequality_deriv": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergyScalarObstruction.κ_one_sq_lt_four": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergyScalarObstruction.no_subcritical_slice": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergyScalarObstruction.no_energy_window": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergyScalarObstruction.z_oriented_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergyScalarObstruction.energy_oriented_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergyScalarObstruction.enstrophy_unbounded": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.NSEnergyScalarObstruction.scalar_obstruction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "ATK.Oraculo.Folhas20261229": {
+      "ATK.Oraculo.lacunas_de_folhas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.Oraculo.alvo_de_folhas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.Oraculo.folhas_de_lacunas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.Oraculo.final_root_iff_folhas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.Oraculo.rh_iff_native_compression": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.Oraculo.beal_iff_exact_nonresidue": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.Oraculo.ns_iff_high_data_reach": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.Oraculo.pnp_iff_native_budget": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.Oraculo.beal_iff_exact_fourth_nonresidue": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.Oraculo.bsd_refined_iff_exact_coefficient": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.Oraculo.beal_iff_exact_factor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.Oraculo.beal_iff_exact_eighth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.Oraculo.beal_iff_exact_second": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.Oraculo.ns_iff_high_data_energy_window": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "ATK.IntegracaoFCBeal": {
+      "ATK.IntegracaoFCBeal.gcd_triplo": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.IntegracaoFCBeal.beal_iff_fc": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ATK.IntegracaoFCBeal.rh_mesmo_enunciado": []
+    }
+  },
+  "unique_audits": 54,
+  "cached_verified_modules": 194,
+  "graph": {
+    "nodes": 1483,
+    "edges": 3222,
+    "cycles": [],
+    "missing": {}
+  },
+  "official_pending": 563,
+  "ledger_blob": "940bcd7740653ddfcd4ba9d32a9b81a8cb822e60",
+  "official_debits": 0,
+  "FINAL_ROOT": "0/7",
+  "new_paid_execution": false
+}

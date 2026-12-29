@@ -188,6 +188,143 @@ theorem entry_parameters {c a b : ℝ} (hc : 0 < c) (ha : 0 ≤ a) (hb : 0 ≤ b
   · rw [mul_assoc ((337/12:ℝ)*π^2*(I₁+1)) r E,hrE]
     exact hdf
 
+/-- A subcritical slice at any actually attained time gives the global
+enstrophy bound, without first requiring survival to the safe-time threshold. -/
+theorem O3_of_slice (ν : ℝ) (hν : 0 < ν) (S : SchwartzMap E3 E3)
+    (hdiv : ∀ x, div S x = 0) {T' : ℝ} (hT' : 0 < T')
+    {v : E3 × ℝ → C3} (hv : Sol (dadoNS ν hν S) T' v)
+    (hd : ∀ p : E3 × ℝ, ip p.1 (v p) = 0)
+    (hh : ∀ ξ t, v (-ξ,t) = cj (v (ξ,t)))
+    {t₀ : ℝ} (ht₀ : t₀ ∈ Ico 0 T')
+    (hentry : Q 0 (fun ξ => v (ξ,t₀)) * Q 1 (fun ξ => v (ξ,t₀)) < (κ (4*π^2*ν))^2) :
+    ∃ B, ∀ T, modeloNS.SmoothOn (ν,(S : E3 → E3)) T →
+      ∀ t ∈ Ico 0 T, modeloNS.enstrophy (ν,(S : E3 → E3)) t ≤ B := by
+  let c := 4*π^2*ν
+  have hc : 0 < c := by positivity
+  have hF := solF_of_sol hν hT' hv hd hh
+  have hL := solucaoLocal_de_sol hν hT' hv hd hh
+  obtain ⟨A,E,r,hA,hE,hr,hQA,hQE,hscale,hsmall⟩ :=
+    entry_parameters hc (Q_nonneg 0 _) (Q_nonneg 1 _) hentry
+  obtain ⟨C,hC⟩ := cota_energia hF.reg0
+  obtain ⟨R,hR⟩ := hv.cota
+  refine ⟨max C (4*π^2*E),fun T hT t ht => ?_⟩
+  by_cases hle : t ≤ t₀
+  · have ht' : t ∈ Ico 0 T' := ⟨ht.1,hle.trans_lt ht₀.2⟩
+    have hBW : ∀ x, ∀ s ∈ Icc 0 t, ‖Ufis v (x,s)‖ ≤ R*Kp 4 :=
+      fun x s _ => norm_Ufis_le hv hF hR x s
+    rw [ATK.NSTerminalLocalDischarge.model_enstrophy_eq hν hL ht' hBW,
+      (enstrofia_Ufis hF (Ico_subset_Icc_self ht')).2]
+    exact (hC t (Ico_subset_Icc_self ht')).2.trans (le_max_left _ _)
+  · have hlt : t₀ < t := lt_of_not_ge hle
+    obtain ⟨U,P,hU⟩ := hT
+    obtain ⟨Tw,hTw,w,hw,hwd,hwh⟩ :=
+      ATK.NSClassicalConsumers.fourier_ext_before hν S hdiv hU ht
+    have hTwpos := ht.1.trans_lt hTw
+    have hwF := solF_of_sol hν hTwpos hw hwd hwh
+    have hwL := solucaoLocal_de_sol hν hTwpos hw hwd hwh
+    have hEq := sol_unique hv hw ht₀.1 ht₀.2.le (hlt.trans hTw).le
+    have hf : (fun ξ => w (ξ,t₀)) = fun ξ => v (ξ,t₀) :=
+      funext fun ξ => (hEq ξ t₀ ⟨ht₀.1,le_rfl⟩).symm
+    have hb := barrier_after hwF ⟨ht₀.1,(hlt.trans hTw).le⟩ hA hE hr hscale hsmall
+      (by rwa [hf]) (by rwa [hf]) t ⟨hlt.le,hTw.le⟩
+    obtain ⟨Rw,hRw⟩ := hw.cota
+    have hBW : ∀ x, ∀ s ∈ Icc 0 t, ‖Ufis w (x,s)‖ ≤ Rw*Kp 4 :=
+      fun x s _ => norm_Ufis_le hw hwF hRw x s
+    rw [ATK.NSTerminalLocalDischarge.model_enstrophy_eq hν hwL ⟨ht.1,hTw⟩ hBW,
+      enstrofia_eq_Q hwF ⟨ht.1,hTw.le⟩]
+    exact (mul_le_mul_of_nonneg_left hb (by positivity)).trans (le_max_right _ _)
+
+/-- An endpoint-only kinetic-energy certificate on a genuine time window:
+slow enough loss of squared energy forces a subcritical slice. -/
+theorem entry_of_energy_window {c T : ℝ} {v : E3 × ℝ → C3} (h : SolF c T v)
+    {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ≤ T)
+    (hbudget : (Q 0 (fun ξ => v (ξ,s)))^2 <
+      (Q 0 (fun ξ => v (ξ,t)))^2 + 4*c*(κ c)^2*(t-s)) :
+    ∃ q ∈ Icc s t, Q 0 (fun ξ => v (ξ,q))*Q 1 (fun ξ => v (ξ,q)) < (κ c)^2 := by
+  let a := fun q => Q 0 (fun ξ => v (ξ,q))
+  let b := fun q => Q 1 (fun ξ => v (ξ,q))
+  let f := fun q => a q ^ 2 + 4*c*(κ c)^2*q
+  let f' := fun q => -(4*c)*(a q*b q) + 4*c*(κ c)^2
+  change a s^2 < a t^2 + 4*c*(κ c)^2*(t-s) at hbudget
+  change ∃ q ∈ Icc s t, a q*b q < (κ c)^2
+  by_contra! hn
+  have hsub : Icc s t ⊆ Icc 0 T := fun q hq => ⟨hs.trans hq.1,hq.2.trans ht⟩
+  have hderiv : ∀ q ∈ Icc s t, HasDerivWithinAt f (f' q) (Icc s t) q := by
+    intro q hq
+    have h1 := (energy_derivative_exact h (hsub hq)).pow 2
+    have h2 : HasDerivWithinAt (fun x : ℝ => 4*c*(κ c)^2*x)
+        (4*c*(κ c)^2) (Icc 0 T) q := by
+      simpa using ((hasDerivAt_id q).const_mul (4*c*(κ c)^2)).hasDerivWithinAt
+    have h3 := (h1.add h2).mono hsub
+    convert h3 using 1
+    simp only [f',a,b]
+    ring
+  have hn' : ∀ q ∈ Icc s t, f' q ≤ 0 := by
+    intro q hq
+    have hm := mul_le_mul_of_nonneg_left (hn q hq) (by positivity [h.hc] : 0 ≤ 4*c)
+    dsimp [f']
+    linarith
+  have anti : AntitoneOn f (Icc s t) := by
+    refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc s t)
+      (f' := f') (fun q hq => (hderiv q hq).continuousWithinAt) ?_ ?_
+    · intro q hq
+      exact (hderiv q (interior_subset hq)).mono interior_subset
+    · intro q hq
+      exact hn' q (interior_subset hq)
+  have hle := anti ⟨le_rfl,hst⟩ ⟨hst,le_rfl⟩ hst
+  dsimp [f] at hle
+  linarith
+
+/-- The energy-window certificate yields the genuine O3 bound directly. -/
+theorem O3_of_energy_window (ν : ℝ) (hν : 0 < ν) (S : SchwartzMap E3 E3)
+    (hdiv : ∀ x, div S x = 0) {T : ℝ} (hT : 0 < T)
+    {v : E3 × ℝ → C3} (hv : Sol (dadoNS ν hν S) T v)
+    (hd : ∀ p : E3 × ℝ, ip p.1 (v p) = 0)
+    (hh : ∀ ξ t, v (-ξ,t) = cj (v (ξ,t)))
+    {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (ht : t < T)
+    (hbudget : (Q 0 (fun ξ => v (ξ,s)))^2 <
+      (Q 0 (fun ξ => v (ξ,t)))^2 +
+        4*(4*π^2*ν)*(κ (4*π^2*ν))^2*(t-s)) :
+    ∃ B, ∀ T', modeloNS.SmoothOn (ν,(S : E3 → E3)) T' →
+      ∀ t ∈ Ico 0 T', modeloNS.enstrophy (ν,(S : E3 → E3)) t ≤ B := by
+  obtain ⟨q,hq,hentry⟩ := entry_of_energy_window (solF_of_sol hν hT hv hd hh)
+    hs hst ht.le hbudget
+  exact O3_of_slice ν hν S hdiv hT hv hd hh
+    (show q ∈ Ico 0 T from ⟨hs.trans hq.1,hq.2.trans_lt ht⟩) hentry
+
+/-- Global smoothness follows from the attained energy-window certificate,
+with no requirement to reach the previously chosen safe time. -/
+theorem global_of_energy_window (ν : ℝ) (hν : 0 < ν) (S : SchwartzMap E3 E3)
+    (hdiv : ∀ x, div S x = 0) {T : ℝ} (hT : 0 < T)
+    {v : E3 × ℝ → C3} (hv : Sol (dadoNS ν hν S) T v)
+    (hd : ∀ p : E3 × ℝ, ip p.1 (v p) = 0)
+    (hh : ∀ ξ t, v (-ξ,t) = cj (v (ξ,t)))
+    {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (ht : t < T)
+    (hbudget : (Q 0 (fun ξ => v (ξ,s)))^2 <
+      (Q 0 (fun ξ => v (ξ,t)))^2 +
+        4*(4*π^2*ν)*(κ (4*π^2*ν))^2*(t-s)) :
+    modeloNS.GlobalSmooth (ν,(S : E3 → E3)) := by
+  obtain ⟨B,hB⟩ := O3_of_energy_window ν hν S hdiv hT hv hd hh hs hst ht hbudget
+  by_contra hn
+  obtain ⟨T',_,hS,hblow⟩ := (EnstrophyBlowupCriterion_iff_classical modeloNS).mp ATK.NSCriterio.criterio
+    (ν,(S : E3 → E3)) ⟨hν,⟨S,rfl⟩,hdiv⟩ hn
+  obtain ⟨q',hq',hlt⟩ := hblow B
+  exact (not_lt_of_ge (hB T' hS q' hq')) hlt
+
+/-- Necessary quantitative energy budget for a genuine non-global solution. -/
+theorem failure_energy_window_budget (ν : ℝ) (hν : 0 < ν) (S : SchwartzMap E3 E3)
+    (hdiv : ∀ x, div S x = 0) {T : ℝ} (hT : 0 < T)
+    {v : E3 × ℝ → C3} (hv : Sol (dadoNS ν hν S) T v)
+    (hd : ∀ p : E3 × ℝ, ip p.1 (v p) = 0)
+    (hh : ∀ ξ t, v (-ξ,t) = cj (v (ξ,t)))
+    (hfail : ¬ modeloNS.GlobalSmooth (ν,(S : E3 → E3)))
+    {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (ht : t < T) :
+    (Q 0 (fun ξ => v (ξ,t)))^2 +
+        4*(4*π^2*ν)*(κ (4*π^2*ν))^2*(t-s) ≤
+      (Q 0 (fun ξ => v (ξ,s)))^2 := by
+  by_contra! hbudget
+  exact hfail (global_of_energy_window ν hν S hdiv hT hv hd hh hs hst ht hbudget)
+
 /-- Any genuine local solution reaching the safe time yields a common
 finite bound on enstrophy for every other local solution horizon. -/
 theorem O3_of_reaching (ν : ℝ) (hν : 0 < ν) (S : SchwartzMap E3 E3)
@@ -205,42 +342,11 @@ theorem O3_of_reaching (ν : ℝ) (hν : 0 < ν) (S : SchwartzMap E3 E3)
     ATK.NSClassicalConsumers.fourier_ext_before hν S hdiv hUr ⟨hτ,hreach⟩
   have hpos := hτ.trans_lt hτT'
   have hF := solF_of_sol hν hpos hv hd hh
-  have hL := solucaoLocal_de_sol hν hpos hv hd hh
   have hinit : (fun ξ => v (ξ,0)) = (v0S S : E3 → C3) :=
     funext fun ξ => sol_zero hpos.le hv ξ
   obtain ⟨t₀,ht₀,hentry⟩ := entry_before_safeTime hF (by rw [hinit]; exact hτT'.le)
   rw [hinit] at ht₀
-  have ht₀' : t₀ ∈ Icc 0 T' := ⟨ht₀.1,ht₀.2.trans hτT'.le⟩
-  obtain ⟨A,E,r,hA,hE,hr,hQA,hQE,hscale,hsmall⟩ :=
-    entry_parameters hc (Q_nonneg 0 _) (Q_nonneg 1 _) hentry
-  obtain ⟨C,hC⟩ := cota_energia hF.reg0
-  obtain ⟨R,hR⟩ := hv.cota
-  refine ⟨max C (4*π^2*E),fun T hT t ht => ?_⟩
-  by_cases hle : t ≤ t₀
-  · have ht' : t ∈ Ico 0 T' := ⟨ht.1,hle.trans_lt (ht₀.2.trans_lt hτT')⟩
-    have hBW : ∀ x, ∀ s ∈ Icc 0 t, ‖Ufis v (x,s)‖ ≤ R*Kp 4 :=
-      fun x s _ => norm_Ufis_le hv hF hR x s
-    rw [ATK.NSTerminalLocalDischarge.model_enstrophy_eq hν hL ht' hBW,
-      (enstrofia_Ufis hF (Ico_subset_Icc_self ht')).2]
-    exact (hC t (Ico_subset_Icc_self ht')).2.trans (le_max_left _ _)
-  · have hlt : t₀ < t := lt_of_not_ge hle
-    obtain ⟨U,P,hU⟩ := hT
-    obtain ⟨Tw,hTw,w,hw,hwd,hwh⟩ :=
-      ATK.NSClassicalConsumers.fourier_ext_before hν S hdiv hU ht
-    have hTwpos := ht.1.trans_lt hTw
-    have hwF := solF_of_sol hν hTwpos hw hwd hwh
-    have hwL := solucaoLocal_de_sol hν hTwpos hw hwd hwh
-    have hEq := sol_unique hv hw ht₀.1 ht₀'.2 (hlt.trans hTw).le
-    have hf : (fun ξ => w (ξ,t₀)) = fun ξ => v (ξ,t₀) :=
-      funext fun ξ => (hEq ξ t₀ ⟨ht₀.1,le_rfl⟩).symm
-    have hb := barrier_after hwF ⟨ht₀.1,(hlt.trans hTw).le⟩ hA hE hr hscale hsmall
-      (by rwa [hf]) (by rwa [hf]) t ⟨hlt.le,hTw.le⟩
-    obtain ⟨Rw,hRw⟩ := hw.cota
-    have hBW : ∀ x, ∀ s ∈ Icc 0 t, ‖Ufis w (x,s)‖ ≤ Rw*Kp 4 :=
-      fun x s _ => norm_Ufis_le hw hwF hRw x s
-    rw [ATK.NSTerminalLocalDischarge.model_enstrophy_eq hν hwL ⟨ht.1,hTw⟩ hBW,
-      enstrofia_eq_Q hwF ⟨ht.1,hTw.le⟩]
-    exact (mul_le_mul_of_nonneg_left hb (by positivity)).trans (le_max_right _ _)
+  exact O3_of_slice ν hν S hdiv hpos hv hd hh ⟨ht₀.1,ht₀.2.trans_lt hτT'⟩ hentry
 
 /-- A real solution which survives past the explicit safe time is global.
 This is NOT a proof that arbitrary solutions survive that far. -/
@@ -415,6 +521,55 @@ theorem O3_iff_high_data_reach : EnstrophyAPrioriBound modeloNS ↔ HighDataReac
     · exact reach_of_picard ν hν S hdiv hτ
     · exact h ν hν S hdiv hz hs (lt_of_not_ge hτ)
 
+/-- Replacement for the residual survival target: any attained time window
+whose loss of squared kinetic energy is below its explicit budget suffices. -/
+def HighDataEnergyWindow : Prop :=
+  ∀ (ν : ℝ) (hν : 0 < ν) (S : SchwartzMap E3 E3), (∀ x, div S x = 0) →
+    (S : E3 → E3) ≠ (fun _ => 0) →
+    ¬ ATK.NSScaledSmallDataO3.ScaledSmallData ν S →
+    T₀ (dadoNS ν hν S).c (dadoNS ν hν S).M₀ <
+      safeTime (4*π^2*ν) (Q 0 (v0S S)) →
+    ∃ T : ℝ, 0 < T ∧ ∃ v : E3 × ℝ → C3,
+      Sol (dadoNS ν hν S) T v ∧ (∀ p : E3 × ℝ, ip p.1 (v p) = 0) ∧
+      (∀ ξ t, v (-ξ,t) = cj (v (ξ,t))) ∧
+      ∃ s t : ℝ, 0 ≤ s ∧ s ≤ t ∧ t < T ∧
+        (Q 0 (fun ξ => v (ξ,s)))^2 <
+          (Q 0 (fun ξ => v (ξ,t)))^2 +
+            4*(4*π^2*ν)*(κ (4*π^2*ν))^2*(t-s)
+
+theorem high_data_reach_iff_energy_window : HighDataReach ↔ HighDataEnergyWindow := by
+  constructor
+  · intro h ν hν S hdiv hz hsmall hpic
+    obtain ⟨Tref,hreach,⟨Ur,Pr,hUr⟩⟩ := h ν hν S hdiv hz hsmall hpic
+    let c := 4*π^2*ν
+    have hc : 0 < c := by positivity
+    let τ := safeTime c (Q 0 (v0S S))
+    have hτ : 0 ≤ τ := safeTime_nonneg hc
+    obtain ⟨T,hτT,v,hv,hd,hh⟩ :=
+      ATK.NSClassicalConsumers.fourier_ext_before hν S hdiv hUr ⟨hτ,hreach⟩
+    let t := (τ+T)/2
+    have ht : t<T := by dsimp [t]; linarith
+    have hτt : τ<t := by dsimp [t]; linarith
+    refine ⟨T,hτ.trans_lt hτT,v,hv,hd,hh,0,t,le_rfl,hτ.trans hτt.le,ht,?_⟩
+    have hinit : (fun ξ => v (ξ,0)) = (v0S S : E3 → C3) :=
+      funext fun ξ => sol_zero (hτ.trans hτT.le) hv ξ
+    rw [hinit,sub_zero]
+    change Q 0 (v0S S)^2 < (Q 0 (fun ξ => v (ξ,t)))^2+4*c*(κ c)^2*t
+    have he : 4*c*(κ c)^2*τ = Q 0 (v0S S)^2 := by
+      dsimp [τ,safeTime]
+      field_simp [hc.ne', (κ_pos hc).ne']
+    have hlt := mul_lt_mul_of_pos_left hτt (show 0<4*c*(κ c)^2 by positivity [κ_pos hc])
+    linarith [sq_nonneg (Q 0 (fun ξ => v (ξ,t)))]
+  · intro h ν hν S hdiv hz hsmall hpic
+    obtain ⟨T,hT,v,hv,hd,hh,s,t,hs,hst,ht,hbudget⟩ :=
+      h ν hν S hdiv hz hsmall hpic
+    obtain ⟨B,hB⟩ := O3_of_energy_window ν hν S hdiv hT hv hd hh hs hst ht hbudget
+    exact reach_of_local_bounds ν hν S hdiv (fun T' _ hT' => ⟨B,hB T' hT'⟩)
+
+theorem O3_iff_high_data_energy_window :
+    EnstrophyAPrioriBound modeloNS ↔ HighDataEnergyWindow :=
+  O3_iff_high_data_reach.trans high_data_reach_iff_energy_window
+
 theorem clayA_of_high_data_reach (h : HighDataReach) : ClayStatementA modeloNS :=
   ns_conditional ATK.NSCriterio.criterio (O3_iff_high_data_reach.mpr h)
 
@@ -442,3 +597,12 @@ end ATK.NSEnergySafeEntry
 
 #print axioms ATK.NSEnergySafeEntry.κ_sharp_ratio
 #print axioms ATK.NSEnergySafeEntry.safeTime_sharp_ratio
+
+#print axioms ATK.NSEnergySafeEntry.O3_of_slice
+#print axioms ATK.NSEnergySafeEntry.entry_of_energy_window
+#print axioms ATK.NSEnergySafeEntry.global_of_energy_window
+#print axioms ATK.NSEnergySafeEntry.failure_energy_window_budget
+
+#print axioms ATK.NSEnergySafeEntry.O3_of_energy_window
+#print axioms ATK.NSEnergySafeEntry.high_data_reach_iff_energy_window
+#print axioms ATK.NSEnergySafeEntry.O3_iff_high_data_energy_window

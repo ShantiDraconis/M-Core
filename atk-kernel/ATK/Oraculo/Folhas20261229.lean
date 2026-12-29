@@ -68,6 +68,12 @@ theorem ns_iff_high_data_reach :
     NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSEnergySafeEntry.HighDataReach :=
   ATK.NSEnergySafeEntry.O3_iff_high_data_reach
 
+/-- The genuine O3 residual may be discharged by any attained energy
+window, without a requirement to survive up to the fixed safe-time horizon. -/
+theorem ns_iff_high_data_energy_window :
+    NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSEnergySafeEntry.HighDataEnergyWindow :=
+  ATK.NSEnergySafeEntry.O3_iff_high_data_energy_window
+
 /-- The exact infinite budget of the actual SAT deciders; finite experiments
 do not inhabit this proposition. -/
 def SATBudgetDivergence : Prop :=
@@ -96,7 +102,7 @@ structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop where
   rh : ATK.RiemannConcrete.CompressionUnbounded
   beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactSecond
-  nsO3 : ATK.NSEnergySafeEntry.HighDataReach
+  nsO3 : ATK.NSEnergySafeEntry.HighDataEnergyWindow
   pnp : SATBudgetDivergence
   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
   bsdO6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto
@@ -112,7 +118,7 @@ theorem lacunas_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     ATK.ClosedMathReal.Lacunas H Y where
   rh := rh_iff_native_compression.mpr f.rh
   beal := beal_iff_exact_second.mpr f.beal
-  nsO3 := ns_iff_high_data_reach.mpr f.nsO3
+  nsO3 := ns_iff_high_data_energy_window.mpr f.nsO3
   pnp := pnp_iff_native_budget.mpr f.pnp
   modularidade := ATK.BSDContinuationBound.modularidade_of_refined (bsd_refined_iff_exact_coefficient.mpr f.bsdO7)
   bsdB6 := f.bsdB6
@@ -134,7 +140,7 @@ theorem folhas_de_lacunas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (l : ATK.ClosedMathReal.Lacunas H Y) :
     FolhasAbertas H Y :=
   ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_second.mp l.beal,
-    ns_iff_high_data_reach.mp l.nsO3, pnp_iff_native_budget.mp l.pnp,
+    ns_iff_high_data_energy_window.mp l.nsO3, pnp_iff_native_budget.mp l.pnp,
     l.bsdB6, l.bsdO6, bsd_refined_iff_exact_coefficient.mp l.bsdO7, l.hodgeB5, l.hodgeO5, l.ymB7, l.ymO8⟩
 
 /-- **Testemunha final**: o `FINAL_ROOT` real é habitado exatamente quando os quatro metadados e as
@@ -169,3 +175,5 @@ end ATK.Oraculo
 
 #print axioms ATK.Oraculo.beal_iff_exact_eighth
 #print axioms ATK.Oraculo.beal_iff_exact_second
+
+#print axioms ATK.Oraculo.ns_iff_high_data_energy_window
