@@ -105,6 +105,7 @@ structure Transcodificadores : Prop where
 /-! ## P e NP coincidem pelas duas definições -/
 
 theorem emP_iff (T : Transcodificadores) (L : Linguagem) : EmP L ↔ caract L ∈ P := by
+  rw [← emPClassical_iff L]
   constructor
   · rintro ⟨χ, hχ, ⟨M⟩⟩
     obtain ⟨T2⟩ := T.fc_crua
@@ -119,6 +120,7 @@ theorem emP_iff (T : Transcodificadores) (L : Linguagem) : EmP L ↔ caract L �
     exact ⟨caract L, fun w => (caract_eq_true L w).symm, ⟨ATK.ComposicaoTM2.comp T1 M⟩⟩
 
 theorem emNP_iff (T : Transcodificadores) (L : Linguagem) : EmNP L ↔ caract L ∈ NP := by
+  rw [← emNPClassical_iff L]
   constructor
   · rintro ⟨V, ⟨χ, hχ, ⟨MV⟩⟩, q, hq⟩
     obtain ⟨T3⟩ := T.par_fc

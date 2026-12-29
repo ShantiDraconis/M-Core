@@ -1,3 +1,4 @@
+import Mathlib.SetTheory.Cardinal.ENat
 import Mathlib.Data.Set.Card
 import Mathlib.Basic.ENNReal.Basic
 import Mathlib.SetTheory.Cardinal.Finite
@@ -271,3 +272,82 @@ end ATK.Obstrucoes
 #print axioms ATK.Obstrucoes.pnpResidual_empty_iff
 #print axioms ATK.Obstrucoes.pnpResidualCard_zero_iff
 #print axioms ATK.Obstrucoes.pnpResidualCard_positive_iff
+
+
+/-! Compatibility-preserving recovery from the earlier experimental branch. Historical zero tags do not manufacture witnesses. -/
+namespace ATK.Obstrucoes
+universe u v
+open ATK.Conditional.BSD ATK.Conditional.Hodge
+theorem obstrucaoBeal_classical (a b c x y z : ℕ) :
+    ObstrucaoBeal a b c x y z ↔
+    0 < a ∧ 0 < b ∧ 0 < c ∧ 2 < x ∧ 2 < y ∧ 2 < z ∧
+    a ^ x + b ^ y = c ^ z ∧ Nat.gcd a (Nat.gcd b c) = 1 := Iff.rfl
+
+def HodgeResidual (M : HodgeModel.{u, v}) (X : M.Variety) (p : ℕ) :=
+  { α : M.Class X p // M.IsHodge α ∧ ¬ M.IsAlgebraic α }
+
+theorem obstrucaoHodge_classical (M : HodgeModel.{u, v}) :
+    ObstrucaoHodge M ↔ ∃ X, M.SmoothProjective X ∧
+      ∃ (p : ℕ) (α : M.Class X p), M.IsHodge α ∧ ¬ M.IsAlgebraic α := Iff.rfl
+
+def rankResidual (M : BSDModel.{u}) (E : M.Curve) : ℕ :=
+  rankDistance (M.analyticRank E) (M.rank E)
+
+theorem rankResidual_positive (M : BSDModel.{u}) (E : M.Curve) :
+    1 ≤ rankResidual M E ↔ M.analyticRank E ≠ M.rank E := by
+  unfold rankResidual
+  exact rankDistance_pos_iff _ _
+
+theorem rankResidual_closed (M : BSDModel.{u}) (E : M.Curve) :
+    (0 ≤ rankResidual M E ∧ rankResidual M E < 1) ↔
+      M.analyticRank E = M.rank E := by
+  simp [rankResidual, rankDistance_lt_one_iff]
+
+theorem obstrucaoBSD_classical (M : BSDModel.{u}) :
+    ObstrucaoBSD M ↔ ∃ E, M.analyticRank E ≠ M.rank E ∨ ¬ M.RefinedFormula E :=
+  obstrucaoBSD_iff_classical M
+end ATK.Obstrucoes
+
+namespace ATK.Obstrucoes
+universe u v
+open ATK.Conditional.Hodge
+noncomputable def hodgeResidualCount (M : HodgeModel.{u,v}) (X : M.Variety) (p : ℕ) : ℕ∞ :=
+  witnessCount (HodgeResidual M X p)
+theorem hodgeResidualCount_zero (M : HodgeModel.{u,v}) :
+    HodgeConjecture M ↔ ∀ X, M.SmoothProjective X → ∀ p, hodgeResidualCount M X p = 0 := by
+  constructor
+  · intro h X hX p
+    apply (witnessCount_zero _).mpr
+    exact ⟨fun a => a.property.2 (((hodgeClassical_iff M).mp h) X hX p a.val a.property.1)⟩
+  · intro h
+    apply (hodgeClassical_iff M).mpr
+    intro X hX p a ha
+    by_contra hn
+    exact ((witnessCount_zero _).mp (h X hX p)).false ⟨a,ha,hn⟩
+end ATK.Obstrucoes
+#print axioms ATK.Obstrucoes.hodgeResidualCount_zero
+
+
+
+namespace ATK.Obstrucoes
+universe u
+
+/-- Preserve the full cardinal before projecting to extended naturals. -/
+noncomputable def fullWitnessCard (A : Type u) : Cardinal.{u} := Cardinal.mk A
+
+theorem witnessCount_projection (A : Type u) :
+    witnessCount A = Cardinal.toENat (fullWitnessCard A) := rfl
+
+theorem witnessCount_finite_exact (A : Type u) (n : ℕ) :
+    witnessCount A = (n : ℕ∞) ↔ fullWitnessCard A = (n : Cardinal) := by
+  unfold witnessCount fullWitnessCard
+  exact Cardinal.toENat_eq_natCast
+
+theorem witnessCount_infinite_exact (A : Type u) :
+    witnessCount A = ⊤ ↔ Cardinal.aleph0 ≤ fullWitnessCard A := by
+  unfold witnessCount fullWitnessCard
+  exact Cardinal.toENat_eq_top
+
+end ATK.Obstrucoes
+#print axioms ATK.Obstrucoes.witnessCount_finite_exact
+#print axioms ATK.Obstrucoes.witnessCount_infinite_exact

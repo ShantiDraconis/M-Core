@@ -266,7 +266,7 @@ elementar completo. -/
 theorem oraculo_beal (H : ATK.Conditional.Beal.BealConjecture) (a b c x y z : ℕ) (ha : 0 < a)
     (hb : 0 < b) (hc : 0 < c) (hx : 2 < x) (hy : 2 < y) (hz : 2 < z)
     (he : a ^ x + b ^ y = c ^ z) : ∃ p : ℕ, p.Prime ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c :=
-  oraculo _ H a b c x y z ha hb hc hx hy hz he
+  (ATK.Conditional.Beal.beal_iff_classical.mp (oraculo _ H)) a b c x y z ha hb hc hx hy hz he
 
 /-- Oráculo de RH: devolve o que recebe. -/
 theorem oraculo_rh (H : RiemannHypothesis) : RiemannHypothesis := oraculo _ H

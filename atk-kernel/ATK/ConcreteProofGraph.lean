@@ -43,7 +43,7 @@ theorem exact_fields_iff (H : HModel) (Y : YModel) :
     (∀ i : Endpoint, statement H Y i) ↔ ATK.ClosedMathReal.Lacunas H Y := by
   constructor
   · intro h
-    exact ⟨h .rh, h .beal, h .nsB3, h .nsO3, h .pnp, h .modularidade, h .mordellWeil,
+    exact ⟨h .rh, h .beal, h .nsO3, h .pnp, h .modularidade,
       h .bsdB6, h .bsdO6, h .bsdO7, h .hodgeB5, h .hodgeO5, h .ymB7, h .ymO8⟩
   · intro h i
     cases i

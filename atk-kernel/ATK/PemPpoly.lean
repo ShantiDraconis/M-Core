@@ -751,7 +751,7 @@ end Final
 Mathlib em tempo polinomial) tem circuitos de tamanho polinomial. -/
 theorem pemPpoly : PemPpoly := by
   intro L hL
-  obtain ⟨χ, hχ, ⟨M⟩⟩ := hL
+  obtain ⟨χ, hχ, ⟨M⟩⟩ := (ATK.LigacaoPNP.emPClassical_iff L).mpr hL
   obtain ⟨k, hk⟩ := tamanho_poli M
   refine ⟨k, fun n => ?_⟩
   have hf : fatia L n = fun x : Fin n → Bool => χ (List.ofFn x) := by

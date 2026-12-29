@@ -25,6 +25,7 @@ theorem gcd_triplo (A B C : ℕ) : Finset.gcd {A, B, C} id = Nat.gcd A (Nat.gcd 
 
 /-- **Os enunciados de Beal do ATK e do formal-conjectures são equivalentes.** -/
 theorem beal_iff_fc : BealConjecture ↔ ATK.FC.bealConjecture := by
+  rw [beal_iff_classical]
   constructor
   · intro h A B C x y z hA hB hC hx hy hz heq
     rw [gcd_triplo, one_lt_gcd_iff (Nat.pos_of_ne_zero hA)]

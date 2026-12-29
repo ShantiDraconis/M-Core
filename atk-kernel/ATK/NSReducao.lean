@@ -337,6 +337,7 @@ theorem b3_de_classe (R : ℝ → (E3 × ℝ → E3) → Prop) (hR : Local R)
     (hEx : ExistenciaLocalR R) (hUn : UnicidadeR R) (hCo : ContinuacaoR R)
     (hEn : DesigualdadeEnergiaR R) :
     ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion modeloNS := by
+  apply (ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion_iff_classical modeloNS).mpr
   rintro ⟨ν, u₀⟩ hd hng
   have hd' : Admissivel (ν, u₀) := hd
   have hun := hUn (ν, u₀) hd'

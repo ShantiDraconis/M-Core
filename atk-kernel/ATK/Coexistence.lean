@@ -1,3 +1,4 @@
+import Mathlib.SetTheory.Cardinal.Basic
 import Mathlib.Data.Set.Card
 import ATK.FinalCertificate
 import ATK.ConflictResolution
@@ -328,3 +329,57 @@ end ATK.Coexistence
 #print axioms ATK.Coexistence.residualCard_exact
 #print axioms ATK.Coexistence.residualCard_coverage
 #print axioms ATK.Coexistence.frontier_from_exact_card
+
+
+/-! Compatibility-preserving recovery from the earlier experimental branch. Historical zero tags do not manufacture witnesses. -/
+namespace ATK.Coexistence
+/-- Cardinality of the actual uncovered parameter space, not a truth indicator. -/
+noncomputable def residualCardinality {Θ : Type*} (A B : Θ → Prop) : Cardinal :=
+  Cardinal.mk (↥(residuo A B))
+
+theorem residualCardinality_zero {Θ : Type*} (A B : Θ → Prop) :
+    residualCardinality A B = 0 ↔ residuo A B = ∅ := by
+  classical
+  rw [residualCardinality, Cardinal.mk_eq_zero_iff]
+  constructor
+  · intro h
+    ext θ
+    constructor
+    · intro ht
+      exact (h.false ⟨θ, ht⟩).elim
+    · simp
+  · intro h
+    constructor
+    intro θ
+    have ht := θ.property
+    rw [h] at ht
+    exact ht
+
+theorem residualCardinality_closed {Θ : Type*} (A B : Θ → Prop) :
+    (0 ≤ residualCardinality A B ∧ residualCardinality A B < 1) ↔
+      residuo A B = ∅ := by
+  rw [← residualCardinality_zero]
+  constructor
+  · intro h
+    exact Cardinal.lt_one_iff_zero.mp h.2
+  · intro h
+    rw [h]
+    exact ⟨le_rfl, zero_lt_one⟩
+
+
+
+open ATK.Conditional.Riemann ATK.UnifiedObligations Filter Topology
+/-- Exact ordered terminal region of the genuine Riemann residual. -/
+def rhClosedFrontier : Prop := 0 ≤ (⨅ N, DN N) ∧ (⨅ N, DN N) ≤ 0
+
+theorem rhClosedFrontier_iff : rhClosedFrontier ↔ RiemannHypothesis := by
+  constructor
+  · intro h
+    exact rh_unificada.mpr (le_antisymm h.2 h.1)
+  · intro h
+    unfold rhClosedFrontier
+    rw [rh_unificada.mp h]
+    exact ⟨le_rfl, le_rfl⟩
+
+
+end ATK.Coexistence

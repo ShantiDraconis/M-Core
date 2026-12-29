@@ -51,7 +51,7 @@ theorem explosao_enstrofia (hB : EnstrophyBlowupCriterion modeloNS) (h : Explosa
     ∃ d, modeloNS.Admissible d ∧ ∃ T : ℝ, 0 < T ∧ modeloNS.SmoothOn d T ∧
       ∀ B : ℝ, ∃ t ∈ Set.Ico 0 T, B < modeloNS.enstrophy d t := by
   obtain ⟨d, hd, hng⟩ := h
-  exact ⟨d, hd, hB d hd hng⟩
+  exact ⟨d, hd, (EnstrophyBlowupCriterion_iff_classical modeloNS).mp hB d hd hng⟩
 
 /-- **A saída de regularidade** é a cota a priori da enstrofia (com a mesma ponte). -/
 theorem regularidade_de_cota (hB : EnstrophyBlowupCriterion modeloNS)

@@ -58,7 +58,7 @@ theorem EnstrophyControlProgram.toBound {M : NSModel.{u}} {u₀ : M.Data} {T : �
 theorem enstrophyAPrioriBound_of_researchPrograms {M : NSModel.{u}}
     (P : ∀ u₀, M.Admissible u₀ → ∀ T : ℝ, 0 < T → M.SmoothOn u₀ T →
       EnstrophyControlProgram M u₀ T) : EnstrophyAPrioriBound M :=
-  fun u₀ hu T hT hS => (P u₀ hu T hT hS).toBound
+  (EnstrophyAPrioriBound_iff_real M).mpr (fun u₀ hu T hT hS => (P u₀ hu T hT hS).toBound)
 
 end ATK.Conditional.NavierStokes
 

@@ -65,6 +65,9 @@ def _json(rel):
 def criterios(gs, kd, saidas):
     """Critério reproduzível de cada teste que já tem um: (estado, evidência, falta). Lido só do repositório."""
     obr, linhas, mods = gs["obrigacoes"], gs["linhas"], kd.get("modulos", {})
+    # T03 só fica VERIFIED quando o delta na HEAD não tem módulo sem julgamento do kernel
+    plano = _json("atk-kernel/gate/delta_plano.json").get("modulos", [])
+    delta_aberto = sum(1 for m in plano if m.get("estado_plano") in ("PENDENTE", "FORA_DA_RODADA"))
     cont = {}
     for m in mods.values():
         cont[m.get("estado", "sem_estado")] = cont.get(m.get("estado", "sem_estado"), 0) + 1
@@ -85,8 +88,9 @@ def criterios(gs, kd, saidas):
                 [f"{len(rec)} recusas do kernel gravadas com erro exato em registro/KERNEL_DELTA.json"],
                 "nada" if rec else "uma recusa gravada"),
         "T03": ("VERIFIED" if cont.get("FALHOU", 0) == 0 and cont.get("COMPILADO", 0) and not desatualizadas
-                else "VERIFICATION_REQUIRED",
-                [f"KERNEL_DELTA: {cont}", f"obrigações com evidência desatualizada: {desatualizadas or 'nenhuma'}"],
+                and not delta_aberto else "VERIFICATION_REQUIRED",
+                [f"KERNEL_DELTA: {cont}", f"obrigações com evidência desatualizada: {desatualizadas or 'nenhuma'}",
+                 f"delta na HEAD sem julgamento do kernel (gate/delta_plano.json): {delta_aberto} módulos"],
                 "rodar no gate o delta atual (gate/gerar_delta.py --fecho --registro) para cobrir o que mudou depois"),
         "T11": ("VERIFIED" if certificadas else "OPEN_MATH", [f"linhas certificadas: {certificadas or 'nenhuma'}"],
                 "um certificado Cert* aceito pelo kernel" if not certificadas else "nada"),
@@ -128,6 +132,11 @@ def main():
             "estado": "VERIFIED" if campo in DESCARREGADO else estado,
             "natureza": "candidato: só vira VERIFIED/REFUTED com arquivo aceito pelo kernel"})
     crit = criterios(gs, _json("registro/KERNEL_DELTA.json"), saidas)
+    # Reuse the remote proof audit only while all frozen sources and dependency pins match.
+    from runpy import run_path
+    cert_validator = os.path.join(RAIZ, "registro/validar_certificados_delta.py")
+    if os.path.isfile(cert_validator):
+        crit.update(run_path(cert_validator)["criteria_for_repo"](RAIZ))
     testes = []
     for t, o, d in TESTES:
         est, ev, falta = crit.get(t, ("WITNESS_REQUIRED", [], "definir critério reproduzível e evidência própria"))

@@ -39,7 +39,7 @@ theorem BSDHigherRankProgram.toEquality {M : BSDModel.{u}} {E : M.Curve}
 /-- A full producer, supplying the program for every curve of analytic rank `≥ 2`. -/
 theorem rankOpen_of_researchPrograms {M : BSDModel.{u}}
     (P : ∀ E, 2 ≤ M.analyticRank E → BSDHigherRankProgram M E) : RankOpen M :=
-  fun E hE => (P E hE).toEquality
+  (rankOpen_iff_eq M).mpr (fun E hE => (P E hE).toEquality)
 
 end ATK.Conditional.BSD
 

@@ -181,13 +181,14 @@ def FalhaH3 (M : BSDModel.{u}) : Prop :=
   ∃ E, M.analyticRank E ≠ M.rank E
 
 theorem falhaH3_iff {M : BSDModel.{u}} : FalhaH3 M ↔ ¬ BSDRank M := by
-  unfold FalhaH3 BSDRank
+  unfold FalhaH3
+  rw [bsdRank_iff_eq]
   exact not_forall.symm
 
 /-- L(E,1) = 0 ⟺ posto analítico ≥ 1. Isso NÃO é falha: sob BSD força posto ≥ 1. -/
 theorem L_zero_preve_posto_positivo {M : BSDModel.{u}} (hBSD : BSDRank M) {E : M.Curve}
     (hL : 1 ≤ M.analyticRank E) : 1 ≤ M.rank E := by
-  rw [← hBSD E]
+  rw [← (bsdRank_iff_eq M).mp hBSD E]
   exact hL
 
 /-! ## Forma 9 — ruído -/

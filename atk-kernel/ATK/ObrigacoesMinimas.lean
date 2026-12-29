@@ -103,8 +103,10 @@ theorem hodge_obrigacao_iff {M : Models} (hB : ATK.Conditional.Hodge.KnownCases 
       ATK.Conditional.Hodge.HodgeConjecture M.hodge := by
   constructor
   · exact ATK.Conditional.Hodge.hodge_conditional hB
-  · intro h X hX p α _ _ hα
-    exact h X hX p α hα
+  · intro h
+    apply (ATK.Conditional.Hodge.middleClassical_iff M.hodge).mpr
+    intro X hX p α _ _ hα
+    exact (ATK.Conditional.Hodge.hodgeClassical_iff M.hodge).mp h X hX p α hα
 
 /-- Dado Gross–Zagier–Kolyvagin, as obrigações de BSD **são** BSD. -/
 theorem bsd_obrigacao_iff {M : Models}
@@ -115,7 +117,8 @@ theorem bsd_obrigacao_iff {M : Models}
   · rintro ⟨hR, hF⟩
     exact ATK.Conditional.BSD.bsd_conditional hB hR hF
   · rintro ⟨hRank, hRef⟩
-    exact ⟨fun E _ => (hRank E).symm, hRef⟩
+    have hc := (ATK.Conditional.BSD.bsdRank_iff_eq M.bsd).mp hRank
+    exact ⟨(ATK.Conditional.BSD.rankOpen_iff_eq M.bsd).mpr (fun E _ => (hc E).symm), hRef⟩
 
 end ATK.ObrigacoesMinimas
 

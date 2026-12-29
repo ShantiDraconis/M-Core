@@ -114,7 +114,9 @@ noncomputable def modelo (C : ConstrucoesHodge) : ATK.Conditional.Hodge.HodgeMod
 /-- `HodgeOficial C` é exatamente `HodgeConjecture (modelo C)`. -/
 theorem hodgeOficial_iff_modelo (C : ConstrucoesHodge) :
     HodgeOficial C ↔ ATK.Conditional.Hodge.HodgeConjecture (modelo C) :=
-  ⟨fun h V _ p α hα => h V p α hα, fun h V p α hα => h V trivial p α hα⟩
+  ⟨fun h => (ATK.Conditional.Hodge.hodgeClassical_iff (modelo C)).mpr
+      (fun V _ p α hα => h V p α hα),
+    fun h V p α hα => (ATK.Conditional.Hodge.hodgeClassical_iff (modelo C)).mp h V trivial p α hα⟩
 
 /-! ## Firewall: o enunciado depende das construções -/
 

@@ -81,3 +81,25 @@ end ATK.Obstrucoes
 
 #print axioms ATK.Obstrucoes.envelope_finite_of_bound
 #print axioms ATK.Obstrucoes.exact_gap_margin
+
+
+/-! Compatibility-preserving recovery from the earlier experimental branch. Historical zero tags do not manufacture witnesses. -/
+namespace ATK.Obstrucoes
+universe u
+open ATK.Conditional.NavierStokes
+/-- Preserve the actual quantitative upper bound, not only finiteness. -/
+theorem envelope_exact_upper (M : NSModel.{u}) (d : M.Data) (T C : ℝ)
+    (h : ∀ t ∈ Set.Ico (0 : ℝ) T, M.enstrophy d t ≤ C) :
+    enstrophyEnvelope M d T ≤ ENNReal.ofReal C :=
+  iSup_le fun t => ENNReal.ofReal_le_ofReal (h t.val t.property)
+
+theorem envelope_exact_lower (M : NSModel.{u}) (d : M.Data) (T t : ℝ)
+    (ht : t ∈ Set.Ico (0 : ℝ) T) :
+    ENNReal.ofReal (M.enstrophy d t) ≤ enstrophyEnvelope M d T := by
+  unfold enstrophyEnvelope
+  exact le_iSup (fun s : Set.Ico (0 : ℝ) T => ENNReal.ofReal (M.enstrophy d s)) ⟨t, ht⟩
+
+
+end ATK.Obstrucoes
+#print axioms ATK.Obstrucoes.envelope_exact_upper
+#print axioms ATK.Obstrucoes.envelope_exact_lower

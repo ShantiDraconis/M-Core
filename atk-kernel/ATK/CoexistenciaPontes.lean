@@ -50,7 +50,7 @@ def ym (M : YMModel.{u, v, w}) : Coexistencia.{u} :=
   deForall M.CompactSimple (fun G => ∃ T, M.IsQuantumYM G T ∧ ∃ Δ : ℝ, 0 < Δ ∧ M.GapAtLeast T Δ)
 
 theorem ym_prova_iff (M : YMModel.{u, v, w}) : Prova (ym M) ↔ ClayYM M :=
-  prova_deForall_iff _ _
+  (prova_deForall_iff _ _).trans (clayYM_iff_classical M).symm
 
 end YM
 

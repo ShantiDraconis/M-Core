@@ -132,7 +132,7 @@ structure LacunasSemMW (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
 
 /-- As 13 lacunas restantes bastam para as 14 de `ClosedMathReal`. -/
 theorem lacunas_de_semMW (L : LacunasSemMW H Y) : Lacunas H Y :=
-  ⟨L.rh, L.beal, L.nsB3, L.nsO3, L.pnp, L.modularidade, ATK.MordellWeilGeral.mordellWeil,
+  ⟨L.rh, L.beal, L.nsO3, L.pnp, L.modularidade,
     L.bsdB6, L.bsdO6, L.bsdO7, L.hodgeB5, L.hodgeO5, L.ymB7, L.ymO8⟩
 
 /-- O alvo a partir das 13 lacunas. -/

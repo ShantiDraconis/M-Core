@@ -1,0 +1,198 @@
+=== head-after ===
+'MCore.Real.CanonicalSATParserHeadProof.tag_input_run' depends on axioms: [propext]
+'MCore.Real.CanonicalSATParserHeadProof.var_payload_run' depends on axioms: [propext, Quot.sound]
+'MCore.Real.CanonicalSATParserHeadProof.consumeHead_run' depends on axioms: [propext, Quot.sound]
+
+=== CanonicalSATSlotLogMachine ===
+'MCore.Real.CanonicalSATSlotLogMachine.push_step_cons' depends on axioms: [propext]
+'MCore.Real.CanonicalSATSlotLogMachine.push_run' depends on axioms: [propext, Quot.sound]
+'MCore.Real.CanonicalSATSlotLogMachine.slotLogTimeBound_poly' depends on axioms: [propext, Quot.sound]
+'MCore.Real.CanonicalSATSlotLogMachine.push_semantic' depends on axioms: [propext]
+'MCore.Real.CanonicalSATSlotLogMachine.pop_semantic' depends on axioms: [propext, Quot.sound]
+
+=== CanonicalSATParserWorkScanProof ===
+'MCore.Real.CanonicalSATParserWorkScanProof.leaf_seek_to_work' depends on axioms: [propext]
+'MCore.Real.CanonicalSATParserWorkScanProof.binary_seek_to_work' depends on axioms: [propext]
+'MCore.Real.CanonicalSATParserWorkScanProof.leaf_scan_log_to_pop' depends on axioms: [propext]
+'MCore.Real.CanonicalSATParserWorkScanProof.binary_scan_log_to_return' depends on axioms: [propext]
+
+=== CanonicalSATParserRewindProof ===
+'MCore.Real.CanonicalSATParserRewindProof.rewindUnread_step_cons' depends on axioms: [propext]
+'MCore.Real.CanonicalSATParserRewindProof.rewindUnread_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCore.Real.CanonicalSATParserRewindProof.rewindUnread_from_reverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+=== CanonicalSATParserMacroProof ===
+'MCore.Real.CanonicalSATParserMacroProof.leaf_phase_to_pop_search' depends on axioms: [propext]
+'MCore.Real.CanonicalSATParserMacroProof.binary_phase_to_return' depends on axioms: [propext]
+'MCore.Real.CanonicalSATParserMacroProof.phaseWorkBound_linear' depends on axioms: [propext]
+
+=== CanonicalSATParserReturnProof ===
+'MCore.Real.CanonicalSATParserReturnProof.binaryReturn_step_cons' depends on axioms: [propext]
+'MCore.Real.CanonicalSATParserReturnProof.binaryReturn_run' depends on axioms: [propext]
+'MCore.Real.CanonicalSATParserReturnProof.afterEndMoveLeft_binary_eq_return' depends on axioms: [propext]
+'MCore.Real.CanonicalSATParserReturnProof.binary_afterEnd_to_delimiter' depends on axioms: [propext]
+'MCore.Real.CanonicalSATParserReturnProof.binary_delimiter_enters_rewind' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MCore.Real.CanonicalSATParserReturnProof.binary_afterEnd_roundtrip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+=== CanonicalSATParserLeafPopProof ===
+'MCore.Real.CanonicalSATParserLeafPopProof.leafPop_run_false_prefix' depends on axioms: [propext, Quot.sound]
+'MCore.Real.CanonicalSATParserLeafPopProof.afterEndMoveLeft_leaf_eq_popScan' depends on axioms: [propext]
+'MCore.Real.CanonicalSATParserLeafPopProof.leaf_pop_decomposed' depends on axioms: [propext, Quot.sound]
+
+=== CanonicalSATParserLeafReturnProof ===
+'MCore.Real.CanonicalSATParserLeafReturnProof.leaf15_run' depends on axioms: [propext]
+'MCore.Real.CanonicalSATParserLeafReturnProof.leaf14_all_false_run' depends on axioms: [propext]
+'MCore.Real.CanonicalSATParserLeafReturnProof.leaf14_active_run' depends on axioms: [propext]
+'MCore.Real.CanonicalSATParserLeafReturnProof.leafAfterPop_eq_check' depends on axioms: [propext]
+
+=== CanonicalSATParserLeafSourceProof ===
+'MCore.Real.CanonicalSATParserLeafSourceProof.leaf16_exhausted_accepts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MCore.Real.CanonicalSATParserLeafSourceProof.leaf17_exhausted_rejects' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MCore.Real.CanonicalSATParserLeafSourceProof.leaf17_step_to_rewind' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MCore.Real.CanonicalSATParserLeafSourceProof.leaf17_roundtrip_to_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+=== CanonicalSATParserPhaseMacroProof ===
+'MCore.Real.CanonicalSATParserPhaseMacroProof.input_head_to_pop_search' depends on axioms: [propext, Quot.sound]
+'MCore.Real.CanonicalSATParserPhaseMacroProof.const_head_to_pop_search' depends on axioms: [propext, Quot.sound]
+'MCore.Real.CanonicalSATParserPhaseMacroProof.not_head_roundtrip' depends on axioms: [propext, Quot.sound]
+'MCore.Real.CanonicalSATParserPhaseMacroProof.and_head_to_return' depends on axioms: [propext, Quot.sound]
+'MCore.Real.CanonicalSATParserPhaseMacroProof.or_head_to_return' depends on axioms: [propext, Quot.sound]
+
+=== CanonicalSATParserTerminalBranches ===
+'MCore.Real.CanonicalSATParserTerminalBranches.leaf16_residual_rejects' depends on axioms: [propext]
+'MCore.Real.CanonicalSATParserTerminalBranches.leafResidualRejectConfig_halted' depends on axioms: [propext]
+'MCore.Real.CanonicalSATParserTerminalBranches.binary_exhausted_rejects' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+=== CanonicalSATParserBinaryHeadProof ===
+'MCore.Real.CanonicalSATParserBinaryHeadProof.and_head_roundtrip_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MCore.Real.CanonicalSATParserBinaryHeadProof.or_head_roundtrip_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MCore.Real.CanonicalSATParserBinaryHeadProof.and_head_exhausted_rejects' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MCore.Real.CanonicalSATParserBinaryHeadProof.or_head_exhausted_rejects' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+=== CanonicalSATParserGlobalSpec ===
+'MCore.Real.CanonicalSATParserGlobalSpec.logParseCore_eq_slotParseCore' depends on axioms: [propext, Quot.sound]
+'MCore.Real.CanonicalSATParserGlobalSpec.logAccept_iff_slotAccept' depends on axioms: [propext, Quot.sound]
+
+=== P01GlobalParserSimulation ===
+'MCore.Real.P01GlobalParserSimulation.logParseCore_fuel_stable' depends on axioms: [propext, Quot.sound]
+lean/MCore/Real/P01GlobalParserSimulation.lean:536:6: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+lean/MCore/Real/P01GlobalParserSimulation.lean:631:5: warning: unused variable `hpad`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+lean/MCore/Real/P01GlobalParserSimulation.lean:1370:32: warning: `List.length_eq_zero` has been deprecated: use `List.length_eq_zero_iff` instead
+'MCore.Real.P01GlobalParserSimulation.phaseSemantics_of_reject_state' depends on axioms: [propext]
+'MCore.Real.P01GlobalParserSimulation.phaseSemantics_of_accept_state' depends on axioms: [propext]
+'MCore.Real.P01GlobalParserSimulation.phaseSemantics_parseHead_none' depends on axioms: [propext, Quot.sound]
+'MCore.Real.P01GlobalParserSimulation.phaseSemantics_compose_exact' depends on axioms: [propext]
+'MCore.Real.P01GlobalParserSimulation.phaseSemantics_compose_rightBlank' depends on axioms: [propext]
+'MCore.Real.P01GlobalParserSimulation.logParseCore_zero_slots' depends on axioms: [propext, Quot.sound]
+'MCore.Real.P01GlobalParserSimulation.logParseCore_active_empty' depends on axioms: [propext, Quot.sound]
+'MCore.Real.P01GlobalParserSimulation.and_head_roundtrip_any_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MCore.Real.P01GlobalParserSimulation.or_head_roundtrip_any_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MCore.Real.P01GlobalParserSimulation.leaf_afterEnd_roundtrip_any_nonempty_active' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MCore.Real.P01GlobalParserSimulation.decodeNat_none_eq_replicate_true' depends on axioms: [propext]
+'MCore.Real.P01GlobalParserSimulation.q10_true_payload_rejects' depends on axioms: [propext, Quot.sound]
+'MCore.Real.P01GlobalParserSimulation.phase_parseHead_none_rejects' depends on axioms: [propext, Quot.sound]
+'MCore.Real.P01GlobalParserSimulation.nonempty_eq_reverse_append_last' depends on axioms: [propext]
+'MCore.Real.P01GlobalParserSimulation.leaf_afterEnd_inactive_exhausted_accepts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MCore.Real.P01GlobalParserSimulation.leaf_afterEnd_inactive_residual_rejects' depends on axioms: [propext, Quot.sound]
+'MCore.Real.P01GlobalParserSimulation.leaf_afterEnd_active_exhausted_rejects' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MCore.Real.P01GlobalParserSimulation.parser_step_respects_right_blank' depends on axioms: [propext]
+'MCore.Real.P01GlobalParserSimulation.parser_run_respects_right_blank' depends on axioms: [propext]
+'MCore.Real.P01GlobalParserSimulation.parseHead_rest_length_lt' depends on axioms: [propext, Quot.sound]
+'MCore.Real.P01GlobalParserSimulation.popSlot_length' depends on axioms: [propext]
+'MCore.Real.P01GlobalParserSimulation.popSlot_exists_of_active' depends on axioms: [propext]
+
+=== P01GlobalParserRuntime ===
+lean/MCore/Real/P01GlobalParserRuntime.lean:441:5: warning: unused variable `hpad`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'MCore.Real.P01GlobalParserRuntime.leaf_afterEnd_active_to_source_exact' depends on axioms: [propext, Quot.sound]
+'MCore.Real.P01GlobalParserRuntime.leaf_afterEnd_inactive_to_source_exact' depends on axioms: [propext, Quot.sound]
+'MCore.Real.P01GlobalParserRuntime.leaf_afterEnd_roundtrip_nonempty_active_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+=== P01GlobalParserBound-after ===
+lean/MCore/Real/P01GlobalParserBound.lean:32:17: warning: unused variable `hpad`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+lean/MCore/Real/P01GlobalParserBound.lean:537:5: warning: unused variable `hlt`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'MCore.Real.P01GlobalParserBound.phase_halts_budget_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCore.Real.P01GlobalParserBound.parser_initializes_to_phase' depends on axioms: [propext, Quot.sound]
+'MCore.Real.P01GlobalParserBound.parserProofBudget_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCore.Real.P01GlobalParserBound.parserProofBudget_accepts_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MCore.Real.P01GlobalParserBound.parser_halts_within_timeBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MCore.Real.P01GlobalParserBound.parser_realizes_slotAccept_at_timeBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MCore.Real.P01GlobalParserBound.slot_parser_machine_simulation_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MCore.Real.P01GlobalParserBound.phase_correct_at_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCore.Real.P01GlobalParserBound.parserProofBudget_le_parserTimeBound' depends on axioms: [propext, Quot.sound]
+'MCore.Real.P01GlobalParserBound.budget_compose_same_scale' depends on axioms: [propext, Quot.sound]
+'MCore.Real.P01GlobalParserBound.budget_compose_scale_succ' depends on axioms: [propext, Quot.sound]
+
+=== P01ParserWitnessComposition-after ===
+'MCore.Real.P01ParserWitnessComposition.parserPhaseCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MCore.Real.P01ParserWitnessComposition.witness_guess_phase_polynomial' depends on axioms: [propext]
+'MCore.Real.P01ParserWitnessComposition.parsed_sat_iff_short_verified_witness' depends on axioms: [propext, Quot.sound]
+
+=== P01VerifierComposition-after ===
+'MCore.Real.P01VerifierComposition.verifier_correct' depends on axioms: [propext]
+'MCore.Real.P01VerifierComposition.verifier_cost_linear' depends on axioms: [propext, Quot.sound]
+'MCore.Real.P01VerifierComposition.decode_verify_iff_satBits' depends on axioms: [propext, Quot.sound]
+
+=== RecoveredClosedFragments-after ===
+'MCore.FinalFail.RecoveredClosedFragments.physical_read_witness_correct' depends on axioms: [propext]
+'MCore.FinalFail.RecoveredClosedFragments.physical_source_end_preserved' depends on axioms: [propext]
+'MCore.FinalFail.RecoveredClosedFragments.integrated_phase_bridge' depends on axioms: [propext, Quot.sound]
+'MCore.FinalFail.RecoveredClosedFragments.witness_guess_phase_polynomial' depends on axioms: [propext]
+'MCore.FinalFail.RecoveredClosedFragments.verifier_correct' depends on axioms: [propext]
+'MCore.FinalFail.RecoveredClosedFragments.decode_verify_iff_satBits' depends on axioms: [propext, Quot.sound]
+'MCore.FinalFail.RecoveredClosedFragments.no_semanticMismatch_iff_match' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MCore.FinalFail.RecoveredClosedFragments.declaredSATCorrect_iff_no_semanticMismatch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

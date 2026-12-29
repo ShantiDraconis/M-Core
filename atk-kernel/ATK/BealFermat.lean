@@ -36,8 +36,9 @@ def ResidualMdcAteDois : Prop :=
   ∀ x y z : ℕ, 2 < x → 2 < y → 2 < z → Nat.gcd x (Nat.gcd y z) ≤ 2 → BealFor x y z
 
 theorem beal_iff_forall_bealFor :
-    ATK.Conditional.Beal.BealConjecture ↔ ∀ x y z : ℕ, 2 < x → 2 < y → 2 < z → BealFor x y z :=
-  ⟨fun h x y z hx hy hz a b c ha hb hc heq => h a b c x y z ha hb hc hx hy hz heq,
+    ATK.Conditional.Beal.BealConjecture ↔ ∀ x y z : ℕ, 2 < x → 2 < y → 2 < z → BealFor x y z := by
+  rw [ATK.Conditional.Beal.beal_iff_classical]
+  exact ⟨fun h x y z hx hy hz a b c ha hb hc heq => h a b c x y z ha hb hc hx hy hz heq,
     fun h a b c x y z ha hb hc hx hy hz heq => h x y z hx hy hz a b c ha hb hc heq⟩
 
 /-- Se `d` divide os três expoentes e vale FLT(d), **não há solução alguma**. -/

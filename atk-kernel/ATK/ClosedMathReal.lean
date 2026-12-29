@@ -331,3 +331,21 @@ end ATK.ClosedMathReal
 
 #print axioms ATK.ClosedMathReal.Lacunas.nsB3
 #print axioms ATK.ClosedMathReal.Lacunas.mordellWeil
+
+namespace ATK.ClosedMathReal
+/-- DC-014: composição direta, sem obrigatoriedade da estrutura Lacunas.
+    Cada argumento é uma prova do enunciado correspondente. -/
+theorem closedMath_direct {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
+    (rh : RiemannHypothesis)
+    (beal : ATK.Conditional.Beal.BealConjecture)
+    (ns : NSReal)
+    (pnp : ATK.LigacaoPNP.PneNP)
+    (bsd : ATK.BSDRefinada.ClayBSDCompleto)
+    (hodge : ATK.Conditional.Hodge.HodgeConjecture H)
+    (ym : ATK.Conditional.YangMills.ClayYM Y) :
+    ClosedMathRealAlvo H Y :=
+  ⟨⟨rh, beal, ns, pnp, bsd⟩, hodge, ym⟩
+
+end ATK.ClosedMathReal
+#print axioms ATK.ClosedMathReal.closedMath_direct

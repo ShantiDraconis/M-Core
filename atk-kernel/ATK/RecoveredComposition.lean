@@ -27,11 +27,9 @@ theorem closedMath_recovered
   closedMath_real {
     rh := rh
     beal := beal
-    nsB3 := nsB3
     nsO3 := nsO3
     pnp := pnp
     modularidade := modularidade
-    mordellWeil := ATK.MordellWeilGeral.mordellWeil
     bsdB6 := bsdB6
     bsdO6 := bsdO6
     bsdO7 := bsdO7

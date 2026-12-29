@@ -54,7 +54,7 @@ theorem YM4DResearchProgram.toWitness {M : YMModel.{u, v, w}} {G : M.Group}
 /-- A full producer, supplying Step 2 for every compact simple group. -/
 theorem constructiveYM4D_of_researchPrograms {M : YMModel.{u, v, w}}
     (P : ∀ G, M.CompactSimple G → YM4DResearchProgram M G) : ConstructiveYM4D M :=
-  fun G hG => (P G hG).toWitness
+  (constructiveYM4D_iff_classical M).mpr (fun G hG => (P G hG).toWitness)
 
 end ATK.Conditional.YangMills
 

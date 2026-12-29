@@ -50,7 +50,7 @@
     "tipo_exato": "NS.ponteB3 ATK.LigacaoNS.modeloNS",
     "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_ns",
     "equivalente_ao_enunciado": "nao_mostrado",
-    "descarregado_por": "ATK.NSCriterio.criterio"
+    "descarregado_por": "nenhum_arquivo_aceito"
    },
    "estado": "VERIFIED",
    "natureza": "candidato: só vira VERIFIED/REFUTED com arquivo aceito pelo kernel"
@@ -248,7 +248,7 @@
    "portao_sequencial": false,
    "estado": "VERIFIED",
    "evidencia": [
-    "22 recusas do kernel gravadas com erro exato em registro/KERNEL_DELTA.json"
+    "23 recusas do kernel gravadas com erro exato em registro/KERNEL_DELTA.json"
    ],
    "falta": "nada",
    "criterio_reproduzivel": true,
@@ -259,10 +259,11 @@
    "objetivo": "Auditar o núcleo no kernel",
    "dependencia_matematica": "nenhuma",
    "portao_sequencial": false,
-   "estado": "VERIFIED",
+   "estado": "VERIFICATION_REQUIRED",
    "evidencia": [
-    "KERNEL_DELTA: {'COMPILADO': 639, 'ARQUIVO_REMOVIDO': 6}",
-    "obrigações com evidência desatualizada: nenhuma"
+    "KERNEL_DELTA: {'COMPILADO': 669, 'ARQUIVO_REMOVIDO': 6, 'NAO_EXECUTADO_TETO_LOTE': 2}",
+    "obrigações com evidência desatualizada: nenhuma",
+    "delta na HEAD sem julgamento do kernel (gate/delta_plano.json): 222 módulos"
    ],
    "falta": "rodar no gate o delta atual (gate/gerar_delta.py --fecho --registro) para cobrir o que mudou depois",
    "criterio_reproduzivel": true,
@@ -569,8 +570,8 @@
    "portao_sequencial": false,
    "estado": "VERIFIED",
    "evidencia": [
-    "10 execuções do gate com commit e custo em KERNEL_DELTA.fontes.execucoes",
-    "3 resultados com fecho_sha256 (checkpoint reproduzível)"
+    "14 execuções do gate com commit e custo em KERNEL_DELTA.fontes.execucoes",
+    "270 resultados com fecho_sha256 (checkpoint reproduzível)"
    ],
    "falta": "o critério cobre o histórico verificável; autonomia integral não é medida aqui",
    "criterio_reproduzivel": true,

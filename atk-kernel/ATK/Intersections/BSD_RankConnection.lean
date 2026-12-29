@@ -6,7 +6,8 @@ theorem rank_iff_branches (M : BSDModel.{u}) :
     BSDRank M ↔ GrossZagierKolyvagin M ∧ RankOpen M := by
   constructor
   · intro h
-    exact ⟨fun E _ => (h E).symm, fun E _ => (h E).symm⟩
+    have hc := (bsdRank_iff_eq M).mp h
+    exact ⟨fun E _ => (hc E).symm, (rankOpen_iff_eq M).mpr (fun E _ => (hc E).symm)⟩
   · rintro ⟨hB, hO⟩
     exact bsd_rank_conditional hB hO
 end ATK.Intersections.BSDRankConnection

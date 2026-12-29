@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-25",
+  "parent": "8e735d8b8f55c40d4d6cdcfc14cd22e75645ea40",
+  "scope": "Six previously unfilled indexed parameters, genuine SAT in NP witness, not P != NP",
+  "lean": "4.19.0",
+  "rows": [
+    {
+      "index": 842,
+      "hypothesis": "EncodedFinalProof.EncodedSATInNP",
+      "consumer": "MCore.Real.EncodedFinalProof.encoded_sat_boundary_implies_separation",
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/atk_hardened-final-boundary-20261001/lean/MCore/Real/EncodedFinalProof.lean",
+        "commit": "a46cd5e5c5",
+        "at_tip": true,
+        "versions": 3
+      },
+      "source_blob": "a58e3037301ec14080b76dc283115154b9d9c6c3",
+      "proof_term": "MCore.Real.P01ReusedWitnessParameters.encodedNP",
+      "verified_consumer": "MCore.Real.P01ReusedWitnessParameters.encodedNPConsumer"
+    },
+    {
+      "index": 1719,
+      "hypothesis": "CanonicalFinalExternal.P01RemainingVerifier",
+      "consumer": "MCore.Real.CanonicalFinalExternal.p01Construction_of_verifier",
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/atk_hardened-final-boundary-20261001/lean/MCore/Real/MinimalFinalExternal.lean",
+        "commit": "e33a886462",
+        "at_tip": true,
+        "versions": 2
+      },
+      "source_blob": "d373d050d948bc12e7f4865a7a971108e5970009",
+      "proof_term": "MCore.Real.P01ReusedWitnessParameters.remainingVerifier",
+      "verified_consumer": "MCore.Real.P01ReusedWitnessParameters.remainingVerifierConsumer"
+    },
+    {
+      "index": 2549,
+      "hypothesis": "VerifierToCanonicalNTMBridge",
+      "consumer": "MCore.Real.CanonicalSATVerifier.operational_bridge_closes_sat_in_np",
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/atk-missing-material-types-20260930/lean/MCore/Real/CanonicalSATVerifier.lean",
+        "commit": "e33a886462",
+        "at_tip": true,
+        "versions": 60
+      },
+      "source_blob": "286211091577d66ca401c618fcac6ee91c02f9d0",
+      "proof_term": "MCore.Real.P01ReusedWitnessParameters.bridge",
+      "verified_consumer": "MCore.Real.P01ReusedWitnessParameters.bridgeConsumer"
+    },
+    {
+      "index": 2568,
+      "hypothesis": "PNPMaterialVerifierFrontier.CanonicalVerifierMinCut",
+      "consumer": "MCore.Real.PNPMaterialVerifierFrontier.verifier_min_cut_closes_p01",
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/atk_p03-closure-repair-20261025/lean/MCore/Real/PNPMaterialVerifierFrontier.lean",
+        "commit": "3b2edfd74d",
+        "at_tip": true,
+        "versions": 2
+      },
+      "source_blob": "d9ddb4ca33627fb7636a9230ba44034e438e49eb",
+      "proof_term": "MCore.Real.P01ReusedWitnessParameters.materialVerifier",
+      "verified_consumer": "MCore.Real.P01ReusedWitnessParameters.materialVerifierConsumer"
+    },
+    {
+      "index": 2705,
+      "hypothesis": "P01ClosureData",
+      "consumer": "MCore.Real.P01ConstructionGapClosure.P01ClosureData.closes",
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/atk_p02-a1-completeness-fast-20260925/lean/MCore/Real/P01ConstructionGapClosure.lean",
+        "commit": "3b2edfd74d",
+        "at_tip": true,
+        "versions": 2
+      },
+      "source_blob": "ce8ae39a31543d0ac5292c2305e9a7e659a801d6",
+      "proof_term": "MCore.Real.P01ReusedWitnessParameters.closureData",
+      "verified_consumer": "MCore.Real.P01ReusedWitnessParameters.closureDataConsumer"
+    },
+    {
+      "index": 2810,
+      "hypothesis": "PNPDiscovery.SATInNPPhysicalGap",
+      "consumer": "MCore.Real.PNPDiscovery.physical_gap_to_sat_in_np",
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/discovery_pnp-open-math-20261004/lean/MCore/Real/PNPDiscovery/BarrierPressure.lean",
+        "commit": "3b2edfd74d",
+        "at_tip": true,
+        "versions": 2
+      },
+      "source_blob": "4ee5eb8933047a27550f617ad7a8ee19501f5c5d",
+      "proof_term": "MCore.Real.P01ReusedWitnessParameters.physicalGap",
+      "verified_consumer": "MCore.Real.P01ReusedWitnessParameters.physicalGapConsumer"
+    }
+  ],
+  "source_repairs": [
+    {
+      "path": "lean/MCore/Real/PNPDiscovery/BarrierPressure.lean",
+      "original_blob": "4ee5eb8933047a27550f617ad7a8ee19501f5c5d",
+      "reason": "Remove unused imports; make Nonempty introduction explicit and quote reserved field name extends; original SATInNPPhysicalGap and consumer retained."
+    },
+    {
+      "path": "lean/MCore/Real/MinimalFinalExternal.lean",
+      "original_blob": "d373d050d948bc12e7f4865a7a971108e5970009",
+      "reason": "Restore G21 import, use existing P01/G21 consumer and qualify official model predicate. Original P01RemainingVerifier and its consumer unchanged."
+    }
+  ],
+  "new_files": [
+    {
+      "path": "lean/MCore/FinalFail/RecoveredClosedFragments.lean",
+      "sha": "32a67ea61e8c76bfb0409d0155ded6d37f4c0fd3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalFinalExternal.lean",
+      "sha": "f78162d254b318644ee67ee126e1d66ed2e898cb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/EncodedFinalProof.lean",
+      "sha": "a58e3037301ec14080b76dc283115154b9d9c6c3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/MinimalFinalExternal.lean",
+      "sha": "7f9e8884bce6599e27942baacaeed3755a7f2176",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/P01ConstructionGapClosure.lean",
+      "sha": "ce8ae39a31543d0ac5292c2305e9a7e659a801d6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/P01ReusedWitnessParameters.lean",
+      "sha": "8523e7f492a9c58fb5b00660413f0ba1ffc915ff",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/P01WitnessIndexedReadGlobal.lean",
+      "sha": "a20446b241057f4febd1992e2fc82399034096d5",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/P01WitnessIndexedReadMachine.lean",
+      "sha": "a33f0b2a9bd25077102931a2acf6ff458fee412a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/P01WitnessIndexedReadProof.lean",
+      "sha": "9b4ca0c1244590af0d9c44a639010972cdd679f2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/PNPDiscovery/BarrierPressure.lean",
+      "sha": "fdb11d9da5eb6821ad02c7fbeab9fb8c7bfdff21",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/PNPMaterialNPFrontier.lean",
+      "sha": "3fb3fa0e3619543c212f0b1432e867bbcfa0471e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "lean/MCore/Real/PNPMaterialVerifierFrontier.lean",
+      "sha": "d9ddb4ca33627fb7636a9230ba44034e438e49eb",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "logs": {
+    "b4-reused.log": "'MCore.Real.P01ReusedWitnessParameters.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P01ReusedWitnessParameters.bridgeConsumer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P01ReusedWitnessParameters.closureData' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P01ReusedWitnessParameters.closureDataConsumer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P01ReusedWitnessParameters.remainingVerifier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P01ReusedWitnessParameters.remainingVerifierConsumer' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P01ReusedWitnessParameters.materialVerifier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P01ReusedWitnessParameters.materialVerifierConsumer' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P01ReusedWitnessParameters.encodedNP' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P01ReusedWitnessParameters.encodedNPConsumer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P01ReusedWitnessParameters.physicalGap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P01ReusedWitnessParameters.physicalGapConsumer' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "integration-batch4.log": "'MCore.FinalFail.RecoveredClosedFragments.physical_read_witness_correct' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.physical_source_end_preserved' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.integrated_phase_bridge' depends on axioms: [propext, Quot.sound]\n'MCore.FinalFail.RecoveredClosedFragments.witness_guess_phase_polynomial' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.verifier_correct' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.decode_verify_iff_satBits' depends on axioms: [propext, Quot.sound]\n'MCore.FinalFail.RecoveredClosedFragments.no_semanticMismatch_iff_match' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.FinalFail.RecoveredClosedFragments.declaredSATCorrect_iff_no_semanticMismatch' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "b4-P01WitnessIndexedReadGlobal.lean.log": "'MCore.Real.P01WitnessIndexedReadGlobal.marker_run_state' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01WitnessIndexedReadGlobal.indexedRead_run_state' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01WitnessIndexedReadGlobal.witnessIndexedReadCertificate' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01WitnessIndexedReadGlobal.witnessIndexedReadGap_closed' depends on axioms: [propext, Quot.sound]\n",
+    "b4-EncodedFinalProof.lean.log": "'MCore.Real.EncodedFinalProof.encodedSATInNP_of_P01' depends on axioms: [propext, Quot.sound]\n'MCore.Real.EncodedFinalProof.encodedSATInNP_of_P01Gap' depends on axioms: [propext, Quot.sound]\n'MCore.Real.EncodedFinalProof.rigorousFinalExternal_to_ROOT' depends on axioms: [propext, Quot.sound]\n",
+    "b4-MinimalFinalExternal.log": "'MCore.Real.CanonicalFinalExternal.p01Construction_of_verifier' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.CanonicalFinalExternal.minimalFinalExternal_to_FINAL_ROOT' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.CanonicalFinalExternal.minimalFinalExternal_to_OFFICIAL_ROOT' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "b4-PNPDiscovery_BarrierPressure.log": "'MCore.Real.PNPDiscovery.material_payload_closes' depends on axioms: [propext, Quot.sound]\n'MCore.Real.PNPDiscovery.physical_gap_to_sat_in_np' depends on axioms: [propext, Quot.sound]\n'MCore.Real.PNPDiscovery.audited_material_closure' depends on axioms: [propext, Quot.sound]\n"
+  }
+}

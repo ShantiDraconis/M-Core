@@ -17,8 +17,10 @@ theorem high_rank_iff_threshold (M : BSDModel) :
     RankOpen M ↔ ∀ E, 2 ≤ M.analyticRank E → residual M E < 1/2 := by
   constructor
   · intro h E hE
-    exact (threshold_iff_rank M E).mpr (h E hE)
-  · intro h E hE
+    exact (threshold_iff_rank M E).mpr ((rankOpen_iff_eq M).mp h E hE)
+  · intro h
+    apply (rankOpen_iff_eq M).mpr
+    intro E hE
     exact (threshold_iff_rank M E).mp (h E hE)
 
 theorem genuine_R05_iff :
@@ -38,9 +40,12 @@ theorem rank_open_iff_directions (M : BSDModel) :
     RankOpen M ↔ UpperRank M ∧ LowerRank M := by
   constructor
   · intro h
-    exact ⟨fun E hE => le_of_eq (h E hE),
-      fun E hE => le_of_eq (h E hE).symm⟩
-  · rintro ⟨hu, hl⟩ E hE
+    have hc := (rankOpen_iff_eq M).mp h
+    exact ⟨fun E hE => le_of_eq (hc E hE),
+      fun E hE => le_of_eq (hc E hE).symm⟩
+  · rintro ⟨hu, hl⟩
+    apply (rankOpen_iff_eq M).mpr
+    intro E hE
     exact le_antisymm (hu E hE) (hl E hE)
 
 theorem residual_of_directions (M : BSDModel)

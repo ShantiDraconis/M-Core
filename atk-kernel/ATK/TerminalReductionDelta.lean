@@ -22,11 +22,9 @@ theorem closedMath_real_of_11
   closedMath_real {
     rh := rh
     beal := beal
-    nsB3 := ATK.ObligationsClosed.B3
     nsO3 := nsO3
     pnp := pnp
     modularidade := ATK.BSDContinuationBound.modularidade_of_refined bsdO7
-    mordellWeil := ATK.MordellWeilGeral.mordellWeil
     bsdB6 := bsdB6
     bsdO6 := bsdO6
     bsdO7 := bsdO7

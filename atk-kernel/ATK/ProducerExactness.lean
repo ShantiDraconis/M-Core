@@ -7,8 +7,9 @@ theorem hodge_exact (M : HodgeModel) :
     HodgeConjecture M ↔ KnownCases M ∧ MiddleCodimension M := by
   constructor
   · intro h
-    exact ⟨fun X hX p a _ ha => h X hX p a ha,
-      fun X hX p a _ _ ha => h X hX p a ha⟩
+    have hc := (hodgeClassical_iff M).mp h
+    exact ⟨fun X hX p a _ ha => hc X hX p a ha,
+      (middleClassical_iff M).mpr (fun X hX p a _ _ ha => hc X hX p a ha)⟩
   · intro h
     exact hodge_conditional h.1 h.2
 
@@ -17,8 +18,9 @@ theorem bsd_exact (M : BSDModel) :
     BSDFull M ↔ GrossZagierKolyvagin M ∧ RankOpen M ∧ RefinedOpen M := by
   constructor
   · intro h
-    exact ⟨fun E _ => (h.1 E).symm,
-      fun E _ => (h.1 E).symm, h.2⟩
+    have hc := (bsdRank_iff_eq M).mp h.1
+    exact ⟨fun E _ => (hc E).symm,
+      (rankOpen_iff_eq M).mpr (fun E _ => (hc E).symm), h.2⟩
   · intro h
     exact bsd_conditional h.1 h.2.1 h.2.2
 

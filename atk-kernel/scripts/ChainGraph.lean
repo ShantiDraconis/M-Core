@@ -1,6 +1,7 @@
 import ATK.ObligationChains
 import ATK.FinalRootClayBeal
 import ATK.YMFidelidadeTestemunhas
+import ATK.ClosedMathReal
 
 /-!
 Grafo das cadeias de elos, gerado do ambiente do kernel (não à mão).
@@ -26,7 +27,12 @@ def abertos : List Name :=
    ``ATK.Termos.RH.produtor, ``ATK.FinalRootClayBeal.ObrigacoesNovas,
    ``ATK.FinalRootClayBeal.TeoremasConhecidos, ``ATK.YMFidelidade.FielL5,
    ``ATK.Conditional.YangMills.OSReconstruction, ``ATK.Conditional.YangMills.ConstructiveYM4D,
-   ``ATK.YMFidelidade.TestemunhasFieis]
+   ``ATK.YMFidelidade.TestemunhasFieis,
+   -- DC-014: hipóteses reais da composição direta, não bloqueios de pesquisa.
+   ``RiemannHypothesis, ``ATK.Conditional.Beal.BealConjecture,
+   ``ATK.ClosedMathReal.NSReal, ``ATK.LigacaoPNP.PneNP,
+   ``ATK.BSDRefinada.ClayBSDCompleto, ``ATK.Conditional.Hodge.HodgeConjecture,
+   ``ATK.Conditional.YangMills.ClayYM]
 
 def cadeias : List Name :=
   [``ATK.ObligationChains.rh_de_tn, ``ATK.ObligationChains.rh_iff_tn,
@@ -37,7 +43,8 @@ def cadeias : List Name :=
    ``ATK.ObligationChains.ns_dado_pequeno, ``ATK.ObligationChains.testemunhaFinalRoot,
    ``ATK.FinalRootClayBeal.fecha, ``ATK.FinalRootClayBeal.de_sete,
    ``ATK.YMFidelidade.nucleo_de_fiel, ``ATK.YMFidelidade.fiel_vacuo_iff,
-   ``ATK.YMFidelidade.nucleo_de_testemunhas, ``ATK.YMFidelidade.raiz_de_testemunhas_fieis]
+   ``ATK.YMFidelidade.nucleo_de_testemunhas, ``ATK.YMFidelidade.raiz_de_testemunhas_fieis,
+   ``ATK.ClosedMathReal.closedMath_direct]
 
 def q (n : Name) : String := "\"" ++ n.toString ++ "\""
 

@@ -39,13 +39,13 @@ def modeloVazio : YMModel.{0, 0, 0} :=
 /-- **Num modelo, `ConstructiveYM4D`, a ponte e o enunciado "Clay" valem trivialmente.** -/
 theorem vale_no_vacuo :
     ConstructiveYM4D modeloVacuo ∧ OSReconstruction modeloVacuo ∧ ClayYM modeloVacuo :=
-  ⟨fun _ _ => ⟨(), trivial, 1, one_pos, trivial⟩,
+  ⟨(constructiveYM4D_iff_classical modeloVacuo).mpr (fun _ _ => ⟨(), trivial, 1, one_pos, trivial⟩),
    fun _ _ _ => ⟨trivial, fun _ _ => trivial⟩,
-   fun _ _ => ⟨(), trivial, 1, one_pos, trivial⟩⟩
+   (clayYM_iff_classical modeloVacuo).mpr (fun _ _ => ⟨(), trivial, 1, one_pos, trivial⟩)⟩
 
 /-- **Noutro, falha.** -/
 theorem falha_no_vazio : ¬ ConstructiveYM4D modeloVazio := fun h => by
-  obtain ⟨_, hOS, _⟩ := h () trivial
+  obtain ⟨_, hOS, _⟩ := (constructiveYM4D_iff_classical modeloVazio).mp h () trivial
   exact hOS
 
 /-- **Veredito**: o valor de `ConstructiveYM4D` depende só do modelo; sem fixar o modelo ela não é
