@@ -558,3 +558,42 @@ end ATK.Indeterminacy
 #print axioms ATK.Indeterminacy.negative_infinitesimal_inverse_iff
 #print axioms ATK.Indeterminacy.signed_infinitesimal_disjoint
 #print axioms ATK.Indeterminacy.negative_infinitesimal_nonzero
+
+
+namespace ATK.Indeterminacy
+section InfinitesimalArithmetic
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+theorem infinitesimal_lt_one {e : K} (he : PositiveInfinitesimal e) :
+    e < 1 := by
+  simpa using he.2 1
+
+theorem infinitesimal_mul {e f : K}
+    (he : PositiveInfinitesimal e) (hf : PositiveInfinitesimal f) :
+    PositiveInfinitesimal (e * f) := by
+  refine ⟨mul_pos he.1 hf.1, fun n => ?_⟩
+  rw [← mul_assoc]
+  calc
+    (n : K) * e * f < 1 * f := mul_lt_mul_of_pos_right (he.2 n) hf.1
+    _ < 1 := by simpa using infinitesimal_lt_one hf
+
+theorem infinitesimal_mul_strict {e f : K}
+    (he : PositiveInfinitesimal e) (hf : PositiveInfinitesimal f) :
+    e * f < e ∧ e * f < f := by
+  constructor
+  · simpa using mul_lt_mul_of_pos_left (infinitesimal_lt_one hf) he.1
+  · simpa using mul_lt_mul_of_pos_right (infinitesimal_lt_one he) hf.1
+
+theorem infinitesimal_pow_succ {e : K} (he : PositiveInfinitesimal e) (n : ℕ) :
+    PositiveInfinitesimal (e ^ (n + 1)) := by
+  induction n with
+  | zero => simpa using he
+  | succ n ih =>
+    rw [pow_succ]
+    exact infinitesimal_mul ih he
+
+end InfinitesimalArithmetic
+end ATK.Indeterminacy
+#print axioms ATK.Indeterminacy.infinitesimal_mul
+#print axioms ATK.Indeterminacy.infinitesimal_mul_strict
+#print axioms ATK.Indeterminacy.infinitesimal_pow_succ
