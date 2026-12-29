@@ -10,9 +10,20 @@
     "uncatalogued_ATK_sources": 722
   },
   "metrics": {
-    "unique_pending": null,
-    "independent_obligations": null,
-    "existing_proofs_not_integrated": null,
+    "unique_pending": {
+      "estado": "PARAMETER_UNRESOLVED",
+      "motivo": "em 2026-12-26 o inventário mestre não estava localizado (reconciliation.master_inventory)",
+      "valor_atual": 575,
+      "valor_atual_fonte": "M-private, ramo repair/exact-parameter-ledger-20261225, commit 9f30fac, universe/out/exact_parameter_worklist_20261225.json: 575 linhas UNVERIFIED de 2836 (após R108/R109, 2026-12-29)"
+    },
+    "independent_obligations": {
+      "estado": "PARAMETER_UNRESOLVED",
+      "motivo": "exige deduplicação por consumidor exato no inventário mestre; nenhuma contagem com essa regra foi publicada"
+    },
+    "existing_proofs_not_integrated": {
+      "estado": "PARAMETER_UNRESOLVED",
+      "motivo": "exige o mapeamento exato prova→consumidor; parcialmente medido em registro/DELTA_COBERTURA_20261229.json (140 módulos sem evidência de kernel, 99 órfãos)"
+    },
     "terminal_witnesses": {
       "last_known": 0,
       "total": 7
@@ -40,6 +51,7 @@
   "reconciliation": {
     "master_inventory": "NOT_LOCATED",
     "rule": "No decrement without exact consumer mapping and deduplication",
-    "additional_verified_closures": 0
+    "additional_verified_closures": 0,
+    "master_inventory_localizado_em": "2026-12-29: M-private universe/out/exact_parameter_worklist_20261225.json"
   }
 }
