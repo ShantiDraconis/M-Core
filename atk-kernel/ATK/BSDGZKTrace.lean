@@ -2,6 +2,7 @@ import ATK.BSDContinuationBound
 import Mathlib.LinearAlgebra.Dimension.Localization
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.FieldTheory.Galois.Infinite
 
 /-!
 # Rank-one Galois descent for the original B6 consumer.
@@ -196,9 +197,9 @@ theorem fixed_points_rational (W : WeierstrassCurve ℚ) (K : Type*)
       rw [Point.map_some, Point.some.injEq] at h
       exact h
     have hx : x ∈ (⊥ : IntermediateField ℚ K) :=
-      (IsGalois.mem_bot_iff_fixed x).mpr fun τ => (hτ τ).1
+      (InfiniteGalois.mem_bot_iff_fixed x).mpr fun τ => (hτ τ).1
     have hy : y ∈ (⊥ : IntermediateField ℚ K) :=
-      (IsGalois.mem_bot_iff_fixed y).mpr fun τ => (hτ τ).2
+      (InfiniteGalois.mem_bot_iff_fixed y).mpr fun τ => (hτ τ).2
     obtain ⟨x₀, rfl⟩ := IntermediateField.mem_bot.mp hx
     obtain ⟨y₀, rfl⟩ := IntermediateField.mem_bot.mp hy
     have h₀ : (WeierstrassCurve.Affine.baseChange W ℚ).Nonsingular x₀ y₀ :=
@@ -206,14 +207,25 @@ theorem fixed_points_rational (W : WeierstrassCurve ℚ) (K : Type*)
         (f := Algebra.ofId ℚ K) (Algebra.ofId ℚ K).injective x₀ y₀).mp h
     exact ⟨.some x₀ y₀ h₀, rfl⟩
 
+/-- Enumerating the automorphisms by the identity and one candidate forces
+the candidate to be an involution. No degree or involution hypothesis is needed. -/
+theorem involution_of_two_automorphisms (K : Type*) [Field K] [Algebra ℚ K]
+    (σ : K ≃ₐ[ℚ] K)
+    (hg : ∀ τ : K ≃ₐ[ℚ] K, τ = (1 : K ≃ₐ[ℚ] K) ∨ τ = σ) :
+    ∀ x : K, σ (σ x) = x := by
+  intro x
+  rcases hg (σ.trans σ) with he | he
+  · exact congrArg (fun τ : K ≃ₐ[ℚ] K => τ x) he
+  · have hx : σ (σ x) = σ x := congrArg (fun τ : K ≃ₐ[ℚ] K => τ x) he
+    exact hx.trans (σ.injective hx)
+
 /-- The Galois extension and conjugation are faithful point-group maps. The
 arithmetic assumptions still needed are the rank-one bound and signed nonzero point,
 along with choosing the appropriate auxiliary Galois extension/conjugation. -/
 theorem b6_case_of_quadratic_line (E : ATK.LigacaoBSD.CurvaQ)
     (K : Type*) [Field K] [Algebra ℚ K] [IsGalois ℚ K] [DecidableEq K]
     (σ : K ≃ₐ[ℚ] K)
-    (hg : ∀ τ : K ≃ₐ[ℚ] K, τ = AlgEquiv.refl ℚ K ∨ τ = σ)
-    (hσ : ∀ x : K, σ (σ x) = x)
+    (hg : ∀ τ : K ≃ₐ[ℚ] K, τ = (1 : K ≃ₐ[ℚ] K) ∨ τ = σ)
     (hr : Module.finrank ℚ (RatPoints (E.1.baseChange K).toAffine.Point) = 1)
     (P : RatPoints (E.1.baseChange K).toAffine.Point) (hP : P ≠ 0)
     (ha : ATK.BSDRefinada.modeloCompleto.analyticRank E ≤ 1)
@@ -230,7 +242,7 @@ theorem b6_case_of_quadratic_line (E : ATK.LigacaoBSD.CurvaQ)
     intro b
     have hc : (σ : K →ₐ[ℚ] K).comp (σ : K →ₐ[ℚ] K) = AlgHom.id ℚ K := by
       ext x
-      exact hσ x
+      exact involution_of_two_automorphisms K σ hg x
     change Point.map (W' := W) (σ : K →ₐ[ℚ] K)
       (Point.map (W' := W) (σ : K →ₐ[ℚ] K) b) = b
     rw [Point.map_map, hc]
@@ -261,7 +273,7 @@ theorem analyticRank_cast_of_continuacao (E : ATK.LigacaoBSD.CurvaQ)
     {F : ℂ → ℂ} (hF : ATK.LigacaoBSD.Continuacao E.1 F) :
     (ATK.BSDRefinada.modeloCompleto.analyticRank E : ℕ∞) = analyticOrderAt F 1 := by
   rw [analyticRank_of_continuacao E hF]
-  exact ENat.natCast_toNat (ATK.BSDContinuationBound.finite_order_of_continuacao hF)
+  exact ENat.natCast_toNat (ATK.BSDContinuationBound.finite_order_of_continuation hF)
 
 /-- The same exact B6 consumer from analytic data of the actual continuation.
 The arithmetic producer must establish the real rank-one bound and signed
@@ -270,8 +282,7 @@ theorem b6_case_of_continued_quadratic_line (E : ATK.LigacaoBSD.CurvaQ)
     {F : ℂ → ℂ} (hF : ATK.LigacaoBSD.Continuacao E.1 F)
     (K : Type*) [Field K] [Algebra ℚ K] [IsGalois ℚ K] [DecidableEq K]
     (σ : K ≃ₐ[ℚ] K)
-    (hg : ∀ τ : K ≃ₐ[ℚ] K, τ = AlgEquiv.refl ℚ K ∨ τ = σ)
-    (hσ : ∀ x : K, σ (σ x) = x)
+    (hg : ∀ τ : K ≃ₐ[ℚ] K, τ = (1 : K ≃ₐ[ℚ] K) ∨ τ = σ)
     (hr : Module.finrank ℚ (RatPoints (E.1.baseChange K).toAffine.Point) = 1)
     (P : RatPoints (E.1.baseChange K).toAffine.Point) (hP : P ≠ 0)
     (ha : (analyticOrderAt F 1).toNat ≤ 1)
@@ -279,7 +290,7 @@ theorem b6_case_of_continued_quadratic_line (E : ATK.LigacaoBSD.CurvaQ)
       if (analyticOrderAt F 1).toNat = 0 then -P else P) :
     ATK.BSDRefinada.modeloCompleto.rank E = ATK.BSDRefinada.modeloCompleto.analyticRank E := by
   have h := analyticRank_of_continuacao E hF
-  exact b6_case_of_quadratic_line E K σ hg hσ hr P hP
+  exact b6_case_of_quadratic_line E K σ hg hr P hP
     (by simpa only [h] using ha) (by simpa only [h] using hsgn)
 
 end ATK.BSDGZKTrace
@@ -299,3 +310,5 @@ end ATK.BSDGZKTrace
 #print axioms ATK.BSDGZKTrace.analyticRank_of_continuacao
 #print axioms ATK.BSDGZKTrace.b6_case_of_continued_quadratic_line
 #print axioms ATK.BSDGZKTrace.analyticRank_cast_of_continuacao
+
+#print axioms ATK.BSDGZKTrace.involution_of_two_automorphisms

@@ -1,5 +1,4 @@
 import ATK.ClosedMathReal
-import ATK.ObligationsClosed
 import ATK.BSDContinuationBound
 
 namespace ATK.ClosedMathReal

@@ -654,7 +654,7 @@ theorem closedZeroBand_residual (P : Prop) :
     exact (exactResidual_zero P).mp (closedZeroBand_sound h)
   · intro h
     have hz := (exactResidual_zero P).mpr h
-    exact ⟨zero_le _, hz.le⟩
+    exact ⟨zero_le, hz.le⟩
 
 end ATK.TerminalWitnesses
 #print axioms ATK.TerminalWitnesses.closedZeroBand_residual
@@ -712,9 +712,9 @@ inductive FrontierState (α : Type*) [Preorder α] where
   | resolved (certificate : CertifiedFrontier α)
   | excluded (region : OrderedFrontier α) (proof : ∀ x, ¬ region.Holds x)
 
-def signedZero : OrderedFrontier EReal := ⟨0, 0, false, false⟩
-def signedPositiveInfinity : OrderedFrontier EReal := ⟨⊤, ⊤, false, false⟩
-def signedNegativeInfinity : OrderedFrontier EReal := ⟨⊥, ⊥, false, false⟩
+noncomputable def signedZero : OrderedFrontier EReal := ⟨0, 0, false, false⟩
+noncomputable def signedPositiveInfinity : OrderedFrontier EReal := ⟨⊤, ⊤, false, false⟩
+noncomputable def signedNegativeInfinity : OrderedFrontier EReal := ⟨⊥, ⊥, false, false⟩
 
 theorem signedZero_sound (x : EReal) (h : signedZero.Holds x) : x = 0 :=
   le_antisymm h.2 h.1

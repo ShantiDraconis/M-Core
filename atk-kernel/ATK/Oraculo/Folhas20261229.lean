@@ -5,7 +5,7 @@ import ATK.TerminalReductionDelta
 # Folhas abertas do FINAL_ROOT real, segundo o oráculo (29/12/2026)
 
 Saída `.lean` de `atk-kernel/mcnf/oraculo_arvore.py`. Dos 14 campos de `ATK.ClosedMathReal.Lacunas H Y`,
-o kernel já fecha 3: `nsB3` (`ATK.ObligationsClosed.B3`), `mordellWeil` (`ATK.MordellWeilGeral.mordellWeil`)
+o caminho já fornece 3: `nsB3` (`ATK.NSCriterio.criterio`), `mordellWeil` (`ATK.MordellWeilGeral.mordellWeil`)
 e `modularidade`, que se reduz a `bsdO7` (`ATK.BSDContinuationBound.modularidade_of_refined`). Restam 11 folhas.
 `alvo_de_folhas` é a cadeia exata que o kernel aceita: as 11 folhas implicam o alvo real.
 Nada aqui prova uma folha; o arquivo só fixa o que falta.
@@ -36,11 +36,9 @@ theorem lacunas_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     ATK.ClosedMathReal.Lacunas H Y where
   rh := f.rh
   beal := f.beal
-  nsB3 := ATK.ObligationsClosed.B3
   nsO3 := f.nsO3
   pnp := f.pnp
   modularidade := ATK.BSDContinuationBound.modularidade_of_refined f.bsdO7
-  mordellWeil := ATK.MordellWeilGeral.mordellWeil
   bsdB6 := f.bsdB6
   bsdO6 := f.bsdO6
   bsdO7 := f.bsdO7
@@ -72,3 +70,8 @@ theorem final_root_iff_folhas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     fun ⟨a, b, c', d, l⟩ => ⟨a, b, c', d, lacunas_de_folhas l⟩⟩
 
 end ATK.Oraculo
+
+#print axioms ATK.Oraculo.lacunas_de_folhas
+#print axioms ATK.Oraculo.alvo_de_folhas
+#print axioms ATK.Oraculo.folhas_de_lacunas
+#print axioms ATK.Oraculo.final_root_iff_folhas
