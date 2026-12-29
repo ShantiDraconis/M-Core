@@ -3,6 +3,7 @@ import ATK.TerminalReductionDelta
 import ATK.TerminalWitnesses
 import ATK.NSEnergySafeEntry
 import ATK.AccumulatedTolerance
+import ATK.BealQ4QuarticSupport
 
 /-!
 # Folhas abertas do FINAL_ROOT real, segundo o oráculo (29/12/2026)
@@ -34,6 +35,15 @@ theorem beal_iff_exact_nonresidue :
   ATK.BealFermatDescent.residual_descida_iff_q4_filtered.trans
     ATK.BealFermatDescent.residual_q4_iff_exactNonresidue
 
+/-- Stronger prime-support filter: every genuine candidate of the cubic
+even-fourth branch forces 3 to be a fourth power at primes dividing either
+cubic base. This uses the newly certified arithmetic result, not an
+additional assumption on primitive solutions. -/
+theorem beal_iff_exact_fourth_nonresidue :
+    Beal.produtor ↔ ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactFourthNonresidue :=
+  ATK.BealFermatDescent.residual_descida_iff_q4_filtered.trans
+    ATK.BealFermatDescent.residual_q4_iff_exactFourthNonresidue
+
 /-- Original Navier–Stokes O3, restricted to survival beyond explicit safe
 time for data outside the zero, scale-small and Picard-reaching classes. -/
 theorem ns_iff_high_data_reach :
@@ -59,7 +69,7 @@ theorem pnp_iff_native_budget :
 structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop where
   rh : ATK.RiemannConcrete.CompressionUnbounded
-  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactNonresidue
+  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactFourthNonresidue
   nsO3 : ATK.NSEnergySafeEntry.HighDataReach
   pnp : SATBudgetDivergence
   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
@@ -75,7 +85,7 @@ theorem lacunas_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (f : FolhasAbertas H Y) :
     ATK.ClosedMathReal.Lacunas H Y where
   rh := rh_iff_native_compression.mpr f.rh
-  beal := beal_iff_exact_nonresidue.mpr f.beal
+  beal := beal_iff_exact_fourth_nonresidue.mpr f.beal
   nsO3 := ns_iff_high_data_reach.mpr f.nsO3
   pnp := pnp_iff_native_budget.mpr f.pnp
   modularidade := ATK.BSDContinuationBound.modularidade_of_refined f.bsdO7
@@ -97,7 +107,7 @@ theorem alvo_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
 theorem folhas_de_lacunas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (l : ATK.ClosedMathReal.Lacunas H Y) :
     FolhasAbertas H Y :=
-  ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_nonresidue.mp l.beal,
+  ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_fourth_nonresidue.mp l.beal,
     ns_iff_high_data_reach.mp l.nsO3, pnp_iff_native_budget.mp l.pnp,
     l.bsdB6, l.bsdO6, l.bsdO7, l.hodgeB5, l.hodgeO5, l.ymB7, l.ymO8⟩
 
@@ -122,3 +132,5 @@ end ATK.Oraculo
 #print axioms ATK.Oraculo.beal_iff_exact_nonresidue
 #print axioms ATK.Oraculo.ns_iff_high_data_reach
 #print axioms ATK.Oraculo.pnp_iff_native_budget
+
+#print axioms ATK.Oraculo.beal_iff_exact_fourth_nonresidue

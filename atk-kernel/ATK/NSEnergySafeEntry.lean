@@ -40,13 +40,31 @@ theorem energy_derivative_exact {c T : ℝ} {v : E3 × ℝ → C3}
   rw [hz] at hd
   simpa using hd
 
-noncomputable def κ (c : ℝ) : ℝ := c^2/(32*π^2*(I₁+1))
+noncomputable def κ (c : ℝ) : ℝ := c^2/((337/12:ℝ)*π^2*(I₁+1))
 
 theorem κ_pos {c : ℝ} (hc : 0 < c) : 0 < κ c := by
   unfold κ
   positivity [I₁_nonneg]
 
 noncomputable def safeTime (c A : ℝ) : ℝ := A^2/(4*c*(κ c)^2)
+
+/-- Historical certified threshold and time, retained as exact comparison
+objects; the active safe-time producer uses the sharper Fourier constant. -/
+noncomputable def κLegacy (c : ℝ) : ℝ := c^2/(32*π^2*(I₁+1))
+noncomputable def safeTimeLegacy (c A : ℝ) : ℝ := A^2/(4*c*(κLegacy c)^2)
+
+theorem κ_sharp_ratio (c : ℝ) (hc : 0 < c) :
+    κ c = (384/337 : ℝ) * κLegacy c := by
+  unfold κ κLegacy
+  field_simp [Real.pi_ne_zero, show I₁+1 ≠ 0 by positivity [I₁_nonneg]]
+  <;> ring
+
+theorem safeTime_sharp_ratio (c A : ℝ) (hc : 0 < c) :
+    safeTime c A = (337/384 : ℝ)^2 * safeTimeLegacy c A := by
+  unfold safeTime safeTimeLegacy
+  rw [κ_sharp_ratio c hc]
+  have hK : κLegacy c ≠ 0 := by unfold κLegacy; positivity [I₁_nonneg]
+  field_simp [hc.ne',hK] <;> ring
 
 theorem safeTime_nonneg {c A : ℝ} (hc : 0 < c) : 0 ≤ safeTime c A := by
   unfold safeTime
@@ -102,7 +120,7 @@ theorem entry_before_safeTime {c T : ℝ} {v : E3 × ℝ → C3} (h : SolF c T v
 theorem barrier_after {c T A E r : ℝ} {v : E3 × ℝ → C3} (h : SolF c T v)
     {t₀ : ℝ} (ht₀ : t₀ ∈ Icc 0 T) (hA : 0 < A) (hE : 0 < E) (hr : 0 < r)
     (hscale : A ≤ r^2*E)
-    (hsmall : 32*π^2*(I₁+1)*r*E < c^2)
+    (hsmall : (337/12:ℝ)*π^2*(I₁+1)*r*E < c^2)
     (hQ0 : Q 0 (fun ξ => v (ξ,t₀)) ≤ A)
     (hQ1 : Q 1 (fun ξ => v (ξ,t₀)) ≤ E) :
     ∀ t ∈ Icc t₀ T, Q 1 (fun ξ => v (ξ,t)) ≤ E := by
@@ -125,7 +143,7 @@ theorem barrier_after {c T A E r : ℝ} {v : E3 × ℝ → C3} (h : SolF c T v)
   have hb : ∀ t ∈ Ico t₀ T, y t = E → y' t < 0 := by
     intro t ht heq
     have ht' : t ∈ Icc 0 T := ⟨ht₀.1.trans ht.1,ht.2.le⟩
-    exact ATK.NSEnstrThreshold.derivative_negative_at_boundary h ht'
+    exact ATK.NSEnstrThreshold.derivative_negative_at_boundary_sharp h ht'
       hE hA hr hscale hsmall ((hanti ht₀ ht' ht.1).trans hQ0) heq
   exact fun t ht => image_le_of_deriv_right_lt_deriv_boundary hc hd hQ1
     (B := fun _ => E) (B' := fun _ => 0) (fun t => hasDerivAt_const t E)
@@ -136,17 +154,17 @@ valid length-scale r (without requiring it to be a new Schwartz datum). -/
 theorem entry_parameters {c a b : ℝ} (hc : 0 < c) (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hprod : a*b < (κ c)^2) :
     ∃ A E r : ℝ, 0 < A ∧ 0 < E ∧ 0 < r ∧ a ≤ A ∧ b ≤ E ∧
-      A ≤ r^2*E ∧ 32*π^2*(I₁+1)*r*E < c^2 := by
+      A ≤ r^2*E ∧ (337/12:ℝ)*π^2*(I₁+1)*r*E < c^2 := by
   have hκ := κ_pos hc
-  have hC : 0 < 32*π^2*(I₁+1) := by positivity [I₁_nonneg]
+  have hC : 0 < (337/12:ℝ)*π^2*(I₁+1) := by positivity [I₁_nonneg]
   have hroot : sqrt (a*b) < κ c := by
     have hh := sqrt_lt_sqrt (mul_nonneg ha hb) hprod
     rwa [sqrt_sq hκ.le] at hh
-  have hsmall : 32*π^2*(I₁+1)*sqrt (a*b) < c^2 := by
+  have hsmall : (337/12:ℝ)*π^2*(I₁+1)*sqrt (a*b) < c^2 := by
     have hmul := mul_lt_mul_of_pos_left hroot hC
-    have he : 32*π^2*(I₁+1)*κ c = c^2 := by unfold κ; field_simp [show I₁+1 ≠ 0 by positivity [I₁_nonneg]]
+    have he : (337/12:ℝ)*π^2*(I₁+1)*κ c = c^2 := by unfold κ; field_simp [show I₁+1 ≠ 0 by positivity [I₁_nonneg]]
     rwa [he] at hmul
-  let f : ℝ → ℝ := fun d => 32*π^2*(I₁+1)*sqrt ((a+d)*(b+d))
+  let f : ℝ → ℝ := fun d => (337/12:ℝ)*π^2*(I₁+1)*sqrt ((a+d)*(b+d))
   have hf : Continuous f := continuous_const.mul
     (Real.continuous_sqrt.comp ((continuous_const.add continuous_id).mul
     (continuous_const.add continuous_id)))
@@ -167,7 +185,7 @@ theorem entry_parameters {c a b : ℝ} (hc : 0 < c) (ha : 0 ≤ a) (hb : 0 ≤ b
   · have hsq : sqrt (A*E)^2 = A*E := sq_sqrt (by positivity)
     have heq : A = r^2*E := by dsimp [r]; rw [div_pow,hsq]; field_simp
     exact heq.le
-  · rw [mul_assoc (32*π^2*(I₁+1)) r E,hrE]
+  · rw [mul_assoc ((337/12:ℝ)*π^2*(I₁+1)) r E,hrE]
     exact hdf
 
 /-- Any genuine local solution reaching the safe time yields a common
@@ -421,3 +439,6 @@ end ATK.NSEnergySafeEntry
 #print axioms ATK.NSEnergySafeEntry.reach_of_local_bounds
 #print axioms ATK.NSEnergySafeEntry.O3_iff_high_data_reach
 #print axioms ATK.NSEnergySafeEntry.clayA_of_high_data_reach
+
+#print axioms ATK.NSEnergySafeEntry.κ_sharp_ratio
+#print axioms ATK.NSEnergySafeEntry.safeTime_sharp_ratio
