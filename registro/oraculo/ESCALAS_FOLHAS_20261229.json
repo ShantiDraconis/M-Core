@@ -1,0 +1,119 @@
+{
+ "data": "2026-12-29",
+ "pedido": "cada resíduo das 11 folhas como comparação de escalas, com as cotas já provadas e a cota exata que falta",
+ "regra_anticircular": "uma cota que já implica a folha não conta como premissa mais fraca; está marcada em cota_exata_que_falta",
+ "calculo_de_escalas": "já no main em ATK.Indeterminacy (Ponto (a,m), estado zero/finito/infinito por ordem, divisao, inversao, 0/0 e inf/inf com os tres estados, lhopital_mede) e ATK.Oraculo.TiposZero20261229 (#430)",
+ "folhas": [
+  {
+   "folha": "rh",
+   "termo": "RH.produtor",
+   "funcional": "R_RH = D_N (Baez-Duarte), D_N >= 0 e antitona",
+   "alvo": "D_N -> 0 (zero com resto); equivalente: ResiduoRHDLVP T para todo T (faixa 1/2 < sigma < 1 - c/log(T+3) sem zeros)",
+   "cotas_ja_provadas": "regiao_dlvp (#446, largura c/log), ZetaLog (1/log^9 explicita), DN_antitone, GramSchur (#286/#289)",
+   "cota_exata_que_falta": "nenhuma cota de D_N com taxa: qualquer taxa D_N = O(eps_N) com eps_N -> 0 ja e a folha",
+   "tipo_zero": "com resto / infinitesimal",
+   "estado": "OPEN_MATH"
+  },
+  {
+   "folha": "beal",
+   "termo": "Beal.produtor",
+   "funcional": "R_Beal = numero de solucoes primitivas nos triplos ResidualFinal",
+   "alvo": "R_Beal = 0 (zero exato cardinal)",
+   "cotas_ja_provadas": "caixas N=20 e N=50 por reflexao, triplos 3<=x<=y<=7, FLT VERIFIED_EXTERNAL",
+   "cota_exata_que_falta": "para cada triplo residual, ausencia de solucao primitiva com bases ilimitadas; nenhuma cota de altura das solucoes esta provada",
+   "tipo_zero": "exato (cardinal)",
+   "estado": "OPEN_MATH"
+  },
+  {
+   "folha": "nsO3",
+   "termo": "NS.produtorO3",
+   "funcional": "sup_t enstrofia(u0,t)",
+   "alvo": "sup < infinito para todo dado suave (finitude, nao zero)",
+   "cotas_ja_provadas": "B3 (criterio de explosao), energia, pequenos dados",
+   "cota_exata_que_falta": "cota a priori uniforme da enstrofia para dados grandes; a cota e a folha",
+   "tipo_zero": "finitude (E-real < top)",
+   "estado": "OPEN_MATH"
+  },
+  {
+   "folha": "pnp",
+   "termo": "PNP.produtorO4",
+   "funcional": "card(NP minus P) no modelo",
+   "alvo": "card > 0 (separacao)",
+   "cotas_ja_provadas": "SAT em NP, Cook-Levin no modelo",
+   "cota_exata_que_falta": "cota inferior superpolinomial para SAT; nenhuma conhecida",
+   "tipo_zero": "separacao certificada (cardinal positivo)",
+   "estado": "OPEN_MATH"
+  },
+  {
+   "folha": "bsdB6",
+   "termo": "BSD.ponteB6",
+   "funcional": "ponte Gross-Zagier-Kolyvagin",
+   "alvo": "teorema publicado; falta formalizacao (pontos de Heegner, sistemas de Euler)",
+   "cotas_ja_provadas": "modularidade (closedMath_real_of_11), Mordell-Weil geral",
+   "cota_exata_que_falta": "porte de GZK; nao ha formalizacao Lean publica",
+   "tipo_zero": "exato",
+   "estado": "VERIFIED_EXTERNAL ausente; PROOF_REQUIRED"
+  },
+  {
+   "folha": "bsdO6",
+   "termo": "BSD.produtorO6",
+   "funcional": "|posto analitico - posto| para toda E/Q",
+   "alvo": "diferenca 0 exata (inteiro)",
+   "cotas_ja_provadas": "E32: posto 0 incondicional",
+   "cota_exata_que_falta": "posto analitico >= 2 (RankOpen) sem metodo conhecido",
+   "tipo_zero": "exato (inteiro)",
+   "estado": "OPEN_MATH"
+  },
+  {
+   "folha": "bsdO7",
+   "termo": "BSD.produtorO7",
+   "funcional": "defeito da formula refinada",
+   "alvo": "0 exato",
+   "cotas_ja_provadas": "E32: fatores parciais (Tamagawa, regulador)",
+   "cota_exata_que_falta": "finitude de Sha e formula para toda E",
+   "tipo_zero": "exato",
+   "estado": "OPEN_MATH"
+  },
+  {
+   "folha": "hodgeB5",
+   "termo": "Hodge.ponteB5",
+   "funcional": "fidelidade do modelo de Hodge",
+   "alvo": "modelo fiel (Smooth, IsProper sobre Spec C)",
+   "cotas_ja_provadas": "modeloHodge parcial (#420)",
+   "cota_exata_que_falta": "cohomologia de de Rham/Betti e decomposicao de Hodge ausentes na Mathlib",
+   "tipo_zero": "exato",
+   "estado": "PROOF_REQUIRED"
+  },
+  {
+   "folha": "hodgeO5",
+   "termo": "Hodge.produtorO5",
+   "funcional": "defeito algebrico (classes de Hodge nao algebricas)",
+   "alvo": "card = 0",
+   "cotas_ja_provadas": "Lefschetz (1,1) so como referencia",
+   "cota_exata_que_falta": "conjectura de Hodge propriamente dita",
+   "tipo_zero": "exato (cardinal)",
+   "estado": "OPEN_MATH"
+  },
+  {
+   "folha": "ymB7",
+   "termo": "YM.ponteB7",
+   "funcional": "fidelidade da reconstrucao de Osterwalder-Schrader",
+   "alvo": "modelo fiel",
+   "cotas_ja_provadas": "modeloYM parcial (#420)",
+   "cota_exata_que_falta": "construcao de medida 4D nao trivial",
+   "tipo_zero": "exato",
+   "estado": "PROOF_REQUIRED"
+  },
+  {
+   "folha": "ymO8",
+   "termo": "YM.produtorO8",
+   "funcional": "margem espectral sup{Delta : gap >= Delta}",
+   "alvo": "margem > 0 (separacao certificada delta)",
+   "cotas_ja_provadas": "toy models (YMToy, Wilson loop)",
+   "cota_exata_que_falta": "gap de massa em 4D",
+   "tipo_zero": "separacao certificada (E-real > 0)",
+   "estado": "OPEN_MATH"
+  }
+ ],
+ "FINAL_ROOT_CLASSICAL": "0/7"
+}

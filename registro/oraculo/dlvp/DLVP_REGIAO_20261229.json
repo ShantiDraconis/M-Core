@@ -1,22 +1,54 @@
 {
-  "data": "2026-12-29",
-  "frente": "regiao de de la Vallee Poussin, prova direta no pino 4.35",
-  "pino": {"lean": "4.35.0", "mathlib": "56a0058"},
-  "modulos": {
-    "ATK.DLVP.Landau": {"replay": "OK (18 constantes)"},
-    "ATK.DLVP.Regiao": {"replay": "OK (27 constantes)"}
+ "data": "2026-12-29",
+ "frente": "regiao de de la Vallee Poussin, prova direta no pino 4.35",
+ "pino": {
+  "lean": "4.35.0",
+  "mathlib": "56a0058"
+ },
+ "modulos": {
+  "ATK.DLVP.Landau": {
+   "replay": "OK (18 constantes)"
   },
-  "axiomas": ["propext", "Classical.choice", "Quot.sound"],
-  "teorema_final": "ATK.DLVP.regiao_dlvp : exists c > 0, forall s != 1, 1 - c/log(|Im s|+3) <= Re s -> zeta s != 0",
-  "estado": "CLOSED_MATH (teorema publicado de de la Vallee Poussin 1899, prova interna no kernel)",
-  "insumos_mathlib": ["Complex.borelCaratheodory_zero", "Complex.norm_le_of_forall_mem_frontier_norm_le", "DifferentiableOn.isExactOn_ball", "Complex.norm_deriv_le_of_forall_mem_sphere_norm_le", "MeromorphicOn.extract_zeros_poles", "LSeries_vonMangoldt_eq_deriv_riemannZeta_div", "LSeries_zeta_mul_Lseries_moebius", "LFunctionTrivChar1"],
-  "insumos_atk": ["ATK.DLVP.Base (PR #431)", "ATK.ZetaTruncada.norm_zeta_truncada_le (PR #285)"],
-  "jensen": "nao usado (raios R/2 e R/4 dispensam)",
-  "tauceti": "so referencia de roteiro; nenhuma linha copiada",
-  "zeros": [
-    {"valor": "0", "tipo": "exato", "base": "axiomas novos: 0 de 45 constantes"},
-    {"valor": "zeta(s) != 0", "tipo": "separacao certificada", "base": "regiao com largura c/log(|t|+3), c > 0 existencial"}
-  ],
-  "efeito_na_folha_RH": "nenhum: RH pede Re s = 1/2; a regiao e a largura c/log, ainda > 0 so perto de Re s = 1",
-  "comparacao": "antes: faixa 1/(256 A(T)) com A(T) ~ T^5 (ZetaRegiao); agora: c/log(T+3). c nao explicito"
+  "ATK.DLVP.Regiao": {
+   "replay": "OK (27 constantes)"
+  }
+ },
+ "axiomas": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "teorema_final": "ATK.DLVP.regiao_dlvp : exists c > 0, forall s != 1, 1 - c/log(|Im s|+3) <= Re s -> zeta s != 0",
+ "estado": "CLOSED_MATH (teorema publicado de de la Vallee Poussin 1899, prova interna no kernel)",
+ "insumos_mathlib": [
+  "Complex.borelCaratheodory_zero",
+  "Complex.norm_le_of_forall_mem_frontier_norm_le",
+  "DifferentiableOn.isExactOn_ball",
+  "Complex.norm_deriv_le_of_forall_mem_sphere_norm_le",
+  "MeromorphicOn.extract_zeros_poles",
+  "LSeries_vonMangoldt_eq_deriv_riemannZeta_div",
+  "LSeries_zeta_mul_Lseries_moebius",
+  "LFunctionTrivChar1"
+ ],
+ "insumos_atk": [
+  "ATK.DLVP.Base (PR #431)",
+  "ATK.ZetaTruncada.norm_zeta_truncada_le (PR #285)"
+ ],
+ "jensen": "nao usado (raios R/2 e R/4 dispensam)",
+ "tauceti": "so referencia de roteiro; nenhuma linha copiada",
+ "zeros": [
+  {
+   "valor": "0",
+   "tipo": "exato",
+   "base": "axiomas novos: 0 de 45 constantes"
+  },
+  {
+   "valor": "zeta(s) != 0",
+   "tipo": "separacao certificada",
+   "base": "regiao com largura c/log(|t|+3), c > 0 existencial"
+  }
+ ],
+ "efeito_na_folha_RH": "nenhum: RH pede Re s = 1/2; a regiao e a largura c/log, ainda > 0 so perto de Re s = 1",
+ "comparacao": "antes: faixa 1/(256 A(T)) com A(T) ~ T^5 (ZetaRegiao); agora: c/log(T+3). c nao explicito",
+ "correcao_20261229": "ATK.ZetaLog (faixa_log, ja no main) tinha largura explicita c(t)=1/(256 e^5 (l^2+7l+13)^4 (l+7)), l=log(3|t|), da ordem 1/log^9. O ganho de #446 e de 1/log^9 explicito para c/log com c existencial (nao numerico), e nao de 1/(256 A(T))."
 }
