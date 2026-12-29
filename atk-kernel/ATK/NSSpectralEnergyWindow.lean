@@ -5,6 +5,8 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 
 open MeasureTheory Set Real Filter Topology
 open scoped ContDiff SchwartzMap
@@ -2132,5 +2134,1522 @@ theorem gaussianSwirl_angular_threshold :
 #print axioms gaussian_coordinate_deriv
 #print axioms swirl_proj_deriv
 #print axioms gaussianSwirl_critical_small
+
+
+/-! ## Exact angular Riesz kernel, critical Fourier estimates, and strict residual discharge -/
+
+
+/-- The signed vector perpendicular to the divergence-free Fourier factor.
+The exact origin is retained, rather than divided by a fictitious radius. -/
+noncomputable def angularTransverse (ξ η : E3) : E3 :=
+  ξ - (⟪ξ,η⟫ / ‖η‖^2) • η
+
+theorem angularTransverse_zero (ξ : E3) : angularTransverse ξ 0=ξ := by simp [angularTransverse]
+
+theorem ip_smul_left_real (r : ℝ) (η : E3) (z : C3) :
+    ip (r • η) z = (r:ℂ)*ip η z := by
+  simp [ip,PiLp.smul_apply,smul_eq_mul,Complex.ofReal_mul,Finset.mul_sum,mul_assoc]
+
+theorem angularTransverse_ip (ξ η : E3) (z : C3) (h : ip η z=0) :
+    ip (angularTransverse ξ η) z = ip ξ z := by
+  rw [angularTransverse,ip_sub_left,ip_smul_left_real,h,mul_zero,sub_zero]
+
+theorem angularTransverse_orthogonal (ξ η : E3) :
+    ⟪angularTransverse ξ η,η⟫=0 := by
+  by_cases hη : η=0
+  · simp [hη]
+  have hn : ‖η‖^2≠0 := pow_ne_zero _ (norm_ne_zero_iff.mpr hη)
+  rw [angularTransverse,inner_sub_left,real_inner_smul_left,real_inner_self_eq_norm_sq]
+  field_simp
+  ring
+
+theorem angularTransverse_norm_sq (ξ η : E3) :
+    ‖angularTransverse ξ η‖^2=‖ξ‖^2-⟪ξ,η⟫^2/‖η‖^2 := by
+  by_cases hη : η=0
+  · simp [hη,angularTransverse_zero]
+  have hn : ‖η‖^2≠0 := pow_ne_zero _ (norm_ne_zero_iff.mpr hη)
+  rw [angularTransverse,norm_sub_sq_real,real_inner_smul_right,norm_smul,mul_pow,Real.norm_eq_abs,sq_abs]
+  field_simp
+  ring
+
+theorem angularTransverse_norm_le (ξ η : E3) : ‖angularTransverse ξ η‖≤‖ξ‖ := by
+  have h := angularTransverse_norm_sq ξ η
+  have hnn : 0≤⟪ξ,η⟫^2/‖η‖^2 := by positivity
+  nlinarith [norm_nonneg (angularTransverse ξ η),norm_nonneg ξ]
+
+theorem norm_ip_le_transverse (ξ η : E3) (z : C3) (h : ip η z=0) :
+    ‖ip ξ z‖≤‖angularTransverse ξ η‖*‖z‖ := by
+  rw [←angularTransverse_ip ξ η z h]
+  exact norm_ip_le _ _
+
+theorem angularTransverse_measurable (ξ : E3) : Measurable (angularTransverse ξ) := by
+  unfold angularTransverse
+  exact measurable_const.sub ((continuous_const.inner continuous_id).measurable.div (continuous_norm.pow 2).measurable |>.smul measurable_id)
+
+noncomputable def angularConvolution (f : E3 → C3) (ξ : E3) : ℝ :=
+  ∫ η, ‖angularTransverse ξ (ξ-η)‖*‖f (ξ-η)‖*‖f η‖
+
+theorem angularConvolution_integrable {f : E3 → C3} (hf : Continuous f) {C : ℝ}
+    (hC : Cota 4 C f) (ξ : E3) :
+    Integrable (fun η => ‖angularTransverse ξ (ξ-η)‖*‖f (ξ-η)‖*‖f η‖) := by
+  have hconv := integrable_conv (f:=fun ζ => ‖f ζ‖) (g:=fun ζ => ‖f ζ‖)
+    hf.norm.aestronglyMeasurable hf.norm.aestronglyMeasurable
+    (fun _ => norm_nonneg _) (fun _ => norm_nonneg _) hC hC ξ
+  have hsub : Measurable (fun η : E3 => ξ-η) := measurable_const.sub measurable_id
+  have hm := ((angularTransverse_measurable ξ).comp hsub).norm
+  have hm' : AEStronglyMeasurable (fun η => ‖angularTransverse ξ (ξ-η)‖*‖f (ξ-η)‖*‖f η‖) volume := ((hm.mul (hf.norm.measurable.comp hsub)).mul hf.norm.measurable).aestronglyMeasurable
+  apply (hconv.const_mul ‖ξ‖).mono' hm'
+  filter_upwards [] with η
+  rw [Real.norm_of_nonneg (by positivity)]
+  calc
+    _ ≤ ‖ξ‖*‖f (ξ-η)‖*‖f η‖ := by gcongr; exact angularTransverse_norm_le _ _
+    _ = _ := by ring
+
+theorem norm_Bq_le_angular {f : E3 → C3} (hf : Continuous f) {C : ℝ}
+    (hC : Cota 4 C f) (hd : ∀ η, ip η (f η)=0) (ξ : E3) :
+    ‖Bq f ξ‖≤2*π*angularConvolution f ξ := by
+  have hN : ‖nl f f ξ‖≤angularConvolution f ξ := by
+    unfold nl angularConvolution
+    refine (norm_integral_le_integral_norm _).trans ?_
+    refine integral_mono (integrable_nl hf hf hC hC ξ).norm (angularConvolution_integrable hf hC ξ) fun η => ?_
+    rw [norm_smul]
+    exact mul_le_mul_of_nonneg_right (norm_ip_le_transverse ξ (ξ-η) (f (ξ-η)) (hd _)) (norm_nonneg _)
+  exact (norm_Bq_le_nl f ξ).trans (mul_le_mul_of_nonneg_left hN (by positivity))
+
+/-- Exact Feynman parameter identity, no a=b exception or singular quotient
+on the compact parameter interval for strictly positive a and b. -/
+theorem feynman_sq_left {a b : ℝ} (ha : 0<a) (hb : 0<b) :
+    (1:ℝ)/(a^2*b) = ∫ t in (0:ℝ)..1, 2*t/(t*a+(1-t)*b)^3 := by
+  let d := fun t : ℝ => t*a+(1-t)*b
+  have hd (t : ℝ) (ht : t∈Icc (0:ℝ) 1) : 0<d t := by
+    dsimp [d]
+    by_cases hz : t=0
+    · simpa [hz] using hb
+    · have htp : 0<t := lt_of_le_of_ne ht.1 (Ne.symm hz)
+      exact add_pos_of_pos_of_nonneg (mul_pos htp ha) (mul_nonneg (sub_nonneg.mpr ht.2) hb.le)
+  have hder (t : ℝ) (ht : t∈uIcc (0:ℝ) 1) :
+      HasDerivAt (fun t : ℝ => t^2/(b*(d t)^2)) (2*t/(d t)^3) t := by
+    have ht' : t∈Icc (0:ℝ) 1 := by simpa [uIcc_of_le (by norm_num : (0:ℝ)≤1)] using ht
+    have hdt : HasDerivAt d (a-b) t := by
+      unfold d
+      convert ((hasDerivAt_id t).mul_const a).add (((hasDerivAt_const t (1:ℝ)).sub (hasDerivAt_id t)).mul_const b) using 1
+      · rfl
+      · ring
+    have hden := (hdt.pow 2).const_mul b
+    have hdenz : b*d t^2≠0 := mul_ne_zero hb.ne' (pow_ne_zero _ (hd t ht').ne')
+    have he := ((hasDerivAt_id t).pow 2).div hden hdenz
+    simp only [Pi.pow_apply, id_eq, Nat.reduceSubDiff, Nat.cast_ofNat, pow_one, mul_one] at he
+    change HasDerivAt (fun t : ℝ => t^2/(b*d t^2)) ((2*t*(b*d t^2)-t^2*(b*(2*d t*(a-b))))/(b*d t^2)^2) t at he
+    convert he using 1
+    have hh : d t=t*a+(1-t)*b := rfl
+    field_simp [hb.ne', (hd t ht').ne']
+    rw [hh]
+    ring
+  have hcont : ContinuousOn (fun t : ℝ => 2*t/(d t)^3) (uIcc (0:ℝ) 1) := by
+    rw [uIcc_of_le (by norm_num)]
+    apply (continuous_const.mul continuous_id).continuousOn.div
+      (by unfold d; fun_prop)
+    intro t ht
+    exact pow_ne_zero _ (hd t ht).ne'
+  have hI := intervalIntegral.integral_eq_sub_of_hasDerivAt hder hcont.intervalIntegrable
+  change _ = ∫ t in (0:ℝ)..1, 2*t/(d t)^3
+  rw [hI]
+  simp [d]
+  ring
+
+#print axioms angularTransverse_zero
+#print axioms ip_smul_left_real
+#print axioms angularTransverse_ip
+#print axioms angularTransverse_orthogonal
+#print axioms angularTransverse_norm_sq
+#print axioms angularTransverse_norm_le
+#print axioms norm_ip_le_transverse
+#print axioms angularTransverse_measurable
+#print axioms angularConvolution_integrable
+#print axioms norm_Bq_le_angular
+#print axioms feynman_sq_left
+
+/-- Radial rational integrand after the positive Feynman shift. -/
+noncomputable def radialRational1 (x : ℝ) : ℝ := x^4/(1+x^2)^3
+
+theorem radialRational1_integrable : Integrable radialRational1 := by
+  apply integrable_inv_one_add_sq.mono'
+    (show Continuous radialRational1 by unfold radialRational1; exact (continuous_id.pow 4).div ((continuous_const.add (continuous_id.pow 2)).pow 3) (fun x => by positivity)).aestronglyMeasurable
+  filter_upwards [] with x
+  unfold radialRational1
+  rw [Real.norm_of_nonneg (by positivity),←one_div]
+  apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
+  have h : x^4 ≤ (1+x^2)^2 := by nlinarith [sq_nonneg x]
+  nlinarith [mul_le_mul_of_nonneg_right h (show 0≤1+x^2 by positivity)]
+
+noncomputable def radialPrimitive (x : ℝ) : ℝ :=
+  3/8*arctan x - 5/8*(x/(1+x^2)) + 1/4*(x/(1+x^2)^2)
+
+theorem radialPrimitive_deriv (x : ℝ) : HasDerivAt radialPrimitive (radialRational1 x) x := by
+  have hden : HasDerivAt (fun x : ℝ => 1+x^2) (2*x) x := by
+    have h := (hasDerivAt_const x (1:ℝ)).add ((hasDerivAt_id x).pow 2)
+    convert h using 1
+    · rfl
+    · norm_num
+  have hz : (1+x^2:ℝ) ≠ 0 := by positivity
+  have h₁ := ((hasDerivAt_id x).div hden hz).const_mul (5/8:ℝ)
+  have h₂ := ((hasDerivAt_id x).div (hden.pow 2) (pow_ne_zero _ hz)).const_mul (1/4:ℝ)
+  have h := (((Real.hasDerivAt_arctan x).const_mul (3/8:ℝ)).sub h₁).add h₂
+  simp only [Pi.pow_apply,id_eq,Nat.cast_ofNat,Nat.reduceSubDiff,pow_one,mul_one] at h
+  convert h using 1
+  · rfl
+  · unfold radialRational1
+    field_simp [hz]
+    ring
+
+theorem radial_primitive_zero : radialPrimitive 0=0 := by simp [radialPrimitive]
+
+theorem radialFrac_tendsto_zero :
+    Tendsto (fun x : ℝ => x/(1+x^2)) atTop (𝓝 0) := by
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds tendsto_inv_atTop_zero
+  · filter_upwards [eventually_ge_atTop (0:ℝ)] with x hx
+    positivity
+  · filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
+    rw [←one_div]
+    apply (div_le_div_iff₀ (by positivity) hx).mpr
+    nlinarith
+
+theorem radialFrac2_tendsto_zero :
+    Tendsto (fun x : ℝ => x/(1+x^2)^2) atTop (𝓝 0) := by
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds radialFrac_tendsto_zero
+  · filter_upwards [eventually_ge_atTop (0:ℝ)] with x hx
+    positivity
+  · filter_upwards [eventually_ge_atTop (0:ℝ)] with x hx
+    apply div_le_div_of_nonneg_left hx (by positivity)
+    nlinarith [sq_nonneg x]
+
+theorem radialPrimitive_tendsto : Tendsto radialPrimitive atTop (𝓝 (3*π/16)) := by
+  have ha : Tendsto arctan atTop (𝓝 (π/2)) := Real.tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds
+  have h := ((ha.const_mul (3/8:ℝ)).sub (radialFrac_tendsto_zero.const_mul (5/8:ℝ))).add (radialFrac2_tendsto_zero.const_mul (1/4:ℝ))
+  convert h using 1
+  · rfl
+  · ring
+
+theorem radialRational1_integral :
+    (∫ x in Ioi (0:ℝ), radialRational1 x) = 3*π/16 := by
+  have h := intervalIntegral_tendsto_integral_Ioi 0 radialRational1_integrable.integrableOn (tendsto_id : Tendsto id atTop atTop)
+  have he (b : ℝ) : (∫ x in (0:ℝ)..b, radialRational1 x) = radialPrimitive b := by
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => radialPrimitive_deriv x) radialRational1_integrable.intervalIntegrable,
+      radial_primitive_zero,sub_zero]
+  simp_rw [id_eq,he] at h
+  exact tendsto_nhds_unique h radialPrimitive_tendsto
+
+noncomputable def radialRational3D (δ : ℝ) (x : E3) : ℝ :=
+  ‖x‖^2/(‖x‖^2+δ)^3
+
+theorem radialRational3D_one_integrable : Integrable (radialRational3D 1) := by
+  unfold radialRational3D
+  rw [integrable_fun_norm_addHaar volume (f:=fun r : ℝ => r^2/(r^2+1)^3)]
+  have hdim : Module.finrank ℝ E3=3 := by simp [E3]
+  rw [hdim]
+  refine radialRational1_integrable.integrableOn.congr_fun ?_ measurableSet_Ioi
+  intro x hx
+  unfold radialRational1
+  simp only [Nat.reduceSubDiff,smul_eq_mul]
+  ring
+
+theorem radialRational3D_one_integral :
+    (∫ x : E3, radialRational3D 1 x) = 3*π^2/4 := by
+  unfold radialRational3D
+  rw [integral_fun_norm_addHaar volume (fun r : ℝ => r^2/(r^2+1)^3)]
+  have hdim : Module.finrank ℝ E3=3 := by simp [E3]
+  rw [hdim,measureReal_def,EuclideanSpace.volume_ball_fin_three]
+  norm_num [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity : 0≤π*4/3),smul_eq_mul]
+  have h : (∫ r in Ioi (0:ℝ), r^2*(r^2/(r^2+1)^3)) =
+    ∫ r in Ioi (0:ℝ), radialRational1 r := by
+    apply setIntegral_congr_fun measurableSet_Ioi
+    intro r hr
+    unfold radialRational1
+    ring
+  rw [h,radialRational1_integral]
+  ring
+
+theorem radialRational3D_scale (s : ℝ) (hs : 0<s) (x : E3) :
+    radialRational3D (s^2) (s • x) = (s^4)⁻¹*radialRational3D 1 x := by
+  unfold radialRational3D
+  rw [norm_smul,Real.norm_of_nonneg hs.le,mul_pow]
+  field_simp [hs.ne']
+
+theorem radialRational3D_integrable {δ : ℝ} (hδ : 0<δ) : Integrable (radialRational3D δ) := by
+  let s := sqrt δ
+  have hs : 0<s := Real.sqrt_pos.2 hδ
+  have hsq : s^2=δ := Real.sq_sqrt hδ.le
+  have h : Integrable (fun x : E3 => radialRational3D δ (s • x)) := by
+    rw [←hsq]
+    simp_rw [radialRational3D_scale s hs]
+    exact radialRational3D_one_integrable.const_mul _
+  have h' := h.comp_smul (inv_ne_zero hs.ne')
+  apply h'.congr
+  filter_upwards [] with x
+  simp [smul_smul,hs.ne']
+
+theorem radialRational3D_integral {δ : ℝ} (hδ : 0<δ) :
+    (∫ x : E3, radialRational3D δ x) = 3*π^2/(4*sqrt δ) := by
+  let s := sqrt δ
+  have hs : 0<s := Real.sqrt_pos.2 hδ
+  have hsq : s^2=δ := Real.sq_sqrt hδ.le
+  have h := Measure.integral_comp_smul (volume : Measure E3) (radialRational3D δ) s
+  have hdim : Module.finrank ℝ E3=3 := by simp [E3]
+  rw [hdim,abs_of_pos (by positivity),smul_eq_mul] at h
+  have he : (fun x : E3 => radialRational3D δ (s • x)) = fun x => (s^4)⁻¹*radialRational3D 1 x := by
+    funext x; rw [←hsq, radialRational3D_scale s hs]
+  rw [he,integral_const_mul,radialRational3D_one_integral] at h
+  change _ = 3*π^2/(4*s)
+  apply (mul_left_cancel₀ (show (s^3)⁻¹≠0 by positivity))
+  rw [←h]
+  field_simp [hs.ne']
+
+#print axioms radialRational1_integrable
+#print axioms radialPrimitive_deriv
+#print axioms radialRational1_integral
+#print axioms radialRational3D_one_integral
+#print axioms radialRational3D_integrable
+#print axioms radialRational3D_integral
+
+
+/-- A concrete Householder isometry between equal-norm real directions. -/
+theorem equal_norm_direction_rotation (x y : E3) (h : ‖x‖=‖y‖) :
+    ∃ U : E3 ≃ₗᵢ[ℝ] E3, U x=y := by
+  by_cases hz : x+y=0
+  · refine ⟨LinearIsometryEquiv.neg ℝ,?_⟩
+    change -x=y
+    exact neg_eq_of_add_eq_zero_right hz
+  · let U := (ℝ ∙ (x+y)).reflection
+    refine ⟨U,?_⟩
+    have hnorm : ‖x+y‖^2 = 2*⟪x+y,x⟫ := by
+      rw [norm_add_sq_real,inner_add_left,real_inner_self_eq_norm_sq,real_inner_comm x y,←h]
+      ring
+    have hn : ‖x+y‖^2≠0 := pow_ne_zero _ (norm_ne_zero_iff.mpr hz)
+    have hhalf : ⟪x+y,x⟫/‖x+y‖^2=(1/2:ℝ) := by
+      apply (div_eq_iff hn).mpr
+      linarith
+    change (ℝ ∙ (x+y)).reflection x=y
+    rw [Submodule.reflection_singleton_apply]
+    change (2:ℕ) • ((⟪x+y,x⟫/‖x+y‖^2:ℝ) • (x+y)) - x = y
+    rw [hhalf,two_nsmul,←add_smul]
+    norm_num
+
+theorem angularTransverse_rotate (U : E3 ≃ₗᵢ[ℝ] E3) (x ξ : E3) :
+    angularTransverse (U x) (U ξ) = U (angularTransverse x ξ) := by
+  unfold angularTransverse
+  rw [U.inner_map_map,U.norm_map,U.map_sub,U.map_smul]
+
+theorem angularTransverse_scale_dir (x ξ : E3) (a : ℝ) (ha : a≠0) :
+    angularTransverse x (a • ξ)=angularTransverse x ξ := by
+  by_cases hz : ξ=0
+  · simp [hz,angularTransverse_zero]
+  have hn : ‖ξ‖^2≠0 := pow_ne_zero _ (norm_ne_zero_iff.mpr hz)
+  unfold angularTransverse
+  rw [real_inner_smul_right,norm_smul,mul_pow,Real.norm_eq_abs,sq_abs,smul_smul]
+  congr 2
+  field_simp
+
+theorem basis_e2_norm : ‖(ATK.LigacaoNS.e 2)‖=1 := by
+  rw [EuclideanSpace.norm_eq,Fin.sum_univ_three]
+  norm_num [ATK.LigacaoNS.e]
+
+theorem basis_e2_transverse_sq (x : E3) :
+    ‖angularTransverse x (ATK.LigacaoNS.e 2)‖^2=(x.ofLp 0)^2+(x.ofLp 1)^2 := by
+  rw [angularTransverse_norm_sq,basis_e2_norm]
+  have hinner : ⟪x, ATK.LigacaoNS.e 2⟫=x.ofLp 2 := by
+    rw [real_inner_comm]; simp [ATK.LigacaoNS.e,EuclideanSpace.inner_single_left]
+  rw [hinner,EuclideanSpace.norm_sq_eq,Fin.sum_univ_three]
+  simp [Real.norm_eq_abs,sq_abs]
+
+noncomputable def rationalCoordWeight (δ : ℝ) (j : Fin 3) (x : E3) : ℝ :=
+  (x.ofLp j)^2/(‖x‖^2+δ)^3
+
+theorem rationalCoordWeight_integrable {δ : ℝ} (hδ : 0<δ) (j : Fin 3) :
+    Integrable (rationalCoordWeight δ j) := by
+  have hm : Measurable (rationalCoordWeight δ j) := by unfold rationalCoordWeight; fun_prop
+  apply (radialRational3D_integrable hδ).mono' hm.aestronglyMeasurable
+  filter_upwards [] with x
+  rw [Real.norm_of_nonneg (by unfold rationalCoordWeight; positivity)]
+  unfold rationalCoordWeight radialRational3D
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  have hh := EuclideanSpace.norm_sq_eq x
+  have h := Finset.single_le_sum (f:=fun i : Fin 3 => ‖x.ofLp i‖^2) (fun i _ => sq_nonneg _) (Finset.mem_univ j)
+  rw [←hh,Real.norm_eq_abs,sq_abs] at h
+  exact h
+
+theorem rationalCoordWeight_equal (δ : ℝ) (i j : Fin 3) :
+    (∫ x, rationalCoordWeight δ i x) = ∫ x, rationalCoordWeight δ j x := by
+  let U : E3 ≃ₗᵢ[ℝ] E3 := LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap i j)
+  have h := U.measurePreserving.integral_comp U.toMeasurableEquiv.measurableEmbedding (rationalCoordWeight δ j)
+  have hcoord (x : E3) : (U x).ofLp j = x.ofLp i := by
+    change ((LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap i j)) x).ofLp j=_
+    rw [LinearIsometryEquiv.piLpCongrLeft_apply]
+    simp [Equiv.piCongrLeft']
+  simpa only [rationalCoordWeight,hcoord,U.norm_map] using h
+
+theorem rationalCoordWeight_sum (δ : ℝ) (x : E3) :
+    radialRational3D δ x = rationalCoordWeight δ 0 x + rationalCoordWeight δ 1 x + rationalCoordWeight δ 2 x := by
+  unfold radialRational3D rationalCoordWeight
+  rw [EuclideanSpace.norm_sq_eq,Fin.sum_univ_three]
+  simp only [Real.norm_eq_abs,sq_abs]
+  have hn : (x.ofLp 0)^2+(x.ofLp 1)^2+(x.ofLp 2)^2 = ‖x‖^2 := by
+    rw [EuclideanSpace.norm_sq_eq,Fin.sum_univ_three]
+    simp [Real.norm_eq_abs,sq_abs]
+  -- only the numerator needs to be expanded; denominators remain the original norm
+  rw [hn]
+  rw [←add_div,←add_div,hn]
+
+theorem basis_transverse_radial_integral {δ : ℝ} (hδ : 0<δ) :
+    (∫ x : E3, ‖angularTransverse x (ATK.LigacaoNS.e 2)‖^2/(‖x‖^2+δ)^3) =
+      π^2/(2*sqrt δ) := by
+  let F := rationalCoordWeight δ
+  have hI (j : Fin 3) : Integrable (F j) := rationalCoordWeight_integrable hδ j
+  have hsum : (∫ x,radialRational3D δ x) =
+      (∫ x,F 0 x)+(∫ x,F 1 x)+(∫ x,F 2 x) := by
+    rw [←integral_add (hI 0) (hI 1)]
+    change _ = (∫ x, (F 0+F 1) x)+(∫ x,F 2 x)
+    rw [←integral_add ((hI 0).add (hI 1)) (hI 2)]
+    exact integral_congr_ae (Eventually.of_forall (rationalCoordWeight_sum δ))
+  have he : (∫ x : E3, ‖angularTransverse x (ATK.LigacaoNS.e 2)‖^2/(‖x‖^2+δ)^3) =
+       (∫ x,F 0 x)+(∫ x,F 1 x) := by
+    rw [←integral_add (hI 0) (hI 1)]
+    apply integral_congr_ae
+    filter_upwards [] with x
+    rw [basis_e2_transverse_sq]
+    unfold F rationalCoordWeight
+    ring
+  have h01 := rationalCoordWeight_equal δ 0 1
+  have h02 := rationalCoordWeight_equal δ 0 2
+  change (∫ x,F 0 x)=∫ x,F 1 x at h01
+  change (∫ x,F 0 x)=∫ x,F 2 x at h02
+  rw [radialRational3D_integral hδ] at hsum
+  rw [he]
+  have heq : (2/3:ℝ)*(3*π^2/(4*sqrt δ))=π^2/(2*sqrt δ) := by ring
+  rw [←heq]
+  linarith
+
+theorem transverse_radial_integrable {δ : ℝ} (hδ : 0<δ) (ξ : E3) :
+    Integrable (fun x : E3 => ‖angularTransverse x ξ‖^2/(‖x‖^2+δ)^3) := by
+  have hm : Measurable (fun x : E3 => ‖angularTransverse x ξ‖^2/(‖x‖^2+δ)^3) := by
+    unfold angularTransverse; fun_prop
+  apply (radialRational3D_integrable hδ).mono' hm.aestronglyMeasurable
+  filter_upwards [] with x
+  rw [Real.norm_of_nonneg (by positivity)]
+  unfold radialRational3D
+  exact div_le_div_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) (angularTransverse_norm_le _ _) 2) (by positivity)
+
+theorem transverse_radial_integral {δ : ℝ} (hδ : 0<δ) {ξ : E3} (hξ : ξ≠0) :
+    (∫ x : E3, ‖angularTransverse x ξ‖^2/(‖x‖^2+δ)^3) =
+      π^2/(2*sqrt δ) := by
+  have hnorm : ‖ξ‖=‖‖ξ‖ • (ATK.LigacaoNS.e 2)‖ := by
+    rw [norm_smul,basis_e2_norm,Real.norm_of_nonneg (norm_nonneg ξ),mul_one]
+  obtain ⟨U,hU⟩ := equal_norm_direction_rotation ξ (‖ξ‖ • ATK.LigacaoNS.e 2) hnorm
+  have h := U.measurePreserving.integral_comp U.toMeasurableEquiv.measurableEmbedding
+    (fun x : E3 => ‖angularTransverse x (ATK.LigacaoNS.e 2)‖^2/(‖x‖^2+δ)^3)
+  have hproj (x : E3) : angularTransverse (U x) (ATK.LigacaoNS.e 2) = U (angularTransverse x ξ) := by
+    rw [←angularTransverse_scale_dir (U x) (ATK.LigacaoNS.e 2) ‖ξ‖ (norm_ne_zero_iff.mpr hξ),←hU,angularTransverse_rotate]
+  simp_rw [hproj,U.norm_map] at h
+  rw [h,basis_transverse_radial_integral hδ]
+
+#print axioms equal_norm_direction_rotation
+#print axioms angularTransverse_rotate
+#print axioms angularTransverse_scale_dir
+#print axioms rationalCoordWeight_equal
+#print axioms transverse_radial_integral
+
+
+noncomputable def angularBeta (t : ℝ) : ℝ := t/sqrt (t*(1-t))
+
+theorem angularBeta_complex (t : ℝ) (ht : t∈Ioo (0:ℝ) 1) :
+    (t:ℂ)^((3/2:ℂ)-1)*(1-(t:ℂ))^((1/2:ℂ)-1) = (angularBeta t:ℂ) := by
+  have ht0 : 0<t := ht.1
+  have ht1 : 0<1-t := by linarith [ht.2]
+  rw [show (3/2:ℂ)-1=(↑(1/2:ℝ):ℂ) by norm_num,
+    show (1/2:ℂ)-1=(↑(-(1/2:ℝ)):ℂ) by norm_num,
+    ←Complex.ofReal_cpow ht0.le,show (1:ℂ)-(t:ℂ)=(↑(1-t:ℝ):ℂ) by push_cast; ring,←Complex.ofReal_cpow ht1.le,
+    ←Complex.ofReal_mul]
+  apply Complex.ofReal_inj.mpr
+  rw [Real.rpow_neg ht1.le,←Real.sqrt_eq_rpow,←Real.sqrt_eq_rpow]
+  unfold angularBeta
+  rw [Real.sqrt_mul ht0.le]
+  field_simp [Real.sqrt_ne_zero'.mpr ht0,Real.sqrt_ne_zero'.mpr ht1]
+  nlinarith [Real.sq_sqrt ht0.le]
+
+theorem angularBeta_integrable : IntegrableOn angularBeta (Ioo (0:ℝ) 1) := by
+  have h := Complex.betaIntegral_convergent (u:=(3/2:ℂ)) (v:=(1/2:ℂ)) (by norm_num) (by norm_num)
+  have hi := (intervalIntegrable_iff_integrableOn_Ioc_of_le (by norm_num : (0:ℝ)≤1)).mp h
+  have hi' := (integrableOn_congr_set_ae Ioo_ae_eq_Ioc).mpr hi
+  have hn : IntegrableOn (fun t : ℝ => ‖(t:ℂ)^((3/2:ℂ)-1)*(1-(t:ℂ))^((1/2:ℂ)-1)‖) (Ioo (0:ℝ) 1) := hi'.norm
+  apply hn.congr_fun _ measurableSet_Ioo
+  intro t ht
+  change ‖(t:ℂ)^((3/2:ℂ)-1)*(1-(t:ℂ))^((1/2:ℂ)-1)‖ = angularBeta t
+  rw [angularBeta_complex t ht,Complex.norm_real,Real.norm_of_nonneg]
+  unfold angularBeta
+  exact div_nonneg ht.1.le (Real.sqrt_nonneg _)
+
+theorem angularBeta_integral : (∫ t in Ioo (0:ℝ) 1, angularBeta t)=π/2 := by
+  have h := Complex.betaIntegral_eq_Gamma_mul_div (3/2:ℂ) (1/2:ℂ) (by norm_num) (by norm_num)
+  unfold Complex.betaIntegral at h
+  rw [intervalIntegral.integral_of_le (by norm_num : (0:ℝ)≤1),integral_Ioc_eq_integral_Ioo] at h
+  have he : (∫ t in Ioo (0:ℝ) 1, (t:ℂ)^((3/2:ℂ)-1)*(1-(t:ℂ))^((1/2:ℂ)-1)) =
+      (↑(∫ t in Ioo (0:ℝ) 1, angularBeta t : ℝ):ℂ) := by
+    calc
+      _ = ∫ t in Ioo (0:ℝ) 1, (angularBeta t:ℂ) := setIntegral_congr_fun measurableSet_Ioo angularBeta_complex
+      _ = _ := by
+        change (∫ t in Ioo (0:ℝ) 1, Complex.ofRealLI (angularBeta t)) = Complex.ofRealLI (∫ t in Ioo (0:ℝ) 1, angularBeta t)
+        exact Complex.ofRealLI.integral_comp_comm _
+  rw [he] at h
+  have hg : Complex.Gamma (3/2:ℂ) = (1/2:ℂ)*Complex.Gamma (1/2:ℂ) := by
+    convert Complex.Gamma_add_one (1/2:ℂ) (by norm_num) using 1 <;> norm_num
+  have hg2 : Complex.Gamma ((3/2:ℂ)+(1/2:ℂ))=1 := by
+    norm_num
+  have hg1 : Complex.Gamma (1/2:ℂ) = (sqrt π:ℝ) := by
+    rw [show (1/2:ℂ)=(↑(1/2:ℝ):ℂ) by norm_num,Complex.Gamma_ofReal,Real.Gamma_one_half_eq]
+  rw [hg,hg2,hg1,div_one] at h
+  have hsq : ((sqrt π:ℝ):ℂ)^2=(π:ℂ) := by exact_mod_cast Real.sq_sqrt Real.pi_nonneg
+  have h' : (↑(∫ t in Ioo (0:ℝ) 1, angularBeta t : ℝ):ℂ) = (π:ℂ)/2 := by
+    calc
+      _ = (1/2:ℂ)*(↑(sqrt π):ℂ)^2 := by rw [h]; ring
+      _ = _ := by rw [hsq]; ring
+  exact_mod_cast h'
+
+#print axioms angularBeta_complex
+#print axioms angularBeta_integrable
+#print axioms angularBeta_integral
+
+
+theorem angularTransverse_sub_parallel (x ξ : E3) (a : ℝ) :
+    angularTransverse (x-a • ξ) ξ=angularTransverse x ξ := by
+  by_cases hz : ξ=0
+  · simp [hz,angularTransverse_zero]
+  have hnorm : ‖ξ‖^2≠0 := pow_ne_zero _ (norm_ne_zero_iff.mpr hz)
+  unfold angularTransverse
+  rw [inner_sub_left,real_inner_smul_left,real_inner_self_eq_norm_sq]
+  have h : (⟪x,ξ⟫-a*‖ξ‖^2)/‖ξ‖^2=⟪x,ξ⟫/‖ξ‖^2-a := by field_simp
+  rw [h,sub_smul]
+  abel
+
+theorem feynman_complete_square (ξ η : E3) (t : ℝ) :
+    t*‖η‖^2+(1-t)*‖ξ-η‖^2 =
+      ‖η-(1-t) • ξ‖^2+t*(1-t)*‖ξ‖^2 := by
+  rw [norm_sub_sq_real,norm_sub_sq_real,real_inner_smul_right,norm_smul,mul_pow,Real.norm_eq_abs,sq_abs,real_inner_comm η ξ]
+  ring
+
+/-- This is sin²θ/(|η|²|ξ-η|²) represented by the transverse vector
+instead of an undefined angle at a zero frequency. -/
+noncomputable def angularRiesz (ξ η : E3) : ℝ :=
+  ‖angularTransverse η ξ‖^2/(‖η‖^4*‖ξ-η‖^2)
+
+noncomputable def feynmanAngular (ξ : E3) (t : ℝ) (η : E3) : ℝ :=
+  2*t*‖angularTransverse η ξ‖^2/(t*‖η‖^2+(1-t)*‖ξ-η‖^2)^3
+
+theorem feynmanAngular_measurable (ξ : E3) :
+    Measurable (Function.uncurry (feynmanAngular ξ)) := by
+  unfold feynmanAngular angularTransverse Function.uncurry
+  fun_prop
+
+theorem feynmanAngular_nonneg (ξ : E3) (t : ℝ) (ht : t∈Ioo (0:ℝ) 1) (η : E3) :
+    0≤feynmanAngular ξ t η := by
+  have ht0 : 0≤t := ht.1.le
+  have ht1 : 0≤1-t := sub_nonneg.mpr ht.2.le
+  unfold feynmanAngular
+  positivity
+
+theorem feynmanAngular_shift (ξ η : E3) (t : ℝ) :
+    feynmanAngular ξ t η =
+      2*t*(‖angularTransverse (η-(1-t) • ξ) ξ‖^2/(‖η-(1-t) • ξ‖^2+t*(1-t)*‖ξ‖^2)^3) := by
+  unfold feynmanAngular
+  rw [angularTransverse_sub_parallel,feynman_complete_square]
+  ring
+
+theorem feynmanAngular_slice_integrable {ξ : E3} (hξ : ξ≠0) {t : ℝ} (ht : t∈Ioo (0:ℝ) 1) :
+    Integrable (feynmanAngular ξ t) := by
+  have ht1 : 0<1-t := by linarith [ht.2]
+  have hd : 0<t*(1-t)*‖ξ‖^2 := by positivity [ht.1, norm_pos_iff.mpr hξ]
+  have h := ((transverse_radial_integrable hd ξ).comp_sub_right ((1-t) • ξ)).const_mul (2*t)
+  apply h.congr
+  filter_upwards [] with η
+  exact (feynmanAngular_shift ξ η t).symm
+
+theorem feynmanAngular_slice_integral {ξ : E3} (hξ : ξ≠0) {t : ℝ} (ht : t∈Ioo (0:ℝ) 1) :
+    (∫ η : E3, feynmanAngular ξ t η) = (π^2/‖ξ‖)*angularBeta t := by
+  have ht1 : 0<1-t := by linarith [ht.2]
+  have hnorm : 0<‖ξ‖ := norm_pos_iff.mpr hξ
+  have hd : 0<t*(1-t)*‖ξ‖^2 := by positivity [ht.1]
+  simp_rw [feynmanAngular_shift ξ]
+  rw [integral_const_mul]
+  have hs := integral_sub_right_eq_self (μ:=volume) (fun η : E3 => ‖angularTransverse η ξ‖^2/(‖η‖^2+t*(1-t)*‖ξ‖^2)^3) ((1-t) • ξ)
+  rw [hs,transverse_radial_integral hd hξ]
+  rw [Real.sqrt_mul (show 0≤t*(1-t) by positivity [ht.1]), Real.sqrt_sq_eq_abs, abs_of_nonneg hnorm.le]
+  unfold angularBeta
+  ring
+
+theorem feynmanAngular_pointwise {ξ η : E3} (hη : η≠0) (hηξ : η≠ξ) :
+    (∫ t in Ioo (0:ℝ) 1, feynmanAngular ξ t η) = angularRiesz ξ η := by
+  have ha : 0<‖η‖^2 := by positivity [norm_pos_iff.mpr hη]
+  have hb : 0<‖ξ-η‖^2 := by positivity [norm_pos_iff.mpr (sub_ne_zero.mpr (Ne.symm hηξ))]
+  have h := feynman_sq_left ha hb
+  rw [intervalIntegral.integral_of_le (by norm_num : (0:ℝ)≤1),integral_Ioc_eq_integral_Ioo] at h
+  unfold angularRiesz
+  calc
+    _ = ‖angularTransverse η ξ‖^2 * (∫ t in Ioo (0:ℝ) 1, 2*t/(t*‖η‖^2+(1-t)*‖ξ-η‖^2)^3) := by
+      rw [←integral_const_mul]
+      apply setIntegral_congr_fun measurableSet_Ioo
+      intro t _
+      unfold feynmanAngular
+      ring
+    _ = _ := by rw [←h]; ring
+
+theorem feynmanAngular_product_integrable {ξ : E3} (hξ : ξ≠0) :
+    Integrable (Function.uncurry (feynmanAngular ξ)) ((volume.restrict (Ioo (0:ℝ) 1)).prod volume) := by
+  apply (integrable_prod_iff (feynmanAngular_measurable ξ).aestronglyMeasurable).mpr
+  constructor
+  · filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
+    exact feynmanAngular_slice_integrable hξ ht
+  · apply (angularBeta_integrable.const_mul (π^2/‖ξ‖)).congr
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
+    change (π^2/‖ξ‖)*angularBeta t = _
+    rw [←feynmanAngular_slice_integral hξ ht]
+    apply integral_congr_ae
+    filter_upwards [] with η
+    exact (Real.norm_of_nonneg (feynmanAngular_nonneg ξ t ht η)).symm
+
+theorem angularRiesz_ae_feynman (ξ : E3) :
+    angularRiesz ξ =ᵐ[volume] (fun η => ∫ t in Ioo (0:ℝ) 1, feynmanAngular ξ t η) := by
+  have h0 : ∀ᵐ η : E3 ∂volume, η≠0 := by
+    rw [ae_iff]
+    simp [measure_singleton]
+  have h1 : ∀ᵐ η : E3 ∂volume, η≠ξ := by
+    rw [ae_iff]
+    simp [measure_singleton]
+  filter_upwards [h0,h1] with η hη hηξ
+  exact (feynmanAngular_pointwise hη hηξ).symm
+
+theorem angularRiesz_integrable {ξ : E3} (hξ : ξ≠0) : Integrable (angularRiesz ξ) :=
+  (feynmanAngular_product_integrable hξ).integral_prod_right.congr (angularRiesz_ae_feynman ξ).symm
+
+theorem angularRiesz_integral {ξ : E3} (hξ : ξ≠0) :
+    (∫ η : E3, angularRiesz ξ η) = π^3/(2*‖ξ‖) := by
+  rw [integral_congr_ae (angularRiesz_ae_feynman ξ)]
+  rw [←integral_integral_swap (feynmanAngular_product_integrable hξ)]
+  calc
+    _ = ∫ t in Ioo (0:ℝ) 1, (π^2/‖ξ‖)*angularBeta t := by
+      apply setIntegral_congr_fun measurableSet_Ioo
+      intro t ht
+      exact feynmanAngular_slice_integral hξ ht
+    _ = _ := by rw [integral_const_mul,angularBeta_integral]; ring
+
+#print axioms angularTransverse_sub_parallel
+#print axioms feynman_complete_square
+#print axioms feynmanAngular_slice_integral
+#print axioms feynmanAngular_pointwise
+#print axioms feynmanAngular_product_integrable
+#print axioms angularRiesz_integrable
+#print axioms angularRiesz_integral
+
+
+/-- Kernel for the actual nonlinear integrand, before dividing by the
+output frequency. Both singular points are exact typed zero projections. -/
+noncomputable def angularKernel (ξ η : E3) : ℝ :=
+  ‖angularTransverse ξ (ξ-η)‖^2/(‖ξ-η‖^2*‖η‖^2)
+
+theorem angularKernel_eq_riesz {ξ : E3} (hξ : ξ≠0) (η : E3) :
+    angularKernel ξ η = ‖ξ‖^2*angularRiesz ξ (ξ-η) := by
+  by_cases hη : η=ξ
+  · subst η
+    simp [angularKernel,angularRiesz,angularTransverse_zero]
+  by_cases hz : η=0
+  · simp [hz,angularKernel,angularRiesz]
+  have hn : ‖ξ‖^2≠0 := pow_ne_zero _ (norm_ne_zero_iff.mpr hξ)
+  have hm : ‖ξ-η‖^2≠0 := pow_ne_zero _ (norm_ne_zero_iff.mpr (sub_ne_zero.mpr (Ne.symm hη)))
+  have hk : ‖η‖^2≠0 := pow_ne_zero _ (norm_ne_zero_iff.mpr hz)
+  unfold angularKernel angularRiesz
+  rw [angularTransverse_norm_sq,angularTransverse_norm_sq,real_inner_comm (ξ-η) ξ]
+  have he : ξ-(ξ-η)=η := by abel
+  rw [he]
+  have hn0 : ‖ξ‖≠0 := norm_ne_zero_iff.mpr hξ
+  have hm0 : ‖ξ-η‖≠0 := norm_ne_zero_iff.mpr (sub_ne_zero.mpr (Ne.symm hη))
+  have hk0 : ‖η‖≠0 := norm_ne_zero_iff.mpr hz
+  field_simp [hn0,hm0,hk0]
+
+theorem angularKernel_integrable {ξ : E3} (hξ : ξ≠0) : Integrable (angularKernel ξ) := by
+  change Integrable (fun η => angularKernel ξ η)
+  simp_rw [angularKernel_eq_riesz hξ]
+  exact ((angularRiesz_integrable hξ).comp_sub_left ξ).const_mul _
+
+theorem angularKernel_integral {ξ : E3} (hξ : ξ≠0) :
+    (∫ η,angularKernel ξ η)=π^3/2*‖ξ‖ := by
+  simp_rw [angularKernel_eq_riesz hξ]
+  rw [integral_const_mul,integral_sub_left_eq_self,angularRiesz_integral hξ]
+  have hn : ‖ξ‖≠0 := norm_ne_zero_iff.mpr hξ
+  field_simp
+
+noncomputable def criticalEnergyDensity (f : E3 → C3) (ξ : E3) : ℝ :=
+  ‖ξ‖^2*‖f ξ‖^2
+
+noncomputable def criticalConvolution (f : E3 → C3) (ξ : E3) : ℝ :=
+  ∫ η,criticalEnergyDensity f (ξ-η)*criticalEnergyDensity f η
+
+theorem criticalEnergyDensity_nonneg (f : E3 → C3) (ξ : E3) : 0≤criticalEnergyDensity f ξ := by
+  unfold criticalEnergyDensity; positivity
+
+theorem criticalEnergyDensity_integrable {f : E3 → C3} (hf : Continuous f) {C : ℝ}
+    (hC : Cota 4 C f) : Integrable (criticalEnergyDensity f) := by
+  change Integrable (fun ξ => ‖ξ‖^2*‖f ξ‖^2)
+  simpa using integrable_Q (k:=1) (by norm_num) hf hC
+
+theorem criticalConvolution_slice_integrable {f : E3 → C3} (hf : Continuous f) {C : ℝ}
+    (hC : Cota 4 C f) (ξ : E3) :
+    Integrable (fun η => criticalEnergyDensity f (ξ-η)*criticalEnergyDensity f η) := by
+  have hg := criticalEnergyDensity_integrable hf hC
+  have hgc : Continuous (criticalEnergyDensity f) := by unfold criticalEnergyDensity; fun_prop
+  have hb (η : E3) : criticalEnergyDensity f η≤C^2 := by
+    have hh := bound_Q (k:=1) (by norm_num) hC η
+    have hi : ((1+‖η‖)^4)⁻¹≤1 := inv_le_one_of_one_le₀ (one_le_pow₀ (by linarith [norm_nonneg η]))
+    change criticalEnergyDensity f η≤_ at hh
+    exact hh.trans (by nlinarith [mul_le_mul_of_nonneg_left hi (sq_nonneg C)])
+  apply (hg.const_mul (C^2)).mono' ((hgc.comp (continuous_const.sub continuous_id)).mul hgc).aestronglyMeasurable
+  filter_upwards [] with η
+  change ‖criticalEnergyDensity f (ξ-η)*criticalEnergyDensity f η‖ ≤ C^2*criticalEnergyDensity f η
+  rw [Real.norm_of_nonneg (mul_nonneg (criticalEnergyDensity_nonneg _ _) (criticalEnergyDensity_nonneg _ _))]
+  exact mul_le_mul_of_nonneg_right (hb _) (criticalEnergyDensity_nonneg _ _)
+
+theorem criticalConvolution_nonneg (f : E3 → C3) (ξ : E3) : 0≤criticalConvolution f ξ :=
+  integral_nonneg fun η => mul_nonneg (criticalEnergyDensity_nonneg _ _) (criticalEnergyDensity_nonneg _ _)
+
+theorem angularConvolution_sq_le {f : E3 → C3} (hf : Continuous f) {C : ℝ}
+    (hC : Cota 4 C f) (ξ : E3) :
+    (angularConvolution f ξ)^2 ≤ (π^3/2*‖ξ‖)*criticalConvolution f ξ := by
+  by_cases hξ : ξ=0
+  · subst ξ
+    simp [angularConvolution,angularTransverse]
+  have hA : 0<π^3/2*‖ξ‖ := by positivity [norm_pos_iff.mpr hξ]
+  have hB := criticalConvolution_nonneg f ξ
+  have hx : 0≤angularConvolution f ξ := integral_nonneg fun _ => by positivity
+  apply sq_le_of_forall hx hA hB
+  intro μ hμ
+  let F := fun η => (μ*angularKernel ξ η+criticalEnergyDensity f (ξ-η)*criticalEnergyDensity f η/μ)/2
+  have hFi : Integrable F := ((angularKernel_integrable hξ).const_mul μ |>.add
+    ((criticalConvolution_slice_integrable hf hC ξ).div_const μ)).div_const 2
+  have hη0 : ∀ᵐ η : E3 ∂volume, η≠0 := by rw [ae_iff]; simp [measure_singleton]
+  have hη1 : ∀ᵐ η : E3 ∂volume, η≠ξ := by rw [ae_iff]; simp [measure_singleton]
+  have hpoint : ∀ᵐ η : E3 ∂volume,
+      ‖angularTransverse ξ (ξ-η)‖*‖f (ξ-η)‖*‖f η‖ ≤ F η := by
+    filter_upwards [hη0,hη1] with η hη0 hη1
+    let u := ‖angularTransverse ξ (ξ-η)‖/(‖ξ-η‖*‖η‖)
+    let w := ‖ξ-η‖*‖η‖*‖f (ξ-η)‖*‖f η‖
+    have hη : ‖η‖≠0 := norm_ne_zero_iff.mpr hη0
+    have hα : ‖ξ-η‖≠0 := norm_ne_zero_iff.mpr (sub_ne_zero.mpr (Ne.symm hη1))
+    have hu : u^2=angularKernel ξ η := by unfold u angularKernel; rw [div_pow,mul_pow]
+    have hw : w^2=criticalEnergyDensity f (ξ-η)*criticalEnergyDensity f η := by
+      unfold w criticalEnergyDensity; ring
+    have he : u*w = ‖angularTransverse ξ (ξ-η)‖*‖f (ξ-η)‖*‖f η‖ := by
+      unfold u w
+      field_simp
+    rw [←he]
+    exact (amgm u w hμ).trans_eq (by unfold F; rw [hu,hw])
+  have hi := integral_mono_ae (angularConvolution_integrable hf hC ξ) hFi hpoint
+  unfold angularConvolution
+  calc
+    _ ≤ ∫ η, F η := hi
+    _ = _ := by
+      unfold F
+      rw [integral_div,integral_add ((angularKernel_integrable hξ).const_mul μ)
+        ((criticalConvolution_slice_integrable hf hC ξ).div_const μ),integral_const_mul,integral_div,angularKernel_integral hξ]
+      rfl
+
+#print axioms angularKernel_eq_riesz
+#print axioms angularKernel_integrable
+#print axioms angularKernel_integral
+#print axioms criticalConvolution_slice_integrable
+#print axioms angularConvolution_sq_le
+
+
+noncomputable def momentPower (n : ℕ) (f : E3 → C3) : ℝ :=
+  ∫ ξ,‖ξ‖^n*‖f ξ‖^2
+
+theorem momentPower_nonneg (n : ℕ) (f : E3 → C3) : 0≤momentPower n f :=
+  integral_nonneg fun _ => by positivity
+
+theorem momentPower_integrable {f : E3 → C3} (hf : Continuous f) {C : ℝ} (n : ℕ)
+    (hC : Cota (n+2) C f) :
+    Integrable (fun ξ => ‖ξ‖^n*‖f ξ‖^2) := by
+  have h0 := integrable_Q (m:=n+2) (k:=0) (by omega) hf hC
+  have hn := integrable_Q (m:=n+2) (k:=n) (by omega) hf hC
+  have hc : Continuous (fun ξ => ‖ξ‖^n*‖f ξ‖^2) := by fun_prop
+  apply (h0.add hn).mono' hc.aestronglyMeasurable
+  filter_upwards [] with ξ
+  change ‖‖ξ‖^n*‖f ξ‖^2‖ ≤ ‖ξ‖^(2*0)*‖f ξ‖^2+‖ξ‖^(2*n)*‖f ξ‖^2
+  rw [Real.norm_of_nonneg (by positivity)]
+  have hpow : ‖ξ‖^n≤1+‖ξ‖^(2*n) := by
+    by_cases h : ‖ξ‖≤1
+    · have hh := pow_le_one₀ (n:=n) (norm_nonneg ξ) h
+      linarith [hh,pow_nonneg (norm_nonneg ξ) (2*n)]
+    · have hh := pow_le_pow_right₀ (le_of_not_ge h) (show n≤2*n by omega)
+      linarith [hh]
+  calc
+    _ ≤ (1+‖ξ‖^(2*n))*‖f ξ‖^2 := mul_le_mul_of_nonneg_right hpow (by positivity)
+    _ = _ := by norm_num; ring
+
+theorem momentPower_even (k : ℕ) (f : E3 → C3) : momentPower (2*k) f=Q k f := rfl
+
+theorem criticalDensity_total (f : E3 → C3) : (∫ ξ,criticalEnergyDensity f ξ)=Q 1 f := by
+  unfold criticalEnergyDensity Q
+  norm_num
+
+theorem criticalConvolution_eq_convolution (f : E3 → C3) :
+    criticalConvolution f = convolution (criticalEnergyDensity f) (criticalEnergyDensity f)
+     (ContinuousLinearMap.mul ℝ ℝ) volume := by
+  funext ξ
+  unfold criticalConvolution
+  rw [convolution_def]
+  simp_rw [ContinuousLinearMap.mul_apply']
+  apply integral_congr_ae
+  filter_upwards [] with η
+  ring
+
+theorem criticalConvolution_integrable {f : E3 → C3} (hf : Continuous f) {C : ℝ}
+    (hC : Cota 4 C f) : Integrable (criticalConvolution f) := by
+  rw [criticalConvolution_eq_convolution]
+  exact (criticalEnergyDensity_integrable hf hC).integrable_convolution _ (criticalEnergyDensity_integrable hf hC)
+
+theorem criticalConvolution_total {f : E3 → C3} (hf : Continuous f) {C : ℝ}
+    (hC : Cota 4 C f) :
+    (∫ ξ,criticalConvolution f ξ)=(Q 1 f)^2 := by
+  rw [criticalConvolution_eq_convolution,integral_convolution _ (criticalEnergyDensity_integrable hf hC)
+    (criticalEnergyDensity_integrable hf hC)]
+  rw [criticalDensity_total]
+  simp [pow_two, ContinuousLinearMap.mul_apply']
+
+/-- Squared integral Cauchy bound, including genuinely null A and B
+rather than dividing by a zero factor. -/
+theorem sq_le_of_forall_nonneg {x A B : ℝ} (hx : 0≤x) (hA : 0≤A) (hB : 0≤B)
+    (h : ∀ μ>0, x≤(μ*A+B/μ)/2) : x^2≤A*B := by
+  by_cases hAp : 0<A
+  · exact sq_le_of_forall hx hAp hB h
+  have hAz : A=0 := by linarith
+  rw [hAz,zero_mul]
+  by_contra hx'
+  have hp : 0<x := by
+    rcases hx.eq_or_lt with h0 | h0
+    · subst x; simp at hx'
+    · exact h0
+  let μ := (B+1)/x
+  have hμ : 0<μ := by dsimp [μ]; positivity
+  have hh := h μ hμ
+  rw [hAz,mul_zero,zero_add] at hh
+  have hh' : x*2*μ≤B := by
+    have h2 := (le_div_iff₀ (by norm_num : (0:ℝ)<2)).mp hh
+    exact (le_div_iff₀ hμ).mp h2
+  dsimp [μ] at hh'
+  have hh'' : x*2*((B+1)/x)=2*(B+1) := by field_simp
+  rw [hh''] at hh'
+  linarith
+
+theorem le_amgm_of_sq_le {x A B μ : ℝ} (hx : 0≤x) (hA : 0≤A) (hB : 0≤B) (hμ : 0<μ)
+    (h : x^2≤A*B) : x≤(μ*A+B/μ)/2 := by
+  have hh : 0≤(μ*A-B/μ)^2 := sq_nonneg _
+  have hineq : ((μ*A+B/μ)/2)^2 ≥ A*B := by
+    have he : ((μ*A+B/μ)/2)^2-A*B=(μ*A-B/μ)^2/4 := by field_simp; ring
+    linarith
+  have hn : 0≤(μ*A+B/μ)/2 := by positivity
+  nlinarith
+
+theorem integral_sq_le_product {F A B : E3 → ℝ} (hF : Measurable F)
+    (hA : Integrable A) (hB : Integrable B)
+    (hnF : ∀ ξ, 0≤F ξ) (hnA : ∀ ξ, 0≤A ξ) (hnB : ∀ ξ, 0≤B ξ)
+    (hsq : ∀ ξ, (F ξ)^2≤A ξ*B ξ) :
+    Integrable F ∧ (∫ ξ,F ξ)^2≤(∫ ξ,A ξ)*(∫ ξ,B ξ) := by
+  have hFi : Integrable F := by
+    apply ((hA.add hB).div_const 2).mono' hF.aestronglyMeasurable
+    filter_upwards [] with ξ
+    change ‖F ξ‖ ≤ (A ξ+B ξ)/2
+    rw [Real.norm_of_nonneg (hnF ξ)]
+    simpa using le_amgm_of_sq_le (hnF ξ) (hnA ξ) (hnB ξ) (by norm_num : (0:ℝ)<1) (hsq ξ)
+  refine ⟨hFi,?_⟩
+  apply sq_le_of_forall_nonneg (integral_nonneg hnF) (integral_nonneg hnA) (integral_nonneg hnB)
+  intro μ hμ
+  have hi := ((hA.const_mul μ).add (hB.div_const μ)).div_const 2
+  have hp := integral_mono hFi hi (fun ξ => le_amgm_of_sq_le (hnF ξ) (hnA ξ) (hnB ξ) hμ (hsq ξ))
+  rw [integral_div] at hp
+  change (∫ ξ,F ξ) ≤ (∫ x,μ*A x+B x/μ)/2 at hp
+  rw [integral_add (hA.const_mul μ) (hB.div_const μ),integral_const_mul,integral_div] at hp
+  exact hp
+
+theorem critical_interpolation {f : E3 → C3} (hf : Continuous f) {C₁ C₃ : ℝ}
+    (h1 : Cota 3 C₁ f) (h3 : Cota 5 C₃ f) :
+    (Q 1 f)^2≤momentPower 1 f*momentPower 3 f := by
+  have hm : Measurable (criticalEnergyDensity f) := by unfold criticalEnergyDensity; fun_prop
+  have h := integral_sq_le_product hm (momentPower_integrable hf 1 h1) (momentPower_integrable hf 3 h3)
+    (criticalEnergyDensity_nonneg f) (fun _ => by positivity) (fun _ => by positivity)
+    (fun ξ => by unfold criticalEnergyDensity; ring_nf; rfl)
+  have hp := h.2
+  rw [criticalDensity_total] at hp
+  exact hp
+
+theorem continuous_Bq_slice {f : E3 → C3} (hf : Continuous f) {C : ℝ} (hC : Cota 4 C f) :
+    Continuous (Bq f) := by
+  have h : Continuous (fun p : E3 × ℝ => Bq f p.1) := by
+    exact continuous_Bq_param (v:=fun p : E3 × ℝ => f p.1) (hf.comp continuous_fst) (fun _ => hC)
+  have h' := h.comp (continuous_id.prodMk (continuous_const (y:=(0:ℝ))))
+  exact h'
+
+theorem norm_Bq_sq_angular {f : E3 → C3} (hf : Continuous f) {C : ℝ}
+    (hC : Cota 4 C f) (hd : ∀ ξ, ip ξ (f ξ)=0) (ξ : E3) :
+    ‖Bq f ξ‖^2≤2*π^5*‖ξ‖*criticalConvolution f ξ := by
+  have h1 := pow_le_pow_left₀ (norm_nonneg _) (norm_Bq_le_angular hf hC hd ξ) 2
+  have h2 := angularConvolution_sq_le hf hC ξ
+  have h3 := mul_le_mul_of_nonneg_left h2 (show 0≤(2*π)^2 by positivity)
+  nlinarith [h1,h3]
+
+/-- Sharp angular critical nonlinear pairing on the real Fourier model.
+All integrals and convolution constants are fixed, with no Sobolev premise. -/
+theorem critical_nonlinear_pairing {f : E3 → C3} (hf : Continuous f)
+    {C₄ C₅ : ℝ} (h4 : Cota 4 C₄ f) (h5 : Cota 5 C₅ f)
+    (hd : ∀ ξ, ip ξ (f ξ)=0) :
+    (∫ ξ, ‖ξ‖*‖f ξ‖*‖Bq f ξ‖)^2≤
+      2*π^5*momentPower 3 f*(Q 1 f)^2 := by
+  have hF : Measurable (fun ξ => ‖ξ‖*‖f ξ‖*‖Bq f ξ‖) :=
+    ((continuous_norm.mul hf.norm).mul (continuous_Bq_slice hf h4).norm).measurable
+  have hB := (criticalConvolution_integrable hf h4).const_mul (2*π^5)
+  have h := integral_sq_le_product hF (momentPower_integrable hf 3 h5) hB
+    (fun _ => by positivity) (fun _ => by positivity)
+    (fun ξ => mul_nonneg (by positivity) (criticalConvolution_nonneg f ξ))
+    (fun ξ => by
+      have hh := mul_le_mul_of_nonneg_left (norm_Bq_sq_angular hf h4 hd ξ)
+        (show 0≤‖ξ‖^2*‖f ξ‖^2 by positivity)
+      nlinarith only [hh])
+  have hp := h.2
+  rw [integral_const_mul,criticalConvolution_total hf h4] at hp
+  unfold momentPower
+  nlinarith only [hp]
+
+#print axioms momentPower_integrable
+#print axioms criticalConvolution_total
+#print axioms sq_le_of_forall_nonneg
+#print axioms integral_sq_le_product
+#print axioms critical_interpolation
+#print axioms norm_Bq_sq_angular
+#print axioms critical_nonlinear_pairing
+
+
+noncomputable def weightedCriticalDensity (f : E3 → C3) (ξ : E3) : ℝ :=
+  ‖ξ‖*criticalEnergyDensity f ξ
+
+theorem weightedCriticalDensity_integrable {f : E3 → C3} (hf : Continuous f) {C : ℝ}
+    (hC : Cota 5 C f) : Integrable (weightedCriticalDensity f) := by
+  have h := momentPower_integrable hf 3 hC
+  apply h.congr
+  filter_upwards [] with ξ
+  unfold weightedCriticalDensity criticalEnergyDensity
+  ring
+
+theorem weightedCriticalDensity_total (f : E3 → C3) :
+    (∫ ξ,weightedCriticalDensity f ξ)=momentPower 3 f := by
+  apply integral_congr_ae
+  filter_upwards [] with ξ
+  unfold weightedCriticalDensity criticalEnergyDensity
+  ring
+
+theorem criticalDensity_bound {f : E3 → C3} {C : ℝ} (hC : Cota 4 C f) (ξ : E3) :
+    criticalEnergyDensity f ξ≤C^2 := by
+  have hh := bound_Q (k:=1) (by norm_num) hC ξ
+  have hi : ((1+‖ξ‖)^4)⁻¹≤1 := inv_le_one_of_one_le₀ (one_le_pow₀ (by linarith [norm_nonneg ξ]))
+  change criticalEnergyDensity f ξ≤_ at hh
+  exact hh.trans (by nlinarith [mul_le_mul_of_nonneg_left hi (sq_nonneg C)])
+
+theorem weightedCriticalConvolution_bound {f : E3 → C3} (hf : Continuous f)
+    {C₄ C₅ : ℝ} (h4 : Cota 4 C₄ f) (h5 : Cota 5 C₅ f) (ξ : E3) :
+    ‖ξ‖*criticalConvolution f ξ ≤
+      convolution (criticalEnergyDensity f) (weightedCriticalDensity f) (ContinuousLinearMap.mul ℝ ℝ) volume ξ+
+      convolution (weightedCriticalDensity f) (criticalEnergyDensity f) (ContinuousLinearMap.mul ℝ ℝ) volume ξ := by
+  let g := criticalEnergyDensity f
+  let w := weightedCriticalDensity f
+  have hg := criticalEnergyDensity_integrable hf h4
+  have hw := weightedCriticalDensity_integrable hf h5
+  have hgc : Continuous g := by unfold g criticalEnergyDensity; fun_prop
+  have hwc : Continuous w := by unfold w weightedCriticalDensity criticalEnergyDensity; fun_prop
+  have hg0 (x : E3) : 0≤g x := criticalEnergyDensity_nonneg f x
+  have hw0 (x : E3) : 0≤w x := mul_nonneg (norm_nonneg x) (hg0 x)
+  have hbc := criticalConvolution_slice_integrable hf h4 ξ
+  have hI₁ : Integrable (fun η => g η*w (ξ-η)) := by
+    apply ((hw.comp_sub_left ξ).const_mul (C₄^2)).mono'
+      (hgc.mul (hwc.comp (continuous_const.sub continuous_id))).aestronglyMeasurable
+    filter_upwards [] with η
+    change ‖g η*w (ξ-η)‖ ≤ C₄^2*w (ξ-η)
+    rw [Real.norm_of_nonneg (mul_nonneg (hg0 _) (hw0 _))]
+    exact mul_le_mul_of_nonneg_right (criticalDensity_bound h4 _) (hw0 _)
+  have hI₂ : Integrable (fun η => w η*g (ξ-η)) := by
+    apply (hw.const_mul (C₄^2)).mono'
+      (hwc.mul (hgc.comp (continuous_const.sub continuous_id))).aestronglyMeasurable
+    filter_upwards [] with η
+    change ‖w η*g (ξ-η)‖ ≤ C₄^2*w η
+    rw [Real.norm_of_nonneg (mul_nonneg (hw0 _) (hg0 _))]
+    simpa [mul_comm] using mul_le_mul_of_nonneg_left (criticalDensity_bound h4 (ξ-η)) (hw0 η)
+  unfold criticalConvolution
+  rw [←integral_const_mul,convolution_def,convolution_def]
+  simp only [ContinuousLinearMap.mul_apply']
+  rw [←integral_add hI₁ hI₂]
+  apply integral_mono (hbc.const_mul ‖ξ‖) (hI₁.add hI₂)
+  intro η
+  change ‖ξ‖*(g (ξ-η)*g η) ≤ g η*w (ξ-η)+w η*g (ξ-η)
+  have hn : ‖ξ‖≤‖ξ-η‖+‖η‖ := by
+    calc ‖ξ‖=‖(ξ-η)+η‖ := by rw [sub_add_cancel]
+         _ ≤ _ := norm_add_le _ _
+  calc
+    _ ≤ (‖ξ-η‖+‖η‖)*(g (ξ-η)*g η) := mul_le_mul_of_nonneg_right hn (mul_nonneg (hg0 _) (hg0 _))
+    _ = _ := by unfold w weightedCriticalDensity; change _ = g η*(‖ξ-η‖*g (ξ-η))+(‖η‖*g η)*g (ξ-η); ring
+
+theorem weightedCriticalConvolution_integrable {f : E3 → C3} (hf : Continuous f)
+    {C₄ C₅ : ℝ} (h4 : Cota 4 C₄ f) (h5 : Cota 5 C₅ f) :
+    Integrable (fun ξ => ‖ξ‖*criticalConvolution f ξ) := by
+  have hg := criticalEnergyDensity_integrable hf h4
+  have hw := weightedCriticalDensity_integrable hf h5
+  have h1 := hg.integrable_convolution (ContinuousLinearMap.mul ℝ ℝ) hw
+  have h2 := hw.integrable_convolution (ContinuousLinearMap.mul ℝ ℝ) hg
+  have hm := (criticalConvolution_integrable hf h4).aestronglyMeasurable
+  apply (h1.add h2).mono' (continuous_norm.aestronglyMeasurable.mul hm)
+  filter_upwards [] with ξ
+  change ‖‖ξ‖*criticalConvolution f ξ‖ ≤ convolution (criticalEnergyDensity f) (weightedCriticalDensity f) (ContinuousLinearMap.mul ℝ ℝ) volume ξ+convolution (weightedCriticalDensity f) (criticalEnergyDensity f) (ContinuousLinearMap.mul ℝ ℝ) volume ξ
+  rw [Real.norm_of_nonneg (mul_nonneg (norm_nonneg _) (criticalConvolution_nonneg _ _))]
+  exact weightedCriticalConvolution_bound hf h4 h5 ξ
+
+theorem weightedCriticalConvolution_total {f : E3 → C3} (hf : Continuous f)
+    {C₄ C₅ : ℝ} (h4 : Cota 4 C₄ f) (h5 : Cota 5 C₅ f) :
+    (∫ ξ,‖ξ‖*criticalConvolution f ξ)≤2*Q 1 f*momentPower 3 f := by
+  have hg := criticalEnergyDensity_integrable hf h4
+  have hw := weightedCriticalDensity_integrable hf h5
+  have h1 := hg.integrable_convolution (ContinuousLinearMap.mul ℝ ℝ) hw
+  have h2 := hw.integrable_convolution (ContinuousLinearMap.mul ℝ ℝ) hg
+  have h := integral_mono (weightedCriticalConvolution_integrable hf h4 h5) (h1.add h2)
+    (weightedCriticalConvolution_bound hf h4 h5)
+  change _ ≤ (∫ ξ, convolution (criticalEnergyDensity f) (weightedCriticalDensity f) (ContinuousLinearMap.mul ℝ ℝ) volume ξ+
+    convolution (weightedCriticalDensity f) (criticalEnergyDensity f) (ContinuousLinearMap.mul ℝ ℝ) volume ξ) at h
+  rw [integral_add h1 h2,integral_convolution _ hg hw,integral_convolution _ hw hg,
+    criticalDensity_total,weightedCriticalDensity_total] at h
+  simp only [ContinuousLinearMap.mul_apply'] at h
+  linarith
+
+theorem angular_enstrophy_pairing {f : E3 → C3} (hf : Continuous f)
+    {C₄ C₅ C₆ : ℝ} (h4 : Cota 4 C₄ f) (h5 : Cota 5 C₅ f) (h6 : Cota 6 C₆ f)
+    (hd : ∀ ξ, ip ξ (f ξ)=0) :
+    (∫ ξ, ‖ξ‖^2*‖f ξ‖*‖Bq f ξ‖)^2≤4*π^5*Q 2 f*Q 1 f*momentPower 3 f := by
+  have hF : Measurable (fun ξ => ‖ξ‖^2*‖f ξ‖*‖Bq f ξ‖) :=
+    (((continuous_norm.pow 2).mul hf.norm).mul (continuous_Bq_slice hf h4).norm).measurable
+  have hB := (weightedCriticalConvolution_integrable hf h4 h5).const_mul (2*π^5)
+  have h := integral_sq_le_product hF (momentPower_integrable hf 4 h6) hB
+    (fun _ => by positivity) (fun _ => by positivity)
+    (fun ξ => mul_nonneg (by positivity) (mul_nonneg (norm_nonneg _) (criticalConvolution_nonneg f ξ)))
+    (fun ξ => by
+      have hh := mul_le_mul_of_nonneg_left (norm_Bq_sq_angular hf h4 hd ξ)
+        (show 0≤‖ξ‖^4*‖f ξ‖^2 by positivity)
+      nlinarith only [hh])
+  have hp := h.2
+  rw [integral_const_mul] at hp
+  have ht := weightedCriticalConvolution_total hf h4 h5
+  have hmul := mul_le_mul_of_nonneg_left ht (show 0≤(∫ ξ,‖ξ‖^4*‖f ξ‖^2)* (2*π^5) by positivity)
+  have he : (∫ ξ,‖ξ‖^4*‖f ξ‖^2)=Q 2 f := by unfold Q; norm_num
+  rw [he] at hp hmul
+  nlinarith only [hp,hmul]
+
+#print axioms weightedCriticalDensity_integrable
+#print axioms weightedCriticalConvolution_total
+#print axioms angular_enstrophy_pairing
+
+
+/-- Fractional Fourier moments of an actual smooth solution, with integer
+powers of |ξ| (the H^{1/2} and H^{3/2} squared norms are powers 1 and 3). -/
+theorem hasDerivWithinAt_momentPower {c T : ℝ} {v : E3 × ℝ → C3}
+    (h : SolF c T v) (n : ℕ) {t : ℝ} (ht : t∈Icc 0 T) :
+    HasDerivWithinAt (fun s => momentPower n (fun ξ => v (ξ,s)))
+      (∫ ξ, ‖ξ‖^n*(2*inner ℝ (v (ξ,t)) (dv c v (ξ,t)))) (Icc 0 T) t := by
+  obtain ⟨Cv,hCv⟩ := h.pesos (n+4)
+  obtain ⟨Ci,hCi⟩ := h.pesos (n+2)
+  obtain ⟨Cd,hCd⟩ := (Suave.reg0 (h.suave_dv 0)).2 0
+  have hb := (integrable_inv_pow (le_refl 4)).const_mul (2*Cv*Cd)
+  show HasDerivWithinAt (fun s => ∫ ξ, ‖ξ‖^n*‖v (ξ,s)‖^2) _ _ _
+  refine hasDerivWithinAt_integral_gen (V:=ℝ) (F:=fun s ξ => ‖ξ‖^n*‖v (ξ,s)‖^2)
+    (F':=fun s ξ => ‖ξ‖^n*(2*inner ℝ (v (ξ,s)) (dv c v (ξ,s))))
+    (convex_Icc 0 T) ht (fun s hs => ?_) ?_ hb (fun ξ s hs => ?_) (fun ξ s hs => ?_)
+  · exact ((continuous_norm.pow _).mul ((h.cont_slice hs).norm.pow 2)).aestronglyMeasurable
+  · exact momentPower_integrable (h.cont_slice ht) n (hCi t ht)
+  · exact ((h.deq ξ s hs).norm_sq).const_mul _
+  · have hw : 1≤1+‖ξ‖ := by linarith [norm_nonneg ξ]
+    have e1 := (hCv s hs).le_inv ξ
+    have e2 := (hCd s hs).le ξ
+    have hCv0 := (hCv s hs).nonneg
+    have hi := abs_real_inner_le_norm (v (ξ,s)) (dv c v (ξ,s))
+    have hi' : ‖inner ℝ (v (ξ,s)) (dv c v (ξ,s))‖≤‖v (ξ,s)‖*‖dv c v (ξ,s)‖ := by rw [Real.norm_eq_abs]; exact hi
+    rw [norm_mul,norm_mul,Real.norm_of_nonneg (by positivity),Real.norm_eq_abs,
+      abs_of_pos (by norm_num : (0:ℝ)<2)]
+    have h3 : ‖ξ‖^n≤(1+‖ξ‖)^n := pow_le_pow_left₀ (norm_nonneg _) (by linarith) _
+    have h4 : (1+‖ξ‖)^n*((1+‖ξ‖)^(n+4))⁻¹=((1+‖ξ‖)^4)⁻¹ := by rw [pow_add]; field_simp
+    calc
+      _ ≤ (1+‖ξ‖)^n*(2*(‖v (ξ,s)‖*‖dv c v (ξ,s)‖)) := by gcongr
+      _ ≤ (1+‖ξ‖)^n*(2*(Cv*((1+‖ξ‖)^(n+4))⁻¹*Cd)) := by gcongr
+      _ = 2*Cv*Cd*((1+‖ξ‖)^n*((1+‖ξ‖)^(n+4))⁻¹) := by ring
+      _ = _ := by rw [h4]
+
+theorem integrable_inner_Bil_power {c T : ℝ} {v : E3 × ℝ → C3}
+    (h : SolF c T v) (n : ℕ) {t : ℝ} (ht : t∈Icc 0 T) :
+    Integrable (fun ξ => ‖ξ‖^n*(inner ℂ (v (ξ,t)) (Bil v v (ξ,t))).re) := by
+  obtain ⟨Cv,hCv⟩ := h.pesos (n+4)
+  obtain ⟨Cb,hCb⟩ := (Suave.reg0 (h.suave_Bil 0)).2 0
+  have hc1 := h.cont_slice ht
+  have hc2 : Continuous (fun ξ => Bil v v (ξ,t)) := (Suave.reg0 (h.suave_Bil 0)).1 t ht
+  have hm : Continuous (fun ξ => ‖ξ‖^n*(inner ℂ (v (ξ,t)) (Bil v v (ξ,t))).re) :=
+    (continuous_norm.pow _).mul (Complex.continuous_re.comp (hc1.inner hc2))
+  apply ((integrable_inv_pow (le_refl 4)).const_mul (Cv*Cb)).mono' hm.aestronglyMeasurable
+  filter_upwards [] with ξ
+  have h1 := (hCv t ht).le_inv ξ
+  have hCv0 := (hCv t ht).nonneg
+  have h2 := (hCb t ht).le ξ
+  have hi : |(inner ℂ (v (ξ,t)) (Bil v v (ξ,t))).re| ≤ ‖v (ξ,t)‖*‖Bil v v (ξ,t)‖ :=
+    (Complex.abs_re_le_norm _).trans (norm_inner_le_norm _ _)
+  rw [norm_mul,Real.norm_of_nonneg (by positivity),Real.norm_eq_abs]
+  have h3 : ‖ξ‖^n≤(1+‖ξ‖)^n := pow_le_pow_left₀ (norm_nonneg _) (by linarith [norm_nonneg ξ]) _
+  have h4 : (1+‖ξ‖)^n*((1+‖ξ‖)^(n+4))⁻¹=((1+‖ξ‖)^4)⁻¹ := by rw [pow_add]; field_simp
+  calc
+    _ ≤ (1+‖ξ‖)^n*(‖v (ξ,t)‖*‖Bil v v (ξ,t)‖) := by gcongr
+    _ ≤ (1+‖ξ‖)^n*(Cv*((1+‖ξ‖)^(n+4))⁻¹*Cb) := by gcongr
+    _ = Cv*Cb*((1+‖ξ‖)^n*((1+‖ξ‖)^(n+4))⁻¹) := by ring
+    _ = _ := by rw [h4]
+
+theorem momentPower_deriv_eq {c T : ℝ} {v : E3 × ℝ → C3}
+    (h : SolF c T v) (n : ℕ) {t : ℝ} (ht : t∈Icc 0 T) :
+    (∫ ξ, ‖ξ‖^n*(2*inner ℝ (v (ξ,t)) (dv c v (ξ,t)))) =
+      -(2*c)*momentPower (n+2) (fun ξ => v (ξ,t))+
+      2*∫ ξ, ‖ξ‖^n*(inner ℂ (v (ξ,t)) (Bil v v (ξ,t))).re := by
+  obtain ⟨C,hC⟩ := h.pesos (n+2+2)
+  have hQ := momentPower_integrable (h.cont_slice ht) (n+2) (hC t ht)
+  have hB := integrable_inner_Bil_power h n ht
+  have he : (fun ξ => ‖ξ‖^n*(2*inner ℝ (v (ξ,t)) (dv c v (ξ,t)))) =
+    fun ξ => -(2*c)*(‖ξ‖^(n+2)*‖v (ξ,t)‖^2)+2*(‖ξ‖^n*(inner ℂ (v (ξ,t)) (Bil v v (ξ,t))).re) := by
+    funext ξ
+    rw [inner_dv,pow_add]; ring
+  rw [he,integral_add (hQ.const_mul _) (hB.const_mul _),integral_const_mul,integral_const_mul]
+  rfl
+
+noncomputable def criticalK : ℝ := sqrt (2*π^5)
+
+theorem criticalK_pos : 0<criticalK := Real.sqrt_pos.2 (by positivity)
+theorem criticalK_sq : criticalK^2=2*π^5 := Real.sq_sqrt (by positivity)
+
+theorem critical_pairing_linear {f : E3 → C3} (hf : Continuous f)
+    {C₃ C₄ C₅ : ℝ} (h3 : Cota 3 C₃ f) (h4 : Cota 4 C₄ f) (h5 : Cota 5 C₅ f)
+    (hd : ∀ ξ, ip ξ (f ξ)=0) :
+    (∫ ξ,‖ξ‖*‖f ξ‖*‖Bq f ξ‖) ≤ criticalK*sqrt (momentPower 1 f)*momentPower 3 f := by
+  have h1 := critical_nonlinear_pairing hf h4 h5 hd
+  have h2 := critical_interpolation hf h3 h5
+  have h3' := mul_le_mul_of_nonneg_left h2 (show 0≤2*π^5*momentPower 3 f by exact mul_nonneg (by positivity) (momentPower_nonneg _ _))
+  have hsq : (∫ ξ,‖ξ‖*‖f ξ‖*‖Bq f ξ‖)^2 ≤
+    (criticalK*sqrt (momentPower 1 f)*momentPower 3 f)^2 := by
+    rw [mul_pow,mul_pow,criticalK_sq,Real.sq_sqrt (momentPower_nonneg _ _)]
+    nlinarith only [h1,h3']
+  have hn : 0≤criticalK*sqrt (momentPower 1 f)*momentPower 3 f := mul_nonneg (mul_nonneg criticalK_pos.le (Real.sqrt_nonneg _)) (momentPower_nonneg _ _)
+  exact le_of_pow_le_pow_left₀ (by decide : (2:ℕ)≠0) hn hsq
+
+theorem critical_real_derivative_bound {c T : ℝ} {v : E3 × ℝ → C3}
+    (h : SolF c T v) {t : ℝ} (ht : t∈Icc 0 T) :
+    (∫ ξ,‖ξ‖^1*(2*inner ℝ (v (ξ,t)) (dv c v (ξ,t)))) ≤
+      -2*(c-criticalK*sqrt (momentPower 1 (fun ξ => v (ξ,t))))*momentPower 3 (fun ξ => v (ξ,t)) := by
+  let f := fun ξ => v (ξ,t)
+  obtain ⟨C3,h3⟩ := h.pesos 3
+  obtain ⟨C4,h4⟩ := h.pesos 4
+  obtain ⟨C5,h5⟩ := h.pesos 5
+  have hp := critical_pairing_linear (h.cont_slice ht) (h3 t ht) (h4 t ht) (h5 t ht) (fun ξ => h.div (ξ,t))
+  have hFi := (integral_sq_le_product
+    (show Measurable (fun ξ => ‖ξ‖*‖f ξ‖*‖Bq f ξ‖) from
+        ((continuous_norm.mul (h.cont_slice ht).norm).mul (continuous_Bq_slice (h.cont_slice ht) (h4 t ht)).norm).measurable)
+    (momentPower_integrable (h.cont_slice ht) 3 (h5 t ht))
+    ((criticalConvolution_integrable (h.cont_slice ht) (h4 t ht)).const_mul (2*π^5))
+    (fun _ => by positivity) (fun _ => by positivity)
+    (fun ξ => mul_nonneg (by positivity) (criticalConvolution_nonneg f ξ))
+    (fun ξ => by
+      have hh := mul_le_mul_of_nonneg_left (norm_Bq_sq_angular (h.cont_slice ht) (h4 t ht) (fun ξ => h.div (ξ,t)) ξ)
+        (show 0≤‖ξ‖^2*‖f ξ‖^2 by positivity)
+      nlinarith only [hh])).1
+  have hN := integral_mono (integrable_inner_Bil_power h 1 ht) hFi (fun ξ => by
+    have hi : (inner ℂ (v (ξ,t)) (Bil v v (ξ,t))).re≤‖v (ξ,t)‖*‖Bil v v (ξ,t)‖ :=
+      (le_abs_self _).trans ((Complex.abs_re_le_norm _).trans (norm_inner_le_norm _ _))
+    rw [Bil_eq_Bq] at hi
+    simp only [pow_one,Bil_eq_Bq]
+    change ‖ξ‖*(inner ℂ (f ξ) (Bq f ξ)).re ≤ ‖ξ‖*‖f ξ‖*‖Bq f ξ‖
+    calc
+      _ ≤ ‖ξ‖*(‖f ξ‖*‖Bq f ξ‖) := mul_le_mul_of_nonneg_left hi (norm_nonneg ξ)
+      _ = _ := by ring)
+  rw [momentPower_deriv_eq h 1 ht]
+  change - (2*c)*momentPower 3 f+2*(∫ ξ,‖ξ‖^1*(inner ℂ (v (ξ,t)) (Bil v v (ξ,t))).re) ≤ _
+  change (∫ ξ,‖ξ‖^1*(inner ℂ (v (ξ,t)) (Bil v v (ξ,t))).re) ≤ _ at hN
+  linarith [hN.trans hp]
+
+#print axioms hasDerivWithinAt_momentPower
+#print axioms momentPower_deriv_eq
+#print axioms criticalK_sq
+#print axioms critical_pairing_linear
+#print axioms critical_real_derivative_bound
+
+
+theorem angular_enstrophy_derivative_bound {c T : ℝ} {v : E3 × ℝ → C3}
+    (h : SolF c T v) {t : ℝ} (ht : t∈Icc 0 T) :
+    (∫ ξ,‖ξ‖^(2*1)*(2*inner ℝ (v (ξ,t)) (dv c v (ξ,t)))) ≤
+      -c*Q 2 (fun ξ => v (ξ,t))+
+        (4*π^5/c)*Q 1 (fun ξ => v (ξ,t))*momentPower 3 (fun ξ => v (ξ,t)) := by
+  let f := fun ξ => v (ξ,t)
+  obtain ⟨C4,h4⟩ := h.pesos 4
+  obtain ⟨C5,h5⟩ := h.pesos 5
+  obtain ⟨C6,h6⟩ := h.pesos 6
+  have hp := angular_enstrophy_pairing (h.cont_slice ht) (h4 t ht) (h5 t ht) (h6 t ht) (fun ξ => h.div (ξ,t))
+  let J := ∫ ξ,‖ξ‖^2*‖f ξ‖*‖Bq f ξ‖
+  have hJ : 0≤J := integral_nonneg fun _ => by positivity
+  have hp' : J^2 ≤ Q 2 f*(4*π^5*Q 1 f*momentPower 3 f) := by change J^2≤_ at hp; nlinarith only [hp]
+  have hB : 0≤4*π^5*Q 1 f*momentPower 3 f := by
+    exact mul_nonneg (mul_nonneg (by positivity) (Q_nonneg _ _)) (momentPower_nonneg _ _)
+  have hYoung := le_amgm_of_sq_le hJ (Q_nonneg 2 f) hB h.hc hp'
+  have hN := integral_mono (integrable_inner_Bil h 1 ht) (integrable_norm_Bil h 1 ht) (fun ξ => by
+    have hi : (inner ℂ (v (ξ,t)) (Bil v v (ξ,t))).re≤‖v (ξ,t)‖*‖Bil v v (ξ,t)‖ :=
+      (le_abs_self _).trans ((Complex.abs_re_le_norm _).trans (norm_inner_le_norm _ _))
+    exact mul_le_mul_of_nonneg_left hi (by positivity))
+  rw [deriv_Q_eq h 1 ht]
+  have he : (∫ ξ, ‖ξ‖^(2*1)*(‖v (ξ,t)‖*‖Bil v v (ξ,t)‖))=J := by
+    unfold J f
+    apply integral_congr_ae
+    filter_upwards [] with ξ
+    rw [Bil_eq_Bq]
+    norm_num
+    ring
+  rw [he] at hN
+  change -(2*c)*Q 2 f+2*(∫ ξ,‖ξ‖^(2*1)*(inner ℂ (v (ξ,t)) (Bil v v (ξ,t))).re) ≤ _
+  have he' : (4*π^5*Q 1 f*momentPower 3 f)/c=(4*π^5/c)*Q 1 f*momentPower 3 f := by ring
+  rw [he'] at hYoung
+  linarith
+
+theorem momentPower3_pos_of_one_pos {f : E3 → C3} (hf : Continuous f)
+    {C5 : ℝ} (h5 : Cota 5 C5 f) (hX : 0<momentPower 1 f) : 0<momentPower 3 f := by
+  by_contra! hz
+  have hzero : momentPower 3 f=0 := le_antisymm hz (momentPower_nonneg _ _)
+  have hae := (integral_eq_zero_iff_of_nonneg_ae (Eventually.of_forall (fun ξ : E3 => show 0≤‖ξ‖^3*‖f ξ‖^2 by positivity))
+    (momentPower_integrable hf 3 h5)).mp hzero
+  have hae' : (fun ξ : E3 => ‖ξ‖*‖f ξ‖^2) =ᵐ[volume] 0 := by
+    filter_upwards [hae] with ξ hξ
+    change ‖ξ‖^3*‖f ξ‖^2=0 at hξ
+    change ‖ξ‖*‖f ξ‖^2=0
+    rcases mul_eq_zero.mp hξ with h | h
+    · have h0 : ‖ξ‖=0 := by by_contra hh; exact pow_ne_zero 3 hh h
+      rw [h0,zero_mul]
+    · rw [h,mul_zero]
+  have hx : momentPower 1 f=0 := by
+    unfold momentPower; simp only [pow_one]
+    rw [integral_congr_ae hae']; simp
+  linarith
+
+theorem critical_fourier_barrier {c T M : ℝ} {v : E3 × ℝ → C3}
+    (h : SolF c T v) (hM : 0<M) (hsmall : criticalK*sqrt M<c)
+    (hX : momentPower 1 (fun ξ => v (ξ,0))≤M) :
+    ∀ t∈Icc 0 T, momentPower 1 (fun ξ => v (ξ,t))≤M := by
+  let y := fun t => momentPower 1 (fun ξ => v (ξ,t))
+  let y' := fun t => ∫ ξ,‖ξ‖^1*(2*inner ℝ (v (ξ,t)) (dv c v (ξ,t)))
+  have hc : ContinuousOn y (Icc 0 T) := fun t ht => (hasDerivWithinAt_momentPower h 1 ht).continuousWithinAt
+  have hd : ∀ t ∈ Ico 0 T, HasDerivWithinAt y (y' t) (Ici t) t := by
+    intro t ht
+    have hlocal : Icc (0:ℝ) T ∈ 𝓝[Ici t] t := by
+      refine mem_nhdsWithin.mpr ⟨Iio T,isOpen_Iio,ht.2,?_⟩
+      intro s hs
+      exact ⟨ht.1.trans hs.2,hs.1.le⟩
+    exact (hasDerivWithinAt_momentPower h 1 (Ico_subset_Icc_self ht)).mono_of_mem_nhdsWithin hlocal
+  have hb : ∀ t∈Ico 0 T, y t=M → y' t<0 := by
+    intro t ht he
+    have ht' := Ico_subset_Icc_self ht
+    have hu := critical_real_derivative_bound h ht'
+    change y' t≤-2*(c-criticalK*sqrt (y t))*momentPower 3 (fun ξ => v (ξ,t)) at hu
+    rw [he] at hu
+    obtain ⟨C5,h5⟩ := h.pesos 5
+    have hy := momentPower3_pos_of_one_pos (h.cont_slice ht') (h5 t ht') (show 0<y t by rwa [he])
+    exact hu.trans_lt (by nlinarith [mul_pos (sub_pos.mpr hsmall) hy])
+  exact fun t ht => image_le_of_deriv_right_lt_deriv_boundary hc hd hX
+    (B:=fun _ => M) (B':=fun _ => 0) (fun t => hasDerivAt_const t M)
+    (fun t ht he => hb t ht he) ht
+
+noncomputable def criticalMargin (c M : ℝ) : ℝ := c-criticalK*sqrt M
+noncomputable def criticalExponent (c M : ℝ) : ℝ := (4*π^5/c)/(2*criticalMargin c M)
+
+/-- Exponential Lyapunov combination: E exp(aX) is decreasing. The
+cross term cancels the same Y in the critical and enstrophy inequalities;
+no additional time integral or Gronwall hypothesis is introduced. -/
+theorem critical_fourier_enstrophy {c T M : ℝ} {v : E3 × ℝ → C3}
+    (h : SolF c T v) (hM : 0<M) (hsmall : criticalK*sqrt M<c)
+    (hX : momentPower 1 (fun ξ => v (ξ,0))≤M) :
+    ∀ t∈Icc 0 T, Q 1 (fun ξ => v (ξ,t))≤
+      Q 1 (fun ξ => v (ξ,0))*exp (criticalExponent c M*momentPower 1 (fun ξ => v (ξ,0))) := by
+  let X := fun t => momentPower 1 (fun ξ => v (ξ,t))
+  let Y := fun t => momentPower 3 (fun ξ => v (ξ,t))
+  let E := fun t => Q 1 (fun ξ => v (ξ,t))
+  let Z := fun t => Q 2 (fun ξ => v (ξ,t))
+  let X' := fun t => ∫ ξ,‖ξ‖^1*(2*inner ℝ (v (ξ,t)) (dv c v (ξ,t)))
+  let E' := fun t => ∫ ξ,‖ξ‖^(2*1)*(2*inner ℝ (v (ξ,t)) (dv c v (ξ,t)))
+  let δ := criticalMargin c M
+  let a := criticalExponent c M
+  have hδ : 0<δ := sub_pos.mpr hsmall
+  have ha : 0<a := by dsimp [a,criticalExponent]; positivity [h.hc,hδ]
+  have hae : a*(2*δ)=4*π^5/c := by
+    dsimp [a,criticalExponent]; change (4*π^5/c/(2*δ))*(2*δ)=_
+    field_simp [hδ.ne']
+  have hbar := critical_fourier_barrier h hM hsmall hX
+  let L := fun t => E t*exp (a*X t)
+  let L' := fun t => (E' t+a*E t*X' t)*exp (a*X t)
+  have hd : ∀ t∈Icc 0 T, HasDerivWithinAt L (L' t) (Icc 0 T) t := by
+    intro t ht
+    have hx := (hasDerivWithinAt_momentPower h 1 ht).const_mul a
+    have hh := (hasDerivWithinAt_Q h 1 ht).mul hx.exp
+    apply hh.congr_deriv
+    unfold L' E' E X' X
+    ring
+  have hn : ∀ t∈Icc 0 T, L' t≤0 := by
+    intro t ht
+    have hY : 0≤Y t := momentPower_nonneg _ _
+    have hE : 0≤E t := Q_nonneg _ _
+    have hZ : 0≤Z t := Q_nonneg _ _
+    have hsqrt := Real.sqrt_le_sqrt (hbar t ht)
+    have hK := mul_le_mul_of_nonneg_left hsqrt criticalK_pos.le
+    have hdx := critical_real_derivative_bound h ht
+    change X' t≤-2*(c-criticalK*sqrt (X t))*Y t at hdx
+    have hx' : X' t≤-2*δ*Y t := by
+      have hh := mul_le_mul_of_nonneg_right hK hY
+      dsimp [δ,criticalMargin]
+      linarith
+    have hde := angular_enstrophy_derivative_bound h ht
+    change E' t≤-c*Z t+(4*π^5/c)*E t*Y t at hde
+    have hprod := mul_le_mul_of_nonneg_left hx' (show 0≤a*E t by positivity)
+    have hcancel : a*E t*(-2*δ*Y t) = -(4*π^5/c)*E t*Y t := by
+      calc _ = -(a*(2*δ))*E t*Y t := by ring
+           _ = _ := by rw [hae]
+    rw [hcancel] at hprod
+    have hsum : E' t+a*E t*X' t≤0 := by
+      have hcz : 0≤c*Z t := mul_nonneg h.hc.le hZ
+      linarith
+    exact mul_nonpos_of_nonpos_of_nonneg hsum (Real.exp_pos _).le
+  have hanti := antitoneOn_of_deriv hd hn
+  intro t ht
+  have hL := hanti ⟨le_rfl,ht.1.trans ht.2⟩ ht ht.1
+  have hEt : 0≤E t := Q_nonneg _ _
+  have hXt : 0≤X t := momentPower_nonneg _ _
+  have hExp : 1≤exp (a*X t) := Real.one_le_exp_iff.mpr (mul_nonneg ha.le hXt)
+  have hle : E t≤L t := by
+    unfold L
+    simpa using mul_le_mul_of_nonneg_left hExp hEt
+  exact hle.trans hL
+
+#print axioms angular_enstrophy_derivative_bound
+#print axioms momentPower3_pos_of_one_pos
+#print axioms critical_fourier_barrier
+#print axioms critical_fourier_enstrophy
+
+
+/-- Exact critical datum class, a strict intrinsic numerical inequality. -/
+def AngularCriticalSmallData (ν : ℝ) (S : SchwartzMap E3 E3) : Prop :=
+  momentPower 1 (v0S S)<8*ν^2/π
+
+theorem critical_margin_exists (ν : ℝ) (hν : 0<ν) (S : SchwartzMap E3 E3)
+    (hs : AngularCriticalSmallData ν S) :
+    ∃ M : ℝ, 0<M ∧ momentPower 1 (v0S S)≤M ∧ criticalK*sqrt M<4*π^2*ν := by
+  let X := momentPower 1 (v0S S)
+  let cap := 8*ν^2/π
+  let M := (X+cap)/2
+  have hX : 0≤X := momentPower_nonneg _ _
+  have hcap : 0<cap := by dsimp [cap]; positivity
+  have hlt : X<cap := hs
+  have hM : 0<M := by dsimp [M]; positivity
+  have hMle : X≤M := by dsimp [M]; linarith
+  have hMlt : M<cap := by dsimp [M]; linarith
+  refine ⟨M,hM,hMle,?_⟩
+  apply (sq_lt_sq₀ (show 0≤criticalK*sqrt M by exact mul_nonneg criticalK_pos.le (Real.sqrt_nonneg _))
+    (by positivity : 0≤4*π^2*ν)).mp
+  rw [mul_pow,criticalK_sq,Real.sq_sqrt hM.le]
+  have hmul := mul_lt_mul_of_pos_left hMlt (show 0<2*π^5 by positivity)
+  have he : (2*π^5)*cap=(4*π^2*ν)^2 := by
+    unfold cap
+    field_simp [Real.pi_ne_zero]
+    ring
+  rwa [he] at hmul
+
+theorem O3_angular_critical_small (ν : ℝ) (hν : 0<ν) (S : SchwartzMap E3 E3)
+    (hdiv : ∀ x, ATK.LigacaoNS.div S x=0) (small : AngularCriticalSmallData ν S)
+    {T : ℝ} (hT : modeloNS.SmoothOn (ν,(S : E3 → E3)) T) :
+    ∃ B, ∀ t∈Ico 0 T, modeloNS.enstrophy (ν,(S : E3 → E3)) t≤B := by
+  obtain ⟨M,hM,hX,hsmall⟩ := critical_margin_exists ν hν S small
+  obtain ⟨U,P,hU⟩ := hT
+  let c := 4*π^2*ν
+  refine ⟨4*π^2*(Q 1 (v0S S)*exp (criticalExponent c M*momentPower 1 (v0S S))),fun t ht => ?_⟩
+  obtain ⟨T',ht',v,hv,hd,hh⟩ := ATK.NSClassicalConsumers.fourier_ext_before hν S hdiv hU ht
+  have hpos := ht.1.trans_lt ht'
+  have hF := solF_of_sol hν hpos hv hd hh
+  have hlocal := solucaoLocal_de_sol hν hpos hv hd hh
+  obtain ⟨R,hR⟩ := hv.cota
+  have hinit : (fun ξ => v (ξ,0)) = (v0S S : E3 → C3) := funext fun ξ => sol_zero hpos.le hv ξ
+  have hB : ∀ x, ∀ s∈Icc 0 t, ‖Ufis v (x,s)‖≤R*Kp 4 :=
+    fun x s _ => norm_Ufis_le hv hF hR x s
+  rw [ATK.NSTerminalLocalDischarge.model_enstrophy_eq hν hlocal ⟨ht.1,ht'⟩ hB,
+    enstrofia_eq_Q hF ⟨ht.1,ht'.le⟩]
+  have hb := critical_fourier_enstrophy hF hM hsmall (by rwa [hinit]) t ⟨ht.1,ht'.le⟩
+  rw [hinit] at hb
+  exact mul_le_mul_of_nonneg_left hb (by positivity)
+
+theorem global_angular_critical_small (ν : ℝ) (hν : 0<ν) (S : SchwartzMap E3 E3)
+    (hdiv : ∀ x, ATK.LigacaoNS.div S x=0) (small : AngularCriticalSmallData ν S) :
+    modeloNS.GlobalSmooth (ν,(S : E3 → E3)) := by
+  by_contra hn
+  obtain ⟨T,hT,hs,hblow⟩ := (EnstrophyBlowupCriterion_iff_classical modeloNS).mp ATK.NSCriterio.criterio (ν,(S : E3 → E3))
+    ⟨hν,⟨S,rfl⟩,hdiv⟩ hn
+  obtain ⟨B,hB⟩ := O3_angular_critical_small ν hν S hdiv small hs
+  obtain ⟨t,ht,hlt⟩ := hblow B
+  exact (not_lt_of_ge (hB t ht)) hlt
+
+theorem gaussianSwirl_global_critical :
+    modeloNS.GlobalSmooth ((43/20:ℝ),(gaussianSwirl (27/10):E3 → E3)) := by
+  apply global_angular_critical_small (43/20) (by norm_num) (gaussianSwirl (27/10)) (gaussianSwirl_div_free _)
+  unfold AngularCriticalSmallData momentPower
+  simp only [pow_one]
+  exact gaussianSwirl_angular_threshold
+
+/-- The new class supplies the actual window required by the original
+producer, rather than merely a global flag or a weakened endpoint. -/
+theorem angular_critical_produces_window (ν : ℝ) (hν : 0<ν) (S : SchwartzMap E3 E3)
+    (hdiv : ∀ x, ATK.LigacaoNS.div S x=0) (small : AngularCriticalSmallData ν S) :
+    ∃ T : ℝ, 0<T ∧ ∃ v : E3 × ℝ → C3,
+      Sol (dadoNS ν hν S) T v ∧ (∀ p : E3 × ℝ, ip p.1 (v p)=0) ∧
+      (∀ ξ t, v (-ξ,t)=cj (v (ξ,t))) ∧
+      ∃ s t : ℝ, 0≤s ∧ s≤t ∧ t<T ∧
+        (Q 0 (fun ξ => v (ξ,s)))^2 <
+          (Q 0 (fun ξ => v (ξ,t)))^2+4*(4*π^2*ν)*(κ (4*π^2*ν))^2*(t-s) := by
+  obtain ⟨Tref,hreach,⟨Ur,Pr,hUr⟩⟩ := reach_of_local_bounds ν hν S hdiv
+    (fun T _ hT => O3_angular_critical_small ν hν S hdiv small hT)
+  let c := 4*π^2*ν
+  have hc : 0<c := by positivity
+  let τ := safeTime c (Q 0 (v0S S))
+  have hτ : 0≤τ := safeTime_nonneg hc
+  obtain ⟨T,hτT,v,hv,hd,hh⟩ :=
+    ATK.NSClassicalConsumers.fourier_ext_before hν S hdiv hUr ⟨hτ,hreach⟩
+  let t := (τ+T)/2
+  have ht : t<T := by dsimp [t]; linarith
+  have hτt : τ<t := by dsimp [t]; linarith
+  refine ⟨T,hτ.trans_lt hτT,v,hv,hd,hh,0,t,le_rfl,hτ.trans hτt.le,ht,?_⟩
+  have hinit : (fun ξ => v (ξ,0))=(v0S S:E3 → C3) :=
+    funext fun ξ => sol_zero (hτ.trans hτT.le) hv ξ
+  rw [hinit,sub_zero]
+  change Q 0 (v0S S)^2 < (Q 0 (fun ξ => v (ξ,t)))^2+4*c*(κ c)^2*t
+  have he : 4*c*(κ c)^2*τ = Q 0 (v0S S)^2 := by
+    dsimp [τ,safeTime]
+    field_simp [hc.ne',(κ_pos hc).ne']
+  have hlt := mul_lt_mul_of_pos_left hτt (show 0<4*c*(κ c)^2 by positivity [κ_pos hc])
+  linarith [sq_nonneg (Q 0 (fun ξ => v (ξ,t)))]
+
+/-- Remove the certified critical class in-place from the residual
+energy-window producer. The original exact consumer remains unchanged. -/
+def HighDataBeyondAngularCritical : Prop :=
+  ∀ (ν : ℝ) (hν : 0<ν) (S : SchwartzMap E3 E3), (∀ x, ATK.LigacaoNS.div S x=0) →
+    (S : E3 → E3) ≠ (fun _ => 0) →
+    ¬ ATK.NSScaledSmallDataO3.ScaledSmallData ν S →
+    T₀ (dadoNS ν hν S).c (dadoNS ν hν S).M₀ < safeTime (4*π^2*ν) (Q 0 (v0S S)) →
+    ¬ PicardIntegratedCertificate ν hν S →
+    ¬ AngularCriticalSmallData ν S →
+    ∃ T : ℝ, 0<T ∧ ∃ v : E3 × ℝ → C3,
+      Sol (dadoNS ν hν S) T v ∧ (∀ p : E3 × ℝ, ip p.1 (v p)=0) ∧
+      (∀ ξ t, v (-ξ,t)=cj (v (ξ,t))) ∧
+      ∃ s t : ℝ, 0≤s ∧ s≤t ∧ t<T ∧
+        (Q 0 (fun ξ => v (ξ,s)))^2 <
+          (Q 0 (fun ξ => v (ξ,t)))^2+4*(4*π^2*ν)*(κ (4*π^2*ν))^2*(t-s)
+
+theorem no_integrated_iff_beyond_angular : HighDataNoIntegratedFloor ↔ HighDataBeyondAngularCritical := by
+  constructor
+  · intro h ν hν S hdiv hz hs ht hi _
+    exact h ν hν S hdiv hz hs ht hi
+  · intro h ν hν S hdiv hz hs ht hi
+    by_cases hc : AngularCriticalSmallData ν S
+    · exact angular_critical_produces_window ν hν S hdiv hc
+    · exact h ν hν S hdiv hz hs ht hi hc
+
+theorem O3_iff_beyond_angular_critical :
+    EnstrophyAPrioriBound modeloNS ↔ HighDataBeyondAngularCritical :=
+  O3_iff_no_integrated_floor.trans no_integrated_iff_beyond_angular
+
+/-- Strict extension of the existing cover, by an actual smooth nonzero
+datum which defeats all previous tests but is certified globally smooth. -/
+theorem angular_critical_strict_extension :
+    ∃ (ν : ℝ) (hν : 0<ν) (S : SchwartzMap E3 E3),
+      (∀ x, ATK.LigacaoNS.div S x=0) ∧ (S:E3 → E3) ≠ (fun _ => 0) ∧
+      ¬ ATK.NSScaledSmallDataO3.ScaledSmallData ν S ∧
+      T₀ (dadoNS ν hν S).c (dadoNS ν hν S).M₀ < safeTime (4*π^2*ν) (Q 0 (v0S S)) ∧
+      ¬ PicardIntegratedCertificate ν hν S ∧ AngularCriticalSmallData ν S ∧
+      modeloNS.GlobalSmooth (ν,(S:E3 → E3)) := by
+  have hν : 0<(43/20:ℝ) := by norm_num
+  have h := gaussianSwirl_excludes_current_cover hν
+  refine ⟨43/20,hν,gaussianSwirl (27/10),gaussianSwirl_div_free _,gaussianSwirl_nonzero (by norm_num),
+    h.1,h.2.1,h.2.2,?_,gaussianSwirl_global_critical⟩
+  unfold AngularCriticalSmallData momentPower
+  simp only [pow_one]
+  exact gaussianSwirl_angular_threshold
+
+#print axioms angular_critical_produces_window
+#print axioms no_integrated_iff_beyond_angular
+#print axioms O3_iff_beyond_angular_critical
+#print axioms angular_critical_strict_extension
+#print axioms critical_margin_exists
+#print axioms O3_angular_critical_small
+#print axioms global_angular_critical_small
+#print axioms gaussianSwirl_global_critical
+
+
+#print axioms radial_primitive_zero
+#print axioms radialFrac_tendsto_zero
+#print axioms radialFrac2_tendsto_zero
+#print axioms radialPrimitive_tendsto
+#print axioms radialRational3D_one_integrable
+#print axioms radialRational3D_scale
+#print axioms basis_e2_norm
+#print axioms basis_e2_transverse_sq
+#print axioms rationalCoordWeight_integrable
+#print axioms rationalCoordWeight_sum
+#print axioms basis_transverse_radial_integral
+#print axioms transverse_radial_integrable
+#print axioms feynmanAngular_measurable
+#print axioms feynmanAngular_nonneg
+#print axioms feynmanAngular_shift
+#print axioms feynmanAngular_slice_integrable
+#print axioms angularRiesz_ae_feynman
+#print axioms criticalEnergyDensity_nonneg
+#print axioms criticalEnergyDensity_integrable
+#print axioms criticalConvolution_nonneg
+#print axioms momentPower_nonneg
+#print axioms momentPower_even
+#print axioms criticalDensity_total
+#print axioms criticalConvolution_eq_convolution
+#print axioms criticalConvolution_integrable
+#print axioms le_amgm_of_sq_le
+#print axioms continuous_Bq_slice
+#print axioms weightedCriticalDensity_total
+#print axioms criticalDensity_bound
+#print axioms weightedCriticalConvolution_bound
+#print axioms weightedCriticalConvolution_integrable
+#print axioms integrable_inner_Bil_power
+#print axioms criticalK_pos
+#print axioms angularTransverse
+#print axioms angularConvolution
+#print axioms radialRational1
+#print axioms radialPrimitive
+#print axioms radialRational3D
+#print axioms rationalCoordWeight
+#print axioms angularBeta
+#print axioms angularRiesz
+#print axioms feynmanAngular
+#print axioms angularKernel
+#print axioms criticalEnergyDensity
+#print axioms criticalConvolution
+#print axioms momentPower
+#print axioms weightedCriticalDensity
+#print axioms criticalK
+#print axioms criticalMargin
+#print axioms criticalExponent
+#print axioms AngularCriticalSmallData
+#print axioms HighDataBeyondAngularCritical
 
 end ATK.NSSpectralEnergyWindow
