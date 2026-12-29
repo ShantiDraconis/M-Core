@@ -1,4 +1,5 @@
 import ATK.ResiduosExatos
+import Mathlib.SetTheory.Cardinal.ENat
 
 /-!
 # Espaços de obstrução: enunciado ⟺ obstrução vazia (prova) e elemento da obstrução ⟹ refutação
@@ -218,16 +219,17 @@ namespace ATK.Obstrucoes
 universe u v
 
 /-- Exact extended cardinality of a genuine witness type. -/
-noncomputable def witnessCount (A : Type u) : ℕ∞ := ENat.card A
+noncomputable def witnessCount (A : Type u) : ℕ∞ := Cardinal.toENat (Cardinal.mk A)
 
 theorem witnessCount_zero (A : Type u) :
     witnessCount A = 0 ↔ IsEmpty A := by
   unfold witnessCount
-  exact ENat.card_eq_zero_iff
+  rw [Cardinal.toENat_eq_zero]
+  exact Cardinal.mk_eq_zero_iff
 
 theorem witnessCount_bounds (A : Type u) :
     0 ≤ witnessCount A ∧ witnessCount A ≤ ⊤ :=
-  ⟨zero_le _, le_top⟩
+  ⟨bot_le, le_top⟩
 
 def BealWitness := { t : ℕ × ℕ × ℕ × ℕ × ℕ × ℕ //
   ObstrucaoBeal t.1 t.2.1 t.2.2.1 t.2.2.2.1 t.2.2.2.2.1 t.2.2.2.2.2 }
@@ -274,3 +276,27 @@ theorem hodgeResidualCount_zero (M : HodgeModel.{u,v}) :
     exact ((witnessCount_zero _).mp (h X hX p)).false ⟨a,ha,hn⟩
 end ATK.Obstrucoes
 #print axioms ATK.Obstrucoes.hodgeResidualCount_zero
+
+
+namespace ATK.Obstrucoes
+universe u
+
+/-- Preserve the full cardinal before projecting to extended naturals. -/
+noncomputable def fullWitnessCard (A : Type u) : Cardinal.{u} := Cardinal.mk A
+
+theorem witnessCount_projection (A : Type u) :
+    witnessCount A = Cardinal.toENat (fullWitnessCard A) := rfl
+
+theorem witnessCount_finite_exact (A : Type u) (n : ℕ) :
+    witnessCount A = (n : ℕ∞) ↔ fullWitnessCard A = (n : Cardinal) := by
+  unfold witnessCount fullWitnessCard
+  exact Cardinal.toENat_eq_natCast
+
+theorem witnessCount_infinite_exact (A : Type u) :
+    witnessCount A = ⊤ ↔ Cardinal.aleph0 ≤ fullWitnessCard A := by
+  unfold witnessCount fullWitnessCard
+  exact Cardinal.toENat_eq_top
+
+end ATK.Obstrucoes
+#print axioms ATK.Obstrucoes.witnessCount_finite_exact
+#print axioms ATK.Obstrucoes.witnessCount_infinite_exact
