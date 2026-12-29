@@ -1,4 +1,5 @@
 import ATK.ResiduosExatos
+import Mathlib.SetTheory.Cardinal.ENat
 
 /-!
 # Espaços de obstrução: enunciado ⟺ obstrução vazia (prova) e elemento da obstrução ⟹ refutação
@@ -218,16 +219,17 @@ namespace ATK.Obstrucoes
 universe u v
 
 /-- Exact extended cardinality of a genuine witness type. -/
-noncomputable def witnessCount (A : Type u) : ℕ∞ := ENat.card A
+noncomputable def witnessCount (A : Type u) : ℕ∞ := Cardinal.toENat (Cardinal.mk A)
 
 theorem witnessCount_zero (A : Type u) :
     witnessCount A = 0 ↔ IsEmpty A := by
   unfold witnessCount
-  exact ENat.card_eq_zero_iff
+  rw [Cardinal.toENat_eq_zero]
+  exact Cardinal.mk_eq_zero_iff
 
 theorem witnessCount_bounds (A : Type u) :
     0 ≤ witnessCount A ∧ witnessCount A ≤ ⊤ :=
-  ⟨zero_le _, le_top⟩
+  ⟨bot_le, le_top⟩
 
 def BealWitness := { t : ℕ × ℕ × ℕ × ℕ × ℕ × ℕ //
   ObstrucaoBeal t.1 t.2.1 t.2.2.1 t.2.2.2.1 t.2.2.2.2.1 t.2.2.2.2.2 }
