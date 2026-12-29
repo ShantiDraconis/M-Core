@@ -11,7 +11,7 @@ theorem continuation_of_rank (hRank : BSDRank modeloCompleto)
     (E : WeierstrassCurve ℚ) (hE : E.IsElliptic) : ∃ F, Continuacao E F := by
   classical
   by_contra hex
-  have h := hRank ⟨E, hE⟩
+  have h := (bsdRank_iff_eq modeloCompleto).mp hRank ⟨E, hE⟩
   change postoAnalitico ⟨E, hE⟩ = (postoMW E).toNat at h
   unfold postoAnalitico at h
   rw [dif_neg hex] at h

@@ -233,7 +233,7 @@ theorem global_of_reaching (ν : ℝ) (hν : 0 < ν) (S : SchwartzMap E3 E3)
     modeloNS.GlobalSmooth (ν,(S : E3 → E3)) := by
   obtain ⟨B,hB⟩ := O3_of_reaching ν hν S hdiv hreach href
   by_contra hn
-  obtain ⟨T,_,hs,hblow⟩ := ATK.NSCriterio.criterio (ν,(S : E3 → E3))
+  obtain ⟨T,_,hs,hblow⟩ := (EnstrophyBlowupCriterion_iff_classical modeloNS).mp ATK.NSCriterio.criterio (ν,(S : E3 → E3))
     ⟨hν,⟨S,rfl⟩,hdiv⟩ hn
   obtain ⟨t,ht,hlt⟩ := hblow B
   exact (not_lt_of_ge (hB T hs t ht)) hlt
@@ -263,6 +263,7 @@ def AllReachSafe : Prop :=
 the genuine finite maximal Fourier horizon, not by assuming a global smooth
 solution automatically possesses the additional local enstrophy property. -/
 theorem O3_iff_all_reach_safe : EnstrophyAPrioriBound modeloNS ↔ AllReachSafe := by
+  rw [EnstrophyAPrioriBound_iff_real]
   constructor
   · intro h ν hν S hdiv
     let D := dadoNS ν hν S

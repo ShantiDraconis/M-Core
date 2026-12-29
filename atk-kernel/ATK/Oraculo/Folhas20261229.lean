@@ -1,5 +1,8 @@
 import ATK.FinalRootSpec
 import ATK.TerminalReductionDelta
+import ATK.TerminalWitnesses
+import ATK.NSEnergySafeEntry
+import ATK.AccumulatedTolerance
 
 /-!
 # Folhas abertas do FINAL_ROOT real, segundo o oráculo (29/12/2026)
@@ -15,13 +18,50 @@ namespace ATK.Oraculo
 
 open ATK.Termos
 
+/-- Exact residual of the original RH field. Both directions are established
+by the already certified terminal compression theorem, including finite exact
+vanishing; no asymptotic zero is substituted for a finite witness. -/
+theorem rh_iff_native_compression :
+    RH.produtor ↔ ATK.RiemannConcrete.CompressionUnbounded :=
+  RH.exato.trans (ATK.TerminalWitnesses.rh_iff_compression_extended_sup.trans
+    ATK.RiemannConcrete.compression_unbounded_iff_extended_sup.symm)
+
+/-- Every genuine primitive solution satisfies the certified prime and cubic
+nonresidue restrictions. This narrows the Beal search domain without
+assuming Beal or losing a counterexample. -/
+theorem beal_iff_exact_nonresidue :
+    Beal.produtor ↔ ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactNonresidue :=
+  ATK.BealFermatDescent.residual_descida_iff_q4_filtered.trans
+    ATK.BealFermatDescent.residual_q4_iff_exactNonresidue
+
+/-- Original Navier–Stokes O3, restricted to survival beyond explicit safe
+time for data outside the zero, scale-small and Picard-reaching classes. -/
+theorem ns_iff_high_data_reach :
+    NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSEnergySafeEntry.HighDataReach :=
+  ATK.NSEnergySafeEntry.O3_iff_high_data_reach
+
+/-- The exact infinite budget of the actual SAT deciders; finite experiments
+do not inhabit this proposition. -/
+def SATBudgetDivergence : Prop :=
+  ∀ χ : ATK.LigacaoPNP.Palavra → Bool,
+    (∀ w, w ∈ ATK.ModeloPNP.SAT ↔ χ w = true) →
+    ∀ A : Turing.TM2Computable ATK.LigacaoPNP.cod Computability.encodeBool χ,
+      Filter.Tendsto
+        (MCore.Accumulated.budget (MCore.Accumulated.envelope (MCore.Accumulated.trace A)))
+        Filter.atTop Filter.atTop
+
+theorem pnp_iff_native_budget :
+    PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT ↔ SATBudgetDivergence :=
+  MCore.Accumulated.native_not_EmP_iff_divergent_compression ATK.ModeloPNP.SAT
+
+
 /-- As 11 folhas abertas, na ordem dos campos de `Lacunas`. -/
 structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop where
-  rh : RH.produtor
-  beal : Beal.produtor
-  nsO3 : NS.produtorO3 ATK.LigacaoNS.modeloNS
-  pnp : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT
+  rh : ATK.RiemannConcrete.CompressionUnbounded
+  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactNonresidue
+  nsO3 : ATK.NSEnergySafeEntry.HighDataReach
+  pnp : SATBudgetDivergence
   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
   bsdO6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto
   bsdO7 : BSD.produtorO7 ATK.BSDRefinada.modeloCompleto
@@ -30,14 +70,14 @@ structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
   ymB7 : YM.ponteB7 Y
   ymO8 : YM.produtorO8 Y
 
-/-- Cadeia exata: as 11 folhas dão as 14 lacunas. -/
+/-- Exact chain: the 11 residual leaves provide the 12 current fields and the two already certified accessors. -/
 theorem lacunas_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (f : FolhasAbertas H Y) :
     ATK.ClosedMathReal.Lacunas H Y where
-  rh := f.rh
-  beal := f.beal
-  nsO3 := f.nsO3
-  pnp := f.pnp
+  rh := rh_iff_native_compression.mpr f.rh
+  beal := beal_iff_exact_nonresidue.mpr f.beal
+  nsO3 := ns_iff_high_data_reach.mpr f.nsO3
+  pnp := pnp_iff_native_budget.mpr f.pnp
   modularidade := ATK.BSDContinuationBound.modularidade_of_refined f.bsdO7
   bsdB6 := f.bsdB6
   bsdO6 := f.bsdO6
@@ -57,7 +97,9 @@ theorem alvo_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
 theorem folhas_de_lacunas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (l : ATK.ClosedMathReal.Lacunas H Y) :
     FolhasAbertas H Y :=
-  ⟨l.rh, l.beal, l.nsO3, l.pnp, l.bsdB6, l.bsdO6, l.bsdO7, l.hodgeB5, l.hodgeO5, l.ymB7, l.ymO8⟩
+  ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_nonresidue.mp l.beal,
+    ns_iff_high_data_reach.mp l.nsO3, pnp_iff_native_budget.mp l.pnp,
+    l.bsdB6, l.bsdO6, l.bsdO7, l.hodgeB5, l.hodgeO5, l.ymB7, l.ymO8⟩
 
 /-- **Testemunha final**: o `FINAL_ROOT` real é habitado exatamente quando os quatro metadados e as
 11 folhas valem. -/
@@ -75,3 +117,8 @@ end ATK.Oraculo
 #print axioms ATK.Oraculo.alvo_de_folhas
 #print axioms ATK.Oraculo.folhas_de_lacunas
 #print axioms ATK.Oraculo.final_root_iff_folhas
+
+#print axioms ATK.Oraculo.rh_iff_native_compression
+#print axioms ATK.Oraculo.beal_iff_exact_nonresidue
+#print axioms ATK.Oraculo.ns_iff_high_data_reach
+#print axioms ATK.Oraculo.pnp_iff_native_budget

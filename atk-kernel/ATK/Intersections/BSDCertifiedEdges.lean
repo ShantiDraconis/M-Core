@@ -34,6 +34,7 @@ theorem rank_obstruction {M : BSDModel} :
     (¬ BSDRank M) ↔
       (∃ E, M.analyticRank E ≤ 1 ∧ M.rank E ≠ M.analyticRank E) ∨
       (∃ E, 2 ≤ M.analyticRank E ∧ M.rank E ≠ M.analyticRank E) := by
+  rw [bsdRank_iff_eq]
   classical
   constructor
   · intro hn
@@ -58,12 +59,13 @@ theorem low_not_high : ∃ M : BSDModel.{0}, GrossZagierKolyvagin M ∧ ¬ RankO
   · intro t ht
     cases t <;> simp_all [splitModel]
   · intro h
-    have hf := h true (by decide)
+    have hf := (rankOpen_iff_eq _).mp h true (by decide)
     simp [splitModel] at hf
 
 theorem high_not_low : ∃ M : BSDModel.{0}, RankOpen M ∧ ¬ GrossZagierKolyvagin M := by
   refine ⟨splitModel 1 2, ?_, ?_⟩
-  · intro t ht
+  · apply (rankOpen_iff_eq _).mpr
+    intro t ht
     cases t <;> simp_all [splitModel]
   · intro h
     have hf := h false (by decide)

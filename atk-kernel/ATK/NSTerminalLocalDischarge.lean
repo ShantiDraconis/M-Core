@@ -102,6 +102,7 @@ def O3BeyondPicard : Prop :=
 
 theorem O3_iff_beyond_picard :
     EnstrophyAPrioriBound modeloNS ↔ O3BeyondPicard := by
+  rw [EnstrophyAPrioriBound_iff_real]
   constructor
   · intro h ν hν u₀ hdiv hne T hT hS
     exact h (ν,(u₀ : E3 → E3)) ⟨hν,⟨u₀,rfl⟩,hdiv⟩ T

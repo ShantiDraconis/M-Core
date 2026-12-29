@@ -137,7 +137,7 @@ theorem global_scaled_small (ν : ℝ) (hν : 0 < ν) (S : SchwartzMap E3 E3)
     (hdiv : ∀ x, div S x = 0) (small : ScaledSmallData ν S) :
     modeloNS.GlobalSmooth (ν,(S : E3 → E3)) := by
   by_contra hn
-  obtain ⟨T,hT,hs,hblow⟩ := ATK.NSCriterio.criterio (ν,(S : E3 → E3))
+  obtain ⟨T,hT,hs,hblow⟩ := (EnstrophyBlowupCriterion_iff_classical modeloNS).mp ATK.NSCriterio.criterio (ν,(S : E3 → E3))
     ⟨hν,⟨S,rfl⟩,hdiv⟩ hn
   obtain ⟨B,hB⟩ := O3_scaled_small ν hν S hdiv small hs
   obtain ⟨t,ht,hlt⟩ := hblow B
@@ -154,7 +154,7 @@ theorem O3_iff_beyond_scaled_small_picard :
     EnstrophyAPrioriBound modeloNS ↔ O3BeyondScaledSmallPicard := by
   constructor
   · intro h ν hν S hdiv hz hs T ht hT
-    exact h _ ⟨hν,⟨S,rfl⟩,hdiv⟩ T ((T₀_pos (dadoNS ν hν S).hc _).trans ht) hT
+    exact (EnstrophyAPrioriBound_iff_real modeloNS).mp h _ ⟨hν,⟨S,rfl⟩,hdiv⟩ T ((T₀_pos (dadoNS ν hν S).hc _).trans ht) hT
   · intro h
     apply ATK.NSTerminalLocalDischarge.O3_iff_beyond_picard.mpr
     intro ν hν S hdiv hz T ht hT
