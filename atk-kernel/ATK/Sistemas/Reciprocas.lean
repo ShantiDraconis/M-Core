@@ -1,7 +1,7 @@
 import ATK.Sistemas.Leis
 
 /-!
-# Recíproca da compressão multiplicativa
+# Recíprocas das leis compartilhadas (compressão e expoente)
 
 `CompressaoReciproca` (obrigação de `ATK.Sistemas.Leis`): se `D (n+1) = (1 − a n) D n`,
 `D 0 > 0` e `a n ∈ [0, 1)`, então `D N → 0` força `Σ a n = ∞`.
@@ -91,8 +91,75 @@ theorem compressao_iff {D a : ℕ → ℝ} (h : ∀ n, D (n + 1) = (1 - a n) * D
   ⟨compressao_reciproca D a h hD0 ha,
     compressao_anula h hD0.le (fun n => ⟨(ha n).1, (ha n).2.le⟩)⟩
 
+
+/-! ## Expoente polinomial
+
+`expoente T = limsup (log T n / log n)` em `EReal`. Para `T ≥ 1`: expoente finito ⇔ cota
+polinomial `T n ≤ C nᵏ` a partir de algum ponto. -/
+
+theorem log_nat_pos {n : ℕ} (hn : 2 ≤ n) : 0 < Real.log (n : ℝ) :=
+  Real.log_pos (by exact_mod_cast (show 1 < n by omega))
+
+theorem expoente_polinomial : ExpoentePolinomial := by
+  intro T hT
+  constructor
+  · intro hlt
+    obtain ⟨r, hr, -⟩ := EReal.lt_iff_exists_real_btwn.mp hlt
+    have hev := eventually_lt_of_limsup_lt hr
+    obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp hev
+    refine ⟨⌈r⌉₊, 1, Filter.eventually_atTop.mpr ⟨max N 2, fun n hn => ?_⟩⟩
+    have hn2 : 2 ≤ n := le_of_max_le_right hn
+    have hlog := log_nat_pos hn2
+    have hq : Real.log (T n) / Real.log n < r := EReal.coe_lt_coe_iff.mp (hN n (le_of_max_le_left hn))
+    have hTpos : 0 < T n := lt_of_lt_of_le one_pos (hT n)
+    have hnpos : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+    have h1 : Real.log (T n) < r * Real.log n := (div_lt_iff₀ hlog).mp hq
+    have h2 : T n < (n : ℝ) ^ r := by
+      rw [Real.rpow_def_of_pos hnpos, ← Real.exp_log hTpos]
+      exact Real.exp_lt_exp.mpr (by linarith)
+    have h3 : (n : ℝ) ^ r ≤ (n : ℝ) ^ (⌈r⌉₊ : ℝ) :=
+      Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (show 1 ≤ n by omega)) (Nat.le_ceil r)
+    rw [Real.rpow_natCast] at h3
+    linarith
+  · rintro ⟨k, C, hC⟩
+    obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp hC
+    have hCpos : 0 < C := by
+      have h := hN (max N 1) (le_max_left _ _)
+      have hpow : 0 < ((max N 1 : ℕ) : ℝ) ^ k := pow_pos (by exact_mod_cast (show 0 < max N 1 by omega)) k
+      have : 0 < C * ((max N 1 : ℕ) : ℝ) ^ k := lt_of_lt_of_le one_pos ((hT _).trans h)
+      exact pos_of_mul_pos_left this hpow.le
+    set B : ℝ := |Real.log C| / Real.log 2 + k with hB
+    have hle : expoente T ≤ (B : EReal) := by
+      unfold expoente
+      refine limsup_le_of_le (h := Filter.eventually_atTop.mpr ⟨max N 2, fun n hn => ?_⟩)
+      have hn2 : 2 ≤ n := le_of_max_le_right hn
+      have hlog := log_nat_pos hn2
+      have hlog2 : Real.log 2 ≤ Real.log n :=
+        Real.log_le_log (by norm_num) (by exact_mod_cast hn2)
+      have hl2 : 0 < Real.log (2 : ℝ) := Real.log_pos (by norm_num)
+      have hnpos : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+      have hTpos : 0 < T n := lt_of_lt_of_le one_pos (hT n)
+      have hb := hN n (le_of_max_le_left hn)
+      have h1 : Real.log (T n) ≤ Real.log C + k * Real.log n := by
+        have := Real.log_le_log hTpos hb
+        rwa [Real.log_mul hCpos.ne' (pow_pos hnpos k).ne', Real.log_pow] at this
+      have h2 : Real.log C / Real.log n ≤ |Real.log C| / Real.log 2 := by
+        calc Real.log C / Real.log n ≤ |Real.log C| / Real.log n :=
+              div_le_div_of_nonneg_right (le_abs_self _) hlog.le
+          _ ≤ |Real.log C| / Real.log 2 := div_le_div_of_nonneg_left (abs_nonneg _) hl2 hlog2
+      beta_reduce
+      refine EReal.coe_le_coe_iff.mpr ?_
+      rw [div_le_iff₀ hlog]
+      have : Real.log C ≤ |Real.log C| / Real.log 2 * Real.log n := by
+        have := (div_le_iff₀ hlog).mp h2; linarith
+      have hBL : B * Real.log n = |Real.log C| / Real.log 2 * Real.log n + k * Real.log n := by
+        rw [hB]; ring
+      linarith
+    exact lt_of_le_of_lt hle (EReal.coe_lt_top B)
+
 end ATK.Sistemas.Leis
 
 #print axioms ATK.Sistemas.Leis.exp_neg_two_mul_le
 #print axioms ATK.Sistemas.Leis.compressao_reciproca
 #print axioms ATK.Sistemas.Leis.compressao_iff
+#print axioms ATK.Sistemas.Leis.expoente_polinomial
