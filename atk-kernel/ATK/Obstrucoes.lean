@@ -24,18 +24,35 @@ open ATK.Conditional.Beal
 
 /-- Obstrução de Beal: solução primitiva com expoentes maiores que 2. -/
 def ObstrucaoBeal (a b c x y z : ℕ) : Prop :=
-  0 < a ∧ 0 < b ∧ 0 < c ∧ 2 < x ∧ 2 < y ∧ 2 < z ∧ a ^ x + b ^ y = c ^ z ∧ Nat.gcd a (Nat.gcd b c) = 1
+  1 ≤ a ∧ 1 ≤ b ∧ 1 ≤ c ∧ 3 ≤ x ∧ 3 ≤ y ∧ 3 ≤ z ∧
+  (a ^ x + b ^ y ≤ c ^ z ∧ c ^ z ≤ a ^ x + b ^ y) ∧
+  (1 ≤ Nat.gcd a (Nat.gcd b c) ∧ Nat.gcd a (Nat.gcd b c) < 2)
+
+theorem obstrucaoBeal_classical (a b c x y z : ℕ) :
+    ObstrucaoBeal a b c x y z ↔
+    0 < a ∧ 0 < b ∧ 0 < c ∧ 2 < x ∧ 2 < y ∧ 2 < z ∧
+    a ^ x + b ^ y = c ^ z ∧ Nat.gcd a (Nat.gcd b c) = 1 := by
+  unfold ObstrucaoBeal
+  constructor
+  · rintro ⟨ha,hb,hc,hx,hy,hz,⟨hl,hu⟩,⟨hg,hg'⟩⟩
+    exact ⟨by omega,by omega,by omega,by omega,by omega,by omega,
+      le_antisymm hl hu,by omega⟩
+  · rintro ⟨ha,hb,hc,hx,hy,hz,he,hg⟩
+    exact ⟨by omega,by omega,by omega,by omega,by omega,by omega,
+      ⟨he.le,he.ge⟩,⟨by omega,by omega⟩⟩
 
 theorem beal_iff_sem_obstrucao : BealConjecture ↔ ∀ a b c x y z, ¬ ObstrucaoBeal a b c x y z := by
   rw [beal_iff_gcdLowerBound]
   constructor
-  · rintro h a b c x y z ⟨ha, hb, hc, hx, hy, hz, he, hg⟩
+  · intro h a b c x y z ho
+    obtain ⟨ha, hb, hc, hx, hy, hz, he, hg⟩ := (obstrucaoBeal_classical a b c x y z).mp ho
     have h1 := h a b c x y z ha hb hc hx hy hz he
     omega
   · intro h a b c x y z ha hb hc hx hy hz he
     have hpos : 0 < Nat.gcd a (Nat.gcd b c) := Nat.gcd_pos_of_pos_left _ ha
     by_contra hle
-    exact h a b c x y z ⟨ha, hb, hc, hx, hy, hz, he, by omega⟩
+    exact h a b c x y z ((obstrucaoBeal_classical a b c x y z).mpr
+      ⟨ha, hb, hc, hx, hy, hz, he, by omega⟩)
 
 /-- Um habitante da obstrução refuta Beal. -/
 theorem refuta_beal {a b c x y z : ℕ} (h : ObstrucaoBeal a b c x y z) : ¬ BealConjecture :=
