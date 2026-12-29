@@ -1,0 +1,236 @@
+{
+ "schema": "mcore.equivalencia_global.v1",
+ "data": "2026-12-29",
+ "pedido": "fechar premissas, dependências e raízes por equivalência global residual nodal",
+ "lei": {
+  "transporte": "se A ↔ B é teorema e A está provado, B está provado; a classe de equivalência inteira fecha se e só se um nó dela fecha",
+  "no_kernel": [
+   "ATK.MapaLacunas.elo_residual_equivalente (C provado, C ∧ G → P, P → G ⇒ G ↔ P)",
+   "ATK.MapaLacunas.sem_elo_estritamente_mais_fraco (nenhum resíduo é mais fraco que o problema)",
+   "ATK.Indeterminacy.closedMath_iff (ClosedMath P ↔ P: o operador residual é a identidade sobre a verdade, não liga nós diferentes)",
+   "lei de coexistência (registro/oraculo/COEXISTENCIA.json): folha ↔ ∀ j G j; peças provadas saem, o resto continua equivalente à folha"
+  ],
+  "limite": "equivalência transporta verdade, não cria verdade: uma classe sem nó provado continua aberta, por maior que seja"
+ },
+ "grafo": {
+  "fonte": "varredura de atk-kernel/ATK/**/*.lean no main",
+  "teoremas_iff": 618,
+  "arestas_ativas": 164,
+  "arestas_condicionais": 454,
+  "regra_ativa": "sem hipótese proposicional aberta: cada hipótese é um teorema do kernel (RH_Edrei, CookLevin, FielL2, PisoPonderado, RecLagarias, RecMonotonia, PonteDeBruijnNewman, ZeroLivreAcima 1, MordellWeil) ou condição numérica satisfazível (0 < δ, 1/2 < σ₀ < 1, r ≠ 0)",
+  "ancora": "busca de teoremas sem hipótese cuja conclusão é um nó (ou sua negação) de cada classe"
+ },
+ "componentes": {
+  "rh": {
+   "estado": "OPEN_MATH",
+   "classe_ativa": [
+    "RiemannHypothesis",
+    "Lacunas.rh (lacuna_rh_iff)",
+    "RH_TN (rh_iff_tn; RH_Edrei = MapaLacunas.rh_edrei)",
+    "RH_DInf (dinf_iff_tn)",
+    "∀ T, RHAte T → RHAte (T+δ), δ>0 (PontesRH.passo_iff_rh)",
+    "positividade de Lagarias (positividade_iff_RH_de; RecLagarias provado)",
+    "monotonia de |ξ| em σ>1/2 (monotonia_iff_RH_de; RecMonotonia provado)",
+    "TaxaDN σ₀ (2σ₀−1), 1/2<σ₀<1 (BDTheta.rh_iff_taxa_de_piso; PisoPonderado provado)",
+    "FaixaLivre (1/2) 1 (QuasiRiemann.rh_iff_faixa; ZeroLivreAcima 1 provado)",
+    "equador do toro, r≠0 (ClosedMath.rh_iff_equador)"
+   ],
+   "no_provado": "NENHUM (classe sem nó provado no kernel)",
+   "arestas_condicionais": {
+    "NecessidadeRH": [
+     "DN → 0",
+     "dInf = 0",
+     "EntradasNecessidade"
+    ],
+    "PonteRodgersTao": [
+     "ΛdBN = 0"
+    ],
+    "DeBruijnNaoVazio ∧ NewmanLimitado ∧ DeBruijnMonotono": [
+     "Λ ≤ 0",
+     "Λ = 0"
+    ],
+    "QuasiRH": [
+     "FaixaLivre (1/2) (7/8)"
+    ]
+   }
+  },
+  "beal": {
+   "estado": "OPEN_MATH",
+   "classe_ativa": [
+    "BealConjecture",
+    "Lacunas.beal (lacuna_beal_iff)",
+    "∀ …, ¬ ObstrucaoBeal"
+   ],
+   "no_provado": "NENHUM (classe sem nó provado no kernel)",
+   "arestas_condicionais": {
+    "FermatLastTheorem": [
+     "ExclusaoMdcPequeno",
+     "ExclusaoMdcPequenoPairwise",
+     "GCDLowerBoundSmallExponents",
+     "ResidualMdcAteDois"
+    ],
+    "DarmonMerel": [
+     "ExclusaoResidualDM"
+    ],
+    "FermatLastTheorem ∧ DarmonMerel": [
+     "ExclusaoResidualFinal"
+    ]
+   },
+   "nota": "FLT só está provado internamente para n = 3,4,5,7,11,13,17,19; a prova completa existe fora da conta (anthropics/fermats-last-theorem) e pela regra de 21/12 não fecha linha."
+  },
+  "nsB3": {
+   "estado": "VERIFIED",
+   "no_provado": "ATK.NSCriterio.criterio"
+  },
+  "nsO3": {
+   "estado": "OPEN_MATH",
+   "classe_ativa": [
+    "ClayStatementA modeloNS",
+    "¬ ObstrucaoNS modeloNS",
+    "Prova (ns modeloNS)",
+    "clayA_iff (fidelidade)"
+   ],
+   "no_provado": "NENHUM (classe sem nó provado no kernel)",
+   "arestas_condicionais": {
+    "EnstrofiaGlobal": [
+     "EnstrophyAPrioriBound modeloNS (produtorO3_iff)"
+    ]
+   }
+  },
+  "pnp": {
+   "estado": "OPEN_MATH",
+   "classe_ativa": [
+    "PneNP",
+    "P ≠ NP (pneNP_iff_fc)",
+    "SATNotInP modeloPNP SAT",
+    "¬ (SAT ∈ P)",
+    "¬ ObstrucaoPNP",
+    "produtorO4",
+    "Lacunas.pnp (lacuna_pnp_iff)"
+   ],
+   "no_provado": "NENHUM (classe sem nó provado no kernel)",
+   "nota": "CookLevin (CookLevinFinal.cookLevin) e FielL2 (ModeloPNP.fielL2) provados: toda a classe é ativa, nenhuma aresta condicional resta."
+  },
+  "modularidade": {
+   "estado": "PROOF_REQUIRED",
+   "classe_ativa": [
+    "Modularidade",
+    "∀ E elíptica, ∃ F, Continuacao E F (modularidade_iff_continuation)"
+   ],
+   "no_provado": "NENHUM (classe sem nó provado no kernel)",
+   "nota": "¬ ModularidadeGeral (PonteBSDRestanteRefutation) refuta um enunciado mais forte, não este."
+  },
+  "mordellWeil": {
+   "estado": "VERIFIED",
+   "no_provado": "ATK.MordellWeilGeral.mordellWeil"
+  },
+  "bsdB6": {
+   "estado": "PROOF_REQUIRED",
+   "classe_ativa": [
+    "ponteB6 modeloCompleto",
+    "∀ E, PecaB6 E (b6_iff_pecas)"
+   ],
+   "no_provado": "NENHUM (classe sem nó provado no kernel)",
+   "pecas_provadas": [
+    "PecaB6 na curva y² = x³ − x (FolhasArquivos.pecaB6_E32)"
+   ]
+  },
+  "bsdO6": {
+   "estado": "OPEN_MATH",
+   "classe_ativa": [
+    "produtorO6",
+    "∀ E, PecaO6 E",
+    "RankOpen"
+   ],
+   "no_provado": "NENHUM (classe sem nó provado no kernel)",
+   "pecas_provadas": [
+    "PecaO6 em y² = x³ − x (vacuidade, posto 0)"
+   ]
+  },
+  "bsdO7": {
+   "estado": "OPEN_MATH",
+   "classe_ativa": [
+    "produtorO7",
+    "∀ E, PecaO7 E",
+    "RefinedOpen ↔ BSDRefinada"
+   ],
+   "no_provado": "NENHUM (classe sem nó provado no kernel)"
+  },
+  "hodgeB5": {
+   "estado": "PROOF_REQUIRED",
+   "classe_ativa": [
+    "ponteB5 H",
+    "∀ X p, PecaB5 H X p"
+   ],
+   "no_provado": "NENHUM (classe sem nó provado no kernel)"
+  },
+  "hodgeO5": {
+   "estado": "OPEN_MATH",
+   "classe_ativa": [
+    "produtorO5 H",
+    "∀ X p, PecaO5 H X p"
+   ],
+   "no_provado": "NENHUM (classe sem nó provado no kernel)",
+   "arestas_condicionais": {
+    "KnownCases H": [
+     "HodgeConjecture H ↔ produtorO5 H (hodge_residuo)"
+    ]
+   }
+  },
+  "ymB7": {
+   "estado": "PROOF_REQUIRED",
+   "classe_ativa": [
+    "ponteB7 Y",
+    "∀ G, PecaB7 Y G"
+   ],
+   "no_provado": "NENHUM (classe sem nó provado no kernel)"
+  },
+  "ymO8": {
+   "estado": "OPEN_MATH",
+   "classe_ativa": [
+    "produtorO8 Y",
+    "∀ G, PecaO8 Y G"
+   ],
+   "no_provado": "NENHUM (classe sem nó provado no kernel)",
+   "arestas_condicionais": {
+    "OSReconstruction Y ∧ OSConverse Y": [
+     "ClayYM Y ↔ produtorO8 Y (ym_iff_O8)"
+    ]
+   }
+  }
+ },
+ "nos_globais_abertos": {
+  "descricao": "hipóteses que, se provadas, fundiriam classes (aumentam a teia, não fecham nada sozinhas)",
+  "lista": {
+   "FermatLastTheorem": "beal",
+   "DarmonMerel": "beal",
+   "Modularidade": "bsd (bsdFull_iff_proved, bsd_iff_sem_obstrucao)",
+   "GrossZagierKolyvagin": "bsd (bsd_residuo)",
+   "KnownCases": "hodge",
+   "EnstrofiaGlobal": "nsO3 e FINAL_ROOT (lacunas_iff, final_root_iff_sem_obstrucoes)",
+   "OSConverse": "ymO8 e FINAL_ROOT",
+   "NecessidadeRH": "rh",
+   "PonteRodgersTao": "rh",
+   "QuasiRH": "rh"
+  }
+ },
+ "entre_problemas": "nenhuma aresta ativa liga dois problemas diferentes; os únicos nós comuns (Raiz, Lacunas, FINAL_ROOT) são conjunções. A teia global é um produto: FINAL_ROOT fecha se e só se cada fator fecha (final_root_real_iff, final_root_iff_folhas).",
+ "candidatos_rejeitados": {
+  "HerancaRH.rh_externa / Terminal.RH.terminal": "prova importada de grh-lean (externa)",
+  "CoexistenceKernel.explosao_rh": "RH ∧ ¬RH só sob hipótese de seção (explosão)",
+  "DuaisRaizes.rh_bifurcacao, RHBilateral.exact_dichotomy, Complementar.exatamente_um, AtaqueNS.dicotomia": "terceiro excluído: valem para qualquer P, não escolhem lado",
+  "ModelFidelity.vacuous_hodge_closed / vacuous_ym_closed, F1YM.vale_no_vacuo": "modelos vazios ou de vácuo, não H nem Y"
+ },
+ "resultado": {
+  "campos_fechados_por_equivalencia": 0,
+  "VERIFIED": [
+   "nsB3",
+   "mordellWeil"
+  ],
+  "abertos": 12,
+  "FINAL_ROOT_CLASSICAL": "0/7",
+  "debitos_no_ledger": 0,
+  "motivo": "nenhuma das 12 classes abertas contém um nó provado no kernel; as que contêm peças provadas (bsdB6, bsdO6) só as têm para uma curva, e a classe pede todas"
+ },
+ "o_que_fecharia": "um único termo Lean, sem hipótese aberta, de qualquer nó da classe (ou da negação de qualquer nó, para refutar). Por exemplo, para RH basta qualquer um entre RiemannHypothesis, RH_TN, a positividade de Lagarias ou TaxaDN σ₀ (2σ₀−1): a teia escolhe o enunciado mais atacável, mas o termo ainda tem que ser escrito."
+}

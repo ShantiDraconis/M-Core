@@ -246,8 +246,9 @@ structure DadosNP (L : Linguagem) where
 noncomputable def dadosNP {L : Linguagem} (hL : L ∈ classeNP) : DadosNP L :=
   have hL' : EmNP L := hL
   have hV := Classical.choose_spec hL'
-  have hχ := Classical.choose_spec hV.1
-  { χ := Classical.choose hV.1
+  have hc := (emPClassical_iff _).mpr hV.1
+  have hχ := Classical.choose_spec hc
+  { χ := Classical.choose hc
     M := hχ.2.some
     q := Classical.choose hV.2
     hq := fun w => by

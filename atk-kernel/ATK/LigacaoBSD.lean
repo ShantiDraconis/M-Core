@@ -110,6 +110,7 @@ noncomputable def modeloPosto (refinada : CurvaQ → Prop) : ATK.Conditional.BSD
 hipóteses explícitas), a igualdade de postos do modelo é exatamente o enunciado do Clay. -/
 theorem posto_iff (hMod : Modularidade) (hMW : MordellWeil) (refinada : CurvaQ → Prop) :
     ATK.Conditional.BSD.BSDRank (modeloPosto refinada) ↔ ClayBSD := by
+  rw [ATK.Conditional.BSD.bsdRank_iff_eq]
   constructor
   · intro h E hE
     obtain ⟨F, hF, hfin⟩ := hMod E hE

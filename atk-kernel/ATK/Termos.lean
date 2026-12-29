@@ -1,3 +1,6 @@
+import ATK.BaezDuarteBridge
+import Mathlib.Basic.ENNReal.Basic
+import Mathlib.SetTheory.Cardinal.Finite
 import ATK.FinalRoot
 import ATK.LigacaoNS
 import ATK.LigacaoPNP
@@ -29,6 +32,8 @@ os 21 modelos: se o tipo daqui divergir do que o portão espera, a compilação 
 Nenhum teorema aqui prova uma das 7 conjecturas: as lacunas continuam lacunas.
 -/
 
+open scoped ENNReal
+
 namespace ATK.Termos
 
 /-! ## RH — T01 (prova), T14 (refutação) -/
@@ -37,17 +42,22 @@ namespace RH
 
 /-- **T01** · `RH.lean.tpl : PROVA_DO_PRODUTOR` · obrigação O1: não há zero não trivial de ζ
 fora da reta crítica. -/
-def produtor : Prop := IsEmpty ATK.ForaDaLinha.ZeroFora
+noncomputable def offLineDefect : ENat := ENat.card ATK.ForaDaLinha.ZeroFora
+def produtor : Prop := ATK.OrientedZero.QualifiedZero .cardinal offLineDefect
+
+theorem produtor_iff_empty : produtor ↔ IsEmpty ATK.ForaDaLinha.ZeroFora := by
+  unfold produtor offLineDefect
+  rw [ATK.OrientedZero.qualified_iff, ENat.card_eq_zero_iff_empty]
 
 /-- **T14** · `RHRefutacao.lean.tpl : PROVA_DA_REFUTACAO`. -/
 def refutacao : Prop := ¬ RiemannHypothesis
 
 theorem fecha (h : produtor) : RiemannHypothesis :=
-  ATK.ForaDaLinha.riemann_iff_vazio.mpr h
+  ATK.ForaDaLinha.riemann_iff_vazio.mpr (produtor_iff_empty.mp h)
 
 /-- O produtor é exatamente RH: nem mais forte, nem mais fraco. -/
 theorem exato : produtor ↔ RiemannHypothesis :=
-  ATK.ForaDaLinha.riemann_iff_vazio.symm
+  produtor_iff_empty.trans ATK.ForaDaLinha.riemann_iff_vazio.symm
 
 /-- Refutar RH é exibir um zero fora da reta (o tipo `ZeroFora` habitado). -/
 theorem refutacao_iff_zero_fora : refutacao ↔ Nonempty ATK.ForaDaLinha.ZeroFora :=
@@ -62,6 +72,20 @@ theorem refutacao_iff :
   simp only [not_forall, exists_prop, ne_eq]
 
 theorem refutacao_nega_produtor (hr : refutacao) : ¬ produtor := fun h => hr (fecha h)
+
+
+/-- The original RH field of ClosedMathReal.Lacunas receives exactly this
+    proof term once the actual weighted arithmetic budget is demonstrated.
+    No additional error variable or recurrence premise is required. -/
+theorem produtor_of_exact_error_budget (a : ℕ → ℝ) (ha : ∀ n, 0 ≤ a n)
+    (hbudget : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ,
+      ATK.Conditional.Riemann.DN 0 +
+        ∑ n ∈ Finset.range N, ATK.RiemannConcrete.DN_exactError a n <
+        ε * (1 + ∑ n ∈ Finset.range N, a n)) :
+    produtor :=
+  exato.mpr (ATK.BaezDuarteBridge.riemann_of_exact_error_budget a ha hbudget)
+
+#print axioms produtor_of_exact_error_budget
 
 end RH
 
@@ -89,7 +113,9 @@ theorem exato : produtor ↔ BealConjecture :=
 theorem refutacao_iff :
     refutacao ↔ ∃ a b c x y z : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ 2 < x ∧ 2 < y ∧ 2 < z ∧
       a ^ x + b ^ y = c ^ z ∧ ∀ p : ℕ, p.Prime → p ∣ a → p ∣ b → ¬ p ∣ c := by
-  unfold refutacao BealConjecture
+  unfold refutacao
+  rw [beal_iff_classical]
+  unfold BealConjectureClassical
   simp only [not_forall, not_exists, not_and, exists_prop]
 
 /-- "Nenhum primo comum" é o mesmo que `mdc(a, b, c) = 1`. -/
@@ -121,6 +147,15 @@ theorem refutacao_iff_residual :
   simp only [not_forall, not_not, exists_prop]
 
 theorem refutacao_nega_produtor (hr : refutacao) : ¬ produtor := fun h => hr (fecha h)
+
+
+/-- The original Beal proof field receives the exact Q4-filtered
+    residual. The excluded prime-support branch is already proved. -/
+theorem produtor_of_q4_filtered
+    (h : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4Filtered) : produtor :=
+  ATK.BealFermatDescent.residual_descida_iff_q4_filtered.mpr h
+
+#print axioms produtor_of_q4_filtered
 
 end Beal
 
@@ -156,7 +191,7 @@ theorem colapso_de_refutacao {M : NSModel.{u}} (hb : ponteB3 M) (hr : refutacao 
   unfold refutacao ClayStatementA at hr
   push Not at hr
   obtain ⟨u₀, hu, hg⟩ := hr
-  exact ⟨u₀, hu, hb u₀ hu hg⟩
+  exact ⟨u₀, hu, (EnstrophyBlowupCriterion_iff_classical M).mp hb u₀ hu hg⟩
 
 open ATK.LigacaoNS
 
@@ -278,7 +313,8 @@ lacunas pede mais do que a conjectura. -/
 theorem decomposicao (M : HodgeModel.{u, v}) : HodgeConjecture M ↔ ponteB5 M ∧ produtorO5 M := by
   constructor
   · intro h
-    exact ⟨fun X hX p α _ hα => h X hX p α hα, fun X hX p α _ _ hα => h X hX p α hα⟩
+    have hc := (hodgeClassical_iff M).mp h
+    exact ⟨fun X hX p α _ hα => hc X hX p α hα, (middleClassical_iff M).mpr (fun X hX p α _ _ hα => hc X hX p α hα)⟩
   · rintro ⟨hb, ho⟩
     exact hodge_conditional hb ho
 
@@ -286,7 +322,9 @@ theorem decomposicao (M : HodgeModel.{u, v}) : HodgeConjecture M ↔ ponteB5 M �
 theorem refutacao_iff (M : HodgeModel.{u, v}) :
     refutacao M ↔ ∃ X, M.SmoothProjective X ∧ ∃ (p : ℕ) (α : M.Class X p),
       M.IsHodge α ∧ ¬ M.IsAlgebraic α := by
-  unfold refutacao HodgeConjecture
+  unfold refutacao
+  rw [hodgeClassical_iff]
+  unfold HodgeConjectureClassical
   simp only [not_forall, exists_prop]
 
 /-- Com a ponte B5, um contraexemplo está forçosamente na codimensão do meio — em particular
@@ -333,14 +371,16 @@ theorem decomposicao (M : BSDModel.{u}) :
     BSDFull M ↔ ponteB6 M ∧ produtorO6 M ∧ produtorO7 M := by
   constructor
   · rintro ⟨hr, hf⟩
-    exact ⟨fun E _ => (hr E).symm, fun E _ => (hr E).symm, hf⟩
+    have he := (bsdRank_iff_eq M).mp hr
+    exact ⟨fun E _ => (he E).symm, (rankOpen_iff_eq M).mpr (fun E _ => (he E).symm), hf⟩
   · rintro ⟨hb, h6, h7⟩
     exact bsd_conditional hb h6 h7
 
 /-- Forma-testemunha: uma curva com postos diferentes, ou uma em que a fórmula refinada falha. -/
 theorem refutacao_iff (M : BSDModel.{u}) :
     refutacao M ↔ (∃ E, M.analyticRank E ≠ M.rank E) ∨ ∃ E, ¬ M.RefinedFormula E := by
-  unfold refutacao BSDFull BSDRank
+  unfold refutacao BSDFull
+  rw [bsdRank_iff_eq]
   rw [not_and_or]
   simp only [not_forall, ne_eq]
 
@@ -378,7 +418,9 @@ Yang–Mills tem gap positivo. -/
 theorem refutacao_iff (M : YMModel.{u, v, w}) :
     refutacao M ↔ ∃ G, M.CompactSimple G ∧
       ∀ T, M.IsQuantumYM G T → ∀ Δ : ℝ, 0 < Δ → ¬ M.GapAtLeast T Δ := by
-  unfold refutacao ClayYM
+  unfold refutacao
+  rw [clayYM_iff_classical]
+  unfold ClayYMClassical
   simp only [not_forall, not_exists, not_and, exists_prop]
 
 theorem refutacao_nega_produtor {M : YMModel.{u, v, w}} (hb : ponteB7 M) (hr : refutacao M) :
@@ -483,3 +525,55 @@ end ATK.Termos
 #print axioms ATK.Termos.raiz_de_termos
 #print axioms ATK.Termos.raiz_iff
 #print axioms ATK.Termos.exclusao
+
+#print axioms ATK.Termos.RH.produtor_iff_empty
+
+namespace ATK.Termos
+
+def exactRefutationStatement (M : ATK.ClosedMath.Models) (i : Fin 7) : Prop :=
+  match i.val with
+  | 0 => RH.refutacao
+  | 1 => Beal.refutacao
+  | 2 => NS.refutacao M.ns
+  | 3 => PNP.refutacao M.cx
+  | 4 => Hodge.refutacao M.hodge
+  | 5 => BSD.refutacao M.bsd
+  | _ => YM.refutacao M.ym
+
+noncomputable def exactRefutationResidual (M : ATK.ClosedMath.Models) (i : Fin 7) : ℝ≥0∞ := by
+  classical
+  exact if exactRefutationStatement M i then 0 else ⊤
+
+theorem exactRefutationResidual_zero (M : ATK.ClosedMath.Models) (i : Fin 7) :
+    exactRefutationResidual M i = 0 ↔ exactRefutationStatement M i := by
+  classical
+  by_cases h : exactRefutationStatement M i <;> simp [exactRefutationResidual, h]
+
+theorem exactRefutationResidual_top (M : ATK.ClosedMath.Models) (i : Fin 7) :
+    exactRefutationResidual M i = ⊤ ↔ ¬ exactRefutationStatement M i := by
+  classical
+  by_cases h : exactRefutationStatement M i <;> simp [exactRefutationResidual, h]
+
+/-- Domain inhabitants remain actual typed objects, not scalar substitutes. -/
+structure ExactDomains where
+  cx : Ligacoes.L2
+  sat : Ligacoes.L2SAT cx
+  hodge : Ligacoes.L3
+  bsd : Ligacoes.L4
+  ym : Ligacoes.L5
+
+end ATK.Termos
+
+#print axioms ATK.Termos.exactRefutationResidual_zero
+#print axioms ATK.Termos.exactRefutationResidual_top
+
+namespace ATK.Termos.Beal
+
+/-- Numerical Q4 parameter constraints feed the existing Beal producer.
+    The remaining exclusion is still a genuine proof obligation. -/
+theorem produtor_of_q4_exact (h : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4Exact) :
+    produtor :=
+  produtor_of_q4_filtered (ATK.BealFermatDescent.residual_q4_iff_exact.mpr h)
+
+#print axioms produtor_of_q4_exact
+end ATK.Termos.Beal

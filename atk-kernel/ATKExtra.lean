@@ -453,5 +453,9 @@ import ATK.Oraculo.ModelosConcretos20261229
 import ATK.Oraculo.FolhasArquivos20261229
 import ATK.Oraculo.TiposZero20261229
 import ATK.DLVP.Base
+import ATK.DLVP.Landau
+import ATK.DLVP.Regiao
+import ATK.Oraculo.RegiaoDLVP20261229
+import ATK.OrientedZero
 import ATK.VetorEstrutural
 import ATK.VetorEstruturalRH

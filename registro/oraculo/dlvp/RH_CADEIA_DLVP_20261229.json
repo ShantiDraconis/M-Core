@@ -1,0 +1,38 @@
+{
+ "data": "2026-12-29",
+ "modulo": "ATK.Oraculo.RegiaoDLVP20261229",
+ "pino": {
+  "lean": "4.35.0",
+  "mathlib": "56a0058"
+ },
+ "replay": "OK (14 constantes)",
+ "axiomas": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "termos": {
+  "zAte_dlvp": "forall T >= 0, ZAte (1 - c/log(T+3)) T",
+  "ResiduoRHDLVP": "forall s0, 1/2 < s0 < 1 - c/log(T+3) -> ZAte s0 T",
+  "rh_iff_residuo_dlvp": "RiemannHypothesis <-> forall T >= 0, ResiduoRHDLVP T",
+  "largura_dlvp_melhor": "T >= 1/(256 c) -> 1/(256 A T) <= c/log(T+3)",
+  "largura_dlvp_tende_zero": "c/log(T+3) -> 0"
+ },
+ "folha": "RH (Re s = 1/2), aberta; o residuo continua equivalente a ela (rh_iff_residuo_dlvp); o ganho e so na regiao provada",
+ "zeros": [
+  {
+   "valor": "0",
+   "tipo": "com resto",
+   "base": "largura c/log(T+3) -> 0 com taxa 1/log, sempre > 0"
+  },
+  {
+   "valor": "0",
+   "tipo": "exato",
+   "base": "axiomas novos: 0 de 14 constantes"
+  }
+ ],
+ "estado": "CLOSED_MATH para a peca (teorema publicado); folha RH OPEN_MATH; FINAL_ROOT_CLASSICAL 0/7",
+ "registro_mestre": "sem baixa: nenhuma linha do registro mestre pede esta regiao como folha; ver relatorio",
+ "artigo": "FINAL_ROOT.tex e gerado pelo gerador completo; nao regenerado nesta rodada",
+ "correcao_20261229": "ATK.ZetaLog (faixa_log, ja no main) tinha largura explicita c(t)=1/(256 e^5 (l^2+7l+13)^4 (l+7)), l=log(3|t|), da ordem 1/log^9. O ganho de #446 e de 1/log^9 explicito para c/log com c existencial (nao numerico), e nao de 1/(256 A(T))."
+}

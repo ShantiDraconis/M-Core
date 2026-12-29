@@ -1,3 +1,5 @@
+import Mathlib.Basic.ENNReal.Basic
+import Mathlib.SetTheory.Cardinal.Finite
 import ATK.FinalRootSpec
 import ATK.PonteNS
 import ATK.MordellWeilGeral
@@ -33,6 +35,8 @@ Yang–Mills, grupo compacto simples sem teoria quântica com lacuna.
 Isto é a cadeia, não o fechamento: **CLOSED_MATH continua false**.
 -/
 
+open scoped ENNReal
+
 namespace ATK.CadeiaCompleta
 
 open ATK.ClosedMathReal
@@ -63,11 +67,9 @@ theorem lacunas_iff {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     exact
       { rh := lacuna_rh_iff.mpr hRH
         beal := lacuna_beal_iff.mpr hBeal
-        nsB3 := ATK.NSCriterio.criterio
         nsO3 := ATK.PonteNS.cota_de_clayA hE (ATK.LigacaoNS.clayA_iff.mpr hNS)
         pnp := lacuna_pnp_iff.mpr hPNP
         modularidade := P.modularidade
-        mordellWeil := ATK.MordellWeilGeral.mordellWeil
         bsdB6 := P.bsdB6
         bsdO6 := h6
         bsdO7 := h7
@@ -107,7 +109,7 @@ theorem explosao_de_obstrucao (o : ObstrucaoNS) :
       ∀ B : ℝ, ∃ t ∈ Set.Ico 0 T, B < ATK.LigacaoNS.modeloNS.enstrophy d t := by
   obtain ⟨ν, hν, u₀, hdiv, hg⟩ := o
   have hd : ATK.LigacaoNS.Admissivel (ν, ⇑u₀) := ⟨hν, ⟨u₀, rfl⟩, hdiv⟩
-  exact ⟨(ν, ⇑u₀), hd, ATK.NSCriterio.criterio (ν, ⇑u₀) hd hg⟩
+  exact ⟨(ν, ⇑u₀), hd, (ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion_iff_classical _).mp ATK.NSCriterio.criterio (ν, ⇑u₀) hd hg⟩
 
 /-- Obstrução de P ≠ NP: SAT em P (máquinas de Turing da Mathlib). -/
 def ObstrucaoPNP : Prop := ATK.ModeloPNP.SAT ∈ ATK.ModeloPNP.modeloPNP.P
@@ -219,3 +221,49 @@ end ATK.CadeiaCompleta
 #print axioms ATK.CadeiaCompleta.bsd_esvazia
 #print axioms ATK.CadeiaCompleta.hodge_esvazia
 #print axioms ATK.CadeiaCompleta.ym_esvazia
+
+namespace ATK.CadeiaCompleta
+
+/-- Exact obstruction indicator, not an independent proof of emptiness. -/
+noncomputable def obstructionBoundary (P : Prop) : ℝ≥0∞ := by
+  classical
+  exact if P then ⊤ else 0
+
+theorem obstructionBoundary_zero (P : Prop) :
+    obstructionBoundary P = 0 ↔ ¬ P := by
+  classical
+  by_cases h : P <;> simp [obstructionBoundary, h]
+
+theorem obstructionBoundary_top (P : Prop) :
+    obstructionBoundary P = ⊤ ↔ P := by
+  classical
+  by_cases h : P <;> simp [obstructionBoundary, h]
+
+theorem obstructionBoundary_bounds (P : Prop) :
+    0 ≤ obstructionBoundary P ∧ obstructionBoundary P ≤ ⊤ :=
+  ⟨bot_le, le_top⟩
+
+theorem final_root_iff_exact_boundary
+    {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
+    (hE : ATK.PonteNS.EnstrofiaGlobal) (hC : ATK.ResiduoYM.OSConverse Y)
+    (c f pr e : Prop) :
+    Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) ↔
+      c ∧ f ∧ pr ∧ e ∧ Pontes H Y ∧
+        obstructionBoundary (¬ SemObstrucoes H Y) = 0 := by
+  classical
+  rw [obstructionBoundary_zero, not_not]
+  exact final_root_iff_sem_obstrucoes hE hC c f pr e
+
+theorem exact_boundary_refutes
+    {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
+    {c f pr e : Prop}
+    (h : obstructionBoundary (¬ SemObstrucoes H Y) = ⊤) :
+    IsEmpty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
+  refutacao_esvazia ((obstructionBoundary_top _).mp h)
+
+end ATK.CadeiaCompleta
+
+#print axioms ATK.CadeiaCompleta.final_root_iff_exact_boundary
+#print axioms ATK.CadeiaCompleta.exact_boundary_refutes

@@ -445,6 +445,56 @@ theorem riemann_de_dissipacao (hB : BaezDuarteCriterion) {δ : ℕ → ℝ}
     (hstep : ∀ n, DN (n + 1) ≤ DN n - δ n) (hsum : HasSum δ (DN 0)) : RiemannHypothesis :=
   hB (dissipacao_total DN_nonneg hstep hsum)
 
+
+/-- The original seven-state semantics now consumes an arbitrary actual
+    trajectory carrying a certified leading scale, not only a monomial. -/
+theorem comporta_scaled_trajectory (p : GermWithScale) :
+    Comporta (𝓝[>] (0:ℝ)) p.trajectory (ponto7 p.scale) := by
+  unfold ponto7
+  split_ifs with h1 h2 h3
+  · exact p.limit_zero h1
+  · exact ⟨p.scale.a,p.scale.a_ne,p.limit_finite h2⟩
+  · exact p.limit_positive_infinity (by omega) h3
+  · have ha : p.scale.a<0 := lt_of_le_of_ne (le_of_not_gt h3) p.scale.a_ne
+    exact p.limit_negative_infinity (by omega) ha
+
+theorem comporta_scaled_product (p q : GermWithScale) :
+    Comporta (𝓝[>] (0:ℝ)) (fun t => p.trajectory t*q.trajectory t)
+      (ponto7 (p.scale.mul q.scale)) :=
+  comporta_scaled_trajectory (p.mul q)
+
+theorem comporta_scaled_quotient (p q : GermWithScale) :
+    Comporta (𝓝[>] (0:ℝ)) (fun t => p.trajectory t/q.trajectory t)
+      (ponto7 (p.scale.div q.scale)) :=
+  comporta_scaled_trajectory (p.div q)
+
+theorem comporta_scaled_sum_distinct_order (p q : GermWithScale)
+    (h : p.scale.m<q.scale.m) :
+    Comporta (𝓝[>] (0:ℝ)) (fun t => p.trajectory t+q.trajectory t)
+      (ponto7 p.scale) :=
+  comporta_scaled_trajectory (p.addLowerOrder q h)
+
+#print axioms comporta_scaled_trajectory
+#print axioms comporta_scaled_product
+#print axioms comporta_scaled_quotient
+#print axioms comporta_scaled_sum_distinct_order
+
+
+/-- Transport an actual certified scaled trajectory into the original
+    oriented-zero carrier used at the terminal interface. -/
+noncomputable def scaled_positive_oriented_zero (p : GermWithScale)
+    (hm : 0<p.scale.m) (ha : 0<p.scale.a) : ATK.OrientedZero.OrientedRealZero :=
+  .fromPositive ⟨fun n => p.trajectory (((2*n+1:ℕ):ℝ)⁻¹),
+    by simpa [Function.comp_def] using (p.limit_positive_zero hm ha).comp (seq_tendsto 0)⟩
+
+noncomputable def scaled_negative_oriented_zero (p : GermWithScale)
+    (hm : 0<p.scale.m) (ha : p.scale.a<0) : ATK.OrientedZero.OrientedRealZero :=
+  .fromNegative ⟨fun n => p.trajectory (((2*n+1:ℕ):ℝ)⁻¹),
+    by simpa [Function.comp_def] using (p.limit_negative_zero hm ha).comp (seq_tendsto 0)⟩
+
+#print axioms scaled_positive_oriented_zero
+#print axioms scaled_negative_oriented_zero
+
 end ATK.IndeterminacyStates
 
 #print axioms ATK.IndeterminacyStates.classificacao_exaustiva

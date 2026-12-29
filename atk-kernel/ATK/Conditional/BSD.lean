@@ -1,4 +1,6 @@
+import ATK.OrientedZero
 import Mathlib.Order.Basic
+import Mathlib.Algebra.Order.Ring.Int
 
 /-!
 # Condicional — Birch e Swinnerton-Dyer
@@ -36,7 +38,7 @@ structure BSDModel where
 
 /-- Parte de posto do enunciado. -/
 def BSDRank (M : BSDModel.{u}) : Prop :=
-  ∀ E, M.analyticRank E = M.rank E
+  ∀ E, ATK.OrientedZero.QualifiedZero .arithmeticRank ((M.analyticRank E : ℤ) - (M.rank E : ℤ))
 
 /-- Enunciado-alvo completo (posto + fórmula refinada). -/
 def BSDFull (M : BSDModel.{u}) : Prop :=
@@ -48,7 +50,25 @@ def GrossZagierKolyvagin (M : BSDModel.{u}) : Prop :=
 
 /-- HIPÓTESE ABERTA: posto analítico ≥ 2. -/
 def RankOpen (M : BSDModel.{u}) : Prop :=
-  ∀ E, 2 ≤ M.analyticRank E → M.rank E = M.analyticRank E
+  ∀ E, 2 ≤ M.analyticRank E → ATK.OrientedZero.QualifiedZero .arithmeticRank ((M.rank E : ℤ) - (M.analyticRank E : ℤ))
+
+/-- Integer lattice rigidity: the strict unit absolute-gap criterion is exactly equality. -/
+theorem absRankGap_lt_one_iff (a b : ℕ) :
+    |(a : ℤ) - (b : ℤ)| < 1 ↔ a = b := by
+  rw [abs_lt]
+  omega
+
+/-- Fidelity to the original universal rank equation. -/
+theorem bsdRank_iff_eq (M : BSDModel.{u}) :
+    BSDRank M ↔ ∀ E, M.analyticRank E = M.rank E := by
+  unfold BSDRank
+  simp only [ATK.OrientedZero.qualified_iff, sub_eq_zero, Int.ofNat_inj]
+
+/-- Fidelity to the original residual rank equation. -/
+theorem rankOpen_iff_eq (M : BSDModel.{u}) :
+    RankOpen M ↔ ∀ E, 2 ≤ M.analyticRank E → M.rank E = M.analyticRank E := by
+  unfold RankOpen
+  simp only [ATK.OrientedZero.qualified_iff, sub_eq_zero, Int.ofNat_inj]
 
 /-- HIPÓTESE ABERTA: fórmula refinada. -/
 def RefinedOpen (M : BSDModel.{u}) : Prop :=
@@ -56,6 +76,8 @@ def RefinedOpen (M : BSDModel.{u}) : Prop :=
 
 theorem bsd_rank_conditional {M : BSDModel.{u}}
     (hBridge : GrossZagierKolyvagin M) (hOpen : RankOpen M) : BSDRank M := by
+  rw [bsdRank_iff_eq]
+  rw [rankOpen_iff_eq] at hOpen
   intro E
   by_cases h : M.analyticRank E ≤ 1
   · exact (hBridge E h).symm
@@ -69,5 +91,8 @@ theorem bsd_conditional {M : BSDModel.{u}}
 
 end ATK.Conditional.BSD
 
+#print axioms ATK.Conditional.BSD.absRankGap_lt_one_iff
+#print axioms ATK.Conditional.BSD.bsdRank_iff_eq
+#print axioms ATK.Conditional.BSD.rankOpen_iff_eq
 #print axioms ATK.Conditional.BSD.bsd_rank_conditional
 #print axioms ATK.Conditional.BSD.bsd_conditional
