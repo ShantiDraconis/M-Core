@@ -226,6 +226,35 @@ theorem exactEdgeCut_empty (h : ∀ u v, ¬ G.Adj u v) :
   simp [exactEdgeCut, he]
 
 
+/-- Explicit spectral lower bound, not the exact eigenvalue. -/
+noncomputable def exactSpectralBound (G : SimpleGraph V) [DecidableRel G.Adj]
+    (w : V → V → ℝ) : ℝ :=
+  exactEdgeCut G w / (Fintype.card V : ℝ) ^ 2
+
+theorem exactSpectralBound_pos (hconn : G.Connected)
+    (hw : ∀ u v, G.Adj u v → 0 < w u v) :
+    0 < exactSpectralBound G w :=
+  constante_gap_pos hconn (exactEdgeCut_pos hw)
+
+theorem exactEdgeCut_le_one : exactEdgeCut G w ≤ 1 := by
+  classical
+  unfold exactEdgeCut
+  apply Finset.min'_le
+  exact Finset.mem_insert_self _ _
+
+theorem exactSpectralBound_le (hconn : G.Connected) :
+    exactSpectralBound G w ≤ 1 / (Fintype.card V : ℝ) ^ 2 := by
+  unfold exactSpectralBound
+  exact div_le_div_of_nonneg_right exactEdgeCut_le_one (sq_nonneg _)
+
+theorem exactSpectralBound_energy (hconn : G.Connected)
+    (hw0 : ∀ u v, 0 ≤ w u v)
+    (hw : ∀ u v, G.Adj u v → 0 < w u v) (f : V → ℝ) :
+    haveI : Nonempty V := hconn.nonempty
+    exactSpectralBound G w * ∑ v, (f v - media f) ^ 2 ≤ energia w f :=
+  gap_grafo_exact hconn hw0 hw f
+
+
 end Pesos
 
 end ATK.GapGrafo
@@ -242,3 +271,7 @@ end ATK.GapGrafo
 
 #print axioms ATK.GapGrafo.exactEdgeCut_iff
 #print axioms ATK.GapGrafo.exactEdgeCut_empty
+
+#print axioms ATK.GapGrafo.exactSpectralBound_pos
+#print axioms ATK.GapGrafo.exactSpectralBound_le
+#print axioms ATK.GapGrafo.exactSpectralBound_energy
