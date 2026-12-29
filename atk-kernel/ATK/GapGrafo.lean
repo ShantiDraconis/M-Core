@@ -160,6 +160,41 @@ theorem constante_gap_pos (hconn : G.Connected) (hc : 0 < c) :
   have : (0 : ℝ) < Fintype.card V := by exact_mod_cast Fintype.card_pos
   positivity
 
+/-- Exact finite edge-weight cut, including the empty edge set. -/
+noncomputable def exactEdgeCut (G : SimpleGraph V) [DecidableRel G.Adj]
+    (w : V → V → ℝ) : ℝ :=
+  (Finset.insert 1 ((Finset.univ.filter (fun x : V × V => G.Adj x.1 x.2)).image
+    (fun x => w x.1 x.2))).min' (Finset.insert_nonempty _ _)
+
+theorem exactEdgeCut_pos (hw : ∀ u v, G.Adj u v → 0 < w u v) :
+    0 < exactEdgeCut G w := by
+  classical
+  unfold exactEdgeCut
+  apply (Finset.lt_min'_iff _).2
+  intro a ha
+  rcases Finset.mem_insert.mp ha with h | h
+  · subst a
+    norm_num
+  · obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp h
+    exact hw x.1 x.2 (Finset.mem_filter.mp hx).2
+
+theorem exactEdgeCut_le (u v : V) (h : G.Adj u v) :
+    exactEdgeCut G w ≤ w u v := by
+  classical
+  unfold exactEdgeCut
+  apply Finset.min'_le
+  exact Finset.mem_insert_of_mem (Finset.mem_image.mpr
+    ⟨(u,v), Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩, rfl⟩)
+
+/-- Original spectral consumer with the scalar cut supplied internally. -/
+theorem gap_grafo_exact (hconn : G.Connected) (hw0 : ∀ u v, 0 ≤ w u v)
+    (hw : ∀ u v, G.Adj u v → 0 < w u v) (f : V → ℝ) :
+    haveI : Nonempty V := hconn.nonempty
+    exactEdgeCut G w / (Fintype.card V : ℝ) ^ 2 *
+      ∑ v, (f v - media f) ^ 2 ≤ energia w f :=
+  gap_grafo hconn hw0 (exactEdgeCut_pos hw) (fun u v h => exactEdgeCut_le u v h) f
+
+
 end Pesos
 
 end ATK.GapGrafo
@@ -171,3 +206,5 @@ end ATK.GapGrafo
 #print axioms ATK.GapGrafo.poincare_grafo
 #print axioms ATK.GapGrafo.gap_grafo
 #print axioms ATK.GapGrafo.constante_gap_pos
+
+#print axioms ATK.GapGrafo.gap_grafo_exact
