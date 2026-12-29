@@ -42,4 +42,43 @@ theorem independent_compensation (x y z a b c : ℝ) :
 #print axioms energy_cross
 #print axioms model_energy
 #print axioms independent_compensation
+
+/-- Preserve indexed components, tails, scales and orientation independently.
+    The ambient topology is supplied by the type of the projection. -/
+structure IntegralState (I X : Type*) where
+  components : I → X
+  tails : I → X
+  scales : I → ℝ
+  orientation : I → ℝ
+  history : List (X → X)
+
+def IntegralState.projection {I X : Type*} [Add X]
+    (s : IntegralState I X) (i : I) : X :=
+  s.components i + s.tails i
+
+def ExactNull {I X : Type*} [Add X] [Zero X]
+    (s : IntegralState I X) : Prop :=
+  ∀ i, s.projection i = 0
+
+def LimitNull {I X : Type*} [Add X] [Zero X] [TopologicalSpace X]
+    (s : ℕ → IntegralState I X) : Prop :=
+  ∀ i, Filter.Tendsto (fun n => (s n).projection i)
+    Filter.atTop (nhds 0)
+
+theorem exactNull_iff_compensation {I X : Type*} [AddGroup X]
+    (s : IntegralState I X) :
+    ExactNull s ↔ ∀ i, s.tails i = -s.components i := by
+  constructor
+  · intro h i
+    have hi := h i
+    change s.components i + s.tails i = 0 at hi
+    calc
+      s.tails i = -s.components i + (s.components i + s.tails i) := by simp [← add_assoc]
+      _ = -s.components i := by rw [hi, add_zero]
+  · intro h i
+    change s.components i + s.tails i = 0
+    rw [h i, add_neg_cancel]
+
+#print axioms exactNull_iff_compensation
+
 end ATK.LURNI
