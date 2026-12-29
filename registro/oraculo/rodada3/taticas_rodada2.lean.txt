@@ -1,0 +1,92 @@
+import ATK.Oraculo.Pecas20261229
+import ATK.Oraculo.Folhas20261229
+set_option maxHeartbeats 100000
+open ATK.Termos
+-- ALVO rh_altura14
+theorem rodada2_rh_altura14 : ATK.Oraculo.Pecas.ZAte (1 - 1 / (128 * ATK.ZetaRegiao.A 14)) 14 := by
+  try (unfold ATK.Oraculo.Pecas.ZAte)
+  intros
+  try (repeat' constructor)
+  try intros
+  trace_state
+  first | positivity | linarith | nlinarith | gcongr | field_simp | norm_num | simp | omega | aesop
+-- ALVO beal_21_3_3_4
+theorem rodada2_beal_21_3_3_4 : ATK.Oraculo.Pecas.PecaBealAte 21 3 3 4 := by
+  try (unfold ATK.Oraculo.Pecas.PecaBealAte)
+  intros
+  try (repeat' constructor)
+  try intros
+  trace_state
+  first | positivity | linarith | nlinarith | gcongr | field_simp | norm_num | simp | omega | aesop
+-- ALVO nsO3_peca
+theorem rodada2_nsO3_peca : ∀ u₀, ATK.Oraculo.Coexistencia.PecaNS ATK.LigacaoNS.modeloNS u₀ := by
+  try (simp only [ATK.Oraculo.Coexistencia.PecaNS])
+  intros
+  try (repeat' constructor)
+  try intros
+  trace_state
+  first | positivity | linarith | nlinarith | gcongr | field_simp | norm_num | simp | omega | aesop
+-- ALVO bsdB6_peca
+theorem rodada2_bsdB6_peca : ∀ E, ATK.Oraculo.Coexistencia.PecaB6 ATK.BSDRefinada.modeloCompleto E := by
+  try (simp only [ATK.Oraculo.Coexistencia.PecaB6])
+  intros
+  try (repeat' constructor)
+  try intros
+  trace_state
+  first | positivity | linarith | nlinarith | gcongr | field_simp | norm_num | simp | omega | aesop
+-- ALVO bsdO6_peca
+theorem rodada2_bsdO6_peca : ∀ E, ATK.Oraculo.Coexistencia.PecaO6 ATK.BSDRefinada.modeloCompleto E := by
+  try (simp only [ATK.Oraculo.Coexistencia.PecaO6])
+  intros
+  try (repeat' constructor)
+  try intros
+  trace_state
+  first | positivity | linarith | nlinarith | gcongr | field_simp | norm_num | simp | omega | aesop
+-- ALVO bsdO7_peca
+theorem rodada2_bsdO7_peca : ∀ E, ATK.Oraculo.Coexistencia.PecaO7 ATK.BSDRefinada.modeloCompleto E := by
+  try (simp only [ATK.Oraculo.Coexistencia.PecaO7])
+  intros
+  try (repeat' constructor)
+  try intros
+  trace_state
+  first | positivity | linarith | nlinarith | gcongr | field_simp | norm_num | simp | omega | aesop
+-- ALVO hodgeB5_peca
+theorem rodada2_hodgeB5_peca : ∀ (H : ATK.Conditional.Hodge.HodgeModel.{0, 0}) X p, ATK.Oraculo.Coexistencia.PecaB5 H X p := by
+  try (simp only [ATK.Oraculo.Coexistencia.PecaB5])
+  intros
+  try (repeat' constructor)
+  try intros
+  trace_state
+  first | positivity | linarith | nlinarith | gcongr | field_simp | norm_num | simp | omega | aesop
+-- ALVO hodgeO5_peca
+theorem rodada2_hodgeO5_peca : ∀ (H : ATK.Conditional.Hodge.HodgeModel.{0, 0}) X p, ATK.Oraculo.Coexistencia.PecaO5 H X p := by
+  try (simp only [ATK.Oraculo.Coexistencia.PecaO5])
+  intros
+  try (repeat' constructor)
+  try intros
+  trace_state
+  first | positivity | linarith | nlinarith | gcongr | field_simp | norm_num | simp | omega | aesop
+-- ALVO ymB7_peca
+theorem rodada2_ymB7_peca : ∀ (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) G, ATK.Oraculo.Coexistencia.PecaB7 Y G := by
+  try (simp only [ATK.Oraculo.Coexistencia.PecaB7])
+  intros
+  try (repeat' constructor)
+  try intros
+  trace_state
+  first | positivity | linarith | nlinarith | gcongr | field_simp | norm_num | simp | omega | aesop
+-- ALVO ymO8_peca
+theorem rodada2_ymO8_peca : ∀ (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) G, ATK.Oraculo.Coexistencia.PecaO8 Y G := by
+  try (simp only [ATK.Oraculo.Coexistencia.PecaO8])
+  intros
+  try (repeat' constructor)
+  try intros
+  trace_state
+  first | positivity | linarith | nlinarith | gcongr | field_simp | norm_num | simp | omega | aesop
+-- ALVO pnp_folha
+theorem rodada2_pnp_folha : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT := by
+  try (simp only [PNP.produtorO4])
+  intros
+  try (repeat' constructor)
+  try intros
+  trace_state
+  first | positivity | linarith | nlinarith | gcongr | field_simp | norm_num | simp | omega | aesop
