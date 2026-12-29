@@ -260,29 +260,71 @@ theorem zero_pow_zero_tendsto (m : ℕ) (c : ℝ) :
 
 /-! ## 3. A constante `I = 0 ⊘ 0` -/
 
-/-- Reais estendidos com a constante de indeterminação `I` (= `none`). -/
-abbrev RI := Option ℝ
+/-- Typed indeterminacy is a constructor, not an absent or null value. -/
+inductive ExactValue (α : Type*) where
+  | determined : α → ExactValue α
+  | indeterminate : ExactValue α
+
+abbrev RI := ExactValue ℝ
+
+/-- Exact correspondence with the prior Option representation, for compatibility. -/
+def exactValueEquivOption (α : Type*) : ExactValue α ≃ Option α where
+  toFun
+    | .determined a => some a
+    | .indeterminate => none
+  invFun
+    | some a => .determined a
+    | none => .indeterminate
+  left_inv := by intro x; cases x <;> rfl
+  right_inv := by intro x; cases x <;> rfl
 
 /-- A constante `I`. -/
-def I : RI := none
+def I : RI := .indeterminate
 
 /-- Inclusão de ℝ. -/
-def ι (x : ℝ) : RI := some x
+def ι (x : ℝ) : RI := .determined x
 
 /-- Divisão estendida: total, com `x ⊘ 0 = I`. -/
 noncomputable def divI : RI → RI → RI
-  | some a, some b => if b = 0 then none else some (a / b)
-  | _, _ => none
+  | .determined a, .determined b => if b = 0 then .indeterminate else .determined (a / b)
+  | _, _ => .indeterminate
 
 /-- Soma estendida (`I` absorvente). -/
 def addI : RI → RI → RI
-  | some a, some b => some (a + b)
-  | _, _ => none
+  | .determined a, .determined b => .determined (a + b)
+  | _, _ => .indeterminate
 
 /-- Produto estendido (`I` absorvente). -/
 def mulI : RI → RI → RI
-  | some a, some b => some (a * b)
-  | _, _ => none
+  | .determined a, .determined b => .determined (a * b)
+  | _, _ => .indeterminate
+
+/-- The new constructors preserve each original operation exactly. -/
+theorem divI_legacy (x y : RI) :
+    exactValueEquivOption ℝ (divI x y) =
+      (match exactValueEquivOption ℝ x, exactValueEquivOption ℝ y with
+       | some a, some b => if b = 0 then none else some (a/b)
+       | _, _ => none) := by
+  cases x with
+  | indeterminate => cases y <;> rfl
+  | determined a =>
+    cases y with
+    | indeterminate => rfl
+    | determined b => by_cases h : b = 0 <;> simp [divI, exactValueEquivOption, h]
+
+theorem addI_legacy (x y : RI) :
+    exactValueEquivOption ℝ (addI x y) =
+      (match exactValueEquivOption ℝ x, exactValueEquivOption ℝ y with
+       | some a, some b => some (a+b)
+       | _, _ => none) := by
+  cases x <;> cases y <;> rfl
+
+theorem mulI_legacy (x y : RI) :
+    exactValueEquivOption ℝ (mulI x y) =
+      (match exactValueEquivOption ℝ x, exactValueEquivOption ℝ y with
+       | some a, some b => some (a*b)
+       | _, _ => none) := by
+  cases x <;> cases y <;> rfl
 
 /-- **`0 ⊘ 0 = I`.** -/
 theorem zero_divI_zero : divI (ι 0) (ι 0) = I := by simp [divI, ι, I]
@@ -290,7 +332,7 @@ theorem zero_divI_zero : divI (ι 0) (ι 0) = I := by simp [divI, ι, I]
 theorem divI_of_ne {a b : ℝ} (hb : b ≠ 0) : divI (ι a) (ι b) = ι (a / b) := by
   simp [divI, ι, hb]
 
-theorem ι_injective : Function.Injective ι := Option.some_injective ℝ
+theorem ι_injective : Function.Injective ι := by intro a b h; exact ExactValue.determined.inj h
 
 theorem I_ne_ι (x : ℝ) : I ≠ ι x := by simp [I, ι]
 
@@ -311,16 +353,16 @@ theorem nao_anel : mulI (ι 0) I ≠ ι 0 := by
 
 /-- Hipótese de Riemann enunciada na extensão com `I` (zeros lidos via `ι`). -/
 def RiemannHypothesisI : Prop :=
-  ∀ s : ℂ, (some (riemannZeta s) : Option ℂ) = some 0 →
+  ∀ s : ℂ, (ExactValue.determined (riemannZeta s) : ExactValue ℂ) = ExactValue.determined 0 →
     (¬∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 → s.re = 1 / 2
 
 /-- **A constante `I` não move nenhum zero**: RH na extensão é exatamente RH. -/
 theorem RH_I_iff : RiemannHypothesisI ↔ RiemannHypothesis := by
   constructor
   · intro h s hs htriv hs1
-    exact h s (congrArg some hs) htriv hs1
+    exact h s (congrArg ExactValue.determined hs) htriv hs1
   · intro h s hs htriv hs1
-    exact h s (Option.some_injective _ hs) htriv hs1
+    exact h s (ExactValue.determined.inj hs) htriv hs1
 
 /-! ## 4. Lógica de 4 estados (Belnap–Dunn) -/
 
@@ -440,6 +482,371 @@ theorem monotona_nao_basta :
   · intro hK
     exact hnt (log_majorante_tendsto (fun N => le_trans (by norm_num) (hge N)) hK)
 
+
+/-- An actual trajectory with a certified dominant monomial, not merely
+    a nominal zero/infinity or an arbitrary selected scale. -/
+structure GermWithScale where
+  trajectory : ℝ → ℝ
+  scale : Ponto
+  normalized : Tendsto (fun t => trajectory t / scale.germe t) (𝓝[>] (0:ℝ)) (𝓝 1)
+
+namespace GermWithScale
+
+theorem scale_ne (p : GermWithScale) {t : ℝ} (ht : 0<t) : p.scale.germe t ≠ 0 :=
+  mul_ne_zero p.scale.a_ne (zpow_ne_zero _ ht.ne')
+
+theorem normalized_eventually_positive (p : GermWithScale) :
+    ∀ᶠ t in 𝓝[>] (0:ℝ), 0 < p.trajectory t / p.scale.germe t :=
+  p.normalized.eventually (lt_mem_nhds (by norm_num : (0:ℝ)<1))
+
+theorem trajectory_eventually_nonzero (p : GermWithScale) :
+    ∀ᶠ t in 𝓝[>] (0:ℝ), p.trajectory t ≠ 0 := by
+  filter_upwards [p.normalized_eventually_positive] with t ht
+  intro h
+  rw [h,zero_div] at ht
+  exact (lt_irrefl _ ht)
+
+noncomputable def mul (p q : GermWithScale) : GermWithScale where
+  trajectory := fun t => p.trajectory t*q.trajectory t
+  scale := p.scale.mul q.scale
+  normalized := by
+    have h := p.normalized.mul q.normalized
+    rw [mul_one] at h
+    refine h.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with t ht
+    have ht' : 0<t := ht
+    rw [Ponto.germe_mul _ _ ht'.ne']
+    exact div_mul_div_comm (p.trajectory t) (p.scale.germe t) (q.trajectory t) (q.scale.germe t)
+
+noncomputable def div (p q : GermWithScale) : GermWithScale where
+  trajectory := fun t => p.trajectory t/q.trajectory t
+  scale := p.scale.div q.scale
+  normalized := by
+    have h := p.normalized.div q.normalized (one_ne_zero : (1:ℝ) ≠ 0)
+    rw [div_one] at h
+    refine h.congr' ?_
+    filter_upwards [self_mem_nhdsWithin,q.trajectory_eventually_nonzero] with t ht hq
+    have ht' : 0<t := ht
+    show (p.trajectory t / p.scale.germe t) / (q.trajectory t / q.scale.germe t) =
+      (p.trajectory t / q.trajectory t) / (p.scale.div q.scale).germe t
+    rw [Ponto.germe_div _ _ ht'.ne']
+    field_simp [p.scale_ne ht',q.scale_ne ht',hq]
+
+/-- The original operand and its scale stay present even when the
+    scalar projection tends to zero. -/
+theorem limit_zero (p : GermWithScale) (horder : 0 < p.scale.m) :
+    Tendsto p.trajectory (𝓝[>] (0:ℝ)) (𝓝 0) := by
+  have h := p.normalized.mul (Ponto.estado_zero_tendsto p.scale horder)
+  rw [mul_zero] at h
+  refine h.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with t ht
+  exact div_mul_cancel₀ _ (p.scale_ne ht)
+
+/-- Exact finite coefficient, with order zero, not a truncated scalar. -/
+theorem limit_finite (p : GermWithScale) (horder : p.scale.m = 0) :
+    Tendsto p.trajectory (𝓝[>] (0:ℝ)) (𝓝 p.scale.a) := by
+  have hscale : Tendsto p.scale.germe (𝓝[>] (0:ℝ)) (𝓝 p.scale.a) := by
+    have he : p.scale.germe = (fun _ : ℝ => p.scale.a) := by
+      funext t
+      simp [Ponto.germe,horder]
+    rw [he]
+    exact tendsto_const_nhds
+  have h := p.normalized.mul hscale
+  rw [one_mul] at h
+  refine h.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with t ht
+  exact div_mul_cancel₀ _ (p.scale_ne ht)
+
+/-- Sign is derived from the actual normalized trajectory. -/
+theorem eventually_pos (p : GermWithScale) (ha : 0<p.scale.a) :
+    ∀ᶠ t in 𝓝[>] (0:ℝ), 0 < p.trajectory t := by
+  filter_upwards [self_mem_nhdsWithin,p.normalized_eventually_positive] with t ht h
+  have ht' : 0<t := ht
+  have hs : 0<p.scale.germe t := mul_pos ha (zpow_pos ht' _)
+  exact (div_pos_iff_of_pos_right hs).mp h
+
+theorem eventually_neg (p : GermWithScale) (ha : p.scale.a<0) :
+    ∀ᶠ t in 𝓝[>] (0:ℝ), p.trajectory t < 0 := by
+  filter_upwards [self_mem_nhdsWithin,p.normalized_eventually_positive] with t ht h
+  have ht' : 0<t := ht
+  have hs : p.scale.germe t<0 := mul_neg_of_neg_of_pos ha (zpow_pos ht' _)
+  rcases div_pos_iff.mp h with ⟨_,hp⟩ | ⟨hn,_⟩
+  · exact False.elim (not_lt_of_ge hp.le hs)
+  · exact hn
+
+/-- One-sided zero retains the sign of approach and does not assert
+    equality to zero at any finite point. -/
+theorem limit_positive_zero (p : GermWithScale) (hm : 0<p.scale.m) (ha : 0<p.scale.a) :
+    Tendsto p.trajectory (𝓝[>] (0:ℝ)) (𝓝[>] 0) :=
+  tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ (p.limit_zero hm) (p.eventually_pos ha)
+
+theorem limit_negative_zero (p : GermWithScale) (hm : 0<p.scale.m) (ha : p.scale.a<0) :
+    Tendsto p.trajectory (𝓝[>] (0:ℝ)) (𝓝[<] 0) :=
+  tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ (p.limit_zero hm) (p.eventually_neg ha)
+
+/-- Positive divergence follows from the actual scale and the normalized
+    ratio; a positive coefficient is not interpreted as a guessed infinity. -/
+theorem limit_positive_infinity (p : GermWithScale) (hm : p.scale.m<0) (ha : 0<p.scale.a) :
+    Tendsto p.trajectory (𝓝[>] (0:ℝ)) atTop := by
+  have hscale := (Ponto.estado_infinito_tendsto p.scale hm ha).const_mul_atTop (by norm_num : (0:ℝ)<1/2)
+  apply tendsto_atTop_mono' _ _ hscale
+  have hr := p.normalized.eventually (lt_mem_nhds (by norm_num : (1/2:ℝ)<1))
+  filter_upwards [self_mem_nhdsWithin,hr] with t ht h
+  have ht' : 0<t := ht
+  have hs : 0<p.scale.germe t := mul_pos ha (zpow_pos ht' _)
+  exact le_of_lt ((lt_div_iff₀ hs).mp h)
+
+/-- Cancellation of identical dominant scales: the residual's ratio is
+    genuinely zero in the limit, but the residual itself need not vanish. -/
+theorem equal_scale_cancellation (p q : GermWithScale) (h : p.scale = q.scale) :
+    Tendsto (fun t => (p.trajectory t-q.trajectory t)/p.scale.germe t)
+      (𝓝[>] (0:ℝ)) (𝓝 0) := by
+  have hq := q.normalized
+  rw [←h] at hq
+  have hh := p.normalized.sub hq
+  rw [sub_self] at hh
+  simpa only [sub_div] using hh
+
+
+/-- Negation preserves the trajectory and flips the coefficient,
+    hence preserves order while reversing orientation. -/
+noncomputable def neg (p : GermWithScale) : GermWithScale where
+  trajectory := fun t => -p.trajectory t
+  scale := ⟨-p.scale.a,p.scale.m,neg_ne_zero.mpr p.scale.a_ne⟩
+  normalized := by
+    refine p.normalized.congr' ?_
+    filter_upwards with t
+    simp only [Ponto.germe,neg_mul,neg_div_neg_eq]
+
+theorem limit_negative_infinity (p : GermWithScale) (hm : p.scale.m<0)
+    (ha : p.scale.a<0) : Tendsto p.trajectory (𝓝[>] (0:ℝ)) atBot := by
+  have h := (p.neg).limit_positive_infinity hm (neg_pos.mpr ha)
+  have hh := tendsto_neg_atTop_atBot.comp h
+  simpa [Function.comp_def,neg] using hh
+
+/-- Genuine dominant-order addition: higher order is negligible after
+    normalization, but its original function is not erased. -/
+noncomputable def addLowerOrder (p q : GermWithScale) (hm : p.scale.m < q.scale.m) :
+    GermWithScale where
+  trajectory := fun t => p.trajectory t+q.trajectory t
+  scale := p.scale
+  normalized := by
+    have horder : 0 < (q.scale.div p.scale).m := by
+      change 0 < q.scale.m-p.scale.m
+      omega
+    have hscale := Ponto.estado_zero_tendsto (q.scale.div p.scale) horder
+    have hq := q.normalized.mul hscale
+    rw [mul_zero] at hq
+    have h := p.normalized.add hq
+    rw [add_zero] at h
+    refine h.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with t ht
+    have ht' : 0<t := ht
+    show p.trajectory t/p.scale.germe t +
+      q.trajectory t/q.scale.germe t*(q.scale.div p.scale).germe t =
+      (p.trajectory t+q.trajectory t)/p.scale.germe t
+    rw [Ponto.germe_div _ _ ht'.ne']
+    field_simp [p.scale_ne ht',q.scale_ne ht']
+
+/-- Equal orders are resolved only when the coefficients do not cancel.
+    Otherwise equal_scale_cancellation records a vanishing normalized
+    residual without claiming an exact zero or inventing the next order. -/
+noncomputable def addSameOrder (p q : GermWithScale) (hm : p.scale.m=q.scale.m)
+    (hc : p.scale.a+q.scale.a ≠ 0) : GermWithScale where
+  trajectory := fun t => p.trajectory t+q.trajectory t
+  scale := ⟨p.scale.a+q.scale.a,p.scale.m,hc⟩
+  normalized := by
+    have h := ((p.normalized.const_mul p.scale.a).add
+      (q.normalized.const_mul q.scale.a)).div_const (p.scale.a+q.scale.a)
+    simp only [mul_one,div_self hc] at h
+    refine h.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with t ht
+    have ht' : 0<t := ht
+    have ht0 : t^p.scale.m ≠ 0 := zpow_ne_zero _ ht'.ne'
+    show (p.scale.a*(p.trajectory t/p.scale.germe t)+
+            q.scale.a*(q.trajectory t/q.scale.germe t))/(p.scale.a+q.scale.a) =
+      (p.trajectory t+q.trajectory t)/((p.scale.a+q.scale.a)*t^p.scale.m)
+    simp only [Ponto.germe,←hm]
+    field_simp [p.scale.a_ne,q.scale.a_ne,hc,ht0]
+
+#print axioms GermWithScale.neg
+#print axioms GermWithScale.limit_negative_infinity
+#print axioms GermWithScale.addLowerOrder
+#print axioms GermWithScale.addSameOrder
+
+
+/-- Tolerance is a certified eventual bound on the normalized error,
+    not an assertion of exact equality. -/
+theorem normalized_tolerance (p : GermWithScale) (ε : ℝ) (hε : 0<ε) :
+    ∀ᶠ t in 𝓝[>] (0:ℝ), |p.trajectory t/p.scale.germe t-1|<ε := by
+  have h := (Metric.tendsto_nhds.mp p.normalized) ε hε
+  simpa only [Real.dist_eq] using h
+
+/-- Exact eventual agreement is strictly a stronger requirement than
+    merely having a dominant scale. -/
+theorem normalized_exact_iff (p : GermWithScale) :
+    (∀ᶠ t in 𝓝[>] (0:ℝ), p.trajectory t/p.scale.germe t=1) ↔
+      p.trajectory =ᶠ[𝓝[>] (0:ℝ)] p.scale.germe := by
+  constructor
+  · intro h
+    filter_upwards [h,self_mem_nhdsWithin] with t ht ht0
+    exact (div_eq_one_iff_eq (p.scale_ne ht0)).mp ht
+  · intro h
+    filter_upwards [h,self_mem_nhdsWithin] with t ht ht0
+    rw [ht,div_self (p.scale_ne ht0)]
+
+#print axioms GermWithScale.normalized_tolerance
+#print axioms GermWithScale.normalized_exact_iff
+
+end GermWithScale
+
+/-- Original positive-base power operands, with their log-normalized
+    trajectory. No scalar indeterminate is used as evidence. -/
+structure LogPowerPath (α : Type*) (l : Filter α) where
+  base : α → ℝ
+  exponent : α → ℝ
+  positive : ∀ᶠ t in l, 0<base t
+
+namespace LogPowerPath
+variable {α : Type*} {l : Filter α}
+noncomputable def power (p : LogPowerPath α l) (t : α) : ℝ :=
+  (p.base t) ^ (p.exponent t)
+noncomputable def logScale (p : LogPowerPath α l) (t : α) : ℝ :=
+  Real.log (p.base t)*p.exponent t
+
+theorem power_log_eventually (p : LogPowerPath α l) :
+    p.power =ᶠ[l] fun t => Real.exp (p.logScale t) := by
+  filter_upwards [p.positive] with t ht
+  exact Real.rpow_def_of_pos ht _
+
+theorem resolve_finite (p : LogPowerPath α l) {c : ℝ}
+    (h : Tendsto p.logScale l (𝓝 c)) : Tendsto p.power l (𝓝 (Real.exp c)) :=
+  (Real.continuous_exp.continuousAt.tendsto.comp h).congr' p.power_log_eventually.symm
+
+theorem resolve_positive_infinity (p : LogPowerPath α l)
+    (h : Tendsto p.logScale l atTop) : Tendsto p.power l atTop :=
+  (Real.tendsto_exp_atTop.comp h).congr' p.power_log_eventually.symm
+
+theorem resolve_positive_zero (p : LogPowerPath α l)
+    (h : Tendsto p.logScale l atBot) : Tendsto p.power l (𝓝[>] (0:ℝ)) := by
+  apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
+  · exact (Real.tendsto_exp_atBot.comp h).congr' p.power_log_eventually.symm
+  · filter_upwards [p.positive] with t ht
+    exact Real.rpow_pos_of_pos ht _
+
+end LogPowerPath
+
+#print axioms GermWithScale.mul
+#print axioms GermWithScale.div
+#print axioms GermWithScale.limit_zero
+#print axioms GermWithScale.limit_finite
+#print axioms GermWithScale.limit_positive_zero
+#print axioms GermWithScale.limit_negative_zero
+#print axioms GermWithScale.limit_positive_infinity
+#print axioms GermWithScale.equal_scale_cancellation
+#print axioms LogPowerPath.resolve_finite
+#print axioms LogPowerPath.resolve_positive_infinity
+#print axioms LogPowerPath.resolve_positive_zero
+
+
+/-- A positive zero divided by positive infinity is determined and keeps
+    its positive orientation. It is not one of the indeterminate forms. -/
+theorem positive_zero_div_infinity {α : Type*} {l : Filter α} {f g : α → ℝ}
+    (hf : Tendsto f l (𝓝[>] (0:ℝ))) (hg : Tendsto g l atTop) :
+    Tendsto (fun t => f t/g t) l (𝓝[>] 0) := by
+  apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
+  · exact (hf.mono_right inf_le_left).div_atTop hg
+  · filter_upwards [hf.eventually self_mem_nhdsWithin,hg.eventually_gt_atTop 0] with t hft hgt
+    exact div_pos hft hgt
+
+/-- The exact positive-base trajectory for the 1^∞ form: the finite
+    resolved value depends on the retained log-rate c. -/
+theorem one_pow_infinity_resolved (c : ℝ) :
+    Tendsto (fun t : ℝ => Real.exp (c*t)) (𝓝[>] 0) (𝓝 1) ∧
+    Tendsto (fun t : ℝ => t⁻¹) (𝓝[>] (0:ℝ)) atTop ∧
+    Tendsto (fun t : ℝ => (Real.exp (c*t)) ^ (t⁻¹)) (𝓝[>] 0) (𝓝 (Real.exp c)) := by
+  refine ⟨?_,tendsto_inv_nhdsGT_zero,?_⟩
+  · have h : ContinuousAt (fun t : ℝ => Real.exp (c*t)) 0 :=
+      (Real.continuous_exp.comp (continuous_const.mul continuous_id)).continuousAt
+    simpa using (h.tendsto.mono_left nhdsWithin_le_nhds :
+      Tendsto (fun t : ℝ => Real.exp (c*t)) (𝓝[>] 0) (𝓝 (Real.exp (c*0))))
+  · refine tendsto_const_nhds.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with t ht
+    have ht0 : t ≠ 0 := (show 0<t from ht).ne'
+    rw [Real.rpow_def_of_pos (Real.exp_pos _),Real.log_exp]
+    congr 1
+    field_simp
+
+/-- The ∞^0 form also retains the base, exponent and exact log-rate.
+    All three limits are proved, not assigned by a scalar table. -/
+theorem infinity_pow_zero_resolved (c : ℝ) :
+    Tendsto (fun t : ℝ => t⁻¹) (𝓝[>] (0:ℝ)) atTop ∧
+    Tendsto (fun t : ℝ => c / -Real.log t) (𝓝[>] 0) (𝓝 0) ∧
+    Tendsto (fun t : ℝ => (t⁻¹) ^ (c / -Real.log t)) (𝓝[>] 0) (𝓝 (Real.exp c)) := by
+  refine ⟨tendsto_inv_nhdsGT_zero,?_,?_⟩
+  · have h := (tendsto_const_nhds : Tendsto (fun _ : ℝ => -c) (𝓝[>] 0) (𝓝 (-c))).div_atBot
+        Real.tendsto_log_nhdsGT_zero
+    simpa [div_neg,neg_div] using h
+  · refine tendsto_const_nhds.congr' ?_
+    filter_upwards [Ioo_mem_nhdsGT (show (0:ℝ)<1 by norm_num)] with t ht
+    have hlog : Real.log t ≠ 0 := (Real.log_neg ht.1 ht.2).ne
+    rw [Real.rpow_def_of_pos (inv_pos.mpr ht.1),Real.log_inv]
+    congr 1
+    field_simp
+
+/-- The ∞−∞ form can yield any prescribed finite real residual even
+    though both original trajectories diverge to positive infinity. -/
+theorem infinity_sub_infinity_any_finite (c : ℝ) :
+    Tendsto (fun t : ℝ => t+c) atTop atTop ∧
+    Tendsto (fun t : ℝ => t) atTop atTop ∧
+    Tendsto (fun t : ℝ => (t+c)-t) atTop (𝓝 c) := by
+  refine ⟨tendsto_atTop_add_const_right atTop c tendsto_id,tendsto_id,?_⟩
+  simpa using (tendsto_const_nhds : Tendsto (fun _ : ℝ => c) atTop (𝓝 c))
+
+#print axioms positive_zero_div_infinity
+#print axioms one_pow_infinity_resolved
+#print axioms infinity_pow_zero_resolved
+#print axioms infinity_sub_infinity_any_finite
+
+
+/-- The exact finite normalized interval retains both bounds; it does
+    not conflate a nonzero tolerance with equality. -/
+theorem GermWithScale.normalized_interval (p : GermWithScale) {ε : ℝ} (hε : 0<ε) :
+    ∀ᶠ t in 𝓝[>] (0:ℝ),
+      1-ε < p.trajectory t/p.scale.germe t ∧ p.trajectory t/p.scale.germe t < 1+ε := by
+  filter_upwards [p.normalized_tolerance ε hε] with t ht
+  have hh := abs_lt.mp ht
+  constructor <;> linarith [hh.1,hh.2]
+
+/-- True residual of the normalized trajectory, with its limiting proof.
+    The value of this function is not required to be identically zero. -/
+noncomputable def GermWithScale.normalizedResidual (p : GermWithScale) (t : ℝ) : ℝ :=
+  p.trajectory t/p.scale.germe t-1
+
+theorem GermWithScale.normalizedResidual_tendsto (p : GermWithScale) :
+    Tendsto p.normalizedResidual (𝓝[>] (0:ℝ)) (𝓝 0) := by
+  have h := p.normalized.sub (tendsto_const_nhds :
+    Tendsto (fun _ : ℝ => (1:ℝ)) (𝓝[>] (0:ℝ)) (𝓝 1))
+  change Tendsto (fun t => p.trajectory t/p.scale.germe t-1) (𝓝[>] (0:ℝ)) (𝓝 0)
+  simpa using h
+
+/-- The zero-times-infinity form realizes every positive finite value:
+    both operand limits and the result are separate checked statements. -/
+theorem zero_mul_infinity_positive_value (c : ℝ) (hc : 0<c) :
+    Tendsto (fun t : ℝ => t) (𝓝[>] (0:ℝ)) (𝓝[>] 0) ∧
+    Tendsto (fun t : ℝ => c/t) (𝓝[>] (0:ℝ)) atTop ∧
+    Tendsto (fun t : ℝ => t*(c/t)) (𝓝[>] (0:ℝ)) (𝓝 c) := by
+  refine ⟨tendsto_id,?_,?_⟩
+  · simpa [div_eq_mul_inv] using tendsto_inv_nhdsGT_zero.const_mul_atTop hc
+  · refine tendsto_const_nhds.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with t ht
+    have ht0 : t ≠ 0 := (show 0<t from ht).ne'
+    field_simp
+
+#print axioms GermWithScale.normalized_interval
+#print axioms GermWithScale.normalizedResidual_tendsto
+#print axioms zero_mul_infinity_positive_value
+
 end ATK.Indeterminacy
 
 #print axioms ATK.Indeterminacy.Ponto.germe_mul
@@ -492,3 +899,9 @@ end ATK.Indeterminacy
 #print axioms ATK.Indeterminacy.um_gerador_otimo
 #print axioms ATK.Indeterminacy.log_majorante_tendsto
 #print axioms ATK.Indeterminacy.monotona_nao_basta
+
+#print axioms ATK.Indeterminacy.exactValueEquivOption
+
+#print axioms ATK.Indeterminacy.divI_legacy
+#print axioms ATK.Indeterminacy.addI_legacy
+#print axioms ATK.Indeterminacy.mulI_legacy

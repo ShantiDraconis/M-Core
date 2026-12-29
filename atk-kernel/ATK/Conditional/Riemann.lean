@@ -1,3 +1,4 @@
+import ATK.OrientedZero
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -45,6 +46,38 @@ noncomputable def DN (N : ℕ) : ℝ := ⨅ c : Fin N → ℝ, residualSq N c
 theorem DN_nonneg (N : ℕ) : 0 ≤ DN N :=
   Real.iInf_nonneg fun _ => integral_nonneg fun _ => sq_nonneg _
 
+theorem concrete_residualSq_nonneg (N : ℕ) (c : Fin N → ℝ) : 0 ≤ residualSq N c :=
+  integral_nonneg fun _ => sq_nonneg _
+
+theorem concrete_DN_le_residualSq (N : ℕ) (c : Fin N → ℝ) : DN N ≤ residualSq N c :=
+  ciInf_le ⟨0, by rintro _ ⟨c, rfl⟩; exact concrete_residualSq_nonneg N c⟩ c
+
+/-- Acrescentar o gerador `ρ_{N+1}` com coeficiente 0 não muda o resíduo. -/
+theorem concrete_residualSq_extend (N : ℕ) (c : Fin N → ℝ) :
+    residualSq (N + 1) (Fin.snoc c 0) = residualSq N c := by
+  unfold residualSq
+  congr 1
+  funext t
+  rw [Fin.sum_univ_castSucc]
+  simp [Fin.snoc_castSucc, Fin.snoc_last]
+
+/-- **`D_N` é decrescente.** -/
+theorem concrete_DN_antitone : Antitone DN := by
+  refine antitone_nat_of_succ_le fun N => le_ciInf fun c => ?_
+  exact (concrete_DN_le_residualSq (N + 1) (Fin.snoc c 0)).trans_eq (concrete_residualSq_extend N c)
+
+
+/-- **`D_N` converge**, e o limite é `D_∞ = inf_N D_N`. -/
+theorem concrete_DN_tendsto_iInf : Tendsto DN atTop (𝓝 (⨅ N, DN N)) :=
+  tendsto_atTop_ciInf concrete_DN_antitone ⟨0, by rintro _ ⟨N, rfl⟩; exact DN_nonneg N⟩
+
+/-- **O1 ⟺ `D_∞ = 0`.** -/
+theorem concrete_O1_iff_iInf_zero : Tendsto DN atTop (𝓝 0) ↔ ⨅ N, DN N = 0 := by
+  constructor
+  · intro h; exact tendsto_nhds_unique concrete_DN_tendsto_iInf h
+  · intro h; rw [← h]; exact concrete_DN_tendsto_iInf
+
+
 /-- PONTE (Nyman–Beurling–Báez-Duarte): `D_N → 0 ⇒ RH`. -/
 def BaezDuarteCriterion : Prop :=
   Tendsto DN atTop (𝓝 0) → RiemannHypothesis
@@ -69,18 +102,26 @@ theorem riemann_conditional (hBridge : BaezDuarteCriterion) (hOpen : UniformLogB
   hBridge (DN_tendsto_zero hOpen)
 
 /-- Minimal convergence target; no prescribed rate. -/
-def WeakBound : Prop := Tendsto DN atTop (𝓝 0)
+def WeakBound : Prop := ATK.OrientedZero.QualifiedZero .variational (⨅ N, DN N)
 
 /-- Explicit material gap for the weak route. -/
 def GapCertificate : Prop := WeakBound
 
+/-- Exact equivalence for the unchanged concrete residual infimum. -/
+theorem weak_iff_tendsto : WeakBound ↔ Tendsto DN atTop (𝓝 0) := by
+  rw [concrete_O1_iff_iInf_zero]
+  exact ATK.OrientedZero.qualified_iff .variational _
+
+theorem gap_iff_tendsto : GapCertificate ↔ Tendsto DN atTop (𝓝 0) :=
+  weak_iff_tendsto
+
 theorem strong_implies_weak (h : UniformLogBound) : WeakBound :=
-  DN_tendsto_zero h
+  weak_iff_tendsto.mpr (DN_tendsto_zero h)
 
 /-- Conditional endpoint: the published bridge is not yet formalized here. -/
 theorem weak_endpoint (hBridge : BaezDuarteCriterion)
     (hGap : GapCertificate) : RiemannHypothesis :=
-  hBridge hGap
+  hBridge (gap_iff_tendsto.mp hGap)
 
 end ATK.Conditional.Riemann
 
@@ -90,3 +131,7 @@ end ATK.Conditional.Riemann
 #print axioms ATK.Conditional.Riemann.DN_nonneg
 #print axioms ATK.Conditional.Riemann.DN_tendsto_zero
 #print axioms ATK.Conditional.Riemann.riemann_conditional
+
+#print axioms ATK.Conditional.Riemann.concrete_DN_antitone
+#print axioms ATK.Conditional.Riemann.weak_iff_tendsto
+#print axioms ATK.Conditional.Riemann.gap_iff_tendsto

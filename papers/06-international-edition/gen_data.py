@@ -206,8 +206,15 @@ for k, o in GS['obrigacoes'].items():
     orow.append(tt(k) + ' & ' + st(o['estado']) + r'\\')
 half = (len(orow) + 1) // 2
 w('table-obligations.tex', r'{\small\begin{tabular}[t]{@{}ll@{}}\toprule Obligation & state\\\midrule' + '\n'.join(orow[:half]) + r'\bottomrule\end{tabular}\hfill\begin{tabular}[t]{@{}ll@{}}\toprule Obligation & state\\\midrule' + '\n'.join(orow[half:]) + r'\bottomrule\end{tabular}}')
+# Keep the historical table unchanged for old pinned registers; for new
+# ones report kernel-supplied proof terms separately from constructor fields.
+lac_rows = [tt(x['campo']) + ' & ' + st(x['estado']) + r'\\' for x in GS['lacunas_ClosedMathReal']]
+supplied = GS.get('provas_internas_ClosedMathReal', [])
+if supplied:
+    lac_rows.append(r'\midrule\multicolumn{2}{@{}l}{Kernel-supplied terms (not constructor fields)}\\')
+    lac_rows.extend(tt(x['campo_suprido']) + ' & ' + st(x['estado']) + r'\\' for x in supplied)
 w('table-lacunas.tex', r'{\small\begin{tabular}{@{}ll@{}}\toprule Field of \texttt{ClosedMathReal.Lacunas} & state\\\midrule' + '\n' +
-  '\n'.join(tt(x['campo']) + ' & ' + st(x['estado']) + r'\\' for x in GS['lacunas_ClosedMathReal']) + r'\bottomrule\end{tabular}}')
+  '\n'.join(lac_rows) + r'\bottomrule\end{tabular}}')
 
 # vol04: axes
 arow = []
@@ -264,3 +271,4 @@ mac2['ncommits'] = len(subprocess.run(['git', '-C', ROOT, 'rev-list', PIN], capt
 mac2['nclaudecommits'] = len(subprocess.run(['git', '-C', ROOT, 'rev-list', '-i', '--grep=co-authored-by: claude', PIN], capture_output=True, text=True).stdout.split())
 w('data2.tex', '\n'.join('\\newcommand{\\%s}{%s}' % (k, v) for k, v in mac2.items()))
 print(json.dumps({**mac, **mac2}, ensure_ascii=False))
+

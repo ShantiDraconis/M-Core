@@ -1,3 +1,4 @@
+import Mathlib.Data.Set.Card
 import ATK.FinalCertificate
 import ATK.ConflictResolution
 
@@ -270,3 +271,60 @@ end ATK.Coexistence
 #print axioms ATK.Coexistence.math_to_classical
 #print axioms ATK.Coexistence.O1_exclui_margem
 #print axioms ATK.Coexistence.finalRootMathParcial
+
+namespace ATK.Coexistence
+
+theorem residual_empty_iff_coverage {Θ : Type*} (A B : Θ → Prop) :
+    residuo A B = ∅ ↔ ∀ θ, A θ ∨ B θ := by
+  classical
+  constructor
+  · intro h θ
+    by_contra hn
+    have hm : θ ∈ residuo A B :=
+      ⟨fun ha => hn (Or.inl ha), fun hb => hn (Or.inr hb)⟩
+    rw [h] at hm
+    exact hm
+  · intro h
+    ext θ
+    simp only [residuo, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+    exact fun hn => (h θ).elim hn.1 hn.2
+
+theorem exact_polarity {Θ : Type*} {P A B : Θ → Prop}
+    (dp : ∀ θ, A θ → P θ) (dn : ∀ θ, B θ → ¬ P θ)
+    (h : residuo A B = ∅) :
+    ∀ θ, (A θ ↔ P θ) ∧ (B θ ↔ ¬ P θ) := by
+  intro θ
+  have hc := (residual_empty_iff_coverage A B).mp h θ
+  exact ⟨⟨dp θ, fun hp => hc.elim id (fun hb => (dn θ hb hp).elim)⟩,
+    ⟨dn θ, fun hn => hc.elim (fun ha => (hn (dp θ ha)).elim) id⟩⟩
+
+end ATK.Coexistence
+
+#print axioms ATK.Coexistence.residual_empty_iff_coverage
+#print axioms ATK.Coexistence.exact_polarity
+
+namespace ATK.Coexistence
+open Set
+
+/-- Extended cardinality of the actual uncovered residual set. Infinite
+    residuals remain infinite rather than collapsing to Nat.card = 0. -/
+noncomputable def residualCard {Θ : Type*} (A B : Θ → Prop) : ENat :=
+  (residuo A B).encard
+
+theorem residualCard_exact {Θ : Type*} (A B : Θ → Prop) :
+    residualCard A B ≤ 0 ↔ residuo A B = ∅ := by
+  rw [residualCard,le_zero_iff,Set.encard_eq_zero]
+
+theorem residualCard_coverage {Θ : Type*} (A B : Θ → Prop) :
+    residualCard A B ≤ 0 ↔ ∀ θ, A θ ∨ B θ :=
+  (residualCard_exact A B).trans (residual_empty_iff_coverage A B)
+
+noncomputable def frontier_from_exact_card {Θ : Type*} {P A B : Θ → Prop}
+    (dP : ∀ θ, A θ → P θ) (dR : ∀ θ, B θ → ¬ P θ)
+    (h : residualCard A B ≤ 0) : ATK.ConvergenceLedger.Frontier P :=
+  fronteira_de_residuo_vazio dP dR ((residualCard_exact A B).mp h)
+
+end ATK.Coexistence
+#print axioms ATK.Coexistence.residualCard_exact
+#print axioms ATK.Coexistence.residualCard_coverage
+#print axioms ATK.Coexistence.frontier_from_exact_card

@@ -38,7 +38,7 @@ def BealIgual (n : ℕ) : Prop :=
 
 /-- `BealConjecture` implica cada caso de expoentes iguais (o fragmento é de fato parte de O2). -/
 theorem bealIgual_de_beal (h : BealConjecture) (n : ℕ) : BealIgual n :=
-  fun a b c ha hb hc hn heq => h a b c n n n ha hb hc hn hn hn heq
+  fun a b c ha hb hc hn heq => (beal_iff_classical.mp h) a b c n n n ha hb hc hn hn hn heq
 
 /-- **Beal com expoentes iguais segue de FLT(n)**: não há solução, a hipótese é vazia. -/
 theorem beal_expoentes_iguais_de_flt {n : ℕ} (hF : FermatLastTheoremFor n) : BealIgual n :=
@@ -75,6 +75,7 @@ def BealFor (x y z : ℕ) : Prop :=
 /-- `BealConjecture` ⟺ `BealFor x y z` para todo triplo com `x, y, z > 2`. -/
 theorem beal_iff_forall_bealFor :
     BealConjecture ↔ ∀ x y z : ℕ, 2 < x → 2 < y → 2 < z → BealFor x y z := by
+  rw [beal_iff_classical]
   constructor
   · intro h x y z hx hy hz a b c ha hb hc heq
     exact h a b c x y z ha hb hc hx hy hz heq

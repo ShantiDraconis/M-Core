@@ -227,6 +227,7 @@ theorem enstrofia_eq_Q {c T : ℝ} {v : E3 × ℝ → C3} (h : SolF c T v) {t : 
 /-- **A ponte B3 no modelo genuíno**: o critério de explosão da enstrofia. -/
 theorem criterio :
     ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS := by
+  apply (ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion_iff_classical _).mpr
   rintro ⟨ν, u⟩ ⟨hν, ⟨S, hS⟩, hdiv⟩ hng
   simp only at hν hS hdiv
   subst hS

@@ -1,4 +1,5 @@
 import ATK.IndeterminacyStates
+import ATK.OrientedZero
 
 /-!
 # ATK — Propriedades provadas da família concreta de Báez-Duarte (rumo à obrigação O1)
@@ -23,25 +24,18 @@ namespace ATK.RiemannConcrete
 
 open ATK.Conditional.Riemann
 
+
 theorem residualSq_nonneg (N : ℕ) (c : Fin N → ℝ) : 0 ≤ residualSq N c :=
-  integral_nonneg fun _ => sq_nonneg _
+  ATK.Conditional.Riemann.concrete_residualSq_nonneg N c
 
 theorem DN_le_residualSq (N : ℕ) (c : Fin N → ℝ) : DN N ≤ residualSq N c :=
-  ciInf_le ⟨0, by rintro _ ⟨c, rfl⟩; exact residualSq_nonneg N c⟩ c
+  ATK.Conditional.Riemann.concrete_DN_le_residualSq N c
 
-/-- Acrescentar o gerador `ρ_{N+1}` com coeficiente 0 não muda o resíduo. -/
 theorem residualSq_extend (N : ℕ) (c : Fin N → ℝ) :
-    residualSq (N + 1) (Fin.snoc c 0) = residualSq N c := by
-  unfold residualSq
-  congr 1
-  funext t
-  rw [Fin.sum_univ_castSucc]
-  simp [Fin.snoc_castSucc, Fin.snoc_last]
+    residualSq (N + 1) (Fin.snoc c 0) = residualSq N c :=
+  ATK.Conditional.Riemann.concrete_residualSq_extend N c
 
-/-- **`D_N` é decrescente.** -/
-theorem DN_antitone : Antitone DN := by
-  refine antitone_nat_of_succ_le fun N => le_ciInf fun c => ?_
-  exact (DN_le_residualSq (N + 1) (Fin.snoc c 0)).trans_eq (residualSq_extend N c)
+theorem DN_antitone : Antitone DN := ATK.Conditional.Riemann.concrete_DN_antitone
 
 theorem DN_le_DN_zero (N : ℕ) : DN N ≤ DN 0 := DN_antitone (Nat.zero_le N)
 
@@ -66,15 +60,12 @@ theorem DN_zero_le_one : DN 0 ≤ 1 := by
 
 theorem DN_le_one (N : ℕ) : DN N ≤ 1 := (DN_le_DN_zero N).trans DN_zero_le_one
 
-/-- **`D_N` converge**, e o limite é `D_∞ = inf_N D_N`. -/
-theorem DN_tendsto_iInf : Tendsto DN atTop (𝓝 (⨅ N, DN N)) :=
-  tendsto_atTop_ciInf DN_antitone ⟨0, by rintro _ ⟨N, rfl⟩; exact DN_nonneg N⟩
 
-/-- **O1 ⟺ `D_∞ = 0`.** -/
-theorem O1_iff_iInf_zero : Tendsto DN atTop (𝓝 0) ↔ ⨅ N, DN N = 0 := by
-  constructor
-  · intro h; exact tendsto_nhds_unique DN_tendsto_iInf h
-  · intro h; rw [← h]; exact DN_tendsto_iInf
+theorem DN_tendsto_iInf : Tendsto DN atTop (𝓝 (⨅ N, DN N)) :=
+  ATK.Conditional.Riemann.concrete_DN_tendsto_iInf
+
+theorem O1_iff_iInf_zero : Tendsto DN atTop (𝓝 0) ↔ ⨅ N, DN N = 0 :=
+  ATK.Conditional.Riemann.concrete_O1_iff_iInf_zero
 
 /-- **O1 ⟺ dissipação total** da sequência concreta. -/
 theorem O1_iff_dissipacao :
@@ -131,6 +122,146 @@ theorem DN_iInf_zero_of_unbounded_relative_loss
 
 #print axioms DN_iInf_zero_of_unbounded_relative_loss
 
+
+/-- Finite error-budget bound for the actual antitone Baez-Duarte defect.
+    No division by DN, no positivity assumption on DN, and no summability
+    assumption on e. The denominator one plus cumulative compression
+    remains strictly positive even at an exact zero of the defect. -/
+theorem DN_weighted_error_budget (a e : ℕ → ℝ)
+    (ha : ∀ n, 0 ≤ a n)
+    (hr : ∀ n, DN (n+1) ≤ (1-a n) * DN n + e n)
+    (N : ℕ) :
+    DN N * (1 + ∑ n ∈ Finset.range N, a n) ≤
+      DN 0 + ∑ n ∈ Finset.range N, e n := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    have hm : DN (N+1) ≤ DN N := DN_antitone (Nat.le_succ N)
+    have hA : 0 ≤ ∑ n ∈ Finset.range N, a n :=
+      Finset.sum_nonneg fun n _ => ha n
+    have hmul := mul_le_mul_of_nonneg_right hm (show 0 ≤ ∑ n ∈ Finset.range N, a n from hA)
+    have hstep := hr N
+    have hnew := mul_le_mul_of_nonneg_right hm (ha N)
+    rw [Finset.sum_range_succ, Finset.sum_range_succ]
+    nlinarith only [ih, hmul, hstep, hnew]
+
+/-- An exact rational/real upper bound, including a finite exact-zero case. -/
+theorem DN_le_weighted_error_ratio (a e : ℕ → ℝ)
+    (ha : ∀ n, 0 ≤ a n)
+    (hr : ∀ n, DN (n+1) ≤ (1-a n) * DN n + e n)
+    (N : ℕ) :
+    DN N ≤ (DN 0 + ∑ n ∈ Finset.range N, e n) /
+      (1 + ∑ n ∈ Finset.range N, a n) := by
+  have hA : 0 ≤ ∑ n ∈ Finset.range N, a n :=
+    Finset.sum_nonneg fun n _ => ha n
+  exact (le_div_iff₀ (by linarith : 0 < 1 + ∑ n ∈ Finset.range N, a n)).2
+    (DN_weighted_error_budget a e ha hr N)
+
+/-- The error need not be summable: a sequence of certified finite
+    budgets arbitrarily small relative to cumulative compression suffices. -/
+theorem DN_iInf_zero_of_weighted_error_budget (a e : ℕ → ℝ)
+    (ha : ∀ n, 0 ≤ a n)
+    (hr : ∀ n, DN (n+1) ≤ (1-a n) * DN n + e n)
+    (hbudget : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ,
+      DN 0 + ∑ n ∈ Finset.range N, e n <
+        ε * (1 + ∑ n ∈ Finset.range N, a n)) :
+    (⨅ N, DN N) = 0 := by
+  have hb : BddBelow (Set.range DN) := ⟨0, by
+    rintro _ ⟨n, rfl⟩
+    exact DN_nonneg n⟩
+  have hnon : 0 ≤ ⨅ N, DN N := le_ciInf DN_nonneg
+  by_contra hn
+  have hp : 0 < ⨅ N, DN N := lt_of_le_of_ne hnon (Ne.symm hn)
+  obtain ⟨N,hN⟩ := hbudget _ hp
+  have hA : 0 ≤ ∑ n ∈ Finset.range N, a n :=
+    Finset.sum_nonneg fun n _ => ha n
+  have hl : (⨅ N, DN N) ≤ DN N := ciInf_le hb N
+  have hm := mul_le_mul_of_nonneg_right hl
+    (show 0 ≤ 1 + ∑ n ∈ Finset.range N, a n by linarith)
+  have hu := DN_weighted_error_budget a e ha hr N
+  exact (not_lt_of_ge (hm.trans hu)) hN
+
+#print axioms DN_weighted_error_budget
+#print axioms DN_le_weighted_error_ratio
+#print axioms DN_iInf_zero_of_weighted_error_budget
+
+
+
+/-- Exact signed discrepancy: no truncation, absolute value or artificial zero.
+    Negative values mean excess compression, positive values a deficit. -/
+noncomputable def DN_exactError (a : ℕ → ℝ) (n : ℕ) : ℝ :=
+    DN (n+1) - (1-a n) * DN n
+
+theorem DN_exactError_identity (a : ℕ → ℝ) (n : ℕ) :
+    DN (n+1) = (1-a n)*DN n + DN_exactError a n := by
+  unfold DN_exactError
+  ring
+
+theorem DN_exactError_recurrence (a : ℕ → ℝ) (n : ℕ) :
+    DN (n+1) ≤ (1-a n)*DN n + DN_exactError a n :=
+  le_of_eq (DN_exactError_identity a n)
+
+theorem DN_exactError_minimal (a : ℕ → ℝ) (n : ℕ) (e : ℝ)
+    (hr : DN (n+1) ≤ (1-a n)*DN n + e) :
+    DN_exactError a n ≤ e := by
+  unfold DN_exactError
+  linarith
+
+theorem DN_exactError_le (a : ℕ → ℝ) (n : ℕ) :
+    DN_exactError a n ≤ a n * DN n := by
+  unfold DN_exactError
+  have hm : DN (n+1) ≤ DN n := DN_antitone (Nat.le_succ n)
+  linarith
+
+theorem DN_exactError_zero_iff (a : ℕ → ℝ) (n : ℕ) :
+    DN_exactError a n = 0 ↔ DN (n+1) = (1-a n)*DN n :=
+  sub_eq_zero
+
+/-- The three signed outcomes preserve the actual value. The middle case
+    carries the residual-origin exact zero and its equality proof. -/
+inductive DNErrorClass (a : ℕ → ℝ) (n : ℕ) where
+  | surplus : DN_exactError a n < 0 → DNErrorClass a n
+  | balanced : (z : ATK.OrientedZero.TaggedZero) →
+      z.value = DN_exactError a n → DNErrorClass a n
+  | deficit : 0 < DN_exactError a n → DNErrorClass a n
+
+noncomputable def DN_errorClass (a : ℕ → ℝ) (n : ℕ) : DNErrorClass a n := by
+  classical
+  exact if hp : 0 < DN_exactError a n then .deficit hp
+    else if hn : DN_exactError a n < 0 then .surplus hn
+    else .balanced ⟨.residual, DN_exactError a n,
+      le_antisymm (le_of_not_gt hp) (le_of_not_gt hn)⟩ rfl
+
+/-- A real zero of DN itself persists, not merely a classified rate error. -/
+theorem DN_exact_zero_persists {m n : ℕ}
+    (hm : DN m = 0) (hmn : m ≤ n) : DN n = 0 := by
+  apply le_antisymm _ (DN_nonneg n)
+  rw [← hm]
+  exact DN_antitone hmn
+
+noncomputable def DN_tagged_residual_zero (n : ℕ) (h : DN n = 0) :
+    ATK.OrientedZero.TaggedZero :=
+  ⟨.residual, DN n, h⟩
+
+theorem DN_iInf_zero_of_exact_error_budget (a : ℕ → ℝ)
+    (ha : ∀ n, 0 ≤ a n)
+    (hbudget : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ,
+      DN 0 + ∑ n ∈ Finset.range N, DN_exactError a n <
+        ε * (1 + ∑ n ∈ Finset.range N, a n)) :
+    (⨅ N, DN N) = 0 :=
+  DN_iInf_zero_of_weighted_error_budget a (DN_exactError a) ha
+    (DN_exactError_recurrence a) hbudget
+
+#print axioms DN_exactError_identity
+#print axioms DN_exactError_recurrence
+#print axioms DN_exactError_minimal
+#print axioms DN_exactError_le
+#print axioms DN_exactError_zero_iff
+#print axioms DN_errorClass
+#print axioms DN_exact_zero_persists
+#print axioms DN_tagged_residual_zero
+#print axioms DN_iInf_zero_of_exact_error_budget
+
 end ATK.RiemannConcrete
 
 #print axioms ATK.RiemannConcrete.residualSq_nonneg
@@ -144,3 +275,131 @@ end ATK.RiemannConcrete
 #print axioms ATK.RiemannConcrete.O1_iff_iInf_zero
 #print axioms ATK.RiemannConcrete.O1_iff_dissipacao
 #print axioms ATK.RiemannConcrete.riemann_de_iInf_zero
+
+
+namespace ATK.RiemannConcrete
+open ATK.Conditional.Riemann
+
+noncomputable def exactCompression (n : ℕ) : ℝ :=
+  if DN n = 0 then 1 else 1 - DN (n+1) / DN n
+
+theorem exactCompression_bounds (n : ℕ) :
+    0 ≤ exactCompression n ∧ exactCompression n ≤ 1 := by
+  unfold exactCompression
+  split
+  · norm_num
+  · rename_i hn
+    have hp : 0 < DN n := lt_of_le_of_ne (DN_nonneg n) (Ne.symm hn)
+    have hq : DN (n+1) / DN n ≤ 1 :=
+      (div_le_iff₀ hp).2 (by simpa using DN_antitone (Nat.le_succ n))
+    have hq0 := div_nonneg (DN_nonneg (n+1)) (DN_nonneg n)
+    constructor <;> linarith
+
+theorem exactCompression_error_zero (n : ℕ) :
+    DN_exactError exactCompression n = 0 := by
+  unfold DN_exactError exactCompression
+  split
+  · rename_i hn
+    rw [DN_exact_zero_persists hn (Nat.le_succ n), hn]
+    ring
+  · rename_i hn
+    field_simp [hn] <;> ring
+
+end ATK.RiemannConcrete
+#print axioms ATK.RiemannConcrete.exactCompression_bounds
+#print axioms ATK.RiemannConcrete.exactCompression_error_zero
+
+
+namespace ATK.RiemannConcrete
+open ATK.Conditional.Riemann
+
+theorem exactCompression_step (n : ℕ) :
+    DN (n+1) = (1-exactCompression n)*DN n :=
+  (DN_exactError_zero_iff _ _).mp (exactCompression_error_zero n)
+
+theorem exactCompression_product (N : ℕ) :
+    DN N = DN 0 * ∏ n ∈ Finset.range N, (1-exactCompression n) := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    rw [exactCompression_step N, ih, Finset.prod_range_succ]
+    ring
+
+theorem exactCompression_budget (N : ℕ) :
+    DN N ≤ DN 0 / (1 + ∑ n ∈ Finset.range N, exactCompression n) := by
+  have h := DN_le_weighted_error_ratio exactCompression (DN_exactError exactCompression)
+    (fun n => (exactCompression_bounds n).1)
+    (DN_exactError_recurrence exactCompression) N
+  simpa only [exactCompression_error_zero, Finset.sum_const_zero, add_zero] using h
+
+end ATK.RiemannConcrete
+#print axioms ATK.RiemannConcrete.exactCompression_product
+#print axioms ATK.RiemannConcrete.exactCompression_budget
+
+namespace ATK.RiemannConcrete
+open ATK.Conditional.Riemann
+
+/-- Single remaining compression producer; all error parameters are absorbed. -/
+def CompressionUnbounded : Prop :=
+  ∀ B : ℝ, ∃ N : ℕ, B < ∑ n ∈ Finset.range N, exactCompression n
+
+theorem compression_to_terminal_residual (h : CompressionUnbounded) :
+    (⨅ n, DN n) = 0 := by
+  apply DN_iInf_zero_of_exact_error_budget exactCompression
+    (fun n => (exactCompression_bounds n).1)
+  intro ε hε
+  obtain ⟨N, hN⟩ := h (DN 0 / ε)
+  refine ⟨N, ?_⟩
+  simp only [exactCompression_error_zero, Finset.sum_const_zero, add_zero]
+  have hm := (div_lt_iff₀ hε).mp hN
+  rw [mul_add, mul_one, mul_comm ε (∑ n ∈ Finset.range N, exactCompression n)]
+  linarith
+
+theorem compression_to_O1 (h : CompressionUnbounded) :
+    Tendsto DN atTop (𝓝 0) :=
+  O1_iff_iInf_zero.mpr (compression_to_terminal_residual h)
+
+theorem compression_to_RH (hB : BaezDuarteCriterion)
+    (h : CompressionUnbounded) : RiemannHypothesis :=
+  riemann_de_iInf_zero hB (compression_to_terminal_residual h)
+
+#print axioms compression_to_terminal_residual
+#print axioms compression_to_O1
+#print axioms compression_to_RH
+end ATK.RiemannConcrete
+
+namespace ATK.RiemannConcrete
+open ATK.Conditional.Riemann
+
+/-- Finite natural index, real partial sum, and unbounded real direction
+    are separate objects. No infinite index is used as a real number. -/
+noncomputable def compressionPartialSum (N : ℕ) : ℝ :=
+  ∑ n ∈ Finset.range N, exactCompression n
+
+theorem compressionPartialSum_step (N : ℕ) :
+    compressionPartialSum (N+1) =
+      compressionPartialSum N + exactCompression N := by
+  exact Finset.sum_range_succ _ _
+
+theorem compressionPartialSum_monotone : Monotone compressionPartialSum := by
+  apply monotone_nat_of_le_succ
+  intro n
+  rw [compressionPartialSum_step]
+  linarith [(exactCompression_bounds n).1]
+
+theorem compression_unbounded_iff_no_real_ceiling :
+    CompressionUnbounded ↔ ¬ ∃ B : ℝ, ∀ N, compressionPartialSum N ≤ B := by
+  classical
+  constructor
+  · rintro h ⟨B, hB⟩
+    obtain ⟨N, hN⟩ := h B
+    exact (not_lt_of_ge (hB N)) hN
+  · intro h B
+    by_contra hn
+    apply h
+    exact ⟨B, fun N => le_of_not_gt (fun ht => hn ⟨N, ht⟩)⟩
+
+#print axioms compressionPartialSum_step
+#print axioms compressionPartialSum_monotone
+#print axioms compression_unbounded_iff_no_real_ceiling
+end ATK.RiemannConcrete
