@@ -1,3 +1,4 @@
+import ATK.BaezDuarteBridge
 import Mathlib.Basic.ENNReal.Basic
 import Mathlib.SetTheory.Cardinal.Finite
 import ATK.FinalRoot
@@ -71,6 +72,20 @@ theorem refutacao_iff :
   simp only [not_forall, exists_prop, ne_eq]
 
 theorem refutacao_nega_produtor (hr : refutacao) : ¬ produtor := fun h => hr (fecha h)
+
+
+/-- The original RH field of ClosedMathReal.Lacunas receives exactly this
+    proof term once the actual weighted arithmetic budget is demonstrated.
+    No additional error variable or recurrence premise is required. -/
+theorem produtor_of_exact_error_budget (a : ℕ → ℝ) (ha : ∀ n, 0 ≤ a n)
+    (hbudget : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ,
+      ATK.Conditional.Riemann.DN 0 +
+        ∑ n ∈ Finset.range N, ATK.RiemannConcrete.DN_exactError a n <
+        ε * (1 + ∑ n ∈ Finset.range N, a n)) :
+    produtor :=
+  exato.mpr (ATK.BaezDuarteBridge.riemann_of_exact_error_budget a ha hbudget)
+
+#print axioms produtor_of_exact_error_budget
 
 end RH
 

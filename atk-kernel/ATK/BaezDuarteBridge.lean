@@ -394,6 +394,35 @@ theorem riemann_of_unbounded_relative_loss
 
 #print axioms riemann_of_unbounded_relative_loss
 
+
+/-- Exact consumer of the concrete finite compression/error budget. The
+    error budget may diverge, provided it is negligible relative to the
+    cumulative compression on arbitrarily accurate finite checkpoints. -/
+theorem riemann_of_weighted_error_budget (a e : ℕ → ℝ)
+    (ha : ∀ n, 0 ≤ a n)
+    (hr : ∀ n, DN (n+1) ≤ (1-a n) * DN n + e n)
+    (hbudget : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ,
+      DN 0 + ∑ n ∈ Finset.range N, e n <
+        ε * (1 + ∑ n ∈ Finset.range N, a n)) :
+    RiemannHypothesis :=
+  riemann_of_iInf_zero
+    (ATK.RiemannConcrete.DN_iInf_zero_of_weighted_error_budget a e ha hr hbudget)
+
+#print axioms riemann_of_weighted_error_budget
+
+
+/-- Only the quantitative budget remains; local error and recurrence
+    are characteristics of the actual DN and no longer inputs. -/
+theorem riemann_of_exact_error_budget (a : ℕ → ℝ) (ha : ∀ n, 0 ≤ a n)
+    (hbudget : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ,
+      DN 0 + ∑ n ∈ Finset.range N, ATK.RiemannConcrete.DN_exactError a n <
+        ε * (1 + ∑ n ∈ Finset.range N, a n)) :
+    RiemannHypothesis :=
+  riemann_of_iInf_zero
+    (ATK.RiemannConcrete.DN_iInf_zero_of_exact_error_budget a ha hbudget)
+
+#print axioms riemann_of_exact_error_budget
+
 end ATK.BaezDuarteBridge
 
 #print axioms ATK.BaezDuarteBridge.chi_complex
