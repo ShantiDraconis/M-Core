@@ -180,3 +180,46 @@ end ATK.FinalRootSpec
 #print axioms ATK.FinalRootSpec.lacunas_de_final_root_real
 #print axioms ATK.FinalRootSpec.alvo_de_final_root_real
 #print axioms ATK.FinalRootSpec.final_root_real_nonempty_iff
+
+namespace ATK.FinalRootSpec
+
+/-- Exact residual of a specification obligation; not a decision procedure. -/
+noncomputable def obligationResidual (S : VerificationSpec) (p : S.Obligation) : ℝ≥0∞ := by
+  classical
+  exact if S.statement p then 0 else ⊤
+
+theorem obligationResidual_zero (S : VerificationSpec) (p : S.Obligation) :
+    obligationResidual S p = 0 ↔ S.statement p := by
+  classical
+  by_cases h : S.statement p <;> simp [obligationResidual, h]
+
+theorem obligationResidual_top (S : VerificationSpec) (p : S.Obligation) :
+    obligationResidual S p = ⊤ ↔ ¬ S.statement p := by
+  classical
+  by_cases h : S.statement p <;> simp [obligationResidual, h]
+
+theorem obligationResidual_bounds (S : VerificationSpec) (p : S.Obligation) :
+    0 ≤ obligationResidual S p ∧ obligationResidual S p ≤ ⊤ :=
+  ⟨zero_le _, le_top⟩
+
+theorem verified_index_exact_iff {S : VerificationSpec} (I : UniversalIndex S) :
+    VERIFIED_INDEX I ↔
+      S.complete ∧ S.faithful ∧ S.provenance ∧ S.empiricalValidation ∧
+      (∀ p, I.covered p) ∧ WellFounded I.dependency ∧
+      (∀ p, obligationResidual S p = 0) := by
+  simp only [VERIFIED_INDEX, obligationResidual_zero]
+
+theorem final_root_exact_zero {S : VerificationSpec} (r : FINAL_ROOT S)
+    (p : S.Obligation) : obligationResidual S p = 0 :=
+  (obligationResidual_zero S p).mpr (r.2.2.2.2.2.2.2 p)
+
+theorem final_root_exact_top_empty {S : VerificationSpec} (p : S.Obligation)
+    (h : obligationResidual S p = ⊤) : IsEmpty (FINAL_ROOT S) :=
+  ⟨fun r => (obligationResidual_top S p).mp h
+    ((obligationResidual_zero S p).mp (final_root_exact_zero r p))⟩
+
+end ATK.FinalRootSpec
+
+#print axioms ATK.FinalRootSpec.verified_index_exact_iff
+#print axioms ATK.FinalRootSpec.final_root_exact_zero
+#print axioms ATK.FinalRootSpec.final_root_exact_top_empty
