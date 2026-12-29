@@ -100,6 +100,33 @@ theorem exactClusterEnvelope_positive (M : YMModel.{u,v,w}) (G : M.Group) :
     exact lt_of_lt_of_le (ENNReal.ofReal_pos.mpr hm)
       (le_sSup ⟨μ,hOS,m,hm,hc,rfl⟩)
 
+/-- Actual finite positive clustering rate with its original OS evidence. -/
+structure ClusterWitness (M : YMModel.{u,v,w}) (G : M.Group) where
+  data : M.Euclidean
+  os : M.OSAxioms G data
+  rate : ℝ
+  positive : 0 < rate
+  clustering : M.ClusterRate data rate
+
+theorem ClusterWitness.bounds {M : YMModel.{u,v,w}} {G : M.Group}
+    (q : ClusterWitness M G) :
+    0 < ENNReal.ofReal q.rate ∧
+    ENNReal.ofReal q.rate ≤ exactClusterEnvelope M G ∧
+    ENNReal.ofReal q.rate < ⊤ :=
+  ⟨ENNReal.ofReal_pos.mpr q.positive,
+    le_sSup ⟨q.data,q.os,q.rate,q.positive,q.clustering,rfl⟩,
+    ENNReal.ofReal_lt_top⟩
+
+theorem O8_iff_clusterWitness (M : YMModel.{u,v,w}) :
+    ConstructiveYM4D M ↔ ∀ G, M.CompactSimple G → Nonempty (ClusterWitness M G) := by
+  constructor
+  · intro h G hG
+    obtain ⟨μ,hOS,m,hm,hc⟩ := h G hG
+    exact ⟨⟨μ,hOS,m,hm,hc⟩⟩
+  · intro h G hG
+    obtain ⟨q⟩ := h G hG
+    exact ⟨q.data,q.os,q.rate,q.positive,q.clustering⟩
+
 theorem O8_iff_exactClusterEnvelope (M : YMModel.{u,v,w}) :
     ConstructiveYM4D M ↔ ∀ G, M.CompactSimple G → 0 < exactClusterEnvelope M G := by
   constructor
@@ -111,3 +138,6 @@ theorem O8_iff_exactClusterEnvelope (M : YMModel.{u,v,w}) :
 end ATK.ResiduoYM
 
 #print axioms ATK.ResiduoYM.O8_iff_exactClusterEnvelope
+
+#print axioms ATK.ResiduoYM.ClusterWitness.bounds
+#print axioms ATK.ResiduoYM.O8_iff_clusterWitness
