@@ -1,15 +1,717 @@
 {
  "schema": "mcore.gate.v1/lotes",
  "fonte": "gate/delta_modules.txt",
- "total": 0,
+ "total": 43,
  "regra": "ordem topológica; dependências do delta sempre antes; falha de dependência bloqueia só os dependentes",
- "dependencias_ATK_fora_do_delta": 0,
+ "dependencias_ATK_fora_do_delta": 81,
  "lotes": [
   {
    "lote": 1,
-   "n_modulos": 0,
-   "profundidades": [],
-   "modulos": []
+   "n_modulos": 11,
+   "profundidades": [
+    0,
+    1
+   ],
+   "modulos": [
+    {
+     "modulo": "ATK.Indeterminacy",
+     "arquivo": "atk-kernel/ATK/Indeterminacy.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.LURNI",
+     "arquivo": "atk-kernel/ATK/LURNI.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.LigacaoPNP",
+     "arquivo": "atk-kernel/ATK/LigacaoPNP.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.Conditional.BSD",
+     "arquivo": "atk-kernel/ATK/Conditional/BSD.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.Conditional.Beal",
+     "arquivo": "atk-kernel/ATK/Conditional/Beal.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.Conditional.Hodge",
+     "arquivo": "atk-kernel/ATK/Conditional/Hodge.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.Conditional.NavierStokes",
+     "arquivo": "atk-kernel/ATK/Conditional/NavierStokes.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.Conditional.Riemann",
+     "arquivo": "atk-kernel/ATK/Conditional/Riemann.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.Conditional.YangMills",
+     "arquivo": "atk-kernel/ATK/Conditional/YangMills.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.Sistemas.Reciprocas",
+     "arquivo": "atk-kernel/ATK/Sistemas/Reciprocas.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.BealPartial",
+     "arquivo": "atk-kernel/ATK/BealPartial.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.Conditional.Beal"
+     ]
+    }
+   ]
+  },
+  {
+   "lote": 2,
+   "n_modulos": 11,
+   "profundidades": [
+    1,
+    2
+   ],
+   "modulos": [
+    {
+     "modulo": "ATK.BealReduction",
+     "arquivo": "atk-kernel/ATK/BealReduction.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.Conditional.Beal"
+     ]
+    },
+    {
+     "modulo": "ATK.IndeterminacyStates",
+     "arquivo": "atk-kernel/ATK/IndeterminacyStates.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.Conditional.Riemann",
+      "ATK.Indeterminacy"
+     ]
+    },
+    {
+     "modulo": "ATK.LigacaoBSD",
+     "arquivo": "atk-kernel/ATK/LigacaoBSD.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.Conditional.BSD"
+     ]
+    },
+    {
+     "modulo": "ATK.NSCriterio",
+     "arquivo": "atk-kernel/ATK/NSCriterio.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.Conditional.NavierStokes"
+     ]
+    },
+    {
+     "modulo": "ATK.ObstrucoesNSYM",
+     "arquivo": "atk-kernel/ATK/ObstrucoesNSYM.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.Conditional.NavierStokes",
+      "ATK.Conditional.YangMills"
+     ]
+    },
+    {
+     "modulo": "ATK.ResiduoYM",
+     "arquivo": "atk-kernel/ATK/ResiduoYM.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.Conditional.YangMills"
+     ]
+    },
+    {
+     "modulo": "ATK.ResiduosExatos",
+     "arquivo": "atk-kernel/ATK/ResiduosExatos.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.Conditional.BSD",
+      "ATK.Conditional.Beal",
+      "ATK.Conditional.Hodge"
+     ]
+    },
+    {
+     "modulo": "ATK.RuntimeTolerance",
+     "arquivo": "atk-kernel/ATK/RuntimeTolerance.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.LigacaoPNP"
+     ]
+    },
+    {
+     "modulo": "ATK.AccumulatedTolerance",
+     "arquivo": "atk-kernel/ATK/AccumulatedTolerance.lean",
+     "profundidade": 2,
+     "depende_no_delta": [
+      "ATK.LigacaoPNP",
+      "ATK.RuntimeTolerance"
+     ]
+    },
+    {
+     "modulo": "ATK.BealFermatDescent",
+     "arquivo": "atk-kernel/ATK/BealFermatDescent.lean",
+     "profundidade": 2,
+     "depende_no_delta": [
+      "ATK.BealPartial",
+      "ATK.BealReduction",
+      "ATK.Conditional.Beal"
+     ]
+    },
+    {
+     "modulo": "ATK.Obstrucoes",
+     "arquivo": "atk-kernel/ATK/Obstrucoes.lean",
+     "profundidade": 2,
+     "depende_no_delta": [
+      "ATK.Conditional.BSD",
+      "ATK.Conditional.Beal",
+      "ATK.Conditional.Hodge",
+      "ATK.ResiduosExatos"
+     ]
+    }
+   ]
+  },
+  {
+   "lote": 3,
+   "n_modulos": 11,
+   "profundidades": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "modulos": [
+    {
+     "modulo": "ATK.PonteNS",
+     "arquivo": "atk-kernel/ATK/PonteNS.lean",
+     "profundidade": 2,
+     "depende_no_delta": [
+      "ATK.Conditional.NavierStokes",
+      "ATK.NSCriterio"
+     ]
+    },
+    {
+     "modulo": "ATK.RiemannConcrete",
+     "arquivo": "atk-kernel/ATK/RiemannConcrete.lean",
+     "profundidade": 2,
+     "depende_no_delta": [
+      "ATK.Conditional.Riemann",
+      "ATK.Indeterminacy",
+      "ATK.IndeterminacyStates"
+     ]
+    },
+    {
+     "modulo": "ATK.BaezDuarteBridge",
+     "arquivo": "atk-kernel/ATK/BaezDuarteBridge.lean",
+     "profundidade": 3,
+     "depende_no_delta": [
+      "ATK.Conditional.Riemann",
+      "ATK.Indeterminacy",
+      "ATK.IndeterminacyStates",
+      "ATK.RiemannConcrete"
+     ]
+    },
+    {
+     "modulo": "ATK.BealCompleto",
+     "arquivo": "atk-kernel/ATK/BealCompleto.lean",
+     "profundidade": 3,
+     "depende_no_delta": [
+      "ATK.BealFermatDescent",
+      "ATK.BealPartial",
+      "ATK.BealReduction",
+      "ATK.Conditional.Beal"
+     ]
+    },
+    {
+     "modulo": "ATK.ForaDaLinha",
+     "arquivo": "atk-kernel/ATK/ForaDaLinha.lean",
+     "profundidade": 4,
+     "depende_no_delta": [
+      "ATK.BaezDuarteBridge",
+      "ATK.Conditional.Riemann",
+      "ATK.Indeterminacy",
+      "ATK.IndeterminacyStates",
+      "ATK.RiemannConcrete"
+     ]
+    },
+    {
+     "modulo": "ATK.GramSchur",
+     "arquivo": "atk-kernel/ATK/GramSchur.lean",
+     "profundidade": 4,
+     "depende_no_delta": [
+      "ATK.BaezDuarteBridge",
+      "ATK.Conditional.Riemann",
+      "ATK.Indeterminacy",
+      "ATK.IndeterminacyStates",
+      "ATK.RiemannConcrete"
+     ]
+    },
+    {
+     "modulo": "ATK.UnifiedObligations",
+     "arquivo": "atk-kernel/ATK/UnifiedObligations.lean",
+     "profundidade": 4,
+     "depende_no_delta": [
+      "ATK.BaezDuarteBridge",
+      "ATK.BealCompleto",
+      "ATK.BealFermatDescent",
+      "ATK.BealPartial",
+      "ATK.BealReduction",
+      "ATK.Conditional.Beal",
+      "ATK.Conditional.Riemann",
+      "ATK.Indeterminacy",
+      "ATK.IndeterminacyStates",
+      "ATK.RiemannConcrete"
+     ]
+    },
+    {
+     "modulo": "ATK.Coexistence",
+     "arquivo": "atk-kernel/ATK/Coexistence.lean",
+     "profundidade": 5,
+     "depende_no_delta": [
+      "ATK.BaezDuarteBridge",
+      "ATK.BealCompleto",
+      "ATK.BealFermatDescent",
+      "ATK.BealPartial",
+      "ATK.BealReduction",
+      "ATK.Conditional.Beal",
+      "ATK.Conditional.Riemann",
+      "ATK.Indeterminacy",
+      "ATK.IndeterminacyStates",
+      "ATK.RiemannConcrete",
+      "ATK.UnifiedObligations"
+     ]
+    },
+    {
+     "modulo": "ATK.Termos",
+     "arquivo": "atk-kernel/ATK/Termos.lean",
+     "profundidade": 5,
+     "depende_no_delta": [
+      "ATK.BaezDuarteBridge",
+      "ATK.BealCompleto",
+      "ATK.BealFermatDescent",
+      "ATK.BealPartial",
+      "ATK.BealReduction",
+      "ATK.Conditional.BSD",
+      "ATK.Conditional.Beal",
+      "ATK.Conditional.Hodge",
+      "ATK.Conditional.NavierStokes",
+      "ATK.Conditional.Riemann",
+      "ATK.Conditional.YangMills",
+      "ATK.ForaDaLinha",
+      "ATK.Indeterminacy",
+      "ATK.IndeterminacyStates",
+      "ATK.LigacaoPNP",
+      "ATK.RiemannConcrete"
+     ]
+    },
+    {
+     "modulo": "ATK.Sistemas.LimiteRH",
+     "arquivo": "atk-kernel/ATK/Sistemas/LimiteRH.lean",
+     "profundidade": 5,
+     "depende_no_delta": [
+      "ATK.BaezDuarteBridge",
+      "ATK.Conditional.Riemann",
+      "ATK.ForaDaLinha",
+      "ATK.Indeterminacy",
+      "ATK.IndeterminacyStates",
+      "ATK.RiemannConcrete"
+     ]
+    },
+    {
+     "modulo": "ATK.ModeloPNP",
+     "arquivo": "atk-kernel/ATK/ModeloPNP.lean",
+     "profundidade": 6,
+     "depende_no_delta": [
+      "ATK.BaezDuarteBridge",
+      "ATK.BealCompleto",
+      "ATK.BealFermatDescent",
+      "ATK.BealPartial",
+      "ATK.BealReduction",
+      "ATK.Conditional.BSD",
+      "ATK.Conditional.Beal",
+      "ATK.Conditional.Hodge",
+      "ATK.Conditional.NavierStokes",
+      "ATK.Conditional.Riemann",
+      "ATK.Conditional.YangMills",
+      "ATK.ForaDaLinha",
+      "ATK.Indeterminacy",
+      "ATK.IndeterminacyStates",
+      "ATK.LigacaoPNP",
+      "ATK.RiemannConcrete",
+      "ATK.Termos"
+     ]
+    }
+   ]
+  },
+  {
+   "lote": 4,
+   "n_modulos": 10,
+   "profundidades": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "modulos": [
+    {
+     "modulo": "ATK.SATemNP",
+     "arquivo": "atk-kernel/ATK/SATemNP.lean",
+     "profundidade": 7,
+     "depende_no_delta": [
+      "ATK.BaezDuarteBridge",
+      "ATK.BealCompleto",
+      "ATK.BealFermatDescent",
+      "ATK.BealPartial",
+      "ATK.BealReduction",
+      "ATK.Conditional.BSD",
+      "ATK.Conditional.Beal",
+      "ATK.Conditional.Hodge",
+      "ATK.Conditional.NavierStokes",
+      "ATK.Conditional.Riemann",
+      "ATK.Conditional.YangMills",
+      "ATK.ForaDaLinha",
+      "ATK.Indeterminacy",
+      "ATK.IndeterminacyStates",
+      "ATK.LigacaoPNP",
+      "ATK.ModeloPNP",
+      "ATK.RiemannConcrete",
+      "ATK.Termos"
+     ]
+    },
+    {
+     "modulo": "ATK.CookLevinReducao",
+     "arquivo": "atk-kernel/ATK/CookLevinReducao.lean",
+     "profundidade": 8,
+     "depende_no_delta": [
+      "ATK.BaezDuarteBridge",
+      "ATK.BealCompleto",
+      "ATK.BealFermatDescent",
+      "ATK.BealPartial",
+      "ATK.BealReduction",
+      "ATK.Conditional.BSD",
+      "ATK.Conditional.Beal",
+      "ATK.Conditional.Hodge",
+      "ATK.Conditional.NavierStokes",
+      "ATK.Conditional.Riemann",
+      "ATK.Conditional.YangMills",
+      "ATK.ForaDaLinha",
+      "ATK.Indeterminacy",
+      "ATK.IndeterminacyStates",
+      "ATK.LigacaoPNP",
+      "ATK.ModeloPNP",
+      "ATK.RiemannConcrete",
+      "ATK.SATemNP",
+      "ATK.Termos"
+     ]
+    },
+    {
+     "modulo": "ATK.CookLevinNP",
+     "arquivo": "atk-kernel/ATK/CookLevinNP.lean",
+     "profundidade": 9,
+     "depende_no_delta": [
+      "ATK.AccumulatedTolerance",
+      "ATK.BaezDuarteBridge",
+      "ATK.BealCompleto",
+      "ATK.BealFermatDescent",
+      "ATK.BealPartial",
+      "ATK.BealReduction",
+      "ATK.Conditional.BSD",
+      "ATK.Conditional.Beal",
+      "ATK.Conditional.Hodge",
+      "ATK.Conditional.NavierStokes",
+      "ATK.Conditional.Riemann",
+      "ATK.Conditional.YangMills",
+      "ATK.CookLevinReducao",
+      "ATK.ForaDaLinha",
+      "ATK.Indeterminacy",
+      "ATK.IndeterminacyStates",
+      "ATK.LigacaoPNP",
+      "ATK.ModeloPNP",
+      "ATK.RiemannConcrete",
+      "ATK.RuntimeTolerance",
+      "ATK.SATemNP",
+      "ATK.Termos"
+     ]
+    },
+    {
+     "modulo": "ATK.ClosedMathReal",
+     "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+     "profundidade": 10,
+     "depende_no_delta": [
+      "ATK.AccumulatedTolerance",
+      "ATK.BaezDuarteBridge",
+      "ATK.BealCompleto",
+      "ATK.BealFermatDescent",
+      "ATK.BealPartial",
+      "ATK.BealReduction",
+      "ATK.Conditional.BSD",
+      "ATK.Conditional.Beal",
+      "ATK.Conditional.Hodge",
+      "ATK.Conditional.NavierStokes",
+      "ATK.Conditional.Riemann",
+      "ATK.Conditional.YangMills",
+      "ATK.CookLevinNP",
+      "ATK.CookLevinReducao",
+      "ATK.ForaDaLinha",
+      "ATK.Indeterminacy",
+      "ATK.IndeterminacyStates",
+      "ATK.LigacaoBSD",
+      "ATK.LigacaoPNP",
+      "ATK.ModeloPNP",
+      "ATK.NSCriterio",
+      "ATK.RiemannConcrete",
+      "ATK.RuntimeTolerance",
+      "ATK.SATemNP",
+      "ATK.Termos"
+     ]
+    },
+    {
+     "modulo": "ATK.FinalRootSpec",
+     "arquivo": "atk-kernel/ATK/FinalRootSpec.lean",
+     "profundidade": 11,
+     "depende_no_delta": [
+      "ATK.AccumulatedTolerance",
+      "ATK.BaezDuarteBridge",
+      "ATK.BealCompleto",
+      "ATK.BealFermatDescent",
+      "ATK.BealPartial",
+      "ATK.BealReduction",
+      "ATK.ClosedMathReal",
+      "ATK.Conditional.BSD",
+      "ATK.Conditional.Beal",
+      "ATK.Conditional.Hodge",
+      "ATK.Conditional.NavierStokes",
+      "ATK.Conditional.Riemann",
+      "ATK.Conditional.YangMills",
+      "ATK.CookLevinNP",
+      "ATK.CookLevinReducao",
+      "ATK.ForaDaLinha",
+      "ATK.Indeterminacy",
+      "ATK.IndeterminacyStates",
+      "ATK.LigacaoBSD",
+      "ATK.LigacaoPNP",
+      "ATK.ModeloPNP",
+      "ATK.NSCriterio",
+      "ATK.RiemannConcrete",
+      "ATK.RuntimeTolerance",
+      "ATK.SATemNP",
+      "ATK.Termos"
+     ]
+    },
+    {
+     "modulo": "ATK.CadeiaCompleta",
+     "arquivo": "atk-kernel/ATK/CadeiaCompleta.lean",
+     "profundidade": 12,
+     "depende_no_delta": [
+      "ATK.AccumulatedTolerance",
+      "ATK.BaezDuarteBridge",
+      "ATK.BealCompleto",
+      "ATK.BealFermatDescent",
+      "ATK.BealPartial",
+      "ATK.BealReduction",
+      "ATK.ClosedMathReal",
+      "ATK.Conditional.BSD",
+      "ATK.Conditional.Beal",
+      "ATK.Conditional.Hodge",
+      "ATK.Conditional.NavierStokes",
+      "ATK.Conditional.Riemann",
+      "ATK.Conditional.YangMills",
+      "ATK.CookLevinNP",
+      "ATK.CookLevinReducao",
+      "ATK.FinalRootSpec",
+      "ATK.ForaDaLinha",
+      "ATK.Indeterminacy",
+      "ATK.IndeterminacyStates",
+      "ATK.LigacaoBSD",
+      "ATK.LigacaoPNP",
+      "ATK.ModeloPNP",
+      "ATK.NSCriterio",
+      "ATK.Obstrucoes",
+      "ATK.ObstrucoesNSYM",
+      "ATK.PonteNS",
+      "ATK.ResiduoYM",
+      "ATK.ResiduosExatos",
+      "ATK.RiemannConcrete",
+      "ATK.RuntimeTolerance",
+      "ATK.SATemNP",
+      "ATK.Termos"
+     ]
+    },
+    {
+     "modulo": "ATK.InclusiveClassical",
+     "arquivo": "atk-kernel/ATK/InclusiveClassical.lean",
+     "profundidade": 12,
+     "depende_no_delta": [
+      "ATK.AccumulatedTolerance",
+      "ATK.BaezDuarteBridge",
+      "ATK.BealCompleto",
+      "ATK.BealFermatDescent",
+      "ATK.BealPartial",
+      "ATK.BealReduction",
+      "ATK.ClosedMathReal",
+      "ATK.Conditional.BSD",
+      "ATK.Conditional.Beal",
+      "ATK.Conditional.Hodge",
+      "ATK.Conditional.NavierStokes",
+      "ATK.Conditional.Riemann",
+      "ATK.Conditional.YangMills",
+      "ATK.CookLevinNP",
+      "ATK.CookLevinReducao",
+      "ATK.FinalRootSpec",
+      "ATK.ForaDaLinha",
+      "ATK.Indeterminacy",
+      "ATK.IndeterminacyStates",
+      "ATK.LigacaoBSD",
+      "ATK.LigacaoPNP",
+      "ATK.ModeloPNP",
+      "ATK.NSCriterio",
+      "ATK.RiemannConcrete",
+      "ATK.RuntimeTolerance",
+      "ATK.SATemNP",
+      "ATK.Termos"
+     ]
+    },
+    {
+     "modulo": "ATK.InclusiveReduced",
+     "arquivo": "atk-kernel/ATK/InclusiveReduced.lean",
+     "profundidade": 13,
+     "depende_no_delta": [
+      "ATK.AccumulatedTolerance",
+      "ATK.BaezDuarteBridge",
+      "ATK.BealCompleto",
+      "ATK.BealFermatDescent",
+      "ATK.BealPartial",
+      "ATK.BealReduction",
+      "ATK.ClosedMathReal",
+      "ATK.Conditional.BSD",
+      "ATK.Conditional.Beal",
+      "ATK.Conditional.Hodge",
+      "ATK.Conditional.NavierStokes",
+      "ATK.Conditional.Riemann",
+      "ATK.Conditional.YangMills",
+      "ATK.CookLevinNP",
+      "ATK.CookLevinReducao",
+      "ATK.FinalRootSpec",
+      "ATK.ForaDaLinha",
+      "ATK.InclusiveClassical",
+      "ATK.Indeterminacy",
+      "ATK.IndeterminacyStates",
+      "ATK.LigacaoBSD",
+      "ATK.LigacaoPNP",
+      "ATK.ModeloPNP",
+      "ATK.NSCriterio",
+      "ATK.RiemannConcrete",
+      "ATK.RuntimeTolerance",
+      "ATK.SATemNP",
+      "ATK.Termos"
+     ]
+    },
+    {
+     "modulo": "ATK.InclusiveTransitively",
+     "arquivo": "atk-kernel/ATK/InclusiveTransitively.lean",
+     "profundidade": 13,
+     "depende_no_delta": [
+      "ATK.AccumulatedTolerance",
+      "ATK.BaezDuarteBridge",
+      "ATK.BealCompleto",
+      "ATK.BealFermatDescent",
+      "ATK.BealPartial",
+      "ATK.BealReduction",
+      "ATK.ClosedMathReal",
+      "ATK.Coexistence",
+      "ATK.Conditional.BSD",
+      "ATK.Conditional.Beal",
+      "ATK.Conditional.Hodge",
+      "ATK.Conditional.NavierStokes",
+      "ATK.Conditional.Riemann",
+      "ATK.Conditional.YangMills",
+      "ATK.CookLevinNP",
+      "ATK.CookLevinReducao",
+      "ATK.FinalRootSpec",
+      "ATK.ForaDaLinha",
+      "ATK.InclusiveClassical",
+      "ATK.Indeterminacy",
+      "ATK.IndeterminacyStates",
+      "ATK.LigacaoBSD",
+      "ATK.LigacaoPNP",
+      "ATK.ModeloPNP",
+      "ATK.NSCriterio",
+      "ATK.Obstrucoes",
+      "ATK.ObstrucoesNSYM",
+      "ATK.ResiduoYM",
+      "ATK.ResiduosExatos",
+      "ATK.RiemannConcrete",
+      "ATK.RuntimeTolerance",
+      "ATK.SATemNP",
+      "ATK.Termos",
+      "ATK.UnifiedObligations"
+     ]
+    },
+    {
+     "modulo": "ATK.TerminalWitnesses",
+     "arquivo": "atk-kernel/ATK/TerminalWitnesses.lean",
+     "profundidade": 13,
+     "depende_no_delta": [
+      "ATK.AccumulatedTolerance",
+      "ATK.BaezDuarteBridge",
+      "ATK.BealCompleto",
+      "ATK.BealFermatDescent",
+      "ATK.BealPartial",
+      "ATK.BealReduction",
+      "ATK.CadeiaCompleta",
+      "ATK.ClosedMathReal",
+      "ATK.Conditional.BSD",
+      "ATK.Conditional.Beal",
+      "ATK.Conditional.Hodge",
+      "ATK.Conditional.NavierStokes",
+      "ATK.Conditional.Riemann",
+      "ATK.Conditional.YangMills",
+      "ATK.CookLevinNP",
+      "ATK.CookLevinReducao",
+      "ATK.FinalRootSpec",
+      "ATK.ForaDaLinha",
+      "ATK.Indeterminacy",
+      "ATK.IndeterminacyStates",
+      "ATK.LigacaoBSD",
+      "ATK.LigacaoPNP",
+      "ATK.ModeloPNP",
+      "ATK.NSCriterio",
+      "ATK.Obstrucoes",
+      "ATK.ObstrucoesNSYM",
+      "ATK.PonteNS",
+      "ATK.ResiduoYM",
+      "ATK.ResiduosExatos",
+      "ATK.RiemannConcrete",
+      "ATK.RuntimeTolerance",
+      "ATK.SATemNP",
+      "ATK.Termos"
+     ]
+    }
+   ]
   }
  ]
 }
