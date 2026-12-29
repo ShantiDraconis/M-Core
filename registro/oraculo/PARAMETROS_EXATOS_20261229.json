@@ -1,0 +1,405 @@
+{
+ "schema": "mcore.registro.v1/oraculo-parametros",
+ "data": "2026-12-29",
+ "pedido": "'Corrigir oque esta travando e prencher todos os parametros exatos' (10:11)",
+ "travas_corrigidas": {
+  "pino_435_local": {
+   "antes": "o pino 4.35 local não tinha a cadeia do FINAL_ROOT (faltavam 2.476 módulos da Mathlib); #413, #414 e #416 só tinham sido verificados no 4.34",
+   "feito": "Mathlib 56a0058 e ATK compilados localmente no Lean 4.35.0, sem custo, 0 falhas na rodada final (1.608 módulos, 1.587 compilados nela); ProofWidgets compilado; Mathlib com as opções do lakefile (maxSynthPendingDepth=3, autoImplicit=false) a partir da segunda rodada",
+   "replay": "registro/oraculo/pino435/replay_pino435.log: Kernel.Environment.replay dos 5 módulos do oráculo sobre os imports compilados no pino (23, 30, 96, 140 e 92 constantes), todos OK",
+   "axiomas": "registro/oraculo/pino435/axiomas_pino435.log: 144 teoremas; 139 só com propext/Classical.choice/Quot.sound (ou parte deles) e 5 sem axioma; nenhum axioma novo, sem sorry, native_decide, implemented_by ou unsafe",
+   "regra_5": "replay no consumidor original + #print axioms no Lean 4.35/Mathlib 56a0058: cumprida para #413, #414, #416 e este PR"
+  },
+  "polyrith": {
+   "estado": "não aplicável",
+   "motivo": "nenhum goal residual das 11 peças é identidade polinomial (são ζ, enstrofia, postos, espectro); linear_combination com coeficientes explícitos não tem alvo. polyrith segue sem rede."
+  }
+ },
+ "parametros_preenchidos": [
+  {
+   "parametro": "Beal: cota de bases das caixas residuais",
+   "antes": "N = 20, expoentes até 6, 25 triplos (#416)",
+   "valor": "N = 50, expoentes 3..7, 56 triplos residuais com x ≤ y e os simétricos",
+   "termo": "ATK.Oraculo.Parametros.chkR_correto + beal_ate50_x_y_z (decide +kernel; a raiz inteira é conferida dentro do booleano)",
+   "triplos": [
+    [
+     3,
+     3,
+     4
+    ],
+    [
+     3,
+     3,
+     5
+    ],
+    [
+     3,
+     3,
+     7
+    ],
+    [
+     3,
+     4,
+     3
+    ],
+    [
+     3,
+     4,
+     4
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     3,
+     4,
+     6
+    ],
+    [
+     3,
+     4,
+     7
+    ],
+    [
+     3,
+     5,
+     3
+    ],
+    [
+     3,
+     5,
+     4
+    ],
+    [
+     3,
+     5,
+     5
+    ],
+    [
+     3,
+     5,
+     6
+    ],
+    [
+     3,
+     5,
+     7
+    ],
+    [
+     3,
+     6,
+     4
+    ],
+    [
+     3,
+     6,
+     5
+    ],
+    [
+     3,
+     6,
+     7
+    ],
+    [
+     3,
+     7,
+     3
+    ],
+    [
+     3,
+     7,
+     4
+    ],
+    [
+     3,
+     7,
+     5
+    ],
+    [
+     3,
+     7,
+     6
+    ],
+    [
+     3,
+     7,
+     7
+    ],
+    [
+     4,
+     4,
+     5
+    ],
+    [
+     4,
+     4,
+     7
+    ],
+    [
+     4,
+     5,
+     3
+    ],
+    [
+     4,
+     5,
+     4
+    ],
+    [
+     4,
+     5,
+     5
+    ],
+    [
+     4,
+     5,
+     6
+    ],
+    [
+     4,
+     5,
+     7
+    ],
+    [
+     4,
+     6,
+     3
+    ],
+    [
+     4,
+     6,
+     5
+    ],
+    [
+     4,
+     6,
+     6
+    ],
+    [
+     4,
+     6,
+     7
+    ],
+    [
+     4,
+     7,
+     3
+    ],
+    [
+     4,
+     7,
+     4
+    ],
+    [
+     4,
+     7,
+     5
+    ],
+    [
+     4,
+     7,
+     6
+    ],
+    [
+     4,
+     7,
+     7
+    ],
+    [
+     5,
+     5,
+     7
+    ],
+    [
+     5,
+     6,
+     3
+    ],
+    [
+     5,
+     6,
+     4
+    ],
+    [
+     5,
+     6,
+     5
+    ],
+    [
+     5,
+     6,
+     6
+    ],
+    [
+     5,
+     6,
+     7
+    ],
+    [
+     5,
+     7,
+     3
+    ],
+    [
+     5,
+     7,
+     4
+    ],
+    [
+     5,
+     7,
+     5
+    ],
+    [
+     5,
+     7,
+     6
+    ],
+    [
+     5,
+     7,
+     7
+    ],
+    [
+     6,
+     6,
+     5
+    ],
+    [
+     6,
+     6,
+     7
+    ],
+    [
+     6,
+     7,
+     3
+    ],
+    [
+     6,
+     7,
+     4
+    ],
+    [
+     6,
+     7,
+     5
+    ],
+    [
+     6,
+     7,
+     6
+    ],
+    [
+     6,
+     7,
+     7
+    ],
+    [
+     7,
+     7,
+     5
+    ]
+   ]
+  },
+  {
+   "parametro": "RH: largura da região sem zeros em altura T",
+   "valor": "1/(256·(9+4T)^4·(3+3T)) (T=14: 4,863e-12)",
+   "termo": "ATK.Oraculo.Pecas.zAte_regiao (#416)",
+   "melhorar_a_constante": "PARAMETER_UNRESOLVED: exige a região de de la Vallée Poussin c/log t, que pede o produto de Hadamard (não está na Mathlib)"
+  },
+  {
+   "parametro": "R_RH (COEXISTENCIA.json)",
+   "valor": "R_RH := Σ_{zeros fora da reta} 1 ∈ [0,∞]",
+   "termo": "R_RH_eq_zero_iff: R_RH = 0 ↔ RH.produtor",
+   "valor_numerico": "aberto (é a folha)",
+   "nota": "definido pelos zeros; a versão por menores de Toeplitz A_d continua sem A_d em Lean"
+  },
+  {
+   "parametro": "R_Beal (COEXISTENCIA.json)",
+   "valor": "R_Beal := Σ 2^{-(a+b+c+x+y+z)} sobre as soluções coprimas residuais",
+   "termo": "R_Beal_eq_zero_iff: R_Beal = 0 ↔ ExclusaoResidualFinal",
+   "valor_numerico": "aberto (é a folha)"
+  },
+  {
+   "parametro": "R₁ de BSD (COEXISTENCIA.json)",
+   "valor": "R_BSD₁ E := (rank E − analyticRank E)²",
+   "termo": "R_BSD₁_eq_zero_iff, pecaB6_iff_R, pecaO6_iff_R",
+   "valor_numerico": "aberto por curva"
+  },
+  {
+   "parametro": "R_NS (COEXISTENCIA.json)",
+   "valor": "R_NS u₀ T := sup_{t∈[0,T)} enstrofia",
+   "termo": "limitada_iff_R_NS: cota da enstrofia ↔ R_NS < ∞",
+   "valor_numerico": "aberto (é a peça de NS)"
+  },
+  {
+   "parametro": "Δ de YM (COEXISTENCIA.json)",
+   "valor": "GapAtLeast T Δ := σ(H) ⊆ {0} ∪ [Δ,∞), com spectrum da Mathlib",
+   "termo": "ATK.Oraculo.ModelosConcretos.lacuna_iff",
+   "valor_numerico": "aberto; hamiltoniano limitado no modelo (o físico é ilimitado)"
+  },
+  {
+   "parametro": "Tipo do objeto que refuta RH (EIXOS.json)",
+   "valor": "ATK.ForaDaLinha.ZeroFora, com tensao, espelho e torcao",
+   "termo": "já no kernel; R_RH soma sobre ele"
+  },
+  {
+   "parametro": "Tipo do objeto que refuta Beal (EIXOS.json)",
+   "valor": "ATK.Oraculo.Parametros.SolResidual",
+   "termo": "R_Beal_eq_zero_iff"
+  }
+ ],
+ "modelos_parciais": {
+  "F_H": {
+   "da_mathlib": [
+    "Variety = Over (Spec ℂ)",
+    "Smooth e IsProper (AlgebraicGeometry.Morphisms)",
+    "AlgebraicCycle X ℚ (AlgebraicGeometry.AlgebraicCycle.Basic)",
+    "IsAlgebraic α := ∃ ciclo de codimensão p com cl Z = α"
+   ],
+   "dados_que_faltam": [
+    "projetividade",
+    "dimensão",
+    "H^{2p}(X(ℂ),ℚ) com topologia analítica",
+    "decomposição de Hodge (tipo (p,p))",
+    "codimensão pura de ciclos",
+    "mapa de classe de ciclo"
+   ],
+   "termo": "ATK.Oraculo.ModelosConcretos.modeloHodge, algebrica_iff",
+   "estado": "PARAMETER_UNRESOLVED (os 6 dados continuam hipóteses de fidelidade)"
+  },
+  "F_Y": {
+   "da_mathlib": [
+    "grupo topológico compacto",
+    "espaço de Hilbert complexo completo",
+    "spectrum ℂ do hamiltoniano"
+   ],
+   "dados_que_faltam": [
+    "simplicidade da álgebra de Lie",
+    "medidas em 𝓢'(ℝ⁴)",
+    "axiomas OS",
+    "reconstrução",
+    "teoria de YM quântica",
+    "hamiltoniano ilimitado"
+   ],
+   "termo": "ATK.Oraculo.ModelosConcretos.modeloYM, lacuna_iff",
+   "estado": "PARAMETER_UNRESOLVED",
+   "universo": "YMModel.{1,0,1}; o Y do FINAL_ROOT é YMModel.{0,0,0}, então este modelo não o substitui"
+  }
+ },
+ "continuam_PARAMETER_UNRESOLVED": {
+  "PARAMETROS_TERMOS.termos_atlas": {
+   "quantidade": 164,
+   "quais": "p, q, c, integral, limit, x±, B, C, D, H, A, R, λ±, L± dos modelos de taxa de cada problema",
+   "motivo": "cada um é a taxa ou o limite de convergência do próprio problema: provar que existe (com p > 0) já implica a folha; um ajuste numérico não é prova. Ficam no estado atual.",
+   "goal_exato_RH": "∃ c p q, 0 < p ∧ ∀ N ≥ 2, D_N ≤ c·N^(-p)·(log N)^q, que implica Tendsto D_N atTop (nhds 0) e portanto RH"
+  },
+  "CATALOGO_CHECKPOINT": "contagens do inventário mestre no M-private (outra frente)",
+  "PNP T_A(n)": "o ComplexityModel só tem linguagens; algoritmos e tempo não estão modelados"
+ },
+ "delta_registro": 0,
+ "estado": "nenhuma folha fechada; FINAL_ROOT_CLASSICAL 0/7"
+}

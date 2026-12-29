@@ -1,0 +1,21 @@
+import Lean
+open Lean
+
+def main (args : List String) : IO UInt32 := do
+  initSearchPath (← findSysroot)
+  let mut fails : UInt32 := 0
+  for a in args do
+    let m := a.toName
+    let f ← findOLean m
+    let (md, _) ← readModuleData f
+    let env ← importModules md.imports {}
+    let mut h : Std.HashMap Name ConstantInfo := {}
+    for (n, c) in md.constNames.zip md.constants do
+      h := h.insert n c
+    try
+      let _ ← env.replay h
+      IO.println s!"{m}: replay no kernel OK ({h.size} constantes)"
+    catch e =>
+      IO.println s!"{m}: FALHOU {e}"
+      fails := fails + 1
+  return fails
