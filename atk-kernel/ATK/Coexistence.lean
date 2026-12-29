@@ -1,3 +1,4 @@
+import Mathlib.Data.Set.Card
 import ATK.FinalCertificate
 import ATK.ConflictResolution
 
@@ -301,3 +302,29 @@ end ATK.Coexistence
 
 #print axioms ATK.Coexistence.residual_empty_iff_coverage
 #print axioms ATK.Coexistence.exact_polarity
+
+namespace ATK.Coexistence
+open Set
+
+/-- Extended cardinality of the actual uncovered residual set. Infinite
+    residuals remain infinite rather than collapsing to Nat.card = 0. -/
+noncomputable def residualCard {Θ : Type*} (A B : Θ → Prop) : ENat :=
+  (residuo A B).encard
+
+theorem residualCard_exact {Θ : Type*} (A B : Θ → Prop) :
+    residualCard A B ≤ 0 ↔ residuo A B = ∅ := by
+  rw [residualCard,le_zero_iff,Set.encard_eq_zero]
+
+theorem residualCard_coverage {Θ : Type*} (A B : Θ → Prop) :
+    residualCard A B ≤ 0 ↔ ∀ θ, A θ ∨ B θ :=
+  (residualCard_exact A B).trans (residual_empty_iff_coverage A B)
+
+noncomputable def frontier_from_exact_card {Θ : Type*} {P A B : Θ → Prop}
+    (dP : ∀ θ, A θ → P θ) (dR : ∀ θ, B θ → ¬ P θ)
+    (h : residualCard A B ≤ 0) : ATK.ConvergenceLedger.Frontier P :=
+  fronteira_de_residuo_vazio dP dR ((residualCard_exact A B).mp h)
+
+end ATK.Coexistence
+#print axioms ATK.Coexistence.residualCard_exact
+#print axioms ATK.Coexistence.residualCard_coverage
+#print axioms ATK.Coexistence.frontier_from_exact_card

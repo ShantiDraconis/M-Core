@@ -1,6 +1,10 @@
+import Mathlib.Basic.ENNReal.Basic
+import Mathlib.SetTheory.Cardinal.Finite
 import ATK.CadeiaCompleta
 
 /-! Terminal witness interface. No existence claim is made. -/
+open scoped ENNReal
+
 namespace ATK.TerminalWitnesses
 
 open ATK.CadeiaCompleta
@@ -57,7 +61,7 @@ noncomputable def exactResidual (P : Prop) : ℝ≥0∞ := by
 
 theorem exactResidual_bounds (P : Prop) :
     0 ≤ exactResidual P ∧ exactResidual P ≤ ⊤ :=
-  ⟨zero_le _, le_top⟩
+  ⟨bot_le, le_top⟩
 
 theorem exactResidual_zero (P : Prop) : exactResidual P = 0 ↔ P := by
   classical
@@ -84,8 +88,11 @@ def ExactTerminalBounds
   exactResidual (¬ ATK.Obstrucoes.ObstrucaoYM Y) ≤ 0
 
 theorem exactResidual_le_zero (P : Prop) : exactResidual P ≤ 0 ↔ P := by
-  rw [← exactResidual_zero P]
-  exact ⟨fun h => le_antisymm h (zero_le _), fun h => h.le⟩
+  constructor
+  · intro h
+    exact (exactResidual_zero P).mp (le_antisymm h bot_le)
+  · intro h
+    exact ((exactResidual_zero P).mpr h).le
 
 theorem witnesses_iff_exactBounds
     (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})

@@ -1,3 +1,5 @@
+import Mathlib.Basic.ENNReal.Basic
+import Mathlib.SetTheory.Cardinal.Finite
 import ATK.FinalRootSpec
 import ATK.PonteNS
 import ATK.MordellWeilGeral
@@ -32,6 +34,8 @@ Yang–Mills, grupo compacto simples sem teoria quântica com lacuna.
 
 Isto é a cadeia, não o fechamento: **CLOSED_MATH continua false**.
 -/
+
+open scoped ENNReal
 
 namespace ATK.CadeiaCompleta
 
@@ -239,7 +243,7 @@ theorem obstructionBoundary_top (P : Prop) :
 
 theorem obstructionBoundary_bounds (P : Prop) :
     0 ≤ obstructionBoundary P ∧ obstructionBoundary P ≤ ⊤ :=
-  ⟨zero_le _, le_top⟩
+  ⟨bot_le, le_top⟩
 
 theorem final_root_iff_exact_boundary
     {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}

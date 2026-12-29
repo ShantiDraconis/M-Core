@@ -1,3 +1,5 @@
+import Mathlib.Basic.ENNReal.Basic
+import Mathlib.SetTheory.Cardinal.Finite
 import ATK.FinalRoot
 import ATK.LigacaoNS
 import ATK.LigacaoPNP
@@ -28,6 +30,8 @@ hipóteses e sem `sorry`, o que já se pode provar sobre ela:
 os 21 modelos: se o tipo daqui divergir do que o portão espera, a compilação falha.
 Nenhum teorema aqui prova uma das 7 conjecturas: as lacunas continuam lacunas.
 -/
+
+open scoped ENNReal
 
 namespace ATK.Termos
 
@@ -513,7 +517,7 @@ theorem exactProofResidual_zero (M : ATK.ClosedMath.Models) (i : Fin 13) :
 
 theorem exactProofResidual_bounds (M : ATK.ClosedMath.Models) (i : Fin 13) :
     0 ≤ exactProofResidual M i ∧ exactProofResidual M i ≤ ⊤ :=
-  ⟨zero_le _, le_top⟩
+  ⟨bot_le, le_top⟩
 
 theorem raiz_de_termos_exact (M : ATK.ClosedMath.Models)
     (h : ∀ i, exactProofResidual M i = 0) : ATK.FinalRoot.Raiz M := by

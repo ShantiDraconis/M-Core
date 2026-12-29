@@ -1,3 +1,4 @@
+import Mathlib.Basic.ENNReal.Real
 import Mathlib.Data.ENNReal.Basic
 import ATK.Conditional.YangMills
 
@@ -19,6 +20,8 @@ formalizada: `OSConverse`. No modelo, `Euclidean` é o tipo dos dados euclidiano
 
 Nada aqui prova nem refuta Yang–Mills.
 -/
+
+open scoped ENNReal
 
 namespace ATK.ResiduoYM
 
@@ -83,7 +86,7 @@ noncomputable def exactClusterEnvelope (M : YMModel.{u,v,w}) (G : M.Group) : ℝ
 
 theorem exactClusterEnvelope_bounds (M : YMModel.{u,v,w}) (G : M.Group) :
     0 ≤ exactClusterEnvelope M G ∧ exactClusterEnvelope M G ≤ ⊤ :=
-  ⟨zero_le _, le_top⟩
+  ⟨bot_le, le_top⟩
 
 theorem exactClusterEnvelope_positive (M : YMModel.{u,v,w}) (G : M.Group) :
     0 < exactClusterEnvelope M G ↔
