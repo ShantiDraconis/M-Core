@@ -40,9 +40,9 @@ def OSConverse (M : YMModel.{u, v, w}) : Prop :=
 theorem O8_de_clay {M : YMModel.{u, v, w}} (hC : OSConverse M) (h : ClayYM M) :
     ConstructiveYM4D M := by
   intro G hG
-  obtain ⟨T, hT, Δ, hΔ, hgap⟩ := h G hG
+  obtain ⟨T, hT, Δ, hΔ, hgap⟩ := (physicalGapMargin_pos_iff M G).mp (h G hG)
   obtain ⟨μ, hOS, hc⟩ := hC G T hT Δ hΔ hgap
-  exact ⟨μ, hOS, Δ, hΔ, hc⟩
+  exact (clusterRateMargin_pos_iff M G).mpr ⟨μ, hOS, Δ, hΔ, hc⟩
 
 /-- **Resíduo exato de Yang–Mills**: com OS nos dois sentidos, `ClayYM ⟺ ConstructiveYM4D`. -/
 theorem ym_iff_O8 {M : YMModel.{u, v, w}} (hB7 : OSReconstruction M) (hC : OSConverse M) :
@@ -62,9 +62,10 @@ def ObstrucaoO8 (M : YMModel.{u, v, w}) : Prop :=
 theorem O8_iff_sem_obstrucao (M : YMModel.{u, v, w}) : ConstructiveYM4D M ↔ ¬ ObstrucaoO8 M := by
   constructor
   · rintro h ⟨G, hG, hno⟩
-    obtain ⟨μ, hOS, m, hm, hc⟩ := h G hG
+    obtain ⟨μ, hOS, m, hm, hc⟩ := (clusterRateMargin_pos_iff M G).mp (h G hG)
     exact hno μ hOS m hm hc
   · intro h G hG
+    apply (clusterRateMargin_pos_iff M G).mpr
     exact Classical.byContradiction fun hne =>
       h ⟨G, hG, fun μ hOS m hm hc => hne ⟨μ, hOS, m, hm, hc⟩⟩
 
@@ -105,6 +106,7 @@ theorem exactClusterEnvelope_positive (M : YMModel.{u,v,w}) (G : M.Group) :
 
 theorem O8_iff_exactClusterEnvelope (M : YMModel.{u,v,w}) :
     ConstructiveYM4D M ↔ ∀ G, M.CompactSimple G → 0 < exactClusterEnvelope M G := by
+  rw [constructiveYM4D_iff_classical M]
   constructor
   · intro h G hG
     exact (exactClusterEnvelope_positive M G).mpr (h G hG)

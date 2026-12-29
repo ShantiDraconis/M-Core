@@ -39,11 +39,10 @@ theorem hodge_iff_pontas_e_meio (M : HodgeModel.{u, v}) :
     HodgeConjecture M ↔ KnownCases M ∧ MiddleCodimension M := by
   constructor
   · intro h
-    exact ⟨fun X hX p α _ hα => h X hX p α hα, fun X hX p α _ _ hα => h X hX p α hα⟩
-  · rintro ⟨hK, hM⟩ X hX p α hα
-    by_cases hp : p ≤ 1 ∨ M.dim X ≤ p + 1
-    · exact hK X hX p α hp hα
-    · exact hM X hX p α (by omega) (by omega) hα
+    have hc := (hodgeClassical_iff M).mp h
+    exact ⟨fun X hX p α _ hα => hc X hX p α hα, (middleClassical_iff M).mpr (fun X hX p α _ _ hα => hc X hX p α hα)⟩
+  · rintro ⟨hK, hM⟩
+    exact hodge_conditional hK hM
 
 /-- **Resíduo exato de Hodge**: com B5 (casos conhecidos), Hodge ⟺ O5 (codimensão do meio). -/
 theorem hodge_residuo {M : HodgeModel.{u, v}} (hB5 : KnownCases M) :
@@ -65,7 +64,8 @@ theorem bsdRank_iff (M : BSDModel.{u}) :
     BSDRank M ↔ GrossZagierKolyvagin M ∧ RankOpen M := by
   constructor
   · intro h
-    exact ⟨fun E _ => (h E).symm, fun E _ => (h E).symm⟩
+    have he := (bsdRank_iff_eq M).mp h
+    exact ⟨fun E _ => (he E).symm, (rankOpen_iff_eq M).mpr (fun E _ => (he E).symm)⟩
   · rintro ⟨hG, hR⟩
     exact bsd_rank_conditional hG hR
 

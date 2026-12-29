@@ -1,3 +1,4 @@
+import Mathlib.Data.Set.Card
 import Mathlib.Basic.ENNReal.Basic
 import Mathlib.SetTheory.Cardinal.Finite
 import ATK.ResiduosExatos
@@ -55,6 +56,7 @@ def ObstrucaoHodge (M : HodgeModel.{u, v}) : Prop :=
   ∃ X, M.SmoothProjective X ∧ ∃ (p : ℕ) (α : M.Class X p), M.IsHodge α ∧ ¬ M.IsAlgebraic α
 
 theorem hodge_iff_sem_obstrucao (M : HodgeModel.{u, v}) : HodgeConjecture M ↔ ¬ ObstrucaoHodge M := by
+  rw [hodgeClassical_iff M]
   constructor
   · rintro h ⟨X, hX, p, α, hH, hA⟩
     exact hA (h X hX p α hH)
@@ -70,7 +72,7 @@ def ObstrucaoHodgeMeio (M : HodgeModel.{u, v}) : Prop :=
 /-- **Com B5, a obstrução de Hodge encolhe para a do meio.** -/
 theorem hodge_iff_sem_obstrucao_meio {M : HodgeModel.{u, v}} (hB5 : KnownCases M) :
     HodgeConjecture M ↔ ¬ ObstrucaoHodgeMeio M := by
-  rw [ATK.ResiduosExatos.hodge_residuo hB5]
+  rw [ATK.ResiduosExatos.hodge_residuo hB5, middleClassical_iff M]
   constructor
   · rintro h ⟨X, hX, p, α, h2, hd, hH, hA⟩
     exact hA (h X hX p α h2 hd hH)
@@ -83,12 +85,34 @@ end Hodge
 section BSD
 open ATK.Conditional.BSD
 
-/-- Obstrução de BSD: curva com posto analítico ≠ posto, ou sem a fórmula refinada. -/
+/-- Exact natural directional residual; both directions are retained. -/
+def rankDistance (a b : ℕ) : ℕ := (a-b)+(b-a)
+
+theorem rankDistance_symm (a b : ℕ) : rankDistance a b = rankDistance b a := by
+  unfold rankDistance
+  omega
+
+theorem rankDistance_lt_one_iff (a b : ℕ) : rankDistance a b < 1 ↔ a=b := by
+  unfold rankDistance
+  omega
+
+theorem rankDistance_pos_iff (a b : ℕ) : 0 < rankDistance a b ↔ a ≠ b := by
+  unfold rankDistance
+  omega
+
+/-- Same original obstruction definition, now driven by a genuine natural residual. -/
 def ObstrucaoBSD (M : BSDModel.{u}) : Prop :=
-  ∃ E, M.analyticRank E ≠ M.rank E ∨ ¬ M.RefinedFormula E
+  ∃ E, 0 < rankDistance (M.analyticRank E) (M.rank E) ∨ ¬ M.RefinedFormula E
+
+theorem obstrucaoBSD_iff_classical (M : BSDModel.{u}) :
+    ObstrucaoBSD M ↔ ∃ E, M.analyticRank E ≠ M.rank E ∨ ¬ M.RefinedFormula E := by
+  unfold ObstrucaoBSD
+  simp only [rankDistance_pos_iff]
 
 theorem bsd_iff_sem_obstrucao (M : BSDModel.{u}) : BSDFull M ↔ ¬ ObstrucaoBSD M := by
-  unfold BSDFull BSDRank
+  rw [obstrucaoBSD_iff_classical]
+  unfold BSDFull
+  rw [bsdRank_iff_eq]
   constructor
   · rintro ⟨hR, hF⟩ ⟨E, hE | hE⟩
     · exact hE (hR E)
@@ -102,13 +126,19 @@ theorem bsd_iff_sem_obstrucao (M : BSDModel.{u}) : BSDFull M ↔ ¬ ObstrucaoBSD
 
 /-- Obstrução residual de BSD: posto analítico ≥ 2 com posto diferente, ou fórmula refinada falhando. -/
 def ObstrucaoBSDResiduo (M : BSDModel.{u}) : Prop :=
-  ∃ E, (2 ≤ M.analyticRank E ∧ M.rank E ≠ M.analyticRank E) ∨ ¬ M.RefinedFormula E
+  ∃ E, (2 ≤ M.analyticRank E ∧ 0 < rankDistance (M.rank E) (M.analyticRank E)) ∨ ¬ M.RefinedFormula E
+
+theorem obstrucaoBSDResiduo_iff_classical (M : BSDModel.{u}) :
+    ObstrucaoBSDResiduo M ↔ ∃ E, (2 ≤ M.analyticRank E ∧ M.rank E ≠ M.analyticRank E) ∨ ¬ M.RefinedFormula E := by
+  unfold ObstrucaoBSDResiduo
+  simp only [rankDistance_pos_iff]
 
 /-- **Com B6 (GZK), a obstrução de BSD encolhe para posto ≥ 2 e fórmula refinada.** -/
 theorem bsd_iff_sem_obstrucao_residuo {M : BSDModel.{u}} (hB6 : GrossZagierKolyvagin M) :
     BSDFull M ↔ ¬ ObstrucaoBSDResiduo M := by
-  rw [ATK.ResiduosExatos.bsd_residuo hB6]
-  unfold RankOpen RefinedOpen
+  rw [obstrucaoBSDResiduo_iff_classical, ATK.ResiduosExatos.bsd_residuo hB6]
+  unfold RefinedOpen
+  rw [rankOpen_iff_eq]
   constructor
   · rintro ⟨hR, hF⟩ ⟨E, ⟨h2, hne⟩ | hE⟩
     · exact hne (hR E h2)
@@ -124,6 +154,26 @@ end BSD
 
 section PvsNP
 open ATK.Conditional.PvsNP
+
+/-- Actual language residual, not absence of a currently known algorithm. -/
+def PNPResidual (M : ComplexityModel.{u}) : Set M.Lang := M.NP \ M.P
+
+noncomputable def pnpResidualCard (M : ComplexityModel.{u}) : ENat := (PNPResidual M).encard
+
+theorem pnpResidual_empty_iff (M : ComplexityModel.{u}) :
+    PNPResidual M = ∅ ↔ M.NP ⊆ M.P := Set.diff_eq_empty
+
+theorem pnpResidualCard_zero_iff (M : ComplexityModel.{u}) :
+    pnpResidualCard M ≤ 0 ↔ M.P = M.NP := by
+  rw [pnpResidualCard,le_zero_iff,Set.encard_eq_zero,pnpResidual_empty_iff]
+  exact ⟨fun h => Set.Subset.antisymm M.P_subset_NP h,fun h => h.symm.subset⟩
+
+theorem pnpResidualCard_positive_iff (M : ComplexityModel.{u}) :
+    0 < pnpResidualCard M ↔ PneNP M := by
+  rw [← not_le,pnpResidualCard_zero_iff]
+  rfl
+
+
 
 /-- Obstrução à separação: SAT em P. Com Cook–Levin, P ≠ NP ⟺ não há essa obstrução. -/
 theorem pnp_iff_sem_obstrucao {M : ComplexityModel.{u}} {SAT : M.Lang} (hB4 : CookLevin M SAT) :
@@ -182,7 +232,7 @@ theorem beal_count_zero :
     exact h.false ⟨(a,b,c,x,y,z),ho⟩
 
 def BSDWitness (M : ATK.Conditional.BSD.BSDModel.{u}) :=
-  { E : M.Curve // M.analyticRank E ≠ M.rank E ∨ ¬ M.RefinedFormula E }
+  { E : M.Curve // 0 < rankDistance (M.analyticRank E) (M.rank E) ∨ ¬ M.RefinedFormula E }
 
 theorem bsd_count_zero (M : ATK.Conditional.BSD.BSDModel.{u}) :
     ATK.Conditional.BSD.BSDFull M ↔ witnessCount (BSDWitness M) = 0 := by
@@ -197,3 +247,13 @@ end ATK.Obstrucoes
 
 #print axioms ATK.Obstrucoes.beal_count_zero
 #print axioms ATK.Obstrucoes.bsd_count_zero
+
+#print axioms ATK.Obstrucoes.rankDistance_symm
+#print axioms ATK.Obstrucoes.rankDistance_lt_one_iff
+#print axioms ATK.Obstrucoes.rankDistance_pos_iff
+#print axioms ATK.Obstrucoes.obstrucaoBSD_iff_classical
+#print axioms ATK.Obstrucoes.obstrucaoBSDResiduo_iff_classical
+
+#print axioms ATK.Obstrucoes.pnpResidual_empty_iff
+#print axioms ATK.Obstrucoes.pnpResidualCard_zero_iff
+#print axioms ATK.Obstrucoes.pnpResidualCard_positive_iff

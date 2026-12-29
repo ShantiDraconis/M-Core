@@ -23,25 +23,18 @@ namespace ATK.RiemannConcrete
 
 open ATK.Conditional.Riemann
 
+
 theorem residualSq_nonneg (N : ℕ) (c : Fin N → ℝ) : 0 ≤ residualSq N c :=
-  integral_nonneg fun _ => sq_nonneg _
+  ATK.Conditional.Riemann.concrete_residualSq_nonneg N c
 
 theorem DN_le_residualSq (N : ℕ) (c : Fin N → ℝ) : DN N ≤ residualSq N c :=
-  ciInf_le ⟨0, by rintro _ ⟨c, rfl⟩; exact residualSq_nonneg N c⟩ c
+  ATK.Conditional.Riemann.concrete_DN_le_residualSq N c
 
-/-- Acrescentar o gerador `ρ_{N+1}` com coeficiente 0 não muda o resíduo. -/
 theorem residualSq_extend (N : ℕ) (c : Fin N → ℝ) :
-    residualSq (N + 1) (Fin.snoc c 0) = residualSq N c := by
-  unfold residualSq
-  congr 1
-  funext t
-  rw [Fin.sum_univ_castSucc]
-  simp [Fin.snoc_castSucc, Fin.snoc_last]
+    residualSq (N + 1) (Fin.snoc c 0) = residualSq N c :=
+  ATK.Conditional.Riemann.concrete_residualSq_extend N c
 
-/-- **`D_N` é decrescente.** -/
-theorem DN_antitone : Antitone DN := by
-  refine antitone_nat_of_succ_le fun N => le_ciInf fun c => ?_
-  exact (DN_le_residualSq (N + 1) (Fin.snoc c 0)).trans_eq (residualSq_extend N c)
+theorem DN_antitone : Antitone DN := ATK.Conditional.Riemann.concrete_DN_antitone
 
 theorem DN_le_DN_zero (N : ℕ) : DN N ≤ DN 0 := DN_antitone (Nat.zero_le N)
 
@@ -66,15 +59,12 @@ theorem DN_zero_le_one : DN 0 ≤ 1 := by
 
 theorem DN_le_one (N : ℕ) : DN N ≤ 1 := (DN_le_DN_zero N).trans DN_zero_le_one
 
-/-- **`D_N` converge**, e o limite é `D_∞ = inf_N D_N`. -/
-theorem DN_tendsto_iInf : Tendsto DN atTop (𝓝 (⨅ N, DN N)) :=
-  tendsto_atTop_ciInf DN_antitone ⟨0, by rintro _ ⟨N, rfl⟩; exact DN_nonneg N⟩
 
-/-- **O1 ⟺ `D_∞ = 0`.** -/
-theorem O1_iff_iInf_zero : Tendsto DN atTop (𝓝 0) ↔ ⨅ N, DN N = 0 := by
-  constructor
-  · intro h; exact tendsto_nhds_unique DN_tendsto_iInf h
-  · intro h; rw [← h]; exact DN_tendsto_iInf
+theorem DN_tendsto_iInf : Tendsto DN atTop (𝓝 (⨅ N, DN N)) :=
+  ATK.Conditional.Riemann.concrete_DN_tendsto_iInf
+
+theorem O1_iff_iInf_zero : Tendsto DN atTop (𝓝 0) ↔ ⨅ N, DN N = 0 :=
+  ATK.Conditional.Riemann.concrete_O1_iff_iInf_zero
 
 /-- **O1 ⟺ dissipação total** da sequência concreta. -/
 theorem O1_iff_dissipacao :

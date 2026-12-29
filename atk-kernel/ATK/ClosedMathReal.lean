@@ -1,3 +1,5 @@
+import ATK.NSCriterio
+import ATK.MordellWeilGeral
 import Mathlib.Basic.ENNReal.Basic
 import Mathlib.SetTheory.Cardinal.Finite
 import ATK.Termos
@@ -59,16 +61,12 @@ structure Lacunas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
   rh : RH.produtor
   /-- O2: exclusão do resíduo de descida de Beal. -/
   beal : Beal.produtor
-  /-- B3: critério de explosão de Leray (publicado). -/
-  nsB3 : NS.ponteB3 ATK.LigacaoNS.modeloNS
   /-- O3: cota a priori de enstrofia. -/
   nsO3 : NS.produtorO3 ATK.LigacaoNS.modeloNS
   /-- O4: SAT ∉ P sobre as máquinas da Mathlib. -/
   pnp : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT
   /-- Modularidade das curvas elípticas sobre ℚ (Wiles, Taylor–Wiles, BCDT; publicado). -/
   modularidade : ATK.LigacaoBSD.Modularidade
-  /-- Teorema de Mordell–Weil (publicado). -/
-  mordellWeil : ATK.LigacaoBSD.MordellWeil
   /-- B6: Gross–Zagier–Kolyvagin (publicado). -/
   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
   /-- O6: BSD para posto ≥ 2. -/
@@ -81,6 +79,15 @@ structure Lacunas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
   /-- B7 e O8 de Yang–Mills, sobre o modelo `Y`. -/
   ymB7 : YM.ponteB7 Y
   ymO8 : YM.produtorO8 Y
+
+/-- These are filled fields, no longer assumptions of the original structure. -/
+theorem Lacunas.nsB3 {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}} (_L : Lacunas H Y) :
+    NS.ponteB3 ATK.LigacaoNS.modeloNS := ATK.NSCriterio.criterio
+
+theorem Lacunas.mordellWeil {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}} (_L : Lacunas H Y) :
+    ATK.LigacaoBSD.MordellWeil := ATK.MordellWeilGeral.mordellWeil
 
 /-- **CLOSED_MATH sobre os enunciados reais, na forma condicional**: as lacunas dão o alvo. -/
 theorem closedMath_real {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
@@ -136,6 +143,25 @@ end ATK.ClosedMathReal
 #print axioms ATK.ClosedMathReal.sem_lacunas_se_refutado
 
 namespace ATK.ClosedMathReal
+
+/-- The migrated actual target entails exactly the previous classical
+    formulation. This theorem compares original propositions, not status codes. -/
+theorem alvo_iff_formulacoes_classicas
+    (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) :
+    ClosedMathRealAlvo H Y ↔
+      (RiemannHypothesis ∧ ATK.Conditional.Beal.BealConjectureClassical ∧ NSReal ∧
+        ATK.LigacaoPNP.PneNPClassical ∧ ATK.BSDRefinada.ClayBSDCompleto) ∧
+      ATK.Conditional.Hodge.HodgeConjectureClassical H ∧
+      ATK.Conditional.YangMills.ClayYMClassical Y := by
+  unfold ClosedMathRealAlvo EnunciadosReais
+  rw [ATK.Conditional.Beal.beal_iff_classical, ← ATK.LigacaoPNP.pneNPClassical_iff,
+    ATK.Conditional.Hodge.hodgeClassical_iff, ATK.Conditional.YangMills.clayYM_iff_classical]
+
+end ATK.ClosedMathReal
+#print axioms ATK.ClosedMathReal.alvo_iff_formulacoes_classicas
+
+namespace ATK.ClosedMathReal
 open ATK.Termos
 
 inductive ExactObligation where
@@ -153,6 +179,7 @@ inductive ExactObligation where
   | hodgeO5
   | ymB7
   | ymO8
+  deriving DecidableEq
 
 def exactStatement (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : ExactObligation → Prop
@@ -218,11 +245,9 @@ theorem lacunas_iff_exact_zero (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     exact {
       rh := (exactGap_zero H Y .rh).mp (h .rh)
       beal := (exactGap_zero H Y .beal).mp (h .beal)
-      nsB3 := (exactGap_zero H Y .nsB3).mp (h .nsB3)
       nsO3 := (exactGap_zero H Y .nsO3).mp (h .nsO3)
       pnp := (exactGap_zero H Y .pnp).mp (h .pnp)
       modularidade := (exactGap_zero H Y .modularidade).mp (h .modularidade)
-      mordellWeil := (exactGap_zero H Y .mordellWeil).mp (h .mordellWeil)
       bsdB6 := (exactGap_zero H Y .bsdB6).mp (h .bsdB6)
       bsdO6 := (exactGap_zero H Y .bsdO6).mp (h .bsdO6)
       bsdO7 := (exactGap_zero H Y .bsdO7).mp (h .bsdO7)
@@ -241,3 +266,68 @@ end ATK.ClosedMathReal
 
 #print axioms ATK.ClosedMathReal.lacunas_iff_exact_zero
 #print axioms ATK.ClosedMathReal.closedMath_exact
+
+namespace ATK.ClosedMathReal
+
+/-- Evidence is dependent on the actual proposition. Pending is not an
+    inhabitant, not a false claim and not a null numerical coordinate. -/
+inductive FieldEvidence (P : Prop) where
+  | proved : P → FieldEvidence P
+  | refuted : (¬ P) → FieldEvidence P
+  | pending : FieldEvidence P
+
+def FieldEvidence.ready {P : Prop} : FieldEvidence P → Prop
+  | .proved _ => True
+  | .refuted _ => False
+  | .pending => False
+
+theorem FieldEvidence.sound {P : Prop} (v : FieldEvidence P) (h : v.ready) : P := by
+  cases v with
+  | proved hp => exact hp
+  | refuted _ => exact False.elim h
+  | pending => exact False.elim h
+
+def EvidenceVector (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) :=
+  (i : ExactObligation) → FieldEvidence (exactStatement H Y i)
+
+/-- These two original proofs are already supplied; all other positions
+    remain explicitly pending here, not asserted false. -/
+def knownEvidence (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) : EvidenceVector H Y
+  | .nsB3 => .proved ATK.NSCriterio.criterio
+  | .mordellWeil => .proved ATK.MordellWeilGeral.mordellWeil
+  | _ => .pending
+
+theorem knownEvidence_ready_iff (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) (i : ExactObligation) :
+    (knownEvidence H Y i).ready ↔ i = .nsB3 ∨ i = .mordellWeil := by
+  cases i <;> simp [knownEvidence,FieldEvidence.ready]
+
+/-- Only proof-carrying coordinates, not metadata or pending states, feed
+    all fourteen original fields directly. -/
+theorem lacunas_from_evidence {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
+    (v : EvidenceVector H Y) (h : ∀ i, i ≠ .nsB3 → i ≠ .mordellWeil → (v i).ready) : Lacunas H Y :=
+  ⟨(v .rh).sound (h .rh (by decide) (by decide)), (v .beal).sound (h .beal (by decide) (by decide)),
+   (v .nsO3).sound (h .nsO3 (by decide) (by decide)),
+   (v .pnp).sound (h .pnp (by decide) (by decide)), (v .modularidade).sound (h .modularidade (by decide) (by decide)),
+   (v .bsdB6).sound (h .bsdB6 (by decide) (by decide)),
+   (v .bsdO6).sound (h .bsdO6 (by decide) (by decide)), (v .bsdO7).sound (h .bsdO7 (by decide) (by decide)),
+   (v .hodgeB5).sound (h .hodgeB5 (by decide) (by decide)), (v .hodgeO5).sound (h .hodgeO5 (by decide) (by decide)),
+   (v .ymB7).sound (h .ymB7 (by decide) (by decide)), (v .ymO8).sound (h .ymO8 (by decide) (by decide))⟩
+
+theorem closedMath_from_evidence {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
+    (v : EvidenceVector H Y) (h : ∀ i, i ≠ .nsB3 → i ≠ .mordellWeil → (v i).ready) : ClosedMathRealAlvo H Y :=
+  closedMath_real (lacunas_from_evidence v h)
+
+end ATK.ClosedMathReal
+#print axioms ATK.ClosedMathReal.FieldEvidence.sound
+#print axioms ATK.ClosedMathReal.knownEvidence
+#print axioms ATK.ClosedMathReal.knownEvidence_ready_iff
+#print axioms ATK.ClosedMathReal.lacunas_from_evidence
+#print axioms ATK.ClosedMathReal.closedMath_from_evidence
+
+#print axioms ATK.ClosedMathReal.Lacunas.nsB3
+#print axioms ATK.ClosedMathReal.Lacunas.mordellWeil

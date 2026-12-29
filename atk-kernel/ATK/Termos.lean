@@ -41,17 +41,22 @@ namespace RH
 
 /-- **T01** · `RH.lean.tpl : PROVA_DO_PRODUTOR` · obrigação O1: não há zero não trivial de ζ
 fora da reta crítica. -/
-def produtor : Prop := IsEmpty ATK.ForaDaLinha.ZeroFora
+noncomputable def offLineDefect : ENat := ENat.card ATK.ForaDaLinha.ZeroFora
+def produtor : Prop := offLineDefect ≤ 0
+
+theorem produtor_iff_empty : produtor ↔ IsEmpty ATK.ForaDaLinha.ZeroFora := by
+  unfold produtor offLineDefect
+  rw [le_zero_iff, ENat.card_eq_zero_iff_empty]
 
 /-- **T14** · `RHRefutacao.lean.tpl : PROVA_DA_REFUTACAO`. -/
 def refutacao : Prop := ¬ RiemannHypothesis
 
 theorem fecha (h : produtor) : RiemannHypothesis :=
-  ATK.ForaDaLinha.riemann_iff_vazio.mpr h
+  ATK.ForaDaLinha.riemann_iff_vazio.mpr (produtor_iff_empty.mp h)
 
 /-- O produtor é exatamente RH: nem mais forte, nem mais fraco. -/
 theorem exato : produtor ↔ RiemannHypothesis :=
-  ATK.ForaDaLinha.riemann_iff_vazio.symm
+  produtor_iff_empty.trans ATK.ForaDaLinha.riemann_iff_vazio.symm
 
 /-- Refutar RH é exibir um zero fora da reta (o tipo `ZeroFora` habitado). -/
 theorem refutacao_iff_zero_fora : refutacao ↔ Nonempty ATK.ForaDaLinha.ZeroFora :=
@@ -93,7 +98,9 @@ theorem exato : produtor ↔ BealConjecture :=
 theorem refutacao_iff :
     refutacao ↔ ∃ a b c x y z : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ 2 < x ∧ 2 < y ∧ 2 < z ∧
       a ^ x + b ^ y = c ^ z ∧ ∀ p : ℕ, p.Prime → p ∣ a → p ∣ b → ¬ p ∣ c := by
-  unfold refutacao BealConjecture
+  unfold refutacao
+  rw [beal_iff_classical]
+  unfold BealConjectureClassical
   simp only [not_forall, not_exists, not_and, exists_prop]
 
 /-- "Nenhum primo comum" é o mesmo que `mdc(a, b, c) = 1`. -/
@@ -160,7 +167,7 @@ theorem colapso_de_refutacao {M : NSModel.{u}} (hb : ponteB3 M) (hr : refutacao 
   unfold refutacao ClayStatementA at hr
   push Not at hr
   obtain ⟨u₀, hu, hg⟩ := hr
-  exact ⟨u₀, hu, hb u₀ hu hg⟩
+  exact ⟨u₀, hu, (EnstrophyBlowupCriterion_iff_classical M).mp hb u₀ hu hg⟩
 
 open ATK.LigacaoNS
 
@@ -282,7 +289,8 @@ lacunas pede mais do que a conjectura. -/
 theorem decomposicao (M : HodgeModel.{u, v}) : HodgeConjecture M ↔ ponteB5 M ∧ produtorO5 M := by
   constructor
   · intro h
-    exact ⟨fun X hX p α _ hα => h X hX p α hα, fun X hX p α _ _ hα => h X hX p α hα⟩
+    have hc := (hodgeClassical_iff M).mp h
+    exact ⟨fun X hX p α _ hα => hc X hX p α hα, (middleClassical_iff M).mpr (fun X hX p α _ _ hα => hc X hX p α hα)⟩
   · rintro ⟨hb, ho⟩
     exact hodge_conditional hb ho
 
@@ -290,7 +298,9 @@ theorem decomposicao (M : HodgeModel.{u, v}) : HodgeConjecture M ↔ ponteB5 M �
 theorem refutacao_iff (M : HodgeModel.{u, v}) :
     refutacao M ↔ ∃ X, M.SmoothProjective X ∧ ∃ (p : ℕ) (α : M.Class X p),
       M.IsHodge α ∧ ¬ M.IsAlgebraic α := by
-  unfold refutacao HodgeConjecture
+  unfold refutacao
+  rw [hodgeClassical_iff]
+  unfold HodgeConjectureClassical
   simp only [not_forall, exists_prop]
 
 /-- Com a ponte B5, um contraexemplo está forçosamente na codimensão do meio — em particular
@@ -337,14 +347,16 @@ theorem decomposicao (M : BSDModel.{u}) :
     BSDFull M ↔ ponteB6 M ∧ produtorO6 M ∧ produtorO7 M := by
   constructor
   · rintro ⟨hr, hf⟩
-    exact ⟨fun E _ => (hr E).symm, fun E _ => (hr E).symm, hf⟩
+    have he := (bsdRank_iff_eq M).mp hr
+    exact ⟨fun E _ => (he E).symm, (rankOpen_iff_eq M).mpr (fun E _ => (he E).symm), hf⟩
   · rintro ⟨hb, h6, h7⟩
     exact bsd_conditional hb h6 h7
 
 /-- Forma-testemunha: uma curva com postos diferentes, ou uma em que a fórmula refinada falha. -/
 theorem refutacao_iff (M : BSDModel.{u}) :
     refutacao M ↔ (∃ E, M.analyticRank E ≠ M.rank E) ∨ ∃ E, ¬ M.RefinedFormula E := by
-  unfold refutacao BSDFull BSDRank
+  unfold refutacao BSDFull
+  rw [bsdRank_iff_eq]
   rw [not_and_or]
   simp only [not_forall, ne_eq]
 
@@ -382,7 +394,9 @@ Yang–Mills tem gap positivo. -/
 theorem refutacao_iff (M : YMModel.{u, v, w}) :
     refutacao M ↔ ∃ G, M.CompactSimple G ∧
       ∀ T, M.IsQuantumYM G T → ∀ Δ : ℝ, 0 < Δ → ¬ M.GapAtLeast T Δ := by
-  unfold refutacao ClayYM
+  unfold refutacao
+  rw [clayYM_iff_classical]
+  unfold ClayYMClassical
   simp only [not_forall, not_exists, not_and, exists_prop]
 
 theorem refutacao_nega_produtor {M : YMModel.{u, v, w}} (hb : ponteB7 M) (hr : refutacao M) :
@@ -488,45 +502,7 @@ end ATK.Termos
 #print axioms ATK.Termos.raiz_iff
 #print axioms ATK.Termos.exclusao
 
-namespace ATK.Termos
-
-def exactProofStatement (M : ATK.ClosedMath.Models) (i : Fin 13) : Prop :=
-  match i.val with
-  | 0 => RH.produtor
-  | 1 => Beal.produtor
-  | 2 => NS.ponteB3 M.ns
-  | 3 => NS.produtorO3 M.ns
-  | 4 => PNP.ponteB4 M.cx M.sat
-  | 5 => PNP.produtorO4 M.cx M.sat
-  | 6 => Hodge.ponteB5 M.hodge
-  | 7 => Hodge.produtorO5 M.hodge
-  | 8 => BSD.ponteB6 M.bsd
-  | 9 => BSD.produtorO6 M.bsd
-  | 10 => BSD.produtorO7 M.bsd
-  | 11 => YM.ponteB7 M.ym
-  | _ => YM.produtorO8 M.ym
-
-noncomputable def exactProofResidual (M : ATK.ClosedMath.Models) (i : Fin 13) : ℝ≥0∞ := by
-  classical
-  exact if exactProofStatement M i then 0 else ⊤
-
-theorem exactProofResidual_zero (M : ATK.ClosedMath.Models) (i : Fin 13) :
-    exactProofResidual M i = 0 ↔ exactProofStatement M i := by
-  classical
-  by_cases h : exactProofStatement M i <;> simp [exactProofResidual, h]
-
-theorem exactProofResidual_bounds (M : ATK.ClosedMath.Models) (i : Fin 13) :
-    0 ≤ exactProofResidual M i ∧ exactProofResidual M i ≤ ⊤ :=
-  ⟨bot_le, le_top⟩
-
-theorem raiz_de_termos_exact (M : ATK.ClosedMath.Models)
-    (h : ∀ i, exactProofResidual M i = 0) : ATK.FinalRoot.Raiz M := by
-  have hp (i : Fin 13) := (exactProofResidual_zero M i).mp (h i)
-  exact raiz_de_termos M (hp 0) (hp 1) (hp 2) (hp 3) (hp 4) (hp 5) (hp 6) (hp 7) (hp 8) (hp 9) (hp 10) (hp 11) (hp 12)
-
-end ATK.Termos
-
-#print axioms ATK.Termos.raiz_de_termos_exact
+#print axioms ATK.Termos.RH.produtor_iff_empty
 
 namespace ATK.Termos
 

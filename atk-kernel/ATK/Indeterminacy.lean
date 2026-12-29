@@ -260,29 +260,71 @@ theorem zero_pow_zero_tendsto (m : ℕ) (c : ℝ) :
 
 /-! ## 3. A constante `I = 0 ⊘ 0` -/
 
-/-- Reais estendidos com a constante de indeterminação `I` (= `none`). -/
-abbrev RI := Option ℝ
+/-- Typed indeterminacy is a constructor, not an absent or null value. -/
+inductive ExactValue (α : Type*) where
+  | determined : α → ExactValue α
+  | indeterminate : ExactValue α
+
+abbrev RI := ExactValue ℝ
+
+/-- Exact correspondence with the prior Option representation, for compatibility. -/
+def exactValueEquivOption (α : Type*) : ExactValue α ≃ Option α where
+  toFun
+    | .determined a => some a
+    | .indeterminate => none
+  invFun
+    | some a => .determined a
+    | none => .indeterminate
+  left_inv := by intro x; cases x <;> rfl
+  right_inv := by intro x; cases x <;> rfl
 
 /-- A constante `I`. -/
-def I : RI := none
+def I : RI := .indeterminate
 
 /-- Inclusão de ℝ. -/
-def ι (x : ℝ) : RI := some x
+def ι (x : ℝ) : RI := .determined x
 
 /-- Divisão estendida: total, com `x ⊘ 0 = I`. -/
 noncomputable def divI : RI → RI → RI
-  | some a, some b => if b = 0 then none else some (a / b)
-  | _, _ => none
+  | .determined a, .determined b => if b = 0 then .indeterminate else .determined (a / b)
+  | _, _ => .indeterminate
 
 /-- Soma estendida (`I` absorvente). -/
 def addI : RI → RI → RI
-  | some a, some b => some (a + b)
-  | _, _ => none
+  | .determined a, .determined b => .determined (a + b)
+  | _, _ => .indeterminate
 
 /-- Produto estendido (`I` absorvente). -/
 def mulI : RI → RI → RI
-  | some a, some b => some (a * b)
-  | _, _ => none
+  | .determined a, .determined b => .determined (a * b)
+  | _, _ => .indeterminate
+
+/-- The new constructors preserve each original operation exactly. -/
+theorem divI_legacy (x y : RI) :
+    exactValueEquivOption ℝ (divI x y) =
+      (match exactValueEquivOption ℝ x, exactValueEquivOption ℝ y with
+       | some a, some b => if b = 0 then none else some (a/b)
+       | _, _ => none) := by
+  cases x with
+  | indeterminate => cases y <;> rfl
+  | determined a =>
+    cases y with
+    | indeterminate => rfl
+    | determined b => by_cases h : b = 0 <;> simp [divI, exactValueEquivOption, h]
+
+theorem addI_legacy (x y : RI) :
+    exactValueEquivOption ℝ (addI x y) =
+      (match exactValueEquivOption ℝ x, exactValueEquivOption ℝ y with
+       | some a, some b => some (a+b)
+       | _, _ => none) := by
+  cases x <;> cases y <;> rfl
+
+theorem mulI_legacy (x y : RI) :
+    exactValueEquivOption ℝ (mulI x y) =
+      (match exactValueEquivOption ℝ x, exactValueEquivOption ℝ y with
+       | some a, some b => some (a*b)
+       | _, _ => none) := by
+  cases x <;> cases y <;> rfl
 
 /-- **`0 ⊘ 0 = I`.** -/
 theorem zero_divI_zero : divI (ι 0) (ι 0) = I := by simp [divI, ι, I]
@@ -290,7 +332,7 @@ theorem zero_divI_zero : divI (ι 0) (ι 0) = I := by simp [divI, ι, I]
 theorem divI_of_ne {a b : ℝ} (hb : b ≠ 0) : divI (ι a) (ι b) = ι (a / b) := by
   simp [divI, ι, hb]
 
-theorem ι_injective : Function.Injective ι := Option.some_injective ℝ
+theorem ι_injective : Function.Injective ι := by intro a b h; exact ExactValue.determined.inj h
 
 theorem I_ne_ι (x : ℝ) : I ≠ ι x := by simp [I, ι]
 
@@ -311,16 +353,16 @@ theorem nao_anel : mulI (ι 0) I ≠ ι 0 := by
 
 /-- Hipótese de Riemann enunciada na extensão com `I` (zeros lidos via `ι`). -/
 def RiemannHypothesisI : Prop :=
-  ∀ s : ℂ, (some (riemannZeta s) : Option ℂ) = some 0 →
+  ∀ s : ℂ, (ExactValue.determined (riemannZeta s) : ExactValue ℂ) = ExactValue.determined 0 →
     (¬∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 → s.re = 1 / 2
 
 /-- **A constante `I` não move nenhum zero**: RH na extensão é exatamente RH. -/
 theorem RH_I_iff : RiemannHypothesisI ↔ RiemannHypothesis := by
   constructor
   · intro h s hs htriv hs1
-    exact h s (congrArg some hs) htriv hs1
+    exact h s (congrArg ExactValue.determined hs) htriv hs1
   · intro h s hs htriv hs1
-    exact h s (Option.some_injective _ hs) htriv hs1
+    exact h s (ExactValue.determined.inj hs) htriv hs1
 
 /-! ## 4. Lógica de 4 estados (Belnap–Dunn) -/
 
@@ -492,3 +534,9 @@ end ATK.Indeterminacy
 #print axioms ATK.Indeterminacy.um_gerador_otimo
 #print axioms ATK.Indeterminacy.log_majorante_tendsto
 #print axioms ATK.Indeterminacy.monotona_nao_basta
+
+#print axioms ATK.Indeterminacy.exactValueEquivOption
+
+#print axioms ATK.Indeterminacy.divI_legacy
+#print axioms ATK.Indeterminacy.addI_legacy
+#print axioms ATK.Indeterminacy.mulI_legacy

@@ -1,3 +1,4 @@
+import ATK.AccumulatedTolerance
 import ATK.CookLevinGerador
 
 /-!
@@ -701,6 +702,31 @@ theorem red_SAT {L : Linguagem} (hL : L ∈ classeNP) : Red L SAT := by
 theorem cookLevin : ATK.Conditional.PvsNP.CookLevin modeloPNP SAT :=
   cookLevin_iff.mpr fun _ hL => red_SAT hL
 
+/-- Actual SAT on the original FinTM2 model: polynomial equality is exactly
+    bounded accumulated compression for some correct decider. -/
+theorem pneNP_iff_divergent :
+    ATK.LigacaoPNP.PneNP ↔
+      ∀ χ : ATK.LigacaoPNP.Palavra → Bool,
+        (∀ w, w ∈ ATK.ModeloPNP.SAT ↔ χ w = true) →
+        ∀ A : Turing.TM2Computable ATK.LigacaoPNP.cod Computability.encodeBool χ,
+          Filter.Tendsto (MCore.Accumulated.budget (MCore.Accumulated.envelope (MCore.Accumulated.trace A))) Filter.atTop Filter.atTop := by
+  have h : ATK.LigacaoPNP.PneNP ↔ ¬ ATK.LigacaoPNP.EmP ATK.ModeloPNP.SAT :=
+    ATK.ModeloPNP.fiel.symm.trans (ATK.Conditional.PvsNP.pneNP_iff_sat_not_in_P cookLevin)
+  exact h.trans (MCore.Accumulated.native_not_EmP_iff_divergent_compression _)
+
+theorem p_eq_np_iff_summable :
+    ATK.LigacaoPNP.classeP = ATK.LigacaoPNP.classeNP ↔
+      ∃ χ : ATK.LigacaoPNP.Palavra → Bool,
+        (∀ w, w ∈ ATK.ModeloPNP.SAT ↔ χ w = true) ∧
+        ∃ A : Turing.TM2Computable ATK.LigacaoPNP.cod Computability.encodeBool χ,
+          Summable (MCore.Accumulated.drop (MCore.Accumulated.envelope (MCore.Accumulated.trace A))) := by
+  have h : ATK.LigacaoPNP.PneNP ↔ ¬ ATK.LigacaoPNP.EmP ATK.ModeloPNP.SAT :=
+    ATK.ModeloPNP.fiel.symm.trans (ATK.Conditional.PvsNP.pneNP_iff_sat_not_in_P cookLevin)
+  have h2 : ATK.LigacaoPNP.classeP = ATK.LigacaoPNP.classeNP ↔ ATK.LigacaoPNP.EmP ATK.ModeloPNP.SAT := by
+    unfold ATK.LigacaoPNP.PneNP at h
+    tauto
+  exact h2.trans (MCore.Accumulated.native_EmP_iff_summable_compression _)
+
 end ATK.CookLevinNP
 
 #print axioms ATK.CookLevinNP.emisW_pTermo
@@ -754,3 +780,6 @@ end ATK.CookLevinNP
 #print axioms ATK.CookLevinNP.red_SAT
 #print axioms ATK.CookLevinNP.cookLevin
 #print axioms ATK.CookLevinNP.maqRed
+
+#print axioms ATK.CookLevinNP.pneNP_iff_divergent
+#print axioms ATK.CookLevinNP.p_eq_np_iff_summable

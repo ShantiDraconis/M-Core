@@ -124,6 +124,7 @@ theorem limitada_de_global (hE : EnstrofiaGlobal) (ν : ℝ) (u₀ : E3 → E3) 
 /-- (A) ⇒ O3. -/
 theorem cota_de_clayA (hE : EnstrofiaGlobal) (h : ClayStatementA modeloNS) :
     EnstrophyAPrioriBound modeloNS := by
+  apply (EnstrophyAPrioriBound_iff_real modeloNS).mpr
   rintro ⟨ν, u₀⟩ hd T hT _
   have hd' : Admissivel (ν, u₀) := hd
   obtain ⟨U, P, hG⟩ := h (ν, u₀) hd
