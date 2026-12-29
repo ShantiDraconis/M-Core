@@ -1,6 +1,9 @@
 import ATK.NSEnergySafeEntry
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+import Mathlib.MeasureTheory.Constructions.HaarToSphere
+import Mathlib.Analysis.Complex.ExponentialBounds
 
 open MeasureTheory Set Real Filter Topology
 open scoped ContDiff SchwartzMap
@@ -883,5 +886,814 @@ theorem gaussian_critical_numeric :
   nlinarith [Real.pi_gt_three]
 
 #print axioms gaussian_critical_numeric
+
+
+/-! ## Direct Gaussian moments and exact integral spectral deficit -/
+
+
+noncomputable def gaussianWeight (b : ℝ) (k : ℕ) (ξ : E3) : ℝ :=
+  ‖ξ‖^k * exp (-b*‖ξ‖^2)
+
+theorem radial_moment_integrable {b : ℝ} (hb : 0 < b) (k : ℕ) :
+    Integrable (gaussianWeight b k) := by
+  unfold gaussianWeight
+  rw [integrable_fun_norm_addHaar volume (f:=fun r : ℝ => r^k*exp (-b*r^2))]
+  have hdim : Module.finrank ℝ E3 = 3 := by simp [E3]
+  rw [hdim]
+  have hi := integrableOn_rpow_mul_exp_neg_mul_rpow (s:=(k:ℝ)+2) (p:=2) (b:=b) (by linarith [Nat.cast_nonneg (α:=ℝ) k]) (by norm_num) hb
+  apply hi.congr_fun _ measurableSet_Ioi
+  intro r hr
+  change r^((k:ℝ)+2)*exp (-b*r^(2:ℝ)) = r^2*(r^k*exp (-b*r^2))
+  rw [show (k:ℝ)+2 = ((k+2:ℕ):ℝ) by push_cast; ring, Real.rpow_natCast, show (2:ℝ)=(↑(2:ℕ):ℝ) by norm_num, Real.rpow_natCast, pow_add]
+  ring
+
+theorem radial_moment_integral {b : ℝ} (hb : 0 < b) (k : ℕ) :
+    (∫ ξ : E3, gaussianWeight b k ξ) =
+     4*π * (b ^ (-((k:ℝ)+3)/2) * (1/2) * Gamma (((k:ℝ)+3)/2)) := by
+  unfold gaussianWeight
+  rw [integral_fun_norm_addHaar volume (fun r : ℝ => r^k*exp (-b*r^2))]
+  have hdim : Module.finrank ℝ E3 = 3 := by simp [E3]
+  rw [hdim,measureReal_def,EuclideanSpace.volume_ball_fin_three]
+  norm_num [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity : 0≤π*4/3),smul_eq_mul]
+  have h : (∫ r in Ioi (0:ℝ), r^2*(r^k*exp (-b*r^2))) =
+     (∫ r in Ioi (0:ℝ), r^((k:ℝ)+2)*exp (-b*r^(2:ℝ))) := by
+    apply setIntegral_congr_fun measurableSet_Ioi
+    intro r hr
+    change r^2*(r^k*exp (-b*r^2)) = r^((k:ℝ)+2)*exp (-b*r^(2:ℝ))
+    rw [show (k:ℝ)+2 = ((k+2:ℕ):ℝ) by push_cast; ring, Real.rpow_natCast, show (2:ℝ)=(↑(2:ℕ):ℝ) by norm_num, Real.rpow_natCast, pow_add]
+    ring
+  simp only [neg_mul] at h
+  rw [h]
+  have hG := integral_rpow_mul_exp_neg_mul_rpow (p:=2) (q:=(k:ℝ)+2) (by norm_num) (by linarith [Nat.cast_nonneg (α:=ℝ) k]) hb
+  have hG' : (∫ r in Ioi (0:ℝ), r^((k:ℝ)+2)*exp (-(b*r^(2:ℝ)))) = b^(-((k:ℝ)+2+1)/2)*(1/2)*Gamma (((k:ℝ)+2+1)/2) := by
+    simpa only [neg_mul] using hG
+  calc
+    _ = 3*(π*4/3*(b^(-((k:ℝ)+2+1)/2)*(1/2)*Gamma (((k:ℝ)+2+1)/2))) :=
+      congrArg (fun x : ℝ => 3*(π*4/3*x)) hG'
+    _ = _ := by
+      have he : -((k:ℝ)+2+1)/2 = (-3 + -(k:ℝ))/2 := by ring
+      have hg : ((k:ℝ)+2+1)/2 = ((k:ℝ)+3)/2 := by ring
+      rw [he,hg]
+      ring
+
+theorem coord_gaussian_integrable {b : ℝ} (hb : 0<b) (k : ℕ) (i : Fin 3) :
+    Integrable (fun ξ : E3 => (ξ.ofLp i)^2 * gaussianWeight b k ξ) := by
+  have hc : Continuous (fun ξ : E3 => (ξ.ofLp i)^2 * gaussianWeight b k ξ) := by unfold gaussianWeight; fun_prop
+  apply (radial_moment_integrable hb (k+2)).mono' hc.aestronglyMeasurable
+  filter_upwards [] with ξ
+  have hnorm : (ξ.ofLp i)^2 ≤ ‖ξ‖^2 := by
+    have hh := EuclideanSpace.norm_sq_eq ξ
+    have h := Finset.single_le_sum (f:=fun j : Fin 3 => ‖ξ.ofLp j‖^2) (fun j hj => sq_nonneg _) (Finset.mem_univ i)
+    rw [←hh, Real.norm_eq_abs, sq_abs] at h
+    exact h
+  rw [Real.norm_of_nonneg (by unfold gaussianWeight; positivity)]
+  unfold gaussianWeight
+  calc
+    _ ≤ ‖ξ‖^2*(‖ξ‖^k*exp (-b*‖ξ‖^2)) := mul_le_mul_of_nonneg_right hnorm (by positivity)
+    _ = _ := by rw [pow_add]; ring
+
+theorem coord_gaussian_equal (b : ℝ) (k : ℕ) (i j : Fin 3) :
+    (∫ ξ : E3, (ξ.ofLp i)^2 * gaussianWeight b k ξ) =
+    (∫ ξ : E3, (ξ.ofLp j)^2 * gaussianWeight b k ξ) := by
+  let e : E3 ≃ₗᵢ[ℝ] E3 := LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap i j)
+  have h := e.measurePreserving.integral_comp e.toMeasurableEquiv.measurableEmbedding
+      (fun ξ : E3 => (ξ.ofLp j)^2 * gaussianWeight b k ξ)
+  have he (ξ : E3) : (e ξ).ofLp j = ξ.ofLp i := by
+    change ((LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap i j)) ξ).ofLp j = _
+    rw [LinearIsometryEquiv.piLpCongrLeft_apply]
+    simp [Equiv.piCongrLeft']
+  simpa only [he,gaussianWeight,e.norm_map] using h
+
+theorem gaussian_angular_moment {b : ℝ} (hb : 0<b) (k : ℕ) :
+    (∫ ξ : E3, ((ξ.ofLp 0)^2+(ξ.ofLp 1)^2)*gaussianWeight b k ξ) =
+      (2/3:ℝ)*(∫ ξ : E3, gaussianWeight b (k+2) ξ) := by
+  let F (i : Fin 3) (ξ : E3) := (ξ.ofLp i)^2 * gaussianWeight b k ξ
+  have hI (i : Fin 3) : Integrable (F i) := coord_gaussian_integrable hb k i
+  have hsum : (∫ ξ : E3, gaussianWeight b (k+2) ξ) =
+      (∫ ξ, F 0 ξ)+(∫ ξ,F 1 ξ)+(∫ ξ,F 2 ξ) := by
+    rw [←integral_add (hI 0) (hI 1)]
+    change (∫ ξ : E3, gaussianWeight b (k+2) ξ) = (∫ ξ, (F 0+F 1) ξ)+(∫ ξ, F 2 ξ)
+    rw [←integral_add ((hI 0).add (hI 1)) (hI 2)]
+    apply integral_congr_ae
+    filter_upwards [] with ξ
+    change gaussianWeight b (k+2) ξ = F 0 ξ+F 1 ξ+F 2 ξ
+    have hh := EuclideanSpace.norm_sq_eq ξ
+    rw [Fin.sum_univ_three] at hh
+    simp only [Real.norm_eq_abs, sq_abs] at hh
+    unfold F gaussianWeight
+    rw [pow_add, mul_comm (‖ξ‖^k) (‖ξ‖^2),hh]
+    ring
+  have ha : (∫ ξ : E3, ((ξ.ofLp 0)^2+(ξ.ofLp 1)^2)*gaussianWeight b k ξ) =
+    (∫ ξ,F 0 ξ)+(∫ ξ,F 1 ξ) := by
+    rw [←integral_add (hI 0) (hI 1)]
+    apply integral_congr_ae
+    filter_upwards [] with ξ
+    unfold F
+    ring
+  have h01 := coord_gaussian_equal b k 0 1
+  have h02 := coord_gaussian_equal b k 0 2
+  change (∫ ξ,F 0 ξ)=(∫ ξ,F 1 ξ) at h01
+  change (∫ ξ,F 0 ξ)=(∫ ξ,F 2 ξ) at h02
+  linarith
+
+#print axioms radial_moment_integrable
+#print axioms radial_moment_integral
+#print axioms coord_gaussian_equal
+#print axioms gaussian_angular_moment
+/-- Actual Fourier density of the Gaussian swirl, with the parameter b
+kept separate so heat dilation is expressed without discarding its scale. -/
+noncomputable def gaussianDensity (ε b : ℝ) (ξ : E3) : ℝ :=
+  4*π^5*ε^2*((ξ.ofLp 0)^2+(ξ.ofLp 1)^2)*exp (-b*‖ξ‖^2)
+
+noncomputable def gaussianMoment (ε b : ℝ) (k : ℕ) : ℝ :=
+  ∫ ξ : E3, ‖ξ‖^k * gaussianDensity ε b ξ
+
+theorem gaussianDensity_nonneg (ε b : ℝ) (ξ : E3) : 0 ≤ gaussianDensity ε b ξ := by
+  unfold gaussianDensity; positivity
+
+theorem gaussianDensity_continuous (ε b : ℝ) : Continuous (gaussianDensity ε b) := by
+  unfold gaussianDensity; fun_prop
+
+theorem gaussianMoment_integrable (ε : ℝ) {b : ℝ} (hb : 0<b) (k : ℕ) :
+    Integrable (fun ξ : E3 => ‖ξ‖^k * gaussianDensity ε b ξ) := by
+  have h0 := coord_gaussian_integrable hb k 0
+  have h1 := coord_gaussian_integrable hb k 1
+  have h := (h0.add h1).const_mul (4*π^5*ε^2)
+  apply h.congr
+  filter_upwards [] with ξ
+  change 4*π^5*ε^2*((ξ.ofLp 0)^2*gaussianWeight b k ξ+(ξ.ofLp 1)^2*gaussianWeight b k ξ) = _
+  unfold gaussianDensity gaussianWeight
+  ring
+
+theorem gaussianMoment_formula (ε : ℝ) {b : ℝ} (hb : 0<b) (k : ℕ) :
+    gaussianMoment ε b k =
+      (16*π^6*ε^2/3) * b^(-((k:ℝ)+5)/2) * Gamma (((k:ℝ)+5)/2) := by
+  unfold gaussianMoment
+  calc
+    _ = ∫ ξ : E3, (4*π^5*ε^2)*(((ξ.ofLp 0)^2+(ξ.ofLp 1)^2)*gaussianWeight b k ξ) := by
+      apply integral_congr_ae
+      filter_upwards [] with ξ
+      unfold gaussianDensity gaussianWeight
+      ring
+    _ = _ := by
+      rw [integral_const_mul,gaussian_angular_moment hb,radial_moment_integral hb]
+      push_cast
+      ring
+
+theorem gamma_five_half_exact : Gamma (5/2) = 3*sqrt π/4 := by
+  have h1 := Real.Gamma_add_one (s:=(1/2:ℝ)) (by norm_num)
+  have h2 := Real.Gamma_add_one (s:=(3/2:ℝ)) (by norm_num)
+  rw [Real.Gamma_one_half_eq] at h1
+  norm_num at h1 h2 ⊢
+  rw [h2, h1]
+  ring
+
+theorem gamma_seven_half_exact : Gamma (7/2) = 15*sqrt π/8 := by
+  have hh := Real.Gamma_add_one (s:=(5/2:ℝ)) (by norm_num)
+  rw [gamma_five_half_exact] at hh
+  norm_num at hh ⊢
+  rw [hh]; ring
+
+theorem gaussianMoment_zero (ε : ℝ) {b : ℝ} (hb : 0<b) :
+    gaussianMoment ε b 0 = 4*π^6*ε^2*b^(-(5/2:ℝ))*sqrt π := by
+  rw [gaussianMoment_formula ε hb]
+  norm_num [gamma_five_half_exact]
+  ring
+
+theorem gaussianMoment_one (ε : ℝ) {b : ℝ} (hb : 0<b) :
+    gaussianMoment ε b 1 = (32*π^6*ε^2/3)/b^3 := by
+  rw [gaussianMoment_formula ε hb]
+  norm_num
+  ring
+
+theorem gaussianMoment_two (ε : ℝ) {b : ℝ} (hb : 0<b) :
+    gaussianMoment ε b 2 = (5/(2*b))*gaussianMoment ε b 0 := by
+  rw [gaussianMoment_formula ε hb,gaussianMoment_zero ε hb]
+  norm_num [gamma_seven_half_exact]
+  have h : b^(-(7/2:ℝ)) = b^(-(5/2:ℝ))*b⁻¹ := by
+    rw [show (-(7/2:ℝ)) = -(5/2:ℝ)+(-1) by norm_num, Real.rpow_add hb, Real.rpow_neg_one]
+  rw [h]
+  ring
+
+#print axioms gaussianMoment_integrable
+#print axioms gaussianMoment_formula
+#print axioms gaussianMoment_zero
+#print axioms gaussianMoment_one
+#print axioms gaussianMoment_two
+theorem gaussianMoment_zero_sq (ε : ℝ) {b : ℝ} (hb : 0<b) :
+    (gaussianMoment ε b 0)^2 = 16*π^13*ε^4/b^5 := by
+  rw [gaussianMoment_zero ε hb]
+  have hpow : (b^(-(5/2:ℝ)))^2 = (b^5)⁻¹ := by
+    rw [pow_two, ← Real.rpow_add hb, show -(5/2:ℝ)+ -(5/2:ℝ) = -(↑(5:ℕ):ℝ) by norm_num,
+      Real.rpow_neg hb.le,Real.rpow_natCast]
+  calc
+    _ = 16*π^12*ε^4*(b^(-(5/2:ℝ)))^2*(sqrt π)^2 := by ring
+    _ = _ := by rw [hpow, Real.sq_sqrt Real.pi_nonneg]; ring
+
+theorem gaussianMoment_initial_sq (ε : ℝ) :
+    (gaussianMoment ε (2*π^2) 0)^2 = π^3*ε^4/2 := by
+  rw [gaussianMoment_zero_sq ε (by positivity)]
+  field_simp [Real.pi_ne_zero]
+  ring
+
+theorem gaussianMoment_initial_critical (ε : ℝ) :
+    gaussianMoment ε (2*π^2) 1 = 4/3*ε^2 := by
+  rw [gaussianMoment_one ε (by positivity)]
+  field_simp [Real.pi_ne_zero]
+  ring
+
+theorem gaussianMoment_initial_AE (ε : ℝ) :
+    gaussianMoment ε (2*π^2) 0 * gaussianMoment ε (2*π^2) 2 = 5*π*ε^4/8 := by
+  rw [gaussianMoment_two ε (by positivity)]
+  calc
+    _ = (5/(2*(2*π^2)))*(gaussianMoment ε (2*π^2) 0)^2 := by ring
+    _ = _ := by rw [gaussianMoment_initial_sq]; field_simp [Real.pi_ne_zero]; ring
+
+theorem gaussianMoment_heat_sq (ε ν t : ℝ) (hν : 0<ν) (ht : 0≤t) :
+    (gaussianMoment ε (2*π^2+2*(4*π^2*ν)*t) 0)^2 =
+      (π^3*ε^4/2)/(1+4*ν*t)^5 := by
+  have hb : 0 < 2*π^2+2*(4*π^2*ν)*t := by positivity
+  rw [gaussianMoment_zero_sq ε hb]
+  have h1 : 0 < 1+4*ν*t := by positivity
+  field_simp [Real.pi_ne_zero, hb.ne', h1.ne']
+  ring
+
+#print axioms gaussianMoment_zero_sq
+#print axioms gaussianMoment_initial_sq
+#print axioms gaussianMoment_initial_critical
+#print axioms gaussianMoment_initial_AE
+#print axioms gaussianMoment_heat_sq
+
+open scoped SchwartzMap
+open ATK.NSEnergia ATK.NSEquacao ATK.NSPicard ATK.NSEnergySafeEntry
+theorem gaussian_profile_Q (S : SchwartzMap E3 E3) (ε : ℝ)
+    (hprofile : ∀ ξ : E3, ‖v0S S ξ‖^2 = gaussianDensity ε (2*π^2) ξ) (k : ℕ) :
+    Q k (v0S S) = gaussianMoment ε (2*π^2) (2*k) := by
+  unfold Q gaussianMoment
+  simp_rw [hprofile]
+
+theorem gaussian_profile_heat (S : SchwartzMap E3 E3) (ε ν : ℝ) (hν : 0<ν)
+    (hprofile : ∀ ξ : E3, ‖v0S S ξ‖^2 = gaussianDensity ε (2*π^2) ξ) (t : ℝ) :
+    linearHeatEnergy (dadoNS ν hν S) t = gaussianMoment ε (2*π^2+2*(4*π^2*ν)*t) 0 := by
+  unfold linearHeatEnergy gaussianMoment
+  apply integral_congr_ae
+  filter_upwards [] with ξ
+  change (hk (4*π^2*ν) ξ t*‖v0S S ξ‖)^2 = _
+  rw [mul_pow,hprofile]
+  unfold hk gaussianDensity
+  rw [← Real.exp_nat_mul]
+  simp only [Nat.cast_ofNat, pow_zero, one_mul]
+  rw [←mul_assoc, mul_comm (exp _) _, mul_assoc]
+  -- combine the two exponentials in the product
+  calc
+    _ = (4*π^5*ε^2*((ξ.ofLp 0)^2+(ξ.ofLp 1)^2)) *
+      (exp (2 * -(4*π^2*ν*‖ξ‖^2*t)) * exp (-(2*π^2)*‖ξ‖^2)) := by ring
+    _ = _ := by rw [←Real.exp_add]; congr 1; congr 1; ring
+
+/-- The three previously independent moment/heat premises are produced by
+one pointwise Fourier-density identity; the original consumer is reused. -/
+theorem gaussian_profile_excludes_current_cover (S : SchwartzMap E3 E3)
+    (hν : 0 < (43/20:ℝ))
+    (hprofile : ∀ ξ : E3, ‖v0S S ξ‖^2 = gaussianDensity (27/10) (2*π^2) ξ) :
+    ¬ ATK.NSScaledSmallDataO3.ScaledSmallData (43/20) S ∧
+    T₀ (dadoNS (43/20) hν S).c (dadoNS (43/20) hν S).M₀ <
+      safeTime (4*π^2*(43/20:ℝ)) (Q 0 (v0S S)) ∧
+    ¬ PicardIntegratedCertificate (43/20) hν S := by
+  apply gaussian_formula_excludes_current_cover S hν
+  · rw [gaussian_profile_Q S _ hprofile 0]
+    norm_num [gaussianMoment_initial_sq]
+    ring
+  · rw [gaussian_profile_Q S _ hprofile 0, gaussian_profile_Q S _ hprofile 1]
+    norm_num [gaussianMoment_initial_AE]
+    ring
+  · intro t ht
+    rw [gaussian_profile_heat S _ _ hν hprofile,gaussianMoment_heat_sq _ _ _ hν ht]
+    ring
+
+#print axioms gaussian_profile_Q
+#print axioms gaussian_profile_heat
+#print axioms gaussian_profile_excludes_current_cover
+/-! ### Direct integral deficit: two energy regions, no truncated moments. -/
+
+def lowEnergyRegion (f : E3 → ℝ) (a : ℝ) : Set E3 := {ξ | f ξ ≤ a}
+def highEnergyRegion (f : E3 → ℝ) (a : ℝ) : Set E3 := {ξ | 2*a ≤ f ξ}
+noncomputable def energyL (f : E3 → ℝ) (a : ℝ) : ℝ := ∫ ξ in lowEnergyRegion f a, f ξ
+noncomputable def energyH (f : E3 → ℝ) (a : ℝ) : ℝ := ∫ ξ in highEnergyRegion f a, f ξ
+noncomputable def deficitMin (f : E3 → ℝ) (a : ℝ) : ℝ := min (energyL f a) (energyH f a / 2)
+noncomputable def eta_frac (f : E3 → ℝ) (a : ℝ) : ℝ := deficitMin f a / (∫ ξ, f ξ)
+noncomputable def Hstar (f : E3 → ℝ) : ℝ :=
+  ⨆ q : {q : ℝ // 0 < q}, q.val * (volume {ξ : E3 | q.val ≤ f ξ}).toReal
+
+theorem lowEnergyRegion_measurable {f : E3 → ℝ} (hf : Measurable f) (a : ℝ) :
+    MeasurableSet (lowEnergyRegion f a) := measurableSet_le hf measurable_const
+
+theorem highEnergyRegion_measurable {f : E3 → ℝ} (hf : Measurable f) (a : ℝ) :
+    MeasurableSet (highEnergyRegion f a) := measurableSet_le measurable_const hf
+
+theorem superlevel_finite {f : E3 → ℝ} (hf : Measurable f) (hi : Integrable f)
+    {q : ℝ} (hq : 0 < q) :
+    volume {ξ : E3 | q ≤ f ξ} < ⊤ := by
+  let B : Set E3 := {ξ | q ≤ f ξ}
+  have hm : MeasurableSet B := measurableSet_le measurable_const hf
+  have hconst : IntegrableOn (fun _ : E3 => q) B := by
+    apply hi.integrableOn.mono' aestronglyMeasurable_const
+    filter_upwards [ae_restrict_mem hm] with ξ hξ
+    rw [Real.norm_of_nonneg hq.le]
+    exact hξ
+  rcases (integrableOn_const_iff (by finiteness : ‖q‖ₑ ≠ ⊤)).mp hconst with hz | hv
+  · exfalso
+    exact hq.ne' (by simpa using hz)
+  · exact hv
+
+theorem spectral_deficit_band {f : E3 → ℝ} (hf : Measurable f) (hi : Integrable f)
+    (hn : ∀ ξ, 0 ≤ f ξ) (a q : ℝ) (hq : 0 < q) :
+    q * (volume {ξ : E3 | q ≤ f ξ}).toReal ≤ (∫ ξ, f ξ) - deficitMin f a := by
+  let B : Set E3 := {ξ | q ≤ f ξ}
+  let L := lowEnergyRegion f a
+  let H := highEnergyRegion f a
+  have hb : MeasurableSet B := measurableSet_le measurable_const hf
+  have hl : MeasurableSet L := lowEnergyRegion_measurable hf a
+  have hh : MeasurableSet H := highEnergyRegion_measurable hf a
+  have hfin := (superlevel_finite hf hi hq).ne
+  have hic : Integrable (B.indicator (fun _ => q)) := by
+    rw [integrable_indicator_iff hb]
+    exact integrableOn_const hfin
+  have hI : (∫ ξ, B.indicator (fun _ => q) ξ) = q*(volume B).toReal := by
+    rw [integral_indicator hb, setIntegral_const, measureReal_def, smul_eq_mul, mul_comm]
+  by_cases hqa : a < q
+  · have hineq : ∀ ξ, B.indicator (fun _ => q) ξ + L.indicator f ξ ≤ f ξ := by
+      intro ξ
+      by_cases hξ : ξ ∈ B
+      · have hnL : ξ ∉ L := fun h => (not_lt_of_ge (show f ξ ≤ a from h)) (hqa.trans_le (show q ≤ f ξ from hξ))
+        simp [Set.indicator_of_mem hξ, Set.indicator_of_notMem hnL, show q ≤ f ξ from hξ]
+      · rw [Set.indicator_of_notMem hξ, zero_add]
+        by_cases hξL : ξ ∈ L
+        · rw [Set.indicator_of_mem hξL]
+        · rw [Set.indicator_of_notMem hξL]; exact hn ξ
+    have h := integral_mono (hic.add (hi.indicator hl)) hi hineq
+    change (∫ ξ, B.indicator (fun _ => q) ξ + L.indicator f ξ) ≤ ∫ ξ, f ξ at h
+    rw [integral_add hic (hi.indicator hl), hI, integral_indicator hl] at h
+    have hm : deficitMin f a ≤ energyL f a := min_le_left _ _
+    change q*(volume B).toReal + energyL f a ≤ ∫ ξ, f ξ at h
+    change q*(volume B).toReal ≤ (∫ ξ, f ξ) - deficitMin f a
+    linarith
+  · have hqa' : q ≤ a := le_of_not_gt hqa
+    have hhalf : Integrable (fun ξ => H.indicator f ξ / 2) := (hi.indicator hh).div_const 2
+    have hineq : ∀ ξ, B.indicator (fun _ => q) ξ + H.indicator f ξ / 2 ≤ f ξ := by
+      intro ξ
+      by_cases hξ : ξ ∈ B <;> by_cases hξH : ξ ∈ H
+      · rw [Set.indicator_of_mem hξ, Set.indicator_of_mem hξH]
+        have hhigh : 2*a ≤ f ξ := hξH
+        linarith
+      · rw [Set.indicator_of_mem hξ, Set.indicator_of_notMem hξH]
+        simpa using (show q ≤ f ξ from hξ)
+      · rw [Set.indicator_of_notMem hξ, Set.indicator_of_mem hξH]
+        linarith [hn ξ]
+      · rw [Set.indicator_of_notMem hξ, Set.indicator_of_notMem hξH]
+        simpa using hn ξ
+    have h := integral_mono (hic.add hhalf) hi hineq
+    change (∫ ξ, B.indicator (fun _ => q) ξ + H.indicator f ξ/2) ≤ ∫ ξ, f ξ at h
+    rw [integral_add hic hhalf, hI, integral_div, integral_indicator hh] at h
+    have hm : deficitMin f a ≤ energyH f a / 2 := min_le_right _ _
+    change q*(volume B).toReal + energyH f a/2 ≤ ∫ ξ, f ξ at h
+    change q*(volume B).toReal ≤ (∫ ξ, f ξ) - deficitMin f a
+    linarith
+
+theorem spectral_deficit_lemma {f : E3 → ℝ} (hf : Measurable f) (hi : Integrable f)
+    (hn : ∀ ξ, 0 ≤ f ξ) (a : ℝ) :
+    Hstar f ≤ (∫ ξ, f ξ) - deficitMin f a := by
+  let _ : Nonempty {q : ℝ // 0 < q} := ⟨⟨1, by norm_num⟩⟩
+  exact ciSup_le fun q => spectral_deficit_band hf hi hn a q.val q.property
+
+theorem deficitMin_ge (f : E3 → ℝ) (a : ℝ)
+    (hL : (∫ ξ, f ξ) / 100 ≤ energyL f a)
+    (hH : (∫ ξ, f ξ) / 50 ≤ energyH f a) :
+    (∫ ξ, f ξ) / 100 ≤ deficitMin f a := by
+  unfold deficitMin
+  exact le_min hL (by linarith)
+
+theorem Hstar_le_rational {f : E3 → ℝ} (hf : Measurable f) (hi : Integrable f)
+    (hn : ∀ ξ, 0 ≤ f ξ) (a : ℝ)
+    (hL : (∫ ξ, f ξ)/100 ≤ energyL f a)
+    (hH : (∫ ξ, f ξ)/50 ≤ energyH f a) :
+    Hstar f ≤ (99/100:ℝ)*(∫ ξ, f ξ) := by
+  linarith [deficitMin_ge f a hL hH, spectral_deficit_lemma hf hi hn a]
+
+#print axioms spectral_deficit_band
+#print axioms spectral_deficit_lemma
+#print axioms Hstar_le_rational
+
+
+
+def radialShell (l r : ℝ) : Set E3 := Metric.ball 0 r \ Metric.ball 0 l
+
+theorem radialShell_mem (l r : ℝ) (ξ : E3) :
+    ξ ∈ radialShell l r ↔ l ≤ ‖ξ‖ ∧ ‖ξ‖ < r := by
+  simp [radialShell, Metric.mem_ball, dist_zero_right, and_comm]
+
+theorem radialShell_measurable (l r : ℝ) : MeasurableSet (radialShell l r) :=
+  Metric.isOpen_ball.measurableSet.diff Metric.isOpen_ball.measurableSet
+
+theorem radialShell_volume (l r : ℝ) (hl : 0≤l) (hlr : l≤r) :
+    (volume (radialShell l r)).toReal = (4*π/3)*(r^3-l^3) := by
+  have hco : Metric.ball (0:E3) l ⊆ Metric.ball 0 r := Metric.ball_subset_ball hlr
+  have hfin (x : ℝ) : volume (Metric.ball (0:E3) x) ≠ ⊤ := by
+    rw [EuclideanSpace.volume_ball_fin_three]; finiteness
+  rw [radialShell,measure_sdiff hco Metric.isOpen_ball.measurableSet.nullMeasurableSet (hfin l)]
+  rw [ENNReal.toReal_sub_of_le (measure_mono hco) (hfin r)]
+  rw [EuclideanSpace.volume_ball_fin_three,EuclideanSpace.volume_ball_fin_three]
+  simp [ENNReal.toReal_mul, ENNReal.toReal_ofReal hl, ENNReal.toReal_ofReal (hl.trans hlr),
+    ENNReal.toReal_ofReal (by positivity : 0≤π*4/3)]
+  ring
+
+theorem coord_gaussian_shell_equal (b l r : ℝ) (i j : Fin 3) :
+    (∫ ξ in radialShell l r, (ξ.ofLp i)^2 * gaussianWeight b 0 ξ) =
+    (∫ ξ in radialShell l r, (ξ.ofLp j)^2 * gaussianWeight b 0 ξ) := by
+  let e : E3 ≃ₗᵢ[ℝ] E3 := LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap i j)
+  let S := radialShell l r
+  have hm := radialShell_measurable l r
+  rw [←integral_indicator hm,←integral_indicator hm]
+  have h := e.measurePreserving.integral_comp e.toMeasurableEquiv.measurableEmbedding
+      (S.indicator (fun ξ : E3 => (ξ.ofLp j)^2 * gaussianWeight b 0 ξ))
+  have he (ξ : E3) : (e ξ).ofLp j = ξ.ofLp i := by
+    change ((LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap i j)) ξ).ofLp j = _
+    rw [LinearIsometryEquiv.piLpCongrLeft_apply]
+    simp [Equiv.piCongrLeft']
+  have heS (ξ : E3) : e ξ ∈ S ↔ ξ ∈ S := by
+    simp only [S,radialShell_mem,e.norm_map]
+  convert h using 1
+  apply integral_congr_ae
+  filter_upwards [] with ξ
+  by_cases hx : ξ ∈ S
+  · rw [Set.indicator_of_mem hx, Set.indicator_of_mem ((heS ξ).mpr hx),he]
+    simp [gaussianWeight,e.norm_map]
+  · rw [Set.indicator_of_notMem hx,Set.indicator_of_notMem (fun h => hx ((heS ξ).mp h))]
+
+theorem gaussian_shell_angular (ε : ℝ) {b : ℝ} (hb : 0<b) (l r : ℝ) :
+    (∫ ξ in radialShell l r, gaussianDensity ε b ξ) =
+      (4*π^5*ε^2)*(2/3:ℝ)*(∫ ξ in radialShell l r, gaussianWeight b 2 ξ) := by
+  let S := radialShell l r
+  let F (i : Fin 3) (ξ : E3) := (ξ.ofLp i)^2 * gaussianWeight b 0 ξ
+  have hI (i : Fin 3) : IntegrableOn (F i) S := (coord_gaussian_integrable hb 0 i).integrableOn
+  have hsum : (∫ ξ in S, gaussianWeight b 2 ξ) =
+      (∫ ξ in S, F 0 ξ)+(∫ ξ in S,F 1 ξ)+(∫ ξ in S,F 2 ξ) := by
+    rw [←integral_add (hI 0) (hI 1)]
+    change (∫ ξ in S, gaussianWeight b 2 ξ) = (∫ ξ in S, (F 0+F 1) ξ)+(∫ ξ in S, F 2 ξ)
+    rw [←integral_add ((hI 0).add (hI 1)) (hI 2)]
+    apply integral_congr_ae
+    filter_upwards [] with ξ
+    change gaussianWeight b 2 ξ = F 0 ξ+F 1 ξ+F 2 ξ
+    have hh := EuclideanSpace.norm_sq_eq ξ
+    rw [Fin.sum_univ_three] at hh
+    simp only [Real.norm_eq_abs, sq_abs] at hh
+    unfold F gaussianWeight
+    rw [hh]
+    ring
+  have h01 := coord_gaussian_shell_equal b l r 0 1
+  have h02 := coord_gaussian_shell_equal b l r 0 2
+  change (∫ ξ in S,F 0 ξ)=(∫ ξ in S,F 1 ξ) at h01
+  change (∫ ξ in S,F 0 ξ)=(∫ ξ in S,F 2 ξ) at h02
+  have ha : (∫ ξ in S, gaussianDensity ε b ξ) =
+      (4*π^5*ε^2)*((∫ ξ in S,F 0 ξ)+(∫ ξ in S,F 1 ξ)) := by
+    rw [←integral_add (hI 0) (hI 1),←integral_const_mul]
+    apply integral_congr_ae
+    filter_upwards [] with ξ
+    unfold gaussianDensity F gaussianWeight
+    ring
+  change (∫ ξ in S,gaussianDensity ε b ξ) = _
+  rw [ha]
+  have hlin : (∫ ξ in S,F 0 ξ)+(∫ ξ in S,F 1 ξ) = (2/3:ℝ)*(∫ ξ in S, gaussianWeight b 2 ξ) := by
+    linarith
+  rw [hlin]
+  ring
+
+theorem xExp_antitone : AntitoneOn (fun x : ℝ => x*exp (-x)) (Ici 1) := by
+  apply antitoneOn_of_deriv_nonpos (convex_Ici 1) (by fun_prop) (by fun_prop)
+  intro x hx
+  have hx1 : 1 ≤ x := (interior_subset hx)
+  have hd : HasDerivAt (fun x : ℝ => x*exp (-x)) (exp (-x)-x*exp (-x)) x := by
+    convert (hasDerivAt_id x).mul ((Real.hasDerivAt_exp (-x)).comp x (hasDerivAt_id x).neg) using 1
+    · rfl
+    · simp; ring
+  rw [hd.deriv]
+  nlinarith [mul_nonneg (sub_nonneg.mpr hx1) (Real.exp_pos (-x)).le]
+
+theorem exp_four_bound : (4:ℝ)*exp (-4) ≤ 1/12 := by
+  have he : (8/3:ℝ)<exp 1 := by linarith [Real.exp_one_gt_d9]
+  have hp := pow_le_pow_left₀ (by norm_num : (0:ℝ)≤8/3) he.le 4
+  rw [←Real.exp_nat_mul] at hp
+  norm_num at hp
+  rw [Real.exp_neg]
+  rw [←div_eq_mul_inv]
+  apply (div_le_iff₀ (Real.exp_pos 4)).mpr
+  linarith
+
+
+theorem exp_six_bound : (1/433:ℝ) ≤ exp (-6) := by
+  have he : exp 1 < (11/4:ℝ) := by linarith [Real.exp_one_lt_d9]
+  have hp := pow_le_pow_left₀ (Real.exp_pos 1).le he.le 6
+  rw [←Real.exp_nat_mul] at hp
+  norm_num at hp
+  rw [Real.exp_neg,←one_div]
+  exact one_div_le_one_div_of_le (Real.exp_pos 6) (by linarith)
+
+theorem exp_three_half_bound : (4/19:ℝ) ≤ exp (-(3/2:ℝ)) := by
+  have he : exp 1 < (11/4:ℝ) := by linarith [Real.exp_one_lt_d9]
+  have hp := pow_le_pow_left₀ (Real.exp_pos 1).le he.le 3
+  rw [←Real.exp_nat_mul] at hp
+  norm_num at hp
+  have hsq : (exp (3/2:ℝ))^2 = exp 3 := by
+    rw [←Real.exp_nat_mul]; norm_num
+  have hu : exp (3/2:ℝ) ≤ 19/4 := by nlinarith [Real.exp_pos (3/2:ℝ)]
+  rw [Real.exp_neg,←one_div]
+  apply (le_div_iff₀ (Real.exp_pos (3/2:ℝ))).mpr
+  linarith
+
+theorem gaussian_total_upper (ε s : ℝ) (hs : 0<s) :
+    (∫ ξ : E3, gaussianDensity ε (s^2) ξ) ≤ (4*π^5*ε^2)*(2*π)/s^5 := by
+  have he : (∫ ξ : E3, gaussianDensity ε (s^2) ξ) = gaussianMoment ε (s^2) 0 := by
+    simp [gaussianMoment]
+  rw [he,gaussianMoment_zero ε (by positivity)]
+  have hpow : (s^2)^(-(5/2:ℝ)) = (s^5)⁻¹ := by
+    rw [←Real.rpow_natCast, ←Real.rpow_mul hs.le]
+    rw [show (↑(2:ℕ):ℝ)*(-(5/2:ℝ)) = -(↑(5:ℕ):ℝ) by norm_num, Real.rpow_neg hs.le, Real.rpow_natCast]
+  rw [hpow]
+  have hpi : sqrt π ≤ 2 := by
+    have ht := Real.sq_sqrt Real.pi_nonneg
+    have hpos := Real.sqrt_nonneg π
+    nlinarith [Real.pi_lt_four]
+  calc
+    _ ≤ 4*π^6*ε^2*(s^5)⁻¹*2 := mul_le_mul_of_nonneg_left hpi (by positivity)
+    _ = _ := by ring
+
+theorem normalized_radial_shell_bounds {s l r : ℝ} (hs : 0<s) (hl : 0≤l) (_hlr : l≤r)
+    (ξ : E3) (hξ : ξ ∈ radialShell (l/s) (r/s)) :
+    l^2 ≤ s^2*‖ξ‖^2 ∧ s^2*‖ξ‖^2 ≤ r^2 := by
+  have hh := (radialShell_mem (l/s) (r/s) ξ).mp hξ
+  have h1 : l ≤ s*‖ξ‖ := by
+    exact (div_le_iff₀ hs).mp hh.1 |>.trans_eq (mul_comm _ _)
+  have h2 : s*‖ξ‖ ≤ r := by
+    rw [mul_comm]
+    exact (lt_div_iff₀ hs).mp hh.2 |>.le
+  constructor
+  · nlinarith [pow_le_pow_left₀ hl h1 2]
+  · nlinarith [pow_le_pow_left₀ (show 0≤s*‖ξ‖ by positivity) h2 2]
+
+theorem gaussian_low_shell_subset (ε s : ℝ) (hs : 0<s) :
+    radialShell (2/s) ((9/4)/s) ⊆
+      lowEnergyRegion (gaussianDensity ε (s^2)) ((4*π^5*ε^2)/(12*s^2)) := by
+  intro ξ hx
+  have hrad := normalized_radial_shell_bounds hs (by norm_num : (0:ℝ)≤2) (by norm_num : (2:ℝ)≤9/4) ξ hx
+  norm_num at hrad
+  have hn : (ξ.ofLp 0)^2+(ξ.ofLp 1)^2 ≤ ‖ξ‖^2 := by
+    have hn := EuclideanSpace.norm_sq_eq ξ
+    rw [Fin.sum_univ_three] at hn
+    simp only [Real.norm_eq_abs,sq_abs] at hn
+    linarith [sq_nonneg (ξ.ofLp 2)]
+  have hmono := xExp_antitone (show (4:ℝ) ∈ Ici 1 by norm_num) (show s^2*‖ξ‖^2 ∈ Ici 1 by
+    change 1≤s^2*‖ξ‖^2; linarith [hrad.1]) hrad.1
+  have hbound : s^2*‖ξ‖^2*exp (-(s^2*‖ξ‖^2)) ≤ 1/12 := hmono.trans exp_four_bound
+  have hbound' : ‖ξ‖^2*exp (-(s^2*‖ξ‖^2)) ≤ 1/(12*s^2) := by
+    apply (le_div_iff₀ (show 0<12*s^2 by positivity)).mpr
+    nlinarith only [hbound]
+  change gaussianDensity ε (s^2) ξ ≤ _
+  unfold gaussianDensity
+  calc
+    _ ≤ (4*π^5*ε^2)*(‖ξ‖^2*exp (-(s^2*‖ξ‖^2))) := by
+      rw [←mul_assoc,neg_mul]
+      gcongr
+    _ ≤ _ := by
+      rw [div_eq_mul_one_div]
+      exact mul_le_mul_of_nonneg_left hbound' (by positivity)
+
+theorem gaussian_shell_integral_lower (ε s l r d : ℝ) (hs : 0<s) (hl : 0≤l) (hlr : l≤r)
+    (hd : ∀ ξ ∈ radialShell (l/s) (r/s), d/s^2 ≤ gaussianWeight (s^2) 2 ξ) :
+    (4*π^5*ε^2)*(2/3:ℝ)*(d/s^2)*((4*π/3)*((r/s)^3-(l/s)^3)) ≤
+      ∫ ξ in radialShell (l/s) (r/s), gaussianDensity ε (s^2) ξ := by
+  let S := radialShell (l/s) (r/s)
+  have hSfin : volume S ≠ ⊤ := by
+    apply ne_top_of_le_ne_top _ (measure_mono (show S ⊆ Metric.ball 0 (r/s) from sdiff_subset))
+    rw [EuclideanSpace.volume_ball_fin_three]; finiteness
+  have hm := setIntegral_mono_on (integrableOn_const hSfin : IntegrableOn (fun _ : E3 => d/s^2) S)
+    (radial_moment_integrable (b:=s^2) (by positivity) 2).integrableOn
+    (radialShell_measurable _ _) hd
+  rw [setIntegral_const,measureReal_def,smul_eq_mul,radialShell_volume _ _ (by positivity) (by gcongr)] at hm
+  rw [gaussian_shell_angular ε (by positivity : 0<s^2)]
+  change _ ≤ (4*π^5*ε^2)*(2/3:ℝ)*(∫ ξ in S,gaussianWeight (s^2) 2 ξ)
+  have h := mul_le_mul_of_nonneg_left hm (show 0≤(4*π^5*ε^2)*(2/3:ℝ) by positivity)
+  linarith only [h]
+
+theorem gaussian_low_integral (ε s : ℝ) (hs : 0<s) :
+    (∫ ξ : E3, gaussianDensity ε (s^2) ξ)/100 ≤
+    energyL (gaussianDensity ε (s^2)) ((4*π^5*ε^2)/(12*s^2)) := by
+  have hf : Integrable (gaussianDensity ε (s^2)) := by
+    simpa using gaussianMoment_integrable ε (b:=s^2) (by positivity) 0
+  have hsub := gaussian_low_shell_subset ε s hs
+  have hmono := setIntegral_mono_set (s:=radialShell (2/s) ((9/4)/s))
+    (t:=lowEnergyRegion (gaussianDensity ε (s^2)) ((4*π^5*ε^2)/(12*s^2)))
+    hf.integrableOn (Eventually.of_forall (gaussianDensity_nonneg ε (s^2))) (Eventually.of_forall hsub)
+  have hlow := gaussian_shell_integral_lower ε s 2 (9/4) (4/433) hs (by norm_num) (by norm_num) (by
+    intro ξ hξ
+    have hh := normalized_radial_shell_bounds hs (by norm_num : (0:ℝ)≤2) (by norm_num : (2:ℝ)≤9/4) ξ hξ
+    norm_num at hh
+    have hrad : 4/s^2 ≤ ‖ξ‖^2 := by
+      apply (div_le_iff₀ (show 0<s^2 by positivity)).mpr
+      nlinarith only [hh.1]
+    have hexp : exp (-6) ≤ exp (-(s^2*‖ξ‖^2)) := Real.exp_le_exp.mpr (by linarith [hh.2])
+    have hexp' := exp_six_bound.trans hexp
+    unfold gaussianWeight
+    rw [neg_mul]
+    calc
+      (4/433:ℝ)/s^2 = (4/s^2)*(1/433) := by ring
+      _ ≤ _ := mul_le_mul hrad hexp' (by norm_num) (by positivity))
+  have htotal := gaussian_total_upper ε s hs
+  unfold energyL
+  have hconst : (4*π^5*ε^2)*(2*π)/s^5/100 ≤
+      (4*π^5*ε^2)*(2/3:ℝ)*((4/433:ℝ)/s^2)*((4*π/3)*(((9/4:ℝ)/s)^3-(2/s)^3)) := by
+    have hs5 : 0<s^5 := by positivity
+    apply (mul_le_mul_iff_of_pos_right hs5).mp
+    have hε : 0≤π^6*ε^2 := by positivity
+    field_simp [hs.ne']
+    nlinarith only [hε]
+  exact (div_le_div_of_nonneg_right htotal (by norm_num)).trans (hconst.trans (hlow.trans hmono))
+
+theorem gaussian_high_integral (ε s : ℝ) (hs : 0<s) :
+    (∫ ξ : E3, gaussianDensity ε (s^2) ξ)/50 ≤
+    energyH (gaussianDensity ε (s^2)) ((4*π^5*ε^2)/(12*s^2)) := by
+  let f := gaussianDensity ε (s^2)
+  let S := radialShell (1/s) ((6/5)/s)
+  let a := (4*π^5*ε^2)/(12*s^2)
+  let H := highEnergyRegion f a
+  have hf : Integrable f := by simpa [f] using gaussianMoment_integrable ε (b:=s^2) (by positivity) 0
+  have ha : 0≤a := by dsimp [a]; positivity
+  have hmS : MeasurableSet S := radialShell_measurable _ _
+  have hmH : MeasurableSet H := highEnergyRegion_measurable (gaussianDensity_continuous ε _).measurable a
+  have hSfin : volume S ≠ ⊤ := by
+    apply ne_top_of_le_ne_top _ (measure_mono (show S ⊆ Metric.ball 0 ((6/5)/s) from sdiff_subset))
+    rw [EuclideanSpace.volume_ball_fin_three]; finiteness
+  have hiconst : Integrable (S.indicator (fun _ => 2*a)) := by
+    rw [integrable_indicator_iff hmS]
+    exact integrableOn_const hSfin
+  have hpoint : ∀ ξ, S.indicator f ξ ≤ H.indicator f ξ + S.indicator (fun _ => 2*a) ξ := by
+    intro ξ
+    have hn := gaussianDensity_nonneg ε (s^2) ξ
+    by_cases hξ : ξ ∈ S <;> by_cases hξH : ξ ∈ H
+    · rw [Set.indicator_of_mem hξ, Set.indicator_of_mem hξH,Set.indicator_of_mem hξ]; linarith
+    · rw [Set.indicator_of_mem hξ, Set.indicator_of_notMem hξH, Set.indicator_of_mem hξ,zero_add]
+      exact le_of_lt (lt_of_not_ge hξH)
+    · rw [Set.indicator_of_notMem hξ, Set.indicator_of_mem hξH,Set.indicator_of_notMem hξ,add_zero]; exact hn
+    · rw [Set.indicator_of_notMem hξ,Set.indicator_of_notMem hξH,Set.indicator_of_notMem hξ]; norm_num
+  have hmono := integral_mono (hf.indicator hmS) ((hf.indicator hmH).add hiconst) hpoint
+  change (∫ ξ,S.indicator f ξ) ≤ ∫ ξ,H.indicator f ξ+S.indicator (fun _ => 2*a) ξ at hmono
+  rw [integral_add (hf.indicator hmH) hiconst,integral_indicator hmS,integral_indicator hmH,integral_indicator hmS,
+    setIntegral_const,measureReal_def,smul_eq_mul] at hmono
+  have hv : (volume S).toReal = (4*π/3)*(((6/5:ℝ)/s)^3-(1/s)^3) :=
+    radialShell_volume _ _ (by positivity) (by gcongr <;> norm_num)
+  rw [hv] at hmono
+  have hlow := gaussian_shell_integral_lower ε s 1 (6/5) (6/19) hs (by norm_num) (by norm_num) (by
+    intro ξ hξ
+    have hh := normalized_radial_shell_bounds hs (by norm_num : (0:ℝ)≤1) (by norm_num : (1:ℝ)≤6/5) ξ hξ
+    norm_num at hh
+    have hm := xExp_antitone (show s^2*‖ξ‖^2 ∈ Ici 1 from hh.1)
+      (show (3/2:ℝ) ∈ Ici 1 by norm_num) (by linarith [hh.2])
+    have hexp : (6/19:ℝ) ≤ (3/2)*exp (-(3/2:ℝ)) := by nlinarith only [exp_three_half_bound]
+    have hh' : (6/19:ℝ) ≤ s^2*‖ξ‖^2*exp (-(s^2*‖ξ‖^2)) := hexp.trans hm
+    unfold gaussianWeight
+    rw [neg_mul]
+    apply (div_le_iff₀ (show 0<s^2 by positivity)).mpr
+    nlinarith only [hh'])
+  have htotal := gaussian_total_upper ε s hs
+  change _ ≤ ∫ ξ in H, f ξ
+  have hconst : (4*π^5*ε^2)*(2*π)/s^5/50 +
+      ((4*π/3)*(((6/5:ℝ)/s)^3-(1/s)^3))*(2*a) ≤
+      (4*π^5*ε^2)*(2/3:ℝ)*((6/19:ℝ)/s^2)*((4*π/3)*(((6/5:ℝ)/s)^3-(1/s)^3)) := by
+    dsimp [a]
+    have hs5 : 0<s^5 := by positivity
+    apply (mul_le_mul_iff_of_pos_right hs5).mp
+    have hε : 0≤π^6*ε^2 := by positivity
+    field_simp [hs.ne']
+    nlinarith only [hε]
+  have hfinal := (div_le_div_of_nonneg_right htotal (by norm_num : (0:ℝ)≤50))
+  change _ ≤ ∫ ξ in S,f ξ at hlow
+  linarith only [hfinal,hconst,hlow,hmono]
+
+theorem gaussian_Hstar_rational (ε s : ℝ) (hs : 0<s) :
+    Hstar (gaussianDensity ε (s^2)) ≤ (99/100:ℝ)*(∫ ξ : E3, gaussianDensity ε (s^2) ξ) := by
+  apply Hstar_le_rational (gaussianDensity_continuous ε _).measurable
+    (by simpa using gaussianMoment_integrable ε (b:=s^2) (by positivity) 0)
+    (gaussianDensity_nonneg ε _) ((4*π^5*ε^2)/(12*s^2))
+    (gaussian_low_integral ε s hs) (gaussian_high_integral ε s hs)
+
+#print axioms radialShell_volume
+#print axioms gaussian_shell_angular
+#print axioms gaussian_low_integral
+#print axioms gaussian_high_integral
+#print axioms gaussian_Hstar_rational
+
+
+theorem Hstar_bddAbove {f : E3 → ℝ} (hf : Measurable f) (hi : Integrable f)
+    (hn : ∀ ξ, 0≤f ξ) :
+    BddAbove (Set.range (fun q : {q : ℝ // 0<q} =>
+      q.val*(volume {ξ : E3 | q.val≤f ξ}).toReal)) := by
+  refine ⟨(∫ ξ,f ξ)-deficitMin f 1,?_⟩
+  rintro _ ⟨q,rfl⟩
+  exact spectral_deficit_band hf hi hn 1 q.val q.property
+
+theorem band_le_Hstar {f : E3 → ℝ} (hf : Measurable f) (hi : Integrable f)
+    (hn : ∀ ξ, 0≤f ξ) {q : ℝ} (hq : 0<q) {B : Set E3}
+    (hB : ∀ ξ∈B, q≤f ξ) :
+    q*(volume B).toReal ≤ Hstar f := by
+  have hfin := (superlevel_finite hf hi hq).ne
+  have hvol := ENNReal.toReal_mono hfin (measure_mono (show B ⊆ {ξ | q≤f ξ} from hB))
+  have hle := mul_le_mul_of_nonneg_left hvol hq.le
+  exact hle.trans (le_ciSup (Hstar_bddAbove hf hi hn) ⟨q,hq⟩)
+
+theorem gaussian_profile_band_cap (S : SchwartzMap E3 E3) (ε ν : ℝ) (hν : 0<ν)
+    (hprofile : ∀ ξ : E3, ‖v0S S ξ‖^2 = gaussianDensity ε (2*π^2) ξ)
+    {t m : ℝ} (ht : 0≤t) (hm : 0≤m) {B : Set E3}
+    (hfloor : ∀ ξ∈B, m≤spectralFloor (dadoNS ν hν S) t ξ) :
+    m^2*(volume B).toReal ≤ (99/100:ℝ)*Q 0 (v0S S) := by
+  by_cases hz : m=0
+  · simp [hz]; positivity [Q_nonneg 0 (v0S S)]
+  have hmpos : 0<m := lt_of_le_of_ne hm (Ne.symm hz)
+  let f := gaussianDensity ε (2*π^2)
+  have hA : (∫ ξ,f ξ) = Q 0 (v0S S) := by
+    rw [gaussian_profile_Q S ε hprofile]
+    simp [f,gaussianMoment]
+  have h1 : Integrable f := by simpa [f] using gaussianMoment_integrable ε (b:=2*π^2) (by positivity) 0
+  have hB : ∀ ξ∈B, m^2≤f ξ := by
+    intro ξ hx
+    have h := hfloor ξ hx
+    unfold spectralFloor at h
+    have h2 : 0≤2*π*‖ξ‖*t*Q 0 (v0S S) := by positivity [Q_nonneg 0 (v0S S)]
+    have h3 := hk_le_one (show 0≤4*π^2*ν by positivity) ht ξ
+    have h4 := mul_le_mul_of_nonneg_right h3 (norm_nonneg (v0S S ξ))
+    change m≤hk (4*π^2*ν) ξ t*‖v0S S ξ‖ - 2*π*‖ξ‖*t*Q 0 (v0S S) at h
+    have h5 : m≤‖v0S S ξ‖ := by linarith
+    change m^2≤gaussianDensity ε (2*π^2) ξ
+    rw [←hprofile]
+    exact pow_le_pow_left₀ hm h5 2
+  have hc := band_le_Hstar (gaussianDensity_continuous ε _).measurable h1
+    (gaussianDensity_nonneg ε _) (sq_pos_of_pos hmpos) hB
+  let s := sqrt (2*π^2)
+  have hs : 0<s := Real.sqrt_pos.2 (by positivity)
+  have hsq : s^2=2*π^2 := Real.sq_sqrt (by positivity)
+  have hcap := gaussian_Hstar_rational ε s hs
+  rw [hsq] at hcap
+  exact hc.trans (by simpa only [←hA] using hcap)
+
+theorem gaussian_profile_no_band_rational (S : SchwartzMap E3 E3) (hν : 0<(43/20:ℝ))
+    (hprofile : ∀ ξ : E3, ‖v0S S ξ‖^2 = gaussianDensity (27/10) (2*π^2) ξ) :
+    ¬ PicardBandCertificate (43/20) hν S := by
+  rintro ⟨t,ht,B,hBm,hBfin,m,hm,hfloor,hbudget⟩
+  have hcap := gaussian_profile_band_cap S (27/10) (43/20) hν hprofile ht.1 hm hfloor
+  have hcap2 := pow_le_pow_left₀ (show 0≤m^2*(volume B).toReal by positivity) hcap 2
+  have hA : (Q 0 (v0S S))^2 = π^3*(27/10:ℝ)^4/2 := by
+    rw [gaussian_profile_Q S _ hprofile]
+    simpa using gaussianMoment_initial_sq (27/10)
+  have hmargin := gaussian_margin_numeric_native
+  have hT := picard_time_upper (dadoNS (43/20) hν S)
+  have htime : t ≤ (43/20:ℝ)/16384 := by
+    have h := ht.2.le.trans hT
+    change t ≤ (4*π^2*(43/20:ℝ))/(256*π)^2 at h
+    convert h using 1
+    field_simp [Real.pi_ne_zero]; ring
+  have hb := mul_le_mul_of_nonneg_right hmargin.le ht.1
+  have hp : 0≤10*(43/20:ℝ)*(π^3/2*(27/10:ℝ)^4) := by positivity
+  have hb' := hb.trans (mul_le_mul_of_nonneg_left htime hp)
+  have hnumeric : 10*(43/20:ℝ)*(π^3/2*(27/10:ℝ)^4)*((43/20:ℝ)/16384)
+      ≤ (199/10000:ℝ)*(Q 0 (v0S S))^2 := by
+    rw [hA]
+    have hp3 : 0≤π^3 := by positivity
+    nlinarith only [hp3]
+  have hb'' := hb'.trans hnumeric
+  nlinarith only [hcap2,hb'',hbudget]
+
+#print axioms Hstar_bddAbove
+#print axioms band_le_Hstar
+#print axioms gaussian_profile_band_cap
+#print axioms gaussian_profile_no_band_rational
+
+
+#print axioms coord_gaussian_integrable
+#print axioms gaussianDensity_nonneg
+#print axioms gaussianDensity_continuous
+#print axioms gamma_five_half_exact
+#print axioms gamma_seven_half_exact
+#print axioms lowEnergyRegion_measurable
+#print axioms highEnergyRegion_measurable
+#print axioms superlevel_finite
+#print axioms deficitMin_ge
+#print axioms radialShell_mem
+#print axioms radialShell_measurable
+#print axioms coord_gaussian_shell_equal
+#print axioms xExp_antitone
+#print axioms exp_four_bound
+#print axioms exp_six_bound
+#print axioms exp_three_half_bound
+#print axioms gaussian_total_upper
+#print axioms normalized_radial_shell_bounds
+#print axioms gaussian_low_shell_subset
+#print axioms gaussian_shell_integral_lower
 
 end ATK.NSSpectralEnergyWindow
