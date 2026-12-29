@@ -33,3 +33,82 @@ end ATK.TerminalWitnesses
 
 #print axioms ATK.TerminalWitnesses.assemble
 #print axioms ATK.TerminalWitnesses.terminal
+
+/-! Exact boundary encoding of the original propositions. This is not an
+    independent producer: the reverse bridge requires the zero equality. -/
+namespace ATK.TerminalWitnesses
+open ATK.CadeiaCompleta
+
+inductive ZeroOrientation where
+  | neutral | positiveApproach | negativeApproach
+
+inductive ZeroOrigin where
+  | exact | radical | radicalProduct | limit | residual | spectral | dimension | dual
+
+structure StructuredZero where
+  orientation : ZeroOrientation
+  origin : ZeroOrigin
+
+def StructuredZero.value (_ : StructuredZero) : ℝ≥0∞ := 0
+
+noncomputable def exactResidual (P : Prop) : ℝ≥0∞ := by
+  classical
+  exact if P then 0 else ⊤
+
+theorem exactResidual_bounds (P : Prop) :
+    0 ≤ exactResidual P ∧ exactResidual P ≤ ⊤ :=
+  ⟨zero_le _, le_top⟩
+
+theorem exactResidual_zero (P : Prop) : exactResidual P = 0 ↔ P := by
+  classical
+  by_cases h : P <;> simp [exactResidual, h]
+
+theorem exactResidual_infinity (P : Prop) : exactResidual P = ⊤ ↔ ¬ P := by
+  classical
+  by_cases h : P <;> simp [exactResidual, h]
+
+theorem exactResidual_dual (P : Prop) :
+    (exactResidual P)⁻¹ = exactResidual (¬ P) := by
+  classical
+  by_cases h : P <;> simp [exactResidual, h]
+
+def ExactTerminalBounds
+    (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop :=
+  exactResidual (IsEmpty ATK.ForaDaLinha.ZeroFora) ≤ 0 ∧
+  exactResidual (∀ a b c x y z, ¬ ATK.Obstrucoes.ObstrucaoBeal a b c x y z) ≤ 0 ∧
+  exactResidual (¬ ObstrucaoNS) ≤ 0 ∧
+  exactResidual (¬ ObstrucaoPNP) ≤ 0 ∧
+  exactResidual (¬ ATK.Obstrucoes.ObstrucaoBSD ATK.BSDRefinada.modeloCompleto) ≤ 0 ∧
+  exactResidual (¬ ATK.Obstrucoes.ObstrucaoHodge H) ≤ 0 ∧
+  exactResidual (¬ ATK.Obstrucoes.ObstrucaoYM Y) ≤ 0
+
+theorem exactResidual_le_zero (P : Prop) : exactResidual P ≤ 0 ↔ P := by
+  rw [← exactResidual_zero P]
+  exact ⟨fun h => le_antisymm h (zero_le _), fun h => h.le⟩
+
+theorem witnesses_iff_exactBounds
+    (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) :
+    Witnesses H Y ↔ ExactTerminalBounds H Y := by
+  unfold ExactTerminalBounds
+  simp only [exactResidual_le_zero]
+  constructor
+  · intro w
+    exact ⟨w.rh, w.beal, w.ns, w.pnp, w.bsd, w.hodge, w.ym⟩
+  · rintro ⟨rh, beal, ns, pnp, bsd, hodge, ym⟩
+    exact ⟨rh, beal, ns, pnp, bsd, hodge, ym⟩
+
+theorem terminalExact {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
+    (hE : ATK.PonteNS.EnstrofiaGlobal) (hC : ATK.ResiduoYM.OSConverse Y)
+    {c f pr e : Prop} (hc : c) (hf : f) (hp : pr) (he : e)
+    (p : Pontes H Y) (w : ExactTerminalBounds H Y) :
+    Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
+  terminal hE hC hc hf hp he p ((witnesses_iff_exactBounds H Y).mpr w)
+
+end ATK.TerminalWitnesses
+
+#print axioms ATK.TerminalWitnesses.exactResidual_dual
+#print axioms ATK.TerminalWitnesses.witnesses_iff_exactBounds
+#print axioms ATK.TerminalWitnesses.terminalExact
