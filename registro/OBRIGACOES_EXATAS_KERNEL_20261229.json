@@ -1,0 +1,336 @@
+{
+ "schema": "mcore.obrigacoes-exatas.v1",
+ "data": "2026-12-29",
+ "main": "50f2bd3440efca596cd3f97a0cf830e6f6c4eba3",
+ "gerado_de": [
+  "registro/ORACULO_REVERSO.json (atk-kernel/mcnf/oraculo_reverso.py)",
+  "definições finais em atk-kernel/ATK"
+ ],
+ "logica": "cada obrigação é um tipo Lean T. Fecha por prova: o kernel aceita um termo de T (VERIFIED). Fecha por refutação: aceita um termo de ¬T (REFUTED). Os dois juntos seriam inconsistência do kernel, não fechamento. Os campos sobre modelos só valem para o enunciado clássico se a fidelidade do modelo estiver provada.",
+ "campos": [
+  {
+   "campo": "rh",
+   "obrigacao": "O1",
+   "linha": "RH",
+   "estado": "OPEN_MATH",
+   "tipo_no_kernel": "RH.produtor",
+   "definicao_final": {
+    "nome": "ZeroFora",
+    "arquivo": "atk-kernel/ATK/ForaDaLinha.lean",
+    "linha": 34,
+    "lean": "def ZeroFora : Type := {ρ : ℂ // ρ ∈ Z ∧ ρ.re ≠ 1 / 2}"
+   },
+   "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_rh",
+   "descarregado_por": "nenhum_arquivo_aceito",
+   "fecha_por_prova": "termo de RH.produtor: IsEmpty ZeroFora: nenhum zero não trivial ρ com Re ρ ≠ 1/2",
+   "fecha_por_refutacao": "termo de ¬(RH.produtor): um zero não trivial explícito com Re ρ ≠ 1/2 (Nonempty ZeroFora)",
+   "fidelidade_ao_enunciado_classico": "mostrada: ClosedMathReal.lacuna_rh_iff"
+  },
+  {
+   "campo": "beal",
+   "obrigacao": "O2",
+   "linha": "Beal",
+   "estado": "OPEN_MATH",
+   "tipo_no_kernel": "Beal.produtor",
+   "definicao_final": {
+    "nome": "ExclusaoResidualDescida",
+    "arquivo": "atk-kernel/ATK/BealFermatDescent.lean",
+    "linha": 57,
+    "lean": "def ExclusaoResidualDescida : Prop :=\n  ∀ a b c x y z : ℕ, 0 < a → 0 < b → 0 < c → 2 < x → 2 < y → 2 < z →\n    ¬ 3 ∣ Nat.gcd x (Nat.gcd y z) → ¬ 4 ∣ Nat.gcd x (Nat.gcd y z) →\n    ¬ (4 ∣ x ∧ 4 ∣ y ∧ 2 ∣ z) → ¬ (4 ∣ x ∧ 2 ∣ y ∧ 4 ∣ z) → ¬ (2 ∣ x ∧ 4 ∣ y ∧ 4 ∣ z) →\n    Nat.Coprime a b → a ^ x + b ^ y ≠ c ^ z"
+   },
+   "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_beal",
+   "descarregado_por": "nenhum_arquivo_aceito",
+   "fecha_por_prova": "termo de Beal.produtor: nenhuma solução coprima no resíduo que sobra das descidas certificadas",
+   "fecha_por_refutacao": "termo de ¬(Beal.produtor): uma sêxtupla (a,b,c,x,y,z) explícita no resíduo; verificável por cálculo",
+   "fidelidade_ao_enunciado_classico": "mostrada: ClosedMathReal.lacuna_beal_iff"
+  },
+  {
+   "campo": "nsB3",
+   "obrigacao": "B3",
+   "linha": "NS",
+   "estado": "VERIFIED",
+   "tipo_no_kernel": "NS.ponteB3 ATK.LigacaoNS.modeloNS",
+   "definicao_final": {
+    "nome": "EnstrophyBlowupCriterion",
+    "arquivo": "atk-kernel/ATK/Conditional/NavierStokes.lean",
+    "linha": 46,
+    "lean": "def EnstrophyBlowupCriterion (M : NSModel.{u}) : Prop :=\n  ∀ u₀, M.Admissible u₀ → ¬ M.GlobalSmooth u₀ →\n    ∃ T : ℝ, 0 < T ∧ M.SmoothOn u₀ T ∧ ∀ B : ℝ, ∃ t ∈ Set.Ico 0 T, B < M.enstrophy u₀ t"
+   },
+   "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_ns",
+   "descarregado_por": "ATK.NSCriterio.criterio",
+   "fecha_por_prova": "já provado",
+   "fecha_por_refutacao": "não se aplica",
+   "fidelidade_ao_enunciado_classico": "mostrada para modeloNS: LigacaoNS.clayA_iff"
+  },
+  {
+   "campo": "nsO3",
+   "obrigacao": "O3",
+   "linha": "NS",
+   "estado": "OPEN_MATH",
+   "tipo_no_kernel": "NS.produtorO3 ATK.LigacaoNS.modeloNS",
+   "definicao_final": {
+    "nome": "EnstrophyAPrioriBound",
+    "arquivo": "atk-kernel/ATK/Conditional/NavierStokes.lean",
+    "linha": 51,
+    "lean": "def EnstrophyAPrioriBound (M : NSModel.{u}) : Prop :=\n  ∀ u₀, M.Admissible u₀ → ∀ T : ℝ, 0 < T → M.SmoothOn u₀ T →\n    ∃ B : ℝ, ∀ t ∈ Set.Ico 0 T, M.enstrophy u₀ t ≤ B"
+   },
+   "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_ns",
+   "descarregado_por": "nenhum_arquivo_aceito",
+   "fecha_por_prova": "termo de NS.produtorO3 ATK.LigacaoNS.modeloNS: cota da enstrofia em todo [0,T) de toda solução suave em modeloNS",
+   "fecha_por_refutacao": "termo de ¬(NS.produtorO3 ATK.LigacaoNS.modeloNS): um dado admissível e T com enstrofia ilimitada em [0,T)",
+   "fidelidade_ao_enunciado_classico": "mostrada para modeloNS: LigacaoNS.clayA_iff (junto com B3)"
+  },
+  {
+   "campo": "pnp",
+   "obrigacao": "O4",
+   "linha": "PNP",
+   "estado": "OPEN_MATH",
+   "tipo_no_kernel": "PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+   "definicao_final": {
+    "nome": "SATNotInP",
+    "arquivo": "atk-kernel/ATK/Conditional/PvsNP.lean",
+    "linha": 44,
+    "lean": "def SATNotInP (M : ComplexityModel.{u}) (SAT : M.Lang) : Prop :=\n  SAT ∉ M.P"
+   },
+   "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_pnp",
+   "descarregado_por": "nenhum_arquivo_aceito",
+   "fecha_por_prova": "termo de PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT: SAT ∉ P em modeloPNP",
+   "fecha_por_refutacao": "termo de ¬(PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT): SAT ∈ P em modeloPNP: um decisor polinomial explícito",
+   "fidelidade_ao_enunciado_classico": "mostrada: ModeloPNP.fiel e ClosedMathReal.lacuna_pnp_iff"
+  },
+  {
+   "campo": "modularidade",
+   "obrigacao": "Mod",
+   "linha": "BSD",
+   "estado": "PROOF_REQUIRED",
+   "tipo_no_kernel": "ATK.LigacaoBSD.Modularidade",
+   "definicao_final": {
+    "nome": "Modularidade",
+    "arquivo": "atk-kernel/ATK/LigacaoBSD.lean",
+    "linha": 85,
+    "lean": "def Modularidade : Prop :=\n  ∀ E : WeierstrassCurve ℚ, E.IsElliptic → ∃ F : ℂ → ℂ, Continuacao E F ∧ analyticOrderAt F 1 ≠ ⊤"
+   },
+   "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_bsd_sem_mw",
+   "descarregado_por": "nenhum_arquivo_aceito",
+   "fecha_por_prova": "termo de ATK.LigacaoBSD.Modularidade: continuação de L(E,s) com ordem finita em 1, para toda E/ℚ elíptica",
+   "fecha_por_refutacao": "termo de ¬(ATK.LigacaoBSD.Modularidade): uma E/ℚ elíptica sem tal continuação (contradiz BCDT; não esperado)",
+   "fidelidade_ao_enunciado_classico": "enunciado já sobre objetos da Mathlib"
+  },
+  {
+   "campo": "mordellWeil",
+   "obrigacao": "MW",
+   "linha": "BSD",
+   "estado": "VERIFIED",
+   "tipo_no_kernel": "ATK.LigacaoBSD.MordellWeil",
+   "definicao_final": {
+    "nome": "MordellWeil",
+    "arquivo": "atk-kernel/ATK/LigacaoBSD.lean",
+    "linha": 89,
+    "lean": "def MordellWeil : Prop :=\n  ∀ E : WeierstrassCurve ℚ, E.IsElliptic → postoMW E ≠ ⊤"
+   },
+   "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_bsd_sem_mw",
+   "descarregado_por": "ATK.MordellWeilGeral.mordellWeil",
+   "fecha_por_prova": "já provado",
+   "fecha_por_refutacao": "não se aplica",
+   "fidelidade_ao_enunciado_classico": "enunciado já sobre objetos da Mathlib"
+  },
+  {
+   "campo": "bsdB6",
+   "obrigacao": "B6",
+   "linha": "BSD",
+   "estado": "PROOF_REQUIRED",
+   "tipo_no_kernel": "BSD.ponteB6 ATK.BSDRefinada.modeloCompleto",
+   "definicao_final": {
+    "nome": "GrossZagierKolyvagin",
+    "arquivo": "atk-kernel/ATK/Conditional/BSD.lean",
+    "linha": 46,
+    "lean": "def GrossZagierKolyvagin (M : BSDModel.{u}) : Prop :=\n  ∀ E, M.analyticRank E ≤ 1 → M.rank E = M.analyticRank E"
+   },
+   "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_bsd_sem_mw",
+   "descarregado_por": "nenhum_arquivo_aceito",
+   "fecha_por_prova": "termo de BSD.ponteB6 ATK.BSDRefinada.modeloCompleto: posto = posto analítico quando o analítico é ≤ 1, em modeloCompleto",
+   "fecha_por_refutacao": "termo de ¬(BSD.ponteB6 ATK.BSDRefinada.modeloCompleto): uma curva com posto analítico ≤ 1 e posto diferente (contradiz GZK; não esperado)",
+   "fidelidade_ao_enunciado_classico": "mostrada sob Modularidade: BSDRefinada.bsdFull_iff_proved"
+  },
+  {
+   "campo": "bsdO6",
+   "obrigacao": "O6",
+   "linha": "BSD",
+   "estado": "OPEN_MATH",
+   "tipo_no_kernel": "BSD.produtorO6 ATK.BSDRefinada.modeloCompleto",
+   "definicao_final": {
+    "nome": "RankOpen",
+    "arquivo": "atk-kernel/ATK/Conditional/BSD.lean",
+    "linha": 50,
+    "lean": "def RankOpen (M : BSDModel.{u}) : Prop :=\n  ∀ E, 2 ≤ M.analyticRank E → M.rank E = M.analyticRank E"
+   },
+   "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_bsd_sem_mw",
+   "descarregado_por": "nenhum_arquivo_aceito",
+   "fecha_por_prova": "termo de BSD.produtorO6 ATK.BSDRefinada.modeloCompleto: posto = posto analítico quando o analítico é ≥ 2, em modeloCompleto",
+   "fecha_por_refutacao": "termo de ¬(BSD.produtorO6 ATK.BSDRefinada.modeloCompleto): uma curva com posto analítico ≥ 2 e posto diferente",
+   "fidelidade_ao_enunciado_classico": "mostrada sob Modularidade: BSDRefinada.bsdFull_iff_proved"
+  },
+  {
+   "campo": "bsdO7",
+   "obrigacao": "O7",
+   "linha": "BSD",
+   "estado": "OPEN_MATH",
+   "tipo_no_kernel": "BSD.produtorO7 ATK.BSDRefinada.modeloCompleto",
+   "definicao_final": {
+    "nome": "RefinedOpen",
+    "arquivo": "atk-kernel/ATK/Conditional/BSD.lean",
+    "linha": 54,
+    "lean": "def RefinedOpen (M : BSDModel.{u}) : Prop :=\n  ∀ E, M.RefinedFormula E"
+   },
+   "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_bsd_sem_mw",
+   "descarregado_por": "nenhum_arquivo_aceito",
+   "fecha_por_prova": "termo de BSD.produtorO7 ATK.BSDRefinada.modeloCompleto: fórmula refinada para toda curva de modeloCompleto",
+   "fecha_por_refutacao": "termo de ¬(BSD.produtorO7 ATK.BSDRefinada.modeloCompleto): uma curva em que a fórmula refinada falha",
+   "fidelidade_ao_enunciado_classico": "mostrada sob Modularidade: BSDRefinada.bsdFull_iff_proved"
+  },
+  {
+   "campo": "hodgeB5",
+   "obrigacao": "B5",
+   "linha": "Hodge",
+   "estado": "PROOF_REQUIRED",
+   "tipo_no_kernel": "Hodge.ponteB5 H",
+   "definicao_final": {
+    "nome": "KnownCases",
+    "arquivo": "atk-kernel/ATK/Conditional/Hodge.lean",
+    "linha": 41,
+    "lean": "def KnownCases (M : HodgeModel.{u, v}) : Prop :=\n  ∀ X, M.SmoothProjective X → ∀ (p : ℕ) (α : M.Class X p),\n    (p ≤ 1 ∨ M.dim X ≤ p + 1) → M.IsHodge α → M.IsAlgebraic α"
+   },
+   "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_hodge",
+   "descarregado_por": "nenhum_arquivo_aceito",
+   "fecha_por_prova": "termo de Hodge.ponteB5 H: classes de Hodge algébricas para p ≤ 1 ou dim X ≤ p+1, no modelo H",
+   "fecha_por_refutacao": "termo de ¬(Hodge.ponteB5 H): uma classe de Hodge não algébrica nesses p, no modelo H",
+   "fidelidade_ao_enunciado_classico": "NÃO mostrada: H é parâmetro livre de closedMath_real"
+  },
+  {
+   "campo": "hodgeO5",
+   "obrigacao": "O5",
+   "linha": "Hodge",
+   "estado": "OPEN_MATH",
+   "tipo_no_kernel": "Hodge.produtorO5 H",
+   "definicao_final": {
+    "nome": "MiddleCodimension",
+    "arquivo": "atk-kernel/ATK/Conditional/Hodge.lean",
+    "linha": 46,
+    "lean": "def MiddleCodimension (M : HodgeModel.{u, v}) : Prop :=\n  ∀ X, M.SmoothProjective X → ∀ (p : ℕ) (α : M.Class X p),\n    2 ≤ p → p + 2 ≤ M.dim X → M.IsHodge α → M.IsAlgebraic α"
+   },
+   "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_hodge",
+   "descarregado_por": "nenhum_arquivo_aceito",
+   "fecha_por_prova": "termo de Hodge.produtorO5 H: classes de Hodge algébricas para 2 ≤ p ≤ dim X − 2, no modelo H",
+   "fecha_por_refutacao": "termo de ¬(Hodge.produtorO5 H): uma classe de Hodge não algébrica nesse intervalo, no modelo H",
+   "fidelidade_ao_enunciado_classico": "NÃO mostrada: H é parâmetro livre de closedMath_real"
+  },
+  {
+   "campo": "ymB7",
+   "obrigacao": "B7",
+   "linha": "YM",
+   "estado": "PROOF_REQUIRED",
+   "tipo_no_kernel": "YM.ponteB7 Y",
+   "definicao_final": {
+    "nome": "OSReconstruction",
+    "arquivo": "atk-kernel/ATK/Conditional/YangMills.lean",
+    "linha": 47,
+    "lean": "def OSReconstruction (M : YMModel.{u, v, w}) : Prop :=\n  ∀ G μ, M.OSAxioms G μ →\n    M.IsQuantumYM G (M.reconstruct μ) ∧ ∀ m, M.ClusterRate μ m → M.GapAtLeast (M.reconstruct μ) m"
+   },
+   "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_ym",
+   "descarregado_por": "nenhum_arquivo_aceito",
+   "fecha_por_prova": "termo de YM.ponteB7 Y: axiomas OS ⇒ teoria quântica de YM com lacuna ≥ taxa de clustering, no modelo Y",
+   "fecha_por_refutacao": "termo de ¬(YM.ponteB7 Y): uma medida OS cuja reconstrução viola isso, no modelo Y",
+   "fidelidade_ao_enunciado_classico": "NÃO mostrada: Y é parâmetro livre de closedMath_real"
+  },
+  {
+   "campo": "ymO8",
+   "obrigacao": "O8",
+   "linha": "YM",
+   "estado": "OPEN_MATH",
+   "tipo_no_kernel": "YM.produtorO8 Y",
+   "definicao_final": {
+    "nome": "ConstructiveYM4D",
+    "arquivo": "atk-kernel/ATK/Conditional/YangMills.lean",
+    "linha": 52,
+    "lean": "def ConstructiveYM4D (M : YMModel.{u, v, w}) : Prop :=\n  ∀ G, M.CompactSimple G → ∃ μ, M.OSAxioms G μ ∧ ∃ m : ℝ, 0 < m ∧ M.ClusterRate μ m"
+   },
+   "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_ym",
+   "descarregado_por": "nenhum_arquivo_aceito",
+   "fecha_por_prova": "termo de YM.produtorO8 Y: para todo G compacto simples, uma medida OS com clustering exponencial, no modelo Y",
+   "fecha_por_refutacao": "termo de ¬(YM.produtorO8 Y): um G compacto simples sem tal medida, no modelo Y",
+   "fidelidade_ao_enunciado_classico": "NÃO mostrada: Y é parâmetro livre de closedMath_real"
+  }
+ ],
+ "obrigacoes_de_fidelidade": [
+  {
+   "id": "F_H",
+   "obrigacao": "Fidelidade do modelo de Hodge",
+   "estado": "PARAMETER_UNRESOLVED",
+   "valor_exigido": "um H : HodgeModel em que SmoothProjective, Class X p, IsHodge e IsAlgebraic são as variedades projetivas lisas complexas, H^{2p}(X,ℚ), a condição (p,p) e a imagem do mapa de classes de ciclo, com um teorema HodgeConjecture H ↔ enunciado clássico",
+   "por_que": "closedMath_real vale para qualquer H; um H trivial (toda classe algébrica) fecharia hodgeB5 e hodgeO5 sem matemática. Os campos só têm sentido para H fiel",
+   "falta_na_mathlib": "cohomologia de Hodge e mapa de classes de ciclo (ver PLANO_FORMALIZACAO_PUBLICADOS_20261228)",
+   "afeta": [
+    "hodgeB5",
+    "hodgeO5"
+   ]
+  },
+  {
+   "id": "F_Y",
+   "obrigacao": "Fidelidade do modelo de Yang–Mills",
+   "estado": "PARAMETER_UNRESOLVED",
+   "valor_exigido": "um Y : YMModel cujos OSAxioms, reconstruct, IsQuantumYM, ClusterRate e GapAtLeast são os de Osterwalder–Schrader e Wightman em ℝ⁴, com um teorema ClayYM Y ↔ enunciado de Jaffe–Witten",
+   "por_que": "mesmo motivo: Y é parâmetro livre; um Y trivial fecharia ymB7 e ymO8",
+   "falta_na_mathlib": "medidas em espaços de conexões, axiomas OS, reconstrução",
+   "afeta": [
+    "ymB7",
+    "ymO8"
+   ]
+  }
+ ],
+ "resumo": {
+  "VERIFIED": [
+   "nsB3",
+   "mordellWeil"
+  ],
+  "PROOF_REQUIRED": [
+   "modularidade",
+   "bsdB6",
+   "hodgeB5",
+   "ymB7"
+  ],
+  "OPEN_MATH": [
+   "rh",
+   "beal",
+   "nsO3",
+   "pnp",
+   "bsdO6",
+   "bsdO7",
+   "hodgeO5",
+   "ymO8"
+  ],
+  "PARAMETER_UNRESOLVED": [
+   "F_H",
+   "F_Y"
+  ],
+  "fidelidade_mostrada": [
+   "rh",
+   "beal",
+   "nsB3",
+   "nsO3",
+   "pnp",
+   "modularidade",
+   "mordellWeil"
+  ],
+  "fidelidade_sob_modularidade": [
+   "bsdB6",
+   "bsdO6",
+   "bsdO7"
+  ],
+  "fidelidade_nao_mostrada": [
+   "hodgeB5",
+   "hodgeO5",
+   "ymB7",
+   "ymO8"
+  ]
+ }
+}

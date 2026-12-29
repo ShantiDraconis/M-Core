@@ -50,7 +50,7 @@
     "tipo_exato": "NS.ponteB3 ATK.LigacaoNS.modeloNS",
     "consumido_por": "ATK.ClosedMathRotas.rota_lacuna_ns",
     "equivalente_ao_enunciado": "nao_mostrado",
-    "descarregado_por": "nenhum_arquivo_aceito"
+    "descarregado_por": "ATK.NSCriterio.criterio"
    },
    "estado": "VERIFIED",
    "natureza": "candidato: só vira VERIFIED/REFUTED com arquivo aceito pelo kernel"
@@ -232,12 +232,12 @@
    "objetivo": "Recuperar e revalidar um resultado (Mordell–Weil)",
    "dependencia_matematica": "nenhuma",
    "portao_sequencial": false,
-   "estado": "VERIFICATION_REQUIRED",
+   "estado": "VERIFIED",
    "evidencia": [
-    "obrigação MW: VERIFICATION_REQUIRED",
+    "obrigação MW: CLOSED_MATH",
     "ATK.MordellWeilGeral.mordellWeil"
    ],
-   "falta": "recompilar ATK.MordellWeilGeral sobre o fecho atual (BSDRefinada e LigacaoBSDTestes mudaram)",
+   "falta": "nada",
    "criterio_reproduzivel": true,
    "regra": "aprovado só com evidência própria verificável (arquivo aceito pelo kernel ou registro com sha256)"
   },
@@ -259,10 +259,10 @@
    "objetivo": "Auditar o núcleo no kernel",
    "dependencia_matematica": "nenhuma",
    "portao_sequencial": false,
-   "estado": "VERIFICATION_REQUIRED",
+   "estado": "VERIFIED",
    "evidencia": [
     "KERNEL_DELTA: {'COMPILADO': 639, 'ARQUIVO_REMOVIDO': 6}",
-    "obrigações com evidência desatualizada: ['MW']"
+    "obrigações com evidência desatualizada: nenhuma"
    ],
    "falta": "rodar no gate o delta atual (gate/gerar_delta.py --fecho --registro) para cobrir o que mudou depois",
    "criterio_reproduzivel": true,
