@@ -270,3 +270,34 @@ end ATK.Coexistence
 #print axioms ATK.Coexistence.math_to_classical
 #print axioms ATK.Coexistence.O1_exclui_margem
 #print axioms ATK.Coexistence.finalRootMathParcial
+
+namespace ATK.Coexistence
+
+theorem residual_empty_iff_coverage {Θ : Type*} (A B : Θ → Prop) :
+    residuo A B = ∅ ↔ ∀ θ, A θ ∨ B θ := by
+  classical
+  constructor
+  · intro h θ
+    by_contra hn
+    have hm : θ ∈ residuo A B :=
+      ⟨fun ha => hn (Or.inl ha), fun hb => hn (Or.inr hb)⟩
+    rw [h] at hm
+    exact hm
+  · intro h
+    ext θ
+    simp only [residuo, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+    exact fun hn => (h θ).elim hn.1 hn.2
+
+theorem exact_polarity {Θ : Type*} {P A B : Θ → Prop}
+    (dp : ∀ θ, A θ → P θ) (dn : ∀ θ, B θ → ¬ P θ)
+    (h : residuo A B = ∅) :
+    ∀ θ, (A θ ↔ P θ) ∧ (B θ ↔ ¬ P θ) := by
+  intro θ
+  have hc := (residual_empty_iff_coverage A B).mp h θ
+  exact ⟨⟨dp θ, fun hp => hc.elim id (fun hb => (dn θ hb hp).elim)⟩,
+    ⟨dn θ, fun hn => hc.elim (fun ha => (hn (dp θ ha)).elim) id⟩⟩
+
+end ATK.Coexistence
+
+#print axioms ATK.Coexistence.residual_empty_iff_coverage
+#print axioms ATK.Coexistence.exact_polarity
