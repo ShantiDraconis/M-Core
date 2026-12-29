@@ -556,12 +556,135 @@ theorem q4_cubic_signature_exact
     exact heq
   exact q4_cubic_exact_parameters (pow_pos ha _) (pow_pos hb _) hA2 (Nat.Coprime.pow _ _ hab) hnew
 
+
+/-- Exact even branch: the difference is a fourth power times 432, not merely
+    a multiple of 27. The surviving square-quartic equation is explicit. -/
+theorem q4_cubic_even_exact {a b c : ℕ}
+    (ha : 0<a) (hb : 0<b) (ha2 : a%2=0) (hab : a.Coprime b)
+    (heq : a^4+b^3=c^3) :
+    ∃ u s : ℕ, 0<u ∧ 0<s ∧ s.Coprime 6 ∧
+      a=6*u*s ∧ c=b+432*u^4 ∧ s^4=b^2+432*b*u^4+62208*u^8 := by
+  obtain ⟨r,s,hr,hs,hA,hC,hS⟩ := cubic_exact_defect
+    (q4_cubic_exact_parameters ha hb ha2 hab heq)
+  have hb2 : b%2=1 := by
+    by_contra hn
+    have h2b : 2∣b := Nat.dvd_iff_mod_eq_zero.mpr (by omega)
+    have h2a : 2∣a := Nat.dvd_iff_mod_eq_zero.mpr ha2
+    have h := Nat.dvd_gcd h2a h2b
+    rw [hab.gcd_eq_one] at h
+    norm_num at h
+  have hc2 : c%2=1 := by
+    have h := congrArg (fun n : ℕ => n%2) heq
+    rw [Nat.add_mod,Nat.pow_mod a 4,Nat.pow_mod b 3,Nat.pow_mod c 3,ha2,hb2] at h
+    by_contra hn
+    have hc0 : c%2=0 := by omega
+    rw [hc0] at h
+    norm_num at h
+  have hr2 : r%2=0 := by
+    have h := congrArg (fun n : ℕ => n%2) hC
+    rw [hc2,Nat.add_mod,Nat.mul_mod 27 (r^4),Nat.pow_mod,hb2] at h
+    by_contra hn
+    have h1 : r%2=1 := by omega
+    rw [h1] at h
+    norm_num at h
+  obtain ⟨u,hu⟩ := Nat.dvd_iff_mod_eq_zero.mpr hr2
+  have hu0 : 0<u := by omega
+  have hC' : c=b+432*u^4 := by rw [hC,hu]; ring
+  have hS' : s^4=b^2+432*b*u^4+62208*u^8 := by rw [hS,hu]; ring
+  have hs2 : s%2=1 := by
+    have h := congrArg (fun n : ℕ => n%2) hS'
+    rw [Nat.pow_mod s 4,Nat.add_mod (b^2+432*b*u^4) (62208*u^8),
+      Nat.add_mod (b^2) (432*b*u^4),Nat.pow_mod b 2,hb2] at h
+    have h1 : (432*b*u^4)%2=0 := Nat.dvd_iff_mod_eq_zero.mp ⟨216*b*u^4,by ring⟩
+    have h2 : (62208*u^8)%2=0 := Nat.dvd_iff_mod_eq_zero.mp ⟨31104*u^8,by ring⟩
+    rw [h1,h2] at h
+    by_contra hn
+    have h0 : s%2=0 := by omega
+    rw [h0] at h
+    norm_num at h
+  have h3b : ¬ 3∣b := by
+    intro h
+    have ha3 : 3∣a := ⟨r*s,by rw [hA]; ring⟩
+    have hh := Nat.dvd_gcd ha3 h
+    rw [hab.gcd_eq_one] at hh
+    norm_num at hh
+  have h3s : ¬3∣s := by
+    intro h
+    have h' := congrArg (fun n : ℕ => n%3) hS'
+    rw [Nat.pow_mod s 4,Nat.dvd_iff_mod_eq_zero.mp h,Nat.add_mod (b^2+432*b*u^4) (62208*u^8),
+      Nat.add_mod (b^2) (432*b*u^4),Nat.pow_mod b 2] at h'
+    have h1 : (432*b*u^4)%3=0 := Nat.dvd_iff_mod_eq_zero.mp ⟨144*b*u^4,by ring⟩
+    have h2 : (62208*u^8)%3=0 := Nat.dvd_iff_mod_eq_zero.mp ⟨20736*u^8,by ring⟩
+    rw [h1,h2] at h'
+    have hb3 : b%3=1 ∨ b%3=2 := by
+      rw [Nat.dvd_iff_mod_eq_zero] at h3b
+      omega
+    rcases hb3 with h|h <;> rw [h] at h' <;> norm_num at h'
+  have hcop : s.Coprime 6 := by
+    apply Nat.coprime_of_dvd
+    intro p hp hps hp6
+    have hh := hp.dvd_mul.mp (show p∣2*3 from hp6)
+    rcases hh with h | h
+    · rcases (Nat.dvd_prime (by decide : Nat.Prime 2)).mp h with hh|hh
+      · exact hp.ne_one hh
+      · rw [hh,Nat.dvd_iff_mod_eq_zero] at hps
+        omega
+    · rcases (Nat.dvd_prime (by decide : Nat.Prime 3)).mp h with hh|hh
+      · exact hp.ne_one hh
+      · exact h3s (hh ▸ hps)
+  refine ⟨u,s,hu0,hs,hcop,?_,hC',hS'⟩
+  rw [hA,hu]
+  ring
+
+#print axioms q4_cubic_even_exact
+
+/-- Exact numerical divisor 432 on the actual positive primitive branch. -/
+theorem q4_cubic_difference_432 {a b c : ℕ}
+    (ha : 0<a) (hb : 0<b) (ha2 : a%2=0) (hab : a.Coprime b)
+    (heq : a^4+b^3=c^3) : 432∣c-b := by
+  obtain ⟨u,s,_,_,_,_,hC,_⟩ := q4_cubic_even_exact ha hb ha2 hab heq
+  exact ⟨u^4,by rw [hC]; omega⟩
+
+#print axioms q4_cubic_difference_432
+
+/-- Exact values replace the earlier unrefined parameter requirement on the
+    original cubic branch, with explicit positivity and coprimality. -/
+def CubicEvenExactParameters (a b c : ℕ) : Prop :=
+  ∃ u s : ℕ, 0<u ∧ 0<s ∧ s.Coprime 6 ∧
+    a=6*u*s ∧ c=b+432*u^4 ∧ s^4=b^2+432*b*u^4+62208*u^8
+
+theorem q4_cubic_even_iff {a b c : ℕ}
+    (ha : 0<a) (hb : 0<b) (ha2 : a%2=0) (hab : a.Coprime b) :
+    a^4+b^3=c^3 ↔ CubicEvenExactParameters a b c := by
+  constructor
+  · exact q4_cubic_even_exact ha hb ha2 hab
+  · rintro ⟨u,s,_,_,_,hA,hC,hS⟩
+    have hq : c^2+c*b+b^2=3*s^4 := by rw [hC,hS]; ring
+    have hfact : c^3=b^3+(432*u^4)*(c^2+c*b+b^2) := by rw [hC]; ring
+    rw [hfact,hq,hA]
+    ring
+
+theorem q4_cubic_even_signature_exact
+    {a b c u v w : ℕ} (ha : 0<a) (hb : 0<b) (hu : 0<u)
+    (haeven : 2∣a) (hab : a.Coprime b)
+    (heq : a^(4*u)+b^(3*v)=c^(3*w)) :
+    CubicEvenExactParameters (a^u) (b^v) (c^w) := by
+  have hA2 : (a^u)%2=0 := by
+    rw [Nat.pow_mod,Nat.dvd_iff_mod_eq_zero.mp haeven,zero_pow hu.ne',Nat.zero_mod]
+  have hnew : (a^u)^4+(b^v)^3=(c^w)^3 := by
+    rw [←pow_mul,←pow_mul,←pow_mul,mul_comm u 4,mul_comm v 3,mul_comm w 3]
+    exact heq
+  exact q4_cubic_even_exact (pow_pos ha _) (pow_pos hb _) hA2 (Nat.Coprime.pow _ _ hab) hnew
+
+#print axioms q4_cubic_even_iff
+#print axioms q4_cubic_even_signature_exact
+
 def Q4CubicExactRestriction (a b c x y z : ℕ) : Prop :=
   ∀ u v w : ℕ, 0<u →
     ((x=4*u ∧ y=3*v ∧ z=3*w ∧ 2∣a) →
-      CubicExactParameters (a^u) (b^v) (c^w)) ∧
+      CubicEvenExactParameters (a^u) (b^v) (c^w)) ∧
     ((y=4*u ∧ x=3*v ∧ z=3*w ∧ 2∣b) →
-      CubicExactParameters (b^u) (a^v) (c^w))
+      CubicEvenExactParameters (b^u) (a^v) (c^w))
 
 theorem q4_cubic_restriction_of_solution {a b c x y z : ℕ}
     (ha : 0<a) (hb : 0<b) (hab : a.Coprime b) (heq : a^x+b^y=c^z) :
@@ -569,9 +692,9 @@ theorem q4_cubic_restriction_of_solution {a b c x y z : ℕ}
   intro u v w hu
   constructor
   · rintro ⟨hx,hy,hz,h2⟩
-    exact q4_cubic_signature_exact ha hb hu h2 hab (by rw [←hx,←hy,←hz]; exact heq)
+    exact q4_cubic_even_signature_exact ha hb hu h2 hab (by rw [←hx,←hy,←hz]; exact heq)
   · rintro ⟨hy,hx,hz,h2⟩
-    exact q4_cubic_signature_exact hb ha hu h2 hab.symm
+    exact q4_cubic_even_signature_exact hb ha hu h2 hab.symm
       (by rw [←hx,←hy,←hz,add_comm]; exact heq)
 
 /-- The previous residual with actual numerical constraints replacing
