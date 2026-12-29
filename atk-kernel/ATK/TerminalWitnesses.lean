@@ -1,3 +1,4 @@
+import Mathlib.Data.EReal.Basic
 import ATK.CadeiaCompleta
 
 /-! Terminal witness interface. No existence claim is made. -/
@@ -229,3 +230,44 @@ theorem nested_frontier_width {l l' x u' u : ℝ}
 
 end ATK.TerminalWitnesses
 #print axioms ATK.TerminalWitnesses.nested_frontier_width
+
+namespace ATK.TerminalWitnesses
+
+/-- A boundary with actual order evidence, not a numerical placeholder. -/
+structure CertifiedFrontier (α : Type*) [Preorder α] where
+  value : α
+  frontier : OrderedFrontier α
+  evidence : frontier.Holds value
+
+/-- Unknown values retain their admissible region without asserting existence. -/
+inductive FrontierState (α : Type*) [Preorder α] where
+  | unresolved (region : OrderedFrontier α)
+  | resolved (certificate : CertifiedFrontier α)
+  | excluded (region : OrderedFrontier α) (proof : ∀ x, ¬ region.Holds x)
+
+def signedZero : OrderedFrontier EReal := ⟨0, 0, false, false⟩
+def signedPositiveInfinity : OrderedFrontier EReal := ⟨⊤, ⊤, false, false⟩
+def signedNegativeInfinity : OrderedFrontier EReal := ⟨⊥, ⊥, false, false⟩
+
+theorem signedZero_sound (x : EReal) (h : signedZero.Holds x) : x = 0 :=
+  le_antisymm h.2 h.1
+
+theorem signedPositiveInfinity_sound (x : EReal)
+    (h : signedPositiveInfinity.Holds x) : x = ⊤ :=
+  le_antisymm h.2 h.1
+
+theorem signedNegativeInfinity_sound (x : EReal)
+    (h : signedNegativeInfinity.Holds x) : x = ⊥ :=
+  le_antisymm h.2 h.1
+
+theorem naturalZeroBand_sound (n : ℕ) (h : 0 ≤ n ∧ n < 1) : n = 0 := by
+  omega
+
+/-- Transport certified inclusive bounds along a monotone map. -/
+theorem transport_closed_bounds {α β : Type*} [Preorder α] [Preorder β]
+    (f : α → β) (hf : Monotone f) {l x u : α}
+    (hl : l ≤ x) (hu : x ≤ u) : f l ≤ f x ∧ f x ≤ f u :=
+  ⟨hf hl, hf hu⟩
+
+end ATK.TerminalWitnesses
+#print axioms ATK.TerminalWitnesses.transport_closed_bounds
