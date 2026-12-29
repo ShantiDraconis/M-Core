@@ -1,3 +1,4 @@
+import ATK.RiemannConcrete
 import ATK.NecessidadeRH
 import Mathlib.Basic.ENNReal.Basic
 import Mathlib.SetTheory.Cardinal.Finite
@@ -394,4 +395,66 @@ theorem monotone_cardinal_trace_tendsto_iff_all_exact (r : ℕ → ENat) (hr : M
     exact tendsto_const_nhds
 
 #print axioms monotone_cardinal_trace_tendsto_iff_all_exact
+end ATK.TerminalWitnesses
+
+
+namespace ATK.TerminalWitnesses
+open ATK.CadeiaCompleta
+
+/-- Replace the RH residual input with its concrete compression producer.
+    The remaining six inputs retain their original domain semantics. -/
+def IntegratedProducerBounds
+    (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop :=
+  ATK.RiemannConcrete.CompressionUnbounded ∧
+  ATK.OrientedZero.QualifiedZero .diofantine (ATK.Obstrucoes.witnessCount ATK.Obstrucoes.BealWitness) ∧
+  ATK.OrientedZero.QualifiedZero .energetic (ENat.card NSFailure) ∧
+  0 < ATK.Obstrucoes.pnpResidualCard ATK.ModeloPNP.modeloPNP ∧
+  ATK.OrientedZero.QualifiedZero .arithmeticRank
+    (ATK.Obstrucoes.witnessCount (ATK.Obstrucoes.BSDWitness ATK.BSDRefinada.modeloCompleto)) ∧
+  ATK.OrientedZero.QualifiedZero .algebraicCycle (ATK.Conditional.Hodge.hodgeDefect H) ∧
+  ATK.Conditional.YangMills.ClayYM Y
+
+/-- Direct global consumer with an explicit independently supplied RH transport.
+    The transport is not asserted by this interface. -/
+theorem terminalIntegrated
+    {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
+    (hE : ATK.PonteNS.EnstrofiaGlobal) (hC : ATK.ResiduoYM.OSConverse Y)
+    {c f pr e : Prop} (hc : c) (hf : f) (hp : pr) (he : e)
+    (p : Pontes H Y)
+    (transport : ATK.RiemannConcrete.CompressionUnbounded →
+      ATK.OrientedZero.QualifiedZero .cardinal (ENat.card ATK.ForaDaLinha.ZeroFora))
+    (w : IntegratedProducerBounds H Y) :
+    Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
+  terminalExact hE hC hc hf hp he p ⟨transport w.1, w.2⟩
+
+#print axioms terminalIntegrated
+end ATK.TerminalWitnesses
+
+namespace ATK.TerminalWitnesses
+open ATK.CadeiaCompleta
+
+/-- The transport required by the integrated consumer is already
+    supplied by the actual variational-cardinal bridge. -/
+theorem compression_qualified_cardinal
+    (h : ATK.RiemannConcrete.CompressionUnbounded) :
+    ATK.OrientedZero.QualifiedZero .cardinal (ENat.card ATK.ForaDaLinha.ZeroFora) :=
+  (qualified_cardinal_threshold .cardinal _).mpr
+    (rh_cardinal_iff_variational_boundary.mpr
+      (ATK.RiemannConcrete.compression_to_terminal_residual h).le)
+
+/-- The original global target now needs no independently supplied RH
+    transport argument. The genuine compression producer remains open. -/
+theorem terminalIntegrated_proved_transport
+    {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
+    (hE : ATK.PonteNS.EnstrofiaGlobal) (hC : ATK.ResiduoYM.OSConverse Y)
+    {c f pr e : Prop} (hc : c) (hf : f) (hp : pr) (he : e)
+    (p : Pontes H Y) (w : IntegratedProducerBounds H Y) :
+    Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
+  terminalIntegrated hE hC hc hf hp he p compression_qualified_cardinal w
+
+#print axioms compression_qualified_cardinal
+#print axioms terminalIntegrated_proved_transport
 end ATK.TerminalWitnesses
