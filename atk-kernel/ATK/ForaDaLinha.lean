@@ -267,6 +267,148 @@ theorem energyFloor_signed_budget {ρ : ℂ} (hz : riemannZeta ρ = 0)
 #print axioms nonzero_of_finite_energy_certificate
 #print axioms energyFloor_signed_budget
 
+
+/-- Phase-sensitive floor for the true reciprocal residual.
+    The complex tail integral retains |1-ρ| rather than discarding Im ρ. -/
+noncomputable def phaseEnergyFloor (ρ : ℂ) : ℝ :=
+  1 / (‖ρ‖ ^ 2 * (1 / (2 * ρ.re - 1) + (1 / ‖1-ρ‖) ^ 2))
+
+theorem phaseEnergyFloor_pos {ρ : ℂ} (h0 : 1/2 < ρ.re) (h1 : ρ.re < 1) :
+    0 < phaseEnergyFloor ρ := by
+  have hρ : ρ ≠ 0 := by intro h; rw [h,zero_re] at h0; linarith
+  have hn : 0 < ‖ρ‖ := norm_pos_iff.mpr hρ
+  have ha : 0 < 2*ρ.re-1 := by linarith
+  unfold phaseEnergyFloor
+  positivity
+
+theorem phaseEnergyFloor_residual {ρ : ℂ} (hz : riemannZeta ρ = 0)
+    (h0 : 1/2 < ρ.re) (h1 : ρ.re < 1) {N : ℕ} (c : Fin N → ℝ) :
+    phaseEnergyFloor ρ ≤ residualSq N c := by
+  have hρ : ρ ≠ 0 := by intro h; rw [h,zero_re] at h0; linarith
+  have hn : 0 < ‖ρ‖ := norm_pos_iff.mpr hρ
+  have ha : 0 < 2*ρ.re-1 := by linarith
+  set K : ℝ := 1/(2*ρ.re-1)+(1/‖1-ρ‖)^2 with hK
+  have hk : 0 < K := by rw [hK]; positivity
+  have hlpos : 0 < K*‖ρ‖ := mul_pos hk hn
+  have hh := key_ineq_complex_tail c h0 h1 hz hlpos
+  rw [←hK] at hh
+  have he : K/(K*‖ρ‖) = 1/‖ρ‖ := by field_simp
+  rw [he] at hh
+  have hmul : 1/‖ρ‖ ≤ (K*‖ρ‖)*residualSq N c := by linarith
+  have h := mul_le_mul_of_nonneg_right hmul hn.le
+  rw [div_mul_cancel₀ _ hn.ne'] at h
+  unfold phaseEnergyFloor
+  rw [←hK]
+  apply (div_le_iff₀ (show 0 < ‖ρ‖^2*K by positivity)).2
+  nlinarith only [h]
+
+theorem phaseEnergyFloor_DN {ρ : ℂ} (hz : riemannZeta ρ = 0)
+    (h0 : 1/2 < ρ.re) (h1 : ρ.re < 1) (N : ℕ) :
+    phaseEnergyFloor ρ ≤ DN N :=
+  le_ciInf fun c => phaseEnergyFloor_residual hz h0 h1 c
+
+/-- The phase-sensitive threshold strictly improves PR429 whenever
+    there is a nonzero imaginary component, as every strip zero has. -/
+theorem phaseEnergyFloor_strict_improvement {ρ : ℂ}
+    (h0 : 1/2 < ρ.re) (h1 : ρ.re < 1) (him : ρ.im ≠ 0) :
+    energyFloor ρ < phaseEnergyFloor ρ := by
+  have hρ : ρ ≠ 0 := by intro h; rw [h,zero_re] at h0; linarith
+  have hn : 0 < ‖ρ‖ := norm_pos_iff.mpr hρ
+  have ha : 0 < 2*ρ.re-1 := by linarith
+  have hb : 0 < 1-ρ.re := by linarith
+  have hsq : ‖1-ρ‖^2 = (1-ρ.re)^2 + ρ.im^2 := by
+    rw [Complex.sq_norm,Complex.normSq_apply]
+    simp only [Complex.sub_re,Complex.sub_im,Complex.one_re,Complex.one_im]
+    ring
+  have hlt : (1-ρ.re)^2 < ‖1-ρ‖^2 := by
+    rw [hsq]
+    nlinarith [sq_pos_of_ne_zero him]
+  have hinv : (1/‖1-ρ‖)^2 < (1/(1-ρ.re))^2 := by
+    rw [one_div_pow,one_div_pow]
+    exact one_div_lt_one_div_of_lt (by positivity) hlt
+  have hden : ‖ρ‖^2*(1/(2*ρ.re-1)+(1/‖1-ρ‖)^2) <
+      ‖ρ‖^2*(1/(2*ρ.re-1)+(1/(1-ρ.re))^2) :=
+    mul_lt_mul_of_pos_left (by linarith) (by positivity)
+  unfold energyFloor phaseEnergyFloor
+  exact one_div_lt_one_div_of_lt (by positivity) hden
+
+theorem phaseEnergyFloor_strict_at_zero {ρ : ℂ} (hz : riemannZeta ρ = 0)
+    (h0 : 1/2 < ρ.re) (h1 : ρ.re < 1) :
+    energyFloor ρ < phaseEnergyFloor ρ :=
+  phaseEnergyFloor_strict_improvement h0 h1
+    (im_ne_zero_of_mem_Z (show ρ ∈ Z from ⟨hz,by linarith,h1⟩))
+
+/-- One finite residual with a rigorous upper bound below this phase-aware
+    threshold excludes the tested complex point (not all of the strip). -/
+theorem nonzero_of_phase_energy_certificate {ρ : ℂ}
+    (h0 : 1/2 < ρ.re) (h1 : ρ.re < 1) {N : ℕ} (c : Fin N → ℝ)
+    (h : residualSq N c < phaseEnergyFloor ρ) : riemannZeta ρ ≠ 0 := by
+  intro hz
+  exact (not_lt_of_ge (phaseEnergyFloor_residual hz h0 h1 c)) h
+
+#print axioms phaseEnergyFloor_pos
+#print axioms phaseEnergyFloor_residual
+#print axioms phaseEnergyFloor_DN
+#print axioms phaseEnergyFloor_strict_improvement
+#print axioms phaseEnergyFloor_strict_at_zero
+#print axioms nonzero_of_phase_energy_certificate
+
+
+/-- Uniform threshold on a right-strip subset bounded by |ρ| ≤ R and
+    separated from the critical line by δ. The actual certified lower
+    height |Im ρ|² ≥ 3/4 controls the phase-sensitive tail term by 4/3.
+    There is no artificial cutoff at Re ρ = 1. -/
+noncomputable def phaseBoxFloor (δ R : ℝ) : ℝ :=
+  1/(R^2*(1/(2*δ)+4/3))
+
+theorem phaseBoxFloor_pos {δ R : ℝ} (hd : 0 < δ) (hR : 0 < R) :
+    0 < phaseBoxFloor δ R := by unfold phaseBoxFloor; positivity
+
+theorem phaseBoxFloor_le_DN {ρ : ℂ} (hz : riemannZeta ρ = 0)
+    {δ R : ℝ} (hd : 0 < δ) (hR : 0 < R)
+    (hσ : 1/2+δ ≤ ρ.re) (h1 : ρ.re < 1) (hsize : ‖ρ‖ ≤ R) (N : ℕ) :
+    phaseBoxFloor δ R ≤ DN N := by
+  have h0 : 1/2 < ρ.re := by linarith
+  have hρ : ρ ≠ 0 := by intro h; rw [h,zero_re] at h0; linarith
+  have hn : 0 < ‖ρ‖ := norm_pos_iff.mpr hρ
+  have hmem : ρ ∈ Z := ⟨hz,by linarith,h1⟩
+  have hγ := sem_zeros_ate_altura ρ hmem
+  have hsq : ‖1-ρ‖^2 = (1-ρ.re)^2 + ρ.im^2 := by
+    rw [Complex.sq_norm,Complex.normSq_apply]
+    simp only [Complex.sub_re,Complex.sub_im,Complex.one_re,Complex.one_im]
+    ring
+  have hden : (3:ℝ)/4 ≤ ‖1-ρ‖^2 := by rw [hsq]; nlinarith [sq_nonneg (1-ρ.re)]
+  have htail : (1/‖1-ρ‖)^2 ≤ (4:ℝ)/3 := by
+    rw [one_div_pow]
+    calc 1/‖1-ρ‖^2 ≤ 1/((3:ℝ)/4) :=
+      one_div_le_one_div_of_le (by norm_num) hden
+      _ = _ := by norm_num
+  have hh : 1/(2*ρ.re-1) ≤ 1/(2*δ) :=
+    one_div_le_one_div_of_le (by positivity) (by linarith)
+  have hk : 1/(2*ρ.re-1)+(1/‖1-ρ‖)^2 ≤ 1/(2*δ)+4/3 :=
+    add_le_add hh htail
+  have ha : 0 < 2*ρ.re-1 := by linarith
+  have hprod : ‖ρ‖^2*(1/(2*ρ.re-1)+(1/‖1-ρ‖)^2) ≤
+      R^2*(1/(2*δ)+4/3) :=
+    mul_le_mul (pow_le_pow_left₀ hn.le hsize 2) hk (by positivity) (by positivity)
+  have hf : phaseBoxFloor δ R ≤ phaseEnergyFloor ρ := by
+    unfold phaseBoxFloor phaseEnergyFloor
+    exact one_div_le_one_div_of_le (by positivity) hprod
+  exact hf.trans (phaseEnergyFloor_DN hz h0 h1 N)
+
+/-- A finite exact coefficient energy bound excludes an entire right-hand
+    region, with explicit δ and R, rather than only one complex point. -/
+theorem phaseBox_zero_free {δ R : ℝ} (hd : 0 < δ) (hR : 0 < R)
+    {N : ℕ} (c : Fin N → ℝ) (hc : residualSq N c < phaseBoxFloor δ R) :
+    ∀ ρ : ℂ, 1/2+δ ≤ ρ.re → ρ.re < 1 → ‖ρ‖ ≤ R → riemannZeta ρ ≠ 0 := by
+  intro ρ hσ h1 hsize hz
+  exact (not_lt_of_ge ((phaseBoxFloor_le_DN hz hd hR hσ h1 hsize N).trans
+    (DN_le_residualSq N c))) hc
+
+#print axioms phaseBoxFloor_pos
+#print axioms phaseBoxFloor_le_DN
+#print axioms phaseBox_zero_free
+
 end ATK.ForaDaLinha
 
 #print axioms ATK.ForaDaLinha.riemann_iff_vazio

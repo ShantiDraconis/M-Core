@@ -507,6 +507,90 @@ theorem riemann_of_exact_error_budget (a : ℕ → ℝ) (ha : ∀ n, 0 ≤ a n)
 
 #print axioms riemann_of_exact_error_budget
 
+
+/-- Preserve the complex phase on the reciprocal tail. Unlike the
+    absolute-value integral, this keeps the exact denominator 1-s. -/
+theorem mellin_tail_complex_exact {N : ℕ} (c : Fin N → ℝ) {s : ℂ}
+    (hs : s.re < 1) :
+    (∫ t in Ioi (1 : ℝ), (t : ℂ) ^ (s-1) • (res c t : ℂ)) =
+      -(tailS c : ℂ)/(1-s) := by
+  have hpt : ∀ t ∈ Ioi (1 : ℝ), (t : ℂ) ^ (s-1) • (res c t : ℂ) =
+      -(tailS c : ℂ) * (t : ℂ) ^ (s-2) := by
+    intro t ht
+    have ht0 : 0 < t := lt_trans zero_lt_one ht
+    have htc : (t:ℂ) ≠ 0 := ofReal_ne_zero.mpr ht0.ne'
+    rw [res_of_gt_one c ht,ofReal_div,ofReal_neg,smul_eq_mul,
+      show s-1=(s-2)+1 by ring,cpow_add _ _ htc,cpow_one]
+    field_simp
+  rw [setIntegral_congr_fun measurableSet_Ioi hpt,integral_const_mul,
+    integral_Ioi_cpow_of_lt (by simp; linarith : (s-2).re < -1) zero_lt_one]
+  simp only [ofReal_one,one_cpow]
+  have hsne : 1-s ≠ 0 := by
+    intro h
+    have hre := congrArg Complex.re h
+    simp at hre
+    linarith
+  have hsne' : s-2+1 ≠ 0 := by
+    intro h
+    apply hsne
+    linear_combination -h
+  field_simp
+  ring
+
+/-- Exact head/tail energy estimate with cancellation of complex phase
+    preserved on the tail. -/
+theorem key_ineq_complex_tail {N : ℕ} (c : Fin N → ℝ) {s : ℂ}
+    (hs0 : 1/2 < s.re) (hs1 : s.re < 1) (hz : riemannZeta s = 0)
+    {l : ℝ} (hl : 0 < l) :
+    1 / ‖s‖ ≤ (l * residualSq N c +
+      (1/(2*s.re-1) + (1/‖1-s‖)^2)/l)/2 := by
+  obtain ⟨hconv,hval⟩ := mellin_res c (by linarith) hs1 hz
+  have hdisj : Disjoint (Ioc (0:ℝ) 1) (Ioi 1) :=
+    Set.disjoint_left.mpr fun x hx1 hx2 => absurd hx2 (not_lt.mpr hx1.2)
+  have hH : IntegrableOn (fun t : ℝ => (t:ℂ)^(s-1) • (res c t:ℂ)) (Ioc 0 1) :=
+    hconv.mono_set Ioc_subset_Ioi_self
+  have hT : IntegrableOn (fun t : ℝ => (t:ℂ)^(s-1) • (res c t:ℂ)) (Ioi 1) :=
+    hconv.mono_set (Ioi_subset_Ioi zero_le_one)
+  have hsplit := setIntegral_union hdisj measurableSet_Ioi hH hT
+  rw [Ioc_union_Ioi_eq_Ioi zero_le_one] at hsplit
+  change (∫ t in Ioi (0:ℝ), (t:ℂ)^(s-1) • (res c t:ℂ)) = 1/s at hval
+  rw [hsplit,mellin_tail_complex_exact c hs1] at hval
+  have htri := norm_add_le
+    (∫ t in Ioc (0:ℝ) 1, (t:ℂ)^(s-1) • (res c t:ℂ))
+    (-(tailS c:ℂ)/(1-s))
+  rw [hval,norm_div,norm_one] at htri
+  rw [norm_div,norm_neg,Complex.norm_real,Real.norm_eq_abs] at htri
+  have hnorm : ‖∫ t in Ioc (0:ℝ) 1, (t:ℂ)^(s-1) • (res c t:ℂ)‖ ≤
+      ∫ t in Ioc (0:ℝ) 1, t^(s.re-1)*|res c t| := by
+    refine (norm_integral_le_integral_norm _).trans_eq ?_
+    apply setIntegral_congr_fun measurableSet_Ioc
+    intro t ht
+    simp only
+    rw [norm_smul,norm_cpow_eq_rpow_re_of_pos ht.1,sub_re,one_re,Complex.norm_real,Real.norm_eq_abs]
+  have hw : IntegrableOn (fun t => t^(s.re-1)*|res c t|) (Ioc 0 1) := by
+    refine IntegrableOn.congr_fun (Integrable.norm hH) (fun t ht => ?_) measurableSet_Ioc
+    try simp only
+    rw [norm_smul,norm_cpow_eq_rpow_re_of_pos ht.1,sub_re,one_re,Complex.norm_real,Real.norm_eq_abs]
+  have hh := integral_head_energy_le c hs0 hl hw
+  have ht := amgm (a := |tailS c|) (b := 1/‖1-s‖) hl
+  rw [sq_abs] at ht
+  have he := residualSq_head_tail_exact c
+  have hdiv : |tailS c|/‖1-s‖ = (1/‖1-s‖)*|tailS c| := by ring
+  rw [hdiv] at htri
+  have hlin : 1/(l*(2*s.re-1)) = (1/(2*s.re-1))/l := by
+    have hs : 2*s.re-1 ≠ 0 := by linarith
+    field_simp
+  rw [hlin] at hh
+  calc 1/‖s‖ ≤ ‖∫ t in Ioc (0:ℝ) 1, (t:ℂ)^(s-1) • (res c t:ℂ)‖ +
+        (1/‖1-s‖)*|tailS c| := htri
+    _ ≤ (∫ t in Ioc (0:ℝ) 1, t^(s.re-1)*|res c t|) +
+        (1/‖1-s‖)*|tailS c| := add_le_add hnorm le_rfl
+    _ ≤ _ := add_le_add hh ht
+    _ = _ := by rw [he,add_div]; ring
+
+#print axioms mellin_tail_complex_exact
+#print axioms key_ineq_complex_tail
+
 end ATK.BaezDuarteBridge
 
 #print axioms ATK.BaezDuarteBridge.chi_complex
