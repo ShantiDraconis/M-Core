@@ -3,7 +3,7 @@ import ATK.TerminalReductionDelta
 import ATK.TerminalWitnesses
 import ATK.NSEnergySafeEntry
 import ATK.AccumulatedTolerance
-import ATK.BealQ4QuarticSupport
+import ATK.BealQ4FactorSplit
 import ATK.BSDRefinedFiniteForced
 
 /-!
@@ -45,6 +45,12 @@ theorem beal_iff_exact_fourth_nonresidue :
   ATK.BealFermatDescent.residual_descida_iff_q4_filtered.trans
     ATK.BealFermatDescent.residual_q4_iff_exactFourthNonresidue
 
+theorem beal_iff_exact_factor :
+    Beal.produtor ↔ ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactFactor :=
+  beal_iff_exact_fourth_nonresidue.trans
+    ATK.BealFermatDescent.residual_fourth_nonresidue_iff_factor
+
+
 /-- Original Navier–Stokes O3, restricted to survival beyond explicit safe
 time for data outside the zero, scale-small and Picard-reaching classes. -/
 theorem ns_iff_high_data_reach :
@@ -78,7 +84,7 @@ theorem bsd_refined_iff_exact_coefficient :
 structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop where
   rh : ATK.RiemannConcrete.CompressionUnbounded
-  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactFourthNonresidue
+  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactFactor
   nsO3 : ATK.NSEnergySafeEntry.HighDataReach
   pnp : SATBudgetDivergence
   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
@@ -94,7 +100,7 @@ theorem lacunas_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (f : FolhasAbertas H Y) :
     ATK.ClosedMathReal.Lacunas H Y where
   rh := rh_iff_native_compression.mpr f.rh
-  beal := beal_iff_exact_fourth_nonresidue.mpr f.beal
+  beal := beal_iff_exact_factor.mpr f.beal
   nsO3 := ns_iff_high_data_reach.mpr f.nsO3
   pnp := pnp_iff_native_budget.mpr f.pnp
   modularidade := ATK.BSDContinuationBound.modularidade_of_refined (bsd_refined_iff_exact_coefficient.mpr f.bsdO7)
@@ -116,7 +122,7 @@ theorem alvo_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
 theorem folhas_de_lacunas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (l : ATK.ClosedMathReal.Lacunas H Y) :
     FolhasAbertas H Y :=
-  ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_fourth_nonresidue.mp l.beal,
+  ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_factor.mp l.beal,
     ns_iff_high_data_reach.mp l.nsO3, pnp_iff_native_budget.mp l.pnp,
     l.bsdB6, l.bsdO6, bsd_refined_iff_exact_coefficient.mp l.bsdO7, l.hodgeB5, l.hodgeO5, l.ymB7, l.ymO8⟩
 
@@ -145,3 +151,5 @@ end ATK.Oraculo
 #print axioms ATK.Oraculo.beal_iff_exact_fourth_nonresidue
 
 #print axioms ATK.Oraculo.bsd_refined_iff_exact_coefficient
+
+#print axioms ATK.Oraculo.beal_iff_exact_factor
