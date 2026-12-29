@@ -5,9 +5,13 @@
   "atk-kernel/ATK/Sistemas/Leis.lean",
   "atk-kernel/ATK/Sistemas/Enunciados.lean"
  ],
- "kernel": "AGUARDA_KERNEL (não compilado)",
+ "kernel": "COMPILADO em 17d286fb (implantação 85720f9c): Leis e Enunciados, axiomas padrão",
  "leis_compartilhadas": {
-  "provadas_no_fonte": [
+  "obrigacoes": [
+   "CompressaoReciproca",
+   "ExpoentePolinomial"
+  ],
+  "aceitas_pelo_kernel": [
    "compressao_produto",
    "compressao_anula",
    "defeito_vazio_iff",
@@ -15,10 +19,6 @@
    "lacuna_pos",
    "tendsto_iff_hyper",
    "tendsto_iff_hyper_seq"
-  ],
-  "obrigacoes": [
-   "CompressaoReciproca",
-   "ExpoentePolinomial"
   ]
  },
  "sistemas": [
@@ -34,7 +34,7 @@
     "compressao_anula",
     "tendsto_iff_hyper"
    ],
-   "fidelidade": "PARCIAL: anula ⇒ RH provado (baezDuarteCriterion); RH ⇒ anula é a obrigação FielReciproca (PROOF_REQUIRED)",
+   "fidelidade": "PARCIAL (lado provado aceito pelo kernel): anula ⇒ RH provado (baezDuarteCriterion); RH ⇒ anula é a obrigação FielReciproca (PROOF_REQUIRED)",
    "teoremas": [
     "recorrencia: D_{n+1} = (1 − a_n) D_n",
     "a_mem: a_n ∈ [0,1]",
@@ -54,7 +54,7 @@
    "leis": [
     "one_lt_gcd_iff"
    ],
-   "fidelidade": "PROVADA: fiel (sai da definição via one_lt_gcd_iff)",
+   "fidelidade": "PROVADA E ACEITA PELO KERNEL: fiel (sai da definição via one_lt_gcd_iff)",
    "teoremas": [
     "fiel"
    ],
@@ -70,7 +70,7 @@
    "leis": [
     "ns_conditional"
    ],
-   "fidelidade": "PARCIAL: anula ⇒ Clay(A) sob a ponte B3; recíproca PROOF_REQUIRED (FielCompleta)",
+   "fidelidade": "PARCIAL (lado provado aceito pelo kernel): anula ⇒ Clay(A) sob a ponte B3; recíproca PROOF_REQUIRED (FielCompleta)",
    "teoremas": [
     "fiel_mp"
    ],
@@ -87,7 +87,7 @@
     "pnp_separate_exact",
     "expoente"
    ],
-   "fidelidade": "PROVADA: fiel (pnp_separate_exact); Γ < ∞ ⇔ polinomial é a obrigação ExpoentePolinomial",
+   "fidelidade": "PROVADA E ACEITA PELO KERNEL: fiel (pnp_separate_exact); Γ < ∞ ⇔ polinomial é a obrigação ExpoentePolinomial",
    "teoremas": [
     "fiel"
    ],
@@ -103,7 +103,7 @@
    "leis": [
     "defeito_vazio_iff"
    ],
-   "fidelidade": "PROVADA: fiel (defeito_vazio_iff)",
+   "fidelidade": "PROVADA E ACEITA PELO KERNEL: fiel (defeito_vazio_iff)",
    "teoremas": [
     "fiel"
    ],
@@ -119,7 +119,7 @@
    "leis": [
     "defeito_nat_zero_iff"
    ],
-   "fidelidade": "PROVADA: fiel_posto e fiel",
+   "fidelidade": "PROVADA E ACEITA PELO KERNEL: fiel_posto e fiel",
    "teoremas": [
     "fiel_posto",
     "fiel"
@@ -137,7 +137,7 @@
     "lacuna",
     "lacuna_pos"
    ],
-   "fidelidade": "PROVADA no modelo: fiel é Iff.rfl; a ligação do modelo ao espectro de H (L5) segue aberta",
+   "fidelidade": "PROVADA E ACEITA PELO KERNEL no modelo: fiel é Iff.rfl; a ligação do modelo ao espectro de H (L5) segue aberta",
    "teoremas": [
     "fiel"
    ],
