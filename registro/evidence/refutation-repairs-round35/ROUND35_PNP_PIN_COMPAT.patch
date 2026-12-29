@@ -1,0 +1,885 @@
+--- a/MCore/Real/CanonicalPSubsetNP.lean
++++ b/MCore/Real/CanonicalPSubsetNP.lean
+@@ -177,7 +177,7 @@
+           candidate.machine.run
+             (candidate.timeBound x.length)
+             (initialTMConfig candidate.machine x) := by
+-      simpa using hMem
++      exact List.mem_singleton.mp hMem
+     subst reached
+     by_cases ha :
+         candidate.accepting
+@@ -216,7 +216,7 @@
+             candidate.machine.run
+               (candidate.timeBound x.length)
+               (initialTMConfig candidate.machine x) := by
+-        simpa using hMem
++        exact List.mem_singleton.mp hMem
+       subst reached
+       have hCandidateAccept :
+           candidate.accepting
+--- a/MCore/Real/P01CheckedEvalReject.lean
++++ b/MCore/Real/P01CheckedEvalReject.lean
+@@ -455,7 +455,7 @@
+           have hRightTail : encodeCircuit right ++ tail ≠ [] := by
+             intro hnil
+             have henc : encodeCircuit right = [] :=
+-              (List.append_eq_nil.mp hnil).1
++              (List.append_eq_nil_iff.mp hnil).1
+             exact P01EvalRunCircuitCertificate.encodeCircuit_ne_nil right henc
+ 
+           obtain ⟨consumed1, padding1, hcfgLeft⟩ :=
+--- a/MCore/Real/P01CheckedEvalRunBaseCases.lean
++++ b/MCore/Real/P01CheckedEvalRunBaseCases.lean
+@@ -341,7 +341,7 @@
+                      (encodeCircuit (.const v))
+                      (encodeEvalFrames []) padding }]
+               cHave cFinal hToHaveNil
+-              (by simpa [cFinal] using hF)
++              (by simpa [cFinal, cHave, tDone, encodeEvalFrames] using hF)
+           refine ⟨m0 + mR + 1 + mF, cFinal, ?_, ?_⟩
+           · simpa using hAll
+           · exact ⟨cFinal.tape, rfl⟩
+--- a/MCore/Real/P01CheckedEvalRunBoundedConst.lean
++++ b/MCore/Real/P01CheckedEvalRunBoundedConst.lean
+@@ -263,7 +263,7 @@
+                      (encodeCircuit (.const v))
+                      (encodeEvalFrames []) padding }]
+               cHave cFinal hToHaveNil
+-              (by simpa [cFinal] using hF)
++              (by simpa [cFinal, cHave, tDone, encodeEvalFrames] using hF)
+           refine ⟨m0 + mR + 1 + mF, ?_, cFinal, ?_, ?_⟩
+           · omega
+           · simpa using hAll
+--- a/MCore/Real/P01CheckedEvalRunCircuitCertificate.lean
++++ b/MCore/Real/P01CheckedEvalRunCircuitCertificate.lean
+@@ -388,7 +388,7 @@
+       have hRightTail : encodeCircuit right ++ tail ≠ [] := by
+         intro hnil
+         have henc : encodeCircuit right = [] :=
+-          (List.append_eq_nil.mp hnil).1
++          (List.append_eq_nil_iff.mp hnil).1
+         exact P01EvalRunCircuitCertificate.encodeCircuit_ne_nil right henc
+ 
+       obtain ⟨consumed1, padding1, hcfgLeft⟩ :=
+--- a/MCore/Real/P01CheckedEvalRunInputTag.lean
++++ b/MCore/Real/P01CheckedEvalRunInputTag.lean
+@@ -219,7 +219,7 @@
+                evalCursorStackEndTape witness consumed
+                  (false :: false :: false :: (encodeNat i ++ tail))
+                  frameStack padding }] := by
+-    simpa [cInput0, tAfter, inputCheckedConfig, postTagState,
++    simpa [cInput0, tAfter, inputCheckedConfig, inputCheckedEmbed, postTagState,
+       decodeTagBits, childMode] using h0
+ 
+   obtain ⟨mI, hmI, hI⟩ :=
+--- a/MCore/Real/P01CheckedVerifierRun.lean
++++ b/MCore/Real/P01CheckedVerifierRun.lean
+@@ -105,7 +105,7 @@
+       have h1src :
+           cfg1 ∈
+             checkedEvalRunLoopMachine.runBranches m1 [cEval] := by
+-        simpa [cEval, hsrc] using h1
++        simpa [cEval, hsrc, checkedEvalRunLoopMachine] using h1
+ 
+       rcases hout1 with ⟨tape1, hcfg1⟩
+       subst cfg1
+@@ -124,7 +124,7 @@
+                tape := tape1 } :
+               Configuration CheckedEvalRunState (Option Bool))
+             h1src
+-        simpa [cEval, checkedEvalEmbed, P01NTMRunLaws.liftConfig] using hlift
++        simpa [cEval, checkedEvalEmbed, P01NTMRunLaws.liftConfig, checkedEvalRunLoopMachine] using hlift
+ 
+       have hAll :=
+         mem_runBranches_trans checkedVerifierMachine
+--- a/MCore/Real/P01DirectVerifierInhabitant.lean
++++ b/MCore/Real/P01DirectVerifierInhabitant.lean
+@@ -120,7 +120,7 @@
+ 
+       have h1src :
+           cfg1 ∈ checkedEvalRunLoopMachine.runBranches m1 [cEval] := by
+-        simpa [cEval, hsrc] using h1
++        simpa [cEval, hsrc, checkedEvalRunLoopMachine] using h1
+ 
+       have hLift :=
+         checked_eval_mem_lift m1 cEval cfg1 h1src
+@@ -135,7 +135,7 @@
+               [({ state := .eval checkedEvalRunLoopMachine.initial,
+                   tape := evalCursorStackEndTape witness 0
+                     (b :: bs) [] 0 } : CheckedVerifierConfig)] := by
+-        simpa [cEval, checkedEvalEmbed, P01NTMRunLaws.liftConfig] using hLift
++        simpa [cEval, checkedEvalEmbed, P01NTMRunLaws.liftConfig, checkedEvalRunLoopMachine] using hLift
+ 
+       have hAll :=
+         mem_runBranches_trans checkedVerifierMachine
+@@ -216,10 +216,10 @@
+   · rintro ⟨psi, hdecode, hcnf, heval⟩
+     rw [decodeCircuit_encode] at hdecode
+     cases hdecode
+-    exact ⟨hcnf, by simpa [witnessAssignment] using heval⟩
++    exact ⟨hcnf, by unfold witnessAssignment; exact heval⟩
+   · rintro ⟨hcnf, heval⟩
+     exact ⟨phi, decodeCircuit_encode phi, hcnf,
+-      by simpa [witnessAssignment] using heval⟩
++      by unfold witnessAssignment at heval; exact heval⟩
+ 
+ /-- Determinism turns one reached terminal configuration into an exact
+ acceptance characterization at that same fuel. -/
+--- a/MCore/Real/P01EvalRunCircuitCertificate.lean
++++ b/MCore/Real/P01EvalRunCircuitCertificate.lean
+@@ -575,7 +575,7 @@
+       encodeCircuit right ++ tail ≠ [] := by
+     intro hnil
+     have henc : encodeCircuit right = [] := by
+-      exact (List.append_eq_nil.mp hnil).1
++      exact (List.append_eq_nil_iff.mp hnil).1
+     exact encodeCircuit_ne_nil right henc
+ 
+   have houtLeftHave :
+@@ -828,7 +828,7 @@
+       encodeCircuit right ++ tail ≠ [] := by
+     intro hnil
+     have henc : encodeCircuit right = [] := by
+-      exact (List.append_eq_nil.mp hnil).1
++      exact (List.append_eq_nil_iff.mp hnil).1
+     exact encodeCircuit_ne_nil right henc
+ 
+   have houtLeftHave :
+--- a/MCore/Real/P01EvalRunLoopRun.lean
++++ b/MCore/Real/P01EvalRunLoopRun.lean
+@@ -471,7 +471,7 @@
+   have hSeekExact :
+       cursorSeekMachine.run nSeek cSeek0 = cSeekH := by
+     dsimp [nSeek, cSeek0, cSeekH, t0, tRead]
+-    simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
++    simpa [show cursorSeekMachine.initial = CursorSeekState.start by rfl, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
+       cursorSeek_run witness consumed
+         (b0 :: b1 :: b2 :: rest) frameStack padding
+   obtain ⟨mS, hmS, hS⟩ := seekLoop_run_reachable nSeek cSeek0
+@@ -714,7 +714,7 @@
+   have hSeekExact :
+       cursorSeekMachine.run nSeek cSeek0 = cSeekH := by
+     dsimp [nSeek, cSeek0, cSeekH, t0, tRead]
+-    simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
++    simpa [show cursorSeekMachine.initial = CursorSeekState.start by rfl, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
+       cursorSeek_run witness consumed
+         (b0 :: b1 :: b2 :: rest) frameStack padding
+   have hS' :
+--- a/MCore/Real/P01EvalStepSemanticRefinement.lean
++++ b/MCore/Real/P01EvalStepSemanticRefinement.lean
+@@ -73,7 +73,7 @@
+              rest (encodeEvalFrames frames) padding } :
+         Configuration NeedExprCompositeState (Option Bool))
+       h
+-    simpa [needStart, liftNeedConfig, needStateEmbed] using hl
++    simpa [P01NTMRunLaws.liftConfig, needStart, liftNeedConfig, needStateEmbed] using hl
+ 
+ theorem constTrue_refines_evalStep
+     (sigma : Assignment)
+@@ -110,7 +110,7 @@
+              rest (encodeEvalFrames frames) padding } :
+         Configuration NeedExprCompositeState (Option Bool))
+       h
+-    simpa [needStart, liftNeedConfig, needStateEmbed] using hl
++    simpa [P01NTMRunLaws.liftConfig, needStart, liftNeedConfig, needStateEmbed] using hl
+ 
+ theorem negTag_refines_evalStep
+     (sigma : Assignment)
+@@ -149,7 +149,7 @@
+              (((padding - 1) - 1) - 1) } :
+         Configuration NeedExprCompositeState (Option Bool))
+       h
+-    simpa [needStart, liftNeedConfig, needStateEmbed,
++    simpa [P01NTMRunLaws.liftConfig, needStart, liftNeedConfig, needStateEmbed,
+       encodeEvalFrames] using hl
+ 
+ theorem andTag_refines_evalStep
+@@ -189,7 +189,7 @@
+              (((padding - 1) - 1) - 1) } :
+         Configuration NeedExprCompositeState (Option Bool))
+       h
+-    simpa [needStart, liftNeedConfig, needStateEmbed,
++    simpa [P01NTMRunLaws.liftConfig, needStart, liftNeedConfig, needStateEmbed,
+       encodeEvalFrames] using hl
+ 
+ theorem orTag_refines_evalStep
+@@ -229,7 +229,7 @@
+              (((padding - 1) - 1) - 1) } :
+         Configuration NeedExprCompositeState (Option Bool))
+       h
+-    simpa [needStart, liftNeedConfig, needStateEmbed,
++    simpa [P01NTMRunLaws.liftConfig, needStart, liftNeedConfig, needStateEmbed,
+       encodeEvalFrames] using hl
+ 
+ theorem emptyFrames_refines_halt
+@@ -261,7 +261,7 @@
+            evalCursorStackEndTape witness consumed bits [] padding } :
+         Configuration HaveValueCompositeState (Option Bool))
+       h
+-    simpa [haveStart, liftHaveConfig, haveStateEmbed] using hl
++    simpa [P01NTMRunLaws.liftConfig, haveStart, liftHaveConfig, haveStateEmbed] using hl
+ 
+ theorem negReturn_refines_evalStep
+     (sigma : Assignment)
+@@ -298,7 +298,7 @@
+              (encodeEvalFrames frames) (padding + 3) } :
+         Configuration HaveValueCompositeState (Option Bool))
+       h
+-    simpa [haveStart, liftHaveConfig, haveStateEmbed,
++    simpa [P01NTMRunLaws.liftConfig, haveStart, liftHaveConfig, haveStateEmbed,
+       encodeEvalFrames] using hl
+ 
+ theorem andRightReturn_refines_evalStep
+@@ -337,7 +337,7 @@
+              (encodeEvalFrames frames) (padding + 3) } :
+         Configuration HaveValueCompositeState (Option Bool))
+       h
+-    simpa [haveStart, liftHaveConfig, haveStateEmbed,
++    simpa [P01NTMRunLaws.liftConfig, haveStart, liftHaveConfig, haveStateEmbed,
+       encodeEvalFrames] using hl
+ 
+ theorem orRightReturn_refines_evalStep
+@@ -376,7 +376,7 @@
+              (encodeEvalFrames frames) (padding + 3) } :
+         Configuration HaveValueCompositeState (Option Bool))
+       h
+-    simpa [haveStart, liftHaveConfig, haveStateEmbed,
++    simpa [P01NTMRunLaws.liftConfig, haveStart, liftHaveConfig, haveStateEmbed,
+       encodeEvalFrames] using hl
+ 
+ theorem andLeftReturn_refines_evalStep
+@@ -417,7 +417,7 @@
+              ((((padding + 3) - 1) - 1) - 1) } :
+         Configuration HaveValueCompositeState (Option Bool))
+       h
+-    simpa [haveStart, liftHaveConfig, haveStateEmbed,
++    simpa [P01NTMRunLaws.liftConfig, haveStart, liftHaveConfig, haveStateEmbed,
+       encodeEvalFrames] using hl
+ 
+ theorem orLeftReturn_refines_evalStep
+@@ -458,7 +458,7 @@
+              ((((padding + 3) - 1) - 1) - 1) } :
+         Configuration HaveValueCompositeState (Option Bool))
+       h
+-    simpa [haveStart, liftHaveConfig, haveStateEmbed,
++    simpa [P01NTMRunLaws.liftConfig, haveStart, liftHaveConfig, haveStateEmbed,
+       encodeEvalFrames] using hl
+ 
+ /-- The remaining physical 000 case.
+@@ -513,7 +513,7 @@
+         Configuration NeedExprCompositeState (Option Bool))
+       h
+     rw [hread] at hl
+-    simpa [needStart, liftNeedConfig, needStateEmbed] using hl
++    simpa [P01NTMRunLaws.liftConfig, needStart, liftNeedConfig, needStateEmbed] using hl
+ 
+ #print axioms MCore.Real.P01EvalStepSemanticRefinement.inputTag_refines_evalStep
+ 
+--- a/MCore/Real/P01ExactBoundedCircuitProducer.lean
++++ b/MCore/Real/P01ExactBoundedCircuitProducer.lean
+@@ -304,7 +304,7 @@
+               (exitMode mode (.const v))
+               (evalCircuit sigma (.const v)) [] []
+               (consumed + (encodeCircuit (.const v)).length) cfgFinal
+-            simp [ExactCheckedLoopOutcome] at hout1 ⊢
++            simp [ExactCheckedLoopOutcome, CheckedLoopOutcome] at hout1 ⊢
+             simpa [evalCircuit] using hout1
+ 
+ 
+@@ -398,7 +398,7 @@
+              (encodeEvalFrames frames) padding }]
+       cNeed cfg1 h0' h1'
+ 
+-  simp [ExactCheckedLoopOutcome] at hout1
++  simp [ExactCheckedLoopOutcome, CheckedLoopOutcome] at hout1
+   rcases hout1 with ⟨padding1, hcfg1⟩
+   subst cfg1
+ 
+@@ -587,7 +587,7 @@
+           · change ExactCheckedLoopOutcome witness (exitMode mode (.not child))
+               (evalCircuit sigma (.not child)) [] []
+               (consumed + (encodeCircuit (.not child)).length) cfgFinal
+-            simp [ExactCheckedLoopOutcome] at hout3 ⊢
++            simp [ExactCheckedLoopOutcome, CheckedLoopOutcome] at hout3 ⊢
+             simpa [hExit, evalCircuit] using hout3
+ 
+ 
+@@ -753,7 +753,7 @@
+                    evalCursorStackEndTape witness consumed
+                      (encodeCircuit (.and left right) ++ tail)
+                      (encodeEvalFrames frames) padding }] := by
+-        simpa [cNeedLeft, leftConsumed, padLeft, encodeCircuit,
++        simpa [cNeedLeft, leftConsumed, padLeft, encodeCircuit, childMode,
+           List.append_assoc] using h0
+ 
+       have hLayoutLeft :
+@@ -1124,7 +1124,7 @@
+                   (evalCircuit sigma (.and left right)) [] []
+                   (consumed + (encodeCircuit (.and left right)).length)
+                   cfgFinal
+-                simp only [ExactCheckedLoopOutcome] at hout5 ⊢
++                simp only [ExactCheckedLoopOutcome, CheckedLoopOutcome] at hout5 ⊢
+                 simpa only [exitMode, childMode, circuitTag, finalValue,
+                   evalCircuit] using hout5
+ 
+@@ -1210,7 +1210,7 @@
+                evalCursorStackEndTape witness consumed
+                  (encodeCircuit (.or left right) ++ tail)
+                  (encodeEvalFrames frames) padding }] := by
+-    simpa [cNeedLeft, leftConsumed, padLeft, encodeCircuit,
++    simpa [cNeedLeft, leftConsumed, padLeft, encodeCircuit, childMode,
+       childMode, List.append_assoc] using h0
+ 
+   have hLayoutLeft :
+@@ -1581,7 +1581,7 @@
+               (evalCircuit sigma (.or left right)) [] []
+               (consumed + (encodeCircuit (.or left right)).length)
+               cfgFinal
+-            simp only [ExactCheckedLoopOutcome] at hout5 ⊢
++            simp only [ExactCheckedLoopOutcome, CheckedLoopOutcome] at hout5 ⊢
+             simpa only [exitMode, childMode, circuitTag, finalValue,
+               evalCircuit] using hout5
+ 
+--- a/MCore/Real/P01ExactBoundedReject.lean
++++ b/MCore/Real/P01ExactBoundedReject.lean
+@@ -121,7 +121,7 @@
+         root_tag_reject_within_envelope
+           n mode witness tail (encodeEvalFrames frames)
+           consumed padding false false true
+-          (by simpa [circuitTag] using hroot)
++          (by simpa [circuitTag, P01NeedExprTagDecode.decodeTagBits] using hroot)
+           (by simpa [encodeCircuit] using hLayout.source_le)
+           hLayout.frames_le
+       refine ⟨m,
+@@ -134,7 +134,7 @@
+         root_tag_reject_within_envelope
+           n mode witness tail (encodeEvalFrames frames)
+           consumed padding false true false
+-          (by simpa [circuitTag] using hroot)
++          (by simpa [circuitTag, P01NeedExprTagDecode.decodeTagBits] using hroot)
+           (by simpa [encodeCircuit] using hLayout.source_le)
+           hLayout.frames_le
+       refine ⟨m,
+@@ -169,7 +169,7 @@
+           n mode witness (encodeCircuit child ++ tail)
+           (encodeEvalFrames frames) consumed padding
+           false true true
+-          (by simpa using hroot)
++          (by simpa [P01NeedExprTagDecode.decodeTagBits] using hroot)
+           hLayout0.source_le hLayout0.frames_le
+       refine ⟨m,
+         Nat.le_trans hm
+@@ -664,7 +664,7 @@
+           n mode witness
+           (encodeCircuit left ++ encodeCircuit right ++ tail)
+           (encodeEvalFrames frames) consumed padding
+-          true false true (by simpa using hroot)
++          true false true (by simpa [P01NeedExprTagDecode.decodeTagBits] using hroot)
+           hLayout0.source_le hLayout0.frames_le
+       refine ⟨m,
+         Nat.le_trans hm
+--- a/MCore/Real/P01ExactVerifierCanonicalRun.lean
++++ b/MCore/Real/P01ExactVerifierCanonicalRun.lean
+@@ -128,7 +128,7 @@
+                tape := tape1 } :
+               Configuration CheckedEvalRunState (Option Bool))
+             h1src
+-        simpa [checkedEvalEmbed, P01NTMRunLaws.liftConfig] using hlift
++        simpa [checkedEvalEmbed, P01NTMRunLaws.liftConfig, checkedEvalRunLoopMachine] using hlift
+ 
+       have hAll :=
+         mem_runBranches_trans checkedVerifierMachine
+@@ -227,7 +227,7 @@
+               [({ state := .eval checkedEvalRunLoopMachine.initial,
+                   tape := evalCursorStackEndTape witness 0 (b :: bs) [] 0 } :
+                 CheckedVerifierConfig)] := by
+-        simpa [checkedEvalEmbed, P01NTMRunLaws.liftConfig] using hLift
++        simpa [checkedEvalEmbed, P01NTMRunLaws.liftConfig, checkedEvalRunLoopMachine] using hLift
+ 
+       have hAll :=
+         mem_runBranches_trans checkedVerifierMachine
+--- a/MCore/Real/P01FullVerifierPhysicalShuttles.lean
++++ b/MCore/Real/P01FullVerifierPhysicalShuttles.lean
+@@ -80,8 +80,8 @@
+       simp only [List.cons_append, List.length_cons]
+       change (x :: (xs ++ none :: witness.map some)).getD
+         (Nat.succ xs.length + 1 + i) none = some witness[i]
+-      simpa [List.getD_cons_succ, Nat.succ_eq_add_one, Nat.add_assoc,
+-        Nat.add_left_comm, Nat.add_comm] using ih
++      rw [show Nat.succ xs.length + 1 + i = (xs.length + 1 + i) + 1 by omega, List.getD_cons_succ]
++      exact ih
+ 
+ /-- A valid witness index is physically present before the left shuttle can
+ run off the represented witness region. -/
+--- a/MCore/Real/P01IntegratedAssembly.lean
++++ b/MCore/Real/P01IntegratedAssembly.lean
+@@ -104,11 +104,19 @@
+     finToSum a b (sumToFin a b s) = s := by
+   cases s with
+   | inl i =>
+-      simp [finToSum, sumToFin, i.isLt]
++      have h : (sumToFin a b (Sum.inl i)).val < a + 1 := i.isLt
++      unfold finToSum
++      rw [dif_pos h]
++      rfl
+   | inr j =>
+-      have h : ¬ (a + 1 + j.val < a + 1) := by omega
+-      simp only [finToSum, sumToFin, h, dite_false]
+-      congr
++      have h : ¬ ((sumToFin a b (Sum.inr j)).val < a + 1) := by
++        change ¬ (a + 1 + j.val < a + 1)
++        omega
++      unfold finToSum
++      rw [dif_neg h]
++      apply congrArg Sum.inr
++      apply Fin.ext
++      change a + 1 + j.val - (a + 1) = j.val
+       omega
+ 
+ /-! ## Polynomial bounds are closed under `tA + 1 + tB` -/
+--- a/MCore/Real/P01NeedExprCompositeRun.lean
++++ b/MCore/Real/P01NeedExprCompositeRun.lean
+@@ -414,7 +414,7 @@
+   have hSeekExact :
+       cursorSeekMachine.run nSeek cSeek0 = cSeekH := by
+     dsimp [nSeek, cSeek0, cSeekH, t0, tRead]
+-    simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
++    simpa [show cursorSeekMachine.initial = CursorSeekState.start by rfl, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
+       cursorSeek_run witness consumed
+         (false :: false :: true :: rest) frameStack padding
+ 
+@@ -577,7 +577,7 @@
+   have hSeekExact :
+       cursorSeekMachine.run nSeek cSeek0 = cSeekH := by
+     dsimp [nSeek, cSeek0, cSeekH, t0, tRead]
+-    simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
++    simpa [show cursorSeekMachine.initial = CursorSeekState.start by rfl, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
+       cursorSeek_run witness consumed
+         (false :: true :: false :: rest) frameStack padding
+ 
+@@ -771,7 +771,7 @@
+   have hSeekExact :
+       cursorSeekMachine.run nSeek cSeek0 = cSeekH := by
+     dsimp [nSeek, cSeek0, cSeekH, t0, tRead]
+-    simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
++    simpa [show cursorSeekMachine.initial = CursorSeekState.start by rfl, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
+       cursorSeek_run witness consumed
+         (b0 :: b1 :: b2 :: rest) frameStack padding
+ 
+--- a/MCore/Real/P01RawMalformedUnary.lean
++++ b/MCore/Real/P01RawMalformedUnary.lean
+@@ -101,7 +101,7 @@
+       subst q
+       rw [hres] at hmem
+       refine ⟨m, hm, tape, ?_⟩
+-      simpa [lookConfig] using hmem
++      simpa [lookConfig, c0] using hmem
+ 
+ /-- The malformed composite target is active but has no successors. This is a
+ fail-closed dead state rather than a labelled accepting/rejecting terminal. -/
+@@ -267,7 +267,7 @@
+                      (false :: false :: false :: List.replicate k true)
+                      frameStack padding }] := by
+         simpa [postTagState, childMode, decodeTagBits,
+-          cLook0, inputCheckedConfig, lookConfig] using h0
++          cLook0, inputCheckedConfig, inputCheckedEmbed, lookConfig] using h0
+ 
+       have hAll :=
+         mem_runBranches_trans checkedEvalRunLoopMachine
+--- a/MCore/Real/P01RawRecursiveSteps.lean
++++ b/MCore/Real/P01RawRecursiveSteps.lean
+@@ -122,14 +122,14 @@
+         (false :: true :: true :: rest) frames consumed padding
+       exact disallowed_tag_reaches_sink
+         n mode witness rest frames consumed padding
+-        false true true (by simpa using hallowed) hLayout
++        false true true (by simpa [decodeTagBits] using hallowed) hLayout
+   | true =>
+       obtain ⟨m0, hm0, h0⟩ :=
+         pushTag_checked_reaches_need_within_envelope
+           n mode witness rest (encodeEvalFrames frames)
+           consumed padding false true true .neg .neg rfl
+-          (by simpa using hallowed)
+-          (not_allowed_post mode (by simpa using hallowed))
++          (by simpa [decodeTagBits] using hallowed)
++          (not_allowed_post mode (by simpa [decodeTagBits] using hallowed))
+           hLayout.source_le hLayout.frames_le
+       let start : EvalConfig :=
+         { state := .need mode needExprCompositeMachine.initial,
+@@ -417,7 +417,7 @@
+               padLeft }
+       have h0' : cNeedLeft ∈
+           checkedEvalRunLoopMachine.runBranches m0 [start] := by
+-        simpa [start, cNeedLeft, padLeft, leftConsumed,
++        simpa [start, cNeedLeft, padLeft, leftConsumed, childMode,
+           encodeEvalFrames, List.append_assoc] using h0
+       have hLayoutLeft :
+           CheckedLayoutBound n leftConsumed
+@@ -630,7 +630,7 @@
+           padLeft }
+   have h0' : cNeedLeft ∈
+       checkedEvalRunLoopMachine.runBranches m0 [start] := by
+-    simpa [start, cNeedLeft, padLeft, leftConsumed,
++    simpa [start, cNeedLeft, padLeft, leftConsumed, childMode,
+       encodeEvalFrames, List.append_assoc, childMode] using h0
+   have hLayoutLeft :
+       CheckedLayoutBound n leftConsumed
+--- a/MCore/Real/P01RawResidualReject.lean
++++ b/MCore/Real/P01RawResidualReject.lean
+@@ -181,7 +181,7 @@
+                evalCursorStackEndTape witness (encodeCircuit phi).length
+                  (b :: bs) [] padding0 } : EvalConfig)
+           cReject
+-          (by simpa using h0)
++          (by simpa [checkedEvalRunLoopMachine] using h0)
+           (by simpa [cReject] using h1)
+       refine ⟨m0 + m1, by omega, cReject, hAll, rfl⟩
+ 
+--- a/MCore/Real/P01RawTotalizationProducer.lean
++++ b/MCore/Real/P01RawTotalizationProducer.lean
+@@ -277,7 +277,7 @@
+           exact prepared_nonempty_sink_fail_closed_raw
+             witness b bs m target
+             (by simpa [source] using hm)
+-            (by simpa [source, encodeEvalFrames] using hreach)
++            (by simpa [checkedEvalRunLoopMachine, source, encodeEvalFrames] using hreach)
+             hs
+       | some p =>
+           rcases p with ⟨phi, tail⟩
+@@ -341,7 +341,7 @@
+                   exact prepared_nonempty_sink_fail_closed_raw
+                     witness b bs m cfg
+                     (by simpa [source] using hbudget)
+-                    (by simpa [source, hsrc, encodeEvalFrames] using hreach)
++                    (by simpa [checkedEvalRunLoopMachine, source, hsrc, encodeEvalFrames] using hreach)
+                     (.reject hstate)
+               | true =>
+                   obtain ⟨m, hm, cfg, hreach, hstate⟩ :=
+@@ -372,7 +372,7 @@
+                   exact prepared_nonempty_sink_fail_closed_raw
+                     witness b bs m cfg
+                     (by simpa [source] using hbudget)
+-                    (by simpa [source, hsrc, encodeEvalFrames] using hreach)
++                    (by simpa [checkedEvalRunLoopMachine, source, hsrc, encodeEvalFrames] using hreach)
+                     (.reject hstate)
+ 
+ /-- Concrete inhabitant of the exact remaining P01 raw-totalization structure. -/
+--- a/MCore/Real/P01RawVerifierLift.lean
++++ b/MCore/Real/P01RawVerifierLift.lean
+@@ -93,7 +93,7 @@
+     have hs :=
+       hsim.successors target hactive
+     rw [hdead] at hs
+-    simpa [lifted] using hs
++    simpa [lifted, liftConfig] using hs
+   exact ⟨hactV, hsucc⟩
+ 
+ /-- Prepared nonempty sources whose evaluator path reaches a dead state are
+--- a/MCore/Real/P01WitnessIndexedReadGap.lean
++++ b/MCore/Real/P01WitnessIndexedReadGap.lean
+@@ -201,6 +201,7 @@
+ 
+   have h01 : preservingReadMachine.run 1 C0 = C1 := by
+     dsimp [C0, C1, preservingReadGapTape, gapReadBitsTape]
++    simp only [List.map_cons]
+     rw [replicate_none_cons gap (some b :: witnessTail.map some)]
+     simp [preservingReadMachine, encodeNat, TM.run, TM.step,
+       Tape.write, Tape.move, List.append_assoc]
+@@ -265,6 +266,7 @@
+ 
+   have h01 : preservingReadMachine.run 1 C0 = C1 := by
+     dsimp [C0, C1, gapReadBitsTape, src]
++    simp only [List.map_cons]
+     rw [replicate_none_cons gap (some b :: witnessTail.map some)]
+     simp [preservingReadMachine, TM.run, TM.step,
+       Tape.write, Tape.move, List.append_assoc]
+@@ -430,18 +432,21 @@
+ 
+   have h23 : preservingReadMachine.run 1 C2 = C3 := by
+     dsimp [C2, C3]
+-    simpa [TM.run] using
++    simpa only [TM.run, show preservingReadMachine.halting .seekMoved = false by rfl, Bool.false_eq_true, if_false] using
+       seekMoved_step_bit first b movedTail witnessSuffix
+         (List.replicate (k + 1) none ++ (none :: src))
+ 
+   have h34 : preservingReadMachine.run (m + 1) C3 = C4 := by
+-    dsimp [C3, C4, stream, moved, after, src, m, k]
+-    simpa [List.reverse_cons, List.map_append,
+-      List.replicate_succ, List.append_assoc] using
+-      scanMoved_over_bits movedTail b witnessSuffix
+-        (some first ::
+-          (List.replicate (gap + movedTail.length + 1) none ++
+-            (none :: (some next :: sourceTail.map some))))
++    have h := scanMoved_over_bits movedTail b witnessSuffix
++      (some first :: (List.replicate (k + 1) none ++ (none :: src)))
++    have he : movedTail.reverse.map some ++
++        (some first :: (List.replicate (k + 1) none ++ (none :: src))) = stream := by
++      dsimp only [stream, moved, after]
++      rw [List.reverse_cons, List.map_append]
++      simp only [List.map_cons, List.map_nil, List.append_assoc, List.cons_append,
++        List.nil_append, List.replicate_succ]
++    rw [he] at h
++    exact h
+ 
+   have h45 : preservingReadMachine.run 2 C4 = C5 := by
+     dsimp [C4, C5, stream]
+@@ -613,7 +618,7 @@
+ 
+   have h23 : preservingReadMachine.run 1 C2 = C3 := by
+     dsimp [C2, C3]
+-    simpa [TM.run] using
++    simpa only [TM.run, show preservingReadMachine.halting .finalSeekMoved = false by rfl, Bool.false_eq_true, if_false] using
+       finalSeekMoved_step_bit first selected movedTail witnessSuffix
+         (List.replicate (k + 1) none ++ (none :: src))
+ 
+@@ -681,7 +686,7 @@
+   rw [show preservingMovedGapFinalizeFuel gap (first :: movedTail) =
+       preservingMovedGapFinalizeFuel gap moved by rfl]
+   rw [hFuel]
+-  simpa [C0, C7, moved, restoredWitness, src, m, k,
++  simpa [C0, C7, moved, restoredWitness, src, m, k, witnessSuffix, Nat.add_assoc,
+     List.map_append, List.append_assoc] using h07
+ 
+ /-- Unary-index form of one gap-aware successor cycle. -/
+--- a/MCore/Real/P01WitnessIndexedReadGapRaw.lean
++++ b/MCore/Real/P01WitnessIndexedReadGapRaw.lean
+@@ -116,6 +116,7 @@
+ 
+   have h01 : preservingReadMachine.run 1 C0 = C1 := by
+     dsimp [C0, C1, preservingReadGapRawTape, gapReadRawTape]
++    simp only [List.map_cons]
+     rw [replicate_none_cons gap (some b :: witnessTail.map some)]
+     simp [preservingReadMachine, encodeNat, TM.run, TM.step,
+       Tape.write, Tape.move, List.append_assoc]
+@@ -184,6 +185,7 @@
+ 
+   have h01 : preservingReadMachine.run 1 C0 = C1 := by
+     dsimp [C0, C1, gapReadRawTape, src]
++    simp only [List.map_cons]
+     rw [replicate_none_cons gap (some b :: witnessTail.map some)]
+     simp [preservingReadMachine, TM.run, TM.step,
+       Tape.write, Tape.move, List.append_assoc]
+@@ -358,18 +360,21 @@
+ 
+   have h23 : preservingReadMachine.run 1 C2 = C3 := by
+     dsimp [C2, C3]
+-    simpa [TM.run] using
++    simpa only [TM.run, show preservingReadMachine.halting .seekMoved = false by rfl, Bool.false_eq_true, if_false] using
+       seekMoved_step_bit first b movedTail witnessSuffix
+         (List.replicate (k + 1) none ++ (none :: src))
+ 
+   have h34 : preservingReadMachine.run (m + 1) C3 = C4 := by
+-    dsimp [C3, C4, stream, moved, after, src, m, k]
+-    simpa [List.reverse_cons, List.map_append,
+-      List.replicate_succ, List.append_assoc] using
+-      scanMoved_over_bits movedTail b witnessSuffix
+-        (some first ::
+-          (List.replicate (gap + movedTail.length + 1) none ++
+-            (none :: (some next :: rawTail))))
++    have h := scanMoved_over_bits movedTail b witnessSuffix
++      (some first :: (List.replicate (k + 1) none ++ (none :: src)))
++    have he : movedTail.reverse.map some ++
++        (some first :: (List.replicate (k + 1) none ++ (none :: src))) = stream := by
++      dsimp only [stream, moved, after]
++      rw [List.reverse_cons, List.map_append]
++      simp only [List.map_cons, List.map_nil, List.append_assoc, List.cons_append,
++        List.nil_append, List.replicate_succ]
++    rw [he] at h
++    exact h
+ 
+   have h45 : preservingReadMachine.run 2 C4 = C5 := by
+     dsimp [C4, C5, stream]
+@@ -538,7 +543,7 @@
+ 
+   have h23 : preservingReadMachine.run 1 C2 = C3 := by
+     dsimp [C2, C3]
+-    simpa [TM.run] using
++    simpa only [TM.run, show preservingReadMachine.halting .finalSeekMoved = false by rfl, Bool.false_eq_true, if_false] using
+       finalSeekMoved_step_bit first selected movedTail witnessSuffix
+         (List.replicate (k + 1) none ++ (none :: rawTail))
+ 
+@@ -606,7 +611,7 @@
+   rw [show preservingMovedGapFinalizeFuel gap (first :: movedTail) =
+       preservingMovedGapFinalizeFuel gap moved by rfl]
+   rw [hFuel]
+-  simpa [C0, C7, moved, restoredWitness, m, k,
++  simpa [C0, C7, moved, restoredWitness, m, k, witnessSuffix, Nat.add_assoc,
+     List.map_append, List.append_assoc] using h07
+ 
+ /-- Unary-index version of the raw-suffix successor cycle. -/
+--- a/MCore/Real/P01WitnessIndexedReadPreserving.lean
++++ b/MCore/Real/P01WitnessIndexedReadPreserving.lean
+@@ -609,18 +609,22 @@
+ 
+   have h23 : preservingReadMachine.run 1 C2 = C3 := by
+     dsimp [C2, C3]
+-    simpa [TM.run] using
++    simpa [TM.run, preservingReadMachine] using
+       seekMoved_step_bit first b movedTail witnessSuffix
+         (List.replicate (m + 1) none ++ (none :: src))
+ 
+   have h34 : preservingReadMachine.run (m + 1) C3 = C4 := by
+-    dsimp [C3, C4, stream, moved, after, src, m]
+-    simpa [List.reverse_cons, List.map_append,
+-      List.replicate_succ, List.append_assoc] using
+-      scanMoved_over_bits movedTail b witnessSuffix
+-        (some first ::
+-          (List.replicate (movedTail.length + 1) none ++
+-            (none :: (some next :: sourceTail.map some))))
++    have h := scanMoved_over_bits movedTail b witnessSuffix
++        (some first :: (List.replicate (m + 1) none ++ (none :: src)))
++    have he : movedTail.reverse.map some ++
++        (some first :: (List.replicate (m + 1) none ++ (none :: src))) =
++        stream := by
++      dsimp only [stream, moved, after]
++      rw [List.reverse_cons, List.map_append]
++      simp only [List.map_cons, List.map_nil, List.append_assoc, List.cons_append,
++        List.nil_append, List.replicate_succ]
++    rw [he] at h
++    exact h
+ 
+   have h45 : preservingReadMachine.run 2 C4 = C5 := by
+     dsimp [C4, C5, stream]
+@@ -936,7 +940,7 @@
+ 
+   have h23 : preservingReadMachine.run 1 C2 = C3 := by
+     dsimp [C2, C3]
+-    simpa [TM.run] using
++    simpa [TM.run, preservingReadMachine] using
+       finalSeekMoved_step_bit first selected movedTail witnessSuffix
+         (List.replicate (m + 1) none ++ (none :: src))
+ 
+--- a/MCore/Real/P02KleeneUniversalBridge.lean
++++ b/MCore/Real/P02KleeneUniversalBridge.lean
+@@ -81,8 +81,9 @@
+   have hflip :
+       CanonicalSAT (counterexample B) ↔
+         ¬ DeclaredAccepts M (counterexample B) := by
+-    apply B.realizer.flips_of_fixed
+-    exact fixedCode_spec B
++    unfold counterexample
++    have h := B.realizer.flips_of_fixed (fixedCode B)
++    exact ⟨fun hs => h.mp (fun _ => hs), fun hn => (h.mpr hn) (fixedCode_spec B)⟩
+   intro hCorrect
+   rcases hCorrect with ⟨_, hSem⟩
+   by_cases hAcc : DeclaredAccepts M (counterexample B)
+--- a/MCore/Real/PNPNTMPathFrontier.lean
++++ b/MCore/Real/PNPNTMPathFrontier.lean
+@@ -88,7 +88,7 @@
+     (h : NTMHalted M c) :
+     M.machine.runBranches fuel [c] = [c] := by
+   have hhalt :
+-      M.machine.accepting c.state || M.machine.rejecting c.state = true := by
++      (M.machine.accepting c.state || M.machine.rejecting c.state) = true := by
+     rcases h with ha | hr
+     · simp [ha]
+     · simp [hr]
+@@ -96,7 +96,7 @@
+   | zero =>
+       rfl
+   | succ fuel ih =>
+-      simp [NTM.runBranches, hhalt, ih]
++      rcases h with ha | hr <;> simp [NTM.runBranches, *, ih]
+ 
+ theorem mem_runBranches_flatMap
+     {State Symbol : Type}
+@@ -109,7 +109,11 @@
+       ∃ x ∈ xs, z ∈ M.runBranches fuel (f x) := by
+   induction xs with
+   | nil =>
+-      simp [NTM.runBranches]
++      have he : M.runBranches fuel [] = [] := by
++        induction fuel with
++        | zero => rfl
++        | succ f ih => simpa [NTM.runBranches] using ih
++      simp [he]
+   | cons x xs ih =>
+       simp only [List.flatMap_cons]
+       rw [mem_runBranches_append M fuel (f x) (xs.flatMap f) z]
+@@ -157,11 +161,11 @@
+     M.machine.runBranches (fuel + 1) [c] =
+       M.machine.runBranches fuel [c] := by
+   have hhalt :
+-      M.machine.accepting c.state || M.machine.rejecting c.state = true := by
++      (M.machine.accepting c.state || M.machine.rejecting c.state) = true := by
+     rcases h with ha | hr
+     · simp [ha]
+     · simp [hr]
+-  simp [NTM.runBranches, hhalt]
++  rcases h with ha | hr <;> simp [NTM.runBranches, *]
+ 
+ theorem runBranches_singleton_succ_active
+     (M : PolyNTMCandidate)
+@@ -171,15 +175,19 @@
+     M.machine.runBranches (fuel + 1) [c] =
+       M.machine.runBranches fuel (M.machine.successors c) := by
+   have hnot :
+-      M.machine.accepting c.state || M.machine.rejecting c.state = false := by
++      (M.machine.accepting c.state || M.machine.rejecting c.state) = false := by
+     apply Bool.eq_false_iff.mpr
+     intro htrue
+     have hor :
+         M.machine.accepting c.state = true \/
+           M.machine.rejecting c.state = true := by
+-      exact Bool.or_eq_true.mp htrue
++      simpa only [Bool.or_eq_true] using htrue
+     exact h hor
+-  simp [NTM.runBranches, hnot]
++  have ha : M.machine.accepting c.state = false := by
++    cases hh : M.machine.accepting c.state <;> simp_all
++  have hr : M.machine.rejecting c.state = false := by
++    cases hh : M.machine.rejecting c.state <;> simp_all
++  simp [NTM.runBranches, ha, hr]
+ 
+ def RunBranchesPathEquivalence : Prop :=
+   ∀ (M : PolyNTMCandidate) (fuel : Nat) (c z : NTMConfig M),
+@@ -201,8 +209,7 @@
+     | nil => rfl
+     | cons x xs ih =>
+         simp [ih]
+-  rw [← hflat]
+-  exact mem_runBranches_flatMap M fuel xs (fun x => [x]) z
++  simpa only [hflat] using mem_runBranches_flatMap M fuel xs (fun x => [x]) z
+ 
+ theorem runBranches_iff_runPath
+     (M : PolyNTMCandidate)
+@@ -321,7 +328,8 @@
+           refine Fin.cases ?_ (fun j => ?_) i
+           · left
+             refine ⟨hhalt, ?_⟩
+-            simp [path', prependFinPath, hpath.1]
++            change path (0 : Fin (fuel+1)) = c
++            exact hpath.1
+           · simpa [path', prependFinPath] using hpath.2 j
+       · simpa [path', prependFinPath] using hlast
+   | @active fuel c c1 z hactive hstep tail ih =>
+@@ -335,7 +343,9 @@
+           refine Fin.cases ?_ (fun j => ?_) i
+           · right
+             refine ⟨hactive, ?_⟩
+-            simpa [path', prependFinPath, hpath.1] using hstep
++            change path (0 : Fin (fuel+1)) ∈ M.machine.successors c
++            rw [hpath.1]
++            exact hstep
+           · simpa [path', prependFinPath] using hpath.2 j
+       · simpa [path', prependFinPath] using hlast
+ 
+@@ -367,7 +377,7 @@
+     (path : Fin (t + 1) -> NTMConfig M)
+     (h : NTMTableauPath M t c path) :
+     NTMRunPath M t c (path (Fin.last t)) := by
+-  induction t generalizing c path with
++  induction t generalizing c with
+   | zero =>
+       have h0 : path 0 = c := h.1
+       simpa [h0] using NTMRunPath.zero c
+@@ -388,7 +398,7 @@
+         simpa [c1, h.1] using hs
+       rcases hfirst with hhalt | hactive
+       · rcases hhalt with ⟨hcHalt, hc1⟩
+-        subst c1
++        rw [hc1] at hrun
+         have hout :
+             NTMRunPath M (fuel + 1) c
+               (tail (Fin.last fuel)) :=

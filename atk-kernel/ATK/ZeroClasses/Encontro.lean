@@ -1,4 +1,5 @@
 import ATK.ZeroClasses.Escalas
+import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 
 /-!
 # ATK-ZERO-CLASSES — o encontro: matrizes, composições, colisões e certificados

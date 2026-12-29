@@ -1,5 +1,5 @@
 import ATK.ZeroClasses.QuartoGeral
-import ATK.DeltaCertificado
+import ATK.DeltaCertificadoPrimitivas
 
 /-!
 # Avaliação certificada de `ζ(σ + it)` para `σ` racional qualquer (rodada 29)

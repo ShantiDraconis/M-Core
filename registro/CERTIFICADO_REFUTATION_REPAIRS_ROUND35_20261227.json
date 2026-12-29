@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-27",
+  "lean": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "parent": "de88f84fc8ce249d651cf420dfe8a949292dde95",
+  "status": "KERNEL_OK_LOCAL_DELTA",
+  "modules": {
+    "HarappanStateRepair": {
+      "source": "root/ATK/HarappanStateRepair.lean",
+      "source_sha256": "c860e8cb81890f7572bd603f91a87883a91c913beb81bae90b81d60024a8b352",
+      "olean_sha256": "e67ff7fcdd6dddeb8d5336fb1f0744052a0d5bc6ad313ecaad5623f484ab64b1",
+      "log_sha256": "6866e019d8f96870289ced1848c48989abe38672d6a787f7c66b4b8cdeb36560",
+      "audits": [
+        "ATK.HarappanStateRepair.valid_decl_wellformed",
+        "ATK.HarappanStateRepair.invalid_decl_not_wellformed",
+        "ATK.HarappanStateRepair.exact_context_independence_refuted",
+        "ATK.HarappanStateRepair.wellformed_signature",
+        "ATK.HarappanStateRepair.context_independence_repaired",
+        "ATK.HarappanStateRepair.same_id_repair_complete",
+        "ATK.HarappanStateRepair.position_law_refuted",
+        "ATK.HarappanStateRepair.closure_position_law_refuted",
+        "ATK.HarappanStateRepair.object_position_law_refuted"
+      ]
+    },
+    "BealT59ParityRefinement": {
+      "source": "root/ATK/BealT59ParityRefinement.lean",
+      "source_sha256": "d1845fe9efc153ed90a949ee604d127eacb66e8121947e0748fd22c2949fc52d",
+      "olean_sha256": "efd3e29f3b6496fae6395d0b8970e98e1fb6f229fa1611abf8725cb14db19125",
+      "log_sha256": "84beb5c45178c44f91cd8fd1ceb525a299f10ae6d0964f394dc0cac9ccab84b6",
+      "audits": [
+        "ATK.BealT59ParityRefinement.reduced_even_eq_four",
+        "ATK.BealT59ParityRefinement.exponent_gcd_eq_one",
+        "ATK.BealT59ParityRefinement.fourth_mod16",
+        "ATK.BealT59ParityRefinement.even_pow_mod4",
+        "ATK.BealT59ParityRefinement.no_odd_fourth_pair_even_pow",
+        "ATK.BealT59ParityRefinement.T59_two_four_result_odd"
+      ]
+    }
+  },
+  "new_audits": 15,
+  "historical_originals": {
+    "IndusStateLogic": {
+      "repo": "ShantiDraconis/mvei-formal-public",
+      "commit": "b13d5336cee13a22dcc8b34309df2ad064caf700",
+      "path": "branches/harappan-00-universal/copilot_analyze-text-logic/formal/lean/IndusStateLogic.lean",
+      "blob": "3fa91cefb0580f413e47ed49c80f76e62b9b8718",
+      "scope": "Exact definitions copied verbatim into namespace. Row 2239: exact quantified implication state_context_independent false; antecedent not false. Repaired consumer checks closure component/position, object component and initiator existence. No empirical corpus claim."
+    },
+    "T59": {
+      "blob": "25f5cc9b38295d559aea9d3841386a80a00bb632",
+      "scope": "Existing repaired T59 signature round31, strengthened gcd=1 and exact exclusion of both odd fourth bases with even result. No global Beal or new actual Frey conductor."
+    }
+  },
+  "pnp_recovery": {
+    "historical_commit": "3b2edfd74d48dabc82cdb3165a3cc69fe35576cf",
+    "repo": "ShantiDraconis/atk-p-vs-np-public",
+    "compiled_or_reused": 162,
+    "previous": 90,
+    "newly_compiled": 72,
+    "needed_for_shared_cone_replay": 178,
+    "modified_proof_sources": 27,
+    "patch_sha256": "23d2c40e8141c3197be3ee0bbee68f07d73c6e05479d3933fcd0b383eb8a7df9",
+    "manifest_sha256": "0c7f92127fdfcb363ba4a263b5835a42e9e14b40d12f9035c050f0fbe8bc7fc6",
+    "raw_totalization_original_blob": "3def7199613ba95598749139ea1e6ce3ed4d6d1b",
+    "post_mincut_original_blob": "ba2e196e1a68cfa158192f470eb5e536c0c33432",
+    "raw_totalization_audit_sha256": "17d7aaafb37af21bb11530cee478c5105fdf1db56764aa604e01a19913a4f9cd",
+    "post_mincut_audit_sha256": "a8c88864dbc10e48cfa85cb8b1d5fc7e6002a415fef6197f3d2e86841fbd9195",
+    "scope": "Actual historical P01 raw decoder failure (halts/rejects), P01ConstructionGap_closed and canonical_sat_in_np_closed reproduced at the pin; previously known P01 internal encoding, not proof of P != NP or Mathlib TM2 SAT. Shared read-cone exact consumer still blocked by historical PNPNTMTableauEncoding errors; no closure recorded for row2705."
+  }
+}

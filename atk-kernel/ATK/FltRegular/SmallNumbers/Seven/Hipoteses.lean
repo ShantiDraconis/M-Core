@@ -11,12 +11,14 @@ import ATK.FltRegular.SmallNumbers.OrderOf
 public import ATK.FltRegular.SmallNumbers.Seven.Seven
 
 /-!
-# As hipóteses de `pid2` e `pid5` no único uso concreto (`n = 7`)
+# Hipóteses explícitas de `pid2` e `pid5` para usos ciclotômicos
 
 `IsCyclotomicExtension.Rat.pid2` e `pid5` recebem uma hipótese `h` sobre os primos até a cota
 de Minkowski de `K`. Para `n` genérico essa hipótese não vale (por exemplo, `ℚ(ζ₂₃)` não é
-principal), então ela não pode ser provada como enunciado universal. O único uso concreto da
-cadeia no kernel é `Rat.seven_pid` (`n = 7`, via `pid6`).
+principal), então ela não pode ser provada como enunciado universal. O caso `n = 7`
+usa `Rat.seven_pid` via `pid6`. Outros usos concretos no M-Core incluem
+`n = 11, 13, 17, 19` nos módulos `FermatOnze`, `FermatTreze`,
+`FermatDezessete` e `FermatDezenove`.
 
 Aqui cada passo interno da cadeia vira um lema (`hip5_de_hip6`, `hip4_de_hip5`, `hip3_de_hip4`,
 `hip2_de_hip3`) e, para `n = 7`, as hipóteses exatas de `pid2` e `pid5` saem como termos

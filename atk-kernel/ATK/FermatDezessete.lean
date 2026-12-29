@@ -1,4 +1,5 @@
 import ATK.FltRegular.SmallNumbers.Cyclotomic
+import ATK.FltRegular.SmallNumbers.Seven.Hipoteses
 import ATK.FltRegular.SmallNumbers.OrderOf
 import ATK.FltRegular.FltRegular
 import ATK.FltRegular.NumberTheory.RegularPrimes
@@ -4053,8 +4054,8 @@ theorem ordem_grande {p : ℕ} (hple : p ≤ 13254) (hp : p.Prime) (hL : p ∉ p
 set_option maxHeartbeats 0 in
 variable (K) in
 /-- **`𝓞(ℚ(ζ₁₇))` é principal.** -/
-theorem pid_dezessete : IsPrincipalIdealRing (𝓞 K) := by
-  apply IsCyclotomicExtension.Rat.pid6 17
+theorem hip6_dezessete : ATK.HipotesesPID.Hip6 17 K := by
+  unfold ATK.HipotesesPID.Hip6
   rw [minkowski_dezessete, ciclotomico_dezessete]
   intro p hple hp hpn
   have hple' : p ≤ 13254 := (Finset.mem_Icc.mp hple).2
@@ -4166,6 +4167,27 @@ theorem pid_dezessete : IsPrincipalIdealRing (𝓞 K) := by
     · exact Or.inr certificado_13159
   · left
     exact orderOf_lt_of _ (fun i hi hi1 => ordem_grande hple' hp hL hi hi1)
+
+
+variable (K) in
+/-- Exact original pid5 premise, with concrete cyclotomic index 17. -/
+theorem hip5_dezessete : ATK.HipotesesPID.Hip5 17 K :=
+  ATK.HipotesesPID.hip5_de_hip6 17 K (hip6_dezessete K)
+
+variable (K) in
+/-- Exact original pid2 premise (ledger 1884), specialized at 17. -/
+theorem hip2_dezessete : ATK.HipotesesPID.Hip2 17 K :=
+  ATK.HipotesesPID.hip2_de_hip3 17 K
+    (ATK.HipotesesPID.hip3_de_hip4 17 K
+      (ATK.HipotesesPID.hip4_de_hip5 17 K (hip5_dezessete K)))
+
+variable (K) in
+theorem pid_dezessete : IsPrincipalIdealRing (𝓞 K) :=
+  IsCyclotomicExtension.Rat.pid6 17 (hip6_dezessete K)
+
+#print axioms ATK.FermatDezessete.hip6_dezessete
+#print axioms ATK.FermatDezessete.hip5_dezessete
+#print axioms ATK.FermatDezessete.hip2_dezessete
 
 set_option backward.isDefEq.respectTransparency false in
 /-- **`17` é um primo regular.** -/

@@ -1,0 +1,38 @@
+{
+  "schema": "mcore.ns-safe-entry.v1",
+  "date": "2026-12-26",
+  "status": "KERNEL_OK_PARTIAL_SUBDOMAIN",
+  "base": "a2397d3a8cadcf85083993e9a0977ee2c85fc2be",
+  "source": {
+    "path": "atk-kernel/ATK/NSEnergySafeEntry.lean",
+    "commit": "1aead38816db1ba3cf2ca74c5f6d3825da28fc21",
+    "blob": "7a02f720937e308bffe203ced1dc9155327d542d",
+    "sha256": "3c63620400cd4e251416715d6485213e1b1a68aad0dee23ac16a46910a613635",
+    "olean_sha256": "f34dba17bb03282e2c010bd43da90cc009b5e5c3bde014be215a4490627bf4d8"
+  },
+  "imports": [
+    {
+      "module": "ATK.NSScaledSmallDataO3",
+      "blob": "b883c129c2e4674a91c042d9631a986bddf20274",
+      "olean_sha256": "03953420881947728e0cecb5840fec9809d39dde9f0cb09b8f6796141077b57f"
+    }
+  ],
+  "lean": "4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "audit": {
+    "exit": 0,
+    "log_sha256": "736c43a285d1fdcafbed5d71c271ea235277c0d48d8a317381f2ce0824145c9a",
+    "log": "ns_entry25/ATK/NSEnergySafeEntry.lean:244:20: warning: Variable name `hν` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hν\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n'ATK.NSEnergySafeEntry.energy_derivative_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSEnergySafeEntry.κ_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSEnergySafeEntry.safeTime_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSEnergySafeEntry.entry_before_safeTime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSEnergySafeEntry.barrier_after' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSEnergySafeEntry.entry_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSEnergySafeEntry.O3_of_reaching' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSEnergySafeEntry.global_of_reaching' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSEnergySafeEntry.global_of_all_reach' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSEnergySafeEntry.O3_iff_all_reach_safe' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSEnergySafeEntry.failure_cannot_reach' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSEnergySafeEntry.reach_of_picard' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSEnergySafeEntry.global_of_safeTime_le_picard' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSEnergySafeEntry.reach_of_local_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSEnergySafeEntry.O3_iff_high_data_reach' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSEnergySafeEntry.clayA_of_high_data_reach' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "proof_chain": [
+    "Exact identity Q₀'=-2cQ₁ from integral cancellation.",
+    "For κ=c²/(32π²(I₁+1)), if Q₀Q₁≥κ² everywhere in [0,τ], with τ=Q₀(0)²/(4cκ²), then Q₀²+4cκ²t is antitone and forces Q₀(τ)=0, contradiction. Hence entry before safe time if the solution reaches it.",
+    "Shifted Fourier barrier after the subcritical slice, equality through historical uniqueness, and exact transport into physical model supremum yield one uniform B for every local solution horizon if any solution survives past safeTime.",
+    "B3 gives real global smooth in this class; conversely O3 excludes bounded maximal Fourier time, hence implies existence past safeTime.",
+    "When safeTime≤the explicit Picard T₀, closed Fourier construction and endpoint extension already guarantee strict survival. Zero and scale-small data likewise give safe-time survival."
+  ],
+  "exact_residual": "EnstrophyAPrioriBound modeloNS ↔ HighDataReach (O3_iff_high_data_reach). Nonzero divergence-free Schwartz data not satisfying ScaledSmallData, and T₀<safeTime, need only exhibit one genuine SmoothOn for Tref>safeTime. This finite-time survival is unproved in general.",
+  "ledger_full_discharge": 0,
+  "terminal_witnesses_added": 0,
+  "global_claim": "No unconditional global all-data regularity."
+}

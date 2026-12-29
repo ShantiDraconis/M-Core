@@ -1,0 +1,67 @@
+{
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "modules": [
+    {
+      "module": "ATK.HodgeOfficialCycleLinear",
+      "blob": "656183ec500d847d1ec5d34794d7595e392703ec",
+      "source_sha256": "3b5b41e1d76438d07221432a865c6a41d1efae6e1131ae769ade3bdd4848b1b4",
+      "olean_sha256": "6cc7104a3b6adba778d4ee1a9c6b14eeca6758d5703fe837e3ead59f8592f660",
+      "log_sha256": "57f9a4f700efd2bb780e5ff4ca39d702bdf9065acb426d4bde8708f8a01bed8c",
+      "exit": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "ATK.HodgeOfficialVanishing",
+      "blob": "8ce5e66b4e678051b68d4130c2abf33dd8c647f1",
+      "source_sha256": "87bb2e20f59515355f8722cbc848c0e4f87cb649ed672bd666ef580d57c24884",
+      "olean_sha256": "e68c8342ae484e398576bcfe71919a1d28c283551422b3c79b536acd7bcee6a7",
+      "log_sha256": "e81485da813c2cd3cd744397f8b12548f917b3e843d55d7dd6da041cec2a881f",
+      "exit": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "ATK.HodgeOfficialResidual",
+      "blob": "7e83214852c62ba8d0ae3b66897fffaadd7f8c07",
+      "source_sha256": "e97d6cffd55f637dbf03cd69b1a4407a9ff47a2f449323212b85256fa700af96",
+      "olean_sha256": "20dd8e3dc4e4120d8d5c982f088f2abfb295dfeb7289bdeeae012cdcb92cba66",
+      "log_sha256": "2265e2c115aabc285453af9df3ca24b5d73a5da5d0c6352ab3c1d19ed2cc20b1",
+      "exit": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "audited_declarations": 17,
+  "original_consumers": {
+    "HodgeOficial": "c0afa22caa390f04ae9730dbf61cf5ecd596e7c5",
+    "HodgeAnalitico": "e6b94d93bea5cc479716880a8db0c5ee943bf32c",
+    "L3Base": "09f48bd3d04f0e418ce5e38172918851f56d0b97"
+  },
+  "exact_consumer": "ATK.HodgeOficial.HodgeOficial C: ∀ (V : VariedadeProjetivaLisa) (p : ℕ) (α : H2p (C.an V) p), ATK.L3Base.IsHodgeClass (C.hodge V p) α → ∃ z ∈ CiclosCodim V.X p, C.cl V p z = α",
+  "proved_cases": [
+    "ATK.HodgeOfficialCycleLinear.zero_class_algebraic: actual zero-cycle witness in every degree under existing Coerente C",
+    "ATK.HodgeOfficialCycleLinear.zero_class_model_algebraic: applies actual modelo C.IsAlgebraic",
+    "ATK.HodgeOfficialVanishing.XC_zero_positive_degree: actual singular rational cohomology of homogeneous polynomial zero loci in ℙ⁰(ℂ) vanishes in all positive degrees",
+    "ATK.HodgeOfficialVanishing.positive_codim_algebraic_of_totallyDisconnected: positive-degree official consumer under real topological disconnectedness and Coerente C",
+    "ATK.HodgeOfficialVanishing.positive_codim_algebraic_of_XC_zero: exact model comparison C.an V = XC I remains explicit"
+  ],
+  "additional_material": "Actual ℚ-module structure on locally finite rational cycles via pointwise scalar multiplication; rational linearity of additive cycle map; codimension-specific cycle submodule and rational cycle-class image; finite rational combination of represented classes is represented. No new axioms.",
+  "frontier": "No construction of the genuine global C.an/C.hodge/C.cl, no universal Lefschetz (1,1), no codimension-zero fundamental-class normalization, no vanishing theorem for all smooth projective varieties above dimension, no middle-codimension algebraicity claim. No generic ledger decrement.",
+  "residual_exact": {
+    "HodgeOficial": "ATK.HodgeOfficialResidual.hodgeOficial_iff_nonzero_remaining",
+    "B5": "ATK.HodgeOfficialResidual.knownCases_iff_nonzero_remaining",
+    "O5": "ATK.HodgeOfficialResidual.middleCodimension_iff_nonzero_remaining",
+    "scope": "C remains coherent; nonzero classes only; totally disconnected analytic spaces omitted only at positive degree. Degree zero retained. This equivalence is backed by actual cycle witnesses, not new global hypothesis or terminal proof."
+  }
+}

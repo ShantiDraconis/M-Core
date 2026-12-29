@@ -1,0 +1,186 @@
+{
+  "schema": "terminal-frontier-os-motor-v1",
+  "source": {
+    "commit": "b40cdea8ac7bfff242a8d783ee6bfab7b70e3c08",
+    "module": "ATK.ExactGlobalFrontierOS",
+    "certificate": "registro/CERT_EXACT_GLOBAL_FRONTIER_OS_20261226.json",
+    "compositor": "ATK.ExactGlobalFrontierOS.finalRootOS"
+  },
+  "status": "CONDITIONAL_COMPOSITOR_KERNEL_OK",
+  "fields": [
+    {
+      "id": "rh",
+      "target": "ATK.Termos.RH.produtor",
+      "context": "closed",
+      "research_state": "OPEN_MATH",
+      "dependencies": [],
+      "certified_candidate": null
+    },
+    {
+      "id": "beal",
+      "target": "ATK.Termos.Beal.produtor",
+      "context": "closed",
+      "research_state": "OPEN_MATH",
+      "dependencies": [],
+      "certified_candidate": null
+    },
+    {
+      "id": "ns",
+      "target": "ATK.Termos.NS.produtorO3 ATK.LigacaoNS.modeloNS",
+      "context": "closed",
+      "research_state": "OPEN_MATH",
+      "dependencies": [],
+      "certified_candidate": null
+    },
+    {
+      "id": "pnp",
+      "target": "ATK.Termos.PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+      "context": "closed",
+      "research_state": "OPEN_MATH",
+      "dependencies": [],
+      "certified_candidate": null
+    },
+    {
+      "id": "bsdLow",
+      "target": "ATK.Termos.BSD.ponteB6 ATK.BSDRefinada.modeloCompleto",
+      "context": "closed",
+      "research_state": "PUBLISHED_PROOF_FORMALIZATION_REQUIRED",
+      "dependencies": [],
+      "certified_candidate": null
+    },
+    {
+      "id": "bsdHigh",
+      "target": "ATK.Termos.BSD.produtorO6 ATK.BSDRefinada.modeloCompleto",
+      "context": "closed",
+      "research_state": "OPEN_MATH",
+      "dependencies": [],
+      "certified_candidate": null
+    },
+    {
+      "id": "bsdRefined",
+      "target": "ATK.Termos.BSD.produtorO7 ATK.BSDRefinada.modeloCompleto",
+      "context": "closed",
+      "research_state": "OPEN_MATH",
+      "dependencies": [],
+      "certified_candidate": null
+    },
+    {
+      "id": "hodgeKnown",
+      "target": "ATK.Termos.Hodge.ponteB5 (ATK.HodgeOficial.modelo C)",
+      "context": "C : ATK.HodgeOficial.ConstrucoesHodge (genuine geometry; no arbitrary choice)",
+      "research_state": "PUBLISHED_PROOF_AND_FIDELITY_REQUIRED",
+      "dependencies": [],
+      "certified_candidate": null
+    },
+    {
+      "id": "hodgeMiddle",
+      "target": "ATK.Termos.Hodge.produtorO5 (ATK.HodgeOficial.modelo C)",
+      "context": "C : ATK.HodgeOficial.ConstrucoesHodge (genuine geometry; no arbitrary choice)",
+      "research_state": "OPEN_MATH_AND_FIDELITY_REQUIRED",
+      "dependencies": [],
+      "certified_candidate": null
+    },
+    {
+      "id": "ymOS",
+      "target": "ATK.YMOS.YM_OS",
+      "context": "closed",
+      "research_state": "OPEN_MATH_AND_FIDELITY_REQUIRED",
+      "dependencies": [],
+      "certified_candidate": null
+    }
+  ],
+  "supplied": [
+    "ATK.NSClassicalConsumers.b3_exact_four_producers",
+    "ATK.ObligationsClosed.B4",
+    "ATK.MordellWeilGeral.mordellWeil"
+  ],
+  "derived": {
+    "modularidade": {
+      "from": "bsdRefined",
+      "proof": "ATK.BSDContinuationBound.modularidade_of_refined"
+    },
+    "ymOS": {
+      "from": "ATK.YMOS.YM_OS_OneHaar",
+      "proof": "ATK.YMOS.ym_os_iff_oneHaar.mpr",
+      "source_commit": "298322e77ac57d6db3b267419c75fd9c5fb443bb",
+      "scope": "OS3 from Wilson limit; unique probability Haar, no theory constructed"
+    },
+    "ns": {
+      "from": "ATK.NSEnergySafeEntry.HighDataReach",
+      "proof": "ATK.NSEnergySafeEntry.O3_iff_high_data_reach.mpr",
+      "source_commit": "1aead38816db1ba3cf2ca74c5f6d3825da28fc21",
+      "scope": "Only nonzero initial data outside scaled smallness and with safeTime>T0: demonstrate actual local existence beyond safeTime."
+    },
+    "beal": {
+      "from": "ATK.BealPowerTwoResidual.ExclusaoResidualPowerTwo",
+      "proof": "fun h => ATK.Termos.Beal.exato.mpr (ATK.BealPowerTwoResidual.beal_iff_residual_power_two.mpr h)",
+      "source_commit": "cf7874ce006d5063053cd02a326479749abfa144"
+    },
+    "hodge": {
+      "from": "ATK.ExactGlobalFrontierOS.HodgeRemainingAfterPoint C",
+      "requires": [
+        "faithful C : ATK.HodgeOficial.ConstrucoesHodge",
+        "ATK.HodgeOficial.Coerente C"
+      ],
+      "consumers": [
+        "hodgeKnown",
+        "hodgeMiddle"
+      ],
+      "proof": "ATK.ExactGlobalFrontierOS.hodgeRemainingAfterPoint_iff; ATK.HodgeOfficialResidual.hodgeOficial_iff_nonzero_remaining",
+      "source_commit": "46e2208183bdf5e97e26d4a014e9c0a92434c09a"
+    },
+    "rh_rational": {
+      "from": "ATK.RHRationalTerminalBridge.q_converges_iff_RH",
+      "proof": "ATK.RHRationalTerminalBridge.bridge",
+      "source_commit": "51ec4e2b58c37b79230ba5ecd5bcb9e60db4571e",
+      "scope": "Historical rational consumer specialization only; its O(1/n) majorant is not required on the primary RH route and remains open."
+    }
+  },
+  "global": {
+    "target": "MCore.Terminal.FINAL_ROOT_SETE_OS C",
+    "dependencies": [
+      "rh",
+      "beal",
+      "ns",
+      "pnp",
+      "bsdLow",
+      "bsdHigh",
+      "bsdRefined",
+      "hodgeKnown",
+      "hodgeMiddle",
+      "ymOS"
+    ],
+    "requires_faithful_hodge_C": true,
+    "terminal_witnesses": 0,
+    "reduced_compositor": "ATK.ExactGlobalFrontierOS.finalRootReducedEight",
+    "reduced_compositor_commit": "1bf2765b992d949fc08854ca04e8a5c82842c565",
+    "residual_field_count": 9,
+    "explicit_coherence_required": true
+  },
+  "rules": {
+    "candidate_is_not_proof": true,
+    "refutation_of_auxiliary_route_is_not_terminal_refutation": true,
+    "replay_each_original_consumer": true,
+    "no_ledger_auto_update": true
+  },
+  "historical_consumer_fills": [
+    {
+      "row": 1966,
+      "term": "ATK.NSClassicalConsumers.unicidade",
+      "commit": "7a64dfa63d7becbece31bfc902fa3718029ff76c",
+      "state": "KERNEL_OK_LOCAL_CONSUMER_EXACT"
+    },
+    {
+      "row": 1967,
+      "term": "ATK.NSClassicalConsumers.continuacao",
+      "commit": "7a64dfa63d7becbece31bfc902fa3718029ff76c",
+      "state": "KERNEL_OK_LOCAL_CONSUMER_EXACT"
+    },
+    {
+      "row": 1968,
+      "term": "ATK.NSClassicalConsumers.desigualdadeEnergia",
+      "commit": "7a64dfa63d7becbece31bfc902fa3718029ff76c",
+      "state": "KERNEL_OK_LOCAL_CONSUMER_EXACT"
+    }
+  ]
+}

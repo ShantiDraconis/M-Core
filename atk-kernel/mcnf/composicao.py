@@ -222,13 +222,23 @@ def chave(n, defs_usadas, ns="", raw=None):
     interno que contém o da declaração. Sem definição local = só nomes de base (Mathlib): chave global."""
     comps = set()
     for tok in QUALIF.findall((raw or n).replace("_root_.", "")):
-        curto = tok.split(".")[-1]
-        if curto not in defs_usadas:
+        partes = tok.split(".")
+        curto = partes[-1]
+        cand = [(q, sha) for q, sha in defs_usadas.get(curto, ()) if q == tok or q.endswith("." + tok)]
+        if curto in defs_usadas and (cand or "." not in tok):
+            comps.add(",".join(f"{q}@{sha[:7]}" for q, sha in resolver(cand or defs_usadas[curto], ns)))
             continue
-        cand = [(q, sha) for q, sha in defs_usadas[curto] if q == tok or q.endswith("." + tok)]
-        if not cand and "." in tok:
-            continue  # nome qualificado que não é de nenhuma definição visível: é de biblioteca (global)
-        comps.add(",".join(f"{q}@{sha[:7]}" for q, sha in resolver(cand or defs_usadas[curto], ns)))
+        # Notação de ponto sobre um termo local com nome maiúsculo: em `ATK.ZetaSimetria.Z.Infinite` o termo é
+        # `ATK.ZetaSimetria.Z` e `Infinite` é `Set.Infinite`. N.norm tira os prefixos maiúsculos como se fossem
+        # namespaces, e o enunciado vira só `Infinite`; sem a definição do prefixo na chave, `Z.Infinite` (zeros
+        # de ζ, provado) casava com `ForaSet.Infinite` (zeros fora da linha) e o compositor derivava ¬RH e False
+        # (ciclo de 29/12/2026 00:52). O prefixo mais longo que é definição visível entra na chave.
+        for i in range(len(partes) - 1, 0, -1):
+            pref = ".".join(partes[:i])
+            cand = [(q, sha) for q, sha in defs_usadas.get(partes[i - 1], ()) if q == pref or q.endswith("." + pref)]
+            if cand:
+                comps.add(",".join(f"{q}@{sha[:7]}" for q, sha in resolver(cand, ns)))
+                break
     if not comps:
         return n
     return n + " ⟦" + ";".join(sorted(comps)) + "⟧"

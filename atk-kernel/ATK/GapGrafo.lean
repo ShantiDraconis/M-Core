@@ -160,6 +160,121 @@ theorem constante_gap_pos (hconn : G.Connected) (hc : 0 < c) :
   have : (0 : ℝ) < Fintype.card V := by exact_mod_cast Fintype.card_pos
   positivity
 
+/-- Exact finite edge-weight cut, including the empty edge set. -/
+noncomputable def exactEdgeCut (G : SimpleGraph V) [DecidableRel G.Adj]
+    (w : V → V → ℝ) : ℝ :=
+  (Finset.insert 1 ((Finset.univ.filter (fun x : V × V => G.Adj x.1 x.2)).image
+    (fun x => w x.1 x.2))).min' (Finset.insert_nonempty _ _)
+
+theorem exactEdgeCut_pos (hw : ∀ u v, G.Adj u v → 0 < w u v) :
+    0 < exactEdgeCut G w := by
+  classical
+  unfold exactEdgeCut
+  apply (Finset.lt_min'_iff _).2
+  intro a ha
+  rcases Finset.mem_insert.mp ha with h | h
+  · subst a
+    norm_num
+  · obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp h
+    exact hw x.1 x.2 (Finset.mem_filter.mp hx).2
+
+theorem exactEdgeCut_le (u v : V) (h : G.Adj u v) :
+    exactEdgeCut G w ≤ w u v := by
+  classical
+  unfold exactEdgeCut
+  apply Finset.min'_le
+  exact Finset.mem_insert_of_mem (Finset.mem_image.mpr
+    ⟨(u,v), Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩, rfl⟩)
+
+/-- Original spectral consumer with the scalar cut supplied internally. -/
+theorem gap_grafo_exact (hconn : G.Connected) (hw0 : ∀ u v, 0 ≤ w u v)
+    (hw : ∀ u v, G.Adj u v → 0 < w u v) (f : V → ℝ) :
+    haveI : Nonempty V := hconn.nonempty
+    exactEdgeCut G w / (Fintype.card V : ℝ) ^ 2 *
+      ∑ v, (f v - media f) ^ 2 ≤ energia w f :=
+  gap_grafo hconn hw0 (exactEdgeCut_pos hw) (fun u v h => exactEdgeCut_le u v h) f
+
+
+/-- Every positive scalar below the explicit cut is admissible. -/
+theorem exactEdgeCut_admissible (hc : 0 < c) (hle : c ≤ exactEdgeCut G w) :
+    0 < c ∧ ∀ u v, G.Adj u v → c ≤ w u v :=
+  ⟨hc, fun u v h => hle.trans (exactEdgeCut_le u v h)⟩
+
+/-- Exact characterization of the capped admissible interval. -/
+theorem exactEdgeCut_iff (hc : c ≤ 1) :
+    c ≤ exactEdgeCut G w ↔ ∀ u v, G.Adj u v → c ≤ w u v := by
+  constructor
+  · intro h u v huv
+    exact h.trans (exactEdgeCut_le u v huv)
+  · intro h
+    classical
+    unfold exactEdgeCut
+    apply (Finset.le_min'_iff _).2
+    intro a ha
+    rcases Finset.mem_insert.mp ha with he | he
+    · simpa [he] using hc
+    · obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp he
+      exact h x.1 x.2 (Finset.mem_filter.mp hx).2
+
+/-- Empty adjacency has no edge-weight restriction; the capped cut is exactly 1. -/
+theorem exactEdgeCut_empty (h : ∀ u v, ¬ G.Adj u v) :
+    exactEdgeCut G w = 1 := by
+  classical
+  have he : (Finset.univ.filter (fun x : V × V => G.Adj x.1 x.2)) = ∅ := by
+    ext x
+    simp [h x.1 x.2]
+  simp [exactEdgeCut, he]
+
+
+/-- Explicit spectral lower bound, not the exact eigenvalue. -/
+noncomputable def exactSpectralBound (G : SimpleGraph V) [DecidableRel G.Adj]
+    (w : V → V → ℝ) : ℝ :=
+  exactEdgeCut G w / (Fintype.card V : ℝ) ^ 2
+
+theorem exactSpectralBound_pos (hconn : G.Connected)
+    (hw : ∀ u v, G.Adj u v → 0 < w u v) :
+    0 < exactSpectralBound G w :=
+  constante_gap_pos hconn (exactEdgeCut_pos hw)
+
+theorem exactEdgeCut_le_one : exactEdgeCut G w ≤ 1 := by
+  classical
+  unfold exactEdgeCut
+  apply Finset.min'_le
+  exact Finset.mem_insert_self _ _
+
+theorem exactSpectralBound_le (hconn : G.Connected) :
+    exactSpectralBound G w ≤ 1 / (Fintype.card V : ℝ) ^ 2 := by
+  unfold exactSpectralBound
+  exact div_le_div_of_nonneg_right exactEdgeCut_le_one (sq_nonneg _)
+
+theorem exactSpectralBound_energy (hconn : G.Connected)
+    (hw0 : ∀ u v, 0 ≤ w u v)
+    (hw : ∀ u v, G.Adj u v → 0 < w u v) (f : V → ℝ) :
+    haveI : Nonempty V := hconn.nonempty
+    exactSpectralBound G w * ∑ v, (f v - media f) ^ 2 ≤ energia w f :=
+  gap_grafo_exact hconn hw0 hw f
+
+
+/-- The normalized finite graph bound vanishes along increasing cardinalities,
+even when the edge cut varies. -/
+theorem normalizedBound_limit (a : ℕ → ℝ)
+    (ha : ∀ n, 0 ≤ a n) (hb : ∀ n, a n ≤ 1) :
+    Filter.Tendsto (fun n : ℕ => a n / ((n : ℝ) + 1)^2)
+      Filter.atTop (nhds 0) := by
+  have h : Filter.Tendsto (fun n : ℕ => (n : ℝ) + 1)
+      Filter.atTop Filter.atTop :=
+    Filter.Tendsto.atTop_add tendsto_natCast_atTop_atTop (by
+      exact tendsto_const_nhds)
+  have hi : Filter.Tendsto (fun n : ℕ => ((n : ℝ) + 1)⁻¹)
+      Filter.atTop (nhds 0) := tendsto_inv_atTop_zero.comp h
+  have hs : Filter.Tendsto (fun n : ℕ => (1 : ℝ) / ((n : ℝ) + 1)^2)
+      Filter.atTop (nhds 0) := by
+    simpa [one_div, inv_pow] using hi.pow 2
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hs
+    (fun n => div_nonneg (ha n) (sq_nonneg _))
+    (fun n => div_le_div_of_nonneg_right (hb n) (sq_nonneg _))
+
+
 end Pesos
 
 end ATK.GapGrafo
@@ -171,3 +286,14 @@ end ATK.GapGrafo
 #print axioms ATK.GapGrafo.poincare_grafo
 #print axioms ATK.GapGrafo.gap_grafo
 #print axioms ATK.GapGrafo.constante_gap_pos
+
+#print axioms ATK.GapGrafo.gap_grafo_exact
+
+#print axioms ATK.GapGrafo.exactEdgeCut_iff
+#print axioms ATK.GapGrafo.exactEdgeCut_empty
+
+#print axioms ATK.GapGrafo.exactSpectralBound_pos
+#print axioms ATK.GapGrafo.exactSpectralBound_le
+#print axioms ATK.GapGrafo.exactSpectralBound_energy
+
+#print axioms ATK.GapGrafo.normalizedBound_limit

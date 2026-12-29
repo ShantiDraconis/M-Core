@@ -1,0 +1,19 @@
+ATK.BaseWilsonMedida.esperanca_invariante.{u_1} {d L : ℕ} [NeZero L] {G : Type u_1} [Group G] [MeasurableSpace G]
+  [MeasurableMul G] (μ : MeasureTheory.Measure G) [MeasureTheory.SigmaFinite μ] [μ.IsMulLeftInvariant]
+  [μ.IsMulRightInvariant] {w : ATK.BaseWilsonMedida.ElosP d L G → ENNReal} (hw : Measurable w)
+  (hinv : ATK.BaseWilsonMedida.PesoInvariante w) {O : ATK.BaseWilsonMedida.ElosP d L G → ENNReal} (hO : Measurable O)
+  (g : ATK.BaseRedeCalibre.Calibre d L G) :
+  (∫⁻ (V : ATK.BaseRedeCalibre.Sitio d L × Fin d → G),
+      O (ATK.BaseWilsonMedida.acaoP g V) * w V ∂MeasureTheory.Measure.pi fun x => μ) =
+    ∫⁻ (V : ATK.BaseRedeCalibre.Sitio d L × Fin d → G), O V * w V ∂MeasureTheory.Measure.pi fun x => μ
+'ATK.BaseWilsonMedida.esperanca_invariante' depends on axioms: [propext, Classical.choice, Quot.sound]
+ATK.BaseWilsonMedida.wilson_esperanca_invariante.{u_1} {d L : ℕ} [NeZero L] {G : Type u_1} [Group G] [MeasurableSpace G]
+  [MeasurableMul G] (μ : MeasureTheory.Measure G) [MeasureTheory.SigmaFinite μ] [μ.IsMulLeftInvariant]
+  [μ.IsMulRightInvariant] {χ : G → ℝ} (hχ : ATK.BaseRedeCalibre.Classe χ) (β : ℝ)
+  (hw : Measurable (ATK.BaseWilsonMedida.pesoWilson χ β)) {O : ATK.BaseWilsonMedida.ElosP d L G → ENNReal}
+  (hO : Measurable O) (g : ATK.BaseRedeCalibre.Calibre d L G) :
+  (∫⁻ (V : ATK.BaseRedeCalibre.Sitio d L × Fin d → G),
+      O (ATK.BaseWilsonMedida.acaoP g V) * ATK.BaseWilsonMedida.pesoWilson χ β V ∂MeasureTheory.Measure.pi fun x => μ) =
+    ∫⁻ (V : ATK.BaseRedeCalibre.Sitio d L × Fin d → G),
+      O V * ATK.BaseWilsonMedida.pesoWilson χ β V ∂MeasureTheory.Measure.pi fun x => μ
+'ATK.BaseWilsonMedida.wilson_esperanca_invariante' depends on axioms: [propext, Classical.choice, Quot.sound]

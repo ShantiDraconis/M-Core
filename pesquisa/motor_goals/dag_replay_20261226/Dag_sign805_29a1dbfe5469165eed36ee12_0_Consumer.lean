@@ -1,0 +1,4 @@
+import Dag_sign805_29a1dbfe5469165eed36ee12_0
+namespace Dag_sign805_29a1dbfe5469165eed36ee12_0_Consumer
+theorem discharged : (ATK.AtaqueRH.zerosReta.Nonempty) := ATK.AtaqueRH.zero_de_sinalNegativo Dag_sign805_29a1dbfe5469165eed36ee12_0.witness
+end Dag_sign805_29a1dbfe5469165eed36ee12_0_Consumer

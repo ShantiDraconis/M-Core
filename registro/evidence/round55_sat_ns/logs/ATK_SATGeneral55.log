@@ -1,0 +1,11 @@
+/workspace/scratch/f3a09ee7efe5/round55/ATK/SATGeneral55.lean:100:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'ATK.Fracoes.SATGeneral55.card_padrao_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.Fracoes.SATGeneral55.card_satisfaz_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.Fracoes.SATGeneral55.media_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.Fracoes.SATGeneral55.existe_general' depends on axioms: [propext, Classical.choice, Quot.sound]

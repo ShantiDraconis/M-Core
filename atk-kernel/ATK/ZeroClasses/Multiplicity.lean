@@ -1,4 +1,6 @@
 import ATK.ZeroClasses.Basic
+import Mathlib.Analysis.Analytic.Order
+import Mathlib.Analysis.Calculus.Deriv.Basic
 
 /-!
 # ATK-ZERO-CLASSES — multiplicidade, isolamento e acumulação

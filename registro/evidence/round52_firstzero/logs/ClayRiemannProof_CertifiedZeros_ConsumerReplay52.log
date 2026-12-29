@@ -1,0 +1,40 @@
+/workspace/scratch/f3a09ee7efe5/round52/rh/ClayRiemannProof/CertifiedZeros/ConsumerReplay52.lean:6:0: warning: Definition `replay_B_nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+/workspace/scratch/f3a09ee7efe5/round52/rh/ClayRiemannProof/CertifiedZeros/ConsumerReplay52.lean:7:0: warning: Definition `replay_dq` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+/workspace/scratch/f3a09ee7efe5/round52/rh/ClayRiemannProof/CertifiedZeros/ConsumerReplay52.lean:8:0: warning: Definition `replay_lip` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+/workspace/scratch/f3a09ee7efe5/round52/rh/ClayRiemannProof/CertifiedZeros/ConsumerReplay52.lean:9:0: warning: Definition `replay_maps` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+/workspace/scratch/f3a09ee7efe5/round52/rh/ClayRiemannProof/CertifiedZeros/ConsumerReplay52.lean:10:0: warning: Definition `replay_terminal` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'ClayRiemannProof.CertifiedZeros.ConsumerReplay52.replay_B_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClayRiemannProof.CertifiedZeros.ConsumerReplay52.replay_dq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClayRiemannProof.CertifiedZeros.ConsumerReplay52.replay_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClayRiemannProof.CertifiedZeros.ConsumerReplay52.replay_maps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClayRiemannProof.CertifiedZeros.ConsumerReplay52.replay_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ClayRiemannProof.CertifiedZeros.ConsumerReplay52.replay_dq :
+  ‖riemannZeta FirstZero.z1 - riemannZeta FirstZero.z0 -
+        (FirstZero.z1 - FirstZero.z0) * deriv riemannZeta FirstZero.z0‖ ≤
+    ↑(191 / 25) / (49749 / 250000) / (49749 / 250000) * ↑FirstZero.dl * ‖FirstZero.z1 - FirstZero.z0‖
+ClayRiemannProof.CertifiedZeros.ConsumerReplay52.replay_lip :
+  LipschitzOnWith (1 / 2) FirstZero.g (Metric.closedBall FirstZero.z0 (251 / 125000))
+ClayRiemannProof.CertifiedZeros.ConsumerReplay52.replay_maps :
+  Set.MapsTo FirstZero.g (Metric.closedBall FirstZero.z0 (251 / 125000)) (Metric.closedBall FirstZero.z0 (251 / 125000))
+ClayRiemannProof.CertifiedZeros.ConsumerReplay52.replay_terminal :
+  ∃ ρ ∈ Zeta.Symmetry.Z,
+    ρ.re = 1 / 2 ∧
+      ρ ∈ Metric.closedBall FirstZero.z0 (251 / 125000) ∧
+        (∀ w ∈ Metric.closedBall FirstZero.z0 (251 / 125000), riemannZeta w = 0 → w = ρ) ∧
+          ∀ w ∈ Metric.closedBall FirstZero.z0 (251 / 125000), deriv riemannZeta w ≠ 0

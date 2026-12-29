@@ -1,0 +1,68 @@
+{
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "row": 832,
+  "original_source_commit": "fec380ea9293b90e0e49c5b50e047eafb91308e1",
+  "original_source_repo": "ShantiDraconis/atk-bsd-public",
+  "original_source_path": "branches/m-core-bsd/h2-archimedean-failclosed/lean/MCore/Heights/H3_Regulator.lean",
+  "original_blobs": {
+    "ArchimedeanSeries": "6a3b06fc3f395d84abbfd29bea4afc83c61f819b",
+    "H2_Certificate": "64e2ba107208db702a086f04608afb94f41c5ced",
+    "H3_Regulator": "059c5af42819a21199bc3020ab3241dfe58c640a"
+  },
+  "historical_repairs": "ArchimedeanSeries: Mathlib umbrella import narrowed to Mathlib.Analysis.SpecialFunctions.Pow.Real, noncomputable section inserted for real division/zpow. H3_Regulator: noncomputable section inserted. Integrated imports relocated under ATK.RecoveredH3 to use existing Lake library root. All definitions and theorem statements/proofs unchanged; namespace MCore.Heights preserved. Original source bytes and direct historical namespace replay included.",
+  "modules": [
+    {
+      "module": "ATK.BSDGramPositiveDefinite",
+      "blob": "365e8cf4ce2302f8e830f7ff5dca3098c6287091",
+      "source_sha256": "9770a30d413a34af52486f7e1216e0b0d7134c10ca022015aa8ff7b116ea9435",
+      "olean_sha256": "04d1c48c696220e28d220a5300a11b167edc6c48aad37cd70664beeee2f68824",
+      "log_sha256": "94154475f554c6e3a0544edecca1ad34e114c530071bf9a6ed70e6884c2cf486",
+      "exit": 0
+    },
+    {
+      "module": "ATK.BSDGramDetH3Crosswalk",
+      "blob": "233f6a39148f295cf89d908331a5b88fe74f38d9",
+      "source_sha256": "38bf7ee6c40600a99511d2868f3dbadbbc9b790080100de0472765233eb44e4f",
+      "olean_sha256": "543f7645145eadbec0e0afc3031b2469cd47ef3d04ea1d82f055c26dd2e61968",
+      "log_sha256": "6cae5653af5353ac9a6b9bebb58e9a7abb301207d8cad0d23e60d490111e7a32",
+      "exit": 0
+    },
+    {
+      "module": "ATK.RecoveredH3.ArchimedeanSeries",
+      "blob": "f866bd791e917816c18ac268a8ad54f936ec9ffa",
+      "source_sha256": "b374c301094d5dab69f6da4e7102caeced6823b6159ec01e43b6cfbb914bd13e",
+      "olean_sha256": "c62a6d63fccd10786aa0cdd5a026101fcaa3afe9a525e65e126518732f8e0030",
+      "log_sha256": "194ff5bca66278888f0f00be5c7ca523d15098ece958b14952533811089f6106",
+      "exit": 0
+    },
+    {
+      "module": "ATK.RecoveredH3.H2_Certificate",
+      "blob": "1a10f9155056f86e8f0392ca31fd82e24da59ee8",
+      "source_sha256": "c13c84c39f58ad478f4d41563606b10c019b824b5a9bec357f0c2378f66e2e94",
+      "olean_sha256": "528aefa81e076f0f7f13101db5c7d32c1dc405911b8753445c32297a9a7c6bf0",
+      "log_sha256": "194ff5bca66278888f0f00be5c7ca523d15098ece958b14952533811089f6106",
+      "exit": 0
+    },
+    {
+      "module": "ATK.RecoveredH3.H3_Regulator",
+      "blob": "12455d8b91e0d94cbe92b8152834c7546e4c69c9",
+      "source_sha256": "165d4a1149ad68c92a4800a48fb5716daf1c8ebc9a181be1e925956b83dc6d99",
+      "olean_sha256": "70663f0acd27fef6d26b9ab2774fffe6d0e7f1cf003cee1c16ab4bbd171959a5",
+      "log_sha256": "194ff5bca66278888f0f00be5c7ca523d15098ece958b14952533811089f6106",
+      "exit": 0
+    }
+  ],
+  "audited_new_theorems": 10,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "exact_consumer": "MCore.Heights.independent_of_positive_gram (h1 h2 h12 : ℝ) (hD : 0 < gramDet h1 h2 h12) : 0 < gramDet h1 h2 h12",
+  "specialized_producer": "ATK.BSDGramDetH3Crosswalk.h3_gramDet_pos (P : Fin 2 → E.toAffine.Point) (hP : BaseLivre P) : 0 < gramDet (alturaCanonica (P 0)) (alturaCanonica (P 1)) (alturaCanonica (P 0 + P 1))",
+  "applied_consumer": "ATK.BSDGramDetH3Crosswalk.h3_consumer",
+  "domain": "Actual E : WeierstrassCurve ℚ with E.IsElliptic; P is genuine integral free basis of length 2. Existence for every such rank-2 E is proved separately.",
+  "generic_counterexample": "ATK.BSDGramDetH3Crosswalk.not_universal_h3_pos; h1=h2=h12=0. Does not refute the original conditional theorem and no generic ledger decrement proposed.",
+  "additional_material": "Every genuine Neron-Tate Gram matrix of a free basis is positive definite over reals, not just nonsingular. Derived from integer-height nonnegativity via normalized floor approximation and continuity."
+}

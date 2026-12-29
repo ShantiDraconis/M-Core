@@ -1,4 +1,5 @@
 import ATK.FltRegular.SmallNumbers.Cyclotomic
+import ATK.FltRegular.SmallNumbers.Seven.Hipoteses
 import ATK.FltRegular.SmallNumbers.OrderOf
 import ATK.FltRegular.FltRegular
 import ATK.FltRegular.NumberTheory.RegularPrimes
@@ -95,8 +96,8 @@ theorem certificado_23 :
 
 variable (K) in
 /-- **`𝓞(ℚ(ζ₁₁))` é principal** (cota de Minkowski `58`; só `23` precisa de certificado). -/
-theorem pid_onze : IsPrincipalIdealRing (𝓞 K) := by
-  apply IsCyclotomicExtension.Rat.pid6 11
+theorem hip6_onze : ATK.HipotesesPID.Hip6 11 K := by
+  unfold ATK.HipotesesPID.Hip6
   rw [minkowski_onze, ciclotomico_onze]
   intro p hple hp hpn
   fin_cases hple
@@ -109,6 +110,27 @@ theorem pid_onze : IsPrincipalIdealRing (𝓞 K) := by
        refine orderOf_lt_of (by norm_num) (fun i hi hipos ↦ ?_)
        have hmem := Finset.mem_Icc.mpr ⟨hipos, hi⟩
        fin_cases hmem <;> norm_num)
+
+
+variable (K) in
+/-- Exact original pid5 premise, with concrete cyclotomic index 11. -/
+theorem hip5_onze : ATK.HipotesesPID.Hip5 11 K :=
+  ATK.HipotesesPID.hip5_de_hip6 11 K (hip6_onze K)
+
+variable (K) in
+/-- Exact original pid2 premise (ledger 1884), specialized at 11. -/
+theorem hip2_onze : ATK.HipotesesPID.Hip2 11 K :=
+  ATK.HipotesesPID.hip2_de_hip3 11 K
+    (ATK.HipotesesPID.hip3_de_hip4 11 K
+      (ATK.HipotesesPID.hip4_de_hip5 11 K (hip5_onze K)))
+
+variable (K) in
+theorem pid_onze : IsPrincipalIdealRing (𝓞 K) :=
+  IsCyclotomicExtension.Rat.pid6 11 (hip6_onze K)
+
+#print axioms ATK.FermatOnze.hip6_onze
+#print axioms ATK.FermatOnze.hip5_onze
+#print axioms ATK.FermatOnze.hip2_onze
 
 set_option backward.isDefEq.respectTransparency false in
 /-- **`11` é um primo regular.** -/

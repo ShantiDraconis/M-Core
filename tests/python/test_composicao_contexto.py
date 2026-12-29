@@ -81,3 +81,20 @@ def test_definicao_nao_importada_nao_entra_no_contexto(tmp_path):
     b = repo(tmp_path, "g", {"Usa.lean": "theorem rh_de_primo (h : Nat.Prime 2) : RiemannHypothesis := absurd h id\n"})
     f = compor(a, b)
     assert f["por_linha"]["RH"]["fecha_sem_prova_externa"] is True
+
+
+def test_ponto_sobre_termo_maiusculo_nao_vira_nome_global(tmp_path):
+    """Ciclo de 29/12/2026 00:52: `ATK.ZetaSimetria.Z.Infinite` (provado) e `ATK.ZeroClasses.MundoFora.ForaSet.Infinite`
+    (hipótese de `hext_iff`) viravam o mesmo enunciado `Infinite`; daí `Hext`, `¬ RiemannHypothesis` e, com uma
+    prova (externa) de RH e `rh_exclusao`, `False` estabelecido. Conjuntos diferentes não se casam."""
+    texto = ("namespace ATK.ZetaSimetria\ndef Z : Set Nat := Set.univ\n"
+             "theorem zeros_infinitos : ATK.ZetaSimetria.Z.Infinite := Set.infinite_univ\nend ATK.ZetaSimetria\n"
+             "namespace ATK.MundoFora\ndef ForaSet : Set Nat := ∅\nend ATK.MundoFora\n"
+             "namespace ATK.Forcar\ndef Hext : Prop := ATK.MundoFora.ForaSet.Infinite\n"
+             "theorem hext_iff : Hext ↔ ATK.MundoFora.ForaSet.Infinite := Iff.rfl\n"
+             "theorem hext_refuta (h : Hext) : ¬ RiemannHypothesis := absurd h (by simp [Hext, ATK.MundoFora.ForaSet])\n"
+             "end ATK.Forcar\n"
+             "theorem rh_vale : RiemannHypothesis := rh_de_fora\n"
+             "theorem rh_exclusao (h : RiemannHypothesis) (hr : ¬ RiemannHypothesis) : False := hr h\n")
+    f = compor(repo(tmp_path, "d", {"ATK/Z.lean": texto}))
+    assert f["inconsistencia"]["False_estabelecido"] is False

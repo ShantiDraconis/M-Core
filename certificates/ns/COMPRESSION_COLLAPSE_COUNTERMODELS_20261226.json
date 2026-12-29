@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-26",
+  "author": "Tiago FAGLIARI",
+  "kernel": "Lean 4.35.0 Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "exit_code": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "prohibited_axioms": 0,
+  "recovered_historical_proof": {
+    "repository": "ShantiDraconis/M-private",
+    "commit": "59df101c652575c19ca83a0dfb47f91cf1e16bd8",
+    "path": "universe/out/compression-bilateral-delta-20261226/CompressionBarrierExact.lean",
+    "blob": "fe7d443f84c52c1ffaf9e547132b3667edc1f391",
+    "kernel": "Lean 4.19.0",
+    "replayed_exit_code": 0,
+    "port": "Only first import changed Mathlib.Data.Real.Basic -> Mathlib.Basic.Real.Basic for 4.35; all definitions and proof terms unaltered."
+  },
+  "row1781": {
+    "source_repository": "ShantiDraconis/mvei-formal-public",
+    "source_commit": "ff238f5acfdb7fb6a0467aa73025b7805a9f39fa",
+    "source_path": "imports/Millennium/lean4/NavierStokes/LRE_CompressionBarrier.lean",
+    "source_blob": "889c67151135e2febaf30fcaf25cb95cbe08e0ec",
+    "consumer": "NavierStokes.LRE.compression_barrier",
+    "exact_refutation": "NavierStokes.LRE.row1781_consumer_refuted",
+    "valid_replacement": [
+      "NavierStokes.LRE.no_control_iff_unbounded_fiber",
+      "NavierStokes.LRE.residual_variation_excludes_exact_factorization",
+      "NavierStokes.LRE.exact_factorization_iff_constancy"
+    ],
+    "scope": "Unconditional refutation of universally quantified original consumer schema, NOT refutation of hR (its antecedent is actually witnessed). Preserve source and classify invalid universal argument; do not claim NS regularity/result."
+  },
+  "rows1799_2433": {
+    "source_repository": "ShantiDraconis/mvei-formal-public",
+    "source_commit": "ff238f5acfdb7fb6a0467aa73025b7805a9f39fa",
+    "source_path": "imports/millennium-navier-stokes-I/src/formalization/NS_collapse.lean",
+    "source_blob": "f2740aa2a5fa6b0109a792cae8e0581ac24c3dd7",
+    "original_consumers": [
+      "collapse_contrapositive",
+      "NS_no_blowup_if_I_ne_1"
+    ],
+    "semantic_countermodels": [
+      "NSCollapseSemantic.row1799_countermodel",
+      "NSCollapseSemantic.row2433_countermodel"
+    ],
+    "valid_replacement": "NSCollapseSemantic.no_blowup_of_uniform_gap",
+    "scope": "Countermodel in ordinary real analysis respects approach axiom, pointwise range and avoidance but contains designated B(1). Historical original uses placeholder axioms and failed replay; not kernel-refutation of original ill-typed constants, not proof or refutation of Navier–Stokes. Do not promote exact status or mark antecedent false."
+  },
+  "scope": "7 historical declarations reproduced at both pins, 9 new proof declarations at 4.35. No terminal proof. No main/ledger writes.",
+  "artifacts": {
+    "CompressionBarrierExact.lean": "12254d3678556c745cc715a048b7d1f221d2d361ff729a6552399d4064970446",
+    "CompressionBarrierExact.log": "2bd841ac35533e4ed7d79ced54b62ea446232030d0794b761536c9da2d5ed4eb",
+    "CompressionBarrierExact.olean": "cd85f02d2bf2669f502765b45bddd0907e9dea8310f419917112f992642828cc",
+    "NSCompressionCollapseCountermodels.lean": "1024ef16c4b52cb3867688b55b6b143e5185bea94f70df01ea624372eef4d8d0",
+    "NSCompressionCollapseCountermodels.log": "dfba8d3e3086c0d6f2d7651e26732aeefe4003cf8d192878879f43f6213201e0",
+    "NSCompressionCollapseCountermodels.olean": "199b85a28caf3f2a0a2a10dd5640079c07d3479a340188cede08ec159e180b2c"
+  }
+}
