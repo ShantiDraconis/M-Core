@@ -275,3 +275,131 @@ end ATK.RiemannConcrete
 #print axioms ATK.RiemannConcrete.O1_iff_iInf_zero
 #print axioms ATK.RiemannConcrete.O1_iff_dissipacao
 #print axioms ATK.RiemannConcrete.riemann_de_iInf_zero
+
+
+namespace ATK.RiemannConcrete
+open ATK.Conditional.Riemann
+
+noncomputable def exactCompression (n : ℕ) : ℝ :=
+  if DN n = 0 then 1 else 1 - DN (n+1) / DN n
+
+theorem exactCompression_bounds (n : ℕ) :
+    0 ≤ exactCompression n ∧ exactCompression n ≤ 1 := by
+  unfold exactCompression
+  split
+  · norm_num
+  · rename_i hn
+    have hp : 0 < DN n := lt_of_le_of_ne (DN_nonneg n) (Ne.symm hn)
+    have hq : DN (n+1) / DN n ≤ 1 :=
+      (div_le_iff₀ hp).2 (by simpa using DN_antitone (Nat.le_succ n))
+    have hq0 := div_nonneg (DN_nonneg (n+1)) (DN_nonneg n)
+    constructor <;> linarith
+
+theorem exactCompression_error_zero (n : ℕ) :
+    DN_exactError exactCompression n = 0 := by
+  unfold DN_exactError exactCompression
+  split
+  · rename_i hn
+    rw [DN_exact_zero_persists hn (Nat.le_succ n), hn]
+    ring
+  · rename_i hn
+    field_simp [hn] <;> ring
+
+end ATK.RiemannConcrete
+#print axioms ATK.RiemannConcrete.exactCompression_bounds
+#print axioms ATK.RiemannConcrete.exactCompression_error_zero
+
+
+namespace ATK.RiemannConcrete
+open ATK.Conditional.Riemann
+
+theorem exactCompression_step (n : ℕ) :
+    DN (n+1) = (1-exactCompression n)*DN n :=
+  (DN_exactError_zero_iff _ _).mp (exactCompression_error_zero n)
+
+theorem exactCompression_product (N : ℕ) :
+    DN N = DN 0 * ∏ n ∈ Finset.range N, (1-exactCompression n) := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    rw [exactCompression_step N, ih, Finset.prod_range_succ]
+    ring
+
+theorem exactCompression_budget (N : ℕ) :
+    DN N ≤ DN 0 / (1 + ∑ n ∈ Finset.range N, exactCompression n) := by
+  have h := DN_le_weighted_error_ratio exactCompression (DN_exactError exactCompression)
+    (fun n => (exactCompression_bounds n).1)
+    (DN_exactError_recurrence exactCompression) N
+  simpa only [exactCompression_error_zero, Finset.sum_const_zero, add_zero] using h
+
+end ATK.RiemannConcrete
+#print axioms ATK.RiemannConcrete.exactCompression_product
+#print axioms ATK.RiemannConcrete.exactCompression_budget
+
+namespace ATK.RiemannConcrete
+open ATK.Conditional.Riemann
+
+/-- Single remaining compression producer; all error parameters are absorbed. -/
+def CompressionUnbounded : Prop :=
+  ∀ B : ℝ, ∃ N : ℕ, B < ∑ n ∈ Finset.range N, exactCompression n
+
+theorem compression_to_terminal_residual (h : CompressionUnbounded) :
+    (⨅ n, DN n) = 0 := by
+  apply DN_iInf_zero_of_exact_error_budget exactCompression
+    (fun n => (exactCompression_bounds n).1)
+  intro ε hε
+  obtain ⟨N, hN⟩ := h (DN 0 / ε)
+  refine ⟨N, ?_⟩
+  simp only [exactCompression_error_zero, Finset.sum_const_zero, add_zero]
+  have hm := (div_lt_iff₀ hε).mp hN
+  rw [mul_add, mul_one, mul_comm ε (∑ n ∈ Finset.range N, exactCompression n)]
+  linarith
+
+theorem compression_to_O1 (h : CompressionUnbounded) :
+    Tendsto DN atTop (𝓝 0) :=
+  O1_iff_iInf_zero.mpr (compression_to_terminal_residual h)
+
+theorem compression_to_RH (hB : BaezDuarteCriterion)
+    (h : CompressionUnbounded) : RiemannHypothesis :=
+  riemann_de_iInf_zero hB (compression_to_terminal_residual h)
+
+#print axioms compression_to_terminal_residual
+#print axioms compression_to_O1
+#print axioms compression_to_RH
+end ATK.RiemannConcrete
+
+namespace ATK.RiemannConcrete
+open ATK.Conditional.Riemann
+
+/-- Finite natural index, real partial sum, and unbounded real direction
+    are separate objects. No infinite index is used as a real number. -/
+noncomputable def compressionPartialSum (N : ℕ) : ℝ :=
+  ∑ n ∈ Finset.range N, exactCompression n
+
+theorem compressionPartialSum_step (N : ℕ) :
+    compressionPartialSum (N+1) =
+      compressionPartialSum N + exactCompression N := by
+  exact Finset.sum_range_succ _ _
+
+theorem compressionPartialSum_monotone : Monotone compressionPartialSum := by
+  apply monotone_nat_of_le_succ
+  intro n
+  rw [compressionPartialSum_step]
+  linarith [(exactCompression_bounds n).1]
+
+theorem compression_unbounded_iff_no_real_ceiling :
+    CompressionUnbounded ↔ ¬ ∃ B : ℝ, ∀ N, compressionPartialSum N ≤ B := by
+  classical
+  constructor
+  · rintro h ⟨B, hB⟩
+    obtain ⟨N, hN⟩ := h B
+    exact (not_lt_of_ge (hB N)) hN
+  · intro h B
+    by_contra hn
+    apply h
+    exact ⟨B, fun N => le_of_not_gt (fun ht => hn ⟨N, ht⟩)⟩
+
+#print axioms compressionPartialSum_step
+#print axioms compressionPartialSum_monotone
+#print axioms compression_unbounded_iff_no_real_ceiling
+end ATK.RiemannConcrete
