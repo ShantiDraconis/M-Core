@@ -2,6 +2,7 @@ import Mathlib.Basic.ENNReal.Basic
 import Mathlib.SetTheory.Cardinal.Finite
 import ATK.CadeiaCompleta
 import ATK.RiemannConcrete
+import ATK.NecessidadeRH
 
 /-! Terminal witness interface. No existence claim is made. -/
 open scoped ENNReal
@@ -237,4 +238,29 @@ theorem terminalIntegrated
   terminalExact hE hC hc hf hp he p ⟨transport w.1, w.2⟩
 
 #print axioms terminalIntegrated
+end ATK.TerminalWitnesses
+
+namespace ATK.TerminalWitnesses
+open ATK.CadeiaCompleta
+
+/-- Discharge the transport premise using the existing classical criterion.
+    The arithmetic compression producer itself remains open. -/
+theorem compressionTransport
+    (h : ATK.RiemannConcrete.CompressionUnbounded) :
+    ATK.OrientedZero.QualifiedZero .cardinal (ENat.card ATK.ForaDaLinha.ZeroFora) := by
+  rw [ATK.OrientedZero.qualified_iff, ENat.card_eq_zero_iff_empty]
+  exact ATK.ForaDaLinha.riemann_iff_vazio.mp
+    (ATK.NecessidadeRH.rh_iff_DN.mpr (ATK.RiemannConcrete.compression_to_O1 h))
+
+theorem terminalIntegratedDirect
+    {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
+    (hE : ATK.PonteNS.EnstrofiaGlobal) (hC : ATK.ResiduoYM.OSConverse Y)
+    {c f pr e : Prop} (hc : c) (hf : f) (hp : pr) (he : e)
+    (p : Pontes H Y) (w : IntegratedProducerBounds H Y) :
+    Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
+  terminalIntegrated hE hC hc hf hp he p compressionTransport w
+
+#print axioms compressionTransport
+#print axioms terminalIntegratedDirect
 end ATK.TerminalWitnesses
