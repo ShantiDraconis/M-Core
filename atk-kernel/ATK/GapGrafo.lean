@@ -255,6 +255,26 @@ theorem exactSpectralBound_energy (hconn : G.Connected)
   gap_grafo_exact hconn hw0 hw f
 
 
+/-- The normalized finite graph bound vanishes along increasing cardinalities,
+even when the edge cut varies. -/
+theorem normalizedBound_limit (a : ℕ → ℝ)
+    (ha : ∀ n, 0 ≤ a n) (hb : ∀ n, a n ≤ 1) :
+    Filter.Tendsto (fun n : ℕ => a n / ((n : ℝ) + 1)^2)
+      Filter.atTop (nhds 0) := by
+  have h : Filter.Tendsto (fun n : ℕ => (n : ℝ) + 1)
+      Filter.atTop Filter.atTop :=
+    Filter.Tendsto.atTop_add tendsto_natCast_atTop_atTop (by
+      exact tendsto_const_nhds)
+  have hi : Filter.Tendsto (fun n : ℕ => ((n : ℝ) + 1)⁻¹)
+      Filter.atTop (nhds 0) := tendsto_inv_atTop_zero.comp h
+  have hs : Filter.Tendsto (fun n : ℕ => (1 : ℝ) / ((n : ℝ) + 1)^2)
+      Filter.atTop (nhds 0) := by
+    simpa [one_div, inv_pow] using hi.pow 2
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hs
+    (fun n => div_nonneg (ha n) (sq_nonneg _))
+    (fun n => div_le_div_of_nonneg_right (hb n) (sq_nonneg _))
+
+
 end Pesos
 
 end ATK.GapGrafo
@@ -275,3 +295,5 @@ end ATK.GapGrafo
 #print axioms ATK.GapGrafo.exactSpectralBound_pos
 #print axioms ATK.GapGrafo.exactSpectralBound_le
 #print axioms ATK.GapGrafo.exactSpectralBound_energy
+
+#print axioms ATK.GapGrafo.normalizedBound_limit
