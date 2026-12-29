@@ -219,3 +219,49 @@ end ATK.CadeiaCompleta
 #print axioms ATK.CadeiaCompleta.bsd_esvazia
 #print axioms ATK.CadeiaCompleta.hodge_esvazia
 #print axioms ATK.CadeiaCompleta.ym_esvazia
+
+namespace ATK.CadeiaCompleta
+
+/-- Exact obstruction indicator, not an independent proof of emptiness. -/
+noncomputable def obstructionBoundary (P : Prop) : ℝ≥0∞ := by
+  classical
+  exact if P then ⊤ else 0
+
+theorem obstructionBoundary_zero (P : Prop) :
+    obstructionBoundary P = 0 ↔ ¬ P := by
+  classical
+  by_cases h : P <;> simp [obstructionBoundary, h]
+
+theorem obstructionBoundary_top (P : Prop) :
+    obstructionBoundary P = ⊤ ↔ P := by
+  classical
+  by_cases h : P <;> simp [obstructionBoundary, h]
+
+theorem obstructionBoundary_bounds (P : Prop) :
+    0 ≤ obstructionBoundary P ∧ obstructionBoundary P ≤ ⊤ :=
+  ⟨zero_le _, le_top⟩
+
+theorem final_root_iff_exact_boundary
+    {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
+    (hE : ATK.PonteNS.EnstrofiaGlobal) (hC : ATK.ResiduoYM.OSConverse Y)
+    (c f pr e : Prop) :
+    Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) ↔
+      c ∧ f ∧ pr ∧ e ∧ Pontes H Y ∧
+        obstructionBoundary (¬ SemObstrucoes H Y) = 0 := by
+  classical
+  rw [obstructionBoundary_zero, not_not]
+  exact final_root_iff_sem_obstrucoes hE hC c f pr e
+
+theorem exact_boundary_refutes
+    {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
+    {c f pr e : Prop}
+    (h : obstructionBoundary (¬ SemObstrucoes H Y) = ⊤) :
+    IsEmpty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
+  refutacao_esvazia ((obstructionBoundary_top _).mp h)
+
+end ATK.CadeiaCompleta
+
+#print axioms ATK.CadeiaCompleta.final_root_iff_exact_boundary
+#print axioms ATK.CadeiaCompleta.exact_boundary_refutes
