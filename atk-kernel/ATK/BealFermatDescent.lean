@@ -392,3 +392,210 @@ end ATK.BealFermatDescent
 #print axioms ATK.BealFermatDescent.beal_iff_residual_descida_pairwise
 #print axioms ATK.BealFermatDescent.exemplos_descida
 #print axioms ATK.BealFermatDescent.exemplos_descida_novos
+namespace ATK.BealFermatDescent
+
+theorem cube_mod_three (n : ℕ) : n^3 % 3 = n % 3 := by
+  rw [Nat.pow_mod]
+  have h : n%3=0 ∨ n%3=1 ∨ n%3=2 := by omega
+  rcases h with h|h|h <;> rw [h]
+
+theorem q4_cubic_exact_parameters {a b c : ℕ}
+    (ha : 0<a) (hb : 0<b) (ha2 : a%2=0)
+    (hab : a.Coprime b) (heq : a^4+b^3=c^3) :
+    ∃ r s : ℕ, 0<r ∧ 0<s ∧
+      c=b+27*r^4 ∧ c^2+c*b+b^2=3*s^4 ∧ a=3*r*s := by
+  have hp : Nat.Prime 3 := by decide
+  have h3a := q4_even_fourth_prime_forces_divisibility ha hb hp
+    (by decide : 3%4=3) ha2 hab heq
+  obtain ⟨A,hA⟩ := h3a
+  have h3b : ¬ 3∣b := by
+    intro h
+    have hh := Nat.dvd_gcd (show 3∣a from ⟨A,hA⟩) h
+    rw [hab.gcd_eq_one] at hh
+    exact hp.not_dvd_one hh
+  have hcmod : c%3=b%3 := by
+    have h := congrArg (fun n : ℕ => n%3) heq
+    rw [Nat.add_mod,Nat.pow_mod a 4,Nat.dvd_iff_mod_eq_zero.mp (show 3∣a from ⟨A,hA⟩),
+      cube_mod_three b,cube_mod_three c] at h
+    simpa using h.symm
+  have hlt : b<c := by
+    by_contra hn
+    have h := Nat.pow_le_pow_left (show c≤b by omega) 3
+    have hpos : 0<a^4 := by positivity
+    omega
+  set d := c-b with hd
+  have hcd : c=b+d := by omega
+  have hd3 : 3∣d := by
+    rw [Nat.dvd_iff_mod_eq_zero]
+    have h := hcmod
+    rw [hcd,Nat.add_mod] at h
+    omega
+  obtain ⟨k,hk⟩ := hd3
+  have hck : c=b+3*k := by omega
+  have hk0 : 0<k := by omega
+  let q := b^2+3*b*k+3*k^2
+  have hq0 : 0<q := by dsimp [q]; positivity
+  have hq : c^2+c*b+b^2=3*q := by rw [hck]; dsimp [q]; ring
+  have hgroup : k*q=9*A^4 := by
+    have h := heq
+    rw [hA,hck] at h
+    dsimp [q]
+    nlinarith
+  have hq3 : ¬ 3∣q := by
+    rw [Nat.dvd_iff_mod_eq_zero]
+    change (b^2+3*b*k+3*k^2)%3 ≠ 0
+    have hb3 : b%3=1 ∨ b%3=2 := by
+      rw [Nat.dvd_iff_mod_eq_zero] at h3b
+      omega
+    have h1 : (3*b*k)%3=0 := Nat.dvd_iff_mod_eq_zero.mp ⟨b*k,by ring⟩
+    have h2 : (3*k^2)%3=0 := Nat.dvd_iff_mod_eq_zero.mp (dvd_mul_right 3 _)
+    rw [Nat.add_mod (b^2+3*b*k) (3*k^2),h2,add_zero,Nat.mod_mod,
+      Nat.add_mod (b^2) (3*b*k),h1,add_zero,Nat.mod_mod,Nat.pow_mod]
+    rcases hb3 with h|h <;> simp [h]
+  have hk9 : 9∣k := by
+    have hk3 : 3∣k := by
+      have h : 3∣k*q := by rw [hgroup]; exact ⟨3*A^4,by ring⟩
+      exact (hp.dvd_mul.mp h).resolve_right hq3
+    obtain ⟨j,hj⟩ := hk3
+    have h : j*q=3*A^4 := by
+      rw [hj] at hgroup
+      nlinarith
+    have hj3 : 3∣j := by
+      have hh : 3∣j*q := by rw [h]; exact dvd_mul_right 3 _
+      exact (hp.dvd_mul.mp hh).resolve_right hq3
+    obtain ⟨l,hl⟩ := hj3
+    exact ⟨l,by rw [hj,hl]; ring⟩
+  obtain ⟨l,hl⟩ := hk9
+  have hl0 : 0<l := by omega
+  have hprod : l*q=A^4 := by
+    rw [hl] at hgroup
+    nlinarith
+  have hbc := ATK.BealReduction.coprime_bc_de_ab (by decide : 0 < 3) (by decide : 0 < 3) heq hab
+  have hlq : l.Coprime q := by
+    apply Nat.coprime_of_dvd
+    intro p hp hpl hpq
+    have hpk : p∣k := by rw [hl]; exact dvd_mul_of_dvd_right hpl _
+    have hp3k : p∣3*k := dvd_mul_of_dvd_right hpk _
+    have hpbsq : p∣b^2 := by
+      have h1 : p∣3*b*k := dvd_mul_of_dvd_right hpk _
+      have h2 : p∣3*k^2 := dvd_mul_of_dvd_right (dvd_pow hpk (by decide : 2≠0)) _
+      have hh : p∣3*b*k+3*k^2 := dvd_add h1 h2
+      have he : q=b^2+(3*b*k+3*k^2) := by dsimp [q]; ring
+      rw [he] at hpq
+      exact (Nat.dvd_add_iff_left hh).mpr hpq
+    have hpb := hp.dvd_of_dvd_pow hpbsq
+    have hpc : p∣c := by rw [hck]; exact dvd_add hpb hp3k
+    have hh := Nat.dvd_gcd hpb hpc
+    rw [hbc.gcd_eq_one] at hh
+    exact hp.not_dvd_one hh
+  obtain ⟨s,hs⟩ := coprime_fourth_factor hl0.ne' hq0.ne' hlq hprod
+  obtain ⟨r,hr⟩ := coprime_fourth_factor hq0.ne' hl0.ne' hlq.symm (by rw [mul_comm]; exact hprod)
+  have hr0 : 0<r := by
+    by_contra h
+    have hz : r=0 := by omega
+    simp [hz] at hr
+    omega
+  have hs0 : 0<s := by
+    by_contra h
+    have hz : s=0 := by omega
+    simp [hz] at hs
+    omega
+  have hApow : (r*s)^4=A^4 := by rw [mul_pow,←hr,←hs,hprod]
+  have hAe : A=r*s := by
+    by_contra hn
+    rcases lt_or_gt_of_ne hn with h|h
+    · have hh := Nat.pow_lt_pow_left h (by decide : 4≠0)
+      omega
+    · have hh := Nat.pow_lt_pow_left h (by decide : 4≠0)
+      omega
+  refine ⟨r,s,hr0,hs0,?_,?_,?_⟩
+  · rw [hck,hl,hr]; ring
+  · rw [hq,hs]
+  · rw [hA,hAe]; ring
+
+#print axioms q4_cubic_exact_parameters
+end ATK.BealFermatDescent
+
+namespace ATK.BealFermatDescent
+
+/-- Exact values, not a boolean encoding: the cubic branch is parameterized by
+    two positive fourth roots, with the 3-adic factors fixed independently. -/
+def CubicExactParameters (a b c : ℕ) : Prop :=
+  ∃ r s : ℕ, 0<r ∧ 0<s ∧
+    c=b+27*r^4 ∧ c^2+c*b+b^2=3*s^4 ∧ a=3*r*s
+
+theorem q4_cubic_exact_iff {a b c : ℕ}
+    (ha : 0<a) (hb : 0<b) (ha2 : a%2=0) (hab : a.Coprime b) :
+    a^4+b^3=c^3 ↔ CubicExactParameters a b c := by
+  constructor
+  · exact q4_cubic_exact_parameters ha hb ha2 hab
+  · rintro ⟨r,s,_,_,hc,hq,hA⟩
+    have hfact : c^3=b^3+(27*r^4)*(c^2+c*b+b^2) := by rw [hc]; ring
+    rw [hfact,hq,hA]
+    ring
+
+theorem cubic_exact_defect {a b c : ℕ} (h : CubicExactParameters a b c) :
+    ∃ r s : ℕ, 0<r ∧ 0<s ∧
+      a=3*r*s ∧ c=b+27*r^4 ∧ s^4=b^2+27*b*r^4+243*r^8 := by
+  obtain ⟨r,s,hr,hs,hc,hq,ha⟩ := h
+  refine ⟨r,s,hr,hs,ha,hc,?_⟩
+  rw [hc] at hq
+  nlinarith
+
+/-- Transport the exact values to arbitrary original exponents in this
+    signature, without using a conjecture as an assumption. -/
+theorem q4_cubic_signature_exact
+    {a b c u v w : ℕ} (ha : 0<a) (hb : 0<b) (hu : 0<u)
+    (haeven : 2∣a) (hab : a.Coprime b)
+    (heq : a^(4*u)+b^(3*v)=c^(3*w)) :
+    CubicExactParameters (a^u) (b^v) (c^w) := by
+  have hA2 : (a^u)%2=0 := by
+    rw [Nat.pow_mod,Nat.dvd_iff_mod_eq_zero.mp haeven,zero_pow hu.ne',Nat.zero_mod]
+  have hnew : (a^u)^4+(b^v)^3=(c^w)^3 := by
+    rw [←pow_mul,←pow_mul,←pow_mul,mul_comm u 4,mul_comm v 3,mul_comm w 3]
+    exact heq
+  exact q4_cubic_exact_parameters (pow_pos ha _) (pow_pos hb _) hA2 (Nat.Coprime.pow _ _ hab) hnew
+
+def Q4CubicExactRestriction (a b c x y z : ℕ) : Prop :=
+  ∀ u v w : ℕ, 0<u →
+    ((x=4*u ∧ y=3*v ∧ z=3*w ∧ 2∣a) →
+      CubicExactParameters (a^u) (b^v) (c^w)) ∧
+    ((y=4*u ∧ x=3*v ∧ z=3*w ∧ 2∣b) →
+      CubicExactParameters (b^u) (a^v) (c^w))
+
+theorem q4_cubic_restriction_of_solution {a b c x y z : ℕ}
+    (ha : 0<a) (hb : 0<b) (hab : a.Coprime b) (heq : a^x+b^y=c^z) :
+    Q4CubicExactRestriction a b c x y z := by
+  intro u v w hu
+  constructor
+  · rintro ⟨hx,hy,hz,h2⟩
+    exact q4_cubic_signature_exact ha hb hu h2 hab (by rw [←hx,←hy,←hz]; exact heq)
+  · rintro ⟨hy,hx,hz,h2⟩
+    exact q4_cubic_signature_exact hb ha hu h2 hab.symm
+      (by rw [←hx,←hy,←hz,add_comm]; exact heq)
+
+/-- The previous residual with actual numerical constraints replacing
+    a branch-independent exclusion obligation. -/
+def ExclusaoResidualDescidaQ4Exact : Prop :=
+  ∀ a b c x y z : ℕ, 0<a → 0<b → 0<c → 2<x → 2<y → 2<z →
+    ¬ 3∣Nat.gcd x (Nat.gcd y z) → ¬ 4∣Nat.gcd x (Nat.gcd y z) →
+    ¬ (4∣x ∧ 4∣y ∧ 2∣z) → ¬ (4∣x ∧ 2∣y ∧ 4∣z) →
+    ¬ (2∣x ∧ 4∣y ∧ 4∣z) →
+    Nat.Coprime a b → Q4PrimeRestriction a b x y z →
+    Q4CubicExactRestriction a b c x y z → a^x+b^y ≠ c^z
+
+theorem residual_q4_iff_exact :
+    ExclusaoResidualDescidaQ4Filtered ↔ ExclusaoResidualDescidaQ4Exact := by
+  constructor
+  · intro h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab hprime _
+    exact h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab hprime
+  · intro h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab hprime heq
+    exact h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab hprime
+      (q4_cubic_restriction_of_solution ha hb hab heq) heq
+
+#print axioms q4_cubic_exact_iff
+#print axioms cubic_exact_defect
+#print axioms q4_cubic_signature_exact
+#print axioms q4_cubic_restriction_of_solution
+#print axioms residual_q4_iff_exact
+end ATK.BealFermatDescent

@@ -566,3 +566,14 @@ end ATK.Termos
 
 #print axioms ATK.Termos.exactRefutationResidual_zero
 #print axioms ATK.Termos.exactRefutationResidual_top
+
+namespace ATK.Termos.Beal
+
+/-- Numerical Q4 parameter constraints feed the existing Beal producer.
+    The remaining exclusion is still a genuine proof obligation. -/
+theorem produtor_of_q4_exact (h : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4Exact) :
+    produtor :=
+  produtor_of_q4_filtered (ATK.BealFermatDescent.residual_q4_iff_exact.mpr h)
+
+#print axioms produtor_of_q4_exact
+end ATK.Termos.Beal
