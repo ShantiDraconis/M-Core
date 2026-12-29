@@ -64,10 +64,23 @@ section Hodge
 open ATK.Conditional.Hodge
 
 /-- Obstrução de Hodge: classe de Hodge não algébrica numa variedade projetiva lisa. -/
+def HodgeResidual (M : HodgeModel.{u, v}) (X : M.Variety) (p : ℕ) :=
+  { α : M.Class X p // M.IsHodge α ∧ ¬ M.IsAlgebraic α }
+
 def ObstrucaoHodge (M : HodgeModel.{u, v}) : Prop :=
-  ∃ X, M.SmoothProjective X ∧ ∃ (p : ℕ) (α : M.Class X p), M.IsHodge α ∧ ¬ M.IsAlgebraic α
+  ∃ X, M.SmoothProjective X ∧ ∃ p : ℕ, Nonempty (HodgeResidual M X p)
+
+theorem obstrucaoHodge_classical (M : HodgeModel.{u, v}) :
+    ObstrucaoHodge M ↔ ∃ X, M.SmoothProjective X ∧
+      ∃ (p : ℕ) (α : M.Class X p), M.IsHodge α ∧ ¬ M.IsAlgebraic α := by
+  constructor
+  · rintro ⟨X,hX,p,⟨α,hH,hA⟩⟩
+    exact ⟨X,hX,p,α,hH,hA⟩
+  · rintro ⟨X,hX,p,α,hH,hA⟩
+    exact ⟨X,hX,p,⟨⟨α,hH,hA⟩⟩⟩
 
 theorem hodge_iff_sem_obstrucao (M : HodgeModel.{u, v}) : HodgeConjecture M ↔ ¬ ObstrucaoHodge M := by
+  rw [obstrucaoHodge_classical]
   constructor
   · rintro h ⟨X, hX, p, α, hH, hA⟩
     exact hA (h X hX p α hH)
@@ -231,3 +244,20 @@ end ATK.Obstrucoes
 
 #print axioms ATK.Obstrucoes.beal_count_zero
 #print axioms ATK.Obstrucoes.bsd_count_zero
+
+namespace ATK.Obstrucoes
+universe u v
+open ATK.Conditional.Hodge
+noncomputable def hodgeResidualCount (M : HodgeModel.{u,v}) (X : M.Variety) (p : ℕ) : ℕ∞ :=
+  witnessCount (HodgeResidual M X p)
+theorem hodgeResidualCount_zero (M : HodgeModel.{u,v}) :
+    HodgeConjecture M ↔ ∀ X, M.SmoothProjective X → ∀ p, hodgeResidualCount M X p = 0 := by
+  constructor
+  · intro h X hX p
+    apply (witnessCount_zero _).mpr
+    exact ⟨fun a => a.property.2 (h X hX p a.val a.property.1)⟩
+  · intro h X hX p a ha
+    by_contra hn
+    exact ((witnessCount_zero _).mp (h X hX p)).false ⟨a,ha,hn⟩
+end ATK.Obstrucoes
+#print axioms ATK.Obstrucoes.hodgeResidualCount_zero
