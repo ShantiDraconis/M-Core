@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.FLT.Basic
 import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.SetTheory.Cardinal.Finite
 
 /-!
 # Condicional — Conjectura de Beal
@@ -24,10 +25,31 @@ uma reformulação exata, não uma redução).
 
 namespace ATK.Conditional.Beal
 
-/-- Enunciado oficial. -/
-def BealConjecture : Prop :=
+/-- Enunciado oficial preservado, em sua formulação clássica. -/
+def BealConjectureClassical : Prop :=
   ∀ a b c x y z : ℕ, 0 < a → 0 < b → 0 < c → 2 < x → 2 < y → 2 < z →
     a ^ x + b ^ y = c ^ z → ∃ p : ℕ, p.Prime ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c
+
+/-- Testemunha primitiva: sextupla positiva, expoentes > 2, equação e mdc 1. -/
+structure PrimitiveSextuple where
+  a : ℕ
+  b : ℕ
+  c : ℕ
+  x : ℕ
+  y : ℕ
+  z : ℕ
+  ha : 0 < a
+  hb : 0 < b
+  hc : 0 < c
+  hx : 2 < x
+  hy : 2 < y
+  hz : 2 < z
+  equation : a ^ x + b ^ y = c ^ z
+  primitive : Nat.gcd a (Nat.gcd b c) = 1
+
+/-- A formulação cardinal usa o conjunto real de testemunhas, não um
+contador de metadados nem um zero presumido. -/
+def BealConjecture : Prop := ENat.card PrimitiveSextuple ≤ 0
 
 /-- Forma gcd (terminal `GCDLowerBoundProducer` do registro). -/
 def GCDLowerBound : Prop :=
@@ -57,12 +79,38 @@ theorem one_lt_gcd_iff {a b c : ℕ} (ha : 0 < a) :
     omega
 
 /-- A forma gcd é equivalente ao enunciado oficial. -/
-theorem beal_iff_gcdLowerBound : BealConjecture ↔ GCDLowerBound := by
+theorem classical_iff_gcdLowerBound : BealConjectureClassical ↔ GCDLowerBound := by
   constructor
   · intro h a b c x y z ha hb hc hx hy hz he
     exact (one_lt_gcd_iff ha).2 (h a b c x y z ha hb hc hx hy hz he)
   · intro h a b c x y z ha hb hc hx hy hz he
     exact (one_lt_gcd_iff ha).1 (h a b c x y z ha hb hc hx hy hz he)
+
+/-- A cardinalidade zero equivale à inexistência de testemunha primitiva. -/
+theorem beal_iff_empty : BealConjecture ↔ IsEmpty PrimitiveSextuple := by
+  unfold BealConjecture
+  constructor
+  · intro h
+    exact (ENat.card_eq_zero_iff_empty _).mp (le_antisymm h zero_le)
+  · intro h
+    exact le_of_eq ((ENat.card_eq_zero_iff_empty _).mpr h)
+
+theorem beal_iff_gcdLowerBound : BealConjecture ↔ GCDLowerBound := by
+  rw [beal_iff_empty]
+  constructor
+  · intro h a b c x y z ha hb hc hx hy hz he
+    have hp := Nat.gcd_pos_of_pos_left (Nat.gcd b c) ha
+    by_contra hn
+    have hg : Nat.gcd a (Nat.gcd b c) = 1 := by omega
+    exact h.false ⟨a,b,c,x,y,z,ha,hb,hc,hx,hy,hz,he,hg⟩
+  · intro h
+    refine ⟨fun w => ?_⟩
+    have hg := h w.a w.b w.c w.x w.y w.z w.ha w.hb w.hc w.hx w.hy w.hz w.equation
+    rw [w.primitive] at hg
+    omega
+
+theorem beal_iff_classical : BealConjecture ↔ BealConjectureClassical :=
+  beal_iff_gcdLowerBound.trans classical_iff_gcdLowerBound.symm
 
 /-- Fermat ⇒ gcd(x, y, z) ≤ 2 em toda solução (mesma prova de `ATK.Beal.exponent_gcd_le_two`). -/
 theorem exponent_gcd_le_two (hFLT : FermatLastTheorem)
@@ -98,3 +146,7 @@ end ATK.Conditional.Beal
 #print axioms ATK.Conditional.Beal.beal_iff_gcdLowerBound
 #print axioms ATK.Conditional.Beal.exponent_gcd_le_two
 #print axioms ATK.Conditional.Beal.beal_conditional
+
+#print axioms ATK.Conditional.Beal.beal_iff_empty
+#print axioms ATK.Conditional.Beal.beal_iff_classical
+#print axioms ATK.Conditional.Beal.classical_iff_gcdLowerBound

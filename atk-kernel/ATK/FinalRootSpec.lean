@@ -227,3 +227,37 @@ end ATK.FinalRootSpec
 #print axioms ATK.FinalRootSpec.verified_index_exact_iff
 #print axioms ATK.FinalRootSpec.final_root_exact_zero
 #print axioms ATK.FinalRootSpec.final_root_exact_top_empty
+
+namespace ATK.FinalRootSpec
+
+/-- Same original FINAL_ROOT, with the pre-migration classical target recovered
+    from its actual inhabitant. No other FINAL_ROOT is defined. -/
+theorem alvo_classico_de_final_root
+    {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}} {c f pr e : Prop}
+    (r : FINAL_ROOT (SReal H Y c f pr e)) :
+      (RiemannHypothesis ∧ ATK.Conditional.Beal.BealConjectureClassical ∧ ATK.ClosedMathReal.NSReal ∧
+        ATK.LigacaoPNP.PneNPClassical ∧ ATK.BSDRefinada.ClayBSDCompleto) ∧
+      ATK.Conditional.Hodge.HodgeConjectureClassical H ∧
+      ATK.Conditional.YangMills.ClayYMClassical Y :=
+  (ATK.ClosedMathReal.alvo_iff_formulacoes_classicas H Y).mp (alvo_de_final_root_real r)
+
+end ATK.FinalRootSpec
+#print axioms ATK.FinalRootSpec.alvo_classico_de_final_root
+
+namespace ATK.FinalRootSpec
+
+/-- Direct original consumer of a proof-carrying vector: pending/refuted fields
+    cannot be passed as evidence of the original proposition. -/
+theorem final_root_from_evidence
+    {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
+    {c f pr e : Prop} (hc : c) (hf : f) (hp : pr) (he : e)
+    (v : ATK.ClosedMathReal.EvidenceVector H Y)
+    (h : ∀ i, i ≠ .nsB3 → i ≠ .mordellWeil → (v i).ready) :
+    Nonempty (FINAL_ROOT (SReal H Y c f pr e)) :=
+  (final_root_real_nonempty_iff H Y c f pr e).mpr
+    ⟨hc,hf,hp,he,ATK.ClosedMathReal.lacunas_from_evidence v h⟩
+
+end ATK.FinalRootSpec
+#print axioms ATK.FinalRootSpec.final_root_from_evidence

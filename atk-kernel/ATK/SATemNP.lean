@@ -1290,7 +1290,7 @@ noncomputable def verifComputavel : TM2ComputableInPolyTime cod Computability.en
 tamanho `≤ |w|` (pares índice/valor só para as variáveis que ocorrem na fórmula). -/
 theorem sat_em_NP : SAT ∈ classeNP := by
   show EmNP SAT
-  refine ⟨{x | verif x = true}, ⟨verif, fun w => Iff.rfl, ⟨verifComputavel⟩⟩, Polynomial.X,
+  refine ⟨{x | verif x = true}, (emPClassical_iff _).mp ⟨verif, fun w => Iff.rfl, ⟨verifComputavel⟩⟩, Polynomial.X,
     fun w => ?_⟩
   rw [sat_iff]
   simp only [Polynomial.eval_X]

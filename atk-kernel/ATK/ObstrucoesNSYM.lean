@@ -44,9 +44,10 @@ def ObstrucaoYM (M : YMModel.{u, v, w}) : Prop :=
 theorem ym_iff_sem_obstrucao (M : YMModel.{u, v, w}) : ClayYM M ↔ ¬ ObstrucaoYM M := by
   constructor
   · rintro h ⟨G, hG, hno⟩
-    obtain ⟨T, hT, Δ, hΔ, hgap⟩ := h G hG
+    obtain ⟨T, hT, Δ, hΔ, hgap⟩ := (physicalGapMargin_pos_iff M G).mp (h G hG)
     exact hno T hT Δ hΔ hgap
   · intro h G hG
+    apply (physicalGapMargin_pos_iff M G).mpr
     by_contra hno
     exact h ⟨G, hG, fun T hT Δ hΔ hgap => hno ⟨T, hT, Δ, hΔ, hgap⟩⟩
 

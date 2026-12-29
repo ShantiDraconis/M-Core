@@ -111,6 +111,7 @@ theorem bealCaixa_anti {m n : ℕ} (hmn : m ≤ n) (h : bealCaixa n) : bealCaixa
       (hz.trans hmn)
 
 theorem beal_iff_caixas : BealConjecture ↔ ∀ B, bealCaixa B := by
+  rw [beal_iff_classical]
   constructor
   · intro h B a b c x y z _ _ _ _ _ _
     exact h a b c x y z

@@ -71,7 +71,7 @@ theorem beal_de_pontes_e_residual (hFLT : FermatLastTheorem) (hDM : DarmonMerel)
 theorem residual_de_beal (hB : BealConjecture) : ExclusaoResidualFinal := by
   intro a b c x y z ha hb hc hR hab heq
   obtain ⟨hx, hy, hz, -⟩ := hR
-  obtain ⟨p, hp, hpa, hpb, -⟩ := hB a b c x y z ha hb hc hx hy hz heq
+  obtain ⟨p, hp, hpa, hpb, -⟩ := (beal_iff_classical.mp hB) a b c x y z ha hb hc hx hy hz heq
   have h1 : p ∣ Nat.gcd a b := Nat.dvd_gcd hpa hpb
   rw [Nat.Coprime.gcd_eq_one hab] at h1
   exact hp.ne_one (Nat.dvd_one.mp h1)
