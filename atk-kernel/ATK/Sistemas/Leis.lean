@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Real.Hyperreal
 import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 
 /-!
@@ -128,7 +129,7 @@ theorem tendsto_iff_hyper {u : ℕ → ℝ} {l : Filter ℝ} :
     obtain ⟨φ, hφ, hφs⟩ := Filter.extraction_of_frequently_atTop hfreq
     have hφl := h φ hφ.tendsto_atTop
     rw [Hyperreal.tendsto_ofSeq] at hφl
-    have hev := hφl hs
+    have hev : (u ∘ φ) ⁻¹' s ∈ (Filter.hyperfilter ℕ : Filter ℕ) := hφl hs
     have hvazio : (u ∘ φ) ⁻¹' s = ∅ := by
       ext n
       simp only [Set.mem_preimage, Function.comp_apply, Set.mem_empty_iff_false, iff_false]
