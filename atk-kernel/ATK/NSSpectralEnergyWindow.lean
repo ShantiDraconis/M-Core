@@ -4,6 +4,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 
 open MeasureTheory Set Real Filter Topology
 open scoped ContDiff SchwartzMap
@@ -1695,5 +1696,441 @@ theorem gaussian_profile_no_band_rational (S : SchwartzMap E3 E3) (hν : 0<(43/2
 #print axioms normalized_radial_shell_bounds
 #print axioms gaussian_low_shell_subset
 #print axioms gaussian_shell_integral_lower
+
+
+/-! ## Actual Schwartz swirl and exact Fourier-density witness -/
+open scoped FourierTransform RealInnerProductSpace
+
+
+noncomputable def gaussianPhi (x : E3) : ℂ := (exp (-‖x‖^2) : ℝ)
+
+theorem gaussianPhi_continuous : Continuous gaussianPhi := by unfold gaussianPhi; fun_prop
+
+theorem gaussianPhi_integrable : Integrable gaussianPhi := by
+  apply (radial_moment_integrable (b:=1) (by norm_num) 0).mono'
+    gaussianPhi_continuous.aestronglyMeasurable
+  filter_upwards [] with x
+  change ‖((exp (-‖x‖^2):ℝ):ℂ)‖ ≤ gaussianWeight 1 0 x
+  rw [Complex.norm_real,Real.norm_of_nonneg (Real.exp_pos _).le]
+  simp [gaussianWeight]
+
+theorem gaussianPhi_hasFDerivAt (x : E3) :
+    HasFDerivAt gaussianPhi
+      ((-2*exp (-‖x‖^2)) • (Complex.ofRealCLM.comp ((innerSL ℝ) x))) x := by
+  have hn := ((hasFDerivAt_id x).norm_sq).neg.exp
+  have hh := Complex.ofRealCLM.hasFDerivAt.comp x hn
+  convert hh using 1
+  · rfl
+  · ext y
+    simp [ContinuousLinearMap.comp_apply,Complex.ofRealCLM_apply,Complex.real_smul]
+    push_cast
+    ring
+
+theorem gaussianPhi_fderiv (x : E3) :
+    fderiv ℝ gaussianPhi x = (-2*exp (-‖x‖^2)) • (Complex.ofRealCLM.comp ((innerSL ℝ) x)) :=
+  (gaussianPhi_hasFDerivAt x).fderiv
+
+theorem gaussianPhi_fderiv_integrable : Integrable (fderiv ℝ gaussianPhi) := by
+  have hcont : Continuous (fderiv ℝ gaussianPhi) := by
+    have h : ContDiff ℝ 1 gaussianPhi := by
+      change ContDiff ℝ 1 (fun x : E3 => Complex.ofRealCLM (exp (-‖x‖^2)))
+      exact Complex.ofRealCLM.contDiff.comp (contDiff_norm_sq ℝ (n:=1) (E:=E3)).neg.exp
+    exact h.continuous_fderiv (by norm_num)
+  apply ((radial_moment_integrable (b:=1) (by norm_num) 1).const_mul 2).mono'
+    hcont.aestronglyMeasurable
+  filter_upwards [] with x
+  rw [gaussianPhi_fderiv,norm_smul,Real.norm_eq_abs,abs_mul,abs_neg,abs_of_nonneg (by positivity : (0:ℝ)≤2),abs_of_nonneg (Real.exp_pos _).le]
+  have hCLM : ‖Complex.ofRealCLM.comp ((innerSL ℝ) x)‖ ≤ ‖x‖ := by
+    calc
+      _ ≤ ‖Complex.ofRealCLM‖ * ‖(innerSL ℝ) x‖ := ContinuousLinearMap.opNorm_comp_le _ _
+      _ ≤ _ := by
+        have ho : ‖Complex.ofRealCLM‖≤1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun z => by simp [Complex.ofRealCLM_apply])
+        simpa using mul_le_mul_of_nonneg_right ho (norm_nonneg ((innerSL ℝ) x))
+  unfold gaussianWeight
+  simp only [pow_one,neg_mul,one_mul]
+  calc
+    _ ≤ (2*exp (-‖x‖^2))*‖x‖ := mul_le_mul_of_nonneg_left hCLM (by positivity)
+    _ = _ := by ring
+
+theorem gaussianPhi_fourier (w : E3) :
+    𝓕 gaussianPhi w = ((π^(3/2:ℝ):ℝ):ℂ) * ((exp (-π^2*‖w‖^2):ℝ):ℂ) := by
+  have h := fourier_gaussian_innerProductSpace (b:=1) (by norm_num) w
+  have he : (fun x : E3 => Complex.exp (-1*↑‖x‖^2)) = gaussianPhi := by
+    funext x
+    unfold gaussianPhi
+    rw [Complex.ofReal_exp]
+    push_cast
+    ring
+  rw [he] at h
+  have hdim : Module.finrank ℝ E3=3 := by simp [E3]
+  rw [h,hdim]
+  norm_num
+  rw [Complex.ofReal_cpow Real.pi_nonneg]
+  push_cast
+  ring
+
+theorem gaussianPhi_directional (x : E3) (j : Fin 3) :
+    (fderiv ℝ gaussianPhi x) (ATK.LigacaoNS.e j) =
+      (-2:ℂ) * (x.ofLp j : ℂ)*gaussianPhi x := by
+  rw [gaussianPhi_fderiv]
+  have hinner : ⟪x, ATK.LigacaoNS.e j⟫ = x.ofLp j := by
+    rw [real_inner_comm]
+    simp [ATK.LigacaoNS.e,EuclideanSpace.inner_single_left]
+  simp [ContinuousLinearMap.comp_apply, gaussianPhi, hinner, Complex.real_smul]
+  push_cast
+  ring
+
+theorem gaussianPhi_fourier_directional (w : E3) (j : Fin 3) :
+    𝓕 (fun x : E3 => (-2:ℂ)*(x.ofLp j : ℂ)*gaussianPhi x) w =
+      (2*↑π*Complex.I)*(w.ofLp j : ℂ) * (𝓕 gaussianPhi w) := by
+  have hf := Real.fourier_fderiv gaussianPhi_integrable
+    (fun x => (gaussianPhi_hasFDerivAt x).differentiableAt) gaussianPhi_fderiv_integrable
+  have h := congrArg (fun F : E3 →L[ℝ] ℂ => F (ATK.LigacaoNS.e j)) (congrFun hf w)
+  change (𝓕 (fderiv ℝ gaussianPhi) w) (ATK.LigacaoNS.e j) = _ at h
+  rw [Real.fourier_continuousLinearMap_apply gaussianPhi_fderiv_integrable,VectorFourier.fourierSMulRight_apply] at h
+  have hinner : ⟪w, ATK.LigacaoNS.e j⟫ = w.ofLp j := by
+    rw [real_inner_comm]
+    simp [ATK.LigacaoNS.e,EuclideanSpace.inner_single_left]
+  simp_rw [gaussianPhi_directional] at h
+  have hinner' : ((innerSL ℝ) w) (ATK.LigacaoNS.e j) = w.ofLp j := hinner
+  simpa [hinner', Complex.real_smul,smul_eq_mul,mul_assoc] using h
+
+#print axioms gaussianPhi_integrable
+#print axioms gaussianPhi_hasFDerivAt
+#print axioms gaussianPhi_fderiv_integrable
+#print axioms gaussianPhi_fourier
+#print axioms gaussianPhi_fourier_directional
+
+theorem negative_norm_sq_temperate : Function.HasTemperateGrowth (fun x : E3 => -‖x‖^2) := by
+  let p (j : Fin 3) := EuclideanSpace.proj (𝕜:=ℝ) j
+  have hp (j : Fin 3) := (p j).hasTemperateGrowth
+  have hh := (((hp 0).mul (hp 0)).add ((hp 1).mul (hp 1))).add ((hp 2).mul (hp 2))
+  convert hh.neg using 1
+  funext x
+  have hnorm := EuclideanSpace.norm_sq_eq x
+  rw [Fin.sum_univ_three] at hnorm
+  simp only [Real.norm_eq_abs,sq_abs] at hnorm
+  change -‖x‖^2 = -((x.ofLp 0*x.ofLp 0+x.ofLp 1*x.ofLp 1)+x.ofLp 2*x.ofLp 2)
+  rw [hnorm]
+  ring
+
+theorem temperate_finite_derivatives (g : E3 → ℝ) (hg : Function.HasTemperateGrowth g)
+    (n : ℕ) : ∃ p : ℕ, ∃ C : ℝ, 1≤C ∧
+      ∀ i ≤ n, ∀ x, ‖iteratedFDeriv ℝ i g x‖ ≤ C*(1+‖x‖)^p := by
+  induction n with
+  | zero =>
+    obtain ⟨p,C,hC⟩ := hg.2 0
+    refine ⟨p,max 1 C,le_max_left _ _,?_⟩
+    intro i hi x
+    have hzero : i=0 := Nat.eq_zero_of_le_zero hi
+    rw [hzero]
+    exact (hC x).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity))
+  | succ n ih =>
+    obtain ⟨p,C,hC,h⟩ := ih
+    obtain ⟨q,D,hD⟩ := hg.2 (n+1)
+    refine ⟨max p q,max C (max 1 D),hC.trans (le_max_left _ _),?_⟩
+    intro i hi x
+    have hx : 1≤1+‖x‖ := by linarith [norm_nonneg x]
+    have hd : 0≤max C (max 1 D) := by linarith [hC.trans (le_max_left C (max 1 D))]
+    by_cases he : i=n+1
+    · rw [he]
+      calc
+        _ ≤ D*(1+‖x‖)^q := hD x
+        _ ≤ max C (max 1 D)*(1+‖x‖)^q := mul_le_mul_of_nonneg_right ((le_max_right 1 D).trans (le_max_right C (max 1 D))) (by positivity)
+        _ ≤ _ := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hx (le_max_right p q)) hd
+    · have hi' : i≤n := by omega
+      calc
+        _ ≤ C*(1+‖x‖)^p := h i hi' x
+        _ ≤ max C (max 1 D)*(1+‖x‖)^p := mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)
+        _ ≤ _ := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hx (le_max_left p q)) hd
+
+theorem iteratedDeriv_exp_exact (n : ℕ) : iteratedDeriv n exp = exp := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [iteratedDeriv_succ,ih,Real.deriv_exp]
+
+theorem gaussian_real_decay (k n : ℕ) :
+    ∃ B : ℝ, ∀ x : E3, ‖x‖^k * ‖iteratedFDeriv ℝ n (fun x : E3 => exp (-‖x‖^2)) x‖ ≤ B := by
+  let g := fun x : E3 => -‖x‖^2
+  have hg : Function.HasTemperateGrowth g := negative_norm_sq_temperate
+  obtain ⟨p,C,hC,hCg⟩ := temperate_finite_derivatives g hg n
+  let M := k+p*n
+  refine ⟨(n.factorial:ℝ)*C^n*2^M*(M.factorial:ℝ)*exp 1,?_⟩
+  intro x
+  let D := C*(1+‖x‖)^p
+  have hD : 1≤D := by
+    change 1≤C*(1+‖x‖)^p
+    have hp : 1≤(1+‖x‖)^p := one_le_pow₀ (by linarith [norm_nonneg x])
+    nlinarith [mul_nonneg (sub_nonneg.mpr hC) (sub_nonneg.mpr hp)]
+  have hcomp := norm_iteratedFDeriv_comp_le (g:=exp) (f:=g) (n:=n) Real.contDiff_exp hg.1 (by norm_num) x
+    (C:=exp (g x)) (D:=D)
+    (fun i _ => by rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv,iteratedDeriv_exp_exact,Real.norm_of_nonneg (Real.exp_pos _).le])
+    (fun i hi hni => (hCg i hni x).trans (by simpa [pow_one] using pow_le_pow_right₀ hD hi))
+  have hmul := mul_le_mul_of_nonneg_left hcomp (pow_nonneg (norm_nonneg x) k)
+  have hnorm : ‖x‖^k≤(1+‖x‖)^k := pow_le_pow_left₀ (norm_nonneg x) (by linarith) k
+  have hbase : 1+‖x‖≤2*(1+‖x‖^2) := by nlinarith [sq_nonneg (‖x‖-1/2)]
+  have hpow := pow_le_pow_left₀ (by positivity : 0≤1+‖x‖) hbase M
+  rw [mul_pow] at hpow
+  have hfactor : (1+‖x‖^2)^M ≤ (M.factorial:ℝ)*exp (1+‖x‖^2) := by
+    have h := Real.pow_div_factorial_le_exp (1+‖x‖^2) (by positivity) M
+    have hn : 0<(M.factorial:ℝ) := by exact_mod_cast Nat.factorial_pos M
+    exact (div_le_iff₀ hn).mp h |>.trans_eq (mul_comm _ _)
+  have hdec : (1+‖x‖)^M * exp (-‖x‖^2) ≤ 2^M*(M.factorial:ℝ)*exp 1 := by
+    calc
+      _ ≤ (2^M*(1+‖x‖^2)^M)*exp (-‖x‖^2) := mul_le_mul_of_nonneg_right hpow (Real.exp_pos _).le
+      _ ≤ (2^M*((M.factorial:ℝ)*exp (1+‖x‖^2)))*exp (-‖x‖^2) := by gcongr
+      _ = _ := by
+        have he : exp (1+‖x‖^2)*exp (-‖x‖^2) = exp 1 := by rw [←Real.exp_add]; congr 1; ring
+        calc
+          _ = 2^M*(M.factorial:ℝ)*(exp (1+‖x‖^2)*exp (-‖x‖^2)) := by ring
+          _ = _ := by rw [he]
+  change ‖x‖^k * ‖iteratedFDeriv ℝ n (exp ∘ g) x‖ ≤ _
+  calc
+    _ ≤ ‖x‖^k*((n.factorial:ℝ)*exp (g x)*D^n) := hmul
+    _ ≤ (1+‖x‖)^k*((n.factorial:ℝ)*exp (g x)*D^n) := by gcongr
+    _ = (n.factorial:ℝ)*C^n*((1+‖x‖)^M*exp (-‖x‖^2)) := by
+      unfold D M g
+      rw [mul_pow,←pow_mul,pow_add]
+      ring
+    _ ≤ _ := by
+      have h := mul_le_mul_of_nonneg_left hdec (show 0≤(n.factorial:ℝ)*C^n by positivity)
+      linarith only [h]
+
+noncomputable def gaussianScalarSchwartz : SchwartzMap E3 ℝ :=
+  ⟨fun x => exp (-‖x‖^2), (Real.contDiff_exp.comp (contDiff_norm_sq ℝ).neg), gaussian_real_decay⟩
+
+theorem gaussianScalarSchwartz_apply (x : E3) :
+    gaussianScalarSchwartz x = exp (-‖x‖^2) := rfl
+
+noncomputable def gaussianSwirl (ε : ℝ) : SchwartzMap E3 E3 :=
+  ε • ((SchwartzMap.postcompCLM ((ContinuousLinearMap.id ℝ ℝ).smulRight (ATK.LigacaoNS.e 0)))
+      (LineDeriv.lineDerivOp (ATK.LigacaoNS.e 1) gaussianScalarSchwartz)
+    - (SchwartzMap.postcompCLM ((ContinuousLinearMap.id ℝ ℝ).smulRight (ATK.LigacaoNS.e 1)))
+      (LineDeriv.lineDerivOp (ATK.LigacaoNS.e 0) gaussianScalarSchwartz))
+
+theorem gaussianScalar_derivative (x : E3) (j : Fin 3) :
+    (LineDeriv.lineDerivOp (ATK.LigacaoNS.e j) gaussianScalarSchwartz) x =
+      -2*(x.ofLp j)*exp (-‖x‖^2) := by
+  rw [SchwartzMap.lineDerivOp_apply_eq_fderiv]
+  have hf : HasFDerivAt (fun x : E3 => exp (-‖x‖^2)) (exp (-‖x‖^2) • -((2:ℕ) • (innerSL ℝ) x)) x := by
+    simpa only [id_eq, ContinuousLinearMap.comp_id, Pi.neg_apply] using ((hasFDerivAt_id x).norm_sq).neg.exp
+  change (fderiv ℝ (fun x : E3 => exp (-‖x‖^2)) x) _ = _
+  rw [hf.fderiv]
+  have hi : ((innerSL ℝ) x) (ATK.LigacaoNS.e j) = x.ofLp j := by
+    rw [innerSL_apply_apply,real_inner_comm]
+    simp [ATK.LigacaoNS.e,EuclideanSpace.inner_single_left]
+  simp [hi]; ring
+
+theorem gaussianSwirl_component (ε : ℝ) (x : E3) (j : Fin 3) :
+    (gaussianSwirl ε x).ofLp j =
+      if j=0 then -2*ε*x.ofLp 1*exp (-‖x‖^2)
+      else if j=1 then 2*ε*x.ofLp 0*exp (-‖x‖^2) else 0 := by
+  unfold gaussianSwirl
+  rw [smul_apply,sub_apply]
+  simp only [SchwartzMap.postcompCLM_apply,ContinuousLinearMap.smulRight_apply,
+    ContinuousLinearMap.id_apply,gaussianScalar_derivative]
+  fin_cases j <;> simp [ATK.LigacaoNS.e] <;> ring
+
+#print axioms gaussian_real_decay
+#print axioms gaussianScalarSchwartz
+#print axioms gaussianSwirl
+#print axioms gaussianSwirl_component
+
+
+theorem fourier_scalar_const_mul (z : ℂ) (f : E3 → ℂ) (w : E3) :
+    𝓕 (fun x => z*f x) w = z*𝓕 f w := by
+  rw [Real.fourier_eq',Real.fourier_eq',←integral_const_mul]
+  apply integral_congr_ae
+  filter_upwards [] with x
+  simp only [smul_eq_mul]
+  ring
+
+theorem v0S_coordinate (S : SchwartzMap E3 E3) (w : E3) (j : Fin 3) :
+    (v0S S w).ofLp j = 𝓕 (fun x : E3 => ((S x).ofLp j : ℂ)) w := by
+  rw [v0S_eq,Real.fourier_eq,proj_integral ((Real.fourierIntegral_convergent_iff w).mpr (u0c S).integrable),Real.fourier_eq]
+  apply integral_congr_ae
+  filter_upwards [] with x
+  simp [Circle.smul_def,PiLp.smul_apply,u0c_apply,cx_apply,smul_eq_mul]
+
+theorem gaussianSwirl_fourier_component (ε : ℝ) (w : E3) (j : Fin 3) :
+    (v0S (gaussianSwirl ε) w).ofLp j =
+      if j=0 then (2*↑π*Complex.I)*(ε:ℂ)*(w.ofLp 1 : ℂ)*(𝓕 gaussianPhi w)
+      else if j=1 then -(2*↑π*Complex.I)*(ε:ℂ)*(w.ofLp 0 : ℂ)*(𝓕 gaussianPhi w) else 0 := by
+  rw [v0S_coordinate]
+  fin_cases j
+  · simp only [Fin.isValue,Fin.reduceFinMk,ite_true]
+    have he : (fun x : E3 => (((gaussianSwirl ε x).ofLp 0):ℂ)) =
+        fun x : E3 => (ε:ℂ)*((-2:ℂ)*(x.ofLp 1 : ℂ)*gaussianPhi x) := by
+      funext x
+      rw [gaussianSwirl_component]
+      simp [gaussianPhi]
+      ring
+    rw [he,fourier_scalar_const_mul,gaussianPhi_fourier_directional]
+    ring
+  · simp only [Fin.isValue,Fin.reduceFinMk,Fin.reduceEq,ite_false,ite_true]
+    have he : (fun x : E3 => (((gaussianSwirl ε x).ofLp 1):ℂ)) =
+        fun x : E3 => (-ε:ℂ)*((-2:ℂ)*(x.ofLp 0 : ℂ)*gaussianPhi x) := by
+      funext x
+      rw [gaussianSwirl_component]
+      simp [gaussianPhi]
+      ring
+    rw [he,fourier_scalar_const_mul,gaussianPhi_fourier_directional]
+    ring
+  · simp only [Fin.isValue,Fin.reduceFinMk,Fin.reduceEq,ite_false]
+    have he : (fun x : E3 => (((gaussianSwirl ε x).ofLp 2):ℂ)) = 0 := by
+      funext x
+      rw [gaussianSwirl_component]
+      simp
+    rw [he]
+    simp [Real.fourier_eq']
+
+theorem gaussianPhi_fourier_norm_sq (w : E3) :
+    ‖𝓕 gaussianPhi w‖^2 = π^3*exp (-2*π^2*‖w‖^2) := by
+  rw [gaussianPhi_fourier,Complex.norm_mul,Complex.norm_real,Complex.norm_real,
+    Real.norm_of_nonneg (by positivity),Real.norm_of_nonneg (Real.exp_pos _).le,mul_pow]
+  have hp : (π^(3/2:ℝ))^2 = π^3 := by
+    rw [pow_two,←Real.rpow_add Real.pi_pos,show (3/2:ℝ)+3/2=(↑(3:ℕ):ℝ) by norm_num,Real.rpow_natCast]
+  rw [hp,←Real.exp_nat_mul]
+  norm_num
+  ring
+
+theorem gaussianSwirl_profile (ε : ℝ) (w : E3) :
+    ‖v0S (gaussianSwirl ε) w‖^2 = gaussianDensity ε (2*π^2) w := by
+  rw [EuclideanSpace.norm_sq_eq,Fin.sum_univ_three]
+  simp only [gaussianSwirl_fourier_component,Fin.isValue,Fin.reduceEq,ite_true,ite_false,norm_zero,zero_pow (by decide : (2:ℕ)≠0),add_zero]
+  simp only [Complex.norm_mul,Complex.norm_I,mul_one,norm_neg,Complex.norm_real,mul_pow]
+  simp only [Real.norm_eq_abs,sq_abs,gaussianPhi_fourier_norm_sq]
+  have htwo : ‖(2:ℂ)‖=(2:ℝ) := by norm_num
+  rw [htwo]
+  unfold gaussianDensity
+  ring
+
+theorem gaussianSwirl_nonzero {ε : ℝ} (hε : ε≠0) :
+    (gaussianSwirl ε : E3 → E3) ≠ (fun _ => 0) := by
+  intro h
+  have hx := congrArg (fun f : E3 → E3 => (f (ATK.LigacaoNS.e 1)).ofLp 0) h
+  change (gaussianSwirl ε (ATK.LigacaoNS.e 1)).ofLp 0 = 0 at hx
+  rw [gaussianSwirl_component] at hx
+  simp [ATK.LigacaoNS.e] at hx
+  exact hε hx
+
+theorem gaussianSwirl_excludes_current_cover (hν : 0<(43/20:ℝ)) :
+    ¬ ATK.NSScaledSmallDataO3.ScaledSmallData (43/20) (gaussianSwirl (27/10)) ∧
+    T₀ (dadoNS (43/20) hν (gaussianSwirl (27/10))).c (dadoNS (43/20) hν (gaussianSwirl (27/10))).M₀ <
+      safeTime (4*π^2*(43/20:ℝ)) (Q 0 (v0S (gaussianSwirl (27/10)))) ∧
+    ¬ PicardIntegratedCertificate (43/20) hν (gaussianSwirl (27/10)) :=
+  gaussian_profile_excludes_current_cover _ hν (gaussianSwirl_profile _)
+
+#print axioms gaussianSwirl_fourier_component
+#print axioms gaussianSwirl_profile
+#print axioms gaussianSwirl_nonzero
+#print axioms gaussianSwirl_excludes_current_cover
+
+
+theorem gaussian_coordinate_deriv (x : E3) (i j : Fin 3) :
+    (fderiv ℝ (fun y : E3 => y.ofLp i * exp (-‖y‖^2)) x) (ATK.LigacaoNS.e j) =
+      ((if j=i then 1 else 0 : ℝ)-2*x.ofLp i*x.ofLp j)*exp (-‖x‖^2) := by
+  have hf : HasFDerivAt (fun x : E3 => exp (-‖x‖^2)) (exp (-‖x‖^2) • -((2:ℕ) • (innerSL ℝ) x)) x := by
+    simpa only [id_eq, ContinuousLinearMap.comp_id, Pi.neg_apply] using ((hasFDerivAt_id x).norm_sq).neg.exp
+  have hp := (EuclideanSpace.proj (𝕜:=ℝ) i).hasFDerivAt (x:=x)
+  have h := hp.mul hf
+  change HasFDerivAt (fun y : E3 => y.ofLp i * exp (-‖y‖^2)) _ x at h
+  rw [h.fderiv]
+  have hi : ((innerSL ℝ) x) (ATK.LigacaoNS.e j) = x.ofLp j := by
+    rw [innerSL_apply_apply,real_inner_comm]
+    simp [ATK.LigacaoNS.e,EuclideanSpace.inner_single_left]
+  by_cases hij : i=j
+  · subst j; simp [hi,ATK.LigacaoNS.e]; ring
+  · have hji : j≠i := Ne.symm hij
+    simp [hi,ATK.LigacaoNS.e,hij,hji]; ring
+
+theorem swirl_proj_deriv (S : SchwartzMap E3 E3) (x : E3) (j : Fin 3) :
+    ((fderiv ℝ (S : E3 → E3) x) (ATK.LigacaoNS.e j)).ofLp j =
+      (fderiv ℝ (fun y : E3 => (S y).ofLp j) x) (ATK.LigacaoNS.e j) := by
+  have h := ((EuclideanSpace.proj (𝕜:=ℝ) j).hasFDerivAt).comp x S.differentiableAt.hasFDerivAt
+  change HasFDerivAt (fun y : E3 => (S y).ofLp j) _ x at h
+  rw [h.fderiv]
+  rfl
+
+theorem gaussianSwirl_div_free (ε : ℝ) (x : E3) : ATK.LigacaoNS.div (gaussianSwirl ε) x = 0 := by
+  unfold ATK.LigacaoNS.div ATK.LigacaoNS.dX
+  rw [Fin.sum_univ_three,swirl_proj_deriv,swirl_proj_deriv,swirl_proj_deriv]
+  have he0 : (fun y : E3 => (gaussianSwirl ε y).ofLp 0) =
+        fun y : E3 => (-2*ε)*(y.ofLp 1*exp (-‖y‖^2)) := by
+    funext y; rw [gaussianSwirl_component]; norm_num; ring
+  have he1 : (fun y : E3 => (gaussianSwirl ε y).ofLp 1) =
+        fun y : E3 => (2*ε)*(y.ofLp 0*exp (-‖y‖^2)) := by
+    funext y; rw [gaussianSwirl_component]; norm_num; ring
+  have he2 : (fun y : E3 => (gaussianSwirl ε y).ofLp 2) = fun _ : E3 => 0 := by
+    funext y; rw [gaussianSwirl_component]; norm_num
+  have hd (i : Fin 3) : DifferentiableAt ℝ (fun y : E3 => y.ofLp i * exp (-‖y‖^2)) x := by
+    exact (EuclideanSpace.proj (𝕜:=ℝ) i).differentiableAt.mul
+      ((Real.contDiff_exp.comp (contDiff_norm_sq ℝ (n:=1) (E:=E3)).neg).differentiable (by norm_num : (1:WithTop ℕ∞)≠0) x)
+  rw [he0,he1,he2,fderiv_const_mul (hd 1),fderiv_const_mul (hd 0)]
+  simp only [smul_apply,smul_eq_mul]
+  rw [gaussian_coordinate_deriv,gaussian_coordinate_deriv]
+  simp
+  ring
+
+theorem gaussianSwirl_critical_exact (ε : ℝ) :
+    (∫ ξ : E3, ‖ξ‖ * ‖v0S (gaussianSwirl ε) ξ‖^2) = 4/3*ε^2 := by
+  simp_rw [gaussianSwirl_profile]
+  have h := gaussianMoment_initial_critical ε
+  simpa [gaussianMoment] using h
+
+theorem gaussianSwirl_critical_small :
+    (∫ ξ : E3, ‖ξ‖ * ‖v0S (gaussianSwirl (27/10)) ξ‖^2) < π*(43/20:ℝ)^2 := by
+  rw [gaussianSwirl_critical_exact]
+  exact gaussian_critical_numeric
+
+/-- Concrete nonempty residual datum: the actual Schwartz field, not a free
+parameter or an abstract density. The critical small-data *inequality* is
+verified; the critical PDE continuation theorem is still required. -/
+theorem gaussianSwirl_residual_nonempty :
+    ∃ (ν : ℝ) (hν : 0<ν) (S : SchwartzMap E3 E3),
+      (∀ x, ATK.LigacaoNS.div S x=0) ∧ (S : E3 → E3) ≠ (fun _ => 0) ∧
+      ¬ ATK.NSScaledSmallDataO3.ScaledSmallData ν S ∧
+      T₀ (dadoNS ν hν S).c (dadoNS ν hν S).M₀ < safeTime (4*π^2*ν) (Q 0 (v0S S)) ∧
+      ¬ PicardIntegratedCertificate ν hν S ∧
+      (∫ ξ : E3, ‖ξ‖*‖v0S S ξ‖^2) < π*ν^2 := by
+  have hν : 0<(43/20:ℝ) := by norm_num
+  have h := gaussianSwirl_excludes_current_cover hν
+  exact ⟨43/20,hν,gaussianSwirl (27/10),gaussianSwirl_div_free _,gaussianSwirl_nonzero (by norm_num),
+    h.1,h.2.1,h.2.2,gaussianSwirl_critical_small⟩
+
+#print axioms gaussianSwirl_div_free
+#print axioms gaussianSwirl_critical_exact
+#print axioms gaussianSwirl_residual_nonempty
+
+theorem gaussianSwirl_no_band_rational (hν : 0<(43/20:ℝ)) :
+    ¬ PicardBandCertificate (43/20) hν (gaussianSwirl (27/10)) :=
+  gaussian_profile_no_band_rational _ hν (gaussianSwirl_profile _)
+
+/-- The Gaussian also lies below the threshold from the angularly improved
+Fourier convolution estimate, if that PDE estimate is established. This
+theorem is only the exact numerical comparison, not that analytic estimate. -/
+theorem gaussianSwirl_angular_threshold :
+    (∫ ξ : E3, ‖ξ‖ * ‖v0S (gaussianSwirl (27/10)) ξ‖^2) < 8*(43/20:ℝ)^2/π := by
+  rw [gaussianSwirl_critical_exact,lt_div_iff₀ Real.pi_pos]
+  nlinarith [Real.pi_lt_d2]
+
+#print axioms gaussianSwirl_no_band_rational
+#print axioms gaussianSwirl_angular_threshold
+
+#print axioms gaussianPhi
+#print axioms gaussianPhi_continuous
+#print axioms gaussianPhi_fderiv
+#print axioms gaussianPhi_directional
+#print axioms negative_norm_sq_temperate
+#print axioms temperate_finite_derivatives
+#print axioms iteratedDeriv_exp_exact
+#print axioms gaussianScalarSchwartz_apply
+#print axioms gaussianScalar_derivative
+#print axioms fourier_scalar_const_mul
+#print axioms v0S_coordinate
+#print axioms gaussianPhi_fourier_norm_sq
+#print axioms gaussian_coordinate_deriv
+#print axioms swirl_proj_deriv
+#print axioms gaussianSwirl_critical_small
 
 end ATK.NSSpectralEnergyWindow
