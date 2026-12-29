@@ -1,0 +1,124 @@
+{
+ "schema": "mcore.registro.v1/oraculo-coexistencia",
+ "data": "2026-12-29",
+ "pedido": "lógica da coexistência (09:03) e 'Avançar e formalizar todas as premissas sem citar o próprio problema' (09:04)",
+ "modulo": "atk-kernel/ATK/Oraculo/Coexistencia20261229.lean",
+ "compilacao": "Lean 4.34.1 local (cadeia reconstruída); pino 4.35 aguarda decisão; registro/oraculo/axiomas_coexistencia_434.log",
+ "lei_geral": {
+  "coexistencia": "folha ↔ ∀ j, G j e peças de S provadas ⇒ folha ↔ ∀ j ∉ S, G j",
+  "rejeicao_peca_unica": "uma só peça aberta ⇒ ela (com as provadas) implica a folha ⇒ decomposição rejeitada",
+  "limite": "o resíduo inteiro é sempre equivalente à folha (ATK.MapaLacunas.sem_elo_estritamente_mais_fraco); a decomposição localiza o que falta, não o diminui"
+ },
+ "folhas": [
+  {
+   "campo": "rh",
+   "folha": "RH.produtor",
+   "pecas": "Z σ₀ (semiplano Re s ≥ σ₀ sem zeros), σ₀ > 1/2",
+   "pecas_provadas_no_kernel": "σ₀ ≥ 1 (Z_um, Z_mono)",
+   "residuo": "ResiduoRH: ∀ σ₀, 1/2 < σ₀ < 1 → Z σ₀",
+   "teorema": "ATK.Oraculo.Coexistencia.rh_iff_residuo",
+   "teste_anticircular": "aceita: peças em cadeia (Z_mono), cada Z σ₀ com σ₀ < 1 só implica as de cima"
+  },
+  {
+   "campo": "beal",
+   "folha": "Beal.produtor = ExclusaoResidualFinal",
+   "pecas": "PecaBeal x y z (triplo de ResidualFinal)",
+   "pecas_provadas_no_kernel": "nenhuma dentro do resíduo (os triplos com mdc ≥ 3 já saíram antes)",
+   "residuo": "ResiduoBeal: ∀ triplo residual, PecaBeal",
+   "teorema": "ATK.Oraculo.Coexistencia.beal_iff_residuo",
+   "teste_anticircular": "aceita: infinitos triplos, nenhum conhecido que implique os outros"
+  },
+  {
+   "campo": "nsO3",
+   "folha": "NS.produtorO3 modeloNS",
+   "pecas": "PecaNS u₀ (dado inicial)",
+   "pecas_provadas_no_kernel": "nenhuma no kernel",
+   "residuo": "∀ u₀, PecaNS modeloNS u₀",
+   "teorema": "ATK.Oraculo.Coexistencia.ns_iff_pecas",
+   "teste_anticircular": "aceita: um dado inicial não implica os outros"
+  },
+  {
+   "campo": "pnp",
+   "folha": "PNP.produtorO4 modeloPNP SAT",
+   "pecas": "função característica χ de SAT",
+   "pecas_provadas_no_kernel": "nenhuma",
+   "residuo": "a própria folha",
+   "teorema": "ATK.Oraculo.Coexistencia.pnp_chi_unica",
+   "teste_anticircular": "rejeitada: só existe uma χ (pnp_chi_unica), então a peça única é a folha; falta decompor por máquina"
+  },
+  {
+   "campo": "bsdB6",
+   "folha": "BSD.ponteB6",
+   "pecas": "PecaB6 E (curva, posto analítico ≤ 1)",
+   "pecas_provadas_no_kernel": "nenhuma no kernel",
+   "residuo": "∀ E, PecaB6 E",
+   "teorema": "ATK.Oraculo.Coexistencia.b6_iff_pecas",
+   "teste_anticircular": "aceita; coexiste com O6 curva a curva (b6_o6_coexistem)"
+  },
+  {
+   "campo": "bsdO6",
+   "folha": "BSD.produtorO6",
+   "pecas": "PecaO6 E (posto analítico ≥ 2)",
+   "pecas_provadas_no_kernel": "nenhuma no kernel",
+   "residuo": "∀ E, PecaO6 E",
+   "teorema": "ATK.Oraculo.Coexistencia.o6_iff_pecas",
+   "teste_anticircular": "aceita"
+  },
+  {
+   "campo": "bsdO7",
+   "folha": "BSD.produtorO7",
+   "pecas": "PecaO7 E (fórmula refinada)",
+   "pecas_provadas_no_kernel": "nenhuma no kernel",
+   "residuo": "∀ E, PecaO7 E",
+   "teorema": "ATK.Oraculo.Coexistencia.o7_iff_pecas",
+   "teste_anticircular": "aceita"
+  },
+  {
+   "campo": "hodgeB5",
+   "folha": "Hodge.ponteB5 H",
+   "pecas": "PecaB5 X p (p ≤ 1 ou dim X ≤ p + 1)",
+   "pecas_provadas_no_kernel": "nenhuma no kernel",
+   "residuo": "∀ X p, PecaB5 X p",
+   "teorema": "ATK.Oraculo.Coexistencia.b5_iff_pecas",
+   "teste_anticircular": "aceita; depende do modelo H"
+  },
+  {
+   "campo": "hodgeO5",
+   "folha": "Hodge.produtorO5 H",
+   "pecas": "PecaO5 X p (2 ≤ p ≤ dim X − 2)",
+   "pecas_provadas_no_kernel": "nenhuma no kernel",
+   "residuo": "∀ X p, PecaO5 X p",
+   "teorema": "ATK.Oraculo.Coexistencia.o5_iff_pecas",
+   "teste_anticircular": "aceita; depende do modelo H"
+  },
+  {
+   "campo": "ymB7",
+   "folha": "YM.ponteB7 Y",
+   "pecas": "PecaB7 G (grupo)",
+   "pecas_provadas_no_kernel": "nenhuma no kernel",
+   "residuo": "∀ G, PecaB7 G",
+   "teorema": "ATK.Oraculo.Coexistencia.b7_iff_pecas",
+   "teste_anticircular": "aceita; coexiste com O8 grupo a grupo (b7_o8_coexistem)"
+  },
+  {
+   "campo": "ymO8",
+   "folha": "YM.produtorO8 Y",
+   "pecas": "PecaO8 G (grupo compacto simples)",
+   "pecas_provadas_no_kernel": "nenhuma no kernel",
+   "residuo": "∀ G, PecaO8 G",
+   "teorema": "ATK.Oraculo.Coexistencia.o8_iff_pecas",
+   "teste_anticircular": "aceita; depende do modelo Y"
+  }
+ ],
+ "coexistencias_entre_folhas": [
+  "b6_o6_coexistem: PecaB6 E ∧ PecaO6 E ⇒ rank E = posto analítico E",
+  "b7_o8_coexistem: PecaB7 G ∧ PecaO8 G ⇒ teoria quântica com lacuna para G"
+ ],
+ "rodadas": {
+  "1": "formalizar as decomposições: 11 de 11 compiladas, 10 aceitas, 1 rejeitada (pnp)",
+  "2": "procurar peças provadas no kernel: só RH (σ₀ ≥ 1); nas outras 10 nenhuma",
+  "parada": "duas rodadas sem nenhuma folha fechada: parou"
+ },
+ "delta_registro": 0,
+ "estado": "nenhuma folha fechada; FINAL_ROOT_CLASSICAL 0/7"
+}

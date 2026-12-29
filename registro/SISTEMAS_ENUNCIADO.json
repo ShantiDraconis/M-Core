@@ -1,0 +1,147 @@
+{
+ "schema": "mcore.registro.v1/sistemas-enunciado",
+ "regra": "reformulação; só conta para o problema clássico com fiel_i aceito pelo kernel; nada aqui prova resíduo nulo",
+ "lean": [
+  "atk-kernel/ATK/Sistemas/Leis.lean",
+  "atk-kernel/ATK/Sistemas/Enunciados.lean"
+ ],
+ "kernel": "AGUARDA_KERNEL (não compilado)",
+ "leis_compartilhadas": {
+  "provadas_no_fonte": [
+   "compressao_produto",
+   "compressao_anula",
+   "defeito_vazio_iff",
+   "defeito_nat_zero_iff",
+   "lacuna_pos",
+   "tendsto_iff_hyper",
+   "tendsto_iff_hyper_seq"
+  ],
+  "obrigacoes": [
+   "CompressaoReciproca",
+   "ExpoentePolinomial"
+  ]
+ },
+ "sistemas": [
+  {
+   "problema": "RH",
+   "dominio": "ℕ (dimensão N)",
+   "residuo": "D_N (distância de Báez-Duarte ao quadrado), a_N = 1 − D_{N+1}/D_N",
+   "anula": "Tendsto DN atTop (𝓝 0)",
+   "produtor": "Σ a_n = ∞",
+   "consumidor": "RiemannHypothesis",
+   "leis": [
+    "compressao_produto",
+    "compressao_anula",
+    "tendsto_iff_hyper"
+   ],
+   "fidelidade": "PARCIAL: anula ⇒ RH provado (baezDuarteCriterion); RH ⇒ anula é a obrigação FielReciproca (PROOF_REQUIRED)",
+   "teoremas": [
+    "recorrencia: D_{n+1} = (1 − a_n) D_n",
+    "a_mem: a_n ∈ [0,1]",
+    "anula_de_compressao: Σ a_n = ∞ ⇒ D_N → 0",
+    "consumidor_de_produtor: Σ a_n = ∞ ⇒ RH",
+    "anula_iff_infinitesimal"
+   ],
+   "residuo_provadamente_nulo": false
+  },
+  {
+   "problema": "Beal",
+   "dominio": "ℕ⁶ (A,B,C,x,y,z)",
+   "residuo": "configurações admissíveis primitivas (mdc = 1)",
+   "anula": "∀ admissível, 1 < mdc(A,B,C)",
+   "produtor": "∀ admissível, mdc ≠ 1",
+   "consumidor": "BealConjecture",
+   "leis": [
+    "one_lt_gcd_iff"
+   ],
+   "fidelidade": "PROVADA: fiel (sai da definição via one_lt_gcd_iff)",
+   "teoremas": [
+    "fiel"
+   ],
+   "residuo_provadamente_nulo": false
+  },
+  {
+   "problema": "NS",
+   "dominio": "dados iniciais do modelo",
+   "residuo": "enstrofia sem cota a priori",
+   "anula": "EnstrophyAPrioriBound M",
+   "produtor": "EnstrophyAPrioriBound M",
+   "consumidor": "ClayStatementA M",
+   "leis": [
+    "ns_conditional"
+   ],
+   "fidelidade": "PARCIAL: anula ⇒ Clay(A) sob a ponte B3; recíproca PROOF_REQUIRED (FielCompleta)",
+   "teoremas": [
+    "fiel_mp"
+   ],
+   "residuo_provadamente_nulo": false
+  },
+  {
+   "problema": "PNP",
+   "dominio": "linguagens do modelo",
+   "residuo": "SAT ∈ P",
+   "anula": "SATNotInP modeloPNP SAT",
+   "produtor": "SATNotInP modeloPNP SAT",
+   "consumidor": "PneNP modeloPNP",
+   "leis": [
+    "pnp_separate_exact",
+    "expoente"
+   ],
+   "fidelidade": "PROVADA: fiel (pnp_separate_exact); Γ < ∞ ⇔ polinomial é a obrigação ExpoentePolinomial",
+   "teoremas": [
+    "fiel"
+   ],
+   "residuo_provadamente_nulo": false
+  },
+  {
+   "problema": "Hodge",
+   "dominio": "variedades do modelo",
+   "residuo": "ℛ_H(X,p) = {α Hodge, não algébrica}",
+   "anula": "∀ X p, ℛ_H(X,p) = ∅",
+   "produtor": "∀ X p, ℛ_H(X,p) = ∅",
+   "consumidor": "HodgeConjecture M",
+   "leis": [
+    "defeito_vazio_iff"
+   ],
+   "fidelidade": "PROVADA: fiel (defeito_vazio_iff)",
+   "teoremas": [
+    "fiel"
+   ],
+   "residuo_provadamente_nulo": false
+  },
+  {
+   "problema": "BSD",
+   "dominio": "curvas do modelo",
+   "residuo": "Δ_rank(E) = |ord L − rank| e a fórmula forte",
+   "anula": "∀ E, Δ_rank = 0 ∧ fórmula forte",
+   "produtor": "idem",
+   "consumidor": "BSDFull M",
+   "leis": [
+    "defeito_nat_zero_iff"
+   ],
+   "fidelidade": "PROVADA: fiel_posto e fiel",
+   "teoremas": [
+    "fiel_posto",
+    "fiel"
+   ],
+   "residuo_provadamente_nulo": false
+  },
+  {
+   "problema": "YM",
+   "dominio": "grupos do modelo",
+   "residuo": "lacuna Δ = inf(σ(H) ∖ {0})",
+   "anula": "∀ G compacto simples, ∃ T, Δ > 0",
+   "produtor": "idem",
+   "consumidor": "ClayYM M",
+   "leis": [
+    "lacuna",
+    "lacuna_pos"
+   ],
+   "fidelidade": "PROVADA no modelo: fiel é Iff.rfl; a ligação do modelo ao espectro de H (L5) segue aberta",
+   "teoremas": [
+    "fiel"
+   ],
+   "residuo_provadamente_nulo": false
+  }
+ ]
+}

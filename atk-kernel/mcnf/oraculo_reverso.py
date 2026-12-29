@@ -30,7 +30,7 @@ CAMPO_LINHA = {"rh": "RH", "beal": "Beal", "nsB3": "NS", "nsO3": "NS", "pnp": "P
 EQUIVALENTE = {"rh": "ATK.ClosedMathReal.lacuna_rh_iff", "beal": "ATK.ClosedMathReal.lacuna_beal_iff",
                "pnp": "ATK.ClosedMathReal.lacuna_pnp_iff"}
 # campo já descarregado por prova interna aceita pelo kernel (sem hipótese na rota de ATK.ClosedMathRotas)
-DESCARREGADO = {"mordellWeil": "ATK.MordellWeilGeral.mordellWeil"}
+DESCARREGADO = {"mordellWeil": "ATK.MordellWeilGeral.mordellWeil", "nsB3": "ATK.NSCriterio.criterio"}
 
 TESTES = [
     ("T01", "Recuperar e revalidar um resultado (Mordell–Weil)", "nenhuma"),

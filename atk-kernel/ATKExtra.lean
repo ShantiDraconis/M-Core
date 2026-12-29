@@ -445,3 +445,14 @@ import ATK.LeisDependencia
 import ATK.JanelaPeriodica
 import ATK.DuaisRaizes
 import ATK.VonKoch.CotaImplicaRH
+import ATK.Oraculo.Folhas20261229
+import ATK.Oraculo.Coexistencia20261229
+import ATK.Oraculo.Pecas20261229
+import ATK.Oraculo.Parametros20261229
+import ATK.Oraculo.ModelosConcretos20261229
+import ATK.Oraculo.FolhasArquivos20261229
+import ATK.Oraculo.TiposZero20261229
+import ATK.DLVP.Base
+import ATK.DLVP.Landau
+import ATK.DLVP.Regiao
+import ATK.Oraculo.RegiaoDLVP20261229

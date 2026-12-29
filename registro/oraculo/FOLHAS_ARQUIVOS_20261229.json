@@ -1,0 +1,211 @@
+{
+ "schema": "mcore.registro.v1/folhas-arquivos",
+ "data": "2026-12-29",
+ "pedido": "'Oreencha as folhas com as equivalentes dos meus arquivos' (13:53)",
+ "varredura": {
+  "repositorios": {
+   "M-Core": "88b0e8a9e3b7",
+   "M-Navier-Stokes": "630bd23aabbd",
+   "M-private": "eed15ff8f6be",
+   "clay-bsd-proof": "781ab5827759",
+   "clay-riemann-proof": "63e962fecc99",
+   "m-core-beal": "eaa0b389ff7b",
+   "m-core-p-vs-np": "7f6990605c15",
+   "m-core-riemann": "61efeec905d8",
+   "m-core-yang-mills": "2f315c1494cb",
+   "mvei-formal-public": "d6308a449aa0",
+   "m-core-bsd": "a04ea9b799e6",
+   "navier-stokes-critical-barrier-audit": "ad3a2b7ebb1e",
+   "pi-border-primes": "7fa0613bbd5b"
+  },
+  "indice": "/mnt/project-files/consolidacao-20261222 (M-Core recuperado/ guarda as cópias de 22/12 de 300 repositórios)",
+  "declaracoes_lidas": 7134,
+  "candidatas_sem_hipotese": 350,
+  "equivalencias_iff_por_folha": {
+   "rh": 184,
+   "beal": 84,
+   "bsdB6_O6_O7": 8,
+   "pnp": 8,
+   "nsO3": 4,
+   "hodgeB5_O5": 2,
+   "ymB7_O8": 1
+  }
+ },
+ "classes": {
+  "a": "prova compilável só com axiomas padrão; replay no pino 4.35",
+  "a-externa": "prova externa (grh-lean); pela regra de 21/12 só referência",
+  "b": "usa axioma próprio, sorry ou hipótese de seção; rejeitada ou tentativa",
+  "c": "só enunciado equivalente; transporte, sem baixa"
+ },
+ "por_folha": {
+  "rh": [
+   {
+    "repo": "M-Core",
+    "commit": "88b0e8a9e3b7",
+    "arquivo": "atk-kernel/ATK/HerancaRH.lean",
+    "declaracao": "ATK.HerancaRH.rh_externa / ATK.Terminal.RH.terminal",
+    "classe": "a-externa",
+    "resultado": "prova vem do módulo Main de lsernau/grh-lean (fork ShantiDraconis/grh-lean); pela regra de 21/12 ('grh-lean só como referência') não é prova interna; não fecha, não foi recompilada aqui"
+   },
+   {
+    "repo": "M-Core",
+    "commit": "88b0e8a9e3b7",
+    "arquivo": "kernelaudit/outros/riemann-i-label/src/Riemann/CollapseProof/Contradiction.lean",
+    "declaracao": "riemann_hypothesis",
+    "classe": "b",
+    "resultado": "axiomas próprios (I, I ≠ 1, collapse_law) e RiemannHypothesis sobre zeta axiomatizada; o próprio arquivo diz que é circular; rejeitada pelo teste anticircular e não é o enunciado da folha"
+   },
+   {
+    "repo": "mvei-formal-public",
+    "commit": "d6308a449aa0",
+    "arquivo": "imports/millennium-riemann-I/src/Riemann/CollapseProof/Contradiction.lean",
+    "declaracao": "riemann_hypothesis",
+    "classe": "b",
+    "resultado": "cópia do item acima; mesma rejeição"
+   },
+   {
+    "repo": "M-Core",
+    "commit": "88b0e8a9e3b7",
+    "arquivo": "kernelaudit/outros/horizon/formal/lean/FinalTheorems/RH_final.lean",
+    "declaracao": "HorizonPrime.FinalTheorems.RH_final",
+    "classe": "b",
+    "resultado": "axiomas zero_density_uniform e explicit_formula_uniform_error, com RiemannHypothesis definido no próprio projeto; os axiomas implicam a folha: rejeitada"
+   },
+   {
+    "repo": "M-Core",
+    "commit": "88b0e8a9e3b7",
+    "arquivo": "Contaminated/NotImported/atk-kernel-experimentos/AxiomaHipotetico.lean",
+    "declaracao": "rh_por_sorry",
+    "classe": "b",
+    "resultado": "sorry; arquivo marcado como contaminado"
+   },
+   {
+    "repo": "M-Core",
+    "commit": "88b0e8a9e3b7",
+    "arquivo": "atk-kernel/ATK/Experiments/CoexistenceKernel.lean",
+    "declaracao": "explosao_rh",
+    "classe": "b",
+    "resultado": "só sob a hipótese de seção P ∧ ¬P (explosão); não é prova"
+   }
+  ],
+  "beal": [
+   {
+    "repo": "m-core-beal",
+    "commit": "eaa0b389ff7b",
+    "arquivo": "lean/MCore/FalsifiedTerminal.lean",
+    "declaracao": "MCore.falsified_BealConjecture",
+    "classe": "b",
+    "resultado": "axioma falsified_bealUniversalCommonPrimeCertificate equivale à obrigação; rejeitada"
+   },
+   {
+    "repo": "m-core-beal",
+    "commit": "eaa0b389ff7b",
+    "arquivo": "lean/MCore/ForcedMaterialNegativeControl.lean",
+    "declaracao": "forced_material_would_close_Beal",
+    "classe": "b",
+    "resultado": "sorry (controle negativo)"
+   }
+  ],
+  "nsO3": [
+   {
+    "repo": "M-Core",
+    "commit": "88b0e8a9e3b7",
+    "arquivo": "kernelaudit/outros/horizon/formal/lean/FinalTheorems/NS_final.lean",
+    "declaracao": "NS_final",
+    "classe": "b",
+    "resultado": "axiomas do projeto Horizon e NavierStokesRegularity próprio; rejeitada"
+   },
+   {
+    "repo": "M-Core",
+    "commit": "88b0e8a9e3b7",
+    "arquivo": "atk-kernel/ATK/AtaqueNS.lean",
+    "declaracao": "dicotomia",
+    "classe": "c",
+    "resultado": "ClayStatementA ∨ Explosao: dicotomia, não a folha"
+   }
+  ],
+  "pnp": [
+   {
+    "repo": "M-Core",
+    "commit": "88b0e8a9e3b7",
+    "arquivo": "atk-kernel/ATK/ProducerExactness.lean",
+    "declaracao": "pnp_separate_exact",
+    "classe": "c",
+    "resultado": "PneNP ↔ SATNotInP: transporte"
+   }
+  ],
+  "bsdB6": [
+   {
+    "repo": "M-Core",
+    "commit": "88b0e8a9e3b7",
+    "arquivo": "atk-kernel/ATK/PonteModularCurva32.lean",
+    "declaracao": "bsdConjecture_E32 → ATK.Oraculo.FolhasArquivos.pecaB6_E32",
+    "classe": "a",
+    "resultado": "peça de B6 na curva y² = x³ − x; replay OK no pino 4.35, axiomas padrão; uma curva, a folha pede todas"
+   },
+   {
+    "repo": "M-Core",
+    "commit": "88b0e8a9e3b7",
+    "arquivo": "kernelaudit/outros/horizon/formal/lean/FinalTheorems/BSD_final.lean",
+    "declaracao": "BSD_final",
+    "classe": "b",
+    "resultado": "axiomas do projeto Horizon; rejeitada"
+   }
+  ],
+  "bsdO6": [
+   {
+    "repo": "M-Core",
+    "commit": "88b0e8a9e3b7",
+    "arquivo": "atk-kernel/ATK/PonteModularCurva32.lean",
+    "declaracao": "ATK.Oraculo.FolhasArquivos.pecaO6_E32",
+    "classe": "a",
+    "resultado": "peça de O6 na mesma curva (posto analítico 0, vale por vacuidade); replay OK"
+   }
+  ],
+  "bsdO7": [],
+  "hodgeB5": [
+   {
+    "repo": "M-Core",
+    "commit": "88b0e8a9e3b7",
+    "arquivo": "atk-kernel/ATK/ModelFidelity.lean",
+    "declaracao": "vacuous_hodge_closed",
+    "classe": "c",
+    "resultado": "modelo vazio, não o H da folha"
+   }
+  ],
+  "hodgeO5": [
+   {
+    "repo": "M-Core",
+    "commit": "88b0e8a9e3b7",
+    "arquivo": "kernelaudit/outros/horizon/formal/lean/FinalTheorems/Hodge_final.lean",
+    "declaracao": "Hodge_final",
+    "classe": "b",
+    "resultado": "axiomas do projeto Horizon; rejeitada"
+   }
+  ],
+  "ymB7": [
+   {
+    "repo": "M-Core",
+    "commit": "88b0e8a9e3b7",
+    "arquivo": "atk-kernel/ATK/F1YM.lean",
+    "declaracao": "vale_no_vacuo",
+    "classe": "c",
+    "resultado": "modelo de vácuo, não o Y da folha"
+   }
+  ],
+  "ymO8": [
+   {
+    "repo": "M-Core",
+    "commit": "88b0e8a9e3b7",
+    "arquivo": "kernelaudit/outros/horizon/formal/lean/FinalTheorems/YM_final.lean",
+    "declaracao": "YM_final",
+    "classe": "b",
+    "resultado": "axiomas do projeto Horizon; rejeitada"
+   }
+  ]
+ },
+ "replay": "ATK.Oraculo.FolhasArquivos20261229 e ATK.PonteModularCurva32: Kernel.Environment.replay OK no pino 4.35 (8 e 117 constantes); axiomas em registro/oraculo/pino435/axiomas_folhas_arquivos.log",
+ "folhas_fechadas": 0,
+ "delta_registro": 0,
+ "estado": "FINAL_ROOT_CLASSICAL 0/7"
+}
