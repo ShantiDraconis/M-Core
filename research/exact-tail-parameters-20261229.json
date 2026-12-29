@@ -1,0 +1,89 @@
+{
+  "schema": "exact-parameters-v1",
+  "source_commit": "d99d6348b0b0b211af4ede43b4e229b929407679",
+  "model": {
+    "status": "algebraic_model_not_RH",
+    "quadrants": [
+      8,
+      7,
+      5,
+      3
+    ],
+    "angle": "pi/4",
+    "index": "10^11",
+    "residual": [
+      "-sqrt(2)/(2*10^11)",
+      "7*sqrt(2)/(2*10^11)",
+      "2/10^11"
+    ],
+    "energy": "29/10^22",
+    "inverse": "10^22/29",
+    "scale": "22*log(10)-log(29)",
+    "norm": "sqrt(29)/10^11",
+    "limit": {
+      "class": "exact_real_zero",
+      "orientation": "positive",
+      "normalized_energy": "29"
+    }
+  },
+  "gram": {
+    "domain": "(0,1]",
+    "entry": "integral_1^infinity frac(x/i)*frac(x/j)/x^2 dx",
+    "tail": "integral_M^infinity frac(x/i)*frac(x/j)/x^2 dx",
+    "tail_normalized_limit": "1/4+gcd(i,j)^2/(12*i*j)",
+    "diagonal_1": "log(2*pi)-gamma-1",
+    "projection_1": "1-gamma",
+    "residual_1": "1-(1-gamma)^2/(log(2*pi)-gamma-1)",
+    "Q": "det(G)",
+    "R": "det(block(G,b,b^T,1))",
+    "D": "R/Q",
+    "scale": "log(Q/R)",
+    "status": "exact_infinite_cell_series_and_finite_enclosures_certified",
+    "certified_native": {
+      "source_file": "atk-kernel/ATK/BaezDuarteBridge.lean",
+      "source_blob": "5753f9307a5c4c2321ab253ccef7908d9c30912b",
+      "domains": {
+        "interior": "(0,1]",
+        "full": "(0,+infinity) in reciprocal t"
+      },
+      "cell": {
+        "indices": "i,j,k positive naturals",
+        "domain": "(1/(k+1),1/k]",
+        "expression": "1/(ij)-(floor(k/i)/j+floor(k/j)/i)*log((k+1)/k)+floor(k/i)*floor(k/j)/(k*(k+1))",
+        "proof": "ATK.BaezDuarteBridge.gram_cell_integral_exact"
+      },
+      "infinite_sum": "ATK.BaezDuarteBridge.gram_closed_formula_hasSum",
+      "full_entry": "sum of exact interior cells plus 1/(ij)",
+      "full_proof": "ATK.BaezDuarteBridge.gram_full_exact",
+      "finite_tail": {
+        "value": "integral_(0,1/(M+1)] rho_i(t)*rho_j(t) dt",
+        "class": "strictly positive finite real at every finite M; converges to exact real zero from above",
+        "bounds": "0_ex < E_ij(M) <= 1/(M+1)",
+        "proof": "ATK.BaezDuarteBridge.gram_full_cut_error",
+        "rate": "O(1/M); normalized periodic mean from previous record is preserved but not replayed in this certificate"
+      },
+      "correlation": "ATK.BaezDuarteBridge.residual_corr_exact_from_gram",
+      "intervals": "registro/gram_infinite_cell_20261229/intervals.json"
+    }
+  },
+  "terminal": {
+    "status": "OPEN",
+    "producer": "CompressionUnbounded",
+    "value": "inf_N DN(N)",
+    "required": "independent proof of unbounded concrete compression",
+    "certified": false,
+    "native_bridge": {
+      "producer": "ATK.BaezDuarteBridge.baezDuarteCriterion",
+      "consumer": "ATK.BaezDuarteBridge.compression_to_RH_native",
+      "status": "certified_conditional_consumer_only",
+      "remaining": "ATK.RiemannConcrete.CompressionUnbounded; no proof supplied"
+    }
+  },
+  "zero_policy": "typed exact zeros; no numerical underflow substitution",
+  "legislation_source": {
+    "branch": "proof/exact-tail-parameters-20261229",
+    "commit": "b879bbdc1eccc35b92a43f4b7f4bda929a499c9e",
+    "source_blob": "352c28c030f05ed7b47de0c846546cc843d2e292",
+    "scope": "Only applicable finite/infinite Gram and residual relations certified; other geometric model fields retained unchanged"
+  }
+}
