@@ -195,6 +195,37 @@ theorem gap_grafo_exact (hconn : G.Connected) (hw0 : ∀ u v, 0 ≤ w u v)
   gap_grafo hconn hw0 (exactEdgeCut_pos hw) (fun u v h => exactEdgeCut_le u v h) f
 
 
+/-- Every positive scalar below the explicit cut is admissible. -/
+theorem exactEdgeCut_admissible (hc : 0 < c) (hle : c ≤ exactEdgeCut G w) :
+    0 < c ∧ ∀ u v, G.Adj u v → c ≤ w u v :=
+  ⟨hc, fun u v h => hle.trans (exactEdgeCut_le u v h)⟩
+
+/-- Exact characterization of the capped admissible interval. -/
+theorem exactEdgeCut_iff (hc : c ≤ 1) :
+    c ≤ exactEdgeCut G w ↔ ∀ u v, G.Adj u v → c ≤ w u v := by
+  constructor
+  · intro h u v huv
+    exact h.trans (exactEdgeCut_le u v huv)
+  · intro h
+    classical
+    unfold exactEdgeCut
+    apply (Finset.le_min'_iff _).2
+    intro a ha
+    rcases Finset.mem_insert.mp ha with he | he
+    · simpa [he] using hc
+    · obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp he
+      exact h x.1 x.2 (Finset.mem_filter.mp hx).2
+
+/-- Empty adjacency has no edge-weight restriction; the capped cut is exactly 1. -/
+theorem exactEdgeCut_empty (h : ∀ u v, ¬ G.Adj u v) :
+    exactEdgeCut G w = 1 := by
+  classical
+  have he : (Finset.univ.filter (fun x : V × V => G.Adj x.1 x.2)) = ∅ := by
+    ext x
+    simp [h x.1 x.2]
+  simp [exactEdgeCut, he]
+
+
 end Pesos
 
 end ATK.GapGrafo
@@ -208,3 +239,6 @@ end ATK.GapGrafo
 #print axioms ATK.GapGrafo.constante_gap_pos
 
 #print axioms ATK.GapGrafo.gap_grafo_exact
+
+#print axioms ATK.GapGrafo.exactEdgeCut_iff
+#print axioms ATK.GapGrafo.exactEdgeCut_empty
