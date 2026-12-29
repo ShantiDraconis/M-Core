@@ -1,4 +1,5 @@
 import ATK.FltRegular.SmallNumbers.Cyclotomic
+import ATK.FltRegular.SmallNumbers.Seven.Hipoteses
 import ATK.FltRegular.SmallNumbers.OrderOf
 import ATK.FltRegular.FltRegular
 import ATK.FltRegular.NumberTheory.RegularPrimes
@@ -1002,8 +1003,8 @@ set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 variable (K) in
 /-- **`𝓞(ℚ(ζ₁₉))` é principal.** -/
-theorem pid_dezenove : IsPrincipalIdealRing (𝓞 K) := by
-  apply IsCyclotomicExtension.Rat.pid6 19
+theorem hip6_dezenove : ATK.HipotesesPID.Hip6 19 K := by
+  unfold ATK.HipotesesPID.Hip6
   rw [minkowski_dezenove, ciclotomico_dezenove]
   intro p hple hp hpn
   have hple' : p ≤ 105933 := (Finset.mem_Icc.mp hple).2
@@ -2686,6 +2687,27 @@ theorem pid_dezenove : IsPrincipalIdealRing (𝓞 K) := by
     exact absurd hL List.not_mem_nil
   · left
     exact orderOf_lt_of _ (fun i hi hi1 => ordem_grande hple' hp hL hi hi1)
+
+
+variable (K) in
+/-- Exact original pid5 premise, with concrete cyclotomic index 19. -/
+theorem hip5_dezenove : ATK.HipotesesPID.Hip5 19 K :=
+  ATK.HipotesesPID.hip5_de_hip6 19 K (hip6_dezenove K)
+
+variable (K) in
+/-- Exact original pid2 premise (ledger 1884), specialized at 19. -/
+theorem hip2_dezenove : ATK.HipotesesPID.Hip2 19 K :=
+  ATK.HipotesesPID.hip2_de_hip3 19 K
+    (ATK.HipotesesPID.hip3_de_hip4 19 K
+      (ATK.HipotesesPID.hip4_de_hip5 19 K (hip5_dezenove K)))
+
+variable (K) in
+theorem pid_dezenove : IsPrincipalIdealRing (𝓞 K) :=
+  IsCyclotomicExtension.Rat.pid6 19 (hip6_dezenove K)
+
+#print axioms ATK.FermatDezenove.hip6_dezenove
+#print axioms ATK.FermatDezenove.hip5_dezenove
+#print axioms ATK.FermatDezenove.hip2_dezenove
 
 set_option backward.isDefEq.respectTransparency false in
 /-- **`19` é um primo regular.** -/
