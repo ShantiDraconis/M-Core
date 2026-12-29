@@ -372,8 +372,9 @@ theorem residual_descida_iff_q4_filtered :
       (q4_prime_restriction_of_solution ha hb (by omega) (by omega) (by omega) hab heq) heq
 
 theorem beal_iff_q4_filtered :
-    BealConjecture ↔ ExclusaoResidualDescidaQ4Filtered :=
-  beal_iff_residual_descida.trans residual_descida_iff_q4_filtered
+    BealConjectureQ ↔ ExclusaoResidualDescidaQ4Filtered :=
+  ATK.Conditional.Beal.beal_iff_classical.trans
+    (beal_iff_residual_descida.trans residual_descida_iff_q4_filtered)
 
 #print axioms q4_divisible_signature_forces_prime
 #print axioms q4_prime_restriction_of_solution

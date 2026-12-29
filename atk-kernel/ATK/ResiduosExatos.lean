@@ -39,10 +39,22 @@ theorem hodge_iff_pontas_e_meio (M : HodgeModel.{u, v}) :
     HodgeConjecture M ↔ KnownCases M ∧ MiddleCodimension M := by
   constructor
   · intro h
+    exact ⟨fun X hX p α _ hα => h X hX p α hα, fun X hX p α _ _ hα => h X hX p α hα⟩
+  · rintro ⟨hK, hM⟩ X hX p α hα
+    by_cases hp : p ≤ 1 ∨ M.dim X ≤ p + 1
+    · exact hK X hX p α hp hα
+    · exact hM X hX p α (by omega) (by omega) hα
+
+/-- **Hodge = pontas ∧ meio**, em qualquer modelo: as codimensões `p ≤ 1 ∨ dim ≤ p + 1` e
+`2 ≤ p ∧ p + 2 ≤ dim` cobrem todos os casos. -/
+theorem hodge_iff_pontas_e_meioQ (M : HodgeModel.{u, v}) :
+    HodgeConjectureQ M ↔ KnownCases M ∧ MiddleCodimensionQ M := by
+  constructor
+  · intro h
     have hc := (hodgeClassical_iff M).mp h
     exact ⟨fun X hX p α _ hα => hc X hX p α hα, (middleClassical_iff M).mpr (fun X hX p α _ _ hα => hc X hX p α hα)⟩
   · rintro ⟨hK, hM⟩
-    exact hodge_conditional hK hM
+    exact hodge_conditionalQ hK hM
 
 /-- **Resíduo exato de Hodge**: com B5 (casos conhecidos), Hodge ⟺ O5 (codimensão do meio). -/
 theorem hodge_residuo {M : HodgeModel.{u, v}} (hB5 : KnownCases M) :
@@ -64,10 +76,19 @@ theorem bsdRank_iff (M : BSDModel.{u}) :
     BSDRank M ↔ GrossZagierKolyvagin M ∧ RankOpen M := by
   constructor
   · intro h
+    exact ⟨fun E _ => (h E).symm, fun E _ => (h E).symm⟩
+  · rintro ⟨hG, hR⟩
+    exact bsd_rank_conditional hG hR
+
+/-- **BSD-posto = GZK ∧ posto ≥ 2**, em qualquer modelo. -/
+theorem bsdRank_iffQ (M : BSDModel.{u}) :
+    BSDRankQ M ↔ GrossZagierKolyvagin M ∧ RankOpenQ M := by
+  constructor
+  · intro h
     have he := (bsdRank_iff_eq M).mp h
     exact ⟨fun E _ => (he E).symm, (rankOpen_iff_eq M).mpr (fun E _ => (he E).symm)⟩
   · rintro ⟨hG, hR⟩
-    exact bsd_rank_conditional hG hR
+    exact bsd_rank_conditionalQ hG hR
 
 /-- **BSD completo = GZK ∧ (posto ≥ 2 ∧ fórmula refinada).** -/
 theorem bsdFull_iff (M : BSDModel.{u}) :

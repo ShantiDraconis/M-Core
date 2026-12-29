@@ -109,9 +109,9 @@ theorem trace_pos {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) 
   exact_mod_cast tolerance_pos (wordAt n).length (runtime A (wordAt n))
 
 /-- Bounded cumulative relative loss in an exhaustive enumeration of raw words
-    characterizes the original EmP, independently of finite tests. -/
+    characterizes the original EmPQ, independently of finite tests. -/
 theorem native_EmP_iff_bounded_loss (L : Linguagem) :
-    EmP L ↔ ∃ χ : Palavra → Bool, (∀ w, w∈L ↔ χ w=true) ∧
+    EmPQ L ↔ ∃ χ : Palavra → Bool, (∀ w, w∈L ↔ χ w=true) ∧
       ∃ A : TM2Computable cod encodeBool χ, BddAbove (range (budget (envelope (trace A)))) := by
   rw [native_EmP_iff_tolerance]
   refine exists_congr fun χ => and_congr_right fun _ => exists_congr fun A => ?_
@@ -140,7 +140,7 @@ theorem native_EmP_iff_bounded_loss (L : Linguagem) :
     exact h
 
 theorem native_not_EmP_iff_unbounded_loss (L : Linguagem) :
-    ¬ EmP L ↔ ∀ χ : Palavra → Bool, (∀ w, w∈L ↔ χ w=true) →
+    ¬ EmPQ L ↔ ∀ χ : Palavra → Bool, (∀ w, w∈L ↔ χ w=true) →
       ∀ A : TM2Computable cod encodeBool χ, ¬ BddAbove (range (budget (envelope (trace A)))) := by
   rw [native_EmP_iff_bounded_loss]
   push Not
@@ -191,7 +191,7 @@ theorem continuous_transform_iff (v : ℕ → ℝ) (hp : ∀ n, 0 < v n) (f : �
     exact (le_abs_self _).trans_lt hh'
 
 theorem native_EmP_iff_summable_compression (L : Linguagem) :
-    EmP L ↔ ∃ χ : Palavra → Bool, (∀ w, w∈L ↔ χ w=true) ∧
+    EmPQ L ↔ ∃ χ : Palavra → Bool, (∀ w, w∈L ↔ χ w=true) ∧
       ∃ A : TM2Computable cod encodeBool χ, Summable (drop (envelope (trace A))) := by
   rw [native_EmP_iff_bounded_loss]
   refine exists_congr fun χ => and_congr_right fun _ => exists_congr fun A => ?_
@@ -199,7 +199,7 @@ theorem native_EmP_iff_summable_compression (L : Linguagem) :
     bounded_budget_iff (envelope_pos (trace_pos A)) (envelope_antitone _)]
 
 theorem native_not_EmP_iff_divergent_compression (L : Linguagem) :
-    ¬ EmP L ↔ ∀ χ : Palavra → Bool, (∀ w, w∈L ↔ χ w=true) →
+    ¬ EmPQ L ↔ ∀ χ : Palavra → Bool, (∀ w, w∈L ↔ χ w=true) →
       ∀ A : TM2Computable cod encodeBool χ,
         Filter.Tendsto (budget (envelope (trace A))) Filter.atTop Filter.atTop := by
   rw [native_not_EmP_iff_unbounded_loss]

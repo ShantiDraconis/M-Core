@@ -159,21 +159,21 @@ namespace ATK.LigacaoPNP
 open Turing Computability StateTransition
 
 /-- `L ∈ P`: a função característica é computável em tempo polinomial por uma `FinTM2`. -/
-def EmPClassical (L : Linguagem) : Prop :=
+def EmP (L : Linguagem) : Prop :=
   ∃ χ : Palavra → Bool, (∀ w, w ∈ L ↔ χ w = true) ∧
     Nonempty (TM2ComputableInPolyTime cod encodeBool χ)
 
 
 /-- Native class P, using the exact rational tolerance of a single total FinTM2 decider.
     The threshold 1/(K+1) is positive and independent of the input word. -/
-def EmP (L : Linguagem) : Prop :=
+def EmPQ (L : Linguagem) : Prop :=
   ∃ χ : Palavra → Bool, (∀ w, w ∈ L ↔ χ w = true) ∧
     ∃ A : TM2Computable cod encodeBool χ, ∃ K : ℕ,
       ∀ w, 1/((K:ℚ)+1) ≤ MCore.Frontier.machineTolerance A w
 
 /-- Faithfulness to the literal previous polynomial-time definition. -/
-theorem emPClassical_iff (L : Linguagem) : EmPClassical L ↔ EmP L := by
-  unfold EmPClassical EmP
+theorem emPClassical_iff (L : Linguagem) : EmP L ↔ EmPQ L := by
+  unfold EmP EmPQ
   exact exists_congr fun χ => and_congr_right fun _ => MCore.Frontier.polytime_iff_machine_tolerance χ
 
 /-- Par `⟨w, c⟩`: bits de `w` duplicados, separador `01`, depois `c`. -/
@@ -195,20 +195,18 @@ def PneNP : Prop := classeP ≠ classeNP
 
 /-- Literal previous NP class, using the previous P predicate. -/
 def EmNPClassical (L : Linguagem) : Prop :=
-  ∃ V : Linguagem, EmPClassical V ∧ ∃ q : Polynomial ℕ,
+  ∃ V : Linguagem, EmP V ∧ ∃ q : Polynomial ℕ,
     ∀ w, w ∈ L ↔ ∃ c : Palavra, c.length ≤ q.eval w.length ∧ par w c ∈ V
 
 theorem emNPClassical_iff (L : Linguagem) : EmNPClassical L ↔ EmNP L := by
-  unfold EmNPClassical EmNP
-  exact exists_congr fun V => and_congr_left fun _ => emPClassical_iff V
+  exact Iff.rfl
 
-def classePClassical : Set Linguagem := {L | EmPClassical L}
+def classePClassical : Set Linguagem := {L | EmP L}
 def classeNPClassical : Set Linguagem := {L | EmNPClassical L}
 def PneNPClassical : Prop := classePClassical ≠ classeNPClassical
 
 theorem classePClassical_eq : classePClassical = classeP := by
-  ext L
-  exact emPClassical_iff L
+  rfl
 
 theorem classeNPClassical_eq : classeNPClassical = classeNP := by
   ext L
@@ -319,11 +317,23 @@ noncomputable def constComputavel (b : Bool) :
 
 /-- `∅ ∈ P`. -/
 theorem vazio_em_P : (∅ : Linguagem) ∈ classeP :=
-  (emPClassical_iff _).mp ⟨fun _ => false, fun w => by simp, ⟨constComputavel false⟩⟩
+  ⟨fun _ => false, fun w => by simp, ⟨constComputavel false⟩⟩
+
+/-- `∅ ∈ P`. -/
+theorem vazio_em_PQ : (∅ : Linguagem) ∈ classeP := by
+  first
+  | exact vazio_em_P
+  | (apply vazio_em_P <;> assumption)
 
 /-- Todas as palavras `∈ P`. -/
 theorem univ_em_P : (Set.univ : Linguagem) ∈ classeP :=
-  (emPClassical_iff _).mp ⟨fun _ => true, fun w => by simp, ⟨constComputavel true⟩⟩
+  ⟨fun _ => true, fun w => by simp, ⟨constComputavel true⟩⟩
+
+/-- Todas as palavras `∈ P`. -/
+theorem univ_em_PQ : (Set.univ : Linguagem) ∈ classeP := by
+  first
+  | exact univ_em_P
+  | (apply univ_em_P <;> assumption)
 
 /-- `∅ ∈ NP` (verificador vazio). -/
 theorem vazio_em_NP : (∅ : Linguagem) ∈ classeNP :=

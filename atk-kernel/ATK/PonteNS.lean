@@ -124,6 +124,28 @@ theorem limitada_de_global (hE : EnstrofiaGlobal) (ν : ℝ) (u₀ : E3 → E3) 
 /-- (A) ⇒ O3. -/
 theorem cota_de_clayA (hE : EnstrofiaGlobal) (h : ClayStatementA modeloNS) :
     EnstrophyAPrioriBound modeloNS := by
+  rintro ⟨ν, u₀⟩ hd T hT _
+  have hd' : Admissivel (ν, u₀) := hd
+  obtain ⟨U, P, hG⟩ := h (ν, u₀) hd
+  have hL := hE ν u₀ U P hd' hG
+  obtain ⟨C, hC⟩ := (hL (T + 1)).2.2.2.2.2 T (lt_add_one T)
+  have hg0 : 0 ≤ ∫ x, gradSq (fatia U 0) x :=
+    integral_nonneg fun x => Finset.sum_nonneg fun j _ => sq_nonneg _
+  have hC0 : 0 ≤ C := hg0.trans (hC 0 ⟨le_rfl, hT.le⟩).2.2
+  refine ⟨C, fun t ht => ?_⟩
+  show sSup {E | ∃ T' U' P', t < T' ∧ SolucaoLocal ν u₀ T' U' P' ∧
+    E = ∫ x, gradSq (fatia U' t) x} ≤ C
+  refine Real.sSup_le ?_ hC0
+  rintro E ⟨T', U', P', htT', hS', rfl⟩
+  obtain ⟨B, hB⟩ := limitada_de_global hE ν u₀ U P hd' hG t
+  have hu := ATK.NSUnico.unicidade hS' (hL (t + 1)) hd'.1 ht.1 htT' (lt_add_one t) hB
+  have ef : fatia U' t = fatia U t := funext fun x => hu x t ⟨ht.1, le_rfl⟩
+  rw [ef]
+  exact (hC t ⟨ht.1, ht.2.le⟩).2.2
+
+/-- (A) ⇒ O3. -/
+theorem cota_de_clayAQ (hE : EnstrofiaGlobal) (h : ClayStatementA modeloNS) :
+    EnstrophyAPrioriBoundQ modeloNS := by
   apply (EnstrophyAPrioriBound_iff_real modeloNS).mpr
   rintro ⟨ν, u₀⟩ hd T hT _
   have hd' : Admissivel (ν, u₀) := hd

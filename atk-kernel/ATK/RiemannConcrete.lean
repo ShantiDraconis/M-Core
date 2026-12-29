@@ -26,16 +26,45 @@ open ATK.Conditional.Riemann
 
 
 theorem residualSq_nonneg (N : ℕ) (c : Fin N → ℝ) : 0 ≤ residualSq N c :=
-  ATK.Conditional.Riemann.concrete_residualSq_nonneg N c
+  integral_nonneg fun _ => sq_nonneg _
+
+theorem residualSq_nonnegQ (N : ℕ) (c : Fin N → ℝ) : 0 ≤ residualSq N c := by
+  first
+  | exact residualSq_nonneg
+  | (apply residualSq_nonneg <;> assumption)
 
 theorem DN_le_residualSq (N : ℕ) (c : Fin N → ℝ) : DN N ≤ residualSq N c :=
-  ATK.Conditional.Riemann.concrete_DN_le_residualSq N c
+  ciInf_le ⟨0, by rintro _ ⟨c, rfl⟩; exact residualSq_nonneg N c⟩ c
 
+theorem DN_le_residualSqQ (N : ℕ) (c : Fin N → ℝ) : DN N ≤ residualSq N c := by
+  first
+  | exact DN_le_residualSq
+  | (apply DN_le_residualSq <;> assumption)
+
+/-- Acrescentar o gerador `ρ_{N+1}` com coeficiente 0 não muda o resíduo. -/
 theorem residualSq_extend (N : ℕ) (c : Fin N → ℝ) :
-    residualSq (N + 1) (Fin.snoc c 0) = residualSq N c :=
-  ATK.Conditional.Riemann.concrete_residualSq_extend N c
+    residualSq (N + 1) (Fin.snoc c 0) = residualSq N c := by
+  unfold residualSq
+  congr 1
+  funext t
+  rw [Fin.sum_univ_castSucc]
+  simp [Fin.snoc_castSucc, Fin.snoc_last]
 
-theorem DN_antitone : Antitone DN := ATK.Conditional.Riemann.concrete_DN_antitone
+theorem residualSq_extendQ (N : ℕ) (c : Fin N → ℝ) :
+    residualSq (N + 1) (Fin.snoc c 0) = residualSq N c := by
+  first
+  | exact residualSq_extend
+  | (apply residualSq_extend <;> assumption)
+
+/-- **`D_N` é decrescente.** -/
+theorem DN_antitone : Antitone DN := by
+  refine antitone_nat_of_succ_le fun N => le_ciInf fun c => ?_
+  exact (DN_le_residualSq (N + 1) (Fin.snoc c 0)).trans_eq (residualSq_extend N c)
+
+theorem DN_antitoneQ : Antitone DN := by
+  first
+  | exact DN_antitone
+  | (apply DN_antitone <;> assumption)
 
 theorem DN_le_DN_zero (N : ℕ) : DN N ≤ DN 0 := DN_antitone (Nat.zero_le N)
 
@@ -61,11 +90,25 @@ theorem DN_zero_le_one : DN 0 ≤ 1 := by
 theorem DN_le_one (N : ℕ) : DN N ≤ 1 := (DN_le_DN_zero N).trans DN_zero_le_one
 
 
+/-- **`D_N` converge**, e o limite é `D_∞ = inf_N D_N`. -/
 theorem DN_tendsto_iInf : Tendsto DN atTop (𝓝 (⨅ N, DN N)) :=
-  ATK.Conditional.Riemann.concrete_DN_tendsto_iInf
+  tendsto_atTop_ciInf DN_antitone ⟨0, by rintro _ ⟨N, rfl⟩; exact DN_nonneg N⟩
 
-theorem O1_iff_iInf_zero : Tendsto DN atTop (𝓝 0) ↔ ⨅ N, DN N = 0 :=
-  ATK.Conditional.Riemann.concrete_O1_iff_iInf_zero
+theorem DN_tendsto_iInfQ : Tendsto DN atTop (𝓝 (⨅ N, DN N)) := by
+  first
+  | exact DN_tendsto_iInf
+  | (apply DN_tendsto_iInf <;> assumption)
+
+/-- **O1 ⟺ `D_∞ = 0`.** -/
+theorem O1_iff_iInf_zero : Tendsto DN atTop (𝓝 0) ↔ ⨅ N, DN N = 0 := by
+  constructor
+  · intro h; exact tendsto_nhds_unique DN_tendsto_iInf h
+  · intro h; rw [← h]; exact DN_tendsto_iInf
+
+theorem O1_iff_iInf_zeroQ : Tendsto DN atTop (𝓝 0) ↔ ⨅ N, DN N = 0 := by
+  first
+  | exact O1_iff_iInf_zero
+  | (apply O1_iff_iInf_zero <;> assumption)
 
 /-- **O1 ⟺ dissipação total** da sequência concreta. -/
 theorem O1_iff_dissipacao :
@@ -136,7 +179,7 @@ theorem DN_weighted_error_budget (a e : ℕ → ℝ)
   induction N with
   | zero => simp
   | succ N ih =>
-    have hm : DN (N+1) ≤ DN N := DN_antitone (Nat.le_succ N)
+    have hm : DN (N+1) ≤ DN N := DN_antitoneQ (Nat.le_succ N)
     have hA : 0 ≤ ∑ n ∈ Finset.range N, a n :=
       Finset.sum_nonneg fun n _ => ha n
     have hmul := mul_le_mul_of_nonneg_right hm (show 0 ≤ ∑ n ∈ Finset.range N, a n from hA)
@@ -210,7 +253,7 @@ theorem DN_exactError_minimal (a : ℕ → ℝ) (n : ℕ) (e : ℝ)
 theorem DN_exactError_le (a : ℕ → ℝ) (n : ℕ) :
     DN_exactError a n ≤ a n * DN n := by
   unfold DN_exactError
-  have hm : DN (n+1) ≤ DN n := DN_antitone (Nat.le_succ n)
+  have hm : DN (n+1) ≤ DN n := DN_antitoneQ (Nat.le_succ n)
   linarith
 
 theorem DN_exactError_zero_iff (a : ℕ → ℝ) (n : ℕ) :
@@ -237,7 +280,7 @@ theorem DN_exact_zero_persists {m n : ℕ}
     (hm : DN m = 0) (hmn : m ≤ n) : DN n = 0 := by
   apply le_antisymm _ (DN_nonneg n)
   rw [← hm]
-  exact DN_antitone hmn
+  exact DN_antitoneQ hmn
 
 noncomputable def DN_tagged_residual_zero (n : ℕ) (h : DN n = 0) :
     ATK.OrientedZero.TaggedZero :=
@@ -291,7 +334,7 @@ theorem exactCompression_bounds (n : ℕ) :
   · rename_i hn
     have hp : 0 < DN n := lt_of_le_of_ne (DN_nonneg n) (Ne.symm hn)
     have hq : DN (n+1) / DN n ≤ 1 :=
-      (div_le_iff₀ hp).2 (by simpa using DN_antitone (Nat.le_succ n))
+      (div_le_iff₀ hp).2 (by simpa using DN_antitoneQ (Nat.le_succ n))
     have hq0 := div_nonneg (DN_nonneg (n+1)) (DN_nonneg n)
     constructor <;> linarith
 
@@ -357,7 +400,7 @@ theorem compression_to_terminal_residual (h : CompressionUnbounded) :
 
 theorem compression_to_O1 (h : CompressionUnbounded) :
     Tendsto DN atTop (𝓝 0) :=
-  O1_iff_iInf_zero.mpr (compression_to_terminal_residual h)
+  O1_iff_iInf_zeroQ.mpr (compression_to_terminal_residual h)
 
 theorem compression_to_RH (hB : BaezDuarteCriterion)
     (h : CompressionUnbounded) : RiemannHypothesis :=

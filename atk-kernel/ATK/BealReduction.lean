@@ -82,6 +82,18 @@ theorem coprime_bc_de_ab {a b c x y z : ℕ} (hy : 0 < y) (hz : 0 < z)
 
 /-- **Beal ⟺ exclusão primitiva** (coprimos `a, b`). -/
 theorem beal_iff_primitive : BealConjecture ↔ BealPrimitive := by
+  constructor
+  · intro h a b c x y z ha hb hc hx hy hz hcop heq
+    obtain ⟨p, hp, hpa, hpb, -⟩ := h a b c x y z ha hb hc hx hy hz heq
+    exact hp.not_dvd_one (by rw [← hcop.gcd_eq_one]; exact Nat.dvd_gcd hpa hpb)
+  · intro h a b c x y z ha hb hc hx hy hz heq
+    by_cases hcop : Nat.Coprime a b
+    · exact absurd heq (h a b c x y z ha hb hc hx hy hz hcop)
+    · obtain ⟨p, hp, hpa, hpb⟩ := Nat.Prime.not_coprime_iff_dvd.mp hcop
+      exact ⟨p, hp, hpa, hpb, primo_ab_divide_c hp (by omega) (by omega) heq hpa hpb⟩
+
+/-- **Beal ⟺ exclusão primitiva** (coprimos `a, b`). -/
+theorem beal_iff_primitiveQ : BealConjectureQ ↔ BealPrimitive := by
   rw [beal_iff_classical]
   constructor
   · intro h a b c x y z ha hb hc hx hy hz hcop heq

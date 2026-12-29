@@ -36,7 +36,7 @@ structure HodgeModel where
   IsAlgebraic : {X : Variety} → {p : ℕ} → Class X p → Prop
 
 /-- Enunciado-alvo. -/
-def HodgeConjectureClassical (M : HodgeModel.{u, v}) : Prop :=
+def HodgeConjecture (M : HodgeModel.{u, v}) : Prop :=
   ∀ X, M.SmoothProjective X → ∀ (p : ℕ) (α : M.Class X p), M.IsHodge α → M.IsAlgebraic α
 
 /-- Actual witness of a nonalgebraic rational Hodge class, not a truth indicator. -/
@@ -52,11 +52,11 @@ noncomputable def hodgeDefect (M : HodgeModel.{u,v}) : ENat :=
   ENat.card (HodgeObstruction M)
 
 /-- Actual original target redefined as a bound on the extended cardinal. -/
-def HodgeConjecture (M : HodgeModel.{u,v}) : Prop := ATK.OrientedZero.QualifiedZero .algebraicCycle (hodgeDefect M)
+def HodgeConjectureQ (M : HodgeModel.{u,v}) : Prop := ATK.OrientedZero.QualifiedZero .algebraicCycle (hodgeDefect M)
 
 theorem hodgeClassical_iff (M : HodgeModel.{u,v}) :
-    HodgeConjecture M ↔ HodgeConjectureClassical M := by
-  unfold HodgeConjecture hodgeDefect
+    HodgeConjectureQ M ↔ HodgeConjecture M := by
+  unfold HodgeConjectureQ hodgeDefect
   rw [ATK.OrientedZero.qualified_iff,ENat.card_eq_zero_iff_empty]
   constructor
   · intro h X hs p a ha
@@ -71,7 +71,7 @@ def KnownCases (M : HodgeModel.{u, v}) : Prop :=
     (p ≤ 1 ∨ M.dim X ≤ p + 1) → M.IsHodge α → M.IsAlgebraic α
 
 /-- HIPÓTESE ABERTA: codimensões do meio, 2 ≤ p ≤ dim X − 2. -/
-def MiddleCodimensionClassical (M : HodgeModel.{u, v}) : Prop :=
+def MiddleCodimension (M : HodgeModel.{u, v}) : Prop :=
   ∀ X, M.SmoothProjective X → ∀ (p : ℕ) (α : M.Class X p),
     2 ≤ p → p + 2 ≤ M.dim X → M.IsHodge α → M.IsAlgebraic α
 
@@ -82,11 +82,11 @@ def MiddleObstruction (M : HodgeModel.{u,v}) :=
 noncomputable def middleDefect (M : HodgeModel.{u,v}) : ENat :=
   ENat.card (MiddleObstruction M)
 
-def MiddleCodimension (M : HodgeModel.{u,v}) : Prop := ATK.OrientedZero.QualifiedZero .algebraicCycle (middleDefect M)
+def MiddleCodimensionQ (M : HodgeModel.{u,v}) : Prop := ATK.OrientedZero.QualifiedZero .algebraicCycle (middleDefect M)
 
 theorem middleClassical_iff (M : HodgeModel.{u,v}) :
-    MiddleCodimension M ↔ MiddleCodimensionClassical M := by
-  unfold MiddleCodimension middleDefect
+    MiddleCodimensionQ M ↔ MiddleCodimension M := by
+  unfold MiddleCodimensionQ middleDefect
   rw [ATK.OrientedZero.qualified_iff,ENat.card_eq_zero_iff_empty]
   constructor
   · intro h X hs p a hl hh ha
@@ -99,6 +99,16 @@ theorem middleClassical_iff (M : HodgeModel.{u,v}) :
 /-- **Condicional Hodge.** -/
 theorem hodge_conditional {M : HodgeModel.{u, v}}
     (hBridge : KnownCases M) (hOpen : MiddleCodimension M) : HodgeConjecture M := by
+  intro X hX p α hα
+  by_cases h1 : p ≤ 1
+  · exact hBridge X hX p α (Or.inl h1) hα
+  by_cases h2 : M.dim X ≤ p + 1
+  · exact hBridge X hX p α (Or.inr h2) hα
+  exact hOpen X hX p α (by omega) (by omega) hα
+
+/-- **Condicional Hodge.** -/
+theorem hodge_conditionalQ {M : HodgeModel.{u, v}}
+    (hBridge : KnownCases M) (hOpen : MiddleCodimensionQ M) : HodgeConjectureQ M := by
   apply (hodgeClassical_iff M).mpr
   have hOpenC := (middleClassical_iff M).mp hOpen
   intro X hX p α hα

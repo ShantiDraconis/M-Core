@@ -44,7 +44,7 @@ def ClayStatementA (M : NSModel.{u}) : Prop :=
   ∀ u₀, M.Admissible u₀ → M.GlobalSmooth u₀
 
 /-- PONTE: critério clássico de explosão da enstrofia. -/
-def EnstrophyBlowupCriterionClassical (M : NSModel.{u}) : Prop :=
+def EnstrophyBlowupCriterion (M : NSModel.{u}) : Prop :=
   ∀ u₀, M.Admissible u₀ → ¬ M.GlobalSmooth u₀ →
     ∃ T : ℝ, 0 < T ∧ M.SmoothOn u₀ T ∧ ∀ B : ℝ, ∃ t ∈ Set.Ico 0 T, B < M.enstrophy u₀ t
 
@@ -86,12 +86,12 @@ theorem enstrophySup_top_iff (M : NSModel.{u}) (u₀ : M.Data) (T : ℝ) :
     exact (not_lt_of_ge (hB t ht)) hlt
 
 /-- B3 now uses the exact positive infinity of the original enstrophy envelope. -/
-def EnstrophyBlowupCriterion (M : NSModel.{u}) : Prop :=
+def EnstrophyBlowupCriterionQ (M : NSModel.{u}) : Prop :=
   ∀ u₀, M.Admissible u₀ → ¬ M.GlobalSmooth u₀ →
     ∃ T : ℝ, 0 < T ∧ M.SmoothOn u₀ T ∧ enstrophySup M u₀ T = ⊤
 
 theorem EnstrophyBlowupCriterion_iff_classical (M : NSModel.{u}) :
-    EnstrophyBlowupCriterion M ↔ EnstrophyBlowupCriterionClassical M := by
+    EnstrophyBlowupCriterionQ M ↔ EnstrophyBlowupCriterion M := by
   constructor
   · intro h u hu hg
     obtain ⟨T,hT,hS,hI⟩ := h u hu hg
@@ -100,11 +100,16 @@ theorem EnstrophyBlowupCriterion_iff_classical (M : NSModel.{u}) :
     obtain ⟨T,hT,hS,hI⟩ := h u hu hg
     exact ⟨T,hT,hS,(enstrophySup_top_iff M u T).mpr hI⟩
 
-/-- O3: internal exact extended-real finitude, with all original qualifiers. -/
+/-- HIPÓTESE ABERTA: cota a priori da enstrofia. -/
 def EnstrophyAPrioriBound (M : NSModel.{u}) : Prop :=
+  ∀ u₀, M.Admissible u₀ → ∀ T : ℝ, 0 < T → M.SmoothOn u₀ T →
+    ∃ B : ℝ, ∀ t ∈ Set.Ico 0 T, M.enstrophy u₀ t ≤ B
+
+/-- O3: internal exact extended-real finitude, with all original qualifiers. -/
+def EnstrophyAPrioriBoundQ (M : NSModel.{u}) : Prop :=
   ∀ u₀, M.Admissible u₀ → ∀ T : ℝ, 0 < T → M.SmoothOn u₀ T → enstrophySup M u₀ T < ⊤
 
-theorem EnstrophyAPrioriBound_iff_real (M : NSModel.{u}) : EnstrophyAPrioriBound M ↔
+theorem EnstrophyAPrioriBound_iff_real (M : NSModel.{u}) : EnstrophyAPrioriBoundQ M ↔
     ∀ u₀, M.Admissible u₀ → ∀ T : ℝ, 0 < T → M.SmoothOn u₀ T → ∃ B : ℝ, ∀ t ∈ Ico 0 T, M.enstrophy u₀ t ≤ B := by
   constructor
   · intro h u₀ hu T hT hS
@@ -115,6 +120,17 @@ theorem EnstrophyAPrioriBound_iff_real (M : NSModel.{u}) : EnstrophyAPrioriBound
 /-- **Condicional Navier–Stokes.** -/
 theorem ns_conditional {M : NSModel.{u}}
     (hBridge : EnstrophyBlowupCriterion M) (hOpen : EnstrophyAPrioriBound M) :
+    ClayStatementA M := by
+  intro u₀ hu
+  by_contra hg
+  obtain ⟨T, hT, hS, hblow⟩ := hBridge u₀ hu hg
+  obtain ⟨B, hB⟩ := hOpen u₀ hu T hT hS
+  obtain ⟨t, ht, hlt⟩ := hblow B
+  exact absurd (hB t ht) (not_le.mpr hlt)
+
+/-- **Condicional Navier–Stokes.** -/
+theorem ns_conditionalQ {M : NSModel.{u}}
+    (hBridge : EnstrophyBlowupCriterionQ M) (hOpen : EnstrophyAPrioriBoundQ M) :
     ClayStatementA M := by
   intro u₀ hu
   by_contra hg

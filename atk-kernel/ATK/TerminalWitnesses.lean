@@ -108,7 +108,7 @@ def ExactTerminalBounds
   ATK.OrientedZero.QualifiedZero .arithmeticRank
     (ATK.Obstrucoes.witnessCount (ATK.Obstrucoes.BSDWitness ATK.BSDRefinada.modeloCompleto)) ∧
   ATK.OrientedZero.QualifiedZero .algebraicCycle (ATK.Conditional.Hodge.hodgeDefect H) ∧
-  ATK.Conditional.YangMills.ClayYM Y
+  ATK.Conditional.YangMills.ClayYMQ Y
 
 theorem exactResidual_le_zero (P : Prop) : exactResidual P ≤ 0 ↔ P := by
   constructor
@@ -130,7 +130,8 @@ theorem witnesses_iff_exactBounds
       (ATK.Obstrucoes.witnessCount ATK.Obstrucoes.BealWitness) ↔
       ∀ a b c x y z, ¬ ATK.Obstrucoes.ObstrucaoBeal a b c x y z :=
     (ATK.OrientedZero.qualified_iff _ _).trans
-      (ATK.Obstrucoes.beal_count_zero.symm.trans ATK.Obstrucoes.beal_iff_sem_obstrucao)
+      (ATK.Obstrucoes.beal_count_zero.symm.trans
+        (ATK.Conditional.Beal.beal_iff_classical.trans ATK.Obstrucoes.beal_iff_sem_obstrucao))
   have hNS : ATK.OrientedZero.QualifiedZero .energetic (ENat.card NSFailure) ↔ ¬ ObstrucaoNS := by
     rw [ATK.OrientedZero.qualified_iff,ENat.card_eq_zero_iff_empty,nsFailure_empty_iff]
   have hPNP : 0 < ATK.Obstrucoes.pnpResidualCard ATK.ModeloPNP.modeloPNP ↔ ¬ ObstrucaoPNP :=
@@ -143,9 +144,9 @@ theorem witnesses_iff_exactBounds
       ((ATK.Obstrucoes.bsd_count_zero _).symm.trans (ATK.Obstrucoes.bsd_iff_sem_obstrucao _))
   have hHodge : ATK.OrientedZero.QualifiedZero .algebraicCycle
       (ATK.Conditional.Hodge.hodgeDefect H) ↔ ¬ ATK.Obstrucoes.ObstrucaoHodge H :=
-    ATK.Obstrucoes.hodge_iff_sem_obstrucao H
-  have hYM : ATK.Conditional.YangMills.ClayYM Y ↔ ¬ ATK.Obstrucoes.ObstrucaoYM Y :=
-    ATK.Obstrucoes.ym_iff_sem_obstrucao Y
+    ATK.Obstrucoes.hodge_iff_sem_obstrucaoQ H
+  have hYM : ATK.Conditional.YangMills.ClayYMQ Y ↔ ¬ ATK.Obstrucoes.ObstrucaoYM Y :=
+    ATK.Obstrucoes.ym_iff_sem_obstrucaoQ Y
   rw [hRH,hBeal,hNS,hPNP,hBSD,hHodge,hYM]
   constructor
   · intro w
@@ -220,7 +221,7 @@ def IntegratedProducerBounds
   ATK.OrientedZero.QualifiedZero .arithmeticRank
     (ATK.Obstrucoes.witnessCount (ATK.Obstrucoes.BSDWitness ATK.BSDRefinada.modeloCompleto)) ∧
   ATK.OrientedZero.QualifiedZero .algebraicCycle (ATK.Conditional.Hodge.hodgeDefect H) ∧
-  ATK.Conditional.YangMills.ClayYM Y
+  ATK.Conditional.YangMills.ClayYMQ Y
 
 /-- Direct global consumer with an explicit independently supplied RH transport.
     The transport is not asserted by this interface. -/
