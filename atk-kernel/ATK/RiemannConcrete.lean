@@ -367,3 +367,39 @@ theorem compression_to_RH (hB : BaezDuarteCriterion)
 #print axioms compression_to_O1
 #print axioms compression_to_RH
 end ATK.RiemannConcrete
+
+namespace ATK.RiemannConcrete
+open ATK.Conditional.Riemann
+
+/-- Finite natural index, real partial sum, and unbounded real direction
+    are separate objects. No infinite index is used as a real number. -/
+noncomputable def compressionPartialSum (N : ℕ) : ℝ :=
+  ∑ n ∈ Finset.range N, exactCompression n
+
+theorem compressionPartialSum_step (N : ℕ) :
+    compressionPartialSum (N+1) =
+      compressionPartialSum N + exactCompression N := by
+  exact Finset.sum_range_succ _ _
+
+theorem compressionPartialSum_monotone : Monotone compressionPartialSum := by
+  apply monotone_nat_of_le_succ
+  intro n
+  rw [compressionPartialSum_step]
+  linarith [(exactCompression_bounds n).1]
+
+theorem compression_unbounded_iff_no_real_ceiling :
+    CompressionUnbounded ↔ ¬ ∃ B : ℝ, ∀ N, compressionPartialSum N ≤ B := by
+  classical
+  constructor
+  · rintro h ⟨B, hB⟩
+    obtain ⟨N, hN⟩ := h B
+    exact (not_lt_of_ge (hB N)) hN
+  · intro h B
+    by_contra hn
+    apply h
+    exact ⟨B, fun N => le_of_not_gt (fun ht => hn ⟨N, ht⟩)⟩
+
+#print axioms compressionPartialSum_step
+#print axioms compressionPartialSum_monotone
+#print axioms compression_unbounded_iff_no_real_ceiling
+end ATK.RiemannConcrete
