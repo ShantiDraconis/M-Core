@@ -1,3 +1,4 @@
+import Mathlib.Data.ENNReal.Basic
 import ATK.Conditional.YangMills
 
 /-!
@@ -70,3 +71,43 @@ end ATK.ResiduoYM
 #print axioms ATK.ResiduoYM.ym_iff_O8
 #print axioms ATK.ResiduoYM.refuta_O8_iff
 #print axioms ATK.ResiduoYM.O8_iff_sem_obstrucao
+
+namespace ATK.ResiduoYM
+open ATK.Conditional.YangMills
+universe u v w
+
+/-- Supremum of actual admissible positive clustering rates; empty supremum is zero. -/
+noncomputable def exactClusterEnvelope (M : YMModel.{u,v,w}) (G : M.Group) : ℝ≥0∞ :=
+  sSup {x : ℝ≥0∞ | ∃ μ, M.OSAxioms G μ ∧ ∃ m : ℝ, 0 < m ∧
+    M.ClusterRate μ m ∧ x = ENNReal.ofReal m}
+
+theorem exactClusterEnvelope_bounds (M : YMModel.{u,v,w}) (G : M.Group) :
+    0 ≤ exactClusterEnvelope M G ∧ exactClusterEnvelope M G ≤ ⊤ :=
+  ⟨zero_le _, le_top⟩
+
+theorem exactClusterEnvelope_positive (M : YMModel.{u,v,w}) (G : M.Group) :
+    0 < exactClusterEnvelope M G ↔
+      ∃ μ, M.OSAxioms G μ ∧ ∃ m : ℝ, 0 < m ∧ M.ClusterRate μ m := by
+  constructor
+  · intro h
+    by_contra hn
+    have hz : exactClusterEnvelope M G ≤ 0 := by
+      apply sSup_le
+      rintro x ⟨μ,hOS,m,hm,hc,hx⟩
+      exact (hn ⟨μ,hOS,m,hm,hc⟩).elim
+    exact (not_lt_of_ge hz) h
+  · rintro ⟨μ,hOS,m,hm,hc⟩
+    exact lt_of_lt_of_le (ENNReal.ofReal_pos.mpr hm)
+      (le_sSup ⟨μ,hOS,m,hm,hc,rfl⟩)
+
+theorem O8_iff_exactClusterEnvelope (M : YMModel.{u,v,w}) :
+    ConstructiveYM4D M ↔ ∀ G, M.CompactSimple G → 0 < exactClusterEnvelope M G := by
+  constructor
+  · intro h G hG
+    exact (exactClusterEnvelope_positive M G).mpr (h G hG)
+  · intro h G hG
+    exact (exactClusterEnvelope_positive M G).mp (h G hG)
+
+end ATK.ResiduoYM
+
+#print axioms ATK.ResiduoYM.O8_iff_exactClusterEnvelope
