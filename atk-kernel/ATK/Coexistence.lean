@@ -254,10 +254,22 @@ open ATK.Conditional.Riemann ATK.UnifiedObligations Filter Topology
 
 /-- **RH**: contexto comum = a convergência provada `D_N → D_∞`; `H⁺ = (D_∞ = 0)`,
 `H⁻ = (D_∞ > 0)`. -/
+/-- Exact ordered terminal region of the genuine Riemann residual. -/
+def rhClosedFrontier : Prop := 0 ≤ (⨅ N, DN N) ∧ (⨅ N, DN N) ≤ 0
+
+theorem rhClosedFrontier_iff : rhClosedFrontier ↔ RiemannHypothesis := by
+  constructor
+  · intro h
+    exact rh_unificada.mpr (le_antisymm h.2 h.1)
+  · intro h
+    unfold rhClosedFrontier
+    rw [rh_unificada.mp h]
+    exact ⟨le_rfl, le_rfl⟩
+
 noncomputable def unificadoRH : Unified RiemannHypothesis where
   common := ⟨Tendsto DN atTop (𝓝 (⨅ N, DN N)), ATK.RiemannConcrete.DN_tendsto_iInf⟩
-  positive := ⟨Tendsto DN atTop (𝓝 (⨅ N, DN N)), (⨅ N, DN N) = 0,
-    fun h => rh_unificada.mpr h.2⟩
+  positive := ⟨Tendsto DN atTop (𝓝 (⨅ N, DN N)), rhClosedFrontier,
+    fun h => rhClosedFrontier_iff.mp h.2⟩
   negative := ⟨Tendsto DN atTop (𝓝 (⨅ N, DN N)), 0 < ⨅ N, DN N,
     fun h => nao_rh_unificada.mpr h.2⟩
   unity := ⟨rfl, rfl⟩
@@ -287,7 +299,7 @@ outras cinco ainda não têm desenvolvimentos no kernel (sem instância vazia). 
 noncomputable def specSeteParcial : MathSpec (Fin 2) where
   P := ![RiemannHypothesis, ATK.Conditional.Beal.BealConjecture]
   ctx := ![Tendsto DN atTop (𝓝 (⨅ N, DN N)), (ATK.Conditional.Beal.BealConjecture ↔ ∀ B, bealCaixa B)]
-  hypPos := ![(⨅ N, DN N) = 0, ∀ B, bealCaixa B]
+  hypPos := ![rhClosedFrontier, ∀ B, bealCaixa B]
   hypNeg := ![0 < ⨅ N, DN N, ∃ B, ¬ bealCaixa B]
 
 /-- `FINAL_ROOT_MATH` habitado nas duas linhas que têm desenvolvimentos no kernel (RH, Beal). -/
