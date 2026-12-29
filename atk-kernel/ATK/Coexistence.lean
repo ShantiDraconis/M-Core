@@ -1,3 +1,4 @@
+import Mathlib.SetTheory.Cardinal.Basic
 import ATK.FinalCertificate
 import ATK.ConflictResolution
 
@@ -98,6 +99,40 @@ theorem regioes_disjuntas {Θ : Type*} {P A B : Θ → Prop}
 /-- Resíduo de um conflito parametrizado: onde nenhuma das duas hipóteses vale. É a nova
 obrigação que o conflito produz. -/
 def residuo {Θ : Type*} (A B : Θ → Prop) : Set Θ := {θ | ¬ A θ ∧ ¬ B θ}
+
+/-- Cardinality of the actual uncovered parameter space, not a truth indicator. -/
+noncomputable def residualCardinality {Θ : Type*} (A B : Θ → Prop) : Cardinal :=
+  Cardinal.mk (↥(residuo A B))
+
+theorem residualCardinality_zero {Θ : Type*} (A B : Θ → Prop) :
+    residualCardinality A B = 0 ↔ residuo A B = ∅ := by
+  classical
+  rw [residualCardinality, Cardinal.mk_eq_zero_iff]
+  constructor
+  · intro h
+    ext θ
+    constructor
+    · intro ht
+      exact (h.false ⟨θ, ht⟩).elim
+    · simp
+  · intro h
+    constructor
+    intro θ
+    have ht := θ.property
+    rw [h] at ht
+    exact ht
+
+theorem residualCardinality_closed {Θ : Type*} (A B : Θ → Prop) :
+    (0 ≤ residualCardinality A B ∧ residualCardinality A B < 1) ↔
+      residuo A B = ∅ := by
+  rw [← residualCardinality_zero]
+  constructor
+  · intro h
+    exact Cardinal.lt_one_iff_zero.mp h.2
+  · intro h
+    rw [h]
+    exact ⟨le_rfl, zero_lt_one⟩
+
 
 /-- Resíduo vazio ⇒ fronteira exata (`Frontier`). -/
 def fronteira_de_residuo_vazio {Θ : Type*} {P A B : Θ → Prop}
