@@ -306,9 +306,12 @@
   },
   {
    "parametro": "RH: largura da região sem zeros em altura T",
-   "valor": "1/(256·(9+4T)^4·(3+3T)) (T=14: 4,863e-12)",
-   "termo": "ATK.Oraculo.Pecas.zAte_regiao (#416)",
-   "melhorar_a_constante": "PARAMETER_UNRESOLVED: exige a região de de la Vallée Poussin c/log t, que pede o produto de Hadamard (não está na Mathlib)"
+   "valor": "c/log(T+3), c > 0 existencial (ATK.DLVP.regiao_dlvp, #446); vale para todo T >= 0. Antiga: 1/(256·(9+4T)^4·(3+3T)) (T=14: 4,863e-12)",
+   "termo": "ATK.Oraculo.RegiaoDLVP.zAte_dlvp (substitui ATK.Oraculo.Pecas.zAte_regiao, #416)",
+   "melhorar_a_constante": "c existencial; um valor numerico pede explicitar Kmu (serie de Mobius em 9/8) e a constante do polo",
+   "comparacao": "largura_dlvp_melhor: 1/(256 A T) <= c/log(T+3) para T >= 1/(256 c)",
+   "tipo_zero": "zero com resto: largura_dlvp_tende_zero (c/log(T+3) -> 0, taxa 1/log), nao 0 exato",
+   "correcao": "a nota anterior dizia que a regiao exigia o produto de Hadamard; falso: saiu com Landau + Borel-Caratheodory da Mathlib"
   },
   {
    "parametro": "R_RH (COEXISTENCIA.json)",
