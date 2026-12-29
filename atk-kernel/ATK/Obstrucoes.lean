@@ -148,3 +148,48 @@ theorem inf_zero_iff_sem_obstrucao (D : ℕ → ℝ) (hD : ∀ N, 0 ≤ D N) :
 end Riemann
 
 end ATK.Obstrucoes
+
+namespace ATK.Obstrucoes
+
+universe u v
+
+/-- Exact extended cardinality of a genuine witness type. -/
+noncomputable def witnessCount (A : Type u) : ℕ∞ := ENat.card A
+
+theorem witnessCount_zero (A : Type u) :
+    witnessCount A = 0 ↔ IsEmpty A := by
+  unfold witnessCount
+  exact ENat.card_eq_zero_iff
+
+theorem witnessCount_bounds (A : Type u) :
+    0 ≤ witnessCount A ∧ witnessCount A ≤ ⊤ :=
+  ⟨zero_le _, le_top⟩
+
+def BealWitness := { t : ℕ × ℕ × ℕ × ℕ × ℕ × ℕ //
+  ObstrucaoBeal t.1 t.2.1 t.2.2.1 t.2.2.2.1 t.2.2.2.2.1 t.2.2.2.2.2 }
+
+theorem beal_count_zero :
+    ATK.Conditional.Beal.BealConjecture ↔ witnessCount BealWitness = 0 := by
+  rw [witnessCount_zero, beal_iff_sem_obstrucao]
+  constructor
+  · intro h
+    exact ⟨fun t => h _ _ _ _ _ _ t.property⟩
+  · intro h a b c x y z ho
+    exact h.false ⟨(a,b,c,x,y,z),ho⟩
+
+def BSDWitness (M : ATK.Conditional.BSD.BSDModel.{u}) :=
+  { E : M.Curve // M.analyticRank E ≠ M.rank E ∨ ¬ M.RefinedFormula E }
+
+theorem bsd_count_zero (M : ATK.Conditional.BSD.BSDModel.{u}) :
+    ATK.Conditional.BSD.BSDFull M ↔ witnessCount (BSDWitness M) = 0 := by
+  rw [witnessCount_zero, bsd_iff_sem_obstrucao]
+  constructor
+  · intro h
+    exact ⟨fun E => h ⟨E.val,E.property⟩⟩
+  · rintro h ⟨E,hE⟩
+    exact h.false ⟨E,hE⟩
+
+end ATK.Obstrucoes
+
+#print axioms ATK.Obstrucoes.beal_count_zero
+#print axioms ATK.Obstrucoes.bsd_count_zero
