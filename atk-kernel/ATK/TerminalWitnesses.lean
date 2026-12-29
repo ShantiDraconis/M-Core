@@ -173,3 +173,22 @@ theorem ExactWitnessEvidence.certify
 end ATK.TerminalWitnesses
 
 #print axioms ATK.TerminalWitnesses.ExactWitnessEvidence.certify
+
+namespace ATK.TerminalWitnesses
+
+def ClosedZeroBand (r : ℝ≥0∞) : Prop := 0 ≤ r ∧ r ≤ 0
+
+theorem closedZeroBand_sound {r : ℝ≥0∞} (h : ClosedZeroBand r) : r = 0 :=
+  le_antisymm h.2 h.1
+
+theorem closedZeroBand_residual (P : Prop) :
+    ClosedZeroBand (exactResidual P) ↔ P := by
+  constructor
+  · intro h
+    exact (exactResidual_zero P).mp (closedZeroBand_sound h)
+  · intro h
+    have hz := (exactResidual_zero P).mpr h
+    exact ⟨zero_le _, hz.le⟩
+
+end ATK.TerminalWitnesses
+#print axioms ATK.TerminalWitnesses.closedZeroBand_residual
