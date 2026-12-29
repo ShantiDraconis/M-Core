@@ -260,71 +260,29 @@ theorem zero_pow_zero_tendsto (m : ℕ) (c : ℝ) :
 
 /-! ## 3. A constante `I = 0 ⊘ 0` -/
 
-/-- Typed indeterminacy is a constructor, not an absent or null value. -/
-inductive ExactValue (α : Type*) where
-  | determined : α → ExactValue α
-  | indeterminate : ExactValue α
-
-abbrev RI := ExactValue ℝ
-
-/-- Exact correspondence with the prior Option representation, for compatibility. -/
-def exactValueEquivOption (α : Type*) : ExactValue α ≃ Option α where
-  toFun
-    | .determined a => some a
-    | .indeterminate => none
-  invFun
-    | some a => .determined a
-    | none => .indeterminate
-  left_inv := by intro x; cases x <;> rfl
-  right_inv := by intro x; cases x <;> rfl
+/-- Reais estendidos com a constante de indeterminação `I` (= `none`). -/
+abbrev RI := Option ℝ
 
 /-- A constante `I`. -/
-def I : RI := .indeterminate
+def I : RI := none
 
 /-- Inclusão de ℝ. -/
-def ι (x : ℝ) : RI := .determined x
+def ι (x : ℝ) : RI := some x
 
 /-- Divisão estendida: total, com `x ⊘ 0 = I`. -/
 noncomputable def divI : RI → RI → RI
-  | .determined a, .determined b => if b = 0 then .indeterminate else .determined (a / b)
-  | _, _ => .indeterminate
+  | some a, some b => if b = 0 then none else some (a / b)
+  | _, _ => none
 
 /-- Soma estendida (`I` absorvente). -/
 def addI : RI → RI → RI
-  | .determined a, .determined b => .determined (a + b)
-  | _, _ => .indeterminate
+  | some a, some b => some (a + b)
+  | _, _ => none
 
 /-- Produto estendido (`I` absorvente). -/
 def mulI : RI → RI → RI
-  | .determined a, .determined b => .determined (a * b)
-  | _, _ => .indeterminate
-
-/-- The new constructors preserve each original operation exactly. -/
-theorem divI_legacy (x y : RI) :
-    exactValueEquivOption ℝ (divI x y) =
-      (match exactValueEquivOption ℝ x, exactValueEquivOption ℝ y with
-       | some a, some b => if b = 0 then none else some (a/b)
-       | _, _ => none) := by
-  cases x with
-  | indeterminate => cases y <;> rfl
-  | determined a =>
-    cases y with
-    | indeterminate => rfl
-    | determined b => by_cases h : b = 0 <;> simp [divI, exactValueEquivOption, h]
-
-theorem addI_legacy (x y : RI) :
-    exactValueEquivOption ℝ (addI x y) =
-      (match exactValueEquivOption ℝ x, exactValueEquivOption ℝ y with
-       | some a, some b => some (a+b)
-       | _, _ => none) := by
-  cases x <;> cases y <;> rfl
-
-theorem mulI_legacy (x y : RI) :
-    exactValueEquivOption ℝ (mulI x y) =
-      (match exactValueEquivOption ℝ x, exactValueEquivOption ℝ y with
-       | some a, some b => some (a*b)
-       | _, _ => none) := by
-  cases x <;> cases y <;> rfl
+  | some a, some b => some (a * b)
+  | _, _ => none
 
 /-- **`0 ⊘ 0 = I`.** -/
 theorem zero_divI_zero : divI (ι 0) (ι 0) = I := by simp [divI, ι, I]
@@ -332,7 +290,7 @@ theorem zero_divI_zero : divI (ι 0) (ι 0) = I := by simp [divI, ι, I]
 theorem divI_of_ne {a b : ℝ} (hb : b ≠ 0) : divI (ι a) (ι b) = ι (a / b) := by
   simp [divI, ι, hb]
 
-theorem ι_injective : Function.Injective ι := by intro a b h; exact ExactValue.determined.inj h
+theorem ι_injective : Function.Injective ι := Option.some_injective ℝ
 
 theorem I_ne_ι (x : ℝ) : I ≠ ι x := by simp [I, ι]
 
@@ -353,16 +311,16 @@ theorem nao_anel : mulI (ι 0) I ≠ ι 0 := by
 
 /-- Hipótese de Riemann enunciada na extensão com `I` (zeros lidos via `ι`). -/
 def RiemannHypothesisI : Prop :=
-  ∀ s : ℂ, (ExactValue.determined (riemannZeta s) : ExactValue ℂ) = ExactValue.determined 0 →
+  ∀ s : ℂ, (some (riemannZeta s) : Option ℂ) = some 0 →
     (¬∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 → s.re = 1 / 2
 
 /-- **A constante `I` não move nenhum zero**: RH na extensão é exatamente RH. -/
 theorem RH_I_iff : RiemannHypothesisI ↔ RiemannHypothesis := by
   constructor
   · intro h s hs htriv hs1
-    exact h s (congrArg ExactValue.determined hs) htriv hs1
+    exact h s (congrArg some hs) htriv hs1
   · intro h s hs htriv hs1
-    exact h s (ExactValue.determined.inj hs) htriv hs1
+    exact h s (Option.some_injective _ hs) htriv hs1
 
 /-! ## 4. Lógica de 4 estados (Belnap–Dunn) -/
 
@@ -482,6 +440,62 @@ theorem monotona_nao_basta :
   · intro hK
     exact hnt (log_majorante_tendsto (fun N => le_trans (by norm_num) (hge N)) hK)
 
+end ATK.Indeterminacy
+
+#print axioms ATK.Indeterminacy.Ponto.germe_mul
+#print axioms ATK.Indeterminacy.Ponto.germe_div
+#print axioms ATK.Indeterminacy.Ponto.germe_inv
+#print axioms ATK.Indeterminacy.Ponto.mul_inv_eq_um
+#print axioms ATK.Indeterminacy.Ponto.estado_div_zero_iff
+#print axioms ATK.Indeterminacy.Ponto.estado_div_finito_iff
+#print axioms ATK.Indeterminacy.Ponto.estado_div_infinito_iff
+#print axioms ATK.Indeterminacy.Ponto.estadoOrdem_zero_iff
+#print axioms ATK.Indeterminacy.Ponto.estadoOrdem_finito_iff
+#print axioms ATK.Indeterminacy.Ponto.estadoOrdem_infinito_iff
+#print axioms ATK.Indeterminacy.Ponto.estado_inv_infinito_iff
+#print axioms ATK.Indeterminacy.Ponto.estado_inv_zero_iff
+#print axioms ATK.Indeterminacy.Ponto.estado_inv_finito_iff
+#print axioms ATK.Indeterminacy.Ponto.medida_finita
+#print axioms ATK.Indeterminacy.Ponto.estado_zero_tendsto
+#print axioms ATK.Indeterminacy.Ponto.estado_infinito_tendsto
+#print axioms ATK.Indeterminacy.zero_div_zero_tres_estados
+#print axioms ATK.Indeterminacy.inf_div_inf_tres_estados
+#print axioms ATK.Indeterminacy.zero_div_zero_qualquer_valor
+#print axioms ATK.Indeterminacy.limite_perde_ordem
+#print axioms ATK.Indeterminacy.lhopital_mede
+#print axioms ATK.Indeterminacy.exp_sub_one_div_mede
+#print axioms ATK.Indeterminacy.zero_pow_zero_mede
+#print axioms ATK.Indeterminacy.zero_pow_zero_tendsto
+#print axioms ATK.Indeterminacy.zero_divI_zero
+#print axioms ATK.Indeterminacy.divI_of_ne
+#print axioms ATK.Indeterminacy.ι_injective
+#print axioms ATK.Indeterminacy.I_ne_ι
+#print axioms ATK.Indeterminacy.ι_add
+#print axioms ATK.Indeterminacy.ι_mul
+#print axioms ATK.Indeterminacy.mulI_I
+#print axioms ATK.Indeterminacy.addI_I
+#print axioms ATK.Indeterminacy.sem_cancelamento
+#print axioms ATK.Indeterminacy.nao_anel
+#print axioms ATK.Indeterminacy.RH_I_iff
+#print axioms ATK.Indeterminacy.Quatro.nao_B
+#print axioms ATK.Indeterminacy.Quatro.nao_N
+#print axioms ATK.Indeterminacy.Quatro.nao_T
+#print axioms ATK.Indeterminacy.Quatro.nao_nao
+#print axioms ATK.Indeterminacy.Quatro.junta_comm
+#print axioms ATK.Indeterminacy.Quatro.junta_assoc
+#print axioms ATK.Indeterminacy.Quatro.junta_idem
+#print axioms ATK.Indeterminacy.Quatro.nao_explode
+#print axioms ATK.Indeterminacy.closedMath_iff
+#print axioms ATK.Indeterminacy.closed_e_refutado_impossivel
+#print axioms ATK.Indeterminacy.flag_nao_e_prova
+#print axioms ATK.Indeterminacy.um_gerador_quadrado
+#print axioms ATK.Indeterminacy.um_gerador_otimo
+#print axioms ATK.Indeterminacy.log_majorante_tendsto
+#print axioms ATK.Indeterminacy.monotona_nao_basta
+
+/-! ## Extensão da outra frente (#443), sem a troca de `RI` -/
+
+namespace ATK.Indeterminacy
 
 /-- An actual trajectory with a certified dominant monomial, not merely
     a nominal zero/infinity or an arbitrary selected scale. -/
@@ -490,7 +504,9 @@ structure GermWithScale where
   scale : Ponto
   normalized : Tendsto (fun t => trajectory t / scale.germe t) (𝓝[>] (0:ℝ)) (𝓝 1)
 
-namespace GermWithScale
+end ATK.Indeterminacy
+
+namespace ATK.Indeterminacy.GermWithScale
 
 theorem scale_ne (p : GermWithScale) {t : ℝ} (ht : 0<t) : p.scale.germe t ≠ 0 :=
   mul_ne_zero p.scale.a_ne (zpow_ne_zero _ ht.ne')
@@ -607,7 +623,6 @@ theorem equal_scale_cancellation (p q : GermWithScale) (h : p.scale = q.scale) :
   rw [sub_self] at hh
   simpa only [sub_div] using hh
 
-
 /-- Negation preserves the trajectory and flips the coefficient,
     hence preserves order while reversing orientation. -/
 noncomputable def neg (p : GermWithScale) : GermWithScale where
@@ -669,12 +684,6 @@ noncomputable def addSameOrder (p q : GermWithScale) (hm : p.scale.m=q.scale.m)
     simp only [Ponto.germe,←hm]
     field_simp [p.scale.a_ne,q.scale.a_ne,hc,ht0]
 
-#print axioms GermWithScale.neg
-#print axioms GermWithScale.limit_negative_infinity
-#print axioms GermWithScale.addLowerOrder
-#print axioms GermWithScale.addSameOrder
-
-
 /-- Tolerance is a certified eventual bound on the normalized error,
     not an assertion of exact equality. -/
 theorem normalized_tolerance (p : GermWithScale) (ε : ℝ) (hε : 0<ε) :
@@ -695,10 +704,9 @@ theorem normalized_exact_iff (p : GermWithScale) :
     filter_upwards [h,self_mem_nhdsWithin] with t ht ht0
     rw [ht,div_self (p.scale_ne ht0)]
 
-#print axioms GermWithScale.normalized_tolerance
-#print axioms GermWithScale.normalized_exact_iff
+end ATK.Indeterminacy.GermWithScale
 
-end GermWithScale
+namespace ATK.Indeterminacy
 
 /-- Original positive-base power operands, with their log-normalized
     trajectory. No scalar indeterminate is used as evidence. -/
@@ -707,10 +715,13 @@ structure LogPowerPath (α : Type*) (l : Filter α) where
   exponent : α → ℝ
   positive : ∀ᶠ t in l, 0<base t
 
-namespace LogPowerPath
-variable {α : Type*} {l : Filter α}
+end ATK.Indeterminacy
+
+namespace ATK.Indeterminacy.LogPowerPath
+
 noncomputable def power (p : LogPowerPath α l) (t : α) : ℝ :=
   (p.base t) ^ (p.exponent t)
+
 noncomputable def logScale (p : LogPowerPath α l) (t : α) : ℝ :=
   Real.log (p.base t)*p.exponent t
 
@@ -734,20 +745,9 @@ theorem resolve_positive_zero (p : LogPowerPath α l)
   · filter_upwards [p.positive] with t ht
     exact Real.rpow_pos_of_pos ht _
 
-end LogPowerPath
+end ATK.Indeterminacy.LogPowerPath
 
-#print axioms GermWithScale.mul
-#print axioms GermWithScale.div
-#print axioms GermWithScale.limit_zero
-#print axioms GermWithScale.limit_finite
-#print axioms GermWithScale.limit_positive_zero
-#print axioms GermWithScale.limit_negative_zero
-#print axioms GermWithScale.limit_positive_infinity
-#print axioms GermWithScale.equal_scale_cancellation
-#print axioms LogPowerPath.resolve_finite
-#print axioms LogPowerPath.resolve_positive_infinity
-#print axioms LogPowerPath.resolve_positive_zero
-
+namespace ATK.Indeterminacy
 
 /-- A positive zero divided by positive infinity is determined and keeps
     its positive orientation. It is not one of the indeterminate forms. -/
@@ -803,12 +803,6 @@ theorem infinity_sub_infinity_any_finite (c : ℝ) :
   refine ⟨tendsto_atTop_add_const_right atTop c tendsto_id,tendsto_id,?_⟩
   simpa using (tendsto_const_nhds : Tendsto (fun _ : ℝ => c) atTop (𝓝 c))
 
-#print axioms positive_zero_div_infinity
-#print axioms one_pow_infinity_resolved
-#print axioms infinity_pow_zero_resolved
-#print axioms infinity_sub_infinity_any_finite
-
-
 /-- The exact finite normalized interval retains both bounds; it does
     not conflate a nonzero tolerance with equality. -/
 theorem GermWithScale.normalized_interval (p : GermWithScale) {ε : ℝ} (hε : 0<ε) :
@@ -843,65 +837,4 @@ theorem zero_mul_infinity_positive_value (c : ℝ) (hc : 0<c) :
     have ht0 : t ≠ 0 := (show 0<t from ht).ne'
     field_simp
 
-#print axioms GermWithScale.normalized_interval
-#print axioms GermWithScale.normalizedResidual_tendsto
-#print axioms zero_mul_infinity_positive_value
-
 end ATK.Indeterminacy
-
-#print axioms ATK.Indeterminacy.Ponto.germe_mul
-#print axioms ATK.Indeterminacy.Ponto.germe_div
-#print axioms ATK.Indeterminacy.Ponto.germe_inv
-#print axioms ATK.Indeterminacy.Ponto.mul_inv_eq_um
-#print axioms ATK.Indeterminacy.Ponto.estado_div_zero_iff
-#print axioms ATK.Indeterminacy.Ponto.estado_div_finito_iff
-#print axioms ATK.Indeterminacy.Ponto.estado_div_infinito_iff
-#print axioms ATK.Indeterminacy.Ponto.estadoOrdem_zero_iff
-#print axioms ATK.Indeterminacy.Ponto.estadoOrdem_finito_iff
-#print axioms ATK.Indeterminacy.Ponto.estadoOrdem_infinito_iff
-#print axioms ATK.Indeterminacy.Ponto.estado_inv_infinito_iff
-#print axioms ATK.Indeterminacy.Ponto.estado_inv_zero_iff
-#print axioms ATK.Indeterminacy.Ponto.estado_inv_finito_iff
-#print axioms ATK.Indeterminacy.Ponto.medida_finita
-#print axioms ATK.Indeterminacy.Ponto.estado_zero_tendsto
-#print axioms ATK.Indeterminacy.Ponto.estado_infinito_tendsto
-#print axioms ATK.Indeterminacy.zero_div_zero_tres_estados
-#print axioms ATK.Indeterminacy.inf_div_inf_tres_estados
-#print axioms ATK.Indeterminacy.zero_div_zero_qualquer_valor
-#print axioms ATK.Indeterminacy.limite_perde_ordem
-#print axioms ATK.Indeterminacy.lhopital_mede
-#print axioms ATK.Indeterminacy.exp_sub_one_div_mede
-#print axioms ATK.Indeterminacy.zero_pow_zero_mede
-#print axioms ATK.Indeterminacy.zero_pow_zero_tendsto
-#print axioms ATK.Indeterminacy.zero_divI_zero
-#print axioms ATK.Indeterminacy.divI_of_ne
-#print axioms ATK.Indeterminacy.ι_injective
-#print axioms ATK.Indeterminacy.I_ne_ι
-#print axioms ATK.Indeterminacy.ι_add
-#print axioms ATK.Indeterminacy.ι_mul
-#print axioms ATK.Indeterminacy.mulI_I
-#print axioms ATK.Indeterminacy.addI_I
-#print axioms ATK.Indeterminacy.sem_cancelamento
-#print axioms ATK.Indeterminacy.nao_anel
-#print axioms ATK.Indeterminacy.RH_I_iff
-#print axioms ATK.Indeterminacy.Quatro.nao_B
-#print axioms ATK.Indeterminacy.Quatro.nao_N
-#print axioms ATK.Indeterminacy.Quatro.nao_T
-#print axioms ATK.Indeterminacy.Quatro.nao_nao
-#print axioms ATK.Indeterminacy.Quatro.junta_comm
-#print axioms ATK.Indeterminacy.Quatro.junta_assoc
-#print axioms ATK.Indeterminacy.Quatro.junta_idem
-#print axioms ATK.Indeterminacy.Quatro.nao_explode
-#print axioms ATK.Indeterminacy.closedMath_iff
-#print axioms ATK.Indeterminacy.closed_e_refutado_impossivel
-#print axioms ATK.Indeterminacy.flag_nao_e_prova
-#print axioms ATK.Indeterminacy.um_gerador_quadrado
-#print axioms ATK.Indeterminacy.um_gerador_otimo
-#print axioms ATK.Indeterminacy.log_majorante_tendsto
-#print axioms ATK.Indeterminacy.monotona_nao_basta
-
-#print axioms ATK.Indeterminacy.exactValueEquivOption
-
-#print axioms ATK.Indeterminacy.divI_legacy
-#print axioms ATK.Indeterminacy.addI_legacy
-#print axioms ATK.Indeterminacy.mulI_legacy

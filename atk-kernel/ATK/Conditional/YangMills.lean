@@ -68,7 +68,7 @@ theorem admissibleMargin_pos_iff (P : ℝ → Prop) :
       (le_sSup (mem_insert_of_mem _ ⟨r, hr, rfl⟩))
 
 /-- Classical model-level target, retained verbatim for exact migration. -/
-def ClayYMClassical (M : YMModel.{u, v, w}) : Prop :=
+def ClayYM (M : YMModel.{u, v, w}) : Prop :=
   ∀ G, M.CompactSimple G → ∃ T, M.IsQuantumYM G T ∧ ∃ Δ : ℝ, 0 < Δ ∧ M.GapAtLeast T Δ
 
 /-- Supremum of all model-admissible physical gaps: quantum-model fidelity remains
@@ -87,11 +87,11 @@ theorem physicalGapMargin_pos_iff (M : YMModel.{u, v, w}) (G : M.Group) :
     exact ⟨Δ, hp, T, hT, hg⟩
 
 /-- Exact numerical form of the original model-level Clay target. -/
-def ClayYM (M : YMModel.{u, v, w}) : Prop :=
+def ClayYMQ (M : YMModel.{u, v, w}) : Prop :=
   ∀ G, M.CompactSimple G → 0 < physicalGapMargin M G
 
 theorem clayYM_iff_classical (M : YMModel.{u, v, w}) :
-    ClayYM M ↔ ClayYMClassical M := by
+    ClayYMQ M ↔ ClayYM M := by
   constructor
   · intro h G hG
     exact (physicalGapMargin_pos_iff M G).mp (h G hG)
@@ -104,7 +104,7 @@ def OSReconstruction (M : YMModel.{u, v, w}) : Prop :=
     M.IsQuantumYM G (M.reconstruct μ) ∧ ∀ m, M.ClusterRate μ m → M.GapAtLeast (M.reconstruct μ) m
 
 /-- Original constructive target, preserved verbatim. -/
-def ConstructiveYM4DClassical (M : YMModel.{u, v, w}) : Prop :=
+def ConstructiveYM4D (M : YMModel.{u, v, w}) : Prop :=
   ∀ G, M.CompactSimple G → ∃ μ, M.OSAxioms G μ ∧ ∃ m : ℝ, 0 < m ∧ M.ClusterRate μ m
 
 /-- Supremum of real Euclidean cluster rates admitted by the original OS model. -/
@@ -122,11 +122,11 @@ theorem clusterRateMargin_pos_iff (M : YMModel.{u, v, w}) (G : M.Group) :
     exact ⟨m, hp, μ, hOS, hc⟩
 
 /-- Exact numerical form of the open constructive 4D producer. -/
-def ConstructiveYM4D (M : YMModel.{u, v, w}) : Prop :=
+def ConstructiveYM4DQ (M : YMModel.{u, v, w}) : Prop :=
   ∀ G, M.CompactSimple G → 0 < clusterRateMargin M G
 
 theorem constructiveYM4D_iff_classical (M : YMModel.{u, v, w}) :
-    ConstructiveYM4D M ↔ ConstructiveYM4DClassical M := by
+    ConstructiveYM4DQ M ↔ ConstructiveYM4D M := by
   constructor
   · intro h G hG
     exact (clusterRateMargin_pos_iff M G).mp (h G hG)
@@ -149,6 +149,14 @@ theorem clusterRateMargin_le_physicalGapMargin {M : YMModel.{u, v, w}}
 /-- **Condicional Yang–Mills.** -/
 theorem ym_conditional {M : YMModel.{u, v, w}}
     (hBridge : OSReconstruction M) (hOpen : ConstructiveYM4D M) : ClayYM M := by
+  intro G hG
+  obtain ⟨μ, hOS, m, hm, hc⟩ := hOpen G hG
+  obtain ⟨hQ, hgap⟩ := hBridge G μ hOS
+  exact ⟨M.reconstruct μ, hQ, m, hm, hgap m hc⟩
+
+/-- **Condicional Yang–Mills.** -/
+theorem ym_conditionalQ {M : YMModel.{u, v, w}}
+    (hBridge : OSReconstruction M) (hOpen : ConstructiveYM4DQ M) : ClayYMQ M := by
   intro G hG
   exact (hOpen G hG).trans_le (clusterRateMargin_le_physicalGapMargin hBridge G)
 

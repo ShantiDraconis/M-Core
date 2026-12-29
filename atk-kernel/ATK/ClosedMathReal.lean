@@ -61,6 +61,36 @@ structure Lacunas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
   rh : RH.produtor
   /-- O2: exclusão do resíduo de descida de Beal. -/
   beal : Beal.produtor
+  /-- B3: critério de explosão de Leray (publicado). -/
+  nsB3 : NS.ponteB3 ATK.LigacaoNS.modeloNS
+  /-- O3: cota a priori de enstrofia. -/
+  nsO3 : NS.produtorO3 ATK.LigacaoNS.modeloNS
+  /-- O4: SAT ∉ P sobre as máquinas da Mathlib. -/
+  pnp : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT
+  /-- Modularidade das curvas elípticas sobre ℚ (Wiles, Taylor–Wiles, BCDT; publicado). -/
+  modularidade : ATK.LigacaoBSD.Modularidade
+  /-- Teorema de Mordell–Weil (publicado). -/
+  mordellWeil : ATK.LigacaoBSD.MordellWeil
+  /-- B6: Gross–Zagier–Kolyvagin (publicado). -/
+  bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
+  /-- O6: BSD para posto ≥ 2. -/
+  bsdO6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto
+  /-- O7: fórmula refinada. -/
+  bsdO7 : BSD.produtorO7 ATK.BSDRefinada.modeloCompleto
+  /-- B5 e O5 de Hodge, sobre o modelo `H`. -/
+  hodgeB5 : Hodge.ponteB5 H
+  hodgeO5 : Hodge.produtorO5 H
+  /-- B7 e O8 de Yang–Mills, sobre o modelo `Y`. -/
+  ymB7 : YM.ponteB7 Y
+  ymO8 : YM.produtorO8 Y
+
+/-- As lacunas reais: produtores abertos (`OPEN_MATH`) e pontes publicadas não formalizadas. -/
+structure LacunasQ (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop where
+  /-- O1: não há zero não trivial de ζ fora da reta crítica. -/
+  rh : RH.produtorQ
+  /-- O2: exclusão do resíduo de descida de Beal. -/
+  beal : Beal.produtor
   /-- O3: cota a priori de enstrofia. -/
   nsO3 : NS.produtorO3 ATK.LigacaoNS.modeloNS
   /-- O4: SAT ∉ P sobre as máquinas da Mathlib. -/
@@ -81,13 +111,26 @@ structure Lacunas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
   ymO8 : YM.produtorO8 Y
 
 /-- These are filled fields, no longer assumptions of the original structure. -/
-theorem Lacunas.nsB3 {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
-    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}} (_L : Lacunas H Y) :
+theorem LacunasQ.nsB3 {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}} (_L : LacunasQ H Y) :
     NS.ponteB3 ATK.LigacaoNS.modeloNS := ATK.NSCriterio.criterio
 
-theorem Lacunas.mordellWeil {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
-    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}} (_L : Lacunas H Y) :
+theorem LacunasQ.mordellWeil {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}} (_L : LacunasQ H Y) :
     ATK.LigacaoBSD.MordellWeil := ATK.MordellWeilGeral.mordellWeil
+
+/-- As 12 posições abertas de `LacunasQ` preenchem as 14 de `Lacunas`: o produtor de RH
+    qualificado (`QualifiedZero .cardinal`) é o vazio de zeros fora da reta, e as duas
+    posições restantes (B3 de NS, Mordell–Weil) já estão provadas. -/
+theorem LacunasQ.toLacunas {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}} (L : LacunasQ H Y) : Lacunas H Y :=
+  ⟨RH.produtor_iff_empty.mp L.rh, L.beal, ATK.NSCriterio.criterio, L.nsO3, L.pnp, L.modularidade,
+   ATK.MordellWeilGeral.mordellWeil, L.bsdB6, L.bsdO6, L.bsdO7, L.hodgeB5, L.hodgeO5, L.ymB7, L.ymO8⟩
+
+theorem lacunasQ_iff {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}} : LacunasQ H Y ↔ Lacunas H Y :=
+  ⟨LacunasQ.toLacunas, fun L => ⟨RH.produtor_iff_empty.mpr L.rh, L.beal, L.nsO3, L.pnp,
+    L.modularidade, L.bsdB6, L.bsdO6, L.bsdO7, L.hodgeB5, L.hodgeO5, L.ymB7, L.ymO8⟩⟩
 
 /-- **CLOSED_MATH sobre os enunciados reais, na forma condicional**: as lacunas dão o alvo. -/
 theorem closedMath_real {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
@@ -150,13 +193,12 @@ theorem alvo_iff_formulacoes_classicas
     (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
     (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) :
     ClosedMathRealAlvo H Y ↔
-      (RiemannHypothesis ∧ ATK.Conditional.Beal.BealConjectureClassical ∧ NSReal ∧
+      (RiemannHypothesis ∧ ATK.Conditional.Beal.BealConjecture ∧ NSReal ∧
         ATK.LigacaoPNP.PneNPClassical ∧ ATK.BSDRefinada.ClayBSDCompleto) ∧
-      ATK.Conditional.Hodge.HodgeConjectureClassical H ∧
-      ATK.Conditional.YangMills.ClayYMClassical Y := by
+      ATK.Conditional.Hodge.HodgeConjecture H ∧
+      ATK.Conditional.YangMills.ClayYM Y := by
   unfold ClosedMathRealAlvo EnunciadosReais
-  rw [ATK.Conditional.Beal.beal_iff_classical, ← ATK.LigacaoPNP.pneNPClassical_iff,
-    ATK.Conditional.Hodge.hodgeClassical_iff, ATK.Conditional.YangMills.clayYM_iff_classical]
+  rw [← ATK.LigacaoPNP.pneNPClassical_iff]
 
 end ATK.ClosedMathReal
 #print axioms ATK.ClosedMathReal.alvo_iff_formulacoes_classicas
@@ -183,7 +225,7 @@ inductive ExactObligation where
 
 def exactStatement (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : ExactObligation → Prop
-  | .rh => RH.produtor
+  | .rh => RH.produtorQ
   | .beal => Beal.produtor
   | .nsB3 => NS.ponteB3 ATK.LigacaoNS.modeloNS
   | .nsO3 => NS.produtorO3 ATK.LigacaoNS.modeloNS
@@ -222,7 +264,7 @@ theorem exactGap_top (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
 
 theorem lacunas_iff_exact_zero (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) :
-    Lacunas H Y ↔ ∀ i, exactGap H Y i = 0 := by
+    LacunasQ H Y ↔ ∀ i, exactGap H Y i = 0 := by
   constructor
   · intro L i
     apply (exactGap_zero H Y i).mpr
@@ -260,7 +302,7 @@ theorem lacunas_iff_exact_zero (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
 theorem closedMath_exact (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0})
     (h : ∀ i, exactGap H Y i = 0) : ClosedMathRealAlvo H Y :=
-  closedMath_real ((lacunas_iff_exact_zero H Y).mpr h)
+  closedMath_real ((lacunas_iff_exact_zero H Y).mpr h).toLacunas
 
 end ATK.ClosedMathReal
 
@@ -308,7 +350,7 @@ theorem knownEvidence_ready_iff (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
     all fourteen original fields directly. -/
 theorem lacunas_from_evidence {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
-    (v : EvidenceVector H Y) (h : ∀ i, i ≠ .nsB3 → i ≠ .mordellWeil → (v i).ready) : Lacunas H Y :=
+    (v : EvidenceVector H Y) (h : ∀ i, i ≠ .nsB3 → i ≠ .mordellWeil → (v i).ready) : LacunasQ H Y :=
   ⟨(v .rh).sound (h .rh (by decide) (by decide)), (v .beal).sound (h .beal (by decide) (by decide)),
    (v .nsO3).sound (h .nsO3 (by decide) (by decide)),
    (v .pnp).sound (h .pnp (by decide) (by decide)), (v .modularidade).sound (h .modularidade (by decide) (by decide)),
@@ -320,7 +362,7 @@ theorem lacunas_from_evidence {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
 theorem closedMath_from_evidence {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
     (v : EvidenceVector H Y) (h : ∀ i, i ≠ .nsB3 → i ≠ .mordellWeil → (v i).ready) : ClosedMathRealAlvo H Y :=
-  closedMath_real (lacunas_from_evidence v h)
+  closedMath_real (lacunas_from_evidence v h).toLacunas
 
 end ATK.ClosedMathReal
 #print axioms ATK.ClosedMathReal.FieldEvidence.sound
@@ -329,5 +371,5 @@ end ATK.ClosedMathReal
 #print axioms ATK.ClosedMathReal.lacunas_from_evidence
 #print axioms ATK.ClosedMathReal.closedMath_from_evidence
 
-#print axioms ATK.ClosedMathReal.Lacunas.nsB3
-#print axioms ATK.ClosedMathReal.Lacunas.mordellWeil
+#print axioms ATK.ClosedMathReal.LacunasQ.nsB3
+#print axioms ATK.ClosedMathReal.LacunasQ.mordellWeil

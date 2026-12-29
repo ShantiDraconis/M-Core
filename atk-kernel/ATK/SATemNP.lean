@@ -1290,7 +1290,7 @@ noncomputable def verifComputavel : TM2ComputableInPolyTime cod Computability.en
 tamanho `≤ |w|` (pares índice/valor só para as variáveis que ocorrem na fórmula). -/
 theorem sat_em_NP : SAT ∈ classeNP := by
   show EmNP SAT
-  refine ⟨{x | verif x = true}, (emPClassical_iff _).mp ⟨verif, fun w => Iff.rfl, ⟨verifComputavel⟩⟩, Polynomial.X,
+  refine ⟨{x | verif x = true}, ⟨verif, fun w => Iff.rfl, ⟨verifComputavel⟩⟩, Polynomial.X,
     fun w => ?_⟩
   rw [sat_iff]
   simp only [Polynomial.eval_X]
@@ -1299,6 +1299,13 @@ theorem sat_em_NP : SAT ∈ classeNP := by
     exact ⟨c, hc, show verif (par w c) = true by rw [verif_par]; exact h⟩
   · rintro ⟨c, hc, h⟩
     exact ⟨c, hc, by rw [← verif_par]; exact h⟩
+
+/-- **SAT ∈ NP** sobre `Turing.FinTM2`: verificador em P (máquina acima) e certificados de
+tamanho `≤ |w|` (pares índice/valor só para as variáveis que ocorrem na fórmula). -/
+theorem sat_em_NPQ : SAT ∈ classeNP := by
+  first
+  | exact sat_em_NP
+  | (apply sat_em_NP <;> assumption)
 
 /-- **SAT ∈ NP no modelo genuíno** (`modeloPNP.NP = classeNP`). -/
 theorem sat_em_NP_modelo : SAT ∈ modeloPNP.NP := sat_em_NP

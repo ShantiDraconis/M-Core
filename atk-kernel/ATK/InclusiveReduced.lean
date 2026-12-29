@@ -27,5 +27,5 @@ theorem final_root_real_from_inclusive_reduced
     modularidade bsdB6 bsd bsdO7 hodgeB5 hodge ymB7 ym
 end ATK.ClosedMathReal
 #print axioms ATK.ClosedMathReal.final_root_real_from_inclusive_reduced
-#print axioms ATK.NSCriterio.criterio
+#print axioms ATK.NSCriterio.criterioQ
 #print axioms ATK.MordellWeilGeral.mordellWeil

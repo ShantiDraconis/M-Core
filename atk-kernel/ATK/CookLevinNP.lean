@@ -712,7 +712,8 @@ theorem pneNP_iff_divergent :
           Filter.Tendsto (MCore.Accumulated.budget (MCore.Accumulated.envelope (MCore.Accumulated.trace A))) Filter.atTop Filter.atTop := by
   have h : ATK.LigacaoPNP.PneNP ↔ ¬ ATK.LigacaoPNP.EmP ATK.ModeloPNP.SAT :=
     ATK.ModeloPNP.fiel.symm.trans (ATK.Conditional.PvsNP.pneNP_iff_sat_not_in_P cookLevin)
-  exact h.trans (MCore.Accumulated.native_not_EmP_iff_divergent_compression _)
+  exact (h.trans (not_congr (ATK.LigacaoPNP.emPClassical_iff _))).trans
+    (MCore.Accumulated.native_not_EmP_iff_divergent_compression _)
 
 theorem p_eq_np_iff_summable :
     ATK.LigacaoPNP.classeP = ATK.LigacaoPNP.classeNP ↔
@@ -725,7 +726,8 @@ theorem p_eq_np_iff_summable :
   have h2 : ATK.LigacaoPNP.classeP = ATK.LigacaoPNP.classeNP ↔ ATK.LigacaoPNP.EmP ATK.ModeloPNP.SAT := by
     unfold ATK.LigacaoPNP.PneNP at h
     tauto
-  exact h2.trans (MCore.Accumulated.native_EmP_iff_summable_compression _)
+  exact (h2.trans (ATK.LigacaoPNP.emPClassical_iff _)).trans
+    (MCore.Accumulated.native_EmP_iff_summable_compression _)
 
 end ATK.CookLevinNP
 
