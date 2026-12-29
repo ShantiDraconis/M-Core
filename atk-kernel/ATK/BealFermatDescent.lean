@@ -1,3 +1,4 @@
+import Mathlib.Data.Nat.Factorization.Basic
 import ATK.BealFourFourTwo
 import ATK.FermatRightTriangle
 
@@ -114,6 +115,270 @@ theorem exemplos_descida_novos :
     (¬ 3 ∣ Nat.gcd 10 (Nat.gcd 4 8) ∧ ¬ 4 ∣ Nat.gcd 10 (Nat.gcd 4 8) ∧
       ¬ (4 ∣ 10 ∧ 4 ∣ 4 ∧ 2 ∣ 8)) := by
   decide
+
+
+/-- Coprime factor extraction, including an explicit fourth-root
+    witness assembled from the prime factorization. -/
+theorem coprime_fourth_factor {d q a : ℕ} (hd : d ≠ 0) (hq : q ≠ 0)
+    (hcop : d.Coprime q) (he : d*q = a^4) : ∃ t : ℕ, q = t^4 := by
+  have hdiv : ∀ p : ℕ, 4 ∣ q.factorization p := by
+    intro p
+    by_cases hz : q.factorization p = 0
+    · simp [hz]
+    have hprime : p.Prime := by
+      by_contra hp
+      exact hz ((Nat.factorization_eq_zero_iff q p).mpr (Or.inl hp))
+    have hpq : p ∣ q := by
+      by_contra h
+      exact hz (Nat.factorization_eq_zero_of_not_dvd h)
+    have hpd : ¬ p ∣ d := by
+      intro hp
+      have hh := Nat.dvd_gcd hp hpq
+      rw [hcop.gcd_eq_one] at hh
+      exact hprime.not_dvd_one hh
+    have h := congrArg (fun n : ℕ => n.factorization p) he
+    rw [Nat.factorization_mul hd hq,Nat.factorization_pow,Finsupp.add_apply,
+      Nat.factorization_eq_zero_of_not_dvd hpd,zero_add,Finsupp.smul_apply] at h
+    exact ⟨a.factorization p,by simpa [nsmul_eq_mul] using h⟩
+  refine ⟨∏ p ∈ q.factorization.support, p ^ (q.factorization p / 4), ?_⟩
+  calc q = q.factorization.prod (fun p e => p^e) :=
+      (Nat.prod_factorization_pow_eq_self hq).symm
+    _ = ∏ p ∈ q.factorization.support, (p ^ (q.factorization p / 4))^4 := by
+      unfold Finsupp.prod
+      apply Finset.prod_congr rfl
+      intro p _
+      rw [←pow_mul,Nat.div_mul_cancel (hdiv p)]
+    _ = _ := Finset.prod_pow _ _ _
+
+/-- The genuine quotient of c^n-b^n by c-b, defined with no division. -/
+def geometricDifference (b c : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | n+1 => c^n + b*geometricDifference b c n
+
+theorem geometricDifference_factor {b c d : ℕ} (hc : c = b+d) (n : ℕ) :
+    c^n = b^n + d*geometricDifference b c n := by
+  induction n with
+  | zero => simp [geometricDifference]
+  | succ n ih =>
+    rw [pow_succ,pow_succ,geometricDifference]
+    calc c^n*c = c^n*b + d*c^n := by rw [hc]; ring
+      _ = _ := by nth_rw 1 [ih]; ring
+
+/-- On every modulus for which c and b coincide, the exact quotient
+    reduces to n b^(n−1). This retains the exponent n, not a guessed residue. -/
+theorem geometricDifference_mod {b c m : ℕ} (h : c ≡ b [MOD m]) (n : ℕ) :
+    geometricDifference b c (n+1) ≡ (n+1)*b^n [MOD m] := by
+  induction n with
+  | zero => simp [geometricDifference,Nat.ModEq]
+  | succ n ih =>
+    rw [geometricDifference]
+    have hh := (h.pow (n+1)).add ((Nat.ModEq.refl b).mul ih)
+    convert hh using 1
+    rw [pow_succ]
+    ring
+
+/-- Coprimality of the quotient with the difference when the prime
+    exponent does not divide the difference. -/
+theorem geometricDifference_coprime {b c d p : ℕ}
+    (hc : c = b+d) (hbd : b.Coprime d) (hp : p.Prime) (hpd : ¬ p ∣ d) :
+    d.Coprime (geometricDifference b c p) := by
+  apply Nat.coprime_of_dvd
+  intro l hl hld hlq
+  have hmod : c ≡ b [MOD l] := by
+    rw [hc,Nat.ModEq,Nat.add_mod,Nat.dvd_iff_mod_eq_zero.mp hld,add_zero,Nat.mod_mod]
+  obtain ⟨k,hk⟩ := Nat.exists_eq_succ_of_ne_zero hp.ne_zero
+  have hg := geometricDifference_mod hmod k
+  have hpk : p = k+1 := hk
+  rw [←hpk] at hg
+  have hh : l ∣ p*b^k := by
+    rw [Nat.dvd_iff_mod_eq_zero] at hlq ⊢
+    change geometricDifference b c p % l = (p*b^k) % l at hg
+    exact hg.symm.trans hlq
+  rcases hl.dvd_mul.mp hh with hlp | hlb
+  · rcases (Nat.dvd_prime hp).mp hlp with ho | heq
+    · exact hl.ne_one ho
+    · exact hpd (heq ▸ hld)
+  · have h := Nat.dvd_gcd (hl.dvd_of_dvd_pow hlb) hld
+    rw [hbd.gcd_eq_one] at h
+    exact hl.not_dvd_one h
+
+#print axioms coprime_fourth_factor
+#print axioms geometricDifference_factor
+#print axioms geometricDifference_mod
+#print axioms geometricDifference_coprime
+
+
+theorem odd_square_mod4 (b : ℕ) (hb : b%2=1) : b^2 ≡ 1 [MOD 4] := by
+  change b^2%4 = 1%4
+  rw [Nat.pow_mod]
+  have h : b%4=1 ∨ b%4=3 := by omega
+  rcases h with h | h <;> rw [h] <;> decide
+
+theorem odd_power_mod4 (b n : ℕ) (hb : b%2=1) (hn : n%2=1) :
+    b^n ≡ b [MOD 4] := by
+  have h : n = 2*(n/2)+1 := by omega
+  rw [h,pow_succ,pow_mul]
+  simpa using ((odd_square_mod4 b hb).pow (n/2)).mul (Nat.ModEq.refl b)
+
+theorem even_fourth_mod4 (a : ℕ) (ha : a%2=0) : a^4%4=0 := by
+  rw [Nat.pow_mod]
+  have h : a%4=0 ∨ a%4=2 := by omega
+  rcases h with h | h <;> rw [h] <;> decide
+
+theorem fourth_mod4 (a : ℕ) : a^4%4=0 ∨ a^4%4=1 := by
+  rw [Nat.pow_mod]
+  have h : a%4=0 ∨ a%4=1 ∨ a%4=2 ∨ a%4=3 := by omega
+  rcases h with h | h | h | h <;> rw [h] <;> decide
+
+/-- A whole Q4 subfamily is impossible: with p≡3 mod4 and even fourth
+    base, a primitive difference of p-th powers can only occur when
+    the exponent prime p divides that base. No modularity hypothesis. -/
+theorem q4_even_fourth_prime_forces_divisibility
+    {a b c p : ℕ} (ha : 0<a) (hb : 0<b) (hp : p.Prime)
+    (hp4 : p%4=3) (ha2 : a%2=0) (hab : a.Coprime b)
+    (heq : a^4+b^p=c^p) : p ∣ a := by
+  by_contra hpa
+  have hp2 : p%2=1 := by omega
+  have hb2 : b%2=1 := by
+    by_contra hn
+    have h2b : 2∣b := Nat.dvd_iff_mod_eq_zero.mpr (by omega)
+    have h2a : 2∣a := Nat.dvd_iff_mod_eq_zero.mpr ha2
+    have hg := Nat.dvd_gcd h2a h2b
+    rw [hab.gcd_eq_one] at hg
+    norm_num at hg
+  have hc2 : c%2=1 := by
+    have hh := congrArg (fun n : ℕ => n%2) heq
+    rw [Nat.add_mod,Nat.pow_mod a 4,Nat.pow_mod b p,Nat.pow_mod c p,ha2,hb2] at hh
+    by_contra hn
+    have hc0 : c%2=0 := by omega
+    rw [hc0,zero_pow hp.ne_zero] at hh
+    norm_num at hh
+  have hbc := coprime_bc_de_ab (show 0<p from hp.pos) hp.pos heq hab
+  have hlt : b<c := by
+    by_contra hn
+    have hh := Nat.pow_le_pow_left (show c≤b by omega) p
+    have hpos : 0<a^4 := by positivity
+    omega
+  set d := c-b with hd
+  have hcd : c=b+d := by omega
+  have hd0 : d≠0 := by omega
+  have hbd : b.Coprime d := by
+    apply Nat.coprime_add_self_right.mp
+    rw [add_comm d b,←hcd]
+    exact hbc
+  have he : d*geometricDifference b c p = a^4 := by
+    have hg := geometricDifference_factor hcd p
+    omega
+  have hpd : ¬p∣d := by
+    intro h
+    apply hpa
+    apply hp.dvd_of_dvd_pow (n:=4)
+    rw [←he]
+    exact dvd_mul_of_dvd_left h _
+  have hq0 : geometricDifference b c p ≠ 0 := by
+    intro h
+    rw [h,mul_zero] at he
+    exact (pow_ne_zero _ ha.ne') he.symm
+  have hcop := geometricDifference_coprime hcd hbd hp hpd
+  obtain ⟨t,ht⟩ := coprime_fourth_factor hd0 hq0 hcop he
+  have hEq4 := congrArg (fun n : ℕ => n%4) heq
+  rw [Nat.add_mod,even_fourth_mod4 a ha2,zero_add,Nat.mod_mod] at hEq4
+  have hpow : b^p ≡ c^p [MOD 4] := hEq4
+  have hcb : c ≡ b [MOD 4] :=
+    ((odd_power_mod4 c p hc2 hp2).symm.trans hpow.symm).trans (odd_power_mod4 b p hb2 hp2)
+  let k := p/2
+  have hk : p = 2*k+1 := by dsimp [k]; omega
+  have hG := geometricDifference_mod hcb (2*k)
+  rw [←hk] at hG
+  have hbpow : b^(2*k) ≡ 1 [MOD 4] := by
+    rw [pow_mul]
+    simpa using (odd_square_mod4 b hb2).pow k
+  have hG2 : geometricDifference b c p ≡ p [MOD 4] := by
+    apply hG.trans
+    simpa using (Nat.ModEq.refl p).mul hbpow
+  change geometricDifference b c p %4 = p%4 at hG2
+  rw [hp4,ht] at hG2
+  rcases fourth_mod4 t with h | h <;> omega
+
+/-- The exact cubic instance, including the missing even-fourth branch:
+    every primitive solution a^4+b^3=c^3 with even a has 6∣a. -/
+theorem q4_even_fourth_cubic_forces_six {a b c : ℕ}
+    (ha : 0<a) (hb : 0<b) (ha2 : a%2=0) (hab : a.Coprime b)
+    (heq : a^4+b^3=c^3) : 6∣a := by
+  have h3 := q4_even_fourth_prime_forces_divisibility ha hb (by decide : Nat.Prime 3)
+    (by decide : 3%4=3) ha2 hab heq
+  exact (by decide : Nat.Coprime 2 3).mul_dvd_of_dvd_of_dvd
+    (Nat.dvd_iff_mod_eq_zero.mpr ha2) h3
+
+#print axioms q4_even_fourth_prime_forces_divisibility
+#print axioms q4_even_fourth_cubic_forces_six
+
+
+/-- Transport the prime-divisibility obstruction to all original
+    exponents divisible by the reduced signature (4,p,p). -/
+theorem q4_divisible_signature_forces_prime
+    {a b c x y z p : ℕ} (ha : 0<a) (hb : 0<b)
+    (hx : 0<x) (hy : 0<y) (hz : 0<z)
+    (hp : p.Prime) (hp4 : p%4=3) (haeven : 2∣a)
+    (h4x : 4∣x) (hpy : p∣y) (hpz : p∣z)
+    (hab : a.Coprime b) (heq : a^x+b^y=c^z) : p∣a := by
+  obtain ⟨r,hr⟩ := h4x
+  obtain ⟨u,hu⟩ := hpy
+  obtain ⟨v,hv⟩ := hpz
+  have hr0 : r≠0 := by intro h; rw [h,mul_zero] at hr; omega
+  have hA2 : (a^r)%2=0 := by
+    rw [Nat.pow_mod,Nat.dvd_iff_mod_eq_zero.mp haeven,zero_pow hr0,Nat.zero_mod]
+  have hnew : (a^r)^4+(b^u)^p=(c^v)^p := by
+    rw [←pow_mul,←pow_mul,←pow_mul,mul_comm r 4,mul_comm u p,mul_comm v p,←hr,←hu,←hv]
+    exact heq
+  exact hp.dvd_of_dvd_pow (q4_even_fourth_prime_forces_divisibility
+    (pow_pos ha _) (pow_pos hb _) hp hp4 hA2 (Nat.Coprime.pow _ _ hab) hnew)
+
+/-- Actual prime-support restrictions on the original six parameters,
+    including the symmetric position of the fourth-power summand. -/
+def Q4PrimeRestriction (a b x y z : ℕ) : Prop :=
+  ∀ p : ℕ, p.Prime → p%4=3 →
+    ((4∣x ∧ p∣y ∧ p∣z ∧ 2∣a) → p∣a) ∧
+    ((4∣y ∧ p∣x ∧ p∣z ∧ 2∣b) → p∣b)
+
+theorem q4_prime_restriction_of_solution
+    {a b c x y z : ℕ} (ha : 0<a) (hb : 0<b)
+    (hx : 0<x) (hy : 0<y) (hz : 0<z)
+    (hab : a.Coprime b) (heq : a^x+b^y=c^z) : Q4PrimeRestriction a b x y z := by
+  intro p hp hp4
+  constructor
+  · rintro ⟨h4x,hpy,hpz,h2⟩
+    exact q4_divisible_signature_forces_prime ha hb hx hy hz hp hp4 h2 h4x hpy hpz hab heq
+  · rintro ⟨h4y,hpx,hpz,h2⟩
+    exact q4_divisible_signature_forces_prime hb ha hy hx hz hp hp4 h2 h4y hpx hpz hab.symm
+      (by rw [add_comm]; exact heq)
+
+/-- Exact smaller residual of the original Beal consumer, with an
+    unconditional Q4 prime-support restriction. -/
+def ExclusaoResidualDescidaQ4Filtered : Prop :=
+  ∀ a b c x y z : ℕ, 0<a → 0<b → 0<c → 2<x → 2<y → 2<z →
+    ¬ 3∣Nat.gcd x (Nat.gcd y z) → ¬ 4∣Nat.gcd x (Nat.gcd y z) →
+    ¬ (4∣x ∧ 4∣y ∧ 2∣z) → ¬ (4∣x ∧ 2∣y ∧ 4∣z) →
+    ¬ (2∣x ∧ 4∣y ∧ 4∣z) →
+    Nat.Coprime a b → Q4PrimeRestriction a b x y z → a^x+b^y ≠ c^z
+
+theorem residual_descida_iff_q4_filtered :
+    ExclusaoResidualDescida ↔ ExclusaoResidualDescidaQ4Filtered := by
+  constructor
+  · intro h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab _
+    exact h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab
+  · intro h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab heq
+    exact h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab
+      (q4_prime_restriction_of_solution ha hb (by omega) (by omega) (by omega) hab heq) heq
+
+theorem beal_iff_q4_filtered :
+    BealConjecture ↔ ExclusaoResidualDescidaQ4Filtered :=
+  beal_iff_residual_descida.trans residual_descida_iff_q4_filtered
+
+#print axioms q4_divisible_signature_forces_prime
+#print axioms q4_prime_restriction_of_solution
+#print axioms residual_descida_iff_q4_filtered
+#print axioms beal_iff_q4_filtered
 
 end ATK.BealFermatDescent
 
