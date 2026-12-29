@@ -203,3 +203,41 @@ theorem structured_negative_hyperreal (n : ATK.OrientedZero.NegativeApproach) :
 #print axioms structured_positive_hyperreal
 #print axioms structured_negative_hyperreal
 end ATK.TerminalWitnesses
+
+
+namespace ATK.TerminalWitnesses
+
+theorem structured_exact_hyperreal (a : ATK.OrientedZero.TaggedZero) :
+    StructuredZero.traceHyperreal (.exact a) = (0 : ℝ*) := by
+  change Hyperreal.ofSeq (fun _ => a.value) = (0 : ℝ*)
+  rw [a.vanishes]
+  rfl
+
+theorem structured_positive_hyperreal_ne_zero (p : ATK.OrientedZero.PositiveApproach) :
+    StructuredZero.traceHyperreal (.fromPositive p) ≠ (0 : ℝ*) :=
+  ne_of_gt (structured_positive_hyperreal p).1
+
+theorem structured_negative_hyperreal_ne_zero (n : ATK.OrientedZero.NegativeApproach) :
+    StructuredZero.traceHyperreal (.fromNegative n) ≠ (0 : ℝ*) :=
+  ne_of_lt (structured_negative_hyperreal n).1
+
+theorem structured_hyperreal_zero_iff (z : StructuredZero) :
+    z.traceHyperreal = (0 : ℝ*) ↔ ∃ a : ATK.OrientedZero.TaggedZero, z = .exact a := by
+  cases z with
+  | exact a =>
+    exact ⟨fun _ => ⟨a, rfl⟩, fun _ => structured_exact_hyperreal a⟩
+  | fromPositive p =>
+    constructor
+    · intro h
+      exact (structured_positive_hyperreal_ne_zero p h).elim
+    · rintro ⟨a, h⟩
+      cases h
+  | fromNegative n =>
+    constructor
+    · intro h
+      exact (structured_negative_hyperreal_ne_zero n h).elim
+    · rintro ⟨a, h⟩
+      cases h
+
+end ATK.TerminalWitnesses
+#print axioms ATK.TerminalWitnesses.structured_hyperreal_zero_iff
