@@ -112,3 +112,64 @@ end ATK.TerminalWitnesses
 #print axioms ATK.TerminalWitnesses.exactResidual_dual
 #print axioms ATK.TerminalWitnesses.witnesses_iff_exactBounds
 #print axioms ATK.TerminalWitnesses.terminalExact
+
+namespace ATK.TerminalWitnesses
+
+/-- Evidence state, distinct from the extended numerical value. -/
+inductive ExactEvidence (P : Prop) : Type where
+  | undetermined
+  | proven (h : P)
+  | refuted (h : ¬ P)
+
+inductive ExactBoundaryKind where
+  | zeroExact | zeroPositiveLimit | zeroNegativeLimit
+  | zeroRadical | zeroCardinality | zeroResidual | zeroVacuum
+  | positiveFinite | positiveInfinity | negativeInfinity
+  | indeterminateZeroOverZero | indeterminateInfinityOverInfinity
+  | indeterminateZeroTimesInfinity | indeterminateInfinityMinusInfinity
+  | indeterminateZeroPowerZero | indeterminateOnePowerInfinity
+  | indeterminateInfinityPowerZero
+
+def ExactEvidence.toOption {P : Prop} : ExactEvidence P → Option Bool
+  | .undetermined => none
+  | .proven _ => some true
+  | .refuted _ => some false
+
+theorem evidence_sound {P : Prop} (e : ExactEvidence P) :
+    e.toOption = some true → P := by
+  cases e <;> simp [ExactEvidence.toOption, *]
+
+theorem evidence_refutation_sound {P : Prop} (e : ExactEvidence P) :
+    e.toOption = some false → ¬ P := by
+  cases e <;> simp [ExactEvidence.toOption, *]
+
+structure ExactWitnessEvidence
+    (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) where
+  rh : ExactEvidence (IsEmpty ATK.ForaDaLinha.ZeroFora)
+  beal : ExactEvidence (∀ a b c x y z, ¬ ATK.Obstrucoes.ObstrucaoBeal a b c x y z)
+  ns : ExactEvidence (¬ ObstrucaoNS)
+  pnp : ExactEvidence (¬ ObstrucaoPNP)
+  bsd : ExactEvidence (¬ ATK.Obstrucoes.ObstrucaoBSD ATK.BSDRefinada.modeloCompleto)
+  hodge : ExactEvidence (¬ ATK.Obstrucoes.ObstrucaoHodge H)
+  ym : ExactEvidence (¬ ATK.Obstrucoes.ObstrucaoYM Y)
+
+theorem ExactWitnessEvidence.certify
+    {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
+    (e : ExactWitnessEvidence H Y)
+    (hr : e.rh.toOption = some true)
+    (hb : e.beal.toOption = some true)
+    (hn : e.ns.toOption = some true)
+    (hp : e.pnp.toOption = some true)
+    (hd : e.bsd.toOption = some true)
+    (hh : e.hodge.toOption = some true)
+    (hy : e.ym.toOption = some true) : Witnesses H Y :=
+  ⟨evidence_sound e.rh hr, evidence_sound e.beal hb,
+   evidence_sound e.ns hn, evidence_sound e.pnp hp,
+   evidence_sound e.bsd hd, evidence_sound e.hodge hh,
+   evidence_sound e.ym hy⟩
+
+end ATK.TerminalWitnesses
+
+#print axioms ATK.TerminalWitnesses.ExactWitnessEvidence.certify
