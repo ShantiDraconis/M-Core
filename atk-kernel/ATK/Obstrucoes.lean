@@ -97,10 +97,31 @@ section BSD
 open ATK.Conditional.BSD
 
 /-- Obstrução de BSD: curva com posto analítico ≠ posto, ou sem a fórmula refinada. -/
+/-- Exact natural rank distance, retaining both directed residuals. -/
+def rankResidual (M : BSDModel.{u}) (E : M.Curve) : ℕ :=
+  (M.analyticRank E - M.rank E) + (M.rank E - M.analyticRank E)
+
+theorem rankResidual_positive (M : BSDModel.{u}) (E : M.Curve) :
+    1 ≤ rankResidual M E ↔ M.analyticRank E ≠ M.rank E := by
+  unfold rankResidual
+  omega
+
+theorem rankResidual_closed (M : BSDModel.{u}) (E : M.Curve) :
+    (0 ≤ rankResidual M E ∧ rankResidual M E < 1) ↔
+      M.analyticRank E = M.rank E := by
+  unfold rankResidual
+  omega
+
 def ObstrucaoBSD (M : BSDModel.{u}) : Prop :=
-  ∃ E, M.analyticRank E ≠ M.rank E ∨ ¬ M.RefinedFormula E
+  ∃ E, 1 ≤ rankResidual M E ∨ ¬ M.RefinedFormula E
+
+theorem obstrucaoBSD_classical (M : BSDModel.{u}) :
+    ObstrucaoBSD M ↔ ∃ E, M.analyticRank E ≠ M.rank E ∨ ¬ M.RefinedFormula E := by
+  unfold ObstrucaoBSD
+  simp only [rankResidual_positive]
 
 theorem bsd_iff_sem_obstrucao (M : BSDModel.{u}) : BSDFull M ↔ ¬ ObstrucaoBSD M := by
+  rw [obstrucaoBSD_classical]
   unfold BSDFull BSDRank
   constructor
   · rintro ⟨hR, hF⟩ ⟨E, hE | hE⟩
@@ -199,7 +220,7 @@ def BSDWitness (M : ATK.Conditional.BSD.BSDModel.{u}) :=
 
 theorem bsd_count_zero (M : ATK.Conditional.BSD.BSDModel.{u}) :
     ATK.Conditional.BSD.BSDFull M ↔ witnessCount (BSDWitness M) = 0 := by
-  rw [witnessCount_zero, bsd_iff_sem_obstrucao]
+  rw [witnessCount_zero, bsd_iff_sem_obstrucao, obstrucaoBSD_classical]
   constructor
   · intro h
     exact ⟨fun E => h ⟨E.val,E.property⟩⟩
