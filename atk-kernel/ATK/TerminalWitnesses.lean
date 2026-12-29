@@ -241,3 +241,29 @@ theorem structured_hyperreal_zero_iff (z : StructuredZero) :
 
 end ATK.TerminalWitnesses
 #print axioms ATK.TerminalWitnesses.structured_hyperreal_zero_iff
+
+
+namespace ATK.TerminalWitnesses
+
+theorem structured_positive_reciprocal_product (p : ATK.OrientedZero.PositiveApproach) :
+    let e := StructuredZero.traceHyperreal (.fromPositive p)
+    e * e⁻¹ = 1 := by
+  dsimp only
+  exact mul_inv_cancel₀ (structured_positive_hyperreal_ne_zero p)
+
+theorem structured_negative_reciprocal_product (n : ATK.OrientedZero.NegativeApproach) :
+    let e := StructuredZero.traceHyperreal (.fromNegative n)
+    e * e⁻¹ = 1 := by
+  dsimp only
+  exact mul_inv_cancel₀ (structured_negative_hyperreal_ne_zero n)
+
+theorem structured_opposite_sides_distinct (p : ATK.OrientedZero.PositiveApproach)
+    (n : ATK.OrientedZero.NegativeApproach) :
+    StructuredZero.traceHyperreal (.fromNegative n) <
+      StructuredZero.traceHyperreal (.fromPositive p) :=
+  lt_trans (structured_negative_hyperreal n).1 (structured_positive_hyperreal p).1
+
+end ATK.TerminalWitnesses
+#print axioms ATK.TerminalWitnesses.structured_positive_reciprocal_product
+#print axioms ATK.TerminalWitnesses.structured_negative_reciprocal_product
+#print axioms ATK.TerminalWitnesses.structured_opposite_sides_distinct
