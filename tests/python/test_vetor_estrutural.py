@@ -56,16 +56,42 @@ def test_vetorizar_sintetico():
 
 
 def test_escopo_inteiro_vetorizado():
+    """Todo o escopo: JSON no lugar, fixados, JSONL e laterais (YAML, CSV, TSV, configuração de ferramenta)."""
+    assert V.main(["vetor_estrutural.py", "verificar", "--escopo"]) == 0
     esc = json.load(open(V.ESCOPO, encoding="utf-8"))
-    problemas = []
     for nome in esc["arquivos"]:
-        doc = json.load(open(os.path.join(RAIZ, nome), encoding="utf-8"))
-        problemas += V.verificar(doc, nome)
-        for v in V.verificar_contagem(doc):
+        for v in V.verificar_contagem(json.load(open(os.path.join(RAIZ, nome), encoding="utf-8"))):
             componentes_honestos(v)
-    for nome, por in esc.get("fixados", {}).items():
-        problemas += V.verificar_lateral(os.path.join(RAIZ, nome), nome, por)
-    assert problemas == [], problemas[:20]
+    for nome in esc.get("laterais", {}):
+        lat = os.path.join(V.LATERAIS, nome + ".json")
+        if os.path.exists(lat):
+            for v in json.load(open(lat, encoding="utf-8"))["vetores"].values():
+                componentes_honestos(v)
+
+
+def test_csv_celula_vazia_agrupada(tmp_path):
+    f = tmp_path / "t.csv"
+    f.write_text("id,status,valor,missing_condition\n1,ok,3,\n2,aberto,NaN,\n3,ok,4,x\n", encoding="utf-8")
+    vet = V.vetores_de_arquivo(str(f), "t.csv", "csv")
+    vazio = vet["/vazio/missing_condition"]
+    assert vazio["projecao_escalar"]["linhas"] == [0, 1] and vazio["projecao_escalar"]["contagem"] == 2
+    assert vazio["contexto_na_fonte"]["status_nas_linhas"] == {"ok": 1, "aberto": 1}
+    assert "/1/valor" in vet and vet["/1/valor"]["projecao_escalar"]["valor"] == "NaN"
+    for v in vet.values():
+        componentes_honestos(v)
+        assert not V._tem_null(v)
+
+
+def test_valor_convencional_e_configuracao():
+    doc = {"divergem": ["0/0"], "mathlib_valor_lixo": {"0/0": 0, "2/1": 2}}
+    out = V.vetorizar(doc, "conv.json")
+    v = out["mathlib_valor_lixo_vetores"]["0/0"]
+    assert v["classe_da_lacuna"] == "valor_convencional" and "div_zero" in v["convencoes"]["mathlib"]
+    assert "2/1" not in out["mathlib_valor_lixo_vetores"]
+    assert V.remover_vetores(out) == doc
+    lake = V.vetorizar({"packages": [{"name": "mathlib", "subDir": None}]}, "x/lake-manifest.json")
+    sub = lake["packages"][0]["subDir_vetor"]
+    assert sub["classe_da_lacuna"] == "configuracao_ferramenta" and sub["v"]["estado"] == "determinado"
 
 
 def test_fixados_intactos():

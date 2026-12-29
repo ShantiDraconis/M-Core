@@ -95,9 +95,22 @@ enunciado, regra) e não contém `null`. Nenhum valor é inventado.
 
 * Ferramenta: `python3 atk-kernel/mcnf/vetor_estrutural.py aplicar|verificar --escopo` (idempotente; refaz os
   vetores a partir da projeção atual e remove os de lacunas já resolvidas).
-* Escopo: `VETOR_ESTRUTURAL_ESCOPO.json`. Arquivos com sha256 fixado em outro arquivo (SHA256SUMS de
-  certificado, instantâneo congelado) **não são alterados**: os vetores deles ficam em `vetores_fixados/`,
-  indexados pelo ponteiro JSON e presos ao sha256.
+* Escopo: `VETOR_ESTRUTURAL_ESCOPO.json` — todo JSON versionado com lacuna (null, NaN/±inf,
+  `PARAMETER_UNRESOLVED`, `UNDETERMINED`, `?`, `NA`), os JSONL com lacuna e todos os JSON de `registro/`.
+  Arquivos com sha256 fixado em outro arquivo (SHA256SUMS de certificado, instantâneo congelado) **não são
+  alterados**: os vetores deles ficam em `vetores_fixados/`, indexados pelo ponteiro JSON e presos ao sha256.
+* Laterais (`vetores_laterais/`): YAML, CSV, TSV e JSON de configuração de ferramenta (`lake-manifest.json`,
+  `package*.json`, `*.schema.json`) não são reescritos. No CSV/TSV, marcador → vetor por célula
+  (`/linha/coluna`); célula vazia → um vetor por coluna com a lista exata das linhas e a distribuição da coluna
+  de estado nessas linhas. `subDir: null` do lake-manifest é determinado (pacote na raiz do repositório).
+* Valores convencionais: quando a fonte lista em `divergem` uma operação fora do domínio (`0/0`, `1/0`,
+  `log(0)`, `sqrt(-1)`), o vetor registra o fato clássico (limite, domínio, sinal, orientação) e as duas
+  convenções (Mathlib: `div_zero`, `Real.log_zero`, `Real.sqrt_eq_zero_of_nonpos`; IEEE-754: NaN/±inf), sem
+  tomar a convenção pelo valor.
+* Não são lacuna (lista com motivo em `nao_lacunas` do escopo): vocabulário de JSON Schema (`"type": "null"`),
+  valores determinados (`"final_root_effect": "none"`), nomes e rótulos (famílias `NULL`/`NaN`/`None` do
+  catálogo de ausências, axioma `Infinity` de ZFC) e `NOT_VERIFIED` (estado). Código (Python `None`, Lean
+  `none`) é semântica de programa, não dado.
 * Geradores: `registro_unico.py` e `gen_final_root.py` gravam os vetores ao escrever.
 * Teste: `tests/python/test_vetor_estrutural.py`.
 * Lean: `ATK/VetorEstrutural.lean` (`Evidencia`, `VetorZero`, `VetorTerminal`, projeção escalar só com prova)

@@ -17,6 +17,13 @@ Regras:
 * a operação é idempotente: vetores antigos são descartados e refeitos a partir da projeção atual;
   um vetor cuja projeção deixou de ser lacuna é removido.
 
+JSON de configuração de ferramenta (lake-manifest.json, package*.json, *.schema.json) também fica intacto,
+com vetores laterais.
+JSONL: cada linha é um documento; o ponteiro começa no número da linha. YAML e CSV não são reescritos:
+os vetores ficam em `registro/vetores_laterais/<caminho>.json`, presos ao sha256 do arquivo. Valores
+convencionais de operações fora do domínio (Mathlib `x/0 = 0`, `log 0 = 0`, `√x = 0` para `x ≤ 0`; IEEE-754
+NaN/±inf) que a fonte lista em `divergem` ganham vetor com o fato clássico e as duas convenções.
+
 Arquivos cujo sha256 está fixado em outro arquivo (SHA256SUMS de certificado, instantâneo congelado) não são
 alterados: os vetores deles ficam em `registro/vetores_fixados/<caminho>`, indexados pelo ponteiro JSON
 da projeção e presos ao sha256 do arquivo.
@@ -28,7 +35,10 @@ Uso:
     python3 atk-kernel/mcnf/vetor_estrutural.py verificar [--escopo | ARQ...]   # sai 1 se houver problema
     python3 atk-kernel/mcnf/vetor_estrutural.py remover   ARQ...
 """
+import csv
+import io
 import json
+import math
 import os
 import sys
 
@@ -36,7 +46,7 @@ LEI = "mcore.vetor.v1"
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ESCOPO = os.path.join(RAIZ, "registro", "VETOR_ESTRUTURAL_ESCOPO.json")
 COMPONENTES = ("v", "D", "C", "S", "O", "L", "U", "M", "R", "Λ", "K", "I", "E")
-MARCADORES = {"PARAMETER_UNRESOLVED", "UNDETERMINED", "?"}
+MARCADORES = {"PARAMETER_UNRESOLVED", "UNDETERMINED", "?", "NA"}
 SUF, SUF_LISTA = "_vetor", "_vetores"
 # Registros de proveniência de uma substituição já feita: o valor atual tem o próprio vetor.
 CHAVES_EXCLUIDAS = {"valor_anterior", "valor_novo"}
@@ -86,6 +96,8 @@ ESTADOS_PADRAO = ["OPEN_MATH", "PARAMETER_UNRESOLVED", "WITNESS_REQUIRED", "PROO
 
 
 def lacuna(x):
+    if isinstance(x, float) and (math.isnan(x) or math.isinf(x)):
+        return True
     return x is None or (isinstance(x, str) and x.strip() in MARCADORES)
 
 
@@ -127,7 +139,7 @@ def contexto(pai, chave):
         if k == chave or k not in pai:
             continue
         v = pai[k]
-        if lacuna(v) or isinstance(v, dict):
+        if lacuna(v) or not isinstance(v, (str, int, float, bool, list)):
             continue
         if isinstance(v, list) and not all(isinstance(i, (str, int, float, bool)) for i in v):
             continue
@@ -137,7 +149,9 @@ def contexto(pai, chave):
     return c
 
 
-def classe_da_lacuna(chave):
+def classe_da_lacuna(chave, arquivo=""):
+    if os.path.basename(arquivo) == "lake-manifest.json" and chave == "subDir":
+        return "configuracao_ferramenta"
     if chave in META_GITHUB:
         return "metadado_github"
     if chave in META_PROVENIENCIA:
@@ -187,6 +201,12 @@ def rotulo_de(chave, onde, pai):
 
 
 def componentes(classe, chave, onde, ctx, raiz, rotulo):
+    if classe == "configuracao_ferramenta":
+        comp = {k: na("configuração de ferramenta, não é grandeza matemática") for k in COMPONENTES}
+        comp["v"] = det("pacote na raiz do repositório (campo opcional subDir ausente: Option.none)",
+                        "formato lake-manifest do Lake: subDir? : Option FilePath")
+        comp["E"] = na("configuração de ferramenta; não é evidência de obrigação matemática")
+        return comp
     if classe in ("metadado_github", "metadado_proveniencia"):
         motivo = ("metadado de repositório do GitHub" if classe == "metadado_github"
                   else "metadado de proveniência ou de infraestrutura")
@@ -279,7 +299,7 @@ def componentes(classe, chave, onde, ctx, raiz, rotulo):
 def vetor(arquivo, partes, chave, valor, pai, raiz):
     onde = ponteiro(partes)
     ctx = contexto(pai, chave)
-    classe = classe_da_lacuna(chave)
+    classe = classe_da_lacuna(chave, arquivo)
     ctx_interno = dict(ctx, _pai=pai)
     comp = componentes(classe, chave, onde, ctx_interno, raiz, rotulo_de(chave, onde, pai))
     explicacao = {k: ctx[k] for k in ("reason", "motivo", "logical_reason", "status", "state", "estado",
@@ -288,6 +308,7 @@ def vetor(arquivo, partes, chave, valor, pai, raiz):
     if explicacao:
         origem += "; explicação na fonte: " + "; ".join(f"{k}={v}" for k, v in explicacao.items())
     condicao = {
+        "configuracao_ferramenta": "nenhuma: o valor está determinado pelo formato da ferramenta",
         "metadado_github": "nova leitura do repositório pela API do GitHub",
         "metadado_proveniencia": "nova leitura da fonte que produz o campo",
         "estado_logico": "evidência de kernel do enunciado original ou da negação",
@@ -303,6 +324,118 @@ def vetor(arquivo, partes, chave, valor, pai, raiz):
     v["origem"] = origem
     v["condicao_de_resolucao"] = condicao
     return v
+
+
+# Valores convencionais de operações fora do domínio. A fonte declara quais divergem (campo `divergem`);
+# o vetor registra o fato clássico, a convenção da Mathlib e a do IEEE-754, sem tomar a convenção por valor.
+MAPAS_CONVENCIONAIS = ("mathlib_valor_lixo", "ieee754")
+CONVENCOES = {
+    "0/0": {
+        "natureza": "indeterminacao",
+        "classico": "forma indeterminada 0/0: o limite de f/g com f, g → 0 depende das trajetórias "
+                    "(f ~ a·t^m, g ~ b·t^n ⇒ f/g ~ (a/b)·t^(m−n))",
+        "mathlib": "x / 0 = 0 (div_zero): convenção, não é limite",
+        "ieee754": "NaN",
+        "D": "a divisão x/y exige y ≠ 0; (0, 0) está fora do domínio",
+        "K": "divisão",
+        "Λ": None,
+    },
+    "1/0": {
+        "natureza": "infinito",
+        "classico": "1/t → +∞ quando t → 0⁺ e 1/t → −∞ quando t → 0⁻; 1/0 não é definido em ℝ",
+        "mathlib": "1 / 0 = 0 (div_zero): convenção, não é limite",
+        "ieee754": "+inf (com +0 no denominador)",
+        "D": "a divisão x/y exige y ≠ 0",
+        "S": "+ quando t → 0⁺, − quando t → 0⁻",
+        "O": "bilateral, com limites laterais distintos (+∞ e −∞)",
+        "L": "ilimitada inferiormente quando t → 0⁻",
+        "U": "ilimitada superiormente quando t → 0⁺",
+        "M": "polo simples de 1/t em 0 (ordem 1)",
+        "K": "divisão",
+        "Λ": "maisInf em t → 0⁺ e menosInf em t → 0⁻ (ATK.IndeterminacyStates.Estado7)",
+    },
+    "log(0)": {
+        "natureza": "infinito",
+        "classico": "log t → −∞ quando t → 0⁺; log 0 não é definido em ℝ",
+        "mathlib": "Real.log 0 = 0 (Real.log_zero): convenção, não é limite",
+        "ieee754": "-inf",
+        "D": "log real exige argumento > 0",
+        "S": "− (log t < 0 para 0 < t < 1)",
+        "O": "unilateral, t → 0⁺",
+        "L": "ilimitada inferiormente quando t → 0⁺",
+        "U": "log t < 0 para 0 < t < 1",
+        "M": "singularidade logarítmica, não é polo",
+        "K": "logaritmo natural",
+        "Λ": "menosInf em t → 0⁺ (ATK.IndeterminacyStates.Estado7)",
+    },
+    "sqrt(-1)": {
+        "natureza": "fora_do_dominio",
+        "classico": "√ real não é definida para argumento negativo; em ℂ as raízes quadradas de −1 são ±i",
+        "mathlib": "Real.sqrt (-1) = 0 (Real.sqrt_eq_zero_of_nonpos): convenção, não é valor",
+        "ieee754": "NaN",
+        "D": "√ real exige argumento ≥ 0; −1 está fora do domínio",
+        "K": "raiz quadrada real",
+        "Λ": "foraDominio (ATK.IndeterminacyStates.Estado7)",
+    },
+}
+
+
+def vetor_convencional(arquivo, partes, mapa, expr, valor, pai):
+    onde = ponteiro(partes)
+    t = CONVENCOES.get(expr)
+    regra = pai.get("regra") if isinstance(pai.get("regra"), str) else None
+    rot = f"'{expr}' em {onde}"
+    if t is None:
+        comp = {k: ind(f"componente {k} de {rot}", "fato clássico da operação fora do domínio")
+                for k in COMPONENTES}
+        natureza = "sem_semantica_declarada"
+    else:
+        base = "análise real clássica"
+        natureza = t["natureza"]
+        fora = "fora do domínio real" if natureza == "fora_do_dominio" else None
+
+        def campo(k, expr_ind, cond):
+            if t.get(k):
+                return det(t[k], base)
+            if fora:
+                return na(fora)
+            return ind(expr_ind, cond)
+
+        comp = {
+            "v": det(t["classico"], base),
+            "D": det(t["D"], base),
+            "C": det("real (ℝ); a projeção ieee754 é binary64", "tipo dos operandos"),
+            "S": campo("S", f"sinal do limite de {rot}", "trajetórias de numerador e denominador"),
+            "O": campo("O", f"orientação de aproximação de {rot}", "trajetórias de numerador e denominador"),
+            "L": campo("L", f"cota inferior perto da singularidade em {rot}", "trajetórias"),
+            "U": campo("U", f"cota superior perto da singularidade em {rot}", "trajetórias"),
+            "M": campo("M", f"ordem relativa m − n em {rot}", "ordens de f e de g"),
+            "R": (ind(f"resíduo da comparação de escalas em {rot}", "próximos termos quando os dominantes se cancelam")
+                  if natureza == "indeterminacao" else na("sem resíduo finito: divergência ou fora do domínio")),
+            "Λ": det(t["Λ"], "ATK.IndeterminacyStates.Comporta") if t.get("Λ")
+                 else ind(f"estado de {rot} em Estado7", "zero, finito, maisInf, menosInf ou oscila, conforme as trajetórias"),
+            "K": det(t["K"], "operação na chave"),
+            "I": det("a convenção da Mathlib (projeção) não é o valor matemático: enunciado que dependa dela exige condição lateral explícita",
+                     regra or "convenção x/0 = 0, log 0 = 0, √x = 0 para x ≤ 0 da Mathlib"),
+            "E": det(t["classico"], "fato clássico; a projeção é convenção (" + (t["mathlib"] if mapa == "mathlib_valor_lixo" else "IEEE-754 " + t["ieee754"]) + ")"),
+        }
+    v = {"lei": LEI, "classe_da_lacuna": "valor_convencional",
+         "natureza": natureza,
+         "projecao_escalar": {"caminho": onde, "valor": projecao_texto(valor)}}
+    v.update(comp)
+    if t is not None:
+        v["convencoes"] = {"mathlib": t["mathlib"], "ieee754": t["ieee754"]}
+    v["origem"] = f"{arquivo} grava {projecao_texto(valor)} em {onde} ({mapa}); a fonte lista '{expr}' em divergem"
+    v["condicao_de_resolucao"] = "usar o limite ou a extensão com a condição lateral explícita, nunca a convenção"
+    return v
+
+
+def convencionais(x):
+    """Mapas de valores convencionais e as chaves que a própria fonte declara divergentes."""
+    div = x.get("divergem")
+    if not (isinstance(div, list) and all(isinstance(e, str) for e in div)):
+        return {}
+    return {m: [e for e in x[m] if e in div] for m in MAPAS_CONVENCIONAIS if isinstance(x.get(m), dict)}
 
 
 def _transforma(x, arquivo, partes, raiz):
@@ -327,12 +460,15 @@ def _transforma(x, arquivo, partes, raiz):
                 nome = (k + SUF_LISTA if (k + SUF_LISTA) not in originais or eh_mapa_de_vetores(x.get(k + SUF_LISTA))
                         else k + "__vetores_estruturais")
                 out[nome] = itens
+        elif k in convencionais(x) and convencionais(x)[k]:
+            out[k + SUF_LISTA] = {e: vetor_convencional(arquivo, partes + [k, e], k, e, v[e], x)
+                                  for e in convencionais(x)[k]}
     return out
 
 
-def vetorizar(doc, arquivo):
+def vetorizar(doc, arquivo, prefixo=()):
     """Devolve uma cópia de `doc` com o vetor ao lado de cada lacuna (vetores antigos refeitos)."""
-    return _transforma(doc, arquivo, [], doc)
+    return _transforma(doc, arquivo, list(prefixo), doc)
 
 
 def remover_vetores(x):
@@ -356,7 +492,7 @@ def _tem_null(x):
     return False
 
 
-def verificar(doc, arquivo="<doc>"):
+def verificar(doc, arquivo="<doc>", prefixo=()):
     """Problemas: lacuna sem vetor, vetor incompleto, vetor com null, vetor desvinculado da projeção."""
     problemas = []
 
@@ -392,6 +528,10 @@ def verificar(doc, arquivo="<doc>"):
                     if lacuna(e):
                         checa_vetor(mapa.get(str(i)) if isinstance(mapa, dict) else None,
                                     ponteiro(partes + [k, i]), e)
+            elif convencionais(x).get(k):
+                mapa = x.get(k + SUF_LISTA, {})
+                for e in convencionais(x)[k]:
+                    checa_vetor(mapa.get(e) if isinstance(mapa, dict) else None, ponteiro(partes + [k, e]), v[e])
             anda(v, partes + [k])
         for k, v in x.items():
             base = None
@@ -402,7 +542,7 @@ def verificar(doc, arquivo="<doc>"):
             if base is not None and not lacuna(x.get(base, "")):
                 problemas.append(f"{arquivo}{ponteiro(partes + [k])}: vetor sem lacuna correspondente")
 
-    anda(doc, [])
+    anda(doc, list(prefixo))
     return problemas
 
 
@@ -486,16 +626,173 @@ def verificar_lateral(caminho, nome, fixado_por):
     return problemas
 
 
+# ---------- JSONL (um documento por linha): no lugar, ponteiro começa no número da linha ----------
+
+def _estilo_linha(linha, d):
+    for ea in (False, True):
+        for seps in (None, (",", ":")):
+            if json.dumps(d, ensure_ascii=ea, separators=seps) == linha:
+                return ea, seps
+    return False, None
+
+
+def aplicar_jsonl(caminho, nome):
+    linhas = open(caminho, encoding="utf-8").read().split("\n")
+    out, n = [], 0
+    for i, linha in enumerate(linhas):
+        if not linha.strip():
+            out.append(linha)
+            continue
+        d = json.loads(linha)
+        ea, seps = _estilo_linha(linha, d)
+        novo = vetorizar(remover_vetores(d), nome, (i,))
+        n += len(verificar_contagem(novo))
+        out.append(json.dumps(novo, ensure_ascii=ea, separators=seps) if novo != d else linha)
+    texto = "\n".join(out)
+    if texto != open(caminho, encoding="utf-8").read():
+        with open(caminho, "w", encoding="utf-8") as f:
+            f.write(texto)
+    return n
+
+
+def verificar_jsonl(caminho, nome):
+    problemas = []
+    for i, linha in enumerate(open(caminho, encoding="utf-8").read().split("\n")):
+        if linha.strip():
+            problemas += verificar(json.loads(linha), nome, (i,))
+    return problemas
+
+
+# ---------- YAML e CSV: o arquivo não muda; vetores em registro/vetores_laterais/ ----------
+
+LATERAIS = os.path.join(RAIZ, "registro", "vetores_laterais")
+CSV_MARCADORES = {"None", "null", "NULL", "NaN", "nan"} | MARCADORES
+# Colunas que guardam nomes ou expressões (um catálogo cuja entrada é "NaN" não tem lacuna ali).
+CSV_COLUNAS_NOME = {"query", "name", "nome", "id", "alias", "aliases", "token", "left", "right", "expression",
+                    "expr", "expressao", "operand", "operando"}
+
+
+def configuracao_de_ferramenta(nome):
+    """JSON lido por ferramenta (Lake, npm, JSON Schema): não é reescrito; vetores ficam laterais."""
+    base = os.path.basename(nome)
+    return (base in {"lake-manifest.json", "package.json", "package-lock.json", "composer.json"}
+            or base.endswith(".schema.json") or base.startswith("tsconfig") or "/.vscode/" in "/" + nome)
+
+
+def workflow_github(doc):
+    """`pull_request:` vazio num workflow é sintaxe do GitHub Actions, não valor ausente."""
+    return isinstance(doc, dict) and "jobs" in doc and (True in doc or "on" in doc)
+
+
+def vetores_de_arquivo(caminho, nome, formato):
+    texto = open(caminho, encoding="utf-8").read()
+    if formato == "json":
+        doc = json.loads(texto)
+        return {v["projecao_escalar"]["caminho"]: v for v in verificar_contagem(vetorizar(remover_vetores(doc), nome))}
+    if formato == "yaml":
+        import yaml
+        bruto = yaml.safe_load(texto)
+        if workflow_github(bruto):
+            return {}
+        doc = json.loads(json.dumps(bruto, default=str))
+        return {v["projecao_escalar"]["caminho"]: v for v in verificar_contagem(vetorizar(doc, nome))}
+    linhas = list(csv.reader(io.StringIO(texto), delimiter="\t" if formato == "tsv" else ","))
+    if not linhas:
+        return {}
+    cab, vetores = linhas[0], {}
+    raiz = {"colunas": cab}
+    vazias = {}
+    for r, linha in enumerate(linhas[1:]):
+        reg = dict(zip(cab, linha))
+        for c, cel in reg.items():
+            if c not in CSV_COLUNAS_NOME and cel.strip() in CSV_MARCADORES:
+                v = vetor(nome, [r, c], c, cel, reg, raiz)
+                vetores[v["projecao_escalar"]["caminho"]] = v
+            elif cel.strip() == "":
+                vazias.setdefault(c, []).append(r)
+    # Célula vazia: um vetor por coluna, com a lista exata das linhas (um vetor por célula multiplicaria o
+    # mesmo conteúdo milhares de vezes nas matrizes esparsas de catálogo).
+    for c, rs in vazias.items():
+        exemplo = dict(zip(cab, linhas[1 + rs[0]]))
+        v = vetor(nome, ["vazio", c], c, "", exemplo, raiz)
+        v["projecao_escalar"] = {"caminho": ponteiro(["vazio", c]), "valor": "<célula vazia>",
+                                 "coluna": c, "linhas": rs, "contagem": len(rs)}
+        v["origem"] = f"{nome} deixa vazia a coluna '{c}' em {len(rs)} linha(s) de dados (contadas a partir de 0)"
+        status = next((k for k in ("status", "estado", "state", "classificacao_final", "natureza_resultado")
+                       if k in cab and k != c), None)
+        ctx = {"colunas": cab[:16]}
+        if status:
+            dist = {}
+            for r in rs:
+                val = dict(zip(cab, linhas[1 + r])).get(status, "")
+                dist[val or "<vazio>"] = dist.get(val or "<vazio>", 0) + 1
+            ctx[f"{status}_nas_linhas"] = dict(sorted(dist.items(), key=lambda kv: -kv[1])[:20])
+        v["contexto_na_fonte"] = ctx
+        vetores[v["projecao_escalar"]["caminho"]] = v
+    return vetores
+
+
+def aplicar_lateral(caminho, nome, formato):
+    vet = vetores_de_arquivo(caminho, nome, formato)
+    lat = os.path.join(LATERAIS, nome + ".json")
+    if not vet:
+        if os.path.exists(lat):
+            os.remove(lat)
+        return 0
+    side = {"lei": LEI, "arquivo": nome, "formato": formato, "sha256": sha256_arquivo(caminho),
+            "motivo": "formato sem lugar para o vetor ao lado do valor sem reescrever o arquivo; cada lacuna "
+                      "tem o vetor aqui, vinculado pelo ponteiro (YAML: caminho do documento; CSV: /linha/coluna, "
+                      "linha de dados contada a partir de 0; células vazias: /vazio/coluna com a lista exata de linhas)",
+            "vetores": vet}
+    os.makedirs(os.path.dirname(lat), exist_ok=True)
+    with open(lat, "w", encoding="utf-8") as f:
+        f.write(json.dumps(side, ensure_ascii=False, indent=1) + "\n")
+    return len(vet)
+
+
+def verificar_lateral_formato(caminho, nome, formato):
+    lat = os.path.join(LATERAIS, nome + ".json")
+    esperado = vetores_de_arquivo(caminho, nome, formato)
+    if not os.path.exists(lat):
+        return [f"{nome}: lacunas sem vetores laterais"] if esperado else []
+    side = json.load(open(lat, encoding="utf-8"))
+    problemas = []
+    if side.get("sha256") != sha256_arquivo(caminho):
+        problemas.append(f"{nome}: arquivo mudou depois dos vetores laterais (sha256)")
+    if set(side.get("vetores", {})) != set(esperado):
+        problemas.append(f"{nome}: ponteiros com lacuna {len(esperado)} != vetores laterais {len(side.get('vetores', {}))}")
+    for ptr, v in side.get("vetores", {}).items():
+        if [c for c in COMPONENTES if c not in v] or _tem_null(v) or not eh_vetor(v):
+            problemas.append(f"{nome}{ptr}: vetor lateral incompleto ou com null")
+    return problemas
+
+
 def main(argv):
     if len(argv) < 2 or argv[1] not in ("aplicar", "verificar", "remover"):
         print(__doc__)
         return 2
     acao, alvos = argv[1], argv[2:]
-    fixados = {}
+    fixados, jsonl, laterais = {}, [], {}
     if alvos == ["--escopo"] or not alvos:
         alvos = arquivos_do_escopo()
-        fixados = json.load(open(ESCOPO, encoding="utf-8")).get("fixados", {})
+        esc = json.load(open(ESCOPO, encoding="utf-8"))
+        fixados, jsonl, laterais = esc.get("fixados", {}), esc.get("jsonl", []), esc.get("laterais", {})
+    else:
+        jsonl = [rel(a) for a in alvos if a.endswith(".jsonl")]
+        alvos = [a for a in alvos if not a.endswith(".jsonl")]
     total_vetores, problemas, reformatados = 0, [], []
+    for nome in jsonl:
+        caminho = os.path.join(RAIZ, nome)
+        if acao == "verificar":
+            problemas += verificar_jsonl(caminho, nome)
+        elif acao == "aplicar":
+            total_vetores += aplicar_jsonl(caminho, nome)
+    for nome, formato in sorted(laterais.items()):
+        caminho = os.path.join(RAIZ, nome)
+        if acao == "verificar":
+            problemas += verificar_lateral_formato(caminho, nome, formato)
+        elif acao == "aplicar":
+            total_vetores += aplicar_lateral(caminho, nome, formato)
     for nome, por in sorted(fixados.items()):
         caminho = os.path.join(RAIZ, nome)
         if acao == "verificar":
@@ -527,10 +824,12 @@ def main(argv):
     if acao == "verificar":
         for p in problemas[:200]:
             print(p)
-        print(f"{len(problemas)} problema(s) em {len(alvos)} arquivo(s) e {len(fixados)} fixado(s)")
+        print(f"{len(problemas)} problema(s) em {len(alvos)} arquivo(s), {len(fixados)} fixado(s), "
+              f"{len(jsonl)} JSONL e {len(laterais)} lateral(is)")
         return 1 if problemas else 0
     if acao == "aplicar":
-        print(f"{total_vetores} vetor(es) em {len(alvos)} arquivo(s) e {len(fixados)} fixado(s)")
+        print(f"{total_vetores} vetor(es) em {len(alvos)} arquivo(s), {len(fixados)} fixado(s), "
+              f"{len(jsonl)} JSONL e {len(laterais)} lateral(is)")
     for r in reformatados:
         print(f"reformatado (estilo original não reproduzível): {r}")
     return 0
