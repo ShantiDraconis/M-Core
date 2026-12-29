@@ -276,3 +276,27 @@ theorem hodgeResidualCount_zero (M : HodgeModel.{u,v}) :
     exact ((witnessCount_zero _).mp (h X hX p)).false ⟨a,ha,hn⟩
 end ATK.Obstrucoes
 #print axioms ATK.Obstrucoes.hodgeResidualCount_zero
+
+
+namespace ATK.Obstrucoes
+universe u
+
+/-- Preserve the full cardinal before projecting to extended naturals. -/
+noncomputable def fullWitnessCard (A : Type u) : Cardinal.{u} := Cardinal.mk A
+
+theorem witnessCount_projection (A : Type u) :
+    witnessCount A = Cardinal.toENat (fullWitnessCard A) := rfl
+
+theorem witnessCount_finite_exact (A : Type u) (n : ℕ) :
+    witnessCount A = (n : ℕ∞) ↔ fullWitnessCard A = (n : Cardinal) := by
+  unfold witnessCount fullWitnessCard
+  exact Cardinal.toENat_eq_natCast
+
+theorem witnessCount_infinite_exact (A : Type u) :
+    witnessCount A = ⊤ ↔ Cardinal.aleph0 ≤ fullWitnessCard A := by
+  unfold witnessCount fullWitnessCard
+  exact Cardinal.toENat_eq_top
+
+end ATK.Obstrucoes
+#print axioms ATK.Obstrucoes.witnessCount_finite_exact
+#print axioms ATK.Obstrucoes.witnessCount_infinite_exact
