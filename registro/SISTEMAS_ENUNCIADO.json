@@ -4,9 +4,10 @@
  "lean": [
   "atk-kernel/ATK/Sistemas/Leis.lean",
   "atk-kernel/ATK/Sistemas/Enunciados.lean",
-  "atk-kernel/ATK/Sistemas/Reciprocas.lean"
+  "atk-kernel/ATK/Sistemas/Reciprocas.lean",
+  "atk-kernel/ATK/Sistemas/LimiteRH.lean"
  ],
- "kernel": "COMPILADO: Leis e Enunciados em 17d286fb (implantação 85720f9c); Reciprocas em f726bcab (falhou em 66511eb1 por import de rpow, corrigido); axiomas padrão",
+ "kernel": "COMPILADO: Leis e Enunciados em 17d286fb (implantação 85720f9c); Reciprocas em f726bcab (falhou em 66511eb1 por import de rpow, corrigido); axiomas padrão; LimiteRH em 14599fd9 (falhou em 32f10d32 por open ArchimedeanClass, corrigido)",
  "leis_compartilhadas": {
   "obrigacoes": [],
   "aceitas_pelo_kernel": [
@@ -23,7 +24,13 @@
    "expoente_polinomial",
    "loglog_passo",
    "soma_NlogN_diverge",
-   "lei_NlogN"
+   "lei_NlogN",
+   "LimiteRH.stdPart_DN",
+   "LimiteRH.stdPart_DN_hiper",
+   "LimiteRH.anula_iff_Dinf",
+   "LimiteRH.riemann_of_Dinf",
+   "LimiteRH.piso_Dinf",
+   "LimiteRH.Dinf_le"
   ],
   "obrigacoes_descarregadas": {
    "CompressaoReciproca": "compressao_reciproca (f726bcab)",
@@ -32,7 +39,8 @@
   "ordens_exatas": {
    "compressao_iff": "D_N → 0 ⇔ Σ a_n = ∞ (a_n ∈ [0,1), D_0 > 0); D_N ≥ D_{N0}·e^{-2Σa} na cauda",
    "lei_NlogN": "a_N ≥ c/(N log N) ⇒ Σ_{n<N} a_n ≥ c·(log log N − log log N0) → ∞ ⇒ D_N → 0",
-   "expoente_polinomial": "T ≥ 1: limsup log T/log n < ⊤ ⇔ ∃ k C, T(n) ≤ C n^k eventualmente"
+   "expoente_polinomial": "T ≥ 1: limsup log T/log n < ⊤ ⇔ ∃ k C, T(n) ≤ C n^k eventualmente",
+   "LimiteRH": "D_∞ := inf_N D_N existe e é o limite; st([D_N]) = D_∞ e st(D_H) = D_∞ para todo hiperinteiro infinito H; zero fora da linha ⇒ m(ρ)² ≤ D_∞; D_∞ = 0 ⇔ D_N → 0 ⇒ RH. Valor de D_∞: obrigação O1 (PROOF_REQUIRED)"
   }
  },
  "sistemas": [
