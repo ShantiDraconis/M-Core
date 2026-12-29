@@ -156,6 +156,117 @@ theorem finito_de_nao_riemann (h : ¬ RiemannHypothesis) : Comporta atTop DN Est
   obtain ⟨ρ⟩ := nao_riemann_iff.mp h
   exact finito_de_zero_fora ρ
 
+
+/-- Positive exact energy floor obtained by orthogonal head/tail
+    partition before applying the Mellin inequality. -/
+noncomputable def energyFloor (ρ : ℂ) : ℝ :=
+  1 / (‖ρ‖ ^ 2 * (1 / (2 * ρ.re - 1) + (1 / (1 - ρ.re)) ^ 2))
+
+theorem energyFloor_pos {ρ : ℂ} (h0 : 1/2 < ρ.re) (h1 : ρ.re < 1) :
+    0 < energyFloor ρ := by
+  have hρ : ρ ≠ 0 := by intro h; rw [h,zero_re] at h0; linarith
+  have hn : 0 < ‖ρ‖ := norm_pos_iff.mpr hρ
+  have ha : 0 < 2*ρ.re-1 := by linarith
+  have hb : 0 < 1-ρ.re := by linarith
+  unfold energyFloor
+  positivity
+
+/-- Optimizing the single Young parameter gives a stronger lower bound
+    on every residual of the original finite approximation problem. -/
+theorem energyFloor_residual {ρ : ℂ} (hz : riemannZeta ρ = 0)
+    (h0 : 1/2 < ρ.re) (h1 : ρ.re < 1) {N : ℕ} (c : Fin N → ℝ) :
+    energyFloor ρ ≤ residualSq N c := by
+  have hρ : ρ ≠ 0 := by intro h; rw [h,zero_re] at h0; linarith
+  have hn : 0 < ‖ρ‖ := norm_pos_iff.mpr hρ
+  have ha : 0 < 2*ρ.re-1 := by linarith
+  have hb : 0 < 1-ρ.re := by linarith
+  set K : ℝ := 1/(2*ρ.re-1)+(1/(1-ρ.re))^2 with hK
+  have hk : 0 < K := by rw [hK]; positivity
+  have hlpos : 0 < K*‖ρ‖ := mul_pos hk hn
+  have hh := key_ineq_energy_partition c h0 h1 hz hlpos
+  rw [←hK] at hh
+  have he : K/(K*‖ρ‖) = 1/‖ρ‖ := by field_simp
+  rw [he] at hh
+  have hmul : 1/‖ρ‖ ≤ (K*‖ρ‖)*residualSq N c := by linarith
+  have h := mul_le_mul_of_nonneg_right hmul hn.le
+  rw [div_mul_cancel₀ _ hn.ne'] at h
+  unfold energyFloor
+  rw [←hK]
+  apply (div_le_iff₀ (show 0 < ‖ρ‖^2*K by positivity)).2
+  nlinarith only [h]
+
+theorem energyFloor_DN {ρ : ℂ} (hz : riemannZeta ρ = 0)
+    (h0 : 1/2 < ρ.re) (h1 : ρ.re < 1) (N : ℕ) :
+    energyFloor ρ ≤ DN N :=
+  le_ciInf fun c => energyFloor_residual hz h0 h1 c
+
+/-- Every actual counterexample would force the new certified floor,
+    uniformly over all approximation dimensions. -/
+theorem condensacao_energy (ρ : ZeroFora) : ∃ μ : ℝ, 0 < μ ∧ ∀ N, μ ≤ DN N := by
+  obtain ⟨σ,hσ,hre⟩ := lado_direito ρ
+  exact ⟨energyFloor σ,energyFloor_pos hre hσ.2.2,energyFloor_DN hσ.1 hre hσ.2.2⟩
+
+/-- The refined floor strictly exceeds the former floor for every
+    point in the open right half of the critical strip. -/
+theorem energyFloor_strictly_improves {ρ : ℂ}
+    (h0 : 1/2 < ρ.re) (h1 : ρ.re < 1) :
+    m ρ ^ 2 < energyFloor ρ := by
+  have hρ : ρ ≠ 0 := by intro h; rw [h,zero_re] at h0; linarith
+  have hn : 0 < ‖ρ‖ := norm_pos_iff.mpr hρ
+  have ha : 0 < 2*ρ.re-1 := by linarith
+  have hb : 0 < 1-ρ.re := by linarith
+  set a := 1/Real.sqrt (2*ρ.re-1) with haDef
+  set b := 1/(1-ρ.re) with hbDef
+  have haPos : 0 < a := by rw [haDef]; positivity
+  have hbPos : 0 < b := by rw [hbDef]; positivity
+  have ha2 : a^2 = 1/(2*ρ.re-1) := by
+    rw [haDef,div_pow,one_pow,Real.sq_sqrt ha.le]
+  have hK : 1/(2*ρ.re-1)+(1/(1-ρ.re))^2 = a^2+b^2 := by rw [ha2,hbDef]
+  have hlt : a^2+b^2 < (a+b)^2 := by nlinarith [mul_pos haPos hbPos]
+  have hden : ‖ρ‖^2*(a^2+b^2) < ‖ρ‖^2*(a+b)^2 :=
+    mul_lt_mul_of_pos_left hlt (by positivity)
+  have hp : 0 < ‖ρ‖^2*(a^2+b^2) := by positivity
+  have hs : 0 < ‖ρ‖^2*(a+b)^2 := by positivity
+  unfold m energyFloor
+  rw [←haDef,←hbDef,hK]
+  have hm : (1/(‖ρ‖*(a+b)))^2 = 1/(‖ρ‖^2*(a+b)^2) := by
+    rw [div_pow,one_pow,mul_pow]
+  rw [hm]
+  exact one_div_lt_one_div_of_lt hp hden
+
+#print axioms energyFloor_pos
+#print axioms energyFloor_residual
+#print axioms energyFloor_DN
+#print axioms condensacao_energy
+#print axioms energyFloor_strictly_improves
+
+
+/-- A single finite genuine coefficient vector can exclude this point
+    as a zero, using the sharper exact threshold. -/
+theorem nonzero_of_finite_energy_certificate {ρ : ℂ}
+    (h0 : 1/2 < ρ.re) (h1 : ρ.re < 1) {N : ℕ} (c : Fin N → ℝ)
+    (h : residualSq N c < energyFloor ρ) : riemannZeta ρ ≠ 0 := by
+  intro hz
+  exact (not_lt_of_ge (energyFloor_residual hz h0 h1 c)) h
+
+/-- Direct obstruction to the signed compression budget of PR426:
+    no choice of weight can defeat a genuine off-line zero by merely
+    assigning a smaller error. -/
+theorem energyFloor_signed_budget {ρ : ℂ} (hz : riemannZeta ρ = 0)
+    (h0 : 1/2 < ρ.re) (h1 : ρ.re < 1) (a : ℕ → ℝ)
+    (ha : ∀ n, 0 ≤ a n) (N : ℕ) :
+    energyFloor ρ * (1 + ∑ n ∈ Finset.range N, a n) ≤
+      DN 0 + ∑ n ∈ Finset.range N, DN_exactError a n := by
+  have hA : 0 ≤ ∑ n ∈ Finset.range N, a n :=
+    Finset.sum_nonneg fun n _ => ha n
+  exact (mul_le_mul_of_nonneg_right (energyFloor_DN hz h0 h1 N)
+    (show 0 ≤ 1 + ∑ n ∈ Finset.range N, a n by linarith)).trans
+      (DN_weighted_error_budget a (DN_exactError a) ha
+        (DN_exactError_recurrence a) N)
+
+#print axioms nonzero_of_finite_energy_certificate
+#print axioms energyFloor_signed_budget
+
 end ATK.ForaDaLinha
 
 #print axioms ATK.ForaDaLinha.riemann_iff_vazio

@@ -222,6 +222,90 @@ theorem integral_head_le {N : ℕ} (c : Fin N → ℝ) {σ : ℝ} (hσ : 1 / 2 <
     _ = (l * residualSq N c + 1 / (l * (2 * σ - 1))) / 2 := by
         field_simp
 
+theorem integral_head_energy_le {N : ℕ} (c : Fin N → ℝ) {σ : ℝ} (hσ : 1 / 2 < σ) {l : ℝ} (hl : 0 < l)
+    (hint : IntegrableOn (fun t => t ^ (σ - 1) * |res c t|) (Ioc 0 1)) :
+    ∫ t in Ioc (0 : ℝ) 1, t ^ (σ - 1) * |res c t| ≤
+      (l * (∫ t in Ioc (0 : ℝ) 1, res c t ^ 2) + 1 / (l * (2 * σ - 1))) / 2 := by
+  have hr2 : IntegrableOn (fun t => res c t ^ 2) (Ioc 0 1) :=
+    (integrable_res_sq c).mono_set Ioc_subset_Ioi_self
+  have hpow : IntegrableOn (fun t : ℝ => t ^ (2 * σ - 2)) (Ioc 0 1) :=
+    integrableOn_rpow_Ioc (by linarith)
+  have hg : IntegrableOn (fun t => (l * res c t ^ 2 + t ^ (2 * σ - 2) / l) / 2) (Ioc 0 1) :=
+    Integrable.div_const (Integrable.add (Integrable.const_mul hr2 l) (Integrable.div_const hpow l)) 2
+  have hle : ∫ t in Ioc (0 : ℝ) 1, t ^ (σ - 1) * |res c t| ≤
+      ∫ t in Ioc (0 : ℝ) 1, (l * res c t ^ 2 + t ^ (2 * σ - 2) / l) / 2 := by
+    refine setIntegral_mono_on hint hg measurableSet_Ioc fun t ht => ?_
+    have hsq : t ^ (2 * σ - 2) = (t ^ (σ - 1)) ^ 2 := by
+      rw [show 2 * σ - 2 = (σ - 1) * 2 by ring, Real.rpow_mul ht.1.le, Real.rpow_two]
+    rw [hsq, ← sq_abs (res c t)]
+    exact amgm hl
+  have hval : ∫ t in Ioc (0 : ℝ) 1, (l * res c t ^ 2 + t ^ (2 * σ - 2) / l) / 2 =
+      (l * ∫ t in Ioc (0 : ℝ) 1, res c t ^ 2) / 2 + (1 / (2 * σ - 1)) / l / 2 := by
+    rw [integral_div, integral_add (Integrable.const_mul hr2 l) (Integrable.div_const hpow l),
+      integral_const_mul, integral_div, integral_rpow_Ioc (by linarith)]
+    ring_nf
+  calc ∫ t in Ioc (0 : ℝ) 1, t ^ (σ - 1) * |res c t| ≤ _ := hle
+    _ = (l * ∫ t in Ioc (0 : ℝ) 1, res c t ^ 2) / 2 + (1 / (2 * σ - 1)) / l / 2 := hval
+    _ = (l * (∫ t in Ioc (0 : ℝ) 1, res c t ^ 2) + 1 / (l * (2 * σ - 1))) / 2 := by
+      have h2σ : 0 < 2 * σ - 1 := by linarith
+      field_simp
+
+
+/-- Exact partition of energy: the reciprocal tail is not counted twice. -/
+theorem residualSq_head_tail_exact {N : ℕ} (c : Fin N → ℝ) :
+    residualSq N c = (∫ t in Ioc (0 : ℝ) 1, res c t ^ 2) + tailS c ^ 2 := by
+  have hdisj : Disjoint (Ioc (0 : ℝ) 1) (Ioi 1) :=
+    Set.disjoint_left.mpr fun x hx1 hx2 => absurd hx2 (not_lt.mpr hx1.2)
+  have hr := integrable_res_sq c
+  have hsplit := setIntegral_union hdisj measurableSet_Ioi
+    (hr.mono_set Ioc_subset_Ioi_self) (hr.mono_set (Ioi_subset_Ioi zero_le_one))
+  rw [Ioc_union_Ioi_eq_Ioi zero_le_one] at hsplit
+  rw [residualSq_eq_res, hsplit, integral_tail_sq]
+
+/-- Improved Mellin estimate: separate head and tail energies before
+    adding the two Young inequalities, rather than bounding each by total energy. -/
+theorem key_ineq_energy_partition {N : ℕ} (c : Fin N → ℝ) {s : ℂ}
+    (hs0 : 1 / 2 < s.re) (hs1 : s.re < 1) (hz : riemannZeta s = 0)
+    {l : ℝ} (hl : 0 < l) :
+    1 / ‖s‖ ≤ (l * residualSq N c +
+      (1 / (2 * s.re - 1) + (1 / (1 - s.re)) ^ 2) / l) / 2 := by
+  obtain ⟨hconv,hval⟩ := mellin_res c (by linarith) hs1 hz
+  have hnorm := norm_mellin_le (res c) s
+  rw [hval,norm_div,norm_one] at hnorm
+  have hw : IntegrableOn (fun t => t ^ (s.re - 1) * |res c t|) (Ioi 0) := by
+    refine IntegrableOn.congr_fun (Integrable.norm hconv) (fun t ht => ?_) measurableSet_Ioi
+    simp only
+    rw [norm_smul,norm_cpow_eq_rpow_re_of_pos ht,sub_re,one_re,Complex.norm_real,Real.norm_eq_abs]
+  have hsplit : ∫ t in Ioi (0 : ℝ), t ^ (s.re - 1) * |res c t| =
+      (∫ t in Ioc (0 : ℝ) 1, t ^ (s.re - 1) * |res c t|) +
+        ∫ t in Ioi (1 : ℝ), t ^ (s.re - 1) * |res c t| := by
+    have hdisj : Disjoint (Ioc (0 : ℝ) 1) (Ioi 1) :=
+      Set.disjoint_left.mpr fun x hx1 hx2 => absurd hx2 (not_lt.mpr hx1.2)
+    have hu := setIntegral_union hdisj measurableSet_Ioi (hw.mono_set Ioc_subset_Ioi_self)
+      (hw.mono_set (Ioi_subset_Ioi zero_le_one))
+    rw [Ioc_union_Ioi_eq_Ioi zero_le_one] at hu
+    exact hu
+  have hh := integral_head_energy_le c hs0 hl (hw.mono_set Ioc_subset_Ioi_self)
+  have ht := integral_tail_weighted c hs1
+  have ha := amgm (a := |tailS c|) (b := 1/(1-s.re)) hl
+  rw [sq_abs] at ha
+  have he := residualSq_head_tail_exact c
+  rw [hsplit, ht] at hnorm
+  have hdiv : |tailS c| / (1-s.re) = (1/(1-s.re))*|tailS c| := by ring
+  rw [hdiv] at hnorm
+  have hlin : 1/(l*(2*s.re-1)) = (1/(2*s.re-1))/l := by
+    have hs : 2*s.re-1 ≠ 0 := by linarith
+    field_simp
+  rw [hlin] at hh
+  calc 1 / ‖s‖ ≤ (∫ t in Ioc (0 : ℝ) 1, t ^ (s.re-1) * |res c t|) +
+      (1/(1-s.re))*|tailS c| := hnorm
+    _ ≤ _ := add_le_add hh ha
+    _ = _ := by rw [he,add_div]; ring
+
+#print axioms integral_head_energy_le
+#print axioms residualSq_head_tail_exact
+#print axioms key_ineq_energy_partition
+
 /-! ## A desigualdade-chave e a não anulação na faixa -/
 
 /-- **Desigualdade-chave**: se `ζ(s) = 0`, `1/2 < σ < 1`, então para todo resíduo e todo `λ > 0`,
