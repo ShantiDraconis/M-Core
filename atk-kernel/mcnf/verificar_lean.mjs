@@ -136,11 +136,19 @@ if (!process.argv[2]) { console.error('uso: verificar_lean.mjs DIRETORIO_DO_CICL
 const dirLean = join(dir, 'lean');
 mkdirSync(dirLean, {recursive: true});
 const resultados = [];
+// Anexo = JSON de dados guardado junto do lote (checagem numérica, verificação antiga): não tem `state`
+// nem `returned`, logo não é job. Fica listado em `anexos` e não conta como SEM_RESPOSTA.
+const anexos = [];
 for (const f of readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'verificacao.json').sort()) {
   let r; try { r = JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { continue; }
+  if (!r || typeof r !== 'object' || Array.isArray(r) || !('state' in r || 'returned' in r)) { anexos.push(f); continue; }
   const job = r.id || f.replace(/\.json$/, '');
   const resp = r.returned?.resposta;
-  if (r.state !== 'worker_returned_unverified' || !resp) { resultados.push({job, estado: 'SEM_RESPOSTA', motivo: r.error || r.stderr?.slice(0, 300) || ''}); continue; }
+  if (r.state !== 'worker_returned_unverified' || !resp) {
+    const motivo = r.error || r.stderr?.slice(0, 300)
+      || (r.state !== 'worker_returned_unverified' ? `state=${r.state ?? 'ausente'}` : 'sem returned.resposta');
+    resultados.push({job, estado: 'SEM_RESPOSTA', motivo}); continue;
+  }
   if (!resp.lean || !String(resp.lean).trim()) { resultados.push({job, estado: 'SEM_LEAN', tipo: resp.tipo || null}); continue; }
   resultados.push({job, tipo: resp.tipo || null, ...verificarComCache(job, String(resp.lean), dirLean)});
 }
@@ -161,7 +169,7 @@ for (const r of resultados) resumo[r.estado] = (resumo[r.estado] || 0) + 1;
 const media = k => resultados.length ? Math.round(resultados.reduce((a, r) => a + r.relatorio[k], 0) / resultados.length) : 0;
 resumo.relatorio_medio = {verdadeiro: media('verdadeiro'), falso: media('falso'), coexistente: media('coexistente'), nada: media('nada')};
 resumo.do_cache = acertos;
-const saida = {resumo, resultados, kernel: process.env.MCORE_LEAN_CMD || 'lake env lean', certificate_issued: false};
+const saida = {resumo, resultados, anexos, kernel: process.env.MCORE_LEAN_CMD || 'lake env lean', certificate_issued: false};
 writeFileSync(join(dir, 'verificacao.json.tmp'), JSON.stringify(saida, null, 2));
 renameSync(join(dir, 'verificacao.json.tmp'), join(dir, 'verificacao.json'));
-console.log(JSON.stringify({resumo, certificate_issued: false}));
+console.log(JSON.stringify({resumo, ...(anexos.length ? {anexos} : {}), certificate_issued: false}));
