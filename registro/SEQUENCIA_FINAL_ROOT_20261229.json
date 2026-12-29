@@ -1,0 +1,162 @@
+{
+ "schema": "mcore.sequencia-final-root.v1",
+ "data": "2026-12-29",
+ "main": "c4450bbb1507476bfd3e3593987bcb3b9372a4ab",
+ "logica": "Sequência exata, na ordem em que o kernel consome, do que falta para habitar FINAL_ROOT pela rota ATK.TerminalWitnesses.terminal. Cada item é um tipo Lean: fecha com um termo do tipo (prova) ou do seu negado (refutação; para as testemunhas, os teoremas *_esvazia de CadeiaCompleta mostram que a refutação esvazia FINAL_ROOT).",
+ "guarda_de_vacuidade": "ResidualFrontierRotas.terminalWitness_nonempty prova, por terceiro excluído, que TerminalWitness P é habitado para toda P. Por isso uma testemunha só conta com termo explícito (prova ou refutação construída), nunca por Classical.choice.",
+ "sequencia": [
+  {
+   "passo": 1,
+   "nome": "Fidelidade dos modelos",
+   "itens": [
+    {
+     "id": "F_H",
+     "lean": "um H : HodgeModel genuíno (Nonempty HodgeModel fiel) com HodgeConjecture H ↔ enunciado clássico",
+     "estado": "PARAMETER_UNRESOLVED",
+     "onde": "ROTAS_ORACULO (L3) / OBRIGACOES_EXATAS (F_H)"
+    },
+    {
+     "id": "F_Y",
+     "lean": "um Y : YMModel genuíno com ClayYM Y ↔ enunciado de Jaffe–Witten",
+     "estado": "PARAMETER_UNRESOLVED",
+     "onde": "ROTAS_ORACULO (L5) / OBRIGACOES_EXATAS (F_Y)"
+    },
+    {
+     "id": "F_S",
+     "lean": "c, f, pr, e de SReal H Y c f pr e fixados como as proposições de completude, fidelidade, proveniência e validação do índice",
+     "estado": "PARAMETER_UNRESOLVED",
+     "onde": "ATK/CadeiaCompleta.lean:147 (final_root_iff_sem_obstrucoes) e FinalRootSpec",
+     "por_que": "são proposições livres; com True o requisito some. NOVO nesta sequência"
+    }
+   ]
+  },
+  {
+   "passo": 2,
+   "nome": "Hipóteses da montagem final",
+   "itens": [
+    {
+     "id": "hE",
+     "lean": "ATK.PonteNS.EnstrofiaGlobal : toda solução global é solução local em cada [0,T]",
+     "arquivo": "atk-kernel/ATK/PonteNS.lean:33",
+     "estado": "PROOF_REQUIRED",
+     "por_que": "hipótese de final_root_iff_sem_obstrucoes sem prova no kernel. NOVO nesta sequência"
+    },
+    {
+     "id": "hC",
+     "lean": "ATK.ResiduoYM.OSConverse Y : teoria quântica com lacuna Δ ⇒ medida OS com clustering Δ",
+     "arquivo": "atk-kernel/ATK/ResiduoYM.lean:31",
+     "estado": "PROOF_REQUIRED",
+     "depende_de": "F_Y",
+     "por_que": "recíproca de Osterwalder–Schrader; hipótese de final_root_iff_sem_obstrucoes sem prova. NOVO nesta sequência"
+    }
+   ]
+  },
+  {
+   "passo": 3,
+   "nome": "Pontes (ATK.CadeiaCompleta.Pontes H Y)",
+   "itens": [
+    {
+     "id": "modularidade",
+     "lean": "ATK.LigacaoBSD.Modularidade",
+     "estado": "PROOF_REQUIRED"
+    },
+    {
+     "id": "bsdB6",
+     "lean": "Termos.BSD.ponteB6 modeloCompleto (GrossZagierKolyvagin)",
+     "estado": "PROOF_REQUIRED"
+    },
+    {
+     "id": "hodgeB5",
+     "lean": "Termos.Hodge.ponteB5 H (KnownCases)",
+     "estado": "PROOF_REQUIRED",
+     "depende_de": "F_H"
+    },
+    {
+     "id": "ymB7",
+     "lean": "Termos.YM.ponteB7 Y (OSReconstruction)",
+     "estado": "PROOF_REQUIRED",
+     "depende_de": "F_Y"
+    }
+   ]
+  },
+  {
+   "passo": 4,
+   "nome": "Testemunhas finais (ATK.TerminalWitnesses.Witnesses H Y)",
+   "itens": [
+    {
+     "id": "rh",
+     "lean": "IsEmpty ATK.ForaDaLinha.ZeroFora",
+     "refutacao": "um zero não trivial com Re ≠ 1/2 (zero_fora_esvazia)",
+     "estado": "OPEN_MATH"
+    },
+    {
+     "id": "beal",
+     "lean": "∀ a b c x y z, ¬ Obstrucoes.ObstrucaoBeal a b c x y z",
+     "refutacao": "uma sêxtupla coprima com aˣ+bʸ=cᶻ, x,y,z>2 (beal_esvazia)",
+     "estado": "OPEN_MATH"
+    },
+    {
+     "id": "ns",
+     "lean": "¬ CadeiaCompleta.ObstrucaoNS",
+     "refutacao": "ν>0 e u₀ de Schwartz com div u₀ = 0 sem solução global (ns_esvazia)",
+     "estado": "OPEN_MATH"
+    },
+    {
+     "id": "pnp",
+     "lean": "¬ CadeiaCompleta.ObstrucaoPNP (SAT ∉ P em modeloPNP)",
+     "refutacao": "SAT ∈ P em modeloPNP (pnp_esvazia)",
+     "estado": "OPEN_MATH"
+    },
+    {
+     "id": "bsd",
+     "lean": "¬ Obstrucoes.ObstrucaoBSD modeloCompleto",
+     "refutacao": "uma curva com posto ≠ posto analítico ou fórmula refinada falsa (bsd_esvazia)",
+     "estado": "OPEN_MATH",
+     "depende_de": "modularidade, para valer como BSD clássico"
+    },
+    {
+     "id": "hodge",
+     "lean": "¬ Obstrucoes.ObstrucaoHodge H",
+     "refutacao": "uma classe de Hodge não algébrica em H (hodge_esvazia)",
+     "estado": "OPEN_MATH",
+     "depende_de": "F_H"
+    },
+    {
+     "id": "ym",
+     "lean": "¬ Obstrucoes.ObstrucaoYM Y",
+     "refutacao": "uma obstrução em Y",
+     "estado": "OPEN_MATH",
+     "depende_de": "F_Y"
+    }
+   ]
+  },
+  {
+   "passo": 5,
+   "nome": "Montagem",
+   "itens": [
+    {
+     "id": "terminal",
+     "lean": "ATK.TerminalWitnesses.terminal hE hC hc hf hp he (p : Pontes H Y) (w : Witnesses H Y) : Nonempty (FINAL_ROOT (SReal H Y c f pr e))",
+     "arquivo": "atk-kernel/ATK/TerminalWitnesses.lean:23",
+     "estado": "VERIFICATION_REQUIRED",
+     "por_que": "TerminalWitnesses e CadeiaCompleta são órfãos e nunca compilaram; estão na rodada de cobertura de 29/12 (mcore-lean-audit, commit e801ec7)"
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  "registro/OBRIGACOES_EXATAS_KERNEL_20261229.json (#410)",
+  "registro/ROTAS_ORACULO.md (ramo shanti/gate-delta-20261225, rotas por obrigação)",
+  "atk-kernel/ATK/CadeiaCompleta.lean",
+  "atk-kernel/ATK/TerminalWitnesses.lean",
+  "atk-kernel/ATK/ResidualFrontierRotas.lean"
+ ],
+ "resumo": {
+  "novos_nesta_sequencia": [
+   "F_S",
+   "hE",
+   "hC"
+  ],
+  "total_de_itens": 17
+ }
+}
