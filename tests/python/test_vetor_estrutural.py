@@ -100,3 +100,32 @@ def test_fixados_intactos():
     for nome, por in esc.get("fixados", {}).items():
         sha = V.sha256_arquivo(os.path.join(RAIZ, nome))
         assert any(sha in open(os.path.join(RAIZ, p), encoding="utf-8", errors="ignore").read() for p in por), nome
+
+
+def test_manifestos_de_integridade_valem_para_o_escopo():
+    """Nenhum arquivo vetorizado no lugar pode estar num SHA256SUMS ou *.sha256 com hash diferente."""
+    import subprocess
+    esc = json.load(open(V.ESCOPO, encoding="utf-8"))
+    no_lugar = set(esc["arquivos"]) | set(esc.get("jsonl", []))
+    arqs = subprocess.run(["git", "ls-files"], cwd=RAIZ, capture_output=True, text=True).stdout.split("\n")
+    quebrados = []
+    for m in arqs:
+        if not (os.path.basename(m) == "SHA256SUMS" or m.endswith(".sha256")):
+            continue
+        for linha in open(os.path.join(RAIZ, m), encoding="utf-8", errors="ignore"):
+            partes = linha.split()
+            if len(partes) != 2 or len(partes[0]) != 64:
+                continue
+            alvo = os.path.normpath(os.path.join(os.path.dirname(m), partes[1].lstrip("*")))
+            if alvo in no_lugar and V.sha256_arquivo(os.path.join(RAIZ, alvo)) != partes[0]:
+                quebrados.append((m, alvo))
+    assert quebrados == []
+
+
+def test_alvo_explicito_fixado_nao_e_reescrito():
+    esc = json.load(open(V.ESCOPO, encoding="utf-8"))
+    nome = sorted(esc["fixados"])[0]
+    caminho = os.path.join(RAIZ, nome)
+    antes = open(caminho, "rb").read()
+    assert V.main(["vetor_estrutural.py", "aplicar", caminho]) == 0
+    assert open(caminho, "rb").read() == antes

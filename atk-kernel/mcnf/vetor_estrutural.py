@@ -778,8 +778,25 @@ def main(argv):
         esc = json.load(open(ESCOPO, encoding="utf-8"))
         fixados, jsonl, laterais = esc.get("fixados", {}), esc.get("jsonl", []), esc.get("laterais", {})
     else:
-        jsonl = [rel(a) for a in alvos if a.endswith(".jsonl")]
-        alvos = [a for a in alvos if not a.endswith(".jsonl")]
+        # Arquivo dado explicitamente segue a mesma proteção do escopo: fixado (sha256 gravado em outro
+        # arquivo) e lateral (configuração, YAML, CSV) nunca são reescritos, só ganham vetores laterais.
+        esc = json.load(open(ESCOPO, encoding="utf-8")) if os.path.exists(ESCOPO) else {}
+        nomes = [rel(a) for a in alvos]
+        fixados = {n: esc.get("fixados", {})[n] for n in nomes if n in esc.get("fixados", {})}
+        laterais = {n: esc.get("laterais", {})[n] for n in nomes if n in esc.get("laterais", {})}
+        for n in nomes:
+            if n in fixados or n in laterais or n.endswith(".jsonl"):
+                continue
+            base = os.path.basename(n)
+            if n.endswith((".yaml", ".yml", ".csv", ".tsv")) or configuracao_de_ferramenta(n):
+                laterais[n] = ("yaml" if n.endswith((".yaml", ".yml")) else "csv" if n.endswith(".csv")
+                               else "tsv" if n.endswith(".tsv") else "json")
+            elif base == "SHA256SUMS" or base.endswith(".sha256"):
+                print(f"recusado: {n} é manifesto de integridade")
+                return 2
+        jsonl = [n for n in nomes if n.endswith(".jsonl")]
+        alvos = [os.path.join(RAIZ, n) for n in nomes
+                 if not n.endswith(".jsonl") and n not in fixados and n not in laterais]
     total_vetores, problemas, reformatados = 0, [], []
     for nome in jsonl:
         caminho = os.path.join(RAIZ, nome)
