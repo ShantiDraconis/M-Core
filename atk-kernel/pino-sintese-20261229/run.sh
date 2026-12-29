@@ -31,7 +31,13 @@ for s in rows:
         assert m and set(x.strip() for x in m.group(1).split(",") if x.strip()) <= allowed, s
 print("AXIOMAS_FORA_DO_PADRAO 0")
 PY
-timeout 3600 lake env lean pino-sintese-20261229/Busca.lean > "$out/busca.log" 2>&1; echo "SINTESE_BUSCA_RC $?"
+busca_rc=0
+timeout 3600 lake env lean pino-sintese-20261229/Busca.lean > "$out/busca.log" 2>&1 || busca_rc=$?
+echo "SINTESE_BUSCA_RC $busca_rc"
 sed 's/^/BUSCA_LINHA /' "$out/busca.log"
 sha256sum "$out"/*.log "$out/delta.jsonl" 2>/dev/null
+if test "$busca_rc" -ne 0; then
+  echo SINTESE_BUSCA_INCONCLUSIVA
+  exit "$busca_rc"
+fi
 echo SINTESE_FIM
