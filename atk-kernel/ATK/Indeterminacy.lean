@@ -526,3 +526,35 @@ end OrderedExtension
 end ATK.Indeterminacy
 #print axioms ATK.Indeterminacy.infinitesimal_inverse_iff
 #print axioms ATK.Indeterminacy.infinitesimal_inverse_product
+
+
+namespace ATK.Indeterminacy
+section SignedExtension
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+def NegativeInfinitesimal (e : K) : Prop := PositiveInfinitesimal (-e)
+def NegativeUnlimited (h : K) : Prop := PositiveUnlimited (-h)
+
+theorem negative_infinitesimal_inverse_iff (e : K) (he : e < 0) :
+    NegativeInfinitesimal e ↔ NegativeUnlimited e⁻¹ := by
+  unfold NegativeInfinitesimal NegativeUnlimited
+  simpa only [inv_neg] using
+    (infinitesimal_inverse_iff (-e) (neg_pos.mpr he))
+
+theorem signed_infinitesimal_disjoint (e : K) :
+    ¬ (PositiveInfinitesimal e ∧ NegativeInfinitesimal e) := by
+  rintro ⟨hp, hn⟩
+  exact (not_lt_of_ge (neg_nonpos.mpr (le_of_lt hp.1))) hn.1
+
+theorem negative_infinitesimal_nonzero (e : K) (he : NegativeInfinitesimal e) :
+    e ≠ 0 := by
+  intro h
+  have hp := he.1
+  rw [h, neg_zero] at hp
+  exact (lt_irrefl 0) hp
+
+end SignedExtension
+end ATK.Indeterminacy
+#print axioms ATK.Indeterminacy.negative_infinitesimal_inverse_iff
+#print axioms ATK.Indeterminacy.signed_infinitesimal_disjoint
+#print axioms ATK.Indeterminacy.negative_infinitesimal_nonzero
