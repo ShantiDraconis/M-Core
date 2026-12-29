@@ -192,3 +192,40 @@ theorem closedZeroBand_residual (P : Prop) :
 
 end ATK.TerminalWitnesses
 #print axioms ATK.TerminalWitnesses.closedZeroBand_residual
+
+namespace ATK.TerminalWitnesses
+
+structure OrderedFrontier (α : Type*) where
+  lower : α
+  upper : α
+  lowerOpen : Bool
+  upperOpen : Bool
+
+def OrderedFrontier.Holds {α : Type*} [Preorder α]
+    (F : OrderedFrontier α) (x : α) : Prop :=
+  (if F.lowerOpen then F.lower < x else F.lower ≤ x) ∧
+  (if F.upperOpen then x < F.upper else x ≤ F.upper)
+
+def zeroFrontier : OrderedFrontier ℝ≥0∞ := ⟨0, 0, false, false⟩
+def finiteFrontier : OrderedFrontier ℝ≥0∞ := ⟨0, ⊤, false, true⟩
+def positiveFrontier : OrderedFrontier ℝ≥0∞ := ⟨0, ⊤, true, false⟩
+
+theorem zeroFrontier_iff (x : ℝ≥0∞) :
+    zeroFrontier.Holds x ↔ ClosedZeroBand x := by
+  rfl
+
+theorem finiteFrontier_iff (x : ℝ≥0∞) :
+    finiteFrontier.Holds x ↔ x < ⊤ := by
+  simp [finiteFrontier, OrderedFrontier.Holds]
+
+theorem positiveFrontier_iff (x : ℝ≥0∞) :
+    positiveFrontier.Holds x ↔ 0 < x := by
+  simp [positiveFrontier, OrderedFrontier.Holds]
+
+theorem nested_frontier_width {l l' x u' u : ℝ}
+    (hl : l ≤ l') (hx : l' ≤ x) (hy : x ≤ u') (hu : u' ≤ u) :
+    0 ≤ u' - l' ∧ u' - l' ≤ u - l := by
+  constructor <;> linarith
+
+end ATK.TerminalWitnesses
+#print axioms ATK.TerminalWitnesses.nested_frontier_width
