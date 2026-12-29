@@ -1,0 +1,166 @@
+{
+ "data": "2026-12-29",
+ "cadeia": "PRs #443, #445, #447, #448, #449 da outra frente (bases experiment/exact-zero-infinity-classical -> proof/beal-q4-even-exact-20261229 -> proof/hyperreal-signed-terminal-20261229 -> proof/hyperreal-exact-boundary-20261229 -> proof/exact-terminal-cardinal-thresholds-20261229; #448 sobre #445)",
+ "cabeca_compilada": "proof/hyperreal-exact-boundary-20261229 (63f1ce36b) + recompilacao de todos os dependentes",
+ "pino": {
+  "lean": "4.35.0",
+  "mathlib": "56a0058"
+ },
+ "modulos": {
+  "necessarios": 839,
+  "ok": 748,
+  "falhas": 91,
+  "erros_diretos": 31,
+  "em_cascata": 60
+ },
+ "causa": "a cadeia troca o corpo de definicoes existentes (Conditional/Beal BealConjecture, Hodge HodgeConjecture/MiddleCodimension, NavierStokes EnstrophyBlowupCriterion, YangMills ClayYM/ConstructiveYM4D, BSD BSDRank/RankOpen, Riemann WeakBound, Termos RH.produtor, LigacaoPNP EmP, ClosedMathReal Lacunas sem nsB3/mordellWeil, Indeterminacy RI de Option para ExactValue). As equivalencias com o classico compilam (beal_iff_classical, clayYM_iff_classical, bsdRank_iff_eq, ...), mas os consumidores antigos que desdobram as definicoes quebram.",
+ "pre_existentes": [
+  "ATK.Terminal.RH e ATK.Lemas.RH.CotaResidualExterna importam o Main do grh-lean, que nao esta no pino; falham tambem no main"
+ ],
+ "erros": [
+  {
+   "modulo": "ATK.Conditional.YangMillsResearchProgram",
+   "erro": "['ATK/Conditional/YangMillsResearchProgram.lean:57:14: error: Type mismatch']"
+  },
+  {
+   "modulo": "ATK.Conditional.NavierStokesResearchProgram",
+   "erro": "['ATK/Conditional/NavierStokesResearchProgram.lean:61:23: error: Type mismatch']"
+  },
+  {
+   "modulo": "ATK.NS_YM_Contraction",
+   "erro": "['ATK/NS_YM_Contraction.lean:77:8: error: Invalid `⟨...⟩` notation: The expected type']"
+  },
+  {
+   "modulo": "ATK.AtaqueNS",
+   "erro": "['ATK/AtaqueNS.lean:54:16: error: Application type mismatch: The argument']"
+  },
+  {
+   "modulo": "ATK.NSReducao",
+   "erro": "['ATK/NSReducao.lean:380:39: error: Application type mismatch: The argument', 'ATK/NSReducao.lean:381:4: error: No goals to be solved']"
+  },
+  {
+   "modulo": "ATK.F1YM",
+   "erro": "['ATK/F1YM.lean:42:14: error: Invalid `⟨...⟩` notation: The expected type', 'ATK/F1YM.lean:44:14: error: Invalid `⟨...⟩` notation: The expected type']"
+  },
+  {
+   "modulo": "ATK.ModelFidelity",
+   "erro": "['ATK/ModelFidelity.lean:18:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce', 'ATK/ModelFidelity.lean:55:27: error: Application type mismatch: The argument']"
+  },
+  {
+   "modulo": "ATK.HodgeOficial",
+   "erro": "['ATK/HodgeOficial.lean:117:3: error: Application type mismatch: The argument', 'ATK/HodgeOficial.lean:117:53: error: Function expected at']"
+  },
+  {
+   "modulo": "ATK.Intersections.Hodge_CodimensionConnection",
+   "erro": "['ATK/Intersections/Hodge_CodimensionConnection.lean:9:32: error: Function expected at', 'ATK/Intersections/Hodge_CodimensionConnection.lean:10:29: error: Function expected at']"
+  },
+  {
+   "modulo": "ATK.Intersections.BSD_RankConnection",
+   "erro": "['ATK/Intersections/BSD_RankConnection.lean:9:28: error(lean.invalidField): Invalid field `symm`: The environment does not contain `ATK.OrientedZero.QualifiedZero.symm`, so it is not possible to project the field `symm` from an expression', 'ATK/Intersections/BSD_RankConnection.lean:9:51: error(lean.invalidField): Invalid field `symm`: The environmen"
+  },
+  {
+   "modulo": "ATK.Conditional.BSDResearchProgram",
+   "erro": "['ATK/Conditional/BSDResearchProgram.lean:42:14: error: Type mismatch']"
+  },
+  {
+   "modulo": "ATK.Regimes",
+   "erro": "['ATK/Regimes.lean:185:2: error: Type mismatch', 'ATK/Regimes.lean:190:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `hBSD E` is a proof of']"
+  },
+  {
+   "modulo": "ATK.IntegracaoFCBeal",
+   "erro": "['ATK/IntegracaoFCBeal.lean:31:10: error: Function expected at', 'ATK/IntegracaoFCBeal.lean:33:12: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce']"
+  },
+  {
+   "modulo": "ATK.CoexistenciaPontes",
+   "erro": "['ATK/CoexistenciaPontes.lean:53:2: error: Type mismatch']"
+  },
+  {
+   "modulo": "ATK.MundoHipotetico",
+   "erro": "['ATK/MundoHipotetico.lean:269:2: error: Function expected at']"
+  },
+  {
+   "modulo": "ATK.BealFermat",
+   "erro": "['ATK/BealFermat.lean:40:46: error: Function expected at']"
+  },
+  {
+   "modulo": "ATK.IMathPonte",
+   "erro": "['ATK/IMathPonte.lean:56:2: error: Type mismatch', 'ATK/IMathPonte.lean:57:2: error: Type mismatch']"
+  },
+  {
+   "modulo": "ATK.BSDPortoes",
+   "erro": "['ATK/BSDPortoes.lean:46:28: error(lean.invalidField): Invalid field `symm`: The environment does not contain `ATK.OrientedZero.QualifiedZero.symm`, so it is not possible to project the field `symm` from an expression', 'ATK/BSDPortoes.lean:46:51: error(lean.invalidField): Invalid field `symm`: The environment does not contain `ATK.OrientedZero.Quali"
+  },
+  {
+   "modulo": "ATK.SD001BSDResidualThreshold",
+   "erro": "['ATK/SD001BSDResidualThreshold.lean:20:39: error: Application type mismatch: The argument', 'ATK/SD001BSDResidualThreshold.lean:22:4: error: Type mismatch']"
+  },
+  {
+   "modulo": "ATK.Terminal.RH",
+   "erro": "[\"ATK/Terminal/RH.lean:1:0: error: unknown module prefix 'Main'\"]"
+  },
+  {
+   "modulo": "ATK.SatNPSemantica",
+   "erro": "['ATK/SatNPSemantica.lean:555:51: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided', 'ATK/SatNPSemantica.lean:555:52: error: Application type mismatch: The argument']"
+  },
+  {
+   "modulo": "ATK.IntegracaoFCPNP",
+   "erro": "['ATK/IntegracaoFCPNP.lean:116:37: error: Application type mismatch: The argument', 'ATK/IntegracaoFCPNP.lean:119:57: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided']"
+  },
+  {
+   "modulo": "ATK.Lemas.RH.CotaResidualExterna",
+   "erro": "[\"ATK/Lemas/RH/CotaResidualExterna.lean:1:0: error: unknown module prefix 'Main'\"]"
+  },
+  {
+   "modulo": "ATK.PemPpoly",
+   "erro": "['ATK/PemPpoly.lean:755:33: error: Application type mismatch: The argument', 'ATK/PemPpoly.lean:768:44: error: Application type mismatch: The argument']"
+  },
+  {
+   "modulo": "ATK.RecoveredComposition",
+   "erro": "['ATK/RecoveredComposition.lean:30:4: error: `nsB3` is not a field of structure `Lacunas`', 'ATK/RecoveredComposition.lean:34:4: error: `mordellWeil` is not a field of structure `Lacunas`']"
+  },
+  {
+   "modulo": "ATK.ClosedMathRotas",
+   "erro": "['ATK/ClosedMathRotas.lean:135:17: error: Application type mismatch: The argument', 'ATK/ClosedMathRotas.lean:135:2: error: Invalid `⟨...⟩` notation: The expected type']"
+  },
+  {
+   "modulo": "ATK.TerminalReductionDelta",
+   "erro": "['ATK/TerminalReductionDelta.lean:25:4: error: `nsB3` is not a field of structure `Lacunas`', 'ATK/TerminalReductionDelta.lean:29:4: error: `mordellWeil` is not a field of structure `Lacunas`']"
+  },
+  {
+   "modulo": "ATK.ProducerExactness",
+   "erro": "['ATK/ProducerExactness.lean:10:32: error: Function expected at', 'ATK/ProducerExactness.lean:11:29: error: Function expected at']"
+  },
+  {
+   "modulo": "ATK.ObrigacoesMinimas",
+   "erro": "['ATK/ObrigacoesMinimas.lean:106:12: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce', 'ATK/ObrigacoesMinimas.lean:118:32: error(lean.invalidField): Invalid field `symm`: The environment does not contain `ATK.OrientedZero.QualifiedZero.symm`, so it is not possible to project the field `symm` f"
+  },
+  {
+   "modulo": "ATK.ConcreteProofGraph",
+   "erro": "['ATK/ConcreteProofGraph.lean:46:27: error: Application type mismatch: The argument', 'ATK/ConcreteProofGraph.lean:46:10: error: Invalid `⟨...⟩` notation: The expected type']"
+  },
+  {
+   "modulo": "ATK.HerancaRH",
+   "erro": "[\"ATK/HerancaRH.lean:1:0: error: unknown module prefix 'Main'\"]"
+  }
+ ],
+ "decisao": "nao mesclada: regra de 26/12 (merge so apos compilar atk-kernel inteiro). Reparo nao trivial (30 consumidores); proposta: manter os nomes originais com o corpo classico e dar nome novo (sufixo Q) as formas qualificadas, com as equivalencias.",
+ "separado_e_mesclado": [
+  "ATK.OrientedZero (novo, so Mathlib; replay OK, 200 constantes; 22 teoremas com axiomas padrao, 2 sem axioma)"
+ ],
+ "AxisSystem": "AxisSystem.closed_sum nao encontrado em nenhuma branch do M-Core nem do M-private; os commits de eixos (c819937, 3c77a82) em M-private research/structured-indeterminacy-delta-20261229 sao Python/JSON, sem Lean",
+ "commit_d1c7f4a": "M-private research/exact-candidate-matrices-20261229: 1 arquivo JSON (universe/out/exact_candidate_matrix_20261229.json), sem Lean, nada a compilar",
+ "exactCompression_448": {
+  "enunciado": "D_N = D_0 prod(1-a_n), D_N <= D_0/(1+A_N)",
+  "verdadeiro": "sim: prod(1-a) <= exp(-sum a) <= 1/(1+sum a) para a in [0,1]",
+  "duplicacao": "mesma informacao que GramSchur.DN_telescopia (#286) e rh_iff_log_diverge (#289): -log(1-a_n) e a_n divergem juntos",
+  "anticircular": "A_N -> infinito equivale a D_N -> 0, que equivale a RH (NecessidadeRH.rh_iff_DN): e a folha, nao premissa mais fraca"
+ },
+ "indeterminacy_extensao": "nao mesclada: troca RI de Option para ExactValue quebra ATK.IMathPonte e ATK.IPortadores (e dependentes); IMathPonte se ajusta em 2 casamentos, IPortadores usa some/none em muitos lugares. Duas rodadas sem fechar: parado.",
+ "origem": {
+  "repo": "ShantiDraconis/M-Core",
+  "branch": "proof/exact-terminal-cardinal-thresholds-20261229",
+  "commit": "07917d963",
+  "arquivo": "atk-kernel/ATK/OrientedZero.lean",
+  "autor": "outra frente (ChatGPT), colado pelo usuario"
+ }
+}
