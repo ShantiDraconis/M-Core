@@ -1,0 +1,54 @@
+{
+ "schema": "mcore.registro.v1/tipos-de-zero",
+ "data": "2026-12-29",
+ "pedido": "16:30 'Pra mim 0 sozinho e zero truncado e nao quero mais isso'; escolhas: convergência com resto, hiper-reais, conjunto de todos os tipos de zero",
+ "modulo": "atk-kernel/ATK/Oraculo/TiposZero20261229.lean (pino 4.35, replay OK, 65 constantes, axiomas padrão)",
+ "tipos": {
+  "exato": "x = 0 em ℝ (classe de Cauchy da sequência nula)",
+  "limite": "ZeroComResto x r: |x N| ≤ r N para todo N e r N → 0, resto escrito",
+  "infinitesimal": "x : ℝ* com x.Tendsto (𝓝 0) (parte padrão 0, finito)",
+  "numerico": "valor calculado fora do kernel; VERIFICATION_REQUIRED; nunca fecha"
+ },
+ "relacoes_provadas": {
+  "com_resto_implica_limite": "comResto_tendsto",
+  "limite_iff_existe_resto": "tendsto_iff_comResto",
+  "limite_implica_infinitesimal": "infinitesimal_de_limite",
+  "real_padrao_infinitesimal_iff_exato": "infinitesimal_padrao_iff",
+  "falha_limite_nao_da_exato": "limite_nao_exato (1/(N+1))",
+  "falha_infinitesimal_nao_da_limite": "infinitesimal_nao_limite (o hiperfiltro é mais fino que atTop)"
+ },
+ "por_folha": {
+  "rh": {
+   "exato": "rh_tres_tipos.1: ∀ N, ind PRH N = 0 (PRH N: zero fora da reta com |Im| ≤ N)",
+   "com_resto": "rh_tres_tipos.2 e rh_iff_DN_comResto: ∃ r, ZeroComResto D_N r",
+   "infinitesimal": "rh_tres_tipos.3 e rh_iff_DN_infinitesimal: D_N infinitesimal em ℝ* (usa D_N decrescente)",
+   "todas_equivalentes_a_folha": true
+  },
+  "beal": {
+   "exato": "beal_tres_tipos.1 (PBeal N: solução residual coprima com parâmetros ≤ N)",
+   "com_resto": "beal_tres_tipos.2",
+   "infinitesimal": "beal_tres_tipos.3",
+   "todas_equivalentes_a_folha": true
+  },
+  "bsdB6_bsdO6": {
+   "tipo": "exato por curva: R_BSD₁ E = 0 em ℤ",
+   "nota": "sem sequência natural: a folha é ∀ curva, e o tipo das curvas não tem enumeração no kernel; base: cada curva"
+  },
+  "bsdO7": {
+   "tipo": "exato por curva (igualdade da fórmula refinada)",
+   "nota": "idem"
+  },
+  "nsO3": {
+   "tipo": "não é zero: a folha é finitude, R_NS < ∞",
+   "nota": "limitada_iff_R_NS"
+  },
+  "pnp": {
+   "tipo": "não é zero: a folha é SAT ∉ P"
+  },
+  "hodgeB5_hodgeO5_ymB7_ymO8": {
+   "tipo": "não são zeros nos modelos abstratos; em YM, lacuna Δ > 0 pelo spectrum (ModelosConcretos)"
+  }
+ },
+ "regra_de_relatorio": "todo 0 com tipo e base: ex. '0 exato de 11 folhas fechadas', 'delta exato 0 de 625 pendências'",
+ "estado": "0 exato de 11 folhas fechadas; delta exato 0 de 625 pendências do registro mestre"
+}
