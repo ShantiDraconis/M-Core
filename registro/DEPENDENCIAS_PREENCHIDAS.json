@@ -109,9 +109,22 @@
      "classe": "TESTEMUNHA_DE_MODELO",
      "leitura": "existe um modelo onde vale; não é o modelo designado",
      "descarrega": false
+    },
+    {
+     "modulo": "ATK.RotasOraculo",
+     "arquivo": "atk-kernel/ATK/RotasOraculo.lean",
+     "teorema": "rota_B6",
+     "linha": 64,
+     "hipoteses": "(h : ATK.LigacaoBSD.ClayBSD)",
+     "conclusao": "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto",
+     "kernel": "SEM_REGISTRO_KERNEL",
+     "primeiro_commit": "78b9982f 2026-12-29",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
     }
    ],
-   "preenchimento": "SO_TESTEMUNHA_OU_VACUO",
+   "preenchimento": "PRODUTORES_CONDICIONAIS",
    "motor_goals": {
     "folha_minima_lean": [
      "∀ (M : ATK.Conditional.BSD.BSDModel) (E : M.Curve), M.analyticRank E ≤ 1 → M.rank E = M.analyticRank E"
@@ -122,11 +135,28 @@
    },
    "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel",
    "rota_incondicional": {
-    "situacao": "SEM_ROTA",
-    "melhor_produtor": "nenhum",
-    "falta": "não existe no núcleo teorema que conclua o tipo; falta o próprio enunciado mínimo como prova",
-    "hipoteses_a_descarregar": [],
-    "equivalencias": []
+    "situacao": "HIPOTESE_EQUIVALENTE_AO_PROBLEMA",
+    "melhor_produtor": "atk-kernel/ATK/RotasOraculo.lean:64 rota_B6",
+    "kernel_do_produtor": "SEM_REGISTRO_KERNEL",
+    "falta": "a hipótese é equivalente à própria obrigação no núcleo: descarregá-la é provar o problema",
+    "hipoteses_a_descarregar": [
+     {
+      "hipotese": "ATK.LigacaoBSD.ClayBSD",
+      "situacao": "EQUIVALENTE_A_OBRIGACAO",
+      "obrigacao": "nenhuma",
+      "equivalencias": [
+       "atk-kernel/ATK/BSDRankUnconditionalBridge.lean:38 clay_rank_iff_w06_w07",
+       "atk-kernel/ATK/Intersections/BSDCertifiedEdges.lean:17 rank_iff_with_continuation",
+       "atk-kernel/ATK/UMRFBSDAttack.lean:7 classical_rank_iff_directions"
+      ],
+      "provas_sem_hipotese": []
+     }
+    ],
+    "equivalencias": [
+     "atk-kernel/ATK/BSDRankUnconditionalBridge.lean:38 clay_rank_iff_w06_w07",
+     "atk-kernel/ATK/Intersections/BSDCertifiedEdges.lean:17 rank_iff_with_continuation",
+     "atk-kernel/ATK/UMRFBSDAttack.lean:7 classical_rank_iff_directions"
+    ]
    }
   },
   {
@@ -171,8 +201,22 @@
    "id": "B8",
    "estado": "PROOF_REQUIRED",
    "tipo_lean": "ATK.BealDarmonMerel.DarmonMerel",
-   "produtores": [],
-   "preenchimento": "SEM_PECA",
+   "produtores": [
+    {
+     "modulo": "ATK.RotasOraculo",
+     "arquivo": "atk-kernel/ATK/RotasOraculo.lean",
+     "teorema": "rota_B8",
+     "linha": 69,
+     "hipoteses": "(h : (ATK.DarmonMerelReducao.DMSq 9 ∧ ∀ p : ℕ, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMSq p) ∧ (ATK.DarmonMerelReducao.DMCube 4 ∧ ∀ p : ℕ, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMCube p))",
+     "conclusao": "ATK.BealDarmonMerel.DarmonMerel",
+     "kernel": "SEM_REGISTRO_KERNEL",
+     "primeiro_commit": "78b9982f 2026-12-29",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    }
+   ],
+   "preenchimento": "PRODUTORES_CONDICIONAIS",
    "motor_goals": {
     "folha_minima_lean": [
      "∀ (n A B C : ℕ), 4 ≤ n → 0 < A → 0 < B → A.Coprime B → A ^ n + B ^ n ≠ C ^ 2",
@@ -184,11 +228,30 @@
    },
    "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel",
    "rota_incondicional": {
-    "situacao": "SEM_ROTA",
-    "melhor_produtor": "nenhum",
-    "falta": "não existe no núcleo teorema que conclua o tipo; falta o próprio enunciado mínimo como prova",
-    "hipoteses_a_descarregar": [],
-    "equivalencias": []
+    "situacao": "HIPOTESE_EQUIVALENTE_AO_PROBLEMA",
+    "melhor_produtor": "atk-kernel/ATK/RotasOraculo.lean:69 rota_B8",
+    "kernel_do_produtor": "SEM_REGISTRO_KERNEL",
+    "falta": "a hipótese é equivalente à própria obrigação no núcleo: descarregá-la é provar o problema",
+    "hipoteses_a_descarregar": [
+     {
+      "hipotese": "(ATK.DarmonMerelReducao.DMSq 9 ∧ ∀ p : ℕ, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMSq p) ∧ (ATK.DarmonMerelReducao.DMCube 4 ∧ ∀ p : ℕ, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMCube p)",
+      "situacao": "EQUIVALENTE_A_OBRIGACAO",
+      "obrigacao": "nenhuma",
+      "equivalencias": [
+       "atk-kernel/ATK/DarmonMerelReducao.lean:137 darmonMerelSq_iff",
+       "atk-kernel/ATK/DarmonMerelReducao.lean:151 darmonMerelCube_iff",
+       "atk-kernel/ATK/DarmonMerelReducao.lean:164 darmonMerel_iff",
+       "atk-kernel/ATK/DarmonMerelSeis.lean:194 darmonMerel_iff_reduzido"
+      ],
+      "provas_sem_hipotese": []
+     }
+    ],
+    "equivalencias": [
+     "atk-kernel/ATK/DarmonMerelReducao.lean:137 darmonMerelSq_iff",
+     "atk-kernel/ATK/DarmonMerelReducao.lean:151 darmonMerelCube_iff",
+     "atk-kernel/ATK/DarmonMerelReducao.lean:164 darmonMerel_iff",
+     "atk-kernel/ATK/DarmonMerelSeis.lean:194 darmonMerel_iff_reduzido"
+    ]
    }
   },
   {
@@ -231,6 +294,19 @@
      "conclusao": "UniformLogBound",
      "kernel": "COMPILADO",
      "primeiro_commit": "e8950acd 2026-12-16",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.RotasOraculo",
+     "arquivo": "atk-kernel/ATK/RotasOraculo.lean",
+     "teorema": "rota_O1",
+     "linha": 26,
+     "hipoteses": "(h : Nonempty ATK.QuantitativeClosure.Parameter)",
+     "conclusao": "ATK.Conditional.Riemann.UniformLogBound",
+     "kernel": "SEM_REGISTRO_KERNEL",
+     "primeiro_commit": "78b9982f 2026-12-29",
      "classe": "CONDICIONAL",
      "leitura": "as hipóteses são o parâmetro que falta",
      "descarrega": false
@@ -475,6 +551,19 @@
      "classe": "IMPLICACAO",
      "leitura": "a conclusão é uma implicação; o antecedente é o parâmetro que falta",
      "descarrega": false
+    },
+    {
+     "modulo": "ATK.RotasOraculo",
+     "arquivo": "atk-kernel/ATK/RotasOraculo.lean",
+     "teorema": "rota_O1m",
+     "linha": 31,
+     "hipoteses": "(h : Nonempty ATK.QuantitativeClosure.Parameter)",
+     "conclusao": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+     "kernel": "SEM_REGISTRO_KERNEL",
+     "primeiro_commit": "78b9982f 2026-12-29",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
     }
    ],
    "preenchimento": "PRODUTORES_CONDICIONAIS",
@@ -528,6 +617,19 @@
      "conclusao": "ATK.BealFermatDescent.ExclusaoResidualDescida",
      "kernel": "COMPILADO",
      "primeiro_commit": "90e32109 2026-12-21",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    },
+    {
+     "modulo": "ATK.RotasOraculo",
+     "arquivo": "atk-kernel/ATK/RotasOraculo.lean",
+     "teorema": "rota_O2",
+     "linha": 36,
+     "hipoteses": "(h : ∀ B, ATK.UnifiedObligations.bealCaixa B)",
+     "conclusao": "ATK.BealFermatDescent.ExclusaoResidualDescida",
+     "kernel": "SEM_REGISTRO_KERNEL",
+     "primeiro_commit": "78b9982f 2026-12-29",
      "classe": "CONDICIONAL",
      "leitura": "as hipóteses são o parâmetro que falta",
      "descarrega": false
@@ -649,8 +751,22 @@
    "id": "O4",
    "estado": "OPEN_MATH",
    "tipo_lean": "ATK.Conditional.PvsNP.SATNotInP",
-   "produtores": [],
-   "preenchimento": "SEM_PECA",
+   "produtores": [
+    {
+     "modulo": "ATK.RotasOraculo",
+     "arquivo": "atk-kernel/ATK/RotasOraculo.lean",
+     "teorema": "rota_O4",
+     "linha": 41,
+     "hipoteses": "(h : ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP)",
+     "conclusao": "ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+     "kernel": "SEM_REGISTRO_KERNEL",
+     "primeiro_commit": "78b9982f 2026-12-29",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    }
+   ],
+   "preenchimento": "PRODUTORES_CONDICIONAIS",
    "motor_goals": {
     "folha_minima_lean": [
      "∀ (M : ATK.Conditional.PvsNP.ComplexityModel) (SAT : M.Lang), SAT ∉ M.P"
@@ -661,11 +777,28 @@
    },
    "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel",
    "rota_incondicional": {
-    "situacao": "SEM_ROTA",
-    "melhor_produtor": "nenhum",
-    "falta": "não existe no núcleo teorema que conclua o tipo; falta o próprio enunciado mínimo como prova",
-    "hipoteses_a_descarregar": [],
-    "equivalencias": []
+    "situacao": "HIPOTESE_EQUIVALENTE_AO_PROBLEMA",
+    "melhor_produtor": "atk-kernel/ATK/RotasOraculo.lean:41 rota_O4",
+    "kernel_do_produtor": "SEM_REGISTRO_KERNEL",
+    "falta": "a hipótese é equivalente à própria obrigação no núcleo: descarregá-la é provar o problema",
+    "hipoteses_a_descarregar": [
+     {
+      "hipotese": "ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP",
+      "situacao": "EQUIVALENTE_A_OBRIGACAO",
+      "obrigacao": "nenhuma",
+      "equivalencias": [
+       "atk-kernel/ATK/Conditional/PvsNP.lean:62 pneNP_iff_sat_not_in_P",
+       "atk-kernel/ATK/ObrigacoesMinimas.lean:96 pnp_obrigacao_iff",
+       "atk-kernel/ATK/ProducerExactness.lean:38 pnp_separate_exact"
+      ],
+      "provas_sem_hipotese": []
+     }
+    ],
+    "equivalencias": [
+     "atk-kernel/ATK/Conditional/PvsNP.lean:62 pneNP_iff_sat_not_in_P",
+     "atk-kernel/ATK/ObrigacoesMinimas.lean:96 pnp_obrigacao_iff",
+     "atk-kernel/ATK/ProducerExactness.lean:38 pnp_separate_exact"
+    ]
    }
   },
   {
@@ -734,6 +867,19 @@
      "classe": "TESTEMUNHA_DE_MODELO",
      "leitura": "existe um modelo onde vale; não é o modelo designado",
      "descarrega": false
+    },
+    {
+     "modulo": "ATK.RotasOraculo",
+     "arquivo": "atk-kernel/ATK/RotasOraculo.lean",
+     "teorema": "rota_O6",
+     "linha": 46,
+     "hipoteses": "(hU : ATK.SD001BSDResidualThreshold.UpperRank ATK.BSDRefinada.modeloCompleto) (hL : ATK.SD001BSDResidualThreshold.LowerRank ATK.BSDRefinada.modeloCompleto)",
+     "conclusao": "ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto",
+     "kernel": "SEM_REGISTRO_KERNEL",
+     "primeiro_commit": "78b9982f 2026-12-29",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
     }
    ],
    "preenchimento": "PRODUTORES_CONDICIONAIS",
@@ -767,8 +913,22 @@
    "id": "O7",
    "estado": "OPEN_MATH",
    "tipo_lean": "ATK.Conditional.BSD.RefinedOpen",
-   "produtores": [],
-   "preenchimento": "SEM_PECA",
+   "produtores": [
+    {
+     "modulo": "ATK.RotasOraculo",
+     "arquivo": "atk-kernel/ATK/RotasOraculo.lean",
+     "teorema": "rota_O7",
+     "linha": 52,
+     "hipoteses": "(h : ∀ E : WeierstrassCurve ℚ, E.IsElliptic → ATK.BSDRefinada.FormulaRefinada E)",
+     "conclusao": "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto",
+     "kernel": "SEM_REGISTRO_KERNEL",
+     "primeiro_commit": "78b9982f 2026-12-29",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
+    }
+   ],
+   "preenchimento": "PRODUTORES_CONDICIONAIS",
    "motor_goals": {
     "folha_minima_lean": [
      "∀ (M : ATK.Conditional.BSD.BSDModel) (E : M.Curve), M.4 E"
@@ -779,10 +939,19 @@
    },
    "estado_mantido_porque": "nenhum produtor sem hipóteses sobre o modelo designado com módulo aceito pelo kernel",
    "rota_incondicional": {
-    "situacao": "SEM_ROTA",
-    "melhor_produtor": "nenhum",
-    "falta": "não existe no núcleo teorema que conclua o tipo; falta o próprio enunciado mínimo como prova",
-    "hipoteses_a_descarregar": [],
+    "situacao": "HIPOTESE_ABERTA",
+    "melhor_produtor": "atk-kernel/ATK/RotasOraculo.lean:52 rota_O7",
+    "kernel_do_produtor": "SEM_REGISTRO_KERNEL",
+    "falta": "provar a hipótese do produtor (ou refutá-la) com prova interna aceita pelo kernel",
+    "hipoteses_a_descarregar": [
+     {
+      "hipotese": "∀ E : WeierstrassCurve ℚ, E.IsElliptic → ATK.BSDRefinada.FormulaRefinada E",
+      "situacao": "HIPOTESE_ABERTA",
+      "obrigacao": "nenhuma",
+      "equivalencias": [],
+      "provas_sem_hipotese": []
+     }
+    ],
     "equivalencias": []
    }
   },
@@ -1032,6 +1201,19 @@
      "classe": "CONDICIONAL",
      "leitura": "as hipóteses são o parâmetro que falta",
      "descarrega": false
+    },
+    {
+     "modulo": "ATK.RotasOraculo",
+     "arquivo": "atk-kernel/ATK/RotasOraculo.lean",
+     "teorema": "rota_Mod",
+     "linha": 58,
+     "hipoteses": "(h : ∀ E : WeierstrassCurve ℚ, E.IsElliptic → ATK.BSDRefinada.FormulaRefinada E)",
+     "conclusao": "ATK.LigacaoBSD.Modularidade",
+     "kernel": "SEM_REGISTRO_KERNEL",
+     "primeiro_commit": "78b9982f 2026-12-29",
+     "classe": "CONDICIONAL",
+     "leitura": "as hipóteses são o parâmetro que falta",
+     "descarrega": false
     }
    ],
    "preenchimento": "PRODUTORES_CONDICIONAIS",
@@ -1108,14 +1290,14 @@
  ],
  "resumo": {
   "pendentes": 19,
-  "com_produtor_condicional": 8,
-  "so_testemunha_ou_vacuo": 2,
-  "sem_peca": 9,
+  "com_produtor_condicional": 12,
+  "so_testemunha_ou_vacuo": 1,
+  "sem_peca": 6,
   "descarregadas": 0,
   "rotas": {
-   "HIPOTESE_ABERTA": 6,
-   "SEM_ROTA": 11,
-   "HIPOTESE_EQUIVALENTE_AO_PROBLEMA": 1,
+   "HIPOTESE_ABERTA": 7,
+   "SEM_ROTA": 7,
+   "HIPOTESE_EQUIVALENTE_AO_PROBLEMA": 4,
    "DEPENDE_DE_OUTRA_OBRIGACAO": 1
   }
  }
