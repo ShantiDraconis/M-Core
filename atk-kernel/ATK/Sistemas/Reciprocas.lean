@@ -1,4 +1,5 @@
 import ATK.Sistemas.Leis
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # Recíprocas das leis compartilhadas (compressão e expoente)
@@ -157,9 +158,88 @@ theorem expoente_polinomial : ExpoentePolinomial := by
       linarith
     exact lt_of_le_of_lt hle (EReal.coe_lt_top B)
 
+/-! ## Lei `a_N ≥ c/(N log N)` ⇒ `D_N → 0`
+
+Telescópio: `log log (n+1) − log log n ≤ 1/(n log n)` para `n ≥ 2`; logo
+`Σ_{N₀ ≤ n < N} c/(n log n) ≥ c (log log N − log log N₀) → ∞`. Ordem exata: a soma parcial cresce
+pelo menos como `c · log log N`. -/
+
+theorem loglog_passo {n : ℕ} (hn : 2 ≤ n) :
+    Real.log (Real.log ((n : ℝ) + 1)) - Real.log (Real.log n) ≤ 1 / ((n : ℝ) * Real.log n) := by
+  have hn0 : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+  have hy : 0 < Real.log (n : ℝ) := log_nat_pos hn
+  have hxy : Real.log (n : ℝ) < Real.log ((n : ℝ) + 1) := Real.log_lt_log hn0 (by linarith)
+  have hx : 0 < Real.log ((n : ℝ) + 1) := hy.trans hxy
+  have h1 : Real.log (Real.log ((n : ℝ) + 1)) - Real.log (Real.log n)
+      ≤ Real.log ((n : ℝ) + 1) / Real.log n - 1 := by
+    rw [← Real.log_div hx.ne' hy.ne']
+    exact Real.log_le_sub_one_of_pos (div_pos hx hy)
+  have h2 : Real.log ((n : ℝ) + 1) - Real.log n ≤ 1 / n := by
+    rw [← Real.log_div (x := (n : ℝ) + 1) (y := (n : ℝ)) (by positivity) hn0.ne']
+    have := Real.log_le_sub_one_of_pos (show 0 < ((n : ℝ) + 1) / n by positivity)
+    have he : ((n : ℝ) + 1) / n - 1 = 1 / n := by
+      rw [add_div, div_self hn0.ne']; ring
+    linarith
+  have h3 : Real.log ((n : ℝ) + 1) / Real.log n - 1 = (Real.log ((n : ℝ) + 1) - Real.log n) / Real.log n := by
+    rw [sub_div, div_self hy.ne']
+  rw [h3] at h1
+  calc _ ≤ (Real.log ((n : ℝ) + 1) - Real.log n) / Real.log n := h1
+    _ ≤ (1 / n) / Real.log n := div_le_div_of_nonneg_right h2 hy.le
+    _ = 1 / ((n : ℝ) * Real.log n) := by rw [div_div]
+
+theorem soma_NlogN_diverge {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) {c : ℝ} (hc : 0 < c) {N₀ : ℕ}
+    (hN₀ : 2 ≤ N₀) (hlow : ∀ n, N₀ ≤ n → c / ((n : ℝ) * Real.log n) ≤ a n) :
+    Tendsto (fun N => ∑ n ∈ range N, a n) atTop atTop := by
+  have hcota : ∀ m, c * (Real.log (Real.log ((N₀ + m : ℕ) : ℝ)) - Real.log (Real.log (N₀ : ℝ)))
+      ≤ ∑ n ∈ range (N₀ + m), a n := by
+    intro m
+    induction m with
+    | zero =>
+      simp only [Nat.add_zero, sub_self, mul_zero]
+      exact sum_nonneg fun n _ => ha n
+    | succ m ih =>
+      have hk : 2 ≤ N₀ + m := by omega
+      have hp := loglog_passo hk
+      have hl := hlow (N₀ + m) (by omega)
+      rw [show N₀ + (m + 1) = N₀ + m + 1 by omega, sum_range_succ]
+      have hcast : ((N₀ + m + 1 : ℕ) : ℝ) = ((N₀ + m : ℕ) : ℝ) + 1 := by push_cast; ring
+      rw [hcast]
+      have hmul : c * (Real.log (Real.log (((N₀ + m : ℕ) : ℝ) + 1)) - Real.log (Real.log ((N₀ + m : ℕ) : ℝ)))
+          ≤ c / (((N₀ + m : ℕ) : ℝ) * Real.log ((N₀ + m : ℕ) : ℝ)) := by
+        calc _ ≤ c * (1 / (((N₀ + m : ℕ) : ℝ) * Real.log ((N₀ + m : ℕ) : ℝ))) :=
+              mul_le_mul_of_nonneg_left hp hc.le
+          _ = _ := by rw [mul_one_div]
+      simp only [mul_sub] at ih hmul ⊢
+      linarith
+  have hll : Tendsto (fun m : ℕ => Real.log (Real.log ((N₀ + m : ℕ) : ℝ))) atTop atTop := by
+    have h1 : Tendsto (fun m : ℕ => ((N₀ + m : ℕ) : ℝ)) atTop atTop :=
+      tendsto_natCast_atTop_atTop.comp (tendsto_atTop_atTop.mpr fun b => ⟨b, fun x hx => le_add_left hx⟩)
+    exact Real.tendsto_log_atTop.comp (Real.tendsto_log_atTop.comp h1)
+  have hlin : Tendsto (fun m : ℕ => c * (Real.log (Real.log ((N₀ + m : ℕ) : ℝ)) - Real.log (Real.log (N₀ : ℝ))))
+      atTop atTop :=
+    Tendsto.const_mul_atTop hc (by
+      simpa only [sub_eq_add_neg] using hll.atTop_add (tendsto_const_nhds (x := -Real.log (Real.log (N₀ : ℝ)))))
+  have hS : Tendsto (fun m : ℕ => ∑ n ∈ range (N₀ + m), a n) atTop atTop :=
+    tendsto_atTop_mono hcota hlin
+  have hmono : Monotone (fun N => ∑ n ∈ range N, a n) := monotone_nat_of_le_succ fun n => by
+    simp only [sum_range_succ]; linarith [ha n]
+  refine tendsto_atTop_atTop.mpr fun b => ?_
+  obtain ⟨m, hm⟩ := tendsto_atTop_atTop.mp hS b
+  exact ⟨N₀ + m, fun N hN => (hm m le_rfl).trans (hmono hN)⟩
+
+/-- **Lei de compressão logarítmica**: se `a_N ∈ [0,1]` e `a_N ≥ c/(N log N)` a partir de `N₀ ≥ 2`
+(com `c > 0`), então `D_N → 0`. Para a família de Báez-Duarte, a hipótese concreta
+`a_N ≥ c/(N log N)` continua `PROOF_REQUIRED`. -/
+theorem lei_NlogN {D a : ℕ → ℝ} (h : ∀ n, D (n + 1) = (1 - a n) * D n) (hD0 : 0 ≤ D 0)
+    (ha : ∀ n, 0 ≤ a n ∧ a n ≤ 1) {c : ℝ} (hc : 0 < c) {N₀ : ℕ} (hN₀ : 2 ≤ N₀)
+    (hlow : ∀ n, N₀ ≤ n → c / ((n : ℝ) * Real.log n) ≤ a n) :
+    Tendsto D atTop (𝓝 0) :=
+  compressao_anula h hD0 ha (soma_NlogN_diverge (fun n => (ha n).1) hc hN₀ hlow)
+
 end ATK.Sistemas.Leis
 
 #print axioms ATK.Sistemas.Leis.exp_neg_two_mul_le
 #print axioms ATK.Sistemas.Leis.compressao_reciproca
 #print axioms ATK.Sistemas.Leis.compressao_iff
 #print axioms ATK.Sistemas.Leis.expoente_polinomial
+#print axioms ATK.Sistemas.Leis.lei_NlogN
