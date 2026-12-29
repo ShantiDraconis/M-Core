@@ -301,7 +301,11 @@ theorem rankResidual_positive (M : BSDModel.{u}) (E : M.Curve) :
 theorem rankResidual_closed (M : BSDModel.{u}) (E : M.Curve) :
     (0 ≤ rankResidual M E ∧ rankResidual M E < 1) ↔
       M.analyticRank E = M.rank E := by
-  simp [rankResidual, rankDistance_lt_one_iff]
+  constructor
+  · intro h
+    exact (rankDistance_lt_one_iff _ _).mp h.2
+  · intro h
+    exact ⟨Nat.zero_le _, (rankDistance_lt_one_iff _ _).mpr h⟩
 
 theorem obstrucaoBSD_classical (M : BSDModel.{u}) :
     ObstrucaoBSD M ↔ ∃ E, M.analyticRank E ≠ M.rank E ∨ ¬ M.RefinedFormula E :=
