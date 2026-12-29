@@ -1,0 +1,188 @@
+{
+ "schema": "mcore.registro.v1/oraculo-rodada3",
+ "data": "2026-12-29",
+ "pedido": "'Preencher esses termos com toda a cadeia logica dels' (09:47), em resposta às opções 1 e 2 (táticas mais fortes, peças menores), sem custo",
+ "modulo": "atk-kernel/ATK/Oraculo/Pecas20261229.lean",
+ "compilacao": "Lean 4.34.1 local; axiomas em registro/oraculo/axiomas_pecas_434.log (só propext, Classical.choice, Quot.sound); sem sorry, native_decide, implemented_by ou unsafe",
+ "termos_aceitos": {
+  "rh": {
+   "peca": "ZAte σ₀ T: nenhum zero com Re s ≥ σ₀ e |Im s| ≤ T",
+   "termo": "zAte_regiao: ∀ T ≥ 0, ZAte (1 − 1/(256·A T)) T, com A t = (9+4|t|)^4·(3+3|t|)",
+   "cadeia": [
+    "riemannZeta_ne_zero_of_one_le_re (Mathlib)",
+    "ATK.ZetaRegiao.faixa_estreitada",
+    "A_mono",
+    "zAte_regiao",
+    "ResiduoRHAltura T := ∀ σ₀, 1/2 < σ₀ < 1 − 1/(256·A T) → ZAte σ₀ T",
+    "rh_iff_residuo_altura: RiemannHypothesis ↔ ∀ T ≥ 0, ResiduoRHAltura T"
+   ],
+   "tamanho": {
+    "T=14": "σ₀ = 1 − 4.863e-12",
+    "T=1000": "σ₀ = 1 − 5.036e-21"
+   },
+   "leitura": "a peça provada cobre só uma faixa de largura ~10⁻¹¹ abaixo de Re s = 1 na altura do primeiro zero; o resíduo continua equivalente a RH"
+  },
+  "beal": {
+   "peca": "PecaBealAte N x y z: sem solução coprima com a, b ≤ N (c livre)",
+   "termo": "chkT_correto + decide +kernel: PecaBealAte 20 x y z para os 25 triplos residuais com 3 ≤ x ≤ y ≤ 6 (e os simétricos por pecaBealAte_simetrica)",
+   "triplos": [
+    [
+     3,
+     3,
+     4
+    ],
+    [
+     3,
+     3,
+     5
+    ],
+    [
+     3,
+     4,
+     3
+    ],
+    [
+     3,
+     4,
+     4
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     3,
+     4,
+     6
+    ],
+    [
+     3,
+     5,
+     3
+    ],
+    [
+     3,
+     5,
+     4
+    ],
+    [
+     3,
+     5,
+     5
+    ],
+    [
+     3,
+     5,
+     6
+    ],
+    [
+     3,
+     6,
+     4
+    ],
+    [
+     3,
+     6,
+     5
+    ],
+    [
+     4,
+     4,
+     5
+    ],
+    [
+     4,
+     5,
+     3
+    ],
+    [
+     4,
+     5,
+     4
+    ],
+    [
+     4,
+     5,
+     5
+    ],
+    [
+     4,
+     5,
+     6
+    ],
+    [
+     4,
+     6,
+     3
+    ],
+    [
+     4,
+     6,
+     5
+    ],
+    [
+     4,
+     6,
+     6
+    ],
+    [
+     5,
+     6,
+     3
+    ],
+    [
+     5,
+     6,
+     4
+    ],
+    [
+     5,
+     6,
+     5
+    ],
+    [
+     5,
+     6,
+     6
+    ],
+    [
+     6,
+     6,
+     5
+    ]
+   ],
+   "cadeia": [
+    "residual_x_y_z (decide: o triplo é ResidualFinal)",
+    "chkT_correto (c ≤ M porque N^x + N^y < (M+1)^z)",
+    "beal_ate20_x_y_z",
+    "pecaBeal_iff: PecaBeal x y z ↔ ∀ N, PecaBealAte N x y z",
+    "beal_iff_pecasAte: ResiduoBeal ↔ ∀ triplo residual, ∀ N, PecaBealAte N",
+    "Coexistencia.beal_iff_residuo: ExclusaoResidualFinal ↔ ResiduoBeal"
+   ],
+   "leitura": "casos finitos certificados; a peça de cada triplo exige todo N, então o resíduo continua equivalente a Beal"
+  }
+ },
+ "rodadas_taticas": {
+  "taticas": "positivity | linarith | nlinarith | gcongr | field_simp | norm_num | simp | omega | aesop, 100 000 heartbeats",
+  "polyrith": "não usado: chama o Sage por rede, fora do ambiente local",
+  "rodada1": "intros e táticas nas 11 peças: 0 fechadas",
+  "rodada2": "desdobrar a definição, intros, constructor e táticas: 0 fechadas",
+  "goal_exato_onde_para": {
+   "rh": "s : ℂ, 1 − 1/(128·A 14) ≤ s.re, |s.im| ≤ 14 ⊢ riemannZeta s ≠ 0 (fora da região provada)",
+   "beal": "a, b ≤ 21 coprimos ⊢ a^3 + b^3 ≠ c^4 (fecha por reflexão como as caixas de N = 20, não por tática)",
+   "nsO3": "u₀ admissível, T > 0, suave em [0,T) ⊢ ∃ B, ∀ t ∈ [0,T), enstrofia u₀ t ≤ B",
+   "bsdB6": "E, posto analítico ≤ 1 ⊢ rank E = posto analítico E",
+   "bsdO6": "E, posto analítico ≥ 2 ⊢ rank E = posto analítico E",
+   "bsdO7": "E ⊢ Ш(E) finito com a cardinalidade da fórmula e coefLider L(E) = Ω·Reg·∏c_p·|Ш|/|E_tors|²",
+   "hodgeB5": "modelo H abstrato: o goal fica PecaB5 H X p, sem estrutura para as táticas",
+   "hodgeO5": "modelo H abstrato: PecaO5 H X p",
+   "ymB7": "modelo Y abstrato: PecaB7 Y G",
+   "ymO8": "modelo Y abstrato: PecaO8 Y G",
+   "pnp": "a própria folha (decomposição por χ rejeitada na rodada anterior)"
+  },
+  "parada": "duas rodadas de táticas sem fechar peça: parou"
+ },
+ "delta_registro": 0,
+ "estado": "nenhuma folha fechada; FINAL_ROOT_CLASSICAL 0/7"
+}

@@ -447,3 +447,4 @@ import ATK.DuaisRaizes
 import ATK.VonKoch.CotaImplicaRH
 import ATK.Oraculo.Folhas20261229
 import ATK.Oraculo.Coexistencia20261229
+import ATK.Oraculo.Pecas20261229
