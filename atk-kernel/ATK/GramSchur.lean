@@ -2,6 +2,7 @@ import ATK.GramBaezDuarte
 import ATK.NecessidadeRH
 import ATK.RelacionalDN
 import ATK.BaezDuarteBridge
+import ATK.RiemannConcrete
 
 /-!
 # Passo de Schur na distância de Báez-Duarte
@@ -292,3 +293,38 @@ end ATK.GramSchur
 #print axioms ATK.GramSchur.rh_de_minorante_blocos
 #print axioms ATK.GramSchur.log_telescopia
 #print axioms ATK.GramSchur.rh_iff_log_diverge
+
+namespace ATK.GramSchur
+open ATK.Conditional.Riemann (DN)
+
+theorem exactCompression_eq_schur (n : ℕ) :
+    ATK.RiemannConcrete.exactCompression n = uN n ^ 2 / (sN n * DN n) := by
+  rw [ATK.RiemannConcrete.exactCompression, if_neg (ATK.RelacionalDN.DN_pos n).ne']
+  exact perda_relativa n
+
+theorem schur_normalized_bounds (n : ℕ) :
+    0 ≤ uN n ^ 2 / (sN n * DN n) ∧
+    uN n ^ 2 / (sN n * DN n) ≤ 1 := by
+  rw [← exactCompression_eq_schur]
+  exact ATK.RiemannConcrete.exactCompression_bounds n
+
+theorem schur_budget (N : ℕ) :
+    DN N ≤ DN 0 / (1 + ∑ n ∈ Finset.range N, uN n ^ 2 / (sN n * DN n)) := by
+  simp_rw [← exactCompression_eq_schur]
+  exact ATK.RiemannConcrete.exactCompression_budget N
+
+theorem rh_of_schur_unbounded
+    (h : ∀ B : ℝ, ∃ N : ℕ,
+      B < ∑ n ∈ Finset.range N, uN n ^ 2 / (sN n * DN n)) :
+    RiemannHypothesis := by
+  apply ATK.BaezDuarteBridge.riemann_of_iInf_zero
+  apply ATK.RiemannConcrete.compression_to_terminal_residual
+  intro B
+  obtain ⟨N, hN⟩ := h B
+  exact ⟨N, by simpa only [← exactCompression_eq_schur] using hN⟩
+
+#print axioms exactCompression_eq_schur
+#print axioms schur_normalized_bounds
+#print axioms schur_budget
+#print axioms rh_of_schur_unbounded
+end ATK.GramSchur
