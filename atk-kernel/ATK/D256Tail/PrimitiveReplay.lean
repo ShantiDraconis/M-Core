@@ -9,7 +9,7 @@ def isum (f : ℕ → IV) : ℕ → IV
   | n+1 => add (isum f n) (f n)
 
 theorem mem_isum {S : ℤ} (f : ℕ → IV) (g : ℕ → ℝ) (n : ℕ)
-    (h : ∀ i<n, mem S (g i) (f i)) :
+    (h : ∀ i < n, mem S (g i) (f i)) :
     mem S (∑ i ∈ Finset.range n, g i) (isum f n) := by
   induction n with
   | zero => simp [isum,mem]
@@ -23,12 +23,12 @@ def horner (f : ℕ → IV) (a b : ℤ) : ℕ → ℕ → IV
   | m+1, j => add (f j) (scale (horner f a b m (j+1)) a b)
 
 theorem mem_horner {S a b : ℤ} (hb : 0<b) (f : ℕ → IV) (g : ℕ → ℝ)
-    (m j : ℕ) (h : ∀ i<m, mem S (g (j+i)) (f (j+i))) :
+    (m j : ℕ) (h : ∀ i < m, mem S (g (j+i)) (f (j+i))) :
     mem S (∑ i ∈ Finset.range m, g (j+i)*((a:ℝ)/b)^i) (horner f a b m j) := by
   induction m generalizing j with
   | zero => simp [horner,mem]
   | succ m ih =>
-    have hh : ∀ i<m, mem S (g (j+1+i)) (f (j+1+i)) := by
+    have hh : ∀ i < m, mem S (g (j+1+i)) (f (j+1+i)) := by
       intro i hi
       have e := h (i+1) (Nat.succ_lt_succ hi)
       simpa [Nat.add_assoc,Nat.add_comm i 1] using e
@@ -50,7 +50,7 @@ theorem mem_horner {S a b : ℤ} (hb : 0<b) (f : ℕ → IV) (g : ℕ → ℝ)
 
 /-- Actual moment primitive is obtained by scaling the certified Horner polynomial. -/
 theorem mem_momentPrimitive {S a b : ℤ} (hb : 0<b) (e m : ℕ) (f : ℕ → IV)
-    (hf : ∀ j<m, mem S (zcoef j/((j:ℝ)+e+1)) (f j)) :
+    (hf : ∀ j < m, mem S (zcoef j/((j:ℝ)+e+1)) (f j)) :
     mem S (momentPrimitive e m ((a:ℝ)/b))
       (scale (horner f a b m 0) (a^(e+1)) (b^(e+1))) := by
   have ho := mem_horner (a:=a) hb f (fun j => zcoef j/((j:ℝ)+e+1)) m 0
