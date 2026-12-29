@@ -148,6 +148,15 @@ theorem refutacao_iff_residual :
 
 theorem refutacao_nega_produtor (hr : refutacao) : ¬ produtor := fun h => hr (fecha h)
 
+
+/-- The original Beal proof field receives the exact Q4-filtered
+    residual. The excluded prime-support branch is already proved. -/
+theorem produtor_of_q4_filtered
+    (h : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4Filtered) : produtor :=
+  ATK.BealFermatDescent.residual_descida_iff_q4_filtered.mpr h
+
+#print axioms produtor_of_q4_filtered
+
 end Beal
 
 /-! ## Navier–Stokes — T03 (ponte B3), T04 (produtor O3), T16 (refutação); ligação L1 construída -/
