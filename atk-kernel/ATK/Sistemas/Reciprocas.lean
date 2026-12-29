@@ -1,4 +1,5 @@
 import ATK.Sistemas.Leis
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # Recíprocas das leis compartilhadas (compressão e expoente)
