@@ -483,3 +483,43 @@ end ATK.Termos
 #print axioms ATK.Termos.raiz_de_termos
 #print axioms ATK.Termos.raiz_iff
 #print axioms ATK.Termos.exclusao
+
+namespace ATK.Termos
+
+def exactProofStatement (M : ATK.ClosedMath.Models) (i : Fin 13) : Prop :=
+  match i.val with
+  | 0 => RH.produtor
+  | 1 => Beal.produtor
+  | 2 => NS.ponteB3 M.ns
+  | 3 => NS.produtorO3 M.ns
+  | 4 => PNP.ponteB4 M.cx M.sat
+  | 5 => PNP.produtorO4 M.cx M.sat
+  | 6 => Hodge.ponteB5 M.hodge
+  | 7 => Hodge.produtorO5 M.hodge
+  | 8 => BSD.ponteB6 M.bsd
+  | 9 => BSD.produtorO6 M.bsd
+  | 10 => BSD.produtorO7 M.bsd
+  | 11 => YM.ponteB7 M.ym
+  | _ => YM.produtorO8 M.ym
+
+noncomputable def exactProofResidual (M : ATK.ClosedMath.Models) (i : Fin 13) : ℝ≥0∞ := by
+  classical
+  exact if exactProofStatement M i then 0 else ⊤
+
+theorem exactProofResidual_zero (M : ATK.ClosedMath.Models) (i : Fin 13) :
+    exactProofResidual M i = 0 ↔ exactProofStatement M i := by
+  classical
+  by_cases h : exactProofStatement M i <;> simp [exactProofResidual, h]
+
+theorem exactProofResidual_bounds (M : ATK.ClosedMath.Models) (i : Fin 13) :
+    0 ≤ exactProofResidual M i ∧ exactProofResidual M i ≤ ⊤ :=
+  ⟨zero_le _, le_top⟩
+
+theorem raiz_de_termos_exact (M : ATK.ClosedMath.Models)
+    (h : ∀ i, exactProofResidual M i = 0) : ATK.FinalRoot.Raiz M := by
+  have hp (i : Fin 13) := (exactProofResidual_zero M i).mp (h i)
+  exact raiz_de_termos M (hp 0) (hp 1) (hp 2) (hp 3) (hp 4) (hp 5) (hp 6) (hp 7) (hp 8) (hp 9) (hp 10) (hp 11) (hp 12)
+
+end ATK.Termos
+
+#print axioms ATK.Termos.raiz_de_termos_exact
