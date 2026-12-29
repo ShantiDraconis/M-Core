@@ -19,7 +19,7 @@ O valor de `D_∞` é desconhecido: `D_∞ = 0` é exatamente a obrigação O1 (
 superiores numéricas de `D_∞` vêm de `D_∞ ≤ D_N` (`Dinf_le`) com `D_N` certificado por intervalos.
 -/
 
-open Filter Topology Hyperreal
+open Filter Topology ArchimedeanClass Hyperreal
 
 namespace ATK.Sistemas.LimiteRH
 
