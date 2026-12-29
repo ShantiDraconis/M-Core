@@ -80,6 +80,29 @@ Nenhum valor é nulo; o gerador falha se encontrar um. Cada ausência é um esta
 Os vetores seguem as regras do Veritas (`convergencia.py`): só prova no kernel dá 100. O estado declarado antigo
 (`obligations.json`, índice público) fica em `estado_declarado_original` e `historico`; nada é apagado.
 
+### Lei Universal de Integridade Vetorial (`mcore.vetor.v1`, 29/12/2026)
+
+Nenhum zero, infinito ou indeterminação fica isolado. Cada `null`, `PARAMETER_UNRESOLVED`, `UNDETERMINED` ou `?`
+continua no lugar como **projeção escalar** (os leitores atuais não mudam) e ganha ao lado o vetor
+
+`V = (v, D, C, S, O, L, U, M, R, Λ, K, I, E)`
+
+em `<chave>_vetor` (itens de lista: `<chave>_vetores["<índice>"]`). Cada componente é `determinado` (com a base
+na fonte), `indeterminado` (com a expressão e a condição de resolução) ou `nao_aplicavel` (com o motivo); `E`
+é a evidência do enunciado (`indeterminada` enquanto não houver prova ou refutação no kernel). O vetor guarda o
+caminho e o valor da projeção a que está vinculado, copia da fonte só o contexto que já está lá (motivo, estado,
+enunciado, regra) e não contém `null`. Nenhum valor é inventado.
+
+* Ferramenta: `python3 atk-kernel/mcnf/vetor_estrutural.py aplicar|verificar --escopo` (idempotente; refaz os
+  vetores a partir da projeção atual e remove os de lacunas já resolvidas).
+* Escopo: `VETOR_ESTRUTURAL_ESCOPO.json`. Arquivos com sha256 fixado em outro arquivo (SHA256SUMS de
+  certificado, instantâneo congelado) **não são alterados**: os vetores deles ficam em `vetores_fixados/`,
+  indexados pelo ponteiro JSON e presos ao sha256.
+* Geradores: `registro_unico.py` e `gen_final_root.py` gravam os vetores ao escrever.
+* Teste: `tests/python/test_vetor_estrutural.py`.
+* Lean: `ATK/VetorEstrutural.lean` (`Evidencia`, `VetorZero`, `VetorTerminal`, projeção escalar só com prova)
+  e `ATK/VetorEstruturalRH.lean` (vetor do defeito `D_N` de Báez-Duarte, `E` ligado à RH por `rh_iff_DN`).
+
 ## Obrigação
 
 ```
