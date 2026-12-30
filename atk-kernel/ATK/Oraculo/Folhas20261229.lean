@@ -62,6 +62,14 @@ theorem beal_iff_exact_second :
     Beal.produtor ↔ ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactSecond :=
   beal_iff_exact_eighth.trans ATK.BealFermatDescent.residual_eighth_iff_second
 
+/-- Third oriented coprime split: the two branches force 410 or 95489
+into the fourth-power base, together with the strengthened exact lower bound. -/
+theorem beal_iff_exact_third :
+    Beal.produtor ↔ ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactThird :=
+  beal_iff_exact_second.trans ATK.BealFermatDescent.residual_second_iff_third
+
+#print axioms beal_iff_exact_third
+
 /-- Original Navier–Stokes O3, restricted to survival beyond explicit safe
 time for data outside the zero, scale-small and Picard-reaching classes. -/
 theorem ns_iff_high_data_reach :
@@ -133,7 +141,7 @@ theorem bsd_refined_iff_exact_coefficient :
 structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop where
   rh : ATK.RiemannConcrete.CompressionUnbounded
-  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactSecond
+  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactThird
   nsO3 : ATK.NSSpectralEnergyWindow.HighDataAboveAngularCap
   pnp : SATBudgetDivergence
   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
@@ -149,7 +157,7 @@ theorem lacunas_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (f : FolhasAbertas H Y) :
     ATK.ClosedMathReal.Lacunas H Y where
   rh := rh_iff_native_compression.mpr f.rh
-  beal := beal_iff_exact_second.mpr f.beal
+  beal := beal_iff_exact_third.mpr f.beal
   nsO3 := ns_iff_above_angular_cap.mpr f.nsO3
   pnp := pnp_iff_native_budget.mpr f.pnp
   modularidade := ATK.BSDContinuationBound.modularidade_of_refined (bsd_refined_iff_exact_coefficient.mpr f.bsdO7)
@@ -171,7 +179,7 @@ theorem alvo_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
 theorem folhas_de_lacunas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (l : ATK.ClosedMathReal.Lacunas H Y) :
     FolhasAbertas H Y :=
-  ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_second.mp l.beal,
+  ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_third.mp l.beal,
     ns_iff_above_angular_cap.mp l.nsO3, pnp_iff_native_budget.mp l.pnp,
     l.bsdB6, l.bsdO6, bsd_refined_iff_exact_coefficient.mp l.bsdO7, l.hodgeB5, l.hodgeO5, l.ymB7, l.ymO8⟩
 
