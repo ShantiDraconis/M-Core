@@ -458,5 +458,8 @@ import ATK.DLVP.Regiao
 import ATK.Oraculo.RegiaoDLVP20261229
 import ATK.OrientedZero
 import ATK.NSFechamentoC
+import ATK.MellinExactDomain
+import ATK.ResidualMellinGuards
+import ATK.ResidualExactBounds
 import ATK.VetorEstrutural
 import ATK.VetorEstruturalRH
