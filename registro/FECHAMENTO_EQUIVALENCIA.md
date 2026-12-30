@@ -1,6 +1,6 @@
 # Fechamento por equivalência global residual nodal
 
-Gerado por `atk-kernel/mcnf/fechamento_equivalencia.py`. Grafo: 1033 regras de teoremas aceitos pelo kernel, 805 nós, 573 classes; 2671 enunciados provados sem hipótese, fecho positivo com 2674. Resíduo essencial B_H = {B10, B5, B7, B8, BSD, Beal/O2, L3, L4, L5, O1, O3, O4/PNP, O5, O7, O8}, μ = 15. Nenhum estado mudou.
+Gerado por `atk-kernel/mcnf/fechamento_equivalencia.py`. Grafo: 1040 regras de teoremas aceitos pelo kernel, 814 nós, 581 classes; 2671 enunciados provados sem hipótese, fecho positivo com 2674. Resíduo essencial B_H = {B10, B5, B7, B8, BSD, Beal/O2, L3, L4, L5, O1, O3, O4/PNP, O5, O7, O8}, μ = 15. Nenhum estado mudou.
 
 | Família | Tipo | Situação | Nó | Tamanho da classe | Deriva de |
 |---|---|---|---|---|---|
@@ -11,7 +11,7 @@ Gerado por `atk-kernel/mcnf/fechamento_equivalencia.py`. Grafo: 1033 regras de t
 | B5 | obrigação | RESIDUAL_ISOLADO | `ATK.Conditional.Hodge.KnownCases` | 1 | — |
 | B6 | obrigação | RESIDUAL | `ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto` | 1 | `ATK.Conditional.BSD.BSDRank ATK.BSDRefinada.modeloCompleto` |
 | B7 | obrigação | RESIDUAL_ISOLADO | `ATK.Conditional.YangMills.OSReconstruction` | 1 | — |
-| B8 | obrigação | RESIDUAL | `ATK.BealDarmonMerel.DarmonMerel` | 1 | `(ATK.DarmonMerelReducao.DMSq 9 ∧ ∀ p : ℕ, p.Prime → 5 ≤ p → ` |
+| B8 | obrigação | RESIDUAL | `ATK.BealDarmonMerel.DarmonMerel` | 2 | `(ATK.DarmonMerelReducao.DMSq 9 ∧ ∀ p : ℕ, p.Prime → 5 ≤ p → ` |
 | O1 | obrigação | RESIDUAL | `ATK.Conditional.Riemann.UniformLogBound` | 5 | — |
 | O1m | obrigação | RESIDUAL | `Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)` | 114 | `(⨅ N, ATK.ATKI.Defeito ATK.ATKI.wTexto ATK.ATKI.gTexto N) = `; `(⨅ N, ATK.Conditional.Riemann.DN N) = 0`; `ATK.AdaptiveRoutes.ArbitraryAccuracy` |
 | O2 | obrigação | RESIDUAL | `ATK.BealFermatDescent.ExclusaoResidualDescida` | 14 | `ATK.ObligationChains.Beal_Caixas`; `∀ B, ATK.UnifiedObligations.bealCaixa B` |
