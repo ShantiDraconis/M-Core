@@ -1,4 +1,5 @@
 import ATK.RuntimeTolerance
+import ATK.ComposicaoTM2
 import Mathlib.Logic.Encodable.Basic
 import Mathlib.Tactic
 
@@ -282,3 +283,622 @@ end MCore.Accumulated
 #print axioms MCore.Accumulated.budget_succ
 #print axioms MCore.Accumulated.envelope_le
 #print axioms MCore.Accumulated.trace_pos
+
+namespace MCore.Accumulated
+open ATK.LigacaoPNP MCore.Frontier ATK.ComposicaoTM2
+open Turing Computability StateTransition Function
+open Turing.TM2.Stmt
+set_option maxHeartbeats 4000000
+
+section StackFlow
+variable {K : Type*} [DecidableEq K] [Fintype K] {Γ : K → Type*} {Λ σ : Type*}
+
+/-- Static maximum of pop instructions along one control-flow path. -/
+def pops : Turing.TM2.Stmt Γ Λ σ → ℕ
+  | push _ _ q => pops q
+  | peek _ _ q => pops q
+  | pop _ _ q => pops q + 1
+  | load _ q => pops q
+  | branch _ q₁ q₂ => max (pops q₁) (pops q₂)
+  | goto _ => 0
+  | halt => 0
+
+/-- Exact physical stack flow: number of insertions and successful removals
+on the actual branch, retaining both directions instead of a truncated net. -/
+def actualFlow : Turing.TM2.Stmt Γ Λ σ → σ → (∀ k, List (Γ k)) → ℕ × ℕ
+  | push k f q,v,S =>
+      let p := actualFlow q v (update S k (f v :: S k))
+      (p.1+1,p.2)
+  | peek k f q,v,S => actualFlow q (f v (S k).head?) S
+  | pop k f q,v,S =>
+      let p := actualFlow q (f v (S k).head?) (update S k (S k).tail)
+      (p.1,p.2+min 1 (S k).length)
+  | load a q,v,S => actualFlow q (a v) S
+  | branch f q₁ q₂,v,S => if f v then actualFlow q₁ v S else actualFlow q₂ v S
+  | goto _,_,_ => (0,0)
+  | halt,_,_ => (0,0)
+
+omit [Fintype K] in
+theorem actualFlow_bounds (q : Turing.TM2.Stmt Γ Λ σ) :
+    ∀ (v : σ) (S : ∀ k, List (Γ k)),
+      (actualFlow q v S).1 ≤ pushes q ∧ (actualFlow q v S).2 ≤ pops q := by
+  induction q with
+  | push k f q ih =>
+    intro v S
+    have hh := ih v (update S k (f v :: S k))
+    simp only [actualFlow,pushes,pops]
+    omega
+  | peek k f q ih => intro v S; exact ih _ _
+  | pop k f q ih =>
+    intro v S
+    have hh := ih (f v (S k).head?) (update S k (S k).tail)
+    simp only [actualFlow,pushes,pops]
+    omega
+  | load a q ih => intro v S; exact ih _ _
+  | branch f q₁ q₂ ih₁ ih₂ =>
+    intro v S
+    simp only [actualFlow,pushes,pops]
+    cases h : f v
+    · simp only [Bool.false_eq_true, ite_false]
+      exact ⟨(ih₂ v S).1.trans (le_max_right _ _),(ih₂ v S).2.trans (le_max_right _ _)⟩
+    · simp only [ite_true]
+      exact ⟨(ih₁ v S).1.trans (le_max_left _ _),(ih₁ v S).2.trans (le_max_left _ _)⟩
+  | goto l => intro v S; simp [actualFlow,pushes,pops]
+  | halt => intro v S; simp [actualFlow,pushes,pops]
+
+/-- Stack-symbol conservation on the actual command, including an empty pop
+(which consumes exactly no symbol) and arbitrary branch labels. -/
+theorem actualFlow_conservation (q : Turing.TM2.Stmt Γ Λ σ) :
+    ∀ (v : σ) (S : ∀ k, List (Γ k)),
+      tam S + (actualFlow q v S).1 =
+        tam (Turing.TM2.stepAux q v S).stk + (actualFlow q v S).2 := by
+  induction q with
+  | push k f q ih =>
+    intro v S
+    have h1 := ih v (update S k (f v :: S k))
+    have h2 := tam_update S k (f v :: S k)
+    simp only [List.length_cons] at h2
+    simp only [actualFlow,Turing.TM2.stepAux]
+    omega
+  | peek k f q ih => intro v S; exact ih _ _
+  | pop k f q ih =>
+    intro v S
+    have h1 := ih (f v (S k).head?) (update S k (S k).tail)
+    have h2 := tam_update S k (S k).tail
+    have h3 : (S k).tail.length + min 1 (S k).length = (S k).length := by
+      cases S k <;> simp
+    simp only [actualFlow,Turing.TM2.stepAux]
+    omega
+  | load a q ih => intro v S; exact ih _ _
+  | branch f q₁ q₂ ih₁ ih₂ =>
+    intro v S
+    simp only [actualFlow,Turing.TM2.stepAux]
+    cases h : f v
+    · simpa using ih₂ v S
+    · simpa using ih₁ v S
+  | goto l => intro v S; simp [actualFlow,Turing.TM2.stepAux]
+  | halt => intro v S; simp [actualFlow,Turing.TM2.stepAux]
+
+theorem tam_stepAux_loss (q : Turing.TM2.Stmt Γ Λ σ) (v : σ) (S : ∀ k, List (Γ k)) :
+    tam S ≤ tam (Turing.TM2.stepAux q v S).stk + pops q := by
+  have h := actualFlow_conservation q v S
+  have hb := (actualFlow_bounds q v S).2
+  omega
+
+variable [Fintype Λ]
+/-- Genuine programme-wide finite removal capacity. -/
+def popMax (m : Λ → Turing.TM2.Stmt Γ Λ σ) : ℕ :=
+  Finset.univ.sup fun l => pops (m l)
+
+theorem tam_step_loss (m : Λ → Turing.TM2.Stmt Γ Λ σ) (c c' : Turing.TM2.Cfg Γ Λ σ)
+    (h : Turing.TM2.step m c = some c') :
+    tam c.stk ≤ tam c'.stk + popMax m := by
+  rcases c with ⟨_ | l,v,S⟩
+  · simp [Turing.TM2.step] at h
+  · simp only [Turing.TM2.step,Option.some.injEq] at h
+    subst h
+    exact (tam_stepAux_loss (m l) v S).trans
+      (Nat.add_le_add_left (Finset.le_sup (f:=fun l => pops (m l)) (Finset.mem_univ l)) _)
+
+theorem tam_iterate_loss (m : Λ → Turing.TM2.Stmt Γ Λ σ) :
+    ∀ (n : ℕ) (a b : Turing.TM2.Cfg Γ Λ σ),
+      (flip bind (Turing.TM2.step m))^[n] (some a) = some b →
+        tam a.stk ≤ tam b.stk + n*popMax m := by
+  intro n
+  induction n with
+  | zero => intro a b h; simp only [iterate_zero,id,Option.some.injEq] at h; subst h; simp
+  | succ n ih =>
+    intro a b h
+    rw [iterate_succ_apply] at h
+    have hb : flip bind (Turing.TM2.step m) (some a) = Turing.TM2.step m a := rfl
+    rw [hb] at h
+    cases ha : Turing.TM2.step m a with
+    | none => rw [ha,iterate_none] at h; exact absurd h (by simp)
+    | some a' =>
+      rw [ha] at h
+      have h1 := tam_step_loss m a a' ha
+      have h2 := ih a' b h
+      calc tam a.stk ≤ tam a'.stk+popMax m := h1
+        _ ≤ tam b.stk+n*popMax m+popMax m := by omega
+        _ = tam b.stk+(n+1)*popMax m := by ring
+
+end StackFlow
+
+attribute [local instance] FinTM2.kFin FinTM2.ΛFin FinTM2.σFin
+
+theorem entrada_le (tm : FinTM2) (s : List (tm.Γ tm.k₀)) (s' : List (tm.Γ tm.k₁)) (n : ℕ)
+    (h : (flip bind (Turing.TM2.step tm.m))^[n] (some (initList tm s)) = some (haltList tm s')) :
+    s.length ≤ s'.length + n*popMax tm.m := by
+  have hh := tam_iterate_loss tm.m n _ _ h
+  rwa [tam_initList,tam_haltList] at hh
+
+/-- The genuine Boolean decider must discharge its input stack: the input
+length and its final single output bit are not abstract proxy measures. -/
+theorem runtime_linear_floor {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (w : Palavra) :
+    w.length ≤ 1+runtime A w*popMax A.tm.m := by
+  have h := (A.outputsFun w).evals_in_steps
+  change (flip bind (Turing.TM2.step A.tm.m))^[runtime A w]
+    (some (initList A.tm (List.map A.inputAlphabet.invFun (cod w)))) =
+    some (haltList A.tm (List.map A.outputAlphabet.invFun (encodeBool (χ w)))) at h
+  have hh := entrada_le A.tm _ _ _ h
+  simpa [cod,encodeBool] using hh
+
+theorem popMax_pos {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) :
+    0 < popMax A.tm.m := by
+  have h := runtime_linear_floor A [false,false]
+  by_contra! hn
+  have hz : popMax A.tm.m=0 := by omega
+  rw [hz,mul_zero] at h
+  norm_num at h
+
+theorem arbitrary_runtime_lower_bound {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (n : ℕ) :
+    ∃ w : Palavra, w.length = 1+(n+1)*popMax A.tm.m ∧ n < runtime A w := by
+  let w : Palavra := List.replicate (1+(n+1)*popMax A.tm.m) false
+  refine ⟨w,by simp [w],?_⟩
+  have h : 1+(n+1)*popMax A.tm.m ≤ 1+runtime A w*popMax A.tm.m := by
+    calc 1+(n+1)*popMax A.tm.m = w.length := by simp [w]
+      _ ≤ _ := runtime_linear_floor A w
+  by_contra! hn
+  have hm := Nat.mul_le_mul_right (popMax A.tm.m) hn
+  have hp := popMax_pos A
+  rw [Nat.add_mul,one_mul] at h
+  omega
+
+#print axioms pops
+#print axioms actualFlow
+#print axioms actualFlow_bounds
+#print axioms actualFlow_conservation
+#print axioms tam_stepAux_loss
+#print axioms popMax
+#print axioms tam_step_loss
+#print axioms tam_iterate_loss
+#print axioms entrada_le
+#print axioms runtime_linear_floor
+#print axioms popMax_pos
+#print axioms arbitrary_runtime_lower_bound
+end MCore.Accumulated
+
+namespace MCore.Accumulated
+open ATK.LigacaoPNP MCore.Frontier ATK.ComposicaoTM2
+open Turing Computability StateTransition Function
+open Turing.TM2.Stmt
+set_option maxHeartbeats 4000000
+
+section ExactRun
+variable {K : Type*} [DecidableEq K] [Fintype K] {Γ : K → Type*} {Λ σ : Type*} [Fintype Λ]
+
+/-- An exact n-step execution paired with both cumulative symbol counts.
+None is the absence of an n-step execution, not a zero count. -/
+def runFlow (m : Λ → Turing.TM2.Stmt Γ Λ σ) :
+    ℕ → Turing.TM2.Cfg Γ Λ σ → Option (Turing.TM2.Cfg Γ Λ σ × ℕ × ℕ)
+  | 0,c => some (c,0,0)
+  | n+1,c => match c.l with
+    | none => none
+    | some l =>
+      let p := actualFlow (m l) c.var c.stk
+      (runFlow m n (Turing.TM2.stepAux (m l) c.var c.stk)).map
+        (fun ⟨b,P,Q⟩ => (b,p.1+P,p.2+Q))
+
+theorem runFlow_exact (m : Λ → Turing.TM2.Stmt Γ Λ σ) :
+    ∀ (n : ℕ) (a b : Turing.TM2.Cfg Γ Λ σ),
+      (flip bind (Turing.TM2.step m))^[n] (some a) = some b →
+      ∃ P Q : ℕ, runFlow m n a = some (b,P,Q) ∧
+        tam a.stk+P=tam b.stk+Q ∧ P≤n*pushMax m ∧ Q≤n*popMax m := by
+  intro n
+  induction n with
+  | zero =>
+    intro a b h
+    simp only [iterate_zero,id,Option.some.injEq] at h
+    subst h
+    exact ⟨0,0,by simp [runFlow]⟩
+  | succ n ih =>
+    intro a b h
+    rcases a with ⟨_ | l,v,S⟩
+    · rw [iterate_succ_apply] at h
+      change (flip bind (Turing.TM2.step m))^[n] none = some b at h
+      rw [iterate_none] at h
+      contradiction
+    · rw [iterate_succ_apply] at h
+      change (flip bind (Turing.TM2.step m))^[n] (some (Turing.TM2.stepAux (m l) v S)) = some b at h
+      obtain ⟨P,Q,hPQ,hbal,hP,hQ⟩ := ih _ _ h
+      let p := actualFlow (m l) v S
+      have hp := actualFlow_conservation (m l) v S
+      have hpb := actualFlow_bounds (m l) v S
+      have hpl : p.1≤pushMax m :=
+        hpb.1.trans (Finset.le_sup (f:=fun l => pushes (m l)) (Finset.mem_univ l))
+      have hql : p.2≤popMax m :=
+        hpb.2.trans (Finset.le_sup (f:=fun l => pops (m l)) (Finset.mem_univ l))
+      refine ⟨p.1+P,p.2+Q,?_⟩
+      constructor
+      · simp only [runFlow,hPQ,Option.map_some,p]
+      · change tam S+(p.1+P)=tam b.stk+(p.2+Q) ∧ _ ∧ _
+        change tam S+p.1=tam (Turing.TM2.stepAux (m l) v S).stk+p.2 at hp
+        refine ⟨by omega,?_,?_⟩
+        · rw [Nat.add_mul,one_mul]; omega
+        · rw [Nat.add_mul,one_mul]; omega
+
+/-- A true halt fixes the index of the execution uniquely: no later step
+can retain a halted configuration. -/
+theorem halted_iteration_unique (m : Λ → Turing.TM2.Stmt Γ Λ σ)
+    (a b c : Turing.TM2.Cfg Γ Λ σ) (n k : ℕ)
+    (hb : (flip bind (Turing.TM2.step m))^[n] (some a) = some b)
+    (hc : (flip bind (Turing.TM2.step m))^[k] (some a) = some c)
+    (hbl : b.l=none) (hcl : c.l=none) : n=k := by
+  have impossible (i j : ℕ) (u v : Turing.TM2.Cfg Γ Λ σ)
+      (hi : (flip bind (Turing.TM2.step m))^[i] (some a) = some u)
+      (hj : (flip bind (Turing.TM2.step m))^[j] (some a) = some v)
+      (hl : u.l=none) (hlt : i<j) : False := by
+    obtain ⟨d,hd⟩ := Nat.exists_eq_add_of_le (show i+1≤j by omega)
+    have hnone : flip bind (Turing.TM2.step m) (some u) = none := by
+      change Turing.TM2.step m u=none
+      rcases u with ⟨l,v,S⟩
+      change l=none at hl
+      subst l
+      rfl
+    rw [hd,show i+1+d=d+(1+i) by omega,iterate_add_apply,iterate_add_apply,hi,iterate_one,hnone,iterate_none] at hj
+    contradiction
+  rcases lt_trichotomy n k with h|h|h
+  · exact False.elim (impossible n k b c hb hc hbl h)
+  · exact h
+  · exact False.elim (impossible k n c b hc hb hcl h)
+
+end ExactRun
+
+attribute [local instance] FinTM2.kFin FinTM2.ΛFin FinTM2.σFin
+
+theorem runtime_exact_flow {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (w : Palavra) :
+    ∃ P Q : ℕ,
+      runFlow A.tm.m (runtime A w) (initList A.tm (List.map A.inputAlphabet.invFun (cod w))) =
+        some (haltList A.tm (List.map A.outputAlphabet.invFun (encodeBool (χ w))),P,Q) ∧
+      w.length+P=1+Q ∧ P≤runtime A w*pushMax A.tm.m ∧ Q≤runtime A w*popMax A.tm.m := by
+  have h := (A.outputsFun w).evals_in_steps
+  change (flip bind (Turing.TM2.step A.tm.m))^[runtime A w]
+    (some (initList A.tm (List.map A.inputAlphabet.invFun (cod w)))) =
+    some (haltList A.tm (List.map A.outputAlphabet.invFun (encodeBool (χ w)))) at h
+  obtain ⟨P,Q,hf,hb,hP,hQ⟩ := runFlow_exact A.tm.m _ _ _ h
+  rw [tam_initList,tam_haltList] at hb
+  exact ⟨P,Q,hf,by simpa [cod,encodeBool] using hb,hP,hQ⟩
+
+theorem runtime_eq_of_halting_execution {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ)
+    (w : Palavra) (k : ℕ) (b : A.tm.Cfg)
+    (hb : (flip bind (Turing.TM2.step A.tm.m))^[k]
+      (some (initList A.tm (List.map A.inputAlphabet.invFun (cod w)))) = some b)
+    (hl : b.l=none) : runtime A w=k := by
+  have h := (A.outputsFun w).evals_in_steps
+  change (flip bind (Turing.TM2.step A.tm.m))^[runtime A w]
+    (some (initList A.tm (List.map A.inputAlphabet.invFun (cod w)))) =
+    some (haltList A.tm (List.map A.outputAlphabet.invFun (encodeBool (χ w)))) at h
+  exact halted_iteration_unique A.tm.m _ _ _ _ _ h hb rfl hl
+
+#print axioms runFlow
+#print axioms runFlow_exact
+#print axioms halted_iteration_unique
+#print axioms runtime_exact_flow
+#print axioms runtime_eq_of_halting_execution
+end MCore.Accumulated
+
+namespace MCore.Accumulated
+open ATK.LigacaoPNP MCore.Frontier
+open Turing Computability StateTransition
+open Filter Set
+set_option maxHeartbeats 4000000
+attribute [local instance] FinTM2.kFin FinTM2.ΛFin FinTM2.σFin
+
+/-- The exact finite fibre of all words of length n, not a sampled subset. -/
+noncomputable def wordsOfLength (n : ℕ) : Finset Palavra :=
+  (Finset.univ : Finset (Fin n → Bool)).image List.ofFn
+
+theorem mem_wordsOfLength {n : ℕ} {w : Palavra} :
+    w ∈ wordsOfLength n ↔ w.length=n := by
+  unfold wordsOfLength
+  rw [Finset.mem_image]
+  constructor
+  · rintro ⟨f,_,rfl⟩
+    exact List.length_ofFn
+  · intro h
+    subst n
+    exact ⟨w.get,Finset.mem_univ _,List.ofFn_get w⟩
+
+theorem wordsOfLength_card (n : ℕ) : (wordsOfLength n).card=2^n := by
+  unfold wordsOfLength
+  rw [Finset.card_image_of_injective _ List.ofFn_injective,Finset.card_univ,Fintype.card_fun]
+  simp
+
+theorem wordsOfLength_nonempty (n : ℕ) : (wordsOfLength n).Nonempty :=
+  ⟨List.replicate n false,mem_wordsOfLength.mpr (by simp)⟩
+
+/-- Worst-case actual halting time on the whole length fibre, attained. -/
+noncomputable def worstRuntime {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (n : ℕ) : ℕ :=
+  (wordsOfLength n).sup (runtime A)
+
+theorem runtime_le_worst {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (w : Palavra) :
+    runtime A w ≤ worstRuntime A w.length :=
+  Finset.le_sup (mem_wordsOfLength.mpr rfl)
+
+theorem worstRuntime_attained {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (n : ℕ) :
+    ∃ w : Palavra, w.length=n ∧ runtime A w=worstRuntime A n := by
+  obtain ⟨w,hw,he⟩ := Finset.exists_mem_eq_sup (wordsOfLength n) (wordsOfLength_nonempty n) (runtime A)
+  exact ⟨w,mem_wordsOfLength.mp hw,he.symm⟩
+
+theorem worstRuntime_floor {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (n : ℕ) :
+    n ≤ 1+worstRuntime A n * popMax A.tm.m := by
+  obtain ⟨w,hw,hr⟩ := worstRuntime_attained A n
+  simpa only [hw,hr] using runtime_linear_floor A w
+
+/-- Minimal exact shifted-power exponent on each finite length fibre. -/
+noncomputable def lengthExponent {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (n : ℕ) : ℕ :=
+  exponentBudget n (worstRuntime A n)
+
+theorem lengthExponent_le_iff {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (n K : ℕ) :
+    lengthExponent A n ≤ K ↔ ∀ w : Palavra, w.length=n → 1+runtime A w≤(n+2)^K := by
+  unfold lengthExponent
+  rw [exponentBudget_le_iff]
+  constructor
+  · intro h w hw
+    have ht := runtime_le_worst A w
+    rw [hw] at ht
+    exact (Nat.add_le_add_left ht 1).trans h
+  · intro h
+    obtain ⟨w,hw,hr⟩ := worstRuntime_attained A n
+    rw [←hr]
+    exact h w hw
+
+theorem all_length_exponents_iff_tolerance {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (K : ℕ) :
+    (∀ n, lengthExponent A n≤K) ↔ ∀ w, 1/((K:ℚ)+1)≤machineTolerance A w := by
+  constructor
+  · intro h w
+    apply (tolerance_threshold _ _ _).mpr
+    exact (lengthExponent_le_iff A w.length K).mp (h w.length) w rfl
+  · intro h n
+    apply (lengthExponent_le_iff A n K).mpr
+    intro w hw
+    have ht := (tolerance_threshold w.length (runtime A w) K).mp (h w)
+    rwa [hw] at ht
+
+/-- Canonical length-prefix record of exact integer exponents. -/
+noncomputable def lengthRecord {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (n : ℕ) : ℕ :=
+  (Finset.range (n+1)).sup (lengthExponent A)
+
+theorem lengthExponent_le_record {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) {i n : ℕ} (h : i≤n) :
+    lengthExponent A i≤lengthRecord A n :=
+  Finset.le_sup (Finset.mem_range.mpr (by omega))
+
+theorem lengthRecord_mono {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) :
+    Monotone (lengthRecord A) := by
+  intro m n h
+  apply Finset.sup_le
+  intro i hi
+  exact lengthExponent_le_record A (by have := Finset.mem_range.mp hi; omega)
+
+theorem lengthRecord_attained {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (n : ℕ) :
+    ∃ i≤n, lengthRecord A n=lengthExponent A i := by
+  have hn : (Finset.range (n+1)).Nonempty := ⟨0,Finset.mem_range.mpr (by omega)⟩
+  obtain ⟨i,hi,he⟩ := Finset.exists_mem_eq_sup (Finset.range (n+1)) hn (lengthExponent A)
+  exact ⟨i,by have := Finset.mem_range.mp hi; omega,he⟩
+
+/-- The record's exponent is attained by an actual input and precisely
+controls all inputs of length at most n. -/
+theorem lengthRecord_le_iff {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (n K : ℕ) :
+    lengthRecord A n≤K ↔ ∀ w : Palavra, w.length≤n →
+      1/((K:ℚ)+1)≤machineTolerance A w := by
+  constructor
+  · intro h w hw
+    have he := (lengthExponent_le_record A hw).trans h
+    apply (tolerance_threshold _ _ _).mpr
+    exact (lengthExponent_le_iff A w.length K).mp he w rfl
+  · intro h
+    apply Finset.sup_le
+    intro i hi
+    apply (lengthExponent_le_iff A i K).mpr
+    intro w hw
+    have hwi : w.length≤n := by have := Finset.mem_range.mp hi; omega
+    have hh := (tolerance_threshold w.length (runtime A w) K).mp (h w hwi)
+    rwa [hw] at hh
+
+/-- Finite initial lengths have a genuine finite maximum, so eventual
+polynomiality is equivalent to the original all-input obligation. -/
+theorem eventual_length_bound_iff {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) :
+    (∃ K N : ℕ, ∀ n≥N, lengthExponent A n≤K) ↔ ∃ K : ℕ,∀ n,lengthExponent A n≤K := by
+  constructor
+  · rintro ⟨K,N,h⟩
+    refine ⟨max K (lengthRecord A N),fun n => ?_⟩
+    by_cases hn : N≤n
+    · exact (h n hn).trans (le_max_left _ _)
+    · exact (lengthExponent_le_record A (by omega : n≤N)).trans (le_max_right _ _)
+  · rintro ⟨K,h⟩
+    exact ⟨K,0,fun n _ => h n⟩
+
+/-- The exact unboundedness obligation can only be witnessed by arbitrarily
+large lengths, not a finite prefix of a word enumeration. -/
+theorem no_uniform_tolerance_iff_length_spikes {χ : Palavra → Bool}
+    (A : TM2Computable cod encodeBool χ) :
+    (¬ ∃ K : ℕ,∀ w,1/((K:ℚ)+1)≤machineTolerance A w) ↔
+      ∀ K N : ℕ,∃ n≥N,K<lengthExponent A n := by
+  have he : (∃ K : ℕ,∀ w,1/((K:ℚ)+1)≤machineTolerance A w) ↔
+      ∃ K : ℕ,∀ n,lengthExponent A n≤K :=
+    exists_congr fun K => (all_length_exponents_iff_tolerance A K).symm
+  rw [he,←eventual_length_bound_iff]
+  push Not
+  rfl
+
+theorem native_not_EmP_iff_length_spikes (L : Linguagem) :
+    ¬ EmP L ↔ ∀ χ : Palavra → Bool, (∀ w,w∈L ↔ χ w=true) →
+      ∀ A : TM2Computable cod encodeBool χ,∀ K N : ℕ,∃ n≥N,K<lengthExponent A n := by
+  rw [native_EmP_iff_tolerance]
+  push Not
+  exact forall_congr' fun χ => imp_congr_right fun _ => forall_congr' fun A => by
+    have h := no_uniform_tolerance_iff_length_spikes A
+    push Not at h
+    exact h
+
+theorem length_spikes_attained {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ)
+    (h : ∀ K N : ℕ,∃ n≥N,K<lengthExponent A n) :
+    ∀ K N : ℕ,∃ w : Palavra, N≤w.length ∧ (w.length+2)^K<1+runtime A w := by
+  intro K N
+  obtain ⟨n,hn,hk⟩ := h K N
+  obtain ⟨w,hw,hr⟩ := worstRuntime_attained A n
+  refine ⟨w,by omega,?_⟩
+  have he : ¬ lengthExponent A n≤K := by omega
+  unfold lengthExponent at he
+  rw [exponentBudget_le_iff] at he
+  rw [hw,hr]
+  exact lt_of_not_ge he
+
+/-- A monotone integer record tends to +infinity exactly on the actual
+unbounded-length exponent branch. -/
+theorem lengthRecord_tendsto_iff_spikes {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) :
+    Tendsto (lengthRecord A) atTop atTop ↔ ∀ K N : ℕ,∃ n≥N,K<lengthExponent A n := by
+  constructor
+  · intro h
+    apply (no_uniform_tolerance_iff_length_spikes A).mp
+    rintro ⟨K,hK⟩
+    have he := (all_length_exponents_iff_tolerance A K).mpr hK
+    have hb (n : ℕ) : lengthRecord A n≤K := by
+      apply Finset.sup_le
+      intro i _
+      exact he i
+    obtain ⟨i,hi⟩ := tendsto_atTop_atTop.mp h (K+1)
+    have hh := hi i le_rfl
+    have hh' := hb i
+    omega
+  · intro h
+    apply tendsto_atTop_atTop.mpr
+    intro K
+    obtain ⟨n,_,hn⟩ := h K 0
+    exact ⟨n,fun m hm => hn.le.trans (lengthExponent_le_record A hm)⟩
+
+#print axioms wordsOfLength
+#print axioms mem_wordsOfLength
+#print axioms wordsOfLength_card
+#print axioms wordsOfLength_nonempty
+#print axioms worstRuntime
+#print axioms runtime_le_worst
+#print axioms worstRuntime_attained
+#print axioms worstRuntime_floor
+#print axioms lengthExponent
+#print axioms lengthExponent_le_iff
+#print axioms all_length_exponents_iff_tolerance
+#print axioms lengthRecord
+#print axioms lengthExponent_le_record
+#print axioms lengthRecord_mono
+#print axioms lengthRecord_attained
+#print axioms lengthRecord_le_iff
+#print axioms eventual_length_bound_iff
+#print axioms no_uniform_tolerance_iff_length_spikes
+#print axioms native_not_EmP_iff_length_spikes
+#print axioms length_spikes_attained
+#print axioms lengthRecord_tendsto_iff_spikes
+end MCore.Accumulated
+
+namespace MCore.Accumulated
+open ATK.LigacaoPNP MCore.Frontier
+open Turing Computability StateTransition Filter Topology Set
+set_option maxHeartbeats 4000000
+
+theorem lengthRecord_attained_word {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (n : ℕ) :
+    ∃ w : Palavra, w.length≤n ∧ exponentBudget w.length (runtime A w)=lengthRecord A n := by
+  obtain ⟨i,hi,he⟩ := lengthRecord_attained A n
+  obtain ⟨w,hw,hr⟩ := worstRuntime_attained A i
+  refine ⟨w,by omega,?_⟩
+  rw [hw,hr,he]
+  rfl
+
+/-- Minimal tolerance at the complete length-prefix, with no missing words. -/
+noncomputable def recordTolerance {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (n : ℕ) : ℝ :=
+  1 / ((lengthRecord A n : ℝ)+1)
+
+theorem recordTolerance_pos {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (n : ℕ) :
+    0<recordTolerance A n := by unfold recordTolerance; positivity
+
+theorem recordTolerance_antitone {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) :
+    Antitone (recordTolerance A) := by
+  intro m n h
+  unfold recordTolerance
+  have hh : (lengthRecord A m : ℝ) ≤ (lengthRecord A n : ℝ) := by
+    exact_mod_cast lengthRecord_mono A h
+  exact div_le_div_of_nonneg_left (by norm_num) (by positivity) (by linarith)
+
+theorem recordTolerance_is_min {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (n : ℕ) :
+    (∀ w : Palavra,w.length≤n → recordTolerance A n≤(machineTolerance A w : ℝ)) ∧
+      ∃ w : Palavra,w.length≤n ∧ recordTolerance A n=(machineTolerance A w : ℝ) := by
+  constructor
+  · intro w hw
+    have h := (lengthRecord_le_iff A n (lengthRecord A n)).mp le_rfl w hw
+    have hr := (Rat.cast_le (K:=ℝ)).mpr h
+    simpa [recordTolerance] using hr
+  · obtain ⟨w,hw,h⟩ := lengthRecord_attained_word A n
+    refine ⟨w,hw,?_⟩
+    unfold recordTolerance machineTolerance tolerance
+    rw [h]
+    push_cast
+    rfl
+
+/-- Relative loss is an exact directed difference of integer exponents over
+the new positive record. Neither exponential growth nor logs are assumed. -/
+theorem recordTolerance_drop_exact {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (n : ℕ) :
+    drop (recordTolerance A) n =
+      ((lengthRecord A (n+1):ℝ)-(lengthRecord A n :ℝ))/((lengthRecord A (n+1):ℝ)+1) := by
+  have h0 : (lengthRecord A n : ℝ)+1 ≠ 0 := by positivity
+  have h1 : (lengthRecord A (n+1):ℝ)+1 ≠ 0 := by positivity
+  unfold drop recordTolerance
+  field_simp
+  ring
+
+theorem recordTolerance_drop_zero_iff {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (n : ℕ) :
+    drop (recordTolerance A) n=0 ↔ lengthRecord A (n+1)=lengthRecord A n := by
+  rw [recordTolerance_drop_exact]
+  have h : (lengthRecord A (n+1):ℝ)+1 ≠ 0 := by positivity
+  rw [div_eq_zero_iff,or_iff_left h,sub_eq_zero]
+  exact_mod_cast (Iff.rfl : lengthRecord A (n+1)=lengthRecord A n ↔ _)
+
+theorem recordTolerance_drop_pos_iff {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ) (n : ℕ) :
+    0<drop (recordTolerance A) n ↔ lengthRecord A n<lengthRecord A (n+1) := by
+  rw [recordTolerance_drop_exact,div_pos_iff_of_pos_right (by positivity),sub_pos]
+  norm_cast
+
+/-- The exact zero limit is equivalent to unbounded natural record; a
+finite prefix never yields a zero tolerance. -/
+theorem recordTolerance_tendsto_zero_of_spikes {χ : Palavra → Bool} (A : TM2Computable cod encodeBool χ)
+    (h : ∀ K N : ℕ,∃ n≥N,K<lengthExponent A n) :
+    Tendsto (recordTolerance A) atTop (𝓝 0) := by
+  have ht := (lengthRecord_tendsto_iff_spikes A).mpr h
+  have hc : Tendsto (fun n => (lengthRecord A n : ℝ)) atTop atTop :=
+    tendsto_natCast_atTop_atTop.comp ht
+  have hd : Tendsto (fun n => (lengthRecord A n : ℝ)+1) atTop atTop :=
+    tendsto_atTop_mono (fun n => le_add_of_nonneg_right (by norm_num)) hc
+  change Tendsto (fun n => 1/((lengthRecord A n : ℝ)+1)) atTop (𝓝 0)
+  convert hd.inv_tendsto_atTop using 1
+  ext n
+  change 1/((lengthRecord A n : ℝ)+1) = ((lengthRecord A n : ℝ)+1)⁻¹
+  rw [one_div]
+
+#print axioms lengthRecord_attained_word
+#print axioms recordTolerance
+#print axioms recordTolerance_pos
+#print axioms recordTolerance_antitone
+#print axioms recordTolerance_is_min
+#print axioms recordTolerance_drop_exact
+#print axioms recordTolerance_drop_zero_iff
+#print axioms recordTolerance_drop_pos_iff
+#print axioms recordTolerance_tendsto_zero_of_spikes
+end MCore.Accumulated

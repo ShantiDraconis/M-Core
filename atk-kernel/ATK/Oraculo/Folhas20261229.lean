@@ -137,6 +137,69 @@ theorem pnp_iff_native_budget :
   MCore.Accumulated.native_not_EmP_iff_divergent_compression ATK.ModeloPNP.SAT
 
 
+/-- The characteristic function is fixed by the actual SAT language.
+It is not a polynomial-time witness. -/
+noncomputable def SATCharacteristic (w : ATK.LigacaoPNP.Palavra) : Bool := by
+  classical
+  exact if w ∈ ATK.ModeloPNP.SAT then true else false
+
+theorem satCharacteristic_spec (w : ATK.LigacaoPNP.Palavra) :
+    w ∈ ATK.ModeloPNP.SAT ↔ SATCharacteristic w=true := by
+  classical
+  unfold SATCharacteristic
+  by_cases h : w ∈ ATK.ModeloPNP.SAT <;> simp [h]
+
+theorem satCharacteristic_unique (χ : ATK.LigacaoPNP.Palavra → Bool)
+    (hχ : ∀ w,w ∈ ATK.ModeloPNP.SAT ↔ χ w=true) :
+    χ=SATCharacteristic := by
+  classical
+  funext w
+  by_cases h : w∈ATK.ModeloPNP.SAT
+  · exact ((hχ w).mp h).trans ((satCharacteristic_spec w).mp h).symm
+  · have hn : χ w≠true := fun ht => h ((hχ w).mpr ht)
+    have hsn : SATCharacteristic w≠true := fun ht => h ((satCharacteristic_spec w).mpr ht)
+    cases h₁ : χ w <;> cases h₂ : SATCharacteristic w <;> simp_all
+
+/-- One natural monotone record on the actual SAT deciders replaces
+an arbitrary word enumeration and accumulated real budget in the leaf. -/
+def SATLengthRecordDivergence : Prop :=
+  ∀ A : Turing.TM2Computable ATK.LigacaoPNP.cod Computability.encodeBool SATCharacteristic,
+    Filter.Tendsto (MCore.Accumulated.lengthRecord A) Filter.atTop Filter.atTop
+
+theorem pnp_iff_native_length_record :
+    PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT ↔ SATLengthRecordDivergence := by
+  change ¬ ATK.LigacaoPNP.EmP ATK.ModeloPNP.SAT ↔ SATLengthRecordDivergence
+  rw [MCore.Accumulated.native_not_EmP_iff_length_spikes]
+  constructor
+  · intro h A
+    exact (MCore.Accumulated.lengthRecord_tendsto_iff_spikes A).mpr (h _ satCharacteristic_spec A)
+  · intro h χ hχ A
+    have he := satCharacteristic_unique χ hχ
+    subst χ
+    exact (MCore.Accumulated.lengthRecord_tendsto_iff_spikes A).mp (h A)
+
+/-- Both old and new residuals have the same original type; the
+length record is an exact replacement, never a weaker finite test. -/
+theorem sat_budget_iff_length_record : SATBudgetDivergence ↔ SATLengthRecordDivergence :=
+  pnp_iff_native_budget.symm.trans pnp_iff_native_length_record
+
+theorem sat_length_record_actual_witness (h : SATLengthRecordDivergence)
+    (A : Turing.TM2Computable ATK.LigacaoPNP.cod Computability.encodeBool SATCharacteristic)
+    (K N : ℕ) :
+    ∃ w : ATK.LigacaoPNP.Palavra, N≤w.length ∧
+      (w.length+2)^K<1+MCore.Frontier.runtime A w :=
+  MCore.Accumulated.length_spikes_attained A
+    ((MCore.Accumulated.lengthRecord_tendsto_iff_spikes A).mp (h A)) K N
+
+#print axioms sat_budget_iff_length_record
+#print axioms sat_length_record_actual_witness
+
+#print axioms SATCharacteristic
+#print axioms satCharacteristic_spec
+#print axioms satCharacteristic_unique
+#print axioms SATLengthRecordDivergence
+#print axioms pnp_iff_native_length_record
+
 /-- Sha finiteness is not another independent producer of the refined
 identity: the actual leading coefficient is nonzero and Nat.card of an
 infinite Sha would vanish. -/
@@ -160,7 +223,7 @@ structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
   rh : ATK.RiemannConcrete.CompressionUnbounded
   beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactBothThird
   nsO3 : ATK.NSSpectralEnergyWindow.HighDataAboveAngularCap
-  pnp : SATBudgetDivergence
+  pnp : SATLengthRecordDivergence
   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
   bsdO6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto
   bsdO7 : ATK.BSDRefinedFiniteForced.ExactRealCrossProductGlobal
@@ -176,7 +239,7 @@ theorem lacunas_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
   rh := rh_iff_native_compression.mpr f.rh
   beal := beal_iff_exact_both_third.mpr f.beal
   nsO3 := ns_iff_above_angular_cap.mpr f.nsO3
-  pnp := pnp_iff_native_budget.mpr f.pnp
+  pnp := pnp_iff_native_length_record.mpr f.pnp
   modularidade := ATK.BSDContinuationBound.modularidade_of_refined (bsd_refined_iff_real_crossProduct.mpr f.bsdO7)
   bsdB6 := f.bsdB6
   bsdO6 := f.bsdO6
@@ -197,7 +260,7 @@ theorem folhas_de_lacunas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (l : ATK.ClosedMathReal.Lacunas H Y) :
     FolhasAbertas H Y :=
   ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_both_third.mp l.beal,
-    ns_iff_above_angular_cap.mp l.nsO3, pnp_iff_native_budget.mp l.pnp,
+    ns_iff_above_angular_cap.mp l.nsO3, pnp_iff_native_length_record.mp l.pnp,
     l.bsdB6, l.bsdO6, bsd_refined_iff_real_crossProduct.mp l.bsdO7, l.hodgeB5, l.hodgeO5, l.ymB7, l.ymO8⟩
 
 /-- **Testemunha final**: o `FINAL_ROOT` real é habitado exatamente quando os quatro metadados e as
