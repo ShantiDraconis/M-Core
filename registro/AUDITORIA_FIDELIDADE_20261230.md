@@ -48,7 +48,19 @@ Ninguém deve declarar certificação antes do build real e do `#print axioms` n
 - **`registro/INSTANCIAS_CERTIFICADAS_20261230.json`:** instâncias de BSD, RH, Beal, YM 2D e P vs NP, e parâmetros exatos de Hodge, NS e YM. Todas marcadas como instância ou parâmetro, nunca como universal.
 - **`pesquisa/incognitas_20261230/`:** scripts e resultados das duas rodadas de cálculo, com nota de atualização sobre RH e NS.
 
-## Decisões do autor
+## Rodada 2: decisões do usuário aplicadas
+
+| decisão | implementação |
+|---|---|
+| contar provas externas após verificar a correspondência | `registro/FECHAMENTOS_20261230.json`: tipos `matematico_proprio` e `heranca_externa` (estatuto Lean `herancaExterna`); FECH-RH e FECH-NS-CLAY com origem, autoria, licença, datas e verificações separadas (kernel, enunciado, institucional) |
+| NS: alvos separados | `NavierStokesAlvos20261230`: `alvoClay`, (A) nas duas codificações, (B), (C), (D); cada alternativa ⇒ `alvoClay`; FINAL_ROOT ⇒ (A) real. `NavierStokesHeranca20261230`: `alvoClay_herdado` por (C). Ponte `NSReal ↔ ClayA` registrada como obrigação nova |
+| universos | `Universos20261230` (aditivo): `LacunasU`, `SRealU`, `SRealAuditadoU`; transportes `lacunasU_iff`, `final_rootU_iff_legado`, `auditadoU_iff_auditado`; `concreto_nonempty_iff` torna admissíveis os modelos concretos da Mathlib (universo 1) |
+| metadados com conteúdo | `complete := Completa H Y` (provado: `completa`); `faithful := GateHodge ∧ GateYM`; `provenance`/`empiricalValidation`: `atk-kernel/mcnf/verificar_metadados_20261230.py` (18/18) |
+| nulo do `test_sem_nulos` | `KERNEL_DELTA.json`: `commit_fonte` = `1f27158325ef529c1cc1fcfed7605e2859d277a1`, o commit cujo `NSFechamentoC.lean` tem o sha256 registrado; 39/39 testes Python |
+| compilação | executor alternativo gratuito `ShantiDraconis/clay-riemann-proof@ci/mcore-kernel-check` (branch órfã): build com cache da Mathlib, `#print axioms`, `leanchecker`; job na fila |
+| Dot | `registro/MANIFESTO_RECONCILIACAO_20261230.json` (78 produtores, hashes, consumidores, cruzamento com o PR #500) |
+
+## Decisões do autor (rodada 1)
 
 1. Contar herança externa com estatuto `herancaExterna`: RH pela grh-lean e o Navier–Stokes do Clay por (C), da OpenAI.
 2. Escolher o alvo de NS do FINAL_ROOT: (A), como está hoje, ou o enunciado do Clay, A ∨ B ∨ C ∨ D.

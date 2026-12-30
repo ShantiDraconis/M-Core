@@ -1,0 +1,102 @@
+{
+ "schema": "mcore.fechamentos.v1",
+ "data": "2026-12-30",
+ "regra": {
+  "substitui": "decisão de 21/12/2026 'prova externa não fecha linha' (ATKExterno.lean)",
+  "decisao": "usuário, 30/12/2026: contar provas externas após verificar a correspondência integral, preservando autoria e proveniência",
+  "tipos": {
+   "matematico_proprio": "termo produzido no ecossistema, compilado no kernel com axiomas padrão",
+   "heranca_externa": "termo de outro repositório, aceito pelo kernel, com correspondência de enunciado verificada e autoria, licença e datas preservadas",
+   "fechamento_matematico": "qualquer um dos dois; o tipo fica registrado ao lado e nunca é omitido"
+  },
+  "criterios_distintos": [
+   "aceitação pelo kernel do Lean",
+   "correspondência com o enunciado original",
+   "reconhecimento institucional (Clay)"
+  ],
+  "estatuto_lean": "ATK.Oraculo.GateFidelidade.Estatuto.herancaExterna"
+ },
+ "itens": [
+  {
+   "id": "FECH-RH",
+   "alvo": "folha rh: ATK.Termos.RH.produtor = IsEmpty ATK.ForaDaLinha.ZeroFora ↔ RiemannHypothesis (Mathlib), por ATK.Termos.RH.exato",
+   "tipo": "heranca_externa",
+   "termos": [
+    "ATK.HerancaRH.herdado_zeroFora_vazio",
+    "ATK.Oraculo.HerancaFolhas.folha_rh"
+   ],
+   "origem": {
+    "repositorio": "lsernau/grh-lean",
+    "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "autoria": "Levent Alpöge (com Claude); versão compacta de Luke Sernau",
+    "licenca": "Apache-2.0",
+    "datas": {
+     "anuncio": "2026-11-20",
+     "versao_compacta": "2026-11-25"
+    }
+   },
+   "verificacao": {
+    "kernel": "atestado de build no Railway em 2026-12-09 (atk-kernel/certificates/external/GRH-20261209.json): riemannHypothesis com propext, Classical.choice, Quot.sound; Lean FRO/Mathlib Initiative: 'full confidence' (21/11/2026)",
+    "enunciado": "RiemannHypothesis é a definição pré-existente da Mathlib (comparator e con-leche sem redefinição, segundo o Lean FRO); RH.exato liga à folha",
+    "institucional": "Clay (04/12/2026): 'enorme significado histórico', sem prêmio; regra de espera de 2 anos",
+    "nesta_sessao": "não reproduzido (o build da GRH pede ~24 GB; CI do M-Core parado); conferido por verificar_metadados_20261230.py: pino do manifesto = upstream atestado, mesma Mathlib, axiomas padrão no atestado"
+   },
+   "estado_proposto": "FECHADA_POR_HERANCA_EXTERNA",
+   "condicao_de_contagem": "reproduzir lake build ATKExterno no pino atual"
+  },
+  {
+   "id": "FECH-NS-CLAY",
+   "alvo": "ATK.Exact.NavierStokes = (A) ∨ (B) ∨ (C) ∨ (D)",
+   "tipo": "heranca_externa",
+   "termos": [
+    "ATK.NSFechamentoC.clayC",
+    "ATK.NSFechamentoC.navierStokes",
+    "ATK.Oraculo.NavierStokesHeranca.alvoClay_herdado"
+   ],
+   "origem": {
+    "repositorio": "openai/NavierStokesAndEuler",
+    "commit": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+    "licenca": "Apache-2.0",
+    "proveniencia": "atk-kernel/NavierStokes/PROVENANCE.json",
+    "porte": "commit M-Core 1f27158325ef529c1cc1fcfed7605e2859d277a1"
+   },
+   "verificacao": {
+    "kernel": "registro do ecossistema (KERNEL_DELTA.json): build do zero de 591 módulos sem falha (2026-12-30T00:46Z–01:41Z), leanchecker em 595 módulos sem falha, axiomas padrão",
+    "enunciado": "ATK.Exact.ClayC quantifica ∀ ν > 0, o que implica a alternativa (C) de Fefferman para o ν dado; a ponte ATK.NSBridge.clayC_of_fc é teorema do kernel",
+    "institucional": "Clay: declaração de 10/09/2026; há controvérsia de prioridade",
+    "nesta_sessao": "conferido por verificar_metadados_20261230.py (commit de origem, sha256 do módulo, commit_fonte); recompilação pedida ao executor alternativo"
+   },
+   "estado_proposto": "FECHADO_POR_HERANCA_EXTERNA (alvo do Clay)"
+  },
+  {
+   "id": "NS-A",
+   "alvo": "ATK.ClosedMathReal.NSReal / folha nsO3 (regularidade sem força)",
+   "tipo": "nenhum",
+   "estado": "OPEN_MATH",
+   "nota": "compatível com (C); não decorre da herança; ponte NSReal ↔ ATK.Exact.ClayA ainda não formalizada (obrigação nova)"
+  },
+  {
+   "id": "FECH-NSB3",
+   "alvo": "nsB3",
+   "tipo": "matematico_proprio",
+   "termos": [
+    "ATK.ObligationsClosed.B3"
+   ]
+  },
+  {
+   "id": "FECH-MW",
+   "alvo": "mordellWeil",
+   "tipo": "matematico_proprio",
+   "termos": [
+    "ATK.MordellWeilGeral.mordellWeil"
+   ]
+  },
+  {
+   "id": "MOD",
+   "alvo": "modularidade",
+   "tipo": "nenhum",
+   "estado": "DERIVADA_DE_FOLHA_ABERTA",
+   "nota": "só via bsdO7"
+  }
+ ]
+}

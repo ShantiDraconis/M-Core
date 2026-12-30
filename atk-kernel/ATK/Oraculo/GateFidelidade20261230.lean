@@ -13,9 +13,10 @@ Correção estrutural das brechas de `ATK.Oraculo.Fidelidade20261230`, sem apaga
   suficientes**: fidelidade plena continua sendo L3/L5.
 * O gate **não embute a conclusão**: há modelos que passam no gate com a conjectura verdadeira e
   outros com ela falsa (`gate_hodge_nao_decide`, `gate_ym_nao_decide`).
-* `SRealAuditado H Y`: o metadado `faithful` deixa de ser proposição livre e passa a ser o gate.
-  `complete`, `provenance` e `empiricalValidation` não têm conteúdo matemático no kernel; ficam
-  `True` aqui e a verificação deles é do registro (fora do kernel).
+* `SRealAuditado H Y`: `faithful` deixa de ser proposição livre e passa a ser o gate; `complete`
+  passa a ser `Completa H Y` (a redução às 11 folhas é exata, provado em `completa`).
+  `provenance` e `empiricalValidation` falam de artefatos fora do kernel e são verificados por
+  `atk-kernel/mcnf/verificar_metadados_20261230.py`.
 * `auditado_rejeita_triviais`: o FINAL_ROOT auditado é vazio nos modelos triviais.
 
 Os modelos abstratos e os resultados condicionais existentes ficam intactos; `SReal` não muda.
@@ -24,6 +25,8 @@ Os modelos abstratos e os resultados condicionais existentes ficam intactos; `SR
 namespace ATK.Oraculo.GateFidelidade
 
 open ATK.Conditional.Hodge ATK.Conditional.YangMills ATK.FinalRootSpec ATK.Oraculo.Fidelidade
+
+universe u v a b c
 
 /-! ## Estatutos -/
 
@@ -61,7 +64,7 @@ theorem condicional_nao_fecha : Estatuto.fecha .condicional = false := rfl
 `H^{2p}(X, ℚ)`): domínio não vazio; classes algébricas são de tipo (p,p); existe classe racional que
 não é de Hodge (por exemplo em `H²` de uma K3 de posto de Picard < 22); existe classe algébrica (a do
 hiperplano). -/
-structure GateHodge (H : HodgeModel.{0, 0}) : Prop where
+structure GateHodge (H : HodgeModel.{u, v}) : Prop where
   existeVariedade : ∃ X, H.SmoothProjective X
   algebricaHodge : ∀ (X : H.Variety) (p : ℕ) (α : H.Class X p), H.IsAlgebraic α → H.IsHodge α
   existeNaoHodge : ∃ X, H.SmoothProjective X ∧ ∃ (p : ℕ) (α : H.Class X p), ¬ H.IsHodge α
@@ -132,7 +135,7 @@ theorem gate_hodge_nao_decide :
 "decai à taxa m" são monótonos (definição de espectro ⊆ {0} ∪ [Δ, ∞) e de cota exponencial); uma
 teoria quântica de YM não trivial não tem gap infinito; uma medida OS de YM não decai mais rápido que
 toda exponencial. -/
-structure GateYM (Y : YMModel.{0, 0, 0}) : Prop where
+structure GateYM (Y : YMModel.{a, b, c}) : Prop where
   existeGrupo : ∃ G, Y.CompactSimple G
   gapMonotono : ∀ (T : Y.Quantum) (Δ Δ' : ℝ), Y.GapAtLeast T Δ → Δ' ≤ Δ → Y.GapAtLeast T Δ'
   gapFinito : ∀ (G : Y.Group) (T : Y.Quantum), Y.IsQuantumYM G T → ∃ Δ : ℝ, ¬ Y.GapAtLeast T Δ
@@ -195,16 +198,26 @@ theorem gate_ym_nao_decide :
 
 /-! ## FINAL_ROOT auditado -/
 
-/-- `faithful` passa a ser o gate; os outros três metadados não têm conteúdo no kernel. -/
+/-- Metadado `complete` com conteúdo: a redução das 14 lacunas às 11 folhas é exata. -/
+def Completa (H : HodgeModel.{0, 0}) (Y : YMModel.{0, 0, 0}) : Prop :=
+  ATK.ClosedMathReal.Lacunas H Y ↔ ATK.Oraculo.FolhasAbertas H Y
+
+/-- `Completa` é teorema, não parâmetro. -/
+theorem completa (H : HodgeModel.{0, 0}) (Y : YMModel.{0, 0, 0}) : Completa H Y :=
+  ⟨ATK.Oraculo.folhas_de_lacunas, ATK.Oraculo.lacunas_de_folhas⟩
+
+/-- FINAL_ROOT auditado: `complete` é `Completa` (provado), `faithful` é o gate. `provenance` e
+`empiricalValidation` falam de artefatos fora do kernel (commits, hashes, cálculos numéricos): ficam
+`True` aqui e são verificados por `atk-kernel/mcnf/verificar_metadados_20261230.py`. -/
 abbrev SRealAuditado (H : HodgeModel.{0, 0}) (Y : YMModel.{0, 0, 0}) : VerificationSpec :=
-  SReal H Y True (GateHodge H ∧ GateYM Y) True True
+  SReal H Y (Completa H Y) (GateHodge H ∧ GateYM Y) True True
 
 theorem auditado_nonempty_iff (H : HodgeModel.{0, 0}) (Y : YMModel.{0, 0, 0}) :
     Nonempty (FINAL_ROOT (SRealAuditado H Y)) ↔
       GateHodge H ∧ GateYM Y ∧ ATK.ClosedMathReal.Lacunas H Y :=
-  (final_root_real_nonempty_iff H Y True (GateHodge H ∧ GateYM Y) True True).trans
+  (final_root_real_nonempty_iff H Y (Completa H Y) (GateHodge H ∧ GateYM Y) True True).trans
     ⟨fun ⟨_, hf, _, _, hL⟩ => ⟨hf.1, hf.2, hL⟩,
-     fun ⟨hH, hY, hL⟩ => ⟨trivial, ⟨hH, hY⟩, trivial, trivial, hL⟩⟩
+     fun ⟨hH, hY, hL⟩ => ⟨completa H Y, ⟨hH, hY⟩, trivial, trivial, hL⟩⟩
 
 /-- **O FINAL_ROOT auditado rejeita os modelos triviais e vácuos**, qualquer que seja `Y` (ou `H`). -/
 theorem auditado_rejeita_triviais (Y : YMModel.{0, 0, 0}) (H : HodgeModel.{0, 0}) :
