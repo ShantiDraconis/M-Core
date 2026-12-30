@@ -1,134 +1,49 @@
 {
  "schema": "mcore.gate.v1/lotes",
  "fonte": "gate/delta_modules.txt",
- "total": 10,
+ "total": 4,
  "regra": "ordem topológica; dependências do delta sempre antes; falha de dependência bloqueia só os dependentes",
- "dependencias_ATK_fora_do_delta": 58,
+ "dependencias_ATK_fora_do_delta": 78,
  "lotes": [
   {
    "lote": 1,
-   "n_modulos": 10,
+   "n_modulos": 4,
    "profundidades": [
     0,
     1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7
+    2
    ],
    "modulos": [
     {
-     "modulo": "ATK.D256Tail.PrimitiveReplay",
-     "arquivo": "atk-kernel/ATK/D256Tail/PrimitiveReplay.lean",
+     "modulo": "ATK.LigacaoPNP",
+     "arquivo": "atk-kernel/ATK/LigacaoPNP.lean",
      "profundidade": 0,
      "depende_no_delta": []
     },
     {
-     "modulo": "ATK.D256Tail.ZetaReplay",
-     "arquivo": "atk-kernel/ATK/D256Tail/ZetaReplay.lean",
+     "modulo": "ATK.ModeloPNP",
+     "arquivo": "atk-kernel/ATK/ModeloPNP.lean",
      "profundidade": 1,
      "depende_no_delta": [
-      "ATK.D256Tail.PrimitiveReplay"
+      "ATK.LigacaoPNP"
      ]
     },
     {
-     "modulo": "ATK.D256Tail.TableReplay",
-     "arquivo": "atk-kernel/ATK/D256Tail/TableReplay.lean",
+     "modulo": "ATK.IntegracaoFCPNP",
+     "arquivo": "atk-kernel/ATK/IntegracaoFCPNP.lean",
      "profundidade": 2,
      "depende_no_delta": [
-      "ATK.D256Tail.PrimitiveReplay",
-      "ATK.D256Tail.ZetaReplay"
+      "ATK.LigacaoPNP",
+      "ATK.ModeloPNP"
      ]
     },
     {
-     "modulo": "ATK.D256Tail.TableConcrete",
-     "arquivo": "atk-kernel/ATK/D256Tail/TableConcrete.lean",
-     "profundidade": 3,
+     "modulo": "ATK.ObrigacoesMinimas",
+     "arquivo": "atk-kernel/ATK/ObrigacoesMinimas.lean",
+     "profundidade": 2,
      "depende_no_delta": [
-      "ATK.D256Tail.PrimitiveReplay",
-      "ATK.D256Tail.TableReplay",
-      "ATK.D256Tail.ZetaReplay"
-     ]
-    },
-    {
-     "modulo": "ATK.D256Tail.SparseBreakpoints",
-     "arquivo": "atk-kernel/ATK/D256Tail/SparseBreakpoints.lean",
-     "profundidade": 4,
-     "depende_no_delta": [
-      "ATK.D256Tail.PrimitiveReplay",
-      "ATK.D256Tail.TableConcrete",
-      "ATK.D256Tail.TableReplay",
-      "ATK.D256Tail.ZetaReplay"
-     ]
-    },
-    {
-     "modulo": "ATK.D256Tail.ZetaTable",
-     "arquivo": "atk-kernel/ATK/D256Tail/ZetaTable.lean",
-     "profundidade": 4,
-     "depende_no_delta": [
-      "ATK.D256Tail.PrimitiveReplay",
-      "ATK.D256Tail.TableConcrete",
-      "ATK.D256Tail.TableReplay",
-      "ATK.D256Tail.ZetaReplay"
-     ]
-    },
-    {
-     "modulo": "ATK.D256Tail.PairReplay",
-     "arquivo": "atk-kernel/ATK/D256Tail/PairReplay.lean",
-     "profundidade": 5,
-     "depende_no_delta": [
-      "ATK.D256Tail.PrimitiveReplay",
-      "ATK.D256Tail.SparseBreakpoints",
-      "ATK.D256Tail.TableConcrete",
-      "ATK.D256Tail.TableReplay",
-      "ATK.D256Tail.ZetaReplay",
-      "ATK.D256Tail.ZetaTable"
-     ]
-    },
-    {
-     "modulo": "ATK.D256Tail.QuadReplay",
-     "arquivo": "atk-kernel/ATK/D256Tail/QuadReplay.lean",
-     "profundidade": 6,
-     "depende_no_delta": [
-      "ATK.D256Tail.PairReplay",
-      "ATK.D256Tail.PrimitiveReplay",
-      "ATK.D256Tail.SparseBreakpoints",
-      "ATK.D256Tail.TableConcrete",
-      "ATK.D256Tail.TableReplay",
-      "ATK.D256Tail.ZetaReplay",
-      "ATK.D256Tail.ZetaTable"
-     ]
-    },
-    {
-     "modulo": "ATK.D256Tail.CachedPairReplay",
-     "arquivo": "atk-kernel/ATK/D256Tail/CachedPairReplay.lean",
-     "profundidade": 7,
-     "depende_no_delta": [
-      "ATK.D256Tail.PairReplay",
-      "ATK.D256Tail.PrimitiveReplay",
-      "ATK.D256Tail.QuadReplay",
-      "ATK.D256Tail.SparseBreakpoints",
-      "ATK.D256Tail.TableConcrete",
-      "ATK.D256Tail.TableReplay",
-      "ATK.D256Tail.ZetaReplay",
-      "ATK.D256Tail.ZetaTable"
-     ]
-    },
-    {
-     "modulo": "ATK.D256Tail.PairSamples",
-     "arquivo": "atk-kernel/ATK/D256Tail/PairSamples.lean",
-     "profundidade": 7,
-     "depende_no_delta": [
-      "ATK.D256Tail.PairReplay",
-      "ATK.D256Tail.PrimitiveReplay",
-      "ATK.D256Tail.QuadReplay",
-      "ATK.D256Tail.SparseBreakpoints",
-      "ATK.D256Tail.TableConcrete",
-      "ATK.D256Tail.TableReplay",
-      "ATK.D256Tail.ZetaReplay",
-      "ATK.D256Tail.ZetaTable"
+      "ATK.LigacaoPNP",
+      "ATK.ModeloPNP"
      ]
     }
    ]
