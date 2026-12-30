@@ -7789,7 +7789,7 @@
   },
   "False_estabelecido_pela_composicao": false
  },
- "atualizado": "2026-12-23T13:55:00Z",
+ "atualizado": "2026-12-29T19:56:00Z",
  "fonte": "conversa Claude + ciclo Railway 2026-12-21T02:38Z (deploy 613035d)",
  "auditor_kernel": {
   "LINES_GREEN": "0/7",
@@ -7797,11 +7797,12 @@
   "PRODUCERS_OPEN": "8/8",
   "LINKINGS_OPEN": "3/5",
   "SUBGATES_GREEN": "0/2",
+  "SUBGATES_GREEN_nota": "ausente no SHANTI_REGISTRO; lido do SHANTI_DIRECTOR_SUMMARY de 2026-12-29T18:54:39.609Z",
   "CLOSED_MATH": false,
   "FINAL_ROOT": "OPEN_MATH",
   "FINAL_ROOT_auditor": "WITNESS_NOT_VERIFIED",
-  "FINAL_ROOT_nota": "até o ciclo 7 o auditor gravava null; desde 2026-12-22T00:53Z (ciclos 8 a 12 e execuções das 18:52Z e 00:53Z) grava WITNESS_NOT_VERIFIED (testemunha_FINAL_ROOT=false); aqui vale o estado calculado de FINAL_ROOT",
-  "observado_em": "2026-12-23T13:00:30.234Z"
+  "FINAL_ROOT_nota": "até o ciclo 7 o auditor gravava null; desde 2026-12-22T00:53Z (inclusive as execuções de 2026-12-28T18:52Z, 2026-12-29T00:54Z, 2026-12-29T06:51Z, 2026-12-29T12:54Z e 2026-12-29T18:56Z, ciclo de agentes 20) grava WITNESS_NOT_VERIFIED (testemunha_FINAL_ROOT=false); FINAL_ROOT_direct.FINAL_ROOT=null no log (booleano, FINAL_ROOT_direct.FINAL_ROOT e alerta nulos gravados como PARAMETER_UNRESOLVED, regra sem nulos de registro_unico.nomear_nulos); aqui vale o estado calculado de FINAL_ROOT",
+  "observado_em": "2026-12-29T18:58:50.491Z"
  },
  "lacunas": [
   {
@@ -8015,7 +8016,7 @@
   "leitura": "100 % = rota condicional completa (pontes + ligações + composição + produtores), peso igual por peça; resolução terminal 0/7; o núcleo rígido concentra a dificuldade"
  },
  "convergencia": {
-  "observado_em": "2026-12-23T12:51:34.764Z",
+  "observado_em": "2026-12-29T18:56:29.741Z",
   "CLOSED_MATH": {
    "V/F/C/N": [
     0,
@@ -8062,7 +8063,7 @@
    "O8"
   ],
   "delta_quantitativo": 0,
-  "delta_teoremas_kernel": 437,
+  "delta_teoremas_kernel": 0,
   "FINAL_ROOT_real": {
    "fechadas": "1/14",
    "habitado": false,
@@ -8090,16 +8091,23 @@
   "testemunha_FINAL_ROOT": false,
   "testemunha_FINAL_ROOT_direct": false,
   "composicao": {
-   "False_estabelecido": false,
-   "fecham": [
+   "False_estabelecido": true,
+   "fecham": [],
+   "filtros": {
+    "arquivos_sujos_ou_que_importam_sujos": 1314,
+    "arquivos_com_hipotese_oculta": 48,
+    "contextos_de_definicao": 10185
+   },
+   "False_folhas": [
+    "rh@-m-core-mathematical-core.git:main:Formalization/Obligations.lean",
+    "zeros_infinitos@atk-math-core-public.git:integracao/consolidacao-20261222:imports/M-Core/atk-kernel/ATK/ZeroClasses/Expoente.lean"
+   ],
+   "linhas_vacuas": [
+    "RH",
     "Hodge",
     "YM"
    ],
-   "filtros": {
-    "arquivos_sujos_ou_que_importam_sujos": 1252,
-    "arquivos_com_hipotese_oculta": 43,
-    "contextos_de_definicao": 6870
-   }
+   "fonte": "SHANTI_REGISTRO 2026-12-29T18:58:50.491Z + SHANTI_FECHAMENTO_SUMMARY 2026-12-29T18:56:10.072Z"
   },
   "active_route": "DIRECT",
   "alerta": "PARAMETER_UNRESOLVED",
@@ -8134,34 +8142,35 @@
   }
  },
  "censo": {
-  "observado_em": "2026-12-23T13:00:30.234Z",
-  "arquivos_distintos": 11414,
-  "testados": 10455,
-  "faltam": 959,
+  "observado_em": "2026-12-29T18:58:50.491Z",
+  "arquivos_distintos": 12722,
+  "testados": 12722,
+  "faltam": 0,
   "por_estado": {
-   "DEPENDE_DO_PROJETO": 9455,
-   "KERNEL_FALHOU": 164,
-   "SEM_TEOREMA": 107,
-   "KERNEL_OK": 513,
-   "RECUSADO_FONTE": 216
+   "DEPENDE_DO_PROJETO": 10433,
+   "KERNEL_FALHOU": 402,
+   "SEM_TEOREMA": 351,
+   "KERNEL_OK": 1071,
+   "RECUSADO_FONTE": 464,
+   "SEM_LEAN": 1
   },
-  "teoremas_no_kernel": 3364,
+  "teoremas_no_kernel": 12566,
   "relatorio_medio": {
-   "verdadeiro": 2,
+   "verdadeiro": 4,
    "falso": 0,
    "coexistente": 0,
-   "nada": 98
+   "nada": 96
   },
-  "atualizado_em": "2026-12-23T13:00:25.754Z",
+  "atualizado_em": "2026-12-29T18:58:43.842Z",
   "certificate_issued": false,
-  "compilados_neste_ciclo": 100,
-  "registrados_sem_cpu": 3,
+  "compilados_neste_ciclo": 18,
+  "registrados_sem_cpu": 129,
   "reclassificados": 0,
-  "minutos": 9
+  "minutos": 2
  },
  "volume": {
-  "livre_mb": 668,
+  "livre_mb": 634,
   "total_mb": 946,
-  "uso_pct": 29
+  "uso_pct": 33
  }
 }
