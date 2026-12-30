@@ -2,8 +2,8 @@
  "schema": "mcore.registro.v1/fechamento-equivalencia",
  "regra": "fecha só a classe que tem membro provado sem hipótese por termo aceito pelo kernel; equivalência entre nós abertos não fecha (não circularidade); nenhuma ligação do compositor",
  "grafo": {
-  "regras": 1027,
-  "nos": 803,
+  "regras": 1033,
+  "nos": 805,
   "provados_sem_hipotese": 2671,
   "fecho_positivo": 2674,
   "classes": 573,
@@ -12,7 +12,6 @@
  },
  "B_H": [
   "B10",
-  "B2/FLT",
   "B5",
   "B7",
   "B8",
@@ -25,11 +24,10 @@
   "O3",
   "O4/PNP",
   "O5",
-  "O6",
   "O7",
   "O8"
  ],
- "mu": 17,
+ "mu": 15,
  "familias": [
   {
    "id": "B1",
@@ -57,7 +55,9 @@
    ],
    "tamanho_classe": 3,
    "deriva_de": [
-    "ATK.Exact.Beal"
+    "ATK.ObligationChains.Beal_Caixas",
+    "ATK.BealFermatDescent.ExclusaoResidualDescida",
+    "∀ B, ATK.UnifiedObligations.bealCaixa B"
    ]
   },
   {
@@ -227,12 +227,13 @@
     "ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactNonresidue",
     "ATK.BealFermatDescent.ExclusaoResidualDescidaQ4Filtered",
     "ATK.Conditional.Beal.BealConjecture",
+    "ATK.Exact.Beal",
     "ATK.FC.bealConjecture",
     "ATK.JointFunctionals.E = 0",
     "ExclusaoResidual442",
     "∀ n, ATK.UnifiedObligations.bealCaixa n"
    ],
-   "tamanho_classe": 13,
+   "tamanho_classe": 14,
    "deriva_de": [
     "ATK.ObligationChains.Beal_Caixas",
     "∀ B, ATK.UnifiedObligations.bealCaixa B"
@@ -287,14 +288,16 @@
    "id": "O6",
    "tipo": "obrigação",
    "estado_registro": "OPEN_MATH",
-   "situacao": "RESIDUAL_ISOLADO",
+   "situacao": "RESIDUAL",
    "no": "ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto",
    "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
    "classe": [
     "ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto"
    ],
    "tamanho_classe": 1,
-   "deriva_de": []
+   "deriva_de": [
+    "ATK.Conditional.BSD.BSDRank ATK.BSDRefinada.modeloCompleto"
+   ]
   },
   {
    "id": "O7",
@@ -504,12 +507,13 @@
     "ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactNonresidue",
     "ATK.BealFermatDescent.ExclusaoResidualDescidaQ4Filtered",
     "ATK.Conditional.Beal.BealConjecture",
+    "ATK.Exact.Beal",
     "ATK.FC.bealConjecture",
     "ATK.JointFunctionals.E = 0",
     "ExclusaoResidual442",
     "∀ n, ATK.UnifiedObligations.bealCaixa n"
    ],
-   "tamanho_classe": 13,
+   "tamanho_classe": 14,
    "deriva_de": [
     "ATK.ObligationChains.Beal_Caixas",
     "∀ B, ATK.UnifiedObligations.bealCaixa B"
@@ -566,7 +570,9 @@
    ],
    "tamanho_classe": 3,
    "deriva_de": [
-    "ATK.Exact.Beal"
+    "ATK.ObligationChains.Beal_Caixas",
+    "ATK.BealFermatDescent.ExclusaoResidualDescida",
+    "∀ B, ATK.UnifiedObligations.bealCaixa B"
    ]
   }
  ]
