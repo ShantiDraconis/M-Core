@@ -759,3 +759,59 @@ theorem terminalIntegratedDirect
     Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
   terminalIntegrated hE hC hc hf hp he p compressionTransport w
 end ATK.TerminalWitnesses
+
+namespace ATK.TerminalWitnesses
+open ATK.CadeiaCompleta
+
+/-- Mathematical endpoint only. No metadata or reverse bridge is needed
+once all seven full obstruction witnesses are actually inhabited. -/
+theorem alvo_de_witnesses
+    {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
+    (w : Witnesses H Y) : ATK.ClosedMathReal.ClosedMathRealAlvo H Y :=
+  alvo_iff_sem_obstrucoes_proved_modularidade.mpr (assemble w)
+
+/-- Same original root, not a weaker model: modularidade, B6 and B5
+are populated by the already supplied actual obstruction witnesses. -/
+theorem terminalReduced
+    {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
+    (hE : ATK.PonteNS.EnstrofiaGlobal) (hC : ATK.ResiduoYM.OSConverse Y)
+    {c f pr e : Prop} (hc : c) (hf : f) (hp : pr) (he : e)
+    (hYM : ATK.Termos.YM.ponteB7 Y) (w : Witnesses H Y) :
+    Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
+  terminal hE hC hc hf hp he (pontes_de_sem_obstrucoes hYM (assemble w)) w
+
+theorem terminalExactReduced
+    {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
+    (hE : ATK.PonteNS.EnstrofiaGlobal) (hC : ATK.ResiduoYM.OSConverse Y)
+    {c f pr e : Prop} (hc : c) (hf : f) (hp : pr) (he : e)
+    (hYM : ATK.Termos.YM.ponteB7 Y) (w : ExactTerminalBounds H Y) :
+    Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
+  terminalReduced hE hC hc hf hp he hYM ((witnesses_iff_exactBounds H Y).mpr w)
+
+theorem terminalIntegratedReduced
+    {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
+    (hE : ATK.PonteNS.EnstrofiaGlobal) (hC : ATK.ResiduoYM.OSConverse Y)
+    {c f pr e : Prop} (hc : c) (hf : f) (hp : pr) (he : e)
+    (hYM : ATK.Termos.YM.ponteB7 Y) (w : IntegratedProducerBounds H Y) :
+    Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
+  terminalExactReduced hE hC hc hf hp he hYM ⟨compression_qualified_cardinal w.1,w.2⟩
+
+/-- Numerical exact thresholds feed the actual mathematical endpoint
+without unused reverse transports, preserving the original witnesses. -/
+theorem alvo_de_exactBounds
+    {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
+    (w : ExactTerminalBounds H Y) : ATK.ClosedMathReal.ClosedMathRealAlvo H Y :=
+  alvo_de_witnesses ((witnesses_iff_exactBounds H Y).mpr w)
+
+end ATK.TerminalWitnesses
+
+#print axioms ATK.TerminalWitnesses.alvo_de_witnesses
+#print axioms ATK.TerminalWitnesses.terminalReduced
+#print axioms ATK.TerminalWitnesses.terminalExactReduced
+#print axioms ATK.TerminalWitnesses.terminalIntegratedReduced
+#print axioms ATK.TerminalWitnesses.alvo_de_exactBounds
