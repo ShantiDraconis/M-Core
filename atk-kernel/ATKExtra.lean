@@ -461,5 +461,8 @@ import ATK.NSFechamentoC
 import ATK.MellinExactDomain
 import ATK.ResidualMellinGuards
 import ATK.ResidualExactBounds
+import ATK.GramDeterminante
+import ATK.GramVasyunin
+import ATK.DualidadeOrientada
 import ATK.VetorEstrutural
 import ATK.VetorEstruturalRH
