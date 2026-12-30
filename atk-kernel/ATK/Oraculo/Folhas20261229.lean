@@ -2,8 +2,10 @@ import ATK.FinalRootSpec
 import ATK.TerminalReductionDelta
 import ATK.TerminalWitnesses
 import ATK.NSSpectralEnergyWindow
+import ATK.NSClosedAngularProducer
 import ATK.AccumulatedTolerance
 import ATK.BealQ4SecondSplit
+import ATK.BealQ4OddCubic
 import ATK.BSDRefinedFiniteForced
 
 /-!
@@ -78,6 +80,12 @@ theorem beal_iff_exact_both_third :
 
 #print axioms beal_iff_exact_both_third
 
+theorem beal_iff_exact_odd_cubic :
+    Beal.produtor ↔ ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactOddCubic :=
+  beal_iff_exact_both_third.trans ATK.BealFermatDescent.residual_both_third_iff_odd_cubic
+
+#print axioms beal_iff_exact_odd_cubic
+
 /-- Original Navier–Stokes O3, restricted to survival beyond explicit safe
 time for data outside the zero, scale-small and Picard-reaching classes. -/
 theorem ns_iff_high_data_reach :
@@ -121,6 +129,12 @@ theorem ns_iff_above_angular_cap :
   ATK.NSSpectralEnergyWindow.O3_iff_above_angular_cap
 
 #print axioms ns_iff_above_angular_cap
+
+theorem ns_iff_no_angular_picard :
+    NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.HighDataNoAngularPicard :=
+  ATK.NSSpectralEnergyWindow.O3_iff_no_angular_picard
+
+#print axioms ns_iff_no_angular_picard
 
 /-- The exact infinite budget of the actual SAT deciders; finite experiments
 do not inhabit this proposition. -/
@@ -221,8 +235,8 @@ theorem bsd_refined_iff_real_crossProduct :
 structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop where
   rh : ATK.RiemannConcrete.CompressionUnbounded
-  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactBothThird
-  nsO3 : ATK.NSSpectralEnergyWindow.HighDataAboveAngularCap
+  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactOddCubic
+  nsO3 : ATK.NSSpectralEnergyWindow.HighDataNoAngularPicard
   pnp : SATLengthRecordDivergence
   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
   bsdO6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto
@@ -237,8 +251,8 @@ theorem lacunas_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (f : FolhasAbertas H Y) :
     ATK.ClosedMathReal.Lacunas H Y where
   rh := rh_iff_native_compression.mpr f.rh
-  beal := beal_iff_exact_both_third.mpr f.beal
-  nsO3 := ns_iff_above_angular_cap.mpr f.nsO3
+  beal := beal_iff_exact_odd_cubic.mpr f.beal
+  nsO3 := ns_iff_no_angular_picard.mpr f.nsO3
   pnp := pnp_iff_native_length_record.mpr f.pnp
   modularidade := ATK.BSDContinuationBound.modularidade_of_refined (bsd_refined_iff_real_crossProduct.mpr f.bsdO7)
   bsdB6 := f.bsdB6
@@ -259,8 +273,8 @@ theorem alvo_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
 theorem folhas_de_lacunas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (l : ATK.ClosedMathReal.Lacunas H Y) :
     FolhasAbertas H Y :=
-  ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_both_third.mp l.beal,
-    ns_iff_above_angular_cap.mp l.nsO3, pnp_iff_native_length_record.mp l.pnp,
+  ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_odd_cubic.mp l.beal,
+    ns_iff_no_angular_picard.mp l.nsO3, pnp_iff_native_length_record.mp l.pnp,
     l.bsdB6, l.bsdO6, bsd_refined_iff_real_crossProduct.mp l.bsdO7, l.hodgeB5, l.hodgeO5, l.ymB7, l.ymO8⟩
 
 /-- **Testemunha final**: o `FINAL_ROOT` real é habitado exatamente quando os quatro metadados e as
