@@ -1,6 +1,6 @@
 # Fechamento por equivalência global residual nodal
 
-Gerado por `atk-kernel/mcnf/fechamento_equivalencia.py`. Grafo: 1013 regras de teoremas aceitos pelo kernel, 798 nós, 570 classes; 2659 enunciados provados sem hipótese, fecho positivo com 2662. Resíduo essencial B_H = {B10, B2/FLT, B5, B7, B8, BSD, Beal/O2, L3, L4, L5, O1, O3, O4, O5, O6, O7, O8, PNP}, μ = 18. Nenhum estado mudou.
+Gerado por `atk-kernel/mcnf/fechamento_equivalencia.py`. Grafo: 1027 regras de teoremas aceitos pelo kernel, 803 nós, 573 classes; 2671 enunciados provados sem hipótese, fecho positivo com 2674. Resíduo essencial B_H = {B10, B2/FLT, B5, B7, B8, BSD, Beal/O2, L3, L4, L5, O1, O3, O4/PNP, O5, O6, O7, O8}, μ = 17. Nenhum estado mudou.
 
 | Família | Tipo | Situação | Nó | Tamanho da classe | Deriva de |
 |---|---|---|---|---|---|
@@ -16,7 +16,7 @@ Gerado por `atk-kernel/mcnf/fechamento_equivalencia.py`. Grafo: 1013 regras de t
 | O1m | obrigação | RESIDUAL | `Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)` | 114 | `(⨅ N, ATK.ATKI.Defeito ATK.ATKI.wTexto ATK.ATKI.gTexto N) = `; `(⨅ N, ATK.Conditional.Riemann.DN N) = 0`; `ATK.AdaptiveRoutes.ArbitraryAccuracy` |
 | O2 | obrigação | RESIDUAL | `ATK.BealFermatDescent.ExclusaoResidualDescida` | 13 | `ATK.ObligationChains.Beal_Caixas`; `∀ B, ATK.UnifiedObligations.bealCaixa B` |
 | O3 | obrigação | RESIDUAL_ISOLADO | `ATK.Conditional.NavierStokes.EnstrophyAPrioriBound` | 1 | — |
-| O4 | obrigação | RESIDUAL | `ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT` | 3 | — |
+| O4 | obrigação | RESIDUAL | `ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT` | 7 | — |
 | O5 | obrigação | RESIDUAL_ISOLADO | `ATK.Conditional.Hodge.MiddleCodimension` | 1 | — |
 | O6 | obrigação | RESIDUAL_ISOLADO | `ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto` | 1 | — |
 | O7 | obrigação | RESIDUAL | `ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto` | 2 | — |
@@ -32,6 +32,6 @@ Gerado por `atk-kernel/mcnf/fechamento_equivalencia.py`. Grafo: 1013 regras de t
 | MW | obrigação | FECHADA_NO_REGISTRO | `ATK.LigacaoBSD.MordellWeil` | 1 | — |
 | RH | raiz | RESIDUAL | `RiemannHypothesis` | 114 | `(⨅ N, ATK.ATKI.Defeito ATK.ATKI.wTexto ATK.ATKI.gTexto N) = `; `(⨅ N, ATK.Conditional.Riemann.DN N) = 0`; `ATK.AdaptiveRoutes.ArbitraryAccuracy` |
 | Beal | raiz | RESIDUAL | `ATK.Conditional.Beal.BealConjecture` | 13 | `ATK.ObligationChains.Beal_Caixas`; `∀ B, ATK.UnifiedObligations.bealCaixa B` |
-| PNP | raiz | RESIDUAL | `ATK.LigacaoPNP.PneNP` | 3 | — |
+| PNP | raiz | RESIDUAL | `ATK.LigacaoPNP.PneNP` | 7 | — |
 | BSD | raiz | RESIDUAL | `ATK.LigacaoBSD.ClayBSD` | 6 | — |
 | FLT | raiz | RESIDUAL | `FermatLastTheorem` | 3 | `ATK.Exact.Beal` |
