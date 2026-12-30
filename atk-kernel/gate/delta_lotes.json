@@ -1,50 +1,22 @@
 {
  "schema": "mcore.gate.v1/lotes",
  "fonte": "gate/delta_modules.txt",
- "total": 4,
+ "total": 1,
  "regra": "ordem topológica; dependências do delta sempre antes; falha de dependência bloqueia só os dependentes",
- "dependencias_ATK_fora_do_delta": 78,
+ "dependencias_ATK_fora_do_delta": 17,
  "lotes": [
   {
    "lote": 1,
-   "n_modulos": 4,
+   "n_modulos": 1,
    "profundidades": [
-    0,
-    1,
-    2
+    0
    ],
    "modulos": [
     {
-     "modulo": "ATK.LigacaoPNP",
-     "arquivo": "atk-kernel/ATK/LigacaoPNP.lean",
+     "modulo": "ATK.PontesResiduais20261230",
+     "arquivo": "atk-kernel/ATK/PontesResiduais20261230.lean",
      "profundidade": 0,
      "depende_no_delta": []
-    },
-    {
-     "modulo": "ATK.ModeloPNP",
-     "arquivo": "atk-kernel/ATK/ModeloPNP.lean",
-     "profundidade": 1,
-     "depende_no_delta": [
-      "ATK.LigacaoPNP"
-     ]
-    },
-    {
-     "modulo": "ATK.IntegracaoFCPNP",
-     "arquivo": "atk-kernel/ATK/IntegracaoFCPNP.lean",
-     "profundidade": 2,
-     "depende_no_delta": [
-      "ATK.LigacaoPNP",
-      "ATK.ModeloPNP"
-     ]
-    },
-    {
-     "modulo": "ATK.ObrigacoesMinimas",
-     "arquivo": "atk-kernel/ATK/ObrigacoesMinimas.lean",
-     "profundidade": 2,
-     "depende_no_delta": [
-      "ATK.LigacaoPNP",
-      "ATK.ModeloPNP"
-     ]
     }
    ]
   }
