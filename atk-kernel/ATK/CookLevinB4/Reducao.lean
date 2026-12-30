@@ -183,7 +183,8 @@ theorem cookLevin_de_computavel
       (q : Polynomial ℕ), Nonempty (TM2ComputableInPolyTime cod cod (fCL V q))) :
     ATK.Conditional.PvsNP.CookLevin modeloPNP SAT := by
   refine ⟨ATK.SatNPMaquina.sat_em_NP, fun L hL => ?_⟩
-  obtain ⟨Vl, ⟨χ, hχ, ⟨V⟩⟩, q, hq⟩ := hL
+  obtain ⟨Vl, hVl, q, hq⟩ := hL
+  obtain ⟨χ, hχ, ⟨V⟩⟩ := (ATK.LigacaoPNP.emPClassical_iff Vl).mpr hVl
   exact red_de_computavel V q (fun w => by simp only [hq w, hχ]) (hf χ V q)
 
 end

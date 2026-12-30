@@ -625,7 +625,7 @@ theorem completo {pre cands : List (Γ A.k₀)} {Q T H D : ℕ} {acc : Γ A.k₁
             (A.vals A.k₀).getD j none ∉ none :: cands.map some)).map
               (fun j => [(Var.x 0 A.k₀ i j, false)])) := by
         intro h1 h2
-        have e : (pre ++ c)[i]? = c[i - pre.length]? :=
+        have e : (pre ++ c)[i]? = (c)[i - pre.length]? :=
           List.getElem?_append_right (by omega)
         intro C hC
         obtain ⟨j, hj, rfl⟩ := List.mem_map.mp hC
@@ -638,7 +638,7 @@ theorem completo {pre cands : List (Γ A.k₀)} {Q T H D : ℕ} {acc : Γ A.k₁
         simp only [decide_eq_true_eq] at hjf
         apply hjf
         rw [hg, e]
-        rcases hcj : c[i - pre.length]? with _ | a
+        rcases hcj : (c)[i - pre.length]? with _ | a
         · exact List.mem_cons_self ..
         · exact List.mem_cons_of_mem _
             (List.mem_map.mpr ⟨a, hcc a (List.mem_of_getElem? hcj), rfl⟩)

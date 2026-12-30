@@ -27,10 +27,10 @@ def origWeightInt (p : Pair256) : ℤ :=
 theorem origWeight_eq_int (p : Pair256) :
     origWeight p = (origWeightInt p:ℝ)/(10^8*(L256:ℝ)) := by
   let m := Nat.lcm (origH p) (origK p)
-  have hm : 0<m := Nat.lcm_pos (origH_pos p) (origK_pos p)
+  have hm : 0 < m := Nat.lcm_pos (origH_pos p) (origK_pos p)
   have hd : L256/m*m=L256 := Nat.div_mul_cancel (lcm_dvd_L256 p)
   have hdR : ((L256/m:ℕ):ℝ)*(m:ℝ)=(L256:ℝ) := by exact_mod_cast hd
-  have hmR : (0:ℝ)<m := by exact_mod_cast hm
+  have hmR : (0:ℝ) < m := by exact_mod_cast hm
   have hL : (0:ℝ)<L256 := by exact_mod_cast L256_pos
   unfold origWeight origWeightInt historicalC
   change ((coeffInt p.1:ℝ)/10000)*((coeffInt p.2:ℝ)/10000)/(m:ℝ) = _

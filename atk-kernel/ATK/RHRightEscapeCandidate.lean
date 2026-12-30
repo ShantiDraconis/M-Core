@@ -1,7 +1,7 @@
 import ATK.ForaDaLinha
 
 namespace ATK.RHRightEscapeCandidate
-open ATK.ZetaSimetria ATK.ForaDaLinha ATK.RiemannConcrete
+open ATK.ZetaSimetria ATK.ForaDaLinha ATK.RiemannConcrete ATK.Conditional.Riemann
 
 /-- Only the actual right-hand witness needs an escape; no sequence-limit
 or external GRH theorem is required. This is a sufficient criterion, not a

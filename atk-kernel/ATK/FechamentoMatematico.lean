@@ -80,8 +80,6 @@ def lacunas_de_dividas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}} {Y : ATK.Co
     hodgeO5 := derive_hodgeO5 d_hodgeO5
     ymB7 := derive_ymB7 d_ymB7
     ymO8 := derive_ymO8 d_ymO8
-    nsB3 := ATK.NSCriterio.criterio
-    mordellWeil := ATK.MordellWeilGeral.mordellWeil
     modularidade := derive_modularidade d_bsdB6 d_bsdO6 }
 
 def closedMath_real_condicional {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}} {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}

@@ -58,6 +58,7 @@ theorem ns_split_bound (M : NSModel)
         (∀ t ∈ Set.Ico 0 T, t ≤ T/2 → M.enstrophy u t ≤ B) ∧
         (∀ t ∈ Set.Ico 0 T, T/2 ≤ t → M.enstrophy u t ≤ C)) :
     EnstrophyAPrioriBound M := by
+  refine (EnstrophyAPrioriBound_iff_real M).mpr ?_
   intro u hu T hT hS
   obtain ⟨B,C,hB,hC⟩ := h u hu T hT hS
   refine ⟨max B C, ?_⟩
@@ -105,7 +106,7 @@ open ATK.Conditional.BSD in
 theorem bsd_rank_two_bounds (M : BSDModel)
     (h1 : ∀ E, M.rank E ≤ M.analyticRank E)
     (h2 : ∀ E, M.analyticRank E ≤ M.rank E) : BSDRank M :=
-  fun E => le_antisymm (h2 E) (h1 E)
+  (bsdRank_iff_eq M).mpr fun E => le_antisymm (h2 E) (h1 E)
 
 open ATK.Conditional.BSD in
 def bsdRankBounds (M : BSDModel) : Route (BSDRank M) :=

@@ -9,12 +9,7 @@ Separado de `ATK.DInfinito` para não criar ciclo de imports: `ATK.ZeroClasses.L
 import direto de `LittlewoodMu` dentro de `DInfinito` fechava o ciclo. O teorema mantém o mesmo nome.
 -/
 
-namespace ATK.DInfinito
-
-/-- Exact infimum equivalence using the existing necessity producer. -/
-theorem rh_iff_dInf_eq_zero_proved : RiemannHypothesis ↔ dInf = 0 :=
-  rh_iff_dInf_eq_zero ATK.ZeroClasses.LittlewoodMu.necessidadeRH
-
-end ATK.DInfinito
+-- O teorema `ATK.DInfinito.rh_iff_dInf_eq_zero_proved` passou a ser declarado em
+-- `ATK.ZeroClasses.LittlewoodMu` (mesmo nome e enunciado); este módulo só o reexpõe pelo import.
 
 #print axioms ATK.DInfinito.rh_iff_dInf_eq_zero_proved
