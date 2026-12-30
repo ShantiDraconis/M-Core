@@ -91,6 +91,12 @@ theorem ns_iff_beyond_angular_critical :
     NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.HighDataBeyondAngularCritical :=
   ATK.NSSpectralEnergyWindow.O3_iff_beyond_angular_critical
 
+/-- Attained critical entry, with the earlier safe time and energy-product
+conditions discharged by the original producer. -/
+theorem ns_iff_attained_angular_entry :
+    NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.HighDataAttainsAngularEntry :=
+  ATK.NSSpectralEnergyWindow.O3_iff_attained_angular_entry
+
 /-- The exact infinite budget of the actual SAT deciders; finite experiments
 do not inhabit this proposition. -/
 def SATBudgetDivergence : Prop :=
@@ -119,7 +125,7 @@ structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop where
   rh : ATK.RiemannConcrete.CompressionUnbounded
   beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactSecond
-  nsO3 : ATK.NSSpectralEnergyWindow.HighDataBeyondAngularCritical
+  nsO3 : ATK.NSSpectralEnergyWindow.HighDataAttainsAngularEntry
   pnp : SATBudgetDivergence
   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
   bsdO6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto
@@ -135,7 +141,7 @@ theorem lacunas_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     ATK.ClosedMathReal.Lacunas H Y where
   rh := rh_iff_native_compression.mpr f.rh
   beal := beal_iff_exact_second.mpr f.beal
-  nsO3 := ns_iff_beyond_angular_critical.mpr f.nsO3
+  nsO3 := ns_iff_attained_angular_entry.mpr f.nsO3
   pnp := pnp_iff_native_budget.mpr f.pnp
   modularidade := ATK.BSDContinuationBound.modularidade_of_refined (bsd_refined_iff_exact_coefficient.mpr f.bsdO7)
   bsdB6 := f.bsdB6
@@ -157,7 +163,7 @@ theorem folhas_de_lacunas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (l : ATK.ClosedMathReal.Lacunas H Y) :
     FolhasAbertas H Y :=
   ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_second.mp l.beal,
-    ns_iff_beyond_angular_critical.mp l.nsO3, pnp_iff_native_budget.mp l.pnp,
+    ns_iff_attained_angular_entry.mp l.nsO3, pnp_iff_native_budget.mp l.pnp,
     l.bsdB6, l.bsdO6, bsd_refined_iff_exact_coefficient.mp l.bsdO7, l.hodgeB5, l.hodgeO5, l.ymB7, l.ymO8⟩
 
 /-- **Testemunha final**: o `FINAL_ROOT` real é habitado exatamente quando os quatro metadados e as
@@ -199,3 +205,5 @@ end ATK.Oraculo
 
 #print axioms ATK.Oraculo.ns_iff_no_integrated_floor
 #print axioms ATK.Oraculo.ns_iff_beyond_angular_critical
+
+#print axioms ATK.Oraculo.ns_iff_attained_angular_entry
