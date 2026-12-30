@@ -464,5 +464,6 @@ import ATK.ResidualExactBounds
 import ATK.GramDeterminante
 import ATK.GramVasyunin
 import ATK.DualidadeOrientada
+import ATK.GramVasyuninGeral
 import ATK.VetorEstrutural
 import ATK.VetorEstruturalRH

@@ -22,6 +22,10 @@ const ciclo = runtime.cycle;
 if (!/^WORKER_RESULTS_/.test(String(runtime.status))) { console.log('SHANTI_PUBLICACAO_SEM_CICLO_NOVO ' + JSON.stringify({ciclo, status: runtime.status})); process.exit(0); }
 const pasta = join(dir, 'cycle-' + ciclo);
 if (!existsSync(pasta)) { console.log('SHANTI_PUBLICACAO_SEM_PASTA ' + JSON.stringify({ciclo})); process.exit(0); }
+// Cada ciclo sobe uma vez: com os agentes pausados o runtime fica no mesmo ciclo, e as execuções seguintes não
+// repetem o commit (o estado de cada execução vai em registro/agentes/STATUS.json, pelo saude.mjs).
+const publicado = lerJson(join(dir, 'PUBLICADO.json'));
+if (publicado && publicado.ciclo === ciclo) { console.log('SHANTI_PUBLICACAO_JA_FEITA ' + JSON.stringify({ciclo, em: publicado.em})); process.exit(0); }
 
 // Máscara: chaves de API e tokens conhecidos, cabeçalhos de autenticação, valores de variáveis com nome de segredo.
 const SEGREDOS = [
@@ -131,6 +135,7 @@ try {
   if (r.status !== 0) throw Error('commit falhou: ' + mascarar(r.stderr || r.stdout).slice(0, 300));
   r = git(['push', '-q', 'origin', `HEAD:refs/heads/${branch}`], w);
   if (r.status !== 0) throw Error('push falhou: ' + mascarar(r.stderr).slice(0, 300));
+  writeFileSync(join(dir, 'PUBLICADO.json'), JSON.stringify({ciclo, branch, em: new Date().toISOString()}) + '\n');
   console.log('SHANTI_PUBLICACAO_OK ' + JSON.stringify({ciclo, repo, branch, pasta: alvo, arquivos: Object.keys(saida).length}));
 } catch (e) {
   console.log('SHANTI_PUBLICACAO_FALHOU ' + JSON.stringify({ciclo, erro: mascarar(String(e.message || e)).slice(0, 400)}));
