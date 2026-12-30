@@ -104848,6 +104848,70 @@
    "todos_padrao": true,
    "sem_print_axioms": false,
    "segundos": 469
+  },
+  "ATK.NSFechamentoC": {
+   "historico": [
+    {
+     "lote": "local-pino-20261230",
+     "modulo": "ATK.NSFechamentoC",
+     "arquivo": "atk-kernel/ATK/NSFechamentoC.lean",
+     "sha256": "dc0ba225da4408e00f510ec47738698dfe627baae3073667c03d50ff8103674e",
+     "estado": "COMPILADO",
+     "compilou": true,
+     "auditoria_ok": true,
+     "erros": [],
+     "axiomas": {
+      "ATK.NSFechamentoC.fcBreakdownR3": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ],
+      "ATK.NSFechamentoC.clayC": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ],
+      "ATK.NSFechamentoC.navierStokes": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ],
+      "NavierStokes.ComparatorBridge.navier_stokes_breakdown_R3": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     "todos_padrao": true,
+     "sem_print_axioms": false,
+     "leanchecker": {
+      "modulos": 595,
+      "falhas": 0,
+      "escopo": "591 módulos portados (atk-kernel/NavierStokes) + ATK.FCNavierStokes, ATK.Exact, ATK.BealDescent, ATK.NSBridge"
+     },
+     "build_do_zero": {
+      "modulos": 591,
+      "falhas": 0,
+      "diretorio": "limpo",
+      "inicio": "2026-12-30T00:46:38Z",
+      "fim": "2026-12-30T01:41:04Z",
+      "log": "registro/ns_externo_C_20261230/run.log"
+     },
+     "pino": {
+      "lean": "leanprover/lean4:v4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+     },
+     "origem": {
+      "repositorio": "https://github.com/openai/NavierStokesAndEuler",
+      "commit": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+      "licenca": "Apache-2.0",
+      "proveniencia": "atk-kernel/NavierStokes/PROVENANCE.json"
+     },
+     "anticircular": "nenhum axioma próprio, sorry, native_decide, implemented_by, extern ou unsafe no fecho; o tipo de navier_stokes_breakdown_R3 é exatamente ATK.NSBridge.FCBreakdownR3 (checado por elaboração); ATK.Exact.ClayC não é hipótese de nenhum passo",
+     "alcance": "alternativa (C) do Clay (explosão em ℝ³ com força suave). Não é a folha NS do FINAL_ROOT (ATK.ClosedMathReal.NSReal, alternativa (A) sem força), que segue aberta. Baixa no registro mestre: decisão do usuário.",
+     "commit_fonte": null
+    }
+   ]
   }
  },
  "lotes": [
@@ -106229,9 +106293,9 @@
   }
  ],
  "resumo": {
-  "atualizado_em": "2026-12-29T19:05:37Z",
+  "atualizado_em": "2026-12-30T01:41:52Z",
   "contagem": {
-   "COMPILADO": 748,
+   "COMPILADO": 749,
    "ARQUIVO_REMOVIDO": 6
   },
   "corrigir": [],
