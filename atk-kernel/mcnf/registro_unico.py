@@ -29,8 +29,11 @@ import json
 import os
 import re
 import subprocess
+import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)  # `python3 -I` não põe a pasta do script no sys.path
+import vetor_estrutural  # noqa: E402  (Lei de Integridade Vetorial: vetor ao lado de cada lacuna)
 RAIZ = os.path.dirname(AQUI)
 REPO = os.path.dirname(RAIZ)
 SAIDA = os.path.join(REPO, "registro")
@@ -682,7 +685,8 @@ def main():
     for nome, d in (("GLOBAL_STATE.json", estado), ("EVIDENCE_REGISTRY.json", evid), ("AGENT_TASK_QUEUE.json", fila)):
         caminho = os.path.join(SAIDA, nome)
         if os.path.exists(caminho):
-            d = unir(d, json.load(open(caminho, encoding="utf-8")))
+            d = unir(d, vetor_estrutural.remover_vetores(json.load(open(caminho, encoding="utf-8"))))
+        d = vetor_estrutural.vetorizar(d, f"registro/{nome}")
         sem_nulos(d, nome)
         with open(os.path.join(SAIDA, nome), "w", encoding="utf-8") as f:
             json.dump(d, f, ensure_ascii=False, indent=1)
