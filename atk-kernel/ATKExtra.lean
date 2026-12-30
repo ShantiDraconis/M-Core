@@ -463,3 +463,4 @@ import ATK.ResidualMellinGuards
 import ATK.ResidualExactBounds
 import ATK.GramDeterminante
 import ATK.GramVasyunin
+import ATK.DualidadeOrientada
