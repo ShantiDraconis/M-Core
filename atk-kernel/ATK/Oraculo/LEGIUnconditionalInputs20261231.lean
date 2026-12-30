@@ -1,0 +1,50 @@
+import ATK.Oraculo.LEGIMathBlocks20261231
+import ATK.BealAllPrimeStrict20261231
+
+namespace ATK.Oraculo.LEGI
+open ATK.Termos ATK.BealFermatDescent ATK.BealOddPrimeSumChannel
+
+/-- Only propositions actually inhabited by certified terms. These
+are independent inputs and exclusions, not the eleven universal leaves. -/
+structure UnconditionalInputs : Prop where
+  rhBridge : ATK.Conditional.Riemann.BaezDuarteCriterion
+  nsBridge : NS.ponteB3 ATK.LigacaoNS.modeloNS
+  cookLevin : ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT
+  mordellWeil : ATK.LigacaoBSD.MordellWeil
+  oddQuarticEvenCubic :
+    ∀ a b c u v w : ℕ, 0<a → 0<b → 0<c → 0<u → 0<v → 0<w →
+      a%2=1 → a.Coprime b → 2∣v → 2∣w → a^(4*u)+b^(3*v)≠c^(3*w)
+  sumNoChannel :
+    ∀ a b c p q : ℕ, p.Prime → Odd p → 2<q → 0<a → 0<b → 0<c → a.Coprime b →
+      (∀ l : ℕ, l.Prime → l∣c → l≠p → ¬p∣l-1) → a^p+b^p≠c^q
+  sumPrimePowerOutput :
+    ∀ a b p q k : ℕ, p.Prime → Odd p → 2<q → 0<a → 0<b → a.Coprime b →
+      a^p+b^p≠(p^k)^q
+  sumChannel :
+    ∀ a b c x y z : ℕ, 0<a → 0<b → 0<c → 2<z → a.Coprime b →
+      a^x+b^y=c^z → SumPrimeRestriction c x y
+
+/-- A concrete unconditional inhabitant. No FolhasLEGI, conjecture, or
+metadata proof is used in its construction. -/
+theorem unconditionalInputs : UnconditionalInputs where
+  rhBridge := ATK.BaezDuarteBridge.baezDuarteCriterion
+  nsBridge := ATK.NSCriterio.criterio
+  cookLevin := ATK.CookLevinNP.cookLevin
+  mordellWeil := ATK.MordellWeilGeral.mordellWeil
+  oddQuarticEvenCubic := fun _ _ _ _ _ _ => q4_odd_both_even_no_solution
+  sumNoChannel := fun _ _ _ _ _ => no_sum_without_prime_channel
+  sumPrimePowerOutput := fun _ _ _ _ _ => no_sum_prime_power_output
+  sumChannel := fun _ _ _ _ _ _ => sum_prime_restriction_of_solution
+
+/-- Integrates the real mathematical inputs with the original producer,
+not by manufacturing a remaining terminal leaf. -/
+theorem closedMathReal_of_remaining_TERMINAL
+    {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
+    (O : OpenMathLEGI H Y) (B : KnownBridgesLEGI H Y) :
+    ATK.ClosedMathReal.ClosedMathRealAlvo H Y :=
+  closedMathReal_of_open_and_bridges O B
+
+#print axioms unconditionalInputs
+#print axioms closedMathReal_of_remaining_TERMINAL
+end ATK.Oraculo.LEGI

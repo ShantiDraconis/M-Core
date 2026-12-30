@@ -1,0 +1,3 @@
+# LEGI: unconditional actual inputs
+ATK.Oraculo.LEGI.unconditionalInputs inhabits UnconditionalInputs without hypotheses: B1 Baez–Duarte bridge; NS B3; Cook–Levin; Mordell–Weil; infinite odd-quartic/even-cubic exclusion; sum with no prime channel exclusion; sum with prime-power output exclusion; sum prime channel producer. These 8 facts are universally quantified within their exact domain; they are not the eight genuinely open native producers, nor the eleven terminal leaves. Their direct original transport was certified in rounds 512–514. No conjecture introduced as premise. The conditional consumer still requires OpenMathLEGI and KnownBridgesLEGI.
+448 pending, 0/11, 0/7. No added expense or main merge.
