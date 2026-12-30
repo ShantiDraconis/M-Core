@@ -1,3 +1,5 @@
+import ATK.LEGI.GeneticReconstruction
+import ATK.LEGI.QuantumCosmic
 import ATK.LEGI.GeneticLogic
 import ATK.LEGI.Spectral
 import ATK.LEGI.Arithmetic
