@@ -1,3 +1,4 @@
+import ATK.BSDContinuationBound
 import Mathlib.Basic.ENNReal.Basic
 import Mathlib.SetTheory.Cardinal.Finite
 import ATK.FinalRootSpec
@@ -267,3 +268,74 @@ end ATK.CadeiaCompleta
 
 #print axioms ATK.CadeiaCompleta.final_root_iff_exact_boundary
 #print axioms ATK.CadeiaCompleta.exact_boundary_refutes
+
+namespace ATK.CadeiaCompleta
+open ATK.ClosedMathReal
+
+/-- The full BSD residual already carries refined O7 and hence analytic
+continuation. This is not an independent unconditional modularity proof. -/
+theorem modularidade_de_sem_obstrucoes
+    {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
+    (w : SemObstrucoes H Y) : ATK.LigacaoBSD.Modularidade := by
+  have hFull := (ATK.Obstrucoes.bsd_iff_sem_obstrucao ATK.BSDRefinada.modeloCompleto).mpr
+    w.1.2.2.2.2
+  exact ATK.BSDContinuationBound.modularidade_of_refined hFull.2
+
+/-- Full refined BSD already implies the exact continuation required by
+the fidelity bridge, even in the reverse direction. -/
+theorem modularidade_de_alvo
+    {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
+    (h : ClosedMathRealAlvo H Y) : ATK.LigacaoBSD.Modularidade :=
+  ATK.BSDContinuationBound.modularidade_of_refined
+    (ATK.BSDRefinada.refinedOpen_iff.mpr h.1.2.2.2.2.2)
+
+/-- No extra bridge premise is needed to equate the full existing targets
+to their full residual obstruction spaces. -/
+theorem alvo_iff_sem_obstrucoes_proved_modularidade
+    {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}} :
+    ClosedMathRealAlvo H Y ↔ SemObstrucoes H Y :=
+  ⟨fun h => (alvo_iff_sem_obstrucoes (modularidade_de_alvo h)).mp h,
+    fun w => (alvo_iff_sem_obstrucoes (modularidade_de_sem_obstrucoes w)).mpr w⟩
+
+/-- The BSD low rank and Hodge known-case bridges are projections of the
+full residual witnesses. YM reconstruction remains a separate input for
+the original, stronger FINAL_ROOT specification. -/
+theorem pontes_de_sem_obstrucoes
+    {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
+    (hYM : ATK.Termos.YM.ponteB7 Y) (w : SemObstrucoes H Y) : Pontes H Y := by
+  have hFull := (ATK.Obstrucoes.bsd_iff_sem_obstrucao ATK.BSDRefinada.modeloCompleto).mpr
+    w.1.2.2.2.2
+  have hHodge := (ATK.Obstrucoes.hodge_iff_sem_obstrucao H).mpr w.2.1
+  exact ⟨modularidade_de_sem_obstrucoes w,
+    ((ATK.Termos.BSD.decomposicao ATK.BSDRefinada.modeloCompleto).mp hFull).1,
+    ((ATK.Termos.Hodge.decomposicao H).mp hHodge).1, hYM⟩
+
+/-- Exact original FINAL_ROOT: four bridge fields reduced to one independent
+bridge input when the full residuals are already supplied. No leaf producer
+is assumed proven, and both genuine converse hypotheses remain visible. -/
+theorem final_root_iff_reduced_obstructions
+    {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
+    (hE : ATK.PonteNS.EnstrofiaGlobal) (hC : ATK.ResiduoYM.OSConverse Y)
+    (c f pr e : Prop) :
+    Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) ↔
+      c ∧ f ∧ pr ∧ e ∧ ATK.Termos.YM.ponteB7 Y ∧ SemObstrucoes H Y := by
+  constructor
+  · intro h
+    obtain ⟨hc,hf,hpr,he,p,w⟩ := (final_root_iff_sem_obstrucoes hE hC c f pr e).mp h
+    exact ⟨hc,hf,hpr,he,p.ymB7,w⟩
+  · rintro ⟨hc,hf,hpr,he,hYM,w⟩
+    exact (final_root_iff_sem_obstrucoes hE hC c f pr e).mpr
+      ⟨hc,hf,hpr,he,pontes_de_sem_obstrucoes hYM w,w⟩
+
+end ATK.CadeiaCompleta
+
+#print axioms ATK.CadeiaCompleta.modularidade_de_sem_obstrucoes
+#print axioms ATK.CadeiaCompleta.modularidade_de_alvo
+#print axioms ATK.CadeiaCompleta.alvo_iff_sem_obstrucoes_proved_modularidade
+#print axioms ATK.CadeiaCompleta.pontes_de_sem_obstrucoes
+#print axioms ATK.CadeiaCompleta.final_root_iff_reduced_obstructions
