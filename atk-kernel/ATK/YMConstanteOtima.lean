@@ -1,4 +1,5 @@
-import ATK.OSTransferencia
+import Mathlib
+import ATK.ExponentialPolynomialExact20261230
 
 /-!
 # Constante ótima de absorção de prefatores polinomiais (Yang–Mills, 30/12/2026)
@@ -229,37 +230,38 @@ theorem constant_inverse_existsUnique (N : ℕ) (hN : 1 ≤ N) {C : ℝ} (hC : 1
 
 
 
-/-! ## Consumidor espectral: a lacuna OS com prefator polinomial
+/-! ## Ligação com `ATK.ExponentialPolynomialExact20261230`
 
-Se as correlações conexas decaem como `C (1 + t)^N e^{−m t}`, o prefator polinomial não custa
-nada na lacuna: para cada `r < m` ele é absorvido pela constante ótima `K(N, m − r)` e
-`ATK.OSTransferencia.DadosOS.lacuna_OS` dá a taxa `r`; no limite `r ↑ m` sai a taxa `m`. -/
+`ATK.OSPolynomialClustering.polynomial_absorb` (outra frente) dá alguma constante `A` com
+`C (1 + t)^N e^{−m t} ≤ A e^{−r t}`; `ATK.OSPolynomialClustering.lacuna_OS_polynomial` a usa na
+lacuna OS. Aqui a menor dessas constantes é exatamente `C · K(N, m − r)`. -/
 
-open ATK.OSTransferencia in
-open scoped InnerProductSpace in
-theorem lacuna_OS_polinomial {V : Type*} [AddCommGroup V] [Module ℂ V] (D : DadosOS V)
-    {m : ℝ} (N : ℕ)
-    (hclu : ∀ f : V, ∃ C, ∀ t, 0 ≤ t →
-      ‖D.B f (D.S t f) - D.B f D.Ω * D.B D.Ω f‖ ≤ C * ((1 + t) ^ N * exp (-(m * t))))
-    (w : D.Hil) (hw : ⟪D.ι D.Ω, w⟫_ℂ = 0) (t : ℝ) (ht : 0 ≤ t) :
-    ‖D.P t w‖ ≤ exp (-(m * t)) * ‖w‖ := by
-  have hr : ∀ r, r < m → ‖D.P t w‖ ≤ exp (-(r * t)) * ‖w‖ := by
-    intro r hrm
-    apply D.lacuna_OS _ w hw t ht
-    intro f
-    obtain ⟨C, hC⟩ := hclu f
-    have hC0 : 0 ≤ C := by
-      have := (norm_nonneg _).trans (hC 0 le_rfl); simpa using this
-    refine ⟨C * optimalConstant N (m - r), fun s hs => (hC s hs).trans ?_⟩
-    rw [mul_assoc]
-    apply mul_le_mul_of_nonneg_left _ hC0
-    exact (spectral_budget_iff N hrm).mpr le_rfl s hs
-  have hlim : Filter.Tendsto (fun r => exp (-(r * t)) * ‖w‖) (nhdsWithin m (Iio m))
-      (nhds (exp (-(m * t)) * ‖w‖)) := by
-    apply tendsto_nhdsWithin_of_tendsto_nhds
-    exact ((continuous_exp.comp ((continuous_id.mul continuous_const).neg)).mul
-      continuous_const).tendsto m
-  exact ge_of_tendsto hlim (eventually_nhdsWithin_of_forall fun r hr' => hr r hr')
+theorem polynomial_absorb_optimal (N : ℕ) {m r C : ℝ} (hr : r < m) (hC : 0 < C) :
+    IsLeast {A : ℝ | ∀ t, 0 ≤ t → C * (1 + t) ^ N * exp (-(m * t)) ≤ A * exp (-(r * t))}
+      (C * optimalConstant N (m - r)) := by
+  constructor
+  · intro t ht
+    have := (spectral_budget_iff N hr).mpr le_rfl t ht
+    calc C * (1 + t) ^ N * exp (-(m * t)) = C * ((1 + t) ^ N * exp (-(m * t))) := by ring
+      _ ≤ C * (optimalConstant N (m - r) * exp (-(r * t))) := mul_le_mul_of_nonneg_left this hC.le
+      _ = C * optimalConstant N (m - r) * exp (-(r * t)) := by ring
+  · intro A hA
+    have hK : optimalConstant N (m - r) ≤ A / C := by
+      apply (spectral_budget_iff N hr).mp
+      intro t ht
+      have h := hA t ht
+      rw [div_mul_eq_mul_div, le_div_iff₀ hC]
+      calc (1 + t) ^ N * exp (-(m * t)) * C = C * (1 + t) ^ N * exp (-(m * t)) := by ring
+        _ ≤ A * exp (-(r * t)) := h
+    rw [le_div_iff₀ hC] at hK
+    linarith
+
+/-- A constante existencial da outra frente nunca é menor que `C · K(N, m − r)`. -/
+theorem polynomial_absorb_ge_optimal (N : ℕ) {m r C : ℝ} (hr : r < m) (hC : 0 < C) :
+    ∃ A, (∀ t, 0 ≤ t → C * (1 + t) ^ N * exp (-(m * t)) ≤ A * exp (-(r * t))) ∧
+      C * optimalConstant N (m - r) ≤ A := by
+  obtain ⟨A, hA⟩ := ATK.OSPolynomialClustering.polynomial_absorb hr hC.le N
+  exact ⟨A, hA, (polynomial_absorb_optimal N hr hC).2 hA⟩
 
 end ATK.YMConstanteOtima
 
@@ -271,4 +273,5 @@ end ATK.YMConstanteOtima
 #print axioms ATK.YMConstanteOtima.spectral_budget_unique
 #print axioms ATK.YMConstanteOtima.optimal_strictAntiOn
 #print axioms ATK.YMConstanteOtima.constant_inverse_existsUnique
-#print axioms ATK.YMConstanteOtima.lacuna_OS_polinomial
+#print axioms ATK.YMConstanteOtima.polynomial_absorb_optimal
+#print axioms ATK.YMConstanteOtima.polynomial_absorb_ge_optimal
