@@ -356,3 +356,168 @@ theorem rh_of_schur_unbounded
 #print axioms schur_budget
 #print axioms rh_of_schur_unbounded
 end ATK.GramSchur
+
+/-! ## Fronteira finita quantitativa e zero variacional orientado
+
+A célula recíproca factorial e a cauda real partilham o mesmo coeficiente S.
+O piso é válido para todo vetor, não supõe RH e não é uniforme em N.
+-/
+namespace ATK.GramSchur
+open MeasureTheory Set Filter Topology
+open ATK.Conditional.Riemann
+open ATK.BaezDuarteBridge
+
+noncomputable def factorialFloor (N : ℕ) : ℝ :=
+  (1 / (N.factorial : ℝ) - 1 / ((N.factorial : ℝ) + 1)) / 4
+
+theorem factorialFloor_pos (N : ℕ) : 0 < factorialFloor N := by
+  have h : (0 : ℝ) < N.factorial := by exact_mod_cast Nat.factorial_pos N
+  unfold factorialFloor
+  have h' := one_div_lt_one_div_of_lt h (show (N.factorial : ℝ) < (N.factorial : ℝ) + 1 by linarith)
+  linarith
+
+theorem factorialFloor_le_quarter (N : ℕ) : factorialFloor N ≤ 1 / 4 := by
+  have h : (1 : ℝ) ≤ N.factorial := by exact_mod_cast Nat.factorial_pos N
+  have h' : (1 : ℝ) / N.factorial ≤ 1 := (div_le_one (by positivity)).mpr h
+  have hp : 0 ≤ (1 : ℝ) / ((N.factorial : ℝ) + 1) := by positivity
+  unfold factorialFloor
+  linarith
+
+theorem factorial_cell_residual {N : ℕ} (c : Fin N → ℝ) {t : ℝ}
+    (ht : t ∈ ATK.OmegaGramL2.step N.factorial) :
+    res c t = 1 - tailS c * Int.fract (1 / t) := by
+  have hL : 1 ≤ N.factorial := Nat.factorial_pos N
+  have hF : ATK.GramBaezDuarte.F c t = ATK.GramBaezDuarte.S c * Int.fract (1 / t) := by
+    rw [ATK.GramBaezDuarte.F_decomp]
+    have hz : (∑ k : Fin N, c k * ATK.RhoIndependente.rho (K := ℝ) (k.val + 1) t) = 0 := by
+      refine Finset.sum_eq_zero fun k _ => ?_
+      rw [ATK.RelacionalDN.nb_rho_zero_of_dvd (Nat.succ_pos _)
+        (Nat.dvd_factorial (Nat.succ_pos _) k.isLt) hL ht, mul_zero]
+    rw [hz, zero_add]
+  change chi t - ATK.GramBaezDuarte.F c t = _
+  rw [hF, ATK.RiemannFaithful.chi_of_mem (ATK.OmegaGramL2.step_subset _ hL ht)]
+  rfl
+
+theorem factorialFloor_le_residualSq {N : ℕ} (c : Fin N → ℝ) :
+    factorialFloor N ≤ residualSq N c := by
+  by_cases hS : (1 / 4 : ℝ) ≤ tailS c ^ 2
+  · exact (factorialFloor_le_quarter N).trans (hS.trans (tailS_sq_le c))
+  · have hs : tailS c < 1 / 2 := by
+      by_contra! hh
+      have hp := mul_nonneg (sub_nonneg.mpr hh) (show 0 ≤ tailS c + 1 / 2 by linarith)
+      nlinarith
+    have hpt : ∀ t ∈ ATK.OmegaGramL2.step N.factorial, (1 / 4 : ℝ) ≤ res c t ^ 2 := by
+      intro t ht
+      rw [factorial_cell_residual c ht]
+      have hf := Int.fract_nonneg (1 / t)
+      have hf' := (Int.fract_lt_one (1 / t)).le
+      have hh : tailS c * Int.fract (1 / t) ≤ 1 / 2 := by
+        calc tailS c * Int.fract (1 / t) ≤ (1 / 2) * Int.fract (1 / t) :=
+          mul_le_mul_of_nonneg_right hs.le hf
+        _ ≤ 1 / 2 := by linarith
+      nlinarith [sq_nonneg (1 / 2 - tailS c * Int.fract (1 / t))]
+    have hL : 1 ≤ N.factorial := Nat.factorial_pos N
+    have hsub : ATK.OmegaGramL2.step N.factorial ⊆ Ioi (0 : ℝ) :=
+      fun t ht => (ATK.OmegaGramL2.step_subset _ hL ht).1
+    have hi := integrable_res_sq c
+    have hm : MeasurableSet (ATK.OmegaGramL2.step N.factorial) := measurableSet_Ioc
+    have hconst : IntegrableOn (fun _ : ℝ => (1 / 4 : ℝ))
+        (ATK.OmegaGramL2.step N.factorial) := by
+      unfold ATK.OmegaGramL2.step
+      exact integrableOn_const (by simp)
+    have hval : ∫ t in ATK.OmegaGramL2.step N.factorial, (1 / 4 : ℝ) = factorialFloor N := by
+      unfold ATK.OmegaGramL2.step factorialFloor
+      have h : (0 : ℝ) < N.factorial := by exact_mod_cast Nat.factorial_pos N
+      have hle := (one_div_lt_one_div_of_lt h (show (N.factorial : ℝ) < (N.factorial : ℝ) + 1 by linarith)).le
+      rw [setIntegral_const, Measure.real, Real.volume_Ioc, ENNReal.toReal_ofReal (sub_nonneg.mpr hle)]
+      simp [smul_eq_mul]
+      ring
+    rw [← hval]
+    calc _ ≤ ∫ t in ATK.OmegaGramL2.step N.factorial, res c t ^ 2 :=
+        setIntegral_mono_on hconst (hi.mono_set hsub) hm hpt
+      _ ≤ residualSq N c := by
+        rw [residualSq_eq_res]
+        exact setIntegral_mono_set hi (Eventually.of_forall fun t => sq_nonneg _) hsub.eventuallyLE
+
+theorem factorialFloor_le_DN (N : ℕ) : factorialFloor N ≤ DN N := by
+  rw [ATK.GramBaezDuarte.DN_attained]
+  exact factorialFloor_le_residualSq _
+
+theorem exactCompression_lt_one (N : ℕ) :
+    ATK.RiemannConcrete.exactCompression N < 1 := by
+  have h := ATK.RiemannConcrete.exactCompression_step N
+  have hp := ATK.RelacionalDN.DN_pos (N + 1)
+  have hn := ATK.RelacionalDN.DN_pos N
+  by_contra! hh
+  have hx := mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hh) hn.le
+  linarith
+
+theorem schur_normalized_strict (N : ℕ) :
+    uN N ^ 2 / (sN N * DN N) < 1 := by
+  rw [← exactCompression_eq_schur]
+  exact exactCompression_lt_one N
+
+theorem DN_positive_approach_iff :
+    (∃ p : ATK.OrientedZero.PositiveApproach, p.trace = DN) ↔ RiemannHypothesis := by
+  rw [ATK.NecessidadeRH.rh_iff_DN]
+  constructor
+  · rintro ⟨p, hp⟩
+    rw [← hp]
+    exact ATK.OrientedZero.positive_scalar_limit p
+  · intro h
+    exact ⟨⟨DN, tendsto_nhdsWithin_iff.mpr
+      ⟨h, Eventually.of_forall ATK.RelacionalDN.DN_pos⟩⟩, rfl⟩
+
+theorem DN_uniform_floor_iff_not_RH :
+    (∃ L : ℝ, 0 < L ∧ ∀ N, L ≤ DN N) ↔ ¬ RiemannHypothesis := by
+  rw [ATK.NecessidadeRH.rh_iff_DN]
+  constructor
+  · exact ATK.RelacionalDN.cota_uniforme_refuta_O1
+  · intro h
+    have hne : (⨅ N, DN N) ≠ 0 := fun he =>
+      h (ATK.RiemannConcrete.O1_iff_iInf_zero.mpr he)
+    have hnn : 0 ≤ ⨅ N, DN N := le_ciInf ATK.Conditional.Riemann.DN_nonneg
+    have hb : BddBelow (Set.range DN) := ⟨0, by rintro _ ⟨n, rfl⟩; exact DN_nonneg n⟩
+    exact ⟨_, lt_of_le_of_ne hnn (Ne.symm hne), fun n => ciInf_le hb n⟩
+
+#print axioms factorialFloor_pos
+#print axioms factorialFloor_le_quarter
+#print axioms factorial_cell_residual
+#print axioms factorialFloor_le_residualSq
+#print axioms factorialFloor_le_DN
+#print axioms exactCompression_lt_one
+#print axioms schur_normalized_strict
+#print axioms DN_positive_approach_iff
+#print axioms DN_uniform_floor_iff_not_RH
+end ATK.GramSchur
+
+namespace ATK.GramSchur
+open ATK.Conditional.Riemann
+
+theorem factorialFloor_eq_inv (N : ℕ) :
+    factorialFloor N = 1 / (4 * (N.factorial : ℝ) * ((N.factorial : ℝ) + 1)) := by
+  have h : (0 : ℝ) < N.factorial := by exact_mod_cast Nat.factorial_pos N
+  unfold factorialFloor
+  field_simp
+  ring
+
+/-- Cota uniforme em todos os vetores de uma dimensão fixa, não em N. -/
+theorem exactCompression_le_one_sub_floor (N : ℕ) :
+    ATK.RiemannConcrete.exactCompression N ≤ 1 - factorialFloor (N + 1) := by
+  have h := ATK.RiemannConcrete.exactCompression_step N
+  have h1 := (ATK.RiemannConcrete.exactCompression_bounds N).2
+  have h2 := ATK.RiemannConcrete.DN_le_one N
+  have h3 := factorialFloor_le_DN (N + 1)
+  have h4 := mul_le_mul_of_nonneg_left h2 (sub_nonneg.mpr h1)
+  rw [mul_one, ← h] at h4
+  linarith
+
+theorem schur_normalized_le_one_sub_floor (N : ℕ) :
+    uN N ^ 2 / (sN N * DN N) ≤ 1 - factorialFloor (N + 1) := by
+  rw [← exactCompression_eq_schur]
+  exact exactCompression_le_one_sub_floor N
+
+#print axioms factorialFloor_eq_inv
+#print axioms exactCompression_le_one_sub_floor
+#print axioms schur_normalized_le_one_sub_floor
+end ATK.GramSchur
