@@ -4135,4 +4135,416 @@ theorem failure_horizon_le_angularSafeTime (ν : ℝ) (hν : 0<ν)
 
 #print axioms angularSafeTime_physical
 #print axioms failure_horizon_le_angularSafeTime
+
+
+/-- The radial variance is strictly positive for every genuine nonzero continuous
+Fourier slice of positive critical energy. A nonzero continuous density cannot
+be supported on a single frequency sphere. -/
+theorem critical_interpolation_strict {f : E3 → C3} (hf : Continuous f)
+    {C1 C2 C3' : ℝ} (h1 : Cota 3 C1 f) (h2 : Cota 4 C2 f) (h3 : Cota 5 C3' f)
+    (hX : 0 < momentPower 1 f) :
+    (Q 1 f)^2 < momentPower 1 f * momentPower 3 f := by
+  let X := momentPower 1 f
+  let E := Q 1 f
+  let Y := momentPower 3 f
+  let a := E / X
+  let g := fun ξ : E3 => ‖ξ‖ * (‖ξ‖ - a)^2 * ‖f ξ‖^2
+  have hgc : Continuous g := by unfold g; fun_prop
+  have hgn : ∀ ξ, 0 ≤ g ξ := fun ξ => by unfold g; positivity
+  have hI1 := momentPower_integrable hf 1 h1
+  have hI2 := integrable_Q (k:=1) (m:=4) (by decide) hf h2
+  have hI3 := momentPower_integrable hf 3 h3
+  have hge : g = fun ξ : E3 => (‖ξ‖^3*‖f ξ‖^2 - (2*a)*(‖ξ‖^(2*1)*‖f ξ‖^2)) + a^2*(‖ξ‖^1*‖f ξ‖^2) := by
+    funext ξ
+    unfold g
+    ring
+  have hIg : Integrable g := by
+    rw [hge]
+    exact (hI3.sub (hI2.const_mul (2*a))).add (hI1.const_mul (a^2))
+  have hval : (∫ ξ, g ξ) = Y - 2*a*E + a^2*X := by
+    have hi := integral_add (hI3.sub (hI2.const_mul (2*a))) (hI1.const_mul (a^2))
+    change (∫ ξ : E3, (‖ξ‖^3*‖f ξ‖^2 - (2*a)*(‖ξ‖^(2*1)*‖f ξ‖^2)) + a^2*(‖ξ‖^1*‖f ξ‖^2)) =
+      (∫ ξ : E3, ‖ξ‖^3*‖f ξ‖^2 - (2*a)*(‖ξ‖^(2*1)*‖f ξ‖^2)) +
+      (∫ ξ : E3, a^2*(‖ξ‖^1*‖f ξ‖^2)) at hi
+    rw [integral_sub hI3 (hI2.const_mul (2*a)),integral_const_mul,integral_const_mul] at hi
+    rw [hge]
+    exact hi
+  by_contra! hn
+  change X*Y ≤ E^2 at hn
+  have hX' : 0<X := hX
+  have hval' : X*(∫ ξ,g ξ)=X*Y-E^2 := by
+    rw [hval]
+    dsimp [a]
+    field_simp [hX'.ne'] <;> ring
+  have hzero : (∫ ξ,g ξ)=0 := by
+    have hi : 0 ≤ ∫ ξ,g ξ := integral_nonneg (show 0≤g from hgn)
+    apply le_antisymm _ hi
+    by_contra! hp
+    nlinarith only [hval',hn,mul_pos hX' hp]
+  have hae := (integral_eq_zero_iff_of_nonneg_ae (Eventually.of_forall hgn) hIg).mp hzero
+  have heq : g = fun _ => 0 := (Continuous.ae_eq_iff_eq volume hgc continuous_const).mp hae
+  have hex : ∃ x : E3, ‖x‖ * ‖f x‖^2 ≠ 0 := by
+    by_contra! h
+    have hz : X=0 := by
+      unfold X momentPower
+      simp only [pow_one,h,integral_zero]
+    linarith
+  obtain ⟨x,hx⟩ := hex
+  have hnx : 0<‖x‖ := by
+    by_contra! h
+    exact hx (by rw [le_antisymm h (norm_nonneg _),zero_mul])
+  have hfx : f x ≠ 0 := by
+    intro h
+    exact hx (by simp [h])
+  have hr (y : E3) (hy : 0<‖y‖) (hfy : f y ≠ 0) : ‖y‖=a := by
+    have hz : g y=0 := congrFun heq y
+    unfold g at hz
+    have hf' := norm_pos_iff.mpr hfy
+    by_contra hne
+    exact (ne_of_gt (mul_pos (mul_pos hy (sq_pos_of_ne_zero (sub_ne_zero.mpr hne))) (sq_pos_of_pos hf'))) hz
+  have hxa := hr x hnx hfx
+  have hopen : IsOpen {y : E3 | f y ≠ 0} := isOpen_ne.preimage hf
+  obtain ⟨δ,hδ,hball⟩ := Metric.isOpen_iff.mp hopen x hfx
+  let k := 1+δ/(2*‖x‖)
+  let y := k • x
+  have hk : 0<k := by dsimp [k]; positivity
+  have hdist : dist y x = δ/2 := by
+    rw [dist_eq_norm]
+    change ‖k • x - x‖ = _
+    have he : k • x - x = (k-1) • x := by rw [sub_smul,one_smul]
+    rw [he,norm_smul,Real.norm_eq_abs,abs_of_nonneg (by dsimp [k]; linarith [div_nonneg hδ.le (show 0≤2*‖x‖ by positivity)])]
+    dsimp [k]
+    field_simp [hnx.ne'] <;> ring
+  have hyf : f y ≠ 0 := hball (Metric.mem_ball.mpr (by rw [hdist]; linarith))
+  have hyn : ‖y‖=‖x‖+δ/2 := by
+    unfold y
+    rw [norm_smul,Real.norm_eq_abs,abs_of_pos hk]
+    dsimp [k]
+    field_simp [hnx.ne'] <;> ring
+  have hya := hr y (by rw [hyn]; positivity) hyf
+  linarith
+
+
+/-- At equality of the global critical cap the genuine nonlinear pairing is
+strictly smaller than viscous dissipation; no spectral support can be a sphere. -/
+theorem critical_derivative_strict_at_cap {c T : ℝ} {v : E3 × ℝ → C3}
+    (h : SolF c T v) {t : ℝ} (ht : t ∈ Icc 0 T)
+    (heq : momentPower 1 (fun ξ => v (ξ,t)) = angularCap c) :
+    (∫ ξ, ‖ξ‖^1*(2*inner ℝ (v (ξ,t)) (dv c v (ξ,t)))) < 0 := by
+  let f := fun ξ => v (ξ,t)
+  let Y := momentPower 3 f
+  let J := ∫ ξ, ‖ξ‖*‖f ξ‖*‖Bq f ξ‖
+  obtain ⟨C3,h3⟩ := h.pesos 3
+  obtain ⟨C4,h4⟩ := h.pesos 4
+  obtain ⟨C5,h5⟩ := h.pesos 5
+  have hf := h.cont_slice ht
+  have hX : 0 < momentPower 1 f := by change 0 < momentPower 1 (fun ξ => v (ξ,t)); rw [heq]; exact angularCap_pos h.hc
+  have hY : 0<Y := momentPower3_pos_of_one_pos hf (h5 t ht) hX
+  have hvar := critical_interpolation_strict hf (h3 t ht) (h4 t ht) (h5 t ht) hX
+  have hJ := critical_nonlinear_pairing hf (h4 t ht) (h5 t ht) (fun ξ => h.div (ξ,t))
+  have hJ0 : 0≤J := integral_nonneg fun _ => by positivity
+  have hs : J^2 < (c*Y)^2 := by
+    change J^2≤2*π^5*Y*(Q 1 f)^2 at hJ
+    have hmul := mul_lt_mul_of_pos_left hvar (show 0<2*π^5*Y by positivity)
+    change 2*π^5*Y*(Q 1 f)^2 < 2*π^5*Y*(momentPower 1 f*Y) at hmul
+    have heq' : momentPower 1 f=angularCap c := heq
+    rw [heq'] at hmul
+    have hcap : 2*π^5*angularCap c = c^2 := by
+      rw [angularCap,criticalK_sq]
+      field_simp [Real.pi_ne_zero]
+    have he : 2*π^5*Y*(angularCap c*Y)=(c*Y)^2 := by
+      calc _ = (2*π^5*angularCap c)*Y^2 := by ring
+           _ = _ := by rw [hcap]; ring
+    rw [he] at hmul
+    exact hJ.trans_lt hmul
+  have hJlt := (sq_lt_sq₀ hJ0 (mul_nonneg h.hc.le hY.le)).mp hs
+  have hFi := (integral_sq_le_product
+    (show Measurable (fun ξ => ‖ξ‖*‖f ξ‖*‖Bq f ξ‖) from
+        ((continuous_norm.mul hf.norm).mul (continuous_Bq_slice hf (h4 t ht)).norm).measurable)
+    (momentPower_integrable hf 3 (h5 t ht))
+    ((criticalConvolution_integrable hf (h4 t ht)).const_mul (2*π^5))
+    (fun _ => by positivity) (fun _ => by positivity)
+    (fun ξ => mul_nonneg (by positivity) (criticalConvolution_nonneg f ξ))
+    (fun ξ => by
+      have hh := mul_le_mul_of_nonneg_left (norm_Bq_sq_angular hf (h4 t ht) (fun ξ => h.div (ξ,t)) ξ)
+        (show 0≤‖ξ‖^2*‖f ξ‖^2 by positivity)
+      nlinarith only [hh])).1
+  have hN := integral_mono (integrable_inner_Bil_power h 1 ht) hFi (fun ξ => by
+    have hi : (inner ℂ (v (ξ,t)) (Bil v v (ξ,t))).re≤‖v (ξ,t)‖*‖Bil v v (ξ,t)‖ :=
+      (le_abs_self _).trans ((Complex.abs_re_le_norm _).trans (norm_inner_le_norm _ _))
+    rw [Bil_eq_Bq] at hi
+    simp only [pow_one,Bil_eq_Bq]
+    change ‖ξ‖*(inner ℂ (f ξ) (Bq f ξ)).re ≤ ‖ξ‖*‖f ξ‖*‖Bq f ξ‖
+    calc
+      _ ≤ ‖ξ‖*(‖f ξ‖*‖Bq f ξ‖) := mul_le_mul_of_nonneg_left hi (norm_nonneg ξ)
+      _ = _ := by ring)
+  rw [momentPower_deriv_eq h 1 ht]
+  change -(2*c)*Y+2*(∫ ξ,‖ξ‖^1*(inner ℂ (v (ξ,t)) (Bil v v (ξ,t))).re) < _
+  change (∫ ξ,‖ξ‖^1*(inner ℂ (v (ξ,t)) (Bil v v (ξ,t))).re) ≤ J at hN
+  linarith only [hN,hJlt]
+
+/-- A negative right derivative gives an actually attained smaller value
+strictly before the current local time horizon. -/
+theorem attained_lt_of_right_derivative {F : ℝ → ℝ} {d t T : ℝ}
+    (h : HasDerivWithinAt F d (Icc 0 T) t) (ht : t ∈ Ico 0 T) (hd : d < 0) :
+    ∃ q ∈ Ioo t T, F q < F t := by
+  have hlocal : Icc (0:ℝ) T ∈ 𝓝[Ioi t] t := by
+    refine mem_nhdsWithin.mpr ⟨Iio T,isOpen_Iio,ht.2,?_⟩
+    intro q hq
+    exact ⟨ht.1.trans hq.2.le,hq.1.le⟩
+  have hd' := h.mono_of_mem_nhdsWithin hlocal
+  have hlim := hasDerivWithinAt_iff_tendsto_slope.mp hd'
+  have he : Ioi t \ {t}=Ioi t := by
+    ext x
+    simp only [Set.mem_sdiff,mem_Ioi,mem_singleton_iff]
+    exact ⟨fun h => h.1,fun h => ⟨h,ne_of_gt h⟩⟩
+  rw [he] at hlim
+  have hlt := hlim.eventually_lt_const hd
+  have hT : ∀ᶠ q in 𝓝[Ioi t] t, q < T :=
+    Filter.Eventually.filter_mono nhdsWithin_le_nhds (show ∀ᶠ q in 𝓝 t, q<T from isOpen_Iio.mem_nhds ht.2)
+  have ht' : ∀ᶠ q in 𝓝[Ioi t] t, t < q := self_mem_nhdsWithin
+  letI : (𝓝[Ioi t] t).NeBot := nhdsWithin_Ioi_neBot le_rfl
+  obtain ⟨q,hq,hqt,hqT⟩ := (hlt.and (ht'.and hT)).exists
+  rw [slope_def_field] at hq
+  have hp := (div_lt_iff₀ (sub_pos.mpr hqt)).mp hq
+  exact ⟨q,⟨hqt,hqT⟩,by linarith⟩
+
+theorem angular_closed_slice_attains_entry {c T : ℝ} {v : E3 × ℝ → C3}
+    (h : SolF c T v) {t : ℝ} (ht : t ∈ Ico 0 T)
+    (hcap : momentPower 1 (fun ξ => v (ξ,t)) ≤ angularCap c) :
+    ∃ q ∈ Ico 0 T, momentPower 1 (fun ξ => v (ξ,q)) < angularCap c := by
+  rcases hcap.lt_or_eq with hlt | heq
+  · exact ⟨t,ht,hlt⟩
+  · have hder := hasDerivWithinAt_momentPower h 1 (Ico_subset_Icc_self ht)
+    have hneg := critical_derivative_strict_at_cap h (Ico_subset_Icc_self ht) heq
+    obtain ⟨q,hq,hlt⟩ := attained_lt_of_right_derivative hder ht hneg
+    exact ⟨q,⟨ht.1.trans hq.1.le,hq.2⟩,hlt.trans_le hcap⟩
+
+
+/-- All genuine initial data at or below the exact critical cap produce
+a strict entry on the original Fourier solution. -/
+theorem initial_closed_angular_entry (ν : ℝ) (hν : 0<ν) (S : SchwartzMap E3 E3)
+    (hdiv : ∀ x, div S x=0)
+    (hcap : momentPower 1 (v0S S) ≤ angularCap (4*π^2*ν)) :
+    ∃ T : ℝ, 0<T ∧ ∃ v : E3 × ℝ → C3,
+      Sol (dadoNS ν hν S) T v ∧ (∀ p : E3 × ℝ, ip p.1 (v p)=0) ∧
+      (∀ ξ t, v (-ξ,t)=cj (v (ξ,t))) ∧
+      ∃ t : ℝ, t ∈ Ico 0 T ∧
+        momentPower 1 (fun ξ => v (ξ,t)) < angularCap (4*π^2*ν) := by
+  let D := dadoNS ν hν S
+  let T := T₀ D.c D.M₀
+  have hD : DadoSim D := ⟨ip_v0 S hdiv,herm_v0 S⟩
+  have hT := T₀_pos D.hc D.M₀
+  obtain ⟨v,hv,hd,hh⟩ := ext_local hD
+  have hF := solF_of_sol hν hT hv hd hh
+  have hinit : (fun ξ => v (ξ,0))=(v0S S:E3 → C3) :=
+    funext fun ξ => sol_zero hT.le hv ξ
+  obtain ⟨q,hq,hlt⟩ := angular_closed_slice_attains_entry hF
+    (show (0:ℝ)∈Ico 0 T from ⟨le_rfl,hT⟩) (by rwa [hinit])
+  exact ⟨T,hT,v,hv,hd,hh,q,hq,hlt⟩
+
+theorem global_angular_critical_closed (ν : ℝ) (hν : 0<ν) (S : SchwartzMap E3 E3)
+    (hdiv : ∀ x, div S x=0) (hcap : momentPower 1 (v0S S) ≤ 8*ν^2/π) :
+    modeloNS.GlobalSmooth (ν,(S : E3 → E3)) := by
+  obtain ⟨T,hT,v,hv,hd,hh,t,ht,he⟩ := initial_closed_angular_entry ν hν S hdiv
+    (by rwa [angularCap_physical])
+  obtain ⟨B,hB⟩ := O3_of_angular_slice ν hν S hdiv hT hv hd hh ht he
+  by_contra hn
+  obtain ⟨T',_,hS,hblow⟩ := (EnstrophyBlowupCriterion_iff_classical modeloNS).mp ATK.NSCriterio.criterio
+    (ν,(S : E3 → E3)) ⟨hν,⟨S,rfl⟩,hdiv⟩ hn
+  obtain ⟨q,hq,hlt⟩ := hblow B
+  exact (not_lt_of_ge (hB T' hS q hq)) hlt
+
+/-- The residual producer has a strictly smaller initial universe and
+can return a closed rather than strict critical slice. -/
+def HighDataAboveAngularCap : Prop :=
+  ∀ (ν : ℝ) (hν : 0<ν) (S : SchwartzMap E3 E3), (∀ x, div S x=0) →
+    (S : E3 → E3) ≠ (fun _ => 0) →
+    ¬ ATK.NSScaledSmallDataO3.ScaledSmallData ν S →
+    T₀ (dadoNS ν hν S).c (dadoNS ν hν S).M₀ < safeTime (4*π^2*ν) (Q 0 (v0S S)) →
+    ¬ PicardIntegratedCertificate ν hν S →
+    angularCap (4*π^2*ν) < momentPower 1 (v0S S) →
+    ∃ T : ℝ, 0<T ∧ ∃ v : E3 × ℝ → C3,
+      Sol (dadoNS ν hν S) T v ∧ (∀ p : E3 × ℝ, ip p.1 (v p)=0) ∧
+      (∀ ξ t, v (-ξ,t)=cj (v (ξ,t))) ∧
+      ∃ t : ℝ, t ∈ Ico 0 T ∧
+        momentPower 1 (fun ξ => v (ξ,t)) ≤ angularCap (4*π^2*ν)
+
+theorem attained_angular_entry_iff_above_cap :
+    HighDataAttainsAngularEntry ↔ HighDataAboveAngularCap := by
+  constructor
+  · intro h ν hν S hdiv hz hs ht hi hcap
+    have hnot : ¬ AngularCriticalSmallData ν S := by
+      unfold AngularCriticalSmallData
+      rw [←angularCap_physical]
+      exact not_lt_of_ge hcap.le
+    obtain ⟨T,hT,v,hv,hd,hh,t,ht',he⟩ := h ν hν S hdiv hz hs ht hi hnot
+    exact ⟨T,hT,v,hv,hd,hh,t,ht',he.le⟩
+  · intro h ν hν S hdiv hz hs ht hi _
+    by_cases hcap : momentPower 1 (v0S S) ≤ angularCap (4*π^2*ν)
+    · exact initial_closed_angular_entry ν hν S hdiv hcap
+    · obtain ⟨T,hT,v,hv,hd,hh,t,ht',he⟩ :=
+        h ν hν S hdiv hz hs ht hi (lt_of_not_ge hcap)
+      obtain ⟨q,hq,hqcap⟩ := angular_closed_slice_attains_entry
+        (solF_of_sol hν hT hv hd hh) ht' he
+      exact ⟨T,hT,v,hv,hd,hh,q,hq,hqcap⟩
+
+theorem O3_iff_above_angular_cap :
+    EnstrophyAPrioriBound modeloNS ↔ HighDataAboveAngularCap :=
+  O3_iff_attained_angular_entry.trans attained_angular_entry_iff_above_cap
+
+/-- A hypothetical non-global datum has strictly supercritical moment
+on every genuine attained slice, including the equality boundary. -/
+theorem failure_strictly_above_angular_cap (ν : ℝ) (hν : 0<ν) (S : SchwartzMap E3 E3)
+    (hdiv : ∀ x, div S x=0) {T : ℝ} (hT : 0<T)
+    {v : E3 × ℝ → C3} (hv : Sol (dadoNS ν hν S) T v)
+    (hd : ∀ p : E3 × ℝ, ip p.1 (v p)=0)
+    (hh : ∀ ξ t, v (-ξ,t)=cj (v (ξ,t)))
+    (hfail : ¬ modeloNS.GlobalSmooth (ν,(S : E3 → E3))) {t : ℝ}
+    (ht : t ∈ Ico 0 T) :
+    angularCap (4*π^2*ν) < momentPower 1 (fun ξ => v (ξ,t)) := by
+  by_contra! hc
+  obtain ⟨q,hq,he⟩ := angular_closed_slice_attains_entry (solF_of_sol hν hT hv hd hh) ht hc
+  obtain ⟨B,hB⟩ := O3_of_angular_slice ν hν S hdiv hT hv hd hh hq he
+  obtain ⟨T',_,hS,hblow⟩ := (EnstrophyBlowupCriterion_iff_classical modeloNS).mp ATK.NSCriterio.criterio
+    (ν,(S : E3 → E3)) ⟨hν,⟨S,rfl⟩,hdiv⟩ hfail
+  obtain ⟨q',hq',hlt⟩ := hblow B
+  exact (not_lt_of_ge (hB T' hS q' hq')) hlt
+
+#print axioms critical_interpolation_strict
+#print axioms critical_derivative_strict_at_cap
+#print axioms attained_lt_of_right_derivative
+#print axioms angular_closed_slice_attains_entry
+#print axioms initial_closed_angular_entry
+#print axioms global_angular_critical_closed
+#print axioms HighDataAboveAngularCap
+#print axioms attained_angular_entry_iff_above_cap
+#print axioms O3_iff_above_angular_cap
+#print axioms failure_strictly_above_angular_cap
+
+/-- A positive-length window of a hypothetical failure spends strictly
+more than the exact critical dissipation budget. -/
+theorem failure_angular_window_budget_strict (ν : ℝ) (hν : 0<ν) (S : SchwartzMap E3 E3)
+    (hdiv : ∀ x, div S x=0) {T : ℝ} (hT : 0<T)
+    {v : E3 × ℝ → C3} (hv : Sol (dadoNS ν hν S) T v)
+    (hd : ∀ p : E3 × ℝ, ip p.1 (v p)=0)
+    (hh : ∀ ξ t, v (-ξ,t)=cj (v (ξ,t)))
+    (hfail : ¬ modeloNS.GlobalSmooth (ν,(S : E3 → E3)))
+    {s t : ℝ} (hs : 0≤s) (hst : s<t) (ht : t<T) :
+    (Q 0 (fun ξ => v (ξ,t)))^2 +
+        4*(4*π^2*ν)*(angularCap (4*π^2*ν))^2*(t-s) <
+      (Q 0 (fun ξ => v (ξ,s)))^2 := by
+  let c := 4*π^2*ν
+  have hc : 0<c := by positivity
+  have h := solF_of_sol hν hT hv hd hh
+  let a := fun q => Q 0 (fun ξ => v (ξ,q))
+  let b := fun q => Q 1 (fun ξ => v (ξ,q))
+  let f := fun q => a q^2 + 4*c*(angularCap c)^2*q
+  let f' := fun q => -(4*c)*(a q*b q)+4*c*(angularCap c)^2
+  have hsub : Icc s t ⊆ Icc 0 T := fun q hq => ⟨hs.trans hq.1,hq.2.trans ht.le⟩
+  have hderiv : ∀ q ∈ Icc s t, HasDerivWithinAt f (f' q) (Icc s t) q := by
+    intro q hq
+    have h1 := (energy_derivative_exact h (hsub hq)).pow 2
+    have h2 : HasDerivWithinAt (fun x : ℝ => 4*c*(angularCap c)^2*x)
+        (4*c*(angularCap c)^2) (Icc 0 T) q := by
+      simpa using ((hasDerivAt_id q).const_mul (4*c*(angularCap c)^2)).hasDerivWithinAt
+    have h3 := (h1.add h2).mono hsub
+    convert h3 using 1
+    simp only [f',a,b]
+    ring
+  have hn : ∀ q ∈ Icc s t, f' q < 0 := by
+    intro q hq
+    have hcap := failure_strictly_above_angular_cap ν hν S hdiv hT hv hd hh hfail
+      (show q∈Ico 0 T from ⟨hs.trans hq.1,hq.2.trans_lt ht⟩)
+    obtain ⟨C,hC⟩ := h.pesos 4
+    have hI := angular_energy_interpolation (h.cont_slice (hsub hq)) (hC q (hsub hq))
+    have hsq := pow_lt_pow_left₀ hcap (angularCap_pos hc).le (by decide : (2:ℕ)≠0)
+    have hprod : (angularCap c)^2 < a q*b q := hsq.trans_le hI
+    have hm := mul_lt_mul_of_pos_left hprod (show 0<4*c by positivity)
+    dsimp [f']
+    linarith
+  have ha : StrictAntiOn f (Icc s t) := by
+    refine strictAntiOn_of_hasDerivWithinAt_neg (convex_Icc s t)
+      (f' := f') (fun q hq => (hderiv q hq).continuousWithinAt) ?_ ?_
+    · intro q hq
+      exact (hderiv q (interior_subset hq)).mono interior_subset
+    · intro q hq
+      exact hn q (interior_subset hq)
+  have hlt := ha ⟨le_rfl,hst.le⟩ ⟨hst.le,le_rfl⟩ hst
+  dsimp [f] at hlt
+  change a t^2+4*c*(angularCap c)^2*(t-s)<a s^2
+  linarith
+
+theorem global_of_angular_window_closed (ν : ℝ) (hν : 0<ν) (S : SchwartzMap E3 E3)
+    (hdiv : ∀ x, div S x=0) {T : ℝ} (hT : 0<T)
+    {v : E3 × ℝ → C3} (hv : Sol (dadoNS ν hν S) T v)
+    (hd : ∀ p : E3 × ℝ, ip p.1 (v p)=0)
+    (hh : ∀ ξ t, v (-ξ,t)=cj (v (ξ,t)))
+    {s t : ℝ} (hs : 0≤s) (hst : s<t) (ht : t<T)
+    (hbudget : (Q 0 (fun ξ => v (ξ,s)))^2 ≤
+      (Q 0 (fun ξ => v (ξ,t)))^2+4*(4*π^2*ν)*(angularCap (4*π^2*ν))^2*(t-s)) :
+    modeloNS.GlobalSmooth (ν,(S:E3 → E3)) := by
+  by_contra hn
+  exact (not_lt_of_ge hbudget) (failure_angular_window_budget_strict ν hν S hdiv hT hv hd hh hn hs hst ht)
+
+/-- Exact endpoint of the angular safe time, not merely an interval
+strictly beyond it, is sufficient when a genuine slice is available. -/
+theorem global_of_exact_safe_slice (ν : ℝ) (hν : 0<ν) (S : SchwartzMap E3 E3)
+    (hdiv : ∀ x, div S x=0) {T : ℝ} (hT : 0<T)
+    {v : E3 × ℝ → C3} (hv : Sol (dadoNS ν hν S) T v)
+    (hd : ∀ p : E3 × ℝ, ip p.1 (v p)=0)
+    (hh : ∀ ξ t, v (-ξ,t)=cj (v (ξ,t)))
+    (hA : 0<Q 0 (v0S S))
+    (ht : angularSafeTime (4*π^2*ν) (Q 0 (v0S S)) < T) :
+    modeloNS.GlobalSmooth (ν,(S:E3 → E3)) := by
+  let c := 4*π^2*ν
+  let τ := angularSafeTime c (Q 0 (v0S S))
+  have hc : 0<c := by positivity
+  have hτ : 0<τ := by unfold τ angularSafeTime; positivity [angularCap_pos hc]
+  apply global_of_angular_window_closed ν hν S hdiv hT hv hd hh
+    (s:=0) (t:=τ) le_rfl hτ ht
+  have hinit : (fun ξ => v (ξ,0))=(v0S S:E3 → C3) :=
+    funext fun ξ => sol_zero hT.le hv ξ
+  rw [hinit,sub_zero]
+  change Q 0 (v0S S)^2 ≤ (Q 0 (fun ξ => v (ξ,τ)))^2 + 4*c*(angularCap c)^2*τ
+  have he : 4*c*(angularCap c)^2*τ = Q 0 (v0S S)^2 := by
+    dsimp [τ,angularSafeTime]
+    field_simp [hc.ne',(angularCap_pos hc).ne']
+  rw [he]
+  linarith [sq_nonneg (Q 0 (fun ξ => v (ξ,τ)))]
+
+#print axioms failure_angular_window_budget_strict
+#print axioms global_of_angular_window_closed
+#print axioms global_of_exact_safe_slice
+
+/-- A nonzero genuine Gaussian datum lies exactly on the newly included
+critical boundary at viscosity one. It is not a limiting zero or a
+formal equality imposed on an arbitrary density. -/
+theorem gaussianSwirl_exact_angular_boundary :
+    let ε := sqrt (6/π)
+    let S := gaussianSwirl ε
+    (S:E3 → E3) ≠ (fun _ => 0) ∧
+      (∀ x, div S x=0) ∧
+      momentPower 1 (v0S S)=8/π ∧
+      ¬ AngularCriticalSmallData 1 S ∧
+      modeloNS.GlobalSmooth (1,(S:E3 → E3)) := by
+  dsimp only
+  let ε := sqrt (6/π)
+  have hε : 0<ε := by unfold ε; positivity
+  have he : momentPower 1 (v0S (gaussianSwirl ε)) = 8/π := by
+    unfold momentPower
+    simp only [pow_one]
+    rw [gaussianSwirl_critical_exact]
+    change 4/3*(sqrt (6/π))^2=8/π
+    rw [Real.sq_sqrt (by positivity)]
+    ring
+  refine ⟨gaussianSwirl_nonzero hε.ne',gaussianSwirl_div_free _,he,?_,?_⟩
+  · unfold AngularCriticalSmallData
+    rw [he]
+    norm_num
+  · apply global_angular_critical_closed 1 (by norm_num) _ (gaussianSwirl_div_free _)
+    rw [he]
+    norm_num
+
+#print axioms gaussianSwirl_exact_angular_boundary
 end ATK.NSSpectralEnergyWindow

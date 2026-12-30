@@ -97,6 +97,15 @@ theorem ns_iff_attained_angular_entry :
     NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.HighDataAttainsAngularEntry :=
   ATK.NSSpectralEnergyWindow.O3_iff_attained_angular_entry
 
+/-- The equality face is discharged by strict radial variance on the genuine
+Fourier slice. Only strictly supercritical initial data remain, and the
+returned slice may lie on the closed critical cap. -/
+theorem ns_iff_above_angular_cap :
+    NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.HighDataAboveAngularCap :=
+  ATK.NSSpectralEnergyWindow.O3_iff_above_angular_cap
+
+#print axioms ns_iff_above_angular_cap
+
 /-- The exact infinite budget of the actual SAT deciders; finite experiments
 do not inhabit this proposition. -/
 def SATBudgetDivergence : Prop :=
@@ -125,7 +134,7 @@ structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop where
   rh : ATK.RiemannConcrete.CompressionUnbounded
   beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactSecond
-  nsO3 : ATK.NSSpectralEnergyWindow.HighDataAttainsAngularEntry
+  nsO3 : ATK.NSSpectralEnergyWindow.HighDataAboveAngularCap
   pnp : SATBudgetDivergence
   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
   bsdO6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto
@@ -141,7 +150,7 @@ theorem lacunas_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     ATK.ClosedMathReal.Lacunas H Y where
   rh := rh_iff_native_compression.mpr f.rh
   beal := beal_iff_exact_second.mpr f.beal
-  nsO3 := ns_iff_attained_angular_entry.mpr f.nsO3
+  nsO3 := ns_iff_above_angular_cap.mpr f.nsO3
   pnp := pnp_iff_native_budget.mpr f.pnp
   modularidade := ATK.BSDContinuationBound.modularidade_of_refined (bsd_refined_iff_exact_coefficient.mpr f.bsdO7)
   bsdB6 := f.bsdB6
@@ -163,7 +172,7 @@ theorem folhas_de_lacunas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (l : ATK.ClosedMathReal.Lacunas H Y) :
     FolhasAbertas H Y :=
   ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_second.mp l.beal,
-    ns_iff_attained_angular_entry.mp l.nsO3, pnp_iff_native_budget.mp l.pnp,
+    ns_iff_above_angular_cap.mp l.nsO3, pnp_iff_native_budget.mp l.pnp,
     l.bsdB6, l.bsdO6, bsd_refined_iff_exact_coefficient.mp l.bsdO7, l.hodgeB5, l.hodgeO5, l.ymB7, l.ymO8⟩
 
 /-- **Testemunha final**: o `FINAL_ROOT` real é habitado exatamente quando os quatro metadados e as
@@ -176,6 +185,10 @@ theorem final_root_iff_folhas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
   exact ⟨fun ⟨a, b, c', d, l⟩ => ⟨a, b, c', d, folhas_de_lacunas l⟩,
     fun ⟨a, b, c', d, l⟩ => ⟨a, b, c', d, lacunas_de_folhas l⟩⟩
 
+#print axioms lacunas_de_folhas
+#print axioms alvo_de_folhas
+#print axioms folhas_de_lacunas
+#print axioms final_root_iff_folhas
 end ATK.Oraculo
 
 #print axioms ATK.Oraculo.lacunas_de_folhas
