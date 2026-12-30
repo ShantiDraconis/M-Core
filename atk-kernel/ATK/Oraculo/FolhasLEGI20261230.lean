@@ -2,8 +2,8 @@ import ATK.Termos
 import ATK.ModeloPNP
 import ATK.GramSchur
 import ATK.AccumulatedTolerance
-import ATK.BealQ4ExactLeaf20261231
-import ATK.NSAdaptiveAngularResidual20261230
+import ATK.BealQ4CubicLiftSupport20261231
+import ATK.NSAdaptiveRestartResidual20261230
 import ATK.BSDRefinedFiniteResidual20261230
 
 /-! Exact updated eleven native leaves. Every field corresponds to the
@@ -15,11 +15,11 @@ open ATK.Termos Filter Topology
 theorem rh_exact : RH.produtor ↔ ATK.RiemannConcrete.CompressionUnbounded :=
   RH.exato.trans ATK.GramSchur.rh_iff_original_compressionUnbounded
 
-theorem beal_exact : Beal.produtor ↔ ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactLeaf :=
-  ATK.BealFermatDescent.descent_iff_exact_leaf
+theorem beal_exact : Beal.produtor ↔ ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactLiftSupport :=
+  ATK.BealFermatDescent.descent_iff_lift_support
 
-theorem ns_exact : NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.MinimalAdaptiveAngularResidual :=
-  ATK.NSSpectralEnergyWindow.O3_iff_minimal_adaptive_residual
+theorem ns_exact : NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.MinimalAdaptiveRestartResidual :=
+  ATK.NSSpectralEnergyWindow.O3_iff_minimal_adaptive_restart_residual
 
 noncomputable def SATCharacteristic (w : ATK.LigacaoPNP.Palavra) : Bool := by
   classical
@@ -79,8 +79,8 @@ structure OriginalTerminalTerms (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
 structure FolhasLEGI (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
     (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) : Prop where
   rh : ATK.RiemannConcrete.CompressionUnbounded
-  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactLeaf
-  nsO3 : ATK.NSSpectralEnergyWindow.MinimalAdaptiveAngularResidual
+  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactLiftSupport
+  nsO3 : ATK.NSSpectralEnergyWindow.MinimalAdaptiveRestartResidual
   pnp : SATLengthRecordDivergence
   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
   bsdO6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto

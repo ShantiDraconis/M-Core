@@ -1,0 +1,221 @@
+{
+  "environment": {
+    "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "lake_manifest_sha256": "e483ded8f615ab603fef064576301a4db0aeaec822e0bc7b55cf861cbb712bab"
+  },
+  "modules": {
+    "ATK.CookLevinTableau": {
+      "fingerprint": {
+        "source_sha256": "e22534001a9bfebfec5521bb401368254c94dee2966fabfe0976fe0e8786bd0b",
+        "imports": {
+          "ATK.CookLevinBase": "da97bea4bad7188cf851680cddc1c32118f2e2a71694e1a963dc028166f196ce"
+        }
+      },
+      "olean_sha256": "be349e29496122b87f251512a732975623082dd2a3b582f2ab7450ace615cce6",
+      "ilean_sha256": "871df35d416b7024b7e9255d0ff58587f44ab923333ad624dc71f227926c243e",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "compile_log_sha256": "049a052e15356eed1d1f2ba7dc14358bd7b3f5d1283af6ebbb67091e4f36e44f",
+      "checker_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ATK.CookLevinReducao": {
+      "fingerprint": {
+        "source_sha256": "c950c03956d5762c3dff6ffd70fc464137c5dc10262bd7e1aad9f1fd72f46f8c",
+        "imports": {
+          "ATK.CookLevinTableau": "be349e29496122b87f251512a732975623082dd2a3b582f2ab7450ace615cce6"
+        }
+      },
+      "olean_sha256": "98650bb4f68506dcc31aac9050861a9a45794153f121882a2e6a6c7bec59a602",
+      "ilean_sha256": "a4002bfa276847de27c90ca11afbca1fd41d48837cc295cc2a238748e669a105",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "compile_log_sha256": "cf602cffde04ff1905ef3910f7c3139fa13e10d7358a57be18bd029ac53152c3",
+      "checker_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ATK.CookLevinGerador": {
+      "fingerprint": {
+        "source_sha256": "67da7751f715b0e0fc2be259ab9a7e86d1788a395dc108d43164246dd88e0a1a",
+        "imports": {
+          "ATK.CookLevinLacos": "5aefdd3d6cabbefac0049f24f21b4b8de283975595a02f63735bb2af737ed273",
+          "ATK.CookLevinReducao": "98650bb4f68506dcc31aac9050861a9a45794153f121882a2e6a6c7bec59a602"
+        }
+      },
+      "olean_sha256": "d4f19f51fff4e8da3e95db7187736990574bc4c593fde98dd80faae109ca2cea",
+      "ilean_sha256": "3265cef232d2f9ff81a7937db244087eb2d1638dd853193cd99dd65e12b2d770",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "compile_log_sha256": "8c50710df957d3bee2bed403f6c033f438f08bc6c7718f6fc018f7482ebb839d",
+      "checker_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ATK.CookLevinNP": {
+      "fingerprint": {
+        "source_sha256": "4e2201aa84469f62104f9586256059709b0b4e34f6f6f180e19e6ea65cd9a2d3",
+        "imports": {
+          "ATK.AccumulatedTolerance": "b194546d76090bf357d1d20aa552c95bf4922b48bda6ef7972a9370946fa585a",
+          "ATK.CookLevinGerador": "d4f19f51fff4e8da3e95db7187736990574bc4c593fde98dd80faae109ca2cea"
+        }
+      },
+      "olean_sha256": "6355ce03ef5a58980acb3df4620977c7286ff69da7b4d3c8b15668c09e5196e7",
+      "ilean_sha256": "7c7fd3ea52a4a8a53be75ff4c5e0cc3df0ee032c897fdc3d71c65c8bcb97e7ae",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "compile_log_sha256": "4c1b7daa04918901e45bbbf3413b0e44a9dc38a0b1e1bddd9a043c6bacc3864a",
+      "checker_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ATK.ClosedMathReal": {
+      "fingerprint": {
+        "source_sha256": "151063a9d4a76944059ec00fd6941317de9acd9bb559697909310d2ae453a3f0",
+        "imports": {
+          "ATK.NSCriterio": "2ab8446c9d5c4e936ee7f9192b62489e208e7e5f7a819dcfbe7b7a557678f79c",
+          "ATK.MordellWeilGeral": "3292beb49c04422d4ae790681988f1a56cb7944041c34008eaab678dc193d437",
+          "Mathlib.Basic.ENNReal.Basic": "a79a6ceee55331bf777c9ccdd5e507252896979adae54e86dced23ed23c3284f",
+          "Mathlib.SetTheory.Cardinal.Finite": "7934e76ea0dfdf9575b98bb94e947cc76ce9e2a991a0768328eda331f8c1676f",
+          "ATK.Termos": "9ab76724b194e7fe6e01bcd57f86a611ea9ad0db2af7d5868ec10c489b397511",
+          "ATK.CookLevinNP": "6355ce03ef5a58980acb3df4620977c7286ff69da7b4d3c8b15668c09e5196e7",
+          "ATK.BSDRefinada": "7b80a1e520a6c3a75674aaac5e2b94b6a38bd059fe79399a0deb3a9e73c995e6"
+        }
+      },
+      "olean_sha256": "f9ee67a662312cd74b72d061380d64e203bc3a80f9dc7c2896016bca4e730ced",
+      "ilean_sha256": "cc2925dec1bd5d16786c59e43c1b69d5e024f8ca40cac6f410fb1b4908c4fafe",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "compile_log_sha256": "e11ec119b87a975e8cb2bb603432fd798e3a09bd1d9877f1bd4f9cf7e6ea6cc9",
+      "checker_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ATK.FinalRootSpec": {
+      "fingerprint": {
+        "source_sha256": "afb5a4d4c8a10f0f1f525caba4a33614764419623288e58d2a58c8afd697838d",
+        "imports": {
+          "Mathlib.Basic.ENNReal.Basic": "a79a6ceee55331bf777c9ccdd5e507252896979adae54e86dced23ed23c3284f",
+          "Mathlib.SetTheory.Cardinal.Finite": "7934e76ea0dfdf9575b98bb94e947cc76ce9e2a991a0768328eda331f8c1676f",
+          "ATK.FinalRoot": "356a388922f2471932c887b0e90917aeb11dbc411adf68ace77d8590a6f6b751",
+          "ATK.ClosedMathReal": "f9ee67a662312cd74b72d061380d64e203bc3a80f9dc7c2896016bca4e730ced"
+        }
+      },
+      "olean_sha256": "a10b03ed1637ffa4254775d58103b719196ab1791a499459e5c0d1a092e69b6f",
+      "ilean_sha256": "55ca45411064f45828c6ee3b511318b7fedddb66242ddb18d0fdac7bc9974127",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "compile_log_sha256": "ef3e99b5b22eddec49a040d6d1141e9f533d38a95393e16389937c67adfb53d0",
+      "checker_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ATK.TerminalReductionDelta": {
+      "fingerprint": {
+        "source_sha256": "98cfd7d29661f7ee836c09a246c18a4514c327bb39d69bc13b25cfe0296b3af8",
+        "imports": {
+          "ATK.ClosedMathReal": "f9ee67a662312cd74b72d061380d64e203bc3a80f9dc7c2896016bca4e730ced",
+          "ATK.BSDContinuationBound": "30f74890c9ed5a49d65dc4fa18184678a1ef795b2cc7c65a50d1a9300110a1e6"
+        }
+      },
+      "olean_sha256": "d2afa367e7f18c177080077bb4ffa0ece4808944ba1534a3e0c964c907f6b1ff",
+      "ilean_sha256": "94bc6a3f823198a2402d566f00ca8c133e93567aa7557968651ab49c65b5a80a",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "compile_log_sha256": "a8044efd1f3ebdb3290c73ae8e43cad9eaae478bd4aa5dded2ad8e888bdcaa5d",
+      "checker_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ATK.CadeiaCompleta": {
+      "fingerprint": {
+        "source_sha256": "a0fa2a44a7fde5356e4082db3955814c87d7f597e8e08b079a188f6caf2c0f39",
+        "imports": {
+          "ATK.BSDContinuationBound": "30f74890c9ed5a49d65dc4fa18184678a1ef795b2cc7c65a50d1a9300110a1e6",
+          "Mathlib.Basic.ENNReal.Basic": "a79a6ceee55331bf777c9ccdd5e507252896979adae54e86dced23ed23c3284f",
+          "Mathlib.SetTheory.Cardinal.Finite": "7934e76ea0dfdf9575b98bb94e947cc76ce9e2a991a0768328eda331f8c1676f",
+          "ATK.FinalRootSpec": "a10b03ed1637ffa4254775d58103b719196ab1791a499459e5c0d1a092e69b6f",
+          "ATK.PonteNS": "9a14fdd1c6f9e27fbbf63228d2013214601092b79589f0e8466db44c19d50aa6",
+          "ATK.MordellWeilGeral": "3292beb49c04422d4ae790681988f1a56cb7944041c34008eaab678dc193d437",
+          "ATK.Obstrucoes": "62bae64148e32ff173e131bee8d0fa73735e06d24bf4823feb91d65babc172cc",
+          "ATK.ObstrucoesNSYM": "8da4caee5b3536dd632f36e1ae92a675ee6352cb3fbd1e43eeec467e11925a82",
+          "ATK.ResiduoYM": "30185ce6c2541a0d4f91e7696e3350c4f13e673e30b8082ef2e04c5fea9045a7"
+        }
+      },
+      "olean_sha256": "8bebfbee9928f48a762e8e3607a94556ef5d38d2197f7d3192a33bfb94358254",
+      "ilean_sha256": "f8e8683b2ee7b15def72fe4166d9e5eeb6efd762e89f60a39b3ac4e5ad9bbaf1",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "compile_log_sha256": "75b1397337decd1d3660020efae26dca04a80f3cb3dfdffd85d7e9ec278b159d",
+      "checker_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ATK.TerminalWitnesses": {
+      "fingerprint": {
+        "source_sha256": "d7fff4e9e437be988aaed85c1dcec2b66fb2c39a16d41aaf286e933e4d74d807",
+        "imports": {
+          "Mathlib.Data.EReal.Basic": "0d7878a0786af40780f44f5e73f6979baf08f7031eacb0a2faca74215e76e414",
+          "ATK.AccumulatedTolerance": "b194546d76090bf357d1d20aa552c95bf4922b48bda6ef7972a9370946fa585a",
+          "ATK.RiemannConcrete": "4f865670280c183c528aba4f98a143bc8d7d2f192e13af5f2b3a13b63a74e137",
+          "ATK.NecessidadeRH": "c278daba60e2997d3bf0ab5848c41dec3afebb6b7c862e1b27a75c0938ff3261",
+          "Mathlib.Basic.ENNReal.Basic": "a79a6ceee55331bf777c9ccdd5e507252896979adae54e86dced23ed23c3284f",
+          "Mathlib.SetTheory.Cardinal.Finite": "7934e76ea0dfdf9575b98bb94e947cc76ce9e2a991a0768328eda331f8c1676f",
+          "ATK.CadeiaCompleta": "8bebfbee9928f48a762e8e3607a94556ef5d38d2197f7d3192a33bfb94358254"
+        }
+      },
+      "olean_sha256": "2bf962a1ebe06b6df0d876d6fcc4cf838bfc7b10ec56a5351443f2f8ce261f1f",
+      "ilean_sha256": "941dee33dce29384a7aa414b16d6bfa28dfebb070dd0d70bb893b7d15789b942",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "compile_log_sha256": "703965d8e7e4587871768109abdf5a96bbe1d20e71ef3c1a0ccdb8dcf206915f",
+      "checker_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ATK.Oraculo.Folhas20261229": {
+      "fingerprint": {
+        "source_sha256": "e8768bf2f97fdbe775990cce9dde2e66ea01e49f1835f07da709c379c5c2d0f2",
+        "imports": {
+          "ATK.GramSchur": "3ebb819769f0930a2cad85007f83d81bfc1f98f7b05d98ad4fc98f1a857e65c6",
+          "ATK.FinalRootSpec": "a10b03ed1637ffa4254775d58103b719196ab1791a499459e5c0d1a092e69b6f",
+          "ATK.TerminalReductionDelta": "d2afa367e7f18c177080077bb4ffa0ece4808944ba1534a3e0c964c907f6b1ff",
+          "ATK.TerminalWitnesses": "2bf962a1ebe06b6df0d876d6fcc4cf838bfc7b10ec56a5351443f2f8ce261f1f",
+          "ATK.NSSpectralEnergyWindow": "947b6409b867211b9721a04c43fd65843af2bf205883e1360add44bf95dd0ebd",
+          "ATK.NSClosedAngularProducer": "9d61bc8d3f6cf61e4c8e4ac245b45e21bc26bcce2ad81a4b2fd6472a06b9fbdc",
+          "ATK.NSMinimalAngularResidual": "9183d62f99543944dc197aadadbf1b7f388dc38bd52b052cd7b0a980039a205e",
+          "ATK.AccumulatedTolerance": "b194546d76090bf357d1d20aa552c95bf4922b48bda6ef7972a9370946fa585a",
+          "ATK.BealQ4SecondSplit": "2065e521f08142b713c8685a7176a28c463be4d38a143c36c2eced69468fbd5e",
+          "ATK.BealQ4OddCubic": "dae70904d2450bfab9fe5f70aa178cd73a3d997689a096f3b500de4bcaccf35f",
+          "ATK.BealQ4PrimeFive": "622ce12751faf9fd9fafd21dd020a2fa9aa00aa9dd9e18943049e7ea3f9d2032",
+          "ATK.BealQ4EvenLifts": "4f62d147a0180397cbf0c17b8884c62332e9faf348fd0bb9ef5ae057235f6710",
+          "ATK.BSDRefinedFiniteForced": "664a13d99d93ab8b2d6d6f3c64f0cf5ac8619eb7ecd7d8a4694d3cdee85d18f3"
+        }
+      },
+      "olean_sha256": "de6ed084b622b8dd36d83db9d8a659e746b1a92284408c28d65ac19bdcedc9a3",
+      "ilean_sha256": "998ab85e143c067b81b97eac2039b99bac7bd4fda5e22a1281bb088687954e4f",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "compile_log_sha256": "9242be5c46dae72075c4b65e9e0ac0e2a9e2acbe9e2d0d4497f35ea57958c961",
+      "checker_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ATK.Oraculo.FolhasLEGI20261230": {
+      "fingerprint": {
+        "source_sha256": "cb94fc974b70f780a67f5f85f4defe998ae4db7b591e3e6eab1546ef2b70c6b8",
+        "imports": {
+          "ATK.Termos": "9ab76724b194e7fe6e01bcd57f86a611ea9ad0db2af7d5868ec10c489b397511",
+          "ATK.ModeloPNP": "e8ddcc5da64d94e82de1796dff313acf4b796990dbe12884edb7d9e755395e8f",
+          "ATK.GramSchur": "3ebb819769f0930a2cad85007f83d81bfc1f98f7b05d98ad4fc98f1a857e65c6",
+          "ATK.AccumulatedTolerance": "b194546d76090bf357d1d20aa552c95bf4922b48bda6ef7972a9370946fa585a",
+          "ATK.BealQ4CubicLiftSupport20261231": "dc0b96bf5695d9a3596b37141e516e2dd6dc13e7597e3ca9a909e227b0320afc",
+          "ATK.NSAdaptiveRestartResidual20261230": "b934b4b2b4b8c080f2072fb055e9245fbe3e865862b3b83e2d49b4b371791063",
+          "ATK.BSDRefinedFiniteResidual20261230": "34352b0cede3508ddd953b50eb3bc12d747662435a5af16648eede0dac7ec2b6"
+        }
+      },
+      "olean_sha256": "3d779384fc1b54d0f34e98b134316a2b5692eaf74fc9846ab7624b4cd7dee08f",
+      "ilean_sha256": "86d3934f926f359ce3543090976ba1cfc6722e463de5957b4f1a1d8bfede11ca",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "compile_log_sha256": "1ad3f9cc67120ad9e5115957922a77c829e60287d7743162a2662c184549118b",
+      "checker_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ATK.Oraculo.FolhasLEGIBridge20261230": {
+      "fingerprint": {
+        "source_sha256": "f868d5ae9df1c259bbf985ff3a558595ea8318d1291e29046a87b444c5351074",
+        "imports": {
+          "ATK.Oraculo.Folhas20261229": "de6ed084b622b8dd36d83db9d8a659e746b1a92284408c28d65ac19bdcedc9a3",
+          "ATK.Oraculo.FolhasLEGI20261230": "3d779384fc1b54d0f34e98b134316a2b5692eaf74fc9846ab7624b4cd7dee08f"
+        }
+      },
+      "olean_sha256": "5a38df89f472b9aa8cbcda435d3681510d8a51d9ae7614fd47da26ef17c605a3",
+      "ilean_sha256": "c9f7fede5f6de05eb47cc0de58618c39769d45d32e16277a84e03604e7a3bf51",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "compile_log_sha256": "216c5f4e6e2e58d1386b755adf2158f9c7eaf4236b096e4489cdce2860b1ee4e",
+      "checker_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
