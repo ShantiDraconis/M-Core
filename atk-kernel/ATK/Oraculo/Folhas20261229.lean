@@ -145,6 +145,15 @@ theorem bsd_refined_iff_exact_coefficient :
       ATK.BSDRefinedFiniteForced.ExactLeadingCoefficientGlobal :=
   ATK.BSDRefinedFiniteForced.refinedOpen_iff_exact_global
 
+/-- The actual coefficient is real by analytic conjugation. The exact real
+cross-product retains the positive torsion square and all arithmetic factors. -/
+theorem bsd_refined_iff_real_crossProduct :
+    BSD.produtorO7 ATK.BSDRefinada.modeloCompleto ↔
+      ATK.BSDRefinedFiniteForced.ExactRealCrossProductGlobal :=
+  ATK.BSDRefinedFiniteForced.refinedOpen_iff_real_crossProduct_global
+
+#print axioms bsd_refined_iff_real_crossProduct
+
 /-- As 11 folhas abertas, na ordem dos campos de `Lacunas`. -/
 structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop where
@@ -154,7 +163,7 @@ structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
   pnp : SATBudgetDivergence
   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
   bsdO6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto
-  bsdO7 : ATK.BSDRefinedFiniteForced.ExactLeadingCoefficientGlobal
+  bsdO7 : ATK.BSDRefinedFiniteForced.ExactRealCrossProductGlobal
   hodgeB5 : Hodge.ponteB5 H
   hodgeO5 : Hodge.produtorO5 H
   ymB7 : YM.ponteB7 Y
@@ -168,10 +177,10 @@ theorem lacunas_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
   beal := beal_iff_exact_both_third.mpr f.beal
   nsO3 := ns_iff_above_angular_cap.mpr f.nsO3
   pnp := pnp_iff_native_budget.mpr f.pnp
-  modularidade := ATK.BSDContinuationBound.modularidade_of_refined (bsd_refined_iff_exact_coefficient.mpr f.bsdO7)
+  modularidade := ATK.BSDContinuationBound.modularidade_of_refined (bsd_refined_iff_real_crossProduct.mpr f.bsdO7)
   bsdB6 := f.bsdB6
   bsdO6 := f.bsdO6
-  bsdO7 := bsd_refined_iff_exact_coefficient.mpr f.bsdO7
+  bsdO7 := bsd_refined_iff_real_crossProduct.mpr f.bsdO7
   hodgeB5 := f.hodgeB5
   hodgeO5 := f.hodgeO5
   ymB7 := f.ymB7
@@ -189,7 +198,7 @@ theorem folhas_de_lacunas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     FolhasAbertas H Y :=
   ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_both_third.mp l.beal,
     ns_iff_above_angular_cap.mp l.nsO3, pnp_iff_native_budget.mp l.pnp,
-    l.bsdB6, l.bsdO6, bsd_refined_iff_exact_coefficient.mp l.bsdO7, l.hodgeB5, l.hodgeO5, l.ymB7, l.ymO8⟩
+    l.bsdB6, l.bsdO6, bsd_refined_iff_real_crossProduct.mp l.bsdO7, l.hodgeB5, l.hodgeO5, l.ymB7, l.ymO8⟩
 
 /-- **Testemunha final**: o `FINAL_ROOT` real é habitado exatamente quando os quatro metadados e as
 11 folhas valem. -/
