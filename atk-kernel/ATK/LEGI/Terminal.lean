@@ -1,4 +1,5 @@
 import ATK.LEGI.Residual
+import ATK.LEGI.Evolution
 import ATK.Oraculo.Folhas20261229
 /-! Original terminal types are preserved. No residual identity is a terminal proof. -/
 namespace ATK.LEGI
