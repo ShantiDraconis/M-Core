@@ -1,3 +1,4 @@
+import ATK.LURNI
 import ATK.ZetaRegiao
 import ATK.RiemannStates
 
@@ -422,3 +423,198 @@ end ATK.ForaDaLinha
 #print axioms ATK.ForaDaLinha.condensacao
 #print axioms ATK.ForaDaLinha.finito_de_zero_fora
 #print axioms ATK.ForaDaLinha.finito_de_nao_riemann
+
+namespace ATK.ForaDaLinha
+open ATK.ZetaSimetria ATK.LURNI
+
+/-- The signed projection is intrinsically nonzero on every genuine
+off-line witness, without assuming its real part or its magnitude. -/
+theorem ZeroFora.reflection_dominance_ne (ρ : ZeroFora) :
+    dualD ρ.1 (1-ρ.1) ≠ 0 :=
+  fun h => ρ.2.2 ((reflection_dualD_zero_iff _).mp h)
+
+theorem ZeroFora.reflection_product_im_ne (ρ : ZeroFora) :
+    (ρ.1*(1-ρ.1)).im ≠ 0 :=
+  fun h => ρ.2.2 ((reflection_product_im_zero_iff (im_ne_zero_of_mem_Z ρ.2.1)).mp h)
+
+/-- The original zero set is retained; this representation neither
+presupposes the critical line nor identifies canceling shifted functions
+with the zeros of riemannZeta. -/
+theorem riemann_iff_reflection_neutral :
+    RiemannHypothesis ↔ ∀ s ∈ Z, dualD s (1-s) = 0 := by
+  rw [riemann_iff_vazio]
+  constructor
+  · intro h s hs
+    by_contra hn
+    exact h.false ⟨s,hs,fun he => hn ((reflection_dualD_zero_iff s).mpr he)⟩
+  · intro h
+    exact ⟨fun ρ => ρ.reflection_dominance_ne (h ρ.1 ρ.2.1)⟩
+
+theorem riemann_iff_reflection_product_real :
+    RiemannHypothesis ↔ ∀ s ∈ Z, (s*(1-s)).im = 0 := by
+  rw [riemann_iff_reflection_neutral]
+  exact ⟨fun h s hs => (reflection_product_im_zero_iff (im_ne_zero_of_mem_Z hs)).mpr
+    ((reflection_dualD_zero_iff s).mp (h s hs)),
+    fun h s hs => (reflection_dualD_zero_iff s).mpr
+      ((reflection_product_im_zero_iff (im_ne_zero_of_mem_Z hs)).mp (h s hs))⟩
+
+#print axioms ZeroFora.reflection_dominance_ne
+#print axioms ZeroFora.reflection_product_im_ne
+#print axioms riemann_iff_reflection_neutral
+#print axioms riemann_iff_reflection_product_real
+end ATK.ForaDaLinha
+
+namespace ATK.ForaDaLinha
+open ATK.LURNI
+
+/-- Parameterization by real A,B and the imaginary ordinate t, without
+preassigning the real part. The original complex point is preserved. -/
+noncomputable def ratioPoint (A B t : ℝ) : ℂ := ⟨A/B,t⟩
+
+noncomputable def quartetMass (A B t : ℝ) : ℝ :=
+  A^2+(B-A)^2+2*B^2*t^2
+
+theorem quartetMass_pos {A B t : ℝ} (hb : B ≠ 0) :
+    0 < quartetMass A B t := by
+  have h : 0 < A^2+(B-A)^2 := by
+    apply realMass_pos
+    by_cases hA : A=0
+    · exact Or.inr (by simpa [hA] using hb)
+    · exact Or.inl hA
+  unfold quartetMass
+  nlinarith [mul_nonneg (sq_nonneg B) (sq_nonneg t)]
+
+theorem ratioPoint_mass {A B t : ℝ} (hb : B ≠ 0) :
+    dualMass (ratioPoint A B t) (1-ratioPoint A B t) =
+      quartetMass A B t / B^2 := by
+  unfold dualMass ratioPoint quartetMass
+  simp only [Complex.normSq_apply,Complex.sub_re,Complex.sub_im,Complex.one_re,Complex.one_im]
+  field_simp [hb]
+  <;> ring
+
+theorem ratioPoint_dominance {A B t : ℝ} (hb : B ≠ 0) :
+    dualD (ratioPoint A B t) (1-ratioPoint A B t) = B*(2*A-B)/quartetMass A B t := by
+  have hm := (quartetMass_pos (A:=A) (t:=t) hb).ne'
+  unfold dualD
+  rw [reflected_norm_difference,ratioPoint_mass hb]
+  change (2*(A/B)-1)/(quartetMass A B t/B^2) = _
+  field_simp [hb,hm]
+  <;> ring
+
+theorem ratioPoint_product_real {A B t : ℝ} (hb : B ≠ 0) :
+    (ratioPoint A B t*(1-ratioPoint A B t)).re =
+      (A*(B-A)+B^2*t^2)/B^2 := by
+  unfold ratioPoint
+  simp only [Complex.mul_re,Complex.sub_re,Complex.sub_im,Complex.one_re,Complex.one_im]
+  field_simp [hb]
+  <;> ring
+
+theorem ratioPoint_product_imag {A B t : ℝ} (hb : B ≠ 0) :
+    (ratioPoint A B t*(1-ratioPoint A B t)).im =
+      B*t*(B-2*A)/B^2 := by
+  rw [reflection_product_im]
+  change t*(1-2*(A/B)) = _
+  field_simp [hb]
+  <;> ring
+
+theorem ratioPoint_dualC_imag {A B t : ℝ} (hb : B ≠ 0) :
+    (dualC (ratioPoint A B t) (1-ratioPoint A B t)).im =
+      B^2*t/quartetMass A B t := by
+  have hm := (quartetMass_pos (A:=A) (t:=t) hb).ne'
+  unfold dualC
+  rw [Complex.div_ofReal_im,ratioPoint_mass hb,Complex.star_def]
+  simp only [ratioPoint,Complex.mul_im,Complex.conj_re,Complex.conj_im,
+    Complex.sub_re,Complex.sub_im,Complex.one_re,Complex.one_im]
+  field_simp [hb,hm]
+  <;> ring
+
+theorem ratioPoint_dualC_real {A B t : ℝ} (hb : B ≠ 0) :
+    (dualC (ratioPoint A B t) (1-ratioPoint A B t)).re =
+      (A*(B-A)-B^2*t^2)/quartetMass A B t := by
+  have hm := (quartetMass_pos (A:=A) (t:=t) hb).ne'
+  unfold dualC
+  rw [Complex.div_ofReal_re,ratioPoint_mass hb,Complex.star_def]
+  simp only [ratioPoint,Complex.mul_re,Complex.conj_re,Complex.conj_im,
+    Complex.sub_re,Complex.sub_im,Complex.one_re,Complex.one_im]
+  field_simp [hb,hm]
+  <;> ring
+
+/-- Reflection identifies the same invariant product exactly, whereas
+conjugation gives its complex conjugate. -/
+theorem ratio_quartet_product_reflection {A B t : ℝ} (hb : B ≠ 0) :
+    ratioPoint (B-A) B (-t) *(1-ratioPoint (B-A) B (-t)) =
+      ratioPoint A B t *(1-ratioPoint A B t) := by
+  apply Complex.ext
+  · simp only [ratioPoint_product_real hb]
+    ring
+  · simp only [ratioPoint_product_imag hb]
+    ring
+
+theorem ratio_quartet_product_conjugation {A B t : ℝ} (hb : B ≠ 0) :
+    ratioPoint A B (-t) *(1-ratioPoint A B (-t)) =
+      star (ratioPoint A B t *(1-ratioPoint A B t)) := by
+  apply Complex.ext
+  · rw [Complex.star_def,Complex.conj_re,ratioPoint_product_real hb,ratioPoint_product_real hb]
+    ring
+  · rw [Complex.star_def,Complex.conj_im,ratioPoint_product_imag hb,ratioPoint_product_imag hb]
+    ring
+
+theorem ratioPoint_neutral_iff {A B t : ℝ} (hb : B ≠ 0) :
+    dualD (ratioPoint A B t) (1-ratioPoint A B t) = 0 ↔ 2*A=B := by
+  rw [ratioPoint_dominance hb,div_eq_zero_iff,or_iff_left (quartetMass_pos (A:=A) (t:=t) hb).ne',
+    mul_eq_zero,or_iff_right hb,sub_eq_zero]
+
+#print axioms quartetMass_pos
+#print axioms ratioPoint_mass
+#print axioms ratioPoint_dominance
+#print axioms ratioPoint_product_real
+#print axioms ratioPoint_product_imag
+#print axioms ratioPoint_dualC_imag
+#print axioms ratioPoint_dualC_real
+#print axioms ratio_quartet_product_reflection
+#print axioms ratio_quartet_product_conjugation
+#print axioms ratioPoint_neutral_iff
+end ATK.ForaDaLinha
+
+namespace ATK.ForaDaLinha
+open ATK.ZetaSimetria
+
+/-- Exact parameterized class, with imaginary ordinate not fixed
+in advance and the real coordinate A/B left free. -/
+def RatioOffLine (A B t : ℝ) : Prop :=
+  B≠0 ∧ 0<A/B ∧ A/B<1 ∧ 2*A≠B ∧ riemannZeta (ratioPoint A B t)=0
+
+noncomputable def ratioOffLine_to_original {A B t : ℝ} (h : RatioOffLine A B t) : ZeroFora := by
+  rcases h with ⟨hb,hp,hu,hd,hz⟩
+  refine ⟨ratioPoint A B t,⟨hz,hp,hu⟩,?_⟩
+  intro hr
+  apply hd
+  change A/B=1/2 at hr
+  have hh := (div_eq_iff hb).mp hr
+  linarith
+
+/-- The nonzero ordinate is derived from the original strip-zero condition,
+so it is not an independent hypothesis of RatioOffLine. -/
+theorem ratioOffLine_imag_ne {A B t : ℝ} (h : RatioOffLine A B t) : t≠0 :=
+  im_ne_zero_of_mem_Z (ratioOffLine_to_original h).2.1
+
+theorem not_RH_iff_ratioOffLine :
+    ¬ RiemannHypothesis ↔ ∃ A B t : ℝ, RatioOffLine A B t := by
+  rw [nao_riemann_iff]
+  constructor
+  · rintro ⟨s⟩
+    refine ⟨s.1.re,1,s.1.im,by norm_num,by simpa using s.2.1.2.1,by simpa using s.2.1.2.2,?_ ,?_⟩
+    · intro h
+      apply s.2.2
+      linarith
+    · have he : ratioPoint s.1.re 1 s.1.im = s.1 := by
+        apply Complex.ext <;> simp [ratioPoint]
+      rw [he]
+      exact s.2.1.1
+  · rintro ⟨A,B,t,h⟩
+    exact ⟨ratioOffLine_to_original h⟩
+
+#print axioms ratioOffLine_to_original
+#print axioms ratioOffLine_imag_ne
+#print axioms not_RH_iff_ratioOffLine
+end ATK.ForaDaLinha

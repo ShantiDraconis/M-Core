@@ -1,3 +1,4 @@
+import ATK.LURNI
 import ATK.GramBaezDuarte
 import ATK.NecessidadeRH
 import ATK.RelacionalDN
@@ -912,4 +913,31 @@ theorem rh_iff_original_compressionUnbounded :
 #print axioms rh_iff_cofinal_relative_capture
 #print axioms rh_iff_dyadic_relative_capture
 #print axioms rh_iff_original_compressionUnbounded
+end ATK.GramSchur
+
+namespace ATK.GramSchur
+open ATK.Conditional.Riemann
+open Filter Topology
+
+/-- The true squared variational defect is already on the finite-to-null
+branch. The symmetric balance cannot hide divergence here, since DN ≤ 1. -/
+theorem rh_iff_unit_dual_balance :
+    RiemannHypothesis ↔ Tendsto
+      (fun N => ATK.LURNI.realBalance (DN N) 1) atTop (𝓝 0) :=
+  ATK.NecessidadeRH.rh_iff_DN.trans
+    (ATK.LURNI.real_balance_unit_limit_iff DN DN_nonneg ATK.RiemannConcrete.DN_le_one).symm
+
+theorem DN_dual_balance_positive (N : ℕ) :
+    0 < ATK.LURNI.realBalance (DN N) 1 := by
+  have h := (ATK.LURNI.real_balance_unit_squeeze (DN_nonneg N) (ATK.RiemannConcrete.DN_le_one N)).1
+  exact (ATK.RelacionalDN.DN_pos N).trans_le h
+
+theorem DN_dual_dominance_nonpos (N : ℕ) :
+    ATK.LURNI.realDominance (DN N) 1 ≤ 0 :=
+  (ATK.LURNI.real_dominance_nonpos_iff (DN_nonneg N) (by norm_num)).mpr
+    (ATK.RiemannConcrete.DN_le_one N)
+
+#print axioms rh_iff_unit_dual_balance
+#print axioms DN_dual_balance_positive
+#print axioms DN_dual_dominance_nonpos
 end ATK.GramSchur

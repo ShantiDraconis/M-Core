@@ -1,3 +1,4 @@
+import ATK.LURNI
 import ATK.BealQ4PrimeFive
 namespace ATK.BealFermatDescent
 
@@ -95,4 +96,28 @@ theorem residual_prime_five_iff_even_lift :
 #print axioms q4_even_lift_restriction_of_solution
 #print axioms ExclusaoResidualDescidaQ4ExactEvenLift
 #print axioms residual_prime_five_iff_even_lift
+end ATK.BealFermatDescent
+
+namespace ATK.BealFermatDescent
+/-- A genuine equality of positive powers is exactly upper-pole balance;
+the denominator is automatically nonzero and the original natural
+Diophantine equation is recovered before applying modular restrictions. -/
+theorem positive_power_balance_iff {a b c p q r : ℕ} (ha : 0<a) :
+    ATK.LURNI.realBalance ((a^p+b^q : ℕ) : ℝ) ((c^r : ℕ) : ℝ) = 1 ↔
+      a^p+b^q=c^r := by
+  have hpos : 0 < a^p+b^q := lt_of_lt_of_le (pow_pos ha _) (Nat.le_add_right _ _)
+  have hn : (((a^p+b^q : ℕ) : ℝ)) ≠ 0 := by exact_mod_cast hpos.ne'
+  rw [ATK.LURNI.real_balance_eq_one_iff (Or.inl hn)]
+  exact Nat.cast_inj
+
+theorem q4_even_lift_of_positive_balance {a b c u v w : ℕ}
+    (ha : 0<a) (hb : 0<b) (hu : 0<u) (hv : 0<v) (hw : 0<w)
+    (haodd : a%2=1) (hve : 2∣v) (hwe : 2∣w) (hab : a.Coprime b)
+    (he : ATK.LURNI.realBalance ((a^(4*u)+b^(3*v) : ℕ) : ℝ) ((c^(3*w) : ℕ) : ℝ) = 1) :
+    ¬3∣a ∧ 6∣b :=
+  q4_cubic_even_cubic_lifts_odd_fourth ha hb hu hv hw haodd hve hwe hab
+    ((positive_power_balance_iff ha).mp he)
+
+#print axioms positive_power_balance_iff
+#print axioms q4_even_lift_of_positive_balance
 end ATK.BealFermatDescent
