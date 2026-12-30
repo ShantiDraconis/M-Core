@@ -739,4 +739,482 @@ theorem residual_second_iff_third :
 #print axioms residual_second_iff_third
 
 
+
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 10000
+
+/-- The first second-split branch also has a third, uniquely oriented
+coprime factorization; the factor two is retained, not truncated. -/
+theorem q4_first_orientation_third_split {r t v : ℕ}
+    (hr : 0<r) (hv : v%2=1) (htodd : t%2=1)
+    (hc : (972*r^8).Coprime (t^8))
+    (he : t^8=972*r^8+v^4) :
+    ∃ R W : ℕ, 0<R ∧ 0<W ∧ R*W=r ∧ R.Coprime W ∧
+      R%2=0 ∧ W%2=1 ∧ t^4=243*R^8+W^8 ∧ W^8=243*R^8+v^2 := by
+  have htv : t.Coprime v := by
+    apply Nat.coprime_of_dvd
+    intro p hp hpt hpv
+    have hpB := dvd_pow hpt (by decide : 8≠0)
+    have hpA := Nat.dvd_sub hpB (dvd_pow hpv (by decide : 4≠0))
+    rw [show t^8-v^4=972*r^8 by omega] at hpA
+    have hh := Nat.dvd_gcd hpA hpB
+    rw [hc.gcd_eq_one] at hh
+    exact hp.not_dvd_one hh
+  have hvlt : v^2<t^4 := by
+    by_contra! h
+    have hh := Nat.pow_le_pow_left h 2
+    have hpos : 0<972*r^8 := by positivity
+    nlinarith [he,show (t^4)^2=t^8 by ring,show (v^2)^2=v^4 by ring]
+  have ht4 : t^4%2=1 := by rw [Nat.pow_mod,htodd]
+  have hv2 : v^2%2=1 := by rw [Nat.pow_mod,hv]
+  let L := (t^4-v^2)/2
+  let H := L+v^2
+  have hL : 0<L := by dsimp [L]; omega
+  have hH : 0<H := by dsimp [H]; omega
+  have hsum : L+H=t^4 := by dsimp [L,H]; omega
+  have hdiff : H=L+v^2 := rfl
+  have hprod : L*H=243*r^8 := by
+    nlinarith [congrArg (fun n : ℕ => n*n) hsum,
+      congrArg (fun n : ℕ => n*n) hdiff,he,
+      show (t^4)^2=t^8 by ring,show (v^2)^2=v^4 by ring]
+  have hLH : L.Coprime H := by
+    apply Nat.coprime_of_dvd
+    intro p hp hpL hpH
+    have hpS := dvd_add hpL hpH
+    rw [hsum] at hpS
+    have hpD := Nat.dvd_sub hpH hpL
+    rw [show H-L=v^2 by omega] at hpD
+    have hpt := hp.dvd_of_dvd_pow hpS
+    have hpv := hp.dvd_of_dvd_pow hpD
+    have hh := Nat.dvd_gcd hpt hpv
+    rw [htv.gcd_eq_one] at hh
+    exact hp.not_dvd_one hh
+  have hc16 (n : ℕ) (ho : n%2=1) : (16:ℕ).Coprime n := by
+    apply Nat.coprime_of_dvd
+    intro p hp hp16 hpn
+    have hp2 := hp.dvd_of_dvd_pow (show p∣2^4 by simpa using hp16)
+    have hEq : p=2 := (Nat.dvd_prime (by decide : Nat.Prime 2)).mp hp2 |>.resolve_left hp.ne_one
+    rw [hEq,Nat.dvd_iff_mod_eq_zero,ho] at hpn
+    contradiction
+  have alloc : ∃ R W : ℕ, 0<R ∧ 0<W ∧ R*W=r ∧ R.Coprime W ∧
+      ((L=R^8 ∧ H=243*W^8) ∨ (L=243*R^8 ∧ H=W^8)) := by
+    by_cases hHo : H%2=1
+    · have hc' := (hc16 H hHo).mul_left hLH
+      obtain ⟨R,W,d,e,hR,hW,hd,he',hRW,hcop,hde,hf,hg,hcoeff⟩ :=
+        coprime_eighth_split (by positivity : 0<16*L) hH hr hc' (by nlinarith)
+      have ho : (e*W^8)%2=1 := by rwa [←hg]
+      rcases coefficient_allocations hd he' hde hcoeff with h|h|h|h
+      · rw [h.2] at ho; omega
+      · exact ⟨R,W,hR,hW,hRW,hcop,Or.inl ⟨by rw [h.1] at hf; omega,by rw [hg,h.2]⟩⟩
+      · rw [h.2] at ho; omega
+      · exact ⟨R,W,hR,hW,hRW,hcop,Or.inr ⟨by rw [h.1] at hf; omega,by rw [hg,h.2,one_mul]⟩⟩
+    · have hLo : L%2=1 := by omega
+      have hc' := (hc16 L hLo).symm.mul_right hLH
+      obtain ⟨R,W,d,e,hR,hW,hd,he',hRW,hcop,hde,hf,hg,hcoeff⟩ :=
+        coprime_eighth_split hL (by positivity : 0<16*H) hr hc' (by nlinarith)
+      have ho : (d*R^8)%2=1 := by rwa [←hf]
+      rcases coefficient_allocations hd he' hde hcoeff with h|h|h|h
+      · exact ⟨R,W,hR,hW,hRW,hcop,Or.inl ⟨by rw [hf,h.1,one_mul],by rw [h.2] at hg; omega⟩⟩
+      · rw [h.1] at ho; omega
+      · exact ⟨R,W,hR,hW,hRW,hcop,Or.inr ⟨by rw [hf,h.1],by rw [h.2] at hg; omega⟩⟩
+      · rw [h.1] at ho; omega
+  obtain ⟨R,W,hR,hW,hRW,hcop,halloc⟩ := alloc
+  have ht4' : t^4%16=1 := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 16, x.val%2=1 → x.val^4%16=1 from by decide)
+      ⟨t%16,Nat.mod_lt _ (by decide)⟩ (by change t%16%2=1; omega)
+  have hv2' : v^2%16=1 ∨ v^2%16=9 := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 16, x.val%2=1 → x.val^2%16=1 ∨ x.val^2%16=9 from by decide)
+      ⟨v%16,Nat.mod_lt _ (by decide)⟩ (by change v%16%2=1; omega)
+  have eighth (x : ℕ) : x^8%16=if x%2=0 then 0 else 1 := by
+    rw [Nat.pow_mod]
+    have h : ∀ x : Fin 16, x.val^8%16=if x.val%2=0 then 0 else 1 := by decide
+    simpa only [Nat.mod_mod_of_dvd x (by decide : 2∣16)] using
+      h ⟨x%16,Nat.mod_lt _ (by decide)⟩
+  rcases halloc with h|h
+  · rw [h.1,h.2] at hsum hdiff
+    have hS := congrArg (fun n : ℕ => n%16) hsum
+    have hD := congrArg (fun n : ℕ => n%16) hdiff
+    rw [Nat.add_mod,Nat.mul_mod 243,eighth R,eighth W,ht4'] at hS
+    rw [Nat.mul_mod 243,Nat.add_mod,eighth R,eighth W] at hD
+    split at hS <;> split at hS <;> norm_num at hS
+    all_goals
+      simp_all only [ite_eq_left]
+      rcases hv2' with hv2'|hv2' <;> rw [hv2'] at hD <;> norm_num at hD
+  · rw [h.1,h.2] at hsum hdiff
+    have hS := congrArg (fun n : ℕ => n%16) hsum
+    rw [Nat.add_mod,Nat.mul_mod 243,eighth R,eighth W,ht4'] at hS
+    have hRo : R%2=0 := by by_contra hn; simp [hn] at hS; split at hS <;> norm_num at hS
+    have hWo : W%2=1 := by
+      by_contra hn
+      have h0 : W%2=0 := by omega
+      norm_num [hRo,h0] at hS
+    exact ⟨R,W,hR,hW,hRW,hcop,hRo,hWo,hsum.symm,hdiff⟩
+#print axioms q4_first_orientation_third_split
+
+set_option maxHeartbeats 10000000
+set_option maxRecDepth 10000
+
+theorem first_third_alloc_forces_5 {R W t v : ℕ}
+    (hS : t^4=243*R^8+W^8) (hD : W^8=243*R^8+v^2) :
+    5∣R := by
+  let rs : List ℕ := [0, 1]
+  let ts : List ℕ := [0, 1]
+  let vs : List ℕ := [0, 1, 4]
+  have hR : R^8%5 ∈ rs := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 5, x.val^8%5 ∈ rs from by decide)
+      ⟨R%5,Nat.mod_lt _ (by decide)⟩
+  have hW : W^8%5 ∈ rs := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 5, x.val^8%5 ∈ rs from by decide)
+      ⟨W%5,Nat.mod_lt _ (by decide)⟩
+  have hT : t^4%5 ∈ ts := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 5, x.val^4%5 ∈ ts from by decide)
+      ⟨t%5,Nat.mod_lt _ (by decide)⟩
+  have hV : v^2%5 ∈ vs := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 5, x.val^2%5 ∈ vs from by decide)
+      ⟨v%5,Nat.mod_lt _ (by decide)⟩
+  have hs : ((243*(R^8%5))%5+W^8%5)%5 ∈ ts := by
+    rw [Nat.mul_mod_mod,←Nat.add_mod,←hS]
+    exact hT
+  have hd' := congrArg (fun n : ℕ => n%5) hD
+  rw [Nat.add_mod, ←Nat.mul_mod_mod 243 (R^8) 5] at hd'
+  have hd : (W^8%5+5-(243*(R^8%5))%5)%5=v^2%5 := by omega
+  have hdmem : (W^8%5+5-(243*(R^8%5))%5)%5 ∈ vs := by rwa [hd]
+  obtain ⟨i,hi⟩ := List.mem_iff_get.mp hR
+  obtain ⟨j,hj⟩ := List.mem_iff_get.mp hW
+  have test : ∀ i j : Fin rs.length,
+      ((243*rs.get i)%5+rs.get j)%5 ∈ ts →
+      (rs.get j+5-(243*rs.get i)%5)%5 ∈ vs →
+      rs.get i=0 := by decide
+  rw [←hi,←hj] at hs hdmem
+  have hz := test i j hs hdmem
+  rw [hi] at hz
+  exact (by decide : Nat.Prime 5).dvd_of_dvd_pow (Nat.dvd_iff_mod_eq_zero.mpr hz)
+#print axioms first_third_alloc_forces_5
+
+theorem first_third_alloc_forces_17 {R W t v : ℕ}
+    (hS : t^4=243*R^8+W^8) (hD : W^8=243*R^8+v^2) :
+    17∣R := by
+  let rs : List ℕ := [0, 1, 16]
+  let ts : List ℕ := [0, 1, 4, 13, 16]
+  let vs : List ℕ := [0, 1, 2, 4, 8, 9, 13, 15, 16]
+  have hR : R^8%17 ∈ rs := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 17, x.val^8%17 ∈ rs from by decide)
+      ⟨R%17,Nat.mod_lt _ (by decide)⟩
+  have hW : W^8%17 ∈ rs := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 17, x.val^8%17 ∈ rs from by decide)
+      ⟨W%17,Nat.mod_lt _ (by decide)⟩
+  have hT : t^4%17 ∈ ts := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 17, x.val^4%17 ∈ ts from by decide)
+      ⟨t%17,Nat.mod_lt _ (by decide)⟩
+  have hV : v^2%17 ∈ vs := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 17, x.val^2%17 ∈ vs from by decide)
+      ⟨v%17,Nat.mod_lt _ (by decide)⟩
+  have hs : ((243*(R^8%17))%17+W^8%17)%17 ∈ ts := by
+    rw [Nat.mul_mod_mod,←Nat.add_mod,←hS]
+    exact hT
+  have hd' := congrArg (fun n : ℕ => n%17) hD
+  rw [Nat.add_mod, ←Nat.mul_mod_mod 243 (R^8) 17] at hd'
+  have hd : (W^8%17+17-(243*(R^8%17))%17)%17=v^2%17 := by omega
+  have hdmem : (W^8%17+17-(243*(R^8%17))%17)%17 ∈ vs := by rwa [hd]
+  obtain ⟨i,hi⟩ := List.mem_iff_get.mp hR
+  obtain ⟨j,hj⟩ := List.mem_iff_get.mp hW
+  have test : ∀ i j : Fin rs.length,
+      ((243*rs.get i)%17+rs.get j)%17 ∈ ts →
+      (rs.get j+17-(243*rs.get i)%17)%17 ∈ vs →
+      rs.get i=0 := by decide
+  rw [←hi,←hj] at hs hdmem
+  have hz := test i j hs hdmem
+  rw [hi] at hz
+  exact (by decide : Nat.Prime 17).dvd_of_dvd_pow (Nat.dvd_iff_mod_eq_zero.mpr hz)
+#print axioms first_third_alloc_forces_17
+
+theorem first_third_alloc_forces_29 {R W t v : ℕ}
+    (hS : t^4=243*R^8+W^8) (hD : W^8=243*R^8+v^2) :
+    29∣R := by
+  let rs : List ℕ := [0, 1, 7, 16, 20, 23, 24, 25]
+  let ts : List ℕ := [0, 1, 7, 16, 20, 23, 24, 25]
+  let vs : List ℕ := [0, 1, 4, 5, 6, 7, 9, 13, 16, 20, 22, 23, 24, 25, 28]
+  have hR : R^8%29 ∈ rs := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 29, x.val^8%29 ∈ rs from by decide)
+      ⟨R%29,Nat.mod_lt _ (by decide)⟩
+  have hW : W^8%29 ∈ rs := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 29, x.val^8%29 ∈ rs from by decide)
+      ⟨W%29,Nat.mod_lt _ (by decide)⟩
+  have hT : t^4%29 ∈ ts := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 29, x.val^4%29 ∈ ts from by decide)
+      ⟨t%29,Nat.mod_lt _ (by decide)⟩
+  have hV : v^2%29 ∈ vs := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 29, x.val^2%29 ∈ vs from by decide)
+      ⟨v%29,Nat.mod_lt _ (by decide)⟩
+  have hs : ((243*(R^8%29))%29+W^8%29)%29 ∈ ts := by
+    rw [Nat.mul_mod_mod,←Nat.add_mod,←hS]
+    exact hT
+  have hd' := congrArg (fun n : ℕ => n%29) hD
+  rw [Nat.add_mod, ←Nat.mul_mod_mod 243 (R^8) 29] at hd'
+  have hd : (W^8%29+29-(243*(R^8%29))%29)%29=v^2%29 := by omega
+  have hdmem : (W^8%29+29-(243*(R^8%29))%29)%29 ∈ vs := by rwa [hd]
+  obtain ⟨i,hi⟩ := List.mem_iff_get.mp hR
+  obtain ⟨j,hj⟩ := List.mem_iff_get.mp hW
+  have test : ∀ i j : Fin rs.length,
+      ((243*rs.get i)%29+rs.get j)%29 ∈ ts →
+      (rs.get j+29-(243*rs.get i)%29)%29 ∈ vs →
+      rs.get i=0 := by decide
+  rw [←hi,←hj] at hs hdmem
+  have hz := test i j hs hdmem
+  rw [hi] at hz
+  exact (by decide : Nat.Prime 29).dvd_of_dvd_pow (Nat.dvd_iff_mod_eq_zero.mpr hz)
+#print axioms first_third_alloc_forces_29
+
+theorem first_third_alloc_forces_41 {R W t v : ℕ}
+    (hS : t^4=243*R^8+W^8) (hD : W^8=243*R^8+v^2) :
+    41∣R := by
+  let rs : List ℕ := [0, 1, 10, 16, 18, 37]
+  let ts : List ℕ := [0, 1, 4, 10, 16, 18, 23, 25, 31, 37, 40]
+  let vs : List ℕ := [0, 1, 2, 4, 5, 8, 9, 10, 16, 18, 20, 21, 23, 25, 31, 32, 33, 36, 37, 39, 40]
+  have hR : R^8%41 ∈ rs := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 41, x.val^8%41 ∈ rs from by decide)
+      ⟨R%41,Nat.mod_lt _ (by decide)⟩
+  have hW : W^8%41 ∈ rs := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 41, x.val^8%41 ∈ rs from by decide)
+      ⟨W%41,Nat.mod_lt _ (by decide)⟩
+  have hT : t^4%41 ∈ ts := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 41, x.val^4%41 ∈ ts from by decide)
+      ⟨t%41,Nat.mod_lt _ (by decide)⟩
+  have hV : v^2%41 ∈ vs := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 41, x.val^2%41 ∈ vs from by decide)
+      ⟨v%41,Nat.mod_lt _ (by decide)⟩
+  have hs : ((243*(R^8%41))%41+W^8%41)%41 ∈ ts := by
+    rw [Nat.mul_mod_mod,←Nat.add_mod,←hS]
+    exact hT
+  have hd' := congrArg (fun n : ℕ => n%41) hD
+  rw [Nat.add_mod, ←Nat.mul_mod_mod 243 (R^8) 41] at hd'
+  have hd : (W^8%41+41-(243*(R^8%41))%41)%41=v^2%41 := by omega
+  have hdmem : (W^8%41+41-(243*(R^8%41))%41)%41 ∈ vs := by rwa [hd]
+  obtain ⟨i,hi⟩ := List.mem_iff_get.mp hR
+  obtain ⟨j,hj⟩ := List.mem_iff_get.mp hW
+  have test : ∀ i j : Fin rs.length,
+      ((243*rs.get i)%41+rs.get j)%41 ∈ ts →
+      (rs.get j+41-(243*rs.get i)%41)%41 ∈ vs →
+      rs.get i=0 := by decide
+  rw [←hi,←hj] at hs hdmem
+  have hz := test i j hs hdmem
+  rw [hi] at hz
+  exact (by decide : Nat.Prime 41).dvd_of_dvd_pow (Nat.dvd_iff_mod_eq_zero.mpr hz)
+#print axioms first_third_alloc_forces_41
+
+theorem first_third_alloc_forces_137 {R W t v : ℕ}
+    (hS : t^4=243*R^8+W^8) (hD : W^8=243*R^8+v^2) :
+    137∣R := by
+  let rs : List ℕ := [0, 1, 16, 34, 38, 50, 56, 59, 60, 72, 73, 74, 88, 115, 119, 122, 123, 133]
+  let ts : List ℕ := [0, 1, 4, 14, 15, 16, 18, 22, 34, 38, 49, 50, 56, 59, 60, 63, 64, 65, 72, 73, 74, 77, 78, 81, 87, 88, 99, 103, 115, 119, 121, 122, 123, 133, 136]
+  let vs : List ℕ := [0, 1, 2, 4, 7, 8, 9, 11, 14, 15, 16, 17, 18, 19, 22, 25, 28, 30, 32, 34, 36, 37, 38, 39, 44, 49, 50, 56, 59, 60, 61, 63, 64, 65, 68, 69, 72, 73, 74, 76, 77, 78, 81, 87, 88, 93, 98, 99, 100, 101, 103, 105, 107, 109, 112, 115, 118, 119, 120, 121, 122, 123, 126, 128, 129, 130, 133, 135, 136]
+  have hR : R^8%137 ∈ rs := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 137, x.val^8%137 ∈ rs from by decide)
+      ⟨R%137,Nat.mod_lt _ (by decide)⟩
+  have hW : W^8%137 ∈ rs := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 137, x.val^8%137 ∈ rs from by decide)
+      ⟨W%137,Nat.mod_lt _ (by decide)⟩
+  have hT : t^4%137 ∈ ts := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 137, x.val^4%137 ∈ ts from by decide)
+      ⟨t%137,Nat.mod_lt _ (by decide)⟩
+  have hV : v^2%137 ∈ vs := by
+    rw [Nat.pow_mod]
+    exact (show ∀ x : Fin 137, x.val^2%137 ∈ vs from by decide)
+      ⟨v%137,Nat.mod_lt _ (by decide)⟩
+  have hs : ((243*(R^8%137))%137+W^8%137)%137 ∈ ts := by
+    rw [Nat.mul_mod_mod,←Nat.add_mod,←hS]
+    exact hT
+  have hd' := congrArg (fun n : ℕ => n%137) hD
+  rw [Nat.add_mod, ←Nat.mul_mod_mod 243 (R^8) 137] at hd'
+  have hd : (W^8%137+137-(243*(R^8%137))%137)%137=v^2%137 := by omega
+  have hdmem : (W^8%137+137-(243*(R^8%137))%137)%137 ∈ vs := by rwa [hd]
+  obtain ⟨i,hi⟩ := List.mem_iff_get.mp hR
+  obtain ⟨j,hj⟩ := List.mem_iff_get.mp hW
+  have test : ∀ i j : Fin rs.length,
+      ((243*rs.get i)%137+rs.get j)%137 ∈ ts →
+      (rs.get j+137-(243*rs.get i)%137)%137 ∈ vs →
+      rs.get i=0 := by decide
+  rw [←hi,←hj] at hs hdmem
+  have hz := test i j hs hdmem
+  rw [hi] at hz
+  exact (by decide : Nat.Prime 137).dvd_of_dvd_pow (Nat.dvd_iff_mod_eq_zero.mpr hz)
+#print axioms first_third_alloc_forces_137
+
+
+set_option maxHeartbeats 4000000
+
+theorem first_third_alloc_combined {R W t v : ℕ} (hRo : R%2=0)
+    (hS : t^4=243*R^8+W^8) (hD : W^8=243*R^8+v^2) :
+    27691810∣R := by
+  have h2 : 2∣R := Nat.dvd_iff_mod_eq_zero.mpr hRo
+  have h5 := first_third_alloc_forces_5 hS hD
+  have h17 := first_third_alloc_forces_17 hS hD
+  have h29 := first_third_alloc_forces_29 hS hD
+  have h41 := first_third_alloc_forces_41 hS hD
+  have h137 := first_third_alloc_forces_137 hS hD
+  have h10 : 10∣R := (by decide : Nat.Coprime 2 5).mul_dvd_of_dvd_of_dvd h2 h5
+  have h290 : 290∣R := (by decide : Nat.Coprime 10 29).mul_dvd_of_dvd_of_dvd h10 h29
+  have h697 : 697∣R := (by decide : Nat.Coprime 17 41).mul_dvd_of_dvd_of_dvd h17 h41
+  have h95489 : 95489∣R := (by decide : Nat.Coprime 697 137).mul_dvd_of_dvd_of_dvd h697 h137
+  exact (by decide : Nat.Coprime 290 95489).mul_dvd_of_dvd_of_dvd h290 h95489
+
+/-- Both exact coefficient allocations force the same three primes, and
+first orientation imposes two more primes and parity. -/
+theorem q4_both_orientations_support_bound {v w s : ℕ}
+    (hw : 0<w) (hc : (v^8).Coprime (3888*w^8))
+    (hs : s%2=1) (he : v^8+3888*w^8=s^2) :
+    95489∣w ∧ 95489≤w ∧ 243*95489^8≤s := by
+  have hvodd : v%2=1 := by
+    by_contra h
+    have h2 : 2∣v := Nat.dvd_iff_mod_eq_zero.mpr (by omega)
+    have h := Nat.dvd_gcd (dvd_pow h2 (by decide : 8≠0))
+      (dvd_mul_of_dvd_left (by decide : 2∣3888) (w^8))
+    rw [hc.gcd_eq_one] at h
+    norm_num at h
+  obtain ⟨A,B,hA,hB,hab,hsum,hdiff,hprod⟩ := q4_second_split hw hc hs he
+  obtain ⟨r,t,hr,ht,hrt,hrtc,halloc⟩ :=
+    q4_second_allocations hA hB hw hab hvodd hdiff hprod
+  have hrw : r∣w := by rw [←hrt]; exact dvd_mul_right _ _
+  have h : 95489∣r ∧ 243*95489^8≤A := by
+    rcases halloc with h|h
+    · have hEq : t^8=972*r^8+v^4 := by simpa [h.1,h.2.1] using hdiff
+      have hcop : (972*r^8).Coprime (t^8) := by simpa [h.1,h.2.1] using hab
+      obtain ⟨R,W,hR,hW,hRW,_,hRo,_,hS,hD⟩ :=
+        q4_first_orientation_third_split hr hvodd h.2.2.2 hcop hEq
+      have hdiv := first_third_alloc_combined hRo hS hD
+      have hdivr : 27691810∣r := dvd_trans hdiv (by rw [←hRW]; exact dvd_mul_right _ _)
+      have hge := Nat.le_of_dvd hr hdivr
+      have hge' : 95489≤r := le_trans (by decide : 95489≤27691810) hge
+      refine ⟨dvd_trans (by decide : 95489∣27691810) hdivr,?_⟩
+      rw [h.1]
+      exact Nat.mul_le_mul (by decide : 243≤972) (Nat.pow_le_pow_left hge' 8)
+    · have hEq : 4*t^8=243*r^8+v^4 := by simpa [h.1,h.2.1] using hdiff
+      have hcop : (243*r^8).Coprime (4*t^8) := by simpa [h.1,h.2.1] using hab
+      obtain ⟨R,W,hR,hW,hRW,_,hS,hD⟩ := q4_third_split hr ht hvodd h.2.2.2 hcop hEq
+      have hdiv := third_alloc_combined hS hD
+      have hdivr : 95489∣r := dvd_trans hdiv (by rw [←hRW]; exact dvd_mul_left _ _)
+      have hge := Nat.le_of_dvd hr hdivr
+      exact ⟨hdivr,by rw [h.1]; exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hge 8)⟩
+  have hdw := dvd_trans h.1 hrw
+  exact ⟨hdw,Nat.le_of_dvd hw hdw,le_trans h.2 (by rw [←hsum]; exact Nat.le_add_right _ _)⟩
+
+theorem q4_cubic_even_both_third_bound {a b c : ℕ}
+    (ha : 0<a) (hb : 0<b) (ha2 : a%2=0) (hab : a.Coprime b)
+    (heq : a^4+b^3=c^3) :
+    95489∣a ∧ 1458*95489^9≤a := by
+  obtain ⟨u,s,f,g,hu,hs,hsc,hA,hC,hf,hg,_,hcop,hSum,hDiff,hProd⟩ :=
+    q4_cubic_coprime_factor_split ha hb ha2 hab heq
+  obtain ⟨v,w,hv,hw,hvw,hvwc,halloc⟩ :=
+    q4_eighth_coefficients_same_side hf hg hu hcop hProd hsc hSum
+  have hsodd : s%2=1 := by
+    by_contra hn
+    have hh := Nat.dvd_gcd (Nat.dvd_iff_mod_eq_zero.mpr (by omega) : 2∣s)
+      (by decide : 2∣6)
+    rw [hsc.gcd_eq_one] at hh
+    norm_num at hh
+  have h : 95489∣u ∧ 95489≤u ∧ 243*95489^8≤s := by
+    rcases halloc with ⟨hf',hg'⟩|⟨hf',hg'⟩
+    · rw [hf',hg'] at hcop hSum
+      obtain ⟨hd,hbound,hsb⟩ := q4_both_orientations_support_bound hw hcop hsodd hSum
+      have hd' : w∣u := by rw [←hvw]; exact dvd_mul_left _ _
+      exact ⟨dvd_trans hd hd',le_trans hbound (Nat.le_of_dvd hu hd'),hsb⟩
+    · rw [hf',hg'] at hcop hSum
+      obtain ⟨hd,hbound,hsb⟩ := q4_both_orientations_support_bound hv hcop.symm hsodd (by simpa [add_comm] using hSum)
+      have hd' : v∣u := by rw [←hvw]; exact dvd_mul_right _ _
+      exact ⟨dvd_trans hd hd',le_trans hbound (Nat.le_of_dvd hu hd'),hsb⟩
+  constructor
+  · rw [hA]
+    exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_right h.1 6) s
+  · calc
+      1458*95489^9=6*95489*(243*95489^8) := by ring
+      _≤6*u*s := Nat.mul_le_mul (Nat.mul_le_mul_left 6 h.2.1) h.2.2
+      _=a := hA.symm
+
+def Q4CubicBothThirdRestriction (a b _c x y z : ℕ) : Prop :=
+  ∀ u v w : ℕ, 0<u →
+    ((x=4*u ∧ y=3*v ∧ z=3*w ∧ 2∣a) →
+      95489∣a ∧ 1458*95489^9≤a^u) ∧
+    ((y=4*u ∧ x=3*v ∧ z=3*w ∧ 2∣b) →
+      95489∣b ∧ 1458*95489^9≤b^u)
+
+theorem q4_cubic_signature_both_third {a b c u v w : ℕ}
+    (ha : 0<a) (hb : 0<b) (hu : 0<u)
+    (haeven : 2∣a) (hab : a.Coprime b)
+    (heq : a^(4*u)+b^(3*v)=c^(3*w)) :
+    95489∣a ∧ 1458*95489^9≤a^u := by
+  have hA2 : (a^u)%2=0 := by
+    rw [Nat.pow_mod,Nat.dvd_iff_mod_eq_zero.mp haeven,zero_pow hu.ne',Nat.zero_mod]
+  have hnew : (a^u)^4+(b^v)^3=(c^w)^3 := by
+    rw [←pow_mul,←pow_mul,←pow_mul,mul_comm u 4,mul_comm v 3,mul_comm w 3]
+    exact heq
+  obtain ⟨hd,hbound⟩ := q4_cubic_even_both_third_bound (pow_pos ha _) (pow_pos hb _) hA2
+    (Nat.Coprime.pow _ _ hab) hnew
+  have h17 := (by decide : Nat.Prime 17).dvd_of_dvd_pow (dvd_trans (by decide : 17∣95489) hd)
+  have h41 := (by decide : Nat.Prime 41).dvd_of_dvd_pow (dvd_trans (by decide : 41∣95489) hd)
+  have h137 := (by decide : Nat.Prime 137).dvd_of_dvd_pow (dvd_trans (by decide : 137∣95489) hd)
+  have h697 : 697∣a := (by decide : Nat.Coprime 17 41).mul_dvd_of_dvd_of_dvd h17 h41
+  exact ⟨(by decide : Nat.Coprime 697 137).mul_dvd_of_dvd_of_dvd h697 h137,hbound⟩
+
+theorem q4_cubic_both_third_restriction_of_solution {a b c x y z : ℕ}
+    (ha : 0<a) (hb : 0<b) (hab : a.Coprime b) (heq : a^x+b^y=c^z) :
+    Q4CubicBothThirdRestriction a b c x y z := by
+  intro u v w hu
+  constructor
+  · rintro ⟨hx,hy,hz,h2⟩
+    exact q4_cubic_signature_both_third (c:=c) (u:=u) (v:=v) (w:=w) ha hb hu h2 hab (by rw [←hx,←hy,←hz]; exact heq)
+  · rintro ⟨hy,hx,hz,h2⟩
+    exact q4_cubic_signature_both_third (c:=c) (u:=u) (v:=v) (w:=w) hb ha hu h2 hab.symm
+      (by rw [←hx,←hy,←hz,add_comm]; exact heq)
+
+def ExclusaoResidualDescidaQ4ExactBothThird : Prop :=
+  ∀ a b c x y z : ℕ, 0<a → 0<b → 0<c → 2<x → 2<y → 2<z →
+    ¬ 3∣Nat.gcd x (Nat.gcd y z) → ¬ 4∣Nat.gcd x (Nat.gcd y z) →
+    ¬ (4∣x ∧ 4∣y ∧ 2∣z) → ¬ (4∣x ∧ 2∣y ∧ 4∣z) →
+    ¬ (2∣x ∧ 4∣y ∧ 4∣z) →
+    Nat.Coprime a b → Q4PrimeRestriction a b x y z →
+    Q4CubicExactRestrictionFourthNonresidue a b c x y z →
+    Q4CubicEighthRestriction a b c x y z →
+    Q4CubicBothThirdRestriction a b c x y z → a^x+b^y ≠ c^z
+
+theorem residual_third_iff_both_third :
+    ExclusaoResidualDescidaQ4ExactThird ↔ ExclusaoResidualDescidaQ4ExactBothThird := by
+  constructor
+  · intro h a b c x y z ha hb hc hx hy hz h3 h4g h442 h424 h244 hab hp h4 he _ hEq
+    exact h a b c x y z ha hb hc hx hy hz h3 h4g h442 h424 h244 hab hp h4 he
+      (q4_cubic_third_restriction_of_solution ha hb hab hEq) hEq
+  · intro h a b c x y z ha hb hc hx hy hz h3 h4g h442 h424 h244 hab hp h4 he _ hEq
+    exact h a b c x y z ha hb hc hx hy hz h3 h4g h442 h424 h244 hab hp h4 he
+      (q4_cubic_both_third_restriction_of_solution ha hb hab hEq) hEq
+
+#print axioms first_third_alloc_combined
+#print axioms q4_both_orientations_support_bound
+#print axioms q4_cubic_even_both_third_bound
+#print axioms Q4CubicBothThirdRestriction
+#print axioms q4_cubic_signature_both_third
+#print axioms q4_cubic_both_third_restriction_of_solution
+#print axioms ExclusaoResidualDescidaQ4ExactBothThird
+#print axioms residual_third_iff_both_third
+
+
 end ATK.BealFermatDescent

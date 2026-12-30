@@ -70,6 +70,14 @@ theorem beal_iff_exact_third :
 
 #print axioms beal_iff_exact_third
 
+/-- Both third splits force the prime product 17*41*137, eliminating
+the previous disjunctive divisibility restriction in the actual leaf. -/
+theorem beal_iff_exact_both_third :
+    Beal.produtor ↔ ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactBothThird :=
+  beal_iff_exact_third.trans ATK.BealFermatDescent.residual_third_iff_both_third
+
+#print axioms beal_iff_exact_both_third
+
 /-- Original Navier–Stokes O3, restricted to survival beyond explicit safe
 time for data outside the zero, scale-small and Picard-reaching classes. -/
 theorem ns_iff_high_data_reach :
@@ -141,7 +149,7 @@ theorem bsd_refined_iff_exact_coefficient :
 structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop where
   rh : ATK.RiemannConcrete.CompressionUnbounded
-  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactThird
+  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactBothThird
   nsO3 : ATK.NSSpectralEnergyWindow.HighDataAboveAngularCap
   pnp : SATBudgetDivergence
   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
@@ -157,7 +165,7 @@ theorem lacunas_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (f : FolhasAbertas H Y) :
     ATK.ClosedMathReal.Lacunas H Y where
   rh := rh_iff_native_compression.mpr f.rh
-  beal := beal_iff_exact_third.mpr f.beal
+  beal := beal_iff_exact_both_third.mpr f.beal
   nsO3 := ns_iff_above_angular_cap.mpr f.nsO3
   pnp := pnp_iff_native_budget.mpr f.pnp
   modularidade := ATK.BSDContinuationBound.modularidade_of_refined (bsd_refined_iff_exact_coefficient.mpr f.bsdO7)
@@ -179,7 +187,7 @@ theorem alvo_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
 theorem folhas_de_lacunas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (l : ATK.ClosedMathReal.Lacunas H Y) :
     FolhasAbertas H Y :=
-  ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_third.mp l.beal,
+  ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_both_third.mp l.beal,
     ns_iff_above_angular_cap.mp l.nsO3, pnp_iff_native_budget.mp l.pnp,
     l.bsdB6, l.bsdO6, bsd_refined_iff_exact_coefficient.mp l.bsdO7, l.hodgeB5, l.hodgeO5, l.ymB7, l.ymO8⟩
 
