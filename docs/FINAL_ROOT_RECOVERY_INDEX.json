@@ -164,7 +164,7 @@
   "repositories_started": 263,
   "branch_entries": 4601,
   "proof_candidates": "FINAL_ROOT_ACCOUNT_WIDE_CANDIDATES_20261211.json",
-  "status": "partial branch inventory; no new proof certification",
+  "status": "partial branch inventory; latest terminal reconciliation recorded separately; no terminal proof",
   "historical_branch_reference": 4086,
   "coverage": {
     "repository_enumeration_started": 1,
@@ -2728,7 +2728,9 @@
     "consequence": "no ATK theorem is kernel-checked under the current pin; one build of main certifies or refutes all at once",
     "single_gate": "build atk-kernel at main (lake exe cache get; lake build; check_axioms.py), plus branch proof/final-root-spec-20261212",
     "gate_branch": "ci/kernel-gate-20261212 (4f987aa): Dockerfile.kernel-gate + atk-kernel/scripts/kernel_gate.sh; includes ATK/FinalRootSpec.lean",
-    "gate_needs": "user authorization of Railway compute; grh-lean build ~1-2 h on 12 cores per its README"
+    "gate_needs": "user authorization of Railway compute; grh-lean build ~1-2 h on 12 cores per its README",
+    "historical_snapshot": true,
+    "superseded_by": "terminal_reconciliation_20261230"
   },
   "operational_final_root": {
     "status": "VERIFIED",
@@ -4140,5 +4142,34 @@
     "external_RH_reserved": true,
     "open_required_inputs": 11,
     "terminal_mathematical_promotion": false
+  },
+  "terminal_reconciliation_20261230": {
+    "source": "registro/oraculo/FOLHAS_RECONCILIADAS_20261230.json",
+    "source_blob": "70da1cfc7a2b03db53b71b5f006237a482f10a18",
+    "source_pin": "e0f8d050be9aaf3afba15b09d98adb87f4e68c50",
+    "logical_source_pin": "d4636fcccfe3136cf300b043f18a61ba2c1eb83b",
+    "folhas_blob": "b3c0471e9396d66b1ce7733e1d913a71f492a56d",
+    "closedMathReal_blob": "7d4bd4d927cfb754668db02f2a30dd8ab09edf2b",
+    "oracle_PR": 495,
+    "scope": "reconciliacao de evidencias existentes; nenhum termo novo ou nova compilacao",
+    "counts": {
+      "historical_fields": 14,
+      "actual_Lacunas_fields": 12,
+      "independent_bridges_certified": 2,
+      "derived_from_open_field": 1,
+      "independent_open_leaves": 11,
+      "closed_leaves": 0,
+      "final_root": "0/7"
+    },
+    "metadata": [
+      "complete",
+      "faithful",
+      "provenance",
+      "empiricalValidation"
+    ],
+    "queue": "docs/FINAL_ROOT_RESIDUAL_WORK_QUEUE.json",
+    "exact_field_ledger": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json",
+    "equivalence_graph": "registro/FECHAMENTO_EQUIVALENCIA.json",
+    "note": "Earlier index checkpoints and proof-candidate history preserved; latest exact source certificate reused only for scope."
   }
 }
