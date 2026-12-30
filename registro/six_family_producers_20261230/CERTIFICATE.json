@@ -3,9 +3,9 @@
   "base": "b7c08c9c141e5da54b81d00b9bfdc3ad94a30219",
   "lean": "4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
   "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-  "fresh_modules": 9,
+  "fresh_modules": 10,
   "preserved_cache": 248,
-  "unique_audits": 111,
+  "unique_audits": 123,
   "axioms": {
     "ATK.ResidualExactBounds.residualSq_le_two_mul_sq": "propext, Classical.choice, Quot.sound",
     "ATK.ResidualExactBounds.mellin_abs_le": "propext, Classical.choice, Quot.sound",
@@ -117,7 +117,19 @@
     "ATK.Oraculo.ns_iff_no_spectral_band": "propext, Classical.choice, Quot.sound",
     "ATK.Oraculo.ns_iff_no_integrated_floor": "propext, Classical.choice, Quot.sound",
     "ATK.Oraculo.ns_iff_beyond_angular_critical": "propext, Classical.choice, Quot.sound",
-    "ATK.Oraculo.ns_iff_attained_angular_entry": "propext, Classical.choice, Quot.sound"
+    "ATK.Oraculo.ns_iff_attained_angular_entry": "propext, Classical.choice, Quot.sound",
+    "ATK.NSSpectralEnergyWindow.energyRadialVariance": "propext, Classical.choice, Quot.sound",
+    "ATK.NSSpectralEnergyWindow.energyRadialVariance_nonneg": "propext, Classical.choice, Quot.sound",
+    "ATK.NSSpectralEnergyWindow.energyRadialVariance_identity": "propext, Classical.choice, Quot.sound",
+    "ATK.NSSpectralEnergyWindow.energyRadialVariance_pos": "propext, Classical.choice, Quot.sound",
+    "ATK.NSSpectralEnergyWindow.energyRadialVariance_continuousOn": "propext,\n Classical.choice,\n Quot.sound",
+    "ATK.NSSpectralEnergyWindow.energy_variance_window_identity": "propext, Classical.choice, Quot.sound",
+    "ATK.NSSpectralEnergyWindow.failure_angular_variance_budget": "propext, Classical.choice, Quot.sound",
+    "ATK.NSSpectralEnergyWindow.global_of_angular_variance_window": "propext,\n Classical.choice,\n Quot.sound",
+    "ATK.NSSpectralEnergyWindow.energy_variance_integral_nonneg": "propext, Classical.choice, Quot.sound",
+    "ATK.NSSpectralEnergyWindow.energy_variance_integral_pos": "propext, Classical.choice, Quot.sound",
+    "ATK.NSSpectralEnergyWindow.entry_of_angular_variance_window": "propext, Classical.choice, Quot.sound",
+    "ATK.NSSpectralEnergyWindow.O3_of_angular_variance_window": "propext, Classical.choice, Quot.sound"
   },
   "modules": {
     "ATK.ResidualExactBounds": {
@@ -218,11 +230,21 @@
       ],
       "lean_exit": 0,
       "leanchecker_exit": 0
+    },
+    "ATK.NSAngularVarianceProducer": {
+      "blob": "ac258e131300760be265742738eaee4f2ad34474",
+      "source_sha256": "eaf2b07b12ee96fb6325639cfcdcb83355799fc7e01e3db218057188bd641523",
+      "olean_sha256": "16055c9aeb8315ecec632d3499772ee2bfe51b53db7988748c825a324a5696a5",
+      "imports": [
+        "ATK.NSSpectralEnergyWindow"
+      ],
+      "lean_exit": 0,
+      "leanchecker_exit": 0
     }
   },
   "import_graph": {
-    "nodes": 1492,
-    "edges": 3236,
+    "nodes": 1493,
+    "edges": 3237,
     "cycles": 0
   },
   "recovered_main_pin": "3cb783e4f7e13f7430bbb8a32b4ef7ecba91b0e6",
@@ -234,7 +256,7 @@
   "scopes": {
     "RH": "exact tail S²/B plus positive head cutoff min(1,ε/M²), spectral consumer; no global D_N convergence",
     "Beal": "odd fourth base 3|a => v=1 or w=1, all mod16 branches; original residual equivalent with added necessary restriction",
-    "NS": "closed angular window, genuine larger Picard certificate; one redundant time premise removed and original O3 consumer replayed",
+    "NS": "closed angular window, genuine larger Picard certificate; one redundant time premise removed and original O3 consumer replayed; exact variance V=A E−X² and integrated positive residual, expanded sufficient window",
     "BSD": "invariant rationalized rank, conditional functional equation sign, original B6 trace consumer; no universal rank",
     "YM": "finite Wilson exp(-B) rate, explicit mesh β; no OS continuum reconstruction"
   },
