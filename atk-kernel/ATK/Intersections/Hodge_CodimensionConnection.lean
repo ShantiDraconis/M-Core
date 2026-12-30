@@ -3,7 +3,7 @@ namespace ATK.Intersections.HodgeCodimensionConnection
 open ATK.Conditional.Hodge
 universe u v
 theorem hodge_iff_branches (M : HodgeModel.{u,v}) :
-    HodgeConjecture M ↔ KnownCases M ∧ MiddleCodimension M := by
+    HodgeConjectureQ M ↔ KnownCases M ∧ MiddleCodimensionQ M := by
   constructor
   · intro h
     have hc := (hodgeClassical_iff M).mp h

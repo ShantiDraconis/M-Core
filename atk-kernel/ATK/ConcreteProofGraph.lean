@@ -4,7 +4,7 @@ import ATK.ClosedMathReal
 /-!
 # Proof graph over the actual fourteen theorem inputs
 
-The statements are the types in ATK.ClosedMathReal.Lacunas. Hodge and
+The statements are the types in ATK.ClosedMathReal.LacunasQ. Hodge and
 Yang–Mills are deliberately still indexed by their models. This does not
 establish that any choice of those models is faithful. The initial layer
 contains only the two kernel-derived terms imported here; the external RH
@@ -24,7 +24,7 @@ abbrev HModel := ATK.Conditional.Hodge.HodgeModel.{0, 0}
 abbrev YModel := ATK.Conditional.YangMills.YMModel.{0, 0, 0}
 
 def statement (H : HModel) (Y : YModel) : Endpoint → Prop
-  | .rh => RH.produtor
+  | .rh => RH.produtorQ
   | .beal => Beal.produtor
   | .nsB3 => NS.ponteB3 ATK.LigacaoNS.modeloNS
   | .nsO3 => NS.produtorO3 ATK.LigacaoNS.modeloNS
@@ -40,7 +40,7 @@ def statement (H : HModel) (Y : YModel) : Endpoint → Prop
   | .ymO8 => YM.produtorO8 Y
 
 theorem exact_fields_iff (H : HModel) (Y : YModel) :
-    (∀ i : Endpoint, statement H Y i) ↔ ATK.ClosedMathReal.Lacunas H Y := by
+    (∀ i : Endpoint, statement H Y i) ↔ ATK.ClosedMathReal.LacunasQ H Y := by
   constructor
   · intro h
     exact ⟨h .rh, h .beal, h .nsO3, h .pnp, h .modularidade,

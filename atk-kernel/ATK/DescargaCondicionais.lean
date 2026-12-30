@@ -108,7 +108,7 @@ theorem taylor_of_clay : ATK.LigacaoBSD.ClayBSD → ATK.LigacaoBSDTestes.ClayBSD
 /-- `ATK.BSDContinuationBound.full_of_remaining` sem `MordellWeil`; sobram GZK, O6 e O7. -/
 theorem full_of_remaining
     (hB6 : ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto)
-    (hO6 : ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto)
+    (hO6 : ATK.Conditional.BSD.RankOpenQ ATK.BSDRefinada.modeloCompleto)
     (hO7 : ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto) :
     ATK.BSDRefinada.ClayBSDCompleto :=
   ATK.BSDContinuationBound.full_of_remaining ATK.MordellWeilGeral.mordellWeil hB6 hO6 hO7

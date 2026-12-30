@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 /-!
 # ATK — Navier–Stokes no lado de Fourier, marco NS1: álgebra e núcleos
 
-Primeiro marco da ponte B3 (`EnstrophyBlowupCriterion modeloNS`). A solução será construída no
+Primeiro marco da ponte B3 (`EnstrophyBlowupCriterionQ modeloNS`). A solução será construída no
 lado de Fourier, `v(ξ, t) = û(ξ, t) ∈ ℂ³`, pela fórmula de Duhamel
 
   `v(ξ, t) = e^{−c|ξ|²t} v₀(ξ) + ∫₀ᵗ e^{−c|ξ|²(t−s)} 𝐏(ξ) B(v, v)(ξ, s) ds`,   `c = 4π²ν`,

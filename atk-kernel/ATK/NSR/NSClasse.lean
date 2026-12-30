@@ -59,7 +59,7 @@ def DesigualdadeEnergiaD (R : ℝ × (E3 → E3) → ℝ → (E3 × ℝ → E3) 
 theorem b3_de_classeD (R : ℝ × (E3 → E3) → ℝ → (E3 × ℝ → E3) → Prop)
     (hR : ∀ d, Local (R d)) (hEx : ExistenciaLocalD R) (hUn : UnicidadeD R)
     (hCo : ContinuacaoD R) (hEn : DesigualdadeEnergiaD R) :
-    ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion modeloNS := by
+    ATK.Conditional.NavierStokes.EnstrophyBlowupCriterionQ modeloNS := by
   rintro ⟨ν, u₀⟩ hd hng
   have hd' : Admissivel (ν, u₀) := hd
   have hun := hUn (ν, u₀) hd'

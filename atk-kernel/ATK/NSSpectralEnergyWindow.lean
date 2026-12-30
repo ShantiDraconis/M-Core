@@ -271,7 +271,7 @@ theorem high_data_window_iff_no_spectral_band : HighDataEnergyWindow ↔ HighDat
     · exact h ν hν S hdiv hz hsmall hp hb
 
 theorem O3_iff_no_spectral_band :
-    EnstrophyAPrioriBound modeloNS ↔ HighDataNoSpectralBand :=
+    EnstrophyAPrioriBoundQ modeloNS ↔ HighDataNoSpectralBand :=
   O3_iff_high_data_energy_window.trans high_data_window_iff_no_spectral_band
 
 #print axioms spectral_residual_bound
@@ -566,7 +566,7 @@ theorem no_band_iff_no_integrated_floor : HighDataNoSpectralBand ↔ HighDataNoI
     · exact h ν hν S hdiv hz hsmall hp hi
 
 theorem O3_iff_no_integrated_floor :
-    EnstrophyAPrioriBound modeloNS ↔ HighDataNoIntegratedFloor :=
+    EnstrophyAPrioriBoundQ modeloNS ↔ HighDataNoIntegratedFloor :=
   O3_iff_no_spectral_band.trans no_band_iff_no_integrated_floor
 
 #print axioms integrated_floor_initial
@@ -3569,7 +3569,7 @@ theorem no_integrated_iff_beyond_angular : HighDataNoIntegratedFloor ↔ HighDat
     · exact h ν hν S hdiv hz hs ht hi hc
 
 theorem O3_iff_beyond_angular_critical :
-    EnstrophyAPrioriBound modeloNS ↔ HighDataBeyondAngularCritical :=
+    EnstrophyAPrioriBoundQ modeloNS ↔ HighDataBeyondAngularCritical :=
   O3_iff_no_integrated_floor.trans no_integrated_iff_beyond_angular
 
 /-- Strict extension of the existing cover, by an actual smooth nonzero
@@ -4092,7 +4092,7 @@ theorem beyond_angular_iff_attained_entry :
       (O3_of_angular_slice ν hν S hdiv hT hv hd hh ht' hentry)
 
 theorem O3_iff_attained_angular_entry :
-    EnstrophyAPrioriBound modeloNS ↔ HighDataAttainsAngularEntry :=
+    EnstrophyAPrioriBoundQ modeloNS ↔ HighDataAttainsAngularEntry :=
   O3_iff_beyond_angular_critical.trans beyond_angular_iff_attained_entry
 
 /-- Necessary bound throughout every genuine local interval of any
@@ -4390,7 +4390,7 @@ theorem attained_angular_entry_iff_above_cap :
       exact ⟨T,hT,v,hv,hd,hh,q,hq,hqcap⟩
 
 theorem O3_iff_above_angular_cap :
-    EnstrophyAPrioriBound modeloNS ↔ HighDataAboveAngularCap :=
+    EnstrophyAPrioriBoundQ modeloNS ↔ HighDataAboveAngularCap :=
   O3_iff_attained_angular_entry.trans attained_angular_entry_iff_above_cap
 
 /-- A hypothetical non-global datum has strictly supercritical moment

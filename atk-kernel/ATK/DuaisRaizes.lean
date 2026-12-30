@@ -8,7 +8,7 @@ Par RH 972/988: a raiz 988 (`ATK.Termos.RH.refutacao`, também no atk-math-core-
 `ffc111a3ad`) é por definição `¬ RiemannHypothesis`, e a raiz 972 é `RiemannHypothesis`.
 As duas são uma bifurcação, não duas perguntas. Nada aqui prova ou refuta RH.
 
-O par Beal 930/740 (`BealConjecture ↔ ¬ Nonempty T6PrimitiveSolution`) é o teorema
+O par Beal 930/740 (`BealConjectureQ ↔ ¬ Nonempty T6PrimitiveSolution`) é o teorema
 `MCore.T6_beal_iff_frontier` do atk-beal-public (`d8be6fb777`), reproduzido à parte no pino;
 os tipos são do repositório de origem, por isso o termo não está neste módulo.
 -/

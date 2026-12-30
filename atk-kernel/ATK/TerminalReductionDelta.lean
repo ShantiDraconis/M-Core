@@ -7,7 +7,7 @@ open ATK.Termos
 theorem closedMath_real_of_11
     {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
-    (rh : RH.produtor)
+    (rh : RH.produtorQ)
     (beal : Beal.produtor)
     (nsO3 : NS.produtorO3 ATK.LigacaoNS.modeloNS)
     (pnp : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT)

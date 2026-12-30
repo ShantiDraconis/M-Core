@@ -3,7 +3,7 @@ namespace ATK.Intersections.BSDRankConnection
 open ATK.Conditional.BSD
 universe u
 theorem rank_iff_branches (M : BSDModel.{u}) :
-    BSDRank M ↔ GrossZagierKolyvagin M ∧ RankOpen M := by
+    BSDRankQ M ↔ GrossZagierKolyvagin M ∧ RankOpenQ M := by
   constructor
   · intro h
     have hc := (bsdRank_iff_eq M).mp h

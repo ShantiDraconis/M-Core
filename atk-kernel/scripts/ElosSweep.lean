@@ -11,9 +11,9 @@ def isOurs (n : Name) : Bool :=
 
 def alvos : List (Name × String) :=
   [(`RiemannHypothesis, "RH"), (`ATK.EnunciadosOficiais.RH, "RH"),
-   (`ATK.Conditional.Beal.BealConjecture, "Beal"), (`ATK.EnunciadosOficiais.Beal, "Beal"),
+   (`ATK.Conditional.Beal.BealConjectureQ, "Beal"), (`ATK.EnunciadosOficiais.Beal, "Beal"),
    (`ATK.ClosedMathReal.NSReal, "NS"), (`ATK.EnunciadosOficiais.NS, "NS"),
-   (`ATK.LigacaoPNP.PneNP, "PNP"), (`ATK.EnunciadosOficiais.PNP, "PNP"),
+   (`ATK.LigacaoPNP.PneNPQ, "PNP"), (`ATK.EnunciadosOficiais.PNP, "PNP"),
    (`ATK.YMOS.YM_OS, "YM"), (`ATK.YMOficial.YMClay, "YM"), (`ATK.EnunciadosOficiais.YM, "YM"),
    (`ATK.BSDRefinada.ClayBSDCompleto, "BSD"), (`ATK.LigacaoBSD.ClayBSD, "BSD"),
    (`ATK.EnunciadosOficiais.BSD, "BSD"),

@@ -32,7 +32,7 @@ open ATK.Conditional.Beal
 def ObstrucaoBeal (a b c x y z : ℕ) : Prop :=
   0 < a ∧ 0 < b ∧ 0 < c ∧ 2 < x ∧ 2 < y ∧ 2 < z ∧ a ^ x + b ^ y = c ^ z ∧ Nat.gcd a (Nat.gcd b c) = 1
 
-theorem beal_iff_sem_obstrucao : BealConjecture ↔ ∀ a b c x y z, ¬ ObstrucaoBeal a b c x y z := by
+theorem beal_iff_sem_obstrucao : BealConjectureQ ↔ ∀ a b c x y z, ¬ ObstrucaoBeal a b c x y z := by
   rw [beal_iff_gcdLowerBound]
   constructor
   · rintro h a b c x y z ⟨ha, hb, hc, hx, hy, hz, he, hg⟩
@@ -44,7 +44,7 @@ theorem beal_iff_sem_obstrucao : BealConjecture ↔ ∀ a b c x y z, ¬ Obstruca
     exact h a b c x y z ⟨ha, hb, hc, hx, hy, hz, he, by omega⟩
 
 /-- Um habitante da obstrução refuta Beal. -/
-theorem refuta_beal {a b c x y z : ℕ} (h : ObstrucaoBeal a b c x y z) : ¬ BealConjecture :=
+theorem refuta_beal {a b c x y z : ℕ} (h : ObstrucaoBeal a b c x y z) : ¬ BealConjectureQ :=
   fun hB => beal_iff_sem_obstrucao.mp hB a b c x y z h
 
 end Beal
@@ -56,7 +56,7 @@ open ATK.Conditional.Hodge
 def ObstrucaoHodge (M : HodgeModel.{u, v}) : Prop :=
   ∃ X, M.SmoothProjective X ∧ ∃ (p : ℕ) (α : M.Class X p), M.IsHodge α ∧ ¬ M.IsAlgebraic α
 
-theorem hodge_iff_sem_obstrucao (M : HodgeModel.{u, v}) : HodgeConjecture M ↔ ¬ ObstrucaoHodge M := by
+theorem hodge_iff_sem_obstrucao (M : HodgeModel.{u, v}) : HodgeConjectureQ M ↔ ¬ ObstrucaoHodge M := by
   rw [hodgeClassical_iff M]
   constructor
   · rintro h ⟨X, hX, p, α, hH, hA⟩
@@ -72,7 +72,7 @@ def ObstrucaoHodgeMeio (M : HodgeModel.{u, v}) : Prop :=
 
 /-- **Com B5, a obstrução de Hodge encolhe para a do meio.** -/
 theorem hodge_iff_sem_obstrucao_meio {M : HodgeModel.{u, v}} (hB5 : KnownCases M) :
-    HodgeConjecture M ↔ ¬ ObstrucaoHodgeMeio M := by
+    HodgeConjectureQ M ↔ ¬ ObstrucaoHodgeMeio M := by
   rw [ATK.ResiduosExatos.hodge_residuo hB5, middleClassical_iff M]
   constructor
   · rintro h ⟨X, hX, p, α, h2, hd, hH, hA⟩
@@ -184,7 +184,7 @@ theorem pnpResidualCard_zero_iff (M : ComplexityModel.{u}) :
   exact pnpQualifiedEquality_iff M
 
 theorem pnpResidualCard_positive_iff (M : ComplexityModel.{u}) :
-    0 < pnpResidualCard M ↔ PneNP M := by
+    0 < pnpResidualCard M ↔ PneNPQ M := by
   rw [← not_le,pnpResidualCard_zero_iff]
   rfl
 
@@ -192,7 +192,7 @@ theorem pnpResidualCard_positive_iff (M : ComplexityModel.{u}) :
 
 /-- Obstrução à separação: SAT em P. Com Cook–Levin, P ≠ NP ⟺ não há essa obstrução. -/
 theorem pnp_iff_sem_obstrucao {M : ComplexityModel.{u}} {SAT : M.Lang} (hB4 : CookLevin M SAT) :
-    PneNP M ↔ ¬ (SAT ∈ M.P) :=
+    PneNPQ M ↔ ¬ (SAT ∈ M.P) :=
   pneNP_iff_sat_not_in_P hB4
 
 end PvsNP
@@ -238,7 +238,7 @@ def BealWitness := { t : ℕ × ℕ × ℕ × ℕ × ℕ × ℕ //
   ObstrucaoBeal t.1 t.2.1 t.2.2.1 t.2.2.2.1 t.2.2.2.2.1 t.2.2.2.2.2 }
 
 theorem beal_count_zero :
-    ATK.Conditional.Beal.BealConjecture ↔ witnessCount BealWitness = 0 := by
+    ATK.Conditional.Beal.BealConjectureQ ↔ witnessCount BealWitness = 0 := by
   rw [witnessCount_zero, beal_iff_sem_obstrucao]
   constructor
   · intro h
@@ -318,7 +318,7 @@ open ATK.Conditional.Hodge
 noncomputable def hodgeResidualCount (M : HodgeModel.{u,v}) (X : M.Variety) (p : ℕ) : ℕ∞ :=
   witnessCount (HodgeResidual M X p)
 theorem hodgeResidualCount_zero (M : HodgeModel.{u,v}) :
-    HodgeConjecture M ↔ ∀ X, M.SmoothProjective X → ∀ p, hodgeResidualCount M X p = 0 := by
+    HodgeConjectureQ M ↔ ∀ X, M.SmoothProjective X → ∀ p, hodgeResidualCount M X p = 0 := by
   constructor
   · intro h X hX p
     apply (witnessCount_zero _).mpr

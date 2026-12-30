@@ -123,7 +123,7 @@ theorem limitada_de_global (hE : EnstrofiaGlobal) (ν : ℝ) (u₀ : E3 → E3) 
 
 /-- (A) ⇒ O3. -/
 theorem cota_de_clayA (hE : EnstrofiaGlobal) (h : ClayStatementA modeloNS) :
-    EnstrophyAPrioriBound modeloNS := by
+    EnstrophyAPrioriBoundQ modeloNS := by
   apply (EnstrophyAPrioriBound_iff_real modeloNS).mpr
   rintro ⟨ν, u₀⟩ hd T hT _
   have hd' : Admissivel (ν, u₀) := hd
@@ -146,7 +146,7 @@ theorem cota_de_clayA (hE : EnstrofiaGlobal) (h : ClayStatementA modeloNS) :
 
 /-- **O3 ⟺ (A)**: o produtor não é mais forte que o problema. -/
 theorem produtorO3_iff (hE : EnstrofiaGlobal) :
-    EnstrophyAPrioriBound modeloNS ↔ ClayStatementA modeloNS :=
+    EnstrophyAPrioriBoundQ modeloNS ↔ ClayStatementA modeloNS :=
   ⟨fun hO => ns_conditional ATK.NSCriterio.criterio hO, cota_de_clayA hE⟩
 
 /-- O que um certificado de explosão precisa entregar. -/
@@ -178,7 +178,7 @@ theorem refuta (hE : EnstrofiaGlobal) (c : CertificadoExplosao) : ¬ ClayStateme
 
 /-- Um certificado também derruba o produtor O3. -/
 theorem certificado_nega_O3 (hE : EnstrofiaGlobal) (c : CertificadoExplosao) :
-    ¬ EnstrophyAPrioriBound modeloNS :=
+    ¬ EnstrophyAPrioriBoundQ modeloNS :=
   fun hO => refuta hE c (ns_conditional ATK.NSCriterio.criterio hO)
 
 end ATK.PonteNS

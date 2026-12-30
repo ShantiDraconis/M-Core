@@ -9,12 +9,12 @@ inductive Target where
 def statement (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Target → Prop
   | .rh => RiemannHypothesis
-  | .beal => ATK.Conditional.Beal.BealConjecture
+  | .beal => ATK.Conditional.Beal.BealConjectureQ
   | .ns => NSReal
-  | .pnp => ATK.LigacaoPNP.PneNP
-  | .hodge => ATK.Conditional.Hodge.HodgeConjecture H
+  | .pnp => ATK.LigacaoPNP.PneNPQ
+  | .hodge => ATK.Conditional.Hodge.HodgeConjectureQ H
   | .bsd => ATK.BSDRefinada.ClayBSDCompleto
-  | .ym => ATK.Conditional.YangMills.ClayYM Y
+  | .ym => ATK.Conditional.YangMills.ClayYMQ Y
 
 /-- Model-relative closure only. Hodge/YM fidelity remains external to this theorem. -/
 def Closed (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
@@ -38,7 +38,7 @@ theorem closed_iff (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     · exact h.2.2
 
 theorem legacy_sufficient {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
-    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (h : Lacunas H Y) :
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (h : LacunasQ H Y) :
     Closed H Y := (closed_iff H Y).mpr (closedMath_real h)
 
 /-- Explicit polarity; not itself an audit certificate. Classical choice can

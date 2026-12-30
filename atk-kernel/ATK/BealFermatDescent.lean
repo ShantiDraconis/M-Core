@@ -11,7 +11,7 @@ Com `ATK.FermatRightTriangle.not_fourth_add_sq_eq_fourth` (`x⁴ + y² ≠ z⁴`
 
 * `sem_solucao_424`: `4 ∣ x`, `2 ∣ y`, `4 ∣ z` ⇒ `aˣ + bʸ = cᶻ` sem solução (`a, b > 0`);
 * `sem_solucao_244`: o caso simétrico `2 ∣ x`, `4 ∣ y`, `4 ∣ z`;
-* `beal_iff_residual_descida`: `BealConjecture ↔ ExclusaoResidualDescida`, sem pontes.
+* `beal_iff_residual_descida`: `BealConjectureQ ↔ ExclusaoResidualDescida`, sem pontes.
 
 Junto com `(4k, 4l, 2m)` (`ATK.BealFourFourTwo`, via `not_fermat_42` da Mathlib), as três posições
 do expoente "2" ficam cobertas. Exemplos novos (mdc dos expoentes = 2, fora de todos os casos
@@ -74,7 +74,7 @@ theorem residual442_iff_descida : ExclusaoResidual442 ↔ ExclusaoResidualDescid
     exact h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab
 
 /-- **Beal ⟺ residual reduzido** (incondicional, sem pontes). -/
-theorem beal_iff_residual_descida : BealConjecture ↔ ExclusaoResidualDescida :=
+theorem beal_iff_residual_descida : BealConjectureQ ↔ ExclusaoResidualDescida :=
   beal_iff_residual442.trans residual442_iff_descida
 
 /-- Forma dois a dois coprima do residual reduzido. -/
@@ -94,7 +94,7 @@ theorem descida_iff_pairwise : ExclusaoResidualDescida ↔ ExclusaoResidualDesci
       (coprime_bc_de_ab (by omega) (by omega) heq hab) heq
 
 /-- **Beal ⟺ nenhuma solução dois a dois coprima no residual reduzido.** -/
-theorem beal_iff_residual_descida_pairwise : BealConjecture ↔ ExclusaoResidualDescidaPairwise :=
+theorem beal_iff_residual_descida_pairwise : BealConjectureQ ↔ ExclusaoResidualDescidaPairwise :=
   beal_iff_residual_descida.trans descida_iff_pairwise
 
 /-- Instâncias: `(4, 6, 4)`, `(8, 10, 4)`, `(6, 4, 4)`, `(10, 4, 8)`. -/
@@ -373,7 +373,7 @@ theorem residual_descida_iff_q4_filtered :
       (q4_prime_restriction_of_solution ha hb (by omega) (by omega) (by omega) hab heq) heq
 
 theorem beal_iff_q4_filtered :
-    BealConjecture ↔ ExclusaoResidualDescidaQ4Filtered :=
+    BealConjectureQ ↔ ExclusaoResidualDescidaQ4Filtered :=
   beal_iff_residual_descida.trans residual_descida_iff_q4_filtered
 
 #print axioms q4_divisible_signature_forces_prime

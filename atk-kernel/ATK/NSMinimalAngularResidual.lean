@@ -80,7 +80,7 @@ theorem minimal_angular_iff_no_angular_picard :
       hp ha
 
 theorem O3_iff_minimal_angular_residual :
-    EnstrophyAPrioriBound modeloNS ↔ MinimalAngularResidual :=
+    EnstrophyAPrioriBoundQ modeloNS ↔ MinimalAngularResidual :=
   O3_iff_no_angular_picard.trans minimal_angular_iff_no_angular_picard.symm
 
 end ATK.NSSpectralEnergyWindow
@@ -135,7 +135,7 @@ theorem oriented_angular_iff_minimal :
     exact ⟨T,hT,v,hv,hip,hcj,t,ht,(angular_dominance_nonpos_iff hc _).mpr hd⟩
 
 theorem O3_iff_oriented_angular_residual :
-    EnstrophyAPrioriBound modeloNS ↔ OrientedAngularResidual :=
+    EnstrophyAPrioriBoundQ modeloNS ↔ OrientedAngularResidual :=
   O3_iff_minimal_angular_residual.trans oriented_angular_iff_minimal.symm
 
 #print axioms angular_dominance_nonpos_iff

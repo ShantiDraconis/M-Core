@@ -19,7 +19,7 @@ theorem enat_card_le_zero_iff (X : Type*) :
 
 noncomputable def rhResidual : ℝ := ⨅ n, DN n
 theorem rhResidual_nonneg : 0 ≤ rhResidual := le_ciInf DN_nonneg
-theorem rh_from_inclusive (h : ATK.OrientedZero.QualifiedZero .variational rhResidual) : RH.produtor :=
+theorem rh_from_inclusive (h : ATK.OrientedZero.QualifiedZero .variational rhResidual) : RH.produtorQ :=
   RH.exato.mpr (ATK.BaezDuarteBridge.riemann_of_iInf_zero h.vanishes)
 
 /-- Reuse the canonical original primitive witness; no parallel cardinal. -/
@@ -101,7 +101,7 @@ theorem lacunas_from_inclusive
     (bsdO7 : BSD.produtorO7 ATK.BSDRefinada.modeloCompleto)
     (hodgeB5 : Hodge.ponteB5 H) (hodge : ATK.OrientedZero.QualifiedZero .algebraicCycle (hodgeResidual H))
     (ymB7 : YM.ponteB7 Y) (ym : ∀ G, Y.CompactSimple G → 0<ymMargin Y G) :
-    Lacunas H Y :=
+    LacunasQ H Y :=
   ⟨rh_from_inclusive rh,(bealResidual_iff).mp beal,ns_from_inclusive ns,
     pnp_from_inclusive pnp,modularidade,bsdB6,bsd_rank_from_inclusive bsd,
     bsdO7,hodgeB5,(hodgeResidual_iff H).mp hodge,ymB7,ym⟩

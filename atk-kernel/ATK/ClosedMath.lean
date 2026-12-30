@@ -34,18 +34,18 @@ structure Models where
 /-- Conjunção de sete proposições (cinco dependem do modelo `M`); definir esta proposição não prova seus componentes. -/
 def SevenStatements (M : Models) : Prop :=
   RiemannHypothesis ∧
-  ATK.Conditional.Beal.BealConjecture ∧
+  ATK.Conditional.Beal.BealConjectureQ ∧
   ATK.Conditional.NavierStokes.ClayStatementA M.ns ∧
-  ATK.Conditional.PvsNP.PneNP M.cx ∧
-  ATK.Conditional.Hodge.HodgeConjecture M.hodge ∧
+  ATK.Conditional.PvsNP.PneNPQ M.cx ∧
+  ATK.Conditional.Hodge.HodgeConjectureQ M.hodge ∧
   ATK.Conditional.BSD.BSDFull M.bsd ∧
-  ATK.Conditional.YangMills.ClayYM M.ym
+  ATK.Conditional.YangMills.ClayYMQ M.ym
 
 /-- As 7 leis-ponte (literatura publicada; obrigação: formalizar). -/
 structure Bridges (M : Models) : Prop where
   baezDuarte : ATK.Conditional.Riemann.BaezDuarteCriterion
   fermat : FermatLastTheorem
-  leray : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion M.ns
+  leray : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterionQ M.ns
   cookLevin : ATK.Conditional.PvsNP.CookLevin M.cx M.sat
   lefschetz : ATK.Conditional.Hodge.KnownCases M.hodge
   grossZagierKolyvagin : ATK.Conditional.BSD.GrossZagierKolyvagin M.bsd
@@ -55,12 +55,12 @@ structure Bridges (M : Models) : Prop where
 structure OpenObligations (M : Models) : Prop where
   rh : ATK.Conditional.Riemann.UniformLogBound
   beal : ATK.Conditional.Beal.GCDLowerBoundSmallExponents
-  ns : ATK.Conditional.NavierStokes.EnstrophyAPrioriBound M.ns
+  ns : ATK.Conditional.NavierStokes.EnstrophyAPrioriBoundQ M.ns
   pnp : ATK.Conditional.PvsNP.SATNotInP M.cx M.sat
-  hodge : ATK.Conditional.Hodge.MiddleCodimension M.hodge
-  bsdRank : ATK.Conditional.BSD.RankOpen M.bsd
+  hodge : ATK.Conditional.Hodge.MiddleCodimensionQ M.hodge
+  bsdRank : ATK.Conditional.BSD.RankOpenQ M.bsd
   bsdRefined : ATK.Conditional.BSD.RefinedOpen M.bsd
-  ym : ATK.Conditional.YangMills.ConstructiveYM4D M.ym
+  ym : ATK.Conditional.YangMills.ConstructiveYM4DQ M.ym
 
 /-- **Redução condicional**: pontes + obrigações abertas ⇒ conjunção paramétrica; as hipóteses não são descarregadas. -/
 theorem closedMath_of_obligations {M : Models} (hB : Bridges M) (hO : OpenObligations M) :
@@ -75,7 +75,7 @@ theorem closedMath_of_obligations {M : Models} (hB : Bridges M) (hO : OpenObliga
 
 /-- Parte com enunciado OFICIAL (sem modelo): RH ∧ Beal. -/
 def ClosedMathFaithful : Prop :=
-  RiemannHypothesis ∧ ATK.Conditional.Beal.BealConjecture
+  RiemannHypothesis ∧ ATK.Conditional.Beal.BealConjectureQ
 
 /-- Os dois enunciados oficiais a partir de 2 pontes + 2 obrigações abertas. -/
 theorem closedMathFaithful_of_obligations
@@ -101,7 +101,7 @@ theorem ns_toy_model_vacuous :
 /-- Num modelo de brinquedo (P = ∅, NP = tudo) "P ≠ NP" vale trivialmente. Isto NÃO é
 P vs NP; mostra só que o enunciado paramétrico precisa do modelo genuíno. -/
 theorem pnp_toy_model_vacuous :
-    ∃ M : ATK.Conditional.PvsNP.ComplexityModel.{0}, ATK.Conditional.PvsNP.PneNP M :=
+    ∃ M : ATK.Conditional.PvsNP.ComplexityModel.{0}, ATK.Conditional.PvsNP.PneNPQ M :=
   ⟨{ Lang := Bool, P := ∅, NP := Set.univ, Red := fun _ _ => False,
      P_subset_NP := Set.empty_subset _,
      P_closed_under_red := fun h _ => False.elim h },
@@ -119,12 +119,12 @@ inductive PointStatus where
 def pointStatement (M : Models) : ObligationPoint → Prop
   | .rh => ATK.Conditional.Riemann.UniformLogBound
   | .beal => ATK.Conditional.Beal.GCDLowerBoundSmallExponents
-  | .ns => ATK.Conditional.NavierStokes.EnstrophyAPrioriBound M.ns
+  | .ns => ATK.Conditional.NavierStokes.EnstrophyAPrioriBoundQ M.ns
   | .pnp => ATK.Conditional.PvsNP.SATNotInP M.cx M.sat
-  | .hodge => ATK.Conditional.Hodge.MiddleCodimension M.hodge
-  | .bsdRank => ATK.Conditional.BSD.RankOpen M.bsd
+  | .hodge => ATK.Conditional.Hodge.MiddleCodimensionQ M.hodge
+  | .bsdRank => ATK.Conditional.BSD.RankOpenQ M.bsd
   | .bsdRefined => ATK.Conditional.BSD.RefinedOpen M.bsd
-  | .ym => ATK.Conditional.YangMills.ConstructiveYM4D M.ym
+  | .ym => ATK.Conditional.YangMills.ConstructiveYM4DQ M.ym
 
 def pointEvidence (M : Models) (i : ObligationPoint) : PointStatus → Prop
   | .positive => pointStatement M i

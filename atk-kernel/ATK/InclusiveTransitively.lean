@@ -14,7 +14,7 @@ theorem beal_cardinality_exact :
 theorem hodge_middle_cardinality_exact (H : ATK.Conditional.Hodge.HodgeModel.{0,0}) :
     ATK.OrientedZero.QualifiedZero .algebraicCycle (hodgeResidual H) ↔ ¬ ObstrucaoHodgeMeio H := by
   rw [hodgeResidual_iff]
-  change ATK.Conditional.Hodge.MiddleCodimension H ↔ ¬ ObstrucaoHodgeMeio H
+  change ATK.Conditional.Hodge.MiddleCodimensionQ H ↔ ¬ ObstrucaoHodgeMeio H
   rw [ATK.Conditional.Hodge.middleClassical_iff H]
   constructor
   · rintro h ⟨X,hs,p,a,hl,hh,ha,hn⟩
@@ -60,7 +60,7 @@ theorem positive_margin_exact (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) :
   exact O8_iff_sem_obstrucao Y
 theorem positive_margin_clay_iff (Y : ATK.Conditional.YangMills.YMModel.{0,0,0})
     (hB7 : ATK.Conditional.YangMills.OSReconstruction Y) (hC : OSConverse Y) :
-    (∀ G, Y.CompactSimple G → 0 < ymMargin Y G) ↔ ATK.Conditional.YangMills.ClayYM Y :=
+    (∀ G, Y.CompactSimple G → 0 < ymMargin Y G) ↔ ATK.Conditional.YangMills.ClayYMQ Y :=
   (positive_margin_exact Y).trans ((O8_iff_sem_obstrucao Y).symm.trans (ym_iff_O8 hB7 hC).symm)
 end ATK.ResiduoYM
 

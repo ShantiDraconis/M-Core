@@ -133,7 +133,7 @@ def PRH (N : ℕ) : Prop := ∃ ρ : ATK.ForaDaLinha.ZeroFora, |ρ.1.im| ≤ N
 theorem PRH_mono : ∀ n m, n ≤ m → PRH n → PRH m := fun n m h ⟨ρ, hρ⟩ =>
   ⟨ρ, hρ.trans (by exact_mod_cast h)⟩
 
-theorem rh_iff_nunca : ATK.Termos.RH.produtor ↔ ∀ N, ¬ PRH N := by
+theorem rh_iff_nunca : ATK.Termos.RH.produtorQ ↔ ∀ N, ¬ PRH N := by
   rw [ATK.Termos.RH.produtor_iff_empty]
   constructor
   · rintro h N ⟨ρ, -⟩; exact h.false ρ
@@ -141,9 +141,9 @@ theorem rh_iff_nunca : ATK.Termos.RH.produtor ↔ ∀ N, ¬ PRH N := by
 
 /-- **RH em três tipos de zero**: exato, com resto e infinitesimal, todos ⇔ a folha. -/
 theorem rh_tres_tipos :
-    (ATK.Termos.RH.produtor ↔ ∀ N, ind PRH N = 0) ∧
-    (ATK.Termos.RH.produtor ↔ ZeroComResto (ind PRH) (ind PRH)) ∧
-    (ATK.Termos.RH.produtor ↔ ZeroInfinitesimal (Hyperreal.ofSeq (ind PRH))) := by
+    (ATK.Termos.RH.produtorQ ↔ ∀ N, ind PRH N = 0) ∧
+    (ATK.Termos.RH.produtorQ ↔ ZeroComResto (ind PRH) (ind PRH)) ∧
+    (ATK.Termos.RH.produtorQ ↔ ZeroInfinitesimal (Hyperreal.ofSeq (ind PRH))) := by
   obtain ⟨h1, h2, h3⟩ := ind_tres_tipos PRH_mono
   exact ⟨rh_iff_nunca.trans h1, rh_iff_nunca.trans h2, rh_iff_nunca.trans h3⟩
 

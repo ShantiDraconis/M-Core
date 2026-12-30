@@ -12,7 +12,7 @@ uma sequência nula). Os campos que deveriam conter a matemática (`lowerBound`,
 descida não exigem boa fundação. Provar esses produtores não diria nada sobre as conjecturas.
 
 Alvos que ESTÃO presos à matemática real: `RiemannHypothesis` (via `riemannZeta`) em
-`audit/FinalEndpoint.lean` e `BealConjecture` em `BealSpecification.lean`.
+`audit/FinalEndpoint.lean` e `BealConjectureQ` em `BealSpecification.lean`.
 -/
 
 namespace ATK.LogicAudit

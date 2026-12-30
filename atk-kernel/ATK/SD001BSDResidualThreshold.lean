@@ -14,7 +14,7 @@ theorem threshold_iff_rank (M : BSDModel) (E : M.Curve) :
   exact SD001DiscreteGap.rank_threshold (M.rank E) (M.analyticRank E)
 
 theorem high_rank_iff_threshold (M : BSDModel) :
-    RankOpen M ↔ ∀ E, 2 ≤ M.analyticRank E → residual M E < 1/2 := by
+    RankOpenQ M ↔ ∀ E, 2 ≤ M.analyticRank E → residual M E < 1/2 := by
   constructor
   · intro h E hE
     exact (threshold_iff_rank M E).mpr ((rankOpen_iff_eq M).mp h E hE)
@@ -24,7 +24,7 @@ theorem high_rank_iff_threshold (M : BSDModel) :
     exact (threshold_iff_rank M E).mp (h E hE)
 
 theorem genuine_R05_iff :
-    RankOpen ATK.BSDRefinada.modeloCompleto ↔
+    RankOpenQ ATK.BSDRefinada.modeloCompleto ↔
       ∀ E, 2 ≤ ATK.BSDRefinada.modeloCompleto.analyticRank E →
         residual ATK.BSDRefinada.modeloCompleto E < 1/2 :=
   high_rank_iff_threshold _
@@ -37,7 +37,7 @@ def LowerRank (M : BSDModel) : Prop :=
   ∀ E, 2 ≤ M.analyticRank E → M.analyticRank E ≤ M.rank E
 
 theorem rank_open_iff_directions (M : BSDModel) :
-    RankOpen M ↔ UpperRank M ∧ LowerRank M := by
+    RankOpenQ M ↔ UpperRank M ∧ LowerRank M := by
   constructor
   · intro h
     have hc := (rankOpen_iff_eq M).mp h
@@ -55,7 +55,7 @@ theorem residual_of_directions (M : BSDModel)
   simp [residual, h]
 
 theorem genuine_R05_directions :
-    RankOpen ATK.BSDRefinada.modeloCompleto ↔
+    RankOpenQ ATK.BSDRefinada.modeloCompleto ↔
       UpperRank ATK.BSDRefinada.modeloCompleto ∧
       LowerRank ATK.BSDRefinada.modeloCompleto :=
   rank_open_iff_directions _

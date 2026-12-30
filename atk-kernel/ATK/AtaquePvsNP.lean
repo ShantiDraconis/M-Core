@@ -50,13 +50,13 @@ theorem naoPpoly_de_cotas {L : Linguagem} (h : ∀ k : ℕ, CotaInferior L fun n
   exact hn (hk n)
 
 /-- **Ponte publicada** (Savage; Pippenger–Fischer): `P ⊆ P/poly`. -/
-def PemPpoly : Prop := ∀ L ∈ classeP, EmPpoly L
+def PemPpoly : Prop := ∀ L ∈ classePQ, EmPpoly L
 
 /-- `NP ⊄ P/poly`. -/
-def NPnaoEmPpoly : Prop := ∃ L ∈ classeNP, ¬ EmPpoly L
+def NPnaoEmPpoly : Prop := ∃ L ∈ classeNPQ, ¬ EmPpoly L
 
 /-- **`P ⊆ P/poly` e `NP ⊄ P/poly` ⇒ `P ≠ NP`.** -/
-theorem p_ne_np_de_ppoly (hP : PemPpoly) (hN : NPnaoEmPpoly) : PneNP := by
+theorem p_ne_np_de_ppoly (hP : PemPpoly) (hN : NPnaoEmPpoly) : PneNPQ := by
   obtain ⟨L, hL, hnp⟩ := hN
   intro h
   rw [← h] at hL
@@ -64,7 +64,7 @@ theorem p_ne_np_de_ppoly (hP : PemPpoly) (hN : NPnaoEmPpoly) : PneNP := by
 
 /-- **Alvo da fronteira**: alguma linguagem de NP exige mais que `α·n` portas. -/
 def FronteiraLinear (α : ℚ) : Prop :=
-  ∃ L ∈ classeNP, CotaInferior L fun n => ⌊α * n⌋₊
+  ∃ L ∈ classeNPQ, CotaInferior L fun n => ⌊α * n⌋₊
 
 theorem fronteira_mono {α α' : ℚ} (h : α' ≤ α) (hF : FronteiraLinear α) : FronteiraLinear α' := by
   obtain ⟨L, hL, hc⟩ := hF
@@ -72,8 +72,8 @@ theorem fronteira_mono {α α' : ℚ} (h : α' ≤ α) (hF : FronteiraLinear α)
   exact mul_le_mul_of_nonneg_right h (Nat.cast_nonneg n)
 
 /-- A fronteira superpolinomial em NP já decide P vs NP (com a ponte). -/
-theorem p_ne_np_de_cotas (hP : PemPpoly) {L : Linguagem} (hL : L ∈ classeNP)
-    (h : ∀ k : ℕ, CotaInferior L fun n => n ^ k + k) : PneNP :=
+theorem p_ne_np_de_cotas (hP : PemPpoly) {L : Linguagem} (hL : L ∈ classeNPQ)
+    (h : ∀ k : ℕ, CotaInferior L fun n => n ^ k + k) : PneNPQ :=
   p_ne_np_de_ppoly hP ⟨L, hL, naoPpoly_de_cotas h⟩
 
 end ATK.AtaquePvsNP

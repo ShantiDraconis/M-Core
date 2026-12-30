@@ -6,7 +6,7 @@ import ATK.ObrigacoesMinimas
 
 /-!
 R01 kernel probe. These commands inspect types and transitive axioms; they do not
-create an inhabitant of RH, Produtores, PontesRestantes, Lacunas or FINAL_ROOT.
+create an inhabitant of RH, Produtores, PontesRestantes, LacunasQ or FINAL_ROOT.
 Execute from atk-kernel/: lake env lean ATK/R01TerminalAudit.lean
 -/
 
@@ -14,7 +14,7 @@ Execute from atk-kernel/: lake env lean ATK/R01TerminalAudit.lean
 #check @ATK.FinalRoot.Raiz
 #check @ATK.FinalRoot.PontesRestantes
 #check @ATK.FinalRoot.Produtores
-#check @ATK.ClosedMathReal.Lacunas
+#check @ATK.ClosedMathReal.LacunasQ
 #check @ATK.ProdTN.ArithmeticTotalPositiveKernel
 #check @ATK.FinalRoot.raiz_de_produtores
 #print axioms ATK.FinalRoot.raiz_de_produtores

@@ -3,7 +3,7 @@ open ATK.EnunciadosOficiais
 #print ATK.EnunciadosOficiais.RH
 #print RiemannHypothesis
 #print ATK.EnunciadosOficiais.PNP
-#print ATK.LigacaoPNP.PneNP
+#print ATK.LigacaoPNP.PneNPQ
 #print ATK.EnunciadosOficiais.NS
 #print ATK.ClosedMathReal.NSReal
 #print ATK.LigacaoNS.SolucaoGlobal
@@ -16,7 +16,7 @@ open ATK.EnunciadosOficiais
 #print ATK.HodgeOficial.HodgeOficial
 #print ATK.HodgeOficial.ConstrucoesHodge
 #print ATK.EnunciadosOficiais.Beal
-#print ATK.Conditional.Beal.BealConjecture
+#print ATK.Conditional.Beal.BealConjectureQ
 #print ATK.YMOS.YM_OS
 #print ATK.YMOS.LimiteContinuo
 #print ATK.YMOS.OS1

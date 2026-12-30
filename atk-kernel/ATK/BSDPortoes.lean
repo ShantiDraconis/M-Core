@@ -24,7 +24,7 @@ open ATK.Conditional.BSD
 universe u
 
 /-- **BSD_CLAY**: a parte do posto, `ord_{s=1} L(E,s) = posto E(ℚ)` para toda curva. -/
-def BSDClay (M : BSDModel.{u}) : Prop := BSDRank M
+def BSDClay (M : BSDModel.{u}) : Prop := BSDRankQ M
 
 /-- **BSD_REFINED**: Ш finito e a fórmula do coeficiente líder para toda curva. -/
 def BSDRefinada (M : BSDModel.{u}) : Prop := RefinedOpen M
@@ -40,7 +40,7 @@ theorem full_de_partes {M : BSDModel.{u}} (h1 : BSDClay M) (h2 : BSDRefinada M) 
   ⟨h1, h2⟩
 
 /-- BSD_CLAY = ponte B6 ∧ produtor O6. -/
-theorem clay_iff (M : BSDModel.{u}) : BSDClay M ↔ GrossZagierKolyvagin M ∧ RankOpen M := by
+theorem clay_iff (M : BSDModel.{u}) : BSDClay M ↔ GrossZagierKolyvagin M ∧ RankOpenQ M := by
   constructor
   · intro h
     have hc := (bsdRank_iff_eq M).mp h

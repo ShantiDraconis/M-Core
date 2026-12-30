@@ -124,7 +124,7 @@ def fichaRiemann : Ficha RiemannHypothesis where
 
 open ATK.Conditional.Beal ATK.BealResidual ATK.BealReduction in
 /-- Anti-produto de Beal: os contraexemplos primitivos. -/
-def antiBeal : AntiProduto BealConjecture where
+def antiBeal : AntiProduto BealConjectureQ where
   W := {t : ℕ × ℕ × ℕ × ℕ × ℕ × ℕ //
     0 < t.1 ∧ 0 < t.2.1 ∧ 0 < t.2.2.1 ∧ 2 < t.2.2.2.1 ∧ 2 < t.2.2.2.2.1 ∧ 2 < t.2.2.2.2.2 ∧
       Nat.Coprime t.1 t.2.1 ∧ t.1 ^ t.2.2.2.1 + t.2.1 ^ t.2.2.2.2.1 = t.2.2.1 ^ t.2.2.2.2.2}
@@ -146,7 +146,7 @@ theorem sem_solucao_alguma_falso :
 
 open ATK.Conditional.Beal ATK.BealResidual ATK.BealReduction in
 /-- **Ficha de Beal.** -/
-def fichaBeal : Ficha BealConjecture where
+def fichaBeal : Ficha BealConjectureQ where
   provado := ∀ a b c x y z : ℕ, 0 < a → 0 < b → 0 < c →
     (3 ∣ Nat.gcd x (Nat.gcd y z) ∨ 4 ∣ Nat.gcd x (Nat.gcd y z)) → a ^ x + b ^ y ≠ c ^ z
   prova := fun _ _ _ _ _ _ ha hb hc h => sem_solucao_mdc ha hb hc h

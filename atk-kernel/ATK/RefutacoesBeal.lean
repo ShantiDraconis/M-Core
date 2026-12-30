@@ -1,7 +1,7 @@
 /-
 ATK — As partes refutáveis em volta de Beal, como contraexemplos certificados.
 
-Beal (`ATK.Conditional.Beal.BealConjecture`) exige **duas** hipóteses: expoentes `> 2` e a
+Beal (`ATK.Conditional.Beal.BealConjectureQ`) exige **duas** hipóteses: expoentes `> 2` e a
 conclusão "fator primo comum".  Cada uma delas é necessária, e algumas generalizações
 naturais de Fermat são falsas.  Aqui o kernel verifica, por cálculo exato:
 
@@ -74,7 +74,7 @@ theorem bealExpoenteDois_falso : ¬ BealExpoenteDois := by
   exact hp.ne_one (Nat.dvd_one.mp h1)
 
 /-- Cada solução de Fermat–Catalan tem um expoente `≤ 2`: nenhuma está no domínio de
-`BealConjecture` (que exige os três expoentes `> 2`). -/
+`BealConjectureQ` (que exige os três expoentes `> 2`). -/
 theorem fc_fora_de_beal : ∀ s ∈ assinaturasFC, ¬ (2 < s.1 ∧ 2 < s.2.1 ∧ 2 < s.2.2) := by
   decide
 

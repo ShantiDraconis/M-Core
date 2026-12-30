@@ -10,11 +10,11 @@ o enunciado é relativo a um `BSDModel` (fidelidade: PARAMÉTRICA).
 
 Forma condicional:
 
-  `GrossZagierKolyvagin M → RankOpen M → RefinedOpen M → BSDFull M`
+  `GrossZagierKolyvagin M → RankOpenQ M → RefinedOpen M → BSDFull M`
 
 * `GrossZagierKolyvagin` (PONTE; Gross–Zagier 1986, Kolyvagin 1988–89, modularidade
   Wiles/BCDT 2001): posto analítico ≤ 1 ⇒ posto = posto analítico.
-* `RankOpen` (ABERTA): o mesmo para posto analítico ≥ 2.
+* `RankOpenQ` (ABERTA): o mesmo para posto analítico ≥ 2.
 * `RefinedOpen` (ABERTA): Ш finito e a fórmula do termo líder, para toda E/ℚ.
   O `ATK.BSD.sha_recovery` só isola #Ш **supondo** essa fórmula.
 
@@ -37,19 +37,19 @@ structure BSDModel where
   RefinedFormula : Curve → Prop
 
 /-- Parte de posto do enunciado. -/
-def BSDRank (M : BSDModel.{u}) : Prop :=
+def BSDRankQ (M : BSDModel.{u}) : Prop :=
   ∀ E, ATK.OrientedZero.QualifiedZero .arithmeticRank ((M.analyticRank E : ℤ) - (M.rank E : ℤ))
 
 /-- Enunciado-alvo completo (posto + fórmula refinada). -/
 def BSDFull (M : BSDModel.{u}) : Prop :=
-  BSDRank M ∧ ∀ E, M.RefinedFormula E
+  BSDRankQ M ∧ ∀ E, M.RefinedFormula E
 
 /-- PONTE: Gross–Zagier–Kolyvagin. -/
 def GrossZagierKolyvagin (M : BSDModel.{u}) : Prop :=
   ∀ E, M.analyticRank E ≤ 1 → M.rank E = M.analyticRank E
 
 /-- HIPÓTESE ABERTA: posto analítico ≥ 2. -/
-def RankOpen (M : BSDModel.{u}) : Prop :=
+def RankOpenQ (M : BSDModel.{u}) : Prop :=
   ∀ E, 2 ≤ M.analyticRank E → ATK.OrientedZero.QualifiedZero .arithmeticRank ((M.rank E : ℤ) - (M.analyticRank E : ℤ))
 
 /-- Integer lattice rigidity: the strict unit absolute-gap criterion is exactly equality. -/
@@ -60,14 +60,14 @@ theorem absRankGap_lt_one_iff (a b : ℕ) :
 
 /-- Fidelity to the original universal rank equation. -/
 theorem bsdRank_iff_eq (M : BSDModel.{u}) :
-    BSDRank M ↔ ∀ E, M.analyticRank E = M.rank E := by
-  unfold BSDRank
+    BSDRankQ M ↔ ∀ E, M.analyticRank E = M.rank E := by
+  unfold BSDRankQ
   simp only [ATK.OrientedZero.qualified_iff, sub_eq_zero, Int.ofNat_inj]
 
 /-- Fidelity to the original residual rank equation. -/
 theorem rankOpen_iff_eq (M : BSDModel.{u}) :
-    RankOpen M ↔ ∀ E, 2 ≤ M.analyticRank E → M.rank E = M.analyticRank E := by
-  unfold RankOpen
+    RankOpenQ M ↔ ∀ E, 2 ≤ M.analyticRank E → M.rank E = M.analyticRank E := by
+  unfold RankOpenQ
   simp only [ATK.OrientedZero.qualified_iff, sub_eq_zero, Int.ofNat_inj]
 
 /-- HIPÓTESE ABERTA: fórmula refinada. -/
@@ -75,7 +75,7 @@ def RefinedOpen (M : BSDModel.{u}) : Prop :=
   ∀ E, M.RefinedFormula E
 
 theorem bsd_rank_conditional {M : BSDModel.{u}}
-    (hBridge : GrossZagierKolyvagin M) (hOpen : RankOpen M) : BSDRank M := by
+    (hBridge : GrossZagierKolyvagin M) (hOpen : RankOpenQ M) : BSDRankQ M := by
   rw [bsdRank_iff_eq]
   rw [rankOpen_iff_eq] at hOpen
   intro E
@@ -85,7 +85,7 @@ theorem bsd_rank_conditional {M : BSDModel.{u}}
 
 /-- **Condicional BSD.** -/
 theorem bsd_conditional {M : BSDModel.{u}}
-    (hBridge : GrossZagierKolyvagin M) (hRank : RankOpen M) (hRefined : RefinedOpen M) :
+    (hBridge : GrossZagierKolyvagin M) (hRank : RankOpenQ M) (hRefined : RefinedOpen M) :
     BSDFull M :=
   ⟨bsd_rank_conditional hBridge hRank, hRefined⟩
 

@@ -36,7 +36,7 @@ theorem hodgeRemainingAfterPoint_iff {C : ConstrucoesHodge} (hC : Coerente C) :
     exact h V p α hα hp hclass
 
 structure ReducedSix (C : ConstrucoesHodge) : Prop where
-  rh : RH.produtor
+  rh : RH.produtorQ
   beal : ATK.BealPowerTwoResidual.ExclusaoResidualPowerTwo
   ns : ATK.NSTerminalLocalDischarge.O3BeyondPicard
   pnp : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT

@@ -14,10 +14,10 @@ Para cada problema, uma decomposição demonstrada `P ↔ C ∧ R` ou equivalên
 (ponte publicada) demonstrada, resolver o resíduo `R` — por prova **ou** por refutação — resolve o enunciado `P`.
 Isso mostra também que o resíduo é **necessário**, não só suficiente: o núcleo não encolhe por essas pontes.
 
-* Hodge: `HodgeConjecture M ↔ KnownCases M ∧ MiddleCodimension M` (B5 ∧ O5), puro casamento de casos.
-* BSD: `BSDFull M ↔ GrossZagierKolyvagin M ∧ (RankOpen M ∧ RefinedOpen M)` (B6 ∧ O6 ∧ O7).
-* P vs NP: `PneNP M ↔ SATNotInP M SAT` dado Cook–Levin (já no kernel: `pneNP_iff_sat_not_in_P`).
-* Beal: `BealConjecture ↔ GCDLowerBoundSmallExponents` dado Fermat (via `exponent_gcd_le_two`).
+* Hodge: `HodgeConjectureQ M ↔ KnownCases M ∧ MiddleCodimensionQ M` (B5 ∧ O5), puro casamento de casos.
+* BSD: `BSDFull M ↔ GrossZagierKolyvagin M ∧ (RankOpenQ M ∧ RefinedOpen M)` (B6 ∧ O6 ∧ O7).
+* P vs NP: `PneNPQ M ↔ SATNotInP M SAT` dado Cook–Levin (já no kernel: `pneNP_iff_sat_not_in_P`).
+* Beal: `BealConjectureQ ↔ GCDLowerBoundSmallExponents` dado Fermat (via `exponent_gcd_le_two`).
 
 Riemann (`ATK.NecessidadeRH.rh_iff_DN`, sem hipóteses) e Navier–Stokes ficam fora deste arquivo para não puxar a
 cadeia pesada de `NecessidadeRH` para o build da auditoria direta; a transferência de RH é
@@ -36,7 +36,7 @@ open ATK.Conditional.Hodge
 /-- **Hodge = pontas ∧ meio**, em qualquer modelo: as codimensões `p ≤ 1 ∨ dim ≤ p + 1` e
 `2 ≤ p ∧ p + 2 ≤ dim` cobrem todos os casos. -/
 theorem hodge_iff_pontas_e_meio (M : HodgeModel.{u, v}) :
-    HodgeConjecture M ↔ KnownCases M ∧ MiddleCodimension M := by
+    HodgeConjectureQ M ↔ KnownCases M ∧ MiddleCodimensionQ M := by
   constructor
   · intro h
     have hc := (hodgeClassical_iff M).mp h
@@ -46,12 +46,12 @@ theorem hodge_iff_pontas_e_meio (M : HodgeModel.{u, v}) :
 
 /-- **Resíduo exato de Hodge**: com B5 (casos conhecidos), Hodge ⟺ O5 (codimensão do meio). -/
 theorem hodge_residuo {M : HodgeModel.{u, v}} (hB5 : KnownCases M) :
-    HodgeConjecture M ↔ MiddleCodimension M :=
+    HodgeConjectureQ M ↔ MiddleCodimensionQ M :=
   residual_equiv (hodge_iff_pontas_e_meio M) hB5
 
 /-- Prova ou refutação de O5 vira prova ou refutação de Hodge. -/
 def hodge_resolucao {M : HodgeModel.{u, v}} (hB5 : KnownCases M)
-    (w : Outcome (MiddleCodimension M)) : Outcome (HodgeConjecture M) :=
+    (w : Outcome (MiddleCodimensionQ M)) : Outcome (HodgeConjectureQ M) :=
   residualResolution (hodge_iff_pontas_e_meio M) hB5 w
 
 end Hodge
@@ -61,7 +61,7 @@ open ATK.Conditional.BSD
 
 /-- **BSD-posto = GZK ∧ posto ≥ 2**, em qualquer modelo. -/
 theorem bsdRank_iff (M : BSDModel.{u}) :
-    BSDRank M ↔ GrossZagierKolyvagin M ∧ RankOpen M := by
+    BSDRankQ M ↔ GrossZagierKolyvagin M ∧ RankOpenQ M := by
   constructor
   · intro h
     have he := (bsdRank_iff_eq M).mp h
@@ -71,19 +71,19 @@ theorem bsdRank_iff (M : BSDModel.{u}) :
 
 /-- **BSD completo = GZK ∧ (posto ≥ 2 ∧ fórmula refinada).** -/
 theorem bsdFull_iff (M : BSDModel.{u}) :
-    BSDFull M ↔ GrossZagierKolyvagin M ∧ (RankOpen M ∧ RefinedOpen M) := by
+    BSDFull M ↔ GrossZagierKolyvagin M ∧ (RankOpenQ M ∧ RefinedOpen M) := by
   unfold BSDFull RefinedOpen
   exact ⟨fun h => ⟨((bsdRank_iff M).mp h.1).1, ((bsdRank_iff M).mp h.1).2, h.2⟩,
     fun h => ⟨(bsdRank_iff M).mpr ⟨h.1, h.2.1⟩, h.2.2⟩⟩
 
 /-- **Resíduo exato de BSD**: com B6 (Gross–Zagier–Kolyvagin), BSD ⟺ O6 ∧ O7. -/
 theorem bsd_residuo {M : BSDModel.{u}} (hB6 : GrossZagierKolyvagin M) :
-    BSDFull M ↔ RankOpen M ∧ RefinedOpen M :=
+    BSDFull M ↔ RankOpenQ M ∧ RefinedOpen M :=
   residual_equiv (bsdFull_iff M) hB6
 
 /-- Resoluções de O6 e de O7 (cada uma por prova ou refutação) compõem a resolução de BSD. -/
 def bsd_resolucao {M : BSDModel.{u}} (hB6 : GrossZagierKolyvagin M)
-    (w6 : Outcome (RankOpen M)) (w7 : Outcome (RefinedOpen M)) : Outcome (BSDFull M) :=
+    (w6 : Outcome (RankOpenQ M)) (w7 : Outcome (RefinedOpen M)) : Outcome (BSDFull M) :=
   residualResolution (bsdFull_iff M) hB6 (conjunctionResolution w6 w7)
 
 end BSD
@@ -93,7 +93,7 @@ open ATK.Conditional.PvsNP
 
 /-- **Resíduo exato de P vs NP**: com Cook–Levin (B4, no kernel), P ≠ NP ⟺ SAT ∉ P (O4). -/
 def pnp_resolucao {M : ComplexityModel.{u}} {SAT : M.Lang} (hB4 : CookLevin M SAT)
-    (w : Outcome (SATNotInP M SAT)) : Outcome (PneNP M) :=
+    (w : Outcome (SATNotInP M SAT)) : Outcome (PneNPQ M) :=
   transferOutcome (pneNP_iff_sat_not_in_P hB4).symm w
 
 end PvsNP
@@ -103,7 +103,7 @@ open ATK.Conditional.Beal
 
 /-- **Resíduo exato de Beal**: com Fermat, Beal ⟺ a forma gcd só para gcd(x, y, z) ≤ 2. -/
 theorem beal_residuo (hFLT : FermatLastTheorem) :
-    BealConjecture ↔ GCDLowerBoundSmallExponents := by
+    BealConjectureQ ↔ GCDLowerBoundSmallExponents := by
   rw [beal_iff_gcdLowerBound]
   constructor
   · intro h a b c x y z ha hb hc hx hy hz _ he
@@ -113,7 +113,7 @@ theorem beal_residuo (hFLT : FermatLastTheorem) :
 
 /-- Prova ou refutação do resíduo vira prova ou refutação de Beal. -/
 def beal_resolucao (hFLT : FermatLastTheorem) (w : Outcome GCDLowerBoundSmallExponents) :
-    Outcome BealConjecture :=
+    Outcome BealConjectureQ :=
   transferOutcome (beal_residuo hFLT).symm w
 
 end Beal

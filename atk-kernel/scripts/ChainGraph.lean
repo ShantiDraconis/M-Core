@@ -23,16 +23,16 @@ def abertos : List Name :=
    ``ATK.ObligationChains.RH_DInf, ``ATK.ObligationChains.Beal_Caixas,
    ``ATK.ObligationChains.NS_Desigualdade,
    -- elos abertos das composições do alvo reduzido e da fidelidade de Yang–Mills (DC-010, E16, E17);
-   -- RH.produtor entra como elo aberto: prova externa não fecha linha (DC-004)
-   ``ATK.Termos.RH.produtor, ``ATK.FinalRootClayBeal.ObrigacoesNovas,
+   -- RH.produtorQ entra como elo aberto: prova externa não fecha linha (DC-004)
+   ``ATK.Termos.RH.produtorQ, ``ATK.FinalRootClayBeal.ObrigacoesNovas,
    ``ATK.FinalRootClayBeal.TeoremasConhecidos, ``ATK.YMFidelidade.FielL5,
-   ``ATK.Conditional.YangMills.OSReconstruction, ``ATK.Conditional.YangMills.ConstructiveYM4D,
+   ``ATK.Conditional.YangMills.OSReconstruction, ``ATK.Conditional.YangMills.ConstructiveYM4DQ,
    ``ATK.YMFidelidade.TestemunhasFieis,
    -- DC-014: hipóteses reais da composição direta, não bloqueios de pesquisa.
-   ``RiemannHypothesis, ``ATK.Conditional.Beal.BealConjecture,
-   ``ATK.ClosedMathReal.NSReal, ``ATK.LigacaoPNP.PneNP,
-   ``ATK.BSDRefinada.ClayBSDCompleto, ``ATK.Conditional.Hodge.HodgeConjecture,
-   ``ATK.Conditional.YangMills.ClayYM]
+   ``RiemannHypothesis, ``ATK.Conditional.Beal.BealConjectureQ,
+   ``ATK.ClosedMathReal.NSReal, ``ATK.LigacaoPNP.PneNPQ,
+   ``ATK.BSDRefinada.ClayBSDCompleto, ``ATK.Conditional.Hodge.HodgeConjectureQ,
+   ``ATK.Conditional.YangMills.ClayYMQ]
 
 def cadeias : List Name :=
   [``ATK.ObligationChains.rh_de_tn, ``ATK.ObligationChains.rh_iff_tn,

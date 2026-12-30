@@ -12,7 +12,7 @@ import ATK.ResiduoYM
 # A cadeia completa: `FINAL_ROOT` real ⟺ metadados ∧ pontes publicadas ∧ sete obstruções vazias
 
 `ATK.FinalRootSpec.final_root_real_nonempty_iff` reduz o `FINAL_ROOT` real às lacunas
-`ATK.ClosedMathReal.Lacunas` (oito produtores e seis pontes). `ATK.ClosedMathReal.closedMath_real` dá
+`ATK.ClosedMathReal.LacunasQ` (oito produtores e seis pontes). `ATK.ClosedMathReal.closedMath_real` dá
 só o sentido lacunas ⇒ enunciados. Aqui:
 
 * `lacunas_iff`: **lacunas ⟺ pontes ∧ os sete enunciados**, dadas duas pontes recíprocas
@@ -55,7 +55,7 @@ sete enunciados. -/
 theorem lacunas_iff {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
     (hE : ATK.PonteNS.EnstrofiaGlobal) (hC : ATK.ResiduoYM.OSConverse Y) :
-    Lacunas H Y ↔ Pontes H Y ∧ ClosedMathRealAlvo H Y := by
+    LacunasQ H Y ↔ Pontes H Y ∧ ClosedMathRealAlvo H Y := by
   constructor
   · intro L
     exact ⟨⟨L.modularidade, L.bsdB6, L.hodgeB5, L.ymB7⟩, closedMath_real L⟩
@@ -115,7 +115,7 @@ theorem explosao_de_obstrucao (o : ObstrucaoNS) :
 /-- Obstrução de P ≠ NP: SAT em P (máquinas de Turing da Mathlib). -/
 def ObstrucaoPNP : Prop := ATK.ModeloPNP.SAT ∈ ATK.ModeloPNP.modeloPNP.P
 
-theorem pnp_iff_sem_obstrucao : ATK.LigacaoPNP.PneNP ↔ ¬ ObstrucaoPNP :=
+theorem pnp_iff_sem_obstrucao : ATK.LigacaoPNP.PneNPQ ↔ ¬ ObstrucaoPNP :=
   lacuna_pnp_iff.symm
 
 /-- BSD completo (Clay + fórmula refinada) ⟺ obstrução vazia, com a modularidade (Mordell–Weil no kernel). -/

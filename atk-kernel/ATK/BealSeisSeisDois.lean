@@ -11,7 +11,7 @@ da Mathlib). Daí:
   coprimos — escrevendo `aˣ = (aʳ)⁶`, `bʸ = (bˢ)⁶`, `cᶻ = (cᵗ)²`;
 * `beal_662`: Beal vale para todo triplo de expoentes desse tipo (se `a, b` não são coprimos, um
   primo comum divide `c`);
-* `beal_iff_residual_seis`: **`BealConjecture ↔ ExclusaoResidualSeis`**, sem pontes — o residual
+* `beal_iff_residual_seis`: **`BealConjectureQ ↔ ExclusaoResidualSeis`**, sem pontes — o residual
   incondicional de `ATK.BealFermatDescent` perde a família `(6k, 6l, 2m)`.
 
 Isso cobre triplos com `mdc(x, y, z) = 2` fora de todas as famílias já certificadas
@@ -67,7 +67,7 @@ theorem descida_iff_seis : ExclusaoResidualDescida ↔ ExclusaoResidualSeis := b
     · exact h a b c x y z ha hb hc hx hy hz h3 h4 h1 h2 h5 h662 hab
 
 /-- **Beal ⟺ residual reduzido** (incondicional, sem pontes). -/
-theorem beal_iff_residual_seis : BealConjecture ↔ ExclusaoResidualSeis :=
+theorem beal_iff_residual_seis : BealConjectureQ ↔ ExclusaoResidualSeis :=
   beal_iff_residual_descida.trans descida_iff_seis
 
 /-- Instâncias: `(6, 6, 4)`, `(6, 12, 10)`, `(18, 6, 14)`. -/

@@ -49,7 +49,7 @@ universe u v w
 def ym (M : YMModel.{u, v, w}) : Coexistencia.{u} :=
   deForall M.CompactSimple (fun G => ∃ T, M.IsQuantumYM G T ∧ ∃ Δ : ℝ, 0 < Δ ∧ M.GapAtLeast T Δ)
 
-theorem ym_prova_iff (M : YMModel.{u, v, w}) : Prova (ym M) ↔ ClayYM M :=
+theorem ym_prova_iff (M : YMModel.{u, v, w}) : Prova (ym M) ↔ ClayYMQ M :=
   (prova_deForall_iff _ _).trans (clayYM_iff_classical M).symm
 
 end YM
@@ -58,9 +58,9 @@ section Hodge
 open ATK.Conditional.Hodge
 universe u v
 
-def hodge (M : HodgeModel.{u, v}) : Coexistencia.{0} := deEnunciado (HodgeConjecture M)
+def hodge (M : HodgeModel.{u, v}) : Coexistencia.{0} := deEnunciado (HodgeConjectureQ M)
 
-theorem hodge_prova_iff (M : HodgeModel.{u, v}) : Prova (hodge M) ↔ HodgeConjecture M :=
+theorem hodge_prova_iff (M : HodgeModel.{u, v}) : Prova (hodge M) ↔ HodgeConjectureQ M :=
   prova_deEnunciado_iff _
 
 end Hodge
@@ -80,9 +80,9 @@ open ATK.Conditional.PvsNP
 universe u
 
 /-- Polaridade de prova = separação P ≠ NP (𝒫_SAT = ∅ no texto). -/
-def pnp (M : ComplexityModel.{u}) : Coexistencia.{0} := deEnunciado (PneNP M)
+def pnp (M : ComplexityModel.{u}) : Coexistencia.{0} := deEnunciado (PneNPQ M)
 
-theorem pnp_prova_iff (M : ComplexityModel.{u}) : Prova (pnp M) ↔ PneNP M := prova_deEnunciado_iff _
+theorem pnp_prova_iff (M : ComplexityModel.{u}) : Prova (pnp M) ↔ PneNPQ M := prova_deEnunciado_iff _
 
 end PvsNP
 
@@ -92,7 +92,7 @@ open ATK.Conditional.Beal
 /-- Beal: 𝓑 = ∅ é a forma gcd e, por `beal_iff_gcdLowerBound`, o enunciado com primos. -/
 theorem beal_prova_iff_gcd : Prova beal ↔ GCDLowerBound := beal_prova_iff
 
-theorem beal_prova_iff_oficial : Prova beal ↔ BealConjecture :=
+theorem beal_prova_iff_oficial : Prova beal ↔ BealConjectureQ :=
   beal_prova_iff_gcd.trans beal_iff_gcdLowerBound.symm
 
 end Beal

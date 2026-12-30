@@ -5,7 +5,7 @@ import ATK.NSCriterio
 /-!
 # Bridge targets at the current pin (no GRH needed)
 
-Compilation fails if any type below differs from the Lacunas field it claims to fill.
+Compilation fails if any type below differs from the LacunasQ field it claims to fill.
 
 * Mordell–Weil bridge, own proof (`PROVA_PRÓPRIA`): field `mordellWeil`. Does not close BSD.
 * NS bridge B3, own proof (`PROVA_PRÓPRIA`): field `nsB3`. Does not close NS (`nsO3` stays open).

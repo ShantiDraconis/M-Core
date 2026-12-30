@@ -50,7 +50,7 @@ structure PontesRestantes (M : Models) : Prop where
   /-- B8: Darmon–Merel (1997) para `Aⁿ + Bⁿ = C²` e `Aⁿ + Bⁿ = C³`. -/
   darmonMerel : ATK.BealDarmonMerel.DarmonMerel
   /-- B3: critério de explosão da enstrofia (Leray, Beale–Kato–Majda). -/
-  leray : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion M.ns
+  leray : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterionQ M.ns
   /-- B4: Cook–Levin. -/
   cookLevin : ATK.Conditional.PvsNP.CookLevin M.cx M.sat
   /-- B5: casos conhecidos de Hodge (Lefschetz (1,1)). -/
@@ -66,12 +66,12 @@ structure Produtores (M : Models) : Prop where
   rh : IsEmpty ZeroFora
   /-- Beal: nenhuma solução coprima nos expoentes residuais (⟺ Beal sob B2 + B8). -/
   beal : ExclusaoResidualFinal
-  ns : ATK.Conditional.NavierStokes.EnstrophyAPrioriBound M.ns
+  ns : ATK.Conditional.NavierStokes.EnstrophyAPrioriBoundQ M.ns
   pnp : ATK.Conditional.PvsNP.SATNotInP M.cx M.sat
-  hodge : ATK.Conditional.Hodge.MiddleCodimension M.hodge
-  bsdRank : ATK.Conditional.BSD.RankOpen M.bsd
+  hodge : ATK.Conditional.Hodge.MiddleCodimensionQ M.hodge
+  bsdRank : ATK.Conditional.BSD.RankOpenQ M.bsd
   bsdRefined : ATK.Conditional.BSD.RefinedOpen M.bsd
-  ym : ATK.Conditional.YangMills.ConstructiveYM4D M.ym
+  ym : ATK.Conditional.YangMills.ConstructiveYM4DQ M.ym
 
 /-- A ponte B1 está provada: as pontes restantes reconstroem todas as pontes antigas. -/
 theorem pontes_de_restantes {M : Models} (hP : PontesRestantes M) : Bridges M :=
@@ -149,8 +149,8 @@ theorem ns_depende_do_modelo :
 
 /-- **Ligação L2 é necessária**: `P ≠ NP` paramétrico é verdadeiro num modelo e falso noutro. -/
 theorem pnp_depende_do_modelo :
-    (∃ M : ATK.Conditional.PvsNP.ComplexityModel.{0}, ATK.Conditional.PvsNP.PneNP M) ∧
-      (∃ M : ATK.Conditional.PvsNP.ComplexityModel.{0}, ¬ ATK.Conditional.PvsNP.PneNP M) := by
+    (∃ M : ATK.Conditional.PvsNP.ComplexityModel.{0}, ATK.Conditional.PvsNP.PneNPQ M) ∧
+      (∃ M : ATK.Conditional.PvsNP.ComplexityModel.{0}, ¬ ATK.Conditional.PvsNP.PneNPQ M) := by
   refine ⟨pnp_toy_model_vacuous, ?_⟩
   refine ⟨{ Lang := Bool, P := Set.univ, NP := Set.univ, Red := fun _ _ => True,
             P_subset_NP := subset_refl _,

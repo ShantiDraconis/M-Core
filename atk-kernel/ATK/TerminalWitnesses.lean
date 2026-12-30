@@ -111,7 +111,7 @@ def ExactTerminalBounds
   ATK.OrientedZero.QualifiedZero .arithmeticRank
     (ATK.Obstrucoes.witnessCount (ATK.Obstrucoes.BSDWitness ATK.BSDRefinada.modeloCompleto)) ∧
   ATK.OrientedZero.QualifiedZero .algebraicCycle (ATK.Conditional.Hodge.hodgeDefect H) ∧
-  ATK.Conditional.YangMills.ClayYM Y
+  ATK.Conditional.YangMills.ClayYMQ Y
 
 theorem exactResidual_le_zero (P : Prop) : exactResidual P ≤ 0 ↔ P := by
   constructor
@@ -147,7 +147,7 @@ theorem witnesses_iff_exactBounds
   have hHodge : ATK.OrientedZero.QualifiedZero .algebraicCycle
       (ATK.Conditional.Hodge.hodgeDefect H) ↔ ¬ ATK.Obstrucoes.ObstrucaoHodge H :=
     ATK.Obstrucoes.hodge_iff_sem_obstrucao H
-  have hYM : ATK.Conditional.YangMills.ClayYM Y ↔ ¬ ATK.Obstrucoes.ObstrucaoYM Y :=
+  have hYM : ATK.Conditional.YangMills.ClayYMQ Y ↔ ¬ ATK.Obstrucoes.ObstrucaoYM Y :=
     ATK.Obstrucoes.ym_iff_sem_obstrucao Y
   rw [hRH,hBeal,hNS,hPNP,hBSD,hHodge,hYM]
   constructor
@@ -299,7 +299,7 @@ theorem exactBounds_iff_cardinal_margins
       ATK.Obstrucoes.witnessCount (ATK.Obstrucoes.BSDWitness ATK.BSDRefinada.modeloCompleto) < 1 ∧
       ATK.Conditional.Hodge.hodgeDefect H < 1 ∧
       (∀ G, Y.CompactSimple G → 0 < ATK.Conditional.YangMills.physicalGapMargin Y G) := by
-  unfold ExactTerminalBounds ATK.Conditional.YangMills.ClayYM
+  unfold ExactTerminalBounds ATK.Conditional.YangMills.ClayYMQ
   simp only [qualified_cardinal_threshold,positive_cardinal_threshold]
 
 /-- Transport these exact boundaries directly to the existing terminal
@@ -415,7 +415,7 @@ def IntegratedProducerBounds
   ATK.OrientedZero.QualifiedZero .arithmeticRank
     (ATK.Obstrucoes.witnessCount (ATK.Obstrucoes.BSDWitness ATK.BSDRefinada.modeloCompleto)) ∧
   ATK.OrientedZero.QualifiedZero .algebraicCycle (ATK.Conditional.Hodge.hodgeDefect H) ∧
-  ATK.Conditional.YangMills.ClayYM Y
+  ATK.Conditional.YangMills.ClayYMQ Y
 
 /-- Direct global consumer with an explicit independently supplied RH transport.
     The transport is not asserted by this interface. -/

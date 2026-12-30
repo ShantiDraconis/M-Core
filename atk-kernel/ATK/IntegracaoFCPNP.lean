@@ -7,7 +7,7 @@ import ATK.Externo.FCComplexidade
 Dois enunciados de P ≠ NP sobre as máquinas `Turing.FinTM2` da Mathlib, escritos de forma
 independente:
 
-* **ATK** (`ATK.LigacaoPNP.PneNP`): linguagens `Set (List Bool)`, entrada **crua** na fita,
+* **ATK** (`ATK.LigacaoPNP.PneNPQ`): linguagens `Set (List Bool)`, entrada **crua** na fita,
   pares `⟨w, c⟩` com bits duplicados e separador `01`;
 * **formal-conjectures** (`ATK.FC.ComplexityTheory.P ≠ NP`, cópia em `ATK.Externo.FCComplexidade`):
   problemas `List Bool → Bool`, entrada codificada bit a bit como `[true, b, false]`, pares com
@@ -17,7 +17,7 @@ Este arquivo prova, no kernel:
 
 * `caract`/`lang`: a bijeção entre linguagens e problemas de decisão;
 * `emP_iff`, `emNP_iff`: `L ∈ P_ATK ⟺ caract L ∈ P_FC` e o mesmo para NP;
-* **`pneNP_iff_fc`: `PneNP ⟺ P_FC ≠ NP_FC`**,
+* **`pneNP_iff_fc`: `PneNPQ ⟺ P_FC ≠ NP_FC`**,
 
 sob a hipótese `Transcodificadores`: quatro máquinas `FinTM2` de tempo polinomial que convertem
 entre as duas codificações (crua → FC, FC → crua, par FC → par ATK, palavra → par FC).
@@ -104,7 +104,7 @@ structure Transcodificadores : Prop where
 
 /-! ## P e NP coincidem pelas duas definições -/
 
-theorem emP_iff (T : Transcodificadores) (L : Linguagem) : EmP L ↔ caract L ∈ P := by
+theorem emP_iff (T : Transcodificadores) (L : Linguagem) : EmPQ L ↔ caract L ∈ P := by
   rw [← emPClassical_iff L]
   constructor
   · rintro ⟨χ, hχ, ⟨M⟩⟩
@@ -119,7 +119,7 @@ theorem emP_iff (T : Transcodificadores) (L : Linguagem) : EmP L ↔ caract L �
     obtain ⟨T1⟩ := T.crua_fc
     exact ⟨caract L, fun w => (caract_eq_true L w).symm, ⟨ATK.ComposicaoTM2.comp T1 M⟩⟩
 
-theorem emNP_iff (T : Transcodificadores) (L : Linguagem) : EmNP L ↔ caract L ∈ NP := by
+theorem emNP_iff (T : Transcodificadores) (L : Linguagem) : EmNPQ L ↔ caract L ∈ NP := by
   rw [← emNPClassical_iff L]
   constructor
   · rintro ⟨V, ⟨χ, hχ, ⟨MV⟩⟩, q, hq⟩
@@ -137,8 +137,8 @@ theorem emNP_iff (T : Transcodificadores) (L : Linguagem) : EmNP L ↔ caract L 
     rw [separa_par]
 
 /-- **Os dois enunciados de P ≠ NP são equivalentes**, dados os transcodificadores. -/
-theorem pneNP_iff_fc (T : Transcodificadores) : PneNP ↔ P ≠ NP := by
-  unfold PneNP
+theorem pneNP_iff_fc (T : Transcodificadores) : PneNPQ ↔ P ≠ NP := by
+  unfold PneNPQ
   apply not_congr
   constructor
   · intro h
@@ -147,7 +147,7 @@ theorem pneNP_iff_fc (T : Transcodificadores) : PneNP ↔ P ≠ NP := by
     exact Set.ext_iff.mp h (lang f)
   · intro h
     ext L
-    show EmP L ↔ EmNP L
+    show EmPQ L ↔ EmNPQ L
     rw [emP_iff T, emNP_iff T, h]
 
 end ATK.IntegracaoFCPNP

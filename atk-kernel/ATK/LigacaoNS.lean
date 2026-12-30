@@ -227,8 +227,8 @@ theorem global_nao_trivial (ν : ℝ) {v : E3} (hv : v ≠ 0) :
 /-- **Navier–Stokes de Clay (A), condicional, sobre o objeto real**: a ponte B3 e a obrigação O3
 no modelo genuíno dão o enunciado oficial. -/
 theorem clay_ns_condicional
-    (hB3 : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion modeloNS)
-    (hO3 : ATK.Conditional.NavierStokes.EnstrophyAPrioriBound modeloNS) :
+    (hB3 : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterionQ modeloNS)
+    (hO3 : ATK.Conditional.NavierStokes.EnstrophyAPrioriBoundQ modeloNS) :
     ∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap E3 E3, (∀ x, div u₀ x = 0) →
       ∃ U P, SolucaoGlobal ν u₀ U P :=
   clayA_iff.mp (ATK.Conditional.NavierStokes.ns_conditional hB3 hO3)

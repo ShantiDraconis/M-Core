@@ -54,13 +54,13 @@ theorem rh_pecas_provadas {σ₀ : ℝ} (h : 1 ≤ σ₀) : ATK.SubelosRH.Z σ�
   ATK.SubelosRH.Z_mono h ATK.SubelosRH.Z_um
 
 /-- Cada peça é consequência da folha. -/
-theorem rh_peca_de_folha (h : RH.produtor) {σ₀ : ℝ} (hσ : 1 / 2 < σ₀) : ATK.SubelosRH.Z σ₀ :=
+theorem rh_peca_de_folha (h : RH.produtorQ) {σ₀ : ℝ} (hσ : 1 / 2 < σ₀) : ATK.SubelosRH.Z σ₀ :=
   ATK.SubelosRH.Z_de_rh (RH.exato.mp h) hσ
 
 /-- **Resíduo de RH**: as faixas `1/2 < σ₀ < 1`. -/
 def ResiduoRH : Prop := ∀ σ₀ : ℝ, 1 / 2 < σ₀ → σ₀ < 1 → ATK.SubelosRH.Z σ₀
 
-theorem rh_iff_residuo : RH.produtor ↔ ResiduoRH := by
+theorem rh_iff_residuo : RH.produtorQ ↔ ResiduoRH := by
   rw [RH.exato, ATK.SubelosRH.rh_iff_Z]
   constructor
   · exact fun h σ₀ h1 _ => h σ₀ h1

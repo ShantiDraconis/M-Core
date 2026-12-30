@@ -173,7 +173,7 @@ abbrev FDE := @ATK.FDEClosure.CLOSED_FDE
 
 /-- Exatidão: `V2 (SClay M c f pr e)` é habitado ⟺ `c ∧ f ∧ pr ∧ e ∧ Produtores M`. -/
 alias exato := ATK.FinalRootSpec.final_root_nonempty_iff
-/-- Exatidão fiel: `V2 (SReal H Y c f pr e)` é habitado ⟺ metadados ∧ `Lacunas H Y`. -/
+/-- Exatidão fiel: `V2 (SReal H Y c f pr e)` é habitado ⟺ metadados ∧ `LacunasQ H Y`. -/
 alias exato_real := ATK.FinalRootSpec.final_root_real_nonempty_iff
 /-- Todo habitante de `V2 (SClay …)` entrega os oito produtores. -/
 alias produtores := ATK.FinalRootSpec.produtores_de_final_root
@@ -506,7 +506,7 @@ def cadeiasBase : List Elo := [
     relacao := "NAO_SUFICIENTE",
     relacaoCert := [``ATK.ObligationChains.ns_dado_pequeno, ``ATK.UnifiedObligations.ns_regime_acima] },
   { id := "NS.2", problema := "NS", papel := .eloAberto,
-    nome := ``ATK.Conditional.NavierStokes.EnstrophyAPrioriBound, estado := OPEN_MATH,
+    nome := ``ATK.Conditional.NavierStokes.EnstrophyAPrioriBoundQ, estado := OPEN_MATH,
     nota := "dados grandes (O3): enunciado Lean mais próximo do rótulo NS.2 de elosAbertos" },
   { id := "NS.c.clay", problema := "NS", papel := .equivalencia, nome := ``ATK.EnunciadosOficiais.ns_iff_clay,
     estado := VERIFIED },
@@ -553,9 +553,9 @@ def cadeiasBase : List Elo := [
   -- BSD
   { id := "w_BSD", problema := "BSD", papel := .terminal, nome := ``ATK.EnunciadosOficiais.BSD,
     estado := PROOF_REQUIRED, depende := ["BSD.1"] },
-  { id := "BSD.1", problema := "BSD", papel := .eloAberto, nome := ``ATK.Conditional.BSD.RankOpen,
+  { id := "BSD.1", problema := "BSD", papel := .eloAberto, nome := ``ATK.Conditional.BSD.RankOpenQ,
     estado := OPEN_MATH, suporte := [``ATK.Conditional.BSD.RefinedOpen, ``ATK.BSDRefinada.refinedOpen_iff],
-    nota := "RankOpen / RefinedOpen" },
+    nota := "RankOpenQ / RefinedOpen" },
   { id := "BSD.c.posto", problema := "BSD", papel := .equivalencia, nome := ``ATK.LigacaoBSD.posto_iff,
     estado := VERIFIED },
   { id := "BSD.c.zero_posto", problema := "BSD", papel := .equivalencia, nome := ``ATK.LigacaoBSD.zero_iff_posto_pos,

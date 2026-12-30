@@ -16,12 +16,12 @@ theorem modularity_edge (h7 : RefinedOpen actual) :
 
 theorem rank_iff_with_continuation
     (h : ATK.LigacaoBSD.Modularidade) :
-    ATK.LigacaoBSD.ClayBSD ↔ GrossZagierKolyvagin actual ∧ RankOpen actual :=
+    ATK.LigacaoBSD.ClayBSD ↔ GrossZagierKolyvagin actual ∧ RankOpenQ actual :=
   ((ATK.LigacaoBSD.posto_iff h ATK.MordellWeilGeral.mordellWeil _).symm).trans
     (ATK.Intersections.BSDRankConnection.rank_iff_branches actual)
 
 theorem full_iff_branches :
-    ClayBSDCompleto ↔ GrossZagierKolyvagin actual ∧ RankOpen actual ∧ RefinedOpen actual := by
+    ClayBSDCompleto ↔ GrossZagierKolyvagin actual ∧ RankOpenQ actual ∧ RefinedOpen actual := by
   constructor
   · rintro ⟨hr, hf⟩
     have h7 : RefinedOpen actual := ATK.BSDRefinada.refinedOpen_iff.mpr hf
@@ -31,7 +31,7 @@ theorem full_iff_branches :
     exact ATK.BSDContinuationBound.full_of_remaining ATK.MordellWeilGeral.mordellWeil hB h6 h7
 
 theorem rank_obstruction {M : BSDModel} :
-    (¬ BSDRank M) ↔
+    (¬ BSDRankQ M) ↔
       (∃ E, M.analyticRank E ≤ 1 ∧ M.rank E ≠ M.analyticRank E) ∨
       (∃ E, 2 ≤ M.analyticRank E ∧ M.rank E ≠ M.analyticRank E) := by
   rw [bsdRank_iff_eq]
@@ -54,7 +54,7 @@ private def splitModel (r0 r2 : ℕ) : BSDModel where
   analyticRank t := if t then 2 else 0
   RefinedFormula _ := True
 
-theorem low_not_high : ∃ M : BSDModel.{0}, GrossZagierKolyvagin M ∧ ¬ RankOpen M := by
+theorem low_not_high : ∃ M : BSDModel.{0}, GrossZagierKolyvagin M ∧ ¬ RankOpenQ M := by
   refine ⟨splitModel 0 1, ?_, ?_⟩
   · intro t ht
     cases t <;> simp_all [splitModel]
@@ -62,7 +62,7 @@ theorem low_not_high : ∃ M : BSDModel.{0}, GrossZagierKolyvagin M ∧ ¬ RankO
     have hf := (rankOpen_iff_eq _).mp h true (by decide)
     simp [splitModel] at hf
 
-theorem high_not_low : ∃ M : BSDModel.{0}, RankOpen M ∧ ¬ GrossZagierKolyvagin M := by
+theorem high_not_low : ∃ M : BSDModel.{0}, RankOpenQ M ∧ ¬ GrossZagierKolyvagin M := by
   refine ⟨splitModel 1 2, ?_, ?_⟩
   · apply (rankOpen_iff_eq _).mpr
     intro t ht

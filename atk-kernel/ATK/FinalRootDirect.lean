@@ -3,7 +3,7 @@ import ATK.FinalRootSpec
 /-!
 # Rota direta para FINAL_ROOT (candidata)
 
-A decomposição em Lacunas é uma rota suficiente, não o único método admissível
+A decomposição em LacunasQ é uma rota suficiente, não o único método admissível
 para atingir ClosedMathRealAlvo. Esta especificação alternativa exige o alvo
 diretamente, sem exigir que a demonstração passe pelos catorze campos históricos.
 

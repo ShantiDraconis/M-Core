@@ -12,7 +12,7 @@ theorem explosao_enstrofia_proved (h : Explosao) :
   explosao_enstrofia ATK.NSCriterio.criterio h
 
 theorem regularidade_de_cota_proved
-    (hA : EnstrophyAPrioriBound modeloNS) : ¬ Explosao :=
+    (hA : EnstrophyAPrioriBoundQ modeloNS) : ¬ Explosao :=
   regularidade_de_cota ATK.NSCriterio.criterio hA
 
 #print axioms explosao_enstrofia_proved

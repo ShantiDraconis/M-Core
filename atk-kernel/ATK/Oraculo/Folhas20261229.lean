@@ -15,7 +15,7 @@ import ATK.BSDRefinedFiniteForced
 /-!
 # Folhas abertas do FINAL_ROOT real, segundo o oráculo (29/12/2026)
 
-Saída `.lean` de `atk-kernel/mcnf/oraculo_arvore.py`. Dos 14 campos de `ATK.ClosedMathReal.Lacunas H Y`,
+Saída `.lean` de `atk-kernel/mcnf/oraculo_arvore.py`. Dos 14 campos de `ATK.ClosedMathReal.LacunasQ H Y`,
 o caminho já fornece 3: `nsB3` (`ATK.NSCriterio.criterio`), `mordellWeil` (`ATK.MordellWeilGeral.mordellWeil`)
 e `modularidade`, que se reduz a `bsdO7` (`ATK.BSDContinuationBound.modularidade_of_refined`). Restam 11 folhas.
 `alvo_de_folhas` é a cadeia exata que o kernel aceita: as 11 folhas implicam o alvo real.
@@ -30,7 +30,7 @@ open ATK.Termos
 by the already certified terminal compression theorem, including finite exact
 vanishing; no asymptotic zero is substituted for a finite witness. -/
 theorem rh_iff_native_compression :
-    RH.produtor ↔ ATK.RiemannConcrete.CompressionUnbounded :=
+    RH.produtorQ ↔ ATK.RiemannConcrete.CompressionUnbounded :=
   RH.exato.trans (ATK.TerminalWitnesses.rh_iff_compression_extended_sup.trans
     ATK.RiemannConcrete.compression_unbounded_iff_extended_sup.symm)
 
@@ -204,7 +204,7 @@ def SATLengthRecordDivergence : Prop :=
 
 theorem pnp_iff_native_length_record :
     PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT ↔ SATLengthRecordDivergence := by
-  change ¬ ATK.LigacaoPNP.EmP ATK.ModeloPNP.SAT ↔ SATLengthRecordDivergence
+  change ¬ ATK.LigacaoPNP.EmPQ ATK.ModeloPNP.SAT ↔ SATLengthRecordDivergence
   rw [MCore.Accumulated.native_not_EmP_iff_length_spikes]
   constructor
   · intro h A
@@ -253,7 +253,7 @@ theorem bsd_refined_iff_real_crossProduct :
 
 #print axioms bsd_refined_iff_real_crossProduct
 
-/-- As 11 folhas abertas, na ordem dos campos de `Lacunas`. -/
+/-- As 11 folhas abertas, na ordem dos campos de `LacunasQ`. -/
 structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop where
   rh : ATK.RiemannConcrete.CompressionUnbounded
@@ -271,7 +271,7 @@ structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
 /-- Exact chain: the 11 residual leaves provide the 12 current fields and the two already certified accessors. -/
 theorem lacunas_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (f : FolhasAbertas H Y) :
-    ATK.ClosedMathReal.Lacunas H Y where
+    ATK.ClosedMathReal.LacunasQ H Y where
   rh := rh_iff_native_compression.mpr f.rh
   beal := beal_iff_exact_even_lift.mpr f.beal
   nsO3 := ns_iff_minimal_angular_residual.mpr f.nsO3
@@ -293,7 +293,7 @@ theorem alvo_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
 
 /-- E as 14 lacunas devolvem as 11 folhas: a redução não perde nem acrescenta nada. -/
 theorem folhas_de_lacunas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
-    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (l : ATK.ClosedMathReal.Lacunas H Y) :
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (l : ATK.ClosedMathReal.LacunasQ H Y) :
     FolhasAbertas H Y :=
   ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_even_lift.mp l.beal,
     ns_iff_minimal_angular_residual.mp l.nsO3, pnp_iff_native_length_record.mp l.pnp,
@@ -351,7 +351,7 @@ open ATK.Termos Filter Topology
 /-- Direct original RH consumer, using a bounded, positive,
 orientation-preserving coordinate of the actual finite defects. -/
 theorem rh_iff_native_dual_balance :
-    RH.produtor ↔ Tendsto
+    RH.produtorQ ↔ Tendsto
       (fun N => ATK.LURNI.realBalance (ATK.Conditional.Riemann.DN N) 1) atTop (𝓝 0) :=
   RH.exato.trans ATK.GramSchur.rh_iff_unit_dual_balance
 

@@ -16,7 +16,7 @@ final a devolve à pilha principal.
 
 Com elas, `transcodificadores : Transcodificadores`, e portanto
 
-* **`pneNP_iff_fc_incondicional : PneNP ↔ P_FC ≠ NP_FC`** — o enunciado de P ≠ NP do ATK e o do
+* **`pneNP_iff_fc_incondicional : PneNPQ ↔ P_FC ≠ NP_FC`** — o enunciado de P ≠ NP do ATK e o do
   formal-conjectures (Google DeepMind) são equivalentes, **sem hipóteses**.
 
 Nada aqui decide P vs NP. **CLOSED_MATH continua false.**
@@ -626,16 +626,16 @@ theorem transcodificadores : Transcodificadores :=
   ⟨⟨M1.computavel⟩, ⟨M2.computavel⟩, ⟨M3.computavel⟩, ⟨M4.computavel⟩⟩
 
 /-- `L ∈ P` (ATK) ⟺ `caract L ∈ P` (formal-conjectures), sem hipóteses. -/
-theorem emP_iff_fc (L : Linguagem) : EmP L ↔ caract L ∈ ATK.FC.ComplexityTheory.P :=
+theorem emP_iff_fc (L : Linguagem) : EmPQ L ↔ caract L ∈ ATK.FC.ComplexityTheory.P :=
   emP_iff transcodificadores L
 
 /-- `L ∈ NP` (ATK) ⟺ `caract L ∈ NP` (formal-conjectures), sem hipóteses. -/
-theorem emNP_iff_fc (L : Linguagem) : EmNP L ↔ caract L ∈ ATK.FC.ComplexityTheory.NP :=
+theorem emNP_iff_fc (L : Linguagem) : EmNPQ L ↔ caract L ∈ ATK.FC.ComplexityTheory.NP :=
   emNP_iff transcodificadores L
 
 /-- **O enunciado de P ≠ NP do ATK equivale ao do formal-conjectures, sem hipóteses.** -/
 theorem pneNP_iff_fc_incondicional :
-    PneNP ↔ ATK.FC.ComplexityTheory.P ≠ ATK.FC.ComplexityTheory.NP :=
+    PneNPQ ↔ ATK.FC.ComplexityTheory.P ≠ ATK.FC.ComplexityTheory.NP :=
   pneNP_iff_fc transcodificadores
 
 end ATK.TranscodificadoresFC

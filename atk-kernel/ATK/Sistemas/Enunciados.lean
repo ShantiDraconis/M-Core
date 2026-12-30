@@ -146,11 +146,11 @@ def sistema : SistemaEnunciado where
   anula := ∀ A B C x y z : ℕ, 0 < A → 0 < B → 0 < C → 2 < x → 2 < y → 2 < z →
     A ^ x + B ^ y = C ^ z → 1 < Nat.gcd A (Nat.gcd B C)
   produtor := ∀ A B C x y z : ℕ, Admissivel A B C x y z → Nat.gcd A (Nat.gcd B C) ≠ 1
-  consumidor := BealConjectureClassical
+  consumidor := BealConjecture
 
 theorem fiel : sistema.Fiel := by
   show (∀ A B C x y z : ℕ, 0 < A → 0 < B → 0 < C → 2 < x → 2 < y → 2 < z →
-    A ^ x + B ^ y = C ^ z → 1 < Nat.gcd A (Nat.gcd B C)) ↔ BealConjectureClassical
+    A ^ x + B ^ y = C ^ z → 1 < Nat.gcd A (Nat.gcd B C)) ↔ BealConjecture
   constructor
   · intro h A B C x y z hA hB hC hx hy hz he
     exact (one_lt_gcd_iff hA).mp (h A B C x y z hA hB hC hx hy hz he)
@@ -177,12 +177,12 @@ def sistema (M : NSModel.{0}) : SistemaEnunciado where
   coordenadas := ["u", "p", "ω", "E = ‖ω‖²", "V = ∫ω·Sω", "D = ‖∇ω‖²"]
   invariantes := ["div u = 0", "d/dt ½‖u‖² = −ν‖∇u‖²"]
   parametros := [("ν", "> 0, livre"), ("balanço", "dE/dt = 2V − 2νD (enstrofia)")]
-  anula := EnstrophyAPrioriBound M
-  produtor := EnstrophyAPrioriBound M
+  anula := EnstrophyAPrioriBoundQ M
+  produtor := EnstrophyAPrioriBoundQ M
   consumidor := ClayStatementA M
 
 /-- Fidelidade, lado provado sob o critério de explosão (ponte B3). -/
-theorem fiel_mp {M : NSModel.{0}} (hB3 : EnstrophyBlowupCriterion M) :
+theorem fiel_mp {M : NSModel.{0}} (hB3 : EnstrophyBlowupCriterionQ M) :
     (sistema M).anula → (sistema M).consumidor :=
   fun h => ns_conditional hB3 h
 
@@ -207,7 +207,7 @@ def sistema : SistemaEnunciado where
   parametros := [("Γ(A) para A que decide SAT", "indeterminado; P = NP ⇔ algum Γ(A) < ∞ (obrigação ExpoentePolinomial)")]
   anula := SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT
   produtor := SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT
-  consumidor := PneNP ATK.ModeloPNP.modeloPNP
+  consumidor := PneNPQ ATK.ModeloPNP.modeloPNP
 
 theorem fiel : sistema.Fiel := ATK.ProducerExactness.pnp_separate_exact.symm
 
@@ -234,11 +234,11 @@ def sistema (M : HodgeModel.{0, 0}) : SistemaEnunciado where
   parametros := [("p", "codimensões do meio 2 ≤ p ≤ dim X − 2 em aberto")]
   anula := ∀ X, M.SmoothProjective X → ∀ p, residuo M X p = ∅
   produtor := ∀ X, M.SmoothProjective X → ∀ p, residuo M X p = ∅
-  consumidor := HodgeConjectureClassical M
+  consumidor := HodgeConjecture M
 
 theorem fiel (M : HodgeModel.{0, 0}) : (sistema M).Fiel := by
-  show (∀ X, M.SmoothProjective X → ∀ p, residuo M X p = ∅) ↔ HodgeConjectureClassical M
-  unfold HodgeConjectureClassical residuo
+  show (∀ X, M.SmoothProjective X → ∀ p, residuo M X p = ∅) ↔ HodgeConjecture M
+  unfold HodgeConjecture residuo
   constructor
   · intro h X hX p α hα
     exact (ATK.Sistemas.Leis.defeito_vazio_iff (fun α : M.Class X p => M.IsHodge α)
@@ -271,7 +271,7 @@ def sistema (M : BSDModel.{0}) : SistemaEnunciado where
   produtor := (∀ E, defeitoPosto M E = 0) ∧ ∀ E, M.RefinedFormula E
   consumidor := BSDFull M
 
-theorem fiel_posto (M : BSDModel.{0}) : (∀ E, defeitoPosto M E = 0) ↔ BSDRank M := by
+theorem fiel_posto (M : BSDModel.{0}) : (∀ E, defeitoPosto M E = 0) ↔ BSDRankQ M := by
   unfold defeitoPosto
   exact (forall_congr' fun E => ATK.Sistemas.Leis.defeito_nat_zero_iff _ _).trans (bsdRank_iff_eq M).symm
 
@@ -298,7 +298,7 @@ def sistema (M : YMModel.{0, 0, 0}) : SistemaEnunciado where
   parametros := [("Δ_YM", "> 0 exigido; ligação do modelo ao espectro de H em aberto (L5)")]
   anula := ∀ G, M.CompactSimple G → ∃ T, M.IsQuantumYM G T ∧ ∃ Δ : ℝ, 0 < Δ ∧ M.GapAtLeast T Δ
   produtor := ∀ G, M.CompactSimple G → ∃ T, M.IsQuantumYM G T ∧ ∃ Δ : ℝ, 0 < Δ ∧ M.GapAtLeast T Δ
-  consumidor := ClayYMClassical M
+  consumidor := ClayYM M
 
 theorem fiel (M : YMModel.{0, 0, 0}) : (sistema M).Fiel := Iff.rfl
 

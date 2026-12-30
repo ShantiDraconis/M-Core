@@ -74,7 +74,7 @@ theorem refutacao_iff :
 theorem refutacao_nega_produtor (hr : refutacao) : ¬ produtor := fun h => hr (fecha h)
 
 
-/-- The original RH field of ClosedMathReal.Lacunas receives exactly this
+/-- The original RH field of ClosedMathReal.LacunasQ receives exactly this
     proof term once the actual weighted arithmetic budget is demonstrated.
     No additional error variable or recurrence premise is required. -/
 theorem produtor_of_exact_error_budget (a : ℕ → ℝ) (ha : ∀ n, 0 ≤ a n)
@@ -100,13 +100,13 @@ residual que sobra depois das descidas já certificadas. -/
 def produtor : Prop := ATK.BealFermatDescent.ExclusaoResidualDescida
 
 /-- **T15** · `BealRefutacao.lean.tpl : PROVA_DA_REFUTACAO`. -/
-def refutacao : Prop := ¬ BealConjecture
+def refutacao : Prop := ¬ BealConjectureQ
 
-theorem fecha (h : produtor) : BealConjecture :=
+theorem fecha (h : produtor) : BealConjectureQ :=
   ATK.BealCompleto.beal_incondicional.mpr h
 
 /-- O produtor é exatamente Beal. -/
-theorem exato : produtor ↔ BealConjecture :=
+theorem exato : produtor ↔ BealConjectureQ :=
   ATK.BealCompleto.beal_incondicional.symm
 
 /-- Forma-testemunha: um contraexemplo de Beal (nenhum primo divide as três bases). -/
@@ -115,7 +115,7 @@ theorem refutacao_iff :
       a ^ x + b ^ y = c ^ z ∧ ∀ p : ℕ, p.Prime → p ∣ a → p ∣ b → ¬ p ∣ c := by
   unfold refutacao
   rw [beal_iff_classical]
-  unfold BealConjectureClassical
+  unfold BealConjecture
   simp only [not_forall, not_exists, not_and, exists_prop]
 
 /-- "Nenhum primo comum" é o mesmo que `mdc(a, b, c) = 1`. -/
@@ -169,10 +169,10 @@ universe u
 
 /-- **T03** · `NS.lean.tpl : PROVA_DA_PONTE_B3` · Leray 1934 + teoria local: sem solução global,
 a enstrofia explode num tempo finito. -/
-def ponteB3 (M : NSModel.{u}) : Prop := EnstrophyBlowupCriterion M
+def ponteB3 (M : NSModel.{u}) : Prop := EnstrophyBlowupCriterionQ M
 
 /-- **T04** · `NS.lean.tpl : PROVA_DO_PRODUTOR_O3` · obrigação O3: cota a priori da enstrofia. -/
-def produtorO3 (M : NSModel.{u}) : Prop := EnstrophyAPrioriBound M
+def produtorO3 (M : NSModel.{u}) : Prop := EnstrophyAPrioriBoundQ M
 
 /-- **T16** · `NSRefutacao.lean.tpl : PROVA_DA_REFUTACAO`. -/
 def refutacao (M : NSModel.{u}) : Prop := ¬ ClayStatementA M
@@ -228,20 +228,20 @@ def ponteB4 (M : ComplexityModel.{u}) (s : M.Lang) : Prop := CookLevin M s
 def produtorO4 (M : ComplexityModel.{u}) (s : M.Lang) : Prop := SATNotInP M s
 
 /-- **T17** · `PNPRefutacao.lean.tpl : PROVA_DA_REFUTACAO`. -/
-def refutacao (M : ComplexityModel.{u}) : Prop := ¬ PneNP M
+def refutacao (M : ComplexityModel.{u}) : Prop := ¬ PneNPQ M
 
 theorem fecha {M : ComplexityModel.{u}} {s : M.Lang} (hb : ponteB4 M s) (ho : produtorO4 M s) :
-    PneNP M :=
+    PneNPQ M :=
   pvsnp_conditional hb ho
 
 /-- Dada a ponte, o produtor é exatamente P ≠ NP. -/
 theorem exato {M : ComplexityModel.{u}} {s : M.Lang} (hb : ponteB4 M s) :
-    produtorO4 M s ↔ PneNP M :=
+    produtorO4 M s ↔ PneNPQ M :=
   (pneNP_iff_sat_not_in_P hb).symm
 
 /-- Refutar é P = NP. -/
 theorem refutacao_iff (M : ComplexityModel.{u}) : refutacao M ↔ M.P = M.NP := by
-  unfold refutacao PneNP
+  unfold refutacao PneNPQ
   exact not_not
 
 /-- Dada a ponte, refutar é exibir SAT em P (um algoritmo polinomial para SAT). -/
@@ -256,14 +256,14 @@ theorem refutacao_iff_sat {M : ComplexityModel.{u}} {s : M.Lang} (hb : ponteB4 M
 bijeção das linguagens, as classes P e NP sobre `Turing.FinTM2` de `ATK.LigacaoPNP`. -/
 def FielL2 (M : ComplexityModel.{0}) : Prop :=
   ∃ e : M.Lang ≃ ATK.LigacaoPNP.Linguagem,
-    (∀ L, L ∈ M.P ↔ e L ∈ ATK.LigacaoPNP.classeP) ∧ (∀ L, L ∈ M.NP ↔ e L ∈ ATK.LigacaoPNP.classeNP)
+    (∀ L, L ∈ M.P ↔ e L ∈ ATK.LigacaoPNP.classePQ) ∧ (∀ L, L ∈ M.NP ↔ e L ∈ ATK.LigacaoPNP.classeNPQ)
 
-/-- Um modelo fiel no sentido de `FielL2` tem o enunciado oficial: `PneNP M ↔ P ≠ NP` sobre
+/-- Um modelo fiel no sentido de `FielL2` tem o enunciado oficial: `PneNPQ M ↔ P ≠ NP` sobre
 máquinas de Turing. Fecha o buraco "modelo de brinquedo" de L2: basta provar `FielL2`. -/
 theorem pneNP_de_fiel {M : ComplexityModel.{0}} (h : FielL2 M) :
-    PneNP M ↔ ATK.LigacaoPNP.PneNP := by
+    PneNPQ M ↔ ATK.LigacaoPNP.PneNPQ := by
   obtain ⟨e, hP, hNP⟩ := h
-  unfold PneNP ATK.LigacaoPNP.PneNP
+  unfold PneNPQ ATK.LigacaoPNP.PneNPQ
   apply not_congr
   constructor
   · intro hPNP
@@ -300,17 +300,17 @@ universe u v
 def ponteB5 (M : HodgeModel.{u, v}) : Prop := KnownCases M
 
 /-- **T08** · `Hodge.lean.tpl : PROVA_DO_PRODUTOR_O5` · obrigação O5: codimensões do meio. -/
-def produtorO5 (M : HodgeModel.{u, v}) : Prop := MiddleCodimension M
+def produtorO5 (M : HodgeModel.{u, v}) : Prop := MiddleCodimensionQ M
 
 /-- **T18** · `HodgeRefutacao.lean.tpl : PROVA_DA_REFUTACAO`. -/
-def refutacao (M : HodgeModel.{u, v}) : Prop := ¬ HodgeConjecture M
+def refutacao (M : HodgeModel.{u, v}) : Prop := ¬ HodgeConjectureQ M
 
-theorem fecha {M : HodgeModel.{u, v}} (hb : ponteB5 M) (ho : produtorO5 M) : HodgeConjecture M :=
+theorem fecha {M : HodgeModel.{u, v}} (hb : ponteB5 M) (ho : produtorO5 M) : HodgeConjectureQ M :=
   hodge_conditional hb ho
 
 /-- **Decomposição exata**: Hodge = casos conhecidos ∧ codimensão do meio. Nenhuma das duas
 lacunas pede mais do que a conjectura. -/
-theorem decomposicao (M : HodgeModel.{u, v}) : HodgeConjecture M ↔ ponteB5 M ∧ produtorO5 M := by
+theorem decomposicao (M : HodgeModel.{u, v}) : HodgeConjectureQ M ↔ ponteB5 M ∧ produtorO5 M := by
   constructor
   · intro h
     have hc := (hodgeClassical_iff M).mp h
@@ -324,7 +324,7 @@ theorem refutacao_iff (M : HodgeModel.{u, v}) :
       M.IsHodge α ∧ ¬ M.IsAlgebraic α := by
   unfold refutacao
   rw [hodgeClassical_iff]
-  unfold HodgeConjectureClassical
+  unfold HodgeConjecture
   simp only [not_forall, exists_prop]
 
 /-- Com a ponte B5, um contraexemplo está forçosamente na codimensão do meio — em particular
@@ -354,7 +354,7 @@ universe u
 def ponteB6 (M : BSDModel.{u}) : Prop := GrossZagierKolyvagin M
 
 /-- **T10** · `BSDClay.lean.tpl : PROVA_DO_PRODUTOR_O6` · obrigação O6: posto analítico ≥ 2. -/
-def produtorO6 (M : BSDModel.{u}) : Prop := RankOpen M
+def produtorO6 (M : BSDModel.{u}) : Prop := RankOpenQ M
 
 /-- **T11** · `BSDRefinada.lean.tpl : PROVA_DO_PRODUTOR_O7` · obrigação O7: Ш finito e fórmula refinada. -/
 def produtorO7 (M : BSDModel.{u}) : Prop := RefinedOpen M
@@ -405,12 +405,12 @@ def ponteB7 (M : YMModel.{u, v, w}) : Prop := OSReconstruction M
 
 /-- **T13** · `YM.lean.tpl : PROVA_DO_PRODUTOR_O8` · obrigação O8: construção 4D com clustering
 exponencial, para todo grupo compacto simples. -/
-def produtorO8 (M : YMModel.{u, v, w}) : Prop := ConstructiveYM4D M
+def produtorO8 (M : YMModel.{u, v, w}) : Prop := ConstructiveYM4DQ M
 
 /-- **T20** · `YMRefutacao.lean.tpl : PROVA_DA_REFUTACAO`. -/
-def refutacao (M : YMModel.{u, v, w}) : Prop := ¬ ClayYM M
+def refutacao (M : YMModel.{u, v, w}) : Prop := ¬ ClayYMQ M
 
-theorem fecha {M : YMModel.{u, v, w}} (hb : ponteB7 M) (ho : produtorO8 M) : ClayYM M :=
+theorem fecha {M : YMModel.{u, v, w}} (hb : ponteB7 M) (ho : produtorO8 M) : ClayYMQ M :=
   ym_conditional hb ho
 
 /-- Forma-testemunha: um grupo compacto simples para o qual nenhuma teoria quântica de
@@ -420,7 +420,7 @@ theorem refutacao_iff (M : YMModel.{u, v, w}) :
       ∀ T, M.IsQuantumYM G T → ∀ Δ : ℝ, 0 < Δ → ¬ M.GapAtLeast T Δ := by
   unfold refutacao
   rw [clayYM_iff_classical]
-  unfold ClayYMClassical
+  unfold ClayYM
   simp only [not_forall, not_exists, not_and, exists_prop]
 
 theorem refutacao_nega_produtor {M : YMModel.{u, v, w}} (hb : ponteB7 M) (hr : refutacao M) :
@@ -461,7 +461,7 @@ end Ligacoes
 /-- **Fechamento pelos termos**: as 13 provas dos portões, sobre os modelos `M` que as ligações
 fixam, dão a raiz (os sete enunciados). Sem hipótese escondida: cada argumento é uma lacuna. -/
 theorem raiz_de_termos (M : ATK.ClosedMath.Models)
-    (t01 : RH.produtor) (t02 : Beal.produtor)
+    (t01 : RH.produtorQ) (t02 : Beal.produtor)
     (t03 : NS.ponteB3 M.ns) (t04 : NS.produtorO3 M.ns)
     (t05 : PNP.ponteB4 M.cx M.sat) (t06 : PNP.produtorO4 M.cx M.sat)
     (t07 : Hodge.ponteB5 M.hodge) (t08 : Hodge.produtorO5 M.hodge)
@@ -473,11 +473,11 @@ theorem raiz_de_termos (M : ATK.ClosedMath.Models)
 /-- Onde as lacunas são exatas, a raiz é *equivalente* a elas: RH, Beal, Hodge e BSD pedem
 exatamente as suas lacunas; NS, P vs NP e YM entram pelo enunciado. -/
 theorem raiz_iff (M : ATK.ClosedMath.Models) :
-    ATK.FinalRoot.Raiz M ↔ RH.produtor ∧ Beal.produtor ∧
-      ATK.Conditional.NavierStokes.ClayStatementA M.ns ∧ ATK.Conditional.PvsNP.PneNP M.cx ∧
+    ATK.FinalRoot.Raiz M ↔ RH.produtorQ ∧ Beal.produtor ∧
+      ATK.Conditional.NavierStokes.ClayStatementA M.ns ∧ ATK.Conditional.PvsNP.PneNPQ M.cx ∧
       (Hodge.ponteB5 M.hodge ∧ Hodge.produtorO5 M.hodge) ∧
       (BSD.ponteB6 M.bsd ∧ BSD.produtorO6 M.bsd ∧ BSD.produtorO7 M.bsd) ∧
-      ATK.Conditional.YangMills.ClayYM M.ym := by
+      ATK.Conditional.YangMills.ClayYMQ M.ym := by
   unfold ATK.FinalRoot.Raiz ATK.ClosedMath.SevenStatements
   rw [RH.exato, Beal.exato, Hodge.decomposicao, BSD.decomposicao]
 

@@ -28,7 +28,7 @@ theorem frey_c₄ {R : Type*} [CommRing R] (A B : R) :
   ring
 
 /-- **Um contraexemplo de Beal produz uma curva de Frey elíptica no residual reduzido.** -/
-theorem contraexemplo_da_frey (h : ¬ BealConjecture) :
+theorem contraexemplo_da_frey (h : ¬ BealConjectureQ) :
     ∃ a b c x y z : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ 2 < x ∧ 2 < y ∧ 2 < z ∧
       ¬ 3 ∣ Nat.gcd x (Nat.gcd y z) ∧ ¬ 4 ∣ Nat.gcd x (Nat.gcd y z) ∧
       ¬ (4 ∣ x ∧ 4 ∣ y ∧ 2 ∣ z) ∧ ¬ (4 ∣ x ∧ 2 ∣ y ∧ 4 ∣ z) ∧ ¬ (2 ∣ x ∧ 4 ∣ y ∧ 4 ∣ z) ∧

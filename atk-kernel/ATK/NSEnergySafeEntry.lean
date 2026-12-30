@@ -386,7 +386,7 @@ def AllReachSafe : Prop :=
 /-- Exact equivalence with the original O3. The converse is proved via
 the genuine finite maximal Fourier horizon, not by assuming a global smooth
 solution automatically possesses the additional local enstrophy property. -/
-theorem O3_iff_all_reach_safe : EnstrophyAPrioriBound modeloNS ↔ AllReachSafe := by
+theorem O3_iff_all_reach_safe : EnstrophyAPrioriBoundQ modeloNS ↔ AllReachSafe := by
   rw [EnstrophyAPrioriBound_iff_real]
   constructor
   · intro h ν hν S hdiv
@@ -502,7 +502,7 @@ def HighDataReach : Prop :=
     ∃ Tref, safeTime (4*π^2*ν) (Q 0 (v0S S)) < Tref ∧
       modeloNS.SmoothOn (ν,(S : E3 → E3)) Tref
 
-theorem O3_iff_high_data_reach : EnstrophyAPrioriBound modeloNS ↔ HighDataReach := by
+theorem O3_iff_high_data_reach : EnstrophyAPrioriBoundQ modeloNS ↔ HighDataReach := by
   rw [O3_iff_all_reach_safe]
   constructor
   · intro h ν hν S hdiv _ _ _
@@ -567,7 +567,7 @@ theorem high_data_reach_iff_energy_window : HighDataReach ↔ HighDataEnergyWind
     exact reach_of_local_bounds ν hν S hdiv (fun T' _ hT' => ⟨B,hB T' hT'⟩)
 
 theorem O3_iff_high_data_energy_window :
-    EnstrophyAPrioriBound modeloNS ↔ HighDataEnergyWindow :=
+    EnstrophyAPrioriBoundQ modeloNS ↔ HighDataEnergyWindow :=
   O3_iff_high_data_reach.trans high_data_reach_iff_energy_window
 
 theorem clayA_of_high_data_reach (h : HighDataReach) : ClayStatementA modeloNS :=

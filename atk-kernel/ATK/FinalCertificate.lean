@@ -31,7 +31,7 @@ namespace ATK.FinalCertificate
 nos enunciados oficiais; NS, P vs NP e BSD são passadas pelos enunciados de
 `direct_terminal_gates.json`; Hodge e YM continuam sem modelo canônico (UNBOUND). -/
 def alvos (ns pnp hodge bsd ym : Prop) : Fin 7 → Prop :=
-  ![RiemannHypothesis, ATK.Conditional.Beal.BealConjecture, ns, pnp, hodge, bsd, ym]
+  ![RiemannHypothesis, ATK.Conditional.Beal.BealConjectureQ, ns, pnp, hodge, bsd, ym]
 
 /-- Ramos de prova certificados pelo kernel (literal). -/
 def provaCertificada : ℕ → Bool := fun _ => false

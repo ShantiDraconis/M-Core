@@ -15,7 +15,7 @@ def HodgeRemaining (C : ConstrucoesHodge) : Prop :=
     ∃ z ∈ CiclosCodim V.X p, C.cl V p z = α
 
 structure ReducedFour (C : ConstrucoesHodge) : Prop where
-  rh : RH.produtor
+  rh : RH.produtorQ
   beal : ATK.BealEvenFLTResidual.ExclusaoResidualEvenKnown
   ns : ATK.NSTerminalLocalDischarge.O3BeyondPicard
   pnp : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT

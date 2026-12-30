@@ -54,7 +54,7 @@ theorem clayBSD_iff_weak_mod (hMod : Modularidade) : ClayBSD ↔ Weak ℚ :=
 /-- **A parte do posto do modelo do portão equivale ao BSD fraco do formal-conjectures**, só com a
 modularidade. -/
 theorem bsdRank_iff_weak (hMod : Modularidade) (refinada : CurvaQ → Prop) :
-    ATK.Conditional.BSD.BSDRank (modeloPosto refinada) ↔ Weak ℚ :=
+    ATK.Conditional.BSD.BSDRankQ (modeloPosto refinada) ↔ Weak ℚ :=
   ATK.IntegracaoFCBSD.bsdRank_iff_weak hMod (hasseWeilQ_de_modularidade hMod) mordellWeilQ
     refinada
 

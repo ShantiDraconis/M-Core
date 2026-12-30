@@ -1,10 +1,10 @@
 import ATK.Conditional.YangMills
 
 /-!
-# Research-structure decomposition of `ConstructiveYM4D` (O8)
+# Research-structure decomposition of `ConstructiveYM4DQ` (O8)
 
 This module adds **no new mathematical content**. It decomposes the single existential in
-`ConstructiveYM4D M` (`∃ μ, OSAxioms G μ ∧ ∃ m > 0, ClusterRate μ m`) into the two named steps a
+`ConstructiveYM4DQ M` (`∃ μ, OSAxioms G μ ∧ ∃ m > 0, ClusterRate μ m`) into the two named steps a
 real constructive-QFT research program actually has, following the Osterwalder–Seiler /
 Osterwalder–Schrader lattice program, and proves the decomposition still implies the original
 obligation. Nothing here is inhabited.
@@ -27,7 +27,7 @@ namespace ATK.Conditional.YangMills
 
 universe u v w
 
-/-- The two-step shape of a real `ConstructiveYM4D` producer, for one fixed compact group `G`. -/
+/-- The two-step shape of a real `ConstructiveYM4DQ` producer, for one fixed compact group `G`. -/
 structure YM4DResearchProgram (M : YMModel.{u, v, w}) (G : M.Group) where
   /-- Step 1 (classical): the regulated measure at every cutoff `a` and volume `L`. -/
   regulated : ℝ → ℕ → M.Euclidean
@@ -45,7 +45,7 @@ structure YM4DResearchProgram (M : YMModel.{u, v, w}) (G : M.Group) where
   continuumRate_pos : 0 < continuumRate
   continuumRate_holds : M.ClusterRate continuum continuumRate
 
-/-- The decomposition still supplies exactly `ConstructiveYM4D`'s witness for this `G`. -/
+/-- The decomposition still supplies exactly `ConstructiveYM4DQ`'s witness for this `G`. -/
 theorem YM4DResearchProgram.toWitness {M : YMModel.{u, v, w}} {G : M.Group}
     (P : YM4DResearchProgram M G) :
     ∃ μ, M.OSAxioms G μ ∧ ∃ m : ℝ, 0 < m ∧ M.ClusterRate μ m :=
@@ -53,7 +53,7 @@ theorem YM4DResearchProgram.toWitness {M : YMModel.{u, v, w}} {G : M.Group}
 
 /-- A full producer, supplying Step 2 for every compact simple group. -/
 theorem constructiveYM4D_of_researchPrograms {M : YMModel.{u, v, w}}
-    (P : ∀ G, M.CompactSimple G → YM4DResearchProgram M G) : ConstructiveYM4D M :=
+    (P : ∀ G, M.CompactSimple G → YM4DResearchProgram M G) : ConstructiveYM4DQ M :=
   (constructiveYM4D_iff_classical M).mpr (fun G hG => (P G hG).toWitness)
 
 end ATK.Conditional.YangMills

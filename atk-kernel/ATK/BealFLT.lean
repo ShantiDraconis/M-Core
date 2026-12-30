@@ -73,7 +73,7 @@ def ExclusaoMdcPequeno : Prop :=
     Nat.gcd x (Nat.gcd y z) ≤ 2 → Nat.Coprime a b → a ^ x + b ^ y ≠ c ^ z
 
 /-- **Com FLT: Beal ⟺ nenhuma solução coprima com `mdc(x, y, z) ≤ 2`.** -/
-theorem beal_iff_mdc_pequeno (hF : FermatLastTheorem) : BealConjecture ↔ ExclusaoMdcPequeno := by
+theorem beal_iff_mdc_pequeno (hF : FermatLastTheorem) : BealConjectureQ ↔ ExclusaoMdcPequeno := by
   rw [beal_iff_primitive]
   constructor
   · intro h a b c x y z ha hb hc hx hy hz _ hab
@@ -99,7 +99,7 @@ theorem mdc_pequeno_iff_pairwise : ExclusaoMdcPequeno ↔ ExclusaoMdcPequenoPair
 
 /-- **Com FLT: Beal ⟺ nenhuma solução dois a dois coprima com `mdc(x, y, z) ∈ {1, 2}`.** -/
 theorem beal_iff_mdc_pequeno_pairwise (hF : FermatLastTheorem) :
-    BealConjecture ↔ ExclusaoMdcPequenoPairwise :=
+    BealConjectureQ ↔ ExclusaoMdcPequenoPairwise :=
   (beal_iff_mdc_pequeno hF).trans mdc_pequeno_iff_pairwise
 
 /-- A lacuna de Beal é exatamente o residual com `mdc ≤ 2` (incondicionalmente, o residual atual

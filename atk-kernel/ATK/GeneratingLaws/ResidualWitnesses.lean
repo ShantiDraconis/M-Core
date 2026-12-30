@@ -24,7 +24,7 @@ noncomputable def concreteModels (H : ATK.Termos.Ligacoes.L3) (Y : ATK.Termos.Li
     H, ATK.BSDRefinada.modeloCompleto, Y⟩
 
 theorem rootFromWitnesses {H Y} (w : ResidualWitnesses H Y)
-    (rh : ATK.Termos.RH.produtor) :
+    (rh : ATK.Termos.RH.produtorQ) :
     ATK.FinalRoot.Raiz (concreteModels H Y) :=
   ATK.Termos.raiz_de_termos (concreteModels H Y) rh w.w01
     ATK.NSCriterio.criterio w.w02 ATK.ObligationsClosed.B4 w.w03 w.w04 w.w05

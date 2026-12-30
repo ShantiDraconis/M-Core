@@ -8,7 +8,7 @@ namespace ATK.ExactGlobalFrontierOS
 open ATK.Termos
 
 def finalRootOSWithoutOS3 {C : ATK.HodgeOficial.ConstrucoesHodge}
-    (rh : RH.produtor) (beal : Beal.produtor)
+    (rh : RH.produtorQ) (beal : Beal.produtor)
     (ns : NS.produtorO3 ATK.LigacaoNS.modeloNS)
     (pnp : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT)
     (lo : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto)

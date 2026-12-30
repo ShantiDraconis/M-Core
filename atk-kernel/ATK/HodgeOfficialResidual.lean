@@ -55,7 +55,7 @@ theorem knownCases_iff_nonzero_remaining {C : ConstrucoesHodge}
 /-- Exact middle-codimension residual: p≥2 already excludes p=0. -/
 theorem middleCodimension_iff_nonzero_remaining {C : ConstrucoesHodge}
     (hC : Coerente C) :
-    MiddleCodimension (modelo C) ↔ ∀ (V : VariedadeProjetivaLisa) (p : ℕ)
+    MiddleCodimensionQ (modelo C) ↔ ∀ (V : VariedadeProjetivaLisa) (p : ℕ)
       (α : H2p (C.an V) p), 2 ≤ p → p + 2 ≤ V.n → α ≠ 0 →
       ¬ TotallyDisconnectedSpace (C.an V) →
       ATK.L3Base.IsHodgeClass (C.hodge V p) α →
@@ -99,7 +99,7 @@ theorem knownCases_iff_pointResidual_zero {C : ConstrucoesHodge} (hC : Coerente 
 /-- O5 is the very same residual, with the precise middle codimension
 quantifiers of the original consumer; no new fidelity parameter is added. -/
 theorem middleCodimension_iff_pointResidual_zero {C : ConstrucoesHodge} (hC : Coerente C) :
-    MiddleCodimension (modelo C) ↔ ∀ (V : VariedadeProjetivaLisa) (p : ℕ)
+    MiddleCodimensionQ (modelo C) ↔ ∀ (V : VariedadeProjetivaLisa) (p : ℕ)
       (a : H2p (C.an V) p), 2 ≤ p → p+2 ≤ V.n →
       ATK.L3Base.IsHodgeClass (C.hodge V p) a →
       (Submodule.Quotient.mk a : PointResidual C V p) = 0 := by
@@ -191,7 +191,7 @@ theorem knownCases_iff_oriented_coordinates {C : ConstrucoesHodge} (hC : Coerent
     exact (rational_coordinate_balance_zero_iff _).mp (h V p a hp ha)
 
 theorem middleCodimension_iff_oriented_coordinates {C : ConstrucoesHodge} (hC : Coerente C) :
-    MiddleCodimension (modelo C) ↔ ∀ (V : VariedadeProjetivaLisa) (p : ℕ)
+    MiddleCodimensionQ (modelo C) ↔ ∀ (V : VariedadeProjetivaLisa) (p : ℕ)
       (a : H2p (C.an V) p), 2 ≤ p → p+2 ≤ V.n →
       ATK.L3Base.IsHodgeClass (C.hodge V p) a →
       ∀ i : Module.Basis.ofVectorSpaceIndex ℚ (PointResidual C V p),

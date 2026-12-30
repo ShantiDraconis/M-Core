@@ -165,7 +165,7 @@ theorem desigualdadeEnergia : DesigualdadeEnergia := by
   simpa [Q] using energia_decresce hF htc
 
 theorem b3_exact_four_producers :
-    ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion modeloNS :=
+    ATK.Conditional.NavierStokes.EnstrophyBlowupCriterionQ modeloNS :=
   b3_de_classicos existenciaLocal unicidade continuacao desigualdadeEnergia
 
 end ATK.NSClassicalConsumers

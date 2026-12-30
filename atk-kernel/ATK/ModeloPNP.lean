@@ -8,13 +8,13 @@ Com a composição de máquinas em tempo polinomial (`ATK.ComposicaoTM2.comp`):
 
 * `decTM`: máquina que decodifica o primeiro componente de um par `⟨w, c⟩` (`dec_par`), em tempo
   linear (`decComputavel`);
-* `P_sub_NP`: `classeP ⊆ classeNP` sobre `Turing.FinTM2` (o verificador decodifica e roda o
+* `P_sub_NP`: `classePQ ⊆ classeNPQ` sobre `Turing.FinTM2` (o verificador decodifica e roda o
   decisor; o certificado é vazio);
 * `Red`: reduções de Karp (função computável em tempo polinomial por `FinTM2`) e
   `P_fechada_red`: P é fechada por elas;
 * `SAT`: fórmulas CNF codificadas em binário, satisfatíveis;
 * `modeloPNP`: a instância `ComplexityModel` com as classes de `ATK.LigacaoPNP`, e
-  `fiel`: `PneNP modeloPNP ↔ ATK.LigacaoPNP.PneNP` (é o enunciado oficial, por definição).
+  `fiel`: `PneNPQ modeloPNP ↔ ATK.LigacaoPNP.PneNPQ` (é o enunciado oficial, por definição).
 
 Nada aqui decide P vs NP. A ponte B4 (Cook–Levin sobre este modelo) está provada em
 `ATK.CookLevinFinal.cookLevin`; o produtor O4 (SAT ∉ P) continua aberto.
@@ -233,7 +233,7 @@ noncomputable def decComputavel : TM2ComputableInPolyTime cod cod dec where
 
 /-- **P ⊆ NP** sobre `Turing.FinTM2`: o verificador decodifica o primeiro componente do par e roda
 o decisor de `L`; basta o certificado vazio (`q = 0`). -/
-theorem P_sub_NP : classeP ⊆ classeNP := by
+theorem P_sub_NP : classePQ ⊆ classeNPQ := by
   intro L hL
   obtain ⟨χ, hχ, ⟨M⟩⟩ := (emPClassical_iff L).mpr hL
   refine ⟨{x | χ (dec x) = true}, (emPClassical_iff _).mp ⟨χ ∘ dec, fun x => Iff.rfl,
@@ -250,7 +250,7 @@ def Red (A B : Linguagem) : Prop :=
   ∃ f : Palavra → Palavra, (∀ w, w ∈ A ↔ f w ∈ B) ∧ Nonempty (TM2ComputableInPolyTime cod cod f)
 
 /-- **P é fechada por reduções de Karp.** -/
-theorem P_fechada_red {A B : Linguagem} (h : Red A B) (hB : B ∈ classeP) : A ∈ classeP := by
+theorem P_fechada_red {A B : Linguagem} (h : Red A B) (hB : B ∈ classePQ) : A ∈ classePQ := by
   obtain ⟨f, hf, ⟨Mf⟩⟩ := h
   obtain ⟨χ, hχ, ⟨M⟩⟩ := (emPClassical_iff B).mpr hB
   exact (emPClassical_iff A).mp ⟨χ ∘ f, fun w => (hf w).trans (hχ (f w)), ⟨ATK.ComposicaoTM2.comp Mf M⟩⟩
@@ -306,15 +306,15 @@ theorem clausula_vazia_insat : ¬ Satisfativel [[]] := by
 `Turing.FinTM2` (as de `ATK.LigacaoPNP`), reduções de Karp. -/
 def modeloPNP : ATK.Conditional.PvsNP.ComplexityModel.{0} where
   Lang := Linguagem
-  P := classeP
-  NP := classeNP
+  P := classePQ
+  NP := classeNPQ
   Red := Red
   P_subset_NP := P_sub_NP
   P_closed_under_red := fun h hB => P_fechada_red h hB
 
 /-- **Fidelidade**: o enunciado paramétrico sobre `modeloPNP` é, por definição, o enunciado
-oficial `P ≠ NP` sobre máquinas de Turing (`ATK.LigacaoPNP.PneNP`). -/
-theorem fiel : ATK.Conditional.PvsNP.PneNP modeloPNP ↔ ATK.LigacaoPNP.PneNP := Iff.rfl
+oficial `P ≠ NP` sobre máquinas de Turing (`ATK.LigacaoPNP.PneNPQ`). -/
+theorem fiel : ATK.Conditional.PvsNP.PneNPQ modeloPNP ↔ ATK.LigacaoPNP.PneNPQ := Iff.rfl
 
 /-- E satisfaz o critério de fidelidade de `ATK.Termos` (bijeção identidade). -/
 theorem fielL2 : ATK.Termos.PNP.FielL2 modeloPNP :=

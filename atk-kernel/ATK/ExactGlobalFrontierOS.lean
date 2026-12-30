@@ -11,7 +11,7 @@ namespace ATK.ExactGlobalFrontierOS
 open ATK.Termos
 
 structure Frontier (C : ATK.HodgeOficial.ConstrucoesHodge) : Prop where
-  rh : RH.produtor
+  rh : RH.produtorQ
   beal : Beal.produtor
   ns : NS.produtorO3 ATK.LigacaoNS.modeloNS
   pnp : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT

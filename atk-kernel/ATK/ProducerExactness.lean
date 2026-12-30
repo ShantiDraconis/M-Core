@@ -4,7 +4,7 @@ namespace ATK.ProducerExactness
 
 open ATK.Conditional.Hodge in
 theorem hodge_exact (M : HodgeModel) :
-    HodgeConjecture M ↔ KnownCases M ∧ MiddleCodimension M := by
+    HodgeConjectureQ M ↔ KnownCases M ∧ MiddleCodimensionQ M := by
   constructor
   · intro h
     have hc := (hodgeClassical_iff M).mp h
@@ -15,7 +15,7 @@ theorem hodge_exact (M : HodgeModel) :
 
 open ATK.Conditional.BSD in
 theorem bsd_exact (M : BSDModel) :
-    BSDFull M ↔ GrossZagierKolyvagin M ∧ RankOpen M ∧ RefinedOpen M := by
+    BSDFull M ↔ GrossZagierKolyvagin M ∧ RankOpenQ M ∧ RefinedOpen M := by
   constructor
   · intro h
     have hc := (bsdRank_iff_eq M).mp h.1
@@ -38,7 +38,7 @@ theorem pnp_equal_exact {M : ComplexityModel} {SAT : M.Lang}
 
 open ATK.Conditional.PvsNP in
 theorem pnp_separate_exact :
-    PneNP ATK.ModeloPNP.modeloPNP ↔
+    PneNPQ ATK.ModeloPNP.modeloPNP ↔
       SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT :=
   pneNP_iff_sat_not_in_P ATK.ObligationsClosed.B4
 
@@ -50,7 +50,7 @@ theorem rh_weak_route (h : Tendsto DN atTop (𝓝 0)) :
 open ATK.Conditional.NavierStokes in
 theorem ns_obstruction
     (h : ¬ ClayStatementA ATK.LigacaoNS.modeloNS) :
-    ¬ EnstrophyAPrioriBound ATK.LigacaoNS.modeloNS :=
+    ¬ EnstrophyAPrioriBoundQ ATK.LigacaoNS.modeloNS :=
   fun b => h (ATK.ProducerPropagation.ns_concrete b)
 
 end ATK.ProducerExactness

@@ -1,7 +1,7 @@
 import ATK.Conditional.BSD
 
 /-!
-# Research-structure decomposition of `RankOpen` (O6)
+# Research-structure decomposition of `RankOpenQ` (O6)
 
 This module adds **no new mathematical content**. It decomposes the rank-equality obligation,
 for analytic rank `≥ 2`, into the two directions a real proof needs: the already-classical
@@ -22,7 +22,7 @@ namespace ATK.Conditional.BSD
 
 universe u
 
-/-- The two-direction shape of a real `RankOpen` producer, for one curve `E`. -/
+/-- The two-direction shape of a real `RankOpenQ` producer, for one curve `E`. -/
 structure BSDHigherRankProgram (M : BSDModel.{u}) (E : M.Curve) where
   /-- Classical direction: an explicit construction giving the lower bound. -/
   lowerBound : M.analyticRank E ≤ M.rank E
@@ -38,7 +38,7 @@ theorem BSDHigherRankProgram.toEquality {M : BSDModel.{u}} {E : M.Curve}
 
 /-- A full producer, supplying the program for every curve of analytic rank `≥ 2`. -/
 theorem rankOpen_of_researchPrograms {M : BSDModel.{u}}
-    (P : ∀ E, 2 ≤ M.analyticRank E → BSDHigherRankProgram M E) : RankOpen M :=
+    (P : ∀ E, 2 ≤ M.analyticRank E → BSDHigherRankProgram M E) : RankOpenQ M :=
   (rankOpen_iff_eq M).mpr (fun E hE => (P E hE).toEquality)
 
 end ATK.Conditional.BSD

@@ -65,11 +65,11 @@ theorem caixaDec_iff (B : ℕ) : caixaDec B ↔ bealCaixa B := by
     exact hp.one_lt.ne' (Nat.dvd_one.mp this)
 
 /-- **Beal é Π⁰₁.** -/
-theorem beal_pi01 : Pi01 ATK.Conditional.Beal.BealConjecture :=
+theorem beal_pi01 : Pi01 ATK.Conditional.Beal.BealConjectureQ :=
   ⟨caixaDec, inferInstance, beal_iff_caixas.trans (forall_congr' fun B => (caixaDec_iff B).symm)⟩
 
 /-- Um contraexemplo de Beal, se existir, é uma caixa finita que `decide` rejeita. -/
-theorem beal_falso_certificado (h : ¬ ATK.Conditional.Beal.BealConjecture) :
+theorem beal_falso_certificado (h : ¬ ATK.Conditional.Beal.BealConjectureQ) :
     ∃ B, decide (caixaDec B) = false :=
   pi01_falso_certificado (beal_iff_caixas.trans (forall_congr' fun B => (caixaDec_iff B).symm)) h
 

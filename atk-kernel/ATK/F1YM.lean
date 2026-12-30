@@ -2,11 +2,11 @@ import ATK.Conditional.YangMills
 import ATK.YMOficial
 
 /-!
-# F.1/O8: `ConstructiveYM4D` é paramétrica
+# F.1/O8: `ConstructiveYM4DQ` é paramétrica
 
-`ConstructiveYM4D M` só fala de campos abstratos de `M : YMModel` (`OSAxioms`, `ClusterRate`), sem
+`ConstructiveYM4DQ M` só fala de campos abstratos de `M : YMModel` (`OSAxioms`, `ClusterRate`), sem
 nenhum dos axiomas de Osterwalder–Schrader escrito. O kernel mostra que ela **não tem conteúdo
-fixo**: num modelo ela vale (junto com `ClayYM`), noutro ela falha. Ela só passa a ser sobre
+fixo**: num modelo ela vale (junto com `ClayYMQ`), noutro ela falha. Ela só passa a ser sobre
 Yang–Mills quando o modelo é fixado, e o kernel não fixa nenhum.
 
 A obrigação O8 contada por `OPEN_MATH` não é esta, é `ATK.YMOficial.YMNucleo`.
@@ -36,22 +36,22 @@ def modeloVacuo : YMModel.{0, 0, 0} where
 def modeloVazio : YMModel.{0, 0, 0} :=
   { modeloVacuo with OSAxioms := fun _ _ => False }
 
-/-- **Num modelo, `ConstructiveYM4D`, a ponte e o enunciado "Clay" valem trivialmente.** -/
+/-- **Num modelo, `ConstructiveYM4DQ`, a ponte e o enunciado "Clay" valem trivialmente.** -/
 theorem vale_no_vacuo :
-    ConstructiveYM4D modeloVacuo ∧ OSReconstruction modeloVacuo ∧ ClayYM modeloVacuo :=
+    ConstructiveYM4DQ modeloVacuo ∧ OSReconstruction modeloVacuo ∧ ClayYMQ modeloVacuo :=
   ⟨(constructiveYM4D_iff_classical modeloVacuo).mpr (fun _ _ => ⟨(), trivial, 1, one_pos, trivial⟩),
    fun _ _ _ => ⟨trivial, fun _ _ => trivial⟩,
    (clayYM_iff_classical modeloVacuo).mpr (fun _ _ => ⟨(), trivial, 1, one_pos, trivial⟩)⟩
 
 /-- **Noutro, falha.** -/
-theorem falha_no_vazio : ¬ ConstructiveYM4D modeloVazio := fun h => by
+theorem falha_no_vazio : ¬ ConstructiveYM4DQ modeloVazio := fun h => by
   obtain ⟨_, hOS, _⟩ := (constructiveYM4D_iff_classical modeloVazio).mp h () trivial
   exact hOS
 
-/-- **Veredito**: o valor de `ConstructiveYM4D` depende só do modelo; sem fixar o modelo ela não é
+/-- **Veredito**: o valor de `ConstructiveYM4DQ` depende só do modelo; sem fixar o modelo ela não é
 um enunciado sobre Yang–Mills. -/
 theorem parametrica :
-    (∃ M : YMModel.{0, 0, 0}, ConstructiveYM4D M) ∧ (∃ M : YMModel.{0, 0, 0}, ¬ ConstructiveYM4D M) :=
+    (∃ M : YMModel.{0, 0, 0}, ConstructiveYM4DQ M) ∧ (∃ M : YMModel.{0, 0, 0}, ¬ ConstructiveYM4DQ M) :=
   ⟨⟨_, vale_no_vacuo.1⟩, ⟨_, falha_no_vazio⟩⟩
 
 section Wick

@@ -13,9 +13,9 @@ são os seis problemas do Clay ainda abertos em 2000, cada um no seu enunciado o
 | linha | enunciado |
 |---|---|
 | RH | `RiemannHypothesis` |
-| Beal | `BealConjecture` |
+| Beal | `BealConjectureQ` |
 | Navier–Stokes | enunciado (A) do Clay (`EnunciadosOficiais.NS`) |
-| P vs NP | `classeP ≠ classeNP` sobre máquinas de Turing |
+| P vs NP | `classePQ ≠ classeNPQ` sobre máquinas de Turing |
 | BSD | enunciado de Wiles para o Clay: a ordem de anulação de `L(E,s)` em `s = 1` é o posto (`ClayBSD`), sem a fórmula refinada |
 | Hodge | `HodgeOficial C`, relativo às três construções `C` ausentes da Mathlib |
 | Yang–Mills | núcleo `YMNucleo` (Wightman, não gaussiana, lacuna `Δ > 0`) |
@@ -56,16 +56,16 @@ structure TeoremasConhecidos (C : ATK.HodgeOficial.ConstrucoesHodge) : Prop wher
 
 /-- **Composição do alvo reduzido**: RH, as seis obrigações e os três teoremas conhecidos dão
 `FINAL_ROOT_CLAY_BEAL C`. B3, Cook–Levin e Mordell–Weil entram como termos já provados. -/
-theorem fecha {C : ATK.HodgeOficial.ConstrucoesHodge} (rh : ATK.Termos.RH.produtor)
+theorem fecha {C : ATK.HodgeOficial.ConstrucoesHodge} (rh : ATK.Termos.RH.produtorQ)
     (o : ObrigacoesNovas C) (k : TeoremasConhecidos C) : FINAL_ROOT_CLAY_BEAL C := by
-  have hBSD : ATK.Conditional.BSD.BSDRank ATK.BSDRefinada.modeloCompleto :=
+  have hBSD : ATK.Conditional.BSD.BSDRankQ ATK.BSDRefinada.modeloCompleto :=
     ATK.Conditional.BSD.bsd_rank_conditional k.grossZagierKolyvagin o.r05
-  have hPosto : ATK.Conditional.BSD.BSDRank ATK.BSDRefinada.modeloCompleto ↔
+  have hPosto : ATK.Conditional.BSD.BSDRankQ ATK.BSDRefinada.modeloCompleto ↔
       ATK.LigacaoBSD.ClayBSD :=
     ATK.LigacaoBSD.posto_iff k.modularidade ATK.MordellWeilGeral.mordellWeil _
   have hNS : ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS :=
     ATK.Termos.NS.fecha (M := ATK.LigacaoNS.modeloNS) ATK.NSCriterio.criterio o.r02
-  have hPNP : ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP :=
+  have hPNP : ATK.Conditional.PvsNP.PneNPQ ATK.ModeloPNP.modeloPNP :=
     ATK.Termos.PNP.fecha (M := ATK.ModeloPNP.modeloPNP) (s := ATK.ModeloPNP.SAT)
       ATK.ObligationsClosed.B4 o.r03
   unfold FINAL_ROOT_CLAY_BEAL

@@ -58,7 +58,7 @@ theorem nsDado_zero (ν : ℝ) : NSDado ν 0 := by
 
 open ATK.LigacaoPNP in
 /-- `P ≠ NP` é existencial: algum `L ∈ NP` fora de `P`. -/
-theorem pne_np_iff : PneNP ↔ ∃ L ∈ classeNP, L ∉ classeP := by
+theorem pne_np_iff : PneNPQ ↔ ∃ L ∈ classeNPQ, L ∉ classePQ := by
   constructor
   · intro h
     by_contra hn

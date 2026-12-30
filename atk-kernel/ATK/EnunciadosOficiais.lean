@@ -10,7 +10,7 @@ import ATK.HodgeOficial
 | RH | `RiemannHypothesis` (zeta da Mathlib) | **REAL** |
 | Beal | `aˣ + bʸ = cᶻ`, `x, y, z > 2` ⇒ primo comum | **REAL** |
 | Navier–Stokes | Clay (A): `ν > 0`, `u₀ ∈ 𝓢(ℝ³, ℝ³)`, `div u₀ = 0` ⇒ solução suave global, energia limitada | **REAL** |
-| P vs NP | `classeP ≠ classeNP` sobre `Turing.FinTM2` em tempo polinomial | **REAL** |
+| P vs NP | `classePQ ≠ classeNPQ` sobre `Turing.FinTM2` em tempo polinomial | **REAL** |
 | BSD | posto (Clay) e fórmula refinada, toda curva elíptica sobre `ℚ`, `WeierstrassCurve.LFunction` | **REAL** |
 | Hodge | variedade projetiva lisa sobre `ℂ` (esquema, `Proj`, `SmoothOfRelativeDimension`), ciclos algébricos e homologia singular da Mathlib | **REAL relativo a 3 construções ausentes**: analitificação, decomposição de Hodge, classe de ciclo |
 | Yang–Mills | `𝔤` compacta simples, teoria de Wightman em `ℝ⁴`, não gaussiana, lacuna `Δ > 0` | **núcleo REAL**; a "correspondência a Yang–Mills" não tem definição formal no texto do Clay e é um parâmetro |
@@ -27,13 +27,13 @@ open ATK.Termos
 def RH : Prop := RiemannHypothesis
 
 /-- Beal. -/
-def Beal : Prop := ATK.Conditional.Beal.BealConjecture
+def Beal : Prop := ATK.Conditional.Beal.BealConjectureQ
 
 /-- Navier–Stokes, enunciado (A) do Clay. -/
 def NS : Prop := ATK.ClosedMathReal.NSReal
 
 /-- P vs NP. -/
-def PNP : Prop := ATK.LigacaoPNP.PneNP
+def PNP : Prop := ATK.LigacaoPNP.PneNPQ
 
 /-- Birch–Swinnerton-Dyer: posto e fórmula refinada. -/
 def BSD : Prop := ATK.BSDRefinada.ClayBSDCompleto
@@ -59,12 +59,12 @@ theorem ns_iff_clay : NS ↔ ATK.Conditional.NavierStokes.ClayStatementA ATK.Lig
   ATK.LigacaoNS.clayA_iff.symm
 
 /-- P vs NP é o enunciado do modelo genuíno. -/
-theorem pnp_iff_modelo : PNP ↔ ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP :=
+theorem pnp_iff_modelo : PNP ↔ ATK.Conditional.PvsNP.PneNPQ ATK.ModeloPNP.modeloPNP :=
   ATK.ModeloPNP.fiel.symm
 
-/-- Hodge é `HodgeConjecture` no modelo das construções. -/
+/-- Hodge é `HodgeConjectureQ` no modelo das construções. -/
 theorem hodge_iff_modelo (C : ATK.HodgeOficial.ConstrucoesHodge) :
-    Hodge C ↔ ATK.Conditional.Hodge.HodgeConjecture (ATK.HodgeOficial.modelo C) :=
+    Hodge C ↔ ATK.Conditional.Hodge.HodgeConjectureQ (ATK.HodgeOficial.modelo C) :=
   ATK.HodgeOficial.hodgeOficial_iff_modelo C
 
 /-- YM implica o núcleo formal, qualquer que seja o critério de correspondência. -/
@@ -80,12 +80,12 @@ theorem rh_refutacao : ¬ RH ↔ ∃ s : ℂ, riemannZeta s = 0 ∧ (¬ ∃ n : 
 
 /-! ## Fechamento condicional dos sete -/
 
-/-- **Os sete enunciados** a partir das lacunas reais (`ClosedMathReal.Lacunas`) e das lacunas de
+/-- **Os sete enunciados** a partir das lacunas reais (`ClosedMathReal.LacunasQ`) e das lacunas de
 Hodge no modelo das construções `C`. YM entra como hipótese porque a sua correspondência não tem
 critério formal no texto oficial. -/
 theorem sete_condicional {C : ATK.HodgeOficial.ConstrucoesHodge} {Corr : Correspondencia}
     {Hm : ATK.Conditional.Hodge.HodgeModel.{0, 0}} {Ym : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
-    (L : ATK.ClosedMathReal.Lacunas Hm Ym)
+    (L : ATK.ClosedMathReal.LacunasQ Hm Ym)
     (hB5 : Hodge.ponteB5 (ATK.HodgeOficial.modelo C)) (hO5 : Hodge.produtorO5 (ATK.HodgeOficial.modelo C))
     (hYM : YM Corr) : Sete C Corr := by
   obtain ⟨⟨h1, h2, h3, h4, h5⟩, -, -⟩ := ATK.ClosedMathReal.closedMath_real L
@@ -94,7 +94,7 @@ theorem sete_condicional {C : ATK.HodgeOficial.ConstrucoesHodge} {Corr : Corresp
 /-- Se qualquer um dos sete for refutado, as hipóteses do fechamento não podem valer todas. -/
 theorem sete_refutado {C : ATK.HodgeOficial.ConstrucoesHodge} {Corr : Correspondencia}
     (h : ¬ Sete C Corr) {Hm : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
-    {Ym : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (L : ATK.ClosedMathReal.Lacunas Hm Ym)
+    {Ym : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (L : ATK.ClosedMathReal.LacunasQ Hm Ym)
     (hB5 : Hodge.ponteB5 (ATK.HodgeOficial.modelo C))
     (hO5 : Hodge.produtorO5 (ATK.HodgeOficial.modelo C)) : ¬ YM Corr :=
   fun hYM => h (sete_condicional L hB5 hO5 hYM)

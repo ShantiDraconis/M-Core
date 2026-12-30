@@ -18,7 +18,7 @@ Logo o critério de explosão da enstrofia (Leray 1934 + teoria local clássica)
 genuíno `ATK.LigacaoNS.modeloNS`, sem hipóteses: `b3_modeloNS`.
 
 Consequência: no modelo genuíno, o enunciado (A) de Clay reduz-se exatamente à obrigação O3
-(cota a priori da enstrofia, `EnstrophyAPrioriBound`), que continua **ABERTA**.
+(cota a priori da enstrofia, `EnstrophyAPrioriBoundQ`), que continua **ABERTA**.
 
 **CLOSED_MATH continua false.**
 -/
@@ -28,14 +28,14 @@ namespace ATK.NSR.NSB3
 open ATK.LigacaoNS
 
 /-- **A ponte B3 (critério de explosão da enstrofia) no modelo genuíno**, sem hipóteses. -/
-theorem b3_modeloNS : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion modeloNS :=
+theorem b3_modeloNS : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterionQ modeloNS :=
   ATK.NSR.NSClasse.b3_de_classeD (fun d => ATK.NSR.NSClasse.ClasseF d.1)
     (fun d => ATK.NSR.NSClasse.local_ClasseF d.1) ATK.NSR.NSClasse.existenciaLocalF
     ATK.NSR.NSUnicidade.unicidadeF ATK.NSR.NSContinuacao.continuacaoF ATK.NSR.NSClasse.desigualdadeEnergiaF
 
 /-- **Clay (A) no modelo genuíno a partir só de O3** (a cota a priori da enstrofia, aberta). -/
 theorem clay_ns_de_O3
-    (hO3 : ATK.Conditional.NavierStokes.EnstrophyAPrioriBound modeloNS) :
+    (hO3 : ATK.Conditional.NavierStokes.EnstrophyAPrioriBoundQ modeloNS) :
     ∀ ν : ℝ, 0 < ν → ∀ u₀ : SchwartzMap E3 E3, (∀ x, div u₀ x = 0) →
       ∃ U P, SolucaoGlobal ν u₀ U P :=
   clay_ns_condicional b3_modeloNS hO3
@@ -49,7 +49,7 @@ theorem explosao_enstrofia (h : ATK.AtaqueNS.Explosao) :
 
 /-- **A saída de regularidade** é exatamente a cota a priori O3. -/
 theorem regularidade_de_cota
-    (hA : ATK.Conditional.NavierStokes.EnstrophyAPrioriBound modeloNS) :
+    (hA : ATK.Conditional.NavierStokes.EnstrophyAPrioriBoundQ modeloNS) :
     ¬ ATK.AtaqueNS.Explosao :=
   ATK.AtaqueNS.regularidade_de_cota b3_modeloNS hA
 

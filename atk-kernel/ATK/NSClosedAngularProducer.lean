@@ -214,7 +214,7 @@ theorem no_angular_picard_iff_above_cap : HighDataNoAngularPicard ↔ HighDataAb
         safeTime (4*π^2*ν) (Q 0 (v0S S)) := hT.trans (hcomp.trans_le (by linarith))
     exact h ν hν S hdiv hz hs hT' (fun hi => ha (integrated_old_implies_angular ν hν S hi)) hcap
 
-theorem O3_iff_no_angular_picard : EnstrophyAPrioriBound modeloNS ↔ HighDataNoAngularPicard :=
+theorem O3_iff_no_angular_picard : EnstrophyAPrioriBoundQ modeloNS ↔ HighDataNoAngularPicard :=
   O3_iff_above_angular_cap.trans no_angular_picard_iff_above_cap.symm
 
 end ATK.NSSpectralEnergyWindow

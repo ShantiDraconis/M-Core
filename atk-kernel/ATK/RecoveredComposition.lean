@@ -10,7 +10,7 @@ open ATK.Termos ATK.ClosedMathReal
 theorem closedMath_recovered
     {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
-    (rh : RH.produtor)
+    (rh : RH.produtorQ)
     (beal : Beal.produtor)
     (nsB3 : NS.ponteB3 ATK.LigacaoNS.modeloNS)
     (nsO3 : NS.produtorO3 ATK.LigacaoNS.modeloNS)

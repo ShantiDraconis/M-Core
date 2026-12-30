@@ -7,7 +7,7 @@ import ATK.F1YM
 `ATK.Termos.Ligacoes.L5 = YMModel.{0, 0, 0}` é uma interface: os seus predicados (`OSAxioms`,
 `ClusterRate`, `IsQuantumYM`, `GapAtLeast`) são campos livres. No modelo do vácuo
 (`ATK.F1YM.modeloVacuo`) todos são `True`, e as duas obrigações de Yang–Mills
-(`OSReconstruction`, `ConstructiveYM4D`) e o enunciado `ClayYM` valem trivialmente
+(`OSReconstruction`, `ConstructiveYM4DQ`) e o enunciado `ClayYMQ` valem trivialmente
 (`ATK.F1YM.vale_no_vacuo`). Sem um critério, os livros W09 e W10 não têm enunciado fixo.
 
 Critério, no formato de `L1_fiel` (NS) e `FielL2` (P vs NP): o enunciado do modelo é exatamente o
@@ -25,13 +25,13 @@ namespace ATK.YMFidelidade
 
 open ATK.Conditional.YangMills
 
-/-- **Fidelidade de L5**: o enunciado `ClayYM Y` do modelo é o núcleo oficial do Clay. -/
+/-- **Fidelidade de L5**: o enunciado `ClayYMQ Y` do modelo é o núcleo oficial do Clay. -/
 abbrev FielL5 (Y : YMModel.{0, 0, 0}) : Prop :=
-  ClayYM Y ↔ ATK.YMOficial.YMNucleo
+  ClayYMQ Y ↔ ATK.YMOficial.YMNucleo
 
 /-- Num modelo fiel, a ponte OS e a construção 4D dão o enunciado oficial de Yang–Mills. -/
 theorem nucleo_de_fiel {Y : YMModel.{0, 0, 0}} (hF : FielL5 Y)
-    (hB : OSReconstruction Y) (hO : ConstructiveYM4D Y) : ATK.YMOficial.YMNucleo :=
+    (hB : OSReconstruction Y) (hO : ConstructiveYM4DQ Y) : ATK.YMOficial.YMNucleo :=
   Iff.mp hF (ym_conditional hB hO)
 
 /-- O modelo do vácuo é fiel exatamente quando o enunciado oficial já está provado. -/

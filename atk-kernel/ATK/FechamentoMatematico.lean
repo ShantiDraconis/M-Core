@@ -5,11 +5,11 @@ namespace ATK.FechamentoMatematico
 open ATK.Termos ATK.ClosedMathReal
 
 /-- Hipótese de Riemann (aberta). Entrada explícita, não demonstração da obrigação. -/
-def derive_rh  (h : RiemannHypothesis) : RH.produtor :=
+def derive_rh  (h : RiemannHypothesis) : RH.produtorQ :=
   RH.exato.mpr h
 
 /-- Conjectura de Beal (aberta). Entrada explícita, não demonstração da obrigação. -/
-def derive_beal  (h : ATK.Conditional.Beal.BealConjecture) : Beal.produtor :=
+def derive_beal  (h : ATK.Conditional.Beal.BealConjectureQ) : Beal.produtor :=
   Beal.exato.mpr h
 
 /-- Cota global de enstrofia (aberta). Entrada explícita, não demonstração da obrigação. -/
@@ -17,7 +17,7 @@ def derive_nsO3  (h : NS.produtorO3 ATK.LigacaoNS.modeloNS) : NS.produtorO3 ATK.
   h
 
 /-- P versus NP (aberto). Entrada explícita, não demonstração da obrigação. -/
-def derive_pnp  (h : ATK.LigacaoPNP.PneNP) : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT :=
+def derive_pnp  (h : ATK.LigacaoPNP.PneNPQ) : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT :=
   (PNP.exato ATK.CookLevinNP.cookLevin).mpr (ATK.ModeloPNP.fiel.mpr h)
 
 /-- Gross–Zagier–Kolyvagin, com fidelidade formal. Entrada explícita, não demonstração da obrigação. -/
@@ -58,9 +58,9 @@ def derive_modularidade
 
 def lacunas_de_dividas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}} {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
     (d_rh : RiemannHypothesis)
-    (d_beal : ATK.Conditional.Beal.BealConjecture)
+    (d_beal : ATK.Conditional.Beal.BealConjectureQ)
     (d_nsO3 : NS.produtorO3 ATK.LigacaoNS.modeloNS)
-    (d_pnp : ATK.LigacaoPNP.PneNP)
+    (d_pnp : ATK.LigacaoPNP.PneNPQ)
     (d_bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto)
     (d_bsdO6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto)
     (d_bsdO7 : ∀ E : WeierstrassCurve ℚ, E.IsElliptic → ATK.BSDRefinada.FormulaRefinada E)
@@ -68,7 +68,7 @@ def lacunas_de_dividas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}} {Y : ATK.Co
     (d_hodgeO5 : Hodge.produtorO5 H)
     (d_ymB7 : YM.ponteB7 Y)
     (d_ymO8 : YM.produtorO8 Y) :
-    Lacunas H Y :=
+    LacunasQ H Y :=
   { rh := derive_rh d_rh
     beal := derive_beal d_beal
     nsO3 := derive_nsO3 d_nsO3
@@ -84,9 +84,9 @@ def lacunas_de_dividas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}} {Y : ATK.Co
 
 def closedMath_real_condicional {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}} {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
     (d_rh : RiemannHypothesis)
-    (d_beal : ATK.Conditional.Beal.BealConjecture)
+    (d_beal : ATK.Conditional.Beal.BealConjectureQ)
     (d_nsO3 : NS.produtorO3 ATK.LigacaoNS.modeloNS)
-    (d_pnp : ATK.LigacaoPNP.PneNP)
+    (d_pnp : ATK.LigacaoPNP.PneNPQ)
     (d_bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto)
     (d_bsdO6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto)
     (d_bsdO7 : ∀ E : WeierstrassCurve ℚ, E.IsElliptic → ATK.BSDRefinada.FormulaRefinada E)

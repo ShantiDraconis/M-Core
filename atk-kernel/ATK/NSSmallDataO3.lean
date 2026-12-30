@@ -230,7 +230,7 @@ def O3BeyondSmallPicard : Prop :=
       ∃ B, ∀ t ∈ Ico 0 T, modeloNS.enstrophy (ν,(S : E3 → E3)) t ≤ B
 
 theorem O3_iff_beyond_small_picard :
-    EnstrophyAPrioriBound modeloNS ↔ O3BeyondSmallPicard := by
+    EnstrophyAPrioriBoundQ modeloNS ↔ O3BeyondSmallPicard := by
   constructor
   · intro h ν hν S hdiv hz hs T ht hT
     exact (EnstrophyAPrioriBound_iff_real modeloNS).mp h _ ⟨hν,⟨S,rfl⟩,hdiv⟩ T ((T₀_pos (dadoNS ν hν S).hc _).trans ht) hT

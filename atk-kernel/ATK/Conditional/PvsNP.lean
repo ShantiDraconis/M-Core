@@ -45,13 +45,13 @@ def SATNotInP (M : ComplexityModel.{u}) (SAT : M.Lang) : Prop :=
   SAT ∉ M.P
 
 /-- Enunciado-alvo. -/
-def PneNP (M : ComplexityModel.{u}) : Prop :=
+def PneNPQ (M : ComplexityModel.{u}) : Prop :=
   M.P ≠ M.NP
 
 /-- **Condicional P ≠ NP.** -/
 theorem pvsnp_conditional {M : ComplexityModel.{u}} {SAT : M.Lang}
-    (hBridge : CookLevin M SAT) (hOpen : SATNotInP M SAT) : PneNP M := by
-  unfold PneNP
+    (hBridge : CookLevin M SAT) (hOpen : SATNotInP M SAT) : PneNPQ M := by
+  unfold PneNPQ
   unfold SATNotInP at hOpen
   intro h
   apply hOpen
@@ -60,7 +60,7 @@ theorem pvsnp_conditional {M : ComplexityModel.{u}} {SAT : M.Lang}
 
 /-- Dada a ponte, a hipótese aberta é equivalente ao enunciado. -/
 theorem pneNP_iff_sat_not_in_P {M : ComplexityModel.{u}} {SAT : M.Lang}
-    (hBridge : CookLevin M SAT) : PneNP M ↔ SATNotInP M SAT := by
+    (hBridge : CookLevin M SAT) : PneNPQ M ↔ SATNotInP M SAT := by
   constructor
   · intro hne hSAT
     apply hne

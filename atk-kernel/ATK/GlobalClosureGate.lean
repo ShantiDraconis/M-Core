@@ -13,7 +13,7 @@ open ATK.StatusFinal ATK.Termos
 
 /-- Exact witnesses for all eight registered terminal propositions. -/
 structure TerminalWitnesses (C : ATK.HodgeOficial.ConstrucoesHodge) : Prop where
-  o1 : RH.produtor
+  o1 : RH.produtorQ
   o2 : Beal.produtor
   o3 : NS.produtorO3 ATK.LigacaoNS.modeloNS
   o4 : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT
@@ -25,7 +25,7 @@ structure TerminalWitnesses (C : ATK.HodgeOficial.ConstrucoesHodge) : Prop where
 /-- Build the proof-carrying registry, not a manually toggled boolean. -/
 def certifiedObligations (C : ATK.HodgeOficial.ConstrucoesHodge)
     (h : TerminalWitnesses C) : List Item :=
-  [ itemT "O1 Riemann" RH.produtor h.o1,
+  [ itemT "O1 Riemann" RH.produtorQ h.o1,
     itemT "O2 Beal" Beal.produtor h.o2,
     itemT "O3 Navier–Stokes" (NS.produtorO3 ATK.LigacaoNS.modeloNS) h.o3,
     itemT "O4 P ≠ NP" (PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT) h.o4,

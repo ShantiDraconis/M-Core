@@ -22,7 +22,7 @@ As hipóteses abaixo são as formas **mais fracas** desses teoremas (só inteiro
 Com elas o kernel prova:
 * `sem_solucao_dm_sq`: `n ≥ 4`, `n ∣ x`, `n ∣ y`, `2 ∣ z` ⇒ sem solução coprima;
 * `sem_solucao_dm_cube`: `n ≥ 3`, `n ∣ x`, `n ∣ y`, `3 ∣ z` ⇒ sem solução coprima;
-* `beal_iff_residual_dm`: `DarmonMerel → (BealConjecture ↔ ExclusaoResidualDM)`, em que o residual
+* `beal_iff_residual_dm`: `DarmonMerel → (BealConjectureQ ↔ ExclusaoResidualDM)`, em que o residual
   exclui também `mdc(x, y) ≥ 4 ∧ 2 ∣ z` e `mdc(x, y) ≥ 3 ∧ 3 ∣ z`.
 
 Cobertura do domínio residual (expoentes 3..200, `mdc ≤ 2`): de 4,82% (incondicional) para
@@ -95,8 +95,8 @@ theorem descida_iff_dm (hDM : DarmonMerel) : ExclusaoResidualDescida ↔ Exclusa
         ha hb hab
     exact h a b c x y z ha hb hc hx hy hz h3 h4 h1 h2 h5 hsq hcu hab
 
-/-- **Redução condicional de O2**: `DarmonMerel → (BealConjecture ↔ ExclusaoResidualDM)`. -/
-theorem beal_iff_residual_dm (hDM : DarmonMerel) : BealConjecture ↔ ExclusaoResidualDM :=
+/-- **Redução condicional de O2**: `DarmonMerel → (BealConjectureQ ↔ ExclusaoResidualDM)`. -/
+theorem beal_iff_residual_dm (hDM : DarmonMerel) : BealConjectureQ ↔ ExclusaoResidualDM :=
   beal_iff_residual_descida.trans (descida_iff_dm hDM)
 
 /-- Instâncias sob a ponte: `(4,4,3)`, `(5,5,4)`, `(7,14,6)` sem solução coprima. -/

@@ -60,7 +60,7 @@ theorem regular_iff_even_known : ExclusaoResidualRegular ↔ ExclusaoResidualEve
       exact sem_solucao_even_known hd hx' hy' hz' ha hb hab
     · exact h a b c x y z ha hb hc hx hy hz h3 h4 h5 h7 h11 h13 h17 h19 h442 h424 h244 h662 hv hab
 
-theorem beal_iff_residual_even_known : BealConjecture ↔ ExclusaoResidualEvenKnown :=
+theorem beal_iff_residual_even_known : BealConjectureQ ↔ ExclusaoResidualEvenKnown :=
   beal_iff_residual_regular.trans regular_iff_even_known
 
 theorem new_example : BealFor 10 10 4 :=

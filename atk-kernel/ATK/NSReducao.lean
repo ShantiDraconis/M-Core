@@ -3,7 +3,7 @@ import ATK.LigacaoNS
 /-!
 # ATK — A ponte B3 reduzida a quatro teoremas clássicos da teoria local
 
-A ponte B3 (`ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion`) no modelo genuíno
+A ponte B3 (`ATK.Conditional.NavierStokes.EnstrophyBlowupCriterionQ`) no modelo genuíno
 `ATK.LigacaoNS.modeloNS` diz: se o dado admissível `(ν, u₀)` não tem solução suave global de
 energia limitada, então existe `T > 0` até onde há solução suave e a enstrofia `∫ |∇u|²` é
 ilimitada em `[0, T)`.
@@ -336,7 +336,7 @@ solução suave). -/
 theorem b3_de_classe (R : ℝ → (E3 × ℝ → E3) → Prop) (hR : Local R)
     (hEx : ExistenciaLocalR R) (hUn : UnicidadeR R) (hCo : ContinuacaoR R)
     (hEn : DesigualdadeEnergiaR R) :
-    ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion modeloNS := by
+    ATK.Conditional.NavierStokes.EnstrophyBlowupCriterionQ modeloNS := by
   apply (ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion_iff_classical modeloNS).mpr
   rintro ⟨ν, u₀⟩ hd hng
   have hd' : Admissivel (ν, u₀) := hd
@@ -429,7 +429,7 @@ theorem b3_de_classe (R : ℝ → (E3 × ℝ → E3) → Prop) (hR : Local R)
 /-- **A ponte B3 a partir dos quatro enunciados clássicos** (classe de todas as soluções). -/
 theorem b3_de_classicos (hEx : ExistenciaLocal) (hUn : Unicidade) (hCo : Continuacao)
     (hEn : DesigualdadeEnergia) :
-    ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion modeloNS := by
+    ATK.Conditional.NavierStokes.EnstrophyBlowupCriterionQ modeloNS := by
   refine b3_de_classe (fun _ _ => True) (fun _ _ _ _ h => h) (fun d hd => ?_)
     (fun d hd T₁ T₂ U₁ U₂ P₁ P₂ h₁ h₂ => hUn d hd T₁ T₂ U₁ U₂ P₁ P₂ h₁.1 h₂)
     (fun d hd T U P hT h hB => ?_) (fun d hd T U P h => hEn d hd T U P h.1)

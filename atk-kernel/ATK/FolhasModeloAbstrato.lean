@@ -32,10 +32,10 @@ theorem knownCases_trivial : KnownCases ATK.ModelFidelity.trivialHodge :=
 theorem not_knownCases : ¬ KnownCases (hodgeSemCiclos 0) :=
   fun h => h () True.intro 0 () (Or.inl (Nat.zero_le 1)) True.intro
 
-theorem middle_trivial : MiddleCodimension ATK.ModelFidelity.trivialHodge :=
+theorem middle_trivial : MiddleCodimensionQ ATK.ModelFidelity.trivialHodge :=
   (middleClassical_iff _).mpr fun _ _ _ _ _ _ _ => True.intro
 
-theorem not_middle : ¬ MiddleCodimension (hodgeSemCiclos 4) :=
+theorem not_middle : ¬ MiddleCodimensionQ (hodgeSemCiclos 4) :=
   fun h => (middleClassical_iff _).mp h () True.intro 2 () le_rfl le_rfl True.intro
 
 /-- Modelo de Yang–Mills em que os axiomas OS valem e a reconstrução não dá teoria de Yang–Mills. -/
@@ -68,10 +68,10 @@ theorem os_trivial : OSReconstruction ATK.ModelFidelity.trivialYM :=
 theorem not_os : ¬ OSReconstruction ymSemReconstrucao :=
   fun h => (h () () True.intro).1
 
-theorem constructive_trivial : ConstructiveYM4D ATK.ModelFidelity.trivialYM :=
+theorem constructive_trivial : ConstructiveYM4DQ ATK.ModelFidelity.trivialYM :=
   (constructiveYM4D_iff_classical _).mpr fun _ _ => ⟨(), True.intro, 1, one_pos, True.intro⟩
 
-theorem not_constructive : ¬ ConstructiveYM4D ymSemMedida := by
+theorem not_constructive : ¬ ConstructiveYM4DQ ymSemMedida := by
   intro h
   obtain ⟨_, hμ, _⟩ := (constructiveYM4D_iff_classical _).mp h () True.intro
   exact hμ
@@ -83,8 +83,8 @@ theorem hodgeB5_independente :
   ⟨⟨_, knownCases_trivial⟩, fun h => not_knownCases (h _)⟩
 
 theorem hodgeO5_independente :
-    (∃ H : HodgeModel.{0, 0}, MiddleCodimension H) ∧
-      ¬ ∀ H : HodgeModel.{0, 0}, MiddleCodimension H :=
+    (∃ H : HodgeModel.{0, 0}, MiddleCodimensionQ H) ∧
+      ¬ ∀ H : HodgeModel.{0, 0}, MiddleCodimensionQ H :=
   ⟨⟨_, middle_trivial⟩, fun h => not_middle (h _)⟩
 
 theorem ymB7_independente :
@@ -92,7 +92,7 @@ theorem ymB7_independente :
   ⟨⟨_, os_trivial⟩, fun h => not_os (h _)⟩
 
 theorem ymO8_independente :
-    (∃ Y : YMModel.{0, 0, 0}, ConstructiveYM4D Y) ∧ ¬ ∀ Y : YMModel.{0, 0, 0}, ConstructiveYM4D Y :=
+    (∃ Y : YMModel.{0, 0, 0}, ConstructiveYM4DQ Y) ∧ ¬ ∀ Y : YMModel.{0, 0, 0}, ConstructiveYM4DQ Y :=
   ⟨⟨_, constructive_trivial⟩, fun h => not_constructive (h _)⟩
 
 end ATK.FolhasModeloAbstrato

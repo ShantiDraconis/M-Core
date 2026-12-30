@@ -551,7 +551,7 @@ theorem sat_iff_verif (x : Palavra) :
     exact ⟨φ, rfl, _, hφ⟩
 
 /-- **SAT ∈ NP, dado o verificador em tempo polinomial.** A máquina está em `ATK.SatNPMaquina`. -/
-theorem sat_em_NP_de (M : TM2ComputableInPolyTime cod encodeBool verif) : SAT ∈ classeNP :=
+theorem sat_em_NP_de (M : TM2ComputableInPolyTime cod encodeBool verif) : SAT ∈ classeNPQ :=
   (ATK.LigacaoPNP.emNPClassical_iff SAT).mp ⟨{y | verif y = true}, ⟨verif, fun _ => Iff.rfl, ⟨M⟩⟩, Polynomial.X, fun w => by
     simpa using sat_iff_verif w⟩
 

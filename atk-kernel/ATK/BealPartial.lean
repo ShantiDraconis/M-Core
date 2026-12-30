@@ -5,7 +5,7 @@ import Mathlib.NumberTheory.FLT.Four
 /-!
 # ATK — Casos de Beal provados incondicionalmente (fragmento da obrigação O2)
 
-`BealConjecture` (em `ATK.Conditional.Beal`): para `a, b, c > 0` e `x, y, z > 2`,
+`BealConjectureQ` (em `ATK.Conditional.Beal`): para `a, b, c > 0` e `x, y, z > 2`,
 `aˣ + bʸ = cᶻ ⇒` existe primo dividindo `a`, `b` e `c`.
 
 Com os teoremas de Fermat para expoentes 3 e 4 **já formalizados na Mathlib**
@@ -36,8 +36,8 @@ def BealIgual (n : ℕ) : Prop :=
   ∀ a b c : ℕ, 0 < a → 0 < b → 0 < c → 2 < n →
     a ^ n + b ^ n = c ^ n → ∃ p : ℕ, p.Prime ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c
 
-/-- `BealConjecture` implica cada caso de expoentes iguais (o fragmento é de fato parte de O2). -/
-theorem bealIgual_de_beal (h : BealConjecture) (n : ℕ) : BealIgual n :=
+/-- `BealConjectureQ` implica cada caso de expoentes iguais (o fragmento é de fato parte de O2). -/
+theorem bealIgual_de_beal (h : BealConjectureQ) (n : ℕ) : BealIgual n :=
   fun a b c ha hb hc hn heq => (beal_iff_classical.mp h) a b c n n n ha hb hc hn hn hn heq
 
 /-- **Beal com expoentes iguais segue de FLT(n)**: não há solução, a hipótese é vazia. -/
@@ -72,9 +72,9 @@ def BealFor (x y z : ℕ) : Prop :=
   ∀ a b c : ℕ, 0 < a → 0 < b → 0 < c →
     a ^ x + b ^ y = c ^ z → ∃ p : ℕ, p.Prime ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c
 
-/-- `BealConjecture` ⟺ `BealFor x y z` para todo triplo com `x, y, z > 2`. -/
+/-- `BealConjectureQ` ⟺ `BealFor x y z` para todo triplo com `x, y, z > 2`. -/
 theorem beal_iff_forall_bealFor :
-    BealConjecture ↔ ∀ x y z : ℕ, 2 < x → 2 < y → 2 < z → BealFor x y z := by
+    BealConjectureQ ↔ ∀ x y z : ℕ, 2 < x → 2 < y → 2 < z → BealFor x y z := by
   rw [beal_iff_classical]
   constructor
   · intro h x y z hx hy hz a b c ha hb hc heq

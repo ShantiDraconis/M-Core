@@ -22,7 +22,7 @@ def IsPrime (p : Nat) : Prop :=
   1 < p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p
 def CommonPrime (a b c : Nat) : Prop :=
   ∃ p : Nat, IsPrime p ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c
-def BealConjecture : Prop := ∀ d : BealData, CommonPrime d.a d.b d.c
+def BealConjectureQ : Prop := ∀ d : BealData, CommonPrime d.a d.b d.c
 
 theorem isPrime_iff_natPrime (p : Nat) : IsPrime p ↔ p.Prime :=
   Nat.prime_def.symm
@@ -83,7 +83,7 @@ theorem no_commonPrime_iff_pairwise (d : BealData) :
     exact ((isPrime_iff_natPrime p).mp hp).not_dvd_one hg
 
 theorem exact_Beal_iff_noCoprimeSolutions :
-    BealConjecture ↔ noCoprimeSolutions := by
+    BealConjectureQ ↔ noCoprimeSolutions := by
   constructor
   · intro h a b c x y z ha hb hc hx hy hz hab hac hbc heq
     let d : BealData := ⟨a,b,c,x,y,z,ha,hb,hc,hx,hy,hz,heq⟩
@@ -94,7 +94,7 @@ theorem exact_Beal_iff_noCoprimeSolutions :
     exact h d.a d.b d.c d.x d.y d.z d.a_pos d.b_pos d.c_pos
       d.x_gt_two d.y_gt_two d.z_gt_two hab hac hbc d.equation
 
-theorem exact_Beal_iff_reduced : BealConjecture ↔ noReducedSolutions :=
+theorem exact_Beal_iff_reduced : BealConjectureQ ↔ noReducedSolutions :=
   exact_Beal_iff_noCoprimeSolutions.trans noCoprimeSolutions_iff_reduced
 
 #print axioms isPrime_iff_natPrime

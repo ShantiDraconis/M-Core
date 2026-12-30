@@ -20,7 +20,7 @@ Provado aqui:
 
 * `sem_solucao_mdc`: FLT(d) e `d ∣ mdc(x, y, z)` ⟹ nenhuma solução;
 * `beal_de_mdc_ge_tres`: com FLT, Beal vale para todo triplo com `mdc ≥ 3`;
-* `beal_iff_residual`: com FLT, **`BealConjecture ⟺ ResidualMdcAteDois`**;
+* `beal_iff_residual`: com FLT, **`BealConjectureQ ⟺ ResidualMdcAteDois`**;
 * `residual_de_beal`: o resíduo não é mais forte que Beal (sanidade).
 -/
 
@@ -36,7 +36,7 @@ def ResidualMdcAteDois : Prop :=
   ∀ x y z : ℕ, 2 < x → 2 < y → 2 < z → Nat.gcd x (Nat.gcd y z) ≤ 2 → BealFor x y z
 
 theorem beal_iff_forall_bealFor :
-    ATK.Conditional.Beal.BealConjecture ↔ ∀ x y z : ℕ, 2 < x → 2 < y → 2 < z → BealFor x y z := by
+    ATK.Conditional.Beal.BealConjectureQ ↔ ∀ x y z : ℕ, 2 < x → 2 < y → 2 < z → BealFor x y z := by
   rw [ATK.Conditional.Beal.beal_iff_classical]
   exact ⟨fun h x y z hx hy hz a b c ha hb hc heq => h a b c x y z ha hb hc hx hy hz heq,
     fun h a b c x y z ha hb hc hx hy hz heq => h x y z hx hy hz a b c ha hb hc heq⟩
@@ -69,7 +69,7 @@ theorem beal_de_mdc_ge_tres (hF : FermatLastTheorem) {x y z : ℕ}
 
 /-- **Com FLT, Beal ⟺ o resíduo `mdc(x, y, z) ≤ 2`.** -/
 theorem beal_iff_residual (hF : FermatLastTheorem) :
-    ATK.Conditional.Beal.BealConjecture ↔ ResidualMdcAteDois := by
+    ATK.Conditional.Beal.BealConjectureQ ↔ ResidualMdcAteDois := by
   rw [beal_iff_forall_bealFor]
   constructor
   · exact fun h x y z hx hy hz _ => h x y z hx hy hz
@@ -79,7 +79,7 @@ theorem beal_iff_residual (hF : FermatLastTheorem) :
     · exact beal_de_mdc_ge_tres hF (by omega)
 
 /-- O resíduo segue de Beal (a redução não pede mais do que Beal). -/
-theorem residual_de_beal (h : ATK.Conditional.Beal.BealConjecture) : ResidualMdcAteDois :=
+theorem residual_de_beal (h : ATK.Conditional.Beal.BealConjectureQ) : ResidualMdcAteDois :=
   fun x y z hx hy hz _ => beal_iff_forall_bealFor.mp h x y z hx hy hz
 
 /-- O `mdc` de expoentes maiores que 2 nunca é 0: o resíduo é `mdc ∈ {1, 2}`. -/

@@ -48,7 +48,7 @@ lemma terminais_peso : terminais.peso = 7 := by
 lemma peso_zero_iff (f : Falta) : f.peso = 0 ↔ f.fechado := by
   simp [Falta.peso, Falta.fechado]
 
-/-- Lacunas independentes se somam por união; o peso é subaditivo. -/
+/-- LacunasQ independentes se somam por união; o peso é subaditivo. -/
 lemma peso_union_le (f g : Falta) : (f ∪ g).peso ≤ f.peso + g.peso :=
   Finset.card_union_le f g
 

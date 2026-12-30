@@ -101,7 +101,7 @@ def O3BeyondPicard : Prop :=
       ∃ B, ∀ t ∈ Ico 0 T, modeloNS.enstrophy (ν,(u₀ : E3 → E3)) t ≤ B
 
 theorem O3_iff_beyond_picard :
-    EnstrophyAPrioriBound modeloNS ↔ O3BeyondPicard := by
+    EnstrophyAPrioriBoundQ modeloNS ↔ O3BeyondPicard := by
   rw [EnstrophyAPrioriBound_iff_real]
   constructor
   · intro h ν hν u₀ hdiv hne T hT hS

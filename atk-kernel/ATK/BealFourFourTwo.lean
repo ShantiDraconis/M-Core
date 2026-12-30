@@ -13,7 +13,7 @@ A Mathlib prova (descida infinita de Fermat) que `a⁴ + b⁴ = c²` não tem so
 Isso cobre triplos **fora** do caso já certificado `3 ∣ mdc(x,y,z)` ou `4 ∣ mdc(x,y,z)`
 (`ATK.BealPartial.beal_mdc_expoentes`): p.ex. `(4, 4, 6)`, `(8, 4, 10)`, `(4, 12, 14)`, com
 `mdc = 2`. O residual de `ATK.BealResidual` encolhe para `ExclusaoResidual442`, e o kernel prova
-`BealConjecture ↔ ExclusaoResidual442` sem pontes.
+`BealConjectureQ ↔ ExclusaoResidual442` sem pontes.
 
 Status matemático: o fato `x⁴ + y⁴ ≠ z²` é clássico (Fermat); a consequência para Beal é
 folclore. O que é novo aqui é só a formalização no atk-kernel. **O2 continua aberta.**
@@ -60,7 +60,7 @@ theorem residual_iff_residual442 : ExclusaoResidual ↔ ExclusaoResidual442 := b
     · exact h a b c x y z ha hb hc hx hy hz h3 h4 h442 hab
 
 /-- **Beal ⟺ residual reduzido** (incondicional, sem pontes). -/
-theorem beal_iff_residual442 : BealConjecture ↔ ExclusaoResidual442 :=
+theorem beal_iff_residual442 : BealConjectureQ ↔ ExclusaoResidual442 :=
   beal_iff_residual.trans residual_iff_residual442
 
 /-- Instâncias: `(4,4,6)`, `(8,4,10)`, `(4,12,14)`. -/

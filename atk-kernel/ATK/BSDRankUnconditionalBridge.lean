@@ -7,7 +7,7 @@ open ATK.Conditional.BSD ATK.LigacaoBSD ATK.BSDRefinada
 
 /-- A rank equality in the genuine model cannot hold in its
 missing-continuation branch (analytic rank was defined as rank + 1). -/
-theorem continuation_of_rank (hRank : BSDRank modeloCompleto)
+theorem continuation_of_rank (hRank : BSDRankQ modeloCompleto)
     (E : WeierstrassCurve ℚ) (hE : E.IsElliptic) : ∃ F, Continuacao E F := by
   classical
   by_contra hex
@@ -18,12 +18,12 @@ theorem continuation_of_rank (hRank : BSDRank modeloCompleto)
   change (postoMW E).toNat + 1 = (postoMW E).toNat at h
   exact (Nat.ne_of_lt (Nat.lt_succ_self _)) h.symm
 
-theorem modularidade_of_rank (hRank : BSDRank modeloCompleto) : Modularidade :=
+theorem modularidade_of_rank (hRank : BSDRankQ modeloCompleto) : Modularidade :=
   ATK.BSDContinuationBound.modularidade_iff_continuation.mpr (continuation_of_rank hRank)
 
 /-- The genuine Lean rank statement and the classical rank statement are
 equivalent without requiring a separate global Modularity input. -/
-theorem rank_iff_clay : BSDRank modeloCompleto ↔ ClayBSD := by
+theorem rank_iff_clay : BSDRankQ modeloCompleto ↔ ClayBSD := by
   constructor
   · intro h
     exact (posto_iff (modularidade_of_rank h) ATK.MordellWeilGeral.mordellWeil
@@ -36,12 +36,12 @@ theorem rank_iff_clay : BSDRank modeloCompleto ↔ ClayBSD := by
 /-- W06 + W07 have the exact classical rank target without borrowing
 the refined formula from W08. This is an equivalence, not a proof of rank. -/
 theorem clay_rank_iff_w06_w07 :
-    ClayBSD ↔ GrossZagierKolyvagin modeloCompleto ∧ RankOpen modeloCompleto :=
+    ClayBSD ↔ GrossZagierKolyvagin modeloCompleto ∧ RankOpenQ modeloCompleto :=
   rank_iff_clay.symm.trans
     (ATK.Intersections.BSDRankConnection.rank_iff_branches modeloCompleto)
 
 theorem full_iff_clay_full : BSDFull modeloCompleto ↔ ClayBSDCompleto := by
-  change (BSDRank modeloCompleto ∧ RefinedOpen modeloCompleto) ↔
+  change (BSDRankQ modeloCompleto ∧ RefinedOpen modeloCompleto) ↔
     (ClayBSD ∧ ∀ E : WeierstrassCurve ℚ, E.IsElliptic → FormulaRefinada E)
   exact and_congr rank_iff_clay ATK.BSDRefinada.refinedOpen_iff
 

@@ -9,7 +9,7 @@ namespace ATK.ExactGlobalFrontierOS
 open ATK.Termos
 
 structure ReducedSeven (C : ConstrucoesHodge) : Prop where
-  rh : RH.produtor
+  rh : RH.produtorQ
   beal : ATK.BealPowerTwoResidual.ExclusaoResidualPowerTwo
   ns : ATK.NSScaledSmallDataO3.O3BeyondScaledSmallPicard
   pnp : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT
