@@ -160,6 +160,33 @@ def grupos(h):
     return out if d == 0 else None
 
 
+def has_ambient_binders(src, pos):
+    """Conservative opt-in guard for unelaborated section/namespace variables.
+
+    A theorem's written signature omits implicit section parameters. In
+    particular an included variable may be retained even if its name is
+    absent from the conclusion. Keep the source declaration out of the
+    textual graph until a native type/term is audited. This scanner may
+    over-quarantine, but must not manufacture a premise-free theorem.
+    """
+    stack = [("", False)]
+    for m in re.finditer(r"(?m)^[ \t]*(namespace|section|end|variable|variables|include)\b[^\n]*", src[:pos]):
+        command = m.group(1)
+        rest = m.group(0).strip()[len(command):].strip().split("--", 1)[0].strip()
+        name = rest.split()[0] if rest else ""
+        if command in ("namespace", "section"):
+            stack.append((name, False))
+        elif command == "end":
+            if len(stack) > 1:
+                # Unknown or mismatched named end: fail closed rather than
+                # accidentally discharge an active variable.
+                if not name or name in (stack[-1][0], stack[-1][0].split(".")[-1]):
+                    stack.pop()
+        else:
+            stack[-1] = (stack[-1][0], True)
+    return any(active for _, active in stack)
+
+
 def outer_horn_split(text):
     """Conservative syntactic cut for a *single* apparent outer connective.
 
@@ -239,6 +266,9 @@ def main():
         if not native and mod not in recovery:
             continue
         for m in re.finditer(r"(?m)^(?:@\[[^\]]*\]\s*)?(?:private |protected )*(theorem|lemma)\s+(\S+)([\s\S]*?):=", src):
+            if "--guard-context" in sys.argv and has_ambient_binders(src, m.start()):
+                pulados += 1
+                continue
             sig = m.group(3)
             cut = dp.corta(sig)
             if cut < 0:

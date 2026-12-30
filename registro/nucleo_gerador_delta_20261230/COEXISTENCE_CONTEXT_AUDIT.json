@@ -1,0 +1,333 @@
+{
+  "module": "ATK.Experiments.CoexistenceKernel",
+  "source_sha256": "c2d75050b5cf69d9eee1d2068283991bb65473fee9e7bb11c725102a1bd5b404",
+  "actual_section_source": [
+    "section Classico",
+    "",
+    "variable (P : Prop) (h : P ∧ ¬ P)",
+    "include h",
+    "",
+    "/-- (a) Explosão: `P ∧ ¬P ⊢ Q` para qualquer `Q`. -/",
+    "theorem explosao (Q : Prop) : Q := absurd h.1 h.2",
+    "",
+    "/-- (a) Com `P ∧ ¬P`, qualquer `FINAL_ROOT` é habitado **e** vazio. -/",
+    "theorem explosao_final_root (S : SidedSpec) :",
+    "    Nonempty (FINAL_ROOT S) ∧ IsEmpty (FINAL_ROOT S) :=",
+    "  ⟨explosao P h _, explosao P h _⟩",
+    "",
+    "/-- (a) Com `P ∧ ¬P`, RH e ¬RH. -/",
+    "theorem explosao_rh : RiemannHypothesis ∧ ¬ RiemannHypothesis :=",
+    "  ⟨explosao P h _, explosao P h _⟩",
+    "",
+    "end Classico"
+  ],
+  "explicit_context": "variable (P : Prop) (h : P ∧ ¬ P); include h",
+  "expected_full_type": "∀ (P : Prop), P ∧ ¬ P → RiemannHypothesis ∧ ¬ RiemannHypothesis (source-derived, current full module replay pending)",
+  "historical_axiom_audit": {
+    "ATK.Experiments.CoexistenceKernel.explosao": [],
+    "ATK.Experiments.CoexistenceKernel.explosao_final_root": [],
+    "ATK.Experiments.CoexistenceKernel.explosao_rh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ATK.Experiments.CoexistenceKernel.fde_ambos_satisfazivel": [],
+    "ATK.Experiments.CoexistenceKernel.fde_nao_explode": [
+      "propext"
+    ],
+    "ATK.Experiments.CoexistenceKernel.fde_unificado_rh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "historical_records": [
+    {
+      "lote": 8,
+      "modulo": "ATK.Experiments.CoexistenceKernel",
+      "arquivo": "atk-kernel/ATK/Experiments/CoexistenceKernel.lean",
+      "sha256": "c2d75050b5cf69d9eee1d2068283991bb65473fee9e7bb11c725102a1bd5b404",
+      "estado": "COMPILADO",
+      "compilou": true,
+      "auditoria_ok": true,
+      "erros": [],
+      "axiomas": {
+        "ATK.Experiments.CoexistenceKernel.explosao": [],
+        "ATK.Experiments.CoexistenceKernel.explosao_final_root": [],
+        "ATK.Experiments.CoexistenceKernel.explosao_rh": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Experiments.CoexistenceKernel.fde_ambos_satisfazivel": [],
+        "ATK.Experiments.CoexistenceKernel.fde_nao_explode": [
+          "propext"
+        ],
+        "ATK.Experiments.CoexistenceKernel.fde_unificado_rh": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "todos_padrao": true,
+      "sem_print_axioms": false,
+      "segundos": 31,
+      "commit_fonte": "a94e6e14a4cad88dfdc78d4af5fac08b9b635f9d"
+    },
+    {
+      "lote": 13,
+      "modulo": "ATK.Experiments.CoexistenceKernel",
+      "arquivo": "atk-kernel/ATK/Experiments/CoexistenceKernel.lean",
+      "sha256": "c2d75050b5cf69d9eee1d2068283991bb65473fee9e7bb11c725102a1bd5b404",
+      "estado": "COMPILADO",
+      "compilou": true,
+      "auditoria_ok": true,
+      "erros": [],
+      "axiomas": {
+        "ATK.Experiments.CoexistenceKernel.explosao": [],
+        "ATK.Experiments.CoexistenceKernel.explosao_final_root": [],
+        "ATK.Experiments.CoexistenceKernel.explosao_rh": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Experiments.CoexistenceKernel.fde_ambos_satisfazivel": [],
+        "ATK.Experiments.CoexistenceKernel.fde_nao_explode": [
+          "propext"
+        ],
+        "ATK.Experiments.CoexistenceKernel.fde_unificado_rh": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "todos_padrao": true,
+      "sem_print_axioms": false,
+      "segundos": 61,
+      "commit_fonte": "f1f867a1ae7d4b3478fd7c065957c9be22adb729"
+    }
+  ],
+  "transitive_source_closure": [
+    {
+      "module": "ATK.BDDistSqPort",
+      "source_sha256": "3d209211337b561728bb8823cf8074c2a9539c832783e57d59398ae88b0d3c3f",
+      "status_source_filter": "COMPILADO"
+    },
+    {
+      "module": "ATK.BaezDuarteBridge",
+      "source_sha256": "13b8d097e2694e5664b0d02c85f94e384a38cb67581b57a81a5cc4e34800a81e",
+      "status_source_filter": "COMPILADO_EM_VERSAO_ANTERIOR"
+    },
+    {
+      "module": "ATK.BealCompleto",
+      "source_sha256": "adedb662c3a27ccc9ac930b8344675f93653adb4a36b0b0fc53975dfe44452ab",
+      "status_source_filter": "SEM_REGISTRO_KERNEL"
+    },
+    {
+      "module": "ATK.BealDarmonMerel",
+      "source_sha256": "ead6713ed0f643ce828121f0c63b240feec2ebbe0d0a269c3a86c97012161ab6",
+      "status_source_filter": "SEM_REGISTRO_KERNEL"
+    },
+    {
+      "module": "ATK.BealFermatDescent",
+      "source_sha256": "99cc1ad4998ea460cbfd67df2a3836b73b47e47b56da997f3e27a8d74594f2c2",
+      "status_source_filter": "SEM_REGISTRO_KERNEL"
+    },
+    {
+      "module": "ATK.BealFourFourTwo",
+      "source_sha256": "07b323e543eee66a877ebaa9514fc3582b6f8bbdf108f6c1054a325535f1b406",
+      "status_source_filter": "SEM_REGISTRO_KERNEL"
+    },
+    {
+      "module": "ATK.BealPartial",
+      "source_sha256": "264780b266c985d5f15f0ba152bfdb155f9fe2eaac687010529415f74342e229",
+      "status_source_filter": "SEM_REGISTRO_KERNEL"
+    },
+    {
+      "module": "ATK.BealReduction",
+      "source_sha256": "08deb78053261337333d4c3c37b6f5e7e094c54805f9758a2e72239cdd30ee7e",
+      "status_source_filter": "SEM_REGISTRO_KERNEL"
+    },
+    {
+      "module": "ATK.BealResidual",
+      "source_sha256": "4e79676f5e996b3f1c5202998a7cff418a419617f741dcf6a1c02bd11cb3addd",
+      "status_source_filter": "SEM_REGISTRO_KERNEL"
+    },
+    {
+      "module": "ATK.ClosureLinks",
+      "source_sha256": "5a8689f78586464f27a46d5e517ec0d760986bb6603b7d7fa9f286c54462d3e2",
+      "status_source_filter": "COMPILADO"
+    },
+    {
+      "module": "ATK.Coexistence",
+      "source_sha256": "ac6dd820b0c2a4e8de0b5a6d06e91d92fcaa715de4414f54369aa7e0aaf55da7",
+      "status_source_filter": "COMPILADO_EM_VERSAO_ANTERIOR"
+    },
+    {
+      "module": "ATK.Conditional.Beal",
+      "source_sha256": "3c7198a280f2c6195c49c76bf3468d999a5470e2af62d1b82e3949bbbf7f3f3b",
+      "status_source_filter": "SEM_REGISTRO_KERNEL"
+    },
+    {
+      "module": "ATK.Conditional.Riemann",
+      "source_sha256": "23b890f1294be679b1bb5f1c294c0a6ac956f7b45e7adac1e2fbd8e8373056eb",
+      "status_source_filter": "SEM_REGISTRO_KERNEL"
+    },
+    {
+      "module": "ATK.ConflictResolution",
+      "source_sha256": "2069fce7c3a45f2167cf61917292576a4e7ef20a0586d08585301c8c02ac9c21",
+      "status_source_filter": "COMPILADO"
+    },
+    {
+      "module": "ATK.ConvergenceLedger",
+      "source_sha256": "04d33e32e2eaa3084750a2dc40bb757f3f2d8c8eee80da16453e1ea2b6e03a9f",
+      "status_source_filter": "COMPILADO"
+    },
+    {
+      "module": "ATK.EspectralDN",
+      "source_sha256": "752914e1bc8e260f831e9b05d5c0b4bd5ca9b22fbc2bf557f90db329853e8e4a",
+      "status_source_filter": "COMPILADO"
+    },
+    {
+      "module": "ATK.Experiments.CoexistenceKernel",
+      "source_sha256": "c2d75050b5cf69d9eee1d2068283991bb65473fee9e7bb11c725102a1bd5b404",
+      "status_source_filter": "COMPILADO"
+    },
+    {
+      "module": "ATK.FDEClosure",
+      "source_sha256": "7d293efd6d56084410a9a9f7be6d6ce1a0c6ca591bc9644bee697a23873af712",
+      "status_source_filter": "COMPILADO"
+    },
+    {
+      "module": "ATK.FermatRightTriangle",
+      "source_sha256": "b31212601d3712ea6f226ab20e78e26e11ce1e86d82197307f746ea2c301e5cd",
+      "status_source_filter": "ACEITO_NO_FECHO_AUDITADO"
+    },
+    {
+      "module": "ATK.FinalCertificate",
+      "source_sha256": "7c23fb04e4550b4a5bd593cab9de0e8f26ede28eb1f8f97b61a1c1febd56de27",
+      "status_source_filter": "COMPILADO"
+    },
+    {
+      "module": "ATK.GammaVertical",
+      "source_sha256": "b0d6aa631f0e4a274b649e46f6c19614ca99477fae66d0b0a06f57170b1c0667",
+      "status_source_filter": "ACEITO_NO_FECHO_AUDITADO"
+    },
+    {
+      "module": "ATK.Indeterminacy",
+      "source_sha256": "d5d9336f12213c75cef4aa4dcc0227d858bc7cc980dc7c5af8ae616e8ee7d48f",
+      "status_source_filter": "SEM_REGISTRO_KERNEL"
+    },
+    {
+      "module": "ATK.IndeterminacyStates",
+      "source_sha256": "d9c93eebfb358ee3c14f36941203bbb16a312dcf54e6f7f1f83e0ce016a42b1a",
+      "status_source_filter": "SEM_REGISTRO_KERNEL"
+    },
+    {
+      "module": "ATK.MellinPlancherel",
+      "source_sha256": "882e32ea14eadf281c77f24a0fc75b83f6fd9d6300d655904ea2a0008ef59bec",
+      "status_source_filter": "ACEITO_NO_FECHO_AUDITADO"
+    },
+    {
+      "module": "ATK.MellinRho",
+      "source_sha256": "d37a84591f1594e64f5b0a7d4eb4018bafe5cef503c954a41306c4daffb02771",
+      "status_source_filter": "COMPILADO"
+    },
+    {
+      "module": "ATK.NSExplosao",
+      "source_sha256": "a780dc6086942bc682b87f34ca58e2d6153f71582ce18d5d4d701e34c04ed340",
+      "status_source_filter": "ACEITO_NO_FECHO_AUDITADO"
+    },
+    {
+      "module": "ATK.NSPequeno",
+      "source_sha256": "782cefb44e3514026baa2c5aa5fed904c04ef7e686d663156579787cb71e6a47",
+      "status_source_filter": "SEM_REGISTRO_KERNEL"
+    },
+    {
+      "module": "ATK.NecessidadeBDBase",
+      "source_sha256": "caa2e3f25fb75f5b51e083c8e293b04434ec76b2faa88d4932d60318df23d717",
+      "status_source_filter": "SEM_REGISTRO_KERNEL"
+    },
+    {
+      "module": "ATK.NecessidadeRH",
+      "source_sha256": "cf6c179a9ecd3a767aa7d05291fb4d1550416a254f100d6b74f905944e60deb4",
+      "status_source_filter": "COMPILADO_EM_VERSAO_ANTERIOR"
+    },
+    {
+      "module": "ATK.OrientedZero",
+      "source_sha256": "d8a443648a45bfa90f9c8346ebb69bb4d1460982064e439d58f0ab8258a76515",
+      "status_source_filter": "SEM_REGISTRO_KERNEL"
+    },
+    {
+      "module": "ATK.PerronSuave",
+      "source_sha256": "ba15a911c98f93ca0ea809c471ad7b9f06cbcffc49afb722bd69062e1cd76fea",
+      "status_source_filter": "COMPILADO"
+    },
+    {
+      "module": "ATK.PlancherelL1L2",
+      "source_sha256": "40e044d1105e8e86ac679ccaca44c38e8fdb673e141b5ac0208bccd25866c6b0",
+      "status_source_filter": "ACEITO_NO_FECHO_AUDITADO"
+    },
+    {
+      "module": "ATK.RHLogZeta",
+      "source_sha256": "99eb566c78105d25c6200585e708a740c2f81587f284728cacd5009540410cb8",
+      "status_source_filter": "COMPILADO"
+    },
+    {
+      "module": "ATK.RazaoZeta",
+      "source_sha256": "c233a2918e5832cbf16bae610bdc9e7b6c2661ebe909166d425e5803753152e4",
+      "status_source_filter": "COMPILADO"
+    },
+    {
+      "module": "ATK.ResidualResolution",
+      "source_sha256": "65116631ed7269bdf7a30b9e1a015606fc3e8f1c6c1b473e8fd3eb3aa5acdc52",
+      "status_source_filter": "COMPILADO_EM_VERSAO_ANTERIOR"
+    },
+    {
+      "module": "ATK.RiemannConcrete",
+      "source_sha256": "ef7d02c9570319cba2f6e1311783ce72b6c7966a62c8dfd170a94dfb0aabc1d0",
+      "status_source_filter": "COMPILADO_EM_VERSAO_ANTERIOR"
+    },
+    {
+      "module": "ATK.RiemannFaithful",
+      "source_sha256": "269bfe14fa25f1d369c074c2bcb3416e1fd4b1df63a0c23d0773e3d691322c11",
+      "status_source_filter": "COMPILADO"
+    },
+    {
+      "module": "ATK.RiemannStates",
+      "source_sha256": "007cae414504383e41b72abe530d7794b8be7449c8762a2dedc399b9997cd77b",
+      "status_source_filter": "COMPILADO"
+    },
+    {
+      "module": "ATK.UnifiedObligations",
+      "source_sha256": "1e38b89158d19fddd736a120bb405e699182e34dbf713781385309f0a32459ca",
+      "status_source_filter": "COMPILADO_EM_VERSAO_ANTERIOR"
+    },
+    {
+      "module": "ATK.UnifiedPolarity",
+      "source_sha256": "68fe02d976090fbf42a678f0fa610f3b0e94858e02d27c66f6271f63d178b42d",
+      "status_source_filter": "COMPILADO"
+    },
+    {
+      "module": "ATK.ZetaRegiao",
+      "source_sha256": "0d0368a0cf8b92fd96ee68258c373590f2906b7d1e47d036de2a59fab3ee9bc0",
+      "status_source_filter": "COMPILADO"
+    },
+    {
+      "module": "ATK.ZetaRetangulo",
+      "source_sha256": "db4894dc82d4e302b9260e188f37bf79c2c1bf82999f6380e39228e7bcc160a4",
+      "status_source_filter": "COMPILADO"
+    },
+    {
+      "module": "ATK.ZetaSimetria",
+      "source_sha256": "b69eed771ea2e61c424ff33f5891ee595a05d3c8a2857a5bec11060f876d4acf",
+      "status_source_filter": "COMPILADO"
+    },
+    {
+      "module": "ATK.ZetaStrip",
+      "source_sha256": "202994e0bf413c54bf1d4eedd1448e5777732bbd4d15df40ac24f9377074624e",
+      "status_source_filter": "ACEITO_NO_FECHO_AUDITADO"
+    }
+  ],
+  "conclusion": "No unconditional fact, despite standard axiom audit. Excluded by opt-in section-variable guard. Do not treat FDE coexistence as classical contradiction."
+}
