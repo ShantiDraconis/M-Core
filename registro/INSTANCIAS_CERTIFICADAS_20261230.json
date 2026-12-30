@@ -1,0 +1,170 @@
+{
+ "schema": "mcore.instancias-certificadas.v1",
+ "data": "2026-12-30",
+ "regra": "instância nunca conta como demonstração universal (ATK.Oraculo.GateFidelidade.instancia_nao_fecha); estatuto 'instancia' ou 'parametro_exato'; certificação numérica ≠ kernel",
+ "fonte": "pesquisa/incognitas_20261230 (scripts reproduzíveis, mpmath/numpy/scipy/sympy)",
+ "familias": {
+  "RH": [
+   {
+    "id": "RH-ZEROS-T97",
+    "estatuto": "instancia",
+    "metodo": "Delves–Lyness (momentos de ζ'/ζ) + trocas de sinal de Z(t)",
+    "faixa_t": [
+     9.666908056130191,
+     97.71449733265808
+    ],
+    "resultado": "28 zeros, todos com β = 1/2; contagem por Z = 28",
+    "erro_gamma": 4.973799150320701e-14,
+    "certificacao": "numerica_alta_precisao"
+   },
+   {
+    "id": "RH-LI-20",
+    "estatuto": "instancia",
+    "resultado": "λ_1..λ_20 > 0",
+    "lambda_1": "0.023095708966121",
+    "lambda_20": "8.76927687209322",
+    "certificacao": "numerica_80_digitos"
+   },
+   {
+    "id": "RH-DN-400",
+    "estatuto": "instancia",
+    "resultado": "D_N para N ≤ 400 (Gram de Vasyunin, 80 dígitos)",
+    "D_400": "0.00770777375368",
+    "D_400_logN": "0.046180853",
+    "C0_previsto": "0.0461914179322",
+    "certificacao": "numerica_80_digitos (estabilidade 80 vs 50 dígitos: 3.2e-49)"
+   },
+   {
+    "id": "RH-EQFUNC-PARAM",
+    "estatuto": "parametro_exato",
+    "resultado": "A=√π, B=1/2, C=0, D=1, E=1 recuperados (única solução em 41769 pontos de grade); linha a/b = 1/2",
+    "certificacao": "numerica"
+   },
+   {
+    "id": "RH-DH-CONTRA",
+    "estatuto": "instancia",
+    "resultado": "Davenport–Heilbronn: mesma equação funcional, zero em 0.808517182457 + 85.6993484854i",
+    "certificacao": "numerica"
+   }
+  ],
+  "BSD": [
+   {
+    "id": "BSD-11a1",
+    "estatuto": "instancia",
+    "curva": "11a1",
+    "posto_analitico": 0,
+    "termo_lider": "0.253841860855911",
+    "Omega": "1.26920930427955",
+    "Sha_analitico": "1.0",
+    "certificacao": "numerica_30_digitos",
+    "nota": "posto analítico = posto algébrico provado (Gross–Zagier–Kolyvagin) para r ≤ 1"
+   },
+   {
+    "id": "BSD-37a1",
+    "estatuto": "instancia",
+    "curva": "37a1",
+    "posto_analitico": 1,
+    "termo_lider": "0.305999773834052",
+    "Omega": "5.98691729246392",
+    "Sha_analitico": "1.000000002",
+    "Reg": "0.05111140815",
+    "certificacao": "numerica_30_digitos",
+    "nota": "posto analítico = posto algébrico provado (Gross–Zagier–Kolyvagin) para r ≤ 1"
+   },
+   {
+    "id": "BSD-389a1",
+    "estatuto": "instancia",
+    "curva": "389a1",
+    "posto_analitico": 2,
+    "termo_lider": "0.759316500288427",
+    "Omega": "4.98042512171011",
+    "certificacao": "numerica_30_digitos",
+    "nota": "r ≥ 2: parte aberta de BSD"
+   },
+   {
+    "id": "BSD-5077a1",
+    "estatuto": "instancia",
+    "curva": "5077a1",
+    "posto_analitico": 3,
+    "termo_lider": "1.7318499001193",
+    "Omega": "4.15168798308693",
+    "certificacao": "numerica_30_digitos",
+    "nota": "r ≥ 2: parte aberta de BSD"
+   },
+   {
+    "id": "BSD-MODULAR-RELACAO",
+    "estatuto": "parametro_exato",
+    "resultado": "Θ(K/t)=E t^W Θ(t): K=1/N, W=2, w=±1 recuperados para 11a1 e 37a1",
+    "certificacao": "numerica_1e-15"
+   }
+  ],
+  "Beal": [
+   {
+    "id": "BEAL-CAIXA-150",
+    "estatuto": "instancia",
+    "caixa": "1 <= A,B <= 150, 3 <= x,y <= 8, z >= 3",
+    "solucoes": 153,
+    "coprimas": 0,
+    "certificacao": "busca_exaustiva_inteira"
+   },
+   {
+    "id": "BEAL-CAIXA-1E7",
+    "estatuto": "instancia",
+    "caixa": "A^x, B^y, C^z ≤ 10000000",
+    "coprimas_m3": 0,
+    "coprimas_m2": 4,
+    "certificacao": "busca_exaustiva_inteira"
+   }
+  ],
+  "Hodge": [
+   {
+    "id": "HODGE-HPQ-HIPERSUPERFICIES",
+    "estatuto": "parametro_exato",
+    "resultado": {
+     "h^{2,0}(d)": "(d - 3)*(d - 2)*(d - 1)/6",
+     "h^{1,1}(d)": "d*(2*d**2 - 6*d + 7)/3",
+     "h^{3,0}(d)": "(d - 4)*(d - 3)*(d - 2)*(d - 1)/24",
+     "h^{2,1}(d)": "(d - 2)*(d - 1)*(11*d**2 - 17*d + 12)/24"
+    },
+    "certificacao": "exata (série geradora + característica de Euler)"
+   }
+  ],
+  "NS": [
+   {
+    "id": "NS-ESCALA",
+    "estatuto": "parametro_exato",
+    "resultado": {
+     "γ_c(d)": "d/4 + 1/2",
+     "γ_c(3)": "5/4",
+     "d_c(γ=1)": "2"
+    },
+    "certificacao": "simbolica"
+   }
+  ],
+  "YM": [
+   {
+    "id": "YM-B0",
+    "estatuto": "parametro_exato",
+    "resultado": {
+     "b0": "11*N/3 - 2*n_f/3",
+     "liberdade_assintotica": "n_f < 11*N/2"
+    },
+    "certificacao": "simbolica"
+   },
+   {
+    "id": "YM-2D-SU2",
+    "estatuto": "instancia",
+    "resultado": "tensão de corda 2D SU(2) β=2: exata 0.8367, Monte Carlo 0.8308 (d=2, não é o problema 4D)",
+    "certificacao": "exata+monte_carlo"
+   }
+  ],
+  "PNP": [
+   {
+    "id": "PNP-DPLL",
+    "estatuto": "instancia",
+    "resultado": "k=2 polinomial (grau 1.04), k=3 exponencial (c=0.064) para DPLL até n=120",
+    "certificacao": "experimental; não toca a afirmação universal"
+   }
+  ]
+ }
+}

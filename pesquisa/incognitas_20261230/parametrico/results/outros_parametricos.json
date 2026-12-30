@@ -1,0 +1,425 @@
+{
+ "NS": {
+  "estrutura": "∂t u + α (u·∇)u = -ν (-Δ)^γ u - β ∇p, ∇·u = 0, dimensão d",
+  "parametros": [
+   "α",
+   "β",
+   "ν",
+   "γ (era 1)",
+   "d (era 3)"
+  ],
+  "escala": {
+   "a": "2*gamma - 1",
+   "c": "2*gamma",
+   "e": "4*gamma - 2"
+  },
+  "α, β, ν": {
+   "escalas_que_os_levam_a_1": {
+    "P": "L**(2 - 4*gamma)*nu**2/(alpha*beta)",
+    "T": "L**(2*gamma)/nu",
+    "U": "L**(1 - 2*gamma)*nu/alpha"
+   },
+   "leitura": "qualquer α, β, ν > 0 dá o mesmo problema: esses três números não carregam informação"
+  },
+  "expoente_energia(γ, d)": "-d + 4*gamma - 2",
+  "γ_critico(d)": "d/4 + 1/2",
+  "γ_critico(d=3)": "5/4",
+  "d_critico(γ=1)": "2",
+  "s_c(γ, d)": "d/2 - 2*gamma + 1",
+  "tabela": [
+   {
+    "d": 2,
+    "γ": "1",
+    "expoente_energia": "0",
+    "regime": "crítico"
+   },
+   {
+    "d": 2,
+    "γ": "5/4",
+    "expoente_energia": "1",
+    "regime": "subcrítico"
+   },
+   {
+    "d": 2,
+    "γ": "3/2",
+    "expoente_energia": "2",
+    "regime": "subcrítico"
+   },
+   {
+    "d": 3,
+    "γ": "1",
+    "expoente_energia": "-1",
+    "regime": "supercrítico"
+   },
+   {
+    "d": 3,
+    "γ": "5/4",
+    "expoente_energia": "0",
+    "regime": "crítico"
+   },
+   {
+    "d": 3,
+    "γ": "3/2",
+    "expoente_energia": "1",
+    "regime": "subcrítico"
+   },
+   {
+    "d": 4,
+    "γ": "1",
+    "expoente_energia": "-2",
+    "regime": "supercrítico"
+   },
+   {
+    "d": 4,
+    "γ": "5/4",
+    "expoente_energia": "-1",
+    "regime": "supercrítico"
+   },
+   {
+    "d": 4,
+    "γ": "3/2",
+    "expoente_energia": "0",
+    "regime": "crítico"
+   }
+  ],
+  "o_que_se_sabe": "γ ≥ (d+2)/4: regularidade global (Lions 1969); d = 2, γ = 1: resolvido (Ladyzhenskaya). Problema do milênio: d = 3, γ = 1 < 5/4 — a 1/4 do limiar"
+ },
+ "YM": {
+  "estrutura": "μ dg/dμ = -(b0/16π²) g³ ; b0 = Σ_campos (-1)^{2s}((2s)² - 1/3)·T(R)",
+  "parametros": [
+   "spin s",
+   "N",
+   "n_f",
+   "dimensão d"
+  ],
+  "coef_glúon s=1 (era 11/3)": "11/3",
+  "coef_Weyl s=1/2": "-2/3",
+  "b0(N, n_f)": "11*N/3 - 2*n_f/3",
+  "liberdade_assintotica": "n_f < 11*N/2",
+  "SU(3)": "n_f <= 16",
+  "dimensao_de_g²": "4 - d",
+  "regimes": {
+   "d < 4": "super-renormalizável (2D resolvido exatamente)",
+   "d = 4": "marginal: aqui está o problema",
+   "d > 4": "não renormalizável"
+  },
+  "gap": "Δ = κ·Λ, Λ = μ·exp(-8π²/(b0 g²)): κ é o único número que sobra e não sai de derivadas em g"
+ },
+ "BSD": {
+  "11a1": {
+   "K (era 1/N)": 0.09090909090909069,
+   "1/K": 11.000000000000027,
+   "N": 11,
+   "W (era 2)": 1.9999999999999907,
+   "E (era w·N)": 10.999999999999904,
+   "w = E·K": 0.9999999999999889,
+   "centro_s = W/2": 0.9999999999999953,
+   "residuo": 1.6804965549318148e-15
+  },
+  "37a1": {
+   "K (era 1/N)": 0.02702702702702703,
+   "1/K": 37.0,
+   "N": 37,
+   "W (era 2)": 1.9999999999999996,
+   "E (era w·N)": -36.999999999999964,
+   "w = E·K": -0.9999999999999991,
+   "centro_s = W/2": 0.9999999999999998,
+   "residuo": 1.3924519196531166e-15
+  },
+  "estrutura": "Θ(K/t) = E · t^W · Θ(t), Θ(t) = Σ a_n e^{-2π n t}  (equivalente à equação funcional de L(E,s))",
+  "leitura": "a estrutura devolve K = 1/N, W = 2, logo o ponto de BSD é s = W/2 = 1; o posto (ordem do zero ali) continua sendo a incógnita aberta"
+ },
+ "PNP": {
+  "estrutura": "k-SAT com densidade α = cláusulas/variáveis",
+  "parametros": [
+   "k (era 3)",
+   "α (era 4.26)"
+  ],
+  "transicao": {
+   "2": {
+    "P_sat(α), n=60": [
+     [
+      0.2,
+      1.0
+     ],
+     [
+      0.4,
+      1.0
+     ],
+     [
+      0.6,
+      1.0
+     ],
+     [
+      0.8,
+      1.0
+     ],
+     [
+      1.0,
+      0.95
+     ],
+     [
+      1.2,
+      0.8666666666666667
+     ],
+     [
+      1.4,
+      0.48333333333333334
+     ],
+     [
+      1.6,
+      0.2833333333333333
+     ],
+     [
+      1.8,
+      0.15
+     ],
+     [
+      2.0,
+      0.03333333333333333
+     ],
+     [
+      2.2,
+      0.0
+     ],
+     [
+      2.4,
+      0.0
+     ],
+     [
+      2.6,
+      0.0
+     ],
+     [
+      2.8,
+      0.0
+     ],
+     [
+      3.0,
+      0.0
+     ]
+    ],
+    "α_c (máximo de -dP/dα)": 1.4
+   },
+   "3": {
+    "P_sat(α), n=60": [
+     [
+      3.0,
+      1.0
+     ],
+     [
+      3.2,
+      1.0
+     ],
+     [
+      3.4,
+      1.0
+     ],
+     [
+      3.6,
+      1.0
+     ],
+     [
+      3.8,
+      1.0
+     ],
+     [
+      4.0,
+      0.8333333333333334
+     ],
+     [
+      4.2,
+      0.65
+     ],
+     [
+      4.4,
+      0.38333333333333336
+     ],
+     [
+      4.6,
+      0.21666666666666667
+     ],
+     [
+      4.8,
+      0.03333333333333333
+     ],
+     [
+      5.0,
+      0.05
+     ],
+     [
+      5.2,
+      0.016666666666666666
+     ],
+     [
+      5.4,
+      0.0
+     ],
+     [
+      5.6,
+      0.0
+     ]
+    ],
+    "α_c (máximo de -dP/dα)": 4.2
+   }
+  },
+  "expoentes": {
+   "2": {
+    "tabela(n, mediana_nos)": [
+     [
+      20,
+      4.0
+     ],
+     [
+      40,
+      10.0
+     ],
+     [
+      60,
+      14.0
+     ],
+     [
+      80,
+      19.0
+     ],
+     [
+      100,
+      23.0
+     ],
+     [
+      120,
+      26.0
+     ]
+    ],
+    "exponencial: c em 2^{c n}": 0.025068103950857706,
+    "R2_exponencial": 0.8803031154281749,
+    "polinomial: grau em n^g": 1.0398221074289764,
+    "R2_polinomial": 0.9887540542096402
+   },
+   "3": {
+    "tabela(n, mediana_nos)": [
+     [
+      20,
+      7.0
+     ],
+     [
+      40,
+      18.0
+     ],
+     [
+      60,
+      33.0
+     ],
+     [
+      80,
+      99.0
+     ],
+     [
+      100,
+      251.0
+     ],
+     [
+      120,
+      589.0
+     ]
+    ],
+    "exponencial: c em 2^{c n}": 0.0642338038101583,
+    "R2_exponencial": 0.996377060041015,
+    "polinomial: grau em n^g": 2.417387707846437,
+    "R2_polinomial": 0.921234038223535
+   }
+  },
+  "literatura": {
+   "α_c(2)": 1,
+   "α_c(3)": "≈ 4.267 (n → ∞)",
+   "2-SAT": "em P (tempo linear)",
+   "k ≥ 3": "NP-completo"
+  },
+  "leitura": "o '3' é o primeiro valor de k onde o problema vira NP-completo; P vs NP pergunta se k = 3 tem algoritmo polinomial — a fronteira k = 2 | k = 3 não é um número a ajustar"
+ },
+ "Hodge": {
+  "estrutura": "classes racionais em H^{2p} ∩ H^{p,p} são combinações de ciclos algébricos de codim p",
+  "parametros": [
+   "grau d",
+   "dimensão n",
+   "codimensão p",
+   "coeficientes (ℚ)"
+  ],
+  "superficie_em_P3": {
+   "h^{2,0}(d)": "(d - 3)*(d - 2)*(d - 1)/6",
+   "h^{1,1}(d)": "d*(2*d**2 - 6*d + 7)/3"
+  },
+  "3fold_em_P4": {
+   "h^{3,0}(d)": "(d - 4)*(d - 3)*(d - 2)*(d - 1)/24",
+   "h^{2,1}(d)": "(d - 2)*(d - 1)*(11*d**2 - 17*d + 12)/24"
+  },
+  "diagonal_p=q": "simetria h^{p,q} = h^{q,p}: o grau 2p tem centro q = 2p/2 = p — os ciclos caem no centro",
+  "coeficientes": {
+   "ℤ": "falso (Atiyah–Hirzebruch 1962)",
+   "ℚ": "a conjectura"
+  },
+  "primeiro_aberto": "n = 4, p = 2",
+  "pares_abertos_n<=6": [
+   [
+    4,
+    2
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    6,
+    4
+   ]
+  ]
+ },
+ "Beal": {
+  "estrutura": "A^x + B^y = C^z, mdc(A,B,C) = 1, expoentes ≥ m",
+  "parametros": [
+   "m (era 3)",
+   "χ = 1/x+1/y+1/z-1"
+  ],
+  "caixa": "A^x, B^y, C^z ≤ 10000000",
+  "solucoes_hiperbolicas_coprimas": [
+   {
+    "eq": "2^5 + 7^2 = 3^4",
+    "χ": "-1/20",
+    "min_expoente": 2
+   },
+   {
+    "eq": "2^7 + 17^3 = 71^2",
+    "χ": "-1/42",
+    "min_expoente": 2
+   },
+   {
+    "eq": "13^2 + 7^3 = 2^9",
+    "χ": "-1/18",
+    "min_expoente": 2
+   },
+   {
+    "eq": "3^5 + 11^4 = 122^2",
+    "χ": "-1/20",
+    "min_expoente": 2
+   }
+  ],
+  "contagem_por_m": {
+   "2": 4,
+   "3": 0
+  },
+  "leitura": "com m = 2 já aparecem soluções coprimas (χ < 0); com m = 3 nenhuma na caixa: o '3' de Beal é o primeiro limiar sem solução conhecida"
+ },
+ "segundos": 31.8
+}
