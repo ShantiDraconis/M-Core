@@ -34,7 +34,7 @@ theorem h2_of_residue_card_mod_four (v : HeightOneSpectrum (𝓞 ℚ))
       rw [map_ofNat]
       exact map_ofNat R.subtype 2
     rw [he]
-    rw [v.valuedAdicCompletion_eq_valuation (2 : 𝓞 ℚ)]
+    erw [v.valuedAdicCompletion_eq_valuation (K := ℚ) (2 : 𝓞 ℚ)]
     exact hval
   have hzero : (2 : F) = 0 := by
     change (2 : IsLocalRing.ResidueField R) = 0
@@ -77,7 +77,7 @@ end ATK.BSDInvariantes
 namespace ATK.AtaqueBSD
 /-- Reuse the three historically certified, curve-specific inputs. -/
 theorem clay_curva32_de_pontes_recovered :
-    ∃ G : ℂ → ℂ, Continuacao ATK.CongruentCurve.E G ∧
+    ∃ G : ℂ → ℂ, ATK.LigacaoBSD.Continuacao ATK.CongruentCurve.E G ∧
       analyticOrderAt G 1 = ATK.LigacaoBSD.postoMW ATK.CongruentCurve.E :=
   clay_curva32_de_pontes ATK.PonteModularCurva32.ponteModular_curva32
     ATK.PonteFatoresCurva32.cotaCoef_curva32

@@ -16,7 +16,7 @@ theorem positive_weight_exists (a b c d : ℝ) (ha : a < 1) (hd : d < 1)
   have h1 := (lt_div_iff₀ hc).mp hu
   have h2 := (div_lt_iff₀ (sub_pos.mpr hd)).mp hl
   linarith
-  linarith
+  linarith [(div_lt_iff₀ (sub_pos.mpr hd)).mp hl, mul_sub w 1 d, mul_one w]
 theorem no_terminal_from_zero_alone : ¬ (∀ P : Prop, (0:ℝ)=0 → P) := by
   intro h
   exact h False rfl

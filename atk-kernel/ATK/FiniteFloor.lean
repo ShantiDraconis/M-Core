@@ -44,7 +44,7 @@ theorem residual_eq_integral_W (N : ℕ) (c : Fin N → ℝ) :
     by_cases h : 1 ≤ t
     · rw [if_pos h, indicator_of_mem]
       exact ⟨inv_pos.mpr ht0, (inv_le_one₀ ht0).mpr h⟩
-    · rw [if_neg h, indicator_of_not_mem]
+    · rw [if_neg h, indicator_of_notMem]
       intro hmem
       exact h ((inv_le_one₀ ht0).mp hmem.2)
   have hrho (k : Fin N) : rho (k.val + 1) t⁻¹ =
@@ -67,7 +67,7 @@ theorem comb_bound (N : ℕ) (c : Fin N → ℝ) (t : ℝ) :
     _ ≤ ∑ k : Fin N, |c k| := by
       apply Finset.sum_le_sum
       intro k hk
-      rw [abs_mul, abs_of_nonneg (Int.fract_nonneg _)]
+      rw [abs_mul, abs_of_nonneg (Int.fract_nonneg (t / ((k.val : ℝ)+1)))]
       exact mul_le_of_le_one_right (abs_nonneg _) (Int.fract_lt_one _).le
 
 theorem W_integrable (N : ℕ) (c : Fin N → ℝ) :
@@ -75,7 +75,7 @@ theorem W_integrable (N : ℕ) (c : Fin N → ℝ) :
   let A : ℝ := ∑ k : Fin N, c k / ((k.val : ℝ) + 1)
   have hnear : IntegrableOn (W N c) (Ioc 0 (1/2 : ℝ)) := by
     have hc : IntegrableOn (fun _ : ℝ => A^2) (Ioc 0 (1/2 : ℝ)) :=
-      integrableOn_const.mpr (Or.inr measure_Ioc_lt_top)
+      integrableOn_const measure_Ioc_lt_top.ne
     refine hc.congr_fun ?_ measurableSet_Ioc
     intro t ht
     have hf (k : Fin N) : Int.fract (t/((k.val : ℝ)+1)) = t/((k.val : ℝ)+1) := by
@@ -216,13 +216,14 @@ theorem residual_uniform_positive_floor (N : ℕ) (c : Fin N → ℝ) :
     rintro x (hx | hx)
     · exact hx.1
     · exact lt_of_le_of_lt (by linarith : (0:ℝ) ≤ L) hx.1
-  have hmono := setIntegral_mono_set hI (ae_of_all _ (W_nonneg N c)) hsub.eventuallyLE
+  have hmono : ∫ x in Ioc (0:ℝ) (1/2) ∪ Ioc L (L+1/2), f x ≤ ∫ x in Ioi (0:ℝ), f x :=
+    setIntegral_mono_set hI (ae_of_all _ (W_nonneg N c)) hsub.eventuallyLE
   rw [setIntegral_union hd measurableSet_Ioc hA hB] at hmono
   rw [residual_eq_integral_W]
   change 1 / (4 * (L+1)^2) ≤ ∫ t in Ioi (0:ℝ), f t
   calc
     _ = 1 / (2 * (L+1)^2) * (1/2:ℝ) := by field_simp [show L+1 ≠ 0 by linarith] <;> ring
-    _ ≤ _ := hp.trans hmono
+    _ ≤ _ := by rw [mul_comm, ← smul_eq_mul]; exact hp.trans hmono
 
 theorem DN_floor (N : ℕ) :
     1 / (4*((N.factorial : ℝ)+1)^2) ≤ DN N :=

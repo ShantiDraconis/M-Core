@@ -240,7 +240,8 @@ theorem beal_ate50_7_7_5 : PecaBealAte 50 7 7 5 :=
 noncomputable def R_RH : ℝ≥0∞ := ∑' _ : ATK.ForaDaLinha.ZeroFora, (1 : ℝ≥0∞)
 
 theorem R_RH_eq_zero_iff : R_RH = 0 ↔ ATK.Termos.RH.produtor := by
-  unfold R_RH ATK.Termos.RH.produtor
+  rw [ATK.Termos.RH.produtor_iff_empty]
+  unfold R_RH
   rw [ENNReal.tsum_eq_zero]
   exact ⟨fun h => ⟨fun z => one_ne_zero (h z)⟩, fun h z => (h.false z).elim⟩
 

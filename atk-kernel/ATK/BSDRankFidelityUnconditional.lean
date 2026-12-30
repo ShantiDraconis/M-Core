@@ -13,7 +13,7 @@ The finite-order clause follows from the independently proved Dirichlet bound. -
 theorem modularidade_of_rank (refinada : CurvaQ → Prop)
     (h : BSDRank (modeloPosto refinada)) : Modularidade := by
   intro E hE
-  have hE' := h ⟨E, hE⟩
+  have hE' := (bsdRank_iff_eq _).mp h ⟨E, hE⟩
   have hex : ∃ F : ℂ → ℂ, Continuacao E F := by
     by_contra hn
     simp only [modeloPosto, postoAnalitico, dif_neg hn] at hE'
