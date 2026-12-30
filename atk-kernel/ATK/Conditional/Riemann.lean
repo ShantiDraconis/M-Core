@@ -102,26 +102,39 @@ theorem riemann_conditional (hBridge : BaezDuarteCriterion) (hOpen : UniformLogB
   hBridge (DN_tendsto_zero hOpen)
 
 /-- Minimal convergence target; no prescribed rate. -/
-def WeakBound : Prop := ATK.OrientedZero.QualifiedZero .variational (⨅ N, DN N)
+def WeakBound : Prop := Tendsto DN atTop (𝓝 0)
+
+/-- Minimal convergence target; no prescribed rate. -/
+def WeakBoundQ : Prop := ATK.OrientedZero.QualifiedZero .variational (⨅ N, DN N)
 
 /-- Explicit material gap for the weak route. -/
 def GapCertificate : Prop := WeakBound
 
 /-- Exact equivalence for the unchanged concrete residual infimum. -/
-theorem weak_iff_tendsto : WeakBound ↔ Tendsto DN atTop (𝓝 0) := by
+theorem weak_iff_tendsto : WeakBoundQ ↔ Tendsto DN atTop (𝓝 0) := by
   rw [concrete_O1_iff_iInf_zero]
   exact ATK.OrientedZero.qualified_iff .variational _
 
 theorem gap_iff_tendsto : GapCertificate ↔ Tendsto DN atTop (𝓝 0) :=
-  weak_iff_tendsto
+  Iff.rfl
 
 theorem strong_implies_weak (h : UniformLogBound) : WeakBound :=
+  DN_tendsto_zero h
+
+theorem strong_implies_weakQ (h : UniformLogBound) : WeakBoundQ :=
   weak_iff_tendsto.mpr (DN_tendsto_zero h)
 
 /-- Conditional endpoint: the published bridge is not yet formalized here. -/
 theorem weak_endpoint (hBridge : BaezDuarteCriterion)
     (hGap : GapCertificate) : RiemannHypothesis :=
-  hBridge (gap_iff_tendsto.mp hGap)
+  hBridge hGap
+
+/-- Conditional endpoint: the published bridge is not yet formalized here. -/
+theorem weak_endpointQ (hBridge : BaezDuarteCriterion)
+    (hGap : GapCertificate) : RiemannHypothesis := by
+  first
+  | exact weak_endpoint
+  | (apply weak_endpoint <;> assumption)
 
 end ATK.Conditional.Riemann
 

@@ -40,6 +40,14 @@ def OSConverse (M : YMModel.{u, v, w}) : Prop :=
 theorem O8_de_clay {M : YMModel.{u, v, w}} (hC : OSConverse M) (h : ClayYM M) :
     ConstructiveYM4D M := by
   intro G hG
+  obtain ⟨T, hT, Δ, hΔ, hgap⟩ := h G hG
+  obtain ⟨μ, hOS, hc⟩ := hC G T hT Δ hΔ hgap
+  exact ⟨μ, hOS, Δ, hΔ, hc⟩
+
+/-- Com a recíproca de OS, o enunciado de Clay dá a construção 4D. -/
+theorem O8_de_clayQ {M : YMModel.{u, v, w}} (hC : OSConverse M) (h : ClayYMQ M) :
+    ConstructiveYM4DQ M := by
+  intro G hG
   obtain ⟨T, hT, Δ, hΔ, hgap⟩ := (physicalGapMargin_pos_iff M G).mp (h G hG)
   obtain ⟨μ, hOS, hc⟩ := hC G T hT Δ hΔ hgap
   exact (clusterRateMargin_pos_iff M G).mpr ⟨μ, hOS, Δ, hΔ, hc⟩
@@ -60,6 +68,16 @@ def ObstrucaoO8 (M : YMModel.{u, v, w}) : Prop :=
 
 /-- O8 ⟺ obstrução vazia. -/
 theorem O8_iff_sem_obstrucao (M : YMModel.{u, v, w}) : ConstructiveYM4D M ↔ ¬ ObstrucaoO8 M := by
+  constructor
+  · rintro h ⟨G, hG, hno⟩
+    obtain ⟨μ, hOS, m, hm, hc⟩ := h G hG
+    exact hno μ hOS m hm hc
+  · intro h G hG
+    exact Classical.byContradiction fun hne =>
+      h ⟨G, hG, fun μ hOS m hm hc => hne ⟨μ, hOS, m, hm, hc⟩⟩
+
+/-- O8 ⟺ obstrução vazia. -/
+theorem O8_iff_sem_obstrucaoQ (M : YMModel.{u, v, w}) : ConstructiveYM4DQ M ↔ ¬ ObstrucaoO8 M := by
   constructor
   · rintro h ⟨G, hG, hno⟩
     obtain ⟨μ, hOS, m, hm, hc⟩ := (clusterRateMargin_pos_iff M G).mp (h G hG)
@@ -105,7 +123,7 @@ theorem exactClusterEnvelope_positive (M : YMModel.{u,v,w}) (G : M.Group) :
       (le_sSup ⟨μ,hOS,m,hm,hc,rfl⟩)
 
 theorem O8_iff_exactClusterEnvelope (M : YMModel.{u,v,w}) :
-    ConstructiveYM4D M ↔ ∀ G, M.CompactSimple G → 0 < exactClusterEnvelope M G := by
+    ConstructiveYM4DQ M ↔ ∀ G, M.CompactSimple G → 0 < exactClusterEnvelope M G := by
   rw [constructiveYM4D_iff_classical M]
   constructor
   · intro h G hG

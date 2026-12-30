@@ -27,7 +27,7 @@ uma reformulação exata, não uma redução).
 namespace ATK.Conditional.Beal
 
 /-- Enunciado oficial preservado, em sua formulação clássica. -/
-def BealConjectureClassical : Prop :=
+def BealConjecture : Prop :=
   ∀ a b c x y z : ℕ, 0 < a → 0 < b → 0 < c → 2 < x → 2 < y → 2 < z →
     a ^ x + b ^ y = c ^ z → ∃ p : ℕ, p.Prime ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c
 
@@ -50,7 +50,7 @@ structure PrimitiveSextuple where
 
 /-- A formulação cardinal usa o conjunto real de testemunhas, não um
 contador de metadados nem um zero presumido. -/
-def BealConjecture : Prop := ATK.OrientedZero.QualifiedZero .diofantine (ENat.card PrimitiveSextuple)
+def BealConjectureQ : Prop := ATK.OrientedZero.QualifiedZero .diofantine (ENat.card PrimitiveSextuple)
 
 /-- Forma gcd (terminal `GCDLowerBoundProducer` do registro). -/
 def GCDLowerBound : Prop :=
@@ -80,7 +80,7 @@ theorem one_lt_gcd_iff {a b c : ℕ} (ha : 0 < a) :
     omega
 
 /-- A forma gcd é equivalente ao enunciado oficial. -/
-theorem classical_iff_gcdLowerBound : BealConjectureClassical ↔ GCDLowerBound := by
+theorem classical_iff_gcdLowerBound : BealConjecture ↔ GCDLowerBound := by
   constructor
   · intro h a b c x y z ha hb hc hx hy hz he
     exact (one_lt_gcd_iff ha).2 (h a b c x y z ha hb hc hx hy hz he)
@@ -88,11 +88,19 @@ theorem classical_iff_gcdLowerBound : BealConjectureClassical ↔ GCDLowerBound 
     exact (one_lt_gcd_iff ha).1 (h a b c x y z ha hb hc hx hy hz he)
 
 /-- A cardinalidade zero equivale à inexistência de testemunha primitiva. -/
-theorem beal_iff_empty : BealConjecture ↔ IsEmpty PrimitiveSextuple := by
-  unfold BealConjecture
+theorem beal_iff_empty : BealConjectureQ ↔ IsEmpty PrimitiveSextuple := by
+  unfold BealConjectureQ
   rw [ATK.OrientedZero.qualified_iff, ENat.card_eq_zero_iff_empty]
 
+/-- A forma gcd é equivalente ao enunciado oficial. -/
 theorem beal_iff_gcdLowerBound : BealConjecture ↔ GCDLowerBound := by
+  constructor
+  · intro h a b c x y z ha hb hc hx hy hz he
+    exact (one_lt_gcd_iff ha).2 (h a b c x y z ha hb hc hx hy hz he)
+  · intro h a b c x y z ha hb hc hx hy hz he
+    exact (one_lt_gcd_iff ha).1 (h a b c x y z ha hb hc hx hy hz he)
+
+theorem beal_iff_gcdLowerBoundQ : BealConjectureQ ↔ GCDLowerBound := by
   rw [beal_iff_empty]
   constructor
   · intro h a b c x y z ha hb hc hx hy hz he
@@ -106,8 +114,8 @@ theorem beal_iff_gcdLowerBound : BealConjecture ↔ GCDLowerBound := by
     rw [w.primitive] at hg
     omega
 
-theorem beal_iff_classical : BealConjecture ↔ BealConjectureClassical :=
-  beal_iff_gcdLowerBound.trans classical_iff_gcdLowerBound.symm
+theorem beal_iff_classical : BealConjectureQ ↔ BealConjecture :=
+  beal_iff_gcdLowerBoundQ.trans classical_iff_gcdLowerBound.symm
 
 /-- Fermat ⇒ gcd(x, y, z) ≤ 2 em toda solução (mesma prova de `ATK.Beal.exponent_gcd_le_two`). -/
 theorem exponent_gcd_le_two (hFLT : FermatLastTheorem)

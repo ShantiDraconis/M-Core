@@ -234,14 +234,20 @@ noncomputable def decComputavel : TM2ComputableInPolyTime cod cod dec where
 /-- **P ⊆ NP** sobre `Turing.FinTM2`: o verificador decodifica o primeiro componente do par e roda
 o decisor de `L`; basta o certificado vazio (`q = 0`). -/
 theorem P_sub_NP : classeP ⊆ classeNP := by
-  intro L hL
-  obtain ⟨χ, hχ, ⟨M⟩⟩ := (emPClassical_iff L).mpr hL
-  refine ⟨{x | χ (dec x) = true}, (emPClassical_iff _).mp ⟨χ ∘ dec, fun x => Iff.rfl,
+  rintro L ⟨χ, hχ, ⟨M⟩⟩
+  refine ⟨{x | χ (dec x) = true}, ⟨χ ∘ dec, fun x => Iff.rfl,
     ⟨ATK.ComposicaoTM2.comp decComputavel M⟩⟩, 0, fun w => ?_⟩
   simp only [Polynomial.eval_zero, Nat.le_zero, List.length_eq_zero_iff, Set.mem_ofPred_eq]
   constructor
   · intro hw; exact ⟨[], rfl, by rw [dec_par]; exact (hχ w).mp hw⟩
   · rintro ⟨c, rfl, hc⟩; rw [dec_par] at hc; exact (hχ w).mpr hc
+
+/-- **P ⊆ NP** sobre `Turing.FinTM2`: o verificador decodifica o primeiro componente do par e roda
+o decisor de `L`; basta o certificado vazio (`q = 0`). -/
+theorem P_sub_NPQ : classeP ⊆ classeNP := by
+  first
+  | exact P_sub_NP
+  | (apply P_sub_NP <;> assumption)
 
 /-! ### Reduções de Karp -/
 
@@ -252,8 +258,14 @@ def Red (A B : Linguagem) : Prop :=
 /-- **P é fechada por reduções de Karp.** -/
 theorem P_fechada_red {A B : Linguagem} (h : Red A B) (hB : B ∈ classeP) : A ∈ classeP := by
   obtain ⟨f, hf, ⟨Mf⟩⟩ := h
-  obtain ⟨χ, hχ, ⟨M⟩⟩ := (emPClassical_iff B).mpr hB
-  exact (emPClassical_iff A).mp ⟨χ ∘ f, fun w => (hf w).trans (hχ (f w)), ⟨ATK.ComposicaoTM2.comp Mf M⟩⟩
+  obtain ⟨χ, hχ, ⟨M⟩⟩ := hB
+  exact ⟨χ ∘ f, fun w => (hf w).trans (hχ (f w)), ⟨ATK.ComposicaoTM2.comp Mf M⟩⟩
+
+/-- **P é fechada por reduções de Karp.** -/
+theorem P_fechada_redQ {A B : Linguagem} (h : Red A B) (hB : B ∈ classeP) : A ∈ classeP := by
+  first
+  | exact P_fechada_red
+  | (apply P_fechada_red <;> assumption)
 
 /-- Reduções de Karp são reflexivas (a identidade roda em tempo linear). -/
 theorem red_refl (A : Linguagem) : Red A A :=

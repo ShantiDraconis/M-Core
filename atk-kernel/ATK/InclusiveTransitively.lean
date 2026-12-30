@@ -15,7 +15,6 @@ theorem hodge_middle_cardinality_exact (H : ATK.Conditional.Hodge.HodgeModel.{0,
     ATK.OrientedZero.QualifiedZero .algebraicCycle (hodgeResidual H) ↔ ¬ ObstrucaoHodgeMeio H := by
   rw [hodgeResidual_iff]
   change ATK.Conditional.Hodge.MiddleCodimension H ↔ ¬ ObstrucaoHodgeMeio H
-  rw [ATK.Conditional.Hodge.middleClassical_iff H]
   constructor
   · rintro h ⟨X,hs,p,a,hl,hh,ha,hn⟩
     exact hn (h X hs p a hl hh ha)
@@ -27,7 +26,7 @@ theorem bsd_residual_bounds_exact :
     ((∀ E, 2≤ATK.BSDRefinada.modeloCompleto.analyticRank E →
       ATK.OrientedZero.QualifiedZero .arithmeticRank (rankResidual ATK.BSDRefinada.modeloCompleto E)) ∧
       BSD.produtorO7 ATK.BSDRefinada.modeloCompleto) ↔
-      ¬ ObstrucaoBSDResiduo ATK.BSDRefinada.modeloCompleto := by
+      ¬ ObstrucaoBSDResiduoQ ATK.BSDRefinada.modeloCompleto := by
   rw [obstrucaoBSDResiduo_iff_classical]
   constructor
   · rintro ⟨h,hF⟩ ⟨E,⟨h2,hne⟩|hf⟩
@@ -57,11 +56,12 @@ namespace ATK.ResiduoYM
 open ATK.ClosedMathReal
 theorem positive_margin_exact (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) :
     (∀ G, Y.CompactSimple G → 0 < ymMargin Y G) ↔ ¬ ObstrucaoO8 Y := by
-  exact O8_iff_sem_obstrucao Y
+  exact O8_iff_sem_obstrucaoQ Y
 theorem positive_margin_clay_iff (Y : ATK.Conditional.YangMills.YMModel.{0,0,0})
     (hB7 : ATK.Conditional.YangMills.OSReconstruction Y) (hC : OSConverse Y) :
-    (∀ G, Y.CompactSimple G → 0 < ymMargin Y G) ↔ ATK.Conditional.YangMills.ClayYM Y :=
-  (positive_margin_exact Y).trans ((O8_iff_sem_obstrucao Y).symm.trans (ym_iff_O8 hB7 hC).symm)
+    (∀ G, Y.CompactSimple G → 0 < ymMargin Y G) ↔ ATK.Conditional.YangMills.ClayYMQ Y :=
+  ((ATK.Conditional.YangMills.constructiveYM4D_iff_classical Y).trans (ym_iff_O8 hB7 hC).symm).trans
+    (ATK.Conditional.YangMills.clayYM_iff_classical Y).symm
 end ATK.ResiduoYM
 
 

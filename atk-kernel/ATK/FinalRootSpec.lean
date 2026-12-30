@@ -236,10 +236,10 @@ theorem alvo_classico_de_final_root
     {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}} {c f pr e : Prop}
     (r : FINAL_ROOT (SReal H Y c f pr e)) :
-      (RiemannHypothesis ∧ ATK.Conditional.Beal.BealConjectureClassical ∧ ATK.ClosedMathReal.NSReal ∧
+      (RiemannHypothesis ∧ ATK.Conditional.Beal.BealConjecture ∧ ATK.ClosedMathReal.NSReal ∧
         ATK.LigacaoPNP.PneNPClassical ∧ ATK.BSDRefinada.ClayBSDCompleto) ∧
-      ATK.Conditional.Hodge.HodgeConjectureClassical H ∧
-      ATK.Conditional.YangMills.ClayYMClassical Y :=
+      ATK.Conditional.Hodge.HodgeConjecture H ∧
+      ATK.Conditional.YangMills.ClayYM Y :=
   (ATK.ClosedMathReal.alvo_iff_formulacoes_classicas H Y).mp (alvo_de_final_root_real r)
 
 end ATK.FinalRootSpec
@@ -257,7 +257,7 @@ theorem final_root_from_evidence
     (h : ∀ i, i ≠ .nsB3 → i ≠ .mordellWeil → (v i).ready) :
     Nonempty (FINAL_ROOT (SReal H Y c f pr e)) :=
   (final_root_real_nonempty_iff H Y c f pr e).mpr
-    ⟨hc,hf,hp,he,ATK.ClosedMathReal.lacunas_from_evidence v h⟩
+    ⟨hc,hf,hp,he,(ATK.ClosedMathReal.lacunas_from_evidence v h).toLacunas⟩
 
 end ATK.FinalRootSpec
 #print axioms ATK.FinalRootSpec.final_root_from_evidence

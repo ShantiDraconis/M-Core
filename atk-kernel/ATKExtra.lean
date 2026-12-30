@@ -457,5 +457,6 @@ import ATK.DLVP.Landau
 import ATK.DLVP.Regiao
 import ATK.Oraculo.RegiaoDLVP20261229
 import ATK.OrientedZero
+import ATK.NSFechamentoC
 import ATK.VetorEstrutural
 import ATK.VetorEstruturalRH

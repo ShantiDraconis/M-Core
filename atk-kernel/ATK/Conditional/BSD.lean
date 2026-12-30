@@ -38,6 +38,10 @@ structure BSDModel where
 
 /-- Parte de posto do enunciado. -/
 def BSDRank (M : BSDModel.{u}) : Prop :=
+  ∀ E, M.analyticRank E = M.rank E
+
+/-- Parte de posto do enunciado. -/
+def BSDRankQ (M : BSDModel.{u}) : Prop :=
   ∀ E, ATK.OrientedZero.QualifiedZero .arithmeticRank ((M.analyticRank E : ℤ) - (M.rank E : ℤ))
 
 /-- Enunciado-alvo completo (posto + fórmula refinada). -/
@@ -50,6 +54,10 @@ def GrossZagierKolyvagin (M : BSDModel.{u}) : Prop :=
 
 /-- HIPÓTESE ABERTA: posto analítico ≥ 2. -/
 def RankOpen (M : BSDModel.{u}) : Prop :=
+  ∀ E, 2 ≤ M.analyticRank E → M.rank E = M.analyticRank E
+
+/-- HIPÓTESE ABERTA: posto analítico ≥ 2. -/
+def RankOpenQ (M : BSDModel.{u}) : Prop :=
   ∀ E, 2 ≤ M.analyticRank E → ATK.OrientedZero.QualifiedZero .arithmeticRank ((M.rank E : ℤ) - (M.analyticRank E : ℤ))
 
 /-- Integer lattice rigidity: the strict unit absolute-gap criterion is exactly equality. -/
@@ -60,14 +68,14 @@ theorem absRankGap_lt_one_iff (a b : ℕ) :
 
 /-- Fidelity to the original universal rank equation. -/
 theorem bsdRank_iff_eq (M : BSDModel.{u}) :
-    BSDRank M ↔ ∀ E, M.analyticRank E = M.rank E := by
-  unfold BSDRank
+    BSDRankQ M ↔ ∀ E, M.analyticRank E = M.rank E := by
+  unfold BSDRankQ
   simp only [ATK.OrientedZero.qualified_iff, sub_eq_zero, Int.ofNat_inj]
 
 /-- Fidelity to the original residual rank equation. -/
 theorem rankOpen_iff_eq (M : BSDModel.{u}) :
-    RankOpen M ↔ ∀ E, 2 ≤ M.analyticRank E → M.rank E = M.analyticRank E := by
-  unfold RankOpen
+    RankOpenQ M ↔ ∀ E, 2 ≤ M.analyticRank E → M.rank E = M.analyticRank E := by
+  unfold RankOpenQ
   simp only [ATK.OrientedZero.qualified_iff, sub_eq_zero, Int.ofNat_inj]
 
 /-- HIPÓTESE ABERTA: fórmula refinada. -/
@@ -76,6 +84,13 @@ def RefinedOpen (M : BSDModel.{u}) : Prop :=
 
 theorem bsd_rank_conditional {M : BSDModel.{u}}
     (hBridge : GrossZagierKolyvagin M) (hOpen : RankOpen M) : BSDRank M := by
+  intro E
+  by_cases h : M.analyticRank E ≤ 1
+  · exact (hBridge E h).symm
+  · exact (hOpen E (by omega)).symm
+
+theorem bsd_rank_conditionalQ {M : BSDModel.{u}}
+    (hBridge : GrossZagierKolyvagin M) (hOpen : RankOpenQ M) : BSDRankQ M := by
   rw [bsdRank_iff_eq]
   rw [rankOpen_iff_eq] at hOpen
   intro E
