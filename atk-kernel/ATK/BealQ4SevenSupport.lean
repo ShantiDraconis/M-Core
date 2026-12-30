@@ -114,3 +114,86 @@ theorem beal_integral_residual_zero_or_unit_margin
 #print axioms q4_seven_divides_of_three_dvd_u
 #print axioms q4_seven_divides_of_even_v
 end ATK.BealFermatDescent
+
+namespace ATK.BealFermatDescent
+
+/-- A single finite-field exclusion transports to every multiple of the
+specified cubic exponents. The fourth base is not normalized to a unit;
+divisibility is the conclusion. -/
+theorem q4_even_lift_prime_divides
+    {p d e a b c u v w : ℕ} (hp : p.Prime)
+    (hns : ∀ t : ZMod p, t^4 ≠ 3)
+    (hd : 0<d) (he : 0<e)
+    (htable : ∀ A B C : ZMod p, B ≠ 0 → C ≠ 0 →
+      A^4+B^(3*d)=C^(3*e) → A=0)
+    (ha : 0<a) (hb : 0<b) (hu : 0<u) (haeven : 2∣a) (hab : a.Coprime b)
+    (heq : a^(4*u)+b^(3*v)=c^(3*w)) (hv : d∣v) (hw : e∣w) :
+    p∣a := by
+  obtain ⟨j,hj⟩ := hv
+  obtain ⟨k,hk⟩ := hw
+  have hs := q4_cubic_signature_fourth_nonresidue_support ha hb hu haeven hab heq p hp hns
+  have hB : ((b^j:ℕ):ZMod p) ≠ 0 := by
+    intro hz
+    apply hs.1
+    apply (ZMod.natCast_eq_zero_iff (b^v) p).mp
+    rw [hj,mul_comm d j,pow_mul,Nat.cast_pow,hz,zero_pow hd.ne']
+  have hC : ((c^k:ℕ):ZMod p) ≠ 0 := by
+    intro hz
+    apply hs.2
+    apply (ZMod.natCast_eq_zero_iff (c^w) p).mp
+    rw [hk,mul_comm e k,pow_mul,Nat.cast_pow,hz,zero_pow he.ne']
+  have hnew : (a^u)^4+(b^j)^(3*d)=(c^k)^(3*e) := by
+    rw [←pow_mul,←pow_mul,←pow_mul,mul_comm u 4]
+    rw [hj,hk] at heq
+    convert heq using 1 <;> congr 1 <;> ring
+  have hcast : (((a^u:ℕ):ZMod p)^4)+(((b^j:ℕ):ZMod p)^(3*d))=
+      ((c^k:ℕ):ZMod p)^(3*e) := by
+    simpa only [Nat.cast_add,Nat.cast_pow] using congrArg (fun n:ℕ => (n:ZMod p)) hnew
+  exact hp.dvd_of_dvd_pow ((ZMod.natCast_eq_zero_iff (a^u) p).mp (htable _ _ _ hB hC hcast))
+
+theorem q4_mod_five_even_lifts :
+    ∀ A B C : ZMod 5, B≠0 → C≠0 → A^4+B^6=C^6 → A=0 := by decide
+
+theorem q4_mod_nineteen_lifts :
+    ∀ A B C : ZMod 19, B≠0 → C≠0 → A^4+B^9=C^18 → A=0 := by decide
+
+theorem q4_five_divides_of_even_vw {a b c u v w : ℕ}
+    (ha : 0<a) (hb : 0<b) (hu : 0<u) (haeven : 2∣a) (hab : a.Coprime b)
+    (heq : a^(4*u)+b^(3*v)=c^(3*w)) (hv : 2∣v) (hw : 2∣w) : 5∣a :=
+  q4_even_lift_prime_divides (by decide : Nat.Prime 5)
+    (by decide : ∀ t : ZMod 5, t^4 ≠ 3) (by decide : 0<2) (by decide : 0<2)
+    q4_mod_five_even_lifts ha hb hu haeven hab heq hv hw
+
+theorem q4_nineteen_divides_of_three_six_lifts {a b c u v w : ℕ}
+    (ha : 0<a) (hb : 0<b) (hu : 0<u) (haeven : 2∣a) (hab : a.Coprime b)
+    (heq : a^(4*u)+b^(3*v)=c^(3*w)) (hv : 3∣v) (hw : 6∣w) : 19∣a :=
+  q4_even_lift_prime_divides (by decide : Nat.Prime 19)
+    (by decide : ∀ t : ZMod 19, t^4 ≠ 3) (by decide : 0<3) (by decide : 0<6)
+    q4_mod_nineteen_lifts ha hb hu haeven hab heq hv hw
+
+#print axioms q4_even_lift_prime_divides
+#print axioms q4_mod_five_even_lifts
+#print axioms q4_mod_nineteen_lifts
+#print axioms q4_five_divides_of_even_vw
+#print axioms q4_nineteen_divides_of_three_six_lifts
+end ATK.BealFermatDescent
+
+namespace ATK.BealFermatDescent
+
+/-- Simultaneous lifted signatures force the full coprime product,
+rather than three disconnected modular obligations. -/
+theorem q4_three_prime_product_of_six_lifts {a b c u v w : ℕ}
+    (ha : 0<a) (hb : 0<b) (hu : 0<u) (haeven : 2∣a) (hab : a.Coprime b)
+    (heq : a^(4*u)+b^(3*v)=c^(3*w)) (hv : 6∣v) (hw : 6∣w) :
+    665∣a := by
+  have hv2 : 2∣v := dvd_trans (by decide : 2∣6) hv
+  have hw2 : 2∣w := dvd_trans (by decide : 2∣6) hw
+  have hv3 : 3∣v := dvd_trans (by decide : 3∣6) hv
+  have h5 := q4_five_divides_of_even_vw ha hb hu haeven hab heq hv2 hw2
+  have h7 := q4_seven_divides_of_even_v ha hb hu haeven hab heq hv2
+  have h19 := q4_nineteen_divides_of_three_six_lifts ha hb hu haeven hab heq hv3 hw
+  have h35 : 35∣a := (by decide : Nat.Coprime 5 7).mul_dvd_of_dvd_of_dvd h5 h7
+  exact (by decide : Nat.Coprime 35 19).mul_dvd_of_dvd_of_dvd h35 h19
+
+#print axioms q4_three_prime_product_of_six_lifts
+end ATK.BealFermatDescent
