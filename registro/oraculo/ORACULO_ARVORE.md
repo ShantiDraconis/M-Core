@@ -1,5 +1,7 @@
 # Oráculo: árvore de goals do FINAL_ROOT real (29/12/2026)
 
+> **Atualização 30/12:** a [reconciliação atual das 11 folhas](FOLHAS_RECONCILIADAS_20261230.md) substitui a descrição antiga dos tipos reduzidos; o mapa bruto abaixo permanece histórico. Nenhuma folha está incondicionalmente preenchida.
+
 Gerado por `atk-kernel/mcnf/oraculo_arvore.py` a partir do ambiente compilado do kernel. Delta do registro: 0.
 
 - Declarações do kernel até o FINAL_ROOT: 218 ({'inductive': 13, 'def': 152, 'ctor': 12, 'theorem': 40, 'rec': 1}); axiomas fora do padrão: nenhum.

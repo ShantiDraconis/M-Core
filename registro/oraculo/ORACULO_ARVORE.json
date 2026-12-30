@@ -1,1604 +1,1618 @@
 {
- "schema": "mcore.registro.v1/oraculo-arvore",
- "gerado_por": "atk-kernel/mcnf/oraculo_arvore.py",
- "estados": [
-  "OPEN_MATH",
-  "PARAMETER_UNRESOLVED",
-  "WITNESS_REQUIRED",
-  "PROOF_REQUIRED",
-  "VERIFICATION_REQUIRED",
-  "REFUTED",
-  "VERIFIED",
-  "CLOSED_MATH",
-  "CLOSED_AXIOM"
- ],
- "regra_axioma": {
-  "arquivo": "atk-kernel/ATK/Axiomas/",
-  "estado": "CLOSED_AXIOM(lista de #print axioms)",
-  "rejeita": "axioma igual ou equivalente por prova curta à obrigação",
-  "proibido": [
-   "native_decide",
-   "implemented_by",
-   "unsafe",
-   "extern",
-   "debug.skipKernelTC"
+  "schema": "mcore.registro.v1/oraculo-arvore",
+  "gerado_por": "atk-kernel/mcnf/oraculo_arvore.py",
+  "estados": [
+    "OPEN_MATH",
+    "PARAMETER_UNRESOLVED",
+    "WITNESS_REQUIRED",
+    "PROOF_REQUIRED",
+    "VERIFICATION_REQUIRED",
+    "REFUTED",
+    "VERIFIED",
+    "CLOSED_MATH",
+    "CLOSED_AXIOM"
   ],
-  "axiomas_criados_nesta_rodada": []
- },
- "mapa": {
-  "declaracoes_ate_FINAL_ROOT": 218,
-  "por_tipo": {
-   "inductive": 13,
-   "def": 152,
-   "ctor": 12,
-   "theorem": 40,
-   "rec": 1
+  "regra_axioma": {
+    "arquivo": "atk-kernel/ATK/Axiomas/",
+    "estado": "CLOSED_AXIOM(lista de #print axioms)",
+    "rejeita": "axioma igual ou equivalente por prova curta à obrigação",
+    "proibido": [
+      "native_decide",
+      "implemented_by",
+      "unsafe",
+      "extern",
+      "debug.skipKernelTC"
+    ],
+    "axiomas_criados_nesta_rodada": []
   },
-  "axiomas_fora_do_padrao": [],
-  "arquivo": "registro/oraculo/topo.tsv",
-  "sha256": "fce3acae1064572fa23c2f990c09f5ce7ecd34dc0eb2840c6a79219ff6d6e6d5"
- },
- "arvore": {
-  "raiz": "Nonempty (FINAL_ROOT (SReal H Y c f pr e))",
-  "filhos": [
-   "complete",
-   "faithful",
-   "provenance",
-   "empiricalValidation",
-   "Lacunas H Y"
+  "mapa": {
+    "declaracoes_ate_FINAL_ROOT": 218,
+    "por_tipo": {
+      "inductive": 13,
+      "def": 152,
+      "ctor": 12,
+      "theorem": 40,
+      "rec": 1
+    },
+    "axiomas_fora_do_padrao": [],
+    "arquivo": "registro/oraculo/topo.tsv",
+    "sha256": "fce3acae1064572fa23c2f990c09f5ce7ecd34dc0eb2840c6a79219ff6d6e6d5"
+  },
+  "arvore": {
+    "raiz": "Nonempty (FINAL_ROOT (SReal H Y c f pr e))",
+    "filhos": [
+      "complete",
+      "faithful",
+      "provenance",
+      "empiricalValidation",
+      "Lacunas H Y"
+    ],
+    "lacunas": [
+      {
+        "no": "ATK.ClosedMathReal.Lacunas.rh",
+        "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+        "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.RH.produtor",
+        "estado": "OPEN_MATH",
+        "termo": null,
+        "termo_vetor": {
+          "lei": "mcore.vetor.v1",
+          "classe_da_lacuna": "termo_formal",
+          "projecao_escalar": {
+            "caminho": "/arvore/lacunas/0/termo",
+            "valor": "null"
+          },
+          "v": {
+            "estado": "indeterminado",
+            "expressao": "termo formal 'termo' em /arvore/lacunas/0/termo não identificado",
+            "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
+          },
+          "D": {
+            "estado": "indeterminado",
+            "expressao": "tipo Lean do termo",
+            "condicao_de_resolucao": "identificação do termo"
+          },
+          "C": {
+            "estado": "determinado",
+            "valor": "termo formal (Lean)",
+            "base": "classe da chave"
+          },
+          "S": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "O": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "L": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "U": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "M": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "R": {
+            "estado": "indeterminado",
+            "expressao": "termo ausente em 'termo' em /arvore/lacunas/0/termo",
+            "condicao_de_resolucao": "extração ou construção do termo"
+          },
+          "Λ": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, sem comportamento assintótico"
+          },
+          "K": {
+            "estado": "indeterminado",
+            "expressao": "operador de extração ou construção do termo",
+            "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
+          },
+          "I": {
+            "estado": "determinado",
+            "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
+            "base": "integridade demonstrativa"
+          },
+          "E": {
+            "estado": "indeterminada",
+            "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/0/termo",
+            "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
+          },
+          "contexto_na_fonte": {
+            "estado": "OPEN_MATH",
+            "nota": "equivalente ao enunciado do problema: ATK.Termos.RH.exato, ATK.ClosedMathReal.lacuna_rh_iff"
+          },
+          "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/0/termo; explicação na fonte: estado=OPEN_MATH; nota=equivalente ao enunciado do problema: ATK.Termos.RH.exato, ATK.ClosedMathReal.lacuna_rh_iff",
+          "condicao_de_resolucao": "termo identificado e verificado no kernel"
+        },
+        "nota": "equivalente ao enunciado do problema: ATK.Termos.RH.exato, ATK.ClosedMathReal.lacuna_rh_iff",
+        "fechadores_no_kernel": [],
+        "equivalencias_no_kernel": [
+          {
+            "teorema": "ATK.Termos.RH.exato",
+            "equivalente_a": "RiemannHypothesis"
+          },
+          {
+            "teorema": "ATK.ClosedMathReal.lacuna_rh_iff",
+            "equivalente_a": "RiemannHypothesis"
+          }
+        ],
+        "unica_candidata_e_a_propria_folha": true
+      },
+      {
+        "no": "ATK.ClosedMathReal.Lacunas.beal",
+        "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+        "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.Beal.produtor",
+        "estado": "OPEN_MATH",
+        "termo": null,
+        "termo_vetor": {
+          "lei": "mcore.vetor.v1",
+          "classe_da_lacuna": "termo_formal",
+          "projecao_escalar": {
+            "caminho": "/arvore/lacunas/1/termo",
+            "valor": "null"
+          },
+          "v": {
+            "estado": "indeterminado",
+            "expressao": "termo formal 'termo' em /arvore/lacunas/1/termo não identificado",
+            "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
+          },
+          "D": {
+            "estado": "indeterminado",
+            "expressao": "tipo Lean do termo",
+            "condicao_de_resolucao": "identificação do termo"
+          },
+          "C": {
+            "estado": "determinado",
+            "valor": "termo formal (Lean)",
+            "base": "classe da chave"
+          },
+          "S": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "O": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "L": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "U": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "M": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "R": {
+            "estado": "indeterminado",
+            "expressao": "termo ausente em 'termo' em /arvore/lacunas/1/termo",
+            "condicao_de_resolucao": "extração ou construção do termo"
+          },
+          "Λ": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, sem comportamento assintótico"
+          },
+          "K": {
+            "estado": "indeterminado",
+            "expressao": "operador de extração ou construção do termo",
+            "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
+          },
+          "I": {
+            "estado": "determinado",
+            "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
+            "base": "integridade demonstrativa"
+          },
+          "E": {
+            "estado": "indeterminada",
+            "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/1/termo",
+            "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
+          },
+          "contexto_na_fonte": {
+            "estado": "OPEN_MATH",
+            "nota": "equivalente ao enunciado do problema: ATK.ClosedMathReal.lacuna_beal_iff, ATK.Termos.Beal.exato"
+          },
+          "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/1/termo; explicação na fonte: estado=OPEN_MATH; nota=equivalente ao enunciado do problema: ATK.ClosedMathReal.lacuna_beal_iff, ATK.Termos.Beal.exato",
+          "condicao_de_resolucao": "termo identificado e verificado no kernel"
+        },
+        "nota": "equivalente ao enunciado do problema: ATK.ClosedMathReal.lacuna_beal_iff, ATK.Termos.Beal.exato",
+        "fechadores_no_kernel": [],
+        "equivalencias_no_kernel": [
+          {
+            "teorema": "ATK.ClosedMathReal.lacuna_beal_iff",
+            "equivalente_a": "ATK.Conditional.Beal.BealConjecture"
+          },
+          {
+            "teorema": "ATK.Termos.Beal.exato",
+            "equivalente_a": "ATK.Conditional.Beal.BealConjecture"
+          }
+        ],
+        "unica_candidata_e_a_propria_folha": true
+      },
+      {
+        "no": "ATK.ClosedMathReal.Lacunas.nsB3",
+        "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+        "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.NS.ponteB3 ATK.LigacaoNS.modeloNS",
+        "estado": "CLOSED_MATH",
+        "termo": "ATK.ObligationsClosed.B3",
+        "nota": "fechado por termo do kernel",
+        "fechadores_no_kernel": [],
+        "equivalencias_no_kernel": [],
+        "unica_candidata_e_a_propria_folha": false
+      },
+      {
+        "no": "ATK.ClosedMathReal.Lacunas.nsO3",
+        "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+        "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.NS.produtorO3 ATK.LigacaoNS.modeloNS",
+        "estado": "OPEN_MATH",
+        "termo": null,
+        "termo_vetor": {
+          "lei": "mcore.vetor.v1",
+          "classe_da_lacuna": "termo_formal",
+          "projecao_escalar": {
+            "caminho": "/arvore/lacunas/3/termo",
+            "valor": "null"
+          },
+          "v": {
+            "estado": "indeterminado",
+            "expressao": "termo formal 'termo' em /arvore/lacunas/3/termo não identificado",
+            "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
+          },
+          "D": {
+            "estado": "indeterminado",
+            "expressao": "tipo Lean do termo",
+            "condicao_de_resolucao": "identificação do termo"
+          },
+          "C": {
+            "estado": "determinado",
+            "valor": "termo formal (Lean)",
+            "base": "classe da chave"
+          },
+          "S": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "O": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "L": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "U": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "M": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "R": {
+            "estado": "indeterminado",
+            "expressao": "termo ausente em 'termo' em /arvore/lacunas/3/termo",
+            "condicao_de_resolucao": "extração ou construção do termo"
+          },
+          "Λ": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, sem comportamento assintótico"
+          },
+          "K": {
+            "estado": "indeterminado",
+            "expressao": "operador de extração ou construção do termo",
+            "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
+          },
+          "I": {
+            "estado": "determinado",
+            "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
+            "base": "integridade demonstrativa"
+          },
+          "E": {
+            "estado": "indeterminada",
+            "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/3/termo",
+            "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
+          },
+          "contexto_na_fonte": {
+            "estado": "OPEN_MATH",
+            "nota": "nenhuma premissa no kernel além da própria folha"
+          },
+          "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/3/termo; explicação na fonte: estado=OPEN_MATH; nota=nenhuma premissa no kernel além da própria folha",
+          "condicao_de_resolucao": "termo identificado e verificado no kernel"
+        },
+        "nota": "nenhuma premissa no kernel além da própria folha",
+        "fechadores_no_kernel": [],
+        "equivalencias_no_kernel": [],
+        "unica_candidata_e_a_propria_folha": true
+      },
+      {
+        "no": "ATK.ClosedMathReal.Lacunas.pnp",
+        "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+        "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+        "estado": "OPEN_MATH",
+        "termo": null,
+        "termo_vetor": {
+          "lei": "mcore.vetor.v1",
+          "classe_da_lacuna": "termo_formal",
+          "projecao_escalar": {
+            "caminho": "/arvore/lacunas/4/termo",
+            "valor": "null"
+          },
+          "v": {
+            "estado": "indeterminado",
+            "expressao": "termo formal 'termo' em /arvore/lacunas/4/termo não identificado",
+            "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
+          },
+          "D": {
+            "estado": "indeterminado",
+            "expressao": "tipo Lean do termo",
+            "condicao_de_resolucao": "identificação do termo"
+          },
+          "C": {
+            "estado": "determinado",
+            "valor": "termo formal (Lean)",
+            "base": "classe da chave"
+          },
+          "S": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "O": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "L": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "U": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "M": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "R": {
+            "estado": "indeterminado",
+            "expressao": "termo ausente em 'termo' em /arvore/lacunas/4/termo",
+            "condicao_de_resolucao": "extração ou construção do termo"
+          },
+          "Λ": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, sem comportamento assintótico"
+          },
+          "K": {
+            "estado": "indeterminado",
+            "expressao": "operador de extração ou construção do termo",
+            "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
+          },
+          "I": {
+            "estado": "determinado",
+            "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
+            "base": "integridade demonstrativa"
+          },
+          "E": {
+            "estado": "indeterminada",
+            "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/4/termo",
+            "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
+          },
+          "contexto_na_fonte": {
+            "estado": "OPEN_MATH",
+            "nota": "equivalente ao enunciado do problema: ATK.ClosedMathReal.lacuna_pnp_iff"
+          },
+          "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/4/termo; explicação na fonte: estado=OPEN_MATH; nota=equivalente ao enunciado do problema: ATK.ClosedMathReal.lacuna_pnp_iff",
+          "condicao_de_resolucao": "termo identificado e verificado no kernel"
+        },
+        "nota": "equivalente ao enunciado do problema: ATK.ClosedMathReal.lacuna_pnp_iff",
+        "fechadores_no_kernel": [],
+        "equivalencias_no_kernel": [
+          {
+            "teorema": "ATK.ClosedMathReal.lacuna_pnp_iff",
+            "equivalente_a": "ATK.LigacaoPNP.PneNP"
+          }
+        ],
+        "unica_candidata_e_a_propria_folha": true
+      },
+      {
+        "no": "ATK.ClosedMathReal.Lacunas.modularidade",
+        "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+        "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.LigacaoBSD.Modularidade",
+        "estado": "PROOF_REQUIRED",
+        "termo": "ATK.BSDContinuationBound.modularidade_of_refined",
+        "nota": "reduzido ao campo bsdO7",
+        "fechadores_no_kernel": [
+          {
+            "teorema": "ATK.BSDContinuationBound.modularidade_of_refined",
+            "premissas": [
+              {
+                "premissa": "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto",
+                "classe": "mais forte (premissa → folha)"
+              }
+            ]
+          },
+          {
+            "teorema": "ATK.LigacaoBSDTestes.modularidade_de_continuacao",
+            "premissas": [
+              {
+                "premissa": "∀ (W : WeierstrassCurve ℚ), W.IsElliptic → ∃ F, ATK.LigacaoBSD.Continuacao W F",
+                "classe": "mais forte (premissa → folha)"
+              },
+              {
+                "premissa": "∀ (W : WeierstrassCurve ℚ), W.IsElliptic → ∃ s₀, LSeriesSummable (ATK.LigacaoBSDTestes.coef W) s₀",
+                "classe": "mais forte (premissa → folha)"
+              }
+            ]
+          }
+        ],
+        "equivalencias_no_kernel": [
+          {
+            "teorema": "ATK.BSDContinuationBound.modularidade_iff_continuation",
+            "equivalente_a": "∀ (E : WeierstrassCurve ℚ), E.IsElliptic → ∃ F, ATK.LigacaoBSD.Continuacao E F"
+          }
+        ],
+        "unica_candidata_e_a_propria_folha": false
+      },
+      {
+        "no": "ATK.ClosedMathReal.Lacunas.mordellWeil",
+        "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+        "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.LigacaoBSD.MordellWeil",
+        "estado": "CLOSED_MATH",
+        "termo": "ATK.MordellWeilGeral.mordellWeil",
+        "nota": "fechado por termo do kernel",
+        "fechadores_no_kernel": [
+          {
+            "teorema": "ATK.MordellWeilGeral.mordellWeil",
+            "premissas": []
+          },
+          {
+            "teorema": "ATK.BSDInvariantes.mordellWeil_of_fraco",
+            "premissas": [
+              {
+                "premissa": "ATK.BSDInvariantes.MordellWeilFraco",
+                "classe": "mais forte (premissa → folha)"
+              }
+            ]
+          }
+        ],
+        "equivalencias_no_kernel": [],
+        "unica_candidata_e_a_propria_folha": false
+      },
+      {
+        "no": "ATK.ClosedMathReal.Lacunas.bsdB6",
+        "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+        "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.BSD.ponteB6 ATK.BSDRefinada.modeloCompleto",
+        "estado": "OPEN_MATH",
+        "termo": null,
+        "termo_vetor": {
+          "lei": "mcore.vetor.v1",
+          "classe_da_lacuna": "termo_formal",
+          "projecao_escalar": {
+            "caminho": "/arvore/lacunas/7/termo",
+            "valor": "null"
+          },
+          "v": {
+            "estado": "indeterminado",
+            "expressao": "termo formal 'termo' em /arvore/lacunas/7/termo não identificado",
+            "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
+          },
+          "D": {
+            "estado": "indeterminado",
+            "expressao": "tipo Lean do termo",
+            "condicao_de_resolucao": "identificação do termo"
+          },
+          "C": {
+            "estado": "determinado",
+            "valor": "termo formal (Lean)",
+            "base": "classe da chave"
+          },
+          "S": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "O": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "L": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "U": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "M": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "R": {
+            "estado": "indeterminado",
+            "expressao": "termo ausente em 'termo' em /arvore/lacunas/7/termo",
+            "condicao_de_resolucao": "extração ou construção do termo"
+          },
+          "Λ": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, sem comportamento assintótico"
+          },
+          "K": {
+            "estado": "indeterminado",
+            "expressao": "operador de extração ou construção do termo",
+            "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
+          },
+          "I": {
+            "estado": "determinado",
+            "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
+            "base": "integridade demonstrativa"
+          },
+          "E": {
+            "estado": "indeterminada",
+            "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/7/termo",
+            "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
+          },
+          "contexto_na_fonte": {
+            "estado": "OPEN_MATH",
+            "nota": "nenhuma premissa no kernel além da própria folha"
+          },
+          "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/7/termo; explicação na fonte: estado=OPEN_MATH; nota=nenhuma premissa no kernel além da própria folha",
+          "condicao_de_resolucao": "termo identificado e verificado no kernel"
+        },
+        "nota": "nenhuma premissa no kernel além da própria folha",
+        "fechadores_no_kernel": [],
+        "equivalencias_no_kernel": [],
+        "unica_candidata_e_a_propria_folha": true
+      },
+      {
+        "no": "ATK.ClosedMathReal.Lacunas.bsdO6",
+        "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+        "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.BSD.produtorO6 ATK.BSDRefinada.modeloCompleto",
+        "estado": "OPEN_MATH",
+        "termo": null,
+        "termo_vetor": {
+          "lei": "mcore.vetor.v1",
+          "classe_da_lacuna": "termo_formal",
+          "projecao_escalar": {
+            "caminho": "/arvore/lacunas/8/termo",
+            "valor": "null"
+          },
+          "v": {
+            "estado": "indeterminado",
+            "expressao": "termo formal 'termo' em /arvore/lacunas/8/termo não identificado",
+            "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
+          },
+          "D": {
+            "estado": "indeterminado",
+            "expressao": "tipo Lean do termo",
+            "condicao_de_resolucao": "identificação do termo"
+          },
+          "C": {
+            "estado": "determinado",
+            "valor": "termo formal (Lean)",
+            "base": "classe da chave"
+          },
+          "S": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "O": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "L": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "U": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "M": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "R": {
+            "estado": "indeterminado",
+            "expressao": "termo ausente em 'termo' em /arvore/lacunas/8/termo",
+            "condicao_de_resolucao": "extração ou construção do termo"
+          },
+          "Λ": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, sem comportamento assintótico"
+          },
+          "K": {
+            "estado": "indeterminado",
+            "expressao": "operador de extração ou construção do termo",
+            "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
+          },
+          "I": {
+            "estado": "determinado",
+            "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
+            "base": "integridade demonstrativa"
+          },
+          "E": {
+            "estado": "indeterminada",
+            "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/8/termo",
+            "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
+          },
+          "contexto_na_fonte": {
+            "estado": "OPEN_MATH",
+            "nota": "nenhuma premissa no kernel além da própria folha"
+          },
+          "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/8/termo; explicação na fonte: estado=OPEN_MATH; nota=nenhuma premissa no kernel além da própria folha",
+          "condicao_de_resolucao": "termo identificado e verificado no kernel"
+        },
+        "nota": "nenhuma premissa no kernel além da própria folha",
+        "fechadores_no_kernel": [],
+        "equivalencias_no_kernel": [],
+        "unica_candidata_e_a_propria_folha": true
+      },
+      {
+        "no": "ATK.ClosedMathReal.Lacunas.bsdO7",
+        "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+        "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.BSD.produtorO7 ATK.BSDRefinada.modeloCompleto",
+        "estado": "OPEN_MATH",
+        "termo": null,
+        "termo_vetor": {
+          "lei": "mcore.vetor.v1",
+          "classe_da_lacuna": "termo_formal",
+          "projecao_escalar": {
+            "caminho": "/arvore/lacunas/9/termo",
+            "valor": "null"
+          },
+          "v": {
+            "estado": "indeterminado",
+            "expressao": "termo formal 'termo' em /arvore/lacunas/9/termo não identificado",
+            "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
+          },
+          "D": {
+            "estado": "indeterminado",
+            "expressao": "tipo Lean do termo",
+            "condicao_de_resolucao": "identificação do termo"
+          },
+          "C": {
+            "estado": "determinado",
+            "valor": "termo formal (Lean)",
+            "base": "classe da chave"
+          },
+          "S": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "O": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "L": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "U": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "M": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "R": {
+            "estado": "indeterminado",
+            "expressao": "termo ausente em 'termo' em /arvore/lacunas/9/termo",
+            "condicao_de_resolucao": "extração ou construção do termo"
+          },
+          "Λ": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, sem comportamento assintótico"
+          },
+          "K": {
+            "estado": "indeterminado",
+            "expressao": "operador de extração ou construção do termo",
+            "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
+          },
+          "I": {
+            "estado": "determinado",
+            "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
+            "base": "integridade demonstrativa"
+          },
+          "E": {
+            "estado": "indeterminada",
+            "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/9/termo",
+            "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
+          },
+          "contexto_na_fonte": {
+            "estado": "OPEN_MATH",
+            "nota": "nenhuma premissa no kernel além da própria folha"
+          },
+          "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/9/termo; explicação na fonte: estado=OPEN_MATH; nota=nenhuma premissa no kernel além da própria folha",
+          "condicao_de_resolucao": "termo identificado e verificado no kernel"
+        },
+        "nota": "nenhuma premissa no kernel além da própria folha",
+        "fechadores_no_kernel": [],
+        "equivalencias_no_kernel": [],
+        "unica_candidata_e_a_propria_folha": true
+      },
+      {
+        "no": "ATK.ClosedMathReal.Lacunas.hodgeB5",
+        "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+        "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.Hodge.ponteB5 H",
+        "estado": "OPEN_MATH",
+        "termo": null,
+        "termo_vetor": {
+          "lei": "mcore.vetor.v1",
+          "classe_da_lacuna": "termo_formal",
+          "projecao_escalar": {
+            "caminho": "/arvore/lacunas/10/termo",
+            "valor": "null"
+          },
+          "v": {
+            "estado": "indeterminado",
+            "expressao": "termo formal 'termo' em /arvore/lacunas/10/termo não identificado",
+            "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
+          },
+          "D": {
+            "estado": "indeterminado",
+            "expressao": "tipo Lean do termo",
+            "condicao_de_resolucao": "identificação do termo"
+          },
+          "C": {
+            "estado": "determinado",
+            "valor": "termo formal (Lean)",
+            "base": "classe da chave"
+          },
+          "S": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "O": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "L": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "U": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "M": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "R": {
+            "estado": "indeterminado",
+            "expressao": "termo ausente em 'termo' em /arvore/lacunas/10/termo",
+            "condicao_de_resolucao": "extração ou construção do termo"
+          },
+          "Λ": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, sem comportamento assintótico"
+          },
+          "K": {
+            "estado": "indeterminado",
+            "expressao": "operador de extração ou construção do termo",
+            "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
+          },
+          "I": {
+            "estado": "determinado",
+            "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
+            "base": "integridade demonstrativa"
+          },
+          "E": {
+            "estado": "indeterminada",
+            "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/10/termo",
+            "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
+          },
+          "contexto_na_fonte": {
+            "estado": "OPEN_MATH",
+            "nota": "nenhuma premissa no kernel além da própria folha"
+          },
+          "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/10/termo; explicação na fonte: estado=OPEN_MATH; nota=nenhuma premissa no kernel além da própria folha",
+          "condicao_de_resolucao": "termo identificado e verificado no kernel"
+        },
+        "nota": "nenhuma premissa no kernel além da própria folha",
+        "fechadores_no_kernel": [],
+        "equivalencias_no_kernel": [],
+        "unica_candidata_e_a_propria_folha": true
+      },
+      {
+        "no": "ATK.ClosedMathReal.Lacunas.hodgeO5",
+        "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+        "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.Hodge.produtorO5 H",
+        "estado": "OPEN_MATH",
+        "termo": null,
+        "termo_vetor": {
+          "lei": "mcore.vetor.v1",
+          "classe_da_lacuna": "termo_formal",
+          "projecao_escalar": {
+            "caminho": "/arvore/lacunas/11/termo",
+            "valor": "null"
+          },
+          "v": {
+            "estado": "indeterminado",
+            "expressao": "termo formal 'termo' em /arvore/lacunas/11/termo não identificado",
+            "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
+          },
+          "D": {
+            "estado": "indeterminado",
+            "expressao": "tipo Lean do termo",
+            "condicao_de_resolucao": "identificação do termo"
+          },
+          "C": {
+            "estado": "determinado",
+            "valor": "termo formal (Lean)",
+            "base": "classe da chave"
+          },
+          "S": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "O": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "L": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "U": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "M": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "R": {
+            "estado": "indeterminado",
+            "expressao": "termo ausente em 'termo' em /arvore/lacunas/11/termo",
+            "condicao_de_resolucao": "extração ou construção do termo"
+          },
+          "Λ": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, sem comportamento assintótico"
+          },
+          "K": {
+            "estado": "indeterminado",
+            "expressao": "operador de extração ou construção do termo",
+            "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
+          },
+          "I": {
+            "estado": "determinado",
+            "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
+            "base": "integridade demonstrativa"
+          },
+          "E": {
+            "estado": "indeterminada",
+            "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/11/termo",
+            "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
+          },
+          "contexto_na_fonte": {
+            "estado": "OPEN_MATH",
+            "nota": "nenhuma premissa no kernel além da própria folha"
+          },
+          "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/11/termo; explicação na fonte: estado=OPEN_MATH; nota=nenhuma premissa no kernel além da própria folha",
+          "condicao_de_resolucao": "termo identificado e verificado no kernel"
+        },
+        "nota": "nenhuma premissa no kernel além da própria folha",
+        "fechadores_no_kernel": [],
+        "equivalencias_no_kernel": [],
+        "unica_candidata_e_a_propria_folha": true
+      },
+      {
+        "no": "ATK.ClosedMathReal.Lacunas.ymB7",
+        "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+        "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.YM.ponteB7 Y",
+        "estado": "OPEN_MATH",
+        "termo": null,
+        "termo_vetor": {
+          "lei": "mcore.vetor.v1",
+          "classe_da_lacuna": "termo_formal",
+          "projecao_escalar": {
+            "caminho": "/arvore/lacunas/12/termo",
+            "valor": "null"
+          },
+          "v": {
+            "estado": "indeterminado",
+            "expressao": "termo formal 'termo' em /arvore/lacunas/12/termo não identificado",
+            "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
+          },
+          "D": {
+            "estado": "indeterminado",
+            "expressao": "tipo Lean do termo",
+            "condicao_de_resolucao": "identificação do termo"
+          },
+          "C": {
+            "estado": "determinado",
+            "valor": "termo formal (Lean)",
+            "base": "classe da chave"
+          },
+          "S": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "O": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "L": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "U": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "M": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "R": {
+            "estado": "indeterminado",
+            "expressao": "termo ausente em 'termo' em /arvore/lacunas/12/termo",
+            "condicao_de_resolucao": "extração ou construção do termo"
+          },
+          "Λ": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, sem comportamento assintótico"
+          },
+          "K": {
+            "estado": "indeterminado",
+            "expressao": "operador de extração ou construção do termo",
+            "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
+          },
+          "I": {
+            "estado": "determinado",
+            "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
+            "base": "integridade demonstrativa"
+          },
+          "E": {
+            "estado": "indeterminada",
+            "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/12/termo",
+            "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
+          },
+          "contexto_na_fonte": {
+            "estado": "OPEN_MATH",
+            "nota": "nenhuma premissa no kernel além da própria folha"
+          },
+          "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/12/termo; explicação na fonte: estado=OPEN_MATH; nota=nenhuma premissa no kernel além da própria folha",
+          "condicao_de_resolucao": "termo identificado e verificado no kernel"
+        },
+        "nota": "nenhuma premissa no kernel além da própria folha",
+        "fechadores_no_kernel": [],
+        "equivalencias_no_kernel": [],
+        "unica_candidata_e_a_propria_folha": true
+      },
+      {
+        "no": "ATK.ClosedMathReal.Lacunas.ymO8",
+        "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
+        "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.YM.produtorO8 Y",
+        "estado": "OPEN_MATH",
+        "termo": null,
+        "termo_vetor": {
+          "lei": "mcore.vetor.v1",
+          "classe_da_lacuna": "termo_formal",
+          "projecao_escalar": {
+            "caminho": "/arvore/lacunas/13/termo",
+            "valor": "null"
+          },
+          "v": {
+            "estado": "indeterminado",
+            "expressao": "termo formal 'termo' em /arvore/lacunas/13/termo não identificado",
+            "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
+          },
+          "D": {
+            "estado": "indeterminado",
+            "expressao": "tipo Lean do termo",
+            "condicao_de_resolucao": "identificação do termo"
+          },
+          "C": {
+            "estado": "determinado",
+            "valor": "termo formal (Lean)",
+            "base": "classe da chave"
+          },
+          "S": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "O": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "L": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "U": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "M": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, não grandeza numérica"
+          },
+          "R": {
+            "estado": "indeterminado",
+            "expressao": "termo ausente em 'termo' em /arvore/lacunas/13/termo",
+            "condicao_de_resolucao": "extração ou construção do termo"
+          },
+          "Λ": {
+            "estado": "nao_aplicavel",
+            "motivo": "termo formal, sem comportamento assintótico"
+          },
+          "K": {
+            "estado": "indeterminado",
+            "expressao": "operador de extração ou construção do termo",
+            "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
+          },
+          "I": {
+            "estado": "determinado",
+            "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
+            "base": "integridade demonstrativa"
+          },
+          "E": {
+            "estado": "indeterminada",
+            "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/13/termo",
+            "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
+          },
+          "contexto_na_fonte": {
+            "estado": "OPEN_MATH",
+            "nota": "nenhuma premissa no kernel além da própria folha"
+          },
+          "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/13/termo; explicação na fonte: estado=OPEN_MATH; nota=nenhuma premissa no kernel além da própria folha",
+          "condicao_de_resolucao": "termo identificado e verificado no kernel"
+        },
+        "nota": "nenhuma premissa no kernel além da própria folha",
+        "fechadores_no_kernel": [],
+        "equivalencias_no_kernel": [],
+        "unica_candidata_e_a_propria_folha": true
+      }
+    ]
+  },
+  "testemunha_final": {
+    "tipo": "Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e))",
+    "equivale_a": "c ∧ f ∧ pr ∧ e ∧ ATK.Oraculo.FolhasAbertas H Y (ATK.Oraculo.final_root_iff_folhas)",
+    "componentes": {
+      "RH": [
+        "rh"
+      ],
+      "Beal": [
+        "beal"
+      ],
+      "NS": [
+        "nsO3"
+      ],
+      "PvsNP": [
+        "pnp"
+      ],
+      "BSD": [
+        "bsdB6",
+        "bsdO6",
+        "bsdO7"
+      ],
+      "Hodge": [
+        "hodgeB5",
+        "hodgeO5"
+      ],
+      "YM": [
+        "ymB7",
+        "ymO8"
+      ]
+    },
+    "termo_verificado": "nenhum dos 7 componentes; buracos nomeados = os 11 campos de FolhasAbertas",
+    "metadados_abertos": [
+      "complete",
+      "faithful",
+      "provenance",
+      "empiricalValidation"
+    ]
+  },
+  "rodadas": [
+    {
+      "alvo": "folha",
+      "taticas": "decide | norm_num | simp | omega | aesop",
+      "orcamento_heartbeats": 40000,
+      "fechadas": [],
+      "erros": 11
+    },
+    {
+      "alvo": "negação da folha",
+      "taticas": "decide | norm_num | simp | omega | aesop",
+      "orcamento_heartbeats": 40000,
+      "fechadas": [],
+      "erros": 11
+    }
   ],
-  "lacunas": [
-   {
-    "no": "ATK.ClosedMathReal.Lacunas.rh",
-    "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
-    "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.RH.produtor",
-    "estado": "OPEN_MATH",
-    "termo": null,
-    "termo_vetor": {
-     "lei": "mcore.vetor.v1",
-     "classe_da_lacuna": "termo_formal",
-     "projecao_escalar": {
-      "caminho": "/arvore/lacunas/0/termo",
-      "valor": "null"
-     },
-     "v": {
-      "estado": "indeterminado",
-      "expressao": "termo formal 'termo' em /arvore/lacunas/0/termo não identificado",
-      "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
-     },
-     "D": {
-      "estado": "indeterminado",
-      "expressao": "tipo Lean do termo",
-      "condicao_de_resolucao": "identificação do termo"
-     },
-     "C": {
-      "estado": "determinado",
-      "valor": "termo formal (Lean)",
-      "base": "classe da chave"
-     },
-     "S": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "O": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "L": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "U": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "M": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "R": {
-      "estado": "indeterminado",
-      "expressao": "termo ausente em 'termo' em /arvore/lacunas/0/termo",
-      "condicao_de_resolucao": "extração ou construção do termo"
-     },
-     "Λ": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, sem comportamento assintótico"
-     },
-     "K": {
-      "estado": "indeterminado",
-      "expressao": "operador de extração ou construção do termo",
-      "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
-     },
-     "I": {
-      "estado": "determinado",
-      "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
-      "base": "integridade demonstrativa"
-     },
-     "E": {
-      "estado": "indeterminada",
-      "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/0/termo",
-      "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
-     },
-     "contexto_na_fonte": {
-      "estado": "OPEN_MATH",
-      "nota": "equivalente ao enunciado do problema: ATK.Termos.RH.exato, ATK.ClosedMathReal.lacuna_rh_iff"
-     },
-     "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/0/termo; explicação na fonte: estado=OPEN_MATH; nota=equivalente ao enunciado do problema: ATK.Termos.RH.exato, ATK.ClosedMathReal.lacuna_rh_iff",
-     "condicao_de_resolucao": "termo identificado e verificado no kernel"
-    },
-    "nota": "equivalente ao enunciado do problema: ATK.Termos.RH.exato, ATK.ClosedMathReal.lacuna_rh_iff",
-    "fechadores_no_kernel": [],
-    "equivalencias_no_kernel": [
-     {
-      "teorema": "ATK.Termos.RH.exato",
-      "equivalente_a": "RiemannHypothesis"
-     },
-     {
-      "teorema": "ATK.ClosedMathReal.lacuna_rh_iff",
-      "equivalente_a": "RiemannHypothesis"
-     }
-    ],
-    "unica_candidata_e_a_propria_folha": true
-   },
-   {
-    "no": "ATK.ClosedMathReal.Lacunas.beal",
-    "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
-    "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.Beal.produtor",
-    "estado": "OPEN_MATH",
-    "termo": null,
-    "termo_vetor": {
-     "lei": "mcore.vetor.v1",
-     "classe_da_lacuna": "termo_formal",
-     "projecao_escalar": {
-      "caminho": "/arvore/lacunas/1/termo",
-      "valor": "null"
-     },
-     "v": {
-      "estado": "indeterminado",
-      "expressao": "termo formal 'termo' em /arvore/lacunas/1/termo não identificado",
-      "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
-     },
-     "D": {
-      "estado": "indeterminado",
-      "expressao": "tipo Lean do termo",
-      "condicao_de_resolucao": "identificação do termo"
-     },
-     "C": {
-      "estado": "determinado",
-      "valor": "termo formal (Lean)",
-      "base": "classe da chave"
-     },
-     "S": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "O": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "L": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "U": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "M": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "R": {
-      "estado": "indeterminado",
-      "expressao": "termo ausente em 'termo' em /arvore/lacunas/1/termo",
-      "condicao_de_resolucao": "extração ou construção do termo"
-     },
-     "Λ": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, sem comportamento assintótico"
-     },
-     "K": {
-      "estado": "indeterminado",
-      "expressao": "operador de extração ou construção do termo",
-      "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
-     },
-     "I": {
-      "estado": "determinado",
-      "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
-      "base": "integridade demonstrativa"
-     },
-     "E": {
-      "estado": "indeterminada",
-      "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/1/termo",
-      "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
-     },
-     "contexto_na_fonte": {
-      "estado": "OPEN_MATH",
-      "nota": "equivalente ao enunciado do problema: ATK.ClosedMathReal.lacuna_beal_iff, ATK.Termos.Beal.exato"
-     },
-     "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/1/termo; explicação na fonte: estado=OPEN_MATH; nota=equivalente ao enunciado do problema: ATK.ClosedMathReal.lacuna_beal_iff, ATK.Termos.Beal.exato",
-     "condicao_de_resolucao": "termo identificado e verificado no kernel"
-    },
-    "nota": "equivalente ao enunciado do problema: ATK.ClosedMathReal.lacuna_beal_iff, ATK.Termos.Beal.exato",
-    "fechadores_no_kernel": [],
-    "equivalencias_no_kernel": [
-     {
-      "teorema": "ATK.ClosedMathReal.lacuna_beal_iff",
-      "equivalente_a": "ATK.Conditional.Beal.BealConjecture"
-     },
-     {
-      "teorema": "ATK.Termos.Beal.exato",
-      "equivalente_a": "ATK.Conditional.Beal.BealConjecture"
-     }
-    ],
-    "unica_candidata_e_a_propria_folha": true
-   },
-   {
-    "no": "ATK.ClosedMathReal.Lacunas.nsB3",
-    "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
-    "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.NS.ponteB3 ATK.LigacaoNS.modeloNS",
-    "estado": "CLOSED_MATH",
-    "termo": "ATK.ObligationsClosed.B3",
-    "nota": "fechado por termo do kernel",
-    "fechadores_no_kernel": [],
-    "equivalencias_no_kernel": [],
-    "unica_candidata_e_a_propria_folha": false
-   },
-   {
-    "no": "ATK.ClosedMathReal.Lacunas.nsO3",
-    "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
-    "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.NS.produtorO3 ATK.LigacaoNS.modeloNS",
-    "estado": "OPEN_MATH",
-    "termo": null,
-    "termo_vetor": {
-     "lei": "mcore.vetor.v1",
-     "classe_da_lacuna": "termo_formal",
-     "projecao_escalar": {
-      "caminho": "/arvore/lacunas/3/termo",
-      "valor": "null"
-     },
-     "v": {
-      "estado": "indeterminado",
-      "expressao": "termo formal 'termo' em /arvore/lacunas/3/termo não identificado",
-      "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
-     },
-     "D": {
-      "estado": "indeterminado",
-      "expressao": "tipo Lean do termo",
-      "condicao_de_resolucao": "identificação do termo"
-     },
-     "C": {
-      "estado": "determinado",
-      "valor": "termo formal (Lean)",
-      "base": "classe da chave"
-     },
-     "S": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "O": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "L": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "U": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "M": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "R": {
-      "estado": "indeterminado",
-      "expressao": "termo ausente em 'termo' em /arvore/lacunas/3/termo",
-      "condicao_de_resolucao": "extração ou construção do termo"
-     },
-     "Λ": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, sem comportamento assintótico"
-     },
-     "K": {
-      "estado": "indeterminado",
-      "expressao": "operador de extração ou construção do termo",
-      "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
-     },
-     "I": {
-      "estado": "determinado",
-      "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
-      "base": "integridade demonstrativa"
-     },
-     "E": {
-      "estado": "indeterminada",
-      "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/3/termo",
-      "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
-     },
-     "contexto_na_fonte": {
-      "estado": "OPEN_MATH",
-      "nota": "nenhuma premissa no kernel além da própria folha"
-     },
-     "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/3/termo; explicação na fonte: estado=OPEN_MATH; nota=nenhuma premissa no kernel além da própria folha",
-     "condicao_de_resolucao": "termo identificado e verificado no kernel"
-    },
-    "nota": "nenhuma premissa no kernel além da própria folha",
-    "fechadores_no_kernel": [],
-    "equivalencias_no_kernel": [],
-    "unica_candidata_e_a_propria_folha": true
-   },
-   {
-    "no": "ATK.ClosedMathReal.Lacunas.pnp",
-    "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
-    "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
-    "estado": "OPEN_MATH",
-    "termo": null,
-    "termo_vetor": {
-     "lei": "mcore.vetor.v1",
-     "classe_da_lacuna": "termo_formal",
-     "projecao_escalar": {
-      "caminho": "/arvore/lacunas/4/termo",
-      "valor": "null"
-     },
-     "v": {
-      "estado": "indeterminado",
-      "expressao": "termo formal 'termo' em /arvore/lacunas/4/termo não identificado",
-      "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
-     },
-     "D": {
-      "estado": "indeterminado",
-      "expressao": "tipo Lean do termo",
-      "condicao_de_resolucao": "identificação do termo"
-     },
-     "C": {
-      "estado": "determinado",
-      "valor": "termo formal (Lean)",
-      "base": "classe da chave"
-     },
-     "S": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "O": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "L": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "U": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "M": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "R": {
-      "estado": "indeterminado",
-      "expressao": "termo ausente em 'termo' em /arvore/lacunas/4/termo",
-      "condicao_de_resolucao": "extração ou construção do termo"
-     },
-     "Λ": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, sem comportamento assintótico"
-     },
-     "K": {
-      "estado": "indeterminado",
-      "expressao": "operador de extração ou construção do termo",
-      "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
-     },
-     "I": {
-      "estado": "determinado",
-      "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
-      "base": "integridade demonstrativa"
-     },
-     "E": {
-      "estado": "indeterminada",
-      "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/4/termo",
-      "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
-     },
-     "contexto_na_fonte": {
-      "estado": "OPEN_MATH",
-      "nota": "equivalente ao enunciado do problema: ATK.ClosedMathReal.lacuna_pnp_iff"
-     },
-     "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/4/termo; explicação na fonte: estado=OPEN_MATH; nota=equivalente ao enunciado do problema: ATK.ClosedMathReal.lacuna_pnp_iff",
-     "condicao_de_resolucao": "termo identificado e verificado no kernel"
-    },
-    "nota": "equivalente ao enunciado do problema: ATK.ClosedMathReal.lacuna_pnp_iff",
-    "fechadores_no_kernel": [],
-    "equivalencias_no_kernel": [
-     {
-      "teorema": "ATK.ClosedMathReal.lacuna_pnp_iff",
-      "equivalente_a": "ATK.LigacaoPNP.PneNP"
-     }
-    ],
-    "unica_candidata_e_a_propria_folha": true
-   },
-   {
-    "no": "ATK.ClosedMathReal.Lacunas.modularidade",
-    "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
-    "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.LigacaoBSD.Modularidade",
-    "estado": "PROOF_REQUIRED",
-    "termo": "ATK.BSDContinuationBound.modularidade_of_refined",
-    "nota": "reduzido ao campo bsdO7",
-    "fechadores_no_kernel": [
-     {
-      "teorema": "ATK.BSDContinuationBound.modularidade_of_refined",
-      "premissas": [
-       {
-        "premissa": "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto",
-        "classe": "mais forte (premissa → folha)"
-       }
-      ]
-     },
-     {
-      "teorema": "ATK.LigacaoBSDTestes.modularidade_de_continuacao",
-      "premissas": [
-       {
-        "premissa": "∀ (W : WeierstrassCurve ℚ), W.IsElliptic → ∃ F, ATK.LigacaoBSD.Continuacao W F",
-        "classe": "mais forte (premissa → folha)"
-       },
-       {
-        "premissa": "∀ (W : WeierstrassCurve ℚ), W.IsElliptic → ∃ s₀, LSeriesSummable (ATK.LigacaoBSDTestes.coef W) s₀",
-        "classe": "mais forte (premissa → folha)"
-       }
-      ]
-     }
-    ],
-    "equivalencias_no_kernel": [
-     {
-      "teorema": "ATK.BSDContinuationBound.modularidade_iff_continuation",
-      "equivalente_a": "∀ (E : WeierstrassCurve ℚ), E.IsElliptic → ∃ F, ATK.LigacaoBSD.Continuacao E F"
-     }
-    ],
-    "unica_candidata_e_a_propria_folha": false
-   },
-   {
-    "no": "ATK.ClosedMathReal.Lacunas.mordellWeil",
-    "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
-    "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.LigacaoBSD.MordellWeil",
-    "estado": "CLOSED_MATH",
-    "termo": "ATK.MordellWeilGeral.mordellWeil",
-    "nota": "fechado por termo do kernel",
-    "fechadores_no_kernel": [
-     {
-      "teorema": "ATK.MordellWeilGeral.mordellWeil",
-      "premissas": []
-     },
-     {
-      "teorema": "ATK.BSDInvariantes.mordellWeil_of_fraco",
-      "premissas": [
-       {
-        "premissa": "ATK.BSDInvariantes.MordellWeilFraco",
-        "classe": "mais forte (premissa → folha)"
-       }
-      ]
-     }
-    ],
-    "equivalencias_no_kernel": [],
-    "unica_candidata_e_a_propria_folha": false
-   },
-   {
-    "no": "ATK.ClosedMathReal.Lacunas.bsdB6",
-    "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
-    "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.BSD.ponteB6 ATK.BSDRefinada.modeloCompleto",
-    "estado": "OPEN_MATH",
-    "termo": null,
-    "termo_vetor": {
-     "lei": "mcore.vetor.v1",
-     "classe_da_lacuna": "termo_formal",
-     "projecao_escalar": {
-      "caminho": "/arvore/lacunas/7/termo",
-      "valor": "null"
-     },
-     "v": {
-      "estado": "indeterminado",
-      "expressao": "termo formal 'termo' em /arvore/lacunas/7/termo não identificado",
-      "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
-     },
-     "D": {
-      "estado": "indeterminado",
-      "expressao": "tipo Lean do termo",
-      "condicao_de_resolucao": "identificação do termo"
-     },
-     "C": {
-      "estado": "determinado",
-      "valor": "termo formal (Lean)",
-      "base": "classe da chave"
-     },
-     "S": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "O": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "L": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "U": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "M": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "R": {
-      "estado": "indeterminado",
-      "expressao": "termo ausente em 'termo' em /arvore/lacunas/7/termo",
-      "condicao_de_resolucao": "extração ou construção do termo"
-     },
-     "Λ": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, sem comportamento assintótico"
-     },
-     "K": {
-      "estado": "indeterminado",
-      "expressao": "operador de extração ou construção do termo",
-      "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
-     },
-     "I": {
-      "estado": "determinado",
-      "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
-      "base": "integridade demonstrativa"
-     },
-     "E": {
-      "estado": "indeterminada",
-      "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/7/termo",
-      "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
-     },
-     "contexto_na_fonte": {
-      "estado": "OPEN_MATH",
-      "nota": "nenhuma premissa no kernel além da própria folha"
-     },
-     "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/7/termo; explicação na fonte: estado=OPEN_MATH; nota=nenhuma premissa no kernel além da própria folha",
-     "condicao_de_resolucao": "termo identificado e verificado no kernel"
-    },
-    "nota": "nenhuma premissa no kernel além da própria folha",
-    "fechadores_no_kernel": [],
-    "equivalencias_no_kernel": [],
-    "unica_candidata_e_a_propria_folha": true
-   },
-   {
-    "no": "ATK.ClosedMathReal.Lacunas.bsdO6",
-    "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
-    "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.BSD.produtorO6 ATK.BSDRefinada.modeloCompleto",
-    "estado": "OPEN_MATH",
-    "termo": null,
-    "termo_vetor": {
-     "lei": "mcore.vetor.v1",
-     "classe_da_lacuna": "termo_formal",
-     "projecao_escalar": {
-      "caminho": "/arvore/lacunas/8/termo",
-      "valor": "null"
-     },
-     "v": {
-      "estado": "indeterminado",
-      "expressao": "termo formal 'termo' em /arvore/lacunas/8/termo não identificado",
-      "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
-     },
-     "D": {
-      "estado": "indeterminado",
-      "expressao": "tipo Lean do termo",
-      "condicao_de_resolucao": "identificação do termo"
-     },
-     "C": {
-      "estado": "determinado",
-      "valor": "termo formal (Lean)",
-      "base": "classe da chave"
-     },
-     "S": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "O": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "L": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "U": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "M": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "R": {
-      "estado": "indeterminado",
-      "expressao": "termo ausente em 'termo' em /arvore/lacunas/8/termo",
-      "condicao_de_resolucao": "extração ou construção do termo"
-     },
-     "Λ": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, sem comportamento assintótico"
-     },
-     "K": {
-      "estado": "indeterminado",
-      "expressao": "operador de extração ou construção do termo",
-      "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
-     },
-     "I": {
-      "estado": "determinado",
-      "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
-      "base": "integridade demonstrativa"
-     },
-     "E": {
-      "estado": "indeterminada",
-      "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/8/termo",
-      "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
-     },
-     "contexto_na_fonte": {
-      "estado": "OPEN_MATH",
-      "nota": "nenhuma premissa no kernel além da própria folha"
-     },
-     "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/8/termo; explicação na fonte: estado=OPEN_MATH; nota=nenhuma premissa no kernel além da própria folha",
-     "condicao_de_resolucao": "termo identificado e verificado no kernel"
-    },
-    "nota": "nenhuma premissa no kernel além da própria folha",
-    "fechadores_no_kernel": [],
-    "equivalencias_no_kernel": [],
-    "unica_candidata_e_a_propria_folha": true
-   },
-   {
-    "no": "ATK.ClosedMathReal.Lacunas.bsdO7",
-    "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
-    "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.BSD.produtorO7 ATK.BSDRefinada.modeloCompleto",
-    "estado": "OPEN_MATH",
-    "termo": null,
-    "termo_vetor": {
-     "lei": "mcore.vetor.v1",
-     "classe_da_lacuna": "termo_formal",
-     "projecao_escalar": {
-      "caminho": "/arvore/lacunas/9/termo",
-      "valor": "null"
-     },
-     "v": {
-      "estado": "indeterminado",
-      "expressao": "termo formal 'termo' em /arvore/lacunas/9/termo não identificado",
-      "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
-     },
-     "D": {
-      "estado": "indeterminado",
-      "expressao": "tipo Lean do termo",
-      "condicao_de_resolucao": "identificação do termo"
-     },
-     "C": {
-      "estado": "determinado",
-      "valor": "termo formal (Lean)",
-      "base": "classe da chave"
-     },
-     "S": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "O": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "L": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "U": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "M": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "R": {
-      "estado": "indeterminado",
-      "expressao": "termo ausente em 'termo' em /arvore/lacunas/9/termo",
-      "condicao_de_resolucao": "extração ou construção do termo"
-     },
-     "Λ": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, sem comportamento assintótico"
-     },
-     "K": {
-      "estado": "indeterminado",
-      "expressao": "operador de extração ou construção do termo",
-      "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
-     },
-     "I": {
-      "estado": "determinado",
-      "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
-      "base": "integridade demonstrativa"
-     },
-     "E": {
-      "estado": "indeterminada",
-      "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/9/termo",
-      "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
-     },
-     "contexto_na_fonte": {
-      "estado": "OPEN_MATH",
-      "nota": "nenhuma premissa no kernel além da própria folha"
-     },
-     "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/9/termo; explicação na fonte: estado=OPEN_MATH; nota=nenhuma premissa no kernel além da própria folha",
-     "condicao_de_resolucao": "termo identificado e verificado no kernel"
-    },
-    "nota": "nenhuma premissa no kernel além da própria folha",
-    "fechadores_no_kernel": [],
-    "equivalencias_no_kernel": [],
-    "unica_candidata_e_a_propria_folha": true
-   },
-   {
-    "no": "ATK.ClosedMathReal.Lacunas.hodgeB5",
-    "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
-    "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.Hodge.ponteB5 H",
-    "estado": "OPEN_MATH",
-    "termo": null,
-    "termo_vetor": {
-     "lei": "mcore.vetor.v1",
-     "classe_da_lacuna": "termo_formal",
-     "projecao_escalar": {
-      "caminho": "/arvore/lacunas/10/termo",
-      "valor": "null"
-     },
-     "v": {
-      "estado": "indeterminado",
-      "expressao": "termo formal 'termo' em /arvore/lacunas/10/termo não identificado",
-      "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
-     },
-     "D": {
-      "estado": "indeterminado",
-      "expressao": "tipo Lean do termo",
-      "condicao_de_resolucao": "identificação do termo"
-     },
-     "C": {
-      "estado": "determinado",
-      "valor": "termo formal (Lean)",
-      "base": "classe da chave"
-     },
-     "S": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "O": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "L": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "U": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "M": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "R": {
-      "estado": "indeterminado",
-      "expressao": "termo ausente em 'termo' em /arvore/lacunas/10/termo",
-      "condicao_de_resolucao": "extração ou construção do termo"
-     },
-     "Λ": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, sem comportamento assintótico"
-     },
-     "K": {
-      "estado": "indeterminado",
-      "expressao": "operador de extração ou construção do termo",
-      "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
-     },
-     "I": {
-      "estado": "determinado",
-      "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
-      "base": "integridade demonstrativa"
-     },
-     "E": {
-      "estado": "indeterminada",
-      "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/10/termo",
-      "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
-     },
-     "contexto_na_fonte": {
-      "estado": "OPEN_MATH",
-      "nota": "nenhuma premissa no kernel além da própria folha"
-     },
-     "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/10/termo; explicação na fonte: estado=OPEN_MATH; nota=nenhuma premissa no kernel além da própria folha",
-     "condicao_de_resolucao": "termo identificado e verificado no kernel"
-    },
-    "nota": "nenhuma premissa no kernel além da própria folha",
-    "fechadores_no_kernel": [],
-    "equivalencias_no_kernel": [],
-    "unica_candidata_e_a_propria_folha": true
-   },
-   {
-    "no": "ATK.ClosedMathReal.Lacunas.hodgeO5",
-    "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
-    "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.Hodge.produtorO5 H",
-    "estado": "OPEN_MATH",
-    "termo": null,
-    "termo_vetor": {
-     "lei": "mcore.vetor.v1",
-     "classe_da_lacuna": "termo_formal",
-     "projecao_escalar": {
-      "caminho": "/arvore/lacunas/11/termo",
-      "valor": "null"
-     },
-     "v": {
-      "estado": "indeterminado",
-      "expressao": "termo formal 'termo' em /arvore/lacunas/11/termo não identificado",
-      "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
-     },
-     "D": {
-      "estado": "indeterminado",
-      "expressao": "tipo Lean do termo",
-      "condicao_de_resolucao": "identificação do termo"
-     },
-     "C": {
-      "estado": "determinado",
-      "valor": "termo formal (Lean)",
-      "base": "classe da chave"
-     },
-     "S": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "O": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "L": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "U": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "M": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "R": {
-      "estado": "indeterminado",
-      "expressao": "termo ausente em 'termo' em /arvore/lacunas/11/termo",
-      "condicao_de_resolucao": "extração ou construção do termo"
-     },
-     "Λ": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, sem comportamento assintótico"
-     },
-     "K": {
-      "estado": "indeterminado",
-      "expressao": "operador de extração ou construção do termo",
-      "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
-     },
-     "I": {
-      "estado": "determinado",
-      "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
-      "base": "integridade demonstrativa"
-     },
-     "E": {
-      "estado": "indeterminada",
-      "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/11/termo",
-      "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
-     },
-     "contexto_na_fonte": {
-      "estado": "OPEN_MATH",
-      "nota": "nenhuma premissa no kernel além da própria folha"
-     },
-     "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/11/termo; explicação na fonte: estado=OPEN_MATH; nota=nenhuma premissa no kernel além da própria folha",
-     "condicao_de_resolucao": "termo identificado e verificado no kernel"
-    },
-    "nota": "nenhuma premissa no kernel além da própria folha",
-    "fechadores_no_kernel": [],
-    "equivalencias_no_kernel": [],
-    "unica_candidata_e_a_propria_folha": true
-   },
-   {
-    "no": "ATK.ClosedMathReal.Lacunas.ymB7",
-    "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
-    "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.YM.ponteB7 Y",
-    "estado": "OPEN_MATH",
-    "termo": null,
-    "termo_vetor": {
-     "lei": "mcore.vetor.v1",
-     "classe_da_lacuna": "termo_formal",
-     "projecao_escalar": {
-      "caminho": "/arvore/lacunas/12/termo",
-      "valor": "null"
-     },
-     "v": {
-      "estado": "indeterminado",
-      "expressao": "termo formal 'termo' em /arvore/lacunas/12/termo não identificado",
-      "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
-     },
-     "D": {
-      "estado": "indeterminado",
-      "expressao": "tipo Lean do termo",
-      "condicao_de_resolucao": "identificação do termo"
-     },
-     "C": {
-      "estado": "determinado",
-      "valor": "termo formal (Lean)",
-      "base": "classe da chave"
-     },
-     "S": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "O": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "L": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "U": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "M": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "R": {
-      "estado": "indeterminado",
-      "expressao": "termo ausente em 'termo' em /arvore/lacunas/12/termo",
-      "condicao_de_resolucao": "extração ou construção do termo"
-     },
-     "Λ": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, sem comportamento assintótico"
-     },
-     "K": {
-      "estado": "indeterminado",
-      "expressao": "operador de extração ou construção do termo",
-      "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
-     },
-     "I": {
-      "estado": "determinado",
-      "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
-      "base": "integridade demonstrativa"
-     },
-     "E": {
-      "estado": "indeterminada",
-      "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/12/termo",
-      "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
-     },
-     "contexto_na_fonte": {
-      "estado": "OPEN_MATH",
-      "nota": "nenhuma premissa no kernel além da própria folha"
-     },
-     "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/12/termo; explicação na fonte: estado=OPEN_MATH; nota=nenhuma premissa no kernel além da própria folha",
-     "condicao_de_resolucao": "termo identificado e verificado no kernel"
-    },
-    "nota": "nenhuma premissa no kernel além da própria folha",
-    "fechadores_no_kernel": [],
-    "equivalencias_no_kernel": [],
-    "unica_candidata_e_a_propria_folha": true
-   },
-   {
-    "no": "ATK.ClosedMathReal.Lacunas.ymO8",
-    "arquivo": "atk-kernel/ATK/ClosedMathReal.lean",
-    "goal": "H : HodgeModel, Y : YMModel ⊢ ATK.Termos.YM.produtorO8 Y",
-    "estado": "OPEN_MATH",
-    "termo": null,
-    "termo_vetor": {
-     "lei": "mcore.vetor.v1",
-     "classe_da_lacuna": "termo_formal",
-     "projecao_escalar": {
-      "caminho": "/arvore/lacunas/13/termo",
-      "valor": "null"
-     },
-     "v": {
-      "estado": "indeterminado",
-      "expressao": "termo formal 'termo' em /arvore/lacunas/13/termo não identificado",
-      "condicao_de_resolucao": "identificação do enunciado ou termo Lean e verificação no kernel"
-     },
-     "D": {
-      "estado": "indeterminado",
-      "expressao": "tipo Lean do termo",
-      "condicao_de_resolucao": "identificação do termo"
-     },
-     "C": {
-      "estado": "determinado",
-      "valor": "termo formal (Lean)",
-      "base": "classe da chave"
-     },
-     "S": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "O": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "L": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "U": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "M": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, não grandeza numérica"
-     },
-     "R": {
-      "estado": "indeterminado",
-      "expressao": "termo ausente em 'termo' em /arvore/lacunas/13/termo",
-      "condicao_de_resolucao": "extração ou construção do termo"
-     },
-     "Λ": {
-      "estado": "nao_aplicavel",
-      "motivo": "termo formal, sem comportamento assintótico"
-     },
-     "K": {
-      "estado": "indeterminado",
-      "expressao": "operador de extração ou construção do termo",
-      "condicao_de_resolucao": "procedimento que preenche o campo na fonte"
-     },
-     "I": {
-      "estado": "determinado",
-      "valor": "o termo tem de corresponder ao enunciado original, sem hipótese oculta",
-      "base": "integridade demonstrativa"
-     },
-     "E": {
-      "estado": "indeterminada",
-      "enunciado": "existência e verificação do termo 'termo' em /arvore/lacunas/13/termo",
-      "condicao_de_resolucao": "termo verificado no kernel com axiomas padrão"
-     },
-     "contexto_na_fonte": {
-      "estado": "OPEN_MATH",
-      "nota": "nenhuma premissa no kernel além da própria folha"
-     },
-     "origem": "registro/oraculo/ORACULO_ARVORE.json grava null em /arvore/lacunas/13/termo; explicação na fonte: estado=OPEN_MATH; nota=nenhuma premissa no kernel além da própria folha",
-     "condicao_de_resolucao": "termo identificado e verificado no kernel"
-    },
-    "nota": "nenhuma premissa no kernel além da própria folha",
-    "fechadores_no_kernel": [],
-    "equivalencias_no_kernel": [],
-    "unica_candidata_e_a_propria_folha": true
-   }
-  ]
- },
- "testemunha_final": {
-  "tipo": "Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e))",
-  "equivale_a": "c ∧ f ∧ pr ∧ e ∧ ATK.Oraculo.FolhasAbertas H Y (ATK.Oraculo.final_root_iff_folhas)",
-  "componentes": {
-   "RH": [
-    "rh"
-   ],
-   "Beal": [
-    "beal"
-   ],
-   "NS": [
-    "nsO3"
-   ],
-   "PvsNP": [
-    "pnp"
-   ],
-   "BSD": [
-    "bsdB6",
-    "bsdO6",
-    "bsdO7"
-   ],
-   "Hodge": [
-    "hodgeB5",
-    "hodgeO5"
-   ],
-   "YM": [
-    "ymB7",
-    "ymO8"
-   ]
+  "parada": "duas rodadas sem resultado no kernel: parou",
+  "perguntas_distintas": {
+    "total": 52,
+    "lista": [
+      {
+        "linha": 648,
+        "hipotese_lean": "P02G21G22Attack.G21Pointwise",
+        "consumidor": "MCore.Real.P02G21G22Attack.g21_implies_g22",
+        "repo": "atk-p-vs-np-public",
+        "classe": "P vs NP: equivalente ao problema ou mais forte",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 930,
+        "hipotese_lean": "MCore.BealConjecture",
+        "consumidor": "MCore.conjecture_excludes_counterexamples",
+        "repo": "atk-beal-public",
+        "classe": "Beal: equivalente ao problema ou familia aberta",
+        "lei": "dual (par 740)",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 972,
+        "hipotese_lean": "_root_.RiemannHypothesis",
+        "consumidor": "ATK.RHExternalBridge.exact_limit",
+        "repo": "M-Core",
+        "classe": "RH: equivalente ou mais forte que RH (ou refutacao de RH); regra 4: so tentativa",
+        "lei": "dual (par 988)",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 755,
+        "hipotese_lean": "P02SelfCodeExistence.SelfCodeExistence",
+        "consumidor": "MCore.Real.P02SelfCodeExistence.self_code_existence_closes_p02",
+        "repo": "atk-p-vs-np-public",
+        "classe": "P vs NP: equivalente ao problema ou mais forte",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 2623,
+        "hipotese_lean": "R2.OpenBridge",
+        "consumidor": "MCore.RH.R2.compressed_of_openBridge",
+        "repo": "atk-riemann-public",
+        "classe": "RH: equivalente ou mais forte que RH (ou refutacao de RH); regra 4: so tentativa",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 608,
+        "hipotese_lean": "P02SemanticSelfSubstitution.TotalClockSemanticCollision",
+        "consumidor": "MCore.Real.P02SemanticSelfSubstitution.totalClockSemanticCollision_implies_universal_failure",
+        "repo": "atk-p-vs-np-public",
+        "classe": "P vs NP: equivalente ao problema ou mais forte",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1561,
+        "hipotese_lean": "R0.ConcreteLogRate",
+        "consumidor": "MCore.RH.R0.concreteLogRate_implies_ConcreteUniformLogDNBound",
+        "repo": "atk-riemann-public",
+        "classe": "RH: equivalente ou mais forte que RH (ou refutacao de RH); regra 4: so tentativa",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 705,
+        "hipotese_lean": "InP (SATBits circuitBitEncoding)",
+        "consumidor": "MCore.Real.P02SemanticSelfEmbedding.sat_in_p_refutes_semantic_self_embedding",
+        "repo": "atk-p-vs-np-public",
+        "classe": "P vs NP: equivalente ao problema ou mais forte",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1695,
+        "hipotese_lean": "MCore.T59FLTBeyondThree",
+        "consumidor": "MCore.T59_equalOddPrimeEliminator_of_beyondThree",
+        "repo": "atk-beal-public",
+        "classe": "FLT p>3: so VERIFIED_EXTERNAL, nao CLOSED_MATH",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1145,
+        "hipotese_lean": "BSDBridge.AnalyticContinuation",
+        "consumidor": "ATK.BSDBridge.bsd_iff_rankEquality",
+        "repo": "atk-bsd-public",
+        "classe": "BSD: continuacao analitica (Hasse-Weil via modularidade), publicado",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 2085,
+        "hipotese_lean": "EncodedFinalProof.EncodedUniversalSATFailure",
+        "consumidor": "MCore.Real.EncodedFinalProof.encoded_failure_implies_sat_not_in_p",
+        "repo": "atk-p-vs-np-public",
+        "classe": "P vs NP: equivalente ao problema ou mais forte",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1479,
+        "hipotese_lean": "OpenMath.ATK_Q3_TwoFourPrime",
+        "consumidor": "MCore.BealEffective.OpenMath.ATK_all_seven_eliminate_reduced",
+        "repo": "atk-beal-public",
+        "classe": "Beal Q3 (4,4,p): publicado so em parte (Bennett-Ellenberg-Ng); paridade ja certificada no #361",
+        "lei": "dual (par 1704)",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1148,
+        "hipotese_lean": "MCore.BSDRankDefectVanishing",
+        "consumidor": "MCore.rank_defect_vanishing_closes_rank",
+        "repo": "atk-bsd-public",
+        "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1246,
+        "hipotese_lean": "HodgeMaterialEndpointProbe.ProbeHodgeStatement G",
+        "consumidor": "HodgeMaterialEndpointProbe.structuralEndpoint_of_probe",
+        "repo": "mvei-formal-public",
+        "classe": "Hodge: produtor concreto ausente",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1480,
+        "hipotese_lean": "OpenMath.ATK_Q4_OneFourEqual",
+        "consumidor": "MCore.BealEffective.OpenMath.ATK_all_seven_eliminate_reduced",
+        "repo": "atk-beal-public",
+        "classe": "Beal Q4 (4,p,p): reduz a (p,p,2), Darmon-Merel; nao formalizado",
+        "lei": "dual (par 1706)",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1481,
+        "hipotese_lean": "OpenMath.ATK_Q5_OneFourDistinct",
+        "consumidor": "MCore.BealEffective.OpenMath.ATK_all_seven_eliminate_reduced",
+        "repo": "atk-beal-public",
+        "classe": "Beal Q5-Q7: familias abertas em geral",
+        "lei": "dual (par 1708)",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1482,
+        "hipotese_lean": "OpenMath.ATK_Q6_TwoEqualOdd",
+        "consumidor": "MCore.BealEffective.OpenMath.ATK_all_seven_eliminate_reduced",
+        "repo": "atk-beal-public",
+        "classe": "Beal Q5-Q7: familias abertas em geral",
+        "lei": "dual (par 1710)",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1483,
+        "hipotese_lean": "OpenMath.ATK_Q7_ThreeDistinctOdd",
+        "consumidor": "MCore.BealEffective.OpenMath.ATK_all_seven_eliminate_reduced",
+        "repo": "atk-beal-public",
+        "classe": "Beal Q5-Q7: familias abertas em geral",
+        "lei": "dual (par 1712)",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 2471,
+        "hipotese_lean": "KleeneUniversalBridge",
+        "consumidor": "MCore.Real.P02KleeneUniversalBridge.kleene_bridge_implies_universal_failure",
+        "repo": "atk-p-vs-np-public",
+        "classe": "P vs NP: equivalente ao problema ou mais forte",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 702,
+        "hipotese_lean": "UniversalCookLevinMaterializer",
+        "consumidor": "MCore.Real.P02EqualityCompositionUnified.unified_satInP_implies_p_eq_np",
+        "repo": "atk-p-vs-np-public",
+        "classe": "P vs NP: equivalente ao problema ou mais forte",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 714,
+        "hipotese_lean": "A1.YM_B60_UNCONDITIONAL_TARGET",
+        "consumidor": "MCore.YangMills.A1.b60_unconditional_target_closes_open_math",
+        "repo": "atk-yang-mills-public",
+        "classe": "Yang-Mills: produtor concreto ausente",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 724,
+        "hipotese_lean": "Weak ℚ",
+        "consumidor": "ATK.IntegracaoFCBSD.weak_clayBSD",
+        "repo": "atk-math-core-public",
+        "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1443,
+        "hipotese_lean": "Fronteira.RodgersTao",
+        "consumidor": "ClayRiemannProof.Biblioteca.lambda_com_rodgers_tao",
+        "repo": "clay-riemann-proof",
+        "classe": "publicado (Rodgers-Tao 2018); falta formalizacao do tipo interno",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 2575,
+        "hipotese_lean": "SeparationCertificate",
+        "consumidor": "MCore.Real.CanonicalFinalProof.separation_certificate_closes",
+        "repo": "atk-p-vs-np-public",
+        "classe": "P vs NP: equivalente ao problema ou mais forte",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 796,
+        "hipotese_lean": "Start",
+        "consumidor": "MCore.FinalFail.ClosedCenterHard.finish_of_start",
+        "repo": "atk-math-core-public",
+        "classe": "FinalFail.Start: nao triado nesta rodada",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1061,
+        "hipotese_lean": "NavierStokes.EnstrophyAPrioriBound modeloNS",
+        "consumidor": "ATK.NSB3.regularidade_de_cota",
+        "repo": "M-Core",
+        "classe": "Navier-Stokes: cota a priori global, aberta",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1134,
+        "hipotese_lean": "MCore.BSDSameCarrierRankEqualityTarget",
+        "consumidor": "MCore.same_carrier_rank_equality_closes_f5",
+        "repo": "atk-bsd-public",
+        "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 619,
+        "hipotese_lean": "UniformLogBound",
+        "consumidor": "ATK.ObrigacoesMinimas.O1_implica_minima",
+        "repo": "M-Core",
+        "classe": "RH: equivalente ou mais forte que RH (ou refutacao de RH); regra 4: so tentativa",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 937,
+        "hipotese_lean": "DarmonMerel",
+        "consumidor": "ATK.BealCompleto.beal_teorema_completo",
+        "repo": "M-Core",
+        "classe": "publicado (Darmon-Merel 1997); depende de modularidade",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 961,
+        "hipotese_lean": "BealCompleto.ExclusaoResidualFinal",
+        "consumidor": "ATK.BealCompleto.beal_de_pontes_e_residual",
+        "repo": "M-Core",
+        "classe": "Beal: equivalente ao problema ou familia aberta",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 993,
+        "hipotese_lean": "QuasiRiemann.FaixaLivre (1 / 2) (7 / 8)",
+        "consumidor": "ATK.QuasiRiemann.rh_de_quasi_e_faixa",
+        "repo": "atk-math-core-public",
+        "classe": "RH: equivalente ou mais forte que RH (ou refutacao de RH); regra 4: so tentativa",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1006,
+        "hipotese_lean": "NPnaoEmPpoly",
+        "consumidor": "ATK.PemPpoly.p_ne_np_de_naoPpoly",
+        "repo": "atk-math-core-public",
+        "classe": "P vs NP: equivalente ao problema ou mais forte",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1023,
+        "hipotese_lean": "MCore.BSDRealizableLowRankExternalContract Realizable",
+        "consumidor": "MCore.bsd_realizable_low_plus_high_closes_universal",
+        "repo": "atk-bsd-public",
+        "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
+        "lei": "compressão (com 1136)",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1032,
+        "hipotese_lean": "Collatz.CollatzConjecture",
+        "consumidor": "Collatz.collatz_to_accelerated",
+        "repo": "collatz_reverse-tree",
+        "classe": "Collatz: aberta",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1133,
+        "hipotese_lean": "OpenMath.BSDP2ResidualOpenMath M S",
+        "consumidor": "P06.BSD.OpenMath.bsd_p2_from_known_and_residual",
+        "repo": "atk-bsd-public",
+        "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
+        "lei": "compressão (com 2053)",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1135,
+        "hipotese_lean": "BSDMaterialEndpointProbe.ProbeBSDStatement",
+        "consumidor": "MCore.BSDMaterialEndpointProbe.promotedBSDMaterial_sound",
+        "repo": "atk-bsd-public",
+        "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1136,
+        "hipotese_lean": "MCore.BSDRealizableHighRankProducer Realizable",
+        "consumidor": "MCore.bsd_realizable_low_plus_high_closes_universal",
+        "repo": "atk-bsd-public",
+        "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
+        "lei": "compressão (com 1023)",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1142,
+        "hipotese_lean": "OpenMath.BSDP1ResidualOpenMath M S",
+        "consumidor": "P06.BSD.OpenMath.bsd_p1_from_known_and_residual",
+        "repo": "atk-bsd-public",
+        "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
+        "lei": "compressão (com 2057)",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1277,
+        "hipotese_lean": "PlattTrudgian2021",
+        "consumidor": "ClayRiemannProof.Continuacao.rhAteZ_continuacao",
+        "repo": "atk-certified-priority-record",
+        "classe": "certificado numerico externo (Platt-Trudgian / janela Arb)",
+        "lei": "compressão (com 1278)",
+        "estado": "VERIFICATION_REQUIRED (numérica externa)"
+      },
+      {
+        "linha": 1278,
+        "hipotese_lean": "JanelaArb2026",
+        "consumidor": "ClayRiemannProof.Continuacao.rhAteZ_continuacao",
+        "repo": "atk-certified-priority-record",
+        "classe": "certificado numerico externo (Platt-Trudgian / janela Arb)",
+        "lei": "compressão (com 1277)",
+        "estado": "VERIFICATION_REQUIRED (numérica externa)"
+      },
+      {
+        "linha": 1382,
+        "hipotese_lean": "A1.YANG_MILLS_HABITANT_OPEN_MATH",
+        "consumidor": "MCore.YangMills.A1.yang_mills_habitant_closes_open_math",
+        "repo": "atk-yang-mills-public",
+        "classe": "Yang-Mills: produtor concreto ausente",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1519,
+        "hipotese_lean": "BohrLandau.CrescimentoN",
+        "consumidor": "ATK.BohrLandau.densidade_de_bohrLandau",
+        "repo": "atk-math-core-public",
+        "classe": "publicado (Riemann-von Mangoldt, lado inferior); B10",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1737,
+        "hipotese_lean": "Identidades.VonKoch1901",
+        "consumidor": "ClayRiemannProof.TresEstados.conjuntura_fixada_pelo_meio",
+        "repo": "clay-riemann-proof",
+        "classe": "publicado (von Koch 1901); exige formula explicita",
+        "lei": "nenhuma",
+        "estado": "PROOF_REQUIRED (⟸ provado no PR #404; falta ⟹)"
+      },
+      {
+        "linha": 1862,
+        "hipotese_lean": "PontesRH.HilbertPolya",
+        "consumidor": "ATK.ZeroClasses.PontesRH.rh_of_hilbertPolya",
+        "repo": "atk-math-core-public",
+        "classe": "RH: equivalente ou mais forte que RH (ou refutacao de RH); regra 4: so tentativa",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 1884,
+        "hipotese_lean": "∀ p ∈ Finset.Icc 1 ⌊(M K)⌋₊, (hp : p.Prime) → p ≠ n → haveI : Fact (p.Prime) := ⟨hp⟩ ∃ P : ℤ[X], P.Monic ∧ P.map (Int.castRingHom (ZMod p)) ∈ monicFactorsMod θ p ∧ (⌊(M K)⌋₊ < p ^ P.natDegree ∨ Submod",
+        "consumidor": "IsCyclotomicExtension.Rat.pid2",
+        "repo": "atk-math-core-public",
+        "classe": "parametro de lema de biblioteca (pid2/pid5); falso para n generico; fechado no unico uso concreto n=7 (termo novo)",
+        "lei": "instância (n = 7, PR #396)",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 2028,
+        "hipotese_lean": "(Set.range (MordellWeilCorpo.phi R)).Finite",
+        "consumidor": "ATK.MordellWeilCorpo.fraco_de_finito",
+        "repo": "atk-math-core-public",
+        "classe": "parametro de lema para corpo F qualquer; sobre corpo de numeros ja e MordellWeilNumero.finito_phi",
+        "lei": "instância (PR #396)",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 2053,
+        "hipotese_lean": "Nonempty (RefinedOnSubdomain M S)",
+        "consumidor": "P06.BSD.OpenMath.bsd_p2_from_known_and_residual",
+        "repo": "atk-bsd-public",
+        "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
+        "lei": "compressão (com 1133)",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 2057,
+        "hipotese_lean": "Nonempty (RankOnSubdomain M S)",
+        "consumidor": "P06.BSD.OpenMath.bsd_p1_from_known_and_residual",
+        "repo": "atk-bsd-public",
+        "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
+        "lei": "compressão (com 1142)",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 2137,
+        "hipotese_lean": "∀ C : ℝ, ∃ x : ℝ, 2 ≤ x ∧ C * (Real.sqrt x * Real.log x ^ 2) < |Biblioteca.psiCheb x - x|",
+        "consumidor": "ClayRiemannProof.Biblioteca.refuta_por_psi",
+        "repo": "clay-riemann-proof",
+        "classe": "RH: equivalente ou mais forte que RH (ou refutacao de RH); regra 4: so tentativa",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 2572,
+        "hipotese_lean": "full.VanishingProducer",
+        "consumidor": "Riemann.claims.CLAIM_6_DNLIMIT_ZERO",
+        "repo": "mvei-formal-public",
+        "classe": "RH: equivalente ou mais forte que RH (ou refutacao de RH); regra 4: so tentativa",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 2630,
+        "hipotese_lean": "EndpointBridge P",
+        "consumidor": "Riemann.full.FINAL_PROOF",
+        "repo": "mvei-formal-public",
+        "classe": "RH: equivalente ou mais forte que RH (ou refutacao de RH); regra 4: so tentativa",
+        "lei": "dominante (2274, 2300)",
+        "estado": "OPEN_MATH"
+      },
+      {
+        "linha": 2666,
+        "hipotese_lean": "B02DenseScientificInhabitant",
+        "consumidor": "MCore.b02_dense_eliminates_all",
+        "repo": "atk-beal-public",
+        "classe": "Beal: equivalente ao problema ou familia aberta",
+        "lei": "nenhuma",
+        "estado": "OPEN_MATH"
+      }
+    ]
   },
-  "termo_verificado": "nenhum dos 7 componentes; buracos nomeados = os 11 campos de FolhasAbertas",
-  "metadados_abertos": [
-   "complete",
-   "faithful",
-   "provenance",
-   "empiricalValidation"
-  ]
- },
- "rodadas": [
-  {
-   "alvo": "folha",
-   "taticas": "decide | norm_num | simp | omega | aesop",
-   "orcamento_heartbeats": 40000,
-   "fechadas": [],
-   "erros": 11
-  },
-  {
-   "alvo": "negação da folha",
-   "taticas": "decide | norm_num | simp | omega | aesop",
-   "orcamento_heartbeats": 40000,
-   "fechadas": [],
-   "erros": 11
+  "delta_registro": 0,
+  "reconciliacao_20261230": {
+    "source_pin": "d4636fcccfe3136cf300b043f18a61ba2c1eb83b",
+    "folhas_blob": "b3c0471e9396d66b1ce7733e1d913a71f492a56d",
+    "fonte_atual": "registro/oraculo/FOLHAS_RECONCILIADAS_20261230.json",
+    "nota": "Mapa kernel bruto de 29/12 preservado; reconciliacao auditada dos tipos e evidencias (sem reextrair DAG).",
+    "folhas_abertas": 11,
+    "terminais_certificadas": 0,
+    "tipos_atualizados": 5,
+    "tipos_preservados": 6,
+    "final_root_classico": "0/7",
+    "lacunas_atuais_campos": 12,
+    "accessors_sem_hipotese": 2,
+    "modularidade_condicional": 1
   }
- ],
- "parada": "duas rodadas sem resultado no kernel: parou",
- "perguntas_distintas": {
-  "total": 52,
-  "lista": [
-   {
-    "linha": 648,
-    "hipotese_lean": "P02G21G22Attack.G21Pointwise",
-    "consumidor": "MCore.Real.P02G21G22Attack.g21_implies_g22",
-    "repo": "atk-p-vs-np-public",
-    "classe": "P vs NP: equivalente ao problema ou mais forte",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 930,
-    "hipotese_lean": "MCore.BealConjecture",
-    "consumidor": "MCore.conjecture_excludes_counterexamples",
-    "repo": "atk-beal-public",
-    "classe": "Beal: equivalente ao problema ou familia aberta",
-    "lei": "dual (par 740)",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 972,
-    "hipotese_lean": "_root_.RiemannHypothesis",
-    "consumidor": "ATK.RHExternalBridge.exact_limit",
-    "repo": "M-Core",
-    "classe": "RH: equivalente ou mais forte que RH (ou refutacao de RH); regra 4: so tentativa",
-    "lei": "dual (par 988)",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 755,
-    "hipotese_lean": "P02SelfCodeExistence.SelfCodeExistence",
-    "consumidor": "MCore.Real.P02SelfCodeExistence.self_code_existence_closes_p02",
-    "repo": "atk-p-vs-np-public",
-    "classe": "P vs NP: equivalente ao problema ou mais forte",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 2623,
-    "hipotese_lean": "R2.OpenBridge",
-    "consumidor": "MCore.RH.R2.compressed_of_openBridge",
-    "repo": "atk-riemann-public",
-    "classe": "RH: equivalente ou mais forte que RH (ou refutacao de RH); regra 4: so tentativa",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 608,
-    "hipotese_lean": "P02SemanticSelfSubstitution.TotalClockSemanticCollision",
-    "consumidor": "MCore.Real.P02SemanticSelfSubstitution.totalClockSemanticCollision_implies_universal_failure",
-    "repo": "atk-p-vs-np-public",
-    "classe": "P vs NP: equivalente ao problema ou mais forte",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1561,
-    "hipotese_lean": "R0.ConcreteLogRate",
-    "consumidor": "MCore.RH.R0.concreteLogRate_implies_ConcreteUniformLogDNBound",
-    "repo": "atk-riemann-public",
-    "classe": "RH: equivalente ou mais forte que RH (ou refutacao de RH); regra 4: so tentativa",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 705,
-    "hipotese_lean": "InP (SATBits circuitBitEncoding)",
-    "consumidor": "MCore.Real.P02SemanticSelfEmbedding.sat_in_p_refutes_semantic_self_embedding",
-    "repo": "atk-p-vs-np-public",
-    "classe": "P vs NP: equivalente ao problema ou mais forte",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1695,
-    "hipotese_lean": "MCore.T59FLTBeyondThree",
-    "consumidor": "MCore.T59_equalOddPrimeEliminator_of_beyondThree",
-    "repo": "atk-beal-public",
-    "classe": "FLT p>3: so VERIFIED_EXTERNAL, nao CLOSED_MATH",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1145,
-    "hipotese_lean": "BSDBridge.AnalyticContinuation",
-    "consumidor": "ATK.BSDBridge.bsd_iff_rankEquality",
-    "repo": "atk-bsd-public",
-    "classe": "BSD: continuacao analitica (Hasse-Weil via modularidade), publicado",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 2085,
-    "hipotese_lean": "EncodedFinalProof.EncodedUniversalSATFailure",
-    "consumidor": "MCore.Real.EncodedFinalProof.encoded_failure_implies_sat_not_in_p",
-    "repo": "atk-p-vs-np-public",
-    "classe": "P vs NP: equivalente ao problema ou mais forte",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1479,
-    "hipotese_lean": "OpenMath.ATK_Q3_TwoFourPrime",
-    "consumidor": "MCore.BealEffective.OpenMath.ATK_all_seven_eliminate_reduced",
-    "repo": "atk-beal-public",
-    "classe": "Beal Q3 (4,4,p): publicado so em parte (Bennett-Ellenberg-Ng); paridade ja certificada no #361",
-    "lei": "dual (par 1704)",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1148,
-    "hipotese_lean": "MCore.BSDRankDefectVanishing",
-    "consumidor": "MCore.rank_defect_vanishing_closes_rank",
-    "repo": "atk-bsd-public",
-    "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1246,
-    "hipotese_lean": "HodgeMaterialEndpointProbe.ProbeHodgeStatement G",
-    "consumidor": "HodgeMaterialEndpointProbe.structuralEndpoint_of_probe",
-    "repo": "mvei-formal-public",
-    "classe": "Hodge: produtor concreto ausente",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1480,
-    "hipotese_lean": "OpenMath.ATK_Q4_OneFourEqual",
-    "consumidor": "MCore.BealEffective.OpenMath.ATK_all_seven_eliminate_reduced",
-    "repo": "atk-beal-public",
-    "classe": "Beal Q4 (4,p,p): reduz a (p,p,2), Darmon-Merel; nao formalizado",
-    "lei": "dual (par 1706)",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1481,
-    "hipotese_lean": "OpenMath.ATK_Q5_OneFourDistinct",
-    "consumidor": "MCore.BealEffective.OpenMath.ATK_all_seven_eliminate_reduced",
-    "repo": "atk-beal-public",
-    "classe": "Beal Q5-Q7: familias abertas em geral",
-    "lei": "dual (par 1708)",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1482,
-    "hipotese_lean": "OpenMath.ATK_Q6_TwoEqualOdd",
-    "consumidor": "MCore.BealEffective.OpenMath.ATK_all_seven_eliminate_reduced",
-    "repo": "atk-beal-public",
-    "classe": "Beal Q5-Q7: familias abertas em geral",
-    "lei": "dual (par 1710)",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1483,
-    "hipotese_lean": "OpenMath.ATK_Q7_ThreeDistinctOdd",
-    "consumidor": "MCore.BealEffective.OpenMath.ATK_all_seven_eliminate_reduced",
-    "repo": "atk-beal-public",
-    "classe": "Beal Q5-Q7: familias abertas em geral",
-    "lei": "dual (par 1712)",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 2471,
-    "hipotese_lean": "KleeneUniversalBridge",
-    "consumidor": "MCore.Real.P02KleeneUniversalBridge.kleene_bridge_implies_universal_failure",
-    "repo": "atk-p-vs-np-public",
-    "classe": "P vs NP: equivalente ao problema ou mais forte",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 702,
-    "hipotese_lean": "UniversalCookLevinMaterializer",
-    "consumidor": "MCore.Real.P02EqualityCompositionUnified.unified_satInP_implies_p_eq_np",
-    "repo": "atk-p-vs-np-public",
-    "classe": "P vs NP: equivalente ao problema ou mais forte",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 714,
-    "hipotese_lean": "A1.YM_B60_UNCONDITIONAL_TARGET",
-    "consumidor": "MCore.YangMills.A1.b60_unconditional_target_closes_open_math",
-    "repo": "atk-yang-mills-public",
-    "classe": "Yang-Mills: produtor concreto ausente",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 724,
-    "hipotese_lean": "Weak ℚ",
-    "consumidor": "ATK.IntegracaoFCBSD.weak_clayBSD",
-    "repo": "atk-math-core-public",
-    "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1443,
-    "hipotese_lean": "Fronteira.RodgersTao",
-    "consumidor": "ClayRiemannProof.Biblioteca.lambda_com_rodgers_tao",
-    "repo": "clay-riemann-proof",
-    "classe": "publicado (Rodgers-Tao 2018); falta formalizacao do tipo interno",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 2575,
-    "hipotese_lean": "SeparationCertificate",
-    "consumidor": "MCore.Real.CanonicalFinalProof.separation_certificate_closes",
-    "repo": "atk-p-vs-np-public",
-    "classe": "P vs NP: equivalente ao problema ou mais forte",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 796,
-    "hipotese_lean": "Start",
-    "consumidor": "MCore.FinalFail.ClosedCenterHard.finish_of_start",
-    "repo": "atk-math-core-public",
-    "classe": "FinalFail.Start: nao triado nesta rodada",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1061,
-    "hipotese_lean": "NavierStokes.EnstrophyAPrioriBound modeloNS",
-    "consumidor": "ATK.NSB3.regularidade_de_cota",
-    "repo": "M-Core",
-    "classe": "Navier-Stokes: cota a priori global, aberta",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1134,
-    "hipotese_lean": "MCore.BSDSameCarrierRankEqualityTarget",
-    "consumidor": "MCore.same_carrier_rank_equality_closes_f5",
-    "repo": "atk-bsd-public",
-    "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 619,
-    "hipotese_lean": "UniformLogBound",
-    "consumidor": "ATK.ObrigacoesMinimas.O1_implica_minima",
-    "repo": "M-Core",
-    "classe": "RH: equivalente ou mais forte que RH (ou refutacao de RH); regra 4: so tentativa",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 937,
-    "hipotese_lean": "DarmonMerel",
-    "consumidor": "ATK.BealCompleto.beal_teorema_completo",
-    "repo": "M-Core",
-    "classe": "publicado (Darmon-Merel 1997); depende de modularidade",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 961,
-    "hipotese_lean": "BealCompleto.ExclusaoResidualFinal",
-    "consumidor": "ATK.BealCompleto.beal_de_pontes_e_residual",
-    "repo": "M-Core",
-    "classe": "Beal: equivalente ao problema ou familia aberta",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 993,
-    "hipotese_lean": "QuasiRiemann.FaixaLivre (1 / 2) (7 / 8)",
-    "consumidor": "ATK.QuasiRiemann.rh_de_quasi_e_faixa",
-    "repo": "atk-math-core-public",
-    "classe": "RH: equivalente ou mais forte que RH (ou refutacao de RH); regra 4: so tentativa",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1006,
-    "hipotese_lean": "NPnaoEmPpoly",
-    "consumidor": "ATK.PemPpoly.p_ne_np_de_naoPpoly",
-    "repo": "atk-math-core-public",
-    "classe": "P vs NP: equivalente ao problema ou mais forte",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1023,
-    "hipotese_lean": "MCore.BSDRealizableLowRankExternalContract Realizable",
-    "consumidor": "MCore.bsd_realizable_low_plus_high_closes_universal",
-    "repo": "atk-bsd-public",
-    "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
-    "lei": "compressão (com 1136)",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1032,
-    "hipotese_lean": "Collatz.CollatzConjecture",
-    "consumidor": "Collatz.collatz_to_accelerated",
-    "repo": "collatz_reverse-tree",
-    "classe": "Collatz: aberta",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1133,
-    "hipotese_lean": "OpenMath.BSDP2ResidualOpenMath M S",
-    "consumidor": "P06.BSD.OpenMath.bsd_p2_from_known_and_residual",
-    "repo": "atk-bsd-public",
-    "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
-    "lei": "compressão (com 2053)",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1135,
-    "hipotese_lean": "BSDMaterialEndpointProbe.ProbeBSDStatement",
-    "consumidor": "MCore.BSDMaterialEndpointProbe.promotedBSDMaterial_sound",
-    "repo": "atk-bsd-public",
-    "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1136,
-    "hipotese_lean": "MCore.BSDRealizableHighRankProducer Realizable",
-    "consumidor": "MCore.bsd_realizable_low_plus_high_closes_universal",
-    "repo": "atk-bsd-public",
-    "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
-    "lei": "compressão (com 1023)",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1142,
-    "hipotese_lean": "OpenMath.BSDP1ResidualOpenMath M S",
-    "consumidor": "P06.BSD.OpenMath.bsd_p1_from_known_and_residual",
-    "repo": "atk-bsd-public",
-    "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
-    "lei": "compressão (com 2057)",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1277,
-    "hipotese_lean": "PlattTrudgian2021",
-    "consumidor": "ClayRiemannProof.Continuacao.rhAteZ_continuacao",
-    "repo": "atk-certified-priority-record",
-    "classe": "certificado numerico externo (Platt-Trudgian / janela Arb)",
-    "lei": "compressão (com 1278)",
-    "estado": "VERIFICATION_REQUIRED (numérica externa)"
-   },
-   {
-    "linha": 1278,
-    "hipotese_lean": "JanelaArb2026",
-    "consumidor": "ClayRiemannProof.Continuacao.rhAteZ_continuacao",
-    "repo": "atk-certified-priority-record",
-    "classe": "certificado numerico externo (Platt-Trudgian / janela Arb)",
-    "lei": "compressão (com 1277)",
-    "estado": "VERIFICATION_REQUIRED (numérica externa)"
-   },
-   {
-    "linha": 1382,
-    "hipotese_lean": "A1.YANG_MILLS_HABITANT_OPEN_MATH",
-    "consumidor": "MCore.YangMills.A1.yang_mills_habitant_closes_open_math",
-    "repo": "atk-yang-mills-public",
-    "classe": "Yang-Mills: produtor concreto ausente",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1519,
-    "hipotese_lean": "BohrLandau.CrescimentoN",
-    "consumidor": "ATK.BohrLandau.densidade_de_bohrLandau",
-    "repo": "atk-math-core-public",
-    "classe": "publicado (Riemann-von Mangoldt, lado inferior); B10",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1737,
-    "hipotese_lean": "Identidades.VonKoch1901",
-    "consumidor": "ClayRiemannProof.TresEstados.conjuntura_fixada_pelo_meio",
-    "repo": "clay-riemann-proof",
-    "classe": "publicado (von Koch 1901); exige formula explicita",
-    "lei": "nenhuma",
-    "estado": "PROOF_REQUIRED (⟸ provado no PR #404; falta ⟹)"
-   },
-   {
-    "linha": 1862,
-    "hipotese_lean": "PontesRH.HilbertPolya",
-    "consumidor": "ATK.ZeroClasses.PontesRH.rh_of_hilbertPolya",
-    "repo": "atk-math-core-public",
-    "classe": "RH: equivalente ou mais forte que RH (ou refutacao de RH); regra 4: so tentativa",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 1884,
-    "hipotese_lean": "∀ p ∈ Finset.Icc 1 ⌊(M K)⌋₊, (hp : p.Prime) → p ≠ n → haveI : Fact (p.Prime) := ⟨hp⟩ ∃ P : ℤ[X], P.Monic ∧ P.map (Int.castRingHom (ZMod p)) ∈ monicFactorsMod θ p ∧ (⌊(M K)⌋₊ < p ^ P.natDegree ∨ Submod",
-    "consumidor": "IsCyclotomicExtension.Rat.pid2",
-    "repo": "atk-math-core-public",
-    "classe": "parametro de lema de biblioteca (pid2/pid5); falso para n generico; fechado no unico uso concreto n=7 (termo novo)",
-    "lei": "instância (n = 7, PR #396)",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 2028,
-    "hipotese_lean": "(Set.range (MordellWeilCorpo.phi R)).Finite",
-    "consumidor": "ATK.MordellWeilCorpo.fraco_de_finito",
-    "repo": "atk-math-core-public",
-    "classe": "parametro de lema para corpo F qualquer; sobre corpo de numeros ja e MordellWeilNumero.finito_phi",
-    "lei": "instância (PR #396)",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 2053,
-    "hipotese_lean": "Nonempty (RefinedOnSubdomain M S)",
-    "consumidor": "P06.BSD.OpenMath.bsd_p2_from_known_and_residual",
-    "repo": "atk-bsd-public",
-    "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
-    "lei": "compressão (com 1133)",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 2057,
-    "hipotese_lean": "Nonempty (RankOnSubdomain M S)",
-    "consumidor": "P06.BSD.OpenMath.bsd_p1_from_known_and_residual",
-    "repo": "atk-bsd-public",
-    "classe": "BSD: equivalente ao problema, fracao dele ou parametro generico de E",
-    "lei": "compressão (com 1142)",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 2137,
-    "hipotese_lean": "∀ C : ℝ, ∃ x : ℝ, 2 ≤ x ∧ C * (Real.sqrt x * Real.log x ^ 2) < |Biblioteca.psiCheb x - x|",
-    "consumidor": "ClayRiemannProof.Biblioteca.refuta_por_psi",
-    "repo": "clay-riemann-proof",
-    "classe": "RH: equivalente ou mais forte que RH (ou refutacao de RH); regra 4: so tentativa",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 2572,
-    "hipotese_lean": "full.VanishingProducer",
-    "consumidor": "Riemann.claims.CLAIM_6_DNLIMIT_ZERO",
-    "repo": "mvei-formal-public",
-    "classe": "RH: equivalente ou mais forte que RH (ou refutacao de RH); regra 4: so tentativa",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 2630,
-    "hipotese_lean": "EndpointBridge P",
-    "consumidor": "Riemann.full.FINAL_PROOF",
-    "repo": "mvei-formal-public",
-    "classe": "RH: equivalente ou mais forte que RH (ou refutacao de RH); regra 4: so tentativa",
-    "lei": "dominante (2274, 2300)",
-    "estado": "OPEN_MATH"
-   },
-   {
-    "linha": 2666,
-    "hipotese_lean": "B02DenseScientificInhabitant",
-    "consumidor": "MCore.b02_dense_eliminates_all",
-    "repo": "atk-beal-public",
-    "classe": "Beal: equivalente ao problema ou familia aberta",
-    "lei": "nenhuma",
-    "estado": "OPEN_MATH"
-   }
-  ]
- },
- "delta_registro": 0
 }
