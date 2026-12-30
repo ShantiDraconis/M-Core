@@ -1,3 +1,6 @@
+import ATK.LEGI.GeneticLogic
+import ATK.LEGI.Spectral
+import ATK.LEGI.Arithmetic
 import ATK.LEGI.Residual
 import ATK.LEGI.Evolution
 import ATK.Oraculo.Folhas20261229
