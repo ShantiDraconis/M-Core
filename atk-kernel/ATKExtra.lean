@@ -473,3 +473,5 @@ import ATK.Oraculo.HornSliceSoundness
 import ATK.Oraculo.NucleoGeradorMinimo
 import ATK.YMConstanteOtima
 import ATK.FolhasModeloAbstrato
+import ATK.KummerCociclos
+import ATK.KummerEliptica
