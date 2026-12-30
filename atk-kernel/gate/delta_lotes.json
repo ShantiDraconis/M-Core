@@ -1,28 +1,37 @@
 {
  "schema": "mcore.gate.v1/lotes",
  "fonte": "gate/delta_modules.txt",
- "total": 2,
+ "total": 3,
  "regra": "ordem topológica; dependências do delta sempre antes; falha de dependência bloqueia só os dependentes",
- "dependencias_ATK_fora_do_delta": 19,
+ "dependencias_ATK_fora_do_delta": 38,
  "lotes": [
   {
    "lote": 1,
-   "n_modulos": 2,
+   "n_modulos": 3,
    "profundidades": [
-    0
+    0,
+    1
    ],
    "modulos": [
     {
-     "modulo": "ATK.DarmonMerelParcial20261230",
-     "arquivo": "atk-kernel/ATK/DarmonMerelParcial20261230.lean",
+     "modulo": "ATK.ResiduosExatos",
+     "arquivo": "atk-kernel/ATK/ResiduosExatos.lean",
      "profundidade": 0,
      "depende_no_delta": []
     },
     {
-     "modulo": "ATK.LeisMeio20261230",
-     "arquivo": "atk-kernel/ATK/LeisMeio20261230.lean",
+     "modulo": "ATK.Termos",
+     "arquivo": "atk-kernel/ATK/Termos.lean",
      "profundidade": 0,
      "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.Obstrucoes",
+     "arquivo": "atk-kernel/ATK/Obstrucoes.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.ResiduosExatos"
+     ]
     }
    ]
   }
