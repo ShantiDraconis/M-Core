@@ -10,6 +10,7 @@ import ATK.BealQ4SecondSplit
 import ATK.BealQ4OddCubic
 import ATK.BealQ4PrimeFive
 import ATK.BealQ4EvenLifts
+import ATK.BealQ4SevenSupport
 import ATK.BSDRefinedFiniteForced
 
 /-!
@@ -397,4 +398,178 @@ theorem pnp_iff_north_pole :
 #print axioms bsd_refined_iff_oriented_coefficient
 #print axioms satNorthPole_iff_lengthRecord
 #print axioms pnp_iff_north_pole
+end ATK.Oraculo
+
+/-! The seven original witness fields can be consumed independently from
+the latest eleven leaves. These terms discharge transport, not the leaves.
+No proof of another family or extra converse is needed in the forward route. -/
+namespace ATK.Oraculo
+open ATK.Termos
+
+theorem witness_rh_of_leaf (h : ATK.RiemannConcrete.CompressionUnbounded) :
+    IsEmpty ATK.ForaDaLinha.ZeroFora :=
+  RH.produtor_iff_empty.mp (rh_iff_native_compression.mpr h)
+
+theorem witness_beal_of_leaf (h : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactEvenLift) :
+    ∀ a b c x y z, ¬ ATK.Obstrucoes.ObstrucaoBeal a b c x y z :=
+  ATK.Obstrucoes.beal_iff_sem_obstrucao.mp (Beal.fecha (beal_iff_exact_even_lift.mpr h))
+
+theorem witness_ns_of_leaf (h : ATK.NSSpectralEnergyWindow.MinimalAngularResidual) :
+    ¬ ATK.CadeiaCompleta.ObstrucaoNS :=
+  ATK.CadeiaCompleta.ns_iff_sem_obstrucao.mp
+    (NS.fecha_oficial ATK.NSCriterio.criterio (ns_iff_minimal_angular_residual.mpr h))
+
+theorem witness_pnp_of_leaf (h : SATLengthRecordDivergence) :
+    ¬ ATK.CadeiaCompleta.ObstrucaoPNP :=
+  ATK.CadeiaCompleta.pnp_iff_sem_obstrucao.mp
+    (ATK.ClosedMathReal.lacuna_pnp_iff.mp (pnp_iff_native_length_record.mpr h))
+
+theorem witness_bsd_of_leaves
+    (b6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto)
+    (o6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto)
+    (o7 : ATK.BSDRefinedFiniteForced.ExactRealCrossProductGlobal) :
+    ¬ ATK.Obstrucoes.ObstrucaoBSD ATK.BSDRefinada.modeloCompleto :=
+  (ATK.Obstrucoes.bsd_iff_sem_obstrucao ATK.BSDRefinada.modeloCompleto).mp
+    (BSD.fecha b6 o6 (bsd_refined_iff_real_crossProduct.mpr o7))
+
+theorem witness_hodge_of_leaves {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    (b5 : Hodge.ponteB5 H) (o5 : Hodge.produtorO5 H) :
+    ¬ ATK.Obstrucoes.ObstrucaoHodge H :=
+  (ATK.Obstrucoes.hodge_iff_sem_obstrucao H).mp (Hodge.fecha b5 o5)
+
+theorem witness_ym_of_leaves {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
+    (b7 : YM.ponteB7 Y) (o8 : YM.produtorO8 Y) :
+    ¬ ATK.Obstrucoes.ObstrucaoYM Y :=
+  (ATK.Obstrucoes.ym_iff_sem_obstrucao Y).mp (YM.fecha b7 o8)
+
+theorem witnesses_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}} (f : FolhasAbertas H Y) :
+    ATK.TerminalWitnesses.Witnesses H Y :=
+  ⟨witness_rh_of_leaf f.rh, witness_beal_of_leaf f.beal, witness_ns_of_leaf f.nsO3,
+   witness_pnp_of_leaf f.pnp, witness_bsd_of_leaves f.bsdB6 f.bsdO6 f.bsdO7,
+   witness_hodge_of_leaves f.hodgeB5 f.hodgeO5, witness_ym_of_leaves f.ymB7 f.ymO8⟩
+
+theorem exactBounds_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}} (f : FolhasAbertas H Y) :
+    ATK.TerminalWitnesses.ExactTerminalBounds H Y :=
+  (ATK.TerminalWitnesses.witnesses_iff_exactBounds H Y).mp (witnesses_de_folhas f)
+
+/-- The direct forward path accepts the exact current leaves; it does not add
+the converse NS/OS, nor the already derived modularity, as premises. -/
+theorem terminal_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
+    {c f pr e : Prop} (hc : c) (hf : f) (hp : pr) (he : e)
+    (w : FolhasAbertas H Y) :
+    Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
+  (final_root_iff_folhas H Y c f pr e).mpr ⟨hc, hf, hp, he, w⟩
+
+#print axioms witness_rh_of_leaf
+#print axioms witness_beal_of_leaf
+#print axioms witness_ns_of_leaf
+#print axioms witness_pnp_of_leaf
+#print axioms witness_bsd_of_leaves
+#print axioms witness_hodge_of_leaves
+#print axioms witness_ym_of_leaves
+#print axioms witnesses_de_folhas
+#print axioms exactBounds_de_folhas
+#print axioms terminal_de_folhas
+end ATK.Oraculo
+
+namespace ATK.Oraculo
+open ATK.Termos ATK.BealFermatDescent
+
+/-- All three finite-field restrictions are consequences of a genuine
+primitive equality, never additional independent assumptions. -/
+def Q4ThreePrimeLiftRestriction (a b x y z : ℕ) : Prop :=
+  ∀ u v w : ℕ, 0<u →
+    ((x=4*u ∧ y=3*v ∧ z=3*w ∧ 2∣a) →
+      ((3∣u ∨ 2∣v) → 7∣a) ∧ ((2∣v ∧ 2∣w) → 5∣a) ∧ ((3∣v ∧ 6∣w) → 19∣a)) ∧
+    ((y=4*u ∧ x=3*v ∧ z=3*w ∧ 2∣b) →
+      ((3∣u ∨ 2∣v) → 7∣b) ∧ ((2∣v ∧ 2∣w) → 5∣b) ∧ ((3∣v ∧ 6∣w) → 19∣b))
+
+theorem q4_three_prime_lifts_of_solution {a b c x y z : ℕ}
+    (ha : 0<a) (hb : 0<b) (hab : a.Coprime b) (heq : a^x+b^y=c^z) :
+    Q4ThreePrimeLiftRestriction a b x y z := by
+  intro u v w hu
+  constructor
+  · rintro ⟨hx,hy,hz,h2⟩
+    have hnew : a^(4*u)+b^(3*v)=c^(3*w) := by rw [←hx,←hy,←hz]; exact heq
+    exact ⟨fun h => (q4_original_seven_support ha hb hab heq u v w hu).1 ⟨hx,hy,hz,h2,h⟩,
+      fun h => q4_five_divides_of_even_vw ha hb hu h2 hab hnew h.1 h.2,
+      fun h => q4_nineteen_divides_of_three_six_lifts ha hb hu h2 hab hnew h.1 h.2⟩
+  · rintro ⟨hy,hx,hz,h2⟩
+    have hnew : b^(4*u)+a^(3*v)=c^(3*w) := by rw [←hx,←hy,←hz,add_comm]; exact heq
+    exact ⟨fun h => (q4_original_seven_support ha hb hab heq u v w hu).2 ⟨hy,hx,hz,h2,h⟩,
+      fun h => q4_five_divides_of_even_vw hb ha hu h2 hab.symm hnew h.1 h.2,
+      fun h => q4_nineteen_divides_of_three_six_lifts hb ha hu h2 hab.symm hnew h.1 h.2⟩
+
+#print axioms q4_three_prime_lifts_of_solution
+
+def BealThreePrimeLiftResidual : Prop :=
+  ∀ a b c x y z : ℕ, 0<a → 0<b → 0<c → 2<x → 2<y → 2<z →
+    ¬ 3∣Nat.gcd x (Nat.gcd y z) → ¬ 4∣Nat.gcd x (Nat.gcd y z) →
+    ¬ (4∣x ∧ 4∣y ∧ 2∣z) → ¬ (4∣x ∧ 2∣y ∧ 4∣z) →
+    ¬ (2∣x ∧ 4∣y ∧ 4∣z) →
+    Nat.Coprime a b → Q4PrimeRestriction a b x y z →
+    Q4CubicExactRestrictionFourthNonresidue a b c x y z →
+    Q4CubicEighthRestriction a b c x y z →
+    Q4CubicBothThirdRestriction a b c x y z →
+    Q4OddCubicRestriction a b c x y z → Q4PrimeFiveRestriction a b c x y z →
+    Q4EvenLiftRestriction a b c x y z → Q4ThreePrimeLiftRestriction a b x y z →
+    a^x+b^y ≠ c^z
+
+theorem beal_even_lift_iff_three_prime_lift :
+    ExclusaoResidualDescidaQ4ExactEvenLift ↔ BealThreePrimeLiftResidual := by
+  constructor
+  · intro h a b c x y z ha hb hc hx hy hz h3 h4g h442 h424 h244 hab hp h4 he ht ho hf h6 _
+    exact h a b c x y z ha hb hc hx hy hz h3 h4g h442 h424 h244 hab hp h4 he ht ho hf h6
+  · intro h a b c x y z ha hb hc hx hy hz h3 h4g h442 h424 h244 hab hp h4 he ht ho hf h6 hEq
+    exact h a b c x y z ha hb hc hx hy hz h3 h4g h442 h424 h244 hab hp h4 he ht ho hf h6
+      (q4_three_prime_lifts_of_solution ha hb hab hEq) hEq
+
+theorem beal_iff_exact_three_prime_lift : Beal.produtor ↔ BealThreePrimeLiftResidual :=
+  beal_iff_exact_even_lift.trans beal_even_lift_iff_three_prime_lift
+
+theorem witness_beal_of_three_prime_lift (h : BealThreePrimeLiftResidual) :
+    ∀ a b c x y z, ¬ ATK.Obstrucoes.ObstrucaoBeal a b c x y z :=
+  witness_beal_of_leaf (beal_even_lift_iff_three_prime_lift.mpr h)
+
+#print axioms Q4ThreePrimeLiftRestriction
+#print axioms BealThreePrimeLiftResidual
+#print axioms beal_even_lift_iff_three_prime_lift
+#print axioms beal_iff_exact_three_prime_lift
+#print axioms witness_beal_of_three_prime_lift
+end ATK.Oraculo
+
+namespace ATK.Oraculo
+open ATK.Termos
+/-- Substitute the strengthened equation-generated Beal residual in the
+original eleven-field constructor. The ten other producers are unchanged. -/
+theorem folhas_de_three_prime_lift {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
+    (rh : ATK.RiemannConcrete.CompressionUnbounded)
+    (beal : BealThreePrimeLiftResidual)
+    (ns : ATK.NSSpectralEnergyWindow.MinimalAngularResidual)
+    (pnp : SATLengthRecordDivergence)
+    (b6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto)
+    (o6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto)
+    (o7 : ATK.BSDRefinedFiniteForced.ExactRealCrossProductGlobal)
+    (b5 : Hodge.ponteB5 H) (o5 : Hodge.produtorO5 H)
+    (b7 : YM.ponteB7 Y) (o8 : YM.produtorO8 Y) :
+    FolhasAbertas H Y :=
+  ⟨rh, beal_even_lift_iff_three_prime_lift.mpr beal, ns, pnp, b6, o6, o7,
+    b5, o5, b7, o8⟩
+
+#print axioms folhas_de_three_prime_lift
+end ATK.Oraculo
+
+namespace ATK.Oraculo
+open ATK.Termos Filter Topology
+/-- The old conditional residual is a consequence of the modern leaf,
+without requiring either older bridge premise for this direction. -/
+theorem residual_962_of_three_prime_lift (h : BealThreePrimeLiftResidual) :
+    ATK.BealCompleto.ExclusaoResidualFinal :=
+  ATK.BealCompleto.residual_de_beal (Beal.fecha (beal_iff_exact_three_prime_lift.mpr h))
+
+#print axioms residual_962_of_three_prime_lift
 end ATK.Oraculo
