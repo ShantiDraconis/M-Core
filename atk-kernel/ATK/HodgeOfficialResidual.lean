@@ -1,3 +1,4 @@
+import ATK.LURNI
 import ATK.HodgeOfficialVanishing
 
 open ATK.HodgeOficial ATK.HodgeOfficialCycleLinear ATK.HodgeOfficialVanishing
@@ -123,3 +124,88 @@ end ATK.HodgeOfficialResidual
 #print axioms ATK.HodgeOfficialResidual.knownCases_iff_pointResidual_zero
 #print axioms ATK.HodgeOfficialResidual.middleCodimension_iff_pointResidual_zero
 #print axioms ATK.HodgeOfficialResidual.pointResidual_nonzero_iff_not_algebraic
+
+namespace ATK.HodgeOfficialResidual
+open ATK.LURNI
+
+/-- Any rational vector space admits a faithful family of coordinates.
+No Euclidean norm, metric or finite-dimensional hypothesis is inserted. -/
+noncomputable def rationalCoordinate {V : Type*} [AddCommGroup V] [Module ℚ V]
+    (x : V) (i : Module.Basis.ofVectorSpaceIndex ℚ V) : ℚ :=
+  (Module.Basis.ofVectorSpace ℚ V).repr x i
+
+theorem rational_coordinate_balance_zero_iff
+    {V : Type*} [AddCommGroup V] [Module ℚ V] (x : V) :
+    (∀ i : Module.Basis.ofVectorSpaceIndex ℚ V,
+        realBalance (rationalCoordinate x i : ℝ) 1 = 0) ↔ x = 0 := by
+  constructor
+  · intro h
+    apply (Module.Basis.ofVectorSpace ℚ V).repr.injective
+    apply Finsupp.ext
+    intro i
+    have hh := h i
+    unfold realBalance at hh
+    have hn : (rationalCoordinate x i : ℝ)^2+1^2≠0 := by positivity
+    rw [div_eq_zero_iff,or_iff_left hn,mul_eq_zero] at hh
+    simp only [one_ne_zero,or_false] at hh
+    have hzero : (rationalCoordinate x i : ℝ)=0 := by
+      rcases mul_eq_zero.mp hh with h2|h2
+      · norm_num at h2
+      · exact h2
+    have hz : rationalCoordinate x i=0 := Rat.cast_eq_zero.mp hzero
+    simpa [rationalCoordinate] using hz
+  · rintro rfl i
+    simp [rationalCoordinate,realBalance]
+
+/-- The actual algebraic quotient class, not a replacement geometry.
+All rational coordinates vanish iff the original class is represented
+by an algebraic cycle. -/
+theorem pointResidual_coordinate_balance_iff {C : ConstrucoesHodge} (hC : Coerente C)
+    (V : VariedadeProjetivaLisa) (p : ℕ) (a : H2p (C.an V) p) :
+    (∀ i : Module.Basis.ofVectorSpaceIndex ℚ (PointResidual C V p),
+        realBalance (rationalCoordinate (Submodule.Quotient.mk a : PointResidual C V p) i : ℝ) 1 = 0) ↔
+    ∃ z ∈ CiclosCodim V.X p, C.cl V p z = a :=
+  (rational_coordinate_balance_zero_iff _).trans (pointResidual_eq_zero_iff hC V p a)
+
+theorem pointResidual_nonzero_coordinate_iff {C : ConstrucoesHodge} (hC : Coerente C)
+    (V : VariedadeProjetivaLisa) (p : ℕ) (a : H2p (C.an V) p) :
+    (∃ i : Module.Basis.ofVectorSpaceIndex ℚ (PointResidual C V p),
+        realBalance (rationalCoordinate (Submodule.Quotient.mk a : PointResidual C V p) i : ℝ) 1 ≠ 0) ↔
+    ¬ (modelo C).IsAlgebraic (X:=V) (p:=p) a := by
+  rw [← pointResidual_nonzero_iff_not_algebraic hC V p a]
+  have hh := not_congr (rational_coordinate_balance_zero_iff (Submodule.Quotient.mk a : PointResidual C V p))
+  push_neg at hh
+  exact hh
+
+theorem knownCases_iff_oriented_coordinates {C : ConstrucoesHodge} (hC : Coerente C) :
+    KnownCases (modelo C) ↔ ∀ (V : VariedadeProjetivaLisa) (p : ℕ)
+      (a : H2p (C.an V) p), (p ≤ 1 ∨ V.n ≤ p+1) →
+      ATK.L3Base.IsHodgeClass (C.hodge V p) a →
+      ∀ i : Module.Basis.ofVectorSpaceIndex ℚ (PointResidual C V p),
+        realBalance (rationalCoordinate (Submodule.Quotient.mk a : PointResidual C V p) i : ℝ) 1 = 0 := by
+  rw [knownCases_iff_pointResidual_zero hC]
+  constructor
+  · intro h V p a hp ha
+    exact (rational_coordinate_balance_zero_iff _).mpr (h V p a hp ha)
+  · intro h V p a hp ha
+    exact (rational_coordinate_balance_zero_iff _).mp (h V p a hp ha)
+
+theorem middleCodimension_iff_oriented_coordinates {C : ConstrucoesHodge} (hC : Coerente C) :
+    MiddleCodimension (modelo C) ↔ ∀ (V : VariedadeProjetivaLisa) (p : ℕ)
+      (a : H2p (C.an V) p), 2 ≤ p → p+2 ≤ V.n →
+      ATK.L3Base.IsHodgeClass (C.hodge V p) a →
+      ∀ i : Module.Basis.ofVectorSpaceIndex ℚ (PointResidual C V p),
+        realBalance (rationalCoordinate (Submodule.Quotient.mk a : PointResidual C V p) i : ℝ) 1 = 0 := by
+  rw [middleCodimension_iff_pointResidual_zero hC]
+  constructor
+  · intro h V p a hp hn ha
+    exact (rational_coordinate_balance_zero_iff _).mpr (h V p a hp hn ha)
+  · intro h V p a hp hn ha
+    exact (rational_coordinate_balance_zero_iff _).mp (h V p a hp hn ha)
+
+#print axioms rational_coordinate_balance_zero_iff
+#print axioms pointResidual_coordinate_balance_iff
+#print axioms pointResidual_nonzero_coordinate_iff
+#print axioms knownCases_iff_oriented_coordinates
+#print axioms middleCodimension_iff_oriented_coordinates
+end ATK.HodgeOfficialResidual

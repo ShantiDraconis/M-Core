@@ -1,3 +1,4 @@
+import ATK.BLEulerMaclaurin
 import ATK.LURNI
 import ATK.ZetaRegiao
 import ATK.RiemannStates
@@ -617,4 +618,84 @@ theorem not_RH_iff_ratioOffLine :
 #print axioms ratioOffLine_to_original
 #print axioms ratioOffLine_imag_ne
 #print axioms not_RH_iff_ratioOffLine
+end ATK.ForaDaLinha
+
+namespace ATK.ForaDaLinha
+open ATK.BLEulerMaclaurin
+
+/-- Preserve the actual real ratio, imaginary ordinate and the exact
+normalisation constant in the signed eta tail. -/
+theorem ratioPoint_norm_exact {A B t : ℝ} (hb : B≠0) :
+    ‖ratioPoint A B t‖ = Real.sqrt (A^2+B^2*t^2)/|B| := by
+  have hnn : 0≤A^2+B^2*t^2 := by positivity
+  apply (sq_eq_sq₀ (norm_nonneg _) (div_nonneg (Real.sqrt_nonneg _) (abs_nonneg _))).mp
+  rw [Complex.sq_norm,Complex.normSq_apply]
+  change (A/B)*(A/B)+t*t = (Real.sqrt (A^2+B^2*t^2)/|B|)^2
+  rw [div_pow,Real.sq_sqrt hnn,sq_abs]
+  field_simp [hb]
+  <;> ring
+
+theorem ratioPoint_etaBudget_exact {A B t : ℝ} (hσ : 0<A/B) (hb : B≠0) (N : ℕ) :
+    etaTailBudget N (ratioPoint A B t) =
+      (Real.sqrt (A^2+B^2*t^2)/|A|)*((2*N+1:ℕ):ℝ)^(-(A/B)) := by
+  have ha : A≠0 := by
+    intro h
+    simp [h] at hσ
+  have hratio : |A|/|B|=A/B := by rw [←abs_div,abs_of_pos hσ]
+  have hconst : ‖ratioPoint A B t‖/(A/B) = Real.sqrt (A^2+B^2*t^2)/|A| := by
+    rw [ratioPoint_norm_exact hb,←hratio]
+    field_simp [abs_ne_zero.mpr ha,abs_ne_zero.mpr hb]
+  unfold etaTailBudget
+  change ‖ratioPoint A B t‖*((2*N+1:ℕ):ℝ)^(-(A/B))/(A/B) = _
+  calc _ = (‖ratioPoint A B t‖/(A/B))*((2*N+1:ℕ):ℝ)^(-(A/B)) := by ring
+    _ = _ := by rw [hconst]
+
+/-- The exact class of genuine off-line zeros can be searched without
+knowing A/B in advance. Every finite inequality is necessary and their
+universal conjunction is sufficient, by the proved eta tail. -/
+theorem ratioOffLine_iff_eta_tests {A B t : ℝ} :
+    RatioOffLine A B t ↔
+      B≠0 ∧ 0<A/B ∧ A/B<1 ∧ 2*A≠B ∧
+        ∀ N : ℕ, 1≤N → ‖etaPaired N (ratioPoint A B t)‖ ≤
+          (Real.sqrt (A^2+B^2*t^2)/|A|)*((2*N+1:ℕ):ℝ)^(-(A/B)) := by
+  constructor
+  · rintro ⟨hb,hp,hu,hd,hz⟩
+    refine ⟨hb,hp,hu,hd,fun N hN => ?_⟩
+    rw [←ratioPoint_etaBudget_exact hp hb N]
+    exact (zeta_zero_iff_all_eta_tests hp hu).mp hz N hN
+  · rintro ⟨hb,hp,hu,hd,htests⟩
+    refine ⟨hb,hp,hu,hd,(zeta_zero_iff_all_eta_tests hp hu).mpr (fun N hN => ?_)⟩
+    rw [ratioPoint_etaBudget_exact hp hb N]
+    exact htests N hN
+
+#print axioms ratioPoint_norm_exact
+#print axioms ratioPoint_etaBudget_exact
+#print axioms ratioOffLine_iff_eta_tests
+end ATK.ForaDaLinha
+
+namespace ATK.ForaDaLinha
+open ATK.BLEulerMaclaurin Filter Topology
+
+/-- Two continuous components of the genuine eta numerator. The energy
+criterion leaves the real ratio unknown and preserves the signed finite tail. -/
+theorem ratioOffLine_iff_energy {A B t : ℝ} :
+    RatioOffLine A B t ↔
+      B≠0 ∧ 0<A/B ∧ A/B<1 ∧ 2*A≠B ∧
+      Tendsto (fun N => etaEnergy N (ratioPoint A B t)) atTop (𝓝 0) := by
+  constructor
+  · rintro ⟨hb,hp,hu,hd,hz⟩
+    exact ⟨hb,hp,hu,hd,(zeta_zero_iff_energy_limit_zero hp hu).mp hz⟩
+  · rintro ⟨hb,hp,hu,hd,hz⟩
+    exact ⟨hb,hp,hu,hd,(zeta_zero_iff_energy_limit_zero hp hu).mpr hz⟩
+
+theorem not_RH_iff_ratio_energy :
+    ¬RiemannHypothesis ↔ ∃ A B t : ℝ,
+      B≠0 ∧ 0<A/B ∧ A/B<1 ∧ 2*A≠B ∧
+      Tendsto (fun N => etaEnergy N (ratioPoint A B t)) atTop (𝓝 0) := by
+  rw [not_RH_iff_ratioOffLine]
+  exact ⟨fun ⟨A,B,t,h⟩ => ⟨A,B,t,ratioOffLine_iff_energy.mp h⟩,
+    fun ⟨A,B,t,h⟩ => ⟨A,B,t,ratioOffLine_iff_energy.mpr h⟩⟩
+
+#print axioms ratioOffLine_iff_energy
+#print axioms not_RH_iff_ratio_energy
 end ATK.ForaDaLinha
