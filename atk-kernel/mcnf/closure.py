@@ -103,7 +103,7 @@ def varrer(repo):
             axiomas.setdefault(projeto(path), set()).add(m.group(1))
     for (sha, path), rs in blobs.items():
         s = sem_comentarios(texto[sha])
-        suspeito = bool(re.search(r"\bsorry\b|\badmit\b|^\s*axiom\s|native_decide", s, re.M))
+        suspeito = bool(re.search(r"\bsorry(?:Ax)?\b|\badmit\b|^\s*axiom\s|native_decide", s, re.M))
         if path not in na_main:
             f = fora.setdefault(path, {"ramos": set(), "suspeito": False})
             f["ramos"].update(rs); f["suspeito"] |= suspeito

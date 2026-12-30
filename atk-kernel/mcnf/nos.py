@@ -115,7 +115,7 @@ def analisar(repos):
         if any(projeto(*loc) in com_axiomas for loc in todos[sha]):
             continue
         s = C.sem_comentarios(txt)
-        if re.search(r"\bsorry\b|\badmit\b|^\s*axiom\s|native_decide", s, re.M):
+        if re.search(r"\bsorry(?:Ax)?\b|\badmit\b|^\s*axiom\s|native_decide", s, re.M):
             continue
         externa = bool(re.search(r"^import\s+Main\b", s, re.M))
         for m in C.DECL.finditer(s):
