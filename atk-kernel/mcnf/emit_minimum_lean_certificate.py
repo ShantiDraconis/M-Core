@@ -19,10 +19,10 @@ def main():
     x=json.loads(inp.read_text());c=json.loads(cert.read_text())
     assert hashlib.sha256(inp.read_bytes()).hexdigest()==c['input_sha256']
     rules=x['rules'];facts=x['facts']
-    targets=set(c['atom_labels']);allowed=targets
+    allowed=set(c['atom_labels']);targets=set(c.get('target_atoms',allowed))
     by={label:atom for atom,ls in c['atom_labels'].items() for label in ls}
     # Explicit blocks of exchangeable obligations in this snapshot only.
-    blocks=[{a} for a in c['mandatory']]+[
+    blocks=[set(a) for a in c['separating_blocks']] if 'separating_blocks' in c else [{a} for a in c['mandatory']]+[
         {by['Beal'],by['O2']},
         {by['PNP'],by['O4']},
         {by['BSD'],by['B6'],by['O6']},
@@ -35,7 +35,7 @@ def main():
     pending=[{'premises':sorted(set(r['premises'])-base),'conclusion':r['conclusion'],
               'reference':r['reference'],'original_rule_index':i}
              for i,r in enumerate(rules) if r['conclusion'] not in base]
-    need=targets-base
+    need=(targets|allowed)-base
     while True:
         old=set(need)
         for r in pending:
@@ -86,7 +86,7 @@ def main():
        ',\n'.join('  '+rule(r) for r in slice_rules),
        ']',
        'def allowed : Finset Nat := '+finset(idx[a] for a in allowed),
-       'def targets : Finset Nat := allowed',
+       'def targets : Finset Nat := '+finset(idx[a] for a in targets),
        'def seeds : Finset Nat := '+finset(idx[a] for a in winner),
        'def trace : List (Rule Nat) := [',
        ',\n'.join('  '+rule(slice_rules[i]) for i in trace_indices),
@@ -131,7 +131,7 @@ def main():
     out.write_text('\n'.join(lines)+'\n')
     manifest.write_text(json.dumps({'input_sha256':c['input_sha256'],'scope':'Finite Horn logic; legacy text extraction not globally typechecked',
        'original_rules':len(rules),'base_facts':len(base),'slice_atoms':atoms,'slice_rules':slice_rules,
-       'candidate_atoms':sorted(allowed),'winning_atoms':sorted(winner),'blocks':valuations,
+       'candidate_atoms':sorted(allowed),'target_atoms':sorted(targets),'winning_atoms':sorted(winner),'blocks':valuations,
        'trace_indices':trace_indices,'lean_source_sha256':hashlib.sha256(out.read_bytes()).hexdigest(),
        'minimum':bsz,'full_graph_model_and_trace_checks':'PASS'},ensure_ascii=False,indent=2)+'\n')
     print('minimum',bsz,'slice atoms',len(atoms),'rules',len(slice_rules),'trace',len(trace_indices))
