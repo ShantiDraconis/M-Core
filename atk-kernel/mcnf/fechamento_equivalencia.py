@@ -16,6 +16,7 @@ uso (da raiz do repositório): python3 -I atk-kernel/mcnf/fechamento_equivalenci
 Saídas: registro/FECHAMENTO_EQUIVALENCIA.json e .md, sem nulos. Nenhum estado do registro muda aqui.
 """
 import glob
+import hashlib
 import importlib.util
 import json
 import os
@@ -32,6 +33,57 @@ DECL = re.compile(r"(?m)^(?:@\[[^\]]*\]\s*)?(?:private |protected |noncomputable
 IDENT = re.compile(r"[A-Za-z_\u00C0-\u024F\u0370-\u03FF𝓝][\w.'\u00C0-\u024F\u0370-\u03FF₀-₉]*")
 LOGICO = re.compile(r"[↔→∀∃=≤<≥>≠¬∧∨]|\bTendsto\b|\bNonempty\b|\bIsEmpty\b")
 APELIDOS = {"𝓝": "nhds", "Tendsto": "Filter.Tendsto", "atTop": "Filter.atTop"}
+
+
+def verified_recovery():
+    """Opt-in declaration-scoped certificate recovery, never a blanket whitelist.
+
+    Reuse only if toolchain, dependency manifest, audit logs, checker results
+    and the complete internal import-source closure match this checkout.
+    The existing source-level parser remains only a normalization layer.
+    """
+    if "--recovery-cert" not in sys.argv:
+        return {}
+    path = sys.argv[sys.argv.index("--recovery-cert") + 1]
+    data = json.load(open(path, encoding="utf-8"))
+    if data.get("schema") != "mcore.exact-recovery-filter.v1":
+        raise ValueError("unsupported recovery certificate schema")
+    def sha(rel):
+        with open(os.path.join(RAIZ, rel), "rb") as f:
+            return hashlib.sha256(f.read()).hexdigest()
+    for key, rel in (("lean_toolchain_sha256", "atk-kernel/lean-toolchain"),
+                     ("lake_manifest_sha256", "atk-kernel/lake-manifest.json")):
+        if data[key] != sha(rel):
+            raise ValueError("recovery toolchain/manifest mismatch: " + rel)
+    for rel, digest in data["audit_files_sha256"].items():
+        if sha(rel) != digest:
+            raise ValueError("recovery audit file mismatch: " + rel)
+    allowed = {"propext", "Classical.choice", "Quot.sound"}
+    audited = {}
+    checker = {}
+    for rel in data["audit_files_sha256"]:
+        if rel.endswith(".log"):
+            body = open(os.path.join(RAIZ, rel), encoding="utf-8").read()
+            for match in re.finditer(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", body):
+                ax = {a.strip() for a in (match.group(2) or "").split(",") if a.strip()}
+                if not ax <= allowed:
+                    raise ValueError("nonstandard recovery axiom: " + match.group(1))
+                audited[match.group(1)] = ax
+        elif rel.endswith("RECOVERY_CHECKERS.json"):
+            checker = {r["module"]: r["exit"] for r in json.load(open(os.path.join(RAIZ, rel), encoding="utf-8"))}
+    valid = {}
+    for mod, cert in data["modules"].items():
+        rel = "atk-kernel/" + mod.replace(".", "/") + ".lean"
+        closure = {"atk-kernel/" + x.replace(".", "/") + ".lean" for x in dp._fecho(mod) | {mod}}
+        if cert["checker_exit"] != 0 or checker.get(mod) != 0 or sha(rel) != cert["source_sha256"]:
+            continue
+        if closure != set(cert["source_closure_sha256"]) or any(
+            sha(p) != digest for p, digest in cert["source_closure_sha256"].items()
+        ):
+            continue
+        valid[mod] = {n for n, ax in cert["axiom_audits"].items()
+                      if n in audited and set(ax) == audited[n] and set(ax) <= allowed}
+    return valid
 
 
 def ler_arquivos():
@@ -110,6 +162,7 @@ def grupos(h):
 
 def main():
     arqs = ler_arquivos()
+    recovery = verified_recovery()
     nomes, props = set(), set()
     for mod, f, src in arqs:
         for m in DECL.finditer(src):
@@ -143,7 +196,8 @@ def main():
     pulados = 0
     for mod, f, src in arqs:
         k = dp.kernel(mod)
-        if k not in ("COMPILADO", "ACEITO_NO_FECHO_AUDITADO"):
+        native = k in ("COMPILADO", "ACEITO_NO_FECHO_AUDITADO")
+        if not native and mod not in recovery:
             continue
         for m in re.finditer(r"(?m)^(?:@\[[^\]]*\]\s*)?(?:private |protected )*(theorem|lemma)\s+(\S+)([\s\S]*?):=", src):
             sig = m.group(3)
@@ -167,6 +221,8 @@ def main():
                 pulados += 1
                 continue
             nome = (ns[0] + "." if ns else "") + m.group(2)
+            if not native and nome not in recovery[mod]:
+                continue
             ref = f"{os.path.relpath(f, RAIZ)}:{src[:m.start()].count(chr(10)) + 1} {nome}"
             c = norm(concl, ns, opens, set())
             alvo = dp.alvo(c)
@@ -307,6 +363,24 @@ def main():
                      "classes": len(membros), "classes_com_mais_de_um_no": sum(1 for v in membros.values() if len(v) > 1),
                      "teoremas_parametricos_fora": pulados},
            "B_H": sorted(bh), "mu": len(bh), "familias": familias}
+    if "--export-horn" in sys.argv:
+        # Candidate graph from the legacy source-level parser. The export
+        # is not a proof of the parsed types or of their inhabitation.
+        i = sys.argv.index("--export-horn")
+        payload = {
+            "scope": "legacy source-level Horn extraction; requires typed replay for mathematical acceptance",
+            "stats": out["grafo"], "unary_basis": out["B_H"],
+            "facts": provados,
+            "rules": [{"premises": list(hs) + ([a] if a else []),
+                       "conclusion": b, "reference": ref}
+                      for hs, a, b, ref in regras],
+            "families": familias,
+        }
+        with open(sys.argv[i + 1], "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=1)
+        print(json.dumps(out["grafo"], ensure_ascii=False), "B_H", sorted(bh))
+        return
+
     json.dump(out, open(os.path.join(RAIZ, "registro/FECHAMENTO_EQUIVALENCIA.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     md = ["# Fechamento por equivalência global residual nodal", "",
           f"Gerado por `atk-kernel/mcnf/fechamento_equivalencia.py`. Grafo: {len(regras)} regras de teoremas aceitos pelo kernel, "
