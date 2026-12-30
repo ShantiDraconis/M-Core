@@ -59,6 +59,7 @@ theorem middleCodimension_iff_nonzero_remaining {C : ConstrucoesHodge}
       ¬ TotallyDisconnectedSpace (C.an V) →
       ATK.L3Base.IsHodgeClass (C.hodge V p) α →
       ∃ z ∈ CiclosCodim V.X p, C.cl V p z = α := by
+  rw [middleClassical_iff]
   constructor
   · intro h V p α hp hn _ _ hα
     exact h V trivial p α hp hn hα
@@ -77,3 +78,48 @@ end ATK.HodgeOfficialResidual
 #print axioms ATK.HodgeOfficialResidual.hodgeOficial_iff_nonzero_remaining
 #print axioms ATK.HodgeOfficialResidual.knownCases_iff_nonzero_remaining
 #print axioms ATK.HodgeOfficialResidual.middleCodimension_iff_nonzero_remaining
+
+namespace ATK.HodgeOfficialResidual
+
+/-- B5 directly asks for a zero quotient class in the *original* singular
+cohomology for the remaining degrees. The algebraic generators are actual
+scheme points of the correct codimension. -/
+theorem knownCases_iff_pointResidual_zero {C : ConstrucoesHodge} (hC : Coerente C) :
+    KnownCases (modelo C) ↔ ∀ (V : VariedadeProjetivaLisa) (p : ℕ)
+      (a : H2p (C.an V) p), (p ≤ 1 ∨ V.n ≤ p + 1) →
+      ATK.L3Base.IsHodgeClass (C.hodge V p) a →
+      (Submodule.Quotient.mk a : PointResidual C V p) = 0 := by
+  constructor
+  · intro h V p a hp ha
+    exact (pointResidual_eq_zero_iff hC V p a).mpr (h V trivial p a hp ha)
+  · intro h V _ p a hp ha
+    exact (pointResidual_eq_zero_iff hC V p a).mp (h V p a hp ha)
+
+/-- O5 is the very same residual, with the precise middle codimension
+quantifiers of the original consumer; no new fidelity parameter is added. -/
+theorem middleCodimension_iff_pointResidual_zero {C : ConstrucoesHodge} (hC : Coerente C) :
+    MiddleCodimension (modelo C) ↔ ∀ (V : VariedadeProjetivaLisa) (p : ℕ)
+      (a : H2p (C.an V) p), 2 ≤ p → p+2 ≤ V.n →
+      ATK.L3Base.IsHodgeClass (C.hodge V p) a →
+      (Submodule.Quotient.mk a : PointResidual C V p) = 0 := by
+  rw [middleClassical_iff]
+  constructor
+  · intro h V p a hp hn ha
+    exact (pointResidual_eq_zero_iff hC V p a).mpr (h V trivial p a hp hn ha)
+  · intro h V _ p a hp hn ha
+    exact (pointResidual_eq_zero_iff hC V p a).mp (h V p a hp hn ha)
+
+/-- Any nonzero residual gives an explicit obstruction in the original model,
+not just a failure of a chosen finite set of generators. -/
+theorem pointResidual_nonzero_iff_not_algebraic
+    {C : ConstrucoesHodge} (hC : Coerente C) (V : VariedadeProjetivaLisa)
+    (p : ℕ) (a : H2p (C.an V) p) :
+    (Submodule.Quotient.mk a : PointResidual C V p) ≠ 0 ↔
+      ¬ (modelo C).IsAlgebraic (X := V) (p := p) a :=
+  not_congr (pointResidual_eq_zero_iff hC V p a)
+
+end ATK.HodgeOfficialResidual
+
+#print axioms ATK.HodgeOfficialResidual.knownCases_iff_pointResidual_zero
+#print axioms ATK.HodgeOfficialResidual.middleCodimension_iff_pointResidual_zero
+#print axioms ATK.HodgeOfficialResidual.pointResidual_nonzero_iff_not_algebraic

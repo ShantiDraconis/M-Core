@@ -7,21 +7,12 @@ namespace ATK.HodgePointConsumer
 
 /-- The actual rational point-cycle on any scheme at a designated point. -/
 noncomputable def pointCycle (V : VariedadeProjetivaLisa) (x : V.X) :
-    AlgebraicCycle V.X ℚ := by
-  classical
-  exact Function.locallyFinsuppWithin.single x 1
+    AlgebraicCycle V.X ℚ := codimSingletonCycle V x 1
 
 theorem pointCycle_codim_zero (V : VariedadeProjetivaLisa) (x : V.X)
     (hx : ringKrullDim (V.X.presheaf.stalk x) = 0) :
-    pointCycle V x ∈ CiclosCodim V.X 0 := by
-  classical
-  intro y hy
-  have hxy : y = x := by
-    by_contra! hn
-    apply hy
-    simp [pointCycle, hn]
-  subst y
-  exact hx
+    pointCycle V x ∈ CiclosCodim V.X 0 :=
+  codimSingletonCycle_codim V 0 x hx 1
 
 /-- In an actual singleton analytic space every degree-zero class is a
 rational multiple of one generator. It suffices to certify one genuine
@@ -75,3 +66,47 @@ end ATK.HodgePointConsumer
 #print axioms ATK.HodgePointConsumer.codim_zero_from_nonzero_cycle
 #print axioms ATK.HodgePointConsumer.codim_zero_model_algebraic
 #print axioms ATK.HodgePointConsumer.singleton_variety_hodge_consumer
+
+namespace ATK.HodgePointConsumer
+
+/-- On the actual scheme, finding a nonzero degree-zero algebraic cycle
+class is equivalent to finding one genuine codimension-zero point with
+nonzero class. A finite rational sum cannot conceal such a generator. -/
+theorem nonzero_cycle_iff_nonzero_point {C : ConstrucoesHodge} (hC : Coerente C)
+    (V : VariedadeProjetivaLisa) :
+    (∃ z ∈ CiclosCodim V.X 0, C.cl V 0 z ≠ 0) ↔
+      ∃ x : V.X, ringKrullDim (V.X.presheaf.stalk x) = 0 ∧
+        C.cl V 0 (pointCycle V x) ≠ 0 := by
+  constructor
+  · rintro ⟨z,hz,hne⟩
+    by_contra! h
+    apply hne
+    rw [cycleClass_finite_sum hC]
+    apply Finset.sum_eq_zero
+    intro x hx
+    have hmem : x ∈ z.support := by simpa using hx
+    change z x • C.cl V 0 (pointCycle V x) = 0
+    rw [h x (hz x hmem), smul_zero]
+  · rintro ⟨x,hx,hn⟩
+    exact ⟨pointCycle V x, pointCycle_codim_zero V x hx, hn⟩
+
+/-- Surjectivity for the actual rational H⁰ of a singleton is equivalent to
+the existence of a single genuine nonzero point-class. No requirement of
+a generator normalized to a prechosen basis value remains. -/
+theorem singleton_degree_zero_iff_nonzero_point {C : ConstrucoesHodge}
+    (hC : Coerente C) (V : VariedadeProjetivaLisa) [Unique (C.an V)] :
+    (∀ a : H2p (C.an V) 0, (modelo C).IsAlgebraic (X := V) (p := 0) a) ↔
+      ∃ x : V.X, ringKrullDim (V.X.presheaf.stalk x) = 0 ∧
+        C.cl V 0 (pointCycle V x) ≠ 0 := by
+  constructor
+  · intro h
+    apply (nonzero_cycle_iff_nonzero_point hC V).mp
+    obtain ⟨z,hz,hcl⟩ := h (H0generator (C.an V))
+    exact ⟨z,hz,by rw [hcl]; exact H0generator_ne_zero _⟩
+  · rintro ⟨x,hx,hcl⟩ a
+    exact codim_zero_model_algebraic hC V x hx hcl a
+
+end ATK.HodgePointConsumer
+
+#print axioms ATK.HodgePointConsumer.nonzero_cycle_iff_nonzero_point
+#print axioms ATK.HodgePointConsumer.singleton_degree_zero_iff_nonzero_point

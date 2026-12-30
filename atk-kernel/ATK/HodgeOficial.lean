@@ -4,6 +4,7 @@ import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
 import Mathlib.AlgebraicTopology.SingularHomology.Basic
 import Mathlib.Algebra.Category.ModuleCat.Abelian
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
@@ -174,3 +175,75 @@ end ATK.HodgeOficial
 #print axioms ATK.HodgeOficial.hodge_cl_zero_iff
 #print axioms ATK.HodgeOficial.hodge_iff_imagem
 #print axioms ATK.HodgeOficial.zero_coerente
+
+namespace ATK.HodgeOficial
+open Function.locallyFinsuppWithin
+open scoped BigOperators Classical
+
+/-- The projective scheme in the original definition is compact, with no
+extra compactness field. Mathlib's proper Proj theorem applies over degree zero. -/
+theorem projective_compact (N : ℕ) : CompactSpace (espacoProjetivo N) := by
+  letI := MvPolynomial.gradedAlgebra (σ := Fin (N + 1)) (R := ℂ)
+  change CompactSpace (Proj (MvPolynomial.homogeneousSubmodule (Fin (N+1)) ℂ))
+  let 𝒜 := MvPolynomial.homogeneousSubmodule (Fin (N+1)) ℂ
+  letI : IsScalarTower ℂ (𝒜 0) (MvPolynomial (Fin (N+1)) ℂ) :=
+    IsScalarTower.of_algebraMap_eq (R := ℂ) (S := 𝒜 0)
+      (A := MvPolynomial (Fin (N+1)) ℂ) (fun _ => rfl)
+  haveI : Algebra.FiniteType (𝒜 0) (MvPolynomial (Fin (N+1)) ℂ) :=
+    Algebra.FiniteType.of_restrictScalars_finiteType ℂ (𝒜 0) _
+  exact QuasiCompact.compactSpace_of_compactSpace (Proj.toSpecZero 𝒜)
+
+theorem variety_compact (V : VariedadeProjetivaLisa) : CompactSpace V.X := by
+  obtain ⟨N, i, hi⟩ := V.projetiva
+  letI := hi
+  letI := projective_compact N
+  exact (IsClosedImmersion.isClosedEmbedding i).compactSpace
+
+theorem cycle_support_finite (V : VariedadeProjetivaLisa)
+    (z : AlgebraicCycle V.X ℚ) : z.support.Finite := by
+  letI := variety_compact V
+  exact Function.locallyFinsupp.finite_support z
+
+/-- Singleton cycle, carrying its exact rational coefficient and scheme point. -/
+noncomputable def codimSingletonCycle (V : VariedadeProjetivaLisa) (x : V.X) (q : ℚ) :
+    AlgebraicCycle V.X ℚ := by
+  classical
+  exact single x q
+
+theorem codimSingletonCycle_apply (V : VariedadeProjetivaLisa) (x y : V.X) (q : ℚ) :
+    codimSingletonCycle V x q y = if y = x then q else 0 := by
+  classical
+  simp [codimSingletonCycle]
+
+theorem codimSingletonCycle_codim (V : VariedadeProjetivaLisa) (p : ℕ)
+    (x : V.X) (hx : ringKrullDim (V.X.presheaf.stalk x) = p) (q : ℚ) :
+    codimSingletonCycle V x q ∈ CiclosCodim V.X p := by
+  classical
+  intro y hy
+  rw [codimSingletonCycle_apply] at hy
+  split at hy
+  · subst y; exact hx
+  · exact (hy rfl).elim
+
+theorem cycle_finite_decomposition (V : VariedadeProjetivaLisa)
+    (z : AlgebraicCycle V.X ℚ) :
+    ∑ x ∈ (cycle_support_finite V z).toFinset, codimSingletonCycle V x (z x) = z := by
+  classical
+  ext y
+  rw [Function.locallyFinsuppWithin.coe_sum, Finset.sum_apply]
+  simp only [codimSingletonCycle_apply]
+  rw [Finset.sum_ite_eq]
+  by_cases hy : y ∈ (cycle_support_finite V z).toFinset
+  · simp [hy]
+  · simp only [hy, if_false]
+    have h : y ∉ z.support := by simpa using hy
+    exact (Function.notMem_support.mp h).symm
+
+end ATK.HodgeOficial
+
+#print axioms ATK.HodgeOficial.projective_compact
+#print axioms ATK.HodgeOficial.variety_compact
+#print axioms ATK.HodgeOficial.cycle_support_finite
+#print axioms ATK.HodgeOficial.codimSingletonCycle_apply
+#print axioms ATK.HodgeOficial.codimSingletonCycle_codim
+#print axioms ATK.HodgeOficial.cycle_finite_decomposition
