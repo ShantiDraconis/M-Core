@@ -19,7 +19,7 @@ import Mathlib.Algebra.GCDMonoid.Nat
 /-!
 # Cópia do enunciado da conjectura de Beal do formal-conjectures (Google DeepMind)
 
-Fonte: `google-deepmind/formal-conjectures`, `FormalConjectures/Wikipedia/BealConjectureQ.lean`
+Fonte: `google-deepmind/formal-conjectures`, `FormalConjectures/Wikipedia/BealConjecture.lean`
 (licença Apache 2.0, cabeçalho original mantido acima). Só a definição foi copiada, sem mudar o
 significado, dentro do namespace `ATK.FC` e sem o sistema de módulos. O teorema
 `beal_conjecture` de lá é um `sorry` (problema aberto) e **não** foi copiado.

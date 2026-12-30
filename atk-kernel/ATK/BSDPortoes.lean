@@ -24,7 +24,7 @@ open ATK.Conditional.BSD
 universe u
 
 /-- **BSD_CLAY**: a parte do posto, `ord_{s=1} L(E,s) = posto E(ℚ)` para toda curva. -/
-def BSDClay (M : BSDModel.{u}) : Prop := BSDRankQ M
+def BSDClay (M : BSDModel.{u}) : Prop := BSDRank M
 
 /-- **BSD_REFINED**: Ш finito e a fórmula do coeficiente líder para toda curva. -/
 def BSDRefinada (M : BSDModel.{u}) : Prop := RefinedOpen M
@@ -40,11 +40,10 @@ theorem full_de_partes {M : BSDModel.{u}} (h1 : BSDClay M) (h2 : BSDRefinada M) 
   ⟨h1, h2⟩
 
 /-- BSD_CLAY = ponte B6 ∧ produtor O6. -/
-theorem clay_iff (M : BSDModel.{u}) : BSDClay M ↔ GrossZagierKolyvagin M ∧ RankOpenQ M := by
+theorem clay_iff (M : BSDModel.{u}) : BSDClay M ↔ GrossZagierKolyvagin M ∧ RankOpen M := by
   constructor
   · intro h
-    have hc := (bsdRank_iff_eq M).mp h
-    exact ⟨fun E _ => (hc E).symm, (rankOpen_iff_eq M).mpr (fun E _ => (hc E).symm)⟩
+    exact ⟨fun E _ => (h E).symm, fun E _ => (h E).symm⟩
   · rintro ⟨hb, h6⟩
     exact bsd_rank_conditional hb h6
 
@@ -66,11 +65,11 @@ def modeloSoRefinada : BSDModel.{0} := ⟨Unit, fun _ => 0, fun _ => 1, fun _ =>
 
 /-- BSD_CLAY não implica BSD_FULL: tirar a fórmula refinada do alvo o enfraquece. -/
 theorem clay_nao_implica_full : BSDClay modeloSoPosto ∧ ¬ BSDFull modeloSoPosto :=
-  ⟨(bsdRank_iff_eq modeloSoPosto).mpr (fun _ => rfl), fun h => h.2 ()⟩
+  ⟨fun _ => rfl, fun h => h.2 ()⟩
 
 /-- BSD_REFINED não implica BSD_CLAY: as duas partes são independentes. -/
 theorem refinada_nao_implica_clay : BSDRefinada modeloSoRefinada ∧ ¬ BSDClay modeloSoRefinada :=
-  ⟨fun _ => trivial, fun h => Nat.one_ne_zero ((bsdRank_iff_eq modeloSoRefinada).mp h ())⟩
+  ⟨fun _ => trivial, fun h => Nat.one_ne_zero (h ())⟩
 
 /-- Rank gate with the exact Mordell–Weil proof supplied. -/
 theorem clay_fiel_proved (hMod : ATK.LigacaoBSD.Modularidade)

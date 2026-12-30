@@ -32,7 +32,7 @@ theorem nucleo_de_testemunhas {H : ATK.Termos.Ligacoes.L3} {Y : ATK.Termos.Ligac
 
 /-- Raiz a partir das testemunhas fiéis, junto com o enunciado oficial de Yang–Mills. -/
 theorem raiz_de_testemunhas_fieis {H : ATK.Termos.Ligacoes.L3} {Y : ATK.Termos.Ligacoes.L5}
-    (t : TestemunhasFieis H Y) (rh : ATK.Termos.RH.produtorQ) :
+    (t : TestemunhasFieis H Y) (rh : ATK.Termos.RH.produtor) :
     ATK.FinalRoot.Raiz (ATK.GeneratingLaws.concreteModels H Y) ∧ ATK.YMOficial.YMNucleo :=
   ⟨ATK.GeneratingLaws.rootFromWitnesses t.w rh, nucleo_de_testemunhas t⟩
 

@@ -3,7 +3,7 @@ import ATK.NSUnico
 /-!
 # ATK — Navier–Stokes, marco NS9: o critério de explosão da enstrofia no modelo genuíno
 
-Ponte B3. **`criterio : EnstrophyBlowupCriterionQ modeloNS`**, montado a partir dos marcos
+Ponte B3. **`criterio : EnstrophyBlowupCriterion modeloNS`**, montado a partir dos marcos
 NS1–NS8:
 
 * se os tempos de extensão da solução de Fourier são ilimitados, a colagem (`glue`) dá uma
@@ -226,6 +226,96 @@ theorem enstrofia_eq_Q {c T : ℝ} {v : E3 × ℝ → C3} (h : SolF c T v) {t : 
 
 /-- **A ponte B3 no modelo genuíno**: o critério de explosão da enstrofia. -/
 theorem criterio :
+    ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS := by
+  rintro ⟨ν, u⟩ ⟨hν, ⟨S, hS⟩, hdiv⟩ hng
+  simp only at hν hS hdiv
+  subst hS
+  set D := dadoNS ν hν S with hD_def
+  have hD : DadoSim D := ⟨ip_v0 S hdiv, herm_v0 S⟩
+  have hw : ∀ m, ∃ M, Cota m M D.v₀ := fun m => cota_v0 S m
+  by_cases hb : BddAbove (Tempos D)
+  swap
+  · exfalso
+    apply hng
+    have h : ∀ t ∈ Ici (0 : ℝ), Ext D t := fun t ht => ext_of_not_bdd hb ht
+    have hV : ∀ Ts, 0 < Ts → Compat D Ts (glue D (Ici 0) h) := fun Ts _ =>
+      compat_glue D h subset_rfl fun T hT0 _ => Icc_subset_Ici_self
+    exact ⟨_, _, solucaoGlobal_compat hν S hV⟩
+  set Ts := sSup (Tempos D) with hTs_def
+  have hTs : 0 < Ts := Tstar_pos hb hD
+  have h : ∀ t ∈ Ico 0 Ts, Ext D t := fun t ht => ext_of_lt hD ht.1 ht.2
+  set V := glue D (Ico 0 Ts) h with hV_def
+  have hV : Compat D Ts V :=
+    compat_glue D h Ico_subset_Ici_self fun T _ hT s hs => ⟨hs.1, hs.2.trans_lt hT⟩
+  obtain ⟨hS, -, hB⟩ := solucaoLocal_compat hν S hTs hV
+  refine ⟨Ts, hTs, ⟨_, _, hS⟩, ?_⟩
+  -- identificação da enstrofia do modelo pela unicidade
+  have hens : ∀ t ∈ Ico 0 Ts, ATK.LigacaoNS.modeloNS.enstrophy (ν, ⇑S) t =
+      ∫ x, gradSq (fatia (Ufis V) t) x := by
+    intro t ht
+    show sSup {E | ∃ T U P, t < T ∧ SolucaoLocal ν (⇑S) T U P ∧
+      E = ∫ x, gradSq (fatia U t) x} = _
+    have e : {E | ∃ T U P, t < T ∧ SolucaoLocal ν (⇑S) T U P ∧ E = ∫ x, gradSq (fatia U t) x} =
+        {∫ x, gradSq (fatia (Ufis V) t) x} := by
+      ext E
+      simp only [Set.mem_ofPred_eq, mem_singleton_iff]
+      constructor
+      · rintro ⟨T, U, P, hT, hU, rfl⟩
+        obtain ⟨B, hB'⟩ := hB t ht
+        have hu := ATK.NSUnico.unicidade hU hS hν ht.1 hT ht.2 hB'
+        have ef : fatia U t = fatia (Ufis V) t := funext fun x => hu x t ⟨ht.1, le_rfl⟩
+        rw [ef]
+      · rintro rfl
+        exact ⟨Ts, _, _, ht.2, hS, rfl⟩
+    rw [e, csSup_singleton]
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨B, hBe⟩ := hcon
+  set E := B / (4 * π ^ 2) with hE_def
+  -- a enstrofia de Fourier de toda solução abaixo de `Ts` é `≤ E`
+  have hQ : ∀ T, 0 ≤ T → T < Ts → ∀ v, Sol D T v → (∀ p : E3 × ℝ, ip p.1 (v p) = 0) →
+      (∀ ξ t, v (-ξ, t) = cj (v (ξ, t))) → ∀ t ∈ Icc 0 T, Q 1 (fun ξ => v (ξ, t)) ≤ E := by
+    intro T hT0 hT v hv hd hh t ht
+    obtain ⟨v', hv', -, -, he⟩ := hV T hT0 hT
+    have hu := sol_unique hv hv' ht.1 ht.2 ht.2
+    have htT : t ∈ Ico 0 Ts := ⟨ht.1, ht.2.trans_lt hT⟩
+    have hx : fatia (Ufis V) t = fatia (Ufis v) t := funext fun x =>
+      Ufis_congr (fun ξ => (he ξ t ht).trans (hu ξ t ⟨ht.1, le_rfl⟩).symm) x
+    rcases eq_or_lt_of_le hT0 with hT0' | hTpos
+    · subst hT0'
+      have ht0 : t = 0 := le_antisymm ht.2 ht.1
+      subst ht0
+      have := hBe 0 htT
+      rw [hens 0 htT, hx] at this
+      obtain ⟨v₁, hv₁, hd₁, hh₁, he₁⟩ := hV (Ts / 2) (by positivity) (by linarith)
+      have hF₁ := solF_of_sol hν (by positivity) hv₁ hd₁ hh₁
+      have hx₁ : fatia (Ufis v) 0 = fatia (Ufis v₁) 0 := funext fun x =>
+        Ufis_congr (fun ξ => (hu ξ 0 ⟨le_rfl, le_rfl⟩).trans
+          ((he ξ 0 ⟨le_rfl, le_rfl⟩).symm.trans (he₁ ξ 0 ⟨le_rfl, by positivity⟩))) x
+      rw [hx₁, enstrofia_eq_Q hF₁ ⟨le_rfl, by positivity⟩] at this
+      have hv0 : (fun ξ => v (ξ, 0)) = fun ξ => v₁ (ξ, 0) := funext fun ξ =>
+        (hu ξ 0 ⟨le_rfl, le_rfl⟩).trans ((he ξ 0 ⟨le_rfl, le_rfl⟩).symm.trans
+          (he₁ ξ 0 ⟨le_rfl, by positivity⟩))
+      rw [hv0, hE_def, le_div_iff₀ (by positivity)]
+      linarith
+    · have hF := solF_of_sol hν hTpos hv hd hh
+      have := hBe t htT
+      rw [hens t htT, hx, enstrofia_eq_Q hF ht] at this
+      rw [hE_def, le_div_iff₀ (by positivity)]
+      linarith
+  -- cota de peso 4 uniforme abaixo de `Ts` ⇒ contradição com a maximalidade
+  refine explosao_peso4 hb hD (M := max D.M₀ (Bnd D.c D.M₀ (Q 0 D.v₀) E Ts)) ?_
+  intro T hT0 hT v hv hd hh
+  rcases eq_or_lt_of_le hT0 with hT0' | hTpos
+  · subst hT0'
+    have h0 : (fun ξ => v (ξ, 0)) = D.v₀ := funext fun ξ => sol_zero le_rfl hv ξ
+    rw [h0]
+    exact D.cota.mono (le_max_left _ _)
+  · have := cota_continua hTpos hv hw hd hh (hQ T hT0 hT v hv hd hh) hT.le T ⟨hT0, le_rfl⟩
+    exact this.mono (le_max_right _ _)
+
+/-- **A ponte B3 no modelo genuíno**: o critério de explosão da enstrofia. -/
+theorem criterioQ :
     ATK.Conditional.NavierStokes.EnstrophyBlowupCriterionQ ATK.LigacaoNS.modeloNS := by
   apply (ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion_iff_classical _).mpr
   rintro ⟨ν, u⟩ ⟨hν, ⟨S, hS⟩, hdiv⟩ hng

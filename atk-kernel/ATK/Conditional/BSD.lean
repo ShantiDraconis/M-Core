@@ -10,11 +10,11 @@ o enunciado é relativo a um `BSDModel` (fidelidade: PARAMÉTRICA).
 
 Forma condicional:
 
-  `GrossZagierKolyvagin M → RankOpenQ M → RefinedOpen M → BSDFull M`
+  `GrossZagierKolyvagin M → RankOpen M → RefinedOpen M → BSDFull M`
 
 * `GrossZagierKolyvagin` (PONTE; Gross–Zagier 1986, Kolyvagin 1988–89, modularidade
   Wiles/BCDT 2001): posto analítico ≤ 1 ⇒ posto = posto analítico.
-* `RankOpenQ` (ABERTA): o mesmo para posto analítico ≥ 2.
+* `RankOpen` (ABERTA): o mesmo para posto analítico ≥ 2.
 * `RefinedOpen` (ABERTA): Ш finito e a fórmula do termo líder, para toda E/ℚ.
   O `ATK.BSD.sha_recovery` só isola #Ш **supondo** essa fórmula.
 
@@ -37,16 +37,24 @@ structure BSDModel where
   RefinedFormula : Curve → Prop
 
 /-- Parte de posto do enunciado. -/
+def BSDRank (M : BSDModel.{u}) : Prop :=
+  ∀ E, M.analyticRank E = M.rank E
+
+/-- Parte de posto do enunciado. -/
 def BSDRankQ (M : BSDModel.{u}) : Prop :=
   ∀ E, ATK.OrientedZero.QualifiedZero .arithmeticRank ((M.analyticRank E : ℤ) - (M.rank E : ℤ))
 
 /-- Enunciado-alvo completo (posto + fórmula refinada). -/
 def BSDFull (M : BSDModel.{u}) : Prop :=
-  BSDRankQ M ∧ ∀ E, M.RefinedFormula E
+  BSDRank M ∧ ∀ E, M.RefinedFormula E
 
 /-- PONTE: Gross–Zagier–Kolyvagin. -/
 def GrossZagierKolyvagin (M : BSDModel.{u}) : Prop :=
   ∀ E, M.analyticRank E ≤ 1 → M.rank E = M.analyticRank E
+
+/-- HIPÓTESE ABERTA: posto analítico ≥ 2. -/
+def RankOpen (M : BSDModel.{u}) : Prop :=
+  ∀ E, 2 ≤ M.analyticRank E → M.rank E = M.analyticRank E
 
 /-- HIPÓTESE ABERTA: posto analítico ≥ 2. -/
 def RankOpenQ (M : BSDModel.{u}) : Prop :=
@@ -75,6 +83,13 @@ def RefinedOpen (M : BSDModel.{u}) : Prop :=
   ∀ E, M.RefinedFormula E
 
 theorem bsd_rank_conditional {M : BSDModel.{u}}
+    (hBridge : GrossZagierKolyvagin M) (hOpen : RankOpen M) : BSDRank M := by
+  intro E
+  by_cases h : M.analyticRank E ≤ 1
+  · exact (hBridge E h).symm
+  · exact (hOpen E (by omega)).symm
+
+theorem bsd_rank_conditionalQ {M : BSDModel.{u}}
     (hBridge : GrossZagierKolyvagin M) (hOpen : RankOpenQ M) : BSDRankQ M := by
   rw [bsdRank_iff_eq]
   rw [rankOpen_iff_eq] at hOpen
@@ -85,7 +100,7 @@ theorem bsd_rank_conditional {M : BSDModel.{u}}
 
 /-- **Condicional BSD.** -/
 theorem bsd_conditional {M : BSDModel.{u}}
-    (hBridge : GrossZagierKolyvagin M) (hRank : RankOpenQ M) (hRefined : RefinedOpen M) :
+    (hBridge : GrossZagierKolyvagin M) (hRank : RankOpen M) (hRefined : RefinedOpen M) :
     BSDFull M :=
   ⟨bsd_rank_conditional hBridge hRank, hRefined⟩
 

@@ -192,4 +192,3 @@ end ATK.LigacaoBSDTestes
 #print axioms ATK.LigacaoBSDTestes.dois_torcao
 #print axioms ATK.LigacaoBSDTestes.posto_curva32
 #print axioms ATK.LigacaoBSDTestes.clay_curva32
-

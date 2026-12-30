@@ -121,7 +121,7 @@ theorem O3_iff_beyond_picard :
     · exact h ν hν u₀ hdiv hz T (lt_of_not_ge hl) hS
 
 theorem clayA_of_beyond_picard (h : O3BeyondPicard) : ClayStatementA modeloNS :=
-  ns_conditional ATK.NSCriterio.criterio (O3_iff_beyond_picard.mpr h)
+  ns_conditional ATK.NSCriterio.criterio ((ATK.Conditional.NavierStokes.EnstrophyAPrioriBound_iff_real _).mp (O3_iff_beyond_picard.mpr h))
 
 end ATK.NSTerminalLocalDischarge
 #print axioms ATK.NSTerminalLocalDischarge.zero_local

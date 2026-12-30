@@ -12,7 +12,7 @@ structure RecoveredWitness : Prop where
     (∀ p : ℕ, p.Prime → ∀ k : ℕ, 1 ≤ k →
       |f (p ^ k)| ≤ (p : ℤ) ^ (2 * k)) →
     ∀ n : ℕ, |f n| ≤ (n : ℤ) ^ 2
-  nsBridge : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterionQ ATK.LigacaoNS.modeloNS
+  nsBridge : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS
   mordellWeil : ATK.LigacaoBSD.MordellWeil
 
 theorem recovered_witness : RecoveredWitness :=

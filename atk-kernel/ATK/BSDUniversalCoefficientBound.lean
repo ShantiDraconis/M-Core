@@ -1,13 +1,4 @@
-import Mathlib.NumberTheory.ArithmeticFunction.Defs
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.FunProp
+import Mathlib
 
 namespace ATK.BSDUniversalCoefficientBound
 

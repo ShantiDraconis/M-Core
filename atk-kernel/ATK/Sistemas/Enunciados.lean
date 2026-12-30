@@ -177,12 +177,12 @@ def sistema (M : NSModel.{0}) : SistemaEnunciado where
   coordenadas := ["u", "p", "ω", "E = ‖ω‖²", "V = ∫ω·Sω", "D = ‖∇ω‖²"]
   invariantes := ["div u = 0", "d/dt ½‖u‖² = −ν‖∇u‖²"]
   parametros := [("ν", "> 0, livre"), ("balanço", "dE/dt = 2V − 2νD (enstrofia)")]
-  anula := EnstrophyAPrioriBoundQ M
-  produtor := EnstrophyAPrioriBoundQ M
+  anula := EnstrophyAPrioriBound M
+  produtor := EnstrophyAPrioriBound M
   consumidor := ClayStatementA M
 
 /-- Fidelidade, lado provado sob o critério de explosão (ponte B3). -/
-theorem fiel_mp {M : NSModel.{0}} (hB3 : EnstrophyBlowupCriterionQ M) :
+theorem fiel_mp {M : NSModel.{0}} (hB3 : EnstrophyBlowupCriterion M) :
     (sistema M).anula → (sistema M).consumidor :=
   fun h => ns_conditional hB3 h
 
@@ -207,7 +207,7 @@ def sistema : SistemaEnunciado where
   parametros := [("Γ(A) para A que decide SAT", "indeterminado; P = NP ⇔ algum Γ(A) < ∞ (obrigação ExpoentePolinomial)")]
   anula := SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT
   produtor := SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT
-  consumidor := PneNPQ ATK.ModeloPNP.modeloPNP
+  consumidor := PneNP ATK.ModeloPNP.modeloPNP
 
 theorem fiel : sistema.Fiel := ATK.ProducerExactness.pnp_separate_exact.symm
 
@@ -271,9 +271,9 @@ def sistema (M : BSDModel.{0}) : SistemaEnunciado where
   produtor := (∀ E, defeitoPosto M E = 0) ∧ ∀ E, M.RefinedFormula E
   consumidor := BSDFull M
 
-theorem fiel_posto (M : BSDModel.{0}) : (∀ E, defeitoPosto M E = 0) ↔ BSDRankQ M := by
-  unfold defeitoPosto
-  exact (forall_congr' fun E => ATK.Sistemas.Leis.defeito_nat_zero_iff _ _).trans (bsdRank_iff_eq M).symm
+theorem fiel_posto (M : BSDModel.{0}) : (∀ E, defeitoPosto M E = 0) ↔ BSDRank M := by
+  unfold BSDRank defeitoPosto
+  exact forall_congr' fun E => ATK.Sistemas.Leis.defeito_nat_zero_iff _ _
 
 theorem fiel (M : BSDModel.{0}) : (sistema M).Fiel := by
   show ((∀ E, defeitoPosto M E = 0) ∧ ∀ E, M.RefinedFormula E) ↔ BSDFull M

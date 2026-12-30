@@ -64,4 +64,3 @@ end ATK.DInfinito
 #print axioms ATK.DInfinito.dInf_pos_of_zeroFora
 #print axioms ATK.DInfinito.rh_of_dInf_eq_zero
 #print axioms ATK.DInfinito.rh_iff_dInf_eq_zero
-

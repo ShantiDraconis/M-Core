@@ -3,7 +3,7 @@ import ATK.BealReduction
 namespace ATK.BealDarmonMerelJointFrontier
 open ATK.Conditional.Beal ATK.BealDarmonMerel ATK.BealReduction ATK.DarmonMerelReducao
 
-theorem cube_of_beal (h : BealConjectureQ) : DarmonMerelCube := by
+theorem cube_of_beal (h : BealConjecture) : DarmonMerelCube := by
   intro n A B C hn hA hB hAB he
   have hC : 0 < C := by
     by_contra hnot
@@ -24,8 +24,8 @@ theorem square_frontier_no_six :
     exact ATK.DarmonMerelReducao.darmonMerelSq_iff.mpr ⟨ATK.DarmonMerelSeis.dmSq_seis, h⟩
 
 theorem beal_and_b8_iff_square_frontier :
-    BealConjectureQ ∧ DarmonMerel ↔
-      BealConjectureQ ∧ (DMSq 9 ∧ ∀ p, p.Prime → 5 ≤ p → DMSq p) := by
+    BealConjecture ∧ DarmonMerel ↔
+      BealConjecture ∧ (DMSq 9 ∧ ∀ p, p.Prime → 5 ≤ p → DMSq p) := by
   constructor
   · rintro ⟨hb,hs,hc⟩
     exact ⟨hb,square_frontier_no_six.mp hs⟩

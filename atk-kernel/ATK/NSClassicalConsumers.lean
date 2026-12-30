@@ -166,7 +166,8 @@ theorem desigualdadeEnergia : DesigualdadeEnergia := by
 
 theorem b3_exact_four_producers :
     ATK.Conditional.NavierStokes.EnstrophyBlowupCriterionQ modeloNS :=
-  b3_de_classicos existenciaLocal unicidade continuacao desigualdadeEnergia
+  (ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion_iff_classical _).mpr
+    (b3_de_classicos existenciaLocal unicidade continuacao desigualdadeEnergia)
 
 end ATK.NSClassicalConsumers
 #print axioms ATK.NSClassicalConsumers.maximal_excluded

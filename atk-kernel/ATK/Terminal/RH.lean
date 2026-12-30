@@ -40,7 +40,7 @@ theorem produtor_vazio_via_DN : IsEmpty ATK.ForaDaLinha.ZeroFora :=
 
 end ATK.Terminal.RH
 
-#print axioms ATK.Terminal.RH.produtorQ
+#print axioms ATK.Terminal.RH.produtor
 #print axioms ATK.Terminal.RH.terminal
 
 #print axioms ATK.Terminal.RH.produtor_vazio

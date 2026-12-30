@@ -25,7 +25,7 @@ theorem bealStatement_iff_gcdLowerBound :
 
 theorem bealConjecture_iff_exact :
     ATK.Conditional.Beal.BealConjectureQ ↔ ATK.Exact.Beal :=
-  ATK.Conditional.Beal.beal_iff_gcdLowerBound.trans bealStatement_iff_gcdLowerBound.symm
+  ATK.Conditional.Beal.beal_iff_gcdLowerBoundQ.trans bealStatement_iff_gcdLowerBound.symm
 
 theorem flt_of_bealConjecture (h : ATK.Conditional.Beal.BealConjectureQ) : FermatLastTheorem :=
   ATK.Exact.flt_of_beal (bealConjecture_iff_exact.mp h)

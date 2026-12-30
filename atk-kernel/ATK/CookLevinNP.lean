@@ -11,7 +11,7 @@ Montagem final da NP-dificuldade de SAT:
 * `saida_gerador`: a saída do programa sobre `w` é exatamente `reducao D Tf Hf w`;
 * `custo_gerador`: custo e tamanho da saída cotados por um polinômio em `|w|`
   (cotas uniformes da fase de emissão, `cota_emis`, e do bloco que lê a entrada);
-* `red_SAT`: toda `L ∈ classeNPQ` se reduz a SAT por uma redução de Karp computada por uma
+* `red_SAT`: toda `L ∈ classeNP` se reduz a SAT por uma redução de Karp computada por uma
   `FinTM2` em tempo polinomial (o compilador verificado, `computavel`);
 * **`cookLevin : CookLevin modeloPNP SAT`**.
 
@@ -691,7 +691,7 @@ end gerador
 /-! ## Cook–Levin -/
 
 /-- **Toda linguagem de NP se reduz a SAT** (redução de Karp em tempo polinomial). -/
-theorem red_SAT {L : Linguagem} (hL : L ∈ classeNPQ) : Red L SAT := by
+theorem red_SAT {L : Linguagem} (hL : L ∈ classeNP) : Red L SAT := by
   let D := dadosNP hL
   refine ⟨fun w => (sem w (gerador D) (fun _ => 0)).2, fun w => ?_, ⟨maqRed D⟩⟩
   dsimp only
@@ -705,27 +705,29 @@ theorem cookLevin : ATK.Conditional.PvsNP.CookLevin modeloPNP SAT :=
 /-- Actual SAT on the original FinTM2 model: polynomial equality is exactly
     bounded accumulated compression for some correct decider. -/
 theorem pneNP_iff_divergent :
-    ATK.LigacaoPNP.PneNPQ ↔
+    ATK.LigacaoPNP.PneNP ↔
       ∀ χ : ATK.LigacaoPNP.Palavra → Bool,
         (∀ w, w ∈ ATK.ModeloPNP.SAT ↔ χ w = true) →
         ∀ A : Turing.TM2Computable ATK.LigacaoPNP.cod Computability.encodeBool χ,
           Filter.Tendsto (MCore.Accumulated.budget (MCore.Accumulated.envelope (MCore.Accumulated.trace A))) Filter.atTop Filter.atTop := by
-  have h : ATK.LigacaoPNP.PneNPQ ↔ ¬ ATK.LigacaoPNP.EmPQ ATK.ModeloPNP.SAT :=
+  have h : ATK.LigacaoPNP.PneNP ↔ ¬ ATK.LigacaoPNP.EmP ATK.ModeloPNP.SAT :=
     ATK.ModeloPNP.fiel.symm.trans (ATK.Conditional.PvsNP.pneNP_iff_sat_not_in_P cookLevin)
-  exact h.trans (MCore.Accumulated.native_not_EmP_iff_divergent_compression _)
+  exact (h.trans (not_congr (ATK.LigacaoPNP.emPClassical_iff _))).trans
+    (MCore.Accumulated.native_not_EmP_iff_divergent_compression _)
 
 theorem p_eq_np_iff_summable :
-    ATK.LigacaoPNP.classePQ = ATK.LigacaoPNP.classeNPQ ↔
+    ATK.LigacaoPNP.classeP = ATK.LigacaoPNP.classeNP ↔
       ∃ χ : ATK.LigacaoPNP.Palavra → Bool,
         (∀ w, w ∈ ATK.ModeloPNP.SAT ↔ χ w = true) ∧
         ∃ A : Turing.TM2Computable ATK.LigacaoPNP.cod Computability.encodeBool χ,
           Summable (MCore.Accumulated.drop (MCore.Accumulated.envelope (MCore.Accumulated.trace A))) := by
-  have h : ATK.LigacaoPNP.PneNPQ ↔ ¬ ATK.LigacaoPNP.EmPQ ATK.ModeloPNP.SAT :=
+  have h : ATK.LigacaoPNP.PneNP ↔ ¬ ATK.LigacaoPNP.EmP ATK.ModeloPNP.SAT :=
     ATK.ModeloPNP.fiel.symm.trans (ATK.Conditional.PvsNP.pneNP_iff_sat_not_in_P cookLevin)
-  have h2 : ATK.LigacaoPNP.classePQ = ATK.LigacaoPNP.classeNPQ ↔ ATK.LigacaoPNP.EmPQ ATK.ModeloPNP.SAT := by
-    unfold ATK.LigacaoPNP.PneNPQ at h
+  have h2 : ATK.LigacaoPNP.classeP = ATK.LigacaoPNP.classeNP ↔ ATK.LigacaoPNP.EmP ATK.ModeloPNP.SAT := by
+    unfold ATK.LigacaoPNP.PneNP at h
     tauto
-  exact h2.trans (MCore.Accumulated.native_EmP_iff_summable_compression _)
+  exact (h2.trans (ATK.LigacaoPNP.emPClassical_iff _)).trans
+    (MCore.Accumulated.native_EmP_iff_summable_compression _)
 
 end ATK.CookLevinNP
 

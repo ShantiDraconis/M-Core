@@ -9,7 +9,7 @@ theorem real_negative_iff_original_branches :
       (¬ RiemannHypothesis) ∨
       (¬ ATK.Conditional.Beal.BealConjectureQ) ∨
       (¬ NSReal) ∨
-      (¬ ATK.LigacaoPNP.PneNPQ) ∨
+      (¬ ATK.LigacaoPNP.PneNP) ∨
       (¬ ATK.BSDRefinada.ClayBSDCompleto) := by
   unfold EnunciadosReais
   push Not

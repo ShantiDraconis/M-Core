@@ -7,7 +7,7 @@ Compilation fails if a statement below differs from what the criterion claims.
 -/
 
 example {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} :
-    ATK.YMFidelidade.FielL5 Y ↔ (ATK.Conditional.YangMills.ClayYMQ Y ↔ ATK.YMOficial.YMNucleo) :=
+    ATK.YMFidelidade.FielL5 Y ↔ (ATK.Conditional.YangMills.ClayYM Y ↔ ATK.YMOficial.YMNucleo) :=
   Iff.rfl
 
 example : ATK.YMFidelidade.FielL5 ATK.F1YM.modeloVacuo ↔ ATK.YMOficial.YMNucleo :=

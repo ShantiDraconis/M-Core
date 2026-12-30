@@ -133,7 +133,8 @@ theorem witnesses_iff_exactBounds
       (ATK.Obstrucoes.witnessCount ATK.Obstrucoes.BealWitness) ↔
       ∀ a b c x y z, ¬ ATK.Obstrucoes.ObstrucaoBeal a b c x y z :=
     (ATK.OrientedZero.qualified_iff _ _).trans
-      (ATK.Obstrucoes.beal_count_zero.symm.trans ATK.Obstrucoes.beal_iff_sem_obstrucao)
+      (ATK.Obstrucoes.beal_count_zero.symm.trans
+        (ATK.Conditional.Beal.beal_iff_classical.trans ATK.Obstrucoes.beal_iff_sem_obstrucao))
   have hNS : ATK.OrientedZero.QualifiedZero .energetic (ENat.card NSFailure) ↔ ¬ ObstrucaoNS := by
     rw [ATK.OrientedZero.qualified_iff,ENat.card_eq_zero_iff_empty,nsFailure_empty_iff]
   have hPNP : 0 < ATK.Obstrucoes.pnpResidualCard ATK.ModeloPNP.modeloPNP ↔ ¬ ObstrucaoPNP :=
@@ -146,9 +147,9 @@ theorem witnesses_iff_exactBounds
       ((ATK.Obstrucoes.bsd_count_zero _).symm.trans (ATK.Obstrucoes.bsd_iff_sem_obstrucao _))
   have hHodge : ATK.OrientedZero.QualifiedZero .algebraicCycle
       (ATK.Conditional.Hodge.hodgeDefect H) ↔ ¬ ATK.Obstrucoes.ObstrucaoHodge H :=
-    ATK.Obstrucoes.hodge_iff_sem_obstrucao H
+    ATK.Obstrucoes.hodge_iff_sem_obstrucaoQ H
   have hYM : ATK.Conditional.YangMills.ClayYMQ Y ↔ ¬ ATK.Obstrucoes.ObstrucaoYM Y :=
-    ATK.Obstrucoes.ym_iff_sem_obstrucao Y
+    ATK.Obstrucoes.ym_iff_sem_obstrucaoQ Y
   rw [hRH,hBeal,hNS,hPNP,hBSD,hHodge,hYM]
   constructor
   · intro w
@@ -342,8 +343,8 @@ theorem bsd_cardinal_iff_rank_and_formula
     ATK.Obstrucoes.witnessCount (ATK.Obstrucoes.BSDWitness M) < 1 ↔
       ∀ E, ATK.Obstrucoes.rankDistance (M.analyticRank E) (M.rank E) < 1 ∧ M.RefinedFormula E := by
   rw [Order.lt_one_iff, ← ATK.Obstrucoes.bsd_count_zero,
-    ATK.Obstrucoes.bsd_iff_sem_obstrucao]
-  unfold ATK.Obstrucoes.ObstrucaoBSD
+    ATK.Obstrucoes.bsd_iff_sem_obstrucaoQ]
+  unfold ATK.Obstrucoes.ObstrucaoBSDQ
   constructor
   · intro h E
     constructor
@@ -522,7 +523,7 @@ theorem compression_unbounded_iff_exact_residual :
       rw [← heqb]
       exact le_of_not_gt (fun ht => hb ⟨N,ht⟩)
     obtain ⟨e,he,hef⟩ :=
-      (MCore.Accumulated.bounded_budget_iff hp DN_antitone).mp hbound
+      (MCore.Accumulated.bounded_budget_iff hp DN_antitoneQ).mp hbound
     have hh : e ≤ ⨅ n, DN n := le_ciInf hef
     linarith
   · push_neg at hp

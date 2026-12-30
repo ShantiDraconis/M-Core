@@ -8,12 +8,12 @@ A Mathlib não tem teoria quântica de campos construtiva; o enunciado é relati
 
 Forma condicional:
 
-  `OSReconstruction M → ConstructiveYM4DQ M → ClayYMQ M`
+  `OSReconstruction M → ConstructiveYM4D M → ClayYM M`
 
 * `OSReconstruction` (PONTE; Osterwalder–Schrader 1973/75 + teoria espectral):
   medida euclidiana com axiomas OS ⇒ teoria de Wightman; decaimento exponencial das
   correlações com taxa m ⇒ gap ≥ m.
-* `ConstructiveYM4DQ` (ABERTA): para todo G compacto simples, construir a medida
+* `ConstructiveYM4D` (ABERTA): para todo G compacto simples, construir a medida
   euclidiana de Yang–Mills em ℝ⁴ com os axiomas OS e clustering exponencial de taxa m > 0.
   O terminal `B60ConcretePhysicalAdapter` do `m-core-yang-mills` mira aqui.
 -/
@@ -148,6 +148,14 @@ theorem clusterRateMargin_le_physicalGapMargin {M : YMModel.{u, v, w}}
 
 /-- **Condicional Yang–Mills.** -/
 theorem ym_conditional {M : YMModel.{u, v, w}}
+    (hBridge : OSReconstruction M) (hOpen : ConstructiveYM4D M) : ClayYM M := by
+  intro G hG
+  obtain ⟨μ, hOS, m, hm, hc⟩ := hOpen G hG
+  obtain ⟨hQ, hgap⟩ := hBridge G μ hOS
+  exact ⟨M.reconstruct μ, hQ, m, hm, hgap m hc⟩
+
+/-- **Condicional Yang–Mills.** -/
+theorem ym_conditionalQ {M : YMModel.{u, v, w}}
     (hBridge : OSReconstruction M) (hOpen : ConstructiveYM4DQ M) : ClayYMQ M := by
   intro G hG
   exact (hOpen G hG).trans_le (clusterRateMargin_le_physicalGapMargin hBridge G)

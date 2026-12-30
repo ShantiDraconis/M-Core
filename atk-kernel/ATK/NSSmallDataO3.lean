@@ -214,7 +214,7 @@ theorem global_small (ν : ℝ) (hν : 0 < ν) (S : SchwartzMap E3 E3)
     (hdiv : ∀ x, div S x = 0) (small : SmallData ν S) :
     modeloNS.GlobalSmooth (ν,(S : E3 → E3)) := by
   by_contra hn
-  obtain ⟨T,hT,hs,hblow⟩ := (EnstrophyBlowupCriterion_iff_classical modeloNS).mp ATK.NSCriterio.criterio (ν,(S : E3 → E3))
+  obtain ⟨T,hT,hs,hblow⟩ := ATK.NSCriterio.criterio (ν,(S : E3 → E3))
     ⟨hν,⟨S,rfl⟩,hdiv⟩ hn
   obtain ⟨B,hB⟩ := O3_small ν hν S hdiv small hs
   obtain ⟨t,ht,hlt⟩ := hblow B
@@ -243,7 +243,7 @@ theorem O3_iff_beyond_small_picard :
 
 theorem clayA_of_beyond_small_picard (h : O3BeyondSmallPicard) :
     ClayStatementA modeloNS :=
-  ns_conditional ATK.NSCriterio.criterio (O3_iff_beyond_small_picard.mpr h)
+  ns_conditional ATK.NSCriterio.criterio ((EnstrophyAPrioriBound_iff_real _).mp (O3_iff_beyond_small_picard.mpr h))
 
 end ATK.NSSmallDataO3
 #print axioms ATK.NSSmallDataO3.q1_sq_le

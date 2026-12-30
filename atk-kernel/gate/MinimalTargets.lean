@@ -6,7 +6,7 @@ import ATK.NSCriterio
 /-!
 # Minimal targets at the current pin
 
-Compilation fails if any type below differs from the LacunasQ field it claims to fill.
+Compilation fails if any type below differs from the Lacunas field it claims to fill.
 
 * O1, imported proof (`PROVA_EXTERNA`): `riemannHypothesis` from lsernau/grh-lean proves Mathlib's
   `RiemannHypothesis`; `ATK.Terminal.RH.produtor_vazio` has the type of the field `rh`.
@@ -21,7 +21,7 @@ does not close BSD, and B3 does not close NS (the a priori bound `nsO3` stays op
 
 example : RiemannHypothesis := riemannHypothesis
 
-example : ATK.Termos.RH.produtorQ := ATK.Terminal.RH.produtor_vazio
+example : ATK.Termos.RH.produtor := ATK.Terminal.RH.produtor_vazio
 
 example : ATK.LigacaoBSD.MordellWeil := ATK.MordellWeilGeral.mordellWeil
 

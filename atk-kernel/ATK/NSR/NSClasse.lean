@@ -59,7 +59,7 @@ def DesigualdadeEnergiaD (R : ℝ × (E3 → E3) → ℝ → (E3 × ℝ → E3) 
 theorem b3_de_classeD (R : ℝ × (E3 → E3) → ℝ → (E3 × ℝ → E3) → Prop)
     (hR : ∀ d, Local (R d)) (hEx : ExistenciaLocalD R) (hUn : UnicidadeD R)
     (hCo : ContinuacaoD R) (hEn : DesigualdadeEnergiaD R) :
-    ATK.Conditional.NavierStokes.EnstrophyBlowupCriterionQ modeloNS := by
+    ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion modeloNS := by
   rintro ⟨ν, u₀⟩ hd hng
   have hd' : Admissivel (ν, u₀) := hd
   have hun := hUn (ν, u₀) hd'
@@ -100,8 +100,7 @@ theorem b3_de_classeD (R : ℝ × (E3 → E3) → ℝ → (E3 × ℝ → E3) →
           (hC t ht)⟩
     have hSol : SolR (R (ν, u₀)) ν u₀ Ts U P :=
       ⟨hSol0, fun T' hT'0 hT' => hRglue (Ico 0 Ts) U (fun t ht => ht.1) hsl hcov T' ⟨hT'0, hT'⟩⟩
-    refine ⟨Ts, hTspos, ⟨U, P, hSol0⟩,
-      (Conditional.NavierStokes.enstrophySup_top_iff _ _ _).mpr fun B => ?_⟩
+    refine ⟨Ts, hTspos, ⟨U, P, hSol0⟩, fun B => ?_⟩
     by_contra hcon
     push_neg at hcon
     -- a enstrofia do modelo é a da solução maximal

@@ -108,7 +108,7 @@ theorem darmon_merel_iff_prime_frontier :
 /-- Original consumer, exactly the same residual and FLT hypothesis. -/
 theorem beal_original_consumer_prime_frontier
     (hFLT : FermatLastTheorem) (h : SquareFrontier ∧ CubeFrontier) :
-    ATK.Conditional.Beal.BealConjectureQ ↔ ATK.BealCompleto.ExclusaoResidualFinal :=
+    ATK.Conditional.Beal.BealConjecture ↔ ATK.BealCompleto.ExclusaoResidualFinal :=
   ATK.BealCompleto.beal_teorema_completo hFLT (darmon_merel_iff_prime_frontier.mpr h)
 
 /-- A single-exponent kernel cover for the original primitive Beal problem. -/
@@ -142,7 +142,7 @@ theorem beal_primitive_iff_prime :
     exact he
 
 theorem beal_iff_prime_primitive :
-    ATK.Conditional.Beal.BealConjectureQ ↔ BealPrimePrimitive :=
+    ATK.Conditional.Beal.BealConjecture ↔ BealPrimePrimitive :=
   ATK.BealReduction.beal_iff_primitive.trans beal_primitive_iff_prime
 
 #print axioms prime_ge_five_dvd

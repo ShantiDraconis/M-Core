@@ -10,7 +10,7 @@ Com FLT(5), FLT(7), FLT(11), FLT(13), FLT(17) e FLT(19) (`ATK.FermatRegular`) e 
 * `beal_igual_cinco`, …, `beal_igual_dezenove`: Beal com expoentes iguais;
 * `beal_expoentes_mult`: Beal para todo triplo com `d ∣ x, y, z`, `d ∈ {5, 7, 11, 13, 17, 19}` — não há
   solução alguma; `beal_mdc_regular`: a forma via `mdc(x, y, z)`;
-* `beal_iff_residual_regular`: **`BealConjectureQ ↔ ExclusaoResidualRegular`**, sem pontes — o
+* `beal_iff_residual_regular`: **`BealConjecture ↔ ExclusaoResidualRegular`**, sem pontes — o
   residual incondicional perde os triplos com `5, 7, 11, 13, 17` ou `19` dividindo `mdc(x, y, z)`.
 
 Cobertura incondicional dos triplos de expoentes em `3..200` (7.762.392): 799.326 (10,30%) →
@@ -93,7 +93,7 @@ theorem seis_iff_regular : ExclusaoResidualSeis ↔ ExclusaoResidualRegular := b
         (hd 19 (by simp)) h1 h2 h5 h6 hab heq
 
 /-- **Beal ⟺ residual reduzido** (incondicional, sem pontes). -/
-theorem beal_iff_residual_regular : BealConjectureQ ↔ ExclusaoResidualRegular :=
+theorem beal_iff_residual_regular : BealConjecture ↔ ExclusaoResidualRegular :=
   beal_iff_residual_seis.trans seis_iff_regular
 
 /-- Instâncias com expoentes distintos: `(5, 10, 15)`, `(7, 14, 21)`, `(11, 22, 33)`, `(13, 26, 39)`,

@@ -11,7 +11,7 @@ Com `ATK.FermatRightTriangle.not_fourth_add_sq_eq_fourth` (`x⁴ + y² ≠ z⁴`
 
 * `sem_solucao_424`: `4 ∣ x`, `2 ∣ y`, `4 ∣ z` ⇒ `aˣ + bʸ = cᶻ` sem solução (`a, b > 0`);
 * `sem_solucao_244`: o caso simétrico `2 ∣ x`, `4 ∣ y`, `4 ∣ z`;
-* `beal_iff_residual_descida`: `BealConjectureQ ↔ ExclusaoResidualDescida`, sem pontes.
+* `beal_iff_residual_descida`: `BealConjecture ↔ ExclusaoResidualDescida`, sem pontes.
 
 Junto com `(4k, 4l, 2m)` (`ATK.BealFourFourTwo`, via `not_fermat_42` da Mathlib), as três posições
 do expoente "2" ficam cobertas. Exemplos novos (mdc dos expoentes = 2, fora de todos os casos
@@ -74,7 +74,7 @@ theorem residual442_iff_descida : ExclusaoResidual442 ↔ ExclusaoResidualDescid
     exact h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab
 
 /-- **Beal ⟺ residual reduzido** (incondicional, sem pontes). -/
-theorem beal_iff_residual_descida : BealConjectureQ ↔ ExclusaoResidualDescida :=
+theorem beal_iff_residual_descida : BealConjecture ↔ ExclusaoResidualDescida :=
   beal_iff_residual442.trans residual442_iff_descida
 
 /-- Forma dois a dois coprima do residual reduzido. -/
@@ -94,7 +94,7 @@ theorem descida_iff_pairwise : ExclusaoResidualDescida ↔ ExclusaoResidualDesci
       (coprime_bc_de_ab (by omega) (by omega) heq hab) heq
 
 /-- **Beal ⟺ nenhuma solução dois a dois coprima no residual reduzido.** -/
-theorem beal_iff_residual_descida_pairwise : BealConjectureQ ↔ ExclusaoResidualDescidaPairwise :=
+theorem beal_iff_residual_descida_pairwise : BealConjecture ↔ ExclusaoResidualDescidaPairwise :=
   beal_iff_residual_descida.trans descida_iff_pairwise
 
 /-- Instâncias: `(4, 6, 4)`, `(8, 10, 4)`, `(6, 4, 4)`, `(10, 4, 8)`. -/
@@ -374,7 +374,8 @@ theorem residual_descida_iff_q4_filtered :
 
 theorem beal_iff_q4_filtered :
     BealConjectureQ ↔ ExclusaoResidualDescidaQ4Filtered :=
-  beal_iff_residual_descida.trans residual_descida_iff_q4_filtered
+  ATK.Conditional.Beal.beal_iff_classical.trans
+    (beal_iff_residual_descida.trans residual_descida_iff_q4_filtered)
 
 #print axioms q4_divisible_signature_forces_prime
 #print axioms q4_prime_restriction_of_solution
@@ -680,50 +681,7 @@ theorem q4_cubic_even_signature_exact
 #print axioms q4_cubic_even_iff
 #print axioms q4_cubic_even_signature_exact
 
-def Q4CubicExactRestriction (a b c x y z : ℕ) : Prop :=
-  ∀ u v w : ℕ, 0<u →
-    ((x=4*u ∧ y=3*v ∧ z=3*w ∧ 2∣a) →
-      CubicEvenExactParameters (a^u) (b^v) (c^w)) ∧
-    ((y=4*u ∧ x=3*v ∧ z=3*w ∧ 2∣b) →
-      CubicEvenExactParameters (b^u) (a^v) (c^w))
 
-theorem q4_cubic_restriction_of_solution {a b c x y z : ℕ}
-    (ha : 0<a) (hb : 0<b) (hab : a.Coprime b) (heq : a^x+b^y=c^z) :
-    Q4CubicExactRestriction a b c x y z := by
-  intro u v w hu
-  constructor
-  · rintro ⟨hx,hy,hz,h2⟩
-    exact q4_cubic_even_signature_exact ha hb hu h2 hab (by rw [←hx,←hy,←hz]; exact heq)
-  · rintro ⟨hy,hx,hz,h2⟩
-    exact q4_cubic_even_signature_exact hb ha hu h2 hab.symm
-      (by rw [←hx,←hy,←hz,add_comm]; exact heq)
-
-/-- The previous residual with actual numerical constraints replacing
-    a branch-independent exclusion obligation. -/
-def ExclusaoResidualDescidaQ4Exact : Prop :=
-  ∀ a b c x y z : ℕ, 0<a → 0<b → 0<c → 2<x → 2<y → 2<z →
-    ¬ 3∣Nat.gcd x (Nat.gcd y z) → ¬ 4∣Nat.gcd x (Nat.gcd y z) →
-    ¬ (4∣x ∧ 4∣y ∧ 2∣z) → ¬ (4∣x ∧ 2∣y ∧ 4∣z) →
-    ¬ (2∣x ∧ 4∣y ∧ 4∣z) →
-    Nat.Coprime a b → Q4PrimeRestriction a b x y z →
-    Q4CubicExactRestriction a b c x y z → a^x+b^y ≠ c^z
-
-theorem residual_q4_iff_exact :
-    ExclusaoResidualDescidaQ4Filtered ↔ ExclusaoResidualDescidaQ4Exact := by
-  constructor
-  · intro h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab hprime _
-    exact h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab hprime
-  · intro h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab hprime heq
-    exact h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab hprime
-      (q4_cubic_restriction_of_solution ha hb hab heq) heq
-
-#print axioms q4_cubic_exact_iff
-#print axioms cubic_exact_defect
-#print axioms q4_cubic_signature_exact
-#print axioms q4_cubic_restriction_of_solution
-#print axioms residual_q4_iff_exact
-
-/-! Stronger nonresidue restriction from the parallel certified branch; the earlier classical restriction is retained verbatim. -/
 theorem q4_cubic_nonsquare_three_support {p a b c : ℕ}
     (hp : p.Prime) (hns : ∀ t : ZMod p, t^2 ≠ 3)
     (ha : 0<a) (hb : 0<b) (ha2 : a%2=0) (hab : a.Coprime b)
@@ -819,6 +777,54 @@ theorem q4_cubic_signature_nonresidue_support
     (pow_pos ha _) (pow_pos hb _) hA2 (Nat.Coprime.pow _ _ hab) hnew
 
 #print axioms q4_cubic_signature_nonresidue_support
+
+def Q4CubicExactRestriction (a b c x y z : ℕ) : Prop :=
+  ∀ u v w : ℕ, 0<u →
+    ((x=4*u ∧ y=3*v ∧ z=3*w ∧ 2∣a) →
+      (CubicEvenExactParameters (a^u) (b^v) (c^w) ∧ CubicNonresidueSupport (b^v) (c^w))) ∧
+    ((y=4*u ∧ x=3*v ∧ z=3*w ∧ 2∣b) →
+      (CubicEvenExactParameters (b^u) (a^v) (c^w) ∧ CubicNonresidueSupport (a^v) (c^w)))
+
+theorem q4_cubic_restriction_of_solution {a b c x y z : ℕ}
+    (ha : 0<a) (hb : 0<b) (hab : a.Coprime b) (heq : a^x+b^y=c^z) :
+    Q4CubicExactRestriction a b c x y z := by
+  intro u v w hu
+  constructor
+  · rintro ⟨hx,hy,hz,h2⟩
+    have hnew : a^(4*u)+b^(3*v)=c^(3*w) := by rw [←hx,←hy,←hz]; exact heq
+    exact ⟨q4_cubic_even_signature_exact ha hb hu h2 hab hnew,
+      q4_cubic_signature_nonresidue_support ha hb hu h2 hab hnew⟩
+  · rintro ⟨hy,hx,hz,h2⟩
+    have hnew : b^(4*u)+a^(3*v)=c^(3*w) := by rw [←hx,←hy,←hz,add_comm]; exact heq
+    exact ⟨q4_cubic_even_signature_exact hb ha hu h2 hab.symm hnew,
+      q4_cubic_signature_nonresidue_support hb ha hu h2 hab.symm hnew⟩
+
+/-- The previous residual with actual numerical constraints replacing
+    a branch-independent exclusion obligation. -/
+def ExclusaoResidualDescidaQ4Exact : Prop :=
+  ∀ a b c x y z : ℕ, 0<a → 0<b → 0<c → 2<x → 2<y → 2<z →
+    ¬ 3∣Nat.gcd x (Nat.gcd y z) → ¬ 4∣Nat.gcd x (Nat.gcd y z) →
+    ¬ (4∣x ∧ 4∣y ∧ 2∣z) → ¬ (4∣x ∧ 2∣y ∧ 4∣z) →
+    ¬ (2∣x ∧ 4∣y ∧ 4∣z) →
+    Nat.Coprime a b → Q4PrimeRestriction a b x y z →
+    Q4CubicExactRestriction a b c x y z → a^x+b^y ≠ c^z
+
+theorem residual_q4_iff_exact :
+    ExclusaoResidualDescidaQ4Filtered ↔ ExclusaoResidualDescidaQ4Exact := by
+  constructor
+  · intro h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab hprime _
+    exact h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab hprime
+  · intro h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab hprime heq
+    exact h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab hprime
+      (q4_cubic_restriction_of_solution ha hb hab heq) heq
+
+#print axioms q4_cubic_exact_iff
+#print axioms cubic_exact_defect
+#print axioms q4_cubic_signature_exact
+#print axioms q4_cubic_restriction_of_solution
+#print axioms residual_q4_iff_exact
+
+/-! Stronger nonresidue restriction from the parallel certified branch; the earlier classical restriction is retained verbatim. -/
 
 def Q4CubicExactRestrictionNonresidue (a b c x y z : ℕ) : Prop :=
   ∀ u v w : ℕ, 0<u →

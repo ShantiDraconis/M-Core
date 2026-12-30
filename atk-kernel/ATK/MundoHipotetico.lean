@@ -236,16 +236,16 @@ theorem mundo_brinquedo : Nonempty (Mundo especBrinquedo) :=
 
 /-- Fidelidade aos enunciados oficiais disponíveis na Mathlib/ATK. -/
 def Fiel (S : Especificacao) : Prop :=
-  S.enunciado .rh = RiemannHypothesis ∧ S.enunciado .beal = ATK.Conditional.Beal.BealConjectureQ
+  S.enunciado .rh = RiemannHypothesis ∧ S.enunciado .beal = ATK.Conditional.Beal.BealConjecture
 
 /-- **Teste: fidelidade.** Só um mundo fiel entrega os enunciados reais. -/
 theorem fiel_fecha {S : Especificacao} (hS : Fiel S) (W : Mundo S) :
-    RiemannHypothesis ∧ ATK.Conditional.Beal.BealConjectureQ :=
+    RiemannHypothesis ∧ ATK.Conditional.Beal.BealConjecture :=
   ⟨hS.1 ▸ fechar_tudo W .rh, hS.2 ▸ fechar_tudo W .beal⟩
 
 /-- O brinquedo não é fiel: `True ≠ RH` a menos que RH valha. -/
 theorem brinquedo_fiel_iff : Fiel especBrinquedo ↔
-    RiemannHypothesis ∧ ATK.Conditional.Beal.BealConjectureQ := by
+    RiemannHypothesis ∧ ATK.Conditional.Beal.BealConjecture := by
   unfold Fiel especBrinquedo
   constructor
   · rintro ⟨h1, h2⟩
@@ -263,10 +263,10 @@ theorem oraculo_eq_id (P : Prop) : oraculo P = id := rfl
 
 /-- Oráculo de Beal (porte de `m-core-beal/…/HypotheticalClosureOracle.lean`), com o enunciado
 elementar completo. -/
-theorem oraculo_beal (H : ATK.Conditional.Beal.BealConjectureQ) (a b c x y z : ℕ) (ha : 0 < a)
+theorem oraculo_beal (H : ATK.Conditional.Beal.BealConjecture) (a b c x y z : ℕ) (ha : 0 < a)
     (hb : 0 < b) (hc : 0 < c) (hx : 2 < x) (hy : 2 < y) (hz : 2 < z)
     (he : a ^ x + b ^ y = c ^ z) : ∃ p : ℕ, p.Prime ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c :=
-  (ATK.Conditional.Beal.beal_iff_classical.mp (oraculo _ H)) a b c x y z ha hb hc hx hy hz he
+  oraculo _ H a b c x y z ha hb hc hx hy hz he
 
 /-- Oráculo de RH: devolve o que recebe. -/
 theorem oraculo_rh (H : RiemannHypothesis) : RiemannHypothesis := oraculo _ H

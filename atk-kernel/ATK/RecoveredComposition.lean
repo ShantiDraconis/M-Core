@@ -10,7 +10,7 @@ open ATK.Termos ATK.ClosedMathReal
 theorem closedMath_recovered
     {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
-    (rh : RH.produtorQ)
+    (rh : RH.produtor)
     (beal : Beal.produtor)
     (nsB3 : NS.ponteB3 ATK.LigacaoNS.modeloNS)
     (nsO3 : NS.produtorO3 ATK.LigacaoNS.modeloNS)
@@ -27,9 +27,11 @@ theorem closedMath_recovered
   closedMath_real {
     rh := rh
     beal := beal
+    nsB3 := nsB3
     nsO3 := nsO3
     pnp := pnp
     modularidade := modularidade
+    mordellWeil := ATK.MordellWeilGeral.mordellWeil
     bsdB6 := bsdB6
     bsdO6 := bsdO6
     bsdO7 := bsdO7

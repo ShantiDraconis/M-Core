@@ -1,5 +1,4 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
+import Mathlib
 
 namespace ATK.CompressionAudit
 

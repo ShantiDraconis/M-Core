@@ -17,7 +17,7 @@ theorem hardy_synthesized : ATK.AtaqueRH.Hardy := by
 theorem zero_synthesized : ATK.AtaqueRH.zerosReta.Nonempty := by
   mcore_synthesize [ATK.AtaqueRH.zero_de_sinalNegativo, ATK.Round15.row805_exact]
 
-theorem pnp_conditional_synthesized (h : ATK.AtaquePvsNP.NPnaoEmPpoly) : ATK.LigacaoPNP.PneNPQ := by
+theorem pnp_conditional_synthesized (h : ATK.AtaquePvsNP.NPnaoEmPpoly) : ATK.LigacaoPNP.PneNP := by
   mcore_synthesize [ATK.AtaquePvsNP.p_ne_np_de_ppoly, ATK.Round15.row1092_exact, h]
 
 /-- A missing premise cannot be supplied by a cyclic or unsupported route. -/

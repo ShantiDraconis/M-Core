@@ -15,8 +15,8 @@ import ATK.BSDRefinedFiniteForced
 /-!
 # Folhas abertas do FINAL_ROOT real, segundo o oráculo (29/12/2026)
 
-Saída `.lean` de `atk-kernel/mcnf/oraculo_arvore.py`. Dos 14 campos de `ATK.ClosedMathReal.LacunasQ H Y`,
-o caminho já fornece 3: `nsB3` (`ATK.NSCriterio.criterio`), `mordellWeil` (`ATK.MordellWeilGeral.mordellWeil`)
+Saída `.lean` de `atk-kernel/mcnf/oraculo_arvore.py`. Dos 14 campos de `ATK.ClosedMathReal.Lacunas H Y`,
+o kernel já fecha 3: `nsB3` (`ATK.ObligationsClosed.B3`), `mordellWeil` (`ATK.MordellWeilGeral.mordellWeil`)
 e `modularidade`, que se reduz a `bsdO7` (`ATK.BSDContinuationBound.modularidade_of_refined`). Restam 11 folhas.
 `alvo_de_folhas` é a cadeia exata que o kernel aceita: as 11 folhas implicam o alvo real.
 Nada aqui prova uma folha; o arquivo só fixa o que falta.
@@ -253,13 +253,13 @@ theorem bsd_refined_iff_real_crossProduct :
 
 #print axioms bsd_refined_iff_real_crossProduct
 
-/-- As 11 folhas abertas, na ordem dos campos de `LacunasQ`. -/
+/-- As 11 folhas abertas, na ordem dos campos de `Lacunas`. -/
 structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop where
-  rh : ATK.RiemannConcrete.CompressionUnbounded
-  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactEvenLift
-  nsO3 : ATK.NSSpectralEnergyWindow.MinimalAngularResidual
-  pnp : SATLengthRecordDivergence
+  rh : RH.produtor
+  beal : Beal.produtor
+  nsO3 : NS.produtorO3 ATK.LigacaoNS.modeloNS
+  pnp : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT
   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
   bsdO6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto
   bsdO7 : ATK.BSDRefinedFiniteForced.ExactRealCrossProductGlobal
@@ -271,12 +271,14 @@ structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
 /-- Exact chain: the 11 residual leaves provide the 12 current fields and the two already certified accessors. -/
 theorem lacunas_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (f : FolhasAbertas H Y) :
-    ATK.ClosedMathReal.LacunasQ H Y where
-  rh := rh_iff_native_compression.mpr f.rh
-  beal := beal_iff_exact_even_lift.mpr f.beal
-  nsO3 := ns_iff_minimal_angular_residual.mpr f.nsO3
-  pnp := pnp_iff_native_length_record.mpr f.pnp
-  modularidade := ATK.BSDContinuationBound.modularidade_of_refined (bsd_refined_iff_real_crossProduct.mpr f.bsdO7)
+    ATK.ClosedMathReal.Lacunas H Y where
+  rh := f.rh
+  beal := f.beal
+  nsB3 := ATK.ObligationsClosed.B3
+  nsO3 := f.nsO3
+  pnp := f.pnp
+  modularidade := ATK.BSDContinuationBound.modularidade_of_refined f.bsdO7
+  mordellWeil := ATK.MordellWeilGeral.mordellWeil
   bsdB6 := f.bsdB6
   bsdO6 := f.bsdO6
   bsdO7 := bsd_refined_iff_real_crossProduct.mpr f.bsdO7
@@ -293,7 +295,7 @@ theorem alvo_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
 
 /-- E as 14 lacunas devolvem as 11 folhas: a redução não perde nem acrescenta nada. -/
 theorem folhas_de_lacunas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
-    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (l : ATK.ClosedMathReal.LacunasQ H Y) :
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (l : ATK.ClosedMathReal.Lacunas H Y) :
     FolhasAbertas H Y :=
   ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_even_lift.mp l.beal,
     ns_iff_minimal_angular_residual.mp l.nsO3, pnp_iff_native_length_record.mp l.pnp,

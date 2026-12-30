@@ -6,7 +6,7 @@ import ATK.AtaquePvsNP
 # ATK — Ponte `P ⊆ P/poly` provada (Savage 1972) para as máquinas `Turing.FinTM2` da Mathlib
 
 `AtaquePvsNP.PemPpoly` era uma ponte publicada (hipótese com nome). Aqui ela é provada: toda
-linguagem de `classePQ` (função característica computável em tempo polinomial por uma
+linguagem de `classeP` (função característica computável em tempo polinomial por uma
 `Turing.FinTM2`) tem circuitos de tamanho polinomial no modelo de `ATK.Shannon`.
 
 A prova é o tableau determinístico em camadas (`ATK.CircuitoCamadas`):
@@ -21,7 +21,7 @@ A prova é o tableau determinístico em camadas (`ATK.CircuitoCamadas`):
 * tamanho total `O(T(n) · (n + T(n)))`, polinomial.
 
 Resultado: `pemPpoly : AtaquePvsNP.PemPpoly` e, com ele,
-`p_ne_np_de_naoPpoly : NPnaoEmPpoly → PneNPQ` sem pontes.
+`p_ne_np_de_naoPpoly : NPnaoEmPpoly → PneNP` sem pontes.
 -/
 
 namespace ATK.PemPpoly
@@ -751,7 +751,7 @@ end Final
 Mathlib em tempo polinomial) tem circuitos de tamanho polinomial. -/
 theorem pemPpoly : PemPpoly := by
   intro L hL
-  obtain ⟨χ, hχ, ⟨M⟩⟩ := (ATK.LigacaoPNP.emPClassical_iff L).mpr hL
+  obtain ⟨χ, hχ, ⟨M⟩⟩ := hL
   obtain ⟨k, hk⟩ := tamanho_poli M
   refine ⟨k, fun n => ?_⟩
   have hf : fatia L n = fun x : Fin n → Bool => χ (List.ofFn x) := by
@@ -768,11 +768,11 @@ theorem pemPpoly : PemPpoly := by
   exact temCircuito_mono (hk n) (circuito_M M n)
 
 /-- **`NP ⊄ P/poly ⇒ P ≠ NP`**, sem pontes. -/
-theorem p_ne_np_de_naoPpoly (h : NPnaoEmPpoly) : PneNPQ := p_ne_np_de_ppoly pemPpoly h
+theorem p_ne_np_de_naoPpoly (h : NPnaoEmPpoly) : PneNP := p_ne_np_de_ppoly pemPpoly h
 
 /-- **Cotas superpolinomiais para uma linguagem de NP ⇒ P ≠ NP**, sem pontes. -/
-theorem p_ne_np_de_cotas_sem_ponte {L : Linguagem} (hL : L ∈ classeNPQ)
-    (h : ∀ k : ℕ, CotaInferior L fun n => n ^ k + k) : PneNPQ :=
+theorem p_ne_np_de_cotas_sem_ponte {L : Linguagem} (hL : L ∈ classeNP)
+    (h : ∀ k : ℕ, CotaInferior L fun n => n ^ k + k) : PneNP :=
   p_ne_np_de_cotas pemPpoly hL h
 
 end ATK.PemPpoly

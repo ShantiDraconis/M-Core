@@ -38,7 +38,7 @@ theorem sem_solucao_mdc {a b c x y z : ℕ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < 
   · exact sem_solucao_de_flt_divisor fermatLastTheoremFour (hx 4 h) (hy 4 h) (hz 4 h) ha hb hc
 
 /-- **Beal ⟺ exclusão residual** (incondicional, sem pontes). -/
-theorem beal_iff_residual : BealConjectureQ ↔ ExclusaoResidual := by
+theorem beal_iff_residual : BealConjecture ↔ ExclusaoResidual := by
   rw [beal_iff_primitive]
   constructor
   · intro h a b c x y z ha hb hc hx hy hz _ _ hab
@@ -65,7 +65,7 @@ theorem residual_iff_pairwise : ExclusaoResidual ↔ ExclusaoResidualPairwise :=
       (coprime_bc_de_ab (by omega) (by omega) heq hab) heq
 
 /-- **Beal ⟺ nenhuma solução dois a dois coprima com `3 ∤ g`, `4 ∤ g`** (`g = mdc(x,y,z)`). -/
-theorem beal_iff_residual_pairwise : BealConjectureQ ↔ ExclusaoResidualPairwise :=
+theorem beal_iff_residual_pairwise : BealConjecture ↔ ExclusaoResidualPairwise :=
   beal_iff_residual.trans residual_iff_pairwise
 
 /-- Teste: `(10, 14, 22)` tem `mdc = 2` e está no residual (não é coberto por FLT(3)/FLT(4)). -/

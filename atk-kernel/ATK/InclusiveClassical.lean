@@ -20,11 +20,13 @@ theorem enat_card_le_zero_iff (X : Type*) :
 noncomputable def rhResidual : ℝ := ⨅ n, DN n
 theorem rhResidual_nonneg : 0 ≤ rhResidual := le_ciInf DN_nonneg
 theorem rh_from_inclusive (h : ATK.OrientedZero.QualifiedZero .variational rhResidual) : RH.produtorQ :=
-  RH.exato.mpr (ATK.BaezDuarteBridge.riemann_of_iInf_zero h.vanishes)
+  RH.produtor_iff_empty.mpr
+    (ATK.ForaDaLinha.riemann_iff_vazio.mp (ATK.BaezDuarteBridge.riemann_of_iInf_zero h.vanishes))
 
 /-- Reuse the canonical original primitive witness; no parallel cardinal. -/
 noncomputable abbrev bealResidual : ENat := ENat.card ATK.Conditional.Beal.PrimitiveSextuple
-theorem bealResidual_iff : ATK.OrientedZero.QualifiedZero .diofantine bealResidual ↔ Beal.produtor := Beal.exato.symm
+theorem bealResidual_iff : ATK.OrientedZero.QualifiedZero .diofantine bealResidual ↔ Beal.produtor :=
+  ATK.Conditional.Beal.beal_iff_classical.trans Beal.exato.symm
 
 /-- Reuse the migrated canonical NS supremum, not an auxiliary copy. -/
 noncomputable abbrev nsResidual (M : ATK.Conditional.NavierStokes.NSModel.{0})
@@ -44,7 +46,7 @@ theorem ns_from_inclusive
       ATK.LigacaoNS.modeloNS.SmoothOn u T → nsResidual ATK.LigacaoNS.modeloNS u T < ⊤) :
     NS.produtorO3 ATK.LigacaoNS.modeloNS := by
   intro u hu T ht hs
-  exact h u hu T ht hs
+  exact (nsResidual_finite_iff _ u T).mp (h u hu T ht hs)
 
 /-- Reuse actual SAT, FinTM2, and cumulative tolerance; no finite-scale substitute. -/
 theorem pnp_from_inclusive
@@ -53,13 +55,15 @@ theorem pnp_from_inclusive
       ∀ A : Turing.TM2Computable ATK.LigacaoPNP.cod Computability.encodeBool χ,
       Tendsto (MCore.Accumulated.budget (MCore.Accumulated.envelope (MCore.Accumulated.trace A))) atTop atTop) :
     PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT :=
-  (MCore.Accumulated.native_not_EmP_iff_divergent_compression ATK.ModeloPNP.SAT).mpr h
+  (not_congr (ATK.LigacaoPNP.emPClassical_iff _)).mpr
+    ((MCore.Accumulated.native_not_EmP_iff_divergent_compression ATK.ModeloPNP.SAT).mpr h)
 
 /-- The exact cardinal is now the original definition of the middle obligation. -/
 noncomputable abbrev hodgeResidual (H : ATK.Conditional.Hodge.HodgeModel.{0,0}) : ENat :=
   ATK.Conditional.Hodge.middleDefect H
 theorem hodgeResidual_iff (H : ATK.Conditional.Hodge.HodgeModel.{0,0}) :
-    ATK.OrientedZero.QualifiedZero .algebraicCycle (hodgeResidual H) ↔ Hodge.produtorO5 H := Iff.rfl
+    ATK.OrientedZero.QualifiedZero .algebraicCycle (hodgeResidual H) ↔ Hodge.produtorO5 H :=
+  ATK.Conditional.Hodge.middleClassical_iff H
 
 noncomputable def rankResidual (M : ATK.Conditional.BSD.BSDModel.{0}) (E : M.Curve) : ℤ :=
   (M.rank E : ℤ)-(M.analyticRank E : ℤ)
@@ -72,7 +76,7 @@ theorem bsd_rank_from_inclusive
        ATK.OrientedZero.QualifiedZero .arithmeticRank (rankResidual ATK.BSDRefinada.modeloCompleto E)) :
     BSD.produtorO6 ATK.BSDRefinada.modeloCompleto := by
   intro E hE
-  exact h E hE
+  exact (rankResidual_qualified_iff _ E).mp (h E hE)
 
 /-- Existing adapter name, now an alias of the canonical model-level margin. -/
 noncomputable abbrev ymMargin (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) (G : Y.Group) : EReal :=
@@ -80,7 +84,7 @@ noncomputable abbrev ymMargin (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) (G
 theorem ymMargin_nonneg (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) (G : Y.Group) :
     0 ≤ ymMargin Y G := ATK.Conditional.YangMills.admissibleMargin_nonneg _
 theorem ymMargin_pos_iff (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) (G : Y.Group) :
-    0 < ymMargin Y G ↔ ∃ μ, Y.OSAxioms G μ ∧ ∃ m : ℝ, 0 < m ∧ Y.ClusterRate μ m :=
+    0 < ymMargin Y G ↔ ∃ μ, Y.OSAxioms G μ ∧ ∃ m : ℝ, 0<m ∧ Y.ClusterRate μ m :=
   ATK.Conditional.YangMills.clusterRateMargin_pos_iff Y G
 
 /-- Direct application to the original consumer and the original target,
@@ -104,7 +108,8 @@ theorem lacunas_from_inclusive
     LacunasQ H Y :=
   ⟨rh_from_inclusive rh,(bealResidual_iff).mp beal,ns_from_inclusive ns,
     pnp_from_inclusive pnp,modularidade,bsdB6,bsd_rank_from_inclusive bsd,
-    bsdO7,hodgeB5,(hodgeResidual_iff H).mp hodge,ymB7,ym⟩
+    bsdO7,hodgeB5,(hodgeResidual_iff H).mp hodge,ymB7,
+    (ATK.Conditional.YangMills.constructiveYM4D_iff_classical Y).mp ym⟩
 
 theorem closedMath_real_inclusive
     {H : ATK.Conditional.Hodge.HodgeModel.{0,0}} {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
@@ -123,7 +128,7 @@ theorem closedMath_real_inclusive
     (hodgeB5 : Hodge.ponteB5 H) (hodge : ATK.OrientedZero.QualifiedZero .algebraicCycle (hodgeResidual H))
     (ymB7 : YM.ponteB7 Y) (ym : ∀ G, Y.CompactSimple G → 0<ymMargin Y G) :
     ClosedMathRealAlvo H Y :=
-  closedMath_real (lacunas_from_inclusive (H := H) (Y := Y) rh beal ns pnp modularidade bsdB6 bsd bsdO7 hodgeB5 hodge ymB7 ym)
+  closedMath_real (lacunas_from_inclusive (H := H) (Y := Y) rh beal ns pnp modularidade bsdB6 bsd bsdO7 hodgeB5 hodge ymB7 ym).toLacunas
 
 theorem final_root_real_from_inclusive
     {H : ATK.Conditional.Hodge.HodgeModel.{0,0}} {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
@@ -144,7 +149,7 @@ theorem final_root_real_from_inclusive
     (ymB7 : YM.ponteB7 Y) (ym : ∀ G, Y.CompactSimple G → 0<ymMargin Y G) :
     Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
   (ATK.FinalRootSpec.final_root_real_nonempty_iff H Y c f pr e).mpr
-    ⟨hc,hf,hp,he,lacunas_from_inclusive (H := H) (Y := Y) rh beal ns pnp modularidade bsdB6 bsd bsdO7 hodgeB5 hodge ymB7 ym⟩
+    ⟨hc,hf,hp,he,(lacunas_from_inclusive (H := H) (Y := Y) rh beal ns pnp modularidade bsdB6 bsd bsdO7 hodgeB5 hodge ymB7 ym).toLacunas⟩
 
 end ATK.ClosedMathReal
 #print axioms ATK.ClosedMathReal.enat_card_le_zero_iff

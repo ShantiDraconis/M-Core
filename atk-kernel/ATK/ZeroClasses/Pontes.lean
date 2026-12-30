@@ -6,7 +6,7 @@ import ATK.CookLevinNP
 anulação, função geradora, e as relações entre P e NP no modelo genuíno
 
 Rodada 24. As pontes enviadas (B1–B23) passam a ser **teoremas do kernel**, e a parte de P vs NP é ligada ao modelo
-genuíno que o kernel já tem (`ATK.LigacaoPNP.classePQ`, `classeNPQ` sobre `Turing.FinTM2`, `P_sub_NP`, e o teorema
+genuíno que o kernel já tem (`ATK.LigacaoPNP.classeP`, `classeNP` sobre `Turing.FinTM2`, `P_sub_NP`, e o teorema
 de Cook–Levin `ATK.CookLevinNP.cookLevin`).
 
 **1. Contagem genérica** (`Nz`, `Zpol`, `ordem_Zpol`, `det_diag_zero_iff`, `nucleo_iff`, `posto_mais_nucleo`,
@@ -364,44 +364,44 @@ theorem zero_order_eq_sat : ZERO_ORDER = SAT := by
 /-! ## 4. As relações entre P e NP no modelo genuíno -/
 
 /-- `P ≤ NP` (teorema). -/
-theorem p_le_np : classePQ ⊆ classeNPQ := P_sub_NP
+theorem p_le_np : classeP ⊆ classeNP := P_sub_NP
 
 /-- `P ≥ NP ⟺ P = NP`. -/
-theorem p_ge_np_iff : classeNPQ ⊆ classePQ ↔ classePQ = classeNPQ :=
+theorem p_ge_np_iff : classeNP ⊆ classeP ↔ classeP = classeNP :=
   ⟨fun h => Set.Subset.antisymm P_sub_NP h, fun h => h ▸ le_rfl⟩
 
 /-- `P > NP` é falso. -/
-theorem p_gt_np_falso : ¬ (classeNPQ ⊂ classePQ) := fun h => h.2 P_sub_NP
+theorem p_gt_np_falso : ¬ (classeNP ⊂ classeP) := fun h => h.2 P_sub_NP
 
 /-- `P < NP ⟺ P ≠ NP`. -/
-theorem p_lt_np_iff : classePQ ⊂ classeNPQ ↔ classePQ ≠ classeNPQ := by
+theorem p_lt_np_iff : classeP ⊂ classeNP ↔ classeP ≠ classeNP := by
   rw [Set.ssubset_iff_subset_ne]
   exact ⟨fun h => h.2, fun h => ⟨P_sub_NP, h⟩⟩
 
 /-- **Exatamente um** de `P = NP` e `P < NP`. -/
-theorem dicotomia : (classePQ = classeNPQ ∨ classePQ ⊂ classeNPQ) ∧
-    ¬ (classePQ = classeNPQ ∧ classePQ ⊂ classeNPQ) := by
+theorem dicotomia : (classeP = classeNP ∨ classeP ⊂ classeNP) ∧
+    ¬ (classeP = classeNP ∧ classeP ⊂ classeNP) := by
   refine ⟨?_, fun ⟨h1, h2⟩ => (p_lt_np_iff.mp h2) h1⟩
-  by_cases h : classePQ = classeNPQ
+  by_cases h : classeP = classeNP
   · exact Or.inl h
   · exact Or.inr (p_lt_np_iff.mpr h)
 
 /-- **Com Cook–Levin: `P = NP ⟺ SAT ∈ P`.** -/
-theorem p_eq_np_iff_sat : classePQ = classeNPQ ↔ SAT ∈ classePQ := by
+theorem p_eq_np_iff_sat : classeP = classeNP ↔ SAT ∈ classeP := by
   constructor
   · intro h; rw [h]; exact ATK.SATemNP.sat_em_NP
   · intro h
     refine Set.Subset.antisymm P_sub_NP fun L hL => ?_
     exact P_fechada_red (ATK.CookLevinNP.red_SAT hL) h
 
-theorem p_ne_np_iff_sat : classePQ ≠ classeNPQ ↔ SAT ∉ classePQ := not_congr p_eq_np_iff_sat
+theorem p_ne_np_iff_sat : classeP ≠ classeNP ↔ SAT ∉ classeP := not_congr p_eq_np_iff_sat
 
 /-- **B22: `P = NP ⟺ ZERO_ORDER ∈ P`.** -/
-theorem p_eq_np_iff_zero_order : classePQ = classeNPQ ↔ ZERO_ORDER ∈ classePQ := by
+theorem p_eq_np_iff_zero_order : classeP = classeNP ↔ ZERO_ORDER ∈ classeP := by
   rw [zero_order_eq_sat]; exact p_eq_np_iff_sat
 
 /-- **B23: `P ≠ NP ⟺ ZERO_ORDER ∉ P`.** -/
-theorem p_ne_np_iff_zero_order : classePQ ≠ classeNPQ ↔ ZERO_ORDER ∉ classePQ :=
+theorem p_ne_np_iff_zero_order : classeP ≠ classeNP ↔ ZERO_ORDER ∉ classeP :=
   not_congr p_eq_np_iff_zero_order
 
 /-- **"`P ≈ NP`" não dá igualdade**: uma classe intermediária `A ⊆ B ⊆ R` com `A ⊂ B` existe. -/
@@ -409,8 +409,8 @@ theorem aproximacao_nao_basta : ∃ A B R : Set ℕ, A ⊆ B ∧ B ⊆ R ∧ A �
   ⟨∅, {0}, {0}, Set.empty_subset _, le_rfl, Set.empty_ssubset.mpr ⟨0, rfl⟩⟩
 
 /-- Só com retorno `R ⊆ P` a aproximação vira igualdade. -/
-theorem aproximacao_com_retorno {R : Set Linguagem} (h1 : classeNPQ ⊆ R) (h2 : R ⊆ classePQ) :
-    classePQ = classeNPQ :=
+theorem aproximacao_com_retorno {R : Set Linguagem} (h1 : classeNP ⊆ R) (h2 : R ⊆ classeP) :
+    classeP = classeNP :=
   Set.Subset.antisymm P_sub_NP (h1.trans h2)
 
 /-- **Troca de quantificadores**: cada `n^{k+1}` é polinomial, mas `n^{n+1}` supera todo `C·n^c`. -/

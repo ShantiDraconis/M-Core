@@ -10,12 +10,12 @@ A Mathlib não tem teoria de soluções de Navier–Stokes; o enunciado é relat
 
 Forma condicional:
 
-  `EnstrophyBlowupCriterionQ M → EnstrophyAPrioriBoundQ M → ClayStatementA M`
+  `EnstrophyBlowupCriterion M → EnstrophyAPrioriBound M → ClayStatementA M`
 
-* `EnstrophyBlowupCriterionQ` (PONTE; Leray 1934 + teoria local clássica): se a solução
+* `EnstrophyBlowupCriterion` (PONTE; Leray 1934 + teoria local clássica): se a solução
   suave não é global, existe T > 0 até onde ela existe e a enstrofia ‖∇u‖²₂ é ilimitada
   em [0, T).
-* `EnstrophyAPrioriBoundQ` (ABERTA): enquanto a solução suave existe em [0, T), a enstrofia
+* `EnstrophyAPrioriBound` (ABERTA): enquanto a solução suave existe em [0, T), a enstrofia
   é limitada lá. A rota interna G5 do lane (`ActualNSToSignedGainCore`, S ≤ θνz + C·y²) foi
   REFUTADA em 12/10/2026 por escala (M-Core, branch `fix/ns-scaling-false`, `ns_19_false`):
   só a cota cúbica sobrevive, e ela dá regularidade local. A comparação de Riccati em
@@ -100,6 +100,11 @@ theorem EnstrophyBlowupCriterion_iff_classical (M : NSModel.{u}) :
     obtain ⟨T,hT,hS,hI⟩ := h u hu hg
     exact ⟨T,hT,hS,(enstrophySup_top_iff M u T).mpr hI⟩
 
+/-- HIPÓTESE ABERTA: cota a priori da enstrofia. -/
+def EnstrophyAPrioriBound (M : NSModel.{u}) : Prop :=
+  ∀ u₀, M.Admissible u₀ → ∀ T : ℝ, 0 < T → M.SmoothOn u₀ T →
+    ∃ B : ℝ, ∀ t ∈ Set.Ico 0 T, M.enstrophy u₀ t ≤ B
+
 /-- O3: internal exact extended-real finitude, with all original qualifiers. -/
 def EnstrophyAPrioriBoundQ (M : NSModel.{u}) : Prop :=
   ∀ u₀, M.Admissible u₀ → ∀ T : ℝ, 0 < T → M.SmoothOn u₀ T → enstrophySup M u₀ T < ⊤
@@ -114,6 +119,17 @@ theorem EnstrophyAPrioriBound_iff_real (M : NSModel.{u}) : EnstrophyAPrioriBound
 
 /-- **Condicional Navier–Stokes.** -/
 theorem ns_conditional {M : NSModel.{u}}
+    (hBridge : EnstrophyBlowupCriterion M) (hOpen : EnstrophyAPrioriBound M) :
+    ClayStatementA M := by
+  intro u₀ hu
+  by_contra hg
+  obtain ⟨T, hT, hS, hblow⟩ := hBridge u₀ hu hg
+  obtain ⟨B, hB⟩ := hOpen u₀ hu T hT hS
+  obtain ⟨t, ht, hlt⟩ := hblow B
+  exact absurd (hB t ht) (not_le.mpr hlt)
+
+/-- **Condicional Navier–Stokes.** -/
+theorem ns_conditionalQ {M : NSModel.{u}}
     (hBridge : EnstrophyBlowupCriterionQ M) (hOpen : EnstrophyAPrioriBoundQ M) :
     ClayStatementA M := by
   intro u₀ hu

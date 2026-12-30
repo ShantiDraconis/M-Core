@@ -37,7 +37,7 @@ O que **falta na Mathlib v4.34.1** e entra como dado explícito (`ConstrucoesHod
 
 `HodgeOficial C` é o enunciado relativo a essas três construções. O kernel mostra que ele **só é o
 enunciado real quando `C` é a construção genuína**: com `cl = 0` ele vira "toda classe de Hodge é
-zero" (`hodge_cl_zero_iff`). E `HodgeOficial C` é exatamente `HodgeConjectureQ` no modelo
+zero" (`hodge_cl_zero_iff`). E `HodgeOficial C` é exatamente `HodgeConjecture` no modelo
 `modelo C` (`hodgeOficial_iff_modelo`), a interface usada pelo resto do kernel.
 -/
 
@@ -112,12 +112,10 @@ noncomputable def modelo (C : ConstrucoesHodge) : ATK.Conditional.Hodge.HodgeMod
   IsHodge {V} {p} α := ATK.L3Base.IsHodgeClass (C.hodge V p) α
   IsAlgebraic {V} {p} α := ∃ z ∈ CiclosCodim V.X p, C.cl V p z = α
 
-/-- `HodgeOficial C` é exatamente `HodgeConjectureQ (modelo C)`. -/
+/-- `HodgeOficial C` é exatamente `HodgeConjecture (modelo C)`. -/
 theorem hodgeOficial_iff_modelo (C : ConstrucoesHodge) :
-    HodgeOficial C ↔ ATK.Conditional.Hodge.HodgeConjectureQ (modelo C) :=
-  ⟨fun h => (ATK.Conditional.Hodge.hodgeClassical_iff (modelo C)).mpr
-      (fun V _ p α hα => h V p α hα),
-    fun h V p α hα => (ATK.Conditional.Hodge.hodgeClassical_iff (modelo C)).mp h V trivial p α hα⟩
+    HodgeOficial C ↔ ATK.Conditional.Hodge.HodgeConjecture (modelo C) :=
+  ⟨fun h V _ p α hα => h V p α hα, fun h V p α hα => h V trivial p α hα⟩
 
 /-! ## Firewall: o enunciado depende das construções -/
 

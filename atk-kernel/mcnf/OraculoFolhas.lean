@@ -20,9 +20,9 @@ def premissasEConclusao (t : Expr) : MetaM (Array Expr × Expr) := do
 
 run_cmd liftTermElabM do
   let env ← getEnv
-  -- folhas: os 14 campos de `LacunasQ H Y`, com H Y genéricos
-  let lac := ``ATK.ClosedMathReal.LacunasQ
-  let some info := getStructureInfo? env lac | throwError "sem LacunasQ"
+  -- folhas: os 14 campos de `Lacunas H Y`, com H Y genéricos
+  let lac := ``ATK.ClosedMathReal.Lacunas
+  let some info := getStructureInfo? env lac | throwError "sem Lacunas"
   let ci ← getConstInfo lac
   -- abrir H Y como variáveis
   let res ← forallTelescope ci.type fun params _ => do

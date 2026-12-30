@@ -1,7 +1,7 @@
 import ATK.Conditional.NavierStokes
 
 /-!
-# Research-structure decomposition of `EnstrophyAPrioriBoundQ` (O3)
+# Research-structure decomposition of `EnstrophyAPrioriBound` (O3)
 
 This module adds **no new mathematical content**. It decomposes the open obligation into the
 two steps a real a priori estimate for Navier–Stokes actually has: a differential/Grönwall-type
@@ -28,7 +28,7 @@ namespace ATK.Conditional.NavierStokes
 
 universe u
 
-/-- The two-step shape of a real `EnstrophyAPrioriBoundQ` producer, for one admissible datum `u₀`
+/-- The two-step shape of a real `EnstrophyAPrioriBound` producer, for one admissible datum `u₀`
 and one time horizon `T`. -/
 structure EnstrophyControlProgram (M : NSModel.{u}) (u₀ : M.Data) (T : ℝ) where
   /-- The abstract quantity carries no sign information on its own; the physical quantity
@@ -57,8 +57,8 @@ theorem EnstrophyControlProgram.toBound {M : NSModel.{u}} {u₀ : M.Data} {T : �
 /-- A full producer, supplying the program for every admissible datum and horizon. -/
 theorem enstrophyAPrioriBound_of_researchPrograms {M : NSModel.{u}}
     (P : ∀ u₀, M.Admissible u₀ → ∀ T : ℝ, 0 < T → M.SmoothOn u₀ T →
-      EnstrophyControlProgram M u₀ T) : EnstrophyAPrioriBoundQ M :=
-  (EnstrophyAPrioriBound_iff_real M).mpr (fun u₀ hu T hT hS => (P u₀ hu T hT hS).toBound)
+      EnstrophyControlProgram M u₀ T) : EnstrophyAPrioriBound M :=
+  fun u₀ hu T hT hS => (P u₀ hu T hT hS).toBound
 
 end ATK.Conditional.NavierStokes
 

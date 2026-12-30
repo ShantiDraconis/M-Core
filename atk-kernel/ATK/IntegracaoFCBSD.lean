@@ -20,7 +20,7 @@ Provado aqui:
   dois são teoremas publicados que o próprio formal-conjectures registra como `research solved` e
   deixa como `sorry`; aqui entram como hipóteses explícitas (`HasseWeilQ`, `MordellWeilQ`);
 * `clayBSD_iff_weak`: com essas duas hipóteses, os enunciados são equivalentes;
-* `bsdRank_iff_weak`: a parte do posto do modelo do portão (`BSDRankQ (modeloPosto _)`) equivale a
+* `bsdRank_iff_weak`: a parte do posto do modelo do portão (`BSDRank (modeloPosto _)`) equivale a
   `BSD.Weak ℚ`, dadas a modularidade (`Modularidade`) e as duas hipóteses acima.
 
 Nada aqui prova BSD. A fórmula refinada (`BSDFull`) não tem contrapartida no formal-conjectures.
@@ -86,7 +86,7 @@ theorem mordellWeil_de_fc (hMW : MordellWeilQ) : MordellWeil := by
 a modularidade, Hasse–Weil e Mordell–Weil (teoremas publicados, como hipóteses explícitas). -/
 theorem bsdRank_iff_weak (hMod : Modularidade) (hHW : HasseWeilQ) (hMW : MordellWeilQ)
     (refinada : CurvaQ → Prop) :
-    ATK.Conditional.BSD.BSDRankQ (modeloPosto refinada) ↔ Weak ℚ :=
+    ATK.Conditional.BSD.BSDRank (modeloPosto refinada) ↔ Weak ℚ :=
   (posto_iff hMod (mordellWeil_de_fc hMW) refinada).trans (clayBSD_iff_weak hHW hMW)
 
 end ATK.IntegracaoFCBSD

@@ -38,7 +38,7 @@ theorem tres_mem : 3 ∈ Mdcs := ⟨3, 6, 3, 3, 3, 5, by norm_num⟩
 theorem gEstrela_le_dois : gEstrela ≤ 2 := Nat.sInf_le dois_mem
 
 /-- **Beal ⟺ `g* = 2`.** -/
-theorem beal_iff_gEstrela : BealConjectureQ ↔ gEstrela = 2 := by
+theorem beal_iff_gEstrela : BealConjecture ↔ gEstrela = 2 := by
   rw [beal_iff_gcdLowerBound]
   constructor
   · intro h

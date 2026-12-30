@@ -1,7 +1,6 @@
 import ATK.ObligationChains
 import ATK.FinalRootClayBeal
 import ATK.YMFidelidadeTestemunhas
-import ATK.ClosedMathReal
 
 /-!
 Grafo das cadeias de elos, gerado do ambiente do kernel (não à mão).
@@ -23,16 +22,11 @@ def abertos : List Name :=
    ``ATK.ObligationChains.RH_DInf, ``ATK.ObligationChains.Beal_Caixas,
    ``ATK.ObligationChains.NS_Desigualdade,
    -- elos abertos das composições do alvo reduzido e da fidelidade de Yang–Mills (DC-010, E16, E17);
-   -- RH.produtorQ entra como elo aberto: prova externa não fecha linha (DC-004)
-   ``ATK.Termos.RH.produtorQ, ``ATK.FinalRootClayBeal.ObrigacoesNovas,
+   -- RH.produtor entra como elo aberto: prova externa não fecha linha (DC-004)
+   ``ATK.Termos.RH.produtor, ``ATK.FinalRootClayBeal.ObrigacoesNovas,
    ``ATK.FinalRootClayBeal.TeoremasConhecidos, ``ATK.YMFidelidade.FielL5,
-   ``ATK.Conditional.YangMills.OSReconstruction, ``ATK.Conditional.YangMills.ConstructiveYM4DQ,
-   ``ATK.YMFidelidade.TestemunhasFieis,
-   -- DC-014: hipóteses reais da composição direta, não bloqueios de pesquisa.
-   ``RiemannHypothesis, ``ATK.Conditional.Beal.BealConjectureQ,
-   ``ATK.ClosedMathReal.NSReal, ``ATK.LigacaoPNP.PneNPQ,
-   ``ATK.BSDRefinada.ClayBSDCompleto, ``ATK.Conditional.Hodge.HodgeConjectureQ,
-   ``ATK.Conditional.YangMills.ClayYMQ]
+   ``ATK.Conditional.YangMills.OSReconstruction, ``ATK.Conditional.YangMills.ConstructiveYM4D,
+   ``ATK.YMFidelidade.TestemunhasFieis]
 
 def cadeias : List Name :=
   [``ATK.ObligationChains.rh_de_tn, ``ATK.ObligationChains.rh_iff_tn,
@@ -43,8 +37,7 @@ def cadeias : List Name :=
    ``ATK.ObligationChains.ns_dado_pequeno, ``ATK.ObligationChains.testemunhaFinalRoot,
    ``ATK.FinalRootClayBeal.fecha, ``ATK.FinalRootClayBeal.de_sete,
    ``ATK.YMFidelidade.nucleo_de_fiel, ``ATK.YMFidelidade.fiel_vacuo_iff,
-   ``ATK.YMFidelidade.nucleo_de_testemunhas, ``ATK.YMFidelidade.raiz_de_testemunhas_fieis,
-   ``ATK.ClosedMathReal.closedMath_direct]
+   ``ATK.YMFidelidade.nucleo_de_testemunhas, ``ATK.YMFidelidade.raiz_de_testemunhas_fieis]
 
 def q (n : Name) : String := "\"" ++ n.toString ++ "\""
 

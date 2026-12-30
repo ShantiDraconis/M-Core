@@ -1,9 +1,4 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+import Mathlib
 
 /-!
 # ATK-ZERO-CLASSES — camada genérica: classes, partições, aritmética e informação incompleta

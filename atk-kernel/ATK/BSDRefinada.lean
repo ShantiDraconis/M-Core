@@ -27,7 +27,7 @@ global, e enuncia a fórmula refinada sobre os objetos da Mathlib:
 * `formula_E32_iff`: em `y² = x³ − x` (posto 0, torção de ordem 4, `Reg = 1`), a fórmula refinada
   reduz-se a `L(E,1) = Ω · ∏ c_p · #Ш / 16` (com `Ш` finito).
 
-Nada aqui prova BSD: as obrigações O6 (`RankOpenQ`) e O7 (`RefinedOpen`) continuam `OPEN_MATH`, e a
+Nada aqui prova BSD: as obrigações O6 (`RankOpen`) e O7 (`RefinedOpen`) continuam `OPEN_MATH`, e a
 ponte B6 (Gross–Zagier–Kolyvagin) continua publicada e não formalizada.
 -/
 
@@ -293,7 +293,7 @@ modelo completo é exatamente o enunciado completo. -/
 theorem bsdFull_iff (hMod : ATK.LigacaoBSD.Modularidade) (hMW : ATK.LigacaoBSD.MordellWeil) :
     ATK.Conditional.BSD.BSDFull modeloCompleto ↔ ClayBSDCompleto := by
   unfold ATK.Conditional.BSD.BSDFull ClayBSDCompleto
-  rw [show ATK.Conditional.BSD.BSDRankQ modeloCompleto ↔ ATK.LigacaoBSD.ClayBSD from
+  rw [show ATK.Conditional.BSD.BSDRank modeloCompleto ↔ ATK.LigacaoBSD.ClayBSD from
     ATK.LigacaoBSD.posto_iff hMod hMW _]
   constructor
   · rintro ⟨h1, h2⟩

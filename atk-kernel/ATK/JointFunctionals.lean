@@ -142,11 +142,11 @@ theorem E_eq_zero_iff : E = 0 ↔ ∀ n, bealCaixa n := by
     unfold E; rw [this, tsum_zero]
 
 /-- **Beal ⟺ E = 0.** -/
-theorem beal_iff_E : ATK.Conditional.Beal.BealConjectureQ ↔ E = 0 :=
+theorem beal_iff_E : ATK.Conditional.Beal.BealConjecture ↔ E = 0 :=
   beal_iff_caixas.trans E_eq_zero_iff.symm
 
 /-- **¬Beal ⟺ E > 0.** -/
-theorem nao_beal_iff_E : ¬ ATK.Conditional.Beal.BealConjectureQ ↔ 0 < E := by
+theorem nao_beal_iff_E : ¬ ATK.Conditional.Beal.BealConjecture ↔ 0 < E := by
   rw [beal_iff_E]
   constructor
   · intro h; exact lt_of_le_of_ne E_nonneg (Ne.symm h)
@@ -161,7 +161,7 @@ theorem F_nonneg : 0 ≤ F := by
   unfold F; have := L_nonneg; have := E_nonneg; positivity
 
 /-- **F = 0 ⟺ RH ∧ Beal.** -/
-theorem F_eq_zero_iff : F = 0 ↔ RiemannHypothesis ∧ ATK.Conditional.Beal.BealConjectureQ := by
+theorem F_eq_zero_iff : F = 0 ↔ RiemannHypothesis ∧ ATK.Conditional.Beal.BealConjecture := by
   have hL := L_nonneg
   have hE := E_nonneg
   have h1 : 0 ≤ L / (1 + L) := by positivity

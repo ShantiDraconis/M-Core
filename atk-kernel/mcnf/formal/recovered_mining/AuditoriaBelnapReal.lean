@@ -78,7 +78,7 @@ def o2 : Evidencia :=
     temAFavor := false, temContra := false, fonte := "scripts/obligations.json, O2 (OPEN_MATH)" }
 
 def o3 : Evidencia :=
-  { camada := "OPEN_MATH", claim := "O3 (Navier–Stokes, EnstrophyAPrioriBoundQ)",
+  { camada := "OPEN_MATH", claim := "O3 (Navier–Stokes, EnstrophyAPrioriBound)",
     temAFavor := false, temContra := false, fonte := "scripts/obligations.json, O3 (OPEN_MATH)" }
 
 def o4 : Evidencia :=
@@ -86,7 +86,7 @@ def o4 : Evidencia :=
     temContra := false, fonte := "scripts/obligations.json, O4 (OPEN_MATH)" }
 
 def o5 : Evidencia :=
-  { camada := "OPEN_MATH", claim := "O5 (Hodge, MiddleCodimensionQ)", temAFavor := false,
+  { camada := "OPEN_MATH", claim := "O5 (Hodge, MiddleCodimension)", temAFavor := false,
     temContra := false, fonte := "scripts/obligations.json, O5 (OPEN_MATH)" }
 
 def o6 : Evidencia :=
@@ -112,7 +112,7 @@ se um `M` não ligado conta como progresso real. É exatamente a conflação ent
 que este arquivo existe para evitar (ver `ATK.StatusHonesto`).
 
 A reivindicação correta, isolada, é: "**um modelo não ligado (brinquedo) que satisfaz o esquema
-conta como progresso em direção a `ClayStatementA`/`PneNPQ`**". Ninguém afirma isso a favor
+conta como progresso em direção a `ClayStatementA`/`PneNP`**". Ninguém afirma isso a favor
 (`temAFavor := false`); e há evidência real e específica contra (`temContra := true`):
 `ns_toy_model_vacuous` exibe esse `M` como trivial, e `ns_depende_do_modelo` prova que o mesmo
 esquema vale para um `M` e falha para outro — logo satisfazê-lo para um `M` não ligado não

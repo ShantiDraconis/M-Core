@@ -53,9 +53,9 @@ alias C15 := IMath.Certificates.C15_determined_geometry_embedding_injective
 
 /-- Esquece a diferença entre `∞` e os indeterminados. -/
 def proj : Phi3 ℝ → ATK.Indeterminacy.RI
-  | .finite a => .determined a
-  | .infinity => .indeterminate
-  | .indeterminate _ => .indeterminate
+  | .finite a => some a
+  | .infinity => none
+  | .indeterminate _ => none
 
 theorem pi_finite (a : ℝ) : proj (.finite a) = ATK.Indeterminacy.ι a := rfl
 
@@ -74,8 +74,8 @@ theorem pi_eq_I_iff (x : Phi3 ℝ) :
 theorem pi_surjective : Function.Surjective proj := by
   intro r
   cases r with
-  | indeterminate => exact ⟨.infinity, rfl⟩
-  | determined a => exact ⟨.finite a, rfl⟩
+  | none => exact ⟨.infinity, rfl⟩
+  | some a => exact ⟨.finite a, rfl⟩
 
 /-- **Soma**: a soma absorvente do IMath vira a soma absorvente do ATK, em todos os casos. -/
 theorem pi_absorbingAdd (x y : Phi3 ℝ) :

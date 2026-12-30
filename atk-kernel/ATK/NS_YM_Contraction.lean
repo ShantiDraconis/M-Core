@@ -71,11 +71,10 @@ theorem nsO3_of_dyadic_hypotheses
               c * ATK.LigacaoNS.modeloNS.enstrophy u (grid T t (n + 1))) ∧
           (∀ s ∈ Set.Ico 0 T,
             (ATK.LigacaoNS.modeloNS.enstrophy u s) ^ 2 ≤ K / (T - s) ^ d)) :
-    ATK.Conditional.NavierStokes.EnstrophyAPrioriBoundQ ATK.LigacaoNS.modeloNS := by
+    ATK.Conditional.NavierStokes.EnstrophyAPrioriBound ATK.LigacaoNS.modeloNS := by
   intro u hu T hT hS
   obtain ⟨c, K, d, hc, hrec, hcap⟩ := h u hu T hT hS
-  exact (ATK.Conditional.NavierStokes.enstrophySup_finite_iff _ _ _).mpr
-    ⟨c, uniform_bound hc (fun s _ => enstrophy_nonnegative u s) hrec hcap⟩
+  exact ⟨c, uniform_bound hc (fun s _ => enstrophy_nonnegative u s) hrec hcap⟩
 
 /-- A polynomial upper bound alone is consistent with blow-up. In particular it
     cannot be used as a substitute for the dyadic recurrence. -/

@@ -31,7 +31,7 @@ open Filter Topology ATK.ClosedMath ATK.BridgeReduction ATK.Conditional.Riemann
 
 /-- As pontes que o teorema-mestre mínimo ainda usa: só as paramétricas B3–B7. -/
 structure PontesParametricas (M : Models) : Prop where
-  leray : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterionQ M.ns
+  leray : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion M.ns
   cookLevin : ATK.Conditional.PvsNP.CookLevin M.cx M.sat
   lefschetz : ATK.Conditional.Hodge.KnownCases M.hodge
   grossZagierKolyvagin : ATK.Conditional.BSD.GrossZagierKolyvagin M.bsd
@@ -41,12 +41,12 @@ structure PontesParametricas (M : Models) : Prop where
 structure Obrigacoes (M : Models) : Prop where
   rh : Tendsto DN atTop (𝓝 0)
   beal : ATK.BealFermatDescent.ExclusaoResidualDescida
-  ns : ATK.Conditional.NavierStokes.EnstrophyAPrioriBoundQ M.ns
+  ns : ATK.Conditional.NavierStokes.EnstrophyAPrioriBound M.ns
   pnp : ATK.Conditional.PvsNP.SATNotInP M.cx M.sat
-  hodge : ATK.Conditional.Hodge.MiddleCodimensionQ M.hodge
-  bsdRank : ATK.Conditional.BSD.RankOpenQ M.bsd
+  hodge : ATK.Conditional.Hodge.MiddleCodimension M.hodge
+  bsdRank : ATK.Conditional.BSD.RankOpen M.bsd
   bsdRefined : ATK.Conditional.BSD.RefinedOpen M.bsd
-  ym : ATK.Conditional.YangMills.ConstructiveYM4DQ M.ym
+  ym : ATK.Conditional.YangMills.ConstructiveYM4D M.ym
 
 /-- As 6 pontes restantes contêm as 5 paramétricas. -/
 theorem parametricas_de_restantes {M : Models} (h : PontesRestantes M) : PontesParametricas M :=
@@ -89,36 +89,33 @@ theorem rh_obrigacao_iff_iInf : Tendsto DN atTop (𝓝 0) ↔ ⨅ N, DN N = 0 :=
 
 /-- A obrigação mínima de Beal **é** Beal. -/
 theorem beal_obrigacao_iff :
-    ATK.BealFermatDescent.ExclusaoResidualDescida ↔ ATK.Conditional.Beal.BealConjectureQ :=
+    ATK.BealFermatDescent.ExclusaoResidualDescida ↔ ATK.Conditional.Beal.BealConjecture :=
   ATK.BealFermatDescent.beal_iff_residual_descida.symm
 
 /-- Dada Cook–Levin, a obrigação de P vs NP **é** `P ≠ NP`. -/
 theorem pnp_obrigacao_iff {M : Models} (hB : ATK.Conditional.PvsNP.CookLevin M.cx M.sat) :
-    ATK.Conditional.PvsNP.SATNotInP M.cx M.sat ↔ ATK.Conditional.PvsNP.PneNPQ M.cx :=
+    ATK.Conditional.PvsNP.SATNotInP M.cx M.sat ↔ ATK.Conditional.PvsNP.PneNP M.cx :=
   (ATK.Conditional.PvsNP.pneNP_iff_sat_not_in_P hB).symm
 
 /-- Dados os casos conhecidos, a obrigação de Hodge **é** a conjectura de Hodge do modelo. -/
 theorem hodge_obrigacao_iff {M : Models} (hB : ATK.Conditional.Hodge.KnownCases M.hodge) :
-    ATK.Conditional.Hodge.MiddleCodimensionQ M.hodge ↔
-      ATK.Conditional.Hodge.HodgeConjectureQ M.hodge := by
+    ATK.Conditional.Hodge.MiddleCodimension M.hodge ↔
+      ATK.Conditional.Hodge.HodgeConjecture M.hodge := by
   constructor
   · exact ATK.Conditional.Hodge.hodge_conditional hB
-  · intro h
-    apply (ATK.Conditional.Hodge.middleClassical_iff M.hodge).mpr
-    intro X hX p α _ _ hα
-    exact (ATK.Conditional.Hodge.hodgeClassical_iff M.hodge).mp h X hX p α hα
+  · intro h X hX p α _ _ hα
+    exact h X hX p α hα
 
 /-- Dado Gross–Zagier–Kolyvagin, as obrigações de BSD **são** BSD. -/
 theorem bsd_obrigacao_iff {M : Models}
     (hB : ATK.Conditional.BSD.GrossZagierKolyvagin M.bsd) :
-    (ATK.Conditional.BSD.RankOpenQ M.bsd ∧ ATK.Conditional.BSD.RefinedOpen M.bsd) ↔
+    (ATK.Conditional.BSD.RankOpen M.bsd ∧ ATK.Conditional.BSD.RefinedOpen M.bsd) ↔
       ATK.Conditional.BSD.BSDFull M.bsd := by
   constructor
   · rintro ⟨hR, hF⟩
     exact ATK.Conditional.BSD.bsd_conditional hB hR hF
   · rintro ⟨hRank, hRef⟩
-    have hc := (ATK.Conditional.BSD.bsdRank_iff_eq M.bsd).mp hRank
-    exact ⟨(ATK.Conditional.BSD.rankOpen_iff_eq M.bsd).mpr (fun E _ => (hc E).symm), hRef⟩
+    exact ⟨fun E _ => (hRank E).symm, hRef⟩
 
 end ATK.ObrigacoesMinimas
 

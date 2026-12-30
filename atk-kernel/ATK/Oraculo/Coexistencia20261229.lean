@@ -54,13 +54,13 @@ theorem rh_pecas_provadas {σ₀ : ℝ} (h : 1 ≤ σ₀) : ATK.SubelosRH.Z σ�
   ATK.SubelosRH.Z_mono h ATK.SubelosRH.Z_um
 
 /-- Cada peça é consequência da folha. -/
-theorem rh_peca_de_folha (h : RH.produtorQ) {σ₀ : ℝ} (hσ : 1 / 2 < σ₀) : ATK.SubelosRH.Z σ₀ :=
+theorem rh_peca_de_folha (h : RH.produtor) {σ₀ : ℝ} (hσ : 1 / 2 < σ₀) : ATK.SubelosRH.Z σ₀ :=
   ATK.SubelosRH.Z_de_rh (RH.exato.mp h) hσ
 
 /-- **Resíduo de RH**: as faixas `1/2 < σ₀ < 1`. -/
 def ResiduoRH : Prop := ∀ σ₀ : ℝ, 1 / 2 < σ₀ → σ₀ < 1 → ATK.SubelosRH.Z σ₀
 
-theorem rh_iff_residuo : RH.produtorQ ↔ ResiduoRH := by
+theorem rh_iff_residuo : RH.produtor ↔ ResiduoRH := by
   rw [RH.exato, ATK.SubelosRH.rh_iff_Z]
   constructor
   · exact fun h σ₀ h1 _ => h σ₀ h1
@@ -89,8 +89,7 @@ def PecaNS (M : ATK.Conditional.NavierStokes.NSModel) (u₀ : M.Data) : Prop :=
   M.Admissible u₀ → ∀ T : ℝ, 0 < T → M.SmoothOn u₀ T → ∃ B, ∀ t ∈ Set.Ico 0 T, M.enstrophy u₀ t ≤ B
 
 theorem ns_iff_pecas (M : ATK.Conditional.NavierStokes.NSModel) :
-    NS.produtorO3 M ↔ ∀ u₀, PecaNS M u₀ :=
-  ATK.Conditional.NavierStokes.EnstrophyAPrioriBound_iff_real M
+    NS.produtorO3 M ↔ ∀ u₀, PecaNS M u₀ := Iff.rfl
 
 /-- BSD B6 (posto analítico ≤ 1), O6 (≥ 2) e O7 (fórmula refinada): peça da curva `E`. -/
 def PecaB6 (M : ATK.Conditional.BSD.BSDModel) (E : M.Curve) : Prop :=
@@ -100,8 +99,7 @@ def PecaO6 (M : ATK.Conditional.BSD.BSDModel) (E : M.Curve) : Prop :=
 def PecaO7 (M : ATK.Conditional.BSD.BSDModel) (E : M.Curve) : Prop := M.RefinedFormula E
 
 theorem b6_iff_pecas (M) : BSD.ponteB6 M ↔ ∀ E, PecaB6 M E := Iff.rfl
-theorem o6_iff_pecas (M) : BSD.produtorO6 M ↔ ∀ E, PecaO6 M E :=
-  ATK.Conditional.BSD.rankOpen_iff_eq M
+theorem o6_iff_pecas (M) : BSD.produtorO6 M ↔ ∀ E, PecaO6 M E := Iff.rfl
 theorem o7_iff_pecas (M) : BSD.produtorO7 M ↔ ∀ E, PecaO7 M E := Iff.rfl
 
 /-- As peças B6 e O6 da mesma curva coexistem: juntas dão `rank = posto analítico` sem citar BSD. -/
@@ -120,8 +118,7 @@ def PecaO5 (M : ATK.Conditional.Hodge.HodgeModel) (X : M.Variety) (p : ℕ) : Pr
 theorem b5_iff_pecas (M) : Hodge.ponteB5 M ↔ ∀ X p, PecaB5 M X p :=
   ⟨fun h X p hX α => h X hX p α, fun h X hX p α => h X p hX α⟩
 theorem o5_iff_pecas (M) : Hodge.produtorO5 M ↔ ∀ X p, PecaO5 M X p :=
-  (ATK.Conditional.Hodge.middleClassical_iff M).trans
-    ⟨fun h X p hX α => h X hX p α, fun h X hX p α => h X p hX α⟩
+  ⟨fun h X p hX α => h X hX p α, fun h X hX p α => h X p hX α⟩
 
 /-- YM B7 e O8: peça do grupo `G`. -/
 def PecaB7 (M : ATK.Conditional.YangMills.YMModel) (G : M.Group) : Prop :=
@@ -131,8 +128,7 @@ def PecaO8 (M : ATK.Conditional.YangMills.YMModel) (G : M.Group) : Prop :=
   M.CompactSimple G → ∃ μ, M.OSAxioms G μ ∧ ∃ m, 0 < m ∧ M.ClusterRate μ m
 
 theorem b7_iff_pecas (M) : YM.ponteB7 M ↔ ∀ G, PecaB7 M G := Iff.rfl
-theorem o8_iff_pecas (M) : YM.produtorO8 M ↔ ∀ G, PecaO8 M G :=
-  ATK.Conditional.YangMills.constructiveYM4D_iff_classical M
+theorem o8_iff_pecas (M) : YM.produtorO8 M ↔ ∀ G, PecaO8 M G := Iff.rfl
 
 /-- As peças B7 e O8 do mesmo grupo coexistem: juntas dão a teoria quântica com lacuna para `G`. -/
 theorem b7_o8_coexistem {M : ATK.Conditional.YangMills.YMModel} {G : M.Group}

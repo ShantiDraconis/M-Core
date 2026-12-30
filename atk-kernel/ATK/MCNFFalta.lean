@@ -132,12 +132,12 @@ inductive Cut where
 def target (M : Models) : Cut → Prop
   | .o1m => Tendsto ATK.Conditional.Riemann.DN atTop (𝓝 0)
   | .o2 => ATK.BealFermatDescent.ExclusaoResidualDescida
-  | .o3 => ATK.Conditional.NavierStokes.EnstrophyAPrioriBoundQ M.ns
+  | .o3 => ATK.Conditional.NavierStokes.EnstrophyAPrioriBound M.ns
   | .o4 => ATK.Conditional.PvsNP.SATNotInP M.cx M.sat
-  | .o5 => ATK.Conditional.Hodge.MiddleCodimensionQ M.hodge
-  | .o6 => ATK.Conditional.BSD.RankOpenQ M.bsd
+  | .o5 => ATK.Conditional.Hodge.MiddleCodimension M.hodge
+  | .o6 => ATK.Conditional.BSD.RankOpen M.bsd
   | .o7 => ATK.Conditional.BSD.RefinedOpen M.bsd
-  | .o8 => ATK.Conditional.YangMills.ConstructiveYM4DQ M.ym
+  | .o8 => ATK.Conditional.YangMills.ConstructiveYM4D M.ym
 
 def Inventory (M : Models) := (c : Cut) → ProofEvidence (target M c)
 

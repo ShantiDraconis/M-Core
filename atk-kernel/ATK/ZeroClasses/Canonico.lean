@@ -1,5 +1,4 @@
 import ATK.ZeroClasses.JensenLocal
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
 
 /-!
 # O produto canônico dos zeros de `ζ` converge, e `HadamardXi` vira uma identidade (rodada 31)

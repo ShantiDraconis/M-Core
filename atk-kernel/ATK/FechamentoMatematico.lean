@@ -17,7 +17,7 @@ def derive_nsO3  (h : NS.produtorO3 ATK.LigacaoNS.modeloNS) : NS.produtorO3 ATK.
   h
 
 /-- P versus NP (aberto). Entrada explícita, não demonstração da obrigação. -/
-def derive_pnp  (h : ATK.LigacaoPNP.PneNPQ) : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT :=
+def derive_pnp  (h : ATK.LigacaoPNP.PneNP) : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT :=
   (PNP.exato ATK.CookLevinNP.cookLevin).mpr (ATK.ModeloPNP.fiel.mpr h)
 
 /-- Gross–Zagier–Kolyvagin, com fidelidade formal. Entrada explícita, não demonstração da obrigação. -/
@@ -60,7 +60,7 @@ def lacunas_de_dividas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}} {Y : ATK.Co
     (d_rh : RiemannHypothesis)
     (d_beal : ATK.Conditional.Beal.BealConjectureQ)
     (d_nsO3 : NS.produtorO3 ATK.LigacaoNS.modeloNS)
-    (d_pnp : ATK.LigacaoPNP.PneNPQ)
+    (d_pnp : ATK.LigacaoPNP.PneNP)
     (d_bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto)
     (d_bsdO6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto)
     (d_bsdO7 : ∀ E : WeierstrassCurve ℚ, E.IsElliptic → ATK.BSDRefinada.FormulaRefinada E)
@@ -86,7 +86,7 @@ def closedMath_real_condicional {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}} {Y
     (d_rh : RiemannHypothesis)
     (d_beal : ATK.Conditional.Beal.BealConjectureQ)
     (d_nsO3 : NS.produtorO3 ATK.LigacaoNS.modeloNS)
-    (d_pnp : ATK.LigacaoPNP.PneNPQ)
+    (d_pnp : ATK.LigacaoPNP.PneNP)
     (d_bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto)
     (d_bsdO6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto)
     (d_bsdO7 : ∀ E : WeierstrassCurve ℚ, E.IsElliptic → ATK.BSDRefinada.FormulaRefinada E)

@@ -3,7 +3,7 @@ import ATK.CookLevinTableau
 /-!
 # ATK — Ponte B4, marco M2c: a redução de Cook–Levin como função pura
 
-Para `L ∈ classeNPQ` (dados extraídos em `DadosNP`: verificador `χ` computado por uma `FinTM2` em
+Para `L ∈ classeNP` (dados extraídos em `DadosNP`: verificador `χ` computado por uma `FinTM2` em
 tempo polinomial, cota `q` dos certificados):
 
 * `tabTM`: o tableau (marco M2b) da máquina, com rótulos e estados enumerados, e valores de
@@ -243,17 +243,20 @@ structure DadosNP (L : Linguagem) where
   hq : ∀ w, w ∈ L ↔ ∃ c : Palavra, c.length ≤ q.eval w.length ∧ χ (par w c) = true
 
 /-- Toda linguagem de NP tem esses dados (escolha). -/
-noncomputable def dadosNP {L : Linguagem} (hL : L ∈ classeNPQ) : DadosNP L :=
-  have hL' : EmNPQ L := hL
+noncomputable def dadosNP {L : Linguagem} (hL : L ∈ classeNP) : DadosNP L :=
+  have hL' : EmNP L := hL
   have hV := Classical.choose_spec hL'
-  have hc := (emPClassical_iff _).mpr hV.1
-  have hχ := Classical.choose_spec hc
-  { χ := Classical.choose hc
+  have hχ := Classical.choose_spec hV.1
+  { χ := Classical.choose hV.1
     M := hχ.2.some
     q := Classical.choose hV.2
     hq := fun w => by
       rw [Classical.choose_spec hV.2 w]
       simp only [hχ.1] }
+
+/-- Toda linguagem de NP tem esses dados (escolha). -/
+noncomputable def dadosNPQ {L : Linguagem} (hL : L ∈ classeNP) : DadosNP L :=
+  dadosNP hL
 
 section reducao
 

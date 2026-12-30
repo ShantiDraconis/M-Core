@@ -22,7 +22,7 @@ noncomputable section
 
 namespace ATK.IPortadoresMenores
 
-open ATK.Indeterminacy (RI ExactValue addI mulI divI)
+open ATK.Indeterminacy (RI addI mulI divI)
 open ATK.IPortadores (addI_some mulI_some addI_none_left addI_none_right mulI_none_left
   mulI_none_right subI)
 
@@ -58,7 +58,7 @@ theorem equiv_nao_transitiva :
   rcases h with h | ⟨h, _⟩ <;> norm_num at h
 
 /-- Projeção em `RI` (a `wheel_to_extended` da fonte): denominador nulo ↦ `I`, senão `a/b`. -/
-def toRI (w : W) : RI := if w.denominator = 0 then ExactValue.indeterminate else ExactValue.determined (w.numerator / w.denominator)
+def toRI (w : W) : RI := if w.denominator = 0 then none else some (w.numerator / w.denominator)
 
 /-- **Soma**: `toRI` preserva a soma de pares em todos os casos. -/
 theorem toRI_add (w₁ w₂ : W) : toRI (add w₁ w₂) = addI (toRI w₁) (toRI w₂) := by
@@ -71,9 +71,9 @@ theorem toRI_add (w₁ w₂ : W) : toRI (add w₁ w₂) = addI (toRI w₁) (toRI
     · subst hd
       simp [toRI, add, hb, addI_none_right]
     · have hbd : b * d ≠ 0 := mul_ne_zero hb hd
-      have e1 : toRI ⟨a, b⟩ = ExactValue.determined (a / b) := by simp [toRI, hb]
-      have e2 : toRI ⟨c, d⟩ = ExactValue.determined (c / d) := by simp [toRI, hd]
-      have e3 : toRI (add ⟨a, b⟩ ⟨c, d⟩) = ExactValue.determined ((a * d + c * b) / (b * d)) := by
+      have e1 : toRI ⟨a, b⟩ = some (a / b) := by simp [toRI, hb]
+      have e2 : toRI ⟨c, d⟩ = some (c / d) := by simp [toRI, hd]
+      have e3 : toRI (add ⟨a, b⟩ ⟨c, d⟩) = some ((a * d + c * b) / (b * d)) := by
         simp [toRI, add, hbd]
       rw [e1, e2, e3, addI_some, div_add_div _ _ hb hd]
       congr 1
@@ -90,9 +90,9 @@ theorem toRI_mul (w₁ w₂ : W) : toRI (mul w₁ w₂) = mulI (toRI w₁) (toRI
     · subst hd
       simp [toRI, mul, hb, mulI_none_right]
     · have hbd : b * d ≠ 0 := mul_ne_zero hb hd
-      have e1 : toRI ⟨a, b⟩ = ExactValue.determined (a / b) := by simp [toRI, hb]
-      have e2 : toRI ⟨c, d⟩ = ExactValue.determined (c / d) := by simp [toRI, hd]
-      have e3 : toRI (mul ⟨a, b⟩ ⟨c, d⟩) = ExactValue.determined ((a * c) / (b * d)) := by
+      have e1 : toRI ⟨a, b⟩ = some (a / b) := by simp [toRI, hb]
+      have e2 : toRI ⟨c, d⟩ = some (c / d) := by simp [toRI, hd]
+      have e3 : toRI (mul ⟨a, b⟩ ⟨c, d⟩) = some ((a * c) / (b * d)) := by
         simp [toRI, mul, hbd]
       rw [e1, e2, e3, mulI_some, div_mul_div_comm]
 
@@ -142,25 +142,25 @@ def resolveLimit (s : Finset Estado) : Option Estado :=
 
 /-- Leitura de um valor de `RI` como estado. -/
 def estadoDe : RI → Option Estado
-  | ExactValue.indeterminate => some I
-  | ExactValue.determined x => if x = 0 then some zero else if x = 1 then some one else none
+  | none => some I
+  | some x => if x = 0 then some zero else if x = 1 then some one else none
 
-theorem subI_none : subI ExactValue.indeterminate ExactValue.indeterminate = ExactValue.indeterminate := rfl
-theorem divI_none_none : divI ExactValue.indeterminate ExactValue.indeterminate = ExactValue.indeterminate := rfl
-theorem divI_none_zero : divI ExactValue.indeterminate (ExactValue.determined 0) = ExactValue.indeterminate := rfl
+theorem subI_none : subI none none = none := rfl
+theorem divI_none_none : divI none none = none := rfl
+theorem divI_none_zero : divI none (some 0) = none := rfl
 
 /-- **Compatível no contexto `standard`**: as três formas resolvem para `I`, o valor de `RI`. -/
 theorem standard_eq_RI :
-    resolveStandard menosII = estadoDe (subI ExactValue.indeterminate ExactValue.indeterminate) ∧
-      resolveStandard divII = estadoDe (divI ExactValue.indeterminate ExactValue.indeterminate) ∧
-      resolveStandard divI0 = estadoDe (divI ExactValue.indeterminate (ExactValue.determined 0)) := by
+    resolveStandard menosII = estadoDe (subI none none) ∧
+      resolveStandard divII = estadoDe (divI none none) ∧
+      resolveStandard divI0 = estadoDe (divI none (some 0)) := by
   rw [subI_none, divI_none_none, divI_none_zero]
   refine ⟨?_, ?_, ?_⟩ <;> simp [resolveStandard, menosII, divII, divI0, estadoDe]
 
 /-- **Incompatível no contexto `limit`**: `I − I ↦ 0` e `I/I ↦ 1`, enquanto `RI` dá `I`. -/
 theorem limit_difere_de_RI :
-    resolveLimit menosII ≠ estadoDe (subI ExactValue.indeterminate ExactValue.indeterminate) ∧
-      resolveLimit divII ≠ estadoDe (divI ExactValue.indeterminate ExactValue.indeterminate) := by
+    resolveLimit menosII ≠ estadoDe (subI none none) ∧
+      resolveLimit divII ≠ estadoDe (divI none none) := by
   rw [subI_none, divI_none_none]
   refine ⟨?_, ?_⟩ <;> simp [resolveLimit, menosII, divII, estadoDe]
 

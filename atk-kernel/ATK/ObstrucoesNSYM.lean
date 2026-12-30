@@ -41,7 +41,16 @@ open ATK.Conditional.YangMills
 def ObstrucaoYM (M : YMModel.{u, v, w}) : Prop :=
   ∃ G, M.CompactSimple G ∧ ∀ T, M.IsQuantumYM G T → ∀ Δ : ℝ, 0 < Δ → ¬ M.GapAtLeast T Δ
 
-theorem ym_iff_sem_obstrucao (M : YMModel.{u, v, w}) : ClayYMQ M ↔ ¬ ObstrucaoYM M := by
+theorem ym_iff_sem_obstrucao (M : YMModel.{u, v, w}) : ClayYM M ↔ ¬ ObstrucaoYM M := by
+  constructor
+  · rintro h ⟨G, hG, hno⟩
+    obtain ⟨T, hT, Δ, hΔ, hgap⟩ := h G hG
+    exact hno T hT Δ hΔ hgap
+  · intro h G hG
+    by_contra hno
+    exact h ⟨G, hG, fun T hT Δ hΔ hgap => hno ⟨T, hT, Δ, hΔ, hgap⟩⟩
+
+theorem ym_iff_sem_obstrucaoQ (M : YMModel.{u, v, w}) : ClayYMQ M ↔ ¬ ObstrucaoYM M := by
   constructor
   · rintro h ⟨G, hG, hno⟩
     obtain ⟨T, hT, Δ, hΔ, hgap⟩ := (physicalGapMargin_pos_iff M G).mp (h G hG)

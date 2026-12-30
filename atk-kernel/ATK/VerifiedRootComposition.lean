@@ -10,12 +10,12 @@ inductive ProducerPoint where
 def producerStatement (M : Models) : ProducerPoint → Prop
   | .rh => IsEmpty ATK.ForaDaLinha.ZeroFora
   | .beal => ATK.BealCompleto.ExclusaoResidualFinal
-  | .ns => ATK.Conditional.NavierStokes.EnstrophyAPrioriBoundQ M.ns
+  | .ns => ATK.Conditional.NavierStokes.EnstrophyAPrioriBound M.ns
   | .pnp => ATK.Conditional.PvsNP.SATNotInP M.cx M.sat
-  | .hodge => ATK.Conditional.Hodge.MiddleCodimensionQ M.hodge
-  | .bsdRank => ATK.Conditional.BSD.RankOpenQ M.bsd
+  | .hodge => ATK.Conditional.Hodge.MiddleCodimension M.hodge
+  | .bsdRank => ATK.Conditional.BSD.RankOpen M.bsd
   | .bsdRefined => ATK.Conditional.BSD.RefinedOpen M.bsd
-  | .ym => ATK.Conditional.YangMills.ConstructiveYM4DQ M.ym
+  | .ym => ATK.Conditional.YangMills.ConstructiveYM4D M.ym
 
 theorem producers_iff (M : Models) :
     (∀ p, producerStatement M p) ↔ Produtores M := by

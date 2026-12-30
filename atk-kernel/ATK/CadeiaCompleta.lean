@@ -12,7 +12,7 @@ import ATK.ResiduoYM
 # A cadeia completa: `FINAL_ROOT` real ⟺ metadados ∧ pontes publicadas ∧ sete obstruções vazias
 
 `ATK.FinalRootSpec.final_root_real_nonempty_iff` reduz o `FINAL_ROOT` real às lacunas
-`ATK.ClosedMathReal.LacunasQ` (oito produtores e seis pontes). `ATK.ClosedMathReal.closedMath_real` dá
+`ATK.ClosedMathReal.Lacunas` (oito produtores e seis pontes). `ATK.ClosedMathReal.closedMath_real` dá
 só o sentido lacunas ⇒ enunciados. Aqui:
 
 * `lacunas_iff`: **lacunas ⟺ pontes ∧ os sete enunciados**, dadas duas pontes recíprocas
@@ -55,7 +55,7 @@ sete enunciados. -/
 theorem lacunas_iff {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
     (hE : ATK.PonteNS.EnstrofiaGlobal) (hC : ATK.ResiduoYM.OSConverse Y) :
-    LacunasQ H Y ↔ Pontes H Y ∧ ClosedMathRealAlvo H Y := by
+    Lacunas H Y ↔ Pontes H Y ∧ ClosedMathRealAlvo H Y := by
   constructor
   · intro L
     exact ⟨⟨L.modularidade, L.bsdB6, L.hodgeB5, L.ymB7⟩, closedMath_real L⟩
@@ -68,9 +68,11 @@ theorem lacunas_iff {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     exact
       { rh := lacuna_rh_iff.mpr hRH
         beal := lacuna_beal_iff.mpr hBeal
+        nsB3 := ATK.NSCriterio.criterio
         nsO3 := ATK.PonteNS.cota_de_clayA hE (ATK.LigacaoNS.clayA_iff.mpr hNS)
         pnp := lacuna_pnp_iff.mpr hPNP
         modularidade := P.modularidade
+        mordellWeil := ATK.MordellWeilGeral.mordellWeil
         bsdB6 := P.bsdB6
         bsdO6 := h6
         bsdO7 := h7
@@ -78,6 +80,14 @@ theorem lacunas_iff {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
         hodgeO5 := ((ATK.Termos.Hodge.decomposicao H).mp hH).2
         ymB7 := P.ymB7
         ymO8 := ATK.ResiduoYM.O8_de_clay hC hY }
+
+/-- **Exatidão das lacunas**: com as duas recíprocas publicadas, as lacunas são exatamente as pontes e os
+sete enunciados. -/
+theorem lacunas_iffQ {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
+    (hE : ATK.PonteNS.EnstrofiaGlobal) (hC : ATK.ResiduoYM.OSConverse Y) :
+    LacunasQ H Y ↔ Pontes H Y ∧ ClosedMathRealAlvo H Y :=
+  lacunasQ_iff.trans (lacunas_iff hE hC)
 
 /-- **`FINAL_ROOT` real ⟺ metadados ∧ pontes ∧ sete enunciados.** -/
 theorem final_root_real_iff {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
@@ -110,12 +120,20 @@ theorem explosao_de_obstrucao (o : ObstrucaoNS) :
       ∀ B : ℝ, ∃ t ∈ Set.Ico 0 T, B < ATK.LigacaoNS.modeloNS.enstrophy d t := by
   obtain ⟨ν, hν, u₀, hdiv, hg⟩ := o
   have hd : ATK.LigacaoNS.Admissivel (ν, ⇑u₀) := ⟨hν, ⟨u₀, rfl⟩, hdiv⟩
-  exact ⟨(ν, ⇑u₀), hd, (ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion_iff_classical _).mp ATK.NSCriterio.criterio (ν, ⇑u₀) hd hg⟩
+  exact ⟨(ν, ⇑u₀), hd, ATK.NSCriterio.criterio (ν, ⇑u₀) hd hg⟩
+
+/-- Com B3 (no kernel), um habitante da obstrução de NS é uma explosão da enstrofia num tempo finito. -/
+theorem explosao_de_obstrucaoQ (o : ObstrucaoNS) :
+    ∃ d, ATK.LigacaoNS.Admissivel d ∧ ∃ T : ℝ, 0 < T ∧ ATK.LigacaoNS.modeloNS.SmoothOn d T ∧
+      ∀ B : ℝ, ∃ t ∈ Set.Ico 0 T, B < ATK.LigacaoNS.modeloNS.enstrophy d t := by
+  first
+  | exact explosao_de_obstrucao
+  | (apply explosao_de_obstrucao <;> assumption)
 
 /-- Obstrução de P ≠ NP: SAT em P (máquinas de Turing da Mathlib). -/
 def ObstrucaoPNP : Prop := ATK.ModeloPNP.SAT ∈ ATK.ModeloPNP.modeloPNP.P
 
-theorem pnp_iff_sem_obstrucao : ATK.LigacaoPNP.PneNPQ ↔ ¬ ObstrucaoPNP :=
+theorem pnp_iff_sem_obstrucao : ATK.LigacaoPNP.PneNP ↔ ¬ ObstrucaoPNP :=
   lacuna_pnp_iff.symm
 
 /-- BSD completo (Clay + fórmula refinada) ⟺ obstrução vazia, com a modularidade (Mordell–Weil no kernel). -/

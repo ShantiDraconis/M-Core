@@ -103,7 +103,7 @@ theorem dinf_iff_tn (hE : RH_Edrei) : RH_DInf ↔ RH_TN :=
 /-- **Elo aberto Beal.1 (PROOF_REQUIRED)**: todas as caixas. -/
 def Beal_Caixas : Prop := ∀ B, bealCaixa B
 
-theorem beal_de_caixas : Beal_Caixas → ATK.Conditional.Beal.BealConjectureQ := beal_iff_caixas.mpr
+theorem beal_de_caixas : Beal_Caixas → ATK.Conditional.Beal.BealConjecture := beal_iff_caixas.mpr
 
 /-- Forma decidível de uma caixa (quantificadores em `Finset.range`; primo comum via `mdc ≠ 1`). -/
 def caixaDec (B : ℕ) : Prop :=
@@ -174,7 +174,7 @@ def elosAbertos : List (String × String) :=
    ("Beal.1 Beal_Caixas", "PROOF_REQUIRED"), ("NS.1 NS_Desigualdade", "PROOF_REQUIRED"),
    ("NS.2 dados grandes (O3)", "OPEN_MATH"), ("PNP.1 SATNotInP modeloPNP SAT", "OPEN_MATH"),
    ("Hodge.0 modelo L3", "PARAMETER_UNRESOLVED"), ("YM.0 modelo L5", "PARAMETER_UNRESOLVED"),
-   ("BSD.1 RankOpenQ / RefinedOpen", "OPEN_MATH")]
+   ("BSD.1 RankOpen / RefinedOpen", "OPEN_MATH")]
 
 end ATK.ObligationChains
 

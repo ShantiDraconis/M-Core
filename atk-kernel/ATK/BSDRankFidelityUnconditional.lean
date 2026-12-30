@@ -11,9 +11,9 @@ open ATK.BSDRefinada ATK.FC.HasseWeil ATK.FC.BSD
 /-- The actual fallback rank+1 makes rank agreement force existence of a continuation.
 The finite-order clause follows from the independently proved Dirichlet bound. -/
 theorem modularidade_of_rank (refinada : CurvaQ → Prop)
-    (h : BSDRankQ (modeloPosto refinada)) : Modularidade := by
+    (h : BSDRank (modeloPosto refinada)) : Modularidade := by
   intro E hE
-  have hE' := (bsdRank_iff_eq _).mp h ⟨E, hE⟩
+  have hE' := h ⟨E, hE⟩
   have hex : ∃ F : ℂ → ℂ, Continuacao E F := by
     by_contra hn
     simp only [modeloPosto, postoAnalitico, dif_neg hn] at hE'
@@ -28,7 +28,7 @@ theorem modularidade_of_clay (h : ClayBSD) : Modularidade := by
 
 /-- Exact original rank equivalence, with both former premises supplied internally. -/
 theorem posto_iff_unconditional (refinada : CurvaQ → Prop) :
-    BSDRankQ (modeloPosto refinada) ↔ ClayBSD := by
+    BSDRank (modeloPosto refinada) ↔ ClayBSD := by
   constructor
   · intro h
     exact (posto_iff (modularidade_of_rank refinada h)
@@ -58,12 +58,12 @@ theorem modularidade_of_hasseWeilQ (hHW : HasseWeilQ) : Modularidade := by
 /-- Exact original modularity and MW premises are redundant in row 651,
 while the independent Hasse--Weil premise remains necessary for this route. -/
 theorem bsdRank_iff_weak_of_hasseWeilQ (hHW : HasseWeilQ) (refinada : CurvaQ → Prop) :
-    BSDRankQ (modeloPosto refinada) ↔ Weak ℚ :=
+    BSDRank (modeloPosto refinada) ↔ Weak ℚ :=
   (posto_iff_unconditional refinada).trans (ATK.IntegracaoFCBSDMW.clayBSD_iff_weak hHW)
 
 /-- Complete precise relation with the FC condition, without assuming Hasse--Weil. -/
 theorem bsdRank_iff_weak_and_hasseWeilQ (refinada : CurvaQ → Prop) :
-    BSDRankQ (modeloPosto refinada) ↔ Weak ℚ ∧ HasseWeilQ := by
+    BSDRank (modeloPosto refinada) ↔ Weak ℚ ∧ HasseWeilQ := by
   constructor
   · intro h
     have hw := ATK.IntegracaoFCBSDMW.hasseWeilQ_de_modularidade (modularidade_of_rank refinada h)

@@ -18,7 +18,7 @@ e 2.1):
 * `L ∈ NP` ⟺ existem `V ∈ P` e um polinômio `q` com
   `w ∈ L ⟺ ∃ c, |c| ≤ q(|w|) ∧ ⟨w, c⟩ ∈ V`, onde `⟨w, c⟩` duplica cada bit de `w`, põe o
   separador `01` e depois `c` (codificação de pares sem ambiguidade);
-* `PneNPQ : classePQ ≠ classeNPQ`.
+* `PneNP : classeP ≠ classeNP`.
 
 Testes de sanidade com máquinas construídas e verificadas passo a passo (`apagaEscreve`):
 `∅ ∈ P`, `todas as palavras ∈ P`, `∅ ∈ NP`, `todas ∈ NP`; a codificação de pares é injetiva
@@ -26,7 +26,7 @@ Testes de sanidade com máquinas construídas e verificadas passo a passo (`apag
 
 **Parte 2** (`ATK.ComposicaoTM2`, `ATK.ModeloPNP`): composição de máquinas `FinTM2` em tempo
 polinomial, `P ⊆ NP`, reduções de Karp com P fechada por elas, SAT e a instância
-`ComplexityModel` (`ATK.ModeloPNP.modeloPNP`), com `PneNPQ modeloPNP ↔ PneNPQ` por definição.
+`ComplexityModel` (`ATK.ModeloPNP.modeloPNP`), com `PneNP modeloPNP ↔ PneNP` por definição.
 
 Nada aqui decide P vs NP. **CLOSED_MATH continua false.**
 -/
@@ -180,42 +180,40 @@ theorem emPClassical_iff (L : Linguagem) : EmP L ↔ EmPQ L := by
 def par (w c : Palavra) : Palavra := (w.flatMap fun b => [b, b]) ++ [false, true] ++ c
 
 /-- `L ∈ NP`: verificador em P e certificados de tamanho polinomial. -/
-def EmNPQ (L : Linguagem) : Prop :=
-  ∃ V : Linguagem, EmPQ V ∧ ∃ q : Polynomial ℕ,
-    ∀ w, w ∈ L ↔ ∃ c : Palavra, c.length ≤ q.eval w.length ∧ par w c ∈ V
-
-/-- A classe P. -/
-def classePQ : Set Linguagem := {L | EmPQ L}
-
-/-- A classe NP. -/
-def classeNPQ : Set Linguagem := {L | EmNPQ L}
-
-/-- **O enunciado fiel**: P ≠ NP. -/
-def PneNPQ : Prop := classePQ ≠ classeNPQ
-
-/-- Literal previous NP class, using the previous P predicate. -/
 def EmNP (L : Linguagem) : Prop :=
   ∃ V : Linguagem, EmP V ∧ ∃ q : Polynomial ℕ,
     ∀ w, w ∈ L ↔ ∃ c : Palavra, c.length ≤ q.eval w.length ∧ par w c ∈ V
 
-theorem emNPClassical_iff (L : Linguagem) : EmNP L ↔ EmNPQ L := by
-  unfold EmNP EmNPQ
-  exact exists_congr fun V => and_congr_left fun _ => emPClassical_iff V
-
+/-- A classe P. -/
 def classeP : Set Linguagem := {L | EmP L}
+
+/-- A classe NP. -/
 def classeNP : Set Linguagem := {L | EmNP L}
+
+/-- **O enunciado fiel**: P ≠ NP. -/
 def PneNP : Prop := classeP ≠ classeNP
 
-theorem classePClassical_eq : classeP = classePQ := by
-  ext L
-  exact emPClassical_iff L
+/-- Literal previous NP class, using the previous P predicate. -/
+def EmNPClassical (L : Linguagem) : Prop :=
+  ∃ V : Linguagem, EmP V ∧ ∃ q : Polynomial ℕ,
+    ∀ w, w ∈ L ↔ ∃ c : Palavra, c.length ≤ q.eval w.length ∧ par w c ∈ V
 
-theorem classeNPClassical_eq : classeNP = classeNPQ := by
+theorem emNPClassical_iff (L : Linguagem) : EmNPClassical L ↔ EmNP L := by
+  exact Iff.rfl
+
+def classePClassical : Set Linguagem := {L | EmP L}
+def classeNPClassical : Set Linguagem := {L | EmNPClassical L}
+def PneNPClassical : Prop := classePClassical ≠ classeNPClassical
+
+theorem classePClassical_eq : classePClassical = classeP := by
+  rfl
+
+theorem classeNPClassical_eq : classeNPClassical = classeNP := by
   ext L
   exact emNPClassical_iff L
 
-theorem pneNPClassical_iff : PneNP ↔ PneNPQ := by
-  unfold PneNP PneNPQ
+theorem pneNPClassical_iff : PneNPClassical ↔ PneNP := by
+  unfold PneNPClassical PneNP
   rw [classePClassical_eq, classeNPClassical_eq]
 
 /-! ### A codificação de pares é injetiva -/
@@ -318,19 +316,31 @@ noncomputable def constComputavel (b : Bool) :
       steps_le_m := by simp [cod] }
 
 /-- `∅ ∈ P`. -/
-theorem vazio_em_P : (∅ : Linguagem) ∈ classePQ :=
-  (emPClassical_iff _).mp ⟨fun _ => false, fun w => by simp, ⟨constComputavel false⟩⟩
+theorem vazio_em_P : (∅ : Linguagem) ∈ classeP :=
+  ⟨fun _ => false, fun w => by simp, ⟨constComputavel false⟩⟩
+
+/-- `∅ ∈ P`. -/
+theorem vazio_em_PQ : (∅ : Linguagem) ∈ classeP := by
+  first
+  | exact vazio_em_P
+  | (apply vazio_em_P <;> assumption)
 
 /-- Todas as palavras `∈ P`. -/
-theorem univ_em_P : (Set.univ : Linguagem) ∈ classePQ :=
-  (emPClassical_iff _).mp ⟨fun _ => true, fun w => by simp, ⟨constComputavel true⟩⟩
+theorem univ_em_P : (Set.univ : Linguagem) ∈ classeP :=
+  ⟨fun _ => true, fun w => by simp, ⟨constComputavel true⟩⟩
+
+/-- Todas as palavras `∈ P`. -/
+theorem univ_em_PQ : (Set.univ : Linguagem) ∈ classeP := by
+  first
+  | exact univ_em_P
+  | (apply univ_em_P <;> assumption)
 
 /-- `∅ ∈ NP` (verificador vazio). -/
-theorem vazio_em_NP : (∅ : Linguagem) ∈ classeNPQ :=
+theorem vazio_em_NP : (∅ : Linguagem) ∈ classeNP :=
   ⟨∅, vazio_em_P, 0, fun w => by simp⟩
 
 /-- Todas as palavras `∈ NP` (verificador que aceita tudo, certificado vazio). -/
-theorem univ_em_NP : (Set.univ : Linguagem) ∈ classeNPQ :=
+theorem univ_em_NP : (Set.univ : Linguagem) ∈ classeNP :=
   ⟨Set.univ, univ_em_P, 0, fun w => by simp⟩
 
 end ATK.LigacaoPNP

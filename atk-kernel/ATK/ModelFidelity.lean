@@ -14,8 +14,7 @@ def vacuousHodge : HodgeModel where
   IsHodge := fun _ => True
   IsAlgebraic := fun _ => False
 
-theorem vacuous_hodge_closed : HodgeConjectureQ vacuousHodge := by
-  apply (hodgeClassical_iff vacuousHodge).mpr
+theorem vacuous_hodge_closed : HodgeConjecture vacuousHodge := by
   intro X hX p a ha
   exact False.elim hX
 
@@ -30,8 +29,7 @@ def vacuousYM : YMModel where
   IsQuantumYM := fun _ _ => False
   GapAtLeast := fun _ _ => False
 
-theorem vacuous_ym_closed : ClayYMQ vacuousYM := by
-  apply (clayYM_iff_classical vacuousYM).mpr
+theorem vacuous_ym_closed : ClayYM vacuousYM := by
   intro G hG
   exact False.elim hG
 
@@ -53,8 +51,8 @@ def trivialHodge : HodgeModel where
   IsAlgebraic := fun _ => True
 
 theorem nonempty_trivial_hodge :
-    (∃ X, trivialHodge.SmoothProjective X) ∧ HodgeConjectureQ trivialHodge := by
-  exact ⟨⟨(), True.intro⟩, (hodgeClassical_iff trivialHodge).mpr (fun _ _ _ _ _ => True.intro)⟩
+    (∃ X, trivialHodge.SmoothProjective X) ∧ HodgeConjecture trivialHodge := by
+  exact ⟨⟨(), True.intro⟩, fun _ _ _ _ _ => True.intro⟩
 
 def trivialYM : YMModel where
   Group := Unit
@@ -68,9 +66,8 @@ def trivialYM : YMModel where
   GapAtLeast := fun _ _ => True
 
 theorem nonempty_trivial_ym :
-    (∃ G, trivialYM.CompactSimple G) ∧ ClayYMQ trivialYM := by
+    (∃ G, trivialYM.CompactSimple G) ∧ ClayYM trivialYM := by
   refine ⟨⟨(), True.intro⟩, ?_⟩
-  apply (clayYM_iff_classical trivialYM).mpr
   intro G hG
   exact ⟨(), True.intro, 1, by norm_num, True.intro⟩
 

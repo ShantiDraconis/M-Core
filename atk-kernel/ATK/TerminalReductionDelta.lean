@@ -1,4 +1,5 @@
 import ATK.ClosedMathReal
+import ATK.ObligationsClosed
 import ATK.BSDContinuationBound
 
 namespace ATK.ClosedMathReal
@@ -7,7 +8,7 @@ open ATK.Termos
 theorem closedMath_real_of_11
     {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
-    (rh : RH.produtorQ)
+    (rh : RH.produtor)
     (beal : Beal.produtor)
     (nsO3 : NS.produtorO3 ATK.LigacaoNS.modeloNS)
     (pnp : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT)
@@ -21,9 +22,11 @@ theorem closedMath_real_of_11
   closedMath_real {
     rh := rh
     beal := beal
+    nsB3 := ATK.ObligationsClosed.B3
     nsO3 := nsO3
     pnp := pnp
     modularidade := ATK.BSDContinuationBound.modularidade_of_refined bsdO7
+    mordellWeil := ATK.MordellWeilGeral.mordellWeil
     bsdB6 := bsdB6
     bsdO6 := bsdO6
     bsdO7 := bsdO7

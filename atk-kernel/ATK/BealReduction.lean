@@ -5,7 +5,7 @@ import ATK.Conditional.Beal
 
 O produtor proposto para Beal é a **exclusão primitiva**: não existe solução de
 `aˣ + bʸ = cᶻ` (`x, y, z > 2`) com `a, b, c` sem fator comum. Este arquivo prova, no kernel,
-que essa exclusão é **exatamente equivalente** ao enunciado oficial `BealConjectureQ` — em três
+que essa exclusão é **exatamente equivalente** ao enunciado oficial `BealConjecture` — em três
 formas (coprimos `a, b`; dois a dois coprimos; `mdc(a, b, c) = 1`) — e prova incondicionalmente
 o caso diagonal `a = b`.
 
@@ -13,7 +13,7 @@ Lei de propagação usada em tudo (nova, incondicional): **um primo que divide d
 termos divide o terceiro.** Logo uma solução ou é primitiva (dois a dois coprima), ou já
 satisfaz a conclusão de Beal.
 
-Nada aqui prova `BealConjectureQ`; a obrigação O2 passa a ser exatamente `BealPairwise`
+Nada aqui prova `BealConjecture`; a obrigação O2 passa a ser exatamente `BealPairwise`
 (nenhuma solução dois a dois coprima), sem perda de generalidade.
 -/
 
@@ -81,7 +81,19 @@ theorem coprime_bc_de_ab {a b c x y z : ℕ} (hy : 0 < y) (hz : 0 < z)
 /-! ## Equivalências exatas -/
 
 /-- **Beal ⟺ exclusão primitiva** (coprimos `a, b`). -/
-theorem beal_iff_primitive : BealConjectureQ ↔ BealPrimitive := by
+theorem beal_iff_primitive : BealConjecture ↔ BealPrimitive := by
+  constructor
+  · intro h a b c x y z ha hb hc hx hy hz hcop heq
+    obtain ⟨p, hp, hpa, hpb, -⟩ := h a b c x y z ha hb hc hx hy hz heq
+    exact hp.not_dvd_one (by rw [← hcop.gcd_eq_one]; exact Nat.dvd_gcd hpa hpb)
+  · intro h a b c x y z ha hb hc hx hy hz heq
+    by_cases hcop : Nat.Coprime a b
+    · exact absurd heq (h a b c x y z ha hb hc hx hy hz hcop)
+    · obtain ⟨p, hp, hpa, hpb⟩ := Nat.Prime.not_coprime_iff_dvd.mp hcop
+      exact ⟨p, hp, hpa, hpb, primo_ab_divide_c hp (by omega) (by omega) heq hpa hpb⟩
+
+/-- **Beal ⟺ exclusão primitiva** (coprimos `a, b`). -/
+theorem beal_iff_primitiveQ : BealConjectureQ ↔ BealPrimitive := by
   rw [beal_iff_classical]
   constructor
   · intro h a b c x y z ha hb hc hx hy hz hcop heq
@@ -104,11 +116,11 @@ theorem primitive_iff_pairwise : BealPrimitive ↔ BealPairwise := by
       (coprime_bc_de_ab (by omega) (by omega) heq hab) heq
 
 /-- **Beal ⟺ nenhuma solução dois a dois coprima** (forma final da obrigação O2). -/
-theorem beal_iff_pairwise : BealConjectureQ ↔ BealPairwise :=
+theorem beal_iff_pairwise : BealConjecture ↔ BealPairwise :=
   beal_iff_primitive.trans primitive_iff_pairwise
 
 /-- **Beal ⟺ `C_Beal`** (nenhuma solução com `mdc(a, b, c) = 1`). -/
-theorem beal_iff_gcdOne : BealConjectureQ ↔ BealGcdOne := by
+theorem beal_iff_gcdOne : BealConjecture ↔ BealGcdOne := by
   rw [beal_iff_gcdLowerBound]
   constructor
   · intro h a b c x y z ha hb hc hx hy hz hg heq

@@ -20,6 +20,13 @@ subDir = "grh"
 name = "ATK"
 
 # Módulos ATK que nenhum alvo compilava (ver ATKExtra.lean). Não é alvo padrão.
+# Porte para o pino 4.35 de openai/NavierStokesAndEuler (Apache-2.0, commit f9e8bc5):
+# fecho de NavierStokes.ComparatorR3Theorem, 591 módulos. Ver NavierStokes/PROVENANCE.json.
+# Não é alvo padrão; ATK.NSFechamentoC (lib ATKExtra) o consome.
+[[lean_lib]]
+name = "NavierStokes"
+globs = ["NavierStokes.+"]
+
 [[lean_lib]]
 name = "ATKExtra"
 

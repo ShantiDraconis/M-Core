@@ -110,7 +110,15 @@ theorem bealCaixa_anti {m n : ℕ} (hmn : m ≤ n) (h : bealCaixa n) : bealCaixa
     h a b c x y z (ha.trans hmn) (hb.trans hmn) (hc.trans hmn) (hx.trans hmn) (hy.trans hmn)
       (hz.trans hmn)
 
-theorem beal_iff_caixas : BealConjectureQ ↔ ∀ B, bealCaixa B := by
+theorem beal_iff_caixas : BealConjecture ↔ ∀ B, bealCaixa B := by
+  constructor
+  · intro h B a b c x y z _ _ _ _ _ _
+    exact h a b c x y z
+  · intro h a b c x y z
+    exact h (a + b + c + x + y + z) a b c x y z (by omega) (by omega) (by omega) (by omega)
+      (by omega) (by omega)
+
+theorem beal_iff_caixasQ : BealConjectureQ ↔ ∀ B, bealCaixa B := by
   rw [beal_iff_classical]
   constructor
   · intro h B a b c x y z _ _ _ _ _ _
@@ -120,7 +128,7 @@ theorem beal_iff_caixas : BealConjectureQ ↔ ∀ B, bealCaixa B := by
       (by omega) (by omega)
 
 /-- Rota Π¹ de Beal. -/
-def rotaBeal : PiOneRoute BealConjectureQ :=
+def rotaBeal : PiOneRoute BealConjecture :=
   ⟨bealCaixa, bealCaixa_anti, beal_iff_caixas⟩
 
 /-- O2 (`ExclusaoResidualDescida`) na mesma rota: `O2 ⟺ ∀ B, Q B`. -/

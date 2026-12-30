@@ -40,7 +40,7 @@ def rhRoutes : Route RiemannHypothesis :=
   either _ rhAccuracy rhLimit "accuracy or limit"
 
 -- Beal: exact pairwise-coprime descent route, plus a local modular exclusion.
-def bealDescent : Route ATK.Conditional.Beal.BealConjectureQ :=
+def bealDescent : Route ATK.Conditional.Beal.BealConjecture :=
   ⟨"pairwise coprime residual descent", ATK.BealFermatDescent.ExclusaoResidualDescidaPairwise,
     ATK.BealFermatDescent.beal_iff_residual_descida_pairwise.mpr⟩
 
@@ -57,8 +57,7 @@ theorem ns_split_bound (M : NSModel)
       ∃ B C : ℝ,
         (∀ t ∈ Set.Ico 0 T, t ≤ T/2 → M.enstrophy u t ≤ B) ∧
         (∀ t ∈ Set.Ico 0 T, T/2 ≤ t → M.enstrophy u t ≤ C)) :
-    EnstrophyAPrioriBoundQ M := by
-  refine (EnstrophyAPrioriBound_iff_real M).mpr ?_
+    EnstrophyAPrioriBound M := by
   intro u hu T hT hS
   obtain ⟨B,C,hB,hC⟩ := h u hu T hT hS
   refine ⟨max B C, ?_⟩
@@ -69,14 +68,14 @@ theorem ns_split_bound (M : NSModel)
 
 def nsEnstrophy : Route NS :=
   ⟨"genuine NS enstrophy",
-    ATK.Conditional.NavierStokes.EnstrophyBlowupCriterionQ ATK.LigacaoNS.modeloNS ∧
-    ATK.Conditional.NavierStokes.EnstrophyAPrioriBoundQ ATK.LigacaoNS.modeloNS,
+    ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS ∧
+    ATK.Conditional.NavierStokes.EnstrophyAPrioriBound ATK.LigacaoNS.modeloNS,
     fun h => ns_iff_clay.mpr (ATK.Conditional.NavierStokes.ns_conditional h.1 h.2)⟩
 
 -- P versus NP: arbitrary separating language, no requirement to use SAT.
 open ATK.Conditional.PvsNP in
 theorem pnp_separating_language (M : ComplexityModel)
-    (h : ∃ L : M.Lang, L ∈ M.NP ∧ L ∉ M.P) : PneNPQ M := by
+    (h : ∃ L : M.Lang, L ∈ M.NP ∧ L ∉ M.P) : PneNP M := by
   obtain ⟨L,hNP,hnot⟩ := h
   intro heq
   apply hnot
@@ -98,25 +97,25 @@ theorem hodge_span_transfer (V : Type) [AddCommGroup V] [Module ℚ V]
 def hodgeMiddle (C : ATK.HodgeOficial.ConstrucoesHodge) : Route (Hodge C) :=
   ⟨"known cases and middle codimension",
     ATK.Conditional.Hodge.KnownCases (ATK.HodgeOficial.modelo C) ∧
-    ATK.Conditional.Hodge.MiddleCodimensionQ (ATK.HodgeOficial.modelo C),
+    ATK.Conditional.Hodge.MiddleCodimension (ATK.HodgeOficial.modelo C),
     fun h => (hodge_iff_modelo C).mpr (ATK.Conditional.Hodge.hodge_conditional h.1 h.2)⟩
 
 -- BSD: rank can close separately from the stronger refined statement.
 open ATK.Conditional.BSD in
 theorem bsd_rank_two_bounds (M : BSDModel)
     (h1 : ∀ E, M.rank E ≤ M.analyticRank E)
-    (h2 : ∀ E, M.analyticRank E ≤ M.rank E) : BSDRankQ M :=
-  (bsdRank_iff_eq M).mpr fun E => le_antisymm (h2 E) (h1 E)
+    (h2 : ∀ E, M.analyticRank E ≤ M.rank E) : BSDRank M :=
+  fun E => le_antisymm (h2 E) (h1 E)
 
 open ATK.Conditional.BSD in
-def bsdRankBounds (M : BSDModel) : Route (BSDRankQ M) :=
+def bsdRankBounds (M : BSDModel) : Route (BSDRank M) :=
   ⟨"two rank inequalities", (∀ E, M.rank E ≤ M.analyticRank E) ∧
     (∀ E, M.analyticRank E ≤ M.rank E),
     fun h => bsd_rank_two_bounds M h.1 h.2⟩
 
 open ATK.Conditional.BSD in
 def bsdFullParts (M : BSDModel) : Route (BSDFull M) :=
-  ⟨"rank and refined formula", BSDRankQ M ∧ RefinedOpen M,
+  ⟨"rank and refined formula", BSDRank M ∧ RefinedOpen M,
     fun h => ⟨h.1,h.2⟩⟩
 
 -- Yang-Mills: positive lower gap bounds can be weakened, not fabricated.

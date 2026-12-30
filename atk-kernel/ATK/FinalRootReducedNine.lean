@@ -3,7 +3,7 @@ import ATK.BSDRankUnconditionalBridge
 
 namespace ATK.FinalRootReducedNine
 theorem fecha {C : ATK.HodgeOficial.ConstrucoesHodge}
-    (rh : ATK.Termos.RH.produtorQ)
+    (rh : ATK.Termos.RH.produtor)
     (o : ATK.FinalRootClayBeal.ObrigacoesNovas C)
     (lefschetz : ATK.Termos.Hodge.ponteB5 (ATK.HodgeOficial.modelo C))
     (gzk : ATK.Termos.BSD.ponteB6 ATK.BSDRefinada.modeloCompleto) :

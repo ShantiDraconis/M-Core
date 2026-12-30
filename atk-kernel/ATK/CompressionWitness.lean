@@ -1,5 +1,4 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Ring
+import Mathlib
 
 namespace ATK.CompressionWitness
 

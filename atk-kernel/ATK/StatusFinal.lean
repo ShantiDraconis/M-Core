@@ -91,7 +91,7 @@ def pontesProvadas : List Item :=
       ATK.ObligationsClosed.B1,
     itemT "B4 Cook–Levin" (ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT)
       ATK.ObligationsClosed.B4,
-    itemT "SAT ∈ NP" (ATK.ModeloPNP.SAT ∈ ATK.LigacaoPNP.classeNPQ) ATK.SATemNP.sat_em_NP,
+    itemT "SAT ∈ NP" (ATK.ModeloPNP.SAT ∈ ATK.LigacaoPNP.classeNP) ATK.SATemNP.sat_em_NP,
     itemT "FLT para 3 ≤ n ≤ 22" (∀ n, 3 ≤ n → n ≤ 22 → FermatLastTheoremFor n)
       fun _ h3 h22 => ATK.FermatRegular.flt_tres_a_vinte_e_dois h3 h22,
     itemT "N(T) bem definido" (∀ T, (ATK.FechamentoO1.zerosAte T).Finite)
@@ -118,7 +118,7 @@ def pontesPublicadas (C : ATK.HodgeOficial.ConstrucoesHodge)
 
 /-- **As oito obrigações** (O1–O8), com os enunciados exatos. -/
 def obrigacoes (C : ATK.HodgeOficial.ConstrucoesHodge) : List Item :=
-  [ itemN "O1 Riemann" RH.produtorQ,
+  [ itemN "O1 Riemann" RH.produtor,
     itemN "O2 Beal" Beal.produtor,
     itemN "O3 Navier–Stokes" (NS.produtorO3 ATK.LigacaoNS.modeloNS),
     itemN "O4 P ≠ NP" (PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT),
@@ -242,9 +242,9 @@ theorem contagem (C : ATK.HodgeOficial.ConstrucoesHodge)
 /-- Para O1, O2 e O4 a obrigação **é** a conjectura real: o status `N` delas é o status da própria
 conjectura. -/
 theorem obrigacoes_sao_conjecturas :
-    (RH.produtorQ ↔ RiemannHypothesis) ∧
-      (Beal.produtor ↔ ATK.Conditional.Beal.BealConjectureQ) ∧
-      (PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT ↔ ATK.LigacaoPNP.PneNPQ) :=
+    (RH.produtor ↔ RiemannHypothesis) ∧
+      (Beal.produtor ↔ ATK.Conditional.Beal.BealConjecture) ∧
+      (PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT ↔ ATK.LigacaoPNP.PneNP) :=
   ⟨ATK.ClosedMathReal.lacuna_rh_iff, ATK.ClosedMathReal.lacuna_beal_iff,
     ATK.ClosedMathReal.lacuna_pnp_iff⟩
 

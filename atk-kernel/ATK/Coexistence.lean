@@ -231,10 +231,10 @@ noncomputable def unificadoRH : Unified RiemannHypothesis where
 
 /-- **Beal**: contexto comum = a equivalência com as caixas; `H⁺ = ∀ B, caixa B`,
 `H⁻ = ∃ B, ¬ caixa B` (contraexemplo finito). -/
-def unificadoBeal : Unified ATK.Conditional.Beal.BealConjectureQ where
-  common := ⟨(ATK.Conditional.Beal.BealConjectureQ ↔ ∀ B, bealCaixa B), beal_iff_caixas⟩
-  positive := ⟨(ATK.Conditional.Beal.BealConjectureQ ↔ ∀ B, bealCaixa B), ∀ B, bealCaixa B, fun h => h.1.mpr h.2⟩
-  negative := ⟨(ATK.Conditional.Beal.BealConjectureQ ↔ ∀ B, bealCaixa B), ∃ B, ¬ bealCaixa B, fun h hB => by
+def unificadoBeal : Unified ATK.Conditional.Beal.BealConjecture where
+  common := ⟨(ATK.Conditional.Beal.BealConjecture ↔ ∀ B, bealCaixa B), beal_iff_caixas⟩
+  positive := ⟨(ATK.Conditional.Beal.BealConjecture ↔ ∀ B, bealCaixa B), ∀ B, bealCaixa B, fun h => h.1.mpr h.2⟩
+  negative := ⟨(ATK.Conditional.Beal.BealConjecture ↔ ∀ B, bealCaixa B), ∃ B, ¬ bealCaixa B, fun h hB => by
     obtain ⟨B, hB'⟩ := h.2
     exact hB' (h.1.mp hB B)⟩
   unity := ⟨rfl, rfl⟩
@@ -252,8 +252,8 @@ theorem O1_exclui_margem : ¬ (UniformLogBound ∧ ∃ ε : ℝ, 0 < ε ∧ ∀ 
 /-- Especificação das sete linhas para `FINAL_ROOT_MATH`. RH e Beal com hipóteses fixadas; as
 outras cinco ainda não têm desenvolvimentos no kernel (sem instância vazia). -/
 noncomputable def specSeteParcial : MathSpec (Fin 2) where
-  P := ![RiemannHypothesis, ATK.Conditional.Beal.BealConjectureQ]
-  ctx := ![Tendsto DN atTop (𝓝 (⨅ N, DN N)), (ATK.Conditional.Beal.BealConjectureQ ↔ ∀ B, bealCaixa B)]
+  P := ![RiemannHypothesis, ATK.Conditional.Beal.BealConjecture]
+  ctx := ![Tendsto DN atTop (𝓝 (⨅ N, DN N)), (ATK.Conditional.Beal.BealConjecture ↔ ∀ B, bealCaixa B)]
   hypPos := ![(⨅ N, DN N) = 0, ∀ B, bealCaixa B]
   hypNeg := ![0 < ⨅ N, DN N, ∃ B, ¬ bealCaixa B]
 

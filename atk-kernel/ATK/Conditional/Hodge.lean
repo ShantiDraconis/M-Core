@@ -10,12 +10,12 @@ um `HodgeModel` (fidelidade: PARAMÉTRICA).
 
 Forma condicional:
 
-  `KnownCases M → MiddleCodimensionQ M → HodgeConjectureQ M`
+  `KnownCases M → MiddleCodimension M → HodgeConjecture M`
 
 * `KnownCases` (PONTE; casos já provados):
   p = 0 e p ≥ dim X (triviais), p = 1 (Lefschetz (1,1), 1924),
   p = dim X − 1 (Lefschetz difícil + (1,1)).
-* `MiddleCodimensionQ` (ABERTA): 2 ≤ p ≤ dim X − 2. O primeiro caso em aberto é p = 2 em
+* `MiddleCodimension` (ABERTA): 2 ≤ p ≤ dim X − 2. O primeiro caso em aberto é p = 2 em
   dimensão 4. O terminal `ConcreteAlgebraicityPayload` do `m-core-hodge` mira aqui.
 -/
 
@@ -98,6 +98,16 @@ theorem middleClassical_iff (M : HodgeModel.{u,v}) :
 
 /-- **Condicional Hodge.** -/
 theorem hodge_conditional {M : HodgeModel.{u, v}}
+    (hBridge : KnownCases M) (hOpen : MiddleCodimension M) : HodgeConjecture M := by
+  intro X hX p α hα
+  by_cases h1 : p ≤ 1
+  · exact hBridge X hX p α (Or.inl h1) hα
+  by_cases h2 : M.dim X ≤ p + 1
+  · exact hBridge X hX p α (Or.inr h2) hα
+  exact hOpen X hX p α (by omega) (by omega) hα
+
+/-- **Condicional Hodge.** -/
+theorem hodge_conditionalQ {M : HodgeModel.{u, v}}
     (hBridge : KnownCases M) (hOpen : MiddleCodimensionQ M) : HodgeConjectureQ M := by
   apply (hodgeClassical_iff M).mpr
   have hOpenC := (middleClassical_iff M).mp hOpen

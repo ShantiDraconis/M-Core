@@ -22,12 +22,12 @@ Este arquivo fixa `S` com os enunciados de `ATK.FinalRoot.Produtores M` e prova:
 **Verificação semântica.** `SClay M` vale para qualquer `M`, e o kernel já certificou que nos modelos
 de brinquedo os enunciados paramétricos de NS e P vs NP ficam triviais (`ns_depende_do_modelo`,
 `pnp_depende_do_modelo`). Por isso a especificação fiel é `SReal H Y`: uma obrigação, as lacunas reais
-`ATK.ClosedMathReal.LacunasQ H Y` (NS em `modeloNS`, P vs NP em `modeloPNP` com SAT, BSD em
+`ATK.ClosedMathReal.Lacunas H Y` (NS em `modeloNS`, P vs NP em `modeloPNP` com SAT, BSD em
 `modeloCompleto`; Hodge e YM sobre os modelos `H`, `Y`). Provas:
 
 * `lacunas_de_final_root_real`, `alvo_de_final_root_real`: todo testemunho dá as lacunas reais e,
   por `closedMath_real`, o alvo real;
-* `final_root_real_nonempty_iff`: habitado exatamente quando os metadados e `LacunasQ H Y` valem.
+* `final_root_real_nonempty_iff`: habitado exatamente quando os metadados e `Lacunas H Y` valem.
 
 `VerificationSpec`, `UniversalIndex`, `VERIFIED_INDEX` e `FINAL_ROOT` repetem os campos da V2,
 porque o `atk-kernel` não importa `lean/MCore`. Nada aqui prova um produtor: o arquivo diz que
@@ -73,12 +73,12 @@ inductive Ponto where
 def enunciado (M : Models) : Ponto → Prop
   | .rh => IsEmpty ATK.ForaDaLinha.ZeroFora
   | .beal => ATK.BealCompleto.ExclusaoResidualFinal
-  | .ns => ATK.Conditional.NavierStokes.EnstrophyAPrioriBoundQ M.ns
+  | .ns => ATK.Conditional.NavierStokes.EnstrophyAPrioriBound M.ns
   | .pnp => ATK.Conditional.PvsNP.SATNotInP M.cx M.sat
-  | .hodge => ATK.Conditional.Hodge.MiddleCodimensionQ M.hodge
-  | .bsdRank => ATK.Conditional.BSD.RankOpenQ M.bsd
+  | .hodge => ATK.Conditional.Hodge.MiddleCodimension M.hodge
+  | .bsdRank => ATK.Conditional.BSD.RankOpen M.bsd
   | .bsdRefined => ATK.Conditional.BSD.RefinedOpen M.bsd
-  | .ym => ATK.Conditional.YangMills.ConstructiveYM4DQ M.ym
+  | .ym => ATK.Conditional.YangMills.ConstructiveYM4D M.ym
 
 /-- A especificação Clay: obrigações = os oito pontos, enunciados = `enunciado M`; os quatro
 metadados da V2 ficam como parâmetros explícitos. -/
@@ -136,13 +136,13 @@ theorem final_root_nonempty_iff (M : Models) (c f pr e : Prop) :
 
 /-! ## Especificação fiel: as lacunas reais -/
 
-/-- **Especificação real**: uma obrigação, `ATK.ClosedMathReal.LacunasQ H Y` (oito produtores e seis
+/-- **Especificação real**: uma obrigação, `ATK.ClosedMathReal.Lacunas H Y` (oito produtores e seis
 pontes publicadas sobre os modelos genuínos de NS, P vs NP e BSD; Hodge e YM sobre `H`, `Y`). -/
 abbrev SReal (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0})
     (complete faithful provenance empirical : Prop) : VerificationSpec where
   Obligation := Unit
-  statement := fun _ => ATK.ClosedMathReal.LacunasQ H Y
+  statement := fun _ => ATK.ClosedMathReal.Lacunas H Y
   complete := complete
   faithful := faithful
   provenance := provenance
@@ -151,7 +151,7 @@ abbrev SReal (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
 /-- Todo testemunho do `FINAL_ROOT` real entrega as lacunas reais. -/
 theorem lacunas_de_final_root_real {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} {c f pr e : Prop}
-    (r : FINAL_ROOT (SReal H Y c f pr e)) : ATK.ClosedMathReal.LacunasQ H Y :=
+    (r : FINAL_ROOT (SReal H Y c f pr e)) : ATK.ClosedMathReal.Lacunas H Y :=
   r.2.2.2.2.2.2.2 ()
 
 /-- ... e, por `closedMath_real`, o alvo sobre os enunciados reais. -/
@@ -165,7 +165,7 @@ e as lacunas reais valem. -/
 theorem final_root_real_nonempty_iff (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) (c f pr e : Prop) :
     Nonempty (FINAL_ROOT (SReal H Y c f pr e)) ↔
-      c ∧ f ∧ pr ∧ e ∧ ATK.ClosedMathReal.LacunasQ H Y := by
+      c ∧ f ∧ pr ∧ e ∧ ATK.ClosedMathReal.Lacunas H Y := by
   constructor
   · rintro ⟨r⟩
     exact ⟨r.2.1, r.2.2.1, r.2.2.2.1, r.2.2.2.2.1, r.2.2.2.2.2.2.2 ()⟩
@@ -237,7 +237,7 @@ theorem alvo_classico_de_final_root
     {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}} {c f pr e : Prop}
     (r : FINAL_ROOT (SReal H Y c f pr e)) :
       (RiemannHypothesis ∧ ATK.Conditional.Beal.BealConjecture ∧ ATK.ClosedMathReal.NSReal ∧
-        ATK.LigacaoPNP.PneNP ∧ ATK.BSDRefinada.ClayBSDCompleto) ∧
+        ATK.LigacaoPNP.PneNPClassical ∧ ATK.BSDRefinada.ClayBSDCompleto) ∧
       ATK.Conditional.Hodge.HodgeConjecture H ∧
       ATK.Conditional.YangMills.ClayYM Y :=
   (ATK.ClosedMathReal.alvo_iff_formulacoes_classicas H Y).mp (alvo_de_final_root_real r)
@@ -257,7 +257,7 @@ theorem final_root_from_evidence
     (h : ∀ i, i ≠ .nsB3 → i ≠ .mordellWeil → (v i).ready) :
     Nonempty (FINAL_ROOT (SReal H Y c f pr e)) :=
   (final_root_real_nonempty_iff H Y c f pr e).mpr
-    ⟨hc,hf,hp,he,ATK.ClosedMathReal.lacunas_from_evidence v h⟩
+    ⟨hc,hf,hp,he,(ATK.ClosedMathReal.lacunas_from_evidence v h).toLacunas⟩
 
 end ATK.FinalRootSpec
 #print axioms ATK.FinalRootSpec.final_root_from_evidence

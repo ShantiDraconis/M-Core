@@ -35,28 +35,28 @@ theorem arquiva {C : Prop} (r s : Rota C) (h : ¬ r.premissa) :
 noncomputable def rh_DN : Rota RiemannHypothesis :=
   ⟨Tendsto ATK.Conditional.Riemann.DN atTop (𝓝 0), ATK.NecessidadeRH.rh_iff_DN.mpr⟩
 
-def beal_residual : Rota ATK.Conditional.Beal.BealConjectureQ :=
+def beal_residual : Rota ATK.Conditional.Beal.BealConjecture :=
   ⟨ATK.BealFermatDescent.ExclusaoResidualDescida,
     ATK.ObrigacoesMinimas.beal_obrigacao_iff.mp⟩
 
 def ns_enstrofia :
     Rota (ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS) :=
-  ⟨ATK.Conditional.NavierStokes.EnstrophyAPrioriBoundQ ATK.LigacaoNS.modeloNS,
+  ⟨ATK.Conditional.NavierStokes.EnstrophyAPrioriBound ATK.LigacaoNS.modeloNS,
     fun h => ATK.Conditional.NavierStokes.ns_conditional ATK.NSCriterio.criterio h⟩
 
-def pnp_circuitos : Rota ATK.LigacaoPNP.PneNPQ :=
+def pnp_circuitos : Rota ATK.LigacaoPNP.PneNP :=
   ⟨ATK.AtaquePvsNP.NPnaoEmPpoly, ATK.PemPpoly.p_ne_np_de_naoPpoly⟩
 
 def hodge_meio (C : ATK.HodgeOficial.ConstrucoesHodge) : Rota (ATK.HodgeOficial.HodgeOficial C) :=
   ⟨ATK.Conditional.Hodge.KnownCases (ATK.HodgeOficial.modelo C) ∧
-      ATK.Conditional.Hodge.MiddleCodimensionQ (ATK.HodgeOficial.modelo C),
+      ATK.Conditional.Hodge.MiddleCodimension (ATK.HodgeOficial.modelo C),
     fun h => (ATK.HodgeOficial.hodgeOficial_iff_modelo C).mpr
       (ATK.Conditional.Hodge.hodge_conditional h.1 h.2)⟩
 
 noncomputable def bsd_posto_alto :
     Rota (ATK.Conditional.BSD.BSDFull ATK.BSDRefinada.modeloCompleto) :=
   ⟨ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto ∧
-      ATK.Conditional.BSD.RankOpenQ ATK.BSDRefinada.modeloCompleto ∧
+      ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto ∧
       ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto,
     fun h => ATK.Conditional.BSD.bsd_conditional h.1 h.2.1 h.2.2⟩
 

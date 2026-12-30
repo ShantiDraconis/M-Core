@@ -32,7 +32,7 @@ open ATK.Conditional.Beal
 def ObstrucaoBeal (a b c x y z : ℕ) : Prop :=
   0 < a ∧ 0 < b ∧ 0 < c ∧ 2 < x ∧ 2 < y ∧ 2 < z ∧ a ^ x + b ^ y = c ^ z ∧ Nat.gcd a (Nat.gcd b c) = 1
 
-theorem beal_iff_sem_obstrucao : BealConjectureQ ↔ ∀ a b c x y z, ¬ ObstrucaoBeal a b c x y z := by
+theorem beal_iff_sem_obstrucao : BealConjecture ↔ ∀ a b c x y z, ¬ ObstrucaoBeal a b c x y z := by
   rw [beal_iff_gcdLowerBound]
   constructor
   · rintro h a b c x y z ⟨ha, hb, hc, hx, hy, hz, he, hg⟩
@@ -44,7 +44,7 @@ theorem beal_iff_sem_obstrucao : BealConjectureQ ↔ ∀ a b c x y z, ¬ Obstruc
     exact h a b c x y z ⟨ha, hb, hc, hx, hy, hz, he, by omega⟩
 
 /-- Um habitante da obstrução refuta Beal. -/
-theorem refuta_beal {a b c x y z : ℕ} (h : ObstrucaoBeal a b c x y z) : ¬ BealConjectureQ :=
+theorem refuta_beal {a b c x y z : ℕ} (h : ObstrucaoBeal a b c x y z) : ¬ BealConjecture :=
   fun hB => beal_iff_sem_obstrucao.mp hB a b c x y z h
 
 end Beal
@@ -56,7 +56,15 @@ open ATK.Conditional.Hodge
 def ObstrucaoHodge (M : HodgeModel.{u, v}) : Prop :=
   ∃ X, M.SmoothProjective X ∧ ∃ (p : ℕ) (α : M.Class X p), M.IsHodge α ∧ ¬ M.IsAlgebraic α
 
-theorem hodge_iff_sem_obstrucao (M : HodgeModel.{u, v}) : HodgeConjectureQ M ↔ ¬ ObstrucaoHodge M := by
+theorem hodge_iff_sem_obstrucao (M : HodgeModel.{u, v}) : HodgeConjecture M ↔ ¬ ObstrucaoHodge M := by
+  constructor
+  · rintro h ⟨X, hX, p, α, hH, hA⟩
+    exact hA (h X hX p α hH)
+  · intro h X hX p α hH
+    by_contra hA
+    exact h ⟨X, hX, p, α, hH, hA⟩
+
+theorem hodge_iff_sem_obstrucaoQ (M : HodgeModel.{u, v}) : HodgeConjectureQ M ↔ ¬ ObstrucaoHodge M := by
   rw [hodgeClassical_iff M]
   constructor
   · rintro h ⟨X, hX, p, α, hH, hA⟩
@@ -72,14 +80,18 @@ def ObstrucaoHodgeMeio (M : HodgeModel.{u, v}) : Prop :=
 
 /-- **Com B5, a obstrução de Hodge encolhe para a do meio.** -/
 theorem hodge_iff_sem_obstrucao_meio {M : HodgeModel.{u, v}} (hB5 : KnownCases M) :
-    HodgeConjectureQ M ↔ ¬ ObstrucaoHodgeMeio M := by
-  rw [ATK.ResiduosExatos.hodge_residuo hB5, middleClassical_iff M]
+    HodgeConjecture M ↔ ¬ ObstrucaoHodgeMeio M := by
+  rw [ATK.ResiduosExatos.hodge_residuo hB5]
   constructor
   · rintro h ⟨X, hX, p, α, h2, hd, hH, hA⟩
     exact hA (h X hX p α h2 hd hH)
   · intro h X hX p α h2 hd hH
     by_contra hA
     exact h ⟨X, hX, p, α, h2, hd, hH, hA⟩
+
+/-- **Com B5, a obstrução de Hodge encolhe para a do meio.** -/
+theorem hodge_iff_sem_obstrucao_meioQ {M : HodgeModel.{u, v}} (hB5 : KnownCases M) :
+    HodgeConjectureQ M ↔ ¬ ObstrucaoHodgeMeio M := (hodgeClassical_iff M).trans (hodge_iff_sem_obstrucao_meio hB5)
 
 end Hodge
 
@@ -101,19 +113,21 @@ theorem rankDistance_pos_iff (a b : ℕ) : 0 < rankDistance a b ↔ a ≠ b := b
   unfold rankDistance
   omega
 
-/-- Same original obstruction definition, now driven by a genuine natural residual. -/
+/-- Obstrução de BSD: curva com posto analítico ≠ posto, ou sem a fórmula refinada. -/
 def ObstrucaoBSD (M : BSDModel.{u}) : Prop :=
+  ∃ E, M.analyticRank E ≠ M.rank E ∨ ¬ M.RefinedFormula E
+
+/-- Same original obstruction definition, now driven by a genuine natural residual. -/
+def ObstrucaoBSDQ (M : BSDModel.{u}) : Prop :=
   ∃ E, 0 < rankDistance (M.analyticRank E) (M.rank E) ∨ ¬ M.RefinedFormula E
 
 theorem obstrucaoBSD_iff_classical (M : BSDModel.{u}) :
-    ObstrucaoBSD M ↔ ∃ E, M.analyticRank E ≠ M.rank E ∨ ¬ M.RefinedFormula E := by
-  unfold ObstrucaoBSD
+    ObstrucaoBSDQ M ↔ ∃ E, M.analyticRank E ≠ M.rank E ∨ ¬ M.RefinedFormula E := by
+  unfold ObstrucaoBSDQ
   simp only [rankDistance_pos_iff]
 
 theorem bsd_iff_sem_obstrucao (M : BSDModel.{u}) : BSDFull M ↔ ¬ ObstrucaoBSD M := by
-  rw [obstrucaoBSD_iff_classical]
-  unfold BSDFull
-  rw [bsdRank_iff_eq]
+  unfold BSDFull BSDRank
   constructor
   · rintro ⟨hR, hF⟩ ⟨E, hE | hE⟩
     · exact hE (hR E)
@@ -125,21 +139,45 @@ theorem bsd_iff_sem_obstrucao (M : BSDModel.{u}) : BSDFull M ↔ ¬ ObstrucaoBSD
     · by_contra hE
       exact h ⟨E, Or.inr hE⟩
 
+theorem bsd_iff_sem_obstrucaoQ (M : BSDModel.{u}) : BSDFull M ↔ ¬ ObstrucaoBSDQ M := by
+  rw [obstrucaoBSD_iff_classical]
+  exact bsd_iff_sem_obstrucao M
+
 /-- Obstrução residual de BSD: posto analítico ≥ 2 com posto diferente, ou fórmula refinada falhando. -/
 def ObstrucaoBSDResiduo (M : BSDModel.{u}) : Prop :=
+  ∃ E, (2 ≤ M.analyticRank E ∧ M.rank E ≠ M.analyticRank E) ∨ ¬ M.RefinedFormula E
+
+/-- Obstrução residual de BSD: posto analítico ≥ 2 com posto diferente, ou fórmula refinada falhando. -/
+def ObstrucaoBSDResiduoQ (M : BSDModel.{u}) : Prop :=
   ∃ E, (2 ≤ M.analyticRank E ∧ 0 < rankDistance (M.rank E) (M.analyticRank E)) ∨ ¬ M.RefinedFormula E
 
 theorem obstrucaoBSDResiduo_iff_classical (M : BSDModel.{u}) :
-    ObstrucaoBSDResiduo M ↔ ∃ E, (2 ≤ M.analyticRank E ∧ M.rank E ≠ M.analyticRank E) ∨ ¬ M.RefinedFormula E := by
-  unfold ObstrucaoBSDResiduo
+    ObstrucaoBSDResiduoQ M ↔ ∃ E, (2 ≤ M.analyticRank E ∧ M.rank E ≠ M.analyticRank E) ∨ ¬ M.RefinedFormula E := by
+  unfold ObstrucaoBSDResiduoQ
   simp only [rankDistance_pos_iff]
 
 /-- **Com B6 (GZK), a obstrução de BSD encolhe para posto ≥ 2 e fórmula refinada.** -/
 theorem bsd_iff_sem_obstrucao_residuo {M : BSDModel.{u}} (hB6 : GrossZagierKolyvagin M) :
     BSDFull M ↔ ¬ ObstrucaoBSDResiduo M := by
+  rw [ATK.ResiduosExatos.bsd_residuo hB6]
+  unfold RankOpen RefinedOpen
+  constructor
+  · rintro ⟨hR, hF⟩ ⟨E, ⟨h2, hne⟩ | hE⟩
+    · exact hne (hR E h2)
+    · exact hE (hF E)
+  · intro h
+    refine ⟨fun E h2 => ?_, fun E => ?_⟩
+    · by_contra hne
+      exact h ⟨E, Or.inl ⟨h2, hne⟩⟩
+    · by_contra hE
+      exact h ⟨E, Or.inr hE⟩
+
+/-- **Com B6 (GZK), a obstrução de BSD encolhe para posto ≥ 2 e fórmula refinada.** -/
+theorem bsd_iff_sem_obstrucao_residuoQ {M : BSDModel.{u}} (hB6 : GrossZagierKolyvagin M) :
+    BSDFull M ↔ ¬ ObstrucaoBSDResiduoQ M := by
   rw [obstrucaoBSDResiduo_iff_classical, ATK.ResiduosExatos.bsd_residuo hB6]
   unfold RefinedOpen
-  rw [rankOpen_iff_eq]
+  unfold RankOpen
   constructor
   · rintro ⟨hR, hF⟩ ⟨E, ⟨h2, hne⟩ | hE⟩
     · exact hne (hR E h2)
@@ -184,7 +222,7 @@ theorem pnpResidualCard_zero_iff (M : ComplexityModel.{u}) :
   exact pnpQualifiedEquality_iff M
 
 theorem pnpResidualCard_positive_iff (M : ComplexityModel.{u}) :
-    0 < pnpResidualCard M ↔ PneNPQ M := by
+    0 < pnpResidualCard M ↔ PneNP M := by
   rw [← not_le,pnpResidualCard_zero_iff]
   rfl
 
@@ -192,7 +230,7 @@ theorem pnpResidualCard_positive_iff (M : ComplexityModel.{u}) :
 
 /-- Obstrução à separação: SAT em P. Com Cook–Levin, P ≠ NP ⟺ não há essa obstrução. -/
 theorem pnp_iff_sem_obstrucao {M : ComplexityModel.{u}} {SAT : M.Lang} (hB4 : CookLevin M SAT) :
-    PneNPQ M ↔ ¬ (SAT ∈ M.P) :=
+    PneNP M ↔ ¬ (SAT ∈ M.P) :=
   pneNP_iff_sat_not_in_P hB4
 
 end PvsNP
@@ -239,7 +277,7 @@ def BealWitness := { t : ℕ × ℕ × ℕ × ℕ × ℕ × ℕ //
 
 theorem beal_count_zero :
     ATK.Conditional.Beal.BealConjectureQ ↔ witnessCount BealWitness = 0 := by
-  rw [witnessCount_zero, beal_iff_sem_obstrucao]
+  rw [ATK.Conditional.Beal.beal_iff_classical, witnessCount_zero, beal_iff_sem_obstrucao]
   constructor
   · intro h
     exact ⟨fun t => h _ _ _ _ _ _ t.property⟩
@@ -251,7 +289,7 @@ def BSDWitness (M : ATK.Conditional.BSD.BSDModel.{u}) :=
 
 theorem bsd_count_zero (M : ATK.Conditional.BSD.BSDModel.{u}) :
     ATK.Conditional.BSD.BSDFull M ↔ witnessCount (BSDWitness M) = 0 := by
-  rw [witnessCount_zero, bsd_iff_sem_obstrucao]
+  rw [witnessCount_zero, bsd_iff_sem_obstrucaoQ]
   constructor
   · intro h
     exact ⟨fun E => h ⟨E.val,E.property⟩⟩
@@ -309,7 +347,7 @@ theorem rankResidual_closed (M : BSDModel.{u}) (E : M.Curve) :
 
 theorem obstrucaoBSD_classical (M : BSDModel.{u}) :
     ObstrucaoBSD M ↔ ∃ E, M.analyticRank E ≠ M.rank E ∨ ¬ M.RefinedFormula E :=
-  obstrucaoBSD_iff_classical M
+  Iff.rfl
 end ATK.Obstrucoes
 
 namespace ATK.Obstrucoes

@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 /-!
 # ATK — As definições de `I` do acervo, comparadas com o `I` do ATK
 
-Referência: `RI = ExactValue ℝ` com `I = ExactValue.indeterminate` absorvente (`ATK.Indeterminacy`, o modelo **ABS**).
+Referência: `RI = Option ℝ` com `I = none` absorvente (`ATK.Indeterminacy`, o modelo **ABS**).
 Os portadores são os do catálogo `conditional/catalog/ilaws/A_algebra_of_I.md` §1, tirados de
 `ShantiDraconis/The-Algebra-of-Ideterminate-I` (blobs conferidos: `f0fd5a84`, `f0e174df`,
 `2f1c53a0`, `be4be255`, `242da20d`, `258c41ea`, `40a5384e`, `c641179f`, `503a118a`).
@@ -40,21 +40,21 @@ noncomputable section
 
 namespace ATK.IPortadores
 
-open ATK.Indeterminacy (RI ExactValue addI mulI divI)
+open ATK.Indeterminacy (RI addI mulI divI)
 
 /-! ## Contas em `RI` -/
 
-theorem addI_some (a b : ℝ) : addI (ExactValue.determined a) (ExactValue.determined b) = ExactValue.determined (a + b) := rfl
-theorem mulI_some (a b : ℝ) : mulI (ExactValue.determined a) (ExactValue.determined b) = ExactValue.determined (a * b) := rfl
-theorem addI_none_right (x : RI) : addI x ExactValue.indeterminate = ExactValue.indeterminate := by cases x <;> rfl
-theorem mulI_none_right (x : RI) : mulI x ExactValue.indeterminate = ExactValue.indeterminate := by cases x <;> rfl
-theorem addI_none_left (x : RI) : addI ExactValue.indeterminate x = ExactValue.indeterminate := by cases x <;> rfl
-theorem mulI_none_left (x : RI) : mulI ExactValue.indeterminate x = ExactValue.indeterminate := by cases x <;> rfl
+theorem addI_some (a b : ℝ) : addI (some a) (some b) = some (a + b) := rfl
+theorem mulI_some (a b : ℝ) : mulI (some a) (some b) = some (a * b) := rfl
+theorem addI_none_right (x : RI) : addI x none = none := by cases x <;> rfl
+theorem mulI_none_right (x : RI) : mulI x none = none := by cases x <;> rfl
+theorem addI_none_left (x : RI) : addI none x = none := by cases x <;> rfl
+theorem mulI_none_left (x : RI) : mulI none x = none := by cases x <;> rfl
 
 /-- Subtração em `RI` (modelo ABS): `I` absorvente. -/
 def subI : RI → RI → RI
-  | ExactValue.determined a, ExactValue.determined b => ExactValue.determined (a - b)
-  | _, _ => ExactValue.indeterminate
+  | some a, some b => some (a - b)
+  | _, _ => none
 
 /-! ## IMath: a divisão não passa ao quociente fora dos finitos -/
 
@@ -64,10 +64,10 @@ theorem imath_divisao_nao_preservada :
     ATK.IMathPonte.proj (IMath.Phi3.idiv (.finite (1 : ℝ)) .infinity) ≠
       divI (ATK.IMathPonte.proj (.finite 1)) (ATK.IMathPonte.proj .infinity) := by
   rw [IMath.Phi3.finite_idiv_infinity]
-  have h : divI (ExactValue.determined (1 : ℝ)) ExactValue.indeterminate = ExactValue.indeterminate := rfl
-  show ExactValue.determined (0 : ℝ) ≠ divI (ExactValue.determined 1) ExactValue.indeterminate
+  have h : divI (some (1 : ℝ)) none = none := rfl
+  show some (0 : ℝ) ≠ divI (some 1) none
   rw [h]
-  exact fun h => by cases h
+  exact Option.some_ne_none _
 
 /-! ## ABS (`lean/consistency_proofs.lean`): o próprio `RI`, sobre ℚ -/
 
@@ -96,8 +96,8 @@ def model_div : ModelElement → ModelElement → ModelElement
 
 /-- Mergulho em `RI`. -/
 def emb : ModelElement → RI
-  | standard q => ExactValue.determined (q : ℝ)
-  | indeterminate => ExactValue.indeterminate
+  | standard q => some (q : ℝ)
+  | indeterminate => none
 
 theorem emb_injective : Function.Injective emb := by
   rintro (a | _) (b | _) h <;> simp_all [emb]
@@ -165,15 +165,15 @@ theorem zero_mul_I (K : Nexus) : K.mul K.zero K.I = K.I := by
 
 /-- Inverso em `RI`. -/
 def invI : RI → RI
-  | ExactValue.determined a => if a = 0 then ExactValue.indeterminate else ExactValue.determined a⁻¹
-  | ExactValue.indeterminate => ExactValue.indeterminate
+  | some a => if a = 0 then none else some a⁻¹
+  | none => none
 
 /-- **`RI` é um NexusField.** -/
 def modeloRI : Nexus where
   carrier := RI
-  zero := ExactValue.determined 0
-  one := ExactValue.determined 1
-  I := ExactValue.indeterminate
+  zero := some 0
+  one := some 1
+  I := none
   add := addI
   mul := mulI
   inv := invI
@@ -185,42 +185,42 @@ def modeloRI : Nexus where
   I_add_idempotent := rfl
   I_mul_idempotent := rfl
   add_comm := by
-    rintro (a | _) (b | _)
+    rintro (_ | a) (_ | b)
+    · rfl
+    · rfl
+    · rfl
     · simp only [addI_some, _root_.add_comm a b]
-    · rfl
-    · rfl
-    · rfl
   add_assoc := by
-    rintro (a | _) (b | _) (c | _)
+    rintro (_ | a) (_ | b) (_ | c)
     all_goals first | rfl | simp only [addI_some, _root_.add_assoc]
   zero_add := by
-    rintro (a | _) h
-    · simp only [addI_some, _root_.zero_add]
+    rintro (_ | a) h
     · exact absurd rfl h
+    · simp only [addI_some, _root_.zero_add]
   mul_comm := by
-    rintro (a | _) (b | _)
+    rintro (_ | a) (_ | b)
+    · rfl
+    · rfl
+    · rfl
     · simp only [mulI_some, _root_.mul_comm a b]
-    · rfl
-    · rfl
-    · rfl
   mul_assoc := by
-    rintro (a | _) (b | _) (c | _)
+    rintro (_ | a) (_ | b) (_ | c)
     all_goals first | rfl | simp only [mulI_some, _root_.mul_assoc]
   one_mul := by
-    rintro (a | _) h
-    · simp only [mulI_some, _root_.one_mul]
+    rintro (_ | a) h
     · exact absurd rfl h
+    · simp only [mulI_some, _root_.one_mul]
   left_distrib := by
-    rintro (a | _) (b | _) (c | _) ⟨ha, hb, hc⟩
+    rintro (_ | a) (_ | b) (_ | c) ⟨ha, hb, hc⟩
     all_goals first
       | exact absurd rfl ha
       | exact absurd rfl hb
       | exact absurd rfl hc
       | simp only [mulI_some, addI_some, mul_add]
   zero_mul := by
-    rintro (a | _) h
-    · simp only [mulI_some, MulZeroClass.zero_mul]
+    rintro (_ | a) h
     · exact absurd rfl h
+    · simp only [mulI_some, MulZeroClass.zero_mul]
 
 end Nexus
 
@@ -251,8 +251,8 @@ def sub : Card → Card → Card
   | _, indeterminate => indeterminate
 
 def emb : Card → RI
-  | cardinal n => ExactValue.determined (n : ℝ)
-  | indeterminate => ExactValue.indeterminate
+  | cardinal n => some (n : ℝ)
+  | indeterminate => none
 
 theorem emb_injective : Function.Injective emb := by
   rintro (a | _) (b | _) h <;> simp_all [emb]
@@ -271,7 +271,7 @@ theorem emb_mul (x y : Card) : emb (mul x y) = mulI (emb x) (emb y) := by
 
 /-- **Incompatível para `⊖`**: `n ⊖ n = I` em CARD, `n − n = 0` em `RI`. -/
 theorem sub_incompativel :
-    ¬ ∃ f : Card → RI, (∀ n, f (cardinal n) = ExactValue.determined (n : ℝ)) ∧
+    ¬ ∃ f : Card → RI, (∀ n, f (cardinal n) = some (n : ℝ)) ∧
       ∀ x y, f (sub x y) = subI (f x) (f y) := by
   rintro ⟨f, hf, hs⟩
   have e0 : sub (cardinal 0) (cardinal 0) = indeterminate := rfl
@@ -280,7 +280,7 @@ theorem sub_incompativel :
   have e1 : sub indeterminate (cardinal 1) = indeterminate := rfl
   have h2 := hs indeterminate (cardinal 1)
   rw [e1, h1, hf] at h2
-  simp only [subI, Nat.cast_zero, Nat.cast_one, sub_self, ExactValue.determined.injEq] at h2
+  simp only [subI, Nat.cast_zero, Nat.cast_one, sub_self, Option.some.injEq] at h2
   norm_num at h2
 
 end CARD
@@ -317,20 +317,20 @@ theorem zero_mul_I : mul (real 0) I = real 0 := by simp [mul]
 
 /-- **Incompatível**: nenhuma `f` que fixe os reais preserva `⊕` e `⊗`. -/
 theorem incompativel :
-    ¬ ∃ f : Kij → RI, (∀ a, f (real a) = ExactValue.determined a) ∧
+    ¬ ∃ f : Kij → RI, (∀ a, f (real a) = some a) ∧
       (∀ x y, f (add x y) = addI (f x) (f y)) ∧ (∀ x y, f (mul x y) = mulI (f x) (f y)) := by
   rintro ⟨f, hr, ha, hm⟩
-  have hI : f I = ExactValue.indeterminate := by
+  have hI : f I = none := by
     have h := ha I (real 1)
     have e : add I (real 1) = I := rfl
     rw [e, hr] at h
-    rcases hfi : f I with c | _
-    · rw [hfi, addI_some, ExactValue.determined.injEq] at h
-      linarith
+    rcases hfi : f I with _ | c
     · rfl
+    · rw [hfi, addI_some, Option.some.injEq] at h
+      linarith
   have h := hm (real 0) I
   rw [zero_mul_I, hr, hI, mulI_none_right] at h
-  cases h
+  exact Option.some_ne_none _ h
 
 end KIJ
 
@@ -387,19 +387,19 @@ theorem zero_mul_I : mul (real 0) I = real 0 := by simp [mul, I]
 
 /-- **Incompatível**: nenhuma `f` que fixe os reais preserva `⊕` e `⊗`. -/
 theorem incompativel :
-    ¬ ∃ f : Elem → RI, (∀ a, f (real a) = ExactValue.determined a) ∧
+    ¬ ∃ f : Elem → RI, (∀ a, f (real a) = some a) ∧
       (∀ x y, f (add x y) = addI (f x) (f y)) ∧ (∀ x y, f (mul x y) = mulI (f x) (f y)) := by
   rintro ⟨f, hr, ha, hm⟩
-  have hI : f I = ExactValue.indeterminate := by
+  have hI : f I = none := by
     have h := ha I (real 1)
     rw [add_I_left, hr] at h
-    rcases hfi : f I with c | _
-    · rw [hfi, addI_some, ExactValue.determined.injEq] at h
-      linarith
+    rcases hfi : f I with _ | c
     · rfl
+    · rw [hfi, addI_some, Option.some.injEq] at h
+      linarith
   have h := hm (real 0) I
   rw [zero_mul_I, hr, hI, mulI_none_right] at h
-  cases h
+  exact Option.some_ne_none _ h
 
 /-- **O axioma A3 (distributividade modificada) é falso no próprio modelo**, para todo `λ` e nas
 duas leituras de `x ⊕ y ⊕ z`: com `a = I`, `b = 1`, `c = −1` o lado esquerdo é `0` e o direito `I`. -/
@@ -450,15 +450,15 @@ theorem nao_associativa :
 
 /-- **Incompatível**: nenhuma `f` que fixe o corpo preserva `·`. -/
 theorem incompativel :
-    ¬ ∃ f : KI → RI, (∀ a, f (fromField a) = ExactValue.determined a) ∧ ∀ x y, f (mul x y) = mulI (f x) (f y) := by
+    ¬ ∃ f : KI → RI, (∀ a, f (fromField a) = some a) ∧ ∀ x y, f (mul x y) = mulI (f x) (f y) := by
   rintro ⟨f, hr, hm⟩
   have h := hm (fromField 0) indeterminate
   rw [zero_mul_I, hr, hr] at h
-  rcases hfi : f indeterminate with c | _
-  · rw [hfi, mulI_some, ExactValue.determined.injEq, zero_mul] at h
-    exact one_ne_zero h
+  rcases hfi : f indeterminate with _ | c
   · rw [hfi, mulI_none_right] at h
-    cases h
+    exact Option.some_ne_none _ h
+  · rw [hfi, mulI_some, Option.some.injEq, zero_mul] at h
+    exact one_ne_zero h
 
 end AEI
 
@@ -505,14 +505,14 @@ theorem j_property_falso : recipIndeterminate ≠ ediv (real 1) indeterminate :=
 
 /-- **Incompatível**: nenhuma `f` que fixe os reais preserva `⊕`. -/
 theorem incompativel :
-    ¬ ∃ f : Z → RI, (∀ a, f (real a) = ExactValue.determined a) ∧ ∀ x y, f (eadd x y) = addI (f x) (f y) := by
+    ¬ ∃ f : Z → RI, (∀ a, f (real a) = some a) ∧ ∀ x y, f (eadd x y) = addI (f x) (f y) := by
   rintro ⟨f, hr, ha⟩
   have e1 : eadd (real 1) (real (-1)) = indeterminate := by norm_num [eadd]
   have h1 := ha (real 1) (real (-1))
   rw [e1, hr, hr, addI_some] at h1
   have e2 : eadd indeterminate (real 1) = indeterminate := rfl
   have h2 := ha indeterminate (real 1)
-  rw [e2, h1, hr, addI_some, ExactValue.determined.injEq] at h2
+  rw [e2, h1, hr, addI_some, Option.some.injEq] at h2
   norm_num at h2
 
 end ZDIV
@@ -563,14 +563,14 @@ theorem iso_bijective : Function.Bijective iso := by
 
 /-- **Incompatível com `RI`**: em FLEX, `(−1)·I + I = 0`; em `RI`, `I` não tem oposto. -/
 theorem incompativel :
-    ¬ ∃ f : KI → RI, (∀ a, f (ofReal a) = ExactValue.determined a) ∧ f I = ExactValue.indeterminate ∧
+    ¬ ∃ f : KI → RI, (∀ a, f (ofReal a) = some a) ∧ f I = none ∧
       (∀ x y, f (add x y) = addI (f x) (f y)) ∧ (∀ x y, f (mul x y) = mulI (f x) (f y)) := by
   rintro ⟨f, hr, hI, ha, hm⟩
   have e : add (mul (ofReal (-1)) I) I = ofReal 0 := by
     norm_num [add, mul, ofReal, I, Omega]
   have h := ha (mul (ofReal (-1)) I) I
   rw [e, hr, hm, hr, hI, mulI_none_right, addI_none_right] at h
-  cases h
+  exact Option.some_ne_none _ h
 
 end FLEX
 

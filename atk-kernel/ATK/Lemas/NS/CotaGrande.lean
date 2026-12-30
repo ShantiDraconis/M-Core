@@ -5,7 +5,7 @@ import ATK.LigacaoNS
 # NS-L6 · Cota a priori para dado grande (núcleo)
 
 1. **Proposição.** para todo dado admissível e todo T > 0 com solução suave em [0,T), a enstrofia é limitada em [0,T).
-2. **Enunciado Lean (molde).** `ATK.Lemas.NS.CotaAPriori : Prop := EnstrophyAPrioriBoundQ modeloNS` (abaixo).
+2. **Enunciado Lean (molde).** `ATK.Lemas.NS.CotaAPriori : Prop := EnstrophyAPrioriBound modeloNS` (abaixo).
 3. **Parâmetros.** u₀ = (ν, campo) admissível (ν > 0, Schwartz, divergência nula); T > 0; B existencial.
 4. **Margem.** nenhuma conhecida para dado grande.
 5. **Alcance.** modelo genuíno `modeloNS`. Domínio não vazio: `LigacaoNS.zero_admissivel`, `LigacaoNS.zero_global`. Valor-lixo: `enstrophy` é um `sSup`, que vale 0 para conjunto vazio ou ilimitado; o caso singleton (unicidade) só está provado dentro de `NSCriterio.criterio` (`have hens`), não exportado — pendência de domínio.
@@ -23,6 +23,6 @@ namespace ATK.Lemas.NS
 
 /-- **Molde NS-L6** (núcleo aberto): a cota a priori da enstrofia no modelo genuíno. -/
 def CotaAPriori : Prop :=
-  ATK.Conditional.NavierStokes.EnstrophyAPrioriBoundQ ATK.LigacaoNS.modeloNS
+  ATK.Conditional.NavierStokes.EnstrophyAPrioriBound ATK.LigacaoNS.modeloNS
 
 end ATK.Lemas.NS

@@ -10,22 +10,22 @@ theorem rh_from_producer {M : Models} (o : Produtores M) :
   forward o.rh ATK.ForaDaLinha.riemann_iff_vazio.mpr
 
 theorem beal_from_producer {M : Models} (b : PontesRestantes M)
-    (o : Produtores M) : ATK.Conditional.Beal.BealConjectureQ :=
+    (o : Produtores M) : ATK.Conditional.Beal.BealConjecture :=
   ATK.BealCompleto.beal_de_pontes_e_residual b.fermat b.darmonMerel o.beal
 
 -- Discharge B3 and B4 with existing concrete proof declarations.
 theorem ns_concrete
-    (o : ATK.Conditional.NavierStokes.EnstrophyAPrioriBoundQ ATK.LigacaoNS.modeloNS) :
+    (o : ATK.Conditional.NavierStokes.EnstrophyAPrioriBound ATK.LigacaoNS.modeloNS) :
     ATK.Conditional.NavierStokes.ClayStatementA ATK.LigacaoNS.modeloNS :=
   forward o (ATK.Conditional.NavierStokes.ns_conditional ATK.ObligationsClosed.B3)
 
 theorem pnp_concrete
     (o : ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT) :
-    ATK.Conditional.PvsNP.PneNPQ ATK.ModeloPNP.modeloPNP :=
+    ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP :=
   forward o (ATK.Conditional.PvsNP.pvsnp_conditional ATK.ObligationsClosed.B4)
 
 theorem hodge_from_producer {M : Models} (b : PontesRestantes M)
-    (o : Produtores M) : ATK.Conditional.Hodge.HodgeConjectureQ M.hodge :=
+    (o : Produtores M) : ATK.Conditional.Hodge.HodgeConjecture M.hodge :=
   forward o.hodge (ATK.Conditional.Hodge.hodge_conditional b.lefschetz)
 
 theorem bsd_from_producers {M : Models} (b : PontesRestantes M)
@@ -34,7 +34,7 @@ theorem bsd_from_producers {M : Models} (b : PontesRestantes M)
     (fun h => ATK.Conditional.BSD.bsd_conditional b.grossZagierKolyvagin h.1 h.2)
 
 theorem ym_from_producer {M : Models} (b : PontesRestantes M)
-    (o : Produtores M) : ATK.Conditional.YangMills.ClayYMQ M.ym :=
+    (o : Produtores M) : ATK.Conditional.YangMills.ClayYM M.ym :=
   forward o.ym (ATK.Conditional.YangMills.ym_conditional b.osterwalderSchrader)
 
 -- No terminal conjecture is claimed; Poincare needs a separate faithful target.

@@ -1051,7 +1051,7 @@ noncomputable def verifComputavel : TM2ComputableInPolyTime cod encodeBool verif
 
 /-- **SAT ∈ NP** sobre `Turing.FinTM2`: o verificador `verif` em tempo polinomial e certificados
 de tamanho `≤ |x|`. -/
-theorem sat_em_NP : SAT ∈ classeNPQ := sat_em_NP_de verifComputavel
+theorem sat_em_NP : SAT ∈ classeNP := sat_em_NP_de verifComputavel
 
 end ATK.SatNPMaquina
 

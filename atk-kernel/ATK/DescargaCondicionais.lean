@@ -108,7 +108,7 @@ theorem taylor_of_clay : ATK.LigacaoBSD.ClayBSD → ATK.LigacaoBSDTestes.ClayBSD
 /-- `ATK.BSDContinuationBound.full_of_remaining` sem `MordellWeil`; sobram GZK, O6 e O7. -/
 theorem full_of_remaining
     (hB6 : ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto)
-    (hO6 : ATK.Conditional.BSD.RankOpenQ ATK.BSDRefinada.modeloCompleto)
+    (hO6 : ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto)
     (hO7 : ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto) :
     ATK.BSDRefinada.ClayBSDCompleto :=
   ATK.BSDContinuationBound.full_of_remaining ATK.MordellWeilGeral.mordellWeil hB6 hO6 hO7
@@ -138,7 +138,7 @@ já é teorema, a prova entra no lugar dela. -/
 (`ATK.ZeroClasses.LittlewoodMu.entradas`): **RH ⇒ `D_N → 0`**, sem hipótese. -/
 theorem necessidade_de_entradas :
     RiemannHypothesis → Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0) :=
-  ATK.NecessidadeBD.necessidade_de_entradas
+  ATK.NecessidadeBD.necessidade_de_entradas ATK.ZeroClasses.LittlewoodMu.entradas
 
 /-- `ATK.RHConvergence.rh_iff_limit_zero_of_criterion` com o critério provado
 (`ATK.NecessidadeRH.bdDistSq_iff_rh`): **RH ⟺ `⨅ N, bdDistSq N = 0`**, sem hipótese. -/

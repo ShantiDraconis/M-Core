@@ -67,13 +67,13 @@ theorem flt_iff_primos_ge_cinco : FermatLastTheorem ↔ FLTPrimosGeCinco := by
 /-- Beal condicional com a ponte reduzida. -/
 theorem beal_conditional_reduzido (hF : FLTPrimosGeCinco)
     (hO : ATK.Conditional.Beal.GCDLowerBoundSmallExponents) :
-    ATK.Conditional.Beal.BealConjectureQ :=
+    ATK.Conditional.Beal.BealConjecture :=
   ATK.Conditional.Beal.beal_conditional (flt_iff_primos_ge_cinco.mpr hF) hO
 
 /-- As pontes que ainda faltam no kernel: B1 saiu, B2 virou `FLTPrimosGeCinco`. -/
 structure PontesRestantes (M : Models) : Prop where
   fermatPrimos : FLTPrimosGeCinco
-  leray : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterionQ M.ns
+  leray : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion M.ns
   cookLevin : ATK.Conditional.PvsNP.CookLevin M.cx M.sat
   lefschetz : ATK.Conditional.Hodge.KnownCases M.hodge
   grossZagierKolyvagin : ATK.Conditional.BSD.GrossZagierKolyvagin M.bsd

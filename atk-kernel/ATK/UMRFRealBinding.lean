@@ -8,7 +8,7 @@ open ATK.Termos
 def realObligations (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
     (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) :
     ATK.UMRFFinalRootGate.Obligations where
-  rh := RH.produtorQ
+  rh := RH.produtor
   beal := Beal.produtor
   ns := NS.produtorO3 ATK.LigacaoNS.modeloNS
   pnp := PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT
@@ -19,7 +19,7 @@ def realObligations (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
 
 theorem producers_of_real {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
-    (L : ATK.ClosedMathReal.LacunasQ H Y) :
+    (L : ATK.ClosedMathReal.Lacunas H Y) :
     ATK.UMRFFinalRootGate.Closed (realObligations H Y) :=
   ⟨L.rh,L.beal,L.nsO3,L.pnp,L.hodgeO5,L.bsdO6,L.bsdO7,L.ymO8⟩
 

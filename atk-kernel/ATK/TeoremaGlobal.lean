@@ -44,7 +44,7 @@ theorem integracao_sem_conteudo :
 
 /-- As pontes que **ainda** faltam formalizar (5; B1 e FLT já não são necessárias). -/
 structure PontesRestantes (M : Models) : Prop where
-  leray : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterionQ M.ns
+  leray : ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion M.ns
   cookLevin : ATK.Conditional.PvsNP.CookLevin M.cx M.sat
   lefschetz : ATK.Conditional.Hodge.KnownCases M.hodge
   grossZagierKolyvagin : ATK.Conditional.BSD.GrossZagierKolyvagin M.bsd
@@ -54,12 +54,12 @@ structure PontesRestantes (M : Models) : Prop where
 structure ObrigacoesTerminais (M : Models) : Prop where
   rh : ⨅ N, DN N = 0
   beal : ATK.BealFermatDescent.ExclusaoResidualDescidaPairwise
-  ns : ATK.Conditional.NavierStokes.EnstrophyAPrioriBoundQ M.ns
+  ns : ATK.Conditional.NavierStokes.EnstrophyAPrioriBound M.ns
   pnp : ATK.Conditional.PvsNP.SATNotInP M.cx M.sat
-  hodge : ATK.Conditional.Hodge.MiddleCodimensionQ M.hodge
-  bsdRank : ATK.Conditional.BSD.RankOpenQ M.bsd
+  hodge : ATK.Conditional.Hodge.MiddleCodimension M.hodge
+  bsdRank : ATK.Conditional.BSD.RankOpen M.bsd
   bsdRefined : ATK.Conditional.BSD.RefinedOpen M.bsd
-  ym : ATK.Conditional.YangMills.ConstructiveYM4DQ M.ym
+  ym : ATK.Conditional.YangMills.ConstructiveYM4D M.ym
 
 /-- **Teorema Global (integração), reduzido**: 5 pontes + obrigações terminais ⇒ os 7 enunciados. -/
 theorem teorema_global {M : Models} (hB : PontesRestantes M) (hO : ObrigacoesTerminais M) :

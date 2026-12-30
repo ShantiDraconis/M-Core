@@ -20,7 +20,7 @@ de variável em `Nat.bits`, sem zeros à direita):
 * `sat_iff`: `w ∈ SAT ↔ ∃ c, |c| ≤ |w| ∧ acc c none .p0 w = true`;
 * **a máquina** `satTM` (4 pilhas, 18 rótulos) computa `verif` (`verif (par w c) = acc c …`)
   em no máximo `2 (n + 4)²` passos (`runTotal`, `verifComputavel`);
-* `sat_em_NP : SAT ∈ classeNPQ` e `cookLevin_iff`: no modelo genuíno, a ponte B4
+* `sat_em_NP : SAT ∈ classeNP` e `cookLevin_iff`: no modelo genuíno, a ponte B4
   (`CookLevin modeloPNP SAT`) equivale à NP-dificuldade de SAT (marco M2, provado em
   `ATK.CookLevinNP.cookLevin`).
 
@@ -1288,9 +1288,9 @@ noncomputable def verifComputavel : TM2ComputableInPolyTime cod Computability.en
 
 /-- **SAT ∈ NP** sobre `Turing.FinTM2`: verificador em P (máquina acima) e certificados de
 tamanho `≤ |w|` (pares índice/valor só para as variáveis que ocorrem na fórmula). -/
-theorem sat_em_NP : SAT ∈ classeNPQ := by
-  show EmNPQ SAT
-  refine ⟨{x | verif x = true}, (emPClassical_iff _).mp ⟨verif, fun w => Iff.rfl, ⟨verifComputavel⟩⟩, Polynomial.X,
+theorem sat_em_NP : SAT ∈ classeNP := by
+  show EmNP SAT
+  refine ⟨{x | verif x = true}, ⟨verif, fun w => Iff.rfl, ⟨verifComputavel⟩⟩, Polynomial.X,
     fun w => ?_⟩
   rw [sat_iff]
   simp only [Polynomial.eval_X]
@@ -1300,13 +1300,20 @@ theorem sat_em_NP : SAT ∈ classeNPQ := by
   · rintro ⟨c, hc, h⟩
     exact ⟨c, hc, by rw [← verif_par]; exact h⟩
 
-/-- **SAT ∈ NP no modelo genuíno** (`modeloPNP.NP = classeNPQ`). -/
+/-- **SAT ∈ NP** sobre `Turing.FinTM2`: verificador em P (máquina acima) e certificados de
+tamanho `≤ |w|` (pares índice/valor só para as variáveis que ocorrem na fórmula). -/
+theorem sat_em_NPQ : SAT ∈ classeNP := by
+  first
+  | exact sat_em_NP
+  | (apply sat_em_NP <;> assumption)
+
+/-- **SAT ∈ NP no modelo genuíno** (`modeloPNP.NP = classeNP`). -/
 theorem sat_em_NP_modelo : SAT ∈ modeloPNP.NP := sat_em_NP
 
 /-- **B4 reduzida à NP-dificuldade**: com `SAT ∈ NP` provado, a ponte de Cook–Levin no modelo
 genuíno é exatamente "toda linguagem de NP reduz (Karp, `FinTM2`, tempo polinomial) a SAT". -/
 theorem cookLevin_iff :
-    ATK.Conditional.PvsNP.CookLevin modeloPNP SAT ↔ ∀ L ∈ classeNPQ, Red L SAT :=
+    ATK.Conditional.PvsNP.CookLevin modeloPNP SAT ↔ ∀ L ∈ classeNP, Red L SAT :=
   ⟨fun h => h.2, fun h => ⟨sat_em_NP, h⟩⟩
 
 /-! ### Testes de sanidade (computados pelo kernel com `decide`) -/

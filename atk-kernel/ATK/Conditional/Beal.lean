@@ -8,19 +8,19 @@ import Mathlib.SetTheory.Cardinal.Finite
 
 (Beal não é um dos problemas do milênio; está aqui porque é um lane do M-Core.)
 
-Enunciado-alvo `BealConjectureQ`: aˣ + bʸ = cᶻ com a, b, c > 0 e x, y, z > 2 ⇒ a, b, c têm
+Enunciado-alvo `BealConjecture`: aˣ + bʸ = cᶻ com a, b, c > 0 e x, y, z > 2 ⇒ a, b, c têm
 um fator primo comum. Fidelidade: OFICIAL (enunciado elementar completo).
 
 Forma condicional:
 
-  `FermatLastTheorem → GCDLowerBoundSmallExponents → BealConjectureQ`
+  `FermatLastTheorem → GCDLowerBoundSmallExponents → BealConjecture`
 
 * `FermatLastTheorem` (PONTE; Wiles 1995, Taylor–Wiles 1995): definido na Mathlib,
   prova ainda em formalização (projeto FLT do Imperial College).
 * `GCDLowerBoundSmallExponents` (ABERTA): a forma gcd do lane `m-core-beal`,
   restrita aos expoentes com gcd(x, y, z) ≤ 2 — Fermat elimina todo o resto.
 
-Também certificado: `BealConjectureQ ↔ GCDLowerBound` (a forma gcd do registro do M-Core é
+Também certificado: `BealConjecture ↔ GCDLowerBound` (a forma gcd do registro do M-Core é
 uma reformulação exata, não uma redução).
 -/
 
@@ -92,7 +92,15 @@ theorem beal_iff_empty : BealConjectureQ ↔ IsEmpty PrimitiveSextuple := by
   unfold BealConjectureQ
   rw [ATK.OrientedZero.qualified_iff, ENat.card_eq_zero_iff_empty]
 
-theorem beal_iff_gcdLowerBound : BealConjectureQ ↔ GCDLowerBound := by
+/-- A forma gcd é equivalente ao enunciado oficial. -/
+theorem beal_iff_gcdLowerBound : BealConjecture ↔ GCDLowerBound := by
+  constructor
+  · intro h a b c x y z ha hb hc hx hy hz he
+    exact (one_lt_gcd_iff ha).2 (h a b c x y z ha hb hc hx hy hz he)
+  · intro h a b c x y z ha hb hc hx hy hz he
+    exact (one_lt_gcd_iff ha).1 (h a b c x y z ha hb hc hx hy hz he)
+
+theorem beal_iff_gcdLowerBoundQ : BealConjectureQ ↔ GCDLowerBound := by
   rw [beal_iff_empty]
   constructor
   · intro h a b c x y z ha hb hc hx hy hz he
@@ -107,7 +115,7 @@ theorem beal_iff_gcdLowerBound : BealConjectureQ ↔ GCDLowerBound := by
     omega
 
 theorem beal_iff_classical : BealConjectureQ ↔ BealConjecture :=
-  beal_iff_gcdLowerBound.trans classical_iff_gcdLowerBound.symm
+  beal_iff_gcdLowerBoundQ.trans classical_iff_gcdLowerBound.symm
 
 /-- Fermat ⇒ gcd(x, y, z) ≤ 2 em toda solução (mesma prova de `ATK.Beal.exponent_gcd_le_two`). -/
 theorem exponent_gcd_le_two (hFLT : FermatLastTheorem)
@@ -131,7 +139,7 @@ theorem exponent_gcd_le_two (hFLT : FermatLastTheorem)
 
 /-- **Condicional Beal.** -/
 theorem beal_conditional (hBridge : FermatLastTheorem)
-    (hOpen : GCDLowerBoundSmallExponents) : BealConjectureQ := by
+    (hOpen : GCDLowerBoundSmallExponents) : BealConjecture := by
   rw [beal_iff_gcdLowerBound]
   intro a b c x y z ha hb hc hx hy hz he
   exact hOpen a b c x y z ha hb hc hx hy hz

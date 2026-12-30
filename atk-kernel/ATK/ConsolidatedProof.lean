@@ -28,7 +28,7 @@ theorem historical_witness : ATK.FinalRootSystemWitness.RecoveredWitness :=
   ATK.FinalRootSystemWitness.recovered_witness
 
 theorem final_root_of_exact_terms (M : ATK.ClosedMath.Models)
-    (rh : RH.produtorQ) (beal : Beal.produtor)
+    (rh : RH.produtor) (beal : Beal.produtor)
     (nsBridge : NS.ponteB3 M.ns) (ns : NS.produtorO3 M.ns)
     (pnpBridge : PNP.ponteB4 M.cx M.sat) (pnp : PNP.produtorO4 M.cx M.sat)
     (hodgeBridge : Hodge.ponteB5 M.hodge) (hodge : Hodge.produtorO5 M.hodge)

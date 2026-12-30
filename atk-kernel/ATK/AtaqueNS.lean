@@ -47,15 +47,15 @@ theorem dicotomia : ClayStatementA modeloNS ∨ Explosao := by
 
 /-- **O que um certificado de explosão precisa exibir**: com a ponte do critério de Leray,
 explosão ⇒ enstrofia ilimitada em `[0, T)` para algum `T > 0` em que a solução suave existe. -/
-theorem explosao_enstrofia (hB : EnstrophyBlowupCriterionQ modeloNS) (h : Explosao) :
+theorem explosao_enstrofia (hB : EnstrophyBlowupCriterion modeloNS) (h : Explosao) :
     ∃ d, modeloNS.Admissible d ∧ ∃ T : ℝ, 0 < T ∧ modeloNS.SmoothOn d T ∧
       ∀ B : ℝ, ∃ t ∈ Set.Ico 0 T, B < modeloNS.enstrophy d t := by
   obtain ⟨d, hd, hng⟩ := h
-  exact ⟨d, hd, (EnstrophyBlowupCriterion_iff_classical modeloNS).mp hB d hd hng⟩
+  exact ⟨d, hd, hB d hd hng⟩
 
 /-- **A saída de regularidade** é a cota a priori da enstrofia (com a mesma ponte). -/
-theorem regularidade_de_cota (hB : EnstrophyBlowupCriterionQ modeloNS)
-    (hA : EnstrophyAPrioriBoundQ modeloNS) : ¬ Explosao :=
+theorem regularidade_de_cota (hB : EnstrophyBlowupCriterion modeloNS)
+    (hA : EnstrophyAPrioriBound modeloNS) : ¬ Explosao :=
   fun h => explosao_iff.mp h (ns_conditional hB hA)
 
 end ATK.AtaqueNS

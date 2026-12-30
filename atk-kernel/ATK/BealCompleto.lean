@@ -5,10 +5,10 @@ import ATK.BealDarmonMerel
 
 Junta num só enunciado tudo o que o kernel certifica sobre Beal:
 
-* `beal_incondicional`: `BealConjectureQ ↔ ExclusaoResidualDescida`, **sem pontes** (FLT(3) e
+* `beal_incondicional`: `BealConjecture ↔ ExclusaoResidualDescida`, **sem pontes** (FLT(3) e
   FLT(4) da Mathlib, `x⁴ + y⁴ ≠ z²`, `x⁴ − y⁴ ≠ z²`, redução a soluções coprimas);
 * `beal_teorema_completo`: sob as pontes publicadas **B2** (`FermatLastTheorem`, Wiles 1995) e
-  **B8** (`DarmonMerel`), `BealConjectureQ ↔ ExclusaoResidualFinal`;
+  **B8** (`DarmonMerel`), `BealConjecture ↔ ExclusaoResidualFinal`;
 * `beal_de_pontes_e_residual`: B2 ∧ B8 ∧ residual final ⇒ Beal;
 * `residual_de_beal`: Beal ⇒ residual final, sem pontes (não há atalho que pule o residual).
 
@@ -53,22 +53,31 @@ theorem dm_iff_final (hFLT : FermatLastTheorem) : ExclusaoResidualDM ↔ Exclusa
     exact h a b c x y z ha hb hc ⟨hx, hy, hz, hg, h1, h2, h5, h6, h7⟩ hab heq
 
 /-- **Parte incondicional** (kernel, sem pontes). -/
-theorem beal_incondicional : BealConjectureQ ↔ ExclusaoResidualDescida :=
+theorem beal_incondicional : BealConjecture ↔ ExclusaoResidualDescida :=
   beal_iff_residual_descida
 
 /-- **Teorema completo de Beal no ATK**: sob B2 (FLT) e B8 (Darmon–Merel),
 Beal equivale a excluir soluções coprimas no residual final. -/
 theorem beal_teorema_completo (hFLT : FermatLastTheorem) (hDM : DarmonMerel) :
-    BealConjectureQ ↔ ExclusaoResidualFinal :=
+    BealConjecture ↔ ExclusaoResidualFinal :=
   (beal_iff_residual_dm hDM).trans (dm_iff_final hFLT)
 
 /-- Forma implicativa: faltam exatamente B2, B8 e o residual final. -/
 theorem beal_de_pontes_e_residual (hFLT : FermatLastTheorem) (hDM : DarmonMerel)
-    (hRes : ExclusaoResidualFinal) : BealConjectureQ :=
+    (hRes : ExclusaoResidualFinal) : BealConjecture :=
   (beal_teorema_completo hFLT hDM).mpr hRes
 
 /-- Beal implica o residual final **sem pontes**: não há atalho que pule a parte aberta. -/
-theorem residual_de_beal (hB : BealConjectureQ) : ExclusaoResidualFinal := by
+theorem residual_de_beal (hB : BealConjecture) : ExclusaoResidualFinal := by
+  intro a b c x y z ha hb hc hR hab heq
+  obtain ⟨hx, hy, hz, -⟩ := hR
+  obtain ⟨p, hp, hpa, hpb, -⟩ := hB a b c x y z ha hb hc hx hy hz heq
+  have h1 : p ∣ Nat.gcd a b := Nat.dvd_gcd hpa hpb
+  rw [Nat.Coprime.gcd_eq_one hab] at h1
+  exact hp.ne_one (Nat.dvd_one.mp h1)
+
+/-- Beal implica o residual final **sem pontes**: não há atalho que pule a parte aberta. -/
+theorem residual_de_bealQ (hB : BealConjectureQ) : ExclusaoResidualFinal := by
   intro a b c x y z ha hb hc hR hab heq
   obtain ⟨hx, hy, hz, -⟩ := hR
   obtain ⟨p, hp, hpa, hpb, -⟩ := (beal_iff_classical.mp hB) a b c x y z ha hb hc hx hy hz heq

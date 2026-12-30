@@ -37,8 +37,8 @@ theorem rota_O2 (h : ∀ B, ATK.UnifiedObligations.bealCaixa B) :
     ATK.BealFermatDescent.ExclusaoResidualDescida :=
   ATK.UnifiedObligations.O2_lado_prova h
 
-/-- O4: o elo é `PneNPQ` do modelo genuíno, que equivale a O4 (`pnp_separate_exact`). -/
-theorem rota_O4 (h : ATK.Conditional.PvsNP.PneNPQ ATK.ModeloPNP.modeloPNP) :
+/-- O4: o elo é `PneNP` do modelo genuíno, que equivale a O4 (`pnp_separate_exact`). -/
+theorem rota_O4 (h : ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP) :
     ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT :=
   ATK.ProducerExactness.pnp_separate_exact.mp h
 

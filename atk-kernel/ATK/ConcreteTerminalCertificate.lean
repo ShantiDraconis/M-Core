@@ -4,9 +4,9 @@ namespace ATK.ConcreteTerminalCertificate
 open ATK.ClosedMathReal
 structure ConcreteFive : Prop where
   riemann : RiemannHypothesis
-  beal : ATK.Conditional.Beal.BealConjectureQ
+  beal : ATK.Conditional.Beal.BealConjecture
   navierStokes : NSReal
-  pNeNP : ATK.LigacaoPNP.PneNPQ
+  pNeNP : ATK.LigacaoPNP.PneNP
   bsd : ATK.BSDRefinada.ClayBSDCompleto
 theorem five_exact : ConcreteFive ↔ EnunciadosReais :=
   ⟨fun c => ⟨c.riemann,c.beal,c.navierStokes,c.pNeNP,c.bsd⟩,
@@ -15,8 +15,8 @@ structure ModelRelativeSeven
     (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop where
   five : ConcreteFive
-  hodge : ATK.Conditional.Hodge.HodgeConjectureQ H
-  yangMills : ATK.Conditional.YangMills.ClayYMQ Y
+  hodge : ATK.Conditional.Hodge.HodgeConjecture H
+  yangMills : ATK.Conditional.YangMills.ClayYM Y
 theorem relative_exact {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} :
     ModelRelativeSeven H Y ↔ ClosedMathRealAlvo H Y :=
