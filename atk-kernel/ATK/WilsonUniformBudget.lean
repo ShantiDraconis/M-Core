@@ -1,3 +1,4 @@
+import ATK.LURNI
 import ATK.WilsonGroundSimplicity
 
 /-!
@@ -123,3 +124,51 @@ end ATK.WilsonTransferPositive
 #print axioms ATK.WilsonTransferPositive.budgetCoupling_nonneg
 #print axioms ATK.WilsonTransferPositive.reciprocalMesh_budget_exact
 #print axioms ATK.WilsonTransferPositive.reciprocalMesh_actual_decay
+
+namespace ATK.WilsonTransferPositive
+open ATK.BaseRedeCalibre ATK.BaseWilsonMedida ATK.SpecialUnitaryWilsonProducer
+open MeasureTheory
+open scoped ENNReal
+variable {d L : ℕ} [NeZero L] {N : Type*} [Fintype N] [DecidableEq N]
+noncomputable local instance orientationMS : MeasurableSpace (SU N) := borel _
+
+/-- Compare the actual finite-volume Doeblin coefficient and the mesh
+without dividing by a disappearing scale. The reference rate is not a
+free new spectral parameter. -/
+theorem physicalDoeblin_dominance_iff {a β c : ℝ}
+    (ha : 0 < a) (hc : 0 ≤ c) :
+    c ≤ doeblinConstant (d := d) (L := L) (N := N) β / a ↔
+    ATK.LURNI.realDominance c 1 ≤
+      ATK.LURNI.realDominance (doeblinConstant (d := d) (L := L) (N := N) β) a := by
+  apply ATK.LURNI.real_ratio_ge_iff_dominance _ ha hc
+  rw [doeblinConstant_exact]
+  exact (Real.exp_pos _).le
+
+/-- Replay the genuine physical mass lower bound from a normalized
+orientation comparison. No assumption about an upper bound on the rate. -/
+theorem wilson_physical_mass_of_dominance {a β c : ℝ}
+    (ha : 0 < a) (hb : 0 ≤ β) (hc : 0 ≤ c)
+    (h : ATK.LURNI.realDominance c 1 ≤
+      ATK.LURNI.realDominance (doeblinConstant (d := d) (L := L) (N := N) β) a) :
+    (c : EReal) ≤ wilsonPhysicalRate (d := d) (L := L) (N := N) a β :=
+  (EReal.coe_le_coe_iff.mpr ((physicalDoeblin_dominance_iff (d := d) (L := L)
+    (N := N) ha hc).mpr h)).trans (wilson_physical_mass_lower ha hb)
+
+/-- Uniform oriented comparison directly reuses the genuine operator decay. -/
+theorem uniform_wilson_decay_of_dominance {I : Type*} (L : I → ℕ)
+    [∀ i, NeZero (L i)] (a β : I → ℝ) (c : ℝ)
+    (ha : ∀ i, 0 < a i) (hb : ∀ i, 0 ≤ β i) (hc : 0 ≤ c)
+    (h : ∀ i, ATK.LURNI.realDominance c 1 ≤
+      ATK.LURNI.realDominance
+        (doeblinConstant (d := d) (L := L i) (N := N) (β i)) (a i)) :
+    ∀ (i : I) (n : ℕ),
+      ‖(excitedNormalized (d := d) (L := L i) (N := N) (β i))^n‖ ≤
+        Real.exp (-a i * c * n) := by
+  intro i
+  exact (wilsonPhysicalRate_exact (d := d) (L := L i) (N := N) (ha i)).mp
+    (wilson_physical_mass_of_dominance (d := d) (L := L i) (N := N) (ha i) (hb i) hc (h i))
+
+#print axioms physicalDoeblin_dominance_iff
+#print axioms wilson_physical_mass_of_dominance
+#print axioms uniform_wilson_decay_of_dominance
+end ATK.WilsonTransferPositive

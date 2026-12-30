@@ -1,3 +1,4 @@
+import ATK.LURNI
 import ATK.NSClosedAngularProducer
 set_option autoImplicit false
 set_option maxHeartbeats 600000
@@ -88,3 +89,57 @@ end ATK.NSSpectralEnergyWindow
 #print axioms ATK.NSSpectralEnergyWindow.MinimalAngularResidual
 #print axioms ATK.NSSpectralEnergyWindow.minimal_angular_iff_no_angular_picard
 #print axioms ATK.NSSpectralEnergyWindow.O3_iff_minimal_angular_residual
+
+namespace ATK.NSSpectralEnergyWindow
+open ATK.LURNI
+
+/-- The signed coordinate retains the orientation lost by the symmetric
+product. At the genuine Fourier threshold, nonpositive dominance means
+exactly entry into the closed angular cap. -/
+theorem angular_dominance_nonpos_iff {c : ℝ} (hc : 0<c)
+    (v : E3 → C3) :
+    realDominance (momentPower 1 v) (angularCap c) ≤ 0 ↔
+      momentPower 1 v ≤ angularCap c :=
+  real_dominance_nonpos_iff (momentPower_nonneg _ _) (angularCap_pos hc)
+
+theorem angular_dominance_pos_iff {c : ℝ} (hc : 0<c)
+    (v : E3 → C3) :
+    0 < realDominance (momentPower 1 v) (angularCap c) ↔
+      angularCap c < momentPower 1 v :=
+  real_dominance_pos_iff (momentPower_nonneg _ _) (angularCap_pos hc)
+
+/-- Actual residual, expressed in the bounded oriented coordinate:
+the same two intrinsic guards and the same genuine solution. -/
+def OrientedAngularResidual : Prop :=
+  ∀ (ν : ℝ) (hν : 0<ν) (S : SchwartzMap E3 E3), (∀ x, div S x=0) →
+    ¬ PicardAngularCertificate ν hν S →
+    0 < realDominance (momentPower 1 (v0S S)) (angularCap (4*π^2*ν)) →
+    ∃ T : ℝ, 0<T ∧ ∃ v : E3 × ℝ → C3,
+      Sol (dadoNS ν hν S) T v ∧ (∀ p : E3 × ℝ, ip p.1 (v p)=0) ∧
+      (∀ ξ t, v (-ξ,t)=cj (v (ξ,t))) ∧
+      ∃ t : ℝ, t ∈ Ico 0 T ∧
+        realDominance (momentPower 1 (fun ξ => v (ξ,t))) (angularCap (4*π^2*ν)) ≤ 0
+
+theorem oriented_angular_iff_minimal :
+    OrientedAngularResidual ↔ MinimalAngularResidual := by
+  constructor
+  · intro h ν hν S hdiv hp ha
+    have hc : 0 < 4*π^2*ν := by positivity
+    obtain ⟨T,hT,v,hv,hip,hcj,t,ht,hd⟩ :=
+      h ν hν S hdiv hp ((angular_dominance_pos_iff hc _).mpr ha)
+    exact ⟨T,hT,v,hv,hip,hcj,t,ht,(angular_dominance_nonpos_iff hc _).mp hd⟩
+  · intro h ν hν S hdiv hp ha
+    have hc : 0 < 4*π^2*ν := by positivity
+    obtain ⟨T,hT,v,hv,hip,hcj,t,ht,hd⟩ :=
+      h ν hν S hdiv hp ((angular_dominance_pos_iff hc _).mp ha)
+    exact ⟨T,hT,v,hv,hip,hcj,t,ht,(angular_dominance_nonpos_iff hc _).mpr hd⟩
+
+theorem O3_iff_oriented_angular_residual :
+    EnstrophyAPrioriBound modeloNS ↔ OrientedAngularResidual :=
+  O3_iff_minimal_angular_residual.trans oriented_angular_iff_minimal.symm
+
+#print axioms angular_dominance_nonpos_iff
+#print axioms angular_dominance_pos_iff
+#print axioms oriented_angular_iff_minimal
+#print axioms O3_iff_oriented_angular_residual
+end ATK.NSSpectralEnergyWindow

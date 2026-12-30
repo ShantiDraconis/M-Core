@@ -1,3 +1,4 @@
+import ATK.GramSchur
 import ATK.FinalRootSpec
 import ATK.TerminalReductionDelta
 import ATK.TerminalWitnesses
@@ -343,3 +344,57 @@ end ATK.Oraculo
 #print axioms ATK.Oraculo.ns_iff_beyond_angular_critical
 
 #print axioms ATK.Oraculo.ns_iff_attained_angular_entry
+
+namespace ATK.Oraculo
+open ATK.Termos Filter Topology
+
+/-- Direct original RH consumer, using a bounded, positive,
+orientation-preserving coordinate of the actual finite defects. -/
+theorem rh_iff_native_dual_balance :
+    RH.produtor ↔ Tendsto
+      (fun N => ATK.LURNI.realBalance (ATK.Conditional.Riemann.DN N) 1) atTop (𝓝 0) :=
+  RH.exato.trans ATK.GramSchur.rh_iff_unit_dual_balance
+
+theorem ns_iff_oriented_angular_residual :
+    NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.OrientedAngularResidual :=
+  ns_iff_minimal_angular_residual.trans ATK.NSSpectralEnergyWindow.oriented_angular_iff_minimal.symm
+
+theorem bsd_refined_iff_oriented_coefficient :
+    BSD.produtorO7 ATK.BSDRefinada.modeloCompleto ↔
+      ATK.BSDRefinedFiniteForced.ExactOrientedCoefficientGlobal :=
+  bsd_refined_iff_real_crossProduct.trans ATK.BSDRefinedFiniteForced.oriented_coefficient_iff_real_crossProduct.symm
+
+/-- The pole of positive divergence for the genuine natural SAT record;
+the other pole must not be mistaken for a polynomial-time lower bound. -/
+def SATNorthPole : Prop :=
+  ∀ A : Turing.TM2Computable ATK.LigacaoPNP.cod Computability.encodeBool SATCharacteristic,
+    Tendsto (fun n => ATK.LURNI.realDominance (MCore.Accumulated.lengthRecord A n : ℝ) 1)
+      atTop (𝓝 1)
+
+theorem satNorthPole_iff_lengthRecord : SATNorthPole ↔ SATLengthRecordDivergence := by
+  constructor
+  · intro h A
+    have hdiv := (ATK.LURNI.real_dominance_unit_divergence_iff
+      (fun n => (MCore.Accumulated.lengthRecord A n : ℝ))
+      (fun _ => Nat.cast_nonneg _)).mp (h A)
+    apply tendsto_atTop.mpr
+    intro b
+    have he := tendsto_atTop.mp hdiv (b:ℝ)
+    filter_upwards [he] with n hn
+    exact_mod_cast hn
+  · intro h A
+    apply (ATK.LURNI.real_dominance_unit_divergence_iff
+      (fun n => (MCore.Accumulated.lengthRecord A n : ℝ))
+      (fun _ => Nat.cast_nonneg _)).mpr
+    exact tendsto_natCast_atTop_atTop.comp (h A)
+
+theorem pnp_iff_north_pole :
+    PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT ↔ SATNorthPole :=
+  pnp_iff_native_length_record.trans satNorthPole_iff_lengthRecord.symm
+
+#print axioms rh_iff_native_dual_balance
+#print axioms ns_iff_oriented_angular_residual
+#print axioms bsd_refined_iff_oriented_coefficient
+#print axioms satNorthPole_iff_lengthRecord
+#print axioms pnp_iff_north_pole
+end ATK.Oraculo
