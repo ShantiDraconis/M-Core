@@ -49,3 +49,10 @@ Beal F4 ∪ F6: excluir o canal em toda solução (p ímpar e p = 2); orientaç�
 - `canal_dois_soma_existe`: `2^(k+1) ∣ x`, `2^(k+1) ∣ y`, `x, y > 0`, `z ≥ 2`, solução coprima ⇒ `c` tem primo `l` com `2^(k+2) ∣ l − 1` (`c` é ímpar: com `a, b` ímpares a soma é ≡ 2 mod 4; e `c > 1`).
 - Axiomas padrão; leanchecker 0; ATKExtra rc 0; ciclos 0.
 - Com #525 e #526, p = 2 tem canal existente nas três orientações (diferenças com k ≥ 1). Restrição, não exclusão.
+
+## Adendo (M-Core #528): consumidor em Q3 (família F3, dois expoentes 4)
+`ATK/BealQ3CanalDois20261231.lean` `135eb493afe75beb5be429db959123cc554bf02ddd41fe800bf591217622f287`
+- `q3_soma_44q`: `a⁴ + b⁴ = c^q` (q ≥ 2, coprimos) ⇒ todo primo ímpar de c é ≡ 1 mod 8, e existe um.
+- `q3_soma_44q_sub`: subclasse excluída — c com primo ímpar ≢ 1 mod 8 (3, 5, 7, 11, 13, …) não tem solução coprima.
+- `q3_dif_4q4`: `a^q + b⁴ = c⁴` ⇒ a tem primo ≡ 1 mod 4.
+- Axiomas padrão; leanchecker 0; ATKExtra rc 0; ciclos 0. Q3 continua aberta fora dessas subclasses.
