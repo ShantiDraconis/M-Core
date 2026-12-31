@@ -351,9 +351,9 @@ theorem residualCardinality_zero {Θ : Type*} (A B : Θ → Prop) :
   · intro h
     constructor
     intro θ
-    have ht := θ.property
-    rw [h] at ht
-    exact ht
+    obtain ⟨x, hx⟩ := θ
+    rw [h] at hx
+    exact hx
 
 theorem residualCardinality_closed {Θ : Type*} (A B : Θ → Prop) :
     (0 ≤ residualCardinality A B ∧ residualCardinality A B < 1) ↔
@@ -361,7 +361,7 @@ theorem residualCardinality_closed {Θ : Type*} (A B : Θ → Prop) :
   rw [← residualCardinality_zero]
   constructor
   · intro h
-    exact Cardinal.lt_one_iff_zero.mp h.2
+    exact Cardinal.lt_one_iff.mp h.2
   · intro h
     rw [h]
     exact ⟨le_rfl, zero_lt_one⟩

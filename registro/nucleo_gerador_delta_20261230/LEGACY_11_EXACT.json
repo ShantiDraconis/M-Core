@@ -1,0 +1,300 @@
+{
+  "schema": "mcore.legacy-absences-exact-source.v1",
+  "pin": "34f5cddbf8cb51dea57aca6272a03b7fb2c82e22",
+  "old_pin": "97ba35db5c73b2187eebd982c50ba76fc733301b",
+  "baseline_pin": "3aff7a2e9c9179ba681bf19e73bd0ded64c60262",
+  "counts": {
+    "moved_declarations": 2,
+    "hypothesis_removed_occurrences": 3,
+    "migration_broken_legacy_rules": 6
+  },
+  "rows": [
+    {
+      "classification_original": "OLD_DECLARATION_NOT_FOUND_BY_CURRENT_SOURCE_READER",
+      "legacy_rule": {
+        "premises": [
+          "ATK.NecessidadeBD.EntradasNecessidade"
+        ],
+        "conclusion": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+        "path": "atk-kernel/ATK/NecessidadeBD.lean",
+        "name": "ATK.NecessidadeBD.DN_tendsto_zero_of_entradas",
+        "normalized_sha256": "0d56223dce13301d3259efc2cecc7fd6348c91049170a3f4d4d5b4aedf1b0cab"
+      },
+      "current_declaration": {
+        "path": "atk-kernel/ATK/NecessidadeBDBase.lean",
+        "name": "ATK.NecessidadeBD.DN_tendsto_zero_of_entradas",
+        "line": 325,
+        "source_sha256": "caa2e3f25fb75f5b51e083c8e293b04434ec76b2faa88d4932d60318df23d717",
+        "raw_hypotheses": "(h : EntradasNecessidade)",
+        "raw_conclusion": "Tendsto DN atTop (𝓝 0)"
+      },
+      "diagnosis": "MOVED_UNCHANGED_SAME_NAME",
+      "disposition": "Re-admit identical logical proposition with changed file provenance only after current source kernel replay. Not a parser absence.",
+      "kernel_replay": "PENDING_CURRENT_PIN; independent source confirmation only"
+    },
+    {
+      "classification_original": "OLD_DECLARATION_NOT_FOUND_BY_CURRENT_SOURCE_READER",
+      "legacy_rule": {
+        "premises": [
+          "ATK.NecessidadeBD.EntradasNecessidade"
+        ],
+        "conclusion": "RiemannHypothesis",
+        "path": "atk-kernel/ATK/NecessidadeBD.lean",
+        "name": "ATK.NecessidadeBD.rh_of_entradas",
+        "normalized_sha256": "9c773be02578214c9dc707ea353acb776557010eb879746f4e8677cbd2aba23a"
+      },
+      "current_declaration": {
+        "path": "atk-kernel/ATK/NecessidadeBDBase.lean",
+        "name": "ATK.NecessidadeBD.rh_of_entradas",
+        "line": 345,
+        "source_sha256": "caa2e3f25fb75f5b51e083c8e293b04434ec76b2faa88d4932d60318df23d717",
+        "raw_hypotheses": "(h : EntradasNecessidade)",
+        "raw_conclusion": "RiemannHypothesis"
+      },
+      "diagnosis": "MOVED_UNCHANGED_SAME_NAME",
+      "disposition": "Re-admit identical logical proposition with changed file provenance only after current source kernel replay. Not a parser absence.",
+      "kernel_replay": "PENDING_CURRENT_PIN; independent source confirmation only"
+    },
+    {
+      "classification_original": "RAW_HYPOTHESIS_CHANGED",
+      "legacy_rule": {
+        "premises": [
+          "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+          "RiemannHypothesis → ATK.NecessidadeBD.EntradasNecessidade"
+        ],
+        "conclusion": "RiemannHypothesis",
+        "path": "atk-kernel/ATK/NecessidadeBD.lean",
+        "name": "ATK.NecessidadeBD.rh_iff_DN_of_entradas",
+        "normalized_sha256": "af952024e0444ba8c9134afcebcb5aa1bb675af5dd15c5f3c37c4149f377ac7b"
+      },
+      "current_declaration": {
+        "path": "atk-kernel/ATK/NecessidadeBD.lean",
+        "name": "ATK.NecessidadeBD.rh_iff_DN_of_entradas",
+        "line": 18,
+        "source_sha256": "c7dfa0ea70674bab7a8c477b3d910a156546c4ede722d959bbeb163ebffd35ec",
+        "raw_hypotheses": "",
+        "raw_conclusion": "RiemannHypothesis ↔ Tendsto DN atTop (𝓝 0)"
+      },
+      "generalized_alias": {
+        "path": "atk-kernel/ATK/NecessidadeBDBase.lean",
+        "name": "ATK.NecessidadeBD.rh_iff_DN_of_entradas_of",
+        "line": 340,
+        "source_sha256": "caa2e3f25fb75f5b51e083c8e293b04434ec76b2faa88d4932d60318df23d717",
+        "raw_hypotheses": "(h : RiemannHypothesis → EntradasNecessidade)",
+        "raw_conclusion": "RiemannHypothesis ↔ Tendsto DN atTop (𝓝 0)"
+      },
+      "diagnosis": "HYPOTHESIS_REMOVED_BY_CLASSICAL_PRODUCER",
+      "disposition": "Current stronger theorem discharges external supplied RH→EntradasNecessidade via ATK.ZeroClasses.LittlewoodMu.entradas; conditional/general theorem remains in Base under _of name. Re-admit after replay, avoid double counting equivalent edges.",
+      "kernel_replay": "PENDING_CURRENT_PIN; independent source confirmation only"
+    },
+    {
+      "classification_original": "RAW_HYPOTHESIS_CHANGED",
+      "legacy_rule": {
+        "premises": [
+          "RiemannHypothesis",
+          "RiemannHypothesis → ATK.NecessidadeBD.EntradasNecessidade"
+        ],
+        "conclusion": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+        "path": "atk-kernel/ATK/NecessidadeBD.lean",
+        "name": "ATK.NecessidadeBD.necessidade_de_entradas",
+        "normalized_sha256": "09918a9617f0621ccc37114dc59f017dcbf0c5c7c011aa1904a17ab3feae221c"
+      },
+      "current_declaration": {
+        "path": "atk-kernel/ATK/NecessidadeBD.lean",
+        "name": "ATK.NecessidadeBD.necessidade_de_entradas",
+        "line": 13,
+        "source_sha256": "c7dfa0ea70674bab7a8c477b3d910a156546c4ede722d959bbeb163ebffd35ec",
+        "raw_hypotheses": "",
+        "raw_conclusion": "RiemannHypothesis → Tendsto DN atTop (𝓝 0)"
+      },
+      "generalized_alias": {
+        "path": "atk-kernel/ATK/NecessidadeBDBase.lean",
+        "name": "ATK.NecessidadeBD.necessidade_de_entradas_of",
+        "line": 335,
+        "source_sha256": "caa2e3f25fb75f5b51e083c8e293b04434ec76b2faa88d4932d60318df23d717",
+        "raw_hypotheses": "(h : RiemannHypothesis → EntradasNecessidade)",
+        "raw_conclusion": "RiemannHypothesis → Tendsto DN atTop (𝓝 0)"
+      },
+      "diagnosis": "HYPOTHESIS_REMOVED_BY_CLASSICAL_PRODUCER",
+      "disposition": "Current stronger theorem discharges external supplied RH→EntradasNecessidade via ATK.ZeroClasses.LittlewoodMu.entradas; conditional/general theorem remains in Base under _of name. Re-admit after replay, avoid double counting equivalent edges.",
+      "kernel_replay": "PENDING_CURRENT_PIN; independent source confirmation only"
+    },
+    {
+      "classification_original": "RAW_HYPOTHESIS_CHANGED",
+      "legacy_rule": {
+        "premises": [
+          "RiemannHypothesis",
+          "RiemannHypothesis → ATK.NecessidadeBD.EntradasNecessidade"
+        ],
+        "conclusion": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+        "path": "atk-kernel/ATK/NecessidadeBD.lean",
+        "name": "ATK.NecessidadeBD.rh_iff_DN_of_entradas",
+        "normalized_sha256": "09918a9617f0621ccc37114dc59f017dcbf0c5c7c011aa1904a17ab3feae221c"
+      },
+      "current_declaration": {
+        "path": "atk-kernel/ATK/NecessidadeBD.lean",
+        "name": "ATK.NecessidadeBD.rh_iff_DN_of_entradas",
+        "line": 18,
+        "source_sha256": "c7dfa0ea70674bab7a8c477b3d910a156546c4ede722d959bbeb163ebffd35ec",
+        "raw_hypotheses": "",
+        "raw_conclusion": "RiemannHypothesis ↔ Tendsto DN atTop (𝓝 0)"
+      },
+      "generalized_alias": {
+        "path": "atk-kernel/ATK/NecessidadeBDBase.lean",
+        "name": "ATK.NecessidadeBD.rh_iff_DN_of_entradas_of",
+        "line": 340,
+        "source_sha256": "caa2e3f25fb75f5b51e083c8e293b04434ec76b2faa88d4932d60318df23d717",
+        "raw_hypotheses": "(h : RiemannHypothesis → EntradasNecessidade)",
+        "raw_conclusion": "RiemannHypothesis ↔ Tendsto DN atTop (𝓝 0)"
+      },
+      "diagnosis": "HYPOTHESIS_REMOVED_BY_CLASSICAL_PRODUCER",
+      "disposition": "Current stronger theorem discharges external supplied RH→EntradasNecessidade via ATK.ZeroClasses.LittlewoodMu.entradas; conditional/general theorem remains in Base under _of name. Re-admit after replay, avoid double counting equivalent edges.",
+      "kernel_replay": "PENDING_CURRENT_PIN; independent source confirmation only"
+    },
+    {
+      "classification_original": "RAW_CONCLUSION_CHANGED",
+      "legacy_rule": {
+        "premises": [
+          "¬ ∃ f : ATK.IPortadores.AEI.KI"
+        ],
+        "conclusion": "ATK.Indeterminacy.RI, (∀ a, f (fromField a) = some a) ∧ ∀ x y, f (ATK.IPortadores.AEI.mul x y) = ATK.Indeterminacy.mulI (f x) (f y)",
+        "path": "atk-kernel/ATK/IPortadores.lean",
+        "name": "ATK.IPortadores.AEI.incompativel",
+        "normalized_sha256": "75b3d51d9e5882393aa3fe18d24eb7ad327ab1a27709c49369516e690ca2631d"
+      },
+      "current_declaration": {
+        "path": "atk-kernel/ATK/IPortadores.lean",
+        "name": "ATK.IPortadores.AEI.incompativel",
+        "line": 452,
+        "source_sha256": "0542c35edd12bd8eef19aa6c4c5680f10668106c01844df9e1490c8a4307deee",
+        "raw_hypotheses": "",
+        "raw_conclusion": "¬ ∃ f : KI → RI, (∀ a, f (fromField a) = ExactValue.determined a) ∧ ∀ x y, f (mul x y) = mulI (f x) (f y)"
+      },
+      "diagnosis": "EXACTVALUE_MIGRATION_AND_MALFORMED_LEGACY_RULE",
+      "disposition": "Do not restore broken Horn edge. Current statement is a closed negated existential, not a Horn implication. Audit full statement in kernel, represent it as opaque fact, and use explicit legacy transport only if needed.",
+      "legacy_transport_note": "Use exactValueEquivOption ℝ and addI_legacy/mulI_legacy plus injectivity/surjectivity; map hypothetical model f by equivalence inverse. No claim of global graph normalization.",
+      "kernel_replay": "PENDING_CURRENT_PIN; independent source confirmation only"
+    },
+    {
+      "classification_original": "RAW_CONCLUSION_CHANGED",
+      "legacy_rule": {
+        "premises": [
+          "¬ ∃ f : ATK.IPortadores.CARD.Card"
+        ],
+        "conclusion": "ATK.Indeterminacy.RI, (∀ n, f (cardinal n) = some (n : ℝ)) ∧ ∀ x y, f (ATK.IPortadores.CARD.sub x y) = ATK.IPortadores.subI (f x) (f y)",
+        "path": "atk-kernel/ATK/IPortadores.lean",
+        "name": "ATK.IPortadores.CARD.sub_incompativel",
+        "normalized_sha256": "5ebdc88de35d9ce3b150bd6969734c9ab25d16295d70b10b4bbb20686065da2d"
+      },
+      "current_declaration": {
+        "path": "atk-kernel/ATK/IPortadores.lean",
+        "name": "ATK.IPortadores.CARD.sub_incompativel",
+        "line": 273,
+        "source_sha256": "0542c35edd12bd8eef19aa6c4c5680f10668106c01844df9e1490c8a4307deee",
+        "raw_hypotheses": "",
+        "raw_conclusion": "¬ ∃ f : Card → RI, (∀ n, f (cardinal n) = ExactValue.determined (n : ℝ)) ∧ ∀ x y, f (sub x y) = subI (f x) (f y)"
+      },
+      "diagnosis": "EXACTVALUE_MIGRATION_AND_MALFORMED_LEGACY_RULE",
+      "disposition": "Do not restore broken Horn edge. Current statement is a closed negated existential, not a Horn implication. Audit full statement in kernel, represent it as opaque fact, and use explicit legacy transport only if needed.",
+      "legacy_transport_note": "subI local operation also must be shown to commute with exactValueEquivOption; by exhaustive cases on ExactValue inputs.",
+      "kernel_replay": "PENDING_CURRENT_PIN; independent source confirmation only"
+    },
+    {
+      "classification_original": "RAW_CONCLUSION_CHANGED",
+      "legacy_rule": {
+        "premises": [
+          "¬ ∃ f : ATK.IPortadores.FLEX.KI"
+        ],
+        "conclusion": "ATK.Indeterminacy.RI, (∀ a, f (ATK.IPortadores.FLEX.ofReal a) = some a) ∧ f ATK.IPortadores.FLEX.I = none ∧ (∀ x y, f (ATK.IPortadores.FLEX.add x y) = ATK.Indeterminacy.addI (f x) (f y)) ∧ (∀ x y, f (ATK.IPortadores.FLEX.mul x y) = ATK.Indeterminacy.mulI (f x) (f y))",
+        "path": "atk-kernel/ATK/IPortadores.lean",
+        "name": "ATK.IPortadores.FLEX.incompativel",
+        "normalized_sha256": "f7289e195554ad43a55eeec535f6a55a04379789fb12ff22b5e0d250edafc8ed"
+      },
+      "current_declaration": {
+        "path": "atk-kernel/ATK/IPortadores.lean",
+        "name": "ATK.IPortadores.FLEX.incompativel",
+        "line": 565,
+        "source_sha256": "0542c35edd12bd8eef19aa6c4c5680f10668106c01844df9e1490c8a4307deee",
+        "raw_hypotheses": "",
+        "raw_conclusion": "¬ ∃ f : KI → RI, (∀ a, f (ofReal a) = ExactValue.determined a) ∧ f I = ExactValue.indeterminate ∧ (∀ x y, f (add x y) = addI (f x) (f y)) ∧ (∀ x y, f (mul x y) = mulI (f x) (f y))"
+      },
+      "diagnosis": "EXACTVALUE_MIGRATION_AND_MALFORMED_LEGACY_RULE",
+      "disposition": "Do not restore broken Horn edge. Current statement is a closed negated existential, not a Horn implication. Audit full statement in kernel, represent it as opaque fact, and use explicit legacy transport only if needed.",
+      "legacy_transport_note": "Use exactValueEquivOption ℝ and addI_legacy/mulI_legacy plus injectivity/surjectivity; map hypothetical model f by equivalence inverse. No claim of global graph normalization.",
+      "kernel_replay": "PENDING_CURRENT_PIN; independent source confirmation only"
+    },
+    {
+      "classification_original": "RAW_CONCLUSION_CHANGED",
+      "legacy_rule": {
+        "premises": [
+          "¬ ∃ f : ATK.IPortadores.IEA.Elem"
+        ],
+        "conclusion": "ATK.Indeterminacy.RI, (∀ a, f (real a) = some a) ∧ (∀ x y, f (ATK.IPortadores.IEA.add x y) = ATK.Indeterminacy.addI (f x) (f y)) ∧ (∀ x y, f (ATK.IPortadores.IEA.mul x y) = ATK.Indeterminacy.mulI (f x) (f y))",
+        "path": "atk-kernel/ATK/IPortadores.lean",
+        "name": "ATK.IPortadores.IEA.incompativel",
+        "normalized_sha256": "44412404706b9dfbe09b4971551cc29178805faac34ce65dcfcff14c99d093a2"
+      },
+      "current_declaration": {
+        "path": "atk-kernel/ATK/IPortadores.lean",
+        "name": "ATK.IPortadores.IEA.incompativel",
+        "line": 389,
+        "source_sha256": "0542c35edd12bd8eef19aa6c4c5680f10668106c01844df9e1490c8a4307deee",
+        "raw_hypotheses": "",
+        "raw_conclusion": "¬ ∃ f : Elem → RI, (∀ a, f (real a) = ExactValue.determined a) ∧ (∀ x y, f (add x y) = addI (f x) (f y)) ∧ (∀ x y, f (mul x y) = mulI (f x) (f y))"
+      },
+      "diagnosis": "EXACTVALUE_MIGRATION_AND_MALFORMED_LEGACY_RULE",
+      "disposition": "Do not restore broken Horn edge. Current statement is a closed negated existential, not a Horn implication. Audit full statement in kernel, represent it as opaque fact, and use explicit legacy transport only if needed.",
+      "legacy_transport_note": "Use exactValueEquivOption ℝ and addI_legacy/mulI_legacy plus injectivity/surjectivity; map hypothetical model f by equivalence inverse. No claim of global graph normalization.",
+      "kernel_replay": "PENDING_CURRENT_PIN; independent source confirmation only"
+    },
+    {
+      "classification_original": "RAW_CONCLUSION_CHANGED",
+      "legacy_rule": {
+        "premises": [
+          "¬ ∃ f : ATK.IPortadores.KIJ.Kij"
+        ],
+        "conclusion": "ATK.Indeterminacy.RI, (∀ a, f (real a) = some a) ∧ (∀ x y, f (ATK.IPortadores.KIJ.add x y) = ATK.Indeterminacy.addI (f x) (f y)) ∧ (∀ x y, f (ATK.IPortadores.KIJ.mul x y) = ATK.Indeterminacy.mulI (f x) (f y))",
+        "path": "atk-kernel/ATK/IPortadores.lean",
+        "name": "ATK.IPortadores.KIJ.incompativel",
+        "normalized_sha256": "544b1c4b9345534beabdc725f3df083a32fdf8122eae5a867663346fa35bd1f7"
+      },
+      "current_declaration": {
+        "path": "atk-kernel/ATK/IPortadores.lean",
+        "name": "ATK.IPortadores.KIJ.incompativel",
+        "line": 319,
+        "source_sha256": "0542c35edd12bd8eef19aa6c4c5680f10668106c01844df9e1490c8a4307deee",
+        "raw_hypotheses": "",
+        "raw_conclusion": "¬ ∃ f : Kij → RI, (∀ a, f (real a) = ExactValue.determined a) ∧ (∀ x y, f (add x y) = addI (f x) (f y)) ∧ (∀ x y, f (mul x y) = mulI (f x) (f y))"
+      },
+      "diagnosis": "EXACTVALUE_MIGRATION_AND_MALFORMED_LEGACY_RULE",
+      "disposition": "Do not restore broken Horn edge. Current statement is a closed negated existential, not a Horn implication. Audit full statement in kernel, represent it as opaque fact, and use explicit legacy transport only if needed.",
+      "legacy_transport_note": "Use exactValueEquivOption ℝ and addI_legacy/mulI_legacy plus injectivity/surjectivity; map hypothetical model f by equivalence inverse. No claim of global graph normalization.",
+      "kernel_replay": "PENDING_CURRENT_PIN; independent source confirmation only"
+    },
+    {
+      "classification_original": "RAW_CONCLUSION_CHANGED",
+      "legacy_rule": {
+        "premises": [
+          "¬ ∃ f : ATK.IPortadores.ZDIV.Z"
+        ],
+        "conclusion": "ATK.Indeterminacy.RI, (∀ a, f (real a) = some a) ∧ ∀ x y, f (ATK.IPortadores.ZDIV.eadd x y) = ATK.Indeterminacy.addI (f x) (f y)",
+        "path": "atk-kernel/ATK/IPortadores.lean",
+        "name": "ATK.IPortadores.ZDIV.incompativel",
+        "normalized_sha256": "5d37d71939101b81c54e1b4265d44c99748df9e926cf2f2c178242c953db352b"
+      },
+      "current_declaration": {
+        "path": "atk-kernel/ATK/IPortadores.lean",
+        "name": "ATK.IPortadores.ZDIV.incompativel",
+        "line": 507,
+        "source_sha256": "0542c35edd12bd8eef19aa6c4c5680f10668106c01844df9e1490c8a4307deee",
+        "raw_hypotheses": "",
+        "raw_conclusion": "¬ ∃ f : Z → RI, (∀ a, f (real a) = ExactValue.determined a) ∧ ∀ x y, f (eadd x y) = addI (f x) (f y)"
+      },
+      "diagnosis": "EXACTVALUE_MIGRATION_AND_MALFORMED_LEGACY_RULE",
+      "disposition": "Do not restore broken Horn edge. Current statement is a closed negated existential, not a Horn implication. Audit full statement in kernel, represent it as opaque fact, and use explicit legacy transport only if needed.",
+      "legacy_transport_note": "Use exactValueEquivOption ℝ and addI_legacy/mulI_legacy plus injectivity/surjectivity; map hypothetical model f by equivalence inverse. No claim of global graph normalization.",
+      "kernel_replay": "PENDING_CURRENT_PIN; independent source confirmation only"
+    }
+  ],
+  "validation": "Source-level exact qualified-name and line lookup; current-pin kernel replay delegated to parent"
+}

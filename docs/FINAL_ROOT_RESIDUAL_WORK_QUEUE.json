@@ -35,8 +35,8 @@
       "internal_route": {
         "status": "OPEN_MATH",
         "external_certificate_eligible": false,
-        "target": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
-        "scope": "Same concrete DN; no external RH proof; no rate required",
+        "target": "ATK.RiemannConcrete.CompressionUnbounded",
+        "scope": "Exact residual from #495, transported via certified #475; terminal proof remains missing.",
         "reduction": {
           "id": "RH_RELATIVE_CAPTURE_IFF",
           "status": "PAPER_PROOF_NOT_KERNEL_CHECKED",
@@ -160,7 +160,9 @@
           ],
           "kernel": "NOT_RUN",
           "scope": "Conditional asymptotic implication and recurrence; no independent divergence proof"
-        }
+        },
+        "historical_target_20261222": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+        "certified_equivalence_20261230": "ATK.Oraculo.rh_iff_native_compression; rh_iff_native_dual_balance; ATK.GramSchur.rh_iff_dyadic_relative_capture"
       },
       "historical_external_status": "CERTIFIED_AT_CURRENT_PIN",
       "exact_location": {
@@ -207,6 +209,16 @@
         ],
         "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
         "terminal_status_unchanged": true
+      },
+      "terminal_reconciliation_20261230": {
+        "role": "INDEPENDENT_OPEN_TERMINAL_LEAF",
+        "type": "ATK.RiemannConcrete.CompressionUnbounded",
+        "original_type": "RH.produtor",
+        "status": "WITNESS_REQUIRED",
+        "transport": "ATK.Oraculo.rh_iff_native_compression; rh_iff_native_dual_balance; ATK.GramSchur.rh_iff_dyadic_relative_capture",
+        "exact_frontier": "∀ B : ℝ, ∃ N : ℕ, B < Σ_{n<N} exactCompression n; exactCompression n = 1−DN(n+1)/DN(n) se DN(n)≠0, senão 1. Alternativa diádica: ∀ B,∃ J, B<Σ_{j<J}(1−DN(2^(j+1))/DN(2^j)).",
+        "next_proof": "Demonstrar divergência do orçamento concreto de compressão (ou encontrar zero ζ genuíno fora da reta). Nenhuma aproximação ou normalização substitui o defeito real.",
+        "evidence_ref": "registro/oraculo/FOLHAS_RECONCILIADAS_20261230.json"
       }
     },
     {
@@ -267,6 +279,16 @@
         ],
         "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
         "terminal_status_unchanged": true
+      },
+      "terminal_reconciliation_20261230": {
+        "role": "INDEPENDENT_OPEN_TERMINAL_LEAF",
+        "type": "ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactEvenLift",
+        "original_type": "Beal.produtor",
+        "status": "WITNESS_REQUIRED",
+        "transport": "ATK.Oraculo.beal_iff_exact_even_lift; cadeia nonresidue → fourth → factor → eighth → second → third → bothThird → oddCubic → primeFive → evenLift",
+        "exact_frontier": "∀ a,b,c,x,y,z>0, x,y,z>2, coprimos e guardas residuais/Q4, a^x+b^y≠c^z. Assinaturas reduzidas: expoentes 4 ou primo ímpar.",
+        "next_proof": "Excluir integralmente o domínio residual filtrado. Q4–Q7 e FLT/B8 nas rotas que os usam permanecem sem produtor terminal geral.",
+        "evidence_ref": "registro/oraculo/FOLHAS_RECONCILIADAS_20261230.json"
       }
     },
     {
@@ -414,6 +436,14 @@
         ],
         "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
         "terminal_status_unchanged": true
+      },
+      "historical_status_20261230": "CERTIFIED_AT_CURRENT_PIN",
+      "terminal_reconciliation_20261230": {
+        "estado": "PROVED",
+        "termo": "ATK.NSCriterio.criterio",
+        "source_blob": "730764191193aca616d8a06f2d16e4752c1a8d6a",
+        "role": "INDEPENDENT_CERTIFIED_ACCESSOR",
+        "evidence_ref": "registro/oraculo/FOLHAS_RECONCILIADAS_20261230.json"
       }
     },
     {
@@ -787,6 +817,16 @@
         ],
         "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
         "terminal_status_unchanged": true
+      },
+      "terminal_reconciliation_20261230": {
+        "role": "INDEPENDENT_OPEN_TERMINAL_LEAF",
+        "type": "ATK.NSSpectralEnergyWindow.MinimalAngularResidual",
+        "original_type": "NS.produtorO3 ATK.LigacaoNS.modeloNS",
+        "status": "WITNESS_REQUIRED",
+        "transport": "ATK.Oraculo.ns_iff_minimal_angular_residual; ns_iff_oriented_angular_residual",
+        "exact_frontier": "Para ν>0, S Schwartz div S=0, se ¬PicardAngularCertificate ν hν S e angularCap(4π²ν)<momentPower 1(v0S S), existe solução Fourier genuína em [0,T] e t<T com momentPower 1(v(t))≤angularCap(4π²ν)=8ν²/π.",
+        "next_proof": "Provar entrada angular para todos os dados genuínos ainda supercríticos que não têm certificado Picard; ou outra continuação global suficiente para A.",
+        "evidence_ref": "registro/oraculo/FOLHAS_RECONCILIADAS_20261230.json"
       }
     },
     {
@@ -847,6 +887,16 @@
         ],
         "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
         "terminal_status_unchanged": true
+      },
+      "terminal_reconciliation_20261230": {
+        "role": "INDEPENDENT_OPEN_TERMINAL_LEAF",
+        "type": "SATLengthRecordDivergence",
+        "original_type": "PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+        "status": "WITNESS_REQUIRED",
+        "transport": "ATK.Oraculo.pnp_iff_native_length_record; pnp_iff_north_pole",
+        "exact_frontier": "∀ A : TM2Computable cod encodeBool SATCharacteristic, Tendsto (MCore.Accumulated.lengthRecord A) atTop atTop. Equivalentemente ∀ A,K,N, ∃ w, N≤|w| ∧ (|w|+2)^K<1+runtime A w.",
+        "next_proof": "Provar a divergência universal do recorde para toda máquina correta; ou, na rota de refutação, exibir algoritmo polinomial correto. Os bloqueios de D3/G21 não estão habitados.",
+        "evidence_ref": "registro/oraculo/FOLHAS_RECONCILIADAS_20261230.json"
       }
     },
     {
@@ -969,6 +1019,17 @@
         ],
         "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
         "terminal_status_unchanged": true
+      },
+      "historical_status_20261230": "REQUIRES_INDEPENDENT_EVIDENCE",
+      "terminal_reconciliation_20261230": {
+        "estado": "DERIVED_NOT_INDEPENDENT",
+        "termo": "ATK.BSDContinuationBound.modularidade_of_refined",
+        "depende_de": "bsdO7",
+        "tipo": "∀ E : WeierstrassCurve ℚ, E.IsElliptic → ∃ F, Continuacao E F ∧ analyticOrderAt F 1 ≠ ⊤",
+        "nota": "continuação analítica e ordem finita no modelo; não modularidade completa incondicional.",
+        "role": "DERIVED_FROM_OPEN_BSD_O7",
+        "evidence_ref": "registro/oraculo/FOLHAS_RECONCILIADAS_20261230.json",
+        "note": "Legacy status denotes missing evidence for the field; role is conditional, not independent. Do not schedule separately from bsdO7."
       }
     },
     {
@@ -1113,6 +1174,14 @@
         "references": [],
         "status": "NO_DEMONSTRATED_TRANSFER",
         "terminal_status_unchanged": true
+      },
+      "historical_status_20261230": "CERTIFIED_AT_CURRENT_PIN",
+      "terminal_reconciliation_20261230": {
+        "estado": "PROVED",
+        "termo": "ATK.MordellWeilGeral.mordellWeil",
+        "source_blob": "37e28d65b0af82ce0272fd4dc9afdbac467cd12c",
+        "role": "INDEPENDENT_CERTIFIED_ACCESSOR",
+        "evidence_ref": "registro/oraculo/FOLHAS_RECONCILIADAS_20261230.json"
       }
     },
     {
@@ -1173,6 +1242,16 @@
         ],
         "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
         "terminal_status_unchanged": true
+      },
+      "terminal_reconciliation_20261230": {
+        "role": "INDEPENDENT_OPEN_TERMINAL_LEAF",
+        "type": "BSD.ponteB6 ATK.BSDRefinada.modeloCompleto",
+        "original_type": "BSD.ponteB6 ATK.BSDRefinada.modeloCompleto",
+        "status": "WITNESS_REQUIRED",
+        "transport": "ATK.Termos.BSD.decomposicao; ATK.BSDReflectionParity.b6_of_functional_sign (condicional)",
+        "exact_frontier": "∀ E : modeloCompleto.Curve, analyticRank E≤1 → rank E=analyticRank E.",
+        "next_proof": "Formalizar Gross–Zagier–Kolyvagin universal no domínio genuíno: existência dos dados quadráticos/Heegner, não torção, estimativa de posto e correspondência analítica. Não basta a paridade.",
+        "evidence_ref": "registro/oraculo/FOLHAS_RECONCILIADAS_20261230.json"
       }
     },
     {
@@ -1233,6 +1312,16 @@
         ],
         "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
         "terminal_status_unchanged": true
+      },
+      "terminal_reconciliation_20261230": {
+        "role": "INDEPENDENT_OPEN_TERMINAL_LEAF",
+        "type": "BSD.produtorO6 ATK.BSDRefinada.modeloCompleto",
+        "original_type": "BSD.produtorO6 ATK.BSDRefinada.modeloCompleto",
+        "status": "WITNESS_REQUIRED",
+        "transport": "ATK.Conditional.BSD.rankOpen_iff_eq; ATK.Termos.BSD.decomposicao",
+        "exact_frontier": "∀ E, 2≤analyticRank E → QualifiedZero .arithmeticRank (rank E−analyticRank E) [diferença em ℤ]; equivalente a igualdade de postos.",
+        "next_proof": "Demonstração geral do posto para analyticRank≥2, na família genuína; nenhuma testemunha atual cobre essa região.",
+        "evidence_ref": "registro/oraculo/FOLHAS_RECONCILIADAS_20261230.json"
       }
     },
     {
@@ -1293,6 +1382,16 @@
         ],
         "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
         "terminal_status_unchanged": true
+      },
+      "terminal_reconciliation_20261230": {
+        "role": "INDEPENDENT_OPEN_TERMINAL_LEAF",
+        "type": "ATK.BSDRefinedFiniteForced.ExactRealCrossProductGlobal",
+        "original_type": "BSD.produtorO7 ATK.BSDRefinada.modeloCompleto",
+        "status": "WITNESS_REQUIRED",
+        "transport": "ATK.Oraculo.bsd_refined_iff_real_crossProduct; bsd_refined_iff_oriented_coefficient",
+        "exact_frontier": "∀ E/ℚ elíptica, ∃ Lc : LFunctionContinued E, Re(coefLider Lc)·ordemTorsao(E)²=periodo(E)·regulador(E)·tamagawa(E)·Nat.card(sha E).",
+        "next_proof": "Identidade do coeficiente e continuação para toda curva. Não é necessário um produtor separado de finitude de Sha nesta rota.",
+        "evidence_ref": "registro/oraculo/FOLHAS_RECONCILIADAS_20261230.json"
       }
     },
     {
@@ -1351,6 +1450,16 @@
         "references": [],
         "status": "NO_DEMONSTRATED_TRANSFER",
         "terminal_status_unchanged": true
+      },
+      "terminal_reconciliation_20261230": {
+        "role": "INDEPENDENT_OPEN_TERMINAL_LEAF",
+        "type": "Hodge.ponteB5 H",
+        "original_type": "Hodge.ponteB5 H",
+        "status": "WITNESS_REQUIRED",
+        "transport": "ATK.HodgeOfficialResidual.knownCases_iff_oriented_coordinates (sob Coerente C); ATK.Termos.Hodge.decomposicao",
+        "exact_frontier": "∀ X suave projetiva,p,α classe racional Hodge, (p≤1 ∨ dim X≤p+1) → α algébrica.",
+        "next_proof": "Construir fidelidade geométrica/cohomológica completa, normalização genuína da classe de ciclo e portar Lefschetz (1,1), Lefschetz difícil e extremos para o modelo H.",
+        "evidence_ref": "registro/oraculo/FOLHAS_RECONCILIADAS_20261230.json"
       }
     },
     {
@@ -1409,6 +1518,16 @@
         "references": [],
         "status": "NO_DEMONSTRATED_TRANSFER",
         "terminal_status_unchanged": true
+      },
+      "terminal_reconciliation_20261230": {
+        "role": "INDEPENDENT_OPEN_TERMINAL_LEAF",
+        "type": "Hodge.produtorO5 H",
+        "original_type": "Hodge.produtorO5 H",
+        "status": "WITNESS_REQUIRED",
+        "transport": "ATK.HodgeOfficialResidual.middleCodimension_iff_oriented_coordinates (sob Coerente C); ATK.Conditional.Hodge.middleClassical_iff",
+        "exact_frontier": "∀ X,p,α classe Hodge racional, 2≤p ∧ p+2≤dim X → α algébrica; equivalentemente quociente racional PointResidual nulo, todas coordenadas nulas.",
+        "next_proof": "Realizar algebricamente uma base de todas as classes admissíveis nas codimensões do meio e transportar fielmente para o problema clássico.",
+        "evidence_ref": "registro/oraculo/FOLHAS_RECONCILIADAS_20261230.json"
       }
     },
     {
@@ -1467,6 +1586,16 @@
         "references": [],
         "status": "NO_DEMONSTRATED_TRANSFER",
         "terminal_status_unchanged": true
+      },
+      "terminal_reconciliation_20261230": {
+        "role": "INDEPENDENT_OPEN_TERMINAL_LEAF",
+        "type": "YM.ponteB7 Y",
+        "original_type": "YM.ponteB7 Y",
+        "status": "WITNESS_REQUIRED",
+        "transport": "ATK.Conditional.YangMills.clusterRateMargin_le_physicalGapMargin sob OSReconstruction",
+        "exact_frontier": "∀ G μ, OSAxioms G μ → IsQuantumYM G (reconstruct μ) ∧ ∀ m, ClusterRate μ m → GapAtLeast (reconstruct μ) m.",
+        "next_proof": "Modelo Y fiel de medida euclidiana/teoria Wightman 4D, axiomas OS comprovados e reconstrução com transferência do gap; não decorre de simetria ou espectro finito.",
+        "evidence_ref": "registro/oraculo/FOLHAS_RECONCILIADAS_20261230.json"
       }
     },
     {
@@ -1527,6 +1656,16 @@
         ],
         "status": "AUXILIARY_OR_POTENTIAL_APPLICATION_ONLY",
         "terminal_status_unchanged": true
+      },
+      "terminal_reconciliation_20261230": {
+        "role": "INDEPENDENT_OPEN_TERMINAL_LEAF",
+        "type": "YM.produtorO8 Y",
+        "original_type": "YM.produtorO8 Y",
+        "status": "WITNESS_REQUIRED",
+        "transport": "ATK.Conditional.YangMills.constructiveYM4D_iff_classical; ATK.ResiduoYM.O8_iff_exactClusterEnvelope",
+        "exact_frontier": "∀ G compacto simples, ∃ μ, OSAxioms G μ ∧ ∃ m>0, ClusterRate μ m; equivalente a clusterRateMargin M G>0.",
+        "next_proof": "Construção de medida 4D não trivial para todo compacto simples e passagem volume/UV ao limite contínuo com clustering positivo uniforme e fidelidade. A família finita forte acoplamento não demonstra o contínuo físico.",
+        "evidence_ref": "registro/oraculo/FOLHAS_RECONCILIADAS_20261230.json"
       }
     }
   ],
@@ -1536,12 +1675,16 @@
     "bridges": 6,
     "closed": 2,
     "certified_at_current_pin": 2,
-    "note": "Two exact internal bridges reproduced at isolated SHA 03af6064; historical external RH excluded; no global witness. Not universal-branch certification.",
+    "note": "14 historical fields: 2 already-certified accessors, 1 conditional on bsdO7 and 11 distinct open terminal fields. No new terminal proof.",
     "historical_snapshot": {
       "closed": 3,
       "certified_at_current_pin": 3,
       "note": "closed counts CLOSED* and CERTIFIED*; certified_at_current_pin counts kernel certificates at 976198e"
-    }
+    },
+    "open": 12,
+    "independent_open_leaves": 11,
+    "derived_open_fields": 1,
+    "actual_lacunas_fields": 12
   },
   "certified_in_this_run": 0,
   "final_root_status": "NOT_VERIFIED",
@@ -1647,6 +1790,67 @@
         ],
         "next_proof": "Construct the continuum 4D model satisfying OS axioms with exponential decay in the same physical sector."
       }
+    },
+    "current_frontier_20261230": {
+      "source": "registro/oraculo/FOLHAS_RECONCILIADAS_20261230.json",
+      "policy": "Reuse certified original modules already present; do not create duplicate producer files. Published B6/B5/B7 require faithful transport; O7 yields modularidade and Sha finiteness; do not schedule modularidade as an independent input.",
+      "targets": {
+        "rh": {
+          "type": "ATK.RiemannConcrete.CompressionUnbounded",
+          "required": "Demonstrar divergência do orçamento concreto de compressão (ou encontrar zero ζ genuíno fora da reta). Nenhuma aproximação ou normalização substitui o defeito real.",
+          "transport": "ATK.Oraculo.rh_iff_native_compression; rh_iff_native_dual_balance; ATK.GramSchur.rh_iff_dyadic_relative_capture"
+        },
+        "beal": {
+          "type": "ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactEvenLift",
+          "required": "Excluir integralmente o domínio residual filtrado. Q4–Q7 e FLT/B8 nas rotas que os usam permanecem sem produtor terminal geral.",
+          "transport": "ATK.Oraculo.beal_iff_exact_even_lift; cadeia nonresidue → fourth → factor → eighth → second → third → bothThird → oddCubic → primeFive → evenLift"
+        },
+        "nsO3": {
+          "type": "ATK.NSSpectralEnergyWindow.MinimalAngularResidual",
+          "required": "Provar entrada angular para todos os dados genuínos ainda supercríticos que não têm certificado Picard; ou outra continuação global suficiente para A.",
+          "transport": "ATK.Oraculo.ns_iff_minimal_angular_residual; ns_iff_oriented_angular_residual"
+        },
+        "pnp": {
+          "type": "SATLengthRecordDivergence",
+          "required": "Provar a divergência universal do recorde para toda máquina correta; ou, na rota de refutação, exibir algoritmo polinomial correto. Os bloqueios de D3/G21 não estão habitados.",
+          "transport": "ATK.Oraculo.pnp_iff_native_length_record; pnp_iff_north_pole"
+        },
+        "bsdB6": {
+          "type": "BSD.ponteB6 ATK.BSDRefinada.modeloCompleto",
+          "required": "Formalizar Gross–Zagier–Kolyvagin universal no domínio genuíno: existência dos dados quadráticos/Heegner, não torção, estimativa de posto e correspondência analítica. Não basta a paridade.",
+          "transport": "ATK.Termos.BSD.decomposicao; ATK.BSDReflectionParity.b6_of_functional_sign (condicional)"
+        },
+        "bsdO6": {
+          "type": "BSD.produtorO6 ATK.BSDRefinada.modeloCompleto",
+          "required": "Demonstração geral do posto para analyticRank≥2, na família genuína; nenhuma testemunha atual cobre essa região.",
+          "transport": "ATK.Conditional.BSD.rankOpen_iff_eq; ATK.Termos.BSD.decomposicao"
+        },
+        "bsdO7": {
+          "type": "ATK.BSDRefinedFiniteForced.ExactRealCrossProductGlobal",
+          "required": "Identidade do coeficiente e continuação para toda curva. Não é necessário um produtor separado de finitude de Sha nesta rota.",
+          "transport": "ATK.Oraculo.bsd_refined_iff_real_crossProduct; bsd_refined_iff_oriented_coefficient"
+        },
+        "hodgeB5": {
+          "type": "Hodge.ponteB5 H",
+          "required": "Construir fidelidade geométrica/cohomológica completa, normalização genuína da classe de ciclo e portar Lefschetz (1,1), Lefschetz difícil e extremos para o modelo H.",
+          "transport": "ATK.HodgeOfficialResidual.knownCases_iff_oriented_coordinates (sob Coerente C); ATK.Termos.Hodge.decomposicao"
+        },
+        "hodgeO5": {
+          "type": "Hodge.produtorO5 H",
+          "required": "Realizar algebricamente uma base de todas as classes admissíveis nas codimensões do meio e transportar fielmente para o problema clássico.",
+          "transport": "ATK.HodgeOfficialResidual.middleCodimension_iff_oriented_coordinates (sob Coerente C); ATK.Conditional.Hodge.middleClassical_iff"
+        },
+        "ymB7": {
+          "type": "YM.ponteB7 Y",
+          "required": "Modelo Y fiel de medida euclidiana/teoria Wightman 4D, axiomas OS comprovados e reconstrução com transferência do gap; não decorre de simetria ou espectro finito.",
+          "transport": "ATK.Conditional.YangMills.clusterRateMargin_le_physicalGapMargin sob OSReconstruction"
+        },
+        "ymO8": {
+          "type": "YM.produtorO8 Y",
+          "required": "Construção de medida 4D não trivial para todo compacto simples e passagem volume/UV ao limite contínuo com clustering positivo uniforme e fidelidade. A família finita forte acoplamento não demonstra o contínuo físico.",
+          "transport": "ATK.Conditional.YangMills.constructiveYM4D_iff_classical; ATK.ResiduoYM.O8_iff_exactClusterEnvelope"
+        }
+      }
     }
   },
   "internal_route_counts": {
@@ -1655,7 +1859,9 @@
     "new_certified": 0,
     "external_rh_excluded": 1,
     "reproduced_internal_bridges": 2,
-    "global_witnesses": 0
+    "global_witnesses": 0,
+    "independent_open_leaves": 11,
+    "derived_open_fields": 1
   },
   "internal_capture_audit_20261216": {
     "source_commit": "03af6064ac29351c968ca05b9374e9b383a2df1b",
@@ -2211,5 +2417,31 @@
       "atk-kernel/energia-franel-evidence.json",
       "numerics/lambda_N_moebius_corrigido_cert_exato.json"
     ]
-  }
+  },
+  "terminal_reconciliation_20261230": {
+    "source": "registro/oraculo/FOLHAS_RECONCILIADAS_20261230.json",
+    "source_blob": "70da1cfc7a2b03db53b71b5f006237a482f10a18",
+    "source_pin": "e0f8d050be9aaf3afba15b09d98adb87f4e68c50",
+    "logical_source_pin": "d4636fcccfe3136cf300b043f18a61ba2c1eb83b",
+    "folhas_blob": "b3c0471e9396d66b1ce7733e1d913a71f492a56d",
+    "closedMathReal_blob": "7d4bd4d927cfb754668db02f2a30dd8ab09edf2b",
+    "oracle_PR": 495,
+    "scope": "reconciliacao de evidencias existentes; nenhum termo novo ou nova compilacao",
+    "counts": {
+      "historical_fields": 14,
+      "actual_Lacunas_fields": 12,
+      "independent_bridges_certified": 2,
+      "derived_from_open_field": 1,
+      "independent_open_leaves": 11,
+      "closed_leaves": 0,
+      "final_root": "0/7"
+    },
+    "metadata": [
+      "complete",
+      "faithful",
+      "provenance",
+      "empiricalValidation"
+    ]
+  },
+  "source_ledger_reconciliation": "docs/FINAL_ROOT_EXACT_FIELD_LEDGER_001.json#terminal_reconciliation_20261230"
 }

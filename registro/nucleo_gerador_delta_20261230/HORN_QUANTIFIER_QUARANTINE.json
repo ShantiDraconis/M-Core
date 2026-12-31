@@ -1,0 +1,322 @@
+{
+  "schema": "mcore.source-parser-audit.v1",
+  "pin": "34f5cddbf8cb51dea57aca6272a03b7fb2c82e22",
+  "sha256_canonical": "195ca7a6b40d1056acdc75a8185bdae907f2d81b44d2949a4caf562259c8b456",
+  "scope": "Exact finite source-graph consistency only. Explicitly not a Lean elaborator or independent theorem cert; 21 are a lower bound on malformed normalization, not a completeness claim.",
+  "obvious_malformed_count": 21,
+  "obvious_malformed": [
+    {
+      "original_rule_index": 166,
+      "reference": "atk-kernel/ATK/ClosedMathCEZ.lean:122 ATK.CEZ.simetria_nao_basta",
+      "premises": [
+        "∃ f : ℂ"
+      ],
+      "conclusion": "ℂ, (∀ s, f (1 - s) = f s) ∧ (∀ s, f ((starRingEnd ℂ) s) = (starRingEnd ℂ) (f s)) ∧ ∃ ρ, f ρ = 0 ∧ ρ.re ≠ 1 / 2",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 169,
+      "reference": "atk-kernel/ATK/ClosedMathToro.lean:844 ATK.ClosedMath.transporte_falha",
+      "premises": [
+        "∃ F ATK.CEZ.G φ u : ℂ"
+      ],
+      "conclusion": "ℂ, ATK.ClosedMath.TransporteZero F ATK.CEZ.G φ u ∧ ATK.CEZ.G (φ 0) = 0 ∧ F 0 ≠ 0",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 285,
+      "reference": "atk-kernel/ATK/DuasFaces.lean:132 ATK.DuasFaces.estrutura_nao_basta",
+      "premises": [
+        "∃ D : ℕ"
+      ],
+      "conclusion": "ℝ, (∀ n, 0 ≤ D n) ∧ Antitone D ∧ (∀ n, D n - D (n + 1) = 0) ∧ ¬ Filter.Tendsto D Filter.atTop (nhds 0)",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 308,
+      "reference": "atk-kernel/ATK/Experiments/CoexistenceKernel.lean:42 ATK.Experiments.CoexistenceKernel.fde_ambos_satisfazivel",
+      "premises": [
+        "∃ v : ℕ"
+      ],
+      "conclusion": "ATK.ConvergenceLedger.V4, (ATK.ConvergenceLedger.eval v (.atom 0)).t = true ∧ (ATK.ConvergenceLedger.eval v (.neg (.atom 0))).t = true",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 356,
+      "reference": "atk-kernel/ATK/FracoesSAT.lean:30 ATK.Fracoes.SAT.clausula_sete_oitavos",
+      "premises": [
+        "∀ s : Fin 3"
+      ],
+      "conclusion": "Bool, (univ.filter (fun v : Fin 3 → Bool => ∃ i, v i = s i)).card = 7",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 357,
+      "reference": "atk-kernel/ATK/FracoesSAT.lean:35 ATK.Fracoes.SAT.clausula_falha",
+      "premises": [
+        "∀ s : Fin 3"
+      ],
+      "conclusion": "Bool, (univ.filter (fun v : Fin 3 → Bool => ∀ i, v i ≠ s i)).card = 1",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 362,
+      "reference": "atk-kernel/ATK/FracoesSATMedia.lean:120 ATK.Fracoes.SATMedia.existe_sete_oitavos",
+      "premises": [
+        "∀ c, Function.Injective (vars c)",
+        "∃ v : Fin n"
+      ],
+      "conclusion": "Bool, 7 * m ≤ 8 * ATK.Fracoes.SATMedia.numSat vars sgn v",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 378,
+      "reference": "atk-kernel/ATK/HypergraphTermination.lean:63 ATK.HypergraphTermination.monotone_can_stall",
+      "premises": [
+        "∃ K : ℕ"
+      ],
+      "conclusion": "Finset Unit, (∀ n, K (n + 1) ⊆ K n) ∧ ∀ n, K n ≠ ∅",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 482,
+      "reference": "atk-kernel/ATK/LinhasNovasIII.lean:115 ATK.LinhasNovas.Involucao.strictAnti_involutive_nao_afim",
+      "premises": [
+        "∃ f : ℝ"
+      ],
+      "conclusion": "ℝ, StrictAnti f ∧ Function.Involutive f ∧ ∀ a : ℝ, f ≠ fun x => a - x",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 503,
+      "reference": "atk-kernel/ATK/N6QuartetUniformConvergence.lean:97 ATK.N6FiniteFactors.quartet_approximants",
+      "premises": [
+        "ℕ → ℂ",
+        "∀ i, ρ i ≠ 0",
+        "∀ i, (ρ i).im^2 ≤ 1/4",
+        "Summable (fun n => ‖(ρ n)⁻¹‖^2)",
+        "∃ p : ℕ"
+      ],
+      "conclusion": "ℝ[X], (∀ n, p n ≠ 0) ∧ (∀ n z, z ∈ ((p n).map (algebraMap ℝ ℂ)).roots → z.im^2 ≤ 1/4) ∧ (∀ z0 r, TendstoUniformlyOn (fun n z => ((p n).map (algebraMap ℝ ℂ)).eval z) (fun z => ∏' i, ((ATK.N6FiniteFactors.quartet (ρ i)).map (algebraMap ℝ ℂ)).eval z) Filter.atTop (closedBall z0 r))",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 504,
+      "reference": "atk-kernel/ATK/N6QuartetUniformConvergence.lean:149 ATK.N6FiniteFactors.orbit_approximants",
+      "premises": [
+        "ℕ → ℂ",
+        "ℕ → Bool",
+        "∀ i, ρ i ≠ 0",
+        "∀ i, (ρ i).im^2 ≤ 1/4",
+        "∀ i, axis i = true → (ρ i).re = 0 ∨ (ρ i).im = 0",
+        "Summable (fun n => ‖(ρ n)⁻¹‖^2)",
+        "∃ p : ℕ"
+      ],
+      "conclusion": "ℝ[X], (∀ n, p n ≠ 0) ∧ (∀ n z, z ∈ ((p n).map (algebraMap ℝ ℂ)).roots → z.im^2 ≤ 1/4) ∧ (∀ z0 r, TendstoUniformlyOn (fun n z => ((p n).map (algebraMap ℝ ℂ)).eval z) (fun z => ∏' i, ((ATK.N6FiniteFactors.orbitFactor (axis i) (ρ i)).map (algebraMap ℝ ℂ)).eval z) Filter.atTop (closedBall z0 r))",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 537,
+      "reference": "atk-kernel/ATK/NSScalarEnergyCounterexample.lean:202 ATK.NSScalarEnergyCounterexample.scalar_constraints_insufficient",
+      "premises": [
+        "∃ Y En Z St : ℝ"
+      ],
+      "conclusion": "ℝ, (∀ t, 0 ≤ t → t < 1 → 0 < En t ∧ 0 < Y t ∧ HasDerivAt En (-2*Y t) t ∧ HasDerivAt Y (2*(St t-Z t)) t ∧ Y t^2 ≤ En t*Z t ∧ St t^4 ≤ Y t^3*Z t^3) ∧ IntervalIntegrable Y volume 0 1 ∧ (∀ B : ℝ, ∃ t, 0 ≤ t ∧ t < 1 ∧ B < Y t) ∧ ¬ IntervalIntegrable (fun t => (St t-Z t)/Y t) volume 0 1",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 589,
+      "reference": "atk-kernel/ATK/PonteModularCurva32.lean:598 ATK.PonteModularCurva32.bsd_posto_curva32_completo",
+      "premises": [
+        "∃ G : ℂ"
+      ],
+      "conclusion": "ℂ, Continuacao ATK.CongruentCurve.E G ∧ (∀ G' : ℂ → ℂ, Continuacao ATK.CongruentCurve.E G' → G' = G) ∧ G 1 ≠ 0 ∧ analyticOrderAt G 1 = postoMW ATK.CongruentCurve.E",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 671,
+      "reference": "atk-kernel/ATK/RelacionalI.lean:250 ATK.RelacionalI.contrai_nao_implica_preserva",
+      "premises": [
+        "∃ T : ATK.RelacionalI.Relacao K"
+      ],
+      "conclusion": "ATK.RelacionalI.Relacao K, ATK.RelacionalI.Contrai T ∧ ¬ ATK.RelacionalI.PreservaEquiv T",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 672,
+      "reference": "atk-kernel/ATK/RelacionalI.lean:285 ATK.RelacionalI.preserva_nao_implica_contrai",
+      "premises": [
+        "∃ T : ATK.RelacionalI.Relacao L"
+      ],
+      "conclusion": "ATK.RelacionalI.Relacao L, ATK.RelacionalI.PreservaEquiv T ∧ ¬ ATK.RelacionalI.Contrai T",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 773,
+      "reference": "atk-kernel/ATK/TeoremaGlobal.lean:41 ATK.TeoremaGlobal.integracao_sem_conteudo",
+      "premises": [
+        "∃ ATK.ClosedMath.H T : Fin 7"
+      ],
+      "conclusion": "Prop, (∀ i, ATK.ClosedMath.H i → T i) ∧ ¬ ∀ i, T i",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 849,
+      "reference": "atk-kernel/ATK/TruncamentoToeplitz.lean:386 ATK.TruncToep.volta_ingenua_invalida",
+      "premises": [
+        "∃ a : ℕ"
+      ],
+      "conclusion": "ℝ, 0 < ATK.TruncToep.D2 (ATK.TruncToep.fluxo a 1) 0 ∧ ATK.TruncToep.D2 a 0 < 0",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 877,
+      "reference": "atk-kernel/ATK/UniversalResidualIdentity.lean:16 Shanti.UniversalResidualIdentity.noAutomaticClosure",
+      "premises": [
+        "∃ A B : Unit"
+      ],
+      "conclusion": "Prop, ¬ A () ∧ ¬ B ()",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 922,
+      "reference": "atk-kernel/ATK/ZeroClasses/Componentes.lean:286 ATK.ZeroClasses.Componentes.simetria_sem_fora",
+      "premises": [
+        "∃ F : ℂ"
+      ],
+      "conclusion": "ℂ, (∀ s, F (1 - s) = F s) ∧ (∀ s, F (conj s) = conj (F s)) ∧ (∀ s, F s = 0 → s.re = 1 / 2) ∧ ∀ T : ℝ, ∃ s, F s = 0 ∧ T < s.im",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 934,
+      "reference": "atk-kernel/ATK/ZeroClasses/Forcar.lean:366 ATK.ZeroClasses.Forcar.exemplo_unsat",
+      "premises": [
+        "∀ x : Fin 1"
+      ],
+      "conclusion": "Bool, 1 ≤ ATK.ZeroClasses.Forcar.Rphi [[((0 : Fin 1), true)], [((0 : Fin 1), false)]] x",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    },
+    {
+      "original_rule_index": 938,
+      "reference": "atk-kernel/ATK/ZeroClasses/Hadamard.lean:152 ATK.ZeroClasses.Hadamard.existe_g",
+      "premises": [
+        "∃ g : ℂ"
+      ],
+      "conclusion": "ℂ, Differentiable ℂ g ∧ ∀ z, ATK.BaseRiemannXi.riemannXi z = ATK.ZeroClasses.Canonico.Pcan z * cexp (g z)",
+      "reason": "ill-formed quantifier premise split at arrow; no binder-closing comma",
+      "conclusion_in_backward_slice": false
+    }
+  ],
+  "quarantine": {
+    "remaining_rules": 1143,
+    "unchanged_candidates": 23,
+    "all_malformed_conclusions_outside_slice": true,
+    "same_minimum_sets": true,
+    "minimum": 15,
+    "mandatory": [
+      "ATK.BealDarmonMerel.DarmonMerel",
+      "ATK.BohrLandau.CrescimentoN",
+      "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto",
+      "ATK.Conditional.Hodge.HodgeModel",
+      "ATK.Conditional.Hodge.KnownCases",
+      "ATK.Conditional.Hodge.MiddleCodimension",
+      "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound",
+      "ATK.Conditional.Riemann.UniformLogBound",
+      "ATK.Conditional.YangMills.ConstructiveYM4D",
+      "ATK.Conditional.YangMills.OSReconstruction",
+      "ATK.Conditional.YangMills.YMModel",
+      "ATK.LigacaoBSD.modeloPosto"
+    ],
+    "minimum_sets": [
+      [
+        "ATK.BealDarmonMerel.DarmonMerel",
+        "ATK.BealFermatDescent.ExclusaoResidualDescida",
+        "ATK.BohrLandau.CrescimentoN",
+        "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto",
+        "ATK.Conditional.Hodge.HodgeModel",
+        "ATK.Conditional.Hodge.KnownCases",
+        "ATK.Conditional.Hodge.MiddleCodimension",
+        "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound",
+        "ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+        "ATK.Conditional.Riemann.UniformLogBound",
+        "ATK.Conditional.YangMills.ConstructiveYM4D",
+        "ATK.Conditional.YangMills.OSReconstruction",
+        "ATK.Conditional.YangMills.YMModel",
+        "ATK.LigacaoBSD.ClayBSD",
+        "ATK.LigacaoBSD.modeloPosto"
+      ],
+      [
+        "ATK.BealDarmonMerel.DarmonMerel",
+        "ATK.BealFermatDescent.ExclusaoResidualDescida",
+        "ATK.BohrLandau.CrescimentoN",
+        "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto",
+        "ATK.Conditional.Hodge.HodgeModel",
+        "ATK.Conditional.Hodge.KnownCases",
+        "ATK.Conditional.Hodge.MiddleCodimension",
+        "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound",
+        "ATK.Conditional.Riemann.UniformLogBound",
+        "ATK.Conditional.YangMills.ConstructiveYM4D",
+        "ATK.Conditional.YangMills.OSReconstruction",
+        "ATK.Conditional.YangMills.YMModel",
+        "ATK.LigacaoBSD.ClayBSD",
+        "ATK.LigacaoBSD.modeloPosto",
+        "ATK.LigacaoPNP.PneNP"
+      ],
+      [
+        "ATK.BealDarmonMerel.DarmonMerel",
+        "ATK.BohrLandau.CrescimentoN",
+        "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto",
+        "ATK.Conditional.Beal.BealConjecture",
+        "ATK.Conditional.Hodge.HodgeModel",
+        "ATK.Conditional.Hodge.KnownCases",
+        "ATK.Conditional.Hodge.MiddleCodimension",
+        "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound",
+        "ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+        "ATK.Conditional.Riemann.UniformLogBound",
+        "ATK.Conditional.YangMills.ConstructiveYM4D",
+        "ATK.Conditional.YangMills.OSReconstruction",
+        "ATK.Conditional.YangMills.YMModel",
+        "ATK.LigacaoBSD.ClayBSD",
+        "ATK.LigacaoBSD.modeloPosto"
+      ],
+      [
+        "ATK.BealDarmonMerel.DarmonMerel",
+        "ATK.BohrLandau.CrescimentoN",
+        "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto",
+        "ATK.Conditional.Beal.BealConjecture",
+        "ATK.Conditional.Hodge.HodgeModel",
+        "ATK.Conditional.Hodge.KnownCases",
+        "ATK.Conditional.Hodge.MiddleCodimension",
+        "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound",
+        "ATK.Conditional.Riemann.UniformLogBound",
+        "ATK.Conditional.YangMills.ConstructiveYM4D",
+        "ATK.Conditional.YangMills.OSReconstruction",
+        "ATK.Conditional.YangMills.YMModel",
+        "ATK.LigacaoBSD.ClayBSD",
+        "ATK.LigacaoBSD.modeloPosto",
+        "ATK.LigacaoPNP.PneNP"
+      ]
+    ],
+    "trace_entries": 24
+  }
+}

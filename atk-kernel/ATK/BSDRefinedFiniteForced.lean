@@ -1,3 +1,4 @@
+import ATK.LURNI
 import ATK.BSDContinuationBound
 import ATK.BSDCoefLider
 
@@ -867,4 +868,46 @@ theorem periodTruncationError_normalized_limit (E : WeierstrassCurve ℚ) (hE : 
 #print axioms cubic_normalized_limit
 #print axioms periodTail_squeeze_constants
 #print axioms periodTail_normalized_limit
+end ATK.BSDRefinedFiniteForced
+
+namespace ATK.BSDRefinedFiniteForced
+open ATK.BSDRefinada ATK.BSDInvariantes ATK.L4Base ATK.LURNI
+
+/-- Genuine analytic cross-product is nonzero. No extra scale-domain
+hypothesis is needed for its normalized comparison with the arithmetic side. -/
+theorem real_crossProduct_nonzero {E : WeierstrassCurve ℚ} (hE : E.IsElliptic) (Lc : LFunctionContinued E) :
+    (coefLider Lc).re * (ordemTorsao E : ℝ)^2 ≠ 0 := by
+  let _ := hE
+  exact mul_ne_zero (coefficient_real_nonzero Lc)
+    (pow_ne_zero 2 (Nat.cast_ne_zero.mpr (Nat.pos_iff_ne_zero.mp (ordemTorsao_pos E))))
+
+theorem crossProduct_iff_balance_one {E : WeierstrassCurve ℚ} (hE : E.IsElliptic) (Lc : LFunctionContinued E) :
+    (coefLider Lc).re * (ordemTorsao E : ℝ)^2 = realArithmeticProduct E ↔
+    realBalance ((coefLider Lc).re * (ordemTorsao E : ℝ)^2)
+      (realArithmeticProduct E) = 1 :=
+  (real_balance_eq_one_iff (Or.inl (real_crossProduct_nonzero hE Lc))).symm
+
+def ExactOrientedCoefficientGlobal : Prop :=
+  ∀ E : WeierstrassCurve ℚ, E.IsElliptic → ∃ Lc : LFunctionContinued E,
+    realBalance ((coefLider Lc).re * (ordemTorsao E : ℝ)^2)
+      (realArithmeticProduct E) = 1
+
+theorem oriented_coefficient_iff_real_crossProduct :
+    ExactOrientedCoefficientGlobal ↔ ExactRealCrossProductGlobal := by
+  constructor
+  · intro h E hE
+    obtain ⟨Lc,hLc⟩ := h E hE
+    exact ⟨Lc,(crossProduct_iff_balance_one hE Lc).mpr hLc⟩
+  · intro h E hE
+    obtain ⟨Lc,hLc⟩ := h E hE
+    exact ⟨Lc,(crossProduct_iff_balance_one hE Lc).mp hLc⟩
+
+theorem refinedOpen_iff_oriented_coefficient :
+    ATK.Conditional.BSD.RefinedOpen modeloCompleto ↔ ExactOrientedCoefficientGlobal :=
+  refinedOpen_iff_real_crossProduct_global.trans oriented_coefficient_iff_real_crossProduct.symm
+
+#print axioms real_crossProduct_nonzero
+#print axioms crossProduct_iff_balance_one
+#print axioms oriented_coefficient_iff_real_crossProduct
+#print axioms refinedOpen_iff_oriented_coefficient
 end ATK.BSDRefinedFiniteForced

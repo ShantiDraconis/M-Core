@@ -1,11 +1,11 @@
+import ATK.CongruentCurve
 import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
 import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 
 open IsDedekindDomain NumberField WeierstrassCurve
-namespace ATK.CongruentCurve
-def E : WeierstrassCurve ℚ := ⟨0,0,0,-1,0⟩
-end ATK.CongruentCurve
+-- `ATK.CongruentCurve.E` (y² = x³ − x) vem de `ATK.CongruentCurve`; a redefinição local
+-- impedia importar os dois módulos juntos.
 namespace ATK.PonteFatoresCurva32
 def E32 (A : Type*) [CommRing A] : WeierstrassCurve A := ⟨0, 0, 0, -1, 0⟩
 

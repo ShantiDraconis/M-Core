@@ -163,14 +163,14 @@ theorem constante_gap_pos (hconn : G.Connected) (hc : 0 < c) :
 /-- Exact finite edge-weight cut, including the empty edge set. -/
 noncomputable def exactEdgeCut (G : SimpleGraph V) [DecidableRel G.Adj]
     (w : V → V → ℝ) : ℝ :=
-  (Finset.insert 1 ((Finset.univ.filter (fun x : V × V => G.Adj x.1 x.2)).image
+  (insert (1:ℝ) ((Finset.univ.filter (fun x : V × V => G.Adj x.1 x.2)).image
     (fun x => w x.1 x.2))).min' (Finset.insert_nonempty _ _)
 
 theorem exactEdgeCut_pos (hw : ∀ u v, G.Adj u v → 0 < w u v) :
     0 < exactEdgeCut G w := by
   classical
   unfold exactEdgeCut
-  apply (Finset.lt_min'_iff _).2
+  apply (Finset.lt_min'_iff _ _).2
   intro a ha
   rcases Finset.mem_insert.mp ha with h | h
   · subst a
@@ -209,7 +209,7 @@ theorem exactEdgeCut_iff (hc : c ≤ 1) :
   · intro h
     classical
     unfold exactEdgeCut
-    apply (Finset.le_min'_iff _).2
+    apply (Finset.le_min'_iff _ _).2
     intro a ha
     rcases Finset.mem_insert.mp ha with he | he
     · simpa [he] using hc

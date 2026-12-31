@@ -462,3 +462,16 @@ import ATK.VetorEstruturalRH
 import ATK.N6Folha
 import ATK.N6
 import ATK.Replay1103
+import ATK.Oraculo.HornMinimality
+import ATK.Oraculo.HornMinimumCanonical20261230
+import ATK.Oraculo.HornMinimumRecovered20261230
+import ATK.Oraculo.HornMinimumSnapshot20261230
+import ATK.Oraculo.HornRecoveredAudit20261230
+import ATK.Oraculo.HornRecoveredFactsAudit20261230
+import ATK.Oraculo.HornRecoveredUnifiedAudit20261230
+import ATK.Oraculo.HornSliceSoundness
+import ATK.Oraculo.NucleoGeradorMinimo
+import ATK.YMConstanteOtima
+import ATK.FolhasModeloAbstrato
+import ATK.KummerCociclos
+import ATK.KummerEliptica

@@ -1,9 +1,15 @@
+import ATK.GramSchur
 import ATK.FinalRootSpec
 import ATK.TerminalReductionDelta
 import ATK.TerminalWitnesses
 import ATK.NSSpectralEnergyWindow
+import ATK.NSClosedAngularProducer
+import ATK.NSMinimalAngularResidual
 import ATK.AccumulatedTolerance
 import ATK.BealQ4SecondSplit
+import ATK.BealQ4OddCubic
+import ATK.BealQ4PrimeFive
+import ATK.BealQ4EvenLifts
 import ATK.BSDRefinedFiniteForced
 
 /-!
@@ -78,6 +84,24 @@ theorem beal_iff_exact_both_third :
 
 #print axioms beal_iff_exact_both_third
 
+theorem beal_iff_exact_odd_cubic :
+    Beal.produtor ↔ ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactOddCubic :=
+  beal_iff_exact_both_third.trans ATK.BealFermatDescent.residual_both_third_iff_odd_cubic
+
+#print axioms beal_iff_exact_odd_cubic
+
+theorem beal_iff_exact_prime_five :
+    Beal.produtor ↔ ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactPrimeFive :=
+  beal_iff_exact_odd_cubic.trans ATK.BealFermatDescent.residual_odd_cubic_iff_prime_five
+
+#print axioms beal_iff_exact_prime_five
+
+theorem beal_iff_exact_even_lift :
+    Beal.produtor ↔ ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactEvenLift :=
+  beal_iff_exact_prime_five.trans ATK.BealFermatDescent.residual_prime_five_iff_even_lift
+
+#print axioms beal_iff_exact_even_lift
+
 /-- Original Navier–Stokes O3, restricted to survival beyond explicit safe
 time for data outside the zero, scale-small and Picard-reaching classes. -/
 theorem ns_iff_high_data_reach :
@@ -121,6 +145,18 @@ theorem ns_iff_above_angular_cap :
   ATK.NSSpectralEnergyWindow.O3_iff_above_angular_cap
 
 #print axioms ns_iff_above_angular_cap
+
+theorem ns_iff_no_angular_picard :
+    NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.HighDataNoAngularPicard :=
+  ATK.NSSpectralEnergyWindow.O3_iff_no_angular_picard
+
+#print axioms ns_iff_no_angular_picard
+
+theorem ns_iff_minimal_angular_residual :
+    NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.MinimalAngularResidual :=
+  ATK.NSSpectralEnergyWindow.O3_iff_minimal_angular_residual
+
+#print axioms ns_iff_minimal_angular_residual
 
 /-- The exact infinite budget of the actual SAT deciders; finite experiments
 do not inhabit this proposition. -/
@@ -221,8 +257,8 @@ theorem bsd_refined_iff_real_crossProduct :
 structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
     (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop where
   rh : ATK.RiemannConcrete.CompressionUnbounded
-  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactBothThird
-  nsO3 : ATK.NSSpectralEnergyWindow.HighDataAboveAngularCap
+  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactEvenLift
+  nsO3 : ATK.NSSpectralEnergyWindow.MinimalAngularResidual
   pnp : SATLengthRecordDivergence
   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
   bsdO6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto
@@ -237,8 +273,8 @@ theorem lacunas_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (f : FolhasAbertas H Y) :
     ATK.ClosedMathReal.Lacunas H Y where
   rh := rh_iff_native_compression.mpr f.rh
-  beal := beal_iff_exact_both_third.mpr f.beal
-  nsO3 := ns_iff_above_angular_cap.mpr f.nsO3
+  beal := beal_iff_exact_even_lift.mpr f.beal
+  nsO3 := ns_iff_minimal_angular_residual.mpr f.nsO3
   pnp := pnp_iff_native_length_record.mpr f.pnp
   modularidade := ATK.BSDContinuationBound.modularidade_of_refined (bsd_refined_iff_real_crossProduct.mpr f.bsdO7)
   bsdB6 := f.bsdB6
@@ -259,8 +295,8 @@ theorem alvo_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
 theorem folhas_de_lacunas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (l : ATK.ClosedMathReal.Lacunas H Y) :
     FolhasAbertas H Y :=
-  ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_both_third.mp l.beal,
-    ns_iff_above_angular_cap.mp l.nsO3, pnp_iff_native_length_record.mp l.pnp,
+  ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_even_lift.mp l.beal,
+    ns_iff_minimal_angular_residual.mp l.nsO3, pnp_iff_native_length_record.mp l.pnp,
     l.bsdB6, l.bsdO6, bsd_refined_iff_real_crossProduct.mp l.bsdO7, l.hodgeB5, l.hodgeO5, l.ymB7, l.ymO8⟩
 
 /-- **Testemunha final**: o `FINAL_ROOT` real é habitado exatamente quando os quatro metadados e as
@@ -308,3 +344,57 @@ end ATK.Oraculo
 #print axioms ATK.Oraculo.ns_iff_beyond_angular_critical
 
 #print axioms ATK.Oraculo.ns_iff_attained_angular_entry
+
+namespace ATK.Oraculo
+open ATK.Termos Filter Topology
+
+/-- Direct original RH consumer, using a bounded, positive,
+orientation-preserving coordinate of the actual finite defects. -/
+theorem rh_iff_native_dual_balance :
+    RH.produtor ↔ Tendsto
+      (fun N => ATK.LURNI.realBalance (ATK.Conditional.Riemann.DN N) 1) atTop (𝓝 0) :=
+  RH.exato.trans ATK.GramSchur.rh_iff_unit_dual_balance
+
+theorem ns_iff_oriented_angular_residual :
+    NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.OrientedAngularResidual :=
+  ns_iff_minimal_angular_residual.trans ATK.NSSpectralEnergyWindow.oriented_angular_iff_minimal.symm
+
+theorem bsd_refined_iff_oriented_coefficient :
+    BSD.produtorO7 ATK.BSDRefinada.modeloCompleto ↔
+      ATK.BSDRefinedFiniteForced.ExactOrientedCoefficientGlobal :=
+  bsd_refined_iff_real_crossProduct.trans ATK.BSDRefinedFiniteForced.oriented_coefficient_iff_real_crossProduct.symm
+
+/-- The pole of positive divergence for the genuine natural SAT record;
+the other pole must not be mistaken for a polynomial-time lower bound. -/
+def SATNorthPole : Prop :=
+  ∀ A : Turing.TM2Computable ATK.LigacaoPNP.cod Computability.encodeBool SATCharacteristic,
+    Tendsto (fun n => ATK.LURNI.realDominance (MCore.Accumulated.lengthRecord A n : ℝ) 1)
+      atTop (𝓝 1)
+
+theorem satNorthPole_iff_lengthRecord : SATNorthPole ↔ SATLengthRecordDivergence := by
+  constructor
+  · intro h A
+    have hdiv := (ATK.LURNI.real_dominance_unit_divergence_iff
+      (fun n => (MCore.Accumulated.lengthRecord A n : ℝ))
+      (fun _ => Nat.cast_nonneg _)).mp (h A)
+    apply tendsto_atTop.mpr
+    intro b
+    have he := tendsto_atTop.mp hdiv (b:ℝ)
+    filter_upwards [he] with n hn
+    exact_mod_cast hn
+  · intro h A
+    apply (ATK.LURNI.real_dominance_unit_divergence_iff
+      (fun n => (MCore.Accumulated.lengthRecord A n : ℝ))
+      (fun _ => Nat.cast_nonneg _)).mpr
+    exact tendsto_natCast_atTop_atTop.comp (h A)
+
+theorem pnp_iff_north_pole :
+    PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT ↔ SATNorthPole :=
+  pnp_iff_native_length_record.trans satNorthPole_iff_lengthRecord.symm
+
+#print axioms rh_iff_native_dual_balance
+#print axioms ns_iff_oriented_angular_residual
+#print axioms bsd_refined_iff_oriented_coefficient
+#print axioms satNorthPole_iff_lengthRecord
+#print axioms pnp_iff_north_pole
+end ATK.Oraculo

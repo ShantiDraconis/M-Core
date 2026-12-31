@@ -104,7 +104,7 @@ theorem mixed_null_iff {f : B × X → ℂ}
     filter_upwards [h] with b hb'
     change ‖amplitude ν f b‖^2 = 0 at hb'
     change amplitude ν f b = 0
-    exact norm_eq_zero.mp (pow_eq_zero hb')
+    exact norm_eq_zero.mp ((pow_eq_zero_iff two_ne_zero).mp hb')
   · intro h
     filter_upwards [h] with b hb'
     change amplitude ν f b = 0 at hb'

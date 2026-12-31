@@ -1,0 +1,83 @@
+--- a/atk-kernel/mcnf/fechamento_equivalencia.py
++++ b/atk-kernel/mcnf/fechamento_equivalencia.py
+@@ -160,6 +160,45 @@
+     return out if d == 0 else None
+ 
+ 
++def outer_horn_split(text):
++    """Conservative syntactic cut for a *single* apparent outer connective.
++
++    Do not split a quantified expression, a lambda, or a scope-sensitive term
++    at its inner arrows. Do not guess associativity/precedence of multiple
++    outer arrows/equivalences: preserve the complete formula as an opaque
++    atom and require separate typed replay to obtain its implications.
++
++    This is not an elaborator. A successful text cut is only a candidate
++    logical edge, never a proof of the Lean type of either side.
++    """
++    depth = 0
++    operators = []
++    top_level = []
++    for i, c in enumerate(text):
++        if c in "([{⟨⦃":
++            if depth == 0:
++                top_level.append(" ")
++            depth += 1
++        elif c in ")]}⟩⦄":
++            depth -= 1
++            if depth < 0:
++                return None
++            if depth == 0:
++                top_level.append(" ")
++        elif depth == 0:
++            top_level.append(c)
++            if c in "→↔":
++                operators.append((i, c))
++    if depth != 0 or len(operators) != 1:
++        return None
++    scope = "".join(top_level)
++    if re.search(r"[∀∃λ]|\b(?:fun|let|if|match|by)\b", scope):
++        return None
++    i, op = operators[0]
++    a, b = text[:i].strip(), text[i + 1:].strip()
++    return (op, a, b) if a and b else None
++
++
+ def main():
+     arqs = ler_arquivos()
+     recovery = verified_recovery()
+@@ -225,6 +264,23 @@
+                 continue
+             ref = f"{os.path.relpath(f, RAIZ)}:{src[:m.start()].count(chr(10)) + 1} {nome}"
+             c = norm(concl, ns, opens, set())
++            # Opt-in candidate extraction; default legacy mode is untouched
++            # so old/new checkpoints remain directly reproducible.
++            if "--guard-outer" in sys.argv:
++                c = c.strip()
++                cut_outer = outer_horn_split(c)
++                if cut_outer is not None:
++                    op, a, b = cut_outer
++                    if op == "↔":
++                        regras.append((tuple(hips), a, b, ref))
++                        regras.append((tuple(hips), b, a, ref))
++                    else:
++                        regras.append((tuple(hips), a, b, ref))
++                elif hips:
++                    regras.append((tuple(hips), "", c, ref))
++                else:
++                    provados.setdefault(c, ref)
++                continue
+             alvo = dp.alvo(c)
+             partes = c.split(" ↔ ")
+             if len(partes) == 2 and "↔" not in partes[0] and "↔" not in partes[1] and "(" not in c[:1]:
+@@ -368,7 +424,9 @@
+         # is not a proof of the parsed types or of their inhabitation.
+         i = sys.argv.index("--export-horn")
+         payload = {
+-            "scope": "legacy source-level Horn extraction; requires typed replay for mathematical acceptance",
++            "scope": ("guarded source-level candidate Horn extraction; requires typed replay for mathematical acceptance"
++                      if "--guard-outer" in sys.argv else
++                      "legacy source-level Horn extraction; requires typed replay for mathematical acceptance"),
+             "stats": out["grafo"], "unary_basis": out["B_H"],
+             "facts": provados,
+             "rules": [{"premises": list(hs) + ([a] if a else []),

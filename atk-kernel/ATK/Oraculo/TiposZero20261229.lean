@@ -134,7 +134,7 @@ theorem PRH_mono : ∀ n m, n ≤ m → PRH n → PRH m := fun n m h ⟨ρ, hρ�
   ⟨ρ, hρ.trans (by exact_mod_cast h)⟩
 
 theorem rh_iff_nunca : ATK.Termos.RH.produtor ↔ ∀ N, ¬ PRH N := by
-  unfold ATK.Termos.RH.produtor
+  rw [ATK.Termos.RH.produtor_iff_empty]
   constructor
   · rintro h N ⟨ρ, -⟩; exact h.false ρ
   · intro h; refine ⟨fun ρ => h ⌈|ρ.1.im|⌉₊ ⟨ρ, Nat.le_ceil _⟩⟩
