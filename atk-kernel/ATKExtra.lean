@@ -476,6 +476,7 @@ import ATK.BSDSelmerRankBound20261231
 import ATK.LEGI.YMRazoesDirecao20261231
 import ATK.SGD.AttackTheorems
 import ATK.RHJanelasDefeito20261231
+import ATK.BSDO7Esqueleto20261231
 -- PR #504 (outra frente) convertido à convenção do #461
 import ATK.BSDCompletionEmbedding20261230
 import ATK.BSDCompletionInertiaRange20261230
