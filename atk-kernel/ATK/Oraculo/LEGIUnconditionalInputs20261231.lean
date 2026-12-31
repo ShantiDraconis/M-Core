@@ -41,6 +41,10 @@ structure UnconditionalInputs : Prop where
   coprimePrecision :
     ∀ a b c x y z : ℕ, 0<x → 0<y → 0<z → a.Coprime b → a^x+b^y=c^z →
       ATK.BealCoprimeExponentPrecision.PrecisionRestriction a b c x y z
+  unitOddEvenOutputExclusion :
+    ∀ b c y z : ℕ, 0<b → Odd b → 2≤y → 2∣z → 1+b^y≠c^z
+  unitPrimePowerEvenOutputExclusion :
+    ∀ p k c y z : ℕ, p.Prime → 2<z → 2∣z → 1+(p^k)^y≠c^z
   continuationSummability :
     ∀ (E : WeierstrassCurve ℚ) (F : ℂ → ℂ) (s : ℂ),
       ATK.LigacaoBSD.Continuacao E F → 3/2<s.re →
@@ -63,6 +67,8 @@ theorem unconditionalInputs : UnconditionalInputs where
   dyadicPrimePowerExclusion := fun _ _ _ _ _ _ _ => difference_prime_power_base_excluded
   sixSixTwoExclusion := fun _ _ _ _ _ _ => no_solution_six_six_two_recovered
   coprimePrecision := fun _ _ _ _ _ _ => ATK.BealCoprimeExponentPrecision.precision_restriction_of_solution
+  unitOddEvenOutputExclusion := fun _ _ _ _ => ATK.BealUnitEvenOutput.unit_odd_even_output_excluded
+  unitPrimePowerEvenOutputExclusion := fun _ _ _ _ _ => ATK.BealUnitEvenOutput.unit_prime_power_even_output_excluded
   continuationSummability := fun _ _ s h hs => ATK.BSDContinuationSummability.summable_of_continuation h (s:=s) hs
 
 /-- Integrates the real mathematical inputs with the original producer,

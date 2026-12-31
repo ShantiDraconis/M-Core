@@ -8,11 +8,11 @@
       "field": "rh",
       "actual_native_type": "ATK.RiemannConcrete.CompressionUnbounded",
       "source_pin": "f90b768422f11050a20d267a33c68bb06bffae8e",
-      "source_blob": "bd558856b13097d99edcfbab565a206f39848f82",
+      "source_blob": "41ab299758f31a6f20c24c548e8a1aac893094fe",
       "source_path": "atk-kernel/ATK/Oraculo/FolhasLEGI20261230.lean",
       "transport": "rh_exact",
       "terminal_consumer": "ATK.Oraculo.LEGI.original_terminal_terms_of_LEGI",
-      "residual_obstruction": "CompressionUnbounded concrete: prove cumulative capture diverges; Burnol floor is lower bound, not RH",
+      "residual_obstruction": "all-m cutoff norm m²/L certified; actual co-Poisson membership, projection and concrete cumulative compression divergence still open",
       "proof": {
         "status": "UNCONDITIONAL_TERM_NOT_PRODUCED"
       },
@@ -23,19 +23,24 @@
         "ATK.BurnolNormalizedPhasePole20261231",
         "ATK.BurnolHilbertCutoff20261231"
       ],
-      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
+      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM",
+      "source_parent_pin_round524": "ef86bcee51d1b8b0bfed0766ceabaf76b6db2362",
+      "round524_certified_auxiliary_producers": [
+        "ATK.BurnolHilbertGeneral20261231"
+      ],
+      "round524_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
     },
     {
       "id": "W02",
       "family": "Beal",
       "field": "beal",
-      "actual_native_type": "ATK.BealCoprimeExponentPrecision.ExclusaoResidualDescidaPrecisionMinimal",
+      "actual_native_type": "ATK.BealUnitEvenOutput.ExclusaoResidualDescidaUnitEvenOutput",
       "source_pin": "f90b768422f11050a20d267a33c68bb06bffae8e",
-      "source_blob": "bd558856b13097d99edcfbab565a206f39848f82",
+      "source_blob": "41ab299758f31a6f20c24c548e8a1aac893094fe",
       "source_path": "atk-kernel/ATK/Oraculo/FolhasLEGI20261230.lean",
       "transport": "beal_exact",
       "terminal_consumer": "ATK.Oraculo.LEGI.original_terminal_terms_of_LEGI",
-      "residual_obstruction": "exclude all remaining primitive tuples satisfying exact full precision, not just two strict subclasses",
+      "residual_obstruction": "exclude every surviving primitive tuple under the strict unit-even-output restriction; original Beal type transported by certified equivalence",
       "proof": {
         "status": "UNCONDITIONAL_TERM_NOT_PRODUCED"
       },
@@ -44,7 +49,14 @@
       "round523_certified_auxiliary_producers": [
         "ATK.BealUnitEvenOutput20261231"
       ],
-      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
+      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM",
+      "source_parent_pin_round524": "ef86bcee51d1b8b0bfed0766ceabaf76b6db2362",
+      "round524_certified_auxiliary_producers": [
+        "ATK.BealUnitEvenOutputRestriction20261231",
+        "ATK.BealUnitEvenOutputConsumer20261231",
+        "ATK.BealUnitEvenOutputStrict20261231"
+      ],
+      "round524_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
     },
     {
       "id": "W03",
@@ -52,7 +64,7 @@
       "field": "nsO3",
       "actual_native_type": "ATK.NSSpectralEnergyWindow.MinimalAdaptiveRestartResidual",
       "source_pin": "f90b768422f11050a20d267a33c68bb06bffae8e",
-      "source_blob": "bd558856b13097d99edcfbab565a206f39848f82",
+      "source_blob": "41ab299758f31a6f20c24c548e8a1aac893094fe",
       "source_path": "atk-kernel/ATK/Oraculo/FolhasLEGI20261230.lean",
       "transport": "ns_exact",
       "terminal_consumer": "ATK.Oraculo.LEGI.original_terminal_terms_of_LEGI",
@@ -66,7 +78,9 @@
         "ATK.NSHarmonicBandProducer20261231",
         "ATK.NSHarmonicBandEntry20261231"
       ],
-      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
+      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM",
+      "source_parent_pin_round524": "ef86bcee51d1b8b0bfed0766ceabaf76b6db2362",
+      "round524_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
     },
     {
       "id": "W04",
@@ -74,7 +88,7 @@
       "field": "pnp",
       "actual_native_type": "SATLengthRecordDivergence",
       "source_pin": "f90b768422f11050a20d267a33c68bb06bffae8e",
-      "source_blob": "bd558856b13097d99edcfbab565a206f39848f82",
+      "source_blob": "41ab299758f31a6f20c24c548e8a1aac893094fe",
       "source_path": "atk-kernel/ATK/Oraculo/FolhasLEGI20261230.lean",
       "transport": "pnp_exact",
       "terminal_consumer": "ATK.Oraculo.LEGI.original_terminal_terms_of_LEGI",
@@ -88,7 +102,14 @@
         "ATK.SGD.CNFSupport20261231",
         "ATK.SGD.CNFParameterSupport20261231"
       ],
-      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
+      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM",
+      "source_parent_pin_round524": "ef86bcee51d1b8b0bfed0766ceabaf76b6db2362",
+      "round524_refuted_route": {
+        "ledger_row": 2705,
+        "term": "MCore.Real.PNPDiscovery.sharedReadConeCollisionProducer_refuted_exact",
+        "scope": "exact original producer route refuted, no separation theorem"
+      },
+      "round524_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
     },
     {
       "id": "W05",
@@ -96,7 +117,7 @@
       "field": "bsdB6",
       "actual_native_type": "BSD.ponteB6 ATK.BSDRefinada.modeloCompleto",
       "source_pin": "f90b768422f11050a20d267a33c68bb06bffae8e",
-      "source_blob": "bd558856b13097d99edcfbab565a206f39848f82",
+      "source_blob": "41ab299758f31a6f20c24c548e8a1aac893094fe",
       "source_path": "atk-kernel/ATK/Oraculo/FolhasLEGI20261230.lean",
       "transport": "BSD.ponteB6",
       "terminal_consumer": "ATK.Oraculo.LEGI.original_terminal_terms_of_LEGI",
@@ -109,7 +130,9 @@
       "round523_certified_auxiliary_producers": [
         "ATK.BSDShaPairingRadical20261231"
       ],
-      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
+      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM",
+      "source_parent_pin_round524": "ef86bcee51d1b8b0bfed0766ceabaf76b6db2362",
+      "round524_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
     },
     {
       "id": "W06",
@@ -117,7 +140,7 @@
       "field": "bsdO6",
       "actual_native_type": "BSD.produtorO6 ATK.BSDRefinada.modeloCompleto",
       "source_pin": "f90b768422f11050a20d267a33c68bb06bffae8e",
-      "source_blob": "bd558856b13097d99edcfbab565a206f39848f82",
+      "source_blob": "41ab299758f31a6f20c24c548e8a1aac893094fe",
       "source_path": "atk-kernel/ATK/Oraculo/FolhasLEGI20261230.lean",
       "transport": "BSD.produtorO6",
       "terminal_consumer": "ATK.Oraculo.LEGI.original_terminal_terms_of_LEGI",
@@ -130,7 +153,9 @@
       "round523_certified_auxiliary_producers": [
         "ATK.BSDShaPairingRadical20261231"
       ],
-      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
+      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM",
+      "source_parent_pin_round524": "ef86bcee51d1b8b0bfed0766ceabaf76b6db2362",
+      "round524_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
     },
     {
       "id": "W07",
@@ -138,7 +163,7 @@
       "field": "bsdO7",
       "actual_native_type": "ATK.BSDRefinedFiniteResidual.ExactFiniteResidualCoefficientGlobal",
       "source_pin": "f90b768422f11050a20d267a33c68bb06bffae8e",
-      "source_blob": "bd558856b13097d99edcfbab565a206f39848f82",
+      "source_blob": "41ab299758f31a6f20c24c548e8a1aac893094fe",
       "source_path": "atk-kernel/ATK/Oraculo/FolhasLEGI20261230.lean",
       "transport": "bsdO7_exact",
       "terminal_consumer": "ATK.Oraculo.LEGI.original_terminal_terms_of_LEGI",
@@ -152,7 +177,9 @@
         "ATK.BSDShaPairingRadical20261231",
         "ATK.BSDShaPairingRefutation20261231"
       ],
-      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
+      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM",
+      "source_parent_pin_round524": "ef86bcee51d1b8b0bfed0766ceabaf76b6db2362",
+      "round524_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
     },
     {
       "id": "W08",
@@ -160,11 +187,11 @@
       "field": "hodgeB5",
       "actual_native_type": "Hodge.ponteB5 H",
       "source_pin": "f90b768422f11050a20d267a33c68bb06bffae8e",
-      "source_blob": "bd558856b13097d99edcfbab565a206f39848f82",
+      "source_blob": "41ab299758f31a6f20c24c548e8a1aac893094fe",
       "source_path": "atk-kernel/ATK/Oraculo/FolhasLEGI20261230.lean",
       "transport": "Hodge.ponteB5",
       "terminal_consumer": "ATK.Oraculo.LEGI.original_terminal_terms_of_LEGI",
-      "residual_obstruction": "glue genuine affine evaluation topology and faithful Lefschetz/cycle map",
+      "residual_obstruction": "exact incidence and finite algebraic components certified; no analytic splitting, cycle normalization, faithful original model and intermediate classes remain",
       "proof": {
         "status": "UNCONDITIONAL_TERM_NOT_PRODUCED"
       },
@@ -173,7 +200,12 @@
       "round523_certified_auxiliary_producers": [
         "ATK.HodgeGlobalEvaluation20261231"
       ],
-      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
+      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM",
+      "source_parent_pin_round524": "ef86bcee51d1b8b0bfed0766ceabaf76b6db2362",
+      "round524_certified_auxiliary_producers": [
+        "ATK.HodgeComponentIncidence20261231"
+      ],
+      "round524_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
     },
     {
       "id": "W09",
@@ -181,11 +213,11 @@
       "field": "hodgeO5",
       "actual_native_type": "Hodge.produtorO5 H",
       "source_pin": "f90b768422f11050a20d267a33c68bb06bffae8e",
-      "source_blob": "bd558856b13097d99edcfbab565a206f39848f82",
+      "source_blob": "41ab299758f31a6f20c24c548e8a1aac893094fe",
       "source_path": "atk-kernel/ATK/Oraculo/FolhasLEGI20261230.lean",
       "transport": "Hodge.produtorO5",
       "terminal_consumer": "ATK.Oraculo.LEGI.original_terminal_terms_of_LEGI",
-      "residual_obstruction": "universal rational Hodge class algebraic representation",
+      "residual_obstruction": "exact incidence and finite algebraic components certified; no analytic splitting, cycle normalization, faithful original model and intermediate classes remain",
       "proof": {
         "status": "UNCONDITIONAL_TERM_NOT_PRODUCED"
       },
@@ -194,7 +226,12 @@
       "round523_certified_auxiliary_producers": [
         "ATK.HodgeGlobalEvaluation20261231"
       ],
-      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
+      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM",
+      "source_parent_pin_round524": "ef86bcee51d1b8b0bfed0766ceabaf76b6db2362",
+      "round524_certified_auxiliary_producers": [
+        "ATK.HodgeComponentIncidence20261231"
+      ],
+      "round524_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
     },
     {
       "id": "W10",
@@ -202,7 +239,7 @@
       "field": "ymB7",
       "actual_native_type": "YM.ponteB7 Y",
       "source_pin": "f90b768422f11050a20d267a33c68bb06bffae8e",
-      "source_blob": "bd558856b13097d99edcfbab565a206f39848f82",
+      "source_blob": "41ab299758f31a6f20c24c548e8a1aac893094fe",
       "source_path": "atk-kernel/ATK/Oraculo/FolhasLEGI20261230.lean",
       "transport": "YM.ponteB7",
       "terminal_consumer": "ATK.Oraculo.LEGI.original_terminal_terms_of_LEGI",
@@ -215,7 +252,9 @@
       "round523_certified_auxiliary_producers": [
         "ATK.YMContinuumSpectralSupport20261231"
       ],
-      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
+      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM",
+      "source_parent_pin_round524": "ef86bcee51d1b8b0bfed0766ceabaf76b6db2362",
+      "round524_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
     },
     {
       "id": "W11",
@@ -223,7 +262,7 @@
       "field": "ymO8",
       "actual_native_type": "YM.produtorO8 Y",
       "source_pin": "f90b768422f11050a20d267a33c68bb06bffae8e",
-      "source_blob": "bd558856b13097d99edcfbab565a206f39848f82",
+      "source_blob": "41ab299758f31a6f20c24c548e8a1aac893094fe",
       "source_path": "atk-kernel/ATK/Oraculo/FolhasLEGI20261230.lean",
       "transport": "YM.produtorO8",
       "terminal_consumer": "ATK.Oraculo.LEGI.original_terminal_terms_of_LEGI",
@@ -236,10 +275,14 @@
       "round523_certified_auxiliary_producers": [
         "ATK.YMContinuumSpectralSupport20261231"
       ],
-      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
+      "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM",
+      "source_parent_pin_round524": "ef86bcee51d1b8b0bfed0766ceabaf76b6db2362",
+      "round524_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
     }
   ],
   "proved": 0,
   "total": 11,
-  "round523_parent_pin": "c2c31ecb31e40512c394e91ddd0aa3906d58d860"
+  "round523_parent_pin": "c2c31ecb31e40512c394e91ddd0aa3906d58d860",
+  "source_parent_pin_round524": "ef86bcee51d1b8b0bfed0766ceabaf76b6db2362",
+  "source_blob_round524": "41ab299758f31a6f20c24c548e8a1aac893094fe"
 }

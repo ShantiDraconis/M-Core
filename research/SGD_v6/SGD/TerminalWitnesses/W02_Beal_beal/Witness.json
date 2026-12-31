@@ -2,13 +2,13 @@
   "id": "W02",
   "family": "Beal",
   "field": "beal",
-  "actual_native_type": "ATK.BealCoprimeExponentPrecision.ExclusaoResidualDescidaPrecisionMinimal",
+  "actual_native_type": "ATK.BealUnitEvenOutput.ExclusaoResidualDescidaUnitEvenOutput",
   "source_pin": "f90b768422f11050a20d267a33c68bb06bffae8e",
-  "source_blob": "bd558856b13097d99edcfbab565a206f39848f82",
+  "source_blob": "41ab299758f31a6f20c24c548e8a1aac893094fe",
   "source_path": "atk-kernel/ATK/Oraculo/FolhasLEGI20261230.lean",
   "transport": "beal_exact",
   "terminal_consumer": "ATK.Oraculo.LEGI.original_terminal_terms_of_LEGI",
-  "residual_obstruction": "exclude all remaining primitive tuples satisfying exact full precision, not just two strict subclasses",
+  "residual_obstruction": "exclude every surviving primitive tuple under the strict unit-even-output restriction; original Beal type transported by certified equivalence",
   "proof": {
     "status": "UNCONDITIONAL_TERM_NOT_PRODUCED"
   },
@@ -17,5 +17,12 @@
   "round523_certified_auxiliary_producers": [
     "ATK.BealUnitEvenOutput20261231"
   ],
-  "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
+  "round523_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM",
+  "source_parent_pin_round524": "ef86bcee51d1b8b0bfed0766ceabaf76b6db2362",
+  "round524_certified_auxiliary_producers": [
+    "ATK.BealUnitEvenOutputRestriction20261231",
+    "ATK.BealUnitEvenOutputConsumer20261231",
+    "ATK.BealUnitEvenOutputStrict20261231"
+  ],
+  "round524_terminal_state": "OPEN_NO_UNCONDITIONAL_TERM"
 }

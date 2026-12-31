@@ -2,7 +2,7 @@ import ATK.Termos
 import ATK.ModeloPNP
 import ATK.GramSchur
 import ATK.AccumulatedTolerance
-import ATK.BealCoprimeExponentPrecisionMinimal20261231
+import ATK.BealUnitEvenOutputConsumer20261231
 import ATK.NSAdaptiveRestartResidual20261230
 import ATK.BSDRefinedFiniteResidual20261230
 
@@ -15,8 +15,8 @@ open ATK.Termos Filter Topology
 theorem rh_exact : RH.produtor ↔ ATK.RiemannConcrete.CompressionUnbounded :=
   RH.exato.trans ATK.GramSchur.rh_iff_original_compressionUnbounded
 
-theorem beal_exact : Beal.produtor ↔ ATK.BealCoprimeExponentPrecision.ExclusaoResidualDescidaPrecisionMinimal :=
-  ATK.BealCoprimeExponentPrecision.descent_iff_precision_minimal
+theorem beal_exact : Beal.produtor ↔ ATK.BealUnitEvenOutput.ExclusaoResidualDescidaUnitEvenOutput :=
+  ATK.BealUnitEvenOutput.descent_iff_unit_even_output
 
 theorem ns_exact : NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.MinimalAdaptiveRestartResidual :=
   ATK.NSSpectralEnergyWindow.O3_iff_minimal_adaptive_restart_residual
@@ -79,7 +79,7 @@ structure OriginalTerminalTerms (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
 structure FolhasLEGI (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
     (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) : Prop where
   rh : ATK.RiemannConcrete.CompressionUnbounded
-  beal : ATK.BealCoprimeExponentPrecision.ExclusaoResidualDescidaPrecisionMinimal
+  beal : ATK.BealUnitEvenOutput.ExclusaoResidualDescidaUnitEvenOutput
   nsO3 : ATK.NSSpectralEnergyWindow.MinimalAdaptiveRestartResidual
   pnp : SATLengthRecordDivergence
   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
