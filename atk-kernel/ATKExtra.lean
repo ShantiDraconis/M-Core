@@ -470,3 +470,4 @@ import ATK.LEGI.Realizacoes
 import ATK.LEGI.Terminal
 import ATK.TransportesClassicaQ
 import ATK.LEGI.CoupledResidual
+import ATK.SGD.FiltrosBeal
