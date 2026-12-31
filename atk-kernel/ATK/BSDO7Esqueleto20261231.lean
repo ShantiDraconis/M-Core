@@ -54,7 +54,8 @@ theorem sha_finite_iff_selmer_growth (E : WeierstrassCurve ℚ) [E.IsElliptic] :
   · rintro ⟨M, hM⟩; exact ⟨M, fun k => (key M k).mp (B_sha_eq_s E k ▸ hM k)⟩
   · rintro ⟨M, hM⟩; exact ⟨M, fun k => (B_sha_eq_s E k).symm ▸ (key M k).mpr (hM k)⟩
 
-/-- Zero tipado: `#Ш = 0` exatamente quando `Ш` é infinito. -/
+/-- Zero tipado: `#Ш = 0` exatamente quando `Ш` é infinito. Aqui `#Ш = 0` é a convenção de
+`Nat.card` para tipos infinitos, não uma afirmação aritmética: não diz que `Ш` infinito é vazio. -/
 theorem card_sha_eq_zero_iff (E : WeierstrassCurve ℚ) :
     Nat.card (sha E) = 0 ↔ Infinite (sha E) := by
   rw [Nat.card_eq_zero]

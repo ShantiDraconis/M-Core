@@ -614,3 +614,4 @@ import ATK.Oraculo.LEGIMathBlocks20261231
 import ATK.Oraculo.LEGIUnconditionalInputs20261231
 import ATK.SGD.Core
 import ATK.SGD.NativeTransport20261231
+import ATK.SGD.BurnolTransferencia20261231

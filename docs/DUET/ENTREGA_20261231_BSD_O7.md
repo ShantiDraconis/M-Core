@@ -5,7 +5,7 @@ Prompt usado (cronograma do usuário, 31/12 20:21): "BSD O7/Ш esqueleto Lean, s
 
 ## [1] Enunciados
 - `sha_finite_iff_selmer_growth`: `Finite Ш(E) ↔ ∃ M, ∀ k, #Sel_{n_k}(E) ≤ M · n_k^r · #E(ℚ)[n_k]`.
-- `card_sha_eq_zero_iff`: `Nat.card Ш(E) = 0 ↔ Infinite Ш(E)`.
+- `card_sha_eq_zero_iff`: `Nat.card Ш(E) = 0 ↔ Infinite Ш(E)`. `#Ш = 0` aqui é a convenção de `Nat.card` para tipos infinitos, não uma afirmação aritmética (não diz que Ш infinito é vazio).
 - `formulaRefinada_iff`: `FormulaRefinada E ↔ SelmerGrowthBounded E ∧ LeadingCoefficientIdentity E`.
 - `O7_iff`: `RefinedOpen modeloCompleto ↔ ∀ E, SelmerGrowthBounded E ∧ LeadingCoefficientIdentity E`.
 
