@@ -1,0 +1,228 @@
+{
+  "round": 539,
+  "master_reference": 381,
+  "ledger_debits_claimed": 0,
+  "terminal_witnesses_added": 0,
+  "native_modules": 2,
+  "historical_modules": 5,
+  "audit_lines": 34,
+  "nonstandard_axioms": 0,
+  "rows": {
+    "1228": {
+      "source": {
+        "repo": "ShantiDraconis/mvei-formal-public",
+        "commit": "ff238f5acfdb7fb6a0467aa73025b7805a9f39fa",
+        "path": "imports/universal-emergent-logic-/formalization/lean/LRE/HCS/NavierStokes.lean",
+        "blob": "1facb01edb226f5702d53472fa5753a98912ea35",
+        "sha256": "bf03eee7790fa7b80e95083272489e4d6b1734c562e44182a6407a8db7e7ce6c"
+      },
+      "original_consumer": "LRE.HCS.NavierStokes.bounded_LP_implies_regularity",
+      "exact_antecedent_shape": "\u2203 C : \u211d, \u2200 u : S.C, (lp u:\u211d) \u2264 C",
+      "proofs": [
+        "LRE.HCS.NavierStokes.unbounded_iff_not_bounded",
+        "LRE.HCS.NavierStokes.not_both_LP_branches",
+        "LRE.HCS.NavierStokes.consumer_pair_iff_equivalence",
+        "LRE.HCS.NavierStokes.no_universal_bounded_LP"
+      ],
+      "status": "Placeholder route classification candidate: LP function, domain and endpoint all sorry; neither arbitrary branch universal; no original physical consumer replay.",
+      "C_new(y)": 0
+    },
+    "1229": {
+      "source": {
+        "repo": "ShantiDraconis/mvei-formal-public",
+        "commit": "ff238f5acfdb7fb6a0467aa73025b7805a9f39fa",
+        "path": "imports/universal-emergent-logic-/formalization/lean/LRE/HCS/NavierStokes.lean",
+        "blob": "1facb01edb226f5702d53472fa5753a98912ea35",
+        "sha256": "bf03eee7790fa7b80e95083272489e4d6b1734c562e44182a6407a8db7e7ce6c"
+      },
+      "original_consumer": "LRE.HCS.NavierStokes.unbounded_LP_allows_blowup",
+      "exact_antecedent_shape": "\u2200 C : \u211d, \u2203 u : S.C, (lp u:\u211d)>C",
+      "proofs": [
+        "LRE.HCS.NavierStokes.bounded_or_unbounded",
+        "LRE.HCS.NavierStokes.not_both_LP_branches",
+        "LRE.HCS.NavierStokes.no_universal_unbounded_LP"
+      ],
+      "status": "Same mutually exclusive dichotomy; not independent positive proof obligation. Source contains placeholder, no physical discharge.",
+      "C_new(y)": 0
+    },
+    "1253": {
+      "source": {
+        "repo": "ShantiDraconis/mvei-formal-public",
+        "commit": "ff238f5acfdb7fb6a0467aa73025b7805a9f39fa",
+        "path": "imports/universal-emergent-logic-/formalization/lean/LRE/Millennium/YangMills.lean",
+        "blob": "48f6c7e2b7ca164119fb32b62e393c0d3443a63b",
+        "sha256": "e219675f539428de64a40e4b6f28e4ef2806a1aeef354d158cc82e68330b2803"
+      },
+      "original_consumer": "YangMills.lattice_mass_gap_implies_continuum_mass_gap",
+      "proofs": [
+        "ATK.WilsonVacuumAction539.normalized_action_exact_min",
+        "ATK.WilsonVacuumAction539.no_uniform_positive_normalized_action",
+        "ATK.WilsonVacuumAction539.no_uniform_positive_action_under_identification"
+      ],
+      "scope": "Actual normalized SU(N) Wilson action nonnegative, exact attained minimum 0 at all-identity vacuum and pure gauge orbit; raw unnormalized vacuum action L^d d\u00b2(1\u2212cardN)\u22640. Historical lattice_action is opaque axiom; no faithful identity proved. Its positive-all-configurations premise is false IF identified with native normalized Wilson action. No physical spectral or continuum mass gap claim.",
+      "prior": "M-private PR126 row68 notes no spectral transfer from classical action lower bound; previous no exact replay.",
+      "recommended_status": "KEEP_OPEN_OPAQUE_SOURCE; annotate invalid intended Wilson interpretation, not refutation of opaque axiom.",
+      "C_new(y)": 0
+    },
+    "2348": {
+      "source": {
+        "repo": "ShantiDraconis/mvei-formal-public",
+        "commit": "ff238f5acfdb7fb6a0467aa73025b7805a9f39fa",
+        "path": "imports/universal-emergent-logic-/formalization/lean/LRE/HCS/YangMills.lean",
+        "blob": "4da725d8e9c0881923b413be08219381e430b7e3",
+        "sha256": "82547effdf314dc3072cd67fac8b077487a3101677a0613adc171d27a89028fc"
+      },
+      "exact_core_source": {
+        "repo": "ShantiDraconis/mvei-formal-public",
+        "commit": "ff238f5acfdb7fb6a0467aa73025b7805a9f39fa",
+        "path": "imports/universal-emergent-logic-/formalization/lean/LRE/Core/Basic.lean",
+        "blob": "11ce77db5c28fe9edbd29d2024e0434df2342f05",
+        "sha256": "5b99079882171fdf322d936af61c1833ef8cdec5a135abd2fea1e42ae1ed6b32"
+      },
+      "original_consumer": "LRE.HCS.YangMills.confinement_from_no_section",
+      "proofs": [
+        "LRE.HCS.YangMills.no_zero_section_iff_bad_fiber",
+        "LRE.HCS.YangMills.twoFiber_surjective",
+        "LRE.HCS.YangMills.twoFiber_no_zero_section",
+        "LRE.HCS.YangMills.twoFiber_exact_zero_inf",
+        "LRE.HCS.YangMills.no_zero_section_not_uniform_positive",
+        "LRE.HCS.YangMills.positive_inf_forbids_zero_section"
+      ],
+      "scope": "Exact historical ProjectionSystem structure/type slice. Surjective identity Bool with exact zero in one fiber, positive in other. No zero section but actual iInf residue=0. Refutes general intended implication and proves converse under nonempty D. Source mass_gap and YM_ProjectionSystem placeholders not imported.",
+      "prior": "M-private PR126 row68 previously generic missing section not uniform gap and equivalence with missing fiber; 539 replays on exact original measurable ProjectionSystem record, not new physical proof.",
+      "recommended_status": "Invalid abstraction route reclassification candidate with physical YM residual retained; not exact proof of opaque endpoint.",
+      "C_new(y)": 0
+    },
+    "2545": {
+      "source": {
+        "repo": "ShantiDraconis/mvei-formal-public",
+        "commit": "ff238f5acfdb7fb6a0467aa73025b7805a9f39fa",
+        "path": "imports/atk-certified-priority-record/snapshots/Elyon-Public-Proof/imports/final-proof/NAVIER_STOKES/bdf538c8/G1_KAdmissible_to_SignedDepletion.lean",
+        "blob": "6fea329bd0b1311dbdfe50d75ab6a764c893344f",
+        "sha256": "29db0eb5e240ce1e6eaffbe59a68ae27714ff41aeeb983b39d9b6958c6a571c3"
+      },
+      "original_consumer": "MillenniumAudit.G1KAdmissible.G1a2_joint_evolution",
+      "producer": "MillenniumAudit.G1KAdmissible.joint_of_attained_enstrophy",
+      "replay": "MillenniumAudit.G1KAdmissible.joint_original_consumer",
+      "derivative_replay": "MillenniumAudit.G1KAdmissible.joint_original_derivative",
+      "native": [
+        "ATK.NSJointEnstrophyBalance539.Q2_eq_zero_of_Q1_zero",
+        "ATK.NSJointEnstrophyBalance539.viscousRate_mul_Q1",
+        "ATK.NSJointEnstrophyBalance539.native_joint_balance",
+        "ATK.NSJointEnstrophyBalance539.native_joint_derivative"
+      ],
+      "scope": "Exact original grouped fields split only. Actual attained SolF enstrophy Q1; derivative native Fourier real inner; rate 2cQ2/Q1 with explicit zero branch and Q1=0\u21d2Q2=0; nonlinear production retained exact. Original all-real algebraic record inhabited with explicit complementary zero extension outside attained interval, no actual derivative/PDE claim there. Original consumer and within-interval derivative replay; no six-term decomposition or uniform physical depletion.",
+      "prior": "Old ledger UNVERIFIED, producer_candidates=0, proof_term=null, uses3, no prior evidence field.",
+      "recommended_status": "Genuine new contextual exact package producer; structural role correction possible for generic unparameterized data existence only. Keep actual intended joint q and full physical global trajectory residual open.",
+      "C_context(y)": 1,
+      "C_new_universal(y)": 0
+    }
+  },
+  "modules": [
+    {
+      "module": "HCSProjectionExact539",
+      "lean_exit": 0,
+      "checker_exit": 0,
+      "audit_lines": 0,
+      "sha256": {
+        "HCSProjectionExact539.lean": "a421c01d58963ba9466a6386a22b9c5e7d55dc2a78a7062961344c9458903dda",
+        "HCSProjectionExact539.olean": "1fef60e91960abaafe6b011e02c2071d2ac3507fed92cdd8d359297f98123c9a",
+        "HCSProjectionExact539.ilean": "6a73198d76e04860fe483c7948a9d9f53e8986e8a964ebe74a96520f1d863b90",
+        "HCSProjectionExact539.compile.log": "feec2d59775bedb89854d998c36ec5d6320ef96476e66c54b23d8701979063de",
+        "HCSProjectionExact539.compile.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "HCSProjectionExact539.checker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "HCSProjectionExact539.checker.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "module": "HCSNSAlternatives539",
+      "lean_exit": 0,
+      "checker_exit": 0,
+      "audit_lines": 8,
+      "sha256": {
+        "HCSNSAlternatives539.lean": "0e5f33f7aaf57b25b4e261e8090e99f24350ae322318227f454ecc1901084e91",
+        "HCSNSAlternatives539.olean": "c78d8b95a7e6d1928511526eb673159e9ed0457f45bbbb1189a2dacd10ff2b80",
+        "HCSNSAlternatives539.ilean": "adbbf3e676e3e773d9c224e7c173432b4ddd8d7cf1f8e235afa98f0df08dc59a",
+        "HCSNSAlternatives539.compile.log": "8d927c80136b5ba1f943194318e1c4ac0153f25e13f5e813d01cd55c66d6d6c2",
+        "HCSNSAlternatives539.compile.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "HCSNSAlternatives539.checker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "HCSNSAlternatives539.checker.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "module": "HCSYMNoSection539",
+      "lean_exit": 0,
+      "checker_exit": 0,
+      "audit_lines": 7,
+      "sha256": {
+        "HCSYMNoSection539.lean": "174659514555c8c152a6c2873dbfc73ae2ef03e97b6f0efecb50ab4d25c0dbb1",
+        "HCSYMNoSection539.olean": "d18b2dcd4ae3f8ef3eeb62bbe103950bc1427e13a455eb856df91e6e8d55cfe4",
+        "HCSYMNoSection539.ilean": "ff4fcabfc7be7134193794fbcfc69eeb8c51527f2129931b6cfdfa0916b90342",
+        "HCSYMNoSection539.compile.log": "c9ff7959d6d35c56ca05ece55127927333bf04b285a74fa418c24090f9ddf64d",
+        "HCSYMNoSection539.compile.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "HCSYMNoSection539.checker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "HCSYMNoSection539.checker.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "module": "JointEvolutionExact539",
+      "lean_exit": 0,
+      "checker_exit": 0,
+      "audit_lines": 1,
+      "sha256": {
+        "JointEvolutionExact539.lean": "271fbef4b5e3c8872fff5235c88351ced97f3bf2de894b8067754de17a1dff01",
+        "JointEvolutionExact539.olean": "9bf2f781036152515a27f511dda995b37bfdef916f7df9dd7400f56a17e4960c",
+        "JointEvolutionExact539.ilean": "d0d67a1d7511eff075833a61c15d622c3167eb5c80d69c146903c0062ca8b78f",
+        "JointEvolutionExact539.compile.log": "50bfe4b4d904b36daf736a262481a7aec6b5167c281d2c28ac2a0987fc73a496",
+        "JointEvolutionExact539.compile.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "JointEvolutionExact539.checker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "JointEvolutionExact539.checker.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "module": "ATK.WilsonVacuumAction539",
+      "lean_exit": 0,
+      "checker_exit": 0,
+      "audit_lines": 10,
+      "sha256": {
+        "ATK/WilsonVacuumAction539.lean": "8d0de7f5c8766942336645fe2569487942edc4de6a05c646314c09f7ab00d6cc",
+        "ATK/WilsonVacuumAction539.olean": "26d2591b1dd427808c6cb5735aadd575ab17b57411e337b51474cbb92e7b63d7",
+        "ATK/WilsonVacuumAction539.ilean": "95deca51768cb0dc99162584d60c08d175f2fdddf8c9c59dddcde75e3ccf8231",
+        "ATK/WilsonVacuumAction539.compile.log": "d966468159830c992ee3c6980f3c938f6c5ce8bbfe108d8604c4bd810a35093a",
+        "ATK/WilsonVacuumAction539.compile.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "ATK/WilsonVacuumAction539.checker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ATK/WilsonVacuumAction539.checker.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "module": "ATK.NSJointEnstrophyBalance539",
+      "lean_exit": 0,
+      "checker_exit": 0,
+      "audit_lines": 5,
+      "sha256": {
+        "ATK/NSJointEnstrophyBalance539.lean": "f44efa5e2bc05783c4b6cb575c42047cdc0ca954470ad2af8a258b5239a19c9a",
+        "ATK/NSJointEnstrophyBalance539.olean": "cfddd357cc47fef0e85a898f556a6eb35b7d97135d0cdeb4a0d9d07341f33b29",
+        "ATK/NSJointEnstrophyBalance539.ilean": "5daf7e9ebed6e12e1d859ece72141b825b0c5eb8aa3d42461d34d139fa84a547",
+        "ATK/NSJointEnstrophyBalance539.compile.log": "89da26bef79c84dd66c938f18af5c84a83d90b531695f9ab4e59ae33c139cee8",
+        "ATK/NSJointEnstrophyBalance539.compile.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "ATK/NSJointEnstrophyBalance539.checker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ATK/NSJointEnstrophyBalance539.checker.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "module": "NSOriginalJointProducer539",
+      "lean_exit": 0,
+      "checker_exit": 0,
+      "audit_lines": 3,
+      "sha256": {
+        "NSOriginalJointProducer539.lean": "49e5d76275f67e5e7ae85cdc5e4f2db9443ea92bbbc717097bbb497218899891",
+        "NSOriginalJointProducer539.olean": "37b8389e37e58cb5dc5f04e08a35d82040c3fd0e91c7436fc3dfbac93b471a96",
+        "NSOriginalJointProducer539.ilean": "a1c336d387d37c85c3290515a727d4361724d5e11063bff34192bf5e10ad3ef3",
+        "NSOriginalJointProducer539.compile.log": "ccde531f3e458b8e70942bc402ec12f4751a9507db652b9f35c1e22ec8744bd3",
+        "NSOriginalJointProducer539.compile.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "NSOriginalJointProducer539.checker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "NSOriginalJointProducer539.checker.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    }
+  ]
+}
