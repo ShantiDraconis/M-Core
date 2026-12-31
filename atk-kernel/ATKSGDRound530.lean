@@ -1,0 +1,23 @@
+import ATKSGDRound529
+import ATK.HodgeComponentCycleMap20261231
+import ATK.HodgeHyperbolicQuadric20261231
+import ATK.HodgeEmbeddedQuadric20261231
+import ATK.BSDQuadraticAntiPoint20261231
+import ATK.BSDGZKActualSignedConsumer20261231
+import ATK.BSDShaRelativeDegree20261231
+import ATK.BSDOrbitTranslation20261231
+import ATK.BSDShaSplittingField20261231
+import ATK.BDMobiusArithmetic20261231
+import ATK.BDMobiusCorrectedArithmetic20261231
+import ATK.BDMobiusPeriod20261231
+import ATK.BDMobiusSeriesTail20261231
+import ATK.BealDyadicSquareDescent20261231
+import ATK.BealExceptionalSquare20261231
+import ATK.WilsonLocalPerturbation20261231
+import ATK.WilsonLocalSUExactRatio20261231
+import ATK.BealConsecutivePowerDescent20261231
+import ATK.BealFactorChain20261231
+import ATK.BealPrimeSupport20261231
+import ATK.NativeSATContinuation20261231
+
+/-! Scoped certified fundamental-producer advances. No terminal leaf is asserted. -/
