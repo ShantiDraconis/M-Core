@@ -1,0 +1,5 @@
+# LEGI Beal - exact full prime-power channels
+In each of the three orientations, if p^(k+1) divides both repeated exponents for odd prime p, then for the opposite base there is a prime l dividing that base, l != p, with p^(k+1) | (l-1). The proof exposes the exact quotient witness, retains order p of the powered ratio, then proves orderOf(u^(p^k))=p implies orderOf(u)=p^(k+1). It recovers the full power rather than merely a prime divisor of the exponent.
+No-channel outputs are excluded for all positive primitive sums with output exponent >2. Strict domain point (2,3,7;9,9,5) passes the previous filters and fails the new filter since 3|6 but 9 does not divide 6. It is a parameter tuple, not a solution.
+New exact residual ExclusaoResidualDescidaPrimePower; descent_iff_prime_power. Native FolhasLEGI, both root transports, MathBlocks, and the unconditional input bundle replayed; the bundle now has ten established facts, not ten genuinely open leaves.
+448 official pending; 0/11; 0/7. The universal residual is not proved. No main merge or paid execution.
