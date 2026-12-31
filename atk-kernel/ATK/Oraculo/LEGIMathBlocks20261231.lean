@@ -1,4 +1,5 @@
 import ATK.Oraculo.FolhasLEGIBridge20261230
+import ATK.BSDHistoricalContinuation518
 
 namespace ATK.Oraculo.LEGI
 open ATK.Termos
@@ -79,7 +80,7 @@ mathematical bridges, which still require faithful Lean terms. -/
 structure OpenMathLEGI (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
     (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) : Prop where
   rh : ATK.RiemannConcrete.CompressionUnbounded
-  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaFullSpectrum
+  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaFullSpectrumSixSixTwo
   ns : ATK.NSSpectralEnergyWindow.MinimalAdaptiveRestartResidual
   pnp : SATLengthRecordDivergence
   bsdRank : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto
@@ -104,11 +105,11 @@ theorem folhas_iff_open_and_bridges (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
     exact ⟨O.rh,O.beal,O.ns,O.pnp,B.bsdB6,O.bsdRank,O.bsdRefined,B.hodgeB5,O.hodge,B.ymB7,O.ym⟩
 
 theorem beal_original_of_LEGI
-    (h : ATK.BealFermatDescent.ExclusaoResidualDescidaFullSpectrum) :
+    (h : ATK.BealFermatDescent.ExclusaoResidualDescidaFullSpectrumSixSixTwo) :
     ATK.Conditional.Beal.BealConjecture := Beal.fecha (beal_exact.mpr h)
 
 theorem beal_openMath_of_LEGI
-    (h : ATK.BealFermatDescent.ExclusaoResidualDescidaFullSpectrum) :
+    (h : ATK.BealFermatDescent.ExclusaoResidualDescidaFullSpectrumSixSixTwo) :
     ATK.Conditional.Beal.GCDLowerBoundSmallExponents := by
   have hG := ATK.Conditional.Beal.beal_iff_gcdLowerBound.mp (beal_original_of_LEGI h)
   intro a b c x y z ha hb hc hx hy hz _ he
@@ -136,6 +137,24 @@ theorem finalRootReal_iff_open_and_bridges
       c ∧ f ∧ pr ∧ e ∧ OpenMathLEGI H Y ∧ KnownBridgesLEGI H Y := by
   rw [final_root_iff_LEGI,folhas_iff_open_and_bridges]
 
+/-- Original historical continuation consumers no longer need a separate
+continuation premise when the exact native O7 field is inhabited. -/
+theorem historical_1146_of_LEGI
+    {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
+    (O : OpenMathLEGI H Y) :
+    ATK.BSDBridge.BSDRank ↔ ATK.BSDBridge.RankEquality :=
+  ATK.BSDHistoricalContinuation518.original_1146_replay (bsdO7_exact.mpr O.bsdRefined)
+
+theorem historical_2112_of_LEGI
+    {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
+    (O : OpenMathLEGI H Y) (hLow : ClayBSDProof.RankDecomposition.LowRankTheorem) :
+    ClayBSD.Conjecture ↔ ClayBSDProof.RankDecomposition.RankOpen :=
+  ATK.BSDHistoricalContinuation518.original_2112_replay (bsdO7_exact.mpr O.bsdRefined) hLow
+
+#print axioms historical_1146_of_LEGI
+#print axioms historical_2112_of_LEGI
 #print axioms folhas_iff_open_and_bridges
 #print axioms beal_original_of_LEGI
 #print axioms beal_openMath_of_LEGI

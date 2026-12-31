@@ -36,6 +36,12 @@ structure UnconditionalInputs : Prop where
   dyadicPrimePowerExclusion :
     ∀ p s b c q y z : ℕ, p.Prime → 0<b → 0<q → (p^s).Coprime b →
       8∣y → 8∣z → (p^s)^q+b^y≠c^z
+  sixSixTwoExclusion :
+    ∀ a b c x y z : ℕ, 6∣x → 6∣y → 2∣z → 0<a → 0<b → a^x+b^y≠c^z
+  continuationSummability :
+    ∀ (E : WeierstrassCurve ℚ) (F : ℂ → ℂ) (s : ℂ),
+      ATK.LigacaoBSD.Continuacao E F → 3/2<s.re →
+      LSeriesSummable (fun n : ℕ => (E.LFunction n : ℂ)) s
 
 /-- A concrete unconditional inhabitant. No FolhasLEGI, conjecture, or
 metadata proof is used in its construction. -/
@@ -52,6 +58,8 @@ theorem unconditionalInputs : UnconditionalInputs where
   sumPowerNoChannel := fun _ _ _ _ _ _ => no_sum_without_prime_power_channel
   dyadicLayerSpectrum := fun _ _ _ _ _ => dyadic_spectrum_of_difference
   dyadicPrimePowerExclusion := fun _ _ _ _ _ _ _ => difference_prime_power_base_excluded
+  sixSixTwoExclusion := fun _ _ _ _ _ _ => no_solution_six_six_two_recovered
+  continuationSummability := fun _ _ s h hs => ATK.BSDContinuationSummability.summable_of_continuation h (s:=s) hs
 
 /-- Integrates the real mathematical inputs with the original producer,
 not by manufacturing a remaining terminal leaf. -/
