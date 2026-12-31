@@ -43,3 +43,9 @@ Beal F4 ∪ F6: excluir o canal em toda solução (p ímpar e p = 2); orientaç�
 - Auxiliares: `sq_mod_four_of_odd`, `existe_primo_impar`.
 - Axiomas: [propext, Classical.choice, Quot.sound]; leanchecker 0; ATKExtra rc 0; ciclos 0.
 - Com `canal_dois_soma` (#525), as três orientações têm restrição para p = 2 (a soma como restrição nos primos ímpares de c; as diferenças como canal existente, com expoente 2^(k+1) e k ≥ 1). O caso k = 0 nas diferenças fica aberto (C + B pode ser potência de 2). Não exclui família.
+
+## Adendo (M-Core #527): soma com p = 2, existência do primo
+`ATK/BealCanalDoisExiste20261231.lean` `fe5b9ecfc48fff6b2e55476806f75da3dc312ad46eb541c649c8ad803ecec4be`
+- `canal_dois_soma_existe`: `2^(k+1) ∣ x`, `2^(k+1) ∣ y`, `x, y > 0`, `z ≥ 2`, solução coprima ⇒ `c` tem primo `l` com `2^(k+2) ∣ l − 1` (`c` é ímpar: com `a, b` ímpares a soma é ≡ 2 mod 4; e `c > 1`).
+- Axiomas padrão; leanchecker 0; ATKExtra rc 0; ciclos 0.
+- Com #525 e #526, p = 2 tem canal existente nas três orientações (diferenças com k ≥ 1). Restrição, não exclusão.
