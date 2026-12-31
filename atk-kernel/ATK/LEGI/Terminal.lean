@@ -1,3 +1,4 @@
+import ATK.LEGI.HigherOrder
 import ATK.LEGI.GeneticReconstruction
 import ATK.LEGI.GeneticLogic
 import ATK.LEGI.Spectral

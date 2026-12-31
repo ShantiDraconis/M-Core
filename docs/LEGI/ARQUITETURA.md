@@ -69,6 +69,10 @@ integração definitiva.
 | `ATK.LEGI.Spectral` (#505) | YM O8 |
 | `ATK.LEGI.Arithmetic` (#505) | BSD O6/B6, BSD O7 |
 | `ATK.LEGI.Terminal` (#505) | índice das 11 folhas (não altera o consumidor) |
+| `ATK.LEGI.HigherOrder` (#505) | não circularidade (posto de dependência); defeito inteiro < 1 ⇒ 0 |
+| `ATK.LEGI.ClosureGate` (#505) | montagem das 11 folhas no enunciado original |
+| `ATK.LEGI.ResidualSynthesis` (#505) | resíduo composto; testemunha por resíduo nulo |
+| `ATK.LEGI.CoupledResidual` (#505) | resíduos acoplados com contração |
 | `ATK.LEGI.Realizacoes` | RH, BSD, NS, PNP, Hodge, YM, Beal: realizações, iffs com a coordenada residual, razões espectrais lim Q_k = e^{−mt}, energia de RH, profundidade de Sha |
 
 Fora da árvore por não servir a folha (texto mantido no histórico do PR #505): `Evolution`
