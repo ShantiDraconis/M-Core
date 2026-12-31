@@ -624,3 +624,4 @@ import ATK.BealQ4Q6Canal20261231
 import ATK.TransporteClay20261231
 import ATK.BealCanalBase23p20261231
 import ATK.MatrizE
+import ATK.BealCanalDois20261231

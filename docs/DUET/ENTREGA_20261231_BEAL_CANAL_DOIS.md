@@ -1,0 +1,36 @@
+# Entrega 31/12 — Beal: canal do primo repetido para p = 2 (soma)
+
+Bloqueios ativos: Hodge-B5 BLOQUEADO_COM_MOTIVO (#515). Registro mestre 340 UNVERIFIED / 2836, terminal_discharge 0. 0/11; 0/7.
+
+## [1] Enunciados (`ATK/BealCanalDois20261231.lean`)
+- `dvd_sub_one_of_dvd_add_pow_two_pow`: `l` primo ímpar, `l ∤ B`, `l ∣ A^(2^j) + B^(2^j)` ⇒ `2^(j+1) ∣ l − 1` (ordem de `A/B` em `ZMod l` é `2^(j+1)`).
+- `canal_dois_soma`: `a, b` coprimos, `2^(k+1) ∣ x`, `2^(k+1) ∣ y`, `aˣ + bʸ = c^z`, `z > 0` ⇒ todo primo ímpar `l ∣ c` tem `2^(k+2) ∣ l − 1`.
+- `tres_nao_divide`: com `2 ∣ x` e `2 ∣ y`, `3 ∤ c`.
+
+O `AllPrimePowerRestriction` do main (#509) cobre só `p` ímpar; esta é a parte `p = 2` na orientação soma. As duas orientações diferença com `p = 2` continuam sem formalização.
+
+## [2] Hash
+`60e8ec1ff57fd94f24fefc8eebf0fe2c9ea411cee08e83879b7a6274b52a0d14`
+
+## [3] Axiomas
+Os três: [propext, Classical.choice, Quot.sound].
+
+## [4] Compilação
+ce.sh OK; leanchecker 0; ATKExtra rc 0; ciclos `0 []`.
+
+## [5] Tabela
+| Teorema | Axiomas | Estado | Bloqueio |
+|---|---|---|---|
+| canal_dois_soma | padrão | RESTRIÇÃO (toda solução) | não exclui família |
+| tres_nao_divide | padrão | SUBCLASSE | — |
+
+## [6] Conhecido × novo
+O lema de ordem é clássico (primos de `A^(2^j)+B^(2^j)`); novo no kernel.
+
+**Correção do #524:** `sem_F6_pp_q_c_23p` (BealCanalBase23p) é o caso `k = 0` de `no_sum_without_prime_power_channel`, que já estava no main (#509). Não é resultado novo; o que o #524 acrescenta é só nomear a subclasse {2,3,p}.
+
+## [7] Bloqueio mínimo
+Beal F4 ∪ F6: excluir o canal em toda solução (p ímpar e p = 2); orientações diferença com p = 2.
+
+## Autoauditoria
+1 Não. 2 Não. 3 Não. 4 Não (busca por `orderOf_eq_prime_pow` e afins no ATK: só este arquivo). 5 Não.
