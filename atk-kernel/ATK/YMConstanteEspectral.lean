@@ -17,18 +17,18 @@ namespace ATK.YMConstanteEspectral
 
 open Real ATK.YMConstanteOtima
 
-/-- Forma abstrata: qualquer elemento de anel normado com decaimento `‖S^n‖ ≤ e^{-a m n}`. -/
-theorem polynomial_weight_absorb {R : Type*} [NormedRing R] (S : R) {a m r : ℝ}
-    (hdec : ∀ n : ℕ, ‖S ^ n‖ ≤ exp (-a * m * n)) (hr : r < a * m) (N n : ℕ) :
-    (1 + (n : ℝ)) ^ N * ‖S ^ n‖ ≤ optimalConstant N (a * m - r) * exp (-(r * n)) := by
+/-- Forma abstrata: qualquer sequência com `0 ≤ uₙ ≤ e^{-a m n}` (por exemplo `‖Sⁿ‖`). -/
+theorem polynomial_weight_absorb (u : ℕ → ℝ) {a m r : ℝ} (hu0 : ∀ n, 0 ≤ u n)
+    (hdec : ∀ n : ℕ, u n ≤ exp (-a * m * n)) (hr : r < a * m) (N n : ℕ) :
+    (1 + (n : ℝ)) ^ N * u n ≤ optimalConstant N (a * m - r) * exp (-(r * n)) := by
   have hδ : 0 < a * m - r := sub_pos.mpr hr
   have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   have h1 := optimal_absorb N hδ hn
   have hpos : 0 ≤ optimalConstant N (a * m - r) * exp ((a * m - r) * n) :=
     (pow_nonneg (by linarith) N).trans h1
-  calc (1 + (n : ℝ)) ^ N * ‖S ^ n‖
-      ≤ (optimalConstant N (a * m - r) * exp ((a * m - r) * n)) * ‖S ^ n‖ :=
-        mul_le_mul_of_nonneg_right h1 (norm_nonneg _)
+  calc (1 + (n : ℝ)) ^ N * u n
+      ≤ (optimalConstant N (a * m - r) * exp ((a * m - r) * n)) * u n :=
+        mul_le_mul_of_nonneg_right h1 (hu0 n)
     _ ≤ (optimalConstant N (a * m - r) * exp ((a * m - r) * n)) * exp (-a * m * n) :=
         mul_le_mul_of_nonneg_left (hdec n) hpos
     _ = optimalConstant N (a * m - r) * exp (-(r * n)) := by
@@ -71,7 +71,9 @@ theorem wilson_polynomial_decay {β a : ℝ} (hb : 0 ≤ β) (ha : 0 < a) :
       (1 + (n : ℝ)) ^ k * ‖(excitedNormalized (d := d) (L := L) (N := N) β) ^ n‖ ≤
         optimalConstant k (a * m - r) * exp (-(r * n)) := by
   obtain ⟨m, hm, h⟩ := finite_wilson_decay (d := d) (L := L) (N := N) hb ha
-  exact ⟨m, hm, fun k r hr n => polynomial_weight_absorb _ h hr k n⟩
+  exact ⟨m, hm, fun k r hr n =>
+    polynomial_weight_absorb (fun n => ‖(excitedNormalized (d := d) (L := L) (N := N) β) ^ n‖)
+      (fun _ => ContinuousLinearMap.opNorm_nonneg _) h hr k n⟩
 
 end ATK.YMConstanteEspectral
 

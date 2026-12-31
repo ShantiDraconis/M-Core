@@ -84,7 +84,7 @@ noncomputable abbrev ymMargin (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) (G
 theorem ymMargin_nonneg (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) (G : Y.Group) :
     0 ≤ ymMargin Y G := ATK.Conditional.YangMills.admissibleMargin_nonneg _
 theorem ymMargin_pos_iff (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) (G : Y.Group) :
-    0 < ymMargin Y G ↔ ∃ μ, Y.OSAxioms G μ ∧ ∃ m : ℝ, 0<m ∧ Y.ClusterRate μ m :=
+    0 < ymMargin Y G ↔ ∃ μ, Y.OSAxioms G μ ∧ ∃ m : ℝ, 0 < m ∧ Y.ClusterRate μ m :=
   ATK.Conditional.YangMills.clusterRateMargin_pos_iff Y G
 
 /-- Direct application to the original consumer and the original target,

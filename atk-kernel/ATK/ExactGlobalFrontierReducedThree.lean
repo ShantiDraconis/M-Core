@@ -10,7 +10,7 @@ namespace ATK.ExactGlobalFrontierOS
 open ATK.Termos
 
 structure ReducedThree (C : ATK.HodgeOficial.ConstrucoesHodge) : Prop where
-  rh : RH.produtorQ
+  rh : RH.produtor
   beal : ATK.BealEvenFLTResidual.ExclusaoResidualEvenKnown
   ns : ATK.NSTerminalLocalDischarge.O3BeyondPicard
   pnp : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT
@@ -26,12 +26,12 @@ theorem reducedThree_iff {C : ATK.HodgeOficial.ConstrucoesHodge} : ReducedThree 
   constructor
   · intro h
     exact ⟨h.rh, Beal.exato.mpr (ATK.BealEvenFLTResidual.beal_iff_residual_even_known.mpr h.beal),
-      ATK.NSTerminalLocalDischarge.O3_iff_beyond_picard.mpr h.ns,
+      (ATK.Conditional.NavierStokes.EnstrophyAPrioriBound_iff_real _).mp (ATK.NSTerminalLocalDischarge.O3_iff_beyond_picard.mpr h.ns),
       h.pnp, h.bsdLow, h.bsdHigh, h.bsdRefined, h.hodgeKnown, h.hodgeMiddle,
       ATK.YMOS.ym_os_iff_oneHaar.mpr h.ym⟩
   · intro h
     exact ⟨h.rh, ATK.BealEvenFLTResidual.beal_iff_residual_even_known.mp (Beal.fecha h.beal),
-      ATK.NSTerminalLocalDischarge.O3_iff_beyond_picard.mp h.ns,
+      ATK.NSTerminalLocalDischarge.O3_iff_beyond_picard.mp ((ATK.Conditional.NavierStokes.EnstrophyAPrioriBound_iff_real _).mpr h.ns),
       h.pnp, h.bsdLow, h.bsdHigh, h.bsdRefined, h.hodgeKnown, h.hodgeMiddle,
       ATK.YMOS.ym_os_iff_oneHaar.mp h.ymOS⟩
 

@@ -162,7 +162,7 @@ theorem even_known_iff_power_two : ExclusaoResidualEvenKnown ↔ ExclusaoResidua
     · exact covered_power_two_no_primitive ha hb hc hx hy hz hab hcov
     · exact h a b c x y z ha hb hc hx hy hz h3 h4 h5 h7 h11 h13 h17 h19 h442 h424 h244 h662 hv hcov hab
 
-theorem beal_iff_residual_power_two : BealConjectureQ ↔ ExclusaoResidualPowerTwo :=
+theorem beal_iff_residual_power_two : BealConjecture ↔ ExclusaoResidualPowerTwo :=
   beal_iff_residual_even_known.trans even_known_iff_power_two
 
 /-- Actual original producer receives the new, strictly reduced base-sensitive residual. -/

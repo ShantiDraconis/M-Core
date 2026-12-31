@@ -24,7 +24,7 @@ theorem hodge_middle_cardinality_exact (H : ATK.Conditional.Hodge.HodgeModel.{0,
 
 theorem bsd_residual_bounds_exact :
     ((∀ E, 2≤ATK.BSDRefinada.modeloCompleto.analyticRank E →
-      ATK.OrientedZero.QualifiedZero .arithmeticRank (rankResidual ATK.BSDRefinada.modeloCompleto E)) ∧
+      ATK.OrientedZero.QualifiedZero .arithmeticRank (ATK.ClosedMathReal.rankResidual ATK.BSDRefinada.modeloCompleto E)) ∧
       BSD.produtorO7 ATK.BSDRefinada.modeloCompleto) ↔
       ¬ ObstrucaoBSDResiduoQ ATK.BSDRefinada.modeloCompleto := by
   rw [obstrucaoBSDResiduo_iff_classical]

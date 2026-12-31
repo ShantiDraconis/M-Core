@@ -306,7 +306,7 @@ theorem global_of_energy_window (ν : ℝ) (hν : 0 < ν) (S : SchwartzMap E3 E3
     modeloNS.GlobalSmooth (ν,(S : E3 → E3)) := by
   obtain ⟨B,hB⟩ := O3_of_energy_window ν hν S hdiv hT hv hd hh hs hst ht hbudget
   by_contra hn
-  obtain ⟨T',_,hS,hblow⟩ := (EnstrophyBlowupCriterion_iff_classical modeloNS).mp ATK.NSCriterio.criterio
+  obtain ⟨T',_,hS,hblow⟩ := ATK.NSCriterio.criterio
     (ν,(S : E3 → E3)) ⟨hν,⟨S,rfl⟩,hdiv⟩ hn
   obtain ⟨q',hq',hlt⟩ := hblow B
   exact (not_lt_of_ge (hB T' hS q' hq')) hlt
@@ -357,7 +357,7 @@ theorem global_of_reaching (ν : ℝ) (hν : 0 < ν) (S : SchwartzMap E3 E3)
     modeloNS.GlobalSmooth (ν,(S : E3 → E3)) := by
   obtain ⟨B,hB⟩ := O3_of_reaching ν hν S hdiv hreach href
   by_contra hn
-  obtain ⟨T,_,hs,hblow⟩ := (EnstrophyBlowupCriterion_iff_classical modeloNS).mp ATK.NSCriterio.criterio (ν,(S : E3 → E3))
+  obtain ⟨T,_,hs,hblow⟩ := ATK.NSCriterio.criterio (ν,(S : E3 → E3))
     ⟨hν,⟨S,rfl⟩,hdiv⟩ hn
   obtain ⟨t,ht,hlt⟩ := hblow B
   exact (not_lt_of_ge (hB T hs t ht)) hlt
@@ -571,7 +571,7 @@ theorem O3_iff_high_data_energy_window :
   O3_iff_high_data_reach.trans high_data_reach_iff_energy_window
 
 theorem clayA_of_high_data_reach (h : HighDataReach) : ClayStatementA modeloNS :=
-  ns_conditional ATK.NSCriterio.criterio (O3_iff_high_data_reach.mpr h)
+  ns_conditional ATK.NSCriterio.criterio ((EnstrophyAPrioriBound_iff_real _).mp (O3_iff_high_data_reach.mpr h))
 
 end ATK.NSEnergySafeEntry
 #print axioms ATK.NSEnergySafeEntry.energy_derivative_exact

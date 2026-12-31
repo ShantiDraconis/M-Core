@@ -1,15 +1,16 @@
 import ATK.RecoveredComposition
 import ATK.BSDRankUnconditionalBridge
+import ATK.ObligationsClosed
 
 namespace ATK.FechamentoMatematico
 open ATK.Termos ATK.ClosedMathReal
 
 /-- Hipótese de Riemann (aberta). Entrada explícita, não demonstração da obrigação. -/
-def derive_rh  (h : RiemannHypothesis) : RH.produtorQ :=
+def derive_rh  (h : RiemannHypothesis) : RH.produtor :=
   RH.exato.mpr h
 
 /-- Conjectura de Beal (aberta). Entrada explícita, não demonstração da obrigação. -/
-def derive_beal  (h : ATK.Conditional.Beal.BealConjectureQ) : Beal.produtor :=
+def derive_beal  (h : ATK.Conditional.Beal.BealConjecture) : Beal.produtor :=
   Beal.exato.mpr h
 
 /-- Cota global de enstrofia (aberta). Entrada explícita, não demonstração da obrigação. -/
@@ -58,7 +59,7 @@ def derive_modularidade
 
 def lacunas_de_dividas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}} {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
     (d_rh : RiemannHypothesis)
-    (d_beal : ATK.Conditional.Beal.BealConjectureQ)
+    (d_beal : ATK.Conditional.Beal.BealConjecture)
     (d_nsO3 : NS.produtorO3 ATK.LigacaoNS.modeloNS)
     (d_pnp : ATK.LigacaoPNP.PneNP)
     (d_bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto)
@@ -68,9 +69,11 @@ def lacunas_de_dividas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}} {Y : ATK.Co
     (d_hodgeO5 : Hodge.produtorO5 H)
     (d_ymB7 : YM.ponteB7 Y)
     (d_ymO8 : YM.produtorO8 Y) :
-    LacunasQ H Y :=
+    Lacunas H Y :=
   { rh := derive_rh d_rh
     beal := derive_beal d_beal
+    nsB3 := ATK.ObligationsClosed.B3
+    mordellWeil := ATK.MordellWeilGeral.mordellWeil
     nsO3 := derive_nsO3 d_nsO3
     pnp := derive_pnp d_pnp
     bsdB6 := derive_bsdB6 d_bsdB6
@@ -84,7 +87,7 @@ def lacunas_de_dividas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}} {Y : ATK.Co
 
 def closedMath_real_condicional {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}} {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
     (d_rh : RiemannHypothesis)
-    (d_beal : ATK.Conditional.Beal.BealConjectureQ)
+    (d_beal : ATK.Conditional.Beal.BealConjecture)
     (d_nsO3 : NS.produtorO3 ATK.LigacaoNS.modeloNS)
     (d_pnp : ATK.LigacaoPNP.PneNP)
     (d_bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto)

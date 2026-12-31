@@ -45,7 +45,7 @@ theorem rota_O4 (h : ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP) :
 /-- O6: os elos são as duas direções do posto (≥ 2) no modelo completo. -/
 theorem rota_O6 (hU : ATK.SD001BSDResidualThreshold.UpperRank ATK.BSDRefinada.modeloCompleto)
     (hL : ATK.SD001BSDResidualThreshold.LowerRank ATK.BSDRefinada.modeloCompleto) :
-    ATK.Conditional.BSD.RankOpenQ ATK.BSDRefinada.modeloCompleto :=
+    ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto :=
   ATK.SD001BSDResidualThreshold.genuine_R05_directions.mpr ⟨hU, hL⟩
 
 /-- O7: o elo é a fórmula refinada para toda curva elíptica sobre `ℚ`. -/

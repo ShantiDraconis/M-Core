@@ -7,7 +7,7 @@ of its five concrete targets; no negative witness is produced by this law. -/
 theorem real_negative_iff_original_branches :
     (¬ EnunciadosReais) ↔
       (¬ RiemannHypothesis) ∨
-      (¬ ATK.Conditional.Beal.BealConjectureQ) ∨
+      (¬ ATK.Conditional.Beal.BealConjecture) ∨
       (¬ NSReal) ∨
       (¬ ATK.LigacaoPNP.PneNP) ∨
       (¬ ATK.BSDRefinada.ClayBSDCompleto) := by
@@ -19,7 +19,7 @@ theorem real_negative_iff_original_branches :
 This is a decomposition of the same obligation, not an additional conjecture. -/
 theorem real_negative_iff_residual_branches :
     (¬ EnunciadosReais) ↔
-      (¬ RH.produtorQ) ∨
+      (¬ RH.produtor) ∨
       (¬ Beal.produtor) ∨
       (¬ NSReal) ∨
       (¬ PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT) ∨
@@ -30,10 +30,10 @@ theorem real_negative_iff_residual_branches :
 instead of narrowing to an arbitrary single refutation. -/
 theorem original_consumer_of_negative_branch {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
-    (h : (¬ RH.produtorQ) ∨ (¬ Beal.produtor) ∨ (¬ NSReal) ∨
+    (h : (¬ RH.produtor) ∨ (¬ Beal.produtor) ∨ (¬ NSReal) ∨
       (¬ PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT) ∨
       (¬ ATK.BSDRefinada.ClayBSDCompleto)) :
-    IsEmpty (LacunasQ H Y) :=
+    IsEmpty (Lacunas H Y) :=
   sem_lacunas_se_refutado (real_negative_iff_residual_branches.mpr h)
 
 end ATK.ClosedMathReal

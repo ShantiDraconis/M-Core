@@ -30,7 +30,7 @@ open ATK.Termos
 by the already certified terminal compression theorem, including finite exact
 vanishing; no asymptotic zero is substituted for a finite witness. -/
 theorem rh_iff_native_compression :
-    RH.produtorQ ↔ ATK.RiemannConcrete.CompressionUnbounded :=
+    RH.produtor ↔ ATK.RiemannConcrete.CompressionUnbounded :=
   RH.exato.trans (ATK.TerminalWitnesses.rh_iff_compression_extended_sup.trans
     ATK.RiemannConcrete.compression_unbounded_iff_extended_sup.symm)
 
@@ -106,55 +106,55 @@ theorem beal_iff_exact_even_lift :
 time for data outside the zero, scale-small and Picard-reaching classes. -/
 theorem ns_iff_high_data_reach :
     NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSEnergySafeEntry.HighDataReach :=
-  ATK.NSEnergySafeEntry.O3_iff_high_data_reach
+  (ATK.Conditional.NavierStokes.EnstrophyAPrioriBound_iff_real _).symm.trans ATK.NSEnergySafeEntry.O3_iff_high_data_reach
 
 /-- The genuine O3 residual may be discharged by any attained energy
 window, without a requirement to survive up to the fixed safe-time horizon. -/
 theorem ns_iff_high_data_energy_window :
     NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSEnergySafeEntry.HighDataEnergyWindow :=
-  ATK.NSEnergySafeEntry.O3_iff_high_data_energy_window
+  (ATK.Conditional.NavierStokes.EnstrophyAPrioriBound_iff_real _).symm.trans ATK.NSEnergySafeEntry.O3_iff_high_data_energy_window
 
 /-- The proved initial spectral-band producer removes every datum to
 which it applies from the residual high-data obligation. -/
 theorem ns_iff_no_spectral_band :
     NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.HighDataNoSpectralBand :=
-  ATK.NSSpectralEnergyWindow.O3_iff_no_spectral_band
+  (ATK.Conditional.NavierStokes.EnstrophyAPrioriBound_iff_real _).symm.trans ATK.NSSpectralEnergyWindow.O3_iff_no_spectral_band
 
 /-- The canonical integral supersedes all previous band and margin choices. -/
 theorem ns_iff_no_integrated_floor :
     NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.HighDataNoIntegratedFloor :=
-  ATK.NSSpectralEnergyWindow.O3_iff_no_integrated_floor
+  (ATK.Conditional.NavierStokes.EnstrophyAPrioriBound_iff_real _).symm.trans ATK.NSSpectralEnergyWindow.O3_iff_no_integrated_floor
 
 /-- The verified angular critical class is now discharged by the genuine
 Fourier energy estimates and the original window producer. -/
 theorem ns_iff_beyond_angular_critical :
     NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.HighDataBeyondAngularCritical :=
-  ATK.NSSpectralEnergyWindow.O3_iff_beyond_angular_critical
+  (ATK.Conditional.NavierStokes.EnstrophyAPrioriBound_iff_real _).symm.trans ATK.NSSpectralEnergyWindow.O3_iff_beyond_angular_critical
 
 /-- Attained critical entry, with the earlier safe time and energy-product
 conditions discharged by the original producer. -/
 theorem ns_iff_attained_angular_entry :
     NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.HighDataAttainsAngularEntry :=
-  ATK.NSSpectralEnergyWindow.O3_iff_attained_angular_entry
+  (ATK.Conditional.NavierStokes.EnstrophyAPrioriBound_iff_real _).symm.trans ATK.NSSpectralEnergyWindow.O3_iff_attained_angular_entry
 
 /-- The equality face is discharged by strict radial variance on the genuine
 Fourier slice. Only strictly supercritical initial data remain, and the
 returned slice may lie on the closed critical cap. -/
 theorem ns_iff_above_angular_cap :
     NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.HighDataAboveAngularCap :=
-  ATK.NSSpectralEnergyWindow.O3_iff_above_angular_cap
+  (ATK.Conditional.NavierStokes.EnstrophyAPrioriBound_iff_real _).symm.trans ATK.NSSpectralEnergyWindow.O3_iff_above_angular_cap
 
 #print axioms ns_iff_above_angular_cap
 
 theorem ns_iff_no_angular_picard :
     NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.HighDataNoAngularPicard :=
-  ATK.NSSpectralEnergyWindow.O3_iff_no_angular_picard
+  (ATK.Conditional.NavierStokes.EnstrophyAPrioriBound_iff_real _).symm.trans ATK.NSSpectralEnergyWindow.O3_iff_no_angular_picard
 
 #print axioms ns_iff_no_angular_picard
 
 theorem ns_iff_minimal_angular_residual :
     NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.MinimalAngularResidual :=
-  ATK.NSSpectralEnergyWindow.O3_iff_minimal_angular_residual
+  (ATK.Conditional.NavierStokes.EnstrophyAPrioriBound_iff_real _).symm.trans ATK.NSSpectralEnergyWindow.O3_iff_minimal_angular_residual
 
 #print axioms ns_iff_minimal_angular_residual
 
@@ -169,8 +169,10 @@ def SATBudgetDivergence : Prop :=
         Filter.atTop Filter.atTop
 
 theorem pnp_iff_native_budget :
-    PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT ↔ SATBudgetDivergence :=
-  MCore.Accumulated.native_not_EmP_iff_divergent_compression ATK.ModeloPNP.SAT
+    PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT ↔ SATBudgetDivergence := by
+  change ¬ ATK.LigacaoPNP.EmP ATK.ModeloPNP.SAT ↔ SATBudgetDivergence
+  rw [ATK.LigacaoPNP.emPClassical_iff]
+  exact MCore.Accumulated.native_not_EmP_iff_divergent_compression ATK.ModeloPNP.SAT
 
 
 /-- The characteristic function is fixed by the actual SAT language.
@@ -204,8 +206,8 @@ def SATLengthRecordDivergence : Prop :=
 
 theorem pnp_iff_native_length_record :
     PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT ↔ SATLengthRecordDivergence := by
-  change ¬ ATK.LigacaoPNP.EmPQ ATK.ModeloPNP.SAT ↔ SATLengthRecordDivergence
-  rw [MCore.Accumulated.native_not_EmP_iff_length_spikes]
+  change ¬ ATK.LigacaoPNP.EmP ATK.ModeloPNP.SAT ↔ SATLengthRecordDivergence
+  rw [ATK.LigacaoPNP.emPClassical_iff, MCore.Accumulated.native_not_EmP_iff_length_spikes]
   constructor
   · intro h A
     exact (MCore.Accumulated.lengthRecord_tendsto_iff_spikes A).mpr (h _ satCharacteristic_spec A)
@@ -262,13 +264,13 @@ structure FolhasAbertas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
   pnp : PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT
   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
   bsdO6 : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto
-  bsdO7 : ATK.BSDRefinedFiniteForced.ExactRealCrossProductGlobal
+  bsdO7 : BSD.produtorO7 ATK.BSDRefinada.modeloCompleto
   hodgeB5 : Hodge.ponteB5 H
   hodgeO5 : Hodge.produtorO5 H
   ymB7 : YM.ponteB7 Y
   ymO8 : YM.produtorO8 Y
 
-/-- Exact chain: the 11 residual leaves provide the 12 current fields and the two already certified accessors. -/
+/-- Cadeia exata: as 11 folhas dão as 14 lacunas. -/
 theorem lacunas_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (f : FolhasAbertas H Y) :
     ATK.ClosedMathReal.Lacunas H Y where
@@ -281,7 +283,7 @@ theorem lacunas_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
   mordellWeil := ATK.MordellWeilGeral.mordellWeil
   bsdB6 := f.bsdB6
   bsdO6 := f.bsdO6
-  bsdO7 := bsd_refined_iff_real_crossProduct.mpr f.bsdO7
+  bsdO7 := f.bsdO7
   hodgeB5 := f.hodgeB5
   hodgeO5 := f.hodgeO5
   ymB7 := f.ymB7
@@ -297,9 +299,7 @@ theorem alvo_de_folhas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
 theorem folhas_de_lacunas {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} (l : ATK.ClosedMathReal.Lacunas H Y) :
     FolhasAbertas H Y :=
-  ⟨rh_iff_native_compression.mp l.rh, beal_iff_exact_even_lift.mp l.beal,
-    ns_iff_minimal_angular_residual.mp l.nsO3, pnp_iff_native_length_record.mp l.pnp,
-    l.bsdB6, l.bsdO6, bsd_refined_iff_real_crossProduct.mp l.bsdO7, l.hodgeB5, l.hodgeO5, l.ymB7, l.ymO8⟩
+  ⟨l.rh, l.beal, l.nsO3, l.pnp, l.bsdB6, l.bsdO6, l.bsdO7, l.hodgeB5, l.hodgeO5, l.ymB7, l.ymO8⟩
 
 /-- **Testemunha final**: o `FINAL_ROOT` real é habitado exatamente quando os quatro metadados e as
 11 folhas valem. -/
@@ -311,10 +311,6 @@ theorem final_root_iff_folhas (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
   exact ⟨fun ⟨a, b, c', d, l⟩ => ⟨a, b, c', d, folhas_de_lacunas l⟩,
     fun ⟨a, b, c', d, l⟩ => ⟨a, b, c', d, lacunas_de_folhas l⟩⟩
 
-#print axioms lacunas_de_folhas
-#print axioms alvo_de_folhas
-#print axioms folhas_de_lacunas
-#print axioms final_root_iff_folhas
 end ATK.Oraculo
 
 #print axioms ATK.Oraculo.lacunas_de_folhas
@@ -353,7 +349,7 @@ open ATK.Termos Filter Topology
 /-- Direct original RH consumer, using a bounded, positive,
 orientation-preserving coordinate of the actual finite defects. -/
 theorem rh_iff_native_dual_balance :
-    RH.produtorQ ↔ Tendsto
+    RH.produtor ↔ Tendsto
       (fun N => ATK.LURNI.realBalance (ATK.Conditional.Riemann.DN N) 1) atTop (𝓝 0) :=
   RH.exato.trans ATK.GramSchur.rh_iff_unit_dual_balance
 

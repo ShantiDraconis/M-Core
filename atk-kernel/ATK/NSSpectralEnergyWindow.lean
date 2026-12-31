@@ -3498,7 +3498,7 @@ theorem global_angular_critical_small (ν : ℝ) (hν : 0<ν) (S : SchwartzMap E
     (hdiv : ∀ x, ATK.LigacaoNS.div S x=0) (small : AngularCriticalSmallData ν S) :
     modeloNS.GlobalSmooth (ν,(S : E3 → E3)) := by
   by_contra hn
-  obtain ⟨T,hT,hs,hblow⟩ := (EnstrophyBlowupCriterion_iff_classical modeloNS).mp ATK.NSCriterio.criterio (ν,(S : E3 → E3))
+  obtain ⟨T,hT,hs,hblow⟩ := ATK.NSCriterio.criterio (ν,(S : E3 → E3))
     ⟨hν,⟨S,rfl⟩,hdiv⟩ hn
   obtain ⟨B,hB⟩ := O3_angular_critical_small ν hν S hdiv small hs
   obtain ⟨t,ht,hlt⟩ := hblow B
@@ -3916,7 +3916,7 @@ theorem global_of_angular_window (ν : ℝ) (hν : 0 < ν) (S : SchwartzMap E3 E
     modeloNS.GlobalSmooth (ν,(S : E3 → E3)) := by
   obtain ⟨B,hB⟩ := O3_of_angular_window ν hν S hdiv hT hv hd hh hs hst ht hbudget
   by_contra hn
-  obtain ⟨T',_,hS,hblow⟩ := (EnstrophyBlowupCriterion_iff_classical modeloNS).mp ATK.NSCriterio.criterio
+  obtain ⟨T',_,hS,hblow⟩ := ATK.NSCriterio.criterio
     (ν,(S : E3 → E3)) ⟨hν,⟨S,rfl⟩,hdiv⟩ hn
   obtain ⟨q',hq',hlt⟩ := hblow B
   exact (not_lt_of_ge (hB T' hS q' hq')) hlt
@@ -4350,7 +4350,7 @@ theorem global_angular_critical_closed (ν : ℝ) (hν : 0<ν) (S : SchwartzMap 
     (by rwa [angularCap_physical])
   obtain ⟨B,hB⟩ := O3_of_angular_slice ν hν S hdiv hT hv hd hh ht he
   by_contra hn
-  obtain ⟨T',_,hS,hblow⟩ := (EnstrophyBlowupCriterion_iff_classical modeloNS).mp ATK.NSCriterio.criterio
+  obtain ⟨T',_,hS,hblow⟩ := ATK.NSCriterio.criterio
     (ν,(S : E3 → E3)) ⟨hν,⟨S,rfl⟩,hdiv⟩ hn
   obtain ⟨q,hq,hlt⟩ := hblow B
   exact (not_lt_of_ge (hB T' hS q hq)) hlt
@@ -4406,7 +4406,7 @@ theorem failure_strictly_above_angular_cap (ν : ℝ) (hν : 0<ν) (S : Schwartz
   by_contra! hc
   obtain ⟨q,hq,he⟩ := angular_closed_slice_attains_entry (solF_of_sol hν hT hv hd hh) ht hc
   obtain ⟨B,hB⟩ := O3_of_angular_slice ν hν S hdiv hT hv hd hh hq he
-  obtain ⟨T',_,hS,hblow⟩ := (EnstrophyBlowupCriterion_iff_classical modeloNS).mp ATK.NSCriterio.criterio
+  obtain ⟨T',_,hS,hblow⟩ := ATK.NSCriterio.criterio
     (ν,(S : E3 → E3)) ⟨hν,⟨S,rfl⟩,hdiv⟩ hfail
   obtain ⟨q',hq',hlt⟩ := hblow B
   exact (not_lt_of_ge (hB T' hS q' hq')) hlt

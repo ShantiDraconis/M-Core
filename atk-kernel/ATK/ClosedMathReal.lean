@@ -380,12 +380,12 @@ namespace ATK.ClosedMathReal
 theorem closedMath_direct {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
     {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
     (rh : RiemannHypothesis)
-    (beal : ATK.Conditional.Beal.BealConjectureQ)
+    (beal : ATK.Conditional.Beal.BealConjecture)
     (ns : NSReal)
     (pnp : ATK.LigacaoPNP.PneNP)
     (bsd : ATK.BSDRefinada.ClayBSDCompleto)
-    (hodge : ATK.Conditional.Hodge.HodgeConjectureQ H)
-    (ym : ATK.Conditional.YangMills.ClayYMQ Y) :
+    (hodge : ATK.Conditional.Hodge.HodgeConjecture H)
+    (ym : ATK.Conditional.YangMills.ClayYM Y) :
     ClosedMathRealAlvo H Y :=
   ⟨⟨rh, beal, ns, pnp, bsd⟩, hodge, ym⟩
 
