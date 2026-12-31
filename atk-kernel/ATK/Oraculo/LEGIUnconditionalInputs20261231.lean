@@ -2,7 +2,7 @@ import ATK.Oraculo.LEGIMathBlocks20261231
 import ATK.BealAllPrimeStrict20261231
 
 namespace ATK.Oraculo.LEGI
-open ATK.Termos ATK.BealFermatDescent ATK.BealOddPrimeSumChannel
+open ATK.Termos ATK.BealFermatDescent ATK.BealOddPrimeSumChannel ATK.BealPrimePowerChannel
 
 /-- Only propositions actually inhabited by certified terms. These
 are independent inputs and exclusions, not the eleven universal leaves. -/
@@ -23,6 +23,13 @@ structure UnconditionalInputs : Prop where
   sumChannel :
     ∀ a b c x y z : ℕ, 0<a → 0<b → 0<c → 2<z → a.Coprime b →
       a^x+b^y=c^z → SumPrimeRestriction c x y
+  allPrimePowerChannels :
+    ∀ a b c x y z : ℕ, 0<a → 0<b → 0<c → 0<x → 0<y → 2<z → a.Coprime b →
+      a^x+b^y=c^z → AllPrimePowerRestriction a b c x y z
+  sumPowerNoChannel :
+    ∀ a b c p q k : ℕ, p.Prime → Odd p → 2<q → 0<a → 0<b → 0<c → a.Coprime b →
+      (∀ l : ℕ, l.Prime → l∣c → l≠p → ¬p^(k+1)∣l-1) →
+      a^(p^(k+1))+b^(p^(k+1))≠c^q
 
 /-- A concrete unconditional inhabitant. No FolhasLEGI, conjecture, or
 metadata proof is used in its construction. -/
@@ -35,6 +42,8 @@ theorem unconditionalInputs : UnconditionalInputs where
   sumNoChannel := fun _ _ _ _ _ => no_sum_without_prime_channel
   sumPrimePowerOutput := fun _ _ _ _ _ => no_sum_prime_power_output
   sumChannel := fun _ _ _ _ _ _ => sum_prime_restriction_of_solution
+  allPrimePowerChannels := fun _ _ _ _ _ _ => all_prime_power_restriction_of_solution
+  sumPowerNoChannel := fun _ _ _ _ _ _ => no_sum_without_prime_power_channel
 
 /-- Integrates the real mathematical inputs with the original producer,
 not by manufacturing a remaining terminal leaf. -/

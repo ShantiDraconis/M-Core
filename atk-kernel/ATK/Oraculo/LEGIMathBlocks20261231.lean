@@ -79,7 +79,7 @@ mathematical bridges, which still require faithful Lean terms. -/
 structure OpenMathLEGI (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
     (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) : Prop where
   rh : ATK.RiemannConcrete.CompressionUnbounded
-  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaAllPrimeOrientations
+  beal : ATK.BealFermatDescent.ExclusaoResidualDescidaPrimePower
   ns : ATK.NSSpectralEnergyWindow.MinimalAdaptiveRestartResidual
   pnp : SATLengthRecordDivergence
   bsdRank : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto
@@ -104,11 +104,11 @@ theorem folhas_iff_open_and_bridges (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
     exact ⟨O.rh,O.beal,O.ns,O.pnp,B.bsdB6,O.bsdRank,O.bsdRefined,B.hodgeB5,O.hodge,B.ymB7,O.ym⟩
 
 theorem beal_original_of_LEGI
-    (h : ATK.BealFermatDescent.ExclusaoResidualDescidaAllPrimeOrientations) :
+    (h : ATK.BealFermatDescent.ExclusaoResidualDescidaPrimePower) :
     ATK.Conditional.Beal.BealConjecture := Beal.fecha (beal_exact.mpr h)
 
 theorem beal_openMath_of_LEGI
-    (h : ATK.BealFermatDescent.ExclusaoResidualDescidaAllPrimeOrientations) :
+    (h : ATK.BealFermatDescent.ExclusaoResidualDescidaPrimePower) :
     ATK.Conditional.Beal.GCDLowerBoundSmallExponents := by
   have hG := ATK.Conditional.Beal.beal_iff_gcdLowerBound.mp (beal_original_of_LEGI h)
   intro a b c x y z ha hb hc hx hy hz _ he
