@@ -1,673 +1,586 @@
 {
-  "schema": "mcore.registro.v1/fechamento-equivalencia",
-  "regra": "fecha só a classe que tem membro provado sem hipótese por termo aceito pelo kernel; equivalência entre nós abertos não fecha (não circularidade); nenhuma ligação do compositor",
-  "grafo": {
-    "regras": 1350,
-    "nos": 1133,
-    "provados_sem_hipotese": 2837,
-    "fecho_positivo": 2846,
-    "classes": 865,
-    "classes_com_mais_de_um_no": 67,
-    "teoremas_parametricos_fora": 8513
+ "schema": "mcore.registro.v1/fechamento-equivalencia",
+ "regra": "fecha só a classe que tem membro provado sem hipótese por termo aceito pelo kernel; equivalência entre nós abertos não fecha (não circularidade); nenhuma ligação do compositor",
+ "grafo": {
+  "regras": 1062,
+  "nos": 817,
+  "provados_sem_hipotese": 2664,
+  "fecho_positivo": 2667,
+  "classes": 573,
+  "classes_com_mais_de_um_no": 60,
+  "teoremas_parametricos_fora": 7395
+ },
+ "B_H": [
+  "B10",
+  "B5",
+  "B7",
+  "B8",
+  "BSD",
+  "Beal/O2",
+  "L3",
+  "L4",
+  "L5",
+  "O1",
+  "O3",
+  "O4/PNP",
+  "O5",
+  "O7",
+  "O8"
+ ],
+ "mu": 15,
+ "familias": [
+  {
+   "id": "B1",
+   "tipo": "obrigação",
+   "estado_registro": "VERIFIED",
+   "situacao": "FECHADA_NO_GRAFO",
+   "no": "ATK.Conditional.Riemann.BaezDuarteCriterion",
+   "testemunha": "atk-kernel/ATK/ObligationsClosed.lean:19 ATK.ObligationsClosed.B1",
+   "classe": [
+    "ATK.Conditional.Riemann.BaezDuarteCriterion"
+   ],
+   "deriva_de": []
   },
-  "B_H": [
-    "B10",
-    "B2/FLT",
-    "B5",
-    "B7",
-    "B8",
-    "BSD",
-    "Beal/O2",
-    "L3",
-    "L4",
-    "L5",
-    "O1",
-    "O3",
-    "O4/PNP",
-    "O5",
-    "O6",
-    "O7",
-    "O8"
-  ],
-  "mu": 17,
-  "familias": [
-    {
-      "id": "B1",
-      "tipo": "obrigação",
-      "estado_registro": "VERIFIED",
-      "situacao": "FECHADA_NO_GRAFO",
-      "no": "ATK.Conditional.Riemann.BaezDuarteCriterion",
-      "testemunha": "atk-kernel/ATK/BaezDuarteBridge.lean:370 ATK.BaezDuarteBridge.baezDuarteCriterion",
-      "classe": [
-        "ATK.Conditional.Riemann.BaezDuarteCriterion"
-      ],
-      "deriva_de": []
-    },
-    {
-      "id": "B2",
-      "tipo": "obrigação",
-      "estado_registro": "VERIFIED_EXTERNAL",
-      "situacao": "RESIDUAL",
-      "no": "FermatLastTheorem",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.BridgeReduction.FLTPrimosGeCinco",
-        "FermatLastTheorem",
-        "∀ n, ATK.FermatExpoentes.Residuo n → FermatLastTheoremFor n",
-        "∀ n, ATK.FermatExpoentes.ResiduoIrregular n → FermatLastTheoremFor n",
-        "∀ p : ℕ, p.Prime → 23 ≤ p → ¬ IsRegularPrime p → FermatLastTheoremFor p",
-        "∀ p : ℕ, p.Prime → 5 ≤ p → FermatLastTheoremFor p"
-      ],
-      "tamanho_classe": 6,
-      "deriva_de": [
-        "ATK.Exact.Beal"
-      ]
-    },
-    {
-      "id": "B3",
-      "tipo": "obrigação",
-      "estado_registro": "VERIFIED",
-      "situacao": "FECHADA_NO_GRAFO",
-      "no": "ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS",
-      "testemunha": "atk-kernel/ATK/NSCriterio.lean:228 ATK.NSCriterio.criterio",
-      "classe": [
-        "ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS"
-      ],
-      "deriva_de": []
-    },
-    {
-      "id": "B4",
-      "tipo": "obrigação",
-      "estado_registro": "VERIFIED",
-      "situacao": "FECHADA_NO_GRAFO",
-      "no": "ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
-      "testemunha": "atk-kernel/ATK/CookLevinNP.lean:701 ATK.CookLevinNP.cookLevin",
-      "classe": [
-        "ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT"
-      ],
-      "deriva_de": []
-    },
-    {
-      "id": "B5",
-      "tipo": "obrigação",
-      "estado_registro": "PROOF_REQUIRED",
-      "situacao": "RESIDUAL_ISOLADO",
-      "no": "ATK.Conditional.Hodge.KnownCases",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.Conditional.Hodge.KnownCases"
-      ],
-      "tamanho_classe": 1,
-      "deriva_de": []
-    },
-    {
-      "id": "B6",
-      "tipo": "obrigação",
-      "estado_registro": "PROOF_REQUIRED",
-      "situacao": "RESIDUAL",
-      "no": "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto"
-      ],
-      "tamanho_classe": 1,
-      "deriva_de": [
-        "ATK.Conditional.BSD.BSDRank ATK.BSDRefinada.modeloCompleto"
-      ]
-    },
-    {
-      "id": "B7",
-      "tipo": "obrigação",
-      "estado_registro": "PROOF_REQUIRED",
-      "situacao": "RESIDUAL_ISOLADO",
-      "no": "ATK.Conditional.YangMills.OSReconstruction",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.Conditional.YangMills.OSReconstruction"
-      ],
-      "tamanho_classe": 1,
-      "deriva_de": []
-    },
-    {
-      "id": "B8",
-      "tipo": "obrigação",
-      "estado_registro": "PROOF_REQUIRED",
-      "situacao": "RESIDUAL",
-      "no": "ATK.BealDarmonMerel.DarmonMerel",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "(ATK.DarmonMerelReducao.DMSq 6 ∧ ATK.DarmonMerelReducao.DMSq 9 ∧ ∀ p, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMSq p) ∧ (ATK.DarmonMerelReducao.DMCube 4 ∧ ∀ p, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMCube p)",
-        "(ATK.DarmonMerelReducao.DMSq 9 ∧ ∀ p, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMSq p) ∧ (ATK.DarmonMerelReducao.DMCube 4 ∧ ∀ p, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMCube p)",
-        "ATK.BealDarmonMerel.DarmonMerel"
-      ],
-      "tamanho_classe": 3,
-      "deriva_de": [
-        "(ATK.DarmonMerelReducao.DMSq 9 ∧ ∀ p : ℕ, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMSq p) ∧ (ATK.DarmonMerelReducao.DMCube 4 ∧ ∀ p : ℕ, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMCube p)"
-      ]
-    },
-    {
-      "id": "O1",
-      "tipo": "obrigação",
-      "estado_registro": "OPEN_MATH",
-      "situacao": "RESIDUAL",
-      "no": "ATK.Conditional.Riemann.UniformLogBound",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.Conditional.Riemann.UniformLogBound",
-        "ATK.Riemann.ConcreteBDUniformLogBound",
-        "BddAbove (Set.range ATK.ProdutorO1.Q)",
-        "Nonempty ATK.QuantitativeClosure.Parameter",
-        "∃ C : ℝ, ∀ N : ℕ, Real.log (Real.log ((N : ℝ) + 2)) - C ≤ ∑ j ∈ range N, -Real.log (1 - ATK.CapturaRH.η j)",
-        "∃ K : ℝ, ∀ N : ℕ, 1 - ATK.GramBaezDuarte.b N ⬝ᵥ ((ATK.GramBaezDuarte.G N)⁻¹ *ᵥ ATK.GramBaezDuarte.b N) ≤ K / Real.log ((N : ℝ) + 2)",
-        "∃ K : ℝ, ∀ N : ℕ, ATK.Conditional.Riemann.DN N * Real.log ((N : ℝ) + 2) ≤ K"
-      ],
-      "tamanho_classe": 7,
-      "deriva_de": []
-    },
-    {
-      "id": "O1m",
-      "tipo": "obrigação",
-      "estado_registro": "OPEN_MATH",
-      "situacao": "RESIDUAL",
-      "no": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "(0 : ℝ) ∈ ATK.DBN.S",
-        "(ATK.ToeplitzTN.toep ATK.XiTP.aXi).IsTotallyNonneg",
-        "(⨅ N, ATK.Conditional.Riemann.DN N) = 0",
-        "(⨅ N, ATK.Riemann.bdDistSq N) = 0",
-        "ATK.CEZ.ZE = ∅",
-        "ATK.ClosedMath.Terminal.Criterio",
-        "ATK.ClosedMath.Terminal.CriterioEM",
-        "ATK.Coexistencia.Prova ATK.Coexistencia.Pontes.rh",
-        "ATK.DInfinito.dInf = 0",
-        "ATK.EtaCriterio.CriterioEta",
-        "ATK.FechamentoO1.RotaO1 → RiemannHypothesis | .semZeroFora h => riemann_iff_vazio.mpr h | .baezDuarte h => baezDuarteCriterion h | .entradas h => ATK.NecessidadeBD.rh_of_entradas h /-- **Toda rota tem exatamente a força de RH**: não existe produtor de O1 mais fraco que RH. -/ theorem ATK.FechamentoO1.rotaO1_iff_rh : ATK.FechamentoO1.RotaO1",
-        "ATK.Fracoes.Fermions.ContinuaAte (1 / 2)",
-        "ATK.Indeterminacy.RiemannHypothesisI",
-        "ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN Estado7.zero",
-        "ATK.JointFunctionals.L = 0",
-        "ATK.Lemas.RH.CotaResidual",
-        "ATK.NecessidadeBD.EntradasNecessidade",
-        "ATK.O1Hypothetical.TerminalLimit",
-        "ATK.ObligationChains.RH_DInf",
-        "ATK.ObligationChains.RH_TN",
-        "ATK.QuasiRiemann.FaixaLivre (1 / 2) 1",
-        "ATK.QuasiRiemann.ZeroLivreAcima (1 / 2)",
-        "ATK.RHThresholdGain.ThresholdGain",
-        "ATK.RelacionalI.Verdadeira ATK.RelacionalDN.limite",
-        "ATK.Termos.RH.produtor"
-      ],
-      "tamanho_classe": 124,
-      "deriva_de": [
-        "(⨅ N, ATK.ATKI.Defeito ATK.ATKI.wTexto ATK.ATKI.gTexto N) = 0",
-        "ATK.AdaptiveRoutes.ArbitraryAccuracy",
-        "ATK.Conditional.RiemannLogDerivative.LogDerivPositivity",
-        "(⨅ N : ℕ, ATK.Conditional.Riemann.DN N) = 0",
-        "ATK.Discovery.Produtores.ProdutorContracao",
-        "ATK.Discovery.Produtores.ProdutorCotaLog",
-        "ATK.Discovery.Produtores.ProdutorGanho",
-        "ATK.Conditional.Riemann.UniformLogBound",
-        "ATK.SetaDN.DecaiPotencia",
-        "ATK.ZeroClasses.PontesRH.HilbertPolya",
-        "Filter.Tendsto (ATK.ATKI.Defeito ATK.ATKI.wTexto ATK.ATKI.gTexto) Filter.atTop (nhds 0)",
-        "ATK.Discovery.Produtores.ProdutorInfinitesimal",
-        "Filter.Tendsto ATK.EspectralDN.DNespectral Filter.atTop (nhds 0)",
-        "¬ ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.finito",
-        "∀ B : ℝ, ∃ N : ℕ, B < ∑ n ∈ Finset.range N, (1 - ATK.Conditional.Riemann.DN (n+1) / ATK.Conditional.Riemann.DN n)"
-      ]
-    },
-    {
-      "id": "O2",
-      "tipo": "obrigação",
-      "estado_registro": "OPEN_MATH",
-      "situacao": "RESIDUAL",
-      "no": "ATK.BealFermatDescent.ExclusaoResidualDescida",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.BealFermatDescent.ExclusaoResidualDescida",
-        "ATK.BealFermatDescent.ExclusaoResidualDescidaPairwise",
-        "ATK.BealFermatRegular.ExclusaoResidualRegular",
-        "ATK.BealFiltros.gEstrela = 2",
-        "ATK.BealFourFourTwo.ExclusaoResidual442",
-        "ATK.BealReduction.BealGcdOne",
-        "ATK.BealReduction.BealPairwise",
-        "ATK.BealReduction.BealPrimitive",
-        "ATK.BealResidual.ExclusaoResidual",
-        "ATK.BealResidual.ExclusaoResidualPairwise",
-        "ATK.BealSeisSeisDois.ExclusaoResidualSeis",
-        "ATK.Coexistencia.Prova ATK.Coexistencia.beal",
-        "ATK.Conditional.Beal.BealConjecture",
-        "ATK.Conditional.Beal.GCDLowerBound",
-        "ATK.FC.bealConjecture",
-        "ATK.JointFunctionals.E = 0",
-        "ATK.Termos.Beal.produtor",
-        "ExclusaoResidual442",
-        "∀ A B C x y z : Nat, 0 < A → 0 < B → 0 < C → 2 < x → 2 < y → 2 < z → A ^ x + B ^ y = C ^ z → 1 < Nat.gcd A (Nat.gcd B C)",
-        "∀ B, ATK.UnifiedObligations.bealCaixa B",
-        "∀ a b c x y z, ¬ ATK.Obstrucoes.ObstrucaoBeal a b c x y z",
-        "∀ n, ATK.UnifiedObligations.bealCaixa n",
-        "∀ x y z : ℕ, 2 < x → 2 < y → 2 < z → ATK.BealFermat.BealFor x y z",
-        "∀ x y z : ℕ, 2 < x → 2 < y → 2 < z → ATK.BealPartial.BealFor x y z"
-      ],
-      "tamanho_classe": 24,
-      "deriva_de": [
-        "ATK.ObligationChains.Beal_Caixas"
-      ]
-    },
-    {
-      "id": "O3",
-      "tipo": "obrigação",
-      "estado_registro": "OPEN_MATH",
-      "situacao": "RESIDUAL_ISOLADO",
-      "no": "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound"
-      ],
-      "tamanho_classe": 1,
-      "deriva_de": []
-    },
-    {
-      "id": "O4",
-      "tipo": "obrigação",
-      "estado_registro": "OPEN_MATH",
-      "situacao": "RESIDUAL",
-      "no": "ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP",
-        "ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
-        "ATK.EnunciadosOficiais.PNP",
-        "ATK.FC.ComplexityTheory.P ≠ ATK.FC.ComplexityTheory.NP",
-        "ATK.LigacaoPNP.PneNP",
-        "ATK.Termos.PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
-        "¬ ATK.CadeiaCompleta.ObstrucaoPNP",
-        "∃ L ∈ ATK.LigacaoPNP.classeNP, L ∉ ATK.LigacaoPNP.classeP"
-      ],
-      "tamanho_classe": 8,
-      "deriva_de": []
-    },
-    {
-      "id": "O5",
-      "tipo": "obrigação",
-      "estado_registro": "OPEN_MATH",
-      "situacao": "RESIDUAL_ISOLADO",
-      "no": "ATK.Conditional.Hodge.MiddleCodimension",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.Conditional.Hodge.MiddleCodimension"
-      ],
-      "tamanho_classe": 1,
-      "deriva_de": []
-    },
-    {
-      "id": "O6",
-      "tipo": "obrigação",
-      "estado_registro": "OPEN_MATH",
-      "situacao": "RESIDUAL",
-      "no": "ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto",
-        "ATK.SD001BSDResidualThreshold.UpperRank ATK.BSDRefinada.modeloCompleto ∧ ATK.SD001BSDResidualThreshold.LowerRank ATK.BSDRefinada.modeloCompleto",
-        "∀ E, 2 ≤ ATK.BSDRefinada.modeloCompleto.analyticRank E → ATK.SD001BSDResidualThreshold.residual ATK.BSDRefinada.modeloCompleto E < 1/2"
-      ],
-      "tamanho_classe": 3,
-      "deriva_de": []
-    },
-    {
-      "id": "O7",
-      "tipo": "obrigação",
-      "estado_registro": "OPEN_MATH",
-      "situacao": "RESIDUAL",
-      "no": "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto",
-        "∀ E : WeierstrassCurve ℚ, E.IsElliptic → ATK.BSDRefinada.FormulaRefinada E"
-      ],
-      "tamanho_classe": 2,
-      "deriva_de": []
-    },
-    {
-      "id": "O8",
-      "tipo": "obrigação",
-      "estado_registro": "OPEN_MATH",
-      "situacao": "RESIDUAL_ISOLADO",
-      "no": "ATK.Conditional.YangMills.ConstructiveYM4D",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.Conditional.YangMills.ConstructiveYM4D"
-      ],
-      "tamanho_classe": 1,
-      "deriva_de": []
-    },
-    {
-      "id": "L1",
-      "tipo": "obrigação",
-      "estado_registro": "VERIFIED",
-      "situacao": "FECHADA_NO_REGISTRO",
-      "no": "ATK.LigacaoNS.modeloNS",
-      "testemunha": "evidência do kernel no registro (objeto ou modelo, fora do grafo proposicional)",
-      "classe": [],
-      "deriva_de": []
-    },
-    {
-      "id": "L2",
-      "tipo": "obrigação",
-      "estado_registro": "VERIFIED",
-      "situacao": "FECHADA_NO_REGISTRO",
-      "no": "ATK.ModeloPNP.modeloPNP",
-      "testemunha": "evidência do kernel no registro (objeto ou modelo, fora do grafo proposicional)",
-      "classe": [],
-      "deriva_de": []
-    },
-    {
-      "id": "L3",
-      "tipo": "obrigação",
-      "estado_registro": "PARAMETER_UNRESOLVED",
-      "situacao": "RESIDUAL_ISOLADO",
-      "no": "ATK.Conditional.Hodge.HodgeModel",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.Conditional.Hodge.HodgeModel"
-      ],
-      "tamanho_classe": 1,
-      "deriva_de": []
-    },
-    {
-      "id": "L4",
-      "tipo": "obrigação",
-      "estado_registro": "PROOF_REQUIRED",
-      "situacao": "RESIDUAL_ISOLADO",
-      "no": "ATK.LigacaoBSD.modeloPosto",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.LigacaoBSD.modeloPosto"
-      ],
-      "tamanho_classe": 1,
-      "deriva_de": []
-    },
-    {
-      "id": "L5",
-      "tipo": "obrigação",
-      "estado_registro": "PARAMETER_UNRESOLVED",
-      "situacao": "RESIDUAL_ISOLADO",
-      "no": "ATK.Conditional.YangMills.YMModel",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.Conditional.YangMills.YMModel"
-      ],
-      "tamanho_classe": 1,
-      "deriva_de": []
-    },
-    {
-      "id": "B9",
-      "tipo": "obrigação",
-      "estado_registro": "VERIFIED",
-      "situacao": "FECHADA_NO_GRAFO",
-      "no": "ATK.BohrLandau.TeoremaBohrLandau",
-      "testemunha": "atk-kernel/ATK/BLProva.lean:339 ATK.BLProva.bohrLandau",
-      "classe": [
-        "ATK.BohrLandau.TeoremaBohrLandau"
-      ],
-      "deriva_de": []
-    },
-    {
-      "id": "B10",
-      "tipo": "obrigação",
-      "estado_registro": "PROOF_REQUIRED",
-      "situacao": "RESIDUAL",
-      "no": "ATK.BohrLandau.CrescimentoN",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.BohrLandau.CrescimentoN"
-      ],
-      "tamanho_classe": 1,
-      "deriva_de": []
-    },
-    {
-      "id": "Mod",
-      "tipo": "obrigação",
-      "estado_registro": "PROOF_REQUIRED",
-      "situacao": "RESIDUAL",
-      "no": "ATK.LigacaoBSD.Modularidade",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.LigacaoBSD.Modularidade",
-        "∀ E : WeierstrassCurve ℚ, E.IsElliptic → ∃ F, ATK.LigacaoBSD.Continuacao E F"
-      ],
-      "tamanho_classe": 2,
-      "deriva_de": [
-        "ATK.Conditional.BSD.BSDRank ATK.BSDRefinada.modeloCompleto",
-        "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto",
-        "ATK.Conditional.BSD.RefinedOpen ATK.Intersections.BSDCertifiedEdges.actual"
-      ]
-    },
-    {
-      "id": "MW",
-      "tipo": "obrigação",
-      "estado_registro": "CLOSED_MATH",
-      "situacao": "FECHADA_NO_GRAFO",
-      "no": "ATK.LigacaoBSD.MordellWeil",
-      "testemunha": "atk-kernel/ATK/DescargaCondicionais.lean:50 ATK.DescargaCondicionais.mordellWeil",
-      "classe": [
-        "ATK.LigacaoBSD.MordellWeil"
-      ],
-      "deriva_de": []
-    },
-    {
-      "id": "RH",
-      "tipo": "raiz",
-      "estado_registro": "raiz de Clay",
-      "situacao": "RESIDUAL",
-      "no": "RiemannHypothesis",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "(0 : ℝ) ∈ ATK.DBN.S",
-        "(ATK.ToeplitzTN.toep ATK.XiTP.aXi).IsTotallyNonneg",
-        "(⨅ N, ATK.Conditional.Riemann.DN N) = 0",
-        "(⨅ N, ATK.Riemann.bdDistSq N) = 0",
-        "ATK.CEZ.ZE = ∅",
-        "ATK.ClosedMath.Terminal.Criterio",
-        "ATK.ClosedMath.Terminal.CriterioEM",
-        "ATK.Coexistencia.Prova ATK.Coexistencia.Pontes.rh",
-        "ATK.DInfinito.dInf = 0",
-        "ATK.EtaCriterio.CriterioEta",
-        "ATK.FechamentoO1.RotaO1 → RiemannHypothesis | .semZeroFora h => riemann_iff_vazio.mpr h | .baezDuarte h => baezDuarteCriterion h | .entradas h => ATK.NecessidadeBD.rh_of_entradas h /-- **Toda rota tem exatamente a força de RH**: não existe produtor de O1 mais fraco que RH. -/ theorem ATK.FechamentoO1.rotaO1_iff_rh : ATK.FechamentoO1.RotaO1",
-        "ATK.Fracoes.Fermions.ContinuaAte (1 / 2)",
-        "ATK.Indeterminacy.RiemannHypothesisI",
-        "ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN Estado7.zero",
-        "ATK.JointFunctionals.L = 0",
-        "ATK.Lemas.RH.CotaResidual",
-        "ATK.NecessidadeBD.EntradasNecessidade",
-        "ATK.O1Hypothetical.TerminalLimit",
-        "ATK.ObligationChains.RH_DInf",
-        "ATK.ObligationChains.RH_TN",
-        "ATK.QuasiRiemann.FaixaLivre (1 / 2) 1",
-        "ATK.QuasiRiemann.ZeroLivreAcima (1 / 2)",
-        "ATK.RHThresholdGain.ThresholdGain",
-        "ATK.RelacionalI.Verdadeira ATK.RelacionalDN.limite",
-        "ATK.Termos.RH.produtor"
-      ],
-      "tamanho_classe": 124,
-      "deriva_de": [
-        "(⨅ N, ATK.ATKI.Defeito ATK.ATKI.wTexto ATK.ATKI.gTexto N) = 0",
-        "ATK.AdaptiveRoutes.ArbitraryAccuracy",
-        "ATK.Conditional.RiemannLogDerivative.LogDerivPositivity",
-        "(⨅ N : ℕ, ATK.Conditional.Riemann.DN N) = 0",
-        "ATK.Discovery.Produtores.ProdutorContracao",
-        "ATK.Discovery.Produtores.ProdutorCotaLog",
-        "ATK.Discovery.Produtores.ProdutorGanho",
-        "ATK.Conditional.Riemann.UniformLogBound",
-        "ATK.SetaDN.DecaiPotencia",
-        "ATK.ZeroClasses.PontesRH.HilbertPolya",
-        "Filter.Tendsto (ATK.ATKI.Defeito ATK.ATKI.wTexto ATK.ATKI.gTexto) Filter.atTop (nhds 0)",
-        "ATK.Discovery.Produtores.ProdutorInfinitesimal",
-        "Filter.Tendsto ATK.EspectralDN.DNespectral Filter.atTop (nhds 0)",
-        "¬ ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN ATK.IndeterminacyStates.Estado7.finito",
-        "∀ B : ℝ, ∃ N : ℕ, B < ∑ n ∈ Finset.range N, (1 - ATK.Conditional.Riemann.DN (n+1) / ATK.Conditional.Riemann.DN n)"
-      ]
-    },
-    {
-      "id": "Beal",
-      "tipo": "raiz",
-      "estado_registro": "raiz de Clay",
-      "situacao": "RESIDUAL",
-      "no": "ATK.Conditional.Beal.BealConjecture",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.BealFermatDescent.ExclusaoResidualDescida",
-        "ATK.BealFermatDescent.ExclusaoResidualDescidaPairwise",
-        "ATK.BealFermatRegular.ExclusaoResidualRegular",
-        "ATK.BealFiltros.gEstrela = 2",
-        "ATK.BealFourFourTwo.ExclusaoResidual442",
-        "ATK.BealReduction.BealGcdOne",
-        "ATK.BealReduction.BealPairwise",
-        "ATK.BealReduction.BealPrimitive",
-        "ATK.BealResidual.ExclusaoResidual",
-        "ATK.BealResidual.ExclusaoResidualPairwise",
-        "ATK.BealSeisSeisDois.ExclusaoResidualSeis",
-        "ATK.Coexistencia.Prova ATK.Coexistencia.beal",
-        "ATK.Conditional.Beal.BealConjecture",
-        "ATK.Conditional.Beal.GCDLowerBound",
-        "ATK.FC.bealConjecture",
-        "ATK.JointFunctionals.E = 0",
-        "ATK.Termos.Beal.produtor",
-        "ExclusaoResidual442",
-        "∀ A B C x y z : Nat, 0 < A → 0 < B → 0 < C → 2 < x → 2 < y → 2 < z → A ^ x + B ^ y = C ^ z → 1 < Nat.gcd A (Nat.gcd B C)",
-        "∀ B, ATK.UnifiedObligations.bealCaixa B",
-        "∀ a b c x y z, ¬ ATK.Obstrucoes.ObstrucaoBeal a b c x y z",
-        "∀ n, ATK.UnifiedObligations.bealCaixa n",
-        "∀ x y z : ℕ, 2 < x → 2 < y → 2 < z → ATK.BealFermat.BealFor x y z",
-        "∀ x y z : ℕ, 2 < x → 2 < y → 2 < z → ATK.BealPartial.BealFor x y z"
-      ],
-      "tamanho_classe": 24,
-      "deriva_de": [
-        "ATK.ObligationChains.Beal_Caixas"
-      ]
-    },
-    {
-      "id": "PNP",
-      "tipo": "raiz",
-      "estado_registro": "raiz de Clay",
-      "situacao": "RESIDUAL",
-      "no": "ATK.LigacaoPNP.PneNP",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP",
-        "ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
-        "ATK.EnunciadosOficiais.PNP",
-        "ATK.FC.ComplexityTheory.P ≠ ATK.FC.ComplexityTheory.NP",
-        "ATK.LigacaoPNP.PneNP",
-        "ATK.Termos.PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
-        "¬ ATK.CadeiaCompleta.ObstrucaoPNP",
-        "∃ L ∈ ATK.LigacaoPNP.classeNP, L ∉ ATK.LigacaoPNP.classeP"
-      ],
-      "tamanho_classe": 8,
-      "deriva_de": []
-    },
-    {
-      "id": "BSD",
-      "tipo": "raiz",
-      "estado_registro": "raiz de Clay",
-      "situacao": "RESIDUAL",
-      "no": "ATK.LigacaoBSD.ClayBSD",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.Conditional.BSD.BSDRank ATK.BSDRefinada.modeloCompleto",
-        "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto ∧ (ATK.SD001BSDResidualThreshold.UpperRank ATK.BSDRefinada.modeloCompleto ∧ ATK.SD001BSDResidualThreshold.LowerRank ATK.BSDRefinada.modeloCompleto)",
-        "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto ∧ ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto",
-        "ATK.LigacaoBSD.ClayBSD",
-        "ATK.LigacaoBSDTestes.ClayBSDTaylor",
-        "∀ E : WeierstrassCurve ℚ, E.IsElliptic → ATK.L4Base.BSDConjecture E"
-      ],
-      "tamanho_classe": 6,
-      "deriva_de": []
-    },
-    {
-      "id": "FLT",
-      "tipo": "raiz",
-      "estado_registro": "raiz de Clay",
-      "situacao": "RESIDUAL",
-      "no": "FermatLastTheorem",
-      "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
-      "classe": [
-        "ATK.BridgeReduction.FLTPrimosGeCinco",
-        "FermatLastTheorem",
-        "∀ n, ATK.FermatExpoentes.Residuo n → FermatLastTheoremFor n",
-        "∀ n, ATK.FermatExpoentes.ResiduoIrregular n → FermatLastTheoremFor n",
-        "∀ p : ℕ, p.Prime → 23 ≤ p → ¬ IsRegularPrime p → FermatLastTheoremFor p",
-        "∀ p : ℕ, p.Prime → 5 ≤ p → FermatLastTheoremFor p"
-      ],
-      "tamanho_classe": 6,
-      "deriva_de": [
-        "ATK.Exact.Beal"
-      ]
-    }
-  ],
-  "comparacao_reconciliada_20261230": {
-    "old_mu": 17,
-    "draft_mu": 15,
-    "removed": [
-      "B2/FLT",
-      "O6"
-    ],
-    "added": [],
-    "current_graph": {
-      "regras": 1350,
-      "nos": 1133,
-      "provados_sem_hipotese": 2837,
-      "fecho_positivo": 2846,
-      "classes": 865,
-      "classes_com_mais_de_um_no": 67,
-      "teoremas_parametricos_fora": 8513
-    },
-    "draft_graph": {
-      "regras": 1072,
-      "nos": 829,
-      "provados_sem_hipotese": 2671,
-      "fecho_positivo": 2674,
-      "classes": 584,
-      "classes_com_mais_de_um_no": 60,
-      "teoremas_parametricos_fora": 7500
-    },
-    "pr": 494,
-    "head": "08884d89f6711e71da8f3b957b6aca55569fb46e",
-    "proposal_blob": "47731ad1dcd132c43e023d3ab4fee062df484478",
-    "source_module": "ATK.PontesResiduais20261230",
-    "same_module_blob_both_branches": "d5b261c6195dbdd1404beaeef9000ebe154e8f65",
-    "edges": [
-      "ATK.PontesResiduais.flt_of_bealConjecture: BealConjecture → FermatLastTheorem",
-      "ATK.PontesResiduais.rankOpen_of_bsdRank: BSDRank modeloCompleto → RankOpen modeloCompleto"
-    ],
-    "status": "DRAFT_GRAPH_SCOPE_DIFFERENT_RECOMPUTATION_REQUIRED",
-    "scope": "Proof edges exist in the integration source; no graph replay performed here. Draft has fewer nodes/rules and parametric theorems, so no claim that μ=15 is yet the current full graph count. Keep μ=17 until same-scope certificate, no mathematical closure."
+  {
+   "id": "B2",
+   "tipo": "obrigação",
+   "estado_registro": "VERIFIED_EXTERNAL",
+   "situacao": "RESIDUAL",
+   "no": "FermatLastTheorem",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.BridgeReduction.FLTPrimosGeCinco",
+    "FermatLastTheorem",
+    "∀ p : ℕ, p.Prime → 5 ≤ p → FermatLastTheoremFor p"
+   ],
+   "tamanho_classe": 3,
+   "deriva_de": [
+    "ATK.ObligationChains.Beal_Caixas",
+    "ATK.BealFermatDescent.ExclusaoResidualDescida",
+    "∀ B, ATK.UnifiedObligations.bealCaixa B"
+   ]
   },
-  "folhas_reconciliadas": {
-    "source": "registro/oraculo/FOLHAS_RECONCILIADAS_20261230.json",
-    "source_blob": "70da1cfc7a2b03db53b71b5f006237a482f10a18",
-    "source_pin": "e0f8d050be9aaf3afba15b09d98adb87f4e68c50",
-    "logical_source_pin": "d4636fcccfe3136cf300b043f18a61ba2c1eb83b",
-    "folhas_blob": "b3c0471e9396d66b1ce7733e1d913a71f492a56d",
-    "closedMathReal_blob": "7d4bd4d927cfb754668db02f2a30dd8ab09edf2b",
-    "oracle_PR": 495,
-    "scope": "reconciliacao de evidencias existentes; nenhum termo novo ou nova compilacao",
-    "counts": {
-      "historical_fields": 14,
-      "actual_Lacunas_fields": 12,
-      "independent_bridges_certified": 2,
-      "derived_from_open_field": 1,
-      "independent_open_leaves": 11,
-      "closed_leaves": 0,
-      "final_root": "0/7"
-    },
-    "metadata": [
-      "complete",
-      "faithful",
-      "provenance",
-      "empiricalValidation"
-    ]
+  {
+   "id": "B3",
+   "tipo": "obrigação",
+   "estado_registro": "VERIFIED",
+   "situacao": "FECHADA_NO_GRAFO",
+   "no": "ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS",
+   "testemunha": "atk-kernel/ATK/NSClassicalConsumers.lean:167 ATK.NSClassicalConsumers.b3_exact_four_producers",
+   "classe": [
+    "ATK.Conditional.NavierStokes.EnstrophyBlowupCriterion ATK.LigacaoNS.modeloNS"
+   ],
+   "deriva_de": []
+  },
+  {
+   "id": "B4",
+   "tipo": "obrigação",
+   "estado_registro": "VERIFIED",
+   "situacao": "FECHADA_NO_GRAFO",
+   "no": "ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+   "testemunha": "atk-kernel/ATK/CookLevinHistoricalConsumer.lean:10 ATK.CookLevinReducao.cookLevin_de_computavel_unconditional",
+   "classe": [
+    "ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT"
+   ],
+   "deriva_de": []
+  },
+  {
+   "id": "B5",
+   "tipo": "obrigação",
+   "estado_registro": "PROOF_REQUIRED",
+   "situacao": "RESIDUAL_ISOLADO",
+   "no": "ATK.Conditional.Hodge.KnownCases",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.Conditional.Hodge.KnownCases"
+   ],
+   "tamanho_classe": 1,
+   "deriva_de": []
+  },
+  {
+   "id": "B6",
+   "tipo": "obrigação",
+   "estado_registro": "PROOF_REQUIRED",
+   "situacao": "RESIDUAL",
+   "no": "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto"
+   ],
+   "tamanho_classe": 1,
+   "deriva_de": [
+    "ATK.Conditional.BSD.BSDRank ATK.BSDRefinada.modeloCompleto"
+   ]
+  },
+  {
+   "id": "B7",
+   "tipo": "obrigação",
+   "estado_registro": "PROOF_REQUIRED",
+   "situacao": "RESIDUAL_ISOLADO",
+   "no": "ATK.Conditional.YangMills.OSReconstruction",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.Conditional.YangMills.OSReconstruction"
+   ],
+   "tamanho_classe": 1,
+   "deriva_de": []
+  },
+  {
+   "id": "B8",
+   "tipo": "obrigação",
+   "estado_registro": "PROOF_REQUIRED",
+   "situacao": "RESIDUAL",
+   "no": "ATK.BealDarmonMerel.DarmonMerel",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.BealDarmonMerel.DarmonMerel",
+    "ATK.DarmonMerelParcial.DarmonMerelResidual"
+   ],
+   "tamanho_classe": 2,
+   "deriva_de": [
+    "(ATK.DarmonMerelReducao.DMSq 9 ∧ ∀ p : ℕ, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMSq p) ∧ (ATK.DarmonMerelReducao.DMCube 4 ∧ ∀ p : ℕ, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMCube p)"
+   ]
+  },
+  {
+   "id": "O1",
+   "tipo": "obrigação",
+   "estado_registro": "OPEN_MATH",
+   "situacao": "RESIDUAL",
+   "no": "ATK.Conditional.Riemann.UniformLogBound",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.Conditional.Riemann.UniformLogBound",
+    "ATK.Riemann.ConcreteBDUniformLogBound",
+    "Nonempty ATK.QuantitativeClosure.Parameter",
+    "∃ C : ℝ, ∀ N : ℕ, Real.log (Real.log ((N : ℝ) + 2)) - C ≤ ∑ j ∈ range N, -Real.log (1 - ATK.CapturaRH.η j)",
+    "∃ K : ℝ, ∀ N : ℕ, 1 - ATK.GramBaezDuarte.b N ⬝ᵥ ((ATK.GramBaezDuarte.G N)⁻¹ *ᵥ ATK.GramBaezDuarte.b N) ≤ K / Real.log ((N : ℝ) + 2)"
+   ],
+   "tamanho_classe": 5,
+   "deriva_de": []
+  },
+  {
+   "id": "O1m",
+   "tipo": "obrigação",
+   "estado_registro": "OPEN_MATH",
+   "situacao": "RESIDUAL",
+   "no": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "(0 : ℝ) ∈ ATK.DBN.S",
+    "(ATK.ToeplitzTN.toep ATK.XiTP.aXi).IsTotallyNonneg",
+    "ATK.CEZ.ZE = ∅",
+    "ATK.ClosedMath.Terminal.Criterio",
+    "ATK.ClosedMath.Terminal.CriterioEM",
+    "ATK.DBN.Lambda ≤ 0",
+    "ATK.EtaCriterio.CriterioEta",
+    "ATK.Fracoes.Fermions.ContinuaAte (1 / 2)",
+    "ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN Estado7.zero",
+    "ATK.JointFunctionals.L = 0",
+    "ATK.Lemas.RH.CotaResidual",
+    "ATK.O1Hypothetical.TerminalLimit",
+    "ATK.ObligationChains.RH_DInf",
+    "ATK.ObligationChains.RH_TN",
+    "ATK.QuasiRiemann.FaixaLivre (1 / 2) 1",
+    "ATK.QuasiRiemann.ZeroLivreAcima (1 / 2)",
+    "ATK.RHThresholdGain.ThresholdGain",
+    "ATK.RelacionalI.Verdadeira ATK.RelacionalDN.limite",
+    "ATK.Termos.RH.produtor",
+    "ATK.ZeroClasses.BDTheta.Teta = 1 / 2",
+    "ATK.ZeroClasses.BDTheta.Teta ≤ 1 / 2",
+    "ATK.ZeroClasses.Complementar.Theta = 1 / 2",
+    "ATK.ZeroClasses.Koch.PiLog",
+    "ATK.ZeroClasses.Koch.PsiLog2",
+    "ATK.ZeroClasses.Mertens.MertensFraco"
+   ],
+   "tamanho_classe": 115,
+   "deriva_de": [
+    "(⨅ N, ATK.ATKI.Defeito ATK.ATKI.wTexto ATK.ATKI.gTexto N) = 0",
+    "(⨅ N, ATK.Conditional.Riemann.DN N) = 0",
+    "ATK.Conditional.RiemannLogDerivative.LogDerivPositivity",
+    "(⨅ N : ℕ, ATK.Conditional.Riemann.DN N) = 0",
+    "ATK.Discovery.Produtores.ProdutorContracao",
+    "ATK.Discovery.Produtores.ProdutorCotaLog",
+    "ATK.Discovery.Produtores.ProdutorGanho",
+    "ATK.Conditional.Riemann.UniformLogBound",
+    "(Hyperreal.ofSeq ATK.RiemannConcrete.compressionPartialSum).Filter.Tendsto (Filter.atTop : Filter ℝ)",
+    "ATK.SetaDN.DecaiPotencia",
+    "ATK.ZeroClasses.PontesRH.HilbertPolya",
+    "Filter.Tendsto (ATK.ATKI.Defeito ATK.ATKI.wTexto ATK.ATKI.gTexto) Filter.atTop (nhds 0)",
+    "Filter.Tendsto (fun J => ∑ n ∈ Finset.range J, ATK.GramSchurScalarDelta.weightedInnovation n) Filter.atTop Filter.atTop",
+    "ATK.Discovery.Produtores.ProdutorInfinitesimal",
+    "Filter.Tendsto ATK.EspectralDN.DNespectral Filter.atTop (nhds 0)"
+   ]
+  },
+  {
+   "id": "O2",
+   "tipo": "obrigação",
+   "estado_registro": "OPEN_MATH",
+   "situacao": "RESIDUAL",
+   "no": "ATK.BealFermatDescent.ExclusaoResidualDescida",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.BealFermatDescent.ExclusaoResidualDescida",
+    "ATK.BealFermatDescent.ExclusaoResidualDescidaPairwise",
+    "ATK.BealFermatDescent.ExclusaoResidualDescidaQ4Exact",
+    "ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactEighth",
+    "ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactFactor",
+    "ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactFourthNonresidue",
+    "ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactNonresidue",
+    "ATK.BealFermatDescent.ExclusaoResidualDescidaQ4Filtered",
+    "ATK.Conditional.Beal.BealConjecture",
+    "ATK.Exact.Beal",
+    "ATK.FC.bealConjecture",
+    "ATK.JointFunctionals.E = 0",
+    "ATK.Obstrucoes.witnessCount ATK.Obstrucoes.BealWitness = 0",
+    "ATK.Termos.Beal.produtor",
+    "ExclusaoResidual442",
+    "∀ a b c x y z, ¬ ATK.Obstrucoes.ObstrucaoBeal a b c x y z",
+    "∀ n, ATK.UnifiedObligations.bealCaixa n"
+   ],
+   "tamanho_classe": 17,
+   "deriva_de": [
+    "ATK.ObligationChains.Beal_Caixas",
+    "∀ B, ATK.UnifiedObligations.bealCaixa B"
+   ]
+  },
+  {
+   "id": "O3",
+   "tipo": "obrigação",
+   "estado_registro": "OPEN_MATH",
+   "situacao": "RESIDUAL_ISOLADO",
+   "no": "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound"
+   ],
+   "tamanho_classe": 1,
+   "deriva_de": []
+  },
+  {
+   "id": "O4",
+   "tipo": "obrigação",
+   "estado_registro": "OPEN_MATH",
+   "situacao": "RESIDUAL",
+   "no": "ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP",
+    "ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+    "ATK.EnunciadosOficiais.PNP",
+    "ATK.FC.ComplexityTheory.P ≠ ATK.FC.ComplexityTheory.NP",
+    "ATK.LigacaoPNP.PneNP",
+    "ATK.LigacaoPNP.PneNPClassical",
+    "∃ L ∈ ATK.LigacaoPNP.classeNP, L ∉ ATK.LigacaoPNP.classeP"
+   ],
+   "tamanho_classe": 7,
+   "deriva_de": []
+  },
+  {
+   "id": "O5",
+   "tipo": "obrigação",
+   "estado_registro": "OPEN_MATH",
+   "situacao": "RESIDUAL_ISOLADO",
+   "no": "ATK.Conditional.Hodge.MiddleCodimension",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.Conditional.Hodge.MiddleCodimension"
+   ],
+   "tamanho_classe": 1,
+   "deriva_de": []
+  },
+  {
+   "id": "O6",
+   "tipo": "obrigação",
+   "estado_registro": "OPEN_MATH",
+   "situacao": "RESIDUAL",
+   "no": "ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto"
+   ],
+   "tamanho_classe": 1,
+   "deriva_de": [
+    "ATK.Conditional.BSD.BSDRank ATK.BSDRefinada.modeloCompleto"
+   ]
+  },
+  {
+   "id": "O7",
+   "tipo": "obrigação",
+   "estado_registro": "OPEN_MATH",
+   "situacao": "RESIDUAL",
+   "no": "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto",
+    "∀ E : WeierstrassCurve ℚ, E.IsElliptic → ATK.BSDRefinada.FormulaRefinada E"
+   ],
+   "tamanho_classe": 2,
+   "deriva_de": []
+  },
+  {
+   "id": "O8",
+   "tipo": "obrigação",
+   "estado_registro": "OPEN_MATH",
+   "situacao": "RESIDUAL_ISOLADO",
+   "no": "ATK.Conditional.YangMills.ConstructiveYM4D",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.Conditional.YangMills.ConstructiveYM4D"
+   ],
+   "tamanho_classe": 1,
+   "deriva_de": []
+  },
+  {
+   "id": "L1",
+   "tipo": "obrigação",
+   "estado_registro": "VERIFIED",
+   "situacao": "FECHADA_NO_REGISTRO",
+   "no": "ATK.LigacaoNS.modeloNS",
+   "testemunha": "evidência do kernel no registro (objeto ou modelo, fora do grafo proposicional)",
+   "classe": [],
+   "deriva_de": []
+  },
+  {
+   "id": "L2",
+   "tipo": "obrigação",
+   "estado_registro": "VERIFIED",
+   "situacao": "FECHADA_NO_REGISTRO",
+   "no": "ATK.ModeloPNP.modeloPNP",
+   "testemunha": "evidência do kernel no registro (objeto ou modelo, fora do grafo proposicional)",
+   "classe": [],
+   "deriva_de": []
+  },
+  {
+   "id": "L3",
+   "tipo": "obrigação",
+   "estado_registro": "PARAMETER_UNRESOLVED",
+   "situacao": "RESIDUAL_ISOLADO",
+   "no": "ATK.Conditional.Hodge.HodgeModel",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.Conditional.Hodge.HodgeModel"
+   ],
+   "tamanho_classe": 1,
+   "deriva_de": []
+  },
+  {
+   "id": "L4",
+   "tipo": "obrigação",
+   "estado_registro": "PROOF_REQUIRED",
+   "situacao": "RESIDUAL_ISOLADO",
+   "no": "ATK.LigacaoBSD.modeloPosto",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.LigacaoBSD.modeloPosto"
+   ],
+   "tamanho_classe": 1,
+   "deriva_de": []
+  },
+  {
+   "id": "L5",
+   "tipo": "obrigação",
+   "estado_registro": "PARAMETER_UNRESOLVED",
+   "situacao": "RESIDUAL_ISOLADO",
+   "no": "ATK.Conditional.YangMills.YMModel",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.Conditional.YangMills.YMModel"
+   ],
+   "tamanho_classe": 1,
+   "deriva_de": []
+  },
+  {
+   "id": "B9",
+   "tipo": "obrigação",
+   "estado_registro": "VERIFIED",
+   "situacao": "FECHADA_NO_GRAFO",
+   "no": "ATK.BohrLandau.TeoremaBohrLandau",
+   "testemunha": "atk-kernel/ATK/BLProva.lean:339 ATK.BLProva.bohrLandau",
+   "classe": [
+    "ATK.BohrLandau.TeoremaBohrLandau"
+   ],
+   "deriva_de": []
+  },
+  {
+   "id": "B10",
+   "tipo": "obrigação",
+   "estado_registro": "PROOF_REQUIRED",
+   "situacao": "RESIDUAL",
+   "no": "ATK.BohrLandau.CrescimentoN",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.BohrLandau.CrescimentoN"
+   ],
+   "tamanho_classe": 1,
+   "deriva_de": []
+  },
+  {
+   "id": "Mod",
+   "tipo": "obrigação",
+   "estado_registro": "PROOF_REQUIRED",
+   "situacao": "RESIDUAL",
+   "no": "ATK.LigacaoBSD.Modularidade",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.LigacaoBSD.Modularidade"
+   ],
+   "tamanho_classe": 1,
+   "deriva_de": [
+    "ATK.Conditional.BSD.BSDRank ATK.BSDRefinada.modeloCompleto",
+    "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto",
+    "ATK.Conditional.BSD.RefinedOpen ATK.Intersections.BSDCertifiedEdges.actual"
+   ]
+  },
+  {
+   "id": "MW",
+   "tipo": "obrigação",
+   "estado_registro": "CLOSED_MATH",
+   "situacao": "FECHADA_NO_REGISTRO",
+   "no": "ATK.LigacaoBSD.MordellWeil",
+   "testemunha": "evidência do kernel no registro (objeto ou modelo, fora do grafo proposicional)",
+   "classe": [],
+   "deriva_de": []
+  },
+  {
+   "id": "RH",
+   "tipo": "raiz",
+   "estado_registro": "raiz de Clay",
+   "situacao": "RESIDUAL",
+   "no": "RiemannHypothesis",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "(0 : ℝ) ∈ ATK.DBN.S",
+    "(ATK.ToeplitzTN.toep ATK.XiTP.aXi).IsTotallyNonneg",
+    "ATK.CEZ.ZE = ∅",
+    "ATK.ClosedMath.Terminal.Criterio",
+    "ATK.ClosedMath.Terminal.CriterioEM",
+    "ATK.DBN.Lambda ≤ 0",
+    "ATK.EtaCriterio.CriterioEta",
+    "ATK.Fracoes.Fermions.ContinuaAte (1 / 2)",
+    "ATK.IndeterminacyStates.Comporta Filter.atTop ATK.Conditional.Riemann.DN Estado7.zero",
+    "ATK.JointFunctionals.L = 0",
+    "ATK.Lemas.RH.CotaResidual",
+    "ATK.O1Hypothetical.TerminalLimit",
+    "ATK.ObligationChains.RH_DInf",
+    "ATK.ObligationChains.RH_TN",
+    "ATK.QuasiRiemann.FaixaLivre (1 / 2) 1",
+    "ATK.QuasiRiemann.ZeroLivreAcima (1 / 2)",
+    "ATK.RHThresholdGain.ThresholdGain",
+    "ATK.RelacionalI.Verdadeira ATK.RelacionalDN.limite",
+    "ATK.Termos.RH.produtor",
+    "ATK.ZeroClasses.BDTheta.Teta = 1 / 2",
+    "ATK.ZeroClasses.BDTheta.Teta ≤ 1 / 2",
+    "ATK.ZeroClasses.Complementar.Theta = 1 / 2",
+    "ATK.ZeroClasses.Koch.PiLog",
+    "ATK.ZeroClasses.Koch.PsiLog2",
+    "ATK.ZeroClasses.Mertens.MertensFraco"
+   ],
+   "tamanho_classe": 115,
+   "deriva_de": [
+    "(⨅ N, ATK.ATKI.Defeito ATK.ATKI.wTexto ATK.ATKI.gTexto N) = 0",
+    "(⨅ N, ATK.Conditional.Riemann.DN N) = 0",
+    "ATK.Conditional.RiemannLogDerivative.LogDerivPositivity",
+    "(⨅ N : ℕ, ATK.Conditional.Riemann.DN N) = 0",
+    "ATK.Discovery.Produtores.ProdutorContracao",
+    "ATK.Discovery.Produtores.ProdutorCotaLog",
+    "ATK.Discovery.Produtores.ProdutorGanho",
+    "ATK.Conditional.Riemann.UniformLogBound",
+    "(Hyperreal.ofSeq ATK.RiemannConcrete.compressionPartialSum).Filter.Tendsto (Filter.atTop : Filter ℝ)",
+    "ATK.SetaDN.DecaiPotencia",
+    "ATK.ZeroClasses.PontesRH.HilbertPolya",
+    "Filter.Tendsto (ATK.ATKI.Defeito ATK.ATKI.wTexto ATK.ATKI.gTexto) Filter.atTop (nhds 0)",
+    "Filter.Tendsto (fun J => ∑ n ∈ Finset.range J, ATK.GramSchurScalarDelta.weightedInnovation n) Filter.atTop Filter.atTop",
+    "ATK.Discovery.Produtores.ProdutorInfinitesimal",
+    "Filter.Tendsto ATK.EspectralDN.DNespectral Filter.atTop (nhds 0)"
+   ]
+  },
+  {
+   "id": "Beal",
+   "tipo": "raiz",
+   "estado_registro": "raiz de Clay",
+   "situacao": "RESIDUAL",
+   "no": "ATK.Conditional.Beal.BealConjecture",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.BealFermatDescent.ExclusaoResidualDescida",
+    "ATK.BealFermatDescent.ExclusaoResidualDescidaPairwise",
+    "ATK.BealFermatDescent.ExclusaoResidualDescidaQ4Exact",
+    "ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactEighth",
+    "ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactFactor",
+    "ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactFourthNonresidue",
+    "ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactNonresidue",
+    "ATK.BealFermatDescent.ExclusaoResidualDescidaQ4Filtered",
+    "ATK.Conditional.Beal.BealConjecture",
+    "ATK.Exact.Beal",
+    "ATK.FC.bealConjecture",
+    "ATK.JointFunctionals.E = 0",
+    "ATK.Obstrucoes.witnessCount ATK.Obstrucoes.BealWitness = 0",
+    "ATK.Termos.Beal.produtor",
+    "ExclusaoResidual442",
+    "∀ a b c x y z, ¬ ATK.Obstrucoes.ObstrucaoBeal a b c x y z",
+    "∀ n, ATK.UnifiedObligations.bealCaixa n"
+   ],
+   "tamanho_classe": 17,
+   "deriva_de": [
+    "ATK.ObligationChains.Beal_Caixas",
+    "∀ B, ATK.UnifiedObligations.bealCaixa B"
+   ]
+  },
+  {
+   "id": "PNP",
+   "tipo": "raiz",
+   "estado_registro": "raiz de Clay",
+   "situacao": "RESIDUAL",
+   "no": "ATK.LigacaoPNP.PneNP",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.Conditional.PvsNP.PneNP ATK.ModeloPNP.modeloPNP",
+    "ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+    "ATK.EnunciadosOficiais.PNP",
+    "ATK.FC.ComplexityTheory.P ≠ ATK.FC.ComplexityTheory.NP",
+    "ATK.LigacaoPNP.PneNP",
+    "ATK.LigacaoPNP.PneNPClassical",
+    "∃ L ∈ ATK.LigacaoPNP.classeNP, L ∉ ATK.LigacaoPNP.classeP"
+   ],
+   "tamanho_classe": 7,
+   "deriva_de": []
+  },
+  {
+   "id": "BSD",
+   "tipo": "raiz",
+   "estado_registro": "raiz de Clay",
+   "situacao": "RESIDUAL",
+   "no": "ATK.LigacaoBSD.ClayBSD",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.Conditional.BSD.BSDRank ATK.BSDRefinada.modeloCompleto",
+    "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto ∧ (ATK.SD001BSDResidualThreshold.UpperRank ATK.BSDRefinada.modeloCompleto ∧ ATK.SD001BSDResidualThreshold.LowerRank ATK.BSDRefinada.modeloCompleto)",
+    "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto ∧ ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto",
+    "ATK.LigacaoBSD.ClayBSD",
+    "ATK.LigacaoBSDTestes.ClayBSDTaylor",
+    "∀ E : WeierstrassCurve ℚ, E.IsElliptic → ATK.L4Base.BSDConjecture E"
+   ],
+   "tamanho_classe": 6,
+   "deriva_de": []
+  },
+  {
+   "id": "FLT",
+   "tipo": "raiz",
+   "estado_registro": "raiz de Clay",
+   "situacao": "RESIDUAL",
+   "no": "FermatLastTheorem",
+   "testemunha": "nenhuma: nenhum membro da classe está provado sem hipótese",
+   "classe": [
+    "ATK.BridgeReduction.FLTPrimosGeCinco",
+    "FermatLastTheorem",
+    "∀ p : ℕ, p.Prime → 5 ≤ p → FermatLastTheoremFor p"
+   ],
+   "tamanho_classe": 3,
+   "deriva_de": [
+    "ATK.ObligationChains.Beal_Caixas",
+    "ATK.BealFermatDescent.ExclusaoResidualDescida",
+    "∀ B, ATK.UnifiedObligations.bealCaixa B"
+   ]
   }
+ ]
 }

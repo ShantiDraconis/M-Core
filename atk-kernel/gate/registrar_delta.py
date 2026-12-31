@@ -24,6 +24,24 @@ ap.add_argument("--commit", default="desconhecido")
 ap.add_argument("--saida", default="registro/KERNEL_DELTA.json")
 a = ap.parse_args()
 
+
+def _pino(commit):
+    """Lean e Mathlib com que o commit compila: lean-toolchain e rev da mathlib no lake-manifest.json."""
+    import subprocess
+
+    def ler(caminho):
+        if commit != "desconhecido":
+            r = subprocess.run(["git", "show", f"{commit}:{caminho}"], capture_output=True, text=True)
+            if r.returncode == 0:
+                return r.stdout
+        return open(caminho, encoding="utf-8").read() if os.path.exists(caminho) else None
+    lean, man = ler("atk-kernel/lean-toolchain"), ler("atk-kernel/lake-manifest.json")
+    rev = next((p.get("rev") for p in json.loads(man)["packages"] if p.get("name") == "mathlib"), None) if man else None
+    return {"lean": lean.strip() if lean else "DESCONHECIDO", "mathlib": rev or "DESCONHECIDO"}
+
+
+PINO = _pino(a.commit)
+
 reg = json.load(open(a.saida, encoding="utf-8")) if os.path.exists(a.saida) else {
     "schema": "mcore.registro.v1/kernel-delta",
     "regra": "COMPILADO não é VERIFIED; só o kernel move um estado; nenhuma linha é apagada",
@@ -37,6 +55,7 @@ for linha in (open(a.log, encoding="utf-8", errors="replace") if a.log else []):
         d = json.loads(linha[k + len(tipo):])
         d["commit_fonte"] = a.commit
         if tipo == "DELTA_RESULT ":
+            d.setdefault("pino", PINO)
             if d["estado"] not in REAIS:
                 continue
             m = reg["modulos"].setdefault(d["modulo"], {"historico": []})
