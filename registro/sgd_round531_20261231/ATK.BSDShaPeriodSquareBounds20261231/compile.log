@@ -1,0 +1,51 @@
+BSDShaPeriodSquareBounds20261231.lean:18:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+BSDShaPeriodSquareBounds20261231.lean:29:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+@ATK.BSDEllipticDegreeParallelogram.card_all_torsion_square : ∀ {K : Type u_1} [inst : Field K] [CharZero K]
+  [IsAlgClosed K] (E : WeierstrassCurve K) [E.IsElliptic] (n : ℕ), n ≠ 0 → Nat.card { Q // n • Q = 0 } = n ^ 2
+@ATK.BSDEllipticGenericFiber.actual_card_eq_reduced_degree : ∀ {K : Type u_1} [inst : Field K] [inst_1 : CharZero K]
+  [inst_2 : IsAlgClosed K] (E : WeierstrassCurve K) [inst_3 : E.IsElliptic] (k : ℕ),
+  have g := ATK.BSDEllipticGenericX.generic_all E k;
+  have r := (Algebra.algebraMap (Polynomial K) (RatFunc K)) g.p / (Algebra.algebraMap (Polynomial K) (RatFunc K)) g.q;
+  Nat.card { Q // (k + 1) • Q = 0 } = r.num.natDegree
+@ATK.BSDEllipticDegreeParallelogram.degree_parallelogram : ∀ {K : Type u_1} [inst : Field K] [inst_1 : CharZero K]
+  [inst_2 : IsAlgClosed K] (E : WeierstrassCurve K) [inst_3 : E.IsElliptic] (k : ℕ),
+  (ATK.BSDEllipticDegreeParallelogram.coord E k).num.natDegree +
+      (ATK.BSDEllipticDegreeParallelogram.coord E (k + 2)).num.natDegree =
+    2 * (ATK.BSDEllipticDegreeParallelogram.coord E (k + 1)).num.natDegree + 2
+@ATK.BSDEllipticDegreeParallelogram.degree_square : ∀ {K : Type u_1} [inst : Field K] [inst_1 : CharZero K]
+  [inst_2 : IsAlgClosed K] (E : WeierstrassCurve K) [inst_3 : E.IsElliptic] (k : ℕ),
+  (ATK.BSDEllipticDegreeParallelogram.coord E k).num.natDegree = (k + 1) ^ 2
+'ATK.BSDEllipticGenericX.generic_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.BSDEllipticGenericX.all_n_divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.BSDEllipticDominantCoordinate.generic_all_intDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.BSDEllipticGenericFiber.actual_card_eq_reduced_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.BSDEllipticDegreeParallelogram.cross_kummer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.BSDEllipticDegreeParallelogram.degree_parallelogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.BSDEllipticDegreeParallelogram.degree_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.BSDEllipticDegreeParallelogram.card_all_torsion_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.BSDShaPeriodSquareBounds.actual_geometric_torsion_card_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATK.BSDShaPeriodSquareBounds.actual_geometric_prime_rank_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATK.BSDShaPeriodSquareBounds.minDegree_le_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.BSDShaPeriodSquareBounds.actual_period_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATK.BSDShaPeriodSquareBounds.period_minDegree_square_sandwich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATK.BSDShaPeriodSquareBounds.minDegree_exact_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
