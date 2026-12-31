@@ -98,3 +98,10 @@ def test_ponto_sobre_termo_maiusculo_nao_vira_nome_global(tmp_path):
              "theorem rh_exclusao (h : RiemannHypothesis) (hr : ¬ RiemannHypothesis) : False := hr h\n")
     f = compor(repo(tmp_path, "d", {"ATK/Z.lean": texto}))
     assert f["inconsistencia"]["False_estabelecido"] is False
+
+
+def test_sorryAx_conta_como_sorry(tmp_path):
+    """Com os repositórios privados, `bad : False := sorryAx False` (exemplo de teste do lean-audit-kit) entrava como
+    teorema sem hipóteses e dava `False` estabelecido: o filtro pegava `sorry`, não `sorryAx`."""
+    f = compor(repo(tmp_path, "e", {"Main.lean": "theorem bad : False := sorryAx False\n"}))
+    assert f["inconsistencia"]["False_estabelecido"] is False

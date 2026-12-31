@@ -48,7 +48,7 @@ def externo(reg):
                                             and reg["arquivo"].startswith("integration/"))
 
 
-SUJO = re.compile(r"\bsorry\b|\badmit\b|^\s*(?:private\s+|protected\s+)?axiom\s|native_decide|implemented_by|"
+SUJO = re.compile(r"\bsorry(?:Ax)?\b|\badmit\b|^\s*(?:private\s+|protected\s+)?axiom\s|native_decide|implemented_by|"
                   r"@\[\s*extern|\bunsafe\b", re.M)
 # Hipóteses que não aparecem no enunciado: `include h` e `variable [Fact P]` entram em todo teorema da seção.
 OCULTA = re.compile(r"^\s*include\s|^\s*variable\b[^\n]*\[\s*(?:\w+\s*:\s*)?Fact\b", re.M)
