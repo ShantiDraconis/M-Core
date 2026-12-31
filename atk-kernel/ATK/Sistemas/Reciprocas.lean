@@ -93,6 +93,41 @@ theorem compressao_iff {D a : ℕ → ℝ} (h : ∀ n, D (n + 1) = (1 - a n) * D
     compressao_anula h hD0.le (fun n => ⟨(ha n).1, (ha n).2.le⟩)⟩
 
 
+/-- Exact zero at a finite index persists; the limit is not used as a
+substitute for this finite event. -/
+theorem compressao_zero_persistente {D a : ℕ → ℝ}
+    (h : ∀ n, D (n + 1) = (1 - a n) * D n)
+    {N : ℕ} (hN : D N = 0) : ∀ n, N ≤ n → D n = 0 := by
+  have hs : ∀ m : ℕ, D (N + m) = 0 := by
+    intro m
+    induction m with
+    | zero => simpa using hN
+    | succ m ih => rw [Nat.add_succ, h, ih, mul_zero]
+  intro n hn
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
+  exact hs m
+
+/-- Exact generalization to factors in [0,1]: finite annihilation or genuine
+divergence of the cumulative compression, and no third alternative. -/
+theorem compressao_iff_anulacao_finita_ou_divergencia {D a : ℕ → ℝ}
+    (h : ∀ n, D (n + 1) = (1 - a n) * D n) (hD0 : 0 < D 0)
+    (ha : ∀ n, 0 ≤ a n ∧ a n ≤ 1) :
+    Tendsto D atTop (𝓝 0) ↔
+      (∃ k, a k = 1) ∨ Tendsto (fun N => ∑ n ∈ range N, a n) atTop atTop := by
+  constructor
+  · intro hD
+    by_cases hf : ∃ k, a k = 1
+    · exact Or.inl hf
+    · have hlt : ∀ n, 0 ≤ a n ∧ a n < 1 := fun n =>
+        ⟨(ha n).1, lt_of_le_of_ne (ha n).2 (fun he => hf ⟨n, he⟩)⟩
+      exact Or.inr ((compressao_iff h hD0 hlt).mp hD)
+  · rintro (⟨k, hk⟩ | hs)
+    · have hz : D (k + 1) = 0 := by rw [h, hk, sub_self, zero_mul]
+      apply tendsto_const_nhds.congr'
+      exact eventually_atTop.mpr
+        ⟨k + 1, fun n hn => (compressao_zero_persistente h hz n hn).symm⟩
+    · exact compressao_anula h hD0.le ha hs
+
 /-! ## Expoente polinomial
 
 `expoente T = limsup (log T n / log n)` em `EReal`. Para `T ≥ 1`: expoente finito ⇔ cota
@@ -243,3 +278,6 @@ end ATK.Sistemas.Leis
 #print axioms ATK.Sistemas.Leis.compressao_iff
 #print axioms ATK.Sistemas.Leis.expoente_polinomial
 #print axioms ATK.Sistemas.Leis.lei_NlogN
+
+#print axioms ATK.Sistemas.Leis.compressao_zero_persistente
+#print axioms ATK.Sistemas.Leis.compressao_iff_anulacao_finita_ou_divergencia

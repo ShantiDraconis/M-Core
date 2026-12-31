@@ -1,0 +1,70 @@
+{
+  "scope": "Five existing parser parameters moved to acyclic base producers, preserving earlier proof terms and original generic consumer types; no new closure claimed.",
+  "files": [
+    {
+      "path": "lean/MCore/Real/P01GlobalParserBound.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cafa72c9b5b3f3249d0153e6f0affdfe4a58a87f"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATRecursiveParserMachine.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c23c79122f5e2e06e90eb8e6352befb694537e00"
+    }
+  ],
+  "rows": [
+    {
+      "index": 863,
+      "hypothesis": "ParserClosureProof",
+      "previous_term": "MCore.Real.P01LegacyParameterDischarge.originalClosureProof",
+      "base_file": "lean/MCore/Real/CanonicalSATRecursiveParserMachine.lean",
+      "base_blob": "c23c79122f5e2e06e90eb8e6352befb694537e00",
+      "proof_term": "MCore.Real.CanonicalSATRecursiveParserMachine.exactClosureProof",
+      "verified_consumer": "MCore.Real.CanonicalSATRecursiveParserMachine.exactClosure_proved"
+    },
+    {
+      "index": 2479,
+      "hypothesis": "ParserSimulationGap",
+      "previous_term": "MCore.Real.P01ExactParameterDischarge.parserGap",
+      "base_file": "lean/MCore/Real/P01GlobalParserBound.lean",
+      "base_blob": "cafa72c9b5b3f3249d0153e6f0affdfe4a58a87f",
+      "proof_term": "MCore.Real.P01GlobalParserBound.exact_parser_gap",
+      "verified_consumer": "MCore.Real.P01GlobalParserBound.exact_parser_ntm_phase"
+    },
+    {
+      "index": 2489,
+      "hypothesis": "SlotParserMachineSimulationCertificate",
+      "previous_term": "MCore.Real.P01ExactParameterDischarge.parserWitness",
+      "base_file": "lean/MCore/Real/P01GlobalParserBound.lean",
+      "base_blob": "cafa72c9b5b3f3249d0153e6f0affdfe4a58a87f",
+      "proof_term": "MCore.Real.P01GlobalParserBound.exact_parser_witness",
+      "verified_consumer": "MCore.Real.P01GlobalParserBound.exact_simulation_correct"
+    },
+    {
+      "index": 2550,
+      "hypothesis": "CanonicalSATRecursiveParserSimulation.ParserSimulationGap",
+      "previous_term": "MCore.Real.P01ExactParameterDischarge.parserGap",
+      "base_file": "lean/MCore/Real/P01GlobalParserBound.lean",
+      "base_blob": "cafa72c9b5b3f3249d0153e6f0affdfe4a58a87f",
+      "proof_term": "MCore.Real.P01GlobalParserBound.exact_parser_gap",
+      "verified_consumer": "MCore.Real.P01GlobalParserBound.exact_parser_operational_gap"
+    },
+    {
+      "index": 2580,
+      "hypothesis": "CanonicalSATParserAttack.CanonicalRecursiveParserOperationalGap",
+      "previous_term": "MCore.Real.P01ExactParameterDischarge.parserSimulationGap_closes_proved",
+      "base_file": "lean/MCore/Real/P01GlobalParserBound.lean",
+      "base_blob": "cafa72c9b5b3f3249d0153e6f0affdfe4a58a87f",
+      "proof_term": "MCore.Real.P01GlobalParserBound.exact_parser_operational_gap",
+      "verified_consumer": "MCore.Real.P01GlobalParserBound.exact_legacy_parser_gap"
+    }
+  ],
+  "validation": {
+    "lean": "4.19.0",
+    "delta_modules": 110,
+    "failed": 0,
+    "logs": "MCore.Real.P01GlobalParserBound 0\nMCore.Real.CanonicalSATRecursiveParserMachine 0\nMCore.Real.P01ExactParameterDischarge 0\nMCore.Real.P01ParserWitnessComposition 0\nMCore.Real.P01LegacyParameterDischarge 0\nMCore.Real.P01VerifierComposition 0\nMCore.Real.P01FullVerifierMachine 0\nMCore.Real.P01FullVerifierPhysical 0\nMCore.Real.P01FullVerifierPhysicalControl 0\nMCore.Real.P01FullVerifierPhysicalMoves 0\nMCore.Real.P01IntegratedMachine 0\nMCore.Real.P01FullVerifierPhysicalShuttles 0\nMCore.Real.P01FullVerifierPhysicalStackV2 0\nMCore.Real.P01EvalCursorMachine 0\nMCore.Real.P01EvalFramePushMachine 0\nMCore.Real.P01FullVerifierInputShuttleV2 0\nMCore.Real.P01FullVerifierSourceToStack 0\nMCore.Real.P01EvalCursorFramePush 0\nMCore.Real.P01EvalCursorRoundTrip 0\nMCore.Real.P01EvalFramePopMachineV2 0\nMCore.Real.P01InputReturnMode 0\nMCore.Real.P01NeedExprTagDecode 0\nMCore.Real.P01CNFMode 0\nMCore.Real.P01EvalCursorConsume 0\nMCore.Real.P01EvalCursorFramePop 0\nMCore.Real.P01InputAfterReadReturn 0\nMCore.Real.P01InputIndexLookahead 0\nMCore.Real.P01EvalTagPhysicalRefinement 0\nMCore.Real.P01HaveValueCompositeNTM 0\nMCore.Real.P01EvalInputNodePhysicalRefinement 0\nMCore.Real.P01HaveValueCompositeRun 0\nMCore.Real.P01InputNodeRoundTrip 0\nMCore.Real.P01InputNodeCompositeNTM 0\nMCore.Real.P01InputNodeCompositeRun 0\nMCore.Real.P01NeedExprCompositeNTM 0\nMCore.Real.P01NeedExprCompositeRun 0\nMCore.Real.P01EvalStepCompositeNTM 0\nMCore.Real.P01EvalStepCompositeRun 0\nMCore.Real.P01EvalStepSemanticRefinement 0\nMCore.Real.P01EvalRunLoopNTM 0\nMCore.Real.P01CheckedEvalRunLoopNTM 0\nMCore.Real.P01EvalRunLoopRun 0\nMCore.Real.P01VerifierEvalCompositeNTM 0\nMCore.Real.P01CheckedEvalRunPhaseLift 0\nMCore.Real.P01EvalRunInputTag 0\nMCore.Real.P01VerifierStateCode 0\nMCore.Real.P01CheckedEvalRunTagPrefix 0\nMCore.Real.P01EvalRunHaveValue 0\nMCore.Real.P01CheckedEvalRunBaseCases 0\nMCore.Real.P01EvalRunCircuitCertificate 0\nMCore.Real.P01CheckedEvalRunInputTag 0\nMCore.Real.P01CheckedVerifierCompositeNTM 0\nMCore.Real.P01CheckedEvalRunHaveValue 0\nMCore.Real.P01CheckedVerifierDeterminism 0\nMCore.Real.P01ManualStateCodecBase 0\nMCore.Real.P01CheckedEvalRunNeedTags 0\nMCore.Real.P01ManualStateCodecComposite 0\nMCore.Real.P01RawDeadEnd 0\nMCore.Real.P01CheckedEvalRunCircuitCertificate 0\nMCore.Real.P01CheckedVerifierBudget 0\nMCore.Real.P01CheckedVerifierManualFiniteState 0\nMCore.Real.P01CheckedEvalReject 0\nMCore.Real.P01CheckedVerifierGlobalBudget 0\nMCore.Real.P01CheckedVerifierGlobalCoreV2 0\nMCore.Real.P01CheckedVerifierInvariant 0\nMCore.Real.P01CheckedVerifierRun 0\nMCore.Real.P01CheckedEvalRunBoundedConst 0\nMCore.Real.P01CheckedEvalRunBoundedHelpers 0\nMCore.Real.P01CheckedEvalRunBoundedInput 0\nMCore.Real.P01DirectVerifierInhabitant 0\nMCore.Real.P01RawVerifierLift 0\nMCore.Real.P01CheckedEvalRunBoundedCertificate 0\nMCore.Real.P01RawMalformedTag 0\nMCore.Real.P01RawMalformedUnary 0\nMCore.Real.P01ExactBoundedCircuitProducer 0\nMCore.Real.P01ExactBoundedReject 0\nMCore.Real.P01ExactVerifierGlobalBudget 0\nMCore.Real.P01ExactVerifierCanonicalRun 0\nMCore.Real.P01RawBaseExact 0\nMCore.Real.P01RawRecursiveBudget 0\nMCore.Real.P01RawResidualReject 0\nMCore.Real.P01RawEvalSink 0\nMCore.Real.P01RawGlobalBudgetLift 0\nMCore.Real.P01RawRecursiveSteps 0\nMCore.Real.P01RawTotalizationMinCut 0\nMCore.Real.P01RawDecodeInduction 0\nMCore.Real.P01RawTotalizationProducer 0\nMCore.Real.EncodedFinalProof 0\nMCore.Real.IntegratedMaterialProofs 0\nMCore.Real.MinimalFinalExternal 0\nMCore.Real.P01ConstructionClose 0\nMCore.Real.P01IntegratedNTMFrontier 0\nMCore.Real.P01PostMinCutClosure 0\nMCore.Real.P01RecursiveFiniteControlFrontier 0\nMCore.Real.P01VerifierPhaseMinCutStructural 0\nMCore.Real.PNPDiscovery.BarrierPressure 0\nMCore.Real.P01ConstructionGapClosure 0\nMCore.Real.P01FastPathAttack 0\nMCore.Real.P01ParserFrontierDischarge 0\nMCore.Real.P02TotalCandidateFailureMinCut 0\nMCore.Real.P02UniversalFailureMinCut 0\nMCore.Real.PNPMaterialInhabitant 0\nMCore.Real.P02TwoSidedOrientation 0\nMCore.Real.PNPMaterialNPFrontier 0\nMCore.Real.PNPEqualityBranchMinCut 0\nMCore.Real.PNPMaterialVerifierFrontier 0\nMCore.Real.PNPCookLevinMaterialMinCut 0\nMCore.Real.P01RecoveredTerminalParameters 0\nMCore.Real.P01ReusedWitnessParameters 0\nMCore.FinalFail.RecoveredClosedFragments 0\nPASS 110\nlean/MCore/Real/P01GlobalParserBound.lean:33:17: warning: unused variable `hpad`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nlean/MCore/Real/P01GlobalParserBound.lean:538:5: warning: unused variable `hlt`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'MCore.Real.P01GlobalParserBound.phase_halts_budget_global' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P01GlobalParserBound.parser_initializes_to_phase' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01GlobalParserBound.parserProofBudget_halts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P01GlobalParserBound.parserProofBudget_accepts_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P01GlobalParserBound.parser_halts_within_timeBound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P01GlobalParserBound.parser_realizes_slotAccept_at_timeBound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P01GlobalParserBound.slot_parser_machine_simulation_certificate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P01GlobalParserBound.phase_correct_at_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P01GlobalParserBound.parserProofBudget_le_parserTimeBound' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01GlobalParserBound.budget_compose_same_scale' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01GlobalParserBound.budget_compose_scale_succ' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01GlobalParserBound.exact_parser_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P01GlobalParserBound.exact_parser_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P01GlobalParserBound.exact_simulation_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P01GlobalParserBound.exact_parser_operational_gap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P01GlobalParserBound.exact_parser_ntm_phase' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P01GlobalParserBound.exact_legacy_parser_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.CanonicalSATRecursiveParserMachine.parserMachine_blank_none' depends on axioms: [propext]\n'MCore.Real.CanonicalSATRecursiveParserMachine.parserTimeBound_poly' does not depend on any axioms\n'MCore.Real.CanonicalSATRecursiveParserMachine.closure_gives_operational_gap' depends on axioms: [propext]\n'MCore.Real.CanonicalSATRecursiveParserMachine.exact_machine_identification' depends on axioms: [propext, Quot.sound]\n'MCore.Real.CanonicalSATRecursiveParserMachine.exactClosureProof' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.CanonicalSATRecursiveParserMachine.exactClosure_proved' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.FinalFail.RecoveredClosedFragments.physical_read_witness_correct' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.physical_source_end_preserved' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.integrated_phase_bridge' depends on axioms: [propext, Quot.sound]\n'MCore.FinalFail.RecoveredClosedFragments.witness_guess_phase_polynomial' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.verifier_correct' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.decode_verify_iff_satBits' depends on axioms: [propext, Quot.sound]\n'MCore.FinalFail.RecoveredClosedFragments.no_semanticMismatch_iff_match' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.FinalFail.RecoveredClosedFragments.declaredSATCorrect_iff_no_semanticMismatch' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+  }
+}

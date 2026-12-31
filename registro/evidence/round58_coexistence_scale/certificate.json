@@ -1,0 +1,133 @@
+{
+  "round": 58,
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "rows": [
+    {
+      "row": 2276,
+      "hypothesis": "val.re = 1/2",
+      "consumer": "RHPvsNP.off_line_dominates",
+      "source": {
+        "repo": "mvei-formal-public",
+        "path": "imports/Millennium/lean/RHPvsNP/ZetaZeros.lean",
+        "commit": "ff238f5acf",
+        "at_tip": true,
+        "versions": 1,
+        "commit_sha": "ff238f5acfdb7fb6a0467aa73025b7805a9f39fa"
+      },
+      "source_blob": "b149e6aa3411aa6a97f04515c46f746e619f01f2",
+      "source_lines": [
+        52,
+        67
+      ],
+      "excerpt": "theorem off_line_dominates (ρ₁ ρ₂ : ZetaZero)\n    (h1 : ρ₁.val.re = 1/2)\n    (h2 : ρ₂.val.re > 1/2)\n    (him : ρ₁.val.im = ρ₂.val.im) :\n    ∀ x ≥ 2, ∃ X : ℝ, ∀ y ≥ X,\n    ContributionMagnitude ρ₂ y > ContributionMagnitude ρ₁ y := by\n  intro x hx\n  use x\n  intro y hy\n  sorry -- Requires analysis of x^β growth\n\n/-- The aggregate gap function F_RH(T) -/\nnoncomputable def AggregateGap (zeros : Finset ZetaZero) (T : ℝ) : ℝ :=\n  let filtered := zeros.filter (fun ρ => ρ.val.im ≤ T)\n  if h : filtered.card = 0 then 0\n  else (∑ ρ in filtered, (DeltaRH ρ)^2) / filtered.card",
+      "status": "SOURCE_CLASSIFICATION_CORRECTED_NOT_DISCHARGED",
+      "term": "RHPvsNP.off_line_dominates",
+      "scope": "Local antecedent on arbitrary point, not independent global theorem. Repaired exact consumer proven; original ZetaZero only requires strip membership and positive height, does not assert ζ=0."
+    },
+    {
+      "row": 2277,
+      "hypothesis": "val.re > 1/2",
+      "consumer": "RHPvsNP.off_line_dominates",
+      "source": {
+        "repo": "mvei-formal-public",
+        "path": "imports/Millennium/lean/RHPvsNP/ZetaZeros.lean",
+        "commit": "ff238f5acf",
+        "at_tip": true,
+        "versions": 1,
+        "commit_sha": "ff238f5acfdb7fb6a0467aa73025b7805a9f39fa"
+      },
+      "source_blob": "b149e6aa3411aa6a97f04515c46f746e619f01f2",
+      "source_lines": [
+        52,
+        67
+      ],
+      "excerpt": "theorem off_line_dominates (ρ₁ ρ₂ : ZetaZero)\n    (h1 : ρ₁.val.re = 1/2)\n    (h2 : ρ₂.val.re > 1/2)\n    (him : ρ₁.val.im = ρ₂.val.im) :\n    ∀ x ≥ 2, ∃ X : ℝ, ∀ y ≥ X,\n    ContributionMagnitude ρ₂ y > ContributionMagnitude ρ₁ y := by\n  intro x hx\n  use x\n  intro y hy\n  sorry -- Requires analysis of x^β growth\n\n/-- The aggregate gap function F_RH(T) -/\nnoncomputable def AggregateGap (zeros : Finset ZetaZero) (T : ℝ) : ℝ :=\n  let filtered := zeros.filter (fun ρ => ρ.val.im ≤ T)\n  if h : filtered.card = 0 then 0\n  else (∑ ρ in filtered, (DeltaRH ρ)^2) / filtered.card",
+      "status": "SOURCE_CLASSIFICATION_CORRECTED_NOT_DISCHARGED",
+      "term": "RHPvsNP.off_line_dominates",
+      "scope": "Local antecedent on arbitrary point, not independent global theorem. Exact consumer proven; coexistence of model points does not imply coexistence of actual ζ zeros."
+    },
+    {
+      "row": 2440,
+      "hypothesis": "DeltaSpace.ofComplex (1 : ℂ) ≠ DeltaSpace.ofComplex 1",
+      "consumer": "Universe00.Foundations.Distinction.one_ne_one_implies_inconsistency",
+      "source": {
+        "repo": "mvei-formal-public",
+        "path": "imports/Universe-0-0/provers/lean/Foundations/DistinctionAxioms.lean",
+        "commit": "ff238f5acf",
+        "at_tip": true,
+        "versions": 1,
+        "commit_sha": "ff238f5acfdb7fb6a0467aa73025b7805a9f39fa"
+      },
+      "source_blob": "5ce133f8f7a71164c9df920134d0f8a1038cc0f7",
+      "source_lines": [
+        165,
+        180
+      ],
+      "excerpt": "theorem one_ne_one_implies_inconsistency :\n  (DeltaSpace.ofComplex (1 : ℂ) ≠ DeltaSpace.ofComplex 1) → False := by\n  intro h\n  exact h rfl\n\n/-- Approximation scenario is always valid -/\ntheorem one_approx_one_valid :\n  ∀ ε > 0, complexApproximation.approx_eq ε 1 1 :=\n  one_approx_one_at_all_scales\n\n/-! ## Interpretation Rules -/\n\n/-- Interpretation of \"1 is different to 1\" -/\ntheorem interpret_one_ne_one :\n  -- In pure mathematics: false\n  (DeltaSpace.ofComplex (1 : ℂ) = DeltaSpace.ofComplex 1) ∧",
+      "status": "KERNEL_REFUTED_EXACT_SOURCE_REPLAY",
+      "term": "Universe00.Foundations.Distinction.one_not_ne_itself",
+      "scope": "Exact reflexive disequality refuted for original constructor (arbitrary IConst type parameter, generalizing original axiomatic type); exact consumer proof replayed in slice. No axioms beyond standard."
+    },
+    {
+      "row": 2822,
+      "hypothesis": "MassGap.Λ_QCD = 1.0",
+      "consumer": "LRE.YangMills.MassGap.glueball_mass_value",
+      "source": {
+        "repo": "mvei-formal-public",
+        "path": "imports/universal-emergent-logic-/formalization/lean/LRE/YangMills/MassGap.lean",
+        "commit": "ff238f5acf",
+        "at_tip": true,
+        "versions": 1,
+        "commit_sha": "ff238f5acfdb7fb6a0467aa73025b7805a9f39fa"
+      },
+      "source_blob": "d7d0239c14f1531877060da2edd8e98d7e15c479",
+      "source_lines": [
+        92,
+        107
+      ],
+      "excerpt": "theorem glueball_mass_value {H : AdelicHilbertSpace} (YM : YangMillsOperator H)\n    (h_scale : Λ_QCD = 1.0)  -- Normalize scale\n    : 1.61 < glueball_mass YM ∧ glueball_mass YM < 1.62 := by\n  unfold glueball_mass yang_mills_spectral_gap\n  rw [spectral_gap_golden_ratio, h_scale]\n  simp only [mul_one]\n  exact φ_value\n\n/-! ## Connection to Global Hamiltonian -/\n\n/--\nThe Global Hamiltonian H_global integrates Yang-Mills with matter fields.\nThe mass gap appears as the minimal excitation energy above the vacuum.\n-/\nstructure GlobalHamiltonian (H : AdelicHilbertSpace) where\n  ym_operator : YangMillsOperator H",
+      "status": "KERNEL_REFUTED_EXACT_SOURCE_REPLAY",
+      "term": "LRE.YangMills.MassGap.incompatible_scale",
+      "scope": "Original definition Λ_QCD := 0.2, exact premise Λ_QCD=1.0 is false. Original whole imported UMI module not elaborated; contradiction independently refutes this input, not physical mass gap."
+    },
+    {
+      "row": 2829,
+      "hypothesis": "∀ ε > 0, ∃ scale₀ : ℝ, ∀ scale ≤ scale₀, GaugeCurvature * scale ≥ 1/ε",
+      "consumer": "IR_slavery_implies_mass_gap",
+      "source": {
+        "repo": "mvei-formal-public",
+        "path": "imports/universal-emergent-logic-/formalization/lean/LRE/Millennium/YangMills/LRE_Formulation.lean",
+        "commit": "ff238f5acf",
+        "at_tip": true,
+        "versions": 1,
+        "commit_sha": "ff238f5acfdb7fb6a0467aa73025b7805a9f39fa"
+      },
+      "source_blob": "342bfedf57d39b329c7e553495eb44cc010d9eca",
+      "source_lines": [
+        111,
+        126
+      ],
+      "excerpt": "theorem IR_slavery_implies_mass_gap :\n    (∀ ε > 0, ∃ scale₀ : ℝ, ∀ scale ≤ scale₀, \n      GaugeCurvature * scale ≥ 1/ε) →\n    MassGap > 0 := by\n  sorry\n\n/-! ## Connection to Confinement -/\n\n/-- The mass gap is related to quark confinement -/\ndef ConfinementScale : ℝ := 1 / MassGap\n\n/-- **Theorem**: Mass gap ⟺ Confinement -/\ntheorem mass_gap_iff_confinement :\n    MassGap > 0 ↔\n    (sorry : Prop) := by  -- Formal confinement statement\n  sorry",
+      "status": "KERNEL_REFUTED_EXACT_CONSUMER_ROUTE",
+      "term": "IRScale58.route_incompatible",
+      "scope": "Original formula is equivalent to GaugeCurvature<0; conflicts with the source's separately declared GaugeCurvature≥0.1. Conditional refutation of coexistence of original route with its required bound, not standalone negation for arbitrary C. No reliance on source axiom as proof; positive-scale restriction also impossible, corrected inverse-scale formula proved."
+    }
+  ],
+  "additional_sources": [
+    {
+      "path": "LogicAndSetsDelta.lean",
+      "blob": "ad385cadfb735f390c94985c28593ee53748db0e"
+    },
+    {
+      "path": "RHPvsNP/Basic.lean",
+      "blob": "7f521ec90826cee3e933591bf759ce3f67593d23"
+    }
+  ],
+  "audits": 14,
+  "scope": "exact reconstructed logical/numeric slices, no entire original module build; Python rational examples separate from Lean proofs",
+  "proof_file": "ExactRows58.lean",
+  "log_file": "ExactRows58.log",
+  "python": "search_witnesses.py",
+  "terminal": 0
+}

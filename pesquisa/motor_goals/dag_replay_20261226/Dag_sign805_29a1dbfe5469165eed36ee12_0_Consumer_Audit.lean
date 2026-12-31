@@ -1,0 +1,3 @@
+import Dag_sign805_29a1dbfe5469165eed36ee12_0_Consumer
+example : (ATK.AtaqueRH.zerosReta.Nonempty) := Dag_sign805_29a1dbfe5469165eed36ee12_0_Consumer.discharged
+#print axioms Dag_sign805_29a1dbfe5469165eed36ee12_0_Consumer.discharged

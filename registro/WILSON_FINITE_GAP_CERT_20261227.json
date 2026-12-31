@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-27",
+  "lean": "4.35.0",
+  "mathlib": "56a0058",
+  "base_commit": "88374d511ff8efdf38fb66e3df80029840c58447",
+  "scope": "Actual finite periodic Wilson transfer on complex L² is compact and nonzero, positive self-adjoint for β≥0; operator norm is an actual eigenvalue, exact spectral normalization has norm 1 and fixes nonzero ground vector. Orthogonal complement of complete top eigenspace has strictly smaller operator norm; finite-cutoff decay exp(-a*m*n) for m>0 depending on parameters. No uniqueness of vacuum, volume/cutoff uniformity, continuum Yang-Mills or physical mass gap. Xi energy symmetry independently proved for genuine riemannXi via exact functional equation; no minima-to-zero bridge or RH proof.",
+  "xi_history": {
+    "repo": "ShantiDraconis/mvei-formal-public",
+    "commit": "ff238f5acfdb7fb6a0467aa73025b7805a9f39fa",
+    "blob": "d68c1fb1dc9c0905f65a71da094d3b15a77ad447",
+    "adaptation": "Original weight, LocalPotential, EnergyFunctional with explicit xi function argument instead of axiom; proof uses functional equation and Lebesgue negation invariance, specialized to actual certified riemannXi. Original RF1 consumer still incomplete; no closure claimed."
+  },
+  "audit_count": 33,
+  "modules": [
+    {
+      "name": "WilsonKernelContinuous",
+      "source": "atk-kernel/ATK/WilsonKernelContinuous.lean",
+      "log": "registro/evidence/wilson_finite_gap_20261227/WilsonKernelContinuous.log",
+      "source_sha256": "630a126fc167fb3e6ebfe4cf6eecaa8c2e8234e71cfdb2c49f43553e881031ef",
+      "olean_sha256": "71e2f9962ddd8974079f20d32ce7bfe3f416d432ad2cf5ec62780df55e682c7c",
+      "original_log_sha256": "2d1a18b1970f6d0d6ce0b173c268657f483530c9c4193446f7c834a19746267d",
+      "audit_count": 4,
+      "audits": [
+        "'ATK.WilsonTransferPositive.suTrace_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.spatialAction_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.K_joint_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.Kbar_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "WilsonIntegralCompact",
+      "source": "atk-kernel/ATK/WilsonIntegralCompact.lean",
+      "log": "registro/evidence/wilson_finite_gap_20261227/WilsonIntegralCompact.log",
+      "source_sha256": "8a772cdbee4e71dfd9c2a5684a9df62637d7f262db15074fe298313341c09b01",
+      "olean_sha256": "23ffa5c4d26aa150b79d8fa9039915c639bb596356b590cf99daee5e814e6379",
+      "original_log_sha256": "a019a5a61c9349be55a9df8bcb4d05d3858a8902fcf9d97ae57d3c25c6876da2",
+      "audit_count": 7,
+      "audits": [
+        "'ATK.WilsonTransferPositive.kernel_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.kernel_uniform_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.kernel_integral_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.kernel_integral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.generic_C2_L1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.kernelBCF_compact_image' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.generic_kernel_compact' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "WilsonCompactActual",
+      "source": "atk-kernel/ATK/WilsonCompactActual.lean",
+      "log": "registro/evidence/wilson_finite_gap_20261227/WilsonCompactActual.log",
+      "source_sha256": "6683b1b3fec894bef58618f848bf3d0eded0d46cbe9ca9dacdeb6d2fdb758542",
+      "olean_sha256": "d2bcff90fc7ab2a110af547ea46c4121acd743efe938d8a483f6e7b13b612dbb",
+      "original_log_sha256": "38eda5fc938d1051b5e7830ca85c4309313eddf1ddd8b20cf3f1cbbe254b898e",
+      "audit_count": 4,
+      "audits": [
+        "'ATK.WilsonTransferPositive.CTlinear_compact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.Ctransfer_one_re' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.Ctransfer_one_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.CTlinear_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "WilsonGroundEigenvalue",
+      "source": "atk-kernel/ATK/WilsonGroundEigenvalue.lean",
+      "log": "registro/evidence/wilson_finite_gap_20261227/WilsonGroundEigenvalue.log",
+      "source_sha256": "1a3d79022445baf0d48b9d57611a6f6bfc27fbe36d5d7d6ae6318c71d3f245c9",
+      "olean_sha256": "7237cfbd972102436ff6877d1293e6a660581bb2fee0364ad850a5b0a51be6c1",
+      "original_log_sha256": "e7aef713e152c6467548419f83f3d3692fbb0b01878f2b63f2effe043f6d0ed7",
+      "audit_count": 1,
+      "audits": [
+        "'ATK.WilsonTransferPositive.positive_compact_top_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "WilsonGroundNormalization",
+      "source": "atk-kernel/ATK/WilsonGroundNormalization.lean",
+      "log": "registro/evidence/wilson_finite_gap_20261227/WilsonGroundNormalization.log",
+      "source_sha256": "4e0eeb077cd20690f8c808925119928f26b45a85f433de6f93d7b2c6ab16c988",
+      "olean_sha256": "53feee69acf1cf9d72411bc0fd12061f237b13a62797fb3daef7f10fff7220c6",
+      "original_log_sha256": "4c407fcd40e4a6f8fe4324e74f3f36efa2f1e34e52dc21c574a252d856a3d268",
+      "audit_count": 5,
+      "audits": [
+        "'ATK.WilsonTransferPositive.CTlinear_top_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.vacuumEigenvalue_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.CTvacuum_norm' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.CTvacuum_contractive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.CTvacuum_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "WilsonFiniteSpectralGap",
+      "source": "atk-kernel/ATK/WilsonFiniteSpectralGap.lean",
+      "log": "registro/evidence/wilson_finite_gap_20261227/WilsonFiniteSpectralGap.log",
+      "source_sha256": "89774e957a157788b60ec28e0e7640485fa9c473e6fae4587d877cd0f5b36064",
+      "olean_sha256": "a16fb5dc44374707085e27021e61c29e4f4eddb47ae02999e27c2b0b2447635b",
+      "original_log_sha256": "fd8302f369954ff6caed66d44061a4970a4d21b70d5e9ddfba7ba3eff59409be",
+      "audit_count": 5,
+      "audits": [
+        "'ATK.WilsonTransferPositive.excitedTransfer_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.excitedTransfer_norm_lt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.excited_ratio_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.CTlinear_isSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.finite_wilson_gap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "WilsonFiniteDecay",
+      "source": "atk-kernel/ATK/WilsonFiniteDecay.lean",
+      "log": "registro/evidence/wilson_finite_gap_20261227/WilsonFiniteDecay.log",
+      "source_sha256": "3ff90437c3e75afc56a0f25975d114e36bd2c4c8a4aabc2f47eac20a20887bd9",
+      "olean_sha256": "d123ded10ffc6d5c58d4a32f818c6d6ed3b0336ccbce6a6c62cb61affafb1d1d",
+      "original_log_sha256": "6adb9797175e90cde5a7712bfb6ae847ea413af5d257fd32a89ee81c52639ba4",
+      "audit_count": 3,
+      "audits": [
+        "'ATK.WilsonTransferPositive.excitedNormalized_norm' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.excitedNormalized_norm_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.WilsonTransferPositive.finite_wilson_decay' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "RecoveredXiEnergySymmetry",
+      "source": "atk-kernel/ATK/RecoveredXiEnergySymmetry.lean",
+      "log": "registro/evidence/wilson_finite_gap_20261227/RecoveredXiEnergySymmetry.log",
+      "source_sha256": "eb49380e727b6303ed2d0edad6a52fc712829c4ce5c557321b94c42fe09a07dc",
+      "olean_sha256": "54ee49bd5f148f298a03697a7cd2d7c97ed8f2307fd759c6eb03ea9b75d0d3fa",
+      "original_log_sha256": "94beb10432ffc27f7c0444a4e90ebf8691da4c2dd67eccce6924390772c91922",
+      "audit_count": 4,
+      "audits": [
+        "'ATK.RecoveredXiEnergySymmetry.weight_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.RecoveredXiEnergySymmetry.potential_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.RecoveredXiEnergySymmetry.energy_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ATK.RecoveredXiEnergySymmetry.genuine_energy_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  ],
+  "forbidden_axioms": [],
+  "exit_code": 0
+}

@@ -1,0 +1,5 @@
+import ATK.BaseWilsonMedida
+#check ATK.BaseWilsonMedida.esperanca_invariante
+#print axioms ATK.BaseWilsonMedida.esperanca_invariante
+#check ATK.BaseWilsonMedida.wilson_esperanca_invariante
+#print axioms ATK.BaseWilsonMedida.wilson_esperanca_invariante

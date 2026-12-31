@@ -1,0 +1,63 @@
+{
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "modules": [
+    {
+      "module": "ATK.HodgePointCycle",
+      "blob": "f4f2eb8a29ce07f84e4846f71d7bcd047ba5b1d6",
+      "source_sha256": "b4c603b18c0b7ddaf293fc4b609404c8ee5cec85516b15599bf4558790f81fb4",
+      "olean_sha256": "95a9ebc482678b12651878025a9f91735c4a38130cc1c0fe8719a7457c3ae64f",
+      "log_sha256": "68cc52d4cb40e1d5b8d7d7ad78cd67c202b72e33bcdc3b279601f455b3454aad",
+      "exit": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "ATK.HodgePointConsumer",
+      "blob": "9e6e69f9c3a647a98cc7e54da67f4beafcebd4bf",
+      "source_sha256": "cddd7987d5ccf73870828fe73be3e238b0b1334f2fb64ac479ee6239a9917e4d",
+      "olean_sha256": "b9a78b7a643fe7d59a1b7a35eaa7c7ad3de6beed1a1b824eb7ea51cb31a5fa1b",
+      "log_sha256": "861da36c8f194475f45b5146fc28739d9f0ff30dfd5fbe0c6e3485d3901dfd2f",
+      "exit": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "ATK.HodgePointFidelity",
+      "blob": "342d137dce05eceaa6d4157c38d06fb82380680c",
+      "source_sha256": "e38c01ffc31745618e7f9826f96207ca9ea2b51433f8910cdb09700baa9c45b1",
+      "olean_sha256": "f5060dab27a54202145fb8cb4669c99317f9c4cbed55db5a50fb9637d4b456fc",
+      "log_sha256": "00b102f0e95a626cb0c3ed4a9eb978cae35015177efcb5f834b09eab4c0816fc",
+      "exit": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "audited_theorems": 16,
+  "prior_archive": "libfile_095e91a2b8b481919c0dc7e840cb5696",
+  "prior_sources": {
+    "HodgeOficial": "c0afa22caa390f04ae9730dbf61cf5ecd596e7c5",
+    "HodgeAnalitico": "e6b94d93bea5cc479716880a8db0c5ee943bf32c",
+    "HodgeOfficialCycleLinear": "656183ec500d847d1ec5d34794d7595e392703ec",
+    "HodgeOfficialVanishing": "8ce5e66b4e678051b68d4130c2abf33dd8c647f1",
+    "HodgeOfficialResidual": "7e83214852c62ba8d0ae3b66897fffaadd7f8c07"
+  },
+  "actual_material": [
+    "ATK.HodgePointCycle.Hsing0Equiv: degree-zero rational homology of singleton is Q (Mathlib singular homology)",
+    "ATK.HodgePointCycle.spec_complex_stalk_dim_zero: every point of actual Spec C has codimension zero",
+    "ATK.HodgePointCycle.SpecComplex_PN0_positive_case: nonzero actual cycle class on local algebraic point / actual analytic projective point",
+    "ATK.HodgePointCycle.SpecComplex_PN0_all_H0: every H0 class represented by actual codim-zero cycles for explicit local map",
+    "ATK.HodgePointFidelity.specPointCl_unique: point normalization determines actual local linear map uniquely"
+  ],
+  "exact_official_consumer": "ATK.HodgePointConsumer.singleton_variety_hodge_consumer {C : ConstrucoesHodge} (hC : Coerente C) (V : VariedadeProjetivaLisa) [Unique (C.an V)] (x : V.X) (hx : ringKrullDim (V.X.presheaf.stalk x) = 0) (hcl : C.cl V 0 (pointCycle V x) ≠ 0) : ∀ (p : ℕ) (α : H2p (C.an V) p), ATK.L3Base.IsHodgeClass (C.hodge V p) α → ∃ z ∈ CiclosCodim V.X p, C.cl V p z = α",
+  "scope": "Actual scheme Spec C and analytic P^0 are used to construct a local nonzero cycle-class map. We do not claim formal proof of their scheme-to-analytic comparison or embedding of Spec C as VariedadeProjetivaLisa; these and the global C.cl normalization remain explicit. Exact official consumer proved with genuine point normalization and singleton comparison premises. No universal Hodge, no ledger decrement."
+}

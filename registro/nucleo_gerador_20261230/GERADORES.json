@@ -1,0 +1,648 @@
+{
+  "scope": "One of four exact minimum sets in the finite legacy graph. Type-valued and stronger/legacy labels explicitly distinguished; this list is not an independent mathematical basis for the original root.",
+  "minimum_finite": 15,
+  "all_minimum_sets": [
+    [
+      [
+        "B8"
+      ],
+      [
+        "O2"
+      ],
+      [
+        "B10"
+      ],
+      [
+        "O7"
+      ],
+      [
+        "L3"
+      ],
+      [
+        "B5"
+      ],
+      [
+        "O5"
+      ],
+      [
+        "O3"
+      ],
+      [
+        "O4"
+      ],
+      [
+        "O1"
+      ],
+      [
+        "O8"
+      ],
+      [
+        "B7"
+      ],
+      [
+        "L5"
+      ],
+      [
+        "BSD"
+      ],
+      [
+        "L4"
+      ]
+    ],
+    [
+      [
+        "B8"
+      ],
+      [
+        "O2"
+      ],
+      [
+        "B10"
+      ],
+      [
+        "O7"
+      ],
+      [
+        "L3"
+      ],
+      [
+        "B5"
+      ],
+      [
+        "O5"
+      ],
+      [
+        "O3"
+      ],
+      [
+        "O1"
+      ],
+      [
+        "O8"
+      ],
+      [
+        "B7"
+      ],
+      [
+        "L5"
+      ],
+      [
+        "BSD"
+      ],
+      [
+        "L4"
+      ],
+      [
+        "PNP"
+      ]
+    ],
+    [
+      [
+        "B8"
+      ],
+      [
+        "B10"
+      ],
+      [
+        "O7"
+      ],
+      [
+        "Beal"
+      ],
+      [
+        "L3"
+      ],
+      [
+        "B5"
+      ],
+      [
+        "O5"
+      ],
+      [
+        "O3"
+      ],
+      [
+        "O4"
+      ],
+      [
+        "O1"
+      ],
+      [
+        "O8"
+      ],
+      [
+        "B7"
+      ],
+      [
+        "L5"
+      ],
+      [
+        "BSD"
+      ],
+      [
+        "L4"
+      ]
+    ],
+    [
+      [
+        "B8"
+      ],
+      [
+        "B10"
+      ],
+      [
+        "O7"
+      ],
+      [
+        "Beal"
+      ],
+      [
+        "L3"
+      ],
+      [
+        "B5"
+      ],
+      [
+        "O5"
+      ],
+      [
+        "O3"
+      ],
+      [
+        "O1"
+      ],
+      [
+        "O8"
+      ],
+      [
+        "B7"
+      ],
+      [
+        "L5"
+      ],
+      [
+        "BSD"
+      ],
+      [
+        "L4"
+      ],
+      [
+        "PNP"
+      ]
+    ]
+  ],
+  "generators": [
+    {
+      "id": "B8",
+      "legacy_atom": "ATK.BealDarmonMerel.DarmonMerel",
+      "role": "LEGACY_PUBLISHED_BRIDGE",
+      "frontier": "Not required by the current Beal leaf; primitive square/cube exponent exclusions remain unformalized in this route.",
+      "terminal_relation": "B8 not an extra original terminal leaf",
+      "legacy_state": "PROOF_REQUIRED",
+      "reference": "Darmon–Merel 1997 (Aⁿ+Bⁿ=C², n≥4; Aⁿ+Bⁿ=C³, n≥3, este com modularidade — BCDT 2001); Poonen 1998; Lucas; Euler. Forma fraca: A, B > 0 coprimos.",
+      "direct_candidate_consumers": [
+        {
+          "reference": "atk-kernel/ATK/BealProducerComparison.lean:24 ATK.BealProducerComparison.final_implies_old_of_B8",
+          "premises": [
+            "ATK.BealDarmonMerel.DarmonMerel",
+            "ATK.BealCompleto.ExclusaoResidualFinal"
+          ],
+          "conclusion": "ATK.Conditional.Beal.GCDLowerBoundSmallExponents"
+        },
+        {
+          "reference": "atk-kernel/ATK/BealProducerComparison.lean:46 ATK.BealProducerComparison.old_iff_final_of_B8",
+          "premises": [
+            "ATK.BealDarmonMerel.DarmonMerel",
+            "ATK.Conditional.Beal.GCDLowerBoundSmallExponents"
+          ],
+          "conclusion": "ATK.BealCompleto.ExclusaoResidualFinal"
+        },
+        {
+          "reference": "atk-kernel/ATK/BealProducerComparison.lean:46 ATK.BealProducerComparison.old_iff_final_of_B8",
+          "premises": [
+            "ATK.BealDarmonMerel.DarmonMerel",
+            "ATK.BealCompleto.ExclusaoResidualFinal"
+          ],
+          "conclusion": "ATK.Conditional.Beal.GCDLowerBoundSmallExponents"
+        }
+      ],
+      "unconditional_terminal_proof": false
+    },
+    {
+      "id": "B10",
+      "legacy_atom": "ATK.BohrLandau.CrescimentoN",
+      "role": "LEGACY_ANALYTIC_BRIDGE",
+      "frontier": "Distinct-zero count N(T)/T tends to infinity; Riemann–von Mangoldt counts multiplicities, so exact local transport requires a distinct-zero estimate.",
+      "terminal_relation": "Not required by native compression leaf",
+      "legacy_state": "PROOF_REQUIRED",
+      "reference": "Riemann–von Mangoldt: N(T) = (T/2π) log(T/2πe) + O(log T)",
+      "direct_candidate_consumers": [
+        {
+          "reference": "atk-kernel/ATK/BLProva.lean:366 ATK.BLProva.densidade_de_crescimento",
+          "premises": [
+            "ATK.BohrLandau.CrescimentoN"
+          ],
+          "conclusion": "ATK.BohrLandau.Densidade"
+        },
+        {
+          "reference": "atk-kernel/ATK/BohrLandau.lean:131 ATK.BohrLandau.densidade_de_bohrLandau",
+          "premises": [
+            "ATK.BohrLandau.TeoremaBohrLandau",
+            "ATK.BohrLandau.CrescimentoN"
+          ],
+          "conclusion": "ATK.BohrLandau.Densidade"
+        },
+        {
+          "reference": "atk-kernel/ATK/ZeroClasses/MundoFora.lean:145 ATK.ZeroClasses.MundoFora.quase_todos_perto",
+          "premises": [
+            "ATK.BohrLandau.CrescimentoN"
+          ],
+          "conclusion": "ATK.BohrLandau.Densidade"
+        },
+        {
+          "reference": "atk-kernel/ATK/ZeroIncognito.lean:192 ATK.ZeroIncognito.dispersao_media_tende_zero",
+          "premises": [
+            "ATK.BohrLandau.CrescimentoN"
+          ],
+          "conclusion": "Filter.Tendsto (fun T => ATK.ZeroIncognito.dispersao T / ((ATK.ZeroIncognito.F T).card : ℝ)) Filter.atTop (nhds 0)"
+        }
+      ],
+      "unconditional_terminal_proof": false
+    },
+    {
+      "id": "O7",
+      "legacy_atom": "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto",
+      "role": "OPEN_ORIGINAL_MATHEMATICS",
+      "frontier": "Every actual elliptic curve has finite Sha and exact leading coefficient identity; finite Sha derivable from exact nonzero coefficient equality.",
+      "terminal_relation": "bsdO7",
+      "legacy_state": "OPEN_MATH",
+      "reference": "Ш finito + fórmula do termo líder",
+      "direct_candidate_consumers": [
+        {
+          "reference": "atk-kernel/ATK/BSDRefinada.lean:311 ATK.BSDRefinada.refinedOpen_iff",
+          "premises": [
+            "ATK.Conditional.BSD.RefinedOpen ATK.BSDRefinada.modeloCompleto"
+          ],
+          "conclusion": "∀ E : WeierstrassCurve ℚ, E.IsElliptic → ATK.BSDRefinada.FormulaRefinada E"
+        }
+      ],
+      "unconditional_terminal_proof": false
+    },
+    {
+      "id": "Beal",
+      "legacy_atom": "ATK.Conditional.Beal.BealConjecture",
+      "role": "OPEN_ORIGINAL_MATHEMATICS",
+      "frontier": "All positive integer solutions with exponents >2 have a common prime; exact residual equivalence and prime filters.",
+      "terminal_relation": "beal",
+      "legacy_state": "raiz de Clay",
+      "reference": "original statement",
+      "direct_candidate_consumers": [
+        {
+          "reference": "atk-kernel/ATK/IntegracaoFCBeal.lean:27 ATK.IntegracaoFCBeal.beal_iff_fc",
+          "premises": [
+            "ATK.Conditional.Beal.BealConjecture"
+          ],
+          "conclusion": "ATK.FC.bealConjecture"
+        },
+        {
+          "reference": "atk-kernel/ATK/JointFunctionals.lean:145 ATK.JointFunctionals.beal_iff_E",
+          "premises": [
+            "ATK.Conditional.Beal.BealConjecture"
+          ],
+          "conclusion": "ATK.JointFunctionals.E = 0"
+        },
+        {
+          "reference": "ATK.Oraculo.NucleoGerador.beal_residual_iff_original.mp",
+          "premises": [
+            "ATK.Conditional.Beal.BealConjecture"
+          ],
+          "conclusion": "ATK.BealFermatDescent.ExclusaoResidualDescida"
+        },
+        {
+          "reference": "ATK.Oraculo.NucleoGerador.beal_shared_transport.2",
+          "premises": [
+            "ATK.Conditional.Beal.BealConjecture"
+          ],
+          "conclusion": "FermatLastTheorem"
+        }
+      ],
+      "unconditional_terminal_proof": false
+    },
+    {
+      "id": "L3",
+      "legacy_atom": "ATK.Conditional.Hodge.HodgeModel",
+      "role": "MODEL_AND_FIDELITY_PARAMETER",
+      "frontier": "HodgeModel is a type, not a proposition: geometric realization and comparison map needed.",
+      "terminal_relation": "Hodge model fidelity, not independent proof atom",
+      "legacy_state": "PARAMETER_UNRESOLVED",
+      "reference": "cohomologia racional e decomposição de Hodge de variedades projetivas complexas",
+      "direct_candidate_consumers": [],
+      "unconditional_terminal_proof": false
+    },
+    {
+      "id": "B5",
+      "legacy_atom": "ATK.Conditional.Hodge.KnownCases",
+      "role": "PUBLISHED_GEOMETRIC_BRIDGE",
+      "frontier": "Smooth projective rational Hodge classes for p≤1 or dim≤p+1; faithful cycle map and hard Lefschetz transport needed.",
+      "terminal_relation": "hodgeB5",
+      "legacy_state": "PROOF_REQUIRED",
+      "reference": "Lefschetz (1,1) 1924; Lefschetz difícil",
+      "direct_candidate_consumers": [],
+      "unconditional_terminal_proof": false
+    },
+    {
+      "id": "O5",
+      "legacy_atom": "ATK.Conditional.Hodge.MiddleCodimension",
+      "role": "OPEN_MODEL_MATHEMATICS",
+      "frontier": "Middle codimension 2≤p≤dim−2, actual rational Hodge classes represented by algebraic cycles.",
+      "terminal_relation": "hodgeO5",
+      "legacy_state": "OPEN_MATH",
+      "reference": "2 ≤ p ≤ dim X − 2",
+      "direct_candidate_consumers": [],
+      "unconditional_terminal_proof": false
+    },
+    {
+      "id": "O3",
+      "legacy_atom": "ATK.Conditional.NavierStokes.EnstrophyAPrioriBound",
+      "role": "OPEN_MODEL_MATHEMATICS",
+      "frontier": "For the genuine NS model: admissible datum, every smooth finite window, finite enstrophy supremum. Need universal supercritical control.",
+      "terminal_relation": "nsO3",
+      "legacy_state": "OPEN_MATH",
+      "reference": "cota a priori da enstrofia — a rota G5 do lane (S ≤ θνz + C·y²) foi refutada em 12/10 (M-Core fix/ns-scaling-false, ns_19_false)",
+      "direct_candidate_consumers": [],
+      "unconditional_terminal_proof": false
+    },
+    {
+      "id": "O1",
+      "legacy_atom": "ATK.Conditional.Riemann.UniformLogBound",
+      "role": "LEGACY_STRONGER_MATHEMATICAL_TARGET",
+      "frontier": "Exist K, for all N, DN(N) ≤ K/log(N+2); stronger than mere RH or compression divergence.",
+      "terminal_relation": "Do not substitute this stronger route as mandatory terminal",
+      "legacy_state": "OPEN_MATH",
+      "reference": "∃K ∀N, D_N ≤ K/log(N+2) — mais forte que RH",
+      "direct_candidate_consumers": [
+        {
+          "reference": "atk-kernel/ATK/BDDistSqPort.lean:72 ATK.BDDistSqPort.concreteBD_iff_uniformLogBound",
+          "premises": [
+            "ATK.Conditional.Riemann.UniformLogBound"
+          ],
+          "conclusion": "ATK.Riemann.ConcreteBDUniformLogBound"
+        },
+        {
+          "reference": "atk-kernel/ATK/BridgeReduction.lean:98 ATK.BridgeReduction.closedMathFaithful_reduzido",
+          "premises": [
+            "ATK.BridgeReduction.FLTPrimosGeCinco",
+            "ATK.Conditional.Riemann.UniformLogBound",
+            "ATK.Conditional.Beal.GCDLowerBoundSmallExponents"
+          ],
+          "conclusion": "ATK.ClosedMath.ClosedMathFaithful"
+        },
+        {
+          "reference": "atk-kernel/ATK/BridgeReduction.lean:106 ATK.BridgeReduction.closedMathFaithful_sem_pontes",
+          "premises": [
+            "ATK.Conditional.Riemann.UniformLogBound",
+            "ATK.BealFermatDescent.ExclusaoResidualDescida"
+          ],
+          "conclusion": "ATK.ClosedMath.ClosedMathFaithful"
+        },
+        {
+          "reference": "atk-kernel/ATK/CapturaIncondicional.lean:27 ATK.CapturaIncondicional.captura_log_iff_incondicional",
+          "premises": [
+            "ATK.Conditional.Riemann.UniformLogBound"
+          ],
+          "conclusion": "∃ C : ℝ, ∀ N : ℕ, Real.log (Real.log ((N : ℝ) + 2)) - C ≤ ∑ j ∈ range N, -Real.log (1 - ATK.CapturaRH.η j)"
+        },
+        {
+          "reference": "atk-kernel/ATK/O1Hypothetical.lean:31 ATK.O1Hypothetical.terminal_of_original_bound",
+          "premises": [
+            "ATK.Conditional.Riemann.UniformLogBound"
+          ],
+          "conclusion": "ATK.O1Hypothetical.TerminalLimit"
+        },
+        {
+          "reference": "atk-kernel/ATK/QuantitativeClosure.lean:38 ATK.QuantitativeClosure.inhabited_iff",
+          "premises": [
+            "ATK.Conditional.Riemann.UniformLogBound"
+          ],
+          "conclusion": "Nonempty ATK.QuantitativeClosure.Parameter"
+        },
+        {
+          "reference": "atk-kernel/ATK/RHInternalGramBound.lean:9 ATK.RHInternalGramBound.uniform_iff_gram",
+          "premises": [
+            "ATK.Conditional.Riemann.UniformLogBound"
+          ],
+          "conclusion": "∃ K : ℝ, ∀ N : ℕ, 1 - ATK.GramBaezDuarte.b N ⬝ᵥ ((ATK.GramBaezDuarte.G N)⁻¹ *ᵥ ATK.GramBaezDuarte.b N) ≤ K / Real.log ((N : ℝ) + 2)"
+        },
+        {
+          "reference": "atk-kernel/ATK/TeoremaGlobal.lean:89 ATK.TeoremaGlobal.rh_obrigacao_mais_fraca",
+          "premises": [
+            "ATK.Conditional.Riemann.UniformLogBound"
+          ],
+          "conclusion": "⨅ N, ATK.Conditional.Riemann.DN N = 0"
+        }
+      ],
+      "unconditional_terminal_proof": false
+    },
+    {
+      "id": "O8",
+      "legacy_atom": "ATK.Conditional.YangMills.ConstructiveYM4D",
+      "role": "OPEN_MODEL_MATHEMATICS",
+      "frontier": "For every compact simple gauge group, construct genuine continuum OS measure with positive clustering and nontrivial theory.",
+      "terminal_relation": "ymO8",
+      "legacy_state": "OPEN_MATH",
+      "reference": "construção 4D com axiomas OS e clustering exponencial",
+      "direct_candidate_consumers": [],
+      "unconditional_terminal_proof": false
+    },
+    {
+      "id": "B7",
+      "legacy_atom": "ATK.Conditional.YangMills.OSReconstruction",
+      "role": "PUBLISHED_PHYSICAL_BRIDGE",
+      "frontier": "For genuine OS Euclidean measure, reconstruction yields genuine quantum theory and transfers positive clustering to spectral gap. Bare model predicates insufficient.",
+      "terminal_relation": "ymB7",
+      "legacy_state": "PROOF_REQUIRED",
+      "reference": "Osterwalder–Schrader 1973/75",
+      "direct_candidate_consumers": [],
+      "unconditional_terminal_proof": false
+    },
+    {
+      "id": "L5",
+      "legacy_atom": "ATK.Conditional.YangMills.YMModel",
+      "role": "MODEL_AND_FIDELITY_PARAMETER",
+      "frontier": "YMModel is a type, not a proposition: physical OS/Wightman/Hamiltonian realization needed.",
+      "terminal_relation": "YM fidelity, not independent proof atom",
+      "legacy_state": "PARAMETER_UNRESOLVED",
+      "reference": "axiomas OS/Wightman e o espectro do Hamiltoniano",
+      "direct_candidate_consumers": [],
+      "unconditional_terminal_proof": false
+    },
+    {
+      "id": "BSD",
+      "legacy_atom": "ATK.LigacaoBSD.ClayBSD",
+      "role": "OPEN_ORIGINAL_MATHEMATICS",
+      "frontier": "Every elliptic curve E/Q has continuation F and analytic order at 1 equal to Mordell-Weil rank. Low/high branches derived, not refined formula.",
+      "terminal_relation": "bsdB6 + bsdO6",
+      "legacy_state": "raiz de Clay",
+      "reference": "original statement",
+      "direct_candidate_consumers": [
+        {
+          "reference": "atk-kernel/ATK/IntegracaoFCBSDMW.lean:47 ATK.IntegracaoFCBSDMW.clayBSD_iff_weak",
+          "premises": [
+            "ATK.FC.HasseWeil.HasseWeilQ",
+            "ATK.LigacaoBSD.ClayBSD"
+          ],
+          "conclusion": "ATK.FC.BSD.Weak ℚ"
+        },
+        {
+          "reference": "atk-kernel/ATK/IntegracaoFCBSDMW.lean:51 ATK.IntegracaoFCBSDMW.clayBSD_iff_weak_mod",
+          "premises": [
+            "ATK.LigacaoBSD.Modularidade",
+            "ATK.LigacaoBSD.ClayBSD"
+          ],
+          "conclusion": "ATK.FC.BSD.Weak ℚ"
+        },
+        {
+          "reference": "atk-kernel/ATK/L4Base.lean:79 ATK.L4Base.clayBSD_iff",
+          "premises": [
+            "ATK.LigacaoBSD.ClayBSD"
+          ],
+          "conclusion": "∀ E : WeierstrassCurve ℚ, E.IsElliptic → ATK.L4Base.BSDConjecture E"
+        },
+        {
+          "reference": "atk-kernel/ATK/LigacaoBSDMW.lean:26 ATK.LigacaoBSDMW.posto_iff_mod",
+          "premises": [
+            "ATK.LigacaoBSD.Modularidade",
+            "ATK.LigacaoBSD.CurvaQ → Prop",
+            "ATK.LigacaoBSD.ClayBSD"
+          ],
+          "conclusion": "ATK.Conditional.BSD.BSDRank (ATK.LigacaoBSD.modeloPosto refinada)"
+        },
+        {
+          "reference": "atk-kernel/ATK/LigacaoBSDMW.lean:38 ATK.LigacaoBSDMW.taylor_iff_incondicional",
+          "premises": [
+            "ATK.LigacaoBSD.ClayBSD"
+          ],
+          "conclusion": "ATK.LigacaoBSDTestes.ClayBSDTaylor"
+        },
+        {
+          "reference": "atk-kernel/ATK/LigacaoBSDTestes.lean:134 ATK.LigacaoBSDTestes.taylor_of_clay",
+          "premises": [
+            "ATK.LigacaoBSD.MordellWeil",
+            "ATK.LigacaoBSD.ClayBSD"
+          ],
+          "conclusion": "ATK.LigacaoBSDTestes.ClayBSDTaylor"
+        },
+        {
+          "reference": "atk-kernel/ATK/LigacaoBSDTestes.lean:141 ATK.LigacaoBSDTestes.taylor_iff",
+          "premises": [
+            "ATK.LigacaoBSD.MordellWeil",
+            "ATK.LigacaoBSD.ClayBSD"
+          ],
+          "conclusion": "ATK.LigacaoBSDTestes.ClayBSDTaylor"
+        },
+        {
+          "reference": "atk-kernel/ATK/LigacaoBSDTestesMW.lean:15 ATK.LigacaoBSDTestes.taylor_of_clay_proved",
+          "premises": [
+            "ATK.LigacaoBSD.ClayBSD"
+          ],
+          "conclusion": "ATK.LigacaoBSDTestes.ClayBSDTaylor"
+        },
+        {
+          "reference": "atk-kernel/ATK/LigacaoBSDTestesMW.lean:19 ATK.LigacaoBSDTestes.taylor_iff_proved",
+          "premises": [
+            "ATK.LigacaoBSD.ClayBSD"
+          ],
+          "conclusion": "ATK.LigacaoBSDTestes.ClayBSDTaylor"
+        },
+        {
+          "reference": "atk-kernel/ATK/RotasOraculo.lean:64 ATK.RotasOraculo.rota_B6",
+          "premises": [
+            "ATK.LigacaoBSD.ClayBSD"
+          ],
+          "conclusion": "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto"
+        },
+        {
+          "reference": "atk-kernel/ATK/UMRFBSDAttack.lean:7 ATK.UMRFBSDAttack.classical_rank_iff_directions",
+          "premises": [
+            "ATK.LigacaoBSD.ClayBSD"
+          ],
+          "conclusion": "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto ∧ (ATK.SD001BSDResidualThreshold.UpperRank ATK.BSDRefinada.modeloCompleto ∧ ATK.SD001BSDResidualThreshold.LowerRank ATK.BSDRefinada.modeloCompleto)"
+        },
+        {
+          "reference": "ATK.Oraculo.NucleoGerador.bsd_low_from_rank",
+          "premises": [
+            "ATK.LigacaoBSD.ClayBSD"
+          ],
+          "conclusion": "ATK.Conditional.BSD.GrossZagierKolyvagin ATK.BSDRefinada.modeloCompleto"
+        },
+        {
+          "reference": "ATK.Oraculo.NucleoGerador.bsd_high_from_rank",
+          "premises": [
+            "ATK.LigacaoBSD.ClayBSD"
+          ],
+          "conclusion": "ATK.Conditional.BSD.RankOpen ATK.BSDRefinada.modeloCompleto"
+        },
+        {
+          "reference": "ATK.Oraculo.NucleoGerador.bsd_continuation_from_rank",
+          "premises": [
+            "ATK.LigacaoBSD.ClayBSD"
+          ],
+          "conclusion": "ATK.LigacaoBSD.Modularidade"
+        }
+      ],
+      "unconditional_terminal_proof": false
+    },
+    {
+      "id": "L4",
+      "legacy_atom": "ATK.LigacaoBSD.modeloPosto",
+      "role": "MODEL_AND_FIDELITY_PARAMETER",
+      "frontier": "Existing modeloPosto definition with refined predicate parameter: rank and continuation fidelity proved by native bridges, no separate model creation needed.",
+      "terminal_relation": "Legacy model node, not one of eleven mathematical leaf fields",
+      "legacy_state": "PROOF_REQUIRED",
+      "reference": "função L de E/ℚ e posto de Mordell–Weil (a Mathlib tem curvas de Weierstrass)",
+      "direct_candidate_consumers": [],
+      "unconditional_terminal_proof": false,
+      "binding_available": {
+        "data": "ATK.BSDRefinada.modeloCompleto",
+        "rank_fidelity": "ATK.BSDRankUnconditionalBridge.rank_iff_clay",
+        "full_fidelity": "ATK.BSDRankUnconditionalBridge.full_iff_clay_full",
+        "proof_of_binding_not_proof_of_BSD": true,
+        "native_replay": "TYPED_REPLAY.json"
+      }
+    },
+    {
+      "id": "PNP",
+      "legacy_atom": "ATK.LigacaoPNP.PneNP",
+      "role": "OPEN_ORIGINAL_MATHEMATICS",
+      "frontier": "SAT not in P on genuine TM2, via certified/explicit Cook-Levin bridge; universal correct-decider lower bound.",
+      "terminal_relation": "pnp",
+      "legacy_state": "raiz de Clay",
+      "reference": "original statement",
+      "direct_candidate_consumers": [
+        {
+          "reference": "atk-kernel/ATK/SubelosOutros.lean:61 ATK.SubelosOutros.pne_np_iff",
+          "premises": [
+            "ATK.LigacaoPNP.PneNP"
+          ],
+          "conclusion": "∃ L ∈ ATK.LigacaoPNP.classeNP, L ∉ ATK.LigacaoPNP.classeP"
+        },
+        {
+          "reference": "atk-kernel/ATK/TranscodificadoresFC.lean:637 ATK.TranscodificadoresFC.pneNP_iff_fc_incondicional",
+          "premises": [
+            "ATK.LigacaoPNP.PneNP"
+          ],
+          "conclusion": "ATK.FC.ComplexityTheory.P ≠ ATK.FC.ComplexityTheory.NP"
+        },
+        {
+          "reference": "ATK.Oraculo.NucleoGerador.pnp_original_iff_sat.mp",
+          "premises": [
+            "ATK.Conditional.PvsNP.CookLevin ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+            "ATK.LigacaoPNP.PneNP"
+          ],
+          "conclusion": "ATK.Conditional.PvsNP.SATNotInP ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT"
+        }
+      ],
+      "unconditional_terminal_proof": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+import MCore.Real.P01RecursiveFiniteControlFrontier
+import MCore.Real.P01LegacyParameterDischarge
+
+namespace MCore.Real.P01ParserFrontierDischarge
+open P01RecursiveFiniteControlFrontier
+theorem exact_parser_closed : RecursiveFiniteControlParserClosed :=
+  P01LegacyParameterDischarge.originalClosure_proved
+theorem exact_legacy_closed : CanonicalSATParserAttack.RecursiveParserOperationalGap :=
+  recursive_parser_implies_legacy_parser exact_parser_closed
+#print axioms exact_parser_closed
+#print axioms exact_legacy_closed
+end MCore.Real.P01ParserFrontierDischarge

@@ -1,0 +1,95 @@
+name: Primos, cauda e truncamento (kernel + axiomas)
+
+# Compila lean/MCore/PrimosCaudaTruncamento.lean com o Lean do lean-toolchain (o módulo só
+# usa o núcleo do Lean, sem Mathlib), roda a auditoria fail-closed de axiomas e dois
+# controles negativos que TÊM de falhar. Não edita nada no repositório.
+
+on:
+  pull_request:
+    paths:
+      - 'lean/MCore/PrimosCaudaTruncamento.lean'
+      - 'audit/kernel/PrimosCaudaTruncamentoAudit.lean'
+      - '.github/workflows/primos-cauda-truncamento.yml'
+  push:
+    branches: [ 'atk/primos-cauda-truncamento-*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar o Lean (versão do lean-toolchain)
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Higiene do código-fonte
+        shell: bash
+        run: |
+          set -euo pipefail
+          F=lean/MCore/PrimosCaudaTruncamento.lean
+          if grep -nE '(^|[^[:alnum:]_])(sorry|admit|sorryAx|unsafe|native_decide|implemented_by)([^[:alnum:]_]|$)|^[[:space:]]*axiom[[:space:]]+' "$F"; then
+            echo "FALHA: escape de prova no código-fonte"; exit 1
+          fi
+          if grep -nE '^import ' "$F"; then
+            echo "FALHA: o módulo deve usar só o núcleo do Lean"; exit 1
+          fi
+
+      - name: Kernel — compilar o módulo
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          mkdir -p build/MCore
+          time lean -R lean -o build/MCore/PrimosCaudaTruncamento.olean lean/MCore/PrimosCaudaTruncamento.lean
+
+      - name: Auditoria fail-closed de axiomas
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$PWD/build:$(lean --print-libdir)"
+          lean audit/kernel/PrimosCaudaTruncamentoAudit.lean | tee audit.log
+          grep -q 'PRIMOS_CAUDA_TRUNCAMENTO_AUDIT_GREEN' audit.log
+
+      - name: Controles negativos (têm de falhar)
+        shell: bash
+        run: |
+          set -uo pipefail
+          export LEAN_PATH="$PWD/build:$(lean --print-libdir)"
+          # 1. a auditoria rejeita uma prova incompleta no namespace
+          sed '$d' audit/kernel/PrimosCaudaTruncamentoAudit.lean > neg1.lean
+          printf 'theorem MCore.PrimosCaudaTruncamento.controleNegativo : (2 : Nat) + 2 = 5 := sorry\n#auditar_namespace MCore.PrimosCaudaTruncamento 15\n' >> neg1.lean
+          if lean neg1.lean > neg1.log 2>&1; then echo "FALHA: auditoria aceitou prova incompleta"; exit 1; fi
+          grep -q 'depende de \[sorryAx\]' neg1.log
+          # 2. o kernel rejeita um limite de Hasse mais apertado (|a_41| = 9 em 37a1, 81 > 41)
+          cat > neg2.lean <<'EOF'
+          import MCore.PrimosCaudaTruncamento
+          open MCore.PrimosCaudaTruncamento
+          def apertado (E : Curva) (p : Nat) : Bool :=
+            let N := pontos E p
+            let d := if p + 1 ≤ N then N - (p + 1) else (p + 1) - N
+            decide (d * d ≤ p)
+          example : apertado c37a1 41 = true := by decide
+          EOF
+          if lean neg2.lean > neg2.log 2>&1; then echo "FALHA: o kernel aceitou um limite falso"; exit 1; fi
+          grep -q 'is false' neg2.log
+          echo "CONTROLES_NEGATIVOS_OK"
+
+      - name: Resumo
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Primos, cauda e truncamento"
+            echo '```'
+            cat audit.log 2>/dev/null || echo "(sem log de auditoria)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

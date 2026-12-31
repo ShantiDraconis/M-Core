@@ -1,4 +1,5 @@
 import ATK.FltRegular.SmallNumbers.Cyclotomic
+import ATK.FltRegular.SmallNumbers.Seven.Hipoteses
 import ATK.FltRegular.SmallNumbers.OrderOf
 import ATK.FltRegular.FltRegular
 import ATK.FltRegular.NumberTheory.RegularPrimes
@@ -237,8 +238,8 @@ theorem certificado_157 :
 set_option maxHeartbeats 20000000 in
 variable (K) in
 /-- **`𝓞(ℚ(ζ₁₃))` é principal.** -/
-theorem pid_treze : IsPrincipalIdealRing (𝓞 K) := by
-  apply IsCyclotomicExtension.Rat.pid6 13
+theorem hip6_treze : ATK.HipotesesPID.Hip6 13 K := by
+  unfold ATK.HipotesesPID.Hip6
   rw [minkowski_treze, ciclotomico_treze]
   intro p hple hp hpn
   obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp hple
@@ -255,6 +256,27 @@ theorem pid_treze : IsPrincipalIdealRing (𝓞 K) := by
        refine orderOf_lt_of (by norm_num) (fun i hi hipos ↦ ?_)
        have hmem := Finset.mem_Icc.mpr ⟨hipos, hi⟩
        fin_cases hmem <;> norm_num)
+
+
+variable (K) in
+/-- Exact original pid5 premise, with concrete cyclotomic index 13. -/
+theorem hip5_treze : ATK.HipotesesPID.Hip5 13 K :=
+  ATK.HipotesesPID.hip5_de_hip6 13 K (hip6_treze K)
+
+variable (K) in
+/-- Exact original pid2 premise (ledger 1884), specialized at 13. -/
+theorem hip2_treze : ATK.HipotesesPID.Hip2 13 K :=
+  ATK.HipotesesPID.hip2_de_hip3 13 K
+    (ATK.HipotesesPID.hip3_de_hip4 13 K
+      (ATK.HipotesesPID.hip4_de_hip5 13 K (hip5_treze K)))
+
+variable (K) in
+theorem pid_treze : IsPrincipalIdealRing (𝓞 K) :=
+  IsCyclotomicExtension.Rat.pid6 13 (hip6_treze K)
+
+#print axioms ATK.FermatTreze.hip6_treze
+#print axioms ATK.FermatTreze.hip5_treze
+#print axioms ATK.FermatTreze.hip2_treze
 
 set_option backward.isDefEq.respectTransparency false in
 /-- **`13` é um primo regular.** -/

@@ -1,0 +1,52 @@
+name: T01 isolated audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  t01:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: atk-kernel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - uses: actions/cache@v4
+        with:
+          path: atk-kernel/.lake
+          key: t01-${{ runner.os }}-${{ hashFiles('atk-kernel/lean-toolchain', 'atk-kernel/lake-manifest.json', 'atk-kernel/lakefile.toml') }}
+      - name: Restore Mathlib cache
+        run: lake exe cache get
+      - name: Build only required modules
+        run: lake build ATK.ClosedMathReal ATK.MordellWeilGeral
+      - name: Compile and audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean ATK/Tests/T01.lean 2>&1 | tee t01.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("t01.log").read_text()
+          assert "sorryAx" not in s
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in ("t01", "ATK.MordellWeilGeral.mordellWeil"):
+              m = re.search(r"'" + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]", s)
+              if m:
+                  assert {a.strip() for a in m[1].split(",") if a.strip()} <= allowed
+              else:
+                  assert "'" + name + "' does not depend on any axioms" in s
+          print("T01 PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: t01-log
+          path: atk-kernel/t01.log
+          if-no-files-found: warn

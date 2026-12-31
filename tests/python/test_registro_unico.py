@@ -97,3 +97,22 @@ def test_closed_math_por_teorema_so_com_kernel():
     for x in c:
         assert x["kernel"] == "OK" and x["axiomas_padrao"], x["teorema"]
         assert x["papeis"] and x["linha"] > 0
+
+
+def test_dc014_pesquisa_direta_preserva_dependencias():
+    """A alternativa direta não herda retenção de uma rota nem certifica a obrigação."""
+    q = carregar("AGENT_TASK_QUEUE.json")
+    g = carregar("GLOBAL_STATE.json")
+    lista = carregar("AGENT_HANDOFF.json")["motores"]["lista"]
+    for t in q["tarefas"]:
+        a = t["pesquisa_alternativa"]
+        o = g["obrigacoes"][t["obrigacao"]]
+        assert a["permitida"] is True
+        assert a["alvo"] == o["enunciado_lean"]
+        assert a["dependencias_da_rota_existente"] == t["dependencias"]
+        assert a["exige_prova_interna_kernel"] is True
+        assert t["estado_da_obrigacao"] == o["estado"]
+        m = a["motor"]
+        assert "retida_por" not in m
+        assert m["ramo"].endswith(t["id"].lower() + "-direta")
+        assert m["responsavel"] == "livre" or lista[m["responsavel"]]["disponibilidade"] == "DISPONIVEL"

@@ -1,0 +1,72 @@
+{
+  "schema": "mcore.ns-local-discharge.v1",
+  "date": "2026-12-26",
+  "status": "KERNEL_OK_PARTIAL_SUBDOMAIN",
+  "source": {
+    "path": "atk-kernel/ATK/NSTerminalLocalDischarge.lean",
+    "commit": "2b49f021c218d4ca3eabdec535395f03948e580e",
+    "blob": "cc6ec9400b12c8f4b409d6d42fd4c71ee4f7857c",
+    "sha256": "fbbe173b916bc103b79c600037f6bb086b8a1348645ac5d8dedcad4d1a2e5aa9"
+  },
+  "lean": "4.35.0 (eb6cafb7290e8bd5f2937522d8d804f58f02bafc)",
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compile_exit": 0,
+  "olean_sha256": "86c8382cb447a4623d695102cc181f1fbe57f7666d59c0ab75a41749babb4708",
+  "audit_log_sha256": "bb207c4c370a907898a5eef627a8a5701935b70958a534f4832f2e797361ad3a",
+  "audit_log": "'ATK.NSTerminalLocalDischarge.zero_local' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSTerminalLocalDischarge.zero_enstrophy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSTerminalLocalDischarge.O3_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSTerminalLocalDischarge.model_enstrophy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSTerminalLocalDischarge.O3_picard' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSTerminalLocalDischarge.O3_iff_beyond_picard' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ATK.NSTerminalLocalDischarge.clayA_of_beyond_picard' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "source_imports": [
+    {
+      "path": "atk-kernel/ATK/LigacaoNS.lean",
+      "remote": "55d2c45dc2556ac387a5f1d333e44f76f928ead7",
+      "local": "55d2c45dc2556ac387a5f1d333e44f76f928ead7"
+    },
+    {
+      "path": "atk-kernel/ATK/NSUnico.lean",
+      "remote": "f32754d7a6001d3c5e8969c08ad6a64988c36e2b",
+      "local": "f32754d7a6001d3c5e8969c08ad6a64988c36e2b"
+    },
+    {
+      "path": "atk-kernel/ATK/NSCriterio.lean",
+      "remote": "f33c167c6b2ae643a7c98a57d6dc65b70bdf2c30",
+      "local": "f33c167c6b2ae643a7c98a57d6dc65b70bdf2c30"
+    },
+    {
+      "path": "atk-kernel/ATK/NSLocal.lean",
+      "remote": "23df77ada429712bf5896bfee109d22303938f56",
+      "local": "23df77ada429712bf5896bfee109d22303938f56"
+    },
+    {
+      "path": "atk-kernel/ATK/NSMaximal.lean",
+      "remote": "508f5d8fd3c79356419609f981bb6cf4c7a118a7",
+      "local": "508f5d8fd3c79356419609f981bb6cf4c7a118a7"
+    },
+    {
+      "path": "atk-kernel/ATK/NSPicard.lean",
+      "remote": "2780bb2d41f958c5ec1742cfec6b37e393a52a93",
+      "local": "2780bb2d41f958c5ec1742cfec6b37e393a52a93"
+    },
+    {
+      "path": "atk-kernel/ATK/Conditional/NavierStokes.lean",
+      "remote": "b00502f3d38d8c5f96893ac95500ea94588f8d61",
+      "local": "b00502f3d38d8c5f96893ac95500ea94588f8d61"
+    }
+  ],
+  "producer": "ATK.NSTerminalLocalDischarge.O3_iff_beyond_picard",
+  "consumer": "ATK.Conditional.NavierStokes.ns_conditional on ATK.LigacaoNS.modeloNS",
+  "discharged": [
+    {
+      "name": "O3_zero",
+      "scope": "ν>0, identically zero data, every horizon; no SmoothOn premise"
+    },
+    {
+      "name": "O3_picard",
+      "scope": "every ν>0, divergence-free Schwartz datum, every horizon T≤T₀; no SmoothOn premise"
+    }
+  ],
+  "remaining": [
+    "O3BeyondPicard: nonzero divergence-free Schwartz data, ν>0, SmoothOn and T>T₀"
+  ],
+  "terminal_witnesses_added": 0,
+  "ledger_full_discharge": 0,
+  "claim": "Exact partial domains of existing O3, no unconditional NS regularity or circular step, no premise refuted."
+}

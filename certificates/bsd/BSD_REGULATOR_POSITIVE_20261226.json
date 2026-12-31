@@ -1,0 +1,39 @@
+{
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "prior_producer": "ATK.BSDRegulatorLowRank.baseLivre_exists",
+  "prior_producer_blob": "0b5aa369dac09231de9ba88b982fcab0edc5174b",
+  "prior_archive": "libfile_4549cfbfbd588191b4f98bcaef8e5fa2",
+  "modules": [
+    {
+      "module": "ATK.BSDNorthcottMatrix",
+      "blob": "e1ca0deddffb9e85a99f343e20ee57390a01d6f4",
+      "source_sha256": "2e96d9413ac95d6c200eb25b19393390937aa4822fa3c564f0370b7111280fee",
+      "olean_sha256": "bc85928c9de34aa91a662ffae7b2f0e3e2b9351142243e0fa2ee09edbb0ee055",
+      "log_sha256": "08fb029e7de0f4cc238f41e8d004e9c31ac5c74c14db42ff44a4f27fcc6b88fb",
+      "exit": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "ATK.BSDRegulatorPositive",
+      "blob": "431a4db4bdfcf10840bd7eafa9959eb54fe90a9f",
+      "source_sha256": "705c0ab947e49877a64cf52b7d759dfd81202fe828707c81b06fa26c75f23d79",
+      "olean_sha256": "d94d79995d69a0656fac34802a54f292474248b92bf552e12fb6b5575d3b2a83",
+      "log_sha256": "e87650f208192ea1e55269e638970dfbfdd5caa7cb5d4b60b5a318a971c7410f",
+      "exit": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "audited_theorems": 10,
+  "theorem": "ATK.BSDRegulatorPositive.regulador_pos (E : WeierstrassCurve ℚ) [E.IsElliptic] : 0 < ATK.BSDInvariantes.regulador E",
+  "scope": "Genuine regulator of actual elliptic curves over Q, all ranks, independent of BSD. Uses certified Mordell-Weil basis, canonical height comparison and Northcott. No claim that BSD conjecture or any additional ledger field is closed.",
+  "proof_outline": "A singular symmetric Gram matrix has a real null vector normalized to have one coordinate 1. Floor each coordinate of n times the vector. The resulting distinct lattice points have errors bounded by 1; quadratic values are therefore uniformly bounded, since kernel cross terms vanish. The integral lift of a free Mordell-Weil basis is injective and its Neron-Tate heights equal the lattice quadratic form. Canonical-height sublevels are finite by comparison with naive height and Northcott. Contradiction."
+}

@@ -1,0 +1,1282 @@
+{
+  "scope": "native affected closure only; not integral build or terminal conjecture proof",
+  "base": "9eeb6446561d36d9f4f877409161ccdb88fa5b35",
+  "timestamp_utc": "2026-12-30T04:46:25.824972+00:00",
+  "lean": "4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "reused_cache": 187,
+  "fresh_modules": 8,
+  "native_cache_total": 195,
+  "graph": {
+    "nodes": 1484,
+    "edges": 3224,
+    "cycles": 0,
+    "new_import_edges": 1,
+    "edge": "ATK.AccumulatedTolerance -> ATK.ComposicaoTM2",
+    "folhas_closure_modules_including_self_before_after": [
+      124,
+      124
+    ],
+    "finalRootSpec_closure_including_self_before_after": [
+      80,
+      80
+    ]
+  },
+  "affected_complete_graph": 185,
+  "affected_outside_native_cache": 177,
+  "ledger_blob": "940bcd7740653ddfcd4ba9d32a9b81a8cb822e60",
+  "official_pending": 563,
+  "terminal_certified": 0,
+  "terminal_count": 7,
+  "debits": 0,
+  "paid_deployment": false,
+  "new_theorems": 43,
+  "new_definitions": 11,
+  "new_math": {
+    "stack_flow": "actual command and n-step flow; inputSymbols+successfulPushes=outputSymbols+successfulPops; P<=n*pushMax Q<=n*popMax; empty pop counted zero exact; failed execution Option.none not count",
+    "runtime": "unique genuine halt index; |w|+P=1+Q, |w|<=1+runtime*popMax; popMax>0; no constant-time decision on all inputs",
+    "length_fibres": "all 2^n binary words at length n, worst actual runtime attained; minimal integer exponent; monotone exact length record attained; finite prefix never suffices to prove unboundedness",
+    "tolerance": "record min attained; (recordNext-record)/(recordNext+1) exact drop, zero iff exact record equality, strictly positive iff increased; under spikes positive tolerance tends to real zero",
+    "O4": "SATLengthRecordDivergence on fixed canonical SAT characteristic; equivalence to old SATBudgetDivergence and actual producer; every spike supplies exact actual word length>=N and (|w|+2)^K<1+runtime; divergence unproved",
+    "consumer": "ATK.Oraculo.pnp_iff_native_length_record"
+  },
+  "modules": [
+    {
+      "module": "ATK.AccumulatedTolerance",
+      "source": "atk-kernel/ATK/AccumulatedTolerance.lean",
+      "source_sha256": "7736c6af1a368526362f2e6acbdc29dad560e690b65e581129fe789b8464ba21",
+      "olean_sha256": "522f8367203f2358bb9e18332e6c75558b7dcc8bc5c541ce8053069feb9296c1",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "axioms": {
+        "MCore.Accumulated.block_loss": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.budget_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.bounded_budget_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.envelope_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.envelope_antitone": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.envelope_lower_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.wordAt_surjective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.native_EmP_iff_bounded_loss": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.native_not_EmP_iff_unbounded_loss": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.summable_drop_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.tolerance_transform_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.continuous_transform_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.native_EmP_iff_summable_compression": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.native_not_EmP_iff_divergent_compression": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.finite_prefix_obstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.drop_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.drop_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.budget_succ": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.envelope_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.trace_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.actualFlow_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.actualFlow_conservation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.tam_stepAux_loss": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.popMax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.tam_step_loss": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.tam_iterate_loss": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.entrada_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.runtime_linear_floor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.popMax_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.arbitrary_runtime_lower_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.runFlow_exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.halted_iteration_unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.runtime_exact_flow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.runtime_eq_of_halting_execution": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.wordsOfLength": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.mem_wordsOfLength": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.wordsOfLength_card": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.wordsOfLength_nonempty": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.worstRuntime": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.runtime_le_worst": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.worstRuntime_attained": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.worstRuntime_floor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.lengthExponent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.lengthExponent_le_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.all_length_exponents_iff_tolerance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.lengthRecord": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.lengthExponent_le_record": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.lengthRecord_mono": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.lengthRecord_attained": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.lengthRecord_le_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.eventual_length_bound_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.no_uniform_tolerance_iff_length_spikes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.native_not_EmP_iff_length_spikes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.length_spikes_attained": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.lengthRecord_tendsto_iff_spikes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.lengthRecord_attained_word": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.recordTolerance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.recordTolerance_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.recordTolerance_antitone": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.recordTolerance_is_min": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.recordTolerance_drop_exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.recordTolerance_drop_zero_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.recordTolerance_drop_pos_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.recordTolerance_tendsto_zero_of_spikes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MCore.Accumulated.pops": [],
+        "MCore.Accumulated.actualFlow": [],
+        "MCore.Accumulated.runFlow": []
+      },
+      "audit_count": 67
+    },
+    {
+      "module": "ATK.CookLevinNP",
+      "source": "atk-kernel/ATK/CookLevinNP.lean",
+      "source_sha256": "4e2201aa84469f62104f9586256059709b0b4e34f6f6f180e19e6ea65cd9a2d3",
+      "olean_sha256": "7762cf762860bc1693715025a21ea58913b005df5ca1cd607960001b2481fc22",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "axioms": {
+        "ATK.CookLevinNP.emisW_pTermo": [
+          "propext",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.emisW_pLit": [
+          "propext",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.emisW_lx": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.emisW_ly": [
+          "propext",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.emisW_lz": [
+          "propext",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.emisW_pCla": [
+          "propext",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.emisW_pNoMax": [
+          "propext",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.emisW_pUmSo": [
+          "propext",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.emisW_progE": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.emisW_progP": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.emisW_progA": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.emisW_antesC": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.emisW_progConseq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.emisW_progR": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.progI_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.nao_emis_progPre": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.emis_listaI": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.cota_seqC_gen": [
+          "propext",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.cota_emisW": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.sem_puro": [
+          "propext",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.emisW_clPre": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.custo_corpoPre": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.cota_progPre": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.emis_seqC_mem": [
+          "propext"
+        ],
+        "ATK.CookLevinNP.bfE_emis": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.bfE_nao": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.cota_progI": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.nao_emis_progI": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.cota_progTab": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.wf_progTab": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.poli_sum_list": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.poli_Cst": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.poli_bfE": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.poli_Bc": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.poli_bPre": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.poli_oPre": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.poli_bI": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.poli_oI": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.poli_bTab": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.poli_oTab": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.aritD": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.saida_gerador": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.distintos_regs": [
+          "propext",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.wf_gerador": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.limitado": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.custo_gerador": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.poli_Vf": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.poli_custoTotal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.red_SAT": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.cookLevin": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.maqRed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.pneNP_iff_divergent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CookLevinNP.p_eq_np_iff_summable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "audit_count": 53
+    },
+    {
+      "module": "ATK.ClosedMathReal",
+      "source": "atk-kernel/ATK/ClosedMathReal.lean",
+      "source_sha256": "151063a9d4a76944059ec00fd6941317de9acd9bb559697909310d2ae453a3f0",
+      "olean_sha256": "80aa75ff1d4b8fb93a04d987bc2c20dc344205d0bea3159ae194c892015d7fe1",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "axioms": {
+        "ATK.ClosedMathReal.closedMath_real": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.ClosedMathReal.enunciadosReais_de_lacunas": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.ClosedMathReal.lacuna_rh_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.ClosedMathReal.lacuna_beal_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.ClosedMathReal.lacuna_pnp_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.ClosedMathReal.tres_lacunas_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.ClosedMathReal.sem_lacunas_se_refutado": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.ClosedMathReal.alvo_iff_formulacoes_classicas": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.ClosedMathReal.lacunas_iff_exact_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.ClosedMathReal.closedMath_exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.ClosedMathReal.knownEvidence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.ClosedMathReal.knownEvidence_ready_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.ClosedMathReal.lacunas_from_evidence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.ClosedMathReal.closedMath_from_evidence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.ClosedMathReal.Lacunas.nsB3": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.ClosedMathReal.Lacunas.mordellWeil": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.ClosedMathReal.closedMath_direct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.ClosedMathReal.FieldEvidence.sound": []
+      },
+      "audit_count": 18
+    },
+    {
+      "module": "ATK.FinalRootSpec",
+      "source": "atk-kernel/ATK/FinalRootSpec.lean",
+      "source_sha256": "afb5a4d4c8a10f0f1f525caba4a33614764419623288e58d2a58c8afd697838d",
+      "olean_sha256": "a10b03ed1637ffa4254775d58103b719196ab1791a499459e5c0d1a092e69b6f",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "axioms": {
+        "ATK.FinalRootSpec.produtores_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.FinalRootSpec.produtores_de_final_root": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.FinalRootSpec.fieis_de_final_root": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.FinalRootSpec.raiz_de_final_root": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.FinalRootSpec.final_root_nonempty_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.FinalRootSpec.lacunas_de_final_root_real": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.FinalRootSpec.alvo_de_final_root_real": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.FinalRootSpec.final_root_real_nonempty_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.FinalRootSpec.verified_index_exact_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.FinalRootSpec.final_root_exact_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.FinalRootSpec.final_root_exact_top_empty": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.FinalRootSpec.alvo_classico_de_final_root": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.FinalRootSpec.final_root_from_evidence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "audit_count": 13
+    },
+    {
+      "module": "ATK.TerminalReductionDelta",
+      "source": "atk-kernel/ATK/TerminalReductionDelta.lean",
+      "source_sha256": "98cfd7d29661f7ee836c09a246c18a4514c327bb39d69bc13b25cfe0296b3af8",
+      "olean_sha256": "d2afa367e7f18c177080077bb4ffa0ece4808944ba1534a3e0c964c907f6b1ff",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "axioms": {
+        "ATK.ClosedMathReal.closedMath_real_of_11": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.ClosedMathReal.no_scale_invariant_energy_gain": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "audit_count": 2
+    },
+    {
+      "module": "ATK.CadeiaCompleta",
+      "source": "atk-kernel/ATK/CadeiaCompleta.lean",
+      "source_sha256": "71d7092ab4ebdf76b46528649956a5d64b0edde0bcdcc8f91f4944268edf5740",
+      "olean_sha256": "987c7f799645f50105af6cce16d61c703b0974d90cce7477fc5bb2bc4bd6dc29",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "axioms": {
+        "ATK.CadeiaCompleta.lacunas_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CadeiaCompleta.final_root_real_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CadeiaCompleta.ns_iff_sem_obstrucao": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CadeiaCompleta.explosao_de_obstrucao": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CadeiaCompleta.pnp_iff_sem_obstrucao": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CadeiaCompleta.bsd_iff_sem_obstrucao": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CadeiaCompleta.alvo_iff_sem_obstrucoes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CadeiaCompleta.final_root_iff_sem_obstrucoes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CadeiaCompleta.sem_obstrucoes_de_final_root": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CadeiaCompleta.refutacao_esvazia": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CadeiaCompleta.zero_fora_esvazia": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CadeiaCompleta.beal_esvazia": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CadeiaCompleta.ns_esvazia": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CadeiaCompleta.pnp_esvazia": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CadeiaCompleta.bsd_esvazia": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CadeiaCompleta.hodge_esvazia": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CadeiaCompleta.ym_esvazia": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CadeiaCompleta.final_root_iff_exact_boundary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.CadeiaCompleta.exact_boundary_refutes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "audit_count": 19
+    },
+    {
+      "module": "ATK.TerminalWitnesses",
+      "source": "atk-kernel/ATK/TerminalWitnesses.lean",
+      "source_sha256": "34893773e5b639651362b62bde62afdfaa5993470ad96b2cce312d703cdf47c7",
+      "olean_sha256": "c7485310995370cc6c1c40cc68611aebe66cf8f5a76922de13f242fac228996a",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "axioms": {
+        "ATK.TerminalWitnesses.assemble": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.terminal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.StructuredZero.value_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.exactResidual_dual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.witnesses_iff_exactBounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.terminalExact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.StructuredZero.traceHyperreal_infinitesimal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.structured_positive_hyperreal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.structured_negative_hyperreal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.structured_hyperreal_zero_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.structured_positive_reciprocal_product": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.structured_negative_reciprocal_product": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.structured_opposite_sides_distinct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.qualified_cardinal_threshold": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.positive_cardinal_threshold": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.exactBounds_iff_cardinal_margins": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.terminal_of_cardinal_margins": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.rh_cardinal_iff_variational_boundary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.bsd_cardinal_iff_rank_and_formula": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.structured_exact_hyperreal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.structured_positive_hyperreal_ne_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.structured_negative_hyperreal_ne_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.discrete_cardinal_trace_tendsto_iff_eventually_exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.monotone_cardinal_trace_tendsto_iff_all_exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.terminalIntegrated": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.compression_qualified_cardinal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.terminalIntegrated_proved_transport": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.compression_unbounded_iff_positive_unlimited_class": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.compression_extended_sup_to_qualified_cardinal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.compression_unbounded_iff_exact_residual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.rh_iff_compression_extended_sup": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.ExactWitnessEvidence.certify": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.closedZeroBand_residual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.nested_frontier_width": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.TerminalWitnesses.transport_closed_bounds": []
+      },
+      "audit_count": 35
+    },
+    {
+      "module": "ATK.Oraculo.Folhas20261229",
+      "source": "atk-kernel/ATK/Oraculo/Folhas20261229.lean",
+      "source_sha256": "c20f1d8c55cebaae7207681c84434bf3b0bc41ee51539fa297ee003f928d11fd",
+      "olean_sha256": "b3f11adab3fd3b211017cba0240f15c8eb0779b884eb93248fd49bd6541571c6",
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "axioms": {
+        "ATK.Oraculo.beal_iff_exact_third": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.beal_iff_exact_both_third": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.ns_iff_above_angular_cap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.sat_budget_iff_length_record": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.sat_length_record_actual_witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.SATCharacteristic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.satCharacteristic_spec": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.satCharacteristic_unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.SATLengthRecordDivergence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.pnp_iff_native_length_record": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.bsd_refined_iff_real_crossProduct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.lacunas_de_folhas": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.alvo_de_folhas": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.folhas_de_lacunas": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.final_root_iff_folhas": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.rh_iff_native_compression": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.beal_iff_exact_nonresidue": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.ns_iff_high_data_reach": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.pnp_iff_native_budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.beal_iff_exact_fourth_nonresidue": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.bsd_refined_iff_exact_coefficient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.beal_iff_exact_factor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.beal_iff_exact_eighth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.beal_iff_exact_second": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.ns_iff_high_data_energy_window": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.ns_iff_no_spectral_band": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.ns_iff_no_integrated_floor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.ns_iff_beyond_angular_critical": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ATK.Oraculo.ns_iff_attained_angular_entry": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "audit_count": 29
+    }
+  ],
+  "audit_total": 236
+}

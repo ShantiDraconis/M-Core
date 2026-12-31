@@ -150,6 +150,15 @@ theorem atk_closedSearch_does_not_imply_external
     True := by
   trivial
 
+/-- Reflexivity discharges the explicit status parameter without introducing mathematical material. -/
+theorem atkClaimStatus_refl : ATKClaimStatus = ATKClaimStatus := rfl
+
+theorem atk_closedSearch_does_not_imply_external_proved {T : Prop} : True :=
+  atk_closedSearch_does_not_imply_external (T := T) atkClaimStatus_refl
+
+#print axioms MCore.CanonicalClosure.atkClaimStatus_refl
+#print axioms MCore.CanonicalClosure.atk_closedSearch_does_not_imply_external_proved
+
 #print axioms MCore.CanonicalClosure.loopMeasure_wellFounded
 #print axioms MCore.CanonicalClosure.found_closes_material
 #print axioms MCore.CanonicalClosure.exhausted_closes_material

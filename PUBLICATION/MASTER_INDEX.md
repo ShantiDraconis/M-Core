@@ -63,3 +63,9 @@ descreve como "estruturalmente certificada" a estrutura RPA, mas
 `RPAConfirmation.lean` e `RPALattice.lean` não compilavam naquele commit. A base
 Lean dessa estrutura só passa no kernel a partir de `8b7099e`. O arquivo foi
 preservado sem alterações.
+
+## 6. Artigos
+
+| Artigo | Módulo Lean | Estado |
+|---|---|---|
+| [Primos, cauda e truncamento](PAPERS/primos_cauda_truncamento/README.md) (2026-12-28) | `lean/MCore/PrimosCaudaTruncamento.lean` | a proposta "o mesmo padrão em outro limite" formalizada: forma literal refutada; Hasse verificado para p < 500; Riemann na forma de Davis–Matiyasevich–Robinson enunciada e **aberta**. Não resolve nenhuma conjectura. |

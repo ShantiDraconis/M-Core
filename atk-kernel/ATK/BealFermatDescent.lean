@@ -823,4 +823,50 @@ theorem residual_q4_iff_exact :
 #print axioms q4_cubic_signature_exact
 #print axioms q4_cubic_restriction_of_solution
 #print axioms residual_q4_iff_exact
+
+/-! Stronger nonresidue restriction from the parallel certified branch; the earlier classical restriction is retained verbatim. -/
+
+def Q4CubicExactRestrictionNonresidue (a b c x y z : ℕ) : Prop :=
+  ∀ u v w : ℕ, 0<u →
+    ((x=4*u ∧ y=3*v ∧ z=3*w ∧ 2∣a) →
+      (CubicEvenExactParameters (a^u) (b^v) (c^w) ∧ CubicNonresidueSupport (b^v) (c^w))) ∧
+    ((y=4*u ∧ x=3*v ∧ z=3*w ∧ 2∣b) →
+      (CubicEvenExactParameters (b^u) (a^v) (c^w) ∧ CubicNonresidueSupport (a^v) (c^w)))
+
+theorem q4_cubic_restriction_of_solutionNonresidue {a b c x y z : ℕ}
+    (ha : 0<a) (hb : 0<b) (hab : a.Coprime b) (heq : a^x+b^y=c^z) :
+    Q4CubicExactRestrictionNonresidue a b c x y z := by
+  intro u v w hu
+  constructor
+  · rintro ⟨hx,hy,hz,h2⟩
+    have hnew : a^(4*u)+b^(3*v)=c^(3*w) := by rw [←hx,←hy,←hz]; exact heq
+    exact ⟨q4_cubic_even_signature_exact ha hb hu h2 hab hnew,
+      q4_cubic_signature_nonresidue_support ha hb hu h2 hab hnew⟩
+  · rintro ⟨hy,hx,hz,h2⟩
+    have hnew : b^(4*u)+a^(3*v)=c^(3*w) := by rw [←hx,←hy,←hz,add_comm]; exact heq
+    exact ⟨q4_cubic_even_signature_exact hb ha hu h2 hab.symm hnew,
+      q4_cubic_signature_nonresidue_support hb ha hu h2 hab.symm hnew⟩
+
+/-- The previous residual with actual numerical constraints replacing
+    a branch-independent exclusion obligation. -/
+def ExclusaoResidualDescidaQ4ExactNonresidue : Prop :=
+  ∀ a b c x y z : ℕ, 0<a → 0<b → 0<c → 2<x → 2<y → 2<z →
+    ¬ 3∣Nat.gcd x (Nat.gcd y z) → ¬ 4∣Nat.gcd x (Nat.gcd y z) →
+    ¬ (4∣x ∧ 4∣y ∧ 2∣z) → ¬ (4∣x ∧ 2∣y ∧ 4∣z) →
+    ¬ (2∣x ∧ 4∣y ∧ 4∣z) →
+    Nat.Coprime a b → Q4PrimeRestriction a b x y z →
+    Q4CubicExactRestrictionNonresidue a b c x y z → a^x+b^y ≠ c^z
+
+theorem residual_q4_iff_exactNonresidue :
+    ExclusaoResidualDescidaQ4Filtered ↔ ExclusaoResidualDescidaQ4ExactNonresidue := by
+  constructor
+  · intro h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab hprime _
+    exact h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab hprime
+  · intro h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab hprime heq
+    exact h a b c x y z ha hb hc hx hy hz h3 h4 h442 h424 h244 hab hprime
+      (q4_cubic_restriction_of_solutionNonresidue ha hb hab heq) heq
+
+#print axioms q4_cubic_restriction_of_solutionNonresidue
+#print axioms residual_q4_iff_exactNonresidue
+
 end ATK.BealFermatDescent

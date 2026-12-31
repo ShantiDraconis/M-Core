@@ -1,0 +1,422 @@
+{
+  "schema": 1,
+  "base_commit": "800528666cf297929a554a79d6d3c7513fe552e2",
+  "original_reproduction_commit": "d22b10d4481b402674be615cb393cbd58402b5b5",
+  "compiler": "Lean 4.19.0, 6caaee842e94",
+  "entry_point": "MCore.FinalFail.RecoveredClosedFragments",
+  "scope": "95 source modules, 94 dependencies; exact current base source comparisons before fixes; 20 modules compiled/recompiled in this local run using 75 existing artifact modules, 19 logged audit outputs below, no Mathlib dependency in this closure.",
+  "result": "PASS for local entry point only",
+  "prior_failures": {
+    "railway_diagnostics_head": 16,
+    "local_diagnostics_head": 17,
+    "local_diagnostics_bound": 2
+  },
+  "corrected": [
+    {
+      "path": "lean/MCore/Real/CanonicalSATParserHeadProof.lean",
+      "before": "da666669e3ef9f0031641c7f5a36c118f06259a1",
+      "after": "226b9841b56add26f33fd7222c7617912ff502f7",
+      "reason": "Avoid recursive simp; prove list rewrite explicitly, split unread lists and preserve transition hypothesis; exact arithmetic and tag proof terms."
+    },
+    {
+      "path": "lean/MCore/Real/P01GlobalParserBound.lean",
+      "before": "81b5234c5f0829be0a44dc580a881ece92d6603c",
+      "after": "93e0c86f1b54030f9cc511f944a232f4a85ba52b",
+      "reason": "Use existing phaseSemantics_active with its actual parameters, which provides the precise PhaseSemantics proposition."
+    }
+  ],
+  "audit": {
+    "declarations_in_saved_logs": 100,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx": 0,
+    "log": "parser-kernel-20261225.log",
+    "linter_warnings": "Unused variables in existing runtime and bound modules."
+  },
+  "sources": [
+    {
+      "path": "lean/MCore/FinalFail/RecoveredClosedFragments.lean",
+      "sha": "4b209a47d659b574e9caf41b28920d03e7f1d8b6"
+    },
+    {
+      "path": "lean/MCore/Real/P01IntegratedMachine.lean",
+      "sha": "f14daf93442eef5d26908c03548cbfee3752db58"
+    },
+    {
+      "path": "lean/MCore/Real/P01FullVerifierPhysicalControl.lean",
+      "sha": "f5fe8753b49dd2e33517f2a6851de84d119273dd"
+    },
+    {
+      "path": "lean/MCore/Real/P01FullVerifierTraversal.lean",
+      "sha": "28570be12da504b64e29a49c927ab0b4ba2acfbb"
+    },
+    {
+      "path": "lean/MCore/Real/MachineRunLemmas.lean",
+      "sha": "b6caca8af8fbe7962c38c8bf64d4871d69d9cca7"
+    },
+    {
+      "path": "lean/MCore/Real/Model.lean",
+      "sha": "75dc88485cb60edab758528d9c573b906bcd3c65"
+    },
+    {
+      "path": "lean/MCore/K5.lean",
+      "sha": "7ba8d242e6af4b0c7422af6c72173c67b065b317"
+    },
+    {
+      "path": "lean/MCore/K4.lean",
+      "sha": "659695de1a7fe4fb16be61bb763d4df58261d453"
+    },
+    {
+      "path": "lean/MCore/K3.lean",
+      "sha": "74bb65fe99a4abe3d1fb816e13a5f35231efd639"
+    },
+    {
+      "path": "lean/MCore/K2.lean",
+      "sha": "1e5562570dbe34ee22175b85a649238133cc194d"
+    },
+    {
+      "path": "lean/MCore/K1.lean",
+      "sha": "5988caba47954281b4e9e796bee6b55126653e8c"
+    },
+    {
+      "path": "lean/MCore/K0.lean",
+      "sha": "372d87d51023b49d9c8b3fd4b45fb6295643f7ba"
+    },
+    {
+      "path": "lean/MCore/Boundary.lean",
+      "sha": "81c103d10e50cde61d167d54155dc3acad5c3790"
+    },
+    {
+      "path": "lean/MCore/Signature.lean",
+      "sha": "c66256d1d90dc459aa596215b7928606f0ad3fdd"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATFrameMachineV2.lean",
+      "sha": "829e02aef78a7f49b7b09c4a66c95b513bd60c06"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATFrameAttack.lean",
+      "sha": "ec413cf6554179a25eb3b3d5d4d99b1c4fd13842"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATNatParserAttack.lean",
+      "sha": "04bd08e97f24e76cab6403b7bc8753c7f751f5d1"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATParserAttack.lean",
+      "sha": "1b631109f1a2e5f217320fc38dd70cdce6f37c0a"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATNTMAttack.lean",
+      "sha": "aafdb20728f951879a4b8286b7e2557264bd8575"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATVerifier.lean",
+      "sha": "286211091577d66ca401c618fcac6ee91c02f9d0"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATWitness.lean",
+      "sha": "0585a266c7722e98b06296fadec948dfbed2763e"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalCircuitBits.lean",
+      "sha": "95db8597b479638fc0c035e951054d3043782272"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATBoundary.lean",
+      "sha": "10df41e32aaa8b08f650b8d76b8a85db0ef7afc4"
+    },
+    {
+      "path": "lean/MCore/Real/FailProofAllGaps.lean",
+      "sha": "e2c29e2b8311b64b34b4531ee3c425d9c1f0d091"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalFinalProof.lean",
+      "sha": "247f0e5cef8314c3a3cf3fd6bab87f48eb867c43"
+    },
+    {
+      "path": "lean/MCore/Real/SATMachine.lean",
+      "sha": "60ef613c09ed2f31e6962ab04cddb63ae66adbf5"
+    },
+    {
+      "path": "lean/MCore/Real/Semantics.lean",
+      "sha": "528558d1f2314c09b41aeddf1dca8209722362cc"
+    },
+    {
+      "path": "lean/MCore/Real/CNFStructure.lean",
+      "sha": "83bfd6b26efc506c97f9f2328e0f7996fb44e434"
+    },
+    {
+      "path": "lean/MCore/C12/Families.lean",
+      "sha": "a6721c6b908fb732fa40c3d13bf2ab61146f62d4"
+    },
+    {
+      "path": "lean/MCore/C11/BranchingCost.lean",
+      "sha": "1a8b6946363359f52b3a5e919a6d0995d1e82c51"
+    },
+    {
+      "path": "lean/MCore/C10/RestrictionProgress.lean",
+      "sha": "733213f20a7b72a8a188e2c86364df9f6affe20d"
+    },
+    {
+      "path": "lean/MCore/C9/Step.lean",
+      "sha": "da4b443cfd833a4c7972184b75c44c3fe53bf97d"
+    },
+    {
+      "path": "lean/MCore/C9/Good.lean",
+      "sha": "333925d8dd873114dbdba8f1f20289a12932aa9c"
+    },
+    {
+      "path": "lean/MCore/C9/Mu.lean",
+      "sha": "c3bf0695fef67fb58e93867eb5cb89cf649ccd6d"
+    },
+    {
+      "path": "lean/MCore/C9/Vars.lean",
+      "sha": "0211585c8b379dbd26215a40cf4c454a13aea580"
+    },
+    {
+      "path": "lean/MCore/C9/Reuse.lean",
+      "sha": "e9267529ea913a17a37ce4c2049b385daf6c987b"
+    },
+    {
+      "path": "lean/MCore/CircuitC8.lean",
+      "sha": "5821544dcb31e44c0a868c7999273591b39ec794"
+    },
+    {
+      "path": "lean/MCore/CircuitC7.lean",
+      "sha": "296c0e06955e342626af86b55e0ee1e13c3ffe7c"
+    },
+    {
+      "path": "lean/MCore/CircuitC6.lean",
+      "sha": "cb4ad10d3fa88cb768fdef15fcbd144856e05da5"
+    },
+    {
+      "path": "lean/MCore/CircuitC5.lean",
+      "sha": "71d1269574bebe91423b59c22b282b3334dbfb8f"
+    },
+    {
+      "path": "lean/MCore/CircuitC4.lean",
+      "sha": "072a0a98322995d13c81733019e4b932ace7495f"
+    },
+    {
+      "path": "lean/MCore/CircuitC3.lean",
+      "sha": "6bd3f0603261a165e6b0a1d1a333cb4e20be2672"
+    },
+    {
+      "path": "lean/MCore/CircuitC2.lean",
+      "sha": "020f076895c67a6dda1c43e48d61502d9b5fcdec"
+    },
+    {
+      "path": "lean/MCore/CircuitK1.lean",
+      "sha": "e2f05e6f6eb0ee404da29a14ce59ea4ebe1a6af4"
+    },
+    {
+      "path": "lean/MCore/PrizeK0.lean",
+      "sha": "981d0212d839bac712ac132134d937c89f355179"
+    },
+    {
+      "path": "lean/MCore/K10.lean",
+      "sha": "774363116907b7087a87a3661eb7cabb13f153d5"
+    },
+    {
+      "path": "lean/MCore/K9.lean",
+      "sha": "1dcac221b48cce833c14f5e68a29131f22517572"
+    },
+    {
+      "path": "lean/MCore/K8.lean",
+      "sha": "22155018e0f447fc4ac167b3a41bbff428ad2f8c"
+    },
+    {
+      "path": "lean/MCore/K7.lean",
+      "sha": "c22304d49c515a23dcb665771351b47397065722"
+    },
+    {
+      "path": "lean/MCore/K6.lean",
+      "sha": "512391b96e7aee294a76e139bb130d5cce693cd7"
+    },
+    {
+      "path": "lean/MCore/Real/P01WitnessPreservingPrep.lean",
+      "sha": "6d15fbe67348d7dedc4a14b99b745b68af55d7d8"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATWitnessGuessNTM.lean",
+      "sha": "48ab49c6059d87231347e3335f5d9dbd87d013cf"
+    },
+    {
+      "path": "lean/MCore/Real/P01FullVerifierPhysical.lean",
+      "sha": "5821e734a9b964ff4d139cc2e9629647599b3ccc"
+    },
+    {
+      "path": "lean/MCore/Real/P01FullVerifierMachine.lean",
+      "sha": "215a6820b4d355e31ee0cf57c7af87f86c6f85fb"
+    },
+    {
+      "path": "lean/MCore/Real/P01VerifierComposition.lean",
+      "sha": "317526db44952f51d255fbd9c07454028ecdb0c2"
+    },
+    {
+      "path": "lean/MCore/Real/P01ParserWitnessComposition.lean",
+      "sha": "5ec892d169a02109f68c0a840b01bd8a8e4ca766"
+    },
+    {
+      "path": "lean/MCore/Real/P01VerifiedRelation.lean",
+      "sha": "2e00ee3becc3e385a7a2fb2dd22697a5bf187af4"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATParserNTM.lean",
+      "sha": "1fb20d097ad287e060f612a72979f302eaa1e8a0"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATRecursiveParserSimulation.lean",
+      "sha": "e33e3198a152f0b953a491ff6b040688a50fd237"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATSlotParserSpec.lean",
+      "sha": "3031a840d546c2b0d29115f32df7bacde923cb75"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalCircuitBitsInverse.lean",
+      "sha": "5fdba878242d213e71c06853fd931c364bbd807f"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATParserMachine.lean",
+      "sha": "7b04cc031286eec325580d3ef451a0c3a4690b53"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATSlotLog.lean",
+      "sha": "a01c7f30e7784532a471b6bb487942222ce91240"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATParserTapeLayout.lean",
+      "sha": "86e82545a7cf1ae5a2537971b3db3b7ccfb8e9e9"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATTagConsumerMachine.lean",
+      "sha": "57de164c3836a68f919dbd685f3f7fcc2330e6d5"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATVarPayloadMachine.lean",
+      "sha": "bcc7d0825136b942c19da87c80197648f6171ad8"
+    },
+    {
+      "path": "lean/MCore/Real/P01GlobalParserBound.lean",
+      "sha": "93e0c86f1b54030f9cc511f944a232f4a85ba52b"
+    },
+    {
+      "path": "lean/MCore/Real/P01GlobalParserRuntime.lean",
+      "sha": "2cbd59ae73c75e4c19e1cb7c5caeb86d939f59ec"
+    },
+    {
+      "path": "lean/MCore/Real/P01GlobalParserSimulation.lean",
+      "sha": "33b7d8f33f74ae332b2f2bce34235fd670d1272c"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATParserGlobalSpec.lean",
+      "sha": "5bcc2eb25918f20601a4ecde424bcd41d68d0e48"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATParserLeafSourceProof.lean",
+      "sha": "b49ccaa754efb3a8ed7de8a13a051435d28c3a8e"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATParserRewindProof.lean",
+      "sha": "4c57ddd5eed734997af596d07b8352b23ea12cfe"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATParserWorkScanProof.lean",
+      "sha": "95e7b22db42f0c278043113aeafb3e6980c78f8d"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATSlotLogMachine.lean",
+      "sha": "d1da0c725f7bda687a0cdeeaf58ee32a89ff77db"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATParserHeadProof.lean",
+      "sha": "226b9841b56add26f33fd7222c7617912ff502f7"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATParserInitProof.lean",
+      "sha": "76f5a46b8fee68ae00584b0bd4d429ad91ef7322"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATParserLeafReturnProof.lean",
+      "sha": "feaafd57500ebfa83ffb0281277682c16180f699"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATParserLeafPopProof.lean",
+      "sha": "e60ab197d6fe60d0520c472afa3fd1c8f69e0ac7"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATParserReturnProof.lean",
+      "sha": "9c3b790cc54e5dca32bcb2407ca0e997b57b10ce"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATParserMacroProof.lean",
+      "sha": "e05263a9519d4012d511e90f94ce85103a10f119"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATParserBinaryHeadProof.lean",
+      "sha": "cf6e81d00aae5802f073449a5d642c697274796b"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATParserTerminalBranches.lean",
+      "sha": "d3dc41e4563127fa6dd5097491ce1435edbc143f"
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATParserPhaseMacroProof.lean",
+      "sha": "af04ddc1e807ec4cdd30cac0ad5d5f7d74ed0651"
+    },
+    {
+      "path": "lean/MCore/Real/P01VerifierGateMachine.lean",
+      "sha": "bf2701414ae29c64e49682e49d5eb582b3a12739"
+    },
+    {
+      "path": "lean/MCore/Real/P01FullVerifierStackSemantics.lean",
+      "sha": "cdc739642dedc169d5ad612accaa869e60f029a6"
+    },
+    {
+      "path": "lean/MCore/Real/P02SemanticMismatchAlgebra.lean",
+      "sha": "c8770212ced57381305b64a1bed143e3a6a4c507"
+    },
+    {
+      "path": "lean/MCore/Real/P02UniversalFailureAlgebra.lean",
+      "sha": "0ba0eedca4a5f43388855d41d069857275fff588"
+    },
+    {
+      "path": "lean/MCore/Real/P02SemanticSelfEmbedding.lean",
+      "sha": "d7a1990e7009bda0e3f144cca1a770d05bf5856c"
+    },
+    {
+      "path": "lean/MCore/Real/P02LiteralFixedPointCountermodel.lean",
+      "sha": "7c73c72c7d43edd149b5ee22a3a1c01e60b19d49"
+    },
+    {
+      "path": "lean/MCore/Real/P02LiteralFixedPointFirewall.lean",
+      "sha": "5421c2cb6c157ee5cd163707b89c1b7541906642"
+    },
+    {
+      "path": "lean/MCore/Real/P02ClockedDiagonalCompiler.lean",
+      "sha": "8e2da8639d5affd7c1f11eac3c1bae66f2740624"
+    },
+    {
+      "path": "lean/MCore/Real/P02DiagonalFrontier.lean",
+      "sha": "aea04dd34ae18901b19c449d4173b08c4e0156e6"
+    },
+    {
+      "path": "lean/MCore/Real/P02TerminalFrontier.lean",
+      "sha": "40de5d63d026769132aecf2f9c81e7064b0c7d6e"
+    },
+    {
+      "path": "lean/MCore/Real/P02CanonicalNormalization.lean",
+      "sha": "36b649e0d7666a416c8312c4a644314dd4537c3e"
+    },
+    {
+      "path": "lean/MCore/Real/P02G21G22Attack.lean",
+      "sha": "ffd00b23cbbf4cb09f1f8c2ded111c32dbf62571"
+    }
+  ],
+  "limitations": "Not a complete ecosystem censo, not a terminal P vs NP proof, not a Railway revalidation. Preserve active Railway build."
+}

@@ -1,15 +1,137 @@
 {
  "schema": "mcore.gate.v1/lotes",
  "fonte": "gate/delta_modules.txt",
- "total": 0,
+ "total": 10,
  "regra": "ordem topológica; dependências do delta sempre antes; falha de dependência bloqueia só os dependentes",
- "dependencias_ATK_fora_do_delta": 0,
+ "dependencias_ATK_fora_do_delta": 58,
  "lotes": [
   {
    "lote": 1,
-   "n_modulos": 0,
-   "profundidades": [],
-   "modulos": []
+   "n_modulos": 10,
+   "profundidades": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "modulos": [
+    {
+     "modulo": "ATK.D256Tail.PrimitiveReplay",
+     "arquivo": "atk-kernel/ATK/D256Tail/PrimitiveReplay.lean",
+     "profundidade": 0,
+     "depende_no_delta": []
+    },
+    {
+     "modulo": "ATK.D256Tail.ZetaReplay",
+     "arquivo": "atk-kernel/ATK/D256Tail/ZetaReplay.lean",
+     "profundidade": 1,
+     "depende_no_delta": [
+      "ATK.D256Tail.PrimitiveReplay"
+     ]
+    },
+    {
+     "modulo": "ATK.D256Tail.TableReplay",
+     "arquivo": "atk-kernel/ATK/D256Tail/TableReplay.lean",
+     "profundidade": 2,
+     "depende_no_delta": [
+      "ATK.D256Tail.PrimitiveReplay",
+      "ATK.D256Tail.ZetaReplay"
+     ]
+    },
+    {
+     "modulo": "ATK.D256Tail.TableConcrete",
+     "arquivo": "atk-kernel/ATK/D256Tail/TableConcrete.lean",
+     "profundidade": 3,
+     "depende_no_delta": [
+      "ATK.D256Tail.PrimitiveReplay",
+      "ATK.D256Tail.TableReplay",
+      "ATK.D256Tail.ZetaReplay"
+     ]
+    },
+    {
+     "modulo": "ATK.D256Tail.SparseBreakpoints",
+     "arquivo": "atk-kernel/ATK/D256Tail/SparseBreakpoints.lean",
+     "profundidade": 4,
+     "depende_no_delta": [
+      "ATK.D256Tail.PrimitiveReplay",
+      "ATK.D256Tail.TableConcrete",
+      "ATK.D256Tail.TableReplay",
+      "ATK.D256Tail.ZetaReplay"
+     ]
+    },
+    {
+     "modulo": "ATK.D256Tail.ZetaTable",
+     "arquivo": "atk-kernel/ATK/D256Tail/ZetaTable.lean",
+     "profundidade": 4,
+     "depende_no_delta": [
+      "ATK.D256Tail.PrimitiveReplay",
+      "ATK.D256Tail.TableConcrete",
+      "ATK.D256Tail.TableReplay",
+      "ATK.D256Tail.ZetaReplay"
+     ]
+    },
+    {
+     "modulo": "ATK.D256Tail.PairReplay",
+     "arquivo": "atk-kernel/ATK/D256Tail/PairReplay.lean",
+     "profundidade": 5,
+     "depende_no_delta": [
+      "ATK.D256Tail.PrimitiveReplay",
+      "ATK.D256Tail.SparseBreakpoints",
+      "ATK.D256Tail.TableConcrete",
+      "ATK.D256Tail.TableReplay",
+      "ATK.D256Tail.ZetaReplay",
+      "ATK.D256Tail.ZetaTable"
+     ]
+    },
+    {
+     "modulo": "ATK.D256Tail.QuadReplay",
+     "arquivo": "atk-kernel/ATK/D256Tail/QuadReplay.lean",
+     "profundidade": 6,
+     "depende_no_delta": [
+      "ATK.D256Tail.PairReplay",
+      "ATK.D256Tail.PrimitiveReplay",
+      "ATK.D256Tail.SparseBreakpoints",
+      "ATK.D256Tail.TableConcrete",
+      "ATK.D256Tail.TableReplay",
+      "ATK.D256Tail.ZetaReplay",
+      "ATK.D256Tail.ZetaTable"
+     ]
+    },
+    {
+     "modulo": "ATK.D256Tail.CachedPairReplay",
+     "arquivo": "atk-kernel/ATK/D256Tail/CachedPairReplay.lean",
+     "profundidade": 7,
+     "depende_no_delta": [
+      "ATK.D256Tail.PairReplay",
+      "ATK.D256Tail.PrimitiveReplay",
+      "ATK.D256Tail.QuadReplay",
+      "ATK.D256Tail.SparseBreakpoints",
+      "ATK.D256Tail.TableConcrete",
+      "ATK.D256Tail.TableReplay",
+      "ATK.D256Tail.ZetaReplay",
+      "ATK.D256Tail.ZetaTable"
+     ]
+    },
+    {
+     "modulo": "ATK.D256Tail.PairSamples",
+     "arquivo": "atk-kernel/ATK/D256Tail/PairSamples.lean",
+     "profundidade": 7,
+     "depende_no_delta": [
+      "ATK.D256Tail.PairReplay",
+      "ATK.D256Tail.PrimitiveReplay",
+      "ATK.D256Tail.QuadReplay",
+      "ATK.D256Tail.SparseBreakpoints",
+      "ATK.D256Tail.TableConcrete",
+      "ATK.D256Tail.TableReplay",
+      "ATK.D256Tail.ZetaReplay",
+      "ATK.D256Tail.ZetaTable"
+     ]
+    }
+   ]
   }
  ]
 }
