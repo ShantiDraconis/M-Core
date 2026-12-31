@@ -628,3 +628,4 @@ import ATK.BealCanalDois20261231
 import ATK.BealCanalDoisDif20261231
 import ATK.BealCanalDoisExiste20261231
 import ATK.BealQ3CanalDois20261231
+import ATK.BealQ3PonteBEN20261231
