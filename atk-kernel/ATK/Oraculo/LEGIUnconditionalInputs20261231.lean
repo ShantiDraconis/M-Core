@@ -48,6 +48,9 @@ structure UnconditionalInputs : Prop where
   parityRestriction :
     ∀ a b c x y z : ℕ, 3≤x → 3≤y → 3≤z → a^x+b^y=c^z →
       ATK.BealParity.ParityRestriction a b c x y z
+  triadicRestriction :
+    ∀ a b c x y z : ℕ, 2≤x → 2≤y → 2≤z → a^x+b^y=c^z →
+      ATK.BealTriadic.TriadicRestriction a b c x y z
   continuationSummability :
     ∀ (E : WeierstrassCurve ℚ) (F : ℂ → ℂ) (s : ℂ),
       ATK.LigacaoBSD.Continuacao E F → 3/2<s.re →
@@ -73,6 +76,7 @@ theorem unconditionalInputs : UnconditionalInputs where
   unitOddEvenOutputExclusion := fun _ _ _ _ => ATK.BealUnitEvenOutput.unit_odd_even_output_excluded
   unitPrimePowerEvenOutputExclusion := fun _ _ _ _ _ => ATK.BealUnitEvenOutput.unit_prime_power_even_output_excluded
   parityRestriction := fun _ _ _ _ _ _ => ATK.BealParity.parity_restriction_of_solution
+  triadicRestriction := fun _ _ _ _ _ _ => ATK.BealTriadic.triadic_restriction_of_solution
   continuationSummability := fun _ _ s h hs => ATK.BSDContinuationSummability.summable_of_continuation h (s:=s) hs
 
 /-- Integrates the real mathematical inputs with the original producer,

@@ -6,7 +6,7 @@ metadata remain explicit; the structure itself cannot manufacture them. -/
 namespace SGD.Native
 open ATK.Oraculo.LEGI ATK.Termos
 
-def bealTransport : Transport ATK.BealParity.ExclusaoResidualDescidaParity Beal.produtor :=
+def bealTransport : Transport ATK.BealTriadic.ExclusaoResidualDescidaTriadic Beal.produtor :=
   ⟨beal_exact.mpr, beal_exact.mp⟩
 
 def originalLeavesTransport
@@ -30,7 +30,7 @@ def exactFinalRootTransport
     (finalRootReal_iff_open_and_bridges H Y c f pr e).mp⟩
 
 theorem beal_original_producer
-    (h : ATK.BealParity.ExclusaoResidualDescidaParity) :
+    (h : ATK.BealTriadic.ExclusaoResidualDescidaTriadic) :
     Beal.produtor := bealTransport.forward h
 
 /-- The SGD composition primitive consumes the existing verified native
