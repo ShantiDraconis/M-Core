@@ -62,11 +62,23 @@ sobra: blocos de dimensão > 1 (`K j` não consecutivo), onde a ligação de `bl
 complemento de Schur do bloco de Gram segue sem formalização, e onde uma cota inferior por bloco não é
 automaticamente equivalente a RH. Nenhuma cota inferior de ‖r‖² independente de RH foi encontrada.
 
+## Escopo e refutação
+
+- Escopo: a equivalência vale só no caso escalar (`K j = j+1`, blocos 1×1). Nos blocos de dimensão > 1
+  a volta RH ⇒ P não foi provada e não se declara equivalência; lá o bloqueio mínimo continua com 2 itens:
+  (a) a transferência/recíproca que falta, incluindo ligar `blockEnergy` a `⟪y, S y⟫` do bloco de Gram;
+  (b) a cota inferior por bloco sem RH.
+- No caso escalar o bloqueio mínimo é 1 item: provar P escalar sem usar RH, direta ou indiretamente.
+- Refutação: ¬RH ⇒ ¬P já valia pela contrapositiva de P ⇒ RH (#516). A recíproca acrescenta ¬P ⇒ ¬RH
+  (caso escalar).
+
 ## Autoauditoria
 
 1. Axioma fora do padrão? Não.
 2. Conclusão como premissa? Não: `rh_imp_scalar_div` assume RH e prova a divergência; `rh_iff_scalar_lower`
-   é equivalência, marcada como tal.
+   é equivalência, marcada como tal. Pergunta de auditoria para Burnol daqui em diante: a prova de P usa
+   RH, direta ou indiretamente (lema, hipótese escondida, cota que já é RH como `D_N → 0`)? Se sim,
+   INDETERMINADO mesmo que compile.
 3. Lema sem prova nem import? Não.
 4. Duplicata do main / banco v2/v3? Não: a recíproca não existia no kernel.
 5. Compila sem ciclo? Sim.
