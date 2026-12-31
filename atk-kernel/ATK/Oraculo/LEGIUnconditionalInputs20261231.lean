@@ -54,6 +54,9 @@ structure UnconditionalInputs : Prop where
   commonOrderGapRestriction :
     ∀ a b c x y z : ℕ, 0<a → 0<b → a^x+b^y=c^z →
       ATK.BealPowerGapBounds.CommonOrderGapRestriction a b c x y z
+  primePowerCommonGcdRestriction :
+    ∀ a b c x y z : ℕ, 0<a → 0<b → 0<x → 0<y → a.Coprime b → a^x+b^y=c^z →
+      ATK.BealCompositeDifference.PrimePowerCommonGcdRestriction a b x y z
   continuationSummability :
     ∀ (E : WeierstrassCurve ℚ) (F : ℂ → ℂ) (s : ℂ),
       ATK.LigacaoBSD.Continuacao E F → 3/2<s.re →
@@ -81,6 +84,7 @@ theorem unconditionalInputs : UnconditionalInputs where
   parityRestriction := fun _ _ _ _ _ _ => ATK.BealParity.parity_restriction_of_solution
   triadicRestriction := fun _ _ _ _ _ _ => ATK.BealTriadic.triadic_restriction_of_solution
   commonOrderGapRestriction := fun _ _ _ _ _ _ => ATK.BealPowerGapBounds.gap_restriction_of_solution
+  primePowerCommonGcdRestriction := fun _ _ _ _ _ _ => ATK.BealCompositeDifference.prime_power_common_gcd_restriction_of_solution
   continuationSummability := fun _ _ s h hs => ATK.BSDContinuationSummability.summable_of_continuation h (s:=s) hs
 
 /-- Integrates the real mathematical inputs with the original producer,
