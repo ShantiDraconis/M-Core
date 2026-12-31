@@ -4,7 +4,7 @@ import json
 import sys
 from .hodge import analyze_hodge
 from .bsd import analyze_primary, normalize_selmer
-from .pnp import analyze_circuit, compare_circuits, verify_sat_claim
+from .pnp import analyze_circuit, compare_circuits, verify_sat_claim, analyze_native_cnf
 
 
 def run(request):
@@ -29,6 +29,8 @@ def run(request):
     if family=="pnp":
         n=request["n_variables"]
         bound=request.get("max_variables",16)
+        if "cnf" in request:
+            return analyze_native_cnf(request["cnf"],n,bound)
         if "left" in request or "right" in request:
             return compare_circuits(request["left"],request["right"],n,bound)
         if "claimed_sat" in request:

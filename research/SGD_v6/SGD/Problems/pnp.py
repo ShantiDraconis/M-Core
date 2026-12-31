@@ -99,3 +99,51 @@ def verify_sat_claim(circuit,n_variables,claimed_sat,max_variables=16):
     r.update(status="FINITE_CLAIM_VERIFIED" if actual==claimed_sat else "FINITE_CLAIM_REFUTED",
              claimed_sat=claimed_sat,actual_sat=actual)
     return r
+
+
+def analyze_native_cnf(cnf,n_variables,max_variables=16):
+    """Count all assignments in the original domain using only occurring variables.
+
+    Free coordinates are retained exactly as a Cartesian factor, not dropped.
+    The budget applies to the number of distinct occurring indices, never to a
+    truncated formula. This is exponential in that number, not a P/NP result.
+    """
+    if type(n_variables) is not int or n_variables < 0:
+        raise ValueError('invalid native CNF variable domain')
+    if not isinstance(cnf,list):
+        raise ValueError('native CNF must be a list of clauses')
+    support=set()
+    for clause in cnf:
+        if not isinstance(clause,list):
+            raise ValueError('native CNF clause must be a list')
+        for literal in clause:
+            if not isinstance(literal,(list,tuple)) or len(literal)!=2:
+                raise ValueError('native CNF literal must be [index, truthValue]')
+            i,b=literal
+            if type(i) is not int or not 0<=i<n_variables or type(b) is not bool:
+                raise ValueError('literal outside native boundedCNF domain')
+            support.add(i)
+    active=sorted(support)
+    k=len(active)
+    assignments=_domain(k,max_variables)
+    index={i:j for j,i in enumerate(active)}
+    compressed=[[(index[i],b) for i,b in c] for c in cnf]
+    count=0
+    witness=None
+    for v in assignments:
+        if all(any(v[j]==b for j,b in c) for c in compressed):
+            count+=1
+            if witness is None:
+                witness=[False]*n_variables
+                for i,b in zip(active,v): witness[i]=b
+    multiplicity=1<<(n_variables-k)
+    return {'status':'FINITE_SAT_WITNESS' if count else 'FINITE_UNSAT_EXHAUSTIVE',
+            'domain_variables':n_variables,'active_variables':active,
+            'active_variable_count':k,'minimum_bound':active[-1]+1 if active else 0,
+            'clause_count':len(cnf),'free_variable_count':n_variables-k,
+            'free_assignments_per_active':multiplicity,'enumerated_assignments':1<<k,
+            'support_satisfying_count':count,'satisfying_count':count*multiplicity,
+            'rejecting_count':((1<<k)-count)*multiplicity,'total_assignments':1<<n_variables,
+            'native_cnf':cnf,'compressed_cnf':compressed,'witness':witness,
+            'scope':'EXACT_FINITE_NATIVE_CNF_SUPPORT_FACTOR','terminal_discharge':False,
+            'universal_lower_bound_proved':False}
