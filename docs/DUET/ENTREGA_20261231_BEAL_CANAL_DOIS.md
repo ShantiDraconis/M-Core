@@ -56,3 +56,10 @@ Beal F4 ∪ F6: excluir o canal em toda solução (p ímpar e p = 2); orientaç�
 - `q3_soma_44q_sub`: subclasse excluída — c com primo ímpar ≢ 1 mod 8 (3, 5, 7, 11, 13, …) não tem solução coprima.
 - `q3_dif_4q4`: `a^q + b⁴ = c⁴` ⇒ a tem primo ≡ 1 mod 4.
 - Axiomas padrão; leanchecker 0; ATKExtra rc 0; ciclos 0. Q3 continua aberta fora dessas subclasses.
+
+## Adendo (M-Core #529): Q3 (4,4,q) sob ponte publicada — CONDICIONAL
+`ATK/BealQ3PonteBEN20261231.lean` `8cb0a55cb9e5a72bf1b66c11edd2b042179237ea06d25c582093b79857e0c1e6`
+- `PonteBEN` (hipótese): Bennett–Ellenberg–Ng, "The Diophantine equation A⁴ + 2^δ B² = Cⁿ", Teorema 1: `A⁴ + B² = Cⁿ` sem solução em coprimos para `n ≥ 4`. Texto do teorema conferido no PDF da página de M. A. Bennett (personal.math.ubc.ca); periódico não conferido.
+- `q3_44q_de_ben`: `PonteBEN → a⁴ + b⁴ ≠ c^q` (q ≥ 4, coprimos positivos). Axiomas [propext, Quot.sound]; leanchecker 0; ciclos 0.
+- Estado: CONDICIONAL (equivalente a usar o teorema publicado como hipótese; não é baixa). Ficam fora: q = 3 e as orientações (4,q,4), (q,4,4).
+- Busca prévia no ATK por "Ellenberg" / `A ^ 4 + B ^ 2`: nenhuma ocorrência anterior.
