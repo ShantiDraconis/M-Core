@@ -1,0 +1,81 @@
+test_empty_cnf_and_empty_clause (SGD.Tests.test_native_cnf_support.NativeCNFSupport.test_empty_cnf_and_empty_clause) ... ERROR
+test_exact_against_full_enumeration (SGD.Tests.test_native_cnf_support.NativeCNFSupport.test_exact_against_full_enumeration) ... ERROR
+test_guard (SGD.Tests.test_native_cnf_support.NativeCNFSupport.test_guard) ... ERROR
+test_sparse_variable_domain (SGD.Tests.test_native_cnf_support.NativeCNFSupport.test_sparse_variable_domain) ... ERROR
+
+======================================================================
+ERROR: test_empty_cnf_and_empty_clause (SGD.Tests.test_native_cnf_support.NativeCNFSupport.test_empty_cnf_and_empty_clause)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f3a09ee7efe5/round510/sgd_motor/SGD/Tests/test_native_cnf_support.py", line 17, in test_empty_cnf_and_empty_clause
+    self.assertEqual(self.analyze(60,[],0)['satisfying_count'],2**60)
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f3a09ee7efe5/round510/sgd_motor/SGD/Tests/test_native_cnf_support.py", line 7, in analyze
+    return run({'family':'PNP','input':{'n_variables':n,'cnf':cnf,'max_variables':budget}})['result']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f3a09ee7efe5/round510/sgd_motor/run_family.py", line 9, in run
+    if f in ("hodge","bsd","pnp"):result=hbp(dict(data,family=f))
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f3a09ee7efe5/round510/sgd_motor/SGD/Problems/hbp_cli.py", line 36, in run
+    return analyze_circuit(request["circuit"],n,bound)
+                           ~~~~~~~^^^^^^^^^^^
+KeyError: 'circuit'
+
+======================================================================
+ERROR: test_exact_against_full_enumeration (SGD.Tests.test_native_cnf_support.NativeCNFSupport.test_exact_against_full_enumeration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f3a09ee7efe5/round510/sgd_motor/SGD/Tests/test_native_cnf_support.py", line 23, in test_exact_against_full_enumeration
+    r=self.analyze(n,cnf)
+      ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f3a09ee7efe5/round510/sgd_motor/SGD/Tests/test_native_cnf_support.py", line 7, in analyze
+    return run({'family':'PNP','input':{'n_variables':n,'cnf':cnf,'max_variables':budget}})['result']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f3a09ee7efe5/round510/sgd_motor/run_family.py", line 9, in run
+    if f in ("hodge","bsd","pnp"):result=hbp(dict(data,family=f))
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f3a09ee7efe5/round510/sgd_motor/SGD/Problems/hbp_cli.py", line 36, in run
+    return analyze_circuit(request["circuit"],n,bound)
+                           ~~~~~~~^^^^^^^^^^^
+KeyError: 'circuit'
+
+======================================================================
+ERROR: test_guard (SGD.Tests.test_native_cnf_support.NativeCNFSupport.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f3a09ee7efe5/round510/sgd_motor/SGD/Tests/test_native_cnf_support.py", line 30, in test_guard
+    with self.assertRaises(ValueError): self.analyze(3,cnf)
+                                        ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f3a09ee7efe5/round510/sgd_motor/SGD/Tests/test_native_cnf_support.py", line 7, in analyze
+    return run({'family':'PNP','input':{'n_variables':n,'cnf':cnf,'max_variables':budget}})['result']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f3a09ee7efe5/round510/sgd_motor/run_family.py", line 9, in run
+    if f in ("hodge","bsd","pnp"):result=hbp(dict(data,family=f))
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f3a09ee7efe5/round510/sgd_motor/SGD/Problems/hbp_cli.py", line 36, in run
+    return analyze_circuit(request["circuit"],n,bound)
+                           ~~~~~~~^^^^^^^^^^^
+KeyError: 'circuit'
+
+======================================================================
+ERROR: test_sparse_variable_domain (SGD.Tests.test_native_cnf_support.NativeCNFSupport.test_sparse_variable_domain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f3a09ee7efe5/round510/sgd_motor/SGD/Tests/test_native_cnf_support.py", line 9, in test_sparse_variable_domain
+    r=self.analyze(70,[[[2,True],[63,False]]],2)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f3a09ee7efe5/round510/sgd_motor/SGD/Tests/test_native_cnf_support.py", line 7, in analyze
+    return run({'family':'PNP','input':{'n_variables':n,'cnf':cnf,'max_variables':budget}})['result']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f3a09ee7efe5/round510/sgd_motor/run_family.py", line 9, in run
+    if f in ("hodge","bsd","pnp"):result=hbp(dict(data,family=f))
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f3a09ee7efe5/round510/sgd_motor/SGD/Problems/hbp_cli.py", line 36, in run
+    return analyze_circuit(request["circuit"],n,bound)
+                           ~~~~~~~^^^^^^^^^^^
+KeyError: 'circuit'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (errors=4)

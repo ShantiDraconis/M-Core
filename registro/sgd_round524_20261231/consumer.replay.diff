@@ -1,0 +1,108 @@
+bd558856b13097d99edcfbab565a206f39848f82
+57c19ee295c14f64057fc3e5bc9403c824d83667112c061f45517a6a5261c1f9  replay/ATK/Oraculo/FolhasLEGI20261230.lean
+--- a/ATK/Oraculo/FolhasLEGI20261230.lean
++++ b/ATK/Oraculo/FolhasLEGI20261230.lean
+@@ -2,7 +2,7 @@
+ import ATK.ModeloPNP
+ import ATK.GramSchur
+ import ATK.AccumulatedTolerance
+-import ATK.BealCoprimeExponentPrecisionMinimal20261231
++import ATK.BealUnitEvenOutputConsumer20261231
+ import ATK.NSAdaptiveRestartResidual20261230
+ import ATK.BSDRefinedFiniteResidual20261230
+ 
+@@ -15,8 +15,8 @@
+ theorem rh_exact : RH.produtor ↔ ATK.RiemannConcrete.CompressionUnbounded :=
+   RH.exato.trans ATK.GramSchur.rh_iff_original_compressionUnbounded
+ 
+-theorem beal_exact : Beal.produtor ↔ ATK.BealCoprimeExponentPrecision.ExclusaoResidualDescidaPrecisionMinimal :=
+-  ATK.BealCoprimeExponentPrecision.descent_iff_precision_minimal
++theorem beal_exact : Beal.produtor ↔ ATK.BealUnitEvenOutput.ExclusaoResidualDescidaUnitEvenOutput :=
++  ATK.BealUnitEvenOutput.descent_iff_unit_even_output
+ 
+ theorem ns_exact : NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.MinimalAdaptiveRestartResidual :=
+   ATK.NSSpectralEnergyWindow.O3_iff_minimal_adaptive_restart_residual
+@@ -79,7 +79,7 @@
+ structure FolhasLEGI (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
+     (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) : Prop where
+   rh : ATK.RiemannConcrete.CompressionUnbounded
+-  beal : ATK.BealCoprimeExponentPrecision.ExclusaoResidualDescidaPrecisionMinimal
++  beal : ATK.BealUnitEvenOutput.ExclusaoResidualDescidaUnitEvenOutput
+   nsO3 : ATK.NSSpectralEnergyWindow.MinimalAdaptiveRestartResidual
+   pnp : SATLengthRecordDivergence
+   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
+5e0d7bff4fc0458e13a89bffb6680ea60c2d1a84
+ffeb5b0895444a765b68b30fa68514baf0e9d5793e8bc14c7d1a67a8416a65c6  replay/ATK/Oraculo/LEGIMathBlocks20261231.lean
+--- a/ATK/Oraculo/LEGIMathBlocks20261231.lean
++++ b/ATK/Oraculo/LEGIMathBlocks20261231.lean
+@@ -80,7 +80,7 @@
+ structure OpenMathLEGI (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
+     (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) : Prop where
+   rh : ATK.RiemannConcrete.CompressionUnbounded
+-  beal : ATK.BealCoprimeExponentPrecision.ExclusaoResidualDescidaPrecisionMinimal
++  beal : ATK.BealUnitEvenOutput.ExclusaoResidualDescidaUnitEvenOutput
+   ns : ATK.NSSpectralEnergyWindow.MinimalAdaptiveRestartResidual
+   pnp : SATLengthRecordDivergence
+   bsdRank : BSD.produtorO6 ATK.BSDRefinada.modeloCompleto
+@@ -105,11 +105,11 @@
+     exact ⟨O.rh,O.beal,O.ns,O.pnp,B.bsdB6,O.bsdRank,O.bsdRefined,B.hodgeB5,O.hodge,B.ymB7,O.ym⟩
+ 
+ theorem beal_original_of_LEGI
+-    (h : ATK.BealCoprimeExponentPrecision.ExclusaoResidualDescidaPrecisionMinimal) :
++    (h : ATK.BealUnitEvenOutput.ExclusaoResidualDescidaUnitEvenOutput) :
+     ATK.Conditional.Beal.BealConjecture := Beal.fecha (beal_exact.mpr h)
+ 
+ theorem beal_openMath_of_LEGI
+-    (h : ATK.BealCoprimeExponentPrecision.ExclusaoResidualDescidaPrecisionMinimal) :
++    (h : ATK.BealUnitEvenOutput.ExclusaoResidualDescidaUnitEvenOutput) :
+     ATK.Conditional.Beal.GCDLowerBoundSmallExponents := by
+   have hG := ATK.Conditional.Beal.beal_iff_gcdLowerBound.mp (beal_original_of_LEGI h)
+   intro a b c x y z ha hb hc hx hy hz _ he
+1b5f34cfecc253158767c3e6022b6a77faa12326
+b545477104390733fbc2d20c8f201edd3944dad19e7b2c29979e0c6f97987543  replay/ATK/Oraculo/LEGIUnconditionalInputs20261231.lean
+--- a/ATK/Oraculo/LEGIUnconditionalInputs20261231.lean
++++ b/ATK/Oraculo/LEGIUnconditionalInputs20261231.lean
+@@ -41,6 +41,10 @@
+   coprimePrecision :
+     ∀ a b c x y z : ℕ, 0<x → 0<y → 0<z → a.Coprime b → a^x+b^y=c^z →
+       ATK.BealCoprimeExponentPrecision.PrecisionRestriction a b c x y z
++  unitOddEvenOutputExclusion :
++    ∀ b c y z : ℕ, 0<b → Odd b → 2≤y → 2∣z → 1+b^y≠c^z
++  unitPrimePowerEvenOutputExclusion :
++    ∀ p k c y z : ℕ, p.Prime → 2<z → 2∣z → 1+(p^k)^y≠c^z
+   continuationSummability :
+     ∀ (E : WeierstrassCurve ℚ) (F : ℂ → ℂ) (s : ℂ),
+       ATK.LigacaoBSD.Continuacao E F → 3/2<s.re →
+@@ -63,6 +67,8 @@
+   dyadicPrimePowerExclusion := fun _ _ _ _ _ _ _ => difference_prime_power_base_excluded
+   sixSixTwoExclusion := fun _ _ _ _ _ _ => no_solution_six_six_two_recovered
+   coprimePrecision := fun _ _ _ _ _ _ => ATK.BealCoprimeExponentPrecision.precision_restriction_of_solution
++  unitOddEvenOutputExclusion := fun _ _ _ _ => ATK.BealUnitEvenOutput.unit_odd_even_output_excluded
++  unitPrimePowerEvenOutputExclusion := fun _ _ _ _ _ => ATK.BealUnitEvenOutput.unit_prime_power_even_output_excluded
+   continuationSummability := fun _ _ s h hs => ATK.BSDContinuationSummability.summable_of_continuation h (s:=s) hs
+ 
+ /-- Integrates the real mathematical inputs with the original producer,
+eebb9b80168c1711e1d9722c6ab930be4e563e00
+10e35be9544c9b9b2cf148e2ddeac1515638eff15650da9f20c33e3d52d9f55d  replay/ATK/SGD/NativeTransport20261231.lean
+--- a/ATK/SGD/NativeTransport20261231.lean
++++ b/ATK/SGD/NativeTransport20261231.lean
+@@ -6,7 +6,7 @@
+ namespace SGD.Native
+ open ATK.Oraculo.LEGI ATK.Termos
+ 
+-def bealTransport : Transport ATK.BealCoprimeExponentPrecision.ExclusaoResidualDescidaPrecisionMinimal Beal.produtor :=
++def bealTransport : Transport ATK.BealUnitEvenOutput.ExclusaoResidualDescidaUnitEvenOutput Beal.produtor :=
+   ⟨beal_exact.mpr, beal_exact.mp⟩
+ 
+ def originalLeavesTransport
+@@ -30,7 +30,7 @@
+     (finalRootReal_iff_open_and_bridges H Y c f pr e).mp⟩
+ 
+ theorem beal_original_producer
+-    (h : ATK.BealCoprimeExponentPrecision.ExclusaoResidualDescidaPrecisionMinimal) :
++    (h : ATK.BealUnitEvenOutput.ExclusaoResidualDescidaUnitEvenOutput) :
+     Beal.produtor := bealTransport.forward h
+ 
+ /-- The SGD composition primitive consumes the existing verified native
+9b06aba9347c48d81c6ba9ba6871d2945f089507
+f868d5ae9df1c259bbf985ff3a558595ea8318d1291e29046a87b444c5351074  replay/ATK/Oraculo/FolhasLEGIBridge20261230.lean

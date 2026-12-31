@@ -1,0 +1,124 @@
+{
+  "round": 539,
+  "master_reference": "381, PR#306 (root verified)",
+  "lean": "4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "historical_pins": {
+    "originals/UniversalEvolution.lean": {
+      "repo": "ShantiDraconis/mvei-formal-public",
+      "commit": "ff238f5acfdb7fb6a0467aa73025b7805a9f39fa",
+      "blob": "4b4998bc11d8358a03f359fba52d3bfbe4004719"
+    },
+    "originals/YangMillsConnection.lean": {
+      "repo": "ShantiDraconis/mvei-formal-public",
+      "commit": "ae18687afd69a86b09ad79075edf19fe34387479",
+      "blob": "573c55e2f815fcee62982bba183db65f8eb15b45",
+      "also_verified": "ShantiDraconis/universal@aff6451c4e1bed504ab7def5595a938f00a92820 same exact blob"
+    },
+    "originals/RicciFlat.lean": {
+      "repo": "ShantiDraconis/mvei-formal-public",
+      "commit": "ae18687afd69a86b09ad79075edf19fe34387479",
+      "blob": "896856d3c5dd830f68dcb812ceaa198e1281b4b8"
+    },
+    "originals/Compactification.lean": {
+      "repo": "ShantiDraconis/universal",
+      "commit": "aff6451c4e1bed504ab7def5595a938f00a92820",
+      "blob": "a7a482a910a679b217c0f97280ab00332163a3e1",
+      "scope": "actual original companion source; archive commit/path did not contain Compactification, and YangMillsConnection fails to import it. Exact archive historical Moduli type cannot be imported intact; this is the recovered matching source definition."
+    }
+  },
+  "definition_slices_byte_identical": {
+    "YangMillsField": "87c6597597d7ecb26b07eeab5e9450011d08f9430774d3f84c552262a5e91367",
+    "SUSYYangMills": "b06cae0d747de26fea5d9c25d3f1177ae6fdadbd78f17ad40a3184ecb8df8c13",
+    "Instanton": "ce25d6c430e25fcd9989798a535944edfc02310135e05ac587df4074581d2b52",
+    "ModuliStabilization": "a5b4a2ceff4101b0b10bf8fc5a23fbefba0bc45225ea9d14349aa59e33502d52"
+  },
+  "new_audits": 18,
+  "data_lemmas_audited": 15,
+  "hodge_transport_lemmas_audited": 3,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "compile_exit": {
+    "CalabiYauExactData539": 0,
+    "CalabiYauDataRoles539": 0,
+    "HodgeMonodromyTransport539": 0
+  },
+  "leanchecker_exit": {
+    "CalabiYauExactData539": 0,
+    "CalabiYauDataRoles539": 0,
+    "HodgeMonodromyTransport539": 0
+  },
+  "rows": {
+    "2240": {
+      "target": "Instanton",
+      "original_consumer": "CalabiYau.instantons_generate_gap",
+      "producer": "CalabiYauDataRoles539.instantonData / instantonRecordInhabited",
+      "proof": "Exactly original record fields; for any charge q and S0=s, action=s*|q|. q=1,s=1 inhabitant action=1 (abstract data only). Positive action for q≠0,s>0 proved.",
+      "corrected_consumer": "CalabiYauDataRoles539.instanton_consumer_exact",
+      "residual": "The exact consumer conclusion, when an actual mass-gap function μ is supplied instead of historical sorry, iff 0<μ(YM); I unused. Original MassGap sorry and mass_gap_positive custom axiom not imported. Genuine YM construction and gap remain open."
+    },
+    "2241": {
+      "target": "ModuliStabilization",
+      "original_consumer": "CalabiYau.soft_susy_breaking",
+      "producer": "CalabiYauDataRoles539.stabilizationData / stabilizationInhabited / stabilization_unique",
+      "proof": "For every given v∈C^41, exact data moduli=vev=v, potential(w)=∑||w_i−v_i||², unique global minimizer v proved. The historical archive source omits import; genuine definition recovered in original repository companion.",
+      "corrected_consumer": "CalabiYauDataRoles539.soft_consumer_exact",
+      "residual": "Conclusion, with faithfully supplied mass-gap μ, iff 0<μ(S.field); stabilization unused. No original theorem body or missing mass-gap definition replayed. Genuine YM remains open."
+    },
+    "2362": {
+      "target": "(Fin 41→ℂ)→ℝ",
+      "original_consumer": "CalabiYau.metric_from_kahler_potential",
+      "producer": "CalabiYauDataRoles539.kahlerData",
+      "proof": "Exact function K(z)=Σ||z_i||²; nonconstant: K(0)=0, K(1)=41. Independent parallelogram identity K(z+h)+K(z−h)=2(K(z)+K(h)) proved.",
+      "residual": "Original consumer ignores K and only returns ∃g:CalabiYauMetric,∀z,True with sorry body; Ricci definitions malformed and physical geometry not linked. K input is provided, not a universal metric theorem. Actual derivative/cycle geometry needs faithful construction."
+    },
+    "2217": {
+      "target": "∃ cycle : Type, ∃ γ : sorry",
+      "original_consumer": "hodge_monodromy",
+      "proof": "The exact source declares ∃ cycle:Type,∃γ:sorry→cycle,sorry, with arbitrary algebraic_variety:Type never related to cycle, and sorry proof. Input/conclusion are untyped mathematically; source cannot certify a Hodge bridge. No fake inhabitant of such a proposition asserted.",
+      "corrected_native_transport": "ATK.HodgeMonodromyTransport539.section_transport / section_transport_iff / class_transport",
+      "actual_cycle_formula": "Y(U a)=Z(C(a)): use actual Hodge classes, actual cycle maps and class transport U with commuting actual cycle transfer Z. Native section s at W transports to s′(a)=Z(s(U⁻¹ a)).",
+      "residual": "A genuine geometric correspondence for arbitrary varieties (actual cohomology transport and cycle map commuting square, plus source realization). Native W08/W09 still open; candidate removal only obsolete malformed route, not Hodge theorem/refutation."
+    }
+  },
+  "candidate_structural_data_inputs": [
+    2240,
+    2241,
+    2362
+  ],
+  "candidate_structural_malformed": [
+    2217
+  ],
+  "official_debits": 0,
+  "terminal_witnesses": 0,
+  "files_sha256": {
+    "originals/Compactification.lean": "71e72943c26094e55f0548788f27d2bcb1a013b3bef7ed4d5b88166b33a032a1",
+    "originals/RicciFlat.lean": "194c87b61dbd996af5c029d315b16f317b1975ddd397515a3118a262bc9585fa",
+    "originals/YangMillsConnection.lean": "5a38a8d62d78f200548a48effaa9e5180992fd8ddeed711951b4ea7c0e3b9b2f",
+    "originals/UniversalEvolution.lean": "2f9a0adbbf86d8156a6a069c40acbb507841afaff6afdfc92b1a18ba4f6129c7",
+    "CalabiYauExactData539.lean": "d340b081ff6592719c217ad1ae235f411168841ec52daade21735f5a42a48291",
+    "CalabiYauExactData539.olean": "8de700e1b4f58fde29629f3845c0227fb9d8d22c751c61760d5ac25e031bb79e",
+    "CalabiYauExactData539.ilean": "4915b858cb31a11f621e162865ccd4557afd9534e9c8523b06f5964c6ae58a74",
+    "CalabiYauExactData539.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "CalabiYauExactData539.checker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "CalabiYauExactData539.compile.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "CalabiYauExactData539.checker.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "CalabiYauDataRoles539.lean": "adf4e92ba8bbab359bd9461a364abf18869db89585dc96978bbe87013b92a853",
+    "CalabiYauDataRoles539.olean": "1b711df01d52deb7a8827eab5b5ff3261223ef94cbbb2802e0b49e00693c2004",
+    "CalabiYauDataRoles539.ilean": "9d69624c7c1f5b5e895970a7956e679faedfa09d878ef0ea4f9e63e6ced483cc",
+    "CalabiYauDataRoles539.compile.log": "827c076bb773d60ee60a131cfea370a1ef4048e9aafa02ed0bf0aa63d230150c",
+    "CalabiYauDataRoles539.checker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "CalabiYauDataRoles539.compile.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "CalabiYauDataRoles539.checker.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "HodgeMonodromyTransport539.lean": "5e860942a5adc37e22ca45523adc67ee8261d03e8c3b0c008b258f3c753cea0c",
+    "HodgeMonodromyTransport539.olean": "30d184e6e01529f970ecdae78df05d1ca11e13692152c47c6d6c59a67073084e",
+    "HodgeMonodromyTransport539.ilean": "c9c3bf466bf9fc95f3da75dcfe4672da8d944a6bd6a546bc02296f554d2ffbcc",
+    "HodgeMonodromyTransport539.compile.log": "3c5ba2e028288f16d5d619846985b86771c5490a7e21adade8c2bf934447b416",
+    "HodgeMonodromyTransport539.checker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "HodgeMonodromyTransport539.compile.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "HodgeMonodromyTransport539.checker.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}
