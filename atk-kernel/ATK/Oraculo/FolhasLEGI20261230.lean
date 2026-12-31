@@ -3,6 +3,7 @@ import ATK.ModeloPNP
 import ATK.GramSchur
 import ATK.AccumulatedTolerance
 import ATK.BealTriadic20261231
+import ATK.BealPowerGapOriginalConsumer20261231
 import ATK.NSAdaptiveRestartResidual20261230
 import ATK.BSDRefinedFiniteResidual20261230
 
@@ -15,8 +16,8 @@ open ATK.Termos Filter Topology
 theorem rh_exact : RH.produtor ↔ ATK.RiemannConcrete.CompressionUnbounded :=
   RH.exato.trans ATK.GramSchur.rh_iff_original_compressionUnbounded
 
-theorem beal_exact : Beal.produtor ↔ ATK.BealTriadic.ExclusaoResidualDescidaTriadic :=
-  ATK.BealTriadic.descent_iff_triadic
+theorem beal_exact : Beal.produtor ↔ ATK.BealPowerGapBounds.ExclusaoResidualDescidaPowerGap :=
+  ATK.BealPowerGapBounds.descent_iff_power_gap
 
 theorem ns_exact : NS.produtorO3 ATK.LigacaoNS.modeloNS ↔ ATK.NSSpectralEnergyWindow.MinimalAdaptiveRestartResidual :=
   ATK.NSSpectralEnergyWindow.O3_iff_minimal_adaptive_restart_residual
@@ -79,7 +80,7 @@ structure OriginalTerminalTerms (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
 structure FolhasLEGI (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
     (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) : Prop where
   rh : ATK.RiemannConcrete.CompressionUnbounded
-  beal : ATK.BealTriadic.ExclusaoResidualDescidaTriadic
+  beal : ATK.BealPowerGapBounds.ExclusaoResidualDescidaPowerGap
   nsO3 : ATK.NSSpectralEnergyWindow.MinimalAdaptiveRestartResidual
   pnp : SATLengthRecordDivergence
   bsdB6 : BSD.ponteB6 ATK.BSDRefinada.modeloCompleto
