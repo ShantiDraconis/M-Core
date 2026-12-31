@@ -75,9 +75,9 @@ integração definitiva.
 | `ATK.LEGI.CoupledResidual` (#505) | resíduos acoplados com contração |
 | `ATK.LEGI.Realizacoes` | RH, BSD, NS, PNP, Hodge, YM, Beal: realizações, iffs com a coordenada residual, razões espectrais lim Q_k = e^{−mt}, energia de RH, profundidade de Sha |
 
-Fora da árvore por não servir a folha (texto mantido no histórico do PR #505): `Evolution`
-(operador evolutivo; o cálculo u₂ = 16α(1+BC) está em `Realizacoes`) e `QuantumCosmic`
-(interferência, anisotropia, associador).
+Estrutura auxiliar, sem folha (na árvore desde 31/12, compilam no pino com o texto original do #505;
+a falha anterior vinha das dependências Integral e Residual): `ATK.LEGI.Evolution` (operador evolutivo)
+e `ATK.LEGI.QuantumCosmic` (interferência, anisotropia, associador).
 
 ## 5. Documentos fundadores
 

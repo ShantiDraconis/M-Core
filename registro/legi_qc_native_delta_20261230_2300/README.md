@@ -1,0 +1,11 @@
+# Delta LEGI-QC — 30 dezembro 2026
+Pin de entrada: 7946e6f57575b92aebf239c949bcf4d885d3d014, PR #504, ambiente Lean 4.35 nativo.
+A investigação transfere propriedades comprovadas, preservando o domínio, a valoração e a diferença entre inércia linear e afim.
+- Hodge: analitificação projetiva complexa via raios, correspondência com pontos fechados e morfismos Spec C, topologia compacta Hausdorff e mapa contínuo de avaliação. Campo C.an efetivamente preenchido; decomposição e ciclo seguem abertos.
+- NS: envelopes intrínsecos dos iterados de Picard a partir do dado inicial, limites e consumidor original de continuação. Não é regularidade global universal.
+- BSD: extensão de completamentos finitos sobre o primo, automorfismo e comparação exata das duas normalizações por convergência de potências; extensão do mergulho à clausura global; inércia nativa mata toda a representação de torsão e campo de torsão não ramificado fora do suporte explícito. A aproximação finita normal e a compacidade do grupo de Krull dão levantamento sobre os resíduos de toda a extensão algébrica. O consumidor afim foi reproduzido.
+- Não se atribui baixa oficial por aproximação textual; confrontado o registro mestre de 2836 entradas, blob b3b2cd2edf8cd5544ee13fb628f99389fdb6d1d9. Certificação apenas dos módulos listados; sem merge main, sem gate integral e sem despesa adicional.
+
+## Fechamento incondicional efetivo BSD
+A última ponte foi concluída: absolute_inertia_extension estende o automorfismo do campo intermediário à clausura algébrica local, corrigindo sua ação residual pelo levantamento absoluto. O produtor finite_elliptic_selmer (E n hn) é agora um termo sem hipótese aritmética residual além de E elíptica e n positivo. O consumidor finite_sha_layer, a identidade cardinal de Kummer, o parâmetro B_k e as caracterizações de cota uniforme foram reproduzidos incondicionalmente quanto às camadas individuais. Para cada primo, a sequência de dimensões estabiliza; se a dimensão eventual for d>0, a cardinalidade cresce exatamente por p^(m*d), com testemunhas explícitas de ausência de cota.
+Ainda falta excluir d>0 e suporte primo infinito, ou fornecer cota uniforme de B_k. Não se conclui finitude global de Sha, BSD B6/O6/O7, nem FINAL_ROOT.

@@ -18,12 +18,12 @@ Verificado por este motor (Claude Duet), com `lean -o` por módulo, `leanchecker
 | ResidualSynthesis | passa | passa |
 | CoupledResidual | passa | passa |
 | Terminal | importava Evolution e QuantumCosmic | passa, sem esses dois imports |
-| Evolution | falha (mesmo padrão), passa com o ajuste | fora da árvore: não serve a folha (o cálculo u₂ = 16α(1+BC) está em `ATK.LEGI.Realizacoes`) |
-| QuantumCosmic | dependia de Spectral; passa com o ajuste | fora da árvore: não serve a folha |
+| Evolution | falhava só pela dependência Integral; passa com o texto original | na árvore desde 31/12 como estrutura auxiliar, sem folha |
+| QuantumCosmic | falhava só pelas dependências Residual/Spectral; passa com o texto original | na árvore desde 31/12 como estrutura auxiliar, sem folha |
 | ATKLEGI (entrada) | — | passa |
 
 Reconciliação com a contagem da outra frente (23 arquivos, 14 módulos, 55 declarações nomeadas, 40 teoremas):
-os 14 módulos são os da tabela; 12 estão no main, Evolution e QuantumCosmic ficam no histórico do #505.
+os 14 módulos são os da tabela e todos estão no main; Evolution e QuantumCosmic como estrutura auxiliar.
 Os 23 arquivos somam os 14 módulos, `ATKLEGI.lean`, `lakefile.toml` e os arquivos de `research/LEGI_LIER/`.
 
 Axiomas de todos os módulos acima: só `propext`, `Classical.choice`, `Quot.sound` (`fiber_reconstruction`: só `propext`).
