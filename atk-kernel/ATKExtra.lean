@@ -617,3 +617,4 @@ import ATK.SGD.NativeTransport20261231
 import ATK.SGD.BurnolTransferencia20261231
 import ATK.SGD.BurnolReciproca20261231
 import ATK.BealProdutores931_20261231
+import ATK.BealQ567_20261231
